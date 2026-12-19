@@ -247,3 +247,265 @@ informational, close to A2c's).
 The owner looked at `a2-coop-marks.png` and the two animated previews (`a2-coop-anim.gif`, every
 pose in place; `a2-coop-walk.gif`, walking across at 22 px a second) and approved the coop batch
 as drawn. A2 is done. The preview frame times (160 ms and 100 ms) are placeholders for A4.
+
+## Built: A3a barn seed (2026-12-19)
+
+- **Files:** `art-source/animals/barn-seed.py` (seed, `FROZEN = False`; set True after the shape
+  pass), nine indexed sheets `cow.png`, `cow-young.png`, `goat.png`, `goat-young.png`, `sheep.png`,
+  `sheep-young.png`, `sheep-shorn.png`, `pig.png`, `pig-young.png` (128 by 160), coat keys in
+  `src/content/animal-coats.json`. `review.py` takes `--batch coop|barn` (default coop, coop output
+  unchanged) and writes `art-source/build/review/a3-barn-seed.png`; the new `preview.py --batch
+  coop|barn` writes `a3-barn-anim.gif` (every sheet and pose cycling in place, 160 ms) and
+  `a3-barn-walk.gif` (each sheet walking across at 22 px a second, 100 ms frames). All git-ignored.
+  No export and no game hook-up yet (package A4).
+- **Layout (every sheet, 32 by 32 cells):** as the coop: row 0 walk down 0 to 3, row 1 walk right,
+  row 2 walk up, row 3 graze down 0 and 1 then graze right 0 and 1, row 4 sleep 0 and 1 (the top
+  edge swells 1 px, the belly stays), two spare cells. Walk frames 0 and 2 stand, 1 and 3 step:
+  diagonal leg pairs swing 3 px (2 px for the young) and the forward legs lift 1 row (front view:
+  one front leg lifts 1 row). Hooves and feet on row 31 when standing.
+- **Sizes (side view, tail to nose):** cow body 22 wide, about 29 long, back at row 9, legs 10 rows;
+  pig body 22 wide, about 28 long, low (back at row 15, legs 6 rows); sheep wool mass 20 wide, about
+  27 long, 22 rows tall; goat body 18 wide, about 26 long, legs 11 rows, head up at row 8; shorn
+  sheep the sheep's frame with a thin body (16 by 9) and no wool. Young about 16 to 19 long (calf
+  and lamb 19, kid 17, piglet 17), drawn by the same code and the same body numbers in every pose,
+  so they keep their size in graze and sleep.
+- **Colour:** the main coat on the `wool` ramp. Fixed, with a `hair` 0 edge: hooves (`hair` 1),
+  eyes, noses and muzzles (`blossom`, goat `linen`), cow horns and goat horns and beard (`linen`),
+  the udder (`blossom`), pig snout and inner ears (`blossom`), the sheep's cream face (`linen`) and
+  dark legs (`hair` 2, far legs `hair` 1). No cow patches (plain coat on purpose).
+- **Coats:** cow `#ece6d6` and `#8a5a3a`, cow-young `#f0e8d8` and `#a06c48`; goat `#d8cdb8`,
+  goat-young `#e6dcc8`; sheep `#e8e2d2`, sheep-young `#f0ead8`, sheep-shorn `#d4b8aa`; pig
+  `#e8a4a4`, pig-young `#f2b8b4`. My picks; the owner may change them.
+- **Study:** Stardew barn animals on the yard frames (goat, pig, spotted cow) were cropped into the
+  review row; no sheep was visible in the saved frames, so the sheep has no reference crop.
+- **Weak spots for the shape pass:** the cow side head is a bump on the shoulder with no neck line,
+  muzzle or jaw; heads in general are ellipse unions, the goat head and horns and the pig ear are
+  a few pixels; the udder is a 2 by 3 pink block; the walk legs are straight lines with a lean, the
+  far legs a flat darker colour, stride frames look spindly (goat and young worst); the front
+  views are a chest ellipse and a head ellipse on two pillars (no shoulders, no hind legs hint),
+  the young front views are very small; the back views are a blob with a tail line, the cow tail
+  is a plain strip, goat and pig rumps barely differ from the front; graze right heads are pasted
+  low (sheep and goat necks are lumps), graze down moves the head onto the legs; the sleep poses
+  are flat mounds with a small head and one folded hoof, no folded legs; the sheep's wool is a
+  five ellipse cloud with only two highlight pixels, the shorn sheep body is a plain rectangle and
+  its ear reads as a dark wedge; the dark sheep legs are very dark against the cream (a large
+  share of the sheet); outlines are the coat's darkest step on the body, `hair` 0 on fixed parts;
+  `px lint` lists outline pixels not step 0 or 1 where fixed parts touch the coat (cow 176, sheep
+  80, pig 80).
+
+## Built: A3b-1 cow and goat shape pass (2026-12-19)
+
+- **Files:** `cow.png`, `cow-young.png`, `goat.png`, `goat-young.png` in `art-source/animals/`
+  redrawn by hand (char grids per pose written through `px`, judged at 8x and at 4x in the
+  review), now the source for these four sheets. `barn-seed.py` stays `FROZEN = False` until the
+  sheep and pig pass (A3b-2) is done. Review image: `art-source/build/review/a3-barn-shape.png`;
+  `preview.py --batch barn` rebuilt the walk and pose GIFs. Layout, cell size, coats and the
+  `wool` ramp rule unchanged.
+- **Sizes:** cow back at row 11, body 14 rows deep (rows 11 to 24), legs 7 rows (25 to 31), rump
+  to nose 29 px (the tail hangs 2 px behind); goat back sloping from row 14 (rump) to row 13 (withers), body 10 rows deep,
+  legs 8 rows, 3 px wide, rump to nose 26 px; calf and kid body 10 rows deep, legs 8 rows, about
+  19 px rump to nose, head about 8 by 8 (big for the body). Hooves on row 31 in every standing
+  frame.
+- **Cow:** deep barrel with a straight back, hip bones and withers lit, thigh and shoulder lines,
+  a dip behind the poll, ear flap, eye, horn nubs, broad pink muzzle with a nostril and a jaw
+  shade; tail hangs clear of the rump with a dark tuft; udder between the legs. Legs taper with a
+  hock on the hind leg, far legs on `wool` 2 with their own outline. Stride frames: diagonal
+  pairs, the forward pair bent and lifted 1 row, the back pair stretched.
+- **Front and back views:** front is the face (horns, sideways ears, eyes, broad muzzle) over a
+  rounded chest with the back showing above, short leg stubs below, hind hooves peeking between;
+  one front leg lifts in frames 1 and 3. Back is a rump with hip bumps, a tail down the middle
+  with a tuft, the udder, hind legs with hocks and the head top with horns and ears beyond; one
+  hind leg lifts in frames 1 and 3.
+- **Graze:** right, the neck reaches down and forward from the shoulder, the head at grass level
+  with the muzzle on the ground, frame 1 lowers the jaw 1 px. Down, the head drops in front of the
+  chest showing the forehead, horns and ears, 1 px lower in frame 1.
+- **Sleep:** a lying body on the cell floor, a folded hind leg drawn as a haunch oval with the
+  hoof poking forward, the folded front leg under the chest with its hoof out, head up on the
+  neck with a closed eye. Frame 1 lifts the back 1 px by repeating an inside row (no outline row
+  copied).
+- **Goat:** lean body, back-swept curved horns, long narrow face with a pale muzzle, beard,
+  drooping ear, upright tail. Front view: short horn prongs, narrow face and beard; back view:
+  the upright tail on the rump. Graze right: the horns lie back along the neck.
+- **Young:** calf and kid share one build (short body, big head, long legs); calf with a broad
+  pink muzzle and hanging tail, kid with a narrow face, horn buds, upright tail and no beard.
+  Front and back views are drawn at the side view's scale (about 12 px wide body, 8 px head).
+- **Weak spots for the independent review:** the cow front head is a long rectangle whose side
+  outlines read a little like a frame; the cow and goat graze down poses show a plain block of
+  back above the head; the goat graze down eyes look like brows at 8x; the far legs are a plain
+  `wool` 2 strip; the cow back tail reads as a bar with a knob; the folded front legs in the
+  sleep poses are blocky; walk front and back frames change only one lifted leg (no body sway);
+  the young side heads are a simple rounded block, ears a small flap. `px lint`: no palette
+  faults; outline pixels not on step 0 or 1 are fixed parts and marks touching the coat edge
+  (cow 164, calf 108, goat 90, kid 38), left on purpose.
+
+## Built: A3b-2 sheep and pig shape pass (2026-12-19)
+
+- **Files:** `sheep.png`, `sheep-young.png`, `sheep-shorn.png`, `pig.png`, `pig-young.png` in
+  `art-source/animals/` redrawn by hand with the A3b-1 method (char grids per pose through `px`,
+  judged at 8x and at 4x in the review), now the source for these five sheets. Review image:
+  `art-source/build/review/a3-barn-shape.png`; `preview.py --batch barn` rebuilt the GIFs. Layout,
+  cell size, coats and the `wool` ramp rule unchanged; hooves on row 31 in every standing frame.
+- **Barn seed frozen:** `barn-seed.py` now has `FROZEN = True` and refuses to run; all nine barn
+  sheets carry the shape pass.
+- **Sizes:** sheep wool rows 9 to 26, rump to nose 29 px, legs 6 rows below the wool (rows 24 to
+  29 under the wool, hooves 30 and 31); shorn sheep body rows 12 to 24, 3 px thinner on each side,
+  same head, legs and stride; pig back at row 13, barrel 13 rows deep, legs 4 rows, rump to snout
+  31 px; lamb about 20 px, piglet about 17 px, the same scale in every pose.
+- **Sheep:** a lumpy cloud with scalloped top, rump and belly edges, nine wool curls (a lit arc
+  over a shade); the face and the wool cap poke out at the front, the ear sideways with a
+  `blossom` 1 inside. Legs are slim: 1 px of `linen` 2 (far legs `linen` 1) in a `hair` 0 edge,
+  in place of the seed's heavy `hair` 2 slabs; the wool hides their tops. Front view: face and
+  cap over a broad cloud, leg stubs, the far legs as short peeks; back view: the cloud, a round
+  wool tail and the ears out at the sides. Graze right: a wool neck runs down to the head on the
+  grass; graze down: the face lowered in front of the chest. Sleep: a lying mound, legs folded
+  out of sight, head up with a closed eye, one hoof out.
+- **Shorn sheep:** the same skeleton, head and legs as the woolly sheep, a slim body with a rump
+  curve, tucked belly and thigh tapers, sparse stubble dots, a small cap left on the head and a
+  proper pink-lined ear; its own lying shape (rounded, with a haunch line).
+- **Pig:** a long low barrel with a round rump, a curl tail, a floppy ear lying forward over the
+  eye, a snout cylinder ending in a flat disc with nostrils, a small eye; stout tapered legs, the
+  far legs mostly behind the near ones, so the side reads as two leg pairs. Front view: a big
+  face with outward ears and a wide snout disc over the shoulders; back view: round hams with a
+  crease, the curl tail on top and the ear tips beyond.
+- **Judgement calls:** the sheep legs went cream (`linen`) rather than dark, to sit with the
+  cream face; the breathing frame repeats an inside row (`swell`) as in A3b-1; graze heads are
+  the side head moved down, not redrawn tilted.
+- **Weak spots for the independent review:** the wool curls are evenly spread and read as a
+  pattern at 4x; the back views' ears stick straight out sideways; the pig and lamb graze down
+  poses show a plain block of back above the head; the shorn back view's head is a dark cap; the
+  pig's lying pose is a loaf with the standing head moved down; the front and back walk frames
+  change one lifted leg only. `px lint`: no palette faults; outline pixels not on step 0 or 1
+  (on transparency plus against fixed parts): sheep 10 + 45, shorn 11 + 57, lamb 20 + 44, pig
+  30 + 87, piglet 0 + 45, left on purpose.
+
+## Built: A3c barn review (2026-12-19)
+
+Independent review of the nine A3b sheets, crop by crop at 6x to 10x and as a player sees them
+at 4x beside the person and a coop chicken. Review image:
+`art-source/build/review/a3-barn-review.png`; `preview.py --batch barn` rebuilt the GIFs.
+
+- **Findings, worst first:**
+  1. Cow graze down: the lowered head was a 10 px wide outlined rectangle from horns to muzzle,
+     with straight dark sides; under the shoulders it read as a box or a screen, not a face.
+  2. Sheep, lamb and shorn back views: the tail was a closed dark ring with a lit centre high on
+     the rump (on the shorn sheep right under the head), so it read as a button or an eye. The
+     sheep's ears stuck straight out as thin dark sticks with pink (the inside) showing from
+     behind; the lamb had a dark zigzag where the head meets the wool; the shorn head was a dark
+     cap over a full black neck line.
+  3. Calf and kid graze down: the back above the lowered head was a square block (one step of
+     rounding at the top), the drawers' "plain block of back".
+  4. Woolly sheep sleep: the rump ran along the cell's left edge as a 1 px sawtooth (column 0
+     and 1 alternating every row), so it looked clipped and noisy.
+  5. Pig and piglet front: the snout's dark lower edge sat on a second dark row (pig: and a third,
+     the belly line), so the face read as an open grinning mouth.
+  6. Left (shape, not fixed): stride legs are 1 px diagonals against the standing frames' paired
+     leg slabs, so legs look thinner in frames 1 and 3 (goat, kid, calf, lamb, shorn worst);
+     front and back walks change one lifted leg with no body bob; the cow front face still has
+     long straight sides; the goat graze down eyes and horn roots look like brows at 8x; the pig
+     sleep is the standing head on a loaf with no legs; the shorn sheep stands tall and lean and
+     at 4x is close to a goat in build (same skeleton as the woolly sheep, on purpose).
+- **Fixed by hand placed pixels (scratch scripts on the PNGs):** cow graze down head redrawn as
+  an hourglass: forehead 10 wide with the eyes up by the horns, cheeks narrowing to 8, a broad
+  pink muzzle; frame 1 is the same face 1 px lower. Sheep back: the ring removed (plain wool),
+  a short lit tuft at the bottom of the rump, ears as small cream flaps drooping out and down with
+  a `hair` 0 edge. Lamb back: the zigzag lightened to `wool` 1 and 2, the ring replaced by the
+  same bottom tuft. Shorn back: head lightened, the neck line on `wool` 1, the tail a short
+  open topped strip hanging from the back line. Calf and kid graze down tops rounded in two
+  steps with lit shoulders. Sheep sleep rump redrawn as three wool scallops of 3 rows. Pig and
+  piglet front: the row under the snout set to `wool` 2 (chin shade).
+- **Left for the hand marks round (A3d):** the stride leg weight and body bob (finding 6, shape
+  but spread over every walk row; a marks pass can thicken the near legs), eyes and highlights,
+  wool curl rhythm (still even), the faint sheep rump tuft, the cow sleep haunch oval, far legs
+  as plain `wool` 2. Accepted: the shorn coat colour and build (coat is a pick the owner can
+  change), the cow side head size.
+- **Unchanged:** 32 by 32 cells, layout, the `wool` ramp and fixed part colours, hooves on row 31,
+  sizes. `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus
+  against another material): cow 32 + 132, calf 6 + 102, goat 66 + 24, kid 10 + 28, sheep 14 +
+  41, lamb 20 + 44, shorn 11 + 57, pig 30 + 87, piglet 0 + 45, all fixed parts and marks at the
+  coat edge, left on purpose.
+
+## Built: A3d-1 cow and goat hand marks (2026-12-19)
+
+Hand marks round on `cow.png`, `cow-young.png`, `goat.png` and `goat-young.png`, with the shape
+items handed over by A3c done first, all as hand placed pixels (scratch scripts on the PNGs, no
+generated noise). Review image: `art-source/build/review/a3-barn-marks.png`; `preview.py --batch
+barn` rebuilt the GIFs. Cells, layout, the `wool` ramp, fixed part colours, hooves on row 31 when
+standing, the outline rule and sizes unchanged. Sheep, shorn sheep and pig are left for A3d-2.
+
+- **Shape fixes:**
+  - Stride legs (walk right frames 1 and 3, all four sheets) redrawn at the standing legs' width
+    (near legs 2 px inside their outline on every sheet, far legs 2 px on the cow and 1 px on the
+    goat, calf and kid), each with a bend at knee or hock: the lifted pair forward and 1 row up,
+    the planted pair stretched back. The cow's udder is kept between them.
+  - Front and back walks: frames 1 and 3 lift the body and head 1 px; the planted leg gains a
+    row, the lifted leg moves up with the body.
+  - Cow front face: the jaw tapers in a step above the muzzle and the muzzle corners are rounded,
+    so the sides no longer run straight from brow to chin.
+  - Goat graze down: the horn roots are light horn nubs with a dark outer edge (they were dark
+    bars over dark dots, which read as brows over eyes); the eyes are 2 px dark marks lower down.
+  - Far legs (standing, graze right) now shade one step darker on their back edge (`wool` 1) with
+    a darker knee pixel; far and near hooves both carry a dark split pixel in the side views.
+- **Marks placed, the same frame to frame (front and back step frames carry them 1 px up):** lit
+  `wool` 4 steps under the back on the top left of every body, `wool` 5 on the cow's back ridge,
+  hip point and poll and the goat's poll, a `wool` 2 shade on the lower right and along the
+  belly; cow hip and shoulder lights and a dewlap fold line; the cow sleep haunch oval is now a
+  soft `wool` 1 and 2 line, not a dark ring; a goat and kid flank line; goat beard strands lit at
+  the tips and a ring on the horn; a lit edge on the kid's horn buds; cheek lights and a dark
+  far cheek on the fronts; closed sleep eyes a 2 px dark dash on all four. Checked on both cow
+  coats: the marks show on brown and, fainter, on white (the `wool` 5 back ridge helps there).
+- **Weak spots for the owner's look:**
+  - Front and back view hooves are not split (a 4 px wide front hoof has no centre column); the
+    calf and kid near legs are 1 px inside, so their side hooves are not split either.
+  - The cow front still has long dark face sides between the cheek and the chest; only the jaw and
+    muzzle were rounded.
+  - Marks on the white cow and calf are faint at 1x, as on the white chicken.
+  - The goat graze down horns are small light nubs; at 1x they may read as ears.
+  - Stride legs cross under the body in frame 3 (far front behind the near front), which hides
+    most of the far leg on the cow.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): cow 33 + 122, calf 6 + 102, goat 72 + 24, kid 16 + 28, fixed parts and marks
+  at the coat edge, left on purpose.
+
+## Built: A3d-2 sheep and pig hand marks (2026-12-19)
+
+Hand marks round on `sheep.png`, `sheep-young.png`, `sheep-shorn.png`, `pig.png` and
+`pig-young.png`, with the shape items handed over by A3c done first, all as hand placed pixels
+(scratch scripts on the PNGs, no generated noise). Review image:
+`art-source/build/review/a3-barn-marks.png` (now all nine barn sheets); `preview.py --batch barn`
+rebuilt the GIFs. Cells, layout, the `wool` ramp, fixed part colours, hooves on row 31 when
+standing, the outline rule and sizes unchanged.
+
+- **Shape fixes:**
+  - Stride legs (walk right frames 1 and 3, all five sheets) redrawn at the standing legs' width
+    (sheep, lamb and shorn 1 px inside a `hair` 0 edge; pig 2 px, piglet 1 px with 2 px trotters),
+    in 2 row steps: the lifted pair forward and 1 row up, the planted pair stretched back.
+  - Front and back walks: frames 1 and 3 lift the body and head 1 px, as A3d-1.
+  - Pig and piglet sleep: the head lowered 1 row so the chin rests on the ground, a folded front
+    leg with its trotter tucked under the chin, the hind leg and trotter under the rump, a haunch
+    curve and a belly shade row; the neck seam softened to `wool` 2. The breathing frame swells
+    the back by repeating an inside row.
+  - Shorn sheep side (walk and graze right): a rounded barrel with a full rump and a level belly
+    (the tucked waist and thigh tapers are gone), a short neck step, a rounded wool cap and a
+    softer ear edge. Size, legs and pose set unchanged.
+  - Piglet snout disc (front walk and graze down) narrowed from 6 to 4 px inside, nostrils at
+    its lower corners.
+  - Shorn sleep: a folded front leg lying forward with the hoof at its tip.
+- **Marks placed, the same frame to frame (front and back step frames carry them 1 px up):**
+  sheep and lamb curls fade into `wool` 3 on the lower right and into `wool` 2 along the belly;
+  bigger lit clumps and a `wool` 5 back ridge on the top left; two middle curls removed to break
+  the rhythm; a lit rump tuft on the side and back views; a darker far cheek on the fronts (the
+  face is already the top `linen` step, so the near cheek stays as it is). Shorn: a lit back row
+  with `wool` 5 pixels, a lit rump, a haunch line, sparse stubble and a lower right shade. Pig and
+  piglet: lit haunch and back, a belly and lower right shade, an ear fold line, a lit tail curl
+  pixel, a dark side nostril, neck creases, cheek lights and a darker far cheek on the fronts.
+  Closed sleep eyes were already 2 px dark dashes on all five.
+- **Weak spots for the owner's look:**
+  - The piglet front snout still has a dark rim and can read as an open mouth at 4x.
+  - Sheep and lamb marks are faint on the light coat at 1x; the curl fade was done by turning
+    lit curl pixels down by region, then hand clumps on top.
+  - Shorn graze right keeps the old head and neck; only the body and shoulder were redrawn.
+  - Stride legs on the sheep cross under the body in frame 3; the sheep legs stay thin (1 px).
+  - Sleep breathing frames take the same marks as frame 0, so a mark can sit 1 row off there.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): sheep 20 + 41, lamb 20 + 44, shorn 7 + 57, pig 36 + 87, piglet 4 + 44,
+  fixed parts and marks at the coat edge, left on purpose.

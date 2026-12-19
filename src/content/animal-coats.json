@@ -4,5 +4,14 @@
   "duck": ["#a89070"],
   "duck-young": ["#f0d860"],
   "rabbit": ["#9a8670"],
-  "rabbit-young": ["#b8a890"]
+  "rabbit-young": ["#b8a890"],
+  "cow": ["#ece6d6", "#8a5a3a"],
+  "cow-young": ["#f0e8d8", "#a06c48"],
+  "goat": ["#d8cdb8"],
+  "goat-young": ["#e6dcc8"],
+  "sheep": ["#e8e2d2"],
+  "sheep-young": ["#f0ead8"],
+  "sheep-shorn": ["#d4b8aa"],
+  "pig": ["#e8a4a4"],
+  "pig-young": ["#f2b8b4"]
 }
