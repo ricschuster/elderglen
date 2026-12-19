@@ -12,6 +12,7 @@ from mock_buildings import px  # noqa: E402
 from mock_other_buildings import figure, with_people  # noqa: E402
 from PIL import Image  # noqa: E402
 
+PAD_L = 20
 OBJ = os.path.join(mb.ROOT, "art-source", "objects")
 
 
@@ -21,16 +22,20 @@ def load(n):
 
 def forge(state, winter=False, props=False):
     b = load("forge-hut-winter" if winter else "forge-hut")
-    out = Image.new("RGBA", (b.width, b.height + 6), (0, 0, 0, 0))
-    out.alpha_composite(b, (0, 0))
-    out.alpha_composite(load("forge-hut-door-" + state), (0, 0))
+    ox = PAD_L  # review margin on the left so the ore crate can stand clear of the open leaf
+    out = Image.new("RGBA", (b.width + ox, b.height + 6), (0, 0, 0, 0))
+    out.alpha_composite(b, (ox, 0))
+    out.alpha_composite(load("forge-hut-door-" + state), (ox, 0))
     if props:
         p = load("forge-hut-props")
-        for (x, w, at) in ((0, 24, 104), (24, 32, 128), (56, 24, 2)):
-            out.alpha_composite(p.crop((x, 0, x + w, 32)), (at, out.height - 32))
-    for x in range(48, 64):  # review only: the map door tile
+        # Sign and bench stand in front of the right wall. The crate stands left of the left leaf
+        # (leaf x 6 to 20), so it hides neither the ring pull nor the hinge band. All feet sit on the
+        # apron, the 6 rows below the wall base (y 150 to 155).
+        for (x, w, at) in ((0, 24, 104), (24, 32, 128), (56, 24, -19)):
+            out.alpha_composite(p.crop((x, 0, x + w, 32)), (at + ox, out.height - 32))
+    for x in range(48 + ox, 64 + ox):  # review only: the map door tile
         out.putpixel((x, out.height - 1), (255, 0, 255, 255))
-    for x in (48, 63):
+    for x in (48 + ox, 63 + ox):
         for y in range(out.height - 5, out.height):
             out.putpixel((x, y), (255, 0, 255, 255))
     return out
