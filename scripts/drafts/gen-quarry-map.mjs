@@ -59,19 +59,11 @@ rect(0, 0, W - 1, H - 1, (x, y) => {
 // The way in: a path from the exit to the camp.
 path(0, 20, 4, 24);
 path(4, 22, 11, 22);
-path(11, 22, 11, 29);
+path(11, 10, 11, 22);
 
-// The stonekeeper's camp: a hut (no interior), a fire and the dwarf's post.
-const CAMP = { x0: 7, y0: 29, x1: 15, y1: 37 };
-rect(CAMP.x0, CAMP.y0, CAMP.x1, CAMP.y1, (x, y) => {
-  ground[idx(x, y)] = PATH;
-  paths[idx(x, y)] = 1;
-});
-rect(8, 30, 12, 33, (x, y) => solid(x, y, y <= 31 ? ROOF : CLIFF));
-objects[idx(10, 33)] = DOOR;
-collision[idx(10, 33)] = 1;
-solid(14, 35, FIRE);
-solid(11, 35, DWARF);
+// The stonekeeper's post stands beside the quarry tent (note 138 O6 P1; the tent and its
+// path are in the map JSON, this draft no longer writes the old camp hut and fire).
+solid(9, 9, DWARF);
 
 // Clear work pads (note 78), flat ground for machines and chests.
 const PADS = [
@@ -120,7 +112,7 @@ add(
   EXIT,
 );
 for (const p of PADS) add(p.id, "region", p.x, p.y, { pad: "true" }, p);
-add("stonekeeper", "service", 11, 35, { kind: "stonekeeper" });
+add("stonekeeper", "service", 9, 9, { kind: "stonekeeper" });
 
 // Starting stone and ore: 60 rocks, 8 copper, 4 coal and 2 iron on free tiles.
 const taken = new Set();

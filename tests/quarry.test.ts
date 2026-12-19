@@ -72,8 +72,9 @@ describe("the Quarry map (note 78)", () => {
   it("keeps the camp, the dwarf and the pads reachable", () => {
     const walkable = quarry.reachable(quarry.entry("from_mountain")!);
     expect(walkable.has("11,28")).toBe(true);
-    expect(walkable.has("11,36")).toBe(true);
-    expect(quarry.serviceAt(11, 35)?.kind).toBe("stonekeeper");
+    expect(walkable.has("11,10")).toBe(true);
+    expect(walkable.has("9,10")).toBe(true);
+    expect(quarry.serviceAt(9, 9)?.kind).toBe("stonekeeper");
     expect(quarry.isPad(6, 5)).toBe(true);
     expect(quarry.isPad(28, 12)).toBe(true);
     expect(quarry.isPad(46, 26)).toBe(true);

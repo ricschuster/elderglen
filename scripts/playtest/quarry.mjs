@@ -85,8 +85,8 @@ if (d.map !== "quarry") finding(`expected the quarry, on ${d.map}`);
 await bot.shot("quarry-entry");
 
 // ---- the dwarf's camp.
-await bot.walkTo(11, 34);
-await bot.face("down");
+await bot.walkTo(9, 10);
+await bot.face("up");
 await p.keyboard.press("KeyX");
 await sleepMs(400);
 line = await message();
