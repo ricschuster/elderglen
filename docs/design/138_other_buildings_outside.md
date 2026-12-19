@@ -160,4 +160,7 @@ tent is small against the reference; ribs and tent use limewash, which reads war
   canvas), no limewash left on them.
 - Sheets show the forge twice side by side, each with a human and a Brimmer.
 
-Next: owner's look at `o1-other-set-3x.png`, then O2.
+**Owner's look (2026-12-19): the concepts look good.** O1 approved as the direction, forge open
+and shut included; the weak spots listed above are left to the drawing packages.
+
+Next: O2, the key frame of the forge hut (open and shut, note 139) and the mine mouth.
