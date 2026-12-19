@@ -253,6 +253,15 @@ independent review, hand draw round, owner's look.
 - Review: `art-source/build/review/o3-fisher-burrow-vs-approved-3x.png` (fisher, gardener, hatter, fisher winter), `o3-fisher-seed-3x.png`.
 - Left: the brown wall side block right of the eave (x 132 to 139, from row 103 down) now starts abruptly under the mound's end; the earth face is still a wide calm area next to the hatter's; the winter crown is flat in value.
 
+### Final weak spots (2026-12-19)
+
+- All in `art-source/objects/fisher-hut-burrow.py` (re-runs safely; winter follows).
+- End block: the dark soil block right of the eave (x 128 to 141, rows 102 to 127) is now the hut's wooden end wall: vertical planks on the front's wood ramp, a darker side face, plank seams and lit plank edges, a cap board with a shadow under it, a shaded corner post, and the outline closes it against the eave end. Trap, jetty and the stone foot stay in front. Winter: snow on the cap board and a few drips.
+- Earth face: two more root runs from the turf lip (x 24, 66, 104 added), four more stone pairs (eight stones become sixteen), about 55 more pebble flecks (kept clear of the window) and a stronger layer line.
+- Winter crown: the snow is now a cover over the top of the crown, thick on top and thinning down the flanks, with a soft lumpy lower edge, a few drifts lower on the crown, and value variation in the needle turf showing under it.
+- Review: `art-source/build/review/o3-fisher-burrow-vs-approved-3x.png` (fisher, gardener, hatter, fisher winter, hatter winter), `o3-fisher-seed-3x.png`.
+- Left: the winter drifts are small next to the hatter's rim; the end wall is plain by design.
+
 ## O3 seed: forest farmstead (2026-12-19)
 
 Owner rulings 2026-12-19: the red round home door is the shop door and stays where it is; the map door is (90, 22), on it. The byre is always open scenery with no overlay. The farmstead is much bigger (it was too small for a home plus animal space), 16 by 8 tiles.
