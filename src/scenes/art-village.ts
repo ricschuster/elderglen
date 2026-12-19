@@ -1,5 +1,4 @@
 import { glimpseKey } from "../core/artseason";
-import { doorLook } from "../core/shophours";
 import { footOrigin } from "./ambient";
 import { WOOD_CANOPY_DATA, FADE_ALONE_DATA } from "./art-terrain";
 import { DEPTH, sortDepth } from "./depth";
@@ -24,6 +23,10 @@ const LOT_KEYS: Readonly<Record<string, string>> = {
   sawmill: "sawmill-spring",
 };
 
+/** Data key on a shop door's overlay or prop: "<exit id>|shut", "|open" or "|props". */
+export const SHOP_DOOR_DATA = "shopDoor";
+type DoorPart = "shut" | "open" | "props";
+
 interface Box {
   x: number;
   y: number;
@@ -43,10 +46,19 @@ interface Outlying {
   lot: Box;
   doorX: number;
   /** The shop door's exit id and the picture id of its overlays and props (note 138 O6 P2). */
-  door?: { exit: string; id: string; props: readonly Prop[]; feet: number };
+  door?: {
+    exit: string;
+    id: string;
+    /** The door foot's pixel in the picture (the export anchor). */
+    anchorX: number;
+    anchorY: number;
+    props: readonly Prop[];
+    /** The picture row the props' feet stand on. */
+    feet: number;
+  };
 }
-/** A put-out prop: the picture x of its left edge (feet `feet` rows from the picture top). */
-type Prop = readonly [index: number, at: number];
+/** A put-out prop: sheet cell, the picture x of its left edge, its width. */
+type Prop = readonly [index: number, at: number, width: number];
 const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
   delta: [
     {
@@ -56,10 +68,12 @@ const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
       door: {
         exit: "fisher",
         id: "fisher-hut",
+        anchorX: 72,
+        anchorY: 143,
         props: [
-          [0, 92],
-          [1, 45],
-          [2, 26],
+          [0, 92, 16],
+          [1, 45, 16],
+          [2, 26, 24],
         ],
         feet: 129,
       },
@@ -71,10 +85,12 @@ const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
       door: {
         exit: "elf",
         id: "beach-elf-house",
+        anchorX: 56,
+        anchorY: 127,
         props: [
-          [0, 0],
-          [1, 96],
-          [2, 72],
+          [0, 0, 16],
+          [1, 96, 16],
+          [2, 72, 24],
         ],
         feet: 127,
       },
@@ -88,10 +104,12 @@ const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
       door: {
         exit: "farmstead",
         id: "farmstead",
+        anchorX: 72,
+        anchorY: 159,
         props: [
-          [0, 4],
-          [1, 88],
-          [2, 112],
+          [0, 4, 24],
+          [1, 88, 24],
+          [2, 112, 16],
         ],
         feet: 165,
       },
@@ -110,10 +128,12 @@ const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
       door: {
         exit: "forge",
         id: "forge-hut",
+        anchorX: 56,
+        anchorY: 149,
         props: [
-          [0, 104],
-          [1, 128],
-          [2, -19],
+          [0, 104, 24],
+          [1, 128, 32],
+          [2, -19, 24],
         ],
         feet: 155,
       },
@@ -201,11 +221,14 @@ export function paintVillage(env: MapArtEnv): Set<string> {
    */
   const paintDoor = (o: Outlying, pic: Phaser.GameObjects.Image): void => {
     const d = o.door;
-    const state = d && env.shopStates?.[d.exit];
-    if (!d || !state) return;
-    const look = doorLook(state);
-    const overlayKey = season(`${d.id}-door-${look.overlay}-spring`);
-    if (have(overlayKey)) {
+    if (!d) return;
+    const tag = <T extends Phaser.GameObjects.GameObject>(
+      object: T,
+      part: DoorPart,
+    ): T => env.add(object.setData(SHOP_DOOR_DATA, `${d.exit}|${part}`));
+    for (const part of ["shut", "open"] as const) {
+      const overlayKey = season(`${d.id}-door-${part}-spring`);
+      if (!have(overlayKey)) continue;
       const over = footOrigin(
         env.scene.add.image(pic.x, pic.y, overlayKey),
         overlayKey,
@@ -213,28 +236,23 @@ export function paintVillage(env: MapArtEnv): Set<string> {
         .setDepth(pic.depth + 0.001)
         .setData(FADE_ALONE_DATA, true);
       over.setData(WOOD_CANOPY_DATA, pic.getData(WOOD_CANOPY_DATA));
-      env.add(over);
+      tag(over, part);
     }
-    if (!look.props) return;
-    const left = pic.x - pic.originX * pic.width;
-    const top = pic.y - pic.originY * pic.height;
-    for (const [n, at] of d.props) {
+    // Picture coordinates: the door's foot is picture pixel (anchor x, d.anchorY), on pic's foot.
+    const left = pic.x - d.anchorX;
+    const footY = pic.y + (d.feet - d.anchorY);
+    for (const [n, at, width] of d.props) {
       const key = season(`${d.id}-prop-${n}-spring`);
       if (!have(key)) continue;
-      const frame = env.scene.textures.getFrame(key);
-      const footY = top + d.feet + 1;
-      const prop = env.scene.add
-        .image(left + at, footY, key)
-        .setOrigin(0, 1)
-        .setDepth(Math.max(sortDepth(footY), pic.depth + 0.002));
-      env.add(prop);
-      env.add(
-        footShadow(
-          env.scene,
-          left + at + frame.width / 2,
-          footY - 1,
-          frame.width * 0.9,
+      tag(
+        footOrigin(env.scene.add.image(left + at, footY, key), key).setDepth(
+          Math.max(sortDepth(footY), pic.depth + 0.002),
         ),
+        "props",
+      );
+      tag(
+        footShadow(env.scene, left + at + width / 2, footY - 1, width * 0.9),
+        "props",
       );
     }
   };

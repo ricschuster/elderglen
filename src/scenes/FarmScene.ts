@@ -153,6 +153,7 @@ import {
   WOOD_SHADOW_DATA,
   woodMarginOf,
 } from "./art-terrain";
+import { SHOP_DOOR_DATA } from "./art-village";
 import {
   WalkState,
   syncVillagers as syncVillagerSprites,
@@ -207,6 +208,7 @@ import {
   doorShopId,
   doorShutLine,
   shopDoorOpen,
+  doorLook,
   shopDoorStates,
 } from "../core/shophours";
 import { FURN_STAND_STOCK } from "../core/furniturecorners";
@@ -844,9 +846,6 @@ export class FarmScene extends Phaser.Scene {
       this.floorState = this.state.mines.visit(this.floor, day);
     // World objects: the painted map, the player and the facing marker.
     const world: Phaser.GameObjects.GameObject[] = [];
-    // The shop doors' state at this paint (note 139): drawGlow repaints when it changes.
-    const doorStates = shopDoorStates(this.state, id);
-    this.doorSig = JSON.stringify(doorStates);
     const painted = drawMapArt(
       this,
       {
@@ -861,10 +860,15 @@ export class FarmScene extends Phaser.Scene {
         season: dateOf(day).season,
         houseTier: this.state.houseTier,
         hallRestored: hallRestored(this.state.hall),
-        shopStates: doorStates,
       },
       MAP_PASSES,
     );
+    this.doorParts = [];
+    for (const drawn of painted)
+      for (const o of drawn.objects)
+        if (o.getData(SHOP_DOOR_DATA) !== undefined) this.doorParts.push(o);
+    this.doorSig = undefined;
+    this.applyShopDoors();
     for (const drawn of painted) {
       world.push(...drawn.objects);
       if (
@@ -2618,6 +2622,7 @@ export class FarmScene extends Phaser.Scene {
   /** The tabbed in-game menu (note 49), on a tab. */
   private resumedAt = 0;
   private doorSig: string | undefined;
+  private doorParts: Phaser.GameObjects.GameObject[] = [];
   private doorStamp = "";
 
   private openMenu(tab: string): void {
@@ -4145,17 +4150,34 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /**
-   * Shop doors change picture with the hour (note 139): repaint the map when a door's state
-   * differs from the one it was painted with. Checked when the clock minute changes only.
+   * Show each shop door's overlay and props for its state (note 139 settled detail 1, via
+   * `doorLook`): the art holds both overlays and the props, tagged, and only the visibility
+   * changes, so a door changes with the hour without a repaint.
    */
+  private applyShopDoors(): void {
+    const states = shopDoorStates(this.state, this.mapId);
+    this.doorSig = JSON.stringify(states);
+    for (const o of this.doorParts) {
+      const [exit = "", part] = (o.getData(SHOP_DOOR_DATA) as string).split(
+        "|",
+      );
+      const state = states[exit];
+      const look = state && doorLook(state);
+      (o as Phaser.GameObjects.Image).setVisible(
+        !!look && (part === "props" ? look.props : look.overlay === part),
+      );
+    }
+  }
+
+  /** Checked when the clock minute changes only. */
   private checkShopDoors(): void {
     const clock = this.state.day.clock;
     const stamp = `${clock.day}|${clock.minutes}`;
     if (stamp === this.doorStamp) return;
     this.doorStamp = stamp;
-    if (this.doorSig === undefined) return;
+    if (this.doorParts.length === 0) return;
     if (JSON.stringify(shopDoorStates(this.state, this.mapId)) !== this.doorSig)
-      this.render();
+      this.applyShopDoors();
   }
 
   /**
