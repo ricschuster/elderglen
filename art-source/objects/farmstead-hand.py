@@ -7,14 +7,16 @@ are swapped into farmstead-hill.py's build(), so the joins, the dark outline and
 the turf are made the same way; a rerun from that script gives the same bytes. No noise and no random
 numbers in any part here: fills are flat zones with edges broken per column by hand, as on the barn.
 
-  turf     light, mid and dark zones (LIGHT, DARK), blades on their edges (BLADES), clumps (CLUMPS, POOLS),
-           the fringe over the earth and the bank at its foot per column (FRINGE, FOOTING)
-  earth    three tones (STEPS), slabs (SLABS), layer lines (LAYERS), stones in groups (STONES), roots (ROOTS)
+  turf     light, mid and dark zones (LIGHT, DARK), interlocking clumps each drawn once (PATCHWORK), odd
+           blades (NIBS), tufts on the outline (TUFTS, TUFTS_L, TUFTS_R), the fringe over the earth, grass
+           biting into its sides and the bank at its foot (FRINGE, BITES, FOOTING, SHADE)
+  earth    three tones (STEPS), slabs (SLABS), layer lines (LAYERS), crumbs (CRUMBS), stones (STONES), roots (ROOTS)
   thatch   even hips (RIM), the barn's three zones (FALL_A, FALL_B), straw one by one (STRAW)
-  byre     eave shade, limewash patches and a brace, stone trough, cow, bales and loose hay (grids)
+  byre     eave shade, limewash patches and a brace, stone trough, bales and loose hay (grids); the left
+           bay is an empty stall: planked back wall (back_wall), hay rack (RACK), straw floor (STRAW, STALKS)
   winter   the hill's cap (CAP, FLANK, DRIFTS), the roof's blanket (ROOF_EDGE) with soft shading,
-           a drift at the chimney's foot, blue grey smoke
-  overlays the red door one step brighter (both states, geometry unchanged), the bale prop
+           a drift at the chimney's foot, a dip behind the ridge (DIP); smoke in puffs (PUFFS)
+  overlays the red door one step brighter (both states, geometry unchanged), the bale, churn and sign props
 
 Run from anywhere:  python3 art-source/objects/farmstead-hand.py --force
 The PNGs are the source now; this overwrites them.
@@ -69,61 +71,597 @@ def ramp(name, digits="01234567"):
 
 # ---- turf --------------------------------------------------------------------------------------
 
-# the lit turf ends here, x then row: the left flank, the crown, then a thin strip over the byre
-LIGHT = ((13, 158), (18, 144), (25, 126), (31, 108), (37, 93), (46, 83), (58, 78), (70, 79), (80, 73), (92, 66),
-         (104, 63), (116, 68), (128, 69), (140, 66), (160, 67), (190, 68), (206, 68), (218, 70), (230, 60))
-# dark pockets as polygons: the far flank, the bank beside the byre
-DARK = (((226, 64), (236, 74), (246, 94), (251, 118), (256, 158), (241, 158), (240, 100), (232, 80)),
-        ((127, 92), (131, 86), (131, 158), (119, 158), (121, 150), (120, 143), (123, 136), (122, 127), (125, 119), (124, 108), (127, 101)))
-# drawn pools of light and shade with bladed edges: x, y, step, rows
-POOLS = (
-    (50, 85, 4, (".....#........", "..#..#..#.....", "..##.##.#..#..", "#.########.#..", ".#####.#####.#", "..-####-.###..", "....----...--.")),
-    (83, 85, 4, ("...#....#...", "...##.#.##.#", ".#.#######.#", "#####.####..", ".-###-.##-..", "..---...--..")),
-    (113, 87, 4, ("...#..#..", ".#.##.#..", ".######.#", "####.###.", ".-##-.-..")),
-    (136, 73, 4, ("..#.#...", ".#####.#", "..###.#.")),
-    (43, 101, 2, ("...#..#.......", ".###.####.#...", "#############.", ".#######.####.", "...###....#...")),
-    (70, 98, 2, (".....#....#......", "..#.###..###.#...", ".#######.#######.", "################.", "..####.########..")),
-    (96, 101, 2, ("...#..#....", ".####.##.#.", "##########.", ".######.##.")),
-    (110, 77, 2, ("#...", "##..", "###.", "###.", "####", "####", "###.", "##..")),
-    (60, 69, 3, ("..#...#..", ".###.###.", "#########", "..##..#..")),
-)
-# blades hanging off the lit zone's edge, one digit a column from x 30
-BLADES = ("0132001420013100024100310000210031002410000130025200013000021003100"
-          "0142000310002001300024100003100200014000210003000120003100002000130"
-          "0021000120003000210001000200010000")
-# clumps: h is a step up from the zone, s a step down
-KINDS = {
-    "fan": ("h...h", ".h.h.", ".shh.", "..ss."),
-    "pair": ("h.h", "hsh", ".s."),
-    "wide": ("...h..h..", "h..h.h.h.", ".h.hshh..", "..shss.s."),
-    "dl": ("..h", ".hs", "hs.", "s.."),  # leaning down the left flank
-    "dl2": ("...h.h", "..hshs", ".hshs.", ".s.s.."),
-    "dr": ("h..", "sh.", ".sh", "..s"),
-    "lay": ("hhh...", "..hhhh", "...sss"),
-    "nib": ("h", "s"),
+# the lit turf ends here, x then row: arms of light run down into the mid green and back
+LIGHT = ((8, 158), (14, 146), (22, 132), (25, 122), (30, 112), (32, 100), (38, 98), (42, 88), (49, 91), (54, 80), (60, 78),
+         (65, 85), (71, 84), (75, 74), (82, 73), (87, 77), (93, 70), (98, 63), (110, 62), (116, 69), (122, 66), (130, 70),
+         (138, 64), (150, 67), (162, 65), (172, 69), (184, 66), (198, 69), (212, 66), (222, 70), (230, 60))
+# deep green pockets as polygons: the far flank, the bank beside the byre
+DARK = (((226, 64), (236, 74), (246, 94), (251, 118), (256, 158), (238, 158), (238, 100), (230, 80)),
+        ((137, 75), (141, 72), (141, 92), (133, 106), (133, 158), (119, 158), (121, 150), (119, 143), (122, 136), (120, 128), (124, 119), (121, 110), (125, 104), (122, 96), (126, 90), (124, 85), (130, 84), (132, 79)))
+# interlocking clumps, every one drawn on its own: "x y step", then its rows. 5 bright, 4 light, 3 mid, 2 deep
+PATCHWORK = """
+47 57 3
+....##...
+.######..
+####.###.
+..#######
+...##..#.
+63 54 3
+..####....
+#######.#.
+.####..###
+...#......
+79 58 3
+.###.....##.
+#####.#####.
+..#########.
+...####.###.
+.....##.....
+60 63 3
+...####..
+.#######.
+####.####
+.###..##.
+..#......
+44 71 3
+..##.....
+.#####.#.
+#########
+.##.####.
+.....###.
+......#..
+36 80 3
+...##.
+.####.
+######
+##.###
+#...#.
+90 53 3
+..#####..#
+.#########
+###..###..
+.#....#...
+113 59 3
+.###....#..
+######.####
+..########.
+....##.##..
+131 61 3
+..##...##...
+.##########.
+####.######.
+...#...##...
+149 62 3
+...###.....
+.#######.#.
+#####.####.
+..#.....##.
+171 63 3
+.##..###..
+#########.
+..####.###
+....#.....
+191 64 3
+..####...#.
+.#########.
+###..####..
+209 65 3
+.###..##..
+##########
+..###.####
+53 84 4
+..###....
+.######..
+####.###.
+.######..
+...###...
+....#....
+66 90 4
+....##.....
+.#######...
+###########
+..####.####
+....#...##.
+82 80 4
+.##....
+#####..
+.######
+.###.##
+..##...
+88 87 4
+...###..
+.#####..
+####.###
+..######
+...##.#.
+44 94 4
+.###.##..
+########.
+.########
+...###...
+101 88 4
+..##...
+.####.#
+#######
+.###...
+111 74 4
+.###..
+####.#
+.#####
+..###.
+...#..
+119 72 4
+...##.
+.####.
+###...
+.#....
+76 95 4
+..##..##.
+.########
+###.###..
+.#...#...
+56 72 3
+.##.......
+####.###..
+.#########
+...#####..
+....##....
+40 84 2
+....#..
+..####.
+.###.##
+###....
+.#.....
+59 92 2
+.##....
+####.#.
+.######
+...##..
+72 80 2
+..###.....
+.######.#.
+###..####.
+.##....##.
+...#......
+85 92 2
+...##..
+.#####.
+###.##.
+.##....
+94 77 2
+.##..
+####.
+.####
+..###
+.###.
+..#..
+95 95 2
+..###....
+#######..
+.####.###
+...##..#.
+42 99 2
+.###...##..
+###########
+..###.####.
+68 97 2
+..##....
+######..
+.#######
+...###..
+110 83 2
+...###....
+.#######..
+####.#####
+..########
+....####..
+.....##...
+114 93 2
+..###..
+.######
+####.##
+.#####.
+...##..
+106 98 2
+.##...#.
+########
+..#####.
+118 79 2
+...##..
+..#####
+.######
+####.##
+.##....
+105 103 3
+..###..
+#####..
+.######
+119 86 3
+..##..
+.####.
+####..
+.##...
+..#...
+52 98 3
+.##..###.
+#########
+..####...
+8 144 3
+...##.
+.####.
+#####.
+.###..
+.#....
+17 133 3
+..##..
+.####.
+######
+.####.
+..#...
+13 121 3
+...#.
+.###.
+####.
+.##..
+.#...
+22 115 3
+...##.
+..####
+.#####
+####..
+.##...
+20 102 3
+..##..
+.####.
+#####.
+.##...
+28 92 3
+...##.
+.#####
+#####.
+.###..
+..#...
+31 73 3
+..##.
+.###.
+####.
+.#...
+10 135 3
+.##.
+###.
+.###
+..#.
+21 145 4
+..##..
+.#####
+####..
+.##...
+24 138 4
+.##.
+####
+.##.
+#...
+29 118 4
+.#..
+####
+.##.
+..#.
+20 149 2
+.##..
+####.
+.####
+..#..
+25 126 2
+..#.
+.###
+###.
+.#..
+114 117 4
+.##.
+####
+.##.
+115 106 4
+..##.
+.####
+###..
+.#...
+122 112 3
+.##.
+####
+.###
+..#.
+123 128 3
+..##
+.###
+###.
+.#..
+121 143 3
+..##.
+.####
+####.
+.##..
+126 136 3
+.##
+###
+##.
+126 99 3
+.##
+###
+.##
+.#.
+115 146 2
+.##.
+####
+..##
+117 125 2
+..#
+.##
+###
+.##
+.#.
+234 80 3
+##...
+####.
+.####
+..##.
+...#.
+240 90 3
+.##..
+####.
+.####
+..##.
+238 101 3
+##.
+###
+.##
+..#
+244 108 3
+..##.
+.####
+####.
+.###.
+..##.
+246 124 3
+..##.
+#####
+.####
+..##.
+243 133 3
+##..
+###.
+.###
+..#.
+248 141 3
+.##.
+####
+.##.
+244 148 3
+..##.
+.####
+###..
+.#...
+238 92 4
+##
+.#
+247 115 4
+.#.
+##.
+.##
+243 142 4
+.#
+##
+#.
+88 61 3
+..##....
+.####.#.
+..######
+.####.##
+#######.
+..#####.
+...##...
+66 66 3
+##.......
+.####....
+####.##..
+..######.
+.####.###
+...#####.
+..##.###.
+....##...
+54 67 3
+..#...
+###.#.
+.####.
+..###.
+.##...
+49 78 4
+..##.
+.###.
+####.
+.####
+..###
+.##..
+94 85 4
+.#...
+###..
+.###.
+..###
+.##..
+102 88 2
+...##.
+.####.
+##.###
+.###..
+###...
+.#....
+101 93 2
+.##..
+###.#
+.###.
+..##.
+63 84 2
+.#...
+###..
+.####
+..##.
+78 85 2
+..#..
+.###.
+##.##
+.##..
+117 63 3
+.##..
+####.
+.####
+###..
+.####
+..##.
+137 63 3
+.##....
+####.#.
+.#####.
+..####.
+155 65 3
+..##.
+.####
+###..
+.###.
+178 65 3
+###...
+.####.
+..###.
+200 66 3
+.##.#.
+#####.
+.####.
+76 68 4
+.#..
+##.#
+.###
+.##.
+#...
+104 70 4
+..##.
+.###.
+##.#.
+.#...
+38 86 3
+.##..
+###.#
+.####
+..##.
+.##..
+43 88 3
+..#..
+.###.
+###..
+.#...
+33 100 3
+.##..
+####.
+.##.#
+..##.
+27 108 3
+..##
+.###
+##.#
+.##.
+12 113 3
+.#.
+###
+.##
+15 127 3
+..#.
+.##.
+##..
+.#..
+65 76 3
+..#.
+.###
+##..
+.#..
+48 63 3
+.##..
+####.
+..##.
+.#...
+108 55 3
+.##..
+#####
+..##.
+"""
+# odd blades and nibs, one or two pixels each: step, then x,y pairs; "x,y-" is two wide
+NIBS = {
+    5: "47,68 49,66- 55,63 61,57 65,61- 74,61 78,65- 82,66 68,79 55,77 40,82 36,86- 43,84 100,67 108,62- 115,64 22,108 19,122  56,58- 46,64- 41,70 38,76- 34,82 58,66- 70,60- 75,57 88,56 68,70- 63,75 53,77- 48,80 33,90- 27,96 25,104- 18,113 "
+       "14,120- 11,132 16,128- 24,110 9,139- 13,148 84,64- 97,57- 104,59 125,62- 142,65 157,63- 182,64- 203,66 30,86 80,69",
+    4: "56,90 60,86- 62,85 59,88 51,93 65,88- 73,92 78,94- 82,97 81,91 87,90 89,92- 95,89 97,92- 100,87 104,92 86,80 88,84- 72,87 70,86 "
+       "113,72 115,79- 119,71 110,79 108,76- 121,77 125,71- 128,76 118,88 111,95- 114,104 121,96 45,98 48,100- 40,102 53,102 66,96- 72,99 58,64 "
+       "69,70 71,68- 60,74- 63,73 48,73 81,60- 92,64- 94,59 137,66 152,65- 175,65 195,66- 213,67 58,87 74,88- 79,91 61,98- 91,96 99,84- 93,83 106,94- 109,90 98,79 117,82- 122,91 112,100 71,76- 78,86 49,97- 36,104- "
+       "86,99- 103,100 124,83- 116,112- 118,133 116,139- 120,121 237,84 242,96- 241,104 249,119 245,129- 250,137 247,152- 63,88 90,74",
+    3: "49,59- 55,59 60,56 69,58- 74,55 77,60 71,64 58,70- 66,73 62,77- 69,76 71,79- 46,77 52,80- 54,82 47,84- 50,86 43,93- 39,96 35,94 "
+       "36,102 32,95- 29,98 26,106 21,110- 16,115 23,119 18,124- 20,128 11,130 10,142- 16,147 79,77- 81,79 84,71 88,73- 91,69 95,66- 104,61- 110,60 "
+       "106,64 117,60 126,61- 141,64- 157,66 166,64 184,65- 205,67- 218,68 56,86 84,82 97,86 92,89- 70,93 46,96 112,85 108,90- 97,97 88,94 52,66- 57,62 72,64- 76,67 67,57 85,62- 92,60 100,61 41,76- 45,80 50,75 37,90 24,99- 30,106- 18,108- 22,124 15,117 12,127- "
+       "19,141- 7,150- 14,152 26,132 28,100 120,62- 136,66- 145,62 160,66- 167,64 186,67- 112,88- 119,96 116,97 121,104- 127,107 "
+       "124,121- 128,143 123,149- 126,124 239,87- 243,99 246,104- 242,113 240,121- 245,118 241,128 248,131- 242,138- 247,146 240,152- 251,150",
+    2: "54,90- 56,93 61,91- 64,88 69,88- 71,90 76,84 79,82- 84,86 86,89- 90,90 95,82- 97,80 99,95 93,97- 103,86 107,87- 109,92 113,90- 118,84 "
+       "121,82- 123,88 116,75 118,73- 124,76 126,78- 105,78 111,73- 98,100 90,99- 80,99 64,100- 50,97 45,102- 60,100 48,90 43,96 112,94 51,88 57,90- 65,95- 81,85 78,83- 92,91- 100,92 98,88 83,90 74,94- 55,96 47,93 39,95- 62,86 70,88 104,82 108,79- 113,71 "
+       "89,82- 101,97 27,112 19,130 23,121- 16,138- 29,124 117,103 113,110- 120,117",
 }
-CLUMPS = (
-    # crown: broad light, a few laid blades
-    ("lay", 58, 55), ("lay", 71, 53), ("lay", 84, 55), ("pair", 79, 61), ("nib", 92, 58), ("nib", 54, 64),
-    ("pair", 48, 67), ("lay", 111, 58), ("lay", 130, 61), ("pair", 144, 62), ("lay", 162, 64), ("nib", 180, 65), ("lay", 196, 65),
-    # left flank: single blades lean with the slope
-    ("dl", 35, 76), ("dl", 26, 98), ("dl", 29, 104), ("dl", 17, 111), ("dl", 13, 128), ("dl", 20, 133), ("dl", 8, 141),
-    # the mid slope over the home, quiet between the pools
-    ("pair", 45, 92), ("fan", 69, 85), ("nib", 73, 90), ("nib", 100, 92), ("pair", 91, 80), ("nib", 64, 95),
-    # right shoulder, between the chimney and the byre
-    ("fan", 120, 74), ("dr", 126, 80), ("pair", 119, 100), ("nib", 115, 108), ("dr", 117, 120), ("nib", 121, 112),
-    # the far flank
-    ("dr", 239, 86), ("dr", 245, 104), ("dr", 247, 134),
-)
 TUFTS = ((37, 1), (44, 1), (45, 2), (52, 1), (58, 1), (59, 2), (61, 1), (68, 1), (77, 2), (78, 1), (86, 1), (91, 1), (92, 2),
          (94, 1), (103, 1), (112, 1), (113, 2), (121, 1), (128, 2), (129, 1), (137, 1), (146, 1), (147, 2), (149, 1), (158, 1),
          (167, 2), (168, 1), (178, 1), (186, 1), (187, 2), (197, 1), (205, 1), (206, 1), (215, 1), (221, 2))
-# hanging locks of grass over the earth, one digit a column from x 33
-FRINGE = "23411200135320112463100121001354210001132100245310011024632012001342100123352100"
+# the same tufts down both flanks: row, then shape (1 a nib, 2 a blade leaning up, 3 a pair)
+TUFTS_L = ((63, 2), (69, 1), (73, 3), (81, 2), (86, 1), (90, 3), (97, 1), (101, 2), (106, 3), (114, 1), (118, 2), (123, 1), (127, 3),
+           (136, 2), (140, 1), (144, 3), (152, 1))
+TUFTS_R = ((72, 1), (76, 2), (83, 3), (88, 1), (92, 2), (101, 1), (105, 3), (111, 2), (115, 1), (122, 3), (129, 1), (133, 2), (141, 1),
+           (146, 1), (153, 1))
+TUFT = {1: ((1, 0),), 2: ((1, 0), (1, -1)), 3: ((1, 0), (1, 1), (1, -1), (2, -1))}
+# blades hanging over the earth, how far past the lip, one digit a column from x 30
+FRINGE = "112334263252110221432611213254465473132110121735443216221101324327516445332161112213337544365322"
+FRINGE_LIT = (35, 36, 38, 49, 50, 58, 59, 60, 64, 75, 76, 77, 83, 92, 96, 98, 99, 115)  # columns in the light
+# grass biting into the earth's two sides; a lit, b mid, d deep
+BITES = (
+    (28, 113, ("aab..", "abbb.", "bb.db", ".bd..")), (26, 121, ("ab.", "bbb", "bd.")), (22, 134, ("aab.b", "abbb.", "bbd..", ".d...")),
+    (20, 143, ("ab..", "abb.", "bbdb", "bd..")), (19, 149, ("a.b..", "abb.b", "bbbbd")),
+    (113, 112, (".bb", "bbb", "d.b")), (114, 121, ("..bb", "b.bb", ".bbb", "dd.b")), (116, 132, (".bb", "bbb", ".db")),
+    (115, 139, ("...bb", ".bbbb", "bb.bb", "d..db")), (117, 148, ("..bb", "bbbb", ".dbb")),
+)
 # the bank's blades at the earth's foot, rows above BANK, one digit a column from x 3
 FOOTING = "0120213201420314565345434232312102310121320121001210120132012100000000000000000000000001210132012101321012101320121342325434564565"
+# how far the bank's own shade climbs between those blades, one digit a column from x 3
+SHADE = "0102310012420013210014310120035210013201000241003120014200131002300000000000000000000000000132001421002310014200352100134201245320"
 FLOWERS = ((34, 88, "yc"), (37, 91, "cy"), (61, 70, "cyc"), (90, 76, "yc"), (93, 79, "c"), (127, 84, "cy"), (16, 121, "yc"),
            (119, 113, "cy"), (14, 137, "c"))
+
+
+def lip(x):
+    """The turf's lip: the hill script's sag without its waves, so no earth climbs into the grass."""
+    return LIP0 + int(round(min(12, 5 * (abs(x - h.CX) / 42) ** 2.4)))
+
+
+LIP0 = h.LIP + 2
+WIDEN = {y: n for y, n in zip(range(112, 141), (1, 2, 2, 3, 3, 4, 4, 5, 4, 4, 5, 5, 4, 4, 5, 4, 4, 4, 5, 4, 3, 4, 3, 3, 2, 2, 2, 1, 1))}
+OLD_PATCH = h.patch_mask
+
+
+def patch_mask(m, fn):
+    e = OLD_PATCH(m, fn)
+    for y, n in WIDEN.items():  # more earth beside the left window
+        x = int(np.nonzero(e[y])[0][0])
+        e[y, x - n : x] = True
+    return e
+
+
+def patchwork():
+    block = None
+    for line in PATCHWORK.strip().splitlines():
+        if line[0] in "#.":
+            block[3].append(line)
+        else:
+            if block:
+                yield block
+            block = [*map(int, line.split()), []]
+    yield block
 
 
 def turf(c, m, e, winter):
@@ -131,8 +669,7 @@ def turf(c, m, e, winter):
 
     z = np.full((H, W), 3)
     for x in range(W):
-        f = int(BLADES[x - 30]) if 30 <= x < 30 + len(BLADES) else 0
-        z[: max(0, int(round(along(LIGHT, x))) + f), x] = 4
+        z[: max(0, int(round(along(LIGHT, x)))), x] = 4
     for y in range(100, 158):  # down the flank the limit steps row by row
         xb = int(round(along(((100, 34), (108, 31), (126, 25), (144, 18), (158, 13)), y))) + STEPS[(y - 100) // 2] // 3
         z[y, :xb], z[y, xb:60] = 4, 3
@@ -140,13 +677,15 @@ def turf(c, m, e, winter):
     for poly in DARK:
         ImageDraw.Draw(im).polygon(poly, fill=1)
     z[np.array(im)] = 2
-    for x0, y0, v, rows in POOLS:
+    for x0, y0, v, rows in patchwork():
         for dy, row in enumerate(rows):
             for dx, ch in enumerate(row):
-                if ch == "#":
+                if ch == "#" and x0 + dx < W:
                     z[y0 + dy, x0 + dx] = v
-                elif ch == "-":
-                    z[y0 + dy, x0 + dx] = 2  # a clump stands over its own broken shade
+    for v, run in NIBS.items():
+        for p in run.split():
+            x, y = map(int, p.rstrip("-").split(","))
+            z[y, x : x + 1 + p.endswith("-")] = v
     grass = m & ~e
     for y, x in zip(*np.nonzero(grass)):
         s = z[y, x]
@@ -154,25 +693,47 @@ def turf(c, m, e, winter):
             s = 5
         if y >= h.BANK + 2:
             s = 2
-        z[y, x] = s
         c.put(x, y, "leaf", s)
-    for kind, x0, y0 in CLUMPS:
-        rows = KINDS[kind]
-        b = z[min(H - 1, y0 + len(rows) // 2), x0 + len(rows[0]) // 2]
-        b = min(4, max(2, b))
-        stamp(c, x0, y0, rows, {"h": ("leaf", b + 1), "s": ("leaf", max(2, b - 1))},
-              lambda x, y: 0 <= x < W and grass[y, x] and y < h.BANK + 2)
-    for k, ch in enumerate(FRINGE):
-        x = 33 + k
-        y0 = h.lip_of(x)
-        for j in range(int(ch)):
-            if e[y0 + j, x]:
-                c.put(x, y0 + j, "leaf", 2 if j == int(ch) - 1 else 3)
+    for x in range(26, 121):  # the lip, then single blades hanging from it with their shadow under them
+        ch = int(FRINGE[x - 30]) if 30 <= x < 30 + len(FRINGE) else 1
+        y1 = lip(x) + ch
+        for y in range(h.LIP - 4, y1 + 1):
+            if not e[y, x]:
+                continue
+            if y == y1:
+                c.put(x, y, "soil", 1)
+            else:
+                k = y1 - 1 - y
+                c.put(x, y, "leaf", 2 if (k == 0 and ch > 1) or (ch < 2 and k < 2) else 4 if x in FRINGE_LIT and 0 < k < 4 else 3)
+    for x0, y0, rows in BITES:
+        n = len(rows)
+        for dx in range(len(rows[0])):  # a thin shadow under each
+            for dy in range(n):
+                if rows[dy][dx] != "." and e[min(H - 1, y0 + dy + 1), x0 + dx]:
+                    c.put(x0 + dx, y0 + dy + 1, "soil", 1)
+        stamp(c, x0, y0, rows, {"a": ("leaf", 4), "b": ("leaf", 3), "d": ("leaf", 2)})
     for k, ch in enumerate(FOOTING):
         x = 3 + k
         for y in range(h.BANK + 1 - int(ch), h.BANK + 2):
             if m[y, x] and x < 131:
                 c.put(x, y, "leaf", 3 if y < h.BANK else 2)
+        if x < 131:
+            up = int(SHADE[k])
+            for y in range(h.BANK - up, h.BANK + 2):
+                if m[y, x] and (not e[y, x] or c.ramp_at(x, y) in ("leaf", "needle")):
+                    c.put(x, y, "leaf", 2)
+            if up == 0 and m[h.BANK + 2, x] and not e[h.BANK, x]:  # and where the lit grass comes down over it
+                for y in range(h.BANK - 2, h.BANK + 2 + k % 2):
+                    c.put(x, y, "leaf", 3)
+    for tufts, side in ((TUFTS_L, -1), (TUFTS_R, 1)):
+        for y, kind in tufts:
+            if winter and y < 102:
+                continue  # under the snow
+            for n, (dx, dy) in enumerate(TUFT[kind]):
+                xs = np.nonzero(m[y + min(0, dy) if dx == 1 else y])[0]
+                x = (xs[0] if side < 0 else xs[-1]) + side * dx
+                if 1 <= x <= 254:
+                    c.put(x, y + dy, "leaf", (5 if n == 0 and kind > 1 else 4) if side < 0 else 3)
     if winter:
         return
     for x, n in TUFTS:
@@ -219,9 +780,19 @@ STEPS = (0, 0, 3, 4, 1, 1, 5, 5, 2, 0, 0, 4, 6, 3, 1, 1, 5, 2, 0, 3, 3, 6, 1, 0,
          4, 7, 4, 2, 0, 0, 5, 5, 3, 1, 4, 6, 2, 0, 0, 0, 0, 0)
 
 
+UNDER = (4, 5, 5, 3, 2, 4, 6, 6, 5, 3, 3, 4, 2, 5, 7, 6, 4, 4, 3, 5, 6, 3, 2)  # the turf's shade, how deep
+# crumbs and pebbles: x, row, then ramp letter and step (b bark, s soil, p stone)
+CRUMBS = ((41, 116, "b3"), (48, 119, "b4"), (57, 114, "s1"), (64, 116, "b4"), (73, 112, "b3"), (81, 114, "b4"), (84, 119, "s1"),
+          (88, 115, "p3"), (89, 115, "p1"), (95, 116, "b4"), (100, 113, "b3"), (108, 117, "b3"), (54, 127, "b4"), (51, 131, "p3"),
+          (52, 131, "p2"), (52, 132, "s1"), (57, 139, "b3"), (89, 127, "b3"), (92, 133, "b4"), (91, 142, "p3"), (92, 142, "p1"),
+          (94, 137, "s1"), (98, 141, "b4"), (104, 141, "b3"), (112, 138, "b3"), (37, 143, "b4"), (43, 150, "p3"), (44, 150, "p1"),
+          (48, 140, "b4"), (50, 147, "s1"), (30, 140, "b4"), (27, 132, "b4"), (28, 125, "s2"), (55, 152, "b3"), (94, 151, "b3"),
+          (103, 152, "b4"), (111, 141, "s1"), (27, 144, "s1"), (77, 115, "s1"), (68, 114, "b3"))
+
+
 def earth(c, e, fn, winter):
     for y, x in zip(*np.nonzero(e)):
-        k = y - h.lip_of(x)
+        k = y - lip(x)
         s = 3
         x -= STEPS[y - 100]
         if x > along(((104, 99), (124, 98), (156, 104)), y):
@@ -229,7 +800,7 @@ def earth(c, e, fn, winter):
         if x < along(((104, 38), (120, 36), (138, 30), (156, 36)), y):
             s = 4
         x += STEPS[y - 100]
-        if k < 5 + (x * 3 % 7 in (1, 2)):
+        if k < UNDER[x % 23]:
             s = 2 if k > 1 else 1  # under the turf's lip
         c.put(x, y, "soil", s)
     for x0, y0, w, n, s in SLABS:  # each with one corner knocked off
@@ -241,6 +812,9 @@ def earth(c, e, fn, winter):
         for x in range(x0, x1 + 1):
             if e[y, x] and y - h.lip_of(x) > 4:
                 c.put(x, y, "soil", min(s, 3) if x > 101 else s)
+    for x, y, k in CRUMBS:
+        if e[y, x]:
+            c.put(x, y, {"b": "bark", "s": "soil", "p": "stone"}[k[0]], int(k[1]))
     for kind, x0, y0 in STONES:
         rows = STONE[kind]
         n, w = len(rows), len(rows[0])
@@ -283,6 +857,12 @@ DIM2 = ((137, 101, 3), (142, 99, 4), (149, 100, 4), (155, 102, 2), (161, 100, 3)
         (222, 101, 3), (228, 99, 2))
 HIP_R = ((231, 82, 4), (233, 89, 4), (237, 94, 4), (241, 100, 3), (229, 78, 3))
 PLANES = {}
+DONE = []
+
+
+# loose ends past the roof's two side edges: row, length
+RAGS_L = ((80, 1), (84, 1), (85, 2), (90, 1), (94, 2), (95, 1), (99, 1), (102, 2))
+RAGS_R = ((79, 1), (82, 2), (83, 1), (88, 1), (91, 2), (97, 1), (98, 2), (101, 1))
 
 
 def rim(y):
@@ -320,6 +900,11 @@ def thatch(c):
         c.put(xl, y, "thatch", 4 if y < 94 else 3)
         c.put(xr - a, y, "thatch", 2)
         c.put(xr, y, "thatch", 2)
+    for rags, left in ((RAGS_L, True), (RAGS_R, False)):
+        for y, n in rags:
+            for k in range(1, n + 1):
+                x = rim(y) - k if left else 2 * h.BC - rim(y) + k
+                c.put(x, y, "thatch", (5 if y < 92 else 4) if left else 3)
     for y0, n, off in ((86, 4, 3), (93, 5, 4), (99, 4, 3), (90, 3, 6)):  # straw on the lit hip, along its slope
         for y in range(y0, y0 + n):
             c.put(rim(y) + off, y, "thatch", 4)
@@ -394,6 +979,8 @@ def frame(c):
         for x in range(b0, b1 + 1):
             for k, s in enumerate((2, 3, 1)):
                 c.put(x, h.BEAM + 4 + k, "siding", s)
+    for b0, b1 in h.BAYS:
+        back_wall(c, b0, b1)
     posts = ((x0, x0 + 4), (173, 176), (198, 201), (x1 - 4, x1))
     for p0, p1 in posts:
         for y in range(h.BEAM + 4, h.PLINTH):
@@ -410,56 +997,12 @@ def frame(c):
     for x, y, w, n, s in ((179, 120, 5, 1, 4), (180, 121, 5, 2, 4), (188, 129, 7, 1, 4), (187, 130, 9, 2, 4), (183, 125, 2, 1, 6),
                           (192, 126, 3, 1, 6), (180, 138, 4, 1, 4), (190, 139, 5, 2, 4), (185, 141, 2, 1, 6)):
         c.rect(x, y, x + w - 1, y + n - 1, "limewash", s)
-    for k in range(13):  # a corner brace from the post to the plate, gently bowed
+    for k in range(-1, 17):  # a corner brace let into the post and rail below and the plate above, gently bowed
         y = 132 - k
         x = 178 + k + (1 if 3 < k < 10 else 0)
         for j, s in enumerate((5, 3, 3, 1)):
-            if x + j < 198:
+            if 177 <= x + j < 198 and y < 133:
                 c.put(x + j, y, "siding", s)
-
-
-COW_HEAD = (".o........o.",
-            ".ho......oh.",
-            "..hhbbbbhh..",
-            "eeBBbwwbbbee",
-            ".eBBbwwbbbd.",
-            "..BBbwwbbb..",
-            "..BkbwwbkB..",
-            "..BBbwwbbb..",
-            "...BbwwbB...",
-            "..qppppppq..",
-            ".ppnppppnpq.",
-            ".qppppppppq.",
-            "..qqqqqqqq..")
-COWC = {"o": ("limewash", 3), "h": ("limewash", 5), "w": ("cream", 4), "e": ("soil", 3), "d": ("soil", 2), "B": ("soil", 4),
-        "b": ("soil", 3), "k": ("void", 0), "p": ("skin", 4), "q": ("skin", 3), "n": ("skin", 1)}
-COW_BODY = {127: (151, 166), 128: (149, 168), 129: (148, 169), 144: (148, 169), 145: (149, 168), 146: (151, 167), 147: (154, 165)}
-PATCHES = ((149, 127, ("..BBBBBB..", ".BBBBBBBB.", "BBBBBBBBB.", "BBBBBBBBBB", "bbbbbbbbbb", "bbbbbbbbbb", "bbbbbbbbbb", "bbbbbbbbb.",
-                       "bbbbbbbb..", ".bbbbbb...", "..bbb.....")),
-           (161, 131, ("...bbb..", ".bbbbbb.", "bbbbbbb.", "bbbbbbbb", "bbbbbbbb", "bbbbbbbb", ".bbbbbbb", ".bbbbbb.", "..bbbb..", "...bb...")))
-
-
-def cow(c):
-    for lx, s, w in ((152, 1, 2), (164, 1, 2), (148, 3, 3), (166, 3, 3)):  # far legs first, then near
-        c.rect(lx, 144, lx + w - 1, 155, "cream", s)
-        if w == 3:
-            c.rect(lx + 2, 146, lx + 2, 155, "cream", 2)
-        c.rect(lx, 155, lx + w - 1, 156, "bark", 1)
-    for y in range(127, 148):
-        a, b = COW_BODY.get(y, (147, 170))
-        for x in range(a, b + 1):
-            s = 4 if y < 133 and x < 167 else 3 if y < 142 and x < 169 else 2
-            c.put(x, y, "cream", s)
-    for x0, y0, rows in PATCHES:
-        stamp(c, x0, y0, rows, COWC)
-    for y in range(130, 144):  # the tail hangs down the rump
-        c.put(171 if y > 131 else 170, y, "cream", 2)
-    c.rect(170, 143, 171, 147, "soil", 2)
-    for y in range(130, 140):  # the head's shade on the neck
-        for x in (150, 151, 152):
-            if x - 150 < (3 if y > 136 else 2) and c.ramp_at(x, y) in ("soil", "cream"):
-                h.step(c, x, y, -1)
-    stamp(c, 140, 126, COW_HEAD, COWC)
 
 
 HAYC = {**ramp("thatch"), "t": ("thatch", 2)}
@@ -512,17 +1055,89 @@ def hay_bay(c):
     stamp(c, 202, 157, FLOOR, HAYC)
 
 
+# the stall's floor: worn boards under straw, dark at the back (0 to 2 bark, 3 to 5 straw)
+STRAW = (
+    "000000000000110000000000000011000000",
+    "000111000011110001110000111110000111",
+    "111112211111222111111222211111122111",
+    "222211112222221112222222111222221122",
+    "222233322222233332222221122333322222",
+    "333222222333333222233333322222333333",
+    "222333333322223333333222333333332223",
+    "333344433333333222333333344433333222",
+    "333333333444443333333444333332233333",
+    "444433222334444444443333344444444333",
+    "334444444434444443333322444444433344",
+    "444433444445554443444444443334455544",
+    "344445554444433444455443344455544443",
+    "4444334455.444433.44455544.443344445",
+    "33..3333...33....33..3333....333..33",
+)
+FLOORC = {"0": ("bark", 0), "1": ("bark", 1), "2": ("thatch", 2), "3": ("thatch", 3), "4": ("thatch", 4), "5": ("thatch", 5)}
+# loose stalks across it: x, row, run (d down a row, u up a row, - level), step
+STALKS = ((142, 151, "-d--", 5), (154, 149, "--u-", 4), (163, 152, "-u--", 5), (149, 155, "-d", 5), (158, 155, "--", 2), (167, 155, "-d-", 5),
+          (145, 148, "--", 3), (160, 147, "-d", 3))
+# a hay rack on the back wall: s lit slat, t shaded, o its dark inside, straw 3 to 5
+RACK = ("...4...5...4....",
+        ".4.454.445.44.5.",
+        "ssssssssssssssss",
+        "t43s344s433s43.t",
+        ".s34s43s34s43s..",
+        ".t43s34s43s34t..",
+        "..s3.s4s4s.3s...",
+        "..ttttttttttt...",
+        "...4..3...4.....",
+        "..........3.....")
+RACKC = {**FLOORC, "s": ("siding", 4), "t": ("siding", 1)}
+PLANKS = (5, 11, 18, 24, 31)  # joints, from each bay's left side
+GRAIN = ((2, 126, 4), (8, 133, 5), (14, 127, 3), (21, 136, 4), (27, 125, 5), (33, 134, 4), (3, 139, 3), (15, 139, 3), (28, 138, 4))
+LITGRAIN = ((1, 129, 5), (7, 125, 4), (13, 133, 5), (19, 126, 6), (20, 139, 3), (26, 132, 4), (32, 127, 4), (9, 139, 3), (34, 139, 3))
+TOPSHADE = "112012231120132211023112012211322101"  # the arch's shade ends unevenly, a digit a column
+
+
+def back_wall(c, b0, b1):
+    """Planks the light reaches, under a dark band; only the hill script's dark fill is replaced."""
+    dark = {I[("siding", 0)], I[("siding", 1)]}
+    cells = [(x, y) for y in range(h.HEAD, 145) for x in range(b0, b1 + 1) if c.a[y, x] in dark]
+    for x, y in cells:
+        k, d = x - b0, y - 122 - int(TOPSHADE[x - b0])
+        if d < 0 or d < 2 or k in PLANKS:
+            c.put(x, y, "siding", 0 if d < 0 else 1)
+        else:
+            c.put(x, y, "soil", 3 if d > 4 else 2)  # one step up from the old dark fill, duller than the frame
+    ok = set(cells)
+    for run, r, s in ((GRAIN, "siding", 2), (LITGRAIN, "soil", 4)):
+        for k, y0, n in run:
+            for y in range(y0, y0 + n):
+                if (b0 + k, y) in ok and y > 125:
+                    c.put(b0 + k, y, r, s)
+    for k in range(b1 - b0 + 1):  # one rail across
+        for y, s in ((137, 3), (138, 2), (139, 0)):
+            if (b0 + k, y) in ok:
+                c.put(b0 + k, y, "siding", s if k not in (8, 22, 29) or y > 137 else 1)
+
+
 def stall(c, winter):
+    """The left bay: an open, empty stall. The cows are sprites and walk in and out of it."""
     b0, b1 = h.BAYS[0]
-    cow(c)
-    stamp(c, b0, 156, FLOOR, HAYC)
-    c.rect(b0, 158, b1, 158, "thatch", 3)
-    for y0 in (143, 151):  # the rail, as before
-        for k, s in enumerate((5, 3, 1)):
-            c.rect(b0, y0 + k, b1, y0 + k, "siding", s)
-    c.rect(154, 141, 156, h.FOOT, "siding", 3)
-    c.rect(154, 141, 154, h.FOOT, "siding", 5)
-    c.rect(156, 142, 156, h.FOOT, "siding", 1)
+    stamp(c, 147, 127, RACK, RACKC)
+    c.rect(b0, 143, b1, 143, "siding", 1)
+    c.rect(b0, 144, b1, h.FOOT, "thatch", 3)
+    stamp(c, b0, 144, STRAW, FLOORC)
+    for x, y, run, s in STALKS:
+        for ch in run:
+            y += {"d": 1, "u": -1, "-": 0}[ch]
+            c.put(x, min(y, h.FOOT), "thatch", s)
+            x += 1
+    for y in range(h.HEAD + 8, h.FOOT + 1):  # the side walls, splayed a little where they meet the floor
+        wl = 4 if y < 144 else max(0, 4 - (y - 143) // 3)
+        wr = 3 if y < 144 else max(0, 3 - (y - 143) // 4)
+        for k in range(wl):
+            if y > h.HEAD + 9 - k:
+                c.put(b0 + k, y, "siding", 0 if k == wl - 1 or y < 124 else 1)
+        for k in range(wr):
+            if y > h.HEAD + 9 - k:
+                c.put(b1 - k, y, "siding", 1 if y < 126 or k == wr - 1 else 3 if k == 0 and y % 11 < 8 else 2)
 
 
 TROUGH = (".000000000000000000.",
@@ -564,6 +1179,10 @@ DRIFTS = ((15, 111, ("..776.", ".77642", "7642..")), (24, 104, ("..76.", ".7642"
           (119, 94, ("..776..", ".77664.", "664422.")), (52, 88, ("..776...", ".776642.")))
 
 
+# the right flank's snow, row then width in from the hill's edge
+FLANK_R = ((64, 12), (72, 11), (78, 8), (84, 6), (90, 5), (95, 3), (99, 2), (101, 1))
+
+
 def hill_snow(c, m, e):
     for x, y0 in h.TOPS.items():
         if x < 37 or x > 232:
@@ -582,6 +1201,12 @@ def hill_snow(c, m, e):
             x = xs[0] + k
             if x < 38 and c.ramp_at(x, y) == "needle":
                 c.put(x, y, "lawn", 2 if k == n - 1 or y == 102 else 4 if k == n - 2 else 7)
+    for y in range(64, 102):
+        x1 = max(x for x, t in h.TOPS.items() if t <= y)
+        n = int(round(along(FLANK_R, y))) + STEPS[y - 60] // 4
+        for k in range(n):
+            if c.ramp_at(x1 - k, y) == "needle":
+                c.put(x1 - k, y, "lawn", 0 if k == n - 1 else 1 if k == n - 2 or y > 98 else 2 if k > 2 else 4)
     for x0, y0, rows in DRIFTS:
         stamp(c, x0, y0, rows, ramp("lawn"), lambda x, y: c.ramp_at(x, y) == "needle")
     for x in (22, 23, 24, 29, 30, 31, 32, 41, 42, 47, 48, 49, 97, 98, 103, 104, 105, 111, 112, 116, 117, 118):
@@ -644,6 +1269,41 @@ def roof_snow(c, plane, rhip, gm):
 CHIM_FOOT = "0121002110"  # grass against the chimney's foot, one digit a column from x 100
 
 
+PUFFS = ((106, 60, 2), (107, 57, 3), (105, 54, 2), (106, 51, 3), (108, 48, 2), (110, 45, 2))  # smoke: x, row, length
+# the hill's snow dips behind the byre's ridge: rows 66 to 69, runs of "step x length" from x 147
+DIP = {66: "......4444....44444444.......444444......44444444.....4444444.......44444..........",
+       67: "..4444444444444422224444..444444224444444444222444444444422444444..44444444444.....",
+       68: ".42222444222222222222222444422222222222244222222222222222222222244422222222222442..",
+       69: "1100122110000112100011122110000011221100001112210001100221110000112211000011220010."}
+FOOT_L = ("33432033", "33322032", "22221021", "11111111", "33124332", "22133322", "21122221", "00000000")
+FOOT_R = ("32034333", "22033322", "21022221", "11111111", "34332132", "33322122", "22221121", "00000000")
+FOOT_GRASS = {False: ((130, 2, 3), (131, 4, 4), (133, 1, 3), (136, 2, 3), (238, 1, 3), (242, 2, 3), (244, 4, 3)),
+              True: ((130, 2, 3), (131, 3, 4), (243, 2, 3), (244, 3, 3))}
+
+
+def ridge_dip(c):
+    for y, run in DIP.items():
+        for k, ch in enumerate(run):
+            if ch != "." and (c.ramp_at(147 + k, y) == "lawn" or y == 69):
+                c.put(147 + k, y, "lawn", int(ch))
+
+
+def footing(c, winter):
+    """The wall's end stones, square to the ground; only a few blades stand before them."""
+    for x0, rows in ((130, FOOT_L), (237, FOOT_R)):
+        stamp(c, x0, h.PLINTH, rows, ramp("stone"))
+        for k in range(8):
+            if winter and k not in (2, 6):
+                c.put(x0 + k, h.PLINTH, "lawn", 7 if k % 4 else 2)
+            c.put(x0 + k, h.FOOT + 1, "stone", 0)
+        x = x0 - 1 if x0 < h.BC else x0 + 8
+        for y in range(h.PLINTH, h.FOOT + 1):
+            c.put(x, y, "stone", 0)
+    for x, n, s in FOOT_GRASS[winter]:
+        for y in range(h.FOOT + 1 - n, h.FOOT + 1):
+            c.put(x, y, "leaf", s if y > h.FOOT + 1 - n or n < 3 else s + (s < 4))
+
+
 def finish(a, winter):
     c = h.br.Canvas(W, H, 1)
     c.a = a
@@ -661,9 +1321,13 @@ def finish(a, winter):
             c.put(x0 - 1 + k, y, "leaf", 3 if k < 8 else 2)
     if winter:
         stamp(c, x0 - 3, bot - 1, (".77..........", ".7764........", "77776........", "476642.4..6.."), ramp("lawn"))
-        for y, x in zip(*np.nonzero(a)):
-            if px.RAMP_OF[a[y, x]] == "wool":
-                c.put(x, y, "lawn", 0 if px.STEP_OF[a[y, x]] == 4 else 1)
+        ridge_dip(c)
+    footing(c, winter)
+    for x, y, n in PUFFS:
+        for k in range(n):
+            c.put(x + k, y, "wool", (3 if k else 4) if winter else (4 if k else 5))
+            if winter and n > 2 and 0 < k:
+                c.put(x + k, y + 1, "wool", 2)
     return c.a
 
 
@@ -682,6 +1346,49 @@ BALE_PROP = (".65666t6666666t6555.",
              ".33322t2233322t2222.")
 
 
+CHURN = ("................",
+         "......iiii......",
+         ".....immlki.....",
+         "......ikki......",
+         "...iiiiiiiiii...",
+         "..immmmllllkki..",
+         "..ijkkkkkkkjji..",
+         "...iiiiiiiiii...",
+         "....imlllki.....",
+         "...iimlllkii....",
+         "..i.imlllki.i...",
+         "..i.imlllki.i...",
+         "..i.imlllki.i...",
+         "...iimlllkii....",
+         "...immllllkki...",
+         "..immlllllkkki..",
+         "..imlllllllkki..",
+         ".immllllllllkki.",
+         ".ijkkkkkkkkkjji.",
+         ".immllllllllkki.",
+         ".imlmlllllllkki.",
+         ".imlmlllllllkki.",
+         ".imlmlllllllkki.",
+         ".imlmlllllllkki.",
+         ".imllllllllkkki.",
+         ".imllllllllkkki.",
+         ".imllllllllkkki.",
+         ".imllllllllkkki.",
+         ".ijkkkkkkkkkjji.",
+         ".imllllllllkkki.",
+         ".ijkkkkkkkjjjji.",
+         "..iiiiiiiiiiii..")
+EAR = ("......s.......",
+       "......as......",
+       "....s.ab.s....",
+       "....ba.aab....",
+       ".....baab.....",
+       "....s.ab.s....",
+       "....ba.aab....",
+       ".....baab.....",
+       "......ab......")
+
+
 def overlays():
     for name in ("farmstead-door-shut.png", "farmstead-door-open.png"):
         path = os.path.join(HERE, name)
@@ -694,6 +1401,13 @@ def overlays():
     path = os.path.join(HERE, "farmstead-props.png")
     a = px.read_indexed(path)
     a[:, 24:48] = 0
+    a[:, 48:64] = 0
+    c = h.br.Canvas(64, 32, 1)
+    stamp(c, 48, 0, CHURN, {"i": ("stone", 0), "j": ("stone", 1), "k": ("stone", 2), "l": ("stone", 3), "m": ("stone", 4)})
+    c.rect(3, 6, 20, 14, "limewash", 4)
+    stamp(c, 5, 6, EAR, {"a": ("gold", 2), "b": ("gold", 3), "s": ("gold", 3)})
+    a[:, 48:64] = c.a[:, 48:64]
+    a[6:15, 3:21] = c.a[6:15, 3:21]
     c = h.br.Canvas(24, 32, 1)
     stamp(c, 2, 18, BALE_PROP, HAYC)
     solid = c.a != 0
@@ -712,10 +1426,15 @@ def overlays():
 def main():
     if FROZEN and "--force" not in sys.argv:
         sys.exit("farmstead.png exists; it is the source now (use --force to reapply the hand pass)")
-    for part in (turf, earth, thatch, gable, frame, cow, hay_bay, stall, trough, hill_snow, roof_snow):
+    for part in (turf, earth, thatch, gable, frame, hay_bay, stall, trough, patch_mask, hill_snow, roof_snow):
         setattr(h, part.__name__, part)
+    put = h.br.Canvas.put
+    h.br.Canvas.put = lambda c, x, y, r, s: None if r == "wool" and not DONE else put(c, x, y, r, s)  # no thin wisp
     for name, winter in (("farmstead.png", False), ("farmstead-winter.png", True)):
-        px.write_indexed(finish(h.build(winter), winter), os.path.join(HERE, name))
+        DONE.clear()
+        a = h.build(winter)
+        DONE.append(name)  # from here the puffs may be drawn
+        px.write_indexed(finish(a, winter), os.path.join(HERE, name))
         print("wrote", name)
     overlays()
 
