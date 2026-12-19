@@ -296,7 +296,7 @@ The owner agreed to a new shape instead of another polish pass, and asked for th
 - **One long, low hill.** Turf runs to the ground on the left flank, over the home, and down behind the byre roof, so the byre looks dug into the same bank. No separate lobe over the byre, no zigzag seam.
 - **Home:** earth shows only as a patch round the red door, as on the gardener's burrow; two larger windows with heavy stone rings, level with each other; stones in a few groups, not scattered; a shorter chimney on the hill, not at its edge.
 - **Byre:** built like the approved barn: its deep thatch with a soft outline, thick eave, oak frame, limewash and rubble stone footing.
-- **No drawn cow** (owner, later the same day: a drawn one looks static). The left bay is an empty open stall, and two live cows walk around outside. Where they walk (fenced yard or loose) is still open.
+- **No drawn cow** (owner, later the same day: a drawn one looks static). The left bay is an empty open stall, and two live cows walk around outside. They walk in a fenced yard in front of the byre (see "Farmstead yard").
 - **Hay** duller, so the red door stays the brightest thing.
 - **Unchanged:** the 16 by 8 lot, the 256 by 160 canvas, the red door's place, map door (90, 22), the byre open with no overlay, props clear of every opening.
 
@@ -341,3 +341,14 @@ An independent review found seven faults; all were fixed in the placement lists 
 Weak spots: the mid green clumps in the lit crown are still close in size; the hanging blades are shorter and less massed than the gardener's; the planks are brown, between the old dark fill and the oak frame, so the stall stays dim beside the limewash; the churn's handles are thin and hard to see at 1x.
 
 Model: Opus, medium
+
+## Farmstead yard (owner, 2026-12-19c)
+
+The owner chose a fenced yard in front of the byre, as at the Stardew ranch (owner's screenshot: open archways onto a dirt yard, a fence between it and the shop path, two cows loose in it). Forest map coordinates:
+
+- **Yard:** inside x 95 to 107, y 23 to 28 (13 by 6). Trodden earth with an uneven edge, running up to the byre's open left stall (x 95 and 96), grass toward the corners.
+- **Fence:** x 94 from y 23 to 29, along y 29 to x 108, and up x 108 to the north-east paddock (x 103 to 108, y 16 to 22), whose bottom rail closes the top. One fence tile at (102, 22) closes the gap beside the house. The player cannot enter; it is scenery.
+- **Lane:** from x 95 to 97 to x 91 to 93, y 23 to 34, reaching the red door's entry (90, 23). The old lane and the road stub east of x 93 go back to grass.
+- **Paddocks:** the lower right one (x 101 to 106, y 26 to 32) goes. The west one and the north-east one stay.
+- **Dressing** (hay by the fence, hoof marks, grass tufts) comes with the building's art in game (O6).
+- **Cows:** none yet. Two cows with two coats come with the farm animal pass (`PRIORITIES.md` item 6b): they walk, graze and rest, and are in by night, in rain and in winter.
