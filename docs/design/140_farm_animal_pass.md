@@ -1,0 +1,83 @@
+# 140 Farm animal pass
+
+Status: **rulings settled with the owner, 2026-12-19f.** Not built. `PRIORITIES.md` item 6b.
+Changes the care rules of note 23 (the per-animal Let out goes, the animal gate comes in).
+
+## What there is today
+
+- `src/scenes/art-animals.ts`: one still frame per species painted from letter grids in code,
+  all young share one chick (`animal-baby`). The horse (`steed`) is in the same file.
+- Inside the coop and barn the animals stand on fixed slots (`animalSlots`).
+- Let out is a button per animal in the coop or barn menu (`letOut`, `bringIn`). A let out animal
+  is not drawn anywhere: the farm map shows nothing. The building picture shows its gate open while
+  any animal is out (`buildingOpen`, note 137 ruling 4).
+- The farmstead yard (note 138, forest x 95 to 107, y 23 to 28) is built and fenced, with no cows.
+
+## Rulings (owner, 2026-12-19f)
+
+1. **Sizes (Stardew, from memory, SC-253).** Coop animals (chicken, duck, rabbit) in 16 by 16
+   cells; barn animals (cow, goat, sheep, pig) in 32 by 32 cells, the body about 26 to 30 px long.
+   Young in the same cell as their adult, drawn smaller.
+2. **Poses (Stardew, from memory, SC-253).** A walk of 4 frames facing down, right and up (left is
+   the right frames mirrored), a head-down graze or eat, and a lying sleep. The sheep also has a
+   shorn coat for the days after its wool is taken.
+3. **Young and coats (Stardew, from memory, SC-254).** Every species gets its own young (same pose
+   set). Chickens and cows come in white or brown; the other species have one coat. Proposed: the
+   coat is picked at random when the animal is bought or hatched and saved on it. Stardew's blue
+   chicken and the secret animals stay out (note 23).
+4. **The animal gate (Stardew, from memory, SC-255).** Each coop and barn has one gate state, open
+   or shut, saved per building. Using the animal gate on the building's outside opens or shuts it.
+   The per-animal Let out and Bring in buttons go. With the gate open, on a fair day from spring to
+   fall (the same weather and season rules as `letOutProblem` today), every animal walks out on its
+   own in the morning.
+5. **Evening.** From about 6 pm every animal that is out walks back in on its own. Note 23's
+   sleeps-outside cost (mood and the next day's product) then only hits an animal shut out by the
+   player or unable to reach the gate. Stardew's evening rule is unchecked (SC-255).
+6. **Roaming (Stardew, from memory, SC-255).** Out animals wander the whole farm map. Fences,
+   buildings, placed things, water and crops block them, so they never trample or eat a crop. Being
+   out counts as grazed (`grazed`), as today, until grass tiles exist (note 23 open item).
+7. **Farmstead cows (note 138).** Two cows, one white and one brown, walk, graze and rest in the
+   farmstead yard by day. They are in the byre by night, in rain and in winter (not drawn). They
+   belong to the keeper: no menu, no products, not in the save.
+
+## Proposed with the rulings (not objected)
+
+- **Indoors:** animals wander the coop or barn floor by day and sleep at night, instead of the
+  fixed slots. The slots stay as each animal's sleeping spot, so the product and feeding code is
+  unchanged.
+- **Moving:** a slow walk (about the pet's 22 px a second), a pause or graze between walks, tile
+  paths on the walk grid. Wandering is drawing only: it runs in the scene, not in the saved state,
+  as the pet does (`farm-pet.ts`). Where an animal stands outside is not saved; on load an out
+  animal starts near its building's gate.
+- **Petting outside:** an out animal can be petted where it stands, as indoors.
+- **The gate picture:** `buildingOpen` follows the gate state, not "any animal out".
+- **A shut gate with animals out:** they stay out and sleep outside (note 23); they never walk
+  through a shut gate. Rain that starts mid-day sends them home early (proposed; Stardew unchecked).
+- **Two players (M4):** the gate is shared farm state; wandering runs on the host.
+- **Save change:** the old per-animal `outside` flag maps to the gate (open if any animal of the
+  building was out) and then only means "out right now".
+- **The horse is not in this pass.** It keeps its stand-in until its own item (note 137 F3tb size).
+
+## Art method (memories: references first, shape pass, hand marks round)
+
+1. Reference shots of Stardew's farm animals from the owner's save (method in
+   `docs/stardew-rules.md`: driven by xdotool, git-ignored folder), study only, no sampled pixels.
+2. Sheets in `art-source/animals/`, one PNG per species and coat (young in the same sheet), seeded,
+   then a shape pass, an independent review with fixes, and the hand placed marks round, in two
+   batches: coop (chicken, duck, rabbit) and barn (cow, goat, sheep, pig). Coats are recolours of a
+   ramp, kept in `src/content/animal-coats.json` like the pet's.
+3. Review images show each animal beside a person and with the game's ground shadow.
+
+## Build packages (one item each, Sonnet, medium)
+
+- **A1 rules:** gate state, morning walk out, dusk walk in, menu buttons gone, save change, tests.
+- **A2 art, coop batch** and **A3 art, barn batch** (the method above, with the owner's look after
+  each).
+- **A4 hook-up:** sheets exported (`npm run art:export`), walk and graze frames in game, wandering
+  indoors and on the farm with paths around crops, petting outside, the gate picture.
+- **A5 farmstead cows:** yard wandering, byre hide by night, rain and winter.
+
+## Open
+
+- Whether the bought animal's coat is picked by the player or at random (proposed random).
+- The time of the morning walk out (proposed: on waking, staggered over the first game hour).
