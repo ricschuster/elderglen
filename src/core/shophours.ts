@@ -29,16 +29,23 @@ const COUNTERS: Record<string, string> = {
   "hermit-tower:furn-stand-wizard": "hermit-corner",
 };
 
-/** A Hearthwell lot's exit id to the shop whose door hours it keeps. */
+/**
+ * A shop door's map and exit id to the shop whose hours it keeps: the eight
+ * Hearthwell lots and the four outlying shops (note 139 ruling 1).
+ */
 const DOORS: Record<string, string> = {
-  "general-store": "store",
-  smithy: "smithy",
-  sawmill: "sawmill",
-  hatter: "hatter",
-  library: "library",
-  healer: "healer",
-  inn: "inn",
-  outpost: "outpost",
+  "hearthwell:general-store": "store",
+  "hearthwell:smithy": "smithy",
+  "hearthwell:sawmill": "sawmill",
+  "hearthwell:hatter": "hatter",
+  "hearthwell:library": "library",
+  "hearthwell:healer": "healer",
+  "hearthwell:inn": "inn",
+  "hearthwell:outpost": "outpost",
+  "delta:fisher": "delta-fisher",
+  "forest:farmstead": "farmstead",
+  "delta:elf": "beach-stall",
+  "mountain:forge": "forge",
 };
 
 /** The shop whose hours a counter keeps, if any. */
@@ -88,13 +95,34 @@ export function counterShutLine(
   return !state || state === "open" ? "" : shutLine(g, id, state);
 }
 
-/** Why a Hearthwell shop door cannot be opened now ("" when it can). */
-export function doorShutLine(g: GameState, exitId: string): string {
-  const id = DOORS[exitId];
+/** Why a shop door cannot be opened now ("" when it can, or when it is no shop door). */
+export function doorShutLine(
+  g: GameState,
+  mapId: string,
+  exitId: string,
+): string {
+  const id = DOORS[`${mapId}:${exitId}`];
   if (!id) return "";
   const state = stateOf(g, id);
   return !state || state !== "closed" ? "" : shutLine(g, id, state);
 }
 
-/** The shop a Hearthwell door belongs to, if any. */
-export const doorShopId = (exitId: string): string | undefined => DOORS[exitId];
+/** The shop a door belongs to, if it is a shop door. */
+export const doorShopId = (mapId: string, exitId: string): string | undefined =>
+  DOORS[`${mapId}:${exitId}`];
+
+/**
+ * Whether a shop door stands open now (counter open, or only the door open):
+ * walked through without a click (note 139 ruling 2). Undefined when the exit
+ * is not a shop door.
+ */
+export function shopDoorOpen(
+  g: GameState,
+  mapId: string,
+  exitId: string,
+): boolean | undefined {
+  const id = DOORS[`${mapId}:${exitId}`];
+  if (!id) return undefined;
+  const state = stateOf(g, id);
+  return !!state && state !== "closed";
+}

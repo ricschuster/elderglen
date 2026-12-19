@@ -202,7 +202,12 @@ import {
   wallpaperRect,
 } from "../core/interior-shell";
 import { coveringKey, floorSource, wallSource } from "../core/coverings";
-import { counterShutLine, doorShopId, doorShutLine } from "../core/shophours";
+import {
+  counterShutLine,
+  doorShopId,
+  doorShutLine,
+  shopDoorOpen,
+} from "../core/shophours";
 import { FURN_STAND_STOCK } from "../core/furniturecorners";
 
 import { traderProblem } from "../core/trader";
@@ -1682,7 +1687,7 @@ export class FarmScene extends Phaser.Scene {
   /**
    * True for an exit you walk onto: one on the map edge that is three or more
    * tiles wide (open land), or any edge exit inside a building, or its door (leaving).
-   * Going into a building still needs the door opened (click or Action).
+   * Going into a building still needs the door opened (click or Action), except an open shop door (note 139).
    */
   private isWalkThrough(e: Exit): boolean {
     const edge =
@@ -1693,6 +1698,9 @@ export class FarmScene extends Phaser.Scene {
     // Rebuilt interiors keep their door a tile inside the walls, so the way out is the exit named "door".
     // The farm house's cellar doorway is walked through the same way (owner, 2026-12-13).
     if (!this.outdoorWorld && (e.id === "door" || e.id === "cellar"))
+      return true;
+    // An open shop door is walked through, no click (note 139 ruling 2); a shut one still needs the click.
+    if (this.outdoorWorld && shopDoorOpen(this.state, this.mapId, e.id))
       return true;
     return edge && (!this.outdoorWorld || Math.max(e.w, e.h) >= 3);
   }
@@ -2143,10 +2151,9 @@ export class FarmScene extends Phaser.Scene {
     if (!exit) return false;
     // The Larder may have been finished at the hall since the last morning.
     this.refreshHolds();
-    const doorShut =
-      this.mapId === "hearthwell" ? doorShutLine(this.state, exit.id) : "";
-    if (!doorShut && this.mapId === "hearthwell") {
-      const sid = doorShopId(exit.id);
+    const doorShut = doorShutLine(this.state, this.mapId, exit.id);
+    if (!doorShut) {
+      const sid = doorShopId(this.mapId, exit.id);
       if (sid) this.state.guide.visitShop(sid);
     }
     if (doorShut) {

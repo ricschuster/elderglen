@@ -117,7 +117,7 @@
       "keeper": "korvi",
       "open": "9:00",
       "close": "19:00",
-      "doorClose": null,
+      "doorClose": "20:00",
       "closedDay": null,
       "rainOpen": false,
       "dailyAfterHall": false
@@ -128,7 +128,7 @@
       "keeper": "thalwen",
       "open": "10:00",
       "close": "18:00",
-      "doorClose": null,
+      "doorClose": "20:00",
       "closedDay": null,
       "rainOpen": false,
       "dailyAfterHall": false

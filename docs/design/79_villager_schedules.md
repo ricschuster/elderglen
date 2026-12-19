@@ -81,6 +81,9 @@ after the Community Center. Rules, each the Stardew way (owner):
    closed day. The Mountain forge, the Beach elf's stall and the Quarry dwarf
    are open daily with long hours, and stand at the counter by their route.
 
+The four outlying shop doors (fisher's hut, farmstead, elf house, forge hut) lock by these
+times like the Hearthwell ones, and an open shop door is walked through with no click (note 139).
+
 Draft table (numbers are placeholders, changed in data, not code):
 
 | Place | Counter | Door open until | Closed | Opens in rain |
@@ -95,8 +98,8 @@ Draft table (numbers are placeholders, changed in data, not code):
 | Outpost post counter | 8:00 to 18:00 | 20:00 | Sunday | no |
 | Forest farmstead | 9:00 to 16:00 | 18:00 | Monday | yes |
 | Delta fisher | 9:00 to 17:00 | 17:00 | Saturday | yes |
-| Mountain forge | 9:00 to 19:00 | none | daily | n/a |
-| Beach elf's stall | 10:00 to 18:00 | none | daily | n/a |
+| Mountain forge | 9:00 to 19:00 | 20:00 | daily | n/a |
+| Beach elf's stall | 10:00 to 18:00 | 20:00 | daily | n/a |
 | Quarry dwarf | 8:00 to 20:00 | none | daily | n/a |
 
 The Long Table has no fixed hours: the reeve opens it for hall business. Closed
