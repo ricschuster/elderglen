@@ -296,6 +296,16 @@ BUILDINGS = [
     # BG2: redrawn 128 by 128 (standing room, ruling 6), anchored at the door's foot step (72, 127);
     # winter sibling by source().
     ("burrow-gardener-spring", "objects/burrow-gardener.png", (72, 127)),
+    # Note 138 O6 P1: the seven outlying buildings (O2 to O5), each anchored at the door's foot
+    # (the door column's centre x, the bottom row); the base picture is the summer one, the
+    # winter sibling comes by source(). Door overlays and props are a later package.
+    ("fisher-hut-spring", "objects/fisher-hut.png", (72, 143)),
+    ("farmstead-spring", "objects/farmstead.png", (72, 159)),
+    ("beach-elf-house-spring", "objects/beach-elf-house.png", (56, 127)),
+    ("forge-hut-spring", "objects/forge-hut.png", (56, 149)),
+    ("hermit-tower-spring", "objects/hermit-tower.png", (56, 199)),
+    ("mine-mouth-spring", "objects/mine-mouth.png", (40, 95)),
+    ("quarry-tent-spring", "objects/quarry-tent.png", (24, 63)),
     # Note 126 SQ1: the square's props (well-seed.py, stall-seed.py, fence-square-seed.py),
     # each anchored at its bottom centre; the fence pieces are 16 by 24 and tile left, mid, right.
     ("well-spring", "objects/well.png", (16, 39)),
