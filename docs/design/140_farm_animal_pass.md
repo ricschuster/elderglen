@@ -1,0 +1,249 @@
+# 140 Farm animal pass
+
+Status: **rulings settled with the owner, 2026-12-19f.** Not built. `PRIORITIES.md` item 6b.
+Changes the care rules of note 23 (the per-animal Let out goes, the animal gate comes in).
+
+## What there is today
+
+- `src/scenes/art-animals.ts`: one still frame per species painted from letter grids in code,
+  all young share one chick (`animal-baby`). The horse (`steed`) is in the same file.
+- Inside the coop and barn the animals stand on fixed slots (`animalSlots`).
+- Let out is a button per animal in the coop or barn menu (`letOut`, `bringIn`). A let out animal
+  is not drawn anywhere: the farm map shows nothing. The building picture shows its gate open while
+  any animal is out (`buildingOpen`, note 137 ruling 4).
+- The farmstead yard (note 138, forest x 95 to 107, y 23 to 28) is built and fenced, with no cows.
+
+## Rulings (owner, 2026-12-19f)
+
+1. **Sizes (Stardew, from memory, SC-253).** Coop animals (chicken, duck, rabbit) in 16 by 16
+   cells; barn animals (cow, goat, sheep, pig) in 32 by 32 cells, the body about 26 to 30 px long.
+   Young in the same cell as their adult, drawn smaller.
+2. **Poses (Stardew, from memory, SC-253).** A walk of 4 frames facing down, right and up (left is
+   the right frames mirrored), a head-down graze or eat, and a lying sleep. The sheep also has a
+   shorn coat for the days after its wool is taken.
+3. **Young and coats (Stardew, from memory, SC-254).** Every species gets its own young (same pose
+   set). Chickens and cows come in white or brown; the other species have one coat. Proposed: the
+   coat is picked at random when the animal is bought or hatched and saved on it. Stardew's blue
+   chicken and the secret animals stay out (note 23).
+4. **The animal gate (Stardew, from memory, SC-255).** Each coop and barn has one gate state, open
+   or shut, saved per building. Using the animal gate on the building's outside opens or shuts it.
+   The per-animal Let out and Bring in buttons go. With the gate open, on a fair day from spring to
+   fall (the same weather and season rules as `letOutProblem` today), every animal walks out on its
+   own in the morning.
+5. **Evening.** From about 6 pm every animal that is out walks back in on its own. Note 23's
+   sleeps-outside cost (mood and the next day's product) then only hits an animal shut out by the
+   player or unable to reach the gate. Stardew's evening rule is unchecked (SC-255).
+6. **Roaming (Stardew, from memory, SC-255).** Out animals wander the whole farm map. Fences,
+   buildings, placed things, water and crops block them, so they never trample or eat a crop. Being
+   out counts as grazed (`grazed`), as today, until grass tiles exist (note 23 open item).
+7. **Farmstead cows (note 138).** Two cows, one white and one brown, walk, graze and rest in the
+   farmstead yard by day. They are in the byre by night, in rain and in winter (not drawn). They
+   belong to the keeper: no menu, no products, not in the save.
+
+## Proposed with the rulings (not objected)
+
+- **Indoors:** animals wander the coop or barn floor by day and sleep at night, instead of the
+  fixed slots. The slots stay as each animal's sleeping spot, so the product and feeding code is
+  unchanged.
+- **Moving:** a slow walk (about the pet's 22 px a second), a pause or graze between walks, tile
+  paths on the walk grid. Wandering is drawing only: it runs in the scene, not in the saved state,
+  as the pet does (`farm-pet.ts`). Where an animal stands outside is not saved; on load an out
+  animal starts near its building's gate.
+- **Petting outside:** an out animal can be petted where it stands, as indoors.
+- **The gate picture:** `buildingOpen` follows the gate state, not "any animal out".
+- **A shut gate with animals out:** they stay out and sleep outside (note 23); they never walk
+  through a shut gate. Rain that starts mid-day sends them home early (proposed; Stardew unchecked).
+- **Two players (M4):** the gate is shared farm state; wandering runs on the host.
+- **Save change:** the old per-animal `outside` flag maps to the gate (open if any animal of the
+  building was out) and then only means "out right now".
+- **The horse is not in this pass.** It keeps its stand-in until its own item (note 137 F3tb size).
+
+## Reference shots (2026-12-19f)
+
+Taken by Claude from the Seppal save (spring 18, year 4, sunny) with the animal doors set open
+and one young per species set by editing a copy of the save; the save was restored from
+`~/stardew-backup-Seppal_355928575-2026-12-19f` after. 261 frames at 4x zoom, one every 3 s, 6 am
+to 11:50 pm, in the git-ignored `docs/reference/stardew/screenshots/animals/` (`day_0000` to
+`day_0260`): the farm by day, the coop from about 9:50 pm, the barn from about 11:40 pm. Study
+only, no sampled pixels.
+
+What the frames show (they feed SC-253 to SC-255):
+
+- With the doors open at the start of the day, the animals were already out by 6:10 am and kept
+  walking out over the first hour.
+- By afternoon they were spread wide over the open farm, well away from their buildings.
+- At 5:40 pm most were still out; by 6:10 pm nearly all were back inside, with one or two
+  stragglers until about 7:20 pm. Whether they walk in or vanish is not clear at one frame per 30
+  game minutes.
+- At night they lie or stand at loose spots across the floor (not in a row at the feeding bench),
+  many with a sleep bubble.
+- Sizes and poses are to be measured from the frames in steps A2 and A3.
+
+## Art method (memories: references first, shape pass, hand marks round)
+
+1. Reference shots of Stardew's farm animals from the owner's save (method in
+   `docs/stardew-rules.md`: driven by xdotool, git-ignored folder), study only, no sampled pixels.
+2. Sheets in `art-source/animals/`, one PNG per species and coat (young in the same sheet), seeded,
+   then a shape pass, an independent review with fixes, and the hand placed marks round, in two
+   batches: coop (chicken, duck, rabbit) and barn (cow, goat, sheep, pig). Coats are recolours of a
+   ramp, kept in `src/content/animal-coats.json` like the pet's.
+3. Review images show each animal beside a person and with the game's ground shadow.
+
+## Build packages (one item each, Sonnet, medium)
+
+- **A1 rules:** gate state, morning walk out, dusk walk in, menu buttons gone, save change, tests.
+- **A2 art, coop batch** and **A3 art, barn batch** (the method above, with the owner's look after
+  each).
+- **A4 hook-up:** sheets exported (`npm run art:export`), walk and graze frames in game, wandering
+  indoors and on the farm with paths around crops, petting outside, the gate picture.
+- **A5 farmstead cows:** yard wandering, byre hide by night, rain and winter.
+
+## Open
+
+- Whether the bought animal's coat is picked by the player or at random (proposed random).
+- The time of the morning walk out (proposed: on waking, staggered over the first game hour).
+
+## Built: A2a coop seed (2026-12-19)
+
+- **Files:** `art-source/animals/animal-seed.py` (seed, `FROZEN = False`; set True after the shape
+  pass), `art-source/animals/review.py`, six indexed sheets `chicken.png`, `chicken-young.png`,
+  `duck.png`, `duck-young.png`, `rabbit.png`, `rabbit-young.png` (64 by 80), and
+  `src/content/animal-coats.json`. Review image: `art-source/build/review/a2-coop-seed.png` (git-ignored).
+  No export and no game hook-up yet (package A4).
+- **Layout (every sheet, 16 by 16 cells):** row 0 walk down 0 to 3; row 1 walk right 0 to 3 (left is
+  the mirror); row 2 walk up 0 to 3; row 3 graze down 0, graze down 1, graze right 0, graze right 1;
+  row 4 sleep 0, sleep 1 (swells 1 px), two spare cells. Walk frames 0 and 2 stand, 1 and 3 step
+  (chicken and duck drop the body 1 row, the rabbit hops up 1 row). Feet on row 15 when standing.
+- **Colour:** main feather or fur on the `wool` ramp; fixed: eyes, beaks and feet (amber, gold),
+  combs and wattles (fruit), the drake's green head (leaf), white parts (linen), rabbit ears and
+  nose (blossom).
+- **Coats:** chicken `#ece6d6` (white) and `#9a5a32` (brown); duck `#a89070` (mallard brown, green
+  head fixed); rabbit `#9a8670` (grey-brown, my pick). The young have their own keys
+  (`chicken-young`, `duck-young`, `rabbit-young`: chick yellow or brown, duckling yellow, bunny
+  light grey-brown), so a chick is not the adult's colour.
+- **Weak spots for the shape pass:** the adult graze right frames (head and neck pasted over the
+  chest, body shifted 1 px left, tail loses a column); the rabbit graze right (head ellipse and ears
+  read as a lump); graze down frames (head shifted onto the body, no neck); the sleep mounds (plain
+  ellipses, head tuck and wing not drawn, breathing is only the top edge); the young are
+  ellipse built, so round and generic, the chick and duckling differ only by beak; the rabbit side
+  view (ears, white tail sticking out of the cell edge, hind leg); the up views (tails are a few
+  pixels, the duck and chicken back look like the front without a face); the walk legs (only a
+  step swap, no real stride); outlines are the main ramp's darkest step, so beaks and comb have
+  no dark edge.
+
+## Built: A2b coop shape pass (2026-12-19)
+
+- **Files:** the six sheets in `art-source/animals/` redrawn by hand with `px` (grids typed per
+  cell, judged at 8x), now the source; `animal-seed.py` is `FROZEN = True` and refuses to run.
+  `review.py` writes `art-source/build/review/a2-coop-shape.png` (name as an optional argument)
+  and has a new row: the person, the approved cat and dog, then every adult and young (down and
+  right) at 4x on the game's ground shadow. Layout, coats and the `wool` ramp rule unchanged.
+- **Chicken:** plump three-quarter body with the top of the back lit, tail feathers up at the back,
+  serrated comb, beak and wattle with dark edges. Side walk has contact and passing frames (legs
+  apart, then together with the body up 1 px). Back view: head behind, tail fan rising in front.
+  Graze: neck and head down to the ground, beak 1 px lower in frame 1 (peck); sleep: a sitting
+  mound, head drawn into the shoulders.
+- **Duck:** low body wider than tall, green head, white neck ring, flat orange bill with dark edges
+  (wide from the front, long from the side), tail up, dark curl on the back view. Graze: head
+  down dabbling (bill into the grass in frame 1); sleep: low body with the head turned back on it.
+- **Rabbit:** crouched round body with haunch and thigh line, short front paw, long upright ears
+  with pink insides, white scut. Side walk is a hop: crouch, stretch in the air, land on the front
+  paws with the haunch up, crouch. Down and up views: a bun with the head on top, no legs, hopping
+  up 2 and 1 px. Graze: head down, ears laid back; sleep: a loaf with the ears flat.
+- **Young:** chick (round fluff, tiny beak), duckling (wider, flat bill, longer low side body with a
+  tail point), kit (round bun, big ears, no legs). Told apart at 1x in the review row.
+- **Weak spots for the independent review:** the chicken side wing is a plain panel; the duck back
+  view is a broad flat block; the rabbit side frames are ellipse built under the hand details, so
+  the hop's stretch frame is thin; the young walk is a body bob with foot changes, not a stride, and
+  the kit's walk is only a bounce; the young graze side frames (head pasted low at the front) and
+  the young sleep frames are still ellipse built; outlines are the coat's darkest step everywhere
+  (like the pets), so the brown chicken's outline is warm; `px lint` lists 350 outline pixels not
+  on step 0 or 1 (feet, beaks and white marks touching transparency), left on purpose.
+
+## Built: A2c coop review (2026-12-19)
+
+Independent review of the six A2b sheets, crop by crop at 8x and as a player sees them at 4x
+beside the person and the pets. Review image: `art-source/build/review/a2-coop-review.png`.
+
+- **Findings, worst first:**
+  1. Kit (`rabbit-young`): its walk rows were as big as the adult rabbit (a 10 by 11 square
+     block, 14 px tall with the ears) and boxy, with a hard dark line across the body; it did
+     not read as young at 4x, and its graze and sleep frames were much smaller, so the size
+     popped between poses.
+  2. Chick and duckling read alike: both yellow, both a long low body with a pointed tail in the
+     side view (a toy duck shape); only the bill told them apart.
+  3. Young sleep frame 1 (chick and duckling): the 1 px swell copied a dark outline row into the
+     body, so the breathing frame showed a dark hole.
+  4. Rabbit graze down: loose outline pixels beside and under the head (paws drawn as single dark
+     dots); frame 1 had a dark band across the face. Kit graze down read as a bat face.
+  5. Rabbit and kit sleep: a 1 px outline notch under the tail and a stray bump under the belly;
+     the loaf stood 1 px above the cell floor.
+  6. Chicken graze right: the head ran to the last column, so the comb had no outline on its
+     right side.
+  7. Left for the hand marks round (not fixed): the chicken side wing is a plain rounded panel;
+     the chicken back view reads a little like a shield or bag; the duck back speculum is a
+     blob; the young graze down frames (head under a wide body) look like a mushroom cap at 8x,
+     fine at 1x; the kit graze right is a little smaller than its walk side; the rabbit side
+     hop frame 1 has busy dark ear pixels.
+- **Fixed with `px`:** the kit's walk rows redrawn at young size (8 px wide head, 10 px body,
+  short 3 px ears, 11 px tall: about two thirds of the adult), front and back as a pear shaped
+  bun with the hop raised 1 px, side as a gathered crouch, stretch, crouch, landing; kit graze
+  down redrawn as a rounded back hump with the lowered head in front and the ears laid back. The
+  chick's side walk, graze right and sleep redrawn round (ball body, small head, 1 px beak, soft
+  `wool` 2 wing in place of the dark panel), so the chick is a round ball and the duckling keeps
+  the long low body and flat bill. Duckling sleep frame 1 rebuilt as frame 0 with one body row
+  added. Rabbit graze down given a solid base (haunches either side of the head) on the cell
+  floor; rabbit and kit sleep moved down to the floor with the notch and bump closed. Chicken
+  graze right moved 1 px left and the comb outlined.
+- **Left for the hand marks round:** eyes (closed eye on the chick sleep is a 2 px `wool` 1
+  dash), highlights on the top left of every body (the rabbit and kit bodies are flat `wool` 3),
+  feather marks on the chicken wing and duck back, fur marks on the rabbit haunch, the items in
+  finding 7. Cell size, layout, coat ramp and outline rule unchanged; `px lint` outline counts
+  are informational as before (feet, beaks, white marks on transparency).
+
+## Built: A2d coop hand marks (2026-12-19)
+
+Hand marks round on the six coop sheets, with the shape fixes left from A2c done first, all with
+`px` (placed pixel by pixel, no generated noise). Review image:
+`art-source/build/review/a2-coop-marks.png`. Cell size, layout, coat ramp, fixed part colours,
+feet on the bottom row and the outline rule unchanged; `px lint` passes on all six (outline counts
+informational, close to A2c's).
+
+- **Shape fixes:**
+  - Chicken back view: the shield shaped tail block is gone. The tail now rises in feathers on
+    the right of the back with a rib down its middle, the head and comb show over the left
+    shoulder (the hen glances aside), and the folded wings show as curved lines on both sides.
+  - Duck back view: a rounded top under the green head and white ring, folded wings as panels on
+    both sides, a lit back between them and a small green tail curl over a dark tail point. An
+    earlier V of wing lines read as a face and was dropped.
+  - Duck graze: front view is the raised rump with the head lowered under it, the bill on the
+    ground; frame 1 tips the tail up and wags it, the ring hides and the bill presses in. Side
+    view tilts the body from a raised tail down to the head, the bill on the ground, frame 1
+    steeper with the head lower. The duckling side graze got the same tilt and a head set off by
+    an outline.
+  - Rabbit side hop frame 1 (the stretch): redrawn with a full body (5 rows deep), one clean ear
+    laid back, the hind legs stretched back and the forelegs reaching forward.
+  - Young graze down (chick, duckling): a rounded back hump with the lowered head in front of it,
+    the beak or bill on the ground and the feet either side, so no stem under a cap.
+- **Marks placed, kept the same frame to frame (walk frames 1 and 3 carry them 1 px up):**
+  the lit steps on the top left of every body (`wool` 4, one `wool` 5 pixel on the head and back of
+  the chicken, duck, chick and duckling), a `wool` 2 shade on the lower right, the chicken wing
+  lit along its top with feather splits along the primaries, the duck wing lit top left with
+  feather splits, rabbit and kit haunch lights with one fur stroke each, cheek lights on the
+  rabbit and kit fronts, the chest light under the chicken wattle and the duck's chest. Closed
+  sleep eyes are now a 2 px dark dash on all six (chick and duckling were `wool` 1, the duck and
+  rabbit had none showing). The scuts were already white and stay.
+- **Weak spots for the owner's look:**
+  - The chicken back is a three-quarter glance, not a straight back; if it should be square on,
+    it needs another try (every square-on draft here read as a shield or a heart).
+  - On the white chicken the marks are faint (the light ramp compresses); they show on brown.
+  - The duck back tail curl is two pixels and reads as a dot at 1x.
+  - The young sleep frames (duckling especially) are still small and plain; the kit graze down
+    is the A2c drawing with only a light added.
+  - Duck and duckling graze down still sit a head under a dome; it reads at 1x, less so at 8x.
+
+## Owner's look: coop batch approved (2026-12-19f)
+
+The owner looked at `a2-coop-marks.png` and the two animated previews (`a2-coop-anim.gif`, every
+pose in place; `a2-coop-walk.gif`, walking across at 22 px a second) and approved the coop batch
+as drawn. A2 is done. The preview frame times (160 ms and 100 ms) are placeholders for A4.

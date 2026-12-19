@@ -40,7 +40,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;
    the potted fern leaflets; then creatures (16), ponds (2). **Sellers (note 132):** S1, S2 and
    S1b built (corners sell their own core set, ruling 5); the stands (S3) are drawn in item 5b.
-6b. **Farm animal pass (owner, 2026-12-19):** chicken, duck, rabbit, cow, goat, sheep, pig and the
+6b. **Farm animal pass (owner, 2026-12-19; rulings in note 140, 2026-12-19f, gate replaces Let out; A2 coop art approved 2026-12-19f, next A3 barn art, then A1 rules, A4 hook-up, A5 farmstead cows):** chicken, duck, rabbit, cow, goat, sheep, pig and the
     young in `art-animals.ts` are still placeholders, one still frame each: new art with walking.
     Then two cows (two coats) walk the farmstead's fenced yard, in by night, rain and winter.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
