@@ -8,7 +8,7 @@ note 137 the farm buildings.
 
 | Building | Map, place | Footprint (tiles) | Who lives or works there | Interior today |
 | --- | --- | --- | --- | --- |
-| Fisher's hut | River delta, east shore of the marsh lake, door (38, 28) | 10 by 7 | The fisher (F, halfling, candidate): rods, bait, lures | `fisher-hut` and `fisher-loft` (ladder up) |
+| Fisher's hut | River delta, east shore of the marsh lake, door (44, 40) | 9 by 7 | The fisher (F, halfling, candidate): rods, bait, lures | `fisher-hut` and `fisher-loft` (ladder up) |
 | Forest farmstead | Forest north-east, keeper's house x 92 to 100, y 18 to 22, door (96, 22), three paddocks | 9 by 5 house | The keeper (F, halfling, candidate): animals, hay | `forest-farmstead`, shop and home |
 | Beach elf house | Beach, on a dune, door (78, 30) | 9 by 7 | The odd elf (F, elf, candidate): the Homeward pin | `beach-elf-house`, shop and home |
 | Forge hut | Mountain, x 15 to 24, y 40 to 46 | 10 by 7 | The smith dwarf (F, dwarf, candidate): ore, lamps | `forge`, 20 by 16 plan (note 86) |
@@ -196,3 +196,11 @@ edge, so it stands just left of the picture (D3 placement decides).
 
 Next: O3, the fisher's hut and the farmstead (the Brimmer pair), the same way: seed, shape pass,
 independent review, hand draw round, owner's look.
+
+## O3 seed: fisher's hut (2026-12-19)
+
+- Files: `art-source/objects/fisher-hut-seed.py` (`FROZEN = False`) writes `fisher-hut.png`, `-winter`, `-door-shut`, `-door-open` and `-props` (72 by 32: sign board, fish bucket and crate, rod rack, 24 px cells); review script `scripts/art/review_o3_fisher.py`.
+- Canvas 144 by 128 (9 tiles; the map says 9 by 7, door (44, 40), not the O1 mock's 10 by 7). Door centre x 72, foot row 118, the middle column (picture x 64 to 79).
+- Plank frontage on short stilts, tile eave, a goods window either side of the door, net on poles at the left, jetty and eel traps at the right; the gardener's mound recipe behind with a round window and chimney smoke.
+- Judgement calls: the base picture shows an open dark doorway, the shut overlay is the full round door, the open overlay is the door ajar with the hat hung out on the peg (the hat only shows when open); props stand with their feet on the landing edge (9 rows above the bottom).
+- Weak spots for the shape pass: jetty and eel traps read as a fence, net is faint, the burrow's right flank is plain soil, and the winter snow caps the mound only (the turf below stays green on `home-winter`).
