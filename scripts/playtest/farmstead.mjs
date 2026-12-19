@@ -42,6 +42,11 @@ await state((s) => {
 // ---- the farmstead, from the farm road.
 await travel("forest", "from_farm");
 await sleepMs(1500);
+// Shop doors lock by hours (note 139): go in on a Tuesday at 11:00.
+await state((s) => {
+  s.day.clock.day = 2; // the farmstead is shut on Mondays, and day 1 is a Monday
+  s.day.clock.minutes = 11 * 60;
+});
 await bot.walkTo(93, 23);
 await bot.face("up");
 await bot.key("KeyX", 200);
