@@ -470,3 +470,20 @@ Owner's look (2026-12-19d): the hermit's tower looks good, approved as drawn (su
 - Review: `art-source/build/review/o5-tent-seed-1x.png` and `-3x.png` (now showing the shape pass).
 - Left: the wall shows only between the props and above them (the blocks and the fire cover most of it); the lit plane's snow reads near flat at 1x (the lumps are faint); the block outlines are heavy in winter; the bright share is higher than the forge hut's (light canvas); the smoke puffs are small grey marks; outline lint lists unoutlined edges (non-strict, as the other buildings).
 - Model: Opus, medium.
+
+### Review and hand draw (2026-12-19)
+
+An independent review against the forge hut, the hermit's tower and the beach elf house at 1x and 8x found the faults below; the read (a small pale ridge tent, gable to the front, the entrance on the door tile), light direction (upper left), the sagging rakes and bellied planes, the rolled flaps, the shear poles and the flames were in line and were kept. The bright share stays higher than the forge hut's: that is the light canvas. All fixes are in the tables of `art-source/objects/quarry-tent-hand.py`, which runs the frozen shape pass with two parts swapped (its random draws kept in the same order, so the wall's stones and the winter lumps do not move), then post-processes the winter picture and places marks from lists (no new noise), so a rerun gives the same PNGs.
+
+1. **Wall hidden behind the props:** the third block is now a low offcut at the foot (rows 58 to 62) and the fire ring moved right and shrank (centre x 41, radii 4.8 by 2.4), so the dry stone wall shows between the stack and the door and between the door and the fire.
+2. **Heavy block outlines (summer and winter):** the outline follows the light: the top and left edges stone 1, the right and bottom stone 0 (the outer silhouette stays stone 0); the ring stones the same. The pick head's outline is silver 1 on its lit top and silver 0 underneath, not navy all round.
+3. **Small smoke:** a wisp of six rounded puffs (wool 3 to 5, lit upper left) that grow and drift up from the flames.
+4. **Flat winter snow on the lit plane:** a broad shade in the belly (lawn 3 to 5: home-winter's lawn 4 to 7 are near white, so the visible shade is lawn 3 and 4) and six lumps with a lit top, a lawn 1 and 2 underside and a shadow to the right.
+5. **Thin, dashed outline against the snow ground:** the shape pass left the canvas outline (cream 0, brown) and the snow outline (lawn 0, blue) alternating along the rakes, and old outline pixels inside the drift. Now one continuous lawn 0 outline round the snowed roof, the leftovers inside the drift take the snow round them, and a rim of shaded snow (lawn 2 on the lit side, lawn 1 on the shade side) runs inside it, so the roof holds its shape on the snow ground at 1x.
+6. **Marks:** light catches on the lit canvas edge, the block and wall stone tops and the shear poles (`CATCH`); a row of stitches on the lit plane and on the gable (`STITCHES`); soot from the fire on the gable (`SOOT`); four embers over the fire (`EMBERS`); three glints on the pick (point, top, chisel; `GLINTS`); stone crumbs at the foot (`CRUMBS`); snow lumps on the wall top and the fire ring in winter (`WALL_LUMPS`).
+
+Weak spots: the lit plane's snow shade is still faint at 1x (the home-winter lawn steps are close; going darker would compete with the shade plane); the doubled pale outline is the strongest the snow ramp gives, so the snowed roof is lighter at its edge than the approved buildings' dark masses; the wall still shows only in short lengths between the props, as a knee high wall behind a stack and a fire must; the smoke puffs read as soft grey marks over the shade side of the gable; outline lint lists unoutlined edges (non-strict, as the other buildings).
+
+Review: `art-source/build/review/o5-tent-seed-1x.png` and `-3x.png`.
+
+Model: Opus, medium
