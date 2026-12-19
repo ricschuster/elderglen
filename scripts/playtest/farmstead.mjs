@@ -42,7 +42,7 @@ await state((s) => {
 // ---- the farmstead, from the farm road.
 await travel("forest", "from_farm");
 await sleepMs(1500);
-await bot.walkTo(96, 23);
+await bot.walkTo(93, 23);
 await bot.face("up");
 await bot.key("KeyX", 200);
 await sleepMs(900);

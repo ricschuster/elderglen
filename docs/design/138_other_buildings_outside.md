@@ -9,7 +9,7 @@ note 137 the farm buildings.
 | Building | Map, place | Footprint (tiles) | Who lives or works there | Interior today |
 | --- | --- | --- | --- | --- |
 | Fisher's hut | River delta, east shore of the marsh lake, door (44, 40) | 9 by 7 | The fisher (F, halfling, candidate): rods, bait, lures | `fisher-hut` and `fisher-loft` (ladder up) |
-| Forest farmstead | Forest north-east, keeper's house x 92 to 100, y 18 to 22, door (96, 22), three paddocks | 9 by 5 house | The keeper (F, halfling, candidate): animals, hay | `forest-farmstead`, shop and home |
+| Forest farmstead | Forest north-east, keeper's house x 92 to 100, y 18 to 22, door (93, 22) (moved 2026-12-19 to the red door, O3), three paddocks | 9 by 5 house | The keeper (F, halfling, candidate): animals, hay | `forest-farmstead`, shop and home |
 | Beach elf house | Beach, on a dune, door (78, 30) | 9 by 7 | The odd elf (F, elf, candidate): the Homeward pin | `beach-elf-house`, shop and home |
 | Forge hut | Mountain, x 15 to 24, y 40 to 46 | 10 by 7 | The smith dwarf (F, dwarf, candidate): ore, lamps | `forge`, 20 by 16 plan (note 86) |
 | Hermit's tower | Forest south-west, x 19 to 25, y 86 to 92, door (22, 92) | 7 by 7 | Rosmarin, the hermit witch (wizard race) | `hermit-tower`, tall plan 19 by 28 (note 86) |
