@@ -535,3 +535,29 @@ placeholder tiles; door overlays and put-out props are a later package.
   is bare earth; the Forest's `objects-frostday` and other event layers still stamp the shell
   tiles of these lots as placeholders (not checked); area ground art per key frame; the quarry
   tent pad (`pad-a`) now holds Marl's post.
+
+## O6 P3 built: farmstead fence and yard (2026-12-19)
+
+Model: Sonnet, medium. Branch `feat/o4-elf-house`.
+
+- **Fence:** `src/core/fenceart.ts` holds `FENCE_BOXES` (per map, boxes of tiles) and `fencePieces`;
+  `src/scenes/art-fence.ts` `paintFences` (called from `structuresPass` after `paintVillage`) draws
+  each wall tile inside a box as the approved `fence-post` and `fence-rail` pictures (the farm's
+  `boundary-<season>-post-a`, `post-b`, `rail` keys, so winter and the other seasons come by
+  sibling), as depth sorted images, and the stone wall is not stamped there. A post stands on every
+  tile (post-a under 0.6 by cell hash); a rail joins two tiles side by side. North to south runs
+  are posts only (the rail picture is a side view). Forest boxes: the yard (x 94 to 108, y 23 to
+  29), the north-east paddock (x 103 to 108, y 16 to 22), the tile (102, 22) and the west paddock
+  (x 85 to 90, y 26 to 32). More placeholder fence tiles on another map take a new entry in
+  `FENCE_BOXES`. The standard farm's north fence and Hearthwell's square fence are untouched.
+  Collision is unchanged.
+- **Yard dressing:** `YARD_DRESSING` (hand placed): two ornamental hay bales
+  (`farmdecor-ornamental-hay-bale`, standing, sorted) by the fence, and seven flat grass tufts
+  (`ground-meadow-<season>-tuft-a` to `d`) drawn on the layer. No collision.
+- **Check:** `scripts/playtest/farmstead-fence.mjs <out> [summer|winter]` crops the farmstead, yard
+  and paddocks with the player in the yard and south of the south rail, into
+  `art-source/build/review/o6-fence/` (not committed). Result: 72 post pictures each season; the
+  player draws in front of the south rail when south of it. `tests/fenceart.test.ts` is new.
+- **Follow-ups:** hoof marks (no picture exists; a small flat stamp is needed); the
+  `objects-frostday` event layer still stamps the stone wall at these tiles on that day; the hay
+  bale at (106, 24) sits on the earth edge and may want moving once the yard ground art lands.
