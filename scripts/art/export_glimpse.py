@@ -306,6 +306,29 @@ BUILDINGS = [
     ("hermit-tower-spring", "objects/hermit-tower.png", (56, 199)),
     ("mine-mouth-spring", "objects/mine-mouth.png", (40, 95)),
     ("quarry-tent-spring", "objects/quarry-tent.png", (24, 63)),
+    # Note 138 O6 P2: door overlays (same size and anchor as the picture) and put-out props
+    # (one cell each, "#x,y,w,h" crops the prop sheet; anchored at the bottom left, so the prop
+    # stands by its left foot). Winter is the summer picture on the winter palette.
+    ("fisher-hut-door-shut-spring", "objects/fisher-hut-door-shut.png", (72, 143)),
+    ("fisher-hut-door-open-spring", "objects/fisher-hut-door-open.png", (72, 143)),
+    ("fisher-hut-prop-0-spring", "objects/fisher-hut-props.png#0,0,16,32", (0, 31)),
+    ("fisher-hut-prop-1-spring", "objects/fisher-hut-props.png#16,0,16,32", (0, 31)),
+    ("fisher-hut-prop-2-spring", "objects/fisher-hut-props.png#32,16,24,16", (0, 15)),
+    ("farmstead-door-shut-spring", "objects/farmstead-door-shut.png", (72, 159)),
+    ("farmstead-door-open-spring", "objects/farmstead-door-open.png", (72, 159)),
+    ("farmstead-prop-0-spring", "objects/farmstead-props.png#0,0,24,32", (0, 31)),
+    ("farmstead-prop-1-spring", "objects/farmstead-props.png#24,0,24,32", (0, 31)),
+    ("farmstead-prop-2-spring", "objects/farmstead-props.png#48,0,16,32", (0, 31)),
+    ("beach-elf-house-door-shut-spring", "objects/beach-elf-house-door-shut.png", (56, 127)),
+    ("beach-elf-house-door-open-spring", "objects/beach-elf-house-door-open.png", (56, 127)),
+    ("beach-elf-house-prop-0-spring", "objects/beach-elf-house-props.png#16,0,16,32", (0, 31)),
+    ("beach-elf-house-prop-1-spring", "objects/beach-elf-house-props.png#0,0,16,32", (0, 31)),
+    ("beach-elf-house-prop-2-spring", "objects/beach-elf-house-props.png#32,16,24,16", (0, 15)),
+    ("forge-hut-door-shut-spring", "objects/forge-hut-door-shut.png", (56, 149)),
+    ("forge-hut-door-open-spring", "objects/forge-hut-door-open.png", (56, 149)),
+    ("forge-hut-prop-0-spring", "objects/forge-hut-props.png#0,0,24,32", (0, 31)),
+    ("forge-hut-prop-1-spring", "objects/forge-hut-props.png#24,0,32,32", (0, 31)),
+    ("forge-hut-prop-2-spring", "objects/forge-hut-props.png#56,0,24,32", (0, 31)),
     # Note 126 SQ1: the square's props (well-seed.py, stall-seed.py, fence-square-seed.py),
     # each anchored at its bottom centre; the fence pieces are 16 by 24 and tile left, mid, right.
     ("well-spring", "objects/well.png", (16, 39)),
@@ -531,13 +554,22 @@ def write(family, name, rgba, cell, names, anchors=None, sizes=None, extra=None)
     print(f"wrote art/{family}/{name}.png ({len(names)} keys)")
 
 
+def read_pic(p, shared=False):
+    """A source picture; `path#x,y,w,h` crops a cell out of a sheet (no season sibling)."""
+    path, _, crop = p.partition("#")
+    arr = px.read_indexed(os.path.join(SRC, path) if shared or crop else source(path))
+    if crop:
+        x, y, w, h = (int(v) for v in crop.split(","))
+        arr = arr[y:y + h, x:x + w]
+    return arr
+
+
 def objects(family, name, items, pal, shared=(), fixed=None):
     """One sheet of objects with a common cell (the largest picture), anchors moved
     into cell coordinates. A key in `shared` reads its source as is, never a season's
     sibling. A key in `fixed` (a set) is drawn on the summer palette in every season (one
     look all year: the young fruit trees keep their summer leaf greens)."""
-    pics = [px.read_indexed(os.path.join(SRC, p) if k in shared else source(p))
-            for k, p, _ in items]
+    pics = [read_pic(p, k in shared) for k, p, _ in items]
     cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
     sheet, offsets = pack(pics, cell)
     anchors = {key: [ax + ox, ay + oy]
