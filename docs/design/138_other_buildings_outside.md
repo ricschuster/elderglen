@@ -289,4 +289,12 @@ Owner rulings 2026-12-19: the red round home door is the shop door and stays whe
 - Winter: the same code, `needle` for the turf at the same step, snow cap, dusting on the face and footing, snow cap on the chimney, byre winter kept.
 - Weak spots left: the earth face is still a wide plain area beside the gardener's; the bank over the roof reads as a separate lobe; the winter crown is a flat dark teal like the hatter's; byre (out of scope): thatch is flat, the rick is loud gold.
 
-Next session: the owner has comments on the farmstead; discuss them before any more art.
+### New shape (owner's ruling, 2026-12-19c)
+
+The owner agreed to a new shape instead of another polish pass, and asked for the byre to look more like the approved barn:
+
+- **One long, low hill.** Turf runs to the ground on the left flank, over the home, and down behind the byre roof, so the byre looks dug into the same bank. No separate lobe over the byre, no zigzag seam.
+- **Home:** earth shows only as a patch round the red door, as on the gardener's burrow; two larger windows with heavy stone rings, level with each other; stones in a few groups, not scattered; a shorter chimney on the hill, not at its edge.
+- **Byre:** built like the approved barn: its deep thatch with a soft outline, thick eave, oak frame, limewash and rubble stone footing.
+- **Cow** standing in its stall, not a head on the wall. **Hay** duller, so the red door stays the brightest thing.
+- **Unchanged:** the 16 by 8 lot, the 256 by 160 canvas, the red door's place, map door (90, 22), the byre open with no overlay, props clear of every opening.
