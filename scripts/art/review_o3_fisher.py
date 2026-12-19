@@ -15,10 +15,10 @@ from PIL import Image  # noqa: E402
 
 OBJ = os.path.join(mb.ROOT, "art-source", "objects")
 WINTER = px.variant_palette("home-winter")
-# Prop cells (x, w) of fisher-hut-props.png and where each stands (x of the cell's left edge, feet
-# on the landing edge, 9 rows above the picture's bottom edge).
-PROPS = ((0, 24, 110), (24, 24, 26), (48, 24, 94))
-FEET_UP = 9
+# Prop cells (x, y, w, h) of fisher-hut-props.png and the x where each stands; feet on the landing,
+# picture row 129 (the door's foot), so none covers a window or the door.
+PROPS = ((0, 0, 16, 32, 92), (16, 0, 16, 32, 45), (32, 16, 24, 16, 26))
+FEET = 129
 DOOR_X0, DOOR_X1 = 64, 79  # the map door tile (5th of 9)
 
 
@@ -33,8 +33,8 @@ def fisher(state, winter=False, props=False):
     out.alpha_composite(load("fisher-hut-door-" + state, winter))
     if props:
         p = load("fisher-hut-props", winter)
-        for (x, w, at) in PROPS:
-            out.alpha_composite(p.crop((x, 0, x + w, 32)), (at, out.height - 32 - FEET_UP))
+        for (x, y, w, h, at) in PROPS:
+            out.alpha_composite(p.crop((x, y, x + w, y + h)), (at, FEET - h + 1))
     mag = (255, 0, 255, 255)
     for x in range(DOOR_X0, DOOR_X1 + 1):  # review only: the map door tile
         out.putpixel((x, out.height - 1), mag)
