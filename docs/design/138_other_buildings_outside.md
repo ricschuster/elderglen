@@ -367,3 +367,16 @@ Owner's look (2026-12-19c): the farmstead picture is approved, so O3 is done. Le
 - Judgement calls: the canvas follows the map footprint (7 tiles), so the house is smaller than the healer; no driftwood fence post (no room beside the props); the props kit is a pin trade (brass headed pins on a sign, a stand and a dish), sea glass in the basket.
 - Weak spots for the shape pass: the crown clumps are still a little even in size and the course structure faintly shows on the right; the thrift heads are uniform 2 by 2 blocks; the glass float is small and close in value to the wall edge; the shut screen reads close to planks; the right lobe's top is narrow; the dune ripples are mechanical; props are rough.
 - Model: Opus, medium.
+
+### Shape pass (2026-12-19)
+
+- `art-source/objects/elf-house-shape-pass.py` redrew the house from the seed's geometry (canvas, door, footprint unchanged); `elf-house-seed.py` is `FROZEN = True` and the PNGs are the source. The shape pass script loads the frozen seed for its helpers only.
+- Crown: moved off the leaf teal to a dune grass ramp (silver 4 and 3 lit, sage 3 and 2 mid, needle 3 to 1 in shade, a few straw tips), clump sizes broken (0.55 to 1.45), courses jittered and the shade side's dark rims softened so no rows show, combed downward strokes inside the clumps, a combed fringe hanging over the wall; the right lobe widened with a rounded cap; a stray clump past the right overhang removed. Thrift heads 2 to 4 px in a pale and a deep pink, some with a stem dot, clustered on the lit side.
+- Walls: quiet limewash reed screens with a fine weave, thicker grey driftwood ribs (silver, light edge, dark side) bowing outward, window and door frames in the same driftwood, shells round the arch set on the frame with a dark foot (two pink).
+- Sand: a pale warm cream dune with a light top edge and a shaded front, four marram tufts with straw tips, two shells, no ripples; in winter the same dune on the snow ramp.
+- Doors: the warm fill in flat amber bands; shut is vertical reeds with uneven gaps, two twisted cord ties and a shell toggle; open is the screen gathered as a reed bundle pinched at a cord tie. Glass float: larger blue-green ball in a rope diamond net with a glint, hung clear of the wall edge.
+- Props: driftwood sign with a brass pin, the stand with two pins on cords (no longer merged by the outline), the basket of sea glass with a dish of pins.
+- Winter: grass on the needle ramp with a pale needle rim light (no white lattice), no straw tips, the seed's snow caps on both lobes.
+- Review: `art-source/build/review/o4-elf-seed-3x.png` and `-1x.png` (now showing the shape pass).
+- Left: the shade side still reads a little like foliage (large calm teal masses, few strokes); the dried winter thrift reads as brown specks; the shut screen is only partly free of a plank read at 1x; outline lint lists unoutlined edges (non-strict, as the other buildings).
+- Model: Opus, medium.
