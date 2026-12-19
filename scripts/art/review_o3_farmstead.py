@@ -16,7 +16,7 @@ OBJ = os.path.join(mb.ROOT, "art-source", "objects")
 # Winter pictures are drawn on the home-winter palette variant (snow entries are white there; on
 # the spring home palette they show lime).
 WINTER = px.variant_palette("home-winter")
-DOOR_X = (64, 79)  # the map door tile: 5th tile from the left
+DOOR_X = (16, 31)  # the map door tile: 2nd tile from the left (the red round door)
 
 
 def load(n, winter=False):
@@ -32,8 +32,8 @@ def farmstead(state, winter=False, props=False):
     out.alpha_composite(load("farmstead-door-" + state, winter), (0, 0))
     if props:
         p = load("farmstead-props", winter)
-        # sign and churn left of the door, bale at its right; feet on the apron (y 112 to 117)
-        for (x, w, at) in ((0, 24, 20), (24, 24, 88), (48, 16, 46)):
+        # sign at the door, bale and churn by the byre; feet on the apron (y 112 to 117)
+        for (x, w, at) in ((0, 24, 42), (24, 24, 100), (48, 16, 60)):
             out.alpha_composite(p.crop((x, 0, x + w, 32)), (at, out.height - 32))
     for x in range(DOOR_X[0], DOOR_X[1] + 1):  # review only: the map door tile
         out.putpixel((x, out.height - 1), (255, 0, 255, 255))

@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 """farmstead-seed: the Brimmer forest farmstead (note 138, O3 key frame).
 
-Owner 2026-12-19: the round home door is the shop door (on the map door tile); the byre is always
+Owner 2026-12-19: the round home door is the shop door; the map door moves to it; the byre is always
 open, scenery. Writes, all 144 px (9 tiles) wide and 112 px tall (the 80 px lot plus 32 px for the
 turf bank and the chimney), anchored at the bottom edge:
   objects/farmstead.png and farmstead-winter.png: a long low Brimmer farm burrow. A plain turf
     bank (the approved burrow recipe without the crop rows: dark soil face with stones, tufts),
-    one round window, a chimney with smoke, a rounded hay rick and an oak fence at the left, and
-    at the right the timber byre front (limewash cob, oak framing, barn thatch) with its stable
+    one round window, a chimney with smoke, a rounded hay rick and an oak fence at the right, and
+    in the middle the timber byre front (limewash cob, oak framing, barn thatch) with its stable
     door always open: upper leaves folded flat on the wall, dark inside with hay and a cow's head,
     the closed lower leaf and its oak ledge. The byre is scenery, with no overlay. The picture
     has NO shop door: the round door is the overlay. Winter: turf turns to the needle ramp (as the
     approved winters) with snow on the bank, thatch, soil lip, rick and ledges.
   objects/farmstead-door-shut.png and farmstead-door-open.png (144 by 112, transparent except the
-    door; note 139): the red round Brimmer door centred on x 72, foot row 110, covering the door
-    tile (5th tile from the left, picture x 64 to 79). Shut = round red plank door with hinge
+    door; note 139): the red round Brimmer door centred on x 24 (door body x 14 to 34, frame 11 to 37), foot row 110,
+    centred on the 2nd tile column (picture x 16 to 31), the new map door tile. Shut = round red plank door with hinge
     bands and a ring; open = ajar: dark doorway with a glow, the leaf swung in as a narrow slab at
     the hinge side, the hat peg and hat on the wall beside it.
   objects/farmstead-props.png (64 by 32): the put-out props, three separate sprites, bottom
@@ -22,8 +22,8 @@ turf bank and the chimney), anchored at the bottom edge:
     (24, 0, 24, 32), milk churn (48, 0, 16, 32). Set out in front only while the counter serves.
 Draw order in game: building, then the door overlay (shut when closed, open when the door or the
 counter is open), then the props when the counter serves.
-Anchor: the round door's foot (72, 110). Door tile (96, 22) on the Forest map, lot x 92 to 100,
-y 18 to 22, 9 by 5 tiles. Door at Brimmer person height: 25 tall.
+Anchor: the round door's foot (24, 110). The map door tile moves to the 2nd tile column (lot x 92
+to 100, y 18 to 22, 9 by 5 tiles). Door at Brimmer person height: 25 tall.
 
 The seed of the shape pass (O3). Run from art-source/:
     python3 objects/farmstead-seed.py
@@ -54,12 +54,12 @@ for _n in NAMES:
             sys.exit(f"{_n}{_s} exists; it is the source now (use --force to reseed)")
 
 W, H = 144, 112
-CX, DB, R = 72, 110, 10      # the round door: centre x, foot row, radius
-WX0, WX1 = 90, 139           # byre wall
-OX0, OX1 = 102, 127          # byre opening
+DX, DB, R = 24, 110, 10      # the round door: centre x, foot row, radius
+WX0, WX1 = 48, 96           # byre wall
+OX0, OX1 = 59, 84          # byre opening
 OY0, OY1 = 84, 109
 LEDGE_Y = 98                 # top of the closed lower leaf, the counter ledge
-BCX = 114                    # byre centre x
+BCX = 72                    # byre centre x
 
 
 def thatch_roof(c, cx, top, eave, h0, h1):
@@ -110,7 +110,7 @@ def cow_head(c, x, y):
 
 def building():
     c = mb.C(W, H, 42)
-    mb.mound(c, CX, 68, 36, 58, 66, 110)
+    mb.mound(c, 72, 68, 36, 58, 66, 110)
     r = np.random.default_rng(9)
     for y in range(c.h):
         for x in range(c.w):
@@ -132,9 +132,9 @@ def building():
             c.put(x + 1, y + 1, "turf", 5)
             c.put(x - 1, y + 1, "turf", 5)
             c.put(x, y + 1, "turf", 6)
-    mb.chimney(c, 24, 20, 52, w=10, smoke=False)
-    smoke(c, 29, 18)
-    mb.window_round(c, 54, 78)
+    mb.chimney(c, 20, 20, 52, w=10, smoke=False)
+    smoke(c, 25, 18)
+    mb.window_round(c, 128, 70)
     # the byre front: limewash cob and oak framing, always open
     c.rect(WX0, 70, WX1, 111, "limewash", 4)
     for x in range(WX0, WX1 + 1):
@@ -178,7 +178,7 @@ def building():
         strap(c, lx0, lx1, 91)
     thatch_roof(c, BCX, 46, 70, 12, 28)
     # the rounded hay rick: a domed top under a thatch cap, rope ties, straw strokes
-    cxr, rx = 28, 13
+    cxr, rx = 118, 13
     for y in range(84, 111):
         if y < 96:
             hw = int(rx * math.sqrt(max(0.0, 1 - ((96 - y) / 12.0) ** 2)))
@@ -199,7 +199,7 @@ def building():
         c.rect(cxr - rx, ry + 1, cxr + rx, ry + 1, "post", 1)
     c.rect(cxr - rx - 1, 110, cxr + rx + 1, 111, "post", 1)
     # paddock fence: oak posts with two rails, ending at both edges
-    for fx0, fx1, posts in ((0, 8, (1,)), (140, 143, (141,))):
+    for fx0, fx1, posts in ((0, 8, (1,)), (136, 143, (137, 141))):
         for ry in (97, 104):
             c.rect(fx0, ry, fx1, ry + 2, "post", 3)
             c.rect(fx0, ry, fx1, ry, "post", 4)
@@ -236,25 +236,25 @@ def doorway(c, cx, base):
 
 def overlay_shut():
     c = mb.C(W, H, 5)
-    mb.door_round(c, CX, DB, ("cloth", 2), ("cloth", 3), ("cloth", 1))
+    mb.door_round(c, DX, DB, ("cloth", 2), ("cloth", 3), ("cloth", 1))
     return c.a.copy()
 
 
 def overlay_open():
     c = mb.C(W, H, 6)
-    doorway(c, CX, DB)
+    doorway(c, DX, DB)
     cy = DB - 14
-    x0 = CX - R  # the leaf swung in: a narrow slab at the hinge side, edge on
+    x0 = DX - R  # the leaf swung in: a narrow slab at the hinge side, edge on
     for y in range(cy - R + 2, DB + 1):
         for x in range(x0, x0 + 6):
-            if (x - CX) ** 2 + (y - cy) ** 2 <= R * R + R * 0.6 or y >= cy:
+            if (x - DX) ** 2 + (y - cy) ** 2 <= R * R + R * 0.6 or y >= cy:
                 k = x - x0
                 c.put(x, y, "cloth", 1 if k == 5 else 3 if k == 0 else 2)
     for yy in (cy - 4, cy + 7):
         c.rect(x0, yy, x0 + 5, yy, "stone", 1)
         c.rect(x0, yy + 1, x0 + 5, yy + 1, "stone", 0)
     c.rect(x0 + 2, cy - 1, x0 + 3, cy, "stone", 4)
-    mb.hat_peg(c, CX + R + 5, DB - 26, 2)
+    mb.hat_peg(c, DX + R + 5, DB - 26, 2)
     return c.a.copy()
 
 
