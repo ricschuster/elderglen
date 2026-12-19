@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Review sheets for the note 138 O5 seed: the quarry tent, summer on the farm ground patch and
 winter on the same patch in the home-winter palette, each with a human and a Brimmer on the game
-ground shadow, the map door tile marked in magenta; a comparison row of the approved forge hut
-and hermit's tower at the same scale. Writes art-source/build/review/o5-tent-seed-1x.png and
+ground shadow (a snow shadow on the winter row), the map door tile marked in magenta; a comparison
+row of the approved forge hut and hermit's tower at the same scale. Writes art-source/build/review/o5-tent-seed-1x.png and
 o5-tent-seed-3x.png (not committed)."""
 import os
 import sys
@@ -35,6 +35,20 @@ def tent(winter=False):
         for y in range(out.height - 5, out.height):
             out.putpixel((x, y), mag)
     return out
+
+
+def place(sheet_img, img, x, y, winter=False):
+    """mb.place with the ground shadow matched to the ground: grass 1 on grass, a snow shadow
+    (lawn 1 on the home-winter palette) on snow."""
+    alpha = np.array(img.split()[3]) > 0
+    sh = np.zeros_like(alpha)
+    sh[3:, :] = alpha[:-3, :]
+    sh &= ~alpha
+    ld = np.zeros((img.height, img.width, 4), np.uint8)
+    col = WINTER[mb.I[("lawn", 1)]] if winter else mb.PAL[mb.I[("grass", 1)]]
+    ld[sh] = (col[0], col[1], col[2], 255)
+    sheet_img.alpha_composite(Image.fromarray(ld, "RGBA"), (x, y))
+    sheet_img.alpha_composite(img, (x, y))
 
 
 def widen(img, label, f):
@@ -71,10 +85,10 @@ def sheet(scale, name, layout, pals, fs):
         out.alpha_composite(Image.fromarray(px.to_rgba(g, pal), "RGBA"), (0, y0))
     d = ImageDraw.Draw(out)
     y = pad
-    for (w, h), row in zip(rows, layout):
+    for (w, h), row, pal in zip(rows, layout, pals):
         x = pad + (w_all - pad * 2 - w) // 2
         for label, img in row:
-            mb.place(out, img, x, y + h - img.height)
+            place(out, img, x, y + h - img.height, pal is WINTER)
             tw = d.textlength(label, font=f)
             tx = x + (img.width - tw) / 2
             d.rectangle([tx - 3, y + h + 4, tx + tw + 3, y + h + 6 + f.size], fill=(20, 30, 20, 220))
