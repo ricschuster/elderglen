@@ -204,3 +204,11 @@ independent review, hand draw round, owner's look.
 - Plank frontage on short stilts, tile eave, a goods window either side of the door, net on poles at the left, jetty and eel traps at the right; the gardener's mound recipe behind with a round window and chimney smoke.
 - Judgement calls: the base picture shows an open dark doorway, the shut overlay is the full round door, the open overlay is the door ajar with the hat hung out on the peg (the hat only shows when open); props stand with their feet on the landing edge (9 rows above the bottom).
 - Weak spots for the shape pass: jetty and eel traps read as a fence, net is faint, the burrow's right flank is plain soil, and the winter snow caps the mound only (the turf below stays green on `home-winter`).
+
+## O3 seed: forest farmstead (2026-12-19)
+
+- Files (`art-source/objects/`): `farmstead-seed.py` (`FROZEN = False`), `farmstead.png`, `farmstead-winter.png`, `farmstead-door-shut.png`, `farmstead-door-open.png`, `farmstead-props.png` (sign board, hay bale, milk churn, cells 24, 24 and 16 wide by 32). Review: `scripts/art/review_o3_farmstead.py`.
+- Canvas 144 by 112 (9 tiles, 32 px for the bank and chimney), bottom anchored. The byre's wide door (opening x 59 to 85, 26 tall) is on the middle column, door tile x 64 to 79; the round red home door at the left is decoration.
+- Door states: shut = stable door (two upper leaves, one lower leaf, iron straps); open = upper leaves folded flat on the wall, lower leaf closed with its oak ledge as the counter.
+- Judgement calls: the byre is a limewash and oak front under a thatch pent roof pushed out of the turf bank (barn materials); hay is the `gold` ramp (the `grain` ramp has too few steps); the mock's crate is dropped for the rick; fence ends sit at both edges, the paddocks stay map scenery.
+- Weak spots for the shape pass: the byre reads small against the bank, thatch is flat next to the barn, the winter bank is mostly green below the rim, the open upper leaves are hard to read.
