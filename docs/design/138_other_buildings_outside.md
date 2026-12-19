@@ -489,3 +489,49 @@ Review: `art-source/build/review/o5-tent-seed-1x.png` and `-3x.png`.
 Model: Opus, medium
 
 Owner's look (2026-12-19e): the quarry tent is approved as drawn (summer and winter, 3 by 3 lot), the weak spots above agreed as known. O5 is done, and with it all seven outsides (O2 to O5). Next: O6 in game, including moving Marl's service spot and the fire tile from the old camp hut to the tent and removing the hut.
+
+## O6 P1 built: pictures in game (2026-12-19)
+
+Model: Sonnet, medium. Branch `feat/o4-elf-house`. The seven approved pictures draw over today's
+placeholder tiles; door overlays and put-out props are a later package.
+
+- **What draws where:** `scripts/art/export_glimpse.py` exports each picture into
+  `art/buildings/buildings-<season>` as `<id>-spring` (the summer picture; winter by the sibling,
+  `glimpseKey` gives `-summer`, `-fall`, `-winter`, so spring, summer and autumn show the summer
+  picture). `src/scenes/art-village.ts` `paintVillage` now also reads an `OUTLYING` table per map
+  (delta, forest, mountain, quarry): key, lot box and door column. Each picture stands with
+  `footOrigin` on the door's foot, sorted by `sortDepth`, with the canopy fade (`WOOD_CANOPY_DATA`,
+  `FADE_ALONE_DATA`) and a foot shadow, and its lot's wall and roof tiles are not stamped.
+  Hearthwell behaviour is unchanged. Collision is untouched. The table is in code, not `lot-<id>`
+  regions: these maps have no lot regions and the door tiles are empty ground.
+- **Door anchor table** (the export anchor is the door column's centre x and the bottom row; the
+  map door tile is the picture's door):
+
+| Picture | Map, lot | Door tile | Anchor (x, y) | Size |
+| --- | --- | --- | --- | --- |
+| `fisher-hut` | delta, x 40 to 48, y 34 to 40 | (44, 40) | (72, 143) | 144 by 144 |
+| `farmstead` | forest, x 86 to 101, y 15 to 22 | (90, 22) | (72, 159) | 256 by 160 |
+| `beach-elf-house` | delta, x 77 to 83, y 23 to 27 | (80, 27) | (56, 127) | 112 by 128 |
+| `forge-hut` | mountain, x 15 to 24, y 40 to 46 | (18, 46) | (56, 149) | 160 by 150 |
+| `hermit-tower` | forest, x 19 to 25, y 86 to 92 | (22, 92) | (56, 199) | 112 by 200 |
+| `mine-mouth` | mountain, x 66 to 70, y 7 to 10 | (68, 10) | (40, 95) | 80 by 96 |
+| `quarry-tent` | quarry, x 10 to 12, y 7 to 9 | (11, 9) | (24, 63) | 48 by 64 |
+
+- **Quarry camp move (owner, 2026-12-19e):** the first draft's camp hut (x 8 to 12, y 30 to 33),
+  its door tile, the fire tile (14, 35) and Marl's post (11, 35) are gone from `quarry.json`; the
+  camp ground there is plain earth again and the spur path is removed. Marl's `stonekeeper`
+  service and its placeholder tile stand at (9, 9), beside the tent's left wall (solid); a path
+  runs from the entry road at (11, 22) north to `from_tent` (11, 10). The fire is the tent
+  picture's own (right front tile, already solid), so no separate fire tile. Updated:
+  `tests/quarry.test.ts`, `scripts/playtest/quarry.mjs`, `scripts/drafts/gen-quarry-map.mjs`,
+  one `CAMP_LINES` word (hut to tent) and note 78.
+- **Check:** `scripts/playtest/outlying-ingame.mjs <out> [summer|winter|both]` visits each door and
+  crops each building with the player beside it, into `art-source/build/review/o6-ingame/` (not
+  committed). Result: all seven drawn, summer and winter; walker behind the tower (tile 22, 85)
+  and the farmstead (tile 90, 14) both fade the picture to alpha 0.55. Targeted tests (quarry,
+  mountain, artsheets, interact) pass.
+- **Follow-ups:** door overlays and props by shop state (`*-door-open`, `*-door-shut`, `*-props`);
+  the dwarf post and the shop tiles are still placeholder tiles; the quarry's old camp ground
+  is bare earth; the Forest's `objects-frostday` and other event layers still stamp the shell
+  tiles of these lots as placeholders (not checked); area ground art per key frame; the quarry
+  tent pad (`pad-a`) now holds Marl's post.
