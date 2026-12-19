@@ -14,20 +14,24 @@ from PIL import Image  # noqa: E402
 
 PAD_L = 20
 OBJ = os.path.join(mb.ROOT, "art-source", "objects")
+# Winter pictures are drawn in the game on the home-winter palette variant, where the snow entries
+# (204, 205) are white; on the spring home palette they show lime, so winter rows use this one.
+WINTER = px.variant_palette("home-winter")
 
 
-def load(n):
-    return mb.rgba(px.read_indexed(os.path.join(OBJ, n + ".png")))
+def load(n, winter=False):
+    a = px.read_indexed(os.path.join(OBJ, n + ".png"))
+    return Image.fromarray(px.to_rgba(a, WINTER), "RGBA") if winter else mb.rgba(a)
 
 
 def forge(state, winter=False, props=False):
-    b = load("forge-hut-winter" if winter else "forge-hut")
+    b = load("forge-hut-winter" if winter else "forge-hut", winter)
     ox = PAD_L  # review margin on the left so the ore crate can stand clear of the open leaf
     out = Image.new("RGBA", (b.width + ox, b.height + 6), (0, 0, 0, 0))
     out.alpha_composite(b, (ox, 0))
-    out.alpha_composite(load("forge-hut-door-" + state), (ox, 0))
+    out.alpha_composite(load("forge-hut-door-" + state, winter), (ox, 0))
     if props:
-        p = load("forge-hut-props")
+        p = load("forge-hut-props", winter)
         # Sign and bench stand in front of the right wall. The crate stands left of the left leaf
         # (leaf x 6 to 20), so it hides neither the ring pull nor the hinge band. All feet sit on the
         # apron, the 6 rows below the wall base (y 150 to 155).
@@ -67,15 +71,18 @@ def main():
         appr,
         [("forge hut open + props", wp(forge("open", props=True))),
          ("forge hut shut", wp(forge("shut")))],
-        [("forge hut winter, shut", wp(forge("shut", winter=True))),
-         ("mine mouth", wp(load("mine-mouth")))],
-        [("mine mouth winter", wp(load("mine-mouth-winter")))],
+        [("mine mouth", wp(load("mine-mouth")))],
+        [("approved: library winter", wp(load("library-winter", True))),
+         ("approved: smithy winter", wp(load("smithy-winter", True)))],
+        [("forge hut winter, open", wp(forge("open", winter=True, props=True))),
+         ("forge hut winter, shut", wp(forge("shut", winter=True)))],
+        [("mine mouth winter", wp(load("mine-mouth-winter", True)))],
     ]
     for scale, fs in ((1, 8), (3, 5)):  # sheet_set draws labels at fs (1x) or 2 * fs (3x), then scales
         f = mb.font(fs * (1 if scale == 1 else 2))
         padded = [[(lab, widen(img, lab, f)) for lab, img in row] for row in layout]
         mb.sheet_set(scale, f"o2-seed-{scale}x.png", padded, fs=fs)
-    print(f"O2 review: forge open/shut/winter + mine mouth, Brimmer {_h(brimmer)} px vs human {_h(human)} px, "
+    print(f"O2 review: forge open/shut/winter + mine mouth, winter rows on home-winter, Brimmer {_h(brimmer)} px vs human {_h(human)} px, "
           f"ground shadow on all; sheets o2-seed-1x/3x.png in {mb.REVIEW}")
 
 
