@@ -236,3 +236,10 @@ Owner rulings 2026-12-19: the red round home door is the shop door and stays whe
 - Props go beside the red door on the landing (sign and churn left, bale right), clear of the door, both windows and both bays.
 - Judgement calls: hay is the `gold` ramp (`grain` has too few steps); the rick sits at the far right end, not between the parts, so props and bays stay clear; the fence of the 9 by 5 seed is dropped for the rick. Winter: turf maps to `needle` at the same step, snow on the bank, thatch, soil lip and ledges.
 - Weak spots for the shape pass: the soil face is a large plain area, the cow and trough are small, the bays are flat inside, the rick is plain, no paddock gate or fence yet.
+
+### Shape pass (2026-12-19)
+
+- `farmstead-shape-pass.py` edited the seed's PNGs in place; `farmstead-seed.py` is `FROZEN = True`. Dome: hatter's leaf greens in clumped masses (majority filter), lumpy outline, tufts, flower specks, lumpy turf lip; a turf shoulder spills over the byre's left roof edge and a soil buttress with stones laps the gable wall.
+- Byre: barn-style thatch (soft combed layers, thick eave with a dark underside, ridge roll with bindings, lower and wider); bays with a plank back wall, partitions and straw; a 12 by 10 cow head with patches, ears and horn stubs; trough with water highlights; rick moved in from the canvas edge, rounded, with rope ties.
+- Soil face: plain soil with grouped set stones and a stone footing, windows kept. Open overlay: three flat warm bands, a blue hat on the peg. Smoke: three puffs. Winter follows (needle turf, snow, no specks).
+- Left: the dome's lit and shaded halves still meet in a soft diagonal, the roof reads a little flat beside the barn's, the rick is bright, the winter dome's tufts give a spiky snow fringe.
