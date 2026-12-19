@@ -126,3 +126,46 @@ export function shopDoorOpen(
   const state = stateOf(g, id);
   return !!state && state !== "closed";
 }
+
+/** What a shop's door shows: the door overlay and whether the props stand out (note 139). */
+export interface DoorLook {
+  overlay: "shut" | "open";
+  props: boolean;
+}
+
+/**
+ * The door picture for a shop state (note 139 settled detail 1): closed shows the door shut
+ * and no props; door shows the door open and no props; open shows the door open and the
+ * props put out.
+ */
+export function doorLook(state: ShopState): DoorLook {
+  return state === "closed"
+    ? { overlay: "shut", props: false }
+    : { overlay: "open", props: state === "open" };
+}
+
+/** The state of the shop whose door is `mapId:exitId` now, if it is a shop door. */
+export function shopDoorState(
+  g: GameState,
+  mapId: string,
+  exitId: string,
+): ShopState | undefined {
+  const id = DOORS[`${mapId}:${exitId}`];
+  return id ? stateOf(g, id) : undefined;
+}
+
+/** The states of every shop door on a map, by exit id. */
+export function shopDoorStates(
+  g: GameState,
+  mapId: string,
+): Record<string, ShopState> {
+  const out: Record<string, ShopState> = {};
+  for (const key of Object.keys(DOORS)) {
+    const at = key.indexOf(":");
+    if (key.slice(0, at) !== mapId) continue;
+    const exit = key.slice(at + 1);
+    const s = shopDoorState(g, mapId, exit);
+    if (s) out[exit] = s;
+  }
+  return out;
+}

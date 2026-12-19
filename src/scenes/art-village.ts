@@ -1,4 +1,5 @@
 import { glimpseKey } from "../core/artseason";
+import { doorLook } from "../core/shophours";
 import { footOrigin } from "./ambient";
 import { WOOD_CANOPY_DATA, FADE_ALONE_DATA } from "./art-terrain";
 import { DEPTH, sortDepth } from "./depth";
@@ -41,18 +42,42 @@ interface Outlying {
   key: string;
   lot: Box;
   doorX: number;
+  /** The shop door's exit id and the picture id of its overlays and props (note 138 O6 P2). */
+  door?: { exit: string; id: string; props: readonly Prop[]; feet: number };
 }
+/** A put-out prop: the picture x of its left edge (feet `feet` rows from the picture top). */
+type Prop = readonly [index: number, at: number];
 const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
   delta: [
     {
       key: "fisher-hut-spring",
       lot: { x: 40, y: 34, w: 9, h: 7 },
       doorX: 44,
+      door: {
+        exit: "fisher",
+        id: "fisher-hut",
+        props: [
+          [0, 92],
+          [1, 45],
+          [2, 26],
+        ],
+        feet: 129,
+      },
     },
     {
       key: "beach-elf-house-spring",
       lot: { x: 77, y: 23, w: 7, h: 5 },
       doorX: 80,
+      door: {
+        exit: "elf",
+        id: "beach-elf-house",
+        props: [
+          [0, 0],
+          [1, 96],
+          [2, 72],
+        ],
+        feet: 127,
+      },
     },
   ],
   forest: [
@@ -60,6 +85,16 @@ const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
       key: "farmstead-spring",
       lot: { x: 86, y: 15, w: 16, h: 8 },
       doorX: 90,
+      door: {
+        exit: "farmstead",
+        id: "farmstead",
+        props: [
+          [0, 4],
+          [1, 88],
+          [2, 112],
+        ],
+        feet: 165,
+      },
     },
     {
       key: "hermit-tower-spring",
@@ -72,6 +107,16 @@ const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
       key: "forge-hut-spring",
       lot: { x: 15, y: 40, w: 10, h: 7 },
       doorX: 18,
+      door: {
+        exit: "forge",
+        id: "forge-hut",
+        props: [
+          [0, 104],
+          [1, 128],
+          [2, -19],
+        ],
+        feet: 155,
+      },
     },
     {
       key: "mine-mouth-spring",
@@ -124,6 +169,7 @@ export function paintVillage(env: MapArtEnv): Set<string> {
   const have = (key: string): boolean => env.scene.textures.exists(key);
   const season = (key: string): string => glimpseKey(key, env.season);
 
+  let placed: Phaser.GameObjects.Image | undefined;
   const stand = (key: string, lot: Box, column?: number): boolean => {
     if (!have(key)) return false;
     const { ts } = env;
@@ -144,7 +190,53 @@ export function paintVillage(env: MapArtEnv): Set<string> {
     image.setData(WOOD_CANOPY_DATA, image.originY * image.height);
     env.add(image);
     env.add(footShadow(env.scene, x, y - 1, lot.w * ts * 0.8));
+    placed = image;
     return true;
+  };
+
+  /**
+   * The shop door's overlay over the picture and, when the shop is open, its props (note 138
+   * O6 P2). Overlays share the picture's anchor and fade; props stand in front on their own,
+   * scenery only (no collision), each with a foot shadow.
+   */
+  const paintDoor = (o: Outlying, pic: Phaser.GameObjects.Image): void => {
+    const d = o.door;
+    const state = d && env.shopStates?.[d.exit];
+    if (!d || !state) return;
+    const look = doorLook(state);
+    const overlayKey = season(`${d.id}-door-${look.overlay}-spring`);
+    if (have(overlayKey)) {
+      const over = footOrigin(
+        env.scene.add.image(pic.x, pic.y, overlayKey),
+        overlayKey,
+      )
+        .setDepth(pic.depth + 0.001)
+        .setData(FADE_ALONE_DATA, true);
+      over.setData(WOOD_CANOPY_DATA, pic.getData(WOOD_CANOPY_DATA));
+      env.add(over);
+    }
+    if (!look.props) return;
+    const left = pic.x - pic.originX * pic.width;
+    const top = pic.y - pic.originY * pic.height;
+    for (const [n, at] of d.props) {
+      const key = season(`${d.id}-prop-${n}-spring`);
+      if (!have(key)) continue;
+      const frame = env.scene.textures.getFrame(key);
+      const footY = top + d.feet + 1;
+      const prop = env.scene.add
+        .image(left + at, footY, key)
+        .setOrigin(0, 1)
+        .setDepth(Math.max(sortDepth(footY), pic.depth + 0.002));
+      env.add(prop);
+      env.add(
+        footShadow(
+          env.scene,
+          left + at + frame.width / 2,
+          footY - 1,
+          frame.width * 0.9,
+        ),
+      );
+    }
   };
 
   const drawn = (lot: Box): void => {
@@ -155,7 +247,10 @@ export function paintVillage(env: MapArtEnv): Set<string> {
   };
 
   for (const o of outlying ?? [])
-    if (stand(season(o.key), o.lot, o.doorX)) drawn(o.lot);
+    if (stand(season(o.key), o.lot, o.doorX)) {
+      drawn(o.lot);
+      if (placed) paintDoor(o, placed);
+    }
   if (!VILLAGE_MAPS.includes(env.mapId)) return skip;
 
   for (const [id, spring] of Object.entries(LOT_KEYS)) {

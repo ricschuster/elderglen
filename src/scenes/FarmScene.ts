@@ -207,6 +207,7 @@ import {
   doorShopId,
   doorShutLine,
   shopDoorOpen,
+  shopDoorStates,
 } from "../core/shophours";
 import { FURN_STAND_STOCK } from "../core/furniturecorners";
 
@@ -843,6 +844,9 @@ export class FarmScene extends Phaser.Scene {
       this.floorState = this.state.mines.visit(this.floor, day);
     // World objects: the painted map, the player and the facing marker.
     const world: Phaser.GameObjects.GameObject[] = [];
+    // The shop doors' state at this paint (note 139): drawGlow repaints when it changes.
+    const doorStates = shopDoorStates(this.state, id);
+    this.doorSig = JSON.stringify(doorStates);
     const painted = drawMapArt(
       this,
       {
@@ -857,6 +861,7 @@ export class FarmScene extends Phaser.Scene {
         season: dateOf(day).season,
         houseTier: this.state.houseTier,
         hallRestored: hallRestored(this.state.hall),
+        shopStates: doorStates,
       },
       MAP_PASSES,
     );
@@ -2612,6 +2617,8 @@ export class FarmScene extends Phaser.Scene {
   /** Open a screen over the farm. The farm is paused until it closes. */
   /** The tabbed in-game menu (note 49), on a tab. */
   private resumedAt = 0;
+  private doorSig: string | undefined;
+  private doorStamp = "";
 
   private openMenu(tab: string): void {
     if (this.leaving || this.marching) return;
@@ -4138,6 +4145,20 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /**
+   * Shop doors change picture with the hour (note 139): repaint the map when a door's state
+   * differs from the one it was painted with. Checked when the clock minute changes only.
+   */
+  private checkShopDoors(): void {
+    const clock = this.state.day.clock;
+    const stamp = `${clock.day}|${clock.minutes}`;
+    if (stamp === this.doorStamp) return;
+    this.doorStamp = stamp;
+    if (this.doorSig === undefined) return;
+    if (JSON.stringify(shopDoorStates(this.state, this.mapId)) !== this.doorSig)
+      this.render();
+  }
+
+  /**
    * The light map (notes 89 and 129): the night colour over the camera's view, multiplied
    * onto the world, with a pool lifted at each placed light and the worn ring, plus a soft
    * halo at lamp heads. Placed lights show once it is dusk outdoors, and always in the mines.
@@ -4150,6 +4171,7 @@ export class FarmScene extends Phaser.Scene {
     if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
       this.render();
     this.lampsWereOn = on;
+    this.checkShopDoors();
     const season = dateOf(clock.day).season;
     const outdoors = this.openAir;
     const raining = outdoors && isRaining(this.state.weather);
