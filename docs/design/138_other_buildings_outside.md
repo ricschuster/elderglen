@@ -10,7 +10,7 @@ note 137 the farm buildings.
 | --- | --- | --- | --- | --- |
 | Fisher's hut | River delta, east shore of the marsh lake, door (44, 40) | 9 by 7 | The fisher (F, halfling, candidate): rods, bait, lures | `fisher-hut` and `fisher-loft` (ladder up) |
 | Forest farmstead | Forest north-east, keeper's house x 86 to 101, y 15 to 22, door (90, 22) (owner 2026-12-19: bigger, door on the red door), three paddocks | 16 by 8 house (was 9 by 5) | The keeper (F, halfling, candidate): animals, hay | `forest-farmstead`, shop and home |
-| Beach elf house | Beach, on a dune, door (78, 30) | 9 by 7 | The odd elf (F, elf, candidate): the Homeward pin | `beach-elf-house`, shop and home |
+| Beach elf house | Beach part of the delta map, on a dune, x 77 to 83, y 23 to 27, door (80, 27) | 7 by 5 | The odd elf (F, elf, candidate): the Homeward pin | `beach-elf-house`, shop and home |
 | Forge hut | Mountain, x 15 to 24, y 40 to 46 | 10 by 7 | The smith dwarf (F, dwarf, candidate): ore, lamps | `forge`, 20 by 16 plan (note 86) |
 | Hermit's tower | Forest south-west, x 19 to 25, y 86 to 92, door (22, 92) | 7 by 7 | Rosmarin, the hermit witch (wizard race) | `hermit-tower`, tall plan 19 by 28 (note 86) |
 | Mine mouth | Mountain north-east, door (68, 10), cart stop beside it | 5 by 4 | Nobody; Maren (trainer, human) lives in the `mine-room` behind the entrance hall | `mine` hall, `mine-room` |
@@ -356,3 +356,91 @@ The owner chose a fenced yard in front of the byre, as at the Stardew ranch (own
 Built (2026-12-19): fence, yard earth, lane, trimmed road stub, lower right paddock removed, fence tile at (102, 22) in `forest.json`; flood fill test in `tests/forest-part2.test.ts`. Model: Sonnet, medium.
 
 Owner's look (2026-12-19c): the farmstead picture is approved, so O3 is done. Left for O6: the building, door overlays and props in game; a wooden post and rail fence for the yard and paddocks (the fence tile still draws as a stone wall); the yard dressing. Next: O4, the elf house (crown was spiky in the mock) and the hermit's tower.
+
+## O4 seed: beach elf house (2026-12-19)
+
+- Files: `art-source/objects/elf-house-seed.py` (`FROZEN = False`; the healer's `rowhw`, leaf roof, `dome_snow`, windows and door copied in and changed, `healer-shape-pass.py` untouched) writes `beach-elf-house.png`, `-winter`, `-door-shut`, `-door-open` and `-props` (56 by 32: sign 16 by 32, pin stand 16 by 32, basket of sea glass with a dish of pins 24 by 16); review script `scripts/art/review_o4_elf.py`, sheets `art-source/build/review/o4-elf-seed-1x.png` and `-3x.png` (not committed).
+- Footprint from the Delta map's objects layer: x 77 to 83, y 23 to 27, 7 by 5 tiles (the table's 9 by 7 and door (78, 30) are stale). Door object `elf` at tile (80, 27), the 4th tile from the left (picture x 48 to 63). Canvas 112 by 128: the 80 px lot plus 48 rows of overhang for the crown, bottom anchored; door centre x 56, foot row 121, 36 px tall (human 31, Brimmer 28).
+- Drawn: the crown is massed rounded clumps of dune grass in courses, places and sizes jittered so no rows show, the dome's own light leading (left lit, right and the overhang dark), each clump with a dark rim under its lower right and a grey-green rim light on lit tops; the healer's dome profile with a taller lobe on the right; four hand placed blade tufts on the outline only; six small clusters of pink thrift heads. Pale driftwood ribs (cream ramp, wool shade) bowed in curved lines with light straw reed screens woven between them, a driftwood sill log, an eave shadow under the crown. Two leaf shaped windows, a round topped arch with a driftwood frame and nine shells round it (two pink) and two down each jamb, driftwood plank steps down the door column. The glass float hangs from the left eave in a cord net. A low sand dune banked against the flanks with ripples, six marram tufts and three shells.
+- Winter: the grass on the needle ramp one step darker, frost on the rim lights, the healer's snow crown on both lobes, the dune turns to snow on the winter palette, snow on sills, steps and the float, the thrift heads dried.
+- Doors (note 139): the base shows the dark doorway with a warm low fill; shut is a woven reed screen across the arch with a shell toggle; open is the screen gathered and tied at the left jamb. Props in review: stand x 0, sign x 96, basket x 72 under the right sill, feet on row 127, clear of the door and windows.
+- Judgement calls: the canvas follows the map footprint (7 tiles), so the house is smaller than the healer; no driftwood fence post (no room beside the props); the props kit is a pin trade (brass headed pins on a sign, a stand and a dish), sea glass in the basket.
+- Weak spots for the shape pass: the crown clumps are still a little even in size and the course structure faintly shows on the right; the thrift heads are uniform 2 by 2 blocks; the glass float is small and close in value to the wall edge; the shut screen reads close to planks; the right lobe's top is narrow; the dune ripples are mechanical; props are rough.
+- Model: Opus, medium.
+
+### Shape pass (2026-12-19)
+
+- `art-source/objects/elf-house-shape-pass.py` redrew the house from the seed's geometry (canvas, door, footprint unchanged); `elf-house-seed.py` is `FROZEN = True` and the PNGs are the source. The shape pass script loads the frozen seed for its helpers only.
+- Crown: moved off the leaf teal to a dune grass ramp (silver 4 and 3 lit, sage 3 and 2 mid, needle 3 to 1 in shade, a few straw tips), clump sizes broken (0.55 to 1.45), courses jittered and the shade side's dark rims softened so no rows show, combed downward strokes inside the clumps, a combed fringe hanging over the wall; the right lobe widened with a rounded cap; a stray clump past the right overhang removed. Thrift heads 2 to 4 px in a pale and a deep pink, some with a stem dot, clustered on the lit side.
+- Walls: quiet limewash reed screens with a fine weave, thicker grey driftwood ribs (silver, light edge, dark side) bowing outward, window and door frames in the same driftwood, shells round the arch set on the frame with a dark foot (two pink).
+- Sand: a pale warm cream dune with a light top edge and a shaded front, four marram tufts with straw tips, two shells, no ripples; in winter the same dune on the snow ramp.
+- Doors: the warm fill in flat amber bands; shut is vertical reeds with uneven gaps, two twisted cord ties and a shell toggle; open is the screen gathered as a reed bundle pinched at a cord tie. Glass float: larger blue-green ball in a rope diamond net with a glint, hung clear of the wall edge.
+- Props: driftwood sign with a brass pin, the stand with two pins on cords (no longer merged by the outline), the basket of sea glass with a dish of pins.
+- Winter: grass on the needle ramp with a pale needle rim light (no white lattice), no straw tips, the seed's snow caps on both lobes.
+- Review: `art-source/build/review/o4-elf-seed-3x.png` and `-1x.png` (now showing the shape pass).
+- Left: the shade side still reads a little like foliage (large calm teal masses, few strokes); the dried winter thrift reads as brown specks; the shut screen is only partly free of a plank read at 1x; outline lint lists unoutlined edges (non-strict, as the other buildings).
+- Model: Opus, medium.
+
+### Review and hand draw (2026-12-19)
+
+An independent review against the healer, the fisher's hut, the burrow-gardener and the hatter found six faults. All were fixed in the tables of `art-source/objects/elf-house-hand.py`, which runs the frozen shape pass with three parts swapped and then places marks from lists (no noise), so a rerun gives the same PNGs.
+
+1. **Shade side read as tree foliage:** large calm teal masses with few strokes. Now the same dune grass in shadow: less saturated (sage 2, 1, 0 in place of needle 3, 2, 1), each clump's shade body combed into downward strokes (light at the top, dark below, the comb line set per column), dark blade tips hanging from each rim over the clump below, a few light blade tips and eight dry straw tips. The leaf green tufts on the outline are on the crown's grey-green. Row change rate in the shade went from 0.32 to 0.37 (lit side 0.49).
+2. **Shut screen read as planks at 1x:** redrawn as 21 single reeds of uneven tone (light, mid, two dark, one pale straw), ragged cut ends under the arch with the dark doorway showing, joints at odd heights, two cord ties that sag in the middle and shade the reeds under them, the shell toggle on a cord loop.
+3. **Winter thrift read as brown specks:** removed; four pale seed heads on stems on the lit side.
+4. **Holes in the crown** (66 px) showed the wall through as dark slits, like eyes, at the middle and above the door. Filled as shade grass.
+5. **Winter:** a ledge of snow ran past the crown's right edge; cut back and outlined.
+6. **Marks:** light catches on the ribs' edges, six blade tips over the crown's outline, sand crumbs at the foot, a glint on the float and one on each window.
+
+Light direction, value range, door place and props were in line with the approved set; the props were left as the shape pass drew them.
+
+Weak spots: the large lower right shade clump is still one calm mass at 1x, only combed; the lit side is pale silver against a pale wall, so the eave line carries the split; the winter seed heads are barely visible at 1x; the open door overlay was not changed; outline lint lists unoutlined edges (non-strict, as the other buildings).
+
+Review: `art-source/build/review/o4-elf-seed-1x.png` and `-3x.png`.
+
+Model: Opus, medium
+
+Owner's look (2026-12-19d): the elf house looks great, approved as drawn (summer, winter, shut and open overlays, props), the weak spots above agreed as known. Next: the hermit's tower, the same way.
+
+## O4 seed: hermit's tower (2026-12-19)
+
+- Files: `art-source/objects/hermit-tower-seed.py` (`FROZEN = False`; the library's snow cap and the Outpost and library ideas of course laying, slate flags and eave shade copied in and changed, the approved scripts untouched) writes `hermit-tower.png` and `hermit-tower-winter.png`; review script `scripts/art/review_o4_tower.py`, sheets `art-source/build/review/o4-tower-seed-1x.png` and `-3x.png` (not committed). No door overlays and no props (note 139: the hermit's corner keeps counter hours with no door lock); the picture shows the door shut.
+- Canvas and door: 112 by 200 (the 7 tile footprint, Forest x 19 to 25, y 86 to 92, not widened), bottom anchored, row 199 the dark foot line; door object `hermit` at (22, 92), the 4th tile column (picture x 48 to 63); door centre x 56, foot row 196, 33 px tall (human 31, Brimmer 28), a worn step on rows 197 and 198. The tower stands about as tall as the Outpost tower.
+- Drawn: a round tower whose axis leans right as it rises (16 px over the 120 wall rows, on a slight crook) and narrows from 43 to 38 px; rough courses 5 to 8 rows tall laid along the axis, each course tilted with the local lean, some stepping a pixel out of line, two projecting rough bands; blocks of uneven width foreshortened round the curve, per block tone and a few chips, lit upper left with a rim on the left edge, dark on the right. Moss (needle ramp) in the joints, heavier on the shaded side and at the foot, clumps on the shade side, on the band tops and at the base. A crooked slate cone (silver ramp) tipped right (tip 11 px right of the eave centre), flaring a little at the eave, courses that sag unevenly, staggered slates, lit left, a few moss clumps, a dark eave underside and the cone's cast shade on the wall top, a bent iron finial with a knob. Two round windows in rough surrounds (the high one larger). A shut round topped plank door in a rough voussoir ring with iron straps and a ring pull. A lean-to of old moss grown boards against the tower's left side on one corner post, a planked back in shade with a shelf of pots, six drying bunches from the beam, a raised bed of herbs (sage, lavender, green herbs, chamomile heads). Five bottles by the door, ferns and two loose stones at the foot.
+- Winter: snow on the lip of each slate course (lit and middle, broken), a line along the cone's lit edge, a bank on the eave, snow on the lean-to roof, broken caps on the bands and the window sills, a cap on each bottle, a mound over the bed with dry stalks through it; moss and herbs take the winter palette (needle, leaf).
+- Judgement calls: the canvas stays 112 wide (the lean and the lean-to fit); the lean is in the shape, not a shear; moss stays on the needle ramp so that it turns with the winter palette, which makes it bluer than a yellow moss; bottles and bunches are on existing ramps (glass, amber, sage, azure, root, thatch).
+- Weak spots for the shape pass: the moss reads teal and the joint moss on the right is busy, a dark stripe at 1x; the herb bed and the bunches are loud (saturated leaf and root); the lean-to back and shelf are rough; the course steps on the silhouette are faint; the cone's lower courses are even and its eave arc is flat; the high band's winter cap is a long line; bottles are small and close together; the finial is tiny at 1x.
+- Model: Opus, medium.
+
+### Shape pass (2026-12-19)
+
+- `art-source/objects/hermit-tower-shape-pass.py` redraws the tower from the seed's geometry (canvas 112 by 200, door centre x 56, foot row 196, the leaning axis and its courses, windows and door unchanged); `hermit-tower-seed.py` is `FROZEN = True` and the PNGs are the source. The script imports the frozen seed for its helpers only.
+- Cone: the axis leans a little low down and bends further over in its upper third (tip 14 px right of the eave centre), with slightly concave flanks; slate courses of uneven depth (2 to 6 rows, smaller near the tip) that follow the bend and the eave arc, a dark shadow row under each course and a lit lip, wider slates with uneven feet (some hang a row lower), a few slipped slates with a dark gap above and a few missing ones showing the dark battens; the eave flares and wobbles, overhangs the wall by about 10 px each side, with a lit lip and a dark underside; the finial is a collar, a rod bent over to the right and a knob, readable at 1x. Silver ramp kept.
+- Moss: own summer tones (leaf 1 to 3 in shade, meadow 3 to 5 on the lit side), mapped to needle 1 to 6 in the winter picture. Soft patches from a smooth noise field that gather in the joints, at the foot and a little more on the shaded side, cushions with gaps on the band tops and a few fringes over the band faces; no continuous stripe on the right.
+- Lean-to: a short roof of weathered timber shingles in staggered courses with a scalloped edge and moss, on two rough poles, against the tower; a woven wattle back in shade under it; six drying bunches (olive, straw, dried lavender, sage) tied at the top with ragged heads under the eave; a low rubble wall of rounded stones with an uneven, mossy top; the herb bed in front with a rough stone edge. No shelf of bottles.
+- Herbs: six mounds with ragged tops and sprigs in grey-green (silver), olive (meadow) and leaf, a few lavender, white and yellow dots.
+- Bottles: four, grouped right of the door: a tall green glass bottle, an amber bottle, a corked clay jar with a dark band, a small blue vial in front. Ferns and stones moved right to make room.
+- Outline: course offsets set by hand (`STEPS`) so the silhouette has clear one and two pixel steps and bulges on both sides.
+- Winter: snow on the course lips in broken lengths (more low down and on the lit side), on the lit left edge in pieces, a bank on the flared eave that breaks on the shaded right, a layer with lumps on the lean-to roof, short drifts with gaps on the bands, sills, the rubble wall top, bottle caps, the mound over the bed with dry stalks; moss on the needle ramp.
+- Review: `art-source/build/review/o4-tower-seed-1x.png` and `-3x.png` (now showing the shape pass).
+- Left: the grey-green herb mounds still read a little like stones (rounded and outlined; leaf shapes are hand pass work); moss on the tower is light at 1x; the lean-to roof's shingles are regular; the right side's dark joints (from the seed) still make a darker band; outline lint lists unoutlined edges (non-strict, as the other buildings).
+- Model: Opus, medium.
+
+### Review and hand draw (2026-12-19)
+
+An independent review against the Outpost, the library, the forge hut, the healer and the beach elf house found the faults below; light direction (upper left), value range, door place, lean and the cone's bend were in line and were kept. All fixes are in the tables of `art-source/objects/hermit-tower-hand.py`, which runs the frozen shape pass with five parts swapped (its random draws kept in the same order, so stones and slates do not move) and places marks from lists (no new noise), so a rerun gives the same PNGs.
+
+1. **Moss read as bright lime ivy streaks:** the field followed the vertical joints and used meadow 4 and 5. Now cushions: the field gathers in the bed joints, on the band tops, round the window rings, at the foot and on the shaded side; anything thinner than 2 by 2 and any narrow upright run is dropped. Tones muted (needle 2 to 4 in shade, leaf 4 olive, meadow 3 on lit tops, a few meadow 4 pixels), a lit top row, a darker underside and a little texture. The cone's moss and the lean-to's take the same tones; winter stays on the needle ramp.
+2. **Herb bed read as grey stones and lime grass:** six leafy mounds on dark soil with pointed leaf tips on the outline and light leaf strokes inside, in grey-green (needle), olive, dark green and thyme green (crop), varied heights; five lavender spikes, white and yellow flower dots. The rubble wall keeps only three moss cushions, so it reads as stone.
+3. **Missing slates showed as dark slits:** two of the three filled with the neighbouring slate tone; the one left (high on the shaded side) shows its batten under the course shadow.
+4. **Dark band of joints on the right:** joints are stone 1 up to the last fifth of the width (were stone 0 from the middle), and no block face is darker than stone 1.
+5. **Regular lean-to shingles:** widths, tones and drops per shingle from tables, three cut short at the lower edge.
+6. **Marks:** light catches on the lit stone edge and on slate lips, six moss tufts over the shaded outline, a glint on each window and three on the bottles, stone crumbs at the foot.
+
+Weak spots: the tower reads a little darker than the approved stone at 1x (moss and shade side); the big cushion right of the door is the heaviest moss mass; the herb mounds are still a little blocky at 8x and the lavender is small at 1x; the wattle back of the lean-to reads as planks (not changed); winter moss on the needle ramp is teal; outline lint lists unoutlined edges (non-strict, as the other buildings).
+
+Review: `art-source/build/review/o4-tower-seed-1x.png` and `-3x.png`.
+
+Model: Opus, medium
+
+Owner's look (2026-12-19d): the hermit's tower looks good, approved as drawn (summer and winter), the weak spots above agreed as known. O4 is done. Next: O5, the quarry tent, then O6 in game.
