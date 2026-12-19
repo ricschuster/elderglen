@@ -425,3 +425,20 @@ Owner's look (2026-12-19d): the elf house looks great, approved as drawn (summer
 - Review: `art-source/build/review/o4-tower-seed-1x.png` and `-3x.png` (now showing the shape pass).
 - Left: the grey-green herb mounds still read a little like stones (rounded and outlined; leaf shapes are hand pass work); moss on the tower is light at 1x; the lean-to roof's shingles are regular; the right side's dark joints (from the seed) still make a darker band; outline lint lists unoutlined edges (non-strict, as the other buildings).
 - Model: Opus, medium.
+
+### Review and hand draw (2026-12-19)
+
+An independent review against the Outpost, the library, the forge hut, the healer and the beach elf house found the faults below; light direction (upper left), value range, door place, lean and the cone's bend were in line and were kept. All fixes are in the tables of `art-source/objects/hermit-tower-hand.py`, which runs the frozen shape pass with five parts swapped (its random draws kept in the same order, so stones and slates do not move) and places marks from lists (no new noise), so a rerun gives the same PNGs.
+
+1. **Moss read as bright lime ivy streaks:** the field followed the vertical joints and used meadow 4 and 5. Now cushions: the field gathers in the bed joints, on the band tops, round the window rings, at the foot and on the shaded side; anything thinner than 2 by 2 and any narrow upright run is dropped. Tones muted (needle 2 to 4 in shade, leaf 4 olive, meadow 3 on lit tops, a few meadow 4 pixels), a lit top row, a darker underside and a little texture. The cone's moss and the lean-to's take the same tones; winter stays on the needle ramp.
+2. **Herb bed read as grey stones and lime grass:** six leafy mounds on dark soil with pointed leaf tips on the outline and light leaf strokes inside, in grey-green (needle), olive, dark green and thyme green (crop), varied heights; five lavender spikes, white and yellow flower dots. The rubble wall keeps only three moss cushions, so it reads as stone.
+3. **Missing slates showed as dark slits:** two of the three filled with the neighbouring slate tone; the one left (high on the shaded side) shows its batten under the course shadow.
+4. **Dark band of joints on the right:** joints are stone 1 up to the last fifth of the width (were stone 0 from the middle), and no block face is darker than stone 1.
+5. **Regular lean-to shingles:** widths, tones and drops per shingle from tables, three cut short at the lower edge.
+6. **Marks:** light catches on the lit stone edge and on slate lips, six moss tufts over the shaded outline, a glint on each window and three on the bottles, stone crumbs at the foot.
+
+Weak spots: the tower reads a little darker than the approved stone at 1x (moss and shade side); the big cushion right of the door is the heaviest moss mass; the herb mounds are still a little blocky at 8x and the lavender is small at 1x; the wattle back of the lean-to reads as planks (not changed); winter moss on the needle ramp is teal; outline lint lists unoutlined edges (non-strict, as the other buildings).
+
+Review: `art-source/build/review/o4-tower-seed-1x.png` and `-3x.png`.
+
+Model: Opus, medium
