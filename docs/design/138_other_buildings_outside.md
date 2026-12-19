@@ -587,3 +587,5 @@ Model: Sonnet, medium. Branch `feat/o4-elf-house`.
   with the scene running: shut to open with props. Review images: `art-source/build/review/o6-doors/` (not committed).
 - **Follow-ups:** the winter ground around the delta and forest lots still draws green in the shots (map ground, not
   this package); the forge door-only shot (19:10) is dim in winter; the Hearthwell eight need their overlays.
+
+Owner's look (2026-12-19e): O6 approved as built (pictures in game, door overlays and props, farmstead fence, quarry camp). Note 138 is done apart from the follow-ups in handoff 2026-12-19e.
