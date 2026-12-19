@@ -44,7 +44,7 @@ import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 from mock_other_buildings import burrow_mound, smoke  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 NAMES = ("farmstead",)
 SUFFIXES = (".png", "-winter.png", "-door-shut.png", "-door-open.png", "-props.png")
 I = px.INDEX_OF
