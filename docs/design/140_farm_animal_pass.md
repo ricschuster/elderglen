@@ -247,3 +247,48 @@ informational, close to A2c's).
 The owner looked at `a2-coop-marks.png` and the two animated previews (`a2-coop-anim.gif`, every
 pose in place; `a2-coop-walk.gif`, walking across at 22 px a second) and approved the coop batch
 as drawn. A2 is done. The preview frame times (160 ms and 100 ms) are placeholders for A4.
+
+## Built: A3a barn seed (2026-12-19)
+
+- **Files:** `art-source/animals/barn-seed.py` (seed, `FROZEN = False`; set True after the shape
+  pass), nine indexed sheets `cow.png`, `cow-young.png`, `goat.png`, `goat-young.png`, `sheep.png`,
+  `sheep-young.png`, `sheep-shorn.png`, `pig.png`, `pig-young.png` (128 by 160), coat keys in
+  `src/content/animal-coats.json`. `review.py` takes `--batch coop|barn` (default coop, coop output
+  unchanged) and writes `art-source/build/review/a3-barn-seed.png`; the new `preview.py --batch
+  coop|barn` writes `a3-barn-anim.gif` (every sheet and pose cycling in place, 160 ms) and
+  `a3-barn-walk.gif` (each sheet walking across at 22 px a second, 100 ms frames). All git-ignored.
+  No export and no game hook-up yet (package A4).
+- **Layout (every sheet, 32 by 32 cells):** as the coop: row 0 walk down 0 to 3, row 1 walk right,
+  row 2 walk up, row 3 graze down 0 and 1 then graze right 0 and 1, row 4 sleep 0 and 1 (the top
+  edge swells 1 px, the belly stays), two spare cells. Walk frames 0 and 2 stand, 1 and 3 step:
+  diagonal leg pairs swing 3 px (2 px for the young) and the forward legs lift 1 row (front view:
+  one front leg lifts 1 row). Hooves and feet on row 31 when standing.
+- **Sizes (side view, tail to nose):** cow body 22 wide, about 29 long, back at row 9, legs 10 rows;
+  pig body 22 wide, about 28 long, low (back at row 15, legs 6 rows); sheep wool mass 20 wide, about
+  27 long, 22 rows tall; goat body 18 wide, about 26 long, legs 11 rows, head up at row 8; shorn
+  sheep the sheep's frame with a thin body (16 by 9) and no wool. Young about 16 to 19 long (calf
+  and lamb 19, kid 17, piglet 17), drawn by the same code and the same body numbers in every pose,
+  so they keep their size in graze and sleep.
+- **Colour:** the main coat on the `wool` ramp. Fixed, with a `hair` 0 edge: hooves (`hair` 1),
+  eyes, noses and muzzles (`blossom`, goat `linen`), cow horns and goat horns and beard (`linen`),
+  the udder (`blossom`), pig snout and inner ears (`blossom`), the sheep's cream face (`linen`) and
+  dark legs (`hair` 2, far legs `hair` 1). No cow patches (plain coat on purpose).
+- **Coats:** cow `#ece6d6` and `#8a5a3a`, cow-young `#f0e8d8` and `#a06c48`; goat `#d8cdb8`,
+  goat-young `#e6dcc8`; sheep `#e8e2d2`, sheep-young `#f0ead8`, sheep-shorn `#d4b8aa`; pig
+  `#e8a4a4`, pig-young `#f2b8b4`. My picks; the owner may change them.
+- **Study:** Stardew barn animals on the yard frames (goat, pig, spotted cow) were cropped into the
+  review row; no sheep was visible in the saved frames, so the sheep has no reference crop.
+- **Weak spots for the shape pass:** the cow side head is a bump on the shoulder with no neck line,
+  muzzle or jaw; heads in general are ellipse unions, the goat head and horns and the pig ear are
+  a few pixels; the udder is a 2 by 3 pink block; the walk legs are straight lines with a lean, the
+  far legs a flat darker colour, stride frames look spindly (goat and young worst); the front
+  views are a chest ellipse and a head ellipse on two pillars (no shoulders, no hind legs hint),
+  the young front views are very small; the back views are a blob with a tail line, the cow tail
+  is a plain strip, goat and pig rumps barely differ from the front; graze right heads are pasted
+  low (sheep and goat necks are lumps), graze down moves the head onto the legs; the sleep poses
+  are flat mounds with a small head and one folded hoof, no folded legs; the sheep's wool is a
+  five ellipse cloud with only two highlight pixels, the shorn sheep body is a plain rectangle and
+  its ear reads as a dark wedge; the dark sheep legs are very dark against the cream (a large
+  share of the sheet); outlines are the coat's darkest step on the body, `hair` 0 on fixed parts;
+  `px lint` lists outline pixels not step 0 or 1 where fixed parts touch the coat (cow 176, sheep
+  80, pig 80).
