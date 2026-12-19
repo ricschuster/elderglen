@@ -292,3 +292,48 @@ as drawn. A2 is done. The preview frame times (160 ms and 100 ms) are placeholde
   share of the sheet); outlines are the coat's darkest step on the body, `hair` 0 on fixed parts;
   `px lint` lists outline pixels not step 0 or 1 where fixed parts touch the coat (cow 176, sheep
   80, pig 80).
+
+## Built: A3b-1 cow and goat shape pass (2026-12-19)
+
+- **Files:** `cow.png`, `cow-young.png`, `goat.png`, `goat-young.png` in `art-source/animals/`
+  redrawn by hand (char grids per pose written through `px`, judged at 8x and at 4x in the
+  review), now the source for these four sheets. `barn-seed.py` stays `FROZEN = False` until the
+  sheep and pig pass (A3b-2) is done. Review image: `art-source/build/review/a3-barn-shape.png`;
+  `preview.py --batch barn` rebuilt the walk and pose GIFs. Layout, cell size, coats and the
+  `wool` ramp rule unchanged.
+- **Sizes:** cow back at row 11, body 14 rows deep (rows 11 to 24), legs 7 rows (25 to 31), rump
+  to nose 29 px (the tail hangs 2 px behind); goat back sloping from row 14 (rump) to row 13 (withers), body 10 rows deep,
+  legs 8 rows, 3 px wide, rump to nose 26 px; calf and kid body 10 rows deep, legs 8 rows, about
+  19 px rump to nose, head about 8 by 8 (big for the body). Hooves on row 31 in every standing
+  frame.
+- **Cow:** deep barrel with a straight back, hip bones and withers lit, thigh and shoulder lines,
+  a dip behind the poll, ear flap, eye, horn nubs, broad pink muzzle with a nostril and a jaw
+  shade; tail hangs clear of the rump with a dark tuft; udder between the legs. Legs taper with a
+  hock on the hind leg, far legs on `wool` 2 with their own outline. Stride frames: diagonal
+  pairs, the forward pair bent and lifted 1 row, the back pair stretched.
+- **Front and back views:** front is the face (horns, sideways ears, eyes, broad muzzle) over a
+  rounded chest with the back showing above, short leg stubs below, hind hooves peeking between;
+  one front leg lifts in frames 1 and 3. Back is a rump with hip bumps, a tail down the middle
+  with a tuft, the udder, hind legs with hocks and the head top with horns and ears beyond; one
+  hind leg lifts in frames 1 and 3.
+- **Graze:** right, the neck reaches down and forward from the shoulder, the head at grass level
+  with the muzzle on the ground, frame 1 lowers the jaw 1 px. Down, the head drops in front of the
+  chest showing the forehead, horns and ears, 1 px lower in frame 1.
+- **Sleep:** a lying body on the cell floor, a folded hind leg drawn as a haunch oval with the
+  hoof poking forward, the folded front leg under the chest with its hoof out, head up on the
+  neck with a closed eye. Frame 1 lifts the back 1 px by repeating an inside row (no outline row
+  copied).
+- **Goat:** lean body, back-swept curved horns, long narrow face with a pale muzzle, beard,
+  drooping ear, upright tail. Front view: short horn prongs, narrow face and beard; back view:
+  the upright tail on the rump. Graze right: the horns lie back along the neck.
+- **Young:** calf and kid share one build (short body, big head, long legs); calf with a broad
+  pink muzzle and hanging tail, kid with a narrow face, horn buds, upright tail and no beard.
+  Front and back views are drawn at the side view's scale (about 12 px wide body, 8 px head).
+- **Weak spots for the independent review:** the cow front head is a long rectangle whose side
+  outlines read a little like a frame; the cow and goat graze down poses show a plain block of
+  back above the head; the goat graze down eyes look like brows at 8x; the far legs are a plain
+  `wool` 2 strip; the cow back tail reads as a bar with a knob; the folded front legs in the
+  sleep poses are blocky; walk front and back frames change only one lifted leg (no body sway);
+  the young side heads are a simple rounded block, ears a small flap. `px lint`: no palette
+  faults; outline pixels not on step 0 or 1 are fixed parts and marks touching the coat edge
+  (cow 164, calf 108, goat 90, kid 38), left on purpose.
