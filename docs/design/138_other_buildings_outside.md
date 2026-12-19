@@ -28,7 +28,9 @@ building on the pier; Marnie's ranch is a red farmhouse with a barn look; Elliot
 beach is a small log cabin; Clint's blacksmith is in town, a stone and timber shop; the Wizard's
 tower is a tall round stone tower with a pointed roof; the mines entrance is a dark opening in
 the cliff with a timber frame and a minecart; Linus lives in a small tent by a fire. These are
-references for scale and readability only.
+references for scale and readability only. Checked 2026-12-19 against the owner's screenshots
+(SC-252): as remembered, except the mines entrance is a small timber framed doorway in the cliff
+with no minecart in view, and the blacksmith is dark grey stone with a dark timber roof.
 
 ## Lore (settled elsewhere)
 
