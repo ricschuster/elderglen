@@ -33,6 +33,8 @@ import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 from PIL import Image  # noqa: E402
 
+FROZEN = True  # the pictures have had their hand pass (farmstead-hand.py); the PNGs are the source
+
 # the seed's helpers without running its writes
 _src = open(os.path.join(HERE, "farmstead-seed.py")).read().split("\na = building()")[0]
 _src = re.sub(r"\nFROZEN = (True|False)", "\nFROZEN = False", _src)
@@ -662,6 +664,8 @@ def overlay_open():
 
 
 def main():
+    if FROZEN and "--force" not in sys.argv:
+        sys.exit("farmstead.png exists; it is the source now (use --force to overwrite it)")
     a0 = load("farmstead.png")
     c = mb.C(W, H, 7)
     c.a = a0.copy()

@@ -31,6 +31,8 @@ sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 
+FROZEN = True  # the pictures have had their hand pass (farmstead-hand.py); the PNGs are the source
+
 _spec = importlib.util.spec_from_file_location("br1b", os.path.join(HERE, "burrow-retired-shape-pass.py"))
 br = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(br)  # Canvas, chimney, smoke, snow_cap (the gardener's helpers)
@@ -728,6 +730,8 @@ def small_pictures():
 
 
 def main():
+    if FROZEN and "--force" not in sys.argv:
+        sys.exit("farmstead.png exists; it is the source now (use --force to overwrite it)")
     for name, winter in (("farmstead.png", False), ("farmstead-winter.png", True)):
         px.write_indexed(build(winter), os.path.join(HERE, name))
         print("wrote", name)

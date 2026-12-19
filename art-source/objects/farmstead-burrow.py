@@ -29,6 +29,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tools"))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
+
+FROZEN = True  # the pictures have had their hand pass (farmstead-hand.py); the PNGs are the source
 import mock_buildings as mb  # noqa: E402
 
 I = px.INDEX_OF
@@ -491,6 +493,8 @@ def build(winter, src):
 
 
 def main():
+    if FROZEN and "--force" not in sys.argv:
+        sys.exit("farmstead.png exists; it is the source now (use --force to overwrite it)")
     for name, winter in (("farmstead.png", False), ("farmstead-winter.png", True)):
         path = os.path.join(HERE, name)
         src = px.read_indexed(path)
