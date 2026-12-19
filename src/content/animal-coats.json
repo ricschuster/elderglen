@@ -1,0 +1,8 @@
+{
+  "chicken": ["#ece6d6", "#9a5a32"],
+  "chicken-young": ["#f0d870", "#b08050"],
+  "duck": ["#a89070"],
+  "duck-young": ["#f0d860"],
+  "rabbit": ["#9a8670"],
+  "rabbit-young": ["#b8a890"]
+}
