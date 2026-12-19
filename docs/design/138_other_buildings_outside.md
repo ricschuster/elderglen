@@ -326,3 +326,18 @@ Model: Opus, medium
 Weak spots: the earth face is still wider and emptier than the gardener's above the door; the three light clumps over the home are close in shape; the byre's front is darker and simpler than the barn's; the bale prop's dark edge still makes it a little solid.
 
 Model: Opus, medium
+
+#### Review fixes and hand draw (2026-12-19)
+
+An independent review found seven faults; all were fixed in the placement lists of `farmstead-hand.py`, so a forced rerun still gives the same PNGs.
+
+- **Turf:** the two flat bands are now interlocking clumps, each drawn once, with odd blades at their edges. The row change rate over the home went from 0.13 to 0.23 (hatter 0.25, fisher's hut 0.32, whole picture). Deep green gathers toward the byre, and tufts run down both flanks.
+- **Earth:** blades hang over it with a dark line under each, grass bites into both sides, there is more earth beside the left window, and crumbs and pebbles lie in the face.
+- **Left bay:** no cow, rail or post. It is an empty stall with a planked back wall, one cross rail, a hay rack, shaded side walls and a straw floor. The right bay has the same planks above the hay.
+- **Byre:** end stones square to the ground, the brace let into post, rail and plate, loose straw on the roof's side edges.
+- **Winter:** a broken blue grey shadow and a shallow dip replace the black line behind the ridge; snow tapers down the right flank. Smoke is now separate puffs in both pictures.
+- **Props:** the churn has a lid, neck, sloped shoulder and two loop handles; the sign's ear has separate grains.
+
+Weak spots: the mid green clumps in the lit crown are still close in size; the hanging blades are shorter and less massed than the gardener's; the planks are brown, between the old dark fill and the oak frame, so the stall stays dim beside the limewash; the churn's handles are thin and hard to see at 1x.
+
+Model: Opus, medium
