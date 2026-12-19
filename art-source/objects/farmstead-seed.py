@@ -1,29 +1,30 @@
 #!/usr/bin/env python3
 """farmstead-seed: the Brimmer forest farmstead (note 138, O3 key frame).
 
-Owner 2026-12-19: the round home door is the shop door; the map door moves to it; the byre is always
-open, scenery. Writes, all 144 px (9 tiles) wide and 112 px tall (the 80 px lot plus 32 px for the
-turf bank and the chimney), anchored at the bottom edge:
-  objects/farmstead.png and farmstead-winter.png: a long low Brimmer farm burrow. A plain turf
-    bank (the approved burrow recipe without the crop rows: dark soil face with stones, tufts),
-    one round window, a chimney with smoke, a rounded hay rick and an oak fence at the right, and
-    in the middle the timber byre front (limewash cob, oak framing, barn thatch) with its stable
-    door always open: upper leaves folded flat on the wall, dark inside with hay and a cow's head,
-    the closed lower leaf and its oak ledge. The byre is scenery, with no overlay. The picture
-    has NO shop door: the round door is the overlay. Winter: turf turns to the needle ramp (as the
-    approved winters) with snow on the bank, thatch, soil lip, rick and ledges.
-  objects/farmstead-door-shut.png and farmstead-door-open.png (144 by 112, transparent except the
-    door; note 139): the red round Brimmer door centred on x 24 (door body x 14 to 34, frame 11 to 37), foot row 110,
-    centred on the 2nd tile column (picture x 16 to 31), the new map door tile. Shut = round red plank door with hinge
-    bands and a ring; open = ajar: dark doorway with a glow, the leaf swung in as a narrow slab at
-    the hinge side, the hat peg and hat on the wall beside it.
+Owner 2026-12-19: the red round home door is the shop door (map door (90, 22)); the byre is always
+open, scenery; and the lot is much bigger, 16 by 8 tiles (Forest x 86 to 101, y 15 to 22). Writes,
+all 256 px (16 tiles) wide and 160 px tall (the 128 px lot plus 32 px for the turf bank, chimney
+and the byre roof), anchored at the bottom edge:
+  objects/farmstead.png and farmstead-winter.png: left, about 7 tiles, a tall turf bank burrow (the
+    hatter's dome and the approved burrow recipe: dark soil face with stones, tufts), two round
+    windows with stone rings, a chimney with smoke; right, about 9 tiles, the byre: barn thatch
+    roof with thick rounded eaves, limewash cob, oak frame, two open round arched bays (dark
+    inside with hay; a cow's head looks out of the left bay over its oak ledge; the right bay is
+    stacked with hay), a loft hatch, a water trough between the bays, a rounded hay rick at the right end. The byre is scenery, no overlay. The picture has NO shop door: the
+    round door is the overlay. Winter: turf turns to the needle ramp (as the approved winters)
+    with snow on the bank, thatch, soil lip, rick and ledges.
+  objects/farmstead-door-shut.png and farmstead-door-open.png (256 by 160, transparent except the
+    door; note 139): the red round Brimmer door centred on x 72 (body x 62 to 82, frame 59 to 85),
+    foot row 158, on the 5th tile column (picture x 64 to 79), the map door (90, 22). Shut = round
+    red plank door with hinge bands and a ring; open = ajar: dark doorway with a soft warm fill
+    low in it, the leaf swung in as a narrow slab at the hinge side, the hat peg and hat beside it.
   objects/farmstead-props.png (64 by 32): the put-out props, three separate sprites, bottom
     aligned, each in its own cell (x, y, w, h): sign board on a post (0, 0, 24, 32), hay bale
-    (24, 0, 24, 32), milk churn (48, 0, 16, 32). Set out in front only while the counter serves.
+    (24, 0, 24, 32), milk churn (48, 0, 16, 32). Set out beside the red door while the counter serves
+    (the review sets them on the landing, clear of door, windows and bays).
 Draw order in game: building, then the door overlay (shut when closed, open when the door or the
 counter is open), then the props when the counter serves.
-Anchor: the round door's foot (24, 110). The map door tile moves to the 2nd tile column (lot x 92
-to 100, y 18 to 22, 9 by 5 tiles). Door at Brimmer person height: 25 tall.
+Anchor: the round door's foot (72, 158). Door at Brimmer person height: 25 tall.
 
 The seed of the shape pass (O3). Run from art-source/:
     python3 objects/farmstead-seed.py
@@ -53,13 +54,12 @@ for _n in NAMES:
         if FROZEN and os.path.exists(os.path.join(HERE, _n + _s)) and "--force" not in sys.argv:
             sys.exit(f"{_n}{_s} exists; it is the source now (use --force to reseed)")
 
-W, H = 144, 112
-DX, DB, R = 24, 110, 10      # the round door: centre x, foot row, radius
-WX0, WX1 = 48, 96           # byre wall
-OX0, OX1 = 59, 84          # byre opening
-OY0, OY1 = 84, 109
-LEDGE_Y = 98                 # top of the closed lower leaf, the counter ledge
-BCX = 72                    # byre centre x
+W, H = 256, 160
+DX, DB, R = 72, 158, 10     # the round door: centre x, foot row, radius
+WX0, WX1 = 118, 246         # byre wall
+BCX = 182                   # byre centre x
+BAYS = ((130, 168), (196, 232))   # the two open arched bays (x0, x1)
+BAY_TOP, BAY_BASE = 126, 153
 
 
 def thatch_roof(c, cx, top, eave, h0, h1):
@@ -108,80 +108,42 @@ def cow_head(c, x, y):
     c.rect(x + 8, y - 2, x + 8, y - 1, "limewash", 3)
 
 
-def building():
-    c = mb.C(W, H, 42)
-    mb.mound(c, 72, 68, 36, 58, 66, 110)
-    r = np.random.default_rng(9)
-    for y in range(c.h):
-        for x in range(c.w):
-            if c.ramp_at(x, y) == "dirt":
-                c.put(x, y, "soil", int(px.STEP_OF[c.a[y, x]]))
-            elif c.ramp_at(x, y) == "bloom":
-                c.put(x, y, "turf", 4)
-    for _ in range(70):  # stones in the soil face
-        x, y = int(r.integers(10, 134)), int(r.integers(69, 104))
-        if c.ramp_at(x, y) == "soil" and c.ramp_at(x + 3, y) == "soil":
-            k = float(r.choice([1.5, 2, 2.5]))
-            c.disc(x, y, k, "stone", 3)
-            c.put(x - 1, y - 1, "stone", 4)
-            c.rect(int(x - k), int(y + k), int(x + k), int(y + k), "stone", 1)
-    for _ in range(45):  # grass tufts on the bank
-        x, y = int(r.integers(8, 136)), int(r.integers(38, 62))
-        if c.ramp_at(x, y) == "turf" and c.ramp_at(x, y + 3) == "turf":
-            c.put(x, y, "turf", 6)
-            c.put(x + 1, y + 1, "turf", 5)
-            c.put(x - 1, y + 1, "turf", 5)
-            c.put(x, y + 1, "turf", 6)
-    mb.chimney(c, 20, 20, 52, w=10, smoke=False)
-    smoke(c, 25, 18)
-    mb.window_round(c, 128, 70)
-    # the byre front: limewash cob and oak framing, always open
-    c.rect(WX0, 70, WX1, 111, "limewash", 4)
-    for x in range(WX0, WX1 + 1):
-        for y in range(70, 112):
-            if (x * 3 + y) % 7 == 0:
-                c.put(x, y, "limewash", 3)
-            if x > WX1 - 6 and (x + y) % 2 == 0:
-                c.put(x, y, "limewash", 3)
-    for x in (WX0, WX1 - 1):  # corner posts
-        c.rect(x, 70, x + 1, 111, "post", 2)
-        c.rect(x, 70, x, 111, "post", 3)
-    c.rect(WX0, 76, WX1 + 1, 77, "post", 2)  # tie beam
-    c.rect(WX0, 76, WX1 + 1, 76, "post", 3)
-    c.rect(OX0 - 4, 79, OX1 + 4, 83, "post", 3)  # lintel
-    c.rect(OX0 - 4, 79, OX1 + 4, 79, "post", 4)
-    c.rect(OX0 - 4, 83, OX1 + 4, 83, "post", 1)
-    for x in (OX0 - 4, OX1 + 1):  # door posts
-        c.rect(x, 79, x + 3, 111, "post", 3)
-        c.rect(x, 79, x, 111, "post", 4)
-        c.rect(x + 3, 79, x + 3, 111, "post", 1)
-    c.masonry(WX0 - 1, 108, WX1 + 2, 111, ch=3)  # plinth
-    c.rect(OX0, OY0, OX1, OY1, "void", 0)  # the dark byre inside
-    for k in range(26):  # hay on the floor
-        c.put(OX0 + (k * 7) % 26, OY1 - (k * 3) % 5, "gold", 2 if k % 3 else 3)
-    c.rect(OX0, OY1 - 1, OX1, OY1, "gold", 1)
-    c.rect(OX0, LEDGE_Y + 3, OX1, OY1 - 2, "post", 3)  # the closed lower leaf
-    for x in range(OX0, OX1 + 1, 5):
-        c.rect(x, LEDGE_Y + 3, x, OY1 - 2, "post", 1)
-    c.rect(OX0 - 2, LEDGE_Y, OX1 + 2, LEDGE_Y, "post", 4)  # the counter ledge
-    c.rect(OX0 - 2, LEDGE_Y + 1, OX1 + 2, LEDGE_Y + 1, "post", 3)
-    c.rect(OX0 - 2, LEDGE_Y + 2, OX1 + 2, LEDGE_Y + 2, "post", 1)
-    cow_head(c, OX0 + 7, 89)
-    c.rect(OX1 - 7, 88, OX1 - 2, 92, "gold", 3)  # a wisp of hay in a rack
-    for lx0, lx1 in ((WX0 + 4, OX0 - 5), (OX1 + 5, WX1 - 3)):  # the upper leaves folded back on the wall
-        leaf_planks(c, lx0, 82, lx1, 96)
-        c.rect(lx0, 82, lx1, 82, "post", 1)
-        c.rect(lx0, 96, lx1, 96, "post", 1)
-        c.rect(lx0, 82, lx0, 96, "post", 1)
-        c.rect(lx1, 82, lx1, 96, "post", 1)
-        strap(c, lx0, lx1, 86)
-        strap(c, lx0, lx1, 91)
-    thatch_roof(c, BCX, 46, 70, 12, 28)
-    # the rounded hay rick: a domed top under a thatch cap, rope ties, straw strokes
-    cxr, rx = 118, 13
-    for y in range(84, 111):
-        if y < 96:
-            hw = int(rx * math.sqrt(max(0.0, 1 - ((96 - y) / 12.0) ** 2)))
+def arch_bay(c, x0, x1, hay):
+    """An open round arched bay: oak frame, dark inside, hay on the floor."""
+    cx, hw = (x0 + x1) // 2, (x1 - x0) // 2
+    cy = BAY_TOP + hw
+    inside = lambda x, y, k: abs(x - cx) <= hw + k and (y >= cy or (x - cx) ** 2 + (y - cy) ** 2 <= (hw + k) ** 2)
+    for y in range(BAY_TOP - 5, 158):
+        for x in range(x0 - 5, x1 + 6):
+            if inside(x, y, 4):
+                c.put(x, y, "post", 3 if x > cx - hw else 4)
+            if inside(x, y, 3) and not inside(x, y, 2):
+                c.put(x, y, "post", 1 if x >= cx + hw else 3)
+    for y in range(BAY_TOP, BAY_BASE + 1):
+        for x in range(x0 - 1, x1 + 2):
+            if inside(x, y, 0):
+                c.put(x, y, "void", 0)
+    for k in range(hay):  # loose hay on the floor
+        c.put(x0 + (k * 7) % (x1 - x0), BAY_BASE - (k * 3) % 5, "gold", 2 if k % 3 else 3)
+    c.rect(x0, BAY_BASE - 1, x1, BAY_BASE, "gold", 1)
+    c.rect(x0 - 1, 154, x1 + 1, 154, "stone", 2)
+
+
+def trough(c, x0, x1, y):
+    c.rect(x0, y, x1, y + 8, "post", 3)
+    c.rect(x0, y, x1, y, "post", 4)
+    c.rect(x0 + 2, y + 1, x1 - 2, y + 3, "water", 2)
+    c.rect(x0 + 2, y + 1, x1 - 2, y + 1, "water", 4)
+    c.rect(x0, y + 8, x1, y + 8, "post", 1)
+    for x in (x0, x1 - 1):
+        c.rect(x, y, x + 1, y + 11, "post", 2)
+        c.rect(x, y + 9, x + 1, y + 11, "post", 1)
+
+
+def hay_rick(c, cxr, rx, base, top):
+    for y in range(top, base + 1):
+        if y < base - 26:
+            hw = int(rx * math.sqrt(max(0.0, 1 - ((base - 26 - y) / 12.0) ** 2)))
         else:
             hw = rx + (1 if y % 9 == 0 else 0)
         for x in range(cxr - hw, cxr + hw + 1):
@@ -190,25 +152,85 @@ def building():
                 s = 3 if x < cxr + 3 else 1
             if x > cxr + hw - 4:
                 s = 1
-            if y < 90:  # the thatched cap
+            if y < top + 6:  # the thatched cap
                 c.put(x, y, "thatch", 4 if (x + y) % 3 else 3 if x > cxr else 5)
             else:
                 c.put(x, y, "gold", s)
-    for ry in (95, 103):
+    for ry in (base - 15, base - 7):
         c.rect(cxr - rx, ry, cxr + rx, ry, "post", 2)
         c.rect(cxr - rx, ry + 1, cxr + rx, ry + 1, "post", 1)
-    c.rect(cxr - rx - 1, 110, cxr + rx + 1, 111, "post", 1)
-    # paddock fence: oak posts with two rails, ending at both edges
-    for fx0, fx1, posts in ((0, 8, (1,)), (136, 143, (137, 141))):
-        for ry in (97, 104):
-            c.rect(fx0, ry, fx1, ry + 2, "post", 3)
-            c.rect(fx0, ry, fx1, ry, "post", 4)
-            c.rect(fx0, ry + 2, fx1, ry + 2, "post", 1)
-        for x in posts:
-            c.rect(x, 93, x + 2, 111, "post", 3)
-            c.rect(x, 93, x, 111, "post", 4)
-            c.rect(x + 2, 93, x + 2, 111, "post", 1)
-            c.rect(x, 92, x + 2, 92, "post", 4)
+    c.rect(cxr - rx - 1, base - 1, cxr + rx + 1, base, "post", 1)
+
+
+def building():
+    c = mb.C(W, H, 42)
+    mb.mound(c, 62, 58, 30, 84, 100, 158)
+    r = np.random.default_rng(9)
+    for y in range(c.h):
+        for x in range(c.w):
+            if c.ramp_at(x, y) == "dirt":
+                c.put(x, y, "soil", int(px.STEP_OF[c.a[y, x]]))
+            elif c.ramp_at(x, y) == "bloom":
+                c.put(x, y, "turf", 4)
+    for _ in range(110):  # stones in the soil face
+        x, y = int(r.integers(8, 118)), int(r.integers(102, 152))
+        if c.ramp_at(x, y) == "soil" and c.ramp_at(x + 3, y) == "soil":
+            k = float(r.choice([1.5, 2, 2.5]))
+            c.disc(x, y, k, "stone", 3)
+            c.put(x - 1, y - 1, "stone", 4)
+            c.rect(int(x - k), int(y + k), int(x + k), int(y + k), "stone", 1)
+    for _ in range(80):  # grass tufts on the bank
+        x, y = int(r.integers(8, 116)), int(r.integers(44, 94))
+        if c.ramp_at(x, y) == "turf" and c.ramp_at(x, y + 3) == "turf":
+            c.put(x, y, "turf", 6)
+            c.put(x + 1, y + 1, "turf", 5)
+            c.put(x - 1, y + 1, "turf", 5)
+            c.put(x, y + 1, "turf", 6)
+    mb.chimney(c, 32, 16, 64, w=10, smoke=False)
+    smoke(c, 37, 14)
+    mb.window_round(c, 28, 122, 6)
+    mb.window_round(c, 102, 118, 6)
+    # the byre front: limewash cob and oak framing, always open
+    c.rect(WX0, 108, WX1, 157, "limewash", 4)
+    for x in range(WX0, WX1 + 1):
+        for y in range(108, 158):
+            if (x * 3 + y) % 7 == 0:
+                c.put(x, y, "limewash", 3)
+            if x > WX1 - 6 and (x + y) % 2 == 0:
+                c.put(x, y, "limewash", 3)
+    for x in (WX0, WX1 - 1):  # corner posts
+        c.rect(x, 108, x + 1, 157, "post", 2)
+        c.rect(x, 108, x, 157, "post", 3)
+    c.rect(WX0, 114, WX1 + 1, 115, "post", 2)  # tie beam
+    c.rect(WX0, 114, WX1 + 1, 114, "post", 3)
+    c.masonry(WX0 - 1, 154, WX1 + 2, 157, ch=3)  # plinth
+    arch_bay(c, BAYS[0][0], BAYS[0][1], 30)
+    arch_bay(c, BAYS[1][0], BAYS[1][1], 22)
+    # left bay: the closed lower leaf, its ledge, a cow looking out
+    lx0, lx1 = BAYS[0]
+    c.rect(lx0, 143, lx1, 152, "post", 3)
+    for x in range(lx0, lx1 + 1, 5):
+        c.rect(x, 143, x, 152, "post", 1)
+    c.rect(lx0 - 2, 140, lx1 + 2, 140, "post", 4)
+    c.rect(lx0 - 2, 141, lx1 + 2, 141, "post", 3)
+    c.rect(lx0 - 2, 142, lx1 + 2, 142, "post", 1)
+    cow_head(c, (lx0 + lx1) // 2 - 5, 129)
+    # right bay: hay stacked high, bales
+    rx0, rx1 = BAYS[1]
+    for (bx, by, bw, bh) in ((rx0 + 1, 140, 16, 12), (rx0 + 17, 143, 14, 9), (rx0 + 6, 129, 15, 11)):
+        c.box(bx, by, bx + bw, by + bh, ("gold", 2), ("gold", 1), ("gold", 3))
+        for k in range(18):
+            c.put(bx + 1 + (k * 5) % (bw - 1), by + 1 + (k * 3) % (bh - 1), "gold", 3)
+        c.rect(bx + 4, by, bx + 4, by + bh, "post", 2)
+        c.rect(bx + 10, by, bx + 10, by + bh, "post", 2)
+    # the middle panel: a loft hatch above the trough
+    c.rect(BCX - 7, 118, BCX + 6, 128, "post", 3)
+    c.rect(BCX - 5, 120, BCX + 4, 128, "void", 0)
+    c.rect(BCX - 5, 126, BCX + 4, 128, "gold", 2)
+    c.rect(BCX - 7, 118, BCX + 6, 118, "post", 4)
+    trough(c, BCX - 13, BCX + 13, 143)
+    thatch_roof(c, BCX, 62, 108, 22, 69)
+    hay_rick(c, 245, 10, 158, 130)
     c.outline()
     return c.a.copy()
 
@@ -325,10 +347,10 @@ def snow(a):
                 out[y, x] = I[("needle", int(px.STEP_OF[a[y, x]]))]
     for x in range(w):  # the bank, thatch and chimney cap: a cap from each column's top edge
         y0 = next((y for y in range(h) if a[y, x] and ramp(x, y) not in ("wool", "post", "gold", "limewash")), None)
-        if y0 is None or y0 > 80:
+        if y0 is None or y0 > 130:
             continue
         thatch = ramp(x, y0) == "thatch"
-        depth = (4 if thatch else int(round(2 + 3 * max(0.0, 1 - (y0 - 10) / 40)))) + (x * 5) % 3 - 1
+        depth = (4 if thatch else int(round(2 + 3 * max(0.0, 1 - (y0 - 20) / 70)))) + (x * 5) % 3 - 1
         for d in range(1, depth + 1):
             y = y0 + d
             if y >= h or ramp(x, y) not in ("turf", "thatch", "stone", "soil"):
@@ -353,7 +375,7 @@ def snow(a):
     for y in range(1, h):  # open ledges: lintel, plinth, fence rails, rick, door step
         x = 0
         while x < w:
-            if ramp(x, y) in ("post", "stone", "gold") and ramp(x, y - 1) is None and y > 40:
+            if ramp(x, y) in ("post", "stone", "gold") and ramp(x, y - 1) is None and y > 60:
                 x1 = x
                 while x1 + 1 < w and ramp(x1 + 1, y) in ("post", "stone", "gold") and ramp(x1 + 1, y - 1) is None:
                     x1 += 1
