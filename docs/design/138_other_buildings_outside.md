@@ -561,3 +561,29 @@ Model: Sonnet, medium. Branch `feat/o4-elf-house`.
 - **Follow-ups:** hoof marks (no picture exists; a small flat stamp is needed); the
   `objects-frostday` event layer still stamps the stone wall at these tiles on that day; the hay
   bale at (106, 24) sits on the earth edge and may want moving once the yard ground art lands.
+
+## O6 P2 built: door overlays and props (2026-12-19)
+
+Model: Sonnet, medium. Branch `feat/o4-elf-house`.
+
+- **Rule:** `doorLook(state)` in `src/core/shophours.ts` (tested in `tests/shopdoorlook.test.ts`): closed shows the
+  door shut overlay and no props; door shows the door open and no props; open shows the door open and the
+  props. `shopDoorStates(g, mapId)` gives the state of every shop door on a map by exit id.
+- **Art:** `scripts/art/export_glimpse.py` exports `<id>-door-shut`, `<id>-door-open` (same size and anchor as the
+  picture) and `<id>-prop-0..2` (one cell each, cropped from the props sheet with a `path#x,y,w,h` source, anchored
+  at the bottom left) into `art/buildings/buildings-<season>`. There are no winter siblings for overlays or props, so
+  winter is the summer picture on the season's palette.
+- **In game:** `src/scenes/art-village.ts` `OUTLYING` gains a `door` entry per shop (exit id, picture id, the door
+  foot pixel, props with their picture x and width, the feet row: fisher 129, elf 127, farmstead 165 and forge 155,
+  the last two on the apron below the wall). `paintDoor` adds both overlays (depth a hair over the picture, same
+  fade) and the props (depth sorted, never behind the picture, foot shadow each), all tagged `SHOP_DOOR_DATA`.
+  Props are scenery only; no collision changed. `FarmScene.applyShopDoors` shows the right parts for the state and
+  `checkShopDoors` (called from `drawGlow` every frame, acts when the clock minute changes) re-applies it, so a
+  door changes with the hour without a repaint. Hearthwell is unchanged.
+- **Delta:** the elf lot's grass (x 77 to 83, y 23 to 27, door tile included) is sand like its surroundings.
+- **Check:** `scripts/playtest/shop-doors-ingame.mjs <out> [summer|winter|both]` shoots each shop closed, door and open
+  (the fisher has no door-only window: doorClose equals close), with place labels hidden, on day 3 of the season
+  (day 1 of summer is a Monday and shuts the farmstead). One live check moves the forge's clock from 8:50 to 9:00
+  with the scene running: shut to open with props. Review images: `art-source/build/review/o6-doors/` (not committed).
+- **Follow-ups:** the winter ground around the delta and forest lots still draws green in the shots (map ground, not
+  this package); the forge door-only shot (19:10) is dim in winter; the Hearthwell eight need their overlays.
