@@ -28,7 +28,9 @@ building on the pier; Marnie's ranch is a red farmhouse with a barn look; Elliot
 beach is a small log cabin; Clint's blacksmith is in town, a stone and timber shop; the Wizard's
 tower is a tall round stone tower with a pointed roof; the mines entrance is a dark opening in
 the cliff with a timber frame and a minecart; Linus lives in a small tent by a fire. These are
-references for scale and readability only.
+references for scale and readability only. Checked 2026-12-19 against the owner's screenshots
+(SC-252): as remembered, except the mines entrance is a small timber framed doorway in the cliff
+with no minecart in view, and the blacksmith is dark grey stone with a dark timber roof.
 
 ## Lore (settled elsewhere)
 
@@ -109,4 +111,88 @@ references for scale and readability only.
 4. **Pictures now, on the placeholder area maps** (proposal 4); each area's ground art comes
    later with its own key frame.
 
-Next: O0, the owner's Stardew screenshots of the seven counterparts, then O1 mock-ups.
+## O1 mock-ups (2026-12-19)
+
+Drawn rough (no seeds, no shape pass) by `scripts/art/mock_other_buildings.py`, reusing the
+helpers of `scripts/art/mock_buildings.py`. Pictures in `art-source/build/mock/other/`, review
+sheets `art-source/build/review/o1-other-set-1x.png` and `o1-other-set-3x.png` (not committed).
+Each building stands beside a human and a Brimmer on the game ground shadow. The first rows of
+the sheets show the approved pictures for comparison (smithy, healer, library, burrow-gardener,
+barn from `art-source/objects/`) at the same scale; materials follow them (turf and stone,
+limewash cob and thatch for the farm, pale grown timber for the elf, light ashlar and slate for
+the dwarf).
+
+- **Fisher's hut (10 by 7):** turf burrow (the approved burrow recipe: dark soil face with stones, roof garden) with chimney and round window behind; plank frontage
+  on stilts over reeds with a goods window, red tile eave, jetty, net on poles, eel traps.
+- **Forest farmstead (9 by 5):** long turf burrow (approved recipe) with red round door; limewash and oak byre
+  front under thatch with a half door counter, hay rick, paddock gate.
+- **Beach elf house (9 by 7):** the healer's grown shape on the shore: a crown of dune grass and sea thrift over
+  bowed driftwood ribs, reed screens between the ribs, arched door ringed with shells, one
+  hanging glass float.
+- **Forge hut (10 by 7):** squat rough masonry under a turf slope, broad glowing chimney, open
+  bay with anvil, quench tub and hearth, brass lamp, ore bin.
+- **Hermit's tower (7 by 7, 200 px tall):** visibly leaning mossy stone with offset bands, slate cone tipped to one side, round windows,
+  lean-to herb garden with bunches, bottles by the door.
+- **Mine mouth (5 by 4):** cliff with turf lip, dressed portal with carved lintel, timber
+  props inside, lamp, rail to a buffer stop.
+- **Quarry tent (5 by 4):** oiled canvas ridge tent over a dry stone wall, stone ringed fire,
+  pick, dressed block stack.
+
+Judgement calls: the two burrows reuse the approved gardener recipe at new widths; the elf crown is a
+rough ellipse, not the healer's exact outline; the tower is about six farmer heights, two more than the Stardew scale reference; the
+tent is small against the reference; ribs and tent use limewash, which reads warm.
+
+### Round 2 (2026-12-19)
+
+- **Forge hut:** now two pictures, `forge-hut-open` and `forge-hut-shut`, the front following note
+  139 (ruling 3, proposed 2): one wide dwarf cut arch (dressed voussoirs, carved keystone) with
+  heavy timber double doors, swung back flat against the stone when open (forge, anvil and quench
+  tub seen inside; sign board, tool and lamp bench and ore crate put out in front), shut with
+  iron straps and rings, no props and a faint glow at the chimney only. The arch spans the map
+  door tile (third tile from the left, marked magenta on the sheets). Sunk into the Mountain
+  slope: turf and rock banked over the back and down both sides, stone face only at the front,
+  the chimney rising out of the slope, rougher masonry than the library.
+- **Beach elf house:** the crown has the healer's grown outline (lumpy, overhanging, a taller
+  lobe on the right), in dune grass and pink thrift; ribs pale driftwood (cream ramp, grey buff).
+- **Hermit's tower:** canvas widened and the cone tip lean reduced, so the whole cone shows,
+  still crooked and tipped.
+- **Warm limewash:** elf ribs and quarry tent canvas moved to the cream ramp (driftwood, oiled
+  canvas), no limewash left on them.
+- Sheets show the forge twice side by side, each with a human and a Brimmer.
+
+**Owner's look (2026-12-19): the concepts look good.** O1 approved as the direction, forge open
+and shut included; the weak spots listed above are left to the drawing packages.
+
+## O2 seed (2026-12-19)
+
+Seeds `art-source/objects/forge-hut-seed.py` and `mine-mouth-seed.py` write the forge hut (building,
+winter, shut and open door overlays, put-out props sheet) and the mine mouth (with winter). The
+forge arch is lower than in the mock, covers the 4th tile (the door tile), and the slope is rockier
+with a lighter turf mantle. Review sheets: `art-source/build/review/o2-seed-1x.png` and `3x.png`
+(`scripts/art/review_o2.py`, not committed). Both seeds have `FROZEN = False` for the shape pass.
+
+## O2 shape pass, review and hand draw round (2026-12-19)
+
+Two shape pass agents in parallel, one per building; both seeds are now `FROZEN = True` and the
+PNGs are the source. Forge hut: clustered boulder slope with an uneven turf lip, boulder banks
+hanging over the masonry, broader chimney, gold lamp, ring pulls on the open leaves, winter
+rebuilt from summer. Mine mouth: irregular cliff, zigzag lintel band with a rune stone (the seed's
+meander read as letters), readable rails, deeper doorway, winter snow down the face.
+
+An independent reviewer kept the masonry, arch, keystone, door leaves (shut and open, summer and
+winter), chimney, props art, lintel carving, doorway depth and the winter palette (the snow tones
+match the approved winters). The hand draw round then cut the forge winter snow slabs to thin
+caps, broke up the long cracks and dark bands on the rock, flattened the doorway dither, reshaped
+both lamp glows, gave the mine a flat packed dirt apron with continuous rails and a single winter
+snow bank, and simplified its flanks to four slabs a side.
+
+Open for the owner's look or a later round: the mine flank slabs are of even width, the rails
+still read nearly flat (8 apron rows), the forge boulder seams run long. Game placement of the
+props: the ore crate is 22 px wide and does not fit between the left door leaf and the picture
+edge, so it stands just left of the picture (D3 placement decides).
+
+**Owner's look (2026-12-19): approved**, summer and winter (the winter rows drawn on the
+`home-winter` palette, where the snow is white), the weak spots above agreed as known.
+
+Next: O3, the fisher's hut and the farmstead (the Brimmer pair), the same way: seed, shape pass,
+independent review, hand draw round, owner's look.

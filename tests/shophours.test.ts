@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { newGame } from "../src/core/save";
-import { counterShutLine, doorShutLine } from "../src/core/shophours";
+import { maps } from "../src/content/maps";
+import {
+  counterShutLine,
+  doorShutLine,
+  shopDoorOpen,
+} from "../src/core/shophours";
 
 const at = (h: number) => h * 60;
 // Day 1 is Mon spring 1. Spring 21 (day 21) is a Sun with a noon to 6 pm festival.
@@ -60,12 +65,74 @@ describe("counter hours", () => {
 
 describe("shop doors", () => {
   it("lock a Hearthwell shop door outside its door hours only", () => {
-    expect(doorShutLine(when(1, 18), "general-store")).toBe("");
-    expect(doorShutLine(when(1, 22), "general-store")).toMatch(
+    expect(doorShutLine(when(1, 18), "hearthwell", "general-store")).toBe("");
+    expect(doorShutLine(when(1, 22), "hearthwell", "general-store")).toMatch(
       /shut for the day/,
     );
-    expect(doorShutLine(when(1, 7), "general-store")).toMatch(/opens at/);
-    expect(doorShutLine(when(3, 12), "general-store")).toMatch(/shut today/);
-    expect(doorShutLine(when(1, 22), "somewhere-else")).toBe("");
+    expect(doorShutLine(when(1, 7), "hearthwell", "general-store")).toMatch(
+      /opens at/,
+    );
+    expect(doorShutLine(when(3, 12), "hearthwell", "general-store")).toMatch(
+      /shut today/,
+    );
+    expect(doorShutLine(when(1, 22), "hearthwell", "somewhere-else")).toBe("");
+  });
+
+  // Day 1 is a Monday: the farmstead is closed Mondays, the fisher Saturdays.
+  const OUTLYING = [
+    // map, exit, hours: counter opens, door closes, a closed weekday (day number)
+    ["delta", "fisher", 9, 17, 6],
+    ["forest", "farmstead", 9, 18, 1],
+    ["delta", "elf", 10, 20, undefined],
+    ["mountain", "forge", 9, 20, undefined],
+  ] as const;
+
+  it.each(OUTLYING)(
+    "lock the outlying %s %s door by its hours",
+    (map, exit, open, doorClose, closedDay) => {
+      const day = closedDay === 1 ? 2 : 1;
+      expect(doorShutLine(when(day, open + 1), map, exit)).toBe("");
+      expect(shopDoorOpen(when(day, open + 1), map, exit)).toBe(true);
+      expect(doorShutLine(when(day, open - 2), map, exit)).toMatch(/opens at/);
+      expect(shopDoorOpen(when(day, open - 2), map, exit)).toBe(false);
+      expect(doorShutLine(when(day, doorClose + 1), map, exit)).toMatch(
+        /shut for the day/,
+      );
+      if (closedDay !== undefined) {
+        const d = closedDay;
+        expect(doorShutLine(when(d, open + 1), map, exit)).toMatch(
+          /shut today/,
+        );
+      }
+    },
+  );
+
+  it("keeps the door open after the counter, until the door time", () => {
+    expect(shopDoorOpen(when(1, 19.5), "mountain", "forge")).toBe(true);
+    expect(doorShutLine(when(1, 19.5), "mountain", "forge")).toBe("");
+    expect(shopDoorOpen(when(1, 20.5), "mountain", "forge")).toBe(false);
+  });
+
+  it("treats exits that are not shop doors as plain doors", () => {
+    expect(shopDoorOpen(when(1, 12), "farm", "barn")).toBeUndefined();
+    expect(shopDoorOpen(when(1, 12), "delta", "farm")).toBeUndefined();
+    expect(doorShutLine(when(1, 3), "farm", "farmhouse")).toBe("");
+    expect(shopDoorOpen(when(1, 12), "hearthwell", "general-store")).toBe(true);
+  });
+
+  it("puts every shop door on an exit that exists", () => {
+    for (const [map, exit] of OUTLYING)
+      expect(
+        maps.get(map).exits.some((e) => e.id === exit),
+        `${map}:${exit}`,
+      ).toBe(true);
+  });
+
+  it("leaves each shop door tile steppable, so an open door is walked onto", () => {
+    for (const [map, exit] of OUTLYING) {
+      const m = maps.get(map);
+      const e = m.exits.find((x) => x.id === exit)!;
+      expect(m.isBlocked(e.x, e.y), `${map}:${exit}`).toBe(false);
+    }
   });
 });
