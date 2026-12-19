@@ -45,7 +45,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "..", "scripts", "art"))
 import px  # noqa: E402
 import mock_buildings as mb  # noqa: E402
 
-FROZEN = False
+FROZEN = True
 NAMES = ("beach-elf-house",)
 SUFFIXES = (".png", "-winter.png", "-door-shut.png", "-door-open.png", "-props.png")
 I = px.INDEX_OF
