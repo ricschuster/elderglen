@@ -262,6 +262,8 @@ independent review, hand draw round, owner's look.
 - Review: `art-source/build/review/o3-fisher-burrow-vs-approved-3x.png` (fisher, gardener, hatter, fisher winter, hatter winter), `o3-fisher-seed-3x.png`.
 - Left: the winter drifts are small next to the hatter's rim; the end wall is plain by design.
 
+Owner's look (2026-12-19): approved after these fixes. The fisher's hut is done.
+
 ## O3 seed: forest farmstead (2026-12-19)
 
 Owner rulings 2026-12-19: the red round home door is the shop door and stays where it is; the map door is (90, 22), on it. The byre is always open scenery with no overlay. The farmstead is much bigger (it was too small for a home plus animal space), 16 by 8 tiles.
@@ -286,3 +288,5 @@ Owner rulings 2026-12-19: the red round home door is the shop door and stays whe
 - Passes: one loaf mound (crown top y 40, flatter than the hatter, centre x 64, half width 61, sides curving to the ground); turf as a broad light slope from the upper left with blade strokes, lit left rim, dark right rim; hanging blade fringe with roots; warm earth face with layer lines, 19 stones in a few groups (lit side, shadow below) and pebble flecks; a turf bank over the byre's left roof edge with the same fringe; two courses of set stone at the foot; a dark shade round the red door's frame; chimney redrawn at x 30 to 38 with the smoke. Windows copied from the old PNG (centres (28, 122) and (102, 118)) with a new sill.
 - Winter: the same code, `needle` for the turf at the same step, snow cap, dusting on the face and footing, snow cap on the chimney, byre winter kept.
 - Weak spots left: the earth face is still a wide plain area beside the gardener's; the bank over the roof reads as a separate lobe; the winter crown is a flat dark teal like the hatter's; byre (out of scope): thatch is flat, the rick is loud gold.
+
+Next session: the owner has comments on the farmstead; discuss them before any more art.
