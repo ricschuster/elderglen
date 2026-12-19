@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Render art-source/build/review/a2-coop-seed.png for the coop animal sheets (note 140, A2a).
+"""Render the review image for the coop animal sheets (note 140, A2a seed and A2b shape pass).
+
+Usage: review.py [name.png] (default a2-coop-shape.png, written to art-source/build/review/).
 
 Sections, top to bottom: every sheet at 4x with its coats; the six sheets (first coat) at 8x;
-each adult and young standing beside a person with the game's ground shadow; a comparison row
+each adult and young standing beside a person with the game's ground shadow; a row with the
+approved cat and dog beside the animals at 4x (line weight, outline, density); a comparison row
 with cropped Stardew reference frames (study only, git-ignored, never copied into the art).
 """
 import json
@@ -154,7 +157,31 @@ def main():
             x += 4
     sections.append(zoom(row, Z))
 
-    # 4. Stardew comparison (study only): reference crops at their own 4x, ours at 4x beside
+    # 4. approved pets (cat, dog) beside the animals, same 4x, same shadow
+    pets = json.load(open(os.path.join(ROOT, "src", "content", "pet-coats.json")))
+    prow = bg(W // Z, 40)
+    x = 2
+    stand(prow, p, x, 36, 5.5)
+    x += 20
+    for kind in ("cat", "dog"):
+        coat = pets[kind][0]
+        coat = coat if isinstance(coat, str) else next(iter(coat.values())) if isinstance(coat, dict) else coat[0]
+        rgba = sheet_rgba(px.read_indexed(os.path.join(HERE, "..", "pets", f"{kind}.png")), coat)
+        for (r, c) in ((0, 0), (1, 0)):
+            stand(prow, cell(rgba, r, c), x, 36, 6.5)
+            x += 17
+        x += 4
+    for name in KINDS:
+        for suffix in ("", "-young"):
+            rgba = load(name + suffix, 0)
+            for (r, c) in ((0, 0), (1, 0)):
+                stand(prow, cell(rgba, r, c), x, 36, 6.5 if not suffix else 4.8)
+                x += 17
+            x += 2
+        x += 4
+    sections.append(zoom(prow, Z)[:, :W])
+
+    # 5. Stardew comparison (study only): reference crops at their own 4x, ours at 4x beside
     refs = [("person", ref_crop(10, 960, 496, 96, 128)), ("chicken", ref_crop(10, 646, 760, 128, 96)),
             ("duck", ref_crop(10, 600, 680, 128, 96)), ("rabbit", ref_crop(10, 896, 612, 128, 96))]
     h = 128
@@ -182,8 +209,9 @@ def main():
         if s.shape[1] < width:
             s = np.concatenate([s, bg(width - s.shape[1], s.shape[0])], 1)
         parts += [s, bg(width, 10)]
-    Image.fromarray(np.concatenate(parts, 0)).save(os.path.join(OUT, "a2-coop-seed.png"))
-    print("wrote a2-coop-seed.png")
+    name = sys.argv[1] if len(sys.argv) > 1 else "a2-coop-shape.png"
+    Image.fromarray(np.concatenate(parts, 0)).save(os.path.join(OUT, name))
+    print(f"wrote {name}")
 
 
 if __name__ == "__main__":

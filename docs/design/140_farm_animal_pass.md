@@ -130,3 +130,32 @@ What the frames show (they feed SC-253 to SC-255):
   pixels, the duck and chicken back look like the front without a face); the walk legs (only a
   step swap, no real stride); outlines are the main ramp's darkest step, so beaks and comb have
   no dark edge.
+
+## Built: A2b coop shape pass (2026-12-19)
+
+- **Files:** the six sheets in `art-source/animals/` redrawn by hand with `px` (grids typed per
+  cell, judged at 8x), now the source; `animal-seed.py` is `FROZEN = True` and refuses to run.
+  `review.py` writes `art-source/build/review/a2-coop-shape.png` (name as an optional argument)
+  and has a new row: the person, the approved cat and dog, then every adult and young (down and
+  right) at 4x on the game's ground shadow. Layout, coats and the `wool` ramp rule unchanged.
+- **Chicken:** plump three-quarter body with the top of the back lit, tail feathers up at the back,
+  serrated comb, beak and wattle with dark edges. Side walk has contact and passing frames (legs
+  apart, then together with the body up 1 px). Back view: head behind, tail fan rising in front.
+  Graze: neck and head down to the ground, beak 1 px lower in frame 1 (peck); sleep: a sitting
+  mound, head drawn into the shoulders.
+- **Duck:** low body wider than tall, green head, white neck ring, flat orange bill with dark edges
+  (wide from the front, long from the side), tail up, dark curl on the back view. Graze: head
+  down dabbling (bill into the grass in frame 1); sleep: low body with the head turned back on it.
+- **Rabbit:** crouched round body with haunch and thigh line, short front paw, long upright ears
+  with pink insides, white scut. Side walk is a hop: crouch, stretch in the air, land on the front
+  paws with the haunch up, crouch. Down and up views: a bun with the head on top, no legs, hopping
+  up 2 and 1 px. Graze: head down, ears laid back; sleep: a loaf with the ears flat.
+- **Young:** chick (round fluff, tiny beak), duckling (wider, flat bill, longer low side body with a
+  tail point), kit (round bun, big ears, no legs). Told apart at 1x in the review row.
+- **Weak spots for the independent review:** the chicken side wing is a plain panel; the duck back
+  view is a broad flat block; the rabbit side frames are ellipse built under the hand details, so
+  the hop's stretch frame is thin; the young walk is a body bob with foot changes, not a stride, and
+  the kit's walk is only a bounce; the young graze side frames (head pasted low at the front) and
+  the young sleep frames are still ellipse built; outlines are the coat's darkest step everywhere
+  (like the pets), so the brown chicken's outline is warm; `px lint` lists 350 outline pixels not
+  on step 0 or 1 (feet, beaks and white marks touching transparency), left on purpose.
