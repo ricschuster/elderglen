@@ -47,7 +47,7 @@ await state((s) => {
   s.day.clock.day = 2; // the farmstead is shut on Mondays, and day 1 is a Monday
   s.day.clock.minutes = 11 * 60;
 });
-await bot.walkTo(93, 23);
+await bot.walkTo(90, 23);
 await bot.face("up");
 await bot.key("KeyX", 200);
 await sleepMs(900);

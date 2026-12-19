@@ -32,7 +32,7 @@ describe("the Forest's farmstead, tower and camp (note 72, part 2)", () => {
     expect(forest.exits.find((e) => e.id === "farmstead")).toMatchObject({
       map: "forest-farmstead",
       entry: "door",
-      x: 93,
+      x: 90,
       y: 22,
     });
     expect(forest.exits.find((e) => e.id === "hermit")).toMatchObject({
@@ -41,7 +41,7 @@ describe("the Forest's farmstead, tower and camp (note 72, part 2)", () => {
       x: 22,
       y: 92,
     });
-    expect(forest.entry("from_farmstead")).toMatchObject({ x: 93, y: 23 });
+    expect(forest.entry("from_farmstead")).toMatchObject({ x: 90, y: 23 });
     expect(forest.entry("from_hermit")).toMatchObject({ x: 22, y: 93 });
     expect(farmstead.exits.find((e) => e.id === "door")).toMatchObject({
       map: "forest",
@@ -55,11 +55,11 @@ describe("the Forest's farmstead, tower and camp (note 72, part 2)", () => {
 
   it("walks from the farm road to every door, and from each door into its room", () => {
     const walkable = forest.reachable(forest.entry("from_farm")!);
-    for (const at of ["93,23", "22,93", "85,84", "85,84", "73,70"])
+    for (const at of ["90,23", "22,93", "85,84", "85,84", "73,70"])
       expect(walkable.has(at)).toBe(true);
     // The door tiles are open, the walls beside them are not.
-    expect(forest.isBlocked(93, 22)).toBe(false);
-    expect(forest.isBlocked(94, 22)).toBe(true);
+    expect(forest.isBlocked(90, 22)).toBe(false);
+    expect(forest.isBlocked(91, 22)).toBe(true);
     expect(forest.isBlocked(96, 22)).toBe(true);
     expect(forest.isBlocked(22, 92)).toBe(false);
     expect(forest.isBlocked(21, 92)).toBe(true);
