@@ -171,4 +171,24 @@ forge arch is lower than in the mock, covers the 4th tile (the door tile), and t
 with a lighter turf mantle. Review sheets: `art-source/build/review/o2-seed-1x.png` and `3x.png`
 (`scripts/art/review_o2.py`, not committed). Both seeds have `FROZEN = False` for the shape pass.
 
-Next: O2 shape pass (separate agent), then independent review and the hand draw round.
+## O2 shape pass, review and hand draw round (2026-12-19)
+
+Two shape pass agents in parallel, one per building; both seeds are now `FROZEN = True` and the
+PNGs are the source. Forge hut: clustered boulder slope with an uneven turf lip, boulder banks
+hanging over the masonry, broader chimney, gold lamp, ring pulls on the open leaves, winter
+rebuilt from summer. Mine mouth: irregular cliff, zigzag lintel band with a rune stone (the seed's
+meander read as letters), readable rails, deeper doorway, winter snow down the face.
+
+An independent reviewer kept the masonry, arch, keystone, door leaves (shut and open, summer and
+winter), chimney, props art, lintel carving, doorway depth and the winter palette (the snow tones
+match the approved winters). The hand draw round then cut the forge winter snow slabs to thin
+caps, broke up the long cracks and dark bands on the rock, flattened the doorway dither, reshaped
+both lamp glows, gave the mine a flat packed dirt apron with continuous rails and a single winter
+snow bank, and simplified its flanks to four slabs a side.
+
+Open for the owner's look or a later round: the mine flank slabs are of even width, the rails
+still read nearly flat (8 apron rows), the forge boulder seams run long. Game placement of the
+props: the ore crate is 22 px wide and does not fit between the left door leaf and the picture
+edge, so it stands just left of the picture (D3 placement decides).
+
+Next: the owner's look at `art-source/build/review/o2-seed-3x.png`.
