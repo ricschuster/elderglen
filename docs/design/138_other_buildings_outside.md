@@ -310,3 +310,18 @@ The owner agreed to a new shape instead of another polish pass, and asked for th
 - Weak spots left for the hand pass: the turf mottling is generated and a little blotchy between crown and lip; the byre's straw streaks and hips are generated where the barn's are hand placed; in winter the roof's right hip and the hill's snow nearly touch; the lower bales read a little like crates; the trough sits close in colour to the frame; the earth face is wider than the gardener's and plain above the door.
 
 Model: Opus, medium
+
+#### Hand pass (2026-12-19)
+
+`art-source/objects/farmstead-hand.py` holds the placements (lists and character grids, no noise). It swaps them into the hill script's parts, so the composition and joins stay. The PNGs are the source now; the hand, hill, burrow and shape pass scripts refuse to run without `--force`.
+
+- **Turf:** one lit zone down the left flank and along the crown, a mid zone, a dark bank; bladed edges per column, a few clumps over their own shade, quiet ground between, a few flower specks.
+- **Earth:** lit left, dark right, broken layer lines and slabs, four stone groups with a lit side and a cast shadow, four short roots, grass in uneven locks.
+- **Thatch:** the barn's recipe: three zones broken into straw fingers, single straws by hand, both hips one clean line, block cut ridge with broad scallops, rolled eave with its shade on the wall plate.
+- **Byre:** straw bales with pressed in twine and loose heaps; the cow's head, body, patches and legs redrawn in the same pose; a grey stone trough with water and a dark outline; limewash with a corner brace and soft patches.
+- **Winter:** dark turf between the roof's right hip and the hill's edge, the cap ends blunt on the left flank with small drifts below, a small drift at the chimney's foot, blue grey smoke, soft shading and drips on the thatch's blanket.
+- **Overlays:** the red door is one step brighter in both states, now the gardener's red; its shape is unchanged. The bale prop is straw in the bay's colours.
+
+Weak spots: the earth face is still wider and emptier than the gardener's above the door; the three light clumps over the home are close in shape; the byre's front is darker and simpler than the barn's; the bale prop's dark edge still makes it a little solid.
+
+Model: Opus, medium
