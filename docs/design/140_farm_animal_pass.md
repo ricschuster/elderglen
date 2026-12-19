@@ -423,3 +423,45 @@ at 4x beside the person and a coop chicken. Review image:
   against another material): cow 32 + 132, calf 6 + 102, goat 66 + 24, kid 10 + 28, sheep 14 +
   41, lamb 20 + 44, shorn 11 + 57, pig 30 + 87, piglet 0 + 45, all fixed parts and marks at the
   coat edge, left on purpose.
+
+## Built: A3d-1 cow and goat hand marks (2026-12-19)
+
+Hand marks round on `cow.png`, `cow-young.png`, `goat.png` and `goat-young.png`, with the shape
+items handed over by A3c done first, all as hand placed pixels (scratch scripts on the PNGs, no
+generated noise). Review image: `art-source/build/review/a3-barn-marks.png`; `preview.py --batch
+barn` rebuilt the GIFs. Cells, layout, the `wool` ramp, fixed part colours, hooves on row 31 when
+standing, the outline rule and sizes unchanged. Sheep, shorn sheep and pig are left for A3d-2.
+
+- **Shape fixes:**
+  - Stride legs (walk right frames 1 and 3, all four sheets) redrawn at the standing legs' width
+    (near legs 2 px inside their outline on every sheet, far legs 2 px on the cow and 1 px on the
+    goat, calf and kid), each with a bend at knee or hock: the lifted pair forward and 1 row up,
+    the planted pair stretched back. The cow's udder is kept between them.
+  - Front and back walks: frames 1 and 3 lift the body and head 1 px; the planted leg gains a
+    row, the lifted leg moves up with the body.
+  - Cow front face: the jaw tapers in a step above the muzzle and the muzzle corners are rounded,
+    so the sides no longer run straight from brow to chin.
+  - Goat graze down: the horn roots are light horn nubs with a dark outer edge (they were dark
+    bars over dark dots, which read as brows over eyes); the eyes are 2 px dark marks lower down.
+  - Far legs (standing, graze right) now shade one step darker on their back edge (`wool` 1) with
+    a darker knee pixel; far and near hooves both carry a dark split pixel in the side views.
+- **Marks placed, the same frame to frame (front and back step frames carry them 1 px up):** lit
+  `wool` 4 steps under the back on the top left of every body, `wool` 5 on the cow's back ridge,
+  hip point and poll and the goat's poll, a `wool` 2 shade on the lower right and along the
+  belly; cow hip and shoulder lights and a dewlap fold line; the cow sleep haunch oval is now a
+  soft `wool` 1 and 2 line, not a dark ring; a goat and kid flank line; goat beard strands lit at
+  the tips and a ring on the horn; a lit edge on the kid's horn buds; cheek lights and a dark
+  far cheek on the fronts; closed sleep eyes a 2 px dark dash on all four. Checked on both cow
+  coats: the marks show on brown and, fainter, on white (the `wool` 5 back ridge helps there).
+- **Weak spots for the owner's look:**
+  - Front and back view hooves are not split (a 4 px wide front hoof has no centre column); the
+    calf and kid near legs are 1 px inside, so their side hooves are not split either.
+  - The cow front still has long dark face sides between the cheek and the chest; only the jaw and
+    muzzle were rounded.
+  - Marks on the white cow and calf are faint at 1x, as on the white chicken.
+  - The goat graze down horns are small light nubs; at 1x they may read as ears.
+  - Stride legs cross under the body in frame 3 (far front behind the near front), which hides
+    most of the far leg on the cow.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): cow 33 + 122, calf 6 + 102, goat 72 + 24, kid 16 + 28, fixed parts and marks
+  at the coat edge, left on purpose.
