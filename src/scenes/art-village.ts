@@ -23,15 +23,73 @@ const LOT_KEYS: Readonly<Record<string, string>> = {
   sawmill: "sawmill-spring",
 };
 
-/** The shell tile ids a drawn picture replaces. */
-const SHELL = [TILE.wall, TILE.roof, TILE.door];
-
 interface Box {
   x: number;
   y: number;
   w: number;
   h: number;
 }
+
+/**
+ * The outlying buildings (note 138 O6 P1): per map, each picture's spring key (the sheet's
+ * summer picture, `glimpseKey` gives the winter sibling), its lot in tiles (the shell tiles
+ * the picture replaces) and the door column. The picture's anchor is its door's foot, so the
+ * picture's door lands on the map's door tile whatever its place in the picture. The lot's
+ * bottom row is the door's row. Doors are the maps' `exit` markers.
+ */
+interface Outlying {
+  key: string;
+  lot: Box;
+  doorX: number;
+}
+const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
+  delta: [
+    {
+      key: "fisher-hut-spring",
+      lot: { x: 40, y: 34, w: 9, h: 7 },
+      doorX: 44,
+    },
+    {
+      key: "beach-elf-house-spring",
+      lot: { x: 77, y: 23, w: 7, h: 5 },
+      doorX: 80,
+    },
+  ],
+  forest: [
+    {
+      key: "farmstead-spring",
+      lot: { x: 86, y: 15, w: 16, h: 8 },
+      doorX: 90,
+    },
+    {
+      key: "hermit-tower-spring",
+      lot: { x: 19, y: 86, w: 7, h: 7 },
+      doorX: 22,
+    },
+  ],
+  mountain: [
+    {
+      key: "forge-hut-spring",
+      lot: { x: 15, y: 40, w: 10, h: 7 },
+      doorX: 18,
+    },
+    {
+      key: "mine-mouth-spring",
+      lot: { x: 66, y: 7, w: 5, h: 4 },
+      doorX: 68,
+    },
+  ],
+  quarry: [
+    {
+      key: "quarry-tent-spring",
+      lot: { x: 10, y: 7, w: 3, h: 3 },
+      doorX: 11,
+    },
+  ],
+};
+
+/** The shell tile ids a drawn picture replaces. */
+const SHELL = [TILE.wall, TILE.roof, TILE.door];
 
 /** The map's regions named `name`, in tiles. */
 function regionOf(env: MapArtEnv, name: string): Box | undefined {
@@ -60,21 +118,23 @@ function regionOf(env: MapArtEnv, name: string): Box | undefined {
 export function paintVillage(env: MapArtEnv): Set<string> {
   const skip = new Set<string>();
   // Once, on the layer that holds the shell tiles (the passes run on every layer).
-  if (!VILLAGE_MAPS.includes(env.mapId) || env.layer.name !== "objects")
-    return skip;
+  if (env.layer.name !== "objects") return skip;
+  const outlying = OUTLYING[env.mapId];
+  if (!VILLAGE_MAPS.includes(env.mapId) && !outlying) return skip;
   const have = (key: string): boolean => env.scene.textures.exists(key);
   const season = (key: string): string => glimpseKey(key, env.season);
 
-  const stand = (key: string, lot: Box): boolean => {
+  const stand = (key: string, lot: Box, column?: number): boolean => {
     if (!have(key)) return false;
     const { ts } = env;
     const doorY = lot.y + lot.h - 1;
-    let doorX = lot.x + Math.floor(lot.w / 2);
-    for (let x = lot.x; x < lot.x + lot.w; x++)
-      if (env.tile(x, doorY) === TILE.door) {
-        doorX = x;
-        break;
-      }
+    let doorX = column ?? lot.x + Math.floor(lot.w / 2);
+    if (column === undefined)
+      for (let x = lot.x; x < lot.x + lot.w; x++)
+        if (env.tile(x, doorY) === TILE.door) {
+          doorX = x;
+          break;
+        }
     const x = (doorX + 0.5) * ts;
     const y = (doorY + 1) * ts;
     const image = footOrigin(env.scene.add.image(x, y, key), key)
@@ -93,6 +153,10 @@ export function paintVillage(env: MapArtEnv): Set<string> {
         if (SHELL.includes(env.tile(x, y) as (typeof SHELL)[number]))
           skip.add(`${x},${y}`);
   };
+
+  for (const o of outlying ?? [])
+    if (stand(season(o.key), o.lot, o.doorX)) drawn(o.lot);
+  if (!VILLAGE_MAPS.includes(env.mapId)) return skip;
 
   for (const [id, spring] of Object.entries(LOT_KEYS)) {
     const lot = regionOf(env, `lot-${id}`);
@@ -181,7 +245,7 @@ function paintSquareProps(
 function paintHall(
   env: MapArtEnv,
   hall: Box,
-  stand: (key: string, lot: Box) => boolean,
+  stand: (key: string, lot: Box, column?: number) => boolean,
   drawn: (lot: Box) => void,
   season: (key: string) => string,
 ): void {
