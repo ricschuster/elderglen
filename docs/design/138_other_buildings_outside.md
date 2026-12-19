@@ -203,6 +203,8 @@ widen and thicken downward) in place of the sideways staircase. Forge hut: the t
 seams are offset from the tier A seams (brick bond), three tier A seams are broken, and short
 joins split the wide stones. The ore crate and everything else stay as approved.
 
+Owner's look (2026-12-19): the O2 fixes look good. O2 is approved.
+
 Next: O3, the fisher's hut and the farmstead (the Brimmer pair), the same way: seed, shape pass,
 independent review, hand draw round, owner's look.
 
