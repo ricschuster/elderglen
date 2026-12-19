@@ -228,10 +228,11 @@ independent review, hand draw round, owner's look.
 
 ## O3 seed: forest farmstead (2026-12-19)
 
-Owner 2026-12-19: the round home door is the shop door; the map door moves to it; the byre is always open, scenery.
+Owner rulings 2026-12-19: the red round home door is the shop door and stays where it is; the map door is (90, 22), on it. The byre is always open scenery with no overlay. The farmstead is much bigger (it was too small for a home plus animal space), 16 by 8 tiles.
 
 - Files (`art-source/objects/`): `farmstead-seed.py` (`FROZEN = False`), `farmstead.png`, `farmstead-winter.png`, `farmstead-door-shut.png`, `farmstead-door-open.png`, `farmstead-props.png` (sign board, hay bale, milk churn, cells 24, 24 and 16 wide by 32). Review: `scripts/art/review_o3_farmstead.py`.
-- Canvas 144 by 112 (9 tiles, 32 px for the bank and chimney), bottom anchored. The red round door stays at the left: centre x 24, body x 14 to 34, frame x 11 to 37, foot row 110, centred on the 2nd tile column (picture x 16 to 31); the map door tile moves there. Shut = round red door; open = ajar, dark doorway with glow, the leaf swung in, hat peg and hat (as the fisher's hut).
-- The byre (x 48 to 96, centre, barn thatch, limewash and oak) is in the base picture, always open: upper leaves folded back, a cow's head and hay inside, the closed lower leaf's oak ledge; no overlay. A long low plain turf bank, a rounded rick and oak fence at the right.
-- Judgement calls: hay is the `gold` ramp (`grain` has too few steps); the bank base is row 110 so the door stands on the foot row. Winter: turf maps to `needle` at the same step (as the approved winters), snow on the bank, thatch, soil lip and ledges.
-- Weak spots for the shape pass: the byre's upper leaves are narrow slats, the cow is small, the rick is plain, the door body (21 px) cannot sit inside one 16 px column.
+- Canvas 256 by 160 (16 by 8 tiles, Forest x 86 to 101, y 15 to 22, plus 32 px for the bank, chimney and roof), bottom anchored. The red round door: centre x 72, body x 62 to 82, frame 59 to 85, foot row 158, on the 5th tile column (picture x 64 to 79), the map door (90, 22). Shut = round red door; open = ajar, dark doorway with a soft warm fill low in it, leaf swung in, hat peg and hat.
+- Left about 7 tiles: a tall turf bank like the hatter's dome, soil face with stones, two round windows with stone rings, a chimney with smoke. Right about 9 tiles (x 112 to 250): the byre, barn thatch with thick rounded eaves, limewash and oak, two open arched bays (left: oak ledge and a cow's head; right: stacked hay), a loft hatch, a water trough between, a hay rick at the right end. No overlay.
+- Props go beside the red door on the landing (sign and churn left, bale right), clear of the door, both windows and both bays.
+- Judgement calls: hay is the `gold` ramp (`grain` has too few steps); the rick sits at the far right end, not between the parts, so props and bays stay clear; the fence of the 9 by 5 seed is dropped for the rick. Winter: turf maps to `needle` at the same step, snow on the bank, thatch, soil lip and ledges.
+- Weak spots for the shape pass: the soil face is a large plain area, the cow and trough are small, the bays are flat inside, the rick is plain, no paddock gate or fence yet.
