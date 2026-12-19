@@ -58,6 +58,27 @@ Changes the care rules of note 23 (the per-animal Let out goes, the animal gate 
   building was out) and then only means "out right now".
 - **The horse is not in this pass.** It keeps its stand-in until its own item (note 137 F3tb size).
 
+## Reference shots (2026-12-19f)
+
+Taken by Claude from the Seppal save (spring 18, year 4, sunny) with the animal doors set open
+and one young per species set by editing a copy of the save; the save was restored from
+`~/stardew-backup-Seppal_355928575-2026-12-19f` after. 261 frames at 4x zoom, one every 3 s, 6 am
+to 11:50 pm, in the git-ignored `docs/reference/stardew/screenshots/animals/` (`day_0000` to
+`day_0260`): the farm by day, the coop from about 9:50 pm, the barn from about 11:40 pm. Study
+only, no sampled pixels.
+
+What the frames show (they feed SC-253 to SC-255):
+
+- With the doors open at the start of the day, the animals were already out by 6:10 am and kept
+  walking out over the first hour.
+- By afternoon they were spread wide over the open farm, well away from their buildings.
+- At 5:40 pm most were still out; by 6:10 pm nearly all were back inside, with one or two
+  stragglers until about 7:20 pm. Whether they walk in or vanish is not clear at one frame per 30
+  game minutes.
+- At night they lie or stand at loose spots across the floor (not in a row at the feeding bench),
+  many with a sleep bubble.
+- Sizes and poses are to be measured from the frames in steps A2 and A3.
+
 ## Art method (memories: references first, shape pass, hand marks round)
 
 1. Reference shots of Stardew's farm animals from the owner's save (method in
