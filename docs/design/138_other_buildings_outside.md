@@ -10,7 +10,7 @@ note 137 the farm buildings.
 | --- | --- | --- | --- | --- |
 | Fisher's hut | River delta, east shore of the marsh lake, door (44, 40) | 9 by 7 | The fisher (F, halfling, candidate): rods, bait, lures | `fisher-hut` and `fisher-loft` (ladder up) |
 | Forest farmstead | Forest north-east, keeper's house x 86 to 101, y 15 to 22, door (90, 22) (owner 2026-12-19: bigger, door on the red door), three paddocks | 16 by 8 house (was 9 by 5) | The keeper (F, halfling, candidate): animals, hay | `forest-farmstead`, shop and home |
-| Beach elf house | Beach, on a dune, door (78, 30) | 9 by 7 | The odd elf (F, elf, candidate): the Homeward pin | `beach-elf-house`, shop and home |
+| Beach elf house | Beach part of the delta map, on a dune, x 77 to 83, y 23 to 27, door (80, 27) | 7 by 5 | The odd elf (F, elf, candidate): the Homeward pin | `beach-elf-house`, shop and home |
 | Forge hut | Mountain, x 15 to 24, y 40 to 46 | 10 by 7 | The smith dwarf (F, dwarf, candidate): ore, lamps | `forge`, 20 by 16 plan (note 86) |
 | Hermit's tower | Forest south-west, x 19 to 25, y 86 to 92, door (22, 92) | 7 by 7 | Rosmarin, the hermit witch (wizard race) | `hermit-tower`, tall plan 19 by 28 (note 86) |
 | Mine mouth | Mountain north-east, door (68, 10), cart stop beside it | 5 by 4 | Nobody; Maren (trainer, human) lives in the `mine-room` behind the entrance hall | `mine` hall, `mine-room` |
@@ -399,3 +399,5 @@ Weak spots: the large lower right shade clump is still one calm mass at 1x, only
 Review: `art-source/build/review/o4-elf-seed-1x.png` and `-3x.png`.
 
 Model: Opus, medium
+
+Owner's look (2026-12-19d): the elf house looks great, approved as drawn (summer, winter, shut and open overlays, props), the weak spots above agreed as known. Next: the hermit's tower, the same way.
