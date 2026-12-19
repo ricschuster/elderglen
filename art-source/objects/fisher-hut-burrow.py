@@ -27,12 +27,13 @@ import mock_buildings as mb  # noqa: E402
 
 I = px.INDEX_OF
 W, H = 144, 144
-CX, TOP, BASE = 72, 24, 89
-HALF = 67
+CX, TOP, BASE = 67, 24, 89
+HALF = 65  # the eave runs x 1 to 131; the mound ends on it, at most a pixel or two over
+TEND, NEXP = 0.78, 2.2  # the profile is cut at this fraction of the ellipse, so the sides still curve out at the eave
 FACE = 64  # the turf lip over the earth face
 XL, XR = CX - HALF + 7, CX + HALF - 7  # where stones, specks and blades may land
 WIN = (30, 78)  # the round window in the earth face
-CHIM = (100, 19, 56, 12)  # chimney x, cap top, foot, width
+CHIM = (98, 19, 56, 12)  # chimney x, cap top, foot, width
 
 
 class Canvas(mb.C):
@@ -62,13 +63,14 @@ def smooth_noise(seed, passes=3, shape=(H, W)):
 
 
 def half_width(y):
-    """The mound's loaf profile: rounded crown, flaring to the full width at the eave."""
-    t = (y - TOP) / (BASE - TOP)
-    t = min(max(t, 0.0), 1.0)
-    n = 2.7
-    hw = HALF * (1 - (1 - t) ** n) ** (1 / n)
-    return hw + 1.3 * math.sin(y * 0.21) * min(1, t * 3)
-
+    """The mound's loaf profile: a rounded crown whose sides keep curving out to the eave
+    (the superellipse is cut short of its full width, then scaled so the eave is HALF)."""
+    def prof(t):
+        t = min(max(t, 0.0), 1.0)
+        return (1 - (1 - t) ** NEXP) ** (1 / NEXP)
+    t = (y - TOP) / (BASE - TOP) * TEND
+    hw = HALF * prof(t) / prof(TEND)
+    return hw + 1.0 * math.sin(y * 0.21) * min(1, (y - TOP) / 40.0) * (1 if y < BASE - 6 else 0.3)
 
 
 def mound_mask():
@@ -83,7 +85,8 @@ def mound_mask():
 
 
 def lip_of(x, rng):
-    return FACE + int(round(2.0 * math.sin(x * 0.31 + 1.0) + 0.8 * math.sin(x * 0.83)))
+    u = abs(x - CX) / HALF
+    return FACE + int(round(2.0 * math.sin(x * 0.31 + 1.0) + 0.8 * math.sin(x * 0.83) + 9 * min(1.0, u) ** 3))
 
 
 
@@ -121,7 +124,7 @@ def mound(c, winter):
         if m[y, x]:
             c.put(x, y, "dirt", 1 if rng.random() < 0.6 else 2)
     # stones in the earth: (cx, cy, rx, ry)
-    for (sx, sy, rx, ry) in ((16, 80, 3, 2), (47, 73, 3, 2), (58, 81, 4, 3), (84, 75, 3, 2), (96, 82, 3, 2), (121, 77, 4, 2), (136, 82, 2, 1), (70, 68, 2, 1)):
+    for (sx, sy, rx, ry) in ((16, 80, 3, 2), (47, 73, 3, 2), (58, 81, 4, 3), (84, 75, 3, 2), (96, 82, 3, 2), (116, 74, 4, 2), (112, 84, 2, 1), (70, 68, 2, 1)):
         for y in range(sy - ry - 1, sy + ry + 2):
             for x in range(sx - rx - 1, sx + rx + 2):
                 d = ((x - sx) / (rx + 0.5)) ** 2 + ((y - sy) / (ry + 0.5)) ** 2
@@ -139,7 +142,7 @@ def mound(c, winter):
                 c.put(x, sy + ry + 1, "soil", 1)  # the stone's shadow on the earth
     # roots hanging from the turf lip
     for (rx0, steps) in ((38, ((0, 3), (1, 3), (0, 3), (-1, 2))), (90, ((0, 2), (-1, 3), (0, 3), (1, 3), (1, 2))),
-                         (124, ((0, 3), (1, 2), (0, 3), (-1, 3)))):
+                         (114, ((0, 3), (1, 2), (0, 3), (-1, 3)))):
         x, y = rx0, lip[rx0]
         for dx, dy in steps:
             for _ in range(dy):
@@ -189,6 +192,18 @@ def mound(c, winter):
             c.put(rx - 1, y, "leaf", 2)
         if y < FACE - 6 and y % 3 != 0:
             c.put(lx, y, "leaf", 5)
+    # turf rims running down the mound's sides, curving out to the eave
+    for y in range(TOP, BASE - 1):
+        xs = [x for x in range(W) if m[y, x]]
+        if not xs or y < lip[xs[0]] - 1:
+            continue
+        lx, rx = xs[0], xs[-1]
+        c.put(lx, y, "leaf", 4 if y % 3 else 3)
+        c.put(rx, y, "leaf", 2 if y % 3 else 1)
+        if rng.random() < 0.6:
+            c.put(lx + 1, y, "leaf", 3)
+        if rng.random() < 0.6:
+            c.put(rx - 1, y, "leaf", 2)
     # the fringe of turf over the earth face (hanging blades) and the dark band under it
     for x in range(W):
         if not m[lip[x], x] and not m[lip[x] - 1, x]:
@@ -394,7 +409,16 @@ def build(winter):
     c.winter = winter
     c.a = old.copy()
     c.a[: BASE + 1, :] = 0  # the old dome, soil box and chimney go; the tile eave starts at 90
+    c.a[BASE + 1 : 103, 132:] = 0  # the old soil strip beyond the eave end
     m = mound(c, winter)
+    # hand placed marks: lit soil on layer lines, moss at stone feet, corner tufts at the eave ends
+    for (hx, hy) in ((14, 85), (38, 87), (74, 85), (92, 78), (104, 86), (126, 80)):
+        c.put(hx, hy, "soil", 4)
+        c.put(hx + 1, hy, "soil", 4)
+    for (hx, hy) in ((58, 86), (46, 78), (84, 80), (95, 87)):
+        c.put(hx, hy, "leaf", 3)
+    for (hx, hy, k) in ((4, 87, 1), (3, 88, 1), (131, 87, -1), (132, 88, -1), (133, 86, -1)):
+        c.put(hx, hy, "leaf", 3 if k > 0 else 2)
     mb.window_round(c, *WIN, r=4)
     for dx in (-3, 0, 3):
         c.put(WIN[0] + dx, WIN[1] - 6, "leaf", 2)
