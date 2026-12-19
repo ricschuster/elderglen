@@ -199,16 +199,8 @@ independent review, hand draw round, owner's look.
 
 ## O3 seed: fisher's hut (2026-12-19)
 
-- Files: `art-source/objects/fisher-hut-seed.py` (`FROZEN = False`) writes `fisher-hut.png`, `-winter`, `-door-shut`, `-door-open` and `-props` (72 by 32: sign board, fish bucket and crate, rod rack, 24 px cells); review script `scripts/art/review_o3_fisher.py`.
-- Canvas 144 by 128 (9 tiles; the map says 9 by 7, door (44, 40), not the O1 mock's 10 by 7). Door centre x 72, foot row 118, the middle column (picture x 64 to 79).
-- Plank frontage on short stilts, tile eave, a goods window either side of the door, net on poles at the left, jetty and eel traps at the right; the gardener's mound recipe behind with a round window and chimney smoke.
-- Judgement calls: the base picture shows an open dark doorway, the shut overlay is the full round door, the open overlay is the door ajar with the hat hung out on the peg (the hat only shows when open); props stand with their feet on the landing edge (9 rows above the bottom).
-- Weak spots for the shape pass: jetty and eel traps read as a fence, net is faint, the burrow's right flank is plain soil, and the winter snow caps the mound only (the turf below stays green on `home-winter`).
-
-## O3 seed: forest farmstead (2026-12-19)
-
-- Files (`art-source/objects/`): `farmstead-seed.py` (`FROZEN = False`), `farmstead.png`, `farmstead-winter.png`, `farmstead-door-shut.png`, `farmstead-door-open.png`, `farmstead-props.png` (sign board, hay bale, milk churn, cells 24, 24 and 16 wide by 32). Review: `scripts/art/review_o3_farmstead.py`.
-- Canvas 144 by 112 (9 tiles, 32 px for the bank and chimney), bottom anchored. The byre's wide door (opening x 59 to 85, 26 tall) is on the middle column, door tile x 64 to 79; the round red home door at the left is decoration.
-- Door states: shut = stable door (two upper leaves, one lower leaf, iron straps); open = upper leaves folded flat on the wall, lower leaf closed with its oak ledge as the counter.
-- Judgement calls (rerun 2026-12-19): plain long low turf bank (no crop rows, gently domed, tufts); the byre front is 57 wide under barn-style combed thatch with a banded rounded eave, ridge level with the bank top; plain oak stable door with dark straps and a latch; rounded rick with a thatch cap and rope ties; two-rail oak fence at both edges; hay is the `gold` ramp (`grain` has too few steps); the home door moved to x 20 and the left window is dropped. Winter: turf maps to the `needle` ramp (same step, as the approved winters), snow on the bank, thatch, soil lip and ledges.
-- Weak spots for the shape pass: the open upper leaves read as slats, the hay rick is plain, the sign and churn props cover the home door in the review (placement only).
+- Files: `art-source/objects/fisher-hut-seed.py` (`FROZEN = False`) writes `fisher-hut.png`, `-winter`, `-door-shut`, `-door-open` and `-props` (56 by 32: sign 16 by 32, rod rack 16 by 32, fish bucket and crate 24 by 16); review script `scripts/art/review_o3_fisher.py`.
+- Canvas 144 by 144 (9 tiles wide; the map says 9 by 7, door (44, 40), not the O1 mock's 10 by 7; 16 rows overhang for the dome, chimney and smoke). Door centre x 72, foot row 129, the middle column (picture x 64 to 79); a plank stair runs down that column to the bottom edge.
+- Rerun 1: plank frontage on tall stilts in a strip of water, fish-trade goods in the windows, plain domed turf burrow (leaf ramp, no crop rows), clearer net, plank jetty with a wicker trap, a soft warm fill in the doorway, winter on the needle ramp with a snow ledge on the soil face and an ice edge.
+- Judgement calls: the base picture shows an open dark doorway, the shut overlay is the full round door, the open overlay is the door ajar with the hat hung out on the peg (only when open). Props stand on the landing in the gaps beside the door (rack x 45, sign x 92, bucket under the left sill x 26, feet row 129) so none covers a window.
+- Weak spots for the shape pass: the water strip is thin (11 rows) and busy with posts and reeds, the dome is plain, the jetty is only 16 px long, the hat on the peg is tiny, and the right flank of the bank is plain soil.
