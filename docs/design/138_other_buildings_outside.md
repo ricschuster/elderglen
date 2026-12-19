@@ -191,4 +191,8 @@ still read nearly flat (8 apron rows), the forge boulder seams run long. Game pl
 props: the ore crate is 22 px wide and does not fit between the left door leaf and the picture
 edge, so it stands just left of the picture (D3 placement decides).
 
-Next: the owner's look at `art-source/build/review/o2-seed-3x.png`.
+**Owner's look (2026-12-19): approved**, summer and winter (the winter rows drawn on the
+`home-winter` palette, where the snow is white), the weak spots above agreed as known.
+
+Next: O3, the fisher's hut and the farmstead (the Brimmer pair), the same way: seed, shape pass,
+independent review, hand draw round, owner's look.
