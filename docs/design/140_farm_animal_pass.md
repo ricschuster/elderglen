@@ -337,3 +337,43 @@ as drawn. A2 is done. The preview frame times (160 ms and 100 ms) are placeholde
   the young side heads are a simple rounded block, ears a small flap. `px lint`: no palette
   faults; outline pixels not on step 0 or 1 are fixed parts and marks touching the coat edge
   (cow 164, calf 108, goat 90, kid 38), left on purpose.
+
+## Built: A3b-2 sheep and pig shape pass (2026-12-19)
+
+- **Files:** `sheep.png`, `sheep-young.png`, `sheep-shorn.png`, `pig.png`, `pig-young.png` in
+  `art-source/animals/` redrawn by hand with the A3b-1 method (char grids per pose through `px`,
+  judged at 8x and at 4x in the review), now the source for these five sheets. Review image:
+  `art-source/build/review/a3-barn-shape.png`; `preview.py --batch barn` rebuilt the GIFs. Layout,
+  cell size, coats and the `wool` ramp rule unchanged; hooves on row 31 in every standing frame.
+- **Barn seed frozen:** `barn-seed.py` now has `FROZEN = True` and refuses to run; all nine barn
+  sheets carry the shape pass.
+- **Sizes:** sheep wool rows 9 to 26, rump to nose 29 px, legs 6 rows below the wool (rows 24 to
+  29 under the wool, hooves 30 and 31); shorn sheep body rows 12 to 24, 3 px thinner on each side,
+  same head, legs and stride; pig back at row 13, barrel 13 rows deep, legs 4 rows, rump to snout
+  31 px; lamb about 20 px, piglet about 17 px, the same scale in every pose.
+- **Sheep:** a lumpy cloud with scalloped top, rump and belly edges, nine wool curls (a lit arc
+  over a shade); the face and the wool cap poke out at the front, the ear sideways with a
+  `blossom` 1 inside. Legs are slim: 1 px of `linen` 2 (far legs `linen` 1) in a `hair` 0 edge,
+  in place of the seed's heavy `hair` 2 slabs; the wool hides their tops. Front view: face and
+  cap over a broad cloud, leg stubs, the far legs as short peeks; back view: the cloud, a round
+  wool tail and the ears out at the sides. Graze right: a wool neck runs down to the head on the
+  grass; graze down: the face lowered in front of the chest. Sleep: a lying mound, legs folded
+  out of sight, head up with a closed eye, one hoof out.
+- **Shorn sheep:** the same skeleton, head and legs as the woolly sheep, a slim body with a rump
+  curve, tucked belly and thigh tapers, sparse stubble dots, a small cap left on the head and a
+  proper pink-lined ear; its own lying shape (rounded, with a haunch line).
+- **Pig:** a long low barrel with a round rump, a curl tail, a floppy ear lying forward over the
+  eye, a snout cylinder ending in a flat disc with nostrils, a small eye; stout tapered legs, the
+  far legs mostly behind the near ones, so the side reads as two leg pairs. Front view: a big
+  face with outward ears and a wide snout disc over the shoulders; back view: round hams with a
+  crease, the curl tail on top and the ear tips beyond.
+- **Judgement calls:** the sheep legs went cream (`linen`) rather than dark, to sit with the
+  cream face; the breathing frame repeats an inside row (`swell`) as in A3b-1; graze heads are
+  the side head moved down, not redrawn tilted.
+- **Weak spots for the independent review:** the wool curls are evenly spread and read as a
+  pattern at 4x; the back views' ears stick straight out sideways; the pig and lamb graze down
+  poses show a plain block of back above the head; the shorn back view's head is a dark cap; the
+  pig's lying pose is a loaf with the standing head moved down; the front and back walk frames
+  change one lifted leg only. `px lint`: no palette faults; outline pixels not on step 0 or 1
+  (on transparency plus against fixed parts): sheep 10 + 45, shorn 11 + 57, lamb 20 + 44, pig
+  30 + 87, piglet 0 + 45, left on purpose.
