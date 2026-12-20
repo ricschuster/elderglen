@@ -28,7 +28,9 @@ import {
   type Facing,
   type Tile,
 } from "../core/animal-wander";
+import { boxOverlaps } from "../core/creature-block";
 import { isFarmMap } from "../core/farmtypes";
+import { PLAYER } from "./farm-consts";
 import { findPath } from "../core/pathing";
 import { animalCell, animalTexture } from "./art-animal";
 import { petNight } from "./farm-pet";
@@ -366,6 +368,8 @@ function stepOk(
   if (a.leaving ? solid(farm, h, t.x, t.y) : !passes(farm, h, a, t.x, t.y))
     return false;
   if (t.x === h.player.x && t.y === h.player.y) return false;
+  // Nor onto a tile the player's feet box touches: the player is not held back by a tile it overlaps.
+  if (boxOverlaps(farm.pos, PLAYER, farm.map.tileSize, t.x, t.y)) return false;
   if (a.purpose === "slot") return true;
   const o = h.occupied.get(key(t.x, t.y));
   return o === undefined || o === a.id;

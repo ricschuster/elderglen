@@ -748,4 +748,27 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
 - **For A4c and A4d:** `animalAtTile(farm, x, y)` gives the animal on a tile, `animalTileOf(farm, id)` its tile,
   `moveAnimalAside(farm, id, fromTile)` steps it one tile away (false means nowhere to go or mid-step, so the
   player passes). `farm.animalHerd.actors` holds position and mode.
-- **Leftovers:** a guest runs its own wandering (A4e syncs it); `animalSlots` still blocks as before.
+- **Leftovers:** a guest runs its own wandering (A4e syncs it). The `animalSlots` blocking in `core/blocking.ts` is gone
+  (A4c); nothing else relied on it (furniture is not placed in the coop or barn).
+
+## Built: A4c animals and the pet block the player (2026-12-20)
+
+- **Files:** `src/core/creature-block.ts` (pure push rule, `tests/creature-block.test.ts`),
+  `src/scenes/farm-creatures.ts` (the one call `walkAmongCreatures` that `FarmScene` makes in place of its
+  `move` loop, plus `creatureTileTest` for tap routes and `creatureWaiting`), `moveAnimalAside` and
+  `animalTiles` in `farm-animals.ts`, `movePetAside` and `petTiles` in `farm-pet.ts`.
+- **Solid where it stands:** an animal holds its current tile and, while walking between tile centres, the
+  next one; the pet likewise. Creatures are never added to `farm.tileBlocked` (the animals call it). A tile the
+  player's feet box already overlaps at the start of the frame never blocks.
+- **Push rule:** the move that a creature tile refuses names the creature in the way. Under 0.3 s it blocks;
+  at 0.3 s it is asked to step aside (`ok`, `moving`, `stuck`). `stuck` passes the player at once; `moving`
+  (walking, going home, fading in) is waited for; in all at most 1 s, then the player passes that creature until
+  the body has entered and left its tiles (or 1.5 s without entering). A fading-out animal does not block.
+- **Stepping aside:** one tile, the free neighbour farthest from the player. A resting animal rests again; an
+  outdoor sleeper sleeps again; an indoor night sleeper waits 4 s at the new spot, then walks back to its slot
+  (never onto the player's tile). The pet does the same, also sitting or sleeping in the house (it stays at the
+  new spot).
+- **Pet and the player's tile:** the pet turns back to its tile centre if its next tile becomes the player's.
+- **Tap routes:** `planAt` first plans round creature tiles and falls back to the plain route; the push rule runs
+  for tap walking too, and the tap walker's 0.6 s give up timer does not run while a push waits.
+- **Look script:** `scripts/playtest/animals-block.mjs`.

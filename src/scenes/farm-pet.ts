@@ -1,4 +1,5 @@
 import type Phaser from "phaser";
+import { boxOverlaps } from "../core/creature-block";
 import { isFarmMap } from "../core/farmtypes";
 import { dateOf } from "../core/calendar";
 import { PET_IN_DEPTH, depthMinute, nightDepth } from "../core/clock";
@@ -7,6 +8,7 @@ import { bowlTile, petArrivesNow, petPet } from "../core/pet";
 import { isRaining } from "../core/weather";
 import arrival from "../content/pet-arrival.json";
 import { PLAYER_ORIGIN_Y } from "./art-body";
+import { PLAYER } from "./farm-consts";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { BOWL_KEY, PET_SHEET_KEY, paintBowl, paintPet } from "./art-pet";
 import { FollowShadow } from "./shadows";
@@ -272,11 +274,11 @@ export function syncPet(farm: FarmScene, dt: number): void {
     const here = tileAtPx(farm, a.x, a.y);
     const next = tileAtPx(farm, a.route[0]!.x, a.route[0]!.y);
     if (
-      next.x === me.x &&
-      next.y === me.y &&
-      (here.x !== me.x || here.y !== me.y)
+      (next.x === me.x && next.y === me.y) ||
+      boxOverlaps(farm.pos, PLAYER, ts, next.x, next.y)
     )
-      a.route = [{ x: (here.x + 0.5) * ts, y: (here.y + 1) * ts - 1 }];
+      if (here.x !== next.x || here.y !== next.y)
+        a.route = [{ x: (here.x + 0.5) * ts, y: (here.y + 1) * ts - 1 }];
     const t = a.route[0]!;
     const dx = t.x - a.x;
     const dy = t.y - a.y;
