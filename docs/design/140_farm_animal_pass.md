@@ -562,3 +562,31 @@ before over after: `art-source/build/review/a3e-pig.png`.
   walk and sleep keep the dark neck line; the piglet's snout disc is soft against its coat.
 - `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
   another material): pig 9 + 80, piglet 11 + 90, fixed parts at the edge.
+
+## Built: A3e-3 cow fixes after the owner's look (2026-12-20)
+
+The owner's udder point (ruling 8) and the weak spots above, fixed on `cow.png` and
+`cow-young.png`. Review image, before over after in white and after in brown:
+`art-source/build/review/a3e-cow.png`.
+
+- **Udder:** one size in every pose. Side walk and graze right: a pink bag 6 px wide and 4 px deep
+  inside its outline, joined to the belly in front of the hind legs, lit top left, shaded below, two
+  teats; the far hind leg is thinned behind it. Back walk: a bag 8 px wide under the tail tuft,
+  which moves with the bob. Sleep: a pink edge by the haunch. None in the front views, where it
+  would hang under the muzzle.
+- **Cow face:** the dark side lines are gone. The brow is wider than the jaw, the cheeks round in
+  and the body's shade sets the head off. In graze down a lit neck runs into the crown and the
+  horns stand out at the sides above the ears.
+- **Back view:** the poll, horns and ears are one shape joined to the rump by a soft shade row; the
+  tail is lit with soft edges. The calf's head is redrawn the same way, its ears drooping a little.
+- **Marks:** thigh and shoulder lines, belly and lower right shade one ramp step darker.
+- **Legs:** front and back walks have two darker far legs, hooves 1 row higher, stepping as diagonal
+  partners of the near pair. The side strides are redrawn with diagonal pairs and no crossing legs.
+- **Calf muzzle:** soft pink with two nostrils and a `wool` 1 lower edge.
+- **Sleep breath:** the back and its marks rise 1 px together. Every cell is one connected shape.
+- **Preview:** `preview.py` gives every coat its own row in both GIFs, for both batches.
+- **Weak spots left:** the white cow's horns are pale against its coat from the front; the cow's
+  graze down is a wide, plain forehead; the standing cow's far hind leg is a thin strip behind the
+  udder; the calf's far legs stand tight against its near legs.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): cow 21 + 165, calf 3 + 136, fixed parts and marks at the edge.
