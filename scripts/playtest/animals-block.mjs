@@ -233,7 +233,7 @@ const enter = async (map, minutes, page = p) => {
   if (after.length) log({ warn: "a window is open", map, after });
 };
 
-const only = process.env.ONLY ?? "abcdefgh";
+const only = process.env.ONLY ?? "abcdefghijk";
 const on = (c) => only.includes(c);
 // a) a cow outside.
 await fill(12);
@@ -872,5 +872,253 @@ if (on("h")) {
     tried: tried.length,
     pass: tried.length > 3 && tried.every((o) => o.petted),
   });
+}
+
+// A4d petting where it stands. i) Action facing an out cow, twice; j) finger taps on 8 animals out on the
+// farm; k) a tap in the barn by day and on a sleeper at night.
+if (on("i")) {
+  await fill(12);
+  await enter("farm", 600);
+  await sleepMs(2000);
+  await p.evaluate(HELP);
+  const spot = await outsideSpot();
+  await p.evaluate(() => {
+    window.__t.S().cameras.main.setZoom(4);
+  });
+  await sleepMs(600);
+  await p.evaluate((spot) => {
+    const T = window.__t;
+    const s = T.S();
+    T.put(s.animalHerd.actors.get(12), spot.x, spot.y);
+    T.place(spot.x - 1, spot.y);
+    s.facing = "right";
+    s.message = "";
+  }, spot);
+  await sleepMs(300);
+  const at = await p.evaluate((spot) => {
+    const s = window.__t.S();
+    const c = s.cameras.main;
+    const r = window.__game.canvas.getBoundingClientRect();
+    const k = r.width / window.__game.canvas.width;
+    return {
+      x: r.left + (c.x + (spot.x * 16 + 8 - c.worldView.x) * c.zoom) * k,
+      y: r.top + (c.y + (spot.y * 16 - c.worldView.y) * c.zoom) * k,
+    };
+  }, spot);
+  const first = await p.evaluate(() => {
+    const s = window.__t.S();
+    s.action();
+    const an = s.state.animals.animals.find((x) => x.id === 12);
+    const a = s.animalHerd.actors.get(12);
+    return {
+      message: s.message,
+      petted: an.petted,
+      friendship: an.friendship,
+      mode: a.mode,
+      restMs: Math.round(a.until - s.animalHerd.t),
+      face: a.face,
+      windows: window.__game.scene.getScenes(true).map((o) => o.scene.key),
+    };
+  });
+  // The heart lives 1.1 s and a screenshot is slower than that: hold the tweens while it is taken.
+  await p.evaluate(() => {
+    window.__t.S().tweens.pauseAll();
+  });
+  await p.screenshot({
+    path: `${out}/a4d-pet.png`,
+    clip: {
+      x: Math.max(0, at.x - 320),
+      y: Math.max(0, at.y - 280),
+      width: 640,
+      height: 480,
+    },
+  });
+  await p.evaluate(() => {
+    window.__t.S().tweens.resumeAll();
+  });
+  const second = await p.evaluate(() => {
+    const s = window.__t.S();
+    const an = s.state.animals.animals.find((x) => x.id === 12);
+    const f = an.friendship;
+    s.message = "";
+    s.action();
+    return { message: s.message, friendshipSame: an.friendship === f };
+  });
+  log({
+    case: "i-action-pet-out-cow",
+    first,
+    second,
+    pass:
+      first.petted &&
+      /pet/i.test(first.message) &&
+      first.mode === "rest" &&
+      first.restMs > 2500 &&
+      !first.windows.includes("dialogue") &&
+      second.message !== first.message &&
+      second.friendshipSame,
+  });
+}
+if (on("j") || on("k")) {
+  const { p: q } = await launch({
+    fresh: true,
+    profile: "touch",
+    scheme: "tapAuto",
+    context: TABLET,
+  });
+  for (let i = 0; i < 40; i++) {
+    if (await q.evaluate(() => !!window.farmState)) break;
+    await q.keyboard.press("Enter");
+    await sleepMs(300);
+  }
+  await sleepMs(800);
+  await q.evaluate(HELP);
+  await q.evaluate(() => {
+    // What a tap on an animal must leave alone: soil, trees and energy.
+    window.SNAP_FN = () => {
+      const s = window.__t.S();
+      return JSON.stringify([
+        s.state.farm.save(),
+        s.state.trees.save(),
+        (s.state.day?.energy ?? s.state.energy).current,
+      ]);
+    };
+  });
+  const point = (t) =>
+    q.evaluate((t) => {
+      const s = window.__t.S();
+      const c = s.cameras.main;
+      const r = window.__game.canvas.getBoundingClientRect();
+      const k = r.width / window.__game.canvas.width;
+      return {
+        x: r.left + (c.x + (t.x * 16 + 8 - c.worldView.x) * c.zoom) * k,
+        y: r.top + (c.y + (t.y * 16 + 8 - c.worldView.y) * c.zoom) * k,
+      };
+    }, t);
+  /** Tap the nth visible animal (not the very nearest), wait for the walk to end, report what happened. */
+  const used = new Set();
+  const tapOne = async (n, want) => {
+    const pick = await q.evaluate(
+      ({ n, want, used }) => {
+        const T = window.__t;
+        const s = T.S();
+        const me = s.hereTile();
+        const view = s.cameras.main.worldView;
+        const list = [...s.animalHerd.actors.values()]
+          .filter(
+            (a) =>
+              a.fade === 0 &&
+              !used.includes(a.id) &&
+              (!want || a.mode === want) &&
+              view.contains(a.x, a.y - 8) &&
+              Math.abs(T.tileOfActor(a).x - me.x) +
+                Math.abs(T.tileOfActor(a).y - me.y) >=
+                2,
+          )
+          .sort((a, b) => a.id - b.id);
+        const a = list[(n * 3) % Math.max(1, list.length)];
+        if (!a) return undefined;
+        s.message = "";
+        return {
+          id: a.id,
+          tile: T.tileOfActor(a),
+          from: me,
+          service: s.map.serviceAt(T.tileOfActor(a).x, T.tileOfActor(a).y)
+            ?.kind,
+          walking: a.mode === "walk",
+          before: window.SNAP_FN(),
+        };
+      },
+      { n, want, used: [...used] },
+    );
+    if (!pick) return { skipped: true };
+    used.add(pick.id);
+    const at = await point(pick.tile);
+    await q.touchscreen.tap(at.x, at.y);
+    await sleepMs(300);
+    for (let i = 0; i < 60; i++) {
+      if (await q.evaluate(() => window.__t.S().tapPath.length === 0)) break;
+      await sleepMs(200);
+    }
+    await sleepMs(400);
+    return q.evaluate(
+      ({ pick }) => {
+        const T = window.__t;
+        const s = T.S();
+        const an = s.state.animals.animals.find((x) => x.id === pick.id);
+        const a = s.animalHerd.actors.get(pick.id);
+        return {
+          id: pick.id,
+          species: an.species,
+          walking: pick.walking,
+          tapped: pick.tile,
+          from: pick.from,
+          service: pick.service,
+          end: s.hereTile(),
+          petted: an.petted,
+          mode: a?.mode,
+          nothingElse: window.SNAP_FN() === pick.before,
+          message: s.message,
+          windows: window.__game.scene
+            .getScenes(true)
+            .map((o) => o.scene.key)
+            .filter((k) => k !== "farm"),
+        };
+      },
+      { pick },
+    );
+  };
+  if (on("j")) {
+    await fill("all", q);
+    await enter("farm", 600, q);
+    await sleepMs(2500);
+    await q.evaluate(HELP);
+    // They walk out over the first hour: let a few minutes pass so many are about the farm.
+    await q.evaluate(() => {
+      window.__t.stepper()(2400);
+      // A wider view, so 8 different animals are in sight.
+      window.__t.S().cameras.main.setZoom(1.6);
+    });
+    const rs = [];
+    for (let n = 0; n < 8; n++) rs.push(await tapOne(n));
+    const tried = rs.filter((r) => !r.skipped);
+    const petted = tried.filter((r) => r.petted).length;
+    log({
+      case: "j-finger-taps-farm",
+      tried: tried.length,
+      petted,
+      gotAway: tried.length - petted,
+      walkingWhenTapped: tried.filter((r) => r.walking).length,
+      walkingAndPetted: tried.filter((r) => r.walking && r.petted).length,
+      results: tried,
+      pass:
+        tried.length === 8 &&
+        tried.every((r) => r.nothingElse && !r.windows.length) &&
+        petted >= 4,
+    });
+  }
+  if (on("k")) {
+    for (const [when, minutes, want] of [
+      ["day", 600, undefined],
+      ["night", 1320, "sleep"],
+    ]) {
+      await fill("none", q);
+      await enter("barn", minutes, q);
+      await sleepMs(2500);
+      await q.evaluate(HELP);
+      await q.evaluate(() => {
+        window.__t.stepper()(40);
+      });
+      const r = await tapOne(0, want);
+      log({
+        case: `k-barn-tap-${when}`,
+        ...r,
+        pass:
+          !r.skipped &&
+          r.petted &&
+          r.nothingElse &&
+          (when === "day" || r.mode === "sleep"),
+      });
+    }
+  }
 }
 process.exit(0);

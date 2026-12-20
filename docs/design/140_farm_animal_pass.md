@@ -710,8 +710,8 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
 - **Removed:** the placeholder farm animal grids and `animalKey`; `art-animals.ts` keeps only the horse `steed`.
 - **Look:** `scripts/playtest/animals-look.mjs <dir>` fills the coop and barn through the state and saves
   day and night shots; the review image is `art-source/build/review/a4a-ingame.png` (git-ignored).
-- **Leftover:** `animalSlots` still lists out animals (feeding and petting use it), so an out animal can
-  still be petted at its empty slot until A4c.
+- **Leftover (closed in A4d):** `animalSlots` still lists out animals, which let an out animal be petted
+  at its empty slot from the bench; A4d refuses that (the animal is petted where it stands).
 
 ## Built: A4b wandering (2026-12-20)
 
@@ -772,3 +772,24 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
 - **Tap routes:** `planAt` first plans round creature tiles and falls back to the plain route; the push rule runs
   for tap walking too, and the tap walker's 0.6 s give up timer does not run while a push waits.
 - **Look script:** `scripts/playtest/animals-block.mjs`.
+
+## Built: A4d petting where it stands (2026-12-20)
+
+- **Action and tap:** `animalAction(farm, front)` in `src/scenes/farm-animals.ts`, called in `FarmScene.action()`
+  right after `petAction` and before services. An animal counts when it, or the tile it is stepping to, is the
+  faced tile; with the player within a tile, an animal beside the faced tile also counts, but only when that
+  faced tile holds no service and no ripe crop (so an animal never steals a shop counter or a harvest). A tap
+  on an animal's tile is a hand target in `tapHand` (never till, chop or place). It walks beside the animal and,
+  on arrival, pets it only if it is now within a tile of the player (it moved on: nothing happens, no tool swing).
+- **Effect:** `pet(g, id)`, once a day each. First time: the heart over the animal, `animal.pet` then the
+  species cue 180 ms later, and one line in `farm.message` with its name. Again: a short other line, no heart.
+  No speech box (it pauses the farm and there can be 24 animals).
+- **The animal:** a wandering animal stops where it is and stands 3 s facing the player; mid-step it finishes
+  the step first (`hold`). A sleeper is petted and keeps sleeping. One heading home does not stop.
+- **Bench:** `animal-pet` is refused with "It is outside." for an animal that is out, and `CoopScene` shows no
+  Pet button for it (Take and Name stay).
+- **Guest:** intent `animal-stroke` (`id`, `map`). The host takes an out animal on a farm map and a home animal
+  on its own building's floor, and the sender must stand on that map (`strokeGate`). The host cannot check
+  distance: where an animal wanders is drawing only until A4e.
+- **Look script:** `scripts/playtest/animals-block.mjs` cases i, j, k (Action on an out cow, finger taps on 8
+  animals on the farm, a tap in the barn by day and on a sleeper at night). Review image `a4d-pet.png`.
