@@ -786,6 +786,11 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
   No speech box (it pauses the farm and there can be 24 animals).
 - **The animal:** a wandering animal stops where it is and stands 3 s facing the player; mid-step it finishes
   the step first (`hold`). A sleeper is petted and keeps sleeping. One heading home does not stop.
+- **A tapped animal waits:** it finishes its step and stands still until the player can be there (2 s and 0.3 s a
+  tile), so a tap does not chase it. One on its way home or asleep is not changed.
+- **A tap on its body counts:** a finger anywhere on the drawn animal means that animal (`animalIdAtPoint`), not only
+  the tile at its feet; before this a near miss tilled the ground beside it. A villager, the pet, a ripe crop, forage or a service on
+  the tapped tile still wins.
 - **Bench:** `animal-pet` is refused with "It is outside." for an animal that is out, and `CoopScene` shows no
   Pet button for it (Take and Name stay).
 - **Guest:** intent `animal-stroke` (`id`, `map`). The host takes an out animal on a farm map and a home animal

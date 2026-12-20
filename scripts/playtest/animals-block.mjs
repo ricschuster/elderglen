@@ -758,7 +758,13 @@ if (on("h")) {
           for (let a = -r; a <= r; a++)
             for (let b = -r; b <= r; b++) {
               const t = { x: me.x + dx + a, y: me.y + dy + b };
-              if (window.__t.free(t.x, t.y)) return t;
+              // Not on an animal's body: that tap pets it (A4d).
+              const body = [...s.animalHerd.actors.values()].some(
+                (o) =>
+                  Math.abs(t.x * 16 + 8 - o.x) < o.cell / 2 + 16 &&
+                  Math.abs(t.y * 16 + 8 - (o.y - o.cell / 2)) < o.cell / 2 + 16,
+              );
+              if (!body && window.__t.free(t.x, t.y)) return t;
             }
         return undefined;
       },
@@ -779,6 +785,7 @@ if (on("h")) {
           return {
             started,
             dist: Math.abs(me.x - tap.x) + Math.abs(me.y - tap.y),
+            message: window.__t.S().message,
           };
         },
         { tap, started },
@@ -1003,6 +1010,19 @@ if (on("j") || on("k")) {
         const s = T.S();
         const me = s.hereTile();
         const view = s.cameras.main.worldView;
+        // A tap on a button or the toolbar never reaches the farm.
+        const underUi = (t) => {
+          const c = s.cameras.main;
+          const x = c.x + (t.x * 16 + 8 - c.worldView.x) * c.zoom;
+          const y = c.y + (t.y * 16 + 8 - c.worldView.y) * c.zoom;
+          return (
+            s.hud.covers(x, y) ||
+            s.children.list.some(
+              (o) =>
+                o.input?.enabled && o.visible && o.getBounds?.().contains(x, y),
+            )
+          );
+        };
         const list = [...s.animalHerd.actors.values()]
           .filter(
             (a) =>
@@ -1010,6 +1030,7 @@ if (on("j") || on("k")) {
               !used.includes(a.id) &&
               (!want || a.mode === want) &&
               view.contains(a.x, a.y - 8) &&
+              !underUi(T.tileOfActor(a)) &&
               Math.abs(T.tileOfActor(a).x - me.x) +
                 Math.abs(T.tileOfActor(a).y - me.y) >=
                 2,
@@ -1021,6 +1042,8 @@ if (on("j") || on("k")) {
         return {
           id: a.id,
           tile: T.tileOfActor(a),
+          // A finger aims at the body.
+          at: { x: a.x / 16 - 0.5, y: (a.y - 6) / 16 - 0.5 },
           from: me,
           service: s.map.serviceAt(T.tileOfActor(a).x, T.tileOfActor(a).y)
             ?.kind,
@@ -1032,7 +1055,7 @@ if (on("j") || on("k")) {
     );
     if (!pick) return { skipped: true };
     used.add(pick.id);
-    const at = await point(pick.tile);
+    const at = await point(pick.at);
     await q.touchscreen.tap(at.x, at.y);
     await sleepMs(300);
     for (let i = 0; i < 60; i++) {
@@ -1079,7 +1102,15 @@ if (on("j") || on("k")) {
       window.__t.S().cameras.main.setZoom(1.6);
     });
     const rs = [];
-    for (let n = 0; n < 8; n++) rs.push(await tapOne(n));
+    // Every other tap waits for an animal that is walking: it must stop and wait for the player.
+    for (let n = 0; n < 8; n++) {
+      let r = { skipped: true };
+      for (let i = 0; i < 40 && r.skipped; i++) {
+        r = await tapOne(n, n % 2 ? "walk" : undefined);
+        if (r.skipped) await sleepMs(300);
+      }
+      rs.push(r);
+    }
     const tried = rs.filter((r) => !r.skipped);
     const petted = tried.filter((r) => r.petted).length;
     log({
@@ -1093,7 +1124,7 @@ if (on("j") || on("k")) {
       pass:
         tried.length === 8 &&
         tried.every((r) => r.nothingElse && !r.windows.length) &&
-        petted >= 4,
+        petted === tried.length,
     });
   }
   if (on("k")) {

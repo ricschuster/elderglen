@@ -15,7 +15,10 @@ import { petAtTile } from "./farm-pet";
 import {
   animalAction,
   animalBesidePlayer,
+  animalIdAtPoint,
   animalIdAtTile,
+  animalNextTile,
+  settleAnimal,
 } from "./farm-animals";
 import type { FarmScene } from "./FarmScene";
 
@@ -59,6 +62,11 @@ export function planAt(farm: FarmScene, tap: Vec): TapPlan | undefined {
 /** The animal the walking tap is for (A4d): on arrival the animal is wherever it is by then. */
 let tapAnimal: number | undefined;
 
+/** The animal a tap on the tile means: none when the pet is on it. */
+function tapCreature(farm: FarmScene, tile: Vec): number | undefined {
+  return petAtTile(farm, tile) ? undefined : animalIdAtTile(farm, tile);
+}
+
 /** Stop walking by route and forget what the last tap wanted. */
 export function cancelTap(farm: FarmScene): void {
   tapAnimal = undefined;
@@ -96,7 +104,17 @@ export function initTapInput(farm: FarmScene): void {
       farm.use();
       return;
     }
-    const tap = tileAtPointer(farm, p);
+    let tap = tileAtPointer(farm, p);
+    // A finger on an animal's body means the animal, unless a person, a pick or a service is on the tile.
+    // The pet wins even when an animal shares its tile.
+    const w = farm.cameras.main.getWorldPoint(p.x, p.y);
+    const creature =
+      tapCreature(farm, tap) ??
+      (fresh && !farm.map.serviceAt(tap.x, tap.y) && !tapHand(farm, tap)
+        ? animalIdAtPoint(farm, w.x, w.y)
+        : undefined);
+    // In mid-step: go to the tile it is stepping onto.
+    if (creature !== undefined) tap = animalNextTile(farm, creature) ?? tap;
     const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
     const dx = tap.x - here.x;
     const dy = tap.y - here.y;
@@ -190,6 +208,7 @@ export function initTapInput(farm: FarmScene): void {
     }
     startRoute(farm, plan, tap, fit === "walk");
   };
+  let last = "";
   const onDown = (
     p: Phaser.Input.Pointer,
     over: Phaser.GameObjects.GameObject[],
@@ -202,6 +221,8 @@ export function initTapInput(farm: FarmScene): void {
       pending = { p, at: farm.time.now, x: p.x, y: p.y };
       return;
     }
+    // A finger that wobbles on the same tile is not a drag.
+    last = `${t.x},${t.y}`;
     aimAtTap(p, true);
   };
   const settle = (act: boolean): void => {
@@ -209,7 +230,6 @@ export function initTapInput(farm: FarmScene): void {
     pending = undefined;
     if (w && act) aimAtTap(w.p, true);
   };
-  let last = "";
   let pending:
     { p: Phaser.Input.Pointer; at: number; x: number; y: number } | undefined;
   const onMove = (p: Phaser.Input.Pointer): void => {
@@ -288,7 +308,10 @@ export function startRoute(
   tap: Vec,
   walkOnly: boolean,
 ): void {
-  tapAnimal = animalIdAtTile(farm, tap);
+  tapAnimal = tapCreature(farm, tap);
+  // It waits for the player: about 5 tiles a second, and some to spare.
+  if (tapAnimal !== undefined)
+    settleAnimal(farm, tapAnimal, 2000 + plan.path.length * 300);
   farm.tapPath = plan.path;
   farm.tapAct = plan.act;
   farm.tapActUses = !!plan.use;

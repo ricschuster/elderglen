@@ -86,8 +86,8 @@ export interface AnimalActor {
   stuck?: number;
   /** Walking one tile aside because the player pushed it (A4c): it keeps sleeping or resting after. */
   aside: boolean;
-  /** Petted mid-step (A4d): it finishes the step, then stands still a few seconds facing the player. */
-  hold: boolean;
+  /** Petted or tapped mid-step (A4d): it finishes the step, then stands this long (ms) facing the player. */
+  hold: number;
   cell: number;
 }
 
@@ -252,7 +252,7 @@ function makeActor(
     committed: false,
     leaving: false,
     aside: false,
-    hold: false,
+    hold: 0,
     retry: 0,
     alpha: fadeIn ? 0 : 1,
     fade: fadeIn ? 1 : 0,
@@ -391,13 +391,13 @@ function toPoints(farm: FarmScene, tiles: Tile[]): Pt[] {
   return tiles.map((t) => pxOf(farm.map.tileSize, t));
 }
 
-/** Stand still for the pet's few seconds, looking at the player (A4d). */
-function stand(h: AnimalHerd, a: AnimalActor): void {
-  a.hold = false;
+/** Stand still for `ms`, looking at the player (A4d). */
+function stand(h: AnimalHerd, a: AnimalActor, ms: number): void {
+  a.hold = 0;
   a.route = [];
   a.mode = "rest";
   a.graze = false;
-  a.until = h.t + PET_REST_MS;
+  a.until = h.t + ms;
   const dx = h.player.x - a.x;
   const dy = h.player.y - a.y;
   if (dx !== 0 || dy !== 0) a.face = facingOf(dx, dy);
@@ -539,8 +539,8 @@ function plan(
 function arrive(farm: FarmScene, h: AnimalHerd, a: AnimalActor): void {
   a.leaving = false;
   a.aside = false;
-  if (a.hold && a.purpose === "wander") return stand(h, a);
-  a.hold = false;
+  if (a.hold && a.purpose === "wander") return stand(h, a, a.hold);
+  a.hold = 0;
   if (a.purpose === "home") a.fade = -1;
   else if (a.purpose === "slot") {
     // Pushed off its slot: it stays a few seconds, then walks back (not at once, not through the player).
@@ -883,6 +883,13 @@ export function animalBesidePlayer(
   );
 }
 
+/** The tile an animal will stand on once its step is done. */
+export function animalNextTile(farm: FarmScene, id: number): Tile | undefined {
+  const t = animalTiles(farm).filter((o) => o.id === id);
+  const last = t[t.length - 1];
+  return last && { x: last.x, y: last.y };
+}
+
 /** The animal drawn on a tile now (its next one too while it walks there), for a tap. */
 export function animalIdAtTile(
   farm: FarmScene,
@@ -891,16 +898,43 @@ export function animalIdAtTile(
   return animalTiles(farm).find((t) => t.x === tile.x && t.y === tile.y)?.id;
 }
 
-/** Petted: it stops where it is for about 3 s (after the step it is on) and looks at the player. */
-function settleAnimal(farm: FarmScene, id: number): void {
+/**
+ * The animal drawn under a world point (its body, not only the tile at its feet), the front one first.
+ * A finger lands on the picture, and a walking animal is often half off its tile.
+ */
+export function animalIdAtPoint(
+  farm: FarmScene,
+  x: number,
+  y: number,
+): number | undefined {
+  const margin = 3;
+  let best: AnimalActor | undefined;
+  for (const a of farm.animalHerd?.actors.values() ?? []) {
+    if (a.fade < 0) continue;
+    if (Math.abs(x - a.x) > a.cell / 2 + margin) continue;
+    if (y > a.y + margin || y < a.y - a.cell * 0.85 - margin) continue;
+    if (!best || a.y > best.y) best = a;
+  }
+  return best?.id;
+}
+
+/**
+ * It stops where it is for `ms` (after the step it is on) and looks at the player: when petted, and
+ * when tapped, so it is still there when the player has walked up to it.
+ */
+export function settleAnimal(
+  farm: FarmScene,
+  id: number,
+  ms = PET_REST_MS,
+): void {
   const h = farm.animalHerd;
   const a = h?.actors.get(id);
   if (!h || !a || a.mode === "sleep" || a.purpose !== "wander" || a.fade !== 0)
     return;
   if (a.committed) {
     a.route = a.route.slice(0, 1);
-    a.hold = true;
-  } else stand(h, a);
+    a.hold = ms;
+  } else stand(h, a, ms);
 }
 
 /** The heart, the sounds and the line for a pet that was taken (not the speech box: it pauses the farm). */
