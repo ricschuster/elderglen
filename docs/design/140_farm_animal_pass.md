@@ -849,3 +849,19 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
   The picture's two pages have different zoom (only the host's page set `worldZoom`).
 - **Not done:** the pet is not shared (as designed). Two players who enter the same map in the same instant and are
   both lower than the incumbent rely on the 2 s wait.
+
+## Design: A5 farmstead cows (2026-12-20)
+
+Ruling 7, on the A4 herd. Nothing new is drawn and nothing is saved.
+
+- **Two fixed cows**, one white (coat 0) and one brown (coat 1), both grown. They are made up in code with
+  negative ids (-101 and -102; the pet is -1), never put in `state.animals`.
+- **When they are out** is a pure function of the state: a fair day from spring to fall (the same weather and
+  season rule as the farm's animals, `grazeProblem`), the first from 6:10 am and the second from 6:30 am, until
+  6 pm and 6:10 pm. Rain that starts mid-day sends them in. So they are never out at night.
+- **Where:** the Forest yard (x 95 to 107, y 23 to 28). It is closed on all sides, so collision alone keeps
+  them in. They come out of and go into the byre's open left stall (x 95 and 96, y 22), in the middle of the opening.
+- **Behaviour:** the A4 wandering as it is: walk, rest, graze, spread over the yard when the player arrives.
+- **No touch:** the player cannot enter the yard or stand beside a cow, so there is no petting and no pushing. A
+  tap on a cow means the tile under it, as if no cow were there.
+- **Two players:** the A4e rows carry them unchanged, as both games make the same ids.
