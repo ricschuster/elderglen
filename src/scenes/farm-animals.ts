@@ -33,6 +33,14 @@ import {
 import { boxOverlaps } from "../core/creature-block";
 import { asideTiles } from "../core/creature-block";
 import { isFarmMap } from "../core/farmtypes";
+import {
+  isYardCow,
+  YARD_BELOW,
+  YARD_COWS,
+  YARD_MAP,
+  YARD_STALL,
+  yardCowsOut,
+} from "../core/yard-cows";
 import { PLAYER } from "./farm-consts";
 import { findPath } from "../core/pathing";
 import { animalCell, animalTexture } from "./art-animal";
@@ -149,18 +157,37 @@ function indoorBuilding(farm: FarmScene): Building | undefined {
       : undefined;
 }
 
-/** The tile below a building's gate (where an animal steps out) and the gate tile itself. */
+/** The forest map: the keeper's cows walk its yard (note 140 A5). */
+const inYard = (farm: FarmScene): boolean => farm.mapId === YARD_MAP;
+
+/** Animals the herd draws that are not in `state.animals`: the yard cows on their map. */
+const extrasOf = (farm: FarmScene): readonly Animal[] =>
+  inYard(farm) ? YARD_COWS : [];
+
+/**
+ * The tile below a building's gate (where an animal steps out), the gate tile itself, and `dx`, the pixels
+ * the walk in and out is moved sideways from tile centres (the yard's stall is two tiles wide: the cows
+ * pass at the middle of both).
+ */
 function gateOf(
   farm: FarmScene,
   b: "coop" | "barn",
-): { gate: Tile; below: Tile } | undefined {
+): { gate: Tile; below: Tile; dx: number } | undefined {
+  if (inYard(farm))
+    return b === "barn"
+      ? {
+          gate: { x: YARD_BELOW.x, y: YARD_STALL.y },
+          below: { x: YARD_BELOW.x, y: YARD_BELOW.y },
+          dx: -farm.map.tileSize / 2,
+        }
+      : undefined;
   const s = siteOf(farm.state, b, farm.mapId);
   if (!s || !isBuilt(farm.state.animals, b)) return undefined;
   const h = b === "coop" ? COOP_FOOTPRINT.h : BARN_FOOTPRINT.h;
   const list = GATE_TILES[b] as readonly number[];
   const gx = s.x + list[Math.floor(list.length / 2)]!;
   const gy = s.y + h - 1;
-  return { gate: { x: gx, y: gy }, below: { x: gx, y: gy + 1 } };
+  return { gate: { x: gx, y: gy }, below: { x: gx, y: gy + 1 }, dx: 0 };
 }
 
 function solid(farm: FarmScene, h: AnimalHerd, x: number, y: number): boolean {
@@ -322,6 +349,7 @@ function newHerd(farm: FarmScene, random: () => number): AnimalHerd {
 
 /** The animals this map shows: out ones on the farm, the ones at home in the room. */
 function inSight(farm: FarmScene): Animal[] {
+  if (inYard(farm)) return yardCowsOut(farm.state);
   const b = indoorBuilding(farm);
   if (b) {
     const slots = new Set(animalSlots(farm.state, b).map((s) => s.animal.id));
@@ -377,7 +405,11 @@ function spawnAtDoor(farm: FarmScene, h: AnimalHerd, an: Animal): void {
     first = g.below;
   }
   const a = makeActor(farm, an, from, "walk", true);
-  if (first) a.route = [pxOf(ts, first)];
+  if (!h.indoor) {
+    const dx = gateOf(farm, b as "coop" | "barn")?.dx ?? 0;
+    a.x += dx;
+    if (first) a.route = [{ ...pxOf(ts, first), x: pxOf(ts, first).x + dx }];
+  } else if (first) a.route = [pxOf(ts, first)];
   else a.mode = "rest";
   a.until = h.t + 400;
   h.actors.set(an.id, a);
@@ -541,25 +573,31 @@ function plan(
   // Home: to the gate tile's front, then into the gate; indoors to the door tile.
   let targets: Tile[];
   let end: Tile | undefined;
+  let dx = 0;
   if (h.indoor) {
     const e = farm.map.entry("door");
     targets = e ? [{ x: Math.floor(e.x), y: Math.floor(e.y) }] : [];
   } else {
     const g = gateOf(farm, a.building as "coop" | "barn");
+    // The yard has one way in: its last step is shifted to the middle of the stall's two tiles.
     targets = g
-      ? [
-          g.below,
-          { x: g.below.x - 1, y: g.below.y },
-          { x: g.below.x + 1, y: g.below.y },
-        ]
+      ? g.dx
+        ? [g.below]
+        : [
+            g.below,
+            { x: g.below.x - 1, y: g.below.y },
+            { x: g.below.x + 1, y: g.below.y },
+          ]
       : [];
     end = g?.gate;
+    dx = g?.dx ?? 0;
   }
   for (const t of targets) {
     const path = findPath(grid(t), from, t, HOME_LIMIT);
     if (!path) continue;
     const pts = toPoints(farm, path);
-    if (end) pts.push(pxOf(ts, end));
+    if (dx && pts.length > 0) pts[pts.length - 1]!.x += dx;
+    if (end) pts.push({ ...pxOf(ts, end), x: pxOf(ts, end).x + dx });
     a.route = pts;
     a.mode = "walk";
     a.stuck = undefined;
@@ -763,7 +801,8 @@ export function syncAnimals(
   dt: number,
   random: () => number = Math.random,
 ): void {
-  const sight = isFarmMap(farm.mapId) || indoorBuilding(farm) !== undefined;
+  const sight =
+    isFarmMap(farm.mapId) || indoorBuilding(farm) !== undefined || inYard(farm);
   let h = farm.animalHerd;
   if (h && (h.map !== farm.mapId || !sight)) {
     clearAnimals(farm);
@@ -772,6 +811,12 @@ export function syncAnimals(
   if (!sight) return;
   if (!h) h = farm.animalHerd = newHerd(farm, random);
   h.t += dt * 1000;
+  // The yard with no cow out and none still walking: nothing to do, and a cow turning out walks from the stall.
+  if (inYard(farm) && h.actors.size === 0 && inSight(farm).length === 0) {
+    h.spawned = true;
+    for (const c of YARD_COWS) h.seen.set(c.id, false);
+    return;
+  }
   h.searches = 0;
   h.solidMemo.clear();
   h.freeMemo.clear();
@@ -782,7 +827,10 @@ export function syncAnimals(
   const was = h.role;
   h.role = herdRole(farm, h);
   if (waitingForRows(farm, h)) return;
-  const byId = new Map(farm.state.animals.animals.map((a) => [a.id, a]));
+  const extras = extrasOf(farm);
+  const byId = new Map(
+    [...farm.state.animals.animals, ...extras].map((a) => [a.id, a]),
+  );
   const want = inSight(farm);
   const wantIds = new Set(want.map((a) => a.id));
   if (!h.spawned) {
@@ -806,6 +854,7 @@ export function syncAnimals(
     }
   }
   for (const an of farm.state.animals.animals) h.seen.set(an.id, an.outside);
+  for (const an of extras) h.seen.set(an.id, wantIds.has(an.id));
   for (const a of h.actors.values()) {
     const t = actorTile(farm, a);
     h.occupied.set(key(t.x, t.y), a.id);
@@ -849,7 +898,7 @@ export function animalAtTile(
   const h = farm.animalHerd;
   if (!h) return undefined;
   for (const a of h.actors.values()) {
-    if (a.fade < 0) continue;
+    if (a.fade < 0 || isYardCow(a.id)) continue;
     const t = actorTile(farm, a);
     if (t.x === x && t.y === y)
       return farm.state.animals.animals.find((an) => an.id === a.id);
@@ -872,7 +921,7 @@ export function animalTiles(
   if (!h) return out;
   const ts = farm.map.tileSize;
   for (const a of h.actors.values()) {
-    if (a.fade < 0) continue;
+    if (a.fade < 0 || isYardCow(a.id)) continue;
     const t = actorTile(farm, a);
     out.push({ id: a.id, ...t });
     const n = a.committed ? a.route[0] : undefined;
@@ -972,7 +1021,7 @@ export function animalIdAtPoint(
   const margin = 3;
   let best: AnimalActor | undefined;
   for (const a of farm.animalHerd?.actors.values() ?? []) {
-    if (a.fade < 0) continue;
+    if (a.fade < 0 || isYardCow(a.id)) continue;
     if (Math.abs(x - a.x) > a.cell / 2 + margin) continue;
     if (y > a.y + margin || y < a.y - a.cell * 0.85 - margin) continue;
     if (!best || a.y > best.y) best = a;

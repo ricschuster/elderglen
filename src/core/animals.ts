@@ -1398,7 +1398,7 @@ export function pet(g: GameState, id: number): boolean {
 }
 
 /** Why no animal can be out on the grass now (wet weather, winter), or undefined on a fair day. */
-function grazeProblem(g: GameState): string | undefined {
+export function grazeProblem(g: GameState): string | undefined {
   if (isRaining(g.weather) || g.weather === "snowy")
     return "It is too wet and cold to go out.";
   if (dateOf(g.day.clock.day).season === "winter")

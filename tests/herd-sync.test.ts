@@ -45,6 +45,8 @@ describe("pickRunner", () => {
 describe("rows", () => {
   it("accepts good rows and refuses bad ones", () => {
     expect(validRows([row(1, 10, 20), row(2, 5.5, 6.5, 2)])).toBe(true);
+    // The farmstead's yard cows have negative ids and ride on the forest map (note 140 A5).
+    expect(validRows([row(-101, 1536, 367), row(-102, 1600, 400)])).toBe(true);
     expect(validRows([[1, NaN, 2, 0, 0, 0]])).toBe(false);
     expect(validRows([[1, 1, 2, 4, 0, 0]])).toBe(false);
     expect(validRows([[1, 1, 2, 0, 3, 0]])).toBe(false);
