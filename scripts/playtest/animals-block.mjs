@@ -3,7 +3,8 @@
 // a) a cow outside, b) a boxed cow, c) the barn by day and a sleeper at night, d) the pet outside and
 // in the house, e) 10 taps among 24 animals, f) 2 simulated minutes of random walking (outside, barn),
 // g) the GIF, h) real finger taps on a tablet, walking and on the pet.
-// Time is driven with g.step(t, 50) inside one evaluate, so every case is deterministic. Ends with
+// ONLY=<letters> runs only those cases (ONLY=ci): use it while fixing, the full run once at the end.
+// Time is driven with simStep (lib.mjs, no drawing) inside one evaluate, so every case is deterministic. Ends with
 // a4c-push.gif (real time, a player walking into a cow that steps aside).
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -97,7 +98,7 @@ const HELP = () => {
     return (n) => {
       for (let i = 0; i < n; i++) {
         t += 50;
-        g.step(t, 50);
+        window.simStep(g, t, 50);
       }
     };
   };

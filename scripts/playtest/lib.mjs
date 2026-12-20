@@ -214,6 +214,25 @@ export async function launch({
     },
     { profile, bindings, scheme },
   );
+  // window.simStep(game, time, dt): one whole game step without the drawing. Scenes, events and cameras
+  // run as usual. Headless Chromium draws in software (60 to 80 ms a frame on the farm), so a script that
+  // runs the clock on steps with this. Pictures still work: the next real frame draws. DRAW=1 draws every step.
+  await p.addInitScript((draw) => {
+    const skip = () => {};
+    window.simStep = (g, t, dt) => {
+      if (draw) return g.step(t, dt);
+      const r = g.renderer;
+      r.preRender = r.render = r.postRender = skip;
+      try {
+        g.step(t, dt);
+      } finally {
+        // The skips sit on the instance: deleting them brings the class's own methods back.
+        delete r.preRender;
+        delete r.render;
+        delete r.postRender;
+      }
+    };
+  }, process.env.DRAW === "1");
   // SEED makes Math.random repeatable, so two builds can be compared on the
   // same weather, forage and trees.
   if (process.env.SEED)
