@@ -19,7 +19,12 @@ import { requestFor } from "../src/core/quests";
 import { Inventory } from "../src/core/inventory";
 import { applyServerMsg } from "../src/net/guestapply";
 import { LOCKED_LINE, type ScreenRef } from "../src/core/screens";
-import { CHICKEN_PRICE, HAY_PRICE, type Animal } from "../src/core/animals";
+import {
+  CHICKEN_PRICE,
+  HAY_PRICE,
+  siteOf,
+  type Animal,
+} from "../src/core/animals";
 import { applyScreenIntent } from "../src/core/screenintents";
 import { FARM_STORE } from "../src/core/mapstore";
 import { pondAt, putFish } from "../src/core/pond";
@@ -40,6 +45,7 @@ const mkAnimal = (id: number): Animal => ({
   id,
   species: "chicken",
   name: `Hen${id}`,
+  coat: 0,
   age: 10,
   friendship: 0,
   mood: 128,
@@ -748,6 +754,23 @@ describe("animals and ponds (note 108, group 3)", () => {
     expect(t.send(t.ann, { ...buy, name: "Far" })).toBe("too far away");
   });
 
+  it("buys with the coat the buyer was shown, refuses a bad coat and rolls one when absent", () => {
+    const t = mk();
+    farm(t);
+    t.g.players.get(t.ann).money = 5000;
+    bought(t, t.ann);
+    const buy = { kind: "keeper-buy", what: "animal", species: "chicken" };
+    expect(t.send(t.ann, { ...buy, name: "Brownie", coat: 1 })).toBeUndefined();
+    expect(t.g.animals.animals.at(-1)!.coat).toBe(1);
+    const n = t.g.animals.animals.length;
+    expect(t.send(t.ann, { ...buy, coat: 2 })).toBe("bad keeper-buy");
+    expect(t.send(t.ann, { ...buy, coat: -1 })).toBe("bad keeper-buy");
+    expect(t.send(t.ann, { ...buy, coat: "1" })).toBe("bad keeper-buy");
+    expect(t.g.animals.animals).toHaveLength(n);
+    expect(t.send(t.ann, { ...buy, name: "Roll" })).toBeUndefined();
+    expect([0, 1]).toContain(t.g.animals.animals.at(-1)!.coat);
+  });
+
   it("refuses an animal when the building is missing, and sells hay, a heater and decor to the sender's pack", () => {
     const t = mk();
     t.g.players.get(t.bo).money = 5000;
@@ -841,23 +864,27 @@ describe("animals and ponds (note 108, group 3)", () => {
     expect(an.name).toBe("Dot");
   });
 
-  it("lets an animal out and in", () => {
+  it("has no per-animal let out or bring in, and works the gate as the sender with reach", () => {
     const t = mk();
     farm(t);
     t.g.animals.animals.push(mkAnimal(1));
     t.g.weather = "sunny";
     expect(openAt(t, t.ann, serviceRef("coop", "coop-bench"))).toBeUndefined();
     const at = { building: "coop", animal: 1 };
-    expect(t.send(t.ann, { kind: "animal-in", ...at })).toBe(
-      "It is not outside.",
-    );
-    expect(t.send(t.ann, { kind: "animal-out", ...at })).toBeUndefined();
-    expect(t.g.animals.animals[0]!.outside).toBe(true);
-    expect(t.send(t.ann, { kind: "animal-out", ...at })).toBe(
-      "Hen1 is already out.",
-    );
-    expect(t.send(t.ann, { kind: "animal-in", ...at })).toBeUndefined();
+    expect(t.send(t.ann, { kind: "animal-out", ...at })).not.toBeUndefined();
     expect(t.g.animals.animals[0]!.outside).toBe(false);
+    const s = siteOf(t.g, "coop", FARM)!;
+    const gate = { x: s.x + 3, y: s.y + 2 };
+    expect(t.send(t.bo, { kind: "animal-gate", ...gate })).toBe("too far away");
+    t.stand(t.bo, FARM, gate.x, gate.y + 1);
+    expect(t.send(t.bo, { kind: "animal-gate", ...gate })).toBeUndefined();
+    expect(t.g.animals.gates.coop).toBe(true);
+    expect(t.send(t.bo, { kind: "animal-gate", ...gate })).toBeUndefined();
+    expect(t.g.animals.gates.coop).toBe(false);
+    // The people door is not the gate.
+    expect(t.send(t.bo, { kind: "animal-gate", x: s.x + 1, y: s.y + 2 })).toBe(
+      "no gate here",
+    );
   });
 
   it("opens a pond for one player at a time and empties it into the sender's pack", () => {

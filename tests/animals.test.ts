@@ -11,7 +11,6 @@ import {
   addHay as putInSilo,
   advanceCoop,
   animalReportLines,
-  bringIn,
   buyChick,
   buyHay,
   buildingProblem,
@@ -30,7 +29,7 @@ import {
   endDay,
   feedAll,
   hearts,
-  letOut,
+  passAnimalTime,
   letOutProblem,
   orderCoop,
   pet,
@@ -267,12 +266,15 @@ describe("buying and care", () => {
     expect(pet(g, a.id)).toBe(false);
   });
 
-  it("lets out onto grass on a clear day, never in rain or winter", () => {
+  it("walks out through an open gate on a clear day, never in rain or winter", () => {
     const { g, a } = withChick();
-    expect(letOut(g, a.id)).toBe(true);
+    g.animals.gates.coop = true;
+    passAnimalTime(g, 360, 370);
+    expect(a.outside).toBe(true);
+    expect(a.grazed).toBe(true);
     expect(a.fed).toBe(true);
     expect(a.mood).toBe(255);
-    expect(bringIn(g, a.id)).toBe(true);
+    a.outside = false;
     g.weather = "rainy";
     expect(letOutProblem(g, a.id)).toMatch(/wet/);
     g.weather = "sunny";
@@ -364,7 +366,9 @@ describe("the night", () => {
     grow(g);
     a.product = undefined;
     a.friendship = 500;
-    letOut(g, a.id);
+    a.outside = true;
+    a.grazed = true;
+    a.fed = true;
     pet(g, a.id);
     const before = a.friendship;
     const news = endDay(g, () => 0);
@@ -448,6 +452,7 @@ describe("saves", () => {
       build: undefined,
       incubator: undefined,
       heaters: { coop: false, barn: false },
+      gates: { coop: false, barn: false },
       animals: [],
       hay: 0,
       silo: false,

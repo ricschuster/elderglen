@@ -110,10 +110,8 @@ import {
   feedAll,
   animalProblem,
   buildingProblem,
-  bringIn,
   isBuilt,
-  letOut,
-  letOutProblem,
+  toggleGate,
   orderBuilding,
   orderBuildingUpgrade,
   pet,
@@ -1614,19 +1612,12 @@ class Bot {
       (b) => isBuilt(g.animals, b) && animalsIn(g, b).length > 0,
     );
     if (buildings.length === 0) return;
-    // On a dry day out of winter the animals graze for nothing: let them out and bring them in again, which costs a walk.
-    const graze = g.animals.animals.every(
-      (a) => letOutProblem(g, a.id) === undefined,
-    );
-    if (graze) {
-      for (const b of buildings) {
-        if (!this.walker.goToService(b, "bench-0")) continue;
-        for (const a of animalsIn(g, b)) {
-          letOut(g, a.id);
-          bringIn(g, a.id);
-        }
-        this.walker.spend(15);
-      }
+    // Open each building's gate once and leave it open: the animals graze on dry days and walk home at dusk.
+    for (const b of buildings) {
+      if (g.animals.gates[b]) continue;
+      if (!this.walker.goToService(b, "bench-0")) continue;
+      toggleGate(g, b);
+      this.walker.spend(15);
     }
     const unfed = g.animals.animals.filter((a) => !a.fed && !a.outside).length;
     const stock = g.animals.hay + g.inventory.count(HAY);

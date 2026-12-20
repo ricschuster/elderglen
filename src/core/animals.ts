@@ -1,3 +1,5 @@
+import coatData from "../content/animal-coats.json";
+import coatNameData from "../content/animal-coat-names.json";
 import { dateOf } from "./calendar";
 import { festivalDayToday } from "./festivals";
 import { loadHorse, newHorse, saveHorse, type Horse } from "./horse";
@@ -439,8 +441,10 @@ export interface Animal {
   /** Ate today, from the bench or on grass. */
   fed: boolean;
   petted: boolean;
-  /** Out on the grass. One left out at night sleeps there. */
+  /** Out on the grass right now. One left out at night sleeps there. */
   outside: boolean;
+  /** Which coat: an index into the species' list in `animal-coats.json` (note 140 ruling 3). */
+  coat: number;
   /** Bought today: needs no feeding or petting the first night. */
   fresh: boolean;
   /** Fed days since its last product, for species that make one every few days. */
@@ -482,6 +486,8 @@ export interface AnimalsState {
   incubator: Incubator | undefined;
   /** Where a heater is placed. Optional comfort: it only removes the winter mood loss. */
   heaters: { coop: boolean; barn: boolean };
+  /** The animal gate of each building, true when open. A new building starts shut (note 140 ruling 4). */
+  gates: { coop: boolean; barn: boolean };
   animals: Animal[];
   /** Hay in the silo. Always 0 with no silo. */
   hay: number;
@@ -513,6 +519,7 @@ export function newAnimals(): AnimalsState {
     build: undefined,
     incubator: undefined,
     heaters: { coop: false, barn: false },
+    gates: { coop: false, barn: false },
     animals: [],
     hay: 0,
     silo: false,
@@ -537,6 +544,7 @@ export function saveAnimals(a: AnimalsState): AnimalsState {
     build: a.build ? { ...a.build } : undefined,
     incubator: a.incubator ? { ...a.incubator } : undefined,
     heaters: { ...a.heaters },
+    gates: { ...a.gates },
     animals: a.animals.map((x) => ({ ...x })),
     hay: a.hay,
     silo: a.silo,
@@ -639,9 +647,19 @@ export function loadAnimals(raw: unknown): AnimalsState {
           .length >= capacityOf(home, tierOf(out, home))
       )
         continue;
+      const id = isNum(a.id) ? Math.floor(a.id) : out.animals.length + 1;
+      const kinds = coatCount(species);
       out.animals.push({
-        id: isNum(a.id) ? Math.floor(a.id) : out.animals.length + 1,
+        id,
         species,
+        // A missing or broken coat is picked from the id, so an old herd is mixed and stays the same.
+        coat:
+          isNum(a.coat) &&
+          Number.isInteger(a.coat) &&
+          a.coat >= 0 &&
+          a.coat < kinds
+            ? a.coat
+            : id % kinds,
         name:
           typeof a.name === "string" && a.name.trim() !== ""
             ? a.name.slice(0, 16)
@@ -664,6 +682,16 @@ export function loadAnimals(raw: unknown): AnimalsState {
         bonus: species === "sheep" ? quality(a.bonus) : undefined,
       });
     }
+  // A save with no gates opens a building's gate if any of its animals was out (note 140).
+  const gs = r.gates as Record<string, unknown> | undefined;
+  for (const b of ["coop", "barn"] as const)
+    out.gates[b] =
+      isBuilt(out, b) &&
+      (gs && typeof gs === "object"
+        ? gs[b] === true
+        : out.animals.some(
+            (x) => SPECIES[x.species].building === b && x.outside,
+          ));
   out.nextId =
     isNum(r.nextId) && r.nextId > 0
       ? Math.floor(r.nextId)
@@ -746,9 +774,129 @@ export function animalsIn(g: GameState, b: Building): Animal[] {
   return g.animals.animals.filter((a) => SPECIES[a.species].building === b);
 }
 
-/** True while any animal of the building is let out: its hatch or gate shows open (note 137 ruling 5). */
+/** True while the building's animal gate is open: its picture shows the gate open (note 137 ruling 4, note 140). */
 export function buildingOpen(g: GameState, b: Building): boolean {
-  return animalsIn(g, b).some((a) => a.outside);
+  return (
+    (b === "coop" || b === "barn") &&
+    isBuilt(g.animals, b) &&
+    g.animals.gates[b]
+  );
+}
+
+/** The gate's tiles on the building's bottom footprint row, as offsets from its left (art specs, every tier). */
+export const GATE_TILES = { coop: [3], barn: [2, 3, 4] } as const;
+
+/** Which building's animal gate is on this tile of a farm map, if it is built. The people door is not a gate. */
+export function gateAt(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): "coop" | "barn" | undefined {
+  for (const b of ["coop", "barn"] as const) {
+    const s = siteOf(g, b, mapId);
+    if (!s || !isBuilt(g.animals, b)) continue;
+    const h = b === "coop" ? COOP_FOOTPRINT.h : BARN_FOOTPRINT.h;
+    if (
+      y === s.y + h - 1 &&
+      (GATE_TILES[b] as readonly number[]).includes(x - s.x)
+    )
+      return b;
+  }
+  return undefined;
+}
+
+/** How many animals of the building are out right now. */
+export const outsideCount = (g: GameState, b: Building): number =>
+  animalsIn(g, b).filter((a) => a.outside).length;
+
+/** Open or shut the building's gate. Undefined for a building that is not built. */
+export function toggleGate(
+  g: GameState,
+  b: "coop" | "barn",
+): boolean | undefined {
+  if (!isBuilt(g.animals, b)) return undefined;
+  g.animals.gates[b] = !g.animals.gates[b];
+  return g.animals.gates[b];
+}
+
+/** The line shown after the gate was used: how it stands now, and who is still outside when it is shut. */
+export function gateLine(
+  g: GameState,
+  b: "coop" | "barn",
+  open = g.animals.gates[b],
+): string {
+  const noun = BUILDINGS[b].noun;
+  if (open) return `The ${noun} gate is open.`;
+  const out = outsideCount(g, b);
+  return out === 0
+    ? `The ${noun} gate is shut.`
+    : `The ${noun} gate is shut. ${out} ${out === 1 ? "is" : "are"} still outside.`;
+}
+
+const COATS = coatData as Partial<Record<string, string[]>>;
+const COAT_NAMES = coatNameData as Partial<Record<string, string[]>>;
+
+/** The names of the coats, only for a species with more than one (a white or a brown chicken). */
+export function coatName(species: Species, coat: number): string {
+  return coatCount(species) > 1 ? (COAT_NAMES[species]?.[coat] ?? "") : "";
+}
+
+/** How many coats the species has (at least one). */
+export function coatCount(species: Species): number {
+  return Math.max(COATS[species]?.length ?? 1, 1);
+}
+
+/** A random coat for a bought or hatched animal. A species with one coat takes no random number. */
+export function rollCoat(species: Species, random: () => number): number {
+  const n = coatCount(species);
+  return n < 2 ? 0 : Math.min(Math.floor(random() * n), n - 1);
+}
+
+/** Whether `coat` is a coat the species has. */
+export const coatValid = (species: Species, coat: unknown): coat is number =>
+  typeof coat === "number" &&
+  Number.isInteger(coat) &&
+  coat >= 0 &&
+  coat < coatCount(species);
+
+/** The game minute from which animals walk home on their own (note 140 ruling 5): 6 pm. */
+export const ANIMALS_HOME_MINUTE = 18 * 60;
+/** One walking step is this many game minutes. */
+export const ANIMAL_STEP_MINUTES = 10;
+/** Steps in a game hour: a building's animals take about one hour to all go out or come in. */
+export const ANIMAL_STEPS_PER_HOUR = 60 / ANIMAL_STEP_MINUTES;
+
+/**
+ * Let the animals walk while the clock goes from `from` to `to`: one step at each
+ * 10 minute mark after `from`, up to and including `to`. In a building whose gate
+ * is open, at most `ceil(animals / 6)` move a step, in list order. Before 6 pm on a
+ * fair day those that have not yet been out today walk out; from 6 pm, or when the
+ * weather turns wet, those that are out walk in. A shut gate lets no one pass, so
+ * an animal shut out sleeps out (note 23). It keeps no state of its own, so a gate
+ * opened at noon empties the building over the next hour.
+ */
+export function passAnimalTime(g: GameState, from: number, to: number): void {
+  const last = Math.floor(to / ANIMAL_STEP_MINUTES);
+  for (let m = Math.floor(from / ANIMAL_STEP_MINUTES) + 1; m <= last; m++)
+    animalStep(g, m * ANIMAL_STEP_MINUTES);
+}
+
+function animalStep(g: GameState, minute: number): void {
+  for (const b of ["coop", "barn"] as const) {
+    if (!buildingOpen(g, b)) continue;
+    const herd = animalsIn(g, b);
+    let moves = Math.ceil(herd.length / ANIMAL_STEPS_PER_HOUR);
+    const home = minute >= ANIMALS_HOME_MINUTE || grazeProblem(g) !== undefined;
+    for (const a of herd) {
+      if (moves <= 0) break;
+      if (home ? a.outside : !a.outside && !a.grazed) {
+        if (home) bringIn(g, a.id);
+        else letOut(g, a.id);
+        moves -= 1;
+      }
+    }
+  }
 }
 
 /** The tile each animal of a building stands on. Each tier's animals stand on tiles that tier added. */
@@ -1083,13 +1231,16 @@ export function buyAnimal(
   g: GameState,
   species: Species,
   name: string,
+  coat = 0,
 ): Animal | undefined {
+  if (!coatValid(species, coat)) return undefined;
   if (animalProblem(g, species) !== undefined) return undefined;
   g.money -= SPECIES[species].price;
   const a: Animal = {
     id: g.animals.nextId++,
     species,
     name: cleanName(name) || defaultName(g),
+    coat,
     age: 0,
     friendship: 0,
     mood: START_MOOD,
@@ -1231,11 +1382,8 @@ export function pet(g: GameState, id: number): boolean {
   return true;
 }
 
-/** Why an animal cannot go out now, or undefined if it can. */
-export function letOutProblem(g: GameState, id: number): string | undefined {
-  const a = g.animals.animals.find((x) => x.id === id);
-  if (!a) return "No such animal.";
-  if (a.outside) return `${a.name} is already out.`;
+/** Why no animal can be out on the grass now (wet weather, winter), or undefined on a fair day. */
+function grazeProblem(g: GameState): string | undefined {
   if (isRaining(g.weather) || g.weather === "snowy")
     return "It is too wet and cold to go out.";
   if (dateOf(g.day.clock.day).season === "winter")
@@ -1243,11 +1391,19 @@ export function letOutProblem(g: GameState, id: number): string | undefined {
   return undefined;
 }
 
+/** Why an animal cannot go out now, or undefined if it can. */
+export function letOutProblem(g: GameState, id: number): string | undefined {
+  const a = g.animals.animals.find((x) => x.id === id);
+  if (!a) return "No such animal.";
+  if (a.outside) return `${a.name} is already out.`;
+  return grazeProblem(g);
+}
+
 /**
  * Let an animal out on the grass: it eats free, its mood is full and it gains
  * a little friendship. Left out at night it sleeps out (see `endDay`).
  */
-export function letOut(g: GameState, id: number): boolean {
+function letOut(g: GameState, id: number): boolean {
   if (letOutProblem(g, id) !== undefined) return false;
   const a = g.animals.animals.find((x) => x.id === id)!;
   a.outside = true;
@@ -1265,7 +1421,7 @@ export function letOut(g: GameState, id: number): boolean {
 }
 
 /** Bring an animal in. Returns false if it was not out. */
-export function bringIn(g: GameState, id: number): boolean {
+function bringIn(g: GameState, id: number): boolean {
   const a = g.animals.animals.find((x) => x.id === id);
   if (!a || !a.outside) return false;
   a.outside = false;
@@ -1449,12 +1605,12 @@ export function endDay(g: GameState, random: () => number): AnimalNews {
     a.fresh = false;
     a.grazed = false;
   }
-  hatch(g, news);
+  hatch(g, news, random);
   return news;
 }
 
 /** One night of the incubator: it hatches into a young animal if the coop has room. */
-function hatch(g: GameState, news: AnimalNews): void {
+function hatch(g: GameState, news: AnimalNews, random: () => number): void {
   const inc = g.animals.incubator;
   if (!inc) return;
   inc.daysLeft = Math.max(0, inc.daysLeft - 1);
@@ -1468,6 +1624,7 @@ function hatch(g: GameState, news: AnimalNews): void {
     id: g.animals.nextId++,
     species,
     name: defaultName(g),
+    coat: rollCoat(species, random),
     age: 0,
     friendship: 0,
     mood: START_MOOD,

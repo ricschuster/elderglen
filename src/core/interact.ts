@@ -1,6 +1,14 @@
 import type { Outcome } from "./actions";
 import { asPlayer } from "./asplayer";
-import { depositHay, HAY, siloBlocks, siloCapacity } from "./animals";
+import {
+  depositHay,
+  gateAt,
+  gateLine,
+  HAY,
+  siloBlocks,
+  siloCapacity,
+  toggleGate,
+} from "./animals";
 import { sfxForUse } from "./audio";
 import { isBomb, placeBomb, type LitBomb } from "./bombs";
 import {
@@ -542,6 +550,14 @@ function actOn(
     }
     if (piece) return reported(pickUpBedChecked(g, mapId, x, y));
   }
+  // The animal gate of the coop or barn: Action on its tiles opens or shuts it (note 140 ruling 4).
+  const gate = isFarmMap(mapId) ? gateAt(g, mapId, x, y) : undefined;
+  if (gate && toggleGate(g, gate) !== undefined)
+    return {
+      kind: "message",
+      text: gateLine(g, gate),
+      cue: g.animals.gates[gate] ? "door.open" : "door.close",
+    };
   const pond = isFarmMap(mapId) ? pondCovering(g, x, y) : undefined;
   if (pond) {
     const r = pondUse(g, pond, held.kind === "item" ? held.id : undefined);

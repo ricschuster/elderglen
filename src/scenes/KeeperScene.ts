@@ -9,8 +9,10 @@ import {
   animalProblem,
   animalsIn,
   capacityOf,
+  coatName,
   defaultName,
   isBuilt,
+  rollCoat,
   speciesOf,
   tierOf,
 } from "../core/animals";
@@ -167,12 +169,19 @@ export class KeeperScene extends Phaser.Scene {
       this.message.setText(problem);
       return this.refresh();
     }
+    // The coat is rolled now and named before paying; cancelling buys nothing and the next press rolls again.
+    const coat = rollCoat(species, Math.random);
+    const coatWord = coatName(species, coat);
     const asked = window.prompt?.(
-      `Name your new ${SPECIES[species].name.toLowerCase()}`,
+      `Name your new ${coatWord ? `${coatWord} ` : ""}${SPECIES[species].name.toLowerCase()}`,
       defaultName(this.state),
     );
+    if (asked === null) {
+      this.message.setText("You change your mind.");
+      return this.refresh();
+    }
     this.buy(
-      { what: "animal", species, name: asked ?? "" },
+      { what: "animal", species, name: asked ?? "", coat },
       `${asked || defaultName(this.state)} is in the ${BUILDINGS[SPECIES[species].building].noun}. It needs no hay on the first day.`,
     );
   }

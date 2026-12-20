@@ -21,6 +21,7 @@ import {
   COOP_MAP,
   barnVisibleTier,
   coopVisibleTier,
+  passAnimalTime,
 } from "../../src/core/animals";
 
 export interface Spot {
@@ -169,7 +170,10 @@ export class Walker {
     const whole = Math.floor(this.owed);
     if (whole > 0) {
       this.owed -= whole;
+      const from = this.g.day.clock.minutes;
       this.g.day.act(0, whole);
+      // The animals walk out and in with the clock, as the game's tick does (note 140).
+      passAnimalTime(this.g, from, this.g.day.clock.minutes);
     }
   }
 

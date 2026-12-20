@@ -499,7 +499,8 @@ export class GameRoomWorld implements RoomWorld {
     if (
       intent.kind !== "machine-load" &&
       intent.kind !== "machine-collect" &&
-      intent.kind !== "pond-use"
+      intent.kind !== "pond-use" &&
+      intent.kind !== "animal-gate"
     )
       return undefined;
     const { x, y } = intent;
@@ -547,7 +548,8 @@ export class GameRoomWorld implements RoomWorld {
     return (
       kind === "machine-load" ||
       kind === "machine-collect" ||
-      kind === "pond-use"
+      kind === "pond-use" ||
+      kind === "animal-gate"
     );
   }
 

@@ -9,6 +9,9 @@ import {
   COOP_BUILT,
   COOP_MAP,
   coopVisibleTier,
+  gateAt,
+  gateLine,
+  passAnimalTime,
 } from "../core/animals";
 import { DEBUG_TOOLS } from "../core/debugtools";
 import {
@@ -684,6 +687,8 @@ export class FarmScene extends Phaser.Scene {
   villagerStamp = -1;
   /** When the game clock last ticked (scene time), to walk the parade between ticks. */
   tickAt = 0;
+  /** The clock minute the animals have walked up to (host and single player only). */
+  private animalMark: number | undefined;
   /** The running Seedswap hunt (placeholder markers and countdown). */
   hunt?: HuntState;
   huntGfx?: Phaser.GameObjects.Graphics;
@@ -1274,7 +1279,16 @@ export class FarmScene extends Phaser.Scene {
         // A guest's clock follows the host's day message, so it does not tick (note 53).
         if (this.net instanceof GuestSession) return;
         this.tickAt = this.time.now;
+        const before = this.state.day.clock.minutes;
         this.state.day.act(0, TICK_MINUTES);
+        // Animals walk out and in on the host's clock (note 140). Minutes spent on actions are caught up here too.
+        const now = this.state.day.clock.minutes;
+        passAnimalTime(
+          this.state,
+          Math.min(this.animalMark ?? before, before),
+          now,
+        );
+        this.animalMark = now;
         strikeFlash(this, rollStrikes(this.state, TICK_MINUTES, Math.random));
         this.afterAction();
       },
@@ -3261,6 +3275,22 @@ export class FarmScene extends Phaser.Scene {
           map: this.mapId,
           x: at.x,
           y: at.y,
+        });
+        return;
+      }
+      // The coop or barn gate is worked by the host for them: the same Action rule (note 140).
+      const gate = isFarmMap(this.mapId)
+        ? gateAt(this.state, this.mapId, at.x, at.y)
+        : undefined;
+      if (gate && this.net instanceof GuestSession) {
+        const line = gateLine(
+          this.state,
+          gate,
+          !this.state.animals.gates[gate],
+        );
+        this.net.ask({ kind: "animal-gate", x: at.x, y: at.y }, (why) => {
+          this.message = why ?? line;
+          this.render();
         });
         return;
       }
