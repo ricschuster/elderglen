@@ -16,6 +16,7 @@ import {
   speciesOf,
   tierOf,
 } from "../core/animals";
+import { cleanName } from "../core/guards";
 import { farmDecorForSale, farmDecorProblem } from "../core/farmdecor";
 import {
   ANIMAL_CATALOGUE,
@@ -42,6 +43,8 @@ export class KeeperScene extends Phaser.Scene {
   private menu!: Menu;
   private money!: Phaser.GameObjects.Text;
   private message!: Phaser.GameObjects.Text;
+  /** The animal offered but not yet paid for: its coat is rolled and named first (note 140 ruling 9). */
+  private offer?: { species: Species; coat: number; name: string };
 
   constructor() {
     super("keeper");
@@ -49,6 +52,7 @@ export class KeeperScene extends Phaser.Scene {
 
   init(): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
+    this.offer = undefined;
   }
 
   create(): void {
@@ -72,7 +76,9 @@ export class KeeperScene extends Phaser.Scene {
     kb?.on("keydown-UP", () => this.menu.move(-1));
     kb?.on("keydown-DOWN", () => this.menu.move(1));
     kb?.on("keydown-ENTER", () => this.menu.press(0));
-    kb?.on("keydown-ESC", () => this.close());
+    kb?.on("keydown-SPACE", () => this.menu.press(1));
+    kb?.on("keydown-THREE", () => this.menu.press(2));
+    kb?.on("keydown-ESC", () => (this.offer ? this.back() : this.close()));
     // A guest's buys are sent to the host; the counter redraws when its answer arrives (note 108 group 3).
     followGuest(
       this,
@@ -86,6 +92,7 @@ export class KeeperScene extends Phaser.Scene {
   private refresh(): void {
     const g = this.state;
     this.money.setText(`Money ${g.money}g`);
+    if (this.offer) return this.menu.setRows([this.offerRow(this.offer)]);
     const rows: Row[] = [];
     for (const id of BUILDING_ORDER) {
       if (!isBuilt(g.animals, id)) continue;
@@ -169,21 +176,60 @@ export class KeeperScene extends Phaser.Scene {
       this.message.setText(problem);
       return this.refresh();
     }
-    // The coat is rolled now and named before paying; cancelling buys nothing and the next press rolls again.
-    const coat = rollCoat(species, Math.random);
-    const coatWord = coatName(species, coat);
-    const asked = window.prompt?.(
-      `Name your new ${coatWord ? `${coatWord} ` : ""}${SPECIES[species].name.toLowerCase()}`,
-      defaultName(this.state),
-    );
-    if (asked === null) {
-      this.message.setText("You change your mind.");
-      return this.refresh();
-    }
+    // The coat is rolled now and shown before paying; going back and pressing Buy again rolls anew.
+    this.offer = {
+      species,
+      coat: rollCoat(species, Math.random),
+      name: defaultName(this.state),
+    };
+    this.message.setText(`He leads out a young ${this.offerNoun(this.offer)}.`);
+    this.refresh();
+  }
+
+  private offerNoun(o: { species: Species; coat: number }): string {
+    const coat = coatName(o.species, o.coat);
+    return `${coat ? `${coat} ` : ""}${SPECIES[o.species].name.toLowerCase()}`;
+  }
+
+  /** The offered animal: buy it, name it, or go back without paying. */
+  private offerRow(o: { species: Species; coat: number; name: string }): Row {
+    return {
+      label: `Young ${this.offerNoun(o)}`,
+      detail: `${SPECIES[o.species].price}g, called ${o.name}`,
+      buttons: [
+        { text: "Buy it", run: () => this.takeOffer() },
+        { text: "Name", run: () => this.nameOffer() },
+        { text: "Back", run: () => this.back() },
+      ],
+    };
+  }
+
+  /** The browser's prompt is missing in the desktop wrapper: the name then stays as it is. */
+  private nameOffer(): void {
+    const o = this.offer;
+    if (!o) return;
+    const asked = window.prompt?.(`Name your new ${this.offerNoun(o)}`, o.name);
+    const name = cleanName(asked ?? "");
+    if (name) o.name = name;
+    this.refresh();
+  }
+
+  private takeOffer(): void {
+    const o = this.offer;
+    if (!o) return;
+    this.offer = undefined;
     this.buy(
-      { what: "animal", species, name: asked ?? "", coat },
-      `${asked || defaultName(this.state)} is in the ${BUILDINGS[SPECIES[species].building].noun}. It needs no hay on the first day.`,
+      { what: "animal", species: o.species, name: o.name, coat: o.coat },
+      `${o.name} is in the ${BUILDINGS[SPECIES[o.species].building].noun}. It needs no hay on the first day.`,
     );
+    // A guest's answer comes later; the list is back meanwhile.
+    this.refresh();
+  }
+
+  private back(): void {
+    this.offer = undefined;
+    this.message.setText("Another time, then.");
+    this.refresh();
   }
 
   private buyHay(): void {

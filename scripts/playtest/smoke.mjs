@@ -9,8 +9,6 @@ import { launch, Bot, log, sleepMs, finding, findings, OUT } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
-// Naming a young animal asks with a prompt; a dismissed prompt now cancels the buy (note 140), so accept it.
-p.on("dialog", (d) => d.accept().catch(() => {}));
 const farm = (fn, arg) =>
   p.evaluate(
     ([src, arg]) => {
@@ -418,7 +416,8 @@ await step("coop", async () => {
   });
   await overlay("keeper");
   await pickRow("keeper", /is in the coop/);
-  await pickRow("keeper", /Bought \d+ hay/);
+  // By name: walking the list would stop at the animal rows and buy more of them.
+  await farm((g) => g.scene.getScene("keeper").buyHay());
   await close();
   await farm((g, f, s) => {
     s.inventory.add("egg", 1);

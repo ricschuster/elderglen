@@ -674,9 +674,11 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
 - Gone: the Let out and Bring in buttons and the `animal-out` and `animal-in` intents. `letOut` and `bringIn` are
   internal helpers.
 - Coats: `Animal.coat`, an index into `animal-coats.json`; names in `src/content/animal-coat-names.json` (chicken
-  and cow). A missing or bad coat on load is `id % count`. Hatching rolls one; buying rolls it when Buy is pressed,
-  names it in the prompt, and a cancelled prompt buys nothing. `keeper-buy` carries `coat`; the host refuses a bad
-  one and rolls an absent one.
+  and cow). A missing or bad coat on load is `id % count`. Hatching rolls one. `keeper-buy` carries `coat`; the
+  host refuses a bad one and rolls an absent one.
+- Buying: Buy rolls the coat and shows the animal ("Young brown chicken", its price and a name) with Buy it, Name
+  and Back; nothing is paid before Buy it, and going back rolls anew. It is an in-game row because the desktop
+  wrapper has no `window.prompt` (Name does nothing there yet).
 - Judgement calls: the guest's Action line is predicted, not sent back (an intent answer is only a refusal
   reason); the clock tick catches up from the last mark, so a gate opened mid-hour does not lose steps to tool
   minutes; a festival keeps the animals still while time stands still, and they catch up on leaving.
