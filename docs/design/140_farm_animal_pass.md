@@ -748,7 +748,7 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
 - **For A4c and A4d:** `animalAtTile(farm, x, y)` gives the animal on a tile, `animalTileOf(farm, id)` its tile,
   `moveAnimalAside(farm, id, fromTile)` steps it one tile away (false means nowhere to go or mid-step, so the
   player passes). `farm.animalHerd.actors` holds position and mode.
-- **Leftovers:** a guest runs its own wandering (A4e syncs it). The `animalSlots` blocking in `core/blocking.ts` is gone
+- **Leftovers:** a guest ran its own wandering until A4e (built, see "Built: A4e"). The `animalSlots` blocking in `core/blocking.ts` is gone
   (A4c); nothing else relied on it (furniture is not placed in the coop or barn).
 
 ## Built: A4c animals and the pet block the player (2026-12-20)
@@ -794,8 +794,8 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
 - **Bench:** `animal-pet` is refused with "It is outside." for an animal that is out, and `CoopScene` shows no
   Pet button for it (Take and Name stay).
 - **Guest:** intent `animal-stroke` (`id`, `map`). The host takes an out animal on a farm map and a home animal
-  on its own building's floor, and the sender must stand on that map (`strokeGate`). The host cannot check
-  distance: where an animal wanders is drawing only until A4e.
+  on its own building's floor, and the sender must stand on that map (`strokeGate`). The host could not check
+  distance until A4e; it now does (see "Built: A4e").
 - **Look script:** `scripts/playtest/animals-block.mjs` cases i, j, k (Action on an out cow, finger taps on 8
   animals on the farm, a tap in the barn by day and on a sleeper at night). Review image `a4d-pet.png`.
 
@@ -815,3 +815,37 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
 - **Petting:** the host refuses a stroke from a guest far from the animal's latest row (lenient by a few tiles);
   with no rows known it checks only the map, as before.
 - **Never saved.** With one player nothing is sent and nothing changes. The pet is not part of this step.
+
+## Built: A4e two players (2026-12-20)
+
+- **Files:** `src/core/herd-sync.ts` (runner choice, `HerdRow`, validation, blend, `HerdBuffer`),
+  `src/net/herdlink.ts` (one `HerdLink` per session, the same API on `HostSession` and `GuestSession`: `isRunner`,
+  `send`, `sample`, `ask`, `takeAsks`, `drop`), `src/scenes/farm-animals-net.ts` (role, follower placing, handover,
+  asks), `Room` (`herdRunner`, `herdRow`, relay), `strokeGate` in `roomworld.ts`. Tests: `tests/herd-sync.test.ts`
+  and a case in `tests/session.test.ts`. Look script: `scripts/playtest/animals-two.mjs` (two pages in one browser
+  bridged through an injected pipe and a stand-in WebSocket), picture `a4e-two.png`.
+- **Messages (PROTOCOL_VERSION 2):** client `herd` (`map`, `rows`, optional `hand`) and `herdask` (`map`, `ask`:
+  `aside` with the player's tile, or `wait` with ms, capped at 5 s); server `herd` and `herdask` (with `from`). Not
+  intents: they never touch `GameState`. Rows are `[id, x, y, face, mode, graze]` in pixels, 64 at most, about 5 a
+  second, only while someone else is on the map.
+- **Runner and followers:** as designed. A follower keeps creating and removing actors from the rules state and
+  places each from the rows blended 260 ms in the past; `animalTiles` gives its tile and the newest row's tile while
+  it walks. `moveAnimalAside` and `settleAnimal` send an ask (at most one per animal and kind per 0.5 s);
+  `moveAnimalAside` answers "moving", so the push rule's 1 s limit lets the player through if nothing comes back.
+  Animals keep off every player on the map (tiles and feet boxes).
+- **Handover:** a player who becomes runner goes on from where its actors are drawn, each walking to the middle of
+  its tile (no jump). A player who comes to a map others stand on waits up to 2 s for rows before spreading its own.
+- **Judgement call, the `hand` flag:** the old runner stops sending the moment another player outranks it, and a
+  runner alone on a map sends nothing, so the returning host would have no rows. The replaced runner therefore sends
+  its rows once more with `hand`; the Room takes that from any player standing on the map (not only the runner) and
+  relays it. The Room clears a map's rows when nobody stands on it.
+- **Stroke distance:** `strokeGate` refuses a stroke more than 5 tiles (80 px) from the animal's latest row; no row
+  known, the map check only, as before.
+- **`Animal.outside` on a guest:** the guest's farm copy did not follow the host's `passAnimalTime` during the day
+  (it only changed at a night or through an applied gate intent). Fixed small: a guest runs `passAnimalTime` over the
+  minutes its clock follows (`FarmScene.syncNet`); the step is deterministic, and the next night's `farm` message
+  overwrites the copy anyway.
+- **Look results:** cases a to e pass (gap 7 px at most, handovers under 2 px a frame, a guest push and a pet).
+  The picture's two pages have different zoom (only the host's page set `worldZoom`).
+- **Not done:** the pet is not shared (as designed). Two players who enter the same map in the same instant and are
+  both lower than the incumbent rely on the 2 s wait.
