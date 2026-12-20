@@ -509,3 +509,29 @@ standing, the outline rule and sizes unchanged.
 - `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
   another material): sheep 20 + 41, lamb 20 + 44, shorn 7 + 57, pig 36 + 87, piglet 4 + 44,
   fixed parts and marks at the coat edge, left on purpose.
+
+## Built: A3e-1 sheep fixes after the owner's look (2026-12-20)
+
+The owner looked at `a3-barn-anim.gif`. Two points on the sheep ("sheep eating look like their
+heads fell off"; "adult sheep walking up and down: 2 of the legs are disconnected and not moving"),
+plus the weak spots listed above. Fixed on `sheep.png`, `sheep-shorn.png` and `sheep-young.png`.
+Review image, before over after: `art-source/build/review/a3e-sheep.png`.
+
+- **Graze right:** the wool (bare skin on the shorn sheep) slopes from the shoulder down into the
+  back of the head with no dark line between them. The head is redrawn tilted, nose down, with the
+  ear at its top back and the near front leg clear behind the jaw. Frame 1 dips the head 1 px.
+- **Graze down:** the dark arc over the head is gone. A lit neck with shaded sides runs into the
+  crown; the head hangs in front of the chest with the muzzle near the grass and hides the far legs.
+- **Front and back walks:** the far legs run from the belly to the hoof, darker than the near legs
+  and just inside them, their hooves 1 row higher. Frames 1 and 3 lift diagonal pairs and all legs
+  follow the body bob. The lamb had no far legs in these views; it has them now.
+- **Side walk:** near legs 2 px inside their edge on the sheep and shorn sheep (the lamb stays at
+  1 px). Both stride frames are redrawn with diagonal pairs and no crossing legs.
+- **Marks (sheep and lamb):** a few curl clumps one ramp step stronger and a lumpy lower right
+  shade; the rest of the coat is left as it was.
+- **Sleep breath (all three):** the whole back rises 1 px and its marks move with it.
+- **Weak spots left:** the woolly sheep's grazing neck is thick, so the shoulder still reads
+  heavy; in graze down the jaw edge touches the near legs' edge and reads as one dark patch; the
+  lamb's legs sit close together in the stride; the lifted far hooves are small dark blocks at 1x.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): sheep 38 + 42, shorn 8 + 58, lamb 12 + 42, fixed parts at the edge.
