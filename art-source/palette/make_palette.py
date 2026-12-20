@@ -220,6 +220,13 @@ RAMPS = [
     # Its value sits under `olive` (9 against 12). Core, never in a variant: the void is the
     # same in every region and season.
     ("void", "u", [18], [52], [9]),
+    # MOSS, letter j (owner ruling 2026-12-20, note 141 C1e): a muted olive moss for the
+    # Mossbeetle's shell, so it reads as true moss and not a second bright green. Five steps,
+    # dark to light, m0 the outline. Hues 64 to 54 sit between `olive` (66) and straw, warmer
+    # than `grass` and `meadow` (158 to 88) and never teal like `needle`; saturation 62 down to
+    # 38 (muted, under the grass 76 to 88); values 20 to 76 so it sits beside stone and timber
+    # browns. A creature colour: core, never in a variant.
+    ("moss", "j", [64, 62, 60, 57, 54], [62, 56, 50, 44, 38], [20, 34, 48, 62, 76]),
 ]
 
 # Palette variants (note 117, regional palettes): the same entries at the same indices, with
