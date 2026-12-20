@@ -755,6 +755,13 @@ function isGateTile(farm: FarmScene, a: AnimalActor, t: Tile): boolean {
   return !!g && g.gate.x === t.x && g.gate.y === t.y;
 }
 
+/** By its feet. A yard cow in the stall mouth stands in front of the farmstead picture, whose foot line is a pixel lower. */
+function actorDepth(farm: FarmScene, a: AnimalActor): number {
+  const d = sortDepth(a.y);
+  if (!isYardCow(a.id)) return d;
+  return Math.max(d, sortDepth((YARD_STALL.y + 1) * farm.map.tileSize) + 0.005);
+}
+
 function draw(
   farm: FarmScene,
   h: AnimalHerd,
@@ -778,7 +785,7 @@ function draw(
     .setFrame(frame)
     .setFlipX(a.mode !== "sleep" && flip)
     .setPosition(a.x, a.y)
-    .setDepth(sortDepth(a.y))
+    .setDepth(actorDepth(farm, a))
     .setAlpha(a.alpha);
   a.shadow.place(a.x, a.y - 1, true, 1);
   a.shadow.image.setAlpha(a.alpha);

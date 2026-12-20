@@ -116,7 +116,7 @@ const run = (n, opts = {}) =>
       let frames = 0;
       for (let i = 0; i < n; i++) {
         t += 50;
-        g.step(t, 50);
+        window.simStep(g, t, 50);
         frames++;
         const h = s.animalHerd;
         for (const a of h?.actors.values() ?? []) {
@@ -217,16 +217,20 @@ await p.evaluate(() => {
 await sleepMs(300);
 let shotIn = false;
 const walkIn = { frames: 0, left: 0 };
-for (let k = 0; k < 120; k++) {
-  const r = await run(5);
+for (let k = 0; k < 400; k++) {
+  const r = await run(shotIn ? 5 : 2);
   walkIn.frames += r.frames;
   walkIn.left += r.left;
   const l = await look();
-  if (
-    !shotIn &&
-    l.list.some((a) => a.y <= 23 && a.alpha > 0.3 && a.mode === "walk")
-  ) {
+  if (!shotIn && l.list.some((a) => a.y <= 22 && a.alpha > 0.3)) {
+    // The fade is 0.6 s: hold the clock, draw this moment once, then take the picture.
+    await p.evaluate(() => {
+      const g = window.__game;
+      g.loop.sleep();
+      g.step(g.scene.getScene("farm").time.now + 1, 1);
+    });
     await shot("yard-in");
+    await p.evaluate(() => window.__game.loop.wake());
     shotIn = true;
     sum.inAt = l.list.map((a) => ({
       id: a.id,
