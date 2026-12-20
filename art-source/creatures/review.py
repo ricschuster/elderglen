@@ -110,7 +110,10 @@ def label(img, labels):
     im = Image.fromarray(np.ascontiguousarray(img))
     d = ImageDraw.Draw(im)
     for x, text in labels:
-        d.text((x * 4 + 2, 3), text, fill=(240, 236, 220))
+        cx = x * 4 + 2
+        for word in text.split(" "):  # word by word: the default font drops the space
+            d.text((cx, 3), word, fill=(240, 236, 220))
+            cx += int(d.textlength(word)) + 5
     return np.array(im)
 
 
