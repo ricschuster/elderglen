@@ -95,3 +95,47 @@ Weak spots for the shape pass:
   add legs with joints and a shell seam in the side view.
 - Pebbleback: the front face reads as a mask; the pebble back needs fewer, rounder stones.
 - Legs are 1 px lines in all three walkers, with a 1 px lift as the only gait.
+
+## Built: C1b Upper Galleries shape pass (2026-12-20)
+
+The five sheets were redrawn by hand with `px` (grids typed per cell, body, legs and parts as
+separate pieces, judged at 8x) and are now the source; `creature-seed.py` is `FROZEN = True`.
+`review.py` writes `art-source/build/review/c1-upper-shape.png` and labels the columns of its
+size row and its comparison row; the walk GIFs `c1-<name>.gif` are rewritten. Layout unchanged.
+
+- **Gaits (all walkers):** frames 0 and 2 are contact frames with the legs of one side (or one
+  diagonal) on the floor and the other side lifted; frames 1 and 3 are passing frames with the body
+  up 1 px and the legs drawn in under it.
+- **Pebbleback:** a fat segmented timber grub with a soft rounded head in front (two small dark
+  eyes, a small mouth) and three round stone pebbles on the back, each with its own outline and top
+  left light; four pebbles on the up view and a tapered tail. Short 2 px stub legs. Side view: grub
+  length, segment lines, head low at the front.
+- **Rock Crab:** low and wide. A stone shell (light top left, crack marks, darker rim underneath)
+  over a warm soil body band with two eyes, a darker soil underside, two big claws held in front,
+  two bent legs splayed out a side. Up view: a lit back ridge on the shell, legs splayed behind.
+  Side view: a long low shell, the claw leading at the front, eye on a stalk, short legs under.
+  Sleep frame: a rounded stone close to `rock-stone.png` in size and soft lit outline, one claw tip
+  showing at the bottom right.
+- **Mossbeetle:** 13 px wide, round, muted moss shell (the `needle` ramp) with a dark split line,
+  a lit top left highlight and a dark rim; a small dark head under the rim with mandibles. Short
+  bent legs, three a side; the side view head sits inside the cell.
+- **Dustmoth:** a fat fuzzy cream body (about 7 by 4 with the head) with an eye and two small
+  antennae; broad rounded wool wings with a dark edge and a pale spot, a near and a far wing. The
+  four frames are wings up, level, down (body 1 px up), level. It flies: the body sits with its
+  bottom on row 11 and the shadow under it.
+- **Gloop:** unchanged shape; the lit top left outline is now leaf 1 instead of leaf 0, and the
+  air frame is redrawn 12 by 10 so it keeps the volume of the rest frame.
+
+Weak spots for the independent review:
+
+- Mossbeetle colour: the `needle` ramp reads teal rather than a yellow moss green; it is muted and
+  told apart from the Gloop, but the palette has no muted yellow green ramp with enough steps.
+- Dustmoth: small next to the others and the level wing frames still overlap the body top; the
+  wings are plain shapes without vein marks.
+- Rock Crab: the down view claws are mittens with a two pixel notch; the legs are 1 px soil lines,
+  so at 1x the up view can still look leggy; the side legs are short sticks.
+- Pebbleback: the side view head is a square block with an eye; the down view head is boxy.
+- Legs in all walkers are typed per side, not drawn as a real stride (no forward and back reach),
+  and frames 1 and 3 are the same picture.
+- Outlines: `px lint` lists rock crab outline pixels not on step 0 or 1 (the sleep frame's soft lit
+  outline and the claw lights), left on purpose.
