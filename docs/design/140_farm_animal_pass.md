@@ -878,8 +878,12 @@ Ruling 7 on the A4 herd. Nothing is drawn new, saved or sent new.
   answers with `yardCowsOut`, and `gateOf` has one branch for the yard (barn only; `dx` of half a tile). The home walk,
   `spawnAtDoor`, `isGateTile` and `spawnOutside` use that gate. The cows pass at pixel x = 96 * 16, the middle of the
   two tiles. Walls and fence are collision, so nothing else confines them; no map was changed.
-- **Fade point:** the cow fades in and out on the stall tile (feet at row 22), in front of the open stall's straw. The
-  byre picture does not hide or clip it, so no special fade point was needed.
+- **Fade point:** the cow fades in and out on the stall tile (feet at row 22), in front of the open stall's straw. Its
+  feet are a pixel above the farmstead picture's foot line, so `actorDepth` lifts a yard cow over the picture there
+  (before that it vanished behind the building). The farm's coop and barn sort 4 px further back and need nothing.
+- **At every gate (coop, barn and yard):** an animal fading out keeps its back to the player, and one that has just
+  come out walks on at once (`atGateMouth`), so the next one does not appear on top of it.
+- **Look approved by the owner** (2026-12-20), walk in and walk out included.
 - **No touch:** `animalTiles`, `animalIdAtPoint` and `animalAtTile` skip yard cows (`isYardCow`), so taps, petting, the
   push rule and Action never see them. They still keep off each other through `occupied`.
 - **Cost:** on the forest map with no cow out and no actor, the herd returns before any per frame work.
