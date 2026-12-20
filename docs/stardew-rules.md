@@ -20,6 +20,9 @@ checks row, or using the saved wiki pages or the Guidebook.
   Fan guides, forums, Steam threads and the fandom wiki (stardewvalley.fandom.com, old and thin) may be
   searched or opened in Chrome, as long as the site does not block it. Say in the checks row that the
   answer is from a fan source, and name it.
+- Fan wiki before playing (owner, 2026-12-20f): when a Stardew look or fact is needed, check the fandom
+  wiki first, in Chrome (its pages sit behind a Cloudflare check, so no curl or API calls around it).
+  Only what the fan wiki does not have is found by playing the game (screenshots, owner drives).
 - Stardew Valley Guidebook: the owner's PDF in `docs/reference/stardew/` is the free
   supplement only; the wiki stays the main source. Read on demand with
   `pdftotext -layout -f <page> -l <page>`, check table numbers against the page image,
