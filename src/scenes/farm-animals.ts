@@ -367,6 +367,7 @@ function plan(
     blocked: (x: number, y: number): boolean =>
       !(allow && allow.x === x && allow.y === y) &&
       (!fits(farm, h, a, x, y) ||
+        (x === h.player.x && y === h.player.y) ||
         (a.purpose !== "slot" && (h.occupied.get(key(x, y)) ?? a.id) !== a.id)),
   });
   if (a.purpose === "wander") {
@@ -384,6 +385,10 @@ function plan(
       (x, y) =>
         fits(farm, h, a, x, y) &&
         !h.occupied.has(key(x, y)) &&
+        !(
+          a.cell >= 32 &&
+          (h.occupied.has(key(x - 1, y)) || h.occupied.has(key(x + 1, y)))
+        ) &&
         !(x === h.player.x && y === h.player.y) &&
         !slots?.has(key(x, y)),
       reach.min,
@@ -513,6 +518,16 @@ function update(
     if (a.fade > 0 && a.alpha >= 1) a.fade = 0;
     if (a.fade < 0 && a.alpha <= 0) return false;
   }
+  // The farm changed under it (a crop planted, a thing placed): step off at once.
+  if (
+    !h.indoor &&
+    a.mode === "rest" &&
+    !a.committed &&
+    a.purpose === "wander" &&
+    a.fade >= 0 &&
+    !free(farm, h, actorTile(farm, a).x, actorTile(farm, a).y)
+  )
+    a.until = 0;
   if (a.mode === "rest" && a.route.length === 0 && now >= a.until) {
     if (a.purpose === "home" && a.stuck !== undefined) {
       if (now - a.stuck > 5000 || offScreen(farm, a)) a.fade = -1;

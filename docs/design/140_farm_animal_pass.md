@@ -712,3 +712,33 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
   day and night shots; the review image is `art-source/build/review/a4a-ingame.png` (git-ignored).
 - **Leftover:** `animalSlots` still lists out animals (feeding and petting use it), so an out animal can
   still be petted at its empty slot until A4c.
+
+## Built: A4b wandering (2026-12-20)
+
+- **Files:** `src/core/animal-wander.ts` (pure choices with an injected random: speed, walk frame pace, reach,
+  rest or graze, target picking, spreading a herd over reachable ground; `tests/animalwander.test.ts`) and
+  `src/scenes/farm-animals.ts` (one actor per animal in sight, `farm.animalHerd`, synced beside `syncPet`).
+  `drawCoopInside` now draws only the furniture.
+- **Never saved:** the actors keep their own clock (`herd.t`, advanced by `dt`), tile routes, rests and fades. The
+  rules state is only read.
+- **Outside:** an animal with `outside` turns up at its building's gate (the middle gate tile) and fades in
+  walking out; on entering the map or loading, out animals are spread over open ground within 9 tiles of the gate
+  (a flood fill, one to a tile). It walks to a tile 3 to 11 tiles off (young 2 to 6), rests or grazes 2 to 10 s,
+  repeats. Blocked means `tileBlocked`, any crop, an exit, the player's tile and other animals. The next tile is
+  checked at every tile centre; a change re-plans after a short pause. An animal standing where a crop is planted
+  steps off at once. When `outside` turns false it walks home (1.5 times faster when over 12 tiles away) and fades
+  at the gate; with no route it fades after 5 s or when off screen. Out at night (shut gate) it stops at the next
+  tile and sleeps.
+- **Inside:** animals wander the floor by day (never the walls, services, door tile, other animals' slots as
+  targets) and at night walk to their own slot and sleep, also when night falls with the player in the room. An
+  animal that goes out walks to the door and fades; one that comes in fades in at the door. The product mark
+  follows the animal.
+- **Barn size:** a 32 cell animal needs both side tiles free of walls (and of other animals when choosing a
+  target), except on its slot. This keeps bodies off walls in the rooms; outside the same rule picks resting
+  spots, paths may still pass close to a fence.
+- **Cost:** at most one search a frame across the herd (wander limit 300, home 2500 expanded tiles), and a
+  per-frame memo of tile checks.
+- **For A4c and A4d:** `animalAtTile(farm, x, y)` gives the animal on a tile, `animalTileOf(farm, id)` its tile,
+  `moveAnimalAside(farm, id, fromTile)` steps it one tile away (false means nowhere to go or mid-step, so the
+  player passes). `farm.animalHerd.actors` holds position and mode.
+- **Leftovers:** a guest runs its own wandering (A4e syncs it); `animalSlots` still blocks as before.
