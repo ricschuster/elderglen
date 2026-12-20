@@ -1,7 +1,8 @@
 // The keeper's two cows in the forest farmstead's yard (note 140 A5): by day inside the yard, walking
 // in at 6 pm, walking out in the morning, and none in rain, winter and at night. One browser launch.
 //   node scripts/playtest/yard-cows.mjs <out dir>
-// Writes yard-*.png, frames-walk/ and yard-walk.gif (when ffmpeg is there), and prints one JSON line.
+// Writes yard-*.png, yard-walk.gif, yard-walk-in.gif and yard-walk-out.gif (when ffmpeg is there) with their
+// frames-* folders, and prints one JSON line.
 // The review picture (art-source/build/review/a5-yard.png) is made from these by the caller.
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -215,53 +216,76 @@ await p.evaluate(() => {
   window.__game.scene.getScene("farm").state.day.clock.minutes = 1090;
 });
 await sleepMs(300);
-let shotIn = false;
-const walkIn = { frames: 0, left: 0 };
-for (let k = 0; k < 400; k++) {
-  const r = await run(shotIn ? 5 : 2);
-  walkIn.frames += r.frames;
-  walkIn.left += r.left;
-  const l = await look();
-  if (!shotIn && l.list.some((a) => a.y <= 22 && a.alpha > 0.3)) {
-    // The fade is 0.6 s: hold the clock, draw this moment once, then take the picture.
+// The game clock is held and stepped by hand (100 ms a picture), so the GIFs run at true speed, fade and all.
+const film = async (name, frames, each) => {
+  const dir = `${out}/frames-${name}`;
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const { zoom, ...clip } = await clipOf();
+  await p.evaluate(() => window.__game.loop.sleep());
+  let tail = 0;
+  for (let k = 0; k < frames && tail < 10; k++) {
     await p.evaluate(() => {
       const g = window.__game;
-      g.loop.sleep();
-      g.step(g.scene.getScene("farm").time.now + 1, 1);
+      const t = g.scene.getScene("farm").time.now;
+      window.simStep(g, t + 50, 50);
+      g.step(t + 100, 50);
     });
-    await shot("yard-in");
-    await p.evaluate(() => window.__game.loop.wake());
-    shotIn = true;
-    sum.inAt = l.list.map((a) => ({
-      id: a.id,
-      x: a.x,
-      y: a.y,
-      px: a.px,
-      alpha: a.alpha,
-    }));
+    await p.screenshot({
+      path: `${dir}/f${String(k).padStart(4, "0")}.png`,
+      clip,
+    });
+    // `each` says when the scene is over; ten more pictures follow.
+    if (await each(await look())) tail++;
   }
-  if (l.n === 0) break;
-}
-sum.walkIn = { ...walkIn, shot: shotIn, remaining: (await look()).n };
-await sleepMs(300);
+  await p.evaluate(() => window.__game.loop.wake());
+  try {
+    execFileSync("ffmpeg", [
+      "-y",
+      "-loglevel",
+      "error",
+      "-framerate",
+      "10",
+      "-i",
+      `${dir}/f%04d.png`,
+      "-vf",
+      "split[a][b];[a]palettegen[p];[b][p]paletteuse",
+      `${out}/yard-${name}.gif`,
+    ]);
+  } catch (e) {
+    console.error("gif failed", String(e).slice(0, 150));
+  }
+};
+const brief = (l) => l.list.map((a) => [a.x, a.y, a.px, a.alpha]);
+const fadesIn = new Set();
+await film("walk-in", 200, async (l) => {
+  if (!sum.inAt && l.list.some((a) => a.y <= 22)) {
+    await shot("yard-in");
+    sum.inAt = brief(l);
+  }
+  for (const a of l.list) if (a.alpha < 1) fadesIn.add(a.id);
+  return l.n === 0;
+});
+sum.walkIn = { faded: [...fadesIn], remaining: (await look()).n };
 await shot("yard-gone");
 // 5. Morning: cows turn out and walk from the stall.
 await p.evaluate(() => {
-  window.__game.scene.getScene("farm").state.day.clock.minutes = 380;
+  window.__game.scene.getScene("farm").state.day.clock.minutes = 370;
 });
-let shotOut = false;
-const outAt = [];
-for (let k = 0; k < 60; k++) {
-  await run(5);
-  const l = await look();
-  if (l.n > 0 && outAt.length < 3)
-    outAt.push(l.list.map((a) => [a.x, a.y, a.px, a.alpha]));
-  if (!shotOut && l.list.some((a) => a.y >= 23 && a.alpha > 0.5)) {
+let pictures = 0;
+await film("walk-out", 160, async (l) => {
+  // The second is due at 6:30: move the clock on once the first has left the stall.
+  if (++pictures === 40)
+    await p.evaluate(() => {
+      window.__game.scene.getScene("farm").state.day.clock.minutes = 390;
+    });
+  if (!sum.outAt && l.list.some((a) => a.y >= 23 && a.alpha > 0.5)) {
     await shot("yard-out");
-    shotOut = true;
+    sum.outAt = brief(l);
   }
-}
-sum.morning = { shot: shotOut, first: outAt[0], count: (await look()).n };
+  return l.n === 2 && pictures > 70;
+});
+sum.morning = (await look()).n;
 // 6. None in rain, in winter and at night.
 for (const [name, patch] of [
   ["rain", { season: "summer", minutes: 600, weather: "rainy" }],

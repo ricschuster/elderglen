@@ -513,8 +513,8 @@ function plan(
     return;
   }
   if (a.purpose === "wander") {
-    // Mostly it stays where it is: a new rest or graze on the same spot.
-    if (h.random() < STAY_CHANCE) {
+    // Mostly it stays where it is: a new rest or graze on the same spot. Never in its own gate's mouth.
+    if (!atGateMouth(farm, h, a) && h.random() < STAY_CHANCE) {
       startRest(h, a);
       return;
     }
@@ -621,7 +621,19 @@ function arrive(farm: FarmScene, h: AnimalHerd, a: AnimalActor): void {
       a.mode = "rest";
       a.until = h.t + 4000;
     } else a.mode = "sleep";
-  } else startRest(h, a);
+  } else {
+    startRest(h, a);
+    // Just out of the gate: it walks on, so it does not stand in the way of the next one.
+    if (atGateMouth(farm, h, a)) a.until = h.t;
+  }
+}
+
+/** True on the tile in front of the animal's own gate, outdoors. */
+function atGateMouth(farm: FarmScene, h: AnimalHerd, a: AnimalActor): boolean {
+  if (h.indoor) return false;
+  const g = gateOf(farm, a.building as "coop" | "barn");
+  const t = actorTile(farm, a);
+  return !!g && g.below.x === t.x && g.below.y === t.y;
 }
 
 function offScreen(farm: FarmScene, a: AnimalActor): boolean {
@@ -776,11 +788,13 @@ function draw(
   const { row, flip } = facingFrame(a.face);
   const stand = row === "up" ? "down" : row;
   let frame: string;
+  // Fading out at the gate it keeps its back to the player: it has gone in, it does not turn round.
+  const goingIn = a.fade < 0 && a.purpose === "home" && row === "up";
   if (a.mode === "sleep") frame = `sleep-${Math.floor(now / 1200) % 2}`;
   else if (a.mode === "walk" && a.route.length > 0)
     frame = `${row}-${Math.floor(now / ms) % 4}`;
   else if (a.graze) frame = `graze-${stand}-${Math.floor(now / 700) % 2}`;
-  else frame = `${stand}-0`;
+  else frame = `${goingIn ? row : stand}-0`;
   a.sprite
     .setFrame(frame)
     .setFlipX(a.mode !== "sleep" && flip)
