@@ -68,6 +68,63 @@ export function petTile(farm: FarmScene): { x: number; y: number } | undefined {
   return a ? tileAtPx(farm, a.x, a.y) : undefined;
 }
 
+/** What the pet holds for the player: its tile, and the one it is walking to. */
+export function petTiles(farm: FarmScene): { x: number; y: number }[] {
+  const a = farm.petActor;
+  if (!a || farm.petScene) return [];
+  const out = [tileAtPx(farm, a.x, a.y)];
+  const n = a.route[0];
+  if (n) {
+    const t = tileAtPx(farm, n.x, n.y);
+    if (t.x !== out[0]!.x || t.y !== out[0]!.y) out.push(t);
+  }
+  return out;
+}
+
+/**
+ * Ask the pet to step one tile aside from `from` (the player's tile), as the player pushes it
+ * (note 140 ruling 11). It also does so when it sits or sleeps in the house, and stays at the new
+ * spot. `taken` marks tiles held by animals. "moving" while it walks, "stuck" with nowhere to go.
+ */
+export function movePetAside(
+  farm: FarmScene,
+  from: { x: number; y: number },
+  taken: (x: number, y: number) => boolean,
+): "ok" | "moving" | "stuck" {
+  const a = farm.petActor;
+  if (!a || farm.petScene) return "stuck";
+  if (a.route.length > 0) return "moving";
+  const at = tileAtPx(farm, a.x, a.y);
+  let best: { x: number; y: number } | undefined;
+  let bestD = -1;
+  for (const [dx, dy] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ] as const) {
+    const t = { x: at.x + dx, y: at.y + dy };
+    if (
+      !freeFor(farm, t.x, t.y) ||
+      farm.tileBlockedNoHorse(t.x, t.y) ||
+      (t.x === from.x && t.y === from.y) ||
+      taken(t.x, t.y)
+    )
+      continue;
+    const d = Math.abs(t.x - from.x) + Math.abs(t.y - from.y);
+    if (d > bestD) {
+      best = t;
+      bestD = d;
+    }
+  }
+  if (!best) return "stuck";
+  const ts = farm.map.tileSize;
+  a.route = [{ x: (best.x + 0.5) * ts, y: (best.y + 1) * ts - 1 }];
+  if (a.inHouse) a.indoor = { ...best };
+  a.until = farm.time.now + 3000;
+  return "ok";
+}
+
 function freeFor(farm: FarmScene, x: number, y: number): boolean {
   const m = farm.map;
   if (x < 0 || y < 0 || x >= m.width || y >= m.height) return false;
@@ -199,7 +256,7 @@ export function syncPet(farm: FarmScene, dt: number): void {
   }
   const now = farm.time.now;
   const frame = Math.floor(now / 160) % 4;
-  if (where === "house") {
+  if (where === "house" && a.route.length === 0) {
     const night = petNight(g);
     a.sprite.setFlipX(false);
     a.sprite.setFrame(
@@ -210,6 +267,16 @@ export function syncPet(farm: FarmScene, dt: number): void {
         : "sit-down",
     );
   } else if (a.route.length > 0) {
+    // It never steps onto the player's tile: it turns back to the middle of the tile it is on.
+    const me = farm.hereTile();
+    const here = tileAtPx(farm, a.x, a.y);
+    const next = tileAtPx(farm, a.route[0]!.x, a.route[0]!.y);
+    if (
+      next.x === me.x &&
+      next.y === me.y &&
+      (here.x !== me.x || here.y !== me.y)
+    )
+      a.route = [{ x: (here.x + 0.5) * ts, y: (here.y + 1) * ts - 1 }];
     const t = a.route[0]!;
     const dx = t.x - a.x;
     const dy = t.y - a.y;

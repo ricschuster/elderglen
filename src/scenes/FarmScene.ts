@@ -252,7 +252,6 @@ import { festivalPropBlocks } from "../core/festivalprops";
 import {
   facingFrom,
   facingTile,
-  move,
   tileOf,
   FACING_STEP,
   type Facing,
@@ -339,6 +338,7 @@ import {
   syncPet,
 } from "./farm-pet";
 import { syncAnimals, type AnimalHerd } from "./farm-animals";
+import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
 import { pickupRadius } from "../core/ground";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
@@ -1445,17 +1445,10 @@ export class FarmScene extends Phaser.Scene {
       this.state.combat.killSpeedFactor() *
       exhaustedSpeed(this.state.day.energy.current);
     const remotes = this.net?.remotes() ?? [];
-    for (let i = 0; i < DEV_SPEED; i++)
-      this.pos = move(
-        this.pos,
-        {
-          x: v.x * SPEED * speedFactor(this.state) * slowed * dt,
-          y: v.y * SPEED * speedFactor(this.state) * slowed * dt,
-        },
-        PLAYER,
-        ts,
-        (x, y) => this.tileBlocked(x, y),
-      );
+    this.pos = walkAmongCreatures(this, dt * 1000, v, {
+      x: v.x * SPEED * speedFactor(this.state) * slowed * dt,
+      y: v.y * SPEED * speedFactor(this.state) * slowed * dt,
+    });
     if (this.net) {
       // Other players block, until the jam rule lets us through (note 53, Q5). Untested in a browser.
       const r = resolveBlocking(
@@ -1496,7 +1489,9 @@ export class FarmScene extends Phaser.Scene {
     if (walking && this.tapPath.length > 0) {
       const moved = Math.hypot(this.pos.x - before.x, this.pos.y - before.y);
       this.tapStuckMs =
-        moved < SPEED * dt * 0.2 ? this.tapStuckMs + dt * 1000 : 0;
+        moved < SPEED * dt * 0.2 && !creatureWaiting(this)
+          ? this.tapStuckMs + dt * 1000
+          : 0;
       // A body in the way: give up after a short wait, as note 27 says.
       if (this.tapStuckMs > 600) {
         cancelTap(this);

@@ -10,6 +10,7 @@ import { tapPick, tapUse } from "../core/tapuse";
 import { isTapperItem } from "../core/tapper";
 import { swapsOnTap } from "../core/chests";
 import { DEV_SPEED, PLAYER, SPEED } from "./farm-consts";
+import { creatureTileTest } from "./farm-creatures";
 import { petAtTile } from "./farm-pet";
 import type { FarmScene } from "./FarmScene";
 
@@ -32,16 +33,20 @@ export function tapObject(farm: FarmScene, x: number, y: number): boolean {
 /** Plan a tap on a tile, or undefined when there is no route (red target). */
 export function planAt(farm: FarmScene, tap: Vec): TapPlan | undefined {
   const ts = farm.map.tileSize;
-  const plan = planTap(
-    {
-      width: farm.map.width,
-      height: farm.map.height,
-      blocked: (x, y) => farm.tileBlocked(x, y),
-    },
-    tileOf(farm.pos, PLAYER, ts),
-    tap,
-    (x, y) => tapObject(farm, x, y),
-  );
+  const route = (extra?: (x: number, y: number) => boolean) =>
+    planTap(
+      {
+        width: farm.map.width,
+        height: farm.map.height,
+        blocked: (x, y) => farm.tileBlocked(x, y) || !!extra?.(x, y),
+      },
+      tileOf(farm.pos, PLAYER, ts),
+      tap,
+      (x, y) => tapObject(farm, x, y),
+    );
+  // Round resting creatures when it can; else straight through (pushing moves them aside).
+  const around = creatureTileTest(farm);
+  const plan = (around && route(around)) || route();
   if (plan && !plan.act && farm.map.exitAt(tap.x, tap.y)) plan.act = tap;
   return plan;
 }

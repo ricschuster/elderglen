@@ -1,0 +1,90 @@
+import { CreaturePush, boxOverlaps, type Aside } from "../core/creature-block";
+import { move, tileOf, type Vec } from "../core/movement";
+import { DEV_SPEED, PLAYER } from "./farm-consts";
+import { animalTiles, moveAnimalAside } from "./farm-animals";
+import { movePetAside, petTiles } from "./farm-pet";
+import type { FarmScene } from "./FarmScene";
+
+// Farm animals and the pet block the player (note 140 A4c, ruling 11). They are solid where they
+// stand now (and on the tile they are walking to), never on their old slot. Walking into one for
+// 0.3 s makes it step aside; with nowhere to go, or after about 1 s, the player walks through it.
+
+const PET_ID = -1;
+const key = (x: number, y: number): number => y * 4096 + x;
+
+const pushes = new WeakMap<FarmScene, CreaturePush>();
+const pushOf = (farm: FarmScene): CreaturePush => {
+  let p = pushes.get(farm);
+  if (!p) pushes.set(farm, (p = new CreaturePush()));
+  return p;
+};
+
+/** Every tile held by a creature on this map: tile key to creature id (the pet is -1). */
+function heldTiles(farm: FarmScene): Map<number, number> {
+  const m = new Map<number, number>();
+  for (const t of animalTiles(farm)) m.set(key(t.x, t.y), t.id);
+  for (const t of petTiles(farm)) m.set(key(t.x, t.y), PET_ID);
+  return m;
+}
+
+/** A test for tap routes: true on a tile a creature holds. Undefined when none is about. */
+export function creatureTileTest(
+  farm: FarmScene,
+): ((x: number, y: number) => boolean) | undefined {
+  const held = heldTiles(farm);
+  if (held.size === 0) return undefined;
+  const ts = farm.map.tileSize;
+  return (x, y) =>
+    held.has(key(x, y)) && !boxOverlaps(farm.pos, PLAYER, ts, x, y);
+}
+
+/** True while the player pushes a creature and waits for it to step aside (the tap walker is patient). */
+export function creatureWaiting(farm: FarmScene): boolean {
+  return pushOf(farm).waiting;
+}
+
+/**
+ * The player's walk for one frame, with creatures in the way. `delta` is the move (pixels), `v` the
+ * wanted direction. A tile the feet box already overlaps never blocks, so nobody is stuck when a
+ * creature and the player touch.
+ */
+export function walkAmongCreatures(
+  farm: FarmScene,
+  dtMs: number,
+  v: Vec,
+  delta: Vec,
+): Vec {
+  const ts = farm.map.tileSize;
+  const held = heldTiles(farm);
+  const push = pushOf(farm);
+  const start = { ...farm.pos };
+  const pass = push.passing();
+  let inWay: number | undefined;
+  const blocked = (x: number, y: number): boolean => {
+    if (farm.tileBlocked(x, y)) return true;
+    const id = held.get(key(x, y));
+    if (
+      id === undefined ||
+      pass.has(id) ||
+      boxOverlaps(start, PLAYER, ts, x, y)
+    )
+      return false;
+    inWay = id;
+    return true;
+  };
+  let pos = farm.pos;
+  for (let i = 0; i < DEV_SPEED; i++)
+    pos = move(pos, delta, PLAYER, ts, blocked);
+  const overlapping = new Set<number>();
+  for (const [k, id] of held)
+    if (boxOverlaps(pos, PLAYER, ts, k % 4096, Math.floor(k / 4096)))
+      overlapping.add(id);
+  const pushing = v.x !== 0 || v.y !== 0;
+  const here = tileOf(pos, PLAYER, ts);
+  const ask = (id: number): Aside =>
+    id === PET_ID
+      ? movePetAside(farm, here, (x, y) => held.get(key(x, y)) !== undefined)
+      : moveAnimalAside(farm, id, here);
+  push.tick(dtMs, pushing ? inWay : undefined, overlapping, ask);
+  return pos;
+}

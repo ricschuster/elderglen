@@ -75,6 +75,8 @@ export interface AnimalActor {
   retry: number;
   /** The herd clock a walk home found no route. */
   stuck?: number;
+  /** Walking one tile aside because the player pushed it (A4c): it keeps sleeping or resting after. */
+  aside: boolean;
   cell: number;
 }
 
@@ -236,6 +238,7 @@ function makeActor(
     until: 0,
     committed: false,
     leaving: false,
+    aside: false,
     retry: 0,
     alpha: fadeIn ? 0 : 1,
     fade: fadeIn ? 1 : 0,
@@ -500,11 +503,19 @@ function plan(
   a.until = h.t + 1500;
 }
 
-function arrive(h: AnimalHerd, a: AnimalActor): void {
+function arrive(farm: FarmScene, h: AnimalHerd, a: AnimalActor): void {
   a.leaving = false;
+  a.aside = false;
   if (a.purpose === "home") a.fade = -1;
-  else if (a.purpose === "slot") a.mode = "sleep";
-  else startRest(h, a);
+  else if (a.purpose === "slot") {
+    // Pushed off its slot: it stays a few seconds, then walks back (not at once, not through the player).
+    const s = slotTile(farm, a.id);
+    const at = actorTile(farm, a);
+    if (s && (s.x !== at.x || s.y !== at.y)) {
+      a.mode = "rest";
+      a.until = h.t + 4000;
+    } else a.mode = "sleep";
+  } else startRest(h, a);
 }
 
 function offScreen(farm: FarmScene, a: AnimalActor): boolean {
@@ -522,6 +533,7 @@ function update(
   const ts = farm.map.tileSize;
   const night = petNight(farm.state);
   const gone = !wanted;
+  if (a.mode !== "walk") a.aside = false;
   if (!a.committed) {
     if (gone && a.purpose !== "home") {
       a.purpose = "home";
@@ -548,7 +560,7 @@ function update(
           a.mode = "rest";
           a.until = h.t + h.random() * 2500;
         }
-      } else if (night && a.mode !== "sleep") {
+      } else if (night && a.mode !== "sleep" && !a.aside) {
         a.leaving = false;
         a.route = [];
         a.mode = "sleep";
@@ -623,7 +635,7 @@ function update(
       a.y = t.y;
       a.route.shift();
       a.committed = false;
-      if (a.route.length === 0) arrive(h, a);
+      if (a.route.length === 0) arrive(farm, h, a);
     } else {
       a.x += (dx / d) * step;
       a.y += (dy / d) * step;
@@ -759,19 +771,43 @@ export function animalTileOf(farm: FarmScene, id: number): Tile | undefined {
   return a ? actorTile(farm, a) : undefined;
 }
 
+/** What an animal holds for the player: its tile, and the next one while it walks there (A4c). */
+export function animalTiles(
+  farm: FarmScene,
+): { id: number; x: number; y: number }[] {
+  const h = farm.animalHerd;
+  const out: { id: number; x: number; y: number }[] = [];
+  if (!h) return out;
+  const ts = farm.map.tileSize;
+  for (const a of h.actors.values()) {
+    if (a.fade < 0) continue;
+    const t = actorTile(farm, a);
+    out.push({ id: a.id, ...t });
+    const n = a.committed ? a.route[0] : undefined;
+    if (n) {
+      const nt = tileAt(ts, n.x, n.y);
+      if (nt.x !== t.x || nt.y !== t.y) out.push({ id: a.id, ...nt });
+    }
+  }
+  return out;
+}
+
 /**
  * Ask an animal to step aside from `from` (the player's tile): the free neighbour farthest from
- * it, one tile. Returns false when there is nowhere to go or it is not at rest on a tile centre
- * (the caller then lets the player through, ruling 11).
+ * it, one tile. "ok" it will step; "moving" it is walking, homeward or fading in (wait for it);
+ * "stuck" it has nowhere to go (the caller lets the player through, ruling 11). A sleeping or
+ * resting animal steps and then rests or sleeps again.
  */
 export function moveAnimalAside(
   farm: FarmScene,
   id: number,
   from: Tile,
-): boolean {
+): "ok" | "moving" | "stuck" {
   const h = farm.animalHerd;
   const a = h?.actors.get(id);
-  if (!h || !a || a.committed || a.purpose === "home") return false;
+  if (!h || !a) return "stuck";
+  if (a.committed || a.purpose === "home" || a.fade !== 0) return "moving";
+  if (a.mode === "walk" && a.route.length > 0) return "moving";
   const at = actorTile(farm, a);
   let best: Tile | undefined;
   let bestD = -1;
@@ -789,9 +825,10 @@ export function moveAnimalAside(
       bestD = d;
     }
   }
-  if (!best) return false;
+  if (!best) return "stuck";
   a.route = toPoints(farm, [best]);
   a.mode = "walk";
   a.graze = false;
-  return true;
+  a.aside = true;
+  return "ok";
 }

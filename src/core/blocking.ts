@@ -1,12 +1,4 @@
-import {
-  animalSlots,
-  BARN_MAP,
-  barnBlocks,
-  COOP_MAP,
-  coopBlocks,
-  siloBlocks,
-  stableBlocks,
-} from "./animals";
+import { barnBlocks, coopBlocks, siloBlocks, stableBlocks } from "./animals";
 import { HALL_ART_MAP, hallRegionStates, hallTileBlocked } from "./hall-art";
 import { LEVER_KIND } from "./danger";
 import { furnitureById } from "./furniture";
@@ -135,10 +127,6 @@ export function tileBlockedNoHorse(
     siloBlocks(state, mapId, x, y) ||
     stableBlocks(state, mapId, x, y) ||
     pondBlocks(state, mapId, x, y) ||
-    ((mapId === COOP_MAP || mapId === BARN_MAP) &&
-      animalSlots(state, mapId === COOP_MAP ? "coop" : "barn").some(
-        (s) => s.x === x && s.y === y,
-      )) ||
     furnitureBlocks(state, mapId, x, y) ||
     hallBlocks(state, mapId, x, y) ||
     !!state.casks.at(x, y, mapId) ||
