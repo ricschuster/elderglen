@@ -252,7 +252,6 @@ import { festivalPropBlocks } from "../core/festivalprops";
 import {
   facingFrom,
   facingTile,
-  move,
   tileOf,
   FACING_STEP,
   type Facing,
@@ -338,6 +337,8 @@ import {
   petAction,
   syncPet,
 } from "./farm-pet";
+import { animalAction, syncAnimals, type AnimalHerd } from "./farm-animals";
+import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
 import { pickupRadius } from "../core/ground";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
@@ -658,6 +659,8 @@ export class FarmScene extends Phaser.Scene {
   /** The horse under the rider while mounted (a placeholder block). */
   private steed!: Phaser.GameObjects.Image;
   animalImages: Phaser.GameObjects.Image[] = [];
+  /** The animals in sight as moving actors (note 140 A4b). Never saved. */
+  animalHerd?: AnimalHerd;
   pos: Vec = { x: 0, y: 0 };
   facing: Facing = "down";
   /** Time spent walking, for the walk frame (note 15), and the frame shown. */
@@ -760,6 +763,7 @@ export class FarmScene extends Phaser.Scene {
     this.leaving = false;
     this.marching = false;
     this.onBed = undefined;
+    this.animalHerd = undefined;
     this.petActor = undefined;
     this.petBowl = undefined;
     this.petScene = false;
@@ -813,7 +817,9 @@ export class FarmScene extends Phaser.Scene {
     // cached under a key that holds the day.
     const mineLayout =
       this.floor === undefined ? undefined : floorLayout(this.floor, day);
-    const json = mineLayout ? floorMapJson(mineLayout) : mapFiles[id]!;
+    const json = mineLayout
+      ? floorMapJson(mineLayout)
+      : mapFiles[baseMapId(id)]!;
     // The house is one map that grows: only the layers at or below the house
     // tier are read and drawn, and the rest is black void.
     this.tier = this.buildingTier(id);
@@ -1413,6 +1419,7 @@ export class FarmScene extends Phaser.Scene {
     updateBombs(this, dt);
     this.syncVillagers(undefined, dt);
     syncPet(this, dt);
+    syncAnimals(this, dt);
     if (this.net) {
       pollFestivalNet(this);
       updateHuntView(this);
@@ -1440,17 +1447,10 @@ export class FarmScene extends Phaser.Scene {
       this.state.combat.killSpeedFactor() *
       exhaustedSpeed(this.state.day.energy.current);
     const remotes = this.net?.remotes() ?? [];
-    for (let i = 0; i < DEV_SPEED; i++)
-      this.pos = move(
-        this.pos,
-        {
-          x: v.x * SPEED * speedFactor(this.state) * slowed * dt,
-          y: v.y * SPEED * speedFactor(this.state) * slowed * dt,
-        },
-        PLAYER,
-        ts,
-        (x, y) => this.tileBlocked(x, y),
-      );
+    this.pos = walkAmongCreatures(this, dt * 1000, v, {
+      x: v.x * SPEED * speedFactor(this.state) * slowed * dt,
+      y: v.y * SPEED * speedFactor(this.state) * slowed * dt,
+    });
     if (this.net) {
       // Other players block, until the jam rule lets us through (note 53, Q5). Untested in a browser.
       const r = resolveBlocking(
@@ -1491,7 +1491,9 @@ export class FarmScene extends Phaser.Scene {
     if (walking && this.tapPath.length > 0) {
       const moved = Math.hypot(this.pos.x - before.x, this.pos.y - before.y);
       this.tapStuckMs =
-        moved < SPEED * dt * 0.2 ? this.tapStuckMs + dt * 1000 : 0;
+        moved < SPEED * dt * 0.2 && !creatureWaiting(this)
+          ? this.tapStuckMs + dt * 1000
+          : 0;
       // A body in the way: give up after a short wait, as note 27 says.
       if (this.tapStuckMs > 600) {
         cancelTap(this);
@@ -3258,6 +3260,7 @@ export class FarmScene extends Phaser.Scene {
       const at = this.aimTile();
       const kind = this.map.serviceAt(at.x, at.y)?.kind;
       if (this.guestSharedScreen(at)) return;
+      if (animalAction(this, at)) return;
       if (kind && guestMayOpen(kind)) return this.open(kind);
       // A plain piece of furniture is lifted into the guest's own pack by the host (note 110).
       const piece = isHouseMap(this.mapId)
@@ -3336,6 +3339,7 @@ export class FarmScene extends Phaser.Scene {
     if (spot && spot.x === front.x && spot.y === front.y) return this.getOn();
     if (this.meetVillager(front)) return;
     if (petAction(this, front)) return;
+    if (animalAction(this, front)) return;
     // A guest's mailbox is theirs: the host reads only the farm's own (note 110).
     const post = this.map.serviceAt(front.x, front.y);
     if (post?.kind === "mailbox" && cabinOwnerOfId(post.id) !== undefined) {
@@ -3631,8 +3635,16 @@ export class FarmScene extends Phaser.Scene {
       },
       performance.now(),
     );
-    if (net instanceof GuestSession && net.followDay(this.state.day.clock))
-      this.render();
+    if (net instanceof GuestSession) {
+      const { day, minutes } = this.state.day.clock;
+      if (net.followDay(this.state.day.clock)) {
+        // Animals walk out and in on the host's clock: the copy takes the same steps (A4e, they are deterministic).
+        const now = this.state.day.clock;
+        if (now.day === day && now.minutes > minutes)
+          passAnimalTime(this.state, minutes, now.minutes);
+        this.render();
+      }
+    }
     this.remote?.sync();
     if (net instanceof HostSession) {
       const night = net.world.takeHostNight();
@@ -4037,7 +4049,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** Cover each built room's floor and walls with its wallpaper and flooring (note 10, 135): the drawn pictures, or the tint without them. */
   drawDecor(): void {
-    const json = mapFiles[this.mapId];
+    const json = mapFiles[baseMapId(this.mapId)];
     if (!json) return;
     const ts = this.map.tileSize;
     const holds = new Set(this.houseHoldsHere(this.mapId));

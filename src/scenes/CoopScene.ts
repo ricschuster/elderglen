@@ -154,7 +154,8 @@ export class CoopScene extends Phaser.Scene {
           `${isAdult(an) ? SPECIES[an.species].grown : `young ${SPECIES[an.species].name.toLowerCase()}`}, ${hearts(an)}/5 hearts, ${moodWord(an)}` +
           `${an.fed ? ", fed" : ", hungry"}${an.outside ? ", outside" : ""}${egg}`,
         buttons: [
-          { text: "Pet", run: () => this.pet(an.id) },
+          // An animal that is out is petted where it stands (note 140 A4d), not from here.
+          ...(an.outside ? [] : [{ text: "Pet", run: () => this.pet(an.id) }]),
           { text: "Take", run: () => this.collect(an.id) },
           { text: "Name", run: () => this.name(an.id) },
         ],

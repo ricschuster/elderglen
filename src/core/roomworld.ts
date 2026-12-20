@@ -72,6 +72,9 @@ import { serialize, START_MONEY, type GameState } from "./save";
 import { sleep, type SleepReport } from "./sleep";
 import { giveStartKit } from "./toolbar";
 
+/** How far a player may stand from an animal's latest shared place and still stroke it: five tiles (note 140 A4e). */
+export const STROKE_REACH_PX = 80;
+
 /** How often the host checks its maps and the guests' records for changes nobody sent (the host's own play). */
 const FX_EVERY_MS = 200;
 
@@ -93,6 +96,11 @@ export interface RoomWorldOptions {
    * checks, the screens are open to every intent (unit tests without a Room).
    */
   where?: (id: PlayerId) => Standing | undefined;
+  /**
+   * The latest shared position of an animal on a map, in pixels (the herd rows the map's runner sends, note 140
+   * A4e), or undefined when none is known. A stroke from a player farther away than `STROKE_REACH_PX` is refused.
+   */
+  herdAt?: (map: string, id: number) => { x: number; y: number } | undefined;
   /** The night's artifact spots, passed to sleep(). */
   spots?: Parameters<typeof sleep>[1];
 }
@@ -152,7 +160,7 @@ export class GameRoomWorld implements RoomWorld {
       "cabinArea" | "blocked" | "random" | "spots" | "inside"
     >
   > &
-    Pick<RoomWorldOptions, "where">;
+    Pick<RoomWorldOptions, "where" | "herdAt">;
   /** Open screens and their locks (note 108): the host's book, never saved. */
   readonly screens = new Screens();
   /** Players off the farm: ground piles, map state, creatures, swings and fishing (note 109). Never saved. */
@@ -173,6 +181,7 @@ export class GameRoomWorld implements RoomWorld {
       spots: opts.spots ?? [],
       inside: opts.inside ?? (() => false),
       where: opts.where,
+      herdAt: opts.herdAt,
     };
     this.tracker = new DayEndTracker(g.players.ids, (d) => this.endDay(d));
     this.play = new RoomPlay({
@@ -438,7 +447,8 @@ export class GameRoomWorld implements RoomWorld {
           const why =
             this.machineGate(by, intent) ??
             this.worldGate(by, intent) ??
-            this.homeGate(by, intent);
+            this.homeGate(by, intent) ??
+            this.strokeGate(by, intent);
           if (why !== undefined) return why;
         }
         if (intent.kind === "swing") return this.play.swing(by, intent);
@@ -529,6 +539,22 @@ export class GameRoomWorld implements RoomWorld {
     const at = this.o.where?.(by);
     if (!at) return TOO_FAR;
     return reachProblem(this.g, at, v, x, y, REACH_TILES);
+  }
+
+  /** A stroke names the map the sender is on; the host takes it only if that is where they stand. */
+  private strokeGate(by: PlayerId, intent: Intent): string | undefined {
+    if (intent.kind !== "animal-stroke") return undefined;
+    const at = this.o.where?.(by);
+    if (!at || at.map !== intent.map) return TOO_FAR;
+    // With the animal's latest shared place known, the sender must be near it (lenient: it moves, rows lag).
+    const id = intent.id;
+    const row =
+      typeof id === "number" && typeof intent.map === "string"
+        ? this.o.herdAt?.(intent.map, id)
+        : undefined;
+    if (row && Math.hypot(row.x - at.x, row.y - at.y) > STROKE_REACH_PX)
+      return TOO_FAR;
+    return undefined;
   }
 
   /** Furniture and decor go only in the home the sender stands in, within reach of the tile (note 110). */

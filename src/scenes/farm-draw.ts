@@ -9,12 +9,10 @@ import {
   siteOf,
   barnSite,
   buildingOpen,
-  animalSlots,
   COOP_MAX_TIER,
   COOP_FOOTPRINT,
   INCUBATOR_TIER,
   COOP_MAP,
-  GROW_DAYS,
   coopSite,
   coopVisibleTier,
   barnVisibleTier,
@@ -39,7 +37,6 @@ import {
   pieceKey,
   windowPatchRect,
 } from "../core/interior-rooms";
-import { animalKey } from "./art-animals";
 import { areaOf } from "../core/areas";
 import { stageOf as fruitStageOf } from "../core/fruittrees";
 import { teaStageOf } from "../core/teabush";
@@ -1742,7 +1739,7 @@ export function drawSilo(farm: FarmScene): void {
   );
 }
 
-/** Inside the coop or barn: the feeding bench along the back wall and the animals as blocks. */
+/** Inside the coop or barn: the feeding bench along the back wall (the animals are `farm-animals.ts`). */
 export function drawCoopInside(farm: FarmScene): void {
   for (const im of farm.animalImages) im.destroy();
   farm.animalImages = [];
@@ -1793,21 +1790,5 @@ export function drawCoopInside(farm: FarmScene): void {
       2 * ts - 8,
     );
   }
-  for (const { animal: an, x, y } of animalSlots(
-    farm.state,
-    coop ? "coop" : "barn",
-  )) {
-    const grown = an.age >= GROW_DAYS;
-    const image = farm.add
-      .image(x * ts + ts / 2, y * ts + ts - 1, animalKey(an.species, grown))
-      .setOrigin(0.5, 1);
-    farm.uiCamera.ignore(image);
-    farm.animalImages.push(image);
-    // A soft oval under each animal (note 125 step 3, K4).
-    const shadow = propShadow(farm, image.x, image.y - 1, grown ? 14 : 9);
-    farm.uiCamera.ignore(shadow);
-    farm.animalImages.push(shadow);
-    if (an.product)
-      g.fillStyle(0xffffff, 1).fillRect(x * ts + 6, y * ts + ts, 4, 3);
-  }
+  // The animals themselves are moving actors (`farm-animals.ts`, note 140 A4b).
 }

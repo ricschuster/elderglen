@@ -19,6 +19,7 @@ import type { BedStatus } from "../core/room";
 import { GameRoomWorld } from "../core/roomworld";
 import { deserialize, type GameState } from "../core/save";
 import type { GuestClient } from "./client";
+import { HerdLink } from "./herdlink";
 import { applyServerMsg } from "./guestapply";
 import type { SocketPipe } from "./pipe";
 import { RoomHost } from "./roomhost";
@@ -57,6 +58,8 @@ export interface NetSession {
   takeFestivalLines(): string[];
   /** Everyone but this player. */
   remotes(): RemotePlayer[];
+  /** The herd sync: who runs a map's animals, their rows and asks (note 140 A4e). Idle with one player. */
+  readonly herd: HerdLink;
   /** Call every frame with `performance.now()`; the guest sends at most every POS_INTERVAL_MS. */
   reportPosition(p: LocalPos, nowMs: number): void;
   close(): void;
@@ -94,14 +97,26 @@ export class HostSession implements NetSession {
   festival: FestivalView | undefined;
   private lines: string[] = [];
 
+  readonly herd: HerdLink;
+
   constructor(
     readonly host: RoomHost,
     readonly world: GameRoomWorld,
-  ) {}
+  ) {
+    this.herd = new HerdLink({
+      localId: () => LOCAL_PLAYER,
+      others: () => this.remotes().map((r) => ({ id: r.id, map: r.map })),
+      sendRows: (map, rows, hand) =>
+        host.room.receive(LOCAL_PLAYER, { t: "herd", map, rows, hand }),
+      sendAsk: (map, ask) =>
+        host.room.receive(LOCAL_PLAYER, { t: "herdask", map, ask }),
+    });
+  }
 
   /** The host's own messages from the Room, each tick. */
   takeMessages(msgs: ServerMsg[]): void {
     for (const m of msgs) {
+      if (this.herd.receive(m, performance.now())) continue;
       if (m.t === "festival") this.festival = m.view;
       else if (m.t === "fline") this.lines.push(m.text);
     }
@@ -164,14 +179,23 @@ export class GuestSession implements NetSession {
   beds: BedStatus = { asleep: [], waiting: [] };
   onBeds?: () => void;
 
+  readonly herd: HerdLink;
+
   constructor(readonly client: GuestClient) {
     client.onMessage = (m) => this.follow(m);
+    this.herd = new HerdLink({
+      localId: () => this.client.id,
+      others: () => this.remotes().map((r) => ({ id: r.id, map: r.map })),
+      sendRows: (map, rows, hand) => this.client.sendHerd(map, rows, hand),
+      sendAsk: (map, ask) => this.client.sendHerdAsk(map, ask),
+    });
   }
 
   /** Callbacks waiting for the host's answer to an intent, by seq (see `ask`). */
   private readonly answers = new Map<number, (reason?: string) => void>();
 
   private follow(m: ServerMsg): void {
+    if (this.herd.receive(m, performance.now())) return;
     if (m.t === "applied" && m.by === this.client.id) {
       const cb = this.answers.get(m.seq);
       this.answers.delete(m.seq);
@@ -326,6 +350,10 @@ export async function startHostSession(
     origin: "multiplayer-start",
     cabinArea: { x: 0, y: 0, w: map.width, h: map.height },
     blocked: (x, y) => map.isBlocked(x, y),
+    herdAt: (m, id) => {
+      const r = hosted.host?.room.herdRow(m, id);
+      return r && { x: r[1], y: r[2] };
+    },
   });
   const host = await RoomHost.start({
     world,

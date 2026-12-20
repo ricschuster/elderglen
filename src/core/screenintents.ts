@@ -479,6 +479,8 @@ function applyBenchIntent(
           : (incubatorProblem(g, "egg") ?? "You have no egg to put in.");
       }
       case "animal-pet":
+        // An animal that is out is petted where it stands (note 140 A4d), not from the bench.
+        if (an!.outside) return "It is outside.";
         return pet(g, an!.id) ? undefined : "Already petted today.";
       case "animal-take": {
         const r = collectAnimal(g, an!.id);

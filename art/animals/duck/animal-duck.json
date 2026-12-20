@@ -1,0 +1,27 @@
+{
+  "cell": [16, 16],
+  "names": [
+    "animal-duck-down-0",
+    "animal-duck-down-1",
+    "animal-duck-down-2",
+    "animal-duck-down-3",
+    "animal-duck-right-0",
+    "animal-duck-right-1",
+    "animal-duck-right-2",
+    "animal-duck-right-3",
+    "animal-duck-up-0",
+    "animal-duck-up-1",
+    "animal-duck-up-2",
+    "animal-duck-up-3",
+    "animal-duck-graze-down-0",
+    "animal-duck-graze-down-1",
+    "animal-duck-graze-right-0",
+    "animal-duck-graze-right-1",
+    "animal-duck-sleep-0",
+    "animal-duck-sleep-1",
+    "animal-duck-spare-0",
+    "animal-duck-spare-1"
+  ],
+  "ramp": "o",
+  "tones": ["#332433", "#523c47", "#735e5a", "#948276", "#b5a796", "#d6cbb4"]
+}

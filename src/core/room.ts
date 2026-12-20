@@ -1,6 +1,7 @@
 // The host's room: takes intents from players, steps the world, makes snapshots. No socket
 // (note 53). The socket in src/net/ feeds `receive` and sends what `drain` returns.
 // Free of Phaser and the DOM.
+import { pickRunner, type HerdRow } from "./herd-sync";
 import { LOCAL_PLAYER, type PlayerId } from "./players";
 import type {
   ClientMsg,
@@ -98,7 +99,15 @@ interface Member {
   out: ServerMsg[];
 }
 
+/** The latest rows of one map's herd, and the player who sent them (note 140 A4e). */
+interface HerdKept {
+  rows: HerdRow[];
+  by: PlayerId;
+}
+
 export class Room {
+  /** The herd of each map somebody stands on, as its runner last sent it. Never saved, never part of the world. */
+  private readonly herds = new Map<string, HerdKept>();
   private readonly members = new Map<PlayerId, Member>();
   private nextNum = 2;
   private tickNo = 0;
@@ -142,6 +151,19 @@ export class Room {
     return [...this.members.values()]
       .filter((m) => m.connected)
       .map((m) => m.id);
+  }
+
+  /** Who runs the herd of `map` now: the host if there, else the lowest numbered connected player there. */
+  herdRunner(map: string): PlayerId | undefined {
+    return pickRunner(
+      map,
+      [...this.members.values()].filter((m) => m.connected),
+    );
+  }
+
+  /** The latest row the runner sent for an animal of `map`, in pixels, if any (the stroke distance check). */
+  herdRow(map: string, id: number): HerdRow | undefined {
+    return this.herds.get(map)?.rows.find((r) => r[0] === id);
   }
 
   position(id: PlayerId): { x: number; y: number; map: string } | undefined {
@@ -246,6 +268,27 @@ export class Room {
           });
         break;
       }
+      case "herd": {
+        // Only the runner of the map, standing on it. A player just replaced as runner (the host came back, a lower
+        // number came in) sends its rows once more with `hand`, so the new runner starts from them.
+        const ok =
+          m.map === msg.map &&
+          (this.herdRunner(msg.map) === id || msg.hand === true);
+        if (!ok) break;
+        this.herds.set(msg.map, { rows: msg.rows, by: id });
+        for (const o of this.members.values())
+          if (o.connected && o.id !== id && o.map === msg.map)
+            o.out.push({ t: "herd", map: msg.map, rows: msg.rows });
+        break;
+      }
+      case "herdask": {
+        const runner = this.herdRunner(msg.map);
+        if (m.map !== msg.map || !runner || runner === id) break;
+        this.members
+          .get(runner)
+          ?.out.push({ t: "herdask", map: msg.map, from: id, ask: msg.ask });
+        break;
+      }
       case "away":
         m.away = msg.away;
         break;
@@ -289,6 +332,9 @@ export class Room {
       at.y = p.y;
     }
     for (const n of this.world.takeNotices?.() ?? []) this.deliver(n);
+    for (const map of this.herds.keys())
+      if (![...this.members.values()].some((o) => o.connected && o.map === map))
+        this.herds.delete(map);
     const day = this.world.day();
     if (day !== this.lastDay) {
       this.lastDay = day;

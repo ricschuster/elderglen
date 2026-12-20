@@ -46,6 +46,10 @@ Changes the care rules of note 23 (the per-animal Let out goes, the animal gate 
    cancelling and trying again rolls anew. This settles the proposal in ruling 3 for bought animals.
 10. **Morning walk out (Stardew, from the reference shots; owner, 2026-12-20).** With the gate open
     on a fair day the animals come out one after another over the first game hour, from 6 am.
+11. **Animals block the player (owner, 2026-12-20).** A farm animal is solid to the player where it
+    stands, indoors and out, and so is the pet. Pushing against one for a moment moves it aside.
+    With nowhere to go it lets the player through, so no one is trapped (proposed, not objected).
+    An animal never steps onto a player's tile. Stardew unchecked.
 
 ## Proposed with the rulings (not objected)
 
@@ -682,3 +686,166 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
 - Judgement calls: the guest's Action line is predicted, not sent back (an intent answer is only a refusal
   reason); the clock tick catches up from the last mark, so a gate opened mid-hour does not lose steps to tool
   minutes; a festival keeps the animals still while time stands still, and they catch up on leaving.
+
+## Built: A4a sheets in game (2026-12-20)
+
+- **Export:** `animals()` in `scripts/art/export_glimpse.py` writes `art/animals/<sheet>/animal-<sheet>.png`
+  and `.json` for the 15 sources, once, base palette, failing loudly on a wrong size (64 by 80 or 128 by
+  160). Keys `animal-<sheet>-<pose>`, poses in sheet order: `down-0..3`, `right-0..3`, `up-0..3`,
+  `graze-down-0/1`, `graze-right-0/1`, `sleep-0/1`, `spare-0/1`. The json carries the `wool` ramp tones.
+- **Painter:** `src/scenes/art-animal.ts`. `animalTexture(scene, animal)` returns the key of a cached
+  canvas `animal-<sheet>-<coat>` (painted on demand, coat on the `wool` ramp, a bad coat wraps) with the
+  frame names above minus the `animal-<sheet>-` prefix. `animalSheetTexture(scene, sheet, coat)` and
+  `animalCell(sheet)` (16 or 32) are there for the wandering package. Left is `setFlipX`.
+- **Sheet choice:** `animalSheet(animal)` in `src/core/animals.ts` (tested in `tests/animalsheet.test.ts`):
+  `<species>-young` below `GROW_DAYS`, `sheep-shorn` for a grown sheep with `shorn`, else the species.
+  I added one optional saved field, `Animal.shorn` (set when a sheep's wool is taken in `collect`,
+  cleared when it makes wool again, absent on old saves), because `lay` restarts at 0 after wool is
+  taken and is also 0 for a sheep that never grew wool, so the two cannot be told apart from the old fields.
+- **Indoors:** `drawCoopInside` shows `down-0` (or a flipped `right-0` on odd columns) by day and `sleep-0`
+  at night (`petNight`, now exported from `farm-pet.ts`), at the slot, ground shadow sized to the cell.
+  Animals with `outside` are no longer drawn indoors (they were before). Sprite depth is `sortDepth`.
+  The room redraws on state change, so a night that begins while standing in the room shows at the next
+  redraw (A4b's per-frame wandering will own this).
+- **Removed:** the placeholder farm animal grids and `animalKey`; `art-animals.ts` keeps only the horse `steed`.
+- **Look:** `scripts/playtest/animals-look.mjs <dir>` fills the coop and barn through the state and saves
+  day and night shots; the review image is `art-source/build/review/a4a-ingame.png` (git-ignored).
+- **Leftover (closed in A4d):** `animalSlots` still lists out animals, which let an out animal be petted
+  at its empty slot from the bench; A4d refuses that (the animal is petted where it stands).
+
+## Built: A4b wandering (2026-12-20)
+
+- **Files:** `src/core/animal-wander.ts` (pure choices with an injected random: speed, walk frame pace, reach,
+  rest or graze, target picking, spreading a herd over reachable ground; `tests/animalwander.test.ts`) and
+  `src/scenes/farm-animals.ts` (one actor per animal in sight, `farm.animalHerd`, synced beside `syncPet`).
+  `drawCoopInside` now draws only the furniture.
+- **Never saved:** the actors keep their own clock (`herd.t`, advanced by `dt`), tile routes, rests and fades. The
+  rules state is only read.
+- **Outside:** an animal with `outside` turns up at its building's gate (the middle gate tile) and fades in
+  walking out; on entering the map or loading, out animals are spread over open ground within 9 tiles of the gate
+  (a flood fill, one to a tile). It walks to a tile 3 to 11 tiles off (young 2 to 6), rests or grazes 2 to 10 s,
+  repeats. Blocked means `tileBlocked`, any crop, an exit, the player's tile and other animals. The next tile is
+  checked at every tile centre; a change re-plans after a short pause. An animal standing where a crop is planted
+  steps off at once. When `outside` turns false it walks home (1.5 times faster when over 12 tiles away) and fades
+  at the gate; with no route it fades after 5 s or when off screen. Out at night (shut gate) it stops at the next
+  tile and sleeps.
+- **Inside:** animals wander the floor by day (never the walls, services, door tile, other animals' slots as
+  targets) and at night walk to their own slot and sleep, also when night falls with the player in the room. An
+  animal that goes out walks to the door and fades; one that comes in fades in at the door. The product mark
+  follows the animal.
+- **Barn size:** a 32 cell animal needs both side tiles free of walls (and of other animals when choosing a
+  target), except on its slot. This keeps bodies off walls in the rooms; outside the same rule picks resting
+  spots, paths may still pass close to a fence.
+- **Cost:** at most one search a frame across the herd (wander limit 300, home 2500 expanded tiles), and a
+  per-frame memo of tile checks.
+- **Frozen herd, fixed:** an animal on a newly sown crop tile found no normal route, asked again every frame and
+  used up the one search a frame, so the rest of the herd stood still. Now it takes the shortest way back to open
+  ground (`wayOff`; it may cross crops, never anything solid), waits 2 s when there is none, and whoever searched
+  goes to the back of the queue. A failed search for a wandering spot tries again after 0.5 to 1.5 s.
+  Outside, a barn animal's route may cross any open tile; only the spots it stops at need both sides clear (it
+  was stuck for good in the two tile lane between the coop and the barn).
+  `scripts/playtest/animals-look.mjs` reports the longest any animal stood still (`longestStillS`).
+- **For A4c and A4d:** `animalAtTile(farm, x, y)` gives the animal on a tile, `animalTileOf(farm, id)` its tile,
+  `moveAnimalAside(farm, id, fromTile)` steps it one tile away (false means nowhere to go or mid-step, so the
+  player passes). `farm.animalHerd.actors` holds position and mode.
+- **Leftovers:** a guest ran its own wandering until A4e (built, see "Built: A4e"). The `animalSlots` blocking in `core/blocking.ts` is gone
+  (A4c); nothing else relied on it (furniture is not placed in the coop or barn).
+
+## Built: A4c animals and the pet block the player (2026-12-20)
+
+- **Files:** `src/core/creature-block.ts` (pure push rule, `tests/creature-block.test.ts`),
+  `src/scenes/farm-creatures.ts` (the one call `walkAmongCreatures` that `FarmScene` makes in place of its
+  `move` loop, plus `creatureTileTest` for tap routes and `creatureWaiting`), `moveAnimalAside` and
+  `animalTiles` in `farm-animals.ts`, `movePetAside` and `petTiles` in `farm-pet.ts`.
+- **Solid where it stands:** an animal holds its current tile and, while walking between tile centres, the
+  next one; the pet likewise. Creatures are never added to `farm.tileBlocked` (the animals call it). A tile the
+  player's feet box already overlaps at the start of the frame never blocks.
+- **Push rule:** the move that a creature tile refuses names the creature in the way. Under 0.3 s it blocks;
+  at 0.3 s it is asked to step aside (`ok`, `moving`, `stuck`). `stuck` passes the player at once; `moving`
+  (walking, going home, fading in) is waited for; in all at most 1 s, then the player passes that creature until
+  the body has entered and left its tiles (or 1.5 s without entering). A fading-out animal does not block.
+- **Stepping aside:** one tile to a side of the push, straight ahead only when both sides are taken (`asideTiles`). A resting animal rests again; an
+  outdoor sleeper sleeps again; an indoor night sleeper waits 4 s at the new spot, then walks back to its slot
+  (never onto the player's tile). The pet does the same, also sitting or sleeping in the house (it stays at the
+  new spot).
+- **Pet and the player's tile:** the pet turns back to its tile centre if its next tile becomes the player's.
+- **Tap routes:** `planAt` first plans round creature tiles and falls back to the plain route; the push rule runs
+  for tap walking too, and the tap walker's 0.6 s give up timer does not run while a push waits.
+- **Look script:** `scripts/playtest/animals-block.mjs`.
+
+## Built: A4d petting where it stands (2026-12-20)
+
+- **Action and tap:** `animalAction(farm, front)` in `src/scenes/farm-animals.ts`, called in `FarmScene.action()`
+  right after `petAction` and before services. An animal counts when it, or the tile it is stepping to, is the
+  faced tile; with the player within a tile, an animal beside the faced tile also counts, but only when that
+  faced tile holds no service and no ripe crop (so an animal never steals a shop counter or a harvest). A tap
+  on an animal's tile is a hand target in `tapHand` (never till, chop or place). It walks beside the animal and,
+  on arrival, pets it only if it is now within a tile of the player (it moved on: nothing happens, no tool swing).
+- **Effect:** `pet(g, id)`, once a day each. First time: the heart over the animal, `animal.pet` then the
+  species cue 180 ms later, and one line in `farm.message` with its name. Again: a short other line, no heart.
+  No speech box (it pauses the farm and there can be 24 animals).
+- **The animal:** a wandering animal stops where it is and stands 3 s facing the player; mid-step it finishes
+  the step first (`hold`). A sleeper is petted and keeps sleeping. One heading home does not stop.
+- **A tapped animal waits:** it finishes its step and stands still until the player can be there (2 s and 0.3 s a
+  tile), so a tap does not chase it. One on its way home or asleep is not changed.
+- **A tap on its body counts:** a finger anywhere on the drawn animal means that animal (`animalIdAtPoint`), not only
+  the tile at its feet; before this a near miss tilled the ground beside it. A villager, the pet, a ripe crop, forage or a service on
+  the tapped tile still wins.
+- **Bench:** `animal-pet` is refused with "It is outside." for an animal that is out, and `CoopScene` shows no
+  Pet button for it (Take and Name stay).
+- **Guest:** intent `animal-stroke` (`id`, `map`). The host takes an out animal on a farm map and a home animal
+  on its own building's floor, and the sender must stand on that map (`strokeGate`). The host could not check
+  distance until A4e; it now does (see "Built: A4e").
+- **Look script:** `scripts/playtest/animals-block.mjs` cases i, j, k (Action on an out cow, finger taps on 8
+  animals on the farm, a tap in the barn by day and on a sleeper at night). Review image `a4d-pet.png`.
+
+## Design: A4e two players see the same animals (2026-12-20)
+
+- **One runner per map:** the host when they stand on the map, else the connected guest there with the lowest
+  player number (p2 before p10). Every client works it out from the positions it already has. Only the runner
+  wanders the herd; the host alone cannot, because the herd needs the map's scene.
+- **Sharing:** the runner sends compact rows (id, x, y, facing, mode, graze) about 5 times a second while anyone
+  else is on the map. The Room takes them only from that map's runner, keeps the latest, and sends them to the
+  other players on the map. Followers draw them a little in the past and blended, as other players are.
+- **Handover:** the next runner starts its herd from the last known rows, so nothing jumps. A player entering a
+  map that someone runs waits for the rows instead of spreading its own herd.
+- **Pushing and tapping:** a follower asks the runner to move an animal aside or make it wait. The push rule's
+  limits stay, so a lost message never traps a player.
+- **Everyone counts:** animals keep off every player on the map, not only the runner.
+- **Petting:** the host refuses a stroke from a guest far from the animal's latest row (lenient by a few tiles);
+  with no rows known it checks only the map, as before.
+- **Never saved.** With one player nothing is sent and nothing changes. The pet is not part of this step.
+
+## Built: A4e two players (2026-12-20)
+
+- **Files:** `src/core/herd-sync.ts` (runner choice, `HerdRow`, validation, blend, `HerdBuffer`),
+  `src/net/herdlink.ts` (one `HerdLink` per session, the same API on `HostSession` and `GuestSession`: `isRunner`,
+  `send`, `sample`, `ask`, `takeAsks`, `drop`), `src/scenes/farm-animals-net.ts` (role, follower placing, handover,
+  asks), `Room` (`herdRunner`, `herdRow`, relay), `strokeGate` in `roomworld.ts`. Tests: `tests/herd-sync.test.ts`
+  and a case in `tests/session.test.ts`. Look script: `scripts/playtest/animals-two.mjs` (two pages in one browser
+  bridged through an injected pipe and a stand-in WebSocket), picture `a4e-two.png`.
+- **Messages (PROTOCOL_VERSION 2):** client `herd` (`map`, `rows`, optional `hand`) and `herdask` (`map`, `ask`:
+  `aside` with the player's tile, or `wait` with ms, capped at 15 s); server `herd` and `herdask` (with `from`). Not
+  intents: they never touch `GameState`. Rows are `[id, x, y, face, mode, graze]` in pixels, 64 at most, about 5 a
+  second, only while someone else is on the map.
+- **Runner and followers:** as designed. A follower keeps creating and removing actors from the rules state and
+  places each from the rows blended 260 ms in the past; `animalTiles` gives its tile and the newest row's tile while
+  it walks. `moveAnimalAside` and `settleAnimal` send an ask (at most one per animal and kind per 0.5 s);
+  `moveAnimalAside` answers "moving", so the push rule's 1 s limit lets the player through if nothing comes back.
+  Animals keep off every player on the map (tiles and feet boxes).
+- **Handover:** a player who becomes runner goes on from where its actors are drawn, each walking to the middle of
+  its tile (no jump). A player who comes to a map others stand on waits up to 2 s for rows before spreading its own.
+- **Judgement call, the `hand` flag:** the old runner stops sending the moment another player outranks it, and a
+  runner alone on a map sends nothing, so the returning host would have no rows. The replaced runner therefore sends
+  its rows once more with `hand`; the Room takes that from any player standing on the map (not only the runner) and
+  relays it. The Room clears a map's rows when nobody stands on it.
+- **Stroke distance:** `strokeGate` refuses a stroke more than 5 tiles (80 px) from the animal's latest row; no row
+  known, the map check only, as before.
+- **`Animal.outside` on a guest:** the guest's farm copy did not follow the host's `passAnimalTime` during the day
+  (it only changed at a night or through an applied gate intent). Fixed small: a guest runs `passAnimalTime` over the
+  minutes its clock follows (`FarmScene.syncNet`); the step is deterministic, and the next night's `farm` message
+  overwrites the copy anyway.
+- **Look results:** cases a to e pass (gap 7 px at most, handovers under 2 px a frame, a guest push and a pet).
+  The picture's two pages have different zoom (only the host's page set `worldZoom`).
+- **Not done:** the pet is not shared (as designed). Two players who enter the same map in the same instant and are
+  both lower than the incumbent rely on the 2 s wait.

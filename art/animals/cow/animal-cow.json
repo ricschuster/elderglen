@@ -1,0 +1,27 @@
+{
+  "cell": [32, 32],
+  "names": [
+    "animal-cow-down-0",
+    "animal-cow-down-1",
+    "animal-cow-down-2",
+    "animal-cow-down-3",
+    "animal-cow-right-0",
+    "animal-cow-right-1",
+    "animal-cow-right-2",
+    "animal-cow-right-3",
+    "animal-cow-up-0",
+    "animal-cow-up-1",
+    "animal-cow-up-2",
+    "animal-cow-up-3",
+    "animal-cow-graze-down-0",
+    "animal-cow-graze-down-1",
+    "animal-cow-graze-right-0",
+    "animal-cow-graze-right-1",
+    "animal-cow-sleep-0",
+    "animal-cow-sleep-1",
+    "animal-cow-spare-0",
+    "animal-cow-spare-1"
+  ],
+  "ramp": "o",
+  "tones": ["#332433", "#523c47", "#735e5a", "#948276", "#b5a796", "#d6cbb4"]
+}

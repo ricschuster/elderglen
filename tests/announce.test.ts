@@ -24,7 +24,7 @@ describe("announcements", () => {
     expect(parseAnnounce(encodeAnnounce(a), "192.168.1.70", 5)).toEqual({
       ...a,
       host: "192.168.1.70",
-      version: 1,
+      version: 2,
       seen: 5,
     });
   });
@@ -108,7 +108,7 @@ describe("discovery over UDP (loopback)", () => {
       port: host.port,
       players: 1,
       maxPlayers: 8,
-      version: 1,
+      version: 2,
     });
 
     // A join is announced at once, not after the next interval.

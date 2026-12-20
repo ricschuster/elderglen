@@ -3,7 +3,14 @@
 // tool tiers, wallet and energy. Free of Phaser and the DOM.
 import * as actions from "./actions";
 import { resolveAction, resolveUse } from "./interact";
-import { gateAt } from "./animals";
+import {
+  BARN_MAP,
+  COOP_MAP,
+  gateAt,
+  pet as petAnimal,
+  SPECIES,
+} from "./animals";
+import { isFarmMap } from "./farmtypes";
 import { jobDone } from "./machines";
 import { pondCovering } from "./pond";
 import { cropOfSeed, itemById } from "./items";
@@ -215,6 +222,23 @@ function applyOn(
       if (!gateAt(g, ctx.mapId, x, y)) return "no gate here";
       const r = resolveAction(g, by, ctx, { kind: "empty" }, { x, y });
       return r.kind === "message" ? undefined : "cannot do that here";
+    }
+    case "animal-stroke": {
+      // Petting an animal where it stands (note 140 A4d): the same once-a-day pet as the bench. The
+      // intent names the map the sender is on; an animal that is out is stroked on the farm, one at
+      // home on its own building's floor. The host cannot check distance: where an animal wanders is
+      // drawing only until A4e, so it does not know where the animal stands.
+      const { id, map } = intent;
+      if (!isTile(id) || typeof map !== "string") return "bad animal-stroke";
+      const an = g.animals.animals.find((a) => a.id === id);
+      if (!an) return "No such animal.";
+      const here = an.outside
+        ? isFarmMap(map)
+        : map ===
+          (SPECIES[an.species].building === "coop" ? COOP_MAP : BARN_MAP);
+      if (!here) return an.outside ? "It is outside." : "It is not here.";
+      petAnimal(g, an.id);
+      return undefined;
     }
     case "buy": {
       const { id, n, stock } = intent;

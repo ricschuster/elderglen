@@ -7,6 +7,13 @@ import type { Rock } from "./rocks";
 import type { PlayerId, PlayerSave } from "./players";
 import type { Spot } from "./forage";
 import type { GateView } from "./festivalgate";
+import {
+  clampAsk,
+  validAsk,
+  validRows,
+  type HerdAsk,
+  type HerdRow,
+} from "./herd-sync";
 
 /** A change to the shared world, as the guest asks for it. The world adapter gives `kind` meaning. */
 export interface Intent {
@@ -52,13 +59,20 @@ export type ClientMsg =
   | PosMsg
   | { t: "intent"; seq: number; intent: Intent }
   | { t: "away"; away: boolean }
+  /**
+   * The herd of a map as its runner has it (note 140 A4e): not an intent, never touches the world. `hand` marks the
+   * last rows of a runner who has just been replaced, so the new one starts from them.
+   */
+  | { t: "herd"; map: string; rows: HerdRow[]; hand?: boolean }
+  /** A follower asks the runner of a map to move an animal aside or hold it still (note 140 A4e). */
+  | { t: "herdask"; map: string; ask: HerdAsk }
   | { t: "leave" };
 
 /** One player in a snapshot tick: x, y, ts, map, dir, pass. */
 export type PosRow = [number, number, number, string, number, PlayerId[]];
 
-/** Protocol version shown in the game list; bump when the messages change shape. */
-export const PROTOCOL_VERSION = 1;
+/** Protocol version shown in the game list; bump when the messages change shape. 2: herd rows and asks (note 140 A4e). */
+export const PROTOCOL_VERSION = 2;
 
 export type ServerMsg =
   | {
@@ -131,6 +145,10 @@ export type ServerMsg =
   | { t: "festival"; view: FestivalView }
   /** A line the host has for one player about a festival result (a prize, a winner). */
   | { t: "fline"; text: string }
+  /** The herd of a map from its runner, to the other players on the map (note 140 A4e). */
+  | { t: "herd"; map: string; rows: HerdRow[] }
+  /** A follower's ask for an animal, to the runner of the map (note 140 A4e). */
+  | { t: "herdask"; map: string; from: PlayerId; ask: HerdAsk }
   /** The join was turned down; the host then closes the socket. */
   | { t: "refused"; reason: "full" | "in-use" | "no-free-cabin" };
 
@@ -209,6 +227,16 @@ export function decodeClient(text: string): ClientMsg | undefined {
         o.intent !== null &&
         typeof (o.intent as Intent).kind === "string"
         ? (m as ClientMsg)
+        : undefined;
+    case "herd":
+      return typeof o.map === "string" &&
+        validRows(o.rows) &&
+        (o.hand === undefined || typeof o.hand === "boolean")
+        ? (m as ClientMsg)
+        : undefined;
+    case "herdask":
+      return typeof o.map === "string" && validAsk(o.ask)
+        ? ({ ...o, ask: clampAsk(o.ask) } as ClientMsg)
         : undefined;
     case "away":
       return typeof o.away === "boolean" ? (m as ClientMsg) : undefined;

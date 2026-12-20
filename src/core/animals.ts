@@ -457,6 +457,8 @@ export interface Animal {
   bonus?: Quality;
   /** What the waiting product is (an item id without quality). Absent means the species' own. */
   item?: string;
+  /** A sheep whose wool was taken and has not grown back (note 140 A4a): drawn shorn. Absent is not shorn. */
+  shorn?: boolean;
 }
 
 export interface CoopBuild {
@@ -680,6 +682,7 @@ export function loadAnimals(raw: unknown): AnimalsState {
         item: a.item === FEATHER && species === "duck" ? FEATHER : undefined,
         product: quality(a.product),
         bonus: species === "sheep" ? quality(a.bonus) : undefined,
+        shorn: species === "sheep" && a.shorn === true ? true : undefined,
       });
     }
   // A save with no gates opens a building's gate if any of its animals was out (note 140).
@@ -1060,6 +1063,18 @@ export function barnBlocks(
 
 export function isAdult(a: Animal): boolean {
   return a.age >= GROW_DAYS;
+}
+
+/**
+ * Which art sheet an animal shows (note 140 A4a): `<species>`, `<species>-young` below `GROW_DAYS`,
+ * and `sheep-shorn` for a grown sheep from when its wool is taken until wool is ready again.
+ * `lay` cannot tell a shorn sheep from one that never grew wool, so `Animal.shorn` is saved.
+ */
+export function animalSheet(
+  a: Pick<Animal, "species" | "age" | "shorn">,
+): string {
+  if (a.age < GROW_DAYS) return `${a.species}-young`;
+  return a.species === "sheep" && a.shorn === true ? "sheep-shorn" : a.species;
 }
 
 /** Hearts shown on an animal's card, 0 to 5. */
@@ -1443,6 +1458,7 @@ export function collect(
     item = withQuality(a.item ?? SPECIES[a.species].item, a.product);
     if (!g.inventory.add(item)) return { problem: "Your pack is full." };
     a.product = undefined;
+    if (a.species === "sheep" && item.startsWith("wool")) a.shorn = true;
   }
   let also: string | undefined;
   if (a.bonus) {
@@ -1586,6 +1602,7 @@ export function endDay(g: GameState, random: () => number): AnimalNews {
               ? FEATHER
               : undefined;
           a.lay = 0;
+          a.shorn = undefined;
           if (info.building === "barn") news.barn += 1;
           else news.eggs += 1;
           // A well kept sheep may leave Moonwool beside its wool.
