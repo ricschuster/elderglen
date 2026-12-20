@@ -41,6 +41,18 @@ import { audio } from "../audio/engine";
 import { animalCue } from "../core/audio";
 import { tapPick } from "../core/tapuse";
 import { GuestSession } from "../net/session";
+import {
+  askRunner,
+  becomeFollower,
+  becomeRunner,
+  herdRole,
+  placeFromRows,
+  runAsks,
+  sendHerd,
+  updateFollower,
+  waitingForRows,
+  type HerdRole,
+} from "./farm-animals-net";
 import { sortDepth } from "./depth";
 import { FollowShadow } from "./shadows";
 import type { FarmScene } from "./FarmScene";
@@ -105,6 +117,15 @@ export interface AnimalHerd {
   freeMemo: Map<number, boolean>;
   occupied: Map<number, number>;
   player: Pt;
+  /** Feet of the other players on this map, and the tiles they stand on (A4e): animals keep off them too. */
+  others: Pt[];
+  otherTiles: Set<number>;
+  /** Who wanders this herd: nobody in single player ("solo"), the runner, or a follower who draws the runner's rows (A4e). */
+  role: HerdRole;
+  /** The actors have been made (a herd waits for the runner's rows first when others are on the map). */
+  spawned: boolean;
+  /** When each ask went to the runner (ms, real time), so a push does not flood it. */
+  askAt: Map<number, number>;
 }
 
 const SEARCHES_PER_FRAME = 1;
@@ -112,10 +133,10 @@ const SEARCHES_PER_FRAME = 1;
 const PET_REST_MS = 3000;
 const WANDER_LIMIT = 300;
 const HOME_LIMIT = 2500;
-const FADE_MS = 600;
-const key = (x: number, y: number): number => y * 4096 + x;
+export const FADE_MS = 600;
+export const key = (x: number, y: number): number => y * 4096 + x;
 
-function tileAt(ts: number, x: number, y: number): Tile {
+export function tileAt(ts: number, x: number, y: number): Tile {
   return { x: Math.floor(x / ts), y: Math.floor((y - 1) / ts) };
 }
 
@@ -212,7 +233,7 @@ function slotTile(farm: FarmScene, id: number): Tile | undefined {
   return s ? { x: s.x, y: s.y } : undefined;
 }
 
-function pxOf(ts: number, t: Tile): Pt {
+export function pxOf(ts: number, t: Tile): Pt {
   return { x: (t.x + 0.5) * ts, y: (t.y + 1) * ts - 1 };
 }
 
@@ -287,6 +308,11 @@ function newHerd(farm: FarmScene, random: () => number): AnimalHerd {
     freeMemo: new Map(),
     occupied: new Map(),
     player: { x: -1, y: -1 },
+    others: [],
+    otherTiles: new Set(),
+    role: "solo",
+    spawned: false,
+    askAt: new Map(),
   };
   farm.events.once("shutdown", () => {
     if (farm.animalHerd === herd) farm.animalHerd = undefined;
@@ -312,7 +338,7 @@ function inSight(farm: FarmScene): Animal[] {
 
 function spawnOutside(farm: FarmScene, h: AnimalHerd, list: Animal[]): void {
   const ppl = (x: number, y: number): boolean =>
-    free(farm, h, x, y) && !(x === h.player.x && y === h.player.y);
+    free(farm, h, x, y) && !playerTile(h, x, y);
   for (const b of ["coop", "barn"] as const) {
     const g = gateOf(farm, b);
     const mine = list.filter((a) => SPECIES[a.species].building === b);
@@ -367,7 +393,7 @@ function spawnIndoor(farm: FarmScene, h: AnimalHerd, an: Animal): void {
   h.actors.set(an.id, a);
 }
 
-function actorTile(farm: FarmScene, a: AnimalActor): Tile {
+export function actorTile(farm: FarmScene, a: AnimalActor): Tile {
   return tileAt(farm.map.tileSize, a.x, a.y);
 }
 
@@ -379,12 +405,19 @@ function stepOk(
 ): boolean {
   if (a.leaving ? solid(farm, h, t.x, t.y) : !passes(farm, h, a, t.x, t.y))
     return false;
-  if (t.x === h.player.x && t.y === h.player.y) return false;
-  // Nor onto a tile the player's feet box touches: the player is not held back by a tile it overlaps.
+  if (playerTile(h, t.x, t.y)) return false;
+  // Nor onto a tile a player's feet box touches: the player is not held back by a tile it overlaps.
   if (boxOverlaps(farm.pos, PLAYER, farm.map.tileSize, t.x, t.y)) return false;
+  for (const o of h.others)
+    if (boxOverlaps(o, PLAYER, farm.map.tileSize, t.x, t.y)) return false;
   if (a.purpose === "slot") return true;
   const o = h.occupied.get(key(t.x, t.y));
   return o === undefined || o === a.id;
+}
+
+/** A tile a player (this one or another on the map) stands on. */
+function playerTile(h: AnimalHerd, x: number, y: number): boolean {
+  return (x === h.player.x && y === h.player.y) || h.otherTiles.has(key(x, y));
 }
 
 function toPoints(farm: FarmScene, tiles: Tile[]): Pt[] {
@@ -425,13 +458,13 @@ function plan(
     blocked: (x: number, y: number): boolean =>
       !(allow && allow.x === x && allow.y === y) &&
       (!passes(farm, h, a, x, y) ||
-        (x === h.player.x && y === h.player.y) ||
+        playerTile(h, x, y) ||
         (a.purpose !== "slot" && (h.occupied.get(key(x, y)) ?? a.id) !== a.id)),
   });
   // A crop was sown (or a thing placed) under it: the shortest way back to open ground.
   if (!h.indoor && a.purpose === "wander" && !free(farm, h, from.x, from.y)) {
     const taken = (x: number, y: number): boolean =>
-      (x === h.player.x && y === h.player.y) || h.occupied.has(key(x, y));
+      playerTile(h, x, y) || h.occupied.has(key(x, y));
     const path = wayOff(
       from,
       (x, y) => !solid(farm, h, x, y) && !taken(x, y),
@@ -471,7 +504,7 @@ function plan(
           a.cell >= 32 &&
           (h.occupied.has(key(x - 1, y)) || h.occupied.has(key(x + 1, y)))
         ) &&
-        !(x === h.player.x && y === h.player.y) &&
+        !playerTile(h, x, y) &&
         !slots?.has(key(x, y)),
       reach.min,
       reach.max,
@@ -737,7 +770,6 @@ export function syncAnimals(
     h = undefined;
   }
   if (!sight) return;
-  const fresh = !h;
   if (!h) h = farm.animalHerd = newHerd(farm, random);
   h.t += dt * 1000;
   h.searches = 0;
@@ -746,13 +778,26 @@ export function syncAnimals(
   h.occupied.clear();
   const me = farm.hereTile();
   h.player = { x: me.x, y: me.y };
+  // Two players (A4e): one per map runs the herd, the others draw its rows; nobody spawns before the rows are here.
+  const was = h.role;
+  h.role = herdRole(farm, h);
+  if (waitingForRows(farm, h)) return;
   const byId = new Map(farm.state.animals.animals.map((a) => [a.id, a]));
   const want = inSight(farm);
   const wantIds = new Set(want.map((a) => a.id));
-  if (fresh) {
+  if (!h.spawned) {
+    h.spawned = true;
     if (h.indoor) for (const an of want) spawnIndoor(farm, h, an);
     else spawnOutside(farm, h, want);
+    if (placeFromRows(farm, h) && h.role === "runner") becomeRunner(farm, h);
   } else {
+    if (was !== h.role && was !== "solo") {
+      if (h.role === "runner") becomeRunner(farm, h);
+      else if (was === "runner") {
+        becomeFollower(h);
+        sendHerd(farm, h, true);
+      }
+    }
     for (const an of want) {
       if (h.actors.has(an.id)) continue;
       const was = h.seen.get(an.id);
@@ -765,6 +810,14 @@ export function syncAnimals(
     const t = actorTile(farm, a);
     h.occupied.set(key(t.x, t.y), a.id);
   }
+  if (h.role === "runner") {
+    farm.net?.herd.drop(h.map);
+    runAsks(farm);
+  }
+  const rows =
+    h.role === "follower"
+      ? farm.net?.herd.sample(h.map, performance.now())
+      : undefined;
   for (const [id, a] of [...h.actors]) {
     const an = byId.get(id);
     // Sold or removed: gone at once. An animal not in sight any more walks home first.
@@ -773,7 +826,10 @@ export function syncAnimals(
       h.actors.delete(id);
       continue;
     }
-    const keep = update(farm, h, a, an, wantIds.has(id), dt);
+    const keep =
+      h.role === "follower"
+        ? updateFollower(farm, h, a, wantIds.has(id), dt, rows)
+        : update(farm, h, a, an, wantIds.has(id), dt);
     if (!keep) {
       destroyActor(a);
       h.actors.delete(id);
@@ -781,6 +837,7 @@ export function syncAnimals(
     }
     draw(farm, h, a, an);
   }
+  if (h.role === "runner") sendHerd(farm, h, false);
 }
 
 /** The animal standing on a tile of this map, if any (for A4c blocking and A4d petting). */
@@ -841,6 +898,11 @@ export function moveAnimalAside(
   const h = farm.animalHerd;
   const a = h?.actors.get(id);
   if (!h || !a) return "stuck";
+  // A follower cannot move it: it asks the runner, and the push rule's limit lets the player through if nothing comes.
+  if (h.role === "follower") {
+    askRunner(farm, h, id, { kind: "aside", id, x: from.x, y: from.y });
+    return "moving";
+  }
   if (a.committed || a.purpose === "home" || a.fade !== 0) return "moving";
   if (a.mode === "walk" && a.route.length > 0) return "moving";
   const at = actorTile(farm, a);
@@ -929,6 +991,10 @@ export function settleAnimal(
 ): void {
   const h = farm.animalHerd;
   const a = h?.actors.get(id);
+  if (h && a && h.role === "follower") {
+    askRunner(farm, h, id, { kind: "wait", id, ms });
+    return;
+  }
   if (!h || !a || a.mode === "sleep" || a.purpose !== "wander" || a.fade !== 0)
     return;
   if (a.committed) {

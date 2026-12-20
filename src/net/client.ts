@@ -1,5 +1,6 @@
 // The guest's side of the socket: speaks the protocol to a NodeHost. Uses the standard
 // WebSocket, so it runs in a browser, in Capacitor and in Node 22 (the headless guest).
+import type { HerdAsk, HerdRow } from "../core/herd-sync";
 import type { PlayerId } from "../core/players";
 import {
   encode,
@@ -165,6 +166,16 @@ export class GuestClient {
     const seq = this.seq++;
     this.send({ t: "intent", seq, intent });
     return seq;
+  }
+
+  /** Send the herd rows of a map this guest runs (note 140 A4e). */
+  sendHerd(map: string, rows: HerdRow[], hand = false): void {
+    this.send(hand ? { t: "herd", map, rows, hand } : { t: "herd", map, rows });
+  }
+
+  /** Ask the runner of a map about an animal (note 140 A4e). */
+  sendHerdAsk(map: string, ask: HerdAsk): void {
+    this.send({ t: "herdask", map, ask });
   }
 
   /** Tell the host this guest's combat settings changed. Sends only a change. */

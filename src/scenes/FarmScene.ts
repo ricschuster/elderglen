@@ -3633,8 +3633,16 @@ export class FarmScene extends Phaser.Scene {
       },
       performance.now(),
     );
-    if (net instanceof GuestSession && net.followDay(this.state.day.clock))
-      this.render();
+    if (net instanceof GuestSession) {
+      const { day, minutes } = this.state.day.clock;
+      if (net.followDay(this.state.day.clock)) {
+        // Animals walk out and in on the host's clock: the copy takes the same steps (A4e, they are deterministic).
+        const now = this.state.day.clock;
+        if (now.day === day && now.minutes > minutes)
+          passAnimalTime(this.state, minutes, now.minutes);
+        this.render();
+      }
+    }
     this.remote?.sync();
     if (net instanceof HostSession) {
       const night = net.world.takeHostNight();

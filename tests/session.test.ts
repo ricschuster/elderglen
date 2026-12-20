@@ -349,4 +349,44 @@ describe("guest applies the host's intents", () => {
     await until(() => why !== "");
     expect(copy.farm.plotAt(7, 7)).toBeUndefined();
   });
+
+  it("shares the herd: the host runs it, the guest draws its rows and asks it, and the guest takes over when the host leaves", async () => {
+    const { host, guest } = await pair();
+    const here = (map: string) => ({ x: 40, y: 40, map, dir: 0 });
+    let t = 1000;
+    const report = (hostMap: string, guestMap: string) => {
+      host.reportPosition(here(hostMap), t);
+      guest.reportPosition(here(guestMap), (t += POS_INTERVAL_MS + 1));
+    };
+    report("farm", "farm");
+    await until(() => host.herd.othersOn("farm") === 1);
+    await until(() => guest.herd.othersOn("farm") === 1);
+    expect(host.herd.isRunner("farm")).toBe(true);
+    expect(guest.herd.isRunner("farm")).toBe(false);
+    // The host sends rows, throttled; the guest has them.
+    const rows = (
+      x: number,
+    ): [number, number, number, number, number, number][] => [
+      [1, x, 50, 0, 1, 0],
+    ];
+    host.herd.send("farm", rows(10), 5000);
+    host.herd.send("farm", rows(11), 5050); // inside the interval: dropped
+    await until(() => guest.herd.hasRows("farm"));
+    expect(guest.herd.latest("farm")).toEqual(rows(10));
+    // The guest asks, and only the host hears.
+    guest.herd.ask("farm", { kind: "aside", id: 1, x: 2, y: 3 });
+    await until(() => host.herd.takeAsks("farm").length === 1);
+    expect(guest.herd.takeAsks("farm")).toEqual([]);
+    // The host goes to the barn: the guest runs the farm, and its rows no longer go anywhere it is not.
+    report("barn", "farm");
+    await until(() => guest.herd.isRunner("farm"));
+    expect(guest.herd.hasRows("farm")).toBe(false);
+    // The host comes back: the guest hands its rows over, the host (runner again) takes them.
+    report("farm", "farm");
+    await until(() => !guest.herd.isRunner("farm"));
+    guest.herd.send("farm", rows(20), 9000, true);
+    await until(() => host.herd.hasRows("farm"));
+    expect(host.herd.latest("farm")).toEqual(rows(20));
+    expect(host.herd.isRunner("farm")).toBe(true);
+  });
 });
