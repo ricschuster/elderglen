@@ -537,3 +537,28 @@ Review image, before over after: `art-source/build/review/a3e-sheep.png`.
   lamb's legs sit close together in the stride; the lifted far hooves are small dark blocks at 1x.
 - `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
   another material): sheep 38 + 42, shorn 8 + 58, lamb 12 + 42, fixed parts at the edge.
+
+## Built: A3e-2 pig fixes after the owner's look (2026-12-20)
+
+Two owner points ("pigs eating look like their heads fell off"; "pig walking away looks like ears are
+floating above body") and the weak spots above, fixed on `pig.png` and `pig-young.png`. Review image,
+before over after: `art-source/build/review/a3e-pig.png`.
+
+- **Graze right:** back, neck and head are one sloping mass with no line between. The head tilts
+  nose down, the ear stands at the poll and flops forward, the eye is clear below it and the snout
+  disc slants to the grass. The front legs stand 3 px (piglet 2 px) further back, so the near one
+  shows behind the jaw. Frame 1 dips ear, head and snout 1 px.
+- **Graze down:** a lit neck with shaded sides runs into the crown; the ears hang at the sides and
+  the snout is at hoof height, in front of the chest and the far legs.
+- **Back walk:** the back of the head shows above the rump with the ears growing out of its sides,
+  joined to the back by a soft shade row, in all four frames. The tail is a small curl on the rump.
+- **Piglet snout (front and graze down):** a pink disc with two nostrils and a `wool` 1 lower edge.
+- **Legs:** front and back walks have a darker far pair inside the near pair, hooves 1 row higher,
+  stepping as diagonal partners. Side strides are redrawn with diagonal pairs and no crossing legs.
+- **Sleep breath:** the whole back and its marks rise 1 px. Every cell is one connected shape (the
+  tail curls were joined only at a corner).
+- **Weak spots left:** from behind, the head sits low and wide and can read as a cap at 1x; the
+  piglet's far legs are 1 px stubs whose hooves run into the near ones in the step frames; the side
+  walk and sleep keep the dark neck line; the piglet's snout disc is soft against its coat.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): pig 9 + 80, piglet 11 + 90, fixed parts at the edge.
