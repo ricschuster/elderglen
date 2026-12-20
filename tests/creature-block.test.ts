@@ -55,6 +55,18 @@ describe("CreaturePush", () => {
     run(p, 250, 2, () => "stuck");
     expect(run(p, 100, 1, () => "stuck").has(1)).toBe(false);
   });
+  it("counts the longest wait across two creatures in turn", () => {
+    const p = new CreaturePush();
+    expect(run(p, 700, 1, () => "ok").has(1)).toBe(false);
+    expect(run(p, 200, 2, () => "ok").has(2)).toBe(false);
+    expect(run(p, 100, 2, () => "ok").has(2)).toBe(true);
+  });
+  it("starts the wait again once the player got on", () => {
+    const p = new CreaturePush();
+    run(p, 700, 1, () => "ok");
+    p.tick(50, 1, none, () => "ok", true);
+    expect(run(p, 400, 2, () => "ok").has(2)).toBe(false);
+  });
   it("keeps a passed id until the body entered and left it", () => {
     const p = new CreaturePush();
     run(p, PUSH_MS + 50, 1, () => "stuck");

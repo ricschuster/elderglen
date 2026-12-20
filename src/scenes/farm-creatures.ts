@@ -85,6 +85,7 @@ export function walkAmongCreatures(
     id === PET_ID
       ? movePetAside(farm, here, (x, y) => held.get(key(x, y)) !== undefined)
       : moveAnimalAside(farm, id, here);
-  push.tick(dtMs, pushing ? inWay : undefined, overlapping, ask);
+  const moved = pos.x !== start.x || pos.y !== start.y;
+  push.tick(dtMs, pushing ? inWay : undefined, overlapping, ask, moved);
   return pos;
 }

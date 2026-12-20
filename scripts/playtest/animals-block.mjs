@@ -583,8 +583,25 @@ for (const [where, map, outside] of !on("f")
     let worst = 0;
     let entered = 0;
     let pushes = 0;
-    let prevTiles = new Map();
     let lost = 0;
+    // The tiles the player's feet box (PLAYER, half width 5, height 6) touches at a point.
+    const boxTiles = (px, py) => {
+      const o = [];
+      for (
+        let x = Math.floor((px - 5) / 16);
+        x <= Math.floor((px + 4.999) / 16);
+        x++
+      )
+        for (
+          let y = Math.floor((py - 6) / 16);
+          y <= Math.floor((py - 0.001) / 16);
+          y++
+        )
+          o.push({ x, y });
+      return o;
+    };
+    // Each animal's committed step, so a step is judged once, on the frame it starts.
+    const stepOf = new Map();
     for (let i = 0; i < 2400; i++) {
       if (s.mapId !== mapId) {
         lost++;
@@ -614,34 +631,50 @@ for (const [where, map, outside] of !on("f")
       const before = { ...s.pos };
       st(1);
       const mv = Math.hypot(s.pos.x - before.x, s.pos.y - before.y);
-      // Stalled only when a creature is the reason: open ground ahead on the dominant axis and a creature close.
+      // Stalled only when a creature is the reason: the tiles the feet box would enter next are all open
+      // ground, and a creature holds one of them (where it stands, or the tile it is stepping to).
       const me2 = s.hereTile();
-      const ahead = (dx, dy) =>
-        T.free(me2.x + dx, me2.y + dy) ||
-        (s.map.exitAt(me2.x + dx, me2.y + dy) && false);
-      const near = T.creatureTiles().some(
-        (c) => Math.abs(c.x - me2.x) <= 1 && Math.abs(c.y - me2.y) <= 1,
+      const held = new Set();
+      for (const a of s.animalHerd.actors.values()) {
+        held.add(`${Math.floor(a.x / 16)},${Math.floor((a.y - 0.001) / 16)}`);
+        const n = a.committed && a.route[0];
+        if (n)
+          held.add(`${Math.floor(n.x / 16)},${Math.floor((n.y - 0.001) / 16)}`);
+      }
+      if (s.petActor)
+        held.add(
+          `${Math.floor(s.petActor.x / 16)},${Math.floor((s.petActor.y - 0.001) / 16)}`,
+        );
+      const nowIn = new Set(
+        boxTiles(s.pos.x, s.pos.y).map((o) => `${o.x},${o.y}`),
       );
-      const openAhead =
-        (d[0] === 0 || ahead(d[0], 0)) && (d[1] === 0 || ahead(0, d[1]));
+      const next = boxTiles(s.pos.x + d[0] * 2, s.pos.y + d[1] * 2).filter(
+        (o) => !nowIn.has(`${o.x},${o.y}`),
+      );
+      const near = next.some((o) => held.has(`${o.x},${o.y}`));
+      const openAhead = next.every((o) => T.free(o.x, o.y));
       if (mv < 0.2 * 80 * 0.05 && near && openAhead) {
         stall += 50;
         worst = Math.max(worst, stall);
       } else stall = 0;
       if (mv < 0.2 * 80 * 0.05 && near) pushes++;
-      const now = new Map();
-      for (const c of T.creatureTiles()) {
-        now.set(c.id, c);
-        const pr = prevTiles.get(c.id);
-        if (
-          pr &&
-          (pr.x !== c.x || pr.y !== c.y) &&
-          c.x === me2.x &&
-          c.y === me2.y
-        )
-          entered++;
+      // An animal steps onto the player only if it starts a step onto a tile the feet box touches. A player
+      // let through an animal (ruling 11) may follow it onto the tile it is stepping to: that is not counted.
+      for (const a of s.animalHerd.actors.values()) {
+        const n = a.committed && a.route[0];
+        const k = n ? `${n.x},${n.y}` : undefined;
+        if (k && stepOf.get(a.id) !== k) {
+          const tx = Math.floor(n.x / 16);
+          const ty = Math.floor((n.y - 0.001) / 16);
+          if (
+            [before, s.pos].every((q) =>
+              boxTiles(q.x, q.y).some((o) => o.x === tx && o.y === ty),
+            )
+          )
+            entered++;
+        }
+        stepOf.set(a.id, k);
       }
-      prevTiles = now;
     }
     s.controls.vector = () => ({ x: 0, y: 0 });
     return {
