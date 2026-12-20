@@ -9,6 +9,8 @@ import { launch, Bot, log, sleepMs, finding, findings, OUT } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+// Naming a young animal asks with a prompt; a dismissed prompt now cancels the buy (note 140), so accept it.
+p.on("dialog", (d) => d.accept().catch(() => {}));
 const farm = (fn, arg) =>
   p.evaluate(
     ([src, arg]) => {
