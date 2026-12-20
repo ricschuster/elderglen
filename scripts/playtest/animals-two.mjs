@@ -202,13 +202,28 @@ const guestStart = await guest.evaluate(async () => {
   const at = session.spawnTile();
   window.__guestSession = session;
   try {
-    window.__game.scene.start("farm", { map: "farm", entry: "start" });
+    // As the lobby does: a guest starts in their own home.
+    window.__game.scene.start("farm", { map: "farm", entry: "start", ...at });
   } catch (e) {
     return { at, err: String(e) };
   }
   return { at };
 });
 log({ guestStart });
+await sleepMs(2500);
+{
+  const home = await guest.evaluate(() => {
+    const s = window.__game.scene.getScene("farm");
+    const r = { map: s.mapId, active: window.__game.scene.isActive("farm") };
+    s.scene.restart({ map: "farm", entry: "start" });
+    return r;
+  });
+  log({
+    case: "0-guest-starts-at-home",
+    ...home,
+    pass: home.active && home.map.startsWith("house@") && !gerrs.length,
+  });
+}
 await sleepMs(2500);
 log({
   guestNow: await guest.evaluate(() => {

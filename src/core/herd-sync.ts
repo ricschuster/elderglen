@@ -7,7 +7,7 @@ import type { PlayerId } from "./players";
 /** Rows in one message at most (a barn and a coop hold far fewer). */
 export const MAX_HERD_ROWS = 64;
 /** Longest wait one ask may name, in ms. */
-export const MAX_ASK_WAIT_MS = 5000;
+export const MAX_ASK_WAIT_MS = 15000;
 /** Followers draw the rows this far behind the newest, so there are two to blend (rows come every 200 ms). */
 export const HERD_DELAY_MS = 260;
 /** Between two rows farther apart than this (pixels) there is nothing to blend: the animal appeared or was moved. */

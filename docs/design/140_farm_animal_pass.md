@@ -825,7 +825,7 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
   and a case in `tests/session.test.ts`. Look script: `scripts/playtest/animals-two.mjs` (two pages in one browser
   bridged through an injected pipe and a stand-in WebSocket), picture `a4e-two.png`.
 - **Messages (PROTOCOL_VERSION 2):** client `herd` (`map`, `rows`, optional `hand`) and `herdask` (`map`, `ask`:
-  `aside` with the player's tile, or `wait` with ms, capped at 5 s); server `herd` and `herdask` (with `from`). Not
+  `aside` with the player's tile, or `wait` with ms, capped at 15 s); server `herd` and `herdask` (with `from`). Not
   intents: they never touch `GameState`. Rows are `[id, x, y, face, mode, graze]` in pixels, 64 at most, about 5 a
   second, only while someone else is on the map.
 - **Runner and followers:** as designed. A follower keeps creating and removing actors from the rules state and

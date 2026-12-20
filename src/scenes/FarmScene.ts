@@ -817,7 +817,9 @@ export class FarmScene extends Phaser.Scene {
     // cached under a key that holds the day.
     const mineLayout =
       this.floor === undefined ? undefined : floorLayout(this.floor, day);
-    const json = mineLayout ? floorMapJson(mineLayout) : mapFiles[id]!;
+    const json = mineLayout
+      ? floorMapJson(mineLayout)
+      : mapFiles[baseMapId(id)]!;
     // The house is one map that grows: only the layers at or below the house
     // tier are read and drawn, and the rest is black void.
     this.tier = this.buildingTier(id);
@@ -4047,7 +4049,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** Cover each built room's floor and walls with its wallpaper and flooring (note 10, 135): the drawn pictures, or the tint without them. */
   drawDecor(): void {
-    const json = mapFiles[this.mapId];
+    const json = mapFiles[baseMapId(this.mapId)];
     if (!json) return;
     const ts = this.map.tileSize;
     const holds = new Set(this.houseHoldsHere(this.mapId));
