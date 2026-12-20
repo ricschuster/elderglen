@@ -628,3 +628,19 @@ The owner's udder point (ruling 8) and the faults found on the other barn animal
   top corners, and the back shows as a hump behind it. Frame 1 dips the head 1 px.
 - Review image: `art-source/build/review/a3e-pig-eating.png` (before over after). Waiting on the
   owner's look, with the sheep (A3e-1) and the goat (A3e-4).
+
+## Built: A3e-6 pig eating poses from the walk views (2026-12-20)
+
+Replaces the graze poses of A3e-2 and A3e-5, which the owner said still did not look like the same
+pig. Both sheets, row 3 only. Each eating cell now starts from the matching walk cell.
+
+- **From the front:** the walk's own face (ears, eyes, cheek lines, snout) moves down 7 px between
+  the front legs, which stand 1 px wider. The back shows above it as a low rounded hump, a step
+  darker toward the head, with only a soft line at the crown.
+- **From the side:** the walk's own head, ear, eye, cheek line and snout move down, 6 px at the ear
+  and 8 px at the snout (piglet 5 and 7), which gives a slight nose down tilt. The back slopes into
+  a short neck and the top of the cheek line is left out there. The front legs stand 3 px (piglet
+  1 px) further back, so they show behind the jaw.
+- Frame 1 is the same head 1 px lower. The neck follows; body and legs stay still.
+- Review image: `art-source/build/review/a3e-pig-eating.png` (walk cell beside its eating cells).
+  Waiting on the owner's look.
