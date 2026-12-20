@@ -798,3 +798,20 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
   distance: where an animal wanders is drawing only until A4e.
 - **Look script:** `scripts/playtest/animals-block.mjs` cases i, j, k (Action on an out cow, finger taps on 8
   animals on the farm, a tap in the barn by day and on a sleeper at night). Review image `a4d-pet.png`.
+
+## Design: A4e two players see the same animals (2026-12-20)
+
+- **One runner per map:** the host when they stand on the map, else the connected guest there with the lowest
+  player number (p2 before p10). Every client works it out from the positions it already has. Only the runner
+  wanders the herd; the host alone cannot, because the herd needs the map's scene.
+- **Sharing:** the runner sends compact rows (id, x, y, facing, mode, graze) about 5 times a second while anyone
+  else is on the map. The Room takes them only from that map's runner, keeps the latest, and sends them to the
+  other players on the map. Followers draw them a little in the past and blended, as other players are.
+- **Handover:** the next runner starts its herd from the last known rows, so nothing jumps. A player entering a
+  map that someone runs waits for the rows instead of spreading its own herd.
+- **Pushing and tapping:** a follower asks the runner to move an animal aside or make it wait. The push rule's
+  limits stay, so a lost message never traps a player.
+- **Everyone counts:** animals keep off every player on the map, not only the runner.
+- **Petting:** the host refuses a stroke from a guest far from the animal's latest row (lenient by a few tiles);
+  with no rows known it checks only the map, as before.
+- **Never saved.** With one player nothing is sent and nothing changes. The pet is not part of this step.
