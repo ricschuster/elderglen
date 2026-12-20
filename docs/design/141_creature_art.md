@@ -62,3 +62,36 @@ In the Stardew mines, a few per depth, 3x zoom, the creature walking if it walks
 
 Saved in the git-ignored `docs/reference/stardew/screenshots/creatures/`. Study only: shapes,
 size against the farmer, frame count; never sample pixels (ADR 0002).
+
+## Built: C1a Upper Galleries seed (2026-12-20)
+
+Files in `art-source/creatures/`: `creature-seed.py` (`FROZEN = False`, refuses to run when True),
+`review.py`, and the sheets `pebbleback.png`, `rock-crab.png`, `mossbeetle.png`, `dustmoth.png`,
+`gloop.png` (indexed, version 10 palette, index 0 transparent, 16 by 16 cells). Review image
+`art-source/build/review/c1-upper-seed.png` and walk GIFs `c1-<name>.gif` (git-ignored).
+
+Layout: walkers are 4 columns by 3 rows (down, up, right; left is mirrored in code), frames 0 and
+2 stand, 1 and 3 lift one set of legs by a pixel. The rock crab has a 4th row whose first cell is
+the sleep frame. Loopers are 4 by 1, facing right: the Dustmoth's four wing positions, the Gloop's
+rest, stretch, air and landing squash. Feet and bases touch row 15 (the Gloop hops 3 px up in the
+air frame).
+
+Judgement calls:
+
+- Pebbleback is a grub with a back of stone pebbles and a timber face; Rock Crab a stone shell
+  over a soil brown body with two claws; Mossbeetle a round dark moss shell with a stone patch or
+  two and a timber head; Dustmoth cream and stone grey; Gloop bright green, lighter than the
+  moss so it is not mistaken for the beetle.
+- No rolled frame for the Mossbeetle (not asked); its round shell already reads as curled.
+- The review floor is stone 1 with sparse noise; shades that match it rely on the dark outline.
+
+Weak spots for the shape pass:
+
+- Dustmoth: wings are plain triangles, the silhouette is thin and the body is small; needs body
+  mass, a fuzzy fringe and clearer flap frames.
+- Rock Crab: claws are small and the up view is a plain slab; the stone body shade matches the
+  floor; sleep frame is chunkier than `rock-stone.png`.
+- Mossbeetle: very saturated and large next to the others; the right view head is a few pixels;
+  add legs with joints and a shell seam in the side view.
+- Pebbleback: the front face reads as a mask; the pebble back needs fewer, rounder stones.
+- Legs are 1 px lines in all three walkers, with a 1 px lift as the only gait.
