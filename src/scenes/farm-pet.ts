@@ -1,5 +1,6 @@
 import type Phaser from "phaser";
 import { boxOverlaps } from "../core/creature-block";
+import { asideTiles } from "../core/creature-block";
 import { isFarmMap } from "../core/farmtypes";
 import { dateOf } from "../core/calendar";
 import { PET_IN_DEPTH, depthMinute, nightDepth } from "../core/clock";
@@ -97,28 +98,13 @@ export function movePetAside(
   if (!a || farm.petScene) return "stuck";
   if (a.route.length > 0) return "moving";
   const at = tileAtPx(farm, a.x, a.y);
-  let best: { x: number; y: number } | undefined;
-  let bestD = -1;
-  for (const [dx, dy] of [
-    [1, 0],
-    [-1, 0],
-    [0, 1],
-    [0, -1],
-  ] as const) {
-    const t = { x: at.x + dx, y: at.y + dy };
-    if (
-      !freeFor(farm, t.x, t.y) ||
-      farm.tileBlockedNoHorse(t.x, t.y) ||
-      (t.x === from.x && t.y === from.y) ||
-      taken(t.x, t.y)
-    )
-      continue;
-    const d = Math.abs(t.x - from.x) + Math.abs(t.y - from.y);
-    if (d > bestD) {
-      best = t;
-      bestD = d;
-    }
-  }
+  const best = asideTiles(at, from).find(
+    (t) =>
+      freeFor(farm, t.x, t.y) &&
+      !farm.tileBlockedNoHorse(t.x, t.y) &&
+      !(t.x === from.x && t.y === from.y) &&
+      !taken(t.x, t.y),
+  );
   if (!best) return "stuck";
   const ts = farm.map.tileSize;
   a.route = [{ x: (best.x + 0.5) * ts, y: (best.y + 1) * ts - 1 }];

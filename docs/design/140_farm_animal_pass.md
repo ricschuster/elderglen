@@ -764,7 +764,7 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
   at 0.3 s it is asked to step aside (`ok`, `moving`, `stuck`). `stuck` passes the player at once; `moving`
   (walking, going home, fading in) is waited for; in all at most 1 s, then the player passes that creature until
   the body has entered and left its tiles (or 1.5 s without entering). A fading-out animal does not block.
-- **Stepping aside:** one tile, the free neighbour farthest from the player. A resting animal rests again; an
+- **Stepping aside:** one tile to a side of the push, straight ahead only when both sides are taken (`asideTiles`). A resting animal rests again; an
   outdoor sleeper sleeps again; an indoor night sleeper waits 4 s at the new spot, then walks back to its slot
   (never onto the player's tile). The pet does the same, also sitting or sleeping in the house (it stays at the
   new spot).

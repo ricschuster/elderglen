@@ -1,12 +1,13 @@
 // Farm animals and the pet block the player (note 140 A4c): one JSON line per case with pass true/false.
 //   node scripts/playtest/animals-block.mjs <out dir>
 // a) a cow outside, b) a boxed cow, c) the barn by day and a sleeper at night, d) the pet outside and
-// in the house, e) 10 taps among 24 animals, f) 2 simulated minutes of random walking (outside, barn).
+// in the house, e) 10 taps among 24 animals, f) 2 simulated minutes of random walking (outside, barn),
+// g) the GIF, h) real finger taps on a tablet, walking and on the pet.
 // Time is driven with g.step(t, 50) inside one evaluate, so every case is deterministic. Ends with
 // a4c-push.gif (real time, a player walking into a cow that steps aside).
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
-import { launch, sleepMs } from "./lib.mjs";
+import { launch, sleepMs, TABLET } from "./lib.mjs";
 
 const out = process.argv[2] ?? "playtest-out";
 fs.mkdirSync(out, { recursive: true });
@@ -54,8 +55,8 @@ await sleepMs(800);
 const log = (o) => console.log(JSON.stringify(o));
 
 /** Fill the state: both buildings built, 24 animals; `outside` = "all" | "none" | an id. */
-const fill = (outside) =>
-  p.evaluate(
+const fill = (outside, page = p) =>
+  page.evaluate(
     ({ SPECIES, outside }) => {
       const s = window.__game.scene.getScene("farm");
       const a = s.state.animals;
@@ -171,6 +172,7 @@ const HELP = () => {
     let longest = 0;
     let moved0 = false;
     let creatureMoved = false;
+    let sideways = false;
     let passedAt = -1;
     let last = { ...s.pos };
     for (let i = 0; i < n; i++) {
@@ -186,7 +188,10 @@ const HELP = () => {
       last = { ...s.pos };
       const a = get();
       const t = a && T.tileOfActor(a);
-      if (t && (t.x !== c0.x || t.y !== c0.y)) creatureMoved = true;
+      if (t && !creatureMoved && (t.x !== c0.x || t.y !== c0.y)) {
+        creatureMoved = true;
+        sideways = (t.x - c0.x) * d.x + (t.y - c0.y) * d.y === 0;
+      }
       const along = (s.pos.x - center.x) * d.x + (s.pos.y - 3 - center.y) * d.y;
       if (passedAt < 0 && along > 1) passedAt = i;
     }
@@ -194,6 +199,7 @@ const HELP = () => {
     return {
       stoppedMs: longest * 50,
       creatureMoved,
+      sideways,
       passed: passedAt >= 0,
       passedAtMs: passedAt * 50,
     };
@@ -201,16 +207,33 @@ const HELP = () => {
 };
 await p.evaluate(HELP);
 
-const enter = (map, minutes) =>
-  p.evaluate(
+/** Enter a map. Walking over the bed opens the sleep window: close it, or later cases run behind it. */
+const enter = async (map, minutes, page = p) => {
+  await page.evaluate(
     ({ map, minutes }) => {
+      const s = window.__game.scene.getScene("farm");
+      s.controls.vector = () => ({ x: 0, y: 0 });
+      for (const o of window.__game.scene.getScenes(true))
+        if (o.scene.key !== "farm") o.scene.stop();
+      if (s.scene.isPaused()) s.scene.resume();
       window.__game.registry.set("worldZoom", 220);
       window.farmState({ map, entry: "door", minutes });
     },
     { map, minutes },
   );
+  await sleepMs(1200);
+  const open = () =>
+    page.evaluate(() =>
+      window.__game.scene
+        .getScenes(true)
+        .map((s) => s.scene.key)
+        .filter((k) => k !== "farm"),
+    );
+  const after = await open();
+  if (after.length) log({ warn: "a window is open", map, after });
+};
 
-const only = process.env.ONLY ?? "abcdefg";
+const only = process.env.ONLY ?? "abcdefgh";
 const on = (c) => only.includes(c);
 // a) a cow outside.
 await fill(12);
@@ -256,13 +279,16 @@ if (on("a")) {
   log({
     case: "a-cow-outside",
     ...r,
-    pass:
-      r.stoppedMs >= 250 && r.stoppedMs <= 1100 && r.creatureMoved && r.passed,
+    pass: r.stoppedMs >= 250 && r.stoppedMs <= 1100 && r.sideways && r.passed,
   });
 }
 
 // b) a boxed cow: a dead end lane, neighbours blocked.
 if (on("b")) {
+  // The player walked on after a), perhaps off the map.
+  await enter("farm", 600);
+  await sleepMs(1500);
+  await p.evaluate(HELP);
   const spot = await outsideSpot();
   const r = await p.evaluate((spot) => {
     const T = window.__t;
@@ -438,7 +464,7 @@ for (const [where, map, minutes] of !on("d")
       r.stoppedMs >= 250 &&
       r.stoppedMs <= 1100 &&
       r.passed &&
-      r.creatureMoved,
+      r.sideways,
   });
 }
 
@@ -635,75 +661,216 @@ for (const [where, map, outside] of !on("f")
   });
 }
 
-// The GIF: real time, the player walks into a cow that steps aside.
+// g) The GIF: the player walks into a cow that steps aside, stepped so a busy machine cannot spoil it.
 if (on("g")) {
   await fill(12);
   await enter("farm", 600);
-  await sleepMs(2500);
+  await sleepMs(2000);
   await p.evaluate(HELP);
-  {
-    const spot = await outsideSpot();
-    await p.evaluate((spot) => {
+  const spot = await outsideSpot();
+  const dir = `${out}/frames-push`;
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  await p.evaluate((spot) => {
+    const T = window.__t;
+    const s = T.S();
+    T.put(s.animalHerd.actors.get(12), spot.x, spot.y);
+    const d = T.lane(spot.x, spot.y, 3);
+    T.place(spot.x - d.dx * 3, spot.y - d.dy * 3);
+    window.__game.loop.stop();
+    s.cameras.main.stopFollow();
+    s.cameras.main.setZoom(4);
+    s.cameras.main.centerOn((spot.x + 0.5) * 16, (spot.y + 0.5) * 16);
+    T.d = { x: d.dx, y: d.dy };
+    T.st = T.stepper();
+  }, spot);
+  for (let i = 0; i < 60; i++) {
+    const url = await p.evaluate((i) => {
       const T = window.__t;
-      const s = T.S();
-      const a = s.animalHerd.actors.get(12);
-      T.put(a, spot.x, spot.y);
-      const d = T.lane(spot.x, spot.y, 3);
-      window.__lane = d;
-      T.place(spot.x - d.dx * 3, spot.y - d.dy * 3);
-      s.cameras.main.stopFollow();
-      s.cameras.main.centerOn((spot.x + 0.5) * 16, (spot.y + 0.5) * 16);
-      window.__game.registry.set("worldZoom", 300);
-    }, spot);
-    await sleepMs(600);
-    const d = await p.evaluate(() => window.__lane);
-    const key =
-      d.dx > 0
-        ? "ArrowRight"
-        : d.dx < 0
-          ? "ArrowLeft"
-          : d.dy > 0
-            ? "ArrowDown"
-            : "ArrowUp";
-    const dir = `${out}/frames-push`;
-    fs.rmSync(dir, { recursive: true, force: true });
-    fs.mkdirSync(dir, { recursive: true });
-    await p.evaluate(() => {
-      const s = window.__t.S();
-      s.cameras.main.centerOn(
-        s.pos.x + window.__lane.dx * 24,
-        s.pos.y + window.__lane.dy * 24,
-      );
-    });
-    const clip = { x: 300, y: 150, width: 1000, height: 700 };
-    await p.keyboard.down(key);
-    for (let i = 0; i < 48; i++) {
-      const t = Date.now();
-      await p.screenshot({
-        path: `${dir}/f${String(i).padStart(4, "0")}.png`,
-        clip,
-      });
-      if (i === 30) await p.keyboard.up(key);
-      await sleepMs(Math.max(0, 125 - (Date.now() - t)));
-    }
-    await p.keyboard.up(key);
-    try {
-      execFileSync("ffmpeg", [
-        "-y",
-        "-loglevel",
-        "error",
-        "-framerate",
-        "8",
-        "-i",
-        `${dir}/f%04d.png`,
-        "-vf",
-        "split[a][b];[a]palettegen[p];[b][p]paletteuse",
-        `${out}/a4c-push.gif`,
-      ]);
-    } catch (e) {
-      log({ gif: "failed", e: String(e).slice(0, 200) });
-    }
-    log({ gif: `${out}/a4c-push.gif` });
+      T.S().controls.vector = () => (i > 8 && i < 38 ? T.d : { x: 0, y: 0 });
+      T.st(2);
+      return window.__game.canvas.toDataURL("image/png");
+    }, i);
+    fs.writeFileSync(
+      `${dir}/f${String(i).padStart(4, "0")}.png`,
+      Buffer.from(url.split(",")[1], "base64"),
+    );
   }
+  execFileSync("ffmpeg", [
+    "-y",
+    "-loglevel",
+    "error",
+    "-framerate",
+    "10",
+    "-i",
+    `${dir}/f%04d.png`,
+    "-vf",
+    "crop=1000:640:300:180,split[a][b];[a]palettegen[p];[b][p]paletteuse",
+    `${out}/a4c-push.gif`,
+  ]);
+  log({ gif: `${out}/a4c-push.gif` });
+}
+
+// h) Real finger taps on a tablet: walk among 24 animals, then tap the pet.
+if (on("h")) {
+  const { p: q } = await launch({
+    fresh: true,
+    profile: "touch",
+    scheme: "tapAuto",
+    context: TABLET,
+  });
+  for (let i = 0; i < 40; i++) {
+    if (await q.evaluate(() => !!window.farmState)) break;
+    await q.keyboard.press("Enter");
+    await sleepMs(300);
+  }
+  await sleepMs(800);
+  await fill("all", q);
+  await enter("farm", 600, q);
+  await sleepMs(2000);
+  await q.evaluate(HELP);
+  const point = (t) =>
+    q.evaluate((t) => {
+      const s = window.__t.S();
+      const c = s.cameras.main;
+      const r = window.__game.canvas.getBoundingClientRect();
+      const k = r.width / window.__game.canvas.width;
+      return {
+        x: r.left + (c.x + (t.x * 16 + 8 - c.worldView.x) * c.zoom) * k,
+        y: r.top + (c.y + (t.y * 16 + 8 - c.worldView.y) * c.zoom) * k,
+      };
+    }, t);
+  const results = [];
+  for (const [dx, dy] of [
+    [4, 2],
+    [-5, 1],
+    [3, -2],
+    [-3, 3],
+    [5, 0],
+    [0, 3],
+  ]) {
+    const tap = await q.evaluate(
+      ([dx, dy]) => {
+        const s = window.__t.S();
+        s.selected = 11;
+        const me = s.hereTile();
+        for (let r = 0; r < 4; r++)
+          for (let a = -r; a <= r; a++)
+            for (let b = -r; b <= r; b++) {
+              const t = { x: me.x + dx + a, y: me.y + dy + b };
+              if (window.__t.free(t.x, t.y)) return t;
+            }
+        return undefined;
+      },
+      [dx, dy],
+    );
+    const at = await point(tap);
+    await q.touchscreen.tap(at.x, at.y);
+    await sleepMs(250);
+    const started = await q.evaluate(() => window.__t.S().tapPath.length);
+    for (let i = 0; i < 60; i++) {
+      await sleepMs(200);
+      if (await q.evaluate(() => window.__t.S().tapPath.length === 0)) break;
+    }
+    results.push(
+      await q.evaluate(
+        ({ tap, started }) => {
+          const me = window.__t.S().hereTile();
+          return {
+            started,
+            dist: Math.abs(me.x - tap.x) + Math.abs(me.y - tap.y),
+          };
+        },
+        { tap, started },
+      ),
+    );
+  }
+  log({
+    case: "h-finger-taps",
+    results,
+    pass: results.every((o) => o.started > 0 && o.dist === 0),
+  });
+  // The pet a few tiles off, eight times: a tap walks beside it and pets it.
+  const pets = [];
+  for (let n = 0; n < 8; n++) {
+    const petAt = await q.evaluate((n) => {
+      const s = window.__t.S();
+      const a = s.petActor;
+      if (!a) return undefined;
+      s.state.pet.pettedToday = false;
+      const me = s.hereTile();
+      const at = [
+        [3, 0],
+        [-3, 0],
+        [0, 3],
+        [0, -3],
+        [2, 2],
+        [-2, 2],
+      ];
+      for (let k = 0; k < at.length; k++) {
+        const [dx, dy] = at[(k + n) % at.length];
+        const t = { x: me.x + dx, y: me.y + dy };
+        if (!window.__t.free(t.x, t.y) || s.map.isPath(t.x, t.y)) continue;
+        a.x = (t.x + 0.5) * 16;
+        a.y = (t.y + 1) * 16 - 1;
+        a.route = [];
+        a.until = s.time.now + 1e9;
+        s.message = "";
+        return t;
+      }
+      return undefined;
+    }, n);
+    if (!petAt) {
+      pets.push({ skipped: true });
+      continue;
+    }
+    const at = await point(petAt);
+    await q.touchscreen.tap(at.x, at.y);
+    await sleepMs(150);
+    const started = await q.evaluate(() => window.__t.S().tapPath.length);
+    await sleepMs(4000);
+    pets.push(
+      await q.evaluate(
+        ({ petAt, started }) => {
+          const s = window.__t.S();
+          return {
+            petted: s.state.pet.pettedToday,
+            petAt,
+            started,
+            me: s.hereTile(),
+            petNow: window.__t.tileOfActor(s.petActor),
+            near: window.__t
+              .creatureTiles()
+              .filter(
+                (c) =>
+                  Math.abs(c.x - petAt.x) < 3 && Math.abs(c.y - petAt.y) < 3,
+              ),
+            message: s.message,
+            windows: window.__game.scene
+              .getScenes(true)
+              .map((o) => o.scene.key),
+          };
+        },
+        { petAt, started },
+      ),
+    );
+    // Petting speaks a line, and the farm waits for a tap to close it.
+    if (await q.evaluate(() => window.__game.scene.isActive("dialogue"))) {
+      for (let k = 0; k < 4; k++) {
+        await q.touchscreen.tap(at.x, at.y);
+        await sleepMs(400);
+        if (!(await q.evaluate(() => window.__game.scene.isActive("dialogue"))))
+          break;
+      }
+    }
+  }
+  const tried = pets.filter((o) => !o.skipped);
+  for (const o of tried) if (!o.petted) log({ petMiss: o });
+  log({
+    case: "h-finger-pet",
+    petted: tried.filter((o) => o.petted).length,
+    tried: tried.length,
+    pass: tried.length > 3 && tried.every((o) => o.petted),
+  });
 }
 process.exit(0);

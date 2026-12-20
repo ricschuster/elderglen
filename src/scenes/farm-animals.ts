@@ -30,6 +30,7 @@ import {
   type Tile,
 } from "../core/animal-wander";
 import { boxOverlaps } from "../core/creature-block";
+import { asideTiles } from "../core/creature-block";
 import { isFarmMap } from "../core/farmtypes";
 import { PLAYER } from "./farm-consts";
 import { findPath } from "../core/pathing";
@@ -803,8 +804,8 @@ export function animalTiles(
 }
 
 /**
- * Ask an animal to step aside from `from` (the player's tile): the free neighbour farthest from
- * it, one tile. "ok" it will step; "moving" it is walking, homeward or fading in (wait for it);
+ * Ask an animal to step one tile aside from `from` (the player's tile): to a side, else straight
+ * ahead (`asideTiles`). "ok" it will step; "moving" it is walking, homeward or fading in (wait for it);
  * "stuck" it has nowhere to go (the caller lets the player through, ruling 11). A sleeping or
  * resting animal steps and then rests or sleeps again.
  */
@@ -819,22 +820,7 @@ export function moveAnimalAside(
   if (a.committed || a.purpose === "home" || a.fade !== 0) return "moving";
   if (a.mode === "walk" && a.route.length > 0) return "moving";
   const at = actorTile(farm, a);
-  let best: Tile | undefined;
-  let bestD = -1;
-  for (const [dx, dy] of [
-    [1, 0],
-    [-1, 0],
-    [0, 1],
-    [0, -1],
-  ] as const) {
-    const t = { x: at.x + dx, y: at.y + dy };
-    if (!stepOk(farm, h, a, t)) continue;
-    const d = Math.abs(t.x - from.x) + Math.abs(t.y - from.y);
-    if (d > bestD) {
-      best = t;
-      bestD = d;
-    }
-  }
+  const best = asideTiles(at, from).find((t) => stepOk(farm, h, a, t));
   if (!best) return "stuck";
   a.route = toPoints(farm, [best]);
   a.mode = "walk";

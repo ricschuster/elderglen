@@ -5,6 +5,7 @@ import {
   PUSH_MS,
   WAIT_MS,
   type Aside,
+  asideTiles,
 } from "../src/core/creature-block";
 
 const none = new Set<number>();
@@ -75,5 +76,22 @@ describe("boxOverlaps", () => {
     expect(boxOverlaps({ x: 24, y: 24 }, body, 16, 1, 1)).toBe(true);
     expect(boxOverlaps({ x: 24, y: 24 }, body, 16, 2, 1)).toBe(false);
     expect(boxOverlaps({ x: 31, y: 24 }, body, 16, 2, 1)).toBe(true);
+  });
+});
+
+describe("where a pushed creature steps", () => {
+  it("goes to a side first, straight ahead last, never at the player", () => {
+    const t = asideTiles({ x: 5, y: 5 }, { x: 4, y: 5 });
+    expect(t.slice(0, 2).every((o) => o.x === 5)).toBe(true);
+    expect(t[2]).toEqual({ x: 6, y: 5 });
+    const up = asideTiles({ x: 5, y: 5 }, { x: 5, y: 6 });
+    expect(up.slice(0, 2).every((o) => o.y === 5)).toBe(true);
+    expect(up[2]).toEqual({ x: 5, y: 4 });
+  });
+  it("from a corner, takes the side farther from the player first", () => {
+    expect(asideTiles({ x: 5, y: 5 }, { x: 4, y: 6 })[0]).toEqual({
+      x: 5,
+      y: 4,
+    });
   });
 });

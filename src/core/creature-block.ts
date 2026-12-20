@@ -2,6 +2,8 @@
 // scene tells it each frame which creature the walk ran into, and it answers which ones the player
 // may walk through. A short push asks the creature to step aside; if it cannot, the player passes.
 
+import type { Vec } from "./movement";
+
 /** Ask-aside answers: it is stepping now, it has nowhere to go, or it was told to step. */
 export type Aside = "ok" | "moving" | "stuck";
 
@@ -11,6 +13,33 @@ export const PUSH_MS = 300;
 export const WAIT_MS = 1000;
 /** A creature let through that the player never entered is forgotten after this (ms). */
 const PASS_GRACE_MS = 1500;
+
+/**
+ * Where a creature at `at` steps when pushed from `from`, best first: to either side of the push
+ * (the farther from the player first), then straight ahead, never back at the player. Ahead is last,
+ * or the player would only herd it along in front of them.
+ */
+export function asideTiles(at: Vec, from: Vec): Vec[] {
+  const dx = at.x - from.x;
+  const dy = at.y - from.y;
+  const far = (t: Vec): number =>
+    Math.abs(t.x - from.x) + Math.abs(t.y - from.y);
+  const across = Math.abs(dx) >= Math.abs(dy);
+  const sides = across
+    ? [
+        { x: at.x, y: at.y + 1 },
+        { x: at.x, y: at.y - 1 },
+      ]
+    : [
+        { x: at.x + 1, y: at.y },
+        { x: at.x - 1, y: at.y },
+      ];
+  sides.sort((a, b) => far(b) - far(a));
+  const ahead = across
+    ? { x: at.x + (Math.sign(dx) || 1), y: at.y }
+    : { x: at.x, y: at.y + Math.sign(dy) };
+  return [...sides, ahead];
+}
 
 interface Passing {
   entered: boolean;
