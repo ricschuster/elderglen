@@ -184,3 +184,32 @@ chicken and `rock-stone.png` with the ground shadow, and the walk GIFs frame by 
   crab. `px lint` outline counts are informational as before (soft lit outlines, eyes and feet).
   `px check-all` does not cover `art-source/creatures/`; `px lint` on each sheet shows no palette
   fault.
+
+## Built: C1d Upper Galleries hand marks (2026-12-20)
+
+Hand marks on the five sheets, placed with `px` (indices written through `px.write_indexed`),
+each mark at the same spot in every frame of a facing and shifted with the body bob (the shift
+read from the frame itself, each target pixel checked against its expected old colour). Layout,
+silhouettes, outlines and sizes are unchanged. Review: `art-source/build/review/c1-upper-marks.png`
+and the `c1-<name>.gif` walk and loop GIFs. `px lint` on each sheet: zero palette faults.
+
+- **Pebbleback:** a second lightest stone pixel (stone 4) on the top left of the two side pebbles
+  in every facing (the middle pebble already had its own); two or three short timber 2 lines across
+  the body (down view three, up view two, side view two vertical ones). The eyes are single dark
+  pixels in all views, so no glint (the 1 px rule).
+- **Rock Crab:** a second lightest shell pixel on the top left in every facing, including the
+  asleep stone; a 1 px notch of soil 0 at each claw tip, following the claw through its swing (down
+  and up views; one notch on the side view claw; none on the asleep stone, where the claws are
+  tucked). The eyes are single dark pixels, so no glint.
+- **Mossbeetle:** four clumps of two or three needle 3 pixels (a duller, greyer green) on the shell
+  and one small stone patch (stone 3 and 2, three px); the lone brightest grass 3 shell pixel
+  dropped to grass 2. The grass ramp has no duller step, so the shell body stays on grass 1 and 2
+  and the flecks and the stone patch carry the "grown over" look.
+- **Dustmoth:** one pale spot per wing (two vertical px of wool 5), a fringe of two px on each
+  outer wing edge one or two steps darker (wool 2 left, wool 1 right), and two body dots (cream 1
+  and cream 2) at the segments, riding the body bob.
+- **Gloop:** its existing shine pixel widened by one (leaf 5, two px). Eyes and the rest untouched.
+- **For the owner's look:** the Mossbeetle flecks read teal at 4x (needle 3 is the only duller
+  green in the palette); say if you want them in grass or sage instead. The Pebbleback and crab
+  eyes stay unglinted until a 2 px eye is wanted (a shape change). The crab claw notches are one
+  dark pixel and are the mark most likely to want a second pass.
