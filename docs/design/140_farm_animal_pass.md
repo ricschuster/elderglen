@@ -41,6 +41,11 @@ Changes the care rules of note 23 (the per-animal Let out goes, the animal gate 
    belong to the keeper: no menu, no products, not in the save.
 8. **Udders (owner, 2026-12-20).** Cow and goat udders are drawn clearly bigger and always the
    same size (Stardew, from memory, SC-256): no milk-ready look and no extra sheets.
+9. **Coat on buying (Stardew, saved Cow and Chicken pages; owner, 2026-12-20).** Random, half white
+   and half brown. The coat is named while the player picks the building, before paying, so
+   cancelling and trying again rolls anew. This settles the proposal in ruling 3 for bought animals.
+10. **Morning walk out (Stardew, from the reference shots; owner, 2026-12-20).** With the gate open
+    on a fair day the animals come out one after another over the first game hour, from 6 am.
 
 ## Proposed with the rulings (not objected)
 
@@ -102,8 +107,8 @@ What the frames show (they feed SC-253 to SC-255):
 
 ## Open
 
-- Whether the bought animal's coat is picked by the player or at random (proposed random).
-- The time of the morning walk out (proposed: on waking, staggered over the first game hour).
+- The coat of a hatched chick: random (ruling 3) or by the egg. Stardew goes by the egg's colour
+  (saved Chicken page), but Elderglen has no brown egg. Random until the owner says otherwise.
 
 ## Built: A2a coop seed (2026-12-19)
 
