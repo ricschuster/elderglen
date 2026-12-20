@@ -50,6 +50,8 @@ export class CreaturePush {
   private id: number | undefined;
   private ms = 0;
   private told = false;
+  /** How long the player has stood still against creatures, whichever they were (ms). */
+  private still = 0;
   private readonly pass = new Map<number, Passing>();
 
   /** True while a push is under way and not yet let through (for the tap walker's patience). */
@@ -65,19 +67,23 @@ export class CreaturePush {
   /**
    * One frame. `inWay` is the creature that refused the player's move this frame (undefined when
    * nothing did, or the player is not trying to move); `overlapping` the creatures whose tiles the
-   * player's body overlaps after the move; `ask` steps one aside. Returns the ids to pass.
+   * player's body overlaps after the move; `ask` steps one aside; `moved` is true when the player got
+   * on all the same (sliding past). The longest wait counts across creatures, so two neighbours in
+   * turn cannot hold the player longer than one. Returns the ids to pass.
    */
   tick(
     dtMs: number,
     inWay: number | undefined,
     overlapping: ReadonlySet<number>,
     ask: (id: number) => Aside,
+    moved = false,
   ): ReadonlySet<number> {
     for (const [id, p] of this.pass) {
       if (overlapping.has(id)) p.entered = true;
       else if (p.entered) this.pass.delete(id);
       else if ((p.ms += dtMs) > PASS_GRACE_MS) this.pass.delete(id);
     }
+    this.still = inWay === undefined || moved ? 0 : this.still + dtMs;
     if (inWay === undefined || this.pass.has(inWay)) {
       this.id = undefined;
       this.ms = 0;
@@ -90,13 +96,14 @@ export class CreaturePush {
       this.told = false;
     }
     this.ms += dtMs;
-    if (this.ms < PUSH_MS) return this.passing();
+    const waited = Math.max(this.ms, this.still);
+    if (this.ms < PUSH_MS && waited < WAIT_MS) return this.passing();
     let r: Aside = "ok";
-    if (!this.told) {
+    if (!this.told && waited < WAIT_MS) {
       r = ask(inWay);
       if (r === "ok") this.told = true;
     }
-    if (r === "stuck" || this.ms >= WAIT_MS) {
+    if (r === "stuck" || waited >= WAIT_MS) {
       this.pass.set(inWay, { entered: false, ms: 0 });
       this.id = undefined;
       this.ms = 0;

@@ -149,22 +149,26 @@ for (const building of on("rooms") ? ["coop", "barn"] : []) {
       { building, minutes },
     );
     await sleepMs(2500);
-    const info = await p.evaluate((building) => {
-      const s = window.__game.scene.getScene("farm");
-      const h = s.animalHerd;
-      const cam = s.cameras.main;
-      cam.stopFollow();
-      const list = [...h.actors.values()];
-      cam.centerOn(
-        list.reduce((t, o) => t + o.x, 0) / list.length,
-        list.reduce((t, o) => t + o.y, 0) / list.length,
-      );
-      return {
-        actors: list.length,
-        expected: 11,
-        modes: [...new Set(list.map((o) => o.mode))],
-      };
-    }, building);
+    const expected = HERDS[building].length;
+    const info = await p.evaluate(
+      ({ building, expected }) => {
+        const s = window.__game.scene.getScene("farm");
+        const h = s.animalHerd;
+        const cam = s.cameras.main;
+        cam.stopFollow();
+        const list = [...h.actors.values()];
+        cam.centerOn(
+          list.reduce((t, o) => t + o.x, 0) / list.length,
+          list.reduce((t, o) => t + o.y, 0) / list.length,
+        );
+        return {
+          actors: list.length,
+          expected,
+          modes: [...new Set(list.map((o) => o.mode))],
+        };
+      },
+      { building, expected },
+    );
     await sleepMs(700);
     await p.screenshot({ path: `${out}/${building}-${when}.png` });
     console.log(JSON.stringify({ building, when, ...info }));
