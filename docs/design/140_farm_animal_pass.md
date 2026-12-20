@@ -590,3 +590,30 @@ The owner's udder point (ruling 8) and the weak spots above, fixed on `cow.png` 
   udder; the calf's far legs stand tight against its near legs.
 - `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
   another material): cow 21 + 165, calf 3 + 136, fixed parts and marks at the edge.
+
+## Built: A3e-4 goat fixes after the owner's look (2026-12-20)
+
+The owner's udder point (ruling 8) and the faults found on the other barn animals, fixed on
+`goat.png` and `goat-young.png`. Review image, before over after:
+`art-source/build/review/a3e-goat.png`.
+
+- **Udder (adult only):** one size in every pose, in the cow's pinks. Walk right and graze right: a
+  bag 5 px wide and 4 px deep in front of the hind legs, narrowing to two teats, lit top left,
+  shaded below, the far hind leg thinned behind it. Back walk: a bag 6 px wide between the hind legs
+  with two teats, moving with the bob. Sleep: a pink edge by the haunch.
+- **Graze down:** the goat's horns sweep out and back from the crown, the ears stand out below them,
+  two eyes sit between, and a lit neck runs into the crown. The kid's head joins the same way, with
+  soft nubs for buds.
+- **Back views:** the ring is gone. Poll, horns and ears are one shape above the rump, over a soft
+  shade row, with a short upright tail. The kid's horn buds are joined to the head, front and back.
+- **Front views:** the dark lines down the face are gone; the body's shade sets the face off.
+- **Legs:** front, back and graze down views have two darker far legs. In the walks the hooves step
+  as diagonal partners. The side strides are redrawn with diagonal pairs and no crossing legs.
+- **Marks:** thigh and shoulder lines, belly and lower right shade one ramp step darker.
+- **Sleep breath:** back, haunch marks and tail rise 1 px together; the tails are joined to the
+  rump. Every cell is one connected shape.
+- **Weak spots left:** the kid's buds in graze down are faint (dark ones read as a second pair of
+  eyes); the graze down horns are wider than in the front walk; the back tails are soft and quiet
+  at 1x; the adult's back view is 2 px wider at the legs than its front view, to fit the udder.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): goat 38 + 108, kid 24 + 19, fixed parts and marks at the edge.
