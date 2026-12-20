@@ -38,7 +38,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;
-   the potted fern leaflets; then creatures (16; **next session, owner 2026-12-20e**, design first), ponds (2). **Sellers (note 132):** S1, S2 and
+   the potted fern leaflets; then creatures (note 141 settled 2026-12-20f: per band look, Old Digger 16x32, walkers turn four ways, rares own recolours; C0 the owner's Stardew screenshots next), ponds (2). **Sellers (note 132):** S1, S2 and
    S1b built (corners sell their own core set, ruling 5); the stands (S3) are drawn in item 5b.
 6b. **Farm animal pass (owner, 2026-12-19; rulings in note 140, 2026-12-19f, gate replaces Let out; A2 coop art approved 2026-12-19f; A3 barn art approved 2026-12-20; A1 gate rules built 2026-12-20b; A4 hook-up built 2026-12-20c; A5 farmstead cows built and approved 2026-12-20d):** left the owner's look at the farm herd in game.
     Random walk check (case f) fixed 2026-12-20e: the 1 s push limit spans creatures; the check no longer counts solid corners or a let-through player following an animal.
