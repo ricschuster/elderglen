@@ -1,0 +1,27 @@
+{
+  "cell": [16, 16],
+  "names": [
+    "animal-rabbit-young-down-0",
+    "animal-rabbit-young-down-1",
+    "animal-rabbit-young-down-2",
+    "animal-rabbit-young-down-3",
+    "animal-rabbit-young-right-0",
+    "animal-rabbit-young-right-1",
+    "animal-rabbit-young-right-2",
+    "animal-rabbit-young-right-3",
+    "animal-rabbit-young-up-0",
+    "animal-rabbit-young-up-1",
+    "animal-rabbit-young-up-2",
+    "animal-rabbit-young-up-3",
+    "animal-rabbit-young-graze-down-0",
+    "animal-rabbit-young-graze-down-1",
+    "animal-rabbit-young-graze-right-0",
+    "animal-rabbit-young-graze-right-1",
+    "animal-rabbit-young-sleep-0",
+    "animal-rabbit-young-sleep-1",
+    "animal-rabbit-young-spare-0",
+    "animal-rabbit-young-spare-1"
+  ],
+  "ramp": "o",
+  "tones": ["#332433", "#523c47", "#735e5a", "#948276", "#b5a796", "#d6cbb4"]
+}

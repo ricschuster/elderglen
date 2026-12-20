@@ -858,6 +858,34 @@ def pets():
               extra={"ramp": px.LETTER["wool"], "tones": tones})
 
 
+ANIMAL_SHEETS = {16: ["chicken", "chicken-young", "duck", "duck-young", "rabbit", "rabbit-young"],
+                 32: ["cow", "cow-young", "goat", "goat-young", "sheep", "sheep-young", "sheep-shorn",
+                      "pig", "pig-young"]}
+ANIMAL_POSES = ([f"down-{i}" for i in range(4)] + [f"right-{i}" for i in range(4)]
+                + [f"up-{i}" for i in range(4)]
+                + ["graze-down-0", "graze-down-1", "graze-right-0", "graze-right-1",
+                   "sleep-0", "sleep-1", "spare-0", "spare-1"])
+
+
+def animals():
+    """art/animals/<sheet>/animal-<sheet>.png (note 140 package A4a), once, base palette: 4 by 5
+    cells, 16 by 16 for the coop animals and 32 by 32 for the barn animals. Keys
+    animal-<sheet>-<pose>, poses in ANIMAL_POSES (left is right mirrored). The coat is the wool
+    ramp, recoloured per coat in the game (src/content/animal-coats.json); the rest is fixed."""
+    global SEASON
+    SEASON = "spring"
+    tones = ["#%02x%02x%02x" % px.PAL[px.INDEX_OF[("wool", k)]] for k in range(6)]
+    for cell, sheets in ANIMAL_SHEETS.items():
+        for sheet in sheets:
+            idx = px.read_indexed(os.path.join(SRC, "animals", f"{sheet}.png"))
+            if idx.shape != (cell * 5, cell * 4):
+                raise SystemExit(f"animals/{sheet}.png is {idx.shape[1]} by {idx.shape[0]}, "
+                                 f"not {cell * 4} by {cell * 5}")
+            names = [f"animal-{sheet}-{p}" for p in ANIMAL_POSES]
+            write(f"animals/{sheet}", f"animal-{sheet}", px.to_rgba(idx), (cell, cell), names,
+                  extra={"ramp": px.LETTER["wool"], "tones": tones})
+
+
 def crop_stages(crop):
     """art-source/crops/<crop>-g<k>.png for k = 1, 2, ... while they exist."""
     paths = []
@@ -1141,6 +1169,7 @@ def main():
         export(px.variant_palette(variant))
     people()
     pets()
+    animals()
     crop_art()
     tool_icons()
     materials_icons()
