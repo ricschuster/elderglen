@@ -39,6 +39,13 @@ Changes the care rules of note 23 (the per-animal Let out goes, the animal gate 
 7. **Farmstead cows (note 138).** Two cows, one white and one brown, walk, graze and rest in the
    farmstead yard by day. They are in the byre by night, in rain and in winter (not drawn). They
    belong to the keeper: no menu, no products, not in the save.
+8. **Udders (owner, 2026-12-20).** Cow and goat udders are drawn clearly bigger and always the
+   same size (Stardew, from memory, SC-256): no milk-ready look and no extra sheets.
+9. **Coat on buying (Stardew, saved Cow and Chicken pages; owner, 2026-12-20).** Random, half white
+   and half brown. The coat is named while the player picks the building, before paying, so
+   cancelling and trying again rolls anew. This settles the proposal in ruling 3 for bought animals.
+10. **Morning walk out (Stardew, from the reference shots; owner, 2026-12-20).** With the gate open
+    on a fair day the animals come out one after another over the first game hour, from 6 am.
 
 ## Proposed with the rulings (not objected)
 
@@ -100,8 +107,8 @@ What the frames show (they feed SC-253 to SC-255):
 
 ## Open
 
-- Whether the bought animal's coat is picked by the player or at random (proposed random).
-- The time of the morning walk out (proposed: on waking, staggered over the first game hour).
+- The coat of a hatched chick: random (ruling 3) or by the egg. Stardew goes by the egg's colour
+  (saved Chicken page), but Elderglen has no brown egg. Random until the owner says otherwise.
 
 ## Built: A2a coop seed (2026-12-19)
 
@@ -509,3 +516,142 @@ standing, the outline rule and sizes unchanged.
 - `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
   another material): sheep 20 + 41, lamb 20 + 44, shorn 7 + 57, pig 36 + 87, piglet 4 + 44,
   fixed parts and marks at the coat edge, left on purpose.
+
+## Built: A3e-1 sheep fixes after the owner's look (2026-12-20)
+
+The owner looked at `a3-barn-anim.gif`. Two points on the sheep ("sheep eating look like their
+heads fell off"; "adult sheep walking up and down: 2 of the legs are disconnected and not moving"),
+plus the weak spots listed above. Fixed on `sheep.png`, `sheep-shorn.png` and `sheep-young.png`.
+Review image, before over after: `art-source/build/review/a3e-sheep.png`.
+
+- **Graze right:** the wool (bare skin on the shorn sheep) slopes from the shoulder down into the
+  back of the head with no dark line between them. The head is redrawn tilted, nose down, with the
+  ear at its top back and the near front leg clear behind the jaw. Frame 1 dips the head 1 px.
+- **Graze down:** the dark arc over the head is gone. A lit neck with shaded sides runs into the
+  crown; the head hangs in front of the chest with the muzzle near the grass and hides the far legs.
+- **Front and back walks:** the far legs run from the belly to the hoof, darker than the near legs
+  and just inside them, their hooves 1 row higher. Frames 1 and 3 lift diagonal pairs and all legs
+  follow the body bob. The lamb had no far legs in these views; it has them now.
+- **Side walk:** near legs 2 px inside their edge on the sheep and shorn sheep (the lamb stays at
+  1 px). Both stride frames are redrawn with diagonal pairs and no crossing legs.
+- **Marks (sheep and lamb):** a few curl clumps one ramp step stronger and a lumpy lower right
+  shade; the rest of the coat is left as it was.
+- **Sleep breath (all three):** the whole back rises 1 px and its marks move with it.
+- **Weak spots left:** the woolly sheep's grazing neck is thick, so the shoulder still reads
+  heavy; in graze down the jaw edge touches the near legs' edge and reads as one dark patch; the
+  lamb's legs sit close together in the stride; the lifted far hooves are small dark blocks at 1x.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): sheep 38 + 42, shorn 8 + 58, lamb 12 + 42, fixed parts at the edge.
+
+## Built: A3e-2 pig fixes after the owner's look (2026-12-20)
+
+Two owner points ("pigs eating look like their heads fell off"; "pig walking away looks like ears are
+floating above body") and the weak spots above, fixed on `pig.png` and `pig-young.png`. Review image,
+before over after: `art-source/build/review/a3e-pig.png`.
+
+- **Graze right:** back, neck and head are one sloping mass with no line between. The head tilts
+  nose down, the ear stands at the poll and flops forward, the eye is clear below it and the snout
+  disc slants to the grass. The front legs stand 3 px (piglet 2 px) further back, so the near one
+  shows behind the jaw. Frame 1 dips ear, head and snout 1 px.
+- **Graze down:** a lit neck with shaded sides runs into the crown; the ears hang at the sides and
+  the snout is at hoof height, in front of the chest and the far legs.
+- **Back walk:** the back of the head shows above the rump with the ears growing out of its sides,
+  joined to the back by a soft shade row, in all four frames. The tail is a small curl on the rump.
+- **Piglet snout (front and graze down):** a pink disc with two nostrils and a `wool` 1 lower edge.
+- **Legs:** front and back walks have a darker far pair inside the near pair, hooves 1 row higher,
+  stepping as diagonal partners. Side strides are redrawn with diagonal pairs and no crossing legs.
+- **Sleep breath:** the whole back and its marks rise 1 px. Every cell is one connected shape (the
+  tail curls were joined only at a corner).
+- **Weak spots left:** from behind, the head sits low and wide and can read as a cap at 1x; the
+  piglet's far legs are 1 px stubs whose hooves run into the near ones in the step frames; the side
+  walk and sleep keep the dark neck line; the piglet's snout disc is soft against its coat.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): pig 9 + 80, piglet 11 + 90, fixed parts at the edge.
+
+## Built: A3e-3 cow fixes after the owner's look (2026-12-20)
+
+The owner's udder point (ruling 8) and the weak spots above, fixed on `cow.png` and
+`cow-young.png`. Review image, before over after in white and after in brown:
+`art-source/build/review/a3e-cow.png`.
+
+- **Udder:** one size in every pose. Side walk and graze right: a pink bag 6 px wide and 4 px deep
+  inside its outline, joined to the belly in front of the hind legs, lit top left, shaded below, two
+  teats; the far hind leg is thinned behind it. Back walk: a bag 8 px wide under the tail tuft,
+  which moves with the bob. Sleep: a pink edge by the haunch. None in the front views, where it
+  would hang under the muzzle.
+- **Cow face:** the dark side lines are gone. The brow is wider than the jaw, the cheeks round in
+  and the body's shade sets the head off. In graze down a lit neck runs into the crown and the
+  horns stand out at the sides above the ears.
+- **Back view:** the poll, horns and ears are one shape joined to the rump by a soft shade row; the
+  tail is lit with soft edges. The calf's head is redrawn the same way, its ears drooping a little.
+- **Marks:** thigh and shoulder lines, belly and lower right shade one ramp step darker.
+- **Legs:** front and back walks have two darker far legs, hooves 1 row higher, stepping as diagonal
+  partners of the near pair. The side strides are redrawn with diagonal pairs and no crossing legs.
+- **Calf muzzle:** soft pink with two nostrils and a `wool` 1 lower edge.
+- **Sleep breath:** the back and its marks rise 1 px together. Every cell is one connected shape.
+- **Preview:** `preview.py` gives every coat its own row in both GIFs, for both batches.
+- **Weak spots left:** the white cow's horns are pale against its coat from the front; the cow's
+  graze down is a wide, plain forehead; the standing cow's far hind leg is a thin strip behind the
+  udder; the calf's far legs stand tight against its near legs.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): cow 21 + 165, calf 3 + 136, fixed parts and marks at the edge.
+
+## Built: A3e-4 goat fixes after the owner's look (2026-12-20)
+
+The owner's udder point (ruling 8) and the faults found on the other barn animals, fixed on
+`goat.png` and `goat-young.png`. Review image, before over after:
+`art-source/build/review/a3e-goat.png`.
+
+- **Udder (adult only):** one size in every pose, in the cow's pinks. Walk right and graze right: a
+  bag 5 px wide and 4 px deep in front of the hind legs, narrowing to two teats, lit top left,
+  shaded below, the far hind leg thinned behind it. Back walk: a bag 6 px wide between the hind legs
+  with two teats, moving with the bob. Sleep: a pink edge by the haunch.
+- **Graze down:** the goat's horns sweep out and back from the crown, the ears stand out below them,
+  two eyes sit between, and a lit neck runs into the crown. The kid's head joins the same way, with
+  soft nubs for buds.
+- **Back views:** the ring is gone. Poll, horns and ears are one shape above the rump, over a soft
+  shade row, with a short upright tail. The kid's horn buds are joined to the head, front and back.
+- **Front views:** the dark lines down the face are gone; the body's shade sets the face off.
+- **Legs:** front, back and graze down views have two darker far legs. In the walks the hooves step
+  as diagonal partners. The side strides are redrawn with diagonal pairs and no crossing legs.
+- **Marks:** thigh and shoulder lines, belly and lower right shade one ramp step darker.
+- **Sleep breath:** back, haunch marks and tail rise 1 px together; the tails are joined to the
+  rump. Every cell is one connected shape.
+- **Weak spots left:** the kid's buds in graze down are faint (dark ones read as a second pair of
+  eyes); the graze down horns are wider than in the front walk; the back tails are soft and quiet
+  at 1x; the adult's back view is 2 px wider at the legs than its front view, to fit the udder.
+- `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
+  another material): goat 38 + 108, kid 24 + 19, fixed parts and marks at the edge.
+
+## Built: A3e-5 pig eating heads, and the cows approved (2026-12-20)
+
+- **Cow and calf approved** by the owner, 2026-12-20 (A3e-3), both coats.
+- **Pig and piglet eating poses redrawn** after the owner's second look ("the snout is too big",
+  then "the whole head looks wrong"). This replaces the graze poses of A3e-2. From the side the
+  back slopes down into a separate lowered head with its own ear, brow, eye and jaw, and a small
+  upright snout disc at the grass. From the front the walk's face sits low with the ears at its
+  top corners, and the back shows as a hump behind it. Frame 1 dips the head 1 px.
+- Review image: `art-source/build/review/a3e-pig-eating.png` (before over after).
+- **Sheep, shorn sheep, lamb (A3e-1), goat and kid (A3e-4) approved** by the owner, 2026-12-20, as
+  drawn.
+
+## Built: A3e-6 pig eating poses from the walk views (2026-12-20)
+
+Replaces the graze poses of A3e-2 and A3e-5, which the owner said still did not look like the same
+pig. Both sheets, row 3 only. Each eating cell now starts from the matching walk cell.
+
+- **From the front:** the walk's own face (ears, eyes, cheek lines, snout) moves down 7 px between
+  the front legs, which stand 1 px wider. The back shows above it as a low rounded hump, a step
+  darker toward the head, with only a soft line at the crown.
+- **From the side:** the walk's own head, ear, eye, cheek line and snout move down, 6 px at the ear
+  and 8 px at the snout (piglet 5 and 7), which gives a slight nose down tilt. The back slopes into
+  a short neck and the top of the cheek line is left out there. The front legs stand 3 px (piglet
+  1 px) further back, so they show behind the jaw.
+- Frame 1 is the same head 1 px lower. The neck follows; body and legs stay still.
+- Review image: `art-source/build/review/a3e-pig-eating.png` (walk cell beside its eating cells).
+  Waiting on the owner's look.
+
+## Owner's look: barn batch approved (2026-12-20)
+
+Pig and piglet approved with the A3e-6 eating poses. With the cows, sheep and goats approved the
+same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and A5.
