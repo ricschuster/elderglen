@@ -626,8 +626,9 @@ The owner's udder point (ruling 8) and the faults found on the other barn animal
   back slopes down into a separate lowered head with its own ear, brow, eye and jaw, and a small
   upright snout disc at the grass. From the front the walk's face sits low with the ears at its
   top corners, and the back shows as a hump behind it. Frame 1 dips the head 1 px.
-- Review image: `art-source/build/review/a3e-pig-eating.png` (before over after). Waiting on the
-  owner's look, with the sheep (A3e-1) and the goat (A3e-4).
+- Review image: `art-source/build/review/a3e-pig-eating.png` (before over after).
+- **Sheep, shorn sheep, lamb (A3e-1), goat and kid (A3e-4) approved** by the owner, 2026-12-20, as
+  drawn.
 
 ## Built: A3e-6 pig eating poses from the walk views (2026-12-20)
 
