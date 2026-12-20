@@ -682,3 +682,29 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
 - Judgement calls: the guest's Action line is predicted, not sent back (an intent answer is only a refusal
   reason); the clock tick catches up from the last mark, so a gate opened mid-hour does not lose steps to tool
   minutes; a festival keeps the animals still while time stands still, and they catch up on leaving.
+
+## Built: A4a sheets in game (2026-12-20)
+
+- **Export:** `animals()` in `scripts/art/export_glimpse.py` writes `art/animals/<sheet>/animal-<sheet>.png`
+  and `.json` for the 15 sources, once, base palette, failing loudly on a wrong size (64 by 80 or 128 by
+  160). Keys `animal-<sheet>-<pose>`, poses in sheet order: `down-0..3`, `right-0..3`, `up-0..3`,
+  `graze-down-0/1`, `graze-right-0/1`, `sleep-0/1`, `spare-0/1`. The json carries the `wool` ramp tones.
+- **Painter:** `src/scenes/art-animal.ts`. `animalTexture(scene, animal)` returns the key of a cached
+  canvas `animal-<sheet>-<coat>` (painted on demand, coat on the `wool` ramp, a bad coat wraps) with the
+  frame names above minus the `animal-<sheet>-` prefix. `animalSheetTexture(scene, sheet, coat)` and
+  `animalCell(sheet)` (16 or 32) are there for the wandering package. Left is `setFlipX`.
+- **Sheet choice:** `animalSheet(animal)` in `src/core/animals.ts` (tested in `tests/animalsheet.test.ts`):
+  `<species>-young` below `GROW_DAYS`, `sheep-shorn` for a grown sheep with `shorn`, else the species.
+  I added one optional saved field, `Animal.shorn` (set when a sheep's wool is taken in `collect`,
+  cleared when it makes wool again, absent on old saves), because `lay` restarts at 0 after wool is
+  taken and is also 0 for a sheep that never grew wool, so the two cannot be told apart from the old fields.
+- **Indoors:** `drawCoopInside` shows `down-0` (or a flipped `right-0` on odd columns) by day and `sleep-0`
+  at night (`petNight`, now exported from `farm-pet.ts`), at the slot, ground shadow sized to the cell.
+  Animals with `outside` are no longer drawn indoors (they were before). Sprite depth is `sortDepth`.
+  The room redraws on state change, so a night that begins while standing in the room shows at the next
+  redraw (A4b's per-frame wandering will own this).
+- **Removed:** the placeholder farm animal grids and `animalKey`; `art-animals.ts` keeps only the horse `steed`.
+- **Look:** `scripts/playtest/animals-look.mjs <dir>` fills the coop and barn through the state and saves
+  day and night shots; the review image is `art-source/build/review/a4a-ingame.png` (git-ignored).
+- **Leftover:** `animalSlots` still lists out animals (feeding and petting use it), so an out animal can
+  still be petted at its empty slot until A4c.

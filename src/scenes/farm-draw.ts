@@ -1812,6 +1812,7 @@ export function drawCoopInside(farm: FarmScene): void {
         "down-0",
       )
       .setOrigin(0.5, 1);
+    image.setDepth(sortDepth(image.y));
     if (night) image.setFrame("sleep-0");
     else if (x % 2 === 1) image.setFlipX(true).setFrame("right-0");
     farm.uiCamera.ignore(image);
