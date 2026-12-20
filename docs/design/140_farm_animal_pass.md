@@ -46,6 +46,10 @@ Changes the care rules of note 23 (the per-animal Let out goes, the animal gate 
    cancelling and trying again rolls anew. This settles the proposal in ruling 3 for bought animals.
 10. **Morning walk out (Stardew, from the reference shots; owner, 2026-12-20).** With the gate open
     on a fair day the animals come out one after another over the first game hour, from 6 am.
+11. **Animals block the player (owner, 2026-12-20).** A farm animal is solid to the player where it
+    stands, indoors and out, and so is the pet. Pushing against one for a moment moves it aside.
+    With nowhere to go it lets the player through, so no one is trapped (proposed, not objected).
+    An animal never steps onto a player's tile. Stardew unchecked.
 
 ## Proposed with the rulings (not objected)
 
