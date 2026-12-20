@@ -1,0 +1,727 @@
+import type Phaser from "phaser";
+import {
+  animalSheet,
+  animalSlots,
+  animalsIn,
+  BARN_FOOTPRINT,
+  BARN_MAP,
+  COOP_FOOTPRINT,
+  COOP_MAP,
+  GATE_TILES,
+  GROW_DAYS,
+  isBuilt,
+  siteOf,
+  SPECIES,
+  type Animal,
+  type Building,
+} from "../core/animals";
+import {
+  animalSpeed,
+  chooseRest,
+  facingFrame,
+  facingOf,
+  pickTile,
+  spreadTiles,
+  walkFrameMs,
+  walkReach,
+  type Facing,
+  type Tile,
+} from "../core/animal-wander";
+import { isFarmMap } from "../core/farmtypes";
+import { findPath } from "../core/pathing";
+import { animalCell, animalTexture } from "./art-animal";
+import { petNight } from "./farm-pet";
+import { sortDepth } from "./depth";
+import { FollowShadow } from "./shadows";
+import type { FarmScene } from "./FarmScene";
+
+// The farm animals as moving sprites (note 140 A4b): they walk, rest, graze and sleep out on the farm
+// map and on the floor of the coop and barn. Wandering is drawing only: it lives here, is never saved
+// and never changes the rules state. `animalHerd` holds one actor per animal in sight on this map.
+
+type Purpose = "wander" | "home" | "slot";
+type Mode = "rest" | "walk" | "sleep";
+
+interface Pt {
+  x: number;
+  y: number;
+}
+
+export interface AnimalActor {
+  id: number;
+  building: Building;
+  sprite: Phaser.GameObjects.Image;
+  shadow: FollowShadow;
+  /** The small white product mark (indoors). */
+  mark?: Phaser.GameObjects.Rectangle;
+  /** Feet, in pixels. */
+  x: number;
+  y: number;
+  route: Pt[];
+  face: Facing;
+  purpose: Purpose;
+  mode: Mode;
+  graze: boolean;
+  /** The herd clock (ms) the current rest ends. */
+  until: number;
+  /** True between leaving a tile centre and reaching the next one. */
+  committed: boolean;
+  alpha: number;
+  fade: -1 | 0 | 1;
+  /** The herd clock a walk home found no route. */
+  stuck?: number;
+  cell: number;
+}
+
+export interface AnimalHerd {
+  map: string;
+  indoor: boolean;
+  actors: Map<number, AnimalActor>;
+  /** Whether each animal was out at the last sync, to see an animal turn out. */
+  seen: Map<number, boolean>;
+  /** The herd clock in ms: it runs on `dt`, so a test can run it faster than the frame. */
+  t: number;
+  searches: number;
+  random: () => number;
+  solidMemo: Map<number, boolean>;
+  freeMemo: Map<number, boolean>;
+  occupied: Map<number, number>;
+  player: Pt;
+}
+
+const SEARCHES_PER_FRAME = 1;
+const WANDER_LIMIT = 300;
+const HOME_LIMIT = 2500;
+const FADE_MS = 600;
+const key = (x: number, y: number): number => y * 4096 + x;
+
+function tileAt(ts: number, x: number, y: number): Tile {
+  return { x: Math.floor(x / ts), y: Math.floor((y - 1) / ts) };
+}
+
+/** The building of the map being drawn: the room the player is in, or the one standing on this farm. */
+function indoorBuilding(farm: FarmScene): Building | undefined {
+  return farm.mapId === COOP_MAP
+    ? "coop"
+    : farm.mapId === BARN_MAP
+      ? "barn"
+      : undefined;
+}
+
+/** The tile below a building's gate (where an animal steps out) and the gate tile itself. */
+function gateOf(
+  farm: FarmScene,
+  b: "coop" | "barn",
+): { gate: Tile; below: Tile } | undefined {
+  const s = siteOf(farm.state, b, farm.mapId);
+  if (!s || !isBuilt(farm.state.animals, b)) return undefined;
+  const h = b === "coop" ? COOP_FOOTPRINT.h : BARN_FOOTPRINT.h;
+  const list = GATE_TILES[b] as readonly number[];
+  const gx = s.x + list[Math.floor(list.length / 2)]!;
+  const gy = s.y + h - 1;
+  return { gate: { x: gx, y: gy }, below: { x: gx, y: gy + 1 } };
+}
+
+function solid(farm: FarmScene, h: AnimalHerd, x: number, y: number): boolean {
+  const k = key(x, y);
+  let v = h.solidMemo.get(k);
+  if (v === undefined) {
+    const m = farm.map;
+    v = h.indoor
+      ? m.isBlocked(x, y) || !!m.serviceAt(x, y)
+      : x < 0 ||
+        y < 0 ||
+        x >= m.width ||
+        y >= m.height ||
+        farm.tileBlocked(x, y);
+    h.solidMemo.set(k, v);
+  }
+  return v;
+}
+
+/** Open ground an animal may stand on or pass: never blocked, a crop, an exit, or (indoors) the door. */
+function free(farm: FarmScene, h: AnimalHerd, x: number, y: number): boolean {
+  const k = key(x, y);
+  let v = h.freeMemo.get(k);
+  if (v === undefined) {
+    const m = farm.map;
+    v =
+      !solid(farm, h, x, y) &&
+      !m.exitAt(x, y) &&
+      !(h.indoor && m.entries.some((e) => e.x === x && e.y === y)) &&
+      (h.indoor || !farm.store.soil.plotAt(x, y)?.crop);
+    h.freeMemo.set(k, v);
+  }
+  return v;
+}
+
+/** `free`, and room for a long body: a barn animal keeps a tile from walls on both sides (not on a slot). */
+function fits(
+  farm: FarmScene,
+  h: AnimalHerd,
+  a: AnimalActor,
+  x: number,
+  y: number,
+): boolean {
+  if (!free(farm, h, x, y)) return false;
+  if (a.cell < 32) return true;
+  if (
+    h.indoor &&
+    slotTile(farm, a.id)?.x === x &&
+    slotTile(farm, a.id)?.y === y
+  )
+    return true;
+  return !solid(farm, h, x - 1, y) && !solid(farm, h, x + 1, y);
+}
+
+function slotTile(farm: FarmScene, id: number): Tile | undefined {
+  const b = indoorBuilding(farm);
+  if (!b) return undefined;
+  const s = animalSlots(farm.state, b).find((o) => o.animal.id === id);
+  return s ? { x: s.x, y: s.y } : undefined;
+}
+
+function pxOf(ts: number, t: Tile): Pt {
+  return { x: (t.x + 0.5) * ts, y: (t.y + 1) * ts - 1 };
+}
+
+function makeActor(
+  farm: FarmScene,
+  an: Animal,
+  at: Tile,
+  mode: Mode,
+  fadeIn: boolean,
+): AnimalActor {
+  const ts = farm.map.tileSize;
+  const p = pxOf(ts, at);
+  const cell = animalCell(animalSheet(an));
+  const sprite = farm.add
+    .image(p.x, p.y, animalTexture(farm, an), "down-0")
+    .setOrigin(0.5, 1);
+  farm.uiCamera.ignore(sprite);
+  const grown = an.age >= GROW_DAYS;
+  const shadow = new FollowShadow(
+    farm,
+    Math.round(cell * (grown ? 0.9 : 0.55)),
+    farm.uiCamera,
+  );
+  const a: AnimalActor = {
+    id: an.id,
+    building: SPECIES[an.species].building,
+    sprite,
+    shadow,
+    x: p.x,
+    y: p.y,
+    route: [],
+    face: "down",
+    purpose: "wander",
+    mode,
+    graze: false,
+    until: 0,
+    committed: false,
+    alpha: fadeIn ? 0 : 1,
+    fade: fadeIn ? 1 : 0,
+    cell,
+  };
+  return a;
+}
+
+function destroyActor(a: AnimalActor): void {
+  a.sprite.destroy();
+  a.shadow.destroy();
+  a.mark?.destroy();
+}
+
+/** Remove every actor (map change, shutdown). */
+export function clearAnimals(farm: FarmScene): void {
+  const h = farm.animalHerd;
+  if (h) for (const a of h.actors.values()) destroyActor(a);
+  farm.animalHerd = undefined;
+}
+
+function newHerd(farm: FarmScene, random: () => number): AnimalHerd {
+  const herd: AnimalHerd = {
+    map: farm.mapId,
+    indoor: indoorBuilding(farm) !== undefined,
+    actors: new Map(),
+    seen: new Map(),
+    t: 0,
+    searches: 0,
+    random,
+    solidMemo: new Map(),
+    freeMemo: new Map(),
+    occupied: new Map(),
+    player: { x: -1, y: -1 },
+  };
+  farm.events.once("shutdown", () => {
+    if (farm.animalHerd === herd) farm.animalHerd = undefined;
+  });
+  return herd;
+}
+
+/** The animals this map shows: out ones on the farm, the ones at home in the room. */
+function inSight(farm: FarmScene): Animal[] {
+  const b = indoorBuilding(farm);
+  if (b) {
+    const slots = new Set(animalSlots(farm.state, b).map((s) => s.animal.id));
+    return animalsIn(farm.state, b).filter(
+      (a) => !a.outside && slots.has(a.id),
+    );
+  }
+  if (!isFarmMap(farm.mapId)) return [];
+  return farm.state.animals.animals.filter(
+    (a) =>
+      a.outside && gateOf(farm, SPECIES[a.species].building as "coop" | "barn"),
+  );
+}
+
+function spawnOutside(farm: FarmScene, h: AnimalHerd, list: Animal[]): void {
+  const ppl = (x: number, y: number): boolean =>
+    free(farm, h, x, y) && !(x === h.player.x && y === h.player.y);
+  for (const b of ["coop", "barn"] as const) {
+    const g = gateOf(farm, b);
+    const mine = list.filter((a) => SPECIES[a.species].building === b);
+    if (!g || mine.length === 0) continue;
+    const spots = spreadTiles(g.below, mine.length, h.random, ppl);
+    mine.forEach((an, i) => {
+      const a = makeActor(farm, an, spots[i]!, "rest", false);
+      a.until = h.t + h.random() * 3000;
+      h.actors.set(an.id, a);
+    });
+  }
+}
+
+/** Start an animal at a building's gate (or the room's door) and let it walk in or out. */
+function spawnAtDoor(farm: FarmScene, h: AnimalHerd, an: Animal): void {
+  const ts = farm.map.tileSize;
+  const b = SPECIES[an.species].building;
+  let from: Tile;
+  let first: Tile | undefined;
+  if (h.indoor) {
+    const e = farm.map.entry("door");
+    if (!e) return;
+    from = { x: Math.floor(e.x), y: Math.floor(e.y) };
+  } else {
+    const g = gateOf(farm, b as "coop" | "barn");
+    if (!g) return;
+    from = g.gate;
+    first = g.below;
+  }
+  const a = makeActor(farm, an, from, "walk", true);
+  if (first) a.route = [pxOf(ts, first)];
+  else a.mode = "rest";
+  a.until = h.t + 400;
+  h.actors.set(an.id, a);
+}
+
+function spawnIndoor(farm: FarmScene, h: AnimalHerd, an: Animal): void {
+  const s = slotTile(farm, an.id);
+  if (!s) return;
+  const night = petNight(farm.state);
+  const a = makeActor(farm, an, s, night ? "sleep" : "rest", false);
+  a.purpose = night ? "slot" : "wander";
+  a.until = h.t + h.random() * 4000;
+  h.actors.set(an.id, a);
+}
+
+function actorTile(farm: FarmScene, a: AnimalActor): Tile {
+  return tileAt(farm.map.tileSize, a.x, a.y);
+}
+
+function stepOk(
+  farm: FarmScene,
+  h: AnimalHerd,
+  a: AnimalActor,
+  t: Tile,
+): boolean {
+  if (!fits(farm, h, a, t.x, t.y)) return false;
+  if (t.x === h.player.x && t.y === h.player.y) return false;
+  if (a.purpose === "slot") return true;
+  const o = h.occupied.get(key(t.x, t.y));
+  return o === undefined || o === a.id;
+}
+
+function toPoints(farm: FarmScene, tiles: Tile[]): Pt[] {
+  return tiles.map((t) => pxOf(farm.map.tileSize, t));
+}
+
+function startRest(h: AnimalHerd, a: AnimalActor): void {
+  const r = chooseRest(h.random);
+  a.mode = "rest";
+  a.graze = r.kind === "graze";
+  a.until = h.t + r.ms;
+}
+
+/** Plan the next walk for an actor at rest (one search; the caller has counted it). */
+function plan(
+  farm: FarmScene,
+  h: AnimalHerd,
+  a: AnimalActor,
+  an: Animal,
+): void {
+  const ts = farm.map.tileSize;
+  const from = actorTile(farm, a);
+  const grid = (allow?: Tile) => ({
+    width: farm.map.width,
+    height: farm.map.height,
+    blocked: (x: number, y: number): boolean =>
+      !(allow && allow.x === x && allow.y === y) &&
+      (!fits(farm, h, a, x, y) ||
+        (a.purpose !== "slot" && (h.occupied.get(key(x, y)) ?? a.id) !== a.id)),
+  });
+  if (a.purpose === "wander") {
+    const reach = walkReach(an.age < GROW_DAYS);
+    const slots = h.indoor
+      ? new Set(
+          animalSlots(farm.state, indoorBuilding(farm)!).map((s) =>
+            key(s.x, s.y),
+          ),
+        )
+      : undefined;
+    const t = pickTile(
+      from,
+      h.random,
+      (x, y) =>
+        fits(farm, h, a, x, y) &&
+        !h.occupied.has(key(x, y)) &&
+        !(x === h.player.x && y === h.player.y) &&
+        !slots?.has(key(x, y)),
+      reach.min,
+      reach.max,
+    );
+    const path = t && findPath(grid(), from, t, WANDER_LIMIT);
+    if (path && path.length > 0) {
+      a.route = toPoints(farm, path);
+      a.mode = "walk";
+    } else startRest(h, a);
+    return;
+  }
+  if (a.purpose === "slot") {
+    const s = slotTile(farm, a.id);
+    const path = s && findPath(grid(s), from, s, WANDER_LIMIT * 3);
+    if (!path) {
+      a.stuck ??= h.t;
+      a.until = h.t + 1500;
+      if (s && h.t - a.stuck > 8000) {
+        const p = pxOf(ts, s);
+        a.x = p.x;
+        a.y = p.y;
+      }
+      return;
+    }
+    a.stuck = undefined;
+    if (path.length === 0) {
+      a.mode = "sleep";
+      return;
+    }
+    a.route = toPoints(farm, path);
+    a.mode = "walk";
+    return;
+  }
+  // Home: to the gate tile's front, then into the gate; indoors to the door tile.
+  let targets: Tile[];
+  let end: Tile | undefined;
+  if (h.indoor) {
+    const e = farm.map.entry("door");
+    targets = e ? [{ x: Math.floor(e.x), y: Math.floor(e.y) }] : [];
+  } else {
+    const g = gateOf(farm, a.building as "coop" | "barn");
+    targets = g
+      ? [
+          g.below,
+          { x: g.below.x - 1, y: g.below.y },
+          { x: g.below.x + 1, y: g.below.y },
+        ]
+      : [];
+    end = g?.gate;
+  }
+  for (const t of targets) {
+    const path = findPath(grid(t), from, t, HOME_LIMIT);
+    if (!path) continue;
+    const pts = toPoints(farm, path);
+    if (end) pts.push(pxOf(ts, end));
+    a.route = pts;
+    a.mode = "walk";
+    a.stuck = undefined;
+    return;
+  }
+  a.stuck ??= h.t;
+  a.until = h.t + 1500;
+}
+
+function arrive(h: AnimalHerd, a: AnimalActor): void {
+  if (a.purpose === "home") a.fade = -1;
+  else if (a.purpose === "slot") a.mode = "sleep";
+  else startRest(h, a);
+}
+
+function offScreen(farm: FarmScene, a: AnimalActor): boolean {
+  return !farm.cameras.main.worldView.contains(a.x, a.y - 8);
+}
+
+function update(
+  farm: FarmScene,
+  h: AnimalHerd,
+  a: AnimalActor,
+  an: Animal,
+  wanted: boolean,
+  dt: number,
+): boolean {
+  const ts = farm.map.tileSize;
+  const night = petNight(farm.state);
+  const gone = !wanted;
+  if (!a.committed) {
+    if (gone && a.purpose !== "home") {
+      a.purpose = "home";
+      a.route = [];
+      a.mode = "rest";
+      a.until = 0;
+      a.stuck = undefined;
+    } else if (!gone) {
+      if (a.purpose === "home") {
+        a.purpose = h.indoor && night ? "slot" : "wander";
+        a.fade = 1;
+        a.until = 0;
+        a.mode = "rest";
+      }
+      if (h.indoor) {
+        if (night && a.purpose !== "slot") {
+          a.purpose = "slot";
+          a.route = [];
+          a.mode = "rest";
+          a.until = 0;
+        } else if (!night && a.purpose === "slot") {
+          a.purpose = "wander";
+          a.mode = "rest";
+          a.until = h.t + h.random() * 2500;
+        }
+      } else if (night && a.mode !== "sleep") {
+        a.route = [];
+        a.mode = "sleep";
+      } else if (!night && a.mode === "sleep") {
+        a.mode = "rest";
+        a.until = h.t + h.random() * 3000;
+      }
+    }
+  }
+  const now = h.t;
+  if (a.fade !== 0) {
+    a.alpha = Math.max(
+      0,
+      Math.min(1, a.alpha + (a.fade * dt * 1000) / FADE_MS),
+    );
+    if (a.fade > 0 && a.alpha >= 1) a.fade = 0;
+    if (a.fade < 0 && a.alpha <= 0) return false;
+  }
+  if (a.mode === "rest" && a.route.length === 0 && now >= a.until) {
+    if (a.purpose === "home" && a.stuck !== undefined) {
+      if (now - a.stuck > 5000 || offScreen(farm, a)) a.fade = -1;
+    }
+    if (a.fade >= 0 && h.searches < SEARCHES_PER_FRAME) {
+      h.searches++;
+      plan(farm, h, a, an);
+    }
+  }
+  if (a.mode === "walk" && a.route.length > 0) {
+    const t = a.route[0]!;
+    if (!a.committed) {
+      const tt = tileAt(ts, t.x, t.y);
+      const finalGate =
+        a.purpose === "home" &&
+        !h.indoor &&
+        a.route.length === 1 &&
+        a.fade === 0 &&
+        isGateTile(farm, a, tt);
+      const spawnStep = a.fade > 0;
+      if (!finalGate && !spawnStep && !stepOk(farm, h, a, tt)) {
+        a.route = [];
+        a.mode = "rest";
+        a.until = now + 300 + h.random() * 600;
+        return true;
+      }
+      a.committed = true;
+    }
+    const dx = t.x - a.x;
+    const dy = t.y - a.y;
+    const d = Math.hypot(dx, dy);
+    const far = a.purpose === "home" && !h.indoor && a.route.length > 12;
+    const sp = animalSpeed(an.age < GROW_DAYS, far);
+    const step = sp * dt;
+    if (d > 0.01) a.face = facingOf(dx, dy);
+    if (d <= step) {
+      a.x = t.x;
+      a.y = t.y;
+      a.route.shift();
+      a.committed = false;
+      if (a.route.length === 0) arrive(h, a);
+    } else {
+      a.x += (dx / d) * step;
+      a.y += (dy / d) * step;
+    }
+  }
+  return true;
+}
+
+function isGateTile(farm: FarmScene, a: AnimalActor, t: Tile): boolean {
+  const g = gateOf(farm, a.building as "coop" | "barn");
+  return !!g && g.gate.x === t.x && g.gate.y === t.y;
+}
+
+function draw(
+  farm: FarmScene,
+  h: AnimalHerd,
+  a: AnimalActor,
+  an: Animal,
+): void {
+  const k = animalTexture(farm, an);
+  if (a.sprite.texture.key !== k) a.sprite.setTexture(k);
+  a.cell = animalCell(animalSheet(an));
+  const now = h.t;
+  const ms = walkFrameMs(a.cell, animalSpeed(an.age < GROW_DAYS, false));
+  const { row, flip } = facingFrame(a.face);
+  const stand = row === "up" ? "down" : row;
+  let frame: string;
+  if (a.mode === "sleep") frame = `sleep-${Math.floor(now / 1200) % 2}`;
+  else if (a.mode === "walk" && a.route.length > 0)
+    frame = `${row}-${Math.floor(now / ms) % 4}`;
+  else if (a.graze) frame = `graze-${stand}-${Math.floor(now / 700) % 2}`;
+  else frame = `${stand}-0`;
+  a.sprite
+    .setFrame(frame)
+    .setFlipX(a.mode !== "sleep" && flip)
+    .setPosition(a.x, a.y)
+    .setDepth(sortDepth(a.y))
+    .setAlpha(a.alpha);
+  a.shadow.place(a.x, a.y - 1, true, 1);
+  a.shadow.image.setAlpha(a.alpha);
+  if (h.indoor && an.product) {
+    if (!a.mark) {
+      a.mark = farm.add.rectangle(0, 0, 4, 3, 0xffffff).setOrigin(0.5, 0);
+      farm.uiCamera.ignore(a.mark);
+    }
+    a.mark.setPosition(a.x, a.y + 1).setDepth(sortDepth(a.y) + 0.01);
+    a.mark.setAlpha(a.alpha);
+  } else if (a.mark) {
+    a.mark.destroy();
+    a.mark = undefined;
+  }
+}
+
+/** Each frame: keep one actor per animal in sight, and walk, rest, graze and sleep them. */
+export function syncAnimals(
+  farm: FarmScene,
+  dt: number,
+  random: () => number = Math.random,
+): void {
+  const sight = isFarmMap(farm.mapId) || indoorBuilding(farm) !== undefined;
+  let h = farm.animalHerd;
+  if (h && (h.map !== farm.mapId || !sight)) {
+    clearAnimals(farm);
+    h = undefined;
+  }
+  if (!sight) return;
+  const fresh = !h;
+  if (!h) h = farm.animalHerd = newHerd(farm, random);
+  h.t += dt * 1000;
+  h.searches = 0;
+  h.solidMemo.clear();
+  h.freeMemo.clear();
+  h.occupied.clear();
+  const me = farm.hereTile();
+  h.player = { x: me.x, y: me.y };
+  const byId = new Map(farm.state.animals.animals.map((a) => [a.id, a]));
+  const want = inSight(farm);
+  const wantIds = new Set(want.map((a) => a.id));
+  if (fresh) {
+    if (h.indoor) for (const an of want) spawnIndoor(farm, h, an);
+    else spawnOutside(farm, h, want);
+  } else {
+    for (const an of want) {
+      if (h.actors.has(an.id)) continue;
+      const was = h.seen.get(an.id);
+      if (h.indoor ? was !== false : was !== true) spawnAtDoor(farm, h, an);
+      else if (h.indoor) spawnIndoor(farm, h, an);
+    }
+  }
+  for (const an of farm.state.animals.animals) h.seen.set(an.id, an.outside);
+  for (const a of h.actors.values()) {
+    const t = actorTile(farm, a);
+    h.occupied.set(key(t.x, t.y), a.id);
+  }
+  for (const [id, a] of [...h.actors]) {
+    const an = byId.get(id);
+    // Sold or removed: gone at once. An animal not in sight any more walks home first.
+    if (!an) {
+      destroyActor(a);
+      h.actors.delete(id);
+      continue;
+    }
+    const keep = update(farm, h, a, an, wantIds.has(id), dt);
+    if (!keep) {
+      destroyActor(a);
+      h.actors.delete(id);
+      continue;
+    }
+    draw(farm, h, a, an);
+  }
+}
+
+/** The animal standing on a tile of this map, if any (for A4c blocking and A4d petting). */
+export function animalAtTile(
+  farm: FarmScene,
+  x: number,
+  y: number,
+): Animal | undefined {
+  const h = farm.animalHerd;
+  if (!h) return undefined;
+  for (const a of h.actors.values()) {
+    if (a.fade < 0) continue;
+    const t = actorTile(farm, a);
+    if (t.x === x && t.y === y)
+      return farm.state.animals.animals.find((an) => an.id === a.id);
+  }
+  return undefined;
+}
+
+/** The tile an animal's actor is on now, if it is in sight. */
+export function animalTileOf(farm: FarmScene, id: number): Tile | undefined {
+  const a = farm.animalHerd?.actors.get(id);
+  return a ? actorTile(farm, a) : undefined;
+}
+
+/**
+ * Ask an animal to step aside from `from` (the player's tile): the free neighbour farthest from
+ * it, one tile. Returns false when there is nowhere to go or it is not at rest on a tile centre
+ * (the caller then lets the player through, ruling 11).
+ */
+export function moveAnimalAside(
+  farm: FarmScene,
+  id: number,
+  from: Tile,
+): boolean {
+  const h = farm.animalHerd;
+  const a = h?.actors.get(id);
+  if (!h || !a || a.committed || a.purpose === "home") return false;
+  const at = actorTile(farm, a);
+  let best: Tile | undefined;
+  let bestD = -1;
+  for (const [dx, dy] of [
+    [1, 0],
+    [-1, 0],
+    [0, 1],
+    [0, -1],
+  ] as const) {
+    const t = { x: at.x + dx, y: at.y + dy };
+    if (!stepOk(farm, h, a, t)) continue;
+    const d = Math.abs(t.x - from.x) + Math.abs(t.y - from.y);
+    if (d > bestD) {
+      best = t;
+      bestD = d;
+    }
+  }
+  if (!best) return false;
+  a.route = toPoints(farm, [best]);
+  a.mode = "walk";
+  a.graze = false;
+  return true;
+}

@@ -338,6 +338,7 @@ import {
   petAction,
   syncPet,
 } from "./farm-pet";
+import { syncAnimals, type AnimalHerd } from "./farm-animals";
 import { pickupRadius } from "../core/ground";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
@@ -658,6 +659,8 @@ export class FarmScene extends Phaser.Scene {
   /** The horse under the rider while mounted (a placeholder block). */
   private steed!: Phaser.GameObjects.Image;
   animalImages: Phaser.GameObjects.Image[] = [];
+  /** The animals in sight as moving actors (note 140 A4b). Never saved. */
+  animalHerd?: AnimalHerd;
   pos: Vec = { x: 0, y: 0 };
   facing: Facing = "down";
   /** Time spent walking, for the walk frame (note 15), and the frame shown. */
@@ -760,6 +763,7 @@ export class FarmScene extends Phaser.Scene {
     this.leaving = false;
     this.marching = false;
     this.onBed = undefined;
+    this.animalHerd = undefined;
     this.petActor = undefined;
     this.petBowl = undefined;
     this.petScene = false;
@@ -1413,6 +1417,7 @@ export class FarmScene extends Phaser.Scene {
     updateBombs(this, dt);
     this.syncVillagers(undefined, dt);
     syncPet(this, dt);
+    syncAnimals(this, dt);
     if (this.net) {
       pollFestivalNet(this);
       updateHuntView(this);
