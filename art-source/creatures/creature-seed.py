@@ -16,7 +16,7 @@ import sys
 
 import numpy as np
 
-FROZEN = False
+FROZEN = True
 if FROZEN:
     sys.exit("creature-seed.py is frozen: the PNGs are the source now")
 

@@ -12,7 +12,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..", "..")
@@ -105,6 +105,15 @@ def ref(fname, scale=2):
     return np.array(im.resize((im.width * scale // 2 if scale == 1 else im.width, im.height)) if False else im)
 
 
+def label(img, labels):
+    """Column labels (4x coordinates) along the top of a zoomed row."""
+    im = Image.fromarray(np.ascontiguousarray(img))
+    d = ImageDraw.Draw(im)
+    for x, text in labels:
+        d.text((x * 4 + 2, 3), text, fill=(240, 236, 220))
+    return np.array(im)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     W = 1600
@@ -123,16 +132,19 @@ def main():
     row = bg(W // 4, 44)
     x = 4
     stand(row, p, x, 40, 5.5)
+    labels = [(x, "person")]
     x += 22
     for name in ALL:
+        labels.append((x, name))
         for fr in frames(name):
             stand(row, fr[0], x, 40, 6.2)
             x += 17
         x += 6
     sc = cell(sheet("rock-crab"), 3, 0)
+    labels.append((x, "crab asleep"))
     stand(row, sc, x, 40, 6.2)
     x += 20
-    secs.append(zoom(row, 4)[:, :W])
+    secs.append(label(zoom(row, 4)[:, :W], labels))
     # 3. approved chicken and the rock beside the sleeping crab
     coats = json.load(open(os.path.join(ROOT, "src", "content", "animal-coats.json")))
     chick = px.read_indexed(os.path.join(ROOT, "art-source", "animals", "chicken.png"))
@@ -147,11 +159,13 @@ def main():
     rock = px.to_rgba(px.read_indexed(os.path.join(ROOT, "art-source", "nature-rocks", "rock-stone.png")))
     row = bg(W // 4, 30)
     x = 4
+    names3 = ["chicken", "chicken up", "rock-stone", "crab asleep", "crab", "pebbleback", "mossbeetle", "gloop"]
+    labels = [(4 + 20 * i, n) for i, n in enumerate(names3)]
     for spr in (cell(crgba, 0, 0), cell(crgba, 1, 0), rock, cell(sheet("rock-crab"), 3, 0), cell(sheet("rock-crab"), 0, 0),
                 cell(sheet("pebbleback"), 0, 0), cell(sheet("mossbeetle"), 0, 0), cell(sheet("gloop"), 0, 0)):
         stand(row, spr, x, 26, 6.2)
         x += 20
-    secs.append(zoom(row, 4)[:, :W])
+    secs.append(label(zoom(row, 4)[:, :W], labels))
     # 4. Stardew references (study only), at the wiki's own size
     names = ["Grub", "Rock_Crab", "Bug", "Cave_Fly", "Bat", "Green_Slime", "Duggy"]
     row = bg(W, 160)
