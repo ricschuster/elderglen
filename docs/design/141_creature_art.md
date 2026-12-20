@@ -27,6 +27,7 @@ behaviour stay as built (note 22); this note is the look only.
 4. **Rares are own recolours.** Golden Gloop (from the Gloop), Glimmer Nibbler (from the
    Frostnibbler) and Ember Lantern (from the Lanternmoth) are hand recoloured copies of their
    base frames with gold or glow details and a sparkle. The code gold tint goes.
+5. **Moss ramp (owner, 2026-12-20).** A muted olive moss ramp is added to the palette; the Mossbeetle shell uses it.
 
 ## The set
 
@@ -213,3 +214,18 @@ and the `c1-<name>.gif` walk and loop GIFs. `px lint` on each sheet: zero palett
   green in the palette); say if you want them in grass or sage instead. The Pebbleback and crab
   eyes stay unglinted until a 2 px eye is wanted (a shape change). The crab claw notches are one
   dark pixel and are the mark most likely to want a second pass.
+
+## Built: C1e moss ramp (2026-12-20)
+
+- **Ramp:** `moss`, letter `j`, appended at indices 247 to 251 (palette now 252 entries),
+  built in `make_palette.py` by the same rules: hue bends yellower and saturation falls in the
+  light. Hue 64, 62, 60, 57, 54; saturation 62, 56, 50, 44, 38; value 20, 34, 48, 62, 76.
+  Colours: `j0` #313313, `j1` #555726, `j2` #7a7a3d, `j3` #9e9b59, `j4` #c2ba78.
+  It is warmer and duller than `grass`, and not teal like `needle`.
+- **Variants:** core, never in a variant. It is a creature colour, not land, so every
+  `elderglen-*.gpl` just carries the five entries unchanged.
+- **Mapping (colour only, no pixel moved):** shell `grass` 0, 1, 2 to `moss` 0, 1, 2 (outline
+  to the darkest step; top left light kept); the `needle` 3 flecks to `moss` 3, so they read as
+  pale moss tufts. The stone patch and legs are untouched. The shell is now clearly apart from
+  the bright Gloop green.
+- **Review:** `art-source/build/review/c1-upper-olive.png`.
