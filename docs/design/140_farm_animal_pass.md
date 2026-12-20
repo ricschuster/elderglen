@@ -1,6 +1,6 @@
 # 140 Farm animal pass
 
-Status: **rulings settled with the owner, 2026-12-19f.** A1 (gate rules) built 2026-12-20; A2 to A5 not built. `PRIORITIES.md` item 6b.
+Status: **rulings settled with the owner, 2026-12-19f.** A1 to A5 built (A2 and A3 art 2026-12-19, A1, A4 and A5 2026-12-20). `PRIORITIES.md` item 6b.
 Changes the care rules of note 23 (the per-animal Let out goes, the animal gate comes in).
 
 ## What there is today
@@ -849,3 +849,45 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
   The picture's two pages have different zoom (only the host's page set `worldZoom`).
 - **Not done:** the pet is not shared (as designed). Two players who enter the same map in the same instant and are
   both lower than the incumbent rely on the 2 s wait.
+
+## Design: A5 farmstead cows (2026-12-20)
+
+Ruling 7, on the A4 herd. Nothing new is drawn and nothing is saved.
+
+- **Two fixed cows**, one white (coat 0) and one brown (coat 1), both grown. They are made up in code with
+  negative ids (-101 and -102; the pet is -1), never put in `state.animals`.
+- **When they are out** is a pure function of the state: a fair day from spring to fall (the same weather and
+  season rule as the farm's animals, `grazeProblem`), the first from 6:10 am and the second from 6:30 am, until
+  6 pm and 6:10 pm. Rain that starts mid-day sends them in. So they are never out at night.
+- **Where:** the Forest yard (x 95 to 107, y 23 to 28). It is closed on all sides, so collision alone keeps
+  them in. They come out of and go into the byre's open left stall (x 95 and 96, y 22), in the middle of the opening.
+- **Behaviour:** the A4 wandering as it is: walk, rest, graze, spread over the yard when the player arrives.
+- **No touch:** the player cannot enter the yard or stand beside a cow, so there is no petting and no pushing. A
+  tap on a cow means the tile under it, as if no cow were there.
+- **Two players:** the A4e rows carry them unchanged, as both games make the same ids.
+
+## Built: A5 farmstead cows (2026-12-20)
+
+Ruling 7 on the A4 herd. Nothing is drawn new, saved or sent new.
+
+- **`src/core/yard-cows.ts`** (pure): the map (`forest`), the stall (tiles x 95 and 96, y 22), the yard box (x 95 to 107,
+  y 23 to 28), two grown cows (-101 white, -102 brown; never in `state.animals`) and `yardCowsOut(state)`: a fair day
+  (`grazeProblem`, now exported, so the farm and the yard share one rule), the first from 6:10 to 18:00, the second
+  from 6:30 to 18:10 (start in, end out, on `ANIMALS_HOME_MINUTE`).
+- **One seam in `farm-animals.ts`:** `inYard` and `extrasOf` (the cows as extra animals the map knows), `inSight`
+  answers with `yardCowsOut`, and `gateOf` has one branch for the yard (barn only; `dx` of half a tile). The home walk,
+  `spawnAtDoor`, `isGateTile` and `spawnOutside` use that gate. The cows pass at pixel x = 96 * 16, the middle of the
+  two tiles. Walls and fence are collision, so nothing else confines them; no map was changed.
+- **Fade point:** the cow fades in and out on the stall tile (feet at row 22), in front of the open stall's straw. Its
+  feet are a pixel above the farmstead picture's foot line, so `actorDepth` lifts a yard cow over the picture there
+  (before that it vanished behind the building). The farm's coop and barn sort 4 px further back and need nothing.
+- **At every gate (coop, barn and yard):** an animal fading out keeps its back to the player, and one that has just
+  come out walks on at once (`atGateMouth`), so the next one does not appear on top of it.
+- **Look approved by the owner** (2026-12-20), walk in and walk out included.
+- **No touch:** `animalTiles`, `animalIdAtPoint` and `animalAtTile` skip yard cows (`isYardCow`), so taps, petting, the
+  push rule and Action never see them. They still keep off each other through `occupied`.
+- **Cost:** on the forest map with no cow out and no actor, the herd returns before any per frame work.
+- **Two players:** rows accept negative ids and any map (`validRows`, the room and `herdlink` do not look at ids), so
+  A4e carries the cows as it is; one assertion added to `herd-sync.test.ts`. The two page script was not run.
+- Tests `tests/yard-cows.test.ts` (times, weather, winter, ids, coats, the yard open, reachable and shut).
+  Look: `scripts/playtest/yard-cows.mjs <out dir>`.

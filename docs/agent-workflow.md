@@ -95,6 +95,10 @@ The full suite and the bot playtests run once per pull request, not once per sub
   - only the test files for the item: its new tests and the few existing test files the
     brief names, `npx vitest run <files> --maxWorkers=4`. Not `vitest related`: a change to
     a shared file such as `src/core/map.ts` or a map JSON pulls in nearly the whole suite;
+  - while fixing a playtest script's finding, run only the case or part at hand (`ONLY=<cases>`, see
+    the script's header), and the whole script once at the end. A script that steps the game clock
+    uses `window.simStep` from `scripts/playtest/lib.mjs`, not `game.step`: drawing is in software
+    and costs 60 to 80 ms a frame (2026-12-20);
   - the item's look run (review images in `art-source/build/review/`).
 - **Sub-agent, only when the item changes rules or map markers:** one targeted playtest,
   which the brief names. No full suite, no build, no sims, not even a short one.
