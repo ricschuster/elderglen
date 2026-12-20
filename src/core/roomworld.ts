@@ -438,7 +438,8 @@ export class GameRoomWorld implements RoomWorld {
           const why =
             this.machineGate(by, intent) ??
             this.worldGate(by, intent) ??
-            this.homeGate(by, intent);
+            this.homeGate(by, intent) ??
+            this.strokeGate(by, intent);
           if (why !== undefined) return why;
         }
         if (intent.kind === "swing") return this.play.swing(by, intent);
@@ -529,6 +530,13 @@ export class GameRoomWorld implements RoomWorld {
     const at = this.o.where?.(by);
     if (!at) return TOO_FAR;
     return reachProblem(this.g, at, v, x, y, REACH_TILES);
+  }
+
+  /** A stroke names the map the sender is on; the host takes it only if that is where they stand. */
+  private strokeGate(by: PlayerId, intent: Intent): string | undefined {
+    if (intent.kind !== "animal-stroke") return undefined;
+    const at = this.o.where?.(by);
+    return at && at.map === intent.map ? undefined : TOO_FAR;
   }
 
   /** Furniture and decor go only in the home the sender stands in, within reach of the tile (note 110). */

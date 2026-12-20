@@ -887,6 +887,55 @@ describe("animals and ponds (note 108, group 3)", () => {
     );
   });
 
+  it("refuses the bench pet for an animal that is out, and takes a stroke where it stands (A4d)", () => {
+    const t = mk();
+    farm(t);
+    const an = mkAnimal(1);
+    t.g.animals.animals.push(an);
+    openAt(t, t.ann, serviceRef("coop", "coop-bench"));
+    an.outside = true;
+    const at = { building: "coop", animal: 1 };
+    expect(t.send(t.ann, { kind: "animal-pet", ...at })).toBe("It is outside.");
+    expect(an.petted).toBeFalsy();
+    // Out: stroked on the farm, not in the coop.
+    t.stand(t.bo, "coop", 3, 3);
+    expect(t.send(t.bo, { kind: "animal-stroke", id: 1, map: "coop" })).toBe(
+      "It is outside.",
+    );
+    t.stand(t.bo, FARM, 20, 20);
+    expect(t.send(t.bo, { kind: "animal-stroke", id: 1, map: "coop" })).toBe(
+      "Too far away.",
+    );
+    expect(t.send(t.bo, { kind: "animal-stroke", id: 1, map: FARM })).toBe(
+      undefined,
+    );
+    expect(an.petted).toBe(true);
+    // Twice is quiet: the once-a-day rule keeps the gain.
+    const f = an.friendship;
+    expect(t.send(t.bo, { kind: "animal-stroke", id: 1, map: FARM })).toBe(
+      undefined,
+    );
+    expect(an.friendship).toBe(f);
+    expect(t.send(t.bo, { kind: "animal-stroke", id: 9, map: FARM })).toBe(
+      "No such animal.",
+    );
+    // At home: stroked on its own building's floor only.
+    an.outside = false;
+    an.petted = false;
+    expect(t.send(t.bo, { kind: "animal-stroke", id: 1, map: FARM })).toBe(
+      "It is not here.",
+    );
+    t.stand(t.bo, "barn", 3, 3);
+    expect(t.send(t.bo, { kind: "animal-stroke", id: 1, map: "barn" })).toBe(
+      "It is not here.",
+    );
+    t.stand(t.bo, "coop", 3, 3);
+    expect(
+      t.send(t.bo, { kind: "animal-stroke", id: 1, map: "coop" }),
+    ).toBeUndefined();
+    expect(an.petted).toBe(true);
+  });
+
   it("opens a pond for one player at a time and empties it into the sender's pack", () => {
     const t = mk();
     expect(

@@ -10,6 +10,7 @@ import {
   GATE_TILES,
   GROW_DAYS,
   isBuilt,
+  pet,
   siteOf,
   SPECIES,
   type Animal,
@@ -35,7 +36,11 @@ import { isFarmMap } from "../core/farmtypes";
 import { PLAYER } from "./farm-consts";
 import { findPath } from "../core/pathing";
 import { animalCell, animalTexture } from "./art-animal";
-import { petNight } from "./farm-pet";
+import { heartAt, petNight } from "./farm-pet";
+import { audio } from "../audio/engine";
+import { animalCue } from "../core/audio";
+import { tapPick } from "../core/tapuse";
+import { GuestSession } from "../net/session";
 import { sortDepth } from "./depth";
 import { FollowShadow } from "./shadows";
 import type { FarmScene } from "./FarmScene";
@@ -81,6 +86,8 @@ export interface AnimalActor {
   stuck?: number;
   /** Walking one tile aside because the player pushed it (A4c): it keeps sleeping or resting after. */
   aside: boolean;
+  /** Petted mid-step (A4d): it finishes the step, then stands still a few seconds facing the player. */
+  hold: boolean;
   cell: number;
 }
 
@@ -101,6 +108,8 @@ export interface AnimalHerd {
 }
 
 const SEARCHES_PER_FRAME = 1;
+/** How long a petted animal stands still (ms). */
+const PET_REST_MS = 3000;
 const WANDER_LIMIT = 300;
 const HOME_LIMIT = 2500;
 const FADE_MS = 600;
@@ -243,6 +252,7 @@ function makeActor(
     committed: false,
     leaving: false,
     aside: false,
+    hold: false,
     retry: 0,
     alpha: fadeIn ? 0 : 1,
     fade: fadeIn ? 1 : 0,
@@ -381,6 +391,18 @@ function toPoints(farm: FarmScene, tiles: Tile[]): Pt[] {
   return tiles.map((t) => pxOf(farm.map.tileSize, t));
 }
 
+/** Stand still for the pet's few seconds, looking at the player (A4d). */
+function stand(h: AnimalHerd, a: AnimalActor): void {
+  a.hold = false;
+  a.route = [];
+  a.mode = "rest";
+  a.graze = false;
+  a.until = h.t + PET_REST_MS;
+  const dx = h.player.x - a.x;
+  const dy = h.player.y - a.y;
+  if (dx !== 0 || dy !== 0) a.face = facingOf(dx, dy);
+}
+
 function startRest(h: AnimalHerd, a: AnimalActor): void {
   const r = chooseRest(h.random);
   a.mode = "rest";
@@ -517,6 +539,8 @@ function plan(
 function arrive(farm: FarmScene, h: AnimalHerd, a: AnimalActor): void {
   a.leaving = false;
   a.aside = false;
+  if (a.hold && a.purpose === "wander") return stand(h, a);
+  a.hold = false;
   if (a.purpose === "home") a.fade = -1;
   else if (a.purpose === "slot") {
     // Pushed off its slot: it stays a few seconds, then walks back (not at once, not through the player).
@@ -827,4 +851,93 @@ export function moveAnimalAside(
   a.graze = false;
   a.aside = true;
   return "ok";
+}
+
+/** The animal a faced tile means for petting: it stands there, or beside a plain tile the player is near. */
+function strokeTarget(farm: FarmScene, front: Tile): number | undefined {
+  const me = farm.hereTile();
+  const plain =
+    !farm.map.serviceAt(front.x, front.y) &&
+    !tapPick(farm.state, farm.map, front.x, front.y);
+  let best: { id: number; d: number; far: number } | undefined;
+  for (const t of animalTiles(farm)) {
+    const d = Math.max(Math.abs(t.x - front.x), Math.abs(t.y - front.y));
+    const far = Math.max(Math.abs(t.x - me.x), Math.abs(t.y - me.y));
+    if (far > 1 && d > 0) continue;
+    if (d > 1 || (d === 1 && !plain)) continue;
+    if (!best || d < best.d || (d === best.d && far < best.far))
+      best = { id: t.id, d, far };
+  }
+  return best?.id;
+}
+
+/** Where an animal is now, if it is within a tile of the player (a tap that walked up to it). */
+export function animalBesidePlayer(
+  farm: FarmScene,
+  id: number,
+): Tile | undefined {
+  const me = farm.hereTile();
+  return animalTiles(farm).find(
+    (t) =>
+      t.id === id && Math.max(Math.abs(t.x - me.x), Math.abs(t.y - me.y)) <= 1,
+  );
+}
+
+/** The animal drawn on a tile now (its next one too while it walks there), for a tap. */
+export function animalIdAtTile(
+  farm: FarmScene,
+  tile: Tile,
+): number | undefined {
+  return animalTiles(farm).find((t) => t.x === tile.x && t.y === tile.y)?.id;
+}
+
+/** Petted: it stops where it is for about 3 s (after the step it is on) and looks at the player. */
+function settleAnimal(farm: FarmScene, id: number): void {
+  const h = farm.animalHerd;
+  const a = h?.actors.get(id);
+  if (!h || !a || a.mode === "sleep" || a.purpose !== "wander" || a.fade !== 0)
+    return;
+  if (a.committed) {
+    a.route = a.route.slice(0, 1);
+    a.hold = true;
+  } else stand(h, a);
+}
+
+/** The heart, the sounds and the line for a pet that was taken (not the speech box: it pauses the farm). */
+function strokeDone(farm: FarmScene, id: number, first: boolean): void {
+  const an = farm.state.animals.animals.find((x) => x.id === id);
+  const a = farm.animalHerd?.actors.get(id);
+  if (!an) return;
+  if (first) {
+    if (a) heartAt(farm, a.x, a.y - Math.min(a.sprite.height, 30));
+    audio.sfx("animal.pet");
+    farm.time.delayedCall(180, () => audio.sfx(animalCue(an.species)));
+    farm.message = `You pet ${an.name}. It looks pleased.`;
+  } else farm.message = `${an.name} has had enough fuss for today.`;
+  settleAnimal(farm, id);
+  farm.render();
+}
+
+/**
+ * Action facing an animal (A4d): pet it where it stands, once a day each. A guest asks the host, which
+ * cannot tell where the animal stands (wandering is drawing only until A4e) and so checks only the map.
+ * True when an animal took the press.
+ */
+export function animalAction(farm: FarmScene, front: Tile): boolean {
+  const id = strokeTarget(farm, front);
+  const an = farm.state.animals.animals.find((x) => x.id === id);
+  if (id === undefined || !an) return false;
+  const first = !an.petted;
+  if (farm.net instanceof GuestSession) {
+    farm.net.ask({ kind: "animal-stroke", id, map: farm.mapId }, (why) => {
+      if (why) {
+        farm.message = why;
+        farm.render();
+      } else strokeDone(farm, id, first);
+    });
+    return true;
+  }
+  pet(farm.state, id);
+  strokeDone(farm, id, first);
+  return true;
 }

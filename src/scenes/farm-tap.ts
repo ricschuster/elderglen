@@ -12,6 +12,11 @@ import { swapsOnTap } from "../core/chests";
 import { DEV_SPEED, PLAYER, SPEED } from "./farm-consts";
 import { creatureTileTest } from "./farm-creatures";
 import { petAtTile } from "./farm-pet";
+import {
+  animalAction,
+  animalBesidePlayer,
+  animalIdAtTile,
+} from "./farm-animals";
 import type { FarmScene } from "./FarmScene";
 
 // Tap-to-move and tap input of the farm scene, moved out of FarmScene.ts
@@ -51,8 +56,12 @@ export function planAt(farm: FarmScene, tap: Vec): TapPlan | undefined {
   return plan;
 }
 
+/** The animal the walking tap is for (A4d): on arrival the animal is wherever it is by then. */
+let tapAnimal: number | undefined;
+
 /** Stop walking by route and forget what the last tap wanted. */
 export function cancelTap(farm: FarmScene): void {
+  tapAnimal = undefined;
   farm.tapPath = [];
   farm.tapAct = undefined;
   farm.tapActUses = false;
@@ -235,6 +244,7 @@ export function initTapInput(farm: FarmScene): void {
 export function tapHand(farm: FarmScene, tile: Vec): boolean {
   if (presentAt(farm.villagers, tile.x, tile.y)) return true;
   if (petAtTile(farm, tile)) return true;
+  if (animalIdAtTile(farm, tile) !== undefined) return true;
   if (tapPick(farm.state, farm.map, tile.x, tile.y)) return true;
   const spot = farm.horseSpot();
   return (
@@ -278,6 +288,7 @@ export function startRoute(
   tap: Vec,
   walkOnly: boolean,
 ): void {
+  tapAnimal = animalIdAtTile(farm, tap);
   farm.tapPath = plan.path;
   farm.tapAct = plan.act;
   farm.tapActUses = !!plan.use;
@@ -299,7 +310,20 @@ export function arrive(farm: FarmScene): void {
   farm.tapAct = undefined;
   farm.tapActUses = false;
   farm.tapMark = undefined;
+  const animal = tapAnimal;
+  tapAnimal = undefined;
   if (!act) return;
+  if (animal !== undefined) {
+    // Animals move while the player walks: pet it where it is now, else do nothing (never use the old tile).
+    const at = animalBesidePlayer(farm, animal);
+    if (!at) return;
+    const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+    farm.keyAim();
+    if (at.x !== me.x || at.y !== me.y)
+      farm.facing = facingFrom({ x: at.x - me.x, y: at.y - me.y }, farm.facing);
+    animalAction(farm, at);
+    return;
+  }
   const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
   const dx = act.x - here.x;
   const dy = act.y - here.y;

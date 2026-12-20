@@ -337,7 +337,7 @@ import {
   petAction,
   syncPet,
 } from "./farm-pet";
-import { syncAnimals, type AnimalHerd } from "./farm-animals";
+import { animalAction, syncAnimals, type AnimalHerd } from "./farm-animals";
 import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
 import { pickupRadius } from "../core/ground";
 import { Hud } from "./hud";
@@ -3258,6 +3258,7 @@ export class FarmScene extends Phaser.Scene {
       const at = this.aimTile();
       const kind = this.map.serviceAt(at.x, at.y)?.kind;
       if (this.guestSharedScreen(at)) return;
+      if (animalAction(this, at)) return;
       if (kind && guestMayOpen(kind)) return this.open(kind);
       // A plain piece of furniture is lifted into the guest's own pack by the host (note 110).
       const piece = isHouseMap(this.mapId)
@@ -3336,6 +3337,7 @@ export class FarmScene extends Phaser.Scene {
     if (spot && spot.x === front.x && spot.y === front.y) return this.getOn();
     if (this.meetVillager(front)) return;
     if (petAction(this, front)) return;
+    if (animalAction(this, front)) return;
     // A guest's mailbox is theirs: the host reads only the farm's own (note 110).
     const post = this.map.serviceAt(front.x, front.y);
     if (post?.kind === "mailbox" && cabinOwnerOfId(post.id) !== undefined) {
