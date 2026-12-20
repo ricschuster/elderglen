@@ -87,6 +87,15 @@ async function pickRow(scene, text, tries = 25) {
   );
 }
 
+/** Buy a young animal by species: the keeper shows it first, then Buy it pays (note 140). */
+async function buyYoung(species, text) {
+  await farm((g, f, s, a) => g.scene.getScene("keeper").buyAnimal(a), species);
+  await p.keyboard.press("Enter"); // Buy it
+  await sleepMs(60);
+  const m = await farm((g) => g.scene.getScene("keeper").message.text);
+  if (!text.test(m)) throw new Error(`buying a ${species} said: ${m}`);
+}
+
 /**
  * Order a building: the carpenter's row opens the placement screen (note 60),
  * so put the ghost on the first free spot and confirm, as the player would.
@@ -415,7 +424,7 @@ await step("coop", async () => {
     s.animals.tier = 3;
   });
   await overlay("keeper");
-  await pickRow("keeper", /is in the coop/);
+  await buyYoung("chicken", /is in the coop/);
   // By name: walking the list would stop at the animal rows and buy more of them.
   await farm((g) => g.scene.getScene("keeper").buyHay());
   await close();
@@ -458,7 +467,7 @@ await step("barn", async () => {
     s.animals.hay = 60;
   });
   await overlay("keeper");
-  await pickRow("keeper", /is in the barn/);
+  await buyYoung("cow", /is in the barn/);
   await close();
   await goMap("barn", "door");
   await overlay("barn-bench");
