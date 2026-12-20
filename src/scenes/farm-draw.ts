@@ -15,6 +15,7 @@ import {
   INCUBATOR_TIER,
   COOP_MAP,
   GROW_DAYS,
+  animalSheet,
   coopSite,
   coopVisibleTier,
   barnVisibleTier,
@@ -39,7 +40,8 @@ import {
   pieceKey,
   windowPatchRect,
 } from "../core/interior-rooms";
-import { animalKey } from "./art-animals";
+import { animalCell, animalTexture } from "./art-animal";
+import { petNight } from "./farm-pet";
 import { areaOf } from "../core/areas";
 import { stageOf as fruitStageOf } from "../core/fruittrees";
 import { teaStageOf } from "../core/teabush";
@@ -1793,18 +1795,34 @@ export function drawCoopInside(farm: FarmScene): void {
       2 * ts - 8,
     );
   }
+  const night = petNight(farm.state);
   for (const { animal: an, x, y } of animalSlots(
     farm.state,
     coop ? "coop" : "barn",
   )) {
+    // An animal that is out on the grass is not in the building (note 140 A4a).
+    if (an.outside) continue;
     const grown = an.age >= GROW_DAYS;
+    const cell = animalCell(animalSheet(an));
     const image = farm.add
-      .image(x * ts + ts / 2, y * ts + ts - 1, animalKey(an.species, grown))
+      .image(
+        x * ts + ts / 2,
+        y * ts + ts - 1,
+        animalTexture(farm, an),
+        "down-0",
+      )
       .setOrigin(0.5, 1);
+    if (night) image.setFrame("sleep-0");
+    else if (x % 2 === 1) image.setFlipX(true).setFrame("right-0");
     farm.uiCamera.ignore(image);
     farm.animalImages.push(image);
-    // A soft oval under each animal (note 125 step 3, K4).
-    const shadow = propShadow(farm, image.x, image.y - 1, grown ? 14 : 9);
+    // A soft oval under each animal (note 125 step 3, K4), sized to the body.
+    const shadow = propShadow(
+      farm,
+      image.x,
+      image.y - 1,
+      Math.round(cell * (grown ? 0.9 : 0.55)),
+    );
     farm.uiCamera.ignore(shadow);
     farm.animalImages.push(shadow);
     if (an.product)

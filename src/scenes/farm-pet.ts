@@ -20,7 +20,7 @@ const WALK_SPEED = 22; // pixels per second
 const WANDER_RADIUS = 4;
 
 /** True once the night is `PET_IN_DEPTH` deep, so the pet goes in with the sky (note 129, ruling 10). */
-function petNight(g: FarmScene["state"]): boolean {
+export function petNight(g: FarmScene["state"]): boolean {
   const { day } = g;
   return (
     nightDepth(dateOf(day.clock.day).season, day.clock.minutes) >= PET_IN_DEPTH
