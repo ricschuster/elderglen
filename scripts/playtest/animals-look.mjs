@@ -128,7 +128,8 @@ const gif = (dir, name, fps, n) => {
 
 // The coop and the barn, by day and by night.
 await fill("last");
-for (const building of ["coop", "barn"]) {
+// ONLY=farm skips the rooms.
+for (const building of process.env.ONLY === "farm" ? [] : ["coop", "barn"]) {
   for (const [when, minutes] of [
     ["day", 600],
     ["night", 1320],
@@ -297,7 +298,37 @@ const run = await p.evaluate(() => {
       seen.set(a.id, r);
     }
   };
-  // Frame time first: with the herd out, then with nobody out.
+  // The longest any animal stood still by day: a herd that waits on one stuck animal shows here.
+  const still = new Map();
+  let longest = 0;
+  let longestWho = null;
+  const petSleep = () =>
+    [...(s.animalHerd?.actors.values() ?? [])].some((a) => a.mode === "sleep");
+  const minutes0 = s.state.day.clock.minutes;
+  for (let i = 0; i < 6000; i++) {
+    step(1);
+    // The field was sown under some of them: they get 30 s to walk off it.
+    if (i > 600 && i % 5 === 0) check();
+    if (petSleep()) continue;
+    for (const a of s.animalHerd?.actors.values() ?? []) {
+      const r = still.get(a.id);
+      if (!r || r.x !== a.x || r.y !== a.y)
+        still.set(a.id, { x: a.x, y: a.y, i });
+      else if (((i - r.i) * 50) / 1000 > longest) {
+        longest = ((i - r.i) * 50) / 1000;
+        longestWho = {
+          id: a.id,
+          x: Math.floor(a.x / ts),
+          y: Math.floor((a.y - 1) / ts),
+          purpose: a.purpose,
+          graze: a.graze,
+          minutes: s.state.day.clock.minutes,
+        };
+      }
+    }
+  }
+  const actorsLeft = s.animalHerd?.actors.size;
+  // Frame time last, as it takes the herd away: with the herd out, then with nobody out.
   const time = (n) => {
     const a = performance.now();
     step(n);
@@ -305,24 +336,17 @@ const run = await p.evaluate(() => {
   };
   const withHerd = time(300);
   const animals = s.state.animals.animals;
-  const wasOut = animals.map((a) => a.outside);
   for (const a of animals) a.outside = false;
   step(60);
   const noHerd = time(300);
-  animals.forEach((a, i) => (a.outside = wasOut[i]));
-  // Everyone out again: respawn through the map entry path by waiting for the herd to be rebuilt.
-  step(40);
-  const minutes0 = s.state.day.clock.minutes;
-  for (let i = 0; i < 6000; i++) {
-    step(1);
-    if (i > 100 && i % 5 === 0) check();
-  }
   return {
     withHerdMs: +withHerd.toFixed(2),
     noHerdMs: +noHerd.toFixed(2),
-    actors: s.animalHerd?.actors.size,
+    actors: actorsLeft,
+    longestStillS: longest,
     bad: bad.length,
-    badSample: bad.slice(0, 5),
+    badTiles: [...new Set(bad.map((b) => `${b.tx},${b.ty}`))],
+    longestWho,
     tilesVisited: [...seen.values()].map((r) => r.tiles.size),
     minutes0,
     minutes1: s.state.day.clock.minutes,

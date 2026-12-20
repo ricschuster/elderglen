@@ -62,6 +62,38 @@ export function pickTile(
 }
 
 /**
+ * The way off a tile that stopped being open ground (a crop sown under an animal): the shortest
+ * steps over `pass` tiles to the first tile that `ok` accepts, at most `limit` tiles looked at.
+ * Undefined when there is none.
+ */
+export function wayOff(
+  from: Tile,
+  pass: (x: number, y: number) => boolean,
+  ok: (x: number, y: number) => boolean,
+  limit = 400,
+): Tile[] | undefined {
+  const seen = new Set<string>([`${from.x},${from.y}`]);
+  const queue: { t: Tile; path: Tile[] }[] = [{ t: from, path: [] }];
+  for (let i = 0; i < queue.length && i < limit; i++) {
+    const c = queue[i]!;
+    if (c.path.length > 0 && ok(c.t.x, c.t.y)) return c.path;
+    for (const [dx, dy] of [
+      [0, 1],
+      [1, 0],
+      [-1, 0],
+      [0, -1],
+    ] as const) {
+      const t = { x: c.t.x + dx, y: c.t.y + dy };
+      const k = `${t.x},${t.y}`;
+      if (seen.has(k) || !pass(t.x, t.y)) continue;
+      seen.add(k);
+      queue.push({ t, path: [...c.path, t] });
+    }
+  }
+  return undefined;
+}
+
+/**
  * Spread `count` animals over the open ground reachable from `start` (a flood fill of at most
  * `limit` tiles within `radius`), never two on a tile and not on `start` itself. When the ground
  * is smaller than the herd the rest stand on `start`.

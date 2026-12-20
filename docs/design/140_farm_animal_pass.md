@@ -738,6 +738,13 @@ same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and
   spots, paths may still pass close to a fence.
 - **Cost:** at most one search a frame across the herd (wander limit 300, home 2500 expanded tiles), and a
   per-frame memo of tile checks.
+- **Frozen herd, fixed:** an animal on a newly sown crop tile found no normal route, asked again every frame and
+  used up the one search a frame, so the rest of the herd stood still. Now it takes the shortest way back to open
+  ground (`wayOff`; it may cross crops, never anything solid), waits 2 s when there is none, and whoever searched
+  goes to the back of the queue. A failed search for a wandering spot tries again after 0.5 to 1.5 s.
+  Outside, a barn animal's route may cross any open tile; only the spots it stops at need both sides clear (it
+  was stuck for good in the two tile lane between the coop and the barn).
+  `scripts/playtest/animals-look.mjs` reports the longest any animal stood still (`longestStillS`).
 - **For A4c and A4d:** `animalAtTile(farm, x, y)` gives the animal on a tile, `animalTileOf(farm, id)` its tile,
   `moveAnimalAside(farm, id, fromTile)` steps it one tile away (false means nowhere to go or mid-step, so the
   player passes). `farm.animalHerd.actors` holds position and mode.

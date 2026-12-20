@@ -24,6 +24,7 @@ import {
   spreadTiles,
   walkFrameMs,
   walkReach,
+  wayOff,
   type Facing,
   type Tile,
 } from "../core/animal-wander";
@@ -68,6 +69,10 @@ export interface AnimalActor {
   committed: boolean;
   alpha: number;
   fade: -1 | 0 | 1;
+  /** Walking off a tile that stopped being open ground: it may cross crops, never anything solid. */
+  leaving: boolean;
+  /** The herd clock before which it does not look for a way off again. */
+  retry: number;
   /** The herd clock a walk home found no route. */
   stuck?: number;
   cell: number;
@@ -174,6 +179,17 @@ function fits(
   return !solid(farm, h, x - 1, y) && !solid(farm, h, x + 1, y);
 }
 
+/** A tile a route may cross: outside any open ground (a lane between two buildings), inside `fits`. */
+function passes(
+  farm: FarmScene,
+  h: AnimalHerd,
+  a: AnimalActor,
+  x: number,
+  y: number,
+): boolean {
+  return h.indoor ? fits(farm, h, a, x, y) : free(farm, h, x, y);
+}
+
 function slotTile(farm: FarmScene, id: number): Tile | undefined {
   const b = indoorBuilding(farm);
   if (!b) return undefined;
@@ -219,6 +235,8 @@ function makeActor(
     graze: false,
     until: 0,
     committed: false,
+    leaving: false,
+    retry: 0,
     alpha: fadeIn ? 0 : 1,
     fade: fadeIn ? 1 : 0,
     cell,
@@ -282,7 +300,15 @@ function spawnOutside(farm: FarmScene, h: AnimalHerd, list: Animal[]): void {
     const g = gateOf(farm, b);
     const mine = list.filter((a) => SPECIES[a.species].building === b);
     if (!g || mine.length === 0) continue;
-    const spots = spreadTiles(g.below, mine.length, h.random, ppl);
+    // Barn animals are long: they start where both sides are clear.
+    const room = (x: number, y: number): boolean =>
+      b === "coop" || (!solid(farm, h, x - 1, y) && !solid(farm, h, x + 1, y));
+    const spots = spreadTiles(
+      g.below,
+      mine.length,
+      h.random,
+      (x, y) => ppl(x, y) && room(x, y),
+    );
     mine.forEach((an, i) => {
       const a = makeActor(farm, an, spots[i]!, "rest", false);
       a.until = h.t + h.random() * 3000;
@@ -334,7 +360,8 @@ function stepOk(
   a: AnimalActor,
   t: Tile,
 ): boolean {
-  if (!fits(farm, h, a, t.x, t.y)) return false;
+  if (a.leaving ? solid(farm, h, t.x, t.y) : !passes(farm, h, a, t.x, t.y))
+    return false;
   if (t.x === h.player.x && t.y === h.player.y) return false;
   if (a.purpose === "slot") return true;
   const o = h.occupied.get(key(t.x, t.y));
@@ -366,10 +393,29 @@ function plan(
     height: farm.map.height,
     blocked: (x: number, y: number): boolean =>
       !(allow && allow.x === x && allow.y === y) &&
-      (!fits(farm, h, a, x, y) ||
+      (!passes(farm, h, a, x, y) ||
         (x === h.player.x && y === h.player.y) ||
         (a.purpose !== "slot" && (h.occupied.get(key(x, y)) ?? a.id) !== a.id)),
   });
+  // A crop was sown (or a thing placed) under it: the shortest way back to open ground.
+  if (!h.indoor && a.purpose === "wander" && !free(farm, h, from.x, from.y)) {
+    const taken = (x: number, y: number): boolean =>
+      (x === h.player.x && y === h.player.y) || h.occupied.has(key(x, y));
+    const path = wayOff(
+      from,
+      (x, y) => !solid(farm, h, x, y) && !taken(x, y),
+      (x, y) => fits(farm, h, a, x, y),
+    );
+    if (path) {
+      a.route = toPoints(farm, path);
+      a.mode = "walk";
+      a.leaving = true;
+    } else {
+      startRest(h, a);
+      a.retry = h.t + 2000;
+    }
+    return;
+  }
   if (a.purpose === "wander") {
     const reach = walkReach(an.age < GROW_DAYS);
     const slots = h.indoor
@@ -398,7 +444,7 @@ function plan(
     if (path && path.length > 0) {
       a.route = toPoints(farm, path);
       a.mode = "walk";
-    } else startRest(h, a);
+    } else a.until = h.t + 500 + h.random() * 1000; // No luck: stay as it is and look again soon.
     return;
   }
   if (a.purpose === "slot") {
@@ -455,6 +501,7 @@ function plan(
 }
 
 function arrive(h: AnimalHerd, a: AnimalActor): void {
+  a.leaving = false;
   if (a.purpose === "home") a.fade = -1;
   else if (a.purpose === "slot") a.mode = "sleep";
   else startRest(h, a);
@@ -478,6 +525,7 @@ function update(
   if (!a.committed) {
     if (gone && a.purpose !== "home") {
       a.purpose = "home";
+      a.leaving = false;
       a.route = [];
       a.mode = "rest";
       a.until = 0;
@@ -501,6 +549,7 @@ function update(
           a.until = h.t + h.random() * 2500;
         }
       } else if (night && a.mode !== "sleep") {
+        a.leaving = false;
         a.route = [];
         a.mode = "sleep";
       } else if (!night && a.mode === "sleep") {
@@ -525,6 +574,7 @@ function update(
     !a.committed &&
     a.purpose === "wander" &&
     a.fade >= 0 &&
+    now >= a.retry &&
     !free(farm, h, actorTile(farm, a).x, actorTile(farm, a).y)
   )
     a.until = 0;
@@ -534,6 +584,9 @@ function update(
     }
     if (a.fade >= 0 && h.searches < SEARCHES_PER_FRAME) {
       h.searches++;
+      // Whoever searched goes to the back, so no animal can keep the others waiting.
+      h.actors.delete(a.id);
+      h.actors.set(a.id, a);
       plan(farm, h, a, an);
     }
   }
@@ -551,6 +604,8 @@ function update(
       if (!finalGate && !spawnStep && !stepOk(farm, h, a, tt)) {
         a.route = [];
         a.mode = "rest";
+        a.leaving = false;
+        a.retry = now + 500;
         a.until = now + 300 + h.random() * 600;
         return true;
       }

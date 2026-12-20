@@ -8,6 +8,7 @@ import {
   spreadTiles,
   walkFrameMs,
   walkReach,
+  wayOff,
 } from "../src/core/animal-wander";
 
 const seq = (...v: number[]) => {
@@ -62,5 +63,18 @@ describe("animal wandering choices", () => {
     expect(facingOf(0, -1)).toBe("up");
     expect(facingFrame("left")).toEqual({ row: "right", flip: true });
     expect(facingFrame("down")).toEqual({ row: "down", flip: false });
+  });
+  it("finds the shortest way off a sown field, never over solid ground", () => {
+    const inField = (x: number, y: number) =>
+      x >= 0 && x < 7 && y >= 0 && y < 7;
+    const path = wayOff(
+      { x: 1, y: 3 },
+      () => true,
+      (x, y) => !inField(x, y),
+    )!;
+    expect(path.at(-1)).toEqual({ x: -1, y: 3 });
+    expect(path).toHaveLength(2);
+    const walled = wayOff({ x: 1, y: 3 }, inField, (x, y) => !inField(x, y));
+    expect(walled).toBeUndefined();
   });
 });
