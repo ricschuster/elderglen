@@ -645,3 +645,8 @@ pig. Both sheets, row 3 only. Each eating cell now starts from the matching walk
 - Frame 1 is the same head 1 px lower. The neck follows; body and legs stay still.
 - Review image: `art-source/build/review/a3e-pig-eating.png` (walk cell beside its eating cells).
   Waiting on the owner's look.
+
+## Owner's look: barn batch approved (2026-12-20)
+
+Pig and piglet approved with the A3e-6 eating poses. With the cows, sheep and goats approved the
+same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and A5.
