@@ -3,6 +3,7 @@
 // tool tiers, wallet and energy. Free of Phaser and the DOM.
 import * as actions from "./actions";
 import { resolveAction, resolveUse } from "./interact";
+import { gateAt } from "./animals";
 import { jobDone } from "./machines";
 import { pondCovering } from "./pond";
 import { cropOfSeed, itemById } from "./items";
@@ -58,6 +59,7 @@ export const MAPPED_KINDS = new Set([
   "machine-load",
   "machine-collect",
   "pond-use",
+  "animal-gate",
 ]);
 
 /** Of those, the ones that only mean something on the farm (its crops, machines and ponds). */
@@ -66,6 +68,7 @@ const FARM_ONLY = new Set([
   "machine-load",
   "machine-collect",
   "pond-use",
+  "animal-gate",
 ]);
 
 /** The map an intent names, as the host sees it, or a reason it cannot be worked. */
@@ -202,6 +205,16 @@ function applyOn(
       return r.kind === "report" || r.kind === "act"
         ? outcome(r.result)
         : "The pond has nothing to take or give.";
+    }
+    case "animal-gate": {
+      // The Action press on a coop or barn gate tile: the host's own Action rule, as the sender (note 140).
+      // The sender's screen shows the line itself from the gate's new state.
+      const { x, y } = intent;
+      if (!isTile(x) || !isTile(y)) return "bad animal-gate";
+      const ctx = { ...contextOf(g, v!), ladderAt: () => false };
+      if (!gateAt(g, ctx.mapId, x, y)) return "no gate here";
+      const r = resolveAction(g, by, ctx, { kind: "empty" }, { x, y });
+      return r.kind === "message" ? undefined : "cannot do that here";
     }
     case "buy": {
       const { id, n, stock } = intent;

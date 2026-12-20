@@ -7,7 +7,8 @@ import {
   type Building,
   SPECIES,
   animalProblem,
-  bringIn,
+  coatValid,
+  rollCoat,
   buyAnimal,
   buyHay,
   buyHeater,
@@ -16,8 +17,6 @@ import {
   feedAll,
   HATCHES,
   incubatorProblem,
-  letOut,
-  letOutProblem,
   pet,
   pickUpHeater,
   placeHeater,
@@ -85,8 +84,6 @@ export const SCREEN_INTENTS: Record<string, string[]> = {
   "bench-egg": BENCHES,
   "animal-pet": BENCHES,
   "animal-take": BENCHES,
-  "animal-out": BENCHES,
-  "animal-in": BENCHES,
   "animal-name": BENCHES,
   "pond-empty": ["pond"],
   "bundle-give": ["hall"],
@@ -216,8 +213,6 @@ export function applyScreenIntent(
     case "bench-egg":
     case "animal-pet":
     case "animal-take":
-    case "animal-out":
-    case "animal-in":
     case "animal-name":
       return applyBenchIntent(g, by, intent);
     case "pond-empty": {
@@ -389,10 +384,19 @@ function applyKeeperBuy(
         return "bad keeper-buy";
       if (name !== undefined && (typeof name !== "string" || name.length > 60))
         return "bad keeper-buy";
+      // The coat was rolled and named on the buyer's screen; a bad one is refused, an absent one is rolled here.
+      if (
+        intent.coat !== undefined &&
+        !coatValid(species as Species, intent.coat)
+      )
+        return "bad keeper-buy";
+      const coat =
+        (intent.coat as number | undefined) ??
+        rollCoat(species as Species, Math.random);
       return asPlayer(g, by, () => {
         const why = animalProblem(g, species as Species);
         if (why !== undefined) return why;
-        return buyAnimal(g, species as Species, name ?? "")
+        return buyAnimal(g, species as Species, name ?? "", coat)
           ? undefined
           : "You cannot buy that.";
       });
@@ -426,7 +430,7 @@ function applyKeeperBuy(
 
 /**
  * A bench row in the coop or barn (note 108 group 3, rule 6): feed from the silo and then the sender's pack,
- * pet (once a day, by anyone), collect (the product goes to the sender), let out, bring in, name, and the
+ * pet (once a day, by anyone), collect (the product goes to the sender), name, and the
  * heater and incubator. Anyone may do any of them.
  */
 function applyBenchIntent(
@@ -480,13 +484,6 @@ function applyBenchIntent(
         const r = collectAnimal(g, an!.id);
         return "problem" in r ? r.problem : undefined;
       }
-      case "animal-out":
-        return (
-          letOutProblem(g, an!.id) ??
-          (letOut(g, an!.id) ? undefined : "It cannot go out.")
-        );
-      case "animal-in":
-        return bringIn(g, an!.id) ? undefined : "It is not outside.";
       default: {
         // animal-name
         const name = intent.name;

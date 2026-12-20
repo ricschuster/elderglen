@@ -80,7 +80,12 @@ else {
     log(`counter rows: ${JSON.stringify(rows)}`);
     if (rows && !rows.some((r) => /chicken/i.test(r)))
       finding("the keeper does not sell chickens");
-    await p.keyboard.press("Enter"); // the first row, a young chicken
+    await p.keyboard.press("Enter"); // the first row, a young chicken: its coat is shown
+    await sleepMs(400);
+    await bot.shot("keeper-offer");
+    if ((await state((s) => s.money)) !== money0)
+      finding("the keeper took money before the chicken was confirmed");
+    await p.keyboard.press("Enter"); // Buy it
     await sleepMs(400);
     const money1 = await state((s) => s.money);
     const hens = await state((s) => s.animals.animals.length);

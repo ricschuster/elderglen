@@ -1,3 +1,4 @@
+import { DAY_END } from "./clock";
 import { litterEdge } from "./litterbunch";
 import { dateOf, type Season } from "./calendar";
 import { divorceMorning, type DivorceNews } from "./divorce";
@@ -20,6 +21,7 @@ import {
   advanceBuilding,
   advanceSilo,
   endDay as animalsEndDay,
+  passAnimalTime,
   type AnimalNews,
 } from "./animals";
 import { endDayPet } from "./pet";
@@ -200,6 +202,8 @@ export function sleep(
 ): SleepReport {
   // Passing out away from the farm: the night works on the farm's world first.
   leaveArea(g);
+  // The animals walk home for the night first, while the clock and the weather are still today's (note 140).
+  passAnimalTime(g, g.day.clock.minutes, DAY_END);
   const before = dateOf(g.day.clock.day).season;
   const cropsBefore = g.farm.cropCount;
   const completionBefore = valleyPercent(ringProgress(g));

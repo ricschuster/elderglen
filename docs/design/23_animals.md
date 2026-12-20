@@ -193,6 +193,8 @@ Seven species, in two buildings. Prices and days are placeholders.
 
 ## Care loop
 
+Note 140 replaces the per-animal Let out below with one gate per building: open on a fair day, the animals walk out and home on their own.
+
 Daily, in the morning and evening:
 
 1. **Feed.** Hay goes on the bench. Grass-fed hay fills the silo.

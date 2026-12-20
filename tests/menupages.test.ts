@@ -137,6 +137,7 @@ describe("animalRows and tabs", () => {
       id: 1,
       species: "chicken",
       name: "Hen",
+      coat: 0,
       age: 5,
       friendship: 430,
       mood: 128,

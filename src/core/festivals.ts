@@ -4,6 +4,7 @@ import { hatById } from "./hats";
 import { absorbElderfruit } from "./elderfruit";
 import { ELDERFRUIT, itemById } from "./items";
 import { mazeForYear } from "./maze";
+import { passAnimalTime } from "./animals";
 import type { GameState } from "./save";
 import { showTokens, spendTokens } from "./showing";
 import { hasFlag, setFlag } from "./worldflags";
@@ -261,7 +262,10 @@ export function nextFestival(
  */
 export function leaveFestival(g: GameState): void {
   const f = festivalToday(g.day.clock.day);
-  if (f) g.day.clock.advance(Math.max(f.ends - g.day.clock.minutes, 0));
+  if (!f) return;
+  const from = g.day.clock.minutes;
+  g.day.clock.advance(Math.max(f.ends - from, 0));
+  passAnimalTime(g, from, g.day.clock.minutes);
 }
 
 /** Key for "went to this festival this year", stored in the save. */

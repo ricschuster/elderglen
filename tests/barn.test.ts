@@ -29,7 +29,7 @@ import {
   endDay,
   feedAll,
   incubatorProblem,
-  letOut,
+  passAnimalTime,
   letOutProblem,
   loadAnimals,
   orderBarn,
@@ -300,10 +300,12 @@ describe("barn species", () => {
     adult(g, pig);
     endDay(g, () => 0);
     expect(pig.product).toBeUndefined();
-    // Let out, then brought in before night: a truffle.
+    // The gate is open, so it walks out and comes home before night: a truffle.
     pig.petted = true;
-    expect(letOut(g, pig.id)).toBe(true);
-    pig.outside = false;
+    g.animals.gates.barn = true;
+    passAnimalTime(g, 360, 18 * 60 + 60);
+    expect(pig.grazed).toBe(true);
+    expect(pig.outside).toBe(false);
     endDay(g, () => 0);
     expect(pig.product).toBeDefined();
     expect(collect(g, pig.id)).toMatchObject({
@@ -317,7 +319,9 @@ describe("barn species", () => {
     const pig = buyAnimal(g, "pig", "Snout")!;
     adult(g, pig);
     pig.petted = true;
-    letOut(g, pig.id);
+    // Shut out on the grass (the gate was shut behind it): it sleeps outside.
+    pig.outside = true;
+    pig.grazed = true;
     endDay(g, () => 0);
     expect(pig.product).toBeUndefined();
     g.weather = "rainy";

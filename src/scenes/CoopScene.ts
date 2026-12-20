@@ -156,10 +156,6 @@ export class CoopScene extends Phaser.Scene {
         buttons: [
           { text: "Pet", run: () => this.pet(an.id) },
           { text: "Take", run: () => this.collect(an.id) },
-          {
-            text: an.outside ? "Bring in" : "Let out",
-            run: () => this.toggle(an.id),
-          },
           { text: "Name", run: () => this.name(an.id) },
         ],
       });
@@ -245,16 +241,6 @@ export class CoopScene extends Phaser.Scene {
 
   private putEgg(): void {
     this.run({ kind: "bench-egg" }, () => "The egg is in the incubator.");
-  }
-
-  private toggle(id: number): void {
-    const an = this.state.animals.animals.find((x) => x.id === id);
-    const out = an?.outside;
-    this.run({ kind: out ? "animal-in" : "animal-out", animal: id }, () =>
-      out
-        ? `${an?.name} is back inside.`
-        : "Out on the grass. Bring it in before night.",
-    );
   }
 
   private name(id: number): void {
