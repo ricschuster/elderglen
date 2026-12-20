@@ -1,6 +1,6 @@
 # 140 Farm animal pass
 
-Status: **rulings settled with the owner, 2026-12-19f.** Not built. `PRIORITIES.md` item 6b.
+Status: **rulings settled with the owner, 2026-12-19f.** A1 (gate rules) built 2026-12-20; A2 to A5 not built. `PRIORITIES.md` item 6b.
 Changes the care rules of note 23 (the per-animal Let out goes, the animal gate comes in).
 
 ## What there is today
@@ -655,3 +655,28 @@ pig. Both sheets, row 3 only. Each eating cell now starts from the matching walk
 
 Pig and piglet approved with the A3e-6 eating poses. With the cows, sheep and goats approved the
 same day, the whole barn batch (A3) is done. Next: A1 rules, then A4 hook-up and A5.
+
+## Built: A1 gate rules (2026-12-20)
+
+- `AnimalsState.gates` (`coop`, `barn`; true is open), saved, optional on load, shut for a new building.
+  A save without gates opens a building's gate if any of its animals was `outside`. `buildingOpen` is the gate.
+- `passAnimalTime(g, from, to)` in `src/core/animals.ts`: one step per 10 minute mark, per open building at most
+  `ceil(animals / 6)` animals move, in list order. Before `ANIMALS_HOME_MINUTE` (18:00) on a fair day the animals
+  not yet out today walk out; from 18:00 or in wet weather those out walk in; a shut gate moves no one. It keeps no
+  state beyond the animals' own flags. `grazed` still means "was out today".
+- Callers: the host and single player clock tick in `FarmScene` (with a mark so minutes spent on actions are
+  caught up), `leaveFestival`, the sim's `Walker.spend`, and `sleep()` before the clock or weather change
+  (the rest of the day to `DAY_END`, so the room's night, which calls `sleep()`, is covered).
+- Using the gate: Action on the building's bottom row, coop offset 3, barn offsets 2, 3, 4 (`GATE_TILES`), in
+  `resolveAction`; the line says how the gate stands and, when shut, who is still outside. Cues `door.open` and
+  `door.close`. A guest sends `animal-gate` (x, y), a farm-only mapped intent with the same reach gate as `pond-use`;
+  the guest's own screen shows the line from the predicted state.
+- Gone: the Let out and Bring in buttons and the `animal-out` and `animal-in` intents. `letOut` and `bringIn` are
+  internal helpers.
+- Coats: `Animal.coat`, an index into `animal-coats.json`; names in `src/content/animal-coat-names.json` (chicken
+  and cow). A missing or bad coat on load is `id % count`. Hatching rolls one; buying rolls it when Buy is pressed,
+  names it in the prompt, and a cancelled prompt buys nothing. `keeper-buy` carries `coat`; the host refuses a bad
+  one and rolls an absent one.
+- Judgement calls: the guest's Action line is predicted, not sent back (an intent answer is only a refusal
+  reason); the clock tick catches up from the last mark, so a gate opened mid-hour does not lose steps to tool
+  minutes; a festival keeps the animals still while time stands still, and they catch up on leaving.
