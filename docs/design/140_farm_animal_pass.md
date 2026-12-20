@@ -617,3 +617,14 @@ The owner's udder point (ruling 8) and the faults found on the other barn animal
   at 1x; the adult's back view is 2 px wider at the legs than its front view, to fit the udder.
 - `px lint`: no palette faults; outline pixels not on step 0 or 1 (on transparency plus against
   another material): goat 38 + 108, kid 24 + 19, fixed parts and marks at the edge.
+
+## Built: A3e-5 pig eating heads, and the cows approved (2026-12-20)
+
+- **Cow and calf approved** by the owner, 2026-12-20 (A3e-3), both coats.
+- **Pig and piglet eating poses redrawn** after the owner's second look ("the snout is too big",
+  then "the whole head looks wrong"). This replaces the graze poses of A3e-2. From the side the
+  back slopes down into a separate lowered head with its own ear, brow, eye and jaw, and a small
+  upright snout disc at the grass. From the front the walk's face sits low with the ears at its
+  top corners, and the back shows as a hump behind it. Frame 1 dips the head 1 px.
+- Review image: `art-source/build/review/a3e-pig-eating.png` (before over after). Waiting on the
+  owner's look, with the sheep (A3e-1) and the goat (A3e-4).
