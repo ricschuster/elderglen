@@ -39,6 +39,8 @@ Changes the care rules of note 23 (the per-animal Let out goes, the animal gate 
 7. **Farmstead cows (note 138).** Two cows, one white and one brown, walk, graze and rest in the
    farmstead yard by day. They are in the byre by night, in rain and in winter (not drawn). They
    belong to the keeper: no menu, no products, not in the save.
+8. **Udders (owner, 2026-12-20).** Cow and goat udders are drawn clearly bigger and always the
+   same size (Stardew, from memory, SC-256): no milk-ready look and no extra sheets.
 
 ## Proposed with the rulings (not objected)
 
