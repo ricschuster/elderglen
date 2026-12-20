@@ -22,7 +22,7 @@ export function walkFrameMs(cell: number, speed: number): number {
 
 /** The farthest a walk goes, in tiles. Young animals keep closer. */
 export function walkReach(young: boolean): { min: number; max: number } {
-  return young ? { min: 2, max: 6 } : { min: 3, max: 11 };
+  return young ? { min: 1, max: 4 } : { min: 2, max: 6 };
 }
 
 export interface Rest {
@@ -30,12 +30,15 @@ export interface Rest {
   ms: number;
 }
 
-/** What it does between walks: a rest or a graze, a few seconds. */
+/** The chance that another rest or graze follows one, so most of the herd stands at any time. */
+export const STAY_CHANCE = 0.5;
+
+/** What it does between walks: a rest or a graze, calm and unhurried (owner, 2026-12-20). */
 export function chooseRest(random: () => number): Rest {
   const graze = random() < 0.55;
   return graze
-    ? { kind: "graze", ms: 4000 + random() * 6000 }
-    : { kind: "stand", ms: 2000 + random() * 4000 };
+    ? { kind: "graze", ms: 6000 + random() * 12000 }
+    : { kind: "stand", ms: 4000 + random() * 6000 };
 }
 
 /**

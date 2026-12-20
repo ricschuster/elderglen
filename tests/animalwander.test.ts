@@ -27,12 +27,12 @@ describe("animal wandering choices", () => {
     expect(walkFrameMs(32, 22)).toBeGreaterThan(walkFrameMs(16, 22));
     expect(walkFrameMs(16, 33)).toBeLessThan(walkFrameMs(16, 22));
   });
-  it("rests or grazes for a few seconds", () => {
+  it("rests or grazes for a good while", () => {
     expect(chooseRest(seq(0.1, 0.5))).toMatchObject({ kind: "graze" });
     const stand = chooseRest(seq(0.9, 0.5));
     expect(stand.kind).toBe("stand");
-    expect(stand.ms).toBeGreaterThanOrEqual(2000);
-    expect(stand.ms).toBeLessThanOrEqual(6000);
+    expect(stand.ms).toBeGreaterThanOrEqual(4000);
+    expect(stand.ms).toBeLessThanOrEqual(10000);
   });
   it("picks a tile in range that is open, or none", () => {
     const from = { x: 10, y: 10 };

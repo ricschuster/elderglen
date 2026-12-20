@@ -22,6 +22,7 @@ import {
   facingOf,
   pickTile,
   spreadTiles,
+  STAY_CHANCE,
   walkFrameMs,
   walkReach,
   wayOff,
@@ -424,6 +425,11 @@ function plan(
     return;
   }
   if (a.purpose === "wander") {
+    // Mostly it stays where it is: a new rest or graze on the same spot.
+    if (h.random() < STAY_CHANCE) {
+      startRest(h, a);
+      return;
+    }
     const reach = walkReach(an.age < GROW_DAYS);
     const slots = h.indoor
       ? new Set(
