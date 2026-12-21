@@ -382,3 +382,9 @@ lint` on each sheet: zero palette faults. No new palette step: every mark uses a
   smallest mark (one to three pixels). The bat finger lines are the same colour as the wing outline,
   so they read as extra outline in the level frames. The Nabbler tie band reads brown on the cool
   sack, as intended, and may want a cooler step.
+
+## Approved: C2 Cold Deeps (owner, 2026-12-21)
+
+The owner approved all five Cold Deeps creatures as drawn (Frostnibbler, Icicle Hopper, Nabbler,
+Cave Bat in night blue, Blue Gloop), including the C2d marks as placed (cream flecks and claw tips on
+the Frostnibbler, the brown sack tie, the bat finger lines, 1 px eyes without glints).
