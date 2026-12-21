@@ -135,6 +135,7 @@ import {
 import { bodyFrame } from "../core/body";
 import { DEPTH, sortDepth } from "./depth";
 import { FollowShadow } from "./shadows";
+import type { PoseMemory } from "../core/creature-pose";
 import {
   COTTAGE_ART,
   cottageDraws,
@@ -638,6 +639,11 @@ export class FarmScene extends Phaser.Scene {
   private hat!: Phaser.GameObjects.Image;
   /** One placeholder block per creature on this floor, by creature id. */
   creatureSprites = new Map<number, Phaser.GameObjects.Image>();
+  /** Each creature's ground shadow and what its picture remembers (note 141), by the same id. */
+  creatureLooks = new Map<
+    number,
+    { shadow: FollowShadow; memory?: PoseMemory }
+  >();
   /** The soft ground shadow that follows the player (note 125 step 3). */
   playerShadow?: FollowShadow;
   /** The swing flash, drawn in the world. */
@@ -1043,6 +1049,7 @@ export class FarmScene extends Phaser.Scene {
     this.watchBombs();
     this.events.once("shutdown", () => detonateAll(this, true));
     this.creatureSprites = new Map();
+    this.creatureLooks = new Map();
     syncCombatSettings(this);
     // A map with a creature spawn table (the Secret Woods) places its morning's creatures.
     if (isAreaMap(this.mapId))

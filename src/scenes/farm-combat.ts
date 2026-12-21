@@ -9,6 +9,8 @@ import { isPierCast, pierCastProblem } from "../core/marketpier";
 import { itemLabel } from "../core/items";
 import { sortDepth } from "./depth";
 import { creatureTexture } from "./art-creatures";
+import { creaturePose } from "../core/creature-pose";
+import { FollowShadow } from "./shadows";
 import { isFarmMap } from "../core/farmtypes";
 import {
   FACING_STEP,
@@ -331,6 +333,9 @@ export function syncCombatSettings(farm: FarmScene): void {
   farm.state.combat.noCreatures = s.noCreatures;
   for (const block of farm.creatureSprites.values())
     block.setVisible(!s.noCreatures);
+  if (s.noCreatures)
+    for (const look of farm.creatureLooks.values())
+      look.shadow.image.setVisible(false);
 }
 
 /** Step every creature on the floor, take hits and handle a knock out. */
@@ -438,11 +443,8 @@ export function updateCombat(farm: FarmScene, dt: number): void {
  * loop did not (note 109).
  */
 export function syncCreatureSprites(farm: FarmScene, list: Creature[]): void {
-  for (const [uid, sprite] of farm.creatureSprites)
-    if (!list.some((c) => c.uid === uid)) {
-      sprite.destroy();
-      farm.creatureSprites.delete(uid);
-    }
+  for (const uid of farm.creatureSprites.keys())
+    if (!list.some((c) => c.uid === uid)) dropCreatureSprite(farm, uid);
   for (const c of list)
     if (!farm.creatureSprites.has(c.uid)) {
       const sprite = addCreatureSprite(farm, c);
@@ -531,18 +533,32 @@ function hitDummy(farm: FarmScene, weapon: WeaponDef): boolean {
   return false;
 }
 
-/** One painted sprite for a creature, kept in `creatureSprites`. */
+/**
+ * One sprite for a creature, kept in `creatureSprites`, with its ground shadow and drawing memory
+ * in `creatureLooks` under the same uid.
+ */
 export function addCreatureSprite(
   farm: FarmScene,
   c: Creature,
 ): Phaser.GameObjects.Image {
   const block = farm.add
-    .image(c.x, c.y, creatureTexture(farm, c.kind))
+    .image(c.x, c.y, "creature-generic")
     .setOrigin(0.5, 1)
-    .setScale(c.small ? 0.65 : 1)
     .setVisible(!farm.state.combat.noCreatures);
   farm.creatureSprites.set(c.uid, block);
+  farm.creatureLooks.set(c.uid, {
+    shadow: new FollowShadow(farm, c.small ? 7 : 10, farm.uiCamera),
+  });
+  drawCreature(farm, c);
   return block;
+}
+
+/** Take a creature's sprite and shadow away. */
+function dropCreatureSprite(farm: FarmScene, uid: number): void {
+  farm.creatureSprites.get(uid)?.destroy();
+  farm.creatureSprites.delete(uid);
+  farm.creatureLooks.get(uid)?.shadow.destroy();
+  farm.creatureLooks.delete(uid);
 }
 
 /** A thin health bar over a creature that has lost some (host and guests alike). */
@@ -551,16 +567,24 @@ function drawCreatureBar(farm: FarmScene, c: Creature): void {
   if (c.hp >= max || c.hp <= 0) return;
   const w = c.small ? 10 : 16;
   const x = c.x - w / 2;
-  const y = c.y - (c.small ? 16 : 24);
+  // Above the drawn height.
+  const y = c.y - (c.small ? 16 : creatureById(c.kind)?.tall ? 40 : 24);
   farm.creatureBars.fillStyle(0x000000, 0.6).fillRect(x - 1, y - 1, w + 2, 4);
   farm.creatureBars.fillStyle(0xd84a4a, 1).fillRect(x, y, w * (c.hp / max), 2);
 }
 
 export function drawCreature(farm: FarmScene, c: Creature): void {
   const block = farm.creatureSprites.get(c.uid);
-  if (!block) return;
+  const look = farm.creatureLooks.get(c.uid);
+  if (!block || !look) return;
   drawCreatureBar(farm, c);
   block.setPosition(c.x, c.y).setDepth(sortDepth(c.y));
+  const pose = creaturePose(c, look.memory, farm.time.now);
+  look.memory = pose.memory;
+  const texture = creatureTexture(farm, c.kind, pose.pose);
+  if (block.texture.key !== texture) block.setTexture(texture);
+  block.setFlipX(pose.flip);
+  look.shadow.place(c.x, c.y - 1, !farm.state.combat.noCreatures, 1);
   // The wind up is the warning: a swelling, blinking sprite (note 22).
   const winding = c.state === "windup";
   const base = c.small ? 0.65 : 1;
@@ -569,13 +593,8 @@ export function drawCreature(farm: FarmScene, c: Creature): void {
     block.setTint(0xff9a40).setTintMode(Phaser.TintModes.MULTIPLY);
   } else if (c.state === "stagger") {
     block.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
-  } else if (creatureById(c.kind)?.rare) {
-    // A rare creature wears a gold sheen (placeholder tint).
-    block.setTint(0xffd84a).setTintMode(Phaser.TintModes.MULTIPLY);
   } else block.clearTint();
-  // A sleeping rock crab looks like a dull rock until the player comes near.
-  const asleep = creatureById(c.kind)?.sleeper && c.state === "wander";
-  block.setAlpha(c.state === "recover" ? 0.6 : asleep ? 0.55 : 1);
+  block.setAlpha(c.state === "recover" ? 0.6 : 1);
 }
 
 /** Health ran out: the day ends and the defeat rule runs overnight (note 22). */
@@ -750,8 +769,7 @@ export function beaten(farm: FarmScene, c: Creature): void {
   audio.sfx("enemy.die");
   // No floor state (a stale or corrupt save): there is nothing to remove it from.
   removeCreature(fightState(farm), c.uid);
-  farm.creatureSprites.get(c.uid)?.destroy();
-  farm.creatureSprites.delete(c.uid);
+  dropCreatureSprite(farm, c.uid);
   const r = defeatCreature(
     farm.state,
     c,
