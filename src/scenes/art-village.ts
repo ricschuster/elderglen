@@ -153,6 +153,19 @@ const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
   ],
 };
 
+/** Per map, the lots last drawn as pictures (outlying buildings, Hearthwell lots, the hall). */
+const PICTURE_LOTS = new Map<string, Box[]>();
+
+/**
+ * Whether tile `x`, `y` on `mapId` lies on a lot drawn as a building picture. A door there is
+ * named by its picture, so its placeholder name tag hides (owner, 2026-12-21).
+ */
+export function pictureLotAt(mapId: string, x: number, y: number): boolean {
+  return (PICTURE_LOTS.get(mapId) ?? []).some(
+    (l) => x >= l.x && x < l.x + l.w && y >= l.y && y < l.y + l.h,
+  );
+}
+
 /** The shell tile ids a drawn picture replaces. */
 const SHELL = [TILE.wall, TILE.roof, TILE.door];
 
@@ -257,7 +270,10 @@ export function paintVillage(env: MapArtEnv): Set<string> {
     }
   };
 
+  const lots: Box[] = [];
+  PICTURE_LOTS.set(env.mapId, lots);
   const drawn = (lot: Box): void => {
+    lots.push(lot);
     for (let y = lot.y; y < lot.y + lot.h; y++)
       for (let x = lot.x; x < lot.x + lot.w; x++)
         if (SHELL.includes(env.tile(x, y) as (typeof SHELL)[number]))

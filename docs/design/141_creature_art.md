@@ -236,3 +236,155 @@ The owner approved all five Upper Galleries creatures as drawn (Pebbleback, Rock
 frame, Mossbeetle on the moss ramp, Dustmoth, Gloop), including the 1 px eyes and the one pixel claw
 notches. The C1 pattern (seed, shape pass, independent review with fixes, hand marks) carries to C2
 to C4.
+
+## Built: C2a Cold Deeps seed (2026-12-21)
+
+Files in `art-source/creatures/`: `creature-seed-c2.py` (`FROZEN = False`, refuses to run when
+True), sheets `frostnibbler.png`, `icicle-hopper.png`, `nabbler.png` (walkers, 4 by 3: down, up,
+right), `cave-bat.png` and `blue-gloop.png` (loopers, 4 by 1, facing right). `review.py c2` writes
+`art-source/build/review/c2-cold-seed.png` and `c2-<name>.gif`; no argument or `c1` is the C1
+output as before. The review floor is still stone 1 (not a cold tone). `px lint`: zero palette
+faults on all five.
+
+Layout and gait follow the C1 lessons: frames 0 and 2 contact, 1 and 3 passing with the body up 1
+px (1 lifts the right or front feet, 3 the left or back ones), 2 px stub legs, parts as separate
+outlined pieces, side view inside column 14, feet on row 15, the bat's bottom on row 11. The hopper
+frames are crouch, push, air, land in every facing.
+
+Ramps (all core, lower case, so no season change): Frostnibbler `glass` (pale ice) with `limewash`
+frost tufts and teeth, outline `azure` 0; Icicle Hopper `azure` with `water` 0 outline and `glass`
+icicles; Nabbler `shoal` hood and cloak, `silver` skin, `stone` sack; Cave Bat `water` 0 and 1
+body, `void` 0 eye and frost `glass` wing edges; Blue Gloop is `gloop.png` with `leaf` 0 to 5
+swapped for `water` 0 to 5, no pixel moved (eyes unchanged).
+
+Judgement calls: the Frostnibbler back is smooth glass with cream tufts, so the rare crystal glints
+have room; the bat is a front view with the head turned, like the Dustmoth.
+
+Weak spots for the shape pass:
+
+- Frostnibbler: the down view reads as a cat (ears and a flat face); the side view is a block with
+  tufts reading as a crown; legs are pale 2 px stubs with a dark foot only.
+- Icicle Hopper: icicles are thin and cut the body in the up view; the air frame's trailing legs
+  are single pixels; the face is only an eye bump and a mouth line.
+- Nabbler: hands are 2 by 2 blocks beside the cloak, the down and up faces are small, the sack
+  in the up view is a plain disc; the grey blue is close to the stone floor, outline carries it.
+- Cave Bat: wings are flat polygons with a 2 px frost edge; frames 1 and 3 are the same picture
+  (both level); the ears are single pixels.
+- Blue Gloop is final (a recolour); it is close to the bat's water body at 1x.
+
+## Built: C2b Cold Deeps shape pass (2026-12-21)
+
+The four Cold Deeps sheets were redrawn by hand with `px` (grids typed per cell, body, head, limbs
+and parts as separate pieces, judged at 8x and at 4x beside the person, indices written through
+`px.write_indexed`) and are now the source; `creature-seed-c2.py` is `FROZEN = True`. `review.py c2
+c2-cold-shape.png` writes `art-source/build/review/c2-cold-shape.png` (a second argument names the
+image) and the `c2-<name>.gif` walk GIFs. Layout and file names unchanged; the Blue Gloop untouched.
+
+- **Frostnibbler:** a low, long shrew. Side view: a long body, a round head with a pointed snout,
+  a linen nose, buck teeth under it, a small round ear, three frost tufts on the back, a dark tail
+  nub, four bent 2 px legs (near legs lit, far legs dark). Down view: round back, small round ears,
+  big face with eyes, nose and teeth, front paws only. Up view: round back with three tufts, ears,
+  tail. Colour moved down a step: body on `glass` 1 with `glass` 2 and 3 light, `glass` 0 belly.
+- **Icicle Hopper:** redrawn as a toad. Eye bumps on top (azure 4 white, void pupil), a mouth line
+  and a paler throat in the down and side views. Icicles are 3 to 4 px wide `glass` cones with an
+  `azure` 0 outline, drawn behind the body, so the body outline is unbroken. Frames crouch, push
+  (legs straight, back legs braced), air (all legs 2 px, hanging or trailing) and land (splayed).
+- **Nabbler:** hood moved from grey `shoal` to `water` 3 to 5 (water 1 outline), cloak stays
+  `shoal`. Big face (2 px eyes, a toothy grin), pointed `silver` ears out of the hood, pale hands
+  with fingers. The `stone` sack is now carried in one hand with its tie showing: right of the body
+  in the down view, left in the up view, in front of the body in the side view, the far hand
+  reaching forward.
+- **Cave Bat:** recoloured away from the Gloop: `root` 1 wings with a `root` 2 lit band along the
+  arm and `root` 0 outline, `limewash` 1 to 3 fur. A round body under a round head (eye turned
+  right), ears 3 px tall, broad wings with scalloped finger edges. Frames: up, level on the down
+  stroke, down (body 1 px up), level on the up stroke (tips raised), all different.
+- **Gaits:** frames 0 and 2 contact (legs reaching forward and back), 1 and 3 passing with the body
+  up 1 px; 1 lifts the right or front feet, 3 the left or back ones. Side views keep column 15
+  empty, feet on row 15, the bat's bottom on row 11 (row 10 in the down frame).
+
+Weak spots for the independent review:
+
+- Frostnibbler up view still reads a little like a pot with handles (ears on a narrow head strip
+  over a wide back); its tufts in that view are small diagonal strokes.
+- Nabbler side view is busy at 1x (hood, ear, face, hand and sack in 16 px); the hood shares the
+  `water` ramp with the Blue Gloop, apart only by shape.
+- Icicle Hopper: the small icicle hides behind the right eye in the down crouch; the side thigh
+  is a separate block; the air frame back legs are a stepped diagonal.
+- Cave Bat: the head and body stack reads lumpy at 8x; the up frame wings are thin arms.
+- No hand marks yet (eye glints, fur flecks, frost edges on the wings, sack stitching).
+- `px lint` outline counts are informational (lit outlines, feet and part joins).
+
+## Built: C2c Cold Deeps review (2026-12-21)
+
+Independent review of the four C2b sheets, crop by crop at 8x, at 4x beside the person, the chicken
+and `rock-stone.png` with the ground shadow, and the walk GIFs frame by frame. Review image
+`art-source/build/review/c2-cold-review.png`, GIFs `c2-<name>.gif` (git-ignored). Layout, file names
+and the Blue Gloop unchanged; the seed stays frozen.
+
+- **Findings, worst first:**
+  1. Cave Bat was purple (`root` ramp), which broke ruling 1 (blue, frost and pale ice). Its head
+     read as a square skull with one big eye, and the head and body stacked as two lumps.
+  2. Icicle Hopper down and up views were flat trapezoid blocks; in the push and air frames the
+     legs were straight stilts under a box.
+  3. Frostnibbler down and up views were small and read as a pot with handles (up) or a round face
+     with ear bars (down). A first redraw with corner ears read as a cat, so the ears went.
+  4. Nabbler side view is busy at 1x (hood, ear, face, hand and sack), but it reads; no clear win
+     from simplifying, so it is unchanged.
+  5. Stride: checked in code on all three walkers. Frames 0 and 2 differ, 1 and 3 differ, 1 and 3
+     ride 1 px up, feet on row 15, side views keep column 15 empty, the bat's bottom on row 11 (row
+     10 in the down frame). No fault found.
+- **Fixed with `px` (indices written through `px.write_indexed`):**
+  - Cave Bat redrawn in night blue: `azure` 1 body with `azure` 2 light, `water` 1 wing membrane,
+    `water` 0 outline, a `glass` 1 frost arm along each wing's leading edge, two small `glass` 3
+    eyes turned right. Head and body are one rounded mass with two pointed ears; wings are broad
+    with a scalloped trailing edge, readable at 1x. Frames: up, level, down (body 1 px up), level
+    with the tips raised. Much darker than the Blue Gloop and a different shape.
+  - Icicle Hopper down and up views rebuilt from parts: a round squat body (domed top between the
+    eye bumps, a small pale throat, the back view darker toward the bottom right), round haunches
+    out at both sides, bent and splayed legs (push: knee out, foot planted; air: hanging bent; land:
+    feet flat and splayed), icicles behind the head (down) or growing from the back (up). The side
+    view is untouched.
+  - Frostnibbler down and up views drawn from a rounded mask (domed top, wide low belly, outline on
+    the edge, lit top left): wider than tall, splayed paws, a forward and a back paw that swap
+    between frames 0 and 2. Down view: eyes, linen nose and teeth, three frost tufts behind the head.
+    Up view: three tufts along a darker `glass` 1 spine strip, one above the outline, and the tail
+    nub under the rump. The side view is untouched.
+- **Left for the hand marks round:** eye glints on the hopper and the nibbler (2 px eyes); a fang
+  or two and a nose on the bat, and finger lines in the wing membrane; frost flecks on the hopper
+  back and on the nibbler fur; a pale rim on the hopper icicles where they meet the body; sack
+  stitching and a hood shine on the Nabbler; claw tips on the nibbler paws. `px lint`: zero palette
+  faults on all four sheets; outline counts are informational as before (lit parts, feet, joins).
+
+## Built: C2d Cold Deeps hand marks (2026-12-21)
+
+Hand marks on the four sheets, placed with `px` (indices written through `px.write_indexed`), each
+mark at the same spot in every frame of a facing and shifted with the body bob (the shift read from
+the frame itself, each target pixel checked against its expected old colour before writing).
+Layout, silhouettes, outlines, sizes and gaits are unchanged; the Blue Gloop and the frozen seed are
+untouched. Review: `art-source/build/review/c2-cold-marks.png` and the `c2-<name>.gif` GIFs. `px
+lint` on each sheet: zero palette faults. No new palette step: every mark uses an existing step.
+
+- **Icicle Hopper:** an eye glint (`glass` 3 on the top left pixel of each `azure` 4 eye white, in
+  the down and side views, every frame); the base of every icicle lifted to `glass` 3 where it meets
+  the body, a pale rim (down, up and side views); frost flecks on the back, `glass` 3 on the `azure`
+  body (up view three, side view two or three following the crouch and air frames).
+- **Frostnibbler:** the eyes are single `void` pixels in every view, so no glint (the 1 px rule).
+  Three frost flecks (`limewash` 4) in the fur in each facing; claw tips, a `limewash` 4 pixel on
+  the outer lower corner of each paw (down view two, side view two or three following the gait).
+- **Nabbler:** the tie is a three pixel `timber` 2 and 3 band across the sack neck; the stitching is
+  a two pixel `stone` 1 seam down the sack; a two pixel `water` 6 shine on the top left of the hood
+  (down, up and side views).
+- **Cave Bat:** a nose dot (`water` 0) between the eyes, two pale fangs (`glass` 3, 1 px each) under
+  the face, riding the down stroke; one two pixel finger line (`water` 0) in each wing, following the
+  wing through the flap (diagonal in the up frame, vertical in the others).
+- **For the owner's look:** the Frostnibbler flecks and claw tips are warm `limewash` against the
+  cool fur and read cream; say if you want them `glass` 3 instead. The Hopper icicle rims are the
+  smallest mark (one to three pixels). The bat finger lines are the same colour as the wing outline,
+  so they read as extra outline in the level frames. The Nabbler tie band reads brown on the cool
+  sack, as intended, and may want a cooler step.
+
+## Approved: C2 Cold Deeps (owner, 2026-12-21)
+
+The owner approved all five Cold Deeps creatures as drawn (Frostnibbler, Icicle Hopper, Nabbler,
+Cave Bat in night blue, Blue Gloop), including the C2d marks as placed (cream flecks and claw tips on
+the Frostnibbler, the brown sack tie, the bat finger lines, 1 px eyes without glints).

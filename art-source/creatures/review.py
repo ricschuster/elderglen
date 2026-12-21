@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Render the review image and walk GIFs for the Upper Galleries creature sheets (note 141, C1).
 
-Usage: review.py [name.png] (default c1-upper-seed.png, written to art-source/build/review/).
+Usage: review.py [c1|c2|name.png] [out.png] (default c1: c1-upper-seed.png; c2: c2-cold-seed.png and c2-<name>.gif,
+written to art-source/build/review/; a second argument names the image, e.g. c2 c2-cold-shape.png).
 Sections: every sheet at 8x; all five at 4x on a mine floor patch beside a person with the game's
 ground shadow; the approved chicken and rock-stone.png at 4x (line weight, density); a row of
 cropped Stardew references (study only, git-ignored, read at run time, never copied into the art).
@@ -25,6 +26,7 @@ SH_RGB, SH_ALPHA = (10, 56, 64), 0.52
 WALK = ["pebbleback", "rock-crab", "mossbeetle"]
 LOOP = ["dustmoth", "gloop"]
 ALL = WALK + LOOP
+PREFIX = "c1"
 FLOOR = [px.PAL[px.INDEX_OF[("stone", 1)]], px.PAL[px.INDEX_OF[("stone", 1)]], px.PAL[px.INDEX_OF[("soil", 0)]]]
 rng = np.random.default_rng(3)
 
@@ -94,7 +96,7 @@ def gifs():
                 cv = bg(24, 24)
                 stand(cv, f, 4, 20, 6.5)
                 imgs.append(Image.fromarray(zoom(cv, 4)).convert("RGB"))
-        imgs[0].save(os.path.join(OUT, f"c1-{name}.gif"), save_all=True, append_images=imgs[1:], duration=170, loop=0)
+        imgs[0].save(os.path.join(OUT, f"{PREFIX}-{name}.gif"), save_all=True, append_images=imgs[1:], duration=170, loop=0)
 
 
 def ref(fname, scale=2):
@@ -118,6 +120,11 @@ def label(img, labels):
 
 
 def main():
+    global WALK, LOOP, ALL, PREFIX
+    arg = sys.argv[1] if len(sys.argv) > 1 else "c1"
+    if arg == "c2":
+        WALK, LOOP, PREFIX = ["frostnibbler", "icicle-hopper", "nabbler"], ["cave-bat", "blue-gloop"], "c2"
+        ALL = WALK + LOOP
     os.makedirs(OUT, exist_ok=True)
     W = 1600
     secs = []
@@ -143,10 +150,11 @@ def main():
             stand(row, fr[0], x, 40, 6.2)
             x += 17
         x += 6
-    sc = cell(sheet("rock-crab"), 3, 0)
-    labels.append((x, "crab asleep"))
-    stand(row, sc, x, 40, 6.2)
-    x += 20
+    if PREFIX == "c1":
+        sc = cell(sheet("rock-crab"), 3, 0)
+        labels.append((x, "crab asleep"))
+        stand(row, sc, x, 40, 6.2)
+        x += 20
     secs.append(label(zoom(row, 4)[:, :W], labels))
     # 3. approved chicken and the rock beside the sleeping crab
     coats = json.load(open(os.path.join(ROOT, "src", "content", "animal-coats.json")))
@@ -162,15 +170,32 @@ def main():
     rock = px.to_rgba(px.read_indexed(os.path.join(ROOT, "art-source", "nature-rocks", "rock-stone.png")))
     row = bg(W // 4, 30)
     x = 4
-    names3 = ["chicken", "chicken up", "rock-stone", "crab asleep", "crab", "pebbleback", "mossbeetle", "gloop"]
+    if PREFIX == "c1":
+        names3 = ["chicken", "chicken up", "rock-stone", "crab asleep", "crab", "pebbleback", "mossbeetle", "gloop"]
+        sprs = (cell(crgba, 0, 0), cell(crgba, 1, 0), rock, cell(sheet("rock-crab"), 3, 0), cell(sheet("rock-crab"), 0, 0),
+                cell(sheet("pebbleback"), 0, 0), cell(sheet("mossbeetle"), 0, 0), cell(sheet("gloop"), 0, 0))
+    else:
+        names3 = ["chicken", "chicken up", "rock-stone"] + ALL
+        sprs = (cell(crgba, 0, 0), cell(crgba, 1, 0), rock) + tuple(cell(sheet(n), 0, 0) for n in ALL)
     labels = [(4 + 20 * i, n) for i, n in enumerate(names3)]
-    for spr in (cell(crgba, 0, 0), cell(crgba, 1, 0), rock, cell(sheet("rock-crab"), 3, 0), cell(sheet("rock-crab"), 0, 0),
-                cell(sheet("pebbleback"), 0, 0), cell(sheet("mossbeetle"), 0, 0), cell(sheet("gloop"), 0, 0)):
+    for spr in sprs:
         stand(row, spr, x, 26, 6.2)
         x += 20
     secs.append(label(zoom(row, 4)[:, :W], labels))
+    if PREFIX == "c2":  # comparison row with the approved C1 creatures
+        row = bg(W // 4, 30)
+        x = 4
+        c1 = ["pebbleback", "rock-crab", "mossbeetle", "dustmoth", "gloop"]
+        cmp = [cell(sheet(n), 0, 0) for n in c1] + [cell(sheet(n), 0, 0) for n in ALL]
+        labels = [(4 + 20 * i, n) for i, n in enumerate(c1 + ALL)]
+        for spr in cmp:
+            stand(row, spr, x, 26, 6.2)
+            x += 20
+        secs.append(label(zoom(row, 4)[:, :W], labels))
     # 4. Stardew references (study only), at the wiki's own size
     names = ["Grub", "Rock_Crab", "Bug", "Cave_Fly", "Bat", "Green_Slime", "Duggy"]
+    if PREFIX == "c2":
+        names = ["Frost_Jelly", "Dust_Sprite", "Skeleton", "Frost_Bat"]
     row = bg(W, 160)
     x = 8
     for n in names:
@@ -186,7 +211,9 @@ def main():
         if s.shape[1] < w:
             s = np.concatenate([s, bg(w - s.shape[1], s.shape[0])], 1)
         parts += [s, bg(w, 8)]
-    name = sys.argv[1] if len(sys.argv) > 1 else "c1-upper-seed.png"
+    name = {"c1": "c1-upper-seed.png", "c2": "c2-cold-seed.png"}.get(arg, arg)
+    if len(sys.argv) > 2:
+        name = sys.argv[2]
     Image.fromarray(np.concatenate(parts, 0)).save(os.path.join(OUT, name))
     gifs()
     print(f"wrote {name} and gifs")

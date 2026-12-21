@@ -628,6 +628,32 @@
           "diamond": 2
         }
       }
+    },
+    {
+      "id": "forest-farmstead",
+      "group": "Places",
+      "label": "Forest farmstead, summer 10 am, at the keeper's door",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 5,
+        "weather": "sunny",
+        "minutes": 600,
+        "map": "forest",
+        "entry": "from_farmstead"
+      }
+    },
+    {
+      "id": "fisher-hut",
+      "group": "Places",
+      "label": "Fisher's hut, summer 10 am, at the fisher's door",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 5,
+        "weather": "sunny",
+        "minutes": 600,
+        "map": "delta",
+        "entry": "from_fisher"
+      }
     }
   ]
 }

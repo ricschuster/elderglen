@@ -156,7 +156,7 @@ import {
   WOOD_SHADOW_DATA,
   woodMarginOf,
 } from "./art-terrain";
-import { SHOP_DOOR_DATA } from "./art-village";
+import { SHOP_DOOR_DATA, pictureLotAt } from "./art-village";
 import {
   WalkState,
   syncVillagers as syncVillagerSprites,
@@ -3857,6 +3857,8 @@ export class FarmScene extends Phaser.Scene {
       rect: TileRect;
       exit: boolean;
       drawn: boolean;
+      /** A door on a lot drawn as a building picture: the tag hides on any map. */
+      pictured?: boolean;
     })[] = [];
     for (const e of this.map.exits) {
       // The coop and barn doors have nothing behind them until built.
@@ -3880,6 +3882,7 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit,
         drawn: hasGlimpseArt("exit", e.id) || this.cabinDrawn(e.id),
+        pictured: pictureLotAt(this.mapId, e.x, e.y + e.h - 1),
       });
     }
     for (const s of this.map.services) {
@@ -3916,11 +3919,13 @@ export class FarmScene extends Phaser.Scene {
       const y0 = Math.min(...group.map((g) => g.rect.y));
       const x1 = Math.max(...group.map((g) => g.rect.x + g.rect.w));
       const y1 = Math.max(...group.map((g) => g.rect.y + g.rect.h));
-      const mode = tagMode(
-        glimpse,
-        group.some((g) => g.exit),
-        group.every((g) => g.drawn),
-      );
+      const mode = group.every((g) => g.pictured)
+        ? "hidden"
+        : tagMode(
+            glimpse,
+            group.some((g) => g.exit),
+            group.every((g) => g.drawn),
+          );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
           ...TEXT.small,

@@ -589,3 +589,15 @@ Model: Sonnet, medium. Branch `feat/o4-elf-house`.
   this package); the forge door-only shot (19:10) is dim in winter; the Hearthwell eight need their overlays.
 
 Owner's look (2026-12-19e): O6 approved as built (pictures in game, door overlays and props, farmstead fence, quarry camp). Note 138 is done apart from the follow-ups in handoff 2026-12-19e.
+
+## Owner's look in game: forest farmstead approved (2026-12-21)
+
+The owner looked at the forest farmstead in game (stage `forest-farmstead`: summer, 10 am, at the
+keeper's door) and approved it as built: the house picture, the fence and the yard.
+
+The fisher's hut approved in game the same day (stage `fisher-hut`). The placeholder name tag over
+its door hid part of the picture; the door tags of all seven outlying buildings now hide once their
+picture is drawn; edge exit tags stay.
+Hearthwell too (owner, 2026-12-21): the picture pass records the lots it draws per map
+(`pictureLotAt` in `src/scenes/art-village.ts`), so the twelve building doors and the hall hide
+their tags; edge exits, boards, stalls and the cart keep theirs.
