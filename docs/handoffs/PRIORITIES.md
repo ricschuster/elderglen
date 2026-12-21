@@ -38,13 +38,13 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;
-   the potted fern leaflets; then creatures (note 141 settled 2026-12-20f: per band look, Old Digger 16x32, walkers turn four ways, rares own recolours; C0 references done; C1 Upper Galleries approved 2026-12-21 with a new moss ramp; C2 Cold Deeps next), ponds (2). **Sellers (note 132):** S1, S2 and
+   the potted fern leaflets; then creatures (note 141 settled 2026-12-20f: per band look, Old Digger 16x32, walkers turn four ways, rares own recolours; C0 references done; C1 Upper Galleries and C2 Cold Deeps approved 2026-12-21; C3 Ember Deeps next), ponds (2). **Sellers (note 132):** S1, S2 and
    S1b built (corners sell their own core set, ruling 5); the stands (S3) are drawn in item 5b.
 6b. **Farm animal pass (note 140):** A1 to A5 built 2026-12-19f to 20d (coop, barn and cows approved); random walk check fixed 2026-12-20e. Left the owner's look at the farm herd in game.
 7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
    map float arrays.
 8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, castle sub-band light.
-5c done 2026-12-19e (F6, O0 to O6, shop doors D2; detail in the archive). Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
+5c done 2026-12-19e (F6, O0 to O6, shop doors D2; detail in the archive). Farmstead and fisher's hut approved in game 2026-12-21; door name tags hide under building pictures. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
