@@ -37,13 +37,13 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     interiors later, by note 133 sets (human, elf, dwarf, wizard, small sets).
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
-   `PRIORITIES_ARCHIVE.md`). Left: the owner's look at the in-game young trees; fruit tree sway;
-   the potted fern leaflets; then creatures (note 141 settled 2026-12-20f: per band look, Old Digger 16x32, walkers turn four ways, rares own recolours; C0 references done; C1 to C4 (all bands, the burrmouse and the rares) approved 2026-12-21; C5 hook-up into the game next), ponds (2). **Sellers (note 132):** S1, S2 and
+   `PRIORITIES_ARCHIVE.md`). Fruit tree sway built 2026-12-21. Left: the owner's look at the in-game young trees;
+   **creatures in game 2026-12-21** (note 141 C5: sheets, poses, shadows; left the owner's look in motion on a floor of each mine band and in the woods); ferns done (potted fern redrawn, Curled fern new). **Next: ponds (2)**, which need the owner's Stardew fish pond screenshots (empty, stocked, beside the farmer). **Sellers (note 132):** S1, S2 and
    S1b built (corners sell their own core set, ruling 5); the stands (S3) are drawn in item 5b.
 6b. **Farm animal pass (note 140):** A1 to A5 built 2026-12-19f to 20d (coop, barn and cows approved); random walk check fixed 2026-12-20e. Left the owner's look at the farm herd in game.
-7. **Map change speed (note 128):** built 2026-12-07; open: garbage collection from the full
-   map float arrays.
-8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, dirty-flag light map redraw, guests lighting fires, castle sub-band light.
+7. **Map change speed (note 128):** built 2026-12-07; garbage collection measured 2026-12-21, 4 percent at
+   most, nothing to do.
+8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). 2026-12-21: each light keeps its own pool size (bug), light map redrawn on change only, guests light fires. Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, castle sub-band light.
 5c done 2026-12-19e (F6, O0 to O6, shop doors D2; detail in the archive). Farmstead and fisher's hut approved in game 2026-12-21; door name tags hide under building pictures. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
 
 ## NOW: finish M3b (agreed 2026-11-12)
