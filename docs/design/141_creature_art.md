@@ -666,3 +666,63 @@ Weak spots left for the independent review:
 - Burr spikes are 1 px and only partly read as hooks at 4x; no whiskers yet (hand marks).
 - Hand marks (C4d): eye glints, whiskers, a nose glint, fur ticks on the back, spike hooks and seed
   specks on the burrs.
+
+## Built: C4c independent review (2026-12-21)
+
+Independent review of the C4b burrmouse and the three C4a rares, crop by crop at 8x and 12x, at 4x on
+their band floors beside the person, and beside their base creatures and the approved C1 to C3 row.
+Fixes in `art-source/creatures/creature-review-c4c.py` (the C4b parts plus the fixes for the burrmouse,
+revised index maps for the rares, written through `px.write_indexed`); the PNGs are the source after it.
+`creature-seed-c4.py` is now frozen for all four sheets (`FROZEN = {"burrmouse": True, "rares": True}`).
+Review image `art-source/build/review/c4-woods-rares-review.png` beside the seed and shape images; GIFs
+`c4-<name>.gif` (git-ignored). The c1, c2 and c3 review PNGs are byte for byte unchanged (md5). Layout
+and file names unchanged.
+
+- **Findings, worst first:**
+  1. Burrmouse side view: the big back burr and the haunch burr covered all of the body behind the head,
+     so it read as a mossy lump with a head; a dark outline column ran down between head and body.
+  2. Golden Gloop read as butter or cream, not gilded: the body sat on `gold` 3 and 4, the two palest
+     steps, so the metal had no dark to bright range and the sparkle was lost on it.
+  3. Glimmer Nibbler read as the Frostnibbler at 1x: the same lavender glass body, only the tufts
+     changed; the sparkle (`limewash` 6) was faint on the pale glass.
+  4. Burrmouse down view: a big burr on the left shoulder and a small one on the right flank sat at hand
+     level, a pair of green mittens; the 1 px chest paws did not show; the chin outline plus the burr's
+     `moss` 0 made a dark band under the muzzle.
+  5. Burrmouse up view: the ear backs hung off the head on a 1 px outline join (handles), and two big
+     burrs on the flanks repeated the mittens.
+  6. Ember Lantern: the lit wing edges (`amber` 3) were the same colour as the body outline, so the
+     wings and the glow ran together in the level frames.
+  7. Burr spikes read as dots more than hooks at 4x (left for the hand marks).
+- **Fixed:**
+  - Side view: the body is longer and starts at column 2 (head and body 13 px); one middle burr rides the
+    top of the back with its spikes breaking the outline, a tiny one sits on the haunch, the brow one
+    stays. The head's back outline where it lies over fur becomes `timber` 1 shade (a neck, not a
+    seam). The tail leaves the low rump and curls down to the floor, swaying with the step. Back feet
+    moved with the body; column 15 stays empty.
+  - Down view: a middle burr high on the left shoulder, a small one on the crown, a tiny one low on the
+    right hip (no matched pair); chest paws 2 px each under the chin, one rising 1 px against the
+    stepping foot; the chin row is `timber` 1 inside the outline ends, so no dark band.
+  - Up view: the ear backs are round and joined to the head over two rows, shaded on the far side; burrs
+    fewer and nearer the middle (middle on the back, small on the rump, tiny on the head); the tail runs
+    between the feet and swings out.
+  - Golden Gloop map: `leaf` 0 to `gold` 0, 1 to `amber` 1, 2 to `gold` 1, 3 to `gold` 2 (body), 4 to
+    `gold` 3, 5 to `limewash` 6 (a white glint). Eyes and mouth kept.
+  - Glimmer Nibbler map: the gem facets as C4a, then the body `glass` 0 to 3 becomes `water` 4 to 7 (ice
+    cyan) and the `azure` 0 outline `water` 1, so it reads as crystal and apart from the lavender
+    Frostnibbler at 1x, still a cold band colour; gold tufts kept.
+  - Ember Lantern map: wing body `bark` 1 to `roof` 2 (deep ember), veins `cloth` 1 to `roof` 1, wing
+    edges `roof` 3 to `roof` 4 (orange red, apart from the gold body); the body glow as C4a with the top
+    step now `limewash` 6.
+  - Sparkle: the C4a rule kept (plus on 0 and 2, dot on 1, off on 3), all three in `limewash` 6, and where
+    the plus lies on pale pixels its four diagonal corners take a darker step of the body (`gold` 1,
+    `water` 4, `amber` 3), so the twinkle reads on the pale gloop, ice and glow.
+  - Gaits checked in code: frames 0 and 2 differ and 1 and 3 differ in all three burrmouse rows, 1 and 3
+    ride 1 px up, feet on row 15, the side view keeps column 15 empty. `px lint`: zero palette faults on
+    all four sheets; outline counts are informational as before.
+- **Judgement calls:** the Glimmer Nibbler changes hue (ice cyan) rather than only gaining facets, since
+  ruling 4 asks for a recolour that reads at 1x and the facets alone did not; the Golden Gloop body is the
+  mid gold (`gold` 2), darker than the C4a seed, for a metal read on the grey floor.
+- **Left for the C4d hand marks round:** burrmouse eye glints, whiskers, a nose glint, fur ticks on the
+  back, hooked spike tips and seed specks on the burrs, a lighter edge on the up view's rump; a hand placed
+  shine line on the Golden Gloop (a second small highlight on the lower right edge); a facet edge or two on
+  the Glimmer Nibbler's body; wing spots and a soft fringe on the Ember Lantern as on the Lanternmoth.
