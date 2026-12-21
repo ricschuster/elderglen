@@ -1722,3 +1722,28 @@ Farm, spring, glimpse art on (while `soilLayerOf` has the live soil layer).
   (wider opening, clearer joints, broken join, trailing ivy, readable spiral, dressed fallen
   block); not placed on the farm and not exported, per the owner. See the "Arch shape pass"
   entry in note 117.
+
+## Fruit tree sway (2026-12-21)
+
+The fruit trees now sway in the wind's gusts as the wild trees do. Look only: no rule,
+save, map, collision or art file changed, and at rest each tree draws as before.
+
+- **Same wind.** The same gusts and numbers as step 11.7b: a grown tree leans up to 2 px,
+  a young tree (all four stages, as the wild young trees from the sprout on) 1 px. Only
+  where the wild trees sway (a farm map with the glimpse art on; not the greenhouse).
+- **No shake.** They register under their own key (`f:x,y`), so walking into one or
+  chopping it does not shake it. That would be new behaviour.
+- **Cut rows** (`FRUIT_SWAY_ROW` in `src/core/fruittreeart.ts`): a grown tree bends from
+  its top down to the lowest row of leaves in its summer picture, which stays put with
+  the trunk under it: apple 46, apricot 44, cherry 51, orange 46, peach 53, pomegranate
+  65. All six have a clean row. Winter and spring use the same rows, so bare trees and
+  blossom sway as wild trees do in those seasons. Young trees take the bush share of
+  their painted rows.
+- **Fruit.** While a tree with fruit bends, its picture and its fruit are drawn into one
+  texture (made once per tree picture and fruit count) and the bands are cut from that,
+  so the fruit moves with the leaves under it, row for row. At rest the tree and its
+  fruit are separate pictures again.
+- **Fading.** Fruit trees do not fade over the player, before or now.
+
+Tests: `tests/fruittreeart.test.ts` (3 new: a cut row for every species below all its
+fruit spots; the stages' kinds; no row, no grown sway).
