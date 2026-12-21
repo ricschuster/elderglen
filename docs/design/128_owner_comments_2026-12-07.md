@@ -213,3 +213,25 @@ shape functions on the real farm and Hearthwell maps, each called twice (a miss,
 all hashes identical before and after, including every pond's `owns`. The in game hash of every
 `mapart-*` canvas (1424 canvases, farm and Hearthwell, first visit and return) is identical
 before and after, byte for byte.
+
+### Measured: garbage collection on map changes (2026-12-21)
+
+The MC3 follow-up guessed that garbage collection from the full map float arrays was much of the
+unattributed time. It is not. A CDP trace (`devtools.timeline`, `v8`, GC categories) over the
+changes of `map-change-time.mjs`, adding up the GC pauses on the renderer's main thread from the
+travel call to the first frame, two runs, dev server, headless Chromium:
+
+| Change | Wall ms (runs 1, 2) | GC ms (runs 1, 2) |
+| --- | --- | --- |
+| farm to hearthwell (first) | 2824, 2813 | 51, 46 |
+| hearthwell to general-store | 568, 552 | 2, 2 |
+| general-store to hearthwell | 1427, 1414 | 53, 50 |
+| hearthwell to farm | 1302, 1320 | 7, 7 |
+| farm to house | 338, 359 | 0, 0 |
+| house to farm | 1288, 1297 | 49, 49 |
+| farm to hearthwell again | 1430, 1308 | 8, 9 |
+| hearthwell to farm again | 1292, 1278 | 50, 44 |
+
+GC is at most about 4 percent of a change, under the 10 percent bar, so no scratch arrays were
+added and no code changed. Concurrent GC on other threads is not counted. The unattributed time
+is elsewhere (likely canvas drawing and texture upload, not measured here).

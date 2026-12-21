@@ -292,6 +292,7 @@ import {
   fireLine,
   lightLayer,
 } from "../core/lights";
+import { LightRedraw } from "../core/lightredraw";
 import { drink, isDrink } from "../core/elixirs";
 
 import { type LitBomb } from "../core/bombs";
@@ -554,6 +555,8 @@ export class FarmScene extends Phaser.Scene {
   /** Night pictures over the village windows' glass, alpha `1 - windowLight` (note 136 W3). */
   windowNights: Phaser.GameObjects.Image[] = [];
   private poolStamp?: Phaser.GameObjects.Image;
+  /** What the light map texture holds, so `drawGlow` refills it only on a change. */
+  private readonly lightRedraw = new LightRedraw();
   private labelView = "";
   private hatTint = { id: "", color: 0 };
   labelTags: {
@@ -1068,7 +1071,7 @@ export class FarmScene extends Phaser.Scene {
     this.walkers = new WalkState();
     this.villagerStamp = -1;
     this.syncVillagers(world);
-    // The light map (note 129): a camera-sized multiply layer, refilled each frame at night.
+    // The light map (note 129): a camera-sized multiply layer, refilled at night when what it shows changes.
     this.night = this.add
       .renderTexture(0, 0, 16, 16)
       .setOrigin(0)
@@ -1077,6 +1080,14 @@ export class FarmScene extends Phaser.Scene {
       .setVisible(false)
       .setDepth(DEPTH.night);
     world.push(this.night);
+    this.lightRedraw.invalidate();
+    // A restored WebGL context has an empty light map texture.
+    const redraw = () => this.lightRedraw.invalidate();
+    const restored = Phaser.Renderer.Events.RESTORE_WEBGL;
+    this.game.renderer.on(restored, redraw);
+    this.events.once("shutdown", () =>
+      this.game.renderer.off(restored, redraw),
+    );
     {
       const { mul, add } = rainLayers();
       const hex = (c: number[]) => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
@@ -4282,6 +4293,7 @@ export class FarmScene extends Phaser.Scene {
       w.setAlpha(1 - shaft).setVisible(shaft < 1);
     if (depth <= 0) {
       this.night.setVisible(false);
+      this.lightRedraw.invalidate();
       for (const h of this.halos) h.setVisible(false);
       return;
     }
@@ -4300,24 +4312,26 @@ export class FarmScene extends Phaser.Scene {
       : this.floor !== undefined
         ? mineLight(this.floor)
         : nightTint(depth, NIGHT_MULT_INDOORS);
-    this.night.fill(
+    const colour =
       (Math.round(255 * r) << 16) |
-        (Math.round(255 * g) << 8) |
-        Math.round(255 * b),
-      1,
-    );
+      (Math.round(255 * g) << 8) |
+      Math.round(255 * b);
     const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
     const lights = lightLayer(this.state, this.mapId, at, on);
-    const stamp = (this.poolStamp ??= this.make
-      .image({ add: false })
-      .setTexture(POOL_KEY)
-      .setOrigin(0.5)
-      .setBlendMode(Phaser.BlendModes.ADD));
-    for (const l of lights) {
-      const cx = (l.worn ? l.x : l.x + 0.5) * ts;
-      const cy = (l.worn ? l.y : l.y + 0.5) * ts;
-      stamp.setDisplaySize(l.radius * 2 * ts, l.radius * 2 * ts);
-      this.night.draw(stamp, cx - ox, cy - oy);
+    // The texture keeps its picture between frames, so refill it only on a change.
+    if (this.lightRedraw.changed(this.mapId, ox, oy, w, h, colour, lights)) {
+      this.night.fill(colour, 1);
+      const stamp = (this.poolStamp ??= this.make
+        .image({ add: false })
+        .setTexture(POOL_KEY)
+        .setOrigin(0.5)
+        .setBlendMode(Phaser.BlendModes.ADD));
+      for (const l of lights) {
+        const cx = (l.worn ? l.x : l.x + 0.5) * ts;
+        const cy = (l.worn ? l.y : l.y + 0.5) * ts;
+        stamp.setDisplaySize(l.radius * 2 * ts, l.radius * 2 * ts);
+        this.night.draw(stamp, cx - ox, cy - oy);
+      }
     }
     this.drawHalos(depth, ts);
   }
