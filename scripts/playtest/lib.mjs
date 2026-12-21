@@ -676,8 +676,7 @@ export class Bot {
         by = best.y - step[1];
       if (isWalk(bx, by)) {
         await this.walkTo(bx, by);
-        if (step[0] !== 0) await this.holdAxis("x", cx(best.x));
-        else await this.holdAxis("y", cy(best.y));
+        await this.walkTo(best.x, best.y);
         const a = await this.dbg();
         if (
           a.facing === best.dir &&
@@ -687,7 +686,6 @@ export class Bot {
           a.target.y === ty
         )
           break;
-        await this.walkTo(best.x, best.y);
       } else {
         // The tile behind is blocked (a plot row beside the aisle), so a turn
         // tap is needed. A slow frame can stretch it to 9 to 13 px, more than

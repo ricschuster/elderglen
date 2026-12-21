@@ -368,12 +368,18 @@ export function tapVector(farm: FarmScene, dt: number): Vec {
   const dx = tx - farm.pos.x;
   const dy = ty - farm.pos.y;
   const dist = Math.hypot(dx, dy);
-  if (dist <= Math.max(2, SPEED * dt * DEV_SPEED)) {
+  // At `?speed=N` (dev builds) one slow frame can cover more than a tile. Counting that as arrived would
+  // end a route a tile short, so there the last push of a step is cut to land on it.
+  const reach = SPEED * dt * DEV_SPEED;
+  const fast = DEV_SPEED > 1;
+  if (dist <= (fast ? 2 : Math.max(2, reach))) {
     farm.tapPath.shift();
     farm.tapStuckMs = 0;
     if (farm.tapPath.length === 0) arrive(farm);
+    else if (fast) return tapVector(farm, dt);
     return { x: 0, y: 0 };
   }
+  if (fast && dist < reach) return { x: dx / reach, y: dy / reach };
   return { x: dx / dist, y: dy / dist };
 }
 
