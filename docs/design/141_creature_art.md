@@ -229,3 +229,10 @@ and the `c1-<name>.gif` walk and loop GIFs. `px lint` on each sheet: zero palett
   pale moss tufts. The stone patch and legs are untouched. The shell is now clearly apart from
   the bright Gloop green.
 - **Review:** `art-source/build/review/c1-upper-olive.png`.
+
+## Approved: C1 Upper Galleries (owner, 2026-12-21)
+
+The owner approved all five Upper Galleries creatures as drawn (Pebbleback, Rock Crab with the sleep
+frame, Mossbeetle on the moss ramp, Dustmoth, Gloop), including the 1 px eyes and the one pixel claw
+notches. The C1 pattern (seed, shape pass, independent review with fixes, hand marks) carries to C2
+to C4.
