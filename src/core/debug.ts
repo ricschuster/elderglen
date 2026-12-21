@@ -22,6 +22,7 @@ import { farmMapOf, farmTypeById } from "./farmtypes";
 import { newHorse } from "./horse";
 import { MAX_HOUSE_TIER } from "./house";
 import { itemById } from "./items";
+import { BUILT_FLOORS, CAMP_EVERY, bandOf, isCampFloor } from "./mines";
 import {
   buildingRects,
   clearSoilUnder,
@@ -246,6 +247,41 @@ export function debugPlaces(maps: {
       };
     })
     .filter((p) => p.entries.length > 0);
+}
+
+/** The jumps with a button of their own on the top list (note 42, Quick go). */
+export const DEBUG_QUICK_GO: readonly {
+  text: string;
+  map: string;
+  entry: string;
+}[] = [
+  { text: "Secret Woods", map: "secret-woods", entry: "from_forest" },
+  { text: "Mine, outside", map: "mountain", entry: "from_mine" },
+  { text: "Mine, inside", map: "mine", entry: "door" },
+];
+
+/** Ten mine floors on one row of the debug menu's Mine level list. */
+export interface DebugFloors {
+  label: string;
+  band: string;
+  floors: { floor: number; camp: boolean }[];
+}
+
+/** Every built mine floor in tens, with its band's name (note 42, Mine level). */
+export function debugFloors(): DebugFloors[] {
+  const out: DebugFloors[] = [];
+  for (let from = 1; from <= BUILT_FLOORS; from += CAMP_EVERY) {
+    const to = Math.min(from + CAMP_EVERY - 1, BUILT_FLOORS);
+    out.push({
+      label: `Floors ${from} to ${to}`,
+      band: bandOf(from).name,
+      floors: Array.from({ length: to - from + 1 }, (_, i) => ({
+        floor: from + i,
+        camp: isCampFloor(from + i),
+      })),
+    });
+  }
+  return out;
 }
 
 /** The whole hours the debug menu offers, in minutes since midnight: 6:00 to 1:00 (the day ends at 2:00). */

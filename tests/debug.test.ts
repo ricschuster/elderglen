@@ -19,11 +19,14 @@ import {
   setWeather,
   stepHouseTier,
   debugHours,
+  debugFloors,
   debugPlaces,
+  DEBUG_QUICK_GO,
 } from "../src/core/debug";
 import { maps } from "../src/content/maps";
 import { MAX_HOUSE_TIER, houseOrderUpgrade, WOOD } from "../src/core/house";
 import { allItems } from "../src/core/items";
+import { BUILT_FLOORS } from "../src/core/mines";
 import { newGame } from "../src/core/save";
 
 describe("debug edits", () => {
@@ -116,6 +119,18 @@ describe("Go to and Time lists (note 42)", () => {
       expect(p.entries.length).toBeGreaterThan(0);
       expect(new Set(p.entries).size).toBe(p.entries.length);
     }
+  });
+
+  it("has quick jumps that name real entries", () => {
+    for (const q of DEBUG_QUICK_GO)
+      expect(maps.get(q.map).entries.map((e) => e.name)).toContain(q.entry);
+  });
+
+  it("lists every mine floor once, in tens", () => {
+    const floors = debugFloors().flatMap((t) => t.floors.map((f) => f.floor));
+    expect(floors).toEqual(
+      Array.from({ length: BUILT_FLOORS }, (_, i) => i + 1),
+    );
   });
 
   it("offers whole hours from 6:00 to 1:00, inside the day", () => {

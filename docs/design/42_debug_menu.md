@@ -87,6 +87,16 @@ The owner asked for both on 2026-12-17; the first version had left them out.
 
 `debugHours` and `debugPlaces` in `src/core/debug.ts` hold the lists (unit tested).
 
+## Quick go and Mine level (added 2026-12-21)
+
+The owner asked for both on 2026-12-21, to look at the creatures.
+
+- **Quick go:** one button each for the Secret Woods, the mine from outside (the mountain path)
+  and the mine from inside (the entrance room with the lift).
+- **Mine level:** a row opens the floors in tens with their band, then the ten floors, rest camps
+  marked. You arrive beside the ladder up. It counts as reaching the floor, so the lift goes there
+  too and anything tied to the deepest floor opens.
+
 ## Farm buildings (added 2026-12-18)
 
 The owner asked for it on 2026-12-18, to see each farm building without the carpenter. A row
