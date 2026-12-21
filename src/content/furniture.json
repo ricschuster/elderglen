@@ -1205,5 +1205,14 @@
     "kind": "lamp",
     "wall": true,
     "light": 2
+  },
+  {
+    "id": "curled-fern",
+    "name": "Curled fern",
+    "price": 110,
+    "color": "#3f8a4a",
+    "catalogue": true,
+    "style": "elf",
+    "kind": "plant"
   }
 ]
