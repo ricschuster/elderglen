@@ -313,3 +313,44 @@ Weak spots for the independent review:
 - Cave Bat: the head and body stack reads lumpy at 8x; the up frame wings are thin arms.
 - No hand marks yet (eye glints, fur flecks, frost edges on the wings, sack stitching).
 - `px lint` outline counts are informational (lit outlines, feet and part joins).
+
+## Built: C2c Cold Deeps review (2026-12-21)
+
+Independent review of the four C2b sheets, crop by crop at 8x, at 4x beside the person, the chicken
+and `rock-stone.png` with the ground shadow, and the walk GIFs frame by frame. Review image
+`art-source/build/review/c2-cold-review.png`, GIFs `c2-<name>.gif` (git-ignored). Layout, file names
+and the Blue Gloop unchanged; the seed stays frozen.
+
+- **Findings, worst first:**
+  1. Cave Bat was purple (`root` ramp), which broke ruling 1 (blue, frost and pale ice). Its head
+     read as a square skull with one big eye, and the head and body stacked as two lumps.
+  2. Icicle Hopper down and up views were flat trapezoid blocks; in the push and air frames the
+     legs were straight stilts under a box.
+  3. Frostnibbler down and up views were small and read as a pot with handles (up) or a round face
+     with ear bars (down). A first redraw with corner ears read as a cat, so the ears went.
+  4. Nabbler side view is busy at 1x (hood, ear, face, hand and sack), but it reads; no clear win
+     from simplifying, so it is unchanged.
+  5. Stride: checked in code on all three walkers. Frames 0 and 2 differ, 1 and 3 differ, 1 and 3
+     ride 1 px up, feet on row 15, side views keep column 15 empty, the bat's bottom on row 11 (row
+     10 in the down frame). No fault found.
+- **Fixed with `px` (indices written through `px.write_indexed`):**
+  - Cave Bat redrawn in night blue: `azure` 1 body with `azure` 2 light, `water` 1 wing membrane,
+    `water` 0 outline, a `glass` 1 frost arm along each wing's leading edge, two small `glass` 3
+    eyes turned right. Head and body are one rounded mass with two pointed ears; wings are broad
+    with a scalloped trailing edge, readable at 1x. Frames: up, level, down (body 1 px up), level
+    with the tips raised. Much darker than the Blue Gloop and a different shape.
+  - Icicle Hopper down and up views rebuilt from parts: a round squat body (domed top between the
+    eye bumps, a small pale throat, the back view darker toward the bottom right), round haunches
+    out at both sides, bent and splayed legs (push: knee out, foot planted; air: hanging bent; land:
+    feet flat and splayed), icicles behind the head (down) or growing from the back (up). The side
+    view is untouched.
+  - Frostnibbler down and up views drawn from a rounded mask (domed top, wide low belly, outline on
+    the edge, lit top left): wider than tall, splayed paws, a forward and a back paw that swap
+    between frames 0 and 2. Down view: eyes, linen nose and teeth, three frost tufts behind the head.
+    Up view: three tufts along a darker `glass` 1 spine strip, one above the outline, and the tail
+    nub under the rump. The side view is untouched.
+- **Left for the hand marks round:** eye glints on the hopper and the nibbler (2 px eyes); a fang
+  or two and a nose on the bat, and finger lines in the wing membrane; frost flecks on the hopper
+  back and on the nibbler fur; a pale rim on the hopper icicles where they meet the body; sack
+  stitching and a hood shine on the Nabbler; claw tips on the nibbler paws. `px lint`: zero palette
+  faults on all four sheets; outline counts are informational as before (lit parts, feet, joins).
