@@ -65,7 +65,6 @@ import {
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
-import { glimpseKey } from "../core/artseason";
 import { dateOf } from "../core/calendar";
 import {
   darknessIndoors,
@@ -157,7 +156,7 @@ import {
   WOOD_SHADOW_DATA,
   woodMarginOf,
 } from "./art-terrain";
-import { SHOP_DOOR_DATA, outlyingPictureDoor } from "./art-village";
+import { SHOP_DOOR_DATA, pictureLotAt } from "./art-village";
 import {
   WalkState,
   syncVillagers as syncVillagerSprites,
@@ -3858,10 +3857,9 @@ export class FarmScene extends Phaser.Scene {
       rect: TileRect;
       exit: boolean;
       drawn: boolean;
-      /** An outlying building's door drawn in its picture: the tag hides on any map. */
+      /** A door on a lot drawn as a building picture: the tag hides on any map. */
       pictured?: boolean;
     })[] = [];
-    const season = dateOf(this.state.day.clock.day).season;
     for (const e of this.map.exits) {
       // The coop and barn doors have nothing behind them until built.
       if (
@@ -3884,9 +3882,7 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit,
         drawn: hasGlimpseArt("exit", e.id) || this.cabinDrawn(e.id),
-        pictured: outlyingPictureDoor(this.mapId, e.x, e.y + e.h - 1, (k) =>
-          this.textures.exists(glimpseKey(k, season)),
-        ),
+        pictured: pictureLotAt(this.mapId, e.x, e.y + e.h - 1),
       });
     }
     for (const s of this.map.services) {
