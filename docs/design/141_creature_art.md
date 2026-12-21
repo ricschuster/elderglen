@@ -813,4 +813,4 @@ Judgement calls:
   counts, so the arc and the sling's line work at any height.
 - The health bar sits 40 pixels above the Old Digger's feet and does not move with the wind up swell.
 
-Leftover: the owner's look in game.
+The owner approved the look and the movement in game on 2026-12-21.
