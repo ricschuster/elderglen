@@ -557,3 +557,10 @@ the `c3-<name>.gif` GIFs. `px lint` on each sheet: zero palette faults. No new p
   moth fringe is the least visible mark; the second eye is a colour change only, but it is the one
   mark that adds a feature, say if you want it removed. Left thigh cracks skip the frames where
   the leg bones sit differently.
+
+## Approved: C3 Ember Deeps (owner, 2026-12-21)
+
+The owner approved all four Ember Deeps creatures as drawn (Cinder Pup with hanging ears and ember
+seams, Old Digger just under person height with the pick carried as a walking stick and soot cream
+bones, Lanternmoth with char red wings and a glowing body, Ember Gloop on the `cloth` ramp),
+including the C3d marks as placed (the moth's second eye kept).
