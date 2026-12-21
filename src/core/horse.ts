@@ -54,6 +54,21 @@ export function typeName(text: string, key: string): string {
   return text + (up ? key.toUpperCase() : key);
 }
 
+/**
+ * A key press in a naming box that opened with a name already in it. While that
+ * name is still selected, the first letter replaces it and Backspace clears it,
+ * as in a text box with its text selected. Other keys leave it as it is.
+ */
+export function typeOver(
+  box: { text: string; selected: boolean },
+  key: string,
+): { text: string; selected: boolean } {
+  if (!box.selected) return { text: typeName(box.text, key), selected: false };
+  const text = key === "Backspace" ? "" : typeName("", key);
+  if (key !== "Backspace" && text === "") return box;
+  return { text, selected: false };
+}
+
 export function newHorse(): Horse {
   return { name: "", parked: undefined };
 }

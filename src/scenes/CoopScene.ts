@@ -17,6 +17,7 @@ import { COOP_HEATER, itemById, itemLabel } from "../core/items";
 import type { Intent } from "../core/protocol";
 import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
+import type { NameAsk } from "./NameScene";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
@@ -247,12 +248,20 @@ export class CoopScene extends Phaser.Scene {
   private name(id: number): void {
     const an = this.state.animals.animals.find((x) => x.id === id);
     if (!an) return;
-    const next = window.prompt?.(`Name this animal`, an.name);
-    if (!next) return;
-    this.run(
-      { kind: "animal-name", animal: id, name: next },
-      () => `Now called ${an.name}.`,
-    );
+    const ask: NameAsk = {
+      title: "Name this animal",
+      value: an.name,
+      back: this.scene.key,
+      done: (next) => {
+        if (!next) return;
+        this.run(
+          { kind: "animal-name", animal: id, name: next },
+          () => `Now called ${an.name}.`,
+        );
+      },
+    };
+    this.scene.launch("name-horse", { ask });
+    this.scene.pause();
   }
 
   private close(): void {

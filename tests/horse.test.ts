@@ -23,6 +23,7 @@ import {
   parkable,
   settleHorse,
   typeName,
+  typeOver,
   type ParkWorld,
   dismount,
   horseEndDay,
@@ -510,5 +511,30 @@ describe("naming the horse", () => {
   it("an empty name is Clover", () => {
     const g = stabled();
     expect(nameHorse(g, "")).toBe("Clover");
+  });
+});
+
+describe("typing over a name already in the box (note 140)", () => {
+  const old = { text: "Pip", selected: true };
+
+  it("replaces the selected name with the first letter, then types on", () => {
+    const first = typeOver(old, "d");
+    expect(first).toEqual({ text: "D", selected: false });
+    expect(typeOver(first, "o")).toEqual({ text: "Do", selected: false });
+  });
+
+  it("clears the selected name on Backspace", () => {
+    expect(typeOver(old, "Backspace")).toEqual({ text: "", selected: false });
+  });
+
+  it("keeps it on keys that type nothing", () => {
+    for (const k of ["Shift", "ArrowLeft", " ", "@"])
+      expect(typeOver(old, k)).toEqual(old);
+  });
+
+  it("keeps the length limit", () => {
+    let box = old;
+    for (const k of "abcdefghijklmnopqrst") box = typeOver(box, k);
+    expect(box.text).toHaveLength(16);
   });
 });
