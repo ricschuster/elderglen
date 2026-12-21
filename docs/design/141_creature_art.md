@@ -564,3 +564,60 @@ The owner approved all four Ember Deeps creatures as drawn (Cinder Pup with hang
 seams, Old Digger just under person height with the pick carried as a walking stick and soot cream
 bones, Lanternmoth with char red wings and a glowing body, Ember Gloop on the `cloth` ramp),
 including the C3d marks as placed (the moth's second eye kept).
+
+## Built: C4a burrmouse seed and rares (2026-12-21)
+
+Files in `art-source/creatures/`: `creature-seed-c4.py` (`FROZEN = False`, refuses to run when
+True), `burrmouse.png` (16 by 16 cells, 4 by 3: down, up, right, left mirrored in game), and the
+three rares `golden-gloop.png`, `glimmer-nibbler.png` (4 by 3) and `ember-lantern.png` (4 by 1).
+`review.py c4` writes `art-source/build/review/c4-woods-rares-seed.png` and `c4-<name>.gif`
+(git-ignored): sheets at 8x, each creature at 4x on its band floor (woods `soil`, the Upper and Cold
+stone floor, the Ember floor) beside the person with the ground shadow, each rare beside its base
+creature, and a comparison row of every approved C1 to C3 creature and the four new ones. `c1`, `c2`
+and `c3` output is byte for byte unchanged. `px lint`: zero palette faults on all four.
+
+Burrmouse gait and layout as C1 to C3: frames 0 and 2 contact, 1 and 3 passing with the body up 1 px
+(1 lifts the right or front feet, 3 the left or back ones), 2 px stub legs, feet on row 15, column 15
+empty in the side view. Ramps (all core, no blue, purple or red): `post` 0 outline, `timber` 0 to 3
+fur (shade, base, light, inner ear and belly), `void` 0 eyes and nose, `post` 2 and 3 tail, `moss` 1
+and 2 burrs as 5 px pluses (top and left tips lit), used on the back, flanks and head.
+
+Rares are index maps over the approved sheets, nothing else moves (`REMAP` in the seed):
+
+- Golden Gloop: `leaf` 0 to 4 become `gold` 0 to 4, `leaf` 5 becomes `limewash` 5; eyes kept.
+- Glimmer Nibbler: glass body and `azure` outline kept. Frost tuft tips (`limewash` 6 over a
+  `limewash` 4) become `gold` 4 and their stems `gold` 3; the other `limewash` 4 (back patches, paws)
+  become `glass` 3 facets. Eyes (`limewash` 6 with no `limewash` 4 below) stay.
+- Ember Lantern: `bark` 1 wing body to `roof` 3, `cloth` 1 veins to `bark` 2, `roof` 3 wing edges to
+  `amber` 3, `amber` 1 body outline to `amber` 3, `amber` 3 to `gold` 3, `gold` 3 to `gold` 4, `gold` 4
+  to `limewash` 5. Head `stone` and outline `void` kept.
+
+Sparkle (repeatable rule in `sparkle()`): per cell, anchored on the drawn body pixel nearest 3 px in
+and down from the body's top left corner; frames 0 a 3 by 3 plus (5 px), 1 one dot, 2 the plus one px
+down and right, 3 off. Colour `limewash` 5 (`limewash` 6 on the nibbler). It only paints pixels
+already drawn, so nothing floats outside the body.
+
+Judgement calls: `post` and `timber` for the mouse (a warm brown against the red brown woods floor
+is the lowest contrast of the set, check at review); burrs are moss rather than a brown so they read
+as seed heads; the gold nibbler tufts make it a gem creature without a new ramp.
+
+Weak spots for the shape pass (burrmouse):
+
+- The burrs are identical plus shapes in a ring, so the mouse reads as wearing a wreath; vary
+  sizes and make some spiky silhouette bumps.
+- The down and up views are a round bear-like head with ear discs; the face is a few dots, no
+  whiskers or snout. The up view has a plain back and a 2 px tail.
+- The side view reads as a dog or deer (long legs, ear high); the body wants to be rounder and
+  lower, and the tail longer and thinner.
+- Low contrast against the woods floor in the mid browns.
+
+For the review (rares):
+
+- Golden Gloop: do the gold steps read as a gilded Gloop and not as a plain yellow blob; the eyes are
+  dark green-black on gold.
+- Glimmer Nibbler: do gold tufts and glass 3 facets read as crystal; the body is unchanged, so
+  the difference from the Frostnibbler is small at 1x.
+- Ember Lantern: is the body bright enough against the Lanternmoth, and are the lit wing edges
+  too similar to the body glow.
+- Sparkles: the plus on frames 0 and 2 may be too faint on the already pale parts (gloop highlight,
+  nibbler body); judge the twinkle in the GIFs.
