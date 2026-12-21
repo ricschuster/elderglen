@@ -20,7 +20,7 @@ import sys
 
 import numpy as np
 
-FROZEN = False
+FROZEN = True
 if FROZEN:
     sys.exit("creature-seed-c2.py is frozen: the PNGs are the source now")
 
