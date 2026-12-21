@@ -86,6 +86,15 @@ def cells(tiles, rows=None, rim_ids=None):
     return out
 
 
+def write_names(name, names, cw, ch):
+    """The sheet's name file in Prettier's layout (the names on one line when they fit 80 columns)."""
+    body = '  "names": [' + ", ".join(json.dumps(n) for n in names) + "]"
+    if len(body) > 80:
+        body = '  "names": [\n' + ",\n".join("    " + json.dumps(n) for n in names) + "\n  ]"
+    with open(os.path.join(OUT, name + ".json"), "w") as f:
+        f.write('{\n  "cell": [%d, %d],\n%s\n}\n' % (cw, ch, body))
+
+
 def write(name, pics, cw, ch, pal, prefix=PREFIX, foot=False):
     n = len(pics)
     cols = min(COLS, n)
@@ -96,9 +105,7 @@ def write(name, pics, cw, ch, pal, prefix=PREFIX, foot=False):
         y0 = r * ch + (ch - a.shape[0] if foot else 0)
         sheet[y0:y0 + a.shape[0], c * cw:c * cw + a.shape[1]] = a
     Image.fromarray(px.to_rgba(sheet, pal), "RGBA").save(os.path.join(OUT, name + ".png"))
-    names = ",\n".join("    " + json.dumps(prefix + k) for k in pics)
-    with open(os.path.join(OUT, name + ".json"), "w") as f:
-        f.write('{\n  "cell": [%d, %d],\n  "names": [\n%s\n  ]\n}\n' % (cw, ch, names))
+    write_names(name, [prefix + k for k in pics], cw, ch)
     print(f"wrote art/interiors/{name}.png: {n} cells")
 
 
@@ -535,9 +542,7 @@ def write_rgba(name, pics, cw, ch, prefix):
         r, c = divmod(i, cols)
         sheet[r * ch:r * ch + a.shape[0], c * cw:c * cw + a.shape[1]] = a
     Image.fromarray(sheet, "RGBA").save(os.path.join(OUT, name + ".png"))
-    names = ",\n".join("    " + json.dumps(prefix + k) for k in pics)
-    with open(os.path.join(OUT, name + ".json"), "w") as f:
-        f.write('{\n  "cell": [%d, %d],\n  "names": [\n%s\n  ]\n}\n' % (cw, ch, names))
+    write_names(name, [prefix + k for k in pics], cw, ch)
     print(f"wrote art/interiors/{name}.png: {n} cells")
 
 

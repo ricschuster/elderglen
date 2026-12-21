@@ -77,6 +77,8 @@ def read_indexed(path):
     if img.mode == "P" and list(img.getpalette()[:len(PAL) * 3]) == flat_palette()[:len(PAL) * 3]:
         return np.array(img, np.uint8)
     rgba = np.array(img.convert("RGBA"))
+    if img.mode == "P":  # an older palette, saved without its clear flag: index 0 is always clear
+        rgba[np.array(img) == 0, 3] = 0
     out = np.zeros(rgba.shape[:2], np.uint8)
     lut = {c: i for i, c in enumerate(PAL) if i}
     bad = {}
