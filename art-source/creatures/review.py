@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the review image and walk GIFs for the Upper Galleries creature sheets (note 141, C1).
 
-Usage: review.py [c1|c2|name.png] [out.png] (default c1: c1-upper-seed.png; c2: c2-cold-seed.png and c2-<name>.gif,
+Usage: review.py [c1|c2|c3|name.png] [out.png] (default c1: c1-upper-seed.png; c2: c2-cold-seed.png; c3: c3-ember-seed.png and c2-<name>.gif,
 written to art-source/build/review/; a second argument names the image, e.g. c2 c2-cold-shape.png).
 Sections: every sheet at 8x; all five at 4x on a mine floor patch beside a person with the game's
 ground shadow; the approved chicken and rock-stone.png at 4x (line weight, density); a row of
@@ -31,12 +31,17 @@ FLOOR = [px.PAL[px.INDEX_OF[("stone", 1)]], px.PAL[px.INDEX_OF[("stone", 1)]], p
 rng = np.random.default_rng(3)
 
 
+TALL = {"old-digger": 32}  # cells taller than 16 (ruling 2)
+EMBER_FLOOR = ((66, 34, 28), (46, 22, 19), (88, 50, 38))  # warm dark red brown: base, dark speck, light speck
+
+
 def bg(w, h):
     a = np.zeros((h, w, 4), np.uint8)
-    a[:, :] = (*px.PAL[px.INDEX_OF[("stone", 1)]], 255)
+    base, dk, lt = EMBER_FLOOR if PREFIX == "c3" else (px.PAL[px.INDEX_OF[("stone", s)]] for s in (1, 0, 2))
+    a[:, :] = (*base, 255)
     noise = rng.random((h, w))
-    a[noise < 0.03, :3] = px.PAL[px.INDEX_OF[("stone", 0)]]
-    a[noise > 0.97, :3] = px.PAL[px.INDEX_OF[("stone", 2)]]
+    a[noise < 0.03, :3] = dk
+    a[noise > 0.97, :3] = lt
     return a
 
 
@@ -54,8 +59,8 @@ def sheet(name):
     return px.to_rgba(px.read_indexed(os.path.join(HERE, f"{name}.png")))
 
 
-def cell(rgba, r, c, mirror=False):
-    a = rgba[r * 16:(r + 1) * 16, c * 16:(c + 1) * 16].copy()
+def cell(rgba, r, c, mirror=False, h=16):
+    a = rgba[r * h:(r + 1) * h, c * 16:(c + 1) * 16].copy()
     return a[:, ::-1] if mirror else a
 
 
@@ -81,9 +86,10 @@ def stand(canvas, sprite, x, y_bottom, rx):
 
 def frames(name):
     s = sheet(name)
+    h = TALL.get(name, 16)
     if name in WALK:
-        return [[cell(s, 0, c) for c in range(4)], [cell(s, 1, c) for c in range(4)],
-                [cell(s, 2, c) for c in range(4)], [cell(s, 2, c, True) for c in range(4)]]
+        return [[cell(s, 0, c, h=h) for c in range(4)], [cell(s, 1, c, h=h) for c in range(4)],
+                [cell(s, 2, c, h=h) for c in range(4)], [cell(s, 2, c, True, h=h) for c in range(4)]]
     return [[cell(s, 0, c) for c in range(4)]]
 
 
@@ -93,8 +99,8 @@ def gifs():
         imgs = []
         for facing in frames(name):
             for f in facing:
-                cv = bg(24, 24)
-                stand(cv, f, 4, 20, 6.5)
+                cv = bg(24, 24) if PREFIX != "c3" else bg(24, 40)
+                stand(cv, f, 4, 20 if PREFIX != "c3" else 36, 6.5)
                 imgs.append(Image.fromarray(zoom(cv, 4)).convert("RGB"))
         imgs[0].save(os.path.join(OUT, f"{PREFIX}-{name}.gif"), save_all=True, append_images=imgs[1:], duration=170, loop=0)
 
@@ -122,6 +128,9 @@ def label(img, labels):
 def main():
     global WALK, LOOP, ALL, PREFIX
     arg = sys.argv[1] if len(sys.argv) > 1 else "c1"
+    if arg == "c3":
+        WALK, LOOP, PREFIX = ["cinder-pup", "old-digger"], ["lanternmoth", "ember-gloop"], "c3"
+        ALL = WALK + LOOP
     if arg == "c2":
         WALK, LOOP, PREFIX = ["frostnibbler", "icicle-hopper", "nabbler"], ["cave-bat", "blue-gloop"], "c2"
         ALL = WALK + LOOP
@@ -135,7 +144,8 @@ def main():
         f = bg(s.shape[1], s.shape[0])
         over(f, s, 0, 0)
         tiles += [zoom(f, 8), bg(2, s.shape[0] * 8)]
-    row1 = np.concatenate([np.concatenate([t, bg(t.shape[1], 512 - t.shape[0])], 0) if t.shape[0] < 512 else t for t in tiles], 1)
+    th = max(512, max(t.shape[0] for t in tiles))
+    row1 = np.concatenate([np.concatenate([t, bg(t.shape[1], th - t.shape[0])], 0) if t.shape[0] < th else t for t in tiles], 1)
     secs.append(row1)
     # 2. standing beside a person at 4x, facings: down, up, right, left (walkers), frame 0
     p = person()
@@ -168,7 +178,8 @@ def main():
         tgt = (255, 250, 235) if f > 0 else (26, 16, 32)
         crgba[chick == px.INDEX_OF[("wool", s)], :3] = tuple(round(v + (t - v) * abs(f)) for v, t in zip(rgb, tgt))
     rock = px.to_rgba(px.read_indexed(os.path.join(ROOT, "art-source", "nature-rocks", "rock-stone.png")))
-    row = bg(W // 4, 30)
+    RH, RB = (40, 36) if PREFIX == "c3" else (30, 26)  # row height and sprite bottom row
+    row = bg(W // 4, RH)
     x = 4
     if PREFIX == "c1":
         names3 = ["chicken", "chicken up", "rock-stone", "crab asleep", "crab", "pebbleback", "mossbeetle", "gloop"]
@@ -176,30 +187,36 @@ def main():
                 cell(sheet("pebbleback"), 0, 0), cell(sheet("mossbeetle"), 0, 0), cell(sheet("gloop"), 0, 0))
     else:
         names3 = ["chicken", "chicken up", "rock-stone"] + ALL
-        sprs = (cell(crgba, 0, 0), cell(crgba, 1, 0), rock) + tuple(cell(sheet(n), 0, 0) for n in ALL)
+        sprs = (cell(crgba, 0, 0), cell(crgba, 1, 0), rock) + tuple(cell(sheet(n), 0, 0, h=TALL.get(n, 16)) for n in ALL)
     labels = [(4 + 20 * i, n) for i, n in enumerate(names3)]
     for spr in sprs:
-        stand(row, spr, x, 26, 6.2)
+        stand(row, spr, x, RB, 6.2)
         x += 20
     secs.append(label(zoom(row, 4)[:, :W], labels))
-    if PREFIX == "c2":  # comparison row with the approved C1 creatures
-        row = bg(W // 4, 30)
+    if PREFIX in ("c2", "c3"):  # comparison row with the approved creatures of the earlier bands
+        row = bg(W // 4, RH)
         x = 4
         c1 = ["pebbleback", "rock-crab", "mossbeetle", "dustmoth", "gloop"]
-        cmp = [cell(sheet(n), 0, 0) for n in c1] + [cell(sheet(n), 0, 0) for n in ALL]
+        if PREFIX == "c3":
+            c1 += ["frostnibbler", "icicle-hopper", "nabbler", "cave-bat", "blue-gloop"]
+        cmp = [cell(sheet(n), 0, 0) for n in c1] + [cell(sheet(n), 0, 0, h=TALL.get(n, 16)) for n in ALL]
         labels = [(4 + 20 * i, n) for i, n in enumerate(c1 + ALL)]
         for spr in cmp:
-            stand(row, spr, x, 26, 6.2)
+            stand(row, spr, x, RB, 6.2)
             x += 20
         secs.append(label(zoom(row, 4)[:, :W], labels))
     # 4. Stardew references (study only), at the wiki's own size
     names = ["Grub", "Rock_Crab", "Bug", "Cave_Fly", "Bat", "Green_Slime", "Duggy"]
     if PREFIX == "c2":
         names = ["Frost_Jelly", "Dust_Sprite", "Skeleton", "Frost_Bat"]
+    if PREFIX == "c3":
+        names = ["Skeleton", "Red_Sludge", "Lava_Bat", "Magma_Sprite", "Lava_Crab", "Metal_Head"]
     row = bg(W, 160)
     x = 8
     for n in names:
         p_ = os.path.join(WIKI, f"48px-{n}_EC9q.png")
+        if PREFIX == "c3" and not os.path.exists(p_):
+            p_ = os.path.join(WIKI, f"{n}_EC9q.png")
         if os.path.exists(p_):
             im = np.array(Image.open(p_).convert("RGBA"))
             over(row, im, x, 8)
@@ -211,7 +228,7 @@ def main():
         if s.shape[1] < w:
             s = np.concatenate([s, bg(w - s.shape[1], s.shape[0])], 1)
         parts += [s, bg(w, 8)]
-    name = {"c1": "c1-upper-seed.png", "c2": "c2-cold-seed.png"}.get(arg, arg)
+    name = {"c1": "c1-upper-seed.png", "c2": "c2-cold-seed.png", "c3": "c3-ember-seed.png"}.get(arg, arg)
     if len(sys.argv) > 2:
         name = sys.argv[2]
     Image.fromarray(np.concatenate(parts, 0)).save(os.path.join(OUT, name))
