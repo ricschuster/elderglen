@@ -428,3 +428,56 @@ Weak spots for the shape pass:
 - Lanternmoth: the body is a narrow glowing pillar, the head is a small blob; wings are flat
   polygons with a 2 px edge; antennae are single pixels; frame 3 raises the tips only a little.
 - Ember Gloop is final (a recolour); it is close to the moth's wing red at 1x.
+
+## Built: C3b Ember Deeps shape pass (2026-12-21)
+
+The three drawn Ember Deeps sheets were redrawn by hand with `px` (grids typed per part: head, body,
+legs, tail, pick, wings; composed per frame, judged at 8x and at 4x beside the person, indices
+written through `px.write_indexed`) and are now the source; `creature-seed-c3.py` is `FROZEN =
+True`. `review.py c3 c3-ember-shape.png` writes `art-source/build/review/c3-ember-shape.png` and the
+`c3-<name>.gif` walk GIFs. Layout and file names unchanged; the Ember Gloop untouched (final
+recolour).
+
+- **Old Digger:** brought down to just under person height: cap top on row 7, feet on row 31, 25
+  rows against the person's 27. Smaller skull (8 wide) under a flat miner's cap with a brim line
+  and a lamp spot; 2 by 2 void sockets with an amber glow, a tooth row. A ribcage with a spine
+  down the middle, a lumbar spine and a pelvis that join, straight 2 px legs with knee knobs and
+  feet. Arms are 2 px bones (lit side and outline) with a hand. The pick is carried the same in
+  every facing: held at its head in the left hand like a walking stick, handle to the floor
+  (screen right in the down view, screen left in the up view, in front of the body in the side
+  view), so it reads as a pickaxe and not a strap. Side view stooped: the skull sits forward of
+  the ribs. Up view: the back of the skull, cream, no face.
+- **Cinder Pup:** a small charcoal dog, darker than the seed (`stone` 0 body, `stone` 1 and 2 lit
+  top left). Down view: pointed ears set wide, eyes high, a lighter muzzle with a black nose and an
+  ember mouth, a chest seam. Up view: ears, the back of the head, a tail up over the rump with an
+  ember tip, a seam down the left flank. Side view: two ears (far one dark), a 2 px snout with the
+  nose at the tip, a curled tail with a glowing tip, four legs (near ones lit, far ones `stone` 0)
+  with paws. The ember cracks are now joined seams (`roof` 3 edge, `amber` 3 and `gold` 3 and 4
+  core), a Y on the chest and stepped diagonals on the flank, not single pixels.
+- **Lanternmoth:** a fat glowing lantern body (`gold` 3 and 4, banded `amber` 3 and `roof` 3, `amber`
+  1 outline) under a round char head with the eye turned right, feathered 2 px antennae. Wings are
+  dark char red (`bark` 1 and `cloth` 1, `roof` 3 leading edge, void outline), rounded with a
+  forewing and a hindwing lobe, so at 1x it reads as a dark moth with a glowing body, well apart
+  from the bright red Gloop. Frames: up, level, down (body 1 px up, bottom row 10), level with the
+  tips raised high, all four different.
+- **Gaits:** frames 0 and 2 contact, 1 and 3 passing with the body up 1 px, 1 lifts the right or
+  front feet, 3 the left or back ones. The Digger's planted foot stays on row 31 in the passing
+  frames (thigh 1 px longer) and the stick lifts with the step. Side views keep column 15 empty,
+  feet on the bottom row.
+
+Judgement calls: the pick is a walking stick (an old stooped miner leaning on it) rather than over
+the shoulder, which in 16 px wide cells read as a strap; the pup keeps upright pointed ears (a
+jackal like dog) with the muzzle carrying the dog read; the moth wings moved off `cloth` 2 to darker
+`bark` 1 and `cloth` 1 to stay apart from the Gloop.
+
+Left for the review and the hand marks:
+
+- Cinder Pup down view may still read a little cat like at 1x (pointed ears, round face); the up
+  view is a dark mass with the tail; the side legs are busy at 8x.
+- Old Digger ribcage reads as a grid at 8x; the pelvis is small; arms do not swing.
+- Lanternmoth wing lower edges are spiky in the level frames; the head is small.
+- Hand marks (C3d): eye glints (pup, Digger sockets, moth), the Digger's nose hole and cap lamp
+  glint, bone highlights and cracks, rust flecks on the pick head, ember flecks and soot on the pup,
+  wing spots and a soft fringe on the moth.
+- `px lint`: zero palette faults on all four sheets; outline counts are informational (lit bone
+  edges, seams and part joins).
