@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Render the review image and walk GIFs for the Upper Galleries creature sheets (note 141, C1).
 
-Usage: review.py [c1|c2|name.png] (default c1: c1-upper-seed.png; c2: c2-cold-seed.png and c2-<name>.gif,
-written to art-source/build/review/).
+Usage: review.py [c1|c2|name.png] [out.png] (default c1: c1-upper-seed.png; c2: c2-cold-seed.png and c2-<name>.gif,
+written to art-source/build/review/; a second argument names the image, e.g. c2 c2-cold-shape.png).
 Sections: every sheet at 8x; all five at 4x on a mine floor patch beside a person with the game's
 ground shadow; the approved chicken and rock-stone.png at 4x (line weight, density); a row of
 cropped Stardew references (study only, git-ignored, read at run time, never copied into the art).
@@ -212,6 +212,8 @@ def main():
             s = np.concatenate([s, bg(w - s.shape[1], s.shape[0])], 1)
         parts += [s, bg(w, 8)]
     name = {"c1": "c1-upper-seed.png", "c2": "c2-cold-seed.png"}.get(arg, arg)
+    if len(sys.argv) > 2:
+        name = sys.argv[2]
     Image.fromarray(np.concatenate(parts, 0)).save(os.path.join(OUT, name))
     gifs()
     print(f"wrote {name} and gifs")
