@@ -523,9 +523,15 @@ export class Bot {
     const hardLimit = Date.now() + 120000;
     let lastKey = "";
     let lastMove = Date.now();
+    let checked = Date.now();
     for (;;) {
       await sleepMs(25);
       const d = await this.dbg();
+      // A story screen that opens on the way pauses the farm: close it, and the walk goes on.
+      if (Date.now() - lastMove > 1500 && Date.now() - checked > 1500) {
+        checked = Date.now();
+        await this.dismissModals();
+      }
       if (!d.walking) return d.tile.x === tx && d.tile.y === ty;
       const k = `${d.tile.x},${d.tile.y}`;
       if (k !== lastKey) {
@@ -603,6 +609,13 @@ export class Bot {
   }
 
   async face(dir, holdMs = 45) {
+    // Above normal speed one slow frame of a key hold can cross a tile, so turn by the dev hook. At normal
+    // speed the real key is pressed, so the input path stays tested.
+    if (SPEED > 1) {
+      await this.p.evaluate((d) => window.farmFace(d), dir);
+      await sleepMs(60);
+      return;
+    }
     const k = {
       up: "ArrowUp",
       down: "ArrowDown",
@@ -610,8 +623,7 @@ export class Bot {
       right: "ArrowRight",
     }[dir];
     await this.p.keyboard.down(k);
-    // Shorter at SPEED=N, so the turn still moves the player about 3.6 px.
-    await sleepMs(Math.max(5, holdMs / SPEED));
+    await sleepMs(holdMs);
     await this.p.keyboard.up(k);
     await sleepMs(30);
   }
@@ -645,13 +657,16 @@ export class Bot {
       { x: tx + 1, y: ty, dir: "left" },
     ].filter((c) => isWalk(c.x, c.y));
     const d = await this.dbg();
+    // Prefer a stand tile with a free tile behind it: walking in from there sets the facing without a turn tap.
+    const back = { up: [0, 1], down: [0, -1], left: [1, 0], right: [-1, 0] };
+    const runUp = (c) => isWalk(c.x + back[c.dir][0], c.y + back[c.dir][1]);
     let best = null,
       bd = Infinity;
     for (const c of cands) {
       const dd =
         prefer && prefer.x === c.x && prefer.y === c.y
           ? -1
-          : this.dist(d.tile, c);
+          : this.dist(d.tile, c) + (runUp(c) ? 0 : 20);
       if (dd < bd) {
         bd = dd;
         best = c;
@@ -686,7 +701,7 @@ export class Bot {
           a.target.y === ty
         )
           break;
-      } else {
+      } else if (SPEED === 1) {
         // The tile behind is blocked (a plot row beside the aisle), so a turn
         // tap is needed. A slow frame can stretch it to 9 to 13 px, more than
         // the 8 px from the centre to the tile edge, so stand a few px back

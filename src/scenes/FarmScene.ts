@@ -1405,6 +1405,10 @@ export class FarmScene extends Phaser.Scene {
         this.tapPath = plan.path;
         return true;
       },
+      face: (dir) => {
+        this.keyAim();
+        this.facing = dir;
+      },
       snapshot: () => ({
         pos: this.pos,
         tile: tileOf(this.pos, PLAYER, this.map.tileSize),
