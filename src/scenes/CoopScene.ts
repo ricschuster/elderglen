@@ -57,7 +57,7 @@ export class CoopScene extends Phaser.Scene {
     this.add.text(
       48,
       482,
-      "Up/Down: choose   Enter: pet or feed   Space: take   3: out or in   4: name   Esc: close",
+      "Up/Down: choose   Enter, Space, 3: the row's buttons, left to right   Esc: close",
       { ...TEXT.body, color: INK.inkSoft },
     );
     this.menu = new Menu(this, {
@@ -74,7 +74,6 @@ export class CoopScene extends Phaser.Scene {
     kb?.on("keydown-ENTER", () => this.menu.press(0));
     kb?.on("keydown-SPACE", () => this.menu.press(1));
     kb?.on("keydown-THREE", () => this.menu.press(2));
-    kb?.on("keydown-FOUR", () => this.menu.press(3));
     kb?.on("keydown-ESC", () => this.close());
     // A guest's bench rows are sent to the host; the screen redraws when its answer arrives (note 108 group 3).
     followGuest(
