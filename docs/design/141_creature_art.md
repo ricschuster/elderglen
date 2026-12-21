@@ -529,3 +529,31 @@ GIFs frame by frame. Review image `art-source/build/review/c3-ember-review.png`,
   Digger's nose hole, cap lamp glint, bone highlights and cracks, rust flecks on the pick head; wing
   spots and a soft fringe on the moth. `px lint`: zero palette faults on all four sheets; outline
   counts are informational as before (lit bone edges, seams and part joins).
+
+## Built: C3d Ember Deeps hand marks (2026-12-21)
+
+Hand marks on the three sheets, placed pixel by pixel through `px.write_indexed`, each mark at the
+same spot in every frame of a facing and shifted with the body bob (each target pixel checked
+against its expected old colour before writing). Layout, silhouettes, outlines, sizes and gaits are
+unchanged; the Ember Gloop is untouched. Review: `art-source/build/review/c3-ember-marks.png` and
+the `c3-<name>.gif` GIFs. `px lint` on each sheet: zero palette faults. No new palette step.
+
+- **Cinder Pup:** the eyes are single `gold` 4 pixels, already the brightest step, so no glint (the
+  1 px rule). Nose shine: `roof` 5 on the left nose pixel (down view), `stone` 4 on the muzzle tip
+  (side view). Ember flecks: two `roof` 3 pixels on the coat in the down view, one in the up view
+  (head) plus one beside the hip glow, one in the side view. Soot: `stone` 0 on one or two lit `stone`
+  1 pixels (ear, shoulder). Paw edge: the lowest `stone` pixel of each leg lifted one step, in every
+  facing and gait frame.
+- **Old Digger:** the sockets already carry `amber` 3 glints and the cap lamp is a single `amber` 4
+  pixel, so no new glints there. Nose hole: `cream` 0 and void pixels low on the nose bridge (down
+  view). Bone highlights: `cream` 4 on the skull top left, the shoulder and the upper arm (down and
+  up views), the skull in the side view. Cracks: a two pixel `cream` 1 and 2 crack on the skull
+  (down, up, side) and one `cream` 1 pixel on the left thigh (down and up views, columns 0 to 2, and
+  the side view, columns 0, 1 and 3). Rust: two `bark` 2 flecks on the pick head, following the head.
+- **Lanternmoth:** a second eye (`gold` 3 on the left head pixel, mirroring the `gold` 4 eye), one
+  `amber` 3 spot on each wing following the wing through the flap, and a soft fringe: every other
+  wing pixel above the lower edge raised to `roof` 3.
+- **For the owner's look:** the pup flecks and soot are one pixel and read at 4x, not at 1x. The
+  moth fringe is the least visible mark; the second eye is a colour change only, but it is the one
+  mark that adds a feature, say if you want it removed. Left thigh cracks skip the frames where
+  the leg bones sit differently.
