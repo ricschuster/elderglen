@@ -169,3 +169,16 @@ Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
   0.20]. `POOL_WARM` (250, 190, 116) in `clock.ts` colours the pool and the halo. Tests:
   `tests/minelight.test.ts`. Look: `scripts/playtest/n5-look.mjs`. Follow-up: no on-enter message hook
   was trivial to reuse, so no line shows on entering a shadow floor.
+
+## Built (light map refill on change, 2026-12-21)
+
+The N3 follow-up. `drawGlow` refills the light map only when the view origin, size, night colour,
+map or list of lights (place, radius, worn) changes (`LightRedraw` in `src/core/lightredraw.ts`,
+`tests/lightredraw.test.ts`). A new map, hiding the layer and a restored WebGL context force a
+refill. Halos, window patches and the rain cast run each frame as before. No picture change: with
+a lit lamp on the farm and on a mine floor, a frozen frame with the skip on and one with the refill
+forced differ in 0 pixels, and standing still refills 0 times (`scripts/playtest/light-redraw-check.mjs`).
+
+Open, found on the way and older than this change: every pool is drawn at the size of the last
+light in the list, because the one pool stamp is resized per light while the texture reads its size
+only when it renders. A torch placed beside a lamp post shrinks the lamp post's pool.
