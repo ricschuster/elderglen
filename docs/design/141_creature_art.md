@@ -726,3 +726,30 @@ and file names unchanged.
   back, hooked spike tips and seed specks on the burrs, a lighter edge on the up view's rump; a hand placed
   shine line on the Golden Gloop (a second small highlight on the lower right edge); a facet edge or two on
   the Glimmer Nibbler's body; wing spots and a soft fringe on the Ember Lantern as on the Lanternmoth.
+
+## Built: C4d hand marks (2026-12-21)
+
+Hand marks on the four C4c sheets, single pixels set through `px.write_indexed` by
+`art-source/creatures/creature-marks-c4d.py`, each target checked against its expected old colour and
+placed per frame so it follows the body through the 1 px bob. Layout, silhouettes, gaits and sparkles
+unchanged; no new palette step. `px lint`: zero palette faults on all four. Review image
+`art-source/build/review/c4-woods-rares-marks.png`; the c1, c2, c3 and earlier c4 review PNGs are byte for
+byte unchanged (md5).
+
+- **Burrmouse:** eye glints are lighter fur (`timber` 4) beside the single dark eye pixel (down: above the
+  left eye and top left of the right; side: top left of the eye), since a glint cannot sit on a 1 px eye.
+  Nose glint `skin` 3 on the nose (down and side). Two `timber` 4 whisker pixels on the side muzzle (none in
+  the down view, where there is no clear spot). Fur ticks: `timber` 1 and 3 or 4 flecks on the flanks,
+  shoulder and crown in all three views. Burrs: a one pixel hooked tip `moss` 1 beyond a spike (crown in
+  the down view, left in the up view, back in the side view) and `timber` 1 seed specks inside the burrs.
+  Up view rump: `timber` 3 on the left edge and the lowest left pixel.
+- **Golden Gloop:** a second shine on the lower right, a `gold` 4 and a `gold` 3 pixel on a diagonal, in
+  each frame (frame 2 on its right shoulder).
+- **Glimmer Nibbler:** a light facet edge (`water` 7, two pixels) on the left of the body or head and a
+  dark one (`water` 4, two pixels) on the right, in all three views.
+- **Ember Lantern:** a `amber` 3 spot on each wing, following the wing through the flap, and a soft fringe
+  of two to four outer edge pixels `roof` 4 to `roof` 3, as on the Lanternmoth.
+- **Weak spots for the owner's look:** burrmouse eye glints are one lighter fur pixel and hardly read at
+  1x; the hook tips are one pixel and show at 4x or larger; the up view ticks add some noise to the back;
+  the Golden Gloop shine is subtle; the Lantern fringe is a darker notch rather than a light one and is the
+  least visible mark. One fix round made: the Gloop shine's first pixel went from `gold` 3 to `gold` 4.
