@@ -594,3 +594,7 @@ Owner's look (2026-12-19e): O6 approved as built (pictures in game, door overlay
 
 The owner looked at the forest farmstead in game (stage `forest-farmstead`: summer, 10 am, at the
 keeper's door) and approved it as built: the house picture, the fence and the yard.
+
+The fisher's hut approved in game the same day (stage `fisher-hut`). The placeholder name tag over
+its door hid part of the picture; the door tags of all seven outlying buildings now hide once their
+picture is drawn (`outlyingPictureDoor` in `src/scenes/art-village.ts`); edge exit tags stay.
