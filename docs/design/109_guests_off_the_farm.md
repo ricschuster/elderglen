@@ -153,6 +153,9 @@ fishing), `roomworld.ts` (the gates), `src/net/guestapply.ts` (the guest's copy)
 - **Creature health bars.** The `creatures` message rows carry `max` (full health, three times on a dangerous
   floor). Every player's scene (the host's too, which had none) draws a thin bar over a creature that has lost
   health.
+- **Creatures beside the host (2026-12-21).** On a map the host also stands on, the room sent guests no
+  `creatures` message at all, so theirs stood still. It now sends the rows there too, without stepping them (the
+  host's scene does that). Tests: `tests/creature-rows.test.ts`.
 - **Creature state and facing (2026-12-21).** The rows also carry an optional `state` and `face` (radians, two
   decimals), so a guest sees the wind up warning, the hit flash, the fade and whether a rock crab is awake. They are
   in the message only, never saved; a missing or unknown value reads as "wander" and the default facing.

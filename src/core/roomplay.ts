@@ -300,7 +300,8 @@ export class RoomPlay {
 
   /**
    * Step the creatures of a map toward their nearest player. A map the host's own player stands on is
-   * stepped by the host's scene (which passes the same nearest-player rule); this steps the others.
+   * stepped by the host's scene (which passes the same nearest-player rule); this steps the others. Guests
+   * on the map are sent the creatures either way.
    */
   private stepCreatures(
     mapId: string,
@@ -308,10 +309,19 @@ export class RoomPlay {
     dt: number,
   ): void {
     const on = here.filter((p) => p.v.id === mapId);
-    if (on.some((p) => p.id === LOCAL_PLAYER)) return;
+    const hosted = on.some((p) => p.id === LOCAL_PLAYER);
+    if (hosted && on.length === 1) return;
     const v = on[0]!.v;
     const fight = this.fightOf(v, on[0]!.at);
     if (!fight) return;
+    // The host's scene has stepped these: the guests beside them still need to be told.
+    if (hosted)
+      return this.sendCreatures(
+        mapId,
+        fight.list.creatures,
+        on,
+        fight.dangerous,
+      );
     // A guest with "no creatures" on is not chased or hurt (their own setting, note 109).
     const targets = on.filter(
       (p) =>

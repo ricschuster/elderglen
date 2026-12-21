@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { newCreature, saveCreature } from "../src/core/creatures";
 import type { CreatureRow, ServerMsg } from "../src/core/protocol";
+import { LOCAL_PLAYER } from "../src/core/players";
 import { floorOf } from "../src/core/roommaps";
 import { GameRoomWorld } from "../src/core/roomworld";
 import { newGame } from "../src/core/save";
@@ -46,6 +47,32 @@ describe("creature rows", () => {
       )!;
     expect(msg.rows[0]!.state).toBe("windup");
     expect(msg.rows[0]!.face).toBe(Math.round(c.face * 100) / 100);
+  });
+
+  it("reach a guest on the host's own map, unstepped, and are not made for the host alone", () => {
+    const g = fresh();
+    const pos = new Map<string, Standing>();
+    const w = new GameRoomWorld(g, {
+      random: () => 0.5,
+      where: (id) => pos.get(id),
+    });
+    w.admit("p2", "Ann");
+    w.addPlayer("p2", "Ann");
+    pos.set(LOCAL_PLAYER, { x: 200, y: 142, map: "mine-5" });
+    const c = newCreature(900, "pebbleback", 128, 128);
+    c.state = "windup";
+    c.t = 5;
+    floorOf(g, 5).creatures = [c];
+    const sent = () => w.takeNotices().filter((n) => n.msg.t === "creatures");
+    w.step(100);
+    expect(sent()).toEqual([]);
+    pos.set("p2", { x: 168, y: 142, map: "mine-5" });
+    w.step(100);
+    const [n] = sent();
+    expect(n!.to).toEqual(["p2"]);
+    expect((n!.msg as { rows: CreatureRow[] }).rows[0]!.state).toBe("windup");
+    // The host's scene steps them, so the room must not step them a second time.
+    expect(c.t).toBe(5);
   });
 
   it("set the state and facing of the guest's copy", () => {
