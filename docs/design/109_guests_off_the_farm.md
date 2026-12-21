@@ -196,6 +196,7 @@ needs no host rule).
 
 A guest's Action lights a campfire or brazier and puts it out, with the host's lines (note 129, ruling 6). The
 `fire-set {map, x, y, lit}` intent names the wanted state; the host takes it only from a sender on that map and within
-`REACH_TILES`, at a hand lit fire, in houses too. Guest copies run it again, and the `g:fires` part of `worldfx` carries
-the host's own lighting, placing and lifting of these fires. Other placed lights are still not sent during play. Tests:
+`REACH_TILES`, at a hand lit fire, in houses too. Guest copies run it again, and the `g:lights` part of `worldfx` carries
+the host's own lighting, placing and lifting of every placed light, torches and lamps
+included. Tests:
 `tests/roomfire.test.ts`.

@@ -125,15 +125,36 @@ describe("a guest and a campfire or brazier (note 129)", () => {
     ]);
   });
 
-  it("drops a malformed fire row from the host", () => {
+  it("sends torches and lamps the host places, swaps and lifts", () => {
+    const t = mk("torch");
+    const ids = () => t.copies.map((c) => c.placed.get("farm", AT.x, AT.y)?.id);
+    const settle = () => {
+      t.room.tick(1000);
+      t.deliver();
+    };
+    settle();
+    t.g.placed.add("farm", { x: AT.x + 2, y: AT.y, id: "torch" });
+    t.g.placed.remove("farm", AT.x, AT.y);
+    t.g.placed.add("farm", { ...AT, id: "campfire" });
+    settle();
+    expect(ids()).toEqual(["campfire", "campfire"]);
+    expect(
+      t.copies.map((c) => c.placed.get("farm", AT.x + 2, AT.y)?.id),
+    ).toEqual(["torch", "torch"]);
+    t.g.placed.remove("farm", AT.x, AT.y);
+    settle();
+    expect(ids()).toEqual([undefined, undefined]);
+  });
+
+  it("drops a malformed light row from the host", () => {
     const t = mk();
     applyServerMsg(t.copies[0]!, {
       t: "worldfx",
       map: FARM,
       fx: {
-        "g:fires": {
+        "g:lights": {
           set: {
-            a: { map: "farm", x: 1, y: 1, id: "torch", lit: true },
+            a: { map: "farm", x: 1, y: 1, id: "chest", lit: true },
             b: { map: "farm", x: -1, y: 1, id: "campfire", lit: true },
             c: { map: "farm", x: 2, y: 2, id: "campfire", lit: "yes" },
           },

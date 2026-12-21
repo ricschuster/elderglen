@@ -4264,7 +4264,7 @@ export class FarmScene extends Phaser.Scene {
     if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
       this.render();
     this.lampsWereOn = on;
-    this.checkFires();
+    this.checkLights();
     this.checkShopDoors();
     const season = dateOf(clock.day).season;
     const outdoors = this.openAir;
@@ -4348,16 +4348,17 @@ export class FarmScene extends Phaser.Scene {
   }
   private lampsWereOn: boolean | undefined;
 
-  /** With other players, a fire lit or put out by one of them changes its picture here too (note 129). */
-  private checkFires(): void {
+  /** With other players, a light one of them places, lifts, lights or puts out changes here too (note 129). */
+  private checkLights(): void {
     if (!this.net) return;
     let now = `${this.mapId}:`;
     for (const p of this.state.placed.each(lightMapKey(this.mapId)))
-      if (isHandLit(p.id) && p.state?.lit === true) now += `${p.x},${p.y};`;
-    if (this.firesWere !== undefined && this.firesWere !== now) this.render();
-    this.firesWere = now;
+      if (isLight(p.id))
+        now += `${p.id},${p.x},${p.y},${p.state?.lit === true};`;
+    if (this.lightsWere !== undefined && this.lightsWere !== now) this.render();
+    this.lightsWere = now;
   }
-  private firesWere: string | undefined;
+  private lightsWere: string | undefined;
   /** `lampsOn()` as drawGlow found it this frame. */
   private lampsNow = true;
   /** Each lamp texture's head offset above its foot, by texture key. */
