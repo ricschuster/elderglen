@@ -597,4 +597,7 @@ keeper's door) and approved it as built: the house picture, the fence and the ya
 
 The fisher's hut approved in game the same day (stage `fisher-hut`). The placeholder name tag over
 its door hid part of the picture; the door tags of all seven outlying buildings now hide once their
-picture is drawn (`outlyingPictureDoor` in `src/scenes/art-village.ts`); edge exit tags stay.
+picture is drawn; edge exit tags stay.
+Hearthwell too (owner, 2026-12-21): the picture pass records the lots it draws per map
+(`pictureLotAt` in `src/scenes/art-village.ts`), so the twelve building doors and the hall hide
+their tags; edge exits, boards, stalls and the cart keep theirs.
