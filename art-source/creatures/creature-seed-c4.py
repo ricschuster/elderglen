@@ -169,7 +169,7 @@ def burrmouse():
         c.ellipse(7.5, 8.6 - b, 3.4, 2.7, "o", "c", "b", "a")
         if not up:
             c.px(5 - b, 4, "e"); c.px(5 - b, 11, "e"); c.px(6 - b, 4, "e"); c.px(6 - b, 11, "e")
-            c.px(8 - b, 5, "k"); c.px(8 - b, 10, "k"); c.px(10 - b, 7, "k"); c.px(10 - b, 8, "k")
+            c.px(8 - b, 6, "k"); c.px(8 - b, 9, "k"); c.px(10 - b, 7, "k"); c.px(10 - b, 8, "k")
         burr(c, 9 - b, 3)
         burr(c, 10 - b, 12)
         burr(c, 6 - b, 7)
@@ -186,13 +186,13 @@ def burrmouse():
         # thin tail curling up at the back
         c.put(12 - b, 1, "p"); c.put(11 - b, 0, "p"); c.put(10 - b, 0, "q"); c.put(9 - b, 1, "q")
         c.ellipse(6.6, 11.2 - b, 4.7, 2.6, "o", "c", "b", "a")
-        c.ellipse(9.4, 5.5 - b, 1.8, 1.9, "o", "b", "a", "a")
-        c.ellipse(11.0, 8.8 - b, 2.9, 2.4, "o", "c", "b", "a")
-        c.px(7 - b, 12, "k"); c.px(9 - b, 14, "k"); c.px(5 - b, 9, "e"); c.px(6 - b, 9, "e")
+        c.ellipse(9.2, 6.6 - b, 1.9, 1.8, "o", "b", "a", "a")
+        c.ellipse(11.0, 9.2 - b, 2.9, 2.3, "o", "c", "b", "a")
+        c.px(8 - b, 12, "k"); c.px(10 - b, 14, "k"); c.px(7 - b, 9, "e"); c.px(8 - b, 9, "e")
         burr(c, 9 - b, 4)
         burr(c, 9 - b, 7)
         burr(c, 12 - b, 3)
-        burr(c, 6 - b, 12)
+        burr(c, 7 - b, 12)
         for x, (dx, lift) in ((9, q[0]), (4, q[1])):
             c.leg(x, 12 - b, dx, lift, "b", "o")
         return c
