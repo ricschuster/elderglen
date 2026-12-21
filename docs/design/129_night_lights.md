@@ -179,6 +179,7 @@ refill. Halos, window patches and the rain cast run each frame as before. No pic
 a lit lamp on the farm and on a mine floor, a frozen frame with the skip on and one with the refill
 forced differ in 0 pixels, and standing still refills 0 times (`scripts/playtest/light-redraw-check.mjs`).
 
-Open, found on the way and older than this change: every pool is drawn at the size of the last
-light in the list, because the one pool stamp is resized per light while the texture reads its size
-only when it renders. A torch placed beside a lamp post shrinks the lamp post's pool.
+Fixed the same day: every pool was drawn at the size of the last light in the list, because one
+image was resized per light while the texture reads it only when it renders. A torch beside a lamp
+post shrank the lamp post's pool. The pools are now drawn with `stamp`, which keeps the scale with
+each draw, so each light has the radius its data gives.
