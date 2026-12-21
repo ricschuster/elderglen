@@ -236,3 +236,38 @@ The owner approved all five Upper Galleries creatures as drawn (Pebbleback, Rock
 frame, Mossbeetle on the moss ramp, Dustmoth, Gloop), including the 1 px eyes and the one pixel claw
 notches. The C1 pattern (seed, shape pass, independent review with fixes, hand marks) carries to C2
 to C4.
+
+## Built: C2a Cold Deeps seed (2026-12-21)
+
+Files in `art-source/creatures/`: `creature-seed-c2.py` (`FROZEN = False`, refuses to run when
+True), sheets `frostnibbler.png`, `icicle-hopper.png`, `nabbler.png` (walkers, 4 by 3: down, up,
+right), `cave-bat.png` and `blue-gloop.png` (loopers, 4 by 1, facing right). `review.py c2` writes
+`art-source/build/review/c2-cold-seed.png` and `c2-<name>.gif`; no argument or `c1` is the C1
+output as before. The review floor is still stone 1 (not a cold tone). `px lint`: zero palette
+faults on all five.
+
+Layout and gait follow the C1 lessons: frames 0 and 2 contact, 1 and 3 passing with the body up 1
+px (1 lifts the right or front feet, 3 the left or back ones), 2 px stub legs, parts as separate
+outlined pieces, side view inside column 14, feet on row 15, the bat's bottom on row 11. The hopper
+frames are crouch, push, air, land in every facing.
+
+Ramps (all core, lower case, so no season change): Frostnibbler `glass` (pale ice) with `limewash`
+frost tufts and teeth, outline `azure` 0; Icicle Hopper `azure` with `water` 0 outline and `glass`
+icicles; Nabbler `shoal` hood and cloak, `silver` skin, `stone` sack; Cave Bat `water` 0 and 1
+body, `void` 0 eye and frost `glass` wing edges; Blue Gloop is `gloop.png` with `leaf` 0 to 5
+swapped for `water` 0 to 5, no pixel moved (eyes unchanged).
+
+Judgement calls: the Frostnibbler back is smooth glass with cream tufts, so the rare crystal glints
+have room; the bat is a front view with the head turned, like the Dustmoth.
+
+Weak spots for the shape pass:
+
+- Frostnibbler: the down view reads as a cat (ears and a flat face); the side view is a block with
+  tufts reading as a crown; legs are pale 2 px stubs with a dark foot only.
+- Icicle Hopper: icicles are thin and cut the body in the up view; the air frame's trailing legs
+  are single pixels; the face is only an eye bump and a mouth line.
+- Nabbler: hands are 2 by 2 blocks beside the cloak, the down and up faces are small, the sack
+  in the up view is a plain disc; the grey blue is close to the stone floor, outline carries it.
+- Cave Bat: wings are flat polygons with a 2 px frost edge; frames 1 and 3 are the same picture
+  (both level); the ears are single pixels.
+- Blue Gloop is final (a recolour); it is close to the bat's water body at 1x.
