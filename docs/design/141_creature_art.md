@@ -753,3 +753,11 @@ byte unchanged (md5).
   1x; the hook tips are one pixel and show at 4x or larger; the up view ticks add some noise to the back;
   the Golden Gloop shine is subtle; the Lantern fringe is a darker notch rather than a light one and is the
   least visible mark. One fix round made: the Gloop shine's first pixel went from `gold` 3 to `gold` 4.
+
+## Approved: C4 burrmouse and rares (owner, 2026-12-21)
+
+The owner approved the burrmouse and the three rares as drawn, with the C4d marks as placed: the
+burrmouse (woodland browns mouse with a pink inner ear, a long thin tail and uneven moss burrs), the
+Golden Gloop (gold ramp with a white glint), the Glimmer Nibbler (ice cyan `water` body with gold
+tufts, a hue change from the lavender Frostnibbler) and the Ember Lantern (gold body, deep red wings
+with rims). Every creature in note 141 is now drawn; C5, the hook-up into the game, is next.
