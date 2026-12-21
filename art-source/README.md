@@ -41,6 +41,7 @@ first user `objects/villager.png` and `villager-side.png`):
 | `olive` | `d` | 242 | one near black warm olive (note 115, FT1f): the gaps between leaves and the outline of the fruit trees' warm crowns, which are drawn on `turf` 2 to 5 and `meadow` 1 |
 | `blossom` | `p` | 243 to 245 | clear cherry pink fruit tree blossom (note 115, FT3c): `p0` the saturated cherry pink, `p1` the light pink, `p2` the near white pink highlight; rose, not lilac (`root`) or dusty (`linen`) |
 | `void` | `u` | 246 | one warm near black (note 133 ruling 3): outside an interior's walls; under `olive` in value, a slight brown lean |
+| `moss` | `j` | 247 to 251 | the Mossbeetle's shell (note 141 C1e): a muted olive moss, five steps dark to light, `j0` the outline; core, never in a variant |
 
 Upper case letters ran out at `meadow` (`I`). Land ramps appended after it take lower case
 letters too, so a lower case letter alone no longer marks a core ramp: the core ramps are

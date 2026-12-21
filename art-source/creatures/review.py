@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Render the review image and walk GIFs for the Upper Galleries creature sheets (note 141, C1).
+
+Usage: review.py [name.png] (default c1-upper-seed.png, written to art-source/build/review/).
+Sections: every sheet at 8x; all five at 4x on a mine floor patch beside a person with the game's
+ground shadow; the approved chicken and rock-stone.png at 4x (line weight, density); a row of
+cropped Stardew references (study only, git-ignored, read at run time, never copied into the art).
+Also c1-<name>.gif at 4x, one per creature, cycling each facing.
+"""
+import json
+import os
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..", "..")
+sys.path.insert(0, os.path.join(HERE, "..", "tools"))
+import px  # noqa: E402
+
+OUT = os.path.join(HERE, "..", "build", "review")
+WIKI = os.path.join(ROOT, "docs", "reference", "stardew", "Monsters - Stardew Valley Wiki_files")
+SH_RGB, SH_ALPHA = (10, 56, 64), 0.52
+WALK = ["pebbleback", "rock-crab", "mossbeetle"]
+LOOP = ["dustmoth", "gloop"]
+ALL = WALK + LOOP
+FLOOR = [px.PAL[px.INDEX_OF[("stone", 1)]], px.PAL[px.INDEX_OF[("stone", 1)]], px.PAL[px.INDEX_OF[("soil", 0)]]]
+rng = np.random.default_rng(3)
+
+
+def bg(w, h):
+    a = np.zeros((h, w, 4), np.uint8)
+    a[:, :] = (*px.PAL[px.INDEX_OF[("stone", 1)]], 255)
+    noise = rng.random((h, w))
+    a[noise < 0.03, :3] = px.PAL[px.INDEX_OF[("stone", 0)]]
+    a[noise > 0.97, :3] = px.PAL[px.INDEX_OF[("stone", 2)]]
+    return a
+
+
+def over(dst, src, x, y):
+    h, w = src.shape[:2]
+    m = src[:, :, 3] > 0
+    dst[y:y + h, x:x + w][m] = src[m]
+
+
+def zoom(a, z):
+    return np.array(Image.fromarray(np.ascontiguousarray(a)).resize((a.shape[1] * z, a.shape[0] * z), Image.NEAREST))
+
+
+def sheet(name):
+    return px.to_rgba(px.read_indexed(os.path.join(HERE, f"{name}.png")))
+
+
+def cell(rgba, r, c, mirror=False):
+    a = rgba[r * 16:(r + 1) * 16, c * 16:(c + 1) * 16].copy()
+    return a[:, ::-1] if mirror else a
+
+
+def person():
+    out = np.zeros((32, 16, 4), np.uint8)
+    for layer in ("hair-short-back", "body", "trousers", "boots", "shirt", "hair-short-front"):
+        p = os.path.join(HERE, "..", "people", "bodies", f"{layer}.png")
+        over(out, px.to_rgba(px.read_indexed(p)[:32, :16]), 0, 0)
+    return out
+
+
+def stand(canvas, sprite, x, y_bottom, rx):
+    h, w = sprite.shape[:2]
+    for yy in range(6):
+        for xx in range(w):
+            d = ((xx + 0.5 - w / 2) / rx) ** 2 + ((yy + 0.5 - 3) / 2.2) ** 2
+            if d <= 1:
+                a = SH_ALPHA * (1.0 if d < 0.55 else 0.4)
+                px_ = canvas[y_bottom - 3 + yy, x + xx]
+                px_[:3] = (px_[:3] * (1 - a) + np.array(SH_RGB) * a).astype(np.uint8)
+    over(canvas, sprite, x, y_bottom - h + 1)
+
+
+def frames(name):
+    s = sheet(name)
+    if name in WALK:
+        return [[cell(s, 0, c) for c in range(4)], [cell(s, 1, c) for c in range(4)],
+                [cell(s, 2, c) for c in range(4)], [cell(s, 2, c, True) for c in range(4)]]
+    return [[cell(s, 0, c) for c in range(4)]]
+
+
+def gifs():
+    p = person()
+    for name in ALL:
+        imgs = []
+        for facing in frames(name):
+            for f in facing:
+                cv = bg(24, 24)
+                stand(cv, f, 4, 20, 6.5)
+                imgs.append(Image.fromarray(zoom(cv, 4)).convert("RGB"))
+        imgs[0].save(os.path.join(OUT, f"c1-{name}.gif"), save_all=True, append_images=imgs[1:], duration=170, loop=0)
+
+
+def ref(fname, scale=2):
+    p = os.path.join(WIKI, fname)
+    if not os.path.exists(p):
+        return None
+    im = Image.open(p).convert("RGBA")
+    return np.array(im.resize((im.width * scale // 2 if scale == 1 else im.width, im.height)) if False else im)
+
+
+def label(img, labels):
+    """Column labels (4x coordinates) along the top of a zoomed row."""
+    im = Image.fromarray(np.ascontiguousarray(img))
+    d = ImageDraw.Draw(im)
+    for x, text in labels:
+        cx = x * 4 + 2
+        for word in text.split(" "):  # word by word: the default font drops the space
+            d.text((cx, 3), word, fill=(240, 236, 220))
+            cx += int(d.textlength(word)) + 5
+    return np.array(im)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    W = 1600
+    secs = []
+    # 1. sheets at 8x on the floor
+    tiles = []
+    for name in ALL:
+        s = sheet(name)
+        f = bg(s.shape[1], s.shape[0])
+        over(f, s, 0, 0)
+        tiles += [zoom(f, 8), bg(2, s.shape[0] * 8)]
+    row1 = np.concatenate([np.concatenate([t, bg(t.shape[1], 512 - t.shape[0])], 0) if t.shape[0] < 512 else t for t in tiles], 1)
+    secs.append(row1)
+    # 2. standing beside a person at 4x, facings: down, up, right, left (walkers), frame 0
+    p = person()
+    row = bg(W // 4, 44)
+    x = 4
+    stand(row, p, x, 40, 5.5)
+    labels = [(x, "person")]
+    x += 22
+    for name in ALL:
+        labels.append((x, name))
+        for fr in frames(name):
+            stand(row, fr[0], x, 40, 6.2)
+            x += 17
+        x += 6
+    sc = cell(sheet("rock-crab"), 3, 0)
+    labels.append((x, "crab asleep"))
+    stand(row, sc, x, 40, 6.2)
+    x += 20
+    secs.append(label(zoom(row, 4)[:, :W], labels))
+    # 3. approved chicken and the rock beside the sleeping crab
+    coats = json.load(open(os.path.join(ROOT, "src", "content", "animal-coats.json")))
+    chick = px.read_indexed(os.path.join(ROOT, "art-source", "animals", "chicken.png"))
+    crgba = px.to_rgba(chick)
+    base = coats["chicken"][0].lstrip("#")
+    rgb = tuple(int(base[i:i + 2], 16) for i in (0, 2, 4))
+    mix = [-0.72, -0.45, -0.22, 0.0, 0.22, 0.42]
+    for s in range(6):
+        f = mix[s]
+        tgt = (255, 250, 235) if f > 0 else (26, 16, 32)
+        crgba[chick == px.INDEX_OF[("wool", s)], :3] = tuple(round(v + (t - v) * abs(f)) for v, t in zip(rgb, tgt))
+    rock = px.to_rgba(px.read_indexed(os.path.join(ROOT, "art-source", "nature-rocks", "rock-stone.png")))
+    row = bg(W // 4, 30)
+    x = 4
+    names3 = ["chicken", "chicken up", "rock-stone", "crab asleep", "crab", "pebbleback", "mossbeetle", "gloop"]
+    labels = [(4 + 20 * i, n) for i, n in enumerate(names3)]
+    for spr in (cell(crgba, 0, 0), cell(crgba, 1, 0), rock, cell(sheet("rock-crab"), 3, 0), cell(sheet("rock-crab"), 0, 0),
+                cell(sheet("pebbleback"), 0, 0), cell(sheet("mossbeetle"), 0, 0), cell(sheet("gloop"), 0, 0)):
+        stand(row, spr, x, 26, 6.2)
+        x += 20
+    secs.append(label(zoom(row, 4)[:, :W], labels))
+    # 4. Stardew references (study only), at the wiki's own size
+    names = ["Grub", "Rock_Crab", "Bug", "Cave_Fly", "Bat", "Green_Slime", "Duggy"]
+    row = bg(W, 160)
+    x = 8
+    for n in names:
+        p_ = os.path.join(WIKI, f"48px-{n}_EC9q.png")
+        if os.path.exists(p_):
+            im = np.array(Image.open(p_).convert("RGBA"))
+            over(row, im, x, 8)
+            x += im.shape[1] + 12
+    secs.append(row)
+    w = max(s.shape[1] for s in secs)
+    parts = []
+    for s in secs:
+        if s.shape[1] < w:
+            s = np.concatenate([s, bg(w - s.shape[1], s.shape[0])], 1)
+        parts += [s, bg(w, 8)]
+    name = sys.argv[1] if len(sys.argv) > 1 else "c1-upper-seed.png"
+    Image.fromarray(np.concatenate(parts, 0)).save(os.path.join(OUT, name))
+    gifs()
+    print(f"wrote {name} and gifs")
+
+
+if __name__ == "__main__":
+    main()
