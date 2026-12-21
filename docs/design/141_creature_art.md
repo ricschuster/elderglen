@@ -481,3 +481,51 @@ Left for the review and the hand marks:
   wing spots and a soft fringe on the moth.
 - `px lint`: zero palette faults on all four sheets; outline counts are informational (lit bone
   edges, seams and part joins).
+
+## Built: C3c Ember Deeps review (2026-12-21)
+
+Independent review of the three C3b sheets and the Ember Gloop, crop by crop at 8x, at 4x beside the
+person, the chicken and `rock-stone.png` with the ground shadow, beside the approved C1 and C2
+creatures (comparison row) and against the Stardew reference row (shape and size only), and the walk
+GIFs frame by frame. Review image `art-source/build/review/c3-ember-review.png`, GIFs `c3-<name>.gif`
+(git-ignored). Layout and file names unchanged; the seed stays frozen.
+
+- **Findings, worst first:**
+  1. Cinder Pup read as a cat in every view: pointed upright ears and a flat face with eyes high
+     (down), a dark mass with no parts (up), and in the side view a light grey wedge of a head over
+     diagonal legs that tangled at 4x, the body sitting low.
+  2. Old Digger down and up views: contact frames 0 and 2 were the same picture (no arm swing, the
+     legs identical), which breaks the gait rule. The ribcage read as a grid at 8x (an outline
+     column down each side and between the ribs in the side view), and the pelvis was a 5 px bar.
+  3. Lanternmoth lower wing edges: in the level frame the hindwing outline stopped short of the body,
+     leaving a notch each side; in the down stroke the right wing's lower edge had a gap the left
+     did not. The head was 3 px wide on its lower row.
+  4. Ember Gloop (final recolour, report only): reads as a Gloop, clearly apart from the moth at 1x;
+     no change.
+  5. Size: the Digger stands just under the person; the pup and moth sit with the chicken and the
+     C1 and C2 creatures. Nothing out of scale against the reference row.
+- **Fixed with `px` (indices written through `px.write_indexed`):**
+  - Cinder Pup redrawn from parts (each part gets its own `void` outline): drooping ear flaps beside
+    the head, a pale `stone` 3 muzzle with a 2 px black nose, glowing `gold` 4 eyes at mid head, a
+    `roof` 4 tongue, an ember seam down the chest. Up view: the back of the head lit top left, an
+    ember seam along the spine and a 2 px tail standing over the rump with a glowing tip that sways
+    between the contact frames. Side view: a dark head with a muzzle and nose at the tip, a floppy
+    ear, the tail up with a glowing tip, the body raised on 4 px legs (near legs lit, far legs
+    `stone` 0) that spread in contact and stand under the body in passing.
+  - Old Digger: ribs drawn as arcs (lit rib rows with ends dropping to the sides, `cream` 1 gaps,
+    a sternum or spine line) in the down and up views, and as sloping bands in the side view; the
+    pelvis is 7 wide and 2 rows. The free arm swings back in frame 0 (hand out) and forward in frame
+    2 (foreshortened), hanging in the passing frames, in the down and up views.
+  - Lanternmoth: the hindwing lower edges are closed to the body in the level frames, the down
+    stroke's right lower edge mirrors the left, and the head's lower row is 4 px.
+  - Gaits checked in code: frames 0 and 2 differ and 1 and 3 differ on every walker view, 1 and 3
+    ride 1 px up, feet on the bottom row, side views keep column 15 empty.
+- **Judgement calls:** the pup's ears now hang (a dog read at 1x) instead of the upright jackal ears;
+  the up view stays mostly charcoal, as a charcoal dog seen from behind is, with the spine seam and
+  the tail giving it parts. No far arm was added to the Digger's side view (it would cross the ribs);
+  there the stick hand and the legs carry the step.
+- **Left for the hand marks round:** eye glints (pup, Digger sockets, moth), a nose shine on the
+  pup, ember flecks and soot on the pup's coat, a lighter paw edge on the pup's near legs; the
+  Digger's nose hole, cap lamp glint, bone highlights and cracks, rust flecks on the pick head; wing
+  spots and a soft fringe on the moth. `px lint`: zero palette faults on all four sheets; outline
+  counts are informational as before (lit bone edges, seams and part joins).
