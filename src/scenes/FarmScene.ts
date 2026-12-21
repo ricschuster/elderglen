@@ -287,8 +287,10 @@ import {
   isLight,
   isLitNow,
   lightAt,
-  lightLayer,
   lightMapKey,
+  isHandLit,
+  fireLine,
+  lightLayer,
 } from "../core/lights";
 import { drink, isDrink } from "../core/elixirs";
 
@@ -3269,6 +3271,21 @@ export class FarmScene extends Phaser.Scene {
       if (this.guestSharedScreen(at)) return;
       if (animalAction(this, at)) return;
       if (kind && guestMayOpen(kind)) return this.open(kind);
+      // A campfire or brazier is lit or put out by the host for them: the same Action rule (note 129).
+      const fire = kind
+        ? undefined
+        : lightAt(this.state, this.mapId, at.x, at.y);
+      if (fire && isHandLit(fire.id) && this.net instanceof GuestSession) {
+        const lit = fire.state?.lit !== true;
+        this.net.ask(
+          { kind: "fire-set", map: this.mapId, x: at.x, y: at.y, lit },
+          (why) => {
+            this.message = why ?? fireLine(fire.id, lit);
+            this.render();
+          },
+        );
+        return;
+      }
       // A plain piece of furniture is lifted into the guest's own pack by the host (note 110).
       const piece = isHouseMap(this.mapId)
         ? this.state.furniture.at(this.mapId, at.x, at.y)
@@ -4247,6 +4264,7 @@ export class FarmScene extends Phaser.Scene {
     if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
       this.render();
     this.lampsWereOn = on;
+    this.checkLights();
     this.checkShopDoors();
     const season = dateOf(clock.day).season;
     const outdoors = this.openAir;
@@ -4329,6 +4347,18 @@ export class FarmScene extends Phaser.Scene {
     return !this.openAir || lampsLit(dateOf(clock.day).season, clock.minutes);
   }
   private lampsWereOn: boolean | undefined;
+
+  /** With other players, a light one of them places, lifts, lights or puts out changes here too (note 129). */
+  private checkLights(): void {
+    if (!this.net) return;
+    let now = `${this.mapId}:`;
+    for (const p of this.state.placed.each(lightMapKey(this.mapId)))
+      if (isLight(p.id))
+        now += `${p.id},${p.x},${p.y},${p.state?.lit === true};`;
+    if (this.lightsWere !== undefined && this.lightsWere !== now) this.render();
+    this.lightsWere = now;
+  }
+  private lightsWere: string | undefined;
   /** `lampsOn()` as drawGlow found it this frame. */
   private lampsNow = true;
   /** Each lamp texture's head offset above its foot, by texture key. */

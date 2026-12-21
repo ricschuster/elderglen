@@ -49,7 +49,7 @@ import { RoomPlay } from "./roomplay";
 import { WorldFxTracker } from "./worldfx";
 import { savePlayer } from "./players";
 import { FESTIVAL_KINDS, RoomFestival } from "./roomfestival";
-import { reachProblem, TOO_FAR } from "./roommaps";
+import { reachProblem, TOO_FAR, viewOf } from "./roommaps";
 import { applyScreenIntent, screenNeed, targetsScreen } from "./screenintents";
 import { farmTypeById } from "./farmtypes";
 import {
@@ -368,6 +368,8 @@ export class GameRoomWorld implements RoomWorld {
     // Whatever the intent changed goes out as the host has it, even for a refusal that changed something.
     if (MAPPED_KINDS.has(intent.kind))
       this.syncWorlds([typeof intent.map === "string" ? intent.map : "farm"]);
+    // A lit or unlit fire goes out at once, for guest copies that were out of step (note 129).
+    if (intent.kind === "fire-set") this.syncWorlds(["farm"]);
     // A tool's result is not run again on the guests' copies, so the record goes out before the `applied`. The
     // other intents are run again there, so their record follows on the next tick, after it.
     if (MAPPED_KINDS.has(intent.kind)) this.syncPlayers();
@@ -448,6 +450,7 @@ export class GameRoomWorld implements RoomWorld {
             this.machineGate(by, intent) ??
             this.worldGate(by, intent) ??
             this.homeGate(by, intent) ??
+            this.fireGate(by, intent) ??
             this.strokeGate(by, intent);
           if (why !== undefined) return why;
         }
@@ -539,6 +542,27 @@ export class GameRoomWorld implements RoomWorld {
     const at = this.o.where?.(by);
     if (!at) return TOO_FAR;
     return reachProblem(this.g, at, v, x, y, REACH_TILES);
+  }
+
+  /** A fire is lit or put out only by someone on the map it stands on, within reach of it (note 129). */
+  private fireGate(by: PlayerId, intent: Intent): string | undefined {
+    if (intent.kind !== "fire-set") return undefined;
+    const { x, y, map } = intent;
+    if (
+      typeof x !== "number" ||
+      typeof y !== "number" ||
+      typeof map !== "string"
+    )
+      return undefined;
+    const at = this.o.where?.(by);
+    const farm = this.g.farmType;
+    if (!at || resolveMapId(at.map, farm) !== resolveMapId(map, farm))
+      return TOO_FAR;
+    const ts =
+      viewOf(this.g, map)?.map.tileSize ?? maps.get(HOUSE_MAP).tileSize;
+    const dx = Math.abs(Math.floor(at.x / ts) - x);
+    const dy = Math.abs(Math.floor(at.y / ts) - y);
+    return Math.max(dx, dy) <= REACH_TILES ? undefined : TOO_FAR;
   }
 
   /** A stroke names the map the sender is on; the host takes it only if that is where they stand. */
