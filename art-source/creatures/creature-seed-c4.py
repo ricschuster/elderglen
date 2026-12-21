@@ -11,15 +11,17 @@ frostnibbler.png and lanternmoth.png: an index map per sheet (REMAP) and nothing
 sparkle per frame (SPARKLE rule) that twinkles through the loop. The base sheets are read, never written.
 
 Seed rule (art-source/README.md): run once; the shape pass follows, then the PNGs are the source
-and this seed is frozen. Set FROZEN True when that is done.
+and this seed is frozen. FROZEN is per sheet: the burrmouse is frozen since its shape pass (C4b),
+burrmouse.png is the source; the rares are still written by this seed (index maps over the approved
+base sheets).
 """
 import os
 import sys
 
 import numpy as np
 
-FROZEN = False
-if FROZEN:
+FROZEN = {"burrmouse": True, "rares": False}
+if all(FROZEN.values()):
     sys.exit("creature-seed-c4.py is frozen: the PNGs are the source now")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -272,8 +274,13 @@ def rare(name):
 
 
 def main():
-    px.write_indexed(burrmouse(), os.path.join(HERE, "burrmouse.png"))
-    print("wrote burrmouse")
+    if FROZEN["burrmouse"]:
+        print("burrmouse frozen (C4b shape pass): burrmouse.png is the source, not written")
+    else:
+        px.write_indexed(burrmouse(), os.path.join(HERE, "burrmouse.png"))
+        print("wrote burrmouse")
+    if FROZEN["rares"]:
+        return
     for name in BASE:
         px.write_indexed(rare(name), os.path.join(HERE, f"{name}.png"))
         print("wrote", name)
