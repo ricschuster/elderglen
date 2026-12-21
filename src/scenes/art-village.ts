@@ -153,6 +153,26 @@ const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
   ],
 };
 
+/**
+ * Whether a door at tile `x`, `y` on `mapId` is the door of an outlying building drawn as a
+ * picture (its sheet loaded, `have`): the door sits on its lot's bottom row. The picture names
+ * the building, so its placeholder name tag hides (owner, 2026-12-21).
+ */
+export function outlyingPictureDoor(
+  mapId: string,
+  x: number,
+  y: number,
+  have: (springKey: string) => boolean,
+): boolean {
+  return (OUTLYING[mapId] ?? []).some(
+    (o) =>
+      have(o.key) &&
+      y === o.lot.y + o.lot.h - 1 &&
+      x >= o.lot.x &&
+      x < o.lot.x + o.lot.w,
+  );
+}
+
 /** The shell tile ids a drawn picture replaces. */
 const SHELL = [TILE.wall, TILE.roof, TILE.door];
 
