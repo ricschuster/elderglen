@@ -554,7 +554,6 @@ export class FarmScene extends Phaser.Scene {
   windowPatches: Phaser.GameObjects.Image[] = [];
   /** Night pictures over the village windows' glass, alpha `1 - windowLight` (note 136 W3). */
   windowNights: Phaser.GameObjects.Image[] = [];
-  private poolStamp?: Phaser.GameObjects.Image;
   /** What the light map texture holds, so `drawGlow` refills it only on a change. */
   private readonly lightRedraw = new LightRedraw();
   private labelView = "";
@@ -1109,8 +1108,6 @@ export class FarmScene extends Phaser.Scene {
       this.rainAdd = layer(add, Phaser.BlendModes.ADD, DEPTH.night - 1);
     }
     this.halos = [];
-    this.poolStamp?.destroy();
-    this.poolStamp = undefined;
     this.lampsWereOn = undefined;
     this.headOffsets.clear();
 
@@ -4321,16 +4318,16 @@ export class FarmScene extends Phaser.Scene {
     // The texture keeps its picture between frames, so refill it only on a change.
     if (this.lightRedraw.changed(this.mapId, ox, oy, w, h, colour, lights)) {
       this.night.fill(colour, 1);
-      const stamp = (this.poolStamp ??= this.make
-        .image({ add: false })
-        .setTexture(POOL_KEY)
-        .setOrigin(0.5)
-        .setBlendMode(Phaser.BlendModes.ADD));
+      const size = this.textures.getFrame(POOL_KEY).width;
       for (const l of lights) {
         const cx = (l.worn ? l.x : l.x + 0.5) * ts;
         const cy = (l.worn ? l.y : l.y + 0.5) * ts;
-        stamp.setDisplaySize(l.radius * 2 * ts, l.radius * 2 * ts);
-        this.night.draw(stamp, cx - ox, cy - oy);
+        // `stamp` keeps the scale with each draw. One resized image would give every pool the last one's
+        // size, since the texture reads the image only when it renders.
+        this.night.stamp(POOL_KEY, undefined, cx - ox, cy - oy, {
+          scale: (l.radius * 2 * ts) / size,
+          blendMode: Phaser.BlendModes.ADD,
+        });
       }
     }
     this.drawHalos(depth, ts);
