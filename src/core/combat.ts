@@ -173,6 +173,9 @@ export const FORGED = WEAPONS.filter((w) => w.forge);
 
 /** Half the body of a creature in pixels, so a swing that grazes its edge lands. */
 const BODY = 6;
+/** Where a tall body is measured (note 141): pixels above the feet, the usual point first. */
+const TALL_POINTS = [6, 10, 14, 18, 22];
+const BODY_POINT = [6];
 /** How far either side of a sling shot's line still hits, in pixels. */
 const SHOT_WIDTH = 6;
 
@@ -198,23 +201,31 @@ export function swingTargets(
   // The swing is centred on the body, a little above the feet.
   const from = { x: at.x, y: at.y - 6 };
   const hits: { c: Creature; d: number }[] = [];
-  for (const c of creatures) {
-    const dx = c.x - from.x;
-    const dy = c.y - 6 - from.y;
+  const half = ((w.arc / 2) * Math.PI) / 180;
+  // How far off a point of a body is when the swing reaches it.
+  const reaches = (x: number, y: number): number | undefined => {
+    const dx = x - from.x;
+    const dy = y - from.y;
     const along = dx * f.x + dy * f.y;
     const across = Math.abs(dx * f.y - dy * f.x);
-    if (w.family === "sling") {
-      if (along > 0 && along <= w.reach * tileSize && across <= SHOT_WIDTH)
-        hits.push({ c, d: along });
-      continue;
-    }
+    if (w.family === "sling")
+      return along > 0 && along <= w.reach * tileSize && across <= SHOT_WIDTH
+        ? along
+        : undefined;
     const d = Math.hypot(dx, dy);
-    if (d > w.reach * tileSize + BODY) continue;
-    const half = ((w.arc / 2) * Math.PI) / 180;
+    if (d > w.reach * tileSize + BODY) return undefined;
     const angle = d === 0 ? 0 : Math.acos(Math.max(-1, Math.min(1, along / d)));
     // Close in, the angle is less exact: a creature at the feet is hit.
-    if (d > BODY && angle > half) continue;
-    hits.push({ c, d });
+    return d > BODY && angle > half ? undefined : d;
+  };
+  for (const c of creatures) {
+    const points = creatureById(c.kind)?.tall ? TALL_POINTS : BODY_POINT;
+    let best: number | undefined;
+    for (const up of points) {
+      const d = reaches(c.x, c.y - up);
+      if (d !== undefined && (best === undefined || d < best)) best = d;
+    }
+    if (best !== undefined) hits.push({ c, d: best });
   }
   hits.sort((a, b) => a.d - b.d);
   return hits.slice(0, w.targets).map((h) => h.c);

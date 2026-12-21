@@ -402,6 +402,7 @@
   },
   {
     "id": "old-digger",
+    "tall": true,
     "name": "Old Digger",
     "behaviour": "shuffler",
     "bands": [3],
