@@ -794,3 +794,23 @@ generic blob fallback. The rulings above stand; these details fill what they lef
 
 Packages: **C5a** export, loader, poses, shadow and the tall body (points 1 to 7); **C5b** the guest
 rows (point 8). Then a floor in each band and the woods are looked at in game.
+
+## Built: C5a, the pictures in game (2026-12-21)
+
+Points 1 to 7 and 9 of the design check. `export_glimpse.py` (`creatures()`) writes one sheet a
+kind under `art/creatures/`; the old sheet keeps only the generic blob. `src/core/creature-pose.ts`
+picks the frame and mirroring, and the scene keeps its memory and the ground shadow beside each
+sprite. The Old Digger is `"tall"`. `scripts/playtest/creature-look.mjs` draws all 18 kinds and
+writes `art-source/build/review/c5-*.png`.
+
+Judgement calls:
+
+- A walker or Gloop counts as standing after 150 ms without moving, longer than the gap between a
+  guest's messages, and walks a frame every 4 pixels.
+- A Gloop's hop runs its four frames at 75 ms each from when it sets off. Moths and the bat hold a
+  frame 160 ms, 90 ms in a chase or dash.
+- A tall body is tried at five points up its line and the nearest that the swing or shot reaches
+  counts, so the arc and the sling's line work at any height.
+- The health bar sits 40 pixels above the Old Digger's feet and does not move with the wind up swell.
+
+Leftover: the owner's look in game.
