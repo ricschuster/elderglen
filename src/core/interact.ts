@@ -53,6 +53,7 @@ import {
   pickUpLight,
   placeLight,
   toggleFire,
+  fireLine,
 } from "./lights";
 import { LIGHTNING_ROD, pickUpRod, placeRod, rodAt } from "./lightning";
 import type { FarmMap } from "./map";
@@ -499,8 +500,7 @@ function actOn(
   const fire = lightAt(g, mapId, x, y);
   if (!service && isHandLit(fire?.id) && toggleFire(g, mapId, x, y).ok) {
     const on = lightAt(g, mapId, x, y)?.state?.lit === true;
-    const name = fire!.id.replace(/-/g, " ");
-    return say(on ? `You light the ${name}.` : `You put out the ${name}.`);
+    return say(fireLine(fire!.id, on));
   }
   if (service)
     return open(

@@ -5,6 +5,7 @@
 // Free of Phaser and the DOM.
 import { homeWorld, isAreaMap, type World } from "./areas";
 import { isFarmMap, resolveMapId } from "./farmtypes";
+import { isHandLit, setFire } from "./lights";
 import type { GameState } from "./save";
 
 /** The entries of one part that changed: `set` by key (tile "x,y"), `del` the keys that are gone. */
@@ -99,7 +100,61 @@ const GLOBAL_SECTIONS: GlobalSection[] = [
     read: (g) => g.pots.save(),
     write: (g, v) => g.pots.load(v),
   },
+  { name: "g:fires", read: readFires, write: writeFires },
 ];
+
+/** A campfire or brazier as the guests are told of it (note 129): where it stands and whether it burns. */
+interface FireRow {
+  map: string;
+  x: number;
+  y: number;
+  id: string;
+  lit: boolean;
+}
+
+function readFires(g: GameState): FireRow[] {
+  const out: FireRow[] = [];
+  for (const map of g.placed.mapIds())
+    for (const p of g.placed.each(map))
+      if (isHandLit(p.id))
+        out.push({
+          map,
+          x: p.x,
+          y: p.y,
+          id: p.id,
+          lit: p.state?.lit === true,
+        });
+  return out;
+}
+
+const isTile = (v: unknown): v is number =>
+  typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 4096;
+
+/** A row off the network: undefined unless every part of it is what a fire can be. */
+function fireRow(v: unknown): FireRow | undefined {
+  const r = v as Partial<FireRow> | null;
+  return typeof r?.map === "string" &&
+    r.map.length <= 80 &&
+    isTile(r.x) &&
+    isTile(r.y) &&
+    typeof r.id === "string" &&
+    isHandLit(r.id) &&
+    typeof r.lit === "boolean"
+    ? (r as FireRow)
+    : undefined;
+}
+
+/** Make the guest copy's fires the host's: gone ones removed, new ones stood, each lit or not. */
+function writeFires(g: GameState, list: unknown[]): void {
+  const rows = list.flatMap((v) => fireRow(v) ?? []);
+  const keep = new Set(rows.map((r) => `${r.map}|${r.x},${r.y}`));
+  for (const f of readFires(g))
+    if (!keep.has(`${f.map}|${f.x},${f.y}`)) g.placed.remove(f.map, f.x, f.y);
+  for (const { map, x, y, id, lit } of rows) {
+    g.placed.add(map, { x, y, id });
+    setFire(g, map, x, y, lit);
+  }
+}
 
 /** A saved part as entries by key: tile for a list of things on tiles, the record's own keys otherwise. */
 function keyed(saved: unknown): Map<string, unknown> {

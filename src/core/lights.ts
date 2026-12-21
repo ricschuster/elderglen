@@ -100,6 +100,26 @@ export function isLitNow(
   return mineFloorOf(mapId) !== undefined || darkOutdoors;
 }
 
+/** What Action says when it has lit a fire, or put it out. */
+export const fireLine = (id: string, lit: boolean): string =>
+  `You ${lit ? "light" : "put out"} the ${id.replace(/-/g, " ")}.`;
+
+/** Set a campfire or brazier lit or unlit. Setting what it already is changes nothing. */
+export function setFire(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+  lit: boolean,
+): Outcome {
+  const fire = lightAt(g, mapId, x, y);
+  if (!fire || !isHandLit(fire.id)) return fail("nothing to light");
+  if (lit) fire.state = { ...fire.state, lit: true };
+  else delete fire.state?.lit;
+  if (fire.state && Object.keys(fire.state).length === 0) delete fire.state;
+  return { ok: true, item: fire.id };
+}
+
 /** Light a campfire or brazier, or put it out. The torch and lamps have no switch. */
 export function toggleFire(
   g: GameState,
@@ -107,12 +127,8 @@ export function toggleFire(
   x: number,
   y: number,
 ): Outcome {
-  const fire = lightAt(g, mapId, x, y);
-  if (!fire || !isHandLit(fire.id)) return fail("nothing to light");
-  if (fire.state?.lit === true) delete fire.state.lit;
-  else fire.state = { ...fire.state, lit: true };
-  if (fire.state && Object.keys(fire.state).length === 0) delete fire.state;
-  return { ok: true, item: fire.id };
+  const lit = lightAt(g, mapId, x, y)?.state?.lit === true;
+  return setFire(g, mapId, x, y, !lit);
 }
 
 /** Take a light up into the backpack. It stays if the pack is full. */
