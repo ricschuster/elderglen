@@ -388,3 +388,43 @@ lint` on each sheet: zero palette faults. No new palette step: every mark uses a
 The owner approved all five Cold Deeps creatures as drawn (Frostnibbler, Icicle Hopper, Nabbler,
 Cave Bat in night blue, Blue Gloop), including the C2d marks as placed (cream flecks and claw tips on
 the Frostnibbler, the brown sack tie, the bat finger lines, 1 px eyes without glints).
+
+## Built: C3a Ember Deeps seed (2026-12-21)
+
+Files in `art-source/creatures/`: `creature-seed-c3.py` (`FROZEN = False`, refuses to run when
+True), sheets `cinder-pup.png` (16 by 16 cells) and `old-digger.png` (16 by 32 cells, person height,
+ruling 2), both walkers 4 by 3 (down, up, right), `lanternmoth.png` and `ember-gloop.png` (loopers, 4
+by 1, facing right). `review.py c3` writes `art-source/build/review/c3-ember-seed.png` and
+`c3-<name>.gif` (git-ignored): the floor patch is a warm dark red brown, the person stands beside
+them with the ground shadow, and a comparison row shows frame 0 of the approved C1 and C2 creatures
+next to the four C3 ones. `c1` and `c2` output is byte for byte unchanged. `px lint`: zero palette
+faults on all four.
+
+Gait and layout as C1 and C2: frames 0 and 2 contact, 1 and 3 passing with the body up 1 px (1 lifts
+the right or front feet, 3 the left or back ones), 2 px stub legs, side views keep column 15 empty,
+feet on the bottom row of the cell (row 31 for the Digger), the moth's bottom on row 11. The moth's
+frame 3 has its wing tips raised so frames 1 and 3 differ.
+
+Ramps (all core, lower case, so no season change; no purple, blue or green): Cinder Pup `stone` 0 to
+2 and `bark` 0 char, `amber` 3, `gold` 3 and `roof` 3 and 4 ember cracks and tufts, `gold` 4 eyes,
+`void` 0 outline; Old Digger `cream` 0 to 4 soot warm bones, `void` 0 sockets with an `amber` 3
+glow, `amber` 1 and 2 rusty pick head, `bark` 3 handle, `bark` 0 to 2 cap; Lanternmoth `gold` 3 and
+4 glow body with `amber` outline, `cloth` 0 to 2 wings with `roof` 4 ember edges; Ember Gloop is
+`gloop.png` with `leaf` 0 to 5 swapped for `cloth` 0 to 5, no pixel moved (eyes unchanged).
+
+Judgement calls: `cloth` is the red for the gloop (the clearest red with six steps; `roof` is nearer
+orange); the Digger is stooped but its cap top stands about a head above the person's hair at 4x
+(size check at review); the pup is a charcoal dog with a lit tail tuft; the moth is a front view with
+the head turned right, like the Dustmoth and the bat.
+
+Weak spots for the shape pass:
+
+- Cinder Pup: the down and up views are a boxy bear-like head with ear triangles; cracks are
+  scattered single pixels; the side view has a tall single ear and a thin tail tuft; legs are plain
+  grey stubs.
+- Old Digger: skull and cap are big and round (a mushroom look in the up view, which has no face);
+  legs bow out like a hoop; the pelvis and ribs do not join; the arms are single bone lines; in the
+  side view the pick is a thin diagonal that reads as a pack strap; the jaw is a few pixels.
+- Lanternmoth: the body is a narrow glowing pillar, the head is a small blob; wings are flat
+  polygons with a 2 px edge; antennae are single pixels; frame 3 raises the tips only a little.
+- Ember Gloop is final (a recolour); it is close to the moth's wing red at 1x.
