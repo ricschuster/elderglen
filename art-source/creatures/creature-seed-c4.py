@@ -12,15 +12,15 @@ sparkle per frame (SPARKLE rule) that twinkles through the loop. The base sheets
 
 Seed rule (art-source/README.md): run once; the shape pass follows, then the PNGs are the source
 and this seed is frozen. FROZEN is per sheet: the burrmouse is frozen since its shape pass (C4b),
-burrmouse.png is the source; the rares are still written by this seed (index maps over the approved
-base sheets).
+burrmouse.png is the source; the rares are frozen since the independent review (C4c), which fixes them by
+hand (creature-review-c4c.py), so their PNGs are the source too and this seed no longer runs.
 """
 import os
 import sys
 
 import numpy as np
 
-FROZEN = {"burrmouse": True, "rares": False}
+FROZEN = {"burrmouse": True, "rares": True}
 if all(FROZEN.values()):
     sys.exit("creature-seed-c4.py is frozen: the PNGs are the source now")
 
