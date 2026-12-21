@@ -354,3 +354,31 @@ and the Blue Gloop unchanged; the seed stays frozen.
   back and on the nibbler fur; a pale rim on the hopper icicles where they meet the body; sack
   stitching and a hood shine on the Nabbler; claw tips on the nibbler paws. `px lint`: zero palette
   faults on all four sheets; outline counts are informational as before (lit parts, feet, joins).
+
+## Built: C2d Cold Deeps hand marks (2026-12-21)
+
+Hand marks on the four sheets, placed with `px` (indices written through `px.write_indexed`), each
+mark at the same spot in every frame of a facing and shifted with the body bob (the shift read from
+the frame itself, each target pixel checked against its expected old colour before writing).
+Layout, silhouettes, outlines, sizes and gaits are unchanged; the Blue Gloop and the frozen seed are
+untouched. Review: `art-source/build/review/c2-cold-marks.png` and the `c2-<name>.gif` GIFs. `px
+lint` on each sheet: zero palette faults. No new palette step: every mark uses an existing step.
+
+- **Icicle Hopper:** an eye glint (`glass` 3 on the top left pixel of each `azure` 4 eye white, in
+  the down and side views, every frame); the base of every icicle lifted to `glass` 3 where it meets
+  the body, a pale rim (down, up and side views); frost flecks on the back, `glass` 3 on the `azure`
+  body (up view three, side view two or three following the crouch and air frames).
+- **Frostnibbler:** the eyes are single `void` pixels in every view, so no glint (the 1 px rule).
+  Three frost flecks (`limewash` 4) in the fur in each facing; claw tips, a `limewash` 4 pixel on
+  the outer lower corner of each paw (down view two, side view two or three following the gait).
+- **Nabbler:** the tie is a three pixel `timber` 2 and 3 band across the sack neck; the stitching is
+  a two pixel `stone` 1 seam down the sack; a two pixel `water` 6 shine on the top left of the hood
+  (down, up and side views).
+- **Cave Bat:** a nose dot (`water` 0) between the eyes, two pale fangs (`glass` 3, 1 px each) under
+  the face, riding the down stroke; one two pixel finger line (`water` 0) in each wing, following the
+  wing through the flap (diagonal in the up frame, vertical in the others).
+- **For the owner's look:** the Frostnibbler flecks and claw tips are warm `limewash` against the
+  cool fur and read cream; say if you want them `glass` 3 instead. The Hopper icicle rims are the
+  smallest mark (one to three pixels). The bat finger lines are the same colour as the wing outline,
+  so they read as extra outline in the level frames. The Nabbler tie band reads brown on the cool
+  sack, as intended, and may want a cooler step.
