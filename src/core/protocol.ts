@@ -1,6 +1,6 @@
 // Message shapes between a guest and the host Room (note 53, step 2). Plain JSON, no socket,
 // no Phaser, no DOM. src/net/protocol.ts re-exports these for the socket code.
-import type { CreatureSave } from "./creatures";
+import type { CreatureSave, CreatureState } from "./creatures";
 import type { WorldFx } from "./worldfx";
 import type { Pile } from "./ground";
 import type { Rock } from "./rocks";
@@ -14,6 +14,15 @@ import {
   type HerdAsk,
   type HerdRow,
 } from "./herd-sync";
+
+/**
+ * A creature row of the `creatures` message: the saved fields plus what it is doing and where it faces
+ * (radians), so a guest sees the wind up, the hit flash and the fade (note 141 C5b). Sent only, never saved.
+ */
+export type CreatureRow = CreatureSave & {
+  state?: CreatureState;
+  face?: number;
+};
 
 /** A change to the shared world, as the guest asks for it. The world adapter gives `kind` meaning. */
 export interface Intent {
@@ -117,7 +126,7 @@ export type ServerMsg =
    */
   | { t: "worldfx"; map: string; fx: WorldFx }
   /** The creatures of a mine floor or map, every tick, to the players on it (note 109 rule 7). */
-  | { t: "creatures"; map: string; rows: CreatureSave[] }
+  | { t: "creatures"; map: string; rows: CreatureRow[] }
   /** A bomb a guest lit, to the players on its map: it blinks for its fuse (note 109). */
   | { t: "bomb"; map: string; x: number; y: number; id: string; fuse: number }
   /** A bomb went off: the blast circle, and what it hurt is in the other messages (note 109). */

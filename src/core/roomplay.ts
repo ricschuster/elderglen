@@ -369,6 +369,8 @@ export class RoomPlay {
     const rows = list.map((c) => ({
       ...saveCreature(c),
       max: creatureMax(c, dangerous),
+      state: c.state,
+      face: Math.round(c.face * 100) / 100,
     }));
     if (to.length > 0)
       this.notices.push({ to, msg: { t: "creatures", map, rows } });
