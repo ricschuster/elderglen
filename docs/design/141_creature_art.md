@@ -621,3 +621,48 @@ For the review (rares):
   too similar to the body glow.
 - Sparkles: the plus on frames 0 and 2 may be too faint on the already pale parts (gloop highlight,
   nibbler body); judge the twinkle in the GIFs.
+
+## Built: C4b burrmouse shape pass (2026-12-21)
+
+`burrmouse.png` was redrawn by hand with `px` in `art-source/creatures/burrmouse-shape-c4b.py` (typed grids
+per part: body, head, ears, feet, tail, burr stamps; composed per frame, written through
+`px.write_indexed`) and is now the source. `creature-seed-c4.py` freezes per sheet: `FROZEN =
+{"burrmouse": True, "rares": False}`, so the seed no longer writes the burrmouse but still writes the three
+rares (byte for byte unchanged). `review.py c4 c4-woods-rares-shape.png` writes
+`art-source/build/review/c4-woods-rares-shape.png` beside the seed image; `c1` to `c3` output unchanged.
+`px lint`: zero palette faults. Layout unchanged (4 by 3, 16 by 16: down, up, right).
+
+- **A mouse, not a cub:** smaller and lower than the seed (down view 12 rows tall, body 12 wide, ears 14; less mass than the Pebbleback). Big
+  round thin ears set high with a pink inner ear, small void eyes set wide on the sides of the head, a
+  muzzle that narrows to a pink nose (down view), a pointed snout with the nose at the tip and one big ear
+  (side view). The up view shows the backs of the ears, the back of the head over a shade seam and a
+  round back with a darker rump.
+- **Tail:** a long 1 px tail in `skin` 3: in the side view it trails from the low rump, along the floor
+  and curls up at the tip; in the up view it runs down from the rump and swings out to one side; in the
+  down view a 3 px tip peeks out at the right. It sways with the step.
+- **Burrs:** four stamps (3 by 3, 2 by 2 with spikes up and out, 2 by 2 with one spike, a tiny one), a
+  core lit top left (`moss` 3 and 2) shading to `moss` 0, with 1 px `moss` 1 spikes set off the corners
+  that break the outline (olive, so they read on the red brown floor). Placed unevenly: a big clump on a
+  shoulder or the back, one on the haunch or flank, one on the head; none on the ear or the tail.
+- **Side view:** short legs (2 rows) tucked under a low rounded body, the snout forward, the tail behind
+  and up. Column 15 empty.
+- **Gaits:** frames 0 and 2 contact, 1 and 3 passing with the body up 1 px (1 lifts the right or front
+  foot, 3 the left or back one), feet on row 15. In the down and up views frames 0 and 2 differ: one foot
+  is forward (2 rows) and the other back (1 row), swapped; the chest paws and the tail sway too.
+
+Ramps: `post` 0 outline, `timber` 1 to 4 fur (shade, base, light top left, muzzle and belly), `skin` 3
+inner ear, paws and tail, `skin` 2 nose, `void` 0 eyes, `moss` 0 to 3 burrs. No blue, purple or red.
+The fur moved lighter than the seed (`timber` 2 base instead of `timber` 1), so the mouse stands off the
+dark `soil` floor.
+
+Weak spots left for the independent review:
+
+- Side view: the big back burr covers much of the body at 1x, so the mouse reads as a mossy lump with a
+  head; the body is short (head and body about 10 px).
+- Down view: the shoulder and flank burrs sit level with the chest and can read as green mittens; the
+  chest paws are 1 px and barely show; the chin outline makes a dark band over the chest.
+- Up view: the ear backs are small and read a little like handles; the tail is faint against the floor
+  where it crosses the feet.
+- Burr spikes are 1 px and only partly read as hooks at 4x; no whiskers yet (hand marks).
+- Hand marks (C4d): eye glints, whiskers, a nose glint, fur ticks on the back, spike hooks and seed
+  specks on the burrs.
