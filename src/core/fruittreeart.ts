@@ -1,5 +1,6 @@
 import type { Season } from "./calendar";
 import { MAX_FRUIT } from "./fruittrees";
+import type { TouchKind } from "./touchmotion";
 
 /**
  * The drawn fruit trees and tea bush (note 115 PT1, FT1 to FT7 and TB1; package TS1). Which
@@ -91,4 +92,35 @@ export function teaBushKey(
   const look =
     stage >= 2 && leaves > 0 ? "bearing" : String(Math.min(stage, 2));
   return `tea-bush-${look}-${season}`;
+}
+
+/**
+ * The lowest row of leaves of each species' grown tree picture (summer art): the bend of
+ * the wind's sway runs down to it, and it and the trunk under it stay put.
+ */
+export const FRUIT_SWAY_ROW: Readonly<Record<string, number>> = {
+  apple: 46,
+  apricot: 44,
+  cherry: 51,
+  orange: 46,
+  peach: 53,
+  pomegranate: 65,
+};
+
+/** How a drawn fruit tree sways in a gust. */
+export interface FruitSway {
+  kind: TouchKind;
+  /** The bend's still bottom row; without it the kind's own share of the picture. */
+  row?: number;
+}
+
+/**
+ * The sway of a species at a growth stage (0 to 4), as the wild trees' (note 119 steps
+ * 11.7b and 12.9): a young tree from the sprout on as a bush, a grown tree as a tree,
+ * bent over its cut row. A species without a cut row stays still when grown.
+ */
+export function fruitSway(id: string, stage: number): FruitSway | undefined {
+  if (stage < 4) return { kind: "bush" };
+  const row = FRUIT_SWAY_ROW[id];
+  return row === undefined ? undefined : { kind: "tree", row };
 }

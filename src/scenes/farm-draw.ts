@@ -43,6 +43,7 @@ import { teaStageOf } from "../core/teabush";
 import {
   fruitOnKey,
   fruitSpots,
+  fruitSway,
   fruitTreeGrownKey,
   fruitTreeYoungKey,
   teaBushKey,
@@ -879,6 +880,7 @@ export function drawSoil(
   // draw where a sheet gave none ("Glimpse art off"). The greenhouse has no
   // winter, so its trees and bushes draw in summer.
   const season = fruitArtSeason(farm);
+  const touch = farm.map.indoors ? undefined : touchOf(farm);
   for (const t of here.fruitTrees.each()) {
     const stage = fruitStageOf(t.age);
     const key =
@@ -888,6 +890,15 @@ export function drawSoil(
         : fruitTreeYoungKey(t.id, stage, season));
     if (season && key && farm.textures.exists(key)) {
       const tree = put(t.x, t.y, key);
+      // The wind sways it as it does the wild trees; the fruit moves with the crown.
+      // Its own key prefix, so no touch or chop shakes it.
+      const sway = fruitSway(t.id, stage);
+      const hung: Phaser.GameObjects.Image[] = [];
+      if (sway)
+        touch?.register(`f:${tileKey(t.x, t.y)}`, tree, sway.kind, {
+          row: sway.row,
+          hung,
+        });
       if (stage < 3) {
         // The small young stages keep the foot shadow (foot 8 for the sprout, 10 after).
         standing(farm, tree, stage === 0 ? 8 : 10);
@@ -910,6 +921,7 @@ export function drawSoil(
             .setDepth(tree.depth);
           farm.uiCamera.ignore(image);
           farm.sprites.push(image);
+          hung.push(image);
         }
       }
       continue;
@@ -917,7 +929,6 @@ export function drawSoil(
     standing(farm, put(t.x, t.y, fruitTreeKey(stage)), 10);
     if (t.fruit > 0) put(t.x, t.y, fruitOnTreeKey(t.id));
   }
-  const touch = farm.map.indoors ? undefined : touchOf(farm);
   for (const b of here.teaBushes.each()) {
     const key = season && teaBushKey(teaStageOf(b.age), b.leaves, season);
     const drawn = !!key && farm.textures.exists(key);

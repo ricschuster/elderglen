@@ -4,6 +4,8 @@ import {
   FRUIT_SPOTS,
   fruitOnKey,
   fruitSpots,
+  fruitSway,
+  FRUIT_SWAY_ROW,
   fruitTreeYoungKey,
   fruitTreeGrownKey,
   teaBushKey,
@@ -65,5 +67,25 @@ describe("fruit tree art keys", () => {
     expect(teaBushKey(2, 0, "fall")).toBe("tea-bush-2-fall");
     expect(teaBushKey(2, 3, "fall")).toBe("tea-bush-bearing-fall");
     expect(teaBushKey(1, 3, "fall")).toBe("tea-bush-1-fall");
+  });
+});
+
+describe("the fruit trees' sway", () => {
+  it("has a cut row for every species, below all its fruit spots", () => {
+    for (const [id, spots] of Object.entries(FRUIT_SPOTS)) {
+      const row = FRUIT_SWAY_ROW[id]!;
+      expect(row).toBeLessThan(79);
+      for (const [, y] of spots) expect(y).toBeLessThan(row);
+    }
+  });
+
+  it("sways young stages as a bush and the grown tree as a tree", () => {
+    for (let stage = 0; stage < 4; stage++)
+      expect(fruitSway("apple", stage)).toEqual({ kind: "bush" });
+    expect(fruitSway("apple", 4)).toEqual({ kind: "tree", row: 46 });
+  });
+
+  it("leaves a grown species without a cut row still", () => {
+    expect(fruitSway("quince", 4)).toBeUndefined();
   });
 });
