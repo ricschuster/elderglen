@@ -893,3 +893,14 @@ Ruling 7 on the A4 herd. Nothing is drawn new, saved or sent new.
   A4e carries the cows as it is; one assertion added to `herd-sync.test.ts`. The two page script was not run.
 - Tests `tests/yard-cows.test.ts` (times, weather, winter, ids, coats, the yard open, reachable and shut).
   Look: `scripts/playtest/yard-cows.mjs <out dir>`.
+
+## Built: naming on the game's own screen (2026-12-21)
+
+The desktop wrapper has no `window.prompt`, so naming an animal failed there without a word. Both places (Name in
+the coop and barn menu, Name at the keeper's counter) now open the naming screen of the horse (note 59) over the
+menu, which is paused behind it.
+
+- The old name is shown selected: typing replaces it, Delete clears it. Enter or Done takes the text; Esc or Cancel
+  leaves the name as it was, as does an empty name. The limit is 16 letters and `cleanName` trims as before.
+- As for the horse, it types letters, digits and the horse's punctuation, and capitalises each word.
+- Intents are unchanged, so a guest's buy and rename still carry the name.

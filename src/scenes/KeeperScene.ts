@@ -29,6 +29,7 @@ import { catalogueProblem, rowOpen } from "../core/yeartwo";
 import { placeableById } from "../core/placeables";
 import { keeperAdvice } from "../core/forestfolk";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
+import type { NameAsk } from "./NameScene";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
@@ -204,14 +205,22 @@ export class KeeperScene extends Phaser.Scene {
     };
   }
 
-  /** The browser's prompt is missing in the desktop wrapper: the name then stays as it is. */
+  /** Ask on the game's naming screen. Cancel or an empty name keeps the name as it is. */
   private nameOffer(): void {
     const o = this.offer;
     if (!o) return;
-    const asked = window.prompt?.(`Name your new ${this.offerNoun(o)}`, o.name);
-    const name = cleanName(asked ?? "");
-    if (name) o.name = name;
-    this.refresh();
+    const ask: NameAsk = {
+      title: `Name your new ${this.offerNoun(o)}`,
+      value: o.name,
+      back: this.scene.key,
+      done: (asked) => {
+        const name = cleanName(asked ?? "");
+        if (name) o.name = name;
+        this.refresh();
+      },
+    };
+    this.scene.launch("name-horse", { ask });
+    this.scene.pause();
   }
 
   private takeOffer(): void {
