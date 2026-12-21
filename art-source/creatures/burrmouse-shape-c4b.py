@@ -161,7 +161,7 @@ SIDE_BODY = [  # rows 8 to 13 (cols 3 to 12): a low round body, high rump
     "ObbbbbwwdO",
     ".OOOOOOOO.",
 ]
-SIDE_HEAD = [  # rows 5 to 13 (cols 8 to 14): big round ear high, eye, a pointed snout, nose on col 14
+SIDE_HEAD = [  # rows 5 to 13 (cols 6 to 14): big round ear high, eye, a pointed snout, nose on col 13
     ".OOO...",
     "OlppO..",
     "OlppO..",
@@ -172,7 +172,7 @@ SIDE_HEAD = [  # rows 5 to 13 (cols 8 to 14): big round ear high, eye, a pointed
     ".OdwwwO.",
     "..OOOO..",
 ]
-SIDE_HEAD = [r.ljust(8, ".") for r in SIDE_HEAD]
+SIDE_HEAD = [r.ljust(9, ".") for r in SIDE_HEAD]
 
 
 def right(f):
@@ -198,11 +198,11 @@ def right(f):
     ]
     put(a, 8 + o, 0, tails[f])
     put(a, 8 + o, 3, SIDE_BODY)
-    put(a, 5 + o, 8, SIDE_HEAD)
-    # burrs: a big clump on the back, a mid one on the rump, a tiny one on the tail and one on the brow
-    put(a, 6 + o, 5, BIG)
-    put(a, 8 + o, 2, MID)
-    put(a, 8 + o, 12, TINY)
+    put(a, 5 + o, 6, SIDE_HEAD)
+    # burrs: a big clump on the back, a small one on the haunch, a tiny one on the brow (the tail stays clear)
+    put(a, 7 + o, 3, BIG)
+    put(a, 11 + o, 5, SMALL)
+    put(a, 8 + o, 10, TINY)
     return a
 
 
