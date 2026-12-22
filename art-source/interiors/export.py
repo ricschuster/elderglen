@@ -36,12 +36,13 @@ column. `int-human-rim` is a swatch: column c (0 to 5) is the colour of rim clas
 the inner bevel, the bevel, the lit edge, the outline, void), for cells the rule draws that no
 named piece covers (`src/core/interior-shell.ts`).
 
-    python3 art-source/interiors/export.py all      (every set but the farm's, the wizard's and the tent's; also rewrites the baked hall)
+    python3 art-source/interiors/export.py all      (every set but the farm's, the wizard's, the tent's and the shore's; also rewrites the baked hall)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
     python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's and the mine hall's pieces, note 142 N3b, N3d)
     python3 art-source/interiors/export.py wizard   (only the hermit's tower, note 142 N4b)
     python3 art-source/interiors/export.py farm     (only the barn and coop set, note 142 N2f)
     python3 art-source/interiors/export.py tent     (only Marl's tent, note 142 N6b)
+    python3 art-source/interiors/export.py shore    (only Thalwen's cottage, note 142 N5a)
 """
 import importlib.util
 import json
@@ -717,7 +718,22 @@ def tent():
         write(f"interior-tent-{w}x{h}", pics, w, h, pal, "int-tent-")
 
 
-SETS = {"hall": lambda: hall(), "dwarf": lambda: dwarf(px.variant_palette("home")), "farm": farm, "wizard": wizard, "tent": tent}
+def shore():
+    """N5a (note 142): Thalwen's cottage (`shore/hand_shore.py`, `shore/shell.py`) as `int-shore-<piece>`, a sheet for
+    each picture size. The shell is one picture, as the tower's."""
+    spec = importlib.util.spec_from_file_location("hand_shore", os.path.join(HERE, "shore", "hand_shore.py"))
+    hs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hs)
+    sizes = {}
+    for n, a in hs.load().items():
+        sizes.setdefault((a.shape[1], a.shape[0]), {})[n] = a
+    pal = px.variant_palette("home")
+    for (w, h), pics in sorted(sizes.items()):
+        write(f"interior-shore-{w}x{h}", pics, w, h, pal, "int-shore-")
+
+
+SETS = {"hall": lambda: hall(), "dwarf": lambda: dwarf(px.variant_palette("home")), "farm": farm, "wizard": wizard, "tent": tent,
+        "shore": shore}
 
 
 def run(args):
