@@ -44,7 +44,7 @@ else {
   await state((s) => {
     s.day.clock.minutes = 11 * 60;
   });
-  await bot.walkTo(6, 6);
+  await bot.walkTo(6, 7);
   await bot.face("up");
   await state((s) => {
     s.money = 100;
@@ -86,7 +86,7 @@ else {
     await p.keyboard.press("Escape");
     await sleepMs(500);
   }
-  await bot.walkTo(6, 12);
+  await bot.walkTo(6, 13);
   await bot.face("down");
   await bot.key("KeyX", 200);
   await sleepMs(1000);

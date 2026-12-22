@@ -47,9 +47,14 @@ export interface LookDef {
    * `distinct`: the kingdom key frame's hash, but never the block of the block to the left or of
    * the two above it (V6c nice 11), with the optional `floorBond`; `stagger`: a block per 3 by 3
    * group, its seams shifted `floorStagger` cells per band plus a hash (`keyframe_steward.floor_at`,
-   * the sitting room planks); `cover`: the one 48 by 48 `floor` picture, a ninth per cell.
+   * the sitting room planks); `cover`: the one 48 by 48 `floor` picture, a ninth per cell;
+   * `knight`: the look's own `blocks` in a knight's pattern, no neighbours alike (the farm set's
+   * cobbles in the farmstead's pen, as `farm-interior.ts` lays them, note 142 N1f).
    */
-  floorMix: "block" | "cell" | "weighted" | "distinct" | "stagger" | "cover";
+  floorMix:
+    "block" | "cell" | "weighted" | "distinct" | "stagger" | "cover" | "knight";
+  /** `knight` only: the blocks of the look's floor (another set's family has its own). */
+  blocks?: string[];
   /** `stagger` only: cells each band of 3 rows shifts the seams by. */
   floorStagger?: number;
   /**
@@ -146,9 +151,15 @@ export interface RoomsPlan {
   set: string;
   rooms: RoomDef[];
   /** Floor cells in no room: the look they carry on. */
-  passages: { rect: Rect4; look: string }[];
+  /**
+   * `blind`: a passage through a side wall whose wall above it is wall top, with no face of its own
+   * (else that face shows as a sliver between the two rooms' rims, note 142 N1g).
+   */
+  passages: { rect: Rect4; look: string; blind?: boolean }[];
   /** Cells drawn as the `step` piece (a timber passage meeting a burrow room). */
   steps: [number, number][];
+  /** Exit cells drawn as plain floor, not a doorway: the foot of a ladder on a back wall (note 142). */
+  floorExits?: [number, number][];
   /** Face strip kind per map column, per look; others alternate `plain-0` and `plain-1`. */
   strips: Record<string, Record<string, string>>;
   /**
@@ -589,19 +600,27 @@ export function composeRooms(
   g: ShellGrid,
   plan: RoomsPlan,
   set: RoomSetDef,
-  doors: ReadonlySet<number> = new Set(),
+  exits: ReadonlySet<number> = new Set(),
   named = true,
 ): RoomsShell {
   const { width: w, height: h } = g;
   const W = w * TS;
   const H = h * TS;
   const N = W * H;
+  const asFloor = new Set((plan.floorExits ?? []).map(([x, y]) => y * w + x));
+  const doors = new Set([...exits].filter((i) => !asFloor.has(i)));
   const looks = Object.keys(set.looks);
   const cellAt = (x: number, y: number) =>
     x < 0 || y < 0 || x >= w || y >= h ? "." : g.cells[y * w + x]!;
   const k = new Int8Array(w * h);
   for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) k[y * w + x] = faceRow(g, x, y);
+    for (let x = 0; x < w; x++) {
+      const kk = faceRow(g, x, y);
+      const cut =
+        kk >= 0 &&
+        plan.passages.some((q) => q.blind && inRect(q.rect, x, y + 3 - kk));
+      k[y * w + x] = cut ? -1 : kk;
+    }
   const steps = new Set(plan.steps.map(([x, y]) => y * w + x));
   const info = (x: number, y: number) => {
     const room = plan.rooms.find((r) => inRect(r.rect, x, y));
@@ -805,6 +824,15 @@ export function composeRooms(
       return {
         base: "",
         cover: { key: pieceKey(set.prefix, look.floor), sx, sy },
+        overlays: [],
+      };
+    }
+    if (look.floorMix === "knight") {
+      const blocks = look.blocks ?? set.blocks;
+      const b =
+        blocks[(Math.floor(x / 3) + 2 * Math.floor(y / 3)) % blocks.length];
+      return {
+        base: `${look.floor}-${b}-${(y % 3) * 3 + (x % 3)}`,
         overlays: [],
       };
     }

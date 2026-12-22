@@ -38,6 +38,8 @@ named piece covers (`src/core/interior-shell.ts`).
 
     python3 art-source/interiors/export.py          (every set)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
+    python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's and the mine hall's pieces, note 142 N3b, N3d)
+    python3 art-source/interiors/export.py farm     (only the barn and coop set, note 142 N2f)
 """
 import importlib.util
 import json
@@ -198,6 +200,24 @@ WINDOWS = {
                "timber-window-0-night", "timber-window-1", "timber-window-1-night"],
 }
 
+FISHER = {
+    (16, 32): ["net-tub", "creel-stack"],
+    (32, 32): ["rod-rack", "fish-tank", "sea-chest"],
+    (32, 48): ["loft-ladder"],
+    (64, 32): ["fish-counter"],
+}
+
+# the forest farmstead (note 142 N1f)
+FARMSTEAD = {
+    (16, 32): ["byre-sill", "byre-post"],
+    (32, 16): ["hearth-bench"],
+    (32, 32): ["egg-basket", "milk-churns", "dairy-shelf"],
+    (32, 48): ["hay-barrow", "hay-trusses"],
+    (48, 32): ["pump-trough", "straw-drift"],
+    (48, 48): ["halter-rack", "feed-sacks", "keepers-hearth"],
+    (80, 32): ["keepers-counter"],
+}
+
 
 def household_tiles():
     src = os.path.join(HERE, "..", "furniture", "brimmer")
@@ -209,7 +229,13 @@ def household_tiles():
     spec = importlib.util.spec_from_file_location("bsig", os.path.join(HERE, "brimmer", "seed_signature.py"))
     bg = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bg)
-    return {**out, **bh.load(), **bg.load()}
+    spec = importlib.util.spec_from_file_location("bfish", os.path.join(HERE, "brimmer", "seed_fisher.py"))
+    bf = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bf)
+    spec = importlib.util.spec_from_file_location("bfarmstead", os.path.join(HERE, "brimmer", "hand_farmstead.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    return {**out, **bh.load(), **bg.load(), **bf.load(), **bs.load()}
 
 
 def brimmer_seed():
@@ -279,7 +305,8 @@ def brimmer(pal):
 
     def more(size):
         return {n: trades[n] for n in TRADES.get(size, []) + HOUSEHOLD.get(size, [])
-                + HOUSEHOLD_SEED.get(size, []) + SIGNATURE.get(size, []) + WINDOWS.get(size, [])}
+                + HOUSEHOLD_SEED.get(size, []) + SIGNATURE.get(size, []) + WINDOWS.get(size, []) + FISHER.get(size, [])
+                + FARMSTEAD.get(size, [])}
     write("interior-brimmer-16x16", {**out, **more((16, 16))}, TS, TS, pal, pre)
     write("interior-brimmer-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in B16_48},
                                      **more((16, 48))}, TS, 3 * TS, pal, pre, foot=True)
@@ -288,7 +315,7 @@ def brimmer(pal):
     write("interior-brimmer-32x48", {**{n: tiles[n] for n in B32_48}, **more((32, 48))}, 2 * TS, 3 * TS,
           pal, pre, foot=True)
     for size in ((32, 32), (48, 48), (64, 48), (48, 32), (32, 64), (64, 32), (64, 16), (80, 32), (80, 48),
-                 (80, 16)):
+                 (80, 16), (32, 16)):
         write(f"interior-brimmer-{size[0]}x{size[1]}", more(size), size[0], size[1], pal, pre, foot=True)
 
 
@@ -395,6 +422,31 @@ DWARF = {
 }
 
 
+# the forge (note 142 N3b): `dwarf/hand_forge.py`, packed behind the library's pieces; `forged-rug-0` is the core
+# set's rug for the nook. Its shell strips and slabs (`dwarf/seed_forge.py`) go behind the 16x16 cells
+FORGE = {
+    (16, 32): ["quench-trough", "first-hammer"],
+    (16, 40): ["coal-bunker", "nook-table"],
+    (32, 16): ["nook-sill"],
+    (32, 32): ["anvil-block", "smith-bench", "ingot-stack"],
+    (32, 48): ["arms-display", "bed-korvi"],
+    (48, 32): ["forged-rug-0"],
+    (48, 64): ["furnace", "furnace-lit"],
+    (64, 32): ["ore-bins", "smith-counter", "mat-worn-long"],
+    (64, 40): ["tool-wall"],
+}
+
+# the mine's entrance hall (note 142 N3d): `dwarf/hand_mine.py`, packed behind the forge's pieces
+MINE = {
+    (16, 32): ["ore-cart", "slayer-board", "practice-dummy", "pick-peg"],
+    (32, 16): ["floor-slab-a", "floor-slab-b"],
+    (32, 48): ["mine-stairs", "trainer-bench"],
+    (32, 64): ["mine-lift"],
+    (32, 80): ["rail-run"],
+    (48, 48): ["prop-set"],
+}
+
+
 def dwarf_seed():
     spec = importlib.util.spec_from_file_location("dseed", os.path.join(HERE, "dwarf", "seed.py"))
     ds = importlib.util.module_from_spec(spec)
@@ -406,7 +458,9 @@ def dwarf(pal):
     ds = dwarf_seed()
     tiles = ds.load()
     furn = os.path.join(HERE, "..", "furniture", "dwarf")
-    for names in DWARF.values():
+    sizes = {size: DWARF.get(size, []) + FORGE.get(size, []) + MINE.get(size, [])
+             for size in {**DWARF, **FORGE, **MINE}}
+    for names in sizes.values():
         for n in names:
             if n not in tiles:
                 src = os.path.join(HERE, "dwarf", n + ".png")
@@ -450,9 +504,17 @@ def dwarf(pal):
         rim[:, c] = i
     out["rim"] = rim
     out["void"] = np.full((TS, TS), ds.VOID, np.uint8)
+    spec = importlib.util.spec_from_file_location("dforge", os.path.join(HERE, "dwarf", "seed_forge.py"))
+    df = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(df)
+    for n, a in df.load().items():
+        for i in range(3 if n.startswith("face-") else 9):
+            r, c = divmod(i, a.shape[1] // TS)
+            out[f"{n}-{i}"] = a[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS]
+    out["side-sill"] = px.read_indexed(os.path.join(HERE, "dwarf", "side-sill.png"))  # the mine hall (N3d)
     pre = "int-dwarf-"
     write("interior-dwarf-16x16", out, TS, TS, pal, pre)
-    for size, names in DWARF.items():
+    for size, names in sizes.items():
         write(f"interior-dwarf-{size[0]}x{size[1]}", {n: tiles[n] for n in names}, size[0], size[1], pal, pre,
               foot=True)
 
@@ -589,8 +651,36 @@ def hall():
     print("wrote src/content/hall-art.json")
 
 
+def farm():
+    """N2f (note 142): the barn and coop set (`farm/`) as `int-farm-<piece>`, a sheet for each picture size
+    (`interior-farm-<w>x<h>`): face strips cut to rows, cobble blocks to ninths, the rest whole. The wall
+    tops, rim and void of these maps are the human set's."""
+    spec = importlib.util.spec_from_file_location("farm_seed", os.path.join(HERE, "farm", "seed.py"))
+    fs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fs)
+    sizes = {}
+    for n, a in fs.load().items():
+        if n.startswith("face-"):
+            parts = {f"{n}-{r}": a[r * TS:(r + 1) * TS] for r in range(3)}
+        elif n.startswith("cobble-"):
+            parts = {f"{n}-{i}": a[(i // 3) * TS:(i // 3 + 1) * TS, (i % 3) * TS:(i % 3 + 1) * TS] for i in range(9)}
+        else:
+            parts = {n: a}
+        for k, v in parts.items():
+            sizes.setdefault((v.shape[1], v.shape[0]), {})[k] = v
+    pal = px.variant_palette("home")
+    for (w, h), pics in sorted(sizes.items()):
+        write(f"interior-farm-{w}x{h}", pics, w, h, pal, "int-farm-")
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["hall"]:
+    if sys.argv[1:] == ["farm"]:
+        os.makedirs(OUT, exist_ok=True)
+        farm()
+    elif sys.argv[1:] == ["dwarf"]:
+        os.makedirs(OUT, exist_ok=True)
+        dwarf(px.variant_palette("home"))
+    elif sys.argv[1:] == ["hall"]:
         os.makedirs(OUT, exist_ok=True)
         hall()
     else:

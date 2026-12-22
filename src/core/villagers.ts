@@ -47,7 +47,10 @@ export interface Villager {
   /** Hearts a married candidate can reach (note 12). Equals the friend cap for everyone else. */
   heartCap: number;
   home: string;
-  /** The bed mark this person sleeps at in their home interior (#992). None without an interior map. */
+  /**
+   * The bed mark this person sleeps at in their home interior (#992), or `<map>/<mark>` on another map
+   * of the home. None without an interior map.
+   */
   bedMark?: string;
   shop?: string;
   area?: string;
@@ -386,13 +389,17 @@ export function bedPlace(v: Villager): Place | undefined {
   const { base } = splitPlace(v.home);
   const interior = PLACES[base]?.interior;
   if (!interior || !mapFiles[interior]) return undefined;
+  // `<map>/<mark>`: a bed on another map of the home, up its stairs (Rushie's loft).
+  const [name, upstairs] = v.bedMark.split("/").reverse();
+  const map = upstairs ?? interior;
+  if (!mapFiles[map]) return undefined;
   const mark = maps
-    .marksWith(interior, NO_CONDITIONS)
-    .marks.find((m) => m.name === v.bedMark);
+    .marksWith(map, NO_CONDITIONS)
+    .marks.find((m) => m.name === name);
   if (!mark) return undefined;
-  const t = nearestOpen(interior, mark, true);
+  const t = nearestOpen(map, mark, true);
   return {
-    map: interior,
+    map,
     x: t.x,
     y: t.y,
     placeholder: true,

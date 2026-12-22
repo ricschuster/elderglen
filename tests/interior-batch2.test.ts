@@ -6,7 +6,7 @@ import { mapFiles, maps } from "../src/content/maps";
 const PLANS = {
   library: { size: [35, 34], lot: "hearthwell", gates: ["librarian"] },
   hatter: { size: [22, 41], lot: "hearthwell", gates: ["barnaby", "cordelia"] },
-  "forest-farmstead": { size: [32, 22], lot: "forest", gates: ["keeper"] },
+  "forest-farmstead": { size: [32, 24], lot: "forest", gates: ["keeper"] },
 } as const;
 
 describe.each(Object.entries(PLANS))("the rebuilt %s", (id, plan) => {

@@ -1,0 +1,72 @@
+{
+  "cobbles": ["a", "b", "c", "d", "e"],
+  "maps": {
+    "barn": {
+      "building": "barn",
+      "bench": "barn-bench",
+      "low": false,
+      "strips": {
+        "10": "brace-left",
+        "11": "post",
+        "12": "brace-right",
+        "13": "patch",
+        "16": "brace-left",
+        "17": "post",
+        "18": "brace-right"
+      },
+      "windows": { "6": 0, "14": 0 },
+      "stall": [
+        [1, 9, "mid"],
+        [2, 9, "mid"],
+        [3, 9, "mid"],
+        [4, 9, "end"],
+        [4, 11, "post"]
+      ],
+      "fixtures": [
+        { "piece": "hay-store", "x": 1, "tier": 0 },
+        { "piece": "hopper", "x": 9, "tier": 0, "silo": true },
+        { "piece": "hay-store", "x": 21, "tier": 2 }
+      ],
+      "straw": [
+        ["straw-bed", 1, 10, 0],
+        ["straw-0", 12, 4, 0],
+        ["straw-1", 6, 7, 0],
+        ["straw-2", 16, 9, 1],
+        ["straw-few", 9, 5, 0],
+        ["straw-few", 3, 6, 0],
+        ["straw-few", 18, 5, 1],
+        ["straw-few", 11, 10, 0]
+      ]
+    },
+    "coop": {
+      "building": "coop",
+      "bench": "coop-bench",
+      "low": true,
+      "strips": {
+        "9": "brace-left",
+        "10": "post",
+        "11": "brace-right",
+        "16": "brace-left",
+        "17": "post",
+        "18": "brace-right"
+      },
+      "windows": { "5": 1, "15": 2 },
+      "stall": [],
+      "fixtures": [
+        { "piece": "perch", "x": 1, "tier": 0 },
+        { "piece": "hopper", "x": 7, "tier": 0, "silo": true },
+        { "piece": "nest-boxes", "x": 8, "tier": 0 },
+        { "piece": "incubator", "x": 12, "tier": 1 },
+        { "piece": "nest-boxes", "x": 13, "tier": 2 },
+        { "piece": "perch", "x": 19, "tier": 2, "flip": true }
+      ],
+      "straw": [
+        ["straw-1", 7, 3, 0],
+        ["straw-2", 3, 5, 0],
+        ["straw-few", 2, 3, 0],
+        ["straw-1", 13, 4, 2],
+        ["straw-2", 19, 4, 2]
+      ]
+    }
+  }
+}

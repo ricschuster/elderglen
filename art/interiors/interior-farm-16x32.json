@@ -1,0 +1,24 @@
+{
+  "cell": [16, 32],
+  "names": [
+    "int-farm-trough-left",
+    "int-farm-trough-mid",
+    "int-farm-trough-right",
+    "int-farm-trough-left-hay",
+    "int-farm-trough-mid-hay",
+    "int-farm-trough-right-hay",
+    "int-farm-trough-low-left",
+    "int-farm-trough-low-mid",
+    "int-farm-trough-low-right",
+    "int-farm-trough-low-left-hay",
+    "int-farm-trough-low-mid-hay",
+    "int-farm-trough-low-right-hay",
+    "int-farm-trough-mid-hay-b",
+    "int-farm-trough-low-mid-hay-b",
+    "int-farm-partition-mid",
+    "int-farm-partition-end",
+    "int-farm-partition-post",
+    "int-farm-incubator",
+    "int-farm-incubator-egg"
+  ]
+}

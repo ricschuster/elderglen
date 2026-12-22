@@ -7,8 +7,10 @@
  * the objects drawn in it, so their tags (the bin, the mailbox, the cottage door, the
  * greenhouse, the cave mouth) are hidden; placeholder objects keep theirs. Exit tags (an exit at the map's edge, the
  * festival's way in and out) stay, fading in only while the player is near, an edge
- * exit's tag on its path in the middle of the exit, clear of art. Elsewhere (other
- * maps, other seasons, "Glimpse art off") every tag shows as before.
+ * exit's tag on its path in the middle of the exit, clear of art. An interior drawn in its
+ * art set follows the same rule with its own list (note 142 F1): the pieces drawn there hide
+ * their tags, and the way out fades in near the player. Elsewhere (other maps, other seasons,
+ * "Glimpse art off") every tag shows as before.
  */
 
 /** A tag shows while the player's feet are this many tiles or fewer from the object. */
@@ -60,6 +62,49 @@ const GLIMPSE_ART = new Set([
   "service:bin", // the shipping bin (step 11.4)
   "service:mailbox", // the post box (step 11.8a)
 ]);
+
+/**
+ * The objects drawn in the art of a furnished interior (a map with a room plan, the barn and
+ * coop), whose tags hide there. The farm house and the hall keep theirs.
+ */
+const INTERIOR_ART = new Set([
+  "exit:loft", // the fisher's ladder (note 142 N1e)
+  "exit:rooms", // the Outpost's inner door (note 136 V6)
+  "service:fisher-shop",
+  "service:barn-bench", // the troughs (note 142 N2f)
+  "service:coop-bench",
+  "service:shop",
+  "service:smithy",
+  "service:smith", // the forge (note 142 N3b)
+  "service:carpenter",
+  "service:keeper",
+  "service:counter-hatter",
+  "service:counter-healer",
+  "service:counter-inn",
+  "service:counter-library",
+  "service:counter-outpost",
+  "service:sewing-machine",
+  "service:dye-pots",
+  "service:furn-stand-human",
+  "service:furn-stand-elf",
+  "service:furn-stand-dwarf",
+  "exit:room", // the mine hall (note 142 N3d): the side doorway to Maren's room
+  "service:lift",
+  "service:stairs",
+  "service:ore-bin",
+  "service:trainer",
+  "service:dummy",
+  "service:wall-list",
+]);
+
+/** Whether a door (`exit`, by id) or counter (`service`, by kind) is drawn in a furnished interior. */
+export const hasInteriorArt = (
+  what: "exit" | "service",
+  key: string,
+): boolean => INTERIOR_ART.has(`${what}:${key}`);
+
+/** The way out of a building, by its exit id: an exit tag, though its doorway lies off the map's edge. */
+export const isWayOut = (exitId: string): boolean => exitId === "door";
 
 /**
  * Interior fixtures whose picture draws on every map that holds them, whatever the

@@ -1,9 +1,13 @@
 import { describe, expect, it } from "vitest";
+import roomData from "../src/content/interior-rooms.json";
+import { maps } from "../src/content/maps";
 import { mergeGroups, mergeTags } from "../src/core/labels";
 import {
   edgeTagAnchor,
   fadeAlpha,
   hasGlimpseArt,
+  hasInteriorArt,
+  isWayOut,
   isAlwaysDrawn,
   isEdgeExit,
   isWayService,
@@ -110,5 +114,33 @@ describe("isAlwaysDrawn", () => {
   it("hides the weather glass tag everywhere, not the placeholders", () => {
     expect(isAlwaysDrawn("weather-glass")).toBe(true);
     expect(isAlwaysDrawn("bin")).toBe(false);
+  });
+});
+
+describe("furnished interiors (note 142 F1)", () => {
+  it("hides the tags of the counters, troughs and ladder drawn there", () => {
+    for (const kind of ["fisher-shop", "barn-bench", "coop-bench", "shop"])
+      expect(hasInteriorArt("service", kind)).toBe(true);
+    for (const id of ["loft", "rooms"])
+      expect(hasInteriorArt("exit", id)).toBe(true);
+  });
+
+  it("covers every counter and inner door the maps with a room plan hold", () => {
+    const missing: string[] = [];
+    for (const id of Object.keys(roomData.maps)) {
+      const map = maps.get(id);
+      for (const s of map.services)
+        if (!hasInteriorArt("service", s.kind)) missing.push(`${id} ${s.kind}`);
+      for (const e of map.exits)
+        if (!isWayOut(e.id) && !hasInteriorArt("exit", e.id))
+          missing.push(`${id} ${e.id}`);
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it("keeps the way out's tag, near the player", () => {
+    expect(isWayOut("door")).toBe(true);
+    expect(hasInteriorArt("exit", "door")).toBe(false);
+    expect(tagMode(true, isWayOut("door"), false)).toBe("near");
   });
 });

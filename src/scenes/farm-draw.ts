@@ -1,18 +1,13 @@
 import { hasGlimpseArt } from "../core/artseason";
 import {
   BARN_FOOTPRINT,
-  BARN_MAP,
-  BARN_MAX_TIER,
   siloSite,
   SILO_FOOTPRINT,
   STABLE_FOOTPRINT,
   siteOf,
   barnSite,
   buildingOpen,
-  COOP_MAX_TIER,
   COOP_FOOTPRINT,
-  INCUBATOR_TIER,
-  COOP_MAP,
   coopSite,
   coopVisibleTier,
   barnVisibleTier,
@@ -27,16 +22,26 @@ import {
   type BarnTier,
   type CoopTier,
 } from "../core/farmbuildinglooks";
+import {
+  farmFixtures,
+  INCUBATOR_PIECE,
+  farmPlan,
+  farmWindows,
+  filledPlaces,
+  troughRun,
+  FARM_PREFIX,
+} from "../core/farm-interior";
 import { FISH_POND, POND_FISH_SPOTS, pondLook } from "../core/pond";
 import { fertilizerById } from "../core/fertilizer";
 import Phaser from "phaser";
 import {
   roomsOf,
   windowBuiltins,
-  lampBuiltins,
   pieceKey,
   windowPatchRect,
 } from "../core/interior-rooms";
+import { OVER, type Box, type PlacedPiece } from "../core/room-pieces";
+import { cutOnto, pictureOf, placedPieces } from "./room-pieces-draw";
 import { areaOf } from "../core/areas";
 import { stageOf as fruitStageOf } from "../core/fruittrees";
 import { teaStageOf } from "../core/teabush";
@@ -280,59 +285,234 @@ function makeWindowPatch(farm: FarmScene): void {
   t.refresh();
 }
 
-/** The built-in windows of a rooms map: a day patch below each and a night picture over the glass (note 136 W3). */
-function drawRoomWindows(farm: FarmScene, ts: number): void {
+/** The lit picture of a rooms map's lamp, if a sheet has one. */
+function litKeyOf(
+  farm: FarmScene,
+  prefix: string,
+  name: string,
+): string | undefined {
+  // The set's own lit picture first (as the plain one, `art-interiors.ts`), else the furniture
+  // sheet's (a piece named by another set's full key, V6l, by its bare name there).
+  return [
+    `${pieceKey(prefix, name)}-lit`,
+    `${name.replace(/^int-[a-z]+-/, "")}-lit`,
+  ].find((k) => farm.textures.exists(k));
+}
+
+/**
+ * The light of a rooms map: a day patch below each built-in window and a night picture over its glass
+ * (note 136 W3), and the lit picture over each plain lamp while lamps burn (V5). Each lies on the
+ * ground picture, and again on the standing pieces it falls on (note 142 F1, `cutOnto`).
+ */
+function drawRoomLight(farm: FarmScene, ts: number): void {
   const rooms = roomsOf(farm.mapId);
   if (!rooms) return;
-  for (const w of windowBuiltins(rooms.plan)) {
-    const key = pieceKey(rooms.set.prefix, w.name);
-    if (!farm.textures.exists(key)) continue;
-    const pic = farm.textures.get(key).getSourceImage();
+  const { plan, set } = rooms;
+  const keep = <T extends Phaser.GameObjects.Image>(image: T): T => {
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return image;
+  };
+  const on = farm.lampsOn();
+  const lamps = set.lamps ?? {};
+  const pieces = placedPieces(farm, plan, set).map((piece) => ({
+    piece,
+    key: pieceKey(set.prefix, piece.name),
+    lit:
+      on && piece.name in lamps
+        ? litKeyOf(farm, set.prefix, piece.name)
+        : undefined,
+  }));
+  const standing = pieces.filter((p) => p.piece.sortY !== undefined);
+  /** A picture filling `box`, cut onto every standing piece but `self`. */
+  const onto = (
+    key: string,
+    box: Box,
+    flip: boolean,
+    ahead: number,
+    self?: PlacedPiece,
+  ) =>
+    standing.flatMap((s) => {
+      if (s.piece === self) return [];
+      const shown = ahead === OVER.patch && s.lit ? s.lit : s.key;
+      const cut = cutOnto(farm, key, box, flip, s.piece, shown, ahead);
+      return cut ? [keep(cut)] : [];
+    });
+  for (const { piece, lit } of pieces) {
+    if (!lit) continue;
+    const pic = farm.textures.get(lit).getSourceImage();
+    // The lit picture stands on the plain one's foot.
+    const box = {
+      x: piece.x,
+      y: piece.y + piece.h - pic.height,
+      w: pic.width,
+      h: pic.height,
+    };
+    keep(
+      farm.add
+        .image(box.x, box.y, lit)
+        .setOrigin(0, 0)
+        .setFlipX(piece.flip)
+        .setDepth(
+          piece.sortY === undefined
+            ? DEPTH.decal + 0.45
+            : sortDepth(piece.sortY + OVER.lit),
+        ),
+    );
+    onto(lit, box, piece.flip, OVER.lit, piece);
+  }
+  for (const w of windowBuiltins(plan)) {
+    const key = pieceKey(set.prefix, w.name);
+    const pic = pictureOf(farm, key);
+    if (!pic) continue;
     if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);
     const r = windowPatchRect(w, pic.width, ts);
-    const patch = farm.add
-      .image(r.x + r.width / 2, r.y, WINDOW_PATCH_KEY)
-      .setOrigin(0.5, 0)
-      .setDisplaySize(r.width, r.height)
-      .setBlendMode(Phaser.BlendModes.ADD)
-      .setDepth(DEPTH.decal + 0.5);
-    farm.uiCamera.ignore(patch);
-    farm.sprites.push(patch);
-    farm.windowPatches.push(patch);
-    if (!farm.textures.exists(`${key}-night`)) continue;
-    const night = farm.add
-      .image(w.x * ts, (w.foot + 1) * ts - pic.height - w.lift, `${key}-night`)
-      .setOrigin(0, 0)
-      .setFlipX(w.flip)
-      .setAlpha(0)
-      .setVisible(false)
-      .setDepth(DEPTH.decal + 0.4);
-    farm.uiCamera.ignore(night);
-    farm.sprites.push(night);
-    farm.windowNights.push(night);
+    const patch = keep(
+      farm.add
+        .image(r.x + r.width / 2, r.y, WINDOW_PATCH_KEY)
+        .setOrigin(0.5, 0)
+        .setDisplaySize(r.width, r.height)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setDepth(DEPTH.decal + 0.5),
+    );
+    const floor = { x: r.x, y: r.y, w: r.width, h: r.height };
+    farm.windowPatches.push(
+      patch,
+      ...onto(WINDOW_PATCH_KEY, floor, false, OVER.patch).map((i) =>
+        i.setBlendMode(Phaser.BlendModes.ADD),
+      ),
+    );
+    const nightKey = `${key}-night`;
+    if (!farm.textures.exists(nightKey)) continue;
+    const glass = {
+      x: w.x * ts,
+      y: (w.foot + 1) * ts - pic.height - w.lift,
+      w: pic.width,
+      h: pic.height,
+    };
+    const night = keep(
+      farm.add
+        .image(glass.x, glass.y, nightKey)
+        .setOrigin(0, 0)
+        .setFlipX(w.flip)
+        .setDepth(DEPTH.decal + 0.4),
+    );
+    farm.windowNights.push(
+      ...[night, ...onto(nightKey, glass, w.flip, OVER.night)].map((i) =>
+        i.setAlpha(0).setVisible(false),
+      ),
+    );
   }
 }
 
-/** The built-in lamps of a rooms map: the lit picture over each plain one while lamps burn (note 136 V5). */
-function drawRoomLamps(farm: FarmScene, ts: number): void {
-  const rooms = roomsOf(farm.mapId);
-  if (!rooms || !farm.lampsOn()) return;
-  for (const l of lampBuiltins(rooms.plan, rooms.set, () => undefined)) {
-    // The set's own lit picture first (as the plain one, `art-interiors.ts`), else the furniture
-    // sheet's (a piece named by another set's full key, V6l, by its bare name there).
-    const key = [
-      `${pieceKey(rooms.set.prefix, l.name)}-lit`,
-      `${l.name.replace(/^int-[a-z]+-/, "")}-lit`,
-    ].find((k) => farm.textures.exists(k));
-    if (!key) continue;
-    const pic = farm.textures.get(key).getSourceImage();
-    const lit = farm.add
-      .image(l.x * ts, (l.foot + 1) * ts - pic.height - l.lift, key)
-      .setOrigin(0, 0)
-      .setFlipX(l.flip)
-      .setDepth(DEPTH.decal + 0.45);
-    farm.uiCamera.ignore(lit);
-    farm.sprites.push(lit);
+/** What the barn's or coop's troughs and fixtures show: the filled places and the silo. */
+function farmInsideState(farm: FarmScene) {
+  const plan = farmPlan(farm.mapId);
+  if (!plan) return undefined;
+  const places = farm.map.services.filter((s) => s.kind === plan.bench);
+  const { animals, silo, incubator } = farm.state.animals;
+  const egg = incubator !== undefined;
+  const filled = filledPlaces(animals, plan.building, places.length);
+  return {
+    plan,
+    places,
+    filled,
+    silo,
+    egg,
+    sig: `${farm.mapId} ${filled} ${silo} ${egg}`,
+  };
+}
+
+/** Redraw when an animal eats, goes out or comes in, or an egg goes in the incubator, while the player is inside. */
+export function syncFarmInside(farm: FarmScene): void {
+  const now = farmInsideState(farm);
+  if (now && now.sig !== farm.farmInsideSig) farm.render();
+}
+
+/** How far the middle of the incubator's glass is above its foot. */
+const INCUBATOR_GLASS = 14;
+
+/** Where the incubator's glass glows in the dark: the coop with an egg in (note 142 N2g). Drawing only. */
+export function incubatorHead(
+  farm: FarmScene,
+): { x: number; y: number } | undefined {
+  if (!farm.state.animals.incubator) return undefined;
+  const now = farmInsideState(farm);
+  if (now?.plan.building !== "coop") return undefined;
+  const box = farmFixtures(
+    now.plan,
+    coopVisibleTier(farm.state.animals.tier),
+    now.silo,
+    now.places[0]?.y ?? 2,
+    true,
+  ).find((f) => f.key === `${FARM_PREFIX}${INCUBATOR_PIECE}-egg`);
+  return box && { x: box.x + 8, y: box.foot - INCUBATOR_GLASS };
+}
+
+/**
+ * The barn and coop (note 142 N2f): the trough run with one shadow, the fixtures against the back
+ * wall and the barn's partition, each sorted by its foot, and the windows' day patch and night glass.
+ */
+function drawFarmInside(farm: FarmScene, ts: number): void {
+  const now = farmInsideState(farm);
+  farm.farmInsideSig = now?.sig;
+  if (!now || !farm.textures.exists(`${FARM_PREFIX}doorway`)) return;
+  const { plan, places, filled, silo, egg } = now;
+  const tier =
+    plan.building === "coop"
+      ? coopVisibleTier(farm.state.animals.tier)
+      : barnVisibleTier(farm.state.animals.barnTier);
+  const keep = <T extends Phaser.GameObjects.Image>(image: T): T => {
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return image;
+  };
+  const wallRow = places[0]?.y ?? 2;
+  const troughs = troughRun(places, filled, plan.low);
+  if (troughs.length) {
+    const left = troughs[0]!.x;
+    const width = troughs.length * ts;
+    keep(propShadow(farm, left + width / 2, troughs[0]!.foot - 1, width - 2));
+  }
+  const fixtures = farmFixtures(plan, tier, silo, wallRow, egg);
+  for (const f of [...troughs, ...fixtures]) {
+    if (!farm.textures.exists(f.key)) continue;
+    const image = keep(
+      farm.add
+        .image(f.x, f.foot, f.key)
+        .setOrigin(0, 1)
+        .setFlipX(f.flip)
+        .setDepth(sortDepth(f.foot - 4)),
+    );
+    // The troughs share their one shadow; the partition is a wall and casts none.
+    const stands = fixtures.includes(f) && !f.key.includes("partition-");
+    if (stands)
+      keep(
+        propShadow(farm, f.x + image.width / 2, f.foot - 1, image.width - 4),
+      );
+  }
+  const night = `${FARM_PREFIX}window-night`;
+  for (const x of farmWindows(plan, tier)) {
+    if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);
+    const patch = keep(
+      farm.add
+        .image((x + 0.5) * ts, (wallRow + 1) * ts, WINDOW_PATCH_KEY)
+        .setOrigin(0.5, 0)
+        .setDisplaySize(ts, 2 * ts)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setDepth(DEPTH.decal + 0.5),
+    );
+    farm.windowPatches.push(patch);
+    if (!farm.textures.exists(night)) continue;
+    const glass = keep(
+      farm.add
+        .image(x * ts, (wallRow + 1) * ts, night)
+        .setOrigin(0, 1)
+        .setAlpha(0)
+        .setVisible(false)
+        .setDepth(DEPTH.decal + 0.4),
+    );
+    farm.windowNights.push(glass);
   }
 }
 
@@ -382,6 +562,7 @@ function drawHall(farm: FarmScene): void {
 
 /** The plaque's six marks by finished room, over the baked plaque in both states (V6s3). */
 function drawPlaqueMarks(farm: FarmScene): void {
+  if (farm.mapId !== HALL_ART_MAP) return;
   const hall = farm.state.hall;
   hall.rooms.slice(0, HALL_PLAQUE.spots.length).forEach((room, i) => {
     const [x, y] = HALL_PLAQUE.spots[i]!;
@@ -458,8 +639,8 @@ export function drawGround(farm: FarmScene): void {
     if (down) put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
   }
   if (isHouseMap(farm.mapId)) farm.drawDecor();
-  drawRoomWindows(farm, ts);
-  drawRoomLamps(farm, ts);
+  drawRoomLight(farm, ts);
+  drawFarmInside(farm, ts);
   drawHall(farm);
   drawPlaqueMarks(farm);
   // The built-in house windows (note 135) draw as the hung window they look like, unless a bought
@@ -1748,58 +1929,4 @@ export function drawSilo(farm: FarmScene): void {
     SILO_FOOTPRINT.w * ts - 4,
     ts,
   );
-}
-
-/** Inside the coop or barn: the feeding bench along the back wall (the animals are `farm-animals.ts`). */
-export function drawCoopInside(farm: FarmScene): void {
-  for (const im of farm.animalImages) im.destroy();
-  farm.animalImages = [];
-  const coop = farm.mapId === COOP_MAP;
-  if (!coop && farm.mapId !== BARN_MAP) return;
-  const ts = farm.map.tileSize;
-  const g = farm.wash;
-  const a = farm.state.animals;
-  if (coop) {
-    g.fillStyle(0x8a6a45, 1).fillRect(3 * ts, 2 * ts + 4, 4 * ts, ts - 4);
-    g.fillStyle(0xe0c068, 1).fillRect(2 * ts + 2, 2 * ts + 3, ts - 4, ts - 3);
-    g.fillStyle(0x6fa8d0, 1).fillRect(7 * ts + 2, 2 * ts + 5, ts - 4, ts - 5);
-    // The deluxe coop's auto-feeder: a metal chute on the back wall.
-    if (a.tier >= COOP_MAX_TIER)
-      g.fillStyle(0x9aa3ad, 1).fillRect(9 * ts + 2, 2 * ts + 3, ts - 4, ts - 3);
-    // The big coop's incubator: a warm box, with a glow while an egg is in.
-    if (a.tier >= INCUBATOR_TIER) {
-      g.fillStyle(0xd9944a, 1).fillRect(
-        12 * ts + 2,
-        2 * ts + 3,
-        ts - 4,
-        ts - 3,
-      );
-      if (a.incubator)
-        g.fillStyle(0xfff2b0, 1).fillRect(
-          12 * ts + 5,
-          2 * ts + 6,
-          ts - 10,
-          ts - 9,
-        );
-    }
-  } else {
-    g.fillStyle(0x8a6a45, 1).fillRect(4 * ts, 2 * ts + 4, 5 * ts, ts - 4);
-    g.fillStyle(0xe0c068, 1).fillRect(3 * ts + 2, 2 * ts + 3, ts - 4, ts - 3);
-    g.fillStyle(0x6fa8d0, 1).fillRect(9 * ts + 2, 2 * ts + 5, ts - 4, ts - 5);
-    if (a.barnTier >= BARN_MAX_TIER)
-      g.fillStyle(0x9aa3ad, 1).fillRect(
-        10 * ts + 2,
-        2 * ts + 3,
-        ts - 4,
-        ts - 3,
-      );
-    // The stall wing, bottom left: cosmetic only (note 23): straw on the floor.
-    g.fillStyle(0xd8c070, 1).fillRect(
-      ts + 3,
-      10 * ts + 4,
-      3 * ts - 6,
-      2 * ts - 8,
-    );
-  }
-  // The animals themselves are moving actors (`farm-animals.ts`, note 140 A4b).
 }

@@ -465,9 +465,12 @@ const RAW_AISLE_EXCEPTIONS: Record<
       "owner-checked draft (note 86, 2026-11-11): the steward's rooms: bed and shelf nooks, the gap between the rooms and the gated bedroom door are one tile wide",
   },
   forge: {
-    tiles: "9,11 10,11 3,6 4,6 12,10 12,11 13,11 14,11 12,2".split(" "),
+    tiles:
+      "9,16 10,16 3,11 4,11 12,15 12,16 13,16 14,16 12,7 5,3 8,4 1,5".split(
+        " ",
+      ),
     reason:
-      "owner-checked draft (note 86, 2026-11-11): the ore bins and anvil edges and the wing strip beside the forge are one tile wide",
+      "owner-checked draft (note 86, 2026-11-11; nook note 142, 2026-12-21): the strip under the tool display, the keeper's end of the counter, the grindstone and furnace edges and three corners of Korvi's nook are one tile wide. None is the only way through a room.",
   },
   "beach-elf-house": {
     tiles: "2,9 11,9 11,6 1,6 12,6 6,4 7,4 11,3 6,2 7,2".split(" "),
@@ -485,7 +488,7 @@ const RAW_AISLE_EXCEPTIONS: Record<
 };
 
 /**
- * Rows added to the maps by note 136 V0 (3 row top walls): the rows added at the top, then each
+ * Rows added to the maps by note 136 V0 and note 142 N0 (3 row top walls): the rows added at the top, then each
  * insert as [old row, rows] in the order they were done (each row in the numbering at that point).
  * Tile and marker numbers written against the earlier maps move with `v0Row`.
  */
@@ -495,6 +498,10 @@ const V0_INSERTS: Record<string, [number, ...[number, number][]]> = {
   outpost: [1],
   "outpost-rooms": [1, [8, 1]],
   hall: [2, [14, 1], [14, 1], [10, 1]],
+  "fisher-hut": [1],
+  "fisher-loft": [1],
+  "beach-elf-house": [1],
+  "forest-farmstead": [1, [10, 1]],
 };
 
 /**

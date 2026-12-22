@@ -255,7 +255,7 @@
     }
   },
   "beds": {
-    "_note": "The bed mark each villager sleeps at, in their home interior (#992). Partners each have their own mark on the two sides of the double bed (note 80 open item 6, 2026-11-23). Rundahl sleeps at the camp, which has no interior, so no bed. A person walks to this mark at bedtime and lies on it.",
+    "_note": "The bed mark each villager sleeps at, in their home interior (#992). Partners each have their own mark on the two sides of the double bed (note 80 open item 6, 2026-11-23). Rundahl sleeps at the camp, which has no interior, so no bed. A person walks to this mark at bedtime and lies on it. `<map>/<mark>` is a bed on another map of the home (Rushie's loft): the person is there at bedtime without the walk.",
     "odette": "bed-odette",
     "dorrie": "bed-dorrie",
     "fitch": "bed-child",
@@ -281,7 +281,7 @@
     "dilly": "bed-keeper",
     "rosmarin": "bed-hermit",
     "korvi": "bed-forge",
-    "rushie": "bed-fisher-hut",
+    "rushie": "fisher-loft/bed-fisher",
     "thalwen": "bed-elf",
     "marl": "bed-marl",
     "maren": "bed-maren"

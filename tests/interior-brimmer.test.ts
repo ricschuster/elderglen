@@ -7,6 +7,9 @@ import sawmill from "../src/content/maps/sawmill.json";
 import burrowGardener from "../src/content/maps/burrow-gardener.json";
 import burrowRetired from "../src/content/maps/burrow-retired.json";
 import burrowYoung from "../src/content/maps/burrow-young.json";
+import fisherHut from "../src/content/maps/fisher-hut.json";
+import fisherLoft from "../src/content/maps/fisher-loft.json";
+import forestFarmstead from "../src/content/maps/forest-farmstead.json";
 import rims from "./fixtures/brimmer-store-rims.json";
 import sheet16 from "../art/interiors/interior-brimmer-16x16.json";
 import sheet32 from "../art/interiors/interior-brimmer-16x32.json";
@@ -17,17 +20,25 @@ import sheet4848 from "../art/interiors/interior-brimmer-48x48.json";
 import sheet6448 from "../art/interiors/interior-brimmer-64x48.json";
 import sheet4832 from "../art/interiors/interior-brimmer-48x32.json";
 import sheet3264 from "../art/interiors/interior-brimmer-32x64.json";
+import sheet3216 from "../art/interiors/interior-brimmer-32x16.json";
 import sheet6416 from "../art/interiors/interior-brimmer-64x16.json";
 import sheet6432 from "../art/interiors/interior-brimmer-64x32.json";
 import sheet8016 from "../art/interiors/interior-brimmer-80x16.json";
 import sheet8032 from "../art/interiors/interior-brimmer-80x32.json";
 import sheet8048 from "../art/interiors/interior-brimmer-80x48.json";
+import farm16 from "../art/interiors/interior-farm-16x16.json";
+import farm1632 from "../art/interiors/interior-farm-16x32.json";
+import farm3232 from "../art/interiors/interior-farm-32x32.json";
+import farm3248 from "../art/interiors/interior-farm-32x48.json";
+import farm4832 from "../art/interiors/interior-farm-48x32.json";
+import { cobblePiece, FARM_PREFIX } from "../src/core/farm-interior";
 import { layersAtTier, type TiledMapJson } from "../src/core/map";
 import { composeShell, NO_RIM } from "../src/core/interior-shell";
 import {
   composeRooms,
   dropAt,
   edt,
+  pieceKey,
   roomsOf,
   ROOMS_VOID,
   vaultRuns,
@@ -44,24 +55,27 @@ const { width: w, height: h } = json;
 const CODE = "abcdovABCDo";
 const decode = (rle: string) =>
   [...rle.matchAll(/(\D)(\d+)/g)].map(([, c, n]) => c!.repeat(+n!)).join("");
-const names = new Set(
-  [
-    sheet16,
-    sheet32,
-    sheet48,
-    sheetW,
-    sheet3232,
-    sheet4848,
-    sheet6448,
-    sheet4832,
-    sheet3264,
-    sheet6416,
-    sheet6432,
-    sheet8016,
-    sheet8032,
-    sheet8048,
-  ].flatMap((s) => s.names),
-);
+const sheets = [
+  sheet16,
+  sheet32,
+  sheet48,
+  sheetW,
+  sheet3232,
+  sheet4848,
+  sheet6448,
+  sheet4832,
+  sheet3264,
+  sheet3216,
+  sheet6416,
+  sheet6432,
+  sheet8016,
+  sheet8032,
+  sheet8048,
+];
+const names = new Set(sheets.flatMap((s) => s.names));
+/** The farm set's sheets, whose pieces the farmstead's pen borrows by full key (note 142 N1f). */
+const farmSheets = [farm16, farm1632, farm3232, farm3248, farm4832];
+const allNames = new Set([...names, ...farmSheets.flatMap((s) => s.names)]);
 
 describe("Brimmer rooms picker (note 136 V2)", () => {
   it("draws every wall top and rim of the store shop as the key frame does, cell by cell", () => {
@@ -201,6 +215,9 @@ const V3A: Record<string, unknown> = {
   "burrow-gardener": burrowGardener,
   "burrow-retired": burrowRetired,
   "burrow-young": burrowYoung,
+  "fisher-hut": fisherHut,
+  "fisher-loft": fisherLoft,
+  "forest-farmstead": forestFarmstead,
 };
 
 describe.each(Object.keys(V3A))("Brimmer map %s (note 136 V3a)", (id) => {
@@ -272,7 +289,7 @@ describe.each(Object.keys(V3A))("Brimmer map %s (note 136 V3a)", (id) => {
 
   it("names only pieces in the sheets and places no two neighbouring shelves or bins alike", () => {
     for (const [piece] of mp.plan.builtins)
-      expect(names.has(`int-brimmer-${piece}`)).toBe(true);
+      expect(allNames.has(pieceKey(mp.set.prefix, piece))).toBe(true);
     for (const p of ["shelf-", "bin-"]) {
       const list = mp.plan.builtins.filter(([n]) => n.startsWith(p));
       for (const a of list)
@@ -290,6 +307,140 @@ describe.each(Object.keys(V3A))("Brimmer map %s (note 136 V3a)", (id) => {
         .filter((n) => !names.has(`int-brimmer-${n}`));
       expect(missing).toEqual([]);
       expect(p.builtins.length).toBeGreaterThan(14);
+    }
+  });
+});
+
+/** Each sheet piece's cell size in px. */
+const sizes = new Map(
+  [...sheets, ...farmSheets].flatMap((s) =>
+    s.names.map((n) => [n, s.cell] as const),
+  ),
+);
+
+describe.each(["fisher-hut", "fisher-loft", "forest-farmstead"])(
+  "outlying map %s (note 142)",
+  (id) => {
+    const mj = V3A[id] as unknown as TiledMapJson;
+    const fixtures = (
+      layersAtTier(mj, 0, new Set()).find((l) => l.name === "fixtures") as {
+        data: number[];
+      }
+    ).data;
+    const { plan: p, set: s } = roomsOf(id)!;
+
+    it("covers every fixture cell with a piece", () => {
+      const drawn = new Set<number>();
+      for (const [n, x, foot] of p.builtins) {
+        const [cw, ch] = sizes.get(pieceKey(s.prefix, n))!;
+        for (let y = foot - ch! / 16 + 1; y <= foot; y++)
+          for (let c = x; c < x + cw! / 16; c++) drawn.add(y * mj.width + c);
+      }
+      expect(
+        fixtures.flatMap((v, i) => (v && !drawn.has(i) ? [i] : [])),
+      ).toEqual([]);
+    });
+  },
+);
+
+describe("the fisher's ladder (note 142)", () => {
+  it("draws the gate to the loft as floor, not as a doorway", () => {
+    const mj = fisherHut as unknown as TiledMapJson;
+    const shell = composeShell(
+      mj,
+      layersAtTier(mj, 0, new Set()).filter((l) => l.type === "tilelayer"),
+    );
+    const { plan: p, set: s } = roomsOf("fisher-hut")!;
+    const r = composeRooms(shell.grid, p, s, shell.doors);
+    for (const [x, y] of p.floorExits!) {
+      expect(shell.doors.has(y * mj.width + x)).toBe(true);
+      expect(r.pick(x, y)!.base).toMatch(/^plank-/);
+    }
+    expect(r.pick(5, 12)!.base).toBe("doorway");
+  });
+});
+
+describe("the forest farmstead (note 142 N1f)", () => {
+  const mj = forestFarmstead as unknown as TiledMapJson;
+  const tiles = layersAtTier(mj, 0, new Set()).filter(
+    (l) => l.type === "tilelayer",
+  );
+  const { plan: p, set: s } = roomsOf("forest-farmstead")!;
+  const shell = composeShell(mj, tiles);
+  const r = composeRooms(shell.grid, p, s, shell.doors);
+  const at = (x: number, y: number) => r.pick(x, y)!;
+
+  it("draws the pen with the farm set, its cobbles laid as in the barn", () => {
+    for (let y = 11; y <= 19; y++)
+      for (let x = 20; x <= 30; x++)
+        expect(at(x, y).base).toBe(FARM_PREFIX + cobblePiece(x, y));
+    for (let x = 20; x <= 30; x++)
+      for (let k = 0; k < 3; k++) {
+        const f = at(x, 8 + k).face!;
+        expect(f.drops).toBeUndefined();
+        const key = pieceKey(s.prefix, `${f.strip}-${f.row}`);
+        expect(key.startsWith(FARM_PREFIX) && allNames.has(key)).toBe(true);
+      }
+  });
+
+  it("keeps the shop a rounded burrow room", () => {
+    expect(at(12, 14).base).toMatch(/^quarry-/);
+    expect(at(14, 9).face!.strip).toMatch(/^bface-/);
+    expect(at(18, 9).face!.drops).toBeDefined();
+  });
+
+  it("leaves no sliver of wall face above the passages through a side wall (note 142 N1g)", () => {
+    const blind = p.passages.filter((q) => q.blind);
+    expect(blind.length).toBe(4);
+    for (const { rect } of blind)
+      for (let k = 1; k <= 3; k++) {
+        const c = at(rect[0], rect[1] - k);
+        expect(c.face).toBeUndefined();
+      }
+    // the living room's own wall runs whole to its last column
+    expect(at(16, 3).face!.strip).toMatch(/^bface-/);
+  });
+
+  it("keeps the floor before the hearth clear", () => {
+    const solid = (
+      tiles.find((l) => l.name === "collision") as { data: number[] }
+    ).data;
+    for (let x = 9; x <= 12; x++) {
+      expect(solid[5 * mj.width + x]).toBeFalsy();
+      const over = p.builtins.filter(([n, bx, foot]) => {
+        const [cw, ch] = sizes.get(pieceKey(s.prefix, n))!;
+        return (
+          n === "hearth-bench" &&
+          x >= bx &&
+          x < bx + cw! / 16 &&
+          foot - ch! / 16 + 1 <= 5
+        );
+      });
+      expect(over).toEqual([]);
+    }
+  });
+
+  it("stands no piece on a walkable cell, only flat ones", () => {
+    const solid = (
+      tiles.find((l) => l.name === "collision") as { data: number[] }
+    ).data;
+    const flat = /rug|runner|straw|sill|window|lamp/;
+    const loose = p.builtins.filter(([n, x, foot]) => {
+      if (flat.test(n)) return false;
+      const cw = sizes.get(pieceKey(s.prefix, n))![0]! / 16;
+      return Array.from({ length: cw }, (_, i) => x + i).some(
+        (c) => !solid[foot * mj.width + c],
+      );
+    });
+    expect(loose).toEqual([]);
+  });
+
+  it("gives no other map the pen's look", () => {
+    for (const id of ["general-store", ...Object.keys(V3A)]) {
+      if (id === "forest-farmstead") continue;
+      const { plan: o } = roomsOf(id)!;
+      const looks = [...o.rooms, ...o.passages].map((q) => q.look);
+      expect(looks).not.toContain("y");
     }
   });
 });

@@ -1,0 +1,449 @@
+# 142 The other interiors: outside the village, and the farm buildings
+
+Status: settled 2026-12-21e (owner rulings below); the forge plan with the nook approved the same
+day. The plans of the tower, Maren's room and the tent still need the owner's look. PRIORITIES item 5c step 3. Follows note 133 (interior art), note
+136 (village interiors) and notes 137 and 138 (the approved outsides). Per ADR 0002 it follows the
+idea of Stardew's interiors, not their art.
+
+## Scope
+
+| Building | Maps | Who | Set |
+| --- | --- | --- | --- |
+| Fisher's hut | `fisher-hut`, `fisher-loft` | Rushie | Brimmer (built) |
+| Forest farmstead | `forest-farmstead` | Dilly | Brimmer (built), oak byre for the pen |
+| Barn, coop | `barn`, `coop` (three tiers each) | The farm animals | New small set: cob and oak |
+| Forge hut | `forge` | Korvi | Dwarf (built), rough stone added |
+| Mine | `mine` (entrance hall), `mine-room` | Maren | Dwarf, worn, with timber props |
+| Hermit's tower | `hermit-tower` | Rosmarin | New wizard set: mossy tower stone |
+| Beach elf house | `beach-elf-house` | The odd elf | Elf (built) in shore materials |
+| Quarry tent | `quarry-tent` | Marl | New small set: oiled canvas on dry stone |
+| Greenhouse, farm cave | `greenhouse`, `farm-cave` | Nobody | New small sets, last |
+
+This replaces note 133's set table for the fisher's hut, the farmstead (both were human cottage)
+and the forge. Not here: the mine floors, and the guest cabin (note 110).
+
+## What Stardew shows (the owner's saved images, checked 2026-12-21)
+
+- **Fish Shop:** one plank room, a ladder on the back wall at the left, angled corners.
+- **Marnie's Ranch:** shop, kitchen and animal corner share a panelled shell; the animal corner is
+  told apart by straw and barrels; the three bedrooms have their own colours.
+- **Blacksmith:** plank floor with a stone floor round the furnace; a bedroom behind the shop.
+- **Wizard's Tower:** dark stone rim, straight walls with angled corners, stepped outline.
+- **Linus's tent:** a small canvas room with a peaked back wall and a short entry.
+- **Elliott's Cabin:** one plain plank rectangle.
+- **Deluxe barn:** plank walls, a feed trough along the back wall, loose straw on the floor.
+
+## Owner rulings (2026-12-21)
+
+1. **The tower's rooms are round.** The three stacked rooms become round and slightly offset, so the
+   tower feels crooked. The plant room moves down beside the entrance hall, where the lean-to stands
+   outside. Considered: the checked plan with angled corners (Stardew, checked).
+2. **The farmstead's shop is a burrow room.** The door is the red round door in the earth bank, so
+   the shop has the rounded limewashed plaster of the home rooms; only the animal pen is oak byre.
+   An exception to note 136 ruling 1. Considered: a timber shop (the village rule); one shell for
+   the whole building (Stardew, checked).
+3. **Maren's room and Marl's tent get a plan each.** The tent is a small room with a peaked back
+   (Stardew, checked), with a dwarf's stone and tools. Maren's is a trainer's room cut into the
+   rock. The owner checks both plans first. Considered: the tent only; keeping both boxes.
+4. **Order:** fisher and farmstead, barn and coop, forge and mine, tower, elf house, tent,
+   greenhouse and cave. Considered: barn and coop first; forge and mine first.
+
+## Proposed (Claude)
+
+1. **Settled rules carry over:** 3 row top walls (note 133), rounded burrow rooms and a covering per
+   resident in private rooms (note 136), windows by kind and not by spot, none in rooms where the
+   outside shows none (note 136 W), built-in lamps light the room.
+2. **Fisher's hut:** the shop is timber with `timber-window`; the ladder leads to a rounded burrow
+   bedroom with one `round-window`, as the outside shows. Layouts stay as checked.
+3. **Farmstead:** the checked layout fits the outside (door left, byre right) and stays. Living
+   animals are sprites, never painted into the room (note 138).
+4. **Forge (plan approved 2026-12-21):** note 86 says the forge is no home, but Korvi lives and sleeps
+   there (note 80 route, `bed-forge` on bare floor). A sleeping nook, 8 by 4, is cut into the slope behind the
+   shop, its 2 heart door (`korvi`) in the back wall between tools and ore bins; the rest of the layout
+   stays (`docs/design/drafts/interiors-draft/forge.txt`, 20 by 21, 3 row walls).
+   Dressed stone at the front, bare rock at the back, the furnace glow as the main light.
+5. **Mine hall:** the portal's masonry, timber props, the rails running in; the layout stays.
+6. **Elf house:** the healer's grown shell in pale driftwood, reed screens, shells and one hanging
+   glass float. The rounded room stays as checked.
+7. **Barn and coop:** limewashed cob and oak posts as outside, a cobbled floor with straw; every
+   tier is drawn, and the benches and doors keep their places.
+
+## What the new plans must keep
+
+- **Tower:** the counter with its serve and stock spots, `furn-stand` (the wizard furniture corner,
+  note 132), the gated bedroom (`hermit`, 2 hearts), `bed-hermit`, the study and conservatory spots,
+  and the `stage` layer for Rosmarin's heart events. The furniture corner's place must stay open to
+  the player when the plant room moves.
+- **Maren and Marl:** `spot-home-sit`, `spot-home-cook`, the bed marks and the door ends of the
+  `mine` and `quarry` maps.
+- **Forge:** both counter spots, `spot-forge`, `bed-forge` and the `stage` layer.
+- All: `tests/interior-reach.test.ts` and `tests/villager-tiles.test.ts` pass.
+
+## Packages
+
+Each art package runs seed, shape pass, independent review and hand draw round, then the owner's
+look in game, with a human and a Brimmer in the picture and an approved room beside it.
+
+- **N0 maps:** 3 row top walls for the maps whose plan stays.
+- **N1:** the fisher's hut and loft, then the farmstead.
+- **N2:** barn and coop. The key frame is the tier 1 barn with the approved animals in it.
+- **N3:** forge (map from the approved plan, a `gates.json` entry), mine hall, Maren's room (plan first).
+- **N4:** the tower: round room mock-up and plan, the owner's look, then the wizard set.
+- **N5:** the beach elf house. **N6:** the tent (plan first). **N7:** greenhouse and farm cave.
+
+## Open
+
+- The plans of the tower, Maren's room and the tent.
+
+## Built
+
+- **N0, the maps (2026-12-21):** every top wall in `fisher-hut`, `fisher-loft`,
+  `forest-farmstead`, `beach-elf-house` and `mine` is 3 rows
+  (`tests/village-top-walls.test.ts`). One empty row at the top of each (two in `mine`), then
+  `grow-top-walls.mjs`. The farmstead also got one row at old row 9, between its two bands of
+  rooms: the passage between the bands is one row longer, and no room or fixture was stretched.
+- New sizes (width by height): fisher's hut 12 by 14, loft 11 by 12, farmstead 32 by 24, elf
+  house 14 by 16, mine hall 12 by 9.
+- References moved: the fisher hut's order place (`orders.json`), six walk targets in the
+  `beach-elf`, `farmstead` and `delta` playtests, the farmstead's size in `interior-batch2`, and
+  the aisle exceptions (by `V0_INSERTS`). The rest uses marker names and moved with the maps.
+- Saves: no conversion. Nothing can be placed in these maps, and a resume position falls back to
+  the door if its tile is now blocked (`resumeAt`).
+- **N2a, the farm building set (2026-12-21), structure pass:** `art-source/interiors/farm/seed.py`
+  writes 37 PNGs and `set-sheet.png`; `art-source/interiors/keyframe_farm.py` writes
+  `art-source/build/review/n2a-keyframe-barn.png` (the tier 1 barn and the tier 0 coop from the map
+  JSON, beside the approved farm house and outsides). Art source only, nothing in game.
+  - **What the map means:** the `bench-*` markers are the feeding bench (6 places in the barn, 4 in
+    the coop) on the back wall's bottom row. The short inner wall in the barn (row 9, columns 1 to
+    4, and the single cell at 4, 11) is the stall wing, cosmetic only (note 68, SC-69).
+  - **Tiles:** `face-plain-0`, `-plain-1`, `-post`, `-brace-left`, `-brace-right`, `-window`,
+    `-patch` (16 by 48: limewashed cob, a fieldstone footing, a heavy tie beam); `cobble-a` to
+    `cobble-e` (48 by 48); `straw-0` to `straw-2`, `straw-few`, `straw-bed` (overlays); `doorway`;
+    `trough-left`, `-mid`, `-right` and the lower `trough-low-*` for the coop, each empty and
+    `-hay`; `hopper` (16 by 48), `hay-store` (32 by 48); `partition-mid`, `-end`, `-post`;
+    `nest-boxes` and `perch` (32 by 32, coop only). Wall tops, the rim rule and `void` are the
+    human set's.
+  - **Join rule:** all cobble blocks share the same plain stones round their edge and wrap, so any
+    block joins any other; the seed stops if the outer 4 px of two blocks differ. The key frame
+    picks blocks so that no two neighbours are the same.
+  - **Judgement calls:** the stall walls are oak boarding standing on the floor, not cob, so the
+    picker must treat those five cells as floor with a partition on top. The game keeps no hay
+    per bench (only `fed` per animal), so the number of filled places must come from the animals
+    fed that day. The hopper belongs there only once a silo stands (note 23). Every fixture stands
+    on the wall's bottom row, so no walkable tile changes. A post keeps both its braces inside
+    one tier's columns, so no tier cuts a brace. The heater and the incubator have no picture yet.
+  - **For the shape pass:** the footing is two even courses of blocks (make it fieldstone, as
+    outside); the cobbles are even in size and a little cool beside the farm house flags; the tan
+    stones cluster mid block; packed hay in the trough and crib is noise (give it locks and a lit
+    top); `straw-few` reads as a twig and its repeats show; the hopper's chute is blue green;
+    beam, posts and braces are straight bars (adze marks, joints); the boards of the partition
+    are darker than the other oak; the barn's right side is bare at tier 2.
+- **N1a, the fisher's hut and loft (2026-12-21):** both maps draw with the Brimmer set
+  (`interior-rooms.json`); layouts unchanged. Seven seeded pieces
+  (`art-source/interiors/brimmer/seed_fisher.py`, packed by `export.py` `FISHER`, appended, no
+  existing cell changed); the shape pass follows.
+  - Pieces: `fish-counter` 64x32 (the approved counter front, a slab of fish, the scales),
+    `rod-rack` 32x32, `fish-tank` 32x32, `loft-ladder` 32x48 (up the top wall to a hatch),
+    `net-post` 16x32 (net and floats), `creel-stack` 16x32, `sea-chest` 32x32.
+  - Hut: the ladder over the gate, rod rack, tank, a range and counter run, the fish counter, the
+    net post and creels at the side walls, rag runner, the timber round table with a table lamp,
+    two timber windows. Rushie's loft: bed, favour shelf, one round window, the round burrow table
+    with a table lamp, rug and sea chest; `wallpaper-moss` with `floor-rush`.
+  - Judgement calls: the stove is the approved kitchen range with a counter, not another house's
+    hearth (it keeps the small glow it has in the other kitchens); the net stands on a post (the
+    top wall has no room for a hung one). A room plan may list
+    `floorExits`: exit cells drawn as floor, so the ladder foot has no doorway mat under it.
+    `check_hung.py` covers both maps and counts the ladder as standing.
+  - Review image: `art-source/build/review/n1a-fisher.png` (`review_n1a.py`).
+- **N2b, the farm set's shape pass (2026-12-21):** `art-source/interiors/farm/hand_farm.py` redraws
+  29 of the 37 PNGs from hand coordinates (no scatter, no random numbers), judged at 8x and on the
+  key frame, two fix rounds. Sizes, names and maps unchanged; `SHAPED` in `seed.py` holds them, even
+  with `--force`. Art source only.
+  - Footing: rough fieldstone with broken joints, the edge stones shared by both variants. Cobbles:
+    hand placed stones of different sizes in the warm flag colour, a few tan and grey ones spread
+    out; the join check passes. Beam, posts and braces: hewn edges, adze marks, pegs. Straw: low,
+    nearly level stalks. Hay: clumps with a lit top and a shaded foot. Hopper: a boarded chute
+    that drops hay into an open box. Partition: the lighter oak of the other pieces.
+  - Key frame: no window in a tier's right corner; the tier 2 bay has a third post and braces (the
+    coop's corner window at column 13 moved to 15). The strip per column is set only in
+    `keyframe_farm.py` until the barn draws in game.
+  - Review images: `art-source/build/review/n2b-keyframe-barn.png` (barn tiers 0 to 2, coop tiers 0
+    and 2) and `n2b-before-after.png`.
+- **N1b, the fisher shape pass (2026-12-21):** the seven N1a pieces redrawn from hand coordinates by
+  `art-source/interiors/brimmer/hand_fisher.py`. Sizes, names and room plans are unchanged; the PNGs are
+  the source (`SHAPED` in `seed_fisher.py`). Only those 7 sheet cells changed. Review:
+  `art-source/build/review/n1b-fisher.png` (`review_n1b.py`).
+  - **creel-stack:** two bellied creels in an over-under weave, bound lids, straps, one fish tail.
+  - **rod-rack:** three slanted tapering rods with reels, lines, floats and a hook in an oak rack.
+  - **net-post:** a diamond mesh lashed over a peg rail, gathered into a hanging fold between two posts,
+    with cork floats.
+  - **loft-ladder:** the rails lean into a dark opening that sits inside the wall face, below the rim.
+  - **fish-tank:** a clear waterline, glass glints and two plain silver fish.
+  - **fish-counter, sea-chest:** three caught fish on ice; boards, grain, riveted straps and wear.
+- **Review: N2c, the barn and coop set (2026-12-21):** read at 1x, 3x and 8x, the floor tiled 26 by
+  15. Review only, nothing drawn. **Verdict: one more hand round, then the owner's look.** Ramp
+  steps are `px` names; F is a `face-*` strip.
+  - **Must 1, floor:** the shared edge stones carry dirt gaps (`bark` 4), so the same brown star
+    shows at every block corner, every 3 tiles. In all five `cobble-*`, turn the shared gaps at
+    x 42 to 47 and x 0 to 5, rows 20 to 22, 35 to 36 and 43 to 47, into joint (`wool` 3), 1 px
+    wide, spare pixels to stone (`bark` 5). Gaps stay only in the inner stones.
+  - **Must 2, `nest-boxes`:** reads as a bookcase with loaves. Round the top corners of each
+    opening (3, 2, 1 px of `siding` 4), a 3 px front lip, hay as a hollow (high at both sides, low
+    and dark in the middle), two or three stalks over each lip.
+  - **Must 3, braces (F `brace-left`, `-right`):** the upper ends stop short of the beam, cut
+    square in mid plaster, and the edge jogs at mid length like a broken stick. Run the end up to
+    row 14 under the beam; one even edge; take out the inner dark pixels.
+  - **Must 4, largest tiers bare (key frame):** the barn's east side and the coop's right half
+    have only posts. Barn: a second `hay-store` at columns 21 and 22 in place of the third post
+    and braces. Coop: a second `nest-boxes` at 13 and 14, a second `perch` at 19 and 20, straw below.
+  - **Must 5, coop windows (key frame):** the tier 0 outside has no window (note 136 W). None at
+    tier 0, column 5 from tier 1, column 15 at tier 2, column 19 out.
+  - **Should:** (6) `partition-post` stands 4 px left of the post of `partition-end`; (7) hay in the
+    trough is one stamp with a comb of dark notches along the top, wants a second middle and an
+    uneven crest; (8) `perch` reads as a fence, wants stepped poles; (9) the footing is small,
+    dark and busy beside the outside's long blocks; (10) the hopper's bands are navy, wants
+    `stone`; (11) the barn window's sill sinks into the hay, move it up 2 px; (12) the coop's
+    `patch` at column 2 shows behind the perch, take it out.
+  - **Nice:** (13) the bump under the beam on every second strip; (14) the crib's hay is even
+    noise; (15) stubby dark ends on `straw-2` and `straw-few`; (16) one shadow under the whole
+    trough, not one per tile.
+  - **Holds, do not touch:** plaster, beam and post, window drawing, stone sizes and floor colour,
+    empty troughs, partition boards, crib frame, `straw-bed`, doorway, scale and light. Animals
+    and people stand out. Inside and outside are one building. Nothing sits too close to
+    Stardew's barn or coop (from general knowledge, not checked).
+- **Review: N1c, the fisher's hut and loft (2026-12-21):** read at 1x, 3x and 8x beside the
+  approved counter, tool rack, display, dresser, toy crate and bins. Review only, nothing edited.
+  **Verdict: one more hand round first, then the owner's look.** The hut reads as a fisher's shop at a
+  glance (fish on ice, tank, rods); the way up does not, and the net cannot be read.
+  - **Must:** (1) `loft-ladder` reads as a high stool under a box lid: the frame's lower lip (rows 23
+    to 25) cuts it in two, the rails step outward at rows 29 and 38, the rungs are few and uneven.
+    Straight rails from row 16 to 47 passing over the lip, six even rungs, lamp glow in the
+    hole. (2) `net-post` reads as a torn scroll: the mesh is one or two pixels in the
+    floor's own tones. A fishing net draped over the rail in open diamonds, with bigger floats
+    along its lower edge.
+  - **Should:** (3) `fish-counter`: the framed tray hangs over the counter's front edge and looks like
+    a picture, close to the tank; sink it into the top, and make the third fish differ. (4)
+    `creel-stack`: the blue tail reads as a sprout; a silver fish across the lid. (5) `fish-tank`:
+    the small fish's nose touches the big one's tail; part them. (6) The loft is any Brimmer's
+    bedroom; lay a rope coil and a float on the `sea-chest` lid (rows 0 to 9 are free).
+  - **Nice:** (7) `rod-rack`: the middle line runs into the third rod; three equal slants. (8) The
+    dark nicks on the counter doors read as stray pixels.
+  - **Holds, do not touch:** both room plans, tank frame and water, reels and cork grips, creel weave,
+    chest body, straps and lock, counter front and scales; scale, light, outline and palette. No piece
+    sits too close to Stardew's (from general knowledge, not checked); only the settled ladder place,
+    back wall left, is shared with its Fish Shop.
+- **N2d, the farm set's hand round after the N2c review (2026-12-21):** drawn by
+  `art-source/interiors/farm/hand_farm.py`, placements in `keyframe_farm.py`. Art source only; sizes,
+  old names and maps unchanged. New pieces: `trough-mid-hay-b` and `trough-low-mid-hay-b`. Review
+  images: `art-source/build/review/n2d-keyframe-barn.png` and `n2d-before-after.png`.
+  1. **Done:** no dirt gap on the shared ring of the cobbles, joints 1 px; the join check passes.
+  2. **Done, still weak:** `nest-boxes` has round top corners, a lip and hay hollows; at 1x the dark
+     openings still read more as holes than as nests.
+  3. **Changed:** the whole brace runs 6 px higher, so its end leaves the beam in one stepped line.
+     Capping it where it was left a knee or a square block.
+  4. **Done:** a second hay store (barn, columns 21 and 22), second nest boxes and perch with straw
+     (coop). Nothing collided, so no column moved.
+  5. **Done:** coop windows at column 5 from tier 1 and column 15 at tier 2.
+  6. **Done:** `partition-post` in line with `partition-end`.
+  7. **Done:** two middles used in turn, an uneven crest over the back edge, no notches.
+  8. **Done:** three poles stepped on slanted rails.
+  9. **Done:** two calm courses of long stones, no black.
+  10. **Done:** stone hopper bands.
+  11. **Changed:** sill and window up 2 px, the top frame one row thinner so it clears the beam.
+  12. **Done:** the coop's patch is gone.
+  13. **Done:** the bump is on `plain-0` only.
+  14. **Done:** the hay store holds a few large clumps lit from the upper left.
+  15. **Done:** longer stalks on `straw-2` and `straw-few` (`straw-bed` is unchanged).
+  16. **Done in the key frame:** one shadow under the whole trough run. The later game package needs
+      the same, and must alternate the two hay middles.
+- **N2e, the last hand round on three farm pieces (2026-12-21):** `nest-boxes`, `perch` and the
+  footing of all seven `face-*` strips, new designs in `hand_farm.py`. Sizes, names, placements and
+  maps are unchanged. Review: `art-source/build/review/n2e-keyframe-barn.png` and
+  `n2e-before-after.png`.
+  1. **`nest-boxes`:** two wide boxes on legs under a sloping lid, a round straw nest in each behind
+     a dark front board, stalks hanging over. The hollow is mid straw: a dark one read as an eye.
+     Dropped: an open box without a lid, baskets on a bench, three narrow boxes.
+  2. **`perch`:** two rails leaning on the wall, three round poles of one length with sawn ends, straw
+     below. Dropped: upright rails, two poles on forked posts, bent branches.
+  3. **Footing:** uneven fieldstone in four variants, some stones two courses tall. Columns 0 and 15
+     are the same in all, and `hand_farm.py` checks every pair of strips.
+- **N1d, the fisher hand draw round (2026-12-21):** the N1c findings, drawn in `hand_fisher.py`.
+  Sizes, names and room plans are unchanged; only the 7 fisher sheet cells changed. Review:
+  `art-source/build/review/n1d-fisher.png` (`review_n1d.py`).
+  1. **Done:** two straight rails over the hatch lip, six even rungs, lamp glow in the hole.
+  2. **Changed:** one net over the rail in open diamonds with three floats on a scalloped rope. It
+     also has a sagging second rope and is drawn in at the waist, because with straight sides it read
+     as a trellis.
+  3. **Done:** the tray ends above the counter's lit edge; the third fish is a longer silver one.
+  4. **Done:** a silver fish lies across the upper lid.
+  5. **Changed:** the big fish moved 1 px left (to x4, the range the review gave) and the small one is
+     8 wide from x18.
+  6. **Done:** a rope coil and a red and cream float on the chest lid.
+  7. **Changed:** the middle line ends at y9 with its hook curled to the left, clear of the third rod.
+  8. **Done:** the nicks on the doors are gone.
+- **N2f, the barn and coop draw in game (2026-12-21):** maps `barn` and `coop` draw the farm set
+  at every tier, as the N2e key frame composes it. Drawing only: maps, collision, feeding and the
+  animals are unchanged.
+  - **Code:** sheets `interior-farm-*` (`export.py farm`); rules in `src/core/farm-interior.ts`,
+    placements in `src/content/farm-interiors.json`; the wall tops, rim and void are the human
+    set's. The barn's five stall cells draw as floor with the partition standing on them.
+  - **Troughs:** one place shows hay for each animal of the building that is in and has eaten
+    today (`Animal.fed`; the game keeps no hay per bench), so an animal that grazed and came in
+    counts too.
+  - **Hopper:** only once a silo stands, at every tier. The placeholder chute of the largest coop
+    and barn, which did not look at the silo, is gone, as are the placeholder bench boxes.
+  - **Windows:** the day patch of the other interiors and a night picture of the glass alone
+    (`farm/window-night.png`).
+  - **Left:** the incubator keeps its placeholder box (no picture yet), the heater has none, and
+    the "Feeding Bench" name tag covers part of the troughs.
+  - Review image: `art-source/build/review/n2f-farm-ingame.png`
+    (`scripts/playtest/farm-interior-look.mjs`).
+- **N2g, the coop's incubator (2026-12-21):** `incubator` and `incubator-egg` 16x32 (`hand_farm.py`)
+  replace the placeholder box: an oak box on legs with a brass vent, a small glazed door over a straw
+  bed and a covered brass oil lamp below. With an egg in, the egg shows against a gold glow and the
+  lamp's slot is bright. Dropped: a straw dome with a round port, a low chest with a glazed front.
+  - **Wall:** the coop's first post and braces moved one column left (9 to 11), clear of the
+    incubator at 12. The left brace is mostly behind the nest boxes, at the smallest coop too.
+  - **Night:** the glass has the lamps' soft halo while an egg is in. Drawing only: it lifts no
+    light pool, so the box itself stays in the dark colours and the halo looks pink.
+  - Review image: `art-source/build/review/n2g-incubator.png`, its game pictures from
+    `farm-interior-look.mjs <out dir> incubator`.
+- **N1e, the net tub and the in-game look (2026-12-21):** `net-post` is gone; `net-tub` 16x32 stands on
+  the same tiles: a landing net in a stave tub, its bag over the rim, one cork float (`hand_fisher.py`).
+  Only that sheet cell changed. Review: `art-source/build/review/n1e-fisher-ingame.png`, from
+  `scripts/playtest/fisher-interior-look.mjs`.
+  - **Holds in game:** the ladder up (Action at its foot, with the hearts) and back, the solid tiles,
+    lamp and window light, no placeholder pictures.
+  - **Open, every room plan:** the built-ins are painted into the ground picture, so anyone behind a
+    counter or chest is drawn standing on it (Rushie at his counter, the general store too). The
+    space outside the walls is near-black beside the rooms and pure black further out, with a visible edge.
+  - **Open, the hut:** Rushie's bed mark is on the shop floor at 2,6, not in the loft; by night the
+    ladder, rods, counter and net are nearly dark, as the only lamp stands on the right.
+- **N1f, the forest farmstead (2026-12-21):** map `forest-farmstead` draws with the Brimmer set, layout
+  unchanged: Dilly's bedroom (`wallpaper-daisy` with `floor-birch`), living room, kitchen, pantry and shop
+  are rounded burrow rooms, the animal pen is the oak byre. Not yet seen in a browser. Review:
+  `art-source/build/review/n1f-farmstead.png` (`review_n1f.py`).
+  - **Pieces**, drawn once from hand coordinates (`hand_farmstead.py`, packed by `export.py` `FARMSTEAD`;
+    no existing cell changed): `keepers-counter` 80x32 (a measure of feed, a scoop, a brass bell),
+    `halter-rack` 48x48 (collars with bells, a rope, pails, a brush), `feed-sacks` 48x48, `hay-barrow`
+    32x48, `egg-basket` 32x32, `pump-trough` 48x32, `milk-churns` 32x32, `keepers-hearth` 48x48 (unlit),
+    `byre-sill` 16x32 (flat). Dropped after a try at 1x: a scoop with a hand bell, an open peg frame, feed
+    bins, corded bales, a tray of eggs, an oak tub, loose pails, a square stone hearth.
+  - **Byre:** a third look `y` in the Brimmer set wears the barn's strips and cobbles (`int-farm-*`); the
+    floor mix `knight` lays the cobbles as `farm-interior.ts` does. Oak posts and braces in three bays, hay
+    stores and one trough run. The join to the shop is an oak post over an oak sill.
+  - **Judgement calls:** three round windows (bedroom, living room, shop) against two outside, as the
+    shop is the room behind the red door. The pen has no window: the outside byre is an open front. The
+    trough hay is painted and does not follow any feeding.
+  - **Fisher's hut:** a wall lamp at column 3 for the dark left half of the shop.
+  - `check_hung.py` covers the farmstead and passes.
+- **N1g, the farmstead's hand draw round (2026-12-21):** the review fixes for N1f; map, collision and spots
+  unchanged, not yet seen in a browser. Review: `art-source/build/review/n1g-farmstead.png` (`review_n1g.py`,
+  with before and after).
+  - **Side wall passages:** a passage takes an optional `blind` in `interior-rooms.json`: the wall above it is
+    wall top, with no face of its own. That face showed as a sliver between two rims: the white curl at the
+    living room's right end, the slats over the byre opening. Only the farmstead's four side passages use it;
+    the picks of every other room plan are identical to before. Others may show the same sliver.
+  - **Byre opening:** `byre-sill` is now three worn doorstep stones level with both floors, over the whole
+    opening; `byre-post` 16x32 ends the wall above it.
+  - **Hearth:** `hearth-bench` 32x16, a low oak bench with a red cushion, stands on the settle's two solid
+    tiles, so the row before the hearth is clear floor. The kettle has a lit rim and handle.
+  - **Redrawn:** `hay-barrow`, the halters, bells and rope of `halter-rack`, the feed measure of
+    `keepers-counter` (scoop in the grain), `egg-basket` and `milk-churns` smaller.
+  - **New:** `dairy-shelf` 32x32 (cheeses, butter, crocks) for the shop's two pantry shelves, `hay-trusses`
+    32x48 for the second hay store, `straw-drift` 48x32 for one straw bed. The `int-farm-*` pieces are unchanged.
+- **N3a, the forge map (2026-12-21):** `forge.json` is the approved plan
+  (`scripts/interiors/tmj-to-map.mjs forge`), 20 by 21 with 3 row top walls; map and rules only,
+  no drawing. The outside door is narrowed to 1 tile (the west one, as before), and the `stage`
+  layer is kept.
+  - The old workshop and counter layout moved 5 rows down as one block, so every counter,
+    service, forge spot and stage place is at the same column, 5 rows lower. `bed-forge` moved
+    from 2,8 to 3,4 in the nook.
+  - New: `spot-home-cook` (6,4), `spot-home-sit` (7,5) and the 2 wide gate `door-gated-korvi`
+    (5 and 6,9; `korvi` in `gates.json`, 2 hearts). Korvi's `home` stops (6:30 and 20:00) now
+    resolve to the nook's sitting spot, not the stock spot.
+  - Aisle exceptions: the old strips, moved, and three corners of the nook.
+  - Not touched: `src/scenes/interior-plans.ts` (nothing imports it; it still holds the old
+    forge rows).
+- **N3b, the forge inside (2026-12-21):** map `forge` draws with the dwarf set; map, collision and spots
+  unchanged, not yet seen in a browser. Review: `art-source/build/review/n3b-forge.png` (`review_n3b.py`;
+  `n3b-designs.png` shows both designs of the main pieces in place).
+  - **Shell** (`dwarf/seed_forge.py`): `face-rock-0` to `-5`, one wall of boulders as on the outside's slope,
+    cut in six strips that go in order; `face-join-l`, dressed stone broken off against the rock;
+    `rough-a` to `-d`, a worn floor of uneven slabs. Two new looks in the dwarf set: `r` (rock, no
+    pilasters) for the workshop and `n` (rock, vaulted and rounded) for the nook. The shop keeps the
+    library's dressed stone, pilasters and flags. The nook's own covering is `floor-rune`, used by nobody else.
+  - **Pieces** (`dwarf/hand_forge.py`, packed by `export.py dwarf`, no existing cell changed): `furnace` 48x64
+    and `furnace-lit` (stepped hood, the outside's diamond keystone, bellows), `anvil-block`, `smith-bench`
+    and `ingot-stack` 32x32, `coal-bunker` and `nook-table` 16x40, `quench-trough` 16x32, `tool-wall` 64x40,
+    `ore-bins` and `smith-counter` 64x32, `arms-display` and `bed-korvi` 32x48, and two flat mats,
+    `mat-worn` 48x32 and `mat-worn-long` 64x32. The bed is the approved stone bed with a slate blue blanket.
+  - **Reused:** the brass pilaster lamp (two, at the nook's opening), the dwarf wall lamp, iron shelf, stove,
+    larder, kitchen counter, moss plant and `forged-rug-0`.
+  - **Dropped designs:** a sheet iron hood over an open coal table (too near the village smithy's forge),
+    tools on a bare rail (lost against the wall), oak ore bins, the library's counter (too fine), a mail
+    shirt on a post (reads as a person), the village smithy's anvil on its log.
+  - **Judgement calls:** no windows, as the outside shows none. The furnace is in the set's `lamps`, so it
+    is lit as the hearths are, with the stone hearth's radius of 4. The rock join stands left of the
+    furnace, where the mason's work ends. The wall over the side passage uses `blind` (N1g).
+- **N3c, the forge's hand draw round (2026-12-21):** the review fixes for N3b; map, collision and spots
+  unchanged, not yet seen in a browser. Review: `art-source/build/review/n3c-forge.png` (`review_n3c.py`, with
+  before and after).
+  - **Lamps:** the two brass lamps at the nook's opening are gone (they straddled its rim). Two dwarf wall
+    lamps hang over the ore bins instead, the only shop wall with clear space; same radius of 2, so the
+    counter side is dimmer after dark.
+  - **Redrawn:** `quench-trough` (thick lip, water let in, tongs across, steam), `nook-table` (shallow top,
+    front edge, block legs, only candle and mug), `smith-bench` (leg vice, scarred top, hammer), `bed-korvi`
+    (its own picture now: a recess in the rough rock; the approved stone bed is untouched), and
+    `mat-worn-long` (woven, hem, fringe, three diamonds, trodden threads).
+  - **Dropped:** `mat-worn`. The workshop has plain floor there.
+  - **Nook passage:** the shop's square flags run up to `nook-sill` 32x16, two flat doorstep stones, where the
+    carved floor begins.
+  - **Shell:** no dark slab in the edge the four `rough` blocks share (it made the 3 tile grid), and none at all
+    in `b` and `d`. The boulders lean, with slanting fissures and some joints closed. `face-join-l` breaks off
+    in clear steps and has lost the cut boss that read as a keyhole.
+  - **Small:** lit facets on the coal, an outlined top course on the furnace, a dark ledge on `tool-wall` behind
+    Korvi's head, a larger hammer on the anvil.
+  - **New:** `first-hammer` 16x32 (hung), Korvi's first hammer on a red cord over her shelf. A proposal: no note
+    names a personal thing of hers, only that she is generous with fire (note 90) and shows an alloy (note 62).
+  - **Open:** the game draws no leaf on any gated doorway: `gateShut` only blocks the step and gives the line.
+    So this opening looks the same shut and open, as the library's does.
+- **F1, people among the furniture (2026-12-21):** drawing faults of every furnished interior; no map,
+  collision, placement or art changed.
+  - **Depth:** the standing built-ins of a room plan are images sorted by their foot row, so people
+    pass behind and in front of them. `src/content/room-pieces.json` gives each built-in its class
+    (`floor`, `wall`, `top`, `standing`); a name in no list is an error, so a new piece needs a line
+    there. Rugs and wall pieces stay in the ground picture. Light, night glass and hung lamps that
+    fall on a standing piece are drawn again on it, cut to its shape (`src/core/room-pieces.ts`,
+    `src/scenes/room-pieces-draw.ts`), so an empty room looks as before.
+  - **Outside the walls:** the camera's background is the warm near-black in every interior drawn in
+    an art set, the farm house, cellar and hall too, and in the heart events played there.
+  - **Name tags:** in a map with a room plan, the barn and the coop, the tags of drawn counters,
+    troughs and inner doors hide, and the way out's "Door" shows only near the player.
+  - **Rushie's bed** is `bed-fisher` in the loft (`fisher-loft/bed-fisher` in `villagers.json`). He is
+    in the hut until 21:30 and then in the loft, without a walk up the ladder.
+  - **Open:** the hall's six plaque marks (`drawPlaqueMarks`) are drawn on every map, not only in the
+    hall; in the general store and the farmstead they show on a wall.
+  - Review image: `art-source/build/review/f1-interior-depth.png`
+    (`scripts/playtest/interior-depth-look.mjs`).
+- **N3d, the mine's entrance hall (2026-12-21):** map `mine` draws with the dwarf set; map, collision, spots
+  and `stage` layer unchanged, the mine floors and Maren's room untouched, not yet seen in a browser. Review:
+  `art-source/build/review/n3d-mine-hall.png` (`review_n3d.py`, with both designs of each main piece in place).
+  - **Shell:** the forge's look `r`. Dressed stone (columns 1 to 7) stops at `face-join-l`, bare rock beyond it;
+    `prop-set` 48x48, a timber prop on a stone foot with a beam into the corner, stands at the join and carries
+    the rock end. No windows, no pilasters.
+  - **Pieces** (`dwarf/hand_mine.py`, packed by `export.py dwarf`, no existing cell changed), one for each thing
+    the map already held: `mine-lift` 32x64 (an iron cage in a shaft under the portal's white teeth and
+    diamond), `mine-stairs` 32x48 (the way down), `trainer-bench` 32x48 (the three starter weapons, the box of
+    lost things), `ore-cart` 16x32 (the ore bin), `slayer-board` 16x32 (the wall list, over the open tile it is
+    read from), `practice-dummy` 16x32. Also `pick-peg` 16x32 (hung) and the approved dwarf wall lamp, twice.
+  - **Flat:** `rail-run` 32x80, from the way out to the cart; `side-sill` 16x16, the step to Maren's room;
+    `floor-slab-a` and `-b` 32x16, over two crossings of joints that all four `rough` blocks share and that
+    showed every 3 tiles.
+  - **Dropped designs:** a timber headframe with a wheel (reads as a well), a ladder in a round shaft (the map
+    says stairs), a tub of swords with a buckler (hides the three weapons), an oak ore tub (lost among the
+    timber), a slate with chalk tallies, a rope wound post (does not read as a dummy).
+  - **Judgement calls:** the ore bin is the cart, so what is sold leaves on the rails. The side doorway is a
+    `floorExits` cell with a `blind` wall above it (N1g). The name tags of the drawn pieces hide, as F1 does.
+  - **Open:** Maren's sparring stop stays where it was, some tiles from the dummy. The lamps (radius 2) leave the
+    stairs and the lower floor dim after dark.

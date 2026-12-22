@@ -12,6 +12,7 @@ import { bodyFrame, type BodyDir } from "../core/body";
 import { PLAYER_ORIGIN_Y } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { sortDepth } from "./depth";
+import { lyingDepth } from "./room-pieces-draw";
 import { FollowShadow } from "./shadows";
 import { DEV_SPEED, PLAYER, TICK_MINUTES, TICK_MS } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
@@ -198,13 +199,15 @@ export function syncVillagers(
     // Placeholder lying pose (note 80 "Bedtime"): the one-frame sprite turned on its side, its
     // lower edge on the bed tile's floor. Standing again undoes it.
     const lying = v.lying === true;
-    if (lying !== (s.box.angle !== 0))
+    if (lying !== (s.box.angle !== 0)) {
       s.box
         .setOrigin(0.5, lying ? 0.5 : PLAYER_ORIGIN_Y)
         .setAngle(lying ? 90 : 0);
+      if (lying) s.box.setDepth(lyingDepth(farm, farm.mapId, v.x, v.y));
+    }
     if (lying) {
       s.box.setFrame(VILLAGER_IDLE_FRAME);
-      s.box.setPosition(px, py - s.box.width / 2).setDepth(sortDepth(py));
+      s.box.setPosition(px, py - s.box.width / 2);
       s.tag.setPosition(px, py - 13);
       continue;
     }

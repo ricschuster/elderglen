@@ -67,6 +67,42 @@ describe("gate rules", () => {
     expect(count).toBeGreaterThan(15);
   });
 
+  it("Korvi's nook is shut under 2 hearts and open at 2 (note 142)", () => {
+    const forge = maps.get("forge");
+    const gate = forge.gates.find((g) => g.id === "door-gated-korvi")!;
+    const rule = parseGate(gate.rule)!;
+    expect(gateOpen("forge", rule, () => 1)).toBe(false);
+    expect(gateOpen("forge", rule, (id) => (id === "korvi" ? 2 : 0))).toBe(
+      true,
+    );
+    // With the gate shut the nook marks are cut off, and the counters are not.
+    const seen = new Set<string>();
+    const todo: { x: number; y: number }[] = [forge.entry("door")!];
+    while (todo.length) {
+      const { x, y } = todo.pop()!;
+      if (seen.has(`${x},${y}`) || forge.isBlocked(x, y) || forge.gateAt(x, y))
+        continue;
+      seen.add(`${x},${y}`);
+      for (const [dx, dy] of [
+        [0, 1],
+        [0, -1],
+        [1, 0],
+        [-1, 0],
+      ] as const)
+        todo.push({ x: x + dx, y: y + dy });
+    }
+    const open = forge.reachable(forge.entry("door")!);
+    for (const m of maps.marksWith("forge", new Set()).marks) {
+      const at = `${m.x},${m.y}`;
+      if (["bed-forge", "spot-home-cook", "spot-home-sit"].includes(m.name)) {
+        expect(open.has(at), m.name).toBe(true);
+        expect(seen.has(at), m.name).toBe(false);
+      } else if (m.name.startsWith("spot-")) {
+        expect(seen.has(at), m.name).toBe(true);
+      }
+    }
+  });
+
   it("a gate tile is found by position", () => {
     const store = maps.get("general-store")!;
     const g = store.gates.find((x) => x.id === "door-gated-parents")!;

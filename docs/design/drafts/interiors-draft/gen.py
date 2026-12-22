@@ -37,6 +37,7 @@ class Plan:
         self.name, self.title = name, title
         self.cells = {}   # (x, y) -> plan char
         self.marks = []   # (name, x, y)
+        self.top_rows = 2  # wall rows above a floor; 3 since note 133 ruling 1
 
     def floor(self, x0, y0, x1, y1, ch="."):
         for y in range(y0, y1 + 1):
@@ -76,7 +77,7 @@ class Plan:
     def build(self):
         xs = [p[0] for p in self.cells]
         ys = [p[1] for p in self.cells]
-        ox, oy = min(xs) - 1, min(ys) - 2
+        ox, oy = min(xs) - 1, min(ys) - self.top_rows
         w, h = max(xs) - ox + 2, max(ys) - oy + 2
         grid = [[" "] * w for _ in range(h)]
         for (x, y), ch in self.cells.items():
@@ -89,7 +90,7 @@ class Plan:
                     if p not in self.cells:
                         walls.add(p)
             if (x, y - 1) not in self.cells:
-                walls.add((x, y - 2))
+                walls.update((x, y - k) for k in range(2, self.top_rows + 1))
         for (x, y) in walls:
             if (x, y) not in self.cells:
                 grid[y - oy][x - ox] = "#"
