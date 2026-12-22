@@ -256,6 +256,17 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   15. **Done:** longer stalks on `straw-2` and `straw-few` (`straw-bed` is unchanged).
   16. **Done in the key frame:** one shadow under the whole trough run. The later game package needs
       the same, and must alternate the two hay middles.
+- **N2e, the last hand round on three farm pieces (2026-12-21):** `nest-boxes`, `perch` and the
+  footing of all seven `face-*` strips, new designs in `hand_farm.py`. Sizes, names, placements and
+  maps are unchanged. Review: `art-source/build/review/n2e-keyframe-barn.png` and
+  `n2e-before-after.png`.
+  1. **`nest-boxes`:** two wide boxes on legs under a sloping lid, a round straw nest in each behind
+     a dark front board, stalks hanging over. The hollow is mid straw: a dark one read as an eye.
+     Dropped: an open box without a lid, baskets on a bench, three narrow boxes.
+  2. **`perch`:** two rails leaning on the wall, three round poles of one length with sawn ends, straw
+     below. Dropped: upright rails, two poles on forked posts, bent branches.
+  3. **Footing:** uneven fieldstone in four variants, some stones two courses tall. Columns 0 and 15
+     are the same in all, and `hand_farm.py` checks every pair of strips.
 - **N1d, the fisher hand draw round (2026-12-21):** the N1c findings, drawn in `hand_fisher.py`.
   Sizes, names and room plans are unchanged; only the 7 fisher sheet cells changed. Review:
   `art-source/build/review/n1d-fisher.png` (`review_n1d.py`).
