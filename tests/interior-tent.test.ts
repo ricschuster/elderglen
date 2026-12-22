@@ -59,15 +59,19 @@ describe("Marl's tent (note 142 N6b)", () => {
     }
   });
 
-  it("has one lantern that reaches the bed and the table, and no window", () => {
+  it("has one lantern that reaches the bed and the table, a candle at the way out and no window", () => {
     const lamps = lampBuiltins(plan, set, () => undefined);
-    expect(lamps.map((l) => l.name)).toEqual(["tent-lantern"]);
+    expect(lamps.map((l) => l.name)).toEqual(["tent-lantern", "flap-candle"]);
     const { light, radius } = lamps[0]!;
     for (const [x, y] of [
       [1, 7],
       [10, 7],
     ] as const)
       expect(Math.hypot(light.x - x, light.y - y)).toBeLessThan(radius);
+    const door = lamps[1]!;
+    expect(Math.hypot(door.light.x - 5, door.light.y - 11)).toBeLessThan(
+      door.radius,
+    );
     expect(windowBuiltins(plan)).toEqual([]);
   });
 

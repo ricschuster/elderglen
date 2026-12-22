@@ -8,7 +8,7 @@ earth floor are one picture, so the peak and the slanting back can run across th
 repeats (`shell` in `interior-rooms.json`). Light from the upper left.
 
     shell         tent-shell 192x208 (the map's size)
-    on the wall   tent-lantern 16x32 (from the ridge, lit by day too)
+    on the wall   tent-lantern 16x32 (from the ridge) and flap-candle 16x24 (by the way out), lit by day too
     standing      bed-marl 32x40, tool-crate 16x32, chisel-stand 16x32, named-stones 32x40, tent-stove 16x64
                   (its pipe through the canvas), tent-crocks 16x32, tent-table 32x32
     flat          rug-marl 32x32
@@ -26,7 +26,7 @@ _s.loader.exec_module(hn)
 hf, hm, px, I, O, R, OB, new, egg, rows, disc = (hn.hf, hn.hm, hn.px, hn.I, hn.O, hn.R, hn.OB, hn.new, hn.egg, hn.rows,
                                                  hn.disc)
 K, SI, AM, GD, SD, CL, CR, WO, LW, SG = hn.K, hn.SI, hn.AM, hn.GD, hn.SD, hn.CL, hn.CR, hn.WO, hn.LW, hn.SG
-timber, put = hn.timber, hn.put
+timber, put, lump = hn.timber, hn.put, hn.lump
 VOID = I("void", 0)
 EARTH, PALE, DIM = CR(1), I("bark", 4), I("timber", 2)
 W, H = 192, 208
@@ -89,6 +89,14 @@ class Wall:
 STONES = [9, 6, 11, 7, 8, 12, 6, 9, 7, 10, 8, 6, 11, 9, 7]
 TONES = [3, 2, 3, 3, 2, 3, 2, 3, 3, 3, 2, 3, 3, 2, 3]
 SEAMS = [(24, 3), (47, -2), (69, 2), (122, -2), (146, 3), (169, -2)]
+
+
+# where he walks, every four rows (y, left, right): in at the door, past the rug to the bed, and up to the shelf and the stove
+PATH = [(60, 78, 104), (64, 74, 116), (68, 72, 126), (72, 74, 130), (76, 78, 134), (80, 82, 142), (84, 84, 142), (88, 82, 136),
+        (92, 76, 130), (96, 66, 126), (100, 56, 124), (104, 50, 126), (108, 50, 134), (112, 52, 140), (116, 56, 142), (120, 60, 140),
+        (124, 66, 134), (128, 70, 126), (132, 74, 122), (136, 78, 118), (140, 80, 114), (144, 83, 112), (148, 85, 110),
+        (152, 86, 109), (156, 85, 108), (160, 85, 108), (164, 84, 106), (168, 83, 104), (172, 82, 98)]
+PATH_EDGE = [0, 1, 2, 1, 0, 1, 1]  # how far each three rows of it draw in
 
 
 def tent_shell():
@@ -161,8 +169,8 @@ def tent_shell():
                 a[y, x] = CR(2) if a[y, x] != CR(2) else CR(1)
                 if 2 < j < n - 5:
                     a[y, x + 1] = a[y, x]
-    # a stitched patch on the right
-    x, y = 156, 62
+    # a stitched patch on the right, clear of the crocks and the stove's pipe
+    x, y = 163, 59
     R(a, x, y, x + 9, y + 11, CR(1))
     R(a, x + 1, y + 1, x + 8, y + 10, CR(3))
     a[y + 1, x + 1:x + 7] = CR(4)
@@ -211,9 +219,11 @@ def tent_shell():
         a[y, 92:95] = CR(4)
     # ---- the floor: trodden earth, paler where he walks, flat stones let in here and there
     a[floor] = EARTH
-    for cx, cy, rx, ry in ((94, 117, 50, 25), (95, 158, 13, 18), (120, 84, 16, 14)):
-        blob = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 + .16 * np.sin(xx / 5.0 + yy / 3.0) <= 1
-        a[blob & floor] = PALE
+    for (y, l0, r0), (_, l1, r1) in zip(PATH, PATH[1:]):
+        for q in range(4):
+            k = PATH_EDGE[(y + q) // 3 % 7]
+            a[y + q, l0 + (l1 - l0) * q // 4 + k:r0 + (r1 - r0) * q // 4 - PATH_EDGE[(y + q + 7) // 3 % 7]] = PALE
+    a[~floor & (a == PALE) & (yy >= 60)] = K(1)
     for x, y, n in ((40, 92, 5), (74, 72, 6), (118, 68, 4), (150, 100, 5), (66, 140, 6), (126, 139, 5), (164, 137, 5),
                     (22, 104, 4), (99, 90, 5), (60, 100, 5)):  # scuffs, short and flat
         a[y, x:x + n] = DIM
@@ -292,24 +302,28 @@ def bed_marl():
 
 # ---------------------------------------------------------------- tool-crate 16x32
 def tool_crate():
-    """An open slatted crate: his mallet and iron square standing in it."""
+    """A low slatted crate, seen into from above: his mallet and iron square lie in it. All of it keeps below the foot of
+    the bed that stands right behind."""
     a = new(16, 32)
-    R(a, 8, 12, 11, 20, O)  # the mallet's haft
-    a[13:20, 9], a[13:20, 10] = SD(6), SD(4)
-    OB(a, 5, 7, 14, 13, SD, 4)
-    R(a, 6, 8, 13, 8, SD(6))
-    a[9:13, 8] = a[9:13, 12] = SD(3)
-    R(a, 2, 11, 4, 20, O)  # the square, iron
-    a[12:20, 3] = SI(4)
     OB(a, 0, 16, 15, 31, SD, 4)
-    a[17, 1:15] = SD(6)
-    for y in (21, 26):
-        a[y, 1:15] = O
-        a[y + 1, 1:15] = SD(5)
+    R(a, 1, 17, 14, 23, SD(0))  # the inside
+    a[17, 1:15] = SD(3)
+    a[18, 1:6] = a[18:20, 1] = SI(4)  # the square, its short arm down
+    R(a, 1, 21, 6, 21, SD(6))  # the mallet: haft to the left, a heavy head
+    R(a, 1, 22, 6, 22, SD(4))
+    R(a, 6, 17, 14, 23, O)
+    R(a, 7, 18, 14, 22, SD(4))
+    a[18, 7:15] = SD(6)
+    a[19:23, 7] = SD(5)
+    a[22, 8:15] = SD(3)
+    a[24, 0:16] = O  # the front, two slats
+    for y in (25, 28):
+        a[y, 1:15], a[y + 1, 1:15] = SD(6), SD(5)
+    a[27, 1:15] = O
+    a[30, 1:15] = SD(4)
     for x in (2, 12):
-        R(a, x, 17, x + 1, 30, SD(3))
-        a[17:31, x] = SD(5)
-        a[19, x] = a[24, x] = a[29, x] = SI(4)
+        a[25:31, x], a[25:31, x + 1] = SD(5), SD(3)
+        a[26, x] = a[29, x] = SI(4)
     return a
 
 
@@ -430,7 +444,7 @@ def tent_stove():
 
 # ---------------------------------------------------------------- tent-crocks 16x32
 def tent_crocks():
-    """What he cooks from: two stone crocks on a crate, split wood in it."""
+    """What he cooks from: two stone crocks on a crate, three billets of wood in it."""
     a = new(16, 32)
     egg(a, 5, 11, 4.6, 5, WO, 4)
     R(a, 1, 5, 8, 7, O)
@@ -442,9 +456,9 @@ def tent_crocks():
     OB(a, 0, 15, 15, 31, SD, 4)
     a[16, 1:15] = SD(6)
     R(a, 2, 19, 13, 29, O)
-    for x, y in ((4, 26), (11, 26), (7.5, 21)):  # the split ends
-        egg(a, x, y, 3.6, 3.6, SD, 5)
-        a[int(y), int(x):int(x) + 2] = SD(3)
+    for x, y in ((2, 24), (8, 24), (5, 19)):  # small billets, end on
+        lump(a, x, y, [(1, 4), (0, 5), (0, 5), (0, 5), (0, 5), (1, 4)], SD, 5)
+        a[y + 2:y + 4, x + 2] = a[y + 3, x + 3] = SD(3)
     return a
 
 
@@ -482,20 +496,26 @@ def tent_table():
 
 # ---------------------------------------------------------------- rug-marl 32x32 (flat)
 def rug_marl():
-    """Felt in undyed grey, laid out as a dressed wall seen flat: courses of blocks, one of them rust."""
+    """A thick rust felt with grey ends, quilted by hand: cream running stitch lays out a dressed wall on it, and one block
+    is filled in lighter. Thread on cloth, not joints between stones."""
     a = new(32, 32)
-    R(a, 0, 0, 31, 31, WO(0))
-    R(a, 1, 1, 30, 30, AM(0))
-    R(a, 2, 2, 29, 29, AM(1))
-    R(a, 4, 4, 27, 27, WO(1))
-    courses = [(5, 5, ((5, 11), (13, 20), (22, 26))), (11, 5, ((5, 8), (10, 17), (19, 26))),
-               (17, 4, ((5, 12), (14, 21), (23, 26))), (22, 5, ((5, 8), (10, 18), (20, 26)))]
-    for y, h, bs in courses:
-        for x0, x1 in bs:
-            c = AM if (x0, y) == (10, 11) else WO
-            R(a, x0, y, x1, y + h - 1, c(2 if c is AM else 4))
-            a[y, x0:x1 + 1] = c(3 if c is AM else 5)
-            a[y + h - 1, x0:x1 + 1] = c(1 if c is AM else 3)
+    R(a, 1, 0, 30, 31, AM(0))
+    R(a, 2, 1, 29, 30, AM(1))
+    for y0, y1 in ((1, 3), (28, 30)):  # the grey ends, turned over and sewn
+        R(a, 2, y0, 29, y1, WO(4))
+        a[y0, 2:30] = WO(5)
+        a[y1, 2:30] = WO(3)
+    R(a, 2, 4, 29, 27, AM(1))
+    a[4, 2:30] = a[4:28, 2] = AM(2)  # the pile catches the light
+    R(a, 8, 13, 18, 18, AM(2))  # the one block, let in, of a lighter wool
+    a[13, 8:19] = AM(3)
+    for y in (12, 19):  # the courses: long stitches with short gaps
+        for x in range(5, 28, 4):
+            a[y, x:x + 3] = CR(3)
+    for x, y0 in ((13, 6), (23, 6), (7, 13), (19, 13), (12, 20), (22, 20)):  # the joints, two stitches each
+        a[y0:y0 + 2, x] = a[y0 + 3:y0 + 5, x] = CR(3)
+    for x in (2, 6, 10, 14, 18, 22, 26, 29):  # tufts at both ends
+        a[0, x] = a[31, x] = WO(4)
     return a
 
 
@@ -512,9 +532,18 @@ def tent_lantern():
     return a
 
 
+# ---------------------------------------------------------------- flap-candle 16x24
+def flap_candle():
+    """A candle in a small iron cage, hung from a peg in the rolled flap by the way out."""
+    a = new(16, 24)
+    put(a, 3, 2, ["OOOO......", "O65OOOO...", "O43aeecO..", "OOOOOOcO..", ".....OcO..", "....OOOOO.", "...OOdcbOO", "...OeZqZcO", "...OdZYZbO",
+                  "...OdZXZbO", "...OdqppbO", "...OdqpobO", "...OOOOOOO", "....OdcbO.", ".....OOO.."])
+    return a
+
+
 PIECES = {"named-stones": named_stones, "chisel-stand": chisel_stand, "tool-crate": tool_crate, "bed-marl": bed_marl,
           "tent-stove": tent_stove, "tent-crocks": tent_crocks, "tent-table": tent_table, "rug-marl": rug_marl,
-          "tent-lantern": tent_lantern, "tent-shell": tent_shell}
+          "tent-lantern": tent_lantern, "flap-candle": flap_candle, "tent-shell": tent_shell}
 NAMES = list(PIECES)
 
 

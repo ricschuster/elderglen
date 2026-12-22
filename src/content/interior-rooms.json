@@ -294,7 +294,8 @@
       "prefix": "int-tent-",
       "lamps": {},
       "pools": {
-        "tent-lantern": { "radius": 8, "dx": 0, "dy": 2 }
+        "tent-lantern": { "radius": 8, "dx": 0, "dy": 2 },
+        "flap-candle": { "radius": 5, "dx": -0.7, "dy": 0.8 }
       },
       "looks": {},
       "blocks": [],
@@ -2246,6 +2247,7 @@
         ["rug-marl", 5, 7],
         ["tent-lantern", 5.5, 1],
         ["named-stones", 5, 3],
+        ["flap-candle", 7, 9],
         ["chisel-stand", 3, 4],
         ["tent-stove", 8, 4],
         ["tent-crocks", 9, 5],
