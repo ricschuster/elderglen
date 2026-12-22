@@ -1,40 +1,97 @@
 {
   "lines": {
-    "marl_2_a": "PLACEHOLDER TEXT. Cracks a stone, names the vein.",
-    "marl_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "marl_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "marl_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "marl_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "marl_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "marl_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "marl_6_a": "PLACEHOLDER TEXT. Hums while checking the bridge, tells its history.",
-    "marl_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "marl_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "marl_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "marl_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "marl_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "marl_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "marl_4_a": "PLACEHOLDER TEXT. Marl, scene for 4 hearts. The story comes with the voice sheet.",
-    "marl_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "marl_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "marl_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "marl_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "marl_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "marl_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "marl_8_a": "PLACEHOLDER TEXT. Marl, scene for 8 hearts. The story comes with the voice sheet.",
-    "marl_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "marl_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "marl_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "marl_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "marl_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "marl_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "marl_10_a": "PLACEHOLDER TEXT. Marl, scene for 10 hearts. The story comes with the voice sheet.",
-    "marl_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "marl_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "marl_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "marl_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "marl_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "marl_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "marl_2_01": "Shh.",
+    "marl_2_02": "Not you. Him.",
+    "marl_2_03": "He wants to open. He's deciding where.",
+    "marl_2_04": "There.",
+    "marl_2_ans1": "How did you know?",
+    "marl_2_ans2": "What if you had missed?",
+    "marl_2_05": "Didn't.",
+    "marl_2_06": "He did.",
+    "marl_2_07": "Did, once. That's him, by the tent.",
+    "marl_2_08": "We're civil.",
+    "marl_2_09": "See the white in it. See it turn. My aunt had an elbow like that.",
+    "marl_2_10": "So that's Aunt Cobble's Elbow. It wants a name, or you're only taking.",
+    "marl_2_11": "Half's yours. You stood still for it.",
+    "marl_2_12": "No.",
+    "marl_2_13": "That one's just a rock.",
+    "marl_4_01": "Up in the morning. Down at night. It keeps my hands honest.",
+    "marl_4_02": "Last one's by your foot.",
+    "marl_4_03": "So.",
+    "marl_4_ans1": "I am sorry!",
+    "marl_4_ans2": "Let me do it over.",
+    "marl_4_04": "What for? It was coming down tonight.",
+    "marl_4_05": "It's only early.",
+    "marl_4_06": "Mostly they say sorry.",
+    "marl_4_07": "That's better.",
+    "marl_4_08": "It wasn't the stone. You let go too soon. They like to be held a bit, after.",
+    "marl_4_09": "Hold it.",
+    "marl_4_10": "Now. Slowly.",
+    "marl_4_11": "That's up.",
+    "marl_4_12": "Eat. Hot quartz and honey. The stone keeps it warm. You don't eat the stone.",
+    "marl_4_13": "Some do.",
+    "marl_4_14": "I'll have it down by dark.",
+    "marl_4_15": "Or tomorrow.",
+    "marl_6_01": "Mm. Mm-mm, mm.",
+    "marl_6_02": "Mm-mm. Mm, mm, mm.",
+    "marl_6_03": "They sit in the weather. I turn them, so it's the same weather all round.",
+    "marl_6_04": "Mm, mm. Mm-mm.",
+    "marl_6_ans1": "Does it have words?",
+    "marl_6_ans2": "Do not stop.",
+    "marl_6_05": "Words.",
+    "marl_6_06": "Nobody asks for the words.",
+    "marl_6_07": "Can't. There's three stones left.",
+    "marl_6_08": "There's words to it. If you were going to ask.",
+    "marl_6_09": "Set it low and set it level,\nTap it twice and let it lie.\nWater's patient. Stone is patient.\nSo was she, and so am I.",
+    "marl_6_10": "One leans left and one leans right, now,\nLean them so they cannot fall.\nEvery one holds up its neighbour.\nThat's the trick, and that is all.",
+    "marl_6_11": "Leave the last one by the doorway,\nLeave it till the guests are fed.\nSixty wait, and one is waiting.\n\"Send for us,\" the old ones said.",
+    "marl_6_12": "That last bit's a proverb. Like 'mind the step'.",
+    "marl_6_13": "Here. Gudgeon. Looks like a stone, lies like a stone. People walk straight past.",
+    "marl_6_14": "I've a good deal of time for him.",
+    "marl_6_15": "You're tapping.",
+    "marl_6_16": "My uncle caught it off my mother. He had it eleven years.",
+    "marl_8_01": "Forty-one bridges.",
+    "marl_8_02": "I go round them. Every one, every year. Clean the joints. Listen.",
+    "marl_8_03": "I've never built one.",
+    "marl_8_04": "They were all there when I came. That's the trouble with good work. It stops where it is.",
+    "marl_8_05": "That's mine. I drew it when I was young. I draw it over every winter.",
+    "marl_8_06": "It's good. I'd say if it wasn't.",
+    "marl_8_ans1": "Where would it go?",
+    "marl_8_ans2": "Then build it.",
+    "marl_8_07": "That's it. There's nowhere for it to go.",
+    "marl_8_08": "It's a good bridge. It wants a gap.",
+    "marl_8_09": "Can't. Not over nothing. That's a wall with ideas.",
+    "marl_8_10": "It wants a gap.",
+    "marl_8_11": "What? That?",
+    "marl_8_12": "That's a crack.",
+    "marl_8_13": "It's a thumb across.",
+    "marl_8_14": "One arch. Seven stones.",
+    "marl_8_15": "It could be longer.",
+    "marl_8_16": "This is the crown of the one I spoiled. Same cut. You found the gap, so it's yours.",
+    "marl_8_17": "Shh. Don't breathe.",
+    "marl_8_18": "An ant.",
+    "marl_8_19": "She's over.",
+    "marl_8_20": "She never even looked down.",
+    "marl_10_01": "I was going to say something. At your gate. Then at the inn.",
+    "marl_10_02": "Then it was winter.",
+    "marl_10_03": "I thought it'd keep. Most things do, if you lay them flat.",
+    "marl_10_04": "This doesn't.",
+    "marl_10_ans1": "I can wait.",
+    "marl_10_ans2": "Say it badly, then.",
+    "marl_10_05": "I know.",
+    "marl_10_06": "That's why. That's what it is.",
+    "marl_10_07": "It'd come out as a wall.",
+    "marl_10_08": "I can show you. It's only stones.",
+    "marl_10_09": "Stand here. Your shoulder to mine.",
+    "marl_10_10": "Now lean. More.",
+    "marl_10_11": "One, by itself, falls down. There's nothing wrong with it. It's just one.",
+    "marl_10_12": "You put two. They both go on falling. Only they never get there.",
+    "marl_10_13": "So.",
+    "marl_10_14": "There's cord in my hand. The first yard off my measuring line. It's the yard that's done the most.",
+    "marl_10_15": "It'll go round a hat.",
+    "marl_10_16": "Only, if you get up, I'll go over.",
+    "marl_10_17": "I ought to have thought of that first.",
+    "marl_10_18": "Are you warm enough?"
   },
   "events": [
     {
@@ -53,63 +110,159 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "yard_entry"
+          "who": "marl",
+          "mark": "yard_at_30_20"
         },
         {
           "cmd": "place",
-          "who": "marl",
-          "mark": "yard_centre"
+          "who": "player",
+          "mark": "yard_at_23_20"
+        },
+        {
+          "cmd": "put",
+          "prop": "s1",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "s2",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 48
+        },
+        {
+          "cmd": "pan",
+          "to": "yard_at_30_20",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "marl"
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "yard_from_23_20_to_28_20"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_2_a"
+          "line": "marl_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "marl",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 800
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_2_b"
+          "line": "marl_2_02"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_2_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.geode"
+        },
+        {
+          "cmd": "shake",
+          "ms": 160
+        },
+        {
+          "cmd": "remove",
+          "prop": "s1"
+        },
+        {
+          "cmd": "put",
+          "prop": "h1",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 10,
+          "dy": 2
+        },
+        {
+          "cmd": "put",
+          "prop": "h2",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 25
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_2_04"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "marl_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "marl_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_2_r1"
+          "line": "marl_2_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "marl",
-          "speed": 1.5
+          "line": "marl_2_06"
         },
         {
           "cmd": "jump",
@@ -117,21 +270,73 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_2_r2"
+          "line": "marl_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_2_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "marl",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "yard_from_28_20_to_29_20"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_2_c"
+          "line": "marl_2_09"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_2_10"
+        },
+        {
+          "cmd": "carry",
+          "who": "marl",
+          "prop": "h1",
+          "dx": -6,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "h1",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_2_11"
         },
         {
           "cmd": "give",
@@ -143,7 +348,41 @@
           "flag": "marl-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "marl",
+          "path": "yard_from_30_20_to_32_20_by_30_21_32_21"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_2_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_2_13"
         },
         {
           "cmd": "end"
@@ -166,63 +405,195 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "yard_entry"
+          "who": "marl",
+          "mark": "yard_at_33_20"
         },
         {
           "cmd": "place",
-          "who": "marl",
-          "mark": "yard_centre"
+          "who": "player",
+          "mark": "yard_at_23_20"
+        },
+        {
+          "cmd": "put",
+          "prop": "pa",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 7
+        },
+        {
+          "cmd": "put",
+          "prop": "pb",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 27
+        },
+        {
+          "cmd": "put",
+          "prop": "pc",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 9,
+          "dy": -6
+        },
+        {
+          "cmd": "put",
+          "prop": "pd",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 25,
+          "dy": -6
+        },
+        {
+          "cmd": "put",
+          "prop": "crown",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": -32,
+          "dy": 4
+        },
+        {
+          "cmd": "pan",
+          "to": "yard_at_30_20",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "marl"
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "yard_from_23_20_to_26_20"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_4_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "marl",
-          "emote": "smile"
+          "line": "marl_4_01"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_4_b"
+          "line": "marl_4_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "yard_from_26_20_to_28_20"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "crown",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "yard_from_28_20_to_29_20"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "crown",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 17,
+          "dy": -10
+        },
+        {
+          "cmd": "sfx",
+          "id": "world.place"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "anim",
+              "prop": "crown",
+              "anim": "slip",
+              "ms": 500
+            },
+            {
+              "cmd": "anim",
+              "prop": "pc",
+              "anim": "slip",
+              "ms": 500
+            },
+            {
+              "cmd": "anim",
+              "prop": "pd",
+              "anim": "slip",
+              "ms": 500
+            },
+            {
+              "cmd": "sfx",
+              "id": "mine.rock"
+            },
+            {
+              "cmd": "shake",
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_4_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "marl_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "marl_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_4_r1"
+          "line": "marl_4_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "marl",
-          "speed": 1.5
+          "line": "marl_4_05"
         },
         {
           "cmd": "jump",
@@ -230,21 +601,201 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_4_r2"
+          "line": "marl_4_06"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_4_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "marl",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_4_c"
+          "line": "marl_4_08"
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "remove",
+          "prop": "pa"
+        },
+        {
+          "cmd": "remove",
+          "prop": "pb"
+        },
+        {
+          "cmd": "remove",
+          "prop": "pc"
+        },
+        {
+          "cmd": "remove",
+          "prop": "pd"
+        },
+        {
+          "cmd": "remove",
+          "prop": "crown"
+        },
+        {
+          "cmd": "put",
+          "prop": "qa",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 7
+        },
+        {
+          "cmd": "put",
+          "prop": "qb",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 27
+        },
+        {
+          "cmd": "put",
+          "prop": "qc",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 9,
+          "dy": -6
+        },
+        {
+          "cmd": "put",
+          "prop": "qd",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 25,
+          "dy": -6
+        },
+        {
+          "cmd": "put",
+          "prop": "crown",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "crown",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "crown",
+          "kind": "doorstop",
+          "at": "yard_centre",
+          "dx": 17,
+          "dy": -10
+        },
+        {
+          "cmd": "sfx",
+          "id": "world.place"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_4_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_4_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "yard_from_33_20_to_30_21_by_33_21"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_4_13"
         },
         {
           "cmd": "give",
@@ -255,7 +806,22 @@
           "flag": "marl-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1600
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_4_15"
         },
         {
           "cmd": "end"
@@ -278,63 +844,171 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "bridge_entry"
+          "who": "marl",
+          "mark": "bridge_at_43_24"
         },
         {
           "cmd": "place",
-          "who": "marl",
-          "mark": "bridge_centre"
+          "who": "player",
+          "mark": "bridge_at_37_24"
+        },
+        {
+          "cmd": "put",
+          "prop": "r0",
+          "kind": "doorstop",
+          "at": "bridge_centre",
+          "dx": -32,
+          "dy": -2
+        },
+        {
+          "cmd": "put",
+          "prop": "r1",
+          "kind": "doorstop",
+          "at": "bridge_centre",
+          "dx": -16,
+          "dy": -2
+        },
+        {
+          "cmd": "put",
+          "prop": "r2",
+          "kind": "doorstop",
+          "at": "bridge_centre",
+          "dy": -2
+        },
+        {
+          "cmd": "put",
+          "prop": "r3",
+          "kind": "doorstop",
+          "at": "bridge_centre",
+          "dx": 16,
+          "dy": -2
+        },
+        {
+          "cmd": "put",
+          "prop": "r4",
+          "kind": "doorstop",
+          "at": "bridge_centre",
+          "dx": 32,
+          "dy": -2
+        },
+        {
+          "cmd": "put",
+          "prop": "r5",
+          "kind": "doorstop",
+          "at": "bridge_centre",
+          "dx": 48,
+          "dy": -2
+        },
+        {
+          "cmd": "pan",
+          "to": "bridge_at_45_24",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "marl"
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_6_a"
+          "line": "marl_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "bridge_from_37_24_to_41_24"
+        },
+        {
+          "cmd": "walk",
           "who": "marl",
-          "emote": "smile"
+          "path": "bridge_from_43_24_to_44_24"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_6_b"
+          "line": "marl_6_02"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "bridge_from_44_24_to_45_24"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "marl_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "marl_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_6_r1"
+          "line": "marl_6_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "marl",
-          "speed": 1.5
+          "line": "marl_6_06"
         },
         {
           "cmd": "jump",
@@ -342,21 +1016,122 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_6_r2"
+          "line": "marl_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "marl",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "bridge_from_41_24_to_43_24"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_6_c"
+          "line": "marl_6_09"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "bridge_from_45_24_to_46_24",
+          "ms": 450
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "bridge_from_46_24_to_47_24",
+          "ms": 450
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "bridge_from_47_24_to_44_24"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_13"
         },
         {
           "cmd": "give",
@@ -368,7 +1143,64 @@
           "flag": "marl-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_14"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "bridge_from_44_24_to_48_24"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "rub"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_6_16"
         },
         {
           "cmd": "end"
@@ -391,63 +1223,128 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "bridge_entry"
+          "who": "marl",
+          "mark": "bridge_at_46_24"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "bridge_at_38_24"
+        },
+        {
+          "cmd": "put",
+          "prop": "plan",
+          "kind": "paper",
+          "at": "bridge_centre",
+          "dx": 16,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
           "who": "marl",
-          "mark": "bridge_centre"
+          "prop": "plan",
+          "dx": -6,
+          "dy": -7
+        },
+        {
+          "cmd": "pan",
+          "to": "bridge_at_45_24",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "marl"
+          "cmd": "walk",
+          "who": "player",
+          "path": "bridge_from_38_24_to_43_24"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_a"
+          "line": "marl_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "marl",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_b"
+          "line": "marl_8_02"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "bridge_from_46_24_to_44_24"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "plan",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_05"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_06"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "marl_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "marl_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_r1"
+          "line": "marl_8_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "marl",
-          "speed": 1.5
+          "line": "marl_8_08"
         },
         {
           "cmd": "jump",
@@ -455,21 +1352,148 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_r2"
+          "line": "marl_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "marl",
+          "speed": 1.5
+        },
+        {
+          "cmd": "remove",
+          "prop": "plan"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "bridge_from_43_24_to_46_24_by_43_22_46_22"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
+        },
+        {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_c"
+          "line": "marl_8_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "bridge_from_44_24_to_45_24"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "x",
+          "kind": "spoon",
+          "at": "bridge_centre",
+          "dx": 8,
+          "dy": -13
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_15"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_16"
         },
         {
           "cmd": "give",
@@ -480,7 +1504,45 @@
           "flag": "marl-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_17"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_18"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_19"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_20"
         },
         {
           "cmd": "end"
@@ -503,63 +1565,101 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "bridge_entry"
+          "who": "marl",
+          "mark": "bridge_at_46_24"
         },
         {
           "cmd": "place",
-          "who": "marl",
-          "mark": "bridge_centre"
+          "who": "player",
+          "mark": "bridge_at_38_24"
+        },
+        {
+          "cmd": "pan",
+          "to": "bridge_at_45_24",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "marl"
+          "cmd": "walk",
+          "who": "marl",
+          "path": "bridge_from_46_24_to_48_24"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "bridge_from_48_24_to_46_24"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "bridge_from_38_24_to_43_24"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_10_a"
+          "line": "marl_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "marl",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_10_b"
+          "line": "marl_10_02"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "marl_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "marl_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_10_r1"
+          "line": "marl_10_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "marl",
-          "speed": 1.5
+          "line": "marl_10_06"
         },
         {
           "cmd": "jump",
@@ -567,21 +1667,106 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_10_r2"
+          "line": "marl_10_07"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "marl",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_10_c"
+          "line": "marl_10_09"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "bridge_from_43_24_to_45_24"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "marl"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_10"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "player",
+              "pose": "slump"
+            },
+            {
+              "cmd": "pose",
+              "who": "marl",
+              "pose": "slump"
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_14"
         },
         {
           "cmd": "give",
@@ -592,7 +1777,48 @@
           "flag": "marl-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_17"
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_10_18"
         },
         {
           "cmd": "end"
