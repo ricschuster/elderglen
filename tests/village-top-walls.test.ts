@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { mapFiles } from "../src/content/maps";
 
-// Every top wall in the thirteen village interiors is at least 3 rows (48 px) tall, as the farm
-// house's is (note 133 ruling 1, note 136 V0; the house has its own test for its layers).
+// Every top wall in the thirteen village interiors, and in the five outside the village whose plan
+// stays, is at least 3 rows (48 px) tall, as the farm house's is (note 133 ruling 1, note 136 V0,
+// note 142 N0; the house has its own test for its layers).
 
 const MAPS = [
   "general-store",
@@ -18,6 +19,11 @@ const MAPS = [
   "outpost",
   "outpost-rooms",
   "hall",
+  "fisher-hut",
+  "fisher-loft",
+  "forest-farmstead",
+  "beach-elf-house",
+  "mine",
 ];
 // Blocked ground tiles that are not floor a player stands on: the tops of the hall's tank and
 // board bays (one deep, below the great hall) and the two room scrolls set in the wall row
@@ -28,7 +34,7 @@ const SKIP: Record<string, string[]> = {
 const WALL = 7;
 const DOOR = 9;
 
-describe("village interior top walls", () => {
+describe("interior top walls", () => {
   it.each(MAPS)("%s: every floor has 3 wall rows above it", (id) => {
     const json = mapFiles[id]!;
     const W = json.width;

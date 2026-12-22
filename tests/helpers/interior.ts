@@ -485,7 +485,7 @@ const RAW_AISLE_EXCEPTIONS: Record<
 };
 
 /**
- * Rows added to the maps by note 136 V0 (3 row top walls): the rows added at the top, then each
+ * Rows added to the maps by note 136 V0 and note 142 N0 (3 row top walls): the rows added at the top, then each
  * insert as [old row, rows] in the order they were done (each row in the numbering at that point).
  * Tile and marker numbers written against the earlier maps move with `v0Row`.
  */
@@ -495,6 +495,10 @@ const V0_INSERTS: Record<string, [number, ...[number, number][]]> = {
   outpost: [1],
   "outpost-rooms": [1, [8, 1]],
   hall: [2, [14, 1], [14, 1], [10, 1]],
+  "fisher-hut": [1],
+  "fisher-loft": [1],
+  "beach-elf-house": [1],
+  "forest-farmstead": [1, [10, 1]],
 };
 
 /**

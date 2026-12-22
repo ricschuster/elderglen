@@ -62,7 +62,7 @@ else {
     s.day.clock.day = 2; // the farmstead is shut on Mondays, and day 1 is a Monday
     s.day.clock.minutes = 11 * 60;
   });
-  await bot.walkTo(9, 14);
+  await bot.walkTo(9, 16);
   await bot.face("up");
   const money0 = await state((s) => s.money);
   await p.keyboard.press("KeyX");
@@ -94,7 +94,7 @@ else {
     await p.keyboard.press("Escape");
     await sleepMs(500);
   }
-  await bot.walkTo(12, 19);
+  await bot.walkTo(12, 21);
   await bot.face("down");
   await bot.key("KeyX", 200);
   await sleepMs(900);
