@@ -1,3 +1,4 @@
+import type Phaser from "phaser";
 import {
   farmPlan,
   farmShell,
@@ -26,10 +27,13 @@ import {
   TS,
   type Shell,
 } from "../core/interior-shell";
+import { OVER, paintedOver, type PlacedPiece } from "../core/room-pieces";
 import { houseWindowFace, houseWindows } from "../core/house-windows";
 import { GROUND_LAYER, layerBase, type TiledLayer } from "../core/map";
 import { stampPlaceholder, type MapArtEnv, type MapArtPass } from "./mapart";
 import { TILES_KEY } from "./placeholder-textures";
+import { cutOnto, placedPieces } from "./room-pieces-draw";
+import { sortDepth } from "./depth";
 
 /**
  * Indoors and underground: rooms, floors, wall faces, doors, fixtures, caves and the
@@ -344,7 +348,10 @@ const roomShells = new WeakMap<
   { shell: Shell; rooms: RoomsShell }
 >();
 
-/** A map drawn by the rooms picker: two looks, coverings per room, built-ins from the plan. */
+/**
+ * A map drawn by the rooms picker: two looks, coverings per room, built-ins from the plan. Flat and
+ * wall pieces are painted here, standing ones are added as images sorted by their foot.
+ */
 function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
   const { ctx, scene, layer } = env;
   const base = layerBase(layer.name);
@@ -364,23 +371,15 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
       ? (scene.textures.get(key).getSourceImage() as HTMLImageElement)
       : undefined;
   const img = (name: string) => tex(pieceKey(set.prefix, name));
-  // The built-ins' pictures, standing on their foot cells.
-  const built = plan.builtins.map(([name, x, foot, lift, flip]) => ({
-    pic: img(name),
-    flip: flip === 1,
-    x,
-    foot,
-    lift: lift ?? 0,
-  }));
+  const pieces = placedPieces(scene, plan, set);
   if (layer.name.startsWith("fixtures")) {
     const drawn = new Set<number>();
-    for (const b of built) {
-      if (!b.pic) continue;
+    for (const b of pieces) {
       // a piece may stand on a half tile (the healer hearth): every cell it overlaps
-      const x1 = Math.ceil(b.x + b.pic.width / TS);
-      const ch = Math.ceil(b.pic.height / TS);
-      for (let y = b.foot - ch + 1; y <= b.foot; y++)
-        for (let x = Math.floor(b.x); x < x1; x++) drawn.add(y * env.width + x);
+      const x1 = Math.ceil((b.x + b.w) / TS);
+      const ch = Math.ceil(b.h / TS);
+      for (let y = b.tile.y - ch + 1; y <= b.tile.y; y++)
+        for (let x = b.tile.x; x < x1; x++) drawn.add(y * env.width + x);
     }
     stampFixtures(env, drawn);
     return;
@@ -500,16 +499,72 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
         ctx.globalAlpha = 1;
       }
     }
-  for (const b of built) {
-    if (!b.pic || !mine(Math.floor(b.x), b.foot)) continue;
-    const dy = (b.foot + 1) * TS - b.pic.height - b.lift;
+  for (const b of pieces) {
+    if (!mine(b.tile.x, b.tile.y)) continue;
+    const key = pieceKey(set.prefix, b.name);
+    if (b.sortY !== undefined) {
+      // a standing piece: people pass behind and in front of it (note 142 F1)
+      env.add(
+        scene.add
+          .image(b.x, b.y, key)
+          .setOrigin(0, 0)
+          .setFlipX(b.flip)
+          .setDepth(sortDepth(b.sortY)),
+      );
+      continue;
+    }
+    const pic = tex(key)!;
     if (b.flip) {
       // mirrored inside its own footprint: the tile x stays the left edge
       ctx.save();
-      ctx.translate(b.x * TS + b.pic.width, dy);
+      ctx.translate(b.x + b.w, b.y);
       ctx.scale(-1, 1);
-      ctx.drawImage(b.pic, 0, 0);
+      ctx.drawImage(pic, 0, 0);
       ctx.restore();
-    } else ctx.drawImage(b.pic, b.x * TS, dy);
+    } else ctx.drawImage(pic, b.x, b.y);
+  }
+  for (const { piece, on } of paintedOver(pieces)) {
+    if (!mine(on.tile.x, on.tile.y)) continue;
+    const key = (p: PlacedPiece) => pieceKey(set.prefix, p.name);
+    const cut = cutOnto(
+      scene,
+      key(piece),
+      piece,
+      piece.flip,
+      on,
+      key(on),
+      OVER.painted,
+    );
+    if (cut) env.add(cut);
   }
 }
+
+/** The colour outside the walls of an interior drawn in the art sets: the void of every set's rim swatch. */
+const VOID_COLOUR = 0x170f0b;
+
+/**
+ * Whether a map is an interior drawn in the art sets, so with their void around it and its doors
+ * and counters pictured. The other maps keep their placeholder tiles, on black.
+ */
+export function interiorDrawn(scene: Phaser.Scene, mapId: string): boolean {
+  const has = (key: string) => scene.textures.exists(key);
+  const rooms = roomsOf(mapId);
+  if (rooms) return has(`${rooms.set.prefix}rim`);
+  if (mapId === HALL_ART_MAP)
+    return has(hallRegionKey(SHARED_REGION, "ruined"));
+  if (farmPlan(mapId)) return has(`${FARM_PREFIX}doorway`);
+  const set = setOf(mapId);
+  return set !== undefined && has(`${set}rim`);
+}
+
+/** Whether a map is a furnished interior drawn in its art: a room plan, or the barn and coop. */
+export const furnishedInterior = (
+  scene: Phaser.Scene,
+  mapId: string,
+): boolean =>
+  (roomsOf(mapId) ?? farmPlan(mapId)) !== undefined &&
+  interiorDrawn(scene, mapId);
+
+/** The camera's background on a map: the interiors' void, or black. */
+export const outsideColour = (scene: Phaser.Scene, mapId: string): number =>
+  interiorDrawn(scene, mapId) ? VOID_COLOUR : 0x000000;

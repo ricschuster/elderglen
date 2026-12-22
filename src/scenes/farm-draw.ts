@@ -37,10 +37,11 @@ import Phaser from "phaser";
 import {
   roomsOf,
   windowBuiltins,
-  lampBuiltins,
   pieceKey,
   windowPatchRect,
 } from "../core/interior-rooms";
+import { OVER, type Box, type PlacedPiece } from "../core/room-pieces";
+import { cutOnto, pictureOf, placedPieces } from "./room-pieces-draw";
 import { areaOf } from "../core/areas";
 import { stageOf as fruitStageOf } from "../core/fruittrees";
 import { teaStageOf } from "../core/teabush";
@@ -284,36 +285,123 @@ function makeWindowPatch(farm: FarmScene): void {
   t.refresh();
 }
 
-/** The built-in windows of a rooms map: a day patch below each and a night picture over the glass (note 136 W3). */
-function drawRoomWindows(farm: FarmScene, ts: number): void {
+/** The lit picture of a rooms map's lamp, if a sheet has one. */
+function litKeyOf(
+  farm: FarmScene,
+  prefix: string,
+  name: string,
+): string | undefined {
+  // The set's own lit picture first (as the plain one, `art-interiors.ts`), else the furniture
+  // sheet's (a piece named by another set's full key, V6l, by its bare name there).
+  return [
+    `${pieceKey(prefix, name)}-lit`,
+    `${name.replace(/^int-[a-z]+-/, "")}-lit`,
+  ].find((k) => farm.textures.exists(k));
+}
+
+/**
+ * The light of a rooms map: a day patch below each built-in window and a night picture over its glass
+ * (note 136 W3), and the lit picture over each plain lamp while lamps burn (V5). Each lies on the
+ * ground picture, and again on the standing pieces it falls on (note 142 F1, `cutOnto`).
+ */
+function drawRoomLight(farm: FarmScene, ts: number): void {
   const rooms = roomsOf(farm.mapId);
   if (!rooms) return;
-  for (const w of windowBuiltins(rooms.plan)) {
-    const key = pieceKey(rooms.set.prefix, w.name);
-    if (!farm.textures.exists(key)) continue;
-    const pic = farm.textures.get(key).getSourceImage();
+  const { plan, set } = rooms;
+  const keep = <T extends Phaser.GameObjects.Image>(image: T): T => {
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return image;
+  };
+  const on = farm.lampsOn();
+  const lamps = set.lamps ?? {};
+  const pieces = placedPieces(farm, plan, set).map((piece) => ({
+    piece,
+    key: pieceKey(set.prefix, piece.name),
+    lit:
+      on && piece.name in lamps
+        ? litKeyOf(farm, set.prefix, piece.name)
+        : undefined,
+  }));
+  const standing = pieces.filter((p) => p.piece.sortY !== undefined);
+  /** A picture filling `box`, cut onto every standing piece but `self`. */
+  const onto = (
+    key: string,
+    box: Box,
+    flip: boolean,
+    ahead: number,
+    self?: PlacedPiece,
+  ) =>
+    standing.flatMap((s) => {
+      if (s.piece === self) return [];
+      const shown = ahead === OVER.patch && s.lit ? s.lit : s.key;
+      const cut = cutOnto(farm, key, box, flip, s.piece, shown, ahead);
+      return cut ? [keep(cut)] : [];
+    });
+  for (const { piece, lit } of pieces) {
+    if (!lit) continue;
+    const pic = farm.textures.get(lit).getSourceImage();
+    // The lit picture stands on the plain one's foot.
+    const box = {
+      x: piece.x,
+      y: piece.y + piece.h - pic.height,
+      w: pic.width,
+      h: pic.height,
+    };
+    keep(
+      farm.add
+        .image(box.x, box.y, lit)
+        .setOrigin(0, 0)
+        .setFlipX(piece.flip)
+        .setDepth(
+          piece.sortY === undefined
+            ? DEPTH.decal + 0.45
+            : sortDepth(piece.sortY + OVER.lit),
+        ),
+    );
+    onto(lit, box, piece.flip, OVER.lit, piece);
+  }
+  for (const w of windowBuiltins(plan)) {
+    const key = pieceKey(set.prefix, w.name);
+    const pic = pictureOf(farm, key);
+    if (!pic) continue;
     if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);
     const r = windowPatchRect(w, pic.width, ts);
-    const patch = farm.add
-      .image(r.x + r.width / 2, r.y, WINDOW_PATCH_KEY)
-      .setOrigin(0.5, 0)
-      .setDisplaySize(r.width, r.height)
-      .setBlendMode(Phaser.BlendModes.ADD)
-      .setDepth(DEPTH.decal + 0.5);
-    farm.uiCamera.ignore(patch);
-    farm.sprites.push(patch);
-    farm.windowPatches.push(patch);
-    if (!farm.textures.exists(`${key}-night`)) continue;
-    const night = farm.add
-      .image(w.x * ts, (w.foot + 1) * ts - pic.height - w.lift, `${key}-night`)
-      .setOrigin(0, 0)
-      .setFlipX(w.flip)
-      .setAlpha(0)
-      .setVisible(false)
-      .setDepth(DEPTH.decal + 0.4);
-    farm.uiCamera.ignore(night);
-    farm.sprites.push(night);
-    farm.windowNights.push(night);
+    const patch = keep(
+      farm.add
+        .image(r.x + r.width / 2, r.y, WINDOW_PATCH_KEY)
+        .setOrigin(0.5, 0)
+        .setDisplaySize(r.width, r.height)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setDepth(DEPTH.decal + 0.5),
+    );
+    const floor = { x: r.x, y: r.y, w: r.width, h: r.height };
+    farm.windowPatches.push(
+      patch,
+      ...onto(WINDOW_PATCH_KEY, floor, false, OVER.patch).map((i) =>
+        i.setBlendMode(Phaser.BlendModes.ADD),
+      ),
+    );
+    const nightKey = `${key}-night`;
+    if (!farm.textures.exists(nightKey)) continue;
+    const glass = {
+      x: w.x * ts,
+      y: (w.foot + 1) * ts - pic.height - w.lift,
+      w: pic.width,
+      h: pic.height,
+    };
+    const night = keep(
+      farm.add
+        .image(glass.x, glass.y, nightKey)
+        .setOrigin(0, 0)
+        .setFlipX(w.flip)
+        .setDepth(DEPTH.decal + 0.4),
+    );
+    farm.windowNights.push(
+      ...[night, ...onto(nightKey, glass, w.flip, OVER.night)].map((i) =>
+        i.setAlpha(0).setVisible(false),
+      ),
+    );
   }
 }
 
@@ -425,29 +513,6 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
         .setDepth(DEPTH.decal + 0.4),
     );
     farm.windowNights.push(glass);
-  }
-}
-
-/** The built-in lamps of a rooms map: the lit picture over each plain one while lamps burn (note 136 V5). */
-function drawRoomLamps(farm: FarmScene, ts: number): void {
-  const rooms = roomsOf(farm.mapId);
-  if (!rooms || !farm.lampsOn()) return;
-  for (const l of lampBuiltins(rooms.plan, rooms.set, () => undefined)) {
-    // The set's own lit picture first (as the plain one, `art-interiors.ts`), else the furniture
-    // sheet's (a piece named by another set's full key, V6l, by its bare name there).
-    const key = [
-      `${pieceKey(rooms.set.prefix, l.name)}-lit`,
-      `${l.name.replace(/^int-[a-z]+-/, "")}-lit`,
-    ].find((k) => farm.textures.exists(k));
-    if (!key) continue;
-    const pic = farm.textures.get(key).getSourceImage();
-    const lit = farm.add
-      .image(l.x * ts, (l.foot + 1) * ts - pic.height - l.lift, key)
-      .setOrigin(0, 0)
-      .setFlipX(l.flip)
-      .setDepth(DEPTH.decal + 0.45);
-    farm.uiCamera.ignore(lit);
-    farm.sprites.push(lit);
   }
 }
 
@@ -573,8 +638,7 @@ export function drawGround(farm: FarmScene): void {
     if (down) put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
   }
   if (isHouseMap(farm.mapId)) farm.drawDecor();
-  drawRoomWindows(farm, ts);
-  drawRoomLamps(farm, ts);
+  drawRoomLight(farm, ts);
   drawFarmInside(farm, ts);
   drawHall(farm);
   drawPlaqueMarks(farm);
