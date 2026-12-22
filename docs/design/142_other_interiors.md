@@ -155,3 +155,17 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     `floorExits`: exit cells drawn as floor, so the ladder foot has no doorway mat under it.
     `check_hung.py` covers both maps and counts the ladder as standing.
   - Review image: `art-source/build/review/n1a-fisher.png` (`review_n1a.py`).
+- **N2b, the farm set's shape pass (2026-12-21):** `art-source/interiors/farm/hand_farm.py` redraws
+  29 of the 37 PNGs from hand coordinates (no scatter, no random numbers), judged at 8x and on the
+  key frame, two fix rounds. Sizes, names and maps unchanged; `SHAPED` in `seed.py` holds them, even
+  with `--force`. Art source only.
+  - Footing: rough fieldstone with broken joints, the edge stones shared by both variants. Cobbles:
+    hand placed stones of different sizes in the warm flag colour, a few tan and grey ones spread
+    out; the join check passes. Beam, posts and braces: hewn edges, adze marks, pegs. Straw: low,
+    nearly level stalks. Hay: clumps with a lit top and a shaded foot. Hopper: a boarded chute
+    that drops hay into an open box. Partition: the lighter oak of the other pieces.
+  - Key frame: no window in a tier's right corner; the tier 2 bay has a third post and braces (the
+    coop's corner window at column 13 moved to 15). The strip per column is set only in
+    `keyframe_farm.py` until the barn draws in game.
+  - Review images: `art-source/build/review/n2b-keyframe-barn.png` (barn tiers 0 to 2, coop tiers 0
+    and 2) and `n2b-before-after.png`.
