@@ -1959,7 +1959,7 @@
       "passages": [
         {
           "rect": [5, 7, 6, 9],
-          "look": "n"
+          "look": "d"
         },
         {
           "rect": [11, 12, 11, 13],
@@ -2000,8 +2000,9 @@
       "builtins": [
         ["forged-rug-0", 3, 6],
         ["mat-worn-long", 4, 15],
-        ["mat-worn", 15, 14],
+        ["nook-sill", 5, 7],
         ["dwarf-wall-lamp-0", 5, 2, 8],
+        ["first-hammer", 3.5, 1],
         ["bed-korvi", 1, 4],
         ["iron-shelf-0", 3, 3],
         ["kstove", 6, 3],
@@ -2020,8 +2021,8 @@
         ["ore-bins", 7, 10],
         ["smith-counter", 3, 12],
         ["arms-display", 9, 15],
-        ["lamp", 4.5, 9, 10],
-        ["lamp", 6.5, 9, 10]
+        ["dwarf-wall-lamp-0", 7.5, 9, 8],
+        ["dwarf-wall-lamp-0", 9.5, 9, 8]
       ]
     }
   }

@@ -425,11 +425,12 @@ DWARF = {
 # the forge (note 142 N3b): `dwarf/hand_forge.py`, packed behind the library's pieces; `forged-rug-0` is the core
 # set's rug for the nook. Its shell strips and slabs (`dwarf/seed_forge.py`) go behind the 16x16 cells
 FORGE = {
-    (16, 32): ["quench-trough"],
+    (16, 32): ["quench-trough", "first-hammer"],
     (16, 40): ["coal-bunker", "nook-table"],
+    (32, 16): ["nook-sill"],
     (32, 32): ["anvil-block", "smith-bench", "ingot-stack"],
     (32, 48): ["arms-display", "bed-korvi"],
-    (48, 32): ["mat-worn", "forged-rug-0"],
+    (48, 32): ["forged-rug-0"],
     (48, 64): ["furnace", "furnace-lit"],
     (64, 32): ["ore-bins", "smith-counter", "mat-worn-long"],
     (64, 40): ["tool-wall"],

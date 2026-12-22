@@ -32,8 +32,8 @@ const rooms = composeRooms(base.grid, plan, set, base.doors);
 const { width: w, height: h } = json;
 const m = maps.get("forge");
 /** Pieces that lie flat, and pieces that hang on a wall: neither blocks a tile. */
-const FLAT = ["forged-rug-0", "mat-worn", "mat-worn-long"];
-const HUNG = ["lamp", "dwarf-wall-lamp-0"];
+const FLAT = ["forged-rug-0", "mat-worn-long", "nook-sill"];
+const HUNG = ["dwarf-wall-lamp-0", "first-hammer"];
 /** The floor cells a standing piece covers: its columns, on its foot row. */
 const feet = plan.builtins
   .filter(([n]) => !FLAT.includes(n) && !HUNG.includes(n))
@@ -88,7 +88,10 @@ describe("the forge's rooms (note 142 N3b)", () => {
   it("gives each floor its own kind, and the wall over the side passage no face", () => {
     expect(rooms.pick(2, 13)!.base).toMatch(/^flag-/);
     expect(rooms.pick(14, 9)!.base).toMatch(/^rough-/);
-    expect(rooms.pick(5, 8)!.base).toMatch(/^rough-/);
+    // the nook's passage is the shop's square flags, up to the doorstep (N3c)
+    for (const y of [7, 8, 9])
+      for (const x of [5, 6]) expect(rooms.pick(x, y)!.base).toMatch(/^flag-/);
+    expect(plan.builtins).toContainEqual(["nook-sill", 5, 7]);
     expect(rooms.pick(5, 5)!.cover?.key).toBe("int-floor-rune");
     expect(rooms.pick(5, 19)!.base).toBe("doorway");
     for (const y of [9, 10, 11])
@@ -120,12 +123,23 @@ describe("the forge's rooms (note 142 N3b)", () => {
     expect(lamps.sort()).toEqual([
       "dwarf-wall-lamp-0",
       "dwarf-wall-lamp-0",
+      "dwarf-wall-lamp-0",
+      "dwarf-wall-lamp-0",
       "furnace",
-      "lamp",
-      "lamp",
     ]);
     expect(size.has("int-dwarf-furnace-lit")).toBe(true);
     expect(windowBuiltins(plan)).toEqual([]);
+  });
+
+  it("hangs every wall piece on a wall, clear of the openings (N3c)", () => {
+    for (const [n, x, foot] of plan.builtins)
+      if (HUNG.includes(n))
+        for (const c of [Math.floor(x), Math.ceil(x)])
+          expect(rooms.pick(c, foot)?.face, `${n} ${c},${foot}`).toBeDefined();
+    const shop = plan.builtins.filter(
+      ([n, , foot]) => n === "dwarf-wall-lamp-0" && foot === 9,
+    );
+    expect(shop.map(([, x]) => x)).toEqual([7.5, 9.5]);
   });
 
   it("keeps the strip before the furnace and every marker free", () => {
