@@ -560,6 +560,15 @@ def window(strip, plain):
     return a
 
 
+def window_night(strip):
+    """N2f: only the glass of the window strip, in the night colours of the other interiors (note 136 W);
+    the rest clear, so the game lays it over the day strip."""
+    a = seed.empty(48, 16)
+    for day, night in ((2, 0), (3, 1)):
+        a[strip == I("glass", day)] = I("azure", night)
+    return a
+
+
 # N2e: a nest is a round straw bundle: the far rim just showing, a shallow hollow in mid straw (never
 # dark, or it reads as an eye), a fat lit front roll with the strands curving round it.
 NESTS = [
@@ -632,6 +641,7 @@ def build():
     for p in ("mid", "end", "post"):
         t["partition-" + p] = partition(p)
     t["face-window"] = window(t["face-window"], t["face-plain-1"])
+    t["window-night"] = window_night(t["face-window"])
     t["nest-boxes"], t["perch"] = nest_boxes(), perch()
     check_footing(t)
     return t

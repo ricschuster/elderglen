@@ -38,6 +38,7 @@ named piece covers (`src/core/interior-shell.ts`).
 
     python3 art-source/interiors/export.py          (every set)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
+    python3 art-source/interiors/export.py farm     (only the barn and coop set, note 142 N2f)
 """
 import importlib.util
 import json
@@ -599,8 +600,33 @@ def hall():
     print("wrote src/content/hall-art.json")
 
 
+def farm():
+    """N2f (note 142): the barn and coop set (`farm/`) as `int-farm-<piece>`, a sheet for each picture size
+    (`interior-farm-<w>x<h>`): face strips cut to rows, cobble blocks to ninths, the rest whole. The wall
+    tops, rim and void of these maps are the human set's."""
+    spec = importlib.util.spec_from_file_location("farm_seed", os.path.join(HERE, "farm", "seed.py"))
+    fs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fs)
+    sizes = {}
+    for n, a in fs.load().items():
+        if n.startswith("face-"):
+            parts = {f"{n}-{r}": a[r * TS:(r + 1) * TS] for r in range(3)}
+        elif n.startswith("cobble-"):
+            parts = {f"{n}-{i}": a[(i // 3) * TS:(i // 3 + 1) * TS, (i % 3) * TS:(i % 3 + 1) * TS] for i in range(9)}
+        else:
+            parts = {n: a}
+        for k, v in parts.items():
+            sizes.setdefault((v.shape[1], v.shape[0]), {})[k] = v
+    pal = px.variant_palette("home")
+    for (w, h), pics in sorted(sizes.items()):
+        write(f"interior-farm-{w}x{h}", pics, w, h, pal, "int-farm-")
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["hall"]:
+    if sys.argv[1:] == ["farm"]:
+        os.makedirs(OUT, exist_ok=True)
+        farm()
+    elif sys.argv[1:] == ["hall"]:
         os.makedirs(OUT, exist_ok=True)
         hall()
     else:
