@@ -325,6 +325,17 @@
       "blocks": [],
       "samples": {},
       "named": {}
+    },
+    "cave": {
+      "prefix": "int-cave-",
+      "lamps": {},
+      "pools": {
+        "cave-lantern": { "radius": 7, "dx": -0.5, "dy": 2.5 }
+      },
+      "looks": {},
+      "blocks": [],
+      "samples": {},
+      "named": {}
     }
   },
   "maps": {
@@ -2283,6 +2294,16 @@
         ["tool-hooks", 15.5, 0, 6],
         ["door-lamp", 10.25, 17, 3]
       ]
+    },
+    "farm-cave": {
+      "set": "cave",
+      "shell": "cave-shell",
+      "over": 2,
+      "rooms": [],
+      "passages": [],
+      "steps": [],
+      "strips": {},
+      "builtins": [["cave-lantern", 5.625, 0, -4]]
     }
   }
 }

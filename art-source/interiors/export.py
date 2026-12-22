@@ -36,7 +36,7 @@ column. `int-human-rim` is a swatch: column c (0 to 5) is the colour of rim clas
 the inner bevel, the bevel, the lit edge, the outline, void), for cells the rule draws that no
 named piece covers (`src/core/interior-shell.ts`).
 
-    python3 art-source/interiors/export.py all      (every set but the farm's, the wizard's, the tent's, the shore's and the greenhouse's; also rewrites the baked hall)
+    python3 art-source/interiors/export.py all      (every set but the farm's, the wizard's, the tent's, the shore's, the greenhouse's and the cave's; also rewrites the baked hall)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
     python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's and the mine hall's pieces, note 142 N3b, N3d)
     python3 art-source/interiors/export.py wizard   (only the hermit's tower, note 142 N4b)
@@ -44,6 +44,7 @@ named piece covers (`src/core/interior-shell.ts`).
     python3 art-source/interiors/export.py tent     (only Marl's tent, note 142 N6b)
     python3 art-source/interiors/export.py shore    (only Thalwen's cottage, note 142 N5a)
     python3 art-source/interiors/export.py glasshouse   (only the greenhouse, note 142 N7a)
+    python3 art-source/interiors/export.py cave     (only the farm cave, note 142 N7a)
 """
 import importlib.util
 import json
@@ -748,7 +749,7 @@ def hand_set(folder, prefix):
 
 
 SETS = {"hall": lambda: hall(), "dwarf": lambda: dwarf(px.variant_palette("home")), "farm": farm, "wizard": wizard, "tent": tent,
-        "shore": shore, "glasshouse": lambda: hand_set("glasshouse", "glass")}
+        "shore": shore, "glasshouse": lambda: hand_set("glasshouse", "glass"), "cave": lambda: hand_set("cave", "cave")}
 
 
 def run(args):
