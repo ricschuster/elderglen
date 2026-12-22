@@ -426,3 +426,24 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     hall; in the general store and the farmstead they show on a wall.
   - Review image: `art-source/build/review/f1-interior-depth.png`
     (`scripts/playtest/interior-depth-look.mjs`).
+- **N3d, the mine's entrance hall (2026-12-21):** map `mine` draws with the dwarf set; map, collision, spots
+  and `stage` layer unchanged, the mine floors and Maren's room untouched, not yet seen in a browser. Review:
+  `art-source/build/review/n3d-mine-hall.png` (`review_n3d.py`, with both designs of each main piece in place).
+  - **Shell:** the forge's look `r`. Dressed stone (columns 1 to 7) stops at `face-join-l`, bare rock beyond it;
+    `prop-set` 48x48, a timber prop on a stone foot with a beam into the corner, stands at the join and carries
+    the rock end. No windows, no pilasters.
+  - **Pieces** (`dwarf/hand_mine.py`, packed by `export.py dwarf`, no existing cell changed), one for each thing
+    the map already held: `mine-lift` 32x64 (an iron cage in a shaft under the portal's white teeth and
+    diamond), `mine-stairs` 32x48 (the way down), `trainer-bench` 32x48 (the three starter weapons, the box of
+    lost things), `ore-cart` 16x32 (the ore bin), `slayer-board` 16x32 (the wall list, over the open tile it is
+    read from), `practice-dummy` 16x32. Also `pick-peg` 16x32 (hung) and the approved dwarf wall lamp, twice.
+  - **Flat:** `rail-run` 32x80, from the way out to the cart; `side-sill` 16x16, the step to Maren's room;
+    `floor-slab-a` and `-b` 32x16, over two crossings of joints that all four `rough` blocks share and that
+    showed every 3 tiles.
+  - **Dropped designs:** a timber headframe with a wheel (reads as a well), a ladder in a round shaft (the map
+    says stairs), a tub of swords with a buckler (hides the three weapons), an oak ore tub (lost among the
+    timber), a slate with chalk tallies, a rope wound post (does not read as a dummy).
+  - **Judgement calls:** the ore bin is the cart, so what is sold leaves on the rails. The side doorway is a
+    `floorExits` cell with a `blind` wall above it (N1g). The name tags of the drawn pieces hide, as F1 does.
+  - **Open:** Maren's sparring stop stays where it was, some tiles from the dummy. The lamps (radius 2) leave the
+    stairs and the lower floor dim after dark.
