@@ -163,6 +163,7 @@ import {
   syncVillagers as syncVillagerSprites,
   type VillagerSprite,
 } from "./farm-walkers";
+import { furnishedInterior, outsideColour } from "./art-interiors";
 import { drawMapArt } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
 
@@ -240,6 +241,8 @@ import {
   edgeTagAnchor,
   fadeAlpha,
   hasGlimpseArt,
+  hasInteriorArt,
+  isWayOut,
   isAlwaysDrawn,
   isEdgeExit,
   isWayService,
@@ -2454,7 +2457,7 @@ export class FarmScene extends Phaser.Scene {
     this.cameras.main
       .setPosition(inset, 0)
       .setSize(viewW, height)
-      .setBackgroundColor(0x000000)
+      .setBackgroundColor(outsideColour(this, this.mapId))
       .setZoom(zoom)
       .setBounds(b.x, b.y, b.w, b.h);
     const corner = cornerScroll(width, height, scale);
@@ -3891,7 +3894,9 @@ export class FarmScene extends Phaser.Scene {
    */
   private drawLabels(): Phaser.GameObjects.Text[] {
     const ts = this.map.tileSize;
-    const glimpse = glimpseArtOn(this);
+    const interior = furnishedInterior(this, this.mapId);
+    const glimpse = glimpseArtOn(this) || interior;
+    const drawnHere = interior ? hasInteriorArt : hasGlimpseArt;
     const tags: (LabelTag & {
       rect: TileRect;
       exit: boolean;
@@ -3909,9 +3914,10 @@ export class FarmScene extends Phaser.Scene {
       const text = this.cabinLabel(e.id) ?? exitLabel(e.id);
       if (!text) continue;
       const rect = { x: e.x, y: e.y, w: e.w, h: e.h };
-      const exit = isEdgeExit(rect, this.map.width, this.map.height);
+      const edge = isEdgeExit(rect, this.map.width, this.map.height);
+      const exit = edge || (interior && isWayOut(e.id));
       const at =
-        glimpse && exit
+        glimpse && edge
           ? edgeTagAnchor(rect, TAG_H / ts)
           : { x: e.x + e.w / 2, y: e.y };
       tags.push({
@@ -3920,7 +3926,7 @@ export class FarmScene extends Phaser.Scene {
         text,
         rect,
         exit,
-        drawn: hasGlimpseArt("exit", e.id) || this.cabinDrawn(e.id),
+        drawn: drawnHere("exit", e.id) || this.cabinDrawn(e.id),
         pictured: pictureLotAt(this.mapId, e.x, e.y + e.h - 1),
       });
     }
@@ -3940,8 +3946,7 @@ export class FarmScene extends Phaser.Scene {
         exit: isWayService(s.kind),
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
-          hasGlimpseArt("service", s.kind) &&
-          cabinOwnerOfId(s.id) === undefined,
+          drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
       });
     }
     this.labelTags = [];

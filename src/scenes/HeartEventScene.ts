@@ -30,6 +30,7 @@ import stages from "../content/heart-event-stages.json";
 import { hatCell, PLAYER_ORIGIN_Y, playerBody } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
+import { outsideColour } from "./art-interiors";
 import { drawMapArtBeside } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
 import { PLAYER_KEY } from "./placeholder-textures";
@@ -414,7 +415,7 @@ export class HeartEventScene extends Phaser.Scene {
     // Drawn first, so the menu camera's dialogue lies over it.
     this.cameras.cameras.splice(this.cameras.cameras.indexOf(cam), 1);
     this.cameras.cameras.unshift(cam);
-    cam.setBackgroundColor(0x000000);
+    cam.setBackgroundColor(outsideColour(this, this.mapIdOf()));
     this.cam = cam;
     for (const layer of art) for (const o of layer.objects) this.world(o);
     this.layoutStage();
