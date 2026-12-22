@@ -27,11 +27,15 @@ import {
   setWeather,
   stepHouseTier,
   debugHours,
+  debugFloors,
   debugPlaces,
+  DEBUG_QUICK_GO,
+  type DebugFloors,
   type DebugPlace,
 } from "../core/debug";
 import { clockText } from "../core/clock";
 import { maps } from "../content/maps";
+import { mineMapId } from "../core/mines";
 import { stageList } from "../core/stages";
 import { allItems, ITEM_GROUPS } from "../core/items";
 import { QUALITIES, withQuality, type Quality } from "../core/quality";
@@ -68,6 +72,9 @@ export class DebugScene extends Phaser.Scene {
   private places = false;
   private placeGroup: DebugPlace["group"] | undefined;
   private placeMap: DebugPlace | undefined;
+  /** The Mine level list is open (note 42): the tens, then the floors of one. */
+  private levels = false;
+  private levelTens: DebugFloors | undefined;
   /** The Farm buildings list is open (note 42). */
   private buildings = false;
   /** A farm building changed, so closing the menu reloads the map to draw it. */
@@ -89,6 +96,8 @@ export class DebugScene extends Phaser.Scene {
     this.places = false;
     this.placeGroup = undefined;
     this.placeMap = undefined;
+    this.levels = false;
+    this.levelTens = undefined;
     this.buildings = false;
     this.rebuilt = false;
   }
@@ -124,6 +133,13 @@ export class DebugScene extends Phaser.Scene {
     }
     if (this.hours) {
       this.hours = false;
+      this.menu.cursor = 0;
+      this.say("");
+      return;
+    }
+    if (this.levels) {
+      if (this.levelTens) this.levelTens = undefined;
+      else this.levels = false;
       this.menu.cursor = 0;
       this.say("");
       return;
@@ -182,17 +198,19 @@ export class DebugScene extends Phaser.Scene {
     this.menu.setRows(
       this.hours
         ? this.hourRows()
-        : this.places
-          ? this.placeRows()
-          : this.artList
-            ? this.artRows()
-            : this.stages
-              ? this.stageRows()
-              : this.picker
-                ? this.pickerRows()
-                : this.buildings
-                  ? this.buildingRows()
-                  : this.toolRows(),
+        : this.levels
+          ? this.levelRows()
+          : this.places
+            ? this.placeRows()
+            : this.artList
+              ? this.artRows()
+              : this.stages
+                ? this.stageRows()
+                : this.picker
+                  ? this.pickerRows()
+                  : this.buildings
+                    ? this.buildingRows()
+                    : this.toolRows(),
     );
   }
 
@@ -232,6 +250,27 @@ export class DebugScene extends Phaser.Scene {
       this.stackRow("Wood", "wood"),
       this.stackRow("Hardwood", "hardwood"),
       this.stackRow("Stone", "stone"),
+      {
+        label: "Quick go",
+        buttons: DEBUG_QUICK_GO.map(({ text, map, entry }) => ({
+          text,
+          run: () => this.leaveFor({ map, entry }),
+        })),
+      },
+      {
+        label: "Mine level",
+        detail: `any floor; the lift then reaches it (deepest ${g.mines.deepest})`,
+        buttons: [
+          {
+            text: "Open",
+            run: () => {
+              this.levels = true;
+              this.menu.cursor = 0;
+              this.say("");
+            },
+          },
+        ],
+      },
       {
         label: "Items",
         detail: "wood, seeds, crops, forage",
@@ -608,6 +647,36 @@ export class DebugScene extends Phaser.Scene {
           text: "Open",
           run: () => {
             this.placeGroup = group;
+            this.menu.cursor = 0;
+            this.say("");
+          },
+        },
+      ],
+    }));
+  }
+
+  /** Mine level: the floors in tens, then the ten of one, each reached beside its ladder up. */
+  private levelRows(): Row[] {
+    if (this.levelTens)
+      return this.levelTens.floors.map(({ floor, camp }) => ({
+        label: `Floor ${floor}`,
+        detail: camp ? "rest camp" : "",
+        buttons: [
+          {
+            text: "Go",
+            run: () =>
+              this.leaveFor({ map: mineMapId(floor), entry: "from_above" }),
+          },
+        ],
+      }));
+    return debugFloors().map((tens) => ({
+      label: tens.label,
+      detail: tens.band,
+      buttons: [
+        {
+          text: "Open",
+          run: () => {
+            this.levelTens = tens;
             this.menu.cursor = 0;
             this.say("");
           },

@@ -761,3 +761,56 @@ burrmouse (woodland browns mouse with a pink inner ear, a long thin tail and une
 Golden Gloop (gold ramp with a white glint), the Glimmer Nibbler (ice cyan `water` body with gold
 tufts, a hue change from the lavender Frostnibbler) and the Ember Lantern (gold body, deep red wings
 with rims). Every creature in note 141 is now drawn; C5, the hook-up into the game, is next.
+
+## C5 hook-up: the design check (2026-12-21)
+
+Checked against the code before the build. Already built, so C5 does not touch them: the rare spawn
+odds (`applyRares`), the Burrmouse's place in the woods and its `dasher` behaviour (note 73), the
+generic blob fallback. The rulings above stand; these details fill what they left open.
+
+1. **Export.** `export_glimpse.py` gets a `creatures()` step like `animals()`: one sheet per kind,
+   `art/creatures/<kind>/creature-<kind>.png` with its name file, keys `creature-<kind>-<pose>`.
+   Walkers `down-0..3`, `up-0..3`, `right-0..3` (the source row order); loopers `loop-0..3`; the
+   crab adds `sleep-0`. Source names differ from the game ids for two: `blue-gloop.png` is
+   `gloop-blue`, `ember-gloop.png` is `gloop-red`. The old `creatures.png` keeps only the generic blob.
+2. **Facing of the walkers** comes from the drawn movement, not `face` (which always points at the
+   player, even while it wanders away). Standing still in a wind up, it faces the player; in the step
+   back after a hit it keeps its facing. A small dead zone stops flicker on diagonals.
+3. **Walk frames** advance with the distance walked, and stand on frame 0 when still. The Icicle Hopper
+   runs its four frames over each hop.
+4. **Loopers** run on a clock, since the Cave Bat has no speed and must still flap: wings always beat,
+   faster in a chase or dash. A Gloop plays its hop while it moves and its rest frame while still.
+   Loopers mirror to the player's side.
+5. **Sleeping crab:** `sleep-0` at full alpha while it plays dead. The 0.55 fade and the rare gold tint
+   go. The wind up swell, orange blink, white flash and the fade after a hit stay.
+6. **Old Digger:** `"tall": true` in `creatures.json`. The health bar sits above the drawn height, and a
+   swing or shot reaches any point of its body, not only its feet. Walking and its own reach are unchanged.
+7. **Ground shadow:** each creature gets the `FollowShadow` the farm animals have, narrower for a small
+   Gloop, hidden and destroyed with its sprite.
+8. **Guests:** the `creatures` message carries no state today, so a guest would never see the crab asleep,
+   and already misses the wind up warning. Rows gain an optional `state` and `face`, message only, never
+   saved; a missing or unknown value reads as today.
+9. **Small Gloops** keep the built 0.65 scale.
+
+Packages: **C5a** export, loader, poses, shadow and the tall body (points 1 to 7); **C5b** the guest
+rows (point 8). Then a floor in each band and the woods are looked at in game.
+
+## Built: C5a, the pictures in game (2026-12-21)
+
+Points 1 to 7 and 9 of the design check. `export_glimpse.py` (`creatures()`) writes one sheet a
+kind under `art/creatures/`; the old sheet keeps only the generic blob. `src/core/creature-pose.ts`
+picks the frame and mirroring, and the scene keeps its memory and the ground shadow beside each
+sprite. The Old Digger is `"tall"`. `scripts/playtest/creature-look.mjs` draws all 18 kinds and
+writes `art-source/build/review/c5-*.png`.
+
+Judgement calls:
+
+- A walker or Gloop counts as standing after 150 ms without moving, longer than the gap between a
+  guest's messages, and walks a frame every 4 pixels.
+- A Gloop's hop runs its four frames at 75 ms each from when it sets off. Moths and the bat hold a
+  frame 160 ms, 90 ms in a chase or dash.
+- A tall body is tried at five points up its line and the nearest that the swing or shot reaches
+  counts, so the arc and the sling's line work at any height.
+- The health bar sits 40 pixels above the Old Digger's feet and does not move with the wind up swell.
+
+The owner approved the look and the movement in game on 2026-12-21.

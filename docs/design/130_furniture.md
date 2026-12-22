@@ -264,8 +264,11 @@ table that does not turn 32x48. Each package also draws its style's older pieces
   FE first draw 2026-12-12; shape pass FEb done 2026-12-12.
   Reviewer pass FEr done 2026-12-12.
   Hand draw round FEh done 2026-12-12 (bed and bench side turns redrawn as tops; potted fern
-  leaflet pass left).
-  Leftovers FL done 2026-12-13 (`hand_fel.py`: hand placed tassels on both leaf rugs; the fern redraw read worse in two tries and was put back, a follow-up).
+  leaflet pass left, done 2026-12-21).
+  Leftovers FL done 2026-12-13 (`hand_fel.py`: hand placed tassels on both leaf rugs; the fern redraw read worse in two tries and was put back).
+  Ferns done 2026-12-21 (`hand_fern.py`, hand placed leaflets): the owner kept two of the candidates
+  as separate pieces, the potted fern (redrawn) and the new **Curled fern** (`curled-fern`, 110g
+  placeholder, sold like the other core pieces).
 - **Dwarf:** dressed grey and slate stone, smithed dark iron with brass rivets, square and
   exact, forge red glow, rune plates.
   FD first draw 2026-12-12; shape pass FDb done 2026-12-12.

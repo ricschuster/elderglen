@@ -358,21 +358,17 @@ async function walkThrough(dir, _ms, want) {
   return true;
 }
 
-/** A Hearthwell marker's tile, read from the map so a town plan change cannot strand the bot. */
-const HW_MARKERS = JSON.parse(
-  fs.readFileSync(
-    fileURLToPath(
-      new URL("../../src/content/maps/hearthwell.json", import.meta.url),
-    ),
-    "utf8",
-  ),
-).layers.find((l) => l.name === "markers").objects;
-/** The tile just outside a building's door: the `from_<id>` entry. */
-function hwEntry(id) {
-  const o = HW_MARKERS.find((m) => m.name === `from_${id}`);
-  if (!o) throw new Error(`no from_${id} marker in hearthwell.json`);
+/** A marker's tile, read from the map so a plan change cannot strand the bot. */
+function markerTile(map, name, type) {
+  const file = new URL(`../../src/content/maps/${map}.json`, import.meta.url);
+  const o = JSON.parse(fs.readFileSync(fileURLToPath(file), "utf8"))
+    .layers.find((l) => l.name === "markers")
+    .objects.find((m) => m.name === name && m.type === type);
+  if (!o) throw new Error(`no ${type} ${name} in ${map}.json`);
   return [Math.floor(o.x / 16), Math.floor(o.y / 16)];
 }
+/** The tile just outside a building's door: the `from_<id>` entry. */
+const hwEntry = (id) => markerTile("hearthwell", `from_${id}`, "entry");
 
 async function visitHall() {
   const list0 = await giveList();
@@ -424,7 +420,7 @@ async function visitHall() {
     const closed = await closeScreen("hall");
     if (closed.scenes.includes("end")) await endScreen();
   }
-  await bot.walkTo(23, 18);
+  await bot.walkTo(...markerTile("hall", "door", "entry"));
   await walkThrough("down", 1200, "hearthwell");
   await bot.walkTo(1, 61);
   await walkThrough("left", 1200, "farm");
@@ -477,7 +473,7 @@ async function enterStore() {
   return false;
 }
 async function leaveStore() {
-  await bot.walkTo(9, 28);
+  await bot.walkTo(...markerTile("general-store", "door", "entry"));
   await walkThrough("down", 1200, "hearthwell");
   await bot.walkTo(1, 61);
   await walkThrough("left", 1200, "farm");
@@ -502,7 +498,9 @@ async function visitShop(day) {
   if (sells.length === 0 && Object.keys(def).length === 0) return;
   log("shop: sell", JSON.stringify(sells), "deficit", JSON.stringify(def));
   if (!(await enterStore())) return;
-  await openService(6, 19, "shop", "up");
+  // The customer's side of the counter is the tile below it.
+  const [cx, cy] = markerTile("general-store", "shop", "service");
+  await openService(cx, cy + 1, "shop", "up");
   await bot.shot(`shop-d${day}`);
   // Sell first so the money funds the seeds.
   if (sells.length > 0) {

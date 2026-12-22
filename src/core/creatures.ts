@@ -70,6 +70,8 @@ export interface CreatureDef {
   inflicts?: Inflicts;
   /** A gilded variant of the `of` creature, found in `band` on its own dry streak (note 22). Never in the normal spawn pool. */
   rare?: { of: string; band: number };
+  /** Person height (the Old Digger, note 141): the health bar sits higher and a hit reaches any point of it. */
+  tall?: boolean;
   /** Runs from the player and never attacks (the Golden Gloop). */
   flees?: boolean;
 }

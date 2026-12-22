@@ -1008,6 +1008,12 @@
     "sellPrice": 500
   },
   {
+    "id": "curled-fern",
+    "name": "Curled fern",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "curved-shelf",
     "name": "Curved shelf",
     "sellPrice": 0,

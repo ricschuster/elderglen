@@ -146,8 +146,8 @@ Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
 - NL5, ruling 5: `onlyAtNight` is now true on all five lamps and lanterns and is read. `isLitNow(g, placed, mapId, darkOutdoors)` in `src/core/lights.ts` is the one rule: a lamp burns from dusk outdoors (`darkness > 0`, as the windows), always on a mine floor and indoors; the torch is always lit. `lightLayer` takes `darkOutdoors` and lists only lights that burn, `drawHalos` skips unlit lamps, and `farm-draw` draws `lightUnlitKey` with no flicker loop for an unlit light. `FarmScene.lampsOn()` is tracked each frame and the farm redraws when it flips at dusk.
 - NL5, ruling 6: campfire, wood brazier and stone brazier are placed unlit. The Action key toggles `state.lit` (`toggleFire`, wired in `actOn`, lines "You light the campfire." and "You put out the campfire."); Use still lifts, and a lifted fire goes back down unlit. Saves from before NL5 with a placed campfire or brazier now load unlit.
 - NL5 halo check: `HALO_HEADS` offsets for the three lanterns fixed from the real pictures (keepsake also needs a 3 px left shift, `dx`). Look sheet `art-source/build/review/nl5-lit-state.png`.
-- Follow-up: guests cannot light or put out a fire (the guest action path has no intent kind for it, and a new kind is out of scope). Follow-up: the shot script's day crop of the gourd lantern is hidden by the horse naming screen on day one.
-- Left: the mine light numbers are placeholders for the owner's look (N5 built the per band light), colour tuning in game, guest fire toggle, the look script's horse screen.
+- Closed 2026-12-21: guests light and put out fires (see note 109, "Fires"). Follow-up: the shot script's day crop of the gourd lantern is hidden by the horse naming screen on day one.
+- Left: the mine light numbers are placeholders for the owner's look (N5 built the per band light), colour tuning in game, the look script's horse screen.
 
 ## Built (N1, 2026-12-12)
 
@@ -169,3 +169,17 @@ Rulings 5 and 6 and the unlit pictures followed the same day (bullets below).
   0.20]. `POOL_WARM` (250, 190, 116) in `clock.ts` colours the pool and the halo. Tests:
   `tests/minelight.test.ts`. Look: `scripts/playtest/n5-look.mjs`. Follow-up: no on-enter message hook
   was trivial to reuse, so no line shows on entering a shadow floor.
+
+## Built (light map refill on change, 2026-12-21)
+
+The N3 follow-up. `drawGlow` refills the light map only when the view origin, size, night colour,
+map or list of lights (place, radius, worn) changes (`LightRedraw` in `src/core/lightredraw.ts`,
+`tests/lightredraw.test.ts`). A new map, hiding the layer and a restored WebGL context force a
+refill. Halos, window patches and the rain cast run each frame as before. No picture change: with
+a lit lamp on the farm and on a mine floor, a frozen frame with the skip on and one with the refill
+forced differ in 0 pixels, and standing still refills 0 times (`scripts/playtest/light-redraw-check.mjs`).
+
+Fixed the same day: every pool was drawn at the size of the last light in the list, because one
+image was resized per light while the texture reads it only when it renders. A torch beside a lamp
+post shrank the lamp post's pool. The pools are now drawn with `stamp`, which keeps the scale with
+each draw, so each light has the radius its data gives.

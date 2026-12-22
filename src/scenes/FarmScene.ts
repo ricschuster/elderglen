@@ -135,6 +135,7 @@ import {
 import { bodyFrame } from "../core/body";
 import { DEPTH, sortDepth } from "./depth";
 import { FollowShadow } from "./shadows";
+import type { PoseMemory } from "../core/creature-pose";
 import {
   COTTAGE_ART,
   cottageDraws,
@@ -286,9 +287,12 @@ import {
   isLight,
   isLitNow,
   lightAt,
-  lightLayer,
   lightMapKey,
+  isHandLit,
+  fireLine,
+  lightLayer,
 } from "../core/lights";
+import { LightRedraw } from "../core/lightredraw";
 import { drink, isDrink } from "../core/elixirs";
 
 import { type LitBomb } from "../core/bombs";
@@ -550,7 +554,8 @@ export class FarmScene extends Phaser.Scene {
   windowPatches: Phaser.GameObjects.Image[] = [];
   /** Night pictures over the village windows' glass, alpha `1 - windowLight` (note 136 W3). */
   windowNights: Phaser.GameObjects.Image[] = [];
-  private poolStamp?: Phaser.GameObjects.Image;
+  /** What the light map texture holds, so `drawGlow` refills it only on a change. */
+  private readonly lightRedraw = new LightRedraw();
   private labelView = "";
   private hatTint = { id: "", color: 0 };
   labelTags: {
@@ -638,6 +643,11 @@ export class FarmScene extends Phaser.Scene {
   private hat!: Phaser.GameObjects.Image;
   /** One placeholder block per creature on this floor, by creature id. */
   creatureSprites = new Map<number, Phaser.GameObjects.Image>();
+  /** Each creature's ground shadow and what its picture remembers (note 141), by the same id. */
+  creatureLooks = new Map<
+    number,
+    { shadow: FollowShadow; memory?: PoseMemory }
+  >();
   /** The soft ground shadow that follows the player (note 125 step 3). */
   playerShadow?: FollowShadow;
   /** The swing flash, drawn in the world. */
@@ -1043,6 +1053,7 @@ export class FarmScene extends Phaser.Scene {
     this.watchBombs();
     this.events.once("shutdown", () => detonateAll(this, true));
     this.creatureSprites = new Map();
+    this.creatureLooks = new Map();
     syncCombatSettings(this);
     // A map with a creature spawn table (the Secret Woods) places its morning's creatures.
     if (isAreaMap(this.mapId))
@@ -1059,7 +1070,7 @@ export class FarmScene extends Phaser.Scene {
     this.walkers = new WalkState();
     this.villagerStamp = -1;
     this.syncVillagers(world);
-    // The light map (note 129): a camera-sized multiply layer, refilled each frame at night.
+    // The light map (note 129): a camera-sized multiply layer, refilled at night when what it shows changes.
     this.night = this.add
       .renderTexture(0, 0, 16, 16)
       .setOrigin(0)
@@ -1068,6 +1079,14 @@ export class FarmScene extends Phaser.Scene {
       .setVisible(false)
       .setDepth(DEPTH.night);
     world.push(this.night);
+    this.lightRedraw.invalidate();
+    // A restored WebGL context has an empty light map texture.
+    const redraw = () => this.lightRedraw.invalidate();
+    const restored = Phaser.Renderer.Events.RESTORE_WEBGL;
+    this.game.renderer.on(restored, redraw);
+    this.events.once("shutdown", () =>
+      this.game.renderer.off(restored, redraw),
+    );
     {
       const { mul, add } = rainLayers();
       const hex = (c: number[]) => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
@@ -1089,8 +1108,6 @@ export class FarmScene extends Phaser.Scene {
       this.rainAdd = layer(add, Phaser.BlendModes.ADD, DEPTH.night - 1);
     }
     this.halos = [];
-    this.poolStamp?.destroy();
-    this.poolStamp = undefined;
     this.lampsWereOn = undefined;
     this.headOffsets.clear();
 
@@ -1387,6 +1404,10 @@ export class FarmScene extends Phaser.Scene {
         if (!plan) return false;
         this.tapPath = plan.path;
         return true;
+      },
+      face: (dir) => {
+        this.keyAim();
+        this.facing = dir;
       },
       snapshot: () => ({
         pos: this.pos,
@@ -3262,6 +3283,21 @@ export class FarmScene extends Phaser.Scene {
       if (this.guestSharedScreen(at)) return;
       if (animalAction(this, at)) return;
       if (kind && guestMayOpen(kind)) return this.open(kind);
+      // A campfire or brazier is lit or put out by the host for them: the same Action rule (note 129).
+      const fire = kind
+        ? undefined
+        : lightAt(this.state, this.mapId, at.x, at.y);
+      if (fire && isHandLit(fire.id) && this.net instanceof GuestSession) {
+        const lit = fire.state?.lit !== true;
+        this.net.ask(
+          { kind: "fire-set", map: this.mapId, x: at.x, y: at.y, lit },
+          (why) => {
+            this.message = why ?? fireLine(fire.id, lit);
+            this.render();
+          },
+        );
+        return;
+      }
       // A plain piece of furniture is lifted into the guest's own pack by the host (note 110).
       const piece = isHouseMap(this.mapId)
         ? this.state.furniture.at(this.mapId, at.x, at.y)
@@ -4240,6 +4276,7 @@ export class FarmScene extends Phaser.Scene {
     if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
       this.render();
     this.lampsWereOn = on;
+    this.checkLights();
     this.checkShopDoors();
     const season = dateOf(clock.day).season;
     const outdoors = this.openAir;
@@ -4257,6 +4294,7 @@ export class FarmScene extends Phaser.Scene {
       w.setAlpha(1 - shaft).setVisible(shaft < 1);
     if (depth <= 0) {
       this.night.setVisible(false);
+      this.lightRedraw.invalidate();
       for (const h of this.halos) h.setVisible(false);
       return;
     }
@@ -4275,24 +4313,26 @@ export class FarmScene extends Phaser.Scene {
       : this.floor !== undefined
         ? mineLight(this.floor)
         : nightTint(depth, NIGHT_MULT_INDOORS);
-    this.night.fill(
+    const colour =
       (Math.round(255 * r) << 16) |
-        (Math.round(255 * g) << 8) |
-        Math.round(255 * b),
-      1,
-    );
+      (Math.round(255 * g) << 8) |
+      Math.round(255 * b);
     const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
     const lights = lightLayer(this.state, this.mapId, at, on);
-    const stamp = (this.poolStamp ??= this.make
-      .image({ add: false })
-      .setTexture(POOL_KEY)
-      .setOrigin(0.5)
-      .setBlendMode(Phaser.BlendModes.ADD));
-    for (const l of lights) {
-      const cx = (l.worn ? l.x : l.x + 0.5) * ts;
-      const cy = (l.worn ? l.y : l.y + 0.5) * ts;
-      stamp.setDisplaySize(l.radius * 2 * ts, l.radius * 2 * ts);
-      this.night.draw(stamp, cx - ox, cy - oy);
+    // The texture keeps its picture between frames, so refill it only on a change.
+    if (this.lightRedraw.changed(this.mapId, ox, oy, w, h, colour, lights)) {
+      this.night.fill(colour, 1);
+      const size = this.textures.getFrame(POOL_KEY).width;
+      for (const l of lights) {
+        const cx = (l.worn ? l.x : l.x + 0.5) * ts;
+        const cy = (l.worn ? l.y : l.y + 0.5) * ts;
+        // `stamp` keeps the scale with each draw. One resized image would give every pool the last one's
+        // size, since the texture reads the image only when it renders.
+        this.night.stamp(POOL_KEY, undefined, cx - ox, cy - oy, {
+          scale: (l.radius * 2 * ts) / size,
+          blendMode: Phaser.BlendModes.ADD,
+        });
+      }
     }
     this.drawHalos(depth, ts);
   }
@@ -4322,6 +4362,18 @@ export class FarmScene extends Phaser.Scene {
     return !this.openAir || lampsLit(dateOf(clock.day).season, clock.minutes);
   }
   private lampsWereOn: boolean | undefined;
+
+  /** With other players, a light one of them places, lifts, lights or puts out changes here too (note 129). */
+  private checkLights(): void {
+    if (!this.net) return;
+    let now = `${this.mapId}:`;
+    for (const p of this.state.placed.each(lightMapKey(this.mapId)))
+      if (isLight(p.id))
+        now += `${p.id},${p.x},${p.y},${p.state?.lit === true};`;
+    if (this.lightsWere !== undefined && this.lightsWere !== now) this.render();
+    this.lightsWere = now;
+  }
+  private lightsWere: string | undefined;
   /** `lampsOn()` as drawGlow found it this frame. */
   private lampsNow = true;
   /** Each lamp texture's head offset above its foot, by texture key. */

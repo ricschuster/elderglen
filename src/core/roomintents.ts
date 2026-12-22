@@ -10,7 +10,8 @@ import {
   pet as petAnimal,
   SPECIES,
 } from "./animals";
-import { isFarmMap } from "./farmtypes";
+import { isFarmMap, resolveMapId } from "./farmtypes";
+import { setFire } from "./lights";
 import { jobDone } from "./machines";
 import { pondCovering } from "./pond";
 import { cropOfSeed, itemById } from "./items";
@@ -222,6 +223,22 @@ function applyOn(
       if (!gateAt(g, ctx.mapId, x, y)) return "no gate here";
       const r = resolveAction(g, by, ctx, { kind: "empty" }, { x, y });
       return r.kind === "message" ? undefined : "cannot do that here";
+    }
+    case "fire-set": {
+      // The Action press on a campfire or brazier (note 129, ruling 6). The intent names the wanted state, so
+      // two players pressing at once do not flip it back. Fires stand in houses too, so this is not a mapped
+      // kind: the gate checks the sender's map and reach, and a guest copy runs it again.
+      const { x, y, map, lit } = intent;
+      if (
+        !isTile(x) ||
+        !isTile(y) ||
+        typeof map !== "string" ||
+        map.length > 80 ||
+        typeof lit !== "boolean"
+      )
+        return "bad fire-set";
+      const id = resolveMapId(map, g.farmType);
+      return outcome(setFire(g, id, x, y, lit));
     }
     case "animal-stroke": {
       // Petting an animal where it stands (note 140 A4d): the same once-a-day pet as the bench. The

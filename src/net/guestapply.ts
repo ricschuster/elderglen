@@ -2,13 +2,17 @@
 // sends an intent and waits for the host's `applied`, which goes to everyone, the sender included,
 // so every intent (own or another player's) is applied exactly once. A `rejected` changes nothing
 // locally (the scene shows the reason). Pure: no Phaser, no DOM.
-import type { ServerMsg } from "../core/protocol";
+import type { CreatureRow, ServerMsg } from "../core/protocol";
 import { applyMarriageIntent } from "../core/marriageintents";
 import { applyFarmIntent, MAPPED_KINDS } from "../core/roomintents";
 import { applyWorldFx } from "../core/worldfx";
 import { applyScreenIntent } from "../core/screenintents";
 import type { GameState } from "../core/save";
-import { loadCreature } from "../core/creatures";
+import {
+  loadCreature,
+  type Creature,
+  type CreatureState,
+} from "../core/creatures";
 import { syncPlayer } from "../core/players";
 import { floorOf, groundOfMap, viewOf } from "../core/roommaps";
 
@@ -30,6 +34,25 @@ function applyMapState(
   return true;
 }
 
+/** Every state a row may name; a new `CreatureState` does not compile until it is listed. */
+const CREATURE_STATES: Record<CreatureState, true> = {
+  wander: true,
+  chase: true,
+  windup: true,
+  dash: true,
+  recover: true,
+  stagger: true,
+};
+
+/** A row as a creature. State and face come off the network: a missing or unknown one keeps the default. */
+function creatureOfRow(r: CreatureRow): Creature | undefined {
+  const c = loadCreature(r);
+  if (!c) return undefined;
+  if (r.state && Object.hasOwn(CREATURE_STATES, r.state)) c.state = r.state;
+  if (Number.isFinite(r.face)) c.face = r.face!;
+  return c;
+}
+
 /** The creatures of a floor or map as the host stepped them (note 109 rule 7). */
 function applyCreatures(
   g: GameState,
@@ -37,7 +60,7 @@ function applyCreatures(
 ): boolean {
   const v = viewOf(g, m.map);
   if (!v) return false;
-  const rows = m.rows.flatMap((r) => loadCreature(r) ?? []);
+  const rows = m.rows.flatMap((r) => creatureOfRow(r) ?? []);
   if (v.kind === "mine") floorOf(g, v.floor!).creatures = rows;
   else {
     const w = g.areas[v.id];

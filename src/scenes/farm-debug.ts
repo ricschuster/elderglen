@@ -28,6 +28,8 @@ export interface DebugContext {
   cancelTap: () => void;
   /** Start walking the tap route to a tile; false when there is none. */
   walkTo: (x: number, y: number) => boolean;
+  /** Turn on the spot. */
+  face: (dir: Facing) => void;
   /** Everything `farmDebug` reports that lives in the scene. */
   snapshot: () => {
     pos: Vec;
@@ -58,6 +60,8 @@ export function installDebugHooks(c: DebugContext): void {
   // Dev hook for the playtest bot (#333): walk to a tile by the tap route, so
   // the bot does not time key holds. Returns false when there is no route.
   w.farmWalk = (x: number, y: number) => c.walkTo(x, y);
+  // Turn on the spot: at `?speed=N` one slow frame of a turn key can cross a tile.
+  w.farmFace = (dir: Facing) => c.face(dir);
   // Dev hook for the playtest bot: jump to a chosen state in one call
   // (`core/statepatch.ts`), then restart the scene (at the entry it was
   // entered by) so the HUD and map match.

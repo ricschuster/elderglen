@@ -97,9 +97,54 @@ interface Bend {
   parts: boolean;
 }
 
+/**
+ * What a sprite may add to how it bends: `row`, the bend's still bottom row in place of
+ * the kind's share, and `hung`, pictures lying on it (a tree's fruit) that move with it.
+ */
+export interface BendOptions {
+  row?: number;
+  hung?: readonly Phaser.GameObjects.Image[];
+}
+
+/**
+ * The texture key of `image`'s picture with `hung` drawn on it, made on first use: while
+ * a fruit tree bends, its fruit is part of the picture the bands are cut from.
+ */
+function hungKey(
+  image: Phaser.GameObjects.Image,
+  hung: readonly Phaser.GameObjects.Image[],
+): string {
+  const key = `${image.texture.key}-hung-${hung.length}`;
+  const textures = image.scene.textures;
+  if (textures.exists(key)) return key;
+  const { width, height } = image.frame;
+  const canvas = textures.createCanvas(key, width, height);
+  if (!canvas) return image.texture.key;
+  const ctx = canvas.getContext();
+  const left = image.x - image.displayOriginX;
+  const top = image.y - image.displayOriginY;
+  for (const p of [image, ...hung]) {
+    const f = p.frame;
+    ctx.drawImage(
+      f.source.image as CanvasImageSource,
+      f.cutX,
+      f.cutY,
+      f.cutWidth,
+      f.cutHeight,
+      p.x - p.displayOriginX - left,
+      p.y - p.displayOriginY - top,
+      f.cutWidth,
+      f.cutHeight,
+    );
+  }
+  canvas.refresh();
+  return key;
+}
+
 interface Entry {
   image: Phaser.GameObjects.Image;
   kind: TouchKind;
+  opts: BendOptions;
   /** While it moves: how it bends, and the copies that draw its moving bands. */
   bend?: Bend;
   bands: Phaser.GameObjects.Image[];
@@ -146,11 +191,12 @@ export class TouchMotion {
     key: string,
     image: Phaser.GameObjects.Image,
     kind: TouchKind,
+    opts: BendOptions = {},
   ): void {
     image.setData(TOUCH_KEY_DATA, key);
     const old = this.entries.get(key);
     if (old && old.image !== image) this.rest(old);
-    this.entries.set(key, { image, kind, bands: [], layout: [] });
+    this.entries.set(key, { image, kind, opts, bands: [], layout: [] });
   }
 
   /** Forget the sprites that were destroyed (a redraw or a new map). */
@@ -299,12 +345,18 @@ export class TouchMotion {
     } else {
       const h = image.frame.height;
       const [top] = paintedRows(image.texture, image.frame);
+      const { row, hung } = e.opts;
+      const picture = hung?.length ? hungKey(image, hung) : rest;
+      if (picture !== rest) {
+        image.setTexture(picture);
+        for (const p of hung!) p.setVisible(false);
+      }
       bend = {
         rest,
-        still: rest,
-        moving: rest,
+        still: picture,
+        moving: picture,
         top,
-        bottom: Math.min(splitRow(e.kind, h, top) + 1, h),
+        bottom: Math.min((row ?? splitRow(e.kind, h, top)) + 1, h),
         parts: false,
       };
     }
@@ -359,6 +411,7 @@ export class TouchMotion {
     e.bands = [];
     e.layout = [];
     e.dx = undefined;
+    for (const p of e.opts.hung ?? []) if (p.active) p.setVisible(true);
     if (e.image.active) {
       if (e.image.texture.key !== e.bend.rest) e.image.setTexture(e.bend.rest);
       e.image.setCrop();

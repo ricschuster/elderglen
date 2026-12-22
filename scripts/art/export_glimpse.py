@@ -886,6 +886,38 @@ def animals():
                   extra={"ramp": px.LETTER["wool"], "tones": tones})
 
 
+CREATURE_POSES = [f"{d}-{i}" for d in ("down", "up", "right") for i in range(4)]
+CREATURE_LOOP = [f"loop-{i}" for i in range(4)]
+CREATURE_WALKERS = ["pebbleback", "rock-crab", "mossbeetle", "frostnibbler", "icicle-hopper",
+                    "nabbler", "cinder-pup", "old-digger", "burrmouse", "glimmer-nibbler"]
+CREATURE_LOOPERS = ["dustmoth", "gloop", "cave-bat", "gloop-blue", "lanternmoth", "gloop-red",
+                    "golden-gloop", "ember-lantern"]
+# The sources whose names are not the game ids.
+CREATURE_SOURCE = {"gloop-blue": "blue-gloop", "gloop-red": "ember-gloop"}
+
+
+def creatures():
+    """art/creatures/<kind>/creature-<kind>.png (note 141 C5), once, base palette: 4 columns,
+    16 by 16 cells (old-digger 16 by 32). Keys creature-<kind>-<pose>: walkers down-0..3,
+    up-0..3, right-0..3 (left is right mirrored), the rock crab also sleep-0; loopers loop-0..3,
+    facing right. The generic blob stays in art/creatures/creatures.png."""
+    global SEASON
+    SEASON = "spring"
+    for kind in CREATURE_WALKERS + CREATURE_LOOPERS:
+        src = CREATURE_SOURCE.get(kind, kind)
+        idx = px.read_indexed(os.path.join(SRC, "creatures", f"{src}.png"))
+        cell = (16, 32) if kind == "old-digger" else (16, 16)
+        poses = CREATURE_POSES if kind in CREATURE_WALKERS else CREATURE_LOOP
+        if kind == "rock-crab":
+            poses = poses + ["sleep-0"]
+        rows = (len(poses) + 3) // 4
+        if idx.shape != (cell[1] * rows, 64):
+            raise SystemExit(f"creatures/{src}.png is {idx.shape[1]} by {idx.shape[0]}, "
+                             f"not 64 by {cell[1] * rows}")
+        write(f"creatures/{kind}", f"creature-{kind}", px.to_rgba(idx), cell,
+              [f"creature-{kind}-{p}" for p in poses])
+
+
 def crop_stages(crop):
     """art-source/crops/<crop>-g<k>.png for k = 1, 2, ... while they exist."""
     paths = []
@@ -1170,6 +1202,7 @@ def main():
     people()
     pets()
     animals()
+    creatures()
     crop_art()
     tool_icons()
     materials_icons()
