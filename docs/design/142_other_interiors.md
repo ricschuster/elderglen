@@ -352,3 +352,16 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     `keepers-counter` (scoop in the grain), `egg-basket` and `milk-churns` smaller.
   - **New:** `dairy-shelf` 32x32 (cheeses, butter, crocks) for the shop's two pantry shelves, `hay-trusses`
     32x48 for the second hay store, `straw-drift` 48x32 for one straw bed. The `int-farm-*` pieces are unchanged.
+- **N3a, the forge map (2026-12-21):** `forge.json` is the approved plan
+  (`scripts/interiors/tmj-to-map.mjs forge`), 20 by 21 with 3 row top walls; map and rules only,
+  no drawing. The outside door is narrowed to 1 tile (the west one, as before), and the `stage`
+  layer is kept.
+  - The old workshop and counter layout moved 5 rows down as one block, so every counter,
+    service, forge spot and stage place is at the same column, 5 rows lower. `bed-forge` moved
+    from 2,8 to 3,4 in the nook.
+  - New: `spot-home-cook` (6,4), `spot-home-sit` (7,5) and the 2 wide gate `door-gated-korvi`
+    (5 and 6,9; `korvi` in `gates.json`, 2 hearts). Korvi's `home` stops (6:30 and 20:00) now
+    resolve to the nook's sitting spot, not the stock spot.
+  - Aisle exceptions: the old strips, moved, and three corners of the nook.
+  - Not touched: `src/scenes/interior-plans.ts` (nothing imports it; it still holds the old
+    forge rows).
