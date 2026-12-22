@@ -438,7 +438,7 @@ FORGE = {
 
 # the mine's entrance hall (note 142 N3d): `dwarf/hand_mine.py`, packed behind the forge's pieces
 MINE = {
-    (16, 32): ["ore-cart", "slayer-board", "practice-dummy", "pick-peg"],
+    (16, 32): ["ore-cart", "slayer-board", "practice-dummy", "pick-peg", "beam-lantern"],
     (32, 16): ["floor-slab-a", "floor-slab-b"],
     (32, 48): ["mine-stairs", "trainer-bench"],
     (32, 64): ["mine-lift"],

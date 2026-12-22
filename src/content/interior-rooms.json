@@ -145,6 +145,11 @@
         "hearth-wide": "stone-hearth-screen",
         "furnace": "stone-hearth-screen"
       },
+      "pools": {
+        "furnace": { "radius": 7, "dx": 1, "dy": -0.5 },
+        "mine-lift": { "radius": 5, "dx": 0.5, "dy": -1 },
+        "beam-lantern": { "radius": 6, "dx": 0, "dy": -0.5 }
+      },
       "looks": {
         "d": {
           "face": "face",
@@ -2049,19 +2054,20 @@
         }
       },
       "builtins": [
-        ["floor-slab-a", 1.7, 5],
-        ["floor-slab-b", 7.9, 5],
+        ["floor-slab-a", 2.5, 5],
+        ["floor-slab-b", 7.5, 5],
         ["rail-run", 6, 8],
         ["side-sill", 11, 5],
         ["prop-set", 8, 2],
-        ["pick-peg", 0.9, 2],
+        ["pick-peg", 0.8125, 2],
         ["mine-lift", 1.5, 3],
         ["dwarf-wall-lamp-0", 3.2, 2, 8],
         ["trainer-bench", 4, 3],
         ["slayer-board", 6.1, 2, 3],
         ["dwarf-wall-lamp-0", 7, 2, 9],
         ["ore-cart", 7, 3],
-        ["mine-stairs", 8.5, 3],
+        ["mine-stairs", 8.375, 3],
+        ["beam-lantern", 10, 2, 2],
         ["practice-dummy", 10, 3]
       ]
     }

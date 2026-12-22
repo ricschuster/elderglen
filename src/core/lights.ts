@@ -195,8 +195,7 @@ export function lightLayer(
       (id) => furnitureById(id)?.light,
     ))
       out.push({
-        x: l.x,
-        y: l.foot - l.lift / 16,
+        ...l.light,
         radius: l.radius,
         onlyAtNight: true,
       });

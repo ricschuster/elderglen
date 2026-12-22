@@ -128,6 +128,11 @@ describe("the forge's rooms (note 142 N3b)", () => {
       "furnace",
     ]);
     expect(size.has("int-dwarf-furnace-lit")).toBe(true);
+    // the main light of the workshop: centred on the fire, wide enough for the anvil
+    const furnace = lampBuiltins(plan, set, () => 4).find(
+      (l) => l.name === "furnace",
+    )!;
+    expect(furnace).toMatchObject({ radius: 7, light: { x: 14, y: 6.5 } });
     expect(windowBuiltins(plan)).toEqual([]);
   });
 

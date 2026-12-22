@@ -103,6 +103,13 @@ export interface RoomSetDef {
   named: Record<string, [string, number, number]>;
   /** Built-in lamp pictures of the set, each to the furniture id whose `light` radius it casts (note 136 V5). */
   lamps?: Record<string, string>;
+  /**
+   * The light pool of a lamp picture where its furniture's does not fit (note 142 N3f): the radius in
+   * tiles, and how far the light's middle lies from the picture's left tile and foot row. A wide piece
+   * needs it, or its pool sits on its left tile. A piece named only here is drawn burning, by day too,
+   * and has no `-lit` picture.
+   */
+  pools?: Record<string, { radius: number; dx: number; dy: number }>;
 }
 
 /** The texture key of a set piece: a name starting `int-` is already a full key (another set's piece). */
@@ -1050,6 +1057,8 @@ export function windowPatchRect(
 /** A lamp built-in of a plan: its picture, tile x, foot row, lift in px, flip, and its light radius in tiles. */
 export interface LampBuiltin extends WindowBuiltin {
   radius: number;
+  /** The tile the light pool is centred on (from the set's `pools`, else where the picture hangs). */
+  light: { x: number; y: number };
 }
 
 /** Radius of a lamp whose furniture piece has no `light` (the placed oil lamp's). */
@@ -1057,7 +1066,7 @@ const DEFAULT_LAMP_RADIUS = 3;
 
 /**
  * The plan's lamp built-ins: those whose picture is in the set's `lamps` data (picture name to
- * furniture id, so the radius is the matching placed lamp's). A new set joins by data only.
+ * furniture id, so the radius is the matching placed lamp's) or in its `pools`. A new set joins by data only.
  */
 export function lampBuiltins(
   plan: RoomsPlan,
@@ -1065,14 +1074,23 @@ export function lampBuiltins(
   radiusOf: (furnitureId: string) => number | undefined,
 ): LampBuiltin[] {
   const lamps = set.lamps ?? {};
+  const pools = set.pools ?? {};
   return plan.builtins
-    .filter(([name]) => name in lamps)
-    .map(([name, x, foot, lift, flip]) => ({
-      name,
-      x,
-      foot,
-      lift: lift ?? 0,
-      flip: flip === 1,
-      radius: radiusOf(lamps[name]!) ?? DEFAULT_LAMP_RADIUS,
-    }));
+    .filter(([name]) => name in lamps || name in pools)
+    .map(([name, x, foot, lift = 0, flip]) => {
+      const pool = pools[name];
+      return {
+        name,
+        x,
+        foot,
+        lift,
+        flip: flip === 1,
+        radius:
+          pool?.radius ?? radiusOf(lamps[name] ?? "") ?? DEFAULT_LAMP_RADIUS,
+        light: {
+          x: x + (pool?.dx ?? 0),
+          y: foot - lift / 16 + (pool?.dy ?? 0),
+        },
+      };
+    });
 }

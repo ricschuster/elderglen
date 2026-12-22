@@ -107,9 +107,16 @@ describe("the mine's entrance hall (note 142 N3d)", () => {
     for (const y of [2, 3, 4]) expect(rooms.pick(11, y)?.face).toBeUndefined();
   });
 
-  it("hangs two lamps on the wall and has no window", () => {
-    const lamps = lampBuiltins(plan, set, () => undefined).map((l) => l.name);
-    expect(lamps).toEqual(["dwarf-wall-lamp-0", "dwarf-wall-lamp-0"]);
+  it("hangs two lamps on the wall and a lantern by the stairs, and has no window", () => {
+    const lamps = lampBuiltins(plan, set, () => undefined);
+    expect(lamps.map((l) => l.name)).toEqual([
+      "mine-lift",
+      "dwarf-wall-lamp-0",
+      "dwarf-wall-lamp-0",
+      "beam-lantern",
+    ]);
+    // the lift's own lamp hangs in the middle of its cage, not over the picture's left tile
+    expect(lamps[0]).toMatchObject({ radius: 5, light: { x: 2, y: 2 } });
     for (const [n, x, foot] of plan.builtins)
       if (n === "dwarf-wall-lamp-0")
         for (const c of [Math.floor(x), Math.ceil(x)])
