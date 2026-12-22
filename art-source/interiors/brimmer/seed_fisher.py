@@ -5,7 +5,7 @@
 
 The style of the P3a seeds (`seed_signature.py`): oak `H` ramp, the set's `O` outline, lit top and left
 edges, light from the top left; iron is the `silver` ramp. A piece stands on its block's lower rows.
-A shape pass follows, so nothing here is polished. Once a name is in `SHAPED` it is never redrawn.
+The shape pass (N1b, `hand_fisher.py`) redrew all seven, so they are in `SHAPED` and never redrawn here.
 
     hut   fish-counter 64x32 (the approved counter front with a slab and the scales), rod-rack 32x32,
           fish-tank 32x32, loft-ladder 32x48 (on the top wall, up to a hatch), net-post 16x32,
@@ -204,7 +204,7 @@ def sea_chest():
 PIECES = {"fish-counter": fish_counter, "rod-rack": rod_rack, "fish-tank": fish_tank,
           "loft-ladder": loft_ladder, "net-post": net_post, "creel-stack": creel_stack, "sea-chest": sea_chest}
 NAMES = list(PIECES)
-SHAPED = set()
+SHAPED = set(NAMES)  # N1b: redrawn by `hand_fisher.py`; the PNGs are the source now
 
 
 def load():
