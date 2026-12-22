@@ -656,7 +656,11 @@ describe("the square props (note 127 C9)", () => {
 
   it("leaves every stage mark, path waypoint, service, entry and festival tile open and reachable", () => {
     const need: [string, number, number][] = [];
-    const { marks, paths } = stageNames(json);
+    const stage = stageNames(json);
+    // The bridge scene's marks reach over the river, shut until the bridge is whole
+    // (`heartstage.test.ts` walks them with it open).
+    const marks = stage.marks.filter((n) => !n.startsWith("br_"));
+    const paths = stage.paths.filter((n) => !n.startsWith("br_"));
     for (const n of marks) {
       const t = markTile(json, n)!;
       need.push([`mark ${n}`, t.x, t.y]);

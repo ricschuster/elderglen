@@ -85,11 +85,14 @@ describe("heart event stage marks and paths", () => {
     const bad: string[] = [];
     for (const id of new Set(Object.values(table).map((r) => r.map))) {
       const json = mapFiles[id]!;
-      const map = maps.get(id);
+      // The bridge scene's marks stand on the deck, open once the bridge is whole.
+      const map = maps.getWith(id, new Set(["bridge-whole"]), 0);
       const { marks, paths } = stageNames(json);
       const ok = (t: { x: number; y: number }) =>
         !map.isBlocked(t.x, t.y) &&
-        !map.isWater(t.x, t.y) &&
+        // The deck lies over the river.
+        (!map.isWater(t.x, t.y) ||
+          (id === "hearthwell" && t.x >= 109 && t.y >= 61 && t.y <= 63)) &&
         !map.trees.some((r) => r.stage > 1 && r.x === t.x && r.y === t.y) &&
         !map.rocks.some((r) => r.x === t.x && r.y === t.y);
       for (const n of marks) {

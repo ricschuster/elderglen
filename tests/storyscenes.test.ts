@@ -135,7 +135,6 @@ describe("the Last Seat comes last", () => {
       const left = [...OTHERS];
       const done: string[] = [];
       const seen: string[] = [];
-      let used = false;
       for (let step = 0; step < 200 && seen.length < ALL.length; step++) {
         const act = roll(3);
         if (act === 0) {
@@ -153,17 +152,17 @@ describe("the Last Seat comes last", () => {
           // The patch dates the room to yesterday and counts it seen; a hand-in does neither.
           g.story.played = [...seen];
           delete g.story.rooms[room];
-          if (noteRooms(g)) used = true;
+          noteRooms(g);
           const now = lastSeatDue(g);
-          if (now) (seen.push(now.id), finishStory(g, now.id));
+          if (now) {
+            seen.push(now.id);
+            finishStory(g, now.id);
+          }
         } else if (act === 1) {
           sleep(g);
-          used = false;
         } else {
-          used = false;
-          const s = dueStoryScene(g, "hall", used);
+          const s = dueStoryScene(g, "hall", false);
           if (!s) continue;
-          used = true;
           seen.push(s.id);
           finishStory(g, s.id);
         }
