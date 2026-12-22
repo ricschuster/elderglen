@@ -38,7 +38,7 @@ named piece covers (`src/core/interior-shell.ts`).
 
     python3 art-source/interiors/export.py          (every set)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
-    python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's pieces, note 142 N3b)
+    python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's and the mine hall's pieces, note 142 N3b, N3d)
     python3 art-source/interiors/export.py farm     (only the barn and coop set, note 142 N2f)
 """
 import importlib.util
@@ -436,6 +436,16 @@ FORGE = {
     (64, 40): ["tool-wall"],
 }
 
+# the mine's entrance hall (note 142 N3d): `dwarf/hand_mine.py`, packed behind the forge's pieces
+MINE = {
+    (16, 32): ["ore-cart", "slayer-board", "practice-dummy", "pick-peg"],
+    (32, 16): ["floor-slab-a", "floor-slab-b"],
+    (32, 48): ["mine-stairs", "trainer-bench"],
+    (32, 64): ["mine-lift"],
+    (32, 80): ["rail-run"],
+    (48, 48): ["prop-set"],
+}
+
 
 def dwarf_seed():
     spec = importlib.util.spec_from_file_location("dseed", os.path.join(HERE, "dwarf", "seed.py"))
@@ -448,7 +458,8 @@ def dwarf(pal):
     ds = dwarf_seed()
     tiles = ds.load()
     furn = os.path.join(HERE, "..", "furniture", "dwarf")
-    sizes = {size: DWARF.get(size, []) + FORGE.get(size, []) for size in {**DWARF, **FORGE}}
+    sizes = {size: DWARF.get(size, []) + FORGE.get(size, []) + MINE.get(size, [])
+             for size in {**DWARF, **FORGE, **MINE}}
     for names in sizes.values():
         for n in names:
             if n not in tiles:
@@ -500,6 +511,7 @@ def dwarf(pal):
         for i in range(3 if n.startswith("face-") else 9):
             r, c = divmod(i, a.shape[1] // TS)
             out[f"{n}-{i}"] = a[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS]
+    out["side-sill"] = px.read_indexed(os.path.join(HERE, "dwarf", "side-sill.png"))  # the mine hall (N3d)
     pre = "int-dwarf-"
     write("interior-dwarf-16x16", out, TS, TS, pal, pre)
     for size, names in sizes.items():

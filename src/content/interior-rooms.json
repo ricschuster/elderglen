@@ -2024,6 +2024,46 @@
         ["dwarf-wall-lamp-0", 7.5, 9, 8],
         ["dwarf-wall-lamp-0", 9.5, 9, 8]
       ]
+    },
+    "mine": {
+      "set": "dwarf",
+      "rooms": [{ "name": "hall", "rect": [1, 3, 10, 7], "look": "r" }],
+      "passages": [
+        { "rect": [11, 5, 11, 5], "look": "r", "blind": true },
+        { "rect": [6, 8, 6, 8], "look": "r" }
+      ],
+      "steps": [],
+      "floorExits": [[11, 5]],
+      "strips": {
+        "r": {
+          "1": "plain-0",
+          "2": "plain-1",
+          "3": "carved",
+          "4": "plain-0",
+          "5": "plain-1",
+          "6": "plain-0",
+          "7": "carved",
+          "8": "join-l",
+          "9": "rock-2",
+          "10": "rock-3"
+        }
+      },
+      "builtins": [
+        ["floor-slab-a", 1.7, 5],
+        ["floor-slab-b", 7.9, 5],
+        ["rail-run", 6, 8],
+        ["side-sill", 11, 5],
+        ["prop-set", 8, 2],
+        ["pick-peg", 0.9, 2],
+        ["mine-lift", 1.5, 3],
+        ["dwarf-wall-lamp-0", 3.2, 2, 8],
+        ["trainer-bench", 4, 3],
+        ["slayer-board", 6.1, 2, 3],
+        ["dwarf-wall-lamp-0", 7, 2, 9],
+        ["ore-cart", 7, 3],
+        ["mine-stairs", 8.5, 3],
+        ["practice-dummy", 10, 3]
+      ]
     }
   }
 }

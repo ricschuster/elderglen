@@ -88,6 +88,13 @@ const INTERIOR_ART = new Set([
   "service:furn-stand-human",
   "service:furn-stand-elf",
   "service:furn-stand-dwarf",
+  "exit:room", // the mine hall (note 142 N3d): the side doorway to Maren's room
+  "service:lift",
+  "service:stairs",
+  "service:ore-bin",
+  "service:trainer",
+  "service:dummy",
+  "service:wall-list",
 ]);
 
 /** Whether a door (`exit`, by id) or counter (`service`, by kind) is drawn in a furnished interior. */

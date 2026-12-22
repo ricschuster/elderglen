@@ -22,6 +22,10 @@
     "int-dwarf-dwarf-wall-lamp-0",
     "int-dwarf-dwarf-wall-lamp-0-lit",
     "int-dwarf-quench-trough",
-    "int-dwarf-first-hammer"
+    "int-dwarf-first-hammer",
+    "int-dwarf-ore-cart",
+    "int-dwarf-slayer-board",
+    "int-dwarf-practice-dummy",
+    "int-dwarf-pick-peg"
   ]
 }
