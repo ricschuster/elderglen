@@ -169,6 +169,17 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     `keyframe_farm.py` until the barn draws in game.
   - Review images: `art-source/build/review/n2b-keyframe-barn.png` (barn tiers 0 to 2, coop tiers 0
     and 2) and `n2b-before-after.png`.
+- **N1b, the fisher shape pass (2026-12-21):** the seven N1a pieces redrawn from hand coordinates by
+  `art-source/interiors/brimmer/hand_fisher.py`. Sizes, names and room plans are unchanged; the PNGs are
+  the source (`SHAPED` in `seed_fisher.py`). Only those 7 sheet cells changed. Review:
+  `art-source/build/review/n1b-fisher.png` (`review_n1b.py`).
+  - **creel-stack:** two bellied creels in an over-under weave, bound lids, straps, one fish tail.
+  - **rod-rack:** three slanted tapering rods with reels, lines, floats and a hook in an oak rack.
+  - **net-post:** a diamond mesh lashed over a peg rail, gathered into a hanging fold between two posts,
+    with cork floats.
+  - **loft-ladder:** the rails lean into a dark opening that sits inside the wall face, below the rim.
+  - **fish-tank:** a clear waterline, glass glints and two plain silver fish.
+  - **fish-counter, sea-chest:** three caught fish on ice; boards, grain, riveted straps and wear.
 - **Review: N2c, the barn and coop set (2026-12-21):** read at 1x, 3x and 8x, the floor tiled 26 by
   15. Review only, nothing drawn. **Verdict: one more hand round, then the owner's look.** Ramp
   steps are `px` names; F is a `face-*` strip.
