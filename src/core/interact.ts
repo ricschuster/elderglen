@@ -89,6 +89,7 @@ import { traderProblem } from "./trader";
 import { standInLine } from "./labels";
 import { itemById } from "./items";
 import { inscriptionAt, inscriptionLine, isPageShelf } from "./lore";
+import { DOORSTOP, doorstopAt } from "./storyscenes";
 import { packWaiting, takePack } from "./lightning";
 import { NOTHING_TO_ACT_ON, act } from "./tools";
 
@@ -495,6 +496,8 @@ function actOn(
       text: inscriptionLine(carving),
     });
   if (isPageShelf(mapId, x, y)) return open("lore", {});
+  if (doorstopAt(g, mapId, x, y))
+    return open("dialogue", { name: DOORSTOP.name, text: DOORSTOP.text });
   const service = map.serviceAt(x, y);
   const shut = service ? counterShutLine(g, mapId, service.kind) : "";
   if (shut) return say(shut);

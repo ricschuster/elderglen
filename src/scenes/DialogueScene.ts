@@ -114,6 +114,12 @@ export class DialogueBox {
     this.bg.setVisible(true);
   }
 
+  /** Take the box off the screen, so what moves between two lines can be seen. */
+  away(): void {
+    this.hide();
+    this.open = false;
+  }
+
   private clear(): void {
     for (const o of this.extras) o.destroy();
     this.extras = [];

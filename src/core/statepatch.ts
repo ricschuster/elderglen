@@ -22,6 +22,7 @@ import { FARM_STORE } from "./mapstore";
 import { pondAt, pondable, putFish } from "./pond";
 import { FISH_POND } from "./pondsite";
 import { PAGE_TOTAL } from "./lore";
+import { markFinishedPlayed, noteRooms, storySceneById } from "./storyscenes";
 import { LEVEL_XP, MAX_LEVEL, SKILLS, type Skill } from "./skills";
 import type { GameState } from "./save";
 import { setFlag } from "./worldflags";
@@ -62,6 +63,8 @@ export interface StatePatch {
   items?: Record<string, number>;
   /** Raise a skill to at least this level (1 to 10). Never lowers one. */
   skills?: Partial<Record<Skill, number>>;
+  /** The hall story scene left to play (note 144); every other finished room's counts as seen. */
+  story?: string;
   /** Finish every bundle in these hall rooms (rooms they depend on are not filled for you). */
   hallRooms?: string[];
   /** Finish these bundles by id. */
@@ -242,6 +245,15 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
       problems.push(...quiet);
       break;
     }
+  }
+
+  // Rooms a patch fills count as finished yesterday with their scenes seen, so a stage does not
+  // open one unasked; `story` names the one still owed (note 144).
+  if (ids.length > 0 || p.story !== undefined) {
+    noteRooms(g, g.day.clock.day - 1);
+    if (p.story !== undefined && !storySceneById(p.story))
+      problems.push(`unknown story scene ${p.story}`);
+    else markFinishedPlayed(g, p.story === undefined ? [] : [p.story]);
   }
 
   for (const f of p.flags ?? []) setFlag(g, f);

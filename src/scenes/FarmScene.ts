@@ -35,6 +35,7 @@ import {
 } from "../core/areas";
 
 import { eventAtTile, placesAt } from "../core/eventrun";
+import { dueStoryScene, noteRooms } from "../core/storyscenes";
 import {
   inPlaceClockHeld,
   ORGANISER,
@@ -1452,6 +1453,7 @@ export class FarmScene extends Phaser.Scene {
       updateHuntView(this);
     } else updateHunt(this, dt);
     this.checkHeartEvent();
+    this.checkStoryScene();
     this.checkWedding();
     const marching = updateParade(this, dt) || this.petScene;
     if (marching) cancelTap(this);
@@ -2659,6 +2661,18 @@ export class FarmScene extends Phaser.Scene {
       minute,
     });
     if (event) this.open("heart-event", { id: event.id });
+  }
+
+  /**
+   * Story scenes (note 144): note the day a hall room is finished, and start the scene owed on
+   * this map. A guest sees none yet (ADR 0020 leaves that to M4).
+   */
+  private checkStoryScene(): void {
+    if (isGuest() || this.leaving) return;
+    noteRooms(this.state);
+    if (isFestivalMap(this.mapId)) return;
+    const s = dueStoryScene(this.state, this.mapId);
+    if (s) this.open("heart-event", { id: s.id });
   }
 
   /** Open a screen over the farm. The farm is paused until it closes. */

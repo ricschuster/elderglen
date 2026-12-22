@@ -60,20 +60,16 @@ import { cropById } from "../core/crops";
 import { DEPTH, sortDepth, tileDepth } from "./depth";
 import {
   HALL_ART_MAP,
-  HALL_PLAQUE,
   HALL_REGIONS,
-  HALL_WINDOWS,
-  hallFronts,
-  hallLamps,
-  hallMarkKey,
   hallRegionKey,
   hallRegionRoom,
-  hallRegionStates,
-  hallSeams,
   hallWash,
   regionRect,
   SHARED_REGION,
 } from "../core/hall-art";
+import { DOORSTOP, doorstopThere } from "../core/storyscenes";
+import { paintHall } from "./hall-draw";
+import { propTexture } from "./story-props";
 import { propShadow } from "./shadows";
 import { objectShadowWidth } from "../core/shadow";
 import { FARM_STORE } from "../core/mapstore";
@@ -518,9 +514,8 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
 }
 
 /**
- * The village hall from its baked key frames (note 136 V6s1): each region's restored or ruined
- * picture by `Hall.completedRooms`, the seams, the fronts sorted by foot, and in restored regions
- * the lit lamps. Drawn with the ground, so a room finished in the hall shows when its panel closes.
+ * The village hall (`hall-draw.ts`), drawn with the ground, so a room finished in the hall shows
+ * when its panel closes. The doorstop beside the door stands until Marl takes it (note 144).
  */
 function drawHall(farm: FarmScene): void {
   if (
@@ -528,9 +523,6 @@ function drawHall(farm: FarmScene): void {
     !farm.textures.exists(hallRegionKey(SHARED_REGION, "ruined"))
   )
     return;
-  const states = hallRegionStates(
-    new Set(farm.state.hall.completedRooms.map((r) => r.id)),
-  );
   const add = (x: number, y: number, key: string, depth: number) => {
     if (!farm.textures.exists(key)) return undefined;
     const image = farm.add.image(x, y, key).setOrigin(0, 0).setDepth(depth);
@@ -538,47 +530,21 @@ function drawHall(farm: FarmScene): void {
     farm.sprites.push(image);
     return image;
   };
-  // "shared" first (its picture has the room rects clear), the rooms over it, between the map's layers
-  for (const r of [
-    SHARED_REGION,
-    ...HALL_REGIONS.filter((n) => n !== SHARED_REGION),
-  ]) {
-    const [x0, y0] = regionRect(r);
-    add(x0!, y0!, hallRegionKey(r, states[r]!), DEPTH.map + HALL_PICTURE_DEPTH);
-  }
-  for (const s of hallSeams(states))
-    add(s.x, s.y, s.key, DEPTH.map + HALL_PICTURE_DEPTH + 0.001);
-  for (const f of hallFronts(states))
-    add(f.x, f.y, f.key, sortDepth(f.foot - 4));
-  for (const w of HALL_WINDOWS) {
-    const night = add(w.x, w.y, "int-kingdom-window-night", DEPTH.decal + 0.4);
-    if (!night) continue;
+  paintHall(farm.state.hall, farm.lampsOn(), add, (night) => {
     night.setAlpha(0).setVisible(false);
     farm.windowNights.push(night);
-  }
-  if (!farm.lampsOn()) return;
-  for (const l of hallLamps(states))
-    add(l.x, l.y, "int-kingdom-lamp-lit", DEPTH.decal + 0.45)?.setFlipX(l.flip);
-}
-
-/** The plaque's six marks by finished room, over the baked plaque in both states (V6s3). */
-function drawPlaqueMarks(farm: FarmScene): void {
-  if (farm.mapId !== HALL_ART_MAP) return;
-  const hall = farm.state.hall;
-  hall.rooms.slice(0, HALL_PLAQUE.spots.length).forEach((room, i) => {
-    const [x, y] = HALL_PLAQUE.spots[i]!;
-    const key = hallMarkKey(i, hall.roomComplete(room.id));
-    if (!farm.textures.exists(key)) return;
-    const image = farm.add
-      .image(x!, y!, key)
-      .setOrigin(0, 0)
-      .setDepth(DEPTH.map + HALL_PICTURE_DEPTH + 0.002);
-    farm.uiCamera.ignore(image);
-    farm.sprites.push(image);
   });
+  if (doorstopThere(farm.state)) {
+    const ts = farm.map.tileSize;
+    const y = (DOORSTOP.y + 1) * ts - 2;
+    add(
+      DOORSTOP.x * ts + 2,
+      y - 7,
+      propTexture(farm, "doorstop"),
+      sortDepth(y),
+    );
+  }
 }
-/** Over the ground layer's canvas (layer 0), under the next map layer (`mapart.ts`, 0.01 a layer). */
-const HALL_PICTURE_DEPTH = 0.005;
 
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
@@ -646,7 +612,6 @@ export function drawGround(farm: FarmScene): void {
   drawRoomLight(farm, ts);
   drawFarmInside(farm, ts);
   drawHall(farm);
-  drawPlaqueMarks(farm);
   // The built-in house windows (note 135) draw as the hung window they look like, unless a bought
   // window hangs over one.
   const builtIn = shownHouseWindows(farm.mapId, farm.state.houseTier, (x, y) =>
@@ -1379,7 +1344,7 @@ export function drawRooms(farm: FarmScene): void {
   farm.wash.clear();
   const hall = farm.state.hall;
   // The hall with its baked art (V6s3): the pictures show done and ready, a room not ready keeps a lighter grey
-  // over its region, and the plaque's marks are pictures (`drawPlaqueMarks`).
+  // over its region, and the plaque's marks are pictures (`hall-draw.ts`).
   if (
     farm.mapId === HALL_ART_MAP &&
     farm.textures.exists(hallRegionKey(SHARED_REGION, "ruined"))
