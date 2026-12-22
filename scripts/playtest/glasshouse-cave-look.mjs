@@ -1,15 +1,16 @@
-// The insides of the greenhouse and the farm cave, and the lanterns of the barn and the coop, in game (note 142 N7a).
+// The insides of the greenhouse and the farm cave, and the lanterns of the barn and the coop, in game (note 142 N7a, N7b).
 //   node scripts/playtest/glasshouse-cave-look.mjs [out dir] [greenhouse] [cave] [barn] [coop]
+// The mushroom boxes and the dehydrator are used with Action as a player does, and what they give is checked.
 // Day and night: the greenhouse empty and planted (crops, a sprinkler, a fruit tree), the cave with each choice, the barn
 // and the coop at their smallest and largest. Shots at 3 screen px a game px without the HUD, in the out dir
-// (playtest-out/n7a), and all of them on art-source/build/review/n7a-ingame.png (needs python3 with PIL).
+// (playtest-out/n7b), and all of them on art-source/build/review/n7b-ingame.png (needs python3 with PIL).
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { launch, sleepMs } from "./lib.mjs";
 
-const [out = "playtest-out/n7a", ...only] = process.argv.slice(2);
+const [out = "playtest-out/n7b", ...only] = process.argv.slice(2);
 const wanted = (n) => only.length === 0 || only.includes(n);
-const SHEET = "art-source/build/review/n7a-ingame.png";
+const SHEET = "art-source/build/review/n7b-ingame.png";
 fs.mkdirSync(out, { recursive: true });
 
 const { b, p, errs } = await launch({
@@ -122,6 +123,9 @@ if (wanted("greenhouse")) {
   });
   await stand(10, 6);
   await shot("greenhouse-planted-day", BOX);
+  await enter("greenhouse", 1140);
+  await stand(10, 6);
+  await shot("greenhouse-planted-dusk", BOX);
   await enter("greenhouse", NIGHT, "winter");
   await stand(10, 6);
   await shot("greenhouse-planted-night", BOX);
@@ -131,7 +135,7 @@ if (wanted("cave")) {
   await state((s) => {
     s.cave.asked = true;
     s.cave.choice = "bats";
-    const fruit = ["apple", "blackberry", "cherry", "apricot"];
+    const fruit = ["apple", "bramble-berry", "cherry", "apricot"];
     fruit.forEach((id, i) =>
       s.cave.fruit.set(`${1 + i * 2},${2 + (i % 3)}`, id),
     );
@@ -164,6 +168,50 @@ if (wanted("cave")) {
     await stand(4, 2);
     await shot(`cave-boxes-${t}`, BOX);
   }
+  // In play: pick the ready box over the player, load the dehydrator and empty it when it is done.
+  await enter("farm-cave", NOON);
+  const act = (x) =>
+    p.evaluate((x) => {
+      const f = window.__game.scene.getScene("farm");
+      f.pos = { x: (x + 0.5) * 16, y: 3 * 16 - 2 };
+      f.facing = "up";
+      f.message = "";
+      f.action();
+      const s = f.state;
+      return {
+        message: f.message,
+        boxes: s.cave.boxes.map((b) => b.ready ?? null),
+        dehydrator: s.cave.dehydrator ?? null,
+        morel: s.inventory.count("morel"),
+        dried: s.cave.dehydrator && s.inventory.count(s.cave.dehydrator.output),
+      };
+    }, x);
+  const picked = await act(4);
+  say({ "pick the third box": picked });
+  await shot("cave-used-picked", BOX);
+  await state((s) => {
+    s.inventory.add("morel", 5);
+    const f = window.__game.scene.getScene("farm");
+    for (let i = 0; i < 40; i++)
+      if (s.inventory.slot(i)?.id === "morel") f.selected = i;
+  });
+  const loaded = await act(9);
+  say({ "load the dehydrator": loaded });
+  await state((s) => {
+    if (s.cave.dehydrator) s.cave.dehydrator.doneAt = 0;
+  });
+  await shot("cave-used-dried", BOX);
+  const output = loaded.dehydrator?.output;
+  const emptied = await act(9);
+  const got = await p.evaluate(
+    (id) =>
+      window.__game.scene.getScene("farm").state.inventory.count(id ?? "morel"),
+    output,
+  );
+  say({ "empty the dehydrator": emptied, output, got });
+  const ok =
+    picked.boxes[2] === null && output && !emptied.dehydrator && got > 0;
+  say({ "cave in use": ok ? "ok" : "FAILED" });
 }
 const HERD = {
   barn: ["cow", "goat", "sheep", "pig", "cow", "sheep"],

@@ -7,9 +7,10 @@ from the way out. The map keeps one row of wall at the back, so the rock rises t
 (`cave-shell-over`, `over` in `interior-rooms.json`). The row the map blocks along the back is a natural ledge, bare for
 the fruit bats and carrying the six boxes and the dehydrator for the mushrooms. Light from the upper left.
 
-    shell         cave-shell 176x128, cave-shell-over 176x32
+    shell         cave-shell 176x128, cave-shell-over 176x32, cave-shell-day 176x128 (only the day at the way out,
+                  laid over the shell while it is light: `drawRoomLight` in `farm-draw.ts`)
     standing      cave-lantern 16x32 (on a root)
-    by the choice bat-roost 32x24 (asleep in the ceiling), mushroom-box 16x24 (`farm-draw.ts`)
+    by the choice bat-roost, bat-roost-b 32x24 (asleep on a root), mushroom-box, mushroom-box-b 16x24 (`farm-draw.ts`)
 """
 import importlib.util
 import os
@@ -23,11 +24,11 @@ _s = importlib.util.spec_from_file_location("htent_n7c", os.path.join(HERE, ".."
 ht = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(ht)
 px, I, O, R, OB, new = ht.px, ht.I, ht.O, ht.R, ht.OB, ht.new
-SD, CR, GD, SI, LW = ht.SD, ht.CR, ht.GD, ht.SI, ht.LW
+SD, CR, GD, SI, LW, WO = ht.SD, ht.CR, ht.GD, ht.SI, ht.LW, ht.WO
 VOID = I("void", 0)
 BK = (I("bark", 3), I("bark", 4), I("bark", 5), I("bark", 6))
 RK = (I("post", 0), I("post", 1), I("post", 2), I("bark", 4), I("bark", 5))  # the rock, dark to lit
-FLOOR, PALE, DAY, DIM = I("bark", 4), I("bark", 5), I("bark", 6), CR(1)
+FLOOR, TROD, PALE, DAY, DIM = I("bark", 4), SD(4), I("bark", 5), I("bark", 6), CR(1)
 W, OVER, H = 176, 32, 128
 FULL = OVER + H
 
@@ -92,7 +93,33 @@ def root(a, pts, w):
     a[y + 1, x] = RK[0]
 
 
-def shell():
+# the ground feet have worn: from the way out, forking to the ledge and to its right end. y, left, right, each by hand
+TRACK = [(159, 81, 94), (146, 80, 95), (140, 79, 97), (133, 75, 96), (127, 76, 99), (120, 72, 103), (114, 73, 104), (108, 67, 111),
+         (102, 68, 121), (97, 63, 126), (92, 64, 137), (87, 58, 141), (82, 45, 150), (77, 41, 154), (72, 46, 156), (69, 60, 151)]
+ISLE = [(99, 107, 109), (95, 100, 118), (91, 102, 124), (87, 98, 131), (83, 108, 136), (80, 117, 129)]  # untrodden, between the two ways
+# the day at the way out: its soft edge and its core
+SOFT = [(159, 80, 95), (146, 79, 96), (140, 75, 98), (134, 71, 99), (128, 67, 97), (123, 68, 92), (120, 74, 88)]
+CORE = [(159, 81, 94), (146, 81, 93), (140, 79, 94), (134, 77, 92), (130, 79, 88)]
+RAG = (0, 2, 1, -1, 0, 3, 1, -2, 0, 1, 4, 2, 0, -1, 2, 0, -2, 1, 3, 0, 1, -1, 0, 2, -1)  # how far an edge strays, two or three rows at a time
+
+
+def ragged(pts, k):
+    """The area between two hand set edges, its rim broken into short steps."""
+    m = np.zeros((FULL, W), bool)
+    lo, hi = pts[-1][0], pts[0][0]
+    ys = [p[0] for p in pts[::-1]]
+    y, i = lo, k
+    while y <= hi:
+        n = 2 + (i * 5 + k) % 2
+        for yy in range(y, min(y + n, hi + 1)):
+            xa, xb = (int(round(np.interp(yy, ys, [p[c] for p in pts[::-1]]))) for c in (1, 2))
+            calm = yy > 144
+            m[yy, xa - (0 if calm else RAG[i % 25]):xb + 1 + (0 if calm else RAG[(i * 3 + 7) % 25])] = True
+        y, i = y + n, i + 1
+    return m
+
+
+def shell(day=False):
     a = new(W, FULL)
     a[:] = VOID
     yy, xx = np.mgrid[:FULL, :W]
@@ -139,12 +166,14 @@ def shell():
         a[64, x + n - 1] = RK[0]
     # ---- the dry floor
     a[floor] = FLOOR
-    worn = ((xx - 90) / (43 + 3 * np.sin(yy / 6.0))) ** 2 + ((yy - 106) / (24 + 2.5 * np.sin(xx / 8.0))) ** 2 <= 1
-    a[floor & (worn | (np.abs(xx - 88 + wob(yy, 2)) < 11) & (yy > 110))] = PALE
-    # the day from outside: a fan that opens into the room, its far end round
-    fan = np.abs(xx - 87.5 + .12 * (150 - yy)) < 6.5 + .3 * (150 - yy)
-    a[floor & fan & (((xx - 85) / 26) ** 2 + ((yy - 146) / 25) ** 2 <= 1)] = DAY
-    a[floor & (yy >= 144)] = DAY
+    a[floor & ragged(TRACK, 3) & ~ragged(ISLE, 11)] = TROD
+    for x, y, n in ((58, 78, 9), (66, 79, 7), (112, 79, 8), (121, 88, 7), (58, 95, 8), (70, 108, 9), (98, 111, 10), (84, 119, 8), (86, 134, 7),
+                    (130, 81, 6)):  # where most feet go
+        a[y, x:x + n] = PALE
+        a[y + 1, x + 2:x + n + 2] = PALE
+    if day:
+        a[floor & ragged(SOFT, 6)] = PALE
+        a[floor & ragged(CORE, 15)] = DAY
     for x, y, n in ((27, 80, 6), (48, 74, 5), (66, 92, 6), (31, 104, 5), (56, 116, 6), (36, 131, 5), (112, 76, 6), (139, 86, 6),
                     (122, 104, 5), (146, 112, 6), (118, 128, 6), (138, 134, 4), (99, 90, 5), (74, 81, 4)):  # scuffs, short and flat
         a[y, x:x + n] = DIM
@@ -155,9 +184,9 @@ def shell():
         a[y + 2, x:x + w] = CR(1)
         a[y + 3, x + 1:x + w + 1] = RK[2]
     shade = floor & ht_near(~floor, 2.6) & (yy < 150)
-    low = {FLOOR: RK[2], PALE: FLOOR, DAY: PALE, DIM: RK[2]}
+    low = {FLOOR: RK[2], TROD: FLOOR, PALE: FLOOR, DAY: PALE, DIM: RK[2]}
     a[shade] = np.vectorize(lambda v: low.get(v, v), otypes=[np.uint8])(a[shade])
-    a[158:, 80:96] = np.where(out[158:, 80:96], LW(5), a[158:, 80:96])
+    a[158:, 80:96] = np.where(out[158:, 80:96], LW(5) if day else PALE, a[158:, 80:96])
     # ---- the roots
     root(a, ((52, 10), (54, 20), (50, 28), (52, 37), (49, 44)), 3)
     root(a, ((54, 21), (60, 27), (61, 34)), 2)
@@ -194,37 +223,58 @@ WOOD = {"O": O, "h": SD(7), "l": SD(6), "m": SD(5), "d": SD(4), "k": SD(3), "e":
         "n": CR(2)}
 
 
-def mushroom_box():
+def mushroom_box(pins=("eefeewre", "ewreenfe", "ennfeeee", "feeeeefe")):
     """A shallow oak box of dark mould on two bearers, the first pin heads showing. A ready mushroom stands on it."""
     a = new(16, 24)
-    pic(a, 0, 8, [".OOOOOOOOOOOOOO.",
-                  "OllllllllllllllO",
-                  "OlOOOOOOOOOOOOmO",
-                  "OlOeeeefeeeeeOmO",
-                  "OlOewreefeeeeOmO",
-                  "OlOenefeewreeOmO",
-                  "OlOeeeeeenefeOmO",
-                  "OmmmmmmmmmmmmmmO",
-                  "OllllOlllllOlllO",
-                  "OmmmdOmmmmdOmmdO",
-                  "OdkddOdddkdOdddO",
-                  "OOOOOOOOOOOOOOOO",
-                  "OkkO........OkkO",
-                  "OOOO........OOOO"], WOOD)
+    pic(a, 1, 8, ["OOOOOOOOOOOOOO",
+                  "OllllllllllmmO",
+                  "OlOOOOOOOOOOdO",
+                  "OlO" + pins[0] + "OdO",
+                  "OlO" + pins[1] + "OdO",
+                  "OlO" + pins[2] + "OdO",
+                  "OlO" + pins[3] + "OdO",
+                  "OllllmllllmmdO",
+                  "OmmmmmmmmmddkO",
+                  "OddkkddddddkkO",
+                  "OOOOOOOOOOOOOO"], {**WOOD, "l": SD(5), "m": SD(4), "d": SD(3), "k": SD(2)})
+    # split logs under it, so it stands off the damp stone
+    a[19, 2:5] = a[19, 11:14] = SD(3)
+    a[20, 2:5] = a[20, 11:14] = O
+    return a
+
+
+FUR = {"O": O, "a": WO(3), "b": WO(2), "c": WO(1), "d": WO(0), "f": SD(3), "g": SD(4), "n": SD(2), "e": WO(2)}
+# asleep head down, the wings folded round the body, their long fingers showing: feet, wings, furry head, big ears
+ASLEEP = ["...O..O...", "...O..O...", "..ObOOcO..", "..OabccO..", "..OabccO..", ".OaabcccO.", ".OabOcccO.", ".OabOccdO.", "OaabOccddO",
+          "OabbOcOcdO", "OabObOOcdO", "OabOffOcdO", "OaOffffOdO", ".OOgfffOO.", ".OggffffO.", ".OOOffOOO.", ".OgffffnO.", ".OeOnnOeO.",
+          ".OeOOOOeO.", "..O....O.."]
+# one with its face tucked in, only the ears out
+TUCKED = ["..O..O..", "..O..O..", ".ObOOcO.", ".OabccO.", ".OabccO.", "OaabcccO", "OabOcccO", "OabOccdO", "OabObcdO", "OabbOcdO", "OaabOcdO",
+          "OabbOddO", ".OabOdO.", ".OOffOO.", ".OeOOeO.", ".OO..OO."]
+YOUNG = ["..O.O..", ".ObOcO.", ".OabcO.", "OabOccO", "OabOcdO", "OaOOOdO", ".OgffO.", ".OOfOO.", ".OgfnO.", ".OeOeO.", "..O.O.."]
+
+
+def roost(root, bats):
+    """Fruit bats asleep on a root under the ceiling. `root` is its top row at each fourth pixel."""
+    a = new(32, 24)
+    for x in range(1, 31):
+        y = root[x // 4]
+        thin = x < 4 or x > 27  # its ends run back into the rock
+        a[y, x] = SD(4) if thin or x in (9, 10, 11, 19, 20, 24) else SD(5)
+        a[y + 1, x] = RK[0] if thin else SD(3)
+        if not thin:
+            a[y + 2, x] = RK[0]
+    for art, x, y, flip in bats:
+        pic(a, x, y, [r[::-1] for r in art] if flip else art, {**FUR, "a": WO(2), "c": WO(2), "d": WO(1)} if flip else FUR)
     return a
 
 
 def bat_roost():
-    """Two fruit bats and a young one asleep in the ceiling, wrapped in their wings, ears down."""
-    a = new(32, 24)
-    key = {"O": O, "a": I("roof", 2), "b": I("roof", 3), "c": RK[1], "f": SD(4), "g": SD(5), "k": RK[0], "n": SD(3)}
-    old = ["....O.O....", "....O.O....", "...OcOcO...", "..ObaOacO..", ".ObaaOaacO.", ".ObacOaacO.", "ObaacOacacO", "ObacaOaccaO", "ObacaOacacO",
-           "ObacaOaacO.", ".ObacOacO..", ".OOOOOOOO..", "..OggfffO..", "..OgkfkfO..", "..OgfffnO..", "...OfknO...", "..OnOOOnO..", "..OO...OO.."]
-    young = ["..O.O..", ".OcOcO.", "ObaOacO", "ObaOacO", "ObaOacO", ".OOOOO.", ".OgffO.", ".OkfkO.", ".OfkfO.", "OnOOOnO", ".O...O."]
-    pic(a, 0, 0, old, key)
-    pic(a, 12, 3, young, key)
-    pic(a, 20, 1, [r[::-1] for r in old], {**key, "a": I("roof", 2), "b": RK[1], "c": I("roof", 3)})
-    return a
+    return roost((1, 1, 0, 0, 1, 1, 2, 2), [(ASLEEP, 1, 2, False), (YOUNG, 12, 1, False), (TUCKED, 22, 3, True)])
+
+
+def bat_roost_b():
+    return roost((2, 1, 1, 0, 0, 0, 1, 1), [(TUCKED, 2, 2, False), (ASLEEP, 18, 1, True)])
 
 
 def cave_lantern():
@@ -240,17 +290,24 @@ def cave_lantern():
     return a
 
 
-_whole = []
+_whole = {}
 
 
-def whole():
-    if not _whole:
-        _whole.append(shell())
-    return _whole[0]
+def whole(day=False):
+    if day not in _whole:
+        _whole[day] = shell(day)
+    return _whole[day]
 
 
-PIECES = {"cave-lantern": cave_lantern, "mushroom-box": mushroom_box, "bat-roost": bat_roost}
-SHELL = {"cave-shell": lambda: whole()[OVER:], "cave-shell-over": lambda: whole()[:OVER]}
+def day():
+    """Only what the day changes on the shell, clear elsewhere."""
+    lit = whole(True)
+    return np.where(lit != whole(), lit, 0)[OVER:]
+
+
+PIECES = {"cave-lantern": cave_lantern, "mushroom-box": mushroom_box,
+          "mushroom-box-b": lambda: mushroom_box(("eeefeeee", "feeewree", "eefennef", "eeeeefee")), "bat-roost": bat_roost, "bat-roost-b": bat_roost_b}
+SHELL = {"cave-shell": lambda: whole()[OVER:], "cave-shell-over": lambda: whole()[:OVER], "cave-shell-day": day}
 NAMES = [*SHELL, *PIECES]
 
 

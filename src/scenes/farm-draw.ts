@@ -1341,10 +1341,10 @@ export function drawWorld(
   drawBunting(farm);
 }
 
-/** Where the farm cave's sleeping bats hang (tile x, px over the map's first floor row), once fruit bats were asked in. */
+/** Where the farm cave's sleeping bats hang (picture, tile x, px over the map's first floor row), once fruit bats were asked in. */
 const BAT_ROOSTS = [
-  [2, -12],
-  [7.25, -14],
+  ["bat-roost", 2, -12],
+  ["bat-roost-b", 7.25, -14],
 ] as const;
 /** The mushroom boxes stand on the cave's ledge, a little above their tile's foot; their mould is this far up. */
 const BOX_LIFT = 3;
@@ -1361,10 +1361,12 @@ export function drawCave(
     const key = iconKey(f.id);
     if (key) put(f.x, f.y, key);
   }
-  if (cave.choice === "bats" && farm.textures.exists("int-cave-bat-roost"))
-    for (const [x, lift] of BAT_ROOSTS) {
+  if (cave.choice === "bats")
+    for (const [name, x, lift] of BAT_ROOSTS) {
+      const key = `int-cave-${name}`;
+      if (!farm.textures.exists(key)) continue;
       const image = farm.add
-        .image(x * ts, ts + lift, "int-cave-bat-roost")
+        .image(x * ts, ts + lift, key)
         .setOrigin(0, 1)
         .setDepth(DEPTH.decal);
       farm.uiCamera.ignore(image);
@@ -1374,8 +1376,9 @@ export function drawCave(
   for (const s of farm.map.services) {
     if (s.kind === "mushroom-box") {
       const box = cave.boxes[Number(s.id.split("-")[1]) - 1];
-      if (farm.textures.exists("int-cave-mushroom-box")) {
-        const drawn = put(s.x, s.y, "int-cave-mushroom-box");
+      const look = `int-cave-mushroom-box${s.x % 2 ? "-b" : ""}`;
+      if (farm.textures.exists(look)) {
+        const drawn = put(s.x, s.y, look);
         drawn.y -= BOX_LIFT;
         // the mushroom that is ready stands in it, so the player sees which it is
         const ready = box?.ready && iconKey(box.ready);

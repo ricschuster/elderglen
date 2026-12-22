@@ -34,9 +34,17 @@ describe("the farm cave inside (note 142 N7a)", () => {
     ]);
   });
 
+  it("keeps the day at the way out as a picture of its own, so it goes with the daylight (N7b)", () => {
+    expect(size.get("int-cave-cave-shell-day")).toEqual(
+      size.get("int-cave-cave-shell"),
+    );
+  });
+
   it("holds a picture for each of the two choices, the boxes one tile wide on the ledge", () => {
-    expect(size.has("int-cave-bat-roost")).toBe(true);
-    expect(size.get("int-cave-mushroom-box")![0]).toBe(16);
+    for (const b of ["", "-b"]) {
+      expect(size.has(`int-cave-bat-roost${b}`)).toBe(true);
+      expect(size.get(`int-cave-mushroom-box${b}`)![0]).toBe(16);
+    }
     const boxes = m.services.filter((s) => s.kind === "mushroom-box");
     expect(boxes).toHaveLength(6);
     for (const b of boxes) expect(m.isBlocked(b.x, b.y)).toBe(true);
