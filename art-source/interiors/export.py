@@ -39,6 +39,7 @@ named piece covers (`src/core/interior-shell.ts`).
     python3 art-source/interiors/export.py all      (every set but the farm's; also rewrites the baked hall)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
     python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's and the mine hall's pieces, note 142 N3b, N3d)
+    python3 art-source/interiors/export.py wizard   (only the hermit's tower, note 142 N4b)
     python3 art-source/interiors/export.py farm     (only the barn and coop set, note 142 N2f)
 """
 import importlib.util
@@ -684,7 +685,24 @@ def farm():
         write(f"interior-farm-{w}x{h}", pics, w, h, pal, "int-farm-")
 
 
-SETS = {"hall": lambda: hall(), "dwarf": lambda: dwarf(px.variant_palette("home")), "farm": farm}
+def wizard():
+    """N4b (note 142): the hermit's tower (`wizard/`) as `int-wizard-<piece>`, a sheet for each picture size
+    (`interior-wizard-<w>x<h>`). The shell is one picture (`wizard/shell.py`), no cells; `-0` names are wizard
+    core set pieces of `art-source/furniture/wizard/` the plan places."""
+    spec = importlib.util.spec_from_file_location("wtower", os.path.join(HERE, "wizard", "hand_tower.py"))
+    ht = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ht)
+    furn = os.path.join(HERE, "..", "furniture", "wizard")
+    sizes = {}
+    for n in ["tower-shell", *ht.PIECES, *ht.CORE]:
+        a = px.read_indexed(os.path.join(furn if n in ht.CORE else os.path.join(HERE, "wizard"), n + ".png"))
+        sizes.setdefault((a.shape[1], a.shape[0]), {})[n] = a
+    pal = px.variant_palette("home")
+    for (w, h), pics in sorted(sizes.items()):
+        write(f"interior-wizard-{w}x{h}", pics, w, h, pal, "int-wizard-")
+
+
+SETS = {"hall": lambda: hall(), "dwarf": lambda: dwarf(px.variant_palette("home")), "farm": farm, "wizard": wizard}
 
 
 def run(args):
