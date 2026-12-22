@@ -14,6 +14,7 @@ import { socialRows } from "../src/core/menupages";
 import { pendingChoice } from "../src/core/professions";
 import { maps } from "../src/content/maps";
 import { START } from "../src/core/maps";
+import { lightLayer } from "../src/core/lights";
 import { pondAt, pondBlockers, pondUse, stateOf } from "../src/core/pond";
 
 describe("stage setup", () => {
@@ -100,6 +101,29 @@ describe("stages", () => {
 });
 
 describe("patch keys for stages", () => {
+  it("stands the night lights on any new farm, one campfire unlit", () => {
+    for (let i = 0; i < 20; i++) {
+      const r = buildStage("farm-night-lights")!;
+      expect(r.problems).toEqual([]);
+      const glows = lightLayer(r.state, "farm");
+      expect(glows).toHaveLength(5);
+      expect(glows.some((l) => l.x === 60 && l.y === 27)).toBe(false);
+    }
+  });
+
+  it("reports a light that cannot stand or burn", () => {
+    const g = newGame();
+    const at = { x: 63, y: 22 };
+    expect(
+      applyStatePatch(g, { lights: [{ id: "torch", x: 0, y: 0 }] }).problems,
+    ).toHaveLength(1);
+    expect(g.inventory.count("torch")).toBe(0);
+    expect(
+      applyStatePatch(g, { lights: [{ id: "torch", ...at, lit: true }] })
+        .problems,
+    ).toHaveLength(1);
+  });
+
   it("rejects bad marriage, floor and tier values", () => {
     const g = newGame();
     expect(
