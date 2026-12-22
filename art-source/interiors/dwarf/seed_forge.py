@@ -32,6 +32,21 @@ ROCKS = [(8, 13, 14, 8, 2, 1), (31, 11, 13, 7, 3, -1), (55, 14, 14, 8, 2, 1), (7
          (94, 40, 7, 7, 3, -1)]
 # hand placed cracks: runs of pixels from (x, y) by steps
 CRACKS = [(24, 23, "drdr"), (62, 24, "dldd"), (34, 38, "rrdr"), (72, 9, "drd"), (4, 23, "ddr"), (80, 38, "rdrr")]
+# N3c: long slanting fissures over several boulders, lit along their right lip; and joints closed again (x, y, w, h),
+# so two neighbours read as one mass of rock and the wall is less like laid blocks
+FISSURES = [(13, 16, "drddrdrddrddrdr"), (51, 21, "ddlddldddlddl"), (88, 15, "ddrdrddrddrd")]
+CLOSED = [(27, 30, 9, 8), (64, 16, 9, 7), (1, 31, 8, 6), (81, 30, 8, 7), (47, 31, 6, 6)]
+SLANT = .5  # how far a boulder leans, by its facet slope
+
+
+def lean(x, y, w):
+    """The boulder that owns a pixel of the wall: as `nearest`, each one sheared by its own slope."""
+    best = []
+    for i, (cx, cy, rx, ry, _, slope) in enumerate(ROCKS):
+        dy = y - cy
+        dx = (x - cx + w // 2) % w - w // 2 + SLANT * slope * dy
+        best.append(((abs(dx) / rx) ** 2.2 + (abs(dy) / ry) ** 2.2, i))
+    return min(best)[1]
 
 
 def nearest(x, y, sites, w=None, h=None):
@@ -50,7 +65,7 @@ def nearest(x, y, sites, w=None, h=None):
 
 def rock_wall():
     W, H = 96, 48
-    own = np.array([[nearest(x, y, ROCKS, W) for x in range(W)] for y in range(H)])
+    own = np.array([[lean(x, y, W) for x in range(W)] for y in range(H)])
     a = np.zeros((H, W), np.uint8)
     for y in range(H):
         for x in range(W):
@@ -68,6 +83,17 @@ def rock_wall():
             if dn != i or rt != i:
                 v = K(1)
             a[y, x] = v
+    for x0, y0, w, h in CLOSED:
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                if a[y, x % W] == K(1):  # take the stone on the left, a step down: a crease, not a joint
+                    a[y, x % W] = K(2)
+    for x, y, run in FISSURES:
+        for c in run:
+            a[y, x % W] = K(1)
+            if a[y, (x + 1) % W] != K(1):
+                a[y, (x + 1) % W] = K(4) if a[y, (x + 1) % W] == K(3) else K(3)
+            x, y = x + (c == "r") - (c == "l"), y + 1
     for x, y, run in CRACKS:
         for c in run:
             a[y, x % W] = K(1)
@@ -92,12 +118,21 @@ def rock_wall():
 
 def join(rock):
     """Dressed stone broken off in steps against the rock: a course at a time, with a dark seam."""
-    edge = [7] * 8 + [9] * 6 + [12] * 8 + [8] * 7 + [11] * 7 + [6] * 6 + [9] * 6  # px of dressed stone, per row
-    plain = px.read_indexed(os.path.join(HERE, "face-plain-1.png"))
+    # px of dressed stone per row: the rim, crown, band, three courses, the foot. Each step is a whole broken stone
+    edge = [6] * 8 + [5] * 7 + [10] * 7 + [13] * 7 + [6] * 7 + [11] * 7 + [8] * 5
+    plain = px.read_indexed(os.path.join(HERE, "face-plain-1.png")).copy()
+    # the band's boss is cut off by the break and read as a keyhole: plain stone there (N3c)
+    plain[16:21, :6] = plain[16:21, 7:8]
     a = rock[:, 16:32].copy()  # the rock of strip 1, so strip 2 goes on from it
     for y, e in enumerate(edge):
         a[y, :e] = plain[y, :e]
         a[y, e] = K(1)
+        if y > 7 and e + 1 < 16:
+            a[y, e + 1] = K(1) if edge[y - 1] > e else a[y, e + 1]  # the shade under a stone that juts out
+        if y > 7 and edge[y - 1] < e:  # the top of a stone that juts out catches the light
+            a[y, edge[y - 1] + 1:e] = K(4)
+        if y > 7 and edge[y - 1] > e:
+            a[y, e:edge[y - 1] + 1] = K(1)
     a[7], a[47] = O, O1
     return a
 
@@ -110,7 +145,8 @@ MID = {"a": [(18, 17, 9, 8), (33, 19, 7, 9), (17, 31, 8, 6), (32, 32, 8, 6)],
        "c": [(24, 16, 13, 7), (16, 30, 7, 7), (32, 28, 8, 8)],
        "d": [(17, 18, 8, 9), (32, 17, 8, 7), (18, 32, 8, 6), (32, 30, 8, 7)]}
 # per block: slab tones by index (the middle), chips and soot (x, y, n)
-DARK = {"a": (11,), "b": (10,), "c": (12,), "d": (13,)}
+# (N3c: the shared edge stone 7 was dark in every block and showed as a 3 tile grid; `b` and `d` have none now)
+DARK = {"a": (11,), "b": (), "c": (12,), "d": ()}
 MARKS = {"a": [(21, 13, 3), (30, 24, 2), (14, 32, 4)], "b": [(13, 17, 2), (30, 13, 4), (22, 32, 3)],
          "c": [(18, 14, 3), (30, 30, 4), (27, 18, 2)], "d": [(15, 21, 4), (33, 15, 2), (30, 32, 3)]}
 
@@ -122,7 +158,7 @@ def rough(b):
     for y in range(48):
         for x in range(48):
             i = own[y, x]
-            dark = i == 7 or i in DARK[b]
+            dark = i in DARK[b]
             v = Wo(2) if dark else Wo(3)
             if own[y - 1, x] != i or own[y, x - 1] != i:
                 v = Wo(3) if dark else Wo(4)
