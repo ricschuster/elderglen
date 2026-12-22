@@ -9,7 +9,7 @@ How to pick a payoff: choose the item that gets something playable sooner, or
 settles a decision that many other items wait on. Review this list at the start
 and end of each session, and update the status column.
 
-Order of work (ADR 0012, 2026-11-08): M3, M3b, M4, M3c, M3d, M5, M6. The letters
+Order of work (ADR 0020, 2026-12-22): M3, M3b, M3c, M4, M3d, M5, M6. The letters
 split the old "vertical slice" into the rest of ring 1; M3c and M3d build on a
 multiplayer base.
 

@@ -1,0 +1,44 @@
+# 143 Ring 1 completion run
+
+Status: running from 2026-12-22. This note carries the state of the run, so a fresh session or a
+shortened context can go on from it. Tick the list as packages land.
+
+## Owner rulings (2026-12-22)
+
+1. **Order:** the leftover interiors (note 142) first, then the rest of ring 1.
+2. **Finish line:** the systems (M3b), the story and the ending (M3c) work, and ring 1 plays from day
+   1 to its end. Polish (M3d) stays for later, except the heart event text (ruling 6).
+3. **Multiplayer (M4) is left out.** The existing code and tests keep passing (ADR 0020).
+4. **Design decisions are Claude's** for this run. Each is written in its note with what was considered.
+5. **Lore:** deep and old, in the spirit of The Lord of the Rings, and our own (ADRs 0002 and 0003):
+   the lost kingdom, the old road, its kings, songs and ruins, the long watch. **Surt stays unnamed in
+   ring 1**, so note 09 holds; old texts have a gap where a name was scratched out. It reaches the
+   player four ways: found library books, songs and tales, ruins and inscriptions, main story scenes.
+6. **All 90 heart events at 4, 8 and 10 hearts get real written scenes** (#950), from the voice sheets.
+7. **Art:** an independent reviewer agent approves; the owner looks later. Nothing waits. Pictures go in
+   the list below, marked as not yet approved by the owner.
+8. **Pull requests:** one per finished block, with auto-merge. **Playtests are allowed**, heavy ones one
+   at a time (the machine has frozen under load).
+9. **Agents:** at most three at once. Opus writes the lore, story and scenes; Sonnet builds.
+
+## Blocks
+
+- [ ] **A, interiors:** mine hall review and hand round; maps of Maren's room, the tower and the tent;
+      their art; elf house; greenhouse and farm cave; barn and coop lantern; forge light.
+- [ ] **B, lore and story design:** the history, the books, songs, inscriptions and room scenes.
+- [ ] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
+      summit scene's lines (#196).
+- [ ] **D, heart events:** 90 scenes in batches (#950).
+- [ ] **E, systems left in M3b:** #876, #951, Last Seat numbers (#181), open bugs #1142 and #1124.
+- [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
+      from day 1 to the ending.
+
+## Decisions made in the run
+
+- **Barn and coop at night:** one hanging lantern in each. Considered: no light (Stardew, from memory,
+  not checked).
+
+## Pictures for the owner (drawn, not approved by the owner)
+
+In `art-source/build/review/`: `n1e-fisher-ingame.png`, `n2f-farm-ingame.png`, `n2g-incubator.png`,
+`n1-farmstead-ingame.png`, `n3-forge-ingame.png`.

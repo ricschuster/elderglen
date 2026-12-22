@@ -8,6 +8,10 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
+## RUNNING NOW: finish ring 1 (owner, 2026-12-22)
+
+Interiors, then systems, story and ending, worked without stops. State and rulings: note 143.
+
 ## FOCUS NOW: biggest payoff art (owner, 2026-12-04)
 
 The owner, 2026-12-04: the season polish went too far into the weeds. Next sessions are
