@@ -386,3 +386,43 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   - **Judgement calls:** no windows, as the outside shows none. The furnace is in the set's `lamps`, so it
     is lit as the hearths are, with the stone hearth's radius of 4. The rock join stands left of the
     furnace, where the mason's work ends. The wall over the side passage uses `blind` (N1g).
+- **N3c, the forge's hand draw round (2026-12-21):** the review fixes for N3b; map, collision and spots
+  unchanged, not yet seen in a browser. Review: `art-source/build/review/n3c-forge.png` (`review_n3c.py`, with
+  before and after).
+  - **Lamps:** the two brass lamps at the nook's opening are gone (they straddled its rim). Two dwarf wall
+    lamps hang over the ore bins instead, the only shop wall with clear space; same radius of 2, so the
+    counter side is dimmer after dark.
+  - **Redrawn:** `quench-trough` (thick lip, water let in, tongs across, steam), `nook-table` (shallow top,
+    front edge, block legs, only candle and mug), `smith-bench` (leg vice, scarred top, hammer), `bed-korvi`
+    (its own picture now: a recess in the rough rock; the approved stone bed is untouched), and
+    `mat-worn-long` (woven, hem, fringe, three diamonds, trodden threads).
+  - **Dropped:** `mat-worn`. The workshop has plain floor there.
+  - **Nook passage:** the shop's square flags run up to `nook-sill` 32x16, two flat doorstep stones, where the
+    carved floor begins.
+  - **Shell:** no dark slab in the edge the four `rough` blocks share (it made the 3 tile grid), and none at all
+    in `b` and `d`. The boulders lean, with slanting fissures and some joints closed. `face-join-l` breaks off
+    in clear steps and has lost the cut boss that read as a keyhole.
+  - **Small:** lit facets on the coal, an outlined top course on the furnace, a dark ledge on `tool-wall` behind
+    Korvi's head, a larger hammer on the anvil.
+  - **New:** `first-hammer` 16x32 (hung), Korvi's first hammer on a red cord over her shelf. A proposal: no note
+    names a personal thing of hers, only that she is generous with fire (note 90) and shows an alloy (note 62).
+  - **Open:** the game draws no leaf on any gated doorway: `gateShut` only blocks the step and gives the line.
+    So this opening looks the same shut and open, as the library's does.
+- **F1, people among the furniture (2026-12-21):** drawing faults of every furnished interior; no map,
+  collision, placement or art changed.
+  - **Depth:** the standing built-ins of a room plan are images sorted by their foot row, so people
+    pass behind and in front of them. `src/content/room-pieces.json` gives each built-in its class
+    (`floor`, `wall`, `top`, `standing`); a name in no list is an error, so a new piece needs a line
+    there. Rugs and wall pieces stay in the ground picture. Light, night glass and hung lamps that
+    fall on a standing piece are drawn again on it, cut to its shape (`src/core/room-pieces.ts`,
+    `src/scenes/room-pieces-draw.ts`), so an empty room looks as before.
+  - **Outside the walls:** the camera's background is the warm near-black in every interior drawn in
+    an art set, the farm house, cellar and hall too, and in the heart events played there.
+  - **Name tags:** in a map with a room plan, the barn and the coop, the tags of drawn counters,
+    troughs and inner doors hide, and the way out's "Door" shows only near the player.
+  - **Rushie's bed** is `bed-fisher` in the loft (`fisher-loft/bed-fisher` in `villagers.json`). He is
+    in the hut until 21:30 and then in the loft, without a walk up the ladder.
+  - **Open:** the hall's six plaque marks (`drawPlaqueMarks`) are drawn on every map, not only in the
+    hall; in the general store and the farmstead they show on a wall.
+  - Review image: `art-source/build/review/f1-interior-depth.png`
+    (`scripts/playtest/interior-depth-look.mjs`).
