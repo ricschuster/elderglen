@@ -33,6 +33,7 @@ def picture(a):
 
 
 def seed_of(name):
+    name = {"net-tub": "net-post"}.get(name, name)  # the net tub took its place in N1e
     rel = os.path.relpath(os.path.join(HERE, name + ".png"), ROOT)
     data = subprocess.run(["git", "show", f"{BEFORE}:{rel}"], cwd=ROOT, check=True, capture_output=True).stdout
     return np.array(Image.open(io.BytesIO(data)))

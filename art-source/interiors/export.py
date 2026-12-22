@@ -199,7 +199,7 @@ WINDOWS = {
 }
 
 FISHER = {
-    (16, 32): ["net-post", "creel-stack"],
+    (16, 32): ["net-tub", "creel-stack"],
     (32, 32): ["rod-rack", "fish-tank", "sea-chest"],
     (32, 48): ["loft-ladder"],
     (64, 32): ["fish-counter"],

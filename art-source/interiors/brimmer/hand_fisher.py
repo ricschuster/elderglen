@@ -2,9 +2,9 @@
 
     python3 art-source/interiors/brimmer/hand_fisher.py [NAME ...]
 
-N1d redrew parts of all seven from the N1c review.
+N1d redrew parts of all seven from the N1c review; N1e put the net tub in place of the net on a frame.
 
-Redraws fish-counter, rod-rack, fish-tank, loft-ladder, net-post, creel-stack and sea-chest from hand
+Redraws fish-counter, rod-rack, fish-tank, loft-ladder, net-tub, creel-stack and sea-chest from hand
 coordinates (boxes, rows and small sprite maps; no scatter, no random numbers). Sizes are the N1a ones and
 a piece stands on its block's lower rows. Light from the upper left. The fish counter is built on the
 approved counter pictures. The PNGs are the source once this has run; the names are in `SHAPED` of
@@ -249,42 +249,44 @@ def loft_ladder():
     return a
 
 
-# ---------------------------------------------------------------- net-post 16x32
-def net_post():
+# ---------------------------------------------------------------- net-tub 16x32
+def net_tub():
+    """A landing net stood in a stave tub, its bag hanging over the rim, a cork float on a line beside it."""
     a = new(16, 32)
-    for x in (1, 12):  # two posts on their feet
-        OB(a, x, 3, x + 2, 29, H, 3)
-        OB(a, x - 1, 28, x + 3, 31, H, 3)
-    # one net draped over the rail: open diamonds 6 px across on the dark between the cords, drawn in at
-    # the waist so the posts show beside it, a scalloped rope along the foot
-    foot = (22, 23, 22, 21, 22, 23, 23, 22, 21, 22, 23, 22)  # the rope's row for x 2..13
-    inset = dict.fromkeys(range(9, 21), 0)  # how far each side is drawn in from x 2 and x 13
-    inset.update({9: 1, 10: 1, 11: 1, 12: 2, 13: 2, 14: 2, 15: 2, 16: 2, 17: 1, 18: 1, 19: 1, 20: 0})
-    for x, low in enumerate(foot, 2):
-        for y in range(5, low + 2):
-            d = inset.get(y, 0)
-            if not 2 + d <= x <= 13 - d:
-                continue
-            mesh = (x + y) % 6 == 0 or (x - y) % 6 == 3 or x in (2 + d, 13 - d)
-            a[y, x] = KEY["G" if x < 10 else "E"] if mesh or y == 5 else KEY["B"]
-            if y >= low:
-                a[y, x] = KEY["F"] if y == low else O
-    for y in range(5, 23):
-        d = inset.get(y, 0)
-        a[y, 1 + d] = a[y, 14 - d] = O
-    # a second rope sags in a swag below the rail
-    for x, low in enumerate((6, 7, 8, 9, 10, 10, 10, 10, 9, 8, 7, 6), 2):
-        a[low, x] = KEY["G" if x < 10 else "F"]
-        a[low + 1, x] = O
-    OB(a, 0, 1, 15, 4, H, 4)  # the rail, the net's head lashed over it
-    for x in (3, 7, 11):
-        draw(a, x, 1, ["GG", ".G", ".E", "E."])
-    # three floats hung from the rope
-    red = [".OOO.", "OnTTO", "OTTTO", "OTTSO", ".OOO."]
-    pale = [".OOO.", "OnnmO", "OnnmO", "OmmlO", ".OOO."]
-    draw(a, 1, 23, red)
-    draw(a, 6, 23, pale)
-    draw(a, 10, 23, red)
+    draw(a, 10, 6, ["OO65O"] + [".O65O"] * 13)  # the handle, down behind the rim
+    draw(a, 0, 18, [".OOOOOOOOOOOOOO.",  # the tub: a lit rim, staves, one iron hoop, drawn in at the foot
+                    "O77777766666655O",
+                    "O44444433333333O",
+                    ".OOOOOOOOOOOOOO.",
+                    ".O554244424332O.",
+                    ".O554244424332O.",
+                    ".O554244424332O.",
+                    ".O554244424332O.",
+                    ".OddddccccbbbbO.",
+                    ".OaaaaaaaaaaaaO.",
+                    ".O554244424332O.",
+                    "..O5424442433O..",
+                    "..O4424442432O..",
+                    "...OOOOOOOOOO..."])
+    # the bag, first and last column of each row from y 8: open diamonds 6 px across, drawn in to a tip
+    bag = ((0, 12), (0, 12), (0, 12), (1, 12), (1, 12), (1, 11), (2, 11), (2, 11), (2, 10), (2, 10), (3, 10),
+           (3, 9), (3, 9), (4, 8))
+    for y, (x0, x1) in enumerate(bag, 8):
+        for x in range(x0, x1 + 1):
+            cord = (x + y) % 6 == 2 or (x - y) % 6 == 4
+            a[y, x] = KEY[("n" if x < 7 else "l") if cord else "v"]
+        a[y, x0] = a[y, x1] = O
+    a[22, 5:8] = O
+    draw(a, 0, 0, ["...OOOOOOO...",  # the hoop seen a little from above, the far side of the bag inside it
+                   "..O7777666O..",
+                   ".O7OOOOOOO5O.",
+                   "O7OlvvvvvlO5O",
+                   "O6OvlvvvlvO4O",
+                   "O66OvlvlvO44O",
+                   ".O66OOOOO44O.",
+                   "..O6665544O.."])
+    R(a, 11, 19, 11, 20, KEY["n"])  # the float's line over the rim
+    draw(a, 9, 21, [".OOO.", "OnTTO", "OTTTO", "OTTSO", ".OOO."])
     return a
 
 
@@ -394,7 +396,7 @@ def sea_chest():
 
 
 PIECES = {"fish-counter": fish_counter, "rod-rack": rod_rack, "fish-tank": fish_tank,
-          "loft-ladder": loft_ladder, "net-post": net_post, "creel-stack": creel_stack, "sea-chest": sea_chest}
+          "loft-ladder": loft_ladder, "net-tub": net_tub, "creel-stack": creel_stack, "sea-chest": sea_chest}
 
 
 def main():

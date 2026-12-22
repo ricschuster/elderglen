@@ -8,7 +8,7 @@ edges, light from the top left; iron is the `silver` ramp. A piece stands on its
 The shape pass (N1b, `hand_fisher.py`) redrew all seven, so they are in `SHAPED` and never redrawn here.
 
     hut   fish-counter 64x32 (the approved counter front with a slab and the scales), rod-rack 32x32,
-          fish-tank 32x32, loft-ladder 32x48 (on the top wall, up to a hatch), net-post 16x32,
+          fish-tank 32x32, loft-ladder 32x48 (on the top wall, up to a hatch), net-tub 16x32,
           creel-stack 16x32
     loft  sea-chest 32x32
 
@@ -131,23 +131,6 @@ def loft_ladder():
     return a
 
 
-def net_post():
-    a = new(16, 32)
-    obox(a, 1, 28, 14, 31, 3)  # the foot
-    obox(a, 6, 1, 9, 29, 3)  # the post
-    obox(a, 0, 3, 15, 6, 4)  # the cross arm
-    for y in range(7, 28):  # the net, gathered toward the foot
-        half = 7 - max(y - 18, 0) // 3
-        for x in range(8 - half, 8 + half):
-            if (x + y) % 4 == 0 or (x - y) % 4 == 0:
-                a[y, x] = LN(3 if x < 8 else 2)
-        a[y, 8 - half] = LN(1)
-        a[y, 7 + half] = LN(1)
-    for x, y, r in ((2, 9, FR), (12, 9, CL), (5, 17, CL), (11, 19, FR), (7, 25, FR)):  # floats
-        ell(a, x + 1, y, 2, 2, r, 3)
-    return a
-
-
 def creel(a, cx, y0, y1, half):
     """A round wicker basket: a bellied body, a woven face and a pale rim."""
     for y in range(y0, y1 + 1):
@@ -202,8 +185,8 @@ def sea_chest():
 
 
 PIECES = {"fish-counter": fish_counter, "rod-rack": rod_rack, "fish-tank": fish_tank,
-          "loft-ladder": loft_ladder, "net-post": net_post, "creel-stack": creel_stack, "sea-chest": sea_chest}
-NAMES = list(PIECES)
+          "loft-ladder": loft_ladder, "creel-stack": creel_stack, "sea-chest": sea_chest}
+NAMES = [*list(PIECES)[:4], "net-tub", *list(PIECES)[4:]]  # the net tub (N1e) has no seed
 SHAPED = set(NAMES)  # N1b: redrawn by `hand_fisher.py`; the PNGs are the source now
 
 
