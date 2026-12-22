@@ -256,3 +256,17 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   15. **Done:** longer stalks on `straw-2` and `straw-few` (`straw-bed` is unchanged).
   16. **Done in the key frame:** one shadow under the whole trough run. The later game package needs
       the same, and must alternate the two hay middles.
+- **N1d, the fisher hand draw round (2026-12-21):** the N1c findings, drawn in `hand_fisher.py`.
+  Sizes, names and room plans are unchanged; only the 7 fisher sheet cells changed. Review:
+  `art-source/build/review/n1d-fisher.png` (`review_n1d.py`).
+  1. **Done:** two straight rails over the hatch lip, six even rungs, lamp glow in the hole.
+  2. **Changed:** one net over the rail in open diamonds with three floats on a scalloped rope. It
+     also has a sagging second rope and is drawn in at the waist, because with straight sides it read
+     as a trellis.
+  3. **Done:** the tray ends above the counter's lit edge; the third fish is a longer silver one.
+  4. **Done:** a silver fish lies across the upper lid.
+  5. **Changed:** the big fish moved 1 px left (to x4, the range the review gave) and the small one is
+     8 wide from x18.
+  6. **Done:** a rope coil and a red and cream float on the chest lid.
+  7. **Changed:** the middle line ends at y9 with its hook curled to the left, clear of the third rod.
+  8. **Done:** the nicks on the doors are gone.
