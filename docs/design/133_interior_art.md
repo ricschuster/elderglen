@@ -53,6 +53,9 @@ Per ADR 0002 it follows the idea of Stardew's interiors, not their art.
    | Wizard | Tower stone, curved walls, star tiles | Hermit's tower |
    | Kingdom stone | Old dressed stone, heavy timber | Outpost and its rooms, the hall |
 
+   Note 142 (2026-12-21) replaces this table for the fisher's hut and farmstead (Brimmer) and
+   settles the other buildings outside the village.
+
    The barn, coop, greenhouse, cellar, mine room and quarry tent get their own small sets later,
    in the order of payoff. Which set a building takes is checked against note 126 per building
    in its batch.

@@ -1,0 +1,94 @@
+# 142 The other interiors: outside the village, and the farm buildings
+
+Status: settled 2026-12-21e (owner rulings below); the forge nook (proposal 4) and the three new
+plans still need the owner's look. PRIORITIES item 5c step 3. Follows note 133 (interior art), note
+136 (village interiors) and notes 137 and 138 (the approved outsides). Per ADR 0002 it follows the
+idea of Stardew's interiors, not their art.
+
+## Scope
+
+| Building | Maps | Who | Set |
+| --- | --- | --- | --- |
+| Fisher's hut | `fisher-hut`, `fisher-loft` | Rushie | Brimmer (built) |
+| Forest farmstead | `forest-farmstead` | Dilly | Brimmer (built), oak byre for the pen |
+| Barn, coop | `barn`, `coop` (three tiers each) | The farm animals | New small set: cob and oak |
+| Forge hut | `forge` | Korvi | Dwarf (built), rough stone added |
+| Mine | `mine` (entrance hall), `mine-room` | Maren | Dwarf, worn, with timber props |
+| Hermit's tower | `hermit-tower` | Rosmarin | New wizard set: mossy tower stone |
+| Beach elf house | `beach-elf-house` | The odd elf | Elf (built) in shore materials |
+| Quarry tent | `quarry-tent` | Marl | New small set: oiled canvas on dry stone |
+| Greenhouse, farm cave | `greenhouse`, `farm-cave` | Nobody | New small sets, last |
+
+This replaces note 133's set table for the fisher's hut, the farmstead (both were human cottage)
+and the forge. Not here: the mine floors, and the guest cabin (note 110).
+
+## What Stardew shows (the owner's saved images, checked 2026-12-21)
+
+- **Fish Shop:** one plank room, a ladder on the back wall at the left, angled corners.
+- **Marnie's Ranch:** shop, kitchen and animal corner share a panelled shell; the animal corner is
+  told apart by straw and barrels; the three bedrooms have their own colours.
+- **Blacksmith:** plank floor with a stone floor round the furnace; a bedroom behind the shop.
+- **Wizard's Tower:** dark stone rim, straight walls with angled corners, stepped outline.
+- **Linus's tent:** a small canvas room with a peaked back wall and a short entry.
+- **Elliott's Cabin:** one plain plank rectangle.
+- **Deluxe barn:** plank walls, a feed trough along the back wall, loose straw on the floor.
+
+## Owner rulings (2026-12-21)
+
+1. **The tower's rooms are round.** The three stacked rooms become round and slightly offset, so the
+   tower feels crooked. The plant room moves down beside the entrance hall, where the lean-to stands
+   outside. Considered: the checked plan with angled corners (Stardew, checked).
+2. **The farmstead's shop is a burrow room.** The door is the red round door in the earth bank, so
+   the shop has the rounded limewashed plaster of the home rooms; only the animal pen is oak byre.
+   An exception to note 136 ruling 1. Considered: a timber shop (the village rule); one shell for
+   the whole building (Stardew, checked).
+3. **Maren's room and Marl's tent get a plan each.** The tent is a small room with a peaked back
+   (Stardew, checked), with a dwarf's stone and tools. Maren's is a trainer's room cut into the
+   rock. The owner checks both plans first. Considered: the tent only; keeping both boxes.
+4. **Order:** fisher and farmstead, barn and coop, forge and mine, tower, elf house, tent,
+   greenhouse and cave. Considered: barn and coop first; forge and mine first.
+
+## Proposed (Claude)
+
+1. **Settled rules carry over:** 3 row top walls (note 133), rounded burrow rooms and a covering per
+   resident in private rooms (note 136), windows by kind and not by spot, none in rooms where the
+   outside shows none (note 136 W), built-in lamps light the room.
+2. **Fisher's hut:** the shop is timber with `timber-window`; the ladder leads to a rounded burrow
+   bedroom with one `round-window`, as the outside shows. Layouts stay as checked.
+3. **Farmstead:** the checked layout fits the outside (door left, byre right) and stays. Living
+   animals are sprites, never painted into the room (note 138).
+4. **Forge (needs the owner's look):** note 86 says the forge is no home, but Korvi lives and sleeps
+   there (note 80 route, `bed-forge` on bare floor). Add a small sleeping nook cut into the slope.
+   Dressed stone at the front, bare rock at the back, the furnace glow as the main light.
+5. **Mine hall:** the portal's masonry, timber props, the rails running in; the layout stays.
+6. **Elf house:** the healer's grown shell in pale driftwood, reed screens, shells and one hanging
+   glass float. The rounded room stays as checked.
+7. **Barn and coop:** limewashed cob and oak posts as outside, a cobbled floor with straw; every
+   tier is drawn, and the benches and doors keep their places.
+
+## What the new plans must keep
+
+- **Tower:** the counter with its serve and stock spots, `furn-stand` (the wizard furniture corner,
+  note 132), the gated bedroom (`hermit`, 2 hearts), `bed-hermit`, the study and conservatory spots,
+  and the `stage` layer for Rosmarin's heart events. The furniture corner's place must stay open to
+  the player when the plant room moves.
+- **Maren and Marl:** `spot-home-sit`, `spot-home-cook`, the bed marks and the door ends of the
+  `mine` and `quarry` maps.
+- **Forge:** both counter spots, `spot-forge`, `bed-forge` and the `stage` layer.
+- All: `tests/interior-reach.test.ts` and `tests/villager-tiles.test.ts` pass.
+
+## Packages
+
+Each art package runs seed, shape pass, independent review and hand draw round, then the owner's
+look in game, with a human and a Brimmer in the picture and an approved room beside it.
+
+- **N0 maps:** 3 row top walls for the maps whose plan stays.
+- **N1:** the fisher's hut and loft, then the farmstead.
+- **N2:** barn and coop. The key frame is the tier 1 barn with the approved animals in it.
+- **N3:** forge (nook plan first), mine hall, Maren's room (plan first).
+- **N4:** the tower: round room mock-up and plan, the owner's look, then the wizard set.
+- **N5:** the beach elf house. **N6:** the tent (plan first). **N7:** greenhouse and farm cave.
+
+## Open
+
+- The forge nook (proposal 4), and the plans of the tower, Maren's room and the tent.

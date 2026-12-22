@@ -34,7 +34,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     steward). Detail in `PRIORITIES_ARCHIVE.md`.
 5c. **The other buildings (owner, 2026-12-17d), outsides first, interiors later.** (1) farm
     buildings (note 137, F6 built); (2) the other seven outsides (note 138, O2 to O6 approved); (3)
-    interiors later, by note 133 sets (human, elf, dwarf, wizard, small sets).
+    **the interiors: design settled 2026-12-21 (note 142). Next: N0 maps, then N1 fisher and farmstead.**
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Fruit tree sway built 2026-12-21; tree sway not natural yet, all trees (#1183, later). Left: the owner's look at the in-game young trees;
