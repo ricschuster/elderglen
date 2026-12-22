@@ -304,6 +304,7 @@
     },
     "shore": {
       "prefix": "int-shore-",
+      "patchTint": "#aadcff",
       "lamps": {},
       "pools": {
         "glass-float": { "radius": 9, "dx": 0.25, "dy": 3.5 },
@@ -2183,9 +2184,9 @@
         ["dwarf-wall-lamp-0", 7, 2, 8],
         ["crag-lantern", 1, 8],
         ["crag-lantern", 12, 7, 0, 1],
+        ["crag-lantern", 8, 12],
         ["sword-rack", 4, 3],
         ["kstove", 8, 3],
-        ["crag-lantern", 8, 12],
         ["klarder", 9, 3],
         ["water-butt", 10, 3],
         ["bed-maren", 1, 5],
@@ -2246,8 +2247,8 @@
       "builtins": [
         ["rug-marl", 5, 7],
         ["tent-lantern", 5.5, 1],
-        ["named-stones", 5, 3],
         ["flap-candle", 7, 9],
+        ["named-stones", 5, 3],
         ["chisel-stand", 3, 4],
         ["tent-stove", 8, 4],
         ["tent-crocks", 9, 5],

@@ -12,10 +12,10 @@ import os
 
 import numpy as np
 
-from hand_shore import BK, CR, DR, HERE, LW, O, SI, WO, I, R, new, px
+from hand_shore import CR, DR, HERE, K, LW, O, SI, WO, I, R, new, px
 
 W, H = 224, 256
-CX, HALF = 111.5, 96
+CX, HALF, SQUARE = 111.5, 96, 3
 VOID = I("void", 0)
 RIBS = (-88, -62, -30, 30, 62, 88)
 
@@ -34,7 +34,9 @@ def crown(x):
 
 
 def front(x):
-    return 191 - 44 * (1 - s_of(x))
+    """The front edge, squarer than an ellipse: feet on the lowest open tiles stood up to 6 px over the wall (N8)."""
+    d = min(abs(x - CX) / HALF, 1)
+    return 192 - 45 * (1 - (1 - d ** SQUARE) ** (1 / SQUARE))
 
 
 def arch(x):
@@ -70,12 +72,29 @@ BOARDS = [(44, (92, 150), (1, 1, 1)), (53, (70, 131), (1, 1, 2)), (61, (108, 176
           (115, (97, 181), (0, 1, 1)), (125, (41, 146), (1, 1, 2)), (134, (79, 128, 196), (1, 2, 1, 1)), (142, (60, 163), (2, 1, 1)),
           (152, (104, 185), (2, 1, 1)), (161, (46, 137), (0, 1, 1)), (169, (88, 152), (1, 2, 1)), (179, (118,), (1, 0)),
           (187, (103,), (1, 2)), (196, (117,), (1, 1)), (205, (109,), (2, 0)), (215, (115,), (1, 1))]
-# long lazy grain lines: x, y, length, how it bends (-1 up, 1 down)
-GRAIN = [(96, 57, 9, 1), (140, 65, 12, -1), (150, 75, 8, -1), (104, 84, 13, 1), (48, 93, 11, -1),
-         (128, 102, 10, -1), (166, 111, 12, 1), (30, 120, 9, 1), (62, 130, 13, -1),
-         (174, 130, 8, 1), (148, 147, 11, 1), (52, 147, 8, -1), (118, 157, 12, -1), (70, 165, 10, 1), (112, 174, 10, 1)]
+# grain, board by board and no two alike: x, y, then steps of (how many px along, how far up or down after them)
+GRAIN = [(96, 57, ((7, 0),)), (142, 66, ((4, 1), (9, 0), (3, 0))), (152, 75, ((13, 0),)), (108, 84, ((5, -1), (4, 0))),
+         (48, 93, ((3, -1), (11, 0))), (128, 103, ((6, 0),)), (166, 110, ((8, 1), (5, 1), (4, 0))), (22, 119, ((5, 0),)),
+         (62, 130, ((10, -1), (6, 0))), (176, 129, ((4, 1), (3, 0))), (150, 148, ((17, 0),)), (118, 157, ((3, 1), (3, 0))),
+         (70, 164, ((9, 0), (5, 1), (3, 0))), (124, 182, ((11, 0),))]
+# knots: x, y and the shape, the grain bending round them
+KNOTS = [(41, 101, (".oooo.", "o.xx.o", ".oooo.")), (186, 118, ("..ooo...", "oo.xxoo.", "..ooo..o")), (90, 146, ("ooo.....", ".xx.oooo", "ooo....."))]
+# splits that run in from a butt: x of the butt, y, length to the right (or left)
+SPLITS = [(139, 75, -7), (121, 92, 6), (55, 111, -9), (163, 146, 5), (137, 164, -6)]
+# the stretches of reed that catch the light: x from the middle, which reed, length
+GLINTS = [(-84, 6, 7), (-54, 9, 12), (-42, 5, 8), (-22, 10, 14), (-14, 6, 9), (4, 8, 16), (10, 4, 7), (35, 7, 11), (48, 9, 9), (44, 4, 8), (67, 6, 10),
+          (74, 3, 7)]
 # drifts of sand: left x, right x and height of each, lying along the wall's foot
 DRIFTS = [(-88, -52, 9), (57, 84, 7), (-33, -14, 5)]
+
+
+def run(x, y, steps):
+    """The pixels of one grain line."""
+    out = []
+    for n, dy in steps:
+        out += [(x + i, y) for i in range(n)]
+        x, y = x + n, y + dy
+    return out
 
 
 def shell():
@@ -107,7 +126,7 @@ def shell():
 
     # ---- the reed screens: each reed a lit line, a body and a shadow, bent with the wall; a cord round every few
     v = np.floor(fo[None, :] - ys).astype(int)
-    screen = {0: LW(3), 1: LW(4), 2: LW(5), 3: LW(4)}
+    screen = {0: LW(3), 1: LW(4), 2: LW(4), 3: LW(4)}
     for k, c in screen.items():
         a[face & (v % 4 == k)] = c
     dx = xs - CX
@@ -115,7 +134,12 @@ def shell():
     a[shade & (v % 4 == 2)] = LW(4)
     a[shade & (v % 4 == 1)] = LW(3)
     a[shade & (v % 4 == 3)] = LW(3)
-    a[shade & (v % 4 == 0)] = WO(3)
+    a[shade & (v % 4 == 0)] = I("timber", 3)
+    for x, j, n in GLINTS:
+        for X in range(int(CX + x), int(CX + x) + n):
+            y = int(np.floor(fo[X])) - 4 * j - 2
+            if face[y, X]:
+                a[y, X] = LW(5) if X > CX - 62 else LW(4)
     # the cords that tie the reeds: x from the middle, first reed, number of reeds
     for x, j0, n in ((-81, 3, 6), (-73, 2, 7), (-54, 2, 8), (-39, 3, 8), (-20, 2, 9), (-8, 4, 7), (6, 2, 9), (19, 3, 8), (38, 2, 8),
                      (55, 3, 7), (70, 2, 7), (81, 3, 5)):
@@ -124,12 +148,12 @@ def shell():
             for q in (1, 2):
                 y = int(np.floor(fo[X])) - 4 * j - q
                 if face[y, X] and y > cr[X] + ar[X] + 3:
-                    a[y, X] = WO(3) if q == 1 else LW(3)
+                    a[y, X] = LW(3) if X > CX - 62 else I("timber", 3)
     # a broken reed or two, and one mended with a pale new one
     for x, j, n in ((-49, 5, 6), (11, 7, 7), (47, 3, 5), (73, 6, 6)):
         for i in range(n):
             X = int(CX + x) + i
-            a[int(np.floor(fo[X])) - 4 * j - 2, X] = LW(6)
+            a[int(np.floor(fo[X])) - 4 * j - 2, X] = LW(5)
     # ---- the sill log along the foot
     a[face & (v <= 6)] = SI(3)
     a[face & (v == 6)] = SI(5)
@@ -168,30 +192,33 @@ def shell():
                 a[y + j, int(round(x0 + (2 if r > 0 else -2)))] = SI(3)
 
     # ---- the floor: bleached deck boards
-    tones = (I("silver", 4), WO(4), I("timber", 4))
+    # a step darker than her pale things, so that they stand off it (note 142 N8)
+    seam = WO(2)
+    tones = (I("timber", 3), K(3), WO(4))
     for i, (y0, butts, tone) in enumerate(BOARDS):
         y1 = BOARDS[i + 1][0] if i + 1 < len(BOARDS) else 224
         ends = (0, *butts, W)
         for (xa, xb), tn in zip(zip(ends, ends[1:]), tone):
             m = floor & (ys >= y0) & (ys < y1) & (xs >= xa) & (xs < xb)
             a[m] = tones[tn]
-            a[m & (ys == y0)] = LW(4) if tn != 2 else LW(5)
-            a[m & (ys == y1 - 1)] = WO(3)
+            a[m & (ys == y0)] = WO(4) if tn != 2 else LW(3)
+            a[m & (ys == y1 - 1)] = seam
         for b in butts:
-            a[floor & (ys >= y0) & (ys < y1) & (xs == b)] = WO(3)
+            a[floor & (ys >= y0) & (ys < y1) & (xs == b)] = seam
             for bx in (b - 3, b + 3):  # the trenails either side of a butt
                 if floor[y0 + 3, bx] and floor[y0 + 5, bx]:
-                    a[y0 + 3:y0 + 5, bx] = WO(3)
-    for x, y, n, b in GRAIN:
-        for i in range(n):
-            yy = y + (b if 2 < i < n - 2 else 0)
-            if floor[yy, x + i]:
-                a[yy, x + i] = WO(3) if 1 < i < n - 1 else BK(5)
+                    a[y0 + 3:y0 + 5, bx] = seam
+    marks = [(X, Y) for x, y, steps in GRAIN for X, Y in run(x, y, steps)]
+    marks += [(b + (i if n > 0 else -i), y) for b, y, n in SPLITS for i in range(1, abs(n))]
+    marks += [(x + i, y + j) for x, y, pic in KNOTS for j, r in enumerate(pic) for i, ch in enumerate(r) if ch != "."]
+    for x, y in marks:
+        if floor[y, x]:
+            a[y, x] = seam
     # the wall's shadow on the boards, deeper on the left under the shaded side
     v2 = ys - fo[None, :]
-    a[floor & (v2 < 2)] = WO(2)
-    a[floor & (v2 >= 2) & (v2 < 4 + 2 * (dx < -40)) & (ys < 180)] = WO(3)
-    a[floor & (xs < 18) & (ys < 150)] = WO(3)
+    a[floor & (v2 < 2)] = WO(1)
+    a[floor & (v2 >= 2) & (v2 < 4 + 2 * (dx < -40)) & (ys < 180)] = WO(2)
+    a[floor & (xs < 18) & (ys < 150)] = WO(2)
     # ---- sand
     for l, r, h in DRIFTS:
         for x in range(int(CX + l), int(CX + r) + 1):

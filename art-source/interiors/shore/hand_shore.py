@@ -29,7 +29,7 @@ TH, DR, BK, WA, AZ, GL, SH, BL = (hf.ramp(n, t) for n, t in (
     ("thatch", 7), ("dirt", 4), ("bark", 6), ("water", 7), ("azure", 4), ("glass", 3), ("shoal", 4), ("blossom", 2)))
 KEY = {"O": O, "_": I("trim", 1), "!": BL(0), "@": BL(1), "#": BL(2)}
 for chars, f in (("0123456", LW), ("abcdef", SI), ("ghijk", SG), ("mnopq", CR), ("rstuvwxy", TH), ("ABCDEFGH", WA), ("RSTUV", K),
-                 ("JKLMN", GD), ("WXYZ", GL)):
+                 ("JKLMN", GD), ("WXYZ", GL), ("[]{}", lambda i: AZ(i + 1))):
     for i, ch in enumerate(chars):
         KEY[ch] = f(i)
 
@@ -314,7 +314,7 @@ def finds_shelf():
 
 # ---------------------------------------------------------------- cup-table 32x40
 def cup_table():
-    """A small grown table: the one cup, her kettle over a spirit flame, the book the gulls go in; a stool pushed in."""
+    """A small grown table: the one cup, glazed sea blue, her kettle over a spirit flame, the book the gulls go in; a stool pushed in."""
     a = new(32, 40)
     # legs first, bowed out from one root
     for x0, dx in ((8, -1), (22, 1)):
@@ -352,7 +352,8 @@ def cup_table():
     put(a, 2, 2, ["....OOOO....", "...ObOOcO...", "..OcO..ObO..", "..OOOOOOOOO.", "OOOeddddcO..", "OeOedddccbO.", ".OeeddddcbO.", "..OedddccbO.",
                   "..OdddccbbO.", "...OOOOOOO..", "...O.%^.O...".replace("%", "H").replace("^", "Z"), "...O.ZH.O...", "..OOOOOOOO.."])
     # the cup, with its steam
-    put(a, 19, 9, [".OOOOOO...", "O6qqqq6O..", "OqnnnnpOO.", "O6qqqqpOqO", "OBCBCBCO5O", "OqqqqppOO.", ".OqqqpO...", "..OOOO...."])
+    put(a, 18, 8, [".OOOOOO....", "O666666O...", "O6nmmn6OOO.", "O}6666{O]O.", "O}{{{]]O.]O", "O}{{{]]O]O.", "O]{{]]]OO..", ".O]]][O....",
+                   "..OOOO....."])
     for x, y in ((21, 7), (21, 6), (22, 5), (22, 4), (21, 3), (21, 2), (24, 6), (24, 5), (25, 4), (25, 3)):
         a[y, x] = CR(4)
     # the gull book, open, a stroke for each
@@ -464,12 +465,12 @@ def sea_chests():
     a[28, 1:19] = TH(2)
     for x, y, n in ((1, 34, 4), (6, 30, 1), (8, 34, 3), (15, 35, 3), (4, 35, 5), (11, 30, 1), (17, 30, 2), (11, 35, 3), (1, 30, 1)):
         a[y, x:x + n] = TH(6)
-    for x in (1, 7):  # two cups in the straw, and the third nest pressed round and empty
-        put(a, x, 29, [".OOO.", "OqqqO", "qmmmq", "OqqpO", "OqppO", ".OOO."])
-    for y, l, r in ((30, 13, 17), (31, 13, 18), (32, 13, 18), (33, 13, 17)):
+    for x in (1, 7):  # two cups in the straw, the same blue as the one on her table, and the third nest pressed round and empty
+        put(a, x, 29, [".OOOO.", "O6666O", "O6nn6O", "O}{{]O", "O{{]]O", ".OOOO."])
+    for y, l, r in ((29, 14, 17), (30, 13, 18), (31, 13, 18), (32, 13, 18), (33, 13, 18), (34, 14, 17)):
         a[y, l:r + 1] = TH(6)
-    a[31, 14:17] = TH(1)
-    a[32, 14:17] = TH(2)
+    a[30:33, 14:18] = TH(0)
+    a[33, 14:18] = TH(2)
     R(a, 1, 37, 18, 45, LW(4))
     a[36, 0:20] = O
     a[37, 1:19] = LW(6)

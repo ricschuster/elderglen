@@ -376,13 +376,19 @@ function drawRoomLight(farm: FarmScene, ts: number): void {
     );
     const floor = { x: r.x, y: r.y, w: r.width, h: r.height };
     if (set.dayPainted) patch.setVisible(false);
-    else
-      farm.windowPatches.push(
+    else {
+      const all = [
         patch,
         ...onto(WINDOW_PATCH_KEY, floor, false, OVER.patch).map((i) =>
           i.setBlendMode(Phaser.BlendModes.ADD),
         ),
-      );
+      ];
+      if (set.patchTint) {
+        const { color } = Phaser.Display.Color.HexStringToColor(set.patchTint);
+        for (const i of all) i.setTint(color);
+      }
+      farm.windowPatches.push(...all);
+    }
     const nightKey = `${key}-night`;
     if (!farm.textures.exists(nightKey)) continue;
     const glass = {

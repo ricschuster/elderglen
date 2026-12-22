@@ -112,6 +112,8 @@ export interface RoomSetDef {
    * and has no `-lit` picture.
    */
   pools?: Record<string, { radius: number; dx: number; dy: number }>;
+  /** A hex colour the day patch under the set's windows is multiplied by: the sea's cool light (note 142 N8). */
+  patchTint?: string;
 }
 
 /** The texture key of a set piece: a name starting `int-` is already a full key (another set's piece). */

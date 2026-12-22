@@ -78,6 +78,11 @@ describe("Thalwen's cottage (note 142 N5a)", () => {
     expect(size.has("int-shore-window-night")).toBe(true);
   });
 
+  it("lets the sea's cool light in, more blue than red", () => {
+    const [r, , b] = set.patchTint!.match(/[0-9a-f]{2}/g)!;
+    expect(parseInt(r!, 16)).toBeLessThan(parseInt(b!, 16));
+  });
+
   it("keeps every marker in reach", () => {
     expect(unreachableMarkers("beach-elf-house")).toEqual([]);
   });
