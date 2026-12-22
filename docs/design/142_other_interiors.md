@@ -169,3 +169,34 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     `keyframe_farm.py` until the barn draws in game.
   - Review images: `art-source/build/review/n2b-keyframe-barn.png` (barn tiers 0 to 2, coop tiers 0
     and 2) and `n2b-before-after.png`.
+- **Review: N2c, the barn and coop set (2026-12-21):** read at 1x, 3x and 8x, the floor tiled 26 by
+  15. Review only, nothing drawn. **Verdict: one more hand round, then the owner's look.** Ramp
+  steps are `px` names; F is a `face-*` strip.
+  - **Must 1, floor:** the shared edge stones carry dirt gaps (`bark` 4), so the same brown star
+    shows at every block corner, every 3 tiles. In all five `cobble-*`, turn the shared gaps at
+    x 42 to 47 and x 0 to 5, rows 20 to 22, 35 to 36 and 43 to 47, into joint (`wool` 3), 1 px
+    wide, spare pixels to stone (`bark` 5). Gaps stay only in the inner stones.
+  - **Must 2, `nest-boxes`:** reads as a bookcase with loaves. Round the top corners of each
+    opening (3, 2, 1 px of `siding` 4), a 3 px front lip, hay as a hollow (high at both sides, low
+    and dark in the middle), two or three stalks over each lip.
+  - **Must 3, braces (F `brace-left`, `-right`):** the upper ends stop short of the beam, cut
+    square in mid plaster, and the edge jogs at mid length like a broken stick. Run the end up to
+    row 14 under the beam; one even edge; take out the inner dark pixels.
+  - **Must 4, largest tiers bare (key frame):** the barn's east side and the coop's right half
+    have only posts. Barn: a second `hay-store` at columns 21 and 22 in place of the third post
+    and braces. Coop: a second `nest-boxes` at 13 and 14, a second `perch` at 19 and 20, straw below.
+  - **Must 5, coop windows (key frame):** the tier 0 outside has no window (note 136 W). None at
+    tier 0, column 5 from tier 1, column 15 at tier 2, column 19 out.
+  - **Should:** (6) `partition-post` stands 4 px left of the post of `partition-end`; (7) hay in the
+    trough is one stamp with a comb of dark notches along the top, wants a second middle and an
+    uneven crest; (8) `perch` reads as a fence, wants stepped poles; (9) the footing is small,
+    dark and busy beside the outside's long blocks; (10) the hopper's bands are navy, wants
+    `stone`; (11) the barn window's sill sinks into the hay, move it up 2 px; (12) the coop's
+    `patch` at column 2 shows behind the perch, take it out.
+  - **Nice:** (13) the bump under the beam on every second strip; (14) the crib's hay is even
+    noise; (15) stubby dark ends on `straw-2` and `straw-few`; (16) one shadow under the whole
+    trough, not one per tile.
+  - **Holds, do not touch:** plaster, beam and post, window drawing, stone sizes and floor colour,
+    empty troughs, partition boards, crib frame, `straw-bed`, doorway, scale and light. Animals
+    and people stand out. Inside and outside are one building. Nothing sits too close to
+    Stardew's barn or coop (from general knowledge, not checked).
