@@ -37,7 +37,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     interiors later, by note 133 sets (human, elf, dwarf, wizard, small sets).
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
-   `PRIORITIES_ARCHIVE.md`). Fruit tree sway built 2026-12-21. Left: the owner's look at the in-game young trees;
+   `PRIORITIES_ARCHIVE.md`). Fruit tree sway built 2026-12-21; tree sway not natural yet, all trees (#1183, later). Left: the owner's look at the in-game young trees;
    **creatures in game 2026-12-21** (note 141 C5: sheets, poses, shadows; look and motion approved by the owner); ferns done (potted fern redrawn, Curled fern new). **Next: ponds (2)**, which need the owner's Stardew fish pond screenshots (empty, stocked, beside the farmer). **Sellers (note 132):** S1, S2 and
    S1b built (corners sell their own core set, ruling 5); the stands (S3) are drawn in item 5b.
 6b. **Farm animal pass (note 140):** A1 to A5 built 2026-12-19f to 20d (coop, barn and cows approved); random walk check fixed 2026-12-20e. Left the owner's look at the farm herd in game.
