@@ -2,6 +2,8 @@
 
     python3 art-source/interiors/brimmer/hand_fisher.py [NAME ...]
 
+N1d redrew parts of all seven from the N1c review.
+
 Redraws fish-counter, rod-rack, fish-tank, loft-ladder, net-post, creel-stack and sea-chest from hand
 coordinates (boxes, rows and small sprite maps; no scatter, no random numbers). Sizes are the N1a ones and
 a piece stands on its block's lower rows. Light from the upper left. The fish counter is built on the
@@ -63,6 +65,17 @@ FISH_BROWN = [
     ".OOGGGOOO.OO",
     "...OOOO.....",
 ]
+# the long silver one: its tail droops over the tray's front lip
+FISH_LONG = [
+    "...OOOOO.....",
+    ".OOKKKKKOO...",
+    "OeOdeeeeKKO..",
+    "OeedeeeeeeKO.",
+    ".OOcccccccKO.",
+    "...OOOOOOcKOO",
+    ".........OKcO",
+    ".........OOOO",
+]
 
 
 def fish_counter():
@@ -72,23 +85,23 @@ def fish_counter():
     scales, mid = parts[4], parts[1]
     diff = (scales[:14] != mid[:14]) & (scales[:14] != 0)
     a[:14, 46:62][diff] = scales[:14][diff]
-    # the tray: an oak lip round a bed of crushed ice, its front lip resting on the counter top
-    OB(a, 3, 4, 43, 17, H, 3)
-    R(a, 5, 6, 41, 14, KEY["e"])  # white ice
-    R(a, 5, 6, 41, 6, KEY["c"])  # the shade of the back lip
-    R(a, 4, 15, 42, 15, H(6))
-    R(a, 4, 16, 42, 16, H(3))
-    for x, y in ((6, 13), (19, 7), (31, 13), (39, 7), (17, 13), (6, 7), (28, 7), (39, 13)):
+    # the tray: an oak lip round a bed of crushed ice, sunk into the top; the counter's lit edge and lip
+    # (rows 14 down) run on unbroken in front of it
+    R(a, 3, 4, 43, 13, O)
+    R(a, 4, 5, 42, 11, KEY["e"])  # white ice
+    R(a, 4, 5, 42, 5, KEY["c"])  # the shade of the back edge
+    R(a, 4, 12, 42, 12, H(6))  # the front lip
+    for x, y in ((19, 6), (31, 5), (39, 6), (17, 11), (5, 5), (28, 6), (5, 10), (41, 9)):
         draw(a, x, y, ["ff", "Nf"])  # lumps of ice
-    for x, y in ((11, 14), (23, 14), (34, 6), (14, 6), (40, 10)):
+    for x, y in ((11, 5), (23, 11), (34, 5), (14, 5), (42, 7)):
         draw(a, x, y, ["N"])
-    draw(a, 6, 7, FISH_BLUE)
-    draw(a, 18, 8, FISH_BROWN)
-    draw(a, 30, 7, FISH_BLUE)
+    draw(a, 5, 6, FISH_BLUE)
+    draw(a, 17, 6, FISH_BROWN)
+    draw(a, 29, 6, FISH_LONG)
     # wear: a knife nick or two in the top, grain and scuffs on the front
     for x, y, n in ((45, 15, 4), (53, 13, 3), (8, 29, 3), (37, 28, 4)):
         a[y, x:x + n] = H(3)
-    for x, y in ((9, 22), (9, 23), (25, 25), (41, 21), (41, 22), (56, 24), (17, 27), (50, 28)):
+    for x, y in ((17, 27), (50, 28)):
         a[y, x] = H(2)
     return a
 
@@ -108,9 +121,7 @@ RED_FLOAT = [
     "OfO",
     ".O.",
 ]
-HOOK = [
-    "e..",
-    "e..",
+HOOK = [  # curls left, clear of the third rod
     "e.e",
     "eee",
 ]
@@ -142,10 +153,10 @@ def rod_rack():
         OB(a, x, 15, x + 2, 17, H, 4)
     OB(a, 2, 19, 29, 22, H, 4)  # the back rail
     tips = [rod(a, x, t) for x, t in ((5, 1), (13, 4), (20, 0))]
-    for tip, (top, length, end) in zip(tips, ((1, 11, RED_FLOAT), (4, 8, HOOK), (0, 12, RED_FLOAT))):
+    for tip, (top, length, end) in zip(tips, ((1, 11, RED_FLOAT), (4, 4, HOOK), (0, 12, RED_FLOAT))):
         a[top:top + length, tip + 2] = KEY["e"]
         a[top, tip + 1] = KEY["e"]
-        draw(a, tip + (1 if end is RED_FLOAT else 2), top + length, end)
+        draw(a, tip + (1 if end is RED_FLOAT else 0), top + length, end)
     # the front plank with a socket for every butt
     OB(a, 0, 26, 31, 31, H, 3)
     R(a, 1, 27, 30, 27, H(5))
@@ -168,11 +179,11 @@ TANK_FISH = [  # head left: a dark back, a silver belly, a forked tail
     "...OOOOO....O",
 ]
 TANK_FRY = [
-    "..OOOO..O",
-    ".ObbbbOOO",
-    "OfOccccbO",
-    ".OeeeeOOO",
-    "..OOOO..O",
+    "..OOO..O",
+    ".ObbbOOO",
+    "OfOcccbO",
+    ".OeeeOOO",
+    "..OOO..O",
 ]
 
 
@@ -196,8 +207,8 @@ def fish_tank():
     for x, y in ((3, 22), (8, 23), (12, 22), (17, 23), (21, 22), (26, 23)):
         draw(a, x, y, ["QQ", "PQ"] if y == 23 else ["QQQ", ".QP"])
     draw(a, 24, 15, [".h.", "ih.", ".hi", ".h.", "ih.", ".h.", ".hg"])  # one tuft of weed
-    draw(a, 5, 14, TANK_FISH)
-    draw(a, 17, 17, TANK_FRY)
+    draw(a, 4, 14, TANK_FISH)
+    draw(a, 18, 17, TANK_FRY)  # clear water between the two
     for x, y in ((4, 17), (5, 16), (6, 15), (4, 20), (5, 19)):  # glints on the glass
         a[y, x] = KEY["z"]
     for x, y in ((25, 11), (26, 10), (27, 9), (23, 11), (24, 10)):
@@ -215,32 +226,26 @@ def fish_tank():
 # ---------------------------------------------------------------- loft-ladder 32x48
 def loft_ladder():
     a = new(32, 48)
-    # the opening in the wall face, below its rim: an oak frame round the dark loft
+    # the hatch in the wall face, below its rim: an oak frame round the dark loft, a lamp alight up there
     OB(a, 4, 13, 27, 25, H, 4)
-    R(a, 6, 15, 25, 23, O)
-    R(a, 7, 16, 24, 22, hs.VOID)
-    R(a, 7, 17, 24, 17, H(1))  # a rafter up in the loft
-    R(a, 5, 24, 26, 24, H(2))
+    R(a, 6, 15, 25, 22, hs.VOID)
+    R(a, 13, 15, 18, 17, GD(2))
+    R(a, 5, 24, 8, 24, H(2))
+    R(a, 23, 24, 26, 24, H(2))
     for x, y in ((5, 14), (26, 14), (5, 23), (26, 23)):  # pegs
         a[y, x] = H(1)
-    # the rails lean in: wide at the foot, narrow where they pass into the dark
-    for y in range(18, 47):
-        lean = (46 - y) // 9  # 0 at the foot, 3 at the top
-        for x in (6 + lean, 22 - lean):
-            draw(a, x, y, ["O532O" if y > 23 else ("O32_O" if y > 20 else "O21_O")])
-    for y in (20, 27, 33, 39):  # rungs, dim where they are inside the opening
-        lean = (46 - y) // 9
-        x0, x1 = 10 + lean, 22 - lean
-        lit, low = (H(3), H(1)) if y < 23 else (H(6), H(3))
-        a[y - 1, x0:x1] = O
-        a[y, x0:x1] = lit
-        a[y + 1, x0:x1] = low
-        a[y + 2, x0:x1] = O
-        if y > 23:
-            a[y, x0 - 2:x0] = H(2)  # the pegged joint
-            a[y, x1:x1 + 2] = H(2)
-    draw(a, 5, 46, ["OO532OO", "OOOOOOO"])
-    draw(a, 21, 46, ["OO532OO", "OOOOOOO"])
+    a[23:26, 13:19] = 0  # no lip between the rails: the ladder passes down out of the hatch
+    # two straight rails from the hatch to the floor
+    for x in (9, 19):
+        R(a, x, 16, x + 3, 47, O)
+        R(a, x + 1, 16, x + 1, 46, H(5))
+        R(a, x + 2, 16, x + 2, 46, H(3))
+    # six even rungs
+    for y in (19, 24, 29, 34, 39, 44):
+        a[y, 13:19] = H(6)
+        a[y + 1, 13:19] = H(3)
+        a[y + 2, 13:19] = O
+        a[y + 1, 11] = a[y + 1, 21] = H(2)  # the pegged joint
     return a
 
 
@@ -250,39 +255,36 @@ def net_post():
     for x in (1, 12):  # two posts on their feet
         OB(a, x, 3, x + 2, 29, H, 3)
         OB(a, x - 1, 28, x + 3, 31, H, 3)
-    # the net: a draped mesh, open between the cords, gathered from the full rail into a hanging tail so
-    # the posts show beside it; (x0, x1) its edges on every row
-    edges = {6: (1, 14), 7: (1, 14), 8: (1, 14), 9: (1, 14), 10: (2, 14), 11: (2, 13), 12: (3, 13),
-             13: (3, 13), 14: (3, 13), 15: (4, 13), 16: (4, 13), 17: (4, 12), 18: (4, 12), 19: (4, 11),
-             20: (4, 11), 21: (4, 11), 22: (3, 10), 23: (3, 10), 24: (3, 10), 25: (4, 10), 26: (4, 9),
-             27: (5, 8)}
-    for y, (x0, x1) in edges.items():
-        a[y, x0 - 1:x1 + 2] = 0  # the post passes behind the drape
-        for x in range(x0, x1 + 1):
-            if (x + y) % 6 == 0 or (x - y) % 6 == 0:
-                a[y, x] = KEY["F" if x < 8 else "E"]
-            elif y < 10:
-                a[y, x] = KEY["B"]  # doubled over the rail
-        a[y, x0] = KEY["G"]  # the edge rope
-        a[y, x1] = KEY["E"]
-        a[y, x0 - 1] = a[y, x1 + 1] = O
-    # one thin fold running down into the tail
-    for y, x in enumerate((3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8, 8, 8, 8, 7, 7, 7, 6, 6, 6), 7):
-        draw(a, x, y, ["GB"])
-    draw(a, 5, 28, ["OOOO"])
-    # the peg rail with the head rope lashed over it
-    OB(a, 0, 2, 15, 5, H, 4)
+    # one net draped over the rail: open diamonds 6 px across on the dark between the cords, drawn in at
+    # the waist so the posts show beside it, a scalloped rope along the foot
+    foot = (22, 23, 22, 21, 22, 23, 23, 22, 21, 22, 23, 22)  # the rope's row for x 2..13
+    inset = dict.fromkeys(range(9, 21), 0)  # how far each side is drawn in from x 2 and x 13
+    inset.update({9: 1, 10: 1, 11: 1, 12: 2, 13: 2, 14: 2, 15: 2, 16: 2, 17: 1, 18: 1, 19: 1, 20: 0})
+    for x, low in enumerate(foot, 2):
+        for y in range(5, low + 2):
+            d = inset.get(y, 0)
+            if not 2 + d <= x <= 13 - d:
+                continue
+            mesh = (x + y) % 6 == 0 or (x - y) % 6 == 3 or x in (2 + d, 13 - d)
+            a[y, x] = KEY["G" if x < 10 else "E"] if mesh or y == 5 else KEY["B"]
+            if y >= low:
+                a[y, x] = KEY["F"] if y == low else O
+    for y in range(5, 23):
+        d = inset.get(y, 0)
+        a[y, 1 + d] = a[y, 14 - d] = O
+    # a second rope sags in a swag below the rail
+    for x, low in enumerate((6, 7, 8, 9, 10, 10, 10, 10, 9, 8, 7, 6), 2):
+        a[low, x] = KEY["G" if x < 10 else "F"]
+        a[low + 1, x] = O
+    OB(a, 0, 1, 15, 4, H, 4)  # the rail, the net's head lashed over it
     for x in (3, 7, 11):
-        draw(a, x, 2, ["GF", ".G", ".F", "E."])
-    draw(a, 0, 1, ["OO"])
-    draw(a, 14, 1, ["OO"])
-    # round cork floats on the edge
-    float_red = [".OO.", "OUTO", "OTSO", ".OO."]
-    float_pale = [".OO.", "OnmO", "OmlO", ".OO."]
-    draw(a, 1, 11, float_red)
-    draw(a, 11, 15, float_pale)
-    draw(a, 2, 22, float_pale)
-    draw(a, 8, 24, float_red)
+        draw(a, x, 1, ["GG", ".G", ".E", "E."])
+    # three floats hung from the rope
+    red = [".OOO.", "OnTTO", "OTTTO", "OTTSO", ".OOO."]
+    pale = [".OOO.", "OnnmO", "OnnmO", "OmmlO", ".OOO."]
+    draw(a, 1, 23, red)
+    draw(a, 6, 23, pale)
+    draw(a, 10, 23, red)
     return a
 
 
@@ -318,14 +320,13 @@ def creel_stack():
                    ".OOGHGGGFFFOO.",
                    "OGGFGFGFFEFEEO",
                    ".OOOOOOOOOOOO."])
-    # one fish tail caught under the lid
-    draw(a, 7, 1, ["OO...OO",
-                   "OMO.OKO",
-                   "OMLOKKO",
-                   ".OLLKO.",
-                   "..OLO..",
-                   "..OKO..",
-                   ".OOKOO."])
+    # the day's catch laid across the lid: a silver fish, dark back, its forked tail over the right edge
+    draw(a, 3, 2, ["..OOOOO....",
+                   ".OKKKKKO.OO",
+                   "OeOeeeeKOKO",
+                   "OeeeeeeeKKO",
+                   ".OcccccOOKO",
+                   "..OOOOO..OO"])
     # the leather strap: a shoulder loop down the side of the top creel and a tie over the lower one
     draw(a, 12, 9, ["OO..", ".3O.", ".O3O", "..3O", "..3O", "..2O", ".O2O", ".2O.", "OO.."])
     for y in range(20, 31):
@@ -371,6 +372,19 @@ def sea_chest():
                      "OYOOXO",
                      "OXXXWO",
                      "OOOOOO"])
+    # a coil of rope and a net float left on the lid, between the straps
+    draw(a, 10, 7, ["..OOOOO..",  # seen from above: the hole in the middle, the end hanging over the lid
+                    ".OGGGGGO.",
+                    "OGGOOOGEO",
+                    "OEGGGGEEO",
+                    ".OOOOOGO.",
+                    "......OEO",
+                    ".......O."])
+    draw(a, 18, 7, [".OOO.",
+                    "OnTTO",
+                    "OnnmO",
+                    "OTTSO",
+                    ".OOO."])
     # rope handles looped from an iron eye on each end
     draw(a, 0, 21, ["OOO", "OcO", "OFO", "F.O", "F.O", "OFO", ".OF"])
     draw(a, 29, 21, ["OOO", "OaO", "OEO", "O.E", "O.E", "OEO", "EO."])
