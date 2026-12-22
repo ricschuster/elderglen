@@ -20,6 +20,7 @@
   },
   "burrow-young": { "young-a": ["linnet"], "young-b": ["thistle"] },
   "fisher-hut": { "fisher-loft": ["rushie"] },
+  "forge": { "korvi": ["korvi"] },
   "forest-farmstead": { "keeper": ["dilly"] },
   "hatter": { "cordelia": ["cordelia"], "barnaby": ["barnaby"] },
   "healer": { "healer": ["aurelle"] },
