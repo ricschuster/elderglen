@@ -16,6 +16,7 @@ import type { GameState } from "./save";
 import type { FarmMap } from "./map";
 import { stockCellar } from "./cask";
 import { advanceBuild } from "./house";
+import { giveBedroomBeds } from "./bedroombed";
 import { horseEndDay } from "./horse";
 import {
   advanceBuilding,
@@ -368,6 +369,8 @@ export function sleep(
   });
   const houseFinished = advanceBuild(g);
   if (houseFinished) stockCellar(g);
+  // The first upgrade brings the bedroom its bed (note 134).
+  giveBedroomBeds(g);
   const animalJob = advanceBuilding(g);
   const siloFinished = advanceSilo(g);
   const pondsFinished = advancePonds(g);

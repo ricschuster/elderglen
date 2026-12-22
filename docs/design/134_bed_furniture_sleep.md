@@ -101,3 +101,16 @@ the game, 2026-12-13).
   tile from below.
 - Follow-ups: the lying-in-bed pose and wake fade (no new sprite pose yet); at tier 1 the start bed still stands in the
   start room, as before.
+
+## The upgrade's bed (2026-12-22, coordinator, note 143; #1124)
+
+- The first house upgrade brings a real bed piece. It stands where the map used to draw a double bed (anchor
+  46,28, head on the back wall), and the drawn bed is gone from `house.json`. The start bed stays where the
+  player left it. From then on the new bed is an ordinary bed: sleep, move, swap, take up.
+- It is the bed of the player's people (`startPiece`), each of which is the only bed of that set. No new item,
+  so sellers and catalogues are unchanged. A cabin takes the host's people's bed (a guest's body is not kept).
+- Once per home, kept as the world flag `bedroom-bed-<owner>` (`src/core/bedroombed.ts`, `giveBedroomBeds`).
+  A home whose bedroom already holds a bed gets none. A blocked spot gives the nearest free place in the
+  bedroom; with none, the bed goes to the host's pack or the furniture stash. Nothing is moved or removed.
+- No rule needs a double bed for courtship, the wedding or children; the spouse keeps the mark beside the bed
+  (48,30). The last bed may still be picked up (ruling 4).

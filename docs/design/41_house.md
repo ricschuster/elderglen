@@ -299,3 +299,8 @@ The farm home question parked in note 126 (MB2b, options A, B, D and E) is settl
 ## Built: the stove (2026-11-08)
 
 The tier 1 kitchen has a stove at tile (5, 11) in `house.json` (a `cooking` service on the `markers-t1` layer), so it exists only once the first upgrade is built. It opens the cooking screen (note 24). The fridge and the sink are not built.
+
+## The tier 1 bed (2026-12-22)
+
+The bedroom's double bed is no longer drawn in the map: it is a bed piece given at the first upgrade (note 134,
+"The upgrade's bed").

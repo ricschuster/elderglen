@@ -760,7 +760,10 @@ export const styleOfPeople = (p: People): FurnitureStyle =>
 const START_PREFERRED = new Set(["rush-chair", "farmhouse-table", "wool-rug"]);
 
 /** The start piece of a kind in a style's core set: the preferred one, else the first in data order. */
-function startPiece(style: FurnitureStyle, kind: string): string | undefined {
+export function startPiece(
+  style: FurnitureStyle,
+  kind: string,
+): string | undefined {
   // A wall piece belongs to the window slot only (the elf's hanging planter is not the plant).
   const of = coreSet(style).filter(
     (f) => f.kind === kind && !!f.wall === (kind === "window"),

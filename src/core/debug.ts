@@ -32,6 +32,7 @@ import {
 import type { GameState } from "./save";
 import type { Skill } from "./skills";
 import { applyStatePatch } from "./statepatch";
+import { giveBedroomBeds } from "./bedroombed";
 import type { Weather } from "./weather";
 
 /**
@@ -73,6 +74,7 @@ export function setWeather(g: GameState, weather: Weather): void {
 export function stepHouseTier(g: GameState, step: number): void {
   g.houseTier = Math.min(Math.max(g.houseTier + step, 0), MAX_HOUSE_TIER);
   stockCellar(g);
+  giveBedroomBeds(g);
 }
 
 /** Finish the carpenter's build now. Returns false if none was under way. */
@@ -80,6 +82,7 @@ export function finishBuild(g: GameState): boolean {
   if (!g.houseBuild) return false;
   g.houseTier = g.houseBuild.tier;
   stockCellar(g);
+  giveBedroomBeds(g);
   g.houseBuild = undefined;
   return true;
 }
