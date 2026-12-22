@@ -27,6 +27,11 @@
     "int-dwarf-slayer-board",
     "int-dwarf-practice-dummy",
     "int-dwarf-pick-peg",
-    "int-dwarf-beam-lantern"
+    "int-dwarf-beam-lantern",
+    "int-dwarf-chest-maren",
+    "int-dwarf-water-butt",
+    "int-dwarf-practice-post",
+    "int-dwarf-lifting-stones",
+    "int-dwarf-crag-lantern"
   ]
 }

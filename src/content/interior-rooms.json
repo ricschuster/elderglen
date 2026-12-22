@@ -148,7 +148,8 @@
       "pools": {
         "furnace": { "radius": 7, "dx": 1, "dy": -0.5 },
         "mine-lift": { "radius": 5, "dx": 0.5, "dy": -1 },
-        "beam-lantern": { "radius": 6, "dx": 0, "dy": -0.5 }
+        "beam-lantern": { "radius": 6, "dx": 0, "dy": -0.5 },
+        "crag-lantern": { "radius": 6, "dx": 0, "dy": 0 }
       },
       "looks": {
         "d": {
@@ -175,6 +176,14 @@
           "weights": ["a", "b", "c", "d"],
           "rim": 0,
           "vault": true,
+          "round": true
+        },
+        "c": {
+          "face": "face",
+          "floor": "rough",
+          "floorMix": "weighted",
+          "weights": ["a", "b", "c", "d"],
+          "rim": 0,
           "round": true
         }
       },
@@ -2069,6 +2078,47 @@
         ["mine-stairs", 8.375, 3],
         ["beam-lantern", 10, 2, 2],
         ["practice-dummy", 10, 3]
+      ]
+    },
+    "mine-room": {
+      "set": "dwarf",
+      "rooms": [
+        { "name": "Maren's room", "rect": [1, 3, 12, 10], "look": "c" }
+      ],
+      "passages": [{ "rect": [6, 11, 7, 13], "look": "c" }],
+      "steps": [],
+      "strips": {
+        "c": {
+          "1": "rock-2",
+          "2": "rock-3",
+          "3": "rock-4",
+          "4": "rock-5",
+          "5": "rock-0",
+          "6": "rock-1",
+          "7": "rock-2",
+          "8": "rock-3",
+          "9": "rock-4",
+          "10": "rock-5",
+          "11": "rock-0",
+          "12": "rock-1"
+        }
+      },
+      "builtins": [
+        ["rug-maren", 4, 6],
+        ["mat-woven", 8, 9],
+        ["chalk-tally", 2, 2, 2],
+        ["dwarf-wall-lamp-0", 7, 2, 8],
+        ["crag-lantern", 1, 8],
+        ["crag-lantern", 12, 7, 0, 1],
+        ["sword-rack", 4, 3],
+        ["kstove", 8, 3],
+        ["klarder", 9, 3],
+        ["water-butt", 10, 3],
+        ["bed-maren", 1, 5],
+        ["table-maren", 11, 6],
+        ["chest-maren", 1, 7],
+        ["lifting-stones", 2, 9],
+        ["practice-post", 12, 9]
       ]
     }
   }

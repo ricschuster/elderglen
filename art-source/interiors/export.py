@@ -447,6 +447,17 @@ MINE = {
 }
 
 
+# Maren's room (note 142 N3g): `dwarf/hand_maren.py`, packed behind the mine hall's pieces
+MAREN = {
+    (16, 32): ["chest-maren", "water-butt", "practice-post", "lifting-stones", "crag-lantern"],
+    (32, 32): ["chalk-tally"],
+    (32, 40): ["bed-maren", "table-maren"],
+    (48, 32): ["rug-maren"],
+    (48, 40): ["sword-rack"],
+    (64, 32): ["mat-woven"],
+}
+
+
 def dwarf_seed():
     spec = importlib.util.spec_from_file_location("dseed", os.path.join(HERE, "dwarf", "seed.py"))
     ds = importlib.util.module_from_spec(spec)
@@ -458,8 +469,8 @@ def dwarf(pal):
     ds = dwarf_seed()
     tiles = ds.load()
     furn = os.path.join(HERE, "..", "furniture", "dwarf")
-    sizes = {size: DWARF.get(size, []) + FORGE.get(size, []) + MINE.get(size, [])
-             for size in {**DWARF, **FORGE, **MINE}}
+    sizes = {size: DWARF.get(size, []) + FORGE.get(size, []) + MINE.get(size, []) + MAREN.get(size, [])
+             for size in {**DWARF, **FORGE, **MINE, **MAREN}}
     for names in sizes.values():
         for n in names:
             if n not in tiles:
