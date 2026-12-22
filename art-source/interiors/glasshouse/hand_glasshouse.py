@@ -7,7 +7,8 @@ The map keeps one row of wall at the back, so the glass rises four rows over the
 the map itself, `glass-shell-over` 320x64 the part above it (`over` in `interior-rooms.json`). Behind the glass is only
 haze and far hills, so the picture holds in every season. Light from the upper left.
 
-    shell         glass-shell, glass-shell-over
+    shell         glass-shell, glass-shell-over; glass-shell-day (the sun on the floor) and glass-shell-night (the side
+                  panes after dark), laid over the shell with the light: `drawRoomLight` in `farm-draw.ts`
     window        window-wall 320x64 (the glass, cut from the shell) and window-wall-night
     standing      pot-shelf 64x48, stone-trough 48x40, tool-hooks 32x40, fern-pots 32x40, house-lamp 16x48,
                   door-lamp 16x40, each on a solid cell
@@ -173,6 +174,7 @@ def grate(a, x0, y0, n):
 
 SUN = {K(3): WO(4), WO(3): WO(4), LW(3): WO(5), K(4): LW(5), K(2): WO(3), I("bark", 4): I("bark", 5), CR(1): I("bark", 5), RF(3): I("roof", 4),
        WO(2): CR(1), I("bark", 5): I("bark", 6), PO(2): CR(1), I("timber", 2): CR(1), PO(1): PO(2)}
+SUN[PO(2)] = I("timber", 2)  # on the bare soil only half a step, so a light never looks like a dug square
 
 
 def sun(a):
@@ -334,27 +336,48 @@ def base_stones(a):
     a[79, 12:308] = O
 
 
-def sides(a):
-    """The low walls to the left, the right and the front, seen from above: coping stones and the iron sill the glass
-    stands on, the ribs' feet bolted to it."""
+PANE = {"g": GL(3), "b": AZ(4), "h": GL(2), "s": I("linen", 4)}
+DARK = {"g": AZ(0), "b": SI(0), "h": AZ(1), "s": AZ(1)}
+# five looks of a pane five deep, read across and repeated along it: haze, sky, a sheen that leans with the light
+LOOKS = ["ggggggggggggggggbbbbbbbbbbbbbbggggggggggg", "gggggssgggggggggggggggggggggggggggggggggg", "bbbbbbbbbbbbbbgggggggggggggggggssgggggggg",
+         "gggggggggghhhhhhhhhhhhhhhhggggggggggggggg", "ggggggggbbbbbbbbbbbbbbbbbbbbbbbbggggggggg"]
+
+
+def pane(n, k, night):
+    """A strip of glass `n` long and 5 deep; its marks shift a pixel a row, so they lean."""
+    look = LOOKS[k % 5]
+    return np.array([[(DARK if night else PANE)[look[(i + j) % 41]] for i in range(n)] for j in range(5)], np.uint8)
+
+
+def sides(a, night=False):
+    """The walls to the left, the right and the front, seen from above: the coping of the low stone base, then the glass
+    that stands on it in its iron, up to the eaves rail. The ribs are bolted through to the coping."""
     lens = (29, 38, 24, 33, 41, 27, 35, 22, 39, 30)
-    y0, y1 = 80, F1 + 11
+    bars = (21, 26, 19, 24, 22, 27, 20, 25, 23, 18)
+    y0, y1 = 73, F1 + 11
     for x0, k in ((5, 0), (304, 4)):
         R(a, x0 - 1, 72, x0 + 11, y1, O)
-        inner = x0 + 8 if x0 < 100 else x0
-        out0 = x0 if x0 < 100 else x0 + 3
-        R(a, out0, 73, out0 + 7, y1 - 1, K(1))
-        y = 73
+        left = x0 < 100
+        rail, gl, sill, cop = (x0, x0 + 2, x0 + 7, x0 + 8) if left else (x0 + 9, x0 + 4, x0 + 3, x0)
+        a[y0:y1, rail], a[y0:y1, rail + 1] = SI(3), SI(1)
+        y, j = y0, k
+        while y < y1:
+            e = min(y + bars[j % 10], y1)
+            p = pane(e - y, j, night).T
+            a[y:e, gl:gl + 5] = p if left else p[:, ::-1]
+            a[e - 1, gl:gl + 5] = SI(2)
+            y, j = e, j + 1
+        a[y0:y1, sill] = SI(2)
+        R(a, cop, y0, cop + 2, y1 - 1, K(3))
+        a[y0:y1, cop] = K(4)
+        a[y0:y1, cop + 2] = K(2)
+        y = y0
         while y < y1 - 1:
-            e = min(y + lens[k % 10] - 2, y1 - 2)
-            R(a, out0, y, out0 + 7, e, K(3))
-            a[y:e + 1, out0] = K(4)
-            a[y, out0:out0 + 8] = K(4)
-            a[y:e + 1, out0 + 7] = K(2)
-            y, k = e + 2, k + 1
-        a[73:y1, inner:inner + 3] = SI(2)
-        a[73:y1, inner] = SI(3)
-        a[73:y1, inner + 2] = SI(1)
+            y += lens[k % 10]
+            if y < y1 - 6:
+                a[y, cop:cop + 3] = K(1)
+                a[y + 1, cop:cop + 3] = K(4)
+            k += 1
         for yb in (112, 176, 240, 304):
             R(a, x0 - 1, yb, x0 + 11, yb + 6, O)
             R(a, x0, yb + 1, x0 + 10, yb + 5, SI(2))
@@ -363,21 +386,24 @@ def sides(a):
             a[yb + 3, x0 + 2] = a[yb + 3, x0 + 8] = SI(0)
     for xa, xb, k in ((4, 143, 2), (160, 315, 7)):  # the front
         R(a, xa, F1, xb, F1 + 11, O)
-        R(a, xa + 1, F1 + 1, xb - 1, F1 + 3, SI(2))
-        a[F1 + 1, xa + 1:xb] = SI(3)
-        a[F1 + 3, xa + 1:xb] = SI(1)
+        R(a, xa + 1, F1 + 1, xb - 1, F1 + 3, K(3))
+        a[F1 + 1, xa + 1:xb] = K(4)
+        a[F1 + 3, xa + 1:xb] = K(2)
+        a[F1 + 4, xa + 1:xb] = SI(2)
+        a[F1 + 10, xa + 1:xb] = SI(3)
+        x, j = xa + 1, k
+        while x < xb:
+            e = min(x + bars[j % 10] + 2, xb)
+            a[F1 + 5:F1 + 10, x:e] = pane(e - x, j + 1, night)
+            a[F1 + 5:F1 + 10, e - 1] = SI(2)
+            x, j = e, j + 1
         x = xa + 1
         while x < xb:
-            e = min(x + lens[k % 10] - 2, xb - 1)
-            if xb - 1 - e < 8:
-                e = xb - 1
-            R(a, x, F1 + 4, e, F1 + 10, K(3))
-            a[F1 + 4, x:e + 1] = K(4)
-            a[F1 + 4:F1 + 11, x] = K(4)
-            a[F1 + 10, x:e + 1] = K(2)
-            if e + 1 < xb:
-                a[F1 + 4:F1 + 11, e + 1] = K(1)
-            x, k = e + 2, k + 1
+            x += lens[k % 10]
+            if x < xb - 6:
+                a[F1 + 1:F1 + 4, x] = K(1)
+                a[F1 + 1:F1 + 4, x + 1] = K(4)
+            k += 1
         for x in ((60, 104) if xa < 100 else (212, 260)):
             R(a, x, F1, x + 6, F1 + 11, O)
             R(a, x + 1, F1 + 1, x + 5, F1 + 10, SI(2))
@@ -401,7 +427,7 @@ def sides(a):
     a[FULL - 1, 144:160] = K(1)
 
 
-def full():
+def full(day=False, night=False):
     a = new(W, FULL)
     a[:] = VOID
     flags(a)
@@ -421,23 +447,31 @@ def full():
     for x, y, n in ((23, 144, 46), (23, 232, 50), (285, 132, 50), (285, 222, 46)):
         grate(a, x, y, n)
     moss(a)
-    sun(a)
+    if day:
+        sun(a)
     a[F0:F0 + 2, 16:304] = K(2)  # the walls' shade
     a[F0:F1, 16:18] = K(2)
     g = glass()
     a[:80][g > 0] = g[g > 0]
     base_stones(a)
-    sides(a)
+    sides(a, night)
     return a
 
 
-_full = []
+_full = {}
 
 
-def whole():
-    if not _full:
-        _full.append(full())
-    return _full[0]
+def whole(**kw):
+    k = tuple(kw)
+    if k not in _full:
+        _full[k] = full(**kw)
+    return _full[k]
+
+
+def change(**kw):
+    """Only what the day or the night changes on the shell, clear elsewhere."""
+    lit = whole(**kw)
+    return np.where(lit != whole(), lit, 0)[OVER:]
 
 
 def window(night=False):
@@ -670,7 +704,8 @@ def door_lamp():
 
 PIECES = {"pot-shelf": pot_shelf, "stone-trough": stone_trough, "tool-hooks": tool_hooks, "fern-pots": fern_pots,
           "house-lamp": house_lamp, "door-lamp": door_lamp}
-SHELL = {"glass-shell": lambda: whole()[OVER:], "glass-shell-over": lambda: whole()[:OVER], "window-wall": window,
+SHELL = {"glass-shell": lambda: whole()[OVER:], "glass-shell-over": lambda: whole()[:OVER],
+         "glass-shell-day": lambda: change(day=True), "glass-shell-night": lambda: change(night=True), "window-wall": window,
          "window-wall-night": lambda: window(True)}
 NAMES = [*SHELL, *PIECES]
 

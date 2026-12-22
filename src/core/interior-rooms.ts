@@ -101,7 +101,7 @@ export interface RoomSetDef {
   samples: Record<string, string[]>;
   /** Named rim pieces: the sample's look and the cell. */
   named: Record<string, [string, number, number]>;
-  /** The shell has its daylight painted in, so its windows lay no day patch on the floor (the greenhouse, note 142 N7a). */
+  /** The shell has its own daylight picture, `<shell>-day`, so its windows lay no day patch on the floor (the greenhouse, note 142 N7a, N7b). */
   dayPainted?: boolean;
   /** Built-in lamp pictures of the set, each to the furniture id whose `light` radius it casts (note 136 V5). */
   lamps?: Record<string, string>;

@@ -43,6 +43,13 @@ describe("the greenhouse inside (note 142 N7a)", () => {
     expect(rowsOver("barn")).toBe(0);
   });
 
+  it("keeps the sun on the floor and the side panes by night as pictures of their own (N7b)", () => {
+    for (const part of ["day", "night"])
+      expect(size.get(`int-glass-glass-shell-${part}`)).toEqual(
+        size.get("int-glass-glass-shell"),
+      );
+  });
+
   it("stands its pieces on solid tiles only, so no digging or planting place is lost", () => {
     for (const [n, x, foot] of plan.builtins) {
       if (!pieces.standing.includes(n)) continue;

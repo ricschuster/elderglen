@@ -298,6 +298,29 @@ function litKeyOf(
 }
 
 /**
+ * What the light changes on a whole-shell picture, under the dug soil and everyone (note 142 N7b): `<shell>-day`
+ * shows with the day (the sun on the greenhouse floor, the cave's way out), `<shell>-night` after dark.
+ */
+function drawShellLight(
+  farm: FarmScene,
+  shell: string,
+  keep: <T extends Phaser.GameObjects.Image>(image: T) => T,
+): void {
+  for (const [part, list] of [
+    ["day", farm.windowPatches],
+    ["night", farm.windowNights],
+  ] as const) {
+    const key = `${shell}-${part}`;
+    if (!farm.textures.exists(key)) continue;
+    const image = farm.add
+      .image(0, 0, key)
+      .setOrigin(0, 0)
+      .setDepth(DEPTH.map + 0.5);
+    list.push(keep(image).setAlpha(0).setVisible(false));
+  }
+}
+
+/**
  * The light of a rooms map: a day patch below each built-in window and a night picture over its glass
  * (note 136 W3), and the lit picture over each plain lamp while lamps burn (V5). Each lies on the
  * ground picture, and again on the standing pieces it falls on (note 142 F1, `cutOnto`).
@@ -311,6 +334,7 @@ function drawRoomLight(farm: FarmScene, ts: number): void {
     farm.sprites.push(image);
     return image;
   };
+  if (plan.shell) drawShellLight(farm, pieceKey(set.prefix, plan.shell), keep);
   const on = farm.lampsOn();
   const lamps = set.lamps ?? {};
   const pieces = placedPieces(farm, plan, set).map((piece) => ({

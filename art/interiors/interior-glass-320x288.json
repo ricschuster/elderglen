@@ -1,4 +1,8 @@
 {
   "cell": [320, 288],
-  "names": ["int-glass-glass-shell"]
+  "names": [
+    "int-glass-glass-shell",
+    "int-glass-glass-shell-day",
+    "int-glass-glass-shell-night"
+  ]
 }
