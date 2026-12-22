@@ -73,13 +73,29 @@ describe("Maren's room (note 142 N3g)", () => {
     expect(rooms.pilasters).toEqual([]);
     expect(windowBuiltins(plan)).toEqual([]);
     const lamps = lampBuiltins(plan, set, () => undefined);
-    expect(lamps).toHaveLength(3);
+    expect(lamps.map((l) => l.name).sort()).toEqual([
+      ...["crag-lantern", "crag-lantern", "crag-lantern"],
+      ...["dwarf-wall-lamp-0", "sword-rack"],
+    ]);
     const mat = plan.builtins.find(([n]) => n === "mat-woven")!;
     const near = lamps.some(
       (l) =>
         Math.hypot(l.light.x - (mat[1] + 2), l.light.y - mat[2]) < l.radius,
     );
     expect(near).toBe(true);
+    // the tally, the middle of the floor and the way out (note 142 N8)
+    for (const [x, y] of [
+      [3, 2],
+      [6, 7],
+      [6, 12],
+    ] as const)
+      expect(
+        lamps.some(
+          ({ light, radius }) =>
+            Math.hypot(light.x - x, light.y - y) < radius - 0.5,
+        ),
+        `${x},${y}`,
+      ).toBe(true);
   });
 
   it("keeps every marker in reach", () => {

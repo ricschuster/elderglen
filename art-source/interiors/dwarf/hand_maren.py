@@ -32,6 +32,20 @@ def disc(a, cx, cy, rx, ry, c):
                 a[y, x] = c
 
 
+def lump(a, x, y, spans, ramp, t):
+    """A round thing from its own rows (left and right end of each): an outline without corners or stray points, lit from
+    the upper left, its lower right in shade."""
+    n = len(spans)
+    for j, (l, r) in enumerate(spans):
+        a[y + j, x + l:x + r + 1] = O
+    for j, (l, r) in enumerate(spans[1:-1], 1):
+        lo, hi = max(l + 1, spans[j - 1][0], spans[j + 1][0]), min(r - 1, spans[j - 1][1], spans[j + 1][1])
+        for q in range(lo, hi + 1):
+            u, v = (q - l) / max(1, r - l), j / (n - 1)
+            c = t + 1 if u + v * 1.1 < .62 else t - 1 if u + v * 1.2 > 1.5 else t
+            a[y + j, x + q] = ramp(c)
+
+
 # ---------------------------------------------------------------- sword-rack 48x40
 def waster(n):
     """A wooden practice sword, hilt up: a wrapped grip, a short guard, `n` rows of blade."""
@@ -41,7 +55,7 @@ def waster(n):
 
 def sword_rack():
     """Five wooden swords standing in a timber rack, cut down through the years, one slot empty: hers. A small
-    round shield leans at the right."""
+    round shield leans at the right, a candle stub burns on the left post."""
     a = new(48, 40)
     R(a, 4, 13, 43, 34, O)  # the dark behind the swords
     R(a, 5, 14, 42, 33, SD(1))
@@ -52,13 +66,16 @@ def sword_rack():
     timber(a, 2, 17, 45, 21, 4, False, ((9, 19, 5), (27, 19, 4)))
     timber(a, 1, 32, 46, 38, 4, False, ((7, 35, 6), (22, 36, 5), (38, 35, 4)))
     # the shield: boards, a rim of hide, an iron boss, two dents
-    egg(a, 34, 29, 8, 8, SD, 3)
+    lump(a, 26, 21, [(5, 11), (3, 13), (2, 14), (1, 15), (1, 15), (0, 16), (0, 16), (0, 16), (0, 16), (0, 16), (0, 16), (1, 15),
+                     (1, 15), (2, 14), (3, 13), (5, 11)], SD, 3)
     disc(a, 34, 29, 5.6, 5.6, SD(5))
     a[25:34, 31] = a[25:34, 37] = SD(4)
     disc(a, 34, 29, 3, 3, O)
     disc(a, 34, 29, 2.3, 2.3, SI(3))
     a[27, 33:35] = a[28, 32:34] = SI(5)
     a[30, 35] = a[31, 34] = SI(2)
+    # a stub of candle in its own wax on the left post, to count by after dark
+    put(a, 0, 0, ["..O..", ".OZO.", ".OZO.", "..O..", ".OqO.", ".OqpO", "OqqpO", "OqppO", "OOOOO"])
     return a
 
 
@@ -158,8 +175,8 @@ def table_maren():
     a[27, 1:31] = SD(6)
     a[28, 1:31] = O
     # the plate
-    egg(a, 9, 19, 7, 5, SD, 6)
-    disc(a, 9, 19.5, 5, 2.6, SD(4))
+    lump(a, 2, 14, [(4, 10), (2, 12), (1, 13), (0, 14), (0, 14), (0, 14), (0, 14), (1, 13), (2, 12), (4, 10)], SD, 5)
+    disc(a, 9, 19, 5, 2.4, SD(4))
     hf.draw(a, 4, 14, [".OOOO....", "ODCCBO...", "OCCCBOOO.", "OCBBAOZYO", ".OOOOOOO."])
     # the mug
     hf.draw(a, 23, 9, [".OOOO..", "OfeedOO", "OeddcOdO", "OeddcOdO", "OeddcOO", ".OOOO.."])
@@ -182,55 +199,57 @@ def table_maren():
 
 # ---------------------------------------------------------------- practice-post 16x32
 def practice_post():
-    """A striking post: rope wound where the blows land, two blunt arms, the timber above and below notched."""
+    """A striking post, her own height: a notched trunk with a round cut top, a rope pad where the blows land, two peg arms
+    that stand clear of it, and four splayed feet."""
     a = new(16, 32)
-    timber(a, 4, 1, 11, 29, 4, True, ((8, 4, 3), (7, 23, 4)))
-    R(a, 5, 2, 10, 3, SD(6))
-    # the arms, one a side, not level
-    R(a, 0, 9, 5, 12, O)
-    R(a, 1, 10, 4, 10, SD(6))
-    R(a, 1, 11, 4, 11, SD(4))
-    R(a, 10, 14, 15, 17, O)
-    R(a, 11, 15, 14, 15, SD(5))
-    R(a, 11, 16, 14, 16, SD(3))
-    # the rope, coil under coil, slanting
-    R(a, 3, 6, 12, 20, O)
-    for k in range(5):
-        y = 6 + 3 * k
-        for x in range(4, 12):
-            up = 1 if x < 8 else 0
-            a[y + up, x], a[y + 1 + up, x] = CR(3) if x < 9 else CR(2), CR(2) if x < 9 else CR(1)
-            a[y + 2 + up, x] = SD(1)
-    R(a, 4, 21, 11, 21, O)
-    R(a, 9, 18, 10, 21, CR(2))  # the rope's end
-    R(a, 9, 21, 10, 22, CR(1))
-    for x, y in ((6, 23), (9, 25), (6, 27)):
-        a[y, x:x + 2] = SD(1)
-    OB(a, 2, 27, 13, 31, K, 3)
-    a[28, 3:12] = K(4)
+    timber(a, 4, 2, 11, 30, 4, True, ((9, 24, 3),))
+    rows(a, 0, [(5, 10), (4, 11), (4, 11), (4, 11), (5, 10)], SD, 5)  # the cut end of the trunk
+    a[2, 6:10] = SD(4)
+    # the arms: one high on the right, one low on the left, each a peg with a lit upper side
+    for x, y, x1 in ((10, 7, 15), (0, 21, 5)):
+        R(a, x, y, x1, y + 3, O)
+        R(a, x + 1, y + 1, x1 - 1, y + 1, SD(6))
+        R(a, x + 1, y + 2, x1 - 1, y + 2, SD(4))
+    a[8:10, 10] = SD(3)
+    a[22:24, 5] = SD(5)
+    # the pad: one pale mass, wider than the trunk, three coils pressed into it, flattened in the middle
+    rows(a, 11, [(3, 12), (2, 13), (2, 13), (2, 13), (2, 13), (2, 13), (2, 13), (2, 13), (3, 12)], CR, 3)
+    a[14, 3:12] = a[17, 4:13] = CR(1)
+    a[13, 5:9] = a[15, 4:8] = CR(4)
+    a[16, 6:11] = CR(2)
+    R(a, 9, 19, 10, 22, CR(2))  # the end of the rope hangs
+    a[23, 9:11] = CR(1)
+    for y, x, n in ((5, 6, 2), (26, 7, 3)):  # missed blows
+        a[y, x:x + n] = SD(2)
+    # the feet, spread wide on the floor
+    put(a, 0, 26, ["...O........O...", "..O6O......O5O..", ".O65OO....OO54O.", "O65OO......OO54O", "O5OO........OO4O",
+                   "OOO..........OOO"])
     return a
 
 
 # ---------------------------------------------------------------- lifting-stones 16x32
-def ring(a, x, y):
-    """An iron ring let into a stone."""
-    hf.draw(a, x, y, [".OOOO.", "OeddcO", "OdOOcO", "O.OO.O"])
+def ring(a, x, y, w):
+    """An iron ring standing up from a stone, `w` px wide."""
+    m = w - 4
+    hf.draw(a, x, y, [".O" + "O" * m + "O.", "Oe" + "e" * m + "cO", "Od" + "O" * m + "cO", "OdO" + "." * (m - 2) + "OcO"])
 
 
 def lifting_stones():
-    """Three river stones, light to heavy, each with an iron ring to lift by and her chalk strokes: one, two, three."""
+    """Three river stones in a row going back, light to heavy, each with an iron ring to lift by and her chalk strokes: one,
+    two, three. Each stands clear of the next."""
     a = new(16, 32)
-    egg(a, 11, 13, 4, 4, K, 3)
-    hf.draw(a, 8, 6, [".OOOOO.", ".OeddO.", ".OdOcO.", ".OOOOO."])
-    egg(a, 5, 17, 5, 4.6, WO, 3)
-    hf.draw(a, 2, 10, ["OOOOOO", "OeddcO", "OdOOcO"])
-    egg(a, 8, 25, 7.9, 6.4, K, 3)
-    ring(a, 5, 17)
-    a[12:15, 11] = LW(6)
-    for x in (4, 6):
-        a[16:19, x] = LW(6)
-    for x in (6, 8, 10):
-        a[23:27, x] = LW(6)
+    ring(a, 8, 0, 6)
+    lump(a, 6, 3, [(2, 7), (1, 8), (0, 9), (0, 9), (0, 9), (1, 8), (2, 7)], K, 3)
+    ring(a, 2, 8, 6)
+    lump(a, 0, 11, [(2, 7), (1, 9), (0, 10), (0, 11), (0, 11), (0, 11), (1, 10), (2, 9)], WO, 3)
+    ring(a, 5, 16, 7)
+    lump(a, 0, 19, [(4, 11), (2, 13), (1, 14), (0, 15), (0, 15), (0, 15), (0, 15), (0, 15), (0, 15), (1, 14), (1, 14), (2, 13),
+                    (4, 11)], K, 3)
+    a[5:8, 11] = LW(6)
+    for x in (4, 7):
+        a[13:17, x] = LW(6)
+    for x in (4, 7, 10):
+        a[22:28, x] = LW(6)
     return a
 
 
@@ -249,14 +268,16 @@ def chalk_tally():
     a[6, 6:24] = O
     a[7, 3:7] = a[7, 23:28] = O
     a[24, 7:22] = a[23, 4:8] = a[23, 21:29] = K(3)
-    for y, fives in ((9, (4, 13, 22)), (17, (4, 13))):
-        for x in fives:
+    # soft chalk: the older week half rubbed out, the newest clearer; no two strokes start on the same row
+    for y, fives, c in ((9, (4, 13, 22), K(3)), (17, (4, 13), LW(4))):
+        for i, x in enumerate(fives):
             for k in range(4):
-                a[y:y + 5, x + 2 * k] = LW(5)
+                up = ((0, 1, 0, 0), (1, 0, 0, 1), (0, 0, 1, 0))[i][k]
+                a[y + up:y + 5, x + 2 * k] = c
             for k in range(8):  # the fifth stroke, across
-                a[y + 4 - (k + 1) // 2, x - 1 + k] = LW(6)
-    for k in range(2):
-        a[17:22, 22 + 2 * k] = LW(5)
+                a[y + 4 - (k + 1) // 2, x - 1 + k] = LW(3) if y == 9 else LW(5)
+    a[17:22, 22] = LW(4)
+    a[18:22, 24] = LW(5)  # today's
     return a
 
 
@@ -310,8 +331,13 @@ def mat_woven():
             u, v = (x - 3) % 4, (y - 3) % 4
             over = ((x - 3) // 4 + (y - 3) // 4) % 2  # a strand across, then a strand down
             a[y, x] = SD(4) if (v == 3 if over else u == 3) else SD(6) if (v == 0 if over else u == 0) else SD(5)
-    for cx, cy in ((28, 14), (36, 19)):  # trodden flat
-        disc(a, cx, cy, 5.2, 2.6, SD(6))
+    # two footprints, the left behind and the right before: heel, waist and ball, rubbed pale, the weave gone from them
+    left = ["..aaa....", ".aaaaa...", "aaaaaab..", "aaaaabb..", ".aaaab...", "..aab....", "..aab....", ".aaab....", ".aabb....", "..bb....."]
+    for x0, y0, flip in ((22, 10, 0), (34, 13, 1)):
+        for j, r in enumerate(left):
+            for i, ch in enumerate(r[::-1] if flip else r):
+                if ch != ".":
+                    a[y0 + j, x0 + i] = SD(6) if ch == "a" else SD(4)
     for y in range(4, 28):  # the ring
         for x in range(17, 49):
             d = ((x - 32) / 13.4) ** 2 + ((y - 15.5) / 10.8) ** 2

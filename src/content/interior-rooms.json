@@ -149,7 +149,8 @@
         "furnace": { "radius": 7, "dx": 1, "dy": -0.5 },
         "mine-lift": { "radius": 5, "dx": 0.5, "dy": -1 },
         "beam-lantern": { "radius": 6, "dx": 0, "dy": -0.5 },
-        "crag-lantern": { "radius": 6, "dx": 0, "dy": 0 }
+        "crag-lantern": { "radius": 7, "dx": 0, "dy": 0 },
+        "sword-rack": { "radius": 5, "dx": -0.4, "dy": -1.2 }
       },
       "looks": {
         "d": {
@@ -2183,6 +2184,7 @@
         ["crag-lantern", 12, 7, 0, 1],
         ["sword-rack", 4, 3],
         ["kstove", 8, 3],
+        ["crag-lantern", 8, 12],
         ["klarder", 9, 3],
         ["water-butt", 10, 3],
         ["bed-maren", 1, 5],
