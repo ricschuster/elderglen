@@ -696,7 +696,8 @@ def outpost_rooms():
 
 
 def forge():
-    p = Plan("forge", "forge hut, L shape, workshop and counter")
+    p = Plan("forge", "forge hut, L shape, workshop, counter and Korvi's nook (note 142)")
+    p.top_rows = 3
     p.floor(0, 5, 9, 11)              # counter room
     p.floor(4, 12, 5, 13)             # door notch
     p.door(4, 14, 13)
@@ -715,6 +716,19 @@ def forge():
     p.put("W", 12, 10, 13, 10)        # grindstone
     p.put("X", 16, 10, 17, 11)
     p.put("r", 14, 8, 16, 9)
+    # Korvi's nook, cut into the slope behind the shop (note 142 proposal 4)
+    p.floor(0, -2, 7, 1)
+    p.floor(4, 2, 5, 3)               # passage through the shop's back wall
+    p.gate("korvi", 4, 4, 5, 4)
+    p.put("B", 0, -2, 1, -1)
+    p.put("S", 2, -2, 3, -2)
+    p.put("K", 5, -2, 7, -2)          # stone stove and larder
+    p.put("T", 7, 0, 7, 1)
+    p.put("X", 0, 1, 0, 1)            # chest
+    p.put("r", 2, 0, 4, 1)
+    p.mark("bed-forge", 2, -1)
+    p.mark("spot-home-cook", 5, -1)
+    p.mark("spot-home-sit", 6, 0)
     # marks
     p.mark("service-smith-1", 3, 8)
     p.mark("service-smith-2", 4, 8)
