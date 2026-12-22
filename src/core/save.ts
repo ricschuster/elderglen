@@ -530,6 +530,7 @@ interface SaveData {
   storyScenesPlayed?: string[];
   storyRooms?: Record<string, number>;
   storyDay?: number;
+  storyLastSeatDay?: number;
   /** Absent in saves made before professions existed. */
   professions?: ReturnType<Skills["saveProfessions"]>;
   /** The level 10 professions. Absent in older saves. */
@@ -846,6 +847,9 @@ export function serialize(
     storyScenesPlayed: [...g.story.played],
     storyRooms: { ...g.story.rooms },
     storyDay: g.story.day,
+    ...(g.story.lastSeatDay !== undefined
+      ? { storyLastSeatDay: g.story.lastSeatDay }
+      : {}),
     toolTiers: { ...g.toolTiers },
     canWater: g.canWater,
     toolOrder: g.toolOrder ? { ...g.toolOrder } : undefined,
@@ -1481,6 +1485,8 @@ function loadStory(g: GameState, raw: Record<string, unknown>): void {
     for (const [room, day] of Object.entries(raw.storyRooms))
       if (Number.isInteger(day)) g.story.rooms[room] = day as number;
   if (Number.isInteger(raw.storyDay)) g.story.day = raw.storyDay as number;
+  if (Number.isInteger(raw.storyLastSeatDay))
+    g.story.lastSeatDay = raw.storyLastSeatDay as number;
 }
 
 /** Read the found library pages (note 144). Saves from before have none. */

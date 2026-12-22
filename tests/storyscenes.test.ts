@@ -74,8 +74,11 @@ describe("story scene triggers", () => {
     expect(g.story.rooms).toEqual({ "foragers-shelf": 7 });
   });
 
-  it("plays the Last Seat at once, at any hour, before the rest, and it takes the doorstop", () => {
+  it("plays the Last Seat at the hand-in, at any hour, when none waits, and it takes the doorstop", () => {
     const g = game(ALL);
+    g.story.played = STORY_SCENES.filter((s) => s.room !== "last-seat").map(
+      (s) => s.id,
+    );
     g.day.restore(g.day.clock.day, 100, 1300);
     expect(lastSeatDue(g)?.id).toBe("hall-scene-last-seat");
     expect(dueStoryScene(g, "hall")?.id).toBe("hall-scene-last-seat");
@@ -93,6 +96,80 @@ describe("story scene triggers", () => {
       const g = newGame();
       expect(applyStatePatch(g, stage.patch).problems, s.id).toEqual([]);
       expect(dueStoryScene(g, "hall")?.id, s.id).toBe(s.id);
+    }
+  });
+});
+
+describe("the Last Seat comes last", () => {
+  const OTHERS = ALL.slice(0, -1);
+  const idOf = (room: string): string => `hall-scene-${room}`;
+
+  it("waits while another room's scene does, one scene a visit with no days between", () => {
+    const g = game(ALL);
+    expect(lastSeatDue(g)).toBeUndefined();
+    const seen: string[] = [];
+    for (let visit = 0; visit < ALL.length; visit++) {
+      const s = dueStoryScene(g, "hall")!;
+      seen.push(s.id);
+      finishStory(g, s.id);
+      expect(dueStoryScene(g, "hall", true), "same visit").toBeUndefined();
+    }
+    expect(seen).toEqual(ALL.map(idOf));
+    expect(dueStoryScene(g, "hall")).toBeUndefined();
+    expect(g.story.lastSeatDay).toBe(g.day.clock.day);
+  });
+
+  it("drops the one a day limit as soon as the Last Seat room is open", () => {
+    const g = game(OTHERS);
+    expect(dueStoryScene(g, "hall")?.id).toBe(idOf(OTHERS[0]!));
+    finishStory(g, idOf(OTHERS[0]!));
+    expect(dueStoryScene(g, "hall")?.id).toBe(idOf(OTHERS[1]!));
+  });
+
+  it("ends with every scene seen, whatever the order of rooms and visits", () => {
+    let seed = 7;
+    const roll = (n: number): number =>
+      (seed = (seed * 48271) % 2147483647) % n;
+    for (let run = 0; run < 300; run++) {
+      const g = game([], 1);
+      const left = [...OTHERS];
+      const done: string[] = [];
+      const seen: string[] = [];
+      let used = false;
+      for (let step = 0; step < 200 && seen.length < ALL.length; step++) {
+        const act = roll(3);
+        if (act === 0) {
+          const open = left.filter((r) => g.hall.roomOpen(r));
+          const room =
+            left.length > 0
+              ? open[roll(open.length)]!
+              : done.includes("last-seat")
+                ? undefined
+                : "last-seat";
+          if (!room) continue;
+          if (left.includes(room)) left.splice(left.indexOf(room), 1);
+          done.push(room);
+          applyStatePatch(g, { hallRooms: [room] });
+          // The patch dates the room to yesterday and counts it seen; a hand-in does neither.
+          g.story.played = [...seen];
+          delete g.story.rooms[room];
+          if (noteRooms(g)) used = true;
+          const now = lastSeatDue(g);
+          if (now) (seen.push(now.id), finishStory(g, now.id));
+        } else if (act === 1) {
+          sleep(g);
+          used = false;
+        } else {
+          used = false;
+          const s = dueStoryScene(g, "hall", used);
+          if (!s) continue;
+          used = true;
+          seen.push(s.id);
+          finishStory(g, s.id);
+        }
+      }
+      expect([...seen].sort(), `run ${run}`).toEqual(ALL.map(idOf).sort());
+      expect(seen.at(-1), `run ${run}`).toBe(idOf("last-seat"));
     }
   });
 });

@@ -35,7 +35,7 @@ import {
 } from "../core/areas";
 
 import { eventAtTile, placesAt } from "../core/eventrun";
-import { dueStoryScene, noteRooms } from "../core/storyscenes";
+import { dueStoryScene, noteRooms, STORY_VISIT } from "../core/storyscenes";
 import {
   inPlaceClockHeld,
   ORGANISER,
@@ -752,6 +752,7 @@ export class FarmScene extends Phaser.Scene {
     this.net = currentSession();
     // A new map load is a new entry: the next area test offers its event (note 62, point 6).
     this.eventTile = "";
+    this.registry.set(STORY_VISIT, false);
     const wanted = safeSpawn(
       {
         map: resolveMapId(data.map ?? START.map, this.state.farmType),
@@ -2682,8 +2683,14 @@ export class FarmScene extends Phaser.Scene {
     if (isGuest() || this.leaving) return;
     noteRooms(this.state);
     if (isFestivalMap(this.mapId)) return;
-    const s = dueStoryScene(this.state, this.mapId);
-    if (s) this.open("heart-event", { id: s.id });
+    const s = dueStoryScene(
+      this.state,
+      this.mapId,
+      this.registry.get(STORY_VISIT) === true,
+    );
+    if (!s) return;
+    this.registry.set(STORY_VISIT, true);
+    this.open("heart-event", { id: s.id });
   }
 
   /** Open a screen over the farm. The farm is paused until it closes. */

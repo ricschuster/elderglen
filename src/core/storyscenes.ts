@@ -58,8 +58,10 @@ export interface StoryState {
   played: string[];
   /** Finished hall rooms and the day each was finished, in the order finished. */
   rooms: Record<string, number>;
-  /** The day the last room scene played, for the one a day rule. */
+  /** The day the last story scene played, for the one a day rule. */
   day: number;
+  /** The day the Last Seat scene played; the bridge scene waits for a later one. */
+  lastSeatDay?: number;
 }
 
 export const newStory = (): StoryState => ({ played: [], rooms: {}, day: 0 });
@@ -67,11 +69,18 @@ export const newStory = (): StoryState => ({ played: [], rooms: {}, day: 0 });
 export const scenePlayed = (g: GameState, id: string): boolean =>
   g.story.played.includes(id);
 
-/** Note the day a room was finished. Cheap, and safe to call every frame. */
-export function noteRooms(g: GameState, day = g.day.clock.day): void {
+/**
+ * Note the day a room was finished; true when one was new. Cheap, and safe to call
+ * every frame.
+ */
+export function noteRooms(g: GameState, day = g.day.clock.day): boolean {
+  let news = false;
   for (const room of HALL_ROOMS)
-    if (g.story.rooms[room.id] === undefined && g.hall.roomComplete(room.id))
+    if (g.story.rooms[room.id] === undefined && g.hall.roomComplete(room.id)) {
       g.story.rooms[room.id] = day;
+      news = true;
+    }
+  return news;
 }
 
 /** Count the finished rooms' scenes as seen, but for the ones named. */
@@ -97,41 +106,64 @@ export function seedOldSave(g: GameState): void {
 export const HALL_SCENE_FROM = parseTime("9:00");
 export const HALL_SCENE_UNTIL = parseTime("20:00");
 
-/** The Last Seat's scene, owed from the moment its last good is handed in. */
+export const LAST_SEAT_SCENE = "hall-scene-last-seat";
+/** The registry key set while this visit to a map has had its story scene. */
+export const STORY_VISIT = "story-visit";
+
+/** The other rooms' scenes still to play, in the order their rooms were finished. */
+function waiting(g: GameState): { scene: StoryScene; on: number }[] {
+  const out: { scene: StoryScene; on: number }[] = [];
+  for (const [room, on] of Object.entries(g.story.rooms)) {
+    const scene = sceneOfRoom(room);
+    if (scene && room !== LAST_ROOM && !scenePlayed(g, scene.id))
+      out.push({ scene, on });
+  }
+  return out;
+}
+
+/**
+ * The Last Seat's scene, owed once its last good is handed in and every other room's
+ * scene has played: it always plays last (note 144).
+ */
 export function lastSeatDue(g: GameState): StoryScene | undefined {
   const s = sceneOfRoom(LAST_ROOM);
-  return s && g.hall.roomComplete(LAST_ROOM) && !scenePlayed(g, s.id)
+  return s &&
+    g.hall.roomComplete(LAST_ROOM) &&
+    !scenePlayed(g, s.id) &&
+    waiting(g).length === 0
     ? s
     : undefined;
 }
 
 /**
- * The scene that starts now for someone on `mapId`: the Last Seat at once, else
- * on a day after the room's, from 9:00 to 20:00, one a day, in the order the
- * rooms were finished.
+ * The scene that starts now for someone on `mapId`. Room scenes play from 9:00 to
+ * 20:00 in the order the rooms were finished, on a day after the room's, one a day.
+ * Once The Last Seat room is open the days fall away and each visit to the hall plays
+ * the next (`visitUsed`: this visit has had one, or has just finished a room). The
+ * Last Seat comes after them all, at any hour.
  */
 export function dueStoryScene(
   g: GameState,
   mapId: string,
+  visitUsed = false,
 ): StoryScene | undefined {
+  const open = g.hall.roomOpen(LAST_ROOM);
+  if (open && visitUsed) return undefined;
   const last = lastSeatDue(g);
   if (last) return last.map === mapId ? last : undefined;
   const { day, minutes } = g.day.clock;
-  if (g.story.day === day) return undefined;
+  if (!open && g.story.day === day) return undefined;
   if (minutes < HALL_SCENE_FROM || minutes >= HALL_SCENE_UNTIL)
     return undefined;
-  for (const [room, on] of Object.entries(g.story.rooms)) {
-    const s = sceneOfRoom(room);
-    if (s && on < day && !scenePlayed(g, s.id))
-      return s.map === mapId ? s : undefined;
-  }
-  return undefined;
+  const next = waiting(g).find((w) => open || w.on < day)?.scene;
+  return next?.map === mapId ? next : undefined;
 }
 
 /** The end of a story scene, watched or skipped. */
 export function finishStory(g: GameState, id: string): void {
   if (!scenePlayed(g, id)) g.story.played.push(id);
   g.story.day = g.day.clock.day;
+  if (id === LAST_SEAT_SCENE) g.story.lastSeatDay = g.day.clock.day;
 }
 
 // ---- The doorstop -----------------------------------------------------------
@@ -146,7 +178,7 @@ export const DOORSTOP = {
 } as const;
 
 export const doorstopThere = (g: GameState): boolean =>
-  !scenePlayed(g, "hall-scene-last-seat");
+  !scenePlayed(g, LAST_SEAT_SCENE);
 
 export const doorstopAt = (
   g: GameState,

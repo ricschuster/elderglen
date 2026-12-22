@@ -11,7 +11,7 @@ import { hasFlag } from "../core/worldflags";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { endDue } from "../core/sleep";
 import { resumeSave } from "./storage";
-import { lastSeatDue, noteRooms } from "../core/storyscenes";
+import { lastSeatDue, noteRooms, STORY_VISIT } from "../core/storyscenes";
 import { currentSession, GuestSession } from "../net/session";
 import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
 import { STATE_KEY } from "./state";
@@ -263,7 +263,8 @@ export class HallScene extends Phaser.Scene {
     // The last good in: still counted as the end being reached (the shrine reads it).
     if (endDue(this.state)) this.state.endSeen = true;
     // The Last Seat plays at once, before anything else opens (note 144). The farm stays paused.
-    noteRooms(this.state);
+    // A room finished now has its scene on the next visit, not this one.
+    if (noteRooms(this.state)) this.registry.set(STORY_VISIT, true);
     const last =
       currentSession() instanceof GuestSession
         ? undefined
