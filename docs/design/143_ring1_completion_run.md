@@ -25,9 +25,15 @@ shortened context can go on from it. Tick the list as packages land.
 
 - [ ] **A, interiors:** mine hall review and hand round; maps of Maren's room, the tower and the tent;
       their art; elf house; greenhouse and farm cave; barn and coop lantern; forge light.
-- [ ] **B, lore and story design:** the history, the books, songs, inscriptions and room scenes.
+- [x] **B, lore and story design:** the history, the books, songs, inscriptions and room scenes. Written and
+      read through 2026-12-22 (note 144).
 - [ ] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
-      summit scene's lines (#196).
+      summit scene's lines (#196). Packages:
+  - [ ] C1 found pages, the page shelf, inscriptions.
+  - [ ] C2 the doorstop and the six hall room scenes.
+  - [ ] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit.
+  - [ ] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring.
+  - [ ] C5 songs, tales, the summit lines and the small data edits of note 144 section 9.
 - [ ] **D, heart events:** 90 scenes in batches (#950).
 - [ ] **E, systems left in M3b:** #876, #951, Last Seat numbers (#181), open bugs #1142 and #1124.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
@@ -39,6 +45,8 @@ shortened context can go on from it. Tick the list as packages land.
   double bed of the map goes. Considered: only a sleep mark on the drawn bed.
 - **Barn and coop at night:** one hanging lantern in each. Considered: no light (Stardew, from memory,
   not checked).
+
+- **Rushie is she** (note 80). "His" in note 142 is a slip.
 
 ## Pictures for the owner (drawn, not approved by the owner)
 
