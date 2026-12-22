@@ -138,3 +138,20 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     top); `straw-few` reads as a twig and its repeats show; the hopper's chute is blue green;
     beam, posts and braces are straight bars (adze marks, joints); the boards of the partition
     are darker than the other oak; the barn's right side is bare at tier 2.
+- **N1a, the fisher's hut and loft (2026-12-21):** both maps draw with the Brimmer set
+  (`interior-rooms.json`); layouts unchanged. Seven seeded pieces
+  (`art-source/interiors/brimmer/seed_fisher.py`, packed by `export.py` `FISHER`, appended, no
+  existing cell changed); the shape pass follows.
+  - Pieces: `fish-counter` 64x32 (the approved counter front, a slab of fish, the scales),
+    `rod-rack` 32x32, `fish-tank` 32x32, `loft-ladder` 32x48 (up the top wall to a hatch),
+    `net-post` 16x32 (net and floats), `creel-stack` 16x32, `sea-chest` 32x32.
+  - Hut: the ladder over the gate, rod rack, tank, a range and counter run, the fish counter, the
+    net post and creels at the side walls, rag runner, the timber round table with a table lamp,
+    two timber windows. Rushie's loft: bed, favour shelf, one round window, the round burrow table
+    with a table lamp, rug and sea chest; `wallpaper-moss` with `floor-rush`.
+  - Judgement calls: the stove is the approved kitchen range with a counter, not another house's
+    hearth (it keeps the small glow it has in the other kitchens); the net stands on a post (the
+    top wall has no room for a hung one). A room plan may list
+    `floorExits`: exit cells drawn as floor, so the ladder foot has no doorway mat under it.
+    `check_hung.py` covers both maps and counts the ladder as standing.
+  - Review image: `art-source/build/review/n1a-fisher.png` (`review_n1a.py`).
