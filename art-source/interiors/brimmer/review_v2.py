@@ -48,6 +48,11 @@ def pictures():
     return pics
 
 
+def piece_key(name):
+    """The picker's `pieceKey`: a name starting `int-` is another set's full key."""
+    return name if name.startswith("int-") else "int-brimmer-" + name
+
+
 def game(data, pics):
     pre = "int-brimmer-"
     rimpx = [pics[pre + "rim"].getpixel((i, 0)) for i in range(11)]
@@ -65,7 +70,7 @@ def game(data, pics):
             def row(r):
                 if f["cover"]:
                     return pics[f["strip"]].crop((0, r * TS, TS, r * TS + TS))
-                return pics[f"{pre}{f['strip']}-{r}"]
+                return pics[piece_key(f"{f['strip']}-{r}")]
             if not f["drops"]:
                 cell.alpha_composite(row(f["row"]))
             else:
@@ -77,7 +82,7 @@ def game(data, pics):
                         if src >= 0:
                             cell.putpixel((c, r), row(src >> 4).getpixel((c, src & 15)))
         elif a["base"]:
-            p = pics[pre + a["base"]]
+            p = pics[piece_key(a["base"])]
             cell.alpha_composite(p.transpose(Image.FLIP_LEFT_RIGHT) if a.get("flipX") else p)
         if a["rule"]:
             for i, v in enumerate(a["rule"]):
@@ -95,7 +100,7 @@ def game(data, pics):
         img.alpha_composite(cell, (x * TS, y * TS))
     drawn = set()
     for name, bx, foot, *_ in data["builtins"]:
-        p = pics[pre + name]
+        p = pics[piece_key(name)]
         for yy in range(foot - p.height // TS + 1, foot + 1):
             for xx in range(bx, bx + p.width // TS):
                 drawn.add((xx, yy))
@@ -106,7 +111,7 @@ def game(data, pics):
             d.rectangle((x * TS + 1, y * TS + 1, x * TS + TS - 2, y * TS + TS - 2), fill=(150, 150, 160, 255),
                         outline=(60, 60, 70, 255))
     for name, bx, foot, *rest in data["builtins"]:
-        p = pics[pre + name]
+        p = pics[piece_key(name)]
         if len(rest) > 1 and rest[1] == 1:  # P3f1 flipX: mirrored inside its own footprint
             p = p.transpose(Image.FLIP_LEFT_RIGHT)
         img.alpha_composite(p, (bx * TS, (foot + 1) * TS - p.height - (rest[0] if rest else 0)))

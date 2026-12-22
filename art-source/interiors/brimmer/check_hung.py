@@ -31,7 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 TS = 16
 MAPS = ["general-store", "smithy", "hatter", "sawmill", "inn", "burrow-gardener", "burrow-retired", "burrow-young",
-        "fisher-hut", "fisher-loft"]
+        "fisher-hut", "fisher-loft", "forest-farmstead"]
 
 
 def mod(name, path):
@@ -64,7 +64,7 @@ def hung_pieces(data, plan, pics):
         name, x, foot = b[:3]
         lift = b[3] if len(b) > 3 else 0
         flip = len(b) > 4 and b[4] == 1
-        pic = pics["int-brimmer-" + name]
+        pic = pics[name if name.startswith("int-") else "int-brimmer-" + name]
         cols = range(x, x + (pic.width + TS - 1) // TS)
         f = face(data["cells"], x, foot)
         item = (i, name, x, foot, lift, cols, box(pic, x, foot, lift, flip))

@@ -47,9 +47,14 @@ export interface LookDef {
    * `distinct`: the kingdom key frame's hash, but never the block of the block to the left or of
    * the two above it (V6c nice 11), with the optional `floorBond`; `stagger`: a block per 3 by 3
    * group, its seams shifted `floorStagger` cells per band plus a hash (`keyframe_steward.floor_at`,
-   * the sitting room planks); `cover`: the one 48 by 48 `floor` picture, a ninth per cell.
+   * the sitting room planks); `cover`: the one 48 by 48 `floor` picture, a ninth per cell;
+   * `knight`: the look's own `blocks` in a knight's pattern, no neighbours alike (the farm set's
+   * cobbles in the farmstead's pen, as `farm-interior.ts` lays them, note 142 N1f).
    */
-  floorMix: "block" | "cell" | "weighted" | "distinct" | "stagger" | "cover";
+  floorMix:
+    "block" | "cell" | "weighted" | "distinct" | "stagger" | "cover" | "knight";
+  /** `knight` only: the blocks of the look's floor (another set's family has its own). */
+  blocks?: string[];
   /** `stagger` only: cells each band of 3 rows shifts the seams by. */
   floorStagger?: number;
   /**
@@ -809,6 +814,15 @@ export function composeRooms(
       return {
         base: "",
         cover: { key: pieceKey(set.prefix, look.floor), sx, sy },
+        overlays: [],
+      };
+    }
+    if (look.floorMix === "knight") {
+      const blocks = look.blocks ?? set.blocks;
+      const b =
+        blocks[(Math.floor(x / 3) + 2 * Math.floor(y / 3)) % blocks.length];
+      return {
+        base: `${look.floor}-${b}-${(y % 3) * 3 + (x % 3)}`,
         overlays: [],
       };
     }
