@@ -211,3 +211,24 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     empty troughs, partition boards, crib frame, `straw-bed`, doorway, scale and light. Animals
     and people stand out. Inside and outside are one building. Nothing sits too close to
     Stardew's barn or coop (from general knowledge, not checked).
+- **Review: N1c, the fisher's hut and loft (2026-12-21):** read at 1x, 3x and 8x beside the
+  approved counter, tool rack, display, dresser, toy crate and bins. Review only, nothing edited.
+  **Verdict: one more hand round first, then the owner's look.** The hut reads as a fisher's shop at a
+  glance (fish on ice, tank, rods); the way up does not, and the net cannot be read.
+  - **Must:** (1) `loft-ladder` reads as a high stool under a box lid: the frame's lower lip (rows 23
+    to 25) cuts it in two, the rails step outward at rows 29 and 38, the rungs are few and uneven.
+    Straight rails from row 16 to 47 passing over the lip, six even rungs, lamp glow in the
+    hole. (2) `net-post` reads as a torn scroll: the mesh is one or two pixels in the
+    floor's own tones. A fishing net draped over the rail in open diamonds, with bigger floats
+    along its lower edge.
+  - **Should:** (3) `fish-counter`: the framed tray hangs over the counter's front edge and looks like
+    a picture, close to the tank; sink it into the top, and make the third fish differ. (4)
+    `creel-stack`: the blue tail reads as a sprout; a silver fish across the lid. (5) `fish-tank`:
+    the small fish's nose touches the big one's tail; part them. (6) The loft is any Brimmer's
+    bedroom; lay a rope coil and a float on the `sea-chest` lid (rows 0 to 9 are free).
+  - **Nice:** (7) `rod-rack`: the middle line runs into the third rod; three equal slants. (8) The
+    dark nicks on the counter doors read as stray pixels.
+  - **Holds, do not touch:** both room plans, tank frame and water, reels and cork grips, creel weave,
+    chest body, straps and lock, counter front and scales; scale, light, outline and palette. No piece
+    sits too close to Stardew's (from general knowledge, not checked); only the settled ladder place,
+    back wall left, is shared with its Fish Shop.
