@@ -8,6 +8,9 @@ hand coordinates (sprite rows and lists of stones and stalks; no scatter, no ran
 window, patch, the empty troughs and the hay store's frame come from the N2a PNGs, read from that
 commit, so a rerun gives the same result. Sizes and names are N2a's. The PNGs are the source once
 this has run; the names are in `SHAPED` of `seed.py`.
+
+N2d (the hand round after the N2c review) also draws the nest boxes, the perch and a second middle of
+hay for each trough (`-hay-b`, used in turn).
 """
 import importlib.util
 import io
@@ -44,39 +47,31 @@ def sprite(a, x, y, rows, key):
 
 # ---------------------------------------------------------------- the wall strips
 
-# Rows 39 to 46: fieldstone. c lit top, b body, a foot, '.' the dark bed. Columns 0 to 2 and 13
-# to 15 are the same in both, so any strip joins any other; one stone runs over the edge.
-FOOTING = [
-    ["cc..cccc...ccccc",
-     "bbb.bbbbbc.bbbbb",
-     "aa..abbbbb.aaaaa",
-     "...c..aaa...caa.",
-     ".cccc.....ccc...",
-     ".bbbbb.ccbbbbbb.",
-     ".aaaa..aa.aaaa..",
-     "................"],
-    ["cc..cc.ccccc.ccc",
-     "bbb.bbc.bbbbcbbb",
-     "aa..bbbc.aaa.aaa",
-     "...aaaaa..ccc.a.",
-     ".cc.....ccbbbb..",
-     ".bbccccc.bbbbbb.",
-     ".aabbbbb..aaaa..",
-     "................"],
-]
+# N2d: two calm courses, rows 39 to 42 and 44 to 46, stones of 8 to 16 px. No joint in columns 0
+# to 2 and 13 to 15 of either variant, so a stone runs over every edge and any strip joins any other.
+JOINTS = [([3, 12], [8]), ([7], [3, 12])]
 
 
 def footing(a, v):
     a[38] = L(3)
     a[39:47] = K(1)
-    sprite(a, 0, 39, FOOTING[v], {"c": K(4), "b": K(3), "a": K(2)})
+    for (y0, y1), joints in zip(((39, 42), (44, 46)), JOINTS[v]):
+        a[y0, :] = K(4)
+        a[y0 + 1:y1, :] = K(3)
+        a[y1, :] = K(2)
+        for x in joints:
+            a[y0:y1 + 1, x] = K(1)
+            for dx in (-1, 1):  # the stones' corners are knocked off
+                a[y0, (x + dx) % 16] = K(3)
+                a[y1, (x + dx) % 16] = K(1) if dx < 0 else K(2)
     a[47] = O1
 
 
 # The beam's lower edge by column (0 is row 13), level at both ends so that strips join.
 SAG = [[0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
        [0] * 16]
-def beam(a, v):
+def beam(a, v, bump=False):
+    """`v` 0 carries the bump under the beam and its marks, 1 the other marks."""
     a[0:7] = L(4)
     a[6] = O
     a[7] = H(5)
@@ -85,7 +80,7 @@ def beam(a, v):
     a[13] = O
     a[14] = L(3)
     a[15] = L(4)
-    for x, s in enumerate(SAG[v]):
+    for x, s in enumerate(SAG[0 if bump else 1]):
         if s == 1:
             a[13, x], a[14, x] = H(3), O
     key = {"d": H(3), "l": H(5), "k": H(2)}
@@ -100,18 +95,27 @@ SWELL = [0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0]
 BRACE = (O, H(5), H(4), H(4), H(3), O, L(3))
 
 
+LIFT = 6  # N2d: how far above the N2b line the braces run
+
+
 def brace(a, x, top, swell):
     column = ([O, H(5), H(5)] + list(BRACE[2:])) if swell else list(BRACE)
+    if top <= 14 and top + len(column) > 14:  # the end under the beam: a lit face, not a dark cap
+        cut = 14 - top
+        a[14:top + len(column), x] = column[cut:]
+        if column[cut] == O:
+            a[14, x] = H(5)
+        return
     y0 = top - (1 if swell else 0)
     for dy, c in enumerate(column):
-        if y0 + dy > 14:
+        if y0 + dy >= 14:
             a[y0 + dy, x] = c
 
 
 def post(a):
     for x in list(range(4)) + list(range(12, 16)):  # the braces' feet run into the post
         d = x + 1 if x < 4 else 16 - x
-        brace(a, x, 29 + d, False)
+        brace(a, x, 29 - LIFT + d, False)
     # the hewn post: its two edges wander by a pixel
     left = [4] * 7 + [3] * 8 + [4] * 11 + [5] * 4 + [4] * 3
     right = [11] * 3 + [12] * 6 + [11] * 14 + [12] * 7 + [11] * 3
@@ -138,15 +142,13 @@ def face(kind):
     else:
         a = old("face-" + kind).copy()
     footing(a, v)
-    beam(a, v)
+    beam(a, v, kind == "plain-0")
     if kind == "post":
         post(a)
     elif kind in ("brace-left", "brace-right"):
         for x in range(16):
             d = 15 - x if kind == "brace-left" else x
-            brace(a, x, 29 - d, SWELL[d])
-        x = 10 if kind == "brace-left" else 4
-        sprite(a, x, 26, ["ko", "oo"], {"k": H(6), "o": O})
+            brace(a, x, 29 - LIFT - d, False)
     return a
 
 
@@ -195,6 +197,27 @@ RING_TAN = [(9, 8), (8, 26), (33, 38), (40, 33), (18, 38)]
 CROWNS = [[0, 5, 9], [1, 7, 12], [2, 6, 11], [2, 5, 8], [2, 4, 9]]
 
 
+def shared(x, y):
+    return x < 6 or x >= 42 or y < 5 or y >= 43 or (x < 9 and 20 <= y <= 22)
+
+
+def share_joints(a, stones):
+    """N2d: a dirt gap on the shared ring showed at every block corner. There it is stone, split
+    by a joint 1 px wide. Only the ring decides, so all five blocks get the same pixels."""
+    def near(x, y):
+        def d(n):
+            qx, qy, rx, ry, _ = stones[n]
+            dx, dy = abs(x % B - qx), abs(y % B - qy)
+            return (min(dx, B - dx) / rx) ** 2 + (min(dy, B - dy) / ry) ** 2
+        return min(range(len(RING)), key=d)
+
+    for y in range(B):
+        for x in range(B):
+            if a[y, x] == GAP and shared(x, y):
+                n = near(x, y)
+                a[y, x] = JOINT if n != near(x + 1, y) or n != near(x, y + 1) else STONE
+
+
 def cobble(v):
     stones = RING + INNER[v]
     a = np.full((B, B), GAP, np.uint8)
@@ -216,6 +239,7 @@ def cobble(v):
             else:
                 owner[y, x] = n
                 a[y, x] = COL[stones[n][4]]
+    share_joints(a, stones)
     for n, (qx, qy, *_rest) in enumerate(RING):
         if (qx, qy) == RING_TAN[v]:
             m = owner == n
@@ -279,8 +303,16 @@ PILE_C = [
     (9, 10, "f", "l"), (18, 9, "i", "d"), (14, 13, "d", "m"), (4, 15, "h", "d"), (21, 15, "g", "m"),
     (8, 18, "e", "m"), (15, 18, "f", "l"), (24, 21, "c", "d"), (12, 23, "a", "m"), (20, 23, "h", "d"),
 ]
-FEW = [(1, 3, "h", "d"), (7, 4, "f", "l"), (2, 8, "e", "m"), (9, 9, "a", "m"), (6, 12, "c", "d"),
-       (11, 6, "c", "d")]
+
+
+# N2d: the thinner pile and the wisp in longer, thinner stalks (`straw-bed` keeps PILE_C).
+SHAPES.update({"j": ["....xxx", "xxxx..."], "k": ["xxxx...", "....xxx"], "n": ["xxxxxxx"]})
+PILE_C2 = [
+    (8, 10, "f", "l"), (17, 9, "k", "m"), (13, 13, "d", "l"), (2, 15, "j", "m"), (21, 15, "g", "m"),
+    (7, 18, "n", "m"), (15, 18, "f", "l"), (22, 21, "j", "m"), (11, 23, "a", "m"), (19, 23, "k", "m"),
+]
+FEW2 = [(1, 3, "j", "l"), (7, 5, "f", "H"), (1, 8, "e", "m"), (8, 9, "a", "l"), (3, 12, "n", "m"),
+        (9, 2, "d", "m")]
 
 
 def straw(w, h, *groups):
@@ -294,8 +326,8 @@ def straws():
     return {
         "straw-0": straw(32, 32, (PILE_A, 0, 0)),
         "straw-1": straw(32, 32, (PILE_B, 0, 0)),
-        "straw-2": straw(32, 32, (PILE_C, 0, 0)),
-        "straw-few": straw(16, 16, (FEW, 0, 0)),
+        "straw-2": straw(32, 32, (PILE_C2, 0, 0)),
+        "straw-few": straw(16, 16, (FEW2, 0, 0)),
         "straw-bed": straw(48, 32, (PILE_A, -2, -5), (PILE_B, 17, -7), (PILE_A, 18, 3),
                            (PILE_B, -2, 5), (PILE_C, 8, 1), (PILE_C, 15, -4)),
     }
@@ -330,15 +362,30 @@ CLUMPS = [[".l..l.....", ".lHllHl.l.", "lmmmlmmHll", "mmlmmmlmmm", "mlmmmdmmlm",
           ["...l...l..", "l.lHl.lH..", ".lmmmHmmHl", "mmmlmmmlmm", "dmlmmdmlmd", ".dsdssmds."]]
 
 
+# N2d: the crest over the back edge, per variant: how far above the edge each column stands.
+# Columns 0 and 15 are 1 in all, so the parts join.
+CREST = {
+    "end": [1, 1, 2, 2, 3, 2, 2, 1, 1, 2, 3, 3, 2, 1, 1, 1],
+    "mid": [1, 2, 2, 1, 1, 1, 2, 3, 3, 2, 2, 1, 2, 2, 1, 1],
+    "mid-b": [1, 1, 1, 2, 3, 3, 2, 2, 1, 1, 1, 2, 3, 2, 2, 1],
+}
+
+
 def trough(part, low):
-    empty = old(f"trough-{'low-' if low else ''}{part}")
+    base = part.split("-")[0]
+    empty = old(f"trough-{'low-' if low else ''}{base}")
     a = empty.copy()
-    top, lip = (18, 24) if low else (15, 22)
-    rows = BED[1 if part == "mid" else 0]
+    back, lip = (18, 24) if low else (15, 22)
+    rows = BED[1 if part == "mid" else 0][1:]
     if low:
-        rows = rows[:3] + rows[4:]
-    sprite(a, 0, top - 1, rows, HAY)
-    for x, n in ((4, 3), (10, 2)):  # a few stalks over the lip
+        rows = rows[:2] + rows[3:]
+    if part == "mid-b":
+        rows = [r[7:] + r[:7] for r in rows]
+    sprite(a, 0, back, [r.replace(".", "m") for r in rows], HAY)
+    for x, h in enumerate(CREST[part if base == "mid" else "end"]):
+        a[back - h:back, x] = HAY["m"]
+        a[back - h, x] = HAY["H" if h == 3 else "l"]
+    for x, n in ((4, 3), (10, 2)) if part != "mid-b" else ((2, 2), (12, 3)):  # stalks over the lip
         a[lip + 1:lip + n, x] = T(5)
         a[lip + n, x] = T(3)
     ends = {"left": slice(0, 4), "right": slice(12, 16)}.get(part)
@@ -350,13 +397,13 @@ def trough(part, low):
 def hopper():
     a = seed.empty(48, 16)
     wood = {"o": O, "L": H(6), "l": H(5), "m": H(4), "d": H(3), "g": H(2),
-            "i": I("silver", 1), "j": I("silver", 3)}
+            "i": I("stone", 2), "j": I("stone", 3)}
     # a boarded chute from the beam, a dull iron strap, its mouth flared open
     sprite(a, 3, 13, [".olmmgllmdo.",
                       ".olmmglmmdo.",
                       ".olmdglmmdo.",
                       ".olmmglmddo.",
-                      ".ojjjjjiiio.",
+                      ".oijjiiiiio.",
                       ".oiiiiiiiio.",
                       ".olmmglmmdo.",
                       ".olmmgldmdo.",
@@ -399,12 +446,30 @@ def hay_store():
     mask = np.zeros((48, 32), bool)
     for x in range(1, 31):
         mask[crest[x]:46, x] = True
-    heap = np.full((48, 32), T(4), np.uint8)
-    # clumps back to front, row by row
-    for n, (x, y) in enumerate([(11, 8), (5, 13), (17, 13), (0, 19), (11, 18), (22, 19), (5, 24),
-                                (17, 24), (-1, 29), (11, 29), (23, 30), (5, 34), (18, 35),
-                                (0, 40), (12, 40), (24, 40)]):
-        sprite(heap, x, y, CLUMPS[n % 2], HAY)
+    heap = np.full((48, 32), T(5), np.uint8)
+    # a few big clumps back to front (centre and radii), lit from the upper left
+    for cx, cy, rx, ry in ((16, 14, 8, 6), (8, 20, 8, 7), (23, 21, 8, 7), (15, 26, 9, 7),
+                           (4, 31, 7, 7), (27, 32, 7, 8), (12, 36, 9, 7), (21, 41, 9, 7),
+                           (5, 43, 7, 6)):
+        for y in range(48):
+            for x in range(32):
+                u, v = (x - cx) / rx, (y - cy) / ry
+                r = u * u + v * v
+                if r <= 1:
+                    light = -(u + v)
+                    heap[y, x] = T(5)
+                    if r > 0.4 and light > 0.4:
+                        heap[y, x] = T(6)
+                    elif r > 0.8 and light < -0.8:
+                        heap[y, x] = T(3)
+                    elif r > 0.45 and light < -0.1:
+                        heap[y, x] = T(4)
+        # its own stalks: two lit, one in shade
+        stalks_at = ((-rx // 2, -ry // 2, "xxx..|...xx", "H"), (-1, -1, "..xx|xx..", "H"),
+                     (-rx // 2 - 1, 2, "xx..|..xx", "l"), (1, 2, "...xx|xxx..", "d"),
+                     (rx // 3, -2, "x..|.x.|..x", "d"))
+        for dx, dy, shape, tone in stalks_at:
+            sprite(heap, cx + dx, cy + dy, shape.split("|"), {"x": HAY[tone]})
     a[mask] = heap[mask]
     for x in range(1, 31):
         a[crest[x], x] = T(3)
@@ -444,7 +509,7 @@ def partition(part):
             a[20, x] = H(6)
         a[30:32] = O
     if part != "mid":
-        x0 = 8 if part == "end" else 4
+        x0 = 8
         a[2:32, x0:x0 + 8] = O
         sprite(a, x0 + 1, 3, ["llLLll", "lLLdLl", "mllllm", "oooooo"],
                {"L": H(6), "l": H(5), "m": H(4), "d": H(4), "o": O})
@@ -460,6 +525,69 @@ def partition(part):
     return a
 
 
+# ---------------------------------------------------------------- window, nest boxes, perch
+
+
+def window(strip, plain):
+    """N2d: the window and its sill 2 px up, clear of the hay."""
+    a = plain.copy()
+    a[15:30, 2:14] = strip[[16, 17] + list(range(19, 32)), 2:14]
+    return a
+
+
+NEST = [  # one box: round top corners, a hay hollow (high sides, low dark middle), a 3 px lip
+    "ooooooooooooo",
+    "owwwkkkkkwwwo",
+    "owwkkkkkkkwwo",
+    "owkkkkkkkkkwo",
+    "oHHkkkkkkkHHo",
+    "oHHHlkkklHHHo",
+    "olhHHhkhHHhlo",
+    "ohmhmddddmhmo",
+    "oLLhLLLLLhLLo",
+    "ollhllllllhlo",
+    "ogggggggggggo",
+]
+
+
+def nest_boxes():
+    a = seed.empty(32, 32)
+    a[2:30] = O
+    a[3:5, 1:31] = H(5)
+    a[3, 1:31] = H(6)
+    a[5:29, 1:31] = H(4)
+    a[5, 1:31] = H(3)
+    wood = {"o": O, "w": H(4), "k": H(2), "L": H(4), "l": H(3), "g": H(2)}
+    hay = {**wood, "H": HAY["H"], "h": HAY["l"], "l": HAY["l"], "m": HAY["m"], "d": HAY["d"]}
+    for y0 in (6, 17):
+        for x0 in (2, 17):
+            sprite(a, x0, y0, NEST[:4], wood)
+            sprite(a, x0, y0 + 4, NEST[4:8], hay)
+            sprite(a, x0, y0 + 8, NEST[8:], {**wood, "h": HAY["l"]})
+    a[29] = O
+    a[30:32, 1:4] = O
+    a[30:32, 28:31] = O
+    return a
+
+
+def perch():
+    """Three poles stepped up and back on two slanted rails."""
+    a = seed.empty(32, 32)
+    for y in range(5, 32):
+        x = 2 + round((31 - y) * 7 / 26)
+        a[y, x:x + 4] = [O, H(4), H(3), O]
+        a[y, 28 - x:32 - x] = [O, H(4), H(3), O]
+    for y, x0, x1, body in ((7, 6, 26, (H(5), H(3))), (15, 3, 29, (H(6), H(4))),
+                            (23, 0, 32, (H(6), H(5), H(3)))):
+        a[y - 1, x0 + 1:x1 - 1] = O
+        for j, c in enumerate(body):
+            a[y + j, x0:x1] = c
+            a[y + j, x0] = a[y + j, x1 - 1] = O
+        a[y + len(body), x0 + 1:x1 - 1] = O
+    sprite(a, 12, 24, ["dd.....", "...."], {"d": H(3)})
+    return a
+
+
 def build():
     t = {"face-" + f: face(f) for f in seed.FACES}
     for v, n in enumerate(seed.COBBLES):
@@ -468,11 +596,14 @@ def build():
     t["doorway"] = doorway(t["cobble-a"])
     t.update(straws())
     for low in (False, True):
-        for p in ("left", "mid", "right"):
-            t[f"trough-{'low-' if low else ''}{p}-hay"] = trough(p, low)
+        for p in ("left", "mid", "mid-b", "right"):
+            name = p.replace("-b", "-hay-b") if p == "mid-b" else p + "-hay"
+            t[f"trough-{'low-' if low else ''}{name}"] = trough(p, low)
     t["hopper"], t["hay-store"] = hopper(), hay_store()
     for p in ("mid", "end", "post"):
         t["partition-" + p] = partition(p)
+    t["face-window"] = window(t["face-window"], t["face-plain-1"])
+    t["nest-boxes"], t["perch"] = nest_boxes(), perch()
     return t
 
 

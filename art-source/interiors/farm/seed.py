@@ -60,6 +60,7 @@ SHAPED = (
     | {"cobble-" + c for c in "abcde"}
     | {"straw-0", "straw-1", "straw-2", "straw-few", "straw-bed", "doorway", "hopper", "hay-store"}
     | {f"trough-{low}{p}-hay" for low in ("", "low-") for p in ("left", "mid", "right")}
+    | {"trough-mid-hay-b", "trough-low-mid-hay-b", "nest-boxes", "perch"}
     | {"partition-mid", "partition-end", "partition-post"}
 )
 
@@ -503,7 +504,8 @@ SHEET_ROWS = [
     COBBLES,
     ["straw-0", "straw-1", "straw-2", "straw-few", "straw-bed", "doorway"],
     [f"trough-{p}{h}" for h in ("", "-hay") for p in ("left", "mid", "right")]
-    + [f"trough-low-{p}{h}" for h in ("", "-hay") for p in ("left", "mid", "right")],
+    + [f"trough-low-{p}{h}" for h in ("", "-hay") for p in ("left", "mid", "right")]
+    + ["trough-mid-hay-b", "trough-low-mid-hay-b"],
     ["partition-mid", "partition-end", "partition-post", "nest-boxes", "perch"],
 ]
 
