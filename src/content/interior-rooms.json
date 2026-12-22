@@ -142,7 +142,8 @@
         "dwarf-wall-lamp-0": "dwarf-wall-lamp",
         "forge-lamp-0": "forge-lamp",
         "hearth": "stone-hearth-screen",
-        "hearth-wide": "stone-hearth-screen"
+        "hearth-wide": "stone-hearth-screen",
+        "furnace": "stone-hearth-screen"
       },
       "looks": {
         "d": {
@@ -154,6 +155,22 @@
           "pilasters": {
             "bay": 3
           }
+        },
+        "r": {
+          "face": "face",
+          "floor": "rough",
+          "floorMix": "weighted",
+          "weights": ["a", "b", "c", "d"],
+          "rim": 0
+        },
+        "n": {
+          "face": "face",
+          "floor": "rough",
+          "floorMix": "weighted",
+          "weights": ["a", "b", "c", "d"],
+          "rim": 0,
+          "vault": true,
+          "round": true
         }
       },
       "blocks": ["a", "b", "c", "d"],
@@ -1917,6 +1934,94 @@
         ["brimmer-wall-lamp-0", 27, 10, 10],
         ["pump-trough", 27, 16],
         ["milk-churns", 21, 19]
+      ]
+    },
+    "forge": {
+      "set": "dwarf",
+      "rooms": [
+        {
+          "name": "shop",
+          "rect": [1, 10, 10, 16],
+          "look": "d"
+        },
+        {
+          "name": "workshop",
+          "rect": [12, 7, 18, 16],
+          "look": "r"
+        },
+        {
+          "name": "Korvi's nook",
+          "rect": [1, 3, 8, 6],
+          "look": "n",
+          "floor": "floor-rune"
+        }
+      ],
+      "passages": [
+        {
+          "rect": [5, 7, 6, 9],
+          "look": "n"
+        },
+        {
+          "rect": [11, 12, 11, 13],
+          "look": "d",
+          "blind": true
+        },
+        {
+          "rect": [5, 17, 6, 19],
+          "look": "d"
+        }
+      ],
+      "steps": [],
+      "strips": {
+        "d": {
+          "2": "carved",
+          "9": "carved"
+        },
+        "r": {
+          "12": "join-l",
+          "13": "rock-2",
+          "14": "rock-3",
+          "15": "rock-4",
+          "16": "rock-5",
+          "17": "rock-0",
+          "18": "rock-1"
+        },
+        "n": {
+          "1": "rock-3",
+          "2": "rock-4",
+          "3": "rock-5",
+          "4": "rock-0",
+          "5": "rock-1",
+          "6": "rock-2",
+          "7": "rock-3",
+          "8": "rock-4"
+        }
+      },
+      "builtins": [
+        ["forged-rug-0", 3, 6],
+        ["mat-worn-long", 4, 15],
+        ["mat-worn", 15, 14],
+        ["dwarf-wall-lamp-0", 5, 2, 8],
+        ["bed-korvi", 1, 4],
+        ["iron-shelf-0", 3, 3],
+        ["kstove", 6, 3],
+        ["klarder", 7, 3],
+        ["kcounter", 8, 3],
+        ["nook-table", 8, 6],
+        ["cave-moss-plant-0", 1, 6],
+        ["dwarf-wall-lamp-0", 17, 6, 8],
+        ["furnace", 13, 7],
+        ["coal-bunker", 18, 8],
+        ["quench-trough", 18, 10],
+        ["anvil-block", 15, 11],
+        ["smith-bench", 13, 15],
+        ["ingot-stack", 17, 16],
+        ["tool-wall", 1, 10],
+        ["ore-bins", 7, 10],
+        ["smith-counter", 3, 12],
+        ["arms-display", 9, 15],
+        ["lamp", 4.5, 9, 10],
+        ["lamp", 6.5, 9, 10]
       ]
     }
   }

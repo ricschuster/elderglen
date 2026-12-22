@@ -21,6 +21,7 @@ import s3244 from "../art/interiors/interior-dwarf-32x44.json";
 import s3248 from "../art/interiors/interior-dwarf-32x48.json";
 import s4832 from "../art/interiors/interior-dwarf-48x32.json";
 import s4848 from "../art/interiors/interior-dwarf-48x48.json";
+import s4864 from "../art/interiors/interior-dwarf-48x64.json";
 import s6440 from "../art/interiors/interior-dwarf-64x40.json";
 import s6464 from "../art/interiors/interior-dwarf-64x64.json";
 import s8032 from "../art/interiors/interior-dwarf-80x32.json";
@@ -50,6 +51,7 @@ const names = new Set(
     s3248,
     s4832,
     s4848,
+    s4864,
     s6440,
     s6464,
     s8032,

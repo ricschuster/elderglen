@@ -1,4 +1,8 @@
 {
   "cell": [48, 32],
-  "names": ["int-dwarf-rug-room"]
+  "names": [
+    "int-dwarf-rug-room",
+    "int-dwarf-mat-worn",
+    "int-dwarf-forged-rug-0"
+  ]
 }

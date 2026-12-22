@@ -38,6 +38,7 @@ named piece covers (`src/core/interior-shell.ts`).
 
     python3 art-source/interiors/export.py          (every set)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
+    python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's pieces, note 142 N3b)
     python3 art-source/interiors/export.py farm     (only the barn and coop set, note 142 N2f)
 """
 import importlib.util
@@ -421,6 +422,20 @@ DWARF = {
 }
 
 
+# the forge (note 142 N3b): `dwarf/hand_forge.py`, packed behind the library's pieces; `forged-rug-0` is the core
+# set's rug for the nook. Its shell strips and slabs (`dwarf/seed_forge.py`) go behind the 16x16 cells
+FORGE = {
+    (16, 32): ["quench-trough"],
+    (16, 40): ["coal-bunker", "nook-table"],
+    (32, 32): ["anvil-block", "smith-bench", "ingot-stack"],
+    (32, 48): ["arms-display", "bed-korvi"],
+    (48, 32): ["mat-worn", "forged-rug-0"],
+    (48, 64): ["furnace", "furnace-lit"],
+    (64, 32): ["ore-bins", "smith-counter", "mat-worn-long"],
+    (64, 40): ["tool-wall"],
+}
+
+
 def dwarf_seed():
     spec = importlib.util.spec_from_file_location("dseed", os.path.join(HERE, "dwarf", "seed.py"))
     ds = importlib.util.module_from_spec(spec)
@@ -432,7 +447,8 @@ def dwarf(pal):
     ds = dwarf_seed()
     tiles = ds.load()
     furn = os.path.join(HERE, "..", "furniture", "dwarf")
-    for names in DWARF.values():
+    sizes = {size: DWARF.get(size, []) + FORGE.get(size, []) for size in {**DWARF, **FORGE}}
+    for names in sizes.values():
         for n in names:
             if n not in tiles:
                 src = os.path.join(HERE, "dwarf", n + ".png")
@@ -476,9 +492,16 @@ def dwarf(pal):
         rim[:, c] = i
     out["rim"] = rim
     out["void"] = np.full((TS, TS), ds.VOID, np.uint8)
+    spec = importlib.util.spec_from_file_location("dforge", os.path.join(HERE, "dwarf", "seed_forge.py"))
+    df = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(df)
+    for n, a in df.load().items():
+        for i in range(3 if n.startswith("face-") else 9):
+            r, c = divmod(i, a.shape[1] // TS)
+            out[f"{n}-{i}"] = a[r * TS:(r + 1) * TS, c * TS:(c + 1) * TS]
     pre = "int-dwarf-"
     write("interior-dwarf-16x16", out, TS, TS, pal, pre)
-    for size, names in DWARF.items():
+    for size, names in sizes.items():
         write(f"interior-dwarf-{size[0]}x{size[1]}", {n: tiles[n] for n in names}, size[0], size[1], pal, pre,
               foot=True)
 
@@ -641,6 +664,9 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["farm"]:
         os.makedirs(OUT, exist_ok=True)
         farm()
+    elif sys.argv[1:] == ["dwarf"]:
+        os.makedirs(OUT, exist_ok=True)
+        dwarf(px.variant_palette("home"))
     elif sys.argv[1:] == ["hall"]:
         os.makedirs(OUT, exist_ok=True)
         hall()
