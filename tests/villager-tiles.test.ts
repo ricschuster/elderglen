@@ -190,12 +190,14 @@ describe("per-person beds (#992)", () => {
         problems.push(`${v.id}: no bed mark in ${interior}`);
         continue;
       }
+      const [mark, upstairs] = v.bedMark.split("/").reverse();
+      const map = upstairs ?? interior;
       const has = maps
-        .marksWith(interior, new Set())
-        .marks.some((m) => m.name === v.bedMark);
-      if (!has) problems.push(`${v.id}: ${interior} has no ${v.bedMark}`);
+        .marksWith(map, new Set())
+        .marks.some((m) => m.name === mark);
+      if (!has) problems.push(`${v.id}: ${map} has no ${mark}`);
       const p = bedPlace(v);
-      if (!p || p.map !== interior || maps.get(interior).isBlocked(p.x, p.y))
+      if (!p || p.map !== map || maps.get(map).isBlocked(p.x, p.y))
         problems.push(`${v.id}: bad bed tile`);
     }
     expect(problems).toEqual([]);
@@ -232,6 +234,19 @@ describe("per-person beds (#992)", () => {
         id === "marl" ? "quarry-tent" : "mine-room",
       );
     }
+  });
+
+  it("puts Rushie to bed in his loft, out of the hut all night (note 142 F1)", () => {
+    const g = { weather: "sunny" } as Parameters<typeof villagersOn>[0];
+    const on = (map: string, t: number) =>
+      villagersOn(g, map, 1, t).find((p) => p.id === "rushie");
+    expect(on("fisher-hut", 21 * 60)).toBeDefined();
+    for (const t of [21 * 60 + 30, 24 * 60, 5 * 60 + 20]) {
+      expect(on("fisher-hut", t)).toBeUndefined();
+      expect(on("fisher-loft", t)?.lying).toBe(true);
+    }
+    expect(on("fisher-hut", 6 * 60)).toBeDefined();
+    expect(on("fisher-loft", 6 * 60)).toBeUndefined();
   });
 
   it("lies each person on their bed at bedtime and in the morning before the first stop, only on their home map", () => {
