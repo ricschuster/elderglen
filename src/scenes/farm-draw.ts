@@ -27,6 +27,7 @@ import {
   farmFixtures,
   INCUBATOR_PIECE,
   farmPlan,
+  farmLantern,
   farmWindows,
   filledPlaces,
   troughRun,
@@ -458,6 +459,9 @@ export function incubatorHead(
   return box && { x: box.x + 8, y: box.foot - INCUBATOR_GLASS };
 }
 
+/** Where the tie beam of the farm set's wall is, below the wall's top: the lantern's hook sits in it. */
+const BEAM_FOOT = 9;
+
 /**
  * The barn and coop (note 142 N2f): the trough run with one shadow, the fixtures against the back
  * wall and the barn's partition, each sorted by its foot, and the windows' day patch and night glass.
@@ -500,6 +504,19 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
         propShadow(farm, f.x + image.width / 2, f.foot - 1, image.width - 4),
       );
   }
+  // The one lantern hangs from the tie beam, in front of what stands under it (note 142 N7a).
+  const lantern = farmLantern(plan, tier);
+  if (farm.textures.exists(`${FARM_PREFIX}lantern`))
+    keep(
+      farm.add
+        .image(
+          lantern.x * ts,
+          (wallRow - 2) * ts + BEAM_FOOT,
+          `${FARM_PREFIX}lantern`,
+        )
+        .setOrigin(0, 0)
+        .setDepth(sortDepth((wallRow + 1) * ts - 3)),
+    );
   const night = `${FARM_PREFIX}window-night`;
   for (const x of farmWindows(plan, tier)) {
     if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);

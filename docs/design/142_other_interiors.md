@@ -568,3 +568,32 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     stall's name tag hides, as F1 does. The day patch under the windows is the game's own warm one; the cool
     light is only in the panes.
   - **Open:** where the curve cuts a tile, feet stand a few px over the wall's foot or stop short of it.
+- **N7a, the greenhouse, the farm cave and two lanterns (2026-12-22):** maps `greenhouse` and `farm-cave` draw with new
+  sets `glass` and `cave`; maps, collision and spots unchanged. Seen in the browser by day and night. Not yet reviewed
+  by someone who did not draw it. Review: `art-source/build/review/n7a-greenhouse.png` and `n7a-cave.png`
+  (`glasshouse/review_n7a.py`), `n7a-ingame.png` (`scripts/playtest/glasshouse-cave-look.mjs`).
+  - **Above the map's edge:** both maps keep one row of back wall. A plan's `over` gives the rows a second picture,
+    `<shell>-over`, rises above the map; the camera shows them too. The greenhouse has four, the cave two.
+  - **Greenhouse** (`glasshouse/hand_glasshouse.py`, `export.py glasshouse`): the outside turned round, a gable of glass
+    in iron on a low stone base, with the fan window. Flags along the walls, a worn brick walk round the bed and to
+    the door, a stone kerb, iron grilles over the old water channel. The soil lies between the dry and the wet dug
+    square in tone. Pieces, on solid tiles only: `fern-pots` 32x40, `pot-shelf` 64x48, `stone-trough` 48x40 (its spout
+    still runs), `tool-hooks` 32x40.
+  - **The old detail:** a flag before the bed's back edge carries a worn sprig of three leaves growing out of a road, and
+    the trough has the same leaves.
+  - **Every season:** behind the glass are only haze and bare far hills. No snow on the glass in winter: that needs a
+    second picture chosen by season, which no interior has.
+  - **Daylight** is painted into the floor (`dayPainted` in the set), so no day patch lies on it; by night it reads as
+    moonlight. `window-wall-night` puts the moon and stars behind the panes. Lamps: `house-lamp` from the eaves
+    (radius 11) and `door-lamp` by the way out (7).
+  - **Window night pictures** now lie only over the standing pieces a plan sets before the window, as the day glass does.
+  - **Farm cave** (`cave/hand_cave.py`, `export.py cave`): warm brown boulders, roots through the ceiling, a dry floor
+    trodden pale, a fan of day at the way out. The row the map blocks is a natural ledge: bare under two roosts of
+    sleeping bats (`bat-roost` 32x24) for the fruit bats, carrying six `mushroom-box` 16x24 and the dehydrator for the
+    mushrooms. A ready box shows the mushroom that is in it. One `cave-lantern` 16x32 on a root, radius 7. The boxes'
+    and the dehydrator's name tags hide, as F1 does.
+  - **Barn and coop:** `lantern` 16x32 in the farm set (oak frame, horn panes, tin cap) on the tie beam, nearer the
+    middle at the largest tier (`lanterns` in `farm-interiors.json`); its pool lies over the floor. No existing cell
+    changed.
+  - **Open:** the far corners of the largest barn and coop, and the greenhouse's side walks, stay dim after dark. The
+    fan of day in the cave is painted, so it is there at night too. The two bat roosts are the same picture.

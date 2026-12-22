@@ -62,7 +62,7 @@ SHAPED = (
     | {f"trough-{low}{p}-hay" for low in ("", "low-") for p in ("left", "mid", "right")}
     | {"trough-mid-hay-b", "trough-low-mid-hay-b", "nest-boxes", "perch"}
     | {"partition-mid", "partition-end", "partition-post"}
-    | {"window-night", "incubator", "incubator-egg"}
+    | {"window-night", "incubator", "incubator-egg", "lantern"}
 )
 
 
@@ -508,7 +508,7 @@ SHEET_ROWS = [
     + [f"trough-low-{p}{h}" for h in ("", "-hay") for p in ("left", "mid", "right")]
     + ["trough-mid-hay-b", "trough-low-mid-hay-b"],
     ["partition-mid", "partition-end", "partition-post", "nest-boxes", "perch"],
-    ["window-night", "incubator", "incubator-egg"],
+    ["window-night", "incubator", "incubator-egg", "lantern"],
 ]
 
 
