@@ -35,7 +35,7 @@ shortened context can go on from it. Tick the list as packages land.
 - [ ] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
       summit scene's lines (#196). Packages:
   - [x] C1 found pages, the page shelf, inscriptions.
-  - [ ] C2 the doorstop and the six hall room scenes.
+  - [x] C2 the doorstop and the six hall room scenes.
   - [ ] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit.
   - [ ] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring.
   - [ ] C5 songs, tales, the summit lines and the small data edits of note 144 section 9.
@@ -51,12 +51,16 @@ shortened context can go on from it. Tick the list as packages land.
 - **Barn and coop at night:** one hanging lantern in each. Considered: no light (Stardew, from memory,
   not checked).
 
+- **The Last Seat scene is always the last of the six.** It waits for any other room scene, and the
+  bridge's sunny day counts from it. Considered: playing it at once at the last hand-in (the doorstop
+  would be gone from scenes that use it).
 - **Rushie is she** (note 80). "His" in note 142 is a slip.
 
 ## Art still wanted by the story build
 
 - Carvings drawn with a rock as a stand-in: lintel, plaque, nail, mine, deep, oak, milestone (with the chalk
-  candle), stack, footbridge, delta. The doorstop and the scene props follow with C2.
+  candle), stack, footbridge, delta. The doorstop and the scene props are
+  rectangles in `src/scenes/story-props.ts` (list in note 144, C2).
 
 ## Pictures for the owner (drawn, not approved by the owner)
 
