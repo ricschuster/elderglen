@@ -1,3 +1,4 @@
+import { ELF_LETTER } from "./items";
 import bundleData from "../content/bundles.json";
 import roomData from "../content/rooms.json";
 import type { Inventory } from "./inventory";
@@ -292,7 +293,8 @@ export class Hall {
     wallet.money += gold;
     if (gold > 0) onGold?.(gold);
     const prize = def.reward.item;
-    if (prize) inv.add(prize.id, prize.count);
+    // The letter is named as the reward but handed over on the bridge (note 144).
+    if (prize && prize.id !== ELF_LETTER) inv.add(prize.id, prize.count);
     return "completed";
   }
 

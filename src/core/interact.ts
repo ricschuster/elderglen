@@ -88,6 +88,7 @@ import { DYE_POTS_SERVICE, SEWING_SERVICE, tailoringLine } from "./tailoring";
 import { traderProblem } from "./trader";
 import { standInLine } from "./labels";
 import { itemById } from "./items";
+import { boardChalk, trailAction } from "./ending";
 import { inscriptionAt, inscriptionLine, isPageShelf } from "./lore";
 import { DOORSTOP, doorstopAt } from "./storyscenes";
 import { packWaiting, takePack } from "./lightning";
@@ -431,7 +432,11 @@ function serviceAction(
   if (kind === "camp") return say(CAMP_LINE);
   if (kind === "tide-bridge") return { kind: "mend-bridge" };
   if (kind === "quarry-bridge") return say(QUARRY_BRIDGE_LINE);
-  if (kind === "board-news") return say(roadNews(g.day.clock.day, g.tomorrow));
+  if (kind === "board-news") {
+    const news = roadNews(g.day.clock.day, g.tomorrow);
+    const chalk = boardChalk(g);
+    return say(chalk ? `${news} ${chalk}` : news);
+  }
   if (kind === "weather-glass")
     return say(forecastLine(g.day.clock.day, g.tomorrow));
   if (kind === "rain-seller")
@@ -488,6 +493,12 @@ function actOn(
   y: number,
 ): ActionIntent {
   const { map, mapId } = ctx;
+  // Aldreth's note trail (note 113).
+  const trail = trailAction(g, mapId, x, y, held);
+  if (trail)
+    return trail.kind === "note"
+      ? open("mail", { read: trail.id })
+      : open("dialogue", { name: "", text: trail.text });
   // The carved stones and the library's page shelf (note 144).
   const carving = inscriptionAt(mapId, x, y);
   if (carving)

@@ -18,6 +18,7 @@ import {
   STORY_SCENES,
   storySceneById,
   validateStory,
+  newStory,
 } from "../src/core/storyscenes";
 import { PROP_KINDS } from "../src/scenes/story-props";
 import villagers from "../src/content/villagers.json";
@@ -68,7 +69,7 @@ describe("story scene triggers", () => {
   it("notes the day a room is finished, once", () => {
     const g = newGame();
     applyStatePatch(g, { hallRooms: ["foragers-shelf"] });
-    g.story = { played: [], rooms: {}, day: 0 };
+    g.story = newStory();
     noteRooms(g, 7);
     noteRooms(g, 9);
     expect(g.story.rooms).toEqual({ "foragers-shelf": 7 });
@@ -91,7 +92,7 @@ describe("story scene triggers", () => {
     const stages = JSON.parse(
       fs.readFileSync("src/content/stages.json", "utf8"),
     ).stages as { id: string; patch: Parameters<typeof applyStatePatch>[1] }[];
-    for (const s of STORY_SCENES) {
+    for (const s of STORY_SCENES.filter((x) => x.room)) {
       const stage = stages.find((x) => x.id === s.id)!;
       const g = newGame();
       expect(applyStatePatch(g, stage.patch).problems, s.id).toEqual([]);
@@ -135,7 +136,6 @@ describe("the Last Seat comes last", () => {
       const left = [...OTHERS];
       const done: string[] = [];
       const seen: string[] = [];
-      let used = false;
       for (let step = 0; step < 200 && seen.length < ALL.length; step++) {
         const act = roll(3);
         if (act === 0) {
@@ -153,17 +153,18 @@ describe("the Last Seat comes last", () => {
           // The patch dates the room to yesterday and counts it seen; a hand-in does neither.
           g.story.played = [...seen];
           delete g.story.rooms[room];
-          if (noteRooms(g)) used = true;
+          noteRooms(g);
           const now = lastSeatDue(g);
-          if (now) (seen.push(now.id), finishStory(g, now.id));
+          if (now) {
+            seen.push(now.id);
+            finishStory(g, now.id);
+          }
         } else if (act === 1) {
           sleep(g);
-          used = false;
         } else {
-          used = false;
-          const s = dueStoryScene(g, "hall", used);
+          // A fresh visit.
+          const s = dueStoryScene(g, "hall");
           if (!s) continue;
-          used = true;
           seen.push(s.id);
           finishStory(g, s.id);
         }
@@ -198,13 +199,13 @@ describe("story state in saves", () => {
 describe("story scene data", () => {
   it("is valid and there is one scene for each room", () => {
     expect(validateStory()).toEqual([]);
-    expect(STORY_SCENES.map((s) => s.room)).toEqual(ALL);
+    expect(STORY_SCENES.flatMap((s) => (s.room ? [s.room] : []))).toEqual(ALL);
   });
 
   it("names only marks, paths and prop kinds that exist, and walks only open floor", () => {
     const bad: string[] = [];
-    for (const s of STORY_SCENES) {
-      const done = new Set(s.room === "last-seat" ? ALL : [s.room]);
+    for (const s of STORY_SCENES.filter((x) => x.room)) {
+      const done = new Set(s.room === "last-seat" ? ALL : [s.room!]);
       const states = hallRegionStates(done);
       // The great fireplace is a wall tile that one of them steps into.
       const open = (x: number, y: number) =>
@@ -259,7 +260,7 @@ describe("story scene data", () => {
   it("speaks the words of the texts note", () => {
     const note = fs.readFileSync("docs/design/144_ring1_lore_texts.md", "utf8");
     const section = note.split(/^## 5\./m)[1]!.split(/^## 6\./m)[0]!;
-    for (const s of STORY_SCENES) {
+    for (const s of STORY_SCENES.filter((x) => x.room)) {
       const block = section
         .split(/^### /m)
         .find((b) => b.startsWith(`\`${s.id}\``))!;

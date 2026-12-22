@@ -522,6 +522,13 @@ items.set(ELF_LETTER, {
   sellPrice: 0,
   keep: true,
 });
+/** Lane's token, given on the farm after the bridge (note 113). Opens her board in ring 2. */
+items.set("carriers-mark", {
+  id: "carriers-mark",
+  name: "Carrier's mark",
+  sellPrice: 0,
+  keep: true,
+});
 /** The shellfish pot is bought and kept (note 21). Its catches and junk sell as set in `pots.json`. */
 items.set(POT_ITEM, {
   id: POT_ITEM,
@@ -655,6 +662,7 @@ const GROUPS: [string, string[]][] = [
       WARP_TOTEM_BEACH,
       COOP_HEATER,
       ELF_LETTER,
+      "carriers-mark",
       ANIMAL_CATALOGUE,
       lanternFloat.lantern.id,
       lanternFloat.keepsake.id,

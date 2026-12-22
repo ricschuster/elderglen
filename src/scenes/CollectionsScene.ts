@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { ringProgress, valleyPercent } from "../core/completion";
+import { BRIDGE_SCENE, scenePlayed } from "../core/storyscenes";
 import type { CategoryProgress } from "../core/completion";
 import type { GameState } from "../core/save";
 import { closeWindow, frame, Menu, type Row } from "./panel";
@@ -61,7 +62,10 @@ export class CollectionsScene extends Phaser.Scene {
       `${ring.name} ${ring.percent}%   Valley total ${valleyPercent(rings)}%`,
     );
     this.note.setText(
-      "Arrows: move   Enter: open   Esc: close   The valley total drops when a new ring ships.",
+      // Once the bridge scene has played, the tracker says so (note 63). Not in the percent.
+      scenePlayed(this.state, BRIDGE_SCENE)
+        ? "The road to Evenglade is open."
+        : "Arrows: move   Enter: open   Esc: close   The valley total drops when a new ring ships.",
     );
     if (this.open) {
       const c = this.open;

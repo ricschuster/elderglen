@@ -41,6 +41,8 @@ import {
   onFarBank,
   type BridgeState,
 } from "../core/bridge";
+import { trailSigns } from "../core/ending";
+import { propTexture } from "./story-props";
 import { eventAtTile, placesAt } from "../core/eventrun";
 import { dueStoryScene, noteRooms, STORY_VISIT } from "../core/storyscenes";
 import {
@@ -761,6 +763,8 @@ export class FarmScene extends Phaser.Scene {
     this.eventTile = "";
     this.registry.set(STORY_VISIT, false);
     this.saidFarBank = false;
+    this.signs = [];
+    this.signsKey = "";
     const wanted = safeSpawn(
       {
         map: resolveMapId(data.map ?? START.map, this.state.farmType),
@@ -1479,6 +1483,7 @@ export class FarmScene extends Phaser.Scene {
     } else updateHunt(this, dt);
     this.checkHeartEvent();
     this.checkStoryScene();
+    this.syncTrailSigns();
     this.checkWedding();
     const marching = updateParade(this, dt) || this.petScene;
     if (marching) cancelTap(this);
@@ -2715,6 +2720,29 @@ export class FarmScene extends Phaser.Scene {
   }
 
   private builtBridge: BridgeState = "broken";
+  private signs: Phaser.GameObjects.Image[] = [];
+  private signsKey = "";
+
+  /** The note trail's stone, papers and chalk candle (note 113), redrawn when they change. */
+  private syncTrailSigns(): void {
+    const signs = trailSigns(this.state, this.mapId);
+    const key = JSON.stringify(signs);
+    if (key === this.signsKey) return;
+    this.signsKey = key;
+    for (const s of this.signs) s.destroy();
+    const ts = this.map.tileSize;
+    this.signs = signs.map(({ kind, x, y }) => {
+      const flat = kind !== "notestone";
+      const img = this.add
+        .image((x + 0.5) * ts, (y + 1) * ts - 2, propTexture(this, kind))
+        .setOrigin(0.5, 1)
+        .setDepth(
+          flat ? sortDepth((y + 1) * ts) + 0.03 : sortDepth((y + 1) * ts),
+        );
+      this.uiCamera.ignore(img);
+      return img;
+    });
+  }
   private saidFarBank = false;
 
   /** Over the bridge the road goes on, and says so once a visit (note 144). */

@@ -8,7 +8,10 @@ import {
   storySceneById,
   type StoryScene,
 } from "../core/storyscenes";
-import { bodyFrame, type BodyDir } from "../core/body";
+import { bodyFrame, type BodyDir, type DrawnBodyId } from "../core/body";
+import { resolveMapId } from "../core/farmtypes";
+import { villagerLook } from "../core/villager-look";
+import { skullTop } from "./portrait";
 import { bridgeState } from "../core/bridge";
 import { paintHall } from "./hall-draw";
 import { PROP_KINDS, propTexture } from "./story-props";
@@ -41,6 +44,7 @@ import { holdsOf } from "../core/worldflags";
 import { mapFiles, maps } from "../content/maps";
 import stages from "../content/heart-event-stages.json";
 import {
+  BODY_H,
   hatCell,
   PLAYER_BODY_KEY,
   PLAYER_ORIGIN_Y,
@@ -96,7 +100,9 @@ interface Actor {
   baseY: number;
   /** Hidden by a `hide` (a `place` does not show it). */
   hidden: boolean;
-  /** The worn hat, on the player only. */
+  /** The body their hat sits on. */
+  body: DrawnBodyId;
+  /** The worn hat: the player's own, or a signature hat. */
   hat?: Phaser.GameObjects.Image;
   /** The way they face, in a story scene. */
   dir: BodyDir;
@@ -257,7 +263,10 @@ export class HeartEventScene extends Phaser.Scene {
         const p = this.props.get(c.prop);
         if (p) {
           this.tweens.killTweensOf(p.img);
-          p.by = { who: c.who, dx: c.dx ?? 0, dy: c.dy ?? 0 };
+          // On the head: two rows down over the hair, at any height.
+          const top = c.head ? skullTop(this, c.who) : 0;
+          const dy = c.head ? top + 2 - PLAYER_ORIGIN_Y * BODY_H : (c.dy ?? 0);
+          p.by = { who: c.who, dx: c.dx ?? 0, dy };
           this.carried();
         }
         return next();
@@ -271,6 +280,9 @@ export class HeartEventScene extends Phaser.Scene {
         return after(c.ms ?? 600);
       case "hop":
         return this.hop(c.who, c.to, c.ms ?? 450, next);
+      case "hat":
+        this.wear(this.actor(c.who), c.color);
+        return next();
       case "lift": {
         const a = this.actor(c.who);
         this.tweens.add({
@@ -463,7 +475,8 @@ export class HeartEventScene extends Phaser.Scene {
   }
 
   private lineText(id: string): string {
-    return (this.story ? STORY_LINES : LINES)[id] ?? id;
+    const text = (this.story ? STORY_LINES : LINES)[id] ?? id;
+    return text.replace("{name}", this.state.look.name || "Our farmer");
   }
 
   // ---- Stage ---------------------------------------------------------------
@@ -491,6 +504,7 @@ export class HeartEventScene extends Phaser.Scene {
   private buildStage(): void {
     const id = this.mapIdOf() ?? "";
     const json = id ? mapFiles[id] : undefined;
+
     if (!id || !json) return;
     const holds = holdsOf(this.state);
     const day = this.state.day.clock.day;
@@ -560,6 +574,9 @@ export class HeartEventScene extends Phaser.Scene {
   }
 
   private mapIdOf(): string | undefined {
+    // The farm is the map of this save's farm type.
+    if (this.story?.map === "farm")
+      return resolveMapId("farm", this.state.farmType);
     return this.story?.map ?? STAGE_MAPS[this.event.place]?.map;
   }
 
@@ -869,7 +886,9 @@ export class HeartEventScene extends Phaser.Scene {
         .setScale(unit)
         .setVisible(false),
     );
-    a = { box, baseY: -100, hidden: false, dir: "down", lift: 0 };
+    const body =
+      who === "player" ? playerBody() : (villagerLook(who)?.body ?? "human-m");
+    a = { box, body, baseY: -100, hidden: false, dir: "down", lift: 0 };
     if (!this.cam)
       a.tag = this.add
         .text(-100, -100, actorName(who), {
@@ -881,18 +900,26 @@ export class HeartEventScene extends Phaser.Scene {
         .setOrigin(0.5, 1)
         .setVisible(false);
     const worn = who === "player" ? this.state.wardrobe.worn : undefined;
-    const def = worn ? hatById(worn) : undefined;
-    if (def)
-      a.hat = this.world(
-        this.add
-          .image(-100, -100, hatCell("down", 0, playerBody()).key)
-          .setOrigin(0.5, PLAYER_ORIGIN_Y)
-          .setScale(unit)
-          .setTint(Phaser.Display.Color.HexStringToColor(def.color).color)
-          .setVisible(false),
-      );
+    const color = worn ? hatById(worn)?.color : this.story?.hats?.[who];
+    if (color) this.wear(a, color);
     this.actors.set(who, a);
     return a;
+  }
+
+  /** Put a hat of this colour on someone, or take it off. */
+  private wear(a: Actor, color: string | undefined): void {
+    a.hat?.destroy();
+    a.hat = undefined;
+    if (!color) return;
+    a.hat = this.world(
+      this.add
+        .image(a.box.x, a.box.y, hatCell("down", 0, a.body).key)
+        .setOrigin(0.5, PLAYER_ORIGIN_Y)
+        .setScale(this.unit())
+        .setTint(Phaser.Display.Color.HexStringToColor(color).color)
+        .setVisible(a.box.visible),
+    );
+    if (this.cam) a.hat.setDepth(sortDepth(a.baseY) + 0.01);
   }
 
   private setShown(a: Actor, shown: boolean): void {
@@ -920,7 +947,7 @@ export class HeartEventScene extends Phaser.Scene {
     // The player's hat is a full 16 by 32 cell on the same origin as the body.
     a.hat?.setPosition(a.box.x, a.box.y);
     if (a.hat && this.story) {
-      const cell = hatCell(a.dir, 0, playerBody());
+      const cell = hatCell(a.dir, 0, a.body);
       a.hat.setTexture(cell.key).setFlipX(cell.flip);
     }
     if (this.cam) {
@@ -1011,6 +1038,10 @@ export class HeartEventScene extends Phaser.Scene {
       () => {
         if (c.follow) this.cam?.stopFollow();
         if (this.story) this.setFrame(a, false, 0);
+        if (c.off) {
+          a.hidden = true;
+          this.setShown(a, false);
+        }
         next();
       },
     );

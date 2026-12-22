@@ -1,3 +1,4 @@
+import { TRAIL_DONE } from "./ending";
 import { DAYS_PER_SEASON, SEASONS, type Season } from "./calendar";
 import { DAY_START } from "./clock";
 import { stockCellar } from "./cask";
@@ -23,6 +24,7 @@ import { pondAt, pondable, putFish } from "./pond";
 import { FISH_POND } from "./pondsite";
 import { PAGE_TOTAL } from "./lore";
 import {
+  BRIDGE_SCENE,
   finishStory,
   LAST_SEAT_SCENE,
   markFinishedPlayed,
@@ -73,6 +75,8 @@ export interface StatePatch {
   story?: string;
   /** Story scenes already played (note 144), dated yesterday: the Last Seat mends the bridge. */
   storyPlayed?: string[];
+  /** Put Aldreth's note trail at this step (0 to 7, `core/ending.ts`), dated yesterday. */
+  trail?: number;
   /** Finish every bundle in these hall rooms (rooms they depend on are not filled for you). */
   hallRooms?: string[];
   /** Finish these bundles by id. */
@@ -273,6 +277,17 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
     finishStory(g, id);
     g.story.day = today - 1;
     if (id === LAST_SEAT_SCENE) g.story.lastSeatDay = today - 1;
+    if (id === BRIDGE_SCENE) g.story.bridgeDay = today - 1;
+  }
+
+  if (p.trail !== undefined) {
+    if (!Number.isInteger(p.trail) || p.trail < 0 || p.trail > TRAIL_DONE)
+      problems.push(`trail: ${p.trail} is not 0 to ${TRAIL_DONE}`);
+    else
+      g.story.trail[g.players.localId] = {
+        step: p.trail,
+        day: g.day.clock.day - 1,
+      };
   }
 
   for (const f of p.flags ?? []) setFlag(g, f);

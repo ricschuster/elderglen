@@ -767,6 +767,174 @@
         ],
         "items": { "torch": 3, "campfire": 1, "wood-lamp-post": 1 }
       }
+    },
+    {
+      "id": "ending-one-left",
+      "group": "Start",
+      "label": "Ending: one hand-in left (The Long Road)",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "hallRooms": [
+          "foragers-shelf",
+          "larder",
+          "water-room",
+          "hearth",
+          "guests-board"
+        ],
+        "hallBundles": ["harvest-feast", "the-catch", "hearth-fire"],
+        "storyPlayed": [
+          "hall-scene-foragers-shelf",
+          "hall-scene-larder",
+          "hall-scene-water-room",
+          "hall-scene-hearth",
+          "hall-scene-guests-board"
+        ],
+        "items": {
+          "wood": 100,
+          "stone": 100,
+          "iron-bar": 20,
+          "cloth": 10
+        },
+        "map": "hall"
+      }
+    },
+    {
+      "id": "bridge-scene",
+      "group": "Start",
+      "label": "Ending: the bridge scene is due",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "hallRooms": [
+          "foragers-shelf",
+          "larder",
+          "water-room",
+          "hearth",
+          "guests-board",
+          "last-seat"
+        ],
+        "storyPlayed": [
+          "hall-scene-foragers-shelf",
+          "hall-scene-larder",
+          "hall-scene-water-room",
+          "hall-scene-hearth",
+          "hall-scene-guests-board",
+          "hall-scene-last-seat"
+        ],
+        "map": "hearthwell",
+        "entry": "from_outpost"
+      }
+    },
+    {
+      "id": "stage-3-visit",
+      "group": "Start",
+      "label": "Ending: Aldreth's visit is due",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "hallRooms": [
+          "foragers-shelf",
+          "larder",
+          "water-room",
+          "hearth",
+          "guests-board",
+          "last-seat"
+        ],
+        "storyPlayed": [
+          "hall-scene-foragers-shelf",
+          "hall-scene-larder",
+          "hall-scene-water-room",
+          "hall-scene-hearth",
+          "hall-scene-guests-board",
+          "hall-scene-last-seat",
+          "bridge-scene"
+        ],
+        "map": "farm",
+        "entry": "from_house"
+      }
+    },
+    {
+      "id": "trail-note-1",
+      "group": "Start",
+      "label": "Note trail: the first note in the Secret Woods",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "map": "secret-woods",
+        "entry": "from_forest"
+      }
+    },
+    {
+      "id": "trail-fish",
+      "group": "Start",
+      "label": "Note trail: a fish for the inn kitchen",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "trail": 1,
+        "items": {
+          "carp": 1
+        },
+        "map": "inn"
+      }
+    },
+    {
+      "id": "trail-jar",
+      "group": "Start",
+      "label": "Note trail: a jar for the library",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "trail": 3,
+        "items": {
+          "melon-jam": 1
+        },
+        "map": "library"
+      }
+    },
+    {
+      "id": "trail-crop",
+      "group": "Start",
+      "label": "Note trail: ten crops for the Outpost step",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "trail": 5,
+        "items": {
+          "parsnip": 10
+        },
+        "map": "hearthwell",
+        "entry": "from_outpost"
+      }
+    },
+    {
+      "id": "trail-done",
+      "group": "Start",
+      "label": "Note trail: done, the candle on the road news board",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "trail": 7,
+        "map": "hearthwell",
+        "entry": "from_outpost"
+      }
     }
   ]
 }

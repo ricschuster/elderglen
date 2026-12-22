@@ -48,7 +48,11 @@ export type Cmd =
       ms?: number;
       /** Story scenes: the camera goes with them. */
       follow?: boolean;
+      /** Story scenes: they leave the stage at the end of the path. */
+      off?: boolean;
     }
+  /** Story scenes: put a signature hat on, or with no colour take it off. */
+  | { cmd: "hat"; who: string; color?: string }
   /** `toward` is a person, or in a story scene a mark or a prop. */
   | { cmd: "face"; who: string; toward: string }
   | { cmd: "pose"; who: string; pose: string }
@@ -120,7 +124,15 @@ export type StoryCmd =
       tug?: boolean;
       follow?: boolean;
     }
-  | { cmd: "carry"; who: string; prop: string; dx?: number; dy?: number }
+  /** `head` carries it on their head, whatever their height. */
+  | {
+      cmd: "carry";
+      who: string;
+      prop: string;
+      dx?: number;
+      dy?: number;
+      head?: boolean;
+    }
   | { cmd: "remove"; prop: string }
   /** A prop's own motion. */
   | { cmd: "anim"; prop: string; anim: PropAnim; ms?: number }
@@ -565,6 +577,7 @@ export function validateScene(
       case "hop":
       case "lift":
       case "carry":
+      case "hat":
         person(c.who, i);
         break;
       case "together":

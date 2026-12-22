@@ -91,6 +91,91 @@ for (let i = 0; i < 9; i++)
   hooks.push([IRON, 4 + i * 7, 4, 1, 3], [IRON, 5 + i * 7, 6, 2, 1]);
 
 export const PROP_KINDS: Record<string, Kind> = {
+  handcart: {
+    w: 26,
+    h: 16,
+    rects: [
+      [OUT, 0, 5, 3, 2],
+      [WOOD, 2, 4, 20, 7],
+      [OUT, 2, 3, 20, 1],
+      [WOOD_L, 3, 4, 18, 2],
+      [OUT, 2, 11, 20, 1],
+      [OUT, 7, 9, 7, 7],
+      [IRON, 8, 10, 5, 5],
+      [WOOD_L, 10, 12, 1, 1],
+      [OUT, 21, 6, 5, 2],
+    ],
+  },
+  acorncap: {
+    w: 8,
+    h: 6,
+    rects: [
+      [OUT, 3, 0, 2, 2],
+      [OUT, 1, 1, 6, 4],
+      [OUT, 0, 3, 8, 3],
+      [WOOD, 1, 2, 6, 3],
+      [WOOD_L, 2, 2, 3, 1],
+    ],
+  },
+  lamppost: {
+    w: 8,
+    h: 26,
+    rects: [
+      [OUT, 2, 0, 4, 26],
+      [WOOD, 3, 1, 2, 24],
+      [OUT, 0, 2, 8, 2],
+    ],
+  },
+  fence: {
+    w: 36,
+    h: 12,
+    rects: [
+      ...[1, 16, 31].map((x): Rect => [OUT, x, 0, 4, 12] as Rect),
+      ...[2, 17, 32].map((x): Rect => [WOOD_L, x, 1, 2, 10] as Rect),
+      [OUT, 0, 3, 36, 4],
+      [WOOD, 1, 4, 34, 2],
+    ],
+  },
+  patch: { w: 3, h: 3, rects: [[0x58b85c, 0, 0, 3, 3]] },
+  earth: {
+    w: 5,
+    h: 3,
+    rects: [
+      [0x6a4a2c, 0, 1, 5, 2],
+      [0x8a6438, 1, 0, 3, 1],
+    ],
+  },
+  mark: {
+    w: 5,
+    h: 5,
+    rects: [
+      [OUT, 1, 0, 3, 5],
+      [OUT, 0, 1, 5, 3],
+      [0xc8a860, 1, 1, 3, 3],
+    ],
+  },
+  notestone: {
+    w: 14,
+    h: 10,
+    rects: [
+      [0xf4ecd0, 8, 1, 6, 5],
+      [OUT, 2, 3, 9, 7],
+      [OUT, 0, 5, 13, 5],
+      [STONE, 1, 6, 11, 3],
+      [STONE, 3, 4, 7, 2],
+      [STONE_L, 3, 4, 5, 1],
+    ],
+  },
+  chalk: {
+    w: 5,
+    h: 8,
+    rects: [
+      [0xf4f4f0, 2, 0, 1, 2],
+      [0xf4f4f0, 1, 3, 3, 1],
+      [0xf4f4f0, 1, 4, 1, 4],
+      [0xf4f4f0, 3, 4, 1, 4],
+    ],
+  },
   doorstop: {
     w: 11,
     h: 7,
