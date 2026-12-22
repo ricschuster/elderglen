@@ -60,7 +60,7 @@ describe("furniture corners on the maps (note 132 S2)", () => {
     expect(maps.get("library").serviceAt(19, 26)?.kind).toBe("counter-library");
     expect(maps.get("healer").serviceAt(4, 21)?.kind).toBe("counter-healer");
     expect(maps.get("general-store").serviceAt(4, 28)?.kind).toBe("shop");
-    expect(maps.get("hermit-tower").serviceAt(11, 20)?.kind).toBe("hermit");
+    expect(maps.get("hermit-tower").serviceAt(12, 27)?.kind).toBe("hermit");
   });
 
   it("keeps each corner on its shop's hours", () => {

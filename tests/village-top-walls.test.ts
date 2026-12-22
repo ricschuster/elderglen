@@ -25,12 +25,17 @@ const MAPS = [
   "beach-elf-house",
   "mine",
   "forge",
+  "hermit-tower",
+  "mine-room",
+  "quarry-tent",
 ];
 // Blocked ground tiles that are not floor a player stands on: the tops of the hall's tank and
 // board bays (one deep, below the great hall) and the two room scrolls set in the wall row
-// (note 40 decision 9).
+// (note 40 decision 9), and Maren's rock step.
 const SKIP: Record<string, string[]> = {
   hall: ["21,19", "32,19", "14,20", "39,20"],
+  // The one tile step at the east end of Maren's cut rock room (approved plan, note 142).
+  "mine-room": ["12,8"],
 };
 const WALL = 7;
 const DOOR = 9;
