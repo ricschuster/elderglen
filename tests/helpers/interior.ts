@@ -62,6 +62,9 @@ const touched = (
   reach.has(key(x, y)) ||
   SIDES.some(([dx, dy]) => reach.has(key(x + dx, y + dy)));
 
+/** Marks a story scene only aims at (a `toward`); nobody ever stands on them. The hall's is the hearth. */
+const AIM_MARKS: Record<string, string[]> = { hall: ["he_27_1"] };
+
 /** Every marker (service, exit, mark, fixture) is reachable, or faced from a reachable tile. */
 export function unreachableMarkers(id: string): string[] {
   const m = maps.get(id);
@@ -73,7 +76,8 @@ export function unreachableMarkers(id: string): string[] {
     if (!touched(m, reach, s.x, s.y)) out.push(`service ${s.id}`);
   const { marks, fixtures } = maps.marksWith(id, new Set(), 0);
   for (const k of marks)
-    if (!touched(m, reach, k.x, k.y)) out.push(`mark ${k.name}`);
+    if (!AIM_MARKS[id]?.includes(k.name) && !touched(m, reach, k.x, k.y))
+      out.push(`mark ${k.name}`);
   for (const f of fixtures)
     if (
       !tilesOf(f).some((t) => {

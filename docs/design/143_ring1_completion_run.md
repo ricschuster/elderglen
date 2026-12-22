@@ -29,7 +29,7 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] Tower: drawn (N4b), passed by review (N4c).
   - [ ] Maren's room (N3g) and the tent (N6b): drawn, review with the elf house.
   - [ ] Elf house: drawn (N5a), review with Maren and the tent.
-  - [ ] Greenhouse, farm cave, barn and coop lanterns (N7a), then their review.
+  - [ ] Greenhouse, farm cave, barn and coop lanterns: drawn (N7a), review N7b.
 - [x] **B, lore and story design:** the history, the books, songs, inscriptions and room scenes. Written and
       read through 2026-12-22 (note 144).
 - [ ] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
@@ -66,4 +66,5 @@ shortened context can go on from it. Tick the list as packages land.
 
 In `art-source/build/review/`: `n1e-fisher-ingame.png`, `n2f-farm-ingame.png`, `n2g-incubator.png`,
 `n1-farmstead-ingame.png`, `n3-forge-ingame.png`, `n3f-ingame.png` (mine hall, forge at night),
-`n4c-tower-ingame.png`, `n3g-n6b-ingame.png` (Maren's room, the tent), `n5a-elf-ingame.png`.
+`n4c-tower-ingame.png`, `n3g-n6b-ingame.png` (Maren's room, the tent), `n5a-elf-ingame.png`,
+`n7a-ingame.png` (greenhouse, farm cave, barn and coop at night).
