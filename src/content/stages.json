@@ -8,6 +8,12 @@
       "patch": {}
     },
     {
+      "id": "lore-all-pages",
+      "group": "Start",
+      "label": "All 20 library pages found, in the library",
+      "patch": { "day": 30, "pages": 20, "map": "library" }
+    },
+    {
       "id": "day-28-first-bundle",
       "group": "Start",
       "label": "Spring day 28, first bundle filled",

@@ -88,6 +88,7 @@ import { DYE_POTS_SERVICE, SEWING_SERVICE, tailoringLine } from "./tailoring";
 import { traderProblem } from "./trader";
 import { standInLine } from "./labels";
 import { itemById } from "./items";
+import { inscriptionAt, inscriptionLine, isPageShelf } from "./lore";
 import { packWaiting, takePack } from "./lightning";
 import { NOTHING_TO_ACT_ON, act } from "./tools";
 
@@ -486,6 +487,10 @@ function actOn(
   y: number,
 ): ActionIntent {
   const { map, mapId } = ctx;
+  // The carved stones and the library's page shelf (note 144).
+  const carving = inscriptionAt(mapId, x, y);
+  if (carving) return say(inscriptionLine(carving));
+  if (isPageShelf(mapId, x, y)) return open("lore");
   const service = map.serviceAt(x, y);
   const shut = service ? counterShutLine(g, mapId, service.kind) : "";
   if (shut) return say(shut);

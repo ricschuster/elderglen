@@ -83,6 +83,7 @@ import type { Friendship } from "./friendship";
 import { exSpouses, type Marriage, type MarriageSave } from "./marriage";
 import { ELDERFRUIT_TOTAL, maxEnergyFor } from "./elderfruit";
 import { GALLERY_TOTAL, inGallery } from "./gallery";
+import { markRead, PAGE_TOTAL, type LoreFound } from "./lore";
 import type { HeartEvents, HeartEventsSave } from "./heartevents";
 import { Quests, type QuestsSave } from "./quests";
 import { FishLog, type FishingSave } from "./fishing";
@@ -167,6 +168,10 @@ export interface WorldState {
   galleryPlaced?: Record<string, number>;
   /** Gallery reward keys the host has collected. Per player in multiplayer (M4); guests' lists are `galleryClaimedBy`. */
   galleryClaimed?: string[];
+  /** Library pages found and the day of the last (`core/lore.ts`, note 144). Absent until one is. */
+  lore?: LoreFound;
+  /** The pages each player has read, by player id. Absent until one is. */
+  loreReadBy?: Record<string, string[]>;
   /** Gallery reward keys each guest has collected, by player id (note 108 group 5). Absent until a guest collects one. */
   galleryClaimedBy?: Record<string, string[]>;
   /** The tool each guest has at the smithy, by player id (note 108 group 5); the host's is `toolOrder`. */
@@ -492,6 +497,8 @@ interface SaveData {
   /** Absent until something is donated (note 104). */
   gallery?: string[];
   galleryPlaced?: Record<string, number>;
+  lore?: LoreFound;
+  loreReadBy?: Record<string, string[]>;
   galleryClaimed?: string[];
   galleryClaimedBy?: Record<string, string[]>;
   toolOrdersBy?: Record<string, ToolOrder>;
@@ -769,6 +776,14 @@ export function serialize(
     ...(g.gallery?.length ? { gallery: [...g.gallery] } : {}),
     ...(g.galleryPlaced && Object.keys(g.galleryPlaced).length
       ? { galleryPlaced: { ...g.galleryPlaced } }
+      : {}),
+    ...(g.lore ? { lore: { ...g.lore } } : {}),
+    ...(g.loreReadBy
+      ? {
+          loreReadBy: Object.fromEntries(
+            Object.entries(g.loreReadBy).map(([k, v]) => [k, [...v]]),
+          ),
+        }
       : {}),
     ...(g.galleryClaimed?.length
       ? { galleryClaimed: [...g.galleryClaimed] }
@@ -1164,6 +1179,7 @@ export function deserialize(text: string): GameState | undefined {
     if (flags.length > 0) g.flags = [...new Set(flags)];
   }
   loadGallery(g, raw);
+  loadLore(g, raw);
   const machineRows = placed ? placed.machines : raw.machines;
   if (Array.isArray(machineRows)) g.machines.load(validMachines(machineRows));
   if (Array.isArray(raw.indoorMachines))
@@ -1441,6 +1457,20 @@ export function deserialize(text: string): GameState | undefined {
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
   return g;
+}
+
+/** Read the found library pages (note 144). Saves from before have none. */
+function loadLore(g: GameState, raw: Record<string, unknown>): void {
+  const l = raw.lore;
+  if (!isObject(l) || !Number.isInteger(l.found) || !Number.isInteger(l.day))
+    return;
+  const found = Math.min(Math.max(l.found as number, 0), PAGE_TOTAL);
+  if (found === 0) return;
+  g.lore = { found, day: l.day as number };
+  if (isObject(raw.loreReadBy))
+    for (const [by, ids] of Object.entries(raw.loreReadBy))
+      if (Array.isArray(ids))
+        for (const id of ids) if (typeof id === "string") markRead(g, id, by);
 }
 
 /** Read the gallery fields (note 104). Unknown ids and bad slots are dropped. */

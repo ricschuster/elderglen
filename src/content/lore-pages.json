@@ -1,0 +1,131 @@
+{
+  "note": "The twenty found library pages (docs/design/144_ring1_lore_texts.md section 1), in the order they are found. _text_ is italic, [scraped away] is a gap. Words are copied from the note.",
+  "shelf": {
+    "map": "library",
+    "x": 1,
+    "y": 22
+  },
+  "lastLine": "That is the last. I have moved 'A True and Complete History' to fiction.",
+  "pages": [
+    {
+      "id": "page-01",
+      "title": "A True and Complete History of Hearthwell, in One Page",
+      "byline": "By Master Eustace Plum, schoolmaster.",
+      "text": "Hearthwell was founded by a hat-maker. This is proved by the hats.\n\nThe ruin called the Long Table is a barn. It is long because the barn was long. The stone in its doorway is a doorstop.\n\nThe bridge was carried off by a flood, or a giant, or, as my grandfather maintained, a mule of unusual resolve.\n\nOur habit of laying a plate too many at Midwinter comes of poor counting. I have tried to correct it in the young, without result.\n\nSome hold that there was once a king. I have asked my oldest neighbour, who is ninety, and she never met him.\n\nThis concludes the history. The remaining forty pages of this book are blank, and may be used for sums."
+    },
+    {
+      "id": "page-02",
+      "title": "Road Pudding, for Sixty",
+      "byline": "By Old Nan Ladle, cook.",
+      "text": "Take six loaves gone hard. If yours have not gone hard you are baking too few or eating too many. Soak them in milk. Add eggs, honey, and raisins, one hatful. Use a clean hat.\n\nBake until the top is the colour of a good saddle. Cut it into as many pieces as there are people, and then once more.\n\nDo not ask me whose the last piece is. It belongs to whoever comes in while you are asking.\n\nIf nobody comes, leave it on the sill under a cloth. In the morning it will be gone. I used to say mice. Mice do not fold the cloth."
+    },
+    {
+      "id": "page-03",
+      "title": "Of Hearthwell, or the Bog",
+      "byline": "From _A Gentleman's Guide to the West_, by Lorimer Spratt.",
+      "text": "West of the river the maps show a bog, and I am content to believe them. The bridge is gone, and one seldom takes away a bridge to somewhere nice.\n\nSmoke rises from the bog each morning, in some forty neat columns. This is marsh gas. A smell of baking is reported. This also is marsh gas.\n\nOn the second evening a very short person rowed over and gave me a pie. I asked her what lay on the other side. \"Nothing much,\" she said, and asked if I was warm enough.\n\nI commend the pie. I cannot commend the bog. Distance: not worth measuring. Inns: none, naturally."
+    },
+    {
+      "id": "page-04",
+      "title": "Kitchen Ledger, Harvest Week, Lamp 388",
+      "byline": "By Marjory Ladle, head cook at the twelfth house.",
+      "text": "Sent east by cart: loaves, 1,140. Loaves sent back: none.\nCheeses, 61, and one the mule had.\nOnions, too many. Have apologised to House 11.\nPears, 9 baskets, packed in moss by the elves, who will not be hurried.\n\nSeated here: 312. Asked to pay: none. Offered to: 300. Told them the usual. Write it in the book, and pay the next one you meet.\n\nThe other 12 are in the book as Rude. Gave them pudding.\n\nPlates broken, 4. Plates washed, all. Places laid, one over."
+    },
+    {
+      "id": "page-05",
+      "title": "The First Leaf of the Roll",
+      "byline": "By Sewal, clerk to the Queen of Kestrey.",
+      "text": "_Lamp 1._ Aldith, who was a carter's daughter before she was a queen, hung a lamp on the sill of her own door at Highsill, so that her people could find it in the dark. In the morning nine strangers were asleep in her kitchen. She fed them, and asked how far they had walked without a light. They told her.\n\n_Lamp 2._ She walked one day west, built a house there, and hung a lamp on it.\n\n_Lamp 3._ The same.\n\n_Lamp 13._ The road came down into a valley of black soil, where the people were short and fed her until she could not stand. She hung the twelfth lamp there and went no further. I asked the reason for the Roll. She said she had been looking for supper, and this was it."
+    },
+    {
+      "id": "page-06",
+      "title": "A Letter from the King's Page",
+      "byline": "By Perkin, aged eleven, Lamp 139.",
+      "text": "Dear Mother,\n\nThe bridge is done, nine years after the King said. The dwarves had a wager on it.\n\nHe was to walk over it at noon, with trumpets. At noon there were trumpets. At two o'clock the trumpeters sat down. He came at dusk, on the wrong bank, because he had stopped to help a man with a cartwheel, and they had to row him over to open his own bridge.\n\nThe mason asked what words he would like cut on it. He thought a long time and said, \"The true ones.\" So go and look, it says so.\n\nThe cook rang the kitchen bell at him because supper was going cold. We had pudding.\n\nYour loving Perkin"
+    },
+    {
+      "id": "page-07",
+      "title": "On Hats at Table",
+      "byline": "By the Queen's usher, Lamp 71.",
+      "text": "In every court the head is bared before a queen. At the twelfth house it is not, for this reason.\n\nOn the first Serving Night, Queen Ysmay came to carry the soup. A stable boy saw who it was, snatched off his hat, and dropped it in. The Queen fished it out. Then she took off her crown, hung it on the nail with the coats, and borrowed a hat from the cook.\n\n\"Now,\" she said, \"we are all dressed for the same work.\"\n\nSince that night hats stay on at this table, and crowns go on the nail. The usher wishes it recorded that the nail is not a strong one."
+    },
+    {
+      "id": "page-08",
+      "title": "The Four Shares, Fair Copy",
+      "byline": "Agreed at the twelfth house, Lamp 64.",
+      "text": "The parties having eaten, it is agreed:\n\nThat the elves shall plant the road and keep its wells sweet, since they will be here to see the trees grown.\n\nThat the dwarves shall bridge it and light it, and shall call no bridge finished while they can think of an improvement.\n\nThat the tall folk shall walk it, by day and by night, and carry what they are given, and not read it.\n\nThat the valley folk shall feed whoever comes.\n\nThe dwarves asked what the valley folk were to have in return. The valley folk said they had thought this was the return.\n\nNo one of the four is head of this table. Ysmay, who called them to it, signs last.\n\n_In another hand:_ and washed up."
+    },
+    {
+      "id": "page-09",
+      "title": "A Leaf from the Guest Book",
+      "byline": "By many hands.",
+      "text": "Dickon Carter, two mules. Owes one supper.\n\nSister Avice and eleven orphans. Owe twelve suppers. The orphans offer a song. Paid in full. Please stop.\n\nA dwarf, who gave no name. Owes nothing. Mended the table.\n\n**[scraped away]** _The knife went so deep that it cut the three leaves below._\n\nDickon Carter, one mule. Owes one supper, and thanks.\n\nNobody today.\n\nNobody today.\n\nDavy of the post, wet through. Owes a pair of socks.\n\nNobody today. Laid the place anyway."
+    },
+    {
+      "id": "page-10",
+      "title": "A Note Pinned in the Inn's Accounts",
+      "byline": "By Maud Applegarth, reeve.",
+      "text": "I have been through the inn's books as I promised. They are honest and nearly legible.\n\nOne line I cannot explain. It is in every year, back to the oldest: \"Road's bed, one, no charge.\" It is the small room upstairs. It is kept made up. Whoever carries the post sleeps there, has breakfast, and is not billed.\n\nI asked the inn keeper who began it. Her mother, she said. I walked up the hill and asked her mother. Hers.\n\nSo I asked the carrier, a civil woman, mud to the knee. She said, \"It is a good bed,\" and looked across at the lamp in the Outpost window until she was satisfied with it.\n\nI have not struck out the line. I find I do not wish to be the reeve who did."
+    },
+    {
+      "id": "page-11",
+      "title": "To the Reeve, About the Spade",
+      "byline": "By Hester Thimblemoss.",
+      "text": "Sir,\n\nI have your third note. I know I said I would bring it back on Tuesday. I did not say which.\n\nThe land past the west road is not bog, whatever your map says. It is the best black soil I ever put a hand in, under nettles taller than my husband. Somebody gardened here before. I have turned up stone edging, forty apple stumps, and a little dwarf hammer, made to fit a child, with not a speck of rust on it.\n\nThe spade stays with me until I reach the far hedge. I will pay for it in turnips. If I do not, my children will, or theirs. Put it in the book. That is what the book is for.\n\nH. Thimblemoss"
+    },
+    {
+      "id": "page-12",
+      "title": "An Orchard Almanac, Lamp 412",
+      "byline": "By Vesperine, of the elves who kept the road's trees.",
+      "text": "_Blossom:_ late, and thin on the eastern side.\n\n_Bees:_ content.\n\n_Travellers under the pears, first day of summer:_ one hundred and six. Last year I counted four hundred. Last year feels to me like this morning.\n\n_First fruit:_ small, and very sweet, as it is when a tree is worried.\n\nThe cook asked me to plant something in the wood where no road goes. I asked, what sort of thing? Something, she said, that will still be here, and does not mind being forgotten. I have planted an oak. Her people think a hundred years a long time. I think it one long afternoon, and I would have liked another with her in it.\n\n_Last leaf:_ I did not see it. We were called east, under our own trees."
+    },
+    {
+      "id": "page-13",
+      "title": "Lampwright's Tally",
+      "byline": "By Ferrow, dwarf.",
+      "text": "House 1. Lamp out. Oil full. Wick sound. Glass clean. Relit.\n\nHouse 1. Out again.\n\nHouse 2. Out. Oil full. Wick sound.\n\nEleven winters I have kept these lamps. A lamp goes out for a reason. No oil. Bad wick. Wind. Boys. This is none of them. The house says it has been so since **[scraped away]**.\n\nChanged 1 to 4 for hearthsilver. That metal holds its warmth. They burned until spring. Then 1 went. Then 2.\n\nHouse 12. Lamp good. Never been out. Asked the cook what she does to it. Nothing, she says. Says good night to it.\n\nWrote that down. It is as good as anything I have."
+    },
+    {
+      "id": "page-14",
+      "title": "The Table-Warden's Log, a Leaf from the Fall",
+      "byline": "By Wilmot Crumb, Lamp 412.",
+      "text": "_Fall 9._ Baked 40. Fed 9. Put 31 by.\n\n_Fall 12._ Post in. House 8 is dark. Rain. Mended the gutter.\n\n_Fall 17._ People on the road with their beds on carts. Baked 200. Fed 200.\n\n_Fall 18._ The same. Told them to write it in the book. One old man asked who would be left to pay. I said he would.\n\n_Fall 26._ House 10 is dark. Nobody after noon.\n\n_Winter 2._ Post in, on foot. The Queen means to keep Serving Night with us as always, if the road allows. Counted the spoons.\n\n_Winter 3._ Counted them again."
+    },
+    {
+      "id": "page-15",
+      "title": "Daybook of the Mill, Winter, Lamp 412",
+      "byline": "By Jessamy Reed, miller.",
+      "text": "_17._ Wheel frozen.\n\n_18._ Frozen.\n\n_19._ Hit it. Frozen.\n\n_21._ Dickon's boy walked over the river to the hall, on the ice, with a cow. Nobody asked him to.\n\n_24._ Ice still good. Hung the washing on the wheel.\n\n_25._ Midwinter. Took my own plate up to the hall in case they were short. They were not short. They had one over. Quiet supper. Everybody watched the door.\n\n_26._ Hammering at the bridge. You do not mend a bridge in a frost, but nobody asks a miller.\n\n_27._ Hammering stopped. So has the bridge.\n\n_30._ Thaw. Wheel turning. Not one drop over the bank all month."
+    },
+    {
+      "id": "page-16",
+      "title": "The Last Leaf of the Roll",
+      "byline": "By Anselm, clerk.",
+      "text": "_Lamp 412._ In the winter of this year the road was lost. I set down the houses in the order they went dark: the first, the second, the third, and so on to the eleventh. In this year also **[scraped away]**.\n\nOn the nineteenth night of winter Queen Edony rode from Highsill, with forty companions, to keep Serving Night at the twelfth house. She did not come to it. On the twenty-fourth night the river rose and took the bridge at Hearthwell, and no one could go after her.\n\nI have written what I was told to write. The Roll of Kestrey is closed.\n\nFor most of four hundred years a stranger could walk from the hills to the gardens and not sleep hungry once. I do not know what else a kingdom is for."
+    },
+    {
+      "id": "page-17",
+      "title": "Nettie's Copybook",
+      "byline": "By Nettie Crumb, aged seven.",
+      "text": "The river rose and took the bridge.\n\nThe river rose and took the bridge.\n\nThe river rose and took the brige.\n\nDa says ten times but I have done three. It did NOT. It was froze, I skated on it. The stone lady took it down and it was two days. She is staying with us. She gave me a littel hammer for Midwinter.\n\nDa says that is a secret and when I am big I must forget it. I said how do you forget a thing on purpose. He said you say the other thing until it is so.\n\nThe river rose and took the bridge.\n\nI gave the hammer to the baby that went off with the post. She had nothing to hold."
+    },
+    {
+      "id": "page-18",
+      "title": "To Anselm, by the Queen's Own Hand",
+      "byline": "By Edony, Winter 18, Lamp 412.",
+      "text": "Anselm,\n\nTake the valley out. Take it off the map and the tax roll and the list of good inns, that last one first. Where it was, write \"bog\". Nobody looks twice at a bog.\n\nWrite that the river took their bridge. Rivers do not mind what is said about them.\n\nYou will tell me it is a hard thing to forget people who never did anything but feed us. It is. It is also the only coat I have left to put round them.\n\nWrite that I set out. Do not write that I arrived, whatever you hear.\n\nThere is a pie in the cold cupboard. Eat it, or you will work through supper again.\n\nEdony"
+    },
+    {
+      "id": "page-19",
+      "title": "Mason's Notes, Hearthwell",
+      "byline": "By Quoin, stonekeeper.",
+      "text": "Hearthwell bridge. One arch, 61 stones. King Hamond's. My grandmother's grandmother cut it. Good work.\n\nWinter 26 and 27. Took it down. Not broken. Down. Propped the arch, crown stone out first, then a stone each side by turns. River frozen, which helped.\n\nEvery stone numbered on its underside. 1 to 60 carted to the quarry, stacked, covered.\n\n61 is the crown stone. The warden asked to keep it by him. Told him it is heavy and does nothing by itself. He said it could hold a door.\n\nNo charge. Terms, spoken, hands on the table: when that table is full again, send for us and it goes back up.\n\nNever took down a sound bridge before. Will not again.\n\nJob open."
+    },
+    {
+      "id": "page-20",
+      "title": "The Table-Warden's Log, the Last Leaf",
+      "byline": "By Wilmot Crumb, Winter 25, Lamp 412.",
+      "text": "Baked 60. Fed 58. Laid 59, the last for the Queen. Kept the soup back until ten.\n\nAfter midnight, a knock at the kitchen door. A woman in a post coat too big for her, with a small child asleep inside it. I said the front was open. She said she knew, but the washing up was at the back.\n\nShe washed. I dried. She asked after everyone, by trade. She had no hat, so I lent her mine. She said that made twice, and would not say twice what.\n\nBefore light the post took the child west by the farm track. The woman went east over the bridge. She asked me to count to a hundred and then wake Quoin.\n\nCounted two hundred.\n\nWent up to clear. Her place was still laid. Left it.\n\nLamp full. Frost."
+    }
+  ]
+}

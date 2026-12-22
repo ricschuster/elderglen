@@ -3603,6 +3603,7 @@ export class FarmScene extends Phaser.Scene {
       this.message = "";
     }
     this.afterAction();
+    if (result.ok && result.page) this.open("lore", { id: result.page });
   }
 
   /** Eat the held item, if it is food. */

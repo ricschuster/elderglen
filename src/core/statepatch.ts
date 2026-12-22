@@ -21,6 +21,7 @@ import { placeLight, setFire } from "./lights";
 import { FARM_STORE } from "./mapstore";
 import { pondAt, pondable, putFish } from "./pond";
 import { FISH_POND } from "./pondsite";
+import { PAGE_TOTAL } from "./lore";
 import { LEVEL_XP, MAX_LEVEL, SKILLS, type Skill } from "./skills";
 import type { GameState } from "./save";
 import { setFlag } from "./worldflags";
@@ -67,6 +68,8 @@ export interface StatePatch {
   hallBundles?: string[];
   /** Raise these world flags (`core/worldflags.ts`). */
   flags?: string[];
+  /** Set the library pages found (0 to 20, note 144), none of them read. */
+  pages?: number;
   /** Raise a villager's friendship to at least this many hearts (capped by their heart limit). */
   hearts?: Record<string, number>;
   /** Raise the house to at least this tier (0 to 3). Never lowers it. */
@@ -242,6 +245,16 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
   }
 
   for (const f of p.flags ?? []) setFlag(g, f);
+  if (p.pages !== undefined) {
+    if (!Number.isInteger(p.pages) || p.pages < 0 || p.pages > PAGE_TOTAL)
+      problems.push(`pages: ${p.pages} is not 0 to ${PAGE_TOTAL}`);
+    else {
+      delete g.loreReadBy;
+      // The last find counts as yesterday, so no pity is owed and today is free.
+      if (p.pages === 0) delete g.lore;
+      else g.lore = { found: p.pages, day: g.day.clock.day - 1 };
+    }
+  }
 
   if (p.meetAll) for (const v of VILLAGERS) g.friendship.meet(v.id);
 

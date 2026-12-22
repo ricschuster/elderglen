@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { presentAt } from "../core/townfolk";
 import { findTool, heldAt } from "../core/toolbar";
+import { loreAt } from "../core/lore";
 import { itemById } from "../core/items";
 import { facingFrom, tileOf, type Vec } from "../core/movement";
 import { isLongPress } from "../core/tipanchor";
@@ -34,7 +35,12 @@ export function tileAtPointer(farm: FarmScene, p: Phaser.Input.Pointer): Vec {
 
 /** Something a tap can act on: a thing that blocks the way, or a door. */
 export function tapObject(farm: FarmScene, x: number, y: number): boolean {
-  if (farm.map.isBlocked(x, y) && !farm.map.serviceAt(x, y)) return false;
+  if (
+    farm.map.isBlocked(x, y) &&
+    !farm.map.serviceAt(x, y) &&
+    !loreAt(farm.mapId, x, y)
+  )
+    return false;
   return true;
 }
 

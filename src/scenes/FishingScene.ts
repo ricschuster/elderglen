@@ -48,6 +48,7 @@ import {
   type Treasure,
 } from "../core/tackle";
 import { treasureChance } from "../core/professions";
+import { findPage } from "../core/lore";
 import { landLobster, landTrash } from "../core/pots";
 import { landFind } from "../core/waterfinds";
 import { isRaining } from "../core/weather";
@@ -592,6 +593,9 @@ export class FishingScene extends Phaser.Scene {
     // The chest pays only when it was fetched as well as the fish.
     const prize = chest ? this.chestPrize : undefined;
     if (prize) giveTreasure(g, prize, this.cfg.at);
+    // A fetched chest may hold a library page (note 144).
+    const page = prize ? findPage(g, "chest", Math.random) : undefined;
+    if (page) this.showPage(page);
     this.text.setText(
       [
         this.describe(r),
@@ -607,6 +611,13 @@ export class FishingScene extends Phaser.Scene {
         : "Cast again with Space.",
     );
     this.rest();
+  }
+
+  /** Lay the found page over the water; closing it comes back here. */
+  private showPage(id: string): void {
+    this.scene.launch("lore", { id, over: "fishing" });
+    this.scene.bringToTop("lore");
+    this.scene.pause();
   }
 
   private describe(r: CatchResult): string {

@@ -1,4 +1,5 @@
 import { hasGlimpseArt } from "../core/artseason";
+import { INSCRIPTIONS } from "../core/lore";
 import {
   BARN_FOOTPRINT,
   siloSite,
@@ -612,6 +613,9 @@ export function drawGround(farm: FarmScene): void {
         farm.map.rocks.filter((r) => r.boulder).map((r) => tileKey(r.x, r.y)),
       )
     : undefined;
+  // Carved stones with no picture of their own yet stand as a rock (note 144, art pass).
+  for (const c of INSCRIPTIONS)
+    if (c.standin && c.map === farm.mapId) put(c.x, c.y, ROCK_KEYS.hard);
   for (const r of farm.rocks()?.each() ?? []) {
     if (!looks || r.kind !== "stone") {
       put(r.x, r.y, ROCK_KEYS[r.kind]);
