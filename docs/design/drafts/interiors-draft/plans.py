@@ -582,49 +582,100 @@ def burrow_young():
     return p
 
 
+def rows(p, y0, spans):
+    """A rounded or uneven room: one (first, last) floor span a row, from y0 down."""
+    for i, (a, b) in enumerate(spans):
+        p.floor(a, y0 + i, b, y0 + i)
+
+
 def hermit_tower():
-    p = Plan("hermit-tower", "hermit's tower, tall, four rooms")
-    p.floor(0, 17, 8, 22)             # entrance hall with the counter
-    p.floor(4, 23, 5, 24)             # door notch
-    p.door(4, 25, 24)
-    p.floor(3, 15, 4, 16)             # passage north
-    p.floor(0, 9, 8, 14)              # study
-    p.floor(-1, 11, -1, 12)           # conservatory opening
-    p.floor(-8, 9, -2, 14)            # conservatory
-    p.floor(3, 7, 4, 8)               # passage to the bedroom
-    p.floor(0, 1, 8, 6)               # bedroom
+    p = Plan("hermit-tower", "hermit's tower, three round rooms and the lean-to plant room (note 142)")
+    p.top_rows = 3
+    # each storey sits a little further right, as the tower leans outside
+    rows(p, 20, [(2, 8), (1, 9), (0, 10), (0, 10), (0, 10), (0, 10), (1, 9), (3, 7)])   # entrance hall
+    p.floor(4, 28, 5, 29)
+    p.door(4, 30, 29)
+    p.floor(6, 17, 7, 19)             # stair to the study
+    rows(p, 9, [(4, 10), (3, 11), (2, 12), (2, 12), (2, 12), (2, 12), (3, 11), (5, 9)])  # study
+    p.floor(8, 6, 9, 8)               # stair to the bedroom
+    rows(p, -1, [(6, 10), (5, 11), (4, 12), (4, 12), (4, 12), (5, 11), (6, 10)])         # bedroom
+    p.floor(-1, 23, -1, 24)           # opening to the plant room
+    p.floor(-8, 21, -2, 26)           # plant room, the lean-to outside
     # entrance hall
-    p.put("S", 0, 17, 2, 17)
-    p.put("S", 5, 17, 8, 17)
-    p.put("C", 1, 19, 4, 19)          # counter, 4 wide
-    p.put("L", 7, 19, 8, 20)          # perch
-    p.put("X", 0, 21, 0, 22)
-    p.put("r", 3, 21, 6, 22)
+    p.put("S", 2, 20, 4, 20)
+    p.put("S", 8, 20)
+    p.put("C", 2, 23, 5, 23)          # counter, 4 wide
+    p.put("L", 9, 23, 10, 24)         # perch
+    p.put("X", 1, 26)
+    p.put("r", 3, 25, 6, 26)
+    # plant room
+    p.put("X", -8, 21, -3, 21)        # planters
+    p.put("L", -5, 23, -4, 23)        # basin
+    p.put("T", -8, 25, -7, 26)        # wizard furniture stand (note 132)
+    p.put("X", -3, 26, -2, 26)        # hay for the animals
     # study
-    p.put("S", 0, 9, 2, 9)
-    p.put("S", 5, 9, 8, 9)
-    p.put("W", 5, 11, 6, 12)          # cauldron
-    p.put("T", 1, 11, 2, 12)          # book table
-    p.put("K", 7, 13, 8, 13)          # stove
-    # conservatory
-    p.put("X", -8, 9, -3, 9)          # planters
-    p.put("L", -6, 11, -4, 12)        # basin
-    p.put("X", -8, 13, -7, 14)        # hay for the animals
-    p.put("r", -5, 14, -3, 14)
+    p.put("S", 4, 9, 6, 9)
+    p.put("S", 10, 9)
+    p.put("W", 7, 12, 8, 13)          # cauldron
+    p.put("T", 2, 12, 3, 13)          # book table
+    p.put("K", 10, 15, 11, 15)        # stove
     # bedroom
-    p.gate("hermit", 3, 7, 4, 7)
-    p.put("B", 0, 1, 1, 2)
-    p.put("S", 6, 1, 8, 1)
-    p.put("T", 7, 3, 8, 3)
-    p.put("r", 3, 4, 6, 5)
+    p.gate("hermit", 8, 8, 9, 8)
+    p.put("B", 5, 0, 6, 1)
+    p.put("S", 8, -1, 10, -1)
+    p.put("T", 11, 2, 12, 2)
+    p.put("X", 4, 3)                  # chest
+    p.put("r", 7, 2, 9, 3)
     # marks
-    p.mark("service-hermit-1", 2, 20)
-    p.mark("service-hermit-2", 3, 20)
-    p.mark("spot-counter-serve", 2, 18)
-    p.mark("spot-counter-stock", 5, 18)
-    p.mark("spot-study", 4, 12)
-    p.mark("spot-conservatory", -5, 13)
-    p.mark("bed-hermit", 3, 3)
+    p.mark("service-hermit-1", 3, 24)
+    p.mark("service-hermit-2", 4, 24)
+    p.mark("service-furn-stand", -6, 25)
+    p.mark("spot-counter-serve", 3, 22)
+    p.mark("spot-counter-stock", 6, 22)
+    p.mark("spot-study", 6, 12)
+    p.mark("spot-conservatory", -4, 24)
+    p.mark("bed-hermit", 7, 1)
+    return p
+
+
+def mine_room():
+    p = Plan("mine-room", "Maren's room, a trainer's room cut into the rock (note 142)")
+    p.top_rows = 3
+    rows(p, 0, [(1, 9), (0, 11), (0, 11), (0, 11), (0, 10), (1, 11), (1, 11), (3, 10)])
+    p.floor(5, 8, 6, 9)
+    p.door(5, 10, 9)
+    p.put("B", 0, 1, 1, 2)
+    p.put("S", 3, 0, 5, 0)            # rack: practice swords, shield, coiled rope
+    p.put("K", 7, 0, 9, 0)            # stove, bench, larder
+    p.put("T", 10, 2, 11, 3)          # table
+    p.put("X", 0, 4)                  # chest
+    p.put("X", 1, 6)                  # lifting stones
+    p.put("W", 11, 6)                 # practice post
+    p.put("r", 7, 5, 10, 6)           # training mat
+    p.put("r", 3, 2, 5, 3)
+    p.mark("bed-maren", 2, 2)
+    p.mark("spot-home-cook", 8, 1)
+    p.mark("spot-home-sit", 9, 3)
+    return p
+
+
+def quarry_tent():
+    p = Plan("quarry-tent", "Marl's tent, canvas over dry stone with a peaked back (note 142)")
+    p.top_rows = 3
+    rows(p, 0, [(3, 6), (2, 7), (1, 8), (0, 9), (0, 9), (0, 9)])
+    p.floor(4, 6, 5, 7)
+    p.door(4, 8, 7)
+    p.put("S", 4, 0, 5, 0)            # shelf of named stones under the peak
+    p.put("W", 2, 1)                  # stone block with chisels
+    p.put("K", 7, 1)                  # small iron stove
+    p.put("K", 8, 2)                  # larder box
+    p.put("B", 0, 3, 1, 4)
+    p.put("T", 8, 4, 9, 4)
+    p.put("X", 0, 5)                  # tool crate
+    p.put("r", 4, 3, 5, 4)
+    p.mark("bed-marl", 2, 3)
+    p.mark("spot-home-cook", 7, 2)
+    p.mark("spot-home-sit", 7, 4)
     return p
 
 
@@ -887,4 +938,4 @@ def hut_fisher_loft():
 ALL = [general_store_v2(), sawmill(), healer(), smithy(), library(), hatter(), farmstead(),
        burrow_gardener(), burrow_retired(), burrow_young(),
        hermit_tower(), outpost(), outpost_rooms(), forge(), elf_house(), inn_home(),
-       hut_fisher(), hut_fisher_loft()]
+       hut_fisher(), hut_fisher_loft(), mine_room(), quarry_tent()]
