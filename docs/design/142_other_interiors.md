@@ -365,3 +365,24 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   - Aisle exceptions: the old strips, moved, and three corners of the nook.
   - Not touched: `src/scenes/interior-plans.ts` (nothing imports it; it still holds the old
     forge rows).
+- **N3b, the forge inside (2026-12-21):** map `forge` draws with the dwarf set; map, collision and spots
+  unchanged, not yet seen in a browser. Review: `art-source/build/review/n3b-forge.png` (`review_n3b.py`;
+  `n3b-designs.png` shows both designs of the main pieces in place).
+  - **Shell** (`dwarf/seed_forge.py`): `face-rock-0` to `-5`, one wall of boulders as on the outside's slope,
+    cut in six strips that go in order; `face-join-l`, dressed stone broken off against the rock;
+    `rough-a` to `-d`, a worn floor of uneven slabs. Two new looks in the dwarf set: `r` (rock, no
+    pilasters) for the workshop and `n` (rock, vaulted and rounded) for the nook. The shop keeps the
+    library's dressed stone, pilasters and flags. The nook's own covering is `floor-rune`, used by nobody else.
+  - **Pieces** (`dwarf/hand_forge.py`, packed by `export.py dwarf`, no existing cell changed): `furnace` 48x64
+    and `furnace-lit` (stepped hood, the outside's diamond keystone, bellows), `anvil-block`, `smith-bench`
+    and `ingot-stack` 32x32, `coal-bunker` and `nook-table` 16x40, `quench-trough` 16x32, `tool-wall` 64x40,
+    `ore-bins` and `smith-counter` 64x32, `arms-display` and `bed-korvi` 32x48, and two flat mats,
+    `mat-worn` 48x32 and `mat-worn-long` 64x32. The bed is the approved stone bed with a slate blue blanket.
+  - **Reused:** the brass pilaster lamp (two, at the nook's opening), the dwarf wall lamp, iron shelf, stove,
+    larder, kitchen counter, moss plant and `forged-rug-0`.
+  - **Dropped designs:** a sheet iron hood over an open coal table (too near the village smithy's forge),
+    tools on a bare rail (lost against the wall), oak ore bins, the library's counter (too fine), a mail
+    shirt on a post (reads as a person), the village smithy's anvil on its log.
+  - **Judgement calls:** no windows, as the outside shows none. The furnace is in the set's `lamps`, so it
+    is lit as the hearths are, with the stone hearth's radius of 4. The rock join stands left of the
+    furnace, where the mason's work ends. The wall over the side passage uses `blind` (N1g).
