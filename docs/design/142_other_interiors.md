@@ -319,3 +319,21 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     space outside the walls is near-black beside the rooms and pure black further out, with a visible edge.
   - **Open, the hut:** Rushie's bed mark is on the shop floor at 2,6, not in the loft; by night the
     ladder, rods, counter and net are nearly dark, as the only lamp stands on the right.
+- **N1f, the forest farmstead (2026-12-21):** map `forest-farmstead` draws with the Brimmer set, layout
+  unchanged: Dilly's bedroom (`wallpaper-daisy` with `floor-birch`), living room, kitchen, pantry and shop
+  are rounded burrow rooms, the animal pen is the oak byre. Not yet seen in a browser. Review:
+  `art-source/build/review/n1f-farmstead.png` (`review_n1f.py`).
+  - **Pieces**, drawn once from hand coordinates (`hand_farmstead.py`, packed by `export.py` `FARMSTEAD`;
+    no existing cell changed): `keepers-counter` 80x32 (a measure of feed, a scoop, a brass bell),
+    `halter-rack` 48x48 (collars with bells, a rope, pails, a brush), `feed-sacks` 48x48, `hay-barrow`
+    32x48, `egg-basket` 32x32, `pump-trough` 48x32, `milk-churns` 32x32, `keepers-hearth` 48x48 (unlit),
+    `byre-sill` 16x32 (flat). Dropped after a try at 1x: a scoop with a hand bell, an open peg frame, feed
+    bins, corded bales, a tray of eggs, an oak tub, loose pails, a square stone hearth.
+  - **Byre:** a third look `y` in the Brimmer set wears the barn's strips and cobbles (`int-farm-*`); the
+    floor mix `knight` lays the cobbles as `farm-interior.ts` does. Oak posts and braces in three bays, hay
+    stores and one trough run. The join to the shop is an oak post over an oak sill.
+  - **Judgement calls:** three round windows (bedroom, living room, shop) against two outside, as the
+    shop is the room behind the red door. The pen has no window: the outside byre is an open front. The
+    trough hay is painted and does not follow any feeding.
+  - **Fisher's hut:** a wall lamp at column 3 for the dark left half of the shop.
+  - `check_hung.py` covers the farmstead and passes.
