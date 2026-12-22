@@ -177,8 +177,9 @@ export interface RoomsPlan {
   /**
    * Built-in pieces: picture, tile x, foot row, optionally px to lift it (wall pieces), and
    * optionally 1 to draw it mirrored left to right within its own footprint (east-facing seats).
+   * A window may end with the rows its day patch lies lower, past a case that stands under it (note 142 N4c).
    */
-  builtins: [string, number, number, number?, number?][];
+  builtins: [string, number, number, number?, number?, number?][];
 }
 
 /** A face cell: a 16 by 48 strip, the row of it, and the vault drop per column. */
@@ -1027,6 +1028,8 @@ export interface WindowBuiltin {
   foot: number;
   lift: number;
   flip: boolean;
+  /** Rows its day patch lies lower than the wall foot. */
+  down?: number;
 }
 
 /** The plan's window built-ins: names holding `window`, not the window seats or benches. */
@@ -1038,25 +1041,27 @@ export function windowBuiltins(plan: RoomsPlan): WindowBuiltin[] {
         !name.includes("seat") &&
         !name.includes("bench"),
     )
-    .map(([name, x, foot, lift, flip]) => ({
+    .map(([name, x, foot, lift, flip, down]) => ({
       name,
       x,
       foot,
       lift: lift ?? 0,
       flip: flip === 1,
+      ...(down && { down }),
     }));
 }
 
 /**
  * Where a window's day patch lies, in px: the window's width, two tiles deep, from the wall foot
- * row's lower edge (as the farm house's window pieces, `farm-draw.ts`).
+ * row's lower edge, or `down` rows under it (as the farm house's window pieces, `farm-draw.ts`).
  */
 export function windowPatchRect(
   w: WindowBuiltin,
   picWidth: number,
   ts: number,
 ): { x: number; y: number; width: number; height: number } {
-  return { x: w.x * ts, y: (w.foot + 1) * ts, width: picWidth, height: 2 * ts };
+  const y = (w.foot + 1 + (w.down ?? 0)) * ts;
+  return { x: w.x * ts, y, width: picWidth, height: 2 * ts };
 }
 
 /** A lamp built-in of a plan: its picture, tile x, foot row, lift in px, flip, and its light radius in tiles. */

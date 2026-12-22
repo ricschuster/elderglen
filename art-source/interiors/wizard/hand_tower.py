@@ -10,7 +10,7 @@ plum, night blue and gold of the wizard furniture; no cell of it is copied.
     walls     window and window-night 24x24, herb-string 48x20, herb-string-b 32x20 (hung)
     hall      jar-shelf 48x48, tall-shelf 16x48, hermit-counter 64x32, bird-perch 32x56, toadstool-log 16x24,
               rug-braided 64x32 (flat)
-    plants    planter-long 96x40, stone-basin 32x32, stand-wizard 16x32, rug-roll 16x16, potting-corner 32x32
+    plants    planter-long 96x40, stone-basin 32x32, stand-wizard 16x32, rug-roll and star-cushion 16x16, potting-corner 32x32
     study     book-shelf-low 48x32, scroll-shelf 16x48, book-table 32x48, cauldron 32x48, hermit-stove 32x48,
               loose-pages 16x16 (flat)
     bedroom   bed-hermit 32x56, keepsake-shelf 48x40, night-table 32x32, book-pile 16x24
@@ -35,6 +35,7 @@ def ramp(name, top):
 K, SI, AM, GD, CR, WO, SG, AZ, MO, LE, LI, ND, FR, TH, SO, SH, GL, CP = (ramp(n, t) for n, t in (
     ("stone", 4), ("silver", 5), ("amber", 4), ("gold", 4), ("cream", 4), ("wool", 5), ("sage", 4), ("azure", 4), ("moss", 4),
     ("meadow", 7), ("limewash", 6), ("needle", 6), ("cloth", 5), ("thatch", 7), ("soil", 4), ("shoal", 4), ("glass", 3), ("crop", 5)))
+RT = ramp("root", 5)
 KEY = {"O": O}
 for chars, f in (("0123", ramp("post", 4)), ("abcde", K), ("fghij", CR), ("klmno", GD), ("pqrst", AM), ("ABCDE", AZ),
                  ("FGHIJ", SG), ("LMNPQR", FR), ("STUVW", MO), ("XYZ", lambda s: LE(s + 2)), ("uvwxyz", LI)):
@@ -136,41 +137,42 @@ def window(night=False):
     return a
 
 
-def bunch(a, x, y, n, dark, mid, light, head=None):
-    """A drying bunch: stalks tied with red thread, spreading to a ragged head of `n` rows, every stem its own length."""
-    a[y, x + 1:x + 4] = TH(3)
-    a[y + 1, x + 1:x + 4] = FR(3)
-    a[y + 2, x + 1:x + 4] = TH(4)
-    a[y + 2, x + 2] = TH(2)
-    # stems left to right: column, first row, last row, tone
-    for dx, top, end, c in ((-1, 5, n - 2, light), (0, 3, n, mid), (1, 3, n - 1, light), (2, 3, n + 1, mid), (3, 3, n - 1, mid),
-                            (4, 3, n, dark), (5, 5, n - 3, dark)):
-        a[y + top:y + end + 1, x + dx] = c
-    for k, (dx, dy) in enumerate(((1, 5), (3, 6), (0, 8), (2, 9), (4, 7), (1, n - 1), (3, n - 2))):
-        if dy < n:
-            a[y + dy, x + dx] = dark
-            a[y + dy + 1, x + dx] = (head or light) if k % 2 else mid
+def bunch(a, x, y, stems, dark, mid, light, head=None):
+    """A drying bunch, heads down: bare stalks bound with red thread, then stems that part toward their ends. `stems`
+    gives a row of (px right of the knot at the end, length, tone) from the back to the front."""
+    R(a, x, y, x + 2, y, TH(3))
+    R(a, x, y + 1, x + 2, y + 2, FR(3))
+    a[y + 2, x:x + 3] = FR(1)
+    for dx, n, tone in stems:
+        col = (dark, mid, light)[tone]
+        for j in range(n):
+            c = x + 1 + round(dx * min(1, (j + 1) / (n * .7)))
+            a[y + 3 + j, c:c + 2] = col
+        if dx:  # a leaf stands off the stem's end, outward
+            a[y + n:y + n + 2, x + 1 + dx + (2 if dx > 0 else -1)] = col
+        c = x + 1 + dx
+        if head:
+            R(a, c, y + n, c + 1, y + 2 + n, head(2 + tone))
 
 
 def herb_string():
+    """The long string: rosemary, lavender and sage, each bunch as long as it dried."""
     a = new(48, 20)
     for x in range(48):
         a[1 + (x % 24 > 5) + (x % 24 > 9) - (x % 24 > 17) - (x % 24 > 21), x] = TH(3)
-    bunch(a, 3, 2, 10, ND(1), ND(3), ND(4))
-    bunch(a, 12, 3, 12, LI(1), LI(2), LI(3), I("root", 3))
-    bunch(a, 21, 2, 8, TH(3), TH(5), TH(6), GD(3))
-    bunch(a, 30, 3, 11, MO(1), MO(2), MO(3))
-    bunch(a, 40, 3, 9, SG(1), SG(2), SG(3), CR(4))
+    bunch(a, 6, 2, ((-4, 8, 0), (4, 9, 0), (-3, 10, 0), (3, 11, 0), (-2, 12, 1), (2, 11, 1), (0, 13, 2)), ND(1), ND(3), ND(4))
+    bunch(a, 21, 2, ((-5, 9, 0), (5, 10, 0), (-2, 9, 0), (3, 9, 0), (-3, 12, 1), (2, 13, 1), (0, 11, 2)), MO(1), MO(2), MO(3), RT)
+    bunch(a, 38, 3, ((-4, 9, 0), (4, 7, 0), (3, 9, 0), (-3, 9, 0), (2, 10, 1), (-2, 11, 1), (0, 9, 2)), SG(1), SG(2), SG(3))
     return a
 
 
 def herb_string_b():
+    """The short string: yarrow gone gold and a bunch of rowan."""
     a = new(32, 20)
     for x in range(32):
         a[1 + (x % 32 > 7) + (x % 32 > 12) - (x % 32 > 21) - (x % 32 > 26), x] = TH(3)
-    bunch(a, 3, 2, 9, MO(1), MO(3), MO(4), FR(3))
-    bunch(a, 13, 3, 12, ND(1), ND(3), ND(5))
-    bunch(a, 23, 2, 8, FR(1), FR(3), FR(4))
+    bunch(a, 6, 2, ((-4, 9, 0), (4, 8, 0), (-2, 9, 0), (3, 9, 0), (-2, 12, 1), (2, 11, 1), (0, 12, 2)), MO(1), MO(2), MO(3), GD)
+    bunch(a, 21, 3, ((-5, 7, 0), (4, 9, 0), (-3, 8, 0), (3, 8, 0), (-2, 10, 1), (2, 11, 1), (0, 9, 2)), ND(1), ND(3), ND(4), lambda s: FR(s - 1))
     return a
 
 
@@ -214,7 +216,7 @@ def jar_shelf():
     a[32:34, 35:43] = FR(3)
     # on top: a crock of spoons on the left bay, books on the right one
     jar(a, 5, 6, 6, 8, SG, SG)
-    draw(a, 5, 0, ["j..i..", ".j.i.j", ".i.ih.", ".hhhh.", "..hh..", "..hh.."])
+    draw(a, 5, 0, ["jj..ii", "jj..ii", ".i..h.", ".i.hh.", ".ii.h.", ".ii.h."])
     lying(a, 18, 6, 12, FR)
     lying(a, 34, 3, 11, AZ)
     return a
@@ -227,9 +229,9 @@ def tall_shelf():
     candle(a, 6, 3, 5)
     jar(a, 4, 17, 4, 7, GD)
     jar(a, 9, 18, 4, 6, FR)
-    draw(a, 4, 27, ["..OOOO..", ".OjjhhO.", "OjihihgO", "OihghggO", ".OOOOOO.", "..OhhO.."])  # a snail's shell
-    a[33:35, 4:12] = 0
-    R(a, 4, 33, 11, 34, I("post", 0))
+    draw(a, 4, 27, ["..OOOO..", ".OjjihO.", ".OjihhO.", "OOjihhOO", "OOOOOOOO", "OOOOOOOO", ".OOOOOO."])  # an egg in a nest
+    a[31, 5:11], a[32, 5:11] = TH(5), TH(3)
+    a[31, 6:11:2] = TH(4)
     spine(a, 4, 39, 45, SG)
     spine(a, 7, 38, 45, FR, band=3)
     spine(a, 10, 40, 45, AZ)
@@ -261,17 +263,19 @@ def book_shelf_low():
 
 
 def scroll_shelf():
-    """Rolled charts in a tall case, ends outward, and a star globe on its top."""
+    """Rolled charts in a tall case, tied, and a star globe on its top."""
     a = new(16, 48)
     carcass(a, 1, 14, 14, 47, (14, 25, 36))
     egg(a, 7.5, 6.5, 6, 6, AZ, 2)
     for x, y in ((5, 4), (9, 6), (6, 9)):
         a[y, x:x + 2] = CR(4)
-    a[2:12, 13] = GD(2)
+    for y, x in zip(range(1, 12), (11, 12, 13, 13, 14, 14, 14, 13, 13, 12, 11)):  # its brass meridian
+        a[y, x] = GD(3 if y < 6 else 2)
     a[12, 6:10], a[13, 5:11] = GD(3), GD(1)
-    for x, y in ((4, 21), (8, 21), (6, 18), (4, 32), (8, 32), (6, 29)):
-        draw(a, x, y, ["OOOO", "OjiO", "OihO", "OOOO"])
-    a[31, 7] = FR(3)
+    for x, y, w, tie in ((3, 21, 10, FR), (4, 18, 8, AZ), (3, 32, 9, SG), (4, 29, 8, FR)):  # rolled charts, tied
+        R(a, x, y, x + w - 1, y + 3, O)
+        a[y + 1, x + 1:x + w - 1], a[y + 2, x + 1:x + w - 1] = CR(4), CR(2)
+        a[y + 1:y + 3, x + w // 2] = tie(3)
     lying(a, 4, 42, 8, FR)
     lying(a, 4, 38, 7, SG)
     return a
@@ -286,8 +290,7 @@ def keepsake_shelf():
     spine(a, 3, 21, 27, LI, 4, 2)
     spine(a, 7, 22, 27, AZ)
     spine(a, 10, 21, 27, FR, 3, 3)
-    draw(a, 19, 22, ["..jjjj..", ".jiiiih.", "jiMiiihh", "jiiiihhh", ".hhhhhh."])  # letters, tied
-    a[21:28, 24] = FR(3)
+    draw(a, 19, 22, ["OOOOOOOOO", "OjjjNjjiO", "OhhhNhhhO", "OjjjNjjiO", "OhhhNhhhO", "OjjjNjjiO"])  # letters, tied
     jar(a, 34, 20, 5, 8, GD)
     jar(a, 41, 21, 4, 7, SG)
     lying(a, 4, 34, 11, SG)
@@ -371,7 +374,7 @@ def bird_perch():
     hb.lay(a, m)
     for x, y in m:  # lit on the left, bark in shade on the right
         if (x - 1, y) not in m:
-            a[y, x] = CR(2) if y % 9 < 6 else I("post", 3)
+            a[y, x] = CR(2) if y < 13 or 17 < y < 28 else I("post", 3)
         elif (x + 1, y) not in m and (x - 1, y) in m:
             a[y, x] = I("post", 1)
     # the nest in the right fork, two eggs in it
@@ -383,9 +386,10 @@ def bird_perch():
     a[27:30, 5] = K(1)
     rows(a, 30, [(1, 9), (1, 9), (2, 8), (3, 7)], AM, 2)
     a[30, 2:9] = GD(3)
-    # a brass bell and a ribbon
-    draw(a, 20, 24, ["..O..", ".OmO.", "OnmlO", "OnmlO", "OmllO", "OOOOO", "..k.."])
-    draw(a, 11, 36, ["PNO..", "OPNO.", "PO.PO", "NO.OO", "N...."])
+    # a small brass lantern hung from the right fork: it keeps the birds' corner lit after dark
+    a[21:24, 24] = O
+    draw(a, 20, 24, ["...OOO...", "..OnmlO..", ".OOOOOOO.", ".OqsssqO.", ".OqstsqO.", ".OrstsrO.", ".OqsssqO.", ".OOOOOOO.", "..OmllO..",
+                     "...OOO..."])
     # the box: boards, stones and moss heaped in it
     box(a, 3, 43, 28, 55, wood, 2)
     a[49, 4:28] = I("post", 1)
@@ -396,6 +400,7 @@ def bird_perch():
     egg(a, 22, 43, 5, 3.4, K, 2)
     egg(a, 16, 44, 5, 3, K, 3)
     draw(a, 11, 40, [".VV...", "VUUVV.", "UTUUTU"])
+    a[48, 6:26] = I("post", 2)  # the stones end at the box's rim
     return a
 
 
@@ -416,13 +421,15 @@ def toadstool(a, x, y, w, col):
 
 
 def toadstool_log():
+    """An old log by the way out: a toadstool grown on it, and the brass lantern she leaves burning for callers."""
     a = new(16, 24)
     rows(a, 14, [(2, 14), (1, 15), (0, 15), (0, 15), (0, 15), (0, 15), (0, 15), (0, 15), (1, 15), (2, 14)], lambda s: I("post", s), 1)
     egg(a, 3.5, 18.5, 3.6, 4.6, CR, 1)
     a[18:20, 3:5] = CR(0)
-    toadstool(a, 6, 0, 9, FR)
-    toadstool(a, 1, 6, 7, FR)
-    draw(a, 7, 9, ["....VV..", "..VUUUV.", ".VUTUUUT", "UTT.TTST"])
+    toadstool(a, 0, 5, 7, FR)
+    draw(a, 7, 1, ["...OOO...", "..O...O..", "..OOOOO..", ".OnnmmlO.", ".OOOOOOO.", ".OqsssqO.", ".OqstsqO.", ".OrsssrO.", ".OqrsrqO.",
+                   ".OOOOOOO.", ".OnmmllO.", ".OOOOOOO."])
+    draw(a, 9, 13, [".VV.VV.", "VUUTUUT", "T.T..T."])
     for x, y, n in ((8, 17, 5), (10, 20, 4)):
         a[y, x:x + n] = I("post", 0)
     return a
@@ -450,41 +457,25 @@ def rug_braided():
 
 
 # ---------------------------------------------------------------- the plant room
-def mound(a, cx, top, foot, w, dark, mid, light, flower=None, kind=0):
-    """A leafy herb: a clump with pointed tips on its outline and leaf strokes inside, spikes or heads on top."""
-    n = foot - top
-    prof = [.35, .55, .75, .9, 1, 1, 1, .95, .9, .85, .8, .8, .8, .8, .8, .8, .8, .8]
-    for j in range(n):
-        h = w / 2 * prof[min(j, len(prof) - 1)]
-        tip = (j + kind) % 3 == 0
-        p, q = round(cx - h) - tip, round(cx + h) + tip
-        a[top + j, p:q + 1] = mid
-        a[top + j, p] = a[top + j, q] = dark
-        if j > n * .55:
-            a[top + j, p + 1:q] = dark
-            for dx, dy in ((-.7, 0), (-.25, 2), (.2, 1), (.6, 3)):  # low leaves out of the shade
-                x = round(cx + dx * h)
-                if j - round(n * .55) in (dy, dy + 1):
-                    a[top + j, x:x + 2] = mid
-    for k, (dx, dy) in enumerate(((-.5, 3), (.05, 2), (.42, 4), (-.15, 5), (-.62, 6), (.62, 8), (.1, 8), (-.35, 10))):
-        x, y = round(cx + dx * w / 2), top + dy
-        if y < foot - 1:
-            a[y, x], a[y - 1, x], a[y - 1, x + (1 if k % 2 else -1)] = light, light, light
-    if flower:
-        for dx in ((-.55, .1, .6) if kind % 2 else (-.7, -.1, .45, .85)):
-            x = round(cx + dx * w / 2)
-            y = top - 1 + round(abs(dx) * 4)
-            if kind == 1:  # spikes
-                a[y - 5:y, x] = flower(3)
-                a[y - 4:y - 1, x + 1] = flower(2)
-                a[y - 5, x] = flower(4)
-                a[y:y + 2, x] = mid
-            else:
-                a[y, x:x + 2] = flower(4)
-                a[y + 1, x:x + 2] = flower(3)
+def clump(a, tops, x0, foot, dark, mid, light, lit):
+    """A plant's body: the top row of each column in `tops` (from x0), dark low down and between the shoots, and the
+    leaves of `lit` (x, y, lean) placed by hand, each a 3 px stroke with a lit tip."""
+    for i, top in enumerate(tops):
+        x = x0 + i
+        a[top:foot, x] = mid
+        a[top + (foot - top) * 3 // 5:foot, x] = dark
+        if i and tops[i - 1] < top - 1:
+            a[top:top + 3, x] = dark
+    leaves(a, lit, dark, mid, light)
 
 
-RT = ramp("root", 5)
+def frond(a, x, y, pts, dark, mid, light):
+    """An arching fern frond from (x, y): `pts` are its midrib's steps, leaflets hang from it in pairs."""
+    n = len(pts)
+    for k, (dx, dy) in enumerate(pts):
+        r = 0 if k in (0, n - 1) else 1 if k == 1 or k > n - 3 else 2
+        a[y + dy - (r > 1):y + dy + r + 1, x + dx] = mid if k % 2 else dark
+        a[y + dy - (r > 1), x + dx] = light
 
 
 def planter_long():
@@ -493,14 +484,42 @@ def planter_long():
     a = new(96, 40)
     for x0, x1, top in ((0, 33, 24), (33, 62, 22), (62, 95, 25)):
         R(a, x0 + 2, top - 1, x1 - 2, top + 1, SO(0))
-    mound(a, 7, 8, 26, 12, ND(1), ND(3), ND(5), RT, 1)
-    mound(a, 18, 12, 26, 11, SG(1), SG(2), SG(3), None, 2)
-    mound(a, 28, 9, 26, 10, ND(1), ND(3), ND(4), RT, 1)
-    mound(a, 40, 11, 24, 13, MO(1), LE(2), LE(3), GD, 2)
-    mound(a, 54, 13, 24, 13, CP(0), CP(1), CP(2), CR, 0)
-    mound(a, 69, 15, 27, 12, MO(1), MO(2), MO(3), None, 1)
-    # foxglove: two tall stems hung with bells that grow toward the foot
-    for x, y in ((77, 1), (85, 7)):
+    # lavender: a low grey green bush, its stems fanned out, a spike on each
+    clump(a, [22, 20, 18, 19, 17, 16, 18, 16, 17, 16, 18, 17, 19, 21], 0, 26, ND(1), ND(3), ND(5),
+          ((2, 23, -1), (5, 21, -1), (8, 23, 1), (10, 20, 1), (12, 24, 1)))
+    for x, y, lean in ((1, 9, -1), (4, 5, 0), (7, 2, 0), (10, 6, 0), (13, 8, 1)):
+        a[y + 6:19, x - lean] = ND(2)
+        a[y + 1:y + 6, x], a[y + 2:y + 7, x + 1] = RT(3), RT(2)
+        a[y:y + 2, x] = RT(4)
+        a[y + 4, x] = RT(4)
+    # sage: broad leaves that stand up like ears
+    clump(a, [23, 21, 21, 20, 21, 20, 20, 21, 20, 22], 14, 26, SG(0), SG(1), SG(2), ())
+    for x, y in ((14, 17), (22, 16), (18, 12), (16, 19), (20, 19)):
+        R(a, x, y, x + 2, y + 5, SG(2))
+        a[y - 1, x + 1], a[y + 6, x + 1] = SG(3), SG(1)
+        a[y:y + 4, x], a[y + 1:y + 6, x + 2] = SG(3), SG(1)
+    # a fern, arching over its neighbours
+    frond(a, 29, 24, ((0, 0), (0, -3), (-1, -6), (-2, -9), (-3, -11), (-4, -12), (-5, -12), (-6, -11)), CP(1), CP(2), CP(3))
+    frond(a, 29, 24, ((0, -1), (1, -4), (2, -7), (3, -9), (4, -10), (5, -10), (6, -9), (7, -7)), CP(1), CP(2), CP(3))
+    frond(a, 29, 24, ((0, -2), (0, -7), (1, -11), (1, -14), (2, -16), (3, -17), (4, -17)), CP(1), CP(2), CP(4))
+    frond(a, 28, 25, ((0, 0), (-2, -3), (-3, -4), (-4, -4), (-5, -3)), CP(0), CP(1), CP(3))
+    frond(a, 29, 25, ((1, -1), (2, -3), (3, -4), (4, -4)), CP(0), CP(1), CP(3))
+    # chamomile: feathery and uneven, daisies on thin stalks above it
+    clump(a, [22, 20, 19, 20, 18, 17, 19, 18, 16, 18, 19, 17, 19, 21, 22], 36, 24, MO(1), LE(2), LE(3),
+          ((38, 22, -1), (41, 20, 1), (45, 21, -1), (48, 22, 1)))
+    for x, y in ((37, 14), (41, 11), (45, 12), (49, 15)):
+        a[y + 2:20, x + 1] = LE(2)
+        a[y, x:x + 3] = a[y + 1, x:x + 3] = CR(4)
+        a[y + 1, x + 1], a[y + 2, x + 1] = GD(3), CR(2)
+    # thyme: a mat that creeps over the board
+    clump(a, [22, 21, 20, 20, 19, 20, 21, 20, 21, 22], 51, 24, CP(0), CP(1), CP(2), ((53, 22, -1), (56, 21, 1), (59, 23, 1)))
+    for x, y in ((53, 19), (56, 18), (59, 20)):
+        a[y, x:x + 2] = RT(4)
+    # marjoram: three rounded shoots of unlike height
+    clump(a, [24, 22, 20, 19, 19, 21, 18, 16, 15, 15, 17, 20, 18, 19, 22], 62, 27, MO(1), MO(2), MO(3),
+          ((64, 23, -1), (66, 21, 1), (69, 19, -1), (71, 18, 1), (74, 21, 1), (68, 24, 1)))
+    # foxglove: two tall stems hung with bells that grow toward the foot, over a rosette of long leaves
+    for x, y in ((78, 1), (85, 7)):
         a[y:26, x] = ND(2)
         a[y, x], a[y + 1, x - 1:x + 2] = RT(3), RT(4)
         for j, (b, w) in enumerate(((-2, 2), (1, 2), (-2, 2), (1, 3), (-3, 3), (1, 3))):
@@ -508,8 +527,11 @@ def planter_long():
             R(a, x + b, yy, x + b + w - 1, yy + 1, RT(4))
             a[yy + 1, x + b:x + b + w] = RT(3)
             a[yy, x + b] = RT(5)
-    mound(a, 81, 18, 27, 12, ND(1), ND(2), ND(4), None, 0)
-    toadstool(a, 87, 13, 7, AM)
+    for x, y, s, n in ((77, 24, -1, 5), (80, 23, 1, 6), (84, 24, -1, 5), (79, 25, -1, 4), (82, 25, 1, 5)):
+        for j in range(n):
+            a[y - j:y - j + 3, x + s * (j // 2)] = ND(2)
+            a[y - j, x + s * (j // 2)] = ND(4)
+    toadstool(a, 87, 16, 7, AM)
     for x0, x1, top, tone in ((0, 33, 25, 2), (34, 61, 23, 1), (62, 95, 26, 2)):
         box(a, x0, top, x1, 39, wood, tone)
         a[top + 1, x0 + 1:x1] = CR(2)
@@ -579,6 +601,18 @@ def rug_roll():
     return a
 
 
+def star_cushion():
+    """A floor cushion from the furniture corner, plum with a gold star."""
+    a = new(16, 16)
+    rows(a, 5, [(2, 13), (1, 14), (0, 15), (0, 15), (0, 15), (0, 15), (0, 15), (1, 14), (1, 14), (2, 13)], LI, 1)
+    a[6, 3:12] = a[7, 2:5] = LI(2)
+    a[12, 2:14], a[13, 3:13] = LI(0), LI(0)
+    draw(a, 5, 6, ["...n..", "..nn..", "nnnnmm", ".nnmm.", ".nmmm.", "nm..mm"])
+    for x in (0, 14):  # tassels
+        a[13:15, x:x + 2] = GD(2)
+    return a
+
+
 def potting_corner():
     """Stacked clay pots, a sack of leaf mould with a trowel in it, one seedling."""
     a = new(32, 32)
@@ -587,12 +621,12 @@ def potting_corner():
         a[y + 6, x + 1:x + w - 1] = AM(3)
     rows(a, 29, [(1, 14), (1, 14), (2, 13)], AM, 1)
     leaves(a, ((7, 9, -1), (9, 9, 1)), CP(1), CP(2), CP(4))
-    rows(a, 14, [(18, 28), (17, 29), (17, 30), (16, 30)] + [(16, 31)] * 9 + [(15, 31)] * 3 + [(16, 30)], TH, 3)
-    rows(a, 12, [(18, 28), (17, 29), (17, 29), (18, 28)], TH, 5)
+    rows(a, 14, [(19, 27), (18, 28), (18, 28), (17, 29), (17, 30)] + [(16, 30)] * 4 + [(16, 31)] * 5 + [(15, 31)] * 2 + [(16, 30)], CR, 2)
+    rows(a, 11, [(18, 24), (17, 28), (17, 29), (17, 29), (18, 28)], CR, 3)
     a[13:15, 19:28] = SO(0)
     a[13, 20:24] = SO(1)
     for x, y, n in ((19, 20, 4), (26, 19, 2), (22, 25, 5), (18, 27, 3)):
-        a[y, x:x + n] = TH(2)
+        a[y, x:x + n] = CR(1)
     draw(a, 21, 3, ["..OO", ".OqO", ".OrO", ".OqO", ".OdO", "OedO", "OedO", "OedO", "OecO", "OdcO"])
     return a
 
@@ -620,8 +654,8 @@ def book_table():
     candle(a, 24, 3, 4)
     draw(a, 6, 26, [".OOOOOO.OOOOOO.", "OjjjjjiOjjjjjiO", "OjhhhjiOjhhjjiO", "OjjjjjiOjMMjjiO", "OjhhjjiOjhhhjiO", "OjjjjjiOjjjjjiO",
                     "OCCCCCCOCCCCCCO", ".OOOOOOOOOOOOO."])
-    for x, y in ((22, 21), (2, 33), (23, 33)):  # spectacles
-        draw(a, x, y, ["nn.nn", "nEnEn", "nn.nn"])
+    for x, y in ((22, 21), (2, 32), (22, 32)):  # spectacles
+        draw(a, x, y, ["OOO.OOO", "OEkOkEO", "OOO.OOO"])
     draw(a, 24, 26, ["OOOO..", "OqpOO.", "OjiO.O", "OjiOO.", ".OO..."])
     return a
 
@@ -630,8 +664,9 @@ def cauldron():
     """The iron pot on three stones over embers: the green gold broth she tends, a ladle, a sprig, soft steam."""
     a = new(32, 48)
     # steam: two soft curls
-    for x, y in ((12, 5), (13, 4), (13, 3), (12, 2), (11, 1), (19, 9), (20, 8), (20, 7), (19, 6), (18, 5), (18, 4)):
-        a[y, x:x + 2] = LI(5)
+    for x, y in ((11, 9), (10, 8), (10, 7), (11, 6), (12, 5), (13, 4), (13, 3), (12, 2), (11, 1), (17, 11), (18, 10), (18, 9), (17, 8),
+                 (17, 7), (18, 6)):
+        a[y, x:x + 2] = LI(5 if y > 5 else 4)
     # the fire ring
     rows(a, 38, [(3, 28), (1, 30), (0, 31), (0, 31), (0, 31), (0, 31), (1, 30), (1, 30), (3, 28)], K, 1)
     R(a, 5, 38, 26, 43, I("trim", 0))
@@ -749,7 +784,7 @@ def bed_hermit():
     R(a, 4, 22, 27, 49, O)
     R(a, 5, 22, 26, 25, CR(3))
     a[22, 5:27], a[25, 5:27] = CR(4), CR(2)
-    patch = [(LI(1), LI(2), 1), (SG(1), SG(2), 0), (AZ(1), AZ(2), 2), (MO(1), MO(2), 0), (LI(1), LI(2), 2), (FR(1), FR(2), 0), (SG(1), SG(2), 1)]
+    patch = [(SG(1), SG(2), 0), (LI(1), LI(2), 1), (MO(1), MO(2), 0), (SG(0), SG(1), 0), (LI(0), LI(1), 0), (SG(1), SG(2), 0), (CR(1), CR(2), 0)]
     for r in range(4):
         y0, y1 = 26 + r * 6, 31 + r * 6
         for c in range(4):
@@ -777,7 +812,6 @@ def night_table():
     a = new(32, 32)
     for x in (4, 24):
         box(a, x, 20, x + 3, 31, wood, 1)
-    box(a, 14, 21, 17, 29, wood, 1)
     R(a, 7, 26, 24, 27, I("post", 1))
     a[25, 7:25], a[28, 7:25] = O, O
     rows(a, 10, [(4, 27), (2, 29), (1, 30), (0, 31), (0, 31), (0, 31), (0, 31), (1, 30), (2, 29), (3, 28), (3, 28), (5, 26)],
@@ -804,14 +838,14 @@ PIECES = {
     "window": window, "window-night": lambda: window(True), "herb-string": herb_string, "herb-string-b": herb_string_b,
     "jar-shelf": jar_shelf, "tall-shelf": tall_shelf, "hermit-counter": hermit_counter, "bird-perch": bird_perch,
     "toadstool-log": toadstool_log, "rug-braided": rug_braided, "planter-long": planter_long, "stone-basin": stone_basin,
-    "stand-wizard": stand_wizard, "rug-roll": rug_roll, "potting-corner": potting_corner, "book-shelf-low": book_shelf_low,
+    "stand-wizard": stand_wizard, "rug-roll": rug_roll, "star-cushion": star_cushion, "potting-corner": potting_corner, "book-shelf-low": book_shelf_low,
     "scroll-shelf": scroll_shelf, "book-table": book_table, "cauldron": cauldron, "hermit-stove": hermit_stove,
     "loose-pages": loose_pages, "bed-hermit": bed_hermit, "keepsake-shelf": keepsake_shelf, "night-table": night_table,
     "book-pile": book_pile,
 }
 
 # wizard core set pieces (`art-source/furniture/wizard/`) the plan places, packed with the set by `export.py wizard`
-CORE = ["wizard-wall-lamp-0", "wizard-wall-lamp-0-lit", "glass-orb-lamp-0", "glass-orb-lamp-0-lit", "starry-chair-0"]
+CORE = ["wizard-wall-lamp-0", "wizard-wall-lamp-0-lit", "glass-orb-lamp-0", "glass-orb-lamp-0-lit"]
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or PIECES:

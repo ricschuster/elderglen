@@ -6,6 +6,7 @@ import {
   pieceKey,
   roomsOf,
   windowBuiltins,
+  windowPatchRect,
 } from "../src/core/interior-rooms";
 import { layersAtTier, type TiledMapJson } from "../src/core/map";
 import { pieceClass } from "../src/core/room-pieces";
@@ -66,6 +67,12 @@ describe("the hermit's tower (note 142 N4b)", () => {
     const wins = windowBuiltins(plan);
     expect(wins.map((v) => v.foot).sort((a, b) => a - b)).toEqual([2, 12]);
     expect(size.has("int-wizard-window-night")).toBe(true);
+  });
+
+  it("lets the study's daylight fall past the bookcase under the window (N4c)", () => {
+    const study = windowBuiltins(plan).find((v) => v.foot === 12)!;
+    const shelf = plan.builtins.find(([n]) => n === "book-shelf-low")!;
+    expect(windowPatchRect(study, 24, 16).y).toBe((shelf[2] + 1) * 16);
   });
 
   it("lights every room after dark", () => {

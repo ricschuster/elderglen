@@ -275,12 +275,14 @@
       "pools": {
         "cauldron": { "radius": 6, "dx": 0.5, "dy": -0.5 },
         "hermit-stove": { "radius": 4, "dx": 0.5, "dy": -0.5 },
-        "hermit-counter": { "radius": 5, "dx": 2.3, "dy": -1.2 },
-        "tall-shelf": { "radius": 3, "dx": 0, "dy": -2 },
-        "book-table": { "radius": 3, "dx": 1.1, "dy": -2 },
-        "night-table": { "radius": 3, "dx": -0.2, "dy": -1 },
-        "keepsake-shelf": { "radius": 4, "dx": 1.6, "dy": -1.5 },
-        "book-pile": { "radius": 2, "dx": 0, "dy": -0.8 }
+        "hermit-counter": { "radius": 7, "dx": 2.3, "dy": -1.2 },
+        "tall-shelf": { "radius": 4, "dx": 0, "dy": -2 },
+        "book-table": { "radius": 5, "dx": 1.1, "dy": -2 },
+        "night-table": { "radius": 5, "dx": -0.2, "dy": -1 },
+        "keepsake-shelf": { "radius": 5, "dx": 1.6, "dy": -1.5 },
+        "book-pile": { "radius": 4, "dx": 0, "dy": -0.8 },
+        "bird-perch": { "radius": 5, "dx": 1, "dy": -1.2 },
+        "toadstool-log": { "radius": 6, "dx": 0.3, "dy": -0.5 }
       },
       "looks": {},
       "blocks": [],
@@ -2164,7 +2166,7 @@
         ["rug-braided", 12, 30],
         ["loose-pages", 14, 18],
         ["window", 15.75, 2, -1],
-        ["window", 14, 12, 16],
+        ["window", 14, 12, 16, 0, 1],
         ["wizard-wall-lamp-0", 20.25, 2, -1],
         ["wizard-wall-lamp-0", 15.5, 11, -7],
         ["wizard-wall-lamp-0", 18.25, 23, -5],
@@ -2188,8 +2190,8 @@
         ["bird-perch", 18, 28],
         ["glass-orb-lamp-0", 1, 29],
         ["stand-wizard", 2, 29],
-        ["starry-chair-0", 1, 30],
-        ["rug-roll", 2, 30],
+        ["rug-roll", 1, 30],
+        ["star-cushion", 2, 30],
         ["potting-corner", 6, 30],
         ["toadstool-log", 10, 30]
       ]

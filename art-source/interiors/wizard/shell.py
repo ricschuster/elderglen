@@ -33,7 +33,9 @@ K, WO, CR, MO, SG, AZ, PO, LI, LE, GD, SO = (ramp(n, t) for n, t in (
     ("meadow", 7), ("gold", 4), ("soil", 4)))
 
 # centre x, half width, the wall foot (centre y, rise), the front edge (centre y, drop)
-ROOMS = {"bed": (280, 72, 83, 36, 126, 34), "study": (264, 88, 247, 40, 298, 38), "hall": (232, 88, 423, 40, 474, 38)}
+ROOMS = {"bed": (280, 72, 83, 36, 126, 35), "study": (264, 88, 247, 40, 298, 39), "hall": (232, 88, 423, 40, 474, 39)}
+# the front edges are squarer than an ellipse, so that no walkable tile's lower corner lies on the wall top (N4c)
+SQUARE = 2.6
 # passages: x0, y0, x1, y1 (exclusive), the room whose back wall they pierce
 STAIRS = {"study": (272, 154, 304, 212), "hall": (240, 330, 272, 388)}
 PLANT = (16, 400, 128, 496)
@@ -58,9 +60,15 @@ def foot(room, x):
     return None if e is None else round(ROOMS[room][2] - ROOMS[room][3] * e)
 
 
+def bulge(t):
+    """How far the front edge stands out at `t` (-1 to 1 across the room)."""
+    return max(0, 1 - abs(t) ** SQUARE) ** (1 / SQUARE)
+
+
 def front(room, x):
-    e = half(room, x)
-    return None if e is None else round(ROOMS[room][4] + ROOMS[room][5] * e)
+    cx, h, _, _, y1, r1 = ROOMS[room]
+    t = (x + .5 - cx) / h
+    return None if abs(t) >= 1 else round(y1 + r1 * bulge(t))
 
 
 # ---------------------------------------------------------------- walls
@@ -73,7 +81,7 @@ TONES = [3, 3, 2, 3, 4, 3, 3, 2, 3, 3, 4, 2, 3, 3, 3, 2, 4, 3]
 
 
 # where each course gives out as the wall turns edge on
-EDGE = [.03, -.03, .02, -.05, .01, -.02, .03]
+EDGE = [.01, -.015, .012, -.02, .005, -.01, .015]
 
 
 def joints(h, course, start):
@@ -104,16 +112,14 @@ def wall(a, room):
         tone = TONES[(k[0] * 7 + k[1] * 5) % len(TONES)]
         if t < -.62 or t > .9:
             tone -= 1
-        if t < -.9:
-            tone -= 1
-        col = K(max(tone, 1))
+        col = K(max(tone, 2))
         up, lf = own.get((x, v - 1)), own.get((x - 1, v))
         dn, rt = own.get((x, v + 1)), own.get((x + 1, v))
-        if up != k and up is not None or (lf != k and lf is not None and abs(t) < .8):
+        if up != k and up is not None or (lf != k and lf is not None and abs(t) < .8) and t > -.9:
             col = LI(4) if tone >= 4 else K(tone + 1)
-        if dn != k and dn is not None or rt != k and rt is not None:
+        if dn != k and dn is not None or rt != k and rt is not None and abs(t) < .93:
             col = K(1)
-        if abs(t) > .9 + EDGE[k[0]] and v < FACE - 2:  # the wall turns edge on: no courses to be read there
+        if abs(t) > .965 + EDGE[k[0]] and v < FACE - 2:  # the last stones turn edge on: a line of shade
             col = K(1) if t < 0 else K(2)
         if v < RIM + 4:
             col = K(1) if v < RIM + 2 or col == K(1) else ds.step_down(col)  # the shade under the wall top
@@ -176,7 +182,7 @@ def inner(room):
     ys, xs = np.nonzero(m)
     edge = [(x, y) for x in range(cx - h - 1, cx + h + 1) for y in
             ((foot(room, x) - 1, front(room, x)) if foot(room, x) is not None else (ROOMS[room][2], ROOMS[room][4]))]
-    edge += [(x, y) for x in (cx - h - 1, cx + h) for y in range(ROOMS[room][2], ROOMS[room][4])]
+    edge += [(x, y) for x in (cx - h - 1, cx + h) for y in range(ROOMS[room][2], front(room, cx - h) + 1)]
     ex, ey = np.array(edge).T
     d = np.zeros((H, W))
     d[ys, xs] = np.sqrt(((xs[:, None] - ex) ** 2 + (ys[:, None] - ey) ** 2).min(1))
@@ -192,7 +198,7 @@ def reach(room, x, y):
         t = (lo + hi) / 2
         u, v = dx / t / h, cy + dy / t
         e = math.sqrt(max(0, 1 - u * u))
-        lo, hi = (lo, t) if abs(u) < 1 and y0 - r0 * e <= v <= y1 + r1 * e else (t, hi)
+        lo, hi = (lo, t) if abs(u) < 1 and y0 - r0 * e <= v <= y1 + r1 * bulge(u) else (t, hi)
     return hi
 
 
@@ -271,36 +277,99 @@ def study_floor(a):
         a[y, x + 1] = PO(2)
 
 
-# the rings of the bedroom's rug from the wall inward: colour, and the colour of its braid
-BRAID = [(SG(0), SG(1)), (LI(1), LI(2)), (SG(1), SG(2)), (SG(1), SG(2)), (SG(1), SG(2)), (LI(0), LI(1)), (SG(1), SG(2)), (SG(1), SG(2)),
-         (SG(1), SG(2)), (SG(1), SG(2)), (SG(1), SG(2)), (SG(1), SG(2))]
+# the bedroom's boards: the top row of each and its butt joints
+LOFT = [(40, (262, 312)), (62, (236, 298)), (72, (270, 326)), (83, (222, 290)), (92, (250, 316)), (103, (232, 334)), (113, (268,)),
+        (122, (218, 330)), (133, (246, 306)), (142, (276,)), (170, ())]
+# the rings of its rug from the edge inward: colour, and the colour of its braid
+BRAID = [(LI(1), LI(2)), (SG(1), SG(2)), (SG(2), SG(3)), (SG(1), SG(2)), (LI(1), LI(2)), (SG(1), SG(2)), (SG(1), SG(2)), (SG(1), SG(2))]
+RUG = (279, 117, 44, 26)  # centre and half sizes
 MOON = ["..cccc.", ".ccc...", "ccc....", "ccc....", "ccb....", "ccb....", "bcc....", ".bcc..c", "..bbcb."]
-STARS = [(262, 95), (301, 92), (309, 113), (253, 116), (285, 126), (278, 84), (328, 102), (234, 103)]
+STARS = [(261, 107), (296, 107), (293, 128), (263, 127)]
 
 
 def bed_floor(a):
-    """The bedroom's own covering: one round braided rug, wall to wall, night green, with a small moon among stars."""
+    """The bedroom: boards inside a curb of stone, and before the bed a round braided rug, night green in a plum
+    edge, with a small moon among stars."""
     d, m = inner("bed")
-    cx, cy = 280, 105
+    own, ring = {}, {}
     for y, x in zip(*np.nonzero(m)):
-        q = d[y, x]
-        if q <= 6:
-            a[y, x] = WO(3) if q < 5 else K(1)
-            continue
-        ring, into = divmod((1 - reach("bed", x, y)) * 60 - 5, 5)
-        ring = max(ring, 0)
-        base, braid = BRAID[min(int(ring), len(BRAID) - 1)]
-        turn = math.atan2((y - cy) * 1.3, x - cx) * (66 - 5 * ring) / 5
-        a[y, x] = SG(0) if into >= 4 else base
-        if 1 <= into < 3 and (turn + into * .45) % 2.1 < .42 and ring < 10:
-            a[y, x] = braid
+        x, y = int(x), int(y)
+        if d[y, x] <= 7:
+            ring[x, y] = (9, ring_joint("bed", x, y, 1, 23, .02))
+        else:
+            r = max(i for i, (q, _) in enumerate(LOFT) if y >= q)
+            own[x, y] = (r, sum(x >= j for j in LOFT[r][1]))
+    lay(a, edged(own, lambda k: (1, 0, 1, 1, 2, 1, 0, 1, 1)[(k[0] * 5 + k[1] * 2) % 9], CR(2), I("post", 3), PO(2), PO(1)))
+    lay(a, edged(ring, lambda k: (1, 2, 1, 0, 1, 1, 1)[k[1] % 7], WO(4), WO(3), WO(2), K(1)))
+    for x, y in ring:
+        if any((x + i, y + j) in own for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            a[y, x] = K(0)
+    for x, y, n in ((224, 118, 9), (236, 146, 12), (304, 147, 10), (330, 128, 7), (323, 76, 9), (262, 78, 8)):
+        a[y, x:x + n] = PO(2)
+        a[y + 1, x + n - 3:x + n + 2] = PO(2)
+    cx, cy, rx, ry = RUG
+    for y in range(cy - ry, cy + ry + 2):
+        for x in range(cx - rx, cx + rx):
+            e = math.hypot((x + .5 - cx) / rx, (y + .5 - cy) / ry)
+            if e > 1:
+                if math.hypot((x + .5 - cx) / rx, (y - 1.5 - cy) / ry) <= 1:
+                    a[y, x] = ds.step_down(a[y, x])  # its thickness on the boards
+                continue
+            ring_, into = divmod((1 - e) * 36, 4.5)
+            n = min(int(ring_), len(BRAID) - 1)
+            base, braid = BRAID[n]
+            turn = math.atan2((y - cy) * rx / ry, x - cx) * (46 - 5.7 * n) / 5
+            a[y, x] = O if e > .975 else (LI(0) if base in (LI(1), LI(2)) else SG(0)) if into >= 3.7 else base
+            if .6 <= into < 3 and (turn + into * .45) % 2 < .5 and n < 7:
+                a[y, x] = braid
     for x, y in STARS:
         a[y - 1:y + 2, x] = a[y, x - 1:x + 2] = CR(2)
         a[y, x] = CR(4)
     for j, r in enumerate(MOON):
         for i, ch in enumerate(r):
             if ch != ".":
-                a[cy - 4 + j, cx - 2 + i] = CR(4 if ch == "c" else 2)
+                a[cy - 4 + j, cx - 3 + i] = CR(4 if ch == "c" else 2)
+
+
+# her birds' mat of plaited rushes round the perch's box, and what they drop on it: centre and half sizes
+MAT = (298, 461, 29, 14)
+FEATHER = ["....ll", "..lllm", ".lllmm", ".llmm.", ".lmm..", "d....."]
+
+
+def bird_corner(a, on):
+    cx, cy, rx, ry = MAT
+    for y in range(cy - ry, cy + ry + 1):
+        for x in range(cx - rx, cx + rx):
+            if not on[y, x]:
+                continue
+            e = math.hypot((x + .5 - cx) / rx, (y + .5 - cy) / ry)
+            if e > 1:
+                if math.hypot((x + .5 - cx) / rx, (y - .5 - cy) / ry) <= 1:
+                    a[y, x] = ds.step_down(a[y, x])
+                continue
+            r, into = divmod((1 - e) * 24, 4)
+            turn = math.atan2((y - cy) * rx / ry, x - cx) * (31 - 5 * r) / 4
+            a[y, x] = PO(1) if e > .93 else PO(2) if into >= 3 else CR(2) if (turn + r * .7) % 3 < 1.6 else PO(3)
+    for x, y, c in ((266, 442, (WO(5), LI(4), K(2))), (280, 471, (AZ(3), AZ(2), AZ(1)))):
+        for j, row in enumerate(FEATHER):
+            for i, ch in enumerate(row):
+                if ch != ".":
+                    a[y + j, x + i] = c["lmd".index(ch)]
+    for x, y in ((272, 463), (276, 459), (279, 465), (298, 473), (303, 471), (308, 474)):  # spilled husks
+        a[y, x:x + 2] = CR(3)
+        a[y + 1, x:x + 2] = PO(1)
+
+
+# the shade each case throws to its right, on the wall and on the floor: x, top, foot row (exclusive)
+SHADES = [(224, 366, 400), (287, 368, 400), (256, 200, 224), (319, 180, 224), (320, 43, 64)]
+
+
+def shades(a, on):
+    for x, top, bottom in SHADES:
+        for y in range(top, bottom):
+            for i in range(4 if y > top + 2 else 2):
+                if on[y, x + i]:
+                    a[y, x + i] = ds.step_down(a[y, x + i])
 
 
 def plant_floor(a):
@@ -349,9 +418,9 @@ MOSS = [(152, 402, 5, 4), (160, 394, 6, 3), (209, 379, 6, 3), (199, 381, 4, 2), 
         (118, 390, 6, 2), (150, 484, 5, 3), (158, 490, 4, 2), (308, 487, 5, 3), (20, 490, 4, 3), (123, 407, 3, 3),
         (214, 536, 4, 2), (236, 519, 3, 3)]
 # cushions on the wall tops
-TOPS = [(140, 380, 6, 3), (147, 372, 4, 3), (322, 392, 4, 5), (322, 499, 5, 3), (314, 505, 5, 3), (150, 501, 6, 3), (11, 430, 3, 8),
-        (12, 444, 3, 4), (40, 499, 9, 3), (52, 500, 5, 2), (300, 344, 7, 3), (354, 214, 4, 6), (172, 300, 4, 7), (178, 312, 4, 3),
-        (203, 90, 3, 5), (344, 146, 5, 3), (96, 355, 8, 3), (108, 356, 5, 2), (243, 524, 3, 6), (356, 292, 3, 5)]
+TOPS = [(140, 380, 6, 3), (147, 372, 4, 3), (322, 392, 4, 5), (323, 503, 4, 4), (315, 509, 5, 3), (150, 507, 6, 3), (11, 430, 3, 8),
+        (12, 444, 3, 4), (40, 499, 9, 3), (52, 500, 5, 2), (300, 344, 7, 3), (354, 214, 4, 6), (172, 300, 4, 7), (177, 320, 4, 3),
+        (203, 90, 3, 5), (346, 152, 5, 3), (96, 355, 8, 3), (108, 356, 5, 2), (243, 524, 3, 6), (356, 292, 3, 5)]
 
 
 def cushions(a, spots, on):
@@ -409,6 +478,8 @@ def tower():
         a[y:y + 16, j] = K(1)
         a[y + 1:y + 15, j + 1] = WO(4)
     cushions(a, MOSS, ins)
+    bird_corner(a, floor)
+    shades(a, ins)
     # contact shade along every wall
     near = distance(~floor)
     for y, x in zip(*np.nonzero(floor)):
