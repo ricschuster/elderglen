@@ -109,3 +109,32 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   the aisle exceptions (by `V0_INSERTS`). The rest uses marker names and moved with the maps.
 - Saves: no conversion. Nothing can be placed in these maps, and a resume position falls back to
   the door if its tile is now blocked (`resumeAt`).
+- **N2a, the farm building set (2026-12-21), structure pass:** `art-source/interiors/farm/seed.py`
+  writes 37 PNGs and `set-sheet.png`; `art-source/interiors/keyframe_farm.py` writes
+  `art-source/build/review/n2a-keyframe-barn.png` (the tier 1 barn and the tier 0 coop from the map
+  JSON, beside the approved farm house and outsides). Art source only, nothing in game.
+  - **What the map means:** the `bench-*` markers are the feeding bench (6 places in the barn, 4 in
+    the coop) on the back wall's bottom row. The short inner wall in the barn (row 9, columns 1 to
+    4, and the single cell at 4, 11) is the stall wing, cosmetic only (note 68, SC-69).
+  - **Tiles:** `face-plain-0`, `-plain-1`, `-post`, `-brace-left`, `-brace-right`, `-window`,
+    `-patch` (16 by 48: limewashed cob, a fieldstone footing, a heavy tie beam); `cobble-a` to
+    `cobble-e` (48 by 48); `straw-0` to `straw-2`, `straw-few`, `straw-bed` (overlays); `doorway`;
+    `trough-left`, `-mid`, `-right` and the lower `trough-low-*` for the coop, each empty and
+    `-hay`; `hopper` (16 by 48), `hay-store` (32 by 48); `partition-mid`, `-end`, `-post`;
+    `nest-boxes` and `perch` (32 by 32, coop only). Wall tops, the rim rule and `void` are the
+    human set's.
+  - **Join rule:** all cobble blocks share the same plain stones round their edge and wrap, so any
+    block joins any other; the seed stops if the outer 4 px of two blocks differ. The key frame
+    picks blocks so that no two neighbours are the same.
+  - **Judgement calls:** the stall walls are oak boarding standing on the floor, not cob, so the
+    picker must treat those five cells as floor with a partition on top. The game keeps no hay
+    per bench (only `fed` per animal), so the number of filled places must come from the animals
+    fed that day. The hopper belongs there only once a silo stands (note 23). Every fixture stands
+    on the wall's bottom row, so no walkable tile changes. A post keeps both its braces inside
+    one tier's columns, so no tier cuts a brace. The heater and the incubator have no picture yet.
+  - **For the shape pass:** the footing is two even courses of blocks (make it fieldstone, as
+    outside); the cobbles are even in size and a little cool beside the farm house flags; the tan
+    stones cluster mid block; packed hay in the trough and crib is noise (give it locks and a lit
+    top); `straw-few` reads as a twig and its repeats show; the hopper's chute is blue green;
+    beam, posts and braces are straight bars (adze marks, joints); the boards of the partition
+    are darker than the other oak; the barn's right side is bare at tier 2.
