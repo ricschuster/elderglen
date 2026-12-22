@@ -232,3 +232,27 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     chest body, straps and lock, counter front and scales; scale, light, outline and palette. No piece
     sits too close to Stardew's (from general knowledge, not checked); only the settled ladder place,
     back wall left, is shared with its Fish Shop.
+- **N2d, the farm set's hand round after the N2c review (2026-12-21):** drawn by
+  `art-source/interiors/farm/hand_farm.py`, placements in `keyframe_farm.py`. Art source only; sizes,
+  old names and maps unchanged. New pieces: `trough-mid-hay-b` and `trough-low-mid-hay-b`. Review
+  images: `art-source/build/review/n2d-keyframe-barn.png` and `n2d-before-after.png`.
+  1. **Done:** no dirt gap on the shared ring of the cobbles, joints 1 px; the join check passes.
+  2. **Done, still weak:** `nest-boxes` has round top corners, a lip and hay hollows; at 1x the dark
+     openings still read more as holes than as nests.
+  3. **Changed:** the whole brace runs 6 px higher, so its end leaves the beam in one stepped line.
+     Capping it where it was left a knee or a square block.
+  4. **Done:** a second hay store (barn, columns 21 and 22), second nest boxes and perch with straw
+     (coop). Nothing collided, so no column moved.
+  5. **Done:** coop windows at column 5 from tier 1 and column 15 at tier 2.
+  6. **Done:** `partition-post` in line with `partition-end`.
+  7. **Done:** two middles used in turn, an uneven crest over the back edge, no notches.
+  8. **Done:** three poles stepped on slanted rails.
+  9. **Done:** two calm courses of long stones, no black.
+  10. **Done:** stone hopper bands.
+  11. **Changed:** sill and window up 2 px, the top frame one row thinner so it clears the beam.
+  12. **Done:** the coop's patch is gone.
+  13. **Done:** the bump is on `plain-0` only.
+  14. **Done:** the hay store holds a few large clumps lit from the upper left.
+  15. **Done:** longer stalks on `straw-2` and `straw-few` (`straw-bed` is unchanged).
+  16. **Done in the key frame:** one shadow under the whole trough run. The later game package needs
+      the same, and must alternate the two hay middles.
