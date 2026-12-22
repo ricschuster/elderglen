@@ -480,3 +480,27 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   - Aisle exceptions for the three maps; one rock step in Maren's room has a single wall row above it.
   - Saves: no conversion. Nothing can be placed in these maps, and a resume position falls back to
     the door if its tile is now blocked (`resumeAt`).
+- **N4b, the hermit's tower inside (2026-12-22):** map `hermit-tower` draws with a new set, `wizard`; map,
+  collision, spots and `stage` layer unchanged. Seen in the browser by day and night. Not yet reviewed. Review:
+  `art-source/build/review/n4b-tower.png` (`review_n4b.py`: 3x beside the forge and the outside, 1x, a stand in for
+  night, every piece at 4x) and `n4b-tower-ingame.png`.
+  - **Shell** (`wizard/shell.py`): one picture of the whole map, `tower-shell` 368x576, since no cell rule can follow a
+    round wall. Each round room is a pair of half ellipses through the steps of its tiles. Its back wall is the inside
+    of a cylinder: a curved foot, tilted courses, stones that narrow toward the sides, moss in the joints. The two
+    doorways between rooms are stone steps up. A plan in `interior-rooms.json` may name such a `shell`; `paintRooms`
+    then composes no cells.
+  - **Floors:** the hall's flags lie in rings, the study has weathered boards cut round in a ring of stone, the plant
+    room sunk flags on earth. The bedroom's own covering is a round braided rug, wall to wall, with a small moon and stars.
+  - **Pieces** (`wizard/hand_tower.py`, packed by `export.py wizard`, no other set touched): hall `jar-shelf` 48x48,
+    `tall-shelf` 16x48, `hermit-counter` 64x32, `bird-perch` 32x56, `toadstool-log` 16x24, `rug-braided` 64x32; plant room
+    `planter-long` 96x40, `stone-basin`, `potting-corner` 32x32, `stand-wizard` 16x32, `rug-roll` 16x16; study
+    `book-shelf-low` 48x32, `scroll-shelf` 16x48, `book-table`, `cauldron`, `hermit-stove` 32x48, `loose-pages` 16x16;
+    bedroom `bed-hermit` 32x56, `keepsake-shelf` 48x40 (her hat on top), `night-table` 32x32, `book-pile` 16x24. Hung:
+    `window` 24x24 with its night picture, `herb-string` 48x20 and `herb-string-b` 32x20.
+  - **Reused:** the core set's wall lamp (four), glass orb lamp and starry chair; the last two stand in the furniture corner.
+  - **Light:** the lamps, the cauldron, the stove and every painted candle, by `pools`.
+  - **Judgement calls:** round windows only in the study and the bedroom, as the outside shows none on the ground floor.
+    The perch holds a nest and a seed cup but no bird (living animals are sprites). The covering takes the place of the
+    plan's bedroom rug. The name tags of the counter and the stand hide, as F1 does.
+  - **Open:** the gate to the bedroom shows no leaf, as in the forge. Where the curve cuts a tile, feet can stand up to
+    5 px over the wall's foot or stop up to 10 px short of it.
