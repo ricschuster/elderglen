@@ -23,7 +23,7 @@ ROOMS = {
     "maren": ("mine-room", "int-dwarf-", "dwarf/hand_maren.py", [("human", 9, 8), ("brimmer", 5, 7), ("maren", 3, 4)],
               [(120, 40, 34), (24, 136, 90), (200, 120, 90)], "n3g-maren.png"),
     "tent": ("quarry-tent", "int-tent-", "tent/hand_tent.py", [("human", 7, 5), ("brimmer", 4, 8), ("marl", 4, 5)],
-             [(96, 44, 90)], "n6b-tent.png"),
+             [(96, 56, 128)], "n6b-tent.png"),
 }
 
 
@@ -54,8 +54,12 @@ def main():
     v3a = b.mod("rv3a", os.path.join(b.BR, "review_v3a.py"))
     pics = v3a.load_v2().pictures()
     pics.update({pre + n: b.indexed(os.path.join(os.path.dirname(hand.__file__), n + ".png")) for n in hand.NAMES})
-    v3a.MAPS = [room, "mine", "forge"]
+    v3a.MAPS = ["mine", "forge", *([room] if which == "maren" else [])]
     data = v3a.dumps()
+    if which == "tent":  # one shell picture, no cells to dump
+        plan = json.load(open(os.path.join(b.ROOT, "src", "content", "interior-rooms.json")))["maps"][room]
+        data[room] = {"width": 12, "height": 13, "cells": {}, "builtins": [[plan["shell"], 0, 12], *plan["builtins"]]}
+        pics[pre + "rim"] = pics["int-dwarf-rim"]
 
     def compose(m, prefix="int-dwarf-"):
         b.PRE = prefix
