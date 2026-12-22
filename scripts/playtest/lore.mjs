@@ -90,7 +90,7 @@ else {
 const beside = {
   "carve-well": [67, 69, "up"],
   "carve-plaque": [24, 3, "up"],
-  "carve-milestone": [72, 47, "up"],
+  "carve-milestone": [72, 46, "up"],
   "carve-deep": [3, 1, "up"],
 };
 for (const [id, [x, y, facing]] of Object.entries(beside)) {
