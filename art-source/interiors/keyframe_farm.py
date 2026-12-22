@@ -42,7 +42,7 @@ STALL = {"barn": {(1, 9): "mid", (2, 9): "mid", (3, 9): "mid", (4, 9): "end", (4
 STRIPS = {  # a post and its two braces stay inside one tier's columns; no window in a corner
     "barn": {6: "window", 10: "brace-left", 11: "post", 12: "brace-right", 13: "patch",
              14: "window", 16: "brace-left", 17: "post", 18: "brace-right"},
-    "coop": {10: "brace-left", 11: "post", 12: "brace-right",
+    "coop": {9: "brace-left", 10: "post", 11: "brace-right",  # clear of the incubator at 12 (N2g)
              16: "brace-left", 17: "post", 18: "brace-right"},
 }
 # The coop's windows come with its tiers (the tier 0 outside has none, note 136 W).
@@ -56,7 +56,7 @@ def strips(name, tier):
 
 # Fixtures against the back wall: piece, left column (foot on the wall's bottom row), first tier.
 AGAINST = {"barn": [("hay-store", 1, 0), ("hopper", 9, 0), ("hay-store", 21, 2)],
-           "coop": [("perch", 1, 0), ("hopper", 7, 0), ("nest-boxes", 8, 0),
+           "coop": [("perch", 1, 0), ("hopper", 7, 0), ("nest-boxes", 8, 0), ("incubator", 12, 1),
                     ("nest-boxes", 13, 2), ("perch", 19, 2)]}
 STRAW = {"barn": [("straw-bed", 1, 10), ("straw-0", 12, 4), ("straw-1", 6, 7),
                   ("straw-2", 16, 9), ("straw-few", 9, 5), ("straw-few", 3, 6),

@@ -43,9 +43,9 @@
       "bench": "coop-bench",
       "low": true,
       "strips": {
-        "10": "brace-left",
-        "11": "post",
-        "12": "brace-right",
+        "9": "brace-left",
+        "10": "post",
+        "11": "brace-right",
         "16": "brace-left",
         "17": "post",
         "18": "brace-right"
@@ -56,6 +56,7 @@
         { "piece": "perch", "x": 1, "tier": 0 },
         { "piece": "hopper", "x": 7, "tier": 0, "silo": true },
         { "piece": "nest-boxes", "x": 8, "tier": 0 },
+        { "piece": "incubator", "x": 12, "tier": 1 },
         { "piece": "nest-boxes", "x": 13, "tier": 2 },
         { "piece": "perch", "x": 19, "tier": 2, "flip": true }
       ],

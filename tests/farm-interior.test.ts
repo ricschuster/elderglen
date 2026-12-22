@@ -68,7 +68,10 @@ describe("barn and coop inside (note 142 N2f)", () => {
           }
         const plan = farmPlan(id)!;
         keys.push(...farmStraw(plan, tier).map((s) => s.key));
-        keys.push(...farmFixtures(plan, tier, true, 2).map((f) => f.key));
+        for (const egg of [false, true])
+          keys.push(
+            ...farmFixtures(plan, tier, true, 2, egg).map((f) => f.key),
+          );
         for (const filled of [0, 2, 6])
           keys.push(
             ...troughRun(benches(id), filled, plan.low).map((t) => t.key),
@@ -92,8 +95,8 @@ describe("barn and coop inside (note 142 N2f)", () => {
 
   it("picks coop tier 2 as the key frame composes it", () => {
     expect(faces("coop", 2, 1, 19)).toBe(
-      "plain-1 plain-0 plain-1 plain-0 window plain-0 plain-1 plain-0 plain-1 " +
-        "brace-left post brace-right plain-1 plain-0 window brace-left post brace-right plain-1",
+      "plain-1 plain-0 plain-1 plain-0 window plain-0 plain-1 plain-0 " +
+        "brace-left post brace-right plain-0 plain-1 plain-0 window brace-left post brace-right plain-1",
     );
     expect(shellOf("coop", 2).pick(7, 4)!.base).toBe(
       `int-farm-${cobblePiece(7, 4)}`,
@@ -133,6 +136,27 @@ describe("barn and coop inside (note 142 N2f)", () => {
       f.key.endsWith("perch"),
     );
     expect(perches.map((f) => f.flip)).toEqual([false, true]);
+  });
+
+  it("stands the incubator on its tile from the big coop, with an egg's own picture", () => {
+    const plan = farmPlan("coop")!;
+    const at = (tier: number, egg: boolean) =>
+      farmFixtures(plan, tier, false, 2, egg).filter((f) =>
+        f.key.includes("incubator"),
+      );
+    expect(at(0, true)).toEqual([]);
+    expect(ART.has("int-farm-incubator")).toBe(true);
+    expect(ART.has("int-farm-incubator-egg")).toBe(true);
+    for (const tier of [1, 2]) {
+      expect(at(tier, false)).toEqual([
+        { key: "int-farm-incubator", x: 192, foot: 48, flip: false },
+      ]);
+      expect(at(tier, true).map((f) => f.key)).toEqual([
+        "int-farm-incubator-egg",
+      ]);
+      // No brace or post behind it.
+      expect(farmStrip(plan, tier, 12)).toMatch(/^plain-/);
+    }
   });
 
   it("fills a place for each animal of the building that is in and fed", () => {

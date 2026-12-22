@@ -413,7 +413,7 @@ import {
   drawRequestMark,
   drawGreenhouse,
   drawCoop,
-  drawCoopInside,
+  incubatorHead,
 } from "./farm-draw";
 import {
   CAMP_CHEST,
@@ -669,7 +669,6 @@ export class FarmScene extends Phaser.Scene {
   petStart?: { x: number; y: number };
   /** The horse under the rider while mounted (a placeholder block). */
   private steed!: Phaser.GameObjects.Image;
-  animalImages: Phaser.GameObjects.Image[] = [];
   /** What the barn's or coop's troughs and silo showed at the last draw (note 142 N2f). */
   farmInsideSig?: string;
   /** The animals in sight as moving actors (note 140 A4b). Never saved. */
@@ -4383,7 +4382,7 @@ export class FarmScene extends Phaser.Scene {
   /** Each lamp texture's head offset above its foot, by texture key. */
   private headOffsets = new Map<string, number>();
 
-  /** The soft halo at each lit lamp head, above the dark. */
+  /** The soft halo at each lit lamp head and the incubator's glass, above the dark. */
   private drawHalos(depth: number, ts: number): void {
     const heads: { x: number; y: number }[] = [];
     for (const p of this.state.placed.each(lightMapKey(this.mapId))) {
@@ -4403,6 +4402,8 @@ export class FarmScene extends Phaser.Scene {
         y: (p.y + 1) * ts - up,
       });
     }
+    const hatch = incubatorHead(this);
+    if (hatch) heads.push(hatch);
     while (this.halos.length < heads.length) {
       const img = this.add
         .image(0, 0, HALO_KEY)
@@ -4425,7 +4426,6 @@ export class FarmScene extends Phaser.Scene {
     drawRooms(this);
     drawCoop(this);
     drawGreenhouse(this);
-    drawCoopInside(this);
     drawFurnace(this);
     drawMailbox(this);
     drawCabins(this);

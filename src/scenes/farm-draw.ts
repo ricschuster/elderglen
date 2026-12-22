@@ -8,8 +8,6 @@ import {
   barnSite,
   buildingOpen,
   COOP_FOOTPRINT,
-  INCUBATOR_TIER,
-  COOP_MAP,
   coopSite,
   coopVisibleTier,
   barnVisibleTier,
@@ -26,6 +24,7 @@ import {
 } from "../core/farmbuildinglooks";
 import {
   farmFixtures,
+  INCUBATOR_PIECE,
   farmPlan,
   farmWindows,
   filledPlaces,
@@ -323,15 +322,43 @@ function farmInsideState(farm: FarmScene) {
   const plan = farmPlan(farm.mapId);
   if (!plan) return undefined;
   const places = farm.map.services.filter((s) => s.kind === plan.bench);
-  const { animals, silo } = farm.state.animals;
+  const { animals, silo, incubator } = farm.state.animals;
+  const egg = incubator !== undefined;
   const filled = filledPlaces(animals, plan.building, places.length);
-  return { plan, places, filled, silo, sig: `${farm.mapId} ${filled} ${silo}` };
+  return {
+    plan,
+    places,
+    filled,
+    silo,
+    egg,
+    sig: `${farm.mapId} ${filled} ${silo} ${egg}`,
+  };
 }
 
-/** Redraw when an animal eats, goes out or comes in while the player is inside. */
+/** Redraw when an animal eats, goes out or comes in, or an egg goes in the incubator, while the player is inside. */
 export function syncFarmInside(farm: FarmScene): void {
   const now = farmInsideState(farm);
   if (now && now.sig !== farm.farmInsideSig) farm.render();
+}
+
+/** How far the middle of the incubator's glass is above its foot. */
+const INCUBATOR_GLASS = 14;
+
+/** Where the incubator's glass glows in the dark: the coop with an egg in (note 142 N2g). Drawing only. */
+export function incubatorHead(
+  farm: FarmScene,
+): { x: number; y: number } | undefined {
+  if (!farm.state.animals.incubator) return undefined;
+  const now = farmInsideState(farm);
+  if (now?.plan.building !== "coop") return undefined;
+  const box = farmFixtures(
+    now.plan,
+    coopVisibleTier(farm.state.animals.tier),
+    now.silo,
+    now.places[0]?.y ?? 2,
+    true,
+  ).find((f) => f.key === `${FARM_PREFIX}${INCUBATOR_PIECE}-egg`);
+  return box && { x: box.x + 8, y: box.foot - INCUBATOR_GLASS };
 }
 
 /**
@@ -342,7 +369,7 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
   const now = farmInsideState(farm);
   farm.farmInsideSig = now?.sig;
   if (!now || !farm.textures.exists(`${FARM_PREFIX}doorway`)) return;
-  const { plan, places, filled, silo } = now;
+  const { plan, places, filled, silo, egg } = now;
   const tier =
     plan.building === "coop"
       ? coopVisibleTier(farm.state.animals.tier)
@@ -359,7 +386,7 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
     const width = troughs.length * ts;
     keep(propShadow(farm, left + width / 2, troughs[0]!.foot - 1, width - 2));
   }
-  const fixtures = farmFixtures(plan, tier, silo, wallRow);
+  const fixtures = farmFixtures(plan, tier, silo, wallRow, egg);
   for (const f of [...troughs, ...fixtures]) {
     if (!farm.textures.exists(f.key)) continue;
     const image = keep(
@@ -1837,20 +1864,4 @@ export function drawSilo(farm: FarmScene): void {
     SILO_FOOTPRINT.w * ts - 4,
     ts,
   );
-}
-
-/**
- * The big coop's incubator: a warm box, with a glow while an egg is in (no picture yet). The rest of
- * the barn and coop is `drawFarmInside`; the animals are moving actors (`farm-animals.ts`).
- */
-export function drawCoopInside(farm: FarmScene): void {
-  for (const im of farm.animalImages) im.destroy();
-  farm.animalImages = [];
-  const a = farm.state.animals;
-  if (farm.mapId !== COOP_MAP || a.tier < INCUBATOR_TIER) return;
-  const ts = farm.map.tileSize;
-  const g = farm.wash;
-  g.fillStyle(0xd9944a, 1).fillRect(12 * ts + 2, 2 * ts + 3, ts - 4, ts - 3);
-  if (a.incubator)
-    g.fillStyle(0xfff2b0, 1).fillRect(12 * ts + 5, 2 * ts + 6, ts - 10, ts - 9);
 }

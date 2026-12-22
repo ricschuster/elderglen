@@ -19,6 +19,8 @@ export const HUMAN_PREFIX = "int-human-";
 /** The map's floor tile id: the barn's stall cells are given it, to stand the partition on. */
 const FLOOR_TILE = 3;
 const BLOCK = 3;
+/** The coop's incubator; with an egg in, the picture is `<piece>-egg`. */
+export const INCUBATOR_PIECE = "incubator";
 
 export interface FarmFixture {
   piece: string;
@@ -171,17 +173,23 @@ export function troughRun(
   });
 }
 
-/** The fixtures against the back wall at a tier, their foot on `wallRow` (the bench's row), and the partition. */
+/**
+ * The fixtures against the back wall at a tier, their foot on `wallRow` (the bench's row), and the
+ * partition. `egg`: one lies in the incubator, which then has its glowing picture (note 142 N2g).
+ */
 export function farmFixtures(
   plan: FarmPlan,
   tier: number,
   silo: boolean,
   wallRow: number,
+  egg = false,
 ): FarmPiece[] {
   const against = plan.fixtures
     .filter((f) => tier >= f.tier && (silo || !f.silo))
     .map((f) => ({
-      key: FARM_PREFIX + f.piece,
+      key:
+        FARM_PREFIX +
+        (egg && f.piece === INCUBATOR_PIECE ? `${f.piece}-egg` : f.piece),
       x: f.x * TS,
       foot: (wallRow + 1) * TS,
       flip: f.flip === true,
