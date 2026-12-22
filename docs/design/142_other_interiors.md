@@ -281,3 +281,31 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   6. **Done:** a rope coil and a red and cream float on the chest lid.
   7. **Changed:** the middle line ends at y9 with its hook curled to the left, clear of the third rod.
   8. **Done:** the nicks on the doors are gone.
+- **N2f, the barn and coop draw in game (2026-12-21):** maps `barn` and `coop` draw the farm set
+  at every tier, as the N2e key frame composes it. Drawing only: maps, collision, feeding and the
+  animals are unchanged.
+  - **Code:** sheets `interior-farm-*` (`export.py farm`); rules in `src/core/farm-interior.ts`,
+    placements in `src/content/farm-interiors.json`; the wall tops, rim and void are the human
+    set's. The barn's five stall cells draw as floor with the partition standing on them.
+  - **Troughs:** one place shows hay for each animal of the building that is in and has eaten
+    today (`Animal.fed`; the game keeps no hay per bench), so an animal that grazed and came in
+    counts too.
+  - **Hopper:** only once a silo stands, at every tier. The placeholder chute of the largest coop
+    and barn, which did not look at the silo, is gone, as are the placeholder bench boxes.
+  - **Windows:** the day patch of the other interiors and a night picture of the glass alone
+    (`farm/window-night.png`).
+  - **Left:** the incubator keeps its placeholder box (no picture yet), the heater has none, and
+    the "Feeding Bench" name tag covers part of the troughs.
+  - Review image: `art-source/build/review/n2f-farm-ingame.png`
+    (`scripts/playtest/farm-interior-look.mjs`).
+- **N1e, the net tub and the in-game look (2026-12-21):** `net-post` is gone; `net-tub` 16x32 stands on
+  the same tiles: a landing net in a stave tub, its bag over the rim, one cork float (`hand_fisher.py`).
+  Only that sheet cell changed. Review: `art-source/build/review/n1e-fisher-ingame.png`, from
+  `scripts/playtest/fisher-interior-look.mjs`.
+  - **Holds in game:** the ladder up (Action at its foot, with the hearts) and back, the solid tiles,
+    lamp and window light, no placeholder pictures.
+  - **Open, every room plan:** the built-ins are painted into the ground picture, so anyone behind a
+    counter or chest is drawn standing on it (Rushie at his counter, the general store too). The
+    space outside the walls is near-black beside the rooms and pure black further out, with a visible edge.
+  - **Open, the hut:** Rushie's bed mark is on the shop floor at 2,6, not in the loft; by night the
+    ladder, rods, counter and net are nearly dark, as the only lamp stands on the right.
