@@ -35,10 +35,12 @@ shortened context can go on from it. Tick the list as packages land.
 
 ## Decisions made in the run
 
+- **First house upgrade (#1124):** it places a real double bed piece that can be slept in; the drawn
+  double bed of the map goes. Considered: only a sleep mark on the drawn bed.
 - **Barn and coop at night:** one hanging lantern in each. Considered: no light (Stardew, from memory,
   not checked).
 
 ## Pictures for the owner (drawn, not approved by the owner)
 
 In `art-source/build/review/`: `n1e-fisher-ingame.png`, `n2f-farm-ingame.png`, `n2g-incubator.png`,
-`n1-farmstead-ingame.png`, `n3-forge-ingame.png`.
+`n1-farmstead-ingame.png`, `n3-forge-ingame.png`, `n3f-ingame.png` (mine hall, forge at night).
