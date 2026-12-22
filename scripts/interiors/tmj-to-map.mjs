@@ -27,7 +27,8 @@
 // Limits: draft fixtures are tiles only (no `fixture` objects with a kind); extra
 // exits (the Outpost's steward door, the fisher's ladder, a loft) are not in the draft
 // points, so any old `exit` or `entry` object other than `door` is carried over from the
-// existing map with a warning to check its position; other old layers are dropped.
+// existing map with a warning to check its position; other old layers are dropped (the
+// `stage` layer of heart events must be put back by hand). Only door-1 is an exit.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -152,7 +153,13 @@ function convert(arg) {
   if (!entries.length || !doors.length)
     throw new Error(`${id}: no entry-N / door-N points`);
   point("door", "entry", entries[0].x, entries[0].y);
-  const d = span(doors);
+  // An outside door is one tile (tests/interior-reach.test.ts): a draft door drawn
+  // wider keeps its first tile and the rest of the pair is wall.
+  for (const p of doors.slice(1)) {
+    ground[at(p.x, p.y)] = 7;
+    collision[at(p.x, p.y)] = 1;
+  }
+  const d = span(doors.slice(0, 1));
   rect("door", "exit", d.x0, d.y0, d.x1, d.y1, [
     str("map", target[0]),
     str("entry", target[1]),
@@ -161,14 +168,14 @@ function convert(arg) {
   // Services, one group per `service-<x>`.
   const groups = [];
   for (const p of pts) {
-    const m = /^service-(.+)-(\d+)$/.exec(p.name);
+    const m = /^service-(.+?)(?:-(\d+))?$/.exec(p.name);
     if (!m) continue;
     let g = groups.find((q) => q.x === m[1]);
     if (!g) groups.push((g = { x: m[1], list: [] }));
-    g.list.push({ ...p, n: Number(m[2]) });
+    g.list.push({ ...p, n: Number(m[2] ?? 1) });
   }
   groups.forEach((g, gi) => {
-    const old1 = oldServices[gi];
+    const old1 = oldServices.find((o) => o.name === g.x) ?? oldServices[gi];
     const sid = old1?.name ?? `counter-${g.x}`;
     const kind = prop(old1, "kind") ?? "counter";
     for (const p of g.list) {
