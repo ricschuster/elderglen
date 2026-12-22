@@ -34,6 +34,13 @@ import {
   leaveArea,
 } from "../core/areas";
 
+import {
+  BRIDGE_MAP,
+  bridgeState,
+  FAR_BANK_LINE,
+  onFarBank,
+  type BridgeState,
+} from "../core/bridge";
 import { eventAtTile, placesAt } from "../core/eventrun";
 import { dueStoryScene, noteRooms, STORY_VISIT } from "../core/storyscenes";
 import {
@@ -753,6 +760,7 @@ export class FarmScene extends Phaser.Scene {
     // A new map load is a new entry: the next area test offers its event (note 62, point 6).
     this.eventTile = "";
     this.registry.set(STORY_VISIT, false);
+    this.saidFarBank = false;
     const wanted = safeSpawn(
       {
         map: resolveMapId(data.map ?? START.map, this.state.farmType),
@@ -893,6 +901,7 @@ export class FarmScene extends Phaser.Scene {
         season: dateOf(day).season,
         houseTier: this.state.houseTier,
         hallRestored: hallRestored(this.state.hall),
+        bridge: (this.builtBridge = bridgeState(this.state)),
       },
       MAP_PASSES,
     );
@@ -1366,6 +1375,16 @@ export class FarmScene extends Phaser.Scene {
       // more rooms to draw: reload the house at its door.
       if (this.tier !== this.buildingTier(this.mapId)) {
         const data: SceneData = { map: this.mapId, entry: "door" };
+        this.scene.restart(data);
+        return;
+      }
+      // The bridge scene has just ended: draw and open the bridge it left.
+      if (
+        this.mapId === BRIDGE_MAP &&
+        this.builtBridge !== bridgeState(this.state)
+      ) {
+        const { x, y } = this.hereTile();
+        const data: SceneData = { map: this.mapId, entry: "door", x, y };
         this.scene.restart(data);
         return;
       }
@@ -2680,7 +2699,9 @@ export class FarmScene extends Phaser.Scene {
    * this map. A guest sees none yet (ADR 0020 leaves that to M4).
    */
   private checkStoryScene(): void {
-    if (isGuest() || this.leaving) return;
+    if (this.leaving) return;
+    this.checkFarBank();
+    if (isGuest()) return;
     noteRooms(this.state);
     if (isFestivalMap(this.mapId)) return;
     const s = dueStoryScene(
@@ -2691,6 +2712,19 @@ export class FarmScene extends Phaser.Scene {
     if (!s) return;
     this.registry.set(STORY_VISIT, true);
     this.open("heart-event", { id: s.id });
+  }
+
+  private builtBridge: BridgeState = "broken";
+  private saidFarBank = false;
+
+  /** Over the bridge the road goes on, and says so once a visit (note 144). */
+  private checkFarBank(): void {
+    if (this.saidFarBank || this.mapId !== BRIDGE_MAP) return;
+    const t = tileOf(this.pos, PLAYER, this.map.tileSize);
+    if (!onFarBank(this.mapId, t.x)) return;
+    this.saidFarBank = true;
+    cancelTap(this);
+    this.open("dialogue", { name: "The road", text: FAR_BANK_LINE });
   }
 
   /** Open a screen over the farm. The farm is paused until it closes. */

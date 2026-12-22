@@ -9,6 +9,7 @@ import {
   type StoryScene,
 } from "../core/storyscenes";
 import { bodyFrame, type BodyDir } from "../core/body";
+import { bridgeState } from "../core/bridge";
 import { paintHall } from "./hall-draw";
 import { PROP_KINDS, propTexture } from "./story-props";
 import Phaser from "phaser";
@@ -505,6 +506,7 @@ export class HeartEventScene extends Phaser.Scene {
         season: dateOf(day).season,
         houseTier: this.state.houseTier,
         hallRestored: hallRestored(this.state.hall),
+        bridge: bridgeState(this.state),
       },
       MAP_PASSES,
     );

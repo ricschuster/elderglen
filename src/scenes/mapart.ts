@@ -1,3 +1,4 @@
+import type { BridgeState } from "../core/bridge";
 import Phaser from "phaser";
 import type { Season } from "../core/calendar";
 import type { TiledLayer, TiledMapJson } from "../core/map";
@@ -41,6 +42,8 @@ export interface MapArtOptions {
   houseTier?: number;
   /** Whether the village hall is restored (Hearthwell's hall picture); false when not given. */
   hallRestored?: boolean;
+  /** How far Hearthwell's east bridge is mended (note 144); broken when not given. */
+  bridge?: BridgeState;
   /** The state of each shop door on this map, by exit id (note 139); empty when not given. */
   shopStates?: Readonly<Record<string, ShopState>>;
 }

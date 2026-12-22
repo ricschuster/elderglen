@@ -22,7 +22,13 @@ import { FARM_STORE } from "./mapstore";
 import { pondAt, pondable, putFish } from "./pond";
 import { FISH_POND } from "./pondsite";
 import { PAGE_TOTAL } from "./lore";
-import { markFinishedPlayed, noteRooms, storySceneById } from "./storyscenes";
+import {
+  finishStory,
+  LAST_SEAT_SCENE,
+  markFinishedPlayed,
+  noteRooms,
+  storySceneById,
+} from "./storyscenes";
 import { LEVEL_XP, MAX_LEVEL, SKILLS, type Skill } from "./skills";
 import type { GameState } from "./save";
 import { setFlag } from "./worldflags";
@@ -65,6 +71,8 @@ export interface StatePatch {
   skills?: Partial<Record<Skill, number>>;
   /** The hall story scene left to play (note 144); every other finished room's counts as seen. */
   story?: string;
+  /** Story scenes already played (note 144), dated yesterday: the Last Seat mends the bridge. */
+  storyPlayed?: string[];
   /** Finish every bundle in these hall rooms (rooms they depend on are not filled for you). */
   hallRooms?: string[];
   /** Finish these bundles by id. */
@@ -254,6 +262,17 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
     if (p.story !== undefined && !storySceneById(p.story))
       problems.push(`unknown story scene ${p.story}`);
     else markFinishedPlayed(g, p.story === undefined ? [] : [p.story]);
+  }
+
+  for (const id of p.storyPlayed ?? []) {
+    if (!storySceneById(id)) {
+      problems.push(`unknown story scene ${id}`);
+      continue;
+    }
+    const today = g.day.clock.day;
+    finishStory(g, id);
+    g.story.day = today - 1;
+    if (id === LAST_SEAT_SCENE) g.story.lastSeatDay = today - 1;
   }
 
   for (const f of p.flags ?? []) setFlag(g, f);
