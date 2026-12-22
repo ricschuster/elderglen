@@ -21,6 +21,9 @@ shortened context can go on from it. Tick the list as packages land.
    at a time (the machine has frozen under load).
 9. **Agents:** at most three at once. Opus writes the lore, story and scenes; Sonnet builds.
 
+**Pause (owner, 2026-12-22):** stop after the first pull request is merged and wait for the owner. Start no
+new package before it. The run goes on from the open boxes below when the owner says so.
+
 ## Blocks
 
 - [x] **A, interiors:** mine hall review and hand round; maps of Maren's room, the tower and the tent;
