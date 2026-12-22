@@ -337,3 +337,18 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     trough hay is painted and does not follow any feeding.
   - **Fisher's hut:** a wall lamp at column 3 for the dark left half of the shop.
   - `check_hung.py` covers the farmstead and passes.
+- **N1g, the farmstead's hand draw round (2026-12-21):** the review fixes for N1f; map, collision and spots
+  unchanged, not yet seen in a browser. Review: `art-source/build/review/n1g-farmstead.png` (`review_n1g.py`,
+  with before and after).
+  - **Side wall passages:** a passage takes an optional `blind` in `interior-rooms.json`: the wall above it is
+    wall top, with no face of its own. That face showed as a sliver between two rims: the white curl at the
+    living room's right end, the slats over the byre opening. Only the farmstead's four side passages use it;
+    the picks of every other room plan are identical to before. Others may show the same sliver.
+  - **Byre opening:** `byre-sill` is now three worn doorstep stones level with both floors, over the whole
+    opening; `byre-post` 16x32 ends the wall above it.
+  - **Hearth:** `hearth-bench` 32x16, a low oak bench with a red cushion, stands on the settle's two solid
+    tiles, so the row before the hearth is clear floor. The kettle has a lit rim and handle.
+  - **Redrawn:** `hay-barrow`, the halters, bells and rope of `halter-rack`, the feed measure of
+    `keepers-counter` (scoop in the grain), `egg-basket` and `milk-churns` smaller.
+  - **New:** `dairy-shelf` 32x32 (cheeses, butter, crocks) for the shop's two pantry shelves, `hay-trusses`
+    32x48 for the second hay store, `straw-drift` 48x32 for one straw bed. The `int-farm-*` pieces are unchanged.
