@@ -346,7 +346,7 @@ Items 1 to 3, 9 and 11 are small data edits, not made here (docs only).
 | `carve-mine` | `mine` | (8,2): (9,3) is the stairs |
 | `carve-deep` | `mine-120` | (3,0), the top wall, clear of rocks on every day |
 | `carve-oak` | `secret-woods` | (23,4) |
-| `carve-milestone` | `forest` | (72,46), as named |
+| `carve-milestone` | `forest` | (72,45): (72,46) is a mark and path of the camp heart events |
 | `carve-tower` | `forest` | (23,92), beside the tower door |
 | `carve-stack` | `quarry` | (45,26), just off the build pad |
 | `carve-footbridge` | `mountain` | (50,38), the water side of the deck |
@@ -356,3 +356,37 @@ Items 1 to 3, 9 and 11 are small data edits, not made here (docs only).
 - **Stand-in art, for the art pass.** A hard rock picture stands for `carve-lintel`, `carve-plaque`, `carve-nail`, `carve-mine`,
   `carve-deep`, `carve-oak`, `carve-milestone`, `carve-stack`, `carve-footbridge` and `carve-delta`. The chalk candle is a line of
   text only. `carve-oak`, `carve-milestone` and `carve-stack` stand on open ground and are made solid on load (`src/content/maps.ts`).
+
+### C2: the doorstop and the hall's room scenes (2026-12-22)
+
+- **What.** The six `hall-scene-*` scenes (`src/content/story-scenes/hall.json`), word for word from section 5 of the texts
+  note, and `hall-doorstop` at (26,32): solid, read with Action, gone after the Last Seat. The Last Seat takes the place of
+  the end screen at the last hand-in. `EndScene` is still in the code but nothing starts it.
+- **Triggers.** As section 8. The day a room was finished is noted as soon as the farm scene sees it. Only the host or a
+  single player sees scenes (M4). If other rooms' scenes are still waiting at the last hand-in, the Last Seat plays first
+  and they follow, one a day, each bringing its own doorstop.
+- **Old saves.** Rooms finished before this count as seen, so nothing queues up. The Last Seat does not: the bridge scene
+  has not been seen, so it plays on the next hall visit.
+- **Testing.** Stages `hall-scene-*`, `tests/storyscenes.test.ts`, `scripts/playtest/hall-scenes.mjs`.
+- **Known limit.** The scene marks suit the usual case, one room restored and the great hall still a ruin. The hearth
+  scene played after the Last Seat would walk across the mended long table.
+- **Stand-in art, for the art pass.** Every prop is a few rectangles (`src/scenes/story-props.ts`): the doorstop, cheese,
+  crate, broom, jars and shelf, hooks and apron, bar of light, water, fish, chain, river marks, bellows, soot, lamp,
+  fire, wall lamps, ladder, leaves, sketch, pencil, peg rail, hats, plates, spoon, chair, stool and the moving bump in the
+  tablecloth. Kneeling, lying and rubbing are tilts and shakes of the standing sprite.
+
+## Story scenes (the engine)
+
+A story scene is a heart event started by story state in place of friendship. It runs in `HeartEventScene` with the same
+commands, camera, freeze, skip and hidden bystanders.
+
+- **Data.** `src/content/story-scenes/<set>.json`: `lines` and `scenes` (`id`, `room`, `map`, `title`, `scene`). Marks and
+  paths are in the map's `stage` layer, as for heart events. Rules and `validateStory` are in `src/core/storyscenes.ts`.
+- **State.** World: `storyScenesPlayed`, `storyRooms` (finished rooms and days, in order) and `storyDay`.
+- **Added commands.** `put`, `move` (path or point; `roll`, `tug`, `follow`), `carry`, `remove` and `anim` for props; `hop`
+  and `lift` for people; `together` to run commands at once. `walk` takes `back`, `ms` and `follow`, `pan` takes `ms`,
+  `face` may name a mark or a prop, and `say` with `""` has no speaker.
+- **In a story scene only.** People turn the way they walk and face, the talk box leaves while things move, and names are
+  the ones the player knows (Old Greencoat, Lane).
+- **For the bridge scene (C3).** Add a data file to the list in `storyscenes.ts`, its trigger beside `dueStoryScene`, and
+  its marks on `hearthwell`. A scene with no room needs `room` made optional there. `choose` works as in heart events.
