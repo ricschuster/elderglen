@@ -150,7 +150,7 @@ export const isPageShelf = (mapId: string, x: number, y: number): boolean =>
 export const loreAt = (mapId: string, x: number, y: number): boolean =>
   isPageShelf(mapId, x, y) || !!inscriptionAt(mapId, x, y);
 
-/** The words of an inscription as the sign box shows them. */
+/** The words of an inscription as the box shows them. */
 export const inscriptionLine = (c: Inscription): string =>
   c.candle ? `${c.words}\n${c.candle}` : c.words;
 

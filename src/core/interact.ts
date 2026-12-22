@@ -489,8 +489,12 @@ function actOn(
   const { map, mapId } = ctx;
   // The carved stones and the library's page shelf (note 144).
   const carving = inscriptionAt(mapId, x, y);
-  if (carving) return say(inscriptionLine(carving));
-  if (isPageShelf(mapId, x, y)) return open("lore");
+  if (carving)
+    return open("dialogue", {
+      name: "Carving",
+      text: inscriptionLine(carving),
+    });
+  if (isPageShelf(mapId, x, y)) return open("lore", {});
   const service = map.serviceAt(x, y);
   const shut = service ? counterShutLine(g, mapId, service.kind) : "";
   if (shut) return say(shut);

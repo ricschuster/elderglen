@@ -60,12 +60,13 @@ export class LoreScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.message = frame(this, "Library shelf", () => this.close()).message;
+    const title = this.direct ? "A found page" : "Library shelf";
+    this.message = frame(this, title, () => this.close()).message;
     this.menu = new Menu(this, {
       x: 24,
       y: 64,
       w: 700,
-      title: "Found pages",
+      title: "",
       rowH: TOUCH_ROW_H,
       visible: 6,
     });
