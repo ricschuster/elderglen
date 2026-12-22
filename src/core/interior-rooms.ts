@@ -151,7 +151,11 @@ export interface RoomsPlan {
   set: string;
   rooms: RoomDef[];
   /** Floor cells in no room: the look they carry on. */
-  passages: { rect: Rect4; look: string }[];
+  /**
+   * `blind`: a passage through a side wall whose wall above it is wall top, with no face of its own
+   * (else that face shows as a sliver between the two rooms' rims, note 142 N1g).
+   */
+  passages: { rect: Rect4; look: string; blind?: boolean }[];
   /** Cells drawn as the `step` piece (a timber passage meeting a burrow room). */
   steps: [number, number][];
   /** Exit cells drawn as plain floor, not a doorway: the foot of a ladder on a back wall (note 142). */
@@ -610,7 +614,13 @@ export function composeRooms(
     x < 0 || y < 0 || x >= w || y >= h ? "." : g.cells[y * w + x]!;
   const k = new Int8Array(w * h);
   for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) k[y * w + x] = faceRow(g, x, y);
+    for (let x = 0; x < w; x++) {
+      const kk = faceRow(g, x, y);
+      const cut =
+        kk >= 0 &&
+        plan.passages.some((q) => q.blind && inRect(q.rect, x, y + 3 - kk));
+      k[y * w + x] = cut ? -1 : kk;
+    }
   const steps = new Set(plan.steps.map(([x, y]) => y * w + x));
   const info = (x: number, y: number) => {
     const room = plan.rooms.find((r) => inRect(r.rect, x, y));

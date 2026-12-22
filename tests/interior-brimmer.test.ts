@@ -20,6 +20,7 @@ import sheet4848 from "../art/interiors/interior-brimmer-48x48.json";
 import sheet6448 from "../art/interiors/interior-brimmer-64x48.json";
 import sheet4832 from "../art/interiors/interior-brimmer-48x32.json";
 import sheet3264 from "../art/interiors/interior-brimmer-32x64.json";
+import sheet3216 from "../art/interiors/interior-brimmer-32x16.json";
 import sheet6416 from "../art/interiors/interior-brimmer-64x16.json";
 import sheet6432 from "../art/interiors/interior-brimmer-64x32.json";
 import sheet8016 from "../art/interiors/interior-brimmer-80x16.json";
@@ -64,6 +65,7 @@ const sheets = [
   sheet6448,
   sheet4832,
   sheet3264,
+  sheet3216,
   sheet6416,
   sheet6432,
   sheet8016,
@@ -385,6 +387,37 @@ describe("the forest farmstead (note 142 N1f)", () => {
     expect(at(12, 14).base).toMatch(/^quarry-/);
     expect(at(14, 9).face!.strip).toMatch(/^bface-/);
     expect(at(18, 9).face!.drops).toBeDefined();
+  });
+
+  it("leaves no sliver of wall face above the passages through a side wall (note 142 N1g)", () => {
+    const blind = p.passages.filter((q) => q.blind);
+    expect(blind.length).toBe(4);
+    for (const { rect } of blind)
+      for (let k = 1; k <= 3; k++) {
+        const c = at(rect[0], rect[1] - k);
+        expect(c.face).toBeUndefined();
+      }
+    // the living room's own wall runs whole to its last column
+    expect(at(16, 3).face!.strip).toMatch(/^bface-/);
+  });
+
+  it("keeps the floor before the hearth clear", () => {
+    const solid = (
+      tiles.find((l) => l.name === "collision") as { data: number[] }
+    ).data;
+    for (let x = 9; x <= 12; x++) {
+      expect(solid[5 * mj.width + x]).toBeFalsy();
+      const over = p.builtins.filter(([n, bx, foot]) => {
+        const [cw, ch] = sizes.get(pieceKey(s.prefix, n))!;
+        return (
+          n === "hearth-bench" &&
+          x >= bx &&
+          x < bx + cw! / 16 &&
+          foot - ch! / 16 + 1 <= 5
+        );
+      });
+      expect(over).toEqual([]);
+    }
   });
 
   it("stands no piece on a walkable cell, only flat ones", () => {

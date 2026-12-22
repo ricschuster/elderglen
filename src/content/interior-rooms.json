@@ -1810,15 +1810,18 @@
       "passages": [
         {
           "rect": [6, 6, 6, 7],
-          "look": "b"
+          "look": "b",
+          "blind": true
         },
         {
           "rect": [17, 5, 17, 6],
-          "look": "b"
+          "look": "b",
+          "blind": true
         },
         {
           "rect": [25, 4, 25, 5],
-          "look": "b"
+          "look": "b",
+          "blind": true
         },
         {
           "rect": [11, 9, 12, 11],
@@ -1834,7 +1837,8 @@
         },
         {
           "rect": [19, 14, 19, 15],
-          "look": "y"
+          "look": "y",
+          "blind": true
         }
       ],
       "steps": [],
@@ -1845,7 +1849,6 @@
           "15": "patch"
         },
         "y": {
-          "19": "post",
           "20": "post",
           "21": "brace-right",
           "24": "brace-left",
@@ -1867,7 +1870,7 @@
         ["keepers-hearth", 10, 4],
         ["braided-rug-0", 9, 8],
         ["armchair-1", 9, 6],
-        ["settle-2", 10, 6],
+        ["hearth-bench", 10, 6],
         ["armchair-1", 12, 6, 0, 1],
         ["brimmer-wall-lamp-0", 20, 2, 10],
         ["kcounter", 18, 3],
@@ -1884,8 +1887,7 @@
         ["bin-4", 29, 5],
         ["bin-2", 29, 6],
         ["cask-stack", 7, 12],
-        ["pantry-shelf-0", 9, 12],
-        ["pantry-shelf-2", 10, 12],
+        ["dairy-shelf", 9, 12],
         ["round-window-0", 9, 11, 6],
         ["halter-rack", 14, 12],
         ["bin-3", 17, 12],
@@ -1897,7 +1899,8 @@
         ["hay-barrow", 7, 19],
         ["feed-sacks", 16, 19],
         ["byre-sill", 19, 15],
-        ["int-farm-straw-bed", 24, 17],
+        ["byre-post", 19, 13],
+        ["straw-drift", 24, 17],
         ["int-farm-straw-bed", 23, 19, 0, 1],
         ["int-farm-straw-1", 22, 14],
         ["int-farm-straw-2", 28, 18],
@@ -1909,7 +1912,7 @@
         ["int-farm-trough-mid-hay", 26, 11],
         ["int-farm-trough-mid-hay-b", 27, 11],
         ["int-farm-trough-right-hay", 28, 11],
-        ["int-farm-hay-store", 29, 11, 0, 1],
+        ["hay-trusses", 29, 11],
         ["brimmer-wall-lamp-0", 23, 10, 10],
         ["brimmer-wall-lamp-0", 27, 10, 10],
         ["pump-trough", 27, 16],
