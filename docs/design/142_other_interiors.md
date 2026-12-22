@@ -316,7 +316,7 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   - **Holds in game:** the ladder up (Action at its foot, with the hearts) and back, the solid tiles,
     lamp and window light, no placeholder pictures.
   - **Open, every room plan:** the built-ins are painted into the ground picture, so anyone behind a
-    counter or chest is drawn standing on it (Rushie at his counter, the general store too). The
+    counter or chest is drawn standing on it (Rushie at her counter, the general store too). The
     space outside the walls is near-black beside the rooms and pure black further out, with a visible edge.
   - **Open, the hut:** Rushie's bed mark is on the shop floor at 2,6, not in the loft; by night the
     ladder, rods, counter and net are nearly dark, as the only lamp stands on the right.
@@ -421,7 +421,7 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     an art set, the farm house, cellar and hall too, and in the heart events played there.
   - **Name tags:** in a map with a room plan, the barn and the coop, the tags of drawn counters,
     troughs and inner doors hide, and the way out's "Door" shows only near the player.
-  - **Rushie's bed** is `bed-fisher` in the loft (`fisher-loft/bed-fisher` in `villagers.json`). He is
+  - **Rushie's bed** is `bed-fisher` in the loft (`fisher-loft/bed-fisher` in `villagers.json`). She is
     in the hut until 21:30 and then in the loft, without a walk up the ladder.
   - **Open:** the hall's six plaque marks (`drawPlaqueMarks`) are drawn on every map, not only in the
     hall; in the general store and the farmstead they show on a wall.
@@ -597,3 +597,24 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     changed.
   - **Open:** the far corners of the largest barn and coop, and the greenhouse's side walks, stay dim after dark. The
     fan of day in the cave is painted, so it is there at night too. The two bat roosts are the same picture.
+- **N8, three rooms' review and hand draw round (2026-12-22):** Maren's room, Marl's tent and Thalwen's cottage, by
+  someone who did not draw them; maps, collision and spots unchanged. The player was walked against every wall in the
+  game. Review: `art-source/build/review/n8-rooms.png` (`review_n8.py`, before and after) and `n8-ingame.png`.
+  - **Maren, pieces:** the `practice-post` is a trunk with a rope pad, two pegs and splayed feet (was coils from top to
+    bottom); the `lifting-stones` stand clear of each other in a row going back; the `chalk-tally` is softer, its older
+    row half rubbed out; two footprints on the mat replace the round blobs; plate and shield lost stray outline points.
+  - **Maren, light:** a candle stub on the `sword-rack` lights the swords and the tally, a third `crag-lantern` the way
+    out, and the lanterns reach radius 7, so the middle of the floor can be read.
+  - **Tent:** `rug-marl` is rust felt with cream running stitch, no longer grey blocks that read as paving. The mallet
+    and square lie in a low `tool-crate`, clear of the bed's foot. The canvas patch hangs free of the crocks. The path
+    on the earth runs from the door to the bed, the shelf and the stove. The wood under the crocks is redrawn.
+    `flap-candle` 16x24 (new) lights the way out.
+  - **Cottage, shell:** calmer reeds (one line a reed, the light only in short stretches); the boards a step darker, so
+    her pale things stand off them; grain, knots and splits that differ board by board. The front edge is squarer: feet
+    stood up to 6 px over the wall, now at most 2.
+  - **Cottage, pieces:** the one cup is larger and sea blue, the two packed cups wear the same glaze, the empty nest is dark.
+  - **Cottage, light:** `patchTint` on a set (`interior-rooms.json`) colours the day patch under its windows; only `shore` has
+    one, a cool blue.
+  - **Open:** the larder's corner in Maren's room, the tent's two front corners and the cottage's front corners stay
+    dim after dark. The tools in the crate are hard to name at 1x. In Maren's lower right corner feet touch the rim's
+    inner edge.
