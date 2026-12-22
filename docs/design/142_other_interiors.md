@@ -309,3 +309,14 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     space outside the walls is near-black beside the rooms and pure black further out, with a visible edge.
   - **Open, the hut:** Rushie's bed mark is on the shop floor at 2,6, not in the loft; by night the
     ladder, rods, counter and net are nearly dark, as the only lamp stands on the right.
+- **N1e, the net tub and the in-game look (2026-12-21):** `net-post` is gone; `net-tub` 16x32 stands on
+  the same tiles: a landing net in a stave tub, its bag over the rim, one cork float (`hand_fisher.py`).
+  Only that sheet cell changed. Review: `art-source/build/review/n1e-fisher-ingame.png`, from
+  `scripts/playtest/fisher-interior-look.mjs`.
+  - **Holds in game:** the ladder up (Action at its foot, with the hearts) and back, the solid tiles,
+    lamp and window light, no placeholder pictures.
+  - **Open, every room plan:** the built-ins are painted into the ground picture, so anyone behind a
+    counter or chest is drawn standing on it (Rushie at his counter, the general store too). The
+    space outside the walls is near-black beside the rooms and pure black further out, with a visible edge.
+  - **Open, the hut:** Rushie's bed mark is on the shop floor at 2,6, not in the loft; by night the
+    ladder, rods, counter and net are nearly dark, as the only lamp stands on the right.
