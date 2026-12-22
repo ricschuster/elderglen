@@ -43,8 +43,8 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 6b. **Farm animal pass (note 140):** A1 to A5 built 2026-12-19f to 20d (coop, barn and cows approved); random walk check fixed 2026-12-20e. Left the owner's look at the farm herd in game.
 7. **Map change speed (note 128):** built 2026-12-07; garbage collection measured 2026-12-21, 4 percent at
    most, nothing to do.
-8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). 2026-12-21: each light keeps its own pool size (bug), light map redrawn on change only, guests light fires. Left: the owner's look in game, indoor look with the cottage art, window and lamp night pictures, castle sub-band light.
-5c done 2026-12-19e (F6, O0 to O6, shop doors D2; detail in the archive). Farmstead and fisher's hut approved in game 2026-12-21; door name tags hide under building pictures. Owner's looks waiting: night out and indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
+8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131). 2026-12-21: each light keeps its own pool size (bug), light map redrawn on change only, guests light fires. Farm at night approved 2026-12-21. Left: indoor look with the cottage art, window and lamp night pictures, castle sub-band light.
+5c done 2026-12-19e (F6, O0 to O6, shop doors D2; detail in the archive). Farmstead and fisher's hut approved in game 2026-12-21; door name tags hide under building pictures. Owner's looks waiting: night indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
