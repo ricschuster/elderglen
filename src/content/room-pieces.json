@@ -74,9 +74,7 @@
     "wizard-wall-lamp-0",
     "woven-screen-window-0"
   ],
-  "top": [
-    "brimmer-table-lamp-0"
-  ],
+  "top": ["brimmer-table-lamp-0"],
   "standing": [
     "anvil",
     "anvil-block",
