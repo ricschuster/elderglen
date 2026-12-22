@@ -43,13 +43,31 @@ new package before it. The run goes on from the open boxes below when the owner 
   - [ ] C5 songs, tales, the summit lines and the small data edits of note 144 section 9.
 - [ ] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
       are written with the 90. Five batches of six people, voices in note 145.
-  - [ ] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30.
+  - [x] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30. Written, not
+        yet seen in a browser.
   - [ ] D2 to D5, the other 24 people. D6, the placeholder lines in `spouse.json`, `children.json` and
         `letters.json`.
 - [ ] **E, systems left in M3b:** #876, #951, Last Seat numbers (#181), open bugs #1142 and #1124.
   - [ ] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
+
+## Where to go on after the pause (2026-12-22, 06:20)
+
+All of this is committed on the local branch `art/other-interiors-2`, not pushed.
+
+1. **Item table:** `tests/itemtable.test.ts` fails on `carriers-mark`; run `npm run items:export`.
+2. **C3 (`wip` commit):** bridge scene, Aldreth's visit and trail are built and unit tested, never played. Run
+   `node scripts/playtest/ending.mjs`, look at every `ending-*.png`, fix the staging, check frame time. Then
+   `hall-scenes`, `lore` and `heart-extras`.
+3. **E1:** the double bed is built with old saves handled, not seen in a browser (upgrade, old save, wedding scripts,
+   bedroom by day and night). Not started: lying in bed and the wake fade, #1142 (the expert run's path to 4,2),
+   `restart-day.mjs`, `touch.mjs`.
+4. **D1:** play the 30 scenes (`KIND=event BRANCHES=1 WORKERS=1 ONLY=<person>` with `sweep.mjs`), look at Marl 4 and 10,
+   Korvi 6 and 10, Maren 2 and Dilly 6 first, and give Dilly, Korvi, Marl and Maren the last "cut a tenth" read. In heart
+   events the name shows as "Rundahl", not "Old Greencoat"; emotes show as words; people flip and do not turn.
+5. Scene generator for D2 on: `art-source/build/heart-events-tools/` (not in git, this machine only).
+6. Then C4, C5, D2 to D6, the rest of E, and F.
 
 ## Decisions made in the run
 
