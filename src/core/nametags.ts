@@ -77,6 +77,7 @@ const INTERIOR_ART = new Set([
   "service:smithy",
   "service:smith", // the forge (note 142 N3b)
   "service:hermit", // the tower (note 142 N4b)
+  "service:pin-stall", // the beach cottage (note 142 N5a)
   "service:carpenter",
   "service:keeper",
   "service:counter-hatter",

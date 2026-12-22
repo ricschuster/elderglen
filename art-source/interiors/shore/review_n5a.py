@@ -21,7 +21,7 @@ BUILTINS = [["mat-seagrass", 5, 9], ["window", 3.625, 2, 1], ["window", 9.25, 2,
             ["gull-names", 1.6875, 2, -10], ["shell-string", 11.3125, 2, -4], ["shell-lamp", 2.75, 2, 1], ["shell-lamp", 10.5, 2, 1],
             ["door-float", 8, 12, 4], ["pin-display", 6, 4], ["pin-counter", 5, 6], ["finds-shelf", 1, 6], ["cup-table", 11, 6],
             ["bed-thalwen", 1, 9], ["sea-chests", 11, 9]]
-LIGHTS = [(112, 26, 170), (45, 34, 70), (178, 34, 70), (134, 196, 80)]
+LIGHTS = [(112, 80, 144), (45, 48, 64), (178, 48, 64), (128, 210, 64)]
 
 
 def main():

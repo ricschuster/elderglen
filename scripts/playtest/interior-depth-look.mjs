@@ -2,7 +2,7 @@
 // before and after a drawing change (note 142 F1), and one person among the furniture for the review.
 //   node scripts/playtest/interior-depth-look.mjs empty <out dir> [map ...]
 //   node scripts/playtest/interior-depth-look.mjs people <out dir> [map ...]
-//   node scripts/playtest/interior-depth-look.mjs whole <out dir> [forge | forest-farmstead | hermit-tower | mine-room | quarry-tent]
+//   node scripts/playtest/interior-depth-look.mjs whole <out dir> [forge | forest-farmstead | hermit-tower | mine-room | quarry-tent | beach-elf-house]
 // `empty` writes <map>-<day|night>.png of the whole view at 2 screen px a game px; `people` writes
 // <spot>.png at 3; `whole` writes the whole room at 3 (a map over 31 rows at 2) with its people, by day and by night. No HUD, tags or aim square. One JSON line a picture.
 import fs from "node:fs";
@@ -114,6 +114,7 @@ if (mode === "empty") {
     ["hermit-tower", 15, 28],
     ["mine-room", 9, 8],
     ["quarry-tent", 7, 6],
+    ["beach-elf-house", 8, 8],
   ]) {
     if (only.length && !only.includes(map)) continue;
     const file = new URL(`../../src/content/maps/${map}.json`, import.meta.url);

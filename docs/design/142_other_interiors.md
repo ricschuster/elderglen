@@ -548,3 +548,23 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   - **Light:** the one lantern, radius 8. The stove's fire throws none: a second pool inside the lantern's
     washed the canvas out.
   - **Exporter:** `export.py` needs a set name, or `all`; anything else stops with the usage line.
+- **N5a, the beach elf's cottage inside (2026-12-22):** map `beach-elf-house` draws with a new set `shore`; map,
+  collision and spots unchanged. Seen in the browser by day and night. Not yet reviewed by someone who did not
+  draw it. Review: `art-source/build/review/n5a-elf.png` (`shore/review_n5a.py`: beside the healer's house, the
+  outside and the tent) and `n5a-elf-ingame.png`.
+  - **Shell** (`shore/shell.py`): `elf-shell` 224x256, one picture (`shell`, as the tower's). The healer's ribs,
+    round arches and rim, bleached; reed screens woven between the ribs, as outside; pale deck boards; sand
+    drifted into the front corners and trodden in at the door.
+  - **Pieces** (`shore/hand_shore.py`, packed by `export.py shore`, no other sheet changed): `pin-display` 32x48
+    (a carved gull on top), `pin-counter` 64x32, `finds-shelf` 16x56 (an inland pebble under a glass bell, another
+    with its own card, then sea finds), `cup-table` 32x40 (the one cup, the kettle, the gull book), `bed-thalwen`
+    32x50, `sea-chests` 32x48 (one strapped, the trunk open with two cups in straw and one empty nest, the rope).
+    Hung: `window` 18x28 and its night picture (the outside's oval leaf window, the sea in it), `gull-names`
+    18x26, `shell-string` 20x20.
+  - **Her covering:** `mat-seagrass` 64x32, plaited sea grass in tide lines, used by nobody else.
+  - **Light:** `glass-float` 24x32, the main lamp, `shell-lamp` 12x22 twice and `door-float` 16x24 by the way out,
+    by `pools`. The float's pool lies lower than the ball, over the room, so the bed and the chests can be read.
+  - **Judgement calls:** the map has no stove or sink, so a kettle on a spirit flame stands on the table. The pin
+    stall's name tag hides, as F1 does. The day patch under the windows is the game's own warm one; the cool
+    light is only in the panes.
+  - **Open:** where the curve cuts a tile, feet stand a few px over the wall's foot or stop short of it.
