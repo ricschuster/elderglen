@@ -1,4 +1,5 @@
 import { cropById } from "./crops";
+import { giveBedroomBeds } from "./bedroombed";
 import { FARM_STORE, GREENHOUSE_STORE } from "./mapstore";
 import {
   PlacedStore,
@@ -1478,6 +1479,8 @@ export function deserialize(text: string): GameState | undefined {
     .combat.load(raw.combat, g.players.get(LOCAL_PLAYER).skills);
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
+  // A save already past the first upgrade gets its bedroom bed here, once (note 134).
+  giveBedroomBeds(g);
   return g;
 }
 

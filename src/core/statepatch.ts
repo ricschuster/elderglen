@@ -1,4 +1,5 @@
 import { TRAIL_DONE } from "./ending";
+import { giveBedroomBeds } from "./bedroombed";
 import { DAYS_PER_SEASON, SEASONS, type Season } from "./calendar";
 import { DAY_START } from "./clock";
 import { stockCellar } from "./cask";
@@ -359,6 +360,8 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
     for (const item of allItems())
       if (giveItem(g, item.id, 1) === "full") break;
 
+  // A patched house tier brings its bedroom bed, as the carpenter's morning does (note 134).
+  giveBedroomBeds(g);
   return { problems };
 }
 

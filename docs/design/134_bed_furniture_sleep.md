@@ -109,6 +109,7 @@ the game, 2026-12-13).
   player left it. From then on the new bed is an ordinary bed: sleep, move, swap, take up.
 - It is the bed of the player's people (`startPiece`), each of which is the only bed of that set. No new item,
   so sellers and catalogues are unchanged. A cabin takes the host's people's bed (a guest's body is not kept).
+- A save already at tier 1 or above gets it on load.
 - Once per home, kept as the world flag `bedroom-bed-<owner>` (`src/core/bedroombed.ts`, `giveBedroomBeds`).
   A home whose bedroom already holds a bed gets none. A blocked spot gives the nearest free place in the
   bedroom; with none, the bed goes to the host's pack or the furniture stash. Nothing is moved or removed.

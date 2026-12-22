@@ -8,7 +8,7 @@ import { maps } from "../src/content/maps";
 import { finishBuild } from "../src/core/debug";
 import { bedsIn, defaultBed, wakeStand } from "../src/core/homes";
 import { HOUSE_MAP } from "../src/core/house";
-import { newGame } from "../src/core/save";
+import { deserialize, newGame, serialize } from "../src/core/save";
 
 const at = (beds: { x: number; y: number }[]) => beds.map((b) => [b.x, b.y]);
 const bedroomBed = (g: ReturnType<typeof newGame>) =>
@@ -78,5 +78,19 @@ describe("the first upgrade's bed (note 134)", () => {
     g.furniture.add(HOUSE_MAP, 49, 32, "oak-bed", 0);
     giveBedroomBeds(g);
     expect(bedroomBed(g)).toHaveLength(1);
+  });
+});
+
+describe("an old save past the first upgrade", () => {
+  it("gets the bed once on load, and keeps what stands there", () => {
+    const g = newGame();
+    g.houseTier = 1;
+    g.furniture.add(HOUSE_MAP, 46, 28, "farmhouse-table", 0);
+    const loaded = deserialize(serialize(g))!;
+    expect(bedroomBed(loaded)).toHaveLength(1);
+    expect(loaded.furniture.pieceAt(HOUSE_MAP, 46, 28)?.id).toBe(
+      "farmhouse-table",
+    );
+    expect(bedroomBed(deserialize(serialize(loaded))!)).toHaveLength(1);
   });
 });
