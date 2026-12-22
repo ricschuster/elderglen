@@ -1,8 +1,10 @@
 // The barn and coop insides in game (note 142 N2f): tiers 0 to 2 by day and one of each by night, with
 // animals and the player, and depth checks at the barn's partition and the trough run.
-//   node scripts/playtest/farm-interior-look.mjs [out dir]
+//   node scripts/playtest/farm-interior-look.mjs [out dir] [incubator]
 // Writes the shots to the out dir (playtest-out/farm-interior) at 3 screen px a game px, without the HUD or name tags,
 // and assembles art-source/build/review/n2f-farm-ingame.png from them (needs python3 with PIL).
+// With `incubator` (note 142 N2g): only the coop at tiers 1 and 2, day and night, with and without an egg
+// in, an egg put in while the player is inside, and the player in front of the box. No sheet.
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { launch, sleepMs } from "./lib.mjs";
@@ -48,15 +50,20 @@ for (let i = 0; i < 40; i++) {
 await sleepMs(800);
 
 /** Both buildings at a tier with a herd each (`fed` of them fed), then into the map. */
-async function enter(map, tier, { minutes = 720, fed = 6, silo = true } = {}) {
+async function enter(
+  map,
+  tier,
+  { minutes = 720, fed = 6, silo = true, egg } = {},
+) {
   await p.evaluate(
-    ({ HERDS, tier, fed, silo }) => {
+    ({ HERDS, tier, fed, silo, egg }) => {
       const a = window.__game.scene.getScene("farm").state.animals;
       a.tier = tier + 1;
       a.barnTier = tier + 1;
       a.coopBuilt = true;
       a.barnBuilt = true;
       a.silo = silo;
+      a.incubator = egg ? { egg: "egg", daysLeft: 3 } : undefined;
       let id = 1;
       a.animals = [];
       for (const herd of Object.values(HERDS))
@@ -77,7 +84,7 @@ async function enter(map, tier, { minutes = 720, fed = 6, silo = true } = {}) {
           }),
         );
     },
-    { HERDS, tier, fed, silo },
+    { HERDS, tier, fed, silo, egg },
   );
   const day = { season: "spring", dayOfSeason: 3, weather: "sunny" };
   // Leave first, so the building is drawn afresh at its new tier.
@@ -131,6 +138,30 @@ async function shot(name, [tx, ty, tw, th]) {
   );
   await p.screenshot({ path: `${out}/${name}.png`, clip });
   say({ shot: name });
+}
+
+if (process.argv[3] === "incubator") {
+  for (const tier of [1, 2])
+    for (const [time, minutes] of [
+      ["day", 720],
+      ["night", 1260],
+    ])
+      for (const egg of [false, true]) {
+        await enter("coop", tier, { minutes, egg });
+        await stand(...STAND.coop[tier]);
+        await shot(`coop-t${tier}-${time}-${egg ? "egg" : "empty"}`, BOX.coop);
+      }
+  await enter("coop", 1);
+  await p.evaluate(() => {
+    const a = window.__game.scene.getScene("farm").state.animals;
+    a.incubator = { egg: "egg", daysLeft: 3 };
+  });
+  await sleepMs(800);
+  await stand(12, 3);
+  await shot("coop-put-in-player-front", BOX.coop);
+  say({ errs });
+  await b.close();
+  process.exit(0);
 }
 
 const shots = [];

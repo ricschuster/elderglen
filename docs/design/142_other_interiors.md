@@ -298,6 +298,16 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     the "Feeding Bench" name tag covers part of the troughs.
   - Review image: `art-source/build/review/n2f-farm-ingame.png`
     (`scripts/playtest/farm-interior-look.mjs`).
+- **N2g, the coop's incubator (2026-12-21):** `incubator` and `incubator-egg` 16x32 (`hand_farm.py`)
+  replace the placeholder box: an oak box on legs with a brass vent, a small glazed door over a straw
+  bed and a covered brass oil lamp below. With an egg in, the egg shows against a gold glow and the
+  lamp's slot is bright. Dropped: a straw dome with a round port, a low chest with a glazed front.
+  - **Wall:** the coop's first post and braces moved one column left (9 to 11), clear of the
+    incubator at 12. The left brace is mostly behind the nest boxes, at the smallest coop too.
+  - **Night:** the glass has the lamps' soft halo while an egg is in. Drawing only: it lifts no
+    light pool, so the box itself stays in the dark colours and the halo looks pink.
+  - Review image: `art-source/build/review/n2g-incubator.png`, its game pictures from
+    `farm-interior-look.mjs <out dir> incubator`.
 - **N1e, the net tub and the in-game look (2026-12-21):** `net-post` is gone; `net-tub` 16x32 stands on
   the same tiles: a landing net in a stave tub, its bag over the rim, one cork float (`hand_fisher.py`).
   Only that sheet cell changed. Review: `art-source/build/review/n1e-fisher-ingame.png`, from
