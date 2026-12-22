@@ -562,6 +562,7 @@ function drawHall(farm: FarmScene): void {
 
 /** The plaque's six marks by finished room, over the baked plaque in both states (V6s3). */
 function drawPlaqueMarks(farm: FarmScene): void {
+  if (farm.mapId !== HALL_ART_MAP) return;
   const hall = farm.state.hall;
   hall.rooms.slice(0, HALL_PLAQUE.spots.length).forEach((room, i) => {
     const [x, y] = HALL_PLAQUE.spots[i]!;
