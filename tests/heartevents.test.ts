@@ -51,12 +51,25 @@ describe("heart event data", () => {
   it("validates", () => {
     expect(validateEvents()).toEqual([]);
   });
-  it("has placeholder lines and no em dashes", () => {
+  it("has no em dashes, and each person is all written or all placeholder", () => {
     expect(HEART_EVENTS.length).toBeGreaterThan(0);
-    for (const t of Object.values(LINES)) {
-      expect(t.startsWith("PLACEHOLDER TEXT.")).toBe(true);
+    const kinds = new Map<string, Set<boolean>>();
+    for (const e of HEART_EVENTS)
+      for (const c of e.scene) {
+        const ids =
+          c.cmd === "say"
+            ? [c.line]
+            : c.cmd === "choose"
+              ? c.answers.map((a) => a.line)
+              : [];
+        for (const id of ids) {
+          const kind = kinds.get(e.villager) ?? new Set<boolean>();
+          kinds.set(e.villager, kind.add(LINES[id]!.startsWith("PLACEHOLDER")));
+        }
+      }
+    for (const [who, kind] of kinds) expect(kind.size, who).toBe(1);
+    for (const t of Object.values(LINES))
       expect(t).not.toContain(String.fromCharCode(0x2014));
-    }
   });
 });
 
