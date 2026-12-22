@@ -286,6 +286,17 @@
       "blocks": [],
       "samples": {},
       "named": {}
+    },
+    "tent": {
+      "prefix": "int-tent-",
+      "lamps": {},
+      "pools": {
+        "tent-lantern": { "radius": 8, "dx": 0, "dy": 2 }
+      },
+      "looks": {},
+      "blocks": [],
+      "samples": {},
+      "named": {}
     }
   },
   "maps": {
@@ -2181,6 +2192,25 @@
         ["rug-roll", 2, 30],
         ["potting-corner", 6, 30],
         ["toadstool-log", 10, 30]
+      ]
+    },
+    "quarry-tent": {
+      "set": "tent",
+      "shell": "tent-shell",
+      "rooms": [],
+      "passages": [],
+      "steps": [],
+      "strips": {},
+      "builtins": [
+        ["rug-marl", 5, 7],
+        ["tent-lantern", 5.5, 1],
+        ["named-stones", 5, 3],
+        ["chisel-stand", 3, 4],
+        ["tent-stove", 8, 4],
+        ["tent-crocks", 9, 5],
+        ["bed-marl", 1, 7],
+        ["tent-table", 9, 7],
+        ["tool-crate", 1, 8]
       ]
     }
   }

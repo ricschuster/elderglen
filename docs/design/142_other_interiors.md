@@ -504,3 +504,28 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     plan's bedroom rug. The name tags of the counter and the stand hide, as F1 does.
   - **Open:** the gate to the bedroom shows no leaf, as in the forge. Where the curve cuts a tile, feet can stand up to
     5 px over the wall's foot or stop up to 10 px short of it.
+- **N3g, Maren's room inside (2026-12-22):** map `mine-room` draws with the dwarf set; map, collision and
+  spots unchanged. Review: `art-source/build/review/n3g-maren.png` (`review_n3g.py maren`) and
+  `n3g-n6b-ingame.png` (day and night). Not yet reviewed by someone who did not draw it.
+  - **Shell:** the forge's bare rock and worn floor in a new look `c`: rounded corners as the nook, but no
+    vault, because the room's stepped walls would tear it. No window, no pilasters.
+  - **Pieces** (`dwarf/hand_maren.py`, packed by `export.py dwarf`, no existing cell changed): `bed-maren` and
+    `table-maren` (laid for one, a stool, the book she counts in) 32x40, `chest-maren`, `water-butt`,
+    `practice-post` and `lifting-stones` (chalked one, two, three) 16x32, `sword-rack` 48x40 (one slot empty),
+    `chalk-tally` 32x32, `rug-maren` 48x32 (sage and cream points, hers alone), `mat-woven` 64x32. The stove and
+    larder are the set's `kstove` and `klarder`.
+  - **Light:** `crag-lantern` 16x32 twice, on the two rock steps, one of them by the mat (radius 6), and one
+    dwarf wall lamp. The middle of the floor and the way out stay dim after dark.
+- **N6b, Marl's tent inside (2026-12-22):** map `quarry-tent` draws with a new set `tent`; map, collision and
+  spots unchanged. Review: `art-source/build/review/n6b-tent.png` (`review_n3g.py tent`) and
+  `n3g-n6b-ingame.png`. Not yet reviewed by someone who did not draw it.
+  - **Shell:** `tent-shell` 192x208, one picture (`shell`, as the tower's), so the gable and the slanting back
+    run across the map's square steps. Cream canvas on dry stone, poles crossed and lashed at the ridge, flaps
+    tied back, a trodden earth floor. The day behind the canvas is painted in, brightest at the peak.
+  - **Pieces** (`tent/hand_tent.py`, packed by `export.py tent`): `named-stones` 32x40 (six, each different,
+    over its tag), `bed-marl` 32x40, `tent-stove` 16x64 (its pipe leaves through a leather collar),
+    `chisel-stand`, `tool-crate` and `tent-crocks` 16x32, `tent-table` 32x32, `rug-marl` 32x32 (felt in courses
+    of blocks, one rust), `tent-lantern` 16x32.
+  - **Light:** the one lantern, radius 8. The stove's fire throws none: a second pool inside the lantern's
+    washed the canvas out.
+  - **Exporter:** `export.py` needs a set name, or `all`; anything else stops with the usage line.
