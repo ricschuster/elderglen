@@ -57,6 +57,8 @@ errors. The game's weather and forage are random, so reruns differ.
    about 30 s a run to day 84 (2026-12-04), so 100 runs take most of an hour: pass fewer runs, or run the personas side by side. The time model is in `scripts/sim/world.ts` (`TIME`). Compare
    two builds by running the same personas on both.
 
+`node scripts/playtest/lore.mjs` digs up a library page, rereads it at the shelf and reads four carved stones (note 144).
+
 `npm run playtest:bundles` checks the M3b exit test "every hall bundle can be filled" in the real UI
 (about 80 seconds, `SPEED=4`): it gives the exact goods with `farmGive`, walks to each room's scroll in the
 hall, hands every good in on the hall screen with the keyboard (pool slots such as "Any meal" use a

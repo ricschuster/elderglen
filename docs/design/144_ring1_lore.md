@@ -320,3 +320,39 @@ Items 1 to 3, 9 and 11 are small data edits, not made here (docs only).
 - A search of the new names before release.
 - Whether Hester Thimblemoss of note 83 and Hester of the village should share a name. Left alone. If asked, the villager was named for her.
 - What was scraped away, and by whom, is for the ring 2 design (#20).
+
+## Built
+
+### C1: found pages and inscriptions (2026-12-22)
+
+- **What.** The 20 pages (`src/content/lore-pages.json`) and the 14 inscriptions (`src/content/inscriptions.json`), word for word
+  from the texts note. Rules in `src/core/lore.ts`: fixed order, one a day, the find table, the pity rule, stop at 20. The count
+  is world state (`lore`), the read marks are per player (`loreReadBy`). Page rolls use a stream of their own, so `g.rng` does not move.
+- **Where.** A dug artifact spot (`artifacts.ts`), a mine rock broken with the pickaxe (`mining.ts`; a bomb does not roll) and a
+  fetched fishing chest (`FishingScene.ts`). A dug page replaces that spot's artifact. `LoreScene.ts` is the reading panel and the
+  shelf, with Dunmar's line at the twentieth. Stones are read with Action or a tap, in the talk box under the name "Carving".
+- **Co-op.** Only the host's own finds count. A guest can open the shelf and read, but their read marks are not kept (M4).
+- **Testing.** `farmState({ pages: 0..20 })`, the stage `lore-all-pages`, `tests/lore.test.ts`, `scripts/playtest/lore.mjs`.
+- **Page shelf.** The side bookcase at (1,22) in the library nook, read from (2,22).
+- **Tiles moved** from section 5 of the texts note, to the nearest that fits:
+
+| Id | Map | Tile |
+| --- | --- | --- |
+| `carve-bridge` | `hearthwell` | (109,60), as named |
+| `carve-well` | `hearthwell` | (67,68), the well |
+| `carve-lintel` | `hall` | (29,32), the wall beside the door: (27,32) is where the player arrives |
+| `carve-plaque` | `hall` | (24,2), as named |
+| `carve-nail` | `hall` | (11,5), the wall beside the lost and found, which holds (12,6) |
+| `carve-mine` | `mine` | (8,2): (9,3) is the stairs |
+| `carve-deep` | `mine-120` | (3,0), the top wall, clear of rocks on every day |
+| `carve-oak` | `secret-woods` | (23,4) |
+| `carve-milestone` | `forest` | (72,46), as named |
+| `carve-tower` | `forest` | (23,92), beside the tower door |
+| `carve-stack` | `quarry` | (45,26), just off the build pad |
+| `carve-footbridge` | `mountain` | (50,38), the water side of the deck |
+| `carve-cove` | `cove` | (11,32), the rock that is there |
+| `carve-delta` | `delta` | (38,42), in the water west of the dock |
+
+- **Stand-in art, for the art pass.** A hard rock picture stands for `carve-lintel`, `carve-plaque`, `carve-nail`, `carve-mine`,
+  `carve-deep`, `carve-oak`, `carve-milestone`, `carve-stack`, `carve-footbridge` and `carve-delta`. The chalk candle is a line of
+  text only. `carve-oak`, `carve-milestone` and `carve-stack` stand on open ground and are made solid on load (`src/content/maps.ts`).
