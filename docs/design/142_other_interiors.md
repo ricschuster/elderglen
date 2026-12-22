@@ -1,7 +1,7 @@
 # 142 The other interiors: outside the village, and the farm buildings
 
-Status: settled 2026-12-21e (owner rulings below); the forge nook (proposal 4) and the three new
-plans still need the owner's look. PRIORITIES item 5c step 3. Follows note 133 (interior art), note
+Status: settled 2026-12-21e (owner rulings below); the forge plan with the nook approved the same
+day. The plans of the tower, Maren's room and the tent still need the owner's look. PRIORITIES item 5c step 3. Follows note 133 (interior art), note
 136 (village interiors) and notes 137 and 138 (the approved outsides). Per ADR 0002 it follows the
 idea of Stardew's interiors, not their art.
 
@@ -57,8 +57,10 @@ and the forge. Not here: the mine floors, and the guest cabin (note 110).
    bedroom with one `round-window`, as the outside shows. Layouts stay as checked.
 3. **Farmstead:** the checked layout fits the outside (door left, byre right) and stays. Living
    animals are sprites, never painted into the room (note 138).
-4. **Forge (needs the owner's look):** note 86 says the forge is no home, but Korvi lives and sleeps
-   there (note 80 route, `bed-forge` on bare floor). Add a small sleeping nook cut into the slope.
+4. **Forge (plan approved 2026-12-21):** note 86 says the forge is no home, but Korvi lives and sleeps
+   there (note 80 route, `bed-forge` on bare floor). A sleeping nook, 8 by 4, is cut into the slope behind the
+   shop, its 2 heart door (`korvi`) in the back wall between tools and ore bins; the rest of the layout
+   stays (`docs/design/drafts/interiors-draft/forge.txt`, 20 by 21, 3 row walls).
    Dressed stone at the front, bare rock at the back, the furnace glow as the main light.
 5. **Mine hall:** the portal's masonry, timber props, the rails running in; the layout stays.
 6. **Elf house:** the healer's grown shell in pale driftwood, reed screens, shells and one hanging
@@ -85,13 +87,13 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
 - **N0 maps:** 3 row top walls for the maps whose plan stays.
 - **N1:** the fisher's hut and loft, then the farmstead.
 - **N2:** barn and coop. The key frame is the tier 1 barn with the approved animals in it.
-- **N3:** forge (nook plan first), mine hall, Maren's room (plan first).
+- **N3:** forge (map from the approved plan, a `gates.json` entry), mine hall, Maren's room (plan first).
 - **N4:** the tower: round room mock-up and plan, the owner's look, then the wizard set.
 - **N5:** the beach elf house. **N6:** the tent (plan first). **N7:** greenhouse and farm cave.
 
 ## Open
 
-- The forge nook (proposal 4), and the plans of the tower, Maren's room and the tent.
+- The plans of the tower, Maren's room and the tent.
 
 ## Built
 
