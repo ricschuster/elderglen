@@ -30,7 +30,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 TS = 16
-MAPS = ["general-store", "smithy", "hatter", "sawmill", "inn", "burrow-gardener", "burrow-retired", "burrow-young"]
+MAPS = ["general-store", "smithy", "hatter", "sawmill", "inn", "burrow-gardener", "burrow-retired", "burrow-young",
+        "fisher-hut", "fisher-loft"]
 
 
 def mod(name, path):
@@ -67,7 +68,9 @@ def hung_pieces(data, plan, pics):
         cols = range(x, x + (pic.width + TS - 1) // TS)
         f = face(data["cells"], x, foot)
         item = (i, name, x, foot, lift, cols, box(pic, x, foot, lift, flip))
-        if name.startswith("brimmer-table-lamp"):
+        if name == "loft-ladder":  # stands on the floor and fills the wall up to its hatch (note 142 N1a)
+            standing.append(item)
+        elif name.startswith("brimmer-table-lamp"):
             lamps.append(item)
         else:
             (hung if lift or (f and f[0] == 2) else standing).append(item)

@@ -33,4 +33,10 @@ describe("village window built-ins (note 136 W3)", () => {
     const r = roomsOf("inn");
     expect(r && windowBuiltins(r.plan).length).toBeGreaterThan(0);
   });
+  it("gives the fisher's shop timber windows and the loft one round one", () => {
+    const names = (id: string) =>
+      windowBuiltins(roomsOf(id)!.plan).map((w) => w.name);
+    expect(names("fisher-hut")).toEqual(["timber-window-0", "timber-window-1"]);
+    expect(names("fisher-loft")).toEqual(["round-window-0"]);
+  });
 });

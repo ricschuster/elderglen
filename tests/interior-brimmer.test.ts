@@ -7,6 +7,8 @@ import sawmill from "../src/content/maps/sawmill.json";
 import burrowGardener from "../src/content/maps/burrow-gardener.json";
 import burrowRetired from "../src/content/maps/burrow-retired.json";
 import burrowYoung from "../src/content/maps/burrow-young.json";
+import fisherHut from "../src/content/maps/fisher-hut.json";
+import fisherLoft from "../src/content/maps/fisher-loft.json";
 import rims from "./fixtures/brimmer-store-rims.json";
 import sheet16 from "../art/interiors/interior-brimmer-16x16.json";
 import sheet32 from "../art/interiors/interior-brimmer-16x32.json";
@@ -44,24 +46,23 @@ const { width: w, height: h } = json;
 const CODE = "abcdovABCDo";
 const decode = (rle: string) =>
   [...rle.matchAll(/(\D)(\d+)/g)].map(([, c, n]) => c!.repeat(+n!)).join("");
-const names = new Set(
-  [
-    sheet16,
-    sheet32,
-    sheet48,
-    sheetW,
-    sheet3232,
-    sheet4848,
-    sheet6448,
-    sheet4832,
-    sheet3264,
-    sheet6416,
-    sheet6432,
-    sheet8016,
-    sheet8032,
-    sheet8048,
-  ].flatMap((s) => s.names),
-);
+const sheets = [
+  sheet16,
+  sheet32,
+  sheet48,
+  sheetW,
+  sheet3232,
+  sheet4848,
+  sheet6448,
+  sheet4832,
+  sheet3264,
+  sheet6416,
+  sheet6432,
+  sheet8016,
+  sheet8032,
+  sheet8048,
+];
+const names = new Set(sheets.flatMap((s) => s.names));
 
 describe("Brimmer rooms picker (note 136 V2)", () => {
   it("draws every wall top and rim of the store shop as the key frame does, cell by cell", () => {
@@ -201,6 +202,8 @@ const V3A: Record<string, unknown> = {
   "burrow-gardener": burrowGardener,
   "burrow-retired": burrowRetired,
   "burrow-young": burrowYoung,
+  "fisher-hut": fisherHut,
+  "fisher-loft": fisherLoft,
 };
 
 describe.each(Object.keys(V3A))("Brimmer map %s (note 136 V3a)", (id) => {
@@ -291,5 +294,52 @@ describe.each(Object.keys(V3A))("Brimmer map %s (note 136 V3a)", (id) => {
       expect(missing).toEqual([]);
       expect(p.builtins.length).toBeGreaterThan(14);
     }
+  });
+});
+
+/** Each sheet piece's cell size in px. */
+const sizes = new Map(
+  sheets.flatMap((s) => s.names.map((n) => [n, s.cell] as const)),
+);
+
+describe.each(["fisher-hut", "fisher-loft"])(
+  "fisher map %s (note 142)",
+  (id) => {
+    const mj = V3A[id] as unknown as TiledMapJson;
+    const fixtures = (
+      layersAtTier(mj, 0, new Set()).find((l) => l.name === "fixtures") as {
+        data: number[];
+      }
+    ).data;
+    const { plan: p } = roomsOf(id)!;
+
+    it("covers every fixture cell with a piece", () => {
+      const drawn = new Set<number>();
+      for (const [n, x, foot] of p.builtins) {
+        const [cw, ch] = sizes.get(`int-brimmer-${n}`)!;
+        for (let y = foot - ch! / 16 + 1; y <= foot; y++)
+          for (let c = x; c < x + cw! / 16; c++) drawn.add(y * mj.width + c);
+      }
+      expect(
+        fixtures.flatMap((v, i) => (v && !drawn.has(i) ? [i] : [])),
+      ).toEqual([]);
+    });
+  },
+);
+
+describe("the fisher's ladder (note 142)", () => {
+  it("draws the gate to the loft as floor, not as a doorway", () => {
+    const mj = fisherHut as unknown as TiledMapJson;
+    const shell = composeShell(
+      mj,
+      layersAtTier(mj, 0, new Set()).filter((l) => l.type === "tilelayer"),
+    );
+    const { plan: p, set: s } = roomsOf("fisher-hut")!;
+    const r = composeRooms(shell.grid, p, s, shell.doors);
+    for (const [x, y] of p.floorExits!) {
+      expect(shell.doors.has(y * mj.width + x)).toBe(true);
+      expect(r.pick(x, y)!.base).toMatch(/^plank-/);
+    }
+    expect(r.pick(5, 12)!.base).toBe("doorway");
   });
 });

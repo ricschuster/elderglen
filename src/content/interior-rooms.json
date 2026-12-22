@@ -1685,6 +1685,83 @@
         ["int-brimmer-burrow-plant-0", 10, 16],
         ["int-brimmer-burrow-plant-0", 12, 16]
       ]
+    },
+    "fisher-hut": {
+      "set": "brimmer",
+      "rooms": [
+        {
+          "name": "Rushie's shop",
+          "rect": [1, 3, 10, 9],
+          "look": "t"
+        }
+      ],
+      "passages": [
+        {
+          "rect": [5, 10, 6, 12],
+          "look": "t"
+        }
+      ],
+      "steps": [],
+      "floorExits": [
+        [1, 3],
+        [2, 3]
+      ],
+      "strips": {
+        "t": {
+          "4": "post",
+          "10": "patch"
+        },
+        "b": {}
+      },
+      "builtins": [
+        ["loft-ladder", 1, 2],
+        ["timber-window-0", 5, 2, 6],
+        ["timber-window-1", 7, 2, 6],
+        ["rod-rack", 3, 3],
+        ["fish-tank", 6, 3],
+        ["krange", 8, 3],
+        ["kcounter", 9, 3],
+        ["fish-counter", 2, 5],
+        ["rag-runner", 4, 8],
+        ["round-table-0", 8, 8],
+        ["brimmer-table-lamp-0", 9, 8, 24],
+        ["net-post", 1, 9],
+        ["creel-stack", 10, 9]
+      ]
+    },
+    "fisher-loft": {
+      "set": "brimmer",
+      "rooms": [
+        {
+          "name": "Rushie's loft",
+          "rect": [1, 3, 9, 7],
+          "look": "b",
+          "wallpaper": "wallpaper-moss",
+          "floor": "floor-rush"
+        }
+      ],
+      "passages": [
+        {
+          "rect": [4, 8, 5, 10],
+          "look": "b"
+        }
+      ],
+      "steps": [],
+      "strips": {
+        "t": {},
+        "b": {
+          "3": "patch"
+        }
+      },
+      "builtins": [
+        ["round-window-0", 6, 2, 6],
+        ["quilt-bed-1", 1, 4],
+        ["favour-shelf-0", 4, 3],
+        ["round-burrow-table-0", 8, 4],
+        ["brimmer-table-lamp-0", 9, 4, 24],
+        ["burrow-rug-2", 3, 6],
+        ["sea-chest", 8, 6]
+      ]
     }
   }
 }

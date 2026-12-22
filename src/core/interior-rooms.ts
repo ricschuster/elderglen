@@ -149,6 +149,8 @@ export interface RoomsPlan {
   passages: { rect: Rect4; look: string }[];
   /** Cells drawn as the `step` piece (a timber passage meeting a burrow room). */
   steps: [number, number][];
+  /** Exit cells drawn as plain floor, not a doorway: the foot of a ladder on a back wall (note 142). */
+  floorExits?: [number, number][];
   /** Face strip kind per map column, per look; others alternate `plain-0` and `plain-1`. */
   strips: Record<string, Record<string, string>>;
   /**
@@ -589,13 +591,15 @@ export function composeRooms(
   g: ShellGrid,
   plan: RoomsPlan,
   set: RoomSetDef,
-  doors: ReadonlySet<number> = new Set(),
+  exits: ReadonlySet<number> = new Set(),
   named = true,
 ): RoomsShell {
   const { width: w, height: h } = g;
   const W = w * TS;
   const H = h * TS;
   const N = W * H;
+  const asFloor = new Set((plan.floorExits ?? []).map(([x, y]) => y * w + x));
+  const doors = new Set([...exits].filter((i) => !asFloor.has(i)));
   const looks = Object.keys(set.looks);
   const cellAt = (x: number, y: number) =>
     x < 0 || y < 0 || x >= w || y >= h ? "." : g.cells[y * w + x]!;
