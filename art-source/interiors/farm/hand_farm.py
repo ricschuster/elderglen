@@ -11,6 +11,7 @@ this has run; the names are in `SHAPED` of `seed.py`.
 
 N2d (the hand round after the N2c review) also draws the nest boxes, the perch and a second middle of
 hay for each trough (`-hay-b`, used in turn). N2e draws the footing, the nest boxes and the perch anew.
+N2g adds the coop's incubator, empty and with an egg in.
 """
 import importlib.util
 import io
@@ -626,6 +627,49 @@ def perch():
     return a
 
 
+# N2g: what shows through the incubator's glass, 8 by 8: a dark box with a glint over the straw, or an
+# egg in the straw against the lamp's glow.
+HATCH = {
+    False: ["yyzkzzkk", "yzkzzkkk", "zkzzkkkk", "kkkkkkkk", "kksskkkk", "sthhtsht", "hSthhShs", "tshttsts"],
+    True: ["23333332", "35344333", "334EE433", "34EEEe43", "34EEEe43", "t3EEeq3t", "hSheqhSs", "tshthtst"],
+}
+
+
+def incubator(egg):
+    """An oak hatching box on legs: a lid with a brass vent, a small glazed door with a brass catch, and
+    a covered brass oil lamp under it, its slot bright while an egg is in."""
+    a = seed.empty(32, 16)
+    key = {"o": O, "L": H(6), "l": H(5), "m": H(4), "d": H(3), "k": H(1),
+           "y": I("glass", 1), "z": I("glass", 0),
+           "S": T(7), "h": T(6), "t": T(5), "s": T(4),
+           "E": I("cream", 4), "e": I("cream", 3), "q": I("cream", 2)}
+    key.update({str(n + 1): I("gold", n) for n in range(5)})
+    sprite(a, 0, 4, ["......oooo......",
+                     ".....o3432o.....",
+                     "......o32o......",
+                     ".oooooooooooooo.",
+                     "oLLLLLLLLLLLLLlo",
+                     "olllllllllllllmo",
+                     "oddddddddddddddo",
+                     ".oooooooooooooo.",
+                     ".oLllllllllllmo.",
+                     ".oloooooooooomo."], key)
+    for y, pane in enumerate(HATCH[egg]):
+        side = {3: "3", 4: "2"}.get(y, "m")  # the brass catch
+        sprite(a, 0, 14 + y, [f".olo{pane}o{side}o."], key)
+    sprite(a, 0, 22, [".oloooooooooomo.",
+                      ".olmmmmmmmmmmdo.",
+                      ".oddddddddddddo.",
+                      ".oooooooooooooo.",
+                      "..olo......odo..",
+                      "..olo.oooo.odo..",
+                      "..oloo3432oodo..",
+                      "..olo354451odo.." if egg else "..olo343221odo..",
+                      "..oloo2221oodo..",
+                      "..ooo.oooo.ooo.."], key)
+    return a
+
+
 def build():
     t = {"face-" + f: face(f) for f in seed.FACES}
     for v, n in enumerate(seed.COBBLES):
@@ -643,6 +687,7 @@ def build():
     t["face-window"] = window(t["face-window"], t["face-plain-1"])
     t["window-night"] = window_night(t["face-window"])
     t["nest-boxes"], t["perch"] = nest_boxes(), perch()
+    t["incubator"], t["incubator-egg"] = incubator(False), incubator(True)
     check_footing(t)
     return t
 

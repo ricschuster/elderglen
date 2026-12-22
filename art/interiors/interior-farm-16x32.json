@@ -17,6 +17,8 @@
     "int-farm-trough-low-mid-hay-b",
     "int-farm-partition-mid",
     "int-farm-partition-end",
-    "int-farm-partition-post"
+    "int-farm-partition-post",
+    "int-farm-incubator",
+    "int-farm-incubator-egg"
   ]
 }
