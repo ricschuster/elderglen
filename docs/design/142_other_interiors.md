@@ -1,7 +1,7 @@
 # 142 The other interiors: outside the village, and the farm buildings
 
 Status: settled 2026-12-21e (owner rulings below); the forge plan with the nook approved the same
-day. The plans of the tower, Maren's room and the tent still need the owner's look. PRIORITIES item 5c step 3. Follows note 133 (interior art), note
+day, and the plans of the tower, Maren's room and the tent on 2026-12-22. PRIORITIES item 5c step 3. Follows note 133 (interior art), note
 136 (village interiors) and notes 137 and 138 (the approved outsides). Per ADR 0002 it follows the
 idea of Stardew's interiors, not their art.
 
@@ -44,7 +44,7 @@ and the forge. Not here: the mine floors, and the guest cabin (note 110).
    the whole building (Stardew, checked).
 3. **Maren's room and Marl's tent get a plan each.** The tent is a small room with a peaked back
    (Stardew, checked), with a dwarf's stone and tools. Maren's is a trainer's room cut into the
-   rock. The owner checks both plans first. Considered: the tent only; keeping both boxes.
+   rock. Both plans approved 2026-12-22. Considered: the tent only; keeping both boxes.
 4. **Order:** fisher and farmstead, barn and coop, forge and mine, tower, elf house, tent,
    greenhouse and cave. Considered: barn and coop first; forge and mine first.
 
@@ -93,7 +93,8 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
 
 ## Open
 
-- The plans of the tower, Maren's room and the tent.
+- Nothing on the plans: the tower, Maren's room and the tent were approved 2026-12-22
+  (`docs/design/drafts/interiors-draft/`).
 
 ## Built
 
