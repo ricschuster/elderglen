@@ -504,6 +504,25 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     plan's bedroom rug. The name tags of the counter and the stand hide, as F1 does.
   - **Open:** the gate to the bedroom shows no leaf, as in the forge. Where the curve cuts a tile, feet can stand up to
     5 px over the wall's foot or stop up to 10 px short of it.
+- **N4c, the hermit's tower, review and hand draw round (2026-12-22):** by someone who did not draw it; map,
+  collision, spots and `stage` layer unchanged. The player was walked against every curved edge in the game.
+  Review: `art-source/build/review/n4c-tower.png` (`review_n4c.py`, before and after) and `n4c-tower-ingame.png`.
+  - **Shell:** the wall's courses run on to its sides, with only a line of shade at the edge (was a flat dark
+    patch). The front edges are squarer than an ellipse: feet stood on the wall top at the lowest corners
+    (up to 5 px), now at most 1. Each case throws a shade to its right, so none floats.
+  - **Bedroom:** boards inside a stone curb, and the wall to wall rug is now a round one, 88x52, before the bed.
+    The quilt lost its red, bright blue and most of its marks.
+  - **Hall:** a rush mat with husks and two feathers under the perch fills the right side.
+  - **Pieces redrawn:** `planter-long` (each herb its own shape, no more balls), both herb strings (three and two
+    large bunches, was five and three), the scrolls, egg, letters, spectacles, spoons and leaf mould sack that did
+    not read at 8x, the globe's meridian, the `cauldron`'s steam, the perch's bark, `night-table` without its loose leg.
+  - **Furniture corner:** the starry chair stood over the orb lamp. The new `star-cushion` 16x16 and the rug roll
+    lie in front of the lamp and the stand instead.
+  - **Light:** a brass lantern on the perch (its bell before) and one on the `toadstool-log` by the way out (the
+    taller toadstool before); wider pools for the counter, tall shelf, book table and bedroom candles. A window in a
+    plan may end with the rows its day patch lies lower: the study's now falls on the boards, not on the bookcase.
+  - **Open:** the last step of the way out, the study's globe and the plant room's right wall stay dim after dark.
+    In the corners feet still stop up to 10 px short of the wall, which reads as standing on the curb.
 - **N3g, Maren's room inside (2026-12-22):** map `mine-room` draws with the dwarf set; map, collision and
   spots unchanged. Review: `art-source/build/review/n3g-maren.png` (`review_n3g.py maren`) and
   `n3g-n6b-ingame.png` (day and night). Not yet reviewed by someone who did not draw it.
