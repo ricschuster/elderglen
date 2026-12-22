@@ -92,3 +92,18 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
 ## Open
 
 - The forge nook (proposal 4), and the plans of the tower, Maren's room and the tent.
+
+## Built
+
+- **N0, the maps (2026-12-21):** every top wall in `fisher-hut`, `fisher-loft`,
+  `forest-farmstead`, `beach-elf-house` and `mine` is 3 rows
+  (`tests/village-top-walls.test.ts`). One empty row at the top of each (two in `mine`), then
+  `grow-top-walls.mjs`. The farmstead also got one row at old row 9, between its two bands of
+  rooms: the passage between the bands is one row longer, and no room or fixture was stretched.
+- New sizes (width by height): fisher's hut 12 by 14, loft 11 by 12, farmstead 32 by 24, elf
+  house 14 by 16, mine hall 12 by 9.
+- References moved: the fisher hut's order place (`orders.json`), six walk targets in the
+  `beach-elf`, `farmstead` and `delta` playtests, the farmstead's size in `interior-batch2`, and
+  the aisle exceptions (by `V0_INSERTS`). The rest uses marker names and moved with the maps.
+- Saves: no conversion. Nothing can be placed in these maps, and a resume position falls back to
+  the door if its tile is now blocked (`resumeAt`).
