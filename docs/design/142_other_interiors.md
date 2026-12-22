@@ -448,3 +448,35 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     `floorExits` cell with a `blind` wall above it (N1g). The name tags of the drawn pieces hide, as F1 does.
   - **Open:** Maren's sparring stop stays where it was, some tiles from the dummy. The lamps (radius 2) leave the
     stairs and the lower floor dim after dark.
+- **N3f, the mine hall's review and hand draw round (2026-12-22):** by someone who did not draw it; map,
+  collision and spots unchanged. Review: `art-source/build/review/n3f-mine-hall.png` (`review_n3f.py`, before and
+  after) and `n3f-ingame.png` (the hall by day and night, the forge at night).
+  - **Found and redrawn:** `floor-slab-a` and `-b` had no joint on their lit sides and lay on the floor like
+    paper: they now only paint over one joint each of the crossing the four blocks share, so two slabs become one
+    and every edge is a joint that was there. `mine-stairs` ran out below its arch as a ladder: the arch stands on
+    the floor, with a keystone and foot stones, and the flight narrows and darkens inside it. `mine-lift` flickered
+    with 1 px bars: corner posts, one gate bar a side, a hand rail, lamplit boards behind, whole jambs.
+    `practice-dummy` keeps to columns 2 to 15 and the stairs moved 2 px left, so the two are clear of each other.
+  - **Small:** an iron strap for two stray pixels on `prop-set`, an iron coupling on `ore-cart` (the brass one
+    read as a nose), a boot and a strap in the trainer's box, a narrower `pick-peg` that no longer touches the
+    lift, a trodden hollow for the three lines on `side-sill`. `slayer-board` and `rail-run` passed as they were.
+  - **Light:** new `beam-lantern` 16x32, hung from the beam by the stairs (radius 6), and the lamp in the lift's
+    cage now throws light (radius 5). A set may give `pools` in `interior-rooms.json`: a light's radius and the
+    offset of its middle. Without it a wide piece's pool sits on its left tile, which is why the forge's furnace
+    missed the anvil. The furnace is now centred on its fire with radius 7 (was 4).
+  - **Open:** the other wide hearths (`hearth`, `hearth-wide`, `hearth-healer`) still have the off centre pool, left
+    as asked. The floor by the way out stays dim after dark. Pools pass through walls, as everywhere.
+- **N3e, N4a, N6a, the maps (2026-12-22):** `mine-room`, `hermit-tower` and `quarry-tent` are made
+  from the approved plans with `tmj-to-map.mjs`; layouts unchanged, placeholder tiles until the art.
+  - Sizes (width by height): Maren's room 14 by 15 (was 10 by 8), the tower 23 by 36 (19 by 28),
+    Marl's tent 12 by 13 (10 by 8).
+  - Moved: every marker is kept. The tower's `stage` marks and paths are set again in the same
+    rooms (entry hall door, study centre, left and right, counter room front and counter, bedroom
+    back). The `left_to_right` path now stays inside the study. Maren's sparring stop (`dummy`) is
+    at 8,4 in the mine hall, so the tile below the practice dummy stays free for the player and the
+    stairs arrival stays open.
+  - The converter keeps an outside door 1 tile (the second door tile of a plan is wall), takes a
+    service name without a number, and matches old services by name.
+  - Aisle exceptions for the three maps; one rock step in Maren's room has a single wall row above it.
+  - Saves: no conversion. Nothing can be placed in these maps, and a resume position falls back to
+    the door if its tile is now blocked (`resumeAt`).
