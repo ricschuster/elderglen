@@ -206,6 +206,16 @@ FISHER = {
     (64, 32): ["fish-counter"],
 }
 
+# the forest farmstead (note 142 N1f)
+FARMSTEAD = {
+    (16, 32): ["byre-sill"],
+    (32, 32): ["egg-basket", "milk-churns"],
+    (32, 48): ["hay-barrow"],
+    (48, 32): ["pump-trough"],
+    (48, 48): ["halter-rack", "feed-sacks", "keepers-hearth"],
+    (80, 32): ["keepers-counter"],
+}
+
 
 def household_tiles():
     src = os.path.join(HERE, "..", "furniture", "brimmer")
@@ -220,7 +230,10 @@ def household_tiles():
     spec = importlib.util.spec_from_file_location("bfish", os.path.join(HERE, "brimmer", "seed_fisher.py"))
     bf = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bf)
-    return {**out, **bh.load(), **bg.load(), **bf.load()}
+    spec = importlib.util.spec_from_file_location("bfarmstead", os.path.join(HERE, "brimmer", "hand_farmstead.py"))
+    bs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bs)
+    return {**out, **bh.load(), **bg.load(), **bf.load(), **bs.load()}
 
 
 def brimmer_seed():
@@ -290,7 +303,8 @@ def brimmer(pal):
 
     def more(size):
         return {n: trades[n] for n in TRADES.get(size, []) + HOUSEHOLD.get(size, [])
-                + HOUSEHOLD_SEED.get(size, []) + SIGNATURE.get(size, []) + WINDOWS.get(size, []) + FISHER.get(size, [])}
+                + HOUSEHOLD_SEED.get(size, []) + SIGNATURE.get(size, []) + WINDOWS.get(size, []) + FISHER.get(size, [])
+                + FARMSTEAD.get(size, [])}
     write("interior-brimmer-16x16", {**out, **more((16, 16))}, TS, TS, pal, pre)
     write("interior-brimmer-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in B16_48},
                                      **more((16, 48))}, TS, 3 * TS, pal, pre, foot=True)
