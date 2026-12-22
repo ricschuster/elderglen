@@ -1,11 +1,11 @@
-"""N2a (note 142): the barn and coop key frame.
+"""N2b (note 142): the barn and coop key frame.
 
     python3 art-source/interiors/keyframe_farm.py
 
-Composes `barn.json` at tier 1 and `coop.json` at tier 0 as the game shows them (a tier layer's
-non empty cell wins) in the farm set (`farm/`) with the human set's wall tops, the approved
-animals, a human and a Brimmer laid on top, each on the game's ground shadow. Writes
-`art-source/build/review/n2a-keyframe-barn.png` at 3x, with the approved farm house and the
+Composes `barn.json` at tiers 0, 1 and 2 and `coop.json` at tiers 0 and 2 as the game shows them
+(a tier layer's non empty cell wins) in the farm set (`farm/`) with the human set's wall tops, the
+approved animals, a human and a Brimmer laid on top, each on the game's ground shadow. Writes
+`art-source/build/review/n2b-keyframe-barn.png` at 3x, with the approved farm house and the
 barn's and coop's outsides beside it.
 """
 import importlib.util
@@ -26,22 +26,25 @@ import review as animals  # noqa: E402
 _spec = importlib.util.spec_from_file_location("farm_seed", os.path.join(HERE, "farm", "seed.py"))
 farm = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(farm)
+_spec = importlib.util.spec_from_file_location("farm_hand", os.path.join(HERE, "farm", "hand_farm.py"))
+hand = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(hand)
 human, px, TS, rs = kf.seed, kf.px, kf.TS, kf.rs
 
 REVIEW = os.path.join(ROOT, "art-source", "build", "review")
-OUT = os.path.join(REVIEW, "n2a-keyframe-barn.png")
+OUT = os.path.join(REVIEW, "n2b-keyframe-barn.png")
 Z = 3
 SHADE = ((40, 24, 20), 0.30)  # the game's contact shade over the floor (note 133, I1e)
 # The barn's stall: these wall cells are oak boarding standing on the floor, not cob.
 STALL = {"barn": {(1, 9): "mid", (2, 9): "mid", (3, 9): "mid", (4, 9): "end", (4, 11): "post"},
          "coop": {}}
 # Face strips by map column; the rest plain, alternating.
-STRIPS = {  # a post and its two braces stay inside one tier's columns
+STRIPS = {  # a post and its two braces stay inside one tier's columns; no window in a corner
     "barn": {6: "window", 10: "brace-left", 11: "post", 12: "brace-right", 13: "patch",
-             14: "window", 16: "brace-left", 17: "post", 18: "brace-right", 19: "window",
-             22: "window"},
+             14: "window", 16: "brace-left", 17: "post", 18: "brace-right",
+             20: "brace-left", 21: "post", 22: "brace-right"},
     "coop": {2: "patch", 5: "window", 10: "brace-left", 11: "post", 12: "brace-right",
-             13: "window", 16: "brace-left", 17: "post", 18: "brace-right", 19: "window"},
+             15: "window", 16: "brace-left", 17: "post", 18: "brace-right", 19: "window"},
 }
 # Fixtures against the back wall: piece, left column (foot on the wall's bottom row).
 AGAINST = {"barn": [("hay-store", 1), ("hopper", 9)],
@@ -103,6 +106,8 @@ def shell(name, tier):
     out = kf.hand_caps(out, human.load())
     for piece, tx, ty in STRAW[name]:
         a = tiles[piece]
+        if (tx + P) * TS + a.shape[1] > out.shape[1] - TS or ground[ty, tx + 1] == kf.WALL:
+            continue  # outside this tier's room
         reg = out[(ty + P) * TS:(ty + P) * TS + a.shape[0], (tx + P) * TS:(tx + P) * TS + a.shape[1]]
         reg[a > 0] = a[a > 0]
     floorpx = human.masks(rows)[3]
@@ -114,8 +119,7 @@ def shell(name, tier):
 
 def light(idx, col, P):
     """The small window's day pool on the floor, one step lighter, fading out."""
-    lit = {farm.STONE: farm.I("timber", 4), farm.JOINT: farm.STONE,
-           farm.GAP: farm.I("bark", 5)}
+    lit = {hand.STONE: hand.CROWN, hand.JOINT: hand.STONE, hand.GAP: hand.STONE}
     x0, y0 = (col + P) * TS + 2, (3 + P) * TS + 4
     for y in range(18):
         for x in range(12):
@@ -171,14 +175,19 @@ def main():
                                 "hair-short-front"])
     brim = kf.person("halfling-m", ["hair-curls-short-back", "body", "eyes", "trousers", "shirt",
                                     "boots", "hair-curls-short-front"])
-    barn = compose("barn", 1, 4, [
-        (beast("cow", 0, 2, 0), 5 * TS, 5 * TS - 4, 18), (beast("cow", 1, 1, 0), 13 * TS, 7 * TS, 22),
-        (beast("cow", 1, 0, 0), 16 * TS, 11 * TS - 6, 18), (beast("cow", 0, 4, 0), TS + 8, 12 * TS - 4, 24),
-        (man, 10 * TS, 6 * TS, 10), (brim, 8 * TS, 9 * TS, 10)])
-    coop = compose("coop", 0, 2, [
-        (beast("chicken", 0, 1, 0), 4 * TS, 5 * TS, 8), (beast("chicken", 1, 0, 0), 6 * TS, 6 * TS, 8),
-        (beast("chicken", 0, 3, 2), 8 * TS, 5 * TS - 4, 8), (beast("chicken", 1, 4, 0), 7 * TS + 4, 7 * TS - 5, 8),
-        (man, 2 * TS, 5 * TS, 10), (brim, 3 * TS + 2, 7 * TS - 4, 10)])
+    cows = [(beast("cow", 0, 2, 0), 5 * TS, 5 * TS - 4, 18), (beast("cow", 1, 1, 0), 13 * TS, 7 * TS, 22),
+            (beast("cow", 0, 4, 0), TS + 8, 12 * TS - 4, 24),
+            (man, 10 * TS, 6 * TS, 10), (brim, 8 * TS, 9 * TS, 10)]
+    east = [(beast("cow", 1, 0, 0), 16 * TS, 11 * TS - 6, 18)]
+    far = [(beast("cow", 0, 1, 0), 19 * TS + 8, 7 * TS, 22)]
+    barns = [compose("barn", t, h, cows + (east if t else []) + (far if t > 1 else []))
+             for t, h in ((0, 3), (1, 4), (2, 6))]
+    hens = [(beast("chicken", 0, 1, 0), 4 * TS, 5 * TS, 8), (beast("chicken", 1, 0, 0), 6 * TS, 6 * TS, 8),
+            (beast("chicken", 0, 3, 2), 8 * TS, 5 * TS - 4, 8),
+            (beast("chicken", 1, 4, 0), 7 * TS + 4, 7 * TS - 5, 8),
+            (man, 2 * TS, 5 * TS, 10), (brim, 3 * TS + 2, 7 * TS - 4, 10)]
+    more = [(beast("chicken", 0, 0, 0), 13 * TS, 6 * TS, 8), (beast("chicken", 1, 1, 0), 17 * TS, 5 * TS, 8)]
+    coops = [compose("coop", 0, 2, hens), compose("coop", 2, 4, hens + more)]
     pal = px.variant_palette("home")
     grass = tuple(int(v) for v in px.to_rgba(np.array([[farm.I("meadow", 4)]], np.uint8), pal)[0, 0])
     yard = Image.new("RGBA", (246, 134), grass)
@@ -190,8 +199,9 @@ def main():
         x += im.width + 8
     house = Image.open(os.path.join(REVIEW, "keyframe-farmhouse.png")).convert("RGBA")
     house = house.crop((110, 140, 110 + 738, 140 + 420))  # the start room, already 3x
-    left = [("Barn, tier 1", big(barn)), ("Coop, tier 0", big(coop))]
-    right = [("Approved farm house", house), ("Approved outsides", big(yard))]
+    left = [(f"Barn, tier {t}", big(b)) for t, b in enumerate(barns)]
+    right = [("Coop, tier 0", big(coops[0])), ("Coop, tier 2", big(coops[1])),
+             ("Approved farm house", house), ("Approved outsides", big(yard))]
     pad, lab = 12, 18
     wl, wr = (max(p.width for _, p in c) for c in (left, right))
     ht = max(sum(p.height + lab + pad for _, p in c) for c in (left, right)) + pad
