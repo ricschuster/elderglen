@@ -15,7 +15,9 @@ import {
 } from "./marriage";
 import { eventById } from "./heartevents";
 import { HEART, heartCap, isCandidate } from "./friendship";
+import { farmMapOf } from "./farmtypes";
 import { Inventory } from "./inventory";
+import { placeLight, setFire } from "./lights";
 import { FARM_STORE } from "./mapstore";
 import { pondAt, pondable, putFish } from "./pond";
 import { FISH_POND } from "./pondsite";
@@ -95,6 +97,11 @@ export interface StatePatch {
     out?: { item: string; count: number };
     quest?: { item: string; need: number };
   };
+  /**
+   * Lights standing on the farm, placed through `placeLight` (the spot must be clear). `lit` lights a
+   * campfire or brazier, which otherwise stands unlit.
+   */
+  lights?: { id: string; x: number; y: number; lit?: boolean }[];
   /** Meet everyone in the roster, so the Social tab shows names instead of "???". */
   meetAll?: boolean;
   /** Take the first option of every pending profession choice, so no prompt queues up on load. */
@@ -282,6 +289,8 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
 
   if (p.pond) applyPond(g, p.pond, problems);
 
+  for (const l of p.lights ?? []) applyLight(g, l, problems);
+
   for (const [id, n] of Object.entries(p.items ?? {})) {
     const r = giveItem(g, id, n);
     if (r !== "ok") problems.push(`item ${id}: ${r}`);
@@ -292,6 +301,27 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
       if (giveItem(g, item.id, 1) === "full") break;
 
   return { problems };
+}
+
+/** One light from the pack onto the farm, then lit if asked. */
+function applyLight(
+  g: GameState,
+  { id, x, y, lit }: NonNullable<StatePatch["lights"]>[number],
+  problems: string[],
+): void {
+  const given = giveItem(g, id, 1);
+  if (given !== "ok") {
+    problems.push(`light ${id}: ${given}`);
+    return;
+  }
+  const placed = placeLight(g, farmMapOf(g), FARM_STORE, x, y, id);
+  if (!placed.ok) {
+    g.inventory.remove(id);
+    problems.push(`light ${id} at ${x},${y}: ${placed.reason}`);
+    return;
+  }
+  if (lit && !setFire(g, FARM_STORE, x, y, true).ok)
+    problems.push(`light ${id} at ${x},${y}: cannot be lit`);
 }
 
 /** A built pond, then its fish through the pond's own `putFish` (a throwaway fish each, so the pack is untouched). */

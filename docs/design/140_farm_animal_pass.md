@@ -896,6 +896,8 @@ Ruling 7 on the A4 herd. Nothing is drawn new, saved or sent new.
 
 ## Built: naming on the game's own screen (2026-12-21)
 
+Look approved by the owner 2026-12-21.
+
 The desktop wrapper has no `window.prompt`, so naming an animal failed there without a word. Both places (Name in
 the coop and barn menu, Name at the keeper's counter) now open the naming screen of the horse (note 59) over the
 menu, which is paused behind it.

@@ -654,6 +654,28 @@
         "map": "delta",
         "entry": "from_fisher"
       }
+    },
+    {
+      "id": "farm-night-lights",
+      "group": "Places",
+      "label": "Farm at night, fall 10 pm, lights placed, more in the pack",
+      "patch": {
+        "season": "fall",
+        "dayOfSeason": 5,
+        "weather": "sunny",
+        "minutes": 1320,
+        "map": "farm",
+        "entry": "from_barn",
+        "lights": [
+          { "id": "wood-lamp-post", "x": 63, "y": 22 },
+          { "id": "torch", "x": 66, "y": 22 },
+          { "id": "campfire", "x": 57, "y": 24, "lit": true },
+          { "id": "campfire", "x": 60, "y": 27 },
+          { "id": "iron-lamp-post", "x": 72, "y": 25 },
+          { "id": "torch", "x": 41, "y": 24 }
+        ],
+        "items": { "torch": 3, "campfire": 1, "wood-lamp-post": 1 }
+      }
     }
   ]
 }
