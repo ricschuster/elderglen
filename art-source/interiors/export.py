@@ -208,10 +208,11 @@ FISHER = {
 
 # the forest farmstead (note 142 N1f)
 FARMSTEAD = {
-    (16, 32): ["byre-sill"],
-    (32, 32): ["egg-basket", "milk-churns"],
-    (32, 48): ["hay-barrow"],
-    (48, 32): ["pump-trough"],
+    (16, 32): ["byre-sill", "byre-post"],
+    (32, 16): ["hearth-bench"],
+    (32, 32): ["egg-basket", "milk-churns", "dairy-shelf"],
+    (32, 48): ["hay-barrow", "hay-trusses"],
+    (48, 32): ["pump-trough", "straw-drift"],
     (48, 48): ["halter-rack", "feed-sacks", "keepers-hearth"],
     (80, 32): ["keepers-counter"],
 }
@@ -313,7 +314,7 @@ def brimmer(pal):
     write("interior-brimmer-32x48", {**{n: tiles[n] for n in B32_48}, **more((32, 48))}, 2 * TS, 3 * TS,
           pal, pre, foot=True)
     for size in ((32, 32), (48, 48), (64, 48), (48, 32), (32, 64), (64, 32), (64, 16), (80, 32), (80, 48),
-                 (80, 16)):
+                 (80, 16), (32, 16)):
         write(f"interior-brimmer-{size[0]}x{size[1]}", more(size), size[0], size[1], pal, pre, foot=True)
 
 

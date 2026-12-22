@@ -80,29 +80,51 @@ def straws(a, marks, light=7, dark=4):
             a[y + (s * k) // 3, x + k] = TH(light if lit else dark)
 
 
+def line(m, pts, col, w=1):
+    """Pixels of `col` along straight runs between the points, `w` wide, into the dict `m`."""
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        n = max(abs(x1 - x0), abs(y1 - y0), 1)
+        for k in range(n + 1):
+            x, y = round(x0 + (x1 - x0) * k / n), round(y0 + (y1 - y0) * k / n)
+            for i in range(w):
+                m[x + i, y] = col
+
+
+def lay(a, m):
+    """Lay the pixels of `m` on the picture with the outline round them."""
+    for x, y in m:
+        for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+            if q not in m and 0 <= q[0] < a.shape[1] and 0 <= q[1] < a.shape[0]:
+                a[q[1], q[0]] = O
+    for (x, y), c in m.items():
+        a[y, x] = c
+
+
 # ---------------------------------------------------------------- keepers-counter 80x32
 def keepers_counter():
     parts = [px.read_indexed(os.path.join(HERE, n + ".png"))
              for n in ("counter-left", "counter-mid", "counter-mid", "counter-mid", "counter-right")]
     a = np.hstack(parts).copy()
-    # a round oak measure heaped high with grain
-    rows(a, 6, [(1, 17), (1, 17), (1, 17), (1, 17), (2, 16), (2, 16), (2, 16), (3, 15)], H, 4)
-    R(a, 2, 10, 16, 10, SI(2))
-    draw(a, 1, 0, ["....OOOOOO.......",
-                   "...OHHGGGFOO.....",
-                   "..OHHGHGGGFFO....",
-                   ".OHHGGGGHGGFFO...",
-                   "OGHGGHGGGGGFFEO..",
-                   "OHGGGGGHGGFGFFFO.",
-                   "OOOOOOOOOOOOOOOOO"])
-    # the tin scoop on the top beside it, its oak handle to the right, a little feed spilled
-    draw(a, 20, 5, [".OOOOOO........",
-                    "OGHGGedO.......",
-                    "OHGGedcOOOOOOO.",
-                    "OfeeddcO655544O",
-                    "OeddccbOOOOOOO.",
-                    ".OOOOOO........"])
-    draw(a, 36, 10, ["..G..", "GG.G."])
+    # a round oak measure of loose grain, the scoop's tin mouth sunk in it, its oak handle standing out
+    rows(a, 6, [(1, 18)] * 5 + [(2, 17)] * 3, H, 4)
+    R(a, 2, 7, 17, 7, H(6))
+    R(a, 2, 10, 17, 10, SI(2))
+    draw(a, 1, 1, ["....OOOOOO........",
+                   "..OOHGCHGGOOO.....",
+                   ".OHGHGGCGHGGFOO...",
+                   "OGCHGGHGGFGCGFFO..",
+                   "OHGGCGGHGCGGFGEFO.",
+                   "OGHGGGCGGGFGGCFEFO"])
+    draw(a, 11, 0, ["......OO.",
+                    "....OO65O",
+                    "..OO654O.",
+                    "OOd54OO..",
+                    "OedcO....",
+                    ".OdO....."])
+    for x, y in ((21, 11), (23, 12), (24, 10), (27, 12), (30, 11)):  # a little feed spilled
+        a[y, x] = TH(6)
+    for x, y, n in ((38, 10, 5), (44, 12, 4), (33, 9, 4), (66, 11, 5)):  # knife and wear marks in the top
+        a[y, x:x + n] = H(4)
     # the brass counter bell on its oak foot
     draw(a, 52, 4, ["....OO....",
                     "...OZYO...",
@@ -118,44 +140,72 @@ def keepers_counter():
 
 
 # ---------------------------------------------------------------- halter-rack 48x48
-def collar(a, x, y, col, mid):
-    """A cow's collar hung from a peg: a broad leather loop, a buckle, a big bell at the foot."""
-    egg(a, x + 6, y + 8, 6.6, 8.6, col, mid)
-    for yy in range(y + 3, y + 14):  # the open middle
-        for xx in range(x + 2, x + 11):
-            if ((xx - x - 6) / 4.4) ** 2 + ((yy - y - 8) / 6.2) ** 2 <= 1:
-                e = ((xx - x - 6) / 3.4) ** 2 + ((yy - y - 8) / 5.2) ** 2 > 1
-                a[yy, xx] = O if e else H(3)
-    draw(a, x + 3, y - 2, ["..OOO..", "..O6O..", "..O5O.."])
-    draw(a, x + 2, y + 13, ["..OOOOO..",
-                            ".OZYYYXO.",
-                            ".OZYYXWO.",
-                            "OZYYYYXWO",
-                            "OYYYYYXWO",
-                            "OOOOOOOOO",
-                            "...OXO...",
-                            "...OOO..."])
+HALTER = [".....aaa.....",
+          "...aabbbcc...",
+          "..ab.....bc..",
+          ".ab.......bc.",
+          ".ab.......bc.",
+          ".abbbbbbbbbc.",
+          "..ab.....bc..",
+          "..ab.....bc..",
+          "..ab.....bc..",
+          "...ab...bc...",
+          "...ab...bc...",
+          "...gbbbbbg...",
+          "...a.....c...",
+          "...ab...bc...",
+          "....abbbc....",
+          "......g......",
+          "......t......",
+          "......t......",
+          ".......t.....",
+          ".......tt....",
+          "........t...."]
+
+
+def halter(a, x, y, col):
+    """A halter on its peg: the crown, a browband, cheek straps that draw in to the noseband, the lead below.
+    Thin straps with the boards showing through, so no outline: a dark edge down and right of each strap."""
+    key = {"a": col(4), "b": col(3), "c": col(2), "g": GD(4), "t": TH(6)}
+    on = [(i, j, key[ch]) for j, r in enumerate(HALTER) for i, ch in enumerate(r) if ch != "."]
+    for i, j, _ in on:
+        a[y + j, x + i + 1] = a[y + j + 1, x + i] = H(1)
+    for i, j, c in on:
+        a[y + j, x + i] = c
+    draw(a, x + 4, y - 2, ["OOOOO", "O655O"])
+
+
+def strap_bell(a, x, y):
+    """A small brass bell on a leather strap."""
+    draw(a, x, y, ["..O..", ".O3O.", ".O3O.", ".O2O.", ".OOO.", "OZYXO", "OZYXO", "OYYWO", "OOOOO", "..X.."])
 
 
 def halter_rack():
     a = new(48, 48)
     OB(a, 0, 2, 47, 46, H, 3)  # the boarded back, four wide boards
-    for y in (13, 24):
-        R(a, 2, y, 45, y, H(1))
-        R(a, 2, y + 1, 45, y + 1, H(4))
-    for x, y, n in ((3, 8, 5), (20, 11, 6), (40, 17, 4), (16, 21, 3), (30, 9, 3), (3, 21, 2)):
+    R(a, 2, 17, 45, 17, H(2))
+    for x, y, n in ((3, 9, 4), (20, 23, 6), (40, 24, 5), (15, 21, 3), (30, 9, 3), (3, 24, 3)):
         a[y, x:x + n] = H(2)
     OB(a, 0, 2, 47, 6, H, 5)  # the peg rail
-    collar(a, 2, 5, CO, 3)
-    collar(a, 33, 5, WA, 2)
-    # a coil of halter rope between them, its end hanging with a knot
-    egg(a, 24, 14, 7.6, 7.6, TH, 5)
-    egg(a, 24, 14, 5, 5, TH, 5)
-    egg(a, 24, 14, 3.2, 3.2, lambda s: H(2), 2)
-    for x, y in ((18, 12), (20, 9), (24, 8), (28, 9), (30, 13), (29, 17), (25, 20), (20, 18)):
+    for x, y, n in ((9, 4, 4), (26, 5, 5), (38, 4, 3)):
+        a[y, x:x + n] = H(4)
+    halter(a, 1, 6, CO)
+    halter(a, 34, 6, WA)
+    strap_bell(a, 14, 6)
+    strap_bell(a, 29, 6)
+    # a loose oval coil of rope on the middle peg: two turns not quite in step, a tail with a frayed end
+    m = {}
+    ring = ((23, 7), (21, 9), (20, 12), (20, 16), (21, 19), (23, 21), (25, 20), (26, 17), (26, 12), (25, 9), (24, 7))
+    line(m, ring, TH(5), 2)
+    line(m, ((22, 10), (22, 16), (23, 18), (25, 16), (25, 11), (24, 9)), TH(4))
+    line(m, ((25, 19), (27, 21), (27, 25)), TH(5))
+    lay(a, m)
+    for x, y in ((21, 9), (20, 11), (20, 13), (20, 15), (21, 18), (23, 21), (26, 18), (26, 15), (27, 13), (26, 10)):
+        a[y, x] = TH(7)  # the twist, lit
+    for x, y in ((21, 12), (21, 14), (21, 16), (22, 20), (25, 20), (27, 16), (27, 11), (27, 23)):
         a[y, x] = TH(3)
-    draw(a, 22, 4, ["OOO", "O6O", "OGO", "OGO"])
-    draw(a, 26, 20, [".OGO", ".OFO", "OGGO", "OFFO", ".OO."])
+    a[25, 26] = a[26, 28] = TH(5)
+    draw(a, 22, 5, ["OOOO", "O65O", "OCCO"])
     # the shelf and what stands on it: a pail, a scrubbing brush, a pail
     OB(a, 0, 42, 47, 46, H, 5)
     R(a, 1, 28, 46, 28, H(1))
@@ -237,64 +287,221 @@ def feed_sacks():
 # ---------------------------------------------------------------- hay-barrow 32x48
 def hay_barrow():
     a = new(32, 48)
-    rows(a, 6, [(12, 18), (9, 22), (7, 24), (5, 26), (4, 27), (3, 28), (2, 29), (2, 29), (1, 30), (1, 30), (0, 31),
-                (0, 31), (0, 31), (0, 31), (0, 31), (1, 30), (1, 30), (2, 29)], TH, 6)
-    straws(a, ((10, 9, 6, 1, 1), (17, 8, 5, 1, 1), (6, 12, 7, 1, 1), (14, 12, 6, -1, 1), (3, 16, 6, 1, 1),
-               (11, 17, 8, 1, 1), (20, 13, 5, 1, 0), (22, 17, 6, 1, 0), (5, 19, 5, -1, 0), (15, 20, 7, -1, 0),
-               (9, 14, 4, -1, 0), (18, 16, 4, 1, 0), (24, 20, 5, -1, 0), (4, 21, 4, 1, 1)))
-    for x, y in ((0, 14), (31, 13), (8, 6), (22, 6), (0, 20), (31, 21)):  # loose ends past the outline
-        a[y, x] = TH(5)
-    # the cart's side: two broad boards and the shafts running out to the left foot
-    OB(a, 0, 23, 31, 32, H, 4)
-    R(a, 2, 27, 29, 27, H(2))
-    R(a, 2, 28, 29, 28, H(5))
-    for x in (4, 26):
-        OB(a, x, 21, x + 3, 33, H, 5)
-    draw(a, 1, 33, ["OOOO", "O53O", "O53O", "O53O", "O53O", "O53O", "O53O", "O53O", "O53O", "O53O", "O53O", "O53O", "OOOO"])
-    # one big spoked wheel, iron tyre
-    egg(a, 19, 35, 11.6, 11.6, SI, 2)
-    egg(a, 19, 35, 10.2, 10.2, H, 5)
-    egg(a, 19, 35, 7.6, 7.6, lambda s: O, 0)
-    for k in range(-6, 7):
-        a[35 + k, 18:21] = [H(5), H(4), H(2)]
-        a[34:37, 19 + k] = [H(5), H(4), H(2)]
+    K = H(1)
+    # the far shaft and the far leg, behind the tray
+    m = {}
+    line(m, [(23, 26), (30, 22)], H(4), 1)
+    lay(a, m)
+    # the hay, forked on in lumps: a high crown left of the middle, a slump on the right
+    top = {4: 20, 5: 17, 6: 15, 7: 14, 8: 13, 9: 12, 10: 12, 11: 11, 12: 11, 13: 11, 14: 11, 15: 12, 16: 12, 17: 13,
+           18: 14, 19: 14, 20: 15, 21: 17, 22: 19, 23: 22}
+    for x, y0 in top.items():
+        for y in range(y0, 27):
+            lit = (x - 4) * .5 + (y - y0)
+            a[y, x] = TH(6 if lit < 6 else 5 if lit < 14 else 4)
+        a[y0 - 1, x] = K
+        for q, dx in ((top.get(x - 1, 27), -1), (top.get(x + 1, 27), 1)):  # close the steps of the outline
+            for y in range(y0, q - 1):
+                a[y, x + dx] = K
+    straws(a, ((9, 13, 4, 1, 1), (12, 15, 5, 1, 1), (7, 17, 5, -1, 1), (6, 21, 4, 1, 1), (11, 20, 6, -1, 1),
+               (17, 18, 4, 1, 1), (15, 23, 5, 1, 1), (13, 12, 3, 1, 1), (9, 23, 4, 1, 1),
+               (14, 18, 3, -1, 0), (18, 22, 4, -1, 0), (8, 19, 3, 1, 0), (12, 24, 4, 1, 0), (20, 20, 3, 1, 0)), 7, 3)
+    for x, y, c in ((6, 13, 5), (5, 12, 5), (4, 12, 6), (14, 9, 5), (15, 8, 6), (15, 7, 5), (20, 13, 5), (21, 12, 6),
+                    (22, 12, 5), (3, 19, 5), (2, 18, 5), (24, 20, 5), (25, 20, 6), (11, 9, 5), (10, 9, 5), (9, 8, 6)):
+        a[y, x] = TH(c)  # stalks that stick out of the heap
+    # the tray: a lit rim board, two side boards that draw in to the foot
+    rows(a, 25, [(3, 25), (3, 25), (3, 25), (4, 24), (4, 24), (4, 24), (5, 23), (5, 23), (6, 22), (6, 22)], H, 4)
+    R(a, 4, 26, 24, 26, H(6))
+    R(a, 5, 29, 23, 29, H(1))
+    for x, y, n in ((6, 28, 4), (15, 28, 5), (12, 31, 5), (18, 32, 3)):
+        a[y, x:x + n] = H(3)
+    for x in (11, 19):  # the battens and their nails
+        R(a, x, 27, x + 1, 33, H(5))
+        a[27, x] = a[31, x] = SI(2)
+    for x, y, n, s in ((5, 25, 4, 1), (13, 25, 3, 1), (20, 25, 4, 1)):  # hay over the rim
+        straws(a, ((x, y, n, s, 1),))
+    a[27, 8] = a[28, 8] = a[27, 17] = TH(6)
+    # the near shaft from under the tray to its grip, and the leg it stands on
+    m = {}
+    line(m, [(21, 33), (24, 30), (30, 27)], H(5), 1)
+    line(m, [(21, 34), (24, 31), (29, 28)], H(3), 1)
+    line(m, [(20, 34), (20, 43)], H(4), 2)
+    lay(a, m)
+    R(a, 20, 34, 20, 42, H(5))
+    a[27, 29:31] = H(6)
+    # one small wheel seen a little from the side: a narrow oval, the tyre's edge on the right
+    egg(a, 11, 37, 5.6, 7.4, SI, 2)
+    egg(a, 10, 37, 5.6, 7.4, H, 5)
+    egg(a, 10, 37, 3.9, 5.6, lambda s: H(1), 0)
     for k in range(-4, 5):
-        a[35 + k, 19 + k] = H(4)
-        a[35 + k, 19 - k] = H(4)
-    egg(a, 19, 35, 3, 3, SI, 3)
+        a[37 + k, 10] = H(5)
+    for dx, dy in ((-2, -2), (-1, -1), (1, 1), (2, 2), (-2, 2), (-1, 1), (1, -1), (2, -2)):
+        a[37 + dy, 10 + dx] = H(4)
+    draw(a, 9, 36, ["OOO", "OdO", "OOO"])
     return a
 
 
 # ---------------------------------------------------------------- egg-basket 32x32
 def eggs(a, spots):
     for x, y, c in spots:
-        col, mid = {"w": (CL, 3), "b": (ramp("amber", 4), 3), "g": (ramp("sage", 4), 3)}[c]
-        egg(a, x, y, 3.6, 4.3, col, mid)
+        col, mid = {"w": (CL, 3), "b": (ramp("amber", 4), 3)}[c]
+        draw(a, x, y, [".OOO.", "O...O", "O...O", "O...O", ".OOO."])
+        R(a, x + 1, y + 1, x + 3, y + 3, col(mid))
+        a[y + 1, x + 1] = a[y + 1, x + 2] = a[y + 2, x + 1] = col(mid + 1)
+        a[y + 3, x + 2] = a[y + 3, x + 3] = a[y + 2, x + 3] = col(mid - 1)
 
 
 def egg_basket():
     a = new(32, 32)
     # the handle, an arch over the eggs
-    egg(a, 15.5, 11, 12.6, 11, TH, 5)
-    egg(a, 15.5, 12, 9.6, 9, lambda s: O, 0)
-    for y in range(4, 22):
-        for x in range(7, 25):
-            if ((x - 15.5) / 8.6) ** 2 + ((y - 12) / 8) ** 2 <= 1:
-                a[y, x] = 0
-    eggs(a, ((10, 9, "w"), (16, 8, "b"), (22, 9, "w"), (7, 13, "b"), (13, 12, "w"), (19, 12, "w"), (25, 13, "b")))
-    rows(a, 15, [(1, 30), (1, 30), (1, 30), (2, 29), (2, 29), (2, 29), (3, 28), (3, 28), (4, 27), (4, 27), (5, 26),
-                 (6, 25)], TH, 5)
-    R(a, 2, 16, 29, 16, TH(7))
-    R(a, 2, 17, 29, 17, TH(4))
-    for y, off in ((19, 0), (22, 2), (25, 0)):  # the weave: broad over and under strokes
-        for x in range(4 + off, 27, 5):
-            if a[y, x] != O and a[y, x + 2] != O:
-                a[y, x:x + 3] = TH(6)
-                a[y + 1, x:x + 3] = TH(3)
+    m = {}
+    line(m, ((6, 18), (6, 14), (8, 10), (11, 8), (20, 8), (23, 10), (25, 14), (25, 18)), TH(5))
+    line(m, ((7, 14), (9, 10), (11, 9), (20, 9), (22, 10), (24, 14)), TH(3))
+    lay(a, m)
+    for x, y in ((6, 15), (7, 12), (10, 8), (13, 8), (16, 8), (19, 8)):
+        a[y, x] = TH(7)
+    eggs(a, ((9, 12, "w"), (13, 11, "b"), (17, 12, "w"), (7, 15, "b"), (11, 15, "w"), (15, 15, "w"), (19, 15, "b")))
+    rows(a, 18, [(4, 27), (4, 27), (4, 27), (5, 26), (5, 26), (6, 25), (6, 25), (7, 24), (8, 23)], TH, 5)
+    R(a, 5, 19, 26, 19, TH(7))
+    for x in (7, 11, 16, 20, 24):
+        a[19, x] = TH(5)
+    for y, xs in ((21, (7, 11, 15, 19, 23)), (23, (9, 13, 17, 21))):  # the weave: over and under strokes
+        for x in xs:
+            a[y, x:x + 2] = TH(7 if x < 14 else 6)
+            a[y + 1, x:x + 2] = TH(3)
     # a low oak stand
-    OB(a, 1, 26, 30, 29, H, 5)
-    for x in (2, 26):
+    OB(a, 3, 26, 28, 29, H, 5)
+    a[28, 4:28] = H(3)
+    a[27, 9:13] = a[27, 20:23] = H(4)
+    for x in (4, 24):
         OB(a, x, 28, x + 3, 31, H, 3)
+    return a
+
+
+# ---------------------------------------------------------------- dairy-shelf 32x32
+def dairy_shelf():
+    """The shop's own shelf: whole cheeses and butter above, stoneware crocks tied with cloth below."""
+    a = new(32, 32)
+    R(a, 0, 1, 31, 31, O)
+    R(a, 1, 2, 30, 3, H(6))
+    R(a, 1, 3, 30, 3, H(5))
+    R(a, 2, 5, 29, 28, H(1))
+    for x in (1, 30):
+        R(a, x, 5, x, 28, H(3))
+    for y in (15, 29):
+        R(a, 1, y, 30, y, H(6))
+        R(a, 1, y + 1, 30, y + 1, H(3))
+    for x, y, n in ((6, 2, 4), (19, 3, 5), (9, 29, 3), (22, 29, 4), (12, 15, 3)):
+        a[y, x:x + n] = H(4)
+    # two whole cheeses stacked, a red waxed one with a wedge out, a butter pat on its board
+    draw(a, 2, 6, [".OOOOOOOO.",
+                   "OZZZZZYYYO",
+                   "OYXXXXXWWO",
+                   "OOOOOOOOOO",
+                   "OZZZZYYYYO",
+                   "OYYYYXXXXO",
+                   "OXXXXXWWWO",
+                   "OXWWWWWVVO",
+                   ".OOOOOOOO."])
+    draw(a, 13, 7, ["..OOOOOO..",
+                    ".OTTTTTSO.",
+                    "OTTTZTSSSO",
+                    "OTTZZYSSSO",
+                    "OSZZZYYSRO",
+                    "OSYYXXXXRO",
+                    "ORYYXXXXRO",
+                    ".OOOOOOOO."])
+    draw(a, 23, 10, [".OOOO.", "OnnnmO", "OnmmlO", "O5444O", "OOOOOO"])
+    # three crocks, each its own height
+    draw(a, 2, 18, [".OnnnmO.", "OnOOOOmO", "OOeeddOO", "OeeeddcO", "OeKKKKcO", "OeeeddcO", "OedddccO", "OdddcccO", "OddccccO",
+                    "OdcccccO", ".OOOOOO."])
+    draw(a, 11, 17, ["..OOOOOO..", ".OTTSSSRO.", "OTOOOOOORO", "OOHHGGGFOO", "OHHGGGGFFO", "OHGGGGGFEO", "OCCCCCCCCO", "OGGGGGFFEO",
+                     "OGGGGFFFEO", "OGGGFFFEEO", "OFFFFFEEEO", ".OOOOOOOO."])
+    draw(a, 22, 20, [".OnnmO.", "OnOOOmO", "OOeedOO", "OeeddcO", "OeKKKcO", "OeddccO", "OdddccO", "OddcccO", ".OOOOO."])
+    a[31, 1:31] = O
+    return a
+
+
+# ---------------------------------------------------------------- hearth-bench 32x16
+def hearth_bench():
+    """A low oak bench with a red cushion, in the look of the inn's bench: nothing above the seat."""
+    a = new(32, 16)
+    OB(a, 0, 4, 31, 12, H, 4)
+    R(a, 1, 5, 30, 5, H(5))
+    R(a, 1, 10, 30, 10, H(6))
+    R(a, 1, 11, 30, 11, H(3))
+    for x, y, n in ((2, 7, 3), (1, 9, 2), (26, 6, 4), (27, 8, 3)):
+        a[y, x:x + n] = H(3)
+    R(a, 3, 12, 28, 13, O)
+    R(a, 6, 12, 25, 12, H(2))
+    for x in (2, 26):
+        OB(a, x, 12, x + 3, 15, H, 4)
+        a[13, x + 1] = H(3)
+    OB(a, 6, 2, 25, 10, CO, 3)
+    R(a, 7, 3, 24, 3, CO(5))
+    R(a, 7, 3, 7, 9, CO(4))
+    R(a, 7, 9, 24, 9, CO(2))
+    R(a, 24, 4, 24, 9, CO(2))
+    for x, y in ((11, 6), (16, 5), (21, 6)):  # the tufts and a crease from each
+        a[y, x] = CO(1)
+        a[y + 1, x - 1] = CO(2)
+    a[4, 9:12] = CO(4)
+    return a
+
+
+# ---------------------------------------------------------------- hay-trusses 32x48
+def truss(a, x, y, w, marks):
+    """A cut truss of hay: a squared block, its lit top, two cords, cut stalk ends."""
+    OB(a, x, y, x + w, y + 11, TH, 5)
+    R(a, x + 1, y + 1, x + w - 1, y + 2, TH(6))
+    R(a, x + 1, y + 9, x + w - 1, y + 10, TH(4))
+    straws(a, tuple((x + dx, y + dy, n, s, lit) for dx, dy, n, s, lit in marks), 7, 3)
+    for cx in (x + 3, x + w - 4):
+        R(a, cx, y + 1, cx, y + 10, TH(3))
+        a[y + 1, cx] = a[y + 2, cx] = TH(7)
+    for q in ((x, y), (x + w, y), (x, y + 11), (x + w, y + 11)):
+        a[q[1], q[0]] = 0
+    for dy in (3, 6, 8):  # the cut ends: ragged at both sides, pressed layers between
+        a[y + dy, x] = TH(5)
+        a[y + dy + 1, x + w] = TH(4)
+        a[y + dy, x + 1:x + 3] = TH(3 if dy == 6 else 6)
+        a[y + dy, x + w - 2:x + w] = TH(3)
+
+
+def hay_trusses():
+    a = new(32, 48)
+    truss(a, 6, 14, 18, ((4, 2, 4, 1, 1), (8, 3, 5, 1, 1), (6, 6, 4, -1, 0), (10, 8, 4, -1, 0), (5, 8, 3, 1, 1), (10, 5, 3, 1, 1),
+                          (5, 5, 2, 1, 0)))
+    truss(a, 2, 25, 22, ((4, 3, 5, 1, 1), (10, 2, 4, 1, 1), (6, 7, 5, 1, 0), (12, 5, 5, -1, 1), (14, 8, 3, 1, 0), (9, 5, 3, 1, 0),
+                          (5, 9, 4, -1, 1), (14, 3, 3, 1, 0)))
+    truss(a, 0, 36, 24, ((4, 3, 3, 1, 1), (8, 4, 6, 1, 1), (5, 8, 5, -1, 0), (14, 3, 4, 1, 0), (15, 7, 4, -1, 1), (12, 8, 3, 1, 1),
+                          (6, 6, 3, 1, 0), (10, 2, 3, 1, 1)))
+    for x, y, c in ((11, 13, 6), (10, 12, 5), (19, 13, 5), (20, 12, 6), (1, 31, 5), (4, 24, 5), (3, 23, 6), (24, 34, 5)):
+        a[y, x] = TH(c)
+    # a hay fork leaning on the stack, tines up
+    m = {}
+    line(m, ((26, 46), (28, 18)), H(5))
+    line(m, ((27, 46), (29, 18)), H(3))
+    line(m, ((26, 9), (26, 14), (27, 16), (30, 16), (31, 14), (31, 9)), SI(3))
+    line(m, ((28, 17), (29, 17)), SI(2))
+    lay(a, m)
+    return a
+
+
+# ---------------------------------------------------------------- straw-drift 48x32 (flat)
+def straw_drift():
+    """Trodden straw with no edge: close stalks in the middle, then single dark ones further and further out."""
+    a = new(48, 32)
+    straws(a, ((3, 14, 3, 1, 0), (6, 7, 3, -1, 0), (8, 22, 4, 1, 0), (13, 3, 3, 1, 0), (24, 2, 4, 1, 0), (35, 5, 3, -1, 0),
+               (42, 11, 3, 1, 0), (43, 19, 3, -1, 0), (36, 26, 4, 1, 0), (26, 28, 3, 1, 0), (15, 27, 4, -1, 0),
+               (9, 11, 4, 1, 0), (8, 17, 5, 1, 0), (14, 8, 5, 1, 0), (22, 6, 4, -1, 0), (30, 8, 5, 1, 0), (37, 13, 4, -1, 0),
+               (37, 19, 4, 1, 0), (31, 23, 5, -1, 0), (21, 24, 5, 1, 0), (14, 21, 5, -1, 0)), 6, 4)
+    straws(a, ((13, 13, 6, 1, 0), (20, 11, 6, -1, 0), (28, 12, 6, 1, 0), (32, 17, 5, 1, 0), (24, 20, 6, -1, 0), (16, 18, 6, 1, 0),
+               (21, 16, 7, 1, 0), (28, 18, 5, -1, 0)), 6, 5)
+    straws(a, ((15, 15, 5, 1, 1), (18, 12, 5, 1, 1), (24, 10, 5, 1, 1), (25, 14, 6, 1, 1), (30, 15, 5, -1, 1), (20, 20, 5, 1, 1),
+               (27, 21, 5, 1, 1), (13, 17, 4, -1, 1), (33, 11, 4, 1, 1), (18, 9, 4, -1, 1)), 6, 4)
+    for x, y in ((19, 13), (27, 15), (22, 20), (32, 14)):
+        a[y, x] = TH(7)
     return a
 
 
@@ -316,8 +523,8 @@ def churn(a, x, y, h):
 
 def milk_churns():
     a = new(32, 32)
-    churn(a, 1, 0, 27)
-    churn(a, 16, 4, 28)
+    churn(a, 1, 3, 24)
+    churn(a, 16, 7, 25)
     return a
 
 
@@ -364,17 +571,43 @@ def pump_trough():
     return a
 
 
-# ---------------------------------------------------------------- byre-sill 16x32
+# ---------------------------------------------------------------- byre-sill 16x32 (flat), byre-post 16x32
 def byre_sill():
+    """Three worn doorstep stones level with both floors: no outline, only joints, so it lies flat."""
     a = new(16, 32)
-    OB(a, 4, 0, 11, 31, H, 4)
-    R(a, 5, 0, 5, 31, H(5))
-    R(a, 10, 0, 10, 31, H(3))
-    a[0, 5:11] = H(3)
-    for x, y, n in ((7, 4, 6), (8, 13, 7), (6, 20, 5), (9, 25, 4)):  # worn grain along the board
+    a[:, :] = ST(3)
+    # two joints, neither quite straight
+    for x in range(16):
+        a[10 if x < 9 else 11, x] = ST(2)
+        a[21 if x > 5 else 20, x] = ST(2)
+    a[10, 0] = a[11, 15] = a[20, 0] = a[21, 15] = ST(1)
+    a[:, 0] = ST(2)
+    a[:, 15] = ST(2)
+    R(a, 0, 0, 15, 2, ST(1))  # the wall's shade at both ends
+    R(a, 0, 30, 15, 31, ST(1))
+    for x, y, n in ((5, 5, 5), (4, 6, 4), (6, 14, 6), (5, 15, 8), (6, 16, 4), (5, 25, 5), (7, 26, 4)):
+        a[y, x:x + n] = ST(4)  # the middle worn pale by feet
+    for x, y, n in ((3, 8, 3), (11, 5, 2), (2, 13, 2), (10, 18, 3), (3, 23, 2), (11, 28, 2)):
+        a[y, x:x + n] = ST(2)
+    return a
+
+
+def byre_post():
+    """The oak post that ends the wall over the opening, its foot on a stone pad."""
+    a = new(16, 32)
+    OB(a, 1, 8, 14, 13, H, 5)
+    R(a, 2, 9, 13, 9, H(6))
+    R(a, 2, 12, 13, 12, H(3))
+    OB(a, 3, 13, 12, 28, H, 4)
+    R(a, 4, 14, 5, 27, H(5))
+    R(a, 10, 14, 11, 27, H(3))
+    a[14, 4:12] = H(2)
+    for x, y, n in ((7, 16, 5), (8, 22, 4), (6, 19, 3)):
         R(a, x, y, x, y + n - 1, H(3))
-    for y in (2, 28):
-        draw(a, 7, y, ["OO", "O6"])
+    a[11, 4] = a[11, 11] = O
+    OB(a, 2, 27, 13, 31, ST, 3)
+    R(a, 3, 28, 12, 28, ST(4))
+    a[30, 8:12] = ST(2)
     return a
 
 
@@ -416,10 +649,10 @@ def keepers_hearth():
     # a black kettle on its chain
     R(a, 23, 26, 23, 30, SI(3))
     draw(a, 17, 29, ["....OOOOO....",
-                     "..OOcbbbbOO..",
-                     ".Oc.......bO.",
+                     "..OfeeeddOO..",
+                     ".Oe.......dO.",
                      ".OOOOOOOOOOO.",
-                     "OcdcccbbbbbaO",
+                     "OeffeeeddddcO",
                      ".OOOOOOOOOOO.",
                      ".OdccbbbbbaO.",
                      "OcdccbbbbbbaO",
@@ -442,7 +675,9 @@ def keepers_hearth():
 
 PIECES = {"keepers-counter": keepers_counter, "halter-rack": halter_rack, "feed-sacks": feed_sacks,
           "hay-barrow": hay_barrow, "egg-basket": egg_basket, "pump-trough": pump_trough,
-          "milk-churns": milk_churns, "byre-sill": byre_sill, "keepers-hearth": keepers_hearth}
+          "milk-churns": milk_churns, "byre-sill": byre_sill, "byre-post": byre_post,
+          "dairy-shelf": dairy_shelf, "hearth-bench": hearth_bench, "hay-trusses": hay_trusses,
+          "straw-drift": straw_drift, "keepers-hearth": keepers_hearth}
 NAMES = list(PIECES)
 
 
