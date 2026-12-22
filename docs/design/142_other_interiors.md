@@ -618,3 +618,23 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   - **Open:** the larder's corner in Maren's room, the tent's two front corners and the cottage's front corners stay
     dim after dark. The tools in the crate are hard to name at 1x. In Maren's lower right corner feet touch the rim's
     inner edge.
+- **N7b, the greenhouse, the farm cave and the lanterns, review and hand draw round (2026-12-22):** by someone who did not
+  draw them; maps, collision and spots unchanged. Review: `art-source/build/review/n7b-rooms.png`
+  (`glasshouse/review_n7b.py`, before and after) and `n7b-ingame.png` (`scripts/playtest/glasshouse-cave-look.mjs`).
+  - **Day and night on a whole shell:** `<shell>-day` and `<shell>-night` are pictures of only what the light changes, laid
+    under the dug soil and shown with the windows' light (`drawShellLight` in `farm-draw.ts`). The daylight is no longer in
+    the shell, so no sun lies on the floor after dark.
+  - **Greenhouse:** the side and front walls are now glass on a low coping, with an iron sill, bars and rail (were stone and
+    iron); their panes darken at night. Sunlight on the bare soil is half as strong, so it does not look like a dug square,
+    and dug soil never changes colour under it. The back wall and every piece are as they were.
+  - **Cave:** a ragged trodden way forks from the door to the ledge and the dehydrator (was a pale oval); the day at the way
+    out has a soft edge and goes at night. Two different roosts of grey bats with brown faces, wings folded, hang from a root
+    (`bat-roost`, `bat-roost-b`). The boxes are 14 px wide, lower and darker, in two looks (`mushroom-box-b`).
+  - **Barn and coop:** the lantern's pool grows with the room: radius 10, 13, 15 in the barn and 7, 10, 14 in the coop, so
+    animals at the far ends keep their colours.
+  - **In use:** a ready box and the dehydrator (load, done, empty) were worked with Action in the game.
+  - **Night glass of every plan (N7a's change):** nine rooms compared by picture at 22:00 before and after commit 691d7737
+    (`n7b-nights.png`): general store, inn, library, farm house, forge, fisher's hut and gardener's burrow have no changed
+    pixel, the healer 2; in the hermit's tower 26 screen pixels where the bedroom's bedpost and shelf meet the window.
+  - **Open:** the greenhouse's side walks and the lower corners of its bed stay dim after dark (crops were looked at in the
+    upper left of the bed only). A box without a ready mushroom is still a plain small tray at 1x.
