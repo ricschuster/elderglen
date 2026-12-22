@@ -312,6 +312,19 @@
       "blocks": [],
       "samples": {},
       "named": {}
+    },
+    "glass": {
+      "prefix": "int-glass-",
+      "dayPainted": true,
+      "lamps": {},
+      "pools": {
+        "house-lamp": { "radius": 11, "dx": 0, "dy": 3.5 },
+        "door-lamp": { "radius": 7, "dx": -0.5, "dy": -2 }
+      },
+      "looks": {},
+      "blocks": [],
+      "samples": {},
+      "named": {}
     }
   },
   "maps": {
@@ -2251,6 +2264,24 @@
         ["cup-table", 11, 6],
         ["bed-thalwen", 1, 9],
         ["sea-chests", 11, 9]
+      ]
+    },
+    "greenhouse": {
+      "set": "glass",
+      "shell": "glass-shell",
+      "over": 4,
+      "rooms": [],
+      "passages": [],
+      "steps": [],
+      "strips": {},
+      "builtins": [
+        ["window-wall", 0, -1],
+        ["fern-pots", 1, 0],
+        ["pot-shelf", 4.5, 0],
+        ["house-lamp", 9.5, 0, 8],
+        ["stone-trough", 11.5, 0],
+        ["tool-hooks", 15.5, 0, 6],
+        ["door-lamp", 10.25, 17, 3]
       ]
     }
   }

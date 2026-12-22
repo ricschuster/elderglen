@@ -33,7 +33,7 @@ import { GROUND_LAYER, layerBase, type TiledLayer } from "../core/map";
 import { stampPlaceholder, type MapArtEnv, type MapArtPass } from "./mapart";
 import { TILES_KEY } from "./placeholder-textures";
 import { cutOnto, placedPieces } from "./room-pieces-draw";
-import { sortDepth } from "./depth";
+import { DEPTH, sortDepth } from "./depth";
 
 /**
  * Indoors and underground: rooms, floors, wall faces, doors, fixtures, caves and the
@@ -398,6 +398,15 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
   // one picture of the whole shell (round rooms, note 142 N4b), or the picker's cells
   const whole = plan.shell ? img(plan.shell) : undefined;
   if (whole) ctx.drawImage(whole, 0, 0);
+  // and what rises above the map's edge, off this canvas (note 142 N7a)
+  const over = pieceKey(set.prefix, `${plan.shell}-over`);
+  if (plan.over && tex(over))
+    env.add(
+      scene.add
+        .image(0, -plan.over * TS, over)
+        .setOrigin(0, 0)
+        .setDepth(DEPTH.map),
+    );
   const rim = img("rim");
   for (let y = 0; rooms && rim && y < env.height; y++)
     for (let x = 0; x < env.width; x++) {

@@ -328,8 +328,9 @@ function drawRoomLight(farm: FarmScene, ts: number): void {
     flip: boolean,
     ahead: number,
     self?: PlacedPiece,
+    under = standing,
   ) =>
-    standing.flatMap((s) => {
+    under.flatMap((s) => {
       if (s.piece === self) return [];
       const shown = ahead === OVER.patch && s.lit ? s.lit : s.key;
       const cut = cutOnto(farm, key, box, flip, s.piece, shown, ahead);
@@ -373,12 +374,14 @@ function drawRoomLight(farm: FarmScene, ts: number): void {
         .setDepth(DEPTH.decal + 0.5),
     );
     const floor = { x: r.x, y: r.y, w: r.width, h: r.height };
-    farm.windowPatches.push(
-      patch,
-      ...onto(WINDOW_PATCH_KEY, floor, false, OVER.patch).map((i) =>
-        i.setBlendMode(Phaser.BlendModes.ADD),
-      ),
-    );
+    if (set.dayPainted) patch.setVisible(false);
+    else
+      farm.windowPatches.push(
+        patch,
+        ...onto(WINDOW_PATCH_KEY, floor, false, OVER.patch).map((i) =>
+          i.setBlendMode(Phaser.BlendModes.ADD),
+        ),
+      );
     const nightKey = `${key}-night`;
     if (!farm.textures.exists(nightKey)) continue;
     const glass = {
@@ -394,10 +397,19 @@ function drawRoomLight(farm: FarmScene, ts: number): void {
         .setFlipX(w.flip)
         .setDepth(DEPTH.decal + 0.4),
     );
+    // As the day glass is painted (`paintedOver`): over the standing pieces the plan sets before it.
+    // Those after it, as the greenhouse's shelf, stand in front of the glass.
+    const at = pieces.findIndex(
+      (p) => p.piece.name === w.name && p.piece.x === glass.x,
+    );
+    const behind = pieces
+      .slice(0, at)
+      .filter((p) => p.piece.sortY !== undefined);
     farm.windowNights.push(
-      ...[night, ...onto(nightKey, glass, w.flip, OVER.night)].map((i) =>
-        i.setAlpha(0).setVisible(false),
-      ),
+      ...[
+        night,
+        ...onto(nightKey, glass, w.flip, OVER.night, undefined, behind),
+      ].map((i) => i.setAlpha(0).setVisible(false)),
     );
   }
 }

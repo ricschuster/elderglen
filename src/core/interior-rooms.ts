@@ -101,6 +101,8 @@ export interface RoomSetDef {
   samples: Record<string, string[]>;
   /** Named rim pieces: the sample's look and the cell. */
   named: Record<string, [string, number, number]>;
+  /** The shell has its daylight painted in, so its windows lay no day patch on the floor (the greenhouse, note 142 N7a). */
+  dayPainted?: boolean;
   /** Built-in lamp pictures of the set, each to the furniture id whose `light` radius it casts (note 136 V5). */
   lamps?: Record<string, string>;
   /**
@@ -161,6 +163,11 @@ export interface RoomsPlan {
    * follow: the round rooms of the hermit's tower (note 142 N4b). No cell is composed then.
    */
   shell?: string;
+  /**
+   * Rows the picture rises above the map's top edge (`<shell>-over`), where the map keeps only one row of
+   * back wall: the greenhouse's glass and the farm cave's rock (note 142 N7a). The camera shows them too.
+   */
+  over?: number;
   rooms: RoomDef[];
   /** Floor cells in no room: the look they carry on. */
   /**
@@ -1020,6 +1027,10 @@ export function roomsOf(
   const sets = roomData.sets as unknown as Record<string, RoomSetDef>;
   return { plan, set: sets[plan.set]! };
 }
+
+/** Rows of art above a map's top edge (`RoomsPlan.over`), 0 for most maps. */
+export const rowsOver = (mapId: string): number =>
+  roomsOf(mapId)?.plan.over ?? 0;
 
 /** A window built-in of a plan: its picture name, tile x, foot row and lift in px (note 136 W3). */
 export interface WindowBuiltin {

@@ -164,7 +164,12 @@ import {
   syncVillagers as syncVillagerSprites,
   type VillagerSprite,
 } from "./farm-walkers";
-import { furnishedInterior, outsideColour } from "./art-interiors";
+import { rowsOver } from "../core/interior-rooms";
+import {
+  furnishedInterior,
+  interiorDrawn,
+  outsideColour,
+} from "./art-interiors";
 import { drawMapArt } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
 
@@ -2440,6 +2445,12 @@ export class FarmScene extends Phaser.Scene {
       w: built.w * ts,
       h: built.h * ts,
     };
+    // Rooms whose back wall rises above the map's edge (the greenhouse's glass, note 142 N7a).
+    const over = interiorDrawn(this, this.mapId)
+      ? rowsOver(this.mapId) * ts
+      : 0;
+    world.y -= over;
+    world.h += over;
     const margin = woodMarginOf(this);
     if (margin) {
       const bar = touchProfile ? 0 : (barInsetH(slot) * scale) / zoom;
