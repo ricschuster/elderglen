@@ -1,11 +1,11 @@
-"""N2b (note 142): the barn and coop key frame.
+"""N2d (note 142): the barn and coop key frame.
 
     python3 art-source/interiors/keyframe_farm.py
 
-Composes `barn.json` at tiers 0, 1 and 2 and `coop.json` at tiers 0 and 2 as the game shows them
+Composes `barn.json` and `coop.json` at tiers 0, 1 and 2 as the game shows them
 (a tier layer's non empty cell wins) in the farm set (`farm/`) with the human set's wall tops, the
 approved animals, a human and a Brimmer laid on top, each on the game's ground shadow. Writes
-`art-source/build/review/n2b-keyframe-barn.png` at 3x, with the approved farm house and the
+`art-source/build/review/n2d-keyframe-barn.png` at 3x, with the approved farm house and the
 barn's and coop's outsides beside it.
 """
 import importlib.util
@@ -32,7 +32,7 @@ _spec.loader.exec_module(hand)
 human, px, TS, rs = kf.seed, kf.px, kf.TS, kf.rs
 
 REVIEW = os.path.join(ROOT, "art-source", "build", "review")
-OUT = os.path.join(REVIEW, "n2b-keyframe-barn.png")
+OUT = os.path.join(REVIEW, "n2d-keyframe-barn.png")
 Z = 3
 SHADE = ((40, 24, 20), 0.30)  # the game's contact shade over the floor (note 133, I1e)
 # The barn's stall: these wall cells are oak boarding standing on the floor, not cob.
@@ -41,18 +41,28 @@ STALL = {"barn": {(1, 9): "mid", (2, 9): "mid", (3, 9): "mid", (4, 9): "end", (4
 # Face strips by map column; the rest plain, alternating.
 STRIPS = {  # a post and its two braces stay inside one tier's columns; no window in a corner
     "barn": {6: "window", 10: "brace-left", 11: "post", 12: "brace-right", 13: "patch",
-             14: "window", 16: "brace-left", 17: "post", 18: "brace-right",
-             20: "brace-left", 21: "post", 22: "brace-right"},
-    "coop": {2: "patch", 5: "window", 10: "brace-left", 11: "post", 12: "brace-right",
-             15: "window", 16: "brace-left", 17: "post", 18: "brace-right", 19: "window"},
+             14: "window", 16: "brace-left", 17: "post", 18: "brace-right"},
+    "coop": {10: "brace-left", 11: "post", 12: "brace-right",
+             16: "brace-left", 17: "post", 18: "brace-right"},
 }
-# Fixtures against the back wall: piece, left column (foot on the wall's bottom row).
-AGAINST = {"barn": [("hay-store", 1), ("hopper", 9)],
-           "coop": [("perch", 1), ("hopper", 7), ("nest-boxes", 8)]}
+# The coop's windows come with its tiers (the tier 0 outside has none, note 136 W).
+COOP_WINDOWS = {5: 1, 15: 2}
+
+
+def strips(name, tier):
+    more = {x: "window" for x, t in COOP_WINDOWS.items() if tier >= t} if name == "coop" else {}
+    return {**STRIPS[name], **more}
+
+
+# Fixtures against the back wall: piece, left column (foot on the wall's bottom row), first tier.
+AGAINST = {"barn": [("hay-store", 1, 0), ("hopper", 9, 0), ("hay-store", 21, 2)],
+           "coop": [("perch", 1, 0), ("hopper", 7, 0), ("nest-boxes", 8, 0),
+                    ("nest-boxes", 13, 2), ("perch", 19, 2)]}
 STRAW = {"barn": [("straw-bed", 1, 10), ("straw-0", 12, 4), ("straw-1", 6, 7),
                   ("straw-2", 16, 9), ("straw-few", 9, 5), ("straw-few", 3, 6),
                   ("straw-few", 18, 5), ("straw-few", 11, 10)],
-         "coop": [("straw-1", 7, 3), ("straw-2", 3, 5), ("straw-few", 2, 3)]}
+         "coop": [("straw-1", 7, 3), ("straw-2", 3, 5), ("straw-few", 2, 3),
+                  ("straw-1", 13, 4), ("straw-2", 19, 4)]}
 
 
 def load_map(name, tier):
@@ -98,7 +108,7 @@ def shell(name, tier):
     try:
         out = human.render(
             rows, tiles=tiles,
-            face_at=lambda x, y: STRIPS[name].get(x - P, f"plain-{(x - P) % 2}"),
+            face_at=lambda x, y: strips(name, tier).get(x - P, f"plain-{(x - P) % 2}"),
             floor_at=lambda x, y: floor_at(tiles, x - P, y - P),
             door_at=lambda x, y: (x - P, y - P) == door)
     finally:
@@ -138,7 +148,7 @@ def beast(name, coat, r, c, mirror=False):
 def compose(name, tier, hay, actors):
     idx, shade, tiles, benches, P = shell(name, tier)
     pal = px.variant_palette("home")
-    for col, kind in STRIPS[name].items():
+    for col, kind in strips(name, tier).items():
         if kind == "window" and (col + P + 1) * TS < idx.shape[1] - TS:
             light(idx, col, P)
     rgba = px.to_rgba(idx, pal).astype(float)
@@ -148,12 +158,19 @@ def compose(name, tier, hay, actors):
     pic = lambda n: Image.fromarray(px.to_rgba(tiles[n], pal), "RGBA")  # noqa: E731
     stand = []
     low = "low-" if name == "coop" else ""
+    # the troughs are one run, so they take one shadow (the game package needs the same)
+    run = Image.new("RGBA", (len(benches) * TS, 2 * TS))
     for n, (tx, ty) in enumerate(benches):
         part = "left" if n == 0 else "right" if n == len(benches) - 1 else "mid"
         full = "-hay" if n < hay else ""
-        stand.append((pic(f"trough-{low}{part}{full}"), tx * TS, (ty + 1) * TS, "prop"))
-    for piece, tx in AGAINST[name]:
-        stand.append((pic(piece), tx * TS, 3 * TS, "prop"))
+        if full and part == "mid" and n % 2 == 0:
+            full = "-hay-b"
+        im = pic(f"trough-{low}{part}{full}")
+        run.alpha_composite(im, (n * TS, run.height - im.height))
+    stand.append((run, benches[0][0] * TS, (benches[0][1] + 1) * TS, "prop"))
+    for piece, tx, first in AGAINST[name]:
+        if tier >= first:
+            stand.append((pic(piece), tx * TS, 3 * TS, "prop"))
     for (tx, ty), part in STALL[name].items():
         stand.append((pic("partition-" + part), tx * TS, (ty + 1) * TS, "wall"))
     stand += actors
@@ -187,7 +204,8 @@ def main():
             (beast("chicken", 1, 4, 0), 7 * TS + 4, 7 * TS - 5, 8),
             (man, 2 * TS, 5 * TS, 10), (brim, 3 * TS + 2, 7 * TS - 4, 10)]
     more = [(beast("chicken", 0, 0, 0), 13 * TS, 6 * TS, 8), (beast("chicken", 1, 1, 0), 17 * TS, 5 * TS, 8)]
-    coops = [compose("coop", 0, 2, hens), compose("coop", 2, 4, hens + more)]
+    coops = [compose("coop", 0, 2, hens), compose("coop", 1, 3, hens + more[:1]),
+             compose("coop", 2, 4, hens + more)]
     pal = px.variant_palette("home")
     grass = tuple(int(v) for v in px.to_rgba(np.array([[farm.I("meadow", 4)]], np.uint8), pal)[0, 0])
     yard = Image.new("RGBA", (246, 134), grass)
@@ -200,7 +218,7 @@ def main():
     house = Image.open(os.path.join(REVIEW, "keyframe-farmhouse.png")).convert("RGBA")
     house = house.crop((110, 140, 110 + 738, 140 + 420))  # the start room, already 3x
     left = [(f"Barn, tier {t}", big(b)) for t, b in enumerate(barns)]
-    right = [("Coop, tier 0", big(coops[0])), ("Coop, tier 2", big(coops[1])),
+    right = [("Coop, tier 0", big(coops[0])), ("Coop, tier 1", big(coops[1])), ("Coop, tier 2", big(coops[2])),
              ("Approved farm house", house), ("Approved outsides", big(yard))]
     pad, lab = 12, 18
     wl, wr = (max(p.width for _, p in c) for c in (left, right))
