@@ -401,6 +401,7 @@ import {
 
 import {
   drawGround,
+  syncFarmInside,
   drawRooms,
   drawBuild,
   drawFurnace,
@@ -669,6 +670,8 @@ export class FarmScene extends Phaser.Scene {
   /** The horse under the rider while mounted (a placeholder block). */
   private steed!: Phaser.GameObjects.Image;
   animalImages: Phaser.GameObjects.Image[] = [];
+  /** What the barn's or coop's troughs and silo showed at the last draw (note 142 N2f). */
+  farmInsideSig?: string;
   /** The animals in sight as moving actors (note 140 A4b). Never saved. */
   animalHerd?: AnimalHerd;
   pos: Vec = { x: 0, y: 0 };
@@ -1441,6 +1444,7 @@ export class FarmScene extends Phaser.Scene {
     this.syncVillagers(undefined, dt);
     syncPet(this, dt);
     syncAnimals(this, dt);
+    syncFarmInside(this);
     if (this.net) {
       pollFestivalNet(this);
       updateHuntView(this);

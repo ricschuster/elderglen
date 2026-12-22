@@ -1,3 +1,12 @@
+import {
+  farmPlan,
+  farmShell,
+  farmStraw,
+  drawnTier,
+  FARM_PREFIX,
+  HUMAN_PREFIX,
+  type FarmPlan,
+} from "../core/farm-interior";
 import { CELLAR_MAP, isHouseMap } from "../core/house";
 import { HALL_ART_MAP, hallRegionKey, SHARED_REGION } from "../core/hall-art";
 import {
@@ -30,8 +39,9 @@ import { TILES_KEY } from "./placeholder-textures";
  * `art/interiors/`) with the shell picker (`src/core/interior-shell.ts`); a map with a room
  * plan in `src/content/interior-rooms.json` (the Brimmer houses, note 136 V2; the healer in the
  * elf set, V4e; the library in the dwarf set, V5e) in its set with
- * the rooms picker (`src/core/interior-rooms.ts`); every other indoor map still stamps the
- * old one picture tiles.
+ * the rooms picker (`src/core/interior-rooms.ts`); the barn and coop in the farm set with the
+ * human set's wall tops (`src/core/farm-interior.ts`, note 142 N2f); every other indoor map still
+ * stamps the old one picture tiles.
  */
 export const interiorsPass: MapArtPass = {
   paint(env) {
@@ -49,6 +59,11 @@ export const interiorsPass: MapArtPass = {
     const rooms = roomsOf(env.mapId);
     if (rooms && env.scene.textures.exists(`${rooms.set.prefix}rim`)) {
       paintRooms(env, rooms.plan, rooms.set);
+      return;
+    }
+    const farm = farmPlan(env.mapId);
+    if (farm && env.scene.textures.exists(`${FARM_PREFIX}doorway`)) {
+      paintFarm(env, farm);
       return;
     }
     const set = setOf(env.mapId);
@@ -165,33 +180,12 @@ function paintHouse(env: MapArtEnv, set: string): void {
       const oy = y * TS;
       const pic = img(art.base);
       if (pic) ctx.drawImage(pic, ox, oy);
-      if (art.rule)
-        art.rule.forEach((v, i) => {
-          if (v === NO_RIM) return;
-          ctx.drawImage(rim, v, 0, 1, 1, ox + (i % TS), oy + (i >> 4), 1, 1);
-        });
+      if (art.rule) drawRim(ctx, rim, art.rule, ox, oy);
       for (const o of art.overlays) {
         const p = img(o);
         if (p) ctx.drawImage(p, ox, oy);
       }
-      if (art.shade) {
-        ctx.globalAlpha = SHADE_ALPHA;
-        art.shade.forEach((v, i) => {
-          if (!v) return;
-          ctx.drawImage(
-            rim,
-            VOID_CLASS,
-            0,
-            1,
-            1,
-            ox + (i % TS),
-            oy + (i >> 4),
-            1,
-            1,
-          );
-        });
-        ctx.globalAlpha = 1;
-      }
+      if (art.shade) drawShade(ctx, rim, art.shade, ox, oy);
     }
   // A built-in window moved off the grid: the strip's lintel (pixel rows 14 to 19) and sill
   // (row 38), the only rows where it differs from a plain strip, moved with it.
@@ -237,6 +231,89 @@ function paintHouse(env: MapArtEnv, set: string): void {
           owner = Math.max(owner, shell.owner[y * env.width + x] ?? -1);
     if (owner === env.index) ctx.drawImage(pic, f.x * TS, top);
   }
+}
+
+/** The rim rule's pixels of a cell, in the swatch's colours. */
+function drawRim(
+  ctx: CanvasRenderingContext2D,
+  rim: CanvasImageSource,
+  rule: Uint8Array,
+  ox: number,
+  oy: number,
+): void {
+  rule.forEach((v, i) => {
+    if (v === NO_RIM) return;
+    ctx.drawImage(rim, v, 0, 1, 1, ox + (i % TS), oy + (i >> 4), 1, 1);
+  });
+}
+
+/** The contact shade of a floor cell. */
+function drawShade(
+  ctx: CanvasRenderingContext2D,
+  rim: CanvasImageSource,
+  shade: Uint8Array,
+  ox: number,
+  oy: number,
+): void {
+  ctx.globalAlpha = SHADE_ALPHA;
+  shade.forEach((v, i) => {
+    if (!v) return;
+    ctx.drawImage(rim, VOID_CLASS, 0, 1, 1, ox + (i % TS), oy + (i >> 4), 1, 1);
+  });
+  ctx.globalAlpha = 1;
+}
+
+/** One farm shell per drawn map (note 142 N2f). */
+const farmShells = new WeakMap<readonly TiledLayer[], Shell>();
+
+/** The barn and coop: cells, then the flat straw over them, then the shade over both. */
+function paintFarm(env: MapArtEnv, plan: FarmPlan): void {
+  const { ctx, scene, layer } = env;
+  const base = layerBase(layer.name);
+  if (base === "collision") return;
+  if (base !== GROUND_LAYER) {
+    stampPlaceholder(env, TILES_KEY, ALL_IDS);
+    return;
+  }
+  let shell = farmShells.get(env.layers);
+  if (!shell) {
+    shell = farmShell(env.json, env.layers, plan);
+    farmShells.set(env.layers, shell);
+  }
+  const tex = (key: string) =>
+    scene.textures.exists(key)
+      ? (scene.textures.get(key).getSourceImage() as HTMLImageElement)
+      : undefined;
+  const rim = tex(`${HUMAN_PREFIX}rim`)!;
+  const mine = ownsCell(env, shell);
+  const shades: [Uint8Array, number, number][] = [];
+  for (let y = 0; y < env.height; y++)
+    for (let x = 0; x < env.width; x++) {
+      if (!mine(x, y)) continue;
+      const art = shell.pick(x, y);
+      if (!art) continue;
+      const ox = x * TS;
+      const oy = y * TS;
+      const pic = tex(art.base);
+      if (pic) ctx.drawImage(pic, ox, oy);
+      if (art.rule) drawRim(ctx, rim, art.rule, ox, oy);
+      for (const o of art.overlays) {
+        const p = tex(o);
+        if (p) ctx.drawImage(p, ox, oy);
+      }
+      if (art.shade) shades.push([art.shade, ox, oy]);
+    }
+  // A straw piece is drawn whole by the topmost layer holding any cell it covers.
+  for (const s of farmStraw(plan, drawnTier(env.layers))) {
+    const pic = tex(s.key);
+    if (!pic) continue;
+    let owner = -1;
+    for (let y = s.y; y < s.y + pic.height / TS; y++)
+      for (let x = s.x; x < s.x + pic.width / TS; x++)
+        owner = Math.max(owner, shell.owner[y * env.width + x] ?? -1);
+    if (owner === env.index) ctx.drawImage(pic, s.x * TS, s.y * TS);
+  }
+  for (const [shade, ox, oy] of shades) drawShade(ctx, rim, shade, ox, oy);
 }
 
 /** The placeholder tiles of a fixture layer, but for the cells a drawn piece stands on. */

@@ -1,15 +1,12 @@
 import { hasGlimpseArt } from "../core/artseason";
 import {
   BARN_FOOTPRINT,
-  BARN_MAP,
-  BARN_MAX_TIER,
   siloSite,
   SILO_FOOTPRINT,
   STABLE_FOOTPRINT,
   siteOf,
   barnSite,
   buildingOpen,
-  COOP_MAX_TIER,
   COOP_FOOTPRINT,
   INCUBATOR_TIER,
   COOP_MAP,
@@ -27,6 +24,14 @@ import {
   type BarnTier,
   type CoopTier,
 } from "../core/farmbuildinglooks";
+import {
+  farmFixtures,
+  farmPlan,
+  farmWindows,
+  filledPlaces,
+  troughRun,
+  FARM_PREFIX,
+} from "../core/farm-interior";
 import { FISH_POND, POND_FISH_SPOTS, pondLook } from "../core/pond";
 import { fertilizerById } from "../core/fertilizer";
 import Phaser from "phaser";
@@ -313,6 +318,89 @@ function drawRoomWindows(farm: FarmScene, ts: number): void {
   }
 }
 
+/** What the barn's or coop's troughs and fixtures show: the filled places and the silo. */
+function farmInsideState(farm: FarmScene) {
+  const plan = farmPlan(farm.mapId);
+  if (!plan) return undefined;
+  const places = farm.map.services.filter((s) => s.kind === plan.bench);
+  const { animals, silo } = farm.state.animals;
+  const filled = filledPlaces(animals, plan.building, places.length);
+  return { plan, places, filled, silo, sig: `${farm.mapId} ${filled} ${silo}` };
+}
+
+/** Redraw when an animal eats, goes out or comes in while the player is inside. */
+export function syncFarmInside(farm: FarmScene): void {
+  const now = farmInsideState(farm);
+  if (now && now.sig !== farm.farmInsideSig) farm.render();
+}
+
+/**
+ * The barn and coop (note 142 N2f): the trough run with one shadow, the fixtures against the back
+ * wall and the barn's partition, each sorted by its foot, and the windows' day patch and night glass.
+ */
+function drawFarmInside(farm: FarmScene, ts: number): void {
+  const now = farmInsideState(farm);
+  farm.farmInsideSig = now?.sig;
+  if (!now || !farm.textures.exists(`${FARM_PREFIX}doorway`)) return;
+  const { plan, places, filled, silo } = now;
+  const tier =
+    plan.building === "coop"
+      ? coopVisibleTier(farm.state.animals.tier)
+      : barnVisibleTier(farm.state.animals.barnTier);
+  const keep = <T extends Phaser.GameObjects.Image>(image: T): T => {
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return image;
+  };
+  const wallRow = places[0]?.y ?? 2;
+  const troughs = troughRun(places, filled, plan.low);
+  if (troughs.length) {
+    const left = troughs[0]!.x;
+    const width = troughs.length * ts;
+    keep(propShadow(farm, left + width / 2, troughs[0]!.foot - 1, width - 2));
+  }
+  const fixtures = farmFixtures(plan, tier, silo, wallRow);
+  for (const f of [...troughs, ...fixtures]) {
+    if (!farm.textures.exists(f.key)) continue;
+    const image = keep(
+      farm.add
+        .image(f.x, f.foot, f.key)
+        .setOrigin(0, 1)
+        .setFlipX(f.flip)
+        .setDepth(sortDepth(f.foot - 4)),
+    );
+    // The troughs share their one shadow; the partition is a wall and casts none.
+    const stands = fixtures.includes(f) && !f.key.includes("partition-");
+    if (stands)
+      keep(
+        propShadow(farm, f.x + image.width / 2, f.foot - 1, image.width - 4),
+      );
+  }
+  const night = `${FARM_PREFIX}window-night`;
+  for (const x of farmWindows(plan, tier)) {
+    if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);
+    const patch = keep(
+      farm.add
+        .image((x + 0.5) * ts, (wallRow + 1) * ts, WINDOW_PATCH_KEY)
+        .setOrigin(0.5, 0)
+        .setDisplaySize(ts, 2 * ts)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setDepth(DEPTH.decal + 0.5),
+    );
+    farm.windowPatches.push(patch);
+    if (!farm.textures.exists(night)) continue;
+    const glass = keep(
+      farm.add
+        .image(x * ts, (wallRow + 1) * ts, night)
+        .setOrigin(0, 1)
+        .setAlpha(0)
+        .setVisible(false)
+        .setDepth(DEPTH.decal + 0.4),
+    );
+    farm.windowNights.push(glass);
+  }
+}
+
 /** The built-in lamps of a rooms map: the lit picture over each plain one while lamps burn (note 136 V5). */
 function drawRoomLamps(farm: FarmScene, ts: number): void {
   const rooms = roomsOf(farm.mapId);
@@ -460,6 +548,7 @@ export function drawGround(farm: FarmScene): void {
   if (isHouseMap(farm.mapId)) farm.drawDecor();
   drawRoomWindows(farm, ts);
   drawRoomLamps(farm, ts);
+  drawFarmInside(farm, ts);
   drawHall(farm);
   drawPlaqueMarks(farm);
   // The built-in house windows (note 135) draw as the hung window they look like, unless a bought
@@ -1750,56 +1839,18 @@ export function drawSilo(farm: FarmScene): void {
   );
 }
 
-/** Inside the coop or barn: the feeding bench along the back wall (the animals are `farm-animals.ts`). */
+/**
+ * The big coop's incubator: a warm box, with a glow while an egg is in (no picture yet). The rest of
+ * the barn and coop is `drawFarmInside`; the animals are moving actors (`farm-animals.ts`).
+ */
 export function drawCoopInside(farm: FarmScene): void {
   for (const im of farm.animalImages) im.destroy();
   farm.animalImages = [];
-  const coop = farm.mapId === COOP_MAP;
-  if (!coop && farm.mapId !== BARN_MAP) return;
+  const a = farm.state.animals;
+  if (farm.mapId !== COOP_MAP || a.tier < INCUBATOR_TIER) return;
   const ts = farm.map.tileSize;
   const g = farm.wash;
-  const a = farm.state.animals;
-  if (coop) {
-    g.fillStyle(0x8a6a45, 1).fillRect(3 * ts, 2 * ts + 4, 4 * ts, ts - 4);
-    g.fillStyle(0xe0c068, 1).fillRect(2 * ts + 2, 2 * ts + 3, ts - 4, ts - 3);
-    g.fillStyle(0x6fa8d0, 1).fillRect(7 * ts + 2, 2 * ts + 5, ts - 4, ts - 5);
-    // The deluxe coop's auto-feeder: a metal chute on the back wall.
-    if (a.tier >= COOP_MAX_TIER)
-      g.fillStyle(0x9aa3ad, 1).fillRect(9 * ts + 2, 2 * ts + 3, ts - 4, ts - 3);
-    // The big coop's incubator: a warm box, with a glow while an egg is in.
-    if (a.tier >= INCUBATOR_TIER) {
-      g.fillStyle(0xd9944a, 1).fillRect(
-        12 * ts + 2,
-        2 * ts + 3,
-        ts - 4,
-        ts - 3,
-      );
-      if (a.incubator)
-        g.fillStyle(0xfff2b0, 1).fillRect(
-          12 * ts + 5,
-          2 * ts + 6,
-          ts - 10,
-          ts - 9,
-        );
-    }
-  } else {
-    g.fillStyle(0x8a6a45, 1).fillRect(4 * ts, 2 * ts + 4, 5 * ts, ts - 4);
-    g.fillStyle(0xe0c068, 1).fillRect(3 * ts + 2, 2 * ts + 3, ts - 4, ts - 3);
-    g.fillStyle(0x6fa8d0, 1).fillRect(9 * ts + 2, 2 * ts + 5, ts - 4, ts - 5);
-    if (a.barnTier >= BARN_MAX_TIER)
-      g.fillStyle(0x9aa3ad, 1).fillRect(
-        10 * ts + 2,
-        2 * ts + 3,
-        ts - 4,
-        ts - 3,
-      );
-    // The stall wing, bottom left: cosmetic only (note 23): straw on the floor.
-    g.fillStyle(0xd8c070, 1).fillRect(
-      ts + 3,
-      10 * ts + 4,
-      3 * ts - 6,
-      2 * ts - 8,
-    );
-  }
-  // The animals themselves are moving actors (`farm-animals.ts`, note 140 A4b).
+  g.fillStyle(0xd9944a, 1).fillRect(12 * ts + 2, 2 * ts + 3, ts - 4, ts - 3);
+  if (a.incubator)
+    g.fillStyle(0xfff2b0, 1).fillRect(12 * ts + 5, 2 * ts + 6, ts - 10, ts - 9);
 }
