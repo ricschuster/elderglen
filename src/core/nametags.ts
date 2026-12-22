@@ -76,6 +76,7 @@ const INTERIOR_ART = new Set([
   "service:shop",
   "service:smithy",
   "service:smith", // the forge (note 142 N3b)
+  "service:hermit", // the tower (note 142 N4b)
   "service:carpenter",
   "service:keeper",
   "service:counter-hatter",
@@ -88,6 +89,7 @@ const INTERIOR_ART = new Set([
   "service:furn-stand-human",
   "service:furn-stand-elf",
   "service:furn-stand-dwarf",
+  "service:furn-stand-wizard",
   "exit:room", // the mine hall (note 142 N3d): the side doorway to Maren's room
   "service:lift",
   "service:stairs",

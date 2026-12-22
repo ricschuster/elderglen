@@ -265,6 +265,27 @@
         "corner-out-bl": ["k", 1, 7],
         "corner-out-br": ["k", 8, 7]
       }
+    },
+    "wizard": {
+      "prefix": "int-wizard-",
+      "lamps": {
+        "wizard-wall-lamp-0": "wizard-wall-lamp",
+        "glass-orb-lamp-0": "glass-orb-lamp"
+      },
+      "pools": {
+        "cauldron": { "radius": 6, "dx": 0.5, "dy": -0.5 },
+        "hermit-stove": { "radius": 4, "dx": 0.5, "dy": -0.5 },
+        "hermit-counter": { "radius": 5, "dx": 2.3, "dy": -1.2 },
+        "tall-shelf": { "radius": 3, "dx": 0, "dy": -2 },
+        "book-table": { "radius": 3, "dx": 1.1, "dy": -2 },
+        "night-table": { "radius": 3, "dx": -0.2, "dy": -1 },
+        "keepsake-shelf": { "radius": 4, "dx": 1.6, "dy": -1.5 },
+        "book-pile": { "radius": 2, "dx": 0, "dy": -0.8 }
+      },
+      "looks": {},
+      "blocks": [],
+      "samples": {},
+      "named": {}
     }
   },
   "maps": {
@@ -2119,6 +2140,47 @@
         ["chest-maren", 1, 7],
         ["lifting-stones", 2, 9],
         ["practice-post", 12, 9]
+      ]
+    },
+    "hermit-tower": {
+      "set": "wizard",
+      "shell": "tower-shell",
+      "rooms": [],
+      "passages": [],
+      "steps": [],
+      "strips": {},
+      "builtins": [
+        ["rug-braided", 12, 30],
+        ["loose-pages", 14, 18],
+        ["window", 15.75, 2, -1],
+        ["window", 14, 12, 16],
+        ["wizard-wall-lamp-0", 20.25, 2, -1],
+        ["wizard-wall-lamp-0", 15.5, 11, -7],
+        ["wizard-wall-lamp-0", 18.25, 23, -5],
+        ["wizard-wall-lamp-0", 4.125, 23, -6],
+        ["herb-string", 1, 23, 5],
+        ["herb-string-b", 5.25, 23, 5],
+        ["bed-hermit", 14, 5],
+        ["keepsake-shelf", 17, 3],
+        ["night-table", 20, 6],
+        ["book-pile", 13, 7],
+        ["book-shelf-low", 13, 13],
+        ["scroll-shelf", 19, 13],
+        ["book-table", 11, 17],
+        ["cauldron", 16, 17],
+        ["hermit-stove", 19, 19],
+        ["jar-shelf", 11, 24],
+        ["tall-shelf", 17, 24],
+        ["planter-long", 1, 25],
+        ["stone-basin", 4, 27],
+        ["hermit-counter", 11, 27],
+        ["bird-perch", 18, 28],
+        ["glass-orb-lamp-0", 1, 29],
+        ["stand-wizard", 2, 29],
+        ["starry-chair-0", 1, 30],
+        ["rug-roll", 2, 30],
+        ["potting-corner", 6, 30],
+        ["toadstool-log", 10, 30]
       ]
     }
   }

@@ -156,6 +156,11 @@ export interface RoomDef {
 
 export interface RoomsPlan {
   set: string;
+  /**
+   * The whole shell (floors, walls, wall tops) as one picture of the map's size, for rooms no cell can
+   * follow: the round rooms of the hermit's tower (note 142 N4b). No cell is composed then.
+   */
+  shell?: string;
   rooms: RoomDef[];
   /** Floor cells in no room: the look they carry on. */
   /**

@@ -61,7 +61,7 @@ export const interiorsPass: MapArtPass = {
       return;
     }
     const rooms = roomsOf(env.mapId);
-    if (rooms && env.scene.textures.exists(`${rooms.set.prefix}rim`)) {
+    if (rooms && env.scene.textures.exists(shellKey(rooms))) {
       paintRooms(env, rooms.plan, rooms.set);
       return;
     }
@@ -80,6 +80,10 @@ export const interiorsPass: MapArtPass = {
 };
 
 const ALL_IDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+/** The picture a rooms map cannot be drawn without: its one shell picture, or the set's rim swatch. */
+const shellKey = ({ plan, set }: { plan: RoomsPlan; set: RoomSetDef }) =>
+  pieceKey(set.prefix, plan.shell ?? "rim");
+
 /** The art set of a map painted by the shell picker: a set per map (house, cellar); others have none. */
 function setOf(mapId: string): string | undefined {
   if (isHouseMap(mapId)) return "int-human-";
@@ -345,7 +349,7 @@ function stampFixtures(env: MapArtEnv, drawn: ReadonlySet<number>): void {
 /** One rooms shell per drawn map (note 136 V2). */
 const roomShells = new WeakMap<
   readonly TiledLayer[],
-  { shell: Shell; rooms: RoomsShell }
+  { shell: Shell; rooms?: RoomsShell }
 >();
 
 /**
@@ -361,7 +365,9 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
     const shell = composeShell(env.json, env.layers);
     entry = {
       shell,
-      rooms: composeRooms(shell.grid, plan, set, shell.doors),
+      rooms: plan.shell
+        ? undefined
+        : composeRooms(shell.grid, plan, set, shell.doors),
     };
     roomShells.set(env.layers, entry);
   }
@@ -388,9 +394,12 @@ function paintRooms(env: MapArtEnv, plan: RoomsPlan, set: RoomSetDef): void {
     stampPlaceholder(env, TILES_KEY, ALL_IDS);
     return;
   }
-  const rim = img("rim")!;
   const mine = ownsCell(env, shell);
-  for (let y = 0; y < env.height; y++)
+  // one picture of the whole shell (round rooms, note 142 N4b), or the picker's cells
+  const whole = plan.shell ? img(plan.shell) : undefined;
+  if (whole) ctx.drawImage(whole, 0, 0);
+  const rim = img("rim");
+  for (let y = 0; rooms && rim && y < env.height; y++)
     for (let x = 0; x < env.width; x++) {
       if (!mine(x, y)) continue;
       const art = rooms.pick(x, y);
@@ -549,7 +558,7 @@ const VOID_COLOUR = 0x170f0b;
 export function interiorDrawn(scene: Phaser.Scene, mapId: string): boolean {
   const has = (key: string) => scene.textures.exists(key);
   const rooms = roomsOf(mapId);
-  if (rooms) return has(`${rooms.set.prefix}rim`);
+  if (rooms) return has(shellKey(rooms));
   if (mapId === HALL_ART_MAP)
     return has(hallRegionKey(SHARED_REGION, "ruined"));
   if (farmPlan(mapId)) return has(`${FARM_PREFIX}doorway`);
