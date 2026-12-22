@@ -77,6 +77,8 @@ export type Outcome =
       note?: string;
       /** A ladder was revealed under the broken rock. */
       ladder?: boolean;
+      /** A library page was found (note 144): the scene shows it. */
+      page?: string;
     };
 
 const fail = (reason: string): Outcome => ({ ok: false, reason });

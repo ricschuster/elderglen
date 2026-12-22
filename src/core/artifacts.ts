@@ -5,6 +5,7 @@ import { swingCost } from "./upgrades";
 import { dateOf, type Season } from "./calendar";
 import artifactData from "../content/artifacts.json";
 import type { GameState } from "./save";
+import { findPage, pageRandom } from "./lore";
 import { tileKey } from "./tilekey";
 
 /**
@@ -197,7 +198,9 @@ export function digSpot(
   if (!g.spots.at(x, y)) return fail("nothing to dig");
   g.spots.remove(x, y);
   swing(g);
-  return give(g, x, y, digRoll(areaId, random));
+  // A library page is checked before the area's table (note 144).
+  const page = findPage(g, "dig", pageRandom(g, "dig", x, y));
+  return page ? { ok: true, page } : give(g, x, y, digRoll(areaId, random));
 }
 
 /** The hoe on open mine ground: uses a swing and may turn up an artifact. */

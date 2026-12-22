@@ -1,4 +1,17 @@
 import { hallRestored } from "../core/bundles";
+import { HALL_ART_MAP } from "../core/hall-art";
+import {
+  asEvent,
+  DOORSTOP,
+  finishStory,
+  STORY_LINES,
+  storySceneById,
+  type StoryScene,
+} from "../core/storyscenes";
+import { bodyFrame, type BodyDir } from "../core/body";
+import { bridgeState } from "../core/bridge";
+import { paintHall } from "./hall-draw";
+import { PROP_KINDS, propTexture } from "./story-props";
 import Phaser from "phaser";
 import { audio } from "../audio/engine";
 import { isSfx } from "../core/audio";
@@ -27,7 +40,12 @@ import { cameraBounds, worldZoom } from "../core/view";
 import { holdsOf } from "../core/worldflags";
 import { mapFiles, maps } from "../content/maps";
 import stages from "../content/heart-event-stages.json";
-import { hatCell, PLAYER_ORIGIN_Y, playerBody } from "./art-body";
+import {
+  hatCell,
+  PLAYER_BODY_KEY,
+  PLAYER_ORIGIN_Y,
+  playerBody,
+} from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { outsideColour } from "./art-interiors";
@@ -80,6 +98,17 @@ interface Actor {
   hidden: boolean;
   /** The worn hat, on the player only. */
   hat?: Phaser.GameObjects.Image;
+  /** The way they face, in a story scene. */
+  dir: BodyDir;
+  /** Raised above their feet: on a ladder or a stone. */
+  lift: number;
+}
+
+interface Prop {
+  img: Phaser.GameObjects.Image;
+  kind: string;
+  /** Who holds it, and where on them. */
+  by?: { who: string; dx: number; dy: number };
 }
 
 /**
@@ -111,6 +140,9 @@ export class HeartEventScene extends Phaser.Scene {
   private extra: Phaser.GameObjects.GameObject[] = [];
   private awaitTap: (() => void) | undefined;
   private over = false;
+  /** A story scene (note 144): story state started it, not friendship. */
+  private story: StoryScene | undefined;
+  private props = new Map<string, Prop>();
 
   constructor() {
     super("heart-event");
@@ -118,13 +150,17 @@ export class HeartEventScene extends Phaser.Scene {
 
   init(data: HeartEventData): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
+    this.story = storySceneById(data.id);
+    this.props = new Map();
     // A wedding is built from the id; former spouses stand in as guests (note 12).
-    this.event = isWeddingId(data.id)
-      ? weddingEvent(
-          data.id.slice("wedding-".length),
-          weddingGuests(this.state, data.id.slice("wedding-".length)),
-        )
-      : eventById(data.id)!;
+    this.event = this.story
+      ? asEvent(this.story)
+      : isWeddingId(data.id)
+        ? weddingEvent(
+            data.id.slice("wedding-".length),
+            weddingGuests(this.state, data.id.slice("wedding-".length)),
+          )
+        : eventById(data.id)!;
     this.replay = data.replay === true;
     this.returnTo = data.returnTo;
     this.run = SceneRun.of(this.event, this.replay, worldOf(this.state));
@@ -209,12 +245,62 @@ export class HeartEventScene extends Phaser.Scene {
   }
 
   private show(c: Cmd, next: () => void, after: (ms: number) => void): void {
+    // A story scene is as much motion as talk, so the box leaves while things move.
+    if (this.story && c.cmd !== "say") this.box.away();
     switch (c.cmd) {
+      case "put":
+        this.put(c);
+        return next();
+      case "move":
+        return this.moveProp(c, next);
+      case "carry": {
+        const p = this.props.get(c.prop);
+        if (p) {
+          this.tweens.killTweensOf(p.img);
+          p.by = { who: c.who, dx: c.dx ?? 0, dy: c.dy ?? 0 };
+          this.carried();
+        }
+        return next();
+      }
+      case "remove":
+        this.props.get(c.prop)?.img.destroy();
+        this.props.delete(c.prop);
+        return next();
+      case "anim":
+        this.animate(c.prop, c.anim, c.ms ?? 600);
+        return after(c.ms ?? 600);
+      case "hop":
+        return this.hop(c.who, c.to, c.ms ?? 450, next);
+      case "lift": {
+        const a = this.actor(c.who);
+        this.tweens.add({
+          targets: a,
+          lift: c.by,
+          duration: c.ms ?? 250,
+          onUpdate: () => {
+            a.box.setY(a.baseY - a.lift);
+            this.follow(c.who);
+          },
+          onComplete: next,
+        });
+        return;
+      }
+      case "together": {
+        let left = c.cmds.length;
+        const t = this.token;
+        const done = (): void => {
+          left -= 1;
+          if (left === 0 && t === this.token) next();
+        };
+        for (const k of c.cmds)
+          this.show(k, done, (ms) => void this.time.delayedCall(ms, done));
+        return;
+      }
       case "place":
         this.reposition(c.who, c.mark);
         return next();
       case "walk":
-        return this.walk(c.who, c.path, next);
+        return this.walk(c, next);
       case "hide":
       case "show": {
         const a = this.actor(c.who);
@@ -226,17 +312,24 @@ export class HeartEventScene extends Phaser.Scene {
         return this.pose(c.who, c.pose, next);
       case "pan": {
         const to = this.panTarget(c.to);
+        const ms = c.ms ?? GLIDE_MS;
         if (this.cam && to) {
-          this.cam.pan(to.x, to.y, GLIDE_MS, "Sine.easeInOut");
-          return after(GLIDE_MS + 30);
+          this.cam.pan(to.x, to.y, ms, "Sine.easeInOut", true);
+          return after(ms + 30);
         }
         // The placeholder room has no camera, so a pan outlines the person.
         this.outline(c.to);
         return next();
       }
       case "face": {
-        // The people have one frame, so facing flips it toward the other.
         const a = this.actor(c.who);
+        if (this.story) {
+          const to = this.pointOf(c.toward);
+          if (to) this.turn(a, to.x - a.box.x, to.y - a.baseY);
+          this.follow(c.who);
+          return next();
+        }
+        // The people have one frame, so facing flips it toward the other.
         const b = this.actor(c.toward);
         if (b.box.x !== a.box.x) a.box.setFlipX(b.box.x < a.box.x);
         return next();
@@ -260,7 +353,7 @@ export class HeartEventScene extends Phaser.Scene {
         return after(c.ms);
       case "say":
         this.outline(c.who);
-        this.say(actorName(c.who), LINES[c.line] ?? c.line, c.who, next);
+        this.say(this.speakerName(c.who), this.lineText(c.line), c.who, next);
         return;
       case "emote": {
         const a = this.actor(c.who);
@@ -324,7 +417,7 @@ export class HeartEventScene extends Phaser.Scene {
         y,
         700,
         32,
-        `${i + 1}. ${LINES[a.line] ?? a.line}`,
+        `${i + 1}. ${this.lineText(a.line)}`,
         () => pick(i),
       );
       // A press must not also advance the scene behind the button.
@@ -351,13 +444,26 @@ export class HeartEventScene extends Phaser.Scene {
     const portrait = who && villagerById(who) ? who : undefined;
     this.box.say(name, text, portrait, next);
     const tap = (): void => {
-      this.awaitTap = this.box.press() ? tap : undefined;
+      // Closing the box runs `next`, which may open the next line and set its own tap.
+      this.awaitTap = undefined;
+      if (this.box.press()) this.awaitTap = tap;
     };
     this.awaitTap = tap;
   }
 
   update(): void {
     this.box.tick();
+    this.carried();
+  }
+
+  /** A story scene names people as the player knows them (Old Greencoat, Lane). */
+  private speakerName(who: string): string {
+    if (who === "") return "";
+    return (this.story && villagerById(who)?.knownAs) || actorName(who);
+  }
+
+  private lineText(id: string): string {
+    return (this.story ? STORY_LINES : LINES)[id] ?? id;
   }
 
   // ---- Stage ---------------------------------------------------------------
@@ -383,7 +489,7 @@ export class HeartEventScene extends Phaser.Scene {
    * the clock is frozen and the player, map and camera are as they were when it ends.
    */
   private buildStage(): void {
-    const id = STAGE_MAPS[this.event.place]?.map;
+    const id = this.mapIdOf() ?? "";
     const json = id ? mapFiles[id] : undefined;
     if (!id || !json) return;
     const holds = holdsOf(this.state);
@@ -400,6 +506,7 @@ export class HeartEventScene extends Phaser.Scene {
         season: dateOf(day).season,
         houseTier: this.state.houseTier,
         hallRestored: hallRestored(this.state.hall),
+        bridge: bridgeState(this.state),
       },
       MAP_PASSES,
     );
@@ -415,16 +522,17 @@ export class HeartEventScene extends Phaser.Scene {
     // Drawn first, so the menu camera's dialogue lies over it.
     this.cameras.cameras.splice(this.cameras.cameras.indexOf(cam), 1);
     this.cameras.cameras.unshift(cam);
-    cam.setBackgroundColor(outsideColour(this, this.mapIdOf()));
+    cam.setBackgroundColor(outsideColour(this, this.mapIdOf()!));
     this.cam = cam;
     for (const layer of art) for (const o of layer.objects) this.world(o);
+    if (id === HALL_ART_MAP) this.dressHall();
     this.layoutStage();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.layoutStage, this);
     const first =
       this.event.scene.find((c) => c.cmd === "place" && c.who === "player") ??
       this.event.scene.find((c) => c.cmd === "place");
     const at = first?.cmd === "place" ? this.markPoint(first.mark) : undefined;
-    if (at) cam.centerOn(at.x, at.y);
+    if (at) cam.centerOn(at.x, at.y + (this.story ? 20 : 0));
   }
 
   /** Size the stage camera to the window, and keep the map within its bounds. */
@@ -435,7 +543,7 @@ export class HeartEventScene extends Phaser.Scene {
     const percent =
       (this.registry.get(WORLD_ZOOM_KEY) as number | undefined) ?? 100;
     this.baseZoom = worldZoom(percent, width, height);
-    const built = maps.get(this.mapIdOf()).bounds;
+    const built = maps.get(this.mapIdOf()!).bounds;
     const ts = this.ts;
     const b = cameraBounds(
       built.w * ts,
@@ -451,8 +559,261 @@ export class HeartEventScene extends Phaser.Scene {
       .setBounds(b.x, b.y, b.w, b.h);
   }
 
-  private mapIdOf(): string {
-    return STAGE_MAPS[this.event.place]!.map;
+  private mapIdOf(): string | undefined {
+    return this.story?.map ?? STAGE_MAPS[this.event.place]?.map;
+  }
+
+  /** The hall's own pictures over the map, and the doorstop by the door. */
+  private dressHall(): void {
+    paintHall(this.state.hall, false, (x, y, key, depth) => {
+      if (!this.textures.exists(key)) return undefined;
+      return this.world(
+        this.add.image(x, y, key).setOrigin(0, 0).setDepth(depth),
+      );
+    });
+    if (!this.story) return;
+    const p = this.tilePoint(DOORSTOP);
+    this.put({
+      cmd: "put",
+      prop: "doorstop",
+      kind: "doorstop",
+      xy: [p.x, p.y],
+    });
+  }
+
+  // ---- Props (note 144) ------------------------------------------------------
+
+  private put(c: Extract<Cmd, { cmd: "put" }>): void {
+    const def = PROP_KINDS[c.kind];
+    if (!def) return;
+    const at = c.xy
+      ? { x: c.xy[0], y: c.xy[1] }
+      : this.markPoint(c.at ?? c.prop);
+    const x = at.x + (c.dx ?? 0);
+    const y = at.y + (c.dy ?? 0);
+    let p = this.props.get(c.prop);
+    if (!p) {
+      const img = this.world(
+        this.add
+          .image(x, y, propTexture(this, c.kind))
+          // Wall lamps and the plates are placed by their top left.
+          .setOrigin(c.xy && c.prop !== "doorstop" ? 0 : 0.5, c.xy ? 0 : 1),
+      );
+      if (c.xy && c.prop === "doorstop") img.setOrigin(0.5, 1);
+      p = { img, kind: c.kind };
+      this.props.set(c.prop, p);
+    }
+    p.by = undefined;
+    p.img.setPosition(x, y);
+    this.sortProp(p);
+    if (c.kind === "water") p.img.setScale(1, 0.05);
+    if (c.kind === "fish") p.img.setAlpha(0);
+  }
+
+  private sortProp(p: Prop): void {
+    const def = PROP_KINDS[p.kind]!;
+    const foot = p.img.y + p.img.displayHeight * (1 - p.img.originY);
+    p.img.setDepth(def.flat ? DEPTH.decal + 0.6 : sortDepth(foot + 1));
+  }
+
+  /** Held things go where their holder goes. */
+  private carried(): void {
+    for (const p of this.props.values()) {
+      if (!p.by) continue;
+      const a = this.actors.get(p.by.who);
+      if (!a) continue;
+      p.img.setPosition(a.box.x + p.by.dx, a.box.y + p.by.dy);
+      // In front whichever way they face: what is carried is what the scene is about.
+      p.img.setDepth(sortDepth(a.baseY) + 0.02);
+      p.img.setVisible(a.box.visible);
+    }
+  }
+
+  private moveProp(c: Extract<Cmd, { cmd: "move" }>, next: () => void): void {
+    const p = this.props.get(c.prop);
+    if (!p) return next();
+    p.by = undefined;
+    this.tweens.killTweensOf(p.img);
+    const dx = c.dx ?? 0;
+    const dy = c.dy ?? 0;
+    let points: { x: number; y: number }[];
+    if (c.path) {
+      const tiles = this.walkSteps(p.img, c.path);
+      points = tiles?.map((t) => this.tilePoint(t)) ?? [];
+    } else {
+      const to = c.to ? this.pointOf(c.to) : undefined;
+      points = to ? [{ x: p.img.x, y: p.img.y }, to] : [];
+    }
+    if (points.length < 2) return next();
+    points = points.map((q, i) =>
+      i === 0 ? { x: p.img.x, y: p.img.y } : { x: q.x + dx, y: q.y + dy },
+    );
+    const per = c.ms ?? TILE_MS;
+    if (c.follow) this.cam?.startFollow(p.img, true, 0.15, 0.15);
+    this.glide(
+      points,
+      (points.length - 1) * per,
+      c.tug === true,
+      (x, y, step) => {
+        if (c.roll) p.img.setOrigin(0.5, 0.5).setAngle(p.img.angle + step * 24);
+        p.img.setPosition(x, y - (c.roll ? p.img.height / 2 : 0));
+        this.sortProp(p);
+      },
+      () => {
+        if (c.follow) this.cam?.stopFollow();
+        if (c.roll) {
+          p.img.setOrigin(0.5, 1).setAngle(0);
+          const end = points[points.length - 1]!;
+          p.img.setPosition(end.x, end.y);
+        }
+        this.sortProp(p);
+        next();
+      },
+    );
+  }
+
+  /** Run along a line of points. `tug` goes in jerks. `step` is the pixels gone since last time. */
+  private glide(
+    points: { x: number; y: number }[],
+    duration: number,
+    tug: boolean,
+    at: (x: number, y: number, step: number) => void,
+    done: () => void,
+  ): void {
+    const n = points.length - 1;
+    const progress = { v: 0 };
+    let last = points[0]!;
+    const place = (v: number): void => {
+      const i = Math.min(n - 1, Math.floor(v));
+      const f = v - i;
+      const g = tug ? Math.max(0, f - 0.5) * 2 : f;
+      const p = points[i]!;
+      const q = points[i + 1]!;
+      const here = { x: p.x + (q.x - p.x) * g, y: p.y + (q.y - p.y) * g };
+      const step = Math.hypot(here.x - last.x, here.y - last.y);
+      last = here;
+      at(here.x, here.y, step);
+    };
+    this.tweens.add({
+      targets: progress,
+      v: n,
+      duration,
+      ease: "Linear",
+      onUpdate: () => place(progress.v),
+      onComplete: () => {
+        place(n);
+        done();
+      },
+    });
+  }
+
+  private animate(prop: string, anim: string, ms: number): void {
+    const p = this.props.get(prop);
+    if (!p) return;
+    const img = p.img;
+    if (anim === "fill")
+      this.tweens.add({ targets: img, scaleY: 1, duration: ms });
+    else if (anim === "swim") {
+      img.setAlpha(1);
+      this.tweens.add({
+        targets: img,
+        x: img.x + 3,
+        duration: 700,
+        yoyo: true,
+        repeat: -1,
+        ease: "Sine.easeInOut",
+      });
+    } else if (anim === "flicker")
+      this.tweens.add({
+        targets: img,
+        scaleY: 1.18,
+        duration: 140,
+        yoyo: true,
+        repeat: -1,
+      });
+    else if (anim === "sway")
+      this.tweens.add({
+        targets: img,
+        angle: 12,
+        duration: ms / 4,
+        yoyo: true,
+        repeat: 1,
+      });
+    else if (p.kind === "soot")
+      this.tweens.add({
+        targets: img,
+        y: img.y + 10,
+        scale: 2.4,
+        alpha: 0.2,
+        duration: ms,
+      });
+    else
+      this.tweens.add({
+        targets: img,
+        angle: 38,
+        x: img.x + 4,
+        duration: ms,
+        ease: "Bounce.easeOut",
+      });
+  }
+
+  /** Where a person, a prop or a mark is. */
+  private pointOf(name: string): { x: number; y: number } | undefined {
+    const a = this.actors.get(name);
+    if (a) return { x: a.box.x, y: a.baseY };
+    const p = this.props.get(name);
+    if (p) return { x: p.img.x, y: p.img.y };
+    return this.json && markTile(this.json, name)
+      ? this.markPoint(name)
+      : undefined;
+  }
+
+  // ---- People in a story scene -----------------------------------------------
+
+  private setFrame(a: Actor, moving: boolean, ms: number): void {
+    a.box.setFrame(bodyFrame(a.dir, moving, ms, false).name);
+  }
+
+  private turn(a: Actor, dx: number, dy: number): void {
+    if (dx === 0 && dy === 0) return;
+    a.dir =
+      Math.abs(dx) > Math.abs(dy)
+        ? dx < 0
+          ? "left"
+          : "right"
+        : dy < 0
+          ? "up"
+          : "down";
+    this.setFrame(a, false, 0);
+  }
+
+  private hop(who: string, to: string, ms: number, next: () => void): void {
+    const a = this.actor(who);
+    this.undoPose(a);
+    const end = this.markPoint(to);
+    const from = { x: a.box.x, y: a.baseY };
+    this.turn(a, end.x - from.x, end.y - from.y);
+    const progress = { v: 0 };
+    this.tweens.add({
+      targets: progress,
+      v: 1,
+      duration: ms,
+      onUpdate: () => {
+        const v = progress.v;
+        a.baseY = from.y + (end.y - from.y) * v;
+        a.box.setPosition(
+          from.x + (end.x - from.x) * v,
+          a.baseY - a.lift - Math.sin(Math.PI * v) * 10,
+        );
+        this.follow(who);
+      },
+      onComplete: () => {
+        a.baseY = end.y;
+        a.box.setPosition(end.x, end.y - a.lift);
+        this.follow(who);
+        next();
+      },
+    });
   }
 
   /** The feet of a person standing on a tile, in world pixels. */
@@ -479,8 +840,12 @@ export class HeartEventScene extends Phaser.Scene {
 
   /** Where the camera goes for a pan or a snap: a person on the stage, else a mark. */
   private panTarget(name: string): { x: number; y: number } | undefined {
+    // A story scene looks a little low, so the talk box does not cover the people.
+    const low = this.story ? 20 : 0;
     const a = this.actors.get(name);
-    if (a?.box.visible) return { x: a.box.x, y: a.box.y - 8 };
+    if (a?.box.visible) return { x: a.box.x, y: a.box.y - 8 + low };
+    const p = this.story ? this.pointOf(name) : undefined;
+    if (p) return { x: p.x, y: p.y + low };
     return this.json && markTile(this.json, name)
       ? this.markPoint(name)
       : undefined;
@@ -490,20 +855,21 @@ export class HeartEventScene extends Phaser.Scene {
     let a = this.actors.get(who);
     if (a) return a;
     const unit = this.unit();
-    const key = who === "player" ? PLAYER_KEY : villagerKey(who);
+    const self = this.story ? PLAYER_BODY_KEY : PLAYER_KEY;
+    const key = who === "player" ? self : villagerKey(who);
     const box = this.world(
       this.add
         .image(
           -100,
           -100,
           key,
-          who === "player" ? undefined : VILLAGER_IDLE_FRAME,
+          who === "player" && !this.story ? undefined : VILLAGER_IDLE_FRAME,
         )
         .setOrigin(0.5, PLAYER_ORIGIN_Y)
         .setScale(unit)
         .setVisible(false),
     );
-    a = { box, baseY: -100, hidden: false };
+    a = { box, baseY: -100, hidden: false, dir: "down", lift: 0 };
     if (!this.cam)
       a.tag = this.add
         .text(-100, -100, actorName(who), {
@@ -541,6 +907,7 @@ export class HeartEventScene extends Phaser.Scene {
     this.undoPose(a);
     a.box.setPosition(p.x, p.y);
     a.baseY = p.y;
+    a.lift = 0;
     if (!a.hidden) this.setShown(a, true);
     this.follow(who);
   }
@@ -552,6 +919,10 @@ export class HeartEventScene extends Phaser.Scene {
     a.tag?.setPosition(a.box.x, a.box.y - 34 * unit);
     // The player's hat is a full 16 by 32 cell on the same origin as the body.
     a.hat?.setPosition(a.box.x, a.box.y);
+    if (a.hat && this.story) {
+      const cell = hatCell(a.dir, 0, playerBody());
+      a.hat.setTexture(cell.key).setFlipX(cell.flip);
+    }
     if (this.cam) {
       a.box.setDepth(sortDepth(a.baseY));
       a.hat?.setDepth(sortDepth(a.baseY) + 0.01);
@@ -560,20 +931,20 @@ export class HeartEventScene extends Phaser.Scene {
 
   private undoPose(a: Actor): void {
     this.tweens.killTweensOf(a.box);
-    a.box.setAngle(0).setY(a.baseY);
+    a.box.setAngle(0).setY(a.baseY - a.lift);
   }
 
   /** The tiles to cross for a named path, one step at a time, starting where the person stands. */
   private walkSteps(
-    a: Actor,
+    from: { x: number; y: number },
     path: string,
   ): { x: number; y: number }[] | undefined {
     const tiles = this.json ? pathTiles(this.json, path) : undefined;
     if (!tiles) return undefined;
     const ts = this.ts;
     let cur = {
-      x: Math.floor(a.box.x / ts),
-      y: Math.floor((a.box.y + 2) / ts) - 1,
+      x: Math.floor(from.x / ts),
+      y: Math.floor((from.y + 2) / ts) - 1,
     };
     const out = [cur];
     for (const goal of tiles) {
@@ -591,7 +962,8 @@ export class HeartEventScene extends Phaser.Scene {
   }
 
   /** `walk`: tile by tile along the named path, facing the way they go. */
-  private walk(who: string, path: string, next: () => void): void {
+  private walk(c: Extract<Cmd, { cmd: "walk" }>, next: () => void): void {
+    const { who, path } = c;
     const a = this.actor(who);
     if (!this.json) {
       // The placeholder room: slide to the slot.
@@ -606,7 +978,7 @@ export class HeartEventScene extends Phaser.Scene {
       });
       return;
     }
-    const steps = this.walkSteps(a, path);
+    const steps = this.walkSteps({ x: a.box.x, y: a.baseY }, path);
     if (!steps) {
       console.warn(`Heart event ${this.event.id}: no path "${path}"`);
       return next();
@@ -614,31 +986,34 @@ export class HeartEventScene extends Phaser.Scene {
     if (steps.length < 2) return next();
     this.undoPose(a);
     const points = steps.map((t) => this.tilePoint(t));
-    const n = points.length - 1;
-    const progress = { v: 0 };
-    this.tweens.add({
-      targets: progress,
-      v: n,
-      duration: n * TILE_MS,
-      ease: "Linear",
-      onUpdate: () => {
-        const i = Math.min(n - 1, Math.floor(progress.v));
-        const f = progress.v - i;
-        const p = points[i]!;
-        const q = points[i + 1]!;
-        if (q.x !== p.x) a.box.setFlipX(q.x < p.x);
-        a.box.setPosition(p.x + (q.x - p.x) * f, p.y + (q.y - p.y) * f);
-        a.baseY = a.box.y;
+    const per = c.ms ?? TILE_MS;
+    const total = (points.length - 1) * per;
+    if (c.follow) this.cam?.startFollow(a.box, true, 0.15, 0.15, 0, -20);
+    let gone = 0;
+    let last = points[0]!;
+    this.glide(
+      points,
+      total,
+      false,
+      (x, y, step) => {
+        const dx = x - last.x;
+        if (this.story) {
+          const back = c.back ? -1 : 1;
+          if (step > 0) this.turn(a, dx * back, (y - last.y) * back);
+          gone += step;
+          this.setFrame(a, true, (gone / this.ts) * TILE_MS);
+        } else if (dx !== 0) a.box.setFlipX(dx < 0);
+        last = { x, y };
+        a.baseY = y;
+        a.box.setPosition(x, y - a.lift);
         this.follow(who);
       },
-      onComplete: () => {
-        const end = points[n]!;
-        a.box.setPosition(end.x, end.y);
-        a.baseY = end.y;
-        this.follow(who);
+      () => {
+        if (c.follow) this.cam?.stopFollow();
+        if (this.story) this.setFrame(a, false, 0);
         next();
       },
-    });
+    );
   }
 
   /** `pose`: a small effect on the one-frame sprite (note 62). */
@@ -646,7 +1021,7 @@ export class HeartEventScene extends Phaser.Scene {
     const a = this.actor(who);
     this.undoPose(a);
     const u = this.unit();
-    const lean = a.box.flipX ? -1 : 1;
+    const lean = a.box.flipX || a.dir === "left" ? -1 : 1;
     const run = (props: object, ms: number, extra: object = {}): void => {
       this.tweens.add({
         targets: a.box,
@@ -663,6 +1038,10 @@ export class HeartEventScene extends Phaser.Scene {
         return run({ y: a.baseY + 3 * u }, 250);
       case "slump":
         return run({ y: a.baseY + 2 * u, angle: 14 * lean }, 400);
+      case "rub":
+        return run({ x: a.box.x + 2 * u }, 110, { yoyo: true, repeat: 3 });
+      case "lie":
+        return run({ y: a.baseY - 4 * u, angle: -90 }, 350);
       case "bow":
         return run({ angle: 28 * lean }, 300, { yoyo: true, hold: 350 });
       case "surprise":
@@ -695,6 +1074,11 @@ export class HeartEventScene extends Phaser.Scene {
     this.token += 1;
     this.fadeRect.setFillStyle(0x000000, 0);
     if (this.replay) return this.close();
+    if (this.story) {
+      finishStory(this.state, this.story.id);
+      resumeSave(this.state);
+      return this.close();
+    }
     if (isWeddingId(this.event.id)) {
       finishWedding(this.state);
       // A guest's wedding counts on the host too, against their own marriage (note 12).

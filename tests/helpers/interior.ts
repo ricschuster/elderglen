@@ -62,6 +62,9 @@ const touched = (
   reach.has(key(x, y)) ||
   SIDES.some(([dx, dy]) => reach.has(key(x + dx, y + dy)));
 
+/** Marks a story scene only aims at (a `toward`); nobody ever stands on them. The hall's is the hearth. */
+const AIM_MARKS: Record<string, string[]> = { hall: ["he_27_1"] };
+
 /** Every marker (service, exit, mark, fixture) is reachable, or faced from a reachable tile. */
 export function unreachableMarkers(id: string): string[] {
   const m = maps.get(id);
@@ -73,7 +76,8 @@ export function unreachableMarkers(id: string): string[] {
     if (!touched(m, reach, s.x, s.y)) out.push(`service ${s.id}`);
   const { marks, fixtures } = maps.marksWith(id, new Set(), 0);
   for (const k of marks)
-    if (!touched(m, reach, k.x, k.y)) out.push(`mark ${k.name}`);
+    if (!AIM_MARKS[id]?.includes(k.name) && !touched(m, reach, k.x, k.y))
+      out.push(`mark ${k.name}`);
   for (const f of fixtures)
     if (
       !tilesOf(f).some((t) => {
@@ -442,11 +446,21 @@ const RAW_AISLE_EXCEPTIONS: Record<
   },
   "hermit-tower": {
     tiles:
-      "9,21 16,19 9,20 17,19 11,19 9,19 10,19 16,15 17,15 14,11 11,11 15,11 10,11 9,11 7,10 5,11 4,11 3,11 16,3 17,3".split(
+      "19,29 19,26 7,25 5,26 4,26 11,18 11,15 21,7 13,6 21,5 13,5 15,3 16,3".split(
         " ",
       ),
     reason:
-      "owner-checked draft (note 86, 2026-11-11): the strips beside the stairs and shelves, the bedroom wing and its gated door, and the hermit's counter ends are one tile wide",
+      "owner-approved plan (note 142, 2026-12-22): the round rooms' curved edges and the strips beside the furniture are one tile wide. None is the only way through a room.",
+  },
+  "mine-room": {
+    tiles: "12,8 7,3 1,6 3,3 11,4 2,3 12,4".split(" "),
+    reason:
+      "owner-approved plan (note 142, 2026-12-22): the cut rock edges and the strips beside the furniture are one tile wide. None is the only way through the room.",
+  },
+  "quarry-tent": {
+    tiles: "2,8 9,8 10,8 9,6 2,5 4,3 10,6 7,3".split(" "),
+    reason:
+      "owner-approved plan (note 142, 2026-12-22): the peaked canvas edges and the strips beside the furniture are one tile wide. None is the only way through the room.",
   },
   outpost: {
     tiles:

@@ -241,6 +241,15 @@ export function paintPlayerBody(
   );
 }
 
+/** The bare body's standing picture: the head without its hair, for measuring how tall a people stands. */
+export function bareBody(
+  scene: Phaser.Scene,
+  body: DrawnBodyId,
+): CanvasImageSource | undefined {
+  const f = bodyFrame("down", true, 0, false);
+  return cellImage(scene, sheetCell(f, "body", body).key);
+}
+
 /** Composite every villager into `villager-<id>` on their own body, hair and colours. */
 export function paintVillagers(scene: Phaser.Scene): void {
   for (const l of villagerLooks())

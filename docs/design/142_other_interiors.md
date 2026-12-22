@@ -1,7 +1,7 @@
 # 142 The other interiors: outside the village, and the farm buildings
 
 Status: settled 2026-12-21e (owner rulings below); the forge plan with the nook approved the same
-day. The plans of the tower, Maren's room and the tent still need the owner's look. PRIORITIES item 5c step 3. Follows note 133 (interior art), note
+day, and the plans of the tower, Maren's room and the tent on 2026-12-22. PRIORITIES item 5c step 3. Follows note 133 (interior art), note
 136 (village interiors) and notes 137 and 138 (the approved outsides). Per ADR 0002 it follows the
 idea of Stardew's interiors, not their art.
 
@@ -44,7 +44,7 @@ and the forge. Not here: the mine floors, and the guest cabin (note 110).
    the whole building (Stardew, checked).
 3. **Maren's room and Marl's tent get a plan each.** The tent is a small room with a peaked back
    (Stardew, checked), with a dwarf's stone and tools. Maren's is a trainer's room cut into the
-   rock. The owner checks both plans first. Considered: the tent only; keeping both boxes.
+   rock. Both plans approved 2026-12-22. Considered: the tent only; keeping both boxes.
 4. **Order:** fisher and farmstead, barn and coop, forge and mine, tower, elf house, tent,
    greenhouse and cave. Considered: barn and coop first; forge and mine first.
 
@@ -93,7 +93,8 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
 
 ## Open
 
-- The plans of the tower, Maren's room and the tent.
+- Nothing on the plans: the tower, Maren's room and the tent were approved 2026-12-22
+  (`docs/design/drafts/interiors-draft/`).
 
 ## Built
 
@@ -315,7 +316,7 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   - **Holds in game:** the ladder up (Action at its foot, with the hearts) and back, the solid tiles,
     lamp and window light, no placeholder pictures.
   - **Open, every room plan:** the built-ins are painted into the ground picture, so anyone behind a
-    counter or chest is drawn standing on it (Rushie at his counter, the general store too). The
+    counter or chest is drawn standing on it (Rushie at her counter, the general store too). The
     space outside the walls is near-black beside the rooms and pure black further out, with a visible edge.
   - **Open, the hut:** Rushie's bed mark is on the shop floor at 2,6, not in the loft; by night the
     ladder, rods, counter and net are nearly dark, as the only lamp stands on the right.
@@ -420,7 +421,7 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     an art set, the farm house, cellar and hall too, and in the heart events played there.
   - **Name tags:** in a map with a room plan, the barn and the coop, the tags of drawn counters,
     troughs and inner doors hide, and the way out's "Door" shows only near the player.
-  - **Rushie's bed** is `bed-fisher` in the loft (`fisher-loft/bed-fisher` in `villagers.json`). He is
+  - **Rushie's bed** is `bed-fisher` in the loft (`fisher-loft/bed-fisher` in `villagers.json`). She is
     in the hut until 21:30 and then in the loft, without a walk up the ladder.
   - **Open:** the hall's six plaque marks (`drawPlaqueMarks`) are drawn on every map, not only in the
     hall; in the general store and the farmstead they show on a wall.
@@ -447,3 +448,193 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     `floorExits` cell with a `blind` wall above it (N1g). The name tags of the drawn pieces hide, as F1 does.
   - **Open:** Maren's sparring stop stays where it was, some tiles from the dummy. The lamps (radius 2) leave the
     stairs and the lower floor dim after dark.
+- **N3f, the mine hall's review and hand draw round (2026-12-22):** by someone who did not draw it; map,
+  collision and spots unchanged. Review: `art-source/build/review/n3f-mine-hall.png` (`review_n3f.py`, before and
+  after) and `n3f-ingame.png` (the hall by day and night, the forge at night).
+  - **Found and redrawn:** `floor-slab-a` and `-b` had no joint on their lit sides and lay on the floor like
+    paper: they now only paint over one joint each of the crossing the four blocks share, so two slabs become one
+    and every edge is a joint that was there. `mine-stairs` ran out below its arch as a ladder: the arch stands on
+    the floor, with a keystone and foot stones, and the flight narrows and darkens inside it. `mine-lift` flickered
+    with 1 px bars: corner posts, one gate bar a side, a hand rail, lamplit boards behind, whole jambs.
+    `practice-dummy` keeps to columns 2 to 15 and the stairs moved 2 px left, so the two are clear of each other.
+  - **Small:** an iron strap for two stray pixels on `prop-set`, an iron coupling on `ore-cart` (the brass one
+    read as a nose), a boot and a strap in the trainer's box, a narrower `pick-peg` that no longer touches the
+    lift, a trodden hollow for the three lines on `side-sill`. `slayer-board` and `rail-run` passed as they were.
+  - **Light:** new `beam-lantern` 16x32, hung from the beam by the stairs (radius 6), and the lamp in the lift's
+    cage now throws light (radius 5). A set may give `pools` in `interior-rooms.json`: a light's radius and the
+    offset of its middle. Without it a wide piece's pool sits on its left tile, which is why the forge's furnace
+    missed the anvil. The furnace is now centred on its fire with radius 7 (was 4).
+  - **Open:** the other wide hearths (`hearth`, `hearth-wide`, `hearth-healer`) still have the off centre pool, left
+    as asked. The floor by the way out stays dim after dark. Pools pass through walls, as everywhere.
+- **N3e, N4a, N6a, the maps (2026-12-22):** `mine-room`, `hermit-tower` and `quarry-tent` are made
+  from the approved plans with `tmj-to-map.mjs`; layouts unchanged, placeholder tiles until the art.
+  - Sizes (width by height): Maren's room 14 by 15 (was 10 by 8), the tower 23 by 36 (19 by 28),
+    Marl's tent 12 by 13 (10 by 8).
+  - Moved: every marker is kept. The tower's `stage` marks and paths are set again in the same
+    rooms (entry hall door, study centre, left and right, counter room front and counter, bedroom
+    back). The `left_to_right` path now stays inside the study. Maren's sparring stop (`dummy`) is
+    at 8,4 in the mine hall, so the tile below the practice dummy stays free for the player and the
+    stairs arrival stays open.
+  - The converter keeps an outside door 1 tile (the second door tile of a plan is wall), takes a
+    service name without a number, and matches old services by name.
+  - Aisle exceptions for the three maps; one rock step in Maren's room has a single wall row above it.
+  - Saves: no conversion. Nothing can be placed in these maps, and a resume position falls back to
+    the door if its tile is now blocked (`resumeAt`).
+- **N4b, the hermit's tower inside (2026-12-22):** map `hermit-tower` draws with a new set, `wizard`; map,
+  collision, spots and `stage` layer unchanged. Seen in the browser by day and night. Not yet reviewed. Review:
+  `art-source/build/review/n4b-tower.png` (`review_n4b.py`: 3x beside the forge and the outside, 1x, a stand in for
+  night, every piece at 4x) and `n4b-tower-ingame.png`.
+  - **Shell** (`wizard/shell.py`): one picture of the whole map, `tower-shell` 368x576, since no cell rule can follow a
+    round wall. Each round room is a pair of half ellipses through the steps of its tiles. Its back wall is the inside
+    of a cylinder: a curved foot, tilted courses, stones that narrow toward the sides, moss in the joints. The two
+    doorways between rooms are stone steps up. A plan in `interior-rooms.json` may name such a `shell`; `paintRooms`
+    then composes no cells.
+  - **Floors:** the hall's flags lie in rings, the study has weathered boards cut round in a ring of stone, the plant
+    room sunk flags on earth. The bedroom's own covering is a round braided rug, wall to wall, with a small moon and stars.
+  - **Pieces** (`wizard/hand_tower.py`, packed by `export.py wizard`, no other set touched): hall `jar-shelf` 48x48,
+    `tall-shelf` 16x48, `hermit-counter` 64x32, `bird-perch` 32x56, `toadstool-log` 16x24, `rug-braided` 64x32; plant room
+    `planter-long` 96x40, `stone-basin`, `potting-corner` 32x32, `stand-wizard` 16x32, `rug-roll` 16x16; study
+    `book-shelf-low` 48x32, `scroll-shelf` 16x48, `book-table`, `cauldron`, `hermit-stove` 32x48, `loose-pages` 16x16;
+    bedroom `bed-hermit` 32x56, `keepsake-shelf` 48x40 (her hat on top), `night-table` 32x32, `book-pile` 16x24. Hung:
+    `window` 24x24 with its night picture, `herb-string` 48x20 and `herb-string-b` 32x20.
+  - **Reused:** the core set's wall lamp (four), glass orb lamp and starry chair; the last two stand in the furniture corner.
+  - **Light:** the lamps, the cauldron, the stove and every painted candle, by `pools`.
+  - **Judgement calls:** round windows only in the study and the bedroom, as the outside shows none on the ground floor.
+    The perch holds a nest and a seed cup but no bird (living animals are sprites). The covering takes the place of the
+    plan's bedroom rug. The name tags of the counter and the stand hide, as F1 does.
+  - **Open:** the gate to the bedroom shows no leaf, as in the forge. Where the curve cuts a tile, feet can stand up to
+    5 px over the wall's foot or stop up to 10 px short of it.
+- **N4c, the hermit's tower, review and hand draw round (2026-12-22):** by someone who did not draw it; map,
+  collision, spots and `stage` layer unchanged. The player was walked against every curved edge in the game.
+  Review: `art-source/build/review/n4c-tower.png` (`review_n4c.py`, before and after) and `n4c-tower-ingame.png`.
+  - **Shell:** the wall's courses run on to its sides, with only a line of shade at the edge (was a flat dark
+    patch). The front edges are squarer than an ellipse: feet stood on the wall top at the lowest corners
+    (up to 5 px), now at most 1. Each case throws a shade to its right, so none floats.
+  - **Bedroom:** boards inside a stone curb, and the wall to wall rug is now a round one, 88x52, before the bed.
+    The quilt lost its red, bright blue and most of its marks.
+  - **Hall:** a rush mat with husks and two feathers under the perch fills the right side.
+  - **Pieces redrawn:** `planter-long` (each herb its own shape, no more balls), both herb strings (three and two
+    large bunches, was five and three), the scrolls, egg, letters, spectacles, spoons and leaf mould sack that did
+    not read at 8x, the globe's meridian, the `cauldron`'s steam, the perch's bark, `night-table` without its loose leg.
+  - **Furniture corner:** the starry chair stood over the orb lamp. The new `star-cushion` 16x16 and the rug roll
+    lie in front of the lamp and the stand instead.
+  - **Light:** a brass lantern on the perch (its bell before) and one on the `toadstool-log` by the way out (the
+    taller toadstool before); wider pools for the counter, tall shelf, book table and bedroom candles. A window in a
+    plan may end with the rows its day patch lies lower: the study's now falls on the boards, not on the bookcase.
+  - **Open:** the last step of the way out, the study's globe and the plant room's right wall stay dim after dark.
+    In the corners feet still stop up to 10 px short of the wall, which reads as standing on the curb.
+- **N3g, Maren's room inside (2026-12-22):** map `mine-room` draws with the dwarf set; map, collision and
+  spots unchanged. Review: `art-source/build/review/n3g-maren.png` (`review_n3g.py maren`) and
+  `n3g-n6b-ingame.png` (day and night). Not yet reviewed by someone who did not draw it.
+  - **Shell:** the forge's bare rock and worn floor in a new look `c`: rounded corners as the nook, but no
+    vault, because the room's stepped walls would tear it. No window, no pilasters.
+  - **Pieces** (`dwarf/hand_maren.py`, packed by `export.py dwarf`, no existing cell changed): `bed-maren` and
+    `table-maren` (laid for one, a stool, the book she counts in) 32x40, `chest-maren`, `water-butt`,
+    `practice-post` and `lifting-stones` (chalked one, two, three) 16x32, `sword-rack` 48x40 (one slot empty),
+    `chalk-tally` 32x32, `rug-maren` 48x32 (sage and cream points, hers alone), `mat-woven` 64x32. The stove and
+    larder are the set's `kstove` and `klarder`.
+  - **Light:** `crag-lantern` 16x32 twice, on the two rock steps, one of them by the mat (radius 6), and one
+    dwarf wall lamp. The middle of the floor and the way out stay dim after dark.
+- **N6b, Marl's tent inside (2026-12-22):** map `quarry-tent` draws with a new set `tent`; map, collision and
+  spots unchanged. Review: `art-source/build/review/n6b-tent.png` (`review_n3g.py tent`) and
+  `n3g-n6b-ingame.png`. Not yet reviewed by someone who did not draw it.
+  - **Shell:** `tent-shell` 192x208, one picture (`shell`, as the tower's), so the gable and the slanting back
+    run across the map's square steps. Cream canvas on dry stone, poles crossed and lashed at the ridge, flaps
+    tied back, a trodden earth floor. The day behind the canvas is painted in, brightest at the peak.
+  - **Pieces** (`tent/hand_tent.py`, packed by `export.py tent`): `named-stones` 32x40 (six, each different,
+    over its tag), `bed-marl` 32x40, `tent-stove` 16x64 (its pipe leaves through a leather collar),
+    `chisel-stand`, `tool-crate` and `tent-crocks` 16x32, `tent-table` 32x32, `rug-marl` 32x32 (felt in courses
+    of blocks, one rust), `tent-lantern` 16x32.
+  - **Light:** the one lantern, radius 8. The stove's fire throws none: a second pool inside the lantern's
+    washed the canvas out.
+  - **Exporter:** `export.py` needs a set name, or `all`; anything else stops with the usage line.
+- **N5a, the beach elf's cottage inside (2026-12-22):** map `beach-elf-house` draws with a new set `shore`; map,
+  collision and spots unchanged. Seen in the browser by day and night. Not yet reviewed by someone who did not
+  draw it. Review: `art-source/build/review/n5a-elf.png` (`shore/review_n5a.py`: beside the healer's house, the
+  outside and the tent) and `n5a-elf-ingame.png`.
+  - **Shell** (`shore/shell.py`): `elf-shell` 224x256, one picture (`shell`, as the tower's). The healer's ribs,
+    round arches and rim, bleached; reed screens woven between the ribs, as outside; pale deck boards; sand
+    drifted into the front corners and trodden in at the door.
+  - **Pieces** (`shore/hand_shore.py`, packed by `export.py shore`, no other sheet changed): `pin-display` 32x48
+    (a carved gull on top), `pin-counter` 64x32, `finds-shelf` 16x56 (an inland pebble under a glass bell, another
+    with its own card, then sea finds), `cup-table` 32x40 (the one cup, the kettle, the gull book), `bed-thalwen`
+    32x50, `sea-chests` 32x48 (one strapped, the trunk open with two cups in straw and one empty nest, the rope).
+    Hung: `window` 18x28 and its night picture (the outside's oval leaf window, the sea in it), `gull-names`
+    18x26, `shell-string` 20x20.
+  - **Her covering:** `mat-seagrass` 64x32, plaited sea grass in tide lines, used by nobody else.
+  - **Light:** `glass-float` 24x32, the main lamp, `shell-lamp` 12x22 twice and `door-float` 16x24 by the way out,
+    by `pools`. The float's pool lies lower than the ball, over the room, so the bed and the chests can be read.
+  - **Judgement calls:** the map has no stove or sink, so a kettle on a spirit flame stands on the table. The pin
+    stall's name tag hides, as F1 does. The day patch under the windows is the game's own warm one; the cool
+    light is only in the panes.
+  - **Open:** where the curve cuts a tile, feet stand a few px over the wall's foot or stop short of it.
+- **N7a, the greenhouse, the farm cave and two lanterns (2026-12-22):** maps `greenhouse` and `farm-cave` draw with new
+  sets `glass` and `cave`; maps, collision and spots unchanged. Seen in the browser by day and night. Not yet reviewed
+  by someone who did not draw it. Review: `art-source/build/review/n7a-greenhouse.png` and `n7a-cave.png`
+  (`glasshouse/review_n7a.py`), `n7a-ingame.png` (`scripts/playtest/glasshouse-cave-look.mjs`).
+  - **Above the map's edge:** both maps keep one row of back wall. A plan's `over` gives the rows a second picture,
+    `<shell>-over`, rises above the map; the camera shows them too. The greenhouse has four, the cave two.
+  - **Greenhouse** (`glasshouse/hand_glasshouse.py`, `export.py glasshouse`): the outside turned round, a gable of glass
+    in iron on a low stone base, with the fan window. Flags along the walls, a worn brick walk round the bed and to
+    the door, a stone kerb, iron grilles over the old water channel. The soil lies between the dry and the wet dug
+    square in tone. Pieces, on solid tiles only: `fern-pots` 32x40, `pot-shelf` 64x48, `stone-trough` 48x40 (its spout
+    still runs), `tool-hooks` 32x40.
+  - **The old detail:** a flag before the bed's back edge carries a worn sprig of three leaves growing out of a road, and
+    the trough has the same leaves.
+  - **Every season:** behind the glass are only haze and bare far hills. No snow on the glass in winter: that needs a
+    second picture chosen by season, which no interior has.
+  - **Daylight** is painted into the floor (`dayPainted` in the set), so no day patch lies on it; by night it reads as
+    moonlight. `window-wall-night` puts the moon and stars behind the panes. Lamps: `house-lamp` from the eaves
+    (radius 11) and `door-lamp` by the way out (7).
+  - **Window night pictures** now lie only over the standing pieces a plan sets before the window, as the day glass does.
+  - **Farm cave** (`cave/hand_cave.py`, `export.py cave`): warm brown boulders, roots through the ceiling, a dry floor
+    trodden pale, a fan of day at the way out. The row the map blocks is a natural ledge: bare under two roosts of
+    sleeping bats (`bat-roost` 32x24) for the fruit bats, carrying six `mushroom-box` 16x24 and the dehydrator for the
+    mushrooms. A ready box shows the mushroom that is in it. One `cave-lantern` 16x32 on a root, radius 7. The boxes'
+    and the dehydrator's name tags hide, as F1 does.
+  - **Barn and coop:** `lantern` 16x32 in the farm set (oak frame, horn panes, tin cap) on the tie beam, nearer the
+    middle at the largest tier (`lanterns` in `farm-interiors.json`); its pool lies over the floor. No existing cell
+    changed.
+  - **Open:** the far corners of the largest barn and coop, and the greenhouse's side walks, stay dim after dark. The
+    fan of day in the cave is painted, so it is there at night too. The two bat roosts are the same picture.
+- **N8, three rooms' review and hand draw round (2026-12-22):** Maren's room, Marl's tent and Thalwen's cottage, by
+  someone who did not draw them; maps, collision and spots unchanged. The player was walked against every wall in the
+  game. Review: `art-source/build/review/n8-rooms.png` (`review_n8.py`, before and after) and `n8-ingame.png`.
+  - **Maren, pieces:** the `practice-post` is a trunk with a rope pad, two pegs and splayed feet (was coils from top to
+    bottom); the `lifting-stones` stand clear of each other in a row going back; the `chalk-tally` is softer, its older
+    row half rubbed out; two footprints on the mat replace the round blobs; plate and shield lost stray outline points.
+  - **Maren, light:** a candle stub on the `sword-rack` lights the swords and the tally, a third `crag-lantern` the way
+    out, and the lanterns reach radius 7, so the middle of the floor can be read.
+  - **Tent:** `rug-marl` is rust felt with cream running stitch, no longer grey blocks that read as paving. The mallet
+    and square lie in a low `tool-crate`, clear of the bed's foot. The canvas patch hangs free of the crocks. The path
+    on the earth runs from the door to the bed, the shelf and the stove. The wood under the crocks is redrawn.
+    `flap-candle` 16x24 (new) lights the way out.
+  - **Cottage, shell:** calmer reeds (one line a reed, the light only in short stretches); the boards a step darker, so
+    her pale things stand off them; grain, knots and splits that differ board by board. The front edge is squarer: feet
+    stood up to 6 px over the wall, now at most 2.
+  - **Cottage, pieces:** the one cup is larger and sea blue, the two packed cups wear the same glaze, the empty nest is dark.
+  - **Cottage, light:** `patchTint` on a set (`interior-rooms.json`) colours the day patch under its windows; only `shore` has
+    one, a cool blue.
+  - **Open:** the larder's corner in Maren's room, the tent's two front corners and the cottage's front corners stay
+    dim after dark. The tools in the crate are hard to name at 1x. In Maren's lower right corner feet touch the rim's
+    inner edge.
+- **N7b, the greenhouse, the farm cave and the lanterns, review and hand draw round (2026-12-22):** by someone who did not
+  draw them; maps, collision and spots unchanged. Review: `art-source/build/review/n7b-rooms.png`
+  (`glasshouse/review_n7b.py`, before and after) and `n7b-ingame.png` (`scripts/playtest/glasshouse-cave-look.mjs`).
+  - **Day and night on a whole shell:** `<shell>-day` and `<shell>-night` are pictures of only what the light changes, laid
+    under the dug soil and shown with the windows' light (`drawShellLight` in `farm-draw.ts`). The daylight is no longer in
+    the shell, so no sun lies on the floor after dark.
+  - **Greenhouse:** the side and front walls are now glass on a low coping, with an iron sill, bars and rail (were stone and
+    iron); their panes darken at night. Sunlight on the bare soil is half as strong, so it does not look like a dug square,
+    and dug soil never changes colour under it. The back wall and every piece are as they were.
+  - **Cave:** a ragged trodden way forks from the door to the ledge and the dehydrator (was a pale oval); the day at the way
+    out has a soft edge and goes at night. Two different roosts of grey bats with brown faces, wings folded, hang from a root
+    (`bat-roost`, `bat-roost-b`). The boxes are 14 px wide, lower and darker, in two looks (`mushroom-box-b`).
+  - **Barn and coop:** the lantern's pool grows with the room: radius 10, 13, 15 in the barn and 7, 10, 14 in the coop, so
+    animals at the far ends keep their colours.
+  - **In use:** a ready box and the dehydrator (load, done, empty) were worked with Action in the game.
+  - **Night glass of every plan (N7a's change):** nine rooms compared by picture at 22:00 before and after commit 691d7737
+    (`n7b-nights.png`): general store, inn, library, farm house, forge, fisher's hut and gardener's burrow have no changed
+    pixel, the healer 2; in the hermit's tower 26 screen pixels where the bedroom's bedpost and shelf meet the window.
+  - **Open:** the greenhouse's side walks and the lower corners of its bed stay dim after dark (crops were looked at in the
+    upper left of the bed only). A box without a ready mushroom is still a plain small tray at 1x.

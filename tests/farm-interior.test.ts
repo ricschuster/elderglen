@@ -5,6 +5,7 @@ import {
   cobblePiece,
   drawnTier,
   farmFixtures,
+  farmLantern,
   farmPlan,
   farmShell,
   farmStraw,
@@ -184,5 +185,24 @@ describe("barn and coop inside (note 142 N2f)", () => {
       "right",
     ]);
     expect(run[0]).toMatchObject({ x: 48, foot: 48 });
+  });
+
+  it("hangs one lantern at every tier, clear of the hopper, its light over the middle of the floor", () => {
+    expect(ART.has("int-farm-lantern")).toBe(true);
+    for (const id of IDS)
+      for (const tier of [0, 1, 2]) {
+        const plan = farmPlan(id)!;
+        const { x, y, radius } = farmLantern(plan, tier);
+        expect(
+          plan.fixtures.map((f) => f.piece === "hopper" && f.x),
+        ).not.toContain(x);
+        expect(farmWindows(plan, tier)).not.toContain(x);
+        const floor = shellOf(id, tier);
+        const row = [...Array(MAPS[id].width).keys()].filter((c) =>
+          floor.pick(c, y)?.base.includes("cobble"),
+        );
+        const middle = (row[0]! + row.at(-1)!) / 2;
+        expect(Math.abs(x - middle), `${id} ${tier}`).toBeLessThan(radius / 3);
+      }
   });
 });

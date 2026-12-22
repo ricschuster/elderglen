@@ -101,8 +101,19 @@ export interface RoomSetDef {
   samples: Record<string, string[]>;
   /** Named rim pieces: the sample's look and the cell. */
   named: Record<string, [string, number, number]>;
+  /** The shell has its own daylight picture, `<shell>-day`, so its windows lay no day patch on the floor (the greenhouse, note 142 N7a, N7b). */
+  dayPainted?: boolean;
   /** Built-in lamp pictures of the set, each to the furniture id whose `light` radius it casts (note 136 V5). */
   lamps?: Record<string, string>;
+  /**
+   * The light pool of a lamp picture where its furniture's does not fit (note 142 N3f): the radius in
+   * tiles, and how far the light's middle lies from the picture's left tile and foot row. A wide piece
+   * needs it, or its pool sits on its left tile. A piece named only here is drawn burning, by day too,
+   * and has no `-lit` picture.
+   */
+  pools?: Record<string, { radius: number; dx: number; dy: number }>;
+  /** A hex colour the day patch under the set's windows is multiplied by: the sea's cool light (note 142 N8). */
+  patchTint?: string;
 }
 
 /** The texture key of a set piece: a name starting `int-` is already a full key (another set's piece). */
@@ -149,6 +160,16 @@ export interface RoomDef {
 
 export interface RoomsPlan {
   set: string;
+  /**
+   * The whole shell (floors, walls, wall tops) as one picture of the map's size, for rooms no cell can
+   * follow: the round rooms of the hermit's tower (note 142 N4b). No cell is composed then.
+   */
+  shell?: string;
+  /**
+   * Rows the picture rises above the map's top edge (`<shell>-over`), where the map keeps only one row of
+   * back wall: the greenhouse's glass and the farm cave's rock (note 142 N7a). The camera shows them too.
+   */
+  over?: number;
   rooms: RoomDef[];
   /** Floor cells in no room: the look they carry on. */
   /**
@@ -165,8 +186,9 @@ export interface RoomsPlan {
   /**
    * Built-in pieces: picture, tile x, foot row, optionally px to lift it (wall pieces), and
    * optionally 1 to draw it mirrored left to right within its own footprint (east-facing seats).
+   * A window may end with the rows its day patch lies lower, past a case that stands under it (note 142 N4c).
    */
-  builtins: [string, number, number, number?, number?][];
+  builtins: [string, number, number, number?, number?, number?][];
 }
 
 /** A face cell: a 16 by 48 strip, the row of it, and the vault drop per column. */
@@ -1008,6 +1030,10 @@ export function roomsOf(
   return { plan, set: sets[plan.set]! };
 }
 
+/** Rows of art above a map's top edge (`RoomsPlan.over`), 0 for most maps. */
+export const rowsOver = (mapId: string): number =>
+  roomsOf(mapId)?.plan.over ?? 0;
+
 /** A window built-in of a plan: its picture name, tile x, foot row and lift in px (note 136 W3). */
 export interface WindowBuiltin {
   name: string;
@@ -1015,6 +1041,8 @@ export interface WindowBuiltin {
   foot: number;
   lift: number;
   flip: boolean;
+  /** Rows its day patch lies lower than the wall foot. */
+  down?: number;
 }
 
 /** The plan's window built-ins: names holding `window`, not the window seats or benches. */
@@ -1026,30 +1054,34 @@ export function windowBuiltins(plan: RoomsPlan): WindowBuiltin[] {
         !name.includes("seat") &&
         !name.includes("bench"),
     )
-    .map(([name, x, foot, lift, flip]) => ({
+    .map(([name, x, foot, lift, flip, down]) => ({
       name,
       x,
       foot,
       lift: lift ?? 0,
       flip: flip === 1,
+      ...(down && { down }),
     }));
 }
 
 /**
  * Where a window's day patch lies, in px: the window's width, two tiles deep, from the wall foot
- * row's lower edge (as the farm house's window pieces, `farm-draw.ts`).
+ * row's lower edge, or `down` rows under it (as the farm house's window pieces, `farm-draw.ts`).
  */
 export function windowPatchRect(
   w: WindowBuiltin,
   picWidth: number,
   ts: number,
 ): { x: number; y: number; width: number; height: number } {
-  return { x: w.x * ts, y: (w.foot + 1) * ts, width: picWidth, height: 2 * ts };
+  const y = (w.foot + 1 + (w.down ?? 0)) * ts;
+  return { x: w.x * ts, y, width: picWidth, height: 2 * ts };
 }
 
 /** A lamp built-in of a plan: its picture, tile x, foot row, lift in px, flip, and its light radius in tiles. */
 export interface LampBuiltin extends WindowBuiltin {
   radius: number;
+  /** The tile the light pool is centred on (from the set's `pools`, else where the picture hangs). */
+  light: { x: number; y: number };
 }
 
 /** Radius of a lamp whose furniture piece has no `light` (the placed oil lamp's). */
@@ -1057,7 +1089,7 @@ const DEFAULT_LAMP_RADIUS = 3;
 
 /**
  * The plan's lamp built-ins: those whose picture is in the set's `lamps` data (picture name to
- * furniture id, so the radius is the matching placed lamp's). A new set joins by data only.
+ * furniture id, so the radius is the matching placed lamp's) or in its `pools`. A new set joins by data only.
  */
 export function lampBuiltins(
   plan: RoomsPlan,
@@ -1065,14 +1097,23 @@ export function lampBuiltins(
   radiusOf: (furnitureId: string) => number | undefined,
 ): LampBuiltin[] {
   const lamps = set.lamps ?? {};
+  const pools = set.pools ?? {};
   return plan.builtins
-    .filter(([name]) => name in lamps)
-    .map(([name, x, foot, lift, flip]) => ({
-      name,
-      x,
-      foot,
-      lift: lift ?? 0,
-      flip: flip === 1,
-      radius: radiusOf(lamps[name]!) ?? DEFAULT_LAMP_RADIUS,
-    }));
+    .filter(([name]) => name in lamps || name in pools)
+    .map(([name, x, foot, lift = 0, flip]) => {
+      const pool = pools[name];
+      return {
+        name,
+        x,
+        foot,
+        lift,
+        flip: flip === 1,
+        radius:
+          pool?.radius ?? radiusOf(lamps[name] ?? "") ?? DEFAULT_LAMP_RADIUS,
+        light: {
+          x: x + (pool?.dx ?? 0),
+          y: foot - lift / 16 + (pool?.dy ?? 0),
+        },
+      };
+    });
 }

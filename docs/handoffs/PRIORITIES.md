@@ -8,6 +8,11 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
+## RUNNING NOW: finish ring 1 (owner, 2026-12-22)
+
+Interiors done 2026-12-22. Then systems, story and ending. **Paused by the owner after the first pull request;**
+state, rulings and open boxes: note 143, handoff 2026-12-22.
+
 ## FOCUS NOW: biggest payoff art (owner, 2026-12-04)
 
 The owner, 2026-12-04: the season polish went too far into the weeds. Next sessions are
@@ -34,8 +39,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     steward). Detail in `PRIORITIES_ARCHIVE.md`.
 5c. **The other buildings (owner, 2026-12-17d), outsides first, interiors later.** (1) farm
     buildings (note 137, F6 built); (2) the other seven outsides (note 138, O2 to O6 approved); (3)
-    **the interiors (note 142): fisher, farmstead, barn, coop, forge drawn 2026-12-21, looks not approved
-    yet. Next: the owner's looks and three floor plans (handoff 2026-12-21e), the mine hall's review.**
+    **the interiors (note 142): all drawn and reviewed 2026-12-22; left the owner's looks (list in note 143).**
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
    `PRIORITIES_ARCHIVE.md`). Fruit tree sway built 2026-12-21; tree sway not natural yet, all trees (#1183, later). Left: the owner's look at the in-game young trees;

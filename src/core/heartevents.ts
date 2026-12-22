@@ -38,12 +38,23 @@ export const MAX_EVENT_HEARTS = 14;
 
 export type Cmd =
   | { cmd: "place"; who: string; mark: string }
-  | { cmd: "walk"; who: string; path: string }
+  | {
+      cmd: "walk";
+      who: string;
+      path: string;
+      /** Story scenes: keep facing while going (a walk backwards). */
+      back?: boolean;
+      /** Story scenes: milliseconds a tile. */
+      ms?: number;
+      /** Story scenes: the camera goes with them. */
+      follow?: boolean;
+    }
+  /** `toward` is a person, or in a story scene a mark or a prop. */
   | { cmd: "face"; who: string; toward: string }
   | { cmd: "pose"; who: string; pose: string }
   | { cmd: "hide"; who: string }
   | { cmd: "show"; who: string }
-  | { cmd: "pan"; to: string }
+  | { cmd: "pan"; to: string; ms?: number }
   | { cmd: "hold"; ms: number }
   | { cmd: "zoom"; scale: number }
   | { cmd: "snap" }
@@ -76,7 +87,52 @@ export type Cmd =
       hat?: string;
     }
   | { cmd: "rise"; who: string; speed: number }
-  | { cmd: "unlockMail"; letter: string };
+  | { cmd: "unlockMail"; letter: string }
+  | StoryCmd;
+
+/**
+ * The commands story scenes add (note 144, "Story scenes"). The runner knows them for any
+ * scene; only story scene data uses them.
+ */
+export type StoryCmd =
+  /** Stand a prop on a mark, or at a map pixel `xy` (wall things). Again with the same id moves it. */
+  | {
+      cmd: "put";
+      prop: string;
+      kind: string;
+      at?: string;
+      xy?: [number, number];
+      dx?: number;
+      dy?: number;
+    }
+  /** Move a prop along a path, or straight to a mark or a person. */
+  | {
+      cmd: "move";
+      prop: string;
+      path?: string;
+      to?: string;
+      dx?: number;
+      dy?: number;
+      ms?: number;
+      /** It turns over as it goes (a runaway cheese). */
+      roll?: boolean;
+      /** It goes in jerks (something heavy being dragged). */
+      tug?: boolean;
+      follow?: boolean;
+    }
+  | { cmd: "carry"; who: string; prop: string; dx?: number; dy?: number }
+  | { cmd: "remove"; prop: string }
+  /** A prop's own motion. */
+  | { cmd: "anim"; prop: string; anim: PropAnim; ms?: number }
+  /** A jump in an arc to a mark (a trip, a hop up or down). */
+  | { cmd: "hop"; who: string; to: string; ms?: number }
+  /** Raise the sprite above its feet: on a ladder, on a stone. 0 puts them down. */
+  | { cmd: "lift"; who: string; by: number; ms?: number }
+  /** Run several commands at once and go on when all are done. */
+  | { cmd: "together"; cmds: Cmd[] };
+
+export const PROP_ANIMS = ["sway", "slip", "fill", "swim", "flicker"] as const;
+export type PropAnim = (typeof PROP_ANIMS)[number];
 
 export type CmdName = Cmd["cmd"];
 
@@ -95,6 +151,8 @@ export const POSES: readonly string[] = [
   "surprise",
   "laugh",
   "slump",
+  "rub",
+  "lie",
 ];
 
 /** The person ids a scene may name besides villagers. */
@@ -464,6 +522,11 @@ export function validateScene(
   scene: Cmd[],
   who: string,
   readFlag: (f: string) => boolean = (f) => FLAGS.includes(f),
+  /**
+   * Story scenes have lines of their own, may `say` with no speaker ("") and may
+   * face a mark or a prop.
+   */
+  story?: { lines: Record<string, string> },
 ): string[] {
   const out: string[] = [];
   if (scene.length === 0) return ["the scene is empty"];
@@ -479,7 +542,7 @@ export function validateScene(
       out.push(`#${at}: unknown person "${p}"`);
   };
   const line = (id: string, at: number): void => {
-    const text = LINES[id];
+    const text = (story?.lines ?? LINES)[id];
     if (text === undefined) out.push(`#${at}: unknown line "${id}"`);
     else if (text.includes(BANNED_DASH))
       out.push(`#${at}: line "${id}" has an em dash`);
@@ -499,14 +562,22 @@ export function validateScene(
       case "walk":
       case "hide":
       case "show":
+      case "hop":
+      case "lift":
+      case "carry":
         person(c.who, i);
+        break;
+      case "together":
+        for (const k of c.cmds)
+          if ("who" in k && k.who !== undefined && k.who !== "")
+            person(k.who, i);
         break;
       case "face":
         person(c.who, i);
-        person(c.toward, i);
+        if (!story) person(c.toward, i);
         break;
       case "say":
-        person(c.who, i);
+        if (!story || c.who !== "") person(c.who, i);
         line(c.line, i);
         break;
       case "emote":

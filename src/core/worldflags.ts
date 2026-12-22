@@ -1,3 +1,4 @@
+import { BRIDGE_HOLD, bridgeState } from "./bridge";
 import { coveHolds } from "./cove";
 import { hostMarriage } from "./playerid";
 import {
@@ -42,5 +43,7 @@ export function holdsOf(g: GameState): Set<string> {
   if (g.chests?.get(DIVORCE_CHEST_MAP, c.x, c.y)) holds.add(DIVORCE_CHEST_HOLD);
   // The rockfall below the mine mouth is cleared on the day the mines open.
   if (minesOpen(g.day.clock.day)) holds.add("mines-open");
+  // The road over the river opens with the bridge scene (note 144).
+  if (bridgeState(g) === "whole") holds.add(BRIDGE_HOLD);
   return holds;
 }

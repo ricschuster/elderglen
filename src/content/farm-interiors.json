@@ -5,6 +5,11 @@
       "building": "barn",
       "bench": "barn-bench",
       "low": false,
+      "lanterns": [
+        { "x": 8, "tier": 0, "y": 6, "radius": 10 },
+        { "x": 8, "tier": 1, "y": 6, "radius": 13 },
+        { "x": 11, "tier": 2, "y": 6, "radius": 15 }
+      ],
       "strips": {
         "10": "brace-left",
         "11": "post",
@@ -42,6 +47,11 @@
       "building": "coop",
       "bench": "coop-bench",
       "low": true,
+      "lanterns": [
+        { "x": 6, "tier": 0, "y": 4, "radius": 7 },
+        { "x": 6, "tier": 1, "y": 4, "radius": 10 },
+        { "x": 10, "tier": 2, "y": 4, "radius": 14 }
+      ],
       "strips": {
         "9": "brace-left",
         "10": "post",

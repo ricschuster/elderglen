@@ -1,8 +1,24 @@
 import Phaser from "phaser";
-import { portraitOrigin, PORTRAIT_CROP } from "../core/portrait";
-import { paintVillagers } from "./art-body";
+import { headCrop, headTop, portraitOrigin } from "../core/portrait";
+import { bareBody, BODY_H, BODY_W, paintVillagers } from "./art-body";
+import { villagerLook } from "../core/villager-look";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { COLOR, portraitWell } from "./ui-kit";
+
+/**
+ * The row a villager's skull starts on, measured on the bare body: hair and hats stand
+ * higher by different amounts, and the face must not move with them.
+ */
+export function skullTop(scene: Phaser.Scene, id: string): number {
+  const look = villagerLook(id);
+  const image = look && bareBody(scene, look.body);
+  const canvas = document.createElement("canvas");
+  canvas.width = BODY_W;
+  canvas.height = BODY_H;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+  if (image) ctx.drawImage(image, 0, 0);
+  return headTop(ctx.getImageData(0, 0, BODY_W, BODY_H).data, BODY_W);
+}
 
 /**
  * A crude villager portrait (note 102): the head and shoulders of the
@@ -27,17 +43,13 @@ export function addPortrait(
   const unit = boxPx >= 80 ? 4 : 2;
   const { well: bg, inner } = portraitWell(scene, x, y, boxPx, unit);
   const edge = (boxPx - inner) / 2;
-  const o = portraitOrigin(x + edge, y + edge, inner);
+  const crop = headCrop(skullTop(scene, id), inner);
+  const o = portraitOrigin(x + edge, y + edge, inner, crop);
   const img = scene.add
     .image(o.x, o.y, key, VILLAGER_IDLE_FRAME)
     .setOrigin(0)
     .setScale(o.scale)
-    .setCrop(
-      PORTRAIT_CROP.x,
-      PORTRAIT_CROP.y,
-      PORTRAIT_CROP.w,
-      PORTRAIT_CROP.h,
-    );
+    .setCrop(crop.x, crop.y, crop.w, crop.h);
   if (!met) img.setTint(COLOR.ink).setTintMode(Phaser.TintModes.FILL);
   return [bg, img];
 }

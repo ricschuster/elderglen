@@ -83,6 +83,8 @@ import type { Friendship } from "./friendship";
 import { exSpouses, type Marriage, type MarriageSave } from "./marriage";
 import { ELDERFRUIT_TOTAL, maxEnergyFor } from "./elderfruit";
 import { GALLERY_TOTAL, inGallery } from "./gallery";
+import { markRead, PAGE_TOTAL, type LoreFound } from "./lore";
+import { newStory, seedOldSave, type StoryState } from "./storyscenes";
 import type { HeartEvents, HeartEventsSave } from "./heartevents";
 import { Quests, type QuestsSave } from "./quests";
 import { FishLog, type FishingSave } from "./fishing";
@@ -167,6 +169,10 @@ export interface WorldState {
   galleryPlaced?: Record<string, number>;
   /** Gallery reward keys the host has collected. Per player in multiplayer (M4); guests' lists are `galleryClaimedBy`. */
   galleryClaimed?: string[];
+  /** Library pages found and the day of the last (`core/lore.ts`, note 144). Absent until one is. */
+  lore?: LoreFound;
+  /** The pages each player has read, by player id. Absent until one is. */
+  loreReadBy?: Record<string, string[]>;
   /** Gallery reward keys each guest has collected, by player id (note 108 group 5). Absent until a guest collects one. */
   galleryClaimedBy?: Record<string, string[]>;
   /** The tool each guest has at the smithy, by player id (note 108 group 5); the host's is `toolOrder`. */
@@ -205,6 +211,8 @@ export interface WorldState {
   /** The tool the smith is upgrading, if any. */
   toolOrder: ToolOrder | undefined;
   hall: Hall;
+  /** Story scenes seen and the days hall rooms were finished (`core/storyscenes.ts`, note 144). */
+  story: StoryState;
   /** House tier, 0 for the start room only. */
   houseTier: number;
   /** Owns the Furniture Catalogue (note 41). */
@@ -358,6 +366,7 @@ export function newGame(
     bin: new ShippingBin(),
     toolOrder: undefined,
     hall: new Hall(),
+    story: newStory(),
     houseTier: 0,
     catalogue: false,
     houseBuild: undefined,
@@ -492,6 +501,8 @@ interface SaveData {
   /** Absent until something is donated (note 104). */
   gallery?: string[];
   galleryPlaced?: Record<string, number>;
+  lore?: LoreFound;
+  loreReadBy?: Record<string, string[]>;
   galleryClaimed?: string[];
   galleryClaimedBy?: Record<string, string[]>;
   toolOrdersBy?: Record<string, ToolOrder>;
@@ -515,6 +526,11 @@ interface SaveData {
   bin?: BinSave;
   skills: ReturnType<Skills["save"]>;
   hall: HallProgress;
+  /** Absent in saves from before story scenes. */
+  storyScenesPlayed?: string[];
+  storyRooms?: Record<string, number>;
+  storyDay?: number;
+  storyLastSeatDay?: number;
   /** Absent in saves made before professions existed. */
   professions?: ReturnType<Skills["saveProfessions"]>;
   /** The level 10 professions. Absent in older saves. */
@@ -770,6 +786,14 @@ export function serialize(
     ...(g.galleryPlaced && Object.keys(g.galleryPlaced).length
       ? { galleryPlaced: { ...g.galleryPlaced } }
       : {}),
+    ...(g.lore ? { lore: { ...g.lore } } : {}),
+    ...(g.loreReadBy
+      ? {
+          loreReadBy: Object.fromEntries(
+            Object.entries(g.loreReadBy).map(([k, v]) => [k, [...v]]),
+          ),
+        }
+      : {}),
     ...(g.galleryClaimed?.length
       ? { galleryClaimed: [...g.galleryClaimed] }
       : {}),
@@ -820,6 +844,12 @@ export function serialize(
     professions: g.skills.saveProfessions(),
     topProfessions: g.skills.saveTopProfessions(),
     hall: g.hall.save(),
+    storyScenesPlayed: [...g.story.played],
+    storyRooms: { ...g.story.rooms },
+    storyDay: g.story.day,
+    ...(g.story.lastSeatDay !== undefined
+      ? { storyLastSeatDay: g.story.lastSeatDay }
+      : {}),
     toolTiers: { ...g.toolTiers },
     canWater: g.canWater,
     toolOrder: g.toolOrder ? { ...g.toolOrder } : undefined,
@@ -1164,6 +1194,7 @@ export function deserialize(text: string): GameState | undefined {
     if (flags.length > 0) g.flags = [...new Set(flags)];
   }
   loadGallery(g, raw);
+  loadLore(g, raw);
   const machineRows = placed ? placed.machines : raw.machines;
   if (Array.isArray(machineRows)) g.machines.load(validMachines(machineRows));
   if (Array.isArray(raw.indoorMachines))
@@ -1290,6 +1321,7 @@ export function deserialize(text: string): GameState | undefined {
     g.bin.load({ lines, shipped });
   }
   g.hall = new Hall(undefined, hall as HallProgress);
+  loadStory(g, raw);
   if (isObject(raw.professions)) {
     const picked: Partial<Record<Skill, string>> = {};
     const legacyTop: Partial<Record<Skill, string>> = {};
@@ -1441,6 +1473,34 @@ export function deserialize(text: string): GameState | undefined {
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
   return g;
+}
+
+/** Read the story scenes (note 144). A save from before them counts its finished rooms as seen. */
+function loadStory(g: GameState, raw: Record<string, unknown>): void {
+  g.story = newStory();
+  const played = raw.storyScenesPlayed;
+  if (!Array.isArray(played)) return seedOldSave(g);
+  g.story.played = played.filter((x): x is string => typeof x === "string");
+  if (isObject(raw.storyRooms))
+    for (const [room, day] of Object.entries(raw.storyRooms))
+      if (Number.isInteger(day)) g.story.rooms[room] = day as number;
+  if (Number.isInteger(raw.storyDay)) g.story.day = raw.storyDay as number;
+  if (Number.isInteger(raw.storyLastSeatDay))
+    g.story.lastSeatDay = raw.storyLastSeatDay as number;
+}
+
+/** Read the found library pages (note 144). Saves from before have none. */
+function loadLore(g: GameState, raw: Record<string, unknown>): void {
+  const l = raw.lore;
+  if (!isObject(l) || !Number.isInteger(l.found) || !Number.isInteger(l.day))
+    return;
+  const found = Math.min(Math.max(l.found as number, 0), PAGE_TOTAL);
+  if (found === 0) return;
+  g.lore = { found, day: l.day as number };
+  if (isObject(raw.loreReadBy))
+    for (const [by, ids] of Object.entries(raw.loreReadBy))
+      if (Array.isArray(ids))
+        for (const id of ids) if (typeof id === "string") markRead(g, id, by);
 }
 
 /** Read the gallery fields (note 104). Unknown ids and bad slots are dropped. */

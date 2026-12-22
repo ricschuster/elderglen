@@ -1,4 +1,5 @@
 import { hasGlimpseArt } from "../core/artseason";
+import { INSCRIPTIONS } from "../core/lore";
 import {
   BARN_FOOTPRINT,
   siloSite,
@@ -26,6 +27,7 @@ import {
   farmFixtures,
   INCUBATOR_PIECE,
   farmPlan,
+  farmLantern,
   farmWindows,
   filledPlaces,
   troughRun,
@@ -59,20 +61,16 @@ import { cropById } from "../core/crops";
 import { DEPTH, sortDepth, tileDepth } from "./depth";
 import {
   HALL_ART_MAP,
-  HALL_PLAQUE,
   HALL_REGIONS,
-  HALL_WINDOWS,
-  hallFronts,
-  hallLamps,
-  hallMarkKey,
   hallRegionKey,
   hallRegionRoom,
-  hallRegionStates,
-  hallSeams,
   hallWash,
   regionRect,
   SHARED_REGION,
 } from "../core/hall-art";
+import { DOORSTOP, doorstopThere } from "../core/storyscenes";
+import { paintHall } from "./hall-draw";
+import { propTexture } from "./story-props";
 import { propShadow } from "./shadows";
 import { objectShadowWidth } from "../core/shadow";
 import { FARM_STORE } from "../core/mapstore";
@@ -300,6 +298,29 @@ function litKeyOf(
 }
 
 /**
+ * What the light changes on a whole-shell picture, under the dug soil and everyone (note 142 N7b): `<shell>-day`
+ * shows with the day (the sun on the greenhouse floor, the cave's way out), `<shell>-night` after dark.
+ */
+function drawShellLight(
+  farm: FarmScene,
+  shell: string,
+  keep: <T extends Phaser.GameObjects.Image>(image: T) => T,
+): void {
+  for (const [part, list] of [
+    ["day", farm.windowPatches],
+    ["night", farm.windowNights],
+  ] as const) {
+    const key = `${shell}-${part}`;
+    if (!farm.textures.exists(key)) continue;
+    const image = farm.add
+      .image(0, 0, key)
+      .setOrigin(0, 0)
+      .setDepth(DEPTH.map + 0.5);
+    list.push(keep(image).setAlpha(0).setVisible(false));
+  }
+}
+
+/**
  * The light of a rooms map: a day patch below each built-in window and a night picture over its glass
  * (note 136 W3), and the lit picture over each plain lamp while lamps burn (V5). Each lies on the
  * ground picture, and again on the standing pieces it falls on (note 142 F1, `cutOnto`).
@@ -313,6 +334,7 @@ function drawRoomLight(farm: FarmScene, ts: number): void {
     farm.sprites.push(image);
     return image;
   };
+  if (plan.shell) drawShellLight(farm, pieceKey(set.prefix, plan.shell), keep);
   const on = farm.lampsOn();
   const lamps = set.lamps ?? {};
   const pieces = placedPieces(farm, plan, set).map((piece) => ({
@@ -331,8 +353,9 @@ function drawRoomLight(farm: FarmScene, ts: number): void {
     flip: boolean,
     ahead: number,
     self?: PlacedPiece,
+    under = standing,
   ) =>
-    standing.flatMap((s) => {
+    under.flatMap((s) => {
       if (s.piece === self) return [];
       const shown = ahead === OVER.patch && s.lit ? s.lit : s.key;
       const cut = cutOnto(farm, key, box, flip, s.piece, shown, ahead);
@@ -376,12 +399,20 @@ function drawRoomLight(farm: FarmScene, ts: number): void {
         .setDepth(DEPTH.decal + 0.5),
     );
     const floor = { x: r.x, y: r.y, w: r.width, h: r.height };
-    farm.windowPatches.push(
-      patch,
-      ...onto(WINDOW_PATCH_KEY, floor, false, OVER.patch).map((i) =>
-        i.setBlendMode(Phaser.BlendModes.ADD),
-      ),
-    );
+    if (set.dayPainted) patch.setVisible(false);
+    else {
+      const all = [
+        patch,
+        ...onto(WINDOW_PATCH_KEY, floor, false, OVER.patch).map((i) =>
+          i.setBlendMode(Phaser.BlendModes.ADD),
+        ),
+      ];
+      if (set.patchTint) {
+        const { color } = Phaser.Display.Color.HexStringToColor(set.patchTint);
+        for (const i of all) i.setTint(color);
+      }
+      farm.windowPatches.push(...all);
+    }
     const nightKey = `${key}-night`;
     if (!farm.textures.exists(nightKey)) continue;
     const glass = {
@@ -397,10 +428,19 @@ function drawRoomLight(farm: FarmScene, ts: number): void {
         .setFlipX(w.flip)
         .setDepth(DEPTH.decal + 0.4),
     );
+    // As the day glass is painted (`paintedOver`): over the standing pieces the plan sets before it.
+    // Those after it, as the greenhouse's shelf, stand in front of the glass.
+    const at = pieces.findIndex(
+      (p) => p.piece.name === w.name && p.piece.x === glass.x,
+    );
+    const behind = pieces
+      .slice(0, at)
+      .filter((p) => p.piece.sortY !== undefined);
     farm.windowNights.push(
-      ...[night, ...onto(nightKey, glass, w.flip, OVER.night)].map((i) =>
-        i.setAlpha(0).setVisible(false),
-      ),
+      ...[
+        night,
+        ...onto(nightKey, glass, w.flip, OVER.night, undefined, behind),
+      ].map((i) => i.setAlpha(0).setVisible(false)),
     );
   }
 }
@@ -449,6 +489,9 @@ export function incubatorHead(
   return box && { x: box.x + 8, y: box.foot - INCUBATOR_GLASS };
 }
 
+/** Where the tie beam of the farm set's wall is, below the wall's top: the lantern's hook sits in it. */
+const BEAM_FOOT = 9;
+
 /**
  * The barn and coop (note 142 N2f): the trough run with one shadow, the fixtures against the back
  * wall and the barn's partition, each sorted by its foot, and the windows' day patch and night glass.
@@ -491,6 +534,19 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
         propShadow(farm, f.x + image.width / 2, f.foot - 1, image.width - 4),
       );
   }
+  // The one lantern hangs from the tie beam, in front of what stands under it (note 142 N7a).
+  const lantern = farmLantern(plan, tier);
+  if (farm.textures.exists(`${FARM_PREFIX}lantern`))
+    keep(
+      farm.add
+        .image(
+          lantern.x * ts,
+          (wallRow - 2) * ts + BEAM_FOOT,
+          `${FARM_PREFIX}lantern`,
+        )
+        .setOrigin(0, 0)
+        .setDepth(sortDepth((wallRow + 1) * ts - 3)),
+    );
   const night = `${FARM_PREFIX}window-night`;
   for (const x of farmWindows(plan, tier)) {
     if (!farm.textures.exists(WINDOW_PATCH_KEY)) makeWindowPatch(farm);
@@ -517,9 +573,8 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
 }
 
 /**
- * The village hall from its baked key frames (note 136 V6s1): each region's restored or ruined
- * picture by `Hall.completedRooms`, the seams, the fronts sorted by foot, and in restored regions
- * the lit lamps. Drawn with the ground, so a room finished in the hall shows when its panel closes.
+ * The village hall (`hall-draw.ts`), drawn with the ground, so a room finished in the hall shows
+ * when its panel closes. The doorstop beside the door stands until Marl takes it (note 144).
  */
 function drawHall(farm: FarmScene): void {
   if (
@@ -527,9 +582,6 @@ function drawHall(farm: FarmScene): void {
     !farm.textures.exists(hallRegionKey(SHARED_REGION, "ruined"))
   )
     return;
-  const states = hallRegionStates(
-    new Set(farm.state.hall.completedRooms.map((r) => r.id)),
-  );
   const add = (x: number, y: number, key: string, depth: number) => {
     if (!farm.textures.exists(key)) return undefined;
     const image = farm.add.image(x, y, key).setOrigin(0, 0).setDepth(depth);
@@ -537,47 +589,21 @@ function drawHall(farm: FarmScene): void {
     farm.sprites.push(image);
     return image;
   };
-  // "shared" first (its picture has the room rects clear), the rooms over it, between the map's layers
-  for (const r of [
-    SHARED_REGION,
-    ...HALL_REGIONS.filter((n) => n !== SHARED_REGION),
-  ]) {
-    const [x0, y0] = regionRect(r);
-    add(x0!, y0!, hallRegionKey(r, states[r]!), DEPTH.map + HALL_PICTURE_DEPTH);
-  }
-  for (const s of hallSeams(states))
-    add(s.x, s.y, s.key, DEPTH.map + HALL_PICTURE_DEPTH + 0.001);
-  for (const f of hallFronts(states))
-    add(f.x, f.y, f.key, sortDepth(f.foot - 4));
-  for (const w of HALL_WINDOWS) {
-    const night = add(w.x, w.y, "int-kingdom-window-night", DEPTH.decal + 0.4);
-    if (!night) continue;
+  paintHall(farm.state.hall, farm.lampsOn(), add, (night) => {
     night.setAlpha(0).setVisible(false);
     farm.windowNights.push(night);
-  }
-  if (!farm.lampsOn()) return;
-  for (const l of hallLamps(states))
-    add(l.x, l.y, "int-kingdom-lamp-lit", DEPTH.decal + 0.45)?.setFlipX(l.flip);
-}
-
-/** The plaque's six marks by finished room, over the baked plaque in both states (V6s3). */
-function drawPlaqueMarks(farm: FarmScene): void {
-  if (farm.mapId !== HALL_ART_MAP) return;
-  const hall = farm.state.hall;
-  hall.rooms.slice(0, HALL_PLAQUE.spots.length).forEach((room, i) => {
-    const [x, y] = HALL_PLAQUE.spots[i]!;
-    const key = hallMarkKey(i, hall.roomComplete(room.id));
-    if (!farm.textures.exists(key)) return;
-    const image = farm.add
-      .image(x!, y!, key)
-      .setOrigin(0, 0)
-      .setDepth(DEPTH.map + HALL_PICTURE_DEPTH + 0.002);
-    farm.uiCamera.ignore(image);
-    farm.sprites.push(image);
   });
+  if (doorstopThere(farm.state)) {
+    const ts = farm.map.tileSize;
+    const y = (DOORSTOP.y + 1) * ts - 2;
+    add(
+      DOORSTOP.x * ts + 2,
+      y - 7,
+      propTexture(farm, "doorstop"),
+      sortDepth(y),
+    );
+  }
 }
-/** Over the ground layer's canvas (layer 0), under the next map layer (`mapart.ts`, 0.01 a layer). */
-const HALL_PICTURE_DEPTH = 0.005;
 
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
@@ -612,6 +638,9 @@ export function drawGround(farm: FarmScene): void {
         farm.map.rocks.filter((r) => r.boulder).map((r) => tileKey(r.x, r.y)),
       )
     : undefined;
+  // Carved stones with no picture of their own yet stand as a rock (note 144, art pass).
+  for (const c of INSCRIPTIONS)
+    if (c.standin && c.map === farm.mapId) put(c.x, c.y, ROCK_KEYS.hard);
   for (const r of farm.rocks()?.each() ?? []) {
     if (!looks || r.kind !== "stone") {
       put(r.x, r.y, ROCK_KEYS[r.kind]);
@@ -642,7 +671,6 @@ export function drawGround(farm: FarmScene): void {
   drawRoomLight(farm, ts);
   drawFarmInside(farm, ts);
   drawHall(farm);
-  drawPlaqueMarks(farm);
   // The built-in house windows (note 135) draw as the hung window they look like, unless a bought
   // window hangs over one.
   const builtIn = shownHouseWindows(farm.mapId, farm.state.houseTier, (x, y) =>
@@ -1313,6 +1341,15 @@ export function drawWorld(
   drawBunting(farm);
 }
 
+/** Where the farm cave's sleeping bats hang (picture, tile x, px over the map's first floor row), once fruit bats were asked in. */
+const BAT_ROOSTS = [
+  ["bat-roost", 2, -12],
+  ["bat-roost-b", 7.25, -14],
+] as const;
+/** The mushroom boxes stand on the cave's ledge, a little above their tile's foot; their mould is this far up. */
+const BOX_LIFT = 3;
+const BOX_MOULD = 9;
+
 /** The cave: bat fruit on the floor, or mushroom boxes and the free dehydrator. */
 export function drawCave(
   farm: FarmScene,
@@ -1324,10 +1361,34 @@ export function drawCave(
     const key = iconKey(f.id);
     if (key) put(f.x, f.y, key);
   }
+  if (cave.choice === "bats")
+    for (const [name, x, lift] of BAT_ROOSTS) {
+      const key = `int-cave-${name}`;
+      if (!farm.textures.exists(key)) continue;
+      const image = farm.add
+        .image(x * ts, ts + lift, key)
+        .setOrigin(0, 1)
+        .setDepth(DEPTH.decal);
+      farm.uiCamera.ignore(image);
+      farm.sprites.push(image);
+    }
   if (cave.choice !== "mushrooms") return;
   for (const s of farm.map.services) {
     if (s.kind === "mushroom-box") {
       const box = cave.boxes[Number(s.id.split("-")[1]) - 1];
+      const look = `int-cave-mushroom-box${s.x % 2 ? "-b" : ""}`;
+      if (farm.textures.exists(look)) {
+        const drawn = put(s.x, s.y, look);
+        drawn.y -= BOX_LIFT;
+        // the mushroom that is ready stands in it, so the player sees which it is
+        const ready = box?.ready && iconKey(box.ready);
+        if (ready) {
+          const cap = put(s.x, s.y, ready);
+          cap.y -= BOX_LIFT + BOX_MOULD;
+          cap.setDepth(drawn.depth + 0.01);
+        }
+        continue;
+      }
       farm.ground
         .fillStyle(0x6b4a2a, 1)
         .fillRect(s.x * ts + 1, s.y * ts + 3, ts - 2, ts - 5);
@@ -1375,7 +1436,7 @@ export function drawRooms(farm: FarmScene): void {
   farm.wash.clear();
   const hall = farm.state.hall;
   // The hall with its baked art (V6s3): the pictures show done and ready, a room not ready keeps a lighter grey
-  // over its region, and the plaque's marks are pictures (`drawPlaqueMarks`).
+  // over its region, and the plaque's marks are pictures (`hall-draw.ts`).
   if (
     farm.mapId === HALL_ART_MAP &&
     farm.textures.exists(hallRegionKey(SHARED_REGION, "ruined"))

@@ -1,6 +1,8 @@
 import { isFarmMap } from "./farmtypes";
 import { canStand, furnitureById, glowTile, isHearth } from "./furniture";
 import { isHouseMap } from "./house";
+import { barnVisibleTier, coopVisibleTier } from "./animals";
+import { farmLantern, farmPlan } from "./farm-interior";
 import { lampBuiltins, roomsOf } from "./interior-rooms";
 import { HALL_ART_MAP, hallLamps, hallRegionStates } from "./hall-art";
 import type { Outcome } from "./actions";
@@ -195,11 +197,20 @@ export function lightLayer(
       (id) => furnitureById(id)?.light,
     ))
       out.push({
-        x: l.x,
-        y: l.foot - l.lift / 16,
+        ...l.light,
         radius: l.radius,
         onlyAtNight: true,
       });
+  const farm = darkOutdoors ? farmPlan(mapId) : undefined;
+  if (farm) {
+    // The barn's and the coop's one lantern (note 142 N7a).
+    const tier =
+      farm.building === "coop"
+        ? coopVisibleTier(g.animals.tier)
+        : barnVisibleTier(g.animals.barnTier);
+    const { x, y, radius } = farmLantern(farm, tier);
+    out.push({ x, y, radius, onlyAtNight: true });
+  }
   if (darkOutdoors && mapId === HALL_ART_MAP) {
     // The hall's built-in lamps (the kingdom set's wall lamp) burn in restored regions only (note 136 V6s1).
     const states = hallRegionStates(

@@ -1,0 +1,3021 @@
+{
+  "lines": {
+    "fs.1": "Good morning, doorstop. Still here. So am I.",
+    "fs.2": "It has always been there. One steps over it.",
+    "fs.3": "Garlic on the left, for coughs. Mint by the door, for feet. That is how the road had it. You came in wet, somebody gave you something green, and you felt better before they asked your name.",
+    "fs.4": "What road?",
+    "fs.5": "The one outside. It used to go somewhere.",
+    "fs.6": "There's words over the door! Come in, sit down, hats stay on.",
+    "fs.7": "Well, of course they stay on. Who would trouble to carve that?",
+    "fs.8": "Somebody who had seen one come off.",
+    "fs.9": "The first is yours. No, do not pay me. Pay the next one.",
+    "la.1": "Mind your feet! It has escaped.",
+    "la.2": "Podge, it is a cheese.",
+    "la.3": "It was a cheese. Now it is a traveller.",
+    "la.4": "Sixty hooks. I have nine, and I thought I was grand.",
+    "la.5": "There's a tally in the flags. Fives, all the way to the wall. Loaves, it says. Eleven hundred and forty.",
+    "la.6": "In a year?",
+    "la.7": "'This week.'",
+    "la.8": "This valley never ate that in a week. Not even with Podge.",
+    "la.9": "So they baked it for somebody else. I think we were a garden once, the lot of us. Somebody's kitchen garden, with a road for a table.",
+    "la.10": "Well. That's one hook used. Fifty-nine to go.",
+    "wa.1": "Stand back! Or don't. You'll dry.",
+    "wa.2": "I had one twice that size, off the old pier. Same river that took the bridge, that is. Came up in a night.",
+    "wa.3": "Did it, though? Look by your elbow. River marks. Somebody cut a line for every high water, with a number.",
+    "wa.4": "This one's 288. It's up to my chin.",
+    "wa.5": "That's the worst of them. Then 301. Then a bit of a one at 377. Then no more.",
+    "wa.6": "None for the bridge?",
+    "wa.7": "None. My gran marks a flood that gets her socks. You'd mark one that ate a bridge.",
+    "wa.8": "My father told me about that flood. His father told him.",
+    "wa.9": "Mine too. Everybody was told. Nobody was wet.",
+    "wa.10": "Maybe the bridge just went to have a rest.",
+    "he.1": "Dry wood, good coal, sound draught. It will not take. That is twice.",
+    "he.2": "There's a mark on the plate. Ferrow. One of ours. 'Light from the twelfth.'",
+    "he.3": "The twelfth what?",
+    "he.4": "No idea. But dwarves don't put poems in fireplaces. It's an instruction.",
+    "he.5": "Bramwell was asking for a light. I am sorry to be slow. One does not run with it.",
+    "he.6": "When did you light that?",
+    "he.7": "I did not. One fills it, at dusk and at dawn. The reeve before me told me never to let it go out. The reeve before told her.",
+    "he.8": "Ferrow. Same hand. Number twelve.",
+    "he.9": "How long has it been burning?",
+    "he.10": "Do you know, I have never thought to ask.",
+    "he.11": "Smoke.",
+    "gb.1": "These are from the old guest book. I found them lining a drawer. I have not been well since.",
+    "gb.2": "Names, and what they owed. One supper. One supper. Twelve suppers and a song. It's a ledger! It's just like mine.",
+    "gb.3": "Yours is just like it. See the last column. Nobody is ever marked 'paid'. They are marked 'passed on'.",
+    "gb.4": "Eleven pegs and a bent nail. It says 'crowns' over the nail. Who hangs a crown with the coats?",
+    "gb.5": "Somebody who wanted both hands for the soup.",
+    "gb.6": "Ah. That one. A name was scraped off it, with a knife. I have other books with the same hole.",
+    "gb.7": "Whose name?",
+    "gb.8": "I do not know. I have asked everyone. They were all sorry they could not help.",
+    "gb.9": "Here's one I can settle. 'One spade, lent to H. Thimblemoss. To be paid in turnips.' That's your lot!",
+    "gb.10": "There. Passed on.",
+    "ls.1": "Twenty-six, twenty-seven, twenty-eight. And I have a plate over.",
+    "ls.2": "You always have a plate over.",
+    "ls.3": "So did my mother. We count them right in the kitchen and they come out wrong at the table.",
+    "ls.4": "There's writing under this chair! Somebody did it with a knife.",
+    "ls.5": "But someone knocked when all was dark,\nAround the back, and wet,\nAnd washed up every plate but one.\nIt's on the table yet.",
+    "ls.6": "That's my tune. The one I fish to. I thought I had all of it.",
+    "ls.7": "So did I. It was never a plate over, then. Somebody was late, that's all.",
+    "ls.8": "Your doorstop. Ever turn it over? It's numbered. Sixty-one.",
+    "ls.9": "My family has a job on the books. Hearthwell bridge. Sixty stones in the quarry and one with the house, to go back up when the table is full. I took it for a saying.",
+    "ls.10": "Table's full.",
+    "ls.11": "Sit down, do. It is for whoever is still on the road, and you came a fair way.",
+    "ls.12": "There. One over. That's right."
+  },
+  "scenes": [
+    {
+      "id": "hall-scene-foragers-shelf",
+      "room": "foragers-shelf",
+      "map": "hall",
+      "title": "Something Green",
+      "scene": [
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "fs_25_29"
+        },
+        {
+          "cmd": "put",
+          "prop": "broom",
+          "kind": "broom",
+          "at": "fs_25_29"
+        },
+        {
+          "cmd": "carry",
+          "who": "cuthbert",
+          "prop": "broom",
+          "dx": 7,
+          "dy": 0
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "fs_23_28"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "cuthbert"
+        },
+        {
+          "cmd": "pan",
+          "to": "fs_25_29"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "rub"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "rub"
+        },
+        {
+          "cmd": "place",
+          "who": "rundahl",
+          "mark": "fs_26_33"
+        },
+        {
+          "cmd": "put",
+          "prop": "crate",
+          "kind": "crate",
+          "at": "fs_26_33"
+        },
+        {
+          "cmd": "carry",
+          "who": "rundahl",
+          "prop": "crate",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "fs_rundahl1",
+          "ms": 350
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "hop",
+              "who": "rundahl",
+              "to": "fs_26_29",
+              "ms": 600
+            },
+            {
+              "cmd": "move",
+              "prop": "doorstop",
+              "path": "fs_doorstop1",
+              "ms": 260
+            },
+            {
+              "cmd": "anim",
+              "prop": "crate",
+              "anim": "sway",
+              "ms": 900
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "doorstop"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "fs.1"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "rundahl"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "fs.2"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "fs_cuthbert1"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "doorstop"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "rub"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "move",
+              "prop": "doorstop",
+              "path": "fs_doorstop2",
+              "ms": 260
+            },
+            {
+              "cmd": "sfx",
+              "id": "world.place"
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "fs_rundahl2",
+          "follow": true,
+          "ms": 120
+        },
+        {
+          "cmd": "put",
+          "prop": "shelf",
+          "kind": "shelf",
+          "at": "fs_13_21",
+          "dy": -2
+        },
+        {
+          "cmd": "pan",
+          "to": "fs_14_23"
+        },
+        {
+          "cmd": "put",
+          "prop": "crate",
+          "kind": "crate",
+          "at": "fs_11_22",
+          "dx": -9
+        },
+        {
+          "cmd": "sfx",
+          "id": "world.place"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "fs_rundahl3"
+        },
+        {
+          "cmd": "put",
+          "prop": "jar1",
+          "kind": "jar-garlic",
+          "at": "fs_12_21",
+          "dy": -9
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 350
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "fs_rundahl4"
+        },
+        {
+          "cmd": "put",
+          "prop": "jar2",
+          "kind": "jar-mint",
+          "at": "fs_13_21",
+          "dy": -9
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 350
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "fs_rundahl5"
+        },
+        {
+          "cmd": "put",
+          "prop": "jar3",
+          "kind": "jar-garlic",
+          "at": "fs_14_21",
+          "dy": -9
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 350
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "fs_rundahl6"
+        },
+        {
+          "cmd": "put",
+          "prop": "jar4",
+          "kind": "jar-mint",
+          "at": "fs_15_21",
+          "dy": -9
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 350
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "fs_15_24"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "fs.3"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "fs_cuthbert2",
+          "ms": 110
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "rundahl"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "cuthbert"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "fs.4"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "fs.5"
+        },
+        {
+          "cmd": "pan",
+          "to": "fs_26_28"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "cuthbert",
+              "path": "fs_cuthbert3",
+              "ms": 100
+            },
+            {
+              "cmd": "walk",
+              "who": "rundahl",
+              "path": "fs_rundahl7",
+              "ms": 80
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "fs_27_22"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "rub"
+        },
+        {
+          "cmd": "put",
+          "prop": "jar5",
+          "kind": "jar-mint",
+          "at": "fs_25_28"
+        },
+        {
+          "cmd": "carry",
+          "who": "rundahl",
+          "prop": "jar5",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "place",
+          "who": "toby",
+          "mark": "fs_27_33"
+        },
+        {
+          "cmd": "walk",
+          "who": "toby",
+          "path": "fs_toby1",
+          "ms": 100
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "fs_27_33"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "toby",
+          "path": "fs_toby2",
+          "back": true,
+          "ms": 420
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "toby",
+              "pose": "surprise"
+            },
+            {
+              "cmd": "pose",
+              "who": "cuthbert",
+              "pose": "surprise"
+            },
+            {
+              "cmd": "sfx",
+              "id": "item.drop"
+            },
+            {
+              "cmd": "shake",
+              "ms": 150
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "toby"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "fs.6"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "fs.7"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "cuthbert"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "fs.8"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "fs_rundahl8"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rundahl"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "fs.9"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "move",
+              "prop": "jar5",
+              "to": "fs_23_28",
+              "dx": 6,
+              "dy": -6,
+              "ms": 600
+            },
+            {
+              "cmd": "pose",
+              "who": "rundahl",
+              "pose": "bow"
+            }
+          ]
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "jar5",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "hall-scene-larder",
+      "room": "larder",
+      "map": "hall",
+      "title": "Sixty Hooks",
+      "scene": [
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "la_35_26"
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "la_38_22"
+        },
+        {
+          "cmd": "place",
+          "who": "alder",
+          "mark": "la_41_23"
+        },
+        {
+          "cmd": "put",
+          "prop": "hooks",
+          "kind": "hooks",
+          "at": "la_39_21",
+          "dy": -10
+        },
+        {
+          "cmd": "pan",
+          "to": "la_39_24"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "hattie"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "la_hattie1",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "la_hattie2",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "la_alder1"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "la_41_20"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "put",
+          "prop": "light",
+          "kind": "lightbar",
+          "at": "la_40_27"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "podge",
+          "mark": "la_31_25"
+        },
+        {
+          "cmd": "put",
+          "prop": "cheese",
+          "kind": "cheese",
+          "at": "la_32_25"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "podge",
+              "path": "la_podge1",
+              "ms": 300
+            },
+            {
+              "cmd": "move",
+              "prop": "cheese",
+              "path": "la_cheese1",
+              "ms": 300,
+              "roll": true
+            },
+            {
+              "cmd": "pan",
+              "to": "la_36_25",
+              "ms": 900
+            }
+          ]
+        },
+        {
+          "cmd": "move",
+          "prop": "cheese",
+          "path": "la_cheese2",
+          "ms": 150,
+          "roll": true
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "cheese"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "podge"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "la.1"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "la.2"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "hattie"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "la.3"
+        },
+        {
+          "cmd": "move",
+          "prop": "cheese",
+          "path": "la_cheese3",
+          "ms": 110,
+          "roll": true,
+          "follow": true
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "anim",
+              "prop": "cheese",
+              "anim": "sway",
+              "ms": 500
+            },
+            {
+              "cmd": "shake",
+              "ms": 120
+            }
+          ]
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "la_podge2",
+          "ms": 120,
+          "follow": true
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "bow"
+        },
+        {
+          "cmd": "carry",
+          "who": "podge",
+          "prop": "cheese",
+          "dx": 0,
+          "dy": -8
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "la_podge3",
+          "ms": 120,
+          "follow": true
+        },
+        {
+          "cmd": "pan",
+          "to": "la_39_24"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "hooks"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "la.4"
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "la_alder2"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "la_40_28"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "sit"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "rub"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "la.5"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "alder"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "la.6"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "hattie"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "la.7"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "la.8"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "la.9"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "la_hattie3"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "la_39_20"
+        },
+        {
+          "cmd": "put",
+          "prop": "apron",
+          "kind": "apron",
+          "at": "la_39_22",
+          "dy": -4
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "move",
+          "prop": "apron",
+          "to": "la_39_21",
+          "dx": -12,
+          "dy": -7,
+          "ms": 600
+        },
+        {
+          "cmd": "sfx",
+          "id": "world.place"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "podge"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "la.10"
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "hall-scene-water-room",
+      "room": "water-room",
+      "map": "hall",
+      "title": "River Marks",
+      "scene": [
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "wa_27_21"
+        },
+        {
+          "cmd": "place",
+          "who": "rushie",
+          "mark": "wa_22_21"
+        },
+        {
+          "cmd": "place",
+          "who": "walter",
+          "mark": "wa_24_21"
+        },
+        {
+          "cmd": "place",
+          "who": "toby",
+          "mark": "wa_26_31"
+        },
+        {
+          "cmd": "put",
+          "prop": "chain",
+          "kind": "chain",
+          "at": "wa_22_20",
+          "dx": -7
+        },
+        {
+          "cmd": "put",
+          "prop": "marks",
+          "kind": "rivermarks",
+          "at": "wa_22_23",
+          "dx": 2
+        },
+        {
+          "cmd": "put",
+          "prop": "water",
+          "kind": "water",
+          "at": "wa_21_20",
+          "dy": -5
+        },
+        {
+          "cmd": "put",
+          "prop": "fish",
+          "kind": "fish",
+          "at": "wa_21_20",
+          "dy": -10
+        },
+        {
+          "cmd": "pan",
+          "to": "wa_24_22"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "wa_21_21"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "rushie"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rushie"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "rushie",
+              "pose": "bow"
+            },
+            {
+              "cmd": "anim",
+              "prop": "chain",
+              "anim": "sway",
+              "ms": 700
+            },
+            {
+              "cmd": "sfx",
+              "id": "tool.fill"
+            }
+          ]
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "rushie",
+              "pose": "bow"
+            },
+            {
+              "cmd": "anim",
+              "prop": "chain",
+              "anim": "sway",
+              "ms": 700
+            },
+            {
+              "cmd": "anim",
+              "prop": "water",
+              "anim": "fill",
+              "ms": 2200
+            }
+          ]
+        },
+        {
+          "cmd": "anim",
+          "prop": "fish",
+          "anim": "swim",
+          "ms": 1200
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "pan",
+          "to": "wa_26_27",
+          "ms": 600
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "doorstop"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "toby",
+              "path": "wa_toby1",
+              "ms": 280,
+              "back": true,
+              "follow": true
+            },
+            {
+              "cmd": "move",
+              "prop": "doorstop",
+              "path": "wa_doorstop1",
+              "ms": 280,
+              "tug": true
+            }
+          ]
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "toby",
+              "path": "wa_toby2",
+              "ms": 280,
+              "back": true
+            },
+            {
+              "cmd": "move",
+              "prop": "doorstop",
+              "path": "wa_doorstop2",
+              "ms": 280,
+              "tug": true
+            }
+          ]
+        },
+        {
+          "cmd": "pan",
+          "to": "wa_24_22",
+          "ms": 400
+        },
+        {
+          "cmd": "hop",
+          "who": "toby",
+          "to": "wa_25_23"
+        },
+        {
+          "cmd": "lift",
+          "who": "toby",
+          "by": 5
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "wa_21_23"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "walter"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "wa.1"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "rushie"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "wa.2"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "walter"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "wa.3"
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "wa_walter1"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "marks"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "bow"
+        },
+        {
+          "cmd": "lift",
+          "who": "toby",
+          "by": 0
+        },
+        {
+          "cmd": "hop",
+          "who": "toby",
+          "to": "wa_23_23"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "wa_23_26"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "wa.4"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "toby"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "wa.5"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "rushie"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "wa.6"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "wa.7"
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "wa_walter2"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "wa_25_27"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "sit"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "wa.8"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "walter"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "wa.9"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "walter"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "wa.10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "hall-scene-hearth",
+      "room": "hearth",
+      "map": "hall",
+      "title": "The Twelfth Lamp",
+      "scene": [
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "he_23_6"
+        },
+        {
+          "cmd": "place",
+          "who": "bramwell",
+          "mark": "he_25_4"
+        },
+        {
+          "cmd": "place",
+          "who": "korvi",
+          "mark": "he_29_5"
+        },
+        {
+          "cmd": "put",
+          "prop": "bellows",
+          "kind": "bellows",
+          "at": "he_26_4",
+          "dx": -3,
+          "dy": -1
+        },
+        {
+          "cmd": "pan",
+          "to": "he_27_5"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "he_27_4"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "bramwell"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "bramwell"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "bramwell",
+              "pose": "bow"
+            },
+            {
+              "cmd": "anim",
+              "prop": "bellows",
+              "anim": "sway",
+              "ms": 500
+            },
+            {
+              "cmd": "sfx",
+              "id": "tool.swing"
+            }
+          ]
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "bramwell",
+              "pose": "bow"
+            },
+            {
+              "cmd": "anim",
+              "prop": "bellows",
+              "anim": "sway",
+              "ms": 500
+            },
+            {
+              "cmd": "sfx",
+              "id": "tool.swing"
+            }
+          ]
+        },
+        {
+          "cmd": "put",
+          "prop": "soot",
+          "kind": "soot",
+          "at": "he_26_3",
+          "dx": 8,
+          "dy": 2
+        },
+        {
+          "cmd": "anim",
+          "prop": "soot",
+          "anim": "slip",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "sit"
+        },
+        {
+          "cmd": "remove",
+          "prop": "soot"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "he.1"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "he_korvi1"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "he_27_1"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "bramwell"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "he.2"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "korvi"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "he.3"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "he.4"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "he_korvi2"
+        },
+        {
+          "cmd": "pan",
+          "to": "he_26_29",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "he_26_33"
+        },
+        {
+          "cmd": "put",
+          "prop": "lamp",
+          "kind": "lamp",
+          "at": "he_26_33"
+        },
+        {
+          "cmd": "carry",
+          "who": "cuthbert",
+          "prop": "lamp",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "hop",
+          "who": "cuthbert",
+          "to": "he_26_31",
+          "ms": 650
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "he_cuthbert1",
+          "ms": 190,
+          "follow": true
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "bramwell"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "he.5"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "cuthbert"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "he.6"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "he.7"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "he_korvi3"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "lamp"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "korvi",
+              "pose": "bow"
+            },
+            {
+              "cmd": "anim",
+              "prop": "lamp",
+              "anim": "sway",
+              "ms": 600
+            }
+          ]
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "he.8"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "he.9"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "he.10"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "he_cuthbert2"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "he_27_3"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "sit"
+        },
+        {
+          "cmd": "carry",
+          "who": "cuthbert",
+          "prop": "lamp",
+          "dx": 6,
+          "dy": -2
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "put",
+          "prop": "fire",
+          "kind": "fire",
+          "at": "he_26_3",
+          "dx": 8,
+          "dy": -1
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.done"
+        },
+        {
+          "cmd": "anim",
+          "prop": "fire",
+          "anim": "flicker",
+          "ms": 600
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "zoom",
+          "scale": 0.55
+        },
+        {
+          "cmd": "pan",
+          "to": "he_26_9"
+        },
+        {
+          "cmd": "put",
+          "prop": "wall1",
+          "kind": "walllamp",
+          "xy": [493, 75]
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.toggle"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "face",
+              "who": "cuthbert",
+              "toward": "wall1"
+            },
+            {
+              "cmd": "face",
+              "who": "korvi",
+              "toward": "wall1"
+            },
+            {
+              "cmd": "face",
+              "who": "bramwell",
+              "toward": "wall1"
+            },
+            {
+              "cmd": "face",
+              "who": "player",
+              "toward": "wall1"
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 650
+        },
+        {
+          "cmd": "put",
+          "prop": "wall2",
+          "kind": "walllamp",
+          "xy": [701, 155]
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.toggle"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "face",
+              "who": "cuthbert",
+              "toward": "wall2"
+            },
+            {
+              "cmd": "face",
+              "who": "korvi",
+              "toward": "wall2"
+            },
+            {
+              "cmd": "face",
+              "who": "bramwell",
+              "toward": "wall2"
+            },
+            {
+              "cmd": "face",
+              "who": "player",
+              "toward": "wall2"
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 650
+        },
+        {
+          "cmd": "put",
+          "prop": "wall3",
+          "kind": "walllamp",
+          "xy": [125, 155]
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.toggle"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "face",
+              "who": "cuthbert",
+              "toward": "wall3"
+            },
+            {
+              "cmd": "face",
+              "who": "korvi",
+              "toward": "wall3"
+            },
+            {
+              "cmd": "face",
+              "who": "bramwell",
+              "toward": "wall3"
+            },
+            {
+              "cmd": "face",
+              "who": "player",
+              "toward": "wall3"
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 650
+        },
+        {
+          "cmd": "put",
+          "prop": "wall4",
+          "kind": "walllamp",
+          "xy": [349, 75]
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.toggle"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "face",
+              "who": "cuthbert",
+              "toward": "wall4"
+            },
+            {
+              "cmd": "face",
+              "who": "korvi",
+              "toward": "wall4"
+            },
+            {
+              "cmd": "face",
+              "who": "bramwell",
+              "toward": "wall4"
+            },
+            {
+              "cmd": "face",
+              "who": "player",
+              "toward": "wall4"
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 650
+        },
+        {
+          "cmd": "snap"
+        },
+        {
+          "cmd": "pan",
+          "to": "he_27_5"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "he_28_9"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "he.11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "hall-scene-guests-board",
+      "room": "guests-board",
+      "map": "hall",
+      "title": "Passed On",
+      "scene": [
+        {
+          "cmd": "put",
+          "prop": "doorstop",
+          "kind": "doorstop",
+          "at": "gb_31_21",
+          "dx": 4
+        },
+        {
+          "cmd": "put",
+          "prop": "ladder",
+          "kind": "ladder",
+          "at": "gb_31_21",
+          "dy": -4
+        },
+        {
+          "cmd": "place",
+          "who": "dunmar",
+          "mark": "gb_31_21"
+        },
+        {
+          "cmd": "lift",
+          "who": "dunmar",
+          "by": 17
+        },
+        {
+          "cmd": "place",
+          "who": "barnaby",
+          "mark": "gb_30_21"
+        },
+        {
+          "cmd": "place",
+          "who": "odette",
+          "mark": "gb_29_22"
+        },
+        {
+          "cmd": "place",
+          "who": "cordelia",
+          "mark": "gb_27_24"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "gb_27_22"
+        },
+        {
+          "cmd": "put",
+          "prop": "pegs",
+          "kind": "pegs",
+          "at": "gb_29_23",
+          "dx": 8
+        },
+        {
+          "cmd": "put",
+          "prop": "sketch",
+          "kind": "paper",
+          "at": "gb_30_21"
+        },
+        {
+          "cmd": "carry",
+          "who": "barnaby",
+          "prop": "sketch",
+          "dx": -6,
+          "dy": -6
+        },
+        {
+          "cmd": "pan",
+          "to": "gb_29_22"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "gb_32_20"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "ladder"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "dunmar"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "dunmar"
+        },
+        {
+          "cmd": "put",
+          "prop": "pin1",
+          "kind": "leaf",
+          "at": "gb_32_20",
+          "dx": -6,
+          "dy": -8
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "rub"
+        },
+        {
+          "cmd": "put",
+          "prop": "pin2",
+          "kind": "leaf",
+          "at": "gb_32_20",
+          "dx": 3,
+          "dy": -5
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "rub"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "odette"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "gb.1"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "dunmar"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "gb.2"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "gb.3"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "gb_cordelia1",
+          "ms": 350
+        },
+        {
+          "cmd": "put",
+          "prop": "hat1",
+          "kind": "hat-red",
+          "at": "gb_28_23",
+          "dy": -3
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "gb_cordelia2",
+          "ms": 350
+        },
+        {
+          "cmd": "put",
+          "prop": "hat2",
+          "kind": "hat-blue",
+          "at": "gb_29_23",
+          "dy": -3
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "gb_cordelia3",
+          "ms": 350
+        },
+        {
+          "cmd": "put",
+          "prop": "hat3",
+          "kind": "hat-green",
+          "at": "gb_30_23",
+          "dy": -3
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "gb_cordelia4",
+          "ms": 350
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "gb_31_22"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "gb.4"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "cordelia"
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "gb.5"
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "gb_barnaby1"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "ladder"
+        },
+        {
+          "cmd": "pose",
+          "who": "barnaby",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "anim",
+              "prop": "ladder",
+              "anim": "slip",
+              "ms": 700
+            },
+            {
+              "cmd": "lift",
+              "who": "dunmar",
+              "by": 0,
+              "ms": 800
+            },
+            {
+              "cmd": "sfx",
+              "id": "tree.fall"
+            },
+            {
+              "cmd": "pose",
+              "who": "barnaby",
+              "pose": "surprise"
+            }
+          ]
+        },
+        {
+          "cmd": "put",
+          "prop": "leaf1",
+          "kind": "leaf",
+          "at": "gb_31_20"
+        },
+        {
+          "cmd": "put",
+          "prop": "leaf2",
+          "kind": "leaf",
+          "at": "gb_31_20"
+        },
+        {
+          "cmd": "put",
+          "prop": "leaf3",
+          "kind": "leaf",
+          "at": "gb_31_20"
+        },
+        {
+          "cmd": "put",
+          "prop": "leaf4",
+          "kind": "leaf",
+          "at": "gb_31_20"
+        },
+        {
+          "cmd": "put",
+          "prop": "leaf5",
+          "kind": "leaf",
+          "at": "gb_31_20"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "move",
+              "prop": "leaf1",
+              "to": "gb_28_19",
+              "ms": 1100
+            },
+            {
+              "cmd": "move",
+              "prop": "leaf2",
+              "to": "gb_26_22",
+              "ms": 1300
+            },
+            {
+              "cmd": "move",
+              "prop": "leaf3",
+              "to": "gb_30_25",
+              "ms": 1200
+            },
+            {
+              "cmd": "move",
+              "prop": "leaf4",
+              "to": "gb_28_21",
+              "ms": 900
+            },
+            {
+              "cmd": "move",
+              "prop": "leaf5",
+              "to": "gb_27_22",
+              "dx": 6,
+              "ms": 1500
+            }
+          ]
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "dunmar",
+              "path": "gb_dunmar1",
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "odette",
+              "path": "gb_odette1",
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "cordelia",
+              "path": "gb_cordelia5",
+              "ms": 250
+            },
+            {
+              "cmd": "walk",
+              "who": "barnaby",
+              "path": "gb_barnaby2",
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "dunmar",
+              "pose": "bow"
+            },
+            {
+              "cmd": "pose",
+              "who": "odette",
+              "pose": "bow"
+            },
+            {
+              "cmd": "pose",
+              "who": "cordelia",
+              "pose": "bow"
+            },
+            {
+              "cmd": "pose",
+              "who": "barnaby",
+              "pose": "bow"
+            }
+          ]
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "leaf5",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "remove",
+          "prop": "leaf1"
+        },
+        {
+          "cmd": "remove",
+          "prop": "leaf2"
+        },
+        {
+          "cmd": "remove",
+          "prop": "leaf3"
+        },
+        {
+          "cmd": "remove",
+          "prop": "leaf4"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "gb_dunmar2"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "dunmar"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "gb.6"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "gb_odette2"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "dunmar"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "gb.7"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "odette"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "gb.8"
+        },
+        {
+          "cmd": "carry",
+          "who": "dunmar",
+          "prop": "leaf5",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "gb_dunmar3",
+          "ms": 200
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "gb_32_20"
+        },
+        {
+          "cmd": "move",
+          "prop": "leaf5",
+          "to": "gb_32_20",
+          "dx": -1,
+          "dy": -11,
+          "ms": 400
+        },
+        {
+          "cmd": "sfx",
+          "id": "world.place"
+        },
+        {
+          "cmd": "put",
+          "prop": "leaf6",
+          "kind": "leaf",
+          "at": "gb_26_22",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "carry",
+          "who": "odette",
+          "prop": "leaf6",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "gb.9"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "gb_odette3"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "gb_26_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "pencil",
+          "kind": "pencil",
+          "at": "gb_26_21"
+        },
+        {
+          "cmd": "carry",
+          "who": "odette",
+          "prop": "pencil",
+          "dx": -5,
+          "dy": -8
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "rub"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "gb_26_30"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "gb.10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "hall-scene-last-seat",
+      "room": "last-seat",
+      "map": "hall",
+      "title": "One Over",
+      "scene": [
+        {
+          "cmd": "put",
+          "prop": "plates",
+          "kind": "plates",
+          "xy": [232, 170]
+        },
+        {
+          "cmd": "put",
+          "prop": "spare",
+          "kind": "plate",
+          "at": "ls_40_12",
+          "dx": -4,
+          "dy": -5
+        },
+        {
+          "cmd": "put",
+          "prop": "seat",
+          "kind": "chair",
+          "at": "ls_40_12"
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "ls_31_14"
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "ls_36_14"
+        },
+        {
+          "cmd": "place",
+          "who": "walter",
+          "mark": "ls_34_14"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "ls_35_15"
+        },
+        {
+          "cmd": "place",
+          "who": "aldreth",
+          "mark": "ls_41_12"
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_34_12"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "ls_31_11"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "ls_36_11"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "ls_34_11"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "hattie"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "spare"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "ls_hattie1",
+          "ms": 450
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "ls_38_11"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_39_12"
+        },
+        {
+          "cmd": "put",
+          "prop": "spoon",
+          "kind": "spoon",
+          "at": "ls_40_12",
+          "dx": 6,
+          "dy": -4
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "walk",
+          "who": "aldreth",
+          "path": "ls_aldreth1",
+          "back": true,
+          "ms": 400
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "hattie"
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_37_13"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "cuthbert"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "ls.1"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "hattie"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "ls.2"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "ls.3"
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_16_12",
+          "ms": 900
+        },
+        {
+          "cmd": "place",
+          "who": "toby",
+          "mark": "ls_13_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "hide",
+          "who": "toby"
+        },
+        {
+          "cmd": "put",
+          "prop": "bulge",
+          "kind": "bulge",
+          "at": "ls_15_12",
+          "dy": -2
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "move",
+              "prop": "bulge",
+              "path": "ls_bulge1",
+              "ms": 170,
+              "tug": true,
+              "follow": true
+            },
+            {
+              "cmd": "walk",
+              "who": "walter",
+              "path": "ls_walter1",
+              "ms": 600
+            }
+          ]
+        },
+        {
+          "cmd": "remove",
+          "prop": "bulge"
+        },
+        {
+          "cmd": "place",
+          "who": "toby",
+          "mark": "ls_39_13"
+        },
+        {
+          "cmd": "show",
+          "who": "toby"
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_38_13"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "toby"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "toby"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "toby"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "toby"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "ls.4"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "lie"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "sfx",
+          "id": "clock.chime"
+        },
+        {
+          "cmd": "say",
+          "who": "",
+          "line": "ls.5"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "hattie"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "ls.6"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "walter"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "ls.7"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.close"
+        },
+        {
+          "cmd": "shake",
+          "ms": 450
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "hattie",
+              "pose": "surprise"
+            },
+            {
+              "cmd": "pose",
+              "who": "walter",
+              "pose": "surprise"
+            },
+            {
+              "cmd": "pose",
+              "who": "cuthbert",
+              "pose": "surprise"
+            }
+          ]
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "face",
+              "who": "hattie",
+              "toward": "ls_26_32"
+            },
+            {
+              "cmd": "face",
+              "who": "walter",
+              "toward": "ls_26_32"
+            },
+            {
+              "cmd": "face",
+              "who": "cuthbert",
+              "toward": "ls_26_32"
+            },
+            {
+              "cmd": "face",
+              "who": "player",
+              "toward": "ls_26_32"
+            },
+            {
+              "cmd": "face",
+              "who": "aldreth",
+              "toward": "ls_26_32"
+            }
+          ]
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_26_29",
+          "ms": 1000
+        },
+        {
+          "cmd": "place",
+          "who": "marl",
+          "mark": "ls_26_31"
+        },
+        {
+          "cmd": "carry",
+          "who": "marl",
+          "prop": "doorstop",
+          "dx": 0,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "ls_marl1",
+          "ms": 200,
+          "follow": true
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "hattie"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "marl"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "marl"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "marl"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "marl"
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_33_13"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "ls.8"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "ls.9"
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_17_12",
+          "ms": 900
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_38_12",
+          "ms": 3500
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_30_13",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "ls_31_11"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "ls.10"
+        },
+        {
+          "cmd": "walk",
+          "who": "marl",
+          "path": "ls_marl2",
+          "ms": 190,
+          "follow": true
+        },
+        {
+          "cmd": "hide",
+          "who": "marl"
+        },
+        {
+          "cmd": "remove",
+          "prop": "doorstop"
+        },
+        {
+          "cmd": "hide",
+          "who": "aldreth"
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.close"
+        },
+        {
+          "cmd": "shake",
+          "ms": 400
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pan",
+          "to": "ls_38_13",
+          "ms": 1200
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "ls_cuthbert1"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "ls_40_12"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "move",
+              "prop": "seat",
+              "to": "ls_40_13",
+              "dx": -9,
+              "dy": -6,
+              "ms": 600
+            },
+            {
+              "cmd": "sfx",
+              "id": "world.place"
+            }
+          ]
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "ls_cuthbert2"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "cuthbert"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "ls.11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "ls_player1"
+        },
+        {
+          "cmd": "move",
+          "prop": "seat",
+          "to": "ls_40_12",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "ls_38_12"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "spare"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "ls_hattie2",
+          "ms": 120
+        },
+        {
+          "cmd": "hide",
+          "who": "hattie"
+        },
+        {
+          "cmd": "place",
+          "who": "toby",
+          "mark": "ls_31_14"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "show",
+          "who": "hattie"
+        },
+        {
+          "cmd": "put",
+          "prop": "plate2",
+          "kind": "plate",
+          "at": "ls_31_15"
+        },
+        {
+          "cmd": "carry",
+          "who": "hattie",
+          "prop": "plate2",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "put",
+          "prop": "stool",
+          "kind": "stool",
+          "at": "ls_31_14"
+        },
+        {
+          "cmd": "carry",
+          "who": "toby",
+          "prop": "stool",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "hattie",
+              "path": "ls_hattie3",
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "toby",
+              "path": "ls_toby1",
+              "ms": 170
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "ls_39_11"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "move",
+          "prop": "plate2",
+          "to": "ls_39_12",
+          "dy": -5,
+          "ms": 300
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "move",
+          "prop": "stool",
+          "to": "ls_38_13",
+          "ms": 250
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "ls.12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    }
+  ]
+}

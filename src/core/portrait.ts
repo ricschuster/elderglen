@@ -10,8 +10,39 @@ export interface CropRect {
   h: number;
 }
 
-/** Head and shoulders of the 16x36 layered body frame (note 121): columns 2-13, rows 2-13. */
-export const PORTRAIT_CROP: CropRect = { x: 2, y: 2, w: 12, h: 12 };
+/** The 16x36 layered body frame (note 121). */
+const FRAME_H = 36;
+
+/** Head and shoulders of the tallest head: the whole width, sixteen rows from the top of the frame. */
+export const PORTRAIT_CROP: CropRect = { x: 0, y: 2, w: 16, h: 16 };
+/** A well too small for that at twice size (the Social list) shows the face only. */
+const FACE = 12;
+
+/**
+ * The first row with a drawn pixel, from a bare body frame's RGBA bytes. The peoples stand
+ * at different heights (Brimmers and children start far lower), so the crop is read from
+ * the picture itself. An empty frame gives the default crop's row.
+ */
+export function headTop(rgba: ArrayLike<number>, width: number): number {
+  for (let i = 3; i < rgba.length; i += 4)
+    if ((rgba[i] ?? 0) > 0) return Math.floor((i - 3) / 4 / width);
+  return PORTRAIT_CROP.y + 1;
+}
+
+/**
+ * The crop for a skull whose top is on row `top`, in a well `inner` units wide: room for
+ * hair above and the shoulders below, or the face alone in a small well.
+ */
+export function headCrop(top: number, inner: number): CropRect {
+  const size = inner >= PORTRAIT_CROP.w * 2 ? PORTRAIT_CROP.w : FACE;
+  const from = size === FACE ? top + 1 : top - 3;
+  return {
+    x: (PORTRAIT_CROP.w - size) / 2,
+    y: Math.max(0, Math.min(from, FRAME_H - size)),
+    w: size,
+    h: size,
+  };
+}
 
 /** Whole-number scale that fits the crop inside a square box (at least 1). */
 export function portraitScale(boxPx: number, crop: CropRect = PORTRAIT_CROP) {

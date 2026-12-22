@@ -1,3 +1,5 @@
+import { BRIDGE_MAP } from "../core/bridge";
+import { paintEastBridge } from "./bridge-draw";
 import { glimpseKey } from "../core/artseason";
 import { footOrigin } from "./ambient";
 import { WOOD_CANOPY_DATA, FADE_ALONE_DATA } from "./art-terrain";
@@ -295,6 +297,7 @@ export function paintVillage(env: MapArtEnv): Set<string> {
   const hall = regionOf(env, "lot-hall");
   if (hall) paintHall(env, hall, stand, drawn, season);
   paintBridges(env, season);
+  if (env.mapId === BRIDGE_MAP) paintEastBridge(env, env.bridge ?? "broken");
   paintSquareProps(env, season);
   return skip;
 }

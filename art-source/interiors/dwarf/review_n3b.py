@@ -48,7 +48,7 @@ def seq(v):
 
 def game(data, pics, builtins=True):
     """A dwarf map from its dumped cells: faces with the vault, pilasters (`rib`) and their shade (`dim`)."""
-    rim = [pics[PRE + "rim"].getpixel((i, 0)) for i in range(9)]
+    rim = [pics[PRE + "rim"].getpixel((i, 0)) for i in range(pics[PRE + "rim"].width)]
     img = Image.new("RGBA", (data["width"] * TS, data["height"] * TS), rim[5])
     for k, a in data["cells"].items():
         x, y = map(int, k.split(","))

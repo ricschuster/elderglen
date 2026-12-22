@@ -1,4 +1,5 @@
 import type { Outcome } from "./actions";
+import { findPage, pageRandom } from "./lore";
 import { rngOf } from "./rng";
 import { noteGathered } from "./quests";
 import { dangerOre } from "./danger";
@@ -178,9 +179,14 @@ export function mine(
     "mining",
     rock.kind === "gem" ? gemXp(drop.id) : ROCK_XP[rock.kind],
   );
+  const page =
+    floor !== undefined
+      ? findPage(g, "rock", pageRandom(g, "rock", x, y))
+      : undefined;
   return {
     ok: true,
     item: drop.id,
+    ...(page ? { page } : {}),
     ladder,
     levelUp: level ? { skill: "mining", level } : undefined,
   };

@@ -29,6 +29,10 @@ let d = await bot.dbg();
 if (d.map !== "delta") finding(`expected the delta, on ${d.map}`);
 
 // To the cottage door and in.
+// The door and the stall keep hours (note 139, shops.json), and a new game starts at 6:00.
+await state((s) => {
+  s.day.clock.minutes = 11 * 60;
+});
 await bot.walkTo(80, 28);
 await bot.shot("elf-cottage");
 await bot.face("up");
@@ -40,10 +44,6 @@ if (d.map !== "beach-elf-house")
   finding(`expected Thalwen's cottage, on ${d.map}`);
 else {
   // The pin stall, with too little money first.
-  // Counters keep hours (shops.json) and a new game starts at 6:00.
-  await state((s) => {
-    s.day.clock.minutes = 11 * 60;
-  });
   await bot.walkTo(6, 7);
   await bot.face("up");
   await state((s) => {

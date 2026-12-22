@@ -344,9 +344,11 @@ for (const room of roomOrder) {
   // Rooms done in order: the next room must have opened by now, unless this was the last.
   await bot.shot(`bundles-${room}`);
   const scenes = await closeHall();
-  if (scenes.includes("end")) {
-    log("end screen opened after the last room");
-    await bot.shot("bundles-end");
+  if (scenes.includes("end"))
+    finding("the old end screen opened (note 144 replaced it)");
+  if (scenes.includes("heart-event")) {
+    log("the Last Seat scene opened after the last room");
+    await bot.shot("bundles-last-seat");
     await bot.key("Escape", 350);
   }
 }

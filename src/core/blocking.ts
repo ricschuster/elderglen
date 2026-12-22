@@ -1,5 +1,6 @@
 import { barnBlocks, coopBlocks, siloBlocks, stableBlocks } from "./animals";
 import { HALL_ART_MAP, hallRegionStates, hallTileBlocked } from "./hall-art";
+import { doorstopAt } from "./storyscenes";
 import { LEVER_KIND } from "./danger";
 import { furnitureById } from "./furniture";
 import { potAt } from "./gardenpot";
@@ -92,6 +93,7 @@ function furnitureBlocks(
 /** True on a hall tile held by a piece of the room's current state (restored furniture, ruined wreckage). */
 function hallBlocks(state: GameState, mapId: string, x: number, y: number) {
   if (mapId !== HALL_ART_MAP) return false;
+  if (doorstopAt(state, mapId, x, y)) return true;
   const done = new Set(state.hall.completedRooms.map((r) => r.id));
   return hallTileBlocked(hallRegionStates(done), x, y);
 }

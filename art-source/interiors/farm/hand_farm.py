@@ -11,7 +11,7 @@ this has run; the names are in `SHAPED` of `seed.py`.
 
 N2d (the hand round after the N2c review) also draws the nest boxes, the perch and a second middle of
 hay for each trough (`-hay-b`, used in turn). N2e draws the footing, the nest boxes and the perch anew.
-N2g adds the coop's incubator, empty and with an egg in.
+N2g adds the coop's incubator, empty and with an egg in. N7a adds the barn's and the coop's night lantern.
 """
 import importlib.util
 import io
@@ -688,8 +688,23 @@ def build():
     t["window-night"] = window_night(t["face-window"])
     t["nest-boxes"], t["perch"] = nest_boxes(), perch()
     t["incubator"], t["incubator-egg"] = incubator(False), incubator(True)
+    t["lantern"] = lantern()
     check_footing(t)
     return t
+
+
+def lantern():
+    """The night lantern of the barn and the coop: an oak frame with horn panes under a tin cap, on an iron hook from
+    the tie beam. 16x32, its hook at the top edge."""
+    a = np.zeros((32, 16), np.uint8)
+    S = lambda n: I("silver", n)  # noqa: E731
+    G = lambda n: I("gold", n)  # noqa: E731
+    key = {"O": O, "i": S(3), "j": S(1), "a": S(4), "b": S(3), "c": S(2), "h": H(6), "m": H(5), "d": H(3), "y": G(3), "w": I("limewash", 6),
+           "g": G(2), "f": G(4)}
+    sprite(a, 2, 0, [".....Oi.....", ".....Oi.....", ".....Oi.....", ".....OiO....", "......Oj....", "....OOij....", "....OjjO....", ".....OO.....",
+                     "....OaaO....", "...OaabcO...", "..OaabbccO..", ".OOOOOOOOOO.", ".OhhhhmmmdO.", ".OhOOOOOOdO.", ".OhOyfgyOdO.", ".OhOfwfyOdO.",
+                     ".OhOfwwfOdO.", ".OhOyffyOdO.", ".OhOgyygOdO.", ".OhOOOOOOdO.", ".OmmmmdddkO.".replace("k", "d"), ".OOOOOOOOOO.", "..OO....OO.."], key)
+    return a
 
 
 def main():

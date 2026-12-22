@@ -32,6 +32,14 @@ export interface FarmFixture {
   flip?: boolean;
 }
 
+export interface FarmLantern {
+  x: number;
+  tier: number;
+  /** The row its light pool is centred on, over the room rather than the wall. */
+  y: number;
+  radius: number;
+}
+
 export interface FarmPlan {
   building: Building;
   /** The service kind of the feeding bench's places. */
@@ -42,6 +50,8 @@ export interface FarmPlan {
   strips: Record<string, string>;
   /** Window columns and the first tier that has each. */
   windows: Record<string, number>;
+  /** The one night lantern on the back wall by the first tier it hangs there, and its light on the floor (note 142 N7a). */
+  lanterns: FarmLantern[];
   /** Partition cells: x, y and the partition piece. */
   stall: [number, number, string][];
   fixtures: FarmFixture[];
@@ -70,6 +80,11 @@ export function farmWindows(plan: FarmPlan, tier: number): number[] {
   return Object.entries(plan.windows)
     .filter(([, first]) => tier >= first)
     .map(([x]) => Number(x));
+}
+
+/** The lantern of a tier: the last one hung, so a longer room has it nearer its middle. */
+export function farmLantern(plan: FarmPlan, tier: number): FarmLantern {
+  return plan.lanterns.filter((l) => tier >= l.tier).at(-1)!;
 }
 
 /** The face strip of a map column. */

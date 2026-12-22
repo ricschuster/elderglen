@@ -177,7 +177,9 @@ log(
     await farm((g) => g.scene.getScenes(true).map((x) => x.scene.key)),
   ),
 );
-await farm((g, f) => f.scene.launch("carpenter"));
+await farm((g, f) => {
+  f.scene.launch("carpenter");
+});
 await sleepMs(500);
 await farm((g) => g.scene.getScene("carpenter").place("greenhouse", "move"));
 await sleepMs(500);

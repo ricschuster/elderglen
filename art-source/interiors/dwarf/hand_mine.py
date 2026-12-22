@@ -12,7 +12,9 @@ The dropped second designs stay as `*_b` functions for the record.
     standing      mine-lift 32x64, mine-stairs 32x48, trainer-bench 32x48, ore-cart 16x32,
                   practice-dummy 16x32
     flat          rail-run 32x80 (from the door to the cart), side-sill 16x16,
-                  floor-slab-a and -b 32x16
+                  floor-slab-a and -b 32x16 (a joint of the floor painted over)
+
+N3f redrew the lift's cage, the stairs, the dummy and both floor slabs and added beam-lantern 16x32 (hung).
 """
 import importlib.util
 import math
@@ -56,8 +58,11 @@ def prop_set():
     timber(a, 1, 14, 9, 42, 3, True, ((5, 20, 5), (6, 30, 6), (4, 36, 3)))
     OB(a, 0, 41, 10, 47, K, 3)
     timber(a, 0, 8, 47, 15, 3, False, ((8, 11, 5), (19, 12, 7), (33, 11, 4), (40, 12, 5)))
-    for x in (4, 6):  # two iron spikes
-        a[11, x] = SI(3)
+    # an iron strap over the joint, spiked twice
+    R(a, 3, 8, 7, 18, O)
+    R(a, 4, 9, 6, 17, SI(2))
+    a[9:18, 4] = SI(4)
+    a[11, 5] = a[15, 5] = SI(5)
     return a
 
 
@@ -70,33 +75,45 @@ def shaft(a, x0, x1, y0, y1):
 
 
 def cage(a, x0, x1, top, bot):
-    """An iron lift cage seen from the front, its gate open: a rounded crown on a ring, bars at both sides, a
-    small brass lamp hanging inside, a plank floor to step on."""
+    """An iron lift cage seen from the front, its gate folded open: a rounded crown on a ring, a stout post at
+    each corner, two bars beside it, and between them the boards of the far side in the light of a brass lamp."""
     c = (x0 + x1) // 2
     R(a, c - 1, top - 3, c + 2, top, O)
     R(a, c, top - 2, c + 1, top - 1, GD(3))
     R(a, x0, top + 3, x1, bot, O)
-    R(a, x0 + 2, top, x1 - 2, top + 3, O)
-    R(a, x0 + 3, top + 1, x1 - 3, top + 2, SI(4))
+    R(a, x0 + 3, top, x1 - 3, top + 3, O)
+    R(a, x0 + 1, top + 2, x1 - 1, top + 3, O)
+    R(a, x0 + 4, top + 1, x1 - 4, top + 1, SI(5))
+    R(a, x0 + 2, top + 2, x1 - 2, top + 2, SI(4))
     R(a, x0 + 1, top + 3, x1 - 1, top + 4, SI(3))
-    a[top + 3, x0 + 1:x0 + 6] = SI(5)
-    a[top + 4, x0 + 1:x1] = SI(2)
-    R(a, x0 + 1, top + 5, x1 - 1, bot - 5, DARK)
-    for x in (c - 1, c + 2):  # the bars of the far side
-        a[top + 6:bot - 5, x] = SI(1)
-    for x in (x0 + 1, x0 + 3, x0 + 5, x1 - 5, x1 - 3, x1 - 1):  # bars either side of the open gate
-        a[top + 5:bot - 3, x] = SI(3)
-        a[top + 5:top + 12, x] = SI(5)
-    for mid in (top + 13, bot - 11):
-        for u, v in ((x0 + 1, x0 + 5), (x1 - 5, x1 - 1)):
-            a[mid, u:v + 1] = SI(4)
-            a[mid + 1, u:v + 1] = SI(1)
-    R(a, c - 1, bot - 6, c + 2, bot - 5, AM(1))  # the lamp's light on the boards inside
-    draw(a, c - 1, top + 6, [".OO.", "OYYO", "OZZO", "OYXO", ".OO."])
-    R(a, x0 + 1, bot - 4, x1 - 1, bot - 1, SD(4))
-    a[bot - 4, x0 + 1:x1] = SD(6)
-    a[bot - 1, x0 + 1:x1] = SI(2)
-    a[bot - 3:bot - 1, c] = SD(2)
+    a[top + 3, x0 + 1:x0 + 7] = SI(5)
+    a[top + 5, x0 + 1:x1] = SI(1)
+    R(a, x0 + 1, top + 6, x1 - 1, bot - 6, DARK)
+    # the boards of the far side, brightest behind the lamp
+    R(a, x0 + 6, top + 7, x1 - 6, bot - 6, SD(1))
+    for y0, y1, tone in ((top + 9, bot - 9, 2), (top + 11, bot - 14, 3)):
+        R(a, x0 + 6, y0, x1 - 6, y1, SD(tone))
+    for x in (c - 1, c + 2):
+        a[top + 7:bot - 5, x] = SD(0)
+    a[bot - 6, x0 + 6:x1 - 5] = SD(0)
+    draw(a, c - 1, top + 5, [".OO.", ".OO.", "OYYO", "OZZO", "OZZO", "OYXO", ".OO."])
+    for x in (x0 + 4, x1 - 4):  # the folded gate, one bar a side with room to see past it
+        a[top + 6:bot - 4, x] = SI(3)
+        a[top + 6:top + 12, x] = SI(4)
+    for x, u, v in ((x0 + 1, 4, 3), (x1 - 2, 3, 2)):  # the corner posts
+        a[top + 6:bot - 4, x] = SI(u)
+        a[top + 6:bot - 4, x + 1] = SI(v)
+    for u, v in ((x0 + 1, x0 + 5), (x1 - 5, x1 - 1)):  # the hand rail
+        a[top + 17, u:v + 1] = SI(5)
+        a[top + 18, u:v + 1] = SI(2)
+        a[top + 19, u + (u == x0 + 1) * 2:v + 1 - (v == x1 - 1) * 2] = DARK
+    # the plank floor
+    R(a, x0 + 1, bot - 4, x1 - 1, bot - 2, SD(4))
+    a[bot - 4, x0 + 1:x1] = SD(5)
+    R(a, x0 + 6, bot - 4, x1 - 6, bot - 4, SD(6))
+    R(a, x0 + 1, bot - 1, x1 - 1, bot - 1, SI(2))
+    for x in (x0 + 5, c + 1, x1 - 4):
+        a[bot - 3:bot - 1, x] = SD(2)
 
 
 def mine_lift():
@@ -104,9 +121,11 @@ def mine_lift():
     a = new(32, 64)
     R(a, 3, 20, 28, 47, O)
     shaft(a, 8, 23, 20, 47)
-    for x0, x1 in ((3, 8), (23, 28)):  # the jambs, four long blocks each
-        for y, n in ((20, 8), (28, 6), (34, 8), (42, 6)):
-            OB(a, x0, y, x1, y + n - 1, K, 3)
+    for x0, x1 in ((3, 8), (23, 28)):  # the jambs, four long blocks each, one thin joint between them
+        OB(a, x0, 20, x1, 47, K, 3)
+        for y in (27, 33, 41):
+            a[y, x0 + 1:x1] = K(0)
+            a[y + 1, x0 + 1:x1 - 1] = K(4)
     # the lintel
     OB(a, 1, 8, 30, 20, K, 3)
     R(a, 3, 11, 28, 17, K(1))
@@ -116,7 +135,7 @@ def mine_lift():
     draw(a, 12, 11, ["...OO...", "..OZYO..", ".OZOOXO.", ".OYOOXO.", "..OYXO..", "...OO..."])
     # the chain, over a dark shaft
     for y in range(21, 28):
-        a[y, 15:17] = SI(5) if y % 3 else SI(1)
+        a[y, 15:17] = (SI(5), SI(3)) if y % 3 else (SI(1), SI(1))
     cage(a, 7, 24, 29, 63)
     return a
 
@@ -155,37 +174,45 @@ def treads(a, steps):
 
 
 def mine_stairs():
-    """The way down: a rough arch cut in the rock, broad stone steps sinking into the dark between low kerbs."""
+    """The way down: a rough arch cut in the rock and standing on the floor as the lift's jambs do, broad steps
+    sinking into the dark between its walls. All of the flight lies inside the arch."""
     a = new(32, 48)
-    arch = [(12, 19), (10, 21), (8, 23), (7, 24), (6, 25)] + [(6, 25)] * 23  # rows 4 to 31, on the wall
+    arch = [(12, 19), (10, 21), (8, 23), (7, 24)] + [(6, 25)] * 40  # rows 4 to 47
     for j, (x0, x1) in enumerate(arch):
         y = 4 + j
         a[y, x0:x1 + 1] = K(3)
-        a[y, x0] = O
-        a[y, x1] = O
+        a[y, x0] = a[y, x1] = O
+        a[y, x0 + 1] = K(4)
         a[y, x1 - 1] = K(2)
-        if j < 28:
-            a[y, x0 + 1] = K(4)
     a[4, 12:20] = O
-    a[5, 11:21] = LW(5)
+    a[5, 11:21] = K(4)
     a[6, 9:12] = a[6, 20:23] = K(4)
-    for y in (12, 19, 26):
+    for y in (13, 21, 28, 36):  # the joints, not level with each other
         a[y, 7:9] = K(1)
-    for y in (10, 17, 25):
+    for y in (11, 18, 27, 34):
         a[y, 23:25] = K(1)
-    for x, y in ((13, 5), (18, 5), (9, 7), (22, 7)):
+    for x, y in ((9, 7), (22, 7)):
         a[y:y + 3, x] = K(1)
-    for j, (x0, x1) in enumerate([(13, 18), (11, 20), (10, 21)] + [(9, 22)] * 22):
+    for j, (x0, x1) in enumerate([(13, 18), (11, 20), (10, 21)] + [(9, 22)] * 37):
         a[8 + j, x0:x1 + 1] = DARK
-    # the well in the floor, one tile wide, in a thin kerb
-    R(a, 8, 32, 23, 47, O)
-    for x in (9, 22):
-        a[32:48, x] = K(3) if x == 9 else K(2)
-        a[36, x] = a[43, x] = K(1)
-    treads(a, [(43, 47, 11, 20, 3), (38, 42, 11, 20, 3), (34, 37, 11, 20, 2), (30, 33, 11, 20, 2), (27, 29, 11, 20, 1),
-               (24, 26, 12, 19, 1), (22, 23, 12, 19, 0)])
-    a[47, 11:21] = K(2)
-    a[45, 13:17] = a[40, 15:18] = K(2)  # trodden hollows
+    OB(a, 13, 3, 18, 9, K, 4)  # the keystone
+    a[4, 14:18] = LW(5)
+    # the treads, near to far, and the stair's walls coming together beside them: a lit far edge, the worn top, the
+    # shade of the step above; the right end lies out of the light
+    for y0, y1, x0, x1, tone in ((39, 43, 9, 22, 3), (35, 38, 10, 21, 3), (31, 34, 11, 20, 2), (28, 30, 12, 19, 1)):
+        R(a, 9, y0, 22, y1, K(1))
+        R(a, x0, y0, x1, y1, K(tone))
+        a[y0, x0:x1 - 1] = K(tone + 1)
+        a[y0 + 1:y1, x1] = K(tone - 1)
+        a[y1, x0:x1 + 1] = K(max(tone - 2, 0))
+    R(a, 12, 26, 19, 27, K(0))
+    # the threshold, level with the floor, and a foot stone under each side
+    R(a, 9, 44, 22, 47, K(4))
+    a[44, 9:23] = LW(5)
+    a[45, 13:18] = a[46, 15:20] = K(3)  # trodden hollow
+    a[47, 9:23] = K(1)
+    OB(a, 5, 41, 9, 47, K, 3)
+    OB(a, 22, 41, 26, 47, K, 3)
     return a
 
 
@@ -234,7 +261,7 @@ def trainer_bench():
     # lost things: a small open crate with a boot and a strap
     OB(a, 17, 31, 28, 38, SD, 4)
     a[34, 18:28] = SD(2)
-    draw(a, 19, 28, ["OOOO..OO", "OCBO.ODO", "OCBOOODO"])
+    draw(a, 18, 26, ["OOOO......", "O76O......", "O65O.OOOO.", "O654OCBBAO", "O654OBOOBO"])
     return a
 
 
@@ -286,8 +313,9 @@ def ore_cart():
         a[20, x] = SI(5)
         a[24, x] = SI(4)
     a[27, 2:14] = O
-    R(a, 6, 26, 9, 29, O)  # the coupling
-    R(a, 7, 27, 8, 28, GD(3))
+    R(a, 6, 26, 9, 29, O)  # the coupling, plain iron: in brass it read as a nose under two rivets
+    R(a, 7, 27, 8, 28, SI(3))
+    a[20, 7:9] = SI(2)
     return a
 
 
@@ -343,25 +371,23 @@ def slayer_board_b():
 
 # ---------------------------------------------------------------- practice-dummy 16x32
 def practice_dummy():
-    """A stuffed sack on a post: a tied head, straw out of both arms and under the belt, a red ring to aim at."""
+    """A stuffed sack on a post: a tied head, straw out of both arms and under the belt, a red ring to aim at.
+    It keeps to columns 2 to 15, clear of the stairs beside it."""
     a = new(16, 32)
-    timber(a, 6, 22, 9, 29, 3)
-    OB(a, 2, 27, 13, 31, K, 3)
-    R(a, 1, 10, 14, 14, O)  # the arms, one sack sleeve over the crossbar
-    R(a, 2, 11, 13, 13, CR(2))
-    R(a, 2, 11, 13, 11, CR(3))
-    draw(a, 0, 10, [".Z", "ZY", "YX", "ZY", ".X"])
-    draw(a, 14, 10, ["Z.", "YZ", "XY", "YX", "X."])
-    OB(a, 3, 9, 12, 22, CR, 2)
-    R(a, 4, 11, 4, 20, CR(3))
-    R(a, 10, 11, 11, 20, CR(1))
-    draw(a, 5, 12, [".KKKK.", "K....K", "K.KK.K", "K.KK.K", "K....K", ".KKKK."])
-    R(a, 3, 19, 12, 19, SD(3))  # the belt
-    draw(a, 2, 21, ["OZYZZYZYXO", "OYZYXZYXYO", ".OXOZYOXO."])
-    a[21:24, 12] = GD(1)
-    rows(a, 1, [(6, 9), (5, 10), (4, 11), (4, 11), (4, 11), (4, 11), (5, 10), (6, 9)], CR, 2)
-    R(a, 5, 9, 10, 9, GD(2))  # the cord at the neck
-    a[3:7, 8] = CR(1)  # the sack's seam
+    timber(a, 7, 22, 10, 29, 3)
+    OB(a, 3, 27, 14, 31, K, 3)
+    R(a, 3, 10, 14, 14, O)  # the arms, one sack sleeve over the crossbar
+    draw(a, 2, 10, ["OO", "ZY", "YX", "ZY", "OO"])
+    draw(a, 14, 10, ["OO", "YZ", "XY", "YX", "OO"])
+    OB(a, 4, 9, 13, 22, CR, 2)
+    R(a, 5, 11, 5, 20, CR(3))
+    R(a, 11, 11, 12, 20, CR(1))
+    draw(a, 6, 12, [".KKKK.", "K....K", "K.KK.K", "K.KK.K", "K....K", ".KKKK."])
+    R(a, 4, 19, 13, 19, SD(3))  # the belt
+    draw(a, 3, 21, ["OZYZZYZYXO", "OYZYXZYXYO", ".OXOZYOXO."])
+    rows(a, 1, [(7, 10), (6, 11), (5, 12), (5, 12), (5, 12), (5, 12), (6, 11), (7, 10)], CR, 2)
+    R(a, 6, 9, 11, 9, GD(2))  # the cord at the neck
+    a[3:7, 9] = CR(1)  # the sack's seam
     return a
 
 
@@ -386,7 +412,7 @@ def pick_peg():
     m = {}
     for y in range(12, 29):
         m[7, y], m[8, y] = SD(6) if y % 7 else SD(4), SD(4)
-    for x, y in ((3, 13), (4, 12), (5, 11), (6, 10), (7, 10), (8, 10), (9, 10), (10, 11), (11, 12), (12, 13)):
+    for x, y in ((4, 13), (4, 12), (5, 11), (6, 10), (7, 10), (8, 10), (9, 10), (10, 11), (11, 12), (11, 13)):
         m[x, y] = SI(5) if x < 8 else SI(4)
         m[x, y + 1] = SI(3) if x < 10 else SI(2)
     hf.lay(a, m)
@@ -436,44 +462,49 @@ def side_sill():
     a[1, 0:15] = LW(4)
     a[1:15, 0] = LW(4)
     a[14, 1:16] = a[1:15, 15] = WO(3)
-    for x, y, n in ((5, 6, 5), (4, 8, 7), (7, 10, 3)):
+    # trodden along the middle, a chip off the lower corner
+    for x, y, n in ((3, 6, 6), (2, 7, 11), (4, 8, 10), (8, 9, 4)):
         a[y, x:x + n] = WO(3)
+    a[13, 2:5] = a[12, 2:4] = WO(3)
     return a
 
 
-def slab(spans, marks):
-    """One broad slab of the floor, in the `rough` blocks' own tones: laid over the crossing of joints that
-    all four blocks share, so it does not show every three tiles."""
+def mended(spans):
+    """Two slabs of the floor made one: the joint between them, and the lit edge under it, painted over in the
+    floor's own tone. It ends on joints the `rough` blocks already have, so nothing new is laid on the floor."""
     a = new(32, 16)
-    for y, (x0, x1) in enumerate(spans):
+    for y, x0, x1 in spans:
         a[y, x0:x1 + 1] = WO(3)
-        a[y, x0] = WO(4)
-        a[y, x1] = K(1)
-    for y in range(16):
-        x0, x1 = spans[y]
-        for x in range(x0, x1 + 1):
-            if y == 0 or not spans[y - 1][0] <= x <= spans[y - 1][1]:
-                a[y, x] = WO(4)
-            if y == 15 or not spans[y + 1][0] <= x <= spans[y + 1][1]:
-                a[y, x] = K(1)
-    for x, y, n in marks:
-        a[y, x:x + n] = WO(2)
     return a
 
 
 def slab_a():
-    return slab([(2, 17), (1, 23), (1, 28), (1, 28), (0, 28), (0, 29), (0, 29), (0, 29), (0, 30), (0, 30), (1, 30), (1, 30),
-                 (1, 30), (1, 30), (1, 21), (2, 12)], ((8, 5, 4), (10, 6, 3), (20, 11, 3)))
+    """At 40, 80: the upper right arm of the crossing the four blocks share."""
+    return mended([(5, 7, 7), (6, 5, 7), (7, 3, 7), (8, 4, 7), (9, 5, 6)])
 
 
 def slab_b():
-    return slab([(14, 29), (6, 30), (3, 30), (3, 30), (3, 29), (2, 29), (2, 29), (2, 29), (1, 28), (1, 28), (1, 28), (1, 28),
-                 (0, 27), (0, 27), (0, 27), (8, 26)], ((18, 4, 4), (7, 9, 3), (9, 10, 4)))
+    """At 120, 80: the lower left arm of the same crossing, two blocks on."""
+    return mended([(11, 13, 14), (12, 11, 14), (13, 7, 14), (14, 4, 14), (15, 1, 9)])
+
+
+# ---------------------------------------------------------------- beam-lantern 16x32
+def beam_lantern():
+    """A miner's lantern on a short chain, hung from the beam beside the stairs."""
+    a = new(16, 32)
+    for y in range(0, 7):
+        a[y, 8] = SI(4) if y % 3 else SI(1)
+        a[y, 7] = a[y, 9] = O
+    draw(a, 4, 6, ["...OOO...", "..OXYXO..", ".OXYYXWO.", "OOOOOOOOO", ".OZZZYYO.", ".OZZZZYO.", ".OZZZZYO.", ".OYZZYYO.",
+                   "OOOOOOOOO", "OXYYXXXWO", ".OOOOOOO."])
+    a[10:14, 8] = LW(5)
+    return a
 
 
 PIECES = {"prop-set": prop_set, "mine-lift": mine_lift, "mine-stairs": mine_stairs, "trainer-bench": trainer_bench,
           "ore-cart": ore_cart, "slayer-board": slayer_board, "practice-dummy": practice_dummy, "pick-peg": pick_peg,
-          "rail-run": rail_run, "side-sill": side_sill, "floor-slab-a": slab_a, "floor-slab-b": slab_b}
+          "rail-run": rail_run, "side-sill": side_sill, "floor-slab-a": slab_a, "floor-slab-b": slab_b,
+          "beam-lantern": beam_lantern}
 DROPPED = {"mine-lift-b": mine_lift_b, "mine-stairs-b": mine_stairs_b, "trainer-bench-b": trainer_bench_b,
            "ore-cart-b": ore_cart_b, "slayer-board-b": slayer_board_b, "practice-dummy-b": practice_dummy_b}
 NAMES = list(PIECES)

@@ -1,0 +1,77 @@
+# 143 Ring 1 completion run
+
+Status: running from 2026-12-22. This note carries the state of the run, so a fresh session or a
+shortened context can go on from it. Tick the list as packages land.
+
+## Owner rulings (2026-12-22)
+
+1. **Order:** the leftover interiors (note 142) first, then the rest of ring 1.
+2. **Finish line:** the systems (M3b), the story and the ending (M3c) work, and ring 1 plays from day
+   1 to its end. Polish (M3d) stays for later, except the heart event text (ruling 6).
+3. **Multiplayer (M4) is left out.** The existing code and tests keep passing (ADR 0020).
+4. **Design decisions are Claude's** for this run. Each is written in its note with what was considered.
+5. **Lore:** deep and old, in the spirit of The Lord of the Rings, and our own (ADRs 0002 and 0003):
+   the lost kingdom, the old road, its kings, songs and ruins, the long watch. **Surt stays unnamed in
+   ring 1**, so note 09 holds; old texts have a gap where a name was scratched out. It reaches the
+   player four ways: found library books, songs and tales, ruins and inscriptions, main story scenes.
+6. **All 90 heart events at 4, 8 and 10 hearts get real written scenes** (#950), from the voice sheets.
+7. **Art:** an independent reviewer agent approves; the owner looks later. Nothing waits. Pictures go in
+   the list below, marked as not yet approved by the owner.
+8. **Pull requests:** one per finished block, with auto-merge. **Playtests are allowed**, heavy ones one
+   at a time (the machine has frozen under load).
+9. **Agents:** at most three at once. Opus writes the lore, story and scenes; Sonnet builds.
+
+**Pause (owner, 2026-12-22):** stop after the first pull request is merged and wait for the owner. Start no
+new package before it. The run goes on from the open boxes below when the owner says so.
+
+## Blocks
+
+- [x] **A, interiors:** mine hall review and hand round; maps of Maren's room, the tower and the tent;
+      their art; elf house; greenhouse and farm cave; barn and coop lantern; forge light.
+  - [x] Mine hall (N3f, passed by review), forge light, the three maps (N3e, N4a, N6a).
+  - [x] Tower: drawn (N4b), passed by review (N4c).
+  - [x] Maren's room (N3g), the tent (N6b) and the elf house (N5a): drawn, passed by review (N8).
+  - [x] Greenhouse, farm cave, barn and coop lanterns: drawn (N7a), passed by review (N7b).
+- [x] **B, lore and story design:** the history, the books, songs, inscriptions and room scenes. Written and
+      read through 2026-12-22 (note 144).
+- [ ] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
+      summit scene's lines (#196). Packages:
+  - [x] C1 found pages, the page shelf, inscriptions.
+  - [x] C2 the doorstop and the six hall room scenes.
+  - [ ] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit.
+  - [ ] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring.
+  - [ ] C5 songs, tales, the summit lines and the small data edits of note 144 section 9.
+- [ ] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
+      are written with the 90. Five batches of six people, voices in note 145.
+  - [ ] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30.
+  - [ ] D2 to D5, the other 24 people. D6, the placeholder lines in `spouse.json`, `children.json` and
+        `letters.json`.
+- [ ] **E, systems left in M3b:** #876, #951, Last Seat numbers (#181), open bugs #1142 and #1124.
+  - [ ] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts.
+- [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
+      from day 1 to the ending.
+
+## Decisions made in the run
+
+- **First house upgrade (#1124):** it places a real double bed piece that can be slept in; the drawn
+  double bed of the map goes. Considered: only a sleep mark on the drawn bed.
+- **Barn and coop at night:** one hanging lantern in each. Considered: no light (Stardew, from memory,
+  not checked).
+
+- **The Last Seat scene is always the last of the six.** It waits for any other room scene, and the
+  bridge's sunny day counts from it. Considered: playing it at once at the last hand-in (the doorstop
+  would be gone from scenes that use it).
+- **Rushie is she** (note 80). "His" in note 142 is a slip.
+
+## Art still wanted by the story build
+
+- Carvings drawn with a rock as a stand-in: lintel, plaque, nail, mine, deep, oak, milestone (with the chalk
+  candle), stack, footbridge, delta. The doorstop and the scene props are
+  rectangles in `src/scenes/story-props.ts` (list in note 144, C2).
+
+## Pictures for the owner (drawn, not approved by the owner)
+
+In `art-source/build/review/`: `n1e-fisher-ingame.png`, `n2f-farm-ingame.png`, `n2g-incubator.png`,
+`n1-farmstead-ingame.png`, `n3-forge-ingame.png`, `n3f-ingame.png` (mine hall, forge at night),
+`n4c-tower-ingame.png`, `n8-ingame.png` (Maren's room, the tent, the elf house),
+`n7b-ingame.png` (greenhouse, farm cave, barn and coop at night).

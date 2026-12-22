@@ -112,6 +112,10 @@ await castOn("marsh-lake", "marsh-lake", 23, 27, "down");
 await castOn("river", "river", 61, 10, "right");
 
 // ---- the fisher's hut: door at (44, 40), counter inside sells the rods.
+// The door and the counter keep hours (open 9:00, note 139, shops.json); a new game starts at 6:00.
+await state((s) => {
+  s.day.clock.minutes = 10 * 60;
+});
 await bot.walkTo(44, 41);
 await bot.face("up");
 await bot.key("KeyX", 200);
@@ -120,10 +124,6 @@ d = await bot.dbg();
 log(`through the hut door: ${d.map}`);
 if (d.map !== "fisher-hut") finding(`expected the fisher's hut, on ${d.map}`);
 else {
-  // The counter keeps hours (open 9:00, shops.json); a new game starts at 6:00.
-  await state((s) => {
-    s.day.clock.minutes = 10 * 60;
-  });
   await bot.walkTo(3, 6);
   await bot.face("up");
   const money0 = await state((s) => s.money);

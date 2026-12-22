@@ -145,6 +145,13 @@
         "hearth-wide": "stone-hearth-screen",
         "furnace": "stone-hearth-screen"
       },
+      "pools": {
+        "furnace": { "radius": 7, "dx": 1, "dy": -0.5 },
+        "mine-lift": { "radius": 5, "dx": 0.5, "dy": -1 },
+        "beam-lantern": { "radius": 6, "dx": 0, "dy": -0.5 },
+        "crag-lantern": { "radius": 7, "dx": 0, "dy": 0 },
+        "sword-rack": { "radius": 5, "dx": -0.4, "dy": -1.2 }
+      },
       "looks": {
         "d": {
           "face": "face",
@@ -170,6 +177,14 @@
           "weights": ["a", "b", "c", "d"],
           "rim": 0,
           "vault": true,
+          "round": true
+        },
+        "c": {
+          "face": "face",
+          "floor": "rough",
+          "floorMix": "weighted",
+          "weights": ["a", "b", "c", "d"],
+          "rim": 0,
           "round": true
         }
       },
@@ -251,6 +266,79 @@
         "corner-out-bl": ["k", 1, 7],
         "corner-out-br": ["k", 8, 7]
       }
+    },
+    "wizard": {
+      "prefix": "int-wizard-",
+      "lamps": {
+        "wizard-wall-lamp-0": "wizard-wall-lamp",
+        "glass-orb-lamp-0": "glass-orb-lamp"
+      },
+      "pools": {
+        "cauldron": { "radius": 6, "dx": 0.5, "dy": -0.5 },
+        "hermit-stove": { "radius": 4, "dx": 0.5, "dy": -0.5 },
+        "hermit-counter": { "radius": 7, "dx": 2.3, "dy": -1.2 },
+        "tall-shelf": { "radius": 4, "dx": 0, "dy": -2 },
+        "book-table": { "radius": 5, "dx": 1.1, "dy": -2 },
+        "night-table": { "radius": 5, "dx": -0.2, "dy": -1 },
+        "keepsake-shelf": { "radius": 5, "dx": 1.6, "dy": -1.5 },
+        "book-pile": { "radius": 4, "dx": 0, "dy": -0.8 },
+        "bird-perch": { "radius": 5, "dx": 1, "dy": -1.2 },
+        "toadstool-log": { "radius": 6, "dx": 0.3, "dy": -0.5 }
+      },
+      "looks": {},
+      "blocks": [],
+      "samples": {},
+      "named": {}
+    },
+    "tent": {
+      "prefix": "int-tent-",
+      "lamps": {},
+      "pools": {
+        "tent-lantern": { "radius": 8, "dx": 0, "dy": 2 },
+        "flap-candle": { "radius": 5, "dx": -0.7, "dy": 0.8 }
+      },
+      "looks": {},
+      "blocks": [],
+      "samples": {},
+      "named": {}
+    },
+    "shore": {
+      "prefix": "int-shore-",
+      "patchTint": "#aadcff",
+      "lamps": {},
+      "pools": {
+        "glass-float": { "radius": 9, "dx": 0.25, "dy": 3.5 },
+        "shell-lamp": { "radius": 4, "dx": 0, "dy": 1 },
+        "door-float": { "radius": 4, "dx": -0.5, "dy": 0.5 }
+      },
+      "looks": {},
+      "blocks": [],
+      "samples": {},
+      "named": {}
+    },
+    "glass": {
+      "prefix": "int-glass-",
+      "dayPainted": true,
+      "lamps": {},
+      "pools": {
+        "house-lamp": { "radius": 11, "dx": 0, "dy": 3.5 },
+        "door-lamp": { "radius": 7, "dx": -0.5, "dy": -2 }
+      },
+      "looks": {},
+      "blocks": [],
+      "samples": {},
+      "named": {}
+    },
+    "cave": {
+      "prefix": "int-cave-",
+      "lamps": {},
+      "pools": {
+        "cave-lantern": { "radius": 7, "dx": -0.5, "dy": 2.5 }
+      },
+      "looks": {},
+      "blocks": [],
+      "samples": {},
+      "named": {}
     }
   },
   "maps": {
@@ -2049,21 +2137,178 @@
         }
       },
       "builtins": [
-        ["floor-slab-a", 1.7, 5],
-        ["floor-slab-b", 7.9, 5],
+        ["floor-slab-a", 2.5, 5],
+        ["floor-slab-b", 7.5, 5],
         ["rail-run", 6, 8],
         ["side-sill", 11, 5],
         ["prop-set", 8, 2],
-        ["pick-peg", 0.9, 2],
+        ["pick-peg", 0.8125, 2],
         ["mine-lift", 1.5, 3],
         ["dwarf-wall-lamp-0", 3.2, 2, 8],
         ["trainer-bench", 4, 3],
         ["slayer-board", 6.1, 2, 3],
         ["dwarf-wall-lamp-0", 7, 2, 9],
         ["ore-cart", 7, 3],
-        ["mine-stairs", 8.5, 3],
+        ["mine-stairs", 8.375, 3],
+        ["beam-lantern", 10, 2, 2],
         ["practice-dummy", 10, 3]
       ]
+    },
+    "mine-room": {
+      "set": "dwarf",
+      "rooms": [
+        { "name": "Maren's room", "rect": [1, 3, 12, 10], "look": "c" }
+      ],
+      "passages": [{ "rect": [6, 11, 7, 13], "look": "c" }],
+      "steps": [],
+      "strips": {
+        "c": {
+          "1": "rock-2",
+          "2": "rock-3",
+          "3": "rock-4",
+          "4": "rock-5",
+          "5": "rock-0",
+          "6": "rock-1",
+          "7": "rock-2",
+          "8": "rock-3",
+          "9": "rock-4",
+          "10": "rock-5",
+          "11": "rock-0",
+          "12": "rock-1"
+        }
+      },
+      "builtins": [
+        ["rug-maren", 4, 6],
+        ["mat-woven", 8, 9],
+        ["chalk-tally", 2, 2, 2],
+        ["dwarf-wall-lamp-0", 7, 2, 8],
+        ["crag-lantern", 1, 8],
+        ["crag-lantern", 12, 7, 0, 1],
+        ["crag-lantern", 8, 12],
+        ["sword-rack", 4, 3],
+        ["kstove", 8, 3],
+        ["klarder", 9, 3],
+        ["water-butt", 10, 3],
+        ["bed-maren", 1, 5],
+        ["table-maren", 11, 6],
+        ["chest-maren", 1, 7],
+        ["lifting-stones", 2, 9],
+        ["practice-post", 12, 9]
+      ]
+    },
+    "hermit-tower": {
+      "set": "wizard",
+      "shell": "tower-shell",
+      "rooms": [],
+      "passages": [],
+      "steps": [],
+      "strips": {},
+      "builtins": [
+        ["rug-braided", 12, 30],
+        ["loose-pages", 14, 18],
+        ["window", 15.75, 2, -1],
+        ["window", 14, 12, 16, 0, 1],
+        ["wizard-wall-lamp-0", 20.25, 2, -1],
+        ["wizard-wall-lamp-0", 15.5, 11, -7],
+        ["wizard-wall-lamp-0", 18.25, 23, -5],
+        ["wizard-wall-lamp-0", 4.125, 23, -6],
+        ["herb-string", 1, 23, 5],
+        ["herb-string-b", 5.25, 23, 5],
+        ["bed-hermit", 14, 5],
+        ["keepsake-shelf", 17, 3],
+        ["night-table", 20, 6],
+        ["book-pile", 13, 7],
+        ["book-shelf-low", 13, 13],
+        ["scroll-shelf", 19, 13],
+        ["book-table", 11, 17],
+        ["cauldron", 16, 17],
+        ["hermit-stove", 19, 19],
+        ["jar-shelf", 11, 24],
+        ["tall-shelf", 17, 24],
+        ["planter-long", 1, 25],
+        ["stone-basin", 4, 27],
+        ["hermit-counter", 11, 27],
+        ["bird-perch", 18, 28],
+        ["glass-orb-lamp-0", 1, 29],
+        ["stand-wizard", 2, 29],
+        ["rug-roll", 1, 30],
+        ["star-cushion", 2, 30],
+        ["potting-corner", 6, 30],
+        ["toadstool-log", 10, 30]
+      ]
+    },
+    "quarry-tent": {
+      "set": "tent",
+      "shell": "tent-shell",
+      "rooms": [],
+      "passages": [],
+      "steps": [],
+      "strips": {},
+      "builtins": [
+        ["rug-marl", 5, 7],
+        ["tent-lantern", 5.5, 1],
+        ["flap-candle", 7, 9],
+        ["named-stones", 5, 3],
+        ["chisel-stand", 3, 4],
+        ["tent-stove", 8, 4],
+        ["tent-crocks", 9, 5],
+        ["bed-marl", 1, 7],
+        ["tent-table", 9, 7],
+        ["tool-crate", 1, 8]
+      ]
+    },
+    "beach-elf-house": {
+      "set": "shore",
+      "shell": "elf-shell",
+      "rooms": [],
+      "passages": [],
+      "steps": [],
+      "strips": {},
+      "builtins": [
+        ["mat-seagrass", 5, 9],
+        ["window", 3.625, 2, 1],
+        ["window", 9.25, 2, 1],
+        ["glass-float", 6.25, 1, -2],
+        ["gull-names", 1.6875, 2, -10],
+        ["shell-string", 11.3125, 2, -4],
+        ["shell-lamp", 2.75, 2, 1],
+        ["shell-lamp", 10.5, 2, 1],
+        ["door-float", 8, 12, 4],
+        ["pin-display", 6, 4],
+        ["pin-counter", 5, 6],
+        ["finds-shelf", 1, 6],
+        ["cup-table", 11, 6],
+        ["bed-thalwen", 1, 9],
+        ["sea-chests", 11, 9]
+      ]
+    },
+    "greenhouse": {
+      "set": "glass",
+      "shell": "glass-shell",
+      "over": 4,
+      "rooms": [],
+      "passages": [],
+      "steps": [],
+      "strips": {},
+      "builtins": [
+        ["window-wall", 0, -1],
+        ["fern-pots", 1, 0],
+        ["pot-shelf", 4.5, 0],
+        ["house-lamp", 9.5, 0, 8],
+        ["stone-trough", 11.5, 0],
+        ["tool-hooks", 15.5, 0, 6],
+        ["door-lamp", 10.25, 17, 3]
+      ]
+    },
+    "farm-cave": {
+      "set": "cave",
+      "shell": "cave-shell",
+      "over": 2,
+      "rooms": [],
+      "passages": [],
+      "steps": [],
+      "strips": {},
+      "builtins": [["cave-lantern", 5.625, 0, -4]]
     }
   }
 }

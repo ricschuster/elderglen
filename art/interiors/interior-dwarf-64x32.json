@@ -3,6 +3,7 @@
   "names": [
     "int-dwarf-ore-bins",
     "int-dwarf-smith-counter",
-    "int-dwarf-mat-worn-long"
+    "int-dwarf-mat-worn-long",
+    "int-dwarf-mat-woven"
   ]
 }

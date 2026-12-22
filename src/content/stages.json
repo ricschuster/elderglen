@@ -8,6 +8,97 @@
       "patch": {}
     },
     {
+      "id": "lore-all-pages",
+      "group": "Start",
+      "label": "All 20 library pages found, in the library",
+      "patch": { "day": 30, "pages": 20, "map": "library" }
+    },
+    {
+      "id": "hall-scene-foragers-shelf",
+      "group": "Start",
+      "label": "Hall story scene: Something Green",
+      "patch": {
+        "day": 10,
+        "minutes": 600,
+        "weather": "sunny",
+        "hallRooms": ["foragers-shelf"],
+        "story": "hall-scene-foragers-shelf",
+        "map": "hall"
+      }
+    },
+    {
+      "id": "hall-scene-larder",
+      "group": "Start",
+      "label": "Hall story scene: Sixty Hooks",
+      "patch": {
+        "day": 10,
+        "minutes": 600,
+        "weather": "sunny",
+        "hallRooms": ["foragers-shelf", "larder"],
+        "story": "hall-scene-larder",
+        "map": "hall"
+      }
+    },
+    {
+      "id": "hall-scene-water-room",
+      "group": "Start",
+      "label": "Hall story scene: River Marks",
+      "patch": {
+        "day": 10,
+        "minutes": 600,
+        "weather": "sunny",
+        "hallRooms": ["foragers-shelf", "water-room"],
+        "story": "hall-scene-water-room",
+        "map": "hall"
+      }
+    },
+    {
+      "id": "hall-scene-hearth",
+      "group": "Start",
+      "label": "Hall story scene: The Twelfth Lamp",
+      "patch": {
+        "day": 10,
+        "minutes": 600,
+        "weather": "sunny",
+        "hallRooms": ["foragers-shelf", "larder", "hearth"],
+        "story": "hall-scene-hearth",
+        "map": "hall"
+      }
+    },
+    {
+      "id": "hall-scene-guests-board",
+      "group": "Start",
+      "label": "Hall story scene: Passed On",
+      "patch": {
+        "day": 10,
+        "minutes": 600,
+        "weather": "sunny",
+        "hallRooms": ["foragers-shelf", "larder", "water-room", "guests-board"],
+        "story": "hall-scene-guests-board",
+        "map": "hall"
+      }
+    },
+    {
+      "id": "hall-scene-last-seat",
+      "group": "Start",
+      "label": "Hall story scene: One Over",
+      "patch": {
+        "day": 10,
+        "minutes": 600,
+        "weather": "sunny",
+        "hallRooms": [
+          "foragers-shelf",
+          "larder",
+          "water-room",
+          "hearth",
+          "guests-board",
+          "last-seat"
+        ],
+        "story": "hall-scene-last-seat",
+        "map": "hall"
+      }
+    },
+    {
       "id": "day-28-first-bundle",
       "group": "Start",
       "label": "Spring day 28, first bundle filled",

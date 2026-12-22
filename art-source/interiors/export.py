@@ -36,10 +36,15 @@ column. `int-human-rim` is a swatch: column c (0 to 5) is the colour of rim clas
 the inner bevel, the bevel, the lit edge, the outline, void), for cells the rule draws that no
 named piece covers (`src/core/interior-shell.ts`).
 
-    python3 art-source/interiors/export.py          (every set)
+    python3 art-source/interiors/export.py all      (every set but the farm's, the wizard's, the tent's, the shore's, the greenhouse's and the cave's; also rewrites the baked hall)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
     python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's and the mine hall's pieces, note 142 N3b, N3d)
+    python3 art-source/interiors/export.py wizard   (only the hermit's tower, note 142 N4b)
     python3 art-source/interiors/export.py farm     (only the barn and coop set, note 142 N2f)
+    python3 art-source/interiors/export.py tent     (only Marl's tent, note 142 N6b)
+    python3 art-source/interiors/export.py shore    (only Thalwen's cottage, note 142 N5a)
+    python3 art-source/interiors/export.py glasshouse   (only the greenhouse, note 142 N7a)
+    python3 art-source/interiors/export.py cave     (only the farm cave, note 142 N7a)
 """
 import importlib.util
 import json
@@ -438,12 +443,23 @@ FORGE = {
 
 # the mine's entrance hall (note 142 N3d): `dwarf/hand_mine.py`, packed behind the forge's pieces
 MINE = {
-    (16, 32): ["ore-cart", "slayer-board", "practice-dummy", "pick-peg"],
+    (16, 32): ["ore-cart", "slayer-board", "practice-dummy", "pick-peg", "beam-lantern"],
     (32, 16): ["floor-slab-a", "floor-slab-b"],
     (32, 48): ["mine-stairs", "trainer-bench"],
     (32, 64): ["mine-lift"],
     (32, 80): ["rail-run"],
     (48, 48): ["prop-set"],
+}
+
+
+# Maren's room (note 142 N3g): `dwarf/hand_maren.py`, packed behind the mine hall's pieces
+MAREN = {
+    (16, 32): ["chest-maren", "water-butt", "practice-post", "lifting-stones", "crag-lantern"],
+    (32, 32): ["chalk-tally"],
+    (32, 40): ["bed-maren", "table-maren"],
+    (48, 32): ["rug-maren"],
+    (48, 40): ["sword-rack"],
+    (64, 32): ["mat-woven"],
 }
 
 
@@ -458,8 +474,8 @@ def dwarf(pal):
     ds = dwarf_seed()
     tiles = ds.load()
     furn = os.path.join(HERE, "..", "furniture", "dwarf")
-    sizes = {size: DWARF.get(size, []) + FORGE.get(size, []) + MINE.get(size, [])
-             for size in {**DWARF, **FORGE, **MINE}}
+    sizes = {size: DWARF.get(size, []) + FORGE.get(size, []) + MINE.get(size, []) + MAREN.get(size, [])
+             for size in {**DWARF, **FORGE, **MINE, **MAREN}}
     for names in sizes.values():
         for n in names:
             if n not in tiles:
@@ -673,15 +689,76 @@ def farm():
         write(f"interior-farm-{w}x{h}", pics, w, h, pal, "int-farm-")
 
 
+def wizard():
+    """N4b (note 142): the hermit's tower (`wizard/`) as `int-wizard-<piece>`, a sheet for each picture size
+    (`interior-wizard-<w>x<h>`). The shell is one picture (`wizard/shell.py`), no cells; `-0` names are wizard
+    core set pieces of `art-source/furniture/wizard/` the plan places."""
+    spec = importlib.util.spec_from_file_location("wtower", os.path.join(HERE, "wizard", "hand_tower.py"))
+    ht = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ht)
+    furn = os.path.join(HERE, "..", "furniture", "wizard")
+    sizes = {}
+    for n in ["tower-shell", *ht.PIECES, *ht.CORE]:
+        a = px.read_indexed(os.path.join(furn if n in ht.CORE else os.path.join(HERE, "wizard"), n + ".png"))
+        sizes.setdefault((a.shape[1], a.shape[0]), {})[n] = a
+    pal = px.variant_palette("home")
+    for (w, h), pics in sorted(sizes.items()):
+        write(f"interior-wizard-{w}x{h}", pics, w, h, pal, "int-wizard-")
+
+
+def tent():
+    """N6b (note 142): Marl's tent (`tent/hand_tent.py`) as `int-tent-<piece>`, a sheet for each picture size. The
+    shell is one picture, as the tower's."""
+    spec = importlib.util.spec_from_file_location("hand_tent", os.path.join(HERE, "tent", "hand_tent.py"))
+    ht = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ht)
+    sizes = {}
+    for n, a in ht.load().items():
+        sizes.setdefault((a.shape[1], a.shape[0]), {})[n] = a
+    pal = px.variant_palette("home")
+    for (w, h), pics in sorted(sizes.items()):
+        write(f"interior-tent-{w}x{h}", pics, w, h, pal, "int-tent-")
+
+
+def shore():
+    """N5a (note 142): Thalwen's cottage (`shore/hand_shore.py`, `shore/shell.py`) as `int-shore-<piece>`, a sheet for
+    each picture size. The shell is one picture, as the tower's."""
+    spec = importlib.util.spec_from_file_location("hand_shore", os.path.join(HERE, "shore", "hand_shore.py"))
+    hs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hs)
+    sizes = {}
+    for n, a in hs.load().items():
+        sizes.setdefault((a.shape[1], a.shape[0]), {})[n] = a
+    pal = px.variant_palette("home")
+    for (w, h), pics in sorted(sizes.items()):
+        write(f"interior-shore-{w}x{h}", pics, w, h, pal, "int-shore-")
+
+
+def hand_set(folder, prefix):
+    """N7a (note 142): a set whose `hand_<folder>.py` has a `load()`, as `int-<prefix>-<piece>`, a sheet for each picture
+    size. The shell is one picture and `<shell>-over` the part above the map's edge."""
+    spec = importlib.util.spec_from_file_location("hand_" + folder, os.path.join(HERE, folder, f"hand_{folder}.py"))
+    hs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hs)
+    sizes = {}
+    for n, a in hs.load().items():
+        sizes.setdefault((a.shape[1], a.shape[0]), {})[n] = a
+    pal = px.variant_palette("home")
+    for (w, h), pics in sorted(sizes.items()):
+        write(f"interior-{prefix}-{w}x{h}", pics, w, h, pal, f"int-{prefix}-")
+
+
+SETS = {"hall": lambda: hall(), "dwarf": lambda: dwarf(px.variant_palette("home")), "farm": farm, "wizard": wizard, "tent": tent,
+        "shore": shore, "glasshouse": lambda: hand_set("glasshouse", "glass"), "cave": lambda: hand_set("cave", "cave")}
+
+
+def run(args):
+    """One set by name, or `all` in full: a bare or misspelled call must not rewrite the hall by accident."""
+    if len(args) != 1 or args[0] not in (*SETS, "all"):
+        sys.exit("usage: export.py " + " | ".join((*SETS, "all")))
+    os.makedirs(OUT, exist_ok=True)
+    main() if args[0] == "all" else SETS[args[0]]()
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["farm"]:
-        os.makedirs(OUT, exist_ok=True)
-        farm()
-    elif sys.argv[1:] == ["dwarf"]:
-        os.makedirs(OUT, exist_ok=True)
-        dwarf(px.variant_palette("home"))
-    elif sys.argv[1:] == ["hall"]:
-        os.makedirs(OUT, exist_ok=True)
-        hall()
-    else:
-        main()
+    run(sys.argv[1:])

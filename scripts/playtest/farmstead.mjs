@@ -113,7 +113,7 @@ d = await bot.dbg();
 log(`through the tower door: ${d.map}`);
 if (d.map !== "hermit-tower") finding(`expected the tower, on ${d.map}`);
 else {
-  await bot.walkTo(11, 21);
+  await bot.walkTo(12, 28);
   await bot.face("up");
   await p.keyboard.press("KeyX");
   await sleepMs(500);
@@ -129,7 +129,7 @@ else {
     if (!/witch/.test(line)) finding("the hermit said nothing");
   }
   await bot.shot("hermit-tower");
-  await bot.walkTo(13, 25);
+  await bot.walkTo(13, 33);
   await bot.face("down");
   await bot.key("KeyX", 200);
   await sleepMs(900);

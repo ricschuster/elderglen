@@ -21,6 +21,14 @@ import { placeLight, setFire } from "./lights";
 import { FARM_STORE } from "./mapstore";
 import { pondAt, pondable, putFish } from "./pond";
 import { FISH_POND } from "./pondsite";
+import { PAGE_TOTAL } from "./lore";
+import {
+  finishStory,
+  LAST_SEAT_SCENE,
+  markFinishedPlayed,
+  noteRooms,
+  storySceneById,
+} from "./storyscenes";
 import { LEVEL_XP, MAX_LEVEL, SKILLS, type Skill } from "./skills";
 import type { GameState } from "./save";
 import { setFlag } from "./worldflags";
@@ -61,12 +69,18 @@ export interface StatePatch {
   items?: Record<string, number>;
   /** Raise a skill to at least this level (1 to 10). Never lowers one. */
   skills?: Partial<Record<Skill, number>>;
+  /** The hall story scene left to play (note 144); every other finished room's counts as seen. */
+  story?: string;
+  /** Story scenes already played (note 144), dated yesterday: the Last Seat mends the bridge. */
+  storyPlayed?: string[];
   /** Finish every bundle in these hall rooms (rooms they depend on are not filled for you). */
   hallRooms?: string[];
   /** Finish these bundles by id. */
   hallBundles?: string[];
   /** Raise these world flags (`core/worldflags.ts`). */
   flags?: string[];
+  /** Set the library pages found (0 to 20, note 144), none of them read. */
+  pages?: number;
   /** Raise a villager's friendship to at least this many hearts (capped by their heart limit). */
   hearts?: Record<string, number>;
   /** Raise the house to at least this tier (0 to 3). Never lowers it. */
@@ -241,7 +255,37 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
     }
   }
 
+  // Rooms a patch fills count as finished yesterday with their scenes seen, so a stage does not
+  // open one unasked; `story` names the one still owed (note 144).
+  if (ids.length > 0 || p.story !== undefined) {
+    noteRooms(g, g.day.clock.day - 1);
+    if (p.story !== undefined && !storySceneById(p.story))
+      problems.push(`unknown story scene ${p.story}`);
+    else markFinishedPlayed(g, p.story === undefined ? [] : [p.story]);
+  }
+
+  for (const id of p.storyPlayed ?? []) {
+    if (!storySceneById(id)) {
+      problems.push(`unknown story scene ${id}`);
+      continue;
+    }
+    const today = g.day.clock.day;
+    finishStory(g, id);
+    g.story.day = today - 1;
+    if (id === LAST_SEAT_SCENE) g.story.lastSeatDay = today - 1;
+  }
+
   for (const f of p.flags ?? []) setFlag(g, f);
+  if (p.pages !== undefined) {
+    if (!Number.isInteger(p.pages) || p.pages < 0 || p.pages > PAGE_TOTAL)
+      problems.push(`pages: ${p.pages} is not 0 to ${PAGE_TOTAL}`);
+    else {
+      delete g.loreReadBy;
+      // The last find counts as yesterday, so no pity is owed and today is free.
+      if (p.pages === 0) delete g.lore;
+      else g.lore = { found: p.pages, day: g.day.clock.day - 1 };
+    }
+  }
 
   if (p.meetAll) for (const v of VILLAGERS) g.friendship.meet(v.id);
 

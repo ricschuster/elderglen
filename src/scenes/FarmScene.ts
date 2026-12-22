@@ -34,7 +34,15 @@ import {
   leaveArea,
 } from "../core/areas";
 
+import {
+  BRIDGE_MAP,
+  bridgeState,
+  FAR_BANK_LINE,
+  onFarBank,
+  type BridgeState,
+} from "../core/bridge";
 import { eventAtTile, placesAt } from "../core/eventrun";
+import { dueStoryScene, noteRooms, STORY_VISIT } from "../core/storyscenes";
 import {
   inPlaceClockHeld,
   ORGANISER,
@@ -163,7 +171,12 @@ import {
   syncVillagers as syncVillagerSprites,
   type VillagerSprite,
 } from "./farm-walkers";
-import { furnishedInterior, outsideColour } from "./art-interiors";
+import { rowsOver } from "../core/interior-rooms";
+import {
+  furnishedInterior,
+  interiorDrawn,
+  outsideColour,
+} from "./art-interiors";
 import { drawMapArt } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
 
@@ -746,6 +759,8 @@ export class FarmScene extends Phaser.Scene {
     this.net = currentSession();
     // A new map load is a new entry: the next area test offers its event (note 62, point 6).
     this.eventTile = "";
+    this.registry.set(STORY_VISIT, false);
+    this.saidFarBank = false;
     const wanted = safeSpawn(
       {
         map: resolveMapId(data.map ?? START.map, this.state.farmType),
@@ -886,6 +901,7 @@ export class FarmScene extends Phaser.Scene {
         season: dateOf(day).season,
         houseTier: this.state.houseTier,
         hallRestored: hallRestored(this.state.hall),
+        bridge: (this.builtBridge = bridgeState(this.state)),
       },
       MAP_PASSES,
     );
@@ -1362,6 +1378,16 @@ export class FarmScene extends Phaser.Scene {
         this.scene.restart(data);
         return;
       }
+      // The bridge scene has just ended: draw and open the bridge it left.
+      if (
+        this.mapId === BRIDGE_MAP &&
+        this.builtBridge !== bridgeState(this.state)
+      ) {
+        const { x, y } = this.hereTile();
+        const data: SceneData = { map: this.mapId, entry: "door", x, y };
+        this.scene.restart(data);
+        return;
+      }
       this.message = "";
       this.render();
       // Fall 2 of year one: the orders board goes up, in any weather.
@@ -1452,6 +1478,7 @@ export class FarmScene extends Phaser.Scene {
       updateHuntView(this);
     } else updateHunt(this, dt);
     this.checkHeartEvent();
+    this.checkStoryScene();
     this.checkWedding();
     const marching = updateParade(this, dt) || this.petScene;
     if (marching) cancelTap(this);
@@ -2438,6 +2465,12 @@ export class FarmScene extends Phaser.Scene {
       w: built.w * ts,
       h: built.h * ts,
     };
+    // Rooms whose back wall rises above the map's edge (the greenhouse's glass, note 142 N7a).
+    const over = interiorDrawn(this, this.mapId)
+      ? rowsOver(this.mapId) * ts
+      : 0;
+    world.y -= over;
+    world.h += over;
     const margin = woodMarginOf(this);
     if (margin) {
       const bar = touchProfile ? 0 : (barInsetH(slot) * scale) / zoom;
@@ -2659,6 +2692,39 @@ export class FarmScene extends Phaser.Scene {
       minute,
     });
     if (event) this.open("heart-event", { id: event.id });
+  }
+
+  /**
+   * Story scenes (note 144): note the day a hall room is finished, and start the scene owed on
+   * this map. A guest sees none yet (ADR 0020 leaves that to M4).
+   */
+  private checkStoryScene(): void {
+    if (this.leaving) return;
+    this.checkFarBank();
+    if (isGuest()) return;
+    noteRooms(this.state);
+    if (isFestivalMap(this.mapId)) return;
+    const s = dueStoryScene(
+      this.state,
+      this.mapId,
+      this.registry.get(STORY_VISIT) === true,
+    );
+    if (!s) return;
+    this.registry.set(STORY_VISIT, true);
+    this.open("heart-event", { id: s.id });
+  }
+
+  private builtBridge: BridgeState = "broken";
+  private saidFarBank = false;
+
+  /** Over the bridge the road goes on, and says so once a visit (note 144). */
+  private checkFarBank(): void {
+    if (this.saidFarBank || this.mapId !== BRIDGE_MAP) return;
+    const t = tileOf(this.pos, PLAYER, this.map.tileSize);
+    if (!onFarBank(this.mapId, t.x)) return;
+    this.saidFarBank = true;
+    cancelTap(this);
+    this.open("dialogue", { name: "The road", text: FAR_BANK_LINE });
   }
 
   /** Open a screen over the farm. The farm is paused until it closes. */
@@ -3603,6 +3669,7 @@ export class FarmScene extends Phaser.Scene {
       this.message = "";
     }
     this.afterAction();
+    if (result.ok && result.page) this.open("lore", { id: result.page });
   }
 
   /** Eat the held item, if it is food. */
