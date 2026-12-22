@@ -154,7 +154,13 @@ export class DialogueBox {
       const wy = BOX.y + 36;
       for (const o of addPortrait(this.scene, portrait, wx, wy, WELL, true))
         add(o);
-      const px = wx + (WELL - PLATE_W) / 2;
+      const label = this.scene.add.text(0, 0, name, {
+        ...TEXT.body,
+        color: INK.light,
+      });
+      // A long name (Old Greencoat) widens the plate, which stays inside the panel.
+      const pw = Math.max(PLATE_W, Math.ceil((label.width + 20) / UNIT) * UNIT);
+      const px = Math.min(wx + (WELL - pw) / 2, BOX.x + BOX.w - 36 - pw);
       const py = wy + WELL + 2;
       add(
         this.scene.add
@@ -163,7 +169,7 @@ export class DialogueBox {
             py,
             "ui-nameplate",
             undefined,
-            PLATE_W / UNIT,
+            pw / UNIT,
             PLATE_H / UNIT,
             4,
             4,
@@ -173,14 +179,9 @@ export class DialogueBox {
           .setOrigin(0)
           .setScale(UNIT),
       );
-      add(
-        this.scene.add
-          .text(px + PLATE_W / 2, py + PLATE_H / 2 - 2, name, {
-            ...TEXT.body,
-            color: INK.light,
-          })
-          .setOrigin(0.5),
-      );
+      // Above the plate, which was added after the text was measured.
+      add(label.setPosition(px + pw / 2, py + PLATE_H / 2 - 2).setOrigin(0.5));
+      this.scene.children.bringToTop(label);
     } else if (name) {
       add(
         this.scene.add.text(BOX.x + BOX.w - 40 - 120, BOX.y + 36, name, {
