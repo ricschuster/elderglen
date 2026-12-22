@@ -29,7 +29,7 @@ shortened context can go on from it. Tick the list as packages land.
       read through 2026-12-22 (note 144).
 - [ ] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
       summit scene's lines (#196). Packages:
-  - [ ] C1 found pages, the page shelf, inscriptions.
+  - [x] C1 found pages, the page shelf, inscriptions.
   - [ ] C2 the doorstop and the six hall room scenes.
   - [ ] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit.
   - [ ] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring.
@@ -47,6 +47,11 @@ shortened context can go on from it. Tick the list as packages land.
   not checked).
 
 - **Rushie is she** (note 80). "His" in note 142 is a slip.
+
+## Art still wanted by the story build
+
+- Carvings drawn with a rock as a stand-in: lintel, plaque, nail, mine, deep, oak, milestone (with the chalk
+  candle), stack, footbridge, delta. The doorstop and the scene props follow with C2.
 
 ## Pictures for the owner (drawn, not approved by the owner)
 
