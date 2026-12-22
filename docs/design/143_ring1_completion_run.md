@@ -27,8 +27,7 @@ shortened context can go on from it. Tick the list as packages land.
       their art; elf house; greenhouse and farm cave; barn and coop lantern; forge light.
   - [x] Mine hall (N3f, passed by review), forge light, the three maps (N3e, N4a, N6a).
   - [x] Tower: drawn (N4b), passed by review (N4c).
-  - [ ] Maren's room (N3g) and the tent (N6b): drawn, review with the elf house.
-  - [ ] Elf house: drawn (N5a), review with Maren and the tent.
+  - [x] Maren's room (N3g), the tent (N6b) and the elf house (N5a): drawn, passed by review (N8).
   - [ ] Greenhouse, farm cave, barn and coop lanterns: drawn (N7a), review N7b.
 - [x] **B, lore and story design:** the history, the books, songs, inscriptions and room scenes. Written and
       read through 2026-12-22 (note 144).
@@ -39,7 +38,9 @@ shortened context can go on from it. Tick the list as packages land.
   - [ ] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit.
   - [ ] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring.
   - [ ] C5 songs, tales, the summit lines and the small data edits of note 144 section 9.
-- [ ] **D, heart events:** 90 scenes in batches (#950).
+- [ ] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
+      are written with the 90. Five batches of six people, voices in note 145.
+  - [ ] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30.
 - [ ] **E, systems left in M3b:** #876, #951, Last Seat numbers (#181), open bugs #1142 and #1124.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
@@ -66,5 +67,5 @@ shortened context can go on from it. Tick the list as packages land.
 
 In `art-source/build/review/`: `n1e-fisher-ingame.png`, `n2f-farm-ingame.png`, `n2g-incubator.png`,
 `n1-farmstead-ingame.png`, `n3-forge-ingame.png`, `n3f-ingame.png` (mine hall, forge at night),
-`n4c-tower-ingame.png`, `n3g-n6b-ingame.png` (Maren's room, the tent), `n5a-elf-ingame.png`,
+`n4c-tower-ingame.png`, `n8-ingame.png` (Maren's room, the tent, the elf house),
 `n7a-ingame.png` (greenhouse, farm cave, barn and coop at night).
