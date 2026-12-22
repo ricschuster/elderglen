@@ -36,7 +36,7 @@ column. `int-human-rim` is a swatch: column c (0 to 5) is the colour of rim clas
 the inner bevel, the bevel, the lit edge, the outline, void), for cells the rule draws that no
 named piece covers (`src/core/interior-shell.ts`).
 
-    python3 art-source/interiors/export.py          (every set)
+    python3 art-source/interiors/export.py all      (every set but the farm's; also rewrites the baked hall)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
     python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's and the mine hall's pieces, note 142 N3b, N3d)
     python3 art-source/interiors/export.py farm     (only the barn and coop set, note 142 N2f)
@@ -673,15 +673,16 @@ def farm():
         write(f"interior-farm-{w}x{h}", pics, w, h, pal, "int-farm-")
 
 
+SETS = {"hall": lambda: hall(), "dwarf": lambda: dwarf(px.variant_palette("home")), "farm": farm}
+
+
+def run(args):
+    """One set by name, or `all` in full: a bare or misspelled call must not rewrite the hall by accident."""
+    if len(args) != 1 or args[0] not in (*SETS, "all"):
+        sys.exit("usage: export.py " + " | ".join((*SETS, "all")))
+    os.makedirs(OUT, exist_ok=True)
+    main() if args[0] == "all" else SETS[args[0]]()
+
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["farm"]:
-        os.makedirs(OUT, exist_ok=True)
-        farm()
-    elif sys.argv[1:] == ["dwarf"]:
-        os.makedirs(OUT, exist_ok=True)
-        dwarf(px.variant_palette("home"))
-    elif sys.argv[1:] == ["hall"]:
-        os.makedirs(OUT, exist_ok=True)
-        hall()
-    else:
-        main()
+    run(sys.argv[1:])
