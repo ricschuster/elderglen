@@ -10,7 +10,7 @@ commit, so a rerun gives the same result. Sizes and names are N2a's. The PNGs ar
 this has run; the names are in `SHAPED` of `seed.py`.
 
 N2d (the hand round after the N2c review) also draws the nest boxes, the perch and a second middle of
-hay for each trough (`-hay-b`, used in turn).
+hay for each trough (`-hay-b`, used in turn). N2e draws the footing, the nest boxes and the perch anew.
 """
 import importlib.util
 import io
@@ -47,24 +47,48 @@ def sprite(a, x, y, rows, key):
 
 # ---------------------------------------------------------------- the wall strips
 
-# N2d: two calm courses, rows 39 to 42 and 44 to 46, stones of 8 to 16 px. No joint in columns 0
-# to 2 and 13 to 15 of either variant, so a stone runs over every edge and any strip joins any other.
-JOINTS = [([3, 12], [8]), ([7], [3, 12])]
+# N2e: rough fieldstone, rows 38 to 46 of a strip. A letter is a stone, "." the joint, "-" the plaster
+# showing over a rounded top; some stones stand two courses tall. Stones E and G run over the strip's
+# edge, and columns 0 and 15 are the same in every variant, so any strip joins any other.
+FOOTING = [
+    ["-EEE--aaaaaaa--E", "EEEEE.aaaaaaaa.E", "EEEEE.aaaaaaaa.E", "EEEEE.aaaaaaa.EE", "EEEE.c.aaaaa.EEE",
+     "....ccc..aa.....", "GGG.ccccc..GGGGG", "GGG.cccccc.GGGGG", "GGG.ccccc.GGGGGG"],
+    ["-EEE--bbbbbbb--E", "EEEEE.bbbbbbbb.E", "EEEE.bbbbbbbbb.E", "EEEE.bbbbbbbb.EE", "EEE.bbbbbbbbb.EE",
+     "...bbbbbbbbb....", "GGG.bbbbbbb.GGGG", "GGG.bbbbbbb.GGGG", "GGGG.bbbbb.GGGGG"],
+    ["-EEE--aaaaaaa--E", "EEEE.aaaaaaaa.EE", "EEEE.aaaaaaaa.EE", "EEEEE.aaaaa..EEE", "EEEE...aa..d.EEE",
+     "....ccc...ddd...", "GGG.ccccc.ddd.GG", "GGG.ccccc.ddd.GG", "GGG.cccccc.dd.GG"],
+    ["-EEEEE--bbbbb--E", "EEEEEEE.bbbbbb.E", "EEEEEEE.bbbbbb.E", "EEEEEE.bbbbbb.EE", "EEEE...bbbbb.EEE",
+     "...cccc.bbb.....", "GG.cccccc.GGGGGG", "GG.ccccccc.GGGGG", "GGG.cccccc.GGGGG"],
+]
+FOOT_OF = {"plain-0": 0, "plain-1": 1, "post": 1, "window": 2, "patch": 2, "brace-left": 3,
+           "brace-right": 3}
 
 
 def footing(a, v):
-    a[38] = L(3)
-    a[39:47] = K(1)
-    for (y0, y1), joints in zip(((39, 42), (44, 46)), JOINTS[v]):
-        a[y0, :] = K(4)
-        a[y0 + 1:y1, :] = K(3)
-        a[y1, :] = K(2)
-        for x in joints:
-            a[y0:y1 + 1, x] = K(1)
-            for dx in (-1, 1):  # the stones' corners are knocked off
-                a[y0, (x + dx) % 16] = K(3)
-                a[y1, (x + dx) % 16] = K(1) if dx < 0 else K(2)
+    m = FOOTING[v]
+    for y, row in enumerate(m):
+        for x, c in enumerate(row):
+            if c == "-":
+                tone = L(3)
+            elif c == ".":  # the darkest step only where joints meet
+                near = [m[y][x - 1], m[y][(x + 1) % 16], m[y - 1][x] if y else c, m[min(y + 1, 8)][x]]
+                tone = K(1) if near.count(".") > 2 else K(2)
+            else:  # lit on top, and on the left side of the inner stones' upper half
+                lit = y == 0 or m[y - 1][x] != c or (c.islower() and y < 6 and m[y][x - 1] != c)
+                tone = K(4) if lit else K(3)
+            a[38 + y, x] = tone
     a[47] = O1
+
+
+def check_footing(tiles):
+    """All pairs: each side of a seam looks as the strip's own wrap does."""
+    names = ["face-" + f for f in seed.FACES]
+    for m in names:
+        for n in names:
+            if not (np.array_equal(tiles[m][38:, 15], tiles[n][38:, 15])
+                    and np.array_equal(tiles[m][38:, 0], tiles[n][38:, 0])):
+                raise SystemExit(f"{m} and {n} break the footing's join rule")
+    return len(names) ** 2
 
 
 # The beam's lower edge by column (0 is row 13), level at both ends so that strips join.
@@ -141,7 +165,7 @@ def face(kind):
         a = old("face-plain-%d" % v).copy()
     else:
         a = old("face-" + kind).copy()
-    footing(a, v)
+    footing(a, FOOT_OF[kind])
     beam(a, v, kind == "plain-0")
     if kind == "post":
         post(a)
@@ -531,60 +555,65 @@ def partition(part):
 def window(strip, plain):
     """N2d: the window and its sill 2 px up, clear of the hay."""
     a = plain.copy()
+    a[38:] = strip[38:]  # its own footing
     a[15:30, 2:14] = strip[[16, 17] + list(range(19, 32)), 2:14]
     return a
 
 
-NEST = [  # one box: round top corners, a hay hollow (high sides, low dark middle), a 3 px lip
-    "ooooooooooooo",
-    "owwwkkkkkwwwo",
-    "owwkkkkkkkwwo",
-    "owkkkkkkkkkwo",
-    "oHHkkkkkkkHHo",
-    "oHHHlkkklHHHo",
-    "olhHHhkhHHhlo",
-    "ohmhmddddmhmo",
-    "oLLhLLLLLhLLo",
-    "ollhllllllhlo",
-    "ogggggggggggo",
+# N2e: a nest is a round straw bundle: the far rim just showing, a shallow hollow in mid straw (never
+# dark, or it reads as an eye), a fat lit front roll with the strands curving round it.
+NESTS = [
+    ["....l..l.l....", "..lmlmmlmlml..", ".lmmddddddmml.", "lHldmdddddmdHl", "HHHlmmmmmmlHHl",
+     "mHHHHlllHHHHHm", "lmlHHHHHHHllml", "mllmmlllmmmllm", ".mmdmmmmdmmdm."],
+    ["...l.l...l....", "..mlmlmmlmll..", ".lmdddddddmml.", "lHmddddddmdlHl", "lHHlmmmmmmHHHH",
+     "mHHHHHllHHHHlm", "lmllHHHHHHlmll", "mlmmmllllmmllm", ".mdmmmmdmmmdm."],
 ]
 
 
 def nest_boxes():
+    """Two wide boxes on short legs under a sloping lid, a nest in each behind a low front board."""
     a = seed.empty(32, 32)
-    a[2:30] = O
-    a[3:5, 1:31] = H(5)
-    a[3, 1:31] = H(6)
-    a[5:29, 1:31] = H(4)
-    a[5, 1:31] = H(3)
-    wood = {"o": O, "w": H(4), "k": H(2), "L": H(4), "l": H(3), "g": H(2)}
-    hay = {**wood, "H": HAY["H"], "h": HAY["l"], "l": HAY["l"], "m": HAY["m"], "d": HAY["d"]}
-    for y0 in (6, 17):
-        for x0 in (2, 17):
-            sprite(a, x0, y0, NEST[:4], wood)
-            sprite(a, x0, y0 + 4, NEST[4:8], hay)
-            sprite(a, x0, y0 + 8, NEST[8:], {**wood, "h": HAY["l"]})
-    a[29] = O
-    a[30:32, 1:4] = O
-    a[30:32, 28:31] = O
+    a[3:29, 1:31] = O
+    for y in range(3, 11):  # the lid, a pixel wider at its front edge
+        i = 1 if y < 6 else 0
+        a[y, i:32 - i] = H({3: 6, 6: 4, 9: 6}.get(y, 5))
+        a[y, i] = a[y, 31 - i] = O
+    a[2, 2:30] = O
+    a[10] = O
+    a[11:21, 2:30] = H(3)  # the back boards, in the lid's shade above
+    a[11:13, 2:30] = H(2)
+    a[21, 2:30] = H(6)  # the front board's lit edge
+    a[22:26, 2:30] = H(3)  # darker than the hay, so the nest stands out
+    a[26:28, 2:30] = H(2)
+    for x, rows in ((1, NESTS[0]), (17, NESTS[1])):
+        sprite(a, x, 12, rows, HAY)
+    a[11:28, 1] = a[11:28, 30] = a[11:28, 16] = O
+    a[11:28, 15] = H(5)
+    for x, n in ((4, 3), (5, 1), (11, 2), (20, 2), (26, 3), (25, 1)):  # stalks over the board
+        a[21:21 + n, x] = T(6)
+        a[21 + n, x] = T(4)
+    for x in (2, 27):
+        a[29:32, x:x + 3] = [O, H(3), O]
+    a[31, 2:5] = a[31, 27:30] = O
     return a
 
 
 def perch():
-    """Three poles stepped up and back on two slanted rails."""
+    """A roost: two rails leaning on the wall, three round poles of one length across them."""
     a = seed.empty(32, 32)
-    for y in range(5, 32):
-        x = 2 + round((31 - y) * 7 / 26)
-        a[y, x:x + 4] = [O, H(4), H(3), O]
-        a[y, 28 - x:32 - x] = [O, H(4), H(3), O]
-    for y, x0, x1, body in ((7, 6, 26, (H(5), H(3))), (15, 3, 29, (H(6), H(4))),
-                            (23, 0, 32, (H(6), H(5), H(3)))):
-        a[y - 1, x0 + 1:x1 - 1] = O
-        for j, c in enumerate(body):
-            a[y + j, x0:x1] = c
-            a[y + j, x0] = a[y + j, x1 - 1] = O
-        a[y + len(body), x0 + 1:x1 - 1] = O
-    sprite(a, 12, 24, ["dd.....", "...."], {"d": H(3)})
+    sprite(a, 2, 29, ["l...l..ll....l.....ll..l..", "Hl.llmlHl.lHlmlHl..lmHl.l.", "mdlm.dm.mlm..dmd.mlm.dm..."], HAY)
+    for y in range(1, 31):
+        x = round((30 - y) * 8 / 29)
+        for rail in (x + 3, x + 18):
+            a[y, rail:rail + 4] = [O, H(4), H(3), O]
+    for y, x0 in ((3, 7), (12, 3), (21, 0)):
+        x1 = x0 + 24
+        a[y - 1, x0 + 1:x1] = a[y + 3, x0 + 1:x1] = O
+        for j, c in enumerate((H(6), H(5), H(3))):
+            a[y + j, x0 + 1:x1] = c
+        for e in (x0 + 1, x1 - 3):  # the sawn round ends
+            sprite(a, e, y, ["mlm", "ldl", "mlm"], {"m": H(4), "l": T(7), "d": H(3)})
+        a[y:y + 3, [x0, x0 + 4, x1 - 4, x1]] = O
     return a
 
 
@@ -604,6 +633,7 @@ def build():
         t["partition-" + p] = partition(p)
     t["face-window"] = window(t["face-window"], t["face-plain-1"])
     t["nest-boxes"], t["perch"] = nest_boxes(), perch()
+    check_footing(t)
     return t
 
 

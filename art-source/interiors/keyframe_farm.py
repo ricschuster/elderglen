@@ -1,11 +1,11 @@
-"""N2d (note 142): the barn and coop key frame.
+"""N2e (note 142): the barn and coop key frame.
 
     python3 art-source/interiors/keyframe_farm.py
 
 Composes `barn.json` and `coop.json` at tiers 0, 1 and 2 as the game shows them
 (a tier layer's non empty cell wins) in the farm set (`farm/`) with the human set's wall tops, the
 approved animals, a human and a Brimmer laid on top, each on the game's ground shadow. Writes
-`art-source/build/review/n2d-keyframe-barn.png` at 3x, with the approved farm house and the
+`art-source/build/review/n2e-keyframe-barn.png` at 3x, with the approved farm house and the
 barn's and coop's outsides beside it.
 """
 import importlib.util
@@ -32,7 +32,7 @@ _spec.loader.exec_module(hand)
 human, px, TS, rs = kf.seed, kf.px, kf.TS, kf.rs
 
 REVIEW = os.path.join(ROOT, "art-source", "build", "review")
-OUT = os.path.join(REVIEW, "n2d-keyframe-barn.png")
+OUT = os.path.join(REVIEW, "n2e-keyframe-barn.png")
 Z = 3
 SHADE = ((40, 24, 20), 0.30)  # the game's contact shade over the floor (note 133, I1e)
 # The barn's stall: these wall cells are oak boarding standing on the floor, not cob.
