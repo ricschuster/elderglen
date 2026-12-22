@@ -1749,5 +1749,5 @@ Tests: `tests/fruittreeart.test.ts` (3 new: a cut row for every species below al
 fruit spots; the stages' kinds; no row, no grown sway).
 
 **Owner's look (2026-12-21): not approved.** The fruit tree sway does not look very natural
-yet, and neither does the sway of the other trees (step 11.7). No fix for now; tracked in
-#1183.
+yet, and neither does the sway of the other trees (step 11.7). No fix for now; tracked
+in #1183.
