@@ -2,7 +2,8 @@
 
 The same building as its outside (`objects/barn.png`, `objects/coop.png`): limewashed cob on a
 fieldstone footing, a heavy oak frame with braces, a cobbled floor under loose straw. A structure
-pass from a seed: shapes, values and materials; the shape pass follows as its own package.
+pass from a seed: shapes, values and materials. The shape pass is `hand_farm.py` (N2b); the pieces
+in `SHAPED` are its PNGs now.
 
     python3 art-source/interiors/farm/seed.py --force
 
@@ -52,6 +53,15 @@ px, I, L, H, K, D = human.px, human.I, human.L, human.H, human.K, human.D
 O, O1, VOID, TS = human.O, human.O1, human.VOID, human.TS
 
 FROZEN = False
+
+# Redrawn by hand in `hand_farm.py` (N2b): the seed never writes over these, even with `--force`.
+SHAPED = (
+    {"face-" + f for f in ("plain-0", "plain-1", "post", "brace-left", "brace-right", "window", "patch")}
+    | {"cobble-" + c for c in "abcde"}
+    | {"straw-0", "straw-1", "straw-2", "straw-few", "straw-bed", "doorway", "hopper", "hay-store"}
+    | {f"trough-{low}{p}-hay" for low in ("", "low-") for p in ("left", "mid", "right")}
+    | {"partition-mid", "partition-end", "partition-post"}
+)
 
 
 def T(s):
@@ -521,11 +531,12 @@ def main():
             sys.exit("seed.py is frozen: the PNGs are the source (--force reseeds)")
         if os.path.exists(os.path.join(HERE, "set-sheet.png")):
             sys.exit("the PNGs exist: use --force to write over them, --sheet for the sheet")
-    tiles = build()
-    for n, a in tiles.items():
+    todo = {n: a for n, a in build().items() if n not in SHAPED}
+    for n, a in todo.items():
         px.write_indexed(a, os.path.join(HERE, n + ".png"))
-    px.write_indexed(sheet(tiles), os.path.join(HERE, "set-sheet.png"))
-    print(f"wrote {len(tiles)} pieces and set-sheet.png to {os.path.relpath(HERE, ROOT)}")
+    px.write_indexed(sheet(load()), os.path.join(HERE, "set-sheet.png"))
+    print(f"wrote {len(todo)} pieces and set-sheet.png to {os.path.relpath(HERE, ROOT)} "
+          f"({len(SHAPED)} shape passed pieces kept)")
 
 
 if __name__ == "__main__":
