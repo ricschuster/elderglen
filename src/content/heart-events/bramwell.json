@@ -1,40 +1,88 @@
 {
   "lines": {
-    "bramwell_2_a": "PLACEHOLDER TEXT. Forge cools, asks the player to hold a tong.",
-    "bramwell_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "bramwell_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "bramwell_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "bramwell_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "bramwell_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "bramwell_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "bramwell_6_a": "PLACEHOLDER TEXT. Shows the first blade he made, mends a tool.",
-    "bramwell_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "bramwell_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "bramwell_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "bramwell_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "bramwell_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "bramwell_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "bramwell_4_a": "PLACEHOLDER TEXT. Bramwell, scene for 4 hearts. The story comes with the voice sheet.",
-    "bramwell_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "bramwell_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "bramwell_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "bramwell_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "bramwell_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "bramwell_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "bramwell_8_a": "PLACEHOLDER TEXT. Bramwell, scene for 8 hearts. The story comes with the voice sheet.",
-    "bramwell_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "bramwell_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "bramwell_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "bramwell_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "bramwell_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "bramwell_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "bramwell_10_a": "PLACEHOLDER TEXT. Bramwell, scene for 10 hearts. The story comes with the voice sheet.",
-    "bramwell_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "bramwell_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "bramwell_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "bramwell_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "bramwell_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "bramwell_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "bramwell_2_01": "You. Farm. Two hands?",
+    "bramwell_2_02": "Hold that. Don't let go.",
+    "bramwell_2_03": "Hm.",
+    "bramwell_2_04": "Missed.",
+    "bramwell_2_05": "Bad light.",
+    "bramwell_2_ans1": "It is getting heavy.",
+    "bramwell_2_ans2": "What will it be?",
+    "bramwell_2_06": "It's meant to be.",
+    "bramwell_2_07": "That's how you know it's there.",
+    "bramwell_2_08": "Hook.",
+    "bramwell_2_09": "Bar.",
+    "bramwell_2_10": "Turn it. Other way. That's it.",
+    "bramwell_2_11": "Straight.",
+    "bramwell_2_12": "Last lad let go. Went through the window. We don't talk about it.",
+    "bramwell_2_13": "The bar did.",
+    "bramwell_2_14": "That's a cold one. Yours. For the arms.",
+    "bramwell_2_15": "You can let go now.",
+    "bramwell_4_01": "Sit. You're white as flour.",
+    "bramwell_4_02": "Porridge.",
+    "bramwell_4_03": "There's iron in it.",
+    "bramwell_4_ans1": "Do I eat the bar?",
+    "bramwell_4_ans2": "Does it work?",
+    "bramwell_4_04": "No.",
+    "bramwell_4_05": "Folk do ask. That's why I say.",
+    "bramwell_4_06": "My mother swore by it. Every morning. Lived to ninety-one.",
+    "bramwell_4_07": "Fell off a roof.",
+    "bramwell_4_08": "She was mending it.",
+    "bramwell_4_09": "Eat.",
+    "bramwell_4_10": "Well?",
+    "bramwell_4_11": "Tastes of gate. I know. You get to like it.",
+    "bramwell_4_12": "Wheat, water, bar. Take the bar out. That's the whole of it.",
+    "bramwell_4_13": "That's Hattie's hinge, that is.",
+    "bramwell_4_14": "Say nothing.",
+    "bramwell_6_01": "Don't laugh.",
+    "bramwell_6_02": "First blade I made. I was twelve.",
+    "bramwell_6_03": "It goes round corners.",
+    "bramwell_6_ans1": "It is not so bad.",
+    "bramwell_6_ans2": "Why do you keep it sharp?",
+    "bramwell_6_04": "It is.",
+    "bramwell_6_05": "It cut a cheese once. The cheese was old.",
+    "bramwell_6_06": "It tried.",
+    "bramwell_6_07": "Sundays, I do the edge. Doesn't seem right not to.",
+    "bramwell_6_08": "My father hung it up. Over the good ones. Every customer that came in, there it was.",
+    "bramwell_6_09": "Twenty years. I thought he was making a joke of me.",
+    "bramwell_6_10": "When he'd gone I went to take it down. Couldn't. He'd made it a peg. Best bit of iron in the shop, that peg.",
+    "bramwell_6_11": "Give us that hoe of yours. It's been squeaking at me since you came in.",
+    "bramwell_6_12": "There. And that's gold. It was in the drawer. It's too soft for anything but a present.",
+    "bramwell_6_13": "Straight, isn't it? The peg.",
+    "bramwell_8_01": "Gate hinge. For Tilda. Look it over.",
+    "bramwell_8_02": "Say it, then.",
+    "bramwell_8_ans1": "It is upside down.",
+    "bramwell_8_ans2": "It is a very neat hinge.",
+    "bramwell_8_03": "Aye.",
+    "bramwell_8_04": "I've made four thousand. I could do it with my eyes shut.",
+    "bramwell_8_05": "I did do it with my eyes shut.",
+    "bramwell_8_06": "Don't be kind. It's on upside down.",
+    "bramwell_8_07": "The gate'd open. It'd open up into the tree.",
+    "bramwell_8_08": "It isn't the light.",
+    "bramwell_8_09": "There. That's that said.",
+    "bramwell_8_10": "It's near things. Out there I can count crows. In here it's gone soft. It's been two winters.",
+    "bramwell_8_11": "Korvi comes Saturdays. She's moved every tool on that bench a hand nearer the window.",
+    "bramwell_8_12": "Never said a word. You never heard anybody not say a thing so loud.",
+    "bramwell_8_13": "You do it. Take it off, turn it round. I'll hit, and you tell me where.",
+    "bramwell_8_14": "Left?",
+    "bramwell_8_15": "More?",
+    "bramwell_8_16": "Best one this month. That's not going on any gate. You have it.",
+    "bramwell_8_17": "I'll do Tilda another.",
+    "bramwell_8_18": "You busy Thursday?",
+    "bramwell_10_01": "Korvi left these. On the anvil. Under a rag.",
+    "bramwell_10_02": "Note said, 'Found them.' She's cut my name in the side.",
+    "bramwell_10_03": "I've had them since noon. I've not put them on. I thought I'd wait till there was something to look at.",
+    "bramwell_10_04": "Stand there. In the light. Don't pull a face.",
+    "bramwell_10_05": "Hm.",
+    "bramwell_10_ans1": "Well?",
+    "bramwell_10_ans2": "What can you see?",
+    "bramwell_10_06": "Quiet. I'm not done.",
+    "bramwell_10_07": "You. All of it.",
+    "bramwell_10_08": "I've known you by your boots. And there's a way you stop in the door.",
+    "bramwell_10_09": "I'd got the rest about right. I'd not got the eyes.",
+    "bramwell_10_10": "I'm no hand at this. I can say it or I can look at you. Not both.",
+    "bramwell_10_11": "I'll look, then.",
+    "bramwell_10_12": "That's the lace off the old apron. It's held up worse than a hat.",
+    "bramwell_10_13": "Has this place always been this mucky?"
   },
   "events": [
     {
@@ -53,63 +101,165 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "bramwell",
+          "mark": "at_16_17"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "bramwell",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_8_24"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_15_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "bramwell"
+          "cmd": "put",
+          "prop": "bar",
+          "kind": "hotbar",
+          "at": "centre",
+          "dx": 136,
+          "dy": 160,
+          "up": 25
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_2_a"
+          "line": "bramwell_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "bramwell",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_24_to_19_17_by_8_20_12_20_12_18_19_18"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_2_b"
+          "line": "bramwell_2_02"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "right"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 150
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_04"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "bramwell_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "bramwell_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_2_r1"
+          "line": "bramwell_2_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
           "who": "bramwell",
-          "speed": 1.5
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_07"
         },
         {
           "cmd": "jump",
@@ -117,21 +267,144 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_2_r2"
+          "line": "bramwell_2_08"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "bramwell",
+          "speed": 1.5
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_2_c"
+          "line": "bramwell_2_10"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.done"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_13"
+        },
+        {
+          "cmd": "walk",
+          "who": "bramwell",
+          "path": "from_16_17_to_12_18_by_16_18"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "bramwell",
+          "path": "from_12_18_to_16_17_by_16_18"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_14"
         },
         {
           "cmd": "give",
@@ -143,7 +416,23 @@
           "flag": "bramwell-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_2_15"
         },
         {
           "cmd": "end"
@@ -166,63 +455,151 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "bramwell",
+          "mark": "at_18_15"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "bramwell",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_8_24"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_15_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "bramwell"
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "pot",
+          "kind": "pot",
+          "at": "centre",
+          "dx": 162,
+          "dy": 126
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_24_to_16_15_by_8_20_12_20_12_18_15_18_15_15"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_4_a"
+          "line": "bramwell_4_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_16_15_to_16_16"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
           "who": "bramwell",
-          "emote": "smile"
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "bar",
+          "kind": "hotbar",
+          "at": "centre",
+          "dx": 144,
+          "dy": 128
+        },
+        {
+          "cmd": "carry",
+          "who": "bramwell",
+          "prop": "bar",
+          "dx": 5,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "remove",
+          "prop": "bar"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_4_b"
+          "line": "bramwell_4_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_4_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "bramwell_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "bramwell_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_4_r1"
+          "line": "bramwell_4_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "bramwell",
-          "speed": 1.5
+          "line": "bramwell_4_05"
         },
         {
           "cmd": "jump",
@@ -230,21 +607,87 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_4_r2"
+          "line": "bramwell_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_4_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_4_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "bramwell",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_4_c"
+          "line": "bramwell_4_09"
+        },
+        {
+          "cmd": "put",
+          "prop": "bowl",
+          "kind": "plate",
+          "at": "centre",
+          "dx": 128,
+          "dy": 144
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "bowl",
+          "dx": -4,
+          "dy": -6
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_4_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_4_11"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_4_12"
         },
         {
           "cmd": "give",
@@ -255,7 +698,83 @@
           "flag": "bramwell-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "bar2",
+          "kind": "spoon",
+          "at": "centre",
+          "dx": 144,
+          "dy": 128
+        },
+        {
+          "cmd": "carry",
+          "who": "bramwell",
+          "prop": "bar2",
+          "dx": 5,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "walk",
+          "who": "bramwell",
+          "path": "from_18_15_to_18_16"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "bar2",
+          "kind": "spoon",
+          "at": "centre",
+          "dx": 140,
+          "dy": 160,
+          "up": 25
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_4_14"
         },
         {
           "cmd": "end"
@@ -278,63 +797,124 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "bramwell",
+          "mark": "at_16_18"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "bramwell",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_8_24"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_15_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "bramwell"
+          "cmd": "put",
+          "prop": "sw",
+          "kind": "sword",
+          "at": "centre",
+          "dx": 112,
+          "dy": 176
+        },
+        {
+          "cmd": "carry",
+          "who": "bramwell",
+          "prop": "sw",
+          "dx": 6,
+          "dy": -3
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_24_to_14_18_by_8_20_12_20_12_18"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_6_a"
+          "line": "bramwell_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "bramwell",
-          "emote": "smile"
+          "path": "from_16_18_to_15_18"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "sw",
+          "dx": 6,
+          "dy": -3
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_6_b"
+          "line": "bramwell_6_02"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_6_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "bramwell_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "bramwell_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_6_r1"
+          "line": "bramwell_6_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "bramwell",
-          "speed": 1.5
+          "line": "bramwell_6_05"
         },
         {
           "cmd": "jump",
@@ -342,21 +922,124 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_6_r2"
+          "line": "bramwell_6_06"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_6_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "bramwell",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_6_c"
+          "line": "bramwell_6_08"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_6_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "carry",
+          "who": "bramwell",
+          "prop": "sw",
+          "dx": 6,
+          "dy": -3
+        },
+        {
+          "cmd": "walk",
+          "who": "bramwell",
+          "path": "from_15_18_to_16_15_by_15_16_16_16"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "sw",
+          "kind": "sword",
+          "at": "centre",
+          "dx": 112,
+          "dy": 116
+        },
+        {
+          "cmd": "sfx",
+          "id": "world.place"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "bramwell",
+          "path": "from_16_15_to_15_18_by_16_16_15_16"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_6_11"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_6_12"
         },
         {
           "cmd": "give",
@@ -368,7 +1051,27 @@
           "flag": "bramwell-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_6_13"
         },
         {
           "cmd": "end"
@@ -391,63 +1094,113 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "bramwell",
+          "mark": "at_16_17"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "bramwell",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_8_24"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_15_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "bramwell"
+          "cmd": "put",
+          "prop": "h",
+          "kind": "spoon",
+          "at": "centre",
+          "dx": 136,
+          "dy": 160,
+          "up": 25
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_24_to_19_17_by_8_20_12_20_12_18_19_18"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_8_a"
+          "line": "bramwell_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "bramwell",
-          "emote": "smile"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_8_b"
+          "line": "bramwell_8_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "bramwell_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "bramwell_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_8_r1"
+          "line": "bramwell_8_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "bramwell",
-          "speed": 1.5
+          "line": "bramwell_8_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_05"
         },
         {
           "cmd": "jump",
@@ -455,21 +1208,154 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_8_r2"
+          "line": "bramwell_8_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "bramwell",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_8_c"
+          "line": "bramwell_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_09"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_10"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_11"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_13"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "right"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_14"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_15"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.done"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "remove",
+          "prop": "h"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_16"
         },
         {
           "cmd": "give",
@@ -480,7 +1366,22 @@
           "flag": "bramwell-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_8_18"
         },
         {
           "cmd": "end"
@@ -503,63 +1404,163 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "bramwell",
+          "mark": "at_16_17"
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "bramwell",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_8_24"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_15_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "bramwell"
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "sp",
+          "kind": "specs",
+          "at": "centre",
+          "dx": 112,
+          "dy": 160
+        },
+        {
+          "cmd": "carry",
+          "who": "bramwell",
+          "prop": "sp",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_24_to_13_18_by_8_20_12_20_12_18"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_10_a"
+          "line": "bramwell_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "bramwell",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_10_b"
+          "line": "bramwell_10_02"
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_10_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_13_18_to_14_18"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "bramwell",
+          "pose": "bow"
+        },
+        {
+          "cmd": "carry",
+          "who": "bramwell",
+          "prop": "sp",
+          "dx": 0,
+          "dy": -17
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_10_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "bramwell_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "bramwell_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_10_r1"
+          "line": "bramwell_10_06"
         },
         {
-          "cmd": "rise",
-          "who": "bramwell",
-          "speed": 1.5
+          "cmd": "wait",
+          "ms": 1700
         },
         {
           "cmd": "jump",
@@ -567,21 +1568,80 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_10_r2"
+          "line": "bramwell_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "bramwell",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "bramwell",
-          "line": "bramwell_10_c"
+          "line": "bramwell_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "bramwell",
+          "path": "from_16_17_to_15_18_by_15_17"
+        },
+        {
+          "cmd": "emote",
+          "who": "player",
+          "emote": "heart"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_10_12"
         },
         {
           "cmd": "give",
@@ -592,7 +1652,40 @@
           "flag": "bramwell-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "bramwell",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "bramwell",
+          "line": "bramwell_10_13"
         },
         {
           "cmd": "end"
