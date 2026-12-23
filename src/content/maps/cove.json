@@ -23,7 +23,7 @@
   "width": 50,
   "height": 40,
   "nextlayerid": 6,
-  "nextobjectid": 38,
+  "nextobjectid": 67,
   "properties": [
     {
       "name": "placeholder",
@@ -968,6 +968,643 @@
           "height": 272,
           "rotation": 0,
           "visible": true
+        },
+        {
+          "id": 38,
+          "name": "dunes_at_5_19",
+          "class": "mark",
+          "type": "mark",
+          "x": 88,
+          "y": 312,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 39,
+          "name": "dunes_at_8_11",
+          "class": "mark",
+          "type": "mark",
+          "x": 136,
+          "y": 184,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 40,
+          "name": "dunes_at_8_13",
+          "class": "mark",
+          "type": "mark",
+          "x": 136,
+          "y": 216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 41,
+          "name": "dunes_at_9_13",
+          "class": "mark",
+          "type": "mark",
+          "x": 152,
+          "y": 216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 42,
+          "name": "shore_at_10_29",
+          "class": "mark",
+          "type": "mark",
+          "x": 168,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 43,
+          "name": "shore_at_10_30",
+          "class": "mark",
+          "type": "mark",
+          "x": 168,
+          "y": 488,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 44,
+          "name": "shore_at_11_29",
+          "class": "mark",
+          "type": "mark",
+          "x": 184,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 45,
+          "name": "shore_at_5_36",
+          "class": "mark",
+          "type": "mark",
+          "x": 88,
+          "y": 584,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 46,
+          "name": "shore_at_9_28",
+          "class": "mark",
+          "type": "mark",
+          "x": 152,
+          "y": 456,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 47,
+          "name": "dunes_from_5_19_to_7_13_by_7_19_7_14",
+          "class": "path",
+          "type": "path",
+          "x": 88,
+          "y": 312,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 32,
+              "y": 0
+            },
+            {
+              "x": 32,
+              "y": -80
+            },
+            {
+              "x": 32,
+              "y": -96
+            }
+          ]
+        },
+        {
+          "id": 48,
+          "name": "dunes_from_5_19_to_7_14_by_7_19",
+          "class": "path",
+          "type": "path",
+          "x": 88,
+          "y": 312,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 32,
+              "y": 0
+            },
+            {
+              "x": 32,
+              "y": -80
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "name": "dunes_from_7_13_to_11_11_by_7_12_7_11",
+          "class": "path",
+          "type": "path",
+          "x": 120,
+          "y": 216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -16
+            },
+            {
+              "x": 0,
+              "y": -32
+            },
+            {
+              "x": 64,
+              "y": -32
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "name": "dunes_from_7_14_to_8_12_by_7_12",
+          "class": "path",
+          "type": "path",
+          "x": 120,
+          "y": 232,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -32
+            },
+            {
+              "x": 16,
+              "y": -32
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "name": "dunes_from_8_11_to_13_12_by_10_11_13_11",
+          "class": "path",
+          "type": "path",
+          "x": 136,
+          "y": 184,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 32,
+              "y": 0
+            },
+            {
+              "x": 80,
+              "y": 0
+            },
+            {
+              "x": 80,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "name": "dunes_from_8_13_to_10_11_by_8_11",
+          "class": "path",
+          "type": "path",
+          "x": 136,
+          "y": 216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -32
+            },
+            {
+              "x": 32,
+              "y": -32
+            }
+          ]
+        },
+        {
+          "id": 53,
+          "name": "shore_from_10_28_to_12_27_by_10_27",
+          "class": "path",
+          "type": "path",
+          "x": 168,
+          "y": 456,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -16
+            },
+            {
+              "x": 32,
+              "y": -16
+            }
+          ]
+        },
+        {
+          "id": 54,
+          "name": "shore_from_10_29_to_11_29",
+          "class": "path",
+          "type": "path",
+          "x": 168,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 16,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 55,
+          "name": "shore_from_11_29_to_10_29",
+          "class": "path",
+          "type": "path",
+          "x": 184,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -16,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 56,
+          "name": "shore_from_11_29_to_12_29",
+          "class": "path",
+          "type": "path",
+          "x": 184,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 16,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 57,
+          "name": "shore_from_12_28_to_10_28_by_12_27_10_27",
+          "class": "path",
+          "type": "path",
+          "x": 200,
+          "y": 456,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -16
+            },
+            {
+              "x": -32,
+              "y": -16
+            },
+            {
+              "x": -32,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 58,
+          "name": "shore_from_12_29_to_12_30",
+          "class": "path",
+          "type": "path",
+          "x": 200,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "id": 59,
+          "name": "shore_from_12_30_to_12_29",
+          "class": "path",
+          "type": "path",
+          "x": 200,
+          "y": 488,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -16
+            }
+          ]
+        },
+        {
+          "id": 60,
+          "name": "shore_from_5_36_to_9_29_by_9_36",
+          "class": "path",
+          "type": "path",
+          "x": 88,
+          "y": 584,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 64,
+              "y": 0
+            },
+            {
+              "x": 64,
+              "y": -112
+            }
+          ]
+        },
+        {
+          "id": 61,
+          "name": "shore_from_5_36_to_9_31_by_9_36",
+          "class": "path",
+          "type": "path",
+          "x": 88,
+          "y": 584,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 64,
+              "y": 0
+            },
+            {
+              "x": 64,
+              "y": -80
+            }
+          ]
+        },
+        {
+          "id": 62,
+          "name": "shore_from_9_28_to_12_28_by_9_27_12_27",
+          "class": "path",
+          "type": "path",
+          "x": 152,
+          "y": 456,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -16
+            },
+            {
+              "x": 48,
+              "y": -16
+            },
+            {
+              "x": 48,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 63,
+          "name": "shore_from_9_29_to_11_30_by_9_30",
+          "class": "path",
+          "type": "path",
+          "x": 152,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 16
+            },
+            {
+              "x": 32,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "id": 64,
+          "name": "shore_from_10_29_to_12_29",
+          "class": "path",
+          "type": "path",
+          "x": 168,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 32,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 65,
+          "name": "shore_from_5_36_to_10_29_by_9_36_9_31_10_31",
+          "class": "path",
+          "type": "path",
+          "x": 88,
+          "y": 584,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 64,
+              "y": 0
+            },
+            {
+              "x": 64,
+              "y": -80
+            },
+            {
+              "x": 80,
+              "y": -80
+            },
+            {
+              "x": 80,
+              "y": -112
+            }
+          ]
+        },
+        {
+          "id": 66,
+          "name": "shore_from_9_31_to_9_29",
+          "class": "path",
+          "type": "path",
+          "x": 152,
+          "y": 504,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -32
+            }
+          ]
         }
       ]
     }
