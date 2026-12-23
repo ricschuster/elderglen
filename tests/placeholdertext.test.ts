@@ -14,7 +14,6 @@ const UNWRITTEN = [
   "_shared",
   "aldreth",
   "barnaby",
-  "cordelia",
   "hester",
   "linnet",
   "rushie",
