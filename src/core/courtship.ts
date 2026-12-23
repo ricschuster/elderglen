@@ -1,3 +1,4 @@
+import weddingSpots from "../content/wedding-spots.json";
 import courtshipData from "../content/courtship.json";
 import { dateOf } from "./calendar";
 import { clockText } from "./clock";
@@ -243,28 +244,54 @@ export function weddingMark(g: Pick<GameState, "marriage" | "day">): string {
 export const weddingId = (spouse: string): string => `wedding-${spouse}`;
 export const isWeddingId = (id: string): boolean => id.startsWith("wedding-");
 
-/** The real marks on the green the guests stand on, in turn (the stage layer of `hearthwell`). */
-const GUEST_MARKS = ["green_front", "green_back", "green_centre"];
+/** The marks kept for the first two former spouses (the stage layer of `hearthwell`). */
+const EX_MARKS = [
+  { mark: "green_front", toward: "up" },
+  { mark: "green_back", toward: "down" },
+];
+
+/** Where the village stands at a wedding: a tile each, in loose groups either side of the aisle. */
+export const WEDDING_SPOTS = weddingSpots.spots as unknown as Readonly<
+  Record<string, readonly [number, number]>
+>;
+
+/** Everybody who watches a wedding: former spouses on their own marks, the village at its spots. */
+function placeGuests(spouse: string, exes: readonly string[]): Cmd[] {
+  const kept = exes.slice(0, EX_MARKS.length);
+  const at = [
+    ...kept.map((who, i) => ({ who, ...EX_MARKS[i]! })),
+    ...Object.entries(WEDDING_SPOTS)
+      .filter(([who]) => who !== spouse && !kept.includes(who))
+      .map(([who, [x, y]]) => ({
+        who,
+        mark: `@${x},${y}`,
+        toward: y < weddingSpots.aisle ? "down" : "up",
+      })),
+  ];
+  return at.flatMap(({ who, mark, toward }): Cmd[] => [
+    { cmd: "place", who, mark },
+    { cmd: "face", who, toward },
+  ]);
+}
 
 /**
  * The wedding as a scene for the heart event runner (note 62, note 84): the
  * two ledgers have been read on the festival green, and the one being married
- * speaks in their own words. Not in the heart event files: built from the id.
+ * speaks in their own words, with the village looking on. Not in the heart
+ * event files: built from the id. `exes` are the former spouses who come.
  */
 export function weddingEvent(
   spouse: string,
-  guests: readonly string[] = [],
+  exes: readonly string[] = [],
 ): HeartEvent {
   const name = nameOf(spouse);
   const scene: Cmd[] = [
     { cmd: "fade", to: "black" },
     { cmd: "place", who: "player", mark: "green_left" },
     { cmd: "place", who: spouse, mark: "green_right" },
-    ...guests.map((who, i): Cmd => ({
-      cmd: "place",
-      who,
-      mark: GUEST_MARKS[i % GUEST_MARKS.length]!,
-    })),
+    ...placeGuests(spouse, exes),
+    // The camera starts on the player, who stands to one side.
+    { cmd: "pan", to: "green_centre", ms: 1 },
     { cmd: "fade", to: "clear" },
     {
       cmd: "say",

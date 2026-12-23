@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { HEART_EVENTS, LINES, PLAYER, type Cmd } from "../src/core/heartevents";
-import { weddingEvent } from "../src/core/courtship";
+import { weddingEvent, WEDDING_SPOTS } from "../src/core/courtship";
 import { areaRect, markTile, pathTiles, stageNames } from "../src/core/map";
 import { inArea, placesAt } from "../src/core/eventrun";
 import { presenceOverlaps } from "../src/core/heartevents";
@@ -314,6 +314,50 @@ describe("finished heart event scenes", () => {
         e.id,
       ).toBe(true);
       for (const l of lines(e)) expect(l.length, l).toBeLessThanOrEqual(200);
+    }
+  });
+});
+
+/** Note 143 D8: the village on the green at a wedding. */
+describe("wedding guests", () => {
+  const json = mapFiles.hearthwell!;
+  const map = maps.get("hearthwell");
+  const standing = (spouse: string, exes: string[] = []) =>
+    weddingEvent(spouse, exes).scene.flatMap((c) =>
+      c.cmd === "place" ? [{ who: c.who, ...markTile(json, c.mark)! }] : [],
+    );
+
+  it("has a spot for every villager", () => {
+    expect(Object.keys(WEDDING_SPOTS).sort()).toEqual(
+      villagers.villagers.map((v) => v.id).sort(),
+    );
+  });
+
+  it("places everybody once, on free ground, with the aisle clear", () => {
+    for (const exes of [
+      [],
+      ["bramwell"],
+      ["bramwell", "maren"],
+      ["bramwell", "maren", "marl", "rushie"],
+    ]) {
+      const all = standing("alder", exes);
+      expect(all.map((p) => p.who).sort()).toEqual(
+        [PLAYER, ...villagers.villagers.map((v) => v.id)].sort(),
+      );
+      const tiles = all.map((p) => `${p.x},${p.y}`);
+      expect(new Set(tiles).size).toBe(tiles.length);
+      for (const p of all) {
+        expect(map.isBlocked(p.x, p.y) || map.isWater(p.x, p.y), p.who).toBe(
+          false,
+        );
+        if (p.who !== PLAYER && p.who !== "alder")
+          expect(Math.abs(p.y - 90), p.who).toBeGreaterThanOrEqual(2);
+        // Two tiles tall: nobody stands right in front of or behind another.
+        expect(
+          all.some((q) => q.x === p.x && q.y === p.y + 1),
+          p.who,
+        ).toBe(false);
+      }
     }
   });
 });

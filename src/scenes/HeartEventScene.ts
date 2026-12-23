@@ -165,7 +165,7 @@ export class HeartEventScene extends Phaser.Scene {
     this.state = this.registry.get(STATE_KEY) as GameState;
     this.story = storySceneById(data.id);
     this.props = new Map();
-    // A wedding is built from the id; former spouses stand in as guests (note 12).
+    // A wedding is built from the id; former spouses keep their own marks among the guests (note 12).
     this.event = this.story
       ? asEvent(this.story)
       : isWeddingId(data.id)

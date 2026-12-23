@@ -265,6 +265,8 @@ Settled with the owner after the shell build. Slice 4 and 5 text above is update
 - **An ex attends weddings as a guest.** At the player's wedding, every ex bar the person being married is placed
   on the green as a guest (`weddingGuests` in `divorce.ts`, passed to `weddingEvent`). A festival wedding
   scene does not exist yet; when one is built, it reads the same guest list (SC-203).
+- **The village comes to the wedding (2026-12-22, note 143 D8).** All villagers stand on the green in loose groups
+  either side of the aisle (`src/content/wedding-spots.json`), and the first two exes keep the marks they had.
 - **The ledger stays in the hall at (30,5), and the bouquet stays sold at the general store.** The text
   "made from our own flowers" is dropped.
 
