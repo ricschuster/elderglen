@@ -64,7 +64,7 @@ export class ProfessionScene extends Phaser.Scene {
         })
         .setOrigin(0.5);
       this.add
-        .text(x, 400, `Key ${i + 1}`, { ...TEXT.body, color: INK.inkSoft })
+        .text(x, 380, `Key ${i + 1}`, { ...TEXT.body, color: INK.inkSoft })
         .setOrigin(0.5);
       this.input.keyboard?.on(`keydown-${i === 0 ? "ONE" : "TWO"}`, () =>
         this.pick(g, skill, p.id),

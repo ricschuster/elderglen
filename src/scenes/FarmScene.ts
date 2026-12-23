@@ -765,7 +765,14 @@ export class FarmScene extends Phaser.Scene {
     super("farm");
   }
 
+  /** True from asking for a reload of this map until it starts (a frame later). */
+  private reloading = false;
+
+  /** The frame that last opened a screen over the farm. The farm pauses a frame later. */
+  private openedFrame = -1;
+
   init(data: Partial<SceneData>): void {
+    this.reloading = false;
     this.state = this.registry.get(STATE_KEY) as GameState;
     // The code painters first: they paint the default player, so the look must come after
     // (painted in create, they overwrote the chosen look on the first map until a restart).
@@ -1408,6 +1415,7 @@ export class FarmScene extends Phaser.Scene {
       if (this.tier !== this.buildingTier(this.mapId)) {
         this.woke = undefined;
         const data: SceneData = { map: this.mapId, entry: "door" };
+        this.reloading = true;
         this.scene.restart(data);
         return;
       }
@@ -1418,6 +1426,7 @@ export class FarmScene extends Phaser.Scene {
       ) {
         const { x, y } = this.hereTile();
         const data: SceneData = { map: this.mapId, entry: "door", x, y };
+        this.reloading = true;
         this.scene.restart(data);
         return;
       }
@@ -1512,7 +1521,13 @@ export class FarmScene extends Phaser.Scene {
       updateHuntView(this);
     } else updateHunt(this, dt);
     // One scene at a time: a second opened in the same frame would replace the first.
-    if (!this.lying)
+    // None in the last frame before a reload, or in a frame that has opened a screen (the night's
+    // report): the farm would run on under it.
+    if (
+      !this.lying &&
+      !this.reloading &&
+      this.openedFrame !== this.game.loop.frame
+    )
       void (
         this.checkHeartEvent() ||
         this.checkStoryScene() ||
@@ -2106,6 +2121,7 @@ export class FarmScene extends Phaser.Scene {
     notes?: readonly string[],
   ): void {
     this.message = "";
+    this.openedFrame = this.game.loop.frame;
     this.scene.launch("dialogue", { name, text, portrait, notes });
     this.scene.pause();
   }
@@ -2914,6 +2930,7 @@ export class FarmScene extends Phaser.Scene {
         true,
       );
     }
+    this.openedFrame = this.game.loop.frame;
     this.scene.launch(kind, data);
     this.scene.pause();
   }
