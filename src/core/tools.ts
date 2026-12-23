@@ -438,6 +438,7 @@ const REASONS: Record<string, string> = {
   "not done": "It is not done yet.",
   "nothing to shake": "Nothing falls from there.",
   "cannot plant tree here": "A tree cannot grow there.",
+  "a tree would shut the way": "A tree there would shut the way through.",
   "too close to another tree":
     "Too close to another tree. Fruit trees need a clear 3x3.",
   "not a sapling": "That is not a sapling.",

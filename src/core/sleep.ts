@@ -44,6 +44,7 @@ import { endDayOrders, type OrdersNews } from "./orders";
 import { ENERGY_FLOOR } from "./energy";
 import { loseItems, type Lost } from "./combat";
 import { maps } from "../content/maps";
+import { leavesWaysOpen } from "./treeways";
 import { storeOf } from "./mapstore";
 import { areasEndDay, leaveArea } from "./areas";
 import { quarryBridgeNews } from "./quarry";
@@ -278,7 +279,8 @@ export function sleep(
       !g.placed.covering(FARM_STORE, x, y) &&
       !g.chests.onFarm(x, y) &&
       !g.fruitTrees.at(x, y) &&
-      g.ground.at(x, y).length === 0,
+      g.ground.at(x, y).length === 0 &&
+      leavesWaysOpen(g, map, x, y),
   );
   if (map?.hasSoil) {
     const today = dateOf(g.day.clock.day);

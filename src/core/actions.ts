@@ -1,4 +1,5 @@
 import { dateOf } from "./calendar";
+import { leavesWaysOpen } from "./treeways";
 import { rngOf } from "./rng";
 import { CROPS, FLOWER_CROPS, cropById } from "./crops";
 import { farmTypeById } from "./farmtypes";
@@ -591,6 +592,7 @@ export function plantFruitTree(
         (!map.indoors && g.trees.blocks(x + dx, y + dy))
       )
         return fail("too close to another tree");
+  if (!leavesWaysOpen(g, map, x, y)) return fail("a tree would shut the way");
   g.inventory.remove(id);
   fruitTrees.add(x, y, def.id);
   return { ok: true };
@@ -611,6 +613,7 @@ export function plantTeaBush(
   if (g.away) return fail("cannot plant tree here");
   if (!map.canPlantTree(x, y) || !isClear(g, map, x, y))
     return fail("cannot plant tree here");
+  if (!leavesWaysOpen(g, map, x, y)) return fail("a tree would shut the way");
   g.inventory.remove(TEA_SAPLING);
   storeOf(g, map.indoors).teaBushes.add(x, y);
   return { ok: true };
@@ -780,6 +783,7 @@ export function plantTree(
   // A Mahogany tree is not planted on a fruit tree's 3x3 (note 36).
   if (mahogany && fruitTreeNear(g.fruitTrees, x, y))
     return fail("cannot plant tree here");
+  if (!leavesWaysOpen(g, map, x, y)) return fail("a tree would shut the way");
   g.inventory.remove(seedId);
   g.trees.add(x, y, SEED_STAGE);
   if (kind) {

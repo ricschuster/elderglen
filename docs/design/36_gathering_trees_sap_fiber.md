@@ -194,3 +194,16 @@ and Foraging bonus, 5 sap).
 
 **Built 2026-11-16 (note 103):** grass tiles on the farm (starting scatter, seasonal regrowth,
 slow spread, winter day 1 clears, tilling clears), cut only by the scythe. Grass drops no fiber.
+
+## A tree never shuts a way (2026-12-23, note 143 F1)
+
+The ring 1 sim found spreading trees growing a way off the farm shut. **Rule:** no seed spreads to, and no tree, fruit
+sapling or tea sapling is planted on, a tile beside an exit, or a tile that would cut two of the map's exits off from
+each other. Every tree counts as grown (a seed too), and built farm buildings and the pond count as solid. A refused
+planting says "A tree there would shut the way through." and keeps the sapling. Trees already standing in an old save
+stay and can be felled; nothing is removed. Code: `src/core/treeways.ts`.
+
+- **Considered:** a fixed margin round the exits (does not cover narrow lanes further out); one fixed lane kept clear
+  between the exits (hidden, and a building can stand on it); letting the player plant there anyway (a tea bush or
+  fruit tree shutting a door is hard to undo, and there is no use for it).
+- **Not covered:** a farm building raised later across the only lane the trees left. Felling one tree reopens it.
