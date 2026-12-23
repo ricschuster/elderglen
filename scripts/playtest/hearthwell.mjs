@@ -26,6 +26,7 @@ function interior(id) {
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+bot.skipScenes = true;
 
 const travel = (map, entry) =>
   p.evaluate(

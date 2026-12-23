@@ -14,6 +14,7 @@ import {
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+bot.skipScenes = true;
 await toStage(p, "shrine-year-three");
 
 const st = () =>

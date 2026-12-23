@@ -1,6 +1,7 @@
 import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+bot.skipScenes = true;
 const s0 = await bot.snap();
 log("idle until 2am; money", s0.money, "clock", s0.minutes);
 let s;

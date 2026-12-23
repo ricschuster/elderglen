@@ -8,6 +8,7 @@ import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+bot.skipScenes = true;
 
 const state = (fn, arg) =>
   p.evaluate(

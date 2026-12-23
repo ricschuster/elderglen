@@ -10,6 +10,7 @@ import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+bot.skipScenes = true;
 await bot.dismissModals();
 
 // ---------- helpers (the same walking and menu moves as play.mjs)
