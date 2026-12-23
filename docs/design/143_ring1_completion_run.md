@@ -34,12 +34,12 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] Greenhouse, farm cave, barn and coop lanterns: drawn (N7a), passed by review (N7b).
 - [x] **B, lore and story design:** the history, the books, songs, inscriptions and room scenes. Written and
       read through 2026-12-22 (note 144).
-- [ ] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
+- [x] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
       summit scene's lines (#196). Packages:
   - [x] C1 found pages, the page shelf, inscriptions.
   - [x] C2 the doorstop and the six hall room scenes.
   - [x] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit. Played by `ending.mjs`.
-  - [ ] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring.
+  - [x] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring. Played by `stew.mjs`.
   - [x] C5 songs, tales, the summit lines and the small data edits of note 144 section 9. Played by `songs.mjs`.
 - [ ] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
       are written with the 90. Five batches of six people, voices in note 145.
@@ -47,7 +47,8 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] D2 Odette, Dorrie, Fitch, Alder, Bramwell, Hattie.
   - [ ] D3 to D5, the other 18 people (order and notes: note 145, "For the next batch"). D6, the
         placeholder lines in `spouse.json`, `children.json` and `letters.json`.
-- [ ] **E, systems left in M3b:** #876, #951, Last Seat numbers (#181), open bugs #1142 and #1124.
+- [ ] **E, systems left in M3b:** #951, open bugs #1142 and #1124. Last Seat numbers (#181) are settled in note
+      16; the festivals (#876) are all built and only need their playtests in block F.
   - [ ] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
