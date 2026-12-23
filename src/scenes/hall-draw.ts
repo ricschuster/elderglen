@@ -23,6 +23,8 @@ import { DEPTH, sortDepth } from "./depth";
 
 /** Over the ground layer's canvas (layer 0), under the next map layer (`mapart.ts`, 0.01 a layer). */
 const HALL_PICTURE_DEPTH = 0.005;
+/** The top of the south wall at the way out, in map pixels. */
+const DOOR_WALL = 34 * 16;
 
 type Add = (
   x: number,
@@ -52,6 +54,11 @@ export function paintHall(
     add(s.x, s.y, s.key, DEPTH.map + HALL_PICTURE_DEPTH + 0.001);
   for (const f of hallFronts(states))
     add(f.x, f.y, f.key, sortDepth(f.foot - 4));
+  // The door case over the way out (note 144, the lintel): a sill that cuts the south wall
+  // open under the feet, and posts and a carved beam that are walked under. Drawn here so
+  // the hall's story scenes show it too. The way out is tile (27, 33).
+  add(429, DOOR_WALL, "carve-threshold-spring", DEPTH.decal);
+  add(417, DOOR_WALL - 50, "carve-lintel-spring", sortDepth(DOOR_WALL + 6));
   if (night)
     for (const w of HALL_WINDOWS) {
       const glass = add(

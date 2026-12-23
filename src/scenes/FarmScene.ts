@@ -83,6 +83,7 @@ import {
   toolbarSize,
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
+import { HALL_ART_MAP } from "../core/hall-art";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
 import { dateOf } from "../core/calendar";
 import {
@@ -4156,7 +4157,10 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit,
         drawn: drawnHere("exit", e.id) || this.cabinDrawn(e.id),
-        pictured: pictureLotAt(this.mapId, e.x, e.y + e.h - 1),
+        pictured:
+          pictureLotAt(this.mapId, e.x, e.y + e.h - 1) ||
+          // The hall's door case is its own sign, and the tag would cover its words.
+          (this.mapId === HALL_ART_MAP && e.id === "door"),
       });
     }
     for (const s of this.map.services) {

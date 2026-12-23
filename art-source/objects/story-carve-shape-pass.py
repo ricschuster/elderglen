@@ -31,41 +31,42 @@ def edit(name, edits):
     px.write_indexed(a, path(name))
 
 
-# The board: grain, a split end, a nail at each end.
-edit("lintel", [(2, 2, ["jj"]), (38, 2, ["ooqoo"]), (42, 6, ["jj"]), (1, 1, ["K"]), (44, 1, ["K"]),
-                (1, 7, ["K"]), (44, 7, ["K"]), (16, 7, ["ooo"]), (30, 1, ["oo"])])
+# The door case: grain in the posts, a split in the beam, pegs where the braces meet it.
+edit("lintel", [(2, 2, ["jj"]), (38, 2, ["ooqoo"]), (41, 7, ["jj"]), (1, 1, ["K"]), (44, 1, ["K"]),
+                (15, 8, ["jjj"]), (30, 1, ["oo"]), (8, 25, ["j", "j", "j"]), (36, 34, ["j", "j"])])
 # The hearth stone: a knocked corner and a crack up from the foot.
 edit("plaque", [(12, 3, ["k", "k"]), (3, 12, ["s", "K"]), (10, 13, ["K"]), (11, 12, ["s"])])
-# The pegs: the last nail bent over and bright, the wood worn round the pegs.
-edit("nail", [(27, 0, ["..kk.", ".kWWk", "kS.kk", "kSk..", "kSk.."]), (4, 4, ["jj"]), (17, 4, ["jj"])])
+# The pegs: the wood worn round them.
+edit("nail", [(5, 1, ["jj"]), (14, 1, ["jj"]), (22, 2, ["    kk", "    Wk", "kkkkSk", "kWSSkk", "kkkkk ", " jjjj "])])
 # The mine slab: a crack running up from the break, rubble at the foot.
 edit("mine", [(10, 6, ["K"]), (9, 8, ["K"]), (13, 9, ["kk", "ksk"])])
-edit("deep", [(2, 2, ["K"]), (13, 2, ["K"]), (4, 11, ["AB"]), (11, 4, ["B"])])
-# The oak stone: ivy strands down its side, two bare flecks in the moss.
-edit("oak", [(12, 4, ["N", "M", "N", " ", "M"]), (1, 6, ["M", "N", " ", "M"]), (5, 1, ["O"]), (9, 2, ["O"])])
-# The milestone: the candle drawn in fresh chalk, a tuft at the foot it leans into.
+edit("deep", [(2, 2, ["K"]), (13, 2, ["K"])])
+# The oak slab: two bare flecks in the moss.
+edit("oak", [(2, 1, ["O"]), (13, 3, ["O"])])
+# The milestone: a thin chalk candle, its flame leaning, a tuft at the foot it leans into.
 edit("milestone", [
-    (4, 10, ["SSeSSS", "SeeeSS", "SSeSSS", "SeeeSS", "SeSeSS", "SeSeSS", "SeeeSS"]),
-    (0, 16, ["N.", "ONM", "MNMk"]),
+    (6, 10, [" e", "e ", "e "]),
+    (5, 14, ["eee", "e e", "e e", "eee"]),
+    (0, 16, ["N", "ONM", "MNMk"]),
     (10, 17, ["NO", "MNM"]),
 ])
-# The stack: rope over the cover, a tuft in the joints.
-edit("stack", [(8, 2, ["j", "j", "j", "j"]), (17, 2, ["j", "j", "j", "j"]), (0, 14, ["M", "NO", "MN"])])
+# The stack: folds in the cover, a tuft in the joints.
+edit("stack", [(9, 2, ["7", "7"]), (15, 2, ["7", "7"]), (0, 14, ["M", "NO", "MN"])])
 # The footbridge stone: a chip out of the cope, moss where the damp gets in.
-edit("footbridge", [(10, 0, ["kk"]), (10, 1, ["Kk"]), (1, 10, ["N", "MN", "NMM"]), (12, 4, ["M"])])
-# The mooring stone: the iron ring hangs from a staple, rust under it.
-edit("delta", [(5, 9, [".kkk.", "kKsKk", "kK.Kk", "kKsKk", ".kKk."])])
+edit("footbridge", [(10, 0, ["kk"]), (10, 1, ["Kk"]), (1, 11, ["N", "MN", "NMM"]), (12, 4, ["M"])])
+# The mooring stone: a round ring hanging from its staple, the stone seen through it.
+edit("delta", [(4, 9, ["  WW  ", "  kk  ", " kW k ", "kW   k", "k    k", " k  k ", "  kk  ", "  ss  "])])
 
 # Snow lies on the tops only: per picture, (column, row, pixels down) by hand.
 SNOW = {
-    "oak": [(1, 2, 1), (2, 1, 2), (3, 1, 2), (4, 0, 3), (5, 0, 3), (6, 0, 2), (7, 0, 2), (8, 0, 3),
-            (9, 1, 2), (10, 1, 1), (11, 2, 1)],
+    "oak": [(2, 0, 1), (3, 0, 2), (4, 0, 2), (5, 0, 3), (6, 0, 3), (7, 0, 2), (8, 0, 2), (9, 0, 3),
+            (10, 0, 3), (11, 0, 2), (12, 0, 2), (13, 0, 1)],
     "milestone": [(4, 1, 2), (5, 1, 2), (6, 0, 3), (7, 0, 3), (8, 0, 2), (9, 0, 2), (10, 0, 2),
                   (11, 1, 1), (12, 2, 1)],
-    "stack": [(x, 0 if 5 <= x <= 17 else 1 if x in (3, 4, 18, 19) else 2, 1 + (6 <= x <= 15) + (8 <= x <= 12))
-              for x in range(3, 22)] + [(x, 6, 1) for x in (2, 3, 4, 11, 12, 13, 20, 21)],
+    "stack": [(x, 0, 1 + (7 <= x <= 16) + (9 <= x <= 12)) for x in range(4, 20)]
+             + [(x, 10, 1) for x in (1, 2, 21, 22)],
     "footbridge": [(1, 0, 2), (2, 0, 3), (3, 0, 3), (4, 0, 2), (5, 0, 2), (6, 0, 1), (8, 0, 2),
-                   (9, 0, 3), (11, 0, 2), (12, 0, 1)],
+                   (9, 0, 3), (11, 0, 2), (12, 0, 1), (14, 8, 1), (15, 8, 2), (16, 8, 1)],
     "delta": [(4, 0, 2), (5, 0, 3), (6, 0, 3), (7, 0, 2), (8, 0, 2), (9, 0, 2), (2, 2, 1), (3, 1, 2),
               (10, 1, 1), (11, 2, 1)],
 }
