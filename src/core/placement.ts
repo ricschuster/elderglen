@@ -25,7 +25,9 @@ import {
 import { newHorse } from "./horse";
 import { HARDWOOD } from "./items";
 import type { FarmMap } from "./map";
+import { FARM_STORE } from "./mapstore";
 import { pondRects } from "./pondsite";
+import { ringKeeps } from "./ringspot";
 import type { GameState } from "./save";
 import { tileKey } from "./tilekey";
 
@@ -160,6 +162,7 @@ export function clutterAt(
   x: number,
   y: number,
 ): string | undefined {
+  if (ringKeeps(g, x, y)) return "the fairy ring";
   if (g.rocks.at(x, y)) return "a rock";
   const t = g.trees.at(x, y);
   if (t) return t.stump ? "a stump" : "a tree";
@@ -574,4 +577,28 @@ export function mapWithDoors(
 /** Whether a map id has a fixed coop or barn site, so the screen can place there. */
 export function hasSites(mapId: string): boolean {
   return mapId in COOP_SITES && mapId in BARN_SITES;
+}
+
+/**
+ * What already stands on a farm tile, in words, or undefined when it is bare: everything a building
+ * minds, and also chests, lights, casks, ponds, buildings, cabins and dug soil.
+ */
+export function standingAt(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): string | undefined {
+  const clutter = clutterAt(g, x, y);
+  if (clutter) return clutter;
+  if (g.chests.onFarm(x, y)) return "a chest";
+  if (g.placed.covering(FARM_STORE, x, y)) return "something you placed";
+  if (g.casks.at(x, y, mapId)) return "a cask";
+  if (g.farm.plotAt(x, y)) return "tilled soil";
+  if (pondRects(g, mapId).some((r) => inRect(r, x, y))) return "a fish pond";
+  for (const o of PLACEABLES) {
+    const r = placedFootprint(g, o, mapId);
+    if (r && inRect(r, x, y)) return `your ${NAME[o]}`;
+  }
+  return cabinAt(g, mapId, x, y);
 }

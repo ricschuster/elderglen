@@ -1,5 +1,6 @@
-import { dateOf } from "./calendar";
+import { ringKeeps } from "./ringspot";
 import { leavesWaysOpen } from "./treeways";
+import { dateOf } from "./calendar";
 import { rngOf } from "./rng";
 import { CROPS, FLOWER_CROPS, cropById } from "./crops";
 import { farmTypeById } from "./farmtypes";
@@ -115,6 +116,8 @@ export function till(
   soil: Farm = g.farm,
 ): Outcome {
   if (g.day.over) return fail("exhausted");
+  if (!soil.indoors && ringKeeps(g, x, y))
+    return fail("the fairy ring grows there");
   // Each map has its own fruit trees and sprinklers (`mapstore.ts`).
   const here = storeOf(g, soil.indoors);
   if (here.fruitTrees.at(x, y)) return fail("a tree is in the way");
@@ -944,6 +947,7 @@ function isBareOutdoors(
   return !(
     map.isBlocked(x, y) ||
     map.serviceAt(x, y) ||
+    ringKeeps(g, x, y) ||
     g.sprinklers.at(x, y) ||
     g.machines.at(x, y) ||
     g.chests.onFarm(x, y) ||

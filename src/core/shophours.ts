@@ -147,12 +147,16 @@ export function shopNote(
       : !opensToday
         ? " is closed today."
         : state === "door"
-          ? " counter is closed, but the door is open."
+          ? `${counterWord(name)} is closed, but the door is open.`
           : minutes < shop.open
             ? " is closed."
             : " is closed for the day.";
   return `The ${name}${how}${nextOpening(g, shop, day, minutes)}`;
 }
+
+/** " counter", unless the shop's name already ends in it (Cuthbert's post counter). */
+const counterWord = (name: string): string =>
+  name.endsWith("counter") ? "" : " counter";
 
 function stateOf(g: GameState, shopId: string): ShopState | undefined {
   const shop = SHOPS.find((s) => s.id === shopId);
@@ -168,7 +172,7 @@ const shutLine = (g: GameState, shopId: string, state: ShopState): string => {
   if (f && clock.minutes >= f.opens && clock.minutes < f.closes)
     return `The ${name} is shut for the ${f.name}.`;
   if (state === "door")
-    return `The ${name} counter is shut. Only the door is open.`;
+    return `The ${name}${counterWord(name)} is shut. Only the door is open.`;
   if (dayContext(clock.day, g.weather).weekday === shop.closedDay)
     return `The ${name} is shut today.`;
   if (clock.minutes < shop.open)

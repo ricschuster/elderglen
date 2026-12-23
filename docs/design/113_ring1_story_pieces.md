@@ -64,4 +64,7 @@ and Action on its middle goes to the delta by the beach elf's house. The way bac
 - **Destination: the delta by Thalwen's house.** Considered: the cove (reached by ferry, so the ring would skip
   its gate).
 - **The counter opens the ring shop.** Considered: a new table in the tower (map and art work).
+- **The ring's tile stays bare.** Once sown, nothing is tilled, planted, stood or built on its middle
+  (`core/ringspot.ts`), and it takes Action only when nothing is there. The ring is not sold while something stands
+  in the spot; she says what. Considered: selling it and letting the thing on top keep its Action.
 - **Stand-ins:** the ring is drawn in code, the stew has no icon of its own.

@@ -1,3 +1,5 @@
+import { isFarmMap } from "./farmtypes";
+import { ringKeeps } from "./ringspot";
 import furnitureData from "../content/furniture.json";
 import type { Outcome } from "./actions";
 import { HOUSE_LAYOUT, houseTile5, isHouseMap, legacyHouseTile } from "./house";
@@ -434,6 +436,7 @@ export function canStand(
       !map.exitAt(t.x, t.y) &&
       !map.entries.some((e) => e.x === t.x && e.y === t.y) &&
       !map.serviceAt(t.x, t.y) &&
+      !(isFarmMap(mapId) && ringKeeps(g, t.x, t.y)) &&
       (id
         ? def?.rug
           ? !g.furniture.rugAt(mapId, t.x, t.y)

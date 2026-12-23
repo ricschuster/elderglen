@@ -3,7 +3,9 @@
 // from the farm to the beach. Progress is world flags, so one farm has one quest and one ring. Free of
 // Phaser and the DOM.
 import { farmTypeById } from "./farmtypes";
+import { BEACH_RING, RING_SPOTS, RING_TILES } from "./ringspot";
 import type { GameState } from "./save";
+import { standingAt } from "./placement";
 import { hasFlag, setFlag } from "./worldflags";
 
 export const STEW_ITEM = "remembrance-stew";
@@ -12,7 +14,7 @@ export const STEW_ASKED = "stew-asked";
 /** The flag the dish's recipe is known by (`dishes.json`). */
 export const STEW_RECIPE = "stew-recipe";
 export const STEW_DONE = "stew-done";
-export const BEACH_RING = "beach-ring";
+export { BEACH_RING, ringAt, ringKeeps, ringTile } from "./ringspot";
 
 /** What each holder remembers. Hester and Walter hold one share between them. */
 const SHARES: Record<string, { share: string; line: string }> = {
@@ -97,6 +99,11 @@ export function ringProblem(g: GameState): string | undefined {
   if (g.money < RING_GOLD) return `You need ${RING_GOLD - g.money}g more.`;
   if (RING_GOODS.some((r) => g.inventory.count(r.item) < r.count))
     return "You do not have all the goods.";
+  const farm = farmTypeById(g.farmType).map;
+  const at = RING_TILES[farm]!;
+  const there = standingAt(g, farm, at.x, at.y);
+  if (there)
+    return `The ring cannot grow: ${there} is in its spot, ${RING_SPOTS[farm]}. Clear it first.`;
   return undefined;
 }
 
@@ -108,33 +115,5 @@ export function buyRing(g: GameState): boolean {
   setFlag(g, BEACH_RING);
   return true;
 }
-
-/** The middle of the ring on each farm map (3 by 3 open ground). */
-const RING_TILES: Record<string, { x: number; y: number }> = {
-  farm: { x: 69, y: 14 },
-  "farm-woodland": { x: 8, y: 11 },
-};
 /** Where the ring goes: the entry on the delta, by the beach elf's house. */
 export const RING_TARGET = { map: "delta", entry: "from_elf" } as const;
-
-/** The ring's middle tile on this farm, or undefined when the map is not the farm or no ring grows. */
-export function ringTile(
-  g: GameState,
-  mapId: string,
-): { x: number; y: number } | undefined {
-  const farm = farmTypeById(g.farmType).map;
-  if (!hasFlag(g, BEACH_RING) || (mapId !== "farm" && mapId !== farm))
-    return undefined;
-  return RING_TILES[farm];
-}
-
-/** True when Action on this tile steps into the ring. */
-export const ringAt = (
-  g: GameState,
-  mapId: string,
-  x: number,
-  y: number,
-): boolean => {
-  const t = ringTile(g, mapId);
-  return !!t && t.x === x && t.y === y;
-};

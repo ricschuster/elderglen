@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { isOpenGround, till } from "../src/core/actions";
 import { dishKnown } from "../src/core/cooking";
 import { dishById } from "../src/core/dishes";
+import { canStand } from "../src/core/furniture";
+import { resolveAction } from "../src/core/interact";
+import { LOCAL_PLAYER } from "../src/core/players";
 import { newGame, type GameState } from "../src/core/save";
 import {
   BEACH_RING,
@@ -80,6 +84,62 @@ describe("the Remembrance stew (note 113)", () => {
     const t = ringTile(g, "farm")!;
     expect(ringAt(g, "farm", t.x, t.y)).toBe(true);
     expect(ringTile(g, "delta")).toBeUndefined();
+  });
+
+  const paid = () => {
+    const g = newGame();
+    askAll(g);
+    g.inventory.add(STEW_ITEM, 1);
+    stewTalk(g, "rosmarin", STEW_ITEM);
+    g.money = RING_GOLD;
+    for (const r of RING_GOODS) g.inventory.add(r.item, r.count);
+    return g;
+  };
+  const SPOT = { x: 69, y: 14 };
+
+  it("is not sold while something stands in its spot", () => {
+    const g = paid();
+    g.chests.add("farm", SPOT.x, SPOT.y, "chest");
+    expect(ringProblem(g)).toContain("a chest");
+    expect(buyRing(g)).toBe(false);
+    expect(g.money).toBe(RING_GOLD);
+    g.chests.remove("farm", SPOT.x, SPOT.y);
+    g.farm.till(SPOT.x, SPOT.y);
+    expect(ringProblem(g)).toContain("tilled soil");
+  });
+
+  it("keeps its tile bare once sown", () => {
+    const g = paid();
+    expect(buyRing(g)).toBe(true);
+    const map = maps.get("farm");
+    expect(till(g, SPOT.x, SPOT.y).ok).toBe(false);
+    expect(isOpenGround(g, map, SPOT.x, SPOT.y)).toBe(false);
+    expect(canStand(g, map, "farm", SPOT.x, SPOT.y)).toBe(false);
+  });
+
+  it("takes Action only when nothing stands on it", () => {
+    const g = paid();
+    expect(buyRing(g)).toBe(true);
+    const act = () =>
+      resolveAction(
+        g,
+        LOCAL_PLAYER,
+        {
+          mapId: "farm",
+          map: maps.get("farm"),
+          facing: "right",
+          rockAt: () => false,
+          litBombAt: () => false,
+          personAt: () => false,
+          ladderAt: () => false,
+        },
+        { kind: "empty" },
+        SPOT,
+      );
+    expect(act()).toEqual({ kind: "fairy-ring" });
+    // A chest that was there before (an older save) keeps its Action.
+    g.chests.add("farm", SPOT.x, SPOT.y, "chest");
+    expect(act()).toMatchObject({ kind: "open", scene: "chest" });
   });
 
   it("stands on open ground on both farms", () => {

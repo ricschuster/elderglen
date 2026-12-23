@@ -507,7 +507,6 @@ function actOn(
     return trail.kind === "note"
       ? open("mailbox", { read: trail.id })
       : open("dialogue", { name: "", text: trail.text });
-  if (ringAt(g, mapId, x, y)) return { kind: "fairy-ring" };
   // The carved stones and the library's page shelf (note 144).
   const carving = inscriptionAt(mapId, x, y);
   if (carving)
@@ -600,6 +599,9 @@ function actOn(
   }
   const cropHere = !!g.farm.plotAt(x, y)?.crop;
   const result = act(g, map, x, y);
+  // Anything standing on the ring's tile has had its Action above: the ring takes only what is left.
+  if (!result.ok && result.reason === NOTHING_TO_ACT_ON && !cropHere)
+    if (ringAt(g, mapId, x, y)) return { kind: "fairy-ring" };
   if (!result.ok && result.reason === NOTHING_TO_ACT_ON)
     return held.kind === "item" && itemById(held.id)?.energy !== undefined
       ? { kind: "eat" }
