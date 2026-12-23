@@ -43,10 +43,10 @@ shortened context can go on from it. Tick the list as packages land.
   - [ ] C5 songs, tales, the summit lines and the small data edits of note 144 section 9.
 - [ ] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
       are written with the 90. Five batches of six people, voices in note 145.
-  - [x] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30. Written, not
-        yet seen in a browser.
-  - [ ] D2 to D5, the other 24 people. D6, the placeholder lines in `spouse.json`, `children.json` and
-        `letters.json`.
+  - [x] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30.
+  - [x] D2 Odette, Dorrie, Fitch, Alder, Bramwell, Hattie.
+  - [ ] D3 to D5, the other 18 people (order and notes: note 145, "For the next batch"). D6, the
+        placeholder lines in `spouse.json`, `children.json` and `letters.json`.
 - [ ] **E, systems left in M3b:** #876, #951, Last Seat numbers (#181), open bugs #1142 and #1124.
   - [ ] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run

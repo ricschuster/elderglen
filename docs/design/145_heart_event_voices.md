@@ -1,9 +1,10 @@
 # 145 Heart event voices
 
 Status: written 2026-12-22 (run note 143, block D, package D1). The voice sheet for all 30 people, the arc of their
-five heart events, and the rules every batch of scenes follows. Six people have finished scenes: Rosmarin, Old
-Greencoat, Dilly, Korvi, Marl and Maren. The other 24 arcs are plans, and the writer of a batch may bend one, but
-must check it against the family and neighbours named in it.
+five heart events, and the rules every batch of scenes follows. Twelve people have finished scenes: Rosmarin, Old
+Greencoat, Dilly, Korvi, Marl, Maren (batch one), Odette, Dorrie, Fitch, Alder, Bramwell and Hattie (batch two). The
+other 18 arcs are plans, and the writer of a batch may bend one, but must check it against the family and neighbours
+named in it.
 
 It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes), 12 (courtship), 09 and 144
 (story, lore, songs). Heart numbers in bold are the events. _Built_ marks a finished set.
@@ -53,6 +54,13 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   screen. `pan` to a person or a mark, so the pair stands just above the middle.
 - **Drawn things only.** The prop list is `src/scenes/story-props.ts`. What has no picture stays off screen and makes a
   noise (`animal.baa`), or is under a blanket.
+- **People turn.** They face where they walk, and whoever has just arrived looks at the other one at the next spoken
+  line. So `face` is only needed for the rest: `toward` a person, or `up`, `down`, `left`, `right` (to the anvil, the
+  shelf, the bed of kale). Put it before the first line of a scene, or a person starts by looking at the camera.
+- **The talk box leaves** for a walk, a moving prop, a fade and any `wait` of 900 or more. A pause that matters is 900.
+- **Only the `heart` emote has a picture.** The other five still show as a word, so do not use them.
+- **On a table or a counter** a prop needs `up`, its height above the foot tile in pixels, or the furniture hides it:
+  store counter and kitchen table 16, inn bar 16, inn tables 21, anvils 25.
 - **Outdoor stages are bare.** The game does not draw the stack of numbered stones, the fairy ring or a camp fire in a
   scene, so a scene puts down what it needs.
 
@@ -110,7 +118,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **With the player:** somebody who can stand still, then a second pair of hands, then the first to see the drawing.
 - **Runs through:** he taps twice and listens. Humming (`song-stone`, all of it at 6).
 - **Arc:** **2** he listens to a stone until it opens. **4** a small arch, up in the morning, down by night. **6** the song. **8**
-  the smallest bridge in the valley gets its first customer. **10** he shows how two stones lean, and cannot then stand up.
+  the smallest bridge in the valley gets its first customer, a snail. **10** he shows how two stones lean, and cannot then stand up.
 
 ### Maren, the trainer _(built, candidate)_
 
@@ -121,7 +129,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Arc:** **2** she lifts, the player spots. **4** the twelfth pie. **6** a bout, which the dummy wins twice. **8** by her board
   the player never came up from the mine. **10** she cannot count past thirty-one while the player is in the room.
 
-### Odette, the store keeper
+### Odette, the store keeper _(built)_
 
 - **Wants, hides:** to be thought sharp. Hides a column of debts she has never sent out.
 - **Talks:** brisk, prices first, half her sentences are sums. Never says a thing is free: it is "short weight".
@@ -131,7 +139,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   the same melon three times. **6** the oldest ledger, and the first jar she ever sold, bought back. **8** the column she never
   sent, and who is in it. **10** Dorrie sends her out of her own shop for an afternoon, and she has no idea what to do.
 
-### Dorrie, Odette's partner
+### Dorrie, Odette's partner _(built)_
 
 - **Wants, hides:** a quiet house at one in the morning, and company in it. Hides that she sleeps badly and bakes.
 - **Talks:** neat, full sentences, lists of three. Never interrupts. Corrects a sum with her eyebrows.
@@ -141,7 +149,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   number of people. **6** a mistake in the books that is Odette's, being kind. **8** why the kitchen lamp is on at night.
   **10** the player comes at the wrong hour, and there is a second chair.
 
-### Fitch, their son
+### Fitch, their son _(built)_
 
 - **Wants, hides:** the best thing in the valley. Hides that he cannot remember where he put half of it.
 - **Talks:** bargains. "What would you give for it?" Small, exact, very serious. Never admits a thing is a button.
@@ -151,7 +159,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   hidden for the player. **8** he has traded away something of Odette's and wants it back before supper. **10** he gives a
   thing away, and it nearly kills him.
 
-### Alder, the gardener _(candidate)_
+### Alder, the gardener _(built, candidate)_
 
 - **Wants, hides:** to plant something that will outlive him. Hides that he only ever sows what is done by winter.
 - **Talks:** slow, warm, wandering, stops to look at the ground. Hums to seedlings. Never hurries, never says "weed".
@@ -161,7 +169,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   that wants a name. **8** a stone he brought from the best plum he ever ate, nine years in a pocket. **10** he plants it, and has
   to think where they will both be standing when it fruits.
 
-### Bramwell, the village smith _(candidate)_
+### Bramwell, the village smith _(built, candidate)_
 
 - **Wants, hides:** nobody to notice his eyes. The work close up has gone soft at the edges.
 - **Talks:** gruff, three or four words, grunts that mean different things. Never says he cannot see. "Bad light."
@@ -171,7 +179,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   sharp. **8** a hinge gone in upside down, and he says it aloud. **10** spectacles, Korvi's frames, and he looks at the player
   for a good while.
 
-### Hattie, the inn keeper
+### Hattie, the inn keeper _(built)_
 
 - **Wants, hides:** a full room. Hides that she has not sat down in it for years.
 - **Talks:** loud, warm, over her shoulder, to three people at once. Never says no. "Have you eaten?"
@@ -356,6 +364,21 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   birthdays, mostly. **8** Hattie has put up a hook with her name on it, and she does not know what to hang there. **10** she is
   late. She slept. The whole inn walks on its toes.
 
+## For the next batch
+
+- **Left:** Podge, Pim, Aurelle, Dunmar, Tilda, Rufus (batch three); Wren, Cuthbert, Cordelia, Barnaby, Linnet, Thistle
+  (four); Hester, Walter, Toby, Rushie, Thalwen, Aldreth (five).
+- **Said in batch two, so it holds:** Odette's shop opened twelve years ago, and Hester bought the first jar out of
+  kindness. Oriel owes for one sack of beans. Dorrie puts her bread money in the till so that the books agree, and
+  Odette does not know. Odette has always known that Dorrie gets up at one. Fitch is six. Pim had a frog. Alder came on
+  the cart nine years ago. Bramwell's father made a peg of the best iron in the shop. Hester found Hattie in tears in
+  her first winter and has never told it. Hattie has now sat down, once.
+- **Numbers wear out.** Nine and eleven are used up (toadstools, customs, the mine board, Alder's slug). Pick others.
+- **Endings used:** wanting a given thing back (Fitch), a price put on what is not for sale (Odette), asleep on somebody
+  (Dilly, Dorrie), "say nothing" (Bramwell). Do not end that way again.
+- **A third person helps.** The best of batch two have somebody walk in near the end who has not understood. Any
+  villager may be placed. `hide` them when they leave.
+
 ## Do they agree
 
 - **Odette, Dorrie, Fitch:** Odette's hidden kindness (8) is the mistake Dorrie finds (6). Fitch gets it from both.
@@ -372,7 +395,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 
 ## Names for the placeholder rewards
 
-The 8 and 10 heart gifts are still called "Korvi's Token" and "Korvi's Ribbon" in the data. Ids stay. Names that fit the six
+The 8 and 10 heart gifts are still called "Korvi's Token" and "Korvi's Ribbon" in the data. Ids stay. Names that fit the
 finished sets, for whoever does the item text:
 
 | Person | Keepsake at 8 | Ribbon at 10 |
@@ -383,3 +406,9 @@ finished sets, for whoever does the item text:
 | Korvi | The First Nail | The Hammer Cord |
 | Marl | A Very Small Crown Stone | The First Yard |
 | Maren | A Peg for the Board | Hand Wrap |
+| Odette | An Inch of Pencil | The Forty Ribbon |
+| Dorrie | The Night Lamp | First Apron String |
+| Fitch | The Other Pocket | Parcel Ribbon |
+| Alder | The Plum Pot | Young Tree Tie |
+| Bramwell | The Best Hinge This Month | Old Apron Lace |
+| Hattie | OPEN | Hattie's Apron String |
