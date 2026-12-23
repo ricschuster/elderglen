@@ -1,6 +1,14 @@
 // Restart this day puts the player beside the bed they slept in (note 128 comments 1 and 2).
 // Needs `npm run dev`. About 30 seconds.
-import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
+import {
+  launch,
+  Bot,
+  log,
+  sleepMs,
+  finding,
+  findings,
+  waitHooks,
+} from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
@@ -8,7 +16,7 @@ const bot = new Bot(p, errs);
 // Sleep in the farmhouse bed (a furniture piece, note 134: walk onto its foot tile from below), close the report.
 await p.evaluate(() => {
   window.__game.scene
-    .getScenes(true)[0]
+    .getScene("farm")
     .scene.restart({ map: "house", entry: "door" });
 });
 await sleepMs(2000);
@@ -19,20 +27,23 @@ const foot = await p.evaluate(() => {
 });
 if (!foot) finding("no bed piece in the house furniture");
 await bot.walkTo(foot.x, foot.y + 1);
-await bot.walkTo(foot.x, foot.y);
-await sleepMs(600);
-await bot.key("Enter", 600);
-await bot.key("Enter", 400);
-await bot.key("Enter", 400);
-await bot.key("Enter", 400);
-await bot.key("Enter", 400);
+if (!(await bot.stepInto(foot.x, foot.y, "bed")))
+  finding("stepping into the bed did not ask");
+// Yes, then the morning's screens, until only the farm is left.
+for (let i = 0; i < 8; i++) {
+  await bot.key("Enter", 500);
+  const up = (await bot.snap()).scenes;
+  if (up.length === 1 && up[0] === "farm") break;
+}
+// The wake fade holds the farmer in bed for a moment.
+await sleepMs(2000);
 const morning = await bot.dbg();
 log("morning", morning.map, JSON.stringify(morning.tile));
 
 // Walk off to Hearthwell and let the resume record write.
 await p.evaluate(() => {
   window.__game.scene
-    .getScenes(true)[0]
+    .getScene("farm")
     .scene.restart({ map: "hearthwell", entry: "from_farm" });
 });
 await sleepMs(2500);
@@ -42,11 +53,14 @@ if (away.map === morning.map) finding("never left the morning map");
 
 // Back to the title and restart the day (two presses: it asks twice).
 await p.reload();
-await sleepMs(2000);
+await p.waitForFunction(() => window.__game?.scene.isActive("title"), null, {
+  timeout: 90000,
+});
+await sleepMs(1000);
 await p.mouse.click(745, 142);
 await sleepMs(300);
 await p.mouse.click(745, 142);
-await sleepMs(2000);
+await waitHooks(p);
 const rest = await bot.dbg();
 log("restart", rest.map, JSON.stringify(rest.tile));
 if (rest.map !== morning.map)

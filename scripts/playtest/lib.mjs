@@ -170,6 +170,21 @@ export async function toStage(p, name) {
   return r;
 }
 
+/**
+ * Wait for the dev hooks and the farm scene: a cold load (the first page of a new server, a reload, a restart
+ * from the title) takes far longer than any fixed sleep.
+ */
+export async function waitHooks(p) {
+  await p.waitForFunction(
+    () =>
+      typeof window.farmDebug === "function" &&
+      window.__game?.scene.isActive("farm"),
+    null,
+    { timeout: 90000 },
+  );
+  await sleepMs(500);
+}
+
 export async function launch({
   fresh,
   context,
@@ -566,6 +581,19 @@ export class Bot {
       await this.p.keyboard.press("Escape");
       await sleepMs(500);
     }
+  }
+
+  /**
+   * Walk onto a tile that opens a screen as soon as it is stepped on (a bed, note 134), which `walkTo` cannot:
+   * the walk never arrives. True once `scene` is up.
+   */
+  async stepInto(tx, ty, scene) {
+    await this.p.evaluate(([x, y]) => window.farmWalk(x, y), [tx, ty]);
+    for (let i = 0; i < 100; i++) {
+      if ((await this.snap()).scenes.includes(scene)) return true;
+      await sleepMs(100);
+    }
+    return false;
   }
 
   async walkTo(tx, ty) {
