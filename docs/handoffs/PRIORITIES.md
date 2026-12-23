@@ -10,8 +10,8 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 ## PAUSED: finish ring 1 (owner, 2026-12-23)
 
-Interiors, story, ending, all text and the story art are built; the sim reaches the ending from day 1. Left: the
-owner's play (`docs/play-checklist.md`) and looks. State: note 143, handoff 2026-12-23.
+Interiors, story, ending, all text and the story art are built; the sim reaches the ending from day 1. Left: one
+full playtest run (note 143, F3), the owner's play (`docs/play-checklist.md`) and looks. Handoff 2026-12-23b.
 
 ## FOCUS NOW: biggest payoff art (owner, 2026-12-04)
 
