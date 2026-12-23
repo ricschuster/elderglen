@@ -79,7 +79,7 @@
     "id": "odette-tea-sapling",
     "sender": "Odette",
     "title": "Tea from the back room",
-    "body": "You count honestly, so here's something from the back room. It's how to start a tea bush. Two mixed seeds, five fibre, five wood. Plant it, leave it be, and pick the leaves when they come. It's cheaper than buying mine. Tell nobody I wrote that.",
+    "body": "You count honestly, so here's something from the back room. It's how to start a tea bush. Two mixed seeds, five fiber, five wood. Plant it, leave it be, and pick the leaves when they come. It's cheaper than buying mine. Tell nobody I wrote that.",
     "trigger": {
       "kind": "event",
       "event": "odette-store-2"

@@ -39,7 +39,7 @@ export class LedgerScene extends Phaser.Scene {
     const { money, message } = frame(this, "The ledger", () => this.close());
     this.money = money;
     this.message = message;
-    this.add.text(24, 500, "Arrows: move   Enter: choose   Esc: close", {
+    this.add.text(48, 484, "Arrows: move   Enter: choose   Esc: close", {
       ...TEXT.body,
       color: INK.inkSoft,
     });
