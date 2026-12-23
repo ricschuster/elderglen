@@ -1,40 +1,87 @@
 {
   "lines": {
-    "dunmar_2_a": "PLACEHOLDER TEXT. A book is missing and he suspects a thief.",
-    "dunmar_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dunmar_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dunmar_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dunmar_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dunmar_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dunmar_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dunmar_6_a": "PLACEHOLDER TEXT. Shows his favour ledger and where the player stands.",
-    "dunmar_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dunmar_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dunmar_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dunmar_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dunmar_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dunmar_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dunmar_rain4_a": "PLACEHOLDER TEXT. Reads the rain log aloud and asks the player to check the roof for leaks.",
-    "dunmar_rain4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dunmar_rain4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dunmar_rain4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dunmar_rain4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dunmar_rain4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dunmar_rain4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dunmar_8_a": "PLACEHOLDER TEXT. Dunmar, scene for 8 hearts. The story comes with the voice sheet.",
-    "dunmar_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dunmar_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dunmar_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dunmar_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dunmar_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dunmar_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dunmar_10_a": "PLACEHOLDER TEXT. Dunmar, scene for 10 hearts. The story comes with the voice sheet.",
-    "dunmar_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dunmar_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dunmar_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dunmar_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dunmar_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dunmar_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "dunmar_2_01": "Stand still, please. You are on the evidence.",
+    "dunmar_2_02": "There is a gap on this shelf. It is one thumb wide. It ought to be 'The Widow's Goat'.",
+    "dunmar_2_03": "I have taken statements. Cuthbert suspects Fitch. Fitch suspects Cuthbert. Pim has confessed, but she could not describe the goat.",
+    "dunmar_2_ans1": "When did you last see it?",
+    "dunmar_2_ans2": "Is it a good book?",
+    "dunmar_2_04": "Nineteen years ago.",
+    "dunmar_2_05": "I wished to be certain before I made a fuss.",
+    "dunmar_2_06": "It is excellent. It is excellent as far as page two hundred and eleven.",
+    "dunmar_2_07": "I am told.",
+    "dunmar_2_08": "Turn out your pockets.",
+    "dunmar_2_09": "String. Seeds. And this is quartz, and it has no label.",
+    "dunmar_2_10": "There. 'Quartz. One.' Now it is a collection. You may have it back.",
+    "dunmar_2_11": "You are free to go. Do not leave the valley.",
+    "dunmar_2_12": "I say that to everybody. So far it has worked.",
+    "dunmar_4_01": "Take these. Do not read them. There is no time, and they are not good.",
+    "dunmar_4_02": "There is a hole in the roof the size of a pea. There is always an atlas under it.",
+    "dunmar_4_03": "There is an order. Ledgers first. Then anything with a map in it. Then poetry, which dries crooked, and nobody can tell.",
+    "dunmar_4_ans1": "Where do you come, in the order?",
+    "dunmar_4_ans2": "Is there a bucket?",
+    "dunmar_4_04": "After the atlases.",
+    "dunmar_4_05": "I am mostly wool.",
+    "dunmar_4_06": "The bucket is an exhibit.",
+    "dunmar_4_07": "It is the bucket from the last time.",
+    "dunmar_4_08": "Wait. I have forgotten one.",
+    "dunmar_4_09": "This is the board I put in the gap. For 'The Widow's Goat'. If it swells, the book will not go back.",
+    "dunmar_4_10": "And that was holding down the maps. They are too wet to blow away now. You had better have it.",
+    "dunmar_4_11": "'The sea, the sea, the something sea.' The water has taken out a word.",
+    "dunmar_4_12": "That is an improvement.",
+    "dunmar_6_01": "This is not the lending book. It is the other one. On the left, what somebody did for me. On the right, what I did back. It has to come out even.",
+    "dunmar_6_02": "'Hattie, one soup. One shelf put up.' Even. 'Rufus, one stool. It was sat on, once.' Even.",
+    "dunmar_6_03": "'Cuthbert held a door.' I have held four for him since. He is ahead. I do not know how he does it.",
+    "dunmar_6_04": "You are on page forty. 'Carried books, in the rain.' And on the right there is nothing at all. I gave you a stone. I looked it up. It was your stone.",
+    "dunmar_6_ans1": "You do not owe me anything.",
+    "dunmar_6_ans2": "Put down a supper.",
+    "dunmar_6_05": "I have that. It is written here. 'Says it is nothing.'",
+    "dunmar_6_06": "I cannot add up nothing.",
+    "dunmar_6_07": "'One supper.'",
+    "dunmar_6_08": "I had nine pages of proposals. That was not among them.",
+    "dunmar_6_09": "Do not go away.",
+    "dunmar_6_10": "It is mushroom. I carried it across the square myself, with my hat over it.",
+    "dunmar_6_11": "Forty, right side. 'One supper.' Even.",
+    "dunmar_6_12": "You have given me the end of your bread.",
+    "dunmar_6_13": "Now look what you have done.",
+    "dunmar_8_01": "I wish to report a finding. 'The Widow's Goat' has been recovered.",
+    "dunmar_8_02": "It was underneath a pillow.",
+    "dunmar_8_03": "The pillow is mine.",
+    "dunmar_8_04": "I have known from the beginning. I held a very thorough inquiry, so that nobody would think of asking me.",
+    "dunmar_8_ans1": "For nineteen years?",
+    "dunmar_8_ans2": "Is it as good as that?",
+    "dunmar_8_05": "I have worked out the fine.",
+    "dunmar_8_06": "It comes to rather more than the building.",
+    "dunmar_8_07": "It is the best thing we have. She has the one goat, and it is a dreadful goat, and it goes off.",
+    "dunmar_8_08": "She walks the whole of the hill country after it. Then there is the last leaf.",
+    "dunmar_8_09": "On the last leaf the goat comes home. By itself. She says, 'Oh, there you are.' And it stops.",
+    "dunmar_8_10": "I took it out. With a ruler and a knife.",
+    "dunmar_8_11": "I am a librarian.",
+    "dunmar_8_12": "So I could not lend it, and I could not say why. I have simply slept on it.",
+    "dunmar_8_13": "That is the board from the gap. It will not be wanted there. It is a good board. You have met it.",
+    "dunmar_8_14": "There is one difficulty. It cannot go back with my name on the card. I should have to write to myself.",
+    "dunmar_8_15": "It is out to you. You have one week.",
+    "dunmar_8_16": "Do be careful with it.",
+    "dunmar_8_17": "There have been thefts.",
+    "dunmar_10_01": "You brought it back. On the day. I have not been able to look at the card since.",
+    "dunmar_10_02": "So. Nineteen years, at a penny a week. Nine hundred and eighty-eight pennies.",
+    "dunmar_10_03": "I cannot both pay it and receive it. That would be irregular. Would you count?",
+    "dunmar_10_ans1": "There is one missing.",
+    "dunmar_10_ans2": "I will take your word for it.",
+    "dunmar_10_04": "Yes.",
+    "dunmar_10_05": "I have the other one in my hand. I was not sure that I would manage it.",
+    "dunmar_10_06": "You must not do that. I am a known offender.",
+    "dunmar_10_07": "There is one still in my hand. You see.",
+    "dunmar_10_08": "There. I owe nothing to anybody in this building.",
+    "dunmar_10_09": "It is remarkably quiet.",
+    "dunmar_10_10": "I may borrow it now, in the ordinary way. I had thought of reading it aloud.",
+    "dunmar_10_11": "I have only ever read it to a pillow.",
+    "dunmar_10_12": "There is no last leaf in it. I should say so now. When we get to the place, somebody will have to say what happens.",
+    "dunmar_10_13": "I have not established it. I thought it might take two people.",
+    "dunmar_10_14": "That is the marker. It has been at page two hundred and eleven all this time. It may as well be on a hat. I do not mean to stop there.",
+    "dunmar_10_15": "'Chapter the first. There was a widow, and she had a goat.'",
+    "dunmar_10_16": "You are not looking at the page.",
+    "dunmar_10_17": "That is permitted.",
+    "dunmar_10_18": "'It was not a good goat.'"
   },
   "events": [
     {
@@ -53,63 +100,106 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "dunmar",
+          "mark": "at_10_23"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "dunmar",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_14_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_12_24",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dunmar"
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_31_to_14_24"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_2_a"
+          "line": "dunmar_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "dunmar",
-          "emote": "smile"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_24_to_12_23_by_14_23"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_2_b"
+          "line": "dunmar_2_02"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_2_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dunmar_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dunmar_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_2_r1"
+          "line": "dunmar_2_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "dunmar",
-          "speed": 1.5
+          "line": "dunmar_2_05"
         },
         {
           "cmd": "jump",
@@ -117,21 +207,94 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_2_r2"
+          "line": "dunmar_2_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_2_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dunmar",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_2_c"
+          "line": "dunmar_2_08"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "put",
+          "prop": "q",
+          "kind": "shiny",
+          "at": "centre",
+          "dx": -80,
+          "dy": 54
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "carry",
+          "who": "dunmar",
+          "prop": "q",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_2_10"
         },
         {
           "cmd": "give",
@@ -143,7 +306,36 @@
           "flag": "dunmar-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "q"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_2_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_23_to_14_27_by_14_23"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_2_12"
         },
         {
           "cmd": "end"
@@ -164,68 +356,190 @@
       },
       "scene": [
         {
+          "cmd": "music",
+          "action": "play",
+          "id": "placeholder-rain-theme"
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "dunmar",
+          "mark": "at_13_23"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "dunmar",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_14_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_15_26",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dunmar"
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": -48,
+          "dy": 48
+        },
+        {
+          "cmd": "carry",
+          "who": "dunmar",
+          "prop": "b1",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_31_to_14_24"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_rain4_a"
+          "line": "dunmar_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "dunmar",
-          "emote": "smile"
+          "cmd": "carry",
+          "who": "player",
+          "prop": "b1",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_rain4_b"
+          "line": "dunmar_4_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_24_to_18_27_by_14_27"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": 32,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": -48,
+          "dy": 48
+        },
+        {
+          "cmd": "carry",
+          "who": "dunmar",
+          "prop": "b2",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_13_23_to_19_27_by_13_24_13_28_19_28",
+          "ms": 190
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": 52,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_4_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
-              "line": "dunmar_rain4_ans1",
-              "goto": "yes"
+              "line": "dunmar_4_ans1",
+              "goto": "one"
             },
             {
-              "line": "dunmar_rain4_ans2",
-              "goto": "later"
+              "line": "dunmar_4_ans2",
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_rain4_r1"
+          "line": "dunmar_4_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "dunmar",
-          "speed": 1.5
+          "line": "dunmar_4_05"
         },
         {
           "cmd": "jump",
@@ -233,21 +547,121 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_rain4_r2"
+          "line": "dunmar_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_4_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dunmar",
+          "speed": 1.5
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "surprise"
+        },
+        {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_rain4_c"
+          "line": "dunmar_4_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_19_27_to_10_23_by_19_28_13_28_13_23",
+          "ms": 120
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "up"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_12_25"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "put",
+          "prop": "bd",
+          "kind": "paper",
+          "at": "centre",
+          "dx": -96,
+          "dy": 48
+        },
+        {
+          "cmd": "carry",
+          "who": "dunmar",
+          "prop": "bd",
+          "dx": 5,
+          "dy": -8
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_10_23_to_19_27_by_13_23_13_28_19_28",
+          "ms": 170
+        },
+        {
+          "cmd": "pan",
+          "to": "at_17_27"
+        },
+        {
+          "cmd": "put",
+          "prop": "bd",
+          "kind": "paper",
+          "at": "centre",
+          "dx": 64,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_4_10"
         },
         {
           "cmd": "give",
@@ -259,7 +673,55 @@
           "flag": "dunmar-rain-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "po",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": 48,
+          "dy": 112
+        },
+        {
+          "cmd": "carry",
+          "who": "dunmar",
+          "prop": "po",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_4_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_4_12"
+        },
+        {
+          "cmd": "music",
+          "action": "stop"
         },
         {
           "cmd": "end"
@@ -282,63 +744,101 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "dunmar",
+          "mark": "at_19_25"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "dunmar",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_14_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_17_27",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dunmar"
+          "cmd": "put",
+          "prop": "l",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": 40,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_31_to_18_27_by_14_28_18_28"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_6_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "dunmar",
-          "emote": "smile"
+          "line": "dunmar_6_01"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_6_b"
+          "line": "dunmar_6_02"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_6_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dunmar_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dunmar_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_6_r1"
+          "line": "dunmar_6_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "dunmar",
-          "speed": 1.5
+          "line": "dunmar_6_06"
         },
         {
           "cmd": "jump",
@@ -346,21 +846,106 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_6_r2"
+          "line": "dunmar_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_6_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dunmar",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_6_c"
+          "line": "dunmar_6_09"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_19_25_to_16_28_by_16_25"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_16_28_to_14_31_by_14_28",
+          "ms": 150
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "put",
+          "prop": "ch1",
+          "kind": "stool",
+          "at": "centre",
+          "dy": 128
+        },
+        {
+          "cmd": "put",
+          "prop": "ch2",
+          "kind": "stool",
+          "at": "centre",
+          "dx": 48,
+          "dy": 128
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "put",
+          "prop": "t",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -32,
+          "dy": 176
+        },
+        {
+          "cmd": "carry",
+          "who": "dunmar",
+          "prop": "t",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_14_31_to_15_28_by_14_28"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_6_10"
         },
         {
           "cmd": "give",
@@ -372,7 +957,83 @@
           "flag": "dunmar-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_18_27_to_19_28_by_18_28"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_15_28_to_16_28"
+        },
+        {
+          "cmd": "put",
+          "prop": "t",
+          "kind": "tray",
+          "at": "centre",
+          "dx": 24,
+          "dy": 128
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "dunmar"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "bow"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_6_13"
         },
         {
           "cmd": "end"
@@ -395,63 +1056,105 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "dunmar",
+          "mark": "at_19_25"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "dunmar",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_14_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_17_27",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dunmar"
+          "cmd": "put",
+          "prop": "g",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": 40,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_31_to_18_27_by_14_28_18_28"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_8_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "dunmar",
-          "emote": "smile"
+          "line": "dunmar_8_01"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_8_b"
+          "line": "dunmar_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dunmar_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dunmar_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_8_r1"
+          "line": "dunmar_8_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "dunmar",
-          "speed": 1.5
+          "line": "dunmar_8_06"
         },
         {
           "cmd": "jump",
@@ -459,21 +1162,80 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_8_r2"
+          "line": "dunmar_8_07"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dunmar",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_8_c"
+          "line": "dunmar_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "bd",
+          "kind": "paper",
+          "at": "centre",
+          "dx": 64,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_13"
         },
         {
           "cmd": "give",
@@ -484,7 +1246,69 @@
           "flag": "dunmar-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "bd"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "g",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_18_27_to_14_28_by_18_28"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_8_17"
         },
         {
           "cmd": "end"
@@ -507,63 +1331,145 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "dunmar",
+          "mark": "at_18_25"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "dunmar",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_14_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_17_27",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dunmar"
+          "cmd": "put",
+          "prop": "g",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": 72,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "put",
+          "prop": "tin",
+          "kind": "tin",
+          "at": "centre",
+          "dx": 88,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "coins",
+          "at": "centre",
+          "dx": 34,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "coins",
+          "at": "centre",
+          "dx": 46,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "put",
+          "prop": "c3",
+          "kind": "coins",
+          "at": "centre",
+          "dx": 57,
+          "dy": 96,
+          "up": 22
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_31_to_18_27_by_14_28_18_28"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_10_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "dunmar",
-          "emote": "smile"
+          "line": "dunmar_10_01"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_10_b"
+          "line": "dunmar_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_03"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "money.sell"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dunmar_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dunmar_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_10_r1"
+          "line": "dunmar_10_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "dunmar",
-          "speed": 1.5
+          "line": "dunmar_10_05"
         },
         {
           "cmd": "jump",
@@ -571,21 +1477,151 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_10_r2"
+          "line": "dunmar_10_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dunmar",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "remove",
+          "prop": "c1"
+        },
+        {
+          "cmd": "remove",
+          "prop": "c2"
+        },
+        {
+          "cmd": "remove",
+          "prop": "c3"
+        },
+        {
+          "cmd": "sfx",
+          "id": "money.bin"
+        },
+        {
           "cmd": "say",
           "who": "dunmar",
-          "line": "dunmar_10_c"
+          "line": "dunmar_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "carry",
+          "who": "dunmar",
+          "prop": "g",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_18_25_to_16_27_by_16_25"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "dunmar"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_10"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "put",
+          "prop": "ch1",
+          "kind": "stool",
+          "at": "centre",
+          "dy": 128
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_18_27_to_17_27"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "emote",
+          "who": "player",
+          "emote": "heart"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_12"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_14"
         },
         {
           "cmd": "give",
@@ -596,7 +1632,98 @@
           "flag": "dunmar-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "remove",
+          "prop": "ch1"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_16_27_to_16_28"
+        },
+        {
+          "cmd": "put",
+          "prop": "s1",
+          "kind": "stool",
+          "at": "centre",
+          "dy": 128
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "sit"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_17_27_to_17_28"
+        },
+        {
+          "cmd": "put",
+          "prop": "s2",
+          "kind": "stool",
+          "at": "centre",
+          "dx": 16,
+          "dy": 128
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "dunmar_10_18"
         },
         {
           "cmd": "end"
