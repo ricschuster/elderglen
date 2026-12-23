@@ -160,7 +160,7 @@
     "id": "price-rise-letter",
     "sender": "The carpenter and the smith",
     "title": "A change in prices",
-    "body": "Dear customer. Wood, stone, coal and ore cost more from today, at both our counters. What we pay you has not changed. Tilda says that's the measure of it. Bramwell says sorry. You can still cut and dig your own, and that costs what it always did.",
+    "body": "Dear customer. The price of raw materials has gone up at both our counters: ore, coal and the rest. What we pay you has not changed. Tilda says that's the measure of it. Bramwell says sorry. You can still dig your own, and that costs what it always did.",
     "trigger": {
       "kind": "year",
       "year": 2
