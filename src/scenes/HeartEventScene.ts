@@ -26,6 +26,7 @@ import {
   eventById,
   finishRun,
   LINES,
+  SIDES,
   type Cmd,
   type HeartEvent,
 } from "../core/heartevents";
@@ -255,8 +256,15 @@ export class HeartEventScene extends Phaser.Scene {
   }
 
   private show(c: Cmd, next: () => void, after: (ms: number) => void): void {
-    // A story scene is as much motion as talk, so the box leaves while things move.
-    if (this.story && c.cmd !== "say") this.box.away();
+    // The box leaves while things move: always in a story scene, in a heart event for
+    // whatever takes a while, so it does not blink between two lines.
+    const long =
+      c.cmd === "walk" ||
+      c.cmd === "move" ||
+      c.cmd === "fade" ||
+      c.cmd === "together" ||
+      (c.cmd === "wait" && c.ms >= 900);
+    if (c.cmd !== "say" && (this.story || long)) this.box.away();
     switch (c.cmd) {
       case "put":
         this.put(c);
@@ -341,8 +349,10 @@ export class HeartEventScene extends Phaser.Scene {
         const a = this.actor(c.who);
         a.fresh = false;
         if (this.turns()) {
+          const side = SIDES[c.toward];
           const to = this.pointOf(c.toward);
-          if (to) this.turn(a, to.x - a.box.x, to.y - a.baseY);
+          if (side) this.turn(a, side[0], side[1]);
+          else if (to) this.turn(a, to.x - a.box.x, to.y - a.baseY);
           this.follow(c.who);
           return next();
         }

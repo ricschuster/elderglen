@@ -53,7 +53,7 @@ export type Cmd =
     }
   /** Story scenes: put a signature hat on, or with no colour take it off. */
   | { cmd: "hat"; who: string; color?: string }
-  /** `toward` is a person, or in a story scene a mark or a prop. */
+  /** `toward` is a person or a side (`up`, `down`, `left`, `right`), or in a story scene a mark or a prop. */
   | { cmd: "face"; who: string; toward: string }
   | { cmd: "pose"; who: string; pose: string }
   | { cmd: "hide"; who: string }
@@ -217,6 +217,14 @@ const people = Object.entries(files)
   .map(([, f]) => f);
 
 export const FLAGS: readonly string[] = shared.flags;
+/** The four sides a `face` may name instead of a person. */
+export const SIDES: Readonly<Record<string, readonly [number, number]>> = {
+  up: [0, -1],
+  down: [0, 1],
+  left: [-1, 0],
+  right: [1, 0],
+};
+
 export const EMOTES: readonly string[] = shared.emotes;
 export const LINES: Record<string, string> = Object.assign(
   {},
@@ -587,7 +595,7 @@ export function validateScene(
         break;
       case "face":
         person(c.who, i);
-        if (!story) person(c.toward, i);
+        if (!story && !(c.toward in SIDES)) person(c.toward, i);
         break;
       case "say":
         if (!story || c.who !== "") person(c.who, i);

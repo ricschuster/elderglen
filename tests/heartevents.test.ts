@@ -229,7 +229,7 @@ describe("save", () => {
 
 describe("scene validator", () => {
   const ok: Cmd[] = [
-    { cmd: "say", who: "odette", line: "odette_2_a" },
+    { cmd: "say", who: "odette", line: "odette_2_01" },
     { cmd: "end" },
   ];
   const bad = (scene: Cmd[]) => validateScene(scene, "odette").join("|");
@@ -238,7 +238,7 @@ describe("scene validator", () => {
     expect(validateScene(ok, "odette")).toEqual([]);
   });
   it("needs an end on every path", () => {
-    expect(bad([{ cmd: "say", who: "odette", line: "odette_2_a" }])).toContain(
+    expect(bad([{ cmd: "say", who: "odette", line: "odette_2_01" }])).toContain(
       "no path reaches an end",
     );
   });
@@ -279,7 +279,7 @@ describe("scene validator", () => {
       ]),
     ).toContain("two answers");
     expect(
-      bad([{ cmd: "end" }, { cmd: "say", who: "odette", line: "odette_2_a" }]),
+      bad([{ cmd: "end" }, { cmd: "say", who: "odette", line: "odette_2_01" }]),
     ).toContain("unreachable");
   });
   it("checks people, lines, emotes, flags, gifts and mail", () => {
