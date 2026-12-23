@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 5,
-  "nextobjectid": 18,
+  "nextobjectid": 20,
   "properties": [{ "name": "placeholder", "type": "bool", "value": true }],
   "tilesets": [
     {

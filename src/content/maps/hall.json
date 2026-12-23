@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 12,
-  "nextobjectid": 278,
+  "nextobjectid": 280,
   "properties": [
     {
       "name": "placeholder",
@@ -764,7 +764,7 @@
       "visible": true,
       "objects": [
         {
-          "id": 101,
+          "id": 278,
           "name": "midwinter-feast-hall_start_1",
           "class": "entry",
           "type": "entry",
@@ -777,7 +777,7 @@
           "x": 376
         },
         {
-          "id": 102,
+          "id": 279,
           "name": "midwinter-feast-hall_start_2",
           "class": "entry",
           "type": "entry",
