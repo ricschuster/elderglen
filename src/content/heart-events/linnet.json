@@ -1,40 +1,81 @@
 {
   "lines": {
-    "linnet_2_a": "PLACEHOLDER TEXT. Running, challenges the player to a race.",
-    "linnet_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "linnet_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "linnet_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "linnet_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "linnet_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "linnet_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "linnet_6_a": "PLACEHOLDER TEXT. Wants to try the player's job for a day.",
-    "linnet_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "linnet_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "linnet_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "linnet_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "linnet_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "linnet_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "linnet_4_a": "PLACEHOLDER TEXT. Linnet, scene for 4 hearts. The story comes with the voice sheet.",
-    "linnet_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "linnet_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "linnet_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "linnet_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "linnet_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "linnet_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "linnet_8_a": "PLACEHOLDER TEXT. Linnet, scene for 8 hearts. The story comes with the voice sheet.",
-    "linnet_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "linnet_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "linnet_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "linnet_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "linnet_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "linnet_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "linnet_10_a": "PLACEHOLDER TEXT. Linnet, scene for 10 hearts. The story comes with the voice sheet.",
-    "linnet_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "linnet_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "linnet_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "linnet_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "linnet_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "linnet_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "linnet_2_01": "You're here, are you fast, you look fast, come on, a race, up and down, it's not far, I'll say go!",
+    "linnet_2_02": "Ready, steady,",
+    "linnet_2_03": "GO!",
+    "linnet_2_ans1": "You went before you said go.",
+    "linnet_2_ans2": "How far is it?",
+    "linnet_2_04": "I always go before! If you wait for go you're only standing there, with everybody else!",
+    "linnet_2_05": "I don't know, I've never got to the end of it, I turn round when there's a lot of it behind me!",
+    "linnet_2_06": "Again, properly, back down and then up to that stone, first to the stone wins, I'm not even going to look!",
+    "linnet_2_07": "Did I win, where was it, I didn't see it, I've been right round by the mill!",
+    "linnet_2_08": "THAT? That's the end? I've gone past that every morning of my life!",
+    "linnet_2_09": "It's quite small.",
+    "linnet_2_10": "Well, you won, so it's yours, it's a peach, I had it ready for me.",
+    "linnet_2_11": "What do people do, once they've got there?",
+    "linnet_2_12": "Right! Back! GO!",
+    "linnet_4_01": "Oh good, hands, hold that, it's breakfast, I'll be round for it!",
+    "linnet_4_02": "It's leeks, in with the oats, you've got to do them SLOWLY!",
+    "linnet_4_03": "Not the green bit!",
+    "linnet_4_04": "And a peach! I know! Everybody makes that face!",
+    "linnet_4_ans1": "You could sit down to it.",
+    "linnet_4_ans2": "How long do you stir it?",
+    "linnet_4_05": "Sitting! It'd go down crooked! You'd have it all in one leg!",
+    "linnet_4_06": "Twice round the green! Three times if there's wind!",
+    "linnet_4_07": "I wrote it out, I wrote it running, that's not a leek, that's where I went over a wall.",
+    "linnet_4_08": "I can stop, you know. Watch. I'm stopping.",
+    "linnet_4_09": "There. That was me, sitting over my breakfast.",
+    "linnet_4_10": "It was awful, bye!",
+    "linnet_4_11": "You finish it! I never know how they end!",
+    "linnet_6_01": "I've done it, I've been you! All day! In your other boots! I did the lot!",
+    "linnet_6_02": "I watered it, I watered it again, I said good morning to the hens, and it was only seven, and I thought, what do they do till BEDTIME?",
+    "linnet_6_03": "So I sat down on the wall. For one second.",
+    "linnet_6_04": "It was ten to five.",
+    "linnet_6_ans1": "What did you plant?",
+    "linnet_6_ans2": "Did you shut the gate?",
+    "linnet_6_05": "The whole bag, all along, and I looked round, and they were all still there! In rows! They were WAITING for me!",
+    "linnet_6_06": "I shut it, and I was on the inside! I've never been on that side of one! They're quite different!",
+    "linnet_6_07": "How do you stand it, you do it all, and tomorrow you do it all again, and it's the same PLACE!",
+    "linnet_6_08": "I looked up once, and I knew where everything was.",
+    "linnet_6_09": "It was horrible.",
+    "linnet_6_10": "It was quite nice.",
+    "linnet_6_11": "Here, it's my porridge, the running one. You'll need it. You go nowhere all day, and it's MILES.",
+    "linnet_6_12": "They're on the wrong feet.",
+    "linnet_6_13": "Is THAT why I kept going left?",
+    "linnet_8_01": "What'll you have, tea, there's tea, or there's the other one, I'll get you both!",
+    "linnet_8_02": "That's not mine.",
+    "linnet_8_03": "It's mine. It lives under there.",
+    "linnet_8_04": "It's socks, and a cup, and a map. I did the map, it's very good, it goes right up to the gate.",
+    "linnet_8_05": "I'm off, you see. Any day. I've been off loads of times.",
+    "linnet_8_ans1": "How far did you get?",
+    "linnet_8_ans2": "What is past the gate?",
+    "linnet_8_06": "The last gate. You have to stop, to open it.",
+    "linnet_8_07": "That's what does it. It's the stopping.",
+    "linnet_8_08": "I don't KNOW! There's a BEND!",
+    "linnet_8_09": "I've been as far as the gate. You can't see round it from the gate.",
+    "linnet_8_10": "And I look back, only to see that I've shut everything, and somebody's lit the window in here. And I think, I'll just go and see what's for supper.",
+    "linnet_8_11": "And it's always something GOOD.",
+    "linnet_8_12": "You take the map. You came from the white bit. You could put something in.",
+    "linnet_8_13": "I put an apple in, for the road, right at the start. And it's never gone off, not in all this time, isn't that lucky?",
+    "linnet_8_14": "Coming, coming, I'm there!",
+    "linnet_8_15": "See? Look at that! Still good!",
+    "linnet_10_01": "I walked. From the river. All of it. It takes AGES.",
+    "linnet_10_02": "There's a wall, there's a little door in it, there's a cat! I've been past that cat for years, I'd only ever got it as a stripe!",
+    "linnet_10_03": "And I thought, I've only had you going past, as well.",
+    "linnet_10_ans1": "What do I look like, standing still?",
+    "linnet_10_ans2": "Did your legs mind?",
+    "linnet_10_04": "Nothing like it! You've got a whole face! It goes on for ever!",
+    "linnet_10_05": "They kept going on without me. I had to call them back.",
+    "linnet_10_06": "Come with me. From here to that wall. Slowly. If I start to go, don't let me.",
+    "linnet_10_07": "That's the table with the burn on. That's Walter's chair, it leans. I've only ever gone round it.",
+    "linnet_10_08": "Sorry! That was my legs!",
+    "linnet_10_09": "Hold on to that. No, my hand. Hold it as if I were a gate.",
+    "linnet_10_10": "We're there.",
+    "linnet_10_11": "Did you see any of it?",
+    "linnet_10_12": "Nor did I.",
+    "linnet_10_13": "That's off my hair. It's for keeping it out of my eyes when I'm going. You have it.",
+    "linnet_10_14": "Shall we go back?",
+    "linnet_10_15": "Slower. I missed a bit."
   },
   "events": [
     {
@@ -55,64 +96,145 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "cmd": "put",
+          "prop": "st",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dy": -96
         },
         {
           "cmd": "place",
           "who": "linnet",
-          "mark": "river_path_centre"
+          "mark": "river_path_at_52_39"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_53_38",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "linnet"
+          "cmd": "pose",
+          "who": "linnet",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_53_39_by_54_41_53_41"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_2_a"
+          "line": "linnet_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "face",
           "who": "linnet",
-          "emote": "smile"
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_2_b"
+          "line": "linnet_2_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_52_39_to_52_33",
+          "ms": 80
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_2_03"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "river_path_from_53_39_to_53_35",
+              "ms": 150
+            },
+            {
+              "cmd": "walk",
+              "who": "linnet",
+              "path": "river_path_from_52_33_to_52_44",
+              "ms": 80
+            }
+          ]
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_52_44_to_54_36_by_54_44",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "linnet_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "linnet_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_2_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "linnet",
-          "speed": 1.5
+          "line": "linnet_2_04"
         },
         {
           "cmd": "jump",
@@ -120,21 +242,168 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_2_r2"
+          "line": "linnet_2_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "linnet",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_2_c"
+          "line": "linnet_2_06"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "linnet",
+              "path": "river_path_from_54_36_to_52_32_by_54_45_52_45",
+              "ms": 75
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "river_path_from_53_35_to_53_34_by_53_38",
+              "ms": 150
+            }
+          ]
+        },
+        {
+          "cmd": "hide",
+          "who": "linnet"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "place",
+          "who": "linnet",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "show",
+          "who": "linnet"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_54_45_to_54_34",
+          "ms": 90
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_2_07"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "linnet",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_2_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_2_10"
         },
         {
           "cmd": "give",
@@ -146,7 +415,37 @@
           "flag": "linnet-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_54_34_to_54_44",
+          "ms": 75
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_2_12"
         },
         {
           "cmd": "end"
@@ -172,63 +471,170 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "linnet",
+          "mark": "river_path_at_54_38"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "b",
+          "kind": "bowl",
+          "at": "river_path_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "linnet",
+          "prop": "b",
+          "dx": 5,
+          "dy": -7
         },
         {
           "cmd": "place",
-          "who": "linnet",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_53_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_53_39",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "linnet"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_53_45_to_53_39"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_54_38_to_54_39"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_4_a"
+          "line": "linnet_4_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "carry",
+          "who": "player",
+          "prop": "b",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
           "who": "linnet",
-          "emote": "smile"
+          "path": "river_path_from_54_39_to_54_39_by_54_34_52_34_52_44_54_44",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
+        },
+        {
+          "cmd": "pose",
+          "who": "linnet",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_4_b"
+          "line": "linnet_4_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_54_39_to_54_39_by_54_34_52_34_52_44_54_44",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
+        },
+        {
+          "cmd": "pose",
+          "who": "linnet",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_4_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_54_39_to_54_39_by_54_34_52_34_52_44_54_44",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
+        },
+        {
+          "cmd": "pose",
+          "who": "linnet",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_4_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "linnet_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "linnet_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_4_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "linnet",
-          "speed": 1.5
+          "line": "linnet_4_05"
         },
         {
           "cmd": "jump",
@@ -236,21 +642,37 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_4_r2"
+          "line": "linnet_4_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "linnet",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_54_39_to_54_39_by_54_34_52_34_52_44_54_44",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
+        },
+        {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_4_c"
+          "line": "linnet_4_07"
         },
         {
           "cmd": "give",
@@ -261,7 +683,135 @@
           "flag": "linnet-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_4_08"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "pose",
+          "who": "linnet",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_4_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_54_39_to_54_32",
+          "ms": 75
+        },
+        {
+          "cmd": "hide",
+          "who": "linnet"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "linnet",
+          "mark": "river_path_at_52_32"
+        },
+        {
+          "cmd": "show",
+          "who": "linnet"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_52_32_to_52_39",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_4_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_52_39_to_52_45",
+          "ms": 75
+        },
+        {
+          "cmd": "hide",
+          "who": "linnet"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "end"
@@ -284,63 +834,133 @@
         },
         {
           "cmd": "place",
+          "who": "thistle",
+          "mark": "at_10_17"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
           "who": "player",
-          "mark": "door"
+          "mark": "at_12_20"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
         },
         {
           "cmd": "place",
           "who": "linnet",
-          "mark": "centre"
+          "mark": "at_13_29"
+        },
+        {
+          "cmd": "put",
+          "prop": "bt",
+          "kind": "boot",
+          "at": "centre",
+          "dx": -112,
+          "dy": 160
+        },
+        {
+          "cmd": "carry",
+          "who": "linnet",
+          "prop": "bt",
+          "dx": 5,
+          "dy": 1
+        },
+        {
+          "cmd": "put",
+          "prop": "bu",
+          "kind": "boot",
+          "at": "centre",
+          "dx": -112,
+          "dy": 160
+        },
+        {
+          "cmd": "carry",
+          "who": "linnet",
+          "prop": "bu",
+          "dx": -5,
+          "dy": 1
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_23",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "linnet"
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "from_13_29_to_13_21",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_6_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "linnet",
-          "emote": "smile"
+          "line": "linnet_6_01"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_6_b"
+          "line": "linnet_6_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_6_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "linnet_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "linnet_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_6_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "linnet",
-          "speed": 1.5
+          "line": "linnet_6_05"
         },
         {
           "cmd": "jump",
@@ -348,21 +968,62 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_6_r2"
+          "line": "linnet_6_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "linnet",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_6_c"
+          "line": "linnet_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_6_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_6_11"
         },
         {
           "cmd": "give",
@@ -373,7 +1034,61 @@
           "flag": "linnet-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "from_13_21_to_14_23_by_14_21",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "from_14_23_to_13_21_by_13_23",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "linnet_6_12"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "linnet",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_6_13"
         },
         {
           "cmd": "end"
@@ -396,63 +1111,154 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "linnet",
+          "mark": "at_10_17"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "linnet",
-          "mark": "centre"
+          "who": "thistle",
+          "mark": "at_20_19"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_21",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "linnet"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_11_20_by_10_29_13_29_13_20"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_8_a"
+          "line": "linnet_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "linnet",
-          "emote": "smile"
+          "path": "from_10_17_to_14_17",
+          "ms": 80
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "from_14_17_to_12_17",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 120
+        },
+        {
+          "cmd": "put",
+          "prop": "bg",
+          "kind": "bag",
+          "at": "centre",
+          "dx": -140,
+          "dy": -16,
+          "up": 16
+        },
+        {
+          "cmd": "pose",
+          "who": "linnet",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_8_b"
+          "line": "linnet_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_8_03"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_8_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_8_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "linnet_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "linnet_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_8_r1"
+          "line": "linnet_8_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "linnet",
-          "speed": 1.5
+          "line": "linnet_8_07"
         },
         {
           "cmd": "jump",
@@ -460,21 +1266,53 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_8_r2"
+          "line": "linnet_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_8_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "linnet",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_8_c"
+          "line": "linnet_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_8_12"
         },
         {
           "cmd": "give",
@@ -485,7 +1323,151 @@
           "flag": "linnet-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "ap",
+          "kind": "apple-old",
+          "at": "centre",
+          "dx": -152,
+          "dy": -16,
+          "up": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.click"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_8_13"
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_8_14"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "from_12_17_to_19_25_by_13_17_13_25",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "thistle",
+          "path": "from_20_19_to_11_17_by_15_19_15_17"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "remove",
+          "prop": "ap"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.click"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "put",
+          "prop": "an",
+          "kind": "apple",
+          "at": "centre",
+          "dx": -152,
+          "dy": -16,
+          "up": 16
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "pose",
+          "who": "thistle",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "thistle",
+          "path": "from_11_17_to_20_19_by_15_17_15_19"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "from_19_25_to_10_17_by_13_25_13_17",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "linnet",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_8_15"
         },
         {
           "cmd": "end"
@@ -509,62 +1491,100 @@
         {
           "cmd": "place",
           "who": "player",
-          "mark": "door"
+          "mark": "at_19_20"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
         },
         {
           "cmd": "place",
           "who": "linnet",
-          "mark": "centre"
+          "mark": "at_13_26"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "up"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_22",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "linnet"
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "from_13_26_to_18_21_by_13_21",
+          "ms": 420
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "linnet"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_10_a"
+          "line": "linnet_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "linnet",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_10_b"
+          "line": "linnet_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "linnet_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "linnet_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_10_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "linnet",
-          "speed": 1.5
+          "line": "linnet_10_04"
         },
         {
           "cmd": "jump",
@@ -572,21 +1592,193 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_10_r2"
+          "line": "linnet_10_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "linnet",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "linnet",
-          "line": "linnet_10_c"
+          "line": "linnet_10_06"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_19_20_to_18_20"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "from_18_20_to_14_20",
+              "ms": 480
+            },
+            {
+              "cmd": "walk",
+              "who": "linnet",
+              "path": "from_18_21_to_14_21",
+              "ms": 480
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "from_14_21_to_10_21",
+          "ms": 80
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "from_10_21_to_13_21",
+          "ms": 150
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_09"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_20_to_13_20"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "from_13_20_to_4_20",
+              "ms": 560
+            },
+            {
+              "cmd": "walk",
+              "who": "linnet",
+              "path": "from_13_21_to_4_21",
+              "ms": 560
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_13"
         },
         {
           "cmd": "give",
@@ -597,7 +1789,49 @@
           "flag": "linnet-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_14"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "from_4_20_to_7_20",
+              "ms": 560
+            },
+            {
+              "cmd": "walk",
+              "who": "linnet",
+              "path": "from_4_21_to_7_21",
+              "ms": 560
+            }
+          ]
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "linnet_10_15"
         },
         {
           "cmd": "end"
