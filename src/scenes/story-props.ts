@@ -578,6 +578,32 @@ export const PROP_KINDS: Record<string, Kind> = {
       [0xf0b868, 5, 1, 4, 2],
     ],
   },
+  // A wild fern, curled and then open (note 145).
+  fernbud: {
+    w: 7,
+    h: 9,
+    rects: [
+      [0x3f7a3a, 3, 2, 1, 7],
+      [0x5f9a48, 3, 0, 3, 1],
+      [0x5f9a48, 5, 1, 1, 2],
+      [0x8cc060, 4, 2, 1, 1],
+      [0x3f7a3a, 1, 5, 1, 4],
+      [0x5f9a48, 0, 4, 2, 1],
+    ],
+  },
+  fern: {
+    w: 15,
+    h: 12,
+    rects: [
+      [0x3f7a3a, 7, 1, 1, 11],
+      [0x5f9a48, 4, 2, 7, 1],
+      [0x8cc060, 3, 4, 9, 1],
+      [0x5f9a48, 1, 6, 13, 1],
+      [0x8cc060, 0, 8, 15, 1],
+      [0x5f9a48, 3, 10, 9, 1],
+      [0x8cc060, 6, 0, 3, 1],
+    ],
+  },
   // Heart events, batch three (note 145). Nobody can say which bird this is.
   bird: {
     w: 11,
