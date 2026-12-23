@@ -47,10 +47,11 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] D2 Odette, Dorrie, Fitch, Alder, Bramwell, Hattie.
   - [x] D3 Podge, Pim, Aurelle, Dunmar, Tilda, Rufus. Played both ways and swept on current code.
   - [x] D4 Wren, Cuthbert, Cordelia, Barnaby, Linnet, Thistle. Played both ways on current code.
-  - [ ] D5, the last six people (order and notes: note 145, "For the next batch").
+  - [x] D5 Hester, Walter, Toby, Rushie, Thalwen, Aldreth. All 30 scenes swept, both answers.
   - [x] D6 the placeholder text everywhere else: spouse, children, letters, courtship, ledger, feast.
   - [x] D7 everyday talk and gift lines in each villager's own voice (they were one shared line for all).
   - [x] D8 the villagers stand at the wedding.
+  - [ ] D9 names and descriptions for the 60 heart gifts.
 - [ ] **E, systems left in M3b:** #951, open bugs #1142 and #1124. Last Seat numbers (#181) are settled in note
       16; the festivals (#876) are all built and only need their playtests in block F.
   - [x] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts. Played by `bed.mjs`,
