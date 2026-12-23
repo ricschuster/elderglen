@@ -1,40 +1,84 @@
 {
   "lines": {
-    "podge_2_a": "PLACEHOLDER TEXT. Tastes the stalls and offers a spoon.",
-    "podge_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "podge_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "podge_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "podge_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "podge_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "podge_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "podge_6_a": "PLACEHOLDER TEXT. Teaches a stew in the kitchen.",
-    "podge_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "podge_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "podge_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "podge_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "podge_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "podge_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "podge_4_a": "PLACEHOLDER TEXT. Podge, scene for 4 hearts. The story comes with the voice sheet.",
-    "podge_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "podge_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "podge_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "podge_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "podge_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "podge_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "podge_8_a": "PLACEHOLDER TEXT. Podge, scene for 8 hearts. The story comes with the voice sheet.",
-    "podge_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "podge_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "podge_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "podge_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "podge_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "podge_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "podge_10_a": "PLACEHOLDER TEXT. Podge, scene for 10 hearts. The story comes with the voice sheet.",
-    "podge_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "podge_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "podge_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "podge_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "podge_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "podge_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "podge_2_01": "You! You've got a mouth. Hold still.",
+    "podge_2_02": "That's the jam. I go along with a spoon. They don't mind. They do mind, but I've got the spoon.",
+    "podge_2_ans1": "That is very good.",
+    "podge_2_ans2": "What was it?",
+    "podge_2_03": "It is, isn't it? It comes in at the front, takes its coat off, and sits down.",
+    "podge_2_04": "Plum, was it? I'd have said plum.",
+    "podge_2_05": "I was hoping you'd say. It's got ambitions, whatever it is.",
+    "podge_2_06": "Now, that's a shy cheese. You've got to wait for it. Is it at the front, or the back?",
+    "podge_2_07": "At the back. That's what I thought. That's just what I'd have said.",
+    "podge_2_08": "You're good at this. Have one of these, it's a chanterelle. It smells of apricots. They all tell me it smells of apricots.",
+    "podge_2_09": "Oh, now. THAT has got body.",
+    "podge_2_10": "Podge. That's glue.",
+    "podge_2_11": "It's good glue.",
+    "podge_4_01": "Spoon. What does it need?",
+    "podge_4_ans1": "A little salt.",
+    "podge_4_ans2": "Not a thing.",
+    "podge_4_02": "Salt! Course it does.",
+    "podge_4_03": "Nothing.",
+    "podge_4_04": "You'd say, though? If it did?",
+    "podge_4_05": "I'll do it a pinch more, to be safe.",
+    "podge_4_06": "Spoon. And now?",
+    "podge_4_07": "That's the corn doing that. It's a cheerful thing, corn, it makes a pot sit up. The chanterelles just lie there being rich.",
+    "podge_4_08": "Here she is! Hattie! Spoon!",
+    "podge_4_09": "That's lovely, Podge.",
+    "podge_4_10": "There! That's done, then. It wants a lid.",
+    "podge_4_11": "Is there any water?",
+    "podge_6_01": "You want to learn a stew? Right. Don't taste it. Any fool can taste it.",
+    "podge_6_02": "Come here. Listen.",
+    "podge_6_03": "Hear that? That's arguing. That's the onions, they've only just met.",
+    "podge_6_04": "There. Now they're talking about somebody else.",
+    "podge_6_05": "Now the mushrooms go in, and it all goes quiet. Shut your eyes. What does it sound like?",
+    "podge_6_ans1": "Rain.",
+    "podge_6_ans2": "Somebody snoring.",
+    "podge_6_06": "On what, though?",
+    "podge_6_07": "On a roof! That's it. If it's rain on a puddle, you've put too much water in.",
+    "podge_6_08": "Hattie's snoring!",
+    "podge_6_09": "That's it, though. Slow, and you don't want to stop it. Don't tell her I said.",
+    "podge_6_10": "Then it's colour. You're after a wet dog. When it's a wet dog coming in to the fire, it's done.",
+    "podge_6_11": "That's a dog.",
+    "podge_6_12": "Go on, then. You've earned the spoon.",
+    "podge_6_13": "What's it like?",
+    "podge_6_14": "No. Don't say. Do the face again.",
+    "podge_8_01": "Spoon. There's two bowls. Have some of each, and tell me which is which.",
+    "podge_8_02": "One's got no salt in at all. And one's got a handful.",
+    "podge_8_03": "I did it myself. I've had six goes, and I couldn't tell you.",
+    "podge_8_04": "It was that cold everyone had, winter before last. I lay up three days, and when I came down it was all porridge. I thought, it'll be back. Like a cat.",
+    "podge_8_05": "I get hot. I get wet. I get crunchy. I'm very fond of crunchy, now.",
+    "podge_8_ans1": "So that is why you ask.",
+    "podge_8_ans2": "Does Hattie know?",
+    "podge_8_06": "Somebody's got to know if it's any good. I watch people's faces. You've a very clear one.",
+    "podge_8_07": "You're no good at all at hiding a turnip.",
+    "podge_8_08": "No! It'd finish her. She stands out there and says, 'Podge'll know.'",
+    "podge_8_09": "So I say something. I say it's got body.",
+    "podge_8_10": "Here. You'd better have the spoon. It's no use to me, I only hold it.",
+    "podge_8_11": "It's the left one with the salt in, Podge.",
+    "podge_8_12": "I've been putting it right behind your back for a year. Where did you think all the pepper went?",
+    "podge_8_13": "A year?",
+    "podge_8_14": "I thought you didn't want me to know. Two soups, and hurry up.",
+    "podge_8_15": "I did think I'd got better.",
+    "podge_10_01": "It's all right! It's out! It was a pie!",
+    "podge_10_02": "I sat down for a minute. I was thinking about a pie, and I forgot about the pie.",
+    "podge_10_03": "Look at that. You could roof with it.",
+    "podge_10_04": "That's horrible.",
+    "podge_10_05": "That's HORRIBLE!",
+    "podge_10_06": "Here! Taste that! It's like a boot in a chimney!",
+    "podge_10_ans1": "It is the worst thing I ever ate.",
+    "podge_10_ans2": "Can you taste it?",
+    "podge_10_07": "Isn't it? Isn't it dreadful? It's bitter, and then it's worse!",
+    "podge_10_08": "At the back! Only at the back there, like somebody knocking!",
+    "podge_10_09": "Hattie! HATTIE! Come and eat this!",
+    "podge_10_10": "What is it? Is it the thumb?",
+    "podge_10_11": "Eat that.",
+    "podge_10_12": "Podge, that is the worst thing you've ever made.",
+    "podge_10_13": "I KNOW!",
+    "podge_10_14": "It's the smoke.",
+    "podge_10_15": "This is the string I tie the joint up with. A clean bit. You wear it. You've eaten everything I ever pointed at you.",
+    "podge_10_16": "Who wants the corner?",
+    "podge_10_17": "What does it need?",
+    "podge_10_18": "Not a thing."
   },
   "events": [
     {
@@ -56,63 +100,174 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "square_entry"
+          "who": "podge",
+          "mark": "square_at_69_71"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
         },
         {
           "cmd": "place",
+          "who": "tilda",
+          "mark": "square_at_77_70"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "right"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "square_at_65_77"
+        },
+        {
+          "cmd": "put",
+          "prop": "k1",
+          "kind": "crate",
+          "at": "square_centre",
+          "dx": -48,
+          "dy": -16
+        },
+        {
+          "cmd": "put",
+          "prop": "g1",
+          "kind": "jamjar",
+          "at": "square_centre",
+          "dx": -48,
+          "dy": -16,
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "k2",
+          "kind": "crate",
+          "at": "square_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "put",
+          "prop": "g2",
+          "kind": "cheese",
+          "at": "square_centre",
+          "dy": -16,
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "k3",
+          "kind": "crate",
+          "at": "square_centre",
+          "dx": 48,
+          "dy": -16
+        },
+        {
+          "cmd": "put",
+          "prop": "g3",
+          "kind": "pot",
+          "at": "square_centre",
+          "dx": 48,
+          "dy": -16,
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "sp",
+          "kind": "spoon",
+          "at": "square_centre",
+          "dx": -48
+        },
+        {
+          "cmd": "carry",
           "who": "podge",
-          "mark": "square_centre"
+          "prop": "sp",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "pan",
+          "to": "square_at_71_71",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "podge"
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_65_77_to_70_73_by_70_77"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_2_a"
+          "line": "podge_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "podge",
-          "emote": "smile"
+          "path": "square_from_69_71_to_70_72_by_70_71"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_2_b"
+          "line": "podge_2_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "podge_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "podge_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_2_r1"
+          "line": "podge_2_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "podge",
-          "speed": 1.5
+          "line": "podge_2_04"
         },
         {
           "cmd": "jump",
@@ -120,21 +275,82 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_2_r2"
+          "line": "podge_2_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "podge",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "square_from_70_72_to_72_71_by_70_71"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_70_73_to_72_72_by_72_73"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_2_c"
+          "line": "podge_2_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_2_08"
         },
         {
           "cmd": "give",
@@ -146,7 +362,69 @@
           "flag": "podge-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "square_from_72_71_to_75_71"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "podge_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_2_11"
         },
         {
           "cmd": "end"
@@ -172,63 +450,114 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "square_entry"
+          "who": "podge",
+          "mark": "square_at_72_71"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "down"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "square_at_65_77"
+        },
+        {
+          "cmd": "put",
+          "prop": "k2",
+          "kind": "crate",
+          "at": "square_centre",
+          "dx": 20
+        },
+        {
+          "cmd": "put",
+          "prop": "pt",
+          "kind": "pot",
+          "at": "square_centre",
+          "dx": 20,
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "sp",
+          "kind": "spoon",
+          "at": "square_centre"
+        },
+        {
+          "cmd": "carry",
           "who": "podge",
-          "mark": "square_centre"
+          "prop": "sp",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "pan",
+          "to": "square_at_72_71",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "podge"
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_65_77_to_72_73_by_70_77_70_73"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_4_a"
+          "line": "podge_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "podge",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_72_73_to_72_72"
         },
         {
-          "cmd": "say",
-          "who": "podge",
-          "line": "podge_4_b"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "podge_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "podge_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_4_r1"
+          "line": "podge_4_02"
         },
         {
-          "cmd": "rise",
+          "cmd": "pose",
           "who": "podge",
-          "speed": 1.5
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
         },
         {
           "cmd": "jump",
@@ -236,21 +565,96 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_4_r2"
+          "line": "podge_4_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_4_04"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "podge",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_4_c"
+          "line": "podge_4_05"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "rub"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_4_06"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_4_07"
         },
         {
           "cmd": "give",
@@ -261,7 +665,97 @@
           "flag": "podge-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "square_at_79_73"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "square_from_79_73_to_75_73",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_4_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "square_from_75_73_to_74_72_by_74_73"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "podge_4_09"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_4_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "square_from_72_71_to_68_70_by_72_70",
+          "ms": 200
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "square_from_74_72_to_73_72_by_74_73_73_73"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "podge_4_11"
         },
         {
           "cmd": "end"
@@ -284,63 +778,165 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "podge",
+          "mark": "at_29_17"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "podge",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_20_19"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_28_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "podge"
+          "cmd": "put",
+          "prop": "pt",
+          "kind": "pot",
+          "at": "centre",
+          "dx": 144,
+          "dy": -48,
+          "up": 20
+        },
+        {
+          "cmd": "put",
+          "prop": "sp",
+          "kind": "spoon",
+          "at": "centre",
+          "dx": 144,
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "podge",
+          "prop": "sp",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_20_19_to_27_17_by_25_19_25_17"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_6_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "podge",
-          "emote": "smile"
+          "line": "podge_6_01"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_6_b"
+          "line": "podge_6_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_27_17_to_28_17"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_6_03"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_6_04"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_6_05"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "podge_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "podge_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_6_r1"
+          "line": "podge_6_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "podge",
-          "speed": 1.5
+          "line": "podge_6_07"
         },
         {
           "cmd": "jump",
@@ -348,21 +944,73 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_6_r2"
+          "line": "podge_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_6_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "podge",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_6_c"
+          "line": "podge_6_10"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_6_11"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.done"
+        },
+        {
+          "cmd": "put",
+          "prop": "b",
+          "kind": "bowl",
+          "at": "centre",
+          "dx": 128,
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "b",
+          "dx": 5,
+          "dy": -7
         },
         {
           "cmd": "give",
@@ -374,7 +1022,46 @@
           "flag": "podge-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_6_12"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_6_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_6_14"
         },
         {
           "cmd": "end"
@@ -397,63 +1084,156 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "podge",
+          "mark": "at_27_17"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "podge",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_20_19"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_28_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "podge"
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "bowl",
+          "at": "centre",
+          "dx": 100,
+          "dy": -48,
+          "up": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "bowl",
+          "at": "centre",
+          "dx": 124,
+          "dy": -48,
+          "up": 16
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_20_19_to_28_17_by_25_19_28_19"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_8_a"
+          "line": "podge_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "podge",
-          "emote": "smile"
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_8_b"
+          "line": "podge_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_8_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_8_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "podge_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "podge_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_8_r1"
+          "line": "podge_8_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "podge",
-          "speed": 1.5
+          "line": "podge_8_07"
         },
         {
           "cmd": "jump",
@@ -461,21 +1241,35 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_8_r2"
+          "line": "podge_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_8_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "podge",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_8_c"
+          "line": "podge_8_10"
         },
         {
           "cmd": "give",
@@ -486,7 +1280,95 @@
           "flag": "podge-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_22_18"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_22_18_to_26_17_by_25_18_25_17",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "podge_8_11"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "podge"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "podge_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "podge_8_14"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_26_17_to_22_18_by_25_17_25_18",
+          "ms": 170
+        },
+        {
+          "cmd": "hide",
+          "who": "hattie"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_8_15"
         },
         {
           "cmd": "end"
@@ -509,63 +1391,202 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "podge",
+          "mark": "at_29_17"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "podge",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_20_19"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_28_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "podge"
+          "cmd": "put",
+          "prop": "pt",
+          "kind": "burnt",
+          "at": "centre",
+          "dx": 144,
+          "dy": -48,
+          "up": 20
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "shake",
+          "ms": 150
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_20_19_to_27_17_by_25_19_25_17",
+          "ms": 110
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_10_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "podge",
-          "emote": "smile"
+          "line": "podge_10_01"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_10_b"
+          "line": "podge_10_02"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "put",
+          "prop": "pt",
+          "kind": "burnt",
+          "at": "centre",
+          "dx": 128,
+          "dy": -48,
+          "up": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "from_29_17_to_28_17"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2100
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_10_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_10_05"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_10_06"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "podge_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "podge_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_10_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "podge",
-          "speed": 1.5
+          "line": "podge_10_07"
         },
         {
           "cmd": "jump",
@@ -573,21 +1594,109 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_10_r2"
+          "line": "podge_10_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "podge",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "podge",
-          "line": "podge_10_c"
+          "line": "podge_10_09"
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_22_18"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_22_18_to_26_17_by_25_18_25_17",
+          "ms": 100
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "podge_10_10"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_10_11"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "podge_10_12"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_10_13"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "podge_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_10_15"
         },
         {
           "cmd": "give",
@@ -598,7 +1707,51 @@
           "flag": "podge-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_10_16"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "bow"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "podge_10_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "podge_10_18"
         },
         {
           "cmd": "end"
