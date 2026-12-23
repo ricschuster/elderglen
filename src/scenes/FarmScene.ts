@@ -359,6 +359,7 @@ import {
   nextTurn,
 } from "../core/furniture";
 import { hatById } from "../core/hats";
+import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { greenhouseHolds } from "../core/greenhouse";
 import { houseHolds, houseSpouse, isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
@@ -2712,7 +2713,12 @@ export class FarmScene extends Phaser.Scene {
       Number(this.bodyName.split("-")[1] ?? 0),
       playerBody(),
     );
-    if (this.hat.frame.texture.key !== cell.key) this.hat.setTexture(cell.key);
+    // A gift ribbon is the straw hat with its band recoloured, so it takes no tint.
+    const ribbon = isGiftRibbon(def.id);
+    const key = ribbon
+      ? ribbonHatKey(this, def.id, def.color, cell.key)
+      : cell.key;
+    if (this.hat.frame.texture.key !== key) this.hat.setTexture(key);
     this.hat.setFlipX(cell.flip);
     if (this.hatTint.id !== def.id)
       this.hatTint = {
@@ -2720,7 +2726,7 @@ export class FarmScene extends Phaser.Scene {
         color: Phaser.Display.Color.HexStringToColor(def.color).color,
       };
     this.hat
-      .setTint(this.hatTint.color)
+      .setTint(ribbon ? 0xffffff : this.hatTint.color)
       .setPosition(this.player.x, this.player.y);
   }
 

@@ -83,6 +83,8 @@ export interface RowButton {
 export interface Row {
   label: string;
   detail?: string;
+  /** A texture drawn at the left of the row, before the label. */
+  icon?: string;
   /** A dim row is shown but cannot be acted on. */
   dim?: boolean;
   buttons: RowButton[];
@@ -348,8 +350,17 @@ export class Menu {
             .setStrokeStyle(4, COLOR.gold),
         );
       const alpha = row.dim ? 0.45 : 1;
+      // An icon takes a square at the left, at twice its 16 px.
+      const iconW = row.icon ? 40 : 0;
+      if (row.icon)
+        this.objects.push(
+          this.scene.add
+            .image(x + 28, ry + this.rowH / 2 - 2, row.icon)
+            .setDisplaySize(32, 32)
+            .setAlpha(alpha),
+        );
       const label = this.scene.add
-        .text(x + 12, ry + this.rowH / 2 - 2, row.label, TEXT.body)
+        .text(x + 12 + iconW, ry + this.rowH / 2 - 2, row.label, TEXT.body)
         .setOrigin(0, 0.5)
         .setAlpha(alpha);
       this.objects.push(label);
@@ -362,7 +373,10 @@ export class Menu {
               align: "right",
               // Wrap into the room between the label and the buttons, not over the label.
               wordWrap: {
-                width: Math.max(120, detailX - (x + 12 + label.width) - 24),
+                width: Math.max(
+                  120,
+                  detailX - (x + 12 + iconW + label.width) - 24,
+                ),
               },
             })
             .setOrigin(1, 0.5)
