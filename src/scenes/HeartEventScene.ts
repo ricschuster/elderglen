@@ -1122,6 +1122,8 @@ export class HeartEventScene extends Phaser.Scene {
   private pose(who: string, pose: string, next: () => void): void {
     const a = this.actor(who);
     this.undoPose(a);
+    // Up in a tree a pose is done on the branch, not on the ground.
+    const base = a.baseY - a.lift;
     const u = this.unit();
     const lean = a.box.flipX || a.dir === "left" ? -1 : 1;
     const run = (props: object, ms: number, extra: object = {}): void => {
@@ -1137,19 +1139,19 @@ export class HeartEventScene extends Phaser.Scene {
     };
     switch (pose) {
       case "sit":
-        return run({ y: a.baseY + 3 * u }, 250);
+        return run({ y: base + 3 * u }, 250);
       case "slump":
-        return run({ y: a.baseY + 2 * u, angle: 14 * lean }, 400);
+        return run({ y: base + 2 * u, angle: 14 * lean }, 400);
       case "rub":
         return run({ x: a.box.x + 2 * u }, 110, { yoyo: true, repeat: 3 });
       case "lie":
-        return run({ y: a.baseY - 4 * u, angle: -90 }, 350);
+        return run({ y: base - 4 * u, angle: -90 }, 350);
       case "bow":
         return run({ angle: 28 * lean }, 300, { yoyo: true, hold: 350 });
       case "surprise":
-        return run({ y: a.baseY - 6 * u }, 140, { yoyo: true, repeat: 1 });
+        return run({ y: base - 6 * u }, 140, { yoyo: true, repeat: 1 });
       case "laugh":
-        return run({ y: a.baseY - 3 * u }, 100, { yoyo: true, repeat: 3 });
+        return run({ y: base - 3 * u }, 100, { yoyo: true, repeat: 3 });
       default:
         return next();
     }
