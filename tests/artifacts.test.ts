@@ -11,6 +11,7 @@ import {
   SPOTS_WINTER,
 } from "../src/core/artifacts";
 import { areasEndDay, enterArea, areaOf } from "../src/core/areas";
+import { BUNDLES } from "../src/core/bundles";
 import { itemById } from "../src/core/items";
 import { newGame } from "../src/core/save";
 import { useHeld } from "../src/core/tools";
@@ -30,13 +31,18 @@ describe("artifact data (note 69)", () => {
     for (const a of ARTIFACTS)
       expect(itemById(a.id)?.sellPrice).toBeGreaterThan(0);
   });
-  it("gives each area 3 to 5 finds at 0.5 to 3 percent", () => {
+  it("gives each area 3 to 5 finds at 0.5 to 3 percent, the Storyteller's four at up to 8", () => {
+    const story = new Set(
+      BUNDLES.find((b) => b.id === "storytellers")!.items.map((i) => i.id),
+    );
     for (const area of ARTIFACT_AREAS) {
       const t = areaTable(area);
       expect(t.length).toBeGreaterThanOrEqual(3);
       expect(t.length).toBeLessThanOrEqual(5);
       for (const e of t) expect(e.chance).toBeGreaterThanOrEqual(0.005);
-      for (const e of t) expect(e.chance).toBeLessThanOrEqual(0.03);
+      // The Storyteller's bundle needs its four, so they turn up more (note 16, 2026-12-22).
+      for (const e of t)
+        expect(e.chance).toBeLessThanOrEqual(story.has(e.id) ? 0.08 : 0.03);
     }
   });
   it("includes bundle 26's four old things", () => {

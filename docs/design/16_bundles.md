@@ -659,6 +659,30 @@ the bot's day changed, not traced.
 - Options 2 (rare fish weight), 4 (`required: 5`) and 6 (wool) stay proposals, none applied. With
   pots working, Trap Catch finishes in 14 of 20 expert runs, so option 4 looks unnecessary.
 
+## Last Seat numbers and pacing, settled (2026-12-22, #181)
+
+Rulings by Claude in the ring 1 run (note 143, ruling 4). All numbers stay tunable after play.
+
+**Measured first:** `npm run sim`, today's build. Expert, 12 runs of 168 days: the Last Seat opens in 2 of 12 runs,
+median day 134; the target is about day 168. Expert and intermediate, 8 runs each of 336 days: 2 of 8 and 0 of 8. More
+time did not help, so the unfinished bundles were traced (`trace.ts`, 6 expert runs of 224 days).
+
+- **Storyteller's was short through the game itself.** The old things came from 2 to 3 percent of dug spots. A player
+  who digs every Forest spot needed a median of 29 days for two of them, and 115 days in the worst 1 of 100. **Changed:**
+  seed packet 8, pressed flower 7, faded ribbon 6 (Forest) and carved bead 7 percent (Secret Woods). Median 10 days,
+  worst 1 of 100 40 days. The pressed flower also serves the Remembrance stew (note 113). Considered: a sure find after
+  so many spots (a hidden rule), and fewer slots (2 of 5; the bundle would then need no digging at all).
+- **Lamplighter's and the Harvest Feast are short through the bot.** It makes no oil or candles for the first and hardly
+  saves goods for the second. A standing lamp is in the carpenter's stock on 16 of 336 days, and is one of three ways.
+- **The Last Seat quantities stay** (100 wood, 100 stone, 30 bars in two bundles, 15 cloth, and the feast and fish
+  slots). Each good is one that an earlier bundle already asked for, in amounts a year 2 farm makes in a few weeks. The
+  bridge has no cost of its own: The Long Road is the bridge.
+- **Dropped:** a heavier rare fish weight, Trap Catch at 5 and the wool change. Those bundles finish in 11 or 12 of 12
+  expert runs.
+
+**Not proven by the sim:** that a run finishes the Last Seat itself. The bundle sweep and the ring 1 proof (note 143,
+block F) show that each one can be filled.
+
 ## Room rewards that did nothing (owner, 2026-11-12, #871)
 
 - **Guests' Board:** +500 friendship with everyone met (Stardew, recalled, the saved

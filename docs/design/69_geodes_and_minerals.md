@@ -125,7 +125,8 @@ unless it says Stardew's.
 - **Dig.** The hoe on a spot removes it and rolls the area's table. A spot is never empty:
   if no artifact rolls it gives a small common find (clay, seed packet, stone, as Stardew
   gives a seed or resource, unchecked).
-- **Tables.** Per area, 3 to 5 artifacts each, shares from 0.5 to 3 percent (Stardew's
+- **Tables.** Since 2026-12-22 the Storyteller's four finds have shares of 6 to 8 percent (note 16, #181).
+  Per area, 3 to 5 artifacts each, shares from 0.5 to 3 percent (Stardew's
   page lists per-spot chances in that range). Areas: Forest, Secret Woods, Delta, Mountain,
   Cove. Mine finds come from the dirt rule below, creatures and geodes.
 - **Mine dirt.** Tilling a diggable mine tile has a small chance of an artifact, by band
