@@ -16,6 +16,8 @@ import {
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+// Listen from the start: the first file chooser is missed when the listener is added right before the click.
+p.on("filechooser", () => {});
 const keys = () =>
   p.evaluate(() =>
     Object.keys(localStorage)
@@ -146,7 +148,6 @@ else {
     // Import into the first empty slot (slot 2).
     const imp = (await optTexts()).find((t) => t.startsWith("Import@"));
     const [ix, iy] = imp.split("@")[1].split(",").map(Number);
-    await sleepMs(1000); // a click right after the export is not taken
     const fc = p.waitForEvent("filechooser", { timeout: 5000 });
     await p.mouse.click(ix, iy);
     await (await fc).setFiles(path);
