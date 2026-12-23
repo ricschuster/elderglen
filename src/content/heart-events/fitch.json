@@ -1,40 +1,88 @@
 {
   "lines": {
-    "fitch_2_a": "PLACEHOLDER TEXT. Wants to trade a shiny find.",
-    "fitch_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "fitch_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "fitch_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "fitch_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "fitch_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "fitch_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "fitch_6_a": "PLACEHOLDER TEXT. Proud of a hoard, hides one thing for the player.",
-    "fitch_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "fitch_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "fitch_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "fitch_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "fitch_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "fitch_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "fitch_4_a": "PLACEHOLDER TEXT. Fitch, scene for 4 hearts. The story comes with the voice sheet.",
-    "fitch_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "fitch_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "fitch_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "fitch_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "fitch_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "fitch_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "fitch_8_a": "PLACEHOLDER TEXT. Fitch, scene for 8 hearts. The story comes with the voice sheet.",
-    "fitch_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "fitch_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "fitch_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "fitch_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "fitch_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "fitch_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "fitch_10_a": "PLACEHOLDER TEXT. Fitch, scene for 10 hearts. The story comes with the voice sheet.",
-    "fitch_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "fitch_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "fitch_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "fitch_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "fitch_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "fitch_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "fitch_2_01": "Stop! You're standing on it.",
+    "fitch_2_02": "What would you give for it?",
+    "fitch_2_ans1": "What is it?",
+    "fitch_2_ans2": "I have a pebble.",
+    "fitch_2_03": "It's a thing.",
+    "fitch_2_04": "It's got four holes. They're for looking through. It's very old.",
+    "fitch_2_05": "Is it from far away?",
+    "fitch_2_06": "Everything's from far away, if you go far enough away. All right.",
+    "fitch_2_07": "Hold out your hand. Now I hold out mine. You have to let go at the same time or it's stealing.",
+    "fitch_2_08": "That's a trade. You can't have it back. Nobody can.",
+    "fitch_2_09": "There's an apple as well. That was in case you cried.",
+    "fitch_2_10": "Can I hold it?",
+    "fitch_2_11": "It's still yours. I'm only looking after it.",
+    "fitch_2_12": "Till I'm big!",
+    "fitch_4_01": "We're open! We've been open since the big cloud.",
+    "fitch_4_02": "Good morning. This is my shop. It's one egg wide.",
+    "fitch_4_ans1": "I will take the egg.",
+    "fitch_4_ans2": "What do you sell?",
+    "fitch_4_03": "You can't have the egg! Then it's a box.",
+    "fitch_4_04": "I'd have to shut.",
+    "fitch_4_05": "Looking. It's one for a look and two for a long look.",
+    "fitch_4_06": "That was a long look.",
+    "fitch_4_07": "I do dinners as well. It's my dinner. It's got green in it. Dorrie thinks I can't tell.",
+    "fitch_4_08": "If you eat the green, I'll tell you how it's made.",
+    "fitch_4_09": "Apple, and then kale, and then you say 'what kale?' That's how it's made.",
+    "fitch_4_10": "What have we here? How much is the egg?",
+    "fitch_4_11": "Nine.",
+    "fitch_4_12": "That's my egg. It was in my basket this morning.",
+    "fitch_4_13": "It's come down from ten.",
+    "fitch_4_14": "I'll give you six.",
+    "fitch_4_15": "It's my last one.",
+    "fitch_6_01": "You can see it. But you have to walk like me, so there's only one lot of feet.",
+    "fitch_6_02": "That's a giant's tooth. That's what a mouse has for a hat. That's gold.",
+    "fitch_6_ans1": "That is a button.",
+    "fitch_6_ans2": "Which one is the best?",
+    "fitch_6_03": "No it isn't.",
+    "fitch_6_04": "It's a shield. It's for somebody small.",
+    "fitch_6_05": "You don't ask that. They're all listening.",
+    "fitch_6_06": "There's one hid for you. By itself. I did it so well.",
+    "fitch_6_07": "Not there.",
+    "fitch_6_08": "Nor there.",
+    "fitch_6_09": "Here! It was where I put it!",
+    "fitch_6_10": "I hid it the day you came. I didn't know what you were like yet. If you'd been horrible I'd have kept it.",
+    "fitch_6_11": "It's Cuthbert. Stand on that one. Look like a person.",
+    "fitch_6_12": "Good afternoon. Has one got moles?",
+    "fitch_6_13": "Yes.",
+    "fitch_8_01": "Do you know what's round, and heavy, and Odette needs it at six?",
+    "fitch_8_02": "It's the pound off the scales.",
+    "fitch_8_03": "I traded it. Pim had a frog.",
+    "fitch_8_04": "The frog's gone home.",
+    "fitch_8_ans1": "You could tell Odette.",
+    "fitch_8_ans2": "We will get it back.",
+    "fitch_8_05": "She'll say 'I see.' That's all she says.",
+    "fitch_8_06": "I'd sooner have the frog cross with me.",
+    "fitch_8_07": "You can't get a thing back. I made that rule.",
+    "fitch_8_08": "I didn't know it was for me as well.",
+    "fitch_8_09": "You can't have it, I'm using it! It squashes things!",
+    "fitch_8_10": "I'll trade you.",
+    "fitch_8_11": "That's a button.",
+    "fitch_8_12": "Then this too. And this.",
+    "fitch_8_13": "All of it?",
+    "fitch_8_14": "All of it.",
+    "fitch_8_15": "There's one thing. It was in the other pocket, so it wasn't in it. You have it, or I'll only trade it.",
+    "fitch_8_16": "Has anybody seen my pound? I've sold flour by guess since noon.",
+    "fitch_8_17": "I see.",
+    "fitch_8_18": "What did you give for it?",
+    "fitch_8_19": "Everything.",
+    "fitch_8_20": "That's too much. You want to start lower.",
+    "fitch_10_01": "I'm going to give you a thing.",
+    "fitch_10_02": "You don't give me anything. That's how it's different. I've not done one before.",
+    "fitch_10_ans1": "Thank you.",
+    "fitch_10_ans2": "What would you like for it?",
+    "fitch_10_03": "I've not let go yet!",
+    "fitch_10_04": "You have to wait for that.",
+    "fitch_10_05": "Nothing!",
+    "fitch_10_06": "Don't ask me that. I can think of six things.",
+    "fitch_10_07": "I'm just showing it the green.",
+    "fitch_10_08": "It's the ribbon off a parcel. It came on the cart, and it had my name on, and it wasn't for the shop. It was the first one ever.",
+    "fitch_10_09": "There were socks in it. I'm not sorry about the socks.",
+    "fitch_10_10": "Hold out your hand. You have to pull a bit.",
+    "fitch_10_11": "My pocket's gone quiet.",
+    "fitch_10_12": "It feels horrible. Is it meant to?",
+    "fitch_10_13": "How long till I don't want it back?"
   },
   "events": [
     {
@@ -56,63 +104,131 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "fitch",
+          "mark": "green_at_80_90"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "fitch",
-          "mark": "green_centre"
+          "who": "player",
+          "mark": "green_at_88_90"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_81_89",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "fitch"
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_80_90_to_78_90"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_88_90_to_82_90"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_2_a"
+          "line": "fitch_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_82_90_to_84_90"
+        },
+        {
+          "cmd": "walk",
           "who": "fitch",
-          "emote": "smile"
+          "path": "green_from_78_90_to_82_90"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "put",
+          "prop": "it",
+          "kind": "shiny",
+          "at": "green_centre",
+          "dx": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "fitch",
+          "prop": "it",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_2_b"
+          "line": "fitch_2_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "fitch_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "fitch_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_2_r1"
+          "line": "fitch_2_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
           "who": "fitch",
-          "speed": 1.5
+          "line": "fitch_2_04"
         },
         {
           "cmd": "jump",
@@ -120,21 +236,62 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_2_r2"
+          "line": "fitch_2_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_2_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "fitch",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_82_90_to_83_90"
+        },
+        {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_2_c"
+          "line": "fitch_2_07"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "it",
+          "dx": -5,
+          "dy": -7
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_2_08"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_2_09"
         },
         {
           "cmd": "give",
@@ -146,7 +303,68 @@
           "flag": "fitch-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_83_90_to_78_90"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_78_90_to_83_90",
+          "ms": 330
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "carry",
+          "who": "fitch",
+          "prop": "it",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_2_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_83_90_to_78_86_by_78_90",
+          "ms": 110
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_2_12"
         },
         {
           "cmd": "end"
@@ -172,63 +390,92 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "fitch",
+          "mark": "green_at_80_88"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "fitch",
-          "mark": "green_centre"
+          "who": "player",
+          "mark": "green_at_88_90"
+        },
+        {
+          "cmd": "put",
+          "prop": "shop",
+          "kind": "crate",
+          "at": "green_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "put",
+          "prop": "egg",
+          "kind": "egg",
+          "at": "green_centre",
+          "dy": -27
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_81_89",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "fitch"
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_4_01"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_88_90_to_80_90"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_4_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "fitch",
-          "emote": "smile"
-        },
-        {
-          "cmd": "say",
-          "who": "fitch",
-          "line": "fitch_4_b"
+          "line": "fitch_4_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "fitch_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "fitch_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_4_r1"
+          "line": "fitch_4_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "fitch",
-          "speed": 1.5
+          "line": "fitch_4_04"
         },
         {
           "cmd": "jump",
@@ -236,21 +483,76 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_4_r2"
+          "line": "fitch_4_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_4_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "fitch",
+          "speed": 1.5
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "lunch",
+          "kind": "plate",
+          "at": "green_centre",
+          "dx": -9,
+          "dy": -27
+        },
+        {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_4_c"
+          "line": "fitch_4_07"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_4_08"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_4_09"
         },
         {
           "cmd": "give",
@@ -261,7 +563,76 @@
           "flag": "fitch-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "lunch"
+        },
+        {
+          "cmd": "place",
+          "who": "odette",
+          "mark": "green_at_71_90"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "green_from_71_90_to_78_89_by_78_90",
+          "ms": 150
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "odette"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "fitch_4_10"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_4_11"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "fitch_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_4_13"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "fitch_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_4_15"
         },
         {
           "cmd": "end"
@@ -287,63 +658,133 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "fitch",
+          "mark": "green_at_82_88"
         },
         {
           "cmd": "place",
-          "who": "fitch",
-          "mark": "green_centre"
+          "who": "player",
+          "mark": "green_at_87_88"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_89",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "fitch"
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_6_01"
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_82_88_to_80_91_by_82_91",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_87_88_to_82_90_by_82_88",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "h1",
+          "kind": "earth",
+          "at": "green_centre",
+          "dx": -16,
+          "dy": 18
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "t0",
+          "kind": "shiny",
+          "at": "green_centre",
+          "dx": -32,
+          "dy": 32
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "put",
+          "prop": "t1",
+          "kind": "spoon",
+          "at": "green_centre",
+          "dx": -24,
+          "dy": 32
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "put",
+          "prop": "t2",
+          "kind": "acorncap",
+          "at": "green_centre",
+          "dx": -4,
+          "dy": 32
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_6_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "fitch",
-          "emote": "smile"
-        },
-        {
-          "cmd": "say",
-          "who": "fitch",
-          "line": "fitch_6_b"
+          "line": "fitch_6_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "fitch_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "fitch_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_6_r1"
+          "line": "fitch_6_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "fitch",
-          "speed": 1.5
+          "line": "fitch_6_04"
         },
         {
           "cmd": "jump",
@@ -351,21 +792,171 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_6_r2"
+          "line": "fitch_6_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "fitch",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_6_c"
+          "line": "fitch_6_06"
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_80_91_to_77_89_by_80_89"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "h2",
+          "kind": "earth",
+          "at": "green_centre",
+          "dx": -48,
+          "dy": 2
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_6_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_77_89_to_75_89"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "h3",
+          "kind": "earth",
+          "at": "green_centre",
+          "dx": -80,
+          "dy": 2
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "put",
+          "prop": "h4",
+          "kind": "earth",
+          "at": "green_centre",
+          "dx": -64,
+          "dy": -32
+        },
+        {
+          "cmd": "put",
+          "prop": "h5",
+          "kind": "earth",
+          "at": "green_centre",
+          "dx": -12,
+          "dy": -32
+        },
+        {
+          "cmd": "put",
+          "prop": "h6",
+          "kind": "earth",
+          "at": "green_centre",
+          "dx": -32
+        },
+        {
+          "cmd": "put",
+          "prop": "h7",
+          "kind": "earth",
+          "at": "green_centre",
+          "dx": 19,
+          "dy": -32
+        },
+        {
+          "cmd": "place",
+          "who": "fitch",
+          "mark": "green_at_80_90"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_6_09"
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_80_90_to_81_90"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_6_10"
         },
         {
           "cmd": "give",
@@ -377,7 +968,78 @@
           "flag": "fitch-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "green_at_71_86"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_6_11"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "green_from_82_90_to_81_88_by_82_89_81_89",
+              "ms": 110
+            },
+            {
+              "cmd": "walk",
+              "who": "fitch",
+              "path": "green_from_81_90_to_79_91_by_81_91",
+              "ms": 110
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "green_from_71_86_to_77_86"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "fitch_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_6_13"
         },
         {
           "cmd": "end"
@@ -403,63 +1065,96 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "fitch",
+          "mark": "green_at_80_90"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "fitch",
-          "mark": "green_centre"
+          "who": "player",
+          "mark": "green_at_88_90"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_89",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "fitch"
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "slump"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_88_90_to_82_90"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_8_a"
+          "line": "fitch_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "fitch",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_8_b"
+          "line": "fitch_8_02"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_8_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "fitch_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "fitch_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_8_r1"
+          "line": "fitch_8_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "fitch",
-          "speed": 1.5
+          "line": "fitch_8_06"
         },
         {
           "cmd": "jump",
@@ -467,21 +1162,231 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_8_r2"
+          "line": "fitch_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_8_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "fitch",
+          "speed": 1.5
+        },
+        {
+          "cmd": "place",
+          "who": "pim",
+          "mark": "green_at_71_88"
+        },
+        {
+          "cmd": "walk",
+          "who": "pim",
+          "path": "green_from_71_88_to_77_90_by_77_88",
+          "ms": 110
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "w",
+          "kind": "doorstop",
+          "at": "green_centre",
+          "dx": -48
+        },
+        {
+          "cmd": "carry",
+          "who": "pim",
+          "prop": "w",
+          "dx": 5,
+          "dy": -6
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "fitch_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_8_c"
+          "line": "fitch_8_10"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "a",
+          "kind": "shiny",
+          "at": "green_centre",
+          "dx": -16,
+          "dy": 12
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "fitch_8_11"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_8_12"
+        },
+        {
+          "cmd": "put",
+          "prop": "z0",
+          "kind": "spoon",
+          "at": "green_centre",
+          "dx": -8,
+          "dy": 12
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
+        },
+        {
+          "cmd": "put",
+          "prop": "z1",
+          "kind": "acorncap",
+          "at": "green_centre",
+          "dx": 2,
+          "dy": 12
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
+        },
+        {
+          "cmd": "put",
+          "prop": "z2",
+          "kind": "shiny",
+          "at": "green_centre",
+          "dx": 9,
+          "dy": 12
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
+        },
+        {
+          "cmd": "put",
+          "prop": "z3",
+          "kind": "egg",
+          "at": "green_centre",
+          "dx": 18,
+          "dy": 12
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "fitch_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_8_14"
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "remove",
+          "prop": "a"
+        },
+        {
+          "cmd": "remove",
+          "prop": "z0"
+        },
+        {
+          "cmd": "remove",
+          "prop": "z1"
+        },
+        {
+          "cmd": "remove",
+          "prop": "z2"
+        },
+        {
+          "cmd": "remove",
+          "prop": "z3"
+        },
+        {
+          "cmd": "hide",
+          "who": "pim"
+        },
+        {
+          "cmd": "carry",
+          "who": "fitch",
+          "prop": "w",
+          "dx": 5,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_8_15"
         },
         {
           "cmd": "give",
@@ -492,7 +1397,64 @@
           "flag": "fitch-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "place",
+          "who": "odette",
+          "mark": "green_at_71_90"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "green_from_71_90_to_78_90",
+          "ms": 150
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "fitch_8_16"
+        },
+        {
+          "cmd": "carry",
+          "who": "odette",
+          "prop": "w",
+          "dx": 5,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "fitch_8_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "fitch_8_18"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_8_19"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "fitch_8_20"
         },
         {
           "cmd": "end"
@@ -518,63 +1480,90 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "fitch",
+          "mark": "green_at_80_90"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "fitch",
-          "mark": "green_centre"
+          "who": "player",
+          "mark": "green_at_88_90"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_81_89",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "fitch"
+          "cmd": "put",
+          "prop": "g",
+          "kind": "ribbon",
+          "at": "green_centre"
+        },
+        {
+          "cmd": "carry",
+          "who": "fitch",
+          "prop": "g",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_88_90_to_82_90"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_10_a"
+          "line": "fitch_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "fitch",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_10_b"
+          "line": "fitch_10_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "fitch_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "fitch_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_10_r1"
+          "line": "fitch_10_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
           "who": "fitch",
-          "speed": 1.5
+          "line": "fitch_10_04"
         },
         {
           "cmd": "jump",
@@ -582,21 +1571,105 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_10_r2"
+          "line": "fitch_10_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_10_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "fitch",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_80_90_to_81_90"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_81_90_to_79_90"
+        },
+        {
           "cmd": "say",
           "who": "fitch",
-          "line": "fitch_10_c"
+          "line": "fitch_10_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_79_90_to_79_90_by_79_86_76_86_76_90",
+          "ms": 170
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_79_90_to_81_90"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_10_08"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_10_10"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "rub"
+        },
+        {
+          "cmd": "remove",
+          "prop": "g"
         },
         {
           "cmd": "give",
@@ -607,7 +1680,59 @@
           "flag": "fitch-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_82_90_to_80_91_by_82_91"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "fitch_10_13"
         },
         {
           "cmd": "end"
