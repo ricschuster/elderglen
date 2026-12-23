@@ -475,11 +475,12 @@
           "who": "marl",
           "pose": "sit"
         },
+        { "cmd": "remove", "prop": "doorstop" },
         {
           "cmd": "put",
-          "prop": "doorstop",
-          "kind": "doorstop",
-          "xy": [1816, 977]
+          "prop": "keystone",
+          "kind": "keystone",
+          "xy": [1809, 964]
         },
         {
           "cmd": "sfx",

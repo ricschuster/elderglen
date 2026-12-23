@@ -191,6 +191,8 @@ export class HeartEventScene extends Phaser.Scene {
   create(): void {
     audio.sfx("event.start");
     this.buildStage();
+    // The stage covers the whole screen, so the paused farm under it need not be drawn.
+    if (this.cam) this.scene.setVisible(false, "farm");
     this.events.once("shutdown", () => this.endStage());
     // The UI sits on the menu camera (main), the map and the people on the stage camera.
     // The farm stays paused beneath, so its clock does not tick and nothing of it moves.
@@ -1206,6 +1208,7 @@ export class HeartEventScene extends Phaser.Scene {
     this.cam = undefined;
     this.releaseArt?.();
     this.releaseArt = undefined;
+    this.scene.setVisible(true, "farm");
   }
 
   private close(): void {

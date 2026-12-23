@@ -85,7 +85,7 @@ export interface Spot {
   y: number;
 }
 
-export const NOTE_STONE: Spot = { map: "secret-woods", x: 38, y: 10 };
+export const NOTE_STONE: Spot = { map: "secret-woods", x: 36, y: 12 };
 export const ROAD_BOARD: Spot = { map: "hearthwell", x: 101, y: 59 };
 
 interface Drop extends Spot {
@@ -224,7 +224,13 @@ export const boardChalk = (g: GameState): string =>
 export function trailSigns(
   g: GameState,
   mapId: string,
-): { kind: "notestone" | "paper" | "chalk"; x: number; y: number }[] {
+): {
+  kind: "notestone" | "paper" | "chalk";
+  x: number;
+  y: number;
+  /** Pixels up from the foot of the tile, for a thing drawn on a wall. */
+  lift?: number;
+}[] {
   const { step, day } = trailOf(g);
   const out: ReturnType<typeof trailSigns> = [];
   if (mapId === NOTE_STONE.map)
@@ -234,6 +240,12 @@ export function trailSigns(
     if (d.map === mapId && step === d.step + 1 && g.day.clock.day > day)
       out.push({ kind: "paper", x: d.x, y: d.y });
   if (mapId === ROAD_BOARD.map && step >= TRAIL_DONE)
-    out.push({ kind: "chalk", x: ROAD_BOARD.x, y: ROAD_BOARD.y });
+    // On the board's own face, a tile over from where the farmer stands to read it.
+    out.push({
+      kind: "chalk",
+      x: ROAD_BOARD.x - 1,
+      y: ROAD_BOARD.y,
+      lift: 12,
+    });
   return out;
 }

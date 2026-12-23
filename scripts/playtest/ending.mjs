@@ -35,6 +35,14 @@ const stand = async (map, x, y, facing = "down") => {
   await sleepMs(1500);
   await state((f) => window.farmFace(f), facing);
 };
+/** Go to a map's entry (braces: the scene plugin does not serialise). */
+const goto = (map, entry) =>
+  state(
+    ([map, entry]) => {
+      window.__game.scene.getScene("farm").scene.restart({ map, entry });
+    },
+    [map, entry],
+  );
 const press = async (key) => {
   await p.keyboard.press(key);
   await sleepMs(700);
@@ -139,11 +147,17 @@ check(
 await stand("hearthwell", 108, 62, "right");
 check(!(await active()).includes("heart-event"), "not the same day");
 await shot("bridge-mended");
-await state(() =>
-  window.__game.scene
-    .getScene("farm")
-    .scene.restart({ map: "farm", entry: "from_house" }),
-);
+const idle = await state(async () => {
+  const a = [];
+  for (let i = 0; i < 90; i++) {
+    await new Promise((r) => requestAnimationFrame(r));
+    a.push(window.__game.loop.delta);
+  }
+  a.sort((x, y) => x - y);
+  return a[45];
+});
+log(`median frame on the same spot with no scene: ${Math.round(idle)} ms`);
+await goto("farm", "from_house");
 await sleepMs(1500);
 await nextDay();
 await sleepMs(1500);
@@ -187,11 +201,7 @@ await shot("far-bank");
 await press("Escape");
 
 // ---- The morning after: Aldreth on the fence.
-await state(() =>
-  window.__game.scene
-    .getScene("farm")
-    .scene.restart({ map: "farm", entry: "from_house" }),
-);
+await goto("farm", "from_house");
 await sleepMs(1500);
 await nextDay();
 check(await up("heart-event"), "Aldreth is on the farm the next morning");
@@ -234,7 +244,10 @@ await state(() =>
   window.farmState({ items: { carp: 1, "melon-jam": 1, parsnip: 10 } }),
 );
 await sleepMs(1500);
-await stand("secret-woods", 38, 11, "up");
+// From beside it first, so the farmer does not stand over the stone in the picture.
+await stand("secret-woods", 34, 12, "right");
+await shot("trail-stone-seen");
+await stand("secret-woods", 36, 13, "up");
 await shot("trail-stone");
 await act("trail-note-1");
 check((await step()) === 1, "the first note is read under the stone");
@@ -262,7 +275,7 @@ await act("trail-board");
 // ---- The journal keeps them.
 await state(() => {
   const farm = window.__game.scene.getScene("farm");
-  farm.scene.launch("mail");
+  farm.scene.launch("mailbox");
   farm.scene.pause();
 });
 await sleepMs(1000);

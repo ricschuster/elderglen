@@ -2752,14 +2752,17 @@ export class FarmScene extends Phaser.Scene {
     this.signsKey = key;
     for (const s of this.signs) s.destroy();
     const ts = this.map.tileSize;
-    this.signs = signs.map(({ kind, x, y }) => {
+    this.signs = signs.map(({ kind, x, y, lift }) => {
       const flat = kind !== "notestone";
       const img = this.add
-        .image((x + 0.5) * ts, (y + 1) * ts - 2, propTexture(this, kind))
+        .image(
+          (x + 0.5) * ts,
+          (y + 1) * ts - 2 - (lift ?? 0),
+          propTexture(this, kind),
+        )
         .setOrigin(0.5, 1)
-        .setDepth(
-          flat ? sortDepth((y + 1) * ts) + 0.03 : sortDepth((y + 1) * ts),
-        );
+        // Chalk and paper lie on a wall or a shelf whose picture reaches a row further down.
+        .setDepth(sortDepth((y + 1) * ts + (flat ? 2 : 0)));
       this.uiCamera.ignore(img);
       return img;
     });
@@ -2773,7 +2776,7 @@ export class FarmScene extends Phaser.Scene {
     if (!onFarBank(this.mapId, t.x)) return;
     this.saidFarBank = true;
     cancelTap(this);
-    this.open("dialogue", { name: "The road", text: FAR_BANK_LINE });
+    this.open("dialogue", { name: "", text: FAR_BANK_LINE });
   }
 
   /** Open a screen over the farm. The farm is paused until it closes. */

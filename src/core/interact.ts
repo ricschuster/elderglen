@@ -440,7 +440,10 @@ function serviceAction(
   if (kind === "board-news") {
     const news = roadNews(g.day.clock.day, g.tomorrow);
     const chalk = boardChalk(g);
-    return say(chalk ? `${news} ${chalk}` : news);
+    // With her chalk line under it the board's text is too long for one message row.
+    return chalk
+      ? open("dialogue", { name: "", text: `${news} ${chalk}` })
+      : say(news);
   }
   if (kind === "weather-glass")
     return say(forecastLine(g.day.clock.day, g.tomorrow));
@@ -502,7 +505,7 @@ function actOn(
   const trail = trailAction(g, mapId, x, y, held);
   if (trail)
     return trail.kind === "note"
-      ? open("mail", { read: trail.id })
+      ? open("mailbox", { read: trail.id })
       : open("dialogue", { name: "", text: trail.text });
   if (ringAt(g, mapId, x, y)) return { kind: "fairy-ring" };
   // The carved stones and the library's page shelf (note 144).
