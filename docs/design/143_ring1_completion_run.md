@@ -62,7 +62,7 @@ shortened context can go on from it. Tick the list as packages land.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
   - [ ] F1 the simulation finishes the Last Seat and reaches the ending from day 1.
-  - [ ] F2 `sweep.mjs`: all nine festivals. The 150 heart events all passed (2026-12-23).
+  - [x] F2 `sweep.mjs`: all nine festivals with both variants, 11 of 11, and the 150 heart events (2026-12-23).
   - [ ] F3 `all.mjs`, every pass or fail playtest, on the final code.
 
 ## Where the run went on after the pause (2026-12-22)
