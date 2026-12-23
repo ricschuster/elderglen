@@ -116,6 +116,7 @@ export const GOOD_IDS: ReadonlySet<string> = new Set([
   "elderfruit",
   "frost-berry",
   "elf-letter",
+  "carriers-mark",
   "feather",
   "glass-bead",
   "homeward-pin",
