@@ -10,7 +10,7 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 ## RUNNING NOW: finish ring 1 (owner, 2026-12-22)
 
-Interiors done 2026-12-22. Then systems, story and ending. **Paused by the owner after the first pull request;**
+Interiors done 2026-12-22. Then systems, story and ending. Running (resumed 2026-12-22 evening),
 state, rulings and open boxes: note 143, handoff 2026-12-22.
 
 ## FOCUS NOW: biggest payoff art (owner, 2026-12-04)
