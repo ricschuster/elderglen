@@ -1378,12 +1378,31 @@ export const PROP_KINDS: Record<string, Kind> = {
   },
 };
 
+/** The climbing tree is the valley's own oak of the season, with one stout limb to sit on. */
+function climbTree(scene: Phaser.Scene, season: string): string | undefined {
+  const key = `story-prop-climbtree-${season}`;
+  if (scene.textures.exists(key)) return key;
+  const oak = `tree-oak-grown-${season}`;
+  const limb = "story-prop-climbbranch";
+  if (!scene.textures.exists(oak) || !scene.textures.exists(limb)) return;
+  const canvas = scene.textures.createCanvas(key, 60, 84);
+  if (!canvas) return;
+  canvas.drawFrame(oak, undefined, 6, 4);
+  canvas.drawFrame(limb, undefined, 22, 52);
+  canvas.refresh();
+  return key;
+}
+
 /** The texture of a prop kind, drawn the first time it is asked for. */
 export function propTexture(
   scene: Phaser.Scene,
   kind: string,
   season?: string,
 ): string {
+  if (kind === "climbtree") {
+    const tree = climbTree(scene, season ?? "spring");
+    if (tree) return tree;
+  }
   if (season === "winter" && scene.textures.exists(`story-prop-${kind}-winter`))
     return `story-prop-${kind}-winter`;
   const key = `story-prop-${kind}`;

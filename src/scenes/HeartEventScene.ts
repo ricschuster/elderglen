@@ -389,11 +389,13 @@ export class HeartEventScene extends Phaser.Scene {
         return;
       case "emote": {
         const a = this.actor(c.who);
-        // Only the heart has a picture; the others are still words.
-        const drawn = c.emote === "heart" && this.textures.exists(HEART_KEY);
+        // Every emote has a picture (note 143 A1); words if it is not loaded.
+        const picture =
+          c.emote === "heart" ? HEART_KEY : `story-prop-emote-${c.emote}`;
+        const drawn = this.textures.exists(picture);
         const top = a.box.y - (drawn ? 36 : 18) * this.unit();
         const e = drawn
-          ? this.add.image(a.box.x, top, HEART_KEY).setScale(this.unit())
+          ? this.add.image(a.box.x, top, picture).setScale(this.unit())
           : this.add
               .text(a.box.x, top, `(${c.emote})`, {
                 ...TEXT.body,
@@ -644,7 +646,7 @@ export class HeartEventScene extends Phaser.Scene {
     if (!p) {
       const img = this.world(
         this.add
-          .image(x, y, propTexture(this, c.kind))
+          .image(x, y, propTexture(this, c.kind, this.season()))
           // Wall lamps and the plates are placed by their top left.
           .setOrigin(c.xy && c.prop !== "doorstop" ? 0 : 0.5, c.xy ? 0 : 1),
       );

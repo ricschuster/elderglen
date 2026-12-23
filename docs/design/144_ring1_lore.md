@@ -381,7 +381,20 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
   shelf, hooks, apron, water, fish, chain, river marks, bellows, soot, fire, ladder, leaves, sketch, pencil, peg rail,
   hats, plates, spoon, chair, stool and the bump under the cloth. The hand lantern is the ending's, and the wall lamps
   lit again are the hall's own lamp picture. The bar of light stays a rectangle, being light and no thing. Kneeling,
-  lying and rubbing are tilts and shakes of the standing sprite.
+  lying and rubbing are tilts and shakes of the standing sprite. The peg rail is a standing rack with two feet.
+
+### A1: the stew, the ring and the heart event props (2026-12-23, note 145)
+
+- **Drawn (note 143 A1, not yet approved by the owner).** The remembrance stew's icon
+  (`art-source/icons-dishes/icon-good-remembrance-stew.png`), the fairy ring with a winter sibling
+  (`story-ring-*.py`, in place of the shapes drawn in code), the props of the heart events that are held or looked at up
+  close (`story-heart-*.py`), and small pictures for the five emotes that showed as words (smile, content, surprise,
+  think, sweat). The climbing tree is the valley's grown oak of the season with one limb to sit on, put together when it
+  is first shown (`src/scenes/story-props.ts`).
+- **Still rectangles.** The patch of soil, the turned earth, the mark on the floor, the groove and the string are thin or
+  flat marks that read well as they are. The bar of light is light. The wall lamp and the hotbar stand for the hall's
+  lamp and the game's own bar. The signature hats of the ending are unchanged.
+- **Not drawn.** The 60 heart gifts, which are a later art job.
 
 ## Story scenes (the engine)
 
