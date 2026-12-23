@@ -62,8 +62,9 @@ def sheets():
         out[y:y + 16, x:x + 16] = rgba(p)
     Image.fromarray(out, "RGBA").save(RIBBONS + ".png")
     with open(RIBBONS + ".json", "w") as f:
-        json.dump({"cell": [16, 16], "names": keys}, f, indent=2)
-        f.write("\n")
+        # As Prettier formats it, so a rerun leaves the file unchanged.
+        text = json.dumps({"names": keys}, indent=2)
+        f.write('{\n  "cell": [16, 16],' + text[1:] + "\n")
 
 
 if __name__ == "__main__":
