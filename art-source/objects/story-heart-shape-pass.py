@@ -29,10 +29,10 @@ def edit(name, edits):
 
 # Nail heads at both ends of each rung.
 edit("rungs", [(2, y + 1, ["k        k"]) for y in (2, 11, 20, 29, 37)])
-edit("climbbranch", [(9, 3, ["jj"]), (27, 2, ["q q"])])
+edit("climbbranch", [(8, 4, ["^^"]), (28, 6, ["^"])])
 edit("nesteggs", [(4, 2, ["l"]), (8, 3, ["l"]), (10, 2, ["l"])])
 edit("egg", [(2, 2, ["D"]), (3, 4, ["C"])])
-edit("potato", [(2, 2, ["j"]), (4, 3, ["j"])])
+edit("potato", [(6, 2, ["("]), (7, 5, ["["])])
 edit("melon", [(2, 4, ["e"]), (3, 3, ["e"])])
 edit("cake", [(3, 3, ["E"]), (9, 4, ["D"])])
 edit("pie", [(3, 2, ["q"]), (10, 2, ["j"])])
@@ -44,4 +44,19 @@ edit("oldchair", [(3, 9, ["UU"]), (11, 3, ["U"])])
 edit("oar", [(3, 2, ["q", "q"]), (3, 18, ["n"])])
 edit("post", [(1, 5, ["j"]), (1, 22, ["j"])])
 edit("mirror", [(5, 4, ["F", "F"]), (4, 6, ["F"])])
+# The limb's winter sibling: no leaves at the tip, a thin line of snow along the top.
+limb = px.read_indexed(os.path.join(HERE, "story-climbbranch.png"))
+bare = limb.copy()
+leaves = [px.INDEX_OF[("leaf", n)] for n in range(7)]
+for x in range(35, bare.shape[1]):
+    for y in range(bare.shape[0]):
+        if bare[y, x] in leaves or y < 2 or y > 5:
+            bare[y, x] = 0
+bare[:, 36:] = 0  # the leaves' outline would float beyond the tip
+snow = [px.INDEX_OF[("bark", 5)]]
+for x in range(bare.shape[1]):
+    for y in range(bare.shape[0]):
+        if bare[y, x] in snow:
+            bare[y, x] = px.INDEX_OF[("lawn", 7)]
+px.write_indexed(bare, os.path.join(HERE, "story-climbbranch-winter.png"))
 print("shape pass done: heart event props")

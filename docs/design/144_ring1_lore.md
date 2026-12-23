@@ -389,7 +389,7 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
   (`art-source/icons-dishes/icon-good-remembrance-stew.png`), the fairy ring with a winter sibling
   (`story-ring-*.py`, in place of the shapes drawn in code), the props of the heart events that are held or looked at up
   close (`story-heart-*.py`), and small pictures for the five emotes that showed as words (smile, content, surprise,
-  think, sweat). The climbing tree is the valley's grown oak of the season with one limb to sit on, put together when it
+  think, sweat). The climbing tree is the valley's grown oak of the season with a limb to each side to sit on, put together when it
   is first shown (`src/scenes/story-props.ts`).
 - **Still rectangles.** The patch of soil, the turned earth, the mark on the floor, the groove and the string are thin or
   flat marks that read well as they are. The bar of light is light. The wall lamp and the hotbar stand for the hall's

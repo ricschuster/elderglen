@@ -1535,9 +1535,9 @@
           "prop": "ch",
           "kind": "chick",
           "at": "green_centre",
-          "dx": 64,
+          "dx": 69,
           "dy": -32,
-          "up": 26
+          "up": 30
         },
         {
           "cmd": "wait",

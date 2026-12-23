@@ -31,6 +31,7 @@ import {
   type HeartEvent,
 } from "../core/heartevents";
 import { hatById } from "../core/hats";
+import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { dateOf } from "../core/calendar";
 import {
   layersAtTier,
@@ -107,6 +108,8 @@ interface Actor {
   body: DrawnBodyId;
   /** The worn hat: the player's own, or a signature hat. */
   hat?: Phaser.GameObjects.Image;
+  /** The hat picture for a body cell, when it is not the plain cell (a gift ribbon). */
+  hatLook?: (cellKey: string) => string;
   /** The way they face, on a real map. */
   dir: BodyDir;
   /** Just placed or walked, and not turned since: they look up at the next spoken line. */
@@ -977,22 +980,32 @@ export class HeartEventScene extends Phaser.Scene {
         .setVisible(false);
     const worn = who === "player" ? this.state.wardrobe.worn : undefined;
     const color = worn ? hatById(worn)?.color : this.story?.hats?.[who];
-    if (color) this.wear(a, color);
+    if (color) this.wear(a, color, worn);
     this.actors.set(who, a);
     return a;
   }
 
   /** Put a hat of this colour on someone, or take it off. */
-  private wear(a: Actor, color: string | undefined): void {
+  private wear(a: Actor, color: string | undefined, hatId?: string): void {
     a.hat?.destroy();
     a.hat = undefined;
+    a.hatLook = undefined;
     if (!color) return;
+    // A gift ribbon colours only the band of the straw hat, so it takes no tint.
+    const ribbon = hatId && isGiftRibbon(hatId) ? hatId : undefined;
+    if (ribbon)
+      a.hatLook = (cellKey) => ribbonHatKey(this, ribbon, color, cellKey);
+    const down = hatCell("down", 0, a.body).key;
     a.hat = this.world(
       this.add
-        .image(a.box.x, a.box.y, hatCell("down", 0, a.body).key)
+        .image(a.box.x, a.box.y, a.hatLook?.(down) ?? down)
         .setOrigin(0.5, PLAYER_ORIGIN_Y)
         .setScale(this.unit())
-        .setTint(Phaser.Display.Color.HexStringToColor(color).color)
+        .setTint(
+          ribbon
+            ? 0xffffff
+            : Phaser.Display.Color.HexStringToColor(color).color,
+        )
         .setVisible(a.box.visible),
     );
     if (this.cam) a.hat.setDepth(sortDepth(a.baseY) + 0.01);
@@ -1026,7 +1039,7 @@ export class HeartEventScene extends Phaser.Scene {
     a.hat?.setPosition(a.box.x, a.box.y);
     if (a.hat && this.turns()) {
       const cell = hatCell(a.dir, 0, a.body);
-      a.hat.setTexture(cell.key).setFlipX(cell.flip);
+      a.hat.setTexture(a.hatLook?.(cell.key) ?? cell.key).setFlipX(cell.flip);
     }
     if (this.cam) {
       a.box.setDepth(sortDepth(a.baseY));

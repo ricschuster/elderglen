@@ -30,6 +30,7 @@ import type { GrowthPicture } from "../core/cropstage";
 import { paintAnimals } from "./art-animals";
 import { FISH_IDS, fishKey } from "./art-fish";
 import { GOOD_IDS, goodKey } from "./art-goods";
+import { isGiftRibbon } from "./art-ribbons";
 import {
   MELON_KEY,
   PRIZE_MELON,
@@ -565,6 +566,7 @@ export function iconKey(itemId: string): string | undefined {
       : furnitureKey(base);
   if (decorById(base)) return `decor-${base}`;
   if (chestById(base)) return chestKey(base);
+  if (isGiftRibbon(base)) return `icon-${base}`;
   if (isFarmDecor(base)) return farmDecorKey(base);
   if (isLight(base)) return lightStillKey(base);
   if (isBomb(base) || base === LIGHTNING_ROD) return lightKey(base);

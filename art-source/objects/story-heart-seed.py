@@ -60,16 +60,10 @@ PROPS = {
     "emote-think": bubble("FFFFF", "FFFFF", "FFFFF", "kFkFk", "FFFFF"),
     "emote-sweat": bubble("FF7FF", "F787F", "79887", "79887", "F777F"),
     # -- the climbing tree's limb and rungs, the nest and who is in it
-    "climbbranch": [
-        "kkkk.................................",
-        "kpnnkkkkkkkkkkkkkkkkkkkkkkkkkkkkk....",
-        "knnnnpppppnnnnppppppnnnnnppppnnnnkk..",
-        "kjjnnnnnnnnnnnnjjnnnnnnnnnnjjnnnnnjk.",
-        "kjjjjjjkkkjjjjjjjjjjjkkkjjjjjjjjjjjk.",
-        "kkkkkkk...kkkkkkkkkkk...kkkkkkkkkkk..",
-    ],
-    "rungs": lines(14, 40, [(0, y + dy, run) for y in (2, 11, 20, 29, 37)
-                            for dy, run in ((0, "kkkkkkkkkkkkkk"), (1, "kkppppppppppkk"[0:14]), (2, "kkkkkkkkkkkkkk"))]),
+    # five nailed cleats of split oak up the trunk, none quite level with the next
+    "rungs": lines(14, 40, [(x, y + dy, run) for x, y in ((1, 2), (0, 11), (1, 20), (2, 29), (1, 37))
+                            for dy, run in ((0, "{{{{{{{{{{{{"), (1, "{((]]]]]]](}"), (2, "{{{{{{{{{{{{"))
+                            if y + dy < 40]),
     "nest": [
         "..kk.kkk.kk..",
         ".kokkkkkkkmk.",
@@ -78,6 +72,50 @@ PROPS = {
         "komomkomomomk",
         ".kmomomkomkk.",
         "..kkkkkkkkk..",
+    ],
+    "chick": [
+        "..{.{...",
+        ".{]([{..",
+        "X{]{][{.",
+        "V{[]][}{",
+        ".{}[[[}{",
+        ".{}((][{",
+        "..{}}}{.",
+        "...k.k..",
+    ],
+    "potato": [
+        "...{{{{...",
+        ".{{((]]{{.",
+        "{((]]]][[{",
+        "{(]{]]]][{",
+        "{]]]]][{}{",
+        "{[]][[[[}{",
+        ".{}[[}}}{.",
+        "..{{{{{{..",
+    ],
+    "shut": [
+        "..kkkkk..",
+        ".kFEFEFk.",
+        "kEFDFDFEk",
+        "kFEDEDEFk",
+        "kEDEDEDEk",
+        ".kDEDEDk.",
+        "..kDDDk..",
+        "..kCECk..",
+        "...kkk...",
+    ],
+    "parcelcake": [
+        "....{{..{{....",
+        "...{EE{{EE{...",
+        "....{EEEE{....",
+        "{{{{{{EE{{{{{{",
+        "{((((]EE((((]{",
+        "{]]]]]EE]]]]]{",
+        "{EEEEEEEEEEEE{",
+        "{]]]]]EE]]]]]{",
+        "{]]]]]EE]]]][{",
+        "{[[[[[EE[[[[}{",
+        "{{{{{{{{{{{{{{",
     ],
     "nesteggs": [
         "...kk.kkk....",
@@ -89,16 +127,6 @@ PROPS = {
         "komomkomomomk",
         ".kmomomkomkk.",
         "..kkkkkkkkk..",
-    ],
-    "chick": [
-        "..kkk...",
-        ".kDEDk..",
-        "XkEkDDk.",
-        "VkDDCCk.",
-        ".kCEECk.",
-        ".kCEECk.",
-        "..kkkk..",
-        "...k.k..",
     ],
     "bird": [
         "..kkk......",
@@ -210,7 +238,6 @@ PROPS = {
     "apple": apple("f", "Q", "@"),
     "apple-old": apple("h", "m", "o", "m"),
     "peach": apple("V", "X", "Y", "y"),
-    "potato": [".kkkk..", "kqqppk.", "kqpkppk", "kpppppk", "kpkppnk", ".kkkkk."],
     "melon": [
         "......x......",
         "....kkkkk....",
@@ -236,18 +263,6 @@ PROPS = {
         "kqqppppppppnnk",
         "kkkkkkkkkkkkkk",
         ".LLLLLLLLLLLL.",
-    ],
-    "parcelcake": [
-        "..kkkkkkkkkk..",
-        ".kFFFEkqpnkFk.",
-        "kFuuFFkkkkkFEk",
-        "kFFFFFFFFkFFEk",
-        "kFuuuFFFFkuFDk",
-        "kFFFFFFFFkFFDk",
-        "kFuuFrRrFkuFDk",
-        "kEFFFFFFFkFEDk",
-        "kDDDDDDDDkDDCk",
-        "kkkkkkkkkkkkkk",
     ],
     "pie": [
         "....kkkkkk....",
@@ -526,7 +541,6 @@ PROPS = {
         "kopnnmjk...", "kopnnmjk...", "kopnnmjkkk.", "kopnnnppnjk", "kopnnnnnnmk", "kopnnnnnmmk", "kjjjjjjjjjk",
         "kkkkkkkkkkk",
     ],
-    "shut": [".kkkk..", "kooonk.", "kokoknk", "konnnmk", ".kkkkk."],
     "cloth": [".kkkkkkkkkk.", "kNOOOOOOOONk", "kOOOOOOOOOOk", "kkkkkkkkkkNk", "kOOOOOOOOONk", "kkkkkkkkkkkk"],
     "tinyarch": [
         "......kkkkkk......", "...kkkWWSWWSkkk...", "..kWWSkkkkkkSWSk..", ".kWSkk......kkSsk.", ".kSsk........kSsk.",
@@ -638,6 +652,76 @@ def join(rows):
     return ["".join(r) for r in rows]
 
 
+# Tan browns ({ 1, } 3, [ 4, ] 5, ( 6 of the siding ramp) for potato, paper and chick.
+INK.update({c: px.INDEX_OF[("siding", n)] for c, n in (("{", 1), ("}", 3), ("[", 4), ("]", 5), ("(", 6))})
+# Oak bark (! $ % & * ^ are its six steps) and three oak leaf greens (< > ?).
+INK.update({c: px.INDEX_OF[("bark", n)] for n, c in enumerate("!$%&*^")})
+INK.update({c: px.INDEX_OF[("leaf", n)] for c, n in (("<", 1), (">", 3), ("?", 5))})
+
+
+def climbbranch():
+    """A limb growing out of the oak to the right: (top, depth) of the wood column by column."""
+    cols = [(3, 11), (4, 10), (4, 9), (5, 8), (5, 8), (5, 7), (5, 7), (5, 7), (4, 7), (4, 7), (4, 7), (5, 6),
+            (5, 6), (5, 6), (6, 6), (6, 6), (6, 6), (6, 5), (6, 5), (5, 5), (5, 5), (5, 5), (5, 5), (5, 5),
+            (5, 4), (6, 4), (6, 4), (6, 4), (6, 4), (5, 4), (5, 3), (4, 3), (4, 3), (4, 3), (3, 3), (3, 2)]
+    r = shape(42, 17)
+    for x, (top, deep) in enumerate(cols):
+        for n in range(deep):
+            tone = "^" if n == 0 else "*" if n == 1 and deep > 3 else "%" if n >= deep - 2 else "&"
+            paint(r, x, top + n, tone)
+        paint(r, x, top - 1, "!")
+        paint(r, x, top + deep, "!")
+    # a stub of an old twig underneath, and the grain
+    for x, y, run in ((20, 11, "!%!"), (21, 12, "!%!"), (22, 13, "!"), (3, 7, "%%%"), (10, 7, "%%"),
+                      (15, 9, "$$$"), (25, 7, "%%"), (2, 11, "$$$")):
+        paint(r, x, y, run)
+    for y, run in enumerate(("  !!   ", " !??!! ", "!?>>??!", "!>><>>!", " !<><! ", "  !<!  ", "   !   ")):
+        paint(r, 35, y, run)
+    return join(r)
+
+
+def barge():
+    """A river barge seen from above, stern at the top, the pointed bow leading downstream."""
+    spans = [(6, 27), (5, 28), (4, 29)] + [(3, 30)] * 33 + [(4, 29), (4, 29), (5, 28), (5, 28), (6, 27),
+                                                            (7, 26), (8, 25), (9, 24), (10, 23), (11, 22),
+                                                            (12, 21), (13, 20), (14, 19), (15, 18), (16, 17),
+                                                            (16, 17)]
+    r = hull(34, spans, "n")
+    # the open deck inside the gunwale, planked along the boat
+    for y in range(3, 45):
+        a, b = spans[y]
+        paint(r, a + 3, y, "k" + "p" * (b - a - 7) + "k")
+        for x in range(a + 7, b - 4, 5):
+            paint(r, x, y, "m")
+    paint(r, 9, 2, "k" * 16)
+    for y in range(3, 45):
+        a, b = spans[y]
+        paint(r, a + 1, y, "q")
+    # the steering oar at the stern
+    paint(r, 16, 3, "kk")
+    for y in range(3, 12):
+        paint(r, 16, y, "jj")
+    paint(r, 14, 3, "kkkkkk")
+    # the cargo under a roped tarpaulin, humped in the middle of the deck
+    for y, (a, b) in enumerate(((10, 23), (8, 25), (7, 26)) + ((7, 26),) * 15 + ((8, 25), (10, 23))):
+        paint(r, a, 14 + y, "k" + "E" * 4 + "D" * (b - a - 9) + "C" * 4 + "k")
+    paint(r, 11, 13, "k" * 12)
+    paint(r, 11, 34, "k" * 12)
+    for y in (19, 28):
+        paint(r, 7, y, "k" + "m" * 18 + "k")
+    for x, y, run in ((13, 16, "FFF"), (12, 22, "FF"), (19, 24, "CC"), (14, 31, "FFFF"), (20, 17, "C")):
+        paint(r, x, y, run)
+    # a coil of rope and a cask on the foredeck
+    for dy, run in enumerate((" kkk ", "kmjmk", "kjmjk", "kmjmk", " kkk ")):
+        paint(r, 10, 38 + dy, run)
+    paint(r, 19, 38, "kkkk")
+    for dy in range(1, 5):
+        paint(r, 18, 38 + dy, "kqnnmk")
+    paint(r, 18, 40, "kkkkkk")
+    paint(r, 19, 43, "kkkk")
+    return join(r)
+
+
 def rug():
     r = shape(56, 24)
     for y in range(2, 22):
@@ -678,26 +762,6 @@ def boat():
     return join(r)
 
 
-def barge():
-    spans = [(13, 20), (10, 23), (8, 25), (6, 27), (5, 28), (4, 29), (3, 30), (2, 31)] + [(2, 31)] * 38 \
-        + [(3, 30), (3, 30), (4, 29), (5, 28), (6, 27), (7, 26)]
-    r = hull(34, spans, "n")
-    for y in range(7, 47):
-        paint(r, 5, y, "k" + "m" * 22 + "k")
-    for top, deep, lit, body, dark in ((11, 13, "P", "R", "r"), (27, 13, "9", "8", "7")):
-        for y in range(top, top + deep):
-            paint(r, 8, y, "k" + (lit if y < top + 3 else body) * 12 + dark * 4 + "k")
-        paint(r, 8, top - 1, "k" * 18)
-        paint(r, 8, top + deep, "k" * 18)
-        for y in range(top, top + deep):
-            paint(r, 14, y, "k")
-    for y in (8, 25, 42):
-        paint(r, 6, y, "qpppppppppppppppppppqp")
-    for dy, run in enumerate((".kkk.", "k343k", "k4F4k", "k232k", ".kkk.")):
-        paint(r, 14, 43 + dy, run.replace(".", " "))
-    return join(r)
-
-
 def tangle():
     strands = [[(0, 3), (3, 2), (6, 4), (9, 3), (12, 5), (15, 4), (17, 6)],
                [(1, 9), (4, 6), (7, 8), (10, 7), (13, 10), (16, 9)],
@@ -727,23 +791,31 @@ EDGE = [40, 40, 41, 43, 44, 44, 44, 45, 45, 45, 44, 43, 43, 43, 43, 42, 41, 41, 
 
 def tidesand():
     r = shape(48, 80)
+    # rounded off where it meets the water above and below, so it has no straight side
+    cap = [5, 10, 15, 19, 23, 27, 29, 33, 35, 36, 38, 40, 41, 42]
     for y, e in enumerate(EDGE):
-        paint(r, 0, y, "+" * (e - 5) + "=" * 5 + "d" + ("c" if y % 7 < 4 else "d"))
+        e = min(e, cap[y] if y < len(cap) else 48, cap[79 - y] if 79 - y < len(cap) else 48)
+        paint(r, 0, y, "+" * max(0, e - 6) + "=" * min(5, e - 1) + "d")
     for x, y, run in ((6, 9, "===="), (9, 10, "++=="), (20, 17, "======"), (4, 26, "==="), (26, 31, "====="),
                       (12, 40, "======="), (30, 47, "===="), (7, 55, "====="), (22, 62, "======"),
                       (15, 72, "===="), (31, 70, "===")):
         paint(r, x, y, run)
-        paint(r, x + 1, y + 1, "-" * (len(run) - 1))
-    for x, y in ((14, 6), (33, 22), (8, 35), (25, 52), (36, 60), (18, 66), (11, 76)):
-        paint(r, x, y, " F ")
-        paint(r, x, y + 1, "EFD")
-        paint(r, x + 1, y + 2, "--")
+        paint(r, x + 1, y + 1, ";" * (len(run) - 1))
+    for x, y in ((3, 4), (12, 14), (31, 9), (22, 25), (9, 33), (37, 38), (3, 45), (19, 49), (33, 55), (12, 63),
+                 (4, 70), (25, 74), (40, 24), (17, 5), (28, 44)):
+        paint(r, x, y, "=")
+        paint(r, x + 5, y + 3, "-")
+    for x, y in ((14, 6), (33, 22), (8, 35), (25, 52), (36, 60), (18, 66)):
+        paint(r, x, y, "DC")
+        paint(r, x, y + 1, "--")
     return join(r)
 
 
-PROPS.update({"rug": rug(), "boat": boat(), "barge": barge(), "tangle": tangle(), "tidesand": tidesand()})
+PROPS.update({"climbbranch": climbbranch(), "rug": rug(), "boat": boat(), "barge": barge(), "tangle": tangle(), "tidesand": tidesand()})
 # "+" dry sand, "=" wet sand, "-" the shade under a ripple
-INK.update({"+": px.INDEX_OF[("track", 2)], "=": px.INDEX_OF[("track", 1)], "-": px.INDEX_OF[("track", 0)]})
+# the cove's own sand (thatch 5), its wet and shaded tones and its glint
+INK.update({c: px.INDEX_OF[k] for c, k in (("+", ("thatch", 5)), ("=", ("siding", 4)), ("-", ("thatch", 4)),
+                                           (";", ("thatch", 6)))})
 # the greens that grow, lighter than the leaf tones
 INK.update({"w": px.INDEX_OF[("lawn", 3)], "e": px.INDEX_OF[("lawn", 5)]})
 for name in ("fern", "fernbud", "sprout", "melon"):

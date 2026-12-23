@@ -3,6 +3,8 @@ import { pieceById } from "../core/clothes";
 import { hatById } from "../core/hats";
 import type { GameState } from "../core/save";
 import { frame, Menu, type Row, hintLine } from "./panel";
+import { iconKey } from "./art";
+import { isGiftRibbon } from "./art-ribbons";
 import { STATE_KEY } from "./state";
 import { dispatch, followGuest } from "./guestlive";
 import type { TailorKind } from "../core/clothes";
@@ -51,6 +53,7 @@ export class HatsScene extends Phaser.Scene {
     const row = (id: string | undefined, label: string): Row => ({
       label,
       detail: w.worn === id ? "worn" : undefined,
+      icon: id && isGiftRibbon(id) ? iconKey(id) : undefined,
       buttons: [
         {
           text: "Wear",

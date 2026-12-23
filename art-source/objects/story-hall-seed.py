@@ -158,9 +158,12 @@ PROPS = {
                            (0, 3, "k" * 72)]
                    + [(x, 4, "kmjk") for x in (7, 34, 61)] + [(x, 5, "kjk") for x in (7, 34, 61)]
                    + [(x, 6, "kk") for x in (7, 34, 61)]),
-    "hooks": lines(64, 8, [(0, 0, "k" * 64), (0, 1, "k" + "n" * 62 + "k"), (0, 2, "k" + "j" * 62 + "k"),
-                           (0, 3, "k" * 64)]
-                   + [(3 + n * 7, y, run) for n in range(9) for y, run in ((3, "kLk"), (4, " L "), (5, " L "), (6, "L L"), (7, "lLl"))]),
+    "hooks": lines(64, 11, [(0, 0, "k" * 64), (0, 1, "k" + "n" * 62 + "k"), (0, 2, "k" + "j" * 62 + "k"),
+                            (0, 3, "k" * 64)]
+                   # a J each: a two pixel stem, a round curl to one side and a pointed tip turned up
+                   + [(3 + n * 7, y, run) for n in range(9) for y, run in
+                      ((3, "  kMk "), (4, "  kMk "), (5, "  kMk "), (6, "k kMk "), (7, "Lk kMk"),
+                       (8, "kMkkMk"), (9, " kMMk "), (10, "  kk  "))]),
     "apron": [
         "..r....r..",
         "..r....r..",
