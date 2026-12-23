@@ -96,6 +96,13 @@ Cells bottom centre, anchored at the bottom centre pixel. No game code reads the
 | `crops/stages-spring` | 16 by 32 | 32 | `crop-<id>-g<k>`, `crop-<id>-ripe`, `crop-sown`, `crop-sown-wet` |
 | `items/items-crops` | 16 by 16 | 6 | `icon-<id>`, the harvested produce |
 
+## Heart gifts (note 143)
+
+`art-source/gifts/gift-seed.py`, then `gift-hand.py`, write the 60 heart gift pictures on the
+`home` palette, not through `art:export`: the 30 keepsakes (`furniture-<person>-token`, the placed
+piece and the item icon) into their cells of `placed/placed-furniture`, and the 30 ribbon icons
+(`icon-<person>-ribbon`, 16 by 16) into `items/items-ribbons`. Edit the scripts, not these cells.
+
 ## Seeded sheets (note 115 step 2)
 
 A one-time export script (since deleted, see git history) ran the game headless with
