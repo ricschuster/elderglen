@@ -2,11 +2,10 @@ import Phaser from "phaser";
 import { pieceById } from "../core/clothes";
 import { hatById } from "../core/hats";
 import type { GameState } from "../core/save";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { dispatch, followGuest } from "./guestlive";
 import type { TailorKind } from "../core/clothes";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The hat box: the hats the player owns, and which one is worn. Opened from
@@ -26,10 +25,7 @@ export class HatsScene extends Phaser.Scene {
 
   create(): void {
     frame(this, "Hats", () => this.close());
-    this.add.text(24, 500, "Arrows: move   Enter: wear   Esc: close", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    hintLine(this, "Arrows: move   Enter: wear   Esc: close");
     this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "Your hats" });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.menu.move(-1));

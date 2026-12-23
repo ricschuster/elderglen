@@ -6,7 +6,7 @@ import { isOre } from "../core/ore";
 import { isToolId } from "../core/toolitems";
 import { sellMultiplier } from "../core/professions";
 import type { GameState } from "../core/save";
-import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
+import { frame, Menu, TOUCH_ROW_H, type Row, hintLine } from "./panel";
 import { pendingByPlayer, settlementSplitText } from "../core/settlementsplit";
 import {
   currentSession,
@@ -70,16 +70,14 @@ export class BinScene extends Phaser.Scene {
       () => this.back(),
     );
     this.money = money;
-    this.message = message.setPosition(48, 460);
-    this.pays = this.add.text(48, 436, "", {
+    this.message = message;
+    this.pays = this.add.text(48, 432, "", {
       ...TEXT.body,
       color: INK.ink,
     });
-    this.add.text(
-      48,
-      480,
+    hintLine(
+      this,
       "Arrows: move   Enter: ship all / take all   Space: ship some / take 1   Esc: close",
-      { ...TEXT.body, color: INK.inkSoft },
     );
     this.packMenu = new Menu(this, {
       x: 44,

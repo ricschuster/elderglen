@@ -44,6 +44,7 @@ const RUNS = {
   "event-move": ["event-move"],
   "heart-extras": ["heart-extras"],
   lore: ["lore"],
+  "menu-fit": ["menu-fit"],
   stew: ["stew"],
   "hall-scenes": ["hall-scenes"],
   ending: ["ending"],

@@ -30,9 +30,8 @@ import { placeableById } from "../core/placeables";
 import { keeperAdvice } from "../core/forestfolk";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import type { NameAsk } from "./NameScene";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The animal keeper's counter in the Forest farmstead (note 72, note 23): young
@@ -61,10 +60,7 @@ export class KeeperScene extends Phaser.Scene {
     this.money = money;
     this.message = message;
     this.message.setText(keeperAdvice(this.state.day.clock.day));
-    this.add.text(24, 500, "Arrows: move   Enter: buy   Esc: close", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    hintLine(this, "Arrows: move   Enter: buy   Esc: close");
     this.menu = new Menu(this, {
       x: 24,
       y: 64,

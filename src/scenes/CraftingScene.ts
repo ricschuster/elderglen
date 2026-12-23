@@ -12,9 +12,8 @@ import { itemById } from "../core/items";
 import { reasonText } from "../core/tools";
 import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
-import { closeWindow, frame, Menu, type Row } from "./panel";
+import { closeWindow, frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The crafting tab (note 34): the recipes the player knows, each with its
@@ -48,10 +47,7 @@ export class CraftingScene extends Phaser.Scene {
       this.close(),
     );
     this.message = message;
-    this.add.text(24, 500, "Arrows: move   Enter: craft   Esc: close", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    hintLine(this, "Arrows: move   Enter: craft   Esc: close");
     this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "Recipes" });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.menu.move(-1));

@@ -45,15 +45,15 @@ export class TrainerScene extends Phaser.Scene {
     this.message = message;
     this.add
       .text(
-        24,
-        64,
+        48,
+        80,
         "Fighting is a choice here. Nobody has to. If you want a weapon, ask.\nThe dummy by the wall never hits back.",
         { ...TEXT.body, color: INK.ink, wordWrap: { width: 760 } },
       )
       .setOrigin(0);
     this.menu = new Menu(this, {
       x: 24,
-      y: 130,
+      y: 134,
       w: 600,
       title: "A weapon to start with, free, and lost things",
       buttonsOnly: true,

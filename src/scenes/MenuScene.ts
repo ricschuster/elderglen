@@ -78,7 +78,7 @@ export class MenuScene extends Phaser.Scene {
     kb?.on("keydown-E", () => this.close());
     kb?.on("keydown-PAGE_UP", () => this.step(-1));
     kb?.on("keydown-PAGE_DOWN", () => this.step(1));
-    this.events.once("shutdown", () => this.scene.stop(this.tab));
+    this.events.once("shutdown", () => this.stopTab());
     this.launchTab();
   }
 
@@ -120,7 +120,7 @@ export class MenuScene extends Phaser.Scene {
     if (tab === this.tab || this.busy()) return;
     this.hooks().beforeMenuClose?.();
     audio.sfx("ui.tab");
-    this.scene.stop(this.tab);
+    this.stopTab();
     this.tab = tab;
     this.launchTab();
   }
@@ -128,6 +128,16 @@ export class MenuScene extends Phaser.Scene {
   private step(by: number): void {
     const i = this.tabs.findIndex((t) => t.key === this.tab);
     this.show(this.tabs[(i + by + this.tabs.length) % this.tabs.length]!.key);
+  }
+
+  /**
+   * Stop the tab and take `menuHost` back. A scene keeps its last data, so the same screen opened on its
+   * own later (the collections from the hat box) would have no title and no Close button.
+   */
+  private stopTab(): void {
+    const { settings } = this.scene.get(this.tab).scene;
+    this.scene.stop(this.tab);
+    settings.data = {};
   }
 
   private launchTab(): void {
@@ -142,7 +152,7 @@ export class MenuScene extends Phaser.Scene {
   private close(): void {
     if (this.busy()) return;
     this.hooks().beforeMenuClose?.();
-    this.scene.stop(this.tab);
+    this.stopTab();
     this.scene.stop();
     this.scene.resume("farm");
   }

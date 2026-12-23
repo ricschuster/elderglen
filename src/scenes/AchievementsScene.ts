@@ -1,9 +1,8 @@
 import Phaser from "phaser";
 import { ACHIEVEMENTS, buyHat, hatsOnSale } from "../core/achievements";
 import type { GameState } from "../core/save";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The achievements page and the hatter (note 38). Earned goals show with their
@@ -29,10 +28,7 @@ export class AchievementsScene extends Phaser.Scene {
     const { message, money } = frame(this, "Achievements", () => this.close());
     this.message = message;
     this.money = money;
-    this.add.text(24, 500, "Arrows: move   Enter: buy   Esc: close", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    hintLine(this, "Arrows: move   Enter: buy   Esc: close");
     this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "The hatter" });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.menu.move(-1));

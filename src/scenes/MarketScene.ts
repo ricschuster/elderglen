@@ -10,12 +10,11 @@ import {
 } from "../core/nightmarket";
 import { claimHotDrink, drinkProblem } from "../core/marketpier";
 import type { GameState } from "../core/save";
-import { frame, Menu, TOUCH_ROW_H } from "./panel";
+import { frame, Menu, TOUCH_ROW_H, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { currentSession, GuestSession } from "../net/session";
 import { closeWhenDone, followGuest } from "./guestlive";
 import { festivalAsk } from "./farm-festival-net";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * One Winter Night Market stall (note 14), opened from a `market-stall` service
@@ -68,10 +67,7 @@ export class MarketScene extends Phaser.Scene {
       this.input.keyboard?.on("keydown-ENTER", () => this.close());
       return;
     }
-    this.add.text(24, 500, "Arrows: move   Enter: buy   Esc: close", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    hintLine(this, "Arrows: move   Enter: buy   Esc: close");
     this.menu = new Menu(this, {
       x: 24,
       y: 64,

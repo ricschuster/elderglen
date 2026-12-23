@@ -39,12 +39,11 @@ import { mineMapId } from "../core/mines";
 import { stageList } from "../core/stages";
 import { allItems, ITEM_GROUPS } from "../core/items";
 import { QUALITIES, withQuality, type Quality } from "../core/quality";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { artSources, glimpseArtOff, setGlimpseArtOff } from "./art-sheets";
 import { STATE_KEY } from "./state";
 import { PAINTER } from "../core/artsheets";
 import { dateOf } from "../core/calendar";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The dev-only debug menu (`42_debug_menu.md`), drawn over the paused farm.
@@ -106,11 +105,9 @@ export class DebugScene extends Phaser.Scene {
     const { money, message } = frame(this, "Debug menu", () => this.back());
     this.money = money;
     this.message = message;
-    this.add.text(
-      48,
-      482,
+    hintLine(
+      this,
       "Arrows: move   1-4: press button   Esc: back or close   (dev builds only)",
-      { ...TEXT.body, color: INK.inkSoft },
     );
     this.menu = new Menu(this, { x: 24, y: 64, w: 912, title: "Tools" });
     this.menu.setFocus(true);

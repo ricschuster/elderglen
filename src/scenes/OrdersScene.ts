@@ -10,7 +10,7 @@ import {
 import type { GameState } from "../core/save";
 import { afterLastSeat } from "../core/yeartwo";
 import type { Intent } from "../core/protocol";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { itemById } from "../core/items";
 import { STATE_KEY } from "./state";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
@@ -57,12 +57,7 @@ export class OrdersScene extends Phaser.Scene {
       kb?.once("keydown-ENTER", next);
       return;
     }
-    this.add.text(
-      48,
-      442,
-      "Arrows: move   Enter: take, drop or collect   Esc: close",
-      TEXT.small,
-    );
+    hintLine(this, "Arrows: move   Enter: take, drop or collect   Esc: close");
     this.menu = new Menu(this, {
       x: 48,
       y: 80,

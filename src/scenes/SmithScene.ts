@@ -15,11 +15,10 @@ import { BOOTS } from "../core/equipment";
 import { COMBINE_COST, packRings, UNFORGE_RETURN } from "../core/forge";
 import { ringById } from "../core/equipment";
 import { oreRows } from "./ore-rows";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The smith dwarf's counter in the forge hut (notes 22 and 74): she sells and
@@ -46,15 +45,7 @@ export class SmithScene extends Phaser.Scene {
     const { money, message } = frame(this, "The smith", () => this.close());
     this.money = money;
     this.message = message;
-    this.add.text(
-      48,
-      482,
-      "Arrows: move   Enter: buy 1   Space: buy 5   Esc: close",
-      {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      },
-    );
+    hintLine(this, "Arrows: move   Enter: buy 1   Space: buy 5   Esc: close");
     this.menu = new Menu(this, {
       x: 24,
       y: 64,

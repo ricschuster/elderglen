@@ -6,7 +6,7 @@ import { BARS, coalFor, orePerBatch, QUARTZ } from "../core/ore";
 import { reasonText } from "../core/tools";
 import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
 
@@ -38,14 +38,11 @@ export class FurnaceScene extends Phaser.Scene {
   create(): void {
     const { message } = frame(this, "Furnace", () => this.close());
     this.message = message;
-    this.status = this.add.text(24, 430, "", {
+    this.status = this.add.text(48, 430, "", {
       ...TEXT.body,
       color: INK.ink,
     });
-    this.add.text(24, 500, "Arrows: move   Enter: choose   Esc: close", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    hintLine(this, "Arrows: move   Enter: choose   Esc: close");
     this.menu = new Menu(this, { x: 24, y: 64, w: 600, title: "Smelt" });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.menu.move(-1));

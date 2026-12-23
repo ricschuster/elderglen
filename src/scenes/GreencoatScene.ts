@@ -28,7 +28,7 @@ export class GreencoatScene extends Phaser.Scene {
       })
       .setOrigin(0.5, 0);
     this.add
-      .text(480, 500, "Esc: close", { ...TEXT.body, color: INK.inkSoft })
+      .text(480, 486, "Esc: close", { ...TEXT.body, color: INK.inkSoft })
       .setOrigin(0.5);
     this.input.keyboard?.on("keydown-ENTER", () => this.close());
   }

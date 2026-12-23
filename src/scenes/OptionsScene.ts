@@ -20,6 +20,7 @@ import {
   type Row,
   UI_SIZE_KEY,
   WORLD_ZOOM_KEY,
+  hintLine,
 } from "./panel";
 import { ASSIST_NAMES, type Assist } from "../core/fishing";
 import { stepPercent, UI_MAX, UI_MIN, ZOOM_MAX, ZOOM_MIN } from "../core/view";
@@ -34,7 +35,6 @@ import { browserKv, browserSettingsStore, loadDeviceSettings } from "./storage";
 import { audio } from "../audio/engine";
 import { currentSession, GuestSession } from "../net/session";
 import credits from "../content/audio-credits.json";
-import { TEXT, INK } from "./ui-kit";
 
 export const PROFILE_NAMES: Record<Profile, string> = {
   desktop: "Desktop",
@@ -72,11 +72,9 @@ export class OptionsScene extends Phaser.Scene {
     const { message } = frame(this, "Options", () => this.escape());
     this.message = message;
     this.say("");
-    this.add.text(
-      48,
-      482,
+    hintLine(
+      this,
       "Up and Down: move   Left and Right: smaller, larger or default   Enter: change a key   Esc: close",
-      { ...TEXT.body, color: INK.inkSoft },
     );
     this.menu = new Menu(this, {
       x: 24,

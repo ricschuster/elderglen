@@ -18,9 +18,8 @@ import type { Intent } from "../core/protocol";
 import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import type { NameAsk } from "./NameScene";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The feeding bench in the coop, or the barn (`BarnScene` is the same screen
@@ -54,11 +53,9 @@ export class CoopScene extends Phaser.Scene {
     );
     this.money = money;
     this.message = message;
-    this.add.text(
-      48,
-      482,
+    hintLine(
+      this,
       "Up/Down: choose   Enter, Space, 3: the row's buttons, left to right   Esc: close",
-      { ...TEXT.body, color: INK.inkSoft },
     );
     this.menu = new Menu(this, {
       x: 24,

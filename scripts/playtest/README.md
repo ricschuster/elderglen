@@ -58,6 +58,9 @@ errors. The game's weather and forage are random, so reruns differ.
    two builds by running the same personas on both.
 
 `node scripts/playtest/lore.mjs` digs up a library page, rereads it at the shelf and reads four carved stones (note 144).
+`node scripts/playtest/menu-fit.mjs` opens every tab of the menu and every list screen at three desktop sizes and one
+tablet size, scrolls each list to its end, and fails when texts, rows or buttons overlap or leave the frame. `ONLY=hats` runs
+the screens with that in their name.
 `node scripts/playtest/all.mjs [name ...]` runs every playtest that can pass or fail, one after the other, and prints a
 summary (the ring 1 proof, note 143 block F). It takes hours; name some to run only those.
 

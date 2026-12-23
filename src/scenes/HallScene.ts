@@ -13,7 +13,7 @@ import { endDue } from "../core/sleep";
 import { resumeSave } from "./storage";
 import { lastSeatDue, noteRooms, STORY_VISIT } from "../core/storyscenes";
 import { currentSession, GuestSession } from "../net/session";
-import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
+import { frame, Menu, TOUCH_ROW_H, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
 
@@ -31,6 +31,9 @@ export class HallScene extends Phaser.Scene {
   private bundleMenu!: Menu;
   private packMenu!: Menu;
   private detail!: Phaser.GameObjects.Text;
+  /** A long bundle's items stand in two columns, so the text ends above the backpack list. */
+  private goods!: [Phaser.GameObjects.Text, Phaser.GameObjects.Text];
+  private reward!: Phaser.GameObjects.Text;
   private money!: Phaser.GameObjects.Text;
   private message!: Phaser.GameObjects.Text;
   private column: 0 | 1 = 0;
@@ -54,13 +57,12 @@ export class HallScene extends Phaser.Scene {
       HALL_ROOMS.find((r) => r.id === this.room)?.name ?? "Village hall",
       () => this.close(),
     );
-    this.money = money;
+    // The bundle's text takes the right half, so the money stands over the left one.
+    this.money = money.setPosition(424, 48).setOrigin(1, 0);
     this.message = message;
-    this.add.text(
-      48,
-      482,
+    hintLine(
+      this,
       "Arrows: move   Enter: hand in   Left/Right: switch list   Esc: close",
-      { ...TEXT.body, color: INK.inkSoft },
     );
     this.bundleMenu = new Menu(this, {
       x: 24,
@@ -71,15 +73,18 @@ export class HallScene extends Phaser.Scene {
       rowH: TOUCH_ROW_H,
       onCursor: () => this.refresh(),
     });
-    this.detail = this.add.text(450, 64, "", {
-      ...TEXT.body,
-      color: INK.ink,
-      lineSpacing: 4,
-      wordWrap: { width: 480 },
-    });
+    const text = (x: number) =>
+      this.add.text(x, 44, "", {
+        ...TEXT.body,
+        color: INK.ink,
+        wordWrap: { width: 464 },
+      });
+    this.detail = text(450);
+    this.goods = [text(450), text(686)];
+    this.reward = text(450);
     this.packMenu = new Menu(this, {
       x: 450,
-      y: 262,
+      y: 258,
       w: 486,
       title: "Your backpack",
       visible: 3,
@@ -147,16 +152,17 @@ export class HallScene extends Phaser.Scene {
     if (!bundle) return;
 
     const given = hall.handedIn(bundle.id);
-    const lines = [
+    this.detail.setText([
       `${bundle.name}: ${hall.complete(bundle.id) ? "done" : `any ${bundle.required} of ${bundle.items.length}`}`,
       bundle.hint,
-      ...bundle.items.map(
+    ]);
+    this.layGoods(
+      bundle.items.map(
         (i) =>
           `${given.includes(i.id) ? "[x]" : "[ ]"} ${i.name ?? name(i.id)}${i.minQuality === "normal" ? "" : ` (${i.minQuality} or better)`}${i.count > 1 ? ` ${hall.have(bundle.id, i.id)}/${i.count}` : ""}`,
       ),
       `Reward: ${rewardText(bundle)}`,
-    ];
-    this.detail.setText(lines.join("\n"));
+    );
 
     const hats = bundle.reward.hats;
     if (hats && hall.complete(bundle.id)) {
@@ -192,11 +198,22 @@ export class HallScene extends Phaser.Scene {
     );
   }
 
+  /** The goods under the hint, in two columns when there are many, then the reward. */
+  private layGoods(lines: string[], reward: string): void {
+    const [left, right] = this.goods;
+    const half = lines.length > 5 ? Math.ceil(lines.length / 2) : lines.length;
+    const y = this.detail.y + this.detail.height;
+    left.setText(lines.slice(0, half)).setY(y);
+    right.setText(lines.slice(half)).setY(y);
+    this.reward.setText(reward).setY(lines.length > 0 ? y + left.height : y);
+  }
+
   /** Say why a room cannot take hand-ins yet. */
   private notReady(status: string): void {
     const left = this.state.hall.gateRemaining(this.room);
     this.bundleMenu.setRows([]);
     this.packMenu.setRows([]);
+    this.layGoods([], "");
     this.detail.setText(
       status === "locked"
         ? `Not ready yet. Finish ${left} more ${left === 1 ? "bundle" : "bundles"} in the other rooms first.`
