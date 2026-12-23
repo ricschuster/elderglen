@@ -11,6 +11,7 @@ import {
   sleepMs,
   finding,
   findings,
+  waitTitle,
 } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
@@ -54,7 +55,7 @@ await sleepMs(3000);
 const mid = await st();
 const spot = await bot.dbg();
 await p.reload();
-await sleepMs(2000);
+await waitTitle(p);
 let sc = await scenes();
 log("after reload scenes", sc);
 await bot.shot("save-title");
@@ -80,7 +81,7 @@ if (spot.tile.x !== spotAfter.x || spot.tile.y !== spotAfter.y)
 
 // 4. Restart this day returns to the morning record.
 await p.reload();
-await sleepMs(2000);
+await waitTitle(p);
 await p.mouse.click(745, 142);
 await sleepMs(300);
 await p.mouse.click(745, 142);
@@ -102,7 +103,7 @@ log(
 
 // 6. Export from Options, then Import the file into the first empty slot.
 await p.reload();
-await sleepMs(2000);
+await waitTitle(p);
 await p.keyboard.press("KeyO");
 await sleepMs(800);
 await bot.shot("save-options");
@@ -145,6 +146,7 @@ else {
     // Import into the first empty slot (slot 2).
     const imp = (await optTexts()).find((t) => t.startsWith("Import@"));
     const [ix, iy] = imp.split("@")[1].split(",").map(Number);
+    await sleepMs(1000); // a click right after the export is not taken
     const fc = p.waitForEvent("filechooser", { timeout: 5000 });
     await p.mouse.click(ix, iy);
     await (await fc).setFiles(path);

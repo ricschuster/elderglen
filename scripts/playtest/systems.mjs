@@ -15,15 +15,18 @@ import {
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+bot.skipScenes = true;
 await bot.dismissModals();
 await toStage(p, "hall-6");
 await bot.dismissModals();
 
-const open = (kind, data) =>
-  p.evaluate(
-    ([k, d]) => window.__game.scene.getScenes(true)[0].open(k, d),
+const open = async (kind, data) => {
+  await bot.dismissModals();
+  await p.evaluate(
+    ([k, d]) => window.__game.scene.getScene("farm").open(k, d),
     [kind, data],
   );
+};
 const active = (k) => p.evaluate((n) => window.__game.scene.isActive(n), k);
 const rowsOf = (scene, field) =>
   p.evaluate(
