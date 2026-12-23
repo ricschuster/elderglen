@@ -8,10 +8,10 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
-## RUNNING NOW: finish ring 1 (owner, 2026-12-22)
+## PAUSED: finish ring 1 (owner, 2026-12-23)
 
-Interiors done 2026-12-22. Then systems, story and ending. Running (resumed 2026-12-22 evening),
-state, rulings and open boxes: note 143, handoff 2026-12-22.
+Interiors, story, ending, all text and the story art are built; the sim reaches the ending from day 1. Left: the
+owner's play (`docs/play-checklist.md`) and looks. State: note 143, handoff 2026-12-23.
 
 ## FOCUS NOW: biggest payoff art (owner, 2026-12-04)
 
@@ -76,7 +76,7 @@ Open, top to bottom:
 beds), audio (note 107: listen at `/audio.html`, swap tracks), the 2026-11-23 build
 (energy, level 10 professions, Hearthsilver, beds, slayer shop, gilded creatures), the
 layout page (slices 1 to 5). Open alongside: the wiki text (#910, note 100), SC-188, the
-hosting spike (#948), note 113 (#1024), the sim (#181: the hall never finishes, note 16).
+hosting spike (#948).
 Decisions from 2026-11-18 (shrine, Diamonds, Feast caps, two-player wedding) are in notes
 12, 53 and the archive. The parked M4 and spouse build list is in `PRIORITIES_LATER.md`.
 

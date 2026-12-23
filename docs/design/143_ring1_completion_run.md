@@ -52,35 +52,21 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] D7 everyday talk and gift lines in each villager's own voice (they were one shared line for all).
   - [x] D8 the villagers stand at the wedding.
   - [x] D9 names and descriptions for the 60 heart gifts. Their pictures are an art job (list below).
-- [ ] **E, systems left in M3b:** #951, open bugs #1142 and #1124. Last Seat numbers (#181) are settled in note
+- [x] **E, systems left in M3b:** #951 (`docs/play-checklist.md`), open bugs #1142 and #1124. Last Seat numbers (#181) are settled in note
       16; the festivals (#876) are all built and only need their playtests in block F.
   - [x] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts. Played by `bed.mjs`,
         `restart-day.mjs` and `touch.mjs`; #1142 was already fixed (#1153). The tablet script
         `wedding-morning.mjs` was not run.
 - [ ] **A1, story art:** the bridge and its props, ten carvings, hall scene props, stew icon and fairy ring, heart event
-      props. An independent reviewer passes each set.
+      props. All drawn and in the game. An independent reviewer passed the bridge and the carvings; the hall props had
+      seven fixes that were not looked at again; the stew icon, fairy ring, heart props and emotes were not reviewed. The
+      climbing tree and the tide strip were not seen in the game, nor the winter ring and tree.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
-  - [ ] F1 the simulation finishes the Last Seat and reaches the ending from day 1.
+  - [x] F1 the simulation finishes the Last Seat and reaches the ending from day 1; `finish.mjs` plays the last days in the
+        game from its save.
   - [x] F2 `sweep.mjs`: all nine festivals with both variants, 11 of 11, and the 150 heart events (2026-12-23).
   - [ ] F3 `all.mjs`, every pass or fail playtest, on the final code.
-
-## Where the run went on after the pause (2026-12-22)
-
-All of this is committed on the local branch `art/other-interiors-2`, not pushed.
-
-1. **Item table:** done, and `main` is merged in.
-2. **C3 (`wip` commit):** bridge scene, Aldreth's visit and trail are built and unit tested, never played. Run
-   `node scripts/playtest/ending.mjs`, look at every `ending-*.png`, fix the staging, check frame time. Then
-   `hall-scenes`, `lore` and `heart-extras`.
-3. **E1:** the double bed is built with old saves handled, not seen in a browser (upgrade, old save, wedding scripts,
-   bedroom by day and night). Not started: lying in bed and the wake fade, #1142 (the expert run's path to 4,2),
-   `restart-day.mjs`, `touch.mjs`.
-4. **D1:** play the 30 scenes (`KIND=event BRANCHES=1 WORKERS=1 ONLY=<person>` with `sweep.mjs`), look at Marl 4 and 10,
-   Korvi 6 and 10, Maren 2 and Dilly 6 first, and give Dilly, Korvi, Marl and Maren the last "cut a tenth" read. In heart
-   events the name shows as "Rundahl", not "Old Greencoat"; emotes show as words; people flip and do not turn.
-5. Scene generator for D2 on: `art-source/build/heart-events-tools/` (not in git, this machine only).
-6. Then C4, C5, D2 to D6, the rest of E, and F.
 
 ## Decisions made in the run
 
@@ -96,9 +82,6 @@ All of this is committed on the local branch `art/other-interiors-2`, not pushed
 
 ## Art still wanted by the story build
 
-- Carvings drawn with a rock as a stand-in: lintel, plaque, nail, mine, deep, oak, milestone (with the chalk
-  candle), stack, footbridge, delta. The doorstop and the scene props are
-  rectangles in `src/scenes/story-props.ts` (list in note 144, C2).
 - The 60 heart gifts (D9) still show as colour swatches. How each should look:
   - Keepsakes at 8 hearts (furniture, `<person>-token`): Half a Tally Stick: split stick, one notch; The Third Cup:
     chipped tin cup; Thursday's Quiet Bell: small dented lamb bell; Korvi's First Nail: hooked iron nail; Very Small
@@ -130,4 +113,6 @@ All of this is committed on the local branch `art/other-interiors-2`, not pushed
 In `art-source/build/review/`: `n1e-fisher-ingame.png`, `n2f-farm-ingame.png`, `n2g-incubator.png`,
 `n1-farmstead-ingame.png`, `n3-forge-ingame.png`, `n3f-ingame.png` (mine hall, forge at night),
 `n4c-tower-ingame.png`, `n8-ingame.png` (Maren's room, the tent, the elf house),
-`n7b-ingame.png` (greenhouse, farm cave, barn and coop at night).
+`n7b-ingame.png` (greenhouse, farm cave, barn and coop at night). Story art: `a1-bridge-ingame.png`,
+`a1-carvings-ingame.png`, `a1-hall-ingame.png` (from before the last seven fixes), `a1-stew.png`, `a1-heart.png`,
+`a1-heart-ingame.png`.
