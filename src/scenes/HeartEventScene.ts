@@ -662,7 +662,9 @@ export class HeartEventScene extends Phaser.Scene {
     const foot = p.img.y + p.img.displayHeight * (1 - p.img.originY) + up;
     // On a counter it is drawn over it, and still behind whoever stands in front.
     p.img.setDepth(
-      def.flat ? DEPTH.decal + 0.6 : sortDepth(foot + (up > 0 ? 5 : 1)),
+      def.flat
+        ? DEPTH.decal + 0.6
+        : sortDepth(foot + (up > 0 ? 5 : 1) - (def.sink ?? 0)),
     );
   }
 

@@ -1,5 +1,5 @@
 {
-  "cell": [36, 28],
+  "cell": [35, 30],
   "names": [
     "story-prop-acorncap",
     "story-prop-chalk",
@@ -8,16 +8,18 @@
     "story-prop-keystone",
     "story-prop-lamp",
     "story-prop-lamppost",
+    "story-prop-notestone-winter",
     "story-prop-notestone"
   ],
   "sizes": {
     "story-prop-acorncap": [9, 7],
-    "story-prop-chalk": [7, 10],
-    "story-prop-fence": [36, 13],
-    "story-prop-handcart": [32, 22],
+    "story-prop-chalk": [5, 11],
+    "story-prop-fence": [35, 13],
+    "story-prop-handcart": [32, 18],
     "story-prop-keystone": [14, 13],
     "story-prop-lamp": [8, 12],
-    "story-prop-lamppost": [12, 28],
+    "story-prop-lamppost": [16, 30],
+    "story-prop-notestone-winter": [16, 11],
     "story-prop-notestone": [16, 11]
   }
 }

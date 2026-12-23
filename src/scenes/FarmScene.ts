@@ -2795,7 +2795,8 @@ export class FarmScene extends Phaser.Scene {
   /** The note trail's stone, papers and chalk candle (note 113), redrawn when they change. */
   private syncTrailSigns(): void {
     const signs = trailSigns(this.state, this.mapId);
-    const key = JSON.stringify(signs);
+    const { season } = dateOf(this.state.day.clock.day);
+    const key = JSON.stringify([season, signs]);
     if (key === this.signsKey) return;
     this.signsKey = key;
     for (const s of this.signs) s.destroy();
@@ -2806,7 +2807,7 @@ export class FarmScene extends Phaser.Scene {
         .image(
           (x + 0.5) * ts,
           (y + 1) * ts - 2 - (lift ?? 0),
-          propTexture(this, kind),
+          propTexture(this, kind, season),
         )
         .setOrigin(0.5, 1)
         // Chalk and paper lie on a wall or a shelf whose picture reaches a row further down.

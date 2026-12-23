@@ -12,6 +12,8 @@ interface Kind {
   rects: Rect[];
   /** Lies on the floor or the table: drawn under the people whatever its row. */
   flat?: boolean;
+  /** Sorts this many pixels north of its foot, so what it carries is drawn over it. */
+  sink?: number;
 }
 
 const OUT = 0x2a1d18;
@@ -104,8 +106,9 @@ export const PROP_KINDS: Record<string, Kind> = {
     ],
   },
   handcart: {
-    w: 26,
-    h: 16,
+    w: 32,
+    h: 18,
+    sink: 8,
     rects: [
       [OUT, 0, 5, 3, 2],
       [WOOD, 2, 4, 20, 7],
@@ -1377,7 +1380,13 @@ export const PROP_KINDS: Record<string, Kind> = {
 };
 
 /** The texture of a prop kind, drawn the first time it is asked for. */
-export function propTexture(scene: Phaser.Scene, kind: string): string {
+export function propTexture(
+  scene: Phaser.Scene,
+  kind: string,
+  season?: string,
+): string {
+  if (season === "winter" && scene.textures.exists(`story-prop-${kind}-winter`))
+    return `story-prop-${kind}-winter`;
   const key = `story-prop-${kind}`;
   if (scene.textures.exists(key)) return key;
   const def = PROP_KINDS[kind]!;

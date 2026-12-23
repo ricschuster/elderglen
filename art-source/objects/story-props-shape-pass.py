@@ -12,6 +12,7 @@ spec = importlib.util.spec_from_file_location("seed", os.path.join(HERE, "story-
 seed = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(seed)
 px, INK = seed.px, seed.INK
+SNOW = (px.INDEX_OF[("lawn", 7)], px.INDEX_OF[("lawn", 6)])
 
 
 def edit(name, edits):
@@ -20,47 +21,47 @@ def edit(name, edits):
     for x, y, rows in edits:
         for dy, row in enumerate(rows):
             for dx, c in enumerate(row):
-                if c != " ":
+                if c != " " and x + dx < a.shape[1]:
                     a[y + dy, x + dx] = INK[c]
     px.write_indexed(a, path)
 
 
-# The cart: plank joints and iron corner straps on the box, a wrapped grip on the handle.
+# The wheel, drawn over the near side: a dark iron rim, spokes with the dark between, a hub.
 edit("handcart", [
-    (7, 12, ["i"]), (13, 12, ["j", "j", "j"]), (19, 12, ["j"]), (25, 12, ["j", "j", "j"]),
-    (9, 12, ["S", "s", "K"]), (30, 12, ["S", "s", "K"]),
-    (16, 11, ["qqqq"]), (25, 11, ["qq"]),
-    (0, 9, ["hhh", "hih", "hhh"]),
-    (19, 16, ["W"]), (17, 18, ["W"]),
+    (18, 8, [
+        "   kkkkk   ",
+        " kkUUUUUkk ",
+        " kUtkvktUk ",
+        "kUktkvktkUk",
+        "kUkktvtkkUk",
+        "kUvvvKvvvUk",
+        "kUkktvtkkUk",
+        "kUktkvktkUk",
+        " kUtkvktUk ",
+        "  kkUUUkk  ",
+    ]),
 ])
 # The stone's grain and a moss fleck; the note's two lines of writing.
 edit("notestone", [
     (4, 5, ["WW"]), (8, 7, ["s", " s"]), (3, 8, ["yz"]), (10, 3, ["b b"]),
 ])
-# A chalk candle must read as one: a teardrop flame, the stick with a run of wax.
-edit("chalk", [
-    (0, 0, [
-        "...e...",
-        "..eee..",
-        "..ede..",
-        "...d...",
-        "...e...",
-        ".eeeee.",
-        ".e.d.e.",
-        ".e...e.",
-        ".e...e.",
-        "deeeeed",
-    ]),
-])
-# The post: the roof's eave lit, a brace under the lamp's shelf, a band on the shaft.
-edit("lamppost", [
-    (3, 2, ["UvvU"]), (2, 16, ["t"]), (9, 16, ["t"]), (3, 17, ["t"]), (8, 17, ["tt"]),
-    (3, 22, ["tSSKt"]),
-])
+# The chalk line breaks where the hand lifted.
+edit("chalk", [(1, 7, ["d"]), (3, 9, ["d"])])
+# The post: grain and a split, a tuft at its foot.
+edit("lamppost", [(13, 11, ["t", "t", "t"]), (14, 19, ["t", "t"]), (9, 27, ["y"]), (8, 28, ["z"])])
+# No rail runs out past the last post.
+edit("fence", [(34, 4, ["t."] * 8)])
 # The fence: weathering cracks and a nail in each post, no two posts alike.
 edit("fence", [
     (2, 2, ["t", "t"]), (18, 7, ["t", "t"]), (32, 3, ["t"]),
     (2, 5, ["K"]), (17, 5, ["K"]), (32, 5, ["K"]),
     (9, 5, ["U"]), (24, 9, ["t"]),
 ])
+snowy = px.read_indexed(os.path.join(HERE, "story-notestone.png"))
+for x in range(snowy.shape[1]):
+    ys = [y for y in range(snowy.shape[0]) if snowy[y, x] not in (0, INK["k"])]
+    if ys and x not in (0, 1, 15):
+        for n in range(1 + (3 <= x <= 7) + (x == 5)):
+            snowy[ys[0] + n, x] = SNOW[1 if n else 0]
+px.write_indexed(snowy, os.path.join(HERE, "story-notestone-winter.png"))
 print("shape pass done: story-*.png")

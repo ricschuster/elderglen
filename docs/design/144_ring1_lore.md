@@ -408,6 +408,8 @@ commands, camera, freeze, skip and hidden bystanders.
   (`art-source/objects/story-bridge-*.png`), and the handcart, keystone, acorn cap, lamp post, lantern, fence, chalk candle
   and note stone (`story-<kind>.png`). `scripts/art/export_story.py` packs them into `art/story/`; a prop's picture takes
   the place of its rectangles when its key `story-prop-<kind>` exists. The bridge has a tablet at (109,60) for its carving.
+  After the first review: the crown stone is numbered 61 and sits on the arch's crown, the far lamp stands at (119,63),
+  and Toby and Aldreth stand three tiles west, clear of the south pillar.
 
 ## Built: C5, songs, tales and the summit (2026-12-22)
 

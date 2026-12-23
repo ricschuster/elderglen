@@ -1,35 +1,41 @@
 #!/usr/bin/env python3
 """story-bridge-shape-pass: the hand pass over the King's bridge (note 143 A1).
 
-Runs on top of story-bridge-seed.py's pictures and edits pixels by hand: the dressed tablet
-with its carving in the north parapet (map tile 109, 60), cracks and chips in the flags, moss
-tufts, daylight under the arch, the ring stones that still reach out from the broken stumps and
-the big pieces lying in the river. After it the PNGs are the source. Run from art-source/:
-    python3 objects/story-bridge-seed.py --force && python3 objects/story-bridge-shape-pass.py
+Takes story-bridge-seed.py's draft and edits it by hand: the dressed tablet with its carving
+(map tile 109, 60), the crown stone with its number (61, note 144), cracks, chipped copes,
+ivy, earth in the joints, water under the arch, the big pieces lying in the river and the
+snow. Every state comes from the one whole picture, so they match pixel for pixel. It also
+cuts the crown stone, story-keystone.png, out of the finished bridge. Run from art-source/:
+    python3 objects/story-bridge-shape-pass.py
 """
+import importlib.util
 import os
-import sys
+
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "tools"))
-import px  # noqa: E402
+spec = importlib.util.spec_from_file_location("seed", os.path.join(HERE, "story-bridge-seed.py"))
+seed = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(seed)
+px, I, W, H, GAP = seed.px, seed.I, seed.W, seed.H, seed.GAP
 
-I = px.INDEX_OF
-# one letter a tone: 0..4 stone, abc leaf 1..3, W X Y water, S s snow, . leaves the pixel
+# one letter a tone: 0..4 stone, abc leaf 1..3, d e dirt, W X Y Z water, S s snow, ~ clear
 TONE = {str(n): I[("stone", n)] for n in range(5)}
-TONE.update(a=I[("leaf", 1)], b=I[("leaf", 2)], c=I[("leaf", 3)], d=I[("dirt", 1)],
+TONE.update(a=I[("leaf", 1)], b=I[("leaf", 2)], c=I[("leaf", 3)], d=I[("dirt", 1)], e=I[("dirt", 2)],
             W=I[("water", 0)], X=I[("water", 1)], Y=I[("water", 3)], Z=I[("water", 5)],
             S=I[("lawn", 7)], s=I[("lawn", 6)])
+STONE = [TONE[str(n)] for n in range(5)]
 
 
-def put(a, x, y, rows):
+def put(a, x, y, rows, on=None):
     for dy, row in enumerate(rows):
         for dx, c in enumerate(row):
-            if c != "." and 0 <= y + dy < a.shape[0] and 0 <= x + dx < a.shape[1]:
+            if c == "." or not (0 <= y + dy < a.shape[0] and 0 <= x + dx < a.shape[1]):
+                continue
+            if on is None or a[y + dy, x + dx] in on:
                 a[y + dy, x + dx] = 0 if c == "~" else TONE[c]
 
 
-# The dressed tablet: pale, framed, a lamp and two lines of cut letters.
 TABLET = [
     "000000000000000000",
     "044444444444444440",
@@ -44,29 +50,148 @@ TABLET = [
     "011111111111111110",
     "000000000000000000",
 ]
+# The crown stone: cope and course run on from the parapet, its face a shade paler, 61 cut in it.
+CROWN = [
+    "00000000000000",
+    "14444444444443",
+    "14444444444443",
+    "14444443444443",
+    "13333333333333",
+    "11111111111111",
+    "14444444444443",
+    "14441144414443",
+    "14414444114443",
+    "14411144414443",
+    "14414144414443",
+    "14441444111443",
+    "13333333333333",
+]
 CRACKS = [
     (34, 27, ["1.......", ".12.....", "...1....", "...21...", ".....1.."]),
-    (70, 40, ["....1", "...1.", ".21..", "1...."]),
-    (121, 19, ["11......", "..1.....", "...11...", ".....2.."]),
-    (150, 45, ["1...", ".1..", ".12.", "...1"]),
-    (96, 52, ["111...", "...21."]),
-    (55, 15, ["2...", "12..", "..1."]),
+    (71, 41, ["....1", "...1.", ".21..", "1...."]),
+    (122, 18, ["11......", "..1.....", "...11...", ".....2.."]),
+    (150, 43, ["1...", ".1..", ".12.", "...1"]),
+    (97, 52, ["111...", "...21."]),
+    (55, 16, ["2...", "12..", "..1."]),
+    (131, 30, [".1", "1.", "1.", ".2"]),
 ]
-CHIPS = [(47, 37), (88, 25), (104, 38), (137, 50), (63, 50), (158, 24), (30, 50), (115, 49)]
+# Where five hundred years of feet have polished the way: ragged pale patches, no two alike.
+WORN = [
+    (38, 33, ["..444...", "44444444", ".4444...", "...44..."]),
+    (58, 36, ["4444.......", "..444444444", ".....4444..."]),
+    (84, 31, ["...44444.", ".44444444", "4444.....", ".44......"]),
+    (103, 38, ["44444...", ".4444444", "....444."]),
+    (124, 34, [".444", "4444", "444.", ".4.."]),
+    (143, 41, ["....4444", "44444444", "..444..."]),
+    (33, 45, ["444..", "4444.", "..444"]),
+    (70, 26, [".44.", "4444"]),
+    (112, 45, ["4444444.", "...44444"]),
+    (157, 28, ["..44", "4444", ".44."]),
+]
+CHIPS = [(47, 37), (88, 22), (104, 45), (137, 50), (63, 52), (158, 20), (41, 55), (117, 53), (78, 18)]
+# Earth and grit washed into the joints by the banks.
+EARTH = [
+    (13, 26, ["ee...", "eeee.", ".dee.", "..d.."]),
+    (10, 41, [".eee....", "eeeeee..", "deeeeeee", ".ddeed..", "....d..."]),
+    (26, 46, ["ee.", ".de"]),
+    (15, 55, ["eeee.", ".deee"]),
+    (172, 27, ["..ee", "eeee", ".dd."]),
+    (166, 38, ["....eee.", "..eeeeee", "eeeeeed.", ".dddd..."]),
+    (158, 52, [".ee", "eed"]),
+]
+# Chipped and shifted coping: (x, y, rows) over the north and south copes.
+COPES = [
+    (33, 4, ["00", "41", "1."]),
+    (131, 4, ["000", "410", ".1."]),
+    (46, 62, ["000", ".10", "..1"]),
+    (119, 62, ["00000", "11111", "4444."]),
+    (152, 63, ["00", "0.", "1."]),
+]
 TUFT_A = [".c.c.", "cbcbc", "abbba"]
 TUFT_B = ["c..", "bcc", "aba"]
-TUFTS = [(20, 13, TUFT_B), (58, 13, TUFT_A), (131, 13, TUFT_B), (167, 13, TUFT_A),
-         (28, 59, TUFT_A), (101, 60, TUFT_B), (160, 59, TUFT_B), (44, 37, TUFT_B)]
+TUFTS = [(21, 13, TUFT_B), (58, 13, TUFT_A), (131, 13, TUFT_B), (167, 13, TUFT_A),
+         (28, 59, TUFT_A), (101, 60, TUFT_B), (160, 59, TUFT_B), (11, 30, TUFT_B), (178, 47, TUFT_B)]
+# Ivy, as old as the village bridge's: over the south cope and down the face.
+IVY_HANG = [
+    "..cc.b.....",
+    ".cbbcbcc...",
+    "cbabbabbc..",
+    ".ab.cb.ab..",
+    "..a.bcc.a..",
+    "....ab.....",
+    "...cb......",
+    "...a.c.....",
+    ".....a.....",
+]
+IVY_CLIMB = [
+    "......c..",
+    "....c.b..",
+    "...cba...",
+    "....bc...",
+    "..cbab.c.",
+    ".cbbcbcb.",
+    "..abbab..",
+    ".cbacbbc.",
+    "cbbbabba.",
+    ".aabaaa..",
+]
+IVY = [(34, 62, IVY_HANG), (137, 74, IVY_HANG), (19, 92, IVY_CLIMB), (163, 97, IVY_CLIMB), (158, 63, IVY_HANG[:6])]
+# The water seen under the arch: dashes of different lengths, none in line.
+DASHES = [
+    (60, 101, "XXXX"), (71, 96, "XX"), (79, 103, "XXXXXXX"), (93, 99, "XXX"), (112, 102, "XXXXX"),
+    (125, 98, "XX"), (64, 105, "XXXXXXXXX"), (88, 105, "YYYY"), (66, 99, "Y"), (108, 99, "YY"), (101, 104, "XXXXXX"), (118, 106, "XXXX"),
+    (85, 94, "XXXX"), (104, 93, "XX"), (73, 101, "YY"), (133, 104, "XXX"), (97, 101, "Y"), (55, 106, "XXX"),
+]
+
+
+def details(a):
+    """Everything that is on the whole bridge."""
+    a = a.copy()
+    put(a, 16, 2, TABLET)
+    for x, y, rows in CRACKS:
+        put(a, x, y, rows, on=STONE)
+    for x, y, rows in WORN:
+        put(a, x, y, rows, on=[TONE["3"]])
+    for x, y in CHIPS:
+        put(a, x, y, ["114", ".4."], on=STONE)
+    for x, y, rows in EARTH:
+        put(a, x, y, rows, on=STONE)
+    for x, y, rows in COPES:
+        put(a, x, y, rows)
+    for x, y, rows in TUFTS:
+        put(a, x, y, rows)
+    for x, y, rows in IVY:
+        put(a, x, y, rows)
+    put(a, GAP[0], 2, CROWN)
+    a[0:2, GAP[0] : GAP[1]] = 0
+    water = [TONE["W"], TONE["X"]]
+    for x, y, run in DASHES:
+        put(a, x, y, [run], on=water)
+    return a
+
+
 # Fallen masonry, each a list of dressed stones lying tipped: (corners of the top face, top
-# tone, how thick the side shows). Corners by hand, so every block keeps its straight edges.
-FALLEN_RUN = [  # a length of the ring, three wedges still together, one end under water
+# tone, how thick the side shows).
+FALLEN_RUN = [
     ([(61, 101), (70, 93), (76, 98), (67, 105)], 3, 4),
     ([(70, 93), (80, 90), (83, 96), (76, 98)], 4, 4),
     ([(80, 90), (91, 92), (89, 98), (83, 96)], 3, 4),
 ]
-FALLEN_SLAB = [  # two coping stones of the parapet, one across the other
+FALLEN_SLAB = [
     ([(111, 75), (126, 70), (128, 75), (113, 80)], 4, 3),
     ([(118, 69), (124, 66), (131, 74), (125, 77)], 3, 3),
+]
+SMALL = [(58, 68, [".00000.", "0444430", "0333210", ".00000."]),
+         (68, 100, [".0000.", "044330", "032210", ".0000."]),
+         (101, 75, [".000.", "04320", ".000."]),
+         (126, 96, ["..000..", ".04430.", "0333210", ".00000."]),
+         (103, 108, ["..00000..", ".0444430.", "033322210", "000000000"])]
+# Water breaking round what lies in it: short strokes, staggered.
+RIPPLES = [
+    (56, 72, "ZZ"), (63, 73, "XXX"), (66, 104, "XX"), (72, 105, "Z"), (99, 79, "Z"), (103, 80, "XX"),
+    (58, 108, "ZZZ"), (64, 111, "XXXX"), (74, 108, "YY"), (83, 103, "ZZ"), (88, 101, "XXX"),
+    (108, 84, "ZZ"), (115, 86, "XXX"), (123, 82, "ZZZZ"), (127, 87, "YY"), (123, 100, "ZZ"),
+    (130, 102, "XX"), (101, 112, "ZZ"), (108, 113, "XXX"),
 ]
 
 
@@ -89,8 +214,6 @@ def block(a, poly, tone, deep):
     for x, y in top:
         lit = (x, y - 1) not in top or (x - 1, y) not in top
         a[y, x] = TONE[str(min(tone + 1, 4) if lit else tone)]
-        if (x * 7 + y * 13) % 23 == 0 and not lit:
-            a[y, x] = TONE[str(tone - 1)]
     whole = top | side
     for x, y in whole:
         if any(n not in whole for n in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))):
@@ -100,88 +223,103 @@ def block(a, poly, tone, deep):
             a[y, x] = TONE["1"]
 
 
-def fallen(a, run):
-    for poly, tone, deep in run:
+def break_down(a):
+    a = seed.broken(a)
+    for x, y, rows in SMALL:
+        put(a, x, y, rows)
+    for poly, tone, deep in FALLEN_SLAB + FALLEN_RUN:
         block(a, poly, tone, deep)
-    xs = [x for p, _, _ in run for x, _ in p]
-    foot = max(y + d for p, _, d in run for _, y in p)
-    rip(a, min(xs), foot, max(xs) - min(xs))
+    for x, y, run in RIPPLES:
+        put(a, x, y, [run], on=[0])
+    return a
 
 
-def rip(a, x, foot, w):
-    """Water breaking round a stone whose foot row is `foot`."""
-    for dx in range(-3, w + 3):
-        for dy, c, step in ((1, "Z", 3), (2, "X", 1), (3, "W", 2)):
-            y, xx = foot + dy, x + dx
-            if 0 <= y < a.shape[0] and 0 <= xx < a.shape[1] and not a[y, xx] and (dx * 5 + dy * 3 + x) % 7 < 7 - 2 * dy and (dx + dy) % step:
-                a[y, xx] = TONE[c]
+# Snow: how deep it lies along a line, by hand: (from column, depths, one digit a column).
+# A 0 is a bare break; the pillar columns (0 to 17 and 175 to 191) are never in these runs.
+NORTH_COPE = [(34, "1222233222221100122223333222"), (62, "111222222333210001222"), (83, "222111"),
+              (104, "12233332222111000012222333322221100112222232221"), (151, "0012223332221110122221")]
+NORTH_FOOT = [(18, "4566666555555443333333221111"), (55, "12333222"), (71, "000111222222222333344555665421"),
+              (106, "112"), (117, "2223333333333322222221111100"), (152, "1346666665444443332211")]
+SOUTH_FOOT = [(19, "55544433332222222111"), (45, "1122"), (58, "0012222222333333333333222221111111"),
+              (101, "23455421"), (123, "111111222233444444444443332"), (162, "12233344455")]
+SOUTH_COPE = [(18, "122222333222211100122222223333"), (48, "2221100001122222333322221111"),
+              (76, "0012223333222222110012222233"), (104, "3322221100000122223333332222"),
+              (132, "211100122222333322222110012222233332221100")]
+LEDGE = [(20, "0111111100000"), (38, "11111"), (58, "001111111111100"), (118, "011111111"), (146, "1111111111111100000111")]
+PIER_SNOW = [
+    (0, 54, ["......sSSSSs......", "..sSSSSSSSSSSSSs..", ".SSSSSSSSSSSSSSSS.", "sSSSSsssSSSSSSSSSs",
+             ".ss....s..ssss...."]),
+    (0, 0, ["......SSSSSS......", "...sSSSSSSSSSSs...", ".sSSSSSSSSSSSSSSs.", ".SSSSss..sSSSSSSs.",
+            "..ss.......ss....."]),
+]
 
 
-def flags(a, broken):
-    stone = {TONE[str(n)] for n in range(5)}
-    for x, y, rows in CRACKS:
-        if broken and 34 < x + 4 < 156:
-            continue
-        put(a, x, y, rows)
-    for x, y in CHIPS:
-        if a[y, x] in stone:
-            put(a, x, y, ["114", ".4."])
-    for x, y, rows in TUFTS:
-        if broken and 36 < x < 150:
-            continue
-        put(a, x, y, rows)
-    # the middle of the way, worn pale by five hundred years of feet
-    for y in range(28, 50):
-        for x in range(a.shape[1]):
-            if a[y, x] == TONE["3"] and (x + y * 3) % 7 == 0 and 33 < y < 45:
-                a[y, x] = TONE["4"]
-
-
-def daylight(a):
-    """The far side seen under the arch: lighter water low down, ring shadow above it."""
-    water = TONE["W"]
-    for y in range(90, 108):
-        half = int(40 * ((y - 88) / 20.0) ** 0.5)
-        for x in range(96 - half, 96 + half):
-            if a[y, x] != water:
+def snow_line(a, runs, row, down=True):
+    for x0, depths in runs:
+        for dx, ch in enumerate(depths):
+            x, d = x0 + dx, int(ch)
+            if not d or not 17 <= x < W - 17 or GAP[0] - 1 <= x <= GAP[1]:
                 continue
-            if y >= 102:
-                a[y, x] = TONE["X"] if (x + 2 * y) % 13 < 11 else TONE["Y"]
-            elif y >= 98 and (x + 2 * y) % 11 < 7:
-                a[y, x] = TONE["X"]
-            elif y >= 95 and (x + 3 * y) % 17 < 3:
-                a[y, x] = TONE["X"]
-    put(a, 74, 103, ["YYY..YY.....YYYY"])
-    put(a, 106, 99, ["YY...YYY"])
+            ys = range(row(x), row(x) + d) if down else range(row(x) - d + 1, row(x) + 1)
+            for n, y in enumerate(ys):
+                if a[y, x]:
+                    edge_pixel = n == (d - 1 if down else 0)
+                    a[y, x] = TONE["s"] if edge_pixel and d > 1 else TONE["S"]
 
 
-def apply(a, state):
+def snow(a):
     a = a.copy()
-    put(a, 16, 2, TABLET)
-    flags(a, state == "broken")
-    if state != "broken":
-        daylight(a)
-        return a
-    fallen(a, FALLEN_SLAB)
-    fallen(a, FALLEN_RUN)
+    snow_line(a, NORTH_COPE, lambda x: 2 + seed.hump(x))
+    snow_line(a, NORTH_FOOT, lambda x: seed.DECK_TOP)
+    snow_line(a, SOUTH_FOOT, lambda x: seed.SOUTH - 1, down=False)
+    snow_line(a, SOUTH_COPE, lambda x: seed.SOUTH + 1)
+    snow_line(a, LEDGE, lambda x: 74)
+    for x, y, rows in PIER_SNOW:
+        put(a, x, y, rows)
+        put(a, W - len(rows[0]) - x, y, [r[::-1] for r in rows])
+    # grit under the snow shows as bare stone, weeds wear a little of it
+    for n, tone in ((1, "2"), (2, "3")):
+        a[a == I[("dirt", n)]] = TONE[tone]
+    for y in range(seed.WATER - 10, H):
+        for x in range(W):
+            if a[y, x] == TONE["c"] and a[y - 1, x] != TONE["S"]:
+                a[y, x] = TONE["S"]
     return a
 
 
-def winter_extras(a, state):
-    """Snow on the tablet's lip, the hanging stones and the fallen pieces."""
-    put(a, 17, 1, ["SSSSSSSSSSSSSSSS"])
-    if state == "broken":
-        for x, y, w in ((71, 92, 8), (65, 97, 5), (83, 91, 6), (113, 74, 10), (120, 67, 5)):
-            put(a, x, y, ["S" * w, ".s" + "S" * (w - 4)])
+FALLEN_SNOW = [
+    (64, 94, ["......SSSS....", "...sSSSSSSSs..", ".sSSS...sSSSSS", "SSs.......sSs."]),
+    (113, 70, [".....sSSSSS..", "..SSSSSSSs...", "sSSSs........"]),
+    (119, 66, [".SSS..", "sSSSS.", "...sSS"]),
+]
+
+
+def broken_snow(a):
+    for x, y, rows in FALLEN_SNOW:
+        put(a, x, y, rows, on=STONE)
+    for x, y, rows in SMALL:
+        put(a, x + 1, y + 1, ["S" * (len(rows[0]) - 3), ".s" + "S" * (len(rows[0]) - 6)], on=STONE)
+    # the hanging ring stones: snow on their upper faces only
+    for x in list(range(40, 63)) + list(range(130, 153)):
+        ys = [y for y in range(70, 100) if a[y, x] in STONE]
+        if ys and (x * 5) % 11 > 2:
+            y = ys[0]
+            a[y : y + 1 + (x % 7 > 3), x] = TONE["S"]
     return a
+
+
+def save(name, a):
+    px.write_indexed(a, os.path.join(HERE, f"story-{name}.png"))
 
 
 if __name__ == "__main__":
-    for state in ("broken", "mended", "whole"):
-        for winter in ("", "-winter"):
-            path = os.path.join(HERE, f"story-bridge-{state}{winter}.png")
-            a = apply(px.read_indexed(path), state)
-            if winter:
-                a = winter_extras(a, state)
-            px.write_indexed(a, path)
-    print("shape pass done: story-bridge-*.png")
+    whole = details(seed.whole())
+    white = snow(whole)
+    save("bridge-whole", whole)
+    save("bridge-whole-winter", white)
+    save("bridge-mended", seed.mended(whole))
+    save("bridge-mended-winter", seed.mended(white))
+    save("bridge-broken", break_down(whole))
+    save("bridge-broken-winter", broken_snow(break_down(white)))
+    save("keystone", whole[2:15, GAP[0] : GAP[1]].copy())
+    print("wrote story-bridge-*.png and story-keystone.png")
