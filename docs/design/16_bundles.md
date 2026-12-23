@@ -702,6 +702,9 @@ seeds, 336 days (three years). Each cell is the median day, with the earliest an
 - **Day 119** is the Cook's third dish: a mushroom stew from the first potato of year two. Potatoes grow in spring only,
   and the bot has no kitchen in the first spring and keeps none back. The other two need letters from Odette. In 2 of
   12 expert runs the bundle is done by day 82.
+- **Intermediate seed 11** (not done in 336 days in the table) was the bot: the Cook's third dish waited on a potato,
+  and it never brought one in, though the seed is sold every spring. With the tree rule of note 36 the same seed
+  finishes on day 273.
 - **Game faults found and fixed:** cooking and crafting took only plain goods, so silver and gold milk or wheat could not
   be used; a bundle prize was lost when the backpack was full.
 - **Still open:** the Last Seat opens about 50 days before the day 168 target (not changed). One intermediate run in 12
