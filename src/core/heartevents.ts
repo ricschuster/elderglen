@@ -251,13 +251,19 @@ export interface HeartEventsSave {
   lastDay: number;
   /** Heart speed set by choices, per person (not read yet). */
   speed: Record<string, number>;
+  /** Unseen event id to the first morning its hearts were reached (`HOLD_DAYS`). Absent when there is none. */
+  ready?: Record<string, number>;
 }
+
+/** How many days an unseen event holds back the person's later ones while it cannot play (note 62, "Order"). */
+export const HOLD_DAYS = 7;
 
 export class HeartEvents {
   private seenOn = new Map<string, number>();
   private flagSet = new Set<string>();
   private last = 0;
   private speeds = new Map<string, number>();
+  private readyOn = new Map<string, number>();
 
   seen(id: string): boolean {
     return this.seenOn.has(id);
@@ -287,7 +293,26 @@ export class HeartEvents {
   /** Mark seen. The first sighting keeps its day. */
   mark(id: string, day: number): void {
     if (!this.seenOn.has(id)) this.seenOn.set(id, day);
+    this.readyOn.delete(id);
     this.last = day;
+  }
+  /** A new morning: note the day for each unseen event whose hearts are now reached. */
+  startDay(
+    day: number,
+    hearts: (villager: string) => number,
+    defs: HeartEvent[] = HEART_EVENTS,
+  ): void {
+    for (const e of defs)
+      if (
+        !this.seenOn.has(e.id) &&
+        !this.readyOn.has(e.id) &&
+        hearts(e.villager) >= e.hearts
+      )
+        this.readyOn.set(e.id, day);
+  }
+  /** Days since the hearts for an unseen event were reached. */
+  waited(id: string, day: number): number {
+    return day - (this.readyOn.get(id) ?? day);
   }
 
   save(): HeartEventsSave {
@@ -296,6 +321,9 @@ export class HeartEvents {
       flags: [...this.flagSet],
       lastDay: this.last,
       speed: Object.fromEntries(this.speeds),
+      ...(this.readyOn.size > 0
+        ? { ready: Object.fromEntries(this.readyOn) }
+        : {}),
     };
   }
 
@@ -303,6 +331,7 @@ export class HeartEvents {
     this.seenOn.clear();
     this.flagSet.clear();
     this.speeds.clear();
+    this.readyOn.clear();
     this.last = 0;
     if (typeof raw !== "object" || raw === null) return;
     const r = raw as Partial<HeartEventsSave>;
@@ -315,6 +344,10 @@ export class HeartEvents {
     if (typeof r.speed === "object" && r.speed !== null)
       for (const [id, s] of Object.entries(r.speed))
         if (typeof s === "number" && Number.isFinite(s)) this.speeds.set(id, s);
+    if (typeof r.ready === "object" && r.ready !== null)
+      for (const [id, d] of Object.entries(r.ready))
+        if (Number.isInteger(d) && !this.seenOn.has(id))
+          this.readyOn.set(id, d);
   }
 }
 
@@ -368,9 +401,31 @@ export function conditionsMet(
 }
 
 /**
+ * Whether an earlier event of the same person holds this one back (note 62, "Order"). An unseen
+ * event of fewer hearts always does on a day it can play. On a day it cannot (it wants rain, say)
+ * it does so only until it has waited `HOLD_DAYS`, so no event is locked out for good.
+ */
+function heldBack(
+  g: GameState,
+  e: HeartEvent,
+  ctx: Pick<TriggerContext, "day" | "weather">,
+  defs: HeartEvent[],
+): boolean {
+  return defs.some(
+    (x) =>
+      x.villager === e.villager &&
+      x.hearts < e.hearts &&
+      !g.heartEvents.seen(x.id) &&
+      (conditionsMet(g, x, ctx) ||
+        g.heartEvents.waited(x.id, ctx.day) < HOLD_DAYS),
+  );
+}
+
+/**
  * The events that start now: the player is in the event's place, it is not
- * seen, its hearts and conditions hold, it is not a festival day, and no event
- * has run today (one a day, note 62). Stable order: data order.
+ * seen, its hearts and conditions hold, no earlier one of the person holds it
+ * back, it is not a festival day, and no event has run today (one a day, note
+ * 62). Stable order: data order.
  */
 export function dueEvents(
   g: GameState,
@@ -384,7 +439,8 @@ export function dueEvents(
       e.place === ctx.place &&
       inWindow(e, ctx.minute) &&
       !g.heartEvents.seen(e.id) &&
-      conditionsMet(g, e, ctx),
+      conditionsMet(g, e, ctx) &&
+      !heldBack(g, e, ctx, defs),
   );
 }
 

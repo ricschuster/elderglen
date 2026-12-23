@@ -253,7 +253,10 @@ export function sleep(
     rainOnPots(g);
   }
   // The new day: last week's gifts pay the weekly friendship bonus (note 61).
-  for (const p of g.players.each()) p.friendship.startDay(g.day.clock.day);
+  for (const p of g.players.each()) {
+    p.friendship.startDay(g.day.clock.day);
+    p.heartEvents.startDay(g.day.clock.day, (v) => p.friendship.hearts(v));
+  }
   clearMineLights(g);
   g.sprinklers.water(g.farm);
   chargeRods(g);
