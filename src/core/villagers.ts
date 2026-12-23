@@ -112,6 +112,10 @@ const toOverride = (o: RawOverride): Override => ({
   ...(o.bed ? { bed: parseTime(o.bed) } : {}),
 });
 
+/** The name the player reads: what the valley calls them (Old Greencoat, Lane), else their own. */
+export const shownName = (v: { name: string; knownAs?: string }): string =>
+  v.knownAs ?? v.name;
+
 const BEDS = data.beds as Record<string, string>;
 
 export const VILLAGERS: readonly Villager[] = data.villagers.map((v) => {

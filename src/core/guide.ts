@@ -21,7 +21,13 @@ import { shippedOf } from "./achievements";
 import { seedId, itemById, itemLabel } from "./items";
 import { splitQuality } from "./quality";
 import { clockText } from "./clock";
-import { SHOPS, VILLAGERS, type ShopHours, type Villager } from "./villagers";
+import {
+  shownName,
+  SHOPS,
+  VILLAGERS,
+  type ShopHours,
+  type Villager,
+} from "./villagers";
 import type { Taste } from "./friendship";
 import type { GameState } from "./save";
 
@@ -257,7 +263,7 @@ function personEntry(g: GameState, v: Villager): GuideEntry | undefined {
   }
   return {
     id: v.id,
-    name: v.knownAs ?? v.name,
+    name: shownName(v),
     state: "known",
     blurb: blurbOf("people", v.id),
     lines,

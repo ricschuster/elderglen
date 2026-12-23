@@ -3767,13 +3767,13 @@
   },
   {
     "id": "rundahl-supper",
-    "name": "Rundahl's Hash",
+    "name": "Greencoat's Hash",
     "sellPrice": 150,
     "energy": 140
   },
   {
     "id": "rundahl-token",
-    "name": "Rundahl's Token",
+    "name": "The Third Cup",
     "sellPrice": 0,
     "keep": true
   },

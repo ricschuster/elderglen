@@ -1,7 +1,7 @@
 import { dueEvents, playable, type Cmd, type HeartEvent } from "./heartevents";
 import type { GameState } from "./save";
 import { areaRect } from "./map";
-import { villagerById } from "./villagers";
+import { shownName, villagerById } from "./villagers";
 import type { Weather } from "./weather";
 import stageData from "../content/heart-event-stages.json";
 import { mapFiles } from "../content/maps";
@@ -59,8 +59,10 @@ export function eventAtTile(
 }
 
 /** Display name of a scene actor. */
-export const actorName = (who: string): string =>
-  who === "player" ? "You" : (villagerById(who)?.name ?? who);
+export const actorName = (who: string): string => {
+  const v = villagerById(who);
+  return who === "player" ? "You" : v ? shownName(v) : who;
+};
 
 /** What the sequencer needs to read to decide an `if`. */
 export interface RunWorld {

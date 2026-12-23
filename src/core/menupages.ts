@@ -5,7 +5,7 @@ import { MAX_HOUSE_TIER } from "./house";
 import { ELDERFRUIT_TOTAL } from "./elderfruit";
 import { HEART, POINTS, type Taste } from "./friendship";
 import type { ItemTip } from "./itemtip";
-import { VILLAGERS } from "./villagers";
+import { shownName, VILLAGERS } from "./villagers";
 import type { GameState } from "./save";
 import { bondOf, partnerOf, type PlayerMarriageBook } from "./playermarriage";
 
@@ -64,7 +64,7 @@ export function socialRows(g: GameState): SocialRow[] {
         : "friend";
     return {
       id: v.id,
-      name: met ? v.name : "???",
+      name: met ? shownName(v) : "???",
       met,
       relationship,
       hearts: met ? g.friendship.hearts(v.id) : 0,

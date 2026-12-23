@@ -20,6 +20,7 @@ import {
   dayContext,
   lyingBed,
   shopState,
+  shownName,
   villagerById,
   VILLAGERS,
   whereAt,
@@ -83,7 +84,7 @@ export function villagersOn(
       if (n.festival.map !== mapId) continue;
       out.push({
         id: v.id,
-        name: v.name,
+        name: shownName(v),
         x: n.festival.x,
         y: n.festival.y,
         placeholder: false,
@@ -96,7 +97,7 @@ export function villagersOn(
       if (walking.map !== mapId) continue;
       out.push({
         id: v.id,
-        name: v.name,
+        name: shownName(v),
         x: walking.x,
         y: walking.y,
         placeholder: false,
@@ -115,7 +116,7 @@ export function villagersOn(
       if (bed.map !== mapId) continue;
       out.push({
         id: v.id,
-        name: v.name,
+        name: shownName(v),
         x: bed.x,
         y: bed.y,
         placeholder: false,
@@ -126,7 +127,7 @@ export function villagersOn(
     if (w.asleep || w.where.transit || w.where.map !== mapId) continue;
     out.push({
       id: v.id,
-      name: v.name,
+      name: shownName(v),
       x: w.where.x,
       y: w.where.y,
       placeholder: w.where.placeholder,
@@ -343,7 +344,7 @@ export function meet(
     ` (${heartText(f.points(id))})${birthday ? " It is their birthday today!" : ""}${shopNote(g, id, day, g.day.clock.minutes)}`;
   if (!f.met(id)) {
     f.talk(id, day);
-    return { message: line("first", v.name) + tail() };
+    return { message: line("first", shownName(v)) + tail() };
   }
   // Courting and a spouse's ways are the acting player's own marriage (note 12, note 53).
   const court = courtGift(g, id, held);
@@ -359,7 +360,7 @@ export function meet(
       const jealous = jealousyLine(g, id, r.taste);
       return {
         message:
-          line(TASTE_KEY[r.taste], v.name) +
+          line(TASTE_KEY[r.taste], shownName(v)) +
           (jealous ? ` ${jealous}` : "") +
           tail(),
         consumed: held,
@@ -380,8 +381,8 @@ export function meet(
   return {
     message:
       (t.ok
-        ? line(birthday ? "birthday" : "talk", v.name)
-        : line("already", v.name)) + tail(),
+        ? line(birthday ? "birthday" : "talk", shownName(v))
+        : line("already", shownName(v))) + tail(),
   };
 }
 
@@ -390,5 +391,5 @@ export function birthdaysOn(day: number): string[] {
   const { season, dayOfSeason } = dateOf(day);
   return VILLAGERS.filter(
     (v) => v.birthday.season === season && v.birthday.day === dayOfSeason,
-  ).map((v) => v.name);
+  ).map(shownName);
 }
