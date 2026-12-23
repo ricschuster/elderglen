@@ -46,7 +46,13 @@ import { RING_TARGET, ringTile, stewTalk } from "../core/stew";
 import { drawRing } from "./fairy-ring";
 import { propTexture } from "./story-props";
 import { eventAtTile, placesAt } from "../core/eventrun";
-import { dueStoryScene, noteRooms, STORY_VISIT } from "../core/storyscenes";
+import {
+  dueStoryScene,
+  noteRooms,
+  stageSong,
+  STORY_VISIT,
+} from "../core/storyscenes";
+import { enterPiece, talkPiece, type Piece } from "../core/songs";
 import {
   inPlaceClockHeld,
   ORGANISER,
@@ -2009,6 +2015,17 @@ export class FarmScene extends Phaser.Scene {
         ? undefined
         : stewTalk(this.state, who.id, heldItem);
     if (stew !== undefined) heldItem = undefined;
+    // A song or a tale comes in place of the day's line, never of a gift (note 144).
+    const piece =
+      this.net || heldItem || stew !== undefined
+        ? undefined
+        : talkPiece(this.state, this.mapId, who.id);
+    if (piece) {
+      meet(this.state, who.id, undefined);
+      this.message = "";
+      this.playPiece(piece);
+      return true;
+    }
     const r = meet(this.state, who.id, heldItem);
     // A guest's talk or gift counts on the host too, against their own friendship (note 53).
     if (this.net instanceof GuestSession)
@@ -2709,6 +2726,16 @@ export class FarmScene extends Phaser.Scene {
     if (event) this.open("heart-event", { id: event.id });
   }
 
+  /** Show a song or tale with whoever is here (`core/songs.ts`). */
+  private playPiece(piece: Piece): void {
+    const id = stageSong(piece, this.mapId, {
+      player: tileOf(this.pos, PLAYER, this.map.tileSize),
+      present: this.villagers,
+      open: (x, y) => !this.map.isBlocked(x, y) && !this.map.isWater(x, y),
+    });
+    this.open("heart-event", { id });
+  }
+
   /**
    * Story scenes (note 144): note the day a hall room is finished, and start the scene owed on
    * this map. A guest sees none yet (ADR 0020 leaves that to M4).
@@ -2718,13 +2745,20 @@ export class FarmScene extends Phaser.Scene {
     this.checkFarBank();
     if (isGuest()) return;
     noteRooms(this.state);
-    if (isFestivalMap(this.mapId)) return;
-    const s = dueStoryScene(
-      this.state,
-      this.mapId,
-      this.registry.get(STORY_VISIT) === true,
-    );
-    if (!s) return;
+    const s = isFestivalMap(this.mapId)
+      ? undefined
+      : dueStoryScene(
+          this.state,
+          this.mapId,
+          this.registry.get(STORY_VISIT) === true,
+        );
+    // A story scene goes before a song or a tale that starts by itself (note 144).
+    if (!s) {
+      const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+      const piece = enterPiece(this.state, this.mapId, here);
+      if (piece) this.playPiece(piece);
+      return;
+    }
     this.registry.set(STORY_VISIT, true);
     this.open("heart-event", { id: s.id });
   }

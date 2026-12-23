@@ -405,3 +405,22 @@ commands, camera, freeze, skip and hidden bystanders.
   scene was only measured headless, in software; try it on a tablet.
 - **Stand-in art.** The bridge, the handcart, keystone, acorn cap, lamp post, fence, note stone, chalk candle and signature
   hats.
+
+## Built: C5, songs, tales and the summit (2026-12-22)
+
+- **Data and rules.** `songs.json` holds the six songs and five tales, words as in the texts note; `core/songs.ts` says when
+  each is heard and builds its scene. Each plays once and is reread on the library shelf; the scattered song is one row with
+  `. . .` for each verse not yet heard.
+- **Staging.** A performance is a story scene built where people stand: listeners turn to the singer, a singer lifts on each
+  verse, a teller bows now and then. Tiles are named `@x,y`, so no map needs new marks. _Considered:_ marks on nine maps.
+- **Talk pieces** come in place of the day's line, never in place of a gift.
+- **One scene a day.** A song or tale that starts by itself does not play on a day that has already had a heart event, a
+  story scene (hall, bridge, visit), the summit or another song or tale; a heart event or story scene due at the same
+  moment goes first. Held back, it stays unheard and comes on a later day (Lamplight Evening's waits a year).
+  _Considered:_ one a visit (two scenes back to back after walking out and in).
+- **Heard through a heart event:** `song-stone` (Marl at 6, sung there), and `song-tide` and verse 4 (Thalwen and Thistle at
+  6). Those two events are still placeholder text: whoever writes them puts the verses in.
+- **The summit** is a scene at the hall: everyone along both sides of the Long Table in their usual hats, the camera going
+  to whoever speaks, then the choice of toast. `summit.json` names the villager for each line; the farmstead keeper is Dilly.
+- **Not built:** a hummed tune (no audio), the whole scattered song at the bridge and each Midwinter Feast, and the hats
+  rhyme at the Hat Parade.

@@ -1270,6 +1270,9 @@ function stageObject(
 
 /** The tile of a stage mark, or undefined when the map has no such mark. */
 export function markTile(json: TiledMapJson, name: string): Spot | undefined {
+  // A scene built in code names a tile itself (`core/songs.ts`).
+  const tile = /^@(\d+),(\d+)$/.exec(name);
+  if (tile) return { x: Number(tile[1]), y: Number(tile[2]) };
   const o = stageObject(json, "mark", name);
   if (!o) return undefined;
   const size = json.tilewidth;

@@ -8,6 +8,15 @@ import { validateScene, type Cmd, type HeartEvent } from "./heartevents";
 import { isFarmMap } from "./farmtypes";
 import type { GameState } from "./save";
 import { parseTime } from "./villagers";
+import { SUMMIT_SCENE } from "./summit";
+import { stageLongTable, SUMMIT_ID } from "./summitscene";
+import {
+  markHeard,
+  pieceById,
+  stagePiece,
+  type Piece,
+  type Room,
+} from "./songs";
 
 /**
  * Story scenes (`docs/design/144_ring1_lore.md`, section 6): the heart event
@@ -46,8 +55,30 @@ export const STORY_SCENES: readonly StoryScene[] = files.flatMap(
   (f) => f.scenes,
 );
 
+/** The song or tale staged last (`core/songs.ts`): its scene is built where people stand. */
+let staged: StoryScene | undefined;
+
+export function stageSong(p: Piece, mapId: string, room: Room): string {
+  const { lines, scene } = stagePiece(p, room);
+  return stage({ id: p.id, map: mapId, title: p.title, scene }, lines);
+}
+
+/** The summit's scene at the hall (note 39). */
+export function stageSummit(): string {
+  const { lines, hats, scene } = stageLongTable();
+  const title = SUMMIT_SCENE.sceneTitle;
+  return stage({ id: SUMMIT_ID, map: "hall", title, hats, scene }, lines);
+}
+
+function stage(s: StoryScene, lines: Record<string, string>): string {
+  Object.assign(STORY_LINES, lines);
+  staged = s;
+  return s.id;
+}
+
 export const storySceneById = (id: string): StoryScene | undefined =>
-  STORY_SCENES.find((s) => s.id === id);
+  STORY_SCENES.find((s) => s.id === id) ??
+  (staged?.id === id ? staged : undefined);
 
 const sceneOfRoom = (room: string): StoryScene | undefined =>
   STORY_SCENES.find((s) => s.room === room);
@@ -208,6 +239,12 @@ export function dueStoryScene(
 
 /** The end of a story scene, watched or skipped. */
 export function finishStory(g: GameState, id: string): void {
+  // A song or tale is only heard: it takes none of the day's one story scene.
+  if (pieceById(id)) return markHeard(g, id);
+  if (id === SUMMIT_ID) {
+    g.sceneDay = g.day.clock.day;
+    return g.summit.finish();
+  }
   if (scenePlayed(g, id)) return;
   g.story.played.push(id);
   // Each gives what it gives, watched or skipped.

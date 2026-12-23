@@ -1,0 +1,433 @@
+{
+  "_note": "Songs and tales (note 144 sections 4 and 8). Words from 144_ring1_lore_texts.md sections 2 and 3, as written.",
+  "pieces": [
+    {
+      "id": "song-place-1",
+      "kind": "song",
+      "title": "The Place That Is Laid",
+      "by": "Hattie",
+      "trigger": {
+        "kind": "talk",
+        "who": "hattie",
+        "map": "inn",
+        "hearts": 2,
+        "from": "18:00"
+      },
+      "parts": [
+        {
+          "who": "hattie",
+          "text": "Oh, lay a cloth and lay a cup\nAnd put the lamp in sight,\nThere's someone still upon the road\nAnd coming home tonight."
+        }
+      ],
+      "after": {
+        "who": "hattie",
+        "text": "That is all there is of it. Mind the cutlery."
+      },
+      "verse": 1
+    },
+    {
+      "id": "song-place-2",
+      "kind": "song",
+      "title": "The Place That Is Laid",
+      "by": "Walter",
+      "trigger": {
+        "kind": "talk",
+        "who": "walter",
+        "map": "hearthwell",
+        "hearts": 2
+      },
+      "parts": [
+        {
+          "who": "walter",
+          "text": "She sent us word by post and snow\nTo say she'd not be late,\nShe'd carry in the soup herself\nAnd wash up every plate."
+        }
+      ],
+      "after": {
+        "who": "walter",
+        "text": "That is the whole song. Short, but so are fish."
+      },
+      "verse": 2
+    },
+    {
+      "id": "song-place-3",
+      "kind": "song",
+      "title": "The Place That Is Laid",
+      "by": "Rushie",
+      "trigger": {
+        "kind": "talk",
+        "who": "rushie",
+        "map": "delta",
+        "hearts": 2,
+        "from": "17:00"
+      },
+      "parts": [
+        {
+          "who": "rushie",
+          "text": "We rang the bell, we kept the soup,\nWe watched the candle through,\nAnd fifty-eight sat down to eat\nWhere fifty-nine were due."
+        }
+      ],
+      "after": {
+        "who": "rushie",
+        "text": "Gran's. No idea who was late. Somebody!"
+      },
+      "verse": 3
+    },
+    {
+      "id": "song-place-4",
+      "kind": "song",
+      "title": "The Place That Is Laid",
+      "by": "Thistle",
+      "trigger": {
+        "kind": "seen",
+        "event": "thistle-river-path-6"
+      },
+      "parts": [
+        {
+          "who": "thistle",
+          "text": "They say the river took the bridge,\nThey say she went astray.\nWe say whatever people say,\nAnd lay the place each day."
+        }
+      ],
+      "verse": 4
+    },
+    {
+      "id": "song-place-5",
+      "kind": "song",
+      "title": "The Place That Is Laid",
+      "by": "Under the end seat",
+      "trigger": {
+        "kind": "scene",
+        "scene": "hall-scene-last-seat"
+      },
+      "parts": [
+        {
+          "who": "player",
+          "text": "But someone knocked when all was dark,\nAround the back, and wet,\nAnd washed up every plate but one.\nIt's on the table yet."
+        }
+      ],
+      "verse": 5
+    },
+    {
+      "id": "song-candle",
+      "kind": "song",
+      "title": "Candle by Candle",
+      "by": "Lamplight Evening, on the beach",
+      "trigger": {
+        "kind": "enter",
+        "map": "delta",
+        "festival": "lamplight-evening",
+        "from": "21:00"
+      },
+      "parts": [
+        {
+          "who": "aurelle",
+          "text": "One for the sill where the road was begun,\nTwo for the houses that turn to the sun,\nThree for the well and four for the mill,\nFive for the horse at the top of the hill."
+        },
+        {
+          "who": "aurelle",
+          "text": "_Candle by candle and stone by stone,_\n_Nobody walks on the road alone._"
+        },
+        {
+          "who": "aurelle",
+          "text": "Six for the rain and seven for the snow,\nEight for the ones who were sorry to go,\nNine for the letter and ten for the bread,\nEleven for sleep in a stranger's bed."
+        },
+        {
+          "who": "aurelle",
+          "text": "_Candle by candle and stone by stone,_\n_Nobody walks on the road alone._"
+        },
+        {
+          "who": "aurelle",
+          "text": "Twelve for the table, and twelve for the light,\nAnd twelve we leave burning the whole of the night."
+        },
+        {
+          "who": "aurelle",
+          "text": "_Candle by candle and stone by stone,_\n_Nobody walks on the road alone._"
+        }
+      ],
+      "cast": ["aurelle", "linnet", "hattie", "walter"]
+    },
+    {
+      "id": "song-hamond",
+      "kind": "song",
+      "title": "The King Came Late",
+      "by": "The inn, Friday evenings",
+      "trigger": {
+        "kind": "enter",
+        "map": "inn",
+        "until": "22:00",
+        "weekday": "Fri",
+        "from": "20:00"
+      },
+      "parts": [
+        {
+          "who": "podge",
+          "text": "King Hamond set out for his breakfast at eight,\nWith the eggs in the pan and the toast on the plate,\nBut he stopped for a man with a wheel off his cart,\nAnd he stopped for a goose with a pain in its heart."
+        },
+        {
+          "who": "podge",
+          "text": "_So it's sit down, King Hamond, the soup's going cold,_\n_You were late as a lad and you're late now you're old!_"
+        },
+        {
+          "who": "podge",
+          "text": "King Hamond set out to be married at noon,\nWith a flower in his hat and the pipers in tune,\nBut he stopped for a widow whose chimney had blown,\nAnd he stopped for a dog that was walking alone."
+        },
+        {
+          "who": "podge",
+          "text": "_So it's sit down, King Hamond, the soup's going cold,_\n_You were late as a lad and you're late now you're old!_"
+        },
+        {
+          "who": "linnet",
+          "text": "King Hamond set out for his grave at the last,\nWith the bell going slow and the flag at half mast,\nBut he stopped for a child, and he stopped for a bird,\nAnd he's not got there yet, by the last that I heard."
+        },
+        {
+          "who": "linnet",
+          "text": "_So it's leave the door open, the soup's going cold,_\n_There's a king on the road, and he's four hundred years old!_"
+        }
+      ],
+      "cast": ["podge", "linnet", "barnaby", "bramwell"]
+    },
+    {
+      "id": "song-stone",
+      "kind": "song",
+      "title": "Sixty and One",
+      "by": "Marl",
+      "trigger": {
+        "kind": "seen",
+        "event": "marl-bridge-6"
+      },
+      "parts": [
+        {
+          "who": "marl",
+          "text": "Set it low and set it level,\nTap it twice and let it lie.\nWater's patient. Stone is patient.\nSo was she, and so am I."
+        },
+        {
+          "who": "marl",
+          "text": "One leans left and one leans right, now,\nLean them so they cannot fall.\nEvery one holds up its neighbour.\nThat's the trick, and that is all."
+        },
+        {
+          "who": "marl",
+          "text": "Leave the last one by the doorway,\nLeave it till the guests are fed.\nSixty wait, and one is waiting.\n\"Send for us,\" the old ones said."
+        }
+      ]
+    },
+    {
+      "id": "song-tide",
+      "kind": "song",
+      "title": "Before I Go",
+      "by": "Thalwen",
+      "trigger": {
+        "kind": "seen",
+        "event": "thalwen-shore-6"
+      },
+      "parts": [
+        {
+          "who": "thalwen",
+          "text": "The tide goes out with what you meant to say.\nThe tide comes in with someone else's day.\nI left a gate, a pear tree and a wall,\nA name for every gull. I've lost them all."
+        },
+        {
+          "who": "thalwen",
+          "text": "_Before I go, before I go,_\n_I'll sit a while and watch it flow._"
+        },
+        {
+          "who": "thalwen",
+          "text": "The ship is sound, the rope is newly spun.\nI've packed the cups. I have unpacked but one.\nThere's something I must do upon this shore,\nAnd I shall know it when it's at the door."
+        },
+        {
+          "who": "thalwen",
+          "text": "_Before I go, before I go,_\n_I'll sit a while and watch it flow._"
+        }
+      ]
+    },
+    {
+      "id": "song-hats",
+      "kind": "song",
+      "title": "Hats On",
+      "by": "The children on the green",
+      "trigger": {
+        "kind": "enter",
+        "map": "hearthwell",
+        "until": "12:00",
+        "dry": true,
+        "near": [80, 90],
+        "from": "9:30"
+      },
+      "parts": [
+        {
+          "who": "pim",
+          "text": "Hat on the farmer and hat on the cook,\nHat on the fellow who's stealing a look,\nHat on the queen when she carries the stew,\nCrown on the nail, and a hat on you!"
+        },
+        {
+          "who": "wren",
+          "text": "How many sitting? One, two, three.\nHow many places? More than we.\nWho is it for, then? Nobody knows.\nSkip right out and mind your toes!"
+        }
+      ],
+      "cast": ["pim", "wren", "fitch", "toby"]
+    },
+    {
+      "id": "tale-mule",
+      "kind": "tale",
+      "title": "The Mule That Took the Bridge",
+      "by": "Walter",
+      "trigger": {
+        "kind": "talk",
+        "who": "walter",
+        "map": "inn",
+        "until": "21:00",
+        "hearts": 3,
+        "from": "19:30"
+      },
+      "parts": [
+        {
+          "who": "walter",
+          "text": "Flood? That's what they tell children. It was a mule. My grandfather had it from his grandfather, who had it from the mule's side."
+        },
+        {
+          "who": "walter",
+          "text": "Button, he was called. Big as a hayrick. One winter Button walks to the middle of the old bridge and stops. Won't go on, won't go back. They tried carrots. They tried a drum. Eleven days he stood there."
+        },
+        {
+          "who": "walter",
+          "text": "Now, that was a polite sort of bridge. It had never had anybody stay. By the twelfth morning it was so embarrassed that it left. Went off downstream by itself in the dark. And Button stood there on nothing at all, until some fool mentioned it."
+        },
+        {
+          "who": "walter",
+          "text": "You laugh. I've fished that pool for fifty years and never hooked up one stone of that bridge. Not one. You'd think there would be a stone."
+        }
+      ]
+    },
+    {
+      "id": "tale-plate",
+      "kind": "tale",
+      "title": "One Too Many",
+      "by": "Hester",
+      "trigger": {
+        "kind": "talk",
+        "who": "hester",
+        "maps": ["hearthwell", "inn"],
+        "hearts": 3,
+        "after": "tale-mule"
+      },
+      "parts": [
+        {
+          "who": "hester",
+          "text": "Never mind Walter's mule. This one happened."
+        },
+        {
+          "who": "hester",
+          "text": "When I was sixteen the hall still had its roof, and we danced there at Midwinter. My aunt laid the table. Forty of us, forty-one plates. I said, Aunt Bess, you've miscounted. She said, \"I have not. The rest of you are one short.\""
+        },
+        {
+          "who": "hester",
+          "text": "It was warm, so I hung my coat on the empty chair. And forty people stopped chewing. Nobody could have told you why. My aunt took the coat off that chair and held it, the way you hold one for somebody, till I put it on."
+        },
+        {
+          "who": "hester",
+          "text": "The roof came in that spring. Next Midwinter I saw a light, and there was Walter climbing over the beams to cut the year's notch in the doorpost, because his father always had. He hadn't told a soul."
+        },
+        {
+          "who": "hester",
+          "text": "So I had to marry him."
+        }
+      ]
+    },
+    {
+      "id": "tale-ledger",
+      "kind": "tale",
+      "title": "Why Hats, Why Ledgers",
+      "by": "Rosmarin",
+      "trigger": {
+        "kind": "talk",
+        "who": "rosmarin",
+        "map": "hermit-tower",
+        "hearts": 3
+      },
+      "parts": [
+        {
+          "who": "rosmarin",
+          "text": "Sit down, mind the hedgehog. No, that's a brush. Mind the brush."
+        },
+        {
+          "who": "rosmarin",
+          "text": "Hats. You come in out of the cold and pull off your hat, and what have you said? You've said, \"I'm smaller than you.\" Nobody should have to say that with soup on the way. So, hats on. First it was a rule, then it was manners, and now it's Cordelia."
+        },
+        {
+          "who": "rosmarin",
+          "text": "And the books! People think you write down a favour so you'll get it back. Goose feathers. If I pay you back we're quits, good day, shut the gate. But if I owe you, I have to come by again, haven't I? You write it down so it's never quite finished. That's what holds a valley up. That and badgers."
+        },
+        {
+          "who": "rosmarin",
+          "text": "I did know who began it. It's in the stew somewhere."
+        },
+        {
+          "who": "rosmarin",
+          "text": "Isn't it, Badger? He says he's an owl."
+        }
+      ]
+    },
+    {
+      "id": "tale-diggers",
+      "kind": "tale",
+      "title": "That Will Do",
+      "by": "Korvi",
+      "trigger": {
+        "kind": "talk",
+        "who": "korvi",
+        "map": "forge",
+        "hearts": 3,
+        "floor": 81
+      },
+      "parts": [
+        {
+          "who": "korvi",
+          "text": "You've met the Old Diggers. Bones. Bad manners. No harm in them."
+        },
+        {
+          "who": "korvi",
+          "text": "An order came down once. Metal for twelve lamps, the warm kind, from the bottom. Best crew we had. They dug enough for twelve and sent it up. Then they waited to be told to stop."
+        },
+        {
+          "who": "korvi",
+          "text": "Nobody came. So they thought, perhaps it's thirteen. You don't down tools on a guess."
+        },
+        {
+          "who": "korvi",
+          "text": "Once a year my mother went to the top of the deep stair and shouted, \"That will do, thank you.\" I do it now. Some of them heard, I think. It's quieter on the left."
+        },
+        {
+          "who": "korvi",
+          "text": "The rest are hard of hearing. No ears."
+        }
+      ]
+    },
+    {
+      "id": "tale-bowl",
+      "kind": "tale",
+      "title": "The Man Who Paid with a Drawing",
+      "by": "Old Greencoat",
+      "trigger": {
+        "kind": "talk",
+        "who": "rundahl",
+        "map": "forest",
+        "hearts": 3,
+        "from": "19:00"
+      },
+      "parts": [
+        {
+          "who": "rundahl",
+          "text": "A man came down a road once, with no money and a great deal of weather on him. They gave him soup. \"I cannot pay,\" he said. \"Write it down, then,\" they said. He could not write, so he drew a bowl."
+        },
+        {
+          "who": "rundahl",
+          "text": "That winter he met a girl with no boots, and he remembered the bowl, and gave her his. The girl grew up and dug a well. A carter drank at the well, on a day when it mattered. He was carrying seed. The seed went into poor ground, and came up, as it does, and somebody made it into soup."
+        },
+        {
+          "who": "rundahl",
+          "text": "That is the whole tale. The bowl is still in the book. I have looked for whoever paid for it in the end, and nobody has. It is still going round."
+        },
+        {
+          "who": "rundahl",
+          "text": "It came by here in the spring, I think, with mud on its knees. More tea?"
+        }
+      ]
+    }
+  ]
+}
