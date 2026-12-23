@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 6,
-  "nextobjectid": 62,
+  "nextobjectid": 65,
   "properties": [
     {
       "name": "placeholder",
@@ -988,6 +988,36 @@
         },
         {
           "id": 47,
+          "name": "from_14_26_to_23_27_by_16_26_16_27",
+          "class": "path",
+          "type": "path",
+          "x": 232,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 32,
+              "y": 0
+            },
+            {
+              "x": 32,
+              "y": 16
+            },
+            {
+              "x": 144,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "id": 48,
           "name": "from_15_26_to_18_26",
           "class": "path",
           "type": "path",
@@ -1009,7 +1039,7 @@
           ]
         },
         {
-          "id": 48,
+          "id": 49,
           "name": "from_17_26_to_18_26",
           "class": "path",
           "type": "path",
@@ -1031,7 +1061,7 @@
           ]
         },
         {
-          "id": 49,
+          "id": 50,
           "name": "from_17_26_to_19_26",
           "class": "path",
           "type": "path",
@@ -1053,7 +1083,7 @@
           ]
         },
         {
-          "id": 50,
+          "id": 51,
           "name": "from_18_26_to_18_25",
           "class": "path",
           "type": "path",
@@ -1075,7 +1105,29 @@
           ]
         },
         {
-          "id": 51,
+          "id": 52,
+          "name": "from_18_26_to_19_26",
+          "class": "path",
+          "type": "path",
+          "x": 296,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 16,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 53,
           "name": "from_19_25_to_20_25",
           "class": "path",
           "type": "path",
@@ -1097,7 +1149,7 @@
           ]
         },
         {
-          "id": 52,
+          "id": 54,
           "name": "from_19_26_to_19_25",
           "class": "path",
           "type": "path",
@@ -1119,7 +1171,33 @@
           ]
         },
         {
-          "id": 53,
+          "id": 55,
+          "name": "from_20_25_to_18_26_by_20_26",
+          "class": "path",
+          "type": "path",
+          "x": 328,
+          "y": 408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 16
+            },
+            {
+              "x": -32,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "id": 56,
           "name": "from_20_25_to_19_26_by_19_25",
           "class": "path",
           "type": "path",
@@ -1145,7 +1223,7 @@
           ]
         },
         {
-          "id": 54,
+          "id": 57,
           "name": "from_20_25_to_22_25_by_21_25",
           "class": "path",
           "type": "path",
@@ -1171,7 +1249,7 @@
           ]
         },
         {
-          "id": 55,
+          "id": 58,
           "name": "from_20_26_to_21_25_by_21_26",
           "class": "path",
           "type": "path",
@@ -1197,7 +1275,7 @@
           ]
         },
         {
-          "id": 56,
+          "id": 59,
           "name": "from_21_25_to_18_26_by_21_26",
           "class": "path",
           "type": "path",
@@ -1223,7 +1301,7 @@
           ]
         },
         {
-          "id": 57,
+          "id": 60,
           "name": "from_21_27_to_22_28_by_22_27",
           "class": "path",
           "type": "path",
@@ -1249,7 +1327,7 @@
           ]
         },
         {
-          "id": 58,
+          "id": 61,
           "name": "from_22_28_to_21_28",
           "class": "path",
           "type": "path",
@@ -1271,7 +1349,7 @@
           ]
         },
         {
-          "id": 59,
+          "id": 62,
           "name": "from_6_31_to_15_26_by_6_26",
           "class": "path",
           "type": "path",
@@ -1297,7 +1375,7 @@
           ]
         },
         {
-          "id": 60,
+          "id": 63,
           "name": "from_6_31_to_18_26_by_6_26_15_26",
           "class": "path",
           "type": "path",
@@ -1327,7 +1405,7 @@
           ]
         },
         {
-          "id": 61,
+          "id": 64,
           "name": "from_6_31_to_20_26_by_6_26_15_26",
           "class": "path",
           "type": "path",
