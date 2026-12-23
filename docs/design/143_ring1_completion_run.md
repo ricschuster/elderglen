@@ -99,6 +99,31 @@ All of this is committed on the local branch `art/other-interiors-2`, not pushed
 - Carvings drawn with a rock as a stand-in: lintel, plaque, nail, mine, deep, oak, milestone (with the chalk
   candle), stack, footbridge, delta. The doorstop and the scene props are
   rectangles in `src/scenes/story-props.ts` (list in note 144, C2).
+- The 60 heart gifts (D9) still show as colour swatches. How each should look:
+  - Keepsakes at 8 hearts (furniture, `<person>-token`): Half a Tally Stick: split stick, one notch; The Third Cup:
+    chipped tin cup; Thursday's Quiet Bell: small dented lamb bell; Korvi's First Nail: hooked iron nail; Very Small
+    Crown Stone: tiny wedge of cut stone; A Peg with a Turnip: wooden peg, turnip on top; An Inch of Pencil: chewed
+    pencil stub; The Night Lamp: small brass lamp, low flame; Thing from a Pocket: odd fluffy pocket thing; The Plum
+    Pot: empty clay pot; Best Hinge This Month: shining iron gate hinge; The OPEN Card: window card reading OPEN; The
+    Apron Spoon: long worn wooden spoon; One End of a Rope: rope end, tight knot; The Right Bottle: full bottle, old
+    label; Board from the Gap: thin board, shelf label; Plan of an Unbuilt Room: plan, round window, water stain; The
+    First Chair Leg: crooked chair leg, singed; Nest from the Bucket: small round wren's nest; The Nineteenth Key: old
+    key, blank tag; Cordelia's Hat Block: bare wooden head; Hat with Nobody in It: sketch of empty hat; Map as Far as
+    the Gate: map, one half blank; Thistle's Blotter: blotter, backward ink; A Mitten, Too Small: tiny blue mitten;
+    One Coat Button: big horn coat button; Stamp with a Boat: small blue boat stamp; Gran's Fishing Float: red float,
+    painted face; The Trunk Key: shell-headed brass key; The Old Bag Strap: worn leather strap, buckle.
+  - Ribbons at 10 hearts (worn on the hat, `<person>-ribbon`): Rosmarin's Hat Ribbon: old gold hat ribbon; Greencoat
+    Lining: strip of green lining; Second Prize Ribbon: faded red show ribbon; The Hammer Cord: dark leather hammer
+    cord; First Yard of Line: knotted measuring cord; Maren's Hand Wrap: washed linen hand wrap; Ribbon, Forty Gold:
+    fine red shop ribbon; First Apron String: floury white string; Parcel Ribbon: blue parcel ribbon, creased; Young
+    Tree Tie: soft loop of green twine; Old Apron Lace: worn brown leather lace; Hattie's Apron String: white apron
+    string, bow; Roasting String: clean kitchen string; River Root Ribbon: muddy orange ribbon; Bandage Tie: white
+    linen bandage tie; Page 211 Marker: grey silk book marker; Plumb Line Cord: chalky blue cord; First Knife Cord:
+    rough cord, wood shavings; Branch Marker: bright knotted cloth strip; The 'Urgent' Ribbon: red tape, wax crumbs;
+    Matching Hat Strip: plain grey felt strip; Barnaby's Hatband: hatband with pencil loop; Linnet's Hair Ribbon:
+    green hair ribbon; Thistle's Page Marker: plum ribbon, frayed end; Edging with a Loose End: wool edging, loose
+    thread; Lamp Holder's String: short knife-cut string; Bit of Barge Rope: frayed tarry rope; Line from the Tangle:
+    kinked pale fishing line; Wrapping off a Cup: sea blue silk strip; Post Bundle Tie: brown post twine.
 
 ## Pictures for the owner (drawn, not approved by the owner)
 

@@ -424,40 +424,41 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Near twins to keep apart:** forgetting (Rosmarin) and tasting (Podge), both told sideways, but hers is long and his is
   a year old. Counting: Maren counts people, Hattie plates, Rosmarin nothing that comes out right.
 
-## Names for the placeholder rewards
+## Names of the heart gifts
 
-The 8 and 10 heart gifts are still called "Korvi's Token" and "Korvi's Ribbon" in the data. Ids stay. Names that fit the
-finished sets, for whoever does the item text:
+The names of the 8 and 10 heart gifts, as they stand in `furniture.json` (with a line of description, shown in the item
+tip) and `hats.json`. Ids stay `<person>-token` and `<person>-ribbon`. A name must make sense in the pack on its own, and
+agree with what the scene says about the thing.
 
 | Person | Keepsake at 8 | Ribbon at 10 |
 | --- | --- | --- |
 | Rosmarin | Half a Tally Stick | Rosmarin's Hat Ribbon |
 | Old Greencoat | The Third Cup | Greencoat Lining |
 | Dilly | Thursday's Quiet Bell | Second Prize Ribbon |
-| Korvi | The First Nail | The Hammer Cord |
-| Marl | A Very Small Crown Stone | The First Yard |
-| Maren | A Peg for the Board | Hand Wrap |
-| Odette | An Inch of Pencil | The Forty Ribbon |
+| Korvi | Korvi's First Nail | The Hammer Cord |
+| Marl | Very Small Crown Stone | First Yard of Line |
+| Maren | A Peg with a Turnip | Maren's Hand Wrap |
+| Odette | An Inch of Pencil | Ribbon, Forty Gold |
 | Dorrie | The Night Lamp | First Apron String |
-| Fitch | The Other Pocket | Parcel Ribbon |
+| Fitch | Thing from a Pocket | Parcel Ribbon |
 | Alder | The Plum Pot | Young Tree Tie |
-| Bramwell | The Best Hinge This Month | Old Apron Lace |
-| Hattie | OPEN | Hattie's Apron String |
-| Podge | The Apron Spoon | Joint String |
-| Pim | The Other End | Root Ribbon |
+| Bramwell | Best Hinge This Month | Old Apron Lace |
+| Hattie | The OPEN Card | Hattie's Apron String |
+| Podge | The Apron Spoon | Roasting String |
+| Pim | One End of a Rope | River Root Ribbon |
 | Aurelle | The Right Bottle | Bandage Tie |
-| Dunmar | The Board from the Gap | Page 211 |
-| Tilda | A Room, Never Built | Plumb Line |
-| Rufus | The First Leg | Knife Cord |
-| Wren | The Bucket Nest | Branch Marker |
-| Cuthbert | The Nineteenth Key | Urgent |
-| Cordelia | The Block at the Back | A Strip Left Over |
-| Barnaby | A Hat, With Nobody In It | Hatband |
-| Linnet | The Map as Far as the Gate | Hair Ribbon |
-| Thistle | The Blotter | The Page Marker |
-| Hester | A Mitten, Too Small | Edging, One End Loose |
-| Walter | One Coat Button | Lamp String |
-| Toby | The Boat Stamp | Barge Rope |
-| Rushie | Gran's Float | The End of the Tangle |
-| Thalwen | The Trunk Key | What the Cup Was In |
-| Aldreth | The Old Strap | Bundle Tie |
+| Dunmar | Board from the Gap | Page 211 Marker |
+| Tilda | Plan of an Unbuilt Room | Plumb Line Cord |
+| Rufus | The First Chair Leg | First Knife Cord |
+| Wren | Nest from the Bucket | Branch Marker |
+| Cuthbert | The Nineteenth Key | The 'Urgent' Ribbon |
+| Cordelia | Cordelia's Hat Block | Matching Hat Strip |
+| Barnaby | Hat with Nobody in It | Barnaby's Hatband |
+| Linnet | Map as Far as the Gate | Linnet's Hair Ribbon |
+| Thistle | Thistle's Blotter | Thistle's Page Marker |
+| Hester | A Mitten, Too Small | Edging with a Loose End |
+| Walter | One Coat Button | Lamp Holder's String |
+| Toby | Stamp with a Boat | Bit of Barge Rope |
+| Rushie | Gran's Fishing Float | Line from the Tangle |
+| Thalwen | The Trunk Key | Wrapping off a Cup |
+| Aldreth | The Old Bag Strap | Post Bundle Tie |

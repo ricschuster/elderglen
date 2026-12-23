@@ -35,7 +35,7 @@ export function itemTip(id: string, tier = 0, extra?: string): ItemTip {
   const def = itemById(base);
   const name = def?.name ?? base;
   const suffix = quality === "normal" ? "" : ` (${quality})`;
-  const described = (def as { description?: string } | undefined)?.description;
+  const described = def?.description;
   if (base.endsWith("-seed") && def)
     return {
       name: name + suffix,

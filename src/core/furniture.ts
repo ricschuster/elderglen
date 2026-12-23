@@ -21,6 +21,8 @@ import type { GameState } from "./save";
 export interface FurnitureDef {
   id: string;
   name: string;
+  /** A line for the item tip (the heart gifts). Absent: the tip says that it is not for sale. */
+  description?: string;
   /** The carpenter's price, a placeholder. */
   price: number;
   /** Placeholder colour as `#rrggbb`. */
