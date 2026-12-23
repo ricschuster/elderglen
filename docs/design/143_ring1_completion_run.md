@@ -38,7 +38,7 @@ shortened context can go on from it. Tick the list as packages land.
       summit scene's lines (#196). Packages:
   - [x] C1 found pages, the page shelf, inscriptions.
   - [x] C2 the doorstop and the six hall room scenes.
-  - [ ] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit.
+  - [x] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit. Played by `ending.mjs`.
   - [ ] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring.
   - [ ] C5 songs, tales, the summit lines and the small data edits of note 144 section 9.
 - [ ] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they

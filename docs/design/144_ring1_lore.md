@@ -391,16 +391,17 @@ commands, camera, freeze, skip and hidden bystanders.
 - **For the bridge scene (C3).** Add a data file to the list in `storyscenes.ts`, its trigger beside `dueStoryScene`, and
   its marks on `hearthwell`. A scene with no room needs `room` made optional there. `choose` works as in heart events.
 
-## Built: C3, the ending and the note trail (work in progress)
-
-Code and unit tests are in. The bridge scene, Aldreth's visit and the trail have **not been played in a browser**.
+## Built: C3, the ending and the note trail (2026-12-22)
 
 - **Scenes.** `story-scenes/ending.json`: `bridge-scene` (the next sunny day in Hearthwell after the Last Seat scene, not on a
   festival day) and `stage-3-visit` (on the farm the day after). They give the elf letter and the carrier's mark, both kept.
-- **Trail.** `trail.json` and `core/ending.ts`: the note stone in the Secret Woods, three drops and answers (each answer
-  the day after the gift), then the chalk line on the road news board. The inn's drop is at (25,16).
-- **Added.** The tracker line, eight stages (`ending-*`, `bridge-scene`, `stage-3-visit`, `trail-*`) and the playtest
-  `scripts/playtest/ending.mjs`, which has run only as far as the mended bridge.
-- **Left.** Run the playtest and look at every screenshot; measure the bridge scene's frame time; item art and guide text for
-  the carrier's mark; see that the note stone is noticeable and reachable; guests get neither scenes nor the letter.
-- **Stand-in art.** The bridge, the handcart, acorn cap, lamp post, fence, note stone, chalk candle and signature hats.
+- **Trail.** `trail.json` and `core/ending.ts`: the note stone in the Secret Woods at (36,12), three drops and answers (each
+  answer the day after the gift), then the chalk line on the road news board. The inn's drop is at (25,16). The Secret Woods
+  need a steel axe at the log, which a player at the end of ring 1 is taken to have.
+- **Also.** The tracker line, eight stages (`ending-*`, `bridge-scene`, `stage-3-visit`, `trail-*`) and the playtest
+  `scripts/playtest/ending.mjs`, from the last hand-in to the chalk line. While a scene's own stage is on screen the farm
+  under it is not drawn.
+- **Left.** Multiplayer is left out (ADR 0020), so guests get neither scenes nor the letter. The frame time of the bridge
+  scene was only measured headless, in software; try it on a tablet.
+- **Stand-in art.** The bridge, the handcart, keystone, acorn cap, lamp post, fence, note stone, chalk candle and signature
+  hats.
