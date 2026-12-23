@@ -37,6 +37,10 @@ await state((s) => {
 // ---- the forge door, on the road past the forge.
 await travel("mountain", "from_forest");
 await sleepMs(1500);
+// The door and the counter keep hours (note 139, shops.json), and a new game starts at 6:00.
+await state((s) => {
+  s.day.clock.minutes = 11 * 60;
+});
 await bot.walkTo(18, 47);
 await bot.face("up");
 await bot.key("KeyX", 200);
@@ -46,10 +50,6 @@ log(`through the forge door: ${d.map}`);
 if (d.map !== "forge") finding(`expected the forge, on ${d.map}`);
 else {
   await bot.shot("forge-inside");
-  // Counters keep hours (shops.json) and a new game starts at 6:00.
-  await state((s) => {
-    s.day.clock.minutes = 11 * 60;
-  });
   await bot.walkTo(4, 13);
   await bot.face("up");
   const money0 = await state((s) => s.money);

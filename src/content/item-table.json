@@ -521,6 +521,12 @@
     "sellPrice": 25
   },
   {
+    "id": "carriers-mark",
+    "name": "Carrier's mark",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "carved-bead",
     "name": "Carved bead",
     "sellPrice": 55
