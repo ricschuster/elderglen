@@ -2,6 +2,7 @@ import data from "../content/children.json";
 import { hostMarriage } from "./playerid";
 import { dateOf } from "./calendar";
 import { HEART, TALK_POINTS } from "./friendship";
+import { momentLine } from "./spousevoice";
 import { MAX_CHILDREN, type Child } from "./marriage";
 import type { GameState } from "./save";
 import {
@@ -19,8 +20,8 @@ import {
  * The ask comes from the spouse after bed, once the nursery exists (house tier
  * 2). A child has hearts that grow and a line or two, walks a route like any
  * villager, and has no needs, no neglect and no chores. A child stays with the
- * player after a divorce. Numbers, names and lines are placeholders in
- * `children.json` (note 07). Child sprites are M3d.
+ * player after a divorce. Numbers are placeholders in `children.json` (note 07);
+ * what the spouse says is in `spouse-voices.json`. Child sprites are M3d.
  */
 
 export { MAX_CHILDREN };
@@ -36,7 +37,7 @@ export const CHILD_HEART_CAP = data.heartCap;
 export type Stage = "baby" | "toddler" | "child";
 
 const fill = (text: string, name: string): string =>
-  text.replace("{name}", name).replace("{child}", name);
+  text.replaceAll("{name}", name).replaceAll("{child}", name);
 
 // ---- The ask ---------------------------------------------------------------
 
@@ -60,24 +61,26 @@ export function childAskDue(
   return true;
 }
 
-/** The ask's words (placeholder text), with the spouse's name. */
-export const askText = (name: string): string => fill(data.ask.text, name);
+/** The ask, in the spouse's own words. */
+export const askText = (spouseId: string, name: string): string =>
+  momentLine(spouseId, "ask", name);
 
 /**
  * The player's answer. Either answer counts as asked today, so the next ask is
- * a gap away. A yes sets the arrival `ARRIVAL_DAYS` on. Returns the reply line,
- * or "" when no ask was due.
+ * a gap away. A yes sets the arrival `ARRIVAL_DAYS` on. Returns what the spouse
+ * says to it, as a line for the morning report, or "" when no ask was due.
  */
 export function answerAsk(
   g: GameState,
   yes: boolean,
   spouseName: string,
 ): string {
-  if (!childAskDue(g)) return "";
+  const spouse = g.marriage.spouse;
+  if (!spouse || !childAskDue(g)) return "";
   const day = g.day.clock.day;
   g.marriage.askDay = day;
   if (yes) g.marriage.childDue = day + ARRIVAL_DAYS;
-  return fill(yes ? data.ask.yes : data.ask.notNow, spouseName);
+  return `${spouseName}: "${momentLine(spouse, yes ? "yes" : "notNow", spouseName)}"`;
 }
 
 // ---- The morning -----------------------------------------------------------
@@ -98,7 +101,7 @@ export function childMorning(g: GameState): ChildNews | undefined {
   return kid ? { name: kid.name } : undefined;
 }
 
-/** Report lines for the morning (placeholder text). */
+/** Report lines for the morning. */
 export function childReportLines(n: ChildNews | undefined): string[] {
   return n ? [fill(data.arrival, n.name)] : [];
 }
@@ -219,6 +222,6 @@ export function talkToChild(g: GameState, id: string): ChildTalk {
   };
 }
 
-/** The line shown when a divorce takes effect and children stay (placeholder). */
+/** The line shown when a divorce takes effect and children stay. */
 export const childDivorceLine = (spouseName: string): string =>
   fill(data.divorce, spouseName);

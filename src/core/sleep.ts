@@ -185,6 +185,8 @@ export interface SleepReport {
   child?: ChildNews;
   /** The spouse will ask about a child: the scene puts the yes or not now question (note 12, slice 5). */
   childAsk?: boolean;
+  /** What the spouse said to the answer. Set by the ask scene, for the report that follows it. */
+  childReply?: string;
 }
 
 /**

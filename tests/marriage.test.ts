@@ -90,7 +90,7 @@ describe("save", () => {
       spouse: "bramwell",
       weddingDay: 8,
       children: 1,
-      kids: [{ id: "child-1", name: "Wren", born: 0, points: 0, talkDay: 0 }],
+      kids: [{ id: "child-1", name: "Teasel", born: 0, points: 0, talkDay: 0 }],
       kissDay: 0,
     });
   });

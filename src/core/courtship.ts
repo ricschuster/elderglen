@@ -15,13 +15,14 @@ import type { GameState } from "./save";
 import type { Marriage } from "./marriage";
 import { parseTime, villagerById } from "./villagers";
 import { isRaining } from "./weather";
+import { momentLine } from "./spousevoice";
 import { setFlag } from "./worldflags";
 
 /**
  * Courtship, the proposal and the wedding (note 12, slice 2, #935). Pure rules
  * on top of `Marriage` (slice 1) and `Friendship`. Everything per person is
  * data (the candidate flag and heart cap in `villagers.json`), so all 14
- * candidates work the same. Text is placeholder until the voice sheets (M3d).
+ * candidates work the same. What they say is in `spouse-voices.json`.
  */
 
 export const BOUQUET = courtshipData.bouquet.id;
@@ -83,7 +84,7 @@ export function heldByAnother(g: GameState, id: string): boolean {
 /**
  * Give the bouquet or the token to a villager. Returns undefined when `held` is
  * neither, so the caller goes on with an ordinary gift. A refusal keeps the
- * item and says why in a gentle placeholder line.
+ * item and says why, gently.
  */
 export function courtGift(
   g: GameState,
@@ -128,7 +129,7 @@ export function courtGift(
       g.friendship.setExes(m.exes);
     }
     return {
-      message: `${name} takes the bouquet, blushing. PLACEHOLDER TEXT: you are courting.`,
+      message: `${momentLine(id, "bouquet", name)} You are courting ${name} now.`,
       consumed: true,
     };
   }
@@ -137,7 +138,7 @@ export function courtGift(
       return no(`${name} holds your hands, but asks for a little more time.`);
     if (g.houseTier < MARRIAGE_HOUSE_TIER)
       return no(
-        `${name} glances at your small cottage. PLACEHOLDER TEXT: a proper kitchen and bed first, please.`,
+        `${name} folds your fingers back round the token. Your cottage has no kitchen and no room for two. Ask the carpenter for a bigger house first.`,
       );
     if (!m.engage(id, points, g.day.clock.day))
       return no(`${name} cannot take it.`);
@@ -152,7 +153,7 @@ export function courtGift(
       )
         p.marriage.end();
     return {
-      message: `${name} says yes. PLACEHOLDER TEXT: the wedding is in three days.`,
+      message: `${momentLine(id, "token", name)} The wedding is in three days.`,
       consumed: true,
     };
   }
@@ -194,7 +195,7 @@ export function weddingMorning(g: GameState): "go" | "postponed" | "none" {
  * (owner, 2026-11-21). `today` is the day just begun. None on the wedding day itself, where
  * the wedding scene follows the report. When a festival or rain put the wedding off today
  * (`putOffDay`), it says so and names the reason (owner, 2026-11-21). `playerEngaged` is set when
- * the player's two-player engaged notice already shows, so the line is not doubled. PLACEHOLDER TEXT.
+ * the player's two-player engaged notice already shows, so the line is not doubled.
  */
 export function engagedReportLine(
   m: Pick<Marriage, "stage" | "spouse" | "weddingDay"> &
@@ -247,8 +248,8 @@ const GUEST_MARKS = ["green_front", "green_back", "green_centre"];
 
 /**
  * The wedding as a scene for the heart event runner (note 62, note 84): the
- * hat-maker's ledger reading is placeholder text on the festival green, every
- * line the same for all 14. Not in the heart event files: built from the id.
+ * two ledgers have been read on the festival green, and the one being married
+ * speaks in their own words. Not in the heart event files: built from the id.
  */
 export function weddingEvent(
   spouse: string,
@@ -268,18 +269,18 @@ export function weddingEvent(
     {
       cmd: "say",
       who: spouse,
-      line: `PLACEHOLDER TEXT. ${name} and you stand on the festival green. The two ledgers are read and joined.`,
+      line: momentLine(spouse, "vow", name),
     },
     {
       cmd: "say",
       who: "player",
-      line: "PLACEHOLDER TEXT. I do.",
+      line: "I will. Write that down.",
     },
     { cmd: "emote", who: spouse, emote: "smile" },
     {
       cmd: "say",
       who: spouse,
-      line: "PLACEHOLDER TEXT. The day is ours. Come home when you are ready.",
+      line: momentLine(spouse, "after", name),
     },
     { cmd: "fade", to: "black" },
   ];

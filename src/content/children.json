@@ -1,16 +1,13 @@
 {
-  "_note": "Children (note 12 slice 5, #938). Every number, name and line is a placeholder (note 07; child sprites and writing are M3d). Times are H:MM on the 6:00 to 26:00 day. {n} is the child's slot, 1 or 2, which picks the bed and the play spot.",
+  "_note": "Children (note 12 slice 5, #938). Every number is a placeholder (note 07; child sprites are M3d). What the spouse asks and answers is in spouse-voices.json. Lines never say he or she: nothing records it. Times are H:MM on the 6:00 to 26:00 day. {n} is the child's slot, 1 or 2, which picks the bed and the play spot.",
   "ask": {
     "_note": "The spouse asks after the player goes to bed, once the nursery exists. 'Not now' is never a no: it only waits. All in days.",
     "afterWeddingDays": 7,
     "gapDays": 7,
-    "arrivalDays": 3,
-    "text": "PLACEHOLDER TEXT: {name} sits on the edge of the bed. Would you like to start a family? There is no hurry.",
-    "yes": "PLACEHOLDER TEXT: {name} smiles. A child will join you in a few days.",
-    "notNow": "PLACEHOLDER TEXT: {name} nods. We can ask again another time."
+    "arrivalDays": 3
   },
-  "arrival": "PLACEHOLDER TEXT: A child, {child}, has come to the nursery.",
-  "names": ["Wren", "Pip"],
+  "arrival": "There is somebody new in the nursery. {child} has come to stay, and is looking at the ceiling as if it were very good.",
+  "names": ["Teasel", "Pip"],
   "heartCap": 10,
   "stages": [
     { "id": "baby", "from": 0 },
@@ -49,20 +46,38 @@
   },
   "lines": {
     "baby": [
-      "PLACEHOLDER TEXT: {name} gurgles and reaches for your finger.",
-      "PLACEHOLDER TEXT: {name} blinks up at you, calm and round-eyed."
+      "{name} takes hold of your finger and will not give it back.",
+      "{name} looks at you for a long time, and then sneezes.",
+      "{name} has kicked one sock off. It is always the same sock.",
+      "{name} says something long and serious. None of it is words.",
+      "{name} is asleep, with both fists up, like somebody who has won.",
+      "{name} laughs at your knees. You had not done anything yet."
     ],
     "toddler": [
-      "PLACEHOLDER TEXT: {name} holds up a wooden spoon. A gift!",
-      "PLACEHOLDER TEXT: {name} giggles and hides behind the crib.",
-      "PLACEHOLDER TEXT: {name} says a word that might be your name."
+      "{name} gives you a wooden spoon. Then {name} wants it back.",
+      "{name} is hiding behind the bed. You can see all of {name} but the face.",
+      "{name} says \"No!\" You had not asked anything.",
+      "{name} says a word that might be your name. It might also be \"cheese\".",
+      "{name} has put a turnip to bed, and it must not be woken.",
+      "{name} walks to you with no hands held, sits down hard, and is very proud.",
+      "{name} has your other boot on. It comes up to the middle.",
+      "{name} shows you a stone. It is a good stone. You may look, but not hold."
     ],
     "child": [
-      "PLACEHOLDER TEXT: {name} asks how the crops are doing.",
-      "PLACEHOLDER TEXT: {name} shows you a drawing of the farm.",
-      "PLACEHOLDER TEXT: {name} wants to know what is in the village today."
+      "I drew the farm. That's you. That's the house. You're bigger, because you were nearer.",
+      "I counted all the worms. There were lots, and then one more.",
+      "Why do people keep their hats on? I asked everybody, and they all said something different.",
+      "I'm not in bed because I'm not tired. I'm only lying on the floor.",
+      "When I'm big I'm going to have a farm. It'll be this one. You can stay.",
+      "I planted a button. Don't dig there.",
+      "I know a secret, and I'm not to tell you it's cake.",
+      "Can I carry something? Something heavy. Not that heavy.",
+      "I made you a soup. It's mostly outside.",
+      "I saw a snail go all the way along the wall. It took so long I had to have lunch.",
+      "I can whistle! Listen. It's in there, it just isn't coming out.",
+      "You smell of outside. I like it."
     ]
   },
-  "already": "PLACEHOLDER TEXT: {name} is busy playing and has nothing new to say today.",
-  "divorce": "PLACEHOLDER TEXT: Your children stay with you on the farm. {name} will visit them each week."
+  "already": "{name} is very busy, and will see you tomorrow.",
+  "divorce": "Your children stay with you on the farm. {name} will come and see them on Sundays, if it is dry."
 }

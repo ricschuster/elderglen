@@ -6,6 +6,12 @@ M3b (owner). Left: the owner's play (nothing in slices 2 to 5 has been seen in a
 questions (kiss energy, heart cap, MAX_CHILDREN), real lines, events and art (M3d), and multiplayer (M4).
 The questions of handoff 2026-11-14j were settled on 2026-11-16 (see "Decided 2026-11-16"). This note is the design note CLAUDE.md asks for.
 
+**Lines (2026-12-22).** Each of the 14 has their own daily lines (below 10, 10 and 12 hearts, wet days, winter), kiss,
+jealousy, 12.5 heart gift, bouquet and token answers, vow, and child question with both answers, in
+`src/content/spouse-voices.json` (voices: note 145). A field left out falls back to the shared lines
+(`src/core/spousevoice.ts`). The spouse's answer to yes or not now shows in the morning report. New children are called
+Teasel and Pip unless named, since Wren is a villager.
+
 ## Why
 
 Marriage is a long-term goal in Stardew Valley and a main reason players keep

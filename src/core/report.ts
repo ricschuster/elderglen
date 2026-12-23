@@ -67,6 +67,7 @@ export function reportLines(r: SleepReport): string[] {
     );
   lines.push(...spouseReportLines(r.spouse));
   lines.push(...divorceReportLines(r.divorce));
+  if (r.childReply) lines.push(r.childReply);
   lines.push(...childReportLines(r.child));
   if (r.houseFinished) {
     lines.push("The carpenter has finished. Your new rooms are ready.");
