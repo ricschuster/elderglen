@@ -13,7 +13,6 @@ const MARK = "PLACEHOLDER TEXT";
 const UNWRITTEN = [
   "_shared",
   "aldreth",
-  "barnaby",
   "hester",
   "linnet",
   "rushie",

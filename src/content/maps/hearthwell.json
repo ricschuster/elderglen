@@ -23,7 +23,7 @@
   "width": 120,
   "height": 110,
   "nextlayerid": 24,
-  "nextobjectid": 555,
+  "nextobjectid": 565,
   "properties": [
     {
       "name": "placeholder",
@@ -18447,6 +18447,214 @@
             {
               "x": -64,
               "y": -64
+            }
+          ]
+        },
+        {
+          "id": 555,
+          "name": "green_at_71_94",
+          "class": "mark",
+          "type": "mark",
+          "x": 1144,
+          "y": 1512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 556,
+          "name": "green_at_80_91",
+          "class": "mark",
+          "type": "mark",
+          "x": 1288,
+          "y": 1464,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 557,
+          "name": "green_at_81_91",
+          "class": "mark",
+          "type": "mark",
+          "x": 1304,
+          "y": 1464,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 558,
+          "name": "green_at_89_94",
+          "class": "mark",
+          "type": "mark",
+          "x": 1432,
+          "y": 1512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 559,
+          "name": "green_from_71_90_to_80_90_by_79_90",
+          "class": "path",
+          "type": "path",
+          "x": 1144,
+          "y": 1448,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 128,
+              "y": 0
+            },
+            {
+              "x": 144,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 560,
+          "name": "green_from_71_94_to_78_93_by_78_94",
+          "class": "path",
+          "type": "path",
+          "x": 1144,
+          "y": 1512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 112,
+              "y": 0
+            },
+            {
+              "x": 112,
+              "y": -16
+            }
+          ]
+        },
+        {
+          "id": 561,
+          "name": "green_from_71_94_to_79_93_by_79_94",
+          "class": "path",
+          "type": "path",
+          "x": 1144,
+          "y": 1512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 128,
+              "y": 0
+            },
+            {
+              "x": 128,
+              "y": -16
+            }
+          ]
+        },
+        {
+          "id": 562,
+          "name": "green_from_80_97_to_80_91",
+          "class": "path",
+          "type": "path",
+          "x": 1288,
+          "y": 1560,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -96
+            }
+          ]
+        },
+        {
+          "id": 563,
+          "name": "green_from_80_97_to_81_91_by_80_93_81_93",
+          "class": "path",
+          "type": "path",
+          "x": 1288,
+          "y": 1560,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -64
+            },
+            {
+              "x": 16,
+              "y": -64
+            },
+            {
+              "x": 16,
+              "y": -96
+            }
+          ]
+        },
+        {
+          "id": 564,
+          "name": "green_from_89_94_to_81_93_by_81_94",
+          "class": "path",
+          "type": "path",
+          "x": 1432,
+          "y": 1512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -128,
+              "y": 0
+            },
+            {
+              "x": -128,
+              "y": -16
             }
           ]
         }
