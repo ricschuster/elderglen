@@ -229,18 +229,27 @@ export function serializeSettings(s: Settings): string {
   return JSON.stringify({ version: SETTINGS_VERSION, ...s });
 }
 
-/** Keep valid entries. Any duplicate or reserved key sends all keys to default. */
+/**
+ * Keep valid entries. A saved record that uses a key twice, or a reserved key, sends all keys to default. An
+ * action the record does not know yet (added in a later version) never costs the player a key: if its default is
+ * taken, it gets the key that was freed.
+ */
 function cleanBindings(raw: unknown): Bindings {
   const out = defaultBindings();
   if (!isObject(raw)) return out;
-  for (const id of Object.keys(out)) {
+  const saved = Object.keys(out).flatMap((id): [string, string][] => {
     const v = raw[id];
-    if (typeof v === "string" && v !== "") out[id] = v;
+    return typeof v === "string" && v !== "" ? [[id, v]] : [];
+  });
+  const codes = saved.map(([, code]) => code);
+  if (codes.some((k) => isReserved(k)) || new Set(codes).size < codes.length)
+    return out;
+  for (const [id, code] of saved) {
+    const owner = Object.keys(out).find((o) => o !== id && out[o] === code);
+    if (owner !== undefined) out[owner] = out[id]!;
+    out[id] = code;
   }
-  const keys = Object.values(out);
-  const bad =
-    keys.some((k) => isReserved(k)) || new Set(keys).size < keys.length;
-  return bad ? defaultBindings() : out;
+  return out;
 }
 
 /** Saved volumes and mute, field by field, falling back to the defaults. */

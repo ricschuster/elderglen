@@ -135,7 +135,10 @@ describe("settings record", () => {
   });
 
   it("drops bindings with a duplicate or reserved key", () => {
-    const dup = JSON.stringify({ version: 1, bindings: { use: "KeyX" } });
+    const dup = JSON.stringify({
+      version: 1,
+      bindings: { use: "KeyV", action: "KeyV" },
+    });
     expect(deserializeSettings(dup).bindings).toEqual(defaultBindings());
     const res = JSON.stringify({ version: 1, bindings: { use: "Escape" } });
     expect(deserializeSettings(res).bindings).toEqual(defaultBindings());
@@ -208,5 +211,33 @@ describe("dialogueKeys", () => {
     const keys = dialogueKeys({ ...defaultBindings(), use: "KeyP" });
     expect(keys.has("KeyP")).toBe(true);
     expect(keys.has("KeyC")).toBe(false);
+  });
+});
+
+describe("a saved record older than an action", () => {
+  const load = (bindings: Record<string, string>) =>
+    deserializeSettings(
+      JSON.stringify({ version: 1, profile: "desktop", bindings }),
+    ).bindings;
+
+  it("keeps the player's key and gives the new action the freed one", () => {
+    const b = load({ moveRight: "KeyL", moveLeft: "KeyJ" });
+    expect(b.moveRight).toBe("KeyL");
+    expect(b.moveLeft).toBe("KeyJ");
+    expect(b.journal).toBe(defaultBindings().moveLeft);
+    expect(new Set(Object.values(b)).size).toBe(ACTIONS.length);
+  });
+
+  it("keeps every key when an old full record lacks one action", () => {
+    for (const { id } of ACTIONS) {
+      const old = { ...defaultBindings() };
+      const taken = old[id]!;
+      delete old[id];
+      const other = Object.keys(old)[0]!;
+      old[other] = taken;
+      const b = load(old);
+      for (const k of Object.keys(old)) expect(b[k]).toBe(old[k]);
+      expect(new Set(Object.values(b)).size).toBe(ACTIONS.length);
+    }
   });
 });
