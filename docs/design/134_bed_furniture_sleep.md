@@ -124,3 +124,6 @@ the game, 2026-12-13).
   (`scenes/bed-cover.ts`), so only the head and shoulders show over the cover.
 - Seen in the browser with the oak bed. The other four beds have a cover height each and have not been looked at.
 - Only in a game of one. A shared world keeps its own bed screen and shows no lying.
+- A night ends once: the clock stands while the farmer lies in bed, nothing can be done from bed, and a second call
+  for the same night is ignored (`core/onenight.ts`). A house finished in the night is drawn before the farmer gets
+  up. Played by `sleep-edges.mjs`.

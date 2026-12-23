@@ -38,6 +38,7 @@ const RUNS = {
   "wall-lever": ["wall-lever"],
   shrine: ["shrine"],
   bed: ["bed"],
+  "sleep-edges": ["sleep-edges"],
   marriage: ["marriage"],
   "spouse-day": ["spouse-day"],
   family: ["family", ["married"]],

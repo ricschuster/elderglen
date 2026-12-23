@@ -86,6 +86,9 @@ export interface Spot {
 }
 
 export const NOTE_STONE: Spot = { map: "secret-woods", x: 36, y: 12 };
+/** True on the tile the note's stone stands on, which is solid. */
+export const isNoteStone = (map: string, x: number, y: number): boolean =>
+  map === NOTE_STONE.map && x === NOTE_STONE.x && y === NOTE_STONE.y;
 export const ROAD_BOARD: Spot = { map: "hearthwell", x: 101, y: 59 };
 
 interface Drop extends Spot {

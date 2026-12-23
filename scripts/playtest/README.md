@@ -48,7 +48,11 @@ errors. The game's weather and forage are random, so reruns differ.
    with a held key, sleeps when the energy is low, and reports the days, energy
    and wood to reach 450 wood (`WOOD_TARGET` changes it). About 3 minutes.
 
-10. `npm run sim -- <expert|intermediate|casual> [runs] [maxDay]` is not a browser
+10. `node scripts/playtest/sleep-edges.mjs` checks the edges of a night in bed (note 134): 2:00 striking while the
+    light goes, Action in the fade, the morning the house is finished, the menu on waking and a wedding on such a
+    morning. `CASES=1,3` runs some of them. About two minutes.
+
+11. `npm run sim -- <expert|intermediate|casual> [runs] [maxDay]` is not a browser
    run. It plays the rules in `src/core/` headless (`docs/design/98_headless_playtest.md`),
    charges game minutes for walking and key presses, and prints the days to each
    hall bundle over many seeds (the bot does not play Woodland, Artisan Goods or
