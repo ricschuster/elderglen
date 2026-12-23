@@ -2,7 +2,7 @@
 """story-bridge-shape-pass: the hand pass over the King's bridge (note 143 A1).
 
 Takes story-bridge-seed.py's draft and edits it by hand: the dressed tablet with its carving
-(map tile 109, 60), the crown stone with its number (61, note 144), cracks, chipped copes,
+(map tile 109, 60), the bare crown stone, cracks, chipped copes,
 ivy, earth in the joints, water under the arch, the big pieces lying in the river and the
 snow. Every state comes from the one whole picture, so they match pixel for pixel. It also
 cuts the crown stone, story-keystone.png, out of the finished bridge. Run from art-source/:
@@ -50,21 +50,22 @@ TABLET = [
     "011111111111111110",
     "000000000000000000",
 ]
-# The crown stone: cope and course run on from the parapet, its face a shade paler, 61 cut in it.
+# The crown stone: cope and course run on from the parapet, its face a shade paler and bare
+# (its number is on the underside, note 144). Sixteen wide with the joint at each side.
 CROWN = [
-    "00000000000000",
-    "14444444444443",
-    "14444444444443",
-    "14444443444443",
-    "13333333333333",
-    "11111111111111",
-    "14444444444443",
-    "14441144414443",
-    "14414444114443",
-    "14411144414443",
-    "14414144414443",
-    "14441444111443",
-    "13333333333333",
+    "0000000000000000",
+    "0144444444444430",
+    "0144444444444430",
+    "0144444344444430",
+    "0133333333333330",
+    "0111111111111110",
+    "0144444444444430",
+    "0144444444444430",
+    "0144444444443430",
+    "0144444444444430",
+    "0144344444444430",
+    "0144444444444430",
+    "0133333333333330",
 ]
 CRACKS = [
     (34, 27, ["1.......", ".12.....", "...1....", "...21...", ".....1.."]),
@@ -110,7 +111,7 @@ COPES = [
 TUFT_A = [".c.c.", "cbcbc", "abbba"]
 TUFT_B = ["c..", "bcc", "aba"]
 TUFTS = [(21, 13, TUFT_B), (58, 13, TUFT_A), (131, 13, TUFT_B), (167, 13, TUFT_A),
-         (28, 59, TUFT_A), (101, 60, TUFT_B), (160, 59, TUFT_B), (11, 30, TUFT_B), (178, 47, TUFT_B)]
+         (28, 59, TUFT_A), (101, 60, TUFT_B), (160, 59, TUFT_B), (9, 30, TUFT_B), (181, 47, TUFT_B)]
 # Ivy, as old as the village bridge's: over the south cope and down the face.
 IVY_HANG = [
     "..cc.b.....",
@@ -160,9 +161,11 @@ def details(a):
         put(a, x, y, rows)
     for x, y, rows in TUFTS:
         put(a, x, y, rows)
+    for x, y, rows in OVER_W + OVER_E + BLADES:
+        put(a, x, y, rows)
     for x, y, rows in IVY:
         put(a, x, y, rows)
-    put(a, GAP[0], 2, CROWN)
+    put(a, GAP[0] - 1, 2, CROWN)
     a[0:2, GAP[0] : GAP[1]] = 0
     water = [TONE["W"], TONE["X"]]
     for x, y, run in DASHES:
@@ -221,6 +224,15 @@ def block(a, poly, tone, deep):
     for x, y in side:
         if (x, y - 1) in top:
             a[y, x] = TONE["1"]
+
+
+# Road grit and grass lapping over the ends: (x, y, rows), "~" lets the map through.
+OVER_W = [(4, 17, ["~~", "~"]), (6, 28, ["~~~", "~~", "~"]), (4, 35, ["~"]), (7, 43, ["~~", "~"]),
+          (5, 52, ["~~~", "~"]), (4, 58, ["~~"])]
+OVER_E = [(185, 19, [".~", "~~"]), (187, 27, ["~", "~"]), (184, 34, ["..~", "~~~", ".~~"]),
+          (186, 45, ["~", "~"]), (182, 52, ["..~", ".~~"]), (184, 59, ["..~"])]
+BLADES = [(4, 37, ["c.", "bc", "ab"]), (6, 47, ["c", "b"]), (5, 56, [".c", "cb", "ba"]),
+          (185, 41, [".c", "cb"]), (183, 50, ["c.", "ba"]), (184, 56, ["c.c", "bab"])]
 
 
 def break_down(a):
@@ -321,5 +333,5 @@ if __name__ == "__main__":
     save("bridge-mended-winter", seed.mended(white))
     save("bridge-broken", break_down(whole))
     save("bridge-broken-winter", broken_snow(break_down(white)))
-    save("keystone", whole[2:15, GAP[0] : GAP[1]].copy())
+    save("keystone", whole[2:15, GAP[0] - 1 : GAP[1] + 1].copy())
     print("wrote story-bridge-*.png and story-keystone.png")

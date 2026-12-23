@@ -137,25 +137,27 @@ def deck(a, rng):
     a[DECK_TOP + 1] = np.where(a[DECK_TOP + 1] == K(3), K(2), a[DECK_TOP + 1])
 
 
-# Where the flags give out on each bank, by row, so the map's own road and grass take over.
-END_W = [(14, 4), (25, 8), (29, 5), (33, 11), (37, 7), (40, 3), (43, 9), (47, 12), (51, 6), (55, 3), (62, 3)]
-END_E = [(14, 4), (25, 6), (28, 11), (32, 8), (36, 3), (41, 7), (45, 12), (49, 9), (52, 4), (56, 3), (62, 3)]
+# Where the flags give out on each bank, a course at a time: whole or half flags, the steps
+# between courses shallow.
+END_W = [(14, 4), (24, 6), (32, 4), (39, 7), (49, 5), (56, 4)]
+END_E = [(14, 5), (24, 3), (31, 5), (39, 4), (49, 7), (56, 5)]
 
 
 def ends(a):
+    """A laid edge on each bank: a mortar joint and no dark outline, so it reads as mended."""
     for y in range(DECK_TOP, SOUTH):
         for table, west in ((END_W, True), (END_E, False)):
             e = [v for y0, v in table if y0 <= y][-1]
-            if any(y == y0 for y0, _ in table[1:]):
-                e += 1  # a knocked off corner
-            if west:
-                a[y, :e] = 0
-                a[y, e] = K(0)
-                a[y, e + 1] = K(1)
-            else:
-                a[y, W - e :] = 0
-                a[y, W - e - 1] = K(0)
-                a[y, W - e - 2] = K(2)
+            step = any(y == y0 for y0, _ in table[1:])
+            cols = range(e) if west else range(W - e, W)
+            a[y, list(cols)] = 0
+            edge, inner = (e, e + 1) if west else (W - e - 1, W - e - 2)
+            a[y, edge] = K(2)
+            a[y, inner] = K(4) if west else K(3)
+            if step:  # the joint between two courses runs out to the edge
+                a[y, edge : edge + (5 if west else 1)] = K(2)
+                if not west:
+                    a[y, edge - 4 : edge + 1] = K(2)
 
 
 def south_face(a, rng):
