@@ -23,7 +23,7 @@
   "width": 120,
   "height": 110,
   "nextlayerid": 24,
-  "nextobjectid": 655,
+  "nextobjectid": 668,
   "properties": [
     {
       "name": "placeholder",
@@ -20359,6 +20359,254 @@
             {
               "x": -32,
               "y": -112
+            }
+          ]
+        },
+        {
+          "id": 655,
+          "name": "outpost_yard_at_100_68",
+          "class": "mark",
+          "type": "mark",
+          "x": 1608,
+          "y": 1096,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 656,
+          "name": "outpost_yard_at_101_63",
+          "class": "mark",
+          "type": "mark",
+          "x": 1624,
+          "y": 1016,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 657,
+          "name": "outpost_yard_at_101_64",
+          "class": "mark",
+          "type": "mark",
+          "x": 1624,
+          "y": 1032,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 658,
+          "name": "outpost_yard_at_101_68",
+          "class": "mark",
+          "type": "mark",
+          "x": 1624,
+          "y": 1096,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 659,
+          "name": "outpost_yard_at_101_69",
+          "class": "mark",
+          "type": "mark",
+          "x": 1624,
+          "y": 1112,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 660,
+          "name": "outpost_yard_at_99_68",
+          "class": "mark",
+          "type": "mark",
+          "x": 1592,
+          "y": 1096,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 661,
+          "name": "outpost_yard_from_100_68_to_94_71_by_100_71",
+          "class": "path",
+          "type": "path",
+          "x": 1608,
+          "y": 1096,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 48
+            },
+            {
+              "x": -96,
+              "y": 48
+            }
+          ]
+        },
+        {
+          "id": 662,
+          "name": "outpost_yard_from_101_63_to_101_67_by_101_66",
+          "class": "path",
+          "type": "path",
+          "x": 1624,
+          "y": 1016,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 48
+            },
+            {
+              "x": 0,
+              "y": 64
+            }
+          ]
+        },
+        {
+          "id": 663,
+          "name": "outpost_yard_from_101_64_to_101_67",
+          "class": "path",
+          "type": "path",
+          "x": 1624,
+          "y": 1032,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 48
+            }
+          ]
+        },
+        {
+          "id": 664,
+          "name": "outpost_yard_from_101_67_to_101_63",
+          "class": "path",
+          "type": "path",
+          "x": 1624,
+          "y": 1080,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -64
+            }
+          ]
+        },
+        {
+          "id": 665,
+          "name": "outpost_yard_from_94_71_to_92_71",
+          "class": "path",
+          "type": "path",
+          "x": 1512,
+          "y": 1144,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -32,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 666,
+          "name": "outpost_yard_from_94_73_to_102_68_by_102_73",
+          "class": "path",
+          "type": "path",
+          "x": 1512,
+          "y": 1176,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 128,
+              "y": 0
+            },
+            {
+              "x": 128,
+              "y": -80
+            }
+          ]
+        },
+        {
+          "id": 667,
+          "name": "outpost_yard_from_94_73_to_103_68_by_103_73",
+          "class": "path",
+          "type": "path",
+          "x": 1512,
+          "y": 1176,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 144,
+              "y": 0
+            },
+            {
+              "x": 144,
+              "y": -80
             }
           ]
         }
