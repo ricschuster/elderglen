@@ -11,6 +11,7 @@ import {
   findings,
   isWalk,
   setMap,
+  waitHooks,
 } from "./lib.mjs";
 
 const { b, p, errs } = await launch({
@@ -187,12 +188,27 @@ async function holdAxis(axis, target) {
 }
 
 async function walkTo(tx, ty) {
+  const startMap = (await bot.dbg()).map;
   for (let attempt = 0; attempt < 4; attempt++) {
     const d = await bot.dbg();
     // The live blocked tiles (trees, rocks, machines) change per game: plan around them.
     await bot.refreshMap();
     const path = bot.bfs(d.tile, { x: tx, y: ty });
-    if (!path) throw new Error(`no path to ${tx},${ty}`);
+    if (!path) {
+      // A long way the script's planner loses (litter, edges): take the game's own route, as a tap would.
+      if (!(await p.evaluate(([x, y]) => window.farmWalk(x, y), [tx, ty])))
+        throw new Error(
+          `no path to ${tx},${ty} from ${JSON.stringify((await bot.dbg()).tile)} on ${(await bot.dbg()).map}, scenes ${await sceneNow()}`,
+        );
+      // Bounded: a route the farmer is stuck on must end in an error, not a hang.
+      for (let n = 0; n < 900 && (await bot.dbg()).walking; n++)
+        await sleepMs(100);
+      const now = await bot.dbg();
+      // An exit on the way takes the farmer to the next map: that walk is over.
+      if (now.map !== startMap || (now.tile.x === tx && now.tile.y === ty))
+        return;
+      continue;
+    }
     let i = 0;
     while (i < path.length - 1) {
       const a = path[i];
@@ -583,11 +599,11 @@ await sleepMs(900);
 const inHall = await bot.dbg();
 if (inHall.map !== "hall")
   finding(`Action on the hall door did not enter the hall (map ${inHall.map})`);
-await walkTo(4, 2);
+await walkTo(14, 21);
 await faceTo("up");
 const bundle = await p.evaluate(() => {
   const st = window.__game.registry.get("state");
-  // The scroll at 4,2 is the foragers' shelf: its first bundle is the one shown.
+  // The scroll at 14,20 is the foragers' shelf: its first bundle is the one shown.
   const b = st.hall.bundlesIn("foragers-shelf")[0];
   window.farmGive(b.items[0].id, 1);
   return { id: b.id, item: b.items[0].id };
@@ -622,7 +638,7 @@ else {
   await tapLabel("hall", "Close");
   await sleepMs(300);
 }
-await walkTo(23, 18);
+await walkTo(...interior("hall").exit);
 await faceTo("down");
 await actTool();
 await sleepMs(900);
@@ -697,7 +713,12 @@ else {
   if (!bedFoot) finding("no bed piece in the house furniture");
   await walkTo(bedFoot.x, bedFoot.y + 1);
   const day = (await bot.snap()).day;
-  await walkTo(bedFoot.x, bedFoot.y);
+  // The last step is a push of the stick: the bed asks as soon as it is touched, so no walk arrives.
+  await stickDown();
+  await stickPush("up", 45);
+  for (let i = 0; i < 60 && !(await sceneNow()).includes("bed"); i++)
+    await sleepMs(50);
+  await stickUp();
   await sleepMs(400);
   if (!(await sceneNow()).includes("bed"))
     finding("Stepping onto the bed did not ask about sleeping");
@@ -712,7 +733,9 @@ else {
     if ((await sceneNow()).includes("bed"))
       finding("the bed asked again while the player stayed on it");
     await actTool();
-    await sleepMs(300);
+    // The screen can take a few frames to open in a slow headless browser.
+    for (let i = 0; i < 40 && !(await sceneNow()).includes("bed"); i++)
+      await sleepMs(100);
     await tapLabel("bed", "Yes");
     await sleepMs(400);
     // Goods in the bin show the shipping summary before the report.
@@ -738,14 +761,17 @@ else {
 // 7. Reload: the title screen's Continue by touch.
 const saved = await bot.snap();
 await p.goto(new URL(".", p.url()).href);
-await sleepMs(1500);
+await p.waitForFunction(() => window.__game?.scene.isActive("title"), null, {
+  timeout: 90000,
+});
+await sleepMs(500);
 const titleScenes = await sceneNow();
 if (!titleScenes.includes("title"))
   finding(`reload did not show the title screen: ${titleScenes}`);
 else {
   await checkSizes("title");
   await tapLabel("title", "Continue");
-  await sleepMs(500);
+  await waitHooks(p);
   const r = await bot.snap();
   if (
     !r.scenes.includes("farm") ||
