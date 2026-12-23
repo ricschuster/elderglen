@@ -1,11 +1,10 @@
 # 145 Heart event voices
 
 Status: written 2026-12-22 (run note 143, block D, package D1). The voice sheet for all 30 people, the arc of their
-five heart events, and the rules every batch of scenes follows. Twenty-four people have finished scenes: Rosmarin, Old
+five heart events, and the rules every batch of scenes follows. All thirty have finished scenes: Rosmarin, Old
 Greencoat, Dilly, Korvi, Marl, Maren (batch one), Odette, Dorrie, Fitch, Alder, Bramwell, Hattie (batch two), Podge,
 Pim, Aurelle, Dunmar, Tilda and Rufus (batch three), Wren, Cuthbert, Cordelia, Barnaby, Linnet and Thistle (batch
-four). The other six arcs are plans, and the writer of a batch may bend
-one, but must check it against the family and neighbours named in it.
+four), Hester, Walter, Toby, Rushie, Thalwen and Aldreth (batch five).
 
 It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes), 12 (courtship), 09 and 144
 (story, lore, songs). Heart numbers in bold are the events. _Built_ marks a finished set.
@@ -370,7 +369,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 
 ## For the next batch
 
-- **Left:** Hester, Walter, Toby, Rushie, Thalwen, Aldreth (batch five).
+- **Left:** nobody. What follows holds for any later scene.
 - **Said in batch two, so it holds:** Odette's shop opened twelve years ago, and Hester bought the first jar out of
   kindness. Oriel owes for one sack of beans. Dorrie puts her bread money in the till so that the books agree, and
   Odette does not know. Odette has always known that Dorrie gets up at one. Fitch is six. Pim had a frog. Alder came on
@@ -387,6 +386,15 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   hangs behind a calendar. She has a wooden block of every head in the valley. Linnet has never been past the last gate,
   and Thistle changes the apple in her bag. Thistle reads Dunmar's book from under his cushion without knowing whose it
   is, and has written sixty leaves past the end of it. Verse 4 was in the lid of the flour bin.
+- **Said in batch five:** Toby's mother is Hester and Walter's daughter. She is on the barges, she signs "Love to
+  Gerald", and Gerald is the reedling. Walter hooks Gerald on Toby's line every week, as he did for her, and she never
+  let on. Twenty years ago Hester hid a girl with a baby by talking for four hours at the man who was looking for her;
+  Walter thinks the girl was a cousin. Hester leaves a hole in everything she knits. There were seven at the table when
+  Walter was six. He was on the hall roof the night it went, and his father held him by the coat. He has asked the
+  player to hold the lamp for the notch. Toby reads his mother's letters one word a day. Rushie's gran never got to the
+  end of the rope joke, and at 10 Rushie has the end. Thalwen's trunk no longer shuts. Lane cannot hang anything on her
+  hook yet, she has missed a few birthdays, and she has slept through one night at the inn.
+- **`song-tide`** is sung whole in `thalwen-shore-6`, word for word as in `songs.json`. Change both or neither.
 - **Hats and height.** A scene may use `hat` (a colour, or none to take it off) and `lift` (up a tree; a pose stays up
   there). Cordelia and Barnaby wear a hat in their scenes, so that bareheaded can be seen.
 - **Water.** People may `hop` onto a stepping stone: a `doorstop` prop and a mark named `<place>_stone_<x>_<y>`, which
@@ -394,7 +402,8 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Numbers wear out.** Nine and eleven are used up (toadstools, customs, the mine board, Alder's slug). Pick others.
 - **Endings used:** wanting a given thing back (Fitch), a price put on what is not for sale (Odette), asleep on somebody
   (Dilly, Dorrie), "say nothing" (Bramwell, Rufus), a catch phrase
-  turned over (Pim, Tilda), a wrong answer that covers a right one (Thistle), "leave it" (Cordelia). Do not end that
+  turned over (Pim, Tilda), a wrong answer that covers a right one (Thistle), "leave it" (Cordelia), a
+  thing that floats off (Walter 2, Rushie 2, Thalwen 4 and 10). Do not end that
   way again.
 - **A third person helps.** The best of batch two have somebody walk in near the end who has not understood. Any
   villager may be placed. `hide` them when they leave.
@@ -404,7 +413,9 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Odette, Dorrie, Fitch:** Odette's hidden kindness (8) is the mistake Dorrie finds (6). Fitch gets it from both.
 - **Hattie, Podge, Pim:** Hattie knows about his tongue before he tells (8), and says so at her own 10 with one look.
 - **Tilda, Rufus, Wren:** he knows (8), she stops (10). Neither tells the other, and Wren, from above, has seen both.
-- **Hester, Walter, Toby:** her scandal (6) is his notch, which `tale-plate` told first, so give her a second kindness.
+- **Hester, Walter, Toby:** her scandal (6) is Gerald and the bucket, because `tale-plate` told the notch first. The
+  notch comes back at his 10. The mother is in Hester's 6 and 10 and in Toby's 8 and 10, and is never seen.
+- **Hattie, Aldreth:** Hattie has put up the hook (8) and laid the candle (6). Lane never says why she faces the door.
 - **Cordelia, Barnaby:** the drawing at her 8 is from the book the player opens at his 8. Either may come first.
 - **Dunmar, Thistle:** the last leaf he keeps (8) and the one she writes (8). They never find out in these scenes.
 - **Linnet, Thistle:** friends who share a burrow. Neither scene hints at more, and both may be courted.
@@ -444,3 +455,9 @@ finished sets, for whoever does the item text:
 | Barnaby | A Hat, With Nobody In It | Hatband |
 | Linnet | The Map as Far as the Gate | Hair Ribbon |
 | Thistle | The Blotter | The Page Marker |
+| Hester | A Mitten, Too Small | Edging, One End Loose |
+| Walter | One Coat Button | Lamp String |
+| Toby | The Boat Stamp | Barge Rope |
+| Rushie | Gran's Float | The End of the Tangle |
+| Thalwen | The Trunk Key | What the Cup Was In |
+| Aldreth | The Old Strap | Bundle Tie |
