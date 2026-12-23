@@ -23,7 +23,7 @@
   "width": 120,
   "height": 110,
   "nextlayerid": 24,
-  "nextobjectid": 652,
+  "nextobjectid": 655,
   "properties": [
     {
       "name": "placeholder",
@@ -20286,6 +20286,79 @@
             {
               "x": -64,
               "y": 0
+            }
+          ]
+        },
+        {
+          "id": 652,
+          "name": "river_path_at_54_37",
+          "class": "mark",
+          "type": "mark",
+          "x": 872,
+          "y": 600,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 653,
+          "name": "river_path_from_54_41_to_55_40_by_54_40",
+          "class": "path",
+          "type": "path",
+          "x": 872,
+          "y": 664,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -16
+            },
+            {
+              "x": 16,
+              "y": -16
+            }
+          ]
+        },
+        {
+          "id": 654,
+          "name": "river_path_from_54_45_to_52_38_by_53_45_53_40_52_40",
+          "class": "path",
+          "type": "path",
+          "x": 872,
+          "y": 728,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -16,
+              "y": 0
+            },
+            {
+              "x": -16,
+              "y": -80
+            },
+            {
+              "x": -32,
+              "y": -80
+            },
+            {
+              "x": -32,
+              "y": -112
             }
           ]
         }

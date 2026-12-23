@@ -10,7 +10,7 @@ const MARK = "PLACEHOLDER TEXT";
  * their scenes are finished. When the list is empty, the note in `_shared.json` loses its
  * mention of the mark, `_shared` goes too, and nothing in the game is exempt.
  */
-const UNWRITTEN = ["_shared", "aldreth", "walter"].map((who) =>
+const UNWRITTEN = ["_shared", "aldreth"].map((who) =>
   join("content", "heart-events", `${who}.json`),
 );
 

@@ -1,40 +1,89 @@
 {
   "lines": {
-    "walter_2_a": "PLACEHOLDER TEXT. Fishing, a long tale about the one that got away.",
-    "walter_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "walter_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "walter_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "walter_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "walter_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "walter_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "walter_6_a": "PLACEHOLDER TEXT. Shows a lucky lure.",
-    "walter_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "walter_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "walter_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "walter_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "walter_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "walter_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "walter_4_a": "PLACEHOLDER TEXT. Walter, scene for 4 hearts. The story comes with the voice sheet.",
-    "walter_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "walter_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "walter_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "walter_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "walter_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "walter_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "walter_8_a": "PLACEHOLDER TEXT. Walter, scene for 8 hearts. The story comes with the voice sheet.",
-    "walter_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "walter_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "walter_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "walter_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "walter_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "walter_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "walter_10_a": "PLACEHOLDER TEXT. Walter, scene for 10 hearts. The story comes with the voice sheet.",
-    "walter_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "walter_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "walter_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "walter_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "walter_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "walter_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "walter_2_01": "Mind the grooves. Those are my heels.",
+    "walter_2_02": "He had me from the smithy to here, last Tuesday. I was sat down the whole way.",
+    "walter_2_ans1": "How big was he?",
+    "walter_2_ans2": "Why did you not let go?",
+    "walter_2_03": "I never saw the end of him. I saw the middle go by.",
+    "walter_2_04": "It went by for some time. I had a sandwich.",
+    "walter_2_05": "Let go? He'd my good rod.",
+    "walter_2_06": "I did ask him to. He said he'd been about to ask me the same.",
+    "walter_2_07": "I'd have had him, only a duck wanted to come through, and he stopped to let her by. You can't pull on a fish that's being polite.",
+    "walter_2_08": "Hello. You take it. My arm's still on Tuesday.",
+    "walter_2_09": "Perch. That's Doreen. She's no trouble. She's been meaning to come out.",
+    "walter_2_10": "You have her. She'd only talk, if I took her home.",
+    "walter_2_11": "You put the rod down. Folk will do that. I did it myself, last Tuesday.",
+    "walter_2_12": "He'll bring it back. He's very good about it.",
+    "walter_4_01": "Sit in, it's nearly done. I'll tell you about the one that didn't get away.",
+    "walter_4_02": "I don't tell it much. It's short.",
+    "walter_4_03": "I was six. My dad put me on this bank with a bit of string. And I had one.",
+    "walter_4_ans1": "How big was it?",
+    "walter_4_ans2": "Did it fight?",
+    "walter_4_04": "That long.",
+    "walter_4_05": "No. That's my thumb. I was going to put the other hand up, and I haven't.",
+    "walter_4_06": "He never got round to it. He just looked at me.",
+    "walter_4_07": "I think I was the bigger fish.",
+    "walter_4_08": "I carried it home in both hands. All through the square. My dad walked behind, telling people to stand back.",
+    "walter_4_09": "There were seven of us at the table. My mother put it on the big dish, and she cut it in seven.",
+    "walter_4_10": "And everybody had some. And everybody said they couldn't manage any more.",
+    "walter_4_11": "That's what this is. One perch, and wheat till it goes round. I'll tell you how it's done. There's nothing to it.",
+    "walter_4_12": "There's only the two of us. I know.",
+    "walter_4_13": "I can't cut it any other way.",
+    "walter_4_14": "Have you had enough?",
+    "walter_4_15": "Aye. That's just how they did it.",
+    "walter_6_01": "There she is. That's the luckiest lure in the valley.",
+    "walter_6_02": "What's it caught?",
+    "walter_6_03": "Nothing.",
+    "walter_6_04": "Thirty years. In every water there is. Not a bite, not a nibble. I had a pike swim up once and shake his head.",
+    "walter_6_ans1": "How is that lucky?",
+    "walter_6_ans2": "Why do you still use it?",
+    "walter_6_05": "Well, I've never fallen in with it on. I've never lost it, and I've lost everything else.",
+    "walter_6_06": "I've never been home late, either. What would I be late for?",
+    "walter_6_07": "Oh, I've a tin of the other sort. You throw one of those in, and it's all work.",
+    "walter_6_08": "With this on, I've sat by that river thirty years and nobody's bothered me.",
+    "walter_6_09": "Never caught a thing, he says. It caught me.",
+    "walter_6_10": "The spring fair. He was showing the reeve how to cast, and he had my good sleeve off at the shoulder.",
+    "walter_6_11": "I'd forgotten that.",
+    "walter_6_12": "He'd have walked off with it, too. I had to go with him.",
+    "walter_6_13": "I want you to have it. You're too busy by half. Put that on, and sit down.",
+    "walter_6_14": "It's all in the wrist. Stand back, I'll show you.",
+    "walter_6_15": "Walter.",
+    "walter_6_16": "That's twice.",
+    "walter_8_01": "So I said to the whale, 'You can't leave that there.'",
+    "walter_8_02": "Oh, that's a good one. I must see to my pie. Was it a big whale?",
+    "walter_8_03": "Middling.",
+    "walter_8_04": "I'll get us another. Don't start one without me.",
+    "walter_8_ans1": "Have you got another?",
+    "walter_8_ans2": "We can just sit.",
+    "walter_8_05": "I haven't, just now. It's a funny thing.",
+    "walter_8_06": "There is one. It isn't any good. Nobody gets swallowed.",
+    "walter_8_07": "You can do that. You're the only one that can.",
+    "walter_8_08": "I'll tell you one, for that. It isn't any good. It hasn't a fish in it.",
+    "walter_8_09": "The night the hall roof went, I was up on it.",
+    "walter_8_10": "My dad had hold of my coat.",
+    "walter_8_11": "He'd only the one good hand, and he didn't let go.",
+    "walter_8_12": "I've never told it, in case I made it bigger.",
+    "walter_8_13": "That was in his fist in the morning. We'd to open it for him. You look after that. I'd only say it was a whale's.",
+    "walter_8_14": "What was that? What was on the roof?",
+    "walter_8_15": "A pike.",
+    "walter_8_16": "How did it get up there?",
+    "walter_8_17": "Well, now. It had help.",
+    "walter_10_01": "Sit down. I've been meaning to ask you about a fish.",
+    "walter_10_02": "I go for him once a year, at Midwinter, up at the hall. There's no rod. You want a knife, and a lamp, and somebody who doesn't talk.",
+    "walter_10_ans1": "What sort of fish is he?",
+    "walter_10_ans2": "Who holds the lamp now?",
+    "walter_10_03": "Oak.",
+    "walter_10_04": "He's in the doorpost. He doesn't fight. You take the one little nick out of him, and you go home.",
+    "walter_10_05": "Hester. She holds it lovely. But it's a cold floor, and she's had the same knees all this while.",
+    "walter_10_06": "She'd never tell me. She told the reeve, so that he'd tell me.",
+    "walter_10_07": "My dad cut, and I held the lamp. Then I cut. Toby'll cut, when he can reach. He'll want somebody steady.",
+    "walter_10_08": "I'm not going anywhere. I've a pike to see on Sunday. It's only that you like to know who's got the lamp.",
+    "walter_10_09": "Ah.",
+    "walter_10_10": "That's you on the hook, then. Here's a bit of string off the same knife. Tie it round your hat, and I'll know you in the dark.",
+    "walter_10_11": "We'd best have a practice. Stand over there. Higher. Left. That's my left. There.",
+    "walter_10_12": "And that's the year.",
+    "walter_10_13": "Walter, why's there a notch in my cheese?",
+    "walter_10_14": "How many would you like?"
   },
   "events": [
     {
@@ -56,63 +105,151 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "walter",
+          "mark": "river_path_at_55_39"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "rd",
+          "kind": "rod",
+          "at": "river_path_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "walter",
+          "prop": "rd",
+          "dx": 10,
+          "dy": -4
         },
         {
           "cmd": "place",
-          "who": "walter",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "put",
+          "prop": "a0",
+          "kind": "groove",
+          "at": "river_path_centre",
+          "dx": -48,
+          "dy": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "a1",
+          "kind": "groove",
+          "at": "river_path_centre",
+          "dx": -32,
+          "dy": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "a2",
+          "kind": "groove",
+          "at": "river_path_centre",
+          "dx": -16,
+          "dy": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "a3",
+          "kind": "groove",
+          "at": "river_path_centre",
+          "dy": 10
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_39",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "walter"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_41"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_2_a"
+          "line": "walter_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "walter",
-          "emote": "smile"
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_2_b"
+          "line": "walter_2_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "walter_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "walter_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_2_r1"
+          "line": "walter_2_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "walter",
-          "speed": 1.5
+          "line": "walter_2_04"
         },
         {
           "cmd": "jump",
@@ -120,21 +257,117 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_2_r2"
+          "line": "walter_2_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_2_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "walter",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_2_c"
+          "line": "walter_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.bite"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_2_08"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "rd",
+          "dx": 8,
+          "dy": -6
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_41_to_55_40_by_54_40"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.reel"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "f",
+          "kind": "fish",
+          "at": "river_path_centre",
+          "dx": 32,
+          "dy": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.catch"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_2_09"
+        },
+        {
+          "cmd": "remove",
+          "prop": "f"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_2_10"
         },
         {
           "cmd": "give",
@@ -146,7 +379,78 @@
           "flag": "walter-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "put",
+          "prop": "rd",
+          "kind": "rod",
+          "at": "river_path_centre",
+          "dx": 24,
+          "dy": 16
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
+        },
+        {
+          "cmd": "move",
+          "prop": "rd",
+          "to": "river_path_centre",
+          "dx": 64,
+          "dy": 16,
+          "ms": 900
+        },
+        {
+          "cmd": "move",
+          "prop": "rd",
+          "to": "river_path_centre",
+          "dx": 64,
+          "dy": -96,
+          "ms": 2600
+        },
+        {
+          "cmd": "remove",
+          "prop": "rd"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_2_12"
         },
         {
           "cmd": "end"
@@ -172,63 +476,124 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "walter",
+          "mark": "river_path_at_54_37"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "fi",
+          "kind": "fire",
+          "at": "river_path_centre"
+        },
+        {
+          "cmd": "put",
+          "prop": "pn",
+          "kind": "pot",
+          "at": "river_path_centre",
+          "dy": 1,
+          "up": 8
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
         },
         {
           "cmd": "place",
-          "who": "walter",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_39",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "walter"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_52_38_by_53_45_53_40_52_40"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_4_a"
+          "line": "walter_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "walter",
-          "emote": "smile"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_4_b"
+          "line": "walter_4_02"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_4_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "walter_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "walter_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_4_r1"
+          "line": "walter_4_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "walter",
-          "speed": 1.5
+          "line": "walter_4_05"
         },
         {
           "cmd": "jump",
@@ -236,21 +601,62 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_4_r2"
+          "line": "walter_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_4_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "walter",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_4_c"
+          "line": "walter_4_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_4_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_4_11"
         },
         {
           "cmd": "give",
@@ -261,7 +667,163 @@
           "flag": "walter-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "put",
+          "prop": "d0",
+          "kind": "plate",
+          "at": "river_path_centre",
+          "dx": -40,
+          "dy": 6
+        },
+        {
+          "cmd": "put",
+          "prop": "d1",
+          "kind": "plate",
+          "at": "river_path_centre",
+          "dx": -24,
+          "dy": 6
+        },
+        {
+          "cmd": "put",
+          "prop": "d2",
+          "kind": "plate",
+          "at": "river_path_centre",
+          "dx": -8,
+          "dy": 6
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "e0",
+          "kind": "plate",
+          "at": "river_path_centre",
+          "dx": 8,
+          "dy": 18
+        },
+        {
+          "cmd": "put",
+          "prop": "e1",
+          "kind": "plate",
+          "at": "river_path_centre",
+          "dx": 24,
+          "dy": 18
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "put",
+          "prop": "g1",
+          "kind": "plate",
+          "at": "river_path_centre",
+          "dx": -32,
+          "dy": 24
+        },
+        {
+          "cmd": "put",
+          "prop": "g2",
+          "kind": "plate",
+          "at": "river_path_centre",
+          "dx": -12,
+          "dy": 24
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_4_13"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_4_15"
         },
         {
           "cmd": "end"
@@ -284,63 +846,169 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "walter",
+          "mark": "at_10_25"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "sit"
         },
         {
           "cmd": "place",
-          "who": "walter",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_24",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "walter"
+          "cmd": "place",
+          "who": "hester",
+          "mark": "at_17_21"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_12_18"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "rufus",
+          "mark": "at_11_25"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "l",
+          "kind": "lure",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_8_25_by_10_29_8_29"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_6_a"
+          "line": "walter_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "walter_6_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
           "who": "walter",
-          "emote": "smile"
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_6_b"
+          "line": "walter_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_6_04"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "walter_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "walter_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_6_r1"
+          "line": "walter_6_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "walter",
-          "speed": 1.5
+          "line": "walter_6_06"
         },
         {
           "cmd": "jump",
@@ -348,21 +1016,87 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_6_r2"
+          "line": "walter_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_6_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "walter",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "walter_6_09"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "walter_6_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_6_c"
+          "line": "walter_6_11"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "walter_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_6_13"
         },
         {
           "cmd": "give",
@@ -374,7 +1108,103 @@
           "flag": "walter-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_6_14"
+        },
+        {
+          "cmd": "walk",
+          "who": "rufus",
+          "path": "from_11_25_to_13_26_by_12_25_13_25"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.cast"
+        },
+        {
+          "cmd": "remove",
+          "prop": "l"
+        },
+        {
+          "cmd": "put",
+          "prop": "l",
+          "kind": "lure",
+          "at": "centre",
+          "dx": -160,
+          "dy": 76
+        },
+        {
+          "cmd": "move",
+          "prop": "l",
+          "to": "centre",
+          "dx": -48,
+          "dy": 24,
+          "ms": 700
+        },
+        {
+          "cmd": "remove",
+          "prop": "l"
+        },
+        {
+          "cmd": "put",
+          "prop": "l",
+          "kind": "lure",
+          "at": "centre",
+          "dx": -48,
+          "dy": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "hester",
+          "prop": "l",
+          "dx": 4,
+          "dy": -7
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.bite"
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "walter_6_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_6_16"
         },
         {
           "cmd": "end"
@@ -397,63 +1227,188 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "walter",
+          "mark": "at_10_25"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "sit"
         },
         {
           "cmd": "place",
-          "who": "walter",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_24",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "walter"
+          "cmd": "place",
+          "who": "rufus",
+          "mark": "at_9_25"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "right"
+        },
+        {
+          "cmd": "place",
+          "who": "podge",
+          "mark": "at_12_26"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_14_25_by_10_29_14_29"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_8_a"
+          "line": "walter_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "walter",
-          "emote": "smile"
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "walter_8_02"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_8_b"
+          "line": "walter_8_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "from_12_26_to_23_19_by_13_26_13_19"
+        },
+        {
+          "cmd": "hide",
+          "who": "podge"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "walter_8_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "rufus",
+          "path": "from_9_25_to_11_20_by_8_25_8_20"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_25_to_11_25_by_12_25"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "walter_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "walter_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_8_r1"
+          "line": "walter_8_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "walter",
-          "speed": 1.5
+          "line": "walter_8_06"
         },
         {
           "cmd": "jump",
@@ -461,21 +1416,111 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_8_r2"
+          "line": "walter_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_8_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "walter",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_8_c"
+          "line": "walter_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "b",
+          "kind": "button",
+          "at": "centre",
+          "dx": -146,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_8_13"
+        },
+        {
+          "cmd": "remove",
+          "prop": "b"
         },
         {
           "cmd": "give",
@@ -486,7 +1531,80 @@
           "flag": "walter-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "rufus",
+          "path": "from_11_20_to_9_25_by_8_20_8_25"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "walter_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_8_15"
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "walter_8_16"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_8_17"
         },
         {
           "cmd": "end"
@@ -509,63 +1627,147 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "walter",
+          "mark": "at_10_25"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "sit"
         },
         {
           "cmd": "place",
-          "who": "walter",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_24",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "walter"
+          "cmd": "place",
+          "who": "podge",
+          "mark": "at_12_18"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "ch",
+          "kind": "cheese",
+          "at": "centre",
+          "dx": -176,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "put",
+          "prop": "lp",
+          "kind": "lamp",
+          "at": "centre",
+          "dx": -144,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "put",
+          "prop": "st",
+          "kind": "rope",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_11_25_by_10_29_13_29_13_25"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_10_a"
+          "line": "walter_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "walter",
-          "emote": "smile"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_10_b"
+          "line": "walter_10_02"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "walter_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "walter_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_10_r1"
+          "line": "walter_10_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "walter",
-          "speed": 1.5
+          "line": "walter_10_04"
         },
         {
           "cmd": "jump",
@@ -573,21 +1775,98 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_10_r2"
+          "line": "walter_10_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_10_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "walter",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "walter",
-          "line": "walter_10_c"
+          "line": "walter_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "remove",
+          "prop": "lp"
+        },
+        {
+          "cmd": "put",
+          "prop": "lp",
+          "kind": "lamp",
+          "at": "centre",
+          "dx": -144,
+          "dy": 96
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "lp",
+          "dx": -5,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_10_10"
+        },
+        {
+          "cmd": "remove",
+          "prop": "st"
         },
         {
           "cmd": "give",
@@ -598,7 +1877,83 @@
           "flag": "walter-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_10_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_25_to_8_25_by_11_26_8_26"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "from_12_18_to_12_25_by_13_18_13_25"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "walter_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "walter_10_14"
         },
         {
           "cmd": "end"
