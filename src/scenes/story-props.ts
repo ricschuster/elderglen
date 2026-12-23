@@ -578,6 +578,118 @@ export const PROP_KINDS: Record<string, Kind> = {
       [0xf0b868, 5, 1, 4, 2],
     ],
   },
+  // Heart events, batch three (note 145). Nobody can say which bird this is.
+  bird: {
+    w: 11,
+    h: 10,
+    rects: [
+      [OUT, 1, 2, 9, 6],
+      [OUT, 0, 0, 6, 5],
+      [WOOD_L, 1, 1, 4, 3],
+      [WOOD, 2, 3, 7, 4],
+      [WOOD_L, 3, 4, 4, 1],
+      [OUT, 2, 1, 1, 1],
+      [OUT, 3, 8, 1, 2],
+      [OUT, 7, 8, 1, 2],
+    ],
+  },
+  // A wren: small, round, and its tail straight up.
+  wrenbird: {
+    w: 11,
+    h: 10,
+    rects: [
+      [OUT, 8, 0, 3, 6],
+      [WOOD, 9, 1, 1, 5],
+      [OUT, 2, 2, 7, 6],
+      [WOOD_L, 3, 3, 5, 4],
+      [WOOD, 5, 3, 4, 2],
+      [CREAM, 3, 6, 4, 1],
+      [CREAM, 3, 3, 2, 1],
+      [OUT, 0, 4, 2, 1],
+      [OUT, 3, 4, 1, 1],
+      [OUT, 4, 8, 1, 2],
+      [OUT, 6, 8, 1, 2],
+    ],
+  },
+  bucket: {
+    w: 11,
+    h: 11,
+    rects: [
+      [OUT, 0, 2, 11, 3],
+      [OUT, 1, 4, 9, 7],
+      [GLASS, 1, 3, 9, 1],
+      [WOOD, 2, 5, 7, 5],
+      [WOOD_L, 3, 5, 2, 5],
+      [IRON, 2, 7, 7, 1],
+      [OUT, 3, 0, 5, 1],
+      [OUT, 2, 1, 1, 1],
+      [OUT, 8, 1, 1, 1],
+    ],
+  },
+  beam: { w: 44, h: 8, rects: box(44, 8, WOOD, WOOD_L) },
+  draft: {
+    w: 14,
+    h: 10,
+    rects: [
+      ...box(14, 10, CREAM, 0xffffff),
+      [0x6a7a9a, 3, 3, 8, 1],
+      [0x6a7a9a, 3, 3, 1, 5],
+      [0x6a7a9a, 10, 3, 1, 5],
+      [0x6a7a9a, 3, 7, 8, 1],
+      [FLAME, 6, 4, 2, 2],
+    ],
+  },
+  tin: {
+    w: 11,
+    h: 9,
+    rects: [...box(11, 9, 0x7f9aa8, STONE_L), [OUT, 3, 2, 5, 1]],
+  },
+  rod: {
+    w: 20,
+    h: 16,
+    rects: Array.from({ length: 10 }, (_, k): Rect => [
+      WOOD,
+      k * 2,
+      14 - Math.round(k * 1.5),
+      2,
+      2,
+    ]),
+  },
+  bottle: {
+    w: 6,
+    h: 11,
+    rects: [
+      [WOOD_L, 2, 0, 2, 2],
+      [OUT, 1, 2, 4, 2],
+      [OUT, 0, 4, 6, 7],
+      [0x5f9a8a, 1, 5, 4, 5],
+      [CREAM, 1, 7, 4, 2],
+    ],
+  },
+  rope: {
+    w: 12,
+    h: 7,
+    rects: [
+      [OUT, 0, 0, 12, 7],
+      [WOOD_L, 1, 1, 10, 5],
+      [WOOD, 1, 3, 10, 1],
+      [OUT, 4, 2, 4, 2],
+    ],
+  },
+  // A pie that has been forgotten.
+  burnt: {
+    w: 14,
+    h: 11,
+    rects: [
+      [OUT, 0, 6, 14, 5],
+      [0x15100e, 2, 4, 10, 3],
+      [IRON, 1, 8, 12, 2],
+      [0xb8b2ac, 4, 1, 1, 2],
+      [0xb8b2ac, 5, 0, 1, 1],
+      [0xb8b2ac, 8, 2, 1, 2],
+      [0xb8b2ac, 9, 0, 1, 2],
+    ],
+  },
 };
 
 /** The texture of a prop kind, drawn the first time it is asked for. */

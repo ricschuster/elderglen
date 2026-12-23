@@ -103,6 +103,8 @@ describe("heart event stage marks and paths", () => {
         !map.trees.some((r) => r.stage > 1 && r.x === t.x && r.y === t.y) &&
         !map.rocks.some((r) => r.x === t.x && r.y === t.y);
       for (const n of marks) {
+        // A stepping stone the scene lays in the river: hopped onto, never walked (note 145).
+        if (n.includes("_stone_")) continue;
         const t = markTile(json, n)!;
         if (!ok(t))
           bad.push(`${id}: mark ${n} at ${t.x},${t.y} is not walkable`);
@@ -163,7 +165,7 @@ describe("heart event areas", () => {
       const { marks, paths } = stageNames(json);
       const tiles = [
         ...marks
-          .filter((n) => n.startsWith(pre))
+          .filter((n) => n.startsWith(pre) && !n.includes("_stone_"))
           .map((n) => markTile(json, n)!),
         ...paths
           .filter((n) => n.startsWith(pre))
@@ -259,6 +261,7 @@ describe("finished heart event scenes", () => {
           bad.push(`${e.id}: ${c.cmd} of ${c.prop} before it is put down`);
         if (c.cmd === "remove") props.delete(c.prop);
         if (c.cmd === "place") at.set(c.who, { ...markTile(json, c.mark)! });
+        if (c.cmd === "hop") at.set(c.who, { ...markTile(json, c.to)! });
         if (c.cmd !== "walk") return;
         const p = at.get(c.who);
         const goals = pathTiles(json, c.path);
@@ -295,7 +298,8 @@ describe("finished heart event scenes", () => {
           else if (c.cmd === "choose") i = labels.get(c.answers[answer]!.goto)!;
           else {
             run(c);
-            if (c.cmd === "walk" || c.cmd === "together") rest(i);
+            if (c.cmd === "walk" || c.cmd === "hop" || c.cmd === "together")
+              rest(i);
           }
         }
       }
