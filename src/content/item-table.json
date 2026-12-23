@@ -3656,6 +3656,12 @@
     "sellPrice": 50
   },
   {
+    "id": "remembrance-stew",
+    "name": "Remembrance stew",
+    "sellPrice": 300,
+    "energy": 200
+  },
+  {
     "id": "rime-crystal",
     "name": "Rime crystal",
     "sellPrice": 75

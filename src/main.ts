@@ -47,6 +47,7 @@ import { SmithScene } from "./scenes/SmithScene";
 import { SmithyScene } from "./scenes/SmithyScene";
 import { TrainerScene } from "./scenes/TrainerScene";
 import { WallListScene } from "./scenes/WallListScene";
+import { RingScene } from "./scenes/RingScene";
 import { LostFoundScene } from "./scenes/LostFoundScene";
 import { CraftingScene } from "./scenes/CraftingScene";
 import { CookingScene } from "./scenes/CookingScene";
@@ -152,6 +153,7 @@ void loadUiFont().then(() => {
       ReportScene,
       BinScene,
       BedScene,
+      RingScene,
       SkillsScene,
       MenuScene,
       JournalScene,

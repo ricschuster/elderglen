@@ -1,4 +1,5 @@
 import type { Outcome } from "./actions";
+import { ringAt, ringOffered } from "./stew";
 import { asPlayer } from "./asplayer";
 import {
   depositHay,
@@ -348,6 +349,8 @@ export type ActionIntent =
   | { kind: "pier-float" }
   | { kind: "shrine" }
   | { kind: "mend-bridge" }
+  /** Step into the fairy ring on the farm (note 113): the scene travels. */
+  | { kind: "fairy-ring" }
   | { kind: "treasure" }
   | { kind: "stonekeeper" }
   | { kind: "festival" }
@@ -423,6 +426,8 @@ function serviceAction(
   if (kind === PIER_KEEPER_KIND) return { kind: "pier-keeper" };
   if (kind === PIER_FLOAT_KIND) return { kind: "pier-float" };
   if (kind === "keeper") return open("keeper");
+  // Rosmarin's counter sells the beach ring once the stew is brought (note 113).
+  if (kind === "hermit" && ringOffered(g)) return open("ring");
   if (kind === "hermit")
     return hermitStock(g).length > 0
       ? open("shop", { stock: "hermit" })
@@ -499,6 +504,7 @@ function actOn(
     return trail.kind === "note"
       ? open("mail", { read: trail.id })
       : open("dialogue", { name: "", text: trail.text });
+  if (ringAt(g, mapId, x, y)) return { kind: "fairy-ring" };
   // The carved stones and the library's page shelf (note 144).
   const carving = inscriptionAt(mapId, x, y);
   if (carving)

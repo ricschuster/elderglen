@@ -46,3 +46,22 @@ unfinished business, the haven elf, token and keepsake wait for ring 2 (M5).
 
 - The odd-request system: designed in note 114 (2026-11-25), built with M5.
 - Build order (owner, 2026-11-24): after the M4 groups (#1014 to #1017).
+
+## The stew quest and the ring, as built (2026-12-22, run decision, note 143)
+
+`src/core/stew.ts`. Talk to Rosmarin and she asks; Hattie, Odette, Hester or Walter, and Cordelia then each
+give one part when next talked to. The fourth teaches the recipe (world flag `stew-recipe`). Hold the stew and
+talk to her. Her counter in the tower then opens the ring shop instead of the elderfruit, until the ring is
+bought; the price is as above. The ring grows at a fixed spot on the farm (69,14; on the woodland farm 8,11),
+and Action on its middle goes to the delta by the beach elf's house. The way back is on foot or by the pin.
+
+- **World flags, not per player.** Note 144 lists the quest as per player. Considered: per player (one quest
+  each, but one ring stands on one shared farm, and guests are M4).
+- **No hearts needed to start.** Note 09 says the quest can start at any time. Considered: 2 hearts.
+- **No reminder line or journal entry.** Each part is said once. Considered: a journal page (the quest screen
+  holds requests only; open).
+- **A fixed spot, no placing.** Considered: placing the ring like a building (more to build for one ring).
+- **Destination: the delta by Thalwen's house.** Considered: the cove (reached by ferry, so the ring would skip
+  its gate).
+- **The counter opens the ring shop.** Considered: a new table in the tower (map and art work).
+- **Stand-ins:** the ring is drawn in code, the stew has no icon of its own.

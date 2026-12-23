@@ -42,6 +42,8 @@ import {
   type BridgeState,
 } from "../core/bridge";
 import { trailSigns } from "../core/ending";
+import { RING_TARGET, ringTile, stewTalk } from "../core/stew";
+import { drawRing } from "./fairy-ring";
 import { propTexture } from "./story-props";
 import { eventAtTile, placesAt } from "../core/eventrun";
 import { dueStoryScene, noteRooms, STORY_VISIT } from "../core/storyscenes";
@@ -1484,6 +1486,7 @@ export class FarmScene extends Phaser.Scene {
     this.checkHeartEvent();
     this.checkStoryScene();
     this.syncTrailSigns();
+    this.syncRing();
     this.checkWedding();
     const marching = updateParade(this, dt) || this.petScene;
     if (marching) cancelTap(this);
@@ -1999,7 +2002,13 @@ export class FarmScene extends Phaser.Scene {
       this.render();
       return true;
     }
-    const heldItem = held.kind === "item" ? held.id : undefined;
+    let heldItem = held.kind === "item" ? held.id : undefined;
+    // The stew quest (note 113): Rosmarin takes the dish, so it is not also given as a gift.
+    const stew =
+      this.net instanceof GuestSession
+        ? undefined
+        : stewTalk(this.state, who.id, heldItem);
+    if (stew !== undefined) heldItem = undefined;
     const r = meet(this.state, who.id, heldItem);
     // A guest's talk or gift counts on the host too, against their own friendship (note 53).
     if (this.net instanceof GuestSession)
@@ -2015,10 +2024,11 @@ export class FarmScene extends Phaser.Scene {
       this.message +=
         " A lantern hangs over this seat: hold a gift and give it.";
     // Spoken lines go to the dialogue box (note 124 U5); an empty line stays a HUD notice.
-    if (r.message)
+    const said = stew ?? r.message;
+    if (said)
       this.speak(
         who.id,
-        r.message + (this.message ? ` ${this.message.trim()}` : ""),
+        said + (this.message ? ` ${this.message.trim()}` : ""),
       );
     else this.message = this.message.trim();
     if (r.kiss)
@@ -2717,6 +2727,17 @@ export class FarmScene extends Phaser.Scene {
     if (!s) return;
     this.registry.set(STORY_VISIT, true);
     this.open("heart-event", { id: s.id });
+  }
+
+  private ring: Phaser.GameObjects.Graphics | undefined;
+
+  /** The fairy ring on the farm, once sown (note 113). */
+  private syncRing(): void {
+    const t = ringTile(this.state, this.mapId);
+    if (!t === !this.ring?.active) return;
+    this.ring?.destroy();
+    this.ring = t && drawRing(this, t, this.map.tileSize);
+    if (this.ring) this.uiCamera.ignore(this.ring);
   }
 
   private builtBridge: BridgeState = "broken";
@@ -3548,6 +3569,9 @@ export class FarmScene extends Phaser.Scene {
         return this.report(intent.result, true);
       case "eat":
         return this.eatHeld();
+      case "fairy-ring":
+        audio.sfx("door.open");
+        return this.travel(RING_TARGET.map, RING_TARGET.entry);
       case "ride-cart":
         return this.rideCart(intent.id);
       case "sit":
