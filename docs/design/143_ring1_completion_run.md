@@ -40,7 +40,7 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] C2 the doorstop and the six hall room scenes.
   - [x] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit. Played by `ending.mjs`.
   - [ ] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring.
-  - [ ] C5 songs, tales, the summit lines and the small data edits of note 144 section 9.
+  - [x] C5 songs, tales, the summit lines and the small data edits of note 144 section 9. Played by `songs.mjs`.
 - [ ] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
       are written with the 90. Five batches of six people, voices in note 145.
   - [x] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30.

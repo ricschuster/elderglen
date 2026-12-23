@@ -170,16 +170,23 @@ export function boxes(text: string): string[] {
   return out.map((s) => s.trim());
 }
 
-/** Open tiles round a spot, nearest first, none of them taken. */
+/**
+ * Open tiles round a spot, nearest first, none of them taken and, where it can be
+ * helped, none straight above or below somebody: a person is two tiles tall.
+ */
 function around(room: Room, c: Spot, taken: Set<string>): Spot | undefined {
-  for (let r = 1; r <= 5; r++)
-    for (const dy of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5])
-      for (const dx of [-2, 2, -1, 1, -3, 3, 0, -4, 4, -5, 5]) {
-        if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
-        const x = c.x + dx;
-        const y = c.y + dy;
-        if (!taken.has(`${x},${y}`) && room.open(x, y)) return { x, y };
-      }
+  const free = (x: number, y: number, clear: boolean): boolean =>
+    !taken.has(`${x},${y}`) &&
+    room.open(x, y) &&
+    !(clear && (taken.has(`${x},${y - 1}`) || taken.has(`${x},${y + 1}`)));
+  for (const clear of [true, false])
+    for (let r = 1; r <= 5; r++)
+      for (const dy of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5])
+        for (const dx of [-2, 2, -1, 1, -3, 3, 0, -4, 4, -5, 5]) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          if (free(c.x + dx, c.y + dy, clear))
+            return { x: c.x + dx, y: c.y + dy };
+        }
   return undefined;
 }
 

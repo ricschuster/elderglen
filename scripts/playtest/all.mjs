@@ -12,6 +12,7 @@ const RUNS = {
   systems: ["systems"],
   save: ["save"],
   "restart-day": ["restart-day"],
+  songs: ["songs"],
   bin: ["bin"],
   controls: ["controls"],
   mouse: ["mouse"],

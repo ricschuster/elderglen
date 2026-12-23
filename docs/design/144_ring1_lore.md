@@ -313,7 +313,7 @@ guess, not simulated.
     direction from the village to the hall.
 11. **A road news line**, "the lights on the far hills are not fires", reads as a warning in the new light. Suggested: drop it.
 
-Items 1 to 3, 9 and 11 are small data edits, not made here (docs only).
+Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 
 ## Open
 
