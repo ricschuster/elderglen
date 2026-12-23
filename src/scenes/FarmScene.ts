@@ -2051,10 +2051,10 @@ export class FarmScene extends Phaser.Scene {
     // Spoken lines go to the dialogue box (note 124 U5); an empty line stays a HUD notice.
     const said = stew ?? r.message;
     if (said)
-      this.speak(
-        who.id,
-        said + (this.message ? ` ${this.message.trim()}` : ""),
-      );
+      this.speak(who.id, said, [
+        ...r.notes,
+        ...(this.message ? [this.message.trim()] : []),
+      ]);
     else this.message = this.message.trim();
     if (r.kiss)
       floatText(
@@ -2069,18 +2069,24 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** Open the dialogue box over the paused farm with a villager's line. */
-  private speak(id: string, text: string): void {
+  private speak(id: string, text: string, notes?: readonly string[]): void {
     this.speakLine(
       villagerById(id)?.name ?? "",
       text,
       villagerById(id) ? id : undefined,
+      notes,
     );
   }
 
   /** Open the dialogue box with any speaker: a name, and a portrait where one exists (the pet has none). */
-  speakLine(name: string, text: string, portrait?: string): void {
+  speakLine(
+    name: string,
+    text: string,
+    portrait?: string,
+    notes?: readonly string[],
+  ): void {
     this.message = "";
-    this.scene.launch("dialogue", { name, text, portrait });
+    this.scene.launch("dialogue", { name, text, portrait, notes });
     this.scene.pause();
   }
 

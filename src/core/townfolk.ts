@@ -1,7 +1,7 @@
 import { mapFiles, maps } from "../content/maps";
 import { childById, childrenOn, talkToChild } from "./children";
 import { dateOf } from "./calendar";
-import { clockText } from "./clock";
+import { shopNote } from "./shophours";
 import { courtGift } from "./courtship";
 import {
   jealousyLine,
@@ -13,14 +13,12 @@ import {
 } from "./spouse";
 import { villagerNow, type FestivalOpts } from "./festivalroutes";
 import { walkingAt } from "./walkers";
-import { HEART, Friendship, isBirthday, type Taste } from "./friendship";
+import { Friendship, isBirthday, type Taste } from "./friendship";
 import type { GameState } from "./save";
 import { giftNotice, talkLine, talkMoment } from "./villagertalk";
 import {
-  SHOPS,
   dayContext,
   lyingBed,
-  shopState,
   shownName,
   villagerById,
   VILLAGERS,
@@ -263,33 +261,11 @@ export const presentAt = (
       Math.abs((p.fy ?? p.y) - y) <= 0.75,
   );
 
-/** "3 hearts" for a person, singular for one. */
-export function heartText(points: number): string {
-  const n = Math.floor(points / HEART);
-  return `${n} ${n === 1 ? "heart" : "hearts"}`;
-}
-
-/** The note on a shopkeeper whose counter is shut right now, or "". */
-export function shopNote(
-  g: Pick<GameState, "weather">,
-  id: string,
-  day: number,
-  minutes: number,
-): string {
-  const v = villagerById(id);
-  const shop = v?.shop && SHOPS.find((s) => s.id === v.shop);
-  if (!shop) return "";
-  const ctx = dayContext(day, g.weather);
-  // Festival closures and the hall opening the shop every day are not wired yet (placeholder).
-  const state = shopState(shop, ctx.weekday, g.weather, minutes);
-  if (state === "open") return "";
-  return state === "door"
-    ? ` The ${shop.name.toLowerCase()} counter is shut. Only the door is open.`
-    : ` The ${shop.name.toLowerCase()} is closed. It opens at ${clockText(shop.open)}.`;
-}
-
 export interface MeetResult {
+  /** What they say, and nothing else. */
   message: string;
+  /** System lines to show under it: a new heart, a birthday, a shut shop. */
+  notes: string[];
   /** The gift item taken from the pack, if one was given. */
   consumed?: string;
   /** How the villager took the gift (for the sound of it). */
@@ -301,31 +277,47 @@ export interface MeetResult {
 /**
  * What happens when the player uses Action or taps a villager. First meeting is
  * a talk. With an item held and a gift allowed, the item is given; otherwise it
- * is the daily talk (+20 once a day). Returns their line with the
- * heart count and any birthday and shop note.
+ * is the daily talk (+20 once a day). Returns their line, and
+ * apart from it the notes: a new heart, a birthday, a shut shop.
  */
 export function meet(
   g: GameState,
   id: string,
   held: string | undefined,
 ): MeetResult {
-  if (childById(g, id)) return { message: talkToChild(g, id).message };
+  if (childById(g, id))
+    return { message: talkToChild(g, id).message, notes: [] };
   const v = villagerById(id);
-  if (!v) return { message: "" };
+  if (!v) return { message: "", notes: [] };
   const f: Friendship = g.friendship;
   const day = g.day.clock.day;
   const birthday = isBirthday(id, day);
-  const tail = (): string =>
-    ` (${heartText(f.points(id))})${birthday ? " It is their birthday today!" : ""}${shopNote(g, id, day, g.day.clock.minutes)}`;
+  const before = f.hearts(id);
+  const notesFor = (message: string): string[] => {
+    const now = f.hearts(id);
+    const shop = shopNote(g, id, day, g.day.clock.minutes);
+    return [
+      ...(now > before
+        ? [
+            `You are closer to ${shownName(v)} now: ${now} ${now === 1 ? "heart" : "hearts"}.`,
+          ]
+        : []),
+      ...(birthday && message !== talkMoment(id, "birthday")
+        ? [`It is ${shownName(v)}'s birthday today.`]
+        : []),
+      ...(shop ? [shop] : []),
+    ];
+  };
+  const say = (message: string) => ({ message, notes: notesFor(message) });
   if (!f.met(id)) {
     f.talk(id, day);
-    return { message: talkMoment(id, "first") + tail() };
+    return say(talkMoment(id, "first"));
   }
   // Courting and a spouse's ways are the acting player's own marriage (note 12, note 53).
   const court = courtGift(g, id, held);
   if (court)
     return {
-      message: court.message + tail(),
+      ...say(court.message),
       ...(court.consumed ? { consumed: held } : {}),
     };
   if (held && f.canGift(id, day) && g.inventory.count(held) > 0) {
@@ -334,8 +326,7 @@ export function meet(
       g.inventory.remove(held, 1);
       const jealous = jealousyLine(g, id, r.taste);
       return {
-        message:
-          talkMoment(id, r.taste) + (jealous ? ` ${jealous}` : "") + tail(),
+        ...say(talkMoment(id, r.taste) + (jealous ? ` ${jealous}` : "")),
         consumed: held,
         taste: r.taste,
       };
@@ -346,19 +337,16 @@ export function meet(
   if (spouseId(g) === id) {
     const kissed = kiss(g, id) !== undefined;
     return {
-      message:
-        spouseLine(g, id, day) + (kissed ? ` ${kissLine(id)}` : "") + tail(),
+      ...say(spouseLine(g, id, day) + (kissed ? ` ${kissLine(id)}` : "")),
       ...(kissed ? { kiss: true } : {}),
     };
   }
-  // An offered gift that is not taken says why. It is the whole answer once the day's talk is had.
+  // An offered gift that is not taken says why.
   const block =
     held && g.inventory.count(held) > 0 ? f.giftLimit(id, day) : undefined;
   const notice = block ? giftNotice(id, block) : undefined;
-  const said = t.ok
-    ? talkLine(g, id, day) + (notice ? ` ${notice}` : "")
-    : (notice ?? talkMoment(id, "already"));
-  return { message: said + tail() };
+  const r = say(t.ok ? talkLine(g, id, day) : talkMoment(id, "already"));
+  return notice ? { ...r, notes: [notice, ...r.notes] } : r;
 }
 
 /** True for a day number that is somebody's birthday (for a morning notice). */

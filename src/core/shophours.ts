@@ -1,7 +1,14 @@
 import { clockText } from "./clock";
+import { WEEKDAYS } from "./calendar";
 import { festivalDayToday } from "./festivals";
 import type { GameState } from "./save";
-import { SHOPS, dayContext, shopState, type ShopState } from "./villagers";
+import {
+  SHOPS,
+  dayContext,
+  shopState,
+  villagerById,
+  type ShopState,
+} from "./villagers";
 
 /**
  * Shop hours and festival closures at the counters and doors (note 79 "Shop
@@ -54,17 +61,103 @@ export const counterShopId = (
   kind: string,
 ): string | undefined => COUNTERS[`${mapId}:${kind}`];
 
+type HoursState = Pick<GameState, "weather" | "hall">;
+
+function stateAt(
+  g: Pick<HoursState, "hall">,
+  shop: (typeof SHOPS)[number],
+  day: number,
+  weather: GameState["weather"],
+  minutes: number,
+): ShopState {
+  const f = festivalDayToday(day);
+  return shopState(shop, dayContext(day, weather).weekday, weather, minutes, {
+    hallDone: g.hall.bridgeMended,
+    festival: !!f && minutes >= f.opens && minutes < f.closes,
+  });
+}
+
+/** Weekdays in the order of `WEEKDAYS`, as somebody would say them. */
+const DAY_NAMES = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+
+/**
+ * When a shut counter opens next: later today, or the first day after it that it opens. Rain
+ * days ahead are not known, so a shop that opens on its closed day in rain is not promised.
+ */
+function nextOpening(
+  g: HoursState,
+  shop: (typeof SHOPS)[number],
+  day: number,
+  minutes: number,
+): string {
+  for (let ahead = 0; ahead <= 14; ahead++) {
+    const d = day + ahead;
+    const weather = ahead === 0 ? g.weather : "sunny";
+    const f = festivalDayToday(d);
+    // A festival shuts the shop for its hours, so it may open again when the festival ends.
+    const at = [shop.open, ...(f ? [f.closes] : [])].find(
+      (t) =>
+        (ahead > 0 || t > minutes) &&
+        stateAt(g, shop, d, weather, t) === "open",
+    );
+    if (at === undefined) continue;
+    const name = DAY_NAMES[WEEKDAYS.indexOf(dayContext(d, weather).weekday)]!;
+    const when =
+      ahead === 0
+        ? ""
+        : ahead === 1
+          ? " tomorrow"
+          : ahead < 7
+            ? ` on ${name}`
+            : ` on ${name} next week`;
+    return ` It opens${when} at ${clockText(at)}.`;
+  }
+  return "";
+}
+
+/** The note on a shopkeeper whose counter is shut at this time, or "". */
+export function shopNote(
+  g: HoursState,
+  id: string,
+  day: number,
+  minutes: number,
+): string {
+  const v = villagerById(id);
+  const shop = v?.shop && SHOPS.find((s) => s.id === v.shop);
+  if (!shop) return "";
+  const state = stateAt(g, shop, day, g.weather, minutes);
+  if (state === "open") return "";
+  // "Sawmill and carpenter" is the sawmill in a sentence.
+  const name = shop.name.toLowerCase().split(" and ")[0]!;
+  const f = festivalDayToday(day);
+  const opensToday =
+    stateAt(g, shop, day, g.weather, shop.open) === "open" ||
+    (f !== undefined && minutes >= f.opens);
+  const how =
+    f && minutes >= f.opens && minutes < f.closes
+      ? ` is closed for the ${f.name}.`
+      : !opensToday
+        ? " is closed today."
+        : state === "door"
+          ? " counter is closed, but the door is open."
+          : minutes < shop.open
+            ? " is closed."
+            : " is closed for the day.";
+  return `The ${name}${how}${nextOpening(g, shop, day, minutes)}`;
+}
+
 function stateOf(g: GameState, shopId: string): ShopState | undefined {
   const shop = SHOPS.find((s) => s.id === shopId);
   if (!shop) return undefined;
-  const clock = g.day.clock;
-  const ctx = dayContext(clock.day, g.weather);
-  const f = festivalDayToday(clock.day);
-  const festival = !!f && clock.minutes >= f.opens && clock.minutes < f.closes;
-  return shopState(shop, ctx.weekday, g.weather, clock.minutes, {
-    hallDone: g.hall.bridgeMended,
-    festival,
-  });
+  return stateAt(g, shop, g.day.clock.day, g.weather, g.day.clock.minutes);
 }
 
 const shutLine = (g: GameState, shopId: string, state: ShopState): string => {

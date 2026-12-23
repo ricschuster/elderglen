@@ -169,22 +169,22 @@ describe("the line of the day", () => {
 });
 
 describe("a gift that is not taken", () => {
-  it("says why, after the talk or instead of 'already'", () => {
+  it("says why, apart from the talk", () => {
     const g = newGame();
     g.inventory.add("jam", 5);
     meet(g, "odette", undefined);
     expect(meet(g, "odette", "jam").consumed).toBe("jam");
     const again = meet(g, "odette", "jam");
     expect(again.consumed).toBeUndefined();
-    expect(again.message).toContain(giftNotice("odette", "today"));
+    expect(again.notes).toContain(giftNotice("odette", "today"));
     expect(meet(g, "odette", undefined).message).toContain(
       talkOf("odette").already,
     );
     g.day.clock.day = 2;
     expect(meet(g, "odette", "jam").consumed).toBe("jam");
     g.day.clock.day = 3;
-    const third = meet(g, "odette", "jam").message;
-    expect(third).toContain(giftNotice("odette", "week"));
-    expect(third).toContain(dailyTalk(g, "odette", 3));
+    const third = meet(g, "odette", "jam");
+    expect(third.notes).toContain(giftNotice("odette", "week"));
+    expect(third.message).toBe(dailyTalk(g, "odette", 3));
   });
 });

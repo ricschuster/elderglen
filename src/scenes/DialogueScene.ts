@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { dialogueKeys } from "../core/bindings";
-import { pages, typed } from "../core/dialoguepages";
+import { layout, typed, type Page } from "../core/dialoguepages";
 import { loadDeviceSettings } from "./storage";
 import { takeEsc } from "./escape";
 import { addPortrait } from "./portrait";
@@ -9,6 +9,8 @@ import { INK, TEXT, UNIT, fontPx, panel } from "./ui-kit";
 export interface DialogueData {
   name: string;
   text: string;
+  /** System lines under the spoken words: a new heart, a shut shop. */
+  notes?: readonly string[];
   /** The villager id whose portrait stands on the right. */
   portrait?: string;
 }
@@ -26,40 +28,9 @@ const WELL = 80;
 const PLATE_W = 96;
 const PLATE_H = 32;
 
-interface Page {
-  /** The indented lines beside the initial (first page only). */
-  head: string;
-  body: string;
-}
-
 /** Characters the average glyph of the body style allows in `width` units, with 10 percent spare. */
 function fit(avg: number, width: number): number {
   return Math.max(8, Math.floor((width * 0.95) / avg));
-}
-
-/** Skip `n` non-space characters of `s`, then any spaces and newlines. */
-function after(s: string, n: number): string {
-  let i = 0;
-  for (let seen = 0; i < s.length && seen < n; i++)
-    if (!/\s/.test(s[i]!)) seen++;
-  return s.slice(i).replace(/^\s+/, "");
-}
-const solid = (s: string): number => s.replace(/\s/g, "").length;
-
-/** Lay a line out in pages: the first has an initial with two indented lines beside it. */
-function layout(text: string, avg: number): { initial: string; list: Page[] } {
-  const wide = fit(avg, TEXT_W);
-  const narrow = fit(avg, TEXT_W - INITIAL - 8);
-  const initial = text.slice(0, 1);
-  const rest = text.slice(1);
-  const head = pages(rest, narrow, 2)[0]!;
-  const tail = after(rest, solid(head));
-  const first = tail ? pages(tail, wide, 2)[0]! : "";
-  const list: Page[] = [{ head, body: first }];
-  const more = first ? after(tail, solid(first)) : "";
-  if (more)
-    for (const p of pages(more, wide, 4)) list.push({ head: "", body: p });
-  return { initial, list };
 }
 
 /**
@@ -72,6 +43,7 @@ export class DialogueBox {
   private extras: Phaser.GameObjects.GameObject[] = [];
   private head: Phaser.GameObjects.Text;
   private body: Phaser.GameObjects.Text;
+  private note: Phaser.GameObjects.Text;
   private avg: number;
   private list: Page[] = [];
   private at = 0;
@@ -92,6 +64,9 @@ export class DialogueBox {
     this.bg = track(panel(scene, BOX.x, BOX.y, BOX.w, BOX.h, "dialogue"));
     this.head = track(scene.add.text(TEXT_X + INITIAL + 8, TEXT_Y, "", style));
     this.body = track(scene.add.text(TEXT_X, TEXT_Y, "", style));
+    this.note = track(
+      scene.add.text(TEXT_X, TEXT_Y, "", { ...style, color: INK.inkSoft }),
+    );
     this.hide();
   }
 
@@ -104,6 +79,7 @@ export class DialogueBox {
     this.bg.setVisible(false);
     this.head.setVisible(false);
     this.body.setVisible(false);
+    this.note.setVisible(false);
     this.clear();
   }
 
@@ -131,10 +107,16 @@ export class DialogueBox {
     text: string,
     portrait: string | undefined,
     done: () => void,
+    notes: readonly string[] = [],
   ) {
     this.clear();
     this.done = done;
-    const laid = layout(text, this.avg);
+    const laid = layout(
+      text,
+      fit(this.avg, TEXT_W - INITIAL - 8),
+      fit(this.avg, TEXT_W),
+      notes,
+    );
     this.list = laid.list;
     this.at = 0;
     this.restart();
@@ -142,6 +124,7 @@ export class DialogueBox {
     this.bg.setVisible(true);
     this.head.setVisible(true);
     this.body.setVisible(true);
+    this.note.setVisible(true);
     this.setPage();
     const add = <T extends Phaser.GameObjects.GameObject>(o: T): T => {
       this.extras.push(o);
@@ -227,22 +210,23 @@ export class DialogueBox {
       TEXT_X,
       this.at === 0 && p.head ? TEXT_Y + 2 * LINE_H : TEXT_Y,
     );
+    this.note.setPosition(TEXT_X, TEXT_Y + p.noteAt * LINE_H);
     this.render();
   }
 
   private render(): void {
     const p = this.list[this.at]!;
-    const shown = typed(p.head + p.body, this.elapsed, CPS);
+    const spoken = p.head + p.body;
+    const shown = typed(spoken + p.note, this.elapsed, CPS);
     this.head.setText(shown.slice(0, p.head.length));
-    this.body.setText(shown.slice(p.head.length));
+    this.body.setText(shown.slice(p.head.length, spoken.length));
+    this.note.setText(shown.slice(spoken.length));
   }
 
   private finished(): boolean {
     const p = this.list[this.at]!;
-    return (
-      typed(p.head + p.body, this.elapsed, CPS).length >=
-      (p.head + p.body).length
-    );
+    const all = p.head + p.body + p.note;
+    return typed(all, this.elapsed, CPS).length >= all.length;
   }
 
   private restart(): void {
@@ -304,7 +288,13 @@ export class DialogueScene extends Phaser.Scene {
     this.opened = this.time.now;
     this.add.rectangle(480, 270, 960, 540, 0x000000, 0).setInteractive();
     this.box = new DialogueBox(this);
-    this.box.say(data.name, data.text, data.portrait, () => this.close());
+    this.box.say(
+      data.name,
+      data.text,
+      data.portrait,
+      () => this.close(),
+      data.notes,
+    );
     const go = (): void => {
       // The tap that opened the box must not also turn its first page.
       if (this.time.now - this.opened < 200) return;

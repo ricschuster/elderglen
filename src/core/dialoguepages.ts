@@ -53,3 +53,63 @@ export function typed(page: string, elapsedMs: number, cps: number): string {
   const n = Math.floor((Math.max(0, elapsedMs) * cps) / 1000);
   return page.slice(0, n);
 }
+
+export interface Page {
+  /** The indented lines beside the initial (first page only). */
+  head: string;
+  body: string;
+  /** System lines under the spoken words, and the line of the box they start on. */
+  note: string;
+  noteAt: number;
+}
+
+/** Lines a page holds, and how many of them stand beside the initial on the first page. */
+const PAGE_LINES = 4;
+const HEAD_LINES = 2;
+
+/** Skip `n` non-space characters of `s`, then any spaces and newlines. */
+function after(s: string, n: number): string {
+  let i = 0;
+  for (let seen = 0; i < s.length && seen < n; i++)
+    if (!/\s/.test(s[i]!)) seen++;
+  return s.slice(i).replace(/^\s+/, "");
+}
+const solid = (s: string): number => s.replace(/\s/g, "").length;
+const count = (s: string): number => (s ? s.split("\n").length : 0);
+
+/**
+ * Lay a spoken line out in pages: the first has an initial with two indented lines beside it.
+ * Notes (a new heart, a shut shop) are not spoken: each starts its own line under the words,
+ * all on the last page if they fit there, else on pages of their own.
+ */
+export function layout(
+  text: string,
+  narrow: number,
+  wide: number,
+  notes: readonly string[] = [],
+): { initial: string; list: Page[] } {
+  const page = (head: string, body: string): Page => ({
+    head,
+    body,
+    note: "",
+    noteAt: 0,
+  });
+  const rest = text.slice(1);
+  const head = pages(rest, narrow, HEAD_LINES)[0]!;
+  const tail = after(rest, solid(head));
+  const first = tail ? pages(tail, wide, PAGE_LINES - HEAD_LINES)[0]! : "";
+  const list = [page(head, first)];
+  const more = first ? after(tail, solid(first)) : "";
+  if (more)
+    for (const p of pages(more, wide, PAGE_LINES)) list.push(page("", p));
+  if (notes.length > 0) {
+    const all = pages(notes.join("\n"), wide, PAGE_LINES);
+    const last = list.at(-1)!;
+    const used = (last.head ? HEAD_LINES : 0) + count(last.body);
+    if (all.length === 1 && used + count(all[0]!) <= PAGE_LINES) {
+      last.note = all[0]!;
+      last.noteAt = used;
+    } else for (const p of all) list.push({ ...page("", ""), note: p });
+  }
+  return { initial: text.slice(0, 1), list };
+}

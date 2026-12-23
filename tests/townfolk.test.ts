@@ -3,21 +3,20 @@ import { newGame, serialize, deserialize } from "../src/core/save";
 import { sleep } from "../src/core/sleep";
 import {
   birthdaysOn,
-  heartText,
   meet,
   presentAt,
-  shopNote,
   spreadPresent,
   villagersOn,
 } from "../src/core/townfolk";
 import { talkMoment } from "../src/core/villagertalk";
+import { shopNote } from "../src/core/shophours";
 import { HEART, POINTS } from "../src/core/friendship";
-import { bedPlace, villagerById } from "../src/core/villagers";
+import { FESTIVALS } from "../src/core/festivals";
+import { bedPlace, SHOPS, villagerById } from "../src/core/villagers";
 
 const at = (h: number, m = 0) => h * 60 + m;
 // Day 1 is Mon spring 1.
 const MON = 1;
-const WED = 3;
 
 describe("villagersOn", () => {
   it("puts Odette at her counter mid morning and not on another map", () => {
@@ -70,7 +69,7 @@ describe("meet", () => {
     expect(g.friendship.met("odette")).toBe(true);
     expect(g.friendship.points("odette")).toBe(20);
     expect(r.message).toContain("Odette");
-    expect(r.message).toContain("(0 hearts)");
+    expect(r.message).toBe(talkMoment("odette", "first"));
   });
 
   it("talks once a day then says there is nothing new", () => {
@@ -112,24 +111,70 @@ describe("meet", () => {
   it("mentions a birthday", () => {
     const g = newGame();
     g.day.clock.day = 2 * 28 + 4; // fall 4, Tilda
-    expect(meet(g, "tilda", undefined).message).toContain("birthday");
+    expect(meet(g, "tilda", undefined).notes).toContain(
+      "It is Tilda's birthday today.",
+    );
+    // Said once: the birthday line itself needs no note.
+    g.friendship.load({ tilda: { points: 0, met: true } });
+    const r = meet(g, "tilda", undefined);
+    expect(r.message).toBe(talkMoment("tilda", "birthday"));
+    expect(r.notes.join()).not.toContain("birthday");
     expect(birthdaysOn(2 * 28 + 4)).toContain("Tilda");
   });
 });
 
 describe("hearts and shop notes", () => {
-  it("counts hearts", () => {
-    expect(heartText(0)).toBe("0 hearts");
-    expect(heartText(HEART)).toBe("1 heart");
-    expect(heartText(HEART * 3 + 5)).toBe("3 hearts");
+  it("says a new heart once, apart from the spoken words", () => {
+    const g = newGame();
+    g.day.clock.minutes = at(10);
+    g.friendship.load({ tilda: { points: 3 * HEART - 5, met: true } });
+    const r = meet(g, "tilda", undefined);
+    expect(r.notes).toEqual(["You are closer to Tilda now: 3 hearts."]);
+    expect(r.message).not.toMatch(/heart/);
+    expect(meet(g, "tilda", undefined).notes).toEqual([]);
   });
 
   it("notes a closed shop and says nothing when open", () => {
     const g = newGame();
     expect(shopNote(g, "odette", MON, at(10))).toBe("");
-    expect(shopNote(g, "odette", MON, at(5))).toContain("closed");
-    expect(shopNote(g, "odette", WED, at(10))).toContain("closed");
     expect(shopNote(g, "dorrie", MON, at(10))).toBe("");
+    expect(shopNote(g, "odette", MON, at(7))).toBe(
+      "The general store is closed. It opens at 9:00 am.",
+    );
+  });
+
+  it("says the next day the shop opens", () => {
+    const g = newGame();
+    const FRI = 5;
+    expect(shopNote(g, "bramwell", FRI, at(10))).toBe(
+      "The smithy is closed today. It opens tomorrow at 9:00 am.",
+    );
+    // After hours the day before the closed day: the day after that.
+    expect(shopNote(g, "odette", 2, at(22))).toBe(
+      "The general store is closed for the day. It opens on Thursday at 9:00 am.",
+    );
+    expect(shopNote(g, "odette", 2, at(18))).toBe(
+      "The general store counter is closed, but the door is open. It opens on Thursday at 9:00 am.",
+    );
+    expect(shopNote(g, "tilda", 1, at(22))).toBe(
+      "The sawmill is closed for the day. It opens on Wednesday at 9:00 am.",
+    );
+  });
+
+  it("counts a festival day", () => {
+    const g = newGame();
+    const f = FESTIVALS.find((x) => x.id === "hat-parade")!;
+    const day = f.day; // spring
+    const during = shopNote(g, "dilly", day, f.opens + 10);
+    expect(during).toMatch(
+      /^The forest farmstead is closed for the Hat Parade\. It opens /,
+    );
+    // The evening before, the shop is not promised for hours the festival shuts it.
+    const eve = shopNote(g, "dilly", day - 1, at(23));
+    const shop = SHOPS.find((s) => s.id === "farmstead")!;
+    if (f.opens <= shop.open && f.closes >= shop.close)
+      expect(eve).not.toContain("tomorrow");
+    else expect(eve).toContain("tomorrow");
   });
 });
 
