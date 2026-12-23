@@ -21,8 +21,8 @@ shortened context can go on from it. Tick the list as packages land.
    at a time (the machine has frozen under load).
 9. **Agents:** at most three at once. Opus writes the lore, story and scenes; Sonnet builds.
 
-**Pause (owner, 2026-12-22):** stop after the first pull request is merged and wait for the owner. Start no
-new package before it. The run goes on from the open boxes below when the owner says so.
+**Paused and resumed (owner, 2026-12-22):** the run stopped after the first pull request (#1186) and goes on since
+18:10 the same day.
 
 ## Blocks
 
@@ -52,11 +52,11 @@ new package before it. The run goes on from the open boxes below when the owner 
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
 
-## Where to go on after the pause (2026-12-22, 06:20)
+## Where the run went on after the pause (2026-12-22)
 
 All of this is committed on the local branch `art/other-interiors-2`, not pushed.
 
-1. **Item table:** `tests/itemtable.test.ts` fails on `carriers-mark`; run `npm run items:export`.
+1. **Item table:** done, and `main` is merged in.
 2. **C3 (`wip` commit):** bridge scene, Aldreth's visit and trail are built and unit tested, never played. Run
    `node scripts/playtest/ending.mjs`, look at every `ending-*.png`, fix the staging, check frame time. Then
    `hall-scenes`, `lore` and `heart-extras`.
