@@ -45,8 +45,10 @@ shortened context can go on from it. Tick the list as packages land.
       are written with the 90. Five batches of six people, voices in note 145.
   - [x] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30.
   - [x] D2 Odette, Dorrie, Fitch, Alder, Bramwell, Hattie.
-  - [ ] D3 to D5, the other 18 people (order and notes: note 145, "For the next batch"). D6, the
-        placeholder lines in `spouse.json`, `children.json` and `letters.json`.
+  - [ ] D3 to D5, the other 18 people (order and notes: note 145, "For the next batch").
+  - [x] D6 the placeholder text everywhere else: spouse, children, letters, courtship, ledger, feast.
+  - [ ] D7 everyday talk and gift lines in each villager's own voice (they were one shared line for all).
+  - [ ] D8 the villagers stand at the wedding.
 - [ ] **E, systems left in M3b:** #951, open bugs #1142 and #1124. Last Seat numbers (#181) are settled in note
       16; the festivals (#876) are all built and only need their playtests in block F.
   - [ ] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts.
