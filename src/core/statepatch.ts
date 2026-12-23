@@ -2,6 +2,7 @@ import { TRAIL_DONE } from "./ending";
 import { giveBedroomBeds } from "./bedroombed";
 import { DAYS_PER_SEASON, SEASONS, type Season } from "./calendar";
 import { DAY_START } from "./clock";
+import { plantTeaBush } from "./actions";
 import { stockCellar } from "./cask";
 import { giveItem } from "./debug";
 import { allItems, itemById } from "./items";
@@ -34,6 +35,7 @@ import {
 } from "./storyscenes";
 import { LEVEL_XP, MAX_LEVEL, SKILLS, type Skill } from "./skills";
 import type { GameState } from "./save";
+import { TEA_SAPLING } from "./teabush";
 import { setFlag } from "./worldflags";
 import { VILLAGERS, villagerById } from "./villagers";
 import { choose, optionsFor, pendingChoice } from "./professions";
@@ -121,6 +123,8 @@ export interface StatePatch {
    * campfire or brazier, which otherwise stands unlit.
    */
   lights?: { id: string; x: number; y: number; lit?: boolean }[];
+  /** A tea bush on the farm, planted through the game's own rule (the spot must be clear), `age` days grown. */
+  teaBush?: { x: number; y: number; age: number };
   /** Meet everyone in the roster, so the Social tab shows names instead of "???". */
   meetAll?: boolean;
   /** Take the first option of every pending profession choice, so no prompt queues up on load. */
@@ -351,6 +355,8 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
 
   for (const l of p.lights ?? []) applyLight(g, l, problems);
 
+  if (p.teaBush) applyTeaBush(g, p.teaBush, problems);
+
   for (const [id, n] of Object.entries(p.items ?? {})) {
     const r = giveItem(g, id, n);
     if (r !== "ok") problems.push(`item ${id}: ${r}`);
@@ -384,6 +390,28 @@ function applyLight(
   }
   if (lit && !setFire(g, FARM_STORE, x, y, true).ok)
     problems.push(`light ${id} at ${x},${y}: cannot be lit`);
+}
+
+function applyTeaBush(
+  g: GameState,
+  { x, y, age }: NonNullable<StatePatch["teaBush"]>,
+  problems: string[],
+): void {
+  if (!Number.isInteger(age) || age < 0) {
+    problems.push(`tea bush: bad age ${age}`);
+    return;
+  }
+  if (giveItem(g, TEA_SAPLING, 1) !== "ok") {
+    problems.push("tea bush: no room for the sapling");
+    return;
+  }
+  const planted = plantTeaBush(g, farmMapOf(g), x, y);
+  if (!planted.ok) {
+    g.inventory.remove(TEA_SAPLING);
+    problems.push(`tea bush at ${x},${y}: ${planted.reason}`);
+    return;
+  }
+  g.teaBushes.at(x, y)!.age = age;
 }
 
 /** A built pond, then its fish through the pond's own `putFish` (a throwaway fish each, so the pack is untouched). */

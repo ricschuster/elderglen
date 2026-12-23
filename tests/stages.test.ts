@@ -14,6 +14,12 @@ import { socialRows } from "../src/core/menupages";
 import { pendingChoice } from "../src/core/professions";
 import { maps } from "../src/content/maps";
 import { START } from "../src/core/maps";
+import { VILLAGERS } from "../src/core/villagers";
+import { eventById } from "../src/core/heartevents";
+import { eventAtTile } from "../src/core/eventrun";
+import { enterPiece, talkPiece } from "../src/core/songs";
+import { sewableSpool } from "../src/core/tailoring";
+import { dishById } from "../src/core/dishes";
 import { lightLayer } from "../src/core/lights";
 import { pondAt, pondBlockers, pondUse, stateOf } from "../src/core/pond";
 
@@ -226,5 +232,73 @@ describe("the pond product and quest stages", () => {
         quest: { item: "copper-ore", need: 0 },
       }),
     ).toHaveLength(1);
+  });
+});
+
+describe("the story stages", () => {
+  const due = (id: string) => {
+    const r = buildStage(id, never)!;
+    const g = r.state;
+    return eventAtTile(g, r.map!, 11, 32, {
+      day: g.day.clock.day,
+      weather: g.weather,
+      minute: g.day.clock.minutes,
+    })?.id;
+  };
+
+  it("has the named heart event waiting, and no earlier one", () => {
+    expect(due("heart-event-first")).toBe("cordelia-hatter-2");
+    expect(due("heart-gift-8")).toBe("hattie-inn-8");
+    expect(due("heart-gift-10")).toBe("hattie-inn-10");
+    expect(due("tailoring")).toBe("cordelia-machine-4");
+  });
+
+  it("raises everybody to ten hearts, with nothing seen", () => {
+    const g = buildStage("hearts-everyone-10", never)!.state;
+    for (const v of VILLAGERS)
+      expect(g.friendship.hearts(v.id), v.id).toBeGreaterThanOrEqual(10);
+    expect(g.heartEvents.seen("hattie-inn-4")).toBe(false);
+  });
+
+  it("hands over the keepsake and the ribbon in those two", () => {
+    const gives = (id: string) =>
+      eventById(id)!.scene.flatMap((c) =>
+        c.cmd === "give" ? [c.furniture ?? c.hat] : [],
+      );
+    expect(gives("hattie-inn-8")).toContain("hattie-token");
+    expect(gives("hattie-inn-10")).toContain("hattie-ribbon");
+  });
+
+  it("has something for the spool at the sewing machine", () => {
+    const g = buildStage("tailoring", never)!.state;
+    expect(sewableSpool(g).length).toBeGreaterThan(0);
+  });
+
+  it("has songs and tales ready at the inn on the Friday", () => {
+    const g = buildStage("songs-friday-inn", never)!.state;
+    expect(talkPiece(g, "inn", "walter")?.id).toBe("tale-mule");
+    expect(talkPiece(g, "inn", "hattie")?.id).toBe("song-place-1");
+    g.day.restore(g.day.clock.day, g.day.energy.max, 20 * 60);
+    expect(enterPiece(g, "inn", { x: 10, y: 32 })?.id).toBe("song-hamond");
+  });
+
+  it("has every part of the stew in the pack", () => {
+    const g = buildStage("stew-ready", never)!.state;
+    for (const part of dishById("remembrance-stew")!.ingredients)
+      expect(g.inventory.count(part.item!), part.item).toBeGreaterThan(0);
+  });
+
+  it("stands a grown tea bush that bears after one night", () => {
+    const g = buildStage("farm-tapper-tea-bombs", never)!.state;
+    expect(g.teaBushes.at(60, 27)?.age).toBe(30);
+    sleep(g, spots, never);
+    expect(g.teaBushes.at(60, 27)?.leaves).toBe(1);
+  });
+
+  it("rejects a tea bush on a bad spot or of a bad age", () => {
+    const bad = (teaBush: { x: number; y: number; age: number }) =>
+      applyStatePatch(newGame(), { teaBush }).problems;
+    expect(bad({ x: 0, y: 0, age: 30 })).toHaveLength(1);
+    expect(bad({ x: 60, y: 27, age: -1 })).toHaveLength(1);
   });
 });
