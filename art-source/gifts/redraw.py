@@ -121,25 +121,26 @@ PICS = {
         "........23......",
         "........00......",
     ]),
-    # A wren's nest of dead grass from above: a round wall, a shaded cup, ragged twigs.
-    "wren-token": ("dark straw green", [
+    # A wren's nest of dead grass and moss: a ragged round wall, a shaded cup, loose twig ends.
+    "wren-token": ("wood straw green", [
         "................",
         "................",
-        "O............O..",
-        ".O..OOOOOO..O...",
-        "..OOMhLMhMOO..O.",
-        ".OhLOOOOOOLhOO..",
-        "OMLOOOOOOOOLMO..",
-        "OLhOOOOOOODhLOOO",
-        "OhMOODDDDDDMhO..",
-        ".OLhMLLLLLMhLO..",
-        ".OMLhMhLhMLhMOO.",
-        "OOOMMLMMLMLMO...",
-        "..O.OOMMMMOO.O..",
-        ".O....OOOO....O.",
+        "............O...",
+        "..O..OOOOOOOH...",
+        "...HOMLHMLHOO.O.",
+        "..OMLDDDDDDLHOO.",
+        ".OLMDOOOOOODMHO.",
+        "OHMDOOOOOOOOLML.",
+        "OOLDDOOOOOODDLOO",
+        ".OMLDDDDDDDDHMO.",
+        ".ODMHLMHDLHMDMHO",
+        "HOMDLMDLHMD3MDO.",
+        "..OODMHDMD34OO..",
+        ".O...OOOOOOO..O.",
+        "................",
     ]),
     # A rocker blotter tipped to one side: flat knob, wooden deck, curved belly of inked paper.
-    "thistle-token": ("wood paper blue", [
+    "thistle-token": ("leather paper blue", [
         "........OOO.....",
         "........OHHOO...",
         "..O.....OOHHHOO.",
