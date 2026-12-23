@@ -1473,6 +1473,12 @@ window.WIKI_INDEX = [
     kw: "",
   },
   {
+    name: "Remembrance stew",
+    cat: "Item",
+    path: "items/remembrance-stew.html",
+    kw: "",
+  },
+  {
     name: "Rime crystal",
     cat: "Item",
     path: "items/rime-crystal.html",
@@ -1504,7 +1510,7 @@ window.WIKI_INDEX = [
   },
   { name: "Rufus's Pie", cat: "Item", path: "items/rufus-supper.html", kw: "" },
   {
-    name: "Rundahl's Hash",
+    name: "Greencoat's Hash",
     cat: "Item",
     path: "items/rundahl-supper.html",
     kw: "",
@@ -1604,6 +1610,12 @@ window.WIKI_INDEX = [
     kw: "",
   },
   { name: "Snow beryl", cat: "Item", path: "items/snow-beryl.html", kw: "" },
+  {
+    name: "Dried spice berry",
+    cat: "Item",
+    path: "items/spice-berry-dried.html",
+    kw: "",
+  },
   {
     name: "Spiny Shrimp",
     cat: "Item",
@@ -2287,13 +2299,19 @@ window.WIKI_INDEX = [
     kw: "Crafting Wood Stone Iron bar",
   },
   {
+    name: "Remembrance stew",
+    cat: "Recipe",
+    path: "recipes/remembrance-stew.html",
+    kw: "Cooking Cheese Potato Honey Dried spice berry Pressed flower",
+  },
+  {
     name: "Rufus's Pie",
     cat: "Recipe",
     path: "recipes/rufus-supper.html",
     kw: "Cooking Corn Milk",
   },
   {
-    name: "Rundahl's Hash",
+    name: "Greencoat's Hash",
     cat: "Recipe",
     path: "recipes/rundahl-supper.html",
     kw: "Cooking Wild garlic Wild leek",
