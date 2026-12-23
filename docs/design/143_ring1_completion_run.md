@@ -56,6 +56,8 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts. Played by `bed.mjs`,
         `restart-day.mjs` and `touch.mjs`; #1142 was already fixed (#1153). The tablet script
         `wedding-morning.mjs` was not run.
+- [ ] **A1, story art:** the bridge and its props, ten carvings, hall scene props, stew icon and fairy ring, heart event
+      props. An independent reviewer passes each set.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
 
