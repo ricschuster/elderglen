@@ -41,7 +41,7 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit. Played by `ending.mjs`.
   - [x] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring. Played by `stew.mjs`.
   - [x] C5 songs, tales, the summit lines and the small data edits of note 144 section 9. Played by `songs.mjs`.
-- [ ] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
+- [x] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
       are written with the 90. Five batches of six people, voices in note 145.
   - [x] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30.
   - [x] D2 Odette, Dorrie, Fitch, Alder, Bramwell, Hattie.
@@ -51,7 +51,7 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] D6 the placeholder text everywhere else: spouse, children, letters, courtship, ledger, feast.
   - [x] D7 everyday talk and gift lines in each villager's own voice (they were one shared line for all).
   - [x] D8 the villagers stand at the wedding.
-  - [ ] D9 names and descriptions for the 60 heart gifts.
+  - [x] D9 names and descriptions for the 60 heart gifts. Their pictures are an art job (list below).
 - [ ] **E, systems left in M3b:** #951, open bugs #1142 and #1124. Last Seat numbers (#181) are settled in note
       16; the festivals (#876) are all built and only need their playtests in block F.
   - [x] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts. Played by `bed.mjs`,
