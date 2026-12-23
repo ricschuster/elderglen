@@ -1,41 +1,8 @@
 """The hand pass's marks on the keepsakes and ribbons (see gift-hand.py)."""
 
+from redraw import PICS as SECOND
+
 REDRAWN = {
-    # Pale line, but dark enough to show on a light slot; a red hook link and a lead.
-    "rushie-ribbon": ("tin iron", [
-        ".....LLL........",
-        "...LL...M..LL...",
-        "..L......ML..M..",
-        "..L.....L.M...L.",
-        "...M...L...L..M.",
-        "....LLM.....LM..",
-        "...L..M....L....",
-        "..L....LLLM.....",
-        "..M...L....L....",
-        "...LLM......M...",
-        ".....L.....L....",
-        "......MMLLM.ooo.",
-        "..........L.ohlo",
-        "..........MLohmo",
-        "............oooo",
-    ]),
-    # A wide silk marker coming out from between two pages, notched at the foot.
-    "dunmar-ribbon": ("tin paper", [
-        "....oooooooo....",
-        "..oohhhhhhhhoo..",
-        ".ohhhoOOOOolllo.",
-        ".oooooOHLMOoooo.",
-        ".....OHHLLMO....",
-        ".....OHHLLMO....",
-        "....OHHLLMDO....",
-        "....OHLLMMO.....",
-        "...OHHLLMO......",
-        "...OHHLLMO......",
-        "...OHHLLMMO.....",
-        "....OHLLLMMO....",
-        "....OHLOOLMO....",
-        "....OOO..OOO....",
-    ]),
     # The mouth opens onto a dark inside, so it reads empty.
     "alder-token": ("clay", [
         "....OOOOOOOO....",
@@ -106,23 +73,6 @@ REDRAWN = {
         "....OMMMMODO....",
         "....OOOOOOO.....",
     ]),
-    # A strap hinge: the knuckled barrel, then a long tapering strap with its nail holes.
-    "bramwell-token": ("tin iron", [
-        "................",
-        ".ooo............",
-        "ohlmoOOOOO......",
-        "ohlmoHHHHLOOO...",
-        "odddoLoLLLHHHOO.",
-        "ohlmoLLLLoLLLLHO",
-        "ohlmoLLLLLLLoMMO",
-        "odddoMoMMMMMMOO.",
-        "ohlmoMMMMDOOO...",
-        "ohlmoOOOOO......",
-        ".ooo............",
-        "........H.......",
-        ".......HHH......",
-        "........H.......",
-    ]),
     # A shapeless grey tuft, strands sticking out, a small blue button caught in it and a red thread.
     "fitch-token": ("wool red blue", [
         ".....O..........",
@@ -159,25 +109,6 @@ REDRAWN = {
         ".OMMMO..........",
         "..OOO...........",
     ]),
-    # A thick length of laid rope: a tight knot, the twist showing, the cut end frayed.
-    "pim-token": ("straw", [
-        "............OOO.",
-        "...........OHDLO",
-        "..........OHLDMO",
-        ".........ODHLOO.",
-        "........OHDHMO..",
-        ".....OOOHLDOO...",
-        "...OOHHHOOLLOO..",
-        "..OHHLLOHHOLLMO.",
-        "..OHLOOHLLDOLDO.",
-        "..OLOHHLLDDLODO.",
-        "..OMOLLDDOOLMO..",
-        "...OOMMOOMMOO...",
-        "....OHOHOOOO....",
-        "...OHOHOHO......",
-        "..OHOOHOOHO.....",
-        "..OO..OO..O.....",
-    ]),
     # A sketch on a sheet: a tall hat with a band and a wide brim, nobody under it.
     "barnaby-token": ("paper wool", [
         ".OOOOOOOOOOOOO..",
@@ -195,23 +126,6 @@ REDRAWN = {
         ".OLLLLLLLLLLMMO.",
         ".OOOOOOOOOOOOOO.",
     ]),
-    # A domed nest of grass and moss, loose twigs, a small round hole in the side.
-    "wren-token": ("straw green green", [
-        ".......3........",
-        "......0320......",
-        "....OO3443OO..O.",
-        "...O33H4332LOOH.",
-        "..OHL3HLH3HLMO..",
-        ".OHMHLHLHMHMLMO.",
-        "OOLHMHOOOHLHMMO.",
-        "HHMHMOOOOOMHLMO.",
-        "OLHLHOOOOOHLMHOO",
-        ".OMLMHOOOHLMLMHH",
-        ".OHLHMHLHMHLMDO.",
-        "..OMLHLHLHLMDO..",
-        "OHHOMMMMMMMDOHO.",
-        ".OO.OOOOOOOO..O.",
-    ]),
 }
 
 EDITS = {
@@ -219,8 +133,6 @@ EDITS = {
     "cordelia-ribbon": [(7, 12, ["H L"])],
     # Creases catch the light.
     "fitch-ribbon": [(3, 6, ["H"]), (12, 7, ["H"])],
-    # Three stitches along the lining's edge.
-    "rundahl-ribbon": [(9, 6, ["H"]), (6, 9, ["H"]), (3, 12, ["H"])],
     # A chip out of the tin rim, showing dark iron.
     "rundahl-token": [(8, 5, ["od"]), (8, 6, ["o "])],
     # A dent in the bell's side.
@@ -229,3 +141,6 @@ EDITS = {
     "thalwen-token": [(2, 2, ["O"]), (4, 1, ["O"]), (3, 3, ["O"]), (4, 4, ["O"]), (6, 2, ["O"]),
                 (6, 3, ["O"]), (6, 4, ["O"]), (8, 4, ["O"]), (7, 5, ["O"])],
 }
+
+# The second round: twelve that read as something else (see redraw.py).
+REDRAWN.update(SECOND)
