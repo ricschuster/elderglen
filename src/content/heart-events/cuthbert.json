@@ -1,40 +1,101 @@
 {
   "lines": {
-    "cuthbert_2_a": "PLACEHOLDER TEXT. Eats lunch, asks about the hall's progress.",
-    "cuthbert_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "cuthbert_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "cuthbert_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "cuthbert_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "cuthbert_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "cuthbert_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "cuthbert_6_a": "PLACEHOLDER TEXT. Walks the square and tells the valley's founding.",
-    "cuthbert_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "cuthbert_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "cuthbert_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "cuthbert_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "cuthbert_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "cuthbert_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "cuthbert_4_a": "PLACEHOLDER TEXT. Cuthbert, scene for 4 hearts. The story comes with the voice sheet.",
-    "cuthbert_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "cuthbert_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "cuthbert_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "cuthbert_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "cuthbert_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "cuthbert_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "cuthbert_8_a": "PLACEHOLDER TEXT. Cuthbert, scene for 8 hearts. The story comes with the voice sheet.",
-    "cuthbert_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "cuthbert_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "cuthbert_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "cuthbert_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "cuthbert_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "cuthbert_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "cuthbert_10_a": "PLACEHOLDER TEXT. Cuthbert, scene for 10 hearts. The story comes with the voice sheet.",
-    "cuthbert_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "cuthbert_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "cuthbert_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "cuthbert_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "cuthbert_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "cuthbert_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "cuthbert_2_01": "Ah. You find one at lunch. Very nearly. It is four minutes to noon.",
+    "cuthbert_2_02": "One does not begin early. One did, once. The whole afternoon leaned.",
+    "cuthbert_2_03": "While one waits, the hall. One keeps a record of the progress. How would you say it goes on?",
+    "cuthbert_2_ans1": "It is coming along.",
+    "cuthbert_2_ans2": "There is a good deal to do.",
+    "cuthbert_2_04": "'Coming along.' Splendid. That will look very well in ink.",
+    "cuthbert_2_05": "'A good deal.' One shall underline 'good'.",
+    "cuthbert_2_06": "It goes in three copies. That is for the board. That is for the file.",
+    "cuthbert_2_07": "The other is for bed. One reads it over.",
+    "cuthbert_2_08": "There. One stands the honey on them, for the wind. Oh, but you must have the honey. One insists.",
+    "cuthbert_2_09": "Oh, I say.",
+    "cuthbert_2_10": "The board. The file.",
+    "cuthbert_2_11": "It is the one for bed that has gone down the river.",
+    "cuthbert_2_12": "One o'clock.",
+    "cuthbert_2_13": "That was lunch.",
+    "cuthbert_4_01": "You are just in time. One has made one's mother's sauce.",
+    "cuthbert_4_02": "Honey and leeks. It is generally admired. One is only waiting for the thing that it goes on.",
+    "cuthbert_4_ans1": "What does it go on?",
+    "cuthbert_4_ans2": "What about a potato?",
+    "cuthbert_4_03": "Do you know, she never said.",
+    "cuthbert_4_04": "It was always just coming.",
+    "cuthbert_4_05": "On a potato!",
+    "cuthbert_4_06": "One would see the potato. No. It wants something it can look up to.",
+    "cuthbert_4_07": "One has tried. Observe.",
+    "cuthbert_4_08": "It is too much for an egg.",
+    "cuthbert_4_09": "The cheese gives up at once.",
+    "cuthbert_4_10": "One has written it out for you. There's a line at the top for what it goes on. One has left that empty.",
+    "cuthbert_4_11": "Is that the soup?",
+    "cuthbert_4_12": "It is a sauce.",
+    "cuthbert_4_13": "I'd have said so myself. It'll want a big spoon, then, a sauce.",
+    "cuthbert_4_14": "No. Dreadful. I'll take a bowl of it home for Cordelia to be sorry about.",
+    "cuthbert_4_15": "One had better see that it is still a sauce.",
+    "cuthbert_4_16": "It is.",
+    "cuthbert_4_17": "One ought to be certain.",
+    "cuthbert_6_01": "The tour begins here. One gives it every fine evening. This is the largest crowd so far.",
+    "cuthbert_6_02": "'Hearthwell was founded by a hat-maker. This is proved by the hats.' Master Plum.",
+    "cuthbert_6_03": "What about people with no hats?",
+    "cuthbert_6_04": "They came later.",
+    "cuthbert_6_05": "Up there is the Long Table. It is a barn. It is long because the barn was long.",
+    "cuthbert_6_ans1": "What is the stone in the doorway?",
+    "cuthbert_6_ans2": "Who sat at the table?",
+    "cuthbert_6_06": "That is a doorstop.",
+    "cuthbert_6_07": "It was a very determined door.",
+    "cuthbert_6_08": "Cows, one supposes.",
+    "cuthbert_6_09": "Rather well brought up ones.",
+    "cuthbert_6_10": "In our great-grandfathers' day the bridge was carried off by a flood, or a giant, or a mule of unusual resolve. One inclines to the mule.",
+    "cuthbert_6_11": "What was the mule called?",
+    "cuthbert_6_12": "That is.",
+    "cuthbert_6_13": "Are there any other questions?",
+    "cuthbert_6_14": "No.",
+    "cuthbert_6_15": "It is dusk. You must excuse one. The lamp wants filling, at the Outpost. It is done at dusk, and again at dawn.",
+    "cuthbert_6_16": "It is not in Master Plum. One asked the old reeve what it was for, and he said, 'Oil.'",
+    "cuthbert_6_17": "He wrote the one page, you know. The other forty are blank. One does look at them, of an evening.",
+    "cuthbert_6_18": "Gerald.",
+    "cuthbert_8_01": "Good evening. One was just taking a letter to the post.",
+    "cuthbert_8_02": "One has been just taking it since six o'clock.",
+    "cuthbert_8_03": "It is to the reeve. It is from the reeve. It says that one resigns.",
+    "cuthbert_8_04": "One writes it every winter. There have been thirteen. The first was quite short.",
+    "cuthbert_8_05": "One posts it. One sorts it. One brings it round. And there one is, at the door, looking so pleased to have a letter.",
+    "cuthbert_8_06": "One hasn't the heart.",
+    "cuthbert_8_07": "Is it low? The lamp? One moment.",
+    "cuthbert_8_08": "It was a moth.",
+    "cuthbert_8_ans1": "Why do you want to go?",
+    "cuthbert_8_ans2": "Who would fill the lamp?",
+    "cuthbert_8_09": "One was given a chain, and nineteen keys, and shown the lamp. Nobody said what for.",
+    "cuthbert_8_10": "One supposed that it would come to one.",
+    "cuthbert_8_11": "Yes.",
+    "cuthbert_8_12": "That is generally where the letter stops.",
+    "cuthbert_8_13": "One did ask, in a way. One said to people, 'Of course, we all know what it is for.' And they nodded.",
+    "cuthbert_8_14": "Every one of them. One saw it in their faces.",
+    "cuthbert_8_15": "Not a soul.",
+    "cuthbert_8_16": "Nineteen keys, and eighteen doors. You might carry the odd one. One would be glad if somebody else were looking out for it.",
+    "cuthbert_8_17": "Well. One is too late for tonight, in any case.",
+    "cuthbert_8_18": "The post has gone.",
+    "cuthbert_10_01": "You are here! One has brought a cake.",
+    "cuthbert_10_02": "Four sheets, both sides. One would never have thought it. It does very well to wrap a cake in.",
+    "cuthbert_10_03": "One moment.",
+    "cuthbert_10_04": "There. He can mind the square.",
+    "cuthbert_10_ans1": "Did you ever send it?",
+    "cuthbert_10_ans2": "What is the occasion?",
+    "cuthbert_10_05": "One delivered it. One went right up to the door, and knocked.",
+    "cuthbert_10_06": "There was nobody in. One was out!",
+    "cuthbert_10_07": "There isn't one. One looked it up.",
+    "cuthbert_10_08": "Cake, on no account whatever. One had to hold on to the calendar.",
+    "cuthbert_10_09": "Is the reeve about? There's a hen been sold twice.",
+    "cuthbert_10_10": "One has not seen him.",
+    "cuthbert_10_11": "He is over there.",
+    "cuthbert_10_12": "Evening, reeve. You've lost weight.",
+    "cuthbert_10_13": "It's this hen.",
+    "cuthbert_10_14": "That's very wise.",
+    "cuthbert_10_15": "I should like the piece with the cherry.",
+    "cuthbert_10_16": "One means.",
+    "cuthbert_10_17": "No. I should.",
+    "cuthbert_10_18": "That's off the papers marked 'Urgent'. There was only ever the one, and it was about ducks.",
+    "cuthbert_10_19": "There is some of it left. 'One regrets.'",
+    "cuthbert_10_20": "The rest is butter."
   },
   "events": [
     {
@@ -52,64 +113,101 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "outpost_yard_entry"
+          "cmd": "put",
+          "prop": "k",
+          "kind": "crate",
+          "at": "outpost_yard_centre"
         },
         {
           "cmd": "place",
           "who": "cuthbert",
-          "mark": "outpost_yard_centre"
+          "mark": "outpost_yard_at_101_67"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "outpost_yard_at_94_73"
+        },
+        {
+          "cmd": "pan",
+          "to": "outpost_yard_at_101_70",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cuthbert"
+          "cmd": "put",
+          "prop": "eg",
+          "kind": "egg",
+          "at": "outpost_yard_centre",
+          "dx": -5,
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "hj",
+          "kind": "jamjar",
+          "at": "outpost_yard_centre",
+          "dx": 4,
+          "up": 10
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "outpost_yard_from_94_73_to_101_70_by_101_73"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_2_a"
+          "line": "cuthbert_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "cuthbert",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_2_b"
+          "line": "cuthbert_2_02"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_2_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "cuthbert_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "cuthbert_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_2_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "cuthbert",
-          "speed": 1.5
+          "line": "cuthbert_2_04"
         },
         {
           "cmd": "jump",
@@ -117,21 +215,99 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_2_r2"
+          "line": "cuthbert_2_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "cuthbert",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "put",
+          "prop": "p1",
+          "kind": "paper",
+          "at": "outpost_yard_centre",
+          "dx": 3,
+          "up": 10
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "rub"
+        },
+        {
+          "cmd": "put",
+          "prop": "p2",
+          "kind": "paper",
+          "at": "outpost_yard_centre",
+          "dx": 5,
+          "up": 11
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "put",
+          "prop": "p3",
+          "kind": "paper",
+          "at": "outpost_yard_centre",
+          "dx": 1,
+          "up": 12
+        },
+        {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_2_c"
+          "line": "cuthbert_2_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_2_08"
+        },
+        {
+          "cmd": "remove",
+          "prop": "hj"
         },
         {
           "cmd": "give",
@@ -143,7 +319,225 @@
           "flag": "cuthbert-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.scythe"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "move",
+              "prop": "p1",
+              "to": "outpost_yard_at_105_71",
+              "ms": 700
+            },
+            {
+              "cmd": "move",
+              "prop": "p2",
+              "to": "outpost_yard_at_97_71",
+              "ms": 700
+            },
+            {
+              "cmd": "move",
+              "prop": "p3",
+              "to": "outpost_yard_at_108_66",
+              "ms": 900
+            }
+          ]
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_2_09"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "outpost_yard_from_101_70_to_105_70",
+              "ms": 110
+            },
+            {
+              "cmd": "walk",
+              "who": "cuthbert",
+              "path": "outpost_yard_from_101_67_to_97_70_by_99_67_99_70",
+              "ms": 110
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.scythe"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "move",
+              "prop": "p1",
+              "to": "outpost_yard_at_103_74",
+              "ms": 600
+            },
+            {
+              "cmd": "move",
+              "prop": "p2",
+              "to": "outpost_yard_at_94_69",
+              "ms": 600
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "outpost_yard_from_105_70_to_103_73_by_105_73",
+              "ms": 110
+            },
+            {
+              "cmd": "walk",
+              "who": "cuthbert",
+              "path": "outpost_yard_from_97_70_to_95_70",
+              "ms": 110
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "outpost_yard_at_101_67"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "outpost_yard_at_101_70"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "remove",
+          "prop": "p3"
+        },
+        {
+          "cmd": "put",
+          "prop": "p1",
+          "kind": "paper",
+          "at": "outpost_yard_centre",
+          "dx": 5,
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "p2",
+          "kind": "paper",
+          "at": "outpost_yard_centre",
+          "dx": 3,
+          "up": 11
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "clock.chime"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_2_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_2_13"
         },
         {
           "cmd": "end"
@@ -165,64 +559,113 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "outpost_yard_entry"
+          "cmd": "put",
+          "prop": "k",
+          "kind": "crate",
+          "at": "outpost_yard_centre"
         },
         {
           "cmd": "place",
           "who": "cuthbert",
-          "mark": "outpost_yard_centre"
+          "mark": "outpost_yard_at_101_67"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "outpost_yard_at_94_73"
+        },
+        {
+          "cmd": "pan",
+          "to": "outpost_yard_at_101_70",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cuthbert"
+          "cmd": "put",
+          "prop": "pt",
+          "kind": "pot",
+          "at": "outpost_yard_centre",
+          "dx": -4,
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "pl",
+          "kind": "plate",
+          "at": "outpost_yard_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "outpost_yard_from_94_73_to_101_69_by_101_73"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_4_a"
+          "line": "cuthbert_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "cuthbert",
-          "emote": "smile"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_4_b"
+          "line": "cuthbert_4_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "cuthbert_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "cuthbert_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_4_r1"
+          "line": "cuthbert_4_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "cuthbert",
-          "speed": 1.5
+          "line": "cuthbert_4_04"
         },
         {
           "cmd": "jump",
@@ -230,21 +673,114 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_4_r2"
+          "line": "cuthbert_4_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_4_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "cuthbert",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_4_c"
+          "line": "cuthbert_4_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "outpost_yard_from_101_67_to_102_67"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "eg",
+          "kind": "egg",
+          "at": "outpost_yard_centre",
+          "dx": 16,
+          "dy": -3
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_4_08"
+        },
+        {
+          "cmd": "remove",
+          "prop": "eg"
+        },
+        {
+          "cmd": "put",
+          "prop": "ch",
+          "kind": "cheese",
+          "at": "outpost_yard_centre",
+          "dx": 16,
+          "dy": -3
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_4_09"
+        },
+        {
+          "cmd": "remove",
+          "prop": "ch"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_4_10"
         },
         {
           "cmd": "give",
@@ -255,7 +791,162 @@
           "flag": "cuthbert-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "place",
+          "who": "barnaby",
+          "mark": "outpost_yard_at_94_71"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#4a6890"
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "outpost_yard_from_94_71_to_100_69_by_100_71"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cuthbert_4_11"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cuthbert_4_13"
+        },
+        {
+          "cmd": "pose",
+          "who": "barnaby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cuthbert_4_14"
+        },
+        {
+          "cmd": "put",
+          "prop": "bw",
+          "kind": "bowl",
+          "at": "outpost_yard_centre",
+          "dx": -16,
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "barnaby",
+          "prop": "bw",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "outpost_yard_from_100_69_to_94_71_by_100_71"
+        },
+        {
+          "cmd": "hide",
+          "who": "barnaby"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "outpost_yard_from_102_67_to_101_67"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_4_15"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_4_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_4_17"
         },
         {
           "cmd": "end"
@@ -278,63 +969,157 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "square_entry"
+          "who": "cuthbert",
+          "mark": "square_at_69_71"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "square_at_69_74"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "place",
+          "who": "fitch",
+          "mark": "square_at_70_75"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "oc",
+          "kind": "tin",
+          "at": "square_centre",
+          "dx": -48
+        },
+        {
+          "cmd": "carry",
           "who": "cuthbert",
-          "mark": "square_centre"
+          "prop": "oc",
+          "dx": 6,
+          "dy": -5
+        },
+        {
+          "cmd": "pan",
+          "to": "square_at_72_72",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cuthbert"
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_6_01"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_6_a"
+          "line": "cuthbert_6_02"
         },
         {
-          "cmd": "emote",
-          "who": "cuthbert",
-          "emote": "smile"
+          "cmd": "say",
+          "who": "fitch",
+          "line": "cuthbert_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_6_b"
+          "line": "cuthbert_6_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_69_71_to_75_71"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "square_from_69_74_to_75_74"
+            },
+            {
+              "cmd": "walk",
+              "who": "fitch",
+              "path": "square_from_70_75_to_76_75",
+              "ms": 130
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_6_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "cuthbert_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "cuthbert_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_6_r1"
+          "line": "cuthbert_6_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "cuthbert",
-          "speed": 1.5
+          "line": "cuthbert_6_07"
         },
         {
           "cmd": "jump",
@@ -342,28 +1127,186 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_6_r2"
+          "line": "cuthbert_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_6_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "cuthbert",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_75_71_to_72_69_by_72_71"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "square_from_75_74_to_72_72_by_72_74"
+            },
+            {
+              "cmd": "walk",
+              "who": "fitch",
+              "path": "square_from_76_75_to_74_72_by_74_75",
+              "ms": 130
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_6_c"
+          "line": "cuthbert_6_10"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "cuthbert_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_6_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "cuthbert_6_14"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_6_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_6_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_6_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_72_69_to_79_69_by_74_69"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_79_69_to_76_69"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_6_18"
         },
         {
           "cmd": "setFlag",
           "flag": "cuthbert-6-seen"
-        },
-        {
-          "cmd": "snap"
         },
         {
           "cmd": "end"
@@ -386,63 +1329,180 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "square_entry"
+          "who": "cuthbert",
+          "mark": "square_at_72_70"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "l",
+          "kind": "paper",
+          "at": "square_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "cuthbert",
+          "prop": "l",
+          "dx": 5,
+          "dy": -8
         },
         {
           "cmd": "place",
-          "who": "cuthbert",
-          "mark": "square_centre"
+          "who": "player",
+          "mark": "square_at_65_77"
+        },
+        {
+          "cmd": "pan",
+          "to": "square_at_73_72",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cuthbert"
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_65_77_to_72_72_by_72_77"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_8_a"
+          "line": "cuthbert_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "cuthbert",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_8_b"
+          "line": "cuthbert_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_03"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_04"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_72_70_to_79_70",
+          "ms": 100
+        },
+        {
+          "cmd": "hide",
+          "who": "cuthbert"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "show",
+          "who": "cuthbert"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_79_70_to_72_70"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_08"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "cuthbert_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "cuthbert_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_8_r1"
+          "line": "cuthbert_8_09"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "cuthbert",
-          "speed": 1.5
+          "line": "cuthbert_8_10"
         },
         {
           "cmd": "jump",
@@ -450,21 +1510,66 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_8_r2"
+          "line": "cuthbert_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_12"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "cuthbert",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_8_c"
+          "line": "cuthbert_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_16"
         },
         {
           "cmd": "give",
@@ -475,7 +1580,54 @@
           "flag": "cuthbert-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "l"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.close"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_17"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_72_70_to_74_70"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_8_18"
         },
         {
           "cmd": "end"
@@ -497,64 +1649,165 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "square_entry"
+          "cmd": "put",
+          "prop": "k",
+          "kind": "crate",
+          "at": "square_centre"
+        },
+        {
+          "cmd": "put",
+          "prop": "ck",
+          "kind": "parcelcake",
+          "at": "square_centre",
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "br",
+          "kind": "broom",
+          "at": "square_centre",
+          "dx": 64,
+          "dy": -16
         },
         {
           "cmd": "place",
           "who": "cuthbert",
-          "mark": "square_centre"
+          "mark": "square_at_72_70"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "cn",
+          "kind": "reevechain",
+          "at": "square_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "cuthbert",
+          "prop": "cn",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "square_at_65_77"
+        },
+        {
+          "cmd": "pan",
+          "to": "square_at_73_72",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cuthbert"
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_65_77_to_72_73_by_72_77"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_10_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "cuthbert",
-          "emote": "smile"
+          "line": "cuthbert_10_01"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_10_b"
+          "line": "cuthbert_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_72_70_to_76_69"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "cn",
+          "kind": "reevechain",
+          "at": "square_centre",
+          "dx": 64,
+          "dy": -15,
+          "up": 12
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.ladder"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_76_69_to_72_70_by_72_69"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "cuthbert_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "cuthbert_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_10_r1"
+          "line": "cuthbert_10_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "cuthbert",
-          "speed": 1.5
+          "line": "cuthbert_10_06"
         },
         {
           "cmd": "jump",
@@ -562,21 +1815,226 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_10_r2"
+          "line": "cuthbert_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "cuthbert",
+          "speed": 1.5
+        },
+        {
+          "cmd": "remove",
+          "prop": "ck"
+        },
+        {
+          "cmd": "put",
+          "prop": "cc",
+          "kind": "cake",
+          "at": "square_centre",
+          "up": 10
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "barnaby",
+          "mark": "square_at_79_76"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#4a6890"
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "square_from_79_76_to_75_72_by_79_73_75_73"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cuthbert_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "right"
+        },
+        {
           "cmd": "say",
           "who": "cuthbert",
-          "line": "cuthbert_10_c"
+          "line": "cuthbert_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "square_from_75_72_to_76_71_by_76_72"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "barnaby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cuthbert_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cuthbert_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cuthbert_10_14"
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "square_from_76_71_to_79_71"
+        },
+        {
+          "cmd": "hide",
+          "who": "barnaby"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_18"
         },
         {
           "cmd": "give",
@@ -587,7 +2045,40 @@
           "flag": "cuthbert-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "ls",
+          "kind": "paper",
+          "at": "square_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "cuthbert",
+          "prop": "ls",
+          "dx": 5,
+          "dy": -8
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_19"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cuthbert_10_20"
         },
         {
           "cmd": "end"

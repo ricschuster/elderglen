@@ -15,7 +15,6 @@ const UNWRITTEN = [
   "aldreth",
   "barnaby",
   "cordelia",
-  "cuthbert",
   "hester",
   "linnet",
   "rushie",
