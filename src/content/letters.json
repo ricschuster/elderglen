@@ -150,7 +150,7 @@
     "id": "cuthbert-hall-hint",
     "sender": "Cuthbert",
     "title": "A word about the hall",
-    "body": "One does not like to press. But if any of the hall's bundles are still open, one would begin with whichever is nearest done. The list is on the board by the door. Then do come and tell me how it goes. One has a form for it, and nobody has ever filled one in.",
+    "body": "One does not like to press. But if any of the hall's bundles are still open, one would begin with whichever is nearest done. The list is on the board by the door. Then do come and say how it goes. One has a form for it, and nobody has ever filled one in.",
     "trigger": {
       "kind": "event",
       "event": "cuthbert-square-6"
