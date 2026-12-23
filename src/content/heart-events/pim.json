@@ -1,40 +1,88 @@
 {
   "lines": {
-    "pim_2_a": "PLACEHOLDER TEXT. Wants to play a game, will not take no.",
-    "pim_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "pim_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "pim_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "pim_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "pim_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "pim_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "pim_6_a": "PLACEHOLDER TEXT. Dares the player to cross the stones.",
-    "pim_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "pim_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "pim_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "pim_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "pim_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "pim_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "pim_4_a": "PLACEHOLDER TEXT. Pim, scene for 4 hearts. The story comes with the voice sheet.",
-    "pim_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "pim_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "pim_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "pim_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "pim_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "pim_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "pim_8_a": "PLACEHOLDER TEXT. Pim, scene for 8 hearts. The story comes with the voice sheet.",
-    "pim_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "pim_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "pim_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "pim_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "pim_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "pim_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "pim_10_a": "PLACEHOLDER TEXT. Pim, scene for 10 hearts. The story comes with the voice sheet.",
-    "pim_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "pim_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "pim_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "pim_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "pim_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "pim_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "pim_2_01": "You! You're racing me! To the box and back! Go!",
+    "pim_2_02": "I won. You didn't even go. That doesn't count, go again. You've got to go when I say. GO!",
+    "pim_2_03": "That doesn't count! You've got long legs! You've got to do it backwards!",
+    "pim_2_ans1": "What are the rules?",
+    "pim_2_ans2": "I think I won that one.",
+    "pim_2_04": "There's one. Don't be faster than me.",
+    "pim_2_05": "And there's the backwards one. That's two.",
+    "pim_2_06": "You did. And then there was a rule.",
+    "pim_2_07": "It's a really old rule. I only just remembered it.",
+    "pim_2_08": "GO!",
+    "pim_2_09": "I WON! I won, and you fell over, and it counted!",
+    "pim_2_10": "You're good at losing. Fitch goes home.",
+    "pim_2_11": "This is the prize for coming last. It's honey. I had a bit of it.",
+    "pim_2_12": "Same tomorrow. I'll think of the rules.",
+    "pim_2_13": "You're not allowed to think of any.",
+    "pim_4_01": "I dare you to eat this.",
+    "pim_4_02": "It's kale. I can't get down from the table till it's gone. So I got down and brought it.",
+    "pim_4_ans1": "I will do half.",
+    "pim_4_ans2": "What do I get?",
+    "pim_4_03": "Half? That's not a dare! That's just dinner!",
+    "pim_4_04": "All right. You go first.",
+    "pim_4_05": "You get to have DONE it! For ever! Nobody can say you didn't!",
+    "pim_4_06": "Except about the kale.",
+    "pim_4_07": "What happened? Are you going to be sick? Do it over there!",
+    "pim_4_08": "You LIKE it?",
+    "pim_4_09": "That doesn't count, you're old. Give it here.",
+    "pim_4_10": "You've got to put honey on. There's always some in my pocket. It's got a bit of pocket in it.",
+    "pim_4_11": "It's all gone. Who did that?",
+    "pim_4_12": "Pim! Is that plate clean?",
+    "pim_4_13": "They ate it! They ate it ALL!",
+    "pim_4_14": "Did they? And you never had any?",
+    "pim_4_15": "No!",
+    "pim_4_16": "You poor thing. I'll do you some more.",
+    "pim_4_17": "That doesn't count.",
+    "pim_6_01": "You've got to go over the stones! It's a dare! You first!",
+    "pim_6_02": "The bridge doesn't count. And you go first, it's manners. You're the guest.",
+    "pim_6_03": "Is it slippy?",
+    "pim_6_04": "Is it deep? Is it deep THERE?",
+    "pim_6_05": "How deep, though? Is it up to here? Is it up to here on ME?",
+    "pim_6_ans1": "Come on over.",
+    "pim_6_ans2": "Are you not coming?",
+    "pim_6_06": "I've DONE it. I did it before you came. Nobody saw.",
+    "pim_6_07": "It was amazing.",
+    "pim_6_08": "I'm the judge. The judge can't be in it.",
+    "pim_6_09": "I can't, it's a rule. I'd have to give myself marks.",
+    "pim_6_10": "You can come back now. Slowly. Do it slowly, so I can see where your feet go.",
+    "pim_6_11": "You get this. It's my top. It was for whoever went over.",
+    "pim_6_12": "It was going to be me.",
+    "pim_6_13": "That counts.",
+    "pim_8_01": "I'm not doing the stones today. I've gone off stones.",
+    "pim_8_02": "Wren can do them. Toby can do them, and he had a sandwich.",
+    "pim_8_ans1": "Can you swim?",
+    "pim_8_ans2": "What happened?",
+    "pim_8_03": "I can do the arms.",
+    "pim_8_04": "Nothing! Nothing happened!",
+    "pim_8_05": "I went in.",
+    "pim_8_06": "It was ages ago. I was winning. I went right down. It's all green, and it gets in your ears, and I saw my hat going off without me.",
+    "pim_8_07": "There was a root. I got hold of the root.",
+    "pim_8_08": "I told Mum it was raining. She gave me soup. She looked out of the window, but she gave me soup.",
+    "pim_8_09": "Hold this. It's a rope. That's your end. If I go in, you pull. You're not to pull BEFORE.",
+    "pim_8_10": "Have you got it?",
+    "pim_8_11": "I'm in the MIDDLE! Don't pull! I'm in the middle, and I'm not doing anything! I'm just standing here!",
+    "pim_8_12": "You didn't pull.",
+    "pim_8_13": "You keep that end. I'll have the other one. Then nobody can start without you.",
+    "pim_8_14": "Don't tell Fitch. He'd try and sell it.",
+    "pim_10_01": "One. Two.",
+    "pim_10_02": "Three! No. That doesn't count.",
+    "pim_10_03": "One. Two.",
+    "pim_10_04": "Eight.",
+    "pim_10_05": "How long have you been there?",
+    "pim_10_ans1": "I did not see a thing.",
+    "pim_10_ans2": "I made it eight as well.",
+    "pim_10_06": "Good!",
+    "pim_10_07": "Not any of it?",
+    "pim_10_08": "It was eight.",
+    "pim_10_09": "It WAS eight! I thought it was seven and a bit!",
+    "pim_10_10": "You counted the same as me. That's never happened.",
+    "pim_10_11": "It isn't green. It's only green with your eyes shut. It's brown, and there's a fish, and he looked at me like I was late.",
+    "pim_10_12": "I'm not telling anyone. I'm just going to do it one day, all the way over, and they'll all go quiet.",
+    "pim_10_13": "This was on my hat. It was still on the root. I went in and got it.",
+    "pim_10_14": "Only up to here.",
+    "pim_10_15": "You go home now. I'm busy.",
+    "pim_10_16": "TEN!"
   },
   "events": [
     {
@@ -56,13 +104,30 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "pim",
+          "mark": "green_at_80_90"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "left"
         },
         {
           "cmd": "place",
-          "who": "pim",
-          "mark": "green_left"
+          "who": "player",
+          "mark": "green_at_73_91"
+        },
+        {
+          "cmd": "put",
+          "prop": "cr",
+          "kind": "crate",
+          "at": "green_centre",
+          "dx": 64
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_90",
+          "ms": 1
         },
         {
           "cmd": "fade",
@@ -70,74 +135,95 @@
         },
         {
           "cmd": "walk",
+          "who": "player",
+          "path": "green_from_73_91_to_77_90_by_77_91"
+        },
+        {
+          "cmd": "say",
           "who": "pim",
-          "path": "green_left_to_right"
+          "line": "pim_2_01"
         },
         {
           "cmd": "walk",
-          "who": "player",
-          "path": "green_entry_to_centre"
-        },
-        {
-          "cmd": "face",
           "who": "pim",
-          "toward": "player"
+          "path": "green_from_80_90_to_80_90_by_83_90",
+          "ms": 80
         },
         {
-          "cmd": "face",
-          "who": "player",
-          "toward": "pim"
-        },
-        {
-          "cmd": "pan",
-          "to": "pim"
+          "cmd": "wait",
+          "ms": 300
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_2_a"
+          "line": "pim_2_02"
         },
         {
-          "cmd": "emote",
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "green_from_77_90_to_79_91_by_77_91_83_91",
+              "ms": 130
+            },
+            {
+              "cmd": "walk",
+              "who": "pim",
+              "path": "green_from_80_90_to_80_90_by_83_90",
+              "ms": 150
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
           "who": "pim",
-          "emote": "smile"
+          "line": "pim_2_03"
         },
         {
           "cmd": "pose",
-          "who": "pim",
-          "pose": "laugh"
-        },
-        {
-          "cmd": "say",
-          "who": "pim",
-          "line": "pim_2_b"
+          "who": "player",
+          "pose": "surprise"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "pim_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "pim_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_2_r1"
+          "line": "pim_2_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "pim",
-          "speed": 1.5
+          "line": "pim_2_05"
         },
         {
           "cmd": "jump",
@@ -145,21 +231,110 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_2_r2"
+          "line": "pim_2_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_2_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "pim",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_2_c"
+          "line": "pim_2_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_79_91_to_83_91",
+          "back": true,
+          "ms": 230
+        },
+        {
+          "cmd": "walk",
+          "who": "pim",
+          "path": "green_from_80_90_to_83_90",
+          "ms": 80
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "walk",
+          "who": "pim",
+          "path": "green_from_83_90_to_80_90",
+          "ms": 80
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_83_91_to_81_91",
+          "back": true,
+          "ms": 230
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "sfx",
+          "id": "player.hurt"
+        },
+        {
+          "cmd": "shake",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_2_11"
         },
         {
           "cmd": "give",
@@ -171,7 +346,33 @@
           "flag": "pim-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_2_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "pim",
+          "path": "green_from_80_90_to_75_90",
+          "ms": 100
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_2_13"
         },
         {
           "cmd": "end"
@@ -197,63 +398,91 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "pim",
+          "mark": "green_at_80_89"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "down"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "green_at_73_91"
+        },
+        {
+          "cmd": "put",
+          "prop": "k",
+          "kind": "bowl",
+          "at": "green_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
           "who": "pim",
-          "mark": "green_centre"
+          "prop": "k",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_90",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "pim"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_73_91_to_78_89_by_78_91"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_4_a"
+          "line": "pim_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "pim",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_4_b"
+          "line": "pim_4_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "pim_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "pim_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_4_r1"
+          "line": "pim_4_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "pim",
-          "speed": 1.5
+          "line": "pim_4_04"
         },
         {
           "cmd": "jump",
@@ -261,21 +490,110 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_4_r2"
+          "line": "pim_4_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_4_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "pim",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "pim",
+          "path": "green_from_80_89_to_79_89"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "k",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_4_c"
+          "line": "pim_4_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_4_08"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_4_09"
+        },
+        {
+          "cmd": "carry",
+          "who": "pim",
+          "prop": "k",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_4_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_4_11"
         },
         {
           "cmd": "give",
@@ -286,7 +604,93 @@
           "flag": "pim-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "green_at_72_90"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "pim_4_12"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "k",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "green_from_72_90_to_76_90",
+          "ms": 170
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "pim_4_14"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_4_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "pim_4_16"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "green_from_76_90_to_72_90",
+          "ms": 170
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_4_17"
         },
         {
           "cmd": "end"
@@ -312,63 +716,159 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "pim",
+          "mark": "river_path_at_55_40"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "pim",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_44"
+        },
+        {
+          "cmd": "put",
+          "prop": "s1",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 48,
+          "dy": 35
+        },
+        {
+          "cmd": "put",
+          "prop": "s2",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 80,
+          "dy": 35
+        },
+        {
+          "cmd": "put",
+          "prop": "s3",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 112,
+          "dy": 35
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_55_41",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "pim"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_44_to_55_41_by_54_42_55_42"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_6_a"
+          "line": "pim_6_01"
         },
         {
-          "cmd": "emote",
-          "who": "pim",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_6_b"
+          "line": "pim_6_02"
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "river_path_stone_57_41",
+          "ms": 450
+        },
+        {
+          "cmd": "sfx",
+          "id": "step.stone"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_6_03"
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "river_path_stone_59_41",
+          "ms": 450
+        },
+        {
+          "cmd": "sfx",
+          "id": "step.stone"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_6_04"
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "river_path_stone_61_41",
+          "ms": 450
+        },
+        {
+          "cmd": "sfx",
+          "id": "step.stone"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_6_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "pim_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "pim_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_6_r1"
+          "line": "pim_6_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "pim",
-          "speed": 1.5
+          "line": "pim_6_07"
         },
         {
           "cmd": "jump",
@@ -376,21 +876,88 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_6_r2"
+          "line": "pim_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_6_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "pim",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_6_c"
+          "line": "pim_6_10"
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "river_path_stone_59_41",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "step.stone"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "river_path_stone_57_41",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "step.stone"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "river_path_at_55_41",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_6_12"
         },
         {
           "cmd": "give",
@@ -401,7 +968,75 @@
           "flag": "pim-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_55_41_to_54_41"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "pim",
+          "path": "river_path_from_55_40_to_55_41"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "hop",
+          "who": "pim",
+          "to": "river_path_stone_57_41",
+          "ms": 600
+        },
+        {
+          "cmd": "sfx",
+          "id": "step.stone"
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "hop",
+          "who": "pim",
+          "to": "river_path_at_55_41",
+          "ms": 250
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_6_13"
         },
         {
           "cmd": "end"
@@ -427,63 +1062,117 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "pim",
+          "mark": "river_path_at_55_41"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "pim",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_44"
+        },
+        {
+          "cmd": "put",
+          "prop": "s1",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 48,
+          "dy": 35
+        },
+        {
+          "cmd": "put",
+          "prop": "s2",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 80,
+          "dy": 35
+        },
+        {
+          "cmd": "put",
+          "prop": "s3",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 112,
+          "dy": 35
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_55_41",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "pim"
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_44_to_54_41"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_8_a"
+          "line": "pim_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "pim",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_8_b"
+          "line": "pim_8_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "pim_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "pim_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_8_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "pim",
-          "speed": 1.5
+          "line": "pim_8_03"
         },
         {
           "cmd": "jump",
@@ -491,21 +1180,176 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_8_r2"
+          "line": "pim_8_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_8_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "pim",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_8_c"
+          "line": "pim_8_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_8_09"
+        },
+        {
+          "cmd": "put",
+          "prop": "r",
+          "kind": "rope",
+          "at": "river_path_centre",
+          "dy": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "r",
+          "dx": 5,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "hop",
+          "who": "pim",
+          "to": "river_path_stone_57_41",
+          "ms": 600
+        },
+        {
+          "cmd": "sfx",
+          "id": "step.stone"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "hop",
+          "who": "pim",
+          "to": "river_path_stone_59_41",
+          "ms": 600
+        },
+        {
+          "cmd": "sfx",
+          "id": "step.stone"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "hop",
+          "who": "pim",
+          "to": "river_path_stone_57_41",
+          "ms": 500
+        },
+        {
+          "cmd": "hop",
+          "who": "pim",
+          "to": "river_path_at_55_41",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_8_13"
         },
         {
           "cmd": "give",
@@ -516,7 +1360,13 @@
           "flag": "pim-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_8_14"
         },
         {
           "cmd": "end"
@@ -542,63 +1392,207 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "pim",
+          "mark": "river_path_at_55_41"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "pim",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_53_44"
+        },
+        {
+          "cmd": "put",
+          "prop": "s1",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 48,
+          "dy": 35
+        },
+        {
+          "cmd": "put",
+          "prop": "s2",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 80,
+          "dy": 35
+        },
+        {
+          "cmd": "put",
+          "prop": "s3",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 112,
+          "dy": 35
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_55_41",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "pim"
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_53_44_to_53_42",
+          "ms": 260
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_10_a"
+          "line": "pim_10_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "pose",
           "who": "pim",
-          "emote": "smile"
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "surprise"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_10_b"
+          "line": "pim_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2600
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "pim_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "pim_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_10_r1"
+          "line": "pim_10_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "pim",
-          "speed": 1.5
+          "line": "pim_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_08"
         },
         {
           "cmd": "jump",
@@ -606,21 +1600,67 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_10_r2"
+          "line": "pim_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "pim",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "pim",
+          "path": "river_path_from_55_41_to_54_42_by_54_41"
+        },
+        {
           "cmd": "say",
           "who": "pim",
-          "line": "pim_10_c"
+          "line": "pim_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_14"
         },
         {
           "cmd": "give",
@@ -631,7 +1671,64 @@
           "flag": "pim-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_53_42_to_53_44"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "pim",
+          "path": "river_path_from_54_42_to_55_41_by_54_41"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2900
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "pim_10_16"
         },
         {
           "cmd": "end"
