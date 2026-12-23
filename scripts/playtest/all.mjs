@@ -39,7 +39,6 @@ const RUNS = {
   shrine: ["shrine"],
   bed: ["bed"],
   marriage: ["marriage"],
-  "wedding-morning": ["wedding-morning"],
   "spouse-day": ["spouse-day"],
   family: ["family", ["married"]],
   "event-move": ["event-move"],
