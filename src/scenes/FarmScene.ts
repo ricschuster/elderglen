@@ -44,6 +44,7 @@ import {
 import { trailSigns } from "../core/ending";
 import { RING_TARGET, ringTile, stewTalk } from "../core/stew";
 import { drawRing } from "./fairy-ring";
+import { tuckIn } from "./bed-cover";
 import { propTexture } from "./story-props";
 import { eventAtTile, placesAt } from "../core/eventrun";
 import {
@@ -197,6 +198,7 @@ import { cabinSpawnTile } from "../core/cabins";
 import {
   bedAt,
   bedPromptAt,
+  type BedPiece,
   cabinOfHome,
   homeHoldsOf,
   homeVisibleTier,
@@ -518,6 +520,9 @@ const WHEEL_STEP = 100;
 
 /** Fade time when the player walks through an exit, in milliseconds. */
 const FADE_MS = 200;
+/** The fades around a night in bed (note 134). */
+const SLEEP_FADE_MS = 450;
+const WAKE_FADE_MS = 600;
 /** Lamps that draw a soft halo at their lit head, with the head's height as a fraction down the picture or pixels from its top (note 129, ruling 2). */
 const HALO_HEADS: Record<string, { top?: number; frac?: number; dx?: number }> =
   {
@@ -1364,7 +1369,8 @@ export class FarmScene extends Phaser.Scene {
         this.pendingWake = undefined;
         return this.applyWake(w);
       }
-      if (data?.sleep) return this.endDay();
+      if (data?.sleep) return this.goToSleep();
+      if (this.woke) return this.getUp(this.woke);
       if (data?.goto)
         return this.travel(data.goto.map, data.goto.entry, data.goto.at);
       // Slept or passed out away from the farm: the night put the farm's world
@@ -1494,7 +1500,8 @@ export class FarmScene extends Phaser.Scene {
     this.syncTrailSigns();
     this.syncRing();
     this.checkWedding();
-    const marching = updateParade(this, dt) || this.petScene;
+    const marching =
+      updateParade(this, dt) || this.petScene || this.lying !== undefined;
     if (marching) cancelTap(this);
     const parts = updateParts(this);
     const stick = marching ? { x: 0, y: 0 } : this.controls.vector();
@@ -1569,7 +1576,8 @@ export class FarmScene extends Phaser.Scene {
       }
     }
     const riding = this.state.animals.mounted;
-    const depth = sortDepth(this.pos.y);
+    // In bed the farmer lies between the bed's picture and the copy of its cover.
+    const depth = this.lying ? this.lying.depth - 0.02 : sortDepth(this.pos.y);
     this.steed
       .setVisible(riding)
       .setPosition(this.pos.x, this.pos.y)
@@ -3932,9 +3940,67 @@ export class FarmScene extends Phaser.Scene {
     this.onBed = on;
     // Arriving on a bed (a restored position) does not ask.
     if (!on || was !== false) return;
-    if (this.leaving || this.marching || this.inBed || this.scene.isPaused())
+    if (
+      this.leaving ||
+      this.marching ||
+      this.inBed ||
+      this.lying ||
+      this.scene.isPaused()
+    )
       return;
     this.open("bed");
+  }
+
+  /** The cover over the farmer while they lie in a bed (note 134); the controls are held meanwhile. */
+  private lying: Phaser.GameObjects.Image | undefined;
+  /** The bed to be seen waking in, once the night's screens are closed. */
+  private woke: BedPiece | undefined;
+
+  /** The bed under the player's feet in a game of one, where the fades show them lying. */
+  private bedUnderFeet(): BedPiece | undefined {
+    if (this.net || !isHouseMap(this.mapId)) return undefined;
+    const t = tileOf(this.pos, PLAYER, this.map.tileSize);
+    return bedAt(this.state, this.mapId, t.x, t.y);
+  }
+
+  /** Lie on the pillow of a bed, under its cover. Returns false for a bed with no picture. */
+  private lieIn(bed: BedPiece): boolean {
+    const tucked = tuckIn(this, bed, this.map.tileSize);
+    if (!tucked) return false;
+    this.uiCamera.ignore(tucked.cover);
+    this.lying = tucked.cover;
+    this.facing = "down";
+    this.pos = tucked.at;
+    return true;
+  }
+
+  private riseFromBed(at: { x: number; y: number }): void {
+    this.lying?.destroy();
+    this.lying = undefined;
+    this.pos = at;
+  }
+
+  /** Yes to "Go to sleep?": the farmer is seen in bed while the light goes, then the day ends. */
+  private goToSleep(): void {
+    const bed = this.bedUnderFeet();
+    const stood = { ...this.pos };
+    if (!bed || !this.lieIn(bed)) return this.endDay();
+    this.cameras.main.fadeOut(SLEEP_FADE_MS);
+    this.cameras.main.once("camerafadeoutcomplete", () => {
+      this.riseFromBed(stood);
+      this.cameras.main.resetFX();
+      this.endDay();
+      this.woke = bed;
+    });
+  }
+
+  /** The night's screens are closed: the light comes back on the farmer in bed, who then gets up. */
+  private getUp(bed: BedPiece): void {
+    this.woke = undefined;
+    const stood = { ...this.pos };
+    if (!this.lieIn(bed)) return;
+    this.cameras.main.fadeIn(WAKE_FADE_MS);
+    this.time.delayedCall(WAKE_FADE_MS + 300, () => this.riseFromBed(stood));
   }
 
   /** True once this player is in bed in a session, until they get up or the night passes. */

@@ -99,8 +99,8 @@ the game, 2026-12-13).
   it was.
 - Playtests: `touch.mjs` and `restart-day.mjs` read the bed piece from the furniture state and walk onto its foot
   tile from below.
-- Follow-ups: the lying-in-bed pose and wake fade (no new sprite pose yet); at tier 1 the start bed still stands in the
-  start room, as before.
+- Follow-ups: at tier 1 the start bed still stands in the start room, as before. The lying in bed and the wake fade
+  were built on 2026-12-22 (below).
 
 ## The upgrade's bed (2026-12-22, coordinator, note 143; #1124)
 
@@ -115,3 +115,12 @@ the game, 2026-12-13).
   bedroom; with none, the bed goes to the host's pack or the furniture stash. Nothing is moved or removed.
 - No rule needs a double bed for courtship, the wedding or children; the spouse keeps the mark beside the bed
   (48,30). The last bed may still be picked up (ruling 4).
+
+## Lying in bed and the wake fade (2026-12-22, coordinator, note 143)
+
+- On Yes the farmer is seen on the pillow while the light goes (450 ms), and again in the bed when the light comes
+  back in the morning (600 ms and a short hold), then stands below its foot. The controls are held meanwhile.
+- No new sprite pose: the standing farmer is drawn between the bed's picture and a copy of the bed's lower part
+  (`scenes/bed-cover.ts`), so only the head and shoulders show over the cover.
+- Seen in the browser with the oak bed. The other four beds have a cover height each and have not been looked at.
+- Only in a game of one. A shared world keeps its own bed screen and shows no lying.
