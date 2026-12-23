@@ -1,6 +1,6 @@
 {
   "_note": "Placeholder lines (note 39, summit build decisions). Real text comes with the cast voice sheets. Hats are ids from hats.json: each person's usual hat, never a gift.",
-  "callLine": "The steward has walked over from the Outpost and is waiting at your gate. The hall is open, and everyone is there.",
+  "callLine": "The steward has walked over from the Outpost and is waiting at your gate. The hall is open, everyone is there, and somebody has laid a place too many.",
   "callTitle": "The steward is calling",
   "sceneTitle": "The Long Table",
   "steward": { "name": "Hall steward", "hat": "peaked-cap" },
@@ -11,7 +11,7 @@
   "greencoat": {
     "name": "Old Greencoat",
     "hat": "tall-brim",
-    "line": "A fine valley. There is more country over the ridge, mind, when you are ready for it."
+    "line": "A fine valley. A kingdom was once glad of it, and it was never better kept than this. There is more road over the bridge, mind, when you are ready."
   },
   "guests": [
     {
@@ -22,7 +22,7 @@
     {
       "name": "The inn keeper",
       "hat": "rosette-hat",
-      "line": "The kitchen is yours, any evening."
+      "line": "The kitchen is yours, any evening. Use the back door. The best people do."
     },
     {
       "name": "The store keeper",
@@ -37,7 +37,7 @@
     {
       "name": "The librarian",
       "hat": "wool-beret",
-      "line": "I shall write this down. Quietly, so as not to spoil it."
+      "line": "I shall write this down. I have forty blank pages in a history that needs them."
     },
     {
       "name": "The carpenter",
@@ -47,7 +47,7 @@
     {
       "name": "The hat-maker",
       "hat": "gilded-derby",
-      "line": "I made your crown. You made it mean something."
+      "line": "It is called a crown. It is a hat. You may keep it on at the table."
     },
     {
       "name": "The young adults",
@@ -57,7 +57,7 @@
     {
       "name": "The retired couple",
       "hat": "thatch-pin",
-      "line": "We watched the hall go up the first time. This is better."
+      "line": "We watched that roof come down. We never thought to dance under a new one."
     },
     {
       "name": "The gardener",
@@ -77,7 +77,7 @@
     {
       "name": "The stonekeeper",
       "hat": "fur-lined-hood",
-      "line": "Bridges hold. So do people, with care."
+      "line": "Bridges hold because each stone leans on the next. So."
     },
     {
       "name": "The trainer",
@@ -117,5 +117,5 @@
       "reply": "Ha. The quiet ones have always run this valley."
     }
   ],
-  "closing": "Eat, rest, and tend your farm. The valley will keep."
+  "closing": "Eat, rest, and tend your farm. Leave the lamp lit. The valley will keep."
 }
