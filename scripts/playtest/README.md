@@ -58,6 +58,8 @@ errors. The game's weather and forage are random, so reruns differ.
    two builds by running the same personas on both.
 
 `node scripts/playtest/lore.mjs` digs up a library page, rereads it at the shelf and reads four carved stones (note 144).
+`node scripts/playtest/all.mjs [name ...]` runs every playtest that can pass or fail, one after the other, and prints a
+summary (the ring 1 proof, note 143 block F). It takes hours; name some to run only those.
 
 `npm run playtest:bundles` checks the M3b exit test "every hall bundle can be filled" in the real UI
 (about 80 seconds, `SPEED=4`): it gives the exact goods with `farmGive`, walks to each room's scroll in the
