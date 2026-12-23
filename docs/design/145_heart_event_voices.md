@@ -1,10 +1,10 @@
 # 145 Heart event voices
 
 Status: written 2026-12-22 (run note 143, block D, package D1). The voice sheet for all 30 people, the arc of their
-five heart events, and the rules every batch of scenes follows. Twelve people have finished scenes: Rosmarin, Old
-Greencoat, Dilly, Korvi, Marl, Maren (batch one), Odette, Dorrie, Fitch, Alder, Bramwell and Hattie (batch two). The
-other 18 arcs are plans, and the writer of a batch may bend one, but must check it against the family and neighbours
-named in it.
+five heart events, and the rules every batch of scenes follows. Eighteen people have finished scenes: Rosmarin, Old
+Greencoat, Dilly, Korvi, Marl, Maren (batch one), Odette, Dorrie, Fitch, Alder, Bramwell, Hattie (batch two), Podge,
+Pim, Aurelle, Dunmar, Tilda and Rufus (batch three). The other 12 arcs are plans, and the writer of a batch may bend
+one, but must check it against the family and neighbours named in it.
 
 It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes), 12 (courtship), 09 and 144
 (story, lore, songs). Heart numbers in bold are the events. _Built_ marks a finished set.
@@ -61,6 +61,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Only the `heart` emote has a picture.** The other five still show as a word, so do not use them.
 - **On a table or a counter** a prop needs `up`, its height above the foot tile in pixels, or the furniture hides it:
   store counter and kitchen table 16, inn bar 16, inn tables 21, anvils 25.
+- **A `put` with an id in use only moves that prop.** To change its picture, `remove` it and put a new id.
 - **Outdoor stages are bare.** The game does not draw the stack of numbered stones, the fairy ring or a camp fire in a
   scene, so a scene puts down what it needs.
 
@@ -189,7 +190,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   hands, and the player carries. **8** the winter the inn stood empty, and she laid the tables anyway. **10** the player puts her
   in a chair and serves her, and the room holds its breath.
 
-### Podge, Hattie's partner
+### Podge, Hattie's partner _(built)_
 
 - **Wants, hides:** one more good dish. Hides that since a winter cold he can taste very little.
 - **Talks:** easy, rolling, everything compared to food. Never says a thing is bad. "It has ambitions."
@@ -199,7 +200,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   sound and colour. **8** he tells the player why he asks. Hattie has known for a year. **10** something very burnt, and he can
   taste it.
 
-### Pim, their daughter
+### Pim, their daughter _(built)_
 
 - **Wants, hides:** to go first. Hides that she cannot swim.
 - **Talks:** loud, breathless, in dares and rules made up on the spot. Never says please in time.
@@ -208,7 +209,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Arc:** **2** a game with one rule more each turn (built seed). **4** a plate of kale as a dare. **6** the stepping stones, and
   she sends the player first. **8** why. **10** she puts her face in the water, for nobody, and the player sees it by luck.
 
-### Aurelle, the healer _(candidate)_
+### Aurelle, the healer _(built, candidate)_
 
 - **Wants, hides:** to be quick enough. An elf forgets how short a while is, and she has been late once.
 - **Talks:** low, exact, no word wasted. Says when a thing will heal to the day. Never says "soon".
@@ -218,7 +219,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   that needs one thing more. **8** the drawer of notes on people, and the ones that end. **10** she says "today" and has never
   said it before.
 
-### Dunmar, the librarian _(candidate)_
+### Dunmar, the librarian _(built, candidate)_
 
 - **Wants, hides:** every book on its shelf. Hides that the longest overdue book in the valley is his.
 - **Talks:** dry, whole sentences, footnotes. Precise to the point of comedy. Never guesses: he "has not established".
@@ -228,7 +229,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   the favour ledger, and where the player stands. **8** the missing book is under his own pillow, nineteen years, because he
   took out its last leaf, which is bad. **10** he pays the fine, in small coin, and asks for company while he reads.
 
-### Tilda, the carpenter
+### Tilda, the carpenter _(built)_
 
 - **Wants, hides:** a job done once. Hides that her own roof leaks over the bed.
 - **Talks:** dry, practical, in measurements. A pause before the joke. Never says a thing is pretty. "It's square."
@@ -237,14 +238,14 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Arc:** **2** a beam is stuck. **4** wood in the soup, and it is Rufus's fault. **6** drafts for the player's farm, one drawn too
   well. **8** the room she drew for her own house when she was twenty. **10** she leaves a joint of Rufus's as it is.
 
-### Rufus, her partner
+### Rufus, her partner _(built)_
 
 - **Wants, hides:** to make a bird that anyone can name. Hides that he knows who mends his joints.
 - **Talks:** cheerful, a story in every plank, laughs at his own. Never hurt, or never says so.
 - **With the player:** a guesser of birds, a fellow bad fisher, the keeper of what he knows.
 - **Runs through:** shavings. The bird is never the bird you say.
 - **Arc:** **2** which bird is it. **4** a pie with a peg left in it. **6** a fine account of where he caught nothing. **8** he goes back for
-  his hat one night and sees Tilda's lamp in the shop. He has never told her. **10** a bird. It is a wren, and it could not be
+  his hat one night and sees Tilda's lamp in the shop. He has put bad joints in on purpose ever since. **10** a bird. It is a wren, and it could not be
   anything else.
 
 ### Wren, their daughter
@@ -366,16 +367,24 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 
 ## For the next batch
 
-- **Left:** Podge, Pim, Aurelle, Dunmar, Tilda, Rufus (batch three); Wren, Cuthbert, Cordelia, Barnaby, Linnet, Thistle
-  (four); Hester, Walter, Toby, Rushie, Thalwen, Aldreth (five).
+- **Left:** Wren, Cuthbert, Cordelia, Barnaby, Linnet, Thistle (batch four); Hester, Walter, Toby, Rushie, Thalwen,
+  Aldreth (five).
 - **Said in batch two, so it holds:** Odette's shop opened twelve years ago, and Hester bought the first jar out of
   kindness. Oriel owes for one sack of beans. Dorrie puts her bread money in the till so that the books agree, and
   Odette does not know. Odette has always known that Dorrie gets up at one. Fitch is six. Pim had a frog. Alder came on
   the cart nine years ago. Bramwell's father made a peg of the best iron in the shop. Hester found Hattie in tears in
   her first winter and has never told it. Hattie has now sat down, once.
+- **Said in batch three:** Podge lost his taste two winters ago, and at 10 he tastes something burnt. Hattie salts his
+  pots. Pim went in the river, told her mother it was rain, and now does ten under water. Aurelle was fourteen years
+  late to a basket maker. Dunmar's book is "The Widow's Goat"; the goat comes home on the last leaf, and he does not
+  say where that leaf is. Tilda has mended Rufus's joints for sixteen years. Rufus puts the bad ones in so that she has
+  something to come down for, and she does not know. Walter and Hester sit at the healer's on every wet morning.
+- **Water.** People may `hop` onto a stepping stone: a `doorstop` prop and a mark named `<place>_stone_<x>_<y>`, which
+  the stage test lets stand in the river. They come back to the bank by a `hop` too, never a `walk`.
 - **Numbers wear out.** Nine and eleven are used up (toadstools, customs, the mine board, Alder's slug). Pick others.
 - **Endings used:** wanting a given thing back (Fitch), a price put on what is not for sale (Odette), asleep on somebody
-  (Dilly, Dorrie), "say nothing" (Bramwell). Do not end that way again.
+  (Dilly, Dorrie), "say nothing" (Bramwell, Rufus), a catch phrase
+  turned over (Pim, Tilda). Do not end that way again.
 - **A third person helps.** The best of batch two have somebody walk in near the end who has not understood. Any
   villager may be placed. `hide` them when they leave.
 
@@ -412,3 +421,9 @@ finished sets, for whoever does the item text:
 | Alder | The Plum Pot | Young Tree Tie |
 | Bramwell | The Best Hinge This Month | Old Apron Lace |
 | Hattie | OPEN | Hattie's Apron String |
+| Podge | The Apron Spoon | Joint String |
+| Pim | The Other End | Root Ribbon |
+| Aurelle | The Right Bottle | Bandage Tie |
+| Dunmar | The Board from the Gap | Page 211 |
+| Tilda | A Room, Never Built | Plumb Line |
+| Rufus | The First Leg | Knife Cord |
