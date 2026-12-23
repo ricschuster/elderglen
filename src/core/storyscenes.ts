@@ -142,7 +142,7 @@ export function dueEndingScene(
   return storySceneById(VISIT_SCENE);
 }
 
-export const scenePlayed = (g: GameState, id: string): boolean =>
+export const scenePlayed = (g: Pick<GameState, "story">, id: string): boolean =>
   g.story.played.includes(id);
 
 /**

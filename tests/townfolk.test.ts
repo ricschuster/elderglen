@@ -10,6 +10,7 @@ import {
   spreadPresent,
   villagersOn,
 } from "../src/core/townfolk";
+import { talkMoment } from "../src/core/villagertalk";
 import { HEART, POINTS } from "../src/core/friendship";
 import { bedPlace, villagerById } from "../src/core/villagers";
 
@@ -77,7 +78,7 @@ describe("meet", () => {
     meet(g, "odette", undefined);
     const again = meet(g, "odette", undefined);
     expect(g.friendship.points("odette")).toBe(20);
-    expect(again.message).toContain("nothing new");
+    expect(again.message).toContain(talkMoment("odette", "already"));
   });
 
   it("gives the held item once met and takes it from the pack", () => {
@@ -88,7 +89,7 @@ describe("meet", () => {
     expect(r.consumed).toBe("copper-bar");
     expect(g.inventory.count("copper-bar")).toBe(1);
     expect(g.friendship.points("tilda")).toBeGreaterThan(20);
-    expect(r.message).toContain("wonderful");
+    expect(r.message).toContain(talkMoment("tilda", "love"));
   });
 
   it("does not give a second gift the same day and keeps the item", () => {

@@ -15,6 +15,7 @@ import { villagerNow, type FestivalOpts } from "./festivalroutes";
 import { walkingAt } from "./walkers";
 import { HEART, Friendship, isBirthday, type Taste } from "./friendship";
 import type { GameState } from "./save";
+import { giftNotice, talkLine, talkMoment } from "./villagertalk";
 import {
   SHOPS,
   dayContext,
@@ -30,8 +31,8 @@ import { tileKey } from "./tilekey";
 /**
  * Villagers in the scenes (#599 slice 3, notes 79 and 80). Pure: who stands on
  * a map at a time, and what talking or giving them something does. The scene
- * only draws the result. All dialogue here is placeholder text (no dialogue is
- * written yet), one line per kind of meeting.
+ * only draws the result. What they say is in `villagertalk.ts` and, for the
+ * person you married, `spousevoice.ts`.
  */
 
 export interface Present {
@@ -268,24 +269,6 @@ export function heartText(points: number): string {
   return `${n} ${n === 1 ? "heart" : "hearts"}`;
 }
 
-/** Placeholder lines, by kind. `{name}` is the person. */
-const LINES = {
-  first: "Hello. I am {name}. Good to meet you.",
-  talk: "{name} nods and chats for a while.",
-  already: "{name} has nothing new to say today.",
-  birthday: "{name} says it is their birthday today.",
-  love: "{name} lights up. This is wonderful.",
-  like: "{name} smiles. Thank you.",
-  neutral: "{name} accepts it. Thank you.",
-  dislike: "{name} frowns a little. Oh. Thanks.",
-  hate: "{name} looks upset. Please do not give me that.",
-  today: "{name} has had a gift from you today.",
-  week: "{name} has had enough gifts this week.",
-} as const;
-
-const line = (key: keyof typeof LINES, name: string): string =>
-  LINES[key].replace("{name}", name);
-
 /** The note on a shopkeeper whose counter is shut right now, or "". */
 export function shopNote(
   g: Pick<GameState, "weather">,
@@ -315,18 +298,10 @@ export interface MeetResult {
   kiss?: boolean;
 }
 
-const TASTE_KEY: Record<Taste, keyof typeof LINES> = {
-  love: "love",
-  like: "like",
-  neutral: "neutral",
-  dislike: "dislike",
-  hate: "hate",
-};
-
 /**
  * What happens when the player uses Action or taps a villager. First meeting is
  * a talk. With an item held and a gift allowed, the item is given; otherwise it
- * is the daily talk (+20 once a day). Returns the placeholder line with the
+ * is the daily talk (+20 once a day). Returns their line with the
  * heart count and any birthday and shop note.
  */
 export function meet(
@@ -344,7 +319,7 @@ export function meet(
     ` (${heartText(f.points(id))})${birthday ? " It is their birthday today!" : ""}${shopNote(g, id, day, g.day.clock.minutes)}`;
   if (!f.met(id)) {
     f.talk(id, day);
-    return { message: line("first", shownName(v)) + tail() };
+    return { message: talkMoment(id, "first") + tail() };
   }
   // Courting and a spouse's ways are the acting player's own marriage (note 12, note 53).
   const court = courtGift(g, id, held);
@@ -360,9 +335,7 @@ export function meet(
       const jealous = jealousyLine(g, id, r.taste);
       return {
         message:
-          line(TASTE_KEY[r.taste], shownName(v)) +
-          (jealous ? ` ${jealous}` : "") +
-          tail(),
+          talkMoment(id, r.taste) + (jealous ? ` ${jealous}` : "") + tail(),
         consumed: held,
         taste: r.taste,
       };
@@ -378,12 +351,14 @@ export function meet(
       ...(kissed ? { kiss: true } : {}),
     };
   }
-  return {
-    message:
-      (t.ok
-        ? line(birthday ? "birthday" : "talk", shownName(v))
-        : line("already", shownName(v))) + tail(),
-  };
+  // An offered gift that is not taken says why. It is the whole answer once the day's talk is had.
+  const block =
+    held && g.inventory.count(held) > 0 ? f.giftLimit(id, day) : undefined;
+  const notice = block ? giftNotice(id, block) : undefined;
+  const said = t.ok
+    ? talkLine(g, id, day) + (notice ? ` ${notice}` : "")
+    : (notice ?? talkMoment(id, "already"));
+  return { message: said + tail() };
 }
 
 /** True for a day number that is somebody's birthday (for a morning notice). */
