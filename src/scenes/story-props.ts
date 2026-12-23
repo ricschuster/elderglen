@@ -397,6 +397,150 @@ export const PROP_KINDS: Record<string, Kind> = {
       [IRON, 9, 15, 4, 2],
     ],
   },
+  // Heart events, batch two (note 145).
+  snail: {
+    w: 9,
+    h: 7,
+    rects: [
+      [OUT, 3, 0, 5, 6],
+      [0xc08a58, 4, 1, 3, 4],
+      [0x7a4a30, 5, 2, 1, 2],
+      [0xd8c49a, 0, 4, 3, 2],
+      [0xd8c49a, 2, 5, 7, 2],
+      [OUT, 0, 2, 1, 2],
+    ],
+  },
+  tinyarch: {
+    w: 18,
+    h: 7,
+    rects: [
+      [OUT, 0, 2, 18, 5],
+      [OUT, 4, 0, 10, 3],
+      [STONE, 1, 3, 16, 3],
+      [STONE_L, 5, 1, 8, 2],
+      [OUT, 8, 1, 1, 2],
+      [0x2a1d18, 5, 4, 8, 3],
+    ],
+  },
+  ledger: {
+    w: 12,
+    h: 9,
+    rects: [
+      ...box(12, 9, 0x7a3b32, 0x9c5145),
+      [CREAM, 2, 6, 9, 2],
+      [0xd8b45a, 3, 2, 5, 1],
+    ],
+  },
+  coins: {
+    w: 10,
+    h: 6,
+    rects: [
+      [OUT, 0, 2, 10, 4],
+      [OUT, 3, 0, 5, 3],
+      [CHEESE, 1, 3, 3, 2],
+      [CHEESE, 4, 1, 3, 2],
+      [0xb8861c, 5, 4, 4, 1],
+    ],
+  },
+  sprout: {
+    w: 9,
+    h: 10,
+    rects: [
+      [0x5f9a48, 4, 2, 1, 4],
+      [0x8cc060, 1, 1, 3, 2],
+      [0x8cc060, 5, 0, 3, 2],
+      [OUT, 1, 5, 7, 5],
+      [0xb8683c, 2, 6, 5, 3],
+      [0xd08050, 2, 6, 5, 1],
+    ],
+  },
+  pot: {
+    w: 14,
+    h: 11,
+    rects: [
+      [OUT, 0, 2, 14, 2],
+      [OUT, 1, 3, 12, 8],
+      [IRON, 2, 4, 10, 6],
+      [0x7a7a84, 3, 4, 2, 5],
+      [0xc8804a, 2, 2, 10, 1],
+      [OUT, 5, 0, 4, 2],
+    ],
+  },
+  tray: {
+    w: 16,
+    h: 9,
+    rects: [
+      [OUT, 0, 6, 16, 3],
+      [WOOD_L, 1, 7, 14, 1],
+      [CREAM, 2, 3, 5, 3],
+      [0xc8804a, 3, 3, 3, 1],
+      [CREAM, 9, 3, 5, 3],
+      [0xc8804a, 10, 3, 3, 1],
+    ],
+  },
+  hotbar: {
+    w: 13,
+    h: 4,
+    rects: [
+      [OUT, 0, 0, 13, 4],
+      [IRON, 1, 1, 5, 2],
+      [FLAME_D, 6, 1, 3, 2],
+      [FLAME, 9, 1, 3, 2],
+    ],
+  },
+  specs: {
+    w: 11,
+    h: 5,
+    rects: [
+      [IRON, 0, 0, 5, 5],
+      [GLASS, 1, 1, 3, 3],
+      [IRON, 6, 0, 5, 5],
+      [GLASS, 7, 1, 3, 3],
+      [IRON, 5, 1, 1, 1],
+    ],
+  },
+  jamjar: jar(0xa82c4c),
+  egg: {
+    w: 6,
+    h: 7,
+    rects: [
+      [OUT, 1, 0, 4, 7],
+      [OUT, 0, 2, 6, 4],
+      [CREAM, 1, 2, 4, 4],
+      [0xffffff, 2, 1, 2, 2],
+    ],
+  },
+  melon: {
+    w: 13,
+    h: 11,
+    rects: [
+      [OUT, 2, 0, 9, 11],
+      [OUT, 0, 2, 13, 7],
+      [0x4f8a4a, 1, 3, 11, 5],
+      [0x4f8a4a, 3, 1, 7, 9],
+      [0x9cc870, 4, 1, 1, 9],
+      [0x9cc870, 8, 1, 1, 9],
+    ],
+  },
+  shiny: {
+    w: 5,
+    h: 5,
+    rects: [
+      [OUT, 0, 0, 5, 5],
+      [FLAME, 1, 1, 3, 3],
+      [0xffffff, 1, 1, 1, 1],
+    ],
+  },
+  sword: {
+    w: 5,
+    h: 18,
+    rects: [
+      [OUT, 1, 0, 3, 13],
+      [STONE_L, 2, 1, 1, 11],
+      [OUT, 0, 12, 5, 2],
+      [WOOD_L, 2, 13, 1, 5],
+    ],
+  },
 };
 
 /** The texture of a prop kind, drawn the first time it is asked for. */
