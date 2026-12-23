@@ -2778,14 +2778,15 @@ export class FarmScene extends Phaser.Scene {
     this.open("heart-event", { id: s.id });
   }
 
-  private ring: Phaser.GameObjects.Graphics | undefined;
+  private ring: Phaser.GameObjects.Image | undefined;
 
   /** The fairy ring on the farm, once sown (note 113). */
   private syncRing(): void {
     const t = ringTile(this.state, this.mapId);
     if (!t === !this.ring?.active) return;
     this.ring?.destroy();
-    this.ring = t && drawRing(this, t, this.map.tileSize);
+    const { season } = dateOf(this.state.day.clock.day);
+    this.ring = t && drawRing(this, t, this.map.tileSize, season);
     if (this.ring) this.uiCamera.ignore(this.ring);
   }
 

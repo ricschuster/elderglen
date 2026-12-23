@@ -55,7 +55,8 @@ def main():
         kind = os.path.basename(path)[len("story-"):-len(".png")]
         if not kind.startswith(("bridge-", "carve-")):
             props.append((f"story-prop-{kind}", px.read_indexed(path)))
-    sheet("story-props", props, lambda key: palettes["spring"])
+    sheet("story-props", props,
+          lambda key: palettes["winter" if key.endswith("-winter") else "spring"])
 
     carvings = []
     for season in palettes:

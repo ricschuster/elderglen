@@ -1,5 +1,5 @@
 {
-  "cell": [386, 30],
+  "cell": [386, 40],
   "names": [
     "story-prop-acorncap",
     "story-prop-apron",
@@ -12,6 +12,8 @@
     "story-prop-cheese",
     "story-prop-crate",
     "story-prop-doorstop",
+    "story-prop-fairyring-winter",
+    "story-prop-fairyring",
     "story-prop-fence",
     "story-prop-fire",
     "story-prop-fish",
@@ -53,6 +55,8 @@
     "story-prop-cheese": [13, 13],
     "story-prop-crate": [14, 13],
     "story-prop-doorstop": [13, 8],
+    "story-prop-fairyring-winter": [46, 40],
+    "story-prop-fairyring": [46, 40],
     "story-prop-fence": [35, 13],
     "story-prop-fire": [22, 14],
     "story-prop-fish": [20, 13],
