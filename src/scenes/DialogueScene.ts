@@ -210,7 +210,9 @@ export class DialogueBox {
       TEXT_X,
       this.at === 0 && p.head ? TEXT_Y + 2 * LINE_H : TEXT_Y,
     );
-    this.note.setPosition(TEXT_X, TEXT_Y + p.noteAt * LINE_H);
+    // Clear of the initial, which reaches a little below the two lines beside it.
+    const gap = p.head && !p.body ? 8 : 0;
+    this.note.setPosition(TEXT_X, TEXT_Y + p.noteAt * LINE_H + gap);
     this.render();
   }
 
