@@ -684,7 +684,7 @@ time did not help, so the unfinished bundles were traced (`trace.ts`, 6 expert r
 seeds, 336 days (three years). Each cell is the median day, with the earliest and latest run in brackets.
 
 | Day done | Expert, before (today's build) | Expert | Expert, knows the Last Seat early | Intermediate |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Foragers' shelf | 90 (11 of 12) | 85 (85-88) | 89 (86-94) | 90 (87-174) |
 | Larder | 125 (11 of 12) | 80 (70-88) | 88 (77-97) | 121 (99-159) |
 | Water room | 42 (10 of 12) | 32 (29-56) | 32 (29-56) | 46 (36-150) |
