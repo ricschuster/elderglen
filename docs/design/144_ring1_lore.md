@@ -403,8 +403,11 @@ commands, camera, freeze, skip and hidden bystanders.
   under it is not drawn.
 - **Left.** Multiplayer is left out (ADR 0020), so guests get neither scenes nor the letter. The frame time of the bridge
   scene was only measured headless, in software; try it on a tablet.
-- **Stand-in art.** The bridge, the handcart, keystone, acorn cap, lamp post, fence, note stone, chalk candle and signature
-  hats.
+- **Stand-in art.** The signature hats stay rectangles.
+- **Drawn (note 143 A1, not approved by the owner).** The bridge in its three states with winter siblings
+  (`art-source/objects/story-bridge-*.png`), and the handcart, keystone, acorn cap, lamp post, lantern, fence, chalk candle
+  and note stone (`story-<kind>.png`). `scripts/art/export_story.py` packs them into `art/story/`; a prop's picture takes
+  the place of its rectangles when its key `story-prop-<kind>` exists. The bridge has a tablet at (109,60) for its carving.
 
 ## Built: C5, songs, tales and the summit (2026-12-22)
 

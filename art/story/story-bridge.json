@@ -1,0 +1,31 @@
+{
+  "cell": [192, 120],
+  "names": [
+    "east-bridge-broken-spring",
+    "east-bridge-mended-spring",
+    "east-bridge-whole-spring",
+    "east-bridge-broken-summer",
+    "east-bridge-mended-summer",
+    "east-bridge-whole-summer",
+    "east-bridge-broken-fall",
+    "east-bridge-mended-fall",
+    "east-bridge-whole-fall",
+    "east-bridge-broken-winter",
+    "east-bridge-mended-winter",
+    "east-bridge-whole-winter"
+  ],
+  "sizes": {
+    "east-bridge-broken-spring": [192, 120],
+    "east-bridge-mended-spring": [192, 120],
+    "east-bridge-whole-spring": [192, 120],
+    "east-bridge-broken-summer": [192, 120],
+    "east-bridge-mended-summer": [192, 120],
+    "east-bridge-whole-summer": [192, 120],
+    "east-bridge-broken-fall": [192, 120],
+    "east-bridge-mended-fall": [192, 120],
+    "east-bridge-whole-fall": [192, 120],
+    "east-bridge-broken-winter": [192, 120],
+    "east-bridge-mended-winter": [192, 120],
+    "east-bridge-whole-winter": [192, 120]
+  }
+}
