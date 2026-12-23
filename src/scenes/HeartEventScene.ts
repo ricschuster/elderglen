@@ -595,7 +595,8 @@ export class HeartEventScene extends Phaser.Scene {
     cam
       .setSize(width, height)
       .setZoom(this.baseZoom)
-      .setBounds(b.x, b.y, b.w, b.h);
+      // Room below the map's edge, so a small room can stand clear of the talk box.
+      .setBounds(b.x, b.y, b.w, b.h + (this.story ? 0 : 2 * this.low()));
   }
 
   private mapIdOf(): string | undefined {
