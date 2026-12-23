@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 5,
-  "nextobjectid": 150,
+  "nextobjectid": 151,
   "properties": [
     {
       "name": "placeholder",
@@ -3371,6 +3371,19 @@
               "y": 0
             }
           ]
+        },
+        {
+          "id": 150,
+          "name": "at_28_17",
+          "class": "mark",
+          "type": "mark",
+          "x": 456,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
         }
       ]
     }

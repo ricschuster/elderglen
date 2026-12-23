@@ -23,7 +23,7 @@
   "width": 120,
   "height": 110,
   "nextlayerid": 24,
-  "nextobjectid": 584,
+  "nextobjectid": 593,
   "properties": [
     {
       "name": "placeholder",
@@ -19077,6 +19077,206 @@
             {
               "x": 0,
               "y": -176
+            }
+          ]
+        },
+        {
+          "id": 584,
+          "name": "river_path_at_54_39",
+          "class": "mark",
+          "type": "mark",
+          "x": 872,
+          "y": 632,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 585,
+          "name": "river_path_at_55_39",
+          "class": "mark",
+          "type": "mark",
+          "x": 888,
+          "y": 632,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 586,
+          "name": "river_path_from_52_39_to_52_32",
+          "class": "path",
+          "type": "path",
+          "x": 840,
+          "y": 632,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -112
+            }
+          ]
+        },
+        {
+          "id": 587,
+          "name": "river_path_from_52_45_to_52_39",
+          "class": "path",
+          "type": "path",
+          "x": 840,
+          "y": 728,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -96
+            }
+          ]
+        },
+        {
+          "id": 588,
+          "name": "river_path_from_54_40_to_54_39",
+          "class": "path",
+          "type": "path",
+          "x": 872,
+          "y": 648,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -16
+            }
+          ]
+        },
+        {
+          "id": 589,
+          "name": "river_path_from_54_41_to_54_40",
+          "class": "path",
+          "type": "path",
+          "x": 872,
+          "y": 664,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -16
+            }
+          ]
+        },
+        {
+          "id": 590,
+          "name": "river_path_from_54_45_to_54_41_by_54_42",
+          "class": "path",
+          "type": "path",
+          "x": 872,
+          "y": 728,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -48
+            },
+            {
+              "x": 0,
+              "y": -64
+            }
+          ]
+        },
+        {
+          "id": 591,
+          "name": "river_path_from_54_45_to_55_41_by_54_43_55_43",
+          "class": "path",
+          "type": "path",
+          "x": 872,
+          "y": 728,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -32
+            },
+            {
+              "x": 16,
+              "y": -32
+            },
+            {
+              "x": 16,
+              "y": -64
+            }
+          ]
+        },
+        {
+          "id": 592,
+          "name": "river_path_from_55_41_to_54_45_by_55_43_54_43",
+          "class": "path",
+          "type": "path",
+          "x": 888,
+          "y": 664,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 32
+            },
+            {
+              "x": -16,
+              "y": 32
+            },
+            {
+              "x": -16,
+              "y": 64
             }
           ]
         }

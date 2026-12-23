@@ -16,7 +16,6 @@ const UNWRITTEN = [
   "hester",
   "rushie",
   "thalwen",
-  "thistle",
   "toby",
   "walter",
 ].map((who) => join("content", "heart-events", `${who}.json`));
