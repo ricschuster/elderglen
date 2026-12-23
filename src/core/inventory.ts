@@ -1,3 +1,5 @@
+import { QUALITIES, withQuality } from "./quality";
+
 export const SLOT_COUNT = 12;
 /** Slots after each backpack upgrade, as in Stardew (12, 24, 36). */
 export const BACKPACK_SIZES = [12, 24, 36];
@@ -52,6 +54,27 @@ export class Inventory {
 
   count(id: string): number {
     return this.slots.reduce((n, s) => (s?.id === id ? n + s.count : n), 0);
+  }
+
+  /** How many of a good the pack holds over every quality (`parsnip` counts `parsnip@gold`). */
+  countAny(base: string): number {
+    return this.qualityIds(base).reduce((n, id) => n + this.count(id), 0);
+  }
+
+  /** Remove goods of any quality, the lowest first, for a recipe that takes any. All or nothing. */
+  removeAny(base: string, n = 1): boolean {
+    if (n <= 0 || this.countAny(base) < n) return false;
+    let left = n;
+    for (const id of this.qualityIds(base)) {
+      const take = Math.min(left, this.count(id));
+      if (take > 0) this.remove(id, take);
+      left -= take;
+    }
+    return true;
+  }
+
+  private qualityIds(base: string): string[] {
+    return QUALITIES.map((q) => withQuality(base, q));
   }
 
   /** How many of an item would fit right now. */

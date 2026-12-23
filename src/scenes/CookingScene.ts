@@ -60,7 +60,7 @@ export class CookingScene extends Phaser.Scene {
     const rows: Row[] = knownDishes(g).map((d) => ({
       label: d.name,
       detail: `${dishIngredientText(d)}   restores ${d.energy}   have ${d.ingredients
-        .map((i) => g.inventory.count(i.item))
+        .map((i) => g.inventory.countAny(i.item))
         .join("/")}`,
       dim: !canCook(g, d),
       buttons: [

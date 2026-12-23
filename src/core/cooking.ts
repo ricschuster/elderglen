@@ -10,7 +10,7 @@ import type { GameState } from "./save";
 /**
  * Cooking (`docs/design/24_processing_and_cooking.md`). The stove is in the
  * kitchen, which the first house upgrade adds (note 41). One cook turns the
- * ingredients in the pack into one dish. A dish is food, so eating it already
+ * ingredients in the pack, of any quality, into one dish. A dish is food, so eating it already
  * works. Pure rules.
  */
 
@@ -46,7 +46,7 @@ export function dishSourceText(d: Dish): string {
 }
 
 export function canCook(g: GameState, d: Dish): boolean {
-  return d.ingredients.every((i) => g.inventory.count(i.item) >= i.count);
+  return d.ingredients.every((i) => g.inventory.countAny(i.item) >= i.count);
 }
 
 /** Cook one dish from the pack. Returns undefined on success, otherwise why not. */
@@ -58,7 +58,7 @@ export function cook(g: GameState, id: string): string | undefined {
   if (!canCook(g, d)) return "missing ingredients";
   // The ingredients leave first, so a stack they empty can hold the dish.
   const before = g.inventory.save();
-  for (const i of d.ingredients) g.inventory.remove(i.item, i.count);
+  for (const i of d.ingredients) g.inventory.removeAny(i.item, i.count);
   if (!g.inventory.add(d.id)) {
     g.inventory.load(before);
     return "backpack full";

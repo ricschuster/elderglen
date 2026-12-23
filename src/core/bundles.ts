@@ -318,6 +318,20 @@ export class Hall {
     if (qualityRank(quality) < qualityRank(item.minQuality))
       return `This needs ${item.minQuality} quality or better.`;
     if (inv.count(stackId) < 1) return "You do not have one.";
+    // A prize that did not fit would be lost, so the last hand-in waits for room.
+    const filled = this.handedIn(bundleId).length;
+    const last =
+      this.have(bundleId, item.id) + 1 >= item.count &&
+      filled + 1 >= def.required;
+    const prize = def.reward.item;
+    if (
+      last &&
+      prize &&
+      prize.id !== ELF_LETTER &&
+      inv.count(stackId) > 1 &&
+      inv.room(prize.id) < prize.count
+    )
+      return "Make room in your backpack for the reward first.";
     return undefined;
   }
 
