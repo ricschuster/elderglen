@@ -856,6 +856,12 @@
           "ms": 350
         },
         {
+          "cmd": "hop",
+          "who": "rufus",
+          "to": "river_path_at_52_41",
+          "ms": 350
+        },
+        {
           "cmd": "face",
           "who": "rufus",
           "toward": "player"
@@ -882,13 +888,7 @@
         {
           "cmd": "hop",
           "who": "rufus",
-          "to": "river_path_at_52_43",
-          "ms": 350
-        },
-        {
-          "cmd": "hop",
-          "who": "rufus",
-          "to": "river_path_at_52_44",
+          "to": "river_path_at_52_42",
           "ms": 350
         },
         {
@@ -930,7 +930,7 @@
         {
           "cmd": "hop",
           "who": "rufus",
-          "to": "river_path_at_52_45",
+          "to": "river_path_at_52_43",
           "ms": 350
         },
         {
@@ -1062,7 +1062,7 @@
         {
           "cmd": "walk",
           "who": "player",
-          "path": "green_from_80_93_to_80_89"
+          "path": "green_from_80_93_to_79_89_by_79_93"
         },
         {
           "cmd": "say",
@@ -1081,7 +1081,7 @@
         {
           "cmd": "face",
           "who": "player",
-          "toward": "up"
+          "toward": "right"
         },
         {
           "cmd": "pose",
@@ -1118,7 +1118,7 @@
         {
           "cmd": "walk",
           "who": "cuthbert",
-          "path": "green_from_72_89_to_77_89"
+          "path": "green_from_72_89_to_76_89"
         },
         {
           "cmd": "walk",
@@ -1246,7 +1246,7 @@
         {
           "cmd": "walk",
           "who": "cuthbert",
-          "path": "green_from_77_89_to_72_89"
+          "path": "green_from_76_89_to_72_89"
         },
         {
           "cmd": "hide",
@@ -1291,7 +1291,7 @@
         {
           "cmd": "walk",
           "who": "player",
-          "path": "green_from_80_89_to_83_92_by_80_92",
+          "path": "green_from_79_89_to_83_92_by_79_92",
           "ms": 120
         },
         {
@@ -1356,7 +1356,7 @@
           "kind": "lamppost",
           "at": "green_centre",
           "dx": 64,
-          "dy": -48
+          "dy": -32
         },
         {
           "cmd": "place",
@@ -1536,7 +1536,7 @@
           "kind": "chick",
           "at": "green_centre",
           "dx": 64,
-          "dy": -48,
+          "dy": -32,
           "up": 26
         },
         {
@@ -1906,7 +1906,7 @@
         },
         {
           "cmd": "pan",
-          "to": "green_at_80_88",
+          "to": "green_at_80_86",
           "ms": 1
         },
         {

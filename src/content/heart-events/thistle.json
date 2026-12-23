@@ -450,6 +450,11 @@
           "toward": "down"
         },
         {
+          "cmd": "pan",
+          "to": "at_17_20",
+          "ms": 500
+        },
+        {
           "cmd": "say",
           "who": "dunmar",
           "line": "thistle_2_13"
@@ -908,7 +913,7 @@
           "kind": "bookstand",
           "at": "river_path_centre",
           "dx": 16,
-          "dy": -16
+          "dy": 32
         },
         {
           "cmd": "fade",

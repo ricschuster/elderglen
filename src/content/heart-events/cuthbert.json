@@ -606,7 +606,7 @@
         {
           "cmd": "walk",
           "who": "player",
-          "path": "outpost_yard_from_94_73_to_101_69_by_101_73"
+          "path": "outpost_yard_from_94_73_to_101_70_by_101_73"
         },
         {
           "cmd": "face",
@@ -1872,7 +1872,7 @@
         {
           "cmd": "walk",
           "who": "barnaby",
-          "path": "square_from_79_76_to_75_72_by_79_73_75_73"
+          "path": "square_from_79_76_to_75_71_by_79_73_75_73"
         },
         {
           "cmd": "face",
@@ -1919,12 +1919,12 @@
         {
           "cmd": "walk",
           "who": "barnaby",
-          "path": "square_from_75_72_to_76_71_by_76_72"
+          "path": "square_from_75_71_to_75_70"
         },
         {
           "cmd": "face",
           "who": "barnaby",
-          "toward": "up"
+          "toward": "right"
         },
         {
           "cmd": "pose",
@@ -1957,7 +1957,7 @@
         {
           "cmd": "walk",
           "who": "barnaby",
-          "path": "square_from_76_71_to_79_71"
+          "path": "square_from_75_70_to_79_72_by_75_72"
         },
         {
           "cmd": "hide",

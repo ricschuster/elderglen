@@ -492,7 +492,7 @@
         {
           "cmd": "walk",
           "who": "player",
-          "path": "green_from_80_97_to_81_91_by_80_93_81_93"
+          "path": "green_from_80_97_to_81_92_by_80_93_81_93"
         },
         {
           "cmd": "face",
@@ -612,7 +612,7 @@
           "kind": "cup",
           "at": "green_centre",
           "dx": 16,
-          "dy": 16
+          "dy": 32
         },
         {
           "cmd": "carry",
@@ -818,12 +818,12 @@
         {
           "cmd": "walk",
           "who": "player",
-          "path": "from_10_32_to_12_29_by_10_29"
+          "path": "from_10_32_to_11_29_by_10_29"
         },
         {
           "cmd": "face",
           "who": "player",
-          "toward": "up"
+          "toward": "right"
         },
         {
           "cmd": "face",
@@ -926,8 +926,13 @@
         },
         {
           "cmd": "walk",
+          "who": "player",
+          "path": "from_11_29_to_9_29"
+        },
+        {
+          "cmd": "walk",
           "who": "barnaby",
-          "path": "from_13_28_to_8_29_by_13_29"
+          "path": "from_13_28_to_10_29_by_13_29"
         },
         {
           "cmd": "face",
@@ -935,9 +940,9 @@
           "toward": "right"
         },
         {
-          "cmd": "walk",
+          "cmd": "face",
           "who": "player",
-          "path": "from_12_29_to_9_29"
+          "toward": "right"
         },
         {
           "cmd": "say",
@@ -999,7 +1004,7 @@
         {
           "cmd": "walk",
           "who": "cordelia",
-          "path": "from_13_28_to_13_21"
+          "path": "from_13_28_to_13_25"
         },
         {
           "cmd": "face",
@@ -1032,7 +1037,12 @@
         {
           "cmd": "walk",
           "who": "hattie",
-          "path": "from_10_17_to_14_21_by_13_17_13_19_14_19"
+          "path": "from_10_17_to_14_24_by_13_17_13_19_14_19"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
         },
         {
           "cmd": "wait",
@@ -1056,12 +1066,12 @@
         {
           "cmd": "walk",
           "who": "podge",
-          "path": "from_22_18_to_15_21_by_15_18_15_20"
+          "path": "from_22_18_to_17_25_by_20_18_20_25"
         },
         {
           "cmd": "face",
           "who": "podge",
-          "toward": "down"
+          "toward": "left"
         },
         {
           "cmd": "wait",
@@ -1079,7 +1089,7 @@
         {
           "cmd": "walk",
           "who": "cordelia",
-          "path": "from_13_21_to_10_29_by_13_29"
+          "path": "from_13_25_to_11_29_by_13_29"
         },
         {
           "cmd": "say",
