@@ -53,9 +53,21 @@ def main():
     props = []
     for path in sorted(glob.glob(os.path.join(SRC, "story-*.png"))):
         kind = os.path.basename(path)[len("story-"):-len(".png")]
-        if not kind.startswith("bridge-"):
+        if not kind.startswith(("bridge-", "carve-")):
             props.append((f"story-prop-{kind}", px.read_indexed(path)))
     sheet("story-props", props, lambda key: palettes["spring"])
+
+    carvings = []
+    for season in palettes:
+        for path in sorted(glob.glob(os.path.join(SRC, "story-carve-*.png"))):
+            name = os.path.basename(path)[len("story-carve-"):-len(".png")]
+            if name.endswith("-winter"):
+                continue
+            own = os.path.join(SRC, f"story-carve-{name}-winter.png")
+            if season == "winter" and os.path.exists(own):
+                path = own
+            carvings.append((f"carve-{name}-{season}", px.read_indexed(path)))
+    sheet("story-carvings", carvings, lambda key: palettes[key.rsplit("-", 1)[1]])
 
 
 if __name__ == "__main__":

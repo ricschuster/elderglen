@@ -28,8 +28,8 @@ export interface Inscription {
   words: string;
   /** A line about a chalk candle below the words. */
   candle?: string;
-  /** No picture of the holder exists yet: a rock is drawn (art pass). */
-  standin?: boolean;
+  /** The carving picture drawn on the tile (note 143 A1). */
+  picture?: string;
   /** The tile is open in the map file and is made solid on load. */
   block?: boolean;
 }

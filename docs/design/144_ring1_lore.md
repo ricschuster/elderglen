@@ -353,9 +353,13 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 | `carve-cove` | `cove` | (11,32), the rock that is there |
 | `carve-delta` | `delta` | (38,42), in the water west of the dock |
 
-- **Stand-in art, for the art pass.** A hard rock picture stands for `carve-lintel`, `carve-plaque`, `carve-nail`, `carve-mine`,
-  `carve-deep`, `carve-oak`, `carve-milestone`, `carve-stack`, `carve-footbridge` and `carve-delta`. The chalk candle is a line of
-  text only. `carve-oak`, `carve-milestone` and `carve-stack` stand on open ground and are made solid on load (`src/content/maps.ts`).
+- **Art (note 143 A1, not yet approved by the owner).** All ten carvings are drawn, one picture each
+  (`art-source/objects/story-carve-*`, packed into `art/story/story-carvings`): an oak board over the hall door, wall
+  plates and slabs, the peg rail with its last nail, standing stones with cut words (the milestone with its chalk
+  candle) and two stones in the water. The five out of doors have snow in winter. `picture` in
+  `src/content/inscriptions.json` names each one. The lintel is drawn offset from its tile so that it hangs over the
+  doorway. `carve-oak`, `carve-milestone` and `carve-stack` stand on open ground and are made solid on load
+  (`src/content/maps.ts`).
 
 ### C2: the doorstop and the hall's room scenes (2026-12-22)
 
