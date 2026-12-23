@@ -597,7 +597,7 @@ function drawHall(farm: FarmScene): void {
     const ts = farm.map.tileSize;
     const y = (DOORSTOP.y + 1) * ts - 2;
     add(
-      DOORSTOP.x * ts - 5, // clear of the door case's west post
+      DOORSTOP.x * ts - 8, // clear of the door case's west post
       y - 9,
       propTexture(farm, "doorstop"),
       sortDepth(y),

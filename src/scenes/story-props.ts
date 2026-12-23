@@ -348,7 +348,7 @@ export const PROP_KINDS: Record<string, Kind> = {
       [OUT, 6, 0, 1, 2],
     ],
   },
-  pegs: { w: 66, h: 16, rects: pegs },
+  pegs: { w: 67, h: 20, rects: pegs },
   "hat-red": hat(0xb8443c),
   "hat-blue": hat(0x3c64a8),
   "hat-green": hat(0x4c7c48),

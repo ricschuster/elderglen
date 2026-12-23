@@ -128,7 +128,7 @@
           "who": "rundahl",
           "prop": "crate",
           "dx": 0,
-          "dy": -10
+          "dy": -4
         },
         {
           "cmd": "walk",
@@ -713,6 +713,7 @@
           "prop": "cheese",
           "path": "la_cheese3",
           "ms": 110,
+          "dx": -8,
           "roll": true,
           "follow": true
         },
@@ -1910,7 +1911,8 @@
           "prop": "hat1",
           "kind": "hat-red",
           "at": "gb_28_23",
-          "dy": -3
+          "dx": 0,
+          "up": 16
         },
         {
           "cmd": "pose",
@@ -1928,7 +1930,8 @@
           "prop": "hat2",
           "kind": "hat-blue",
           "at": "gb_29_23",
-          "dy": -3
+          "dx": -1,
+          "up": 16
         },
         {
           "cmd": "pose",
@@ -1946,7 +1949,8 @@
           "prop": "hat3",
           "kind": "hat-green",
           "at": "gb_30_23",
-          "dy": -3
+          "dx": -2,
+          "up": 16
         },
         {
           "cmd": "pose",

@@ -622,11 +622,15 @@ export class HeartEventScene extends Phaser.Scene {
       cmd: "put",
       prop: "doorstop",
       kind: "doorstop",
-      xy: [p.x, p.y],
+      xy: [p.x - 10, p.y], // west of the door case's post
     });
   }
 
   // ---- Props (note 144) ------------------------------------------------------
+
+  private season(): string {
+    return dateOf(this.state.day.clock.day).season;
+  }
 
   private put(c: Extract<Cmd, { cmd: "put" }>): void {
     const def = PROP_KINDS[c.kind];

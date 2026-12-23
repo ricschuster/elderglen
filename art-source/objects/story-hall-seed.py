@@ -80,11 +80,13 @@ def jar(filling):
     ]
 
 
-PEGS = [(0, 2, "h" * 56), (0, 3, "h" + "m" * 54 + "h"), (0, 4, "h" + "j" * 54 + "h"), (0, 5, "h" * 56)]
+# The peg rail stands on two uprights, its pegs up; the bent iron nail is driven in its end.
+PEGS = [(1, 4, "k" * 62), (1, 5, "k" + "m" * 60 + "k"), (1, 6, "k" + "j" * 60 + "k"), (1, 7, "k" * 62)]
 for n in range(11):
-    PEGS += [(3 + n * 5, 6, "hoh"), (3 + n * 5, 7, "hoh"), (3 + n * 5, 8, "hnh"), (4 + n * 5, 9, "h")]
-# The bent nail, iron, apart from the last peg with bare wall round it.
-PEGS += [(64, 5, "k"), (64, 6, "kS"), (61, 7, "kkkk"), (62, 8, "ttt")]
+    PEGS += [(3 + n * 5, 0, "kk"), (3 + n * 5, 1, "kok"), (3 + n * 5, 2, "kok"), (3 + n * 5, 3, "knk")]
+for x in (3, 58):
+    PEGS += [(x, y, "kmjk") for y in range(8, 18)] + [(x - 3, 18, "kmmmmmmmk"), (x - 3, 19, "k" * 9)]
+PEGS += [(62, 0, "kkk"), (61, 1, "kLSk"), (60, 2, "kLk"), (60, 3, "kLk"), (60, 4, "kl")]
 
 PROPS = {
     # The doorstop is the crown stone: a wedge, broad at the top, narrow at the foot.
@@ -158,7 +160,7 @@ PROPS = {
                    + [(x, 6, "kk") for x in (7, 34, 61)]),
     "hooks": lines(64, 8, [(0, 0, "k" * 64), (0, 1, "k" + "n" * 62 + "k"), (0, 2, "k" + "j" * 62 + "k"),
                            (0, 3, "k" * 64)]
-                   + [(3 + n * 7, y, run) for n in range(9) for y, run in ((4, " M"), (5, " L"), (6, "M L"), (7, "lLl"))]),
+                   + [(3 + n * 7, y, run) for n in range(9) for y, run in ((3, "kLk"), (4, " L "), (5, " L "), (6, "L L"), (7, "lLl"))]),
     "apron": [
         "..r....r..",
         "..r....r..",
@@ -195,8 +197,25 @@ PROPS = {
         "kk.kkk..............",
     ],
     "chain": [
-        "kLk", "L.l", "klk", ".L.", "kLk", "L.l", "klk", ".L.", "kLk", "L.l", "klk", ".L.",
-        "kLk", "L.l", "klk", ".L.", "kLk", "l.l", "kkk",
+        ".LLL.",
+        "L...l",
+        "L...l",
+        ".lll.",
+        "..L..",
+        "..l..",
+        ".LLL.",
+        "L...l",
+        "L...l",
+        ".lll.",
+        "..L..",
+        "..l..",
+        ".LLL.",
+        "L...l",
+        ".lll.",
+        ".YYY.",
+        "Y...X",
+        "Y...X",
+        ".XXX.",
     ],
     "rivermarks": [
         "kkkkkkkkk",
@@ -225,30 +244,31 @@ PROPS = {
         "kkkkkkkkk",
     ],
     "bellows": [
-        "kkk.............",
-        "kppkkk..........",
-        ".kkppppkkk......",
-        "..kmkkkpppkk....",
-        "..kmhmhkkkppkk..",
-        "..kmhmhmhmhkkkkk",
-        "..kmhmhmhmhkkLLk",
-        "..kmhmhkkknnkk..",
-        "..kmkkknnnkk....",
-        ".kknnnnkkk......",
-        "knnkkk..........",
-        "kkk.............",
+        "kk..............",
+        "kqkk............",
+        ".kkqkkkk........",
+        "...kppppkkk.....",
+        "..kppqqpppnkk...",
+        "..kpqppppppnnkkk",
+        "..kpppppppnnkLLk",
+        "..knnnnnnnnkkkkk",
+        "..khththhthk....",
+        "...kkkkkkkk.....",
+        ".kkmkk..........",
+        "kmkk............",
+        "kk..............",
     ],
     "soot": [
-        "....kk....tt..",
-        "...kkkkt.tkkt.",
-        ".ttkkkkkkkkkk.",
-        "tkkkkkkkkkkkkt",
-        "kkkkkkkkkkkkk.",
-        ".tkkkkkkkkkkt.",
-        "..kkkkkkkkkkkt",
-        ".t.tkkkkkkt...",
-        "......tkk..t..",
-        "..t..........t",
+        "....sss.......",
+        "..ssKKKs..ss..",
+        ".sKKkkKKssKKs.",
+        ".KKkkkkKKKkkKs",
+        "sKkkkkkkkkkkkK",
+        "KKkkkkkkkkkkKK",
+        ".KkkkKkkkkkKK.",
+        "..KKKKKkkKKK..",
+        ".s....KKK...s.",
+        ".........s....",
     ],
     "fire": [
         "...........V..........",
@@ -280,13 +300,13 @@ PROPS = {
         "kkkkkkk",
     ],
     "paper": [
-        ".kkkkkkk.",
-        "kEkFFFkEk",
-        "kDkFuFkDk",
-        "kDkuFukDk",
-        "kDkFuFkDk",
-        "kCkEEEkCk",
-        ".kkkkkkk.",
+        "kkkkkkkk.",
+        "kFFFFFFEk",
+        "kFuuuuFEk",
+        "kFFFFFFEk",
+        "kFuuuFFkk",
+        "kFFFFFkDk",
+        "kkkkkkkk.",
     ],
     "pencil": [
         "kkkkkkk..",
@@ -294,7 +314,7 @@ PROPS = {
         "kR3333DEk",
         "kkkkkkkk.",
     ],
-    "pegs": lines(66, 10, PEGS),
+    "pegs": lines(67, 20, PEGS),
     "hat-red": hat("r", "R", "P"),
     "hat-blue": ["...kkkkk...", "..kccbbbk..", "..kbbbbak..", "..k11111k..", ".kkbbbbakk.", "kcccbbbbaak", ".kkkkkkkkk."],
     "hat-green": hat("x", "y", "z"),
@@ -357,8 +377,9 @@ if __name__ == "__main__":
         px.write_indexed(pic(rows), os.path.join(HERE, f"story-{name}.png"))
     plate = pic(PROPS["plate"])
     table = np.zeros((22, 386), np.uint8)
+    # The far row lies on the table's far edge, not on the bench behind it.
     for i in range(14):
-        for y in (0, 17):
+        for y in (10, 17):
             table[y : y + plate.shape[0], i * 29 : i * 29 + plate.shape[1]] = plate
     px.write_indexed(table, os.path.join(HERE, "story-plates.png"))
     print("wrote", len(PROPS) + 1, "hall props")
