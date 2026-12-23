@@ -6,7 +6,7 @@
 import { barnBlocks, coopBlocks, siloBlocks, stableBlocks } from "./animals";
 import { farmTypeById } from "./farmtypes";
 import type { FarmMap } from "./map";
-import { pondBlocks } from "./pond";
+import { pondRects } from "./pondsite";
 import type { GameState } from "./save";
 import { treeTiles } from "./trees";
 
@@ -20,11 +20,15 @@ const SIDES = [
 /** Tiles no one walks through: walls and water, buildings, and every tree as if grown. */
 function solidTiles(g: GameState, map: FarmMap, mapId: string): Uint8Array {
   const solid = new Uint8Array(map.width * map.height);
-  const shut = [coopBlocks, barnBlocks, siloBlocks, stableBlocks, pondBlocks];
+  const ponds = pondRects(g, mapId);
+  const built = [coopBlocks, barnBlocks, siloBlocks, stableBlocks];
+  const shut = (x: number, y: number) =>
+    map.isBlocked(x, y) ||
+    built.some((blocks) => blocks(g, mapId, x, y)) ||
+    ponds.some((r) => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h);
   for (let y = 0; y < map.height; y++)
     for (let x = 0; x < map.width; x++)
-      if (map.isBlocked(x, y) || shut.some((f) => f(g, mapId, x, y)))
-        solid[y * map.width + x] = 1;
+      if (shut(x, y)) solid[y * map.width + x] = 1;
   const block = (x: number, y: number) => {
     solid[y * map.width + x] = 1;
   };
