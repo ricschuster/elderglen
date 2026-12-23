@@ -541,6 +541,31 @@ export const PROP_KINDS: Record<string, Kind> = {
       [WOOD_L, 2, 13, 1, 5],
     ],
   },
+  ribbon: {
+    w: 9,
+    h: 9,
+    rects: [
+      [0xc0504a, 0, 0, 4, 3],
+      [0xc0504a, 5, 0, 4, 3],
+      [0xe07868, 1, 1, 2, 1],
+      [0xe07868, 6, 1, 2, 1],
+      [0x8c3430, 3, 1, 3, 3],
+      [0xc0504a, 2, 4, 2, 5],
+      [0xc0504a, 5, 4, 2, 5],
+    ],
+  },
+  bowl: {
+    w: 11,
+    h: 7,
+    rects: [
+      [OUT, 0, 2, 11, 3],
+      [OUT, 2, 4, 7, 3],
+      [CREAM, 1, 3, 9, 1],
+      [CREAM, 3, 4, 5, 2],
+      [0xf0a050, 2, 0, 3, 3],
+      [0xf0b868, 5, 1, 4, 2],
+    ],
+  },
 };
 
 /** The texture of a prop kind, drawn the first time it is asked for. */

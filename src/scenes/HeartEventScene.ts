@@ -118,6 +118,8 @@ interface Actor {
 interface Prop {
   img: Phaser.GameObjects.Image;
   kind: string;
+  /** Raised above its foot: it stands on a counter or a table. */
+  up?: number;
   /** Who holds it, and where on them. */
   by?: { who: string; dx: number; dy: number };
 }
@@ -644,7 +646,8 @@ export class HeartEventScene extends Phaser.Scene {
       this.props.set(c.prop, p);
     }
     p.by = undefined;
-    p.img.setPosition(x, y);
+    p.up = c.up;
+    p.img.setPosition(x, y - (c.up ?? 0));
     this.sortProp(p);
     if (c.kind === "water") p.img.setScale(1, 0.05);
     if (c.kind === "fish") p.img.setAlpha(0);
@@ -652,8 +655,12 @@ export class HeartEventScene extends Phaser.Scene {
 
   private sortProp(p: Prop): void {
     const def = PROP_KINDS[p.kind]!;
-    const foot = p.img.y + p.img.displayHeight * (1 - p.img.originY);
-    p.img.setDepth(def.flat ? DEPTH.decal + 0.6 : sortDepth(foot + 1));
+    const up = p.up ?? 0;
+    const foot = p.img.y + p.img.displayHeight * (1 - p.img.originY) + up;
+    // On a counter it is drawn over it, and still behind whoever stands in front.
+    p.img.setDepth(
+      def.flat ? DEPTH.decal + 0.6 : sortDepth(foot + (up > 0 ? 5 : 1)),
+    );
   }
 
   /** Held things go where their holder goes. */
@@ -673,6 +680,7 @@ export class HeartEventScene extends Phaser.Scene {
     const p = this.props.get(c.prop);
     if (!p) return next();
     p.by = undefined;
+    p.up = undefined;
     this.tweens.killTweensOf(p.img);
     const dx = c.dx ?? 0;
     const dy = c.dy ?? 0;

@@ -108,6 +108,8 @@ export type StoryCmd =
       xy?: [number, number];
       dx?: number;
       dy?: number;
+      /** Stands on a counter or a table: raised by this, sorted from its foot. */
+      up?: number;
     }
   /** Move a prop along a path, or straight to a mark or a person. */
   | {
