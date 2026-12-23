@@ -2,6 +2,14 @@
 // same calls as the scene (actions, shop, hall, bin, sleep), and `Walker`
 // charges the game minutes for walking and key presses.
 import { maps } from "../../src/content/maps";
+import { BRIDGE_MAP } from "../../src/core/bridge";
+import {
+  dueStoryScene,
+  finishStory,
+  noteRooms,
+  scenePlayed,
+  VISIT_SCENE,
+} from "../../src/core/storyscenes";
 import { dateOf, DAYS_PER_SEASON } from "../../src/core/calendar";
 import {
   clearTwig,
@@ -60,6 +68,7 @@ import {
   sellMultiplier,
 } from "../../src/core/professions";
 import { buy as shopBuy, seedStock } from "../../src/core/shop";
+import { buyPriceOn } from "../../src/core/yeartwo";
 import {
   incomeBucket,
   Ledger,
@@ -157,7 +166,7 @@ import {
   houseOrderProblem,
   houseOrderUpgrade,
 } from "../../src/core/house";
-import { buyFurniture, dailyStock } from "../../src/core/furniture";
+import { buyFurniture } from "../../src/core/furniture";
 import { openLetter } from "../../src/core/mail";
 import { tasteOf } from "../../src/core/friendship";
 import { DYE_INPUTS } from "../../src/core/artisan";
@@ -197,6 +206,15 @@ const ORCHARD_RESERVE = Number(
 /** Gold the bot holds before it builds a sprinkler (the bars cost about 400g of ore and coal). */
 const SPRINKLER_MONEY = 600;
 
+/** Slots the bot wants free before a fishing trip: each quality of each fish is its own stack. */
+const FREE_FOR_FISH = 8;
+
+/** Ore and coal the bot keeps for the furnace; the rest goes in the bin. */
+const ORE_KEPT = 200;
+
+/** Sprinklers the bot stops at (about 80 watered tiles and up). */
+const SPRINKLER_CAP = 20;
+
 /** Machines the bot sets down on the farm as soon as it has crafted them. */
 const MACHINES_TO_RUN = [
   "preserves-jar",
@@ -234,11 +252,16 @@ const silverShare = (level: number) =>
 let ledger: Ledger | undefined;
 let boughtInTask = 0;
 
+/** The day of the run in play, for the prices of the day. */
+let today = 1;
+
 /** The shop's buy, with the price booked to a sink by item (money bookkeeping only). */
 function buy(...args: Parameters<typeof shopBuy>): ReturnType<typeof shopBuy> {
   const wallet = args[1];
   const before = wallet.money;
-  const ok = shopBuy(...args);
+  const [inv, , id, n] = args;
+  // Raw goods cost more from year two (note 112), as at the counter.
+  const ok = shopBuy(inv, wallet, id, n, buyPriceOn(id, today));
   const paid = before - wallet.money;
   if (ledger && paid > 0) {
     ledger.pay(purchaseSink(args[2]), paid);
@@ -314,17 +337,18 @@ export function playGame(
     bites: bot.bites,
     landedFish: bot.landedFish,
   };
-  while (g.day.clock.day <= maxDay && !playedDone(g)) {
+  // The game goes on past the hall until the story after it has played (note 144).
+  while (
+    g.day.clock.day <= maxDay &&
+    !(playedDone(g) && scenePlayed(g, VISIT_SCENE))
+  ) {
     const day = g.day.clock.day;
     bot.playDay();
     onDay?.(g);
     for (const b of g.hall.bundles)
       if (g.hall.complete(b.id) && !(b.id in result.bundleDays))
         result.bundleDays[b.id] = day;
-    if (playedDone(g)) {
-      result.allDay = day;
-      break;
-    }
+    if (playedDone(g)) result.allDay ??= day;
     result.sprinklers = g.sprinklers.count;
     if (g.sprinklers.count > 0 && result.firstSprinklerDay === 0)
       result.firstSprinklerDay = day;
@@ -351,8 +375,18 @@ function playedDone(g: GameState): boolean {
   );
 }
 
-/** The Last Seat's goods are gathered once this many bundles of the other rooms are left. */
-const PREP_LEFT = 8;
+/**
+ * A player sees a room's lists only once it opens. `SIM_FOREKNOWN=1` lets the bot
+ * know the Last Seat's from the start of fall, as a player on a second game would.
+ */
+const FOREKNOWN_DAY =
+  (
+    globalThis as unknown as {
+      process: { env: Record<string, string | undefined> };
+    }
+  ).process.env.SIM_FOREKNOWN === "1"
+    ? 57
+    : Infinity;
 
 /** Farthest an orchard tree goes from the house door, in tiles, so it stays reachable through the wild growth. */
 const ORCHARD_REACH = 30;
@@ -393,6 +427,20 @@ const FRIENDS = ["hattie"];
 
 /** The metal a slot that takes any bar is filled with: the cheapest. */
 const PREFERRED: Record<string, string> = { "any-bar": "copper-bar" };
+
+/** Bundle rewards the bot has no use for. A player would put these in a chest or place them. */
+const UNUSED_REWARDS = [
+  "glow-ring",
+  "small-glow-ring",
+  "magnet-ring",
+  "glint-lure",
+  "warp-totem-beach",
+  "green-glass-lantern",
+  "coop-heater",
+  "charcoal-kiln",
+  "seed-maker",
+  "keg",
+];
 
 /** Machines and gear the bot keeps out of the bin. */
 const HOLD = new Set<string>([
@@ -476,6 +524,7 @@ class Bot {
     this.playing = this.random() < this.p.playChance;
     if (!this.playing) return;
     this.daysPlayed++;
+    today = this.day;
     this.chooseProfessions();
     const g = this.g;
     this.refreshPlans();
@@ -495,6 +544,7 @@ class Bot {
     // A dawn fish bites only before 8 am, so that trip comes before the chores.
     if (this.p.keepsForHall && this.dawnNeeds().size > 0)
       t("fish", () => this.fishTrips(true));
+    t("paths", () => this.openPaths());
     t("harvest", () => this.harvestRipe());
     t("pack", () => this.packManage());
     t("sprinklers", () => {
@@ -531,6 +581,7 @@ class Bot {
       if (this.dueFor(this.p.hallEvery)) this.visitHall();
     });
     if (this.p.keepsForHall) t("furnace", () => this.tendFurnace());
+    t("story", () => this.watchStory());
     t("tidy", () => {
       this.tidyTrees();
       this.buildSilo();
@@ -540,6 +591,23 @@ class Bot {
     // The last day of a season: sweep the fields again before bed, since anything left withers.
     if (dateOf(this.day).dayOfSeason === DAYS_PER_SEASON)
       t("harvest", () => this.harvestRipe());
+  }
+
+  /**
+   * The story scenes that are due (note 144), as FarmScene starts them on
+   * entering a map: the hall's room scenes, the bridge on a sunny day, and the
+   * visit on the farm. The player goes where the scene is.
+   */
+  private watchStory(): void {
+    const g = this.g;
+    noteRooms(g);
+    for (const map of ["hall", BRIDGE_MAP, "farm"]) {
+      if (this.lateNight || !dueStoryScene(g, map)) continue;
+      if (!this.walker.tryEnter(map)) continue;
+      const scene = dueStoryScene(g, map);
+      if (scene) finishStory(g, scene.id);
+    }
+    this.walker.go("farm");
   }
 
   private dueFor(every: number): boolean {
@@ -786,6 +854,24 @@ class Bot {
         this.act(t, () => cutGrass(g, t.x, t.y, this.random));
   }
 
+  /** Fell the trees that have grown a way off the farm shut, as any player would. */
+  private openPaths(): void {
+    const g = this.g;
+    this.walker.go("farm");
+    if (this.walker.mapId !== "farm") return;
+    const skip = new Set<string>();
+    for (
+      let n = 0;
+      n < 40 && !this.lateNight && g.day.energy.current > 10;
+      n++
+    ) {
+      const t = this.walker.treeInTheWay(skip);
+      if (!t) return;
+      if (!this.act(t, () => chop(g, t.x, t.y, this.random)))
+        skip.add(`${t.x},${t.y}`);
+    }
+  }
+
   /** Cut a few of the nearest young trees each day, so the farm is not grown over and the doors stay open. */
   private tidyTrees(): void {
     const g = this.g;
@@ -850,6 +936,18 @@ class Bot {
     })).filter((b) => b.n > 0);
   }
 
+  /** Bars still missing for a machine the hall's goods need. */
+  private machineBars(): { bar: (typeof BARS)[number]; n: number }[] {
+    const need = new Map<string, number>();
+    for (const id of this.machineGaps())
+      for (const i of recipeById(id)?.ingredients ?? [])
+        need.set(i.item, (need.get(i.item) ?? 0) + i.count);
+    return BARS.map((bar) => ({
+      bar,
+      n: (need.get(bar.id) ?? 0) - this.g.inventory.count(bar.id),
+    })).filter((o) => o.n > 0);
+  }
+
   /** Collect a done bar, shop for ore and coal, and start the next bar. */
   private tendFurnace(): void {
     const g = this.g;
@@ -886,16 +984,21 @@ class Bot {
     // Every other day, so the Smith's bars are not starved by a sprinkler a day for weeks.
     // The Smith's own bars go first, the slowest bar first (gold 300 minutes), so sprinkler bars do not starve it.
     const hallFirst = BARS.some((b) => this.smithsLack(b.id) > 0);
-    const owed = hallFirst
-      ? this.barsOwed().sort(
-          (a, b) =>
-            Number(this.smithsLack(b.bar.id) > 0) -
-              Number(this.smithsLack(a.bar.id) > 0) ||
-            b.bar.minutes - a.bar.minutes,
-        )
-      : forSprinklers.length > 0 && this.day % 2 === 0
-        ? forSprinklers
-        : this.barsOwed();
+    // A machine the hall's goods hang on comes before both: without the oil
+    // maker's gold bar there is never any oil.
+    const forMachines = this.machineBars();
+    const owed = forMachines.length
+      ? forMachines
+      : hallFirst
+        ? this.barsOwed().sort(
+            (a, b) =>
+              Number(this.smithsLack(b.bar.id) > 0) -
+                Number(this.smithsLack(a.bar.id) > 0) ||
+              b.bar.minutes - a.bar.minutes,
+          )
+        : forSprinklers.length > 0 && this.day % 2 === 0
+          ? forSprinklers
+          : this.barsOwed();
     if (g.furnace.job || owed.length > 0) {
       if (!this.walker.goToService("farm", "furnace")) return;
       collect(g);
@@ -952,12 +1055,10 @@ class Bot {
     const key = `${this.day}:${this.handIns}`;
     if (this.wantsCache?.key === key) return this.wantsCache.wants;
     const out: Want[] = [];
-    const prep = this.lastSeatPrep();
     for (const b of this.g.hall.bundles) {
       if (UNPLAYED_BUNDLES.includes(b.id) || this.g.hall.complete(b.id))
         continue;
-      // The Last Seat's bulk goods are only gathered once the rest is nearly done.
-      if (b.room === LAST_ROOM && !prep) continue;
+      if (!this.listKnown(b.room)) continue;
       const bulk = b.items.some((i) => i.count > 1);
       const goods = bulk ? b.items.slice(0, b.required) : b.items;
       for (const i of goods)
@@ -979,13 +1080,12 @@ class Bot {
     return out;
   }
 
-  /** True once the bot should start on the Last Seat's goods: the other rooms are nearly done (a player stocks up while the last bundles wait on a season). */
-  private lastSeatPrep(): boolean {
-    if (!this.p.plansWholeHall) return false;
-    const left = BUNDLES.filter(
-      (b) => b.room !== LAST_ROOM && !this.g.hall.complete(b.id),
-    ).length;
-    return left <= PREP_LEFT;
+  /** True when the player has a bundle's list: its room is open, or it is known beforehand. */
+  private listKnown(room: string): boolean {
+    if (this.g.hall.roomOpen(room)) return true;
+    return (
+      room === LAST_ROOM && this.p.plansWholeHall && this.day >= FOREKNOWN_DAY
+    );
   }
 
   /** Stacks in the backpack, as stack id and count. */
@@ -1074,7 +1174,7 @@ class Bot {
       return !!r && known(g, r);
     };
     if (
-      (this.owes("jam") || this.owes("pickles")) &&
+      (this.owes("jam") || this.owes("pickles") || this.preservesShort() > 0) &&
       missing("preserves-jar") &&
       open("preserves-jar")
     )
@@ -1085,8 +1185,13 @@ class Bot {
       open("bee-house")
     )
       gaps.push("bee-house");
-    if (this.unmetOf("oil") > 0 && missing("oil-maker") && open("oil-maker"))
-      gaps.push("oil-maker");
+    for (const [good, machine] of [
+      ["oil", "oil-maker"],
+      ["cloth", "loom"],
+      ["cheese", "cheese-press"],
+    ] as const)
+      if (this.unmetOf(good) > 0 && missing(machine) && open(machine))
+        gaps.push(machine);
     return gaps;
   }
 
@@ -1135,6 +1240,14 @@ class Bot {
     const g = this.g;
     if (this.lateNight || this.day < 3) return;
     const held = (id: string) => g.inventory.count(id);
+    // Enough is enough: past this the furnace's bars belong to the hall.
+    if (
+      g.sprinklers.count + held("sprinkler") + held("quality-sprinkler") >=
+      SPRINKLER_CAP
+    ) {
+      this.sprinklerQueue = [];
+      return;
+    }
     // Build what the pack's materials allow; a built one leaves the queue.
     this.sprinklerQueue = this.sprinklerQueue.filter((id) => {
       const r = recipeById(id);
@@ -1260,7 +1373,7 @@ class Bot {
   private machineSpot(): Spot | undefined {
     const g = this.g;
     const map = maps.get(START.map);
-    return this.freeSoil(map, 60).find(
+    return this.freeSoil(map, 600).find(
       (s) =>
         isClear(g, map, s.x, s.y) &&
         !g.weeds.at(s.x, s.y) &&
@@ -1314,14 +1427,21 @@ class Bot {
     for (const m of this.placedOf("preserves-jar")) {
       if (jobDone(g, m)) this.act(m, () => collectMachine(g, m.x, m.y));
       if (m.job) continue;
+      const feast = this.preservesShort() > 0;
       const want = this.owes("jam")
         ? "fruit"
         : this.owes("pickles")
           ? "vegetable"
           : undefined;
-      const stack =
-        want &&
-        this.stacks().find((s) => produceOf(splitQuality(s.id).base) === want);
+      // The feast takes either kind, made from whatever no slot is waiting for.
+      const stack = want
+        ? this.stacks().find((s) => produceOf(splitQuality(s.id).base) === want)
+        : feast
+          ? this.stacks().find((s) => {
+              const base = splitQuality(s.id).base;
+              return !!produceOf(base) && s.count > this.owedOf(base);
+            })
+          : undefined;
       if (stack)
         this.act(m, () => loadMachine(g, m.x, m.y, stack.id, this.random));
     }
@@ -1331,6 +1451,13 @@ class Bot {
     for (const t of [...g.fruitTrees.each()])
       if (g.fruitTrees.ripe(t.x, t.y))
         this.act(t, () => pickFruit(g, t.x, t.y));
+  }
+
+  /** Jars of jam or pickles still to make for the slots that take either. */
+  private preservesShort(): number {
+    let brewing = 0;
+    for (const m of this.placedOf("preserves-jar")) if (m.job) brewing++;
+    return Math.max(this.unmetOf("jam") - brewing, 0);
   }
 
   /** The cheese press, loom, oil maker and dye vat: collect a finished batch, load the next if the hall still wants its goods. */
@@ -1467,7 +1594,7 @@ class Bot {
     const g = this.g;
     let need = 0;
     for (const b of g.hall.bundles) {
-      if (g.hall.complete(b.id)) continue;
+      if (g.hall.complete(b.id) || !this.listKnown(b.room)) continue;
       for (const i of b.items)
         if (i.id === "wool" || i.id === "cloth")
           need += Math.max(i.count - g.hall.have(b.id, i.id), 0);
@@ -1670,8 +1797,7 @@ class Bot {
         done = houseOrderUpgrade(g);
       }
     } else if (animalProblem(g, step.species) === undefined) {
-      const home = SPECIES[step.species].building;
-      if (!this.walker.goToService(home, "bench-0")) return;
+      if (!this.walker.goToService("forest-farmstead", "keeper")) return;
       done = buyAnimal(g, step.species, "") !== undefined;
     }
     this.walker.go("farm");
@@ -1802,6 +1928,9 @@ class Bot {
       );
       if (!plan) return;
       this.stockTackle();
+      // A full pack loses the catch: empty it into the bin before setting out.
+      if (g.inventory.size - this.stacks().length < FREE_FOR_FISH)
+        this.shipSurplus();
       const rodId = this.rodInHand();
       if (!rodId) return;
       const rod = rodById(rodId)!;
@@ -1994,6 +2123,10 @@ class Bot {
       for (const r of RODS)
         if (r.id !== held && g.inventory.count(r.id) > 0)
           g.inventory.remove(r.id, g.inventory.count(r.id));
+    // Rewards the plan never uses take a slot each: a player bins them.
+    for (const id of UNUSED_REWARDS)
+      if (g.inventory.count(id) > 0)
+        g.inventory.remove(id, g.inventory.count(id));
     // Seeds the plan has no use for take a slot each: a player bins them.
     const planned = new Set(this.cropPlan().map((c) => seedId(c)));
     for (const sl of this.stacks()) {
@@ -2071,26 +2204,28 @@ class Bot {
     this.refreshPlans();
   }
 
-  /** The carpenter's daily stock may hold a standing lamp; hay for the Fodder bundle is bought once the grain and roots are in hand. */
+  /** Standing lamps are always sold at the general store's furniture corner; hay for the Fodder bundle is bought once the grain and roots are in hand. */
   private carpenterErrands(): void {
     const g = this.g;
     if (!this.p.plansWholeHall || this.lateNight) return;
     const lampsShort = this.shortOf("oil-lamp");
     const hayShort = this.shortOf("hay");
-    const lampToday =
+    if (
       lampsShort > 0 &&
       g.money > 1000 &&
-      dailyStock(this.day).some((f) => f.id === "oil-lamp");
+      this.walker.goToService("general-store", "furn-stand")
+    ) {
+      for (let n = 0; n < lampsShort; n++)
+        if (!buyFurniture(g, "oil-lamp")) break;
+      this.walker.go("farm");
+    }
     const fodderReady =
       hayShort > 0 &&
       g.money > hayShort * 50 + 500 &&
       this.unmet().every((w) => w.bundle !== "fodder" || w.item === "hay");
-    if (!lampToday && !fodderReady) return;
+    if (!fodderReady) return;
     if (!this.walker.goToService("sawmill", "carpenter")) return;
-    if (lampToday)
-      for (let n = 0; n < lampsShort; n++)
-        if (!buyFurniture(g, "oil-lamp")) break;
-    if (fodderReady) buyHay(g, hayShort);
+    buyHay(g, hayShort);
     this.walker.go("farm");
   }
 
@@ -2166,7 +2301,7 @@ class Bot {
     const cash = this.p.cashCrop;
     if (cash && fits(cash)) targets.set(cash, this.p.cashPlots);
     if (this.p.savingPlots > 0 && this.plannedStep()) {
-      const stock = new Set(seedStock(season));
+      const stock = new Set(seedStock(season, this.day));
       const best = cashCropFor(season, left, (seed) => stock.has(seed));
       if (best)
         targets.set(best, (targets.get(best) ?? 0) + this.p.savingPlots);
@@ -2278,7 +2413,7 @@ class Bot {
     if (this.lateNight) return;
     if (plan.length === 0 && this.g.bin.isEmpty) return;
     if (!this.walker.goToService("general-store", "shop")) return;
-    const stock = new Set(seedStock(dateOf(this.day).season));
+    const stock = new Set(seedStock(dateOf(this.day).season, this.day));
     for (const crop of plan) {
       const seed = seedId(crop);
       if (!stock.has(seed)) continue;
@@ -2309,12 +2444,16 @@ class Bot {
       const def = itemById(base);
       if (!def || base.endsWith("-seed") || QUALITIES.indexOf(quality) < 0)
         continue;
-      // Ore and coal wait for the furnace while bars are owed.
+      // Ore and coal wait for the furnace while bars are owed, but only so much:
+      // mining for stone piles them up until the pack has no free slot.
       if (
         (!this.g.hall.complete("smiths") || this.barsOwed().length > 0) &&
         (base === COAL || ORES.some((o) => o.id === base))
-      )
+      ) {
+        const spare = this.g.inventory.count(s.id) - ORE_KEPT;
+        if (spare > 0) lines.push({ id: s.id, n: Math.min(spare, s.count) });
         continue;
+      }
       // A machine in the pack waits to be put down, and the fishing gear is kept.
       if (HOLD.has(base)) continue;
       // Hold one unit for each open slot this stack could fill.

@@ -61,6 +61,8 @@ errors. The game's weather and forage are random, so reruns differ.
 `node scripts/playtest/menu-fit.mjs` opens every tab of the menu and every list screen at three desktop sizes and one
 tablet size, scrolls each list to its end, and fails when texts, rows or buttons overlap or leave the frame. `ONLY=hats` runs
 the screens with that in their name.
+`SAVE_FILE=<file> node scripts/playtest/finish.mjs` loads a save that `npm run sim:finish` wrote on the day its Last Seat
+was done (`SIM_SAVE=<file>`) and plays the ending from it (note 143 F1). It needs that file, so `all.mjs` leaves it out.
 `node scripts/playtest/all.mjs [name ...]` runs every playtest that can pass or fail, one after the other, and prints a
 summary (the ring 1 proof, note 143 block F). It takes hours; name some to run only those.
 

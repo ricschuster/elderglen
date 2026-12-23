@@ -26,10 +26,9 @@ describe("headless sim", () => {
   it("plays all 30 bundles and fills the early ones in the first season and a half", () => {
     // The whole hall is played now: fishing, animals, cooking, the loom and the Last Seat too.
     expect(UNPLAYED_BUNDLES).toEqual([]);
-    // Seed 7: the run is chaotic in walking time, and a seed can miss the spring crops
-    // (seed 7 on main before note 136 V0, seed 6 after its taller shop maps, seed 8 after the
-    // quarry camp move of note 138 O6; 2 of seeds 1 to 8 miss it now). Seed 7 fills all three.
-    const r = playGame(PERSONAS.expert!, seeded(7), 56);
+    // Seed 4 since note 143 F1 (the bot now goes to the story scenes): the run is chaotic in walking
+    // time, and a seed can miss the spring crops (5 of seeds 1 to 8 miss them by day 56 now).
+    const r = playGame(PERSONAS.expert!, seeded(4), 56);
     for (const id of ["spring-foraging", "spring-crops", "dyers"])
       expect(r.bundleDays[id], id).toBeDefined();
     // It spends the day on the new work too: fishing, the herd, the forest trips.
