@@ -569,7 +569,7 @@ export class HeartEventScene extends Phaser.Scene {
       this.event.scene.find((c) => c.cmd === "place" && c.who === "player") ??
       this.event.scene.find((c) => c.cmd === "place");
     const at = first?.cmd === "place" ? this.markPoint(first.mark) : undefined;
-    if (at) cam.centerOn(at.x, at.y + (this.story ? 20 : 0));
+    if (at) cam.centerOn(at.x, at.y + this.low());
   }
 
   /** Size the stage camera to the window, and keep the map within its bounds. */
@@ -902,15 +902,19 @@ export class HeartEventScene extends Phaser.Scene {
 
   /** Where the camera goes for a pan or a snap: a person on the stage, else a mark. */
   private panTarget(name: string): { x: number; y: number } | undefined {
-    // A story scene looks a little low, so the talk box does not cover the people.
-    const low = this.story ? 20 : 0;
+    const low = this.low();
     const a = this.actors.get(name);
     if (a?.box.visible) return { x: a.box.x, y: a.box.y - 8 + low };
     const p = this.story ? this.pointOf(name) : undefined;
     if (p) return { x: p.x, y: p.y + low };
-    return this.json && markTile(this.json, name)
-      ? this.markPoint(name)
-      : undefined;
+    if (!this.json || !markTile(this.json, name)) return undefined;
+    const m = this.markPoint(name);
+    return { x: m.x, y: m.y + low };
+  }
+
+  /** The camera aims this far below its target, so the talk box does not cover the people. */
+  private low(): number {
+    return this.story ? 20 : 40;
   }
 
   private actor(who: string): Actor {
