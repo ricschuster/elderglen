@@ -13,7 +13,7 @@ import { tileKey } from "./tilekey";
  * when filed, handed back if cancelled) and takes effect the next morning
  * unless the player cancels before the day ends (Stardew: until the office
  * closes). Friendship stays at the old hearts: no anger, no reset (ours, not
- * Stardew's). The text is placeholder.
+ * Stardew's).
  */
 
 /** The chest that holds the spouse room's furniture and chests after a divorce (note 85). */
@@ -155,11 +155,11 @@ export function divorceMorning(g: GameState): DivorceNews | undefined {
   };
 }
 
-/** Report lines for the morning (placeholder text). */
+/** Report lines for the morning. */
 export function divorceReportLines(n: DivorceNews | undefined): string[] {
   if (!n) return [];
   return [
-    `PLACEHOLDER TEXT: the ledger is closed. ${n.name} has moved back to their own home, and bears you no ill will.`,
+    `The two ledgers are two again. ${n.name} has gone back to their own home, and is still your friend.`,
     ...(n.children > 0 ? [childDivorceLine(n.name)] : []),
   ];
 }

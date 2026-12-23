@@ -503,8 +503,7 @@ function postGift(
     id: `${e.id}-gift`,
     sender: villagerById(e.villager)?.name ?? e.villager,
     title: "Left behind",
-    // PLACEHOLDER TEXT, no voice sheet yet.
-    body: "PLACEHOLDER TEXT. Your pack was full, so this comes by post.",
+    body: "Your pack was full when I gave you this, so it has come by post instead. It is yours. Mind you find a pocket for it.",
     trigger: { kind: "first-achievement" },
     attachment: { items: [{ id, count }] },
   };

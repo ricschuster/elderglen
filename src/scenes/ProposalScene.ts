@@ -8,7 +8,7 @@ import { STATE_KEY } from "./state";
 
 /**
  * The yes or no card on the asked player's client (note 12, two-player steps). Yes sends
- * `accept-proposal`, no (or Esc) sends `decline-proposal`. Placeholder text. Untested in a browser.
+ * `accept-proposal`, no (or Esc) sends `decline-proposal`. Untested in a browser.
  */
 export class ProposalScene extends Phaser.Scene {
   private state!: GameState;
@@ -31,7 +31,10 @@ export class ProposalScene extends Phaser.Scene {
     const { message } = frame(this, "A promise token", () =>
       this.answer(false),
     );
-    message.setText(card?.text ?? "The offer is gone.");
+    message
+      .setPosition(48, 260)
+      .setWordWrapWidth(860)
+      .setText(card?.text ?? "The offer is gone.");
     this.menu = new Menu(this, {
       x: 24,
       y: 64,
