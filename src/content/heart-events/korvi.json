@@ -1,7 +1,7 @@
 {
   "lines": {
     "korvi_2_01": "You moved. Good. The last one stood there. He has the one eyebrow.",
-    "korvi_2_02": "You're the farm. You'll want tools. Everybody wants tools. Come here.",
+    "korvi_2_02": "You're the farm. You'll want tools. Come here.",
     "korvi_2_03": "Two bars. One of them's good. Which?",
     "korvi_2_ans1": "The dull one.",
     "korvi_2_ans2": "The bright one.",
@@ -36,7 +36,7 @@
     "korvi_6_03": "It came out of the fire yesterday. It'll be warm tomorrow.",
     "korvi_6_04": "Hearthsilver, and two other things. I'll not say what. You're told that on your mother's last day at the anvil.",
     "korvi_6_05": "There was an order for it once. Twelve lamps, for a road. They dug it and they sent it up.",
-    "korvi_6_06": "Good order. Clear. You knew when you were done.",
+    "korvi_6_06": "Good order. You knew when you were done.",
     "korvi_6_07": "That's thirteen. Under the cloth.",
     "korvi_6_08": "Nobody asked for it. I wanted to see if I could. I've not lit it.",
     "korvi_6_ans1": "Light it.",
@@ -79,7 +79,7 @@
     "korvi_10_07": "There's one stool in here. There always has been. It's a one stool forge.",
     "korvi_10_08": "I made another. Oak seat, iron feet.",
     "korvi_10_09": "Nobody ordered it.",
-    "korvi_10_10": "It's cut to your height. I didn't ask for a measure. I've had the practice, looking.",
+    "korvi_10_10": "It's your height. I didn't ask for a measure. I've had the practice, looking.",
     "korvi_10_11": "Sit.",
     "korvi_10_12": "You needn't say anything.",
     "korvi_10_13": "You can, though.",
@@ -113,6 +113,11 @@
           "cmd": "place",
           "who": "player",
           "mark": "at_5_14"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "right"
         },
         {
           "cmd": "pan",
@@ -210,16 +215,18 @@
           "prop": "b1",
           "kind": "pencil",
           "at": "centre",
-          "dx": 93,
-          "dy": -25
+          "dx": 98,
+          "dy": -16,
+          "up": 25
         },
         {
           "cmd": "put",
           "prop": "b2",
           "kind": "spoon",
           "at": "centre",
-          "dx": 104,
-          "dy": -25
+          "dx": 110,
+          "dy": -16,
+          "up": 25
         },
         {
           "cmd": "sfx",
@@ -421,6 +428,11 @@
           "mark": "at_5_14"
         },
         {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "right"
+        },
+        {
           "cmd": "pan",
           "to": "at_13_12",
           "ms": 1
@@ -434,8 +446,9 @@
           "prop": "hinge",
           "kind": "spoon",
           "at": "centre",
-          "dx": 98,
-          "dy": -25
+          "dx": 104,
+          "dy": -16,
+          "up": 25
         },
         {
           "cmd": "walk",
@@ -744,6 +757,11 @@
           "mark": "at_5_14"
         },
         {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "up"
+        },
+        {
           "cmd": "pan",
           "to": "at_13_12",
           "ms": 1
@@ -757,8 +775,9 @@
           "prop": "cloth",
           "kind": "apron",
           "at": "centre",
-          "dx": 112,
-          "dy": -23
+          "dx": 104,
+          "dy": -16,
+          "up": 25
         },
         {
           "cmd": "walk",
@@ -956,8 +975,9 @@
           "prop": "lamp",
           "kind": "lamp",
           "at": "centre",
-          "dx": 112,
-          "dy": -23
+          "dx": 104,
+          "dy": -16,
+          "up": 25
         },
         {
           "cmd": "sfx",
@@ -1074,6 +1094,11 @@
           "cmd": "place",
           "who": "player",
           "mark": "at_5_14"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "right"
         },
         {
           "cmd": "pan",
@@ -1386,6 +1411,11 @@
           "cmd": "place",
           "who": "player",
           "mark": "at_5_14"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "up"
         },
         {
           "cmd": "pan",

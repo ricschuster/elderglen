@@ -1632,12 +1632,12 @@
         {
           "cmd": "walk",
           "who": "rundahl",
-          "path": "camp_from_82_41_to_80_42_by_82_42"
+          "path": "camp_from_82_41_to_79_43_by_82_43"
         },
         {
           "cmd": "face",
           "who": "rundahl",
-          "toward": "player"
+          "toward": "left"
         },
         {
           "cmd": "say",
@@ -1691,7 +1691,7 @@
         {
           "cmd": "walk",
           "who": "rundahl",
-          "path": "camp_from_80_42_to_82_41_by_82_42"
+          "path": "camp_from_79_43_to_82_41_by_82_43"
         },
         {
           "cmd": "pose",

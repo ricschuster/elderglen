@@ -13,7 +13,7 @@
     "dilly_2_09": "He came early. He was small, and he was cross about it.",
     "dilly_2_10": "He's not small to listen to.",
     "dilly_2_11": "He's gone to sleep.",
-    "dilly_2_12": "He doesn't do that. He doesn't do it for me.",
+    "dilly_2_12": "He doesn't do that for me.",
     "dilly_2_13": "If I take him he'll wake. So if you could stay there.",
     "dilly_2_14": "For about an hour.",
     "dilly_2_15": "That's an egg. For your trouble. It's from the Reeve. The hen. Not Cuthbert.",
@@ -27,7 +27,7 @@
     "dilly_4_05": "Oh. You're being. Yes.",
     "dilly_4_06": "You want a pencil. She licks it.",
     "dilly_4_07": "You did, though. You've gone all polite.",
-    "dilly_4_08": "I go in on Tuesdays. I do it here first, with her. She's very patient, for a hen.",
+    "dilly_4_08": "I go in on Tuesdays. I do it here first. She's very patient, for a hen.",
     "dilly_4_09": "Good morning, Odette. A sack of oats, please, and half a pound of nails, and how's Dorrie's bread?",
     "dilly_4_10": "I asked after somebody.",
     "dilly_4_11": "I asked after somebody!",
@@ -37,9 +37,9 @@
     "dilly_4_15": "She overcharges.",
     "dilly_6_01": "Jar. The white one. Inside the door, on the left. Run.",
     "dilly_6_02": "Other left!",
-    "dilly_6_03": "Good. Kneel. Hold her head up. Higher. Higher than that.",
+    "dilly_6_03": "Kneel. Hold her head up. Higher than that.",
     "dilly_6_04": "You will drink it, madam. I've not been up since four to hear your opinion.",
-    "dilly_6_05": "Now we wait. Talk to her. It doesn't matter what about. She likes prices.",
+    "dilly_6_05": "Now we wait. Talk to her. She likes prices.",
     "dilly_6_06": "There. Look at her. She's furious.",
     "dilly_6_07": "I shouted at you.",
     "dilly_6_ans1": "You did.",
@@ -54,23 +54,22 @@
     "dilly_6_15": "She's eating your sleeve.",
     "dilly_6_16": "She's better.",
     "dilly_8_01": "He goes up to the hill flock today. They all do, once they're this size.",
-    "dilly_8_02": "He should have gone weeks back. I kept finding reasons. He'd a cough. It was windy.",
-    "dilly_8_03": "One of them was you. I said, he hasn't said goodbye.",
+    "dilly_8_02": "He should have gone weeks back. He'd a cough. Then it was windy. Then I said, he's not said goodbye to you.",
     "dilly_8_ans1": "I will walk up with you.",
     "dilly_8_ans2": "I will hold the gate.",
-    "dilly_8_04": "Would you. He goes better in company.",
-    "dilly_8_05": "So do I.",
-    "dilly_8_06": "Yes. Somebody should. So it's open, if.",
-    "dilly_8_07": "If the wind gets up.",
-    "dilly_8_08": "He didn't look round.",
-    "dilly_8_09": "They shouldn't. If you've done it right, they don't.",
-    "dilly_8_10": "I took his bell off. It's a quiet one. You only hear it if he's near.",
-    "dilly_8_11": "I used to wake up when it stopped.",
-    "dilly_8_12": "You have it. I'd only listen for it.",
-    "dilly_8_13": "He's behind me.",
-    "dilly_8_14": "Has he still got the blanket on?",
-    "dilly_10_01": "I've put them in. All of them. The hens had only just come out, and they're livid.",
-    "dilly_10_02": "Because if they're here, I say it to them. And then it's been said, and you've not had it.",
+    "dilly_8_03": "Would you. He goes better in company.",
+    "dilly_8_04": "So do I.",
+    "dilly_8_05": "Yes. Somebody should. So it's open, if.",
+    "dilly_8_06": "If the wind gets up.",
+    "dilly_8_07": "He didn't look round.",
+    "dilly_8_08": "They shouldn't. If you've done it right, they don't.",
+    "dilly_8_09": "I took his bell off. It's a quiet one. You only hear it if he's near.",
+    "dilly_8_10": "I used to wake up when it stopped.",
+    "dilly_8_11": "You have it. I'd only listen for it.",
+    "dilly_8_12": "He's behind me.",
+    "dilly_8_13": "Has he still got the blanket on?",
+    "dilly_10_01": "I've put them in. All of them. The hens are livid.",
+    "dilly_10_02": "If they're here, I say it to them. Then it's been said, and you've not had it.",
     "dilly_10_ans1": "Take your time.",
     "dilly_10_ans2": "Shall I look the other way?",
     "dilly_10_03": "I've had it. I've had since breakfast.",
@@ -119,6 +118,11 @@
           "kind": "bulge",
           "at": "paddock_centre",
           "dx": 16
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "right"
         },
         {
           "cmd": "pan",
@@ -427,6 +431,11 @@
           "mark": "paddock_at_47_66"
         },
         {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "right"
+        },
+        {
           "cmd": "pan",
           "to": "paddock_at_54_65",
           "ms": 1
@@ -702,6 +711,11 @@
           "kind": "bulge",
           "at": "paddock_centre",
           "dy": 16
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "right"
         },
         {
           "cmd": "pan",
@@ -1001,6 +1015,11 @@
           "dx": 16
         },
         {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "right"
+        },
+        {
           "cmd": "pan",
           "to": "paddock_at_54_65",
           "ms": 1
@@ -1028,11 +1047,6 @@
           "cmd": "say",
           "who": "dilly",
           "line": "dilly_8_02"
-        },
-        {
-          "cmd": "say",
-          "who": "dilly",
-          "line": "dilly_8_03"
         },
         {
           "cmd": "sfx",
@@ -1064,7 +1078,7 @@
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_04"
+          "line": "dilly_8_03"
         },
         {
           "cmd": "wait",
@@ -1073,7 +1087,7 @@
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_05"
+          "line": "dilly_8_04"
         },
         {
           "cmd": "together",
@@ -1140,7 +1154,7 @@
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_06"
+          "line": "dilly_8_05"
         },
         {
           "cmd": "wait",
@@ -1149,7 +1163,7 @@
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_07"
+          "line": "dilly_8_06"
         },
         {
           "cmd": "together",
@@ -1225,7 +1239,7 @@
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_08"
+          "line": "dilly_8_07"
         },
         {
           "cmd": "wait",
@@ -1234,7 +1248,7 @@
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_09"
+          "line": "dilly_8_08"
         },
         {
           "cmd": "wait",
@@ -1253,17 +1267,17 @@
         {
           "cmd": "say",
           "who": "dilly",
+          "line": "dilly_8_09"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
           "line": "dilly_8_10"
         },
         {
           "cmd": "say",
           "who": "dilly",
           "line": "dilly_8_11"
-        },
-        {
-          "cmd": "say",
-          "who": "dilly",
-          "line": "dilly_8_12"
         },
         {
           "cmd": "give",
@@ -1302,7 +1316,7 @@
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_13"
+          "line": "dilly_8_12"
         },
         {
           "cmd": "wait",
@@ -1311,7 +1325,7 @@
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_14"
+          "line": "dilly_8_13"
         },
         {
           "cmd": "end"
@@ -1341,6 +1355,11 @@
           "cmd": "place",
           "who": "player",
           "mark": "paddock_at_47_65"
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "right"
         },
         {
           "cmd": "pan",

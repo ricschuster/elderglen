@@ -539,9 +539,8 @@
           "line": "rosmarin_2_04"
         },
         {
-          "cmd": "emote",
-          "who": "rosmarin",
-          "emote": "think"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",

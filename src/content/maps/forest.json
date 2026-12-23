@@ -16021,6 +16021,32 @@
         },
         {
           "id": 529,
+          "name": "camp_from_79_43_to_82_41_by_82_43",
+          "class": "path",
+          "type": "path",
+          "x": 1272,
+          "y": 696,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 48,
+              "y": 0
+            },
+            {
+              "x": 48,
+              "y": -32
+            }
+          ]
+        },
+        {
+          "id": 530,
           "name": "camp_from_80_39_to_82_41_by_80_40_82_40",
           "class": "path",
           "type": "path",
@@ -16050,32 +16076,6 @@
           ]
         },
         {
-          "id": 530,
-          "name": "camp_from_80_42_to_82_41_by_82_42",
-          "class": "path",
-          "type": "path",
-          "x": 1288,
-          "y": 680,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "polyline": [
-            {
-              "x": 0,
-              "y": 0
-            },
-            {
-              "x": 32,
-              "y": 0
-            },
-            {
-              "x": 32,
-              "y": -16
-            }
-          ]
-        },
-        {
           "id": 531,
           "name": "camp_from_80_43_to_77_43",
           "class": "path",
@@ -16099,7 +16099,7 @@
         },
         {
           "id": 532,
-          "name": "camp_from_82_41_to_80_42_by_82_42",
+          "name": "camp_from_82_41_to_79_43_by_82_43",
           "class": "path",
           "type": "path",
           "x": 1320,
@@ -16115,11 +16115,11 @@
             },
             {
               "x": 0,
-              "y": 16
+              "y": 32
             },
             {
-              "x": -32,
-              "y": 16
+              "x": -48,
+              "y": 32
             }
           ]
         },

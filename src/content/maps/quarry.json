@@ -23,7 +23,7 @@
   "width": 60,
   "height": 44,
   "nextlayerid": 7,
-  "nextobjectid": 133,
+  "nextobjectid": 136,
   "properties": [
     {
       "name": "placeholder",
@@ -2233,6 +2233,19 @@
         },
         {
           "id": 109,
+          "name": "bridge_at_45_25",
+          "class": "mark",
+          "type": "mark",
+          "x": 728,
+          "y": 408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 110,
           "name": "bridge_at_46_24",
           "class": "mark",
           "type": "mark",
@@ -2245,7 +2258,33 @@
           "point": true
         },
         {
-          "id": 110,
+          "id": 111,
+          "name": "bridge_at_46_25",
+          "class": "mark",
+          "type": "mark",
+          "x": 744,
+          "y": 408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 112,
+          "name": "bridge_at_47_25",
+          "class": "mark",
+          "type": "mark",
+          "x": 760,
+          "y": 408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 113,
           "name": "yard_at_23_20",
           "class": "mark",
           "type": "mark",
@@ -2258,7 +2297,7 @@
           "point": true
         },
         {
-          "id": 111,
+          "id": 114,
           "name": "yard_at_30_20",
           "class": "mark",
           "type": "mark",
@@ -2271,7 +2310,7 @@
           "point": true
         },
         {
-          "id": 112,
+          "id": 115,
           "name": "yard_at_33_20",
           "class": "mark",
           "type": "mark",
@@ -2284,7 +2323,7 @@
           "point": true
         },
         {
-          "id": 113,
+          "id": 116,
           "name": "bridge_from_37_24_to_41_24",
           "class": "path",
           "type": "path",
@@ -2306,7 +2345,7 @@
           ]
         },
         {
-          "id": 114,
+          "id": 117,
           "name": "bridge_from_38_24_to_43_24",
           "class": "path",
           "type": "path",
@@ -2328,7 +2367,7 @@
           ]
         },
         {
-          "id": 115,
+          "id": 118,
           "name": "bridge_from_41_24_to_43_24",
           "class": "path",
           "type": "path",
@@ -2350,7 +2389,7 @@
           ]
         },
         {
-          "id": 116,
+          "id": 119,
           "name": "bridge_from_43_24_to_44_24",
           "class": "path",
           "type": "path",
@@ -2372,7 +2411,7 @@
           ]
         },
         {
-          "id": 117,
+          "id": 120,
           "name": "bridge_from_43_24_to_45_24",
           "class": "path",
           "type": "path",
@@ -2394,7 +2433,7 @@
           ]
         },
         {
-          "id": 118,
+          "id": 121,
           "name": "bridge_from_43_24_to_46_24_by_43_22_46_22",
           "class": "path",
           "type": "path",
@@ -2424,7 +2463,7 @@
           ]
         },
         {
-          "id": 119,
+          "id": 122,
           "name": "bridge_from_44_24_to_45_24",
           "class": "path",
           "type": "path",
@@ -2446,7 +2485,7 @@
           ]
         },
         {
-          "id": 120,
+          "id": 123,
           "name": "bridge_from_44_24_to_48_24",
           "class": "path",
           "type": "path",
@@ -2468,7 +2507,7 @@
           ]
         },
         {
-          "id": 121,
+          "id": 124,
           "name": "bridge_from_45_24_to_46_24",
           "class": "path",
           "type": "path",
@@ -2490,7 +2529,7 @@
           ]
         },
         {
-          "id": 122,
+          "id": 125,
           "name": "bridge_from_46_24_to_44_24",
           "class": "path",
           "type": "path",
@@ -2512,7 +2551,7 @@
           ]
         },
         {
-          "id": 123,
+          "id": 126,
           "name": "bridge_from_46_24_to_47_24",
           "class": "path",
           "type": "path",
@@ -2534,7 +2573,7 @@
           ]
         },
         {
-          "id": 124,
+          "id": 127,
           "name": "bridge_from_46_24_to_48_24",
           "class": "path",
           "type": "path",
@@ -2556,7 +2595,7 @@
           ]
         },
         {
-          "id": 125,
+          "id": 128,
           "name": "bridge_from_47_24_to_44_24",
           "class": "path",
           "type": "path",
@@ -2578,7 +2617,7 @@
           ]
         },
         {
-          "id": 126,
+          "id": 129,
           "name": "bridge_from_48_24_to_46_24",
           "class": "path",
           "type": "path",
@@ -2600,7 +2639,7 @@
           ]
         },
         {
-          "id": 127,
+          "id": 130,
           "name": "yard_from_23_20_to_26_20",
           "class": "path",
           "type": "path",
@@ -2622,7 +2661,7 @@
           ]
         },
         {
-          "id": 128,
+          "id": 131,
           "name": "yard_from_23_20_to_28_20",
           "class": "path",
           "type": "path",
@@ -2644,7 +2683,7 @@
           ]
         },
         {
-          "id": 129,
+          "id": 132,
           "name": "yard_from_26_20_to_28_20",
           "class": "path",
           "type": "path",
@@ -2666,7 +2705,7 @@
           ]
         },
         {
-          "id": 130,
+          "id": 133,
           "name": "yard_from_28_20_to_29_20",
           "class": "path",
           "type": "path",
@@ -2688,7 +2727,7 @@
           ]
         },
         {
-          "id": 131,
+          "id": 134,
           "name": "yard_from_30_20_to_32_20_by_30_21_32_21",
           "class": "path",
           "type": "path",
@@ -2718,7 +2757,7 @@
           ]
         },
         {
-          "id": 132,
+          "id": 135,
           "name": "yard_from_33_20_to_30_21_by_33_21",
           "class": "path",
           "type": "path",

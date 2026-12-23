@@ -15,7 +15,7 @@
     "maren_2_11": "One!",
     "maren_2_12": "Now down. Down, not gone.",
     "maren_2_13": "One and a bit. I'll give you the bit.",
-    "maren_2_14": "Eat that. It's eggs. You can't lift on turnips. I've watched people try.",
+    "maren_2_14": "Eat that. It's eggs. You can't lift on turnips.",
     "maren_2_15": "Fifty-one.",
     "maren_2_16": "No. Forty-seven again. It'll only bother me.",
     "maren_4_01": "Twelve.",
@@ -46,7 +46,7 @@
     "maren_6_09": "Look at that! He's furious. Give it here, I'll show you the elbow.",
     "maren_6_10": "Nine hundred and two.",
     "maren_6_11": "Don't help me up. Sit down. The floor's quite good.",
-    "maren_6_12": "I walked with the salt carts before this. Beside them, with a sword, looking cross. That was the job.",
+    "maren_6_12": "I walked with the salt carts before this. Beside them, with a sword, looking cross.",
     "maren_6_13": "Nine of us to one pan. Eggs and a mushroom. You ate fast, or you ate the pan.",
     "maren_6_14": "Nobody hit me nearly as often.",
     "maren_6_15": "He creaked.",
@@ -112,6 +112,11 @@
           "cmd": "place",
           "who": "player",
           "mark": "hall_at_6_7"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "right"
         },
         {
           "cmd": "pan",
@@ -589,6 +594,11 @@
           "mark": "hall_at_6_7"
         },
         {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "right"
+        },
+        {
           "cmd": "pan",
           "to": "hall_at_6_5",
           "ms": 1
@@ -753,6 +763,13 @@
           "speed": 1.5
         },
         {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "pie",
+          "dx": 6,
+          "dy": -7
+        },
+        {
           "cmd": "say",
           "who": "maren",
           "line": "maren_4_10"
@@ -795,28 +812,14 @@
           "flag": "maren-4-seen"
         },
         {
-          "cmd": "put",
-          "prop": "bit",
-          "kind": "plate",
-          "at": "hall_centre",
-          "dy": -32
-        },
-        {
-          "cmd": "carry",
-          "who": "maren",
-          "prop": "bit",
-          "dx": 6,
-          "dy": -7
-        },
-        {
           "cmd": "walk",
           "who": "maren",
           "path": "hall_from_6_4_to_10_4_by_8_4_8_5_10_5"
         },
         {
           "cmd": "put",
-          "prop": "bit",
-          "kind": "plate",
+          "prop": "pie",
+          "kind": "cheese",
           "at": "hall_centre",
           "dx": 55,
           "dy": -33
@@ -863,6 +866,11 @@
           "cmd": "place",
           "who": "player",
           "mark": "hall_at_6_7"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "right"
         },
         {
           "cmd": "pan",
@@ -1246,6 +1254,11 @@
           "mark": "hall_at_6_7"
         },
         {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "up"
+        },
+        {
           "cmd": "pan",
           "to": "hall_at_6_5",
           "ms": 1
@@ -1558,6 +1571,11 @@
           "cmd": "place",
           "who": "player",
           "mark": "hall_at_6_7"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "right"
         },
         {
           "cmd": "pan",

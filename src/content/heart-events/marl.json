@@ -47,31 +47,28 @@
     "marl_6_11": "Leave the last one by the doorway,\nLeave it till the guests are fed.\nSixty wait, and one is waiting.\n\"Send for us,\" the old ones said.",
     "marl_6_12": "That last bit's a proverb. Like 'mind the step'.",
     "marl_6_13": "Here. Gudgeon. Looks like a stone, lies like a stone. People walk straight past.",
-    "marl_6_14": "I've a good deal of time for him.",
-    "marl_6_15": "You're tapping.",
-    "marl_6_16": "My uncle caught it off my mother. He had it eleven years.",
+    "marl_6_14": "You're tapping.",
+    "marl_6_15": "My uncle caught it off my mother. He had it eleven years.",
     "marl_8_01": "Forty-one bridges.",
     "marl_8_02": "I go round them. Every one, every year. Clean the joints. Listen.",
     "marl_8_03": "I've never built one.",
-    "marl_8_04": "They were all there when I came. That's the trouble with good work. It stops where it is.",
+    "marl_8_04": "That's the trouble with good work. It stops where it is.",
     "marl_8_05": "That's mine. I drew it when I was young. I draw it over every winter.",
-    "marl_8_06": "It's good. I'd say if it wasn't.",
     "marl_8_ans1": "Where would it go?",
     "marl_8_ans2": "Then build it.",
-    "marl_8_07": "That's it. There's nowhere for it to go.",
-    "marl_8_08": "It's a good bridge. It wants a gap.",
-    "marl_8_09": "Can't. Not over nothing. That's a wall with ideas.",
-    "marl_8_10": "It wants a gap.",
-    "marl_8_11": "What? That?",
-    "marl_8_12": "That's a crack.",
-    "marl_8_13": "It's a thumb across.",
-    "marl_8_14": "One arch. Seven stones.",
-    "marl_8_15": "It could be longer.",
-    "marl_8_16": "This is the crown of the one I spoiled. Same cut. You found the gap, so it's yours.",
-    "marl_8_17": "Shh. Don't breathe.",
-    "marl_8_18": "An ant.",
-    "marl_8_19": "She's over.",
-    "marl_8_20": "She never even looked down.",
+    "marl_8_06": "That's it. There's nowhere for it to go.",
+    "marl_8_07": "It's a good bridge. It wants a gap.",
+    "marl_8_08": "Can't. Not over nothing. That's a wall with ideas.",
+    "marl_8_09": "It wants a gap.",
+    "marl_8_10": "What? That?",
+    "marl_8_11": "That's a crack.",
+    "marl_8_12": "It's a thumb across.",
+    "marl_8_13": "One arch. Seven stones.",
+    "marl_8_14": "It could be longer.",
+    "marl_8_15": "This is the crown of the one I spoiled. Same cut. You found the gap, so it's yours.",
+    "marl_8_16": "Shh. Don't breathe. There's somebody coming.",
+    "marl_8_17": "She's over.",
+    "marl_8_18": "She never even looked down.",
     "marl_10_01": "I was going to say something. At your gate. Then at the inn.",
     "marl_10_02": "Then it was winter.",
     "marl_10_03": "I thought it'd keep. Most things do, if you lay them flat.",
@@ -84,7 +81,7 @@
     "marl_10_08": "I can show you. It's only stones.",
     "marl_10_09": "Stand here. Your shoulder to mine.",
     "marl_10_10": "Now lean. More.",
-    "marl_10_11": "One, by itself, falls down. There's nothing wrong with it. It's just one.",
+    "marl_10_11": "One, by itself, falls down. There's nothing wrong with it.",
     "marl_10_12": "You put two. They both go on falling. Only they never get there.",
     "marl_10_13": "So.",
     "marl_10_14": "There's cord in my hand. The first yard off my measuring line. It's the yard that's done the most.",
@@ -112,6 +109,11 @@
           "cmd": "place",
           "who": "marl",
           "mark": "yard_at_30_20"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "right"
         },
         {
           "cmd": "place",
@@ -1143,11 +1145,6 @@
           "flag": "marl-6-seen"
         },
         {
-          "cmd": "say",
-          "who": "marl",
-          "line": "marl_6_14"
-        },
-        {
           "cmd": "walk",
           "who": "marl",
           "path": "bridge_from_44_24_to_48_24"
@@ -1191,7 +1188,7 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_6_15"
+          "line": "marl_6_14"
         },
         {
           "cmd": "wait",
@@ -1200,7 +1197,7 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_6_16"
+          "line": "marl_6_15"
         },
         {
           "cmd": "end"
@@ -1311,11 +1308,6 @@
           "line": "marl_8_05"
         },
         {
-          "cmd": "say",
-          "who": "marl",
-          "line": "marl_8_06"
-        },
-        {
           "cmd": "choose",
           "answers": [
             {
@@ -1335,7 +1327,7 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_07"
+          "line": "marl_8_06"
         },
         {
           "cmd": "wait",
@@ -1344,7 +1336,7 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_08"
+          "line": "marl_8_07"
         },
         {
           "cmd": "jump",
@@ -1357,7 +1349,7 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_09"
+          "line": "marl_8_08"
         },
         {
           "cmd": "wait",
@@ -1366,7 +1358,7 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_10"
+          "line": "marl_8_09"
         },
         {
           "cmd": "label",
@@ -1403,7 +1395,7 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_11"
+          "line": "marl_8_10"
         },
         {
           "cmd": "walk",
@@ -1422,7 +1414,7 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_12"
+          "line": "marl_8_11"
         },
         {
           "cmd": "wait",
@@ -1431,7 +1423,7 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_13"
+          "line": "marl_8_12"
         },
         {
           "cmd": "wait",
@@ -1443,12 +1435,14 @@
           "pose": "sit"
         },
         {
-          "cmd": "put",
-          "prop": "x",
-          "kind": "spoon",
-          "at": "bridge_centre",
-          "dx": 8,
-          "dy": -13
+          "cmd": "face",
+          "who": "marl",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
         },
         {
           "cmd": "sfx",
@@ -1468,18 +1462,25 @@
           "pose": "rub"
         },
         {
-          "cmd": "wait",
-          "ms": 400
+          "cmd": "put",
+          "prop": "arch",
+          "kind": "tinyarch",
+          "at": "bridge_centre",
+          "dx": 8,
+          "dy": -6
         },
         {
-          "cmd": "pose",
-          "who": "marl",
-          "pose": "bow"
+          "cmd": "sfx",
+          "id": "world.place"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_14"
+          "line": "marl_8_13"
         },
         {
           "cmd": "wait",
@@ -1488,12 +1489,12 @@
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_15"
+          "line": "marl_8_14"
         },
         {
           "cmd": "say",
           "who": "marl",
-          "line": "marl_8_16"
+          "line": "marl_8_15"
         },
         {
           "cmd": "give",
@@ -1508,14 +1509,66 @@
           "ms": 900
         },
         {
+          "cmd": "put",
+          "prop": "snail",
+          "kind": "snail",
+          "at": "bridge_centre",
+          "dx": 80,
+          "dy": -6
+        },
+        {
+          "cmd": "move",
+          "prop": "snail",
+          "to": "bridge_at_47_25",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "marl_8_16"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "move",
+          "prop": "snail",
+          "to": "bridge_at_46_25",
+          "dx": 4,
+          "dy": -6,
+          "ms": 1500
+        },
+        {
+          "cmd": "move",
+          "prop": "snail",
+          "to": "bridge_at_46_25",
+          "dx": -8,
+          "dy": -13,
+          "ms": 2200
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "move",
+          "prop": "snail",
+          "to": "bridge_at_45_25",
+          "dx": -6,
+          "dy": -6,
+          "ms": 2200
+        },
+        {
           "cmd": "say",
           "who": "marl",
           "line": "marl_8_17"
-        },
-        {
-          "cmd": "pose",
-          "who": "player",
-          "pose": "bow"
         },
         {
           "cmd": "wait",
@@ -1525,24 +1578,6 @@
           "cmd": "say",
           "who": "marl",
           "line": "marl_8_18"
-        },
-        {
-          "cmd": "wait",
-          "ms": 1500
-        },
-        {
-          "cmd": "say",
-          "who": "marl",
-          "line": "marl_8_19"
-        },
-        {
-          "cmd": "wait",
-          "ms": 900
-        },
-        {
-          "cmd": "say",
-          "who": "marl",
-          "line": "marl_8_20"
         },
         {
           "cmd": "end"
