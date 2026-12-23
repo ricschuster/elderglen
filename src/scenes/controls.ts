@@ -180,6 +180,15 @@ class StickPad {
     };
     scene.input.on("pointerup", release);
     scene.input.on("gameout", () => release());
+    // A finger lifted while a screen had the farm paused is never seen here, so
+    // let the stick go when play resumes (the keys do the same).
+    const drop = () => release();
+    scene.events.on("resume", drop);
+    scene.events.on("wake", drop);
+    scene.events.once("shutdown", () => {
+      scene.events.off("resume", drop);
+      scene.events.off("wake", drop);
+    });
   }
 
   claims(p: Phaser.Input.Pointer): boolean {
