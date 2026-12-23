@@ -1,40 +1,86 @@
 {
   "lines": {
-    "tilda_2_a": "PLACEHOLDER TEXT. A beam is stuck, asks for a hand.",
-    "tilda_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "tilda_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "tilda_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "tilda_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "tilda_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "tilda_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "tilda_6_a": "PLACEHOLDER TEXT. Shows drafts for the player's farm.",
-    "tilda_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "tilda_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "tilda_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "tilda_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "tilda_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "tilda_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "tilda_4_a": "PLACEHOLDER TEXT. Tilda, scene for 4 hearts. The story comes with the voice sheet.",
-    "tilda_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "tilda_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "tilda_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "tilda_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "tilda_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "tilda_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "tilda_8_a": "PLACEHOLDER TEXT. Tilda, scene for 8 hearts. The story comes with the voice sheet.",
-    "tilda_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "tilda_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "tilda_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "tilda_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "tilda_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "tilda_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "tilda_10_a": "PLACEHOLDER TEXT. Tilda, scene for 10 hearts. The story comes with the voice sheet.",
-    "tilda_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "tilda_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "tilda_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "tilda_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "tilda_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "tilda_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "tilda_2_01": "You. Take that end. It's stuck.",
+    "tilda_2_02": "It went in, so it comes out. Left a bit. My left. No, that's the other one.",
+    "tilda_2_03": "On three. One.",
+    "tilda_2_04": "I hadn't said three.",
+    "tilda_2_ans1": "It is heavier than it looks.",
+    "tilda_2_ans2": "What is it for?",
+    "tilda_2_05": "It looks four hundredweight.",
+    "tilda_2_06": "It's four hundredweight.",
+    "tilda_2_07": "A barn.",
+    "tilda_2_08": "It's been for a barn since the spring before last. Rufus put it in here to keep it safe. It's safe.",
+    "tilda_2_09": "One. Two. Three.",
+    "tilda_2_10": "That was holding up the shelf.",
+    "tilda_2_11": "Put it back.",
+    "tilda_2_12": "There. Level. You were never here.",
+    "tilda_2_13": "Have a bit of wood. It's off the shelf.",
+    "tilda_4_01": "There's wood in this.",
+    "tilda_4_02": "There's a peg in it. I stirred it with the chair leg.",
+    "tilda_4_03": "Why?",
+    "tilda_4_04": "It was to hand.",
+    "tilda_4_05": "Ash?",
+    "tilda_4_06": "Ash.",
+    "tilda_4_07": "Ash is all right.",
+    "tilda_4_ans1": "You are going on eating it?",
+    "tilda_4_ans2": "You could make it without.",
+    "tilda_4_08": "Not the peg. I'm not daft.",
+    "tilda_4_09": "You go round it.",
+    "tilda_4_10": "Did once. Good soup. Nothing wrong with it.",
+    "tilda_4_11": "It had nothing to lean on.",
+    "tilda_4_12": "Kale, water, one bit of ash as long as your hand. Knock the bark off. Take it out when you can smell the forest.",
+    "tilda_4_13": "I'd leave it in.",
+    "tilda_4_14": "He'd leave it in.",
+    "tilda_4_15": "I'll have mine now. I've been on my feet since six.",
+    "tilda_4_16": "That'll be the leg.",
+    "tilda_6_01": "Your farm. I walked it. You've a shed there that's leaning on a hen.",
+    "tilda_6_02": "That's a shed. That's a bigger shed. That's a gate, and it shuts.",
+    "tilda_6_03": "That's nothing. That was under.",
+    "tilda_6_ans1": "Is that a cup on the sill?",
+    "tilda_6_ans2": "That one is beautiful.",
+    "tilda_6_04": "It's for scale.",
+    "tilda_6_05": "It's got tea in it. For scale.",
+    "tilda_6_06": "It's square.",
+    "tilda_6_07": "The window is. The rest of it I don't know what I was doing.",
+    "tilda_6_08": "It's your east wall. I stood there to measure it, and the sun came round.",
+    "tilda_6_09": "I'd finished measuring.",
+    "tilda_6_10": "Forty minutes. I've not charged for it.",
+    "tilda_6_11": "You can't build that. I've put the light in. You can't saw light.",
+    "tilda_6_12": "Here's copper, for the hinges. The gate's hinges.",
+    "tilda_6_13": "Stand still a minute.",
+    "tilda_6_14": "Thought so.",
+    "tilda_6_15": "Sill's right. I'd done it from memory.",
+    "tilda_8_01": "You've not seen this bucket.",
+    "tilda_8_02": "It's from over the bed. It's my roof. I've done every roof in this village, and mine drips.",
+    "tilda_8_ans1": "You could mend that in an hour.",
+    "tilda_8_ans2": "What does Rufus say?",
+    "tilda_8_03": "Forty minutes.",
+    "tilda_8_04": "I know just how long it is.",
+    "tilda_8_05": "He's on the dry side. He says it's company.",
+    "tilda_8_06": "He got up in the night once, and drank it.",
+    "tilda_8_07": "I was twenty. It's a room, at the top, under the turf. One round window, north. That's the light for drawing.",
+    "tilda_8_08": "And that's a shelf. It's not for anything.",
+    "tilda_8_09": "Then the inn wanted a stair. Then it was cradles. There's always somebody's stair.",
+    "tilda_8_10": "If I mend that roof, it's mended. That's our roof then, for good.",
+    "tilda_8_11": "So I empty the bucket.",
+    "tilda_8_12": "You have it. I know it by heart. It's had a drip on it, just there, where the window goes.",
+    "tilda_8_13": "It's moved, you know. The drip. I shift the bucket a finger every spring.",
+    "tilda_8_14": "It's going north.",
+    "tilda_10_01": "That's his. Finished it at dinner time. Look at that joint. You could post a letter through it.",
+    "tilda_10_02": "Every night, when he's gone up, I come down here, and I knock it out, and I do it over. Sixteen years.",
+    "tilda_10_03": "He's never noticed. He thinks he's got very good.",
+    "tilda_10_ans1": "Perhaps he does know.",
+    "tilda_10_ans2": "Will you do this one?",
+    "tilda_10_04": "He does whistle. The morning after.",
+    "tilda_10_05": "I thought that was the porridge.",
+    "tilda_10_06": "I've the mallet in my hand.",
+    "tilda_10_07": "I've had it in my hand since dinner.",
+    "tilda_10_08": "I sat on it. Just before you came.",
+    "tilda_10_09": "It rocks.",
+    "tilda_10_10": "It's quite a nice rock.",
+    "tilda_10_11": "This is off my plumb line. It goes on your hat. You'll hang straight.",
+    "tilda_10_12": "That's a grand stool, that.",
+    "tilda_10_13": "It's square."
   },
   "events": [
     {
@@ -53,63 +99,165 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "tilda",
+          "mark": "at_22_26"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "tilda",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_12_26"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_20_26",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "tilda"
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "bm",
+          "kind": "beam",
+          "at": "centre",
+          "dx": 160,
+          "dy": 160
+        },
+        {
+          "cmd": "put",
+          "prop": "sh",
+          "kind": "crate",
+          "at": "centre",
+          "dx": 152,
+          "dy": 144
+        },
+        {
+          "cmd": "put",
+          "prop": "sh2",
+          "kind": "jamjar",
+          "at": "centre",
+          "dx": 152,
+          "dy": 134
+        },
+        {
+          "cmd": "put",
+          "prop": "sh3",
+          "kind": "pot",
+          "at": "centre",
+          "dx": 168,
+          "dy": 144
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_26_to_17_26"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_2_a"
+          "line": "tilda_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "tilda",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_17_26_to_18_26"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_2_b"
+          "line": "tilda_2_02"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_2_03"
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 120
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_2_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "tilda_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "tilda_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_2_r1"
+          "line": "tilda_2_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "tilda",
-          "speed": 1.5
+          "line": "tilda_2_06"
         },
         {
           "cmd": "jump",
@@ -117,21 +265,158 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_2_r2"
+          "line": "tilda_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_2_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "tilda",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_2_c"
+          "line": "tilda_2_09"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "bow"
+        },
+        {
+          "cmd": "move",
+          "prop": "bm",
+          "to": "at_20_27",
+          "ms": 900
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 350
+        },
+        {
+          "cmd": "remove",
+          "prop": "sh2"
+        },
+        {
+          "cmd": "put",
+          "prop": "sh3",
+          "kind": "pot",
+          "at": "centre",
+          "dx": 116,
+          "dy": 176
+        },
+        {
+          "cmd": "put",
+          "prop": "sh",
+          "kind": "crate",
+          "at": "centre",
+          "dx": 176,
+          "dy": 192
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_2_11"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "bow"
+        },
+        {
+          "cmd": "move",
+          "prop": "bm",
+          "to": "at_20_26",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_2_12"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_2_13"
         },
         {
           "cmd": "give",
@@ -141,9 +426,6 @@
         {
           "cmd": "setFlag",
           "flag": "tilda-2-seen"
-        },
-        {
-          "cmd": "snap"
         },
         {
           "cmd": "end"
@@ -166,63 +448,182 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "tilda",
+          "mark": "at_18_27"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "tilda",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_12_26"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_20_26",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "tilda"
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "right"
+        },
+        {
+          "cmd": "place",
+          "who": "rufus",
+          "mark": "at_21_27"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "stool",
+          "at": "centre",
+          "dx": 128,
+          "dy": 176
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "tb",
+          "kind": "crate",
+          "at": "centre",
+          "dx": 152,
+          "dy": 176
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "bowl",
+          "at": "centre",
+          "dx": 152,
+          "dy": 176,
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "c3",
+          "kind": "chair",
+          "at": "centre",
+          "dx": 176,
+          "dy": 192
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_26_to_18_26_by_17_26"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_4_a"
+          "line": "tilda_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "tilda",
-          "emote": "smile"
+          "cmd": "say",
+          "who": "rufus",
+          "line": "tilda_4_02"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_4_b"
+          "line": "tilda_4_03"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "tilda_4_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_4_05"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "tilda_4_06"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_4_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "tilda_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "tilda_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_4_r1"
+          "line": "tilda_4_08"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "tilda",
-          "speed": 1.5
+          "line": "tilda_4_09"
         },
         {
           "cmd": "jump",
@@ -230,21 +631,40 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_4_r2"
+          "line": "tilda_4_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_4_11"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "tilda",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_4_c"
+          "line": "tilda_4_12"
         },
         {
           "cmd": "give",
@@ -255,7 +675,103 @@
           "flag": "tilda-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "tilda_4_13"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "tilda_4_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "rufus",
+          "path": "from_21_27_to_22_28_by_22_27"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "left"
+        },
+        {
+          "cmd": "walk",
+          "who": "rufus",
+          "path": "from_22_28_to_21_28"
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 250
+        },
+        {
+          "cmd": "remove",
+          "prop": "c3"
+        },
+        {
+          "cmd": "put",
+          "prop": "c4",
+          "kind": "stool",
+          "at": "centre",
+          "dx": 200,
+          "dy": 192
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "lie"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_4_16"
         },
         {
           "cmd": "end"
@@ -278,63 +794,157 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "tilda",
+          "mark": "at_20_25"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "tilda",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_6_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_20_26",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "tilda"
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "d1",
+          "kind": "draft",
+          "at": "centre",
+          "dx": 148,
+          "dy": 128,
+          "up": 14
+        },
+        {
+          "cmd": "put",
+          "prop": "d2",
+          "kind": "draft",
+          "at": "centre",
+          "dx": 176,
+          "dy": 128,
+          "up": 14
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_6_31_to_20_26_by_6_26_15_26",
+          "ms": 150
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_6_a"
+          "line": "tilda_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_20_26_to_21_25_by_21_26"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
           "who": "tilda",
-          "emote": "smile"
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_6_b"
+          "line": "tilda_6_02"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "put",
+          "prop": "d3",
+          "kind": "draft",
+          "at": "centre",
+          "dx": 190,
+          "dy": 128,
+          "up": 14
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_6_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "tilda_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "tilda_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_6_r1"
+          "line": "tilda_6_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "tilda",
-          "speed": 1.5
+          "line": "tilda_6_05"
         },
         {
           "cmd": "jump",
@@ -342,21 +952,81 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_6_r2"
+          "line": "tilda_6_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_6_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "tilda",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_6_c"
+          "line": "tilda_6_08"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_6_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "remove",
+          "prop": "d3"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_6_12"
         },
         {
           "cmd": "give",
@@ -368,7 +1038,55 @@
           "flag": "tilda-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_21_25_to_18_26_by_21_26"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_6_13"
+        },
+        {
+          "cmd": "walk",
+          "who": "tilda",
+          "path": "from_20_25_to_19_26_by_19_25"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_6_15"
         },
         {
           "cmd": "end"
@@ -391,63 +1109,133 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "tilda",
+          "mark": "at_17_26"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "tilda",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_6_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_20_26",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "tilda"
+          "cmd": "put",
+          "prop": "bk",
+          "kind": "bucket",
+          "at": "centre",
+          "dx": 112,
+          "dy": 160
+        },
+        {
+          "cmd": "carry",
+          "who": "tilda",
+          "prop": "bk",
+          "dx": 7,
+          "dy": -3
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_6_31_to_15_26_by_6_26",
+          "ms": 150
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_8_a"
+          "line": "tilda_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
           "who": "tilda",
-          "emote": "smile"
+          "path": "from_17_26_to_19_26"
+        },
+        {
+          "cmd": "put",
+          "prop": "bk",
+          "kind": "bucket",
+          "at": "centre",
+          "dx": 160,
+          "dy": 160
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_15_26_to_18_26"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_8_b"
+          "line": "tilda_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "tilda_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "tilda_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_8_r1"
+          "line": "tilda_8_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "tilda",
-          "speed": 1.5
+          "line": "tilda_8_04"
         },
         {
           "cmd": "jump",
@@ -455,21 +1243,118 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_8_r2"
+          "line": "tilda_8_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_8_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "tilda",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "tilda",
+          "path": "from_19_26_to_19_25"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "put",
+          "prop": "d",
+          "kind": "draft",
+          "at": "centre",
+          "dx": 148,
+          "dy": 128,
+          "up": 14
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "player"
+        },
+        {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_8_c"
+          "line": "tilda_8_07"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_18_26_to_18_25"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_8_12"
         },
         {
           "cmd": "give",
@@ -480,7 +1365,49 @@
           "flag": "tilda-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "d"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "tilda",
+          "path": "from_19_25_to_20_25"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_8_14"
         },
         {
           "cmd": "end"
@@ -503,63 +1430,113 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "tilda",
+          "mark": "at_20_25"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "tilda",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_6_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_20_26",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "tilda"
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "st",
+          "kind": "stool",
+          "at": "centre",
+          "dx": 160,
+          "dy": 160
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_6_31_to_18_26_by_6_26_15_26",
+          "ms": 150
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_10_a"
+          "line": "tilda_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "tilda",
-          "emote": "smile"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_10_b"
+          "line": "tilda_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_10_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "tilda_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "tilda_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_10_r1"
+          "line": "tilda_10_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "tilda",
-          "speed": 1.5
+          "line": "tilda_10_05"
         },
         {
           "cmd": "jump",
@@ -567,21 +1544,97 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_10_r2"
+          "line": "tilda_10_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_10_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "tilda",
+          "speed": 1.5
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
           "cmd": "say",
           "who": "tilda",
-          "line": "tilda_10_c"
+          "line": "tilda_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_10_11"
         },
         {
           "cmd": "give",
@@ -592,7 +1645,89 @@
           "flag": "tilda-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "tilda",
+          "path": "from_20_25_to_22_25_by_21_25"
+        },
+        {
+          "cmd": "place",
+          "who": "rufus",
+          "mark": "at_14_26"
+        },
+        {
+          "cmd": "walk",
+          "who": "rufus",
+          "path": "from_14_26_to_20_26_by_16_26_16_27_20_27"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "shake",
+          "ms": 60
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "shake",
+          "ms": 60
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "tilda_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "tilda_10_13"
         },
         {
           "cmd": "end"
