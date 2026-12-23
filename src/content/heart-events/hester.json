@@ -1,40 +1,96 @@
 {
   "lines": {
-    "hester_2_a": "PLACEHOLDER TEXT. Knits on the bench and asks the news.",
-    "hester_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "hester_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "hester_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "hester_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "hester_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "hester_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "hester_6_a": "PLACEHOLDER TEXT. Tells a scandal about Walter.",
-    "hester_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "hester_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "hester_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "hester_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "hester_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "hester_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "hester_4_a": "PLACEHOLDER TEXT. Hester, scene for 4 hearts. The story comes with the voice sheet.",
-    "hester_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "hester_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "hester_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "hester_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "hester_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "hester_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "hester_8_a": "PLACEHOLDER TEXT. Hester, scene for 8 hearts. The story comes with the voice sheet.",
-    "hester_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "hester_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "hester_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "hester_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "hester_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "hester_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "hester_10_a": "PLACEHOLDER TEXT. Hester, scene for 10 hearts. The story comes with the voice sheet.",
-    "hester_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "hester_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "hester_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "hester_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "hester_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "hester_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "hester_2_01": "You'll do. Hold out your hands. No, apart. As if you were telling me about a fish.",
+    "hester_2_02": "There. That's my wool, and that's you, and neither of you is going anywhere for a bit.",
+    "hester_2_03": "I never ask questions. I just wind.",
+    "hester_2_ans1": "What is it you want to know?",
+    "hester_2_ans2": "My arms are getting tired.",
+    "hester_2_04": "Me? Not a thing.",
+    "hester_2_05": "You were up at five, then.",
+    "hester_2_06": "They all say that. It's about now that they start talking, to take their minds off it.",
+    "hester_2_07": "I'm in no hurry.",
+    "hester_2_08": "Straw down your left side, so you carry the bucket on the right. That's a new bootlace. And there's jam on that cuff.",
+    "hester_2_09": "You've been warned about me, too. You haven't said a word since you sat down.",
+    "hester_2_10": "It's a scarf. It's for the reeve. He knows what he did.",
+    "hester_2_11": "That's you wound. There's a bit over. It's good wool, it only wants somebody to be cross with.",
+    "hester_2_12": "Ah. Good morning. Has she had your hands?",
+    "hester_2_13": "She had one's own for an hour, once. One had only stopped to say good morning.",
+    "hester_2_14": "One told her about the trifle.",
+    "hester_2_15": "I'll do you some gloves to go with it.",
+    "hester_4_01": "Don't look round. She's over there. I'm not speaking to her.",
+    "hester_4_02": "I showed her a scarf. She put her head on one side, and she said it was 'waiting for something'.",
+    "hester_4_03": "Waiting for WHAT?",
+    "hester_4_04": "Take her that, while it's hot. You're not to tell her who it's from.",
+    "hester_4_05": "For me? How divine. Who's it from?",
+    "hester_4_06": "There's wool in it.",
+    "hester_4_07": "You may tell her that I'm not speaking to her either.",
+    "hester_4_08": "And that it wants salt.",
+    "hester_4_09": "Well? What did she say?",
+    "hester_4_ans1": "She says that it wants salt.",
+    "hester_4_ans2": "She ate all of it.",
+    "hester_4_10": "Salt!",
+    "hester_4_11": "She's right. I was too cross to salt it.",
+    "hester_4_12": "Did she?",
+    "hester_4_13": "She forgets to eat. I've told everybody but her.",
+    "hester_4_14": "It's only wheat, done slowly. A bit of wool always gets in. That's how you know somebody was sitting by it.",
+    "hester_4_15": "I'll write it down for you. Leave the wool in.",
+    "hester_4_16": "Two weeks we've not spoken. I've sent seven plates. We've never got on so well.",
+    "hester_4_17": "Tell her it's PIE tomorrow, or I'm not eating it!",
+    "hester_4_18": "What does she say?",
+    "hester_6_01": "Get down. Here, behind me. I've a scandal, and it hasn't finished yet.",
+    "hester_6_02": "That's my own husband. And that's a bucket. You'd think that was water in it, wouldn't you?",
+    "hester_6_03": "Toby's had his line in since two. He's watching a worm. He's not looked at the line once. Now, wait.",
+    "hester_6_04": "Grandad! Grandad, it's Gerald!",
+    "hester_6_05": "Is it? Never.",
+    "hester_6_06": "I put him back. He was busy.",
+    "hester_6_ans1": "How often does he do that?",
+    "hester_6_ans2": "Does Toby know?",
+    "hester_6_07": "Every week. That fish has been caught more times than I've had hot dinners.",
+    "hester_6_08": "He gets into the bucket by himself now.",
+    "hester_6_09": "I don't believe so.",
+    "hester_6_10": "I think Gerald does.",
+    "hester_6_11": "He did it for our girl, off that same bank. She was seven before she worked it out.",
+    "hester_6_12": "She came and told me. 'Don't let on to Dad,' she said. 'He'd be so disappointed.'",
+    "hester_6_13": "She's on the barges now. She writes to Toby, and she always puts, 'Love to Gerald.'",
+    "hester_6_14": "I'd been a month on this cap. I was going to be ever so cross with Walter. It's no use now. You have it.",
+    "hester_6_15": "You're very quiet, the pair of you.",
+    "hester_6_16": "What's in the bucket, Walter?",
+    "hester_6_17": "Water.",
+    "hester_6_18": "It's fresh.",
+    "hester_8_01": "Thank you. It always makes for the river. I'm not cross with anybody today, that's what's the matter with it.",
+    "hester_8_02": "It's a mitten. It's for a baby. He'll be twenty by now. I can't seem to make them any bigger.",
+    "hester_8_03": "A girl got down off the cart one night, with a basket. She had my spare room. I never asked, and she never said.",
+    "hester_8_04": "The day after, there was a man in the square. Very clean hat. He sat down by me, and he said, 'I'm told you're the one to ask.'",
+    "hester_8_ans1": "What did you tell him?",
+    "hester_8_ans2": "Did you send him away?",
+    "hester_8_05": "I told him everything.",
+    "hester_8_06": "I told him about the drains. I told him who'd had words, and over what, and what her mother said.",
+    "hester_8_07": "I talked to him.",
+    "hester_8_08": "I started with the drains. I gave him the whole of the square, house by house. I did the voices.",
+    "hester_8_09": "Four hours. He'd his hand up, at one point. He missed his dinner, and he missed his cart.",
+    "hester_8_10": "And when I'd quite done, I said, 'Now, was there something you wanted?' And he said no.",
+    "hester_8_11": "It's the only good one I ever had, and I've sat on it for twenty years. Walter thinks she was a cousin.",
+    "hester_8_12": "There's a card, every spring. No name. It just says, 'The mittens are too small.'",
+    "hester_8_13": "So I can't send this one. You take it. Hang it up somewhere, and if anybody asks, it's the cat's.",
+    "hester_8_14": "You've gone quiet. What've you two been on about?",
+    "hester_8_15": "Drains.",
+    "hester_8_16": "See? He ran.",
+    "hester_10_01": "Stand there. I want to see how long you are. Oh, you've got longer.",
+    "hester_10_02": "It's a blanket. It's for you. It's one row off finished. Look at that, there isn't a fault in it.",
+    "hester_10_03": "There. Now there is.",
+    "hester_10_ans1": "You did that on purpose.",
+    "hester_10_ans2": "There is a hole in it now.",
+    "hester_10_04": "I did. You were meant to be looking at the river.",
+    "hester_10_05": "I've dropped one in everything I ever made. Look at the reeve's scarf. Look at Podge.",
+    "hester_10_06": "You could put a finger through it. By spring you could put a foot through it.",
+    "hester_10_07": "Every house in this village has a thing of mine with a hole in it.",
+    "hester_10_08": "Well, then they've got to bring it back, haven't they? And they've got to sit down while I see to it.",
+    "hester_10_09": "I made one thing with no hole. It was for our girl, when she went off on the barges. I wanted it to be perfect.",
+    "hester_10_10": "It's worn beautifully. She's never once had to bring it home.",
+    "hester_10_11": "I've done her another. There's a hole in that you could post a cat through.",
+    "hester_10_12": "Here. That's the edging, for your hat. I've left the end loose. Don't let anybody clever fix it.",
+    "hester_10_13": "Go on, then. Try it as far as the bridge. See if it's warm.",
+    "hester_10_14": "You'll be back."
   },
   "events": [
     {
@@ -55,64 +111,145 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "square_entry"
+          "cmd": "put",
+          "prop": "bn",
+          "kind": "bench",
+          "at": "square_centre",
+          "dx": -32,
+          "dy": 1
         },
         {
           "cmd": "place",
           "who": "hester",
-          "mark": "square_centre"
+          "mark": "square_at_70_71"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "sit"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "square_at_65_77"
+        },
+        {
+          "cmd": "put",
+          "prop": "y",
+          "kind": "yarn",
+          "at": "square_centre",
+          "dx": -19
+        },
+        {
+          "cmd": "pan",
+          "to": "square_at_71_71",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "hester"
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_65_77_to_70_73_by_70_77"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_2_a"
+          "line": "hester_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_70_73_to_72_71_by_72_73"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
           "who": "hester",
-          "emote": "smile"
+          "toward": "right"
+        },
+        {
+          "cmd": "put",
+          "prop": "h",
+          "kind": "skein",
+          "at": "square_centre"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "h",
+          "dx": -5,
+          "dy": -8
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_2_b"
+          "line": "hester_2_02"
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_2_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "hester_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "hester_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_2_r1"
+          "line": "hester_2_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "pose",
           "who": "hester",
-          "speed": 1.5
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_2_05"
         },
         {
           "cmd": "jump",
@@ -120,21 +257,76 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_2_r2"
+          "line": "hester_2_06"
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_2_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "hester",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_2_c"
+          "line": "hester_2_08"
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_2_10"
+        },
+        {
+          "cmd": "remove",
+          "prop": "h"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_2_11"
         },
         {
           "cmd": "give",
@@ -146,7 +338,80 @@
           "flag": "hester-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "square_at_78_72"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_78_72_to_74_72"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "hester_2_12"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "hester_2_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "hester_2_14"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_2_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "square_from_74_72_to_78_72"
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "rub"
         },
         {
           "cmd": "end"
@@ -171,64 +436,250 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "square_entry"
+          "cmd": "put",
+          "prop": "bn",
+          "kind": "bench",
+          "at": "square_centre",
+          "dx": -64,
+          "dy": 1
         },
         {
           "cmd": "place",
           "who": "hester",
-          "mark": "square_centre"
+          "mark": "square_at_68_71"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "pl",
+          "kind": "bowl",
+          "at": "square_centre",
+          "dx": -48
+        },
+        {
+          "cmd": "place",
+          "who": "cordelia",
+          "mark": "square_at_75_71"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "right"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "square_at_65_77"
+        },
+        {
+          "cmd": "pan",
+          "to": "square_at_71_71",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "hester"
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_65_77_to_69_72_by_71_77_71_72"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_4_a"
+          "line": "hester_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "hester",
-          "emote": "smile"
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_4_b"
+          "line": "hester_4_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_4_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_4_04"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "pl",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_69_72_to_74_71_by_72_72_74_72"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "hester_4_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "hester_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "hester_4_07"
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "hester_4_08"
+        },
+        {
+          "cmd": "remove",
+          "prop": "pl"
+        },
+        {
+          "cmd": "put",
+          "prop": "pl",
+          "kind": "plate",
+          "at": "square_centre",
+          "dx": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "pl",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "square_from_74_71_to_69_72_by_74_72"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_4_09"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "hester_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "hester_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_4_r1"
+          "line": "hester_4_10"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "hester",
-          "speed": 1.5
+          "line": "hester_4_11"
         },
         {
           "cmd": "jump",
@@ -236,21 +687,40 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_4_r2"
+          "line": "hester_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_4_13"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "hester",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_4_c"
+          "line": "hester_4_14"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_4_15"
         },
         {
           "cmd": "give",
@@ -261,7 +731,41 @@
           "flag": "hester-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_4_16"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "hester_4_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_4_18"
         },
         {
           "cmd": "end"
@@ -287,63 +791,263 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "hester",
+          "mark": "river_path_at_53_41"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "hester",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "place",
+          "who": "toby",
+          "mark": "river_path_at_55_37"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "rd",
+          "kind": "rod",
+          "at": "river_path_centre",
+          "dx": 16,
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "toby",
+          "prop": "rd",
+          "dx": 11,
+          "dy": -4
+        },
+        {
+          "cmd": "place",
+          "who": "walter",
+          "mark": "river_path_at_53_33"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "bk",
+          "kind": "bucket",
+          "at": "river_path_centre",
+          "dx": -16,
+          "dy": -96
+        },
+        {
+          "cmd": "carry",
+          "who": "walter",
+          "prop": "bk",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_38",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "hester"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_42"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_6_a"
+          "line": "hester_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_42_to_53_42"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
           "who": "hester",
-          "emote": "smile"
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_6_b"
+          "line": "hester_6_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_6_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "river_path_from_53_33_to_54_35_by_53_35",
+          "ms": 420
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "f",
+          "kind": "fish",
+          "at": "river_path_centre",
+          "dx": 50,
+          "dy": -32
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "river_path_from_54_35_to_53_33_by_53_35",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.bite"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "hester_6_04"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "hester_6_05"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "remove",
+          "prop": "f"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "hester_6_06"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "hester_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "hester_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_6_r1"
+          "line": "hester_6_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "hester",
-          "speed": 1.5
+          "line": "hester_6_08"
         },
         {
           "cmd": "jump",
@@ -351,21 +1055,67 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_6_r2"
+          "line": "hester_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_6_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "hester",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_6_c"
+          "line": "hester_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_6_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_6_14"
         },
         {
           "cmd": "give",
@@ -376,7 +1126,63 @@
           "flag": "hester-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "river_path_from_53_33_to_52_40_by_53_37_52_37"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "hester_6_15"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_6_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "hester_6_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "hester_6_18"
         },
         {
           "cmd": "end"
@@ -401,64 +1207,182 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "cmd": "put",
+          "prop": "bn",
+          "kind": "bench",
+          "at": "river_path_centre",
+          "dy": 1
         },
         {
           "cmd": "place",
           "who": "hester",
-          "mark": "river_path_centre"
+          "mark": "river_path_at_54_39"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "sit"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "put",
+          "prop": "y",
+          "kind": "yarn",
+          "at": "river_path_centre",
+          "dy": 16
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_40",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "hester"
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "move",
+          "prop": "y",
+          "to": "river_path_at_54_43",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_44"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "y",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_44_to_53_39_by_53_44"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_8_a"
+          "line": "hester_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "remove",
+          "prop": "y"
+        },
+        {
+          "cmd": "put",
+          "prop": "mt",
+          "kind": "mitten",
+          "at": "river_path_centre"
+        },
+        {
+          "cmd": "carry",
           "who": "hester",
-          "emote": "smile"
+          "prop": "mt",
+          "dx": -5,
+          "dy": -6
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_8_b"
+          "line": "hester_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_8_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "hester_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "hester_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_8_r1"
+          "line": "hester_8_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "hester",
-          "speed": 1.5
+          "line": "hester_8_06"
         },
         {
           "cmd": "jump",
@@ -466,21 +1390,85 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_8_r2"
+          "line": "hester_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_8_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "hester",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_8_c"
+          "line": "hester_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "remove",
+          "prop": "mt"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_8_13"
         },
         {
           "cmd": "give",
@@ -491,7 +1479,74 @@
           "flag": "hester-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "walter",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "river_path_from_54_45_to_54_41"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "hester_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_8_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "river_path_from_54_41_to_54_45"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_8_16"
         },
         {
           "cmd": "end"
@@ -516,64 +1571,135 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "cmd": "put",
+          "prop": "bn",
+          "kind": "bench",
+          "at": "river_path_centre",
+          "dy": -15
         },
         {
           "cmd": "place",
           "who": "hester",
-          "mark": "river_path_centre"
+          "mark": "river_path_at_54_38"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "k",
+          "kind": "knit",
+          "at": "river_path_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "hester",
+          "prop": "k",
+          "dx": 0,
+          "dy": -3
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_41",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "hester"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_40"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_10_a"
+          "line": "hester_10_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "pose",
           "who": "hester",
-          "emote": "smile"
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_10_b"
+          "line": "hester_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "hester",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_10_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "hester_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "hester_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_10_r1"
+          "line": "hester_10_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "hester",
-          "speed": 1.5
+          "line": "hester_10_05"
         },
         {
           "cmd": "jump",
@@ -581,21 +1707,71 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_10_r2"
+          "line": "hester_10_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_10_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "hester",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "hester",
-          "line": "hester_10_c"
+          "line": "hester_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_10_12"
         },
         {
           "cmd": "give",
@@ -606,7 +1782,85 @@
           "flag": "hester-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "put",
+          "prop": "k",
+          "kind": "knit",
+          "at": "river_path_centre",
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "k",
+          "dx": 0,
+          "dy": -6
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_10_13"
+        },
+        {
+          "cmd": "put",
+          "prop": "y",
+          "kind": "yarn",
+          "at": "river_path_centre",
+          "dx": 5,
+          "dy": 2
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_40_to_54_42"
+        },
+        {
+          "cmd": "move",
+          "prop": "y",
+          "to": "river_path_at_54_41",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_42_to_54_44"
+        },
+        {
+          "cmd": "move",
+          "prop": "y",
+          "to": "river_path_at_54_43",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_44_to_54_45"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "hester_10_14"
         },
         {
           "cmd": "end"
