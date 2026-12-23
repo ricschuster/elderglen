@@ -1,40 +1,91 @@
 {
   "lines": {
-    "dilly_2_a": "PLACEHOLDER TEXT. Feeding time, asks the player to hold a lamb.",
-    "dilly_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dilly_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dilly_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dilly_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dilly_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dilly_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dilly_6_a": "PLACEHOLDER TEXT. A sick animal, the player fetches a remedy.",
-    "dilly_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dilly_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dilly_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dilly_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dilly_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dilly_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dilly_4_a": "PLACEHOLDER TEXT. Dilly, scene for 4 hearts. The story comes with the voice sheet.",
-    "dilly_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dilly_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dilly_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dilly_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dilly_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dilly_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dilly_8_a": "PLACEHOLDER TEXT. Dilly, scene for 8 hearts. The story comes with the voice sheet.",
-    "dilly_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dilly_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dilly_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dilly_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dilly_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dilly_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dilly_10_a": "PLACEHOLDER TEXT. Dilly, scene for 10 hearts. The story comes with the voice sheet.",
-    "dilly_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dilly_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dilly_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dilly_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dilly_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dilly_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "dilly_2_01": "No. You've had yours. That was Clover's, and she's told me so.",
+    "dilly_2_02": "Look at the state of you. You're all knees.",
+    "dilly_2_03": "Oh. You're. Good morning.",
+    "dilly_2_04": "Could you hold him. Just while I. He won't bite, he's only got the two teeth.",
+    "dilly_2_05": "This is who I told you about. From the farm.",
+    "dilly_2_06": "No. You ask.",
+    "dilly_2_ans1": "What is his name?",
+    "dilly_2_ans2": "Is he all right?",
+    "dilly_2_07": "Thursday. He came on a Thursday.",
+    "dilly_2_08": "I'm better with animals than with what they're called.",
+    "dilly_2_09": "He came early. He was small, and he was cross about it.",
+    "dilly_2_10": "He's not small to listen to.",
+    "dilly_2_11": "He's gone to sleep.",
+    "dilly_2_12": "He doesn't do that for me.",
+    "dilly_2_13": "If I take him he'll wake. So if you could stay there.",
+    "dilly_2_14": "For about an hour.",
+    "dilly_2_15": "That's an egg. For your trouble. It's from the Reeve. The hen. Not Cuthbert.",
+    "dilly_2_16": "Cuthbert doesn't.",
+    "dilly_4_01": "Good morning, Odette. It's a fine morning, Odette.",
+    "dilly_4_02": "Don't interrupt. I would like a sack of oats, please. And how is. And how's your.",
+    "dilly_4_03": "It's no use looking at me like that. You don't even sell oats.",
+    "dilly_4_04": "How long have you.",
+    "dilly_4_ans1": "Good morning. What can I get you today?",
+    "dilly_4_ans2": "I did not hear a thing.",
+    "dilly_4_05": "Oh. You're being. Yes.",
+    "dilly_4_06": "You want a pencil. She licks it.",
+    "dilly_4_07": "You did, though. You've gone all polite.",
+    "dilly_4_08": "I go in on Tuesdays. I do it here first. She's very patient, for a hen.",
+    "dilly_4_09": "Good morning, Odette. A sack of oats, please, and half a pound of nails, and how's Dorrie's bread?",
+    "dilly_4_10": "I asked after somebody.",
+    "dilly_4_11": "I asked after somebody!",
+    "dilly_4_12": "I have egg and honey, hot, before I go. It stops your voice going up at the end.",
+    "dilly_4_13": "You were very good. You can go.",
+    "dilly_4_14": "You were good too. She's more like her, though.",
+    "dilly_4_15": "She overcharges.",
+    "dilly_6_01": "Jar. The white one. Inside the door, on the left. Run.",
+    "dilly_6_02": "Other left!",
+    "dilly_6_03": "Kneel. Hold her head up. Higher than that.",
+    "dilly_6_04": "You will drink it, madam. I've not been up since four to hear your opinion.",
+    "dilly_6_05": "Now we wait. Talk to her. She likes prices.",
+    "dilly_6_06": "There. Look at her. She's furious.",
+    "dilly_6_07": "I shouted at you.",
+    "dilly_6_ans1": "You did.",
+    "dilly_6_ans2": "You were right to.",
+    "dilly_6_08": "I know. I heard it. I thought, who's that.",
+    "dilly_6_09": "I nearly did what she said myself.",
+    "dilly_6_10": "I don't know where she comes from, that one. There has to be something the matter.",
+    "dilly_6_11": "Then it's over, and I can't find her.",
+    "dilly_6_12": "I could do with her on Tuesdays.",
+    "dilly_6_13": "There's warm milk with honey in. It was for the goat. But you've gone grey, and she hasn't.",
+    "dilly_6_14": "Don't move.",
+    "dilly_6_15": "She's eating your sleeve.",
+    "dilly_6_16": "She's better.",
+    "dilly_8_01": "He goes up to the hill flock today. They all do, once they're this size.",
+    "dilly_8_02": "He should have gone weeks back. He'd a cough. Then it was windy. Then I said, he's not said goodbye to you.",
+    "dilly_8_ans1": "I will walk up with you.",
+    "dilly_8_ans2": "I will hold the gate.",
+    "dilly_8_03": "Would you. He goes better in company.",
+    "dilly_8_04": "So do I.",
+    "dilly_8_05": "Yes. Somebody should. So it's open, if.",
+    "dilly_8_06": "If the wind gets up.",
+    "dilly_8_07": "He didn't look round.",
+    "dilly_8_08": "They shouldn't. If you've done it right, they don't.",
+    "dilly_8_09": "I took his bell off. It's a quiet one. You only hear it if he's near.",
+    "dilly_8_10": "I used to wake up when it stopped.",
+    "dilly_8_11": "You have it. I'd only listen for it.",
+    "dilly_8_12": "He's behind me.",
+    "dilly_8_13": "Has he still got the blanket on?",
+    "dilly_10_01": "I've put them in. All of them. The hens are livid.",
+    "dilly_10_02": "If they're here, I say it to them. Then it's been said, and you've not had it.",
+    "dilly_10_ans1": "Take your time.",
+    "dilly_10_ans2": "Shall I look the other way?",
+    "dilly_10_03": "I've had it. I've had since breakfast.",
+    "dilly_10_04": "I did it to the gatepost. It went very well.",
+    "dilly_10_05": "Yes.",
+    "dilly_10_06": "No. That's worse. Come back.",
+    "dilly_10_07": "When your boots come up the track, the goats look up.",
+    "dilly_10_08": "People say, aren't they clever. They know who it is.",
+    "dilly_10_09": "They don't. They look up because I do.",
+    "dilly_10_10": "That's all of it.",
+    "dilly_10_11": "It was longer for the gatepost.",
+    "dilly_10_12": "This was for a ewe. Second prize. I'd to stand up in front of everybody and hold her.",
+    "dilly_10_13": "I didn't mind it. I looked at the ewe.",
+    "dilly_10_14": "If it's on your hat, I'll know where to look.",
+    "dilly_10_15": "They're all at the door, aren't they.",
+    "dilly_10_16": "It'll be round the valley by supper. The Reeve can't keep a thing in."
   },
   "events": [
     {
@@ -53,63 +104,189 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "paddock_entry"
+          "who": "dilly",
+          "mark": "paddock_at_55_65"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "paddock_at_47_65"
+        },
+        {
+          "cmd": "put",
+          "prop": "lamb",
+          "kind": "bulge",
+          "at": "paddock_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "face",
           "who": "dilly",
-          "mark": "paddock_centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "paddock_at_54_65",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dilly"
+          "cmd": "sfx",
+          "id": "animal.baa"
+        },
+        {
+          "cmd": "anim",
+          "prop": "lamb",
+          "anim": "sway",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_2_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "dilly",
-          "emote": "smile"
+          "line": "dilly_2_01"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_2_b"
+          "line": "dilly_2_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_47_65_to_52_65"
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_03"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_04"
+        },
+        {
+          "cmd": "carry",
+          "who": "dilly",
+          "prop": "lamb",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_55_65_to_53_65"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "lamb",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_53_65_to_61_63_by_53_63",
+          "ms": 130
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.baa"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "rub"
+        },
+        {
+          "cmd": "put",
+          "prop": "milk",
+          "kind": "jar-garlic",
+          "at": "paddock_centre",
+          "dx": 96,
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "dilly",
+          "prop": "milk",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_61_63_to_54_65_by_54_63",
+          "ms": 130
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_06"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dilly_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dilly_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_2_r1"
+          "line": "dilly_2_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "dilly",
-          "speed": 1.5
+          "line": "dilly_2_08"
         },
         {
           "cmd": "jump",
@@ -117,21 +294,94 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_2_r2"
+          "line": "dilly_2_09"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dilly",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_54_65_to_53_65"
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "rub"
+        },
+        {
+          "cmd": "remove",
+          "prop": "milk"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_2_c"
+          "line": "dilly_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_12"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_14"
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_15"
         },
         {
           "cmd": "give",
@@ -143,7 +393,13 @@
           "flag": "dilly-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_2_16"
         },
         {
           "cmd": "end"
@@ -166,63 +422,120 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "paddock_entry"
+          "who": "dilly",
+          "mark": "paddock_at_55_65"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "paddock_at_47_66"
+        },
+        {
+          "cmd": "face",
           "who": "dilly",
-          "mark": "paddock_centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "paddock_at_54_65",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dilly"
+          "cmd": "put",
+          "prop": "coop",
+          "kind": "crate",
+          "at": "paddock_centre",
+          "dx": 32
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_4_a"
+          "line": "dilly_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "dilly",
-          "emote": "smile"
+          "cmd": "sfx",
+          "id": "animal.cluck"
+        },
+        {
+          "cmd": "anim",
+          "prop": "coop",
+          "anim": "sway",
+          "ms": 400
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_4_b"
+          "line": "dilly_4_02"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "paddock_from_47_66_to_51_65_by_51_66",
+              "ms": 300
+            },
+            {
+              "cmd": "sfx",
+              "id": "animal.cluck"
+            }
+          ]
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_4_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_4_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dilly_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dilly_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_4_r1"
+          "line": "dilly_4_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "dilly",
-          "speed": 1.5
+          "line": "dilly_4_06"
         },
         {
           "cmd": "jump",
@@ -230,21 +543,88 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_4_r2"
+          "line": "dilly_4_07"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_4_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dilly",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_55_65_to_58_63_by_55_63"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_58_63_to_53_65_by_55_63_53_63"
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "player"
+        },
+        {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_4_c"
+          "line": "dilly_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_4_10"
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_4_11"
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.cluck"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_4_12"
         },
         {
           "cmd": "give",
@@ -255,7 +635,46 @@
           "flag": "dilly-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_53_65_to_55_65_by_53_63_55_63"
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_4_14"
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.cluck"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_4_15"
         },
         {
           "cmd": "end"
@@ -278,63 +697,204 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "paddock_entry"
+          "who": "dilly",
+          "mark": "paddock_at_54_66"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "paddock_at_48_65"
+        },
+        {
+          "cmd": "put",
+          "prop": "lamb",
+          "kind": "bulge",
+          "at": "paddock_centre",
+          "dy": 16
+        },
+        {
+          "cmd": "face",
           "who": "dilly",
-          "mark": "paddock_centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "paddock_at_55_65",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dilly"
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "sit"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_48_65_to_52_65",
+          "ms": 150
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_6_a"
+          "line": "dilly_6_01"
         },
         {
-          "cmd": "emote",
-          "who": "dilly",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_52_65_to_61_63_by_52_63",
+          "ms": 100
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_6_b"
+          "line": "dilly_6_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_61_63_to_61_60",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "jar",
+          "kind": "jar-garlic",
+          "at": "paddock_centre",
+          "dx": 96,
+          "dy": -80
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "jar",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_61_60_to_56_66_by_61_63_57_63_57_66",
+          "ms": 100
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_03"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_04"
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "rub"
+        },
+        {
+          "cmd": "remove",
+          "prop": "jar"
+        },
+        {
+          "cmd": "anim",
+          "prop": "lamb",
+          "anim": "sway",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_05"
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.baa"
+        },
+        {
+          "cmd": "anim",
+          "prop": "lamb",
+          "anim": "sway",
+          "ms": 600
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_06"
+        },
+        {
+          "cmd": "pose",
+          "who": "dilly",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_07"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dilly_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dilly_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_6_r1"
+          "line": "dilly_6_08"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "dilly",
-          "speed": 1.5
+          "line": "dilly_6_09"
         },
         {
           "cmd": "jump",
@@ -342,21 +902,36 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_6_r2"
+          "line": "dilly_6_10"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_11"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dilly",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_6_c"
+          "line": "dilly_6_12"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_13"
         },
         {
           "cmd": "give",
@@ -367,7 +942,41 @@
           "flag": "dilly-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "anim",
+          "prop": "lamb",
+          "anim": "sway",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.baa"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_6_16"
         },
         {
           "cmd": "end"
@@ -390,63 +999,149 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "paddock_entry"
+          "who": "dilly",
+          "mark": "paddock_at_55_65"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "paddock_at_47_65"
+        },
+        {
+          "cmd": "put",
+          "prop": "lamb",
+          "kind": "bulge",
+          "at": "paddock_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "face",
           "who": "dilly",
-          "mark": "paddock_centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "paddock_at_54_65",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dilly"
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_47_65_to_52_65"
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "dilly",
-          "emote": "smile"
+          "line": "dilly_8_01"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_b"
+          "line": "dilly_8_02"
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.baa"
+        },
+        {
+          "cmd": "anim",
+          "prop": "lamb",
+          "anim": "sway",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dilly_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dilly_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_r1"
+          "line": "dilly_8_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
           "who": "dilly",
-          "speed": 1.5
+          "line": "dilly_8_04"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "dilly",
+              "path": "paddock_from_55_65_to_55_59_by_55_61",
+              "ms": 320
+            },
+            {
+              "cmd": "move",
+              "prop": "lamb",
+              "path": "paddock_from_56_65_to_56_59",
+              "ms": 320
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "paddock_from_52_65_to_54_59_by_54_65",
+              "ms": 280
+            }
+          ]
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "remove",
+          "prop": "lamb"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "paddock_at_52_65"
+        },
+        {
+          "cmd": "place",
+          "who": "dilly",
+          "mark": "paddock_at_55_65"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pan",
+          "to": "paddock_at_54_65",
+          "ms": 1
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
         },
         {
           "cmd": "jump",
@@ -454,21 +1149,135 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_r2"
+          "line": "dilly_8_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_8_06"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "dilly",
+              "path": "paddock_from_55_65_to_55_59_by_55_61",
+              "ms": 320
+            },
+            {
+              "cmd": "move",
+              "prop": "lamb",
+              "path": "paddock_from_56_65_to_56_59",
+              "ms": 320
+            }
+          ]
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "remove",
+          "prop": "lamb"
+        },
+        {
+          "cmd": "place",
+          "who": "dilly",
+          "mark": "paddock_at_55_60"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pan",
+          "to": "paddock_at_54_65",
+          "ms": 1
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_55_60_to_55_65",
+          "ms": 380
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "player"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dilly",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_8_c"
+          "line": "dilly_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_55_65_to_53_65"
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_8_09"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_8_10"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_8_11"
         },
         {
           "cmd": "give",
@@ -479,7 +1288,44 @@
           "flag": "dilly-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.baa"
+        },
+        {
+          "cmd": "put",
+          "prop": "back",
+          "kind": "bulge",
+          "at": "paddock_centre",
+          "dx": 96,
+          "dy": -16
+        },
+        {
+          "cmd": "move",
+          "prop": "back",
+          "path": "paddock_from_61_64_to_55_64",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_8_13"
         },
         {
           "cmd": "end"
@@ -502,63 +1348,74 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "paddock_entry"
+          "who": "dilly",
+          "mark": "paddock_at_55_65"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "paddock_at_47_65"
+        },
+        {
+          "cmd": "face",
           "who": "dilly",
-          "mark": "paddock_centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "paddock_at_54_65",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dilly"
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_47_65_to_52_65"
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_10_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "dilly",
-          "emote": "smile"
+          "line": "dilly_10_01"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_10_b"
+          "line": "dilly_10_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dilly_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dilly_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_10_r1"
+          "line": "dilly_10_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "dilly",
-          "speed": 1.5
+          "line": "dilly_10_04"
         },
         {
           "cmd": "jump",
@@ -566,21 +1423,115 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_10_r2"
+          "line": "dilly_10_05"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_52_65_to_50_65"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_06"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_50_65_to_52_65"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "dilly"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dilly",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
           "cmd": "say",
           "who": "dilly",
-          "line": "dilly_10_c"
+          "line": "dilly_10_07"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1400
+        },
+        {
+          "cmd": "walk",
+          "who": "dilly",
+          "path": "paddock_from_55_65_to_54_65"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "paddock_from_52_65_to_53_65"
+        },
+        {
+          "cmd": "emote",
+          "who": "player",
+          "emote": "heart"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_12"
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_13"
         },
         {
           "cmd": "give",
@@ -591,7 +1542,47 @@
           "flag": "dilly-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1000
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.cluck"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.baa"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_15"
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.cluck"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dilly",
+          "line": "dilly_10_16"
         },
         {
           "cmd": "end"

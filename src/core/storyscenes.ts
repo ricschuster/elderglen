@@ -1,8 +1,22 @@
+import endingData from "../content/story-scenes/ending.json";
 import hallData from "../content/story-scenes/hall.json";
+import { BRIDGE_MAP } from "./bridge";
 import { HALL_ROOMS, LAST_ROOM } from "./bundles";
+import { giveElfLetter, giveMark, type TrailState } from "./ending";
+import { festivalToday } from "./festivals";
 import { validateScene, type Cmd, type HeartEvent } from "./heartevents";
+import { isFarmMap } from "./farmtypes";
 import type { GameState } from "./save";
 import { parseTime } from "./villagers";
+import { SUMMIT_SCENE } from "./summit";
+import { stageLongTable, SUMMIT_ID } from "./summitscene";
+import {
+  markHeard,
+  pieceById,
+  stagePiece,
+  type Piece,
+  type Room,
+} from "./songs";
 
 /**
  * Story scenes (`docs/design/144_ring1_lore.md`, section 6): the heart event
@@ -12,13 +26,15 @@ import { parseTime } from "./villagers";
  */
 export interface StoryScene {
   id: string;
-  /** The hall room whose completion owes the scene. */
-  room: string;
+  /** The hall room whose completion owes the scene; none for the ending's. */
+  room?: string;
   /** The map it plays on; its marks and paths are in that map's stage layer. */
   map: string;
   /** The line the replay-free skip and tests can name the scene by. */
   title: string;
   scene: Cmd[];
+  /** Signature hats worn from the start, villager id to colour. */
+  hats?: Record<string, string>;
 }
 
 interface StoryFile {
@@ -26,7 +42,10 @@ interface StoryFile {
   scenes: StoryScene[];
 }
 
-const files: StoryFile[] = [hallData as unknown as StoryFile];
+const files: StoryFile[] = [
+  hallData as unknown as StoryFile,
+  endingData as unknown as StoryFile,
+];
 
 export const STORY_LINES: Record<string, string> = Object.assign(
   {},
@@ -36,8 +55,30 @@ export const STORY_SCENES: readonly StoryScene[] = files.flatMap(
   (f) => f.scenes,
 );
 
+/** The song or tale staged last (`core/songs.ts`): its scene is built where people stand. */
+let staged: StoryScene | undefined;
+
+export function stageSong(p: Piece, mapId: string, room: Room): string {
+  const { lines, scene } = stagePiece(p, room);
+  return stage({ id: p.id, map: mapId, title: p.title, scene }, lines);
+}
+
+/** The summit's scene at the hall (note 39). */
+export function stageSummit(): string {
+  const { lines, hats, scene } = stageLongTable();
+  const title = SUMMIT_SCENE.sceneTitle;
+  return stage({ id: SUMMIT_ID, map: "hall", title, hats, scene }, lines);
+}
+
+function stage(s: StoryScene, lines: Record<string, string>): string {
+  Object.assign(STORY_LINES, lines);
+  staged = s;
+  return s.id;
+}
+
 export const storySceneById = (id: string): StoryScene | undefined =>
-  STORY_SCENES.find((s) => s.id === id);
+  STORY_SCENES.find((s) => s.id === id) ??
+  (staged?.id === id ? staged : undefined);
 
 const sceneOfRoom = (room: string): StoryScene | undefined =>
   STORY_SCENES.find((s) => s.room === room);
@@ -62,11 +103,46 @@ export interface StoryState {
   day: number;
   /** The day the Last Seat scene played; the bridge scene waits for a later one. */
   lastSeatDay?: number;
+  /** The day of the bridge scene; the visit on the farm waits for the morning after. */
+  bridgeDay?: number;
+  /** Aldreth's note trail by player (`core/ending.ts`). */
+  trail: Record<string, TrailState>;
 }
 
-export const newStory = (): StoryState => ({ played: [], rooms: {}, day: 0 });
+export const newStory = (): StoryState => ({
+  played: [],
+  rooms: {},
+  day: 0,
+  trail: {},
+});
 
-export const scenePlayed = (g: GameState, id: string): boolean =>
+export const BRIDGE_SCENE = "bridge-scene";
+export const VISIT_SCENE = "stage-3-visit";
+
+/**
+ * The ending's scenes: the bridge on the first dry, sunny, ordinary day after the
+ * Last Seat's scene, at any hour, on entering the village; then Aldreth on the farm
+ * from the next morning.
+ */
+export function dueEndingScene(
+  g: GameState,
+  mapId: string,
+): StoryScene | undefined {
+  const { day } = g.day.clock;
+  if (mapId === BRIDGE_MAP) {
+    if (!scenePlayed(g, LAST_SEAT_SCENE) || scenePlayed(g, BRIDGE_SCENE))
+      return undefined;
+    if (day <= (g.story.lastSeatDay ?? 0)) return undefined;
+    if (g.weather !== "sunny" || festivalToday(day)) return undefined;
+    return storySceneById(BRIDGE_SCENE);
+  }
+  if (!isFarmMap(mapId) || !scenePlayed(g, BRIDGE_SCENE)) return undefined;
+  if (scenePlayed(g, VISIT_SCENE) || day <= (g.story.bridgeDay ?? 0))
+    return undefined;
+  return storySceneById(VISIT_SCENE);
+}
+
+export const scenePlayed = (g: Pick<GameState, "story">, id: string): boolean =>
   g.story.played.includes(id);
 
 /**
@@ -147,6 +223,8 @@ export function dueStoryScene(
   mapId: string,
   visitUsed = false,
 ): StoryScene | undefined {
+  const ending = dueEndingScene(g, mapId);
+  if (ending) return ending;
   const open = g.hall.roomOpen(LAST_ROOM);
   if (open && visitUsed) return undefined;
   const last = lastSeatDue(g);
@@ -161,7 +239,20 @@ export function dueStoryScene(
 
 /** The end of a story scene, watched or skipped. */
 export function finishStory(g: GameState, id: string): void {
-  if (!scenePlayed(g, id)) g.story.played.push(id);
+  // A song or tale is only heard: it takes none of the day's one story scene.
+  if (pieceById(id)) return markHeard(g, id);
+  if (id === SUMMIT_ID) {
+    g.sceneDay = g.day.clock.day;
+    return g.summit.finish();
+  }
+  if (scenePlayed(g, id)) return;
+  g.story.played.push(id);
+  // Each gives what it gives, watched or skipped.
+  if (id === BRIDGE_SCENE) {
+    g.story.bridgeDay = g.day.clock.day;
+    giveElfLetter(g);
+  }
+  if (id === VISIT_SCENE) giveMark(g);
   g.story.day = g.day.clock.day;
   if (id === LAST_SEAT_SCENE) g.story.lastSeatDay = g.day.clock.day;
 }
@@ -203,7 +294,8 @@ export function validateStory(
     const at = (m: string): void => void out.push(`${s.id}: ${m}`);
     if (ids.has(s.id)) at("duplicate id");
     ids.add(s.id);
-    if (!HALL_ROOMS.some((r) => r.id === s.room)) at(`unknown room ${s.room}`);
+    if (s.room && !HALL_ROOMS.some((r) => r.id === s.room))
+      at(`unknown room ${s.room}`);
     for (const m of validateScene(s.scene, "", () => false, {
       lines: STORY_LINES,
     }))

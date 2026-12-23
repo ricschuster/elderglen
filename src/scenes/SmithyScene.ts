@@ -13,11 +13,10 @@ import {
   upgradeCost,
 } from "../core/upgrades";
 import { oreRows } from "./ore-rows";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The Hearthwell smithy counter (notes 44, 69 and 77): tool upgrades, geode
@@ -44,14 +43,9 @@ export class SmithyScene extends Phaser.Scene {
     const { money, message } = frame(this, "The smithy", () => this.close());
     this.money = money;
     this.message = message;
-    this.add.text(
-      48,
-      482,
+    hintLine(
+      this,
       "Arrows: move   Enter: first button   Space: second   Esc: close",
-      {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      },
     );
     this.menu = new Menu(this, {
       x: 24,

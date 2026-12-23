@@ -42,5 +42,12 @@ Node 22 and npm. Gates run in CI and a non-zero exit blocks a merge.
   far are in `scripts/audio/ingest-downloads.sh`). `node scripts/audio/credits.mjs` rebuilds the Options
   credits from the ledger. Details: `docs/audio/README.md`. `npm run playtest:audio`: the audio
   playtest (needs `npm run dev`). Audition page: `npm run dev`, then open `/audio.html`.
+- `npm run sim:finish -- [persona] [seeds, "2" or "1-12"] [maxDay]`: proof that ring 1
+  plays from day 1 to its ending on the core rules (note 143 F1). Prints, per seed, the day each
+  hall room is done, the Last Seat, the bridge scene and the visit, or what is still short.
+  A seed takes about 1 to 2 minutes; run at most two at once. `SIM_FOREKNOWN=1` lets the bot
+  know the Last Seat's list before the hall shows it. `SIM_SAVE=<file>` writes the
+  save of the Last Seat day, and `SAVE_FILE=<file> node scripts/playtest/finish.mjs` (needs
+  `npm run dev`) plays the ending from it in the real game.
 - `npm run sim`: headless sim bot. `android:sync`, `android:apk`, `android:install`: the
   Capacitor app (ADR 0008).

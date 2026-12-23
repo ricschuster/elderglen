@@ -95,13 +95,32 @@ export interface Row {
  */
 export const TOUCH_ROW_H = 52;
 
+/**
+ * The foot of every framed screen, in menu units: a list ends at `LIST_BOTTOM`, above the message line, the
+ * key hint and the Close button. The panel's rim starts at 500.
+ */
+export const LIST_BOTTOM = 446;
+export const MESSAGE_Y = 454;
+export const HINT_Y = 477;
+
+/** The line of keys at the foot of a screen. */
+export function hintLine(
+  scene: Phaser.Scene,
+  text: string,
+): Phaser.GameObjects.Text {
+  return scene.add.text(48, HINT_Y, text, {
+    ...TEXT.body,
+    color: INK.inkSoft,
+  });
+}
+
 export interface MenuOptions {
   x: number;
   y: number;
   w: number;
   title: string;
   rowH?: number;
-  /** Rows shown at once; the list scrolls to keep the cursor in view. */
+  /** The most rows shown at once (never past `LIST_BOTTOM`); the list scrolls to keep the cursor in view. */
   visible?: number;
   /** Called with the new cursor row whenever the cursor moves. */
   onCursor?: (row: number) => void;
@@ -146,7 +165,8 @@ export class Menu {
     };
     const opts = this.opts;
     this.rowH = opts.rowH ?? 44;
-    this.visible = opts.visible ?? 7;
+    const room = Math.floor((LIST_BOTTOM + 4 - (opts.y + 34)) / this.rowH);
+    this.visible = Math.max(1, Math.min(opts.visible ?? 7, room));
     this.title = scene.add.text(opts.x, opts.y, opts.title, {
       ...TEXT.body,
       color: INK.gold,
@@ -372,12 +392,15 @@ export class Menu {
       });
     });
     if (this.rows.length > this.visible) {
-      const more = this.scene.add.text(
-        x,
-        top + this.visible * this.rowH,
-        `${this.first + 1}-${this.first + shown.length} of ${this.rows.length}`,
-        TEXT.small,
-      );
+      // On the title's line, so it never meets what stands under the list.
+      const more = this.scene.add
+        .text(
+          x + w,
+          y,
+          `${this.first + 1}-${this.first + shown.length} of ${this.rows.length}`,
+          TEXT.small,
+        )
+        .setOrigin(1, 0);
       this.objects.push(more);
     }
   }
@@ -419,7 +442,7 @@ export function frame(
   const money = scene.add
     .text(720, hosted ? 54 : 48, "", TEXT.body)
     .setOrigin(0, 0);
-  const message = scene.add.text(48, 460, "", TEXT.body);
+  const message = scene.add.text(48, MESSAGE_Y, "", TEXT.body);
   if (hosted) return { money, message };
   button(scene, 808, 448, 96, 44, "Close", onClose);
   scene.input.keyboard?.on("keydown-ESC", onClose);

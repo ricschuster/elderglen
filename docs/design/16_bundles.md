@@ -659,6 +659,58 @@ the bot's day changed, not traced.
 - Options 2 (rare fish weight), 4 (`required: 5`) and 6 (wool) stay proposals, none applied. With
   pots working, Trap Catch finishes in 14 of 20 expert runs, so option 4 looks unnecessary.
 
+## Last Seat numbers and pacing, settled (2026-12-22, #181)
+
+Rulings by Claude in the ring 1 run (note 143, ruling 4). All numbers stay tunable after play.
+
+**Measured first:** `npm run sim`, today's build. Expert, 12 runs of 168 days: the Last Seat opens in 2 of 12 runs,
+median day 134; the target is about day 168. Expert and intermediate, 8 runs each of 336 days: 2 of 8 and 0 of 8. More
+time did not help, so the unfinished bundles were traced (`trace.ts`, 6 expert runs of 224 days).
+
+- **Storyteller's was short through the game itself.** The old things came from 2 to 3 percent of dug spots. A player
+  who digs every Forest spot needed a median of 29 days for two of them, and 115 days in the worst 1 of 100. **Changed:**
+  seed packet 8, pressed flower 7, faded ribbon 6 (Forest) and carved bead 7 percent (Secret Woods). Median 10 days,
+  worst 1 of 100 40 days. The pressed flower also serves the Remembrance stew (note 113). Considered: a sure find after
+  so many spots (a hidden rule), and fewer slots (2 of 5; the bundle would then need no digging at all).
+- **Lamplighter's and the Harvest Feast are short through the bot.** It makes no oil or candles for the first and hardly
+  saves goods for the second. A standing lamp is in the carpenter's stock on 16 of 336 days, and is one of three ways.
+- **The Last Seat quantities stay** (100 wood, 100 stone, 30 bars in two bundles, 15 cloth, and the feast and fish
+  slots). Each good is one that an earlier bundle already asked for, in amounts a year 2 farm makes in a few weeks. The
+  bridge has no cost of its own: The Long Road is the bridge.
+- **Dropped:** a heavier rare fish weight, Trap Catch at 5 and the wool change. Those bundles finish in 11 or 12 of 12
+  expert runs.
+
+**The ring 1 proof (note 143 F1, 2026-12-23).** `npm run sim:finish` plays from day 1 until the stage 3 visit. Twelve
+seeds, 336 days (three years). Each cell is the median day, with the earliest and latest run in brackets.
+
+| Day done | Expert, before (today's build) | Expert | Expert, knows the Last Seat early | Intermediate |
+| --- | --- | --- | --- | --- |
+| Foragers' shelf | 90 (11 of 12) | 85 (85-88) | 89 (86-94) | 90 (87-174) |
+| Larder | 125 (11 of 12) | 80 (70-88) | 88 (77-97) | 121 (99-159) |
+| Water room | 42 (10 of 12) | 32 (29-56) | 32 (29-56) | 46 (36-150) |
+| Hearth | 162 (5 of 12) | 96 (92-104) | 108 (97-115) | 148 (120-174) |
+| Guests' board | 119 (2 of 12) | 119 (70-119) | 119 (70-119) | 120 (81-183; 11 of 12) |
+| Last Seat opens | 162 (1 of 12) | 119 (97-119) | 119 (105-119) | 150 (120-183; 11 of 12) |
+| Last Seat done | never (0 of 12) | 160 (all 12) | 119 (115-137) | 177 (162-273; 11 of 12) |
+| Stage 3 visit | never | 162 (162-164) | 122 (117-139) | 179 (164-275; 11 of 12) |
+
+- **The second column is the honest one.** That bot learns a room's list when the hall opens the room, as a player does.
+  It keeps shop hours, shop days, year two prices and shelves, and buys animals from the keeper. The third column
+  (`SIM_FOREKNOWN=1`) stocks the Last Seat's goods from day 57, like a player on a second game.
+- **Day 160** is oil: the Hearth Fire asks for it, the bot presses it from corn, and corn is a summer crop. A player who
+  did not save oil before the room opens in spring of year two waits for summer.
+- **Day 119** is the Cook's third dish: a mushroom stew from the first potato of year two. Potatoes grow in spring only,
+  and the bot has no kitchen in the first spring and keeps none back. The other two need letters from Odette. In 2 of
+  12 expert runs the bundle is done by day 82.
+- **Intermediate seed 11** (not done in 336 days in the table) was the bot: the Cook's third dish waited on a potato,
+  and it never brought one in, though the seed is sold every spring. With the tree rule of note 36 the same seed
+  finishes on day 273.
+- **Game faults found and fixed:** cooking and crafting took only plain goods, so silver and gold milk or wheat could not
+  be used; a bundle prize was lost when the backpack was full.
+- **Still open:** the Last Seat opens about 50 days before the day 168 target (not changed). One intermediate run in 12
+  does not finish the Cook's bundle in three years. The sim does not walk to the workbench, and it is one bot: its days
+  are not a player's days.
+
 ## Room rewards that did nothing (owner, 2026-11-12, #871)
 
 - **Guests' Board:** +500 friendship with everyone met (Stardew, recalled, the saved

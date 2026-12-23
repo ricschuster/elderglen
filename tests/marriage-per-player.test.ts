@@ -301,7 +301,7 @@ describe("save and sync", () => {
     expect(host.marriage.spouse).toBe(VIL);
     expect(host.marriage.married).toBe(true);
     expect(host.marriage.exes).toEqual(["linnet"]);
-    expect(back.flags).toEqual(["other"]);
+    expect(back.flags).toEqual(["other", "bedroom-bed-p1"]);
     expect(back.players.get("g2").marriage.stage).toBe("none");
     expect(host.friendship.capHearts(VIL)).toBeGreaterThanOrEqual(10);
   });

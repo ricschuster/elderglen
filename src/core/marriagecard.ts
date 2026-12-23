@@ -1,6 +1,6 @@
 // What the two-player marriage screens show (note 12, "Two-player screens needed"): the yes or no
 // proposal card, the hall ledger rows and the wedding cutscene text. Pure view models, so the
-// scenes stay thin. Free of Phaser and the DOM. Placeholder text.
+// scenes stay thin. Free of Phaser and the DOM.
 import { DIVORCE_FEE } from "./marriage";
 import type { PlayerId } from "./players";
 import * as pm from "./playermarriage";
@@ -22,7 +22,7 @@ export function proposalCard(
   if (!x) return undefined;
   return {
     from: x.proposer,
-    text: `PLACEHOLDER TEXT: ${nameOf(x.proposer)} holds out a promise token. Say yes and the wedding is in three days. Unanswered, the offer lapses tonight.`,
+    text: `${nameOf(x.proposer)} holds out a promise token. Say yes, and the wedding is in three days. With no answer by tonight, the token goes back.`,
   };
 }
 
@@ -85,7 +85,7 @@ export function ledgerRows(
 export const weddingWaiting = (b: pm.PlayerMarriageBook, key: PlayerId) =>
   b.unseenWedding.includes(key);
 
-/** The wedding cutscene: short placeholder lines, the couple named, everyone else a guest. */
+/** The wedding cutscene: short lines, the couple named, everyone else a guest. */
 export function weddingLines(
   b: pm.PlayerMarriageBook,
   key: PlayerId,
@@ -96,9 +96,9 @@ export function weddingLines(
   const a = nameOf(x.proposer);
   const o = nameOf(x.other);
   return [
-    "PLACEHOLDER TEXT: The wedding",
-    `The village gathers on the green. ${a} and ${o} stand together.`,
-    `The two ledgers are read and joined. ${a} and ${o} are wed.`,
+    "The wedding",
+    `The whole village is on the green, hats and all. ${a} and ${o} stand together.`,
+    `The two ledgers are read out, the good pages twice, and joined. ${a} and ${o} are wed.`,
     `They will share ${a}'s cabin from tonight.`,
   ];
 }

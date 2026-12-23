@@ -1,0 +1,1357 @@
+{
+  "shared": {
+    "first": "Hello. I'm {name}. You'll see me about.",
+    "from0": [
+      "The road goes right past your farm.",
+      "Good to see somebody working that ground.",
+      "The green is a good place to sit down.",
+      "Mind how you go."
+    ],
+    "from4": [
+      "You look well. The farm must suit you.",
+      "I was hoping I'd run into you."
+    ],
+    "from8": [
+      "There you are. That's better.",
+      "It's a better day for seeing you."
+    ],
+    "seasons": {
+      "spring": "Everything's coming up at once.",
+      "summer": "Long days, now. Plenty of light.",
+      "fall": "It smells of apples and bonfires.",
+      "winter": "Wrap up. It gets dark early."
+    },
+    "rain": ["At least the fields get a drink.", "Good weather for a roof."],
+    "hint": {},
+    "hall": "The hall has a light in it again.",
+    "bridge": "It's good to see the road in use.",
+    "already": "We've had our talk for today.",
+    "birthday": "It's my birthday today.",
+    "love": "This is wonderful. Thank you!",
+    "like": "That's kind. Thank you.",
+    "neutral": "Thank you.",
+    "dislike": "Oh. Thanks.",
+    "hate": "No, please. Not that.",
+    "today": "{name} has had a gift from you today. Keep that one for another day.",
+    "week": "{name} has had two gifts from you this week, and that is plenty. Start again on Monday."
+  },
+  "people": {
+    "odette": {
+      "first": "You're the new one at Oriel's farm. Odette. General store, and every seed in it. Look first, touch second, and prices are on the shelf.",
+      "from0": [
+        "Seeds are a sum. What it costs, what it fetches, how many days. Do that first.",
+        "Beans come back. Pick them, wait three days, pick them again. One seed. I ought to charge more.",
+        "If you're only looking, look at the dear end.",
+        "Have you seen a pencil? Never mind. Somebody always has one."
+      ],
+      "from4": [
+        "You pay in the right coins. It's a small thing. I notice small things for a living.",
+        "Dorrie does the books. I do the shouting. It comes out even.",
+        "Melon jam. That's all I'll say. If anybody asks what I'd like, which nobody does.",
+        "Cauliflower's twelve days. Count what's left of the month before you buy, not after."
+      ],
+      "from8": [
+        "I got the weight wrong on that last bag. It went wrong your way. Don't argue with a scale.",
+        "Fitch asked what you'd fetch. I told him you're not stock.",
+        "There's a stool behind the counter. It's for people who aren't buying. There's only the one.",
+        "I tell everybody I can't be talked down. You've never once asked. That's how it's done."
+      ],
+      "seasons": {
+        "spring": "Parsnips are four days, seed to sack. If you're new to it, buy parsnips.",
+        "summer": "Corn goes in now and stands right through to autumn. It's dear. It's dear once.",
+        "fall": "Pumpkins want thirteen days. I sell seed right up to the day it's too late. Ask me what day it is.",
+        "winter": "Nobody buys seed in this. I count the jars. Then I count them the other way."
+      },
+      "rain": [
+        "Rain waters your field for nothing. I can't compete with that.",
+        "Wipe your feet. That floor's been washed, and I know what it cost."
+      ],
+      "hint": {
+        "room": "larder",
+        "line": "That larder in the hall wants a parsnip, a potato and a cauliflower. All three are on my shelf in spring. I'm not pushing."
+      },
+      "hall": "The hall's mending. I've sold more nails this month than in five years. I'm only saying.",
+      "bridge": "Road folk over the bridge, wanting things I've never stocked. I've written it all down. I've run out of paper.",
+      "already": "You've had your chat. The next one's tomorrow, at the same price.",
+      "birthday": "It's my birthday. I've marked nothing down. I did think about it.",
+      "love": "Now that's worth having. What do you want for it? Nothing? I'll have to sit down.",
+      "like": "That's good stock, that is. I'd have paid for it. Don't tell me what.",
+      "neutral": "I'll find a shelf for it.",
+      "dislike": "Hm. I'd not get a penny for that, and nor would you.",
+      "hate": "Not near my shop. I sell food."
+    },
+    "dorrie": {
+      "first": "Good day. I'm Dorrie. I do the accounts at the general store, the shelves, and the worrying. You'll find me walking the green most mornings.",
+      "from0": [
+        "What are you growing? I ask everybody. I like to write down the answers.",
+        "Three things keep a farm: seed in time, water every day, and a list.",
+        "Odette sounds cross when she's adding. She's nearly always adding.",
+        "You've earth on your sleeve. So have I, only mine's flour."
+      ],
+      "from4": [
+        "I like the green when it's empty. One path, one bench, one person nodding at me.",
+        "I put a peach by, once, to have later. Fitch had it sooner. I'd put another by, if I had one.",
+        "Your shop bill was quite right. I went over it twice for the pleasure of it.",
+        "Tomatoes take eleven days, and then you may pick every four. I find that very restful."
+      ],
+      "from8": [
+        "I've put you in the book under 'regulars'. There are four of you, and one's a cat.",
+        "You must come and sit in our kitchen, one of these days. Fitch will try to sell you the spoon.",
+        "You asked how I was, and you waited. People don't, you know. I've written that down too.",
+        "Odette says I've been humming. I asked her for the date, the time and the tune."
+      ],
+      "seasons": {
+        "spring": "Kale, potatoes and cauliflower. I've walked round every garden, and those are the three ahead.",
+        "summer": "Radishes in six days, melons in twelve. It depends how you feel about waiting.",
+        "fall": "Cranberries cost a great deal, give two at a time, and go on giving. I approve of cranberries.",
+        "winter": "No walk on the green for me in this. I walk round the shop. It's fifteen paces, and one stool."
+      },
+      "rain": [
+        "Three umbrellas in the shop, all of them Odette's, and all of them out on loan.",
+        "I like the rain on the shop roof. It's very even."
+      ],
+      "hint": {
+        "room": "guests-board",
+        "line": "The hall wants dishes for its board: a pumpkin soup, a mushroom stew, a market pie. Any three from the list would do."
+      },
+      "hall": "I went up to look at the hall. Swept floor, warm wall, one room put right. I had to come home and tell somebody.",
+      "bridge": "Strangers on the green, and every one said good morning. I counted twenty good mornings, two hats and a goat.",
+      "already": "We've had our talk, and it was a nice one. I shall see you tomorrow.",
+      "birthday": "It's my birthday today. There'll be tea, cake, and Odette saying what the cake cost.",
+      "love": "Oh, how lovely. How lovely, how kind, and how did you know?",
+      "like": "That's very nice indeed. I shall put it where I can see it.",
+      "neutral": "Thank you. I'm sure there's a place for it.",
+      "dislike": "Oh. Well. It's the thought, isn't it. Usually.",
+      "hate": "I'm going to put that down. Over there. And wash my hands."
+    },
+    "fitch": {
+      "first": "I'm Fitch. I'm six. I've got things. I'm on the green mostly, if you want to do business.",
+      "from0": [
+        "What have you got in your pockets? All of them.",
+        "What would you give for this? You can't see it till you say.",
+        "I've got two of something. I can't tell you what. One's better.",
+        "Mum's shop's only got new things. Mine's got found things."
+      ],
+      "from4": [
+        "You can look at my best one. For as long as I count to ten. I count fast.",
+        "I had an apple, and I swapped it, and I wish I hadn't. It was a red one.",
+        "Pim says my shop's a hole in the grass. It's a hole in the grass with a shop in it.",
+        "If you dig with a hoe you find old things sometimes. Beads and that. I'd want to see them first."
+      ],
+      "from8": [
+        "You're my best customer. You're the only one who comes back.",
+        "I've put you down for first look. At everything. That's not cheap, normally.",
+        "Somebody asked me who my best friend was. I said, what would you give me for it?",
+        "I'd not swap you. I thought about it. Somebody offered me a whistle."
+      ],
+      "seasons": {
+        "spring": "I'm looking for eggs that nobody wants. Not hen eggs. Good ones.",
+        "summer": "I found a shell, and it was miles from the sea. I think it walked.",
+        "fall": "Bramble berries! I had a bag of them. I've got the bag.",
+        "winter": "I sold a snowball. He came back and said it was wet."
+      },
+      "rain": [
+        "My pockets are full of water. It's no good. Nobody's buying it.",
+        "I'm not allowed out. I'm doing indoor business. There's a table, and I'm under it."
+      ],
+      "hint": {
+        "room": "foragers-shelf",
+        "line": "They want daffodils and dandelions for the hall. And leeks. I offered them a good stick."
+      },
+      "hall": "There's a room in the hall that's all mended. I looked on the floor. They've swept it. It's a terrible waste.",
+      "bridge": "I sold a stone to a man from over the bridge. He'd got loads of stones. I'm very good at it.",
+      "already": "We've done our business. I'm shut. That's what this hand means.",
+      "birthday": "It's my birthday! I'm open for presents till bedtime.",
+      "love": "Is it for keeps? Really? What do I have to give you? Say it quick, before you change your mind.",
+      "like": "That's good, that is. I could get two things for that.",
+      "neutral": "I'll take it. I take everything. It's for the bottom of the box.",
+      "dislike": "I don't stock that.",
+      "hate": "Yuck. No. You'd have to pay me. How much have you got?"
+    },
+    "alder": {
+      "first": "Hello, hello. Mind that one, it's only just come up. I'm Alder. I do the garden by my burrow first thing, and stack for Odette after.",
+      "from0": [
+        "Have a look at your ground before you look at your list. It'll tell you what it wants.",
+        "Everything I grow leans to the left. I think I must.",
+        "There's a slug I know. He starts at the top of the row and I start at the bottom.",
+        "Water's better first thing. Then it's done, and you can stand about."
+      ],
+      "from4": [
+        "Red cabbage. Nine days, and it comes up like a sunset. I could eat it raw. I have.",
+        "I tell the seedlings where you live. They like to know who's about.",
+        "You've to pick kale before it gets proud. Six days, that's all it asks.",
+        "I'd a seedling in my hat, and I bowed to Hester."
+      ],
+      "from8": [
+        "I walked past your fence and stood there a bit. It's coming on, that. All of it.",
+        "I kept you the end of a row. Come and see it, when it's got something to say.",
+        "I'd sooner be wrong about the frost with you than right about it with anybody else.",
+        "If I'm not at the store I'm looking at something small. You know where. You'll nearly step on me."
+      ],
+      "seasons": {
+        "spring": "Everything's pushing. You can hear it, if you get down. Bring something to kneel on.",
+        "summer": "Hot peppers have five days in them and then they start again. I can't eat them. I like their spirit.",
+        "fall": "It's all coming in at once. I've run out of baskets. I've started on hats.",
+        "winter": "The ground's asleep. You can still get a hoe in it for snow tubers. Say sorry first."
+      },
+      "rain": [
+        "There you are. Drink up, everybody.",
+        "I ought to go in. I'll just see this row get its share."
+      ],
+      "hint": {
+        "room": "larder",
+        "line": "The hall wants crops by the five, and good ones. Parsnips, say. Feed your ground and they come up better."
+      },
+      "hall": "I put a pot in the hall window, now there's a window worth it. It leans to the left.",
+      "bridge": "There's a seed come over that bridge on somebody's boot. I don't know it. I've put it in a pot to find out.",
+      "already": "I've told you all I know, today. Come back when something's sprouted.",
+      "birthday": "It's my birthday. I got up early to tell the beans. They'd remembered.",
+      "love": "Oh, now. Look at that. Look at the colour in it. I'll have to tell the whole row.",
+      "like": "That's grand. That'll do me good, that will.",
+      "neutral": "I'll find a bit of ground for it.",
+      "dislike": "Ah. It isn't that I mind it. I'll just put it downwind.",
+      "hate": "No. No, I can't have that near anything with roots. Sorry."
+    },
+    "bramwell": {
+      "first": "Bramwell. Smithy. Tools, mostly. Bring me a blunt one and I'll bring you a better one.",
+      "from0": [
+        "Five bars and the money, I'll make your tool a better tool. Two days.",
+        "Hm.",
+        "Look after an edge and it looks after you.",
+        "Door sticks, at mine. I know it sticks. I've been busy with everybody else's."
+      ],
+      "from4": [
+        "Potato, baked. Salt. That's dinner. I don't know what the rest of them are doing.",
+        "You've got a proper swing now. I can hear it from here.",
+        "Got a geode, bring it to the smithy. I'll crack it. Twenty-five. I like seeing what's in them.",
+        "Korvi's better than me at lamps. She'd tell you herself."
+      ],
+      "from8": [
+        "You can come round behind the anvil. Mind the bucket. Not many do.",
+        "Made you a horseshoe. You've no horse. It's a paperweight, then.",
+        "I was about to go. I'll not, now.",
+        "I had something to say. Went out of my head. You're standing where it was."
+      ],
+      "seasons": {
+        "spring": "Everybody's hoe breaks the same week. Every year.",
+        "summer": "Too hot for a forge. I say it every day. Then I light it.",
+        "fall": "Good light, this. While it lasts.",
+        "winter": "Warmest place in the village, the smithy. That's why they all come in to ask the price of nails."
+      },
+      "rain": [
+        "Rust weather. Dry it off. Whatever it is.",
+        "You're dripping. That's how rust starts."
+      ],
+      "hint": {
+        "room": "hearth",
+        "line": "Hall wants bars. Five copper, five iron, three gold. Smelt them yourself, you'll not grudge them."
+      },
+      "hall": "Hall's got a room done. Those hinges are mine. They'll see us both out.",
+      "bridge": "Mended a wheel for a man off the road. He asked what I thought of the bridge. I said it's up.",
+      "already": "Said it all. Had the two things to say.",
+      "birthday": "Birthday. Aye. No fuss. There's a pie, if you're asking.",
+      "love": "Hm! That's. Hm. That's proper, that is. Stand back, I'm looking at it.",
+      "like": "Aye. That's good. I can use that.",
+      "neutral": "Right. Ta. I'll find it a hook.",
+      "dislike": "Hm. I'll. Hm. Somebody'll want it.",
+      "hate": "No. Not that. Off with you."
+    },
+    "hattie": {
+      "first": "There you are, the new one! I'm Hattie, I keep the inn, and that's Podge's cooking you can smell on me. You've a hungry look. Come in and sit!",
+      "from0": [
+        "Have you eaten? When? What? That's not eating, that's a snack!",
+        "We open at noon, and we shut when they've gone home. They never go home!",
+        "Pim! Put that down! Not you, love, you carry on. PIM!",
+        "Who's that with you? Nobody? There's room for him as well."
+      ],
+      "from4": [
+        "I put cheese in most things. If it's not better for cheese, I put in more cheese!",
+        "You've a regular seat at mine now. It's the one with the leg. Podge's seeing to the leg.",
+        "Everybody turns up at my bar by the evening. If you're looking for somebody, sit down and wait, and eat something!",
+        "You fetch the good eggs. I say so to everybody. I shout it."
+      ],
+      "from8": [
+        "You come in by the kitchen, from now on. The front's for people I don't know yet!",
+        "I laid one extra again. Then in you came. I don't know why I ever count.",
+        "If you're poorly, you send word, and there'll be soup at your gate before the word's gone cold.",
+        "Podge asked who I was smiling at. I said I'd wind. Come here, you've a crumb on you."
+      ],
+      "seasons": {
+        "spring": "They come in with mud up to here and they want salad. Salad!",
+        "summer": "Doors open, windows open, and still they sit by the oven. Take that coat off!",
+        "fall": "Bring me a leek, bring me a potato, bring me anything! It's stew till the snow comes.",
+        "winter": "Fire's up. Hands out. Turn round. Now the other side. There, you're done!"
+      },
+      "rain": [
+        "Look at you! Towel! Podge, towel! Stand there and drip, I've got to mop it anyway.",
+        "I like a wet night. Nobody can say they're just off."
+      ],
+      "hint": {
+        "room": "guests-board",
+        "line": "That hall wants bread, honey cake and a pot of tea on its board. That's not a lot to ask. That's manners!"
+      },
+      "hall": "I've been up to that hall with a bucket. One room fit to sit in, and nobody sitting in it! It wants a kettle.",
+      "bridge": "I've had every bed full since that bridge! I've had a man asleep in the bath! He says it's the best bath he ever slept in!",
+      "already": "You again! Lovely! I've told you everything I know, so have a bun.",
+      "birthday": "It's my birthday, and I'm not to lift a finger! Who left that plate there? I'll get it.",
+      "love": "Oh, you never! Podge, look at this! Look what I've been given! I'm going to put it by the bar and tell everybody!",
+      "like": "That's kind. That's going straight in the pot, or on the shelf. One or the other!",
+      "neutral": "Lovely. I'll find somebody for it.",
+      "dislike": "Is it? Right. Yes. It takes all sorts, doesn't it, love.",
+      "hate": "Out the back with that! Straight out! There's people eating!"
+    },
+    "podge": {
+      "first": "Podge. I cook, over at the inn. Come round the back any time, there's always a spoon going. Hattie's the loud one. I'm the warm one.",
+      "from0": [
+        "Some days are soup. You can't chew them, you just get them down you. Tomorrow'll be pie.",
+        "I go round the square about eleven, to see what's walking about on the stalls.",
+        "A quiet pot wants watching. A noisy one'll tell you.",
+        "You've a look of somebody who eats over the sink. I'm not judging. It's a good sink."
+      ],
+      "from4": [
+        "You're like a good crust. You hold things in.",
+        "I had a mushroom stew that came out purple. It had ambitions.",
+        "Red cabbage wants an apple with it, and a long sit-down. So do I.",
+        "If you find a chanterelle, in autumn, under the trees, I'd go a long way for a chanterelle. I'd go as far as the door."
+      ],
+      "from8": [
+        "Hattie laughs differently when you're in. I listen for it, over the frying.",
+        "I keep a bowl back. It's not a big bowl. It's got your chip in it.",
+        "You've got to let a thing rest, after. Meat, bread, people. Sit there and rest.",
+        "I tried a new pudding out on Pim. She gave it six out of five. That's how I know she's ours."
+      ],
+      "seasons": {
+        "spring": "Leeks and new potatoes. You could cook that asleep. I've done it.",
+        "summer": "It's too warm to cook. It's warm enough that the butter's doing it for me.",
+        "fall": "Pumpkin, mushroom, potato. That's a hotpot, that's three old friends in a bath.",
+        "winter": "Winter's a slow oven. You put yourself in at one end and you come out done."
+      },
+      "rain": [
+        "That's a stock-pot sky, that is. Let it simmer.",
+        "Everybody comes in out of the rain hungry. I couldn't have planned it better."
+      ],
+      "hint": {
+        "room": "last-seat",
+        "line": "The last of the hall wants three cooked meals, three jars, three cheeses and three honeys. That's not a list, that's a party."
+      },
+      "hall": "They've a room done at the hall. It's like the first slice out of a cake. Now you can see what's in it.",
+      "bridge": "Had a traveller in who puts honey on his cheese. I've been awake thinking about it.",
+      "already": "I'm all talked out. There's still soup.",
+      "birthday": "It's my birthday. I'm not allowed near the kitchen, so I'm standing near the kitchen.",
+      "love": "Oh, now you're talking. Now you're talking! That's a whole evening, that is.",
+      "like": "That's a good honest thing, that. I'll do right by it.",
+      "neutral": "It'll find its pot. Everything's got a pot.",
+      "dislike": "That's got character. I'll say that for it.",
+      "hate": "I'll let that one out the back door, very gently, and we'll not mention it to the soup."
+    },
+    "pim": {
+      "first": "I'm Pim! I live at the inn! I'm the fastest on the green, you can ask, only you'd have to catch them first! Bet you can't!",
+      "from0": [
+        "First to the gate! Go! You didn't go! That's one to me!",
+        "You're not to step on the cracks. That's the rule. I only just made it, so you're all right so far.",
+        "Dare you to eat a radish and not make a face! I did. I made it afterwards.",
+        "Mum says walk. This is walking. It's just quick."
+      ],
+      "from4": [
+        "I'm captain, and you're second, and Wren's the lookout, because you can't get her down!",
+        "I had two puddings by going round the table. Nobody said it had to be different people!",
+        "You're quite fast for somebody that big.",
+        "If you let your energy run out you go all wobbly and drop. So eat something! I eat all the time, and look at me!"
+      ],
+      "from8": [
+        "You can be captain. For a bit. Till I say. That's long enough.",
+        "I let you win. I didn't. But I'd say I did, if you wanted.",
+        "I've told everybody you're on my side. So you've got to be, now.",
+        "I saved you half a bun. It was a whole bun when I saved it."
+      ],
+      "seasons": {
+        "spring": "The green's all squelch! New rule! Whoever falls over's the winner!",
+        "summer": "I'm allowed out later! It's the best rule there is, and I didn't even make it!",
+        "fall": "Jumping in the leaves counts as a bath. I asked Dad and he was busy, so yes!",
+        "winter": "I can go right across the green on my back! There's only the one bump!"
+      },
+      "rain": [
+        "I'm indoors, and there's four tables, and you're not allowed to touch the floor! That was the floor!",
+        "It's only water! It falls out of the sky at YOU, it's not your fault!"
+      ],
+      "hint": {
+        "room": "water-room",
+        "line": "They want fish at the hall! River ones! I said I'd get one with my hands. I got a leaf."
+      },
+      "hall": "There's a mended bit in the hall, and it echoes! I shouted a rude word and it said it back!",
+      "bridge": "I've been over the bridge and back, there and back, there and back! It's sixteen, if you don't count when I hopped!",
+      "already": "You've had your turn! It's somebody else's go!",
+      "birthday": "It's my birthday so I win everything today! That's a real rule! It's in the actual rules!",
+      "love": "For ME? Mine? All of it? I'm not sharing! I'll share a bit! No, I won't!",
+      "like": "Yes! Thanks! I was going to say please, only you were too quick!",
+      "neutral": "What does it do? Does it do anything?",
+      "dislike": "Urgh. Do I have to? Is it a dare?",
+      "hate": "That's DISGUSTING. That's the worst one ever! Give it to Wren!"
+    },
+    "aurelle": {
+      "first": "Your hands, please. Good. I am Aurelle. I am the healer here. If you are tired, hurt or merely curious, I am behind the counter until five.",
+      "from0": [
+        "You are standing on the outside of your left foot. Stop that, and the knee will thank you in six days.",
+        "Eat before you are tired. It is easier to keep strength than to fetch it back.",
+        "I look at hands first. Faces tell me what people would like me to think.",
+        "Willow for the head, honey for the throat, and a chair for nearly everything else."
+      ],
+      "from4": [
+        "That scratch will close by Thursday, or by the day after Wednesday, if you prefer it.",
+        "I walk by the river in the evenings. It has never once described a symptom to me.",
+        "A clear crystal in the window tells me the hour by its light. It is the only clock I have liked.",
+        "Dandelions are not a mistake. They are in the wrong place, and very good for the liver."
+      ],
+      "from8": [
+        "You always knock. You are the only one of them who does. I have the kettle on before you have stopped.",
+        "You are quite well. I know that you did not ask. I like to say it.",
+        "You sat with the others in my waiting room, and they stopped coughing to listen. I may have to prescribe you.",
+        "I have a list of things that are worth walking a long way to look at. I added your gate."
+      ],
+      "seasons": {
+        "spring": "Daffodils in the Forest. Bring me none, or bring me one, but look at them.",
+        "summer": "In the summer the fiddleheads uncurl in the deep woods. They are greener than they need to be.",
+        "fall": "Everybody has a cough, and everybody says that it is nothing. It is thirty nothings so far.",
+        "winter": "Three layers. Not two thick ones. Three."
+      },
+      "rain": [
+        "Wet socks are the whole of my winter income. Go home and change them.",
+        "It will rain until night. I should stay in, if I were made as you are."
+      ],
+      "hint": {
+        "room": "hearth",
+        "line": "The hall wants candles, oil and standing lamps. Any two would serve. People fall over things in the dark, and then they come to me."
+      },
+      "hall": "There is a warm room at the hall. I have had four fewer coughs since. I make no claim. I only count.",
+      "bridge": "A carter came over the bridge with a splinter from two valleys away. It was a new kind of splinter. I was delighted.",
+      "already": "You were well when I last looked. That was today. You are still well.",
+      "birthday": "It is my birthday. I shall not say which. You would only sit down.",
+      "love": "Oh. That is exactly right. Give me a moment. I would like to look at it properly.",
+      "like": "That is good. I shall make use of it, and I shall think of you when I do.",
+      "neutral": "Thank you. I shall find out what it is for.",
+      "dislike": "I see. No, I have seen worse. It was in a jar.",
+      "hate": "Put that down, and show me your hands. Both sides."
+    },
+    "dunmar": {
+      "first": "Good day. I am Dunmar. I keep the library. The books may be read, the chairs may be sat in, and the fines tin is by the door.",
+      "from0": [
+        "Quiet, please. No, you were quiet. I say it to encourage the others.",
+        "If you should find a loose page, anywhere at all, I would be obliged to see it. One does turn up.",
+        "I am asked whether I have read them all. I have not established that. I have read most of them twice.",
+        "A book held open face down is a book in pain. I mention it generally."
+      ],
+      "from4": [
+        "You have returned everything that you have borrowed. You have borrowed nothing, but the principle holds.",
+        "The gallery is glad of old things and good stones. If you have dug something up, I will tell you what it was.",
+        "I am partial to a mushroom stew. It is the only soup that one can read beside. The rest of them splash.",
+        "There are seventeen mistakes in the history of this valley. I mean in the book. I could not speak for the valley."
+      ],
+      "from8": [
+        "I have moved the good chair nearer the window. It was not for me. I do not care for the window.",
+        "I find that I had saved up a remark for you. It was better on Tuesday.",
+        "You may put your cup down on my desk. I have looked into it, and I seem not to mind.",
+        "I was asked for a reference on your behalf. By myself. It was very favourable."
+      ],
+      "seasons": {
+        "spring": "A draught, a sneeze, and a bee in the poetry. The season has been officially received.",
+        "summer": "I read by the river on summer evenings. I have lost two hats and no pages.",
+        "fall": "A leaf is not a bookmark. I say so every autumn. I have a drawer of them now.",
+        "winter": "This is the proper weather for books. Any other kind is an interruption."
+      },
+      "rain": [
+        "Kindly shake that outside. Paper has a long memory.",
+        "I have three buckets out, and all three are for people's umbrellas."
+      ],
+      "hint": {
+        "room": "guests-board",
+        "line": "The hall is collecting old things. Beads, ribbons, a seed packet. They turn up under a hoe, now and then."
+      },
+      "hall": "I have been to see the room at the hall. I looked for an error in it. I shall have to go again.",
+      "bridge": "A visitor has come over the bridge and asked for a book I do not have. It is the best thing that has happened to me this year.",
+      "already": "I believe we have covered that. Chapter two is tomorrow.",
+      "birthday": "It is my birthday. I have marked the occasion by reading something with pictures.",
+      "love": "I. Yes. Well. That is not at all what I was expecting, and I have no footnote for it.",
+      "like": "How very suitable. I shall file it under 'pleasant'.",
+      "neutral": "Thank you. I shall establish what it is presently.",
+      "dislike": "That is certainly an object.",
+      "hate": "Not near the books. Not near me. I should not like it to be near you."
+    },
+    "tilda": {
+      "first": "Tilda. I'm the carpenter. Coops, barns, bigger houses. Bring me wood and money and stand back about four feet.",
+      "from0": [
+        "Measure it twice. Then get somebody else to measure it.",
+        "I build. Rufus helps. It takes a day longer, and it's a better day.",
+        "You want a coop, a barn or a silo, you come to the sawmill. You want it by tomorrow, you've come to the wrong sawmill.",
+        "That fence of yours is out by two inches. It isn't hurting anybody."
+      ],
+      "from4": [
+        "Your gate's square. I looked. I don't say that to everyone.",
+        "I don't take jam. I take copper, I take iron, I take a hot pepper. I like to know I'm alive.",
+        "Fell a tree and see to the stump as well. There's more wood in it than you'd think, and you'll not trip on it.",
+        "A thing's either level or it's talking to you."
+      ],
+      "from8": [
+        "I drew you a shelf. You didn't ask. It's square.",
+        "You hold a level right. You breathe out. Nobody taught you that.",
+        "When I go past your place I slow down about a yard. That's the wall. I'm checking the wall.",
+        "I've two pencils. I'd lend you one. I've only ever said that to the one person, and he lost it."
+      ],
+      "seasons": {
+        "spring": "Wood's wet and so's the ground. Order now, everybody. They'll all order in autumn.",
+        "summer": "Good drying weather. I stack it, I turn it, I sit on it. That's the trade.",
+        "fall": "Get your roof seen to before the snow. I say it every year. I say it from a ladder.",
+        "winter": "Indoors work. Joints. Rufus tells the stories, and I sand till he's done."
+      },
+      "rain": [
+        "Coop roof, barn roof, hall roof. You know who you've built well for on a day like this.",
+        "Mind that plank. It's got a puddle. It's a level puddle, mind."
+      ],
+      "hint": {
+        "room": "foragers-shelf",
+        "line": "Hall wants fifty wood, fifty stone and thirty fiber. That's a morning's work with a sharp axe. Two with yours."
+      },
+      "hall": "That's my beam in the hall. It was seven inches out when I went in. It isn't now.",
+      "bridge": "Marl did the stone. I did the rail. Lean on it. Go on. That's what it's for.",
+      "already": "We've done today. You're four words over as it is.",
+      "birthday": "Birthday. I've had the day measured. It's the same length as the others.",
+      "love": "Well. That's solid, that is. That's going on the bench where I can see it.",
+      "like": "That'll do nicely. That'll get used.",
+      "neutral": "Hm. I'll see what it holds up.",
+      "dislike": "I'd use that to wedge a door. Not a door I liked.",
+      "hate": "That's not coming over my step. That's staying outside, and downhill."
+    },
+    "rufus": {
+      "first": "Rufus! I'm at the sawmill, with Tilda. She does the building and I do the shavings. See that plank? Now there's a story in that plank.",
+      "from0": [
+        "Guess the bird! Go on. No. It's not a duck, either. Everybody says duck.",
+        "This table had a brother. It's in the inn, the one that wobbles. It was always the lively one.",
+        "I hit my thumb, and I laughed, and then I hit the other one to see if it was as funny.",
+        "Every knot in the wood's where a branch thought of something."
+      ],
+      "from4": [
+        "I fish by the river path of a Saturday. I've caught cold there, twice.",
+        "There's a chair at the inn with a face in the back of it. That's not a knot. That's Walter.",
+        "Tilda gives me the big saw when she wants to talk and the little one when she doesn't.",
+        "Oak, maple, pine. You put a tapper on each and they all give you something different. It's like asking people the time."
+      ],
+      "from8": [
+        "I made you a spoon. It came out a bit of a paddle. If you ever get a very big egg, you're set.",
+        "Wren says you're all right. She said it from up a tree, mind. That's her considered opinion.",
+        "You laugh in the right place, and it isn't always where I put it.",
+        "I've whittled you. It's a good likeness. It's a heron. But it's got your way of standing."
+      ],
+      "seasons": {
+        "spring": "First warm day, I open the shop doors, and I've a swallow's opinion of everything I do till autumn.",
+        "summer": "I fell asleep in the shavings. Tilda swept round me. She's a very tidy woman.",
+        "fall": "Best wood of the year, now. It smells of toast and thunder.",
+        "winter": "I carve by the stove. There's a whole shelf of birds up there, and not two people agree on any of them."
+      },
+      "rain": [
+        "You hear that? That's the roof telling the gutter a joke. It's a long one.",
+        "I've known wetter. I'll not say where. I was in it at the time."
+      ],
+      "hint": {
+        "room": "hearth",
+        "line": "The hall wants light. Three standing lamps, ten of oil, twenty candles, and any two will do. I'd do the candles. They smell better."
+      },
+      "hall": "I did the carving in that hall room! It's vines. If anybody tells you it's sausages, it's vines.",
+      "bridge": "There's a man come over the bridge who guessed the bird first time. He said 'duck'. I'd carved a duck. I'm still not over it.",
+      "already": "I've told you that one already today! It gets better overnight.",
+      "birthday": "It's my birthday! I was born in a sawmill. Between two planks. Very nearly a shelf!",
+      "love": "Look at that! Look at the grain on it! Has it got a grain? I don't care! Look at it!",
+      "like": "That's champion, that is. There's a story in that already.",
+      "neutral": "That's a something, that is! I'll whittle round it.",
+      "dislike": "Ha! That's a joke, is it? It's a good one. I'll get it in a minute.",
+      "hate": "Oh, now, that's gone in my shavings. That's gone right down in. Tilda! Shovel!"
+    },
+    "wren": {
+      "first": "Wren. I'm from the sawmill. If you can't see me, look up.",
+      "from0": [
+        "There are fourteen steps to our loft. You can do it in five.",
+        "A pigeon weighs less than it looks.",
+        "I saw you coming before you did.",
+        "That branch would hold you. That one wouldn't."
+      ],
+      "from4": [
+        "Pine nuts are up on the mountain, in winter. You have to look under the right ones.",
+        "I had a fried egg. That's one I didn't put back.",
+        "Your chimney's got a loose bit. Left side. I wasn't on it.",
+        "Six crows on your fence, on a good day. They're waiting for you to go in."
+      ],
+      "from8": [
+        "You can see my window from the green. If the cloth's out, I'm in.",
+        "You don't shout 'get down'. That's why I come down.",
+        "I kept you a feather. It's a good one. It's from the middle.",
+        "I moved over. There's room on the branch. You don't have to."
+      ],
+      "seasons": {
+        "spring": "There's four eggs in the one by the mill. I'm not saying which side.",
+        "summer": "It's cooler high up. Everybody's at the bottom, being hot.",
+        "fall": "You can see everything when the leaves come off. You can see who's got a hole in their roof.",
+        "winter": "Snow's no good for climbing. It tells on you."
+      },
+      "rain": [
+        "It's dry next to the trunk. On the side away from the river.",
+        "The birds go quiet first, and then it rains. I don't know who tells them."
+      ],
+      "hint": {
+        "room": "foragers-shelf",
+        "line": "The hall wants hazelnuts, and plums off the mountain. It's autumn for both. I can reach the plums."
+      },
+      "hall": "The beams in the mended room are good now. I went along all of them.",
+      "bridge": "You can see the bridge from our roof. Fifty-one people yesterday. One dog.",
+      "already": "I've said it.",
+      "birthday": "It's my birthday. I'm taller. I checked on the door.",
+      "love": "Oh. That's going in the box. The high one.",
+      "like": "That's good. I've got a place for that.",
+      "neutral": "All right.",
+      "dislike": "I don't like those. It's all right. You didn't know.",
+      "hate": "That smells. I'm going up."
+    },
+    "cuthbert": {
+      "first": "Ah. Welcome. Cuthbert, reeve of Hearthwell, steward of the hall and master of the post. One lives at the Outpost. One is generally at the counter.",
+      "from0": [
+        "One does like a clear counter. One has not seen it since spring.",
+        "The road trader calls on Wednesdays and Saturdays, at the Outpost yard. One regrets to say that there is haggling.",
+        "If a thing is worth doing, it is worth doing on the proper form.",
+        "Do read the news board. One writes it out oneself. The capitals are considered rather good."
+      ],
+      "from4": [
+        "One had a radish at noon. It was a very correct radish.",
+        "One is asked to settle arguments. One listens to both sides, and then it is lunch.",
+        "There are orders on the board, from neighbours who want a thing brought. They do pay. One has seen to that.",
+        "The chain is not heavy. It is only that one knows it is there."
+      ],
+      "from8": [
+        "One has put your name at the top of a list. It was the visitors' list. There was only the one name.",
+        "Do come in by the yard. One waives the bell.",
+        "One was about to have a slice of cake, in an official capacity. It has been cut in two. That is a coincidence.",
+        "It is a great comfort when somebody asks how the hall does, and stays for the answer."
+      ],
+      "seasons": {
+        "spring": "The Hat Parade falls on the tenth of spring. One is never nervous. One merely irons the ribbon twice.",
+        "summer": "Cake Day falls on the eighth of summer. One goes as the reeve. One has been mistaken for a guest.",
+        "fall": "The Harvest Showing falls on the ninth of fall. One does not judge. One could not look a marrow in the eye afterwards.",
+        "winter": "The Midwinter Feast falls on the twenty-fifth. One has written to everybody about it. One had a reply from oneself."
+      },
+      "rain": [
+        "The post is dry. One is less so. That is the right way about.",
+        "One has put a bucket under the news. It ran."
+      ],
+      "hint": {
+        "room": "foragers-shelf",
+        "line": "The hall's first shelf is for what grows wild, a few things from each season. One suggests looking down. One found a leek that way."
+      },
+      "hall": "A room of the hall, restored! One stood in the doorway for some time. One had something in one's eye. It was dust. It was not dust.",
+      "bridge": "Forty-one letters from over the bridge, all of them for people who live here. One had to sit down upon the parcels.",
+      "already": "One has already had the pleasure today. It was a pleasure. Do come tomorrow.",
+      "birthday": "It is one's birthday. The day after the feast. One is given a good deal of what was left.",
+      "love": "Oh, I say. For oneself? One hardly. One has gone quite pink. One can tell by the ears.",
+      "like": "How very handsome. It shall be entered in the book under 'kindnesses'.",
+      "neutral": "Received with thanks. One will stamp it.",
+      "dislike": "Ah. Yes. One is sure that it is somebody's favourite.",
+      "hate": "One must ask you to take that outside. One asks it as reeve."
+    },
+    "cordelia": {
+      "first": "A new head! Hold still. Oh, that's a splendid one. I'm Cordelia, and I make the hats. The shop's by the square, and you're to come in at once.",
+      "from0": [
+        "Tip it a little to the left. There. Now you look as if you know something.",
+        "A hat remembers where it's been. Yours has been under a hedge.",
+        "Every great thing you do earns you a hat. I hear about it, I run up the hat, and there it is for sale.",
+        "Never mind the size. Heads settle."
+      ],
+      "from4": [
+        "Bring me cloth, bring me ribbon, bring me grapes! I sew better with a grape in.",
+        "I can tell a fortune from a brim. Yours says 'mud'. It's a very hopeful mud.",
+        "Barnaby wore the peacock one all morning and told people it was me.",
+        "That colour is shouting. I adore it. Never ask it to be quiet."
+      ],
+      "from8": [
+        "You've got good at standing still. I could do your whole hem while you talked, and I'd not hear a word.",
+        "I put a pin in for you. It's in the cushion. It means I'm to remember something nice.",
+        "Come and be looked at. Everybody else comes to look.",
+        "I had a bad seam and a worse morning, and then you came in, all over straw. I feel gorgeous."
+      ],
+      "seasons": {
+        "spring": "Daffodils! Ridiculous, glorious, trumpeting things. I want one on every hat, and one in every jug.",
+        "summer": "Straw, straw, straw. I dream in it. I wake up scratched.",
+        "fall": "Russet! Plum! Amber! The trees do my whole window for me, and never a bill.",
+        "winter": "Felt and fur and a great deal of hat. Nobody has a face till spring."
+      },
+      "rain": [
+        "Rain on felt! I can hear it shrinking!",
+        "Under here, quickly. I'd sooner lose the hat than the head."
+      ],
+      "hint": {
+        "room": "guests-board",
+        "line": "The hall's after flowers for dye. Any four. A poppy, a dahlia, a tulip and a cornflower, and I'd faint."
+      },
+      "hall": "The mended room at the hall is divine. It wants a hat. I don't know how, but it wants a hat.",
+      "bridge": "Did you see what came over that bridge? Hats with NO brim. None! I followed one of them for half an hour.",
+      "already": "I've looked at you once today, and it was perfect. Don't let's spoil it.",
+      "birthday": "It's my birthday! I've changed four times, and it's only going to get worse!",
+      "love": "Oh! Oh, it's glorious! Don't speak! I'm deciding where to faint!",
+      "like": "Now that is charming. That's going straight in the window.",
+      "neutral": "How interesting. It's waiting for something. I'll find out what.",
+      "dislike": "It's very brave of you, carrying that about.",
+      "hate": "Not near the felt! Not near the felt! Oh, it's touched the felt."
+    },
+    "barnaby": {
+      "first": "Cordelia. I make the hats. No? Then I must be Barnaby, and I carry them. I'm on the green toward evening, drawing people badly.",
+      "from0": [
+        "Quite right. I couldn't agree more. What did you say?",
+        "I've drawn you already. It's a cow. I had to start before you got here.",
+        "I never touch wine. Is that wine?",
+        "You're the farmer. I know, because everybody's told me, and I didn't listen."
+      ],
+      "from4": [
+        "I'm told it's rude to stare, so I squint, and then it's art.",
+        "Cordelia's asked me to be sensible for an hour. I'm saving it up.",
+        "I like red cabbage. There, that's a true one. You'll never guess which of the others was.",
+        "If you want the reeve to talk, ask him for the short version. It's exactly the same, but he sighs."
+      ],
+      "from8": [
+        "I told Cordelia something nice about you. She asked what I was after. I'm still looking into it.",
+        "I'd miss you, I expect, if you went anywhere. I'd say I hadn't noticed.",
+        "You laughed before I'd got to it. That's not how it's done. Do it again.",
+        "That one's true, by the way. I thought I'd say. I've lost track of which."
+      ],
+      "seasons": {
+        "spring": "Everything's in bud. I've drawn it as cabbages. Nobody's complained.",
+        "summer": "I sit on the green till the light's gone. Then I draw what I think was there.",
+        "fall": "I've gone down to the river to draw. It won't keep still. I've asked it nicely.",
+        "winter": "I'm in the back, sewing. I know. I've been told I do it beautifully. It's a dreadful blow."
+      },
+      "rain": [
+        "I like rain. It does all the shading.",
+        "I left my drawings out in it. They're much improved."
+      ],
+      "hint": {
+        "room": "larder",
+        "line": "The hall's larder wants eggs, milk and wool. I offered to do it a drawing of them."
+      },
+      "hall": "I went to see the hall. The mended room's very ugly, and I shall be going back every day.",
+      "bridge": "A lady from over the bridge bought a drawing of the reeve. She thought it was a pear.",
+      "already": "I'm not in. I've said so twice.",
+      "birthday": "It isn't my birthday. There's no cake. I shan't be at the inn from seven.",
+      "love": "Oh, I can't stand it. Take it away. No, don't you dare. Give it here.",
+      "like": "I've got one of these. I haven't. Thank you.",
+      "neutral": "Just what I always didn't know what it was.",
+      "dislike": "How thoughtful. I'll treasure it, somewhere else.",
+      "hate": "I love it. I'm joking. I need you to know that I'm joking."
+    },
+    "linnet": {
+      "first": "Hello, I'm Linnet, I'm at the inn, I carry things, I run by the river first, what's your name, tell me on the way back!",
+      "from0": [
+        "Can't stop, well I can, there, I've stopped, how are you, good, got to go!",
+        "Is it true you came by cart, how far, what did you see, was there a hill, what was behind it?",
+        "I had tea, I had half of tea, it's on a wall somewhere.",
+        "If you cut behind the inn it's twenty steps shorter, I counted, I was racing the soup."
+      ],
+      "from4": [
+        "I asked Lane what's past the last hill and she said another hill, and I thought, that's TWO.",
+        "I run when I'm thinking and I run when I'm not, so there's no way of telling.",
+        "You walk like somebody who's going to get there, I walk like I've left something on the stove.",
+        "Eat a bit as you go, I do, a peach or something, you last longer and you don't drop, I've dropped."
+      ],
+      "from8": [
+        "I went past your farm and I went back past it, it wasn't on the way, either time.",
+        "I tell Thistle about you, she says 'you've told me', and I say this is a different bit!",
+        "I slowed down when I saw it was you, did you notice, that was me being slow!",
+        "I saw a thing this morning and I thought, I'll tell you that, and I ran so fast to tell you that I've lost it!"
+      ],
+      "seasons": {
+        "spring": "The path's dry, the PATH'S DRY, I've been waiting since midwinter, come on!",
+        "summer": "I swim instead now, it's like running only everybody leaves you alone!",
+        "fall": "The leaves go at the same speed as me, I've checked, some of them cheat.",
+        "winter": "Hattie's got me in the kitchen till it thaws, I've run round the table so much I've worn a bit!"
+      },
+      "rain": [
+        "It's not that wet, it's only wet if you stand in it, don't stand in it!",
+        "I went out, I came back, I went out again to make sure, yes, it's raining."
+      ],
+      "hint": {
+        "room": "water-room",
+        "line": "The hall wants fish, river ones, sea ones, night ones, I'd be no good, I can't sit still long enough to be wet!"
+      },
+      "hall": "Have you been up to the hall, there's a whole room, it's warm, I ran all round it, it's seven seconds!",
+      "bridge": "There's a ROAD, it goes over the bridge and it keeps GOING, you can see it going, have you SEEN it?",
+      "already": "We did today, that was today, I'll catch you tomorrow, I mean I'll really catch you!",
+      "birthday": "It's my birthday, I've been up since four, I've had cake twice, feel how fast my heart's going!",
+      "love": "For me, really, I'm going to run round the green with it, hold this, no, I'm holding it, thank you, thank you!",
+      "like": "Oh, that's nice, that's really nice, I'll put it, where'll I put it, I'll carry it!",
+      "neutral": "Thanks, what is it, no, don't tell me, I'll work it out on the way!",
+      "dislike": "Oh, right, yes, no, it's fine, I'll just put it down, over there, a long way over there!",
+      "hate": "Urgh, no, sorry, no, I've gone, I'm already gone!"
+    },
+    "thistle": {
+      "first": "Oh. Sorry. Yes. Thistle. I'm at the inn, in the kitchen and then at the bar. I was listening. I was only a page behind.",
+      "from0": [
+        "Potatoes. You asked what the smell was, didn't you. Or somebody did.",
+        "It's quiet by the river, about four. I go and hear how it's getting on.",
+        "I like the start of things. Nobody's cross yet.",
+        "I dropped a plate. It was at a sad bit."
+      ],
+      "from4": [
+        "Dunmar lets me have the end chair at the library. We don't talk. It's a very good conversation.",
+        "The lake in the Forest goes flat at night, and there's a fish that comes up to look. Any night. I'd like to see it.",
+        "I think everybody's in the middle of a story, and they've been told it's a Tuesday.",
+        "Yes, I'd love some. Oh. That was yesterday, wasn't it."
+      ],
+      "from8": [
+        "I say things to you in my head, on the way here. You're very good in them. You're better, though, like this.",
+        "I kept my finger in the page the whole time you talked. I've only just noticed I've lost it.",
+        "You don't mind waiting for the end of my sentence. There. That was it.",
+        "If you were in a book I'd read you slowly."
+      ],
+      "seasons": {
+        "spring": "There's blossom in the gutter. It looks as though somebody's torn up a letter, and been sorry.",
+        "summer": "It stays light too long. You can't tell when a chapter ought to stop.",
+        "fall": "I like autumn best. Everything's on its last page, and it isn't worried.",
+        "winter": "Crocuses, in the snow, in the Forest. Like a word somebody meant to rub out."
+      },
+      "rain": [
+        "Don't run. It's only telling you something, lots of times.",
+        "I left the window open to hear it. The flour's wet. Hattie doesn't know yet."
+      ],
+      "hint": {
+        "room": "guests-board",
+        "line": "Crocuses make dye. The hall wants flowers for that, any four sorts. I keep looking at things and thinking what colour they'd be."
+      },
+      "hall": "It's warm, in the hall, in that one room. I read a whole chapter standing up. I'd gone in to dust.",
+      "bridge": "There was a woman from over the bridge who told me how a story ended. It's a different end from ours. I like both.",
+      "already": "I think we got to the end of that one. There'll be another tomorrow.",
+      "birthday": "It's today. My birthday. I didn't like to interrupt.",
+      "love": "Oh. No, I'm not sad. It's just very. Oh.",
+      "like": "That's kind. I'll say so properly in a minute, when I've thought how.",
+      "neutral": "Thank you. It'll mean something later. Things do.",
+      "dislike": "I'll put it with the. Yes. Somewhere.",
+      "hate": "I'd rather you hadn't. Sorry. I said that quite loudly, for me."
+    },
+    "hester": {
+      "first": "So you're from the farm. I say nothing, but I knew it by the boots. Hester. I'm on the bench in the square, mornings, and I miss very little.",
+      "from0": [
+        "I say nothing. But somebody was seen carrying a very large cheese, and it wasn't Tuesday.",
+        "Sit down. You needn't talk. People do, though, if you leave a gap.",
+        "This is for the reeve. It's a scarf. It'll itch. He knows what he did.",
+        "You've had your hair done. No? Then somebody's said something nice to you. Who?"
+      ],
+      "from4": [
+        "I'm told that a certain somebody at the store is very partial to peaches. And I don't mean the one who shouts.",
+        "Walter says he caught a fish as long as the bench. We've a very short bench.",
+        "My dear, I never repeat gossip. So do listen, the first time.",
+        "If you ever have a flower honey over, I'd know what to do with it. Quietly. With a spoon."
+      ],
+      "from8": [
+        "I told Podge you were a good sort. By supper he'd been told it by four people. That's how it's done.",
+        "You may hold the wool. I don't let just anybody hold the wool. They squeeze.",
+        "I heard a thing about you, and I put it about that it wasn't true. It was very nice. You'd have been embarrassed.",
+        "You remind me of somebody. I'll not say who. She was a great deal of trouble, and I was fond of her."
+      ],
+      "seasons": {
+        "spring": "Everybody's washing's out. You can learn a lot from a clothes line.",
+        "summer": "Too hot for wool. I'm doing it anyway. It's for somebody I'm VERY cross with.",
+        "fall": "They all come by with baskets, and they all say, 'It's nothing much.' I look in the baskets.",
+        "winter": "I only come out for an hour, in this. The news keeps better in the cold."
+      },
+      "rain": [
+        "Nothing to see but umbrellas. You have to go by the ankles.",
+        "Walter's under my feet, so I know what the fish did in the year of the flood. All of them."
+      ],
+      "hint": {
+        "room": "hearth",
+        "line": "They want wool for the hall. Eight fleeces, off a sheep or a rabbit, and some fiber with it. I offered them a scarf."
+      },
+      "hall": "I had a look round that hall room. There's a nail in the wrong place. I say nothing. It's lovely.",
+      "bridge": "Strangers! With news! I've not had a sit-down since that bridge. There's a woman two valleys off who's left her husband for a baker!",
+      "already": "You've had today's. If I gave you all of it, you'd not come back.",
+      "birthday": "It's my birthday, and I say nothing. I've said nothing to everybody I met.",
+      "love": "Oh, you dear thing. Oh, that's gone right to the needles. Look, I've dropped a stitch.",
+      "like": "Well, isn't that thoughtful. I shall mention it. Widely.",
+      "neutral": "How nice. I'm sure I don't know who told you I wanted one.",
+      "dislike": "I say nothing. I'm saying it quite hard.",
+      "hate": "I shall be telling people about this. I shan't have to make any of it up."
+    },
+    "walter": {
+      "first": "Walter. I fish by the river path, mornings, and I sit in the square after. You'll have heard about me from a trout.",
+      "from0": [
+        "There's a reedling in the river called Gerald. He bites all year. He's never learned.",
+        "I had a hat that a heron nested in. I didn't like to say anything till the eggs were through.",
+        "Fish can't count. That's why I tell them how many I've had.",
+        "I was struck by lightning once, on the square bench. Didn't mind it. It was a cold day."
+      ],
+      "from4": [
+        "If you want a catfish, go down to the marsh at dusk. Take a sandwich for yourself, and one for him.",
+        "My father could whistle a salmon up the bank. Couldn't whistle it down again. We'd a very full kitchen.",
+        "That fisher's stew at the inn, I've had it speak to me. It said, 'Have another.'",
+        "Hester's knitted a net. It caught a cold."
+      ],
+      "from8": [
+        "You sit well. There's folk who sit like they're about to get up. You sit like a stump. I mean it kindly.",
+        "I named one after you. Big fellow. Never where you expect him. Good colour.",
+        "I'll leave you my spot. Not yet. I'm using it.",
+        "You don't say 'Really?' That's what I like. A fish hears that, it's off."
+      ],
+      "seasons": {
+        "spring": "There's a perch in the Forest lake in spring that'll take anything. I lost a boot to him. He's a left foot.",
+        "summer": "I was so hot on the bank I had to throw myself back.",
+        "fall": "Old Mossback only comes up in the rain, in autumn. I've shaken his hand.",
+        "winter": "It's cod, in winter, off the beach, and it's eels in the river at night. I send the eels a card."
+      },
+      "rain": [
+        "Best fishing there is. They come up to see what the noise is.",
+        "I'd be out in it, only Hester's hidden my boots. They're in the oven. I'm not to know."
+      ],
+      "hint": {
+        "room": "water-room",
+        "line": "For the hall's lakes, you'll want a carp, a cold quill, that sort. Any three. Tell the carp I sent you."
+      },
+      "hall": "They've a room done at the hall. I saw it when it was wet. There was a pike in the pantry.",
+      "bridge": "I went over that bridge and I met a man who's known Gerald for years.",
+      "already": "I've told you today's. If I start on tomorrow's, I'll be ahead of myself.",
+      "birthday": "Birthday. I'm a hundred and thirty. I'm not, but the fish think so, and I don't like to disappoint them.",
+      "love": "Now then. Now, that's a beauty. I'll not even need to make it bigger.",
+      "like": "That's very decent of you. I'll tell folk it fought.",
+      "neutral": "I had one of these. It swam off.",
+      "dislike": "I'd throw that back, myself.",
+      "hate": "I've had that on a hook once. I cut the line, and burned the rod, and moved."
+    },
+    "toby": {
+      "first": "I'm Toby. Do you want to see something? It's in here. You have to be quiet. I live with my gran and grandad, but I'm by the river mostly.",
+      "from0": [
+        "It's asleep. You can look, but breathe the other way.",
+        "Why do worms come up?",
+        "I found a hole. I'm waiting to see whose it is.",
+        "There's a beetle that's green and blue. It depends which side you are."
+      ],
+      "from4": [
+        "I've got a shell that isn't from here. You can hear it's not from here.",
+        "If you look under a stone you've got to put it back. It's their roof.",
+        "Do snails know each other?",
+        "There are shells on the beach that only come in summer. Shiny ones. And curly ones in winter."
+      ],
+      "from8": [
+        "I saved you a place. It's just there. You have to lie down.",
+        "I don't show Pim. She'd want to race it.",
+        "You can hold it. It likes you. It doesn't go to the toilet on people it likes.",
+        "What do you look at, when nobody's showing you anything?"
+      ],
+      "seasons": {
+        "spring": "There's frogs. There's hundreds. They're only as big as a full stop.",
+        "summer": "I'm allowed to stay out till the first bat. There's always one that's early.",
+        "fall": "The acorns have got hats. All of them. Did you know?",
+        "winter": "Where do they go? I looked under everything."
+      },
+      "rain": [
+        "There's a snail race on our step. It started this morning.",
+        "Rain's good. Everybody comes out. Not people."
+      ],
+      "hint": {
+        "room": "water-room",
+        "line": "They want things in shells for the hall. You get them in pots, from the river and the sea. You've to give the pot some bait."
+      },
+      "hall": "There's a spider in the mended room. She got there first. I told the reeve, and he said she could stay.",
+      "bridge": "I sat on the bridge and looked underneath. There's a fish that lives in the shade of it now.",
+      "already": "I've got to watch this now.",
+      "birthday": "It's my birthday. I'm not telling anybody. I told you, though.",
+      "love": "Is it for me? Can I keep it? Can I show it to somebody? He's in my pocket.",
+      "like": "Oh. That's nice. I like the edge of it.",
+      "neutral": "Does anything live in it?",
+      "dislike": "I don't think I want that. Is that all right?",
+      "hate": "It's scaring him. Please can you put it a long way away?"
+    },
+    "dilly": {
+      "first": "Oh. Hello. I'm. Dilly. It's the farmstead, in the Forest. If you want hens. Or. Yes. Sorry. I'm better with goats.",
+      "from0": [
+        "The goats think you're taller than last time. They notice hats.",
+        "You need a coop first. For hens. Tilda builds them. Then you come to. Well. Here.",
+        "Thursday's eaten a glove. If it was yours. Sorry. If it wasn't, whose was.",
+        "Do you want to. No. It's all right. There's a gate, that's all."
+      ],
+      "from4": [
+        "I'm better in the mornings. There's only animals.",
+        "If you see to them every day they give you better milk. It isn't a trick. They just like being. You know. Seen to.",
+        "The Reeve got out. The hen, not the. She was sitting on his doorstep. The other one's.",
+        "The goats think you should come in and sit down. There's a bucket."
+      ],
+      "from8": [
+        "I told the hens you were coming, and you did. So now they believe everything I say.",
+        "You don't mind if I don't. You just stand there. It's nice.",
+        "The goats think Tuesday's too long till Monday. I don't know what they mean.",
+        "I did a whole conversation at the store. Two sentences. I thought of telling you, all the way home."
+      ],
+      "seasons": {
+        "spring": "Everything's having babies. I've not slept. I've been sat on by a. It's fine. It's lovely.",
+        "summer": "Let them out in the grass. They eat for nothing, and they like it. Shut the gate after, or. Yes.",
+        "fall": "Cut your grass now, if you've a silo. For hay. You'll want it, when it's all under snow.",
+        "winter": "They need hay in, and somewhere warm. A heater's good. I bring the small ones in with me."
+      },
+      "rain": [
+        "Goats won't come out. I've said it's only water. One of them looked at me.",
+        "Come in out of the. Mind the hen. Mind the other hen."
+      ],
+      "hint": {
+        "room": "larder",
+        "line": "They want eggs, for the hall. And milk, and wool. I could tell you which end the. Well. You'd find out."
+      },
+      "hall": "I went and saw it. The hall. When there was nobody there. I took a goat.",
+      "bridge": "There was a man with a mule. From over the bridge. The mule and I had quite a long talk.",
+      "already": "I've used up today's. Of talking. The hens can have what's left.",
+      "birthday": "It's my. It's today. Birthday. I told the goats, and they've eaten the card.",
+      "love": "Oh. That's. Oh! Everybody, look! I can't. You'll have to imagine I said something.",
+      "like": "That's really kind. The goats think so too. I think so first.",
+      "neutral": "Thank you. I'll put it up high. Because of the goats.",
+      "dislike": "Oh. It's. Somebody'd like it. A goat would.",
+      "hate": "Please don't. They can smell it. So can I."
+    },
+    "rosmarin": {
+      "first": "There you are, and about time, I said to Badger. No, he said it to me. Rosmarin. In the tower, in the Forest, past the garden. Wipe your spade.",
+      "from0": [
+        "Good morning, Your Worship. That's the heron. You I don't know yet, but I like your ears.",
+        "Never cut a toadstool on a. It's a Thursday. Or it's never cut a Thursday. It's in the stew somewhere.",
+        "I've a pot on. I've had it on since the. Goose feathers. Since before.",
+        "Badger says he's an owl. I've let him. He's got his pride."
+      ],
+      "from4": [
+        "Frost roots! In the ground, in the cold, under your hoe. Lovely muddy things. Everyone else brings me cheese.",
+        "I put my spoon down, and it's gone for a walk. That's not me, that's spoons.",
+        "I counted the toads this morning. Six. Or five and a wink. They move when you look at them.",
+        "You stand by the fence very well. Some people just lean."
+      ],
+      "from8": [
+        "I'd a thing to tell you, I've put it down somewhere, and when I pick it up it'll be yours.",
+        "You bring the outside in with you. On your boots, mostly. I sweep it up and keep it.",
+        "Badger likes you. He came down off the. He nearly came down.",
+        "Come in, come in, not that door, that's a cupboard. It's a nice cupboard. There's a chair in it."
+      ],
+      "seasons": {
+        "spring": "Up it all comes, everything I'd put down for the winter. Good morning! Good morning, madam! That's a fern.",
+        "summer": "It's too bright to brew. The steam gets ideas. I stand in the ring and let it all go over.",
+        "fall": "Mushrooms! Quick, before they've changed. Wild garlic too. In the Forest, under the. Under the Forest.",
+        "winter": "Snow on the tower. It's like living in a pudding. Badger's gone inside a boot."
+      },
+      "rain": [
+        "Ah, the big washing-up. Leave your hat on, it's only the sky.",
+        "Rain's the best thing for a brew. You put the pot out, and you're halfway there."
+      ],
+      "hint": {
+        "room": "foragers-shelf",
+        "line": "The hall's shelf wants rare ones. A morel, a snowcap, wild ginger. They're not rare to each other, of course."
+      },
+      "hall": "Somebody's lit up a room in the old hall. I felt it in my teeth. The good teeth.",
+      "bridge": "People on the road again. The heron's told me. He stood on one leg about it.",
+      "already": "We've done this bit. Or it's tomorrow already. No, we've done it.",
+      "birthday": "It's my birthday, or it's Badger's. We share. He has the evening.",
+      "love": "Ooh! Ooh, you clever duck! That's going in the good jar, with the lid!",
+      "like": "Now that's a proper something. I'll know what for by supper.",
+      "neutral": "Put it on the pile. No, the other pile. That one's asleep.",
+      "dislike": "Hm. It's very made, isn't it. Somebody's gone and done things to it.",
+      "hate": "Goose feathers! Take it out, take it out! Badger, don't look!"
+    },
+    "rundahl": {
+      "first": "Good day to you. They call me Old Greencoat, and I have stopped arguing. I keep a fire in the Forest, off the farm road, and there are always two cups. Sit down.",
+      "from0": [
+        "I was walking along, thinking of a great many things in no particular order, and then there was a hedgehog. I forget the rest.",
+        "You will find the Forest is kinder to people who are not in a hurry. So is the tea.",
+        "Do you take it strong? I am afraid that it does not matter. There is only the one kind.",
+        "I have a pocket for useful things and a pocket for good things. This is a button, so I do not know."
+      ],
+      "from4": [
+        "One hears it said that a stranger is only somebody who has not yet had the tea. I should call that a warning.",
+        "There is wild garlic in the Forest in the autumn, and you may follow your nose to it, as I did, into a ditch.",
+        "I mended this hem by firelight. It has given the coat a rather thoughtful look.",
+        "I used to know a man who could tell where he was by the taste of the rain. He was generally wrong, but never lost."
+      ],
+      "from8": [
+        "I have been keeping a story warm for you. It is not quite done in the middle.",
+        "You have a way of sitting down that makes the fire look better. I cannot explain it. I put on another log.",
+        "I went by your gate, and there was a light, and I thought, good. That was all. I went on to the wood.",
+        "When you are as old as I am, you will find you have been listening the whole time. It is much the best part."
+      ],
+      "seasons": {
+        "spring": "There is a spring in every step, and mud in every other. I met a frog who seemed to be going the same way.",
+        "summer": "I sit by the lake in the afternoons, now, and let the day go by on the other side.",
+        "fall": "The hazels up the mountain are heavy. I had one in my pocket, and it began to make plans.",
+        "winter": "Snow makes a very honest book of a path. I read that a fox had been, and had changed its mind."
+      },
+      "rain": [
+        "I have a tent, two cups and a hole. It is all going splendidly but for the hole.",
+        "Rain on canvas is the oldest song there is. I know all of the words."
+      ],
+      "hint": {
+        "room": "foragers-shelf",
+        "line": "The hall asks for what the cold gives. Crocus, snowdrop, cress. I find that one goes out for them and comes back with something else."
+      },
+      "hall": "There is a lamp in a window of the hall. I came down the wood path in the dark, and saw it, and walked a little slower.",
+      "bridge": "I stood on the bridge a while. A cart came one way, and a child came the other. It is a very good thing to be in the way of.",
+      "already": "We have had today's tea. Tomorrow's is no better, but it will be hot.",
+      "birthday": "It is my birthday. I do not count them now. I put out a third biscuit.",
+      "love": "Well, now. Do you know, I had one of these in my hand the first time I ever. Thank you. Thank you.",
+      "like": "That is kindly done. It shall go in the good pocket.",
+      "neutral": "I am sure that it will come in useful. Things do, if one gives them long enough.",
+      "dislike": "Ah. I will put it by the path. Somebody may be coming who wants one.",
+      "hate": "I do not think that the fire would like it. I do not think that I should ask."
+    },
+    "korvi": {
+      "first": "Korvi. Forge. Ore and coal, over the counter. You're standing in my light.",
+      "from0": [
+        "State what you want. Then I'll state what it costs.",
+        "That hinge squeaks. I can hear it from here. Whose is it.",
+        "Ore goes in, bars come out. Coal's the bit everybody leaves off the list.",
+        "Don't touch that. Or that. That one's cool."
+      ],
+      "from4": [
+        "You came all this way up. It's two heats, on foot. You'll have been hungry.",
+        "Ember trout. Mountain lake, summer, dusk. They look like something I dropped.",
+        "I do a lamp in five heats. Bramwell does it in eight. He sings.",
+        "People ask what I'm making. If it's not on a shelf, it's not made."
+      ],
+      "from8": [
+        "Your boots want a nail. Give them here. It's half a heat.",
+        "You can stand in the light. I've got used to it.",
+        "I'd had enough of people today. Then it was you. Talk.",
+        "You're late. I noticed. That's all."
+      ],
+      "seasons": {
+        "spring": "Snow's off the pass. That's customers. I'll live.",
+        "summer": "Everybody says it must be hot in here. It's a forge.",
+        "fall": "Good month for iron. The air's right. Don't ask me how, it's right.",
+        "winter": "Water bucket's frozen over. I broke it with a hammer. That's what they're for."
+      },
+      "rain": [
+        "Rain comes down the flue. It hisses. I hiss back.",
+        "You're wet. Stand there. No charge."
+      ],
+      "hint": {
+        "room": "hearth",
+        "line": "Hall needs copper, iron and gold in bars. Go down the mine for it. Gold's deep, past eighty."
+      },
+      "hall": "Went and looked at the hall. Hinges, fair. Lamp bracket, fair. Door, good. I looked at it twice.",
+      "bridge": "Bridge holds. I jumped on it. Marl looked the other way.",
+      "already": "Said it. Not saying it again. You'd only nod.",
+      "birthday": "Birthday. I've been given the morning off. By me. I was back by noon.",
+      "love": "Hm. That's sound. That's very. Hm. I'm putting that where I can see it.",
+      "like": "That's decent work. I'll keep that.",
+      "neutral": "It's a thing. Leave it there.",
+      "dislike": "What does it do. It doesn't do anything.",
+      "hate": "Not in my forge. It'll be in the smoke for a week."
+    },
+    "marl": {
+      "first": "So. Marl. I keep the stones. Walls, bridges. I'm up at the quarry.",
+      "from0": [
+        "That one's happy where it is.",
+        "You can hurry a wall. It remembers, though.",
+        "So. Farmer. You'll have stones, then. Everybody starts with stones.",
+        "I tapped it twice. It's thinking."
+      ],
+      "from4": [
+        "There's a big grey one by the path. I say good morning. It's the polite thing.",
+        "Granite gudgeon. In the mountain lake. Any hour. Nobody told it about bedtime.",
+        "Water finds the gap. So does a friend. Same thing.",
+        "You stopped to look at the wall. People don't."
+      ],
+      "from8": [
+        "I was thinking about you. No. That's all of it.",
+        "You're good at standing. I mean that.",
+        "There's a flat one next to mine. It's been empty a while. Sit.",
+        "Some stones you never have to turn round. They just go in."
+      ],
+      "seasons": {
+        "spring": "Frost's gone out of the joints. You can hear the walls stretch.",
+        "summer": "Stone holds the sun. Put your back to it, of an evening.",
+        "fall": "Leaves in the channels. I pick them out. They get back in. It's all right.",
+        "winter": "Slow work, now. I'm well suited."
+      },
+      "rain": ["So. That's where it leaks.", "Shh. Listen to it, going under."],
+      "hint": {
+        "room": "foragers-shelf",
+        "line": "The hall wants fifty stones. Any will do. Don't take the ones that are holding something."
+      },
+      "hall": "The hall's floor's stopped complaining. I put my ear down. It was asleep.",
+      "bridge": "I go out on the river bridge, mornings. I stand in the middle. It's still up.",
+      "already": "So. We've had our word.",
+      "birthday": "It's my birthday. I'd meant to say. It was going to be yesterday.",
+      "love": "Oh. (tap, tap) That's. It's got a good voice, that has.",
+      "like": "That's a nice one. I'll put it where the sun gets.",
+      "neutral": "So. It's got a flat side. That's something.",
+      "dislike": "Hm. It doesn't want to be here either.",
+      "hate": "No. That wouldn't sit next to anything."
+    },
+    "maren": {
+      "first": "Name? Good! Maren! I train people at the mine mouth, with the dummy. He's undefeated. Feet apart! There, you've started!",
+      "from0": [
+        "Twenty steps down, twenty steps up. If those two don't match, I come and fetch you!",
+        "Eat before you go down! Eat while you're down! There's nothing heroic about falling over hungry!",
+        "The lift stops at every floor you've reached. Nobody has to do it all in one day!",
+        "The dummy's looking smug lately. Somebody ought to hit him."
+      ],
+      "from4": [
+        "An omelette, a hotpot and a nap! That's the whole of the training. The swords are for show!",
+        "Swing, step back, breathe! That's three. Most people do one, and then two at once, and fall over!",
+        "You've come on! That's four things right, and one elbow!",
+        "I did a list of creatures that want thinning out. You bring the number, I bring the reward."
+      ],
+      "from8": [
+        "You're on my board. In paint. I don't do that for just anybody. I do chalk.",
+        "I saved you a slice! The dummy had first pick, as usual, and he's not touched it!",
+        "I count the good things before I get out of bed. You came in fourth! Breakfast's first.",
+        "You can knock off and sit down. That's an order! Budge up."
+      ],
+      "seasons": {
+        "spring": "Mud on the steps! Heel first! Seventeen people have sat down on them since breakfast.",
+        "summer": "Water! You want water before you want it! Drink that! Now have mine!",
+        "fall": "Good legs weather, this! Three times round the lake and you'll have earned your pie!",
+        "winter": "Up and down, up and down, keep your knees warm! The cold can't hit what's moving!"
+      },
+      "rain": [
+        "Rain never stopped a drill! It's stopped the dummy. He's hung up to dry.",
+        "Indoors, then! It's always dry down the mine. Mostly! Four floors of it are!"
+      ],
+      "hint": {
+        "room": "guests-board",
+        "line": "The hall wants dishes on its board! Three! I'd say hotpot. I always say hotpot!"
+      },
+      "hall": "The hall's got a room up! I marched everybody through it. All in, all out!",
+      "bridge": "They come over the bridge and they walk straight in at my door! Thirty new pairs of knees, and not one of them bends!",
+      "already": "That's your set done for the day! Rest! It's part of it!",
+      "birthday": "My birthday! One more on the count! The dummy got me a hat. I got it for him, and he got it for me!",
+      "love": "Ha! YES! Ten out of ten! That's going on the shelf, over the swords, and nobody's to salute it!",
+      "like": "Good choice! Full marks! I'll have that after the next set!",
+      "neutral": "Right! It's a thing! I'll find a use for it. I'll hang it on the dummy.",
+      "dislike": "Hm! No! But well carried!",
+      "hate": "Drop it! Step away! Further! That's it. Now we both wash!"
+    },
+    "rushie": {
+      "first": "Ha! Dry boots! You're no fisher. Rushie. Rods, bait and bad jokes, down at the delta. Mind the third plank. Everybody meets the third plank.",
+      "from0": [
+        "You hold the rod by the thin end? Ha! Your face! No, you've got it right.",
+        "A gull had my breakfast. I had his. Fair's fair.",
+        "Tide's in, tide's out. It never can settle.",
+        "Buy a better rod and you'll cast further out. I would say that, I sell them. Ha! It's true, though."
+      ],
+      "from4": [
+        "Mackerel's summer and autumn. Cod's winter. Get it the wrong way round and all you'll have is a nice sit-down.",
+        "I told the eel joke to the reeve. He asked if there was a form for it. Ha!",
+        "Set a pot, bait it, come back tomorrow. It's the only fishing you can do asleep.",
+        "You're getting sea legs! They're a bit short, but they're sea legs."
+      ],
+      "from8": [
+        "I saw you coming down the track and I put the good mug out. It's got a handle, that one.",
+        "Plenty of gulls down here. None of them ever asks how you are, mind.",
+        "You've got the laugh wrong. It goes up at the end. Ha! There. You'd have it in a week.",
+        "I'd share my bait with you. Think about that. That's nearly a proposal, down here. Ha!"
+      ],
+      "seasons": {
+        "spring": "Mullet at dawn, off the beach! You've to be up before you've gone to bed.",
+        "summer": "There's a ray that slides in over the sand, in summer. It's like somebody's lost a tablecloth.",
+        "fall": "Lantern squid, after dark! You pull it up, and you can read by it. I've nothing to read. Ha!",
+        "winter": "I went out with cold feet and I came back without them. Ha! They turned up. End of my legs."
+      },
+      "rain": [
+        "This isn't rain! This is the river, having a look round!",
+        "Bullheads'll be up, in the marsh. They're miserable, and they like the weather to match."
+      ],
+      "hint": {
+        "room": "water-room",
+        "line": "Hall wants night fish. Herring, squid, a reed cat. Put a moth lure on. I sell them! Fancy that!"
+      },
+      "hall": "I took a fish up to the hall and it didn't smell out of place. Then they did up a room. Ha! Now it does.",
+      "bridge": "Two lads off the road wanted to know how deep the river was. I said, 'Which part of you?' Ha!",
+      "already": "Ha! You've had today's! I've only the one, and the gull's heard it.",
+      "birthday": "It's my birthday! I caught my own cake. It's a mackerel. There's a candle in it!",
+      "love": "Ha! Oh, you beauty! No, the fish! No, you as well! Give it here!",
+      "like": "That's a good one, that is. The gull's not having it.",
+      "neutral": "Ha! What's that when it's at home?",
+      "dislike": "I've scraped better off the boat. Ha! No, but I have.",
+      "hate": "Over the side! Over the side with it! Sorry, fishes!"
+    },
+    "thalwen": {
+      "first": "Good day. I am called Thalwen. I came up out of the sea on a small errand, and I am just about to leave. The cottage is on the beach. Do call, before I go.",
+      "from0": [
+        "Before I go, might I ask? The cow. Is it always that shape?",
+        "I have packed nearly everything. There is only the kettle, and the chairs, and the shelf.",
+        "How courteous your trees are. They wait in the same place, so that one can find them again.",
+        "You walk about on the bottom of the air. Does it not press on you?"
+      ],
+      "from4": [
+        "I had meant to go this morning. But the shore had put out some shells, and it would have been rude.",
+        "There is a green pool on the beach where the sea fans grow. They are waving, I think. I always wave.",
+        "I sell a little pin that takes one home. I have never used it. I am so nearly packed.",
+        "May I ask what a Wednesday is for? The shop said that it was shut because of one."
+      ],
+      "from8": [
+        "You have come again. How good of you. I shall go tomorrow, perhaps, when you have not.",
+        "I told the tide about you. It went out rather thoughtfully.",
+        "I had a list of what to carry home. Somebody has written your name on it. It is in my hand. How curious.",
+        "When I am home I shall say that there was a person with mud on both boots, and nobody will believe how kind."
+      ],
+      "seasons": {
+        "spring": "The land has come out in small colours. Is it unwell? Ought one to mention it?",
+        "summer": "It is so warm that the sand has started to hum. Do you not hear it? It is a little flat.",
+        "fall": "Your trees are letting go of everything at once. We do that too, but we call it singing.",
+        "winter": "The rain has gone stiff, and it is lying about. How very patient of it."
+      },
+      "rain": [
+        "Ah. How thoughtful. You need not have gone to this trouble for me.",
+        "It is trying to be the sea. One should encourage it."
+      ],
+      "hint": {
+        "room": "water-room",
+        "line": "Your hall would like some fish of the sea. The kelp ribbon comes at dusk. Say that I sent you. It is a little vain."
+      },
+      "hall": "I was shown a room in your hall, quite dry, with a fire in it. I asked where one swims. They were very kind about it.",
+      "bridge": "So many feet, on the bridge. It is like a shoal, but with luggage. I waved to all of them.",
+      "already": "You have been today already. I remember it with pleasure. It was today.",
+      "birthday": "It is the day that I began. You call it a birthday. I had meant to be home for it.",
+      "love": "Oh. It is from home. No, it is from you. How curious, that it should feel the same.",
+      "like": "How gracious. I shall pack it. Not at the bottom.",
+      "neutral": "Thank you. Does one eat it, or listen to it?",
+      "dislike": "I am sure that it means well.",
+      "hate": "Forgive me. Might you hold it a little further off? As far as the hill?"
+    },
+    "aldreth": {
+      "first": "Lane. I carry the post. I've a room at the inn, and I'm in the Outpost yard by day.",
+      "from0": [
+        "Letter's a letter. They all weigh more than you'd think.",
+        "Good boots. Look after those first.",
+        "Road's dry as far as the ford.",
+        "Your mailbox is in good order. You'd be surprised how many aren't."
+      ],
+      "from4": [
+        "An egg, on bread, standing up. That's as good as it gets, and it's quite good.",
+        "I've been asked what's in the bag. Paper.",
+        "If there's a flag up on your box, there's something in it. People walk past them for days.",
+        "Hattie says I should eat. She said it four times, so I did."
+      ],
+      "from8": [
+        "That bench has two ends. I don't mind which.",
+        "You didn't ask. Most do. Sit down.",
+        "Your lamp was lit when I came by. It's a good thing to come by.",
+        "I'm in no hurry today. I noticed it just now."
+      ],
+      "seasons": {
+        "spring": "Ford's high. I went round. It's a long way round.",
+        "summer": "Dust. You taste it for a week. The stars make up for it.",
+        "fall": "Everybody writes in autumn. They get to the end of the picking, and they think of somebody.",
+        "winter": "Snow's quiet. I like quiet. I like it to have been quiet for a while."
+      },
+      "rain": [
+        "Post's dry. That's what the coat's for. It isn't for me.",
+        "Wet's only wet."
+      ],
+      "hint": {
+        "room": "last-seat",
+        "line": "The last of the hall's list is for the road. Wood, stone, cloth, bars. It's a sensible list. Somebody knew what they were doing."
+      },
+      "hall": "There's a warm room at the hall. I stood in it a minute. Then I had letters.",
+      "bridge": "It's a quicker road now. I still stop in the middle.",
+      "already": "I've nothing to add.",
+      "birthday": "It is, yes. Who told you? Hattie told you.",
+      "love": "That's. I had one of these on a very long day, once. Thank you.",
+      "like": "That's good of you. That'll travel.",
+      "neutral": "I'll find it a corner of the bag.",
+      "dislike": "It's kindly meant.",
+      "hate": "I'll not carry that. I've carried most things."
+    }
+  }
+}

@@ -1,40 +1,92 @@
 {
   "lines": {
-    "maren_2_a": "PLACEHOLDER TEXT. Counts reps, asks the player to spot.",
-    "maren_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "maren_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "maren_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "maren_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "maren_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "maren_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "maren_6_a": "PLACEHOLDER TEXT. A bout against the dummy.",
-    "maren_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "maren_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "maren_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "maren_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "maren_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "maren_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "maren_4_a": "PLACEHOLDER TEXT. Maren, scene for 4 hearts. The story comes with the voice sheet.",
-    "maren_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "maren_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "maren_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "maren_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "maren_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "maren_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "maren_8_a": "PLACEHOLDER TEXT. Maren, scene for 8 hearts. The story comes with the voice sheet.",
-    "maren_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "maren_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "maren_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "maren_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "maren_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "maren_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "maren_10_a": "PLACEHOLDER TEXT. Maren, scene for 10 hearts. The story comes with the voice sheet.",
-    "maren_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "maren_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "maren_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "maren_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "maren_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "maren_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "maren_2_01": "Forty-four. Forty-five. You. Come here. Hands out.",
+    "maren_2_02": "Forty-six. Don't touch it unless I say something I'd be sorry for.",
+    "maren_2_03": "Forty-seven. That was ugly.",
+    "maren_2_04": "Fifty.",
+    "maren_2_05": "Now you.",
+    "maren_2_ans1": "I will do ten.",
+    "maren_2_ans2": "I will do one.",
+    "maren_2_06": "Do three. Three good ones beat ten and a bad back.",
+    "maren_2_07": "Everybody says ten.",
+    "maren_2_08": "Good. One's the only hard one.",
+    "maren_2_09": "The rest are just that one again.",
+    "maren_2_10": "Up. Up! Legs. That's your face, use your legs.",
+    "maren_2_11": "One!",
+    "maren_2_12": "Now down. Down, not gone.",
+    "maren_2_13": "One and a bit. I'll give you the bit.",
+    "maren_2_14": "Eat that. It's eggs. You can't lift on turnips.",
+    "maren_2_15": "Fifty-one.",
+    "maren_2_16": "No. Forty-seven again. It'll only bother me.",
+    "maren_4_01": "Twelve.",
+    "maren_4_02": "That's the twelfth. The first four, I gave to him.",
+    "maren_4_03": "He's a practice dummy. He never said a word.",
+    "maren_4_04": "It's an omelette, in a pie. That way you've only one thing to carry.",
+    "maren_4_05": "Eat. Then say. Don't dress it up, I've been hit with a door.",
+    "maren_4_ans1": "It is good.",
+    "maren_4_ans2": "It needs salt.",
+    "maren_4_06": "Don't be kind. I can't do anything with kind.",
+    "maren_4_07": "It is good!",
+    "maren_4_08": "Salt!",
+    "maren_4_09": "Eleven pies, and nobody said salt.",
+    "maren_4_10": "Right. That goes on the board.",
+    "maren_4_11": "Twelve.",
+    "maren_4_12": "Omelette first, then the pie round it. Not the other way. That was seven.",
+    "maren_4_13": "There. You've been very patient.",
+    "maren_6_01": "Nine hundred bouts, and he's never lost one. He doesn't get tired, and he doesn't get clever.",
+    "maren_6_02": "Hit him. Then don't be there.",
+    "maren_6_03": "You were there.",
+    "maren_6_04": "Nine hundred and one.",
+    "maren_6_ans1": "Again.",
+    "maren_6_ans2": "How do I beat him?",
+    "maren_6_05": "That's the word.",
+    "maren_6_06": "Quicker in, this time, and a good deal quicker out.",
+    "maren_6_07": "You don't. He's got a post up him.",
+    "maren_6_08": "You only want to lose later than last time.",
+    "maren_6_09": "Look at that! He's furious. Give it here, I'll show you the elbow.",
+    "maren_6_10": "Nine hundred and two.",
+    "maren_6_11": "Don't help me up. Sit down. The floor's quite good.",
+    "maren_6_12": "I walked with the salt carts before this. Beside them, with a sword, looking cross.",
+    "maren_6_13": "Nine of us to one pan. Eggs and a mushroom. You ate fast, or you ate the pan.",
+    "maren_6_14": "Nobody hit me nearly as often.",
+    "maren_6_15": "He creaked.",
+    "maren_6_16": "He wants another.",
+    "maren_8_01": "Eleven down.",
+    "maren_8_02": "Ten up.",
+    "maren_8_03": "There you are.",
+    "maren_8_04": "You went down, last time, and you never came up. By my board you've been in there ever since.",
+    "maren_8_05": "I'd got my boots on.",
+    "maren_8_ans1": "I came out by the lift.",
+    "maren_8_ans2": "You count me?",
+    "maren_8_06": "The lift.",
+    "maren_8_07": "Nobody tells me about the lift. I'm not cross. This is what I look like.",
+    "maren_8_08": "I count everybody. Down, and up. It ought to come out the same.",
+    "maren_8_09": "You, I count twice.",
+    "maren_8_10": "There's a space on this rack. People think I've lost a sword.",
+    "maren_8_11": "We'd a river to cross, with the carts. Nine went in. I was at the front, talking.",
+    "maren_8_12": "I counted on the far bank. Then I counted again. It doesn't change, however often you do it.",
+    "maren_8_13": "So. I count early, now.",
+    "maren_8_14": "Here. It's a peg. That's you on it. It was going to be a hat, but it came out a turnip.",
+    "maren_8_15": "On the board when you go down. Off when you come up. Then I can take my boots off.",
+    "maren_8_16": "Eleven down. Eleven up.",
+    "maren_8_17": "And the lift is for barrels.",
+    "maren_10_01": "Thirty. Thirty-one.",
+    "maren_10_02": "What was I on?",
+    "maren_10_ans1": "Thirty-two.",
+    "maren_10_ans2": "Shall I go out and come in again?",
+    "maren_10_03": "You were listening.",
+    "maren_10_04": "That's worse.",
+    "maren_10_05": "Yes. Do that.",
+    "maren_10_06": "Thirty. Thirty-one.",
+    "maren_10_07": "No. Gone.",
+    "maren_10_08": "I've counted in hail. I've counted with a goose on my foot.",
+    "maren_10_09": "I don't lose count. It's the one thing I do.",
+    "maren_10_10": "That's four times this week. And every time, it's been you coming in at that door.",
+    "maren_10_11": "There's no drill for the next bit. I looked.",
+    "maren_10_12": "That's the wrap off my left hand. It's washed. It'll go round your hat.",
+    "maren_10_13": "Give me your hand. No. Other way up. There.",
+    "maren_10_14": "One.",
+    "maren_10_15": "I've no idea what comes after one."
   },
   "events": [
     {
@@ -53,63 +105,261 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "hall_entry"
+          "who": "maren",
+          "mark": "hall_at_4_5"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "hall_at_6_7"
+        },
+        {
+          "cmd": "face",
           "who": "maren",
-          "mark": "hall_centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "hall_at_6_5",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "maren"
+          "cmd": "put",
+          "prop": "stone",
+          "kind": "doorstop",
+          "at": "hall_centre",
+          "dx": -32,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_2_a"
+          "line": "maren_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_6_7_to_5_5_by_6_5"
+        },
+        {
+          "cmd": "carry",
           "who": "maren",
-          "emote": "smile"
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_2_b"
+          "line": "maren_2_02"
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_03"
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_04"
+        },
+        {
+          "cmd": "put",
+          "prop": "stone",
+          "kind": "doorstop",
+          "at": "hall_centre",
+          "dx": -32
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 120
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "maren_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "maren_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_2_r1"
+          "line": "maren_2_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "maren",
-          "speed": 1.5
+          "line": "maren_2_07"
         },
         {
           "cmd": "jump",
@@ -117,21 +367,109 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_2_r2"
+          "line": "maren_2_08"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "maren",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_5_5_to_5_6"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_4_5_to_6_6_by_4_4_6_4"
+        },
+        {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_2_c"
+          "line": "maren_2_10"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_11"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_12"
+        },
+        {
+          "cmd": "put",
+          "prop": "stone",
+          "kind": "doorstop",
+          "at": "hall_centre",
+          "dx": -32
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 250
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_13"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_14"
         },
         {
           "cmd": "give",
@@ -143,7 +481,88 @@
           "flag": "maren-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_6_6_to_4_6_by_6_5_4_5"
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_15"
+        },
+        {
+          "cmd": "put",
+          "prop": "stone",
+          "kind": "doorstop",
+          "at": "hall_centre",
+          "dx": -48
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_2_16"
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
         },
         {
           "cmd": "end"
@@ -166,63 +585,150 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "hall_entry"
+          "who": "maren",
+          "mark": "hall_at_4_5"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "hall_at_6_7"
+        },
+        {
+          "cmd": "face",
           "who": "maren",
-          "mark": "hall_centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "hall_at_6_5",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
+          "cmd": "put",
+          "prop": "pie",
+          "kind": "cheese",
+          "at": "hall_centre",
+          "dx": -32,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "pie",
+          "dx": 0,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_6_7_to_6_5"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_4_01"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_4_02"
+        },
+        {
           "cmd": "pan",
-          "to": "maren"
+          "to": "hall_at_10_4"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pan",
+          "to": "hall_at_6_5"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_4_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "maren",
-          "emote": "smile"
+          "line": "maren_4_03"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_4_b"
+          "line": "maren_4_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_4_5_to_5_5"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "pie",
+          "dx": 0,
+          "dy": -8
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_4_05"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "maren_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "maren_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_4_r1"
+          "line": "maren_4_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
           "who": "maren",
-          "speed": 1.5
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_4_07"
         },
         {
           "cmd": "jump",
@@ -230,21 +736,72 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "surprise"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_4_r2"
+          "line": "maren_4_08"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_4_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "maren",
+          "speed": 1.5
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "pie",
+          "dx": 6,
+          "dy": -7
+        },
+        {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_4_c"
+          "line": "maren_4_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_5_5_to_6_4_by_5_4"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_4_11"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_4_12"
         },
         {
           "cmd": "give",
@@ -255,7 +812,31 @@
           "flag": "maren-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_6_4_to_10_4_by_8_4_8_5_10_5"
+        },
+        {
+          "cmd": "put",
+          "prop": "pie",
+          "kind": "cheese",
+          "at": "hall_centre",
+          "dx": 55,
+          "dy": -33
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_4_13"
         },
         {
           "cmd": "end"
@@ -278,63 +859,167 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "hall_entry"
+          "who": "maren",
+          "mark": "hall_at_8_6"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "hall_at_6_7"
+        },
+        {
+          "cmd": "face",
           "who": "maren",
-          "mark": "hall_centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "hall_at_6_5",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "maren"
+          "cmd": "put",
+          "prop": "stick",
+          "kind": "broom",
+          "at": "hall_centre",
+          "dx": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stick",
+          "dx": 7,
+          "dy": 0
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_6_7_to_6_6"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_6_a"
+          "line": "maren_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "maren",
-          "emote": "smile"
+          "path": "hall_from_8_6_to_7_6"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "stick",
+          "dx": 7,
+          "dy": 0
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_6_b"
+          "line": "maren_6_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_7_6_to_7_7"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_6_6_to_10_4_by_6_4",
+          "ms": 110
+        },
+        {
+          "cmd": "sfx",
+          "id": "combat.swing"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "combat.hit"
+        },
+        {
+          "cmd": "shake",
+          "ms": 120
+        },
+        {
+          "cmd": "wait",
+          "ms": 350
+        },
+        {
+          "cmd": "sfx",
+          "id": "player.hurt"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_10_4_to_8_4",
+          "ms": 80
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_03"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "maren_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "maren_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_6_r1"
+          "line": "maren_6_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "maren",
-          "speed": 1.5
+          "line": "maren_6_06"
         },
         {
           "cmd": "jump",
@@ -342,21 +1027,163 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_6_r2"
+          "line": "maren_6_07"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "maren",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_8_4_to_10_4",
+          "ms": 80
+        },
+        {
+          "cmd": "sfx",
+          "id": "combat.swing"
+        },
+        {
+          "cmd": "sfx",
+          "id": "combat.hit"
+        },
+        {
+          "cmd": "shake",
+          "ms": 120
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_10_4_to_8_5_by_8_4",
+          "ms": 70
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_6_c"
+          "line": "maren_6_09"
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stick",
+          "dx": 7,
+          "dy": 0
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_7_7_to_10_4_by_9_7_9_5_10_5",
+          "ms": 100
+        },
+        {
+          "cmd": "sfx",
+          "id": "combat.swing"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "combat.hit"
+        },
+        {
+          "cmd": "shake",
+          "ms": 200
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "sfx",
+          "id": "player.hurt"
+        },
+        {
+          "cmd": "put",
+          "prop": "stick",
+          "kind": "broom",
+          "at": "hall_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_10_4_to_10_6",
+          "ms": 70
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "lie"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_8_5_to_8_6"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_12"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_13"
         },
         {
           "cmd": "give",
@@ -367,7 +1194,35 @@
           "flag": "maren-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_6_16"
         },
         {
           "cmd": "end"
@@ -390,63 +1245,166 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "hall_entry"
+          "who": "maren",
+          "mark": "hall_at_6_4"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "hall_at_6_7"
+        },
+        {
+          "cmd": "face",
           "who": "maren",
-          "mark": "hall_centre"
+          "toward": "up"
+        },
+        {
+          "cmd": "pan",
+          "to": "hall_at_6_5",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "maren"
+          "cmd": "put",
+          "prop": "lamp",
+          "kind": "lamp",
+          "at": "hall_centre",
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "lamp",
+          "dx": 7,
+          "dy": -6
+        },
+        {
+          "cmd": "anim",
+          "prop": "lamp",
+          "anim": "flicker",
+          "ms": 60
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "rub"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_8_a"
+          "line": "maren_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
           "who": "maren",
-          "emote": "smile"
+          "pose": "rub"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_8_b"
+          "line": "maren_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_6_4_to_8_5_by_8_4"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_6_7_to_6_5"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_03"
+        },
+        {
+          "cmd": "put",
+          "prop": "lamp",
+          "kind": "lamp",
+          "at": "hall_centre",
+          "dx": 48,
+          "dy": -16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_8_5_to_7_5"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_04"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "maren_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "maren_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_8_r1"
+          "line": "maren_8_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "maren",
-          "speed": 1.5
+          "line": "maren_8_07"
         },
         {
           "cmd": "jump",
@@ -454,21 +1412,86 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_8_r2"
+          "line": "maren_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "maren",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_7_5_to_4_4_by_7_4"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_8_c"
+          "line": "maren_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_13"
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_4_4_to_5_5_by_5_4"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_14"
         },
         {
           "cmd": "give",
@@ -479,7 +1502,46 @@
           "flag": "maren-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_5_5_to_6_4_by_5_4"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_8_17"
         },
         {
           "cmd": "end"
@@ -502,63 +1564,168 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "hall_entry"
+          "who": "maren",
+          "mark": "hall_at_4_5"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "hall_at_6_7"
+        },
+        {
+          "cmd": "face",
           "who": "maren",
-          "mark": "hall_centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "hall_at_6_5",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "maren"
+          "cmd": "put",
+          "prop": "stone",
+          "kind": "doorstop",
+          "at": "hall_centre",
+          "dx": -32,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_10_a"
+          "line": "maren_10_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "carry",
           "who": "maren",
-          "emote": "smile"
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_6_7_to_6_5"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_10_b"
+          "line": "maren_10_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "maren_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "maren_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_10_r1"
+          "line": "maren_10_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "maren",
-          "speed": 1.5
+          "line": "maren_10_04"
+        },
+        {
+          "cmd": "put",
+          "prop": "stone",
+          "kind": "doorstop",
+          "at": "hall_centre",
+          "dx": -48,
+          "dy": -16
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
         },
         {
           "cmd": "jump",
@@ -566,21 +1733,165 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_10_r2"
+          "line": "maren_10_05"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_6_5_to_6_7"
+        },
+        {
+          "cmd": "hide",
+          "who": "player"
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -26
+        },
+        {
+          "cmd": "wait",
+          "ms": 330
+        },
+        {
+          "cmd": "carry",
+          "who": "maren",
+          "prop": "stone",
+          "dx": 0,
+          "dy": -10
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_10_06"
+        },
+        {
+          "cmd": "show",
+          "who": "player"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "hall_from_6_7_to_6_5"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_10_07"
+        },
+        {
+          "cmd": "put",
+          "prop": "stone",
+          "kind": "doorstop",
+          "at": "hall_centre",
+          "dx": -48,
+          "dy": -16
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "maren",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "maren",
-          "line": "maren_10_c"
+          "line": "maren_10_08"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_4_5_to_3_6_by_4_6"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_3_6_to_4_5_by_4_6"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_10_12"
         },
         {
           "cmd": "give",
@@ -591,7 +1902,41 @@
           "flag": "maren-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "maren",
+          "path": "hall_from_4_5_to_5_5"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "emote",
+          "who": "player",
+          "emote": "heart"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1800
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "maren_10_15"
         },
         {
           "cmd": "end"

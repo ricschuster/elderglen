@@ -48,7 +48,7 @@ export function buyPriceOn(id: string, day: number): number | undefined {
   return itemById(id)?.buyPrice;
 }
 
-/** The notice that comes on Spring 1 of year 2 (placeholder text). */
+/** The notice that comes on Spring 1 of year 2. */
 export const PRICE_RISE_LETTER = "price-rise-letter";
 
 /** Why the Animal Catalogue cannot be bought now, or undefined if it can. */

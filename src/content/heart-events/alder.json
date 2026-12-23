@@ -1,40 +1,82 @@
 {
   "lines": {
-    "alder_2_a": "PLACEHOLDER TEXT. Weeding, grumbles about slugs.",
-    "alder_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "alder_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "alder_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "alder_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "alder_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "alder_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "alder_6_a": "PLACEHOLDER TEXT. Brings a seedling to the store and asks for a name.",
-    "alder_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "alder_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "alder_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "alder_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "alder_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "alder_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "alder_4_a": "PLACEHOLDER TEXT. Alder, scene for 4 hearts. The story comes with the voice sheet.",
-    "alder_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "alder_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "alder_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "alder_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "alder_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "alder_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "alder_8_a": "PLACEHOLDER TEXT. Alder, scene for 8 hearts. The story comes with the voice sheet.",
-    "alder_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "alder_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "alder_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "alder_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "alder_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "alder_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "alder_10_a": "PLACEHOLDER TEXT. Alder, scene for 10 hearts. The story comes with the voice sheet.",
-    "alder_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "alder_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "alder_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "alder_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "alder_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "alder_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "alder_2_01": "No. We said. That half's mine, and that half's yours.",
+    "alder_2_02": "You're on mine.",
+    "alder_2_03": "Morning. Mind where you put your feet, he doesn't look round.",
+    "alder_2_04": "Nine mornings he's been along this row. I carry him over there, and we both think about it.",
+    "alder_2_ans1": "Put him over the wall.",
+    "alder_2_ans2": "Give him a cabbage of his own.",
+    "alder_2_05": "I did that. He was back by noon, and he'd told them I was rude.",
+    "alder_2_06": "There were four of them on the Thursday.",
+    "alder_2_07": "I did. That big one, with the good leaves.",
+    "alder_2_08": "He thought I'd made him a chair.",
+    "alder_2_09": "I've stopped minding, mostly. I come out, and there's somebody here already. It's company.",
+    "alder_2_10": "Have some kale. There's a hole in that one. That's how you know it's fresh.",
+    "alder_2_11": "What's he doing? Is he on mine?",
+    "alder_2_12": "Don't tell me.",
+    "alder_4_01": "I put a string down. I want you to know there was a string.",
+    "alder_4_02": "Now, you hold that end, and I'll come to you, and that'll be a straight row. That's all a straight row is.",
+    "alder_4_03": "Ah. There's a beetle. We'll go round.",
+    "alder_4_04": "Look at that. That's a primrose. Nobody asked it. Round, I think.",
+    "alder_4_05": "Hello. I'd a feeling I was going somewhere.",
+    "alder_4_ans1": "You could move the beetle.",
+    "alder_4_ans2": "I like it better with the bends.",
+    "alder_4_06": "Well, I could. Then it'd be a beetle with a grudge.",
+    "alder_4_07": "There's only the one of him. There's thirty beans.",
+    "alder_4_08": "You think so? I walk down it, and I've always got to the end by dinner.",
+    "alder_4_09": "I never could see what the hurry was in a straight one.",
+    "alder_4_10": "You'll want something hot. It's kale, and it's honey. My gran said the kale was for you, and the honey was so you'd let it.",
+    "alder_4_11": "No, it is straight. Come round here.",
+    "alder_4_12": "You've to put your head like this.",
+    "alder_6_01": "I can't sell it if it's got no name. What do I write? 'Green'?",
+    "alder_6_02": "It came up in my path. Between two stones, where I walk. I've never seen a leaf like it.",
+    "alder_6_03": "Twenty years I've known what everything was. I stood there with one foot up.",
+    "alder_6_04": "You name it. You've not got anything in your head yet to call it wrong.",
+    "alder_6_ans1": "What about Tuesday?",
+    "alder_6_ans2": "Have you asked it?",
+    "alder_6_05": "Tuesday.",
+    "alder_6_06": "It was, too. Hello, Tuesday.",
+    "alder_6_07": "I did ask it.",
+    "alder_6_08": "It leaned a bit. I thought that was a very fair answer. We'll call it Lean.",
+    "alder_6_09": "Is it rare?",
+    "alder_6_10": "There's one.",
+    "alder_6_11": "Then it's sixty.",
+    "alder_6_12": "Alder. It's a radish.",
+    "alder_6_13": "So it is.",
+    "alder_6_14": "You have these. They're out of my hat. I don't know what they are either, and I'm not going to look.",
+    "alder_6_15": "Don't you listen to her. You're a very good one.",
+    "alder_8_01": "I came in for string. I'd the money in my hand, and it was this.",
+    "alder_8_02": "It's a plum stone. That's the best plum I ever ate. I was on the cart, coming here. It ran down to my elbow.",
+    "alder_8_03": "I put the stone in my pocket, for when I'd got a bit of ground.",
+    "alder_8_04": "That's nine years.",
+    "alder_8_ans1": "You could plant it.",
+    "alder_8_ans2": "Is it still good?",
+    "alder_8_05": "I nearly did. I'd got as far as the hole.",
+    "alder_8_06": "I put a turnip in it.",
+    "alder_8_07": "I hold it up to my ear, some nights. It doesn't say.",
+    "alder_8_08": "You wouldn't, would you, if it was you.",
+    "alder_8_09": "I only ever put in what's done by the frost. Beans. You put a bean in, and you know where you are.",
+    "alder_8_10": "A plum wants seven years before it'll say a word to you. You've got to tell it you'll be there.",
+    "alder_8_11": "If I'd done it that first day, we'd be eating them.",
+    "alder_8_12": "This was going to be its pot. If it's in the house I look at it. You have it.",
+    "alder_8_13": "Then if I want it, I've to come and ask. And you'll say, what for?",
+    "alder_8_14": "String.",
+    "alder_10_01": "I was on my way to you. I got this far, and I'd to put it down. It's heavy, is earth.",
+    "alder_10_02": "I've got the stone. I've got the pot back, I came in at your gate for it and I couldn't say what for.",
+    "alder_10_03": "It wants a place. That's all I'm stuck on. Say it's the inn. They'd have it in a pie by the third year.",
+    "alder_10_04": "By my gate, the light's bad. By yours it's good.",
+    "alder_10_ans1": "By your gate. I would come and look.",
+    "alder_10_ans2": "Where will you be, in seven years?",
+    "alder_10_05": "By mine.",
+    "alder_10_06": "You'd have to come and look at it, then. You'd be up and down that lane till you were old.",
+    "alder_10_07": "Now, that's what I'm asking.",
+    "alder_10_08": "I went the long way round to it. I generally do.",
+    "alder_10_09": "It'd be seven years. Somebody'd have to see to the slugs.",
+    "alder_10_10": "I'd like it if it was the two of us that minded about it.",
+    "alder_10_11": "There. Put your thumb where mine was.",
+    "alder_10_12": "This is what I tie young trees with. You tie it loose, so there's room for it to get bigger.",
+    "alder_10_13": "Look at that.",
+    "alder_10_14": "Not a thing. Isn't it grand?"
   },
   "events": [
     {
@@ -53,63 +95,170 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "burrow_garden_entry"
+          "who": "alder",
+          "mark": "burrow_garden_at_66_49"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "alder",
-          "mark": "burrow_garden_centre"
+          "who": "player",
+          "mark": "burrow_garden_at_70_46"
+        },
+        {
+          "cmd": "pan",
+          "to": "burrow_garden_at_66_49",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "alder"
+          "cmd": "put",
+          "prop": "k0",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dx": -32,
+          "dy": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "k1",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dx": -16,
+          "dy": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "k2",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dy": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "k3",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dx": 16,
+          "dy": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "slug",
+          "kind": "snail",
+          "at": "burrow_garden_centre",
+          "dx": 6
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "bow"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_2_a"
+          "line": "alder_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "alder",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_2_b"
+          "line": "alder_2_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "burrow_garden_from_70_46_to_68_49_by_70_49"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_2_03"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "bow"
+        },
+        {
+          "cmd": "carry",
+          "who": "alder",
+          "prop": "slug",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "burrow_garden_from_66_49_to_63_50_by_66_50"
+        },
+        {
+          "cmd": "put",
+          "prop": "slug",
+          "kind": "snail",
+          "at": "burrow_garden_centre",
+          "dx": -48,
+          "dy": 16
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "burrow_garden_from_63_50_to_66_49_by_66_50"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_2_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "alder_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "alder_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_2_r1"
+          "line": "alder_2_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "alder",
-          "speed": 1.5
+          "line": "alder_2_06"
         },
         {
           "cmd": "jump",
@@ -117,21 +266,59 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_2_r2"
+          "line": "alder_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_2_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "alder",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "player"
+        },
+        {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_2_c"
+          "line": "alder_2_09"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_2_10"
         },
         {
           "cmd": "give",
@@ -143,7 +330,37 @@
           "flag": "alder-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "move",
+          "prop": "slug",
+          "to": "burrow_garden_at_65_51",
+          "ms": 3500
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_2_12"
         },
         {
           "cmd": "end"
@@ -166,63 +383,178 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "burrow_garden_entry"
+          "who": "alder",
+          "mark": "burrow_garden_at_64_49"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "alder",
-          "mark": "burrow_garden_centre"
+          "who": "player",
+          "mark": "burrow_garden_at_70_46"
+        },
+        {
+          "cmd": "pan",
+          "to": "burrow_garden_at_66_49",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "alder"
+          "cmd": "put",
+          "prop": "k0",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dx": -32
+        },
+        {
+          "cmd": "put",
+          "prop": "k1",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dx": -16,
+          "dy": -3
+        },
+        {
+          "cmd": "put",
+          "prop": "k2",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dy": -10
+        },
+        {
+          "cmd": "put",
+          "prop": "k3",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dx": 16,
+          "dy": -12
+        },
+        {
+          "cmd": "put",
+          "prop": "k4",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dx": 32,
+          "dy": -5
+        },
+        {
+          "cmd": "put",
+          "prop": "k5",
+          "kind": "sprout",
+          "at": "burrow_garden_centre",
+          "dx": 48
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "burrow_garden_from_70_46_to_69_48_by_70_48"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_4_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "alder",
-          "emote": "smile"
+          "line": "alder_4_01"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_4_b"
+          "line": "alder_4_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "burrow_garden_from_64_49_to_65_49",
+          "ms": 350
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_4_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "burrow_garden_from_65_49_to_66_48_by_65_48",
+          "ms": 350
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_4_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "burrow_garden_from_66_48_to_67_48_by_66_47_67_47",
+          "ms": 350
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_4_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "alder_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "alder_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_4_r1"
+          "line": "alder_4_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "alder",
-          "speed": 1.5
+          "line": "alder_4_07"
         },
         {
           "cmd": "jump",
@@ -230,21 +562,35 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_4_r2"
+          "line": "alder_4_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_4_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "alder",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_4_c"
+          "line": "alder_4_10"
         },
         {
           "cmd": "give",
@@ -255,7 +601,57 @@
           "flag": "alder-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "burrow_garden_from_67_48_to_64_47_by_67_47",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_4_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "burrow_garden_from_69_48_to_65_47_by_69_47"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_4_12"
         },
         {
           "cmd": "end"
@@ -278,63 +674,110 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "odette",
+          "mark": "at_4_27"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
         },
         {
           "cmd": "place",
           "who": "alder",
-          "mark": "centre"
+          "mark": "at_5_29"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "up"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_8_29",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "alder"
+          "cmd": "put",
+          "prop": "pot",
+          "kind": "sprout",
+          "at": "centre",
+          "dx": -96,
+          "up": 16
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_7_29_by_7_35_11_35_11_30_7_30"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "alder_6_01"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_6_a"
+          "line": "alder_6_02"
         },
         {
-          "cmd": "emote",
-          "who": "alder",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_6_b"
+          "line": "alder_6_03"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_6_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "alder_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "alder_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_6_r1"
+          "line": "alder_6_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "alder",
-          "speed": 1.5
+          "line": "alder_6_06"
         },
         {
           "cmd": "jump",
@@ -342,21 +785,117 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_6_r2"
+          "line": "alder_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_6_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "alder",
+          "speed": 1.5
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "alder_6_09"
+        },
+        {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_6_c"
+          "line": "alder_6_10"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "alder_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "alder_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_6_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "carry",
+          "who": "alder",
+          "prop": "pot",
+          "dx": 0,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "from_5_29_to_7_30_by_5_30"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_6_14"
         },
         {
           "cmd": "give",
@@ -368,7 +907,19 @@
           "flag": "alder-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "alder",
+          "path": "from_7_30_to_11_33_by_11_30",
+          "ms": 330
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_6_15"
         },
         {
           "cmd": "end"
@@ -391,63 +942,115 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "alder",
+          "mark": "at_9_30"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "alder",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_9_30",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "alder"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_11_30_by_7_35_11_35"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_8_a"
+          "line": "alder_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "put",
+          "prop": "st",
+          "kind": "acorncap",
+          "at": "centre",
+          "dx": -32,
+          "dy": 32
+        },
+        {
+          "cmd": "carry",
           "who": "alder",
-          "emote": "smile"
+          "prop": "st",
+          "dx": 5,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_8_b"
+          "line": "alder_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_8_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "alder_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "alder_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_8_r1"
+          "line": "alder_8_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "alder",
-          "speed": 1.5
+          "line": "alder_8_06"
         },
         {
           "cmd": "jump",
@@ -455,21 +1058,82 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_8_r2"
+          "line": "alder_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_8_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "alder",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_8_c"
+          "line": "alder_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "from_9_30_to_10_30"
+        },
+        {
+          "cmd": "put",
+          "prop": "pot",
+          "kind": "pot",
+          "at": "centre",
+          "dx": -16,
+          "dy": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "alder",
+          "prop": "pot",
+          "dx": -5,
+          "dy": -6
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_8_12"
         },
         {
           "cmd": "give",
@@ -480,7 +1144,51 @@
           "flag": "alder-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "pot"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "from_10_30_to_8_35_by_10_31_12_31_12_35"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "player"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "from_8_35_to_10_31_by_12_35_12_31",
+          "ms": 260
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_8_14"
         },
         {
           "cmd": "end"
@@ -503,63 +1211,105 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "alder",
+          "mark": "at_12_30"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "alder",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "put",
+          "prop": "pot",
+          "kind": "pot",
+          "at": "centre",
+          "dx": 16,
+          "dy": 48
+        },
+        {
+          "cmd": "pan",
+          "to": "at_11_30",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "alder"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_14_31_by_7_35_11_35_11_34_14_34"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "alder"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_10_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "alder",
-          "emote": "smile"
+          "line": "alder_10_01"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_10_b"
+          "line": "alder_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_10_03"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_10_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "alder_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "alder_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_10_r1"
+          "line": "alder_10_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
           "who": "alder",
-          "speed": 1.5
+          "line": "alder_10_06"
         },
         {
           "cmd": "jump",
@@ -567,21 +1317,109 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_10_r2"
+          "line": "alder_10_07"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_10_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "alder",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "alder",
-          "line": "alder_10_c"
+          "line": "alder_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_10_10"
+        },
+        {
+          "cmd": "emote",
+          "who": "player",
+          "emote": "heart"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "sit"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "bow"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_31_to_13_31"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_10_11"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_10_12"
         },
         {
           "cmd": "give",
@@ -592,7 +1430,31 @@
           "flag": "alder-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "alder_10_14"
         },
         {
           "cmd": "end"

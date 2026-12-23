@@ -16,6 +16,7 @@ import type { GameState } from "./save";
 import type { FarmMap } from "./map";
 import { stockCellar } from "./cask";
 import { advanceBuild } from "./house";
+import { giveBedroomBeds } from "./bedroombed";
 import { horseEndDay } from "./horse";
 import {
   advanceBuilding,
@@ -43,6 +44,7 @@ import { endDayOrders, type OrdersNews } from "./orders";
 import { ENERGY_FLOOR } from "./energy";
 import { loseItems, type Lost } from "./combat";
 import { maps } from "../content/maps";
+import { leavesWaysOpen } from "./treeways";
 import { storeOf } from "./mapstore";
 import { areasEndDay, leaveArea } from "./areas";
 import { quarryBridgeNews } from "./quarry";
@@ -184,6 +186,8 @@ export interface SleepReport {
   child?: ChildNews;
   /** The spouse will ask about a child: the scene puts the yes or not now question (note 12, slice 5). */
   childAsk?: boolean;
+  /** What the spouse said to the answer. Set by the ask scene, for the report that follows it. */
+  childReply?: string;
 }
 
 /**
@@ -250,7 +254,10 @@ export function sleep(
     rainOnPots(g);
   }
   // The new day: last week's gifts pay the weekly friendship bonus (note 61).
-  for (const p of g.players.each()) p.friendship.startDay(g.day.clock.day);
+  for (const p of g.players.each()) {
+    p.friendship.startDay(g.day.clock.day);
+    p.heartEvents.startDay(g.day.clock.day, (v) => p.friendship.hearts(v));
+  }
   clearMineLights(g);
   g.sprinklers.water(g.farm);
   chargeRods(g);
@@ -272,7 +279,8 @@ export function sleep(
       !g.placed.covering(FARM_STORE, x, y) &&
       !g.chests.onFarm(x, y) &&
       !g.fruitTrees.at(x, y) &&
-      g.ground.at(x, y).length === 0,
+      g.ground.at(x, y).length === 0 &&
+      leavesWaysOpen(g, map, x, y),
   );
   if (map?.hasSoil) {
     const today = dateOf(g.day.clock.day);
@@ -368,6 +376,8 @@ export function sleep(
   });
   const houseFinished = advanceBuild(g);
   if (houseFinished) stockCellar(g);
+  // The first upgrade brings the bedroom its bed (note 134).
+  giveBedroomBeds(g);
   const animalJob = advanceBuilding(g);
   const siloFinished = advanceSilo(g);
   const pondsFinished = advancePonds(g);

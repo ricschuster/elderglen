@@ -48,7 +48,11 @@ errors. The game's weather and forage are random, so reruns differ.
    with a held key, sleeps when the energy is low, and reports the days, energy
    and wood to reach 450 wood (`WOOD_TARGET` changes it). About 3 minutes.
 
-10. `npm run sim -- <expert|intermediate|casual> [runs] [maxDay]` is not a browser
+10. `node scripts/playtest/sleep-edges.mjs` checks the edges of a night in bed (note 134): 2:00 striking while the
+    light goes, Action in the fade, the morning the house is finished, the menu on waking and a wedding on such a
+    morning. `CASES=1,3` runs some of them. About two minutes.
+
+11. `npm run sim -- <expert|intermediate|casual> [runs] [maxDay]` is not a browser
    run. It plays the rules in `src/core/` headless (`docs/design/98_headless_playtest.md`),
    charges game minutes for walking and key presses, and prints the days to each
    hall bundle over many seeds (the bot does not play Woodland, Artisan Goods or
@@ -58,6 +62,13 @@ errors. The game's weather and forage are random, so reruns differ.
    two builds by running the same personas on both.
 
 `node scripts/playtest/lore.mjs` digs up a library page, rereads it at the shelf and reads four carved stones (note 144).
+`node scripts/playtest/menu-fit.mjs` opens every tab of the menu and every list screen at three desktop sizes and one
+tablet size, scrolls each list to its end, and fails when texts, rows or buttons overlap or leave the frame. `ONLY=hats` runs
+the screens with that in their name.
+`SAVE_FILE=<file> node scripts/playtest/finish.mjs` loads a save that `npm run sim:finish` wrote on the day its Last Seat
+was done (`SIM_SAVE=<file>`) and plays the ending from it (note 143 F1). It needs that file, so `all.mjs` leaves it out.
+`node scripts/playtest/all.mjs [name ...]` runs every playtest that can pass or fail, one after the other, and prints a
+summary (the ring 1 proof, note 143 block F). It takes hours; name some to run only those.
 
 `npm run playtest:bundles` checks the M3b exit test "every hall bundle can be filled" in the real UI
 (about 80 seconds, `SPEED=4`): it gives the exact goods with `farmGive`, walks to each room's scroll in the

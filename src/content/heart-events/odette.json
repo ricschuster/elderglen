@@ -1,40 +1,92 @@
 {
   "lines": {
-    "odette_2_a": "PLACEHOLDER TEXT. Oh, it is you. Come in out of the road.",
-    "odette_2_b": "PLACEHOLDER TEXT. I keep meaning to ask how the farm is doing.",
-    "odette_2_ans1": "PLACEHOLDER TEXT. Busy, but good.",
-    "odette_2_ans2": "PLACEHOLDER TEXT. Tired, honestly.",
-    "odette_2_r1": "PLACEHOLDER TEXT. Good. Busy is how a farm should be.",
-    "odette_2_r2": "PLACEHOLDER TEXT. Then sit a minute. The shop will keep.",
-    "odette_2_c": "PLACEHOLDER TEXT. Take these. They are going soft on the shelf.",
-    "odette_6_a": "PLACEHOLDER TEXT. Shows the shop's old ledger and the first jar she sold.",
-    "odette_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "odette_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "odette_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "odette_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "odette_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "odette_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "odette_rain4_a": "PLACEHOLDER TEXT. Closes the shutters early and tells how the shop got through a flood.",
-    "odette_rain4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "odette_rain4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "odette_rain4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "odette_rain4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "odette_rain4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "odette_rain4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "odette_8_a": "PLACEHOLDER TEXT. Odette, scene for 8 hearts. The story comes with the voice sheet.",
-    "odette_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "odette_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "odette_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "odette_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "odette_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "odette_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "odette_10_a": "PLACEHOLDER TEXT. Odette, scene for 10 hearts. The story comes with the voice sheet.",
-    "odette_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "odette_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "odette_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "odette_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "odette_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "odette_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "odette_2_01": "Nineteen. Twenty. Don't speak.",
+    "odette_2_02": "Twenty-one. Twenty-two. Twenty-three.",
+    "odette_2_03": "No.",
+    "odette_2_04": "There's twenty owed, for the inn's order, and there's twenty-three here. That's three times I've counted it.",
+    "odette_2_ans1": "Three over is good, surely.",
+    "odette_2_ans2": "Let me count it.",
+    "odette_2_05": "Under is a thief. I know what to do with a thief.",
+    "odette_2_06": "Over is a mistake, and the only one here is me.",
+    "odette_2_07": "Then you count. Out loud, and no humming.",
+    "odette_2_08": "You move your lips. Twenty-three.",
+    "odette_2_09": "Hold on. The sweet jar's down.",
+    "odette_2_10": "It's Fitch. He has a sweet, and he waits till I'm out, and he puts a coin in the till.",
+    "odette_2_11": "Three sweets. Three coins. He never said a word.",
+    "odette_2_12": "He'll ruin us. He's honest.",
+    "odette_2_13": "Two potatoes, for your trouble. That's not a present. The scale's off, and I can't sell them.",
+    "odette_2_14": "And if you see my pencil on your way out, that's mine as well.",
+    "odette_2_15": "What? What's in my hair?",
+    "odette_4_01": "You're wet. You're the first since nine. That's a melon. It's forty.",
+    "odette_4_ans1": "I will take it.",
+    "odette_4_ans2": "That is a lot for a melon.",
+    "odette_4_02": "Sold! Don't you haggle?",
+    "odette_4_03": "No, don't. Not now. You'll set me off.",
+    "odette_4_04": "Thirty-eight, then, and you're robbing a child.",
+    "odette_4_05": "He's at the back, doing his sums. He doesn't know yet.",
+    "odette_4_06": "Wait.",
+    "odette_4_07": "I've no melon now. A shop with a gap on the counter looks poor. What do you want for it?",
+    "odette_4_08": "Forty-five. Done. That's yours. That's mine.",
+    "odette_4_09": "That's a lovely melon. It's fifty.",
+    "odette_4_10": "I've not had a morning like it since harvest!",
+    "odette_4_11": "Wind.",
+    "odette_4_12": "It's only rain. I stand here, and I think, they've all found somewhere better with a roof.",
+    "odette_4_13": "Off you go, then, it's yours. I can't put it back. It's been sold three times. It's second-hand.",
+    "odette_4_14": "I could do you a bag for it.",
+    "odette_4_15": "The bag's two.",
+    "odette_6_01": "We're shut. You can stay, but you can't buy anything.",
+    "odette_6_02": "That's the first one. First page, first line. 'One jar of jam. Four. Paid.'",
+    "odette_6_03": "My first day. A woman came in off the green and said she'd been needing jam.",
+    "odette_6_04": "I shut early, I was so pleased.",
+    "odette_6_05": "And that's the jar.",
+    "odette_6_06": "It was on Hester's windowsill. Twelve years. She'd never opened it.",
+    "odette_6_07": "I said, what was wrong with it? She said nothing was. She said I'd looked so small behind the counter.",
+    "odette_6_ans1": "What did she ask for it?",
+    "odette_6_ans2": "Is it still good?",
+    "odette_6_08": "Six. I only wanted four for it. She'd have made a shopkeeper, that woman.",
+    "odette_6_09": "It says plum. It isn't plum. I'd run out of plums, and I'd written the labels.",
+    "odette_6_10": "It's beetroot. If she'd opened it I'd have been finished.",
+    "odette_6_11": "I make a tart now. Apple jam and an egg. It says apple, and it's apple. There. Written down.",
+    "odette_6_12": "That's staying on the shelf. It isn't for sale.",
+    "odette_6_13": "What would you give me for it?",
+    "odette_8_01": "Good. You can read. Read me the left side, and I'll add. I've ink on both hands.",
+    "odette_8_02": "Thirty. Forty-four. Go on.",
+    "odette_8_03": "Fifty-one. Next page.",
+    "odette_8_04": "Not that column.",
+    "odette_8_05": "That's one I haven't got round to.",
+    "odette_8_06": "It's from the winter the river froze. Flour. Flour. Flour and candles. It's half the valley.",
+    "odette_8_07": "I was going to send the bills in spring.",
+    "odette_8_08": "That's seven springs.",
+    "odette_8_ans1": "They owe you a great deal.",
+    "odette_8_ans2": "You never sent them.",
+    "odette_8_09": "They do. Marl paid me in a wall.",
+    "odette_8_10": "It's a good wall. It isn't even mine.",
+    "odette_8_11": "I've a cupboard full of stamps. I open it. I shut it.",
+    "odette_8_12": "They'd pay, that's what stops me. They'd all come in here and pay.",
+    "odette_8_13": "That last one's from your place. Oriel. One sack of beans, and never came back for the string.",
+    "odette_8_14": "Put your purse away. If you pay it I'll have to write it down, and then I'll have to look at it.",
+    "odette_8_15": "Here. That's the pencil that wrote the lot. There's an inch left. I don't want it where I can find it.",
+    "odette_8_16": "The odd thing is, it comes right. Every year, all that flour gone, and at the bottom it's even.",
+    "odette_8_17": "I must be better at sums than I thought.",
+    "odette_10_01": "I've been told to go out. Dorrie's got my apron. She says I've not had an afternoon since the shop opened.",
+    "odette_10_02": "I've done it. I went as far as the door.",
+    "odette_10_03": "It's all just grass. What do people do?",
+    "odette_10_ans1": "They sit down for a while.",
+    "odette_10_ans2": "They go out and buy something.",
+    "odette_10_04": "Sit. Right.",
+    "odette_10_05": "How long do they do it for?",
+    "odette_10_06": "Buy something! Where?",
+    "odette_10_07": "It's the only shop.",
+    "odette_10_08": "That's behind the counter. You can't go behind the counter.",
+    "odette_10_09": "Good evening. I'm a customer.",
+    "odette_10_10": "It's very well kept, this place. Who does your shelves?",
+    "odette_10_11": "How much is that ribbon?",
+    "odette_10_12": "Forty? For a ribbon? Who prices these?",
+    "odette_10_13": "I did. Six years ago. I thought, if it's forty, nobody'll take it, and I can go on looking at it.",
+    "odette_10_14": "Forty. Count it.",
+    "odette_10_15": "And it's not for me. It's for whoever's serving.",
+    "odette_10_16": "That was a good shop.",
+    "odette_10_17": "I'd go there again."
   },
   "events": [
     {
@@ -53,46 +105,59 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "odette",
+          "mark": "at_4_27"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "odette",
-          "mark": "counter"
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_8_29",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "walk",
-          "who": "player",
-          "path": "door_to_centre"
+          "cmd": "put",
+          "prop": "coins",
+          "kind": "coins",
+          "at": "centre",
+          "dx": -100,
+          "up": 16
         },
         {
-          "cmd": "face",
-          "who": "player",
-          "toward": "odette"
-        },
-        {
-          "cmd": "face",
-          "who": "odette",
-          "toward": "player"
-        },
-        {
-          "cmd": "pan",
-          "to": "odette"
+          "cmd": "sfx",
+          "id": "door.open"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_2_a"
+          "line": "odette_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_4_29_by_7_35_11_35_11_30_4_30"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
           "who": "odette",
-          "emote": "smile"
+          "line": "odette_2_02"
         },
         {
           "cmd": "pose",
@@ -102,29 +167,39 @@
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_2_b"
+          "line": "odette_2_03"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_2_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "odette_2_ans1",
-              "goto": "busy"
+              "goto": "one"
             },
             {
               "line": "odette_2_ans2",
-              "goto": "tired"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "busy"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_2_r1"
+          "line": "odette_2_05"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_2_06"
         },
         {
           "cmd": "jump",
@@ -132,12 +207,25 @@
         },
         {
           "cmd": "label",
-          "name": "tired"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_2_r2"
+          "line": "odette_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_2_08"
+        },
+        {
+          "cmd": "label",
+          "name": "after"
         },
         {
           "cmd": "rise",
@@ -145,13 +233,61 @@
           "speed": 1.5
         },
         {
-          "cmd": "label",
-          "name": "after"
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_4_27_to_3_29_by_1_27_1_29"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_2_c"
+          "line": "odette_2_09"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_2_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_3_29_to_4_27_by_1_29_1_27"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_2_13"
         },
         {
           "cmd": "give",
@@ -163,7 +299,36 @@
           "flag": "odette-store-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_4_29_to_7_30_by_4_30"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_2_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "odette"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_2_15"
         },
         {
           "cmd": "end"
@@ -189,63 +354,77 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "odette",
+          "mark": "at_4_27"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "odette",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_8_29",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "odette"
+          "cmd": "put",
+          "prop": "melon",
+          "kind": "melon",
+          "at": "centre",
+          "dx": -98,
+          "up": 16
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_4_29_by_7_35_11_35_11_30_4_30"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_rain4_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "odette",
-          "emote": "smile"
-        },
-        {
-          "cmd": "say",
-          "who": "odette",
-          "line": "odette_rain4_b"
+          "line": "odette_4_01"
         },
         {
           "cmd": "choose",
           "answers": [
             {
-              "line": "odette_rain4_ans1",
-              "goto": "yes"
+              "line": "odette_4_ans1",
+              "goto": "one"
             },
             {
-              "line": "odette_rain4_ans2",
-              "goto": "later"
+              "line": "odette_4_ans2",
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_rain4_r1"
+          "line": "odette_4_02"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "odette",
-          "speed": 1.5
+          "line": "odette_4_03"
         },
         {
           "cmd": "jump",
@@ -253,21 +432,165 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_rain4_r2"
+          "line": "odette_4_04"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "odette",
+          "speed": 1.5
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "melon",
+          "dx": 7,
+          "dy": -5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_4_29_to_6_30_by_4_30"
+        },
+        {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_rain4_c"
+          "line": "odette_4_06"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "odette"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_6_30_to_4_29_by_4_30"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "melon",
+          "kind": "melon",
+          "at": "centre",
+          "dx": -98,
+          "up": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_09"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "melon",
+          "dx": 7,
+          "dy": -5
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_10"
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.close"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_12"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_13"
         },
         {
           "cmd": "give",
@@ -279,7 +602,27 @@
           "flag": "odette-rain-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_4_29_to_8_30_by_4_30"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_4_15"
         },
         {
           "cmd": "end"
@@ -302,63 +645,161 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "odette",
+          "mark": "at_9_29"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "odette",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_8_29",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "odette"
+          "cmd": "face",
+          "who": "odette",
+          "toward": "right"
+        },
+        {
+          "cmd": "put",
+          "prop": "old",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": -32,
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "odette",
+          "prop": "old",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_11_29_by_7_35_11_35"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_6_a"
+          "line": "odette_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "odette",
-          "emote": "smile"
+          "path": "from_9_29_to_4_27_by_9_27_8_27"
+        },
+        {
+          "cmd": "put",
+          "prop": "old",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": -112,
+          "up": 16
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_29_to_4_29_by_11_30_4_30"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_6_b"
+          "line": "odette_6_02"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_6_03"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_6_04"
+        },
+        {
+          "cmd": "put",
+          "prop": "jam",
+          "kind": "jamjar",
+          "at": "centre",
+          "dx": -80,
+          "up": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_6_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_6_06"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "odette_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "odette_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_6_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "odette",
-          "speed": 1.5
+          "line": "odette_6_08"
         },
         {
           "cmd": "jump",
@@ -366,21 +807,31 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_6_r2"
+          "line": "odette_6_09"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_6_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "odette",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_6_c"
+          "line": "odette_6_11"
         },
         {
           "cmd": "give",
@@ -391,7 +842,62 @@
           "flag": "odette-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_4_27_to_6_27"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "up"
+        },
+        {
+          "cmd": "carry",
+          "who": "odette",
+          "prop": "jam",
+          "dx": 0,
+          "dy": -8
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "jam",
+          "kind": "jamjar",
+          "at": "centre",
+          "dx": -80,
+          "dy": -32,
+          "up": 12
+        },
+        {
+          "cmd": "sfx",
+          "id": "world.place"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_6_13"
         },
         {
           "cmd": "end"
@@ -414,63 +920,146 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "odette",
+          "mark": "at_4_27"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "odette",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_8_29",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "odette"
+          "cmd": "put",
+          "prop": "book",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": -112,
+          "up": 16
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_5_29_by_7_35_11_35_11_30_5_30"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_8_a"
+          "line": "odette_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "odette",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_8_b"
+          "line": "odette_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_03"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_05"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_08"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "odette_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "odette_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_8_r1"
+          "line": "odette_8_09"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "odette",
-          "speed": 1.5
+          "line": "odette_8_10"
         },
         {
           "cmd": "jump",
@@ -478,21 +1067,50 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_8_r2"
+          "line": "odette_8_11"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_12"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "odette",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_8_c"
+          "line": "odette_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_14"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_4_27_to_5_27"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_15"
         },
         {
           "cmd": "give",
@@ -503,7 +1121,37 @@
           "flag": "odette-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_5_27_to_4_27"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_8_17"
         },
         {
           "cmd": "end"
@@ -526,63 +1174,116 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "odette",
+          "mark": "at_11_30"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "left"
         },
         {
           "cmd": "place",
-          "who": "odette",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_8_29",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "odette"
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_11_30_to_8_30"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_8_30_to_11_30"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_11_32_by_7_35_11_35"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_10_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "odette",
-          "emote": "smile"
+          "line": "odette_10_01"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_10_b"
+          "line": "odette_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "odette_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "odette_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_10_r1"
+          "line": "odette_10_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "walk",
           "who": "odette",
-          "speed": 1.5
+          "path": "from_11_30_to_13_30"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_05"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_13_30_to_11_30"
         },
         {
           "cmd": "jump",
@@ -590,21 +1291,172 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_10_r2"
+          "line": "odette_10_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "odette",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_32_to_4_27_by_12_32_12_27"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "surprise"
+        },
+        {
           "cmd": "say",
           "who": "odette",
-          "line": "odette_10_c"
+          "line": "odette_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_11_30_to_11_35"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_11_35_to_4_29_by_11_30_4_30"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_10"
+        },
+        {
+          "cmd": "put",
+          "prop": "rib",
+          "kind": "ribbon",
+          "at": "centre",
+          "dx": -96,
+          "up": 16
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "put",
+          "prop": "coins",
+          "kind": "coins",
+          "at": "centre",
+          "dx": -110,
+          "up": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_14"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "carry",
+          "who": "odette",
+          "prop": "rib",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_15"
+        },
+        {
+          "cmd": "remove",
+          "prop": "rib"
         },
         {
           "cmd": "give",
@@ -615,7 +1467,36 @@
           "flag": "odette-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_4_29_to_11_33_by_4_30_11_30"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "odette_10_17"
         },
         {
           "cmd": "end"

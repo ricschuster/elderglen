@@ -1,5 +1,8 @@
+import { TRAIL_DONE } from "./ending";
+import { giveBedroomBeds } from "./bedroombed";
 import { DAYS_PER_SEASON, SEASONS, type Season } from "./calendar";
 import { DAY_START } from "./clock";
+import { plantTeaBush } from "./actions";
 import { stockCellar } from "./cask";
 import { giveItem } from "./debug";
 import { allItems, itemById } from "./items";
@@ -23,6 +26,7 @@ import { pondAt, pondable, putFish } from "./pond";
 import { FISH_POND } from "./pondsite";
 import { PAGE_TOTAL } from "./lore";
 import {
+  BRIDGE_SCENE,
   finishStory,
   LAST_SEAT_SCENE,
   markFinishedPlayed,
@@ -31,6 +35,7 @@ import {
 } from "./storyscenes";
 import { LEVEL_XP, MAX_LEVEL, SKILLS, type Skill } from "./skills";
 import type { GameState } from "./save";
+import { TEA_SAPLING } from "./teabush";
 import { setFlag } from "./worldflags";
 import { VILLAGERS, villagerById } from "./villagers";
 import { choose, optionsFor, pendingChoice } from "./professions";
@@ -73,6 +78,8 @@ export interface StatePatch {
   story?: string;
   /** Story scenes already played (note 144), dated yesterday: the Last Seat mends the bridge. */
   storyPlayed?: string[];
+  /** Put Aldreth's note trail at this step (0 to 7, `core/ending.ts`), dated yesterday. */
+  trail?: number;
   /** Finish every bundle in these hall rooms (rooms they depend on are not filled for you). */
   hallRooms?: string[];
   /** Finish these bundles by id. */
@@ -116,6 +123,8 @@ export interface StatePatch {
    * campfire or brazier, which otherwise stands unlit.
    */
   lights?: { id: string; x: number; y: number; lit?: boolean }[];
+  /** A tea bush on the farm, planted through the game's own rule (the spot must be clear), `age` days grown. */
+  teaBush?: { x: number; y: number; age: number };
   /** Meet everyone in the roster, so the Social tab shows names instead of "???". */
   meetAll?: boolean;
   /** Take the first option of every pending profession choice, so no prompt queues up on load. */
@@ -273,6 +282,17 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
     finishStory(g, id);
     g.story.day = today - 1;
     if (id === LAST_SEAT_SCENE) g.story.lastSeatDay = today - 1;
+    if (id === BRIDGE_SCENE) g.story.bridgeDay = today - 1;
+  }
+
+  if (p.trail !== undefined) {
+    if (!Number.isInteger(p.trail) || p.trail < 0 || p.trail > TRAIL_DONE)
+      problems.push(`trail: ${p.trail} is not 0 to ${TRAIL_DONE}`);
+    else
+      g.story.trail[g.players.localId] = {
+        step: p.trail,
+        day: g.day.clock.day - 1,
+      };
   }
 
   for (const f of p.flags ?? []) setFlag(g, f);
@@ -335,6 +355,8 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
 
   for (const l of p.lights ?? []) applyLight(g, l, problems);
 
+  if (p.teaBush) applyTeaBush(g, p.teaBush, problems);
+
   for (const [id, n] of Object.entries(p.items ?? {})) {
     const r = giveItem(g, id, n);
     if (r !== "ok") problems.push(`item ${id}: ${r}`);
@@ -344,6 +366,8 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
     for (const item of allItems())
       if (giveItem(g, item.id, 1) === "full") break;
 
+  // A patched house tier brings its bedroom bed, as the carpenter's morning does (note 134).
+  giveBedroomBeds(g);
   return { problems };
 }
 
@@ -366,6 +390,28 @@ function applyLight(
   }
   if (lit && !setFire(g, FARM_STORE, x, y, true).ok)
     problems.push(`light ${id} at ${x},${y}: cannot be lit`);
+}
+
+function applyTeaBush(
+  g: GameState,
+  { x, y, age }: NonNullable<StatePatch["teaBush"]>,
+  problems: string[],
+): void {
+  if (!Number.isInteger(age) || age < 0) {
+    problems.push(`tea bush: bad age ${age}`);
+    return;
+  }
+  if (giveItem(g, TEA_SAPLING, 1) !== "ok") {
+    problems.push("tea bush: no room for the sapling");
+    return;
+  }
+  const planted = plantTeaBush(g, farmMapOf(g), x, y);
+  if (!planted.ok) {
+    g.inventory.remove(TEA_SAPLING);
+    problems.push(`tea bush at ${x},${y}: ${planted.reason}`);
+    return;
+  }
+  g.teaBushes.at(x, y)!.age = age;
 }
 
 /** A built pond, then its fish through the pond's own `putFish` (a throwaway fish each, so the pack is untouched). */

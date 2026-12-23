@@ -5,6 +5,7 @@ import { launch, Bot, log, sleepMs, finding, findings, OUT } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+bot.skipScenes = true;
 const farm = (fn, arg) =>
   p.evaluate(
     ([src, arg]) => {

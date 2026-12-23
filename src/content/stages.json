@@ -767,6 +767,344 @@
         ],
         "items": { "torch": 3, "campfire": 1, "wood-lamp-post": 1 }
       }
+    },
+    {
+      "id": "ending-one-left",
+      "group": "Start",
+      "label": "Ending: one hand-in left (The Long Road)",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "hallRooms": [
+          "foragers-shelf",
+          "larder",
+          "water-room",
+          "hearth",
+          "guests-board"
+        ],
+        "hallBundles": ["harvest-feast", "the-catch", "hearth-fire"],
+        "storyPlayed": [
+          "hall-scene-foragers-shelf",
+          "hall-scene-larder",
+          "hall-scene-water-room",
+          "hall-scene-hearth",
+          "hall-scene-guests-board"
+        ],
+        "items": {
+          "wood": 100,
+          "stone": 100,
+          "iron-bar": 20,
+          "cloth": 10
+        },
+        "map": "hall"
+      }
+    },
+    {
+      "id": "bridge-scene",
+      "group": "Start",
+      "label": "Ending: the bridge scene is due",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "hallRooms": [
+          "foragers-shelf",
+          "larder",
+          "water-room",
+          "hearth",
+          "guests-board",
+          "last-seat"
+        ],
+        "storyPlayed": [
+          "hall-scene-foragers-shelf",
+          "hall-scene-larder",
+          "hall-scene-water-room",
+          "hall-scene-hearth",
+          "hall-scene-guests-board",
+          "hall-scene-last-seat"
+        ],
+        "map": "hearthwell",
+        "entry": "from_outpost"
+      }
+    },
+    {
+      "id": "stage-3-visit",
+      "group": "Start",
+      "label": "Ending: Aldreth's visit is due",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "hallRooms": [
+          "foragers-shelf",
+          "larder",
+          "water-room",
+          "hearth",
+          "guests-board",
+          "last-seat"
+        ],
+        "storyPlayed": [
+          "hall-scene-foragers-shelf",
+          "hall-scene-larder",
+          "hall-scene-water-room",
+          "hall-scene-hearth",
+          "hall-scene-guests-board",
+          "hall-scene-last-seat",
+          "bridge-scene"
+        ],
+        "map": "farm",
+        "entry": "from_house"
+      }
+    },
+    {
+      "id": "trail-note-1",
+      "group": "Start",
+      "label": "Note trail: the first note in the Secret Woods",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "map": "secret-woods",
+        "entry": "from_forest"
+      }
+    },
+    {
+      "id": "trail-fish",
+      "group": "Start",
+      "label": "Note trail: a fish for the inn kitchen",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "trail": 1,
+        "items": {
+          "carp": 1
+        },
+        "map": "inn"
+      }
+    },
+    {
+      "id": "trail-jar",
+      "group": "Start",
+      "label": "Note trail: a jar for the library",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "trail": 3,
+        "items": {
+          "melon-jam": 1
+        },
+        "map": "library"
+      }
+    },
+    {
+      "id": "trail-crop",
+      "group": "Start",
+      "label": "Note trail: ten crops for the Outpost step",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "trail": 5,
+        "items": {
+          "parsnip": 10
+        },
+        "map": "hearthwell",
+        "entry": "from_outpost"
+      }
+    },
+    {
+      "id": "trail-done",
+      "group": "Start",
+      "label": "Note trail: done, the candle on the road news board",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 600,
+        "trail": 7,
+        "map": "hearthwell",
+        "entry": "from_outpost"
+      }
+    },
+    {
+      "id": "heart-event-first",
+      "group": "Story",
+      "label": "Heart event at 2 hearts: Cordelia, in the hat shop",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 2,
+        "weather": "sunny",
+        "minutes": 600,
+        "hearts": { "cordelia": 2 },
+        "map": "hatter",
+        "entry": "door"
+      }
+    },
+    {
+      "id": "heart-gift-8",
+      "group": "Story",
+      "label": "Heart event at 8 hearts, with its keepsake: Hattie, at the inn",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 2,
+        "weather": "sunny",
+        "minutes": 720,
+        "hearts": { "hattie": 8 },
+        "eventsSeen": ["hattie-inn-rain-2", "hattie-inn-4", "hattie-inn-6"],
+        "map": "inn",
+        "entry": "door"
+      }
+    },
+    {
+      "id": "heart-gift-10",
+      "group": "Story",
+      "label": "Heart event at 10 hearts, with its ribbon: Hattie, at the inn",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 2,
+        "weather": "sunny",
+        "minutes": 720,
+        "hearts": { "hattie": 10 },
+        "eventsSeen": [
+          "hattie-inn-rain-2",
+          "hattie-inn-4",
+          "hattie-inn-6",
+          "hattie-inn-8"
+        ],
+        "map": "inn",
+        "entry": "door"
+      }
+    },
+    {
+      "id": "hearts-everyone-10",
+      "group": "Story",
+      "label": "Everyone at 10 hearts, no scene seen yet (one scene a day)",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 2,
+        "weather": "sunny",
+        "meetAll": true,
+        "hearts": {
+          "odette": 10,
+          "dorrie": 10,
+          "fitch": 10,
+          "alder": 10,
+          "bramwell": 10,
+          "hattie": 10,
+          "podge": 10,
+          "pim": 10,
+          "aurelle": 10,
+          "dunmar": 10,
+          "tilda": 10,
+          "rufus": 10,
+          "wren": 10,
+          "cuthbert": 10,
+          "cordelia": 10,
+          "barnaby": 10,
+          "linnet": 10,
+          "thistle": 10,
+          "hester": 10,
+          "walter": 10,
+          "toby": 10,
+          "dilly": 10,
+          "rosmarin": 10,
+          "rundahl": 10,
+          "korvi": 10,
+          "marl": 10,
+          "maren": 10,
+          "rushie": 10,
+          "thalwen": 10,
+          "aldreth": 10
+        }
+      }
+    },
+    {
+      "id": "tailoring",
+      "group": "Story",
+      "label": "Cordelia's 4 heart event opens the sewing machine, cloth in the pack",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 2,
+        "weather": "sunny",
+        "minutes": 600,
+        "hearts": { "cordelia": 4 },
+        "eventsSeen": ["cordelia-hatter-2"],
+        "items": { "cloth": 3, "parsnip": 1, "daffodil": 1 },
+        "map": "hatter",
+        "entry": "door"
+      }
+    },
+    {
+      "id": "songs-friday-inn",
+      "group": "Story",
+      "label": "Songs and tales: Friday evening at the inn, 7:30 pm",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 5,
+        "weather": "sunny",
+        "minutes": 1170,
+        "hearts": { "walter": 3, "hester": 3, "hattie": 3 },
+        "eventsSeen": [
+          "walter-river-path-2",
+          "hester-square-2",
+          "hattie-inn-rain-2"
+        ],
+        "map": "inn",
+        "entry": "door"
+      }
+    },
+    {
+      "id": "stew-ready",
+      "group": "Story",
+      "label": "The Remembrance stew: Rosmarin asks, all five parts in the pack",
+      "patch": {
+        "season": "spring",
+        "dayOfSeason": 2,
+        "weather": "sunny",
+        "minutes": 720,
+        "houseTier": 1,
+        "money": 5000,
+        "items": {
+          "cheese": 1,
+          "potato": 1,
+          "honey": 1,
+          "spice-berry-dried": 1,
+          "pressed-flower": 1
+        },
+        "map": "hermit-tower",
+        "entry": "door"
+      }
+    },
+    {
+      "id": "farm-tapper-tea-bombs",
+      "group": "Places",
+      "label": "Farm, summer 21: a grown tea bush, tappers and bombs in the pack",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 21,
+        "weather": "sunny",
+        "minutes": 600,
+        "map": "farm",
+        "entry": "from_house",
+        "teaBush": { "x": 60, "y": 27, "age": 30 },
+        "items": {
+          "tapper": 2,
+          "tea-sapling": 1,
+          "cherry-bomb": 2,
+          "bomb": 2,
+          "mega-bomb": 2
+        }
+      }
     }
   ]
 }

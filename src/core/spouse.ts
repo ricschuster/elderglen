@@ -22,6 +22,7 @@ import {
   type Villager,
 } from "./villagers";
 import { isRaining, type Weather } from "./weather";
+import { dailyLine, momentLine } from "./spousevoice";
 import { hasFlag, setFlag } from "./worldflags";
 
 /**
@@ -29,8 +30,8 @@ import { hasFlag, setFlag } from "./worldflags";
  * spouse route built from the person's own route, the morning chores, the
  * daily kiss, the daily lines, the jealousy line and the 12.5 heart gift.
  * Nothing here is per person: the 14 candidates differ only by their data row
- * (`villagers.json`) and their prop block and idle key (`spouse.json`). Every
- * number and line is a placeholder (note 07).
+ * (`villagers.json`), their prop block and idle key (`spouse.json`) and what
+ * they say (`spouse-voices.json`). Every number is a placeholder (note 07).
  */
 
 const T = Object.fromEntries(
@@ -260,7 +261,8 @@ export interface SpouseNews {
   short: number;
   /** True on the morning the 12.5 heart gift was left. */
   gift: boolean;
-  /** The spouse's name, for the report. */
+  /** The spouse's id and name, for the report. */
+  id: string;
   name: string;
 }
 
@@ -320,11 +322,12 @@ export function spouseMorning(
     fed: fed.fed,
     short: fed.short,
     gift: leaveGift(g),
+    id,
     name: villagerById(id)?.name ?? id,
   };
 }
 
-/** Report lines for the morning (placeholder text). */
+/** Report lines for the morning. */
 export function spouseReportLines(n: SpouseNews | undefined): string[] {
   if (!n) return [];
   const lines: string[] = [];
@@ -339,26 +342,22 @@ export function spouseReportLines(n: SpouseNews | undefined): string[] {
     lines.push(
       `${n.name} found no hay for ${n.short === 1 ? "one animal" : `${n.short} animals`}.`,
     );
-  if (n.gift) lines.push(spouseData.perk.line.replace("{name}", n.name));
+  if (n.gift) lines.push(momentLine(n.id, "perk", n.name));
   return lines;
 }
 
 // ---- The kiss and the lines ------------------------------------------------
 
-const fill = (text: string, name: string): string =>
-  text.replace("{name}", name);
-
-/** The daily line by heart level, placeholder text from data. */
+/** The daily line by heart level, weather and season, in the spouse's own voice. */
 export function spouseLine(
-  g: Pick<GameState, "friendship">,
+  g: Pick<GameState, "friendship" | "weather">,
   id: string,
   day: number,
 ): string {
-  const name = villagerById(id)?.name ?? id;
-  const hearts = g.friendship.hearts(id);
-  let tier = spouseData.lines[0]!;
-  for (const t of spouseData.lines) if (hearts >= t.from) tier = t;
-  return fill(tier.lines[day % tier.lines.length]!, name);
+  return dailyLine(id, g.friendship.hearts(id), day, {
+    rain: isRaining(g.weather),
+    winter: dateOf(day).season === "winter",
+  });
 }
 
 /**
@@ -377,7 +376,7 @@ export function kiss(g: GameState, id: string): number | undefined {
 }
 
 export const kissLine = (id: string): string =>
-  fill(spouseData.kissLine, villagerById(id)?.name ?? id);
+  `${momentLine(id, "kiss", villagerById(id)?.name ?? id)} You feel rested.`;
 
 /**
  * A gentle jealousy line: the player gives a gift that was not hated to another
@@ -387,6 +386,5 @@ export function jealousyLine(g: GameState, to: string, taste: string): string {
   const spouse = spouseId(g);
   if (!spouse || to === spouse || taste === "hate") return "";
   if (!g.friendship.hasBouquet(to)) return "";
-  const name = villagerById(spouse)?.name ?? spouse;
-  return spouseData.jealousy.replace("{spouse}", name);
+  return momentLine(spouse, "jealousy", villagerById(spouse)?.name ?? spouse);
 }

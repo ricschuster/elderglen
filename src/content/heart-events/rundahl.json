@@ -1,40 +1,90 @@
 {
   "lines": {
-    "rundahl_2_a": "PLACEHOLDER TEXT. Offers tea at the fire, asks nothing.",
-    "rundahl_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rundahl_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rundahl_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rundahl_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rundahl_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rundahl_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rundahl_6_a": "PLACEHOLDER TEXT. A story of the road, hints at the wardens.",
-    "rundahl_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rundahl_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rundahl_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rundahl_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rundahl_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rundahl_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rundahl_4_a": "PLACEHOLDER TEXT. Rundahl, scene for 4 hearts. The story comes with the voice sheet.",
-    "rundahl_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rundahl_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rundahl_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rundahl_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rundahl_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rundahl_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rundahl_8_a": "PLACEHOLDER TEXT. Rundahl, scene for 8 hearts. The story comes with the voice sheet.",
-    "rundahl_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rundahl_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rundahl_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rundahl_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rundahl_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rundahl_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rundahl_10_a": "PLACEHOLDER TEXT. Rundahl, scene for 10 hearts. The story comes with the voice sheet.",
-    "rundahl_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rundahl_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rundahl_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rundahl_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rundahl_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rundahl_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "rundahl_2_01": "Good morning. That is your stool. It has been for some time.",
+    "rundahl_2_02": "Tea.",
+    "rundahl_2_03": "You will notice that I have not asked you anything. I am rather proud of it.",
+    "rundahl_2_04": "How the farm is, whether you sleep, what you mean to do about the roof. Not a word.",
+    "rundahl_2_ans1": "It is very strong.",
+    "rundahl_2_ans2": "It is dreadful.",
+    "rundahl_2_05": "That is kindly put. A man once called it soup, and asked for more.",
+    "rundahl_2_06": "He had not eaten for two days. I ought to mention that.",
+    "rundahl_2_07": "Is it not? I have made it every morning for a great many years, and it has never improved.",
+    "rundahl_2_08": "I find that restful.",
+    "rundahl_2_09": "Wild garlic. It comes up where people have sat for a while and talked.",
+    "rundahl_2_10": "There was none here when I put up the tent.",
+    "rundahl_2_11": "There is more in the pot. I shall go and look at that tree, and if you should wish to run, I will not have seen it.",
+    "rundahl_4_01": "Good morning. I am looking for a needle, so you find me at a disadvantage.",
+    "rundahl_4_02": "A spoon. A letter. Somebody's hat. That is jam, or it was.",
+    "rundahl_4_03": "Choose one, and I will tell you how I came by it. It passes the time while I do not find the needle.",
+    "rundahl_4_ans1": "The spoon.",
+    "rundahl_4_ans2": "The letter.",
+    "rundahl_4_04": "From an inn with very good soup and twelve spoons. I was called away in a hurry.",
+    "rundahl_4_05": "Eleven spoons. I have been meaning to go back.",
+    "rundahl_4_06": "That was for a man at a crossroads. When I reached it he had gone on.",
+    "rundahl_4_07": "I still look for him on market days. He will be a good deal older. So will the news.",
+    "rundahl_4_08": "Ah. Now, that is not a needle. Would you look? I do not like to put my hand on it.",
+    "rundahl_4_09": "A hazelnut. It must have gone in by the hole.",
+    "rundahl_4_10": "It has two leaves. It has come up in there, in the dark, on crumbs.",
+    "rundahl_4_11": "I think we had better not mend that pocket.",
+    "rundahl_4_12": "You will have something hot. Leek and wild garlic. The pan does the work, and I am thanked for it.",
+    "rundahl_4_13": "Are you comfortable?",
+    "rundahl_4_14": "Not you. Though I hope you are.",
+    "rundahl_6_01": "I was about to wash up. But since you are here, I need somebody to walk the road for me.",
+    "rundahl_6_02": "There were twelve houses. I am short of plates.",
+    "rundahl_6_03": "That one is Highsill. There was a lamp on the sill. You set off from here at first light.",
+    "rundahl_6_04": "You walked until your feet gave up, and when your feet gave up there was a window.",
+    "rundahl_6_05": "This is the seventh house. In snow they stood on the step and beat a pan, so that you could walk to the noise.",
+    "rundahl_6_06": "I have told that a great many times, and I always say 'they'. It was one person with one pan. I never learned who.",
+    "rundahl_6_ans1": "Does anyone still walk it?",
+    "rundahl_6_ans2": "What was the supper like?",
+    "rundahl_6_07": "Now and then. A carrier. An old man with a bad kettle.",
+    "rundahl_6_08": "It is still a road. It has only been left alone.",
+    "rundahl_6_09": "At the seventh, very good. At the ninth one learned to praise the beds.",
+    "rundahl_6_10": "At the tenth, the view.",
+    "rundahl_6_11": "And then the road came down out of the hills, and you smelled the last house before you saw it.",
+    "rundahl_6_12": "People ran for this one. Tired people, with carts. I have seen a mule run.",
+    "rundahl_6_13": "It is the plate with the chip. I like it best of the set.",
+    "rundahl_6_14": "Take this. It is only a fern. They grow where the carts used to stand.",
+    "rundahl_6_15": "Now, would you pass me Highsill? It wants washing.",
+    "rundahl_8_01": "One for you.",
+    "rundahl_8_02": "One for me.",
+    "rundahl_8_03": "And there is a third. How foolish. My hand did that.",
+    "rundahl_8_04": "That one was Oriel's.",
+    "rundahl_8_ans1": "What was Oriel like?",
+    "rundahl_8_ans2": "Where did Oriel go?",
+    "rundahl_8_05": "Sat just as you do, as if somebody else might be wanting the stool.",
+    "rundahl_8_06": "And put things in my pockets. I have lately found one of them. It had leaves.",
+    "rundahl_8_07": "Somewhere with better tea. That is as much as I was asked to say.",
+    "rundahl_8_08": "It is rather more than I was asked to say.",
+    "rundahl_8_09": "We argued. Nine years, across this fire. I said a person should see how the road comes out.",
+    "rundahl_8_10": "Oriel said a person should see how the beans come out.",
+    "rundahl_8_11": "Then one morning Oriel went to see about the road, and left me with the beans.",
+    "rundahl_8_12": "I did what I could for them. It was not enough.",
+    "rundahl_8_13": "I came past your fence this morning. There were straight rows, and somebody had left a light in the window.",
+    "rundahl_8_14": "I stood there for some time. I had not known we were still arguing.",
+    "rundahl_8_15": "Oriel has won, I think.",
+    "rundahl_8_16": "You had better have this. It leaks a little, if one talks for too long. Nobody ever took it as a hint.",
+    "rundahl_8_17": "There, I have done it again.",
+    "rundahl_8_18": "No, leave it. Somebody may come by.",
+    "rundahl_10_01": "You have come for a story. I am sorry to say that I am out of them.",
+    "rundahl_10_02": "I told the last one yesterday, to a thrush. It was too good for him.",
+    "rundahl_10_03": "The spoon, the seventh house, the man at the crossroads. You have had them all. So it had better be you.",
+    "rundahl_10_ans1": "There is not much to tell.",
+    "rundahl_10_ans2": "It is rather a long one.",
+    "rundahl_10_04": "The good ones begin that way. The poor ones begin with a king.",
+    "rundahl_10_05": "Start at the gate. What was the first thing you saw?",
+    "rundahl_10_06": "Then I shall put more wood on. I have never been told a short one that was any use.",
+    "rundahl_10_07": "Start at the gate. Leave nothing out.",
+    "rundahl_10_08": "In the hat?",
+    "rundahl_10_09": "The hen was in the hat.",
+    "rundahl_10_10": "I do not ask questions. You may have noticed. One is told so much more.",
+    "rundahl_10_11": "I am about to spoil a very long record.",
+    "rundahl_10_12": "What happens next?",
+    "rundahl_10_13": "You do not know.",
+    "rundahl_10_14": "No. Of course you do not. How marvellous.",
+    "rundahl_10_15": "Take this for your hat. It is the lining of my coat. It has been to both ends of the road and never seen either.",
+    "rundahl_10_16": "Now, go back a little.",
+    "rundahl_10_17": "What did the hen do?"
   },
   "events": [
     {
@@ -53,63 +103,176 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "camp_entry"
+          "who": "rundahl",
+          "mark": "camp_at_82_41"
         },
         {
           "cmd": "place",
-          "who": "rundahl",
-          "mark": "camp_centre"
+          "who": "player",
+          "mark": "camp_at_73_41"
+        },
+        {
+          "cmd": "put",
+          "prop": "fire",
+          "kind": "fire",
+          "at": "camp_centre",
+          "dy": 18
+        },
+        {
+          "cmd": "put",
+          "prop": "st1",
+          "kind": "stool",
+          "at": "camp_centre",
+          "dx": -32,
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "st2",
+          "kind": "stool",
+          "at": "camp_centre",
+          "dx": 32,
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "box",
+          "kind": "crate",
+          "at": "camp_centre",
+          "dx": 80,
+          "dy": 16
+        },
+        {
+          "cmd": "pan",
+          "to": "camp_at_80_41",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rundahl"
+          "cmd": "anim",
+          "prop": "fire",
+          "anim": "flicker",
+          "ms": 100
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "sit"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_73_41_to_76_41"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_2_a"
+          "line": "rundahl_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "rundahl",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_76_41_to_78_41"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.fill"
+        },
+        {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dx": -18,
+          "dy": 12
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dx": 18,
+          "dy": 12
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_2_b"
+          "line": "rundahl_2_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1800
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_2_03"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_2_04"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "c1",
+          "dx": 5,
+          "dy": -9
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rundahl_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rundahl_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "bow"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_2_r1"
+          "line": "rundahl_2_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "rundahl",
-          "speed": 1.5
+          "line": "rundahl_2_06"
         },
         {
           "cmd": "jump",
@@ -117,21 +280,60 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "laugh"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_2_r2"
+          "line": "rundahl_2_07"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_2_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rundahl",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_82_41_to_84_41_by_82_42_84_42"
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_84_41_to_82_41"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "player"
+        },
+        {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_2_c"
+          "line": "rundahl_2_09"
         },
         {
           "cmd": "give",
@@ -143,7 +345,27 @@
           "flag": "rundahl-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_2_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_82_41_to_84_37_by_82_38"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "end"
@@ -166,63 +388,202 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "camp_entry"
+          "who": "rundahl",
+          "mark": "camp_at_80_39"
         },
         {
           "cmd": "place",
-          "who": "rundahl",
-          "mark": "camp_centre"
+          "who": "player",
+          "mark": "camp_at_73_41"
+        },
+        {
+          "cmd": "put",
+          "prop": "fire",
+          "kind": "fire",
+          "at": "camp_centre",
+          "dy": 18
+        },
+        {
+          "cmd": "put",
+          "prop": "st1",
+          "kind": "stool",
+          "at": "camp_centre",
+          "dx": -32,
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "st2",
+          "kind": "stool",
+          "at": "camp_centre",
+          "dx": 32,
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "box",
+          "kind": "crate",
+          "at": "camp_centre",
+          "dx": 80,
+          "dy": 16
+        },
+        {
+          "cmd": "pan",
+          "to": "camp_at_80_41",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rundahl"
+          "cmd": "anim",
+          "prop": "fire",
+          "anim": "flicker",
+          "ms": 100
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_73_41_to_76_41"
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "rub"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_4_a"
+          "line": "rundahl_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "rundahl",
-          "emote": "smile"
+          "cmd": "put",
+          "prop": "i0",
+          "kind": "spoon",
+          "at": "camp_centre",
+          "dx": -48,
+          "dy": -14
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
+        },
+        {
+          "cmd": "put",
+          "prop": "i1",
+          "kind": "paper",
+          "at": "camp_centre",
+          "dx": -32,
+          "dy": -14
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
+        },
+        {
+          "cmd": "put",
+          "prop": "i2",
+          "kind": "hat-blue",
+          "at": "camp_centre",
+          "dx": -16,
+          "dy": -14
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
+        },
+        {
+          "cmd": "put",
+          "prop": "i3",
+          "kind": "jar-mint",
+          "at": "camp_centre",
+          "dx": 16,
+          "dy": -14
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 250
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_4_b"
+          "line": "rundahl_4_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_76_41_to_76_40"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rundahl"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_4_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rundahl_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rundahl_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_76_40_to_77_40"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "i0",
+          "dx": 6,
+          "dy": -8
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_4_r1"
+          "line": "rundahl_4_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "rundahl",
-          "speed": 1.5
+          "line": "rundahl_4_05"
         },
         {
           "cmd": "jump",
@@ -230,21 +591,100 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_76_40_to_77_40"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "i1",
+          "dx": 6,
+          "dy": -8
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_4_r2"
+          "line": "rundahl_4_06"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_4_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rundahl",
+          "speed": 1.5
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "surprise"
+        },
+        {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_4_c"
+          "line": "rundahl_4_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_77_40_to_79_40_by_78_40"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_4_10"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_4_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_80_39_to_82_41_by_80_40_82_40"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_4_12"
         },
         {
           "cmd": "give",
@@ -255,7 +695,28 @@
           "flag": "rundahl-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_79_40_to_78_39_by_79_39"
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_4_14"
         },
         {
           "cmd": "end"
@@ -278,63 +739,210 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "camp_entry"
+          "who": "rundahl",
+          "mark": "camp_at_82_41"
         },
         {
           "cmd": "place",
-          "who": "rundahl",
-          "mark": "camp_centre"
+          "who": "player",
+          "mark": "camp_at_73_41"
+        },
+        {
+          "cmd": "put",
+          "prop": "fire",
+          "kind": "fire",
+          "at": "camp_centre",
+          "dy": 2
+        },
+        {
+          "cmd": "put",
+          "prop": "st2",
+          "kind": "stool",
+          "at": "camp_centre",
+          "dx": 32,
+          "dy": 17
+        },
+        {
+          "cmd": "pan",
+          "to": "camp_at_78_43",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rundahl"
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_73_41_to_77_41"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rundahl"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_6_a"
+          "line": "rundahl_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "rundahl",
-          "emote": "smile"
+          "path": "camp_from_82_41_to_82_43"
+        },
+        {
+          "cmd": "put",
+          "prop": "h4",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dx": 48,
+          "dy": 60
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_82_43_to_80_43",
+          "ms": 130
+        },
+        {
+          "cmd": "put",
+          "prop": "h3",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dy": 60
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_80_43_to_77_43",
+          "ms": 130
+        },
+        {
+          "cmd": "put",
+          "prop": "h2",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dx": -48,
+          "dy": 60
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_77_43_to_74_43",
+          "ms": 130
+        },
+        {
+          "cmd": "put",
+          "prop": "h1",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dx": -96,
+          "dy": 60
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_6_b"
+          "line": "rundahl_6_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_77_41_to_74_45_by_76_41_76_45"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rundahl"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_6_03"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "rundahl",
+              "path": "camp_from_74_43_to_77_43",
+              "ms": 350
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "camp_from_74_45_to_77_45",
+              "ms": 350
+            }
+          ]
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_6_04"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_6_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_6_06"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rundahl_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rundahl_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_6_r1"
+          "line": "rundahl_6_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "rundahl",
-          "speed": 1.5
+          "line": "rundahl_6_08"
         },
         {
           "cmd": "jump",
@@ -342,21 +950,72 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_6_r2"
+          "line": "rundahl_6_09"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_6_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rundahl",
+          "speed": 1.5
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "rundahl",
+              "path": "camp_from_77_43_to_83_43",
+              "ms": 350
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "camp_from_77_45_to_83_45",
+              "ms": 350
+            }
+          ]
+        },
+        {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_6_c"
+          "line": "rundahl_6_11"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_6_12"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_6_13"
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_6_14"
         },
         {
           "cmd": "give",
@@ -368,7 +1027,30 @@
           "flag": "rundahl-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_6_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_83_45_to_74_45",
+          "ms": 150
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "h1",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "end"
@@ -391,63 +1073,169 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "camp_entry"
+          "who": "rundahl",
+          "mark": "camp_at_82_41"
         },
         {
           "cmd": "place",
-          "who": "rundahl",
-          "mark": "camp_centre"
+          "who": "player",
+          "mark": "camp_at_73_41"
+        },
+        {
+          "cmd": "put",
+          "prop": "fire",
+          "kind": "fire",
+          "at": "camp_centre",
+          "dy": 18
+        },
+        {
+          "cmd": "put",
+          "prop": "st1",
+          "kind": "stool",
+          "at": "camp_centre",
+          "dx": -32,
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "st2",
+          "kind": "stool",
+          "at": "camp_centre",
+          "dx": 32,
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "box",
+          "kind": "crate",
+          "at": "camp_centre",
+          "dx": 80,
+          "dy": 16
+        },
+        {
+          "cmd": "pan",
+          "to": "camp_at_80_41",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rundahl"
+          "cmd": "anim",
+          "prop": "fire",
+          "anim": "flicker",
+          "ms": 100
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "sit"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_73_41_to_78_41"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "player"
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.fill"
+        },
+        {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dx": -18,
+          "dy": 12
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_8_a"
+          "line": "rundahl_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "rundahl",
-          "emote": "smile"
+          "cmd": "sfx",
+          "id": "tool.fill"
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dx": 18,
+          "dy": 12
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_8_b"
+          "line": "rundahl_8_02"
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.fill"
+        },
+        {
+          "cmd": "put",
+          "prop": "c3",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dy": 36
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rundahl_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rundahl_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_8_r1"
+          "line": "rundahl_8_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "rundahl",
-          "speed": 1.5
+          "line": "rundahl_8_06"
         },
         {
           "cmd": "jump",
@@ -455,21 +1243,104 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_8_r2"
+          "line": "rundahl_8_07"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rundahl",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_8_c"
+          "line": "rundahl_8_09"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_82_41_to_84_38_by_82_38"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_13"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_84_38_to_82_41_by_82_38"
+        },
+        {
+          "cmd": "carry",
+          "who": "rundahl",
+          "prop": "c3",
+          "dx": -6,
+          "dy": -8
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_16"
         },
         {
           "cmd": "give",
@@ -480,7 +1351,49 @@
           "flag": "rundahl-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "carry",
+          "who": "player",
+          "prop": "c3",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.fill"
+        },
+        {
+          "cmd": "put",
+          "prop": "c4",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dy": 36
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_8_18"
         },
         {
           "cmd": "end"
@@ -503,63 +1416,121 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "camp_entry"
+          "who": "rundahl",
+          "mark": "camp_at_82_41"
         },
         {
           "cmd": "place",
-          "who": "rundahl",
-          "mark": "camp_centre"
+          "who": "player",
+          "mark": "camp_at_73_41"
+        },
+        {
+          "cmd": "put",
+          "prop": "fire",
+          "kind": "fire",
+          "at": "camp_centre",
+          "dy": 18
+        },
+        {
+          "cmd": "put",
+          "prop": "st1",
+          "kind": "stool",
+          "at": "camp_centre",
+          "dx": -32,
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "st2",
+          "kind": "stool",
+          "at": "camp_centre",
+          "dx": 32,
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "box",
+          "kind": "crate",
+          "at": "camp_centre",
+          "dx": 80,
+          "dy": 16
+        },
+        {
+          "cmd": "pan",
+          "to": "camp_at_80_41",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rundahl"
+          "cmd": "anim",
+          "prop": "fire",
+          "anim": "flicker",
+          "ms": 100
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "sit"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "camp_from_73_41_to_78_41"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_10_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "rundahl",
-          "emote": "smile"
+          "line": "rundahl_10_01"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_10_b"
+          "line": "rundahl_10_02"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rundahl_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rundahl_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_10_r1"
+          "line": "rundahl_10_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "rundahl",
-          "speed": 1.5
+          "line": "rundahl_10_05"
         },
         {
           "cmd": "jump",
@@ -567,21 +1538,147 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_10_r2"
+          "line": "rundahl_10_06"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rundahl",
+          "speed": 1.5
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dx": -18,
+          "dy": 12
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "plate",
+          "at": "camp_centre",
+          "dx": 18,
+          "dy": 12
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "surprise"
+        },
+        {
           "cmd": "say",
           "who": "rundahl",
-          "line": "rundahl_10_c"
+          "line": "rundahl_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_09"
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_82_41_to_79_43_by_82_43"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_15"
         },
         {
           "cmd": "give",
@@ -592,7 +1689,28 @@
           "flag": "rundahl-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "camp_from_79_43_to_82_41_by_82_43"
+        },
+        {
+          "cmd": "pose",
+          "who": "rundahl",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_16"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "rundahl_10_17"
         },
         {
           "cmd": "end"

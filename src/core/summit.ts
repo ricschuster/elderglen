@@ -17,6 +17,8 @@ export const SUMMIT_TEXT = summitData as {
 };
 
 export interface SummitPerson {
+  /** The villager who says it. */
+  id: string;
   name: string;
   hat: string;
 }

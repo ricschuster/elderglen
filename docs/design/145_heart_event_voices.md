@@ -1,9 +1,10 @@
 # 145 Heart event voices
 
 Status: written 2026-12-22 (run note 143, block D, package D1). The voice sheet for all 30 people, the arc of their
-five heart events, and the rules every batch of scenes follows. Six people have finished scenes: Rosmarin, Old
-Greencoat, Dilly, Korvi, Marl and Maren. The other 24 arcs are plans, and the writer of a batch may bend one, but
-must check it against the family and neighbours named in it.
+five heart events, and the rules every batch of scenes follows. All thirty have finished scenes: Rosmarin, Old
+Greencoat, Dilly, Korvi, Marl, Maren (batch one), Odette, Dorrie, Fitch, Alder, Bramwell, Hattie (batch two), Podge,
+Pim, Aurelle, Dunmar, Tilda and Rufus (batch three), Wren, Cuthbert, Cordelia, Barnaby, Linnet and Thistle (batch
+four), Hester, Walter, Toby, Rushie, Thalwen and Aldreth (batch five).
 
 It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes), 12 (courtship), 09 and 144
 (story, lore, songs). Heart numbers in bold are the events. _Built_ marks a finished set.
@@ -53,6 +54,14 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   screen. `pan` to a person or a mark, so the pair stands just above the middle.
 - **Drawn things only.** The prop list is `src/scenes/story-props.ts`. What has no picture stays off screen and makes a
   noise (`animal.baa`), or is under a blanket.
+- **People turn.** They face where they walk, and whoever has just arrived looks at the other one at the next spoken
+  line. So `face` is only needed for the rest: `toward` a person, or `up`, `down`, `left`, `right` (to the anvil, the
+  shelf, the bed of kale). Put it before the first line of a scene, or a person starts by looking at the camera.
+- **The talk box leaves** for a walk, a moving prop, a fade and any `wait` of 900 or more. A pause that matters is 900.
+- **Only the `heart` emote has a picture.** The other five still show as a word, so do not use them.
+- **On a table or a counter** a prop needs `up`, its height above the foot tile in pixels, or the furniture hides it:
+  store counter and kitchen table 16, inn bar 16, inn tables 21, anvils 25.
+- **A `put` with an id in use only moves that prop.** To change its picture, `remove` it and put a new id.
 - **Outdoor stages are bare.** The game does not draw the stack of numbered stones, the fairy ring or a camp fire in a
   scene, so a scene puts down what it needs.
 
@@ -110,7 +119,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **With the player:** somebody who can stand still, then a second pair of hands, then the first to see the drawing.
 - **Runs through:** he taps twice and listens. Humming (`song-stone`, all of it at 6).
 - **Arc:** **2** he listens to a stone until it opens. **4** a small arch, up in the morning, down by night. **6** the song. **8**
-  the smallest bridge in the valley gets its first customer. **10** he shows how two stones lean, and cannot then stand up.
+  the smallest bridge in the valley gets its first customer, a snail. **10** he shows how two stones lean, and cannot then stand up.
 
 ### Maren, the trainer _(built, candidate)_
 
@@ -121,7 +130,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Arc:** **2** she lifts, the player spots. **4** the twelfth pie. **6** a bout, which the dummy wins twice. **8** by her board
   the player never came up from the mine. **10** she cannot count past thirty-one while the player is in the room.
 
-### Odette, the store keeper
+### Odette, the store keeper _(built)_
 
 - **Wants, hides:** to be thought sharp. Hides a column of debts she has never sent out.
 - **Talks:** brisk, prices first, half her sentences are sums. Never says a thing is free: it is "short weight".
@@ -131,7 +140,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   the same melon three times. **6** the oldest ledger, and the first jar she ever sold, bought back. **8** the column she never
   sent, and who is in it. **10** Dorrie sends her out of her own shop for an afternoon, and she has no idea what to do.
 
-### Dorrie, Odette's partner
+### Dorrie, Odette's partner _(built)_
 
 - **Wants, hides:** a quiet house at one in the morning, and company in it. Hides that she sleeps badly and bakes.
 - **Talks:** neat, full sentences, lists of three. Never interrupts. Corrects a sum with her eyebrows.
@@ -141,7 +150,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   number of people. **6** a mistake in the books that is Odette's, being kind. **8** why the kitchen lamp is on at night.
   **10** the player comes at the wrong hour, and there is a second chair.
 
-### Fitch, their son
+### Fitch, their son _(built)_
 
 - **Wants, hides:** the best thing in the valley. Hides that he cannot remember where he put half of it.
 - **Talks:** bargains. "What would you give for it?" Small, exact, very serious. Never admits a thing is a button.
@@ -151,7 +160,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   hidden for the player. **8** he has traded away something of Odette's and wants it back before supper. **10** he gives a
   thing away, and it nearly kills him.
 
-### Alder, the gardener _(candidate)_
+### Alder, the gardener _(built, candidate)_
 
 - **Wants, hides:** to plant something that will outlive him. Hides that he only ever sows what is done by winter.
 - **Talks:** slow, warm, wandering, stops to look at the ground. Hums to seedlings. Never hurries, never says "weed".
@@ -161,7 +170,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   that wants a name. **8** a stone he brought from the best plum he ever ate, nine years in a pocket. **10** he plants it, and has
   to think where they will both be standing when it fruits.
 
-### Bramwell, the village smith _(candidate)_
+### Bramwell, the village smith _(built, candidate)_
 
 - **Wants, hides:** nobody to notice his eyes. The work close up has gone soft at the edges.
 - **Talks:** gruff, three or four words, grunts that mean different things. Never says he cannot see. "Bad light."
@@ -171,7 +180,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   sharp. **8** a hinge gone in upside down, and he says it aloud. **10** spectacles, Korvi's frames, and he looks at the player
   for a good while.
 
-### Hattie, the inn keeper
+### Hattie, the inn keeper _(built)_
 
 - **Wants, hides:** a full room. Hides that she has not sat down in it for years.
 - **Talks:** loud, warm, over her shoulder, to three people at once. Never says no. "Have you eaten?"
@@ -181,7 +190,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   hands, and the player carries. **8** the winter the inn stood empty, and she laid the tables anyway. **10** the player puts her
   in a chair and serves her, and the room holds its breath.
 
-### Podge, Hattie's partner
+### Podge, Hattie's partner _(built)_
 
 - **Wants, hides:** one more good dish. Hides that since a winter cold he can taste very little.
 - **Talks:** easy, rolling, everything compared to food. Never says a thing is bad. "It has ambitions."
@@ -191,7 +200,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   sound and colour. **8** he tells the player why he asks. Hattie has known for a year. **10** something very burnt, and he can
   taste it.
 
-### Pim, their daughter
+### Pim, their daughter _(built)_
 
 - **Wants, hides:** to go first. Hides that she cannot swim.
 - **Talks:** loud, breathless, in dares and rules made up on the spot. Never says please in time.
@@ -200,7 +209,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Arc:** **2** a game with one rule more each turn (built seed). **4** a plate of kale as a dare. **6** the stepping stones, and
   she sends the player first. **8** why. **10** she puts her face in the water, for nobody, and the player sees it by luck.
 
-### Aurelle, the healer _(candidate)_
+### Aurelle, the healer _(built, candidate)_
 
 - **Wants, hides:** to be quick enough. An elf forgets how short a while is, and she has been late once.
 - **Talks:** low, exact, no word wasted. Says when a thing will heal to the day. Never says "soon".
@@ -210,7 +219,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   that needs one thing more. **8** the drawer of notes on people, and the ones that end. **10** she says "today" and has never
   said it before.
 
-### Dunmar, the librarian _(candidate)_
+### Dunmar, the librarian _(built, candidate)_
 
 - **Wants, hides:** every book on its shelf. Hides that the longest overdue book in the valley is his.
 - **Talks:** dry, whole sentences, footnotes. Precise to the point of comedy. Never guesses: he "has not established".
@@ -220,7 +229,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   the favour ledger, and where the player stands. **8** the missing book is under his own pillow, nineteen years, because he
   took out its last leaf, which is bad. **10** he pays the fine, in small coin, and asks for company while he reads.
 
-### Tilda, the carpenter
+### Tilda, the carpenter _(built)_
 
 - **Wants, hides:** a job done once. Hides that her own roof leaks over the bed.
 - **Talks:** dry, practical, in measurements. A pause before the joke. Never says a thing is pretty. "It's square."
@@ -229,17 +238,17 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Arc:** **2** a beam is stuck. **4** wood in the soup, and it is Rufus's fault. **6** drafts for the player's farm, one drawn too
   well. **8** the room she drew for her own house when she was twenty. **10** she leaves a joint of Rufus's as it is.
 
-### Rufus, her partner
+### Rufus, her partner _(built)_
 
 - **Wants, hides:** to make a bird that anyone can name. Hides that he knows who mends his joints.
 - **Talks:** cheerful, a story in every plank, laughs at his own. Never hurt, or never says so.
 - **With the player:** a guesser of birds, a fellow bad fisher, the keeper of what he knows.
 - **Runs through:** shavings. The bird is never the bird you say.
 - **Arc:** **2** which bird is it. **4** a pie with a peg left in it. **6** a fine account of where he caught nothing. **8** he goes back for
-  his hat one night and sees Tilda's lamp in the shop. He has never told her. **10** a bird. It is a wren, and it could not be
+  his hat one night and sees Tilda's lamp in the shop. He has put bad joints in on purpose ever since. **10** a bird. It is a wren, and it could not be
   anything else.
 
-### Wren, their daughter
+### Wren, their daughter _(built)_
 
 - **Wants, hides:** to be higher than everybody. Hides that getting down is the hard part.
 - **Talks:** little, from above, in facts. Never explains how she got there.
@@ -248,7 +257,7 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Arc:** **2** up a tree and cannot get down. **4** a meal lifted on a string. **6** a nest, and it is a secret. **8** the nest is empty and
   she thinks it is because she told. **10** she has built a way up that other people can use.
 
-### Cuthbert, the reeve
+### Cuthbert, the reeve _(built)_
 
 - **Wants, hides:** to do it properly. Hides that he has never known what half of it is for.
 - **Talks:** formal, "one does", small bows inside the sentence. Undone by cake. Never says "I" when "one" will do.
@@ -256,9 +265,9 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Runs through:** a letter in his breast pocket. The lamp, filled at dusk and dawn.
 - **Arc:** **2** lunch, exactly at noon, and the hall's progress in triplicate. **4** honey and leeks, which he believes is a sauce. **6** the
   founding of the valley, by Master Plum's version, with full confidence. **8** the letter is his resignation, and he has
-  written it every winter for eleven years. **10** it does very well to wrap a cake in.
+  written it every winter, thirteen of them. **10** it does very well to wrap a cake in.
 
-### Cordelia, the hat-maker _(candidate)_
+### Cordelia, the hat-maker _(candidate, built)_
 
 - **Wants, hides:** to be looked at. Hides that no hat in the shop was ever made for her.
 - **Talks:** bright, quick, all adjectives, a finger under your chin. Never says a hat is plain. "It is waiting."
@@ -268,31 +277,33 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   picks the trim. **8** she is caught bareheaded, and Barnaby's drawing of her so is on the wall. **10** she makes one for
   herself and asks the player to put it on her.
 
-### Barnaby, her brother _(candidate)_
+### Barnaby, her brother _(candidate, built)_
 
 - **Wants, hides:** to be taken for a fool. Hides a book of drawings that are not jokes.
 - **Talks:** in feints. Agrees with everything, wrongly. Never answers straight, until he does.
-- **With the player:** a model in the wrong hat, a partner in crime, an audience, a page he has started eleven times.
+- **With the player:** a model in the wrong hat, a partner in crime, an audience, a page he has started seventeen times.
 - **Runs through:** the pencil in his hatband. Cordelia always knows, and lets him.
 - **Arc:** **2** the player drawn in the wrong hat. **4** a pie with wine in it, and then a pie without the pie. **6** a prank on Cordelia
   that she has already heard about. **8** the player opens the wrong book: everyone in the valley, bareheaded, as they are.
   **10** the page he cannot get right, and he puts the pencil down.
 
-### Linnet, of the inn _(candidate)_
+### Linnet, of the inn _(candidate, built)_
 
 - **Wants, hides:** to have been everywhere. Hides that she has never been past the last field.
 - **Talks:** fast, one sentence running into the next, already leaving. Never finishes a cup of tea.
 - **With the player:** somebody to beat, to copy, to stop for.
 - **Runs through:** a packed bag under the counter. Thistle, who shares the burrow, knows and has said nothing.
 - **Arc:** **2** a race, and she starts early. **4** porridge eaten standing. **6** a day in the player's boots, and she is asleep by noon. **8** the
-  bag, and why it is always put back. **10** she walks. The whole length of the path, slowly, on purpose, in company.
+  bag, and why it is always put back. **10** she walks. The length of the
+  inn, slowly, on purpose, in company.
 
-### Thistle, of the inn _(candidate)_
+### Thistle, of the inn _(candidate, built)_
 
 - **Wants, hides:** to write one true page. Hides the book under the counter, and later that it is hers.
 - **Talks:** soft, a beat late, answers the question before last. Never raises her voice: she lowers it.
 - **With the player:** somebody who did not tell, a listener, a first reader.
-- **Runs through:** a finger kept in a page. The novel with its last leaf gone (Dunmar has the leaf).
+- **Runs through:** a finger kept in a page. The novel with its last leaf gone (Dunmar has the leaf). She reads
+  his own copy, from under his cushion, and thinks it belongs to nobody.
 - **Arc:** **2** a book hidden under a counter. **4** rain, a kitchen, and a burnt pan at the good part. **6** a poem read to the river: verse 4
   of `song-place`. **8** she has written the missing last leaf herself. **10** a book with nothing in it yet, and the player on
   page one.
@@ -356,12 +367,55 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
   birthdays, mostly. **8** Hattie has put up a hook with her name on it, and she does not know what to hang there. **10** she is
   late. She slept. The whole inn walks on its toes.
 
+## For the next batch
+
+- **Left:** nobody. What follows holds for any later scene.
+- **Said in batch two, so it holds:** Odette's shop opened twelve years ago, and Hester bought the first jar out of
+  kindness. Oriel owes for one sack of beans. Dorrie puts her bread money in the till so that the books agree, and
+  Odette does not know. Odette has always known that Dorrie gets up at one. Fitch is six. Pim had a frog. Alder came on
+  the cart nine years ago. Bramwell's father made a peg of the best iron in the shop. Hester found Hattie in tears in
+  her first winter and has never told it. Hattie has now sat down, once.
+- **Said in batch three:** Podge lost his taste two winters ago, and at 10 he tastes something burnt. Hattie salts his
+  pots. Pim went in the river, told her mother it was rain, and now does ten under water. Aurelle was fourteen years
+  late to a basket maker. Dunmar's book is "The Widow's Goat"; the goat comes home on the last leaf, and he does not
+  say where that leaf is. Tilda has mended Rufus's joints for sixteen years. Rufus puts the bad ones in so that she has
+  something to come down for, and she does not know. Walter and Hester sit at the healer's on every wet morning.
+- **Said in batch four:** Wren's tree has thirteen rungs, put there for other people. The wren's nest in the reeve's
+  bucket held five. The mule was called Gerald. Cuthbert has written thirteen resignations and has nineteen keys and
+  eighteen doors; he says "I" once, at 10, and nowhere else. Barnaby's real drawings are bareheaded, and Cordelia's
+  hangs behind a calendar. She has a wooden block of every head in the valley. Linnet has never been past the last gate,
+  and Thistle changes the apple in her bag. Thistle reads Dunmar's book from under his cushion without knowing whose it
+  is, and has written sixty leaves past the end of it. Verse 4 was in the lid of the flour bin.
+- **Said in batch five:** Toby's mother is Hester and Walter's daughter. She is on the barges, she signs "Love to
+  Gerald", and Gerald is the reedling. Walter hooks Gerald on Toby's line every week, as he did for her, and she never
+  let on. Twenty years ago Hester hid a girl with a baby by talking for four hours at the man who was looking for her;
+  Walter thinks the girl was a cousin. Hester leaves a hole in everything she knits. There were seven at the table when
+  Walter was six. He was on the hall roof the night it went, and his father held him by the coat. He has asked the
+  player to hold the lamp for the notch. Toby reads his mother's letters one word a day. Rushie's gran never got to the
+  end of the rope joke, and at 10 Rushie has the end. Thalwen's trunk no longer shuts. Lane cannot hang anything on her
+  hook yet, she has missed a few birthdays, and she has slept through one night at the inn.
+- **`song-tide`** is sung whole in `thalwen-shore-6`, word for word as in `songs.json`. Change both or neither.
+- **Hats and height.** A scene may use `hat` (a colour, or none to take it off) and `lift` (up a tree; a pose stays up
+  there). Cordelia and Barnaby wear a hat in their scenes, so that bareheaded can be seen.
+- **Water.** People may `hop` onto a stepping stone: a `doorstop` prop and a mark named `<place>_stone_<x>_<y>`, which
+  the stage test lets stand in the river. They come back to the bank by a `hop` too, never a `walk`.
+- **Numbers wear out.** Nine and eleven are used up (toadstools, customs, the mine board, Alder's slug). Pick others.
+- **Endings used:** wanting a given thing back (Fitch), a price put on what is not for sale (Odette), asleep on somebody
+  (Dilly, Dorrie), "say nothing" (Bramwell, Rufus), a catch phrase
+  turned over (Pim, Tilda), a wrong answer that covers a right one (Thistle), "leave it" (Cordelia), a
+  thing that floats off (Walter 2, Rushie 2, Thalwen 4 and 10). Do not end that
+  way again.
+- **A third person helps.** The best of batch two have somebody walk in near the end who has not understood. Any
+  villager may be placed. `hide` them when they leave.
+
 ## Do they agree
 
 - **Odette, Dorrie, Fitch:** Odette's hidden kindness (8) is the mistake Dorrie finds (6). Fitch gets it from both.
 - **Hattie, Podge, Pim:** Hattie knows about his tongue before he tells (8), and says so at her own 10 with one look.
 - **Tilda, Rufus, Wren:** he knows (8), she stops (10). Neither tells the other, and Wren, from above, has seen both.
-- **Hester, Walter, Toby:** her scandal (6) is his notch, which `tale-plate` told first, so give her a second kindness.
+- **Hester, Walter, Toby:** her scandal (6) is Gerald and the bucket, because `tale-plate` told the notch first. The
+  notch comes back at his 10. The mother is in Hester's 6 and 10 and in Toby's 8 and 10, and is never seen.
+- **Hattie, Aldreth:** Hattie has put up the hook (8) and laid the candle (6). Lane never says why she faces the door.
 - **Cordelia, Barnaby:** the drawing at her 8 is from the book the player opens at his 8. Either may come first.
 - **Dunmar, Thistle:** the last leaf he keeps (8) and the one she writes (8). They never find out in these scenes.
 - **Linnet, Thistle:** friends who share a burrow. Neither scene hints at more, and both may be courted.
@@ -370,16 +424,41 @@ It builds on notes 62 (rules, seeds, rewards), 61 and 90 (temperament and tastes
 - **Near twins to keep apart:** forgetting (Rosmarin) and tasting (Podge), both told sideways, but hers is long and his is
   a year old. Counting: Maren counts people, Hattie plates, Rosmarin nothing that comes out right.
 
-## Names for the placeholder rewards
+## Names of the heart gifts
 
-The 8 and 10 heart gifts are still called "Korvi's Token" and "Korvi's Ribbon" in the data. Ids stay. Names that fit the six
-finished sets, for whoever does the item text:
+The names of the 8 and 10 heart gifts, as they stand in `furniture.json` (with a line of description, shown in the item
+tip) and `hats.json`. Ids stay `<person>-token` and `<person>-ribbon`. A name must make sense in the pack on its own, and
+agree with what the scene says about the thing.
 
 | Person | Keepsake at 8 | Ribbon at 10 |
 | --- | --- | --- |
 | Rosmarin | Half a Tally Stick | Rosmarin's Hat Ribbon |
 | Old Greencoat | The Third Cup | Greencoat Lining |
 | Dilly | Thursday's Quiet Bell | Second Prize Ribbon |
-| Korvi | The First Nail | The Hammer Cord |
-| Marl | A Very Small Crown Stone | The First Yard |
-| Maren | A Peg for the Board | Hand Wrap |
+| Korvi | Korvi's First Nail | The Hammer Cord |
+| Marl | Very Small Crown Stone | First Yard of Line |
+| Maren | A Peg with a Turnip | Maren's Hand Wrap |
+| Odette | An Inch of Pencil | Ribbon, Forty Gold |
+| Dorrie | The Night Lamp | First Apron String |
+| Fitch | Thing from a Pocket | Parcel Ribbon |
+| Alder | The Plum Pot | Young Tree Tie |
+| Bramwell | Best Hinge This Month | Old Apron Lace |
+| Hattie | The OPEN Card | Hattie's Apron String |
+| Podge | The Apron Spoon | Roasting String |
+| Pim | One End of a Rope | River Root Ribbon |
+| Aurelle | The Right Bottle | Bandage Tie |
+| Dunmar | Board from the Gap | Page 211 Marker |
+| Tilda | Plan of an Unbuilt Room | Plumb Line Cord |
+| Rufus | The First Chair Leg | First Knife Cord |
+| Wren | Nest from the Bucket | Branch Marker |
+| Cuthbert | The Nineteenth Key | The 'Urgent' Ribbon |
+| Cordelia | Cordelia's Hat Block | Matching Hat Strip |
+| Barnaby | Hat with Nobody in It | Barnaby's Hatband |
+| Linnet | Map as Far as the Gate | Linnet's Hair Ribbon |
+| Thistle | Thistle's Blotter | Thistle's Page Marker |
+| Hester | A Mitten, Too Small | Edging with a Loose End |
+| Walter | One Coat Button | Lamp Holder's String |
+| Toby | Stamp with a Boat | Bit of Barge Rope |
+| Rushie | Gran's Fishing Float | Line from the Tangle |
+| Thalwen | The Trunk Key | Wrapping off a Cup |
+| Aldreth | The Old Bag Strap | Post Bundle Tie |

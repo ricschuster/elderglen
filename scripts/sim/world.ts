@@ -1,6 +1,8 @@
 // The headless player: the real core rules, plus the two things the scene
 // supplies, a position on a map and the passing of game time (note 98).
 import { holdsOf } from "../../src/core/worldflags";
+import { counterShopId, counterShutLine } from "../../src/core/shophours";
+import { SHOPS } from "../../src/core/villagers";
 import { maps } from "../../src/content/maps";
 import { HOUSE_MAP, houseVisibleTier, isHouseMap } from "../../src/core/house";
 import { bedOf } from "../../src/core/homes";
@@ -269,6 +271,41 @@ export class Walker {
     return best;
   }
 
+  /**
+   * The first tree to fell so that a way out of this map opens again, when wild
+   * trees have grown it shut. Undefined when every exit can be reached.
+   */
+  treeInTheWay(skip: ReadonlySet<string>): Spot | undefined {
+    const map = this.map;
+    const open = this.distances(map, this.pos);
+    for (const e of map.exits) {
+      if (e.map === "") continue;
+      const tiles: Spot[] = [];
+      for (let x = e.x; x < e.x + e.w; x++)
+        for (let y = e.y; y < e.y + e.h; y++) tiles.push({ x, y });
+      if (tiles.some((t) => steps(open, t.x, t.y) !== undefined)) continue;
+      // The way there if no tree stood: its first tree from here is the one to fell.
+      const solid = new Uint8Array(map.width * map.height);
+      for (let y = 0; y < map.height; y++)
+        for (let x = 0; x < map.width; x++)
+          if (map.isBlocked(x, y) || skip.has(`${x},${y}`))
+            solid[y * map.width + x] = 1;
+      const through = floodFrom(map.width, map.height, solid, this.pos);
+      let at = tiles.find((t) => steps(through, t.x, t.y) !== undefined);
+      let first: Spot | undefined;
+      while (at && (steps(through, at.x, at.y) as number) > 0) {
+        if (this.g.trees.blocks(at.x, at.y)) first = at;
+        const here: Spot = at;
+        const d = steps(through, here.x, here.y) as number;
+        at = STEPS.map(([dx, dy]) => ({ x: here.x + dx, y: here.y + dy })).find(
+          (n) => steps(through, n.x, n.y) === d - 1,
+        );
+      }
+      if (first) return first;
+    }
+    return undefined;
+  }
+
   /** Walk to stand beside a tile on this map. False if it cannot be reached. */
   goNextTo(target: Spot): boolean {
     const way = this.tilesNextTo(target);
@@ -375,7 +412,26 @@ export class Walker {
       return false;
     }
     const s = this.map.services.find((x) => x.id === id);
-    return !!s && this.goNextTo(s);
+    return !!s && this.goNextTo(s) && this.counterOpen(s.kind);
+  }
+
+  /**
+   * Shops keep the hours a player meets (note 79). Early in the day the player
+   * waits at the counter; on a closed day or after hours there is nothing to buy.
+   */
+  private counterOpen(kind: string): boolean {
+    const g = this.g;
+    if (!counterShutLine(g, this.mapId, kind)) return true;
+    const shop = SHOPS.find((x) => x.id === counterShopId(this.mapId, kind));
+    if (!shop || g.day.clock.minutes >= shop.open) return false;
+    const atOpening = {
+      day: { clock: { day: g.day.clock.day, minutes: shop.open } },
+      weather: g.weather,
+      hall: g.hall,
+    } as unknown as GameState;
+    if (counterShutLine(atOpening, this.mapId, kind)) return false;
+    this.spend(shop.open - g.day.clock.minutes);
+    return !counterShutLine(g, this.mapId, kind);
   }
 
   /** Where the player wakes: beside the bed. Called when a day ends. */

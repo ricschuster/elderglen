@@ -1,4 +1,5 @@
 import type { Outcome } from "./actions";
+import { ringAt, ringOffered } from "./stew";
 import { asPlayer } from "./asplayer";
 import {
   depositHay,
@@ -88,6 +89,7 @@ import { DYE_POTS_SERVICE, SEWING_SERVICE, tailoringLine } from "./tailoring";
 import { traderProblem } from "./trader";
 import { standInLine } from "./labels";
 import { itemById } from "./items";
+import { boardChalk, trailAction } from "./ending";
 import { inscriptionAt, inscriptionLine, isPageShelf } from "./lore";
 import { DOORSTOP, doorstopAt } from "./storyscenes";
 import { packWaiting, takePack } from "./lightning";
@@ -347,6 +349,8 @@ export type ActionIntent =
   | { kind: "pier-float" }
   | { kind: "shrine" }
   | { kind: "mend-bridge" }
+  /** Step into the fairy ring on the farm (note 113): the scene travels. */
+  | { kind: "fairy-ring" }
   | { kind: "treasure" }
   | { kind: "stonekeeper" }
   | { kind: "festival" }
@@ -422,6 +426,8 @@ function serviceAction(
   if (kind === PIER_KEEPER_KIND) return { kind: "pier-keeper" };
   if (kind === PIER_FLOAT_KIND) return { kind: "pier-float" };
   if (kind === "keeper") return open("keeper");
+  // Rosmarin's counter sells the beach ring once the stew is brought (note 113).
+  if (kind === "hermit" && ringOffered(g)) return open("ring");
   if (kind === "hermit")
     return hermitStock(g).length > 0
       ? open("shop", { stock: "hermit" })
@@ -431,7 +437,14 @@ function serviceAction(
   if (kind === "camp") return say(CAMP_LINE);
   if (kind === "tide-bridge") return { kind: "mend-bridge" };
   if (kind === "quarry-bridge") return say(QUARRY_BRIDGE_LINE);
-  if (kind === "board-news") return say(roadNews(g.day.clock.day, g.tomorrow));
+  if (kind === "board-news") {
+    const news = roadNews(g.day.clock.day, g.tomorrow);
+    const chalk = boardChalk(g);
+    // With her chalk line under it the board's text is too long for one message row.
+    return chalk
+      ? open("dialogue", { name: "", text: `${news} ${chalk}` })
+      : say(news);
+  }
   if (kind === "weather-glass")
     return say(forecastLine(g.day.clock.day, g.tomorrow));
   if (kind === "rain-seller")
@@ -488,6 +501,12 @@ function actOn(
   y: number,
 ): ActionIntent {
   const { map, mapId } = ctx;
+  // Aldreth's note trail (note 113).
+  const trail = trailAction(g, mapId, x, y, held);
+  if (trail)
+    return trail.kind === "note"
+      ? open("mailbox", { read: trail.id })
+      : open("dialogue", { name: "", text: trail.text });
   // The carved stones and the library's page shelf (note 144).
   const carving = inscriptionAt(mapId, x, y);
   if (carving)
@@ -580,6 +599,9 @@ function actOn(
   }
   const cropHere = !!g.farm.plotAt(x, y)?.crop;
   const result = act(g, map, x, y);
+  // Anything standing on the ring's tile has had its Action above: the ring takes only what is left.
+  if (!result.ok && result.reason === NOTHING_TO_ACT_ON && !cropHere)
+    if (ringAt(g, mapId, x, y)) return { kind: "fairy-ring" };
   if (!result.ok && result.reason === NOTHING_TO_ACT_ON)
     return held.kind === "item" && itemById(held.id)?.energy !== undefined
       ? { kind: "eat" }

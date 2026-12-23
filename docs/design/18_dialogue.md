@@ -3,6 +3,10 @@
 Status: decided 2026-10-28 in a question session with the owner. Nothing is
 built. Per-character conversation counts wait for the cast list (#136).
 
+Update 2026-12-22 (note 143 D7): everyday talk is written for all 30 villagers, in
+`src/content/villager-talk.json`, picked by `src/core/villagertalk.ts`: by hearts (0, 4, 8), season,
+rain, and how far the hall has come. The same line never comes two days running.
+
 ## Goals
 
 Dialogue should make the world feel alive, build relationships over time, be

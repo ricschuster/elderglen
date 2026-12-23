@@ -54,7 +54,7 @@ import { landFind } from "../core/waterfinds";
 import { isRaining } from "../core/weather";
 import type { Quality } from "../core/quality";
 import type { GameState } from "../core/save";
-import { frame } from "./panel";
+import { frame, hintLine } from "./panel";
 import type { WaterKind } from "../core/map";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
@@ -182,11 +182,9 @@ export class FishingScene extends Phaser.Scene {
       .text(480, 250, "!", { ...fontPx(10), color: INK.gold })
       .setOrigin(0.5)
       .setVisible(false);
-    this.add.text(
-      48,
-      480,
+    hintLine(
+      this,
       "Space or press and hold: charge and lift   B, L, X: bait and lures   Esc: stop fishing",
-      { ...TEXT.body, color: INK.inkSoft },
     );
     // A tap anywhere is the one input, held or released.
     this.input.on(

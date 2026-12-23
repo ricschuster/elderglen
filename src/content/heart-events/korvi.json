@@ -1,40 +1,93 @@
 {
   "lines": {
-    "korvi_2_a": "PLACEHOLDER TEXT. Sparks fly, asks for ore.",
-    "korvi_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "korvi_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "korvi_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "korvi_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "korvi_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "korvi_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "korvi_6_a": "PLACEHOLDER TEXT. Shows a dwarven alloy.",
-    "korvi_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "korvi_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "korvi_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "korvi_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "korvi_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "korvi_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "korvi_4_a": "PLACEHOLDER TEXT. Korvi, scene for 4 hearts. The story comes with the voice sheet.",
-    "korvi_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "korvi_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "korvi_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "korvi_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "korvi_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "korvi_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "korvi_8_a": "PLACEHOLDER TEXT. Korvi, scene for 8 hearts. The story comes with the voice sheet.",
-    "korvi_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "korvi_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "korvi_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "korvi_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "korvi_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "korvi_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "korvi_10_a": "PLACEHOLDER TEXT. Korvi, scene for 10 hearts. The story comes with the voice sheet.",
-    "korvi_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "korvi_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "korvi_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "korvi_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "korvi_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "korvi_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "korvi_2_01": "You moved. Good. The last one stood there. He has the one eyebrow.",
+    "korvi_2_02": "You're the farm. You'll want tools. Come here.",
+    "korvi_2_03": "Two bars. One of them's good. Which?",
+    "korvi_2_ans1": "The dull one.",
+    "korvi_2_ans2": "The bright one.",
+    "korvi_2_04": "Why?",
+    "korvi_2_05": "No, don't tell me. You'll spoil it. Somebody polished the other. Ask what they were hiding.",
+    "korvi_2_06": "Everybody says that. It'll snap at the first frost.",
+    "korvi_2_07": "I picked it too. I was four. My mother let me make a whole spoon out of it.",
+    "korvi_2_08": "That's yours. The good one.",
+    "korvi_2_09": "Bring me ore when you've got some. I'll pay. It isn't a favour. The fire gets bored.",
+    "korvi_2_10": "Door. You're letting the heat out.",
+    "korvi_2_11": "What are you doing out there?",
+    "korvi_2_12": "This side of the door.",
+    "korvi_4_01": "Don't look at that.",
+    "korvi_4_02": "You've looked.",
+    "korvi_4_03": "Hinges. For the inn. Twelve ordered. Eleven of them are hinges.",
+    "korvi_4_04": "That one's got a leaf on it.",
+    "korvi_4_05": "Nobody ordered a leaf. My hand did it. I was thinking about something else.",
+    "korvi_4_06": "Stand back. It'll come off in one.",
+    "korvi_4_ans1": "Leave it on.",
+    "korvi_4_ans2": "What were you thinking about?",
+    "korvi_4_07": "What for? It doesn't do anything.",
+    "korvi_4_08": "It does it very neatly.",
+    "korvi_4_09": "A tree. There's one by the footbridge. It had just come out.",
+    "korvi_4_10": "That's no reason to put it on a hinge.",
+    "korvi_4_11": "Hm.",
+    "korvi_4_12": "Hattie will say it's pretty. If she does, it was you that made it.",
+    "korvi_4_13": "Drink. Cold milk, hot copper. My mother did it. She'd forty bars in the house and no pan.",
+    "korvi_4_14": "Take the bar out first. You'd think that wouldn't need saying.",
+    "korvi_4_15": "If anyone asks, it's a dent.",
+    "korvi_6_01": "Shut that. All the way.",
+    "korvi_6_02": "Hold this. Both hands.",
+    "korvi_6_03": "It came out of the fire yesterday. It'll be warm tomorrow.",
+    "korvi_6_04": "Hearthsilver, and two other things. I'll not say what. You're told that on your mother's last day at the anvil.",
+    "korvi_6_05": "There was an order for it once. Twelve lamps, for a road. They dug it and they sent it up.",
+    "korvi_6_06": "Good order. You knew when you were done.",
+    "korvi_6_07": "That's thirteen. Under the cloth.",
+    "korvi_6_08": "Nobody asked for it. I wanted to see if I could. I've not lit it.",
+    "korvi_6_ans1": "Light it.",
+    "korvi_6_ans2": "Who is it for?",
+    "korvi_6_09": "There's nothing in here that wants looking at.",
+    "korvi_6_10": "Hm.",
+    "korvi_6_11": "That's what's wrong with it. A lamp's for somebody.",
+    "korvi_6_12": "Hold the bar. I'll not have you standing in the dark.",
+    "korvi_6_13": "It doesn't smoke.",
+    "korvi_6_14": "I thought it'd smoke.",
+    "korvi_6_15": "Take two bars. Make something somebody wants.",
+    "korvi_6_16": "It's a work lamp.",
+    "korvi_6_17": "Stop looking at it like that.",
+    "korvi_8_01": "Shop's shut.",
+    "korvi_8_02": "That's all the voice there is. I've been to the deep stair.",
+    "korvi_8_03": "Once a year you go to the top of it and shout. 'That will do, thank you.' For the ones still digging.",
+    "korvi_8_04": "My mother did it. One shout. It takes me the morning.",
+    "korvi_8_05": "This year I stopped, after, and listened.",
+    "korvi_8_06": "There's nothing on the left at all now.",
+    "korvi_8_07": "That's good. That's what it's for.",
+    "korvi_8_08": "I'd not thought what I'd do when it was done.",
+    "korvi_8_09": "Here. First thing I ever made. It's a nail.",
+    "korvi_8_10": "It came out a hook. She hung her apron on it for thirty years.",
+    "korvi_8_ans1": "That will do.",
+    "korvi_8_ans2": "Are you sure?",
+    "korvi_8_11": "Once is right. Don't wear it out.",
+    "korvi_8_12": "It's a nail. I've four thousand.",
+    "korvi_8_13": "I've one of that.",
+    "korvi_8_14": "Hang something on it.",
+    "korvi_8_15": "Now you talk. I'll hammer.",
+    "korvi_8_16": "Go on. I can't stop you. I've no voice.",
+    "korvi_10_01": "You're early.",
+    "korvi_10_02": "No. I am. The fire's banked.",
+    "korvi_10_ans1": "You never bank it this early.",
+    "korvi_10_ans2": "Is something wrong?",
+    "korvi_10_03": "No.",
+    "korvi_10_04": "I looked at it and I thought, that will do.",
+    "korvi_10_05": "No.",
+    "korvi_10_06": "I went round twice to see. That's what's odd.",
+    "korvi_10_07": "There's one stool in here. There always has been. It's a one stool forge.",
+    "korvi_10_08": "I made another. Oak seat, iron feet.",
+    "korvi_10_09": "Nobody ordered it.",
+    "korvi_10_10": "It's your height. I didn't ask for a measure. I've had the practice, looking.",
+    "korvi_10_11": "Sit.",
+    "korvi_10_12": "You needn't say anything.",
+    "korvi_10_13": "You can, though.",
+    "korvi_10_14": "That's the cord off my first hammer. It's held up the best thing in here since I was four.",
+    "korvi_10_15": "It can hold up your hat for a bit.",
+    "korvi_10_16": "It wobbles.",
+    "korvi_10_17": "Get up. Get up, I'll see to it.",
+    "korvi_10_18": "No. Stay there."
   },
   "events": [
     {
@@ -53,63 +106,167 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "korvi",
+          "mark": "at_14_11"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "at_5_14"
+        },
+        {
+          "cmd": "face",
           "who": "korvi",
-          "mark": "centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_12",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "korvi"
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_5_14_to_12_13_by_8_14_8_13"
+        },
+        {
+          "cmd": "sfx",
+          "id": "combat.hit"
+        },
+        {
+          "cmd": "put",
+          "prop": "spark",
+          "kind": "fire",
+          "at": "centre",
+          "dx": 88
+        },
+        {
+          "cmd": "shake",
+          "ms": 180
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "remove",
+          "prop": "spark"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_2_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "korvi",
-          "emote": "smile"
+          "line": "korvi_2_01"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_2_b"
+          "line": "korvi_2_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_13_to_12_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_11_to_14_8"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_8_to_14_11"
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "pencil",
+          "at": "centre",
+          "dx": 98,
+          "dy": -16,
+          "up": 25
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "spoon",
+          "at": "centre",
+          "dx": 110,
+          "dy": -16,
+          "up": 25
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_2_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "korvi_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "korvi_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_2_r1"
+          "line": "korvi_2_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
           "who": "korvi",
-          "speed": 1.5
+          "line": "korvi_2_05"
         },
         {
           "cmd": "jump",
@@ -117,21 +274,54 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_2_r2"
+          "line": "korvi_2_06"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_2_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "korvi",
+          "speed": 1.5
+        },
+        {
+          "cmd": "remove",
+          "prop": "b2"
+        },
+        {
+          "cmd": "carry",
+          "who": "korvi",
+          "prop": "b1",
+          "dx": -6,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_11_to_13_12_by_13_11"
+        },
+        {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_2_c"
+          "line": "korvi_2_08"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "b1",
+          "dx": 6,
+          "dy": -6
         },
         {
           "cmd": "give",
@@ -143,7 +333,70 @@
           "flag": "korvi-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_2_09"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_13_12_to_14_11_by_14_12"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_2_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_12_to_8_13_by_12_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_2_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_13_to_12_13"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
         },
         {
           "cmd": "end"
@@ -166,63 +419,141 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "korvi",
+          "mark": "at_14_11"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "at_5_14"
+        },
+        {
+          "cmd": "face",
           "who": "korvi",
-          "mark": "centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_12",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "korvi"
+          "cmd": "put",
+          "prop": "hinge",
+          "kind": "spoon",
+          "at": "centre",
+          "dx": 104,
+          "dy": -16,
+          "up": 25
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_5_14_to_12_13_by_8_14_8_13"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_4_a"
+          "line": "korvi_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "korvi",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_13_to_14_12_by_13_13_14_13"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_4_b"
+          "line": "korvi_4_02"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_4_03"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_4_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_4_05"
+        },
+        {
+          "cmd": "put",
+          "prop": "hammer",
+          "kind": "broom",
+          "at": "centre",
+          "dx": 80,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "korvi",
+          "prop": "hammer",
+          "dx": 7,
+          "dy": -2
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_4_06"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_12_to_13_12"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "korvi_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "korvi_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_4_r1"
+          "line": "korvi_4_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "korvi",
-          "speed": 1.5
+          "line": "korvi_4_08"
         },
         {
           "cmd": "jump",
@@ -230,21 +561,121 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_4_r2"
+          "line": "korvi_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_4_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "korvi",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "remove",
+          "prop": "hammer"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_4_c"
+          "line": "korvi_4_11"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_4_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_11_to_14_8"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "put",
+          "prop": "steam",
+          "kind": "soot",
+          "at": "centre",
+          "dx": 80,
+          "dy": -62
+        },
+        {
+          "cmd": "anim",
+          "prop": "steam",
+          "anim": "slip",
+          "ms": 700
+        },
+        {
+          "cmd": "remove",
+          "prop": "steam"
+        },
+        {
+          "cmd": "put",
+          "prop": "milk",
+          "kind": "jar-garlic",
+          "at": "centre",
+          "dx": 80,
+          "dy": -64
+        },
+        {
+          "cmd": "carry",
+          "who": "korvi",
+          "prop": "milk",
+          "dx": -6,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_8_to_14_11"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_4_13"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "milk",
+          "dx": 6,
+          "dy": -6
         },
         {
           "cmd": "give",
@@ -255,7 +686,46 @@
           "flag": "korvi-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_11_to_14_11_by_14_10"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_4_15"
         },
         {
           "cmd": "end"
@@ -278,63 +748,172 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "korvi",
+          "mark": "at_14_9"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "at_5_14"
+        },
+        {
+          "cmd": "face",
           "who": "korvi",
-          "mark": "centre"
+          "toward": "up"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_12",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "korvi"
+          "cmd": "put",
+          "prop": "cloth",
+          "kind": "apron",
+          "at": "centre",
+          "dx": 104,
+          "dy": -16,
+          "up": 25
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_5_14_to_12_13_by_8_14_8_13"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_6_a"
+          "line": "korvi_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "pose",
           "who": "korvi",
-          "emote": "smile"
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "bar",
+          "kind": "doorstop",
+          "at": "centre",
+          "dx": 80,
+          "dy": -48
+        },
+        {
+          "cmd": "carry",
+          "who": "korvi",
+          "prop": "bar",
+          "dx": -6,
+          "dy": -6
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_9_to_13_12_by_14_12"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_6_b"
+          "line": "korvi_6_02"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "bar",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_03"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_05"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_06"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_13_12_to_15_12_by_14_12"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_13_to_14_12_by_13_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_08"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "korvi_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "korvi_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_6_r1"
+          "line": "korvi_6_09"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
           "who": "korvi",
-          "speed": 1.5
+          "line": "korvi_6_10"
         },
         {
           "cmd": "jump",
@@ -342,21 +921,108 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_6_r2"
+          "line": "korvi_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_12"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "korvi",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_12_to_13_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_15_12_to_14_8_by_14_12"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_8_to_14_11"
+        },
+        {
+          "cmd": "remove",
+          "prop": "cloth"
+        },
+        {
+          "cmd": "put",
+          "prop": "lamp",
+          "kind": "lamp",
+          "at": "centre",
+          "dx": 104,
+          "dy": -16,
+          "up": 25
+        },
+        {
+          "cmd": "sfx",
+          "id": "machine.start"
+        },
+        {
+          "cmd": "anim",
+          "prop": "lamp",
+          "anim": "flicker",
+          "ms": 100
+        },
+        {
+          "cmd": "zoom",
+          "scale": 1.25
+        },
+        {
+          "cmd": "wait",
+          "ms": 1400
+        },
+        {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_6_c"
+          "line": "korvi_6_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "zoom",
+          "scale": 1
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_15"
         },
         {
           "cmd": "give",
@@ -368,7 +1034,37 @@
           "flag": "korvi-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_11_to_14_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_6_17"
         },
         {
           "cmd": "end"
@@ -391,63 +1087,211 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "korvi",
+          "mark": "at_14_11"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "at_5_14"
+        },
+        {
+          "cmd": "face",
           "who": "korvi",
-          "mark": "centre"
+          "toward": "right"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_12",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "korvi"
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_5_14_to_12_13_by_8_14_8_13"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_8_a"
+          "line": "korvi_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "korvi",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 400
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_8_b"
+          "line": "korvi_8_02"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_03"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_11_to_14_9"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_9_to_16_8_by_16_9"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "put",
+          "prop": "nail",
+          "kind": "pencil",
+          "at": "centre",
+          "dx": 112,
+          "dy": -64
+        },
+        {
+          "cmd": "carry",
+          "who": "korvi",
+          "prop": "nail",
+          "dx": -6,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_16_8_to_13_12_by_16_10_14_10_14_12"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_09"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_10"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "nail",
+          "dx": 6,
+          "dy": -6
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "korvi_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "korvi_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_13_12_to_14_8_by_14_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_8_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "korvi",
-          "speed": 1.5
+          "line": "korvi_8_11"
         },
         {
           "cmd": "jump",
@@ -455,21 +1299,44 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_8_r2"
+          "line": "korvi_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_13_12_to_14_8_by_14_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_13"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "korvi",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_8_c"
+          "line": "korvi_8_14"
         },
         {
           "cmd": "give",
@@ -480,7 +1347,41 @@
           "flag": "korvi-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_8_to_14_11"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_15"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_8_16"
         },
         {
           "cmd": "end"
@@ -503,63 +1404,90 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "korvi",
+          "mark": "at_14_9"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "at_5_14"
+        },
+        {
+          "cmd": "face",
           "who": "korvi",
-          "mark": "centre"
+          "toward": "up"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_12",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "korvi"
+          "cmd": "put",
+          "prop": "s1",
+          "kind": "stool",
+          "at": "centre",
+          "dx": 80,
+          "dy": 1
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_5_14_to_12_13_by_8_14_8_13"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_10_a"
+          "line": "korvi_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "korvi",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 400
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_10_b"
+          "line": "korvi_10_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "korvi_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "korvi_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_10_r1"
+          "line": "korvi_10_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "korvi",
-          "speed": 1.5
+          "line": "korvi_10_04"
         },
         {
           "cmd": "jump",
@@ -567,21 +1495,167 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_10_r2"
+          "line": "korvi_10_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "korvi",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "korvi",
-          "line": "korvi_10_c"
+          "line": "korvi_10_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_9_to_16_8_by_16_9"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "s2",
+          "kind": "stool",
+          "at": "centre",
+          "dx": 112,
+          "dy": -64
+        },
+        {
+          "cmd": "carry",
+          "who": "korvi",
+          "prop": "s2",
+          "dx": 0,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_16_8_to_14_13_by_16_10_14_10"
+        },
+        {
+          "cmd": "put",
+          "prop": "s2",
+          "kind": "stool",
+          "at": "centre",
+          "dx": 64,
+          "dy": 17
+        },
+        {
+          "cmd": "sfx",
+          "id": "world.place"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_09"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "rub"
+        },
+        {
+          "cmd": "walk",
+          "who": "korvi",
+          "path": "from_14_13_to_14_12"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_13_to_13_13"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "pose",
+          "who": "korvi",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_13"
+        },
+        {
+          "cmd": "emote",
+          "who": "player",
+          "emote": "heart"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_14"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_15"
         },
         {
           "cmd": "give",
@@ -592,7 +1666,45 @@
           "flag": "korvi-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "shake",
+          "ms": 200
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "say",
+          "who": "korvi",
+          "line": "korvi_10_18"
         },
         {
           "cmd": "end"

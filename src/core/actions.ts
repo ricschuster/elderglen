@@ -1,3 +1,5 @@
+import { ringKeeps } from "./ringspot";
+import { leavesWaysOpen } from "./treeways";
 import { dateOf } from "./calendar";
 import { rngOf } from "./rng";
 import { CROPS, FLOWER_CROPS, cropById } from "./crops";
@@ -114,6 +116,8 @@ export function till(
   soil: Farm = g.farm,
 ): Outcome {
   if (g.day.over) return fail("exhausted");
+  if (!soil.indoors && ringKeeps(g, x, y))
+    return fail("the fairy ring grows there");
   // Each map has its own fruit trees and sprinklers (`mapstore.ts`).
   const here = storeOf(g, soil.indoors);
   if (here.fruitTrees.at(x, y)) return fail("a tree is in the way");
@@ -591,6 +595,7 @@ export function plantFruitTree(
         (!map.indoors && g.trees.blocks(x + dx, y + dy))
       )
         return fail("too close to another tree");
+  if (!leavesWaysOpen(g, map, x, y)) return fail("a tree would shut the way");
   g.inventory.remove(id);
   fruitTrees.add(x, y, def.id);
   return { ok: true };
@@ -611,6 +616,7 @@ export function plantTeaBush(
   if (g.away) return fail("cannot plant tree here");
   if (!map.canPlantTree(x, y) || !isClear(g, map, x, y))
     return fail("cannot plant tree here");
+  if (!leavesWaysOpen(g, map, x, y)) return fail("a tree would shut the way");
   g.inventory.remove(TEA_SAPLING);
   storeOf(g, map.indoors).teaBushes.add(x, y);
   return { ok: true };
@@ -780,6 +786,7 @@ export function plantTree(
   // A Mahogany tree is not planted on a fruit tree's 3x3 (note 36).
   if (mahogany && fruitTreeNear(g.fruitTrees, x, y))
     return fail("cannot plant tree here");
+  if (!leavesWaysOpen(g, map, x, y)) return fail("a tree would shut the way");
   g.inventory.remove(seedId);
   g.trees.add(x, y, SEED_STAGE);
   if (kind) {
@@ -940,6 +947,7 @@ function isBareOutdoors(
   return !(
     map.isBlocked(x, y) ||
     map.serviceAt(x, y) ||
+    ringKeeps(g, x, y) ||
     g.sprinklers.at(x, y) ||
     g.machines.at(x, y) ||
     g.chests.onFarm(x, y) ||

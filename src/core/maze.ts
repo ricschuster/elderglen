@@ -38,7 +38,7 @@ export const mazeForYear = (year: number): MazeData =>
 
 /**
  * The one line a villager says from a niche or a corner of the maze when
- * talked to (note 82; placeholder text, `src/content/hollow-eve-lines.json`).
+ * talked to (note 82; `src/content/hollow-eve-lines.json`).
  */
 export const nicheLine = (villagerId: string): string | undefined =>
   (lineData.lines as Record<string, string>)[villagerId];

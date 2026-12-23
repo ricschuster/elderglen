@@ -50,7 +50,9 @@ export class MailScene extends Phaser.Scene {
     this.menu.setFocus(true);
     // A guest's mailbox is theirs on the host's books: reading is an intent, and the screen frees its slot on close.
     closeWhenDone(this);
-    const next = nextLetter(this.state);
+    // A note found in the world opens its own letter (note 113).
+    const found = (this.scene.settings.data as { read?: string }).read;
+    const next = found ?? nextLetter(this.state);
     this.direct = next !== undefined;
     if (next) this.read(next);
     else this.list();
@@ -112,6 +114,9 @@ export class MailScene extends Phaser.Scene {
         wordWrap: { width: 824 },
       }),
     );
+    // A long note closes up its lines rather than run into the buttons.
+    const words = this.card.at(-1) as Phaser.GameObjects.Text;
+    if (words.height > 236) words.setLineSpacing(0).setY(172);
     const a = l.attachment;
     const gift = giftLines.join("   ");
     if (a || gift)

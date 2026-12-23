@@ -1,35 +1,98 @@
 {
   "lines": {
-    "rosmarin_4_a": "PLACEHOLDER TEXT. You walk quietly. The fairy ring noticed.",
-    "rosmarin_4_b": "PLACEHOLDER TEXT. Take this seed. Plant it where the sun stays long, and bring the fruit to the old stone in the Secret Woods.",
-    "rosmarin_2_a": "PLACEHOLDER TEXT. Catches the player at the fence, sets a test.",
-    "rosmarin_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rosmarin_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rosmarin_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rosmarin_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rosmarin_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rosmarin_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rosmarin_6_a": "PLACEHOLDER TEXT. Brews something, shows the tower room.",
-    "rosmarin_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rosmarin_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rosmarin_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rosmarin_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rosmarin_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rosmarin_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rosmarin_8_a": "PLACEHOLDER TEXT. Rosmarin, scene for 8 hearts. The story comes with the voice sheet.",
-    "rosmarin_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rosmarin_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rosmarin_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rosmarin_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rosmarin_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rosmarin_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rosmarin_10_a": "PLACEHOLDER TEXT. Rosmarin, scene for 10 hearts. The story comes with the voice sheet.",
-    "rosmarin_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rosmarin_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rosmarin_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rosmarin_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rosmarin_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rosmarin_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "rosmarin_2_01": "No, no, no. You're a parsnip. You've nothing to be proud of.",
+    "rosmarin_2_02": "There's something at the fence. Is it the heron?",
+    "rosmarin_2_03": "It has boots on. I never knew a heron hold with boots.",
+    "rosmarin_2_04": "Stand still. I ask everybody one thing at the fence. I've put it down somewhere.",
+    "rosmarin_2_05": "Ah. Somebody lends you a spade. When do you take it back?",
+    "rosmarin_2_ans1": "The same day, and clean.",
+    "rosmarin_2_ans2": "When I have something to bring with it.",
+    "rosmarin_2_06": "The same day! Clean! Badger, come and look at this.",
+    "rosmarin_2_07": "And what will the two of you find to talk about on Wednesday?",
+    "rosmarin_2_08": "With something to bring.",
+    "rosmarin_2_09": "Who told you that? Nobody gets told that now. It used to be on a cushion.",
+    "rosmarin_2_10": "There isn't a right answer. There was. It had turnips in it.",
+    "rosmarin_2_11": "Ginger. It's ugly, so don't remark on it.",
+    "rosmarin_2_12": "Now you owe me a root. Take your time. I'd be very hurt by a quick one.",
+    "rosmarin_2_13": "Such a civil heron.",
+    "rosmarin_4_01": "Four. Five. You at the edge, don't move, you'll put them off.",
+    "rosmarin_4_02": "Six. Seven. Eight.",
+    "rosmarin_4_03": "Nine.",
+    "rosmarin_4_04": "Ten.",
+    "rosmarin_4_05": "There are nine. There have always been nine. I count them, it keeps them civil.",
+    "rosmarin_4_06": "One's got out. It's by your foot. No, the other foot.",
+    "rosmarin_4_07": "They'll step out for a person who walks quietly. It's to get a better look.",
+    "rosmarin_4_ans1": "What happens if I step in the ring?",
+    "rosmarin_4_ans2": "I will keep out of the ring.",
+    "rosmarin_4_08": "You sit down rather suddenly. I had the same Tuesday twice.",
+    "rosmarin_4_09": "It rained on both.",
+    "rosmarin_4_10": "Nobody says that. Everybody puts a toe in.",
+    "rosmarin_4_11": "They're quite put out. They were ready for a toe.",
+    "rosmarin_4_12": "Now, what's it standing on? They never come empty.",
+    "rosmarin_4_13": "Ember berry! One seed. I buried that where I'd be sure to find it.",
+    "rosmarin_4_14": "Give it a bed where the sun stays long. When it fruits, take one to the old stone in the Secret Woods.",
+    "rosmarin_4_15": "It's a very old stone, and it has a sweet tooth. Don't say I said.",
+    "rosmarin_4_16": "Shut your eyes, now. It won't go home while we're looking.",
+    "rosmarin_4_17": "Eight. Nine. There. Everybody's in.",
+    "rosmarin_6_01": "You're in my way. No, you're not, you're company. Stay there.",
+    "rosmarin_6_02": "Eleven times round the pot. That's all the skill there is in it.",
+    "rosmarin_6_03": "Six. Unless that was the last one. Was that six?",
+    "rosmarin_6_ans1": "That was six.",
+    "rosmarin_6_ans2": "I make it five.",
+    "rosmarin_6_04": "Six! What a clear head. I'd have gone on till the floor wore through.",
+    "rosmarin_6_05": "There. Eleven, if you count the corners.",
+    "rosmarin_6_06": "Five. Bless you. The last one who helped said nine, to get home.",
+    "rosmarin_6_07": "Eleven, or near it. It isn't a proud pot.",
+    "rosmarin_6_08": "It has to sit now. So do I, but I'll show you the shelf instead.",
+    "rosmarin_6_09": "That's the valley. Who did what for whom. The fat one is all pies.",
+    "rosmarin_6_10": "The thin one's the people who said they'd see to it themselves.",
+    "rosmarin_6_11": "And this is yours. I started it when you came.",
+    "rosmarin_6_12": "'Shut the gate.' 'Walks quietly.' 'Brought ginger.' That's crossed out. I brought the ginger.",
+    "rosmarin_6_13": "There's a good deal of white paper after that. I left plenty.",
+    "rosmarin_6_14": "Take the tonic home. Frost root and honey. I've written it down for you twice, in case.",
+    "rosmarin_6_15": "It's for remembering things.",
+    "rosmarin_6_16": "Did I put the honey in?",
+    "rosmarin_8_01": "Put the eggs on the table, Nan. Mind the brush.",
+    "rosmarin_8_02": "You've grown. Is it the boots?",
+    "rosmarin_8_ans1": "It is me. From the farm.",
+    "rosmarin_8_ans2": "Who is Nan?",
+    "rosmarin_8_03": "So it is.",
+    "rosmarin_8_04": "You've Nan's way with the stairs. Up a few, and stop, and then the rest.",
+    "rosmarin_8_05": "Nan brings the eggs.",
+    "rosmarin_8_06": "Brought.",
+    "rosmarin_8_07": "You've her way with the stairs. Up a few, and stop, and then the rest.",
+    "rosmarin_8_08": "Thirty years she came up those. Then it was her daughter. Then it was a boy with a cold.",
+    "rosmarin_8_09": "Then it was quiet for a bit, and I looked out, and the trees were taller.",
+    "rosmarin_8_10": "I don't lose people. I put them down, and when I turn round it's later.",
+    "rosmarin_8_11": "Here. This is how it was done before there were books.",
+    "rosmarin_8_12": "One stick, one notch, and split it down the middle. Half for you and half for me.",
+    "rosmarin_8_13": "If I call you Nan again, don't be hurt. Hold yours up against mine.",
+    "rosmarin_8_14": "If they fit, then I know who's on the stairs.",
+    "rosmarin_8_15": "And mine goes somewhere very safe.",
+    "rosmarin_8_16": "Where did I put it?",
+    "rosmarin_8_17": "Behind my ear.",
+    "rosmarin_8_18": "That is safe.",
+    "rosmarin_10_01": "Is it you or is it Nan? Sticks.",
+    "rosmarin_10_02": "They fit. Sit down. No, stand up. It's a standing sort of thing.",
+    "rosmarin_10_03": "I had nine customs when I came up here. Last night I went round and counted what's left.",
+    "rosmarin_10_04": "Hats stay on. That's the hat.",
+    "rosmarin_10_05": "One plate more than you are. That's the plate.",
+    "rosmarin_10_06": "And you never take a thing back empty. I've nothing to put down for that. It's three, anyway.",
+    "rosmarin_10_07": "Three and a half.",
+    "rosmarin_10_ans1": "What is the half?",
+    "rosmarin_10_ans2": "Three is plenty.",
+    "rosmarin_10_08": "It was the one underneath. The one that says who began it.",
+    "rosmarin_10_09": "There was a name to it, and a day, and a reason why.",
+    "rosmarin_10_10": "That's what I said when it was five.",
+    "rosmarin_10_11": "There was one underneath. It said who began it, and what for.",
+    "rosmarin_10_12": "My teacher had it from hers, and she had it from hers. It's all rubbed off but one bit.",
+    "rosmarin_10_13": "She had wet hands.",
+    "rosmarin_10_14": "Somebody put a hat on somebody's head, and her hands were wet. That's what there is.",
+    "rosmarin_10_15": "I don't know what it's for. I'd not like to be the only place it's kept.",
+    "rosmarin_10_16": "This is off my good hat. It's for whoever knows the three and a half.",
+    "rosmarin_10_17": "Say them over when you're washing up. That's when I do.",
+    "rosmarin_10_18": "And Badger's a cat. He always has been.",
+    "rosmarin_10_19": "Don't let on. He's so proud of the owl."
   },
   "events": [
     {
@@ -43,29 +106,273 @@
       },
       "scene": [
         {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "place",
+          "who": "rosmarin",
+          "mark": "fairy_ring_at_27_30"
+        },
+        {
           "cmd": "place",
           "who": "player",
-          "mark": "fairy_ring_right"
+          "mark": "fairy_ring_at_36_34"
         },
         {
-          "cmd": "place",
-          "who": "rosmarin",
-          "mark": "fairy_ring_centre"
+          "cmd": "put",
+          "prop": "t1",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dx": 37,
+          "dy": 5
+        },
+        {
+          "cmd": "put",
+          "prop": "t2",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dx": 24,
+          "dy": 20
+        },
+        {
+          "cmd": "put",
+          "prop": "t3",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dy": 26
+        },
+        {
+          "cmd": "put",
+          "prop": "t4",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dx": -24,
+          "dy": 20
+        },
+        {
+          "cmd": "put",
+          "prop": "t5",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dx": -37,
+          "dy": 5
+        },
+        {
+          "cmd": "put",
+          "prop": "t6",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dx": -33,
+          "dy": -13
+        },
+        {
+          "cmd": "put",
+          "prop": "t7",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dx": -13,
+          "dy": -24
+        },
+        {
+          "cmd": "put",
+          "prop": "t8",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dx": 13,
+          "dy": -24
+        },
+        {
+          "cmd": "put",
+          "prop": "t9",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dx": 33,
+          "dy": -13
+        },
+        {
+          "cmd": "put",
+          "prop": "t10",
+          "kind": "hat-red",
+          "at": "fairy_ring_centre",
+          "dx": 63,
+          "dy": 17
+        },
+        {
+          "cmd": "pan",
+          "to": "fairy_ring_at_31_31",
+          "ms": 1
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_4_a"
+          "line": "rosmarin_4_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "rosmarin",
-          "emote": "smile"
+          "path": "fairy_ring_from_27_30_to_30_33_by_27_33"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_4_b"
+          "line": "rosmarin_4_02"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "rosmarin",
+              "path": "fairy_ring_from_30_33_to_32_33"
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "fairy_ring_from_36_34_to_35_31_by_36_31"
+            }
+          ]
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_04"
+        },
+        {
+          "cmd": "face",
+          "who": "rosmarin",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_05"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_06"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "fairy_ring_from_32_33_to_34_32_by_34_33"
+        },
+        {
+          "cmd": "face",
+          "who": "rosmarin",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rosmarin"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_07"
+        },
+        {
+          "cmd": "choose",
+          "answers": [
+            {
+              "line": "rosmarin_4_ans1",
+              "goto": "one"
+            },
+            {
+              "line": "rosmarin_4_ans2",
+              "goto": "two"
+            }
+          ]
+        },
+        {
+          "cmd": "label",
+          "name": "one"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_08"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_09"
+        },
+        {
+          "cmd": "jump",
+          "to": "after"
+        },
+        {
+          "cmd": "label",
+          "name": "two"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_10"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_11"
+        },
+        {
+          "cmd": "label",
+          "name": "after"
+        },
+        {
+          "cmd": "rise",
+          "who": "rosmarin",
+          "speed": 1.5
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_12"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_13"
         },
         {
           "cmd": "give",
@@ -77,7 +384,64 @@
           "flag": "rosmarin-ring-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_14"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_15"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_16"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "fairy_ring_from_35_31_to_36_31"
+            },
+            {
+              "cmd": "walk",
+              "who": "rosmarin",
+              "path": "fairy_ring_from_34_32_to_35_32",
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "remove",
+          "prop": "t10"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_4_17"
         },
         {
           "cmd": "end"
@@ -100,63 +464,120 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "hermit_garden_entry"
+          "who": "rosmarin",
+          "mark": "hermit_garden_at_22_24"
         },
         {
           "cmd": "place",
-          "who": "rosmarin",
-          "mark": "hermit_garden_centre"
+          "who": "player",
+          "mark": "hermit_garden_at_14_25"
+        },
+        {
+          "cmd": "put",
+          "prop": "bed",
+          "kind": "crate",
+          "at": "hermit_garden_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "pan",
+          "to": "hermit_garden_at_20_25",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rosmarin"
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "rub"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_2_a"
+          "line": "rosmarin_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "hermit_garden_from_14_25_to_18_25"
+        },
+        {
+          "cmd": "pose",
           "who": "rosmarin",
-          "emote": "smile"
+          "pose": "surprise"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_2_b"
+          "line": "rosmarin_2_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "hermit_garden_from_22_24_to_20_25_by_22_25"
+        },
+        {
+          "cmd": "face",
+          "who": "rosmarin",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rosmarin"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_2_03"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_2_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_2_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rosmarin_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rosmarin_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "laugh"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_2_r1"
+          "line": "rosmarin_2_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "rosmarin",
-          "speed": 1.5
+          "line": "rosmarin_2_07"
         },
         {
           "cmd": "jump",
@@ -164,21 +585,59 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_2_r2"
+          "line": "rosmarin_2_08"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_2_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rosmarin",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_2_c"
+          "line": "rosmarin_2_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "hermit_garden_from_20_25_to_22_25"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "hermit_garden_from_22_25_to_20_25"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_2_11"
         },
         {
           "cmd": "give",
@@ -190,7 +649,29 @@
           "flag": "rosmarin-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_2_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "hermit_garden_from_20_25_to_22_24_by_22_25"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_2_13"
         },
         {
           "cmd": "end"
@@ -213,63 +694,92 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "rosmarin",
+          "mark": "at_15_15"
         },
         {
           "cmd": "place",
-          "who": "rosmarin",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_15_23"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_16_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rosmarin"
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "rosmarin",
+              "path": "from_15_15_to_18_18_by_18_15",
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "from_15_23_to_14_19_by_15_19"
+            }
+          ]
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_6_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "rosmarin",
-          "emote": "smile"
+          "line": "rosmarin_6_01"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_6_b"
+          "line": "rosmarin_6_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_18_18_to_18_18_by_15_18_15_15_18_15",
+          "ms": 130
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rosmarin_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rosmarin_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_6_r1"
+          "line": "rosmarin_6_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "walk",
           "who": "rosmarin",
-          "speed": 1.5
+          "path": "from_18_18_to_18_18_by_15_18_15_15_18_15",
+          "ms": 80
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_05"
         },
         {
           "cmd": "jump",
@@ -277,21 +787,124 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_6_r2"
+          "line": "rosmarin_6_06"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_18_18_to_18_18_by_15_18_15_15_18_15",
+          "ms": 80
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rosmarin",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_6_c"
+          "line": "rosmarin_6_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_18_18_to_14_14_by_18_15_14_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_19_to_15_16_by_15_19"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_15_16"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_09"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_10"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "rub"
+        },
+        {
+          "cmd": "put",
+          "prop": "book",
+          "kind": "paper",
+          "at": "centre",
+          "dx": -48,
+          "dy": -64
+        },
+        {
+          "cmd": "carry",
+          "who": "rosmarin",
+          "prop": "book",
+          "dx": 0,
+          "dy": -8
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_14_14_to_14_16"
+        },
+        {
+          "cmd": "face",
+          "who": "rosmarin",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rosmarin"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_11"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_12"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_14"
         },
         {
           "cmd": "give",
@@ -302,7 +915,28 @@
           "flag": "rosmarin-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_14_16_to_15_17_by_14_17"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_6_16"
         },
         {
           "cmd": "end"
@@ -325,63 +959,96 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "rosmarin",
+          "mark": "at_12_15"
         },
         {
           "cmd": "place",
-          "who": "rosmarin",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_15_23"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_14_17",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rosmarin"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_15_23_to_15_20"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_15_20_to_15_18"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_8_a"
+          "line": "rosmarin_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
           "who": "rosmarin",
-          "emote": "smile"
+          "path": "from_12_15_to_14_15"
+        },
+        {
+          "cmd": "face",
+          "who": "rosmarin",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_8_b"
+          "line": "rosmarin_8_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rosmarin_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rosmarin_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_14_15_to_14_17"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_8_r1"
+          "line": "rosmarin_8_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "rosmarin",
-          "speed": 1.5
+          "line": "rosmarin_8_04"
         },
         {
           "cmd": "jump",
@@ -389,21 +1056,131 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_8_r2"
+          "line": "rosmarin_8_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_14_15_to_14_17"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_06"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rosmarin",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_8_c"
+          "line": "rosmarin_8_08"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_14_17_to_14_14"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "put",
+          "prop": "mine",
+          "kind": "pencil",
+          "at": "centre",
+          "dx": -48,
+          "dy": -64
+        },
+        {
+          "cmd": "carry",
+          "who": "rosmarin",
+          "prop": "mine",
+          "dx": -6,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_14_14_to_14_17"
+        },
+        {
+          "cmd": "face",
+          "who": "rosmarin",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_11"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_12"
+        },
+        {
+          "cmd": "sfx",
+          "id": "tree.fall"
+        },
+        {
+          "cmd": "put",
+          "prop": "yours",
+          "kind": "pencil",
+          "at": "centre",
+          "dx": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "yours",
+          "dx": 6,
+          "dy": -7
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_13"
         },
         {
           "cmd": "give",
@@ -414,7 +1191,69 @@
           "flag": "rosmarin-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_14_17_to_12_15_by_14_15"
+        },
+        {
+          "cmd": "remove",
+          "prop": "mine"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_16"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_15_18_to_13_15_by_15_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_8_18"
         },
         {
           "cmd": "end"
@@ -437,63 +1276,181 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "rosmarin",
+          "mark": "at_16_25"
         },
         {
           "cmd": "place",
-          "who": "rosmarin",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_13_33"
+        },
+        {
+          "cmd": "put",
+          "prop": "hat",
+          "kind": "hat-green",
+          "at": "centre",
+          "dx": -48,
+          "dy": 174
+        },
+        {
+          "cmd": "put",
+          "prop": "dish",
+          "kind": "plate",
+          "at": "centre",
+          "dx": -32,
+          "dy": 172
+        },
+        {
+          "cmd": "pan",
+          "to": "at_14_29",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rosmarin"
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "from_13_33_to_13_30"
+            },
+            {
+              "cmd": "walk",
+              "who": "rosmarin",
+              "path": "from_16_25_to_16_30"
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "rosmarin",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rosmarin"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_10_a"
+          "line": "rosmarin_10_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "put",
+          "prop": "mine",
+          "kind": "pencil",
+          "at": "centre",
+          "dx": -32,
+          "dy": 192
+        },
+        {
+          "cmd": "put",
+          "prop": "yours",
+          "kind": "pencil",
+          "at": "centre",
+          "dx": -48,
+          "dy": 192
+        },
+        {
+          "cmd": "carry",
           "who": "rosmarin",
-          "emote": "smile"
+          "prop": "mine",
+          "dx": -7,
+          "dy": -8
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "yours",
+          "dx": 7,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_16_30_to_14_30"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_10_b"
+          "line": "rosmarin_10_02"
+        },
+        {
+          "cmd": "remove",
+          "prop": "mine"
+        },
+        {
+          "cmd": "remove",
+          "prop": "yours"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_14_30_to_16_30"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_03"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_04"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_05"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_06"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_07"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rosmarin_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rosmarin_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_10_r1"
+          "line": "rosmarin_10_08"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "rosmarin",
-          "speed": 1.5
+          "line": "rosmarin_10_09"
         },
         {
           "cmd": "jump",
@@ -501,21 +1458,69 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_10_r2"
+          "line": "rosmarin_10_10"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_11"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rosmarin",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "rosmarin",
-          "line": "rosmarin_10_c"
+          "line": "rosmarin_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_14"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_16_30_to_14_30"
+        },
+        {
+          "cmd": "pose",
+          "who": "rosmarin",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_16"
         },
         {
           "cmd": "give",
@@ -526,7 +1531,36 @@
           "flag": "rosmarin-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_17"
+        },
+        {
+          "cmd": "walk",
+          "who": "rosmarin",
+          "path": "from_14_30_to_16_26_by_16_29"
+        },
+        {
+          "cmd": "wait",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_18"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rosmarin",
+          "line": "rosmarin_10_19"
         },
         {
           "cmd": "end"

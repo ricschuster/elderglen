@@ -126,4 +126,10 @@ describe("coverings at the corners (note 135 ruling 3)", () => {
       expect(g.money).toBe(10000 - DECOR.find((d) => d.id === own[0])!.price);
     }
   });
+
+  it("does not say counter twice for Cuthbert's post counter", () => {
+    const line = counterShutLine(when(1, 3), "outpost", "counter-outpost");
+    expect(line).toContain("post counter");
+    expect(line).not.toContain("counter counter");
+  });
 });

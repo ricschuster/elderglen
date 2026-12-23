@@ -44,8 +44,18 @@ rest is Stardew's shape from the owner's play and memory, unchecked
 - **Presence (2026-11-11, note 84).** An event starts only if the person's route
   has them on the event's map, and the scene places them. No event days. The event
   record has a time window that must overlap the route.
-- **Order.** Events run in any order within a person, except where a story needs
-  one first. No event needs a person to be reached by a date.
+- **Order (2026-12-23, replaces "in any order").** One person's events play in order of hearts. An unseen event of
+  fewer hearts holds the later ones back, wherever they are. The exception: on a day it cannot play (it wants rain, and
+  the day is dry) it holds them only for its first 7 days (`HOLD_DAYS`), counted from the morning after its hearts were
+  reached. After that the later one may go first, and the earlier one still plays when its weather comes. So nothing is
+  locked out for good: an event that can play today can be gone to today, and one that cannot waits a week at most.
+  The day is kept in the save (`ready`). What Stardew does: not checked here. No event needs a person to be reached by a
+  date.
+  - _Considered:_ only an earlier event at the same place holds back (simple, but Thistle's 6 on the path would play
+    before the 2 in the library); no exception (Hattie's 2 wants rain, and it never rains in winter, so a whole season
+    without her); an earlier event holds back only on days it can play (then most rain scenes come out of order, as four
+    days in five are dry); every hold ends after a week (then Cordelia's 2 and 4 could still swap for a player who comes
+    late to the shop).
 - **Not on the first-playable path.** No event gates the hall, the bundles or the
   ending. They are a reward for being a neighbour.
 

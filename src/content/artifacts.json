@@ -19,7 +19,7 @@
       "name": "Old seed packet",
       "sellPrice": 40,
       "areas": {
-        "forest": 3
+        "forest": 8
       },
       "mineBands": [1],
       "sources": ["old-digger"]
@@ -29,7 +29,7 @@
       "name": "Pressed flower",
       "sellPrice": 50,
       "areas": {
-        "forest": 2.5
+        "forest": 7
       },
       "mineBands": [1],
       "sources": ["old-digger"]
@@ -39,7 +39,7 @@
       "name": "Faded ribbon",
       "sellPrice": 45,
       "areas": {
-        "forest": 2
+        "forest": 6
       },
       "mineBands": [1],
       "sources": ["old-digger"]
@@ -65,7 +65,7 @@
       "name": "Carved bead",
       "sellPrice": 55,
       "areas": {
-        "secret-woods": 2.5
+        "secret-woods": 7
       },
       "mineBands": [1],
       "sources": ["old-digger"]

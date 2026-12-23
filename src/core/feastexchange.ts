@@ -92,8 +92,7 @@ export function queueFeastLetter(g: GameState, day: number): boolean {
     id,
     sender: villagerById(data.host)?.name ?? "The steward",
     title: "The Midwinter Feast",
-    // PLACEHOLDER TEXT, no voice sheet yet.
-    body: `PLACEHOLDER TEXT. At the feast on Winter 25, please give a gift to ${who}. Hold it and speak to them at their seat. Someone will have a present for you.`,
+    body: `One has drawn the names for the Midwinter Feast, from a hat, twice, because of the draught. Yours is ${who}. On Winter 25, kindly hold your gift and speak to ${who} at the table. Tell nobody. Somebody has drawn you, too, and one has told them the same.`,
     trigger: { kind: "first-achievement" },
   };
   return g.mail.queue(id, day, letter);
@@ -223,7 +222,6 @@ export function feastGive(
   const giverName = villagerById(draw.giver)?.name ?? draw.giver;
   const presentName =
     itemById(splitQuality(draw.present).base)?.name ?? draw.present;
-  // PLACEHOLDER TEXT, no voice sheet yet.
   message += ` ${giverName} steps forward: "I was your secret giver. Happy Midwinter!"`;
   if (g.inventory.add(draw.present, 1)) {
     message += ` You get ${presentName}.`;
@@ -232,7 +230,7 @@ export function feastGive(
       id: `feast-present-${year}`,
       sender: giverName,
       title: "Your Midwinter present",
-      body: "PLACEHOLDER TEXT. Your pack was full, so the present comes by post.",
+      body: "Your pack was full at the feast, so I sent this on by post. It is the same present. Happy Midwinter!",
       trigger: { kind: "first-achievement" },
       attachment: { items: [{ id: draw.present, count: 1 }] },
     };

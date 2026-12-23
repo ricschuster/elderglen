@@ -132,6 +132,7 @@ describe("the sewing machine", () => {
     set(1);
     expect(nextEvent(g, { ...at, minute: 11 * 60 })).toBeUndefined();
     set(4);
+    g.heartEvents.load({ seen: { "cordelia-hatter-2": 1 } });
     expect(nextEvent(g, { ...at, minute: 11 * 60 })?.id).toBe(
       "cordelia-machine-4",
     );

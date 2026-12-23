@@ -1,37 +1,88 @@
 {
   "lines": {
-    "cordelia_4_a": "PLACEHOLDER TEXT. Come round the back a moment. I have wanted to show you something.",
-    "cordelia_4_b": "PLACEHOLDER TEXT. That is my sewing machine. It was my mother's, and it still runs true.",
-    "cordelia_4_c": "PLACEHOLDER TEXT. Feed in a bolt of cloth, set something on the spool, and see what comes out.",
-    "cordelia_4_d": "PLACEHOLDER TEXT. The dye pots are beside it. Use them whenever the shop is open.",
-    "cordelia_2_a": "PLACEHOLDER TEXT. Matches a hat to the player's face.",
-    "cordelia_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "cordelia_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "cordelia_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "cordelia_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "cordelia_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "cordelia_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "cordelia_6_a": "PLACEHOLDER TEXT. A hat for a festival, the player picks the trim.",
-    "cordelia_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "cordelia_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "cordelia_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "cordelia_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "cordelia_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "cordelia_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "cordelia_8_a": "PLACEHOLDER TEXT. Cordelia, scene for 8 hearts. The story comes with the voice sheet.",
-    "cordelia_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "cordelia_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "cordelia_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "cordelia_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "cordelia_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "cordelia_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "cordelia_10_a": "PLACEHOLDER TEXT. Cordelia, scene for 10 hearts. The story comes with the voice sheet.",
-    "cordelia_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "cordelia_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "cordelia_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "cordelia_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "cordelia_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "cordelia_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "cordelia_2_01": "Oh, who let you go about like that? With a head like THAT? Come here, in the light, and don't speak!",
+    "cordelia_2_02": "Red. No. That hat's after your money.",
+    "cordelia_2_03": "Blue! It's sweet. It looks as if it's lost its mother.",
+    "cordelia_2_ans1": "I like this one.",
+    "cordelia_2_ans2": "I look like a mushroom.",
+    "cordelia_2_04": "Of course you do. It's been whispering to you. Off!",
+    "cordelia_2_05": "You look like a GLORIOUS mushroom. That's what's wrong with it. I'd want to pick you.",
+    "cordelia_2_06": "THAT one!",
+    "cordelia_2_07": "Oh. Oh, look at you. It's been sitting on a fool all this time, waiting.",
+    "cordelia_2_08": "I'm cold.",
+    "cordelia_2_09": "You can't have it yet, it's still got Barnaby in it. Take the cloth it's cut from. Get used to the idea.",
+    "cordelia_2_10": "Now, let me see what the brim says for it. A loss! A sudden loss. Underfoot.",
+    "cordelia_2_11": "Is somebody's supper on the floor?",
+    "cordelia_2_12": "There. I'm never wrong.",
+    "cordelia_4_01": "Quick, quick, while it's in a good temper! This was my mother's. It has never once been civil to me.",
+    "cordelia_4_02": "You lay your cloth there. So. Then you set something on the spool. Anything!",
+    "cordelia_4_03": "A shell. A turnip. It has a good look at the thing, and it thinks what that would be if it were clothes.",
+    "cordelia_4_ans1": "What does it like?",
+    "cordelia_4_ans2": "Does it bite?",
+    "cordelia_4_04": "It won't say! I gave it a radish once, and it made a bonnet that I'd have wept to own.",
+    "cordelia_4_05": "Never again. I've been through a whole bed of radishes.",
+    "cordelia_4_06": "Only buttons.",
+    "cordelia_4_07": "And Barnaby.",
+    "cordelia_4_08": "Don't help it! It hates to be helped!",
+    "cordelia_4_09": "Oh! Oh, that's indescribable. I shan't try. Leave it here to calm down.",
+    "cordelia_4_10": "The pots beside it are for dye. Come whenever the shop's open, and make whatever you like.",
+    "cordelia_4_11": "First go, for you. It's made something for everybody in this valley, that machine.",
+    "cordelia_4_12": "It only hums at me.",
+    "cordelia_4_13": "Has anybody seen my sleeve? I had it a minute ago, and it's getting shorter.",
+    "cordelia_6_01": "Mmf. Mm mmf. Mmf mmf mm.",
+    "cordelia_6_02": "I said, come in, you're late, and mind the pins. I had a dozen in there.",
+    "cordelia_6_03": "It's for the next festival. It's an order, and it's for the most difficult head in the valley.",
+    "cordelia_6_04": "Stands like a gate. Never tells me if I've stuck a pin in. Comes in all over straw, and says, 'It's only the farm.'",
+    "cordelia_6_05": "I can't do the trim on a block. It wants somebody under it. You'll do. Don't breathe.",
+    "cordelia_6_06": "Now, quickly, before I think. Feathers, or bells?",
+    "cordelia_6_ans1": "The feathers.",
+    "cordelia_6_ans2": "The bells.",
+    "cordelia_6_07": "How many? ALL of them? Oh, you're reckless!",
+    "cordelia_6_08": "There. It's outrageous. It could fly home.",
+    "cordelia_6_09": "Bells! They'll hear that head from the river!",
+    "cordelia_6_10": "There. It's outrageous. You could find it in a fog.",
+    "cordelia_6_11": "And what do I put on the ticket? I only need the name.",
+    "cordelia_6_12": "You're standing like a gate.",
+    "cordelia_6_13": "There's been a pin in your ear since the word 'straw'.",
+    "cordelia_6_14": "Of course it's yours! Take it, take it, and go out and be looked at!",
+    "cordelia_6_15": "Don't you dare take it off!",
+    "cordelia_6_16": "Barnaby! Bring the saw!",
+    "cordelia_8_01": "We're shut! I'm out! I'm not here!",
+    "cordelia_8_02": "No, that's Hester's. Turn round. Not that way, that's the mirror!",
+    "cordelia_8_03": "It's no use. You've seen it.",
+    "cordelia_8_04": "And that, on the wall. Barnaby put that up. I hung the calendar over it, so he drew it on the calendar.",
+    "cordelia_8_ans1": "It is just like you.",
+    "cordelia_8_ans2": "Shall I look away?",
+    "cordelia_8_05": "It's dreadful. I look as if I'm listening to somebody.",
+    "cordelia_8_06": "I suppose I was.",
+    "cordelia_8_07": "Yes! No.",
+    "cordelia_8_08": "Look at it quickly. There. Was it very bad?",
+    "cordelia_8_09": "I've had every hat in this shop on. That's how one sells them. I'm a bride till ten, and somebody's uncle till dinner.",
+    "cordelia_8_10": "And then it's six o'clock, and it's only this.",
+    "cordelia_8_11": "That's Hester's head. I've everybody's. That's the reeve's, it's beautifully level.",
+    "cordelia_8_12": "That's mine. It was right at the back. I've never put a stitch on it.",
+    "cordelia_8_13": "You have it. I can't have it looking at me.",
+    "cordelia_8_14": "One saw the light. Would it be too late for a yard of ribbon?",
+    "cordelia_8_15": "What a very becoming hat.",
+    "cordelia_10_01": "Don't look! Shut the door. Look.",
+    "cordelia_10_02": "I made one. It's taken me four evenings. I kept finding that I'd put a bird on it.",
+    "cordelia_10_03": "I took the bird off.",
+    "cordelia_10_04": "There's nothing on it at all. It's, what is it? It's that word.",
+    "cordelia_10_05": "It's plain.",
+    "cordelia_10_06": "I've never said that in here. I thought something would fall down.",
+    "cordelia_10_07": "I'd no block for it, so I did it on me, in the glass. I had to look for hours.",
+    "cordelia_10_08": "I've put a hat on everyone in this valley. I can't do this one. You'll have to.",
+    "cordelia_10_ans1": "It is lovely.",
+    "cordelia_10_ans2": "I was not looking at the hat.",
+    "cordelia_10_09": "You said that before you'd looked at it.",
+    "cordelia_10_10": "You haven't looked at it now.",
+    "cordelia_10_11": "No?",
+    "cordelia_10_12": "No. Nor can I, from here.",
+    "cordelia_10_13": "You've still got hold of the brim. You can let go.",
+    "cordelia_10_14": "You needn't.",
+    "cordelia_10_15": "There was a strip of it left over. That's for yours. They'll match, and the whole green will talk. I do hope so.",
+    "cordelia_10_16": "It's crooked.",
+    "cordelia_10_17": "Leave it."
   },
   "events": [
     {
@@ -50,53 +101,306 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "cordelia",
+          "mark": "at_7_35"
+        },
+        {
+          "cmd": "hat",
+          "who": "cordelia",
+          "color": "#8a5fa8"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "cordelia",
-          "mark": "machine"
+          "who": "player",
+          "mark": "at_11_38"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_9_33",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cordelia"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_38_to_8_35_by_11_35"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_4_a"
+          "line": "cordelia_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "cordelia",
-          "emote": "smile"
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
-          "cmd": "say",
+          "cmd": "face",
           "who": "cordelia",
-          "line": "cordelia_4_b"
-        },
-        {
-          "cmd": "say",
-          "who": "cordelia",
-          "line": "cordelia_4_c"
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_4_d"
+          "line": "cordelia_4_02"
+        },
+        {
+          "cmd": "put",
+          "prop": "cl",
+          "kind": "cloth",
+          "at": "centre",
+          "dx": -64,
+          "dy": 176,
+          "up": 12
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_03"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "player"
+        },
+        {
+          "cmd": "choose",
+          "answers": [
+            {
+              "line": "cordelia_4_ans1",
+              "goto": "one"
+            },
+            {
+              "line": "cordelia_4_ans2",
+              "goto": "two"
+            }
+          ]
+        },
+        {
+          "cmd": "label",
+          "name": "one"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_05"
+        },
+        {
+          "cmd": "jump",
+          "to": "after"
+        },
+        {
+          "cmd": "label",
+          "name": "two"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_07"
+        },
+        {
+          "cmd": "label",
+          "name": "after"
+        },
+        {
+          "cmd": "rise",
+          "who": "cordelia",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "machine.start"
+        },
+        {
+          "cmd": "shake",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_08"
+        },
+        {
+          "cmd": "shake",
+          "ms": 400
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "machine.done"
+        },
+        {
+          "cmd": "remove",
+          "prop": "cl"
+        },
+        {
+          "cmd": "hat",
+          "who": "player",
+          "color": "#c8587a"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_09"
+        },
+        {
+          "cmd": "hat",
+          "who": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "sfx",
+          "id": "machine.start"
+        },
+        {
+          "cmd": "shake",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "place",
+          "who": "barnaby",
+          "mark": "at_11_25"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#4a6890"
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "from_11_25_to_10_35_by_11_30_12_30_12_35",
+          "ms": 110
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cordelia_4_13"
         },
         {
           "cmd": "setFlag",
           "flag": "tailoring-open"
-        },
-        {
-          "cmd": "snap"
         },
         {
           "cmd": "end"
@@ -119,63 +423,141 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "cordelia",
+          "mark": "at_13_34"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "down"
+        },
+        {
+          "cmd": "hat",
+          "who": "cordelia",
+          "color": "#3f7d9a"
         },
         {
           "cmd": "place",
-          "who": "cordelia",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_11_38"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_11_33",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cordelia"
+          "cmd": "put",
+          "prop": "mr",
+          "kind": "mirror",
+          "at": "centre",
+          "dx": 16,
+          "dy": 112
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_38_to_11_34_by_11_35"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_2_a"
+          "line": "cordelia_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_34_to_12_33_by_12_34"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "walk",
           "who": "cordelia",
-          "emote": "smile"
+          "path": "from_13_34_to_13_33"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "player"
+        },
+        {
+          "cmd": "hat",
+          "who": "player",
+          "color": "#b8443c"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.move"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_2_b"
+          "line": "cordelia_2_02"
+        },
+        {
+          "cmd": "hat",
+          "who": "player",
+          "color": "#3c64a8"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.move"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_2_03"
+        },
+        {
+          "cmd": "hat",
+          "who": "player",
+          "color": "#8a5fa8"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.move"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "cordelia_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "cordelia_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_2_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "cordelia",
-          "speed": 1.5
+          "line": "cordelia_2_04"
         },
         {
           "cmd": "jump",
@@ -183,21 +565,105 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_2_r2"
+          "line": "cordelia_2_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "cordelia",
+          "speed": 1.5
+        },
+        {
+          "cmd": "hat",
+          "who": "player"
+        },
+        {
+          "cmd": "place",
+          "who": "barnaby",
+          "mark": "at_11_25"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#e3c76a"
+        },
+        {
+          "cmd": "put",
+          "prop": "bx",
+          "kind": "crate",
+          "at": "centre",
+          "dy": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "barnaby",
+          "prop": "bx",
+          "dx": 0,
+          "dy": -5
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "from_11_25_to_12_32_by_11_30_12_30"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_2_c"
+          "line": "cordelia_2_06"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby"
+        },
+        {
+          "cmd": "hat",
+          "who": "player",
+          "color": "#e3c76a"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.confirm"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_2_07"
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cordelia_2_08"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_2_09"
         },
         {
           "cmd": "give",
@@ -209,7 +675,106 @@
           "flag": "cordelia-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "hat",
+          "who": "player"
+        },
+        {
+          "cmd": "put",
+          "prop": "h",
+          "kind": "hat-gold",
+          "at": "centre",
+          "dx": 32,
+          "dy": 160
+        },
+        {
+          "cmd": "carry",
+          "who": "cordelia",
+          "prop": "h",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_2_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_13_33_to_11_34_by_13_34"
+        },
+        {
+          "cmd": "put",
+          "prop": "h",
+          "kind": "hat-gold",
+          "at": "centre",
+          "dy": 192
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_11_34_to_10_34"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "from_12_32_to_11_35_by_13_32_13_35",
+          "ms": 190
+        },
+        {
+          "cmd": "remove",
+          "prop": "h"
+        },
+        {
+          "cmd": "put",
+          "prop": "h2",
+          "kind": "patch",
+          "at": "centre",
+          "dy": 192
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 120
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "cordelia_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_2_12"
         },
         {
           "cmd": "end"
@@ -232,63 +797,175 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "cordelia",
+          "mark": "at_9_30"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "down"
+        },
+        {
+          "cmd": "hat",
+          "who": "cordelia",
+          "color": "#e8802a"
         },
         {
           "cmd": "place",
-          "who": "cordelia",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_11_38"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_11_33",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cordelia"
+          "cmd": "put",
+          "prop": "hb",
+          "kind": "hatblock",
+          "at": "centre",
+          "dx": -16,
+          "dy": 128,
+          "up": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "fh",
+          "kind": "hat-red",
+          "at": "centre",
+          "dx": -16,
+          "dy": 128,
+          "up": 26
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_38_to_10_32_by_11_35_11_33_10_33"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_6_a"
+          "line": "cordelia_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
           "who": "cordelia",
-          "emote": "smile"
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_6_b"
+          "line": "cordelia_6_02"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_05"
+        },
+        {
+          "cmd": "remove",
+          "prop": "fh"
+        },
+        {
+          "cmd": "hat",
+          "who": "player",
+          "color": "#c0504d"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_9_30_to_11_32_by_12_30_12_32"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_06"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "cordelia_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "cordelia_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_6_r1"
+          "line": "cordelia_6_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "pose",
           "who": "cordelia",
-          "speed": 1.5
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_08"
         },
         {
           "cmd": "jump",
@@ -296,21 +973,76 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_6_r2"
+          "line": "cordelia_6_09"
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "money.sell"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "cordelia",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_6_c"
+          "line": "cordelia_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_13"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_14"
         },
         {
           "cmd": "give",
@@ -321,7 +1053,55 @@
           "flag": "cordelia-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_11_36_by_10_33_11_33",
+          "ms": 150
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 200
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_11_32_to_11_34"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_6_16"
         },
         {
           "cmd": "end"
@@ -344,63 +1124,171 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "cordelia",
+          "mark": "at_12_31"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "cordelia",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_11_38"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_11_33",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cordelia"
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "mr",
+          "kind": "mirror",
+          "at": "centre",
+          "dx": 16,
+          "dy": 112
+        },
+        {
+          "cmd": "put",
+          "prop": "dw",
+          "kind": "sketch",
+          "at": "centre",
+          "dx": 48,
+          "dy": 112,
+          "up": 12
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_38_to_11_34_by_11_35"
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "surprise"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_8_a"
+          "line": "cordelia_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "cordelia",
-          "emote": "smile"
+          "path": "from_12_31_to_10_30_by_13_31_13_30",
+          "ms": 80
+        },
+        {
+          "cmd": "hat",
+          "who": "cordelia",
+          "color": "#b8443c"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_8_b"
+          "line": "cordelia_8_02"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "hat",
+          "who": "cordelia"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_8_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_10_30_to_13_32_by_13_30"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_8_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "cordelia_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "cordelia_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_8_r1"
+          "line": "cordelia_8_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "cordelia",
-          "speed": 1.5
+          "line": "cordelia_8_06"
         },
         {
           "cmd": "jump",
@@ -408,21 +1296,134 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_8_r2"
+          "line": "cordelia_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_8_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "cordelia",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_8_c"
+          "line": "cordelia_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_13_32_to_10_30_by_13_30"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_34_to_10_32_by_11_33_10_33"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "hatblock",
+          "at": "centre",
+          "dx": -44,
+          "dy": 128,
+          "up": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_8_11"
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "hatblock",
+          "at": "centre",
+          "dx": -28,
+          "dy": 128,
+          "up": 16
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "put",
+          "prop": "b3",
+          "kind": "hatblock",
+          "at": "centre",
+          "dx": -12,
+          "dy": 128,
+          "up": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_8_13"
         },
         {
           "cmd": "give",
@@ -433,7 +1434,64 @@
           "flag": "cordelia-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "b3"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.shop"
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "at_11_38"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "from_11_38_to_11_34"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cordelia_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "cordelia_8_15"
         },
         {
           "cmd": "end"
@@ -456,63 +1514,211 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "cordelia",
+          "mark": "at_13_34"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "cordelia",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_11_38"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_11_33",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "cordelia"
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "mr",
+          "kind": "mirror",
+          "at": "centre",
+          "dx": 16,
+          "dy": 112
+        },
+        {
+          "cmd": "put",
+          "prop": "h",
+          "kind": "hat-grey",
+          "at": "centre",
+          "dx": 32,
+          "dy": 176
+        },
+        {
+          "cmd": "carry",
+          "who": "cordelia",
+          "prop": "h",
+          "dx": 0,
+          "dy": -3
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_38_to_11_34_by_11_35"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_10_a"
+          "line": "cordelia_10_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "face",
           "who": "cordelia",
-          "emote": "smile"
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_10_b"
+          "line": "cordelia_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "h",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_34_to_12_34"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "remove",
+          "prop": "h"
+        },
+        {
+          "cmd": "hat",
+          "who": "cordelia",
+          "color": "#8a857c"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "cordelia_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "cordelia_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_10_r1"
+          "line": "cordelia_10_09"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "cordelia",
-          "speed": 1.5
+          "line": "cordelia_10_10"
         },
         {
           "cmd": "jump",
@@ -520,21 +1726,53 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_10_r2"
+          "line": "cordelia_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_12"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "cordelia",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "cordelia",
-          "line": "cordelia_10_c"
+          "line": "cordelia_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_15"
         },
         {
           "cmd": "give",
@@ -545,7 +1783,41 @@
           "flag": "cordelia-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_13_34_to_12_31_by_13_32_12_32"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_16"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_34_to_12_32"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "cordelia_10_17"
         },
         {
           "cmd": "end"

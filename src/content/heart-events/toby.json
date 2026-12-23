@@ -1,40 +1,96 @@
 {
   "lines": {
-    "toby_2_a": "PLACEHOLDER TEXT. Shows a beetle.",
-    "toby_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "toby_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "toby_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "toby_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "toby_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "toby_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "toby_6_a": "PLACEHOLDER TEXT. Finds a shell no one has seen.",
-    "toby_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "toby_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "toby_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "toby_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "toby_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "toby_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "toby_4_a": "PLACEHOLDER TEXT. Toby, scene for 4 hearts. The story comes with the voice sheet.",
-    "toby_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "toby_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "toby_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "toby_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "toby_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "toby_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "toby_8_a": "PLACEHOLDER TEXT. Toby, scene for 8 hearts. The story comes with the voice sheet.",
-    "toby_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "toby_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "toby_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "toby_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "toby_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "toby_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "toby_10_a": "PLACEHOLDER TEXT. Toby, scene for 10 hearts. The story comes with the voice sheet.",
-    "toby_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "toby_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "toby_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "toby_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "toby_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "toby_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "toby_2_01": "Stop there. You're loud. It's your boots.",
+    "toby_2_02": "Now go down. All the way down.",
+    "toby_2_03": "What colour is he?",
+    "toby_2_ans1": "Green.",
+    "toby_2_ans2": "Blue.",
+    "toby_2_04": "He's blue from here.",
+    "toby_2_05": "Swap.",
+    "toby_2_06": "He's green from here.",
+    "toby_2_07": "Swap.",
+    "toby_2_08": "Now you're right, and I'm right.",
+    "toby_2_09": "I don't think he knows. I don't think anybody's told him.",
+    "toby_2_10": "Do you think I'm a different colour from behind?",
+    "toby_2_11": "Don't move. He's on your head.",
+    "toby_2_12": "He likes it. It's high up. He can see everybody.",
+    "toby_2_13": "I've got to go in for my dinner. That's a cockleshell, it's for if it rains on him. You can keep it after.",
+    "toby_2_14": "Told you not to move, did he?",
+    "toby_2_15": "I was there till the Sunday.",
+    "toby_4_01": "I made him a pie. It's cockles and corn. Gran did the lid, because I can't do lids.",
+    "toby_4_02": "Go on. It's yours.",
+    "toby_4_03": "He's walking round it.",
+    "toby_4_04": "He's walking round it again.",
+    "toby_4_ans1": "Shall I show him how it is done?",
+    "toby_4_ans2": "I do not think beetles like pie.",
+    "toby_4_05": "You go first. Then he'll see how.",
+    "toby_4_06": "You crunched.",
+    "toby_4_07": "That's a cockle. You're meant to take it out of its house first. I forgot to say.",
+    "toby_4_08": "What do beetles like?",
+    "toby_4_09": "I asked Gran. She said Grandad.",
+    "toby_4_10": "You have a bit, so it's not wasted.",
+    "toby_4_11": "I'll tell you how you do it. It's easy. You just need somebody for the lid.",
+    "toby_4_12": "He's gone in the hole you made.",
+    "toby_4_13": "He's not coming out.",
+    "toby_4_14": "He's not eating it. He's looking at the ceiling.",
+    "toby_4_15": "It's not a pie any more. Can you put it back? The bit you had. It was his door.",
+    "toby_4_16": "There. That's a better door.",
+    "toby_4_17": "You've got to knock now.",
+    "toby_6_01": "I've got a shell that nobody's ever seen.",
+    "toby_6_02": "I haven't, either. I shut my eyes when I picked it up.",
+    "toby_6_ans1": "Can I see it?",
+    "toby_6_ans2": "What is it like?",
+    "toby_6_03": "Then you'd have seen it.",
+    "toby_6_04": "It'd just be a shell.",
+    "toby_6_05": "It's got a long bit, and a round bit, and a bit like when you bite your cheek.",
+    "toby_6_06": "I'm nearly sure it's pink.",
+    "toby_6_07": "You can hold it. Shut your eyes. No, properly. I can tell.",
+    "toby_6_08": "There. What's it doing?",
+    "toby_6_09": "It does that to me, too.",
+    "toby_6_10": "What've you got there?",
+    "toby_6_11": "We don't know.",
+    "toby_6_12": "Ah. I had one of those.",
+    "toby_6_13": "Give it back now. It wants to go in where it was.",
+    "toby_6_14": "Somebody might find it. In a hundred years. And they'll have their eyes shut, or they won't.",
+    "toby_6_15": "It was on this dish. I looked at the dish. So you can have the dish.",
+    "toby_6_16": "You did shut them, didn't you?",
+    "toby_6_17": "I didn't. Not all the way.",
+    "toby_6_18": "It IS pink.",
+    "toby_8_01": "It's from my mum. It came on Monday. I haven't opened it.",
+    "toby_8_02": "If I open it, then I've read it.",
+    "toby_8_ans1": "What do you think it says?",
+    "toby_8_ans2": "How long can you wait?",
+    "toby_8_03": "It's got a barge on it, and a lock, and what the lock-keeper's dog did. There's always a dog.",
+    "toby_8_04": "And right at the bottom it says 'Love to Gerald', and a big M.",
+    "toby_8_05": "Till Friday, last time. But then I sat on it, and it came open.",
+    "toby_8_06": "I only read the bit that was sticking out. It said 'soup'.",
+    "toby_8_07": "It takes eight days to get here. So she's not there any more, where it says she is.",
+    "toby_8_08": "When it's shut, she might be doing anything.",
+    "toby_8_09": "You can smell it. That's tar. That's the rope locker. And that's her.",
+    "toby_8_10": "They've all got the same stamp. It's a boat. I peeled this one off a read one. It's yours, so you'll know what to look for.",
+    "toby_8_11": "Will you hold the end? Then if I'm too quick, you can stop me.",
+    "toby_8_12": "'Dear.'",
+    "toby_8_13": "That's today's.",
+    "toby_8_14": "I know what tomorrow's is. It's 'Toby'.",
+    "toby_10_01": "There's a barge coming. I felt it in the stones. You've got to help, because you've got a bigger shout.",
+    "toby_10_02": "HELLO! DO YOU KNOW MY MUM?",
+    "toby_10_03": "They said which one.",
+    "toby_10_04": "THE ONE WITH THE LOUD LAUGH!",
+    "toby_10_05": "They know her!",
+    "toby_10_06": "They'll shout it to the next one, and they'll shout it to the next one. She'll have it by the time it's dark. What shall we say?",
+    "toby_10_ans1": "Tell her that you are all right.",
+    "toby_10_ans2": "Tell her about the beetle.",
+    "toby_10_07": "I'M ALL RIGHT!",
+    "toby_10_08": "That was a good one. That made a duck go.",
+    "toby_10_09": "THERE'S A BEETLE! HE LIVES IN A PIE!",
+    "toby_10_10": "You did 'pie' really well.",
+    "toby_10_11": "They're shouting back.",
+    "toby_10_12": "They've already got one for me. It's from up the river. It's been coming since Tuesday.",
+    "toby_10_13": "WHAT?",
+    "toby_10_14": "She says...",
+    "toby_10_15": "She says, 'Have you read it yet?'",
+    "toby_10_16": "I'M ON 'LOVE'!",
+    "toby_10_17": "They threw me that. It's off the rope. I've got lots, so it's for your hat. Then they'll know you, and they'll shout."
   },
   "events": [
     {
@@ -56,63 +112,118 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "toby",
+          "mark": "green_at_80_89"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "b",
+          "kind": "beetle",
+          "at": "green_centre"
         },
         {
           "cmd": "place",
-          "who": "toby",
-          "mark": "green_centre"
+          "who": "player",
+          "mark": "green_at_80_97"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_90",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "toby"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_97_to_80_94"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_2_a"
+          "line": "toby_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "toby",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_94_to_80_92",
+          "ms": 520
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_2_b"
+          "line": "toby_2_02"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_2_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "toby_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "toby_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_2_r1"
+          "line": "toby_2_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "toby",
-          "speed": 1.5
+          "line": "toby_2_05"
         },
         {
           "cmd": "jump",
@@ -120,21 +231,162 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_2_r2"
+          "line": "toby_2_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_2_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "toby",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "toby",
+          "path": "green_from_80_89_to_81_92_by_82_89_82_92",
+          "ms": 320
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_92_to_80_89_by_79_92_79_89",
+          "ms": 320
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "toby",
+          "path": "green_from_81_92_to_80_92"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_2_c"
+          "line": "toby_2_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "move",
+          "prop": "b",
+          "to": "green_at_79_90",
+          "ms": 900
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "move",
+          "prop": "b",
+          "to": "green_at_80_89",
+          "ms": 350
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "b",
+          "dx": 0,
+          "dy": -20
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_2_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_2_13"
         },
         {
           "cmd": "give",
@@ -146,7 +398,68 @@
           "flag": "toby-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "toby",
+          "path": "green_from_80_92_to_80_97",
+          "ms": 170
+        },
+        {
+          "cmd": "hide",
+          "who": "toby"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "place",
+          "who": "walter",
+          "mark": "green_at_71_92"
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "green_from_71_92_to_78_92"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "toby_2_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "toby_2_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "green_from_78_92_to_71_92"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "end"
@@ -172,63 +485,165 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "toby",
+          "mark": "green_at_79_90"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "p",
+          "kind": "pie",
+          "at": "green_centre",
+          "dx": 4,
+          "dy": 2
         },
         {
           "cmd": "place",
-          "who": "toby",
-          "mark": "green_centre"
+          "who": "player",
+          "mark": "green_at_88_91"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_90",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "toby"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_88_91_to_82_90_by_82_91"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_4_a"
+          "line": "toby_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "toby",
-          "emote": "smile"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "put",
+          "prop": "b",
+          "kind": "beetle",
+          "at": "green_centre",
+          "dx": -12,
+          "dy": 16
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_4_b"
+          "line": "toby_4_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "move",
+          "prop": "b",
+          "to": "green_at_80_91",
+          "ms": 1500
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_03"
+        },
+        {
+          "cmd": "move",
+          "prop": "b",
+          "to": "green_at_81_91",
+          "ms": 1500
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "toby_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "toby_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_4_r1"
+          "line": "toby_4_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "toby",
-          "speed": 1.5
+          "line": "toby_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_07"
         },
         {
           "cmd": "jump",
@@ -236,21 +651,58 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_4_r2"
+          "line": "toby_4_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_10"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "toby",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_4_c"
+          "line": "toby_4_11"
         },
         {
           "cmd": "give",
@@ -261,7 +713,126 @@
           "flag": "toby-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "move",
+          "prop": "b",
+          "to": "green_at_80_90",
+          "ms": 900
+        },
+        {
+          "cmd": "remove",
+          "prop": "b"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_15"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "lf",
+          "kind": "leaf",
+          "at": "green_centre",
+          "dx": 8,
+          "dy": -2
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_4_17"
         },
         {
           "cmd": "end"
@@ -287,63 +858,86 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "toby",
+          "mark": "river_path_at_54_38"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "toby",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_39",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "toby"
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_01"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_40"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_6_a"
+          "line": "toby_6_02"
         },
         {
-          "cmd": "emote",
-          "who": "toby",
-          "emote": "smile"
-        },
-        {
-          "cmd": "say",
-          "who": "toby",
-          "line": "toby_6_b"
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "toby_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "toby_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_6_r1"
+          "line": "toby_6_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "toby",
-          "speed": 1.5
+          "line": "toby_6_04"
         },
         {
           "cmd": "jump",
@@ -351,21 +945,243 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_6_r2"
+          "line": "toby_6_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "toby",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_6_c"
+          "line": "toby_6_07"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "toby",
+          "path": "river_path_from_54_38_to_55_40_by_55_38"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "put",
+          "prop": "s",
+          "kind": "shut",
+          "at": "river_path_centre",
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "s",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_09"
+        },
+        {
+          "cmd": "place",
+          "who": "walter",
+          "mark": "river_path_at_50_34"
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "river_path_from_50_34_to_53_39_by_53_34"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "toby_6_10"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "toby_6_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "river_path_from_53_39_to_50_34_by_53_34"
+        },
+        {
+          "cmd": "hide",
+          "who": "walter"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_13"
+        },
+        {
+          "cmd": "put",
+          "prop": "s",
+          "kind": "shut",
+          "at": "river_path_centre",
+          "dx": 16,
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "toby",
+          "prop": "s",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "toby",
+          "path": "river_path_from_55_40_to_55_41"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "put",
+          "prop": "st1",
+          "kind": "doorstop",
+          "at": "river_path_centre",
+          "dx": 48,
+          "dy": 34
+        },
+        {
+          "cmd": "hop",
+          "who": "toby",
+          "to": "river_path_stone_57_41",
+          "ms": 450
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "s"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "hop",
+          "who": "toby",
+          "to": "river_path_at_55_41",
+          "ms": 450
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_15"
         },
         {
           "cmd": "give",
@@ -376,7 +1192,54 @@
           "flag": "toby-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_6_18"
         },
         {
           "cmd": "end"
@@ -402,63 +1265,111 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "toby",
+          "mark": "river_path_at_55_38"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "l",
+          "kind": "letter",
+          "at": "river_path_centre",
+          "dx": 16,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "toby",
+          "prop": "l",
+          "dx": 0,
+          "dy": -3
         },
         {
           "cmd": "place",
-          "who": "toby",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_39",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "toby"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_38"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_8_a"
+          "line": "toby_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "toby",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_8_b"
+          "line": "toby_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "toby_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "toby_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_8_r1"
+          "line": "toby_8_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "toby",
-          "speed": 1.5
+          "line": "toby_8_04"
         },
         {
           "cmd": "jump",
@@ -466,21 +1377,105 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_8_r2"
+          "line": "toby_8_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_8_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "toby",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_8_c"
+          "line": "toby_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_8_09"
+        },
+        {
+          "cmd": "put",
+          "prop": "l",
+          "kind": "letter",
+          "at": "river_path_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "l",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "put",
+          "prop": "l",
+          "kind": "letter",
+          "at": "river_path_centre",
+          "dx": 16,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "toby",
+          "prop": "l",
+          "dx": 0,
+          "dy": -3
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_8_10"
         },
         {
           "cmd": "give",
@@ -491,7 +1486,85 @@
           "flag": "toby-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_8_11"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "mail"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "pose",
+          "who": "toby",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "remove",
+          "prop": "l"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_8_14"
         },
         {
           "cmd": "end"
@@ -517,63 +1590,177 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "toby",
+          "mark": "river_path_at_55_36"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "toby",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_38",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "toby"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_37"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_10_a"
+          "line": "toby_10_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
           "who": "toby",
-          "emote": "smile"
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "bg",
+          "kind": "barge",
+          "at": "river_path_centre",
+          "dx": 96,
+          "dy": -128
+        },
+        {
+          "cmd": "move",
+          "prop": "bg",
+          "to": "river_path_centre",
+          "dx": 96,
+          "dy": -48,
+          "ms": 3800
+        },
+        {
+          "cmd": "sfx",
+          "id": "mail"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_10_b"
+          "line": "toby_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_06"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "toby_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "toby_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_10_r1"
+          "line": "toby_10_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
           "who": "toby",
-          "speed": 1.5
+          "line": "toby_10_08"
         },
         {
           "cmd": "jump",
@@ -581,21 +1768,160 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_10_r2"
+          "line": "toby_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "toby",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
           "cmd": "say",
           "who": "toby",
-          "line": "toby_10_c"
+          "line": "toby_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "move",
+          "prop": "bg",
+          "to": "river_path_centre",
+          "dx": 96,
+          "dy": 64,
+          "ms": 3600
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "toby_10_17"
         },
         {
           "cmd": "give",
@@ -606,7 +1932,98 @@
           "flag": "toby-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "move",
+          "prop": "bg",
+          "to": "river_path_centre",
+          "dx": 96,
+          "dy": 112,
+          "ms": 1600
+        },
+        {
+          "cmd": "remove",
+          "prop": "bg"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "toby",
+          "path": "river_path_from_55_36_to_50_34_by_55_34",
+          "ms": 170
+        },
+        {
+          "cmd": "hide",
+          "who": "toby"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "b",
+          "kind": "beetle",
+          "at": "river_path_centre",
+          "dx": 16,
+          "dy": -32
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "move",
+          "prop": "b",
+          "to": "river_path_at_55_38",
+          "ms": 1500
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "end"

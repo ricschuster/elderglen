@@ -105,8 +105,8 @@ export class FestivalScene extends Phaser.Scene {
       )
       .setOrigin(0.5);
     const go = () => (leaving ? this.goHome() : this.enter());
-    const yes = this.button(340, 330, leaving ? "Leave" : "Go", false, go);
-    const no = this.button(620, 330, leaving ? "Stay" : "Not now", true, () =>
+    const yes = this.button(320, 330, leaving ? "Leave" : "Go", false, go);
+    const no = this.button(640, 330, leaving ? "Stay" : "Not now", true, () =>
       this.close(false),
     );
     this.input.keyboard?.on("keydown-ENTER", () => {
@@ -243,6 +243,7 @@ export class FestivalScene extends Phaser.Scene {
       y: 196,
       w: 640,
       title: "Counter",
+      visible: 4,
       buttonsOnly: true,
     });
     this.menu = menu;
@@ -418,6 +419,7 @@ export class FestivalScene extends Phaser.Scene {
       y: 196,
       w: 640,
       title: "Look around",
+      visible: 4,
     });
     this.menu = menu;
     menu.setFocus(true);

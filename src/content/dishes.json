@@ -890,7 +890,7 @@
   },
   {
     "id": "rundahl-supper",
-    "name": "Rundahl's Hash",
+    "name": "Greencoat's Hash",
     "ingredients": [
       {
         "item": "wild-garlic",
@@ -1041,5 +1041,19 @@
         "event": "wren-river-path-4"
       }
     ]
+  },
+  {
+    "id": "remembrance-stew",
+    "name": "Remembrance stew",
+    "ingredients": [
+      { "item": "cheese", "count": 1 },
+      { "item": "potato", "count": 1 },
+      { "item": "honey", "count": 1 },
+      { "item": "spice-berry-dried", "count": 1 },
+      { "item": "pressed-flower", "count": 1 }
+    ],
+    "energy": 200,
+    "sellPrice": 300,
+    "sources": [{ "kind": "flag", "flag": "stew-recipe" }]
   }
 ]

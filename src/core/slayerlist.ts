@@ -106,8 +106,7 @@ function postReward(g: GameState, goal: SlayerGoal, r: SlayerReward): void {
     id: `slayer-${goal.id}`,
     sender: "Maren",
     title: "Your reward",
-    // PLACEHOLDER TEXT, no voice sheet yet.
-    body: "PLACEHOLDER TEXT. Your pack was full, so your reward comes by post.",
+    body: "Your pack was full! I counted the pockets. So here's your reward by post. You earned it: you went down, and you came back up. Next time, leave one pocket empty.",
     trigger: { kind: "first-achievement" },
     attachment: { items: [{ id: r.id, count: r.count }] },
   };

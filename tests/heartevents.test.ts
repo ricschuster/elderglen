@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   HEART_EVENTS,
+  HOLD_DAYS,
   LINES,
   completeEvent,
   finishRun,
@@ -19,7 +20,9 @@ import {
 import { LETTERS, deliverAll, openLetter } from "../src/core/mail";
 import { DISHES, dishById } from "../src/core/dishes";
 import { dishKnown, knownDishes } from "../src/core/cooking";
-import { HEART } from "../src/core/friendship";
+import { HEART, isCandidate } from "../src/core/friendship";
+import { VILLAGERS } from "../src/core/villagers";
+import { sleep } from "../src/core/sleep";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import { allItems } from "../src/core/items";
 import { STACK_SIZE } from "../src/core/inventory";
@@ -51,12 +54,25 @@ describe("heart event data", () => {
   it("validates", () => {
     expect(validateEvents()).toEqual([]);
   });
-  it("has placeholder lines and no em dashes", () => {
+  it("has no em dashes, and each person is all written or all placeholder", () => {
     expect(HEART_EVENTS.length).toBeGreaterThan(0);
-    for (const t of Object.values(LINES)) {
-      expect(t.startsWith("PLACEHOLDER TEXT.")).toBe(true);
+    const kinds = new Map<string, Set<boolean>>();
+    for (const e of HEART_EVENTS)
+      for (const c of e.scene) {
+        const ids =
+          c.cmd === "say"
+            ? [c.line]
+            : c.cmd === "choose"
+              ? c.answers.map((a) => a.line)
+              : [];
+        for (const id of ids) {
+          const kind = kinds.get(e.villager) ?? new Set<boolean>();
+          kinds.set(e.villager, kind.add(LINES[id]!.startsWith("PLACEHOLDER")));
+        }
+      }
+    for (const [who, kind] of kinds) expect(kind.size, who).toBe(1);
+    for (const t of Object.values(LINES))
       expect(t).not.toContain(String.fromCharCode(0x2014));
-    }
   });
 });
 
@@ -154,6 +170,121 @@ describe("triggers", () => {
   });
 });
 
+describe("the order of one person's events (note 62)", () => {
+  /** Everybody at 10 hearts, with the bouquet where one is asked for. */
+  const friends = () => {
+    const g = newGame();
+    for (const v of VILLAGERS) {
+      setHearts(g, v.id, 8);
+      if (isCandidate(v.id)) g.friendship.giveBouquet(v.id);
+      g.friendship.award(v.id, 10 * HEART - g.friendship.points(v.id));
+      expect(g.friendship.hearts(v.id), v.id).toBe(10);
+    }
+    return g;
+  };
+  const morning = (g: ReturnType<typeof newGame>, day: number) =>
+    g.heartEvents.startDay(day, (v) => g.friendship.hearts(v));
+  /** Day by day, the player goes wherever this person has something, at any hour. */
+  const play = (who: string, weatherOn: (day: number) => string, days = 60) => {
+    const g = friends();
+    const own = HEART_EVENTS.filter((e) => e.villager === who);
+    const played: { hearts: number; day: number }[] = [];
+    for (let day = 1; day <= days; day++) {
+      morning(g, day);
+      for (const e of own) {
+        const at = { ...ctx(e.place, day), weather: weatherOn(day) as never };
+        const next = dueEvents(g, at).find((x) => x.villager === who);
+        if (!next) continue;
+        completeEvent(g, next, day);
+        played.push({ hearts: next.hearts, day });
+      }
+    }
+    return { own, played: played.map((p) => p.hearts) };
+  };
+  const people = VILLAGERS.map((v) => v.id);
+  const wet = ["rainy", "stormy"];
+
+  it("plays the lowest first when two are due at one place", () => {
+    const g = newGame();
+    setHearts(g, "cordelia", 4);
+    const at = { ...ctx("hw:hatter"), minute: 11 * 60 };
+    expect(dueEvents(g, at).map((e) => e.id)).toEqual(["cordelia-hatter-2"]);
+    completeEvent(g, eventById("cordelia-hatter-2")!, 3);
+    expect(nextEvent(g, { ...at, day: 4 })?.id).toBe("cordelia-machine-4");
+  });
+
+  it("holds a later event back while an earlier one can play today, however long that is", () => {
+    const g = friends();
+    morning(g, 1);
+    expect(nextEvent(g, ctx("hw:inn", 60))?.villager).not.toBe("linnet");
+    expect(
+      dueEvents(g, ctx("hw:inn", 60)).some((e) => e.villager === "linnet"),
+    ).toBe(false);
+  });
+
+  it("waits a week for rain, then lets the next one go first", () => {
+    const g = newGame();
+    setHearts(g, "hattie", 4);
+    morning(g, 2);
+    expect(nextEvent(g, ctx("hw:inn", 1 + HOLD_DAYS))).toBeUndefined();
+    expect(nextEvent(g, ctx("hw:inn", 2 + HOLD_DAYS))?.id).toBe("hattie-inn-4");
+    const rain = ctx("hw:inn", 2 + HOLD_DAYS, "rainy" as never);
+    expect(nextEvent(g, rain)?.id).toBe("hattie-inn-rain-2");
+  });
+
+  it.each(people)("%s: in changing weather all five play, in order", (who) => {
+    const { own, played } = play(who, (d) => (d % 5 === 0 ? "rainy" : "sunny"));
+    expect(played).toEqual(own.map((e) => e.hearts).sort((a, b) => a - b));
+  });
+
+  it.each(people)("%s: no weather locks out an event that suits it", (who) => {
+    for (const weather of ["sunny", "snowy", "rainy", "stormy"]) {
+      const { own, played } = play(who, () => weather);
+      const suits = own.filter(
+        (e) => e.conditions?.weather?.includes(weather as never) ?? true,
+      );
+      expect(
+        [...played].sort((a, b) => a - b),
+        weather,
+      ).toEqual(suits.map((e) => e.hearts).sort((a, b) => a - b));
+    }
+  });
+
+  it("has weather that comes round as the only condition, so an earlier event that can play is always reachable", () => {
+    for (const e of HEART_EVENTS) {
+      const { weather, ...rest } = e.conditions ?? {};
+      expect(rest, e.id).toEqual({});
+      if (weather)
+        expect(
+          weather.includes("sunny") ||
+            wet.some((w) => weather.includes(w as never)),
+          e.id,
+        ).toBe(true);
+    }
+    // The quarry opens with a hall room: nobody may have only the earlier events there.
+    const locked = (p: string) => p.startsWith("quarry:");
+    for (const who of people) {
+      const own = HEART_EVENTS.filter((e) => e.villager === who);
+      const n = own.filter((e) => locked(e.place)).length;
+      expect([0, own.length], who).toContain(n);
+    }
+  });
+
+  it("keeps the waiting days in the save, and an old save starts to wait on its next morning", () => {
+    const g = newGame();
+    setHearts(g, "hattie", 4);
+    morning(g, 2);
+    const back = deserialize(serialize(g))!;
+    expect(back.heartEvents.waited("hattie-inn-rain-2", 9)).toBe(7);
+    const old = newGame();
+    setHearts(old, "hattie", 4);
+    expect(old.heartEvents.waited("hattie-inn-rain-2", 50)).toBe(0);
+    sleep(old, [], () => 0.99);
+    const d = old.day.clock.day;
+    expect(old.heartEvents.waited("hattie-inn-rain-2", d + 7)).toBe(7);
+  });
+});
+
 describe("results and replay", () => {
   it("applies the Result group once, and replay strips it", () => {
     const g = newGame();
@@ -216,7 +347,7 @@ describe("save", () => {
 
 describe("scene validator", () => {
   const ok: Cmd[] = [
-    { cmd: "say", who: "odette", line: "odette_2_a" },
+    { cmd: "say", who: "odette", line: "odette_2_01" },
     { cmd: "end" },
   ];
   const bad = (scene: Cmd[]) => validateScene(scene, "odette").join("|");
@@ -225,7 +356,7 @@ describe("scene validator", () => {
     expect(validateScene(ok, "odette")).toEqual([]);
   });
   it("needs an end on every path", () => {
-    expect(bad([{ cmd: "say", who: "odette", line: "odette_2_a" }])).toContain(
+    expect(bad([{ cmd: "say", who: "odette", line: "odette_2_01" }])).toContain(
       "no path reaches an end",
     );
   });
@@ -266,7 +397,7 @@ describe("scene validator", () => {
       ]),
     ).toContain("two answers");
     expect(
-      bad([{ cmd: "end" }, { cmd: "say", who: "odette", line: "odette_2_a" }]),
+      bad([{ cmd: "end" }, { cmd: "say", who: "odette", line: "odette_2_01" }]),
     ).toContain("unreachable");
   });
   it("checks people, lines, emotes, flags, gifts and mail", () => {

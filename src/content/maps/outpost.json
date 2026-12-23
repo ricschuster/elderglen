@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 5,
-  "nextobjectid": 16,
+  "nextobjectid": 18,
   "properties": [
     {
       "name": "placeholder",
@@ -344,6 +344,7 @@
           "point": true
         },
         {
+          "id": 16,
           "rotation": 0,
           "visible": true,
           "name": "from_rooms",
@@ -356,6 +357,7 @@
           "point": true
         },
         {
+          "id": 17,
           "rotation": 0,
           "visible": true,
           "name": "rooms",

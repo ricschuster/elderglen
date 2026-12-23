@@ -3,10 +3,9 @@ import { daysLeft, ready, wantText, type Quest } from "../core/quests";
 import type { Intent } from "../core/protocol";
 import type { GameState } from "../core/save";
 import { afterLastSeat } from "../core/yeartwo";
-import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
+import { frame, Menu, TOUCH_ROW_H, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The request board at the general store (note 50), and the list of open
@@ -36,13 +35,11 @@ export class RequestsScene extends Phaser.Scene {
       this.listOnly ? "Open Requests" : "Request Board",
       () => this.close(),
     ).message;
-    this.add.text(
-      48,
-      482,
+    hintLine(
+      this,
       this.listOnly
         ? "Arrows: move   Enter: cancel   Esc: close"
         : "Arrows: move   Enter: accept or hand in   Esc: close",
-      { ...TEXT.body, color: INK.inkSoft },
     );
     this.menu = new Menu(this, {
       x: 24,

@@ -48,8 +48,12 @@ export type Cmd =
       ms?: number;
       /** Story scenes: the camera goes with them. */
       follow?: boolean;
+      /** Story scenes: they leave the stage at the end of the path. */
+      off?: boolean;
     }
-  /** `toward` is a person, or in a story scene a mark or a prop. */
+  /** Story scenes: put a signature hat on, or with no colour take it off. */
+  | { cmd: "hat"; who: string; color?: string }
+  /** `toward` is a person or a side (`up`, `down`, `left`, `right`), or in a story scene a mark or a prop. */
   | { cmd: "face"; who: string; toward: string }
   | { cmd: "pose"; who: string; pose: string }
   | { cmd: "hide"; who: string }
@@ -104,6 +108,8 @@ export type StoryCmd =
       xy?: [number, number];
       dx?: number;
       dy?: number;
+      /** Stands on a counter or a table: raised by this, sorted from its foot. */
+      up?: number;
     }
   /** Move a prop along a path, or straight to a mark or a person. */
   | {
@@ -120,7 +126,15 @@ export type StoryCmd =
       tug?: boolean;
       follow?: boolean;
     }
-  | { cmd: "carry"; who: string; prop: string; dx?: number; dy?: number }
+  /** `head` carries it on their head, whatever their height. */
+  | {
+      cmd: "carry";
+      who: string;
+      prop: string;
+      dx?: number;
+      dy?: number;
+      head?: boolean;
+    }
   | { cmd: "remove"; prop: string }
   /** A prop's own motion. */
   | { cmd: "anim"; prop: string; anim: PropAnim; ms?: number }
@@ -205,6 +219,14 @@ const people = Object.entries(files)
   .map(([, f]) => f);
 
 export const FLAGS: readonly string[] = shared.flags;
+/** The four sides a `face` may name instead of a person. */
+export const SIDES: Readonly<Record<string, readonly [number, number]>> = {
+  up: [0, -1],
+  down: [0, 1],
+  left: [-1, 0],
+  right: [1, 0],
+};
+
 export const EMOTES: readonly string[] = shared.emotes;
 export const LINES: Record<string, string> = Object.assign(
   {},
@@ -229,13 +251,19 @@ export interface HeartEventsSave {
   lastDay: number;
   /** Heart speed set by choices, per person (not read yet). */
   speed: Record<string, number>;
+  /** Unseen event id to the first morning its hearts were reached (`HOLD_DAYS`). Absent when there is none. */
+  ready?: Record<string, number>;
 }
+
+/** How many days an unseen event holds back the person's later ones while it cannot play (note 62, "Order"). */
+export const HOLD_DAYS = 7;
 
 export class HeartEvents {
   private seenOn = new Map<string, number>();
   private flagSet = new Set<string>();
   private last = 0;
   private speeds = new Map<string, number>();
+  private readyOn = new Map<string, number>();
 
   seen(id: string): boolean {
     return this.seenOn.has(id);
@@ -265,7 +293,26 @@ export class HeartEvents {
   /** Mark seen. The first sighting keeps its day. */
   mark(id: string, day: number): void {
     if (!this.seenOn.has(id)) this.seenOn.set(id, day);
+    this.readyOn.delete(id);
     this.last = day;
+  }
+  /** A new morning: note the day for each unseen event whose hearts are now reached. */
+  startDay(
+    day: number,
+    hearts: (villager: string) => number,
+    defs: HeartEvent[] = HEART_EVENTS,
+  ): void {
+    for (const e of defs)
+      if (
+        !this.seenOn.has(e.id) &&
+        !this.readyOn.has(e.id) &&
+        hearts(e.villager) >= e.hearts
+      )
+        this.readyOn.set(e.id, day);
+  }
+  /** Days since the hearts for an unseen event were reached. */
+  waited(id: string, day: number): number {
+    return day - (this.readyOn.get(id) ?? day);
   }
 
   save(): HeartEventsSave {
@@ -274,6 +321,9 @@ export class HeartEvents {
       flags: [...this.flagSet],
       lastDay: this.last,
       speed: Object.fromEntries(this.speeds),
+      ...(this.readyOn.size > 0
+        ? { ready: Object.fromEntries(this.readyOn) }
+        : {}),
     };
   }
 
@@ -281,6 +331,7 @@ export class HeartEvents {
     this.seenOn.clear();
     this.flagSet.clear();
     this.speeds.clear();
+    this.readyOn.clear();
     this.last = 0;
     if (typeof raw !== "object" || raw === null) return;
     const r = raw as Partial<HeartEventsSave>;
@@ -293,6 +344,10 @@ export class HeartEvents {
     if (typeof r.speed === "object" && r.speed !== null)
       for (const [id, s] of Object.entries(r.speed))
         if (typeof s === "number" && Number.isFinite(s)) this.speeds.set(id, s);
+    if (typeof r.ready === "object" && r.ready !== null)
+      for (const [id, d] of Object.entries(r.ready))
+        if (Number.isInteger(d) && !this.seenOn.has(id))
+          this.readyOn.set(id, d);
   }
 }
 
@@ -346,9 +401,31 @@ export function conditionsMet(
 }
 
 /**
+ * Whether an earlier event of the same person holds this one back (note 62, "Order"). An unseen
+ * event of fewer hearts always does on a day it can play. On a day it cannot (it wants rain, say)
+ * it does so only until it has waited `HOLD_DAYS`, so no event is locked out for good.
+ */
+function heldBack(
+  g: GameState,
+  e: HeartEvent,
+  ctx: Pick<TriggerContext, "day" | "weather">,
+  defs: HeartEvent[],
+): boolean {
+  return defs.some(
+    (x) =>
+      x.villager === e.villager &&
+      x.hearts < e.hearts &&
+      !g.heartEvents.seen(x.id) &&
+      (conditionsMet(g, x, ctx) ||
+        g.heartEvents.waited(x.id, ctx.day) < HOLD_DAYS),
+  );
+}
+
+/**
  * The events that start now: the player is in the event's place, it is not
- * seen, its hearts and conditions hold, it is not a festival day, and no event
- * has run today (one a day, note 62). Stable order: data order.
+ * seen, its hearts and conditions hold, no earlier one of the person holds it
+ * back, it is not a festival day, and no event has run today (one a day, note
+ * 62). Stable order: data order.
  */
 export function dueEvents(
   g: GameState,
@@ -362,7 +439,8 @@ export function dueEvents(
       e.place === ctx.place &&
       inWindow(e, ctx.minute) &&
       !g.heartEvents.seen(e.id) &&
-      conditionsMet(g, e, ctx),
+      conditionsMet(g, e, ctx) &&
+      !heldBack(g, e, ctx, defs),
   );
 }
 
@@ -481,8 +559,7 @@ function postGift(
     id: `${e.id}-gift`,
     sender: villagerById(e.villager)?.name ?? e.villager,
     title: "Left behind",
-    // PLACEHOLDER TEXT, no voice sheet yet.
-    body: "PLACEHOLDER TEXT. Your pack was full, so this comes by post.",
+    body: "Your pack was full when I gave you this, so it has come by post instead. It is yours. Mind you find a pocket for it.",
     trigger: { kind: "first-achievement" },
     attachment: { items: [{ id, count }] },
   };
@@ -565,6 +642,7 @@ export function validateScene(
       case "hop":
       case "lift":
       case "carry":
+      case "hat":
         person(c.who, i);
         break;
       case "together":
@@ -574,7 +652,7 @@ export function validateScene(
         break;
       case "face":
         person(c.who, i);
-        if (!story) person(c.toward, i);
+        if (!story && !(c.toward in SIDES)) person(c.toward, i);
         break;
       case "say":
         if (!story || c.who !== "") person(c.who, i);

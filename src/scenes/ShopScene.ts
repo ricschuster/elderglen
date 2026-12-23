@@ -16,9 +16,8 @@ import {
   type ShopStock,
 } from "../core/shopoffers";
 import { nextBackpack, upgradeBackpack } from "../core/upgrades";
-import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
+import { frame, Menu, TOUCH_ROW_H, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The shop screen, drawn over the farm. Buy seeds on the left, sell what the
@@ -98,11 +97,9 @@ export class ShopScene extends Phaser.Scene {
     );
     this.money = money;
     this.message = message;
-    this.add.text(
-      48,
-      478,
+    hintLine(
+      this,
       "Arrows: move   Enter: buy 1 / sell 1   Space: buy 5 / sell all   Esc: close",
-      { ...TEXT.body, color: INK.inkSoft },
     );
     this.buyMenu = new Menu(this, {
       x: 24,

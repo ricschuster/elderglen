@@ -10,6 +10,7 @@ import {
   spans,
   type LorePage,
 } from "../core/lore";
+import { shelvedPieces } from "../core/songs";
 import type { GameState } from "../core/save";
 import { frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
 import { STATE_KEY } from "./state";
@@ -101,6 +102,13 @@ export class LoreScene extends Phaser.Scene {
         buttons: [{ text: "Read", run: () => this.read(pageById(r.id)!) }],
       };
     });
+    // The songs and tales heard are reread from the same shelf (note 144).
+    for (const s of shelvedPieces(this.state))
+      rows.push({
+        label: s.title,
+        detail: "Heard",
+        buttons: [{ text: "Read", run: () => this.read(s) }],
+      });
     this.menu.setRows(rows);
     const found = pagesFound(this.state);
     this.message.setText(

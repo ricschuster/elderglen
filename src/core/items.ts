@@ -79,6 +79,8 @@ export interface ItemDef {
   keep?: boolean;
   /** Energy restored when eaten, at normal quality. Absent if not food. */
   energy?: number;
+  /** The line in the item tip, in place of the standard one. */
+  description?: string;
   /** The dev menu's picker heading. Not used by the game rules. */
   group?: string;
 }
@@ -161,7 +163,13 @@ for (const c of CHESTS)
 
 /** Furniture pieces are items, so they ride in the backpack. They cannot be sold (`10_customisation.md`). */
 for (const f of furnitureData)
-  items.set(f.id, { id: f.id, name: f.name, sellPrice: 0, keep: true });
+  items.set(f.id, {
+    id: f.id,
+    name: f.name,
+    sellPrice: 0,
+    keep: true,
+    ...("description" in f ? { description: f.description } : {}),
+  });
 
 /** Wallpaper and flooring ride in the backpack and cannot be sold (note 10). */
 for (const d of decorData)
@@ -522,6 +530,13 @@ items.set(ELF_LETTER, {
   sellPrice: 0,
   keep: true,
 });
+/** Lane's token, given on the farm after the bridge (note 113). Opens her board in ring 2. */
+items.set("carriers-mark", {
+  id: "carriers-mark",
+  name: "Carrier's mark",
+  sellPrice: 0,
+  keep: true,
+});
 /** The shellfish pot is bought and kept (note 21). Its catches and junk sell as set in `pots.json`. */
 items.set(POT_ITEM, {
   id: POT_ITEM,
@@ -655,6 +670,7 @@ const GROUPS: [string, string[]][] = [
       WARP_TOTEM_BEACH,
       COOP_HEATER,
       ELF_LETTER,
+      "carriers-mark",
       ANIMAL_CATALOGUE,
       lanternFloat.lantern.id,
       lanternFloat.keepsake.id,

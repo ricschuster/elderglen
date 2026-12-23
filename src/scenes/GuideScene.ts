@@ -2,7 +2,14 @@ import Phaser from "phaser";
 import { guideCategories } from "../core/guide";
 import type { GuideCategory, GuideEntry } from "../core/guide";
 import type { GameState } from "../core/save";
-import { closeWindow, frame, Menu, TOUCH_ROW_H, type Row } from "./panel";
+import {
+  closeWindow,
+  frame,
+  Menu,
+  TOUCH_ROW_H,
+  type Row,
+  hintLine,
+} from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
 
@@ -37,10 +44,7 @@ export class GuideScene extends Phaser.Scene {
       wordWrap: { width: 400 },
       lineSpacing: 6,
     });
-    this.hint = this.add.text(24, 500, "", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    this.hint = hintLine(this, "");
     this.menu = new Menu(this, {
       x: 24,
       y: 90,

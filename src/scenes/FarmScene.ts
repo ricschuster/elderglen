@@ -41,8 +41,20 @@ import {
   onFarBank,
   type BridgeState,
 } from "../core/bridge";
+import { isNoteStone, trailSigns } from "../core/ending";
+import { RING_TARGET, ringTile, stewTalk } from "../core/stew";
+import { drawRing } from "./fairy-ring";
+import { NightGate } from "../core/onenight";
+import { tuckIn } from "./bed-cover";
+import { propTexture } from "./story-props";
 import { eventAtTile, placesAt } from "../core/eventrun";
-import { dueStoryScene, noteRooms, STORY_VISIT } from "../core/storyscenes";
+import {
+  dueStoryScene,
+  noteRooms,
+  stageSong,
+  STORY_VISIT,
+} from "../core/storyscenes";
+import { enterPiece, talkPiece, type Piece } from "../core/songs";
 import {
   inPlaceClockHeld,
   ORGANISER,
@@ -72,6 +84,7 @@ import {
   toolbarSize,
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
+import { HALL_ART_MAP } from "../core/hall-art";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
 import { dateOf } from "../core/calendar";
 import {
@@ -187,6 +200,7 @@ import { cabinSpawnTile } from "../core/cabins";
 import {
   bedAt,
   bedPromptAt,
+  type BedPiece,
   cabinOfHome,
   homeHoldsOf,
   homeVisibleTier,
@@ -508,6 +522,9 @@ const WHEEL_STEP = 100;
 
 /** Fade time when the player walks through an exit, in milliseconds. */
 const FADE_MS = 200;
+/** The fades around a night in bed (note 134). */
+const SLEEP_FADE_MS = 450;
+const WAKE_FADE_MS = 600;
 /** Lamps that draw a soft halo at their lit head, with the head's height as a fraction down the picture or pixels from its top (note 129, ruling 2). */
 const HALO_HEADS: Record<string, { top?: number; frac?: number; dx?: number }> =
   {
@@ -761,6 +778,8 @@ export class FarmScene extends Phaser.Scene {
     this.eventTile = "";
     this.registry.set(STORY_VISIT, false);
     this.saidFarBank = false;
+    this.signs = [];
+    this.signsKey = "";
     const wanted = safeSpawn(
       {
         map: resolveMapId(data.map ?? START.map, this.state.farmType),
@@ -793,6 +812,10 @@ export class FarmScene extends Phaser.Scene {
     this.leaving = false;
     this.marching = false;
     this.onBed = undefined;
+    // A restart while in bed (the menu, a save loaded) drops the timer that would have got the farmer up.
+    this.lying = undefined;
+    this.woke = undefined;
+    this.nightGate.open();
     this.animalHerd = undefined;
     this.petActor = undefined;
     this.petBowl = undefined;
@@ -978,7 +1001,12 @@ export class FarmScene extends Phaser.Scene {
       this.map.entries[0] ?? { x: 1, y: 1 };
     // A resumed day puts the player back on the tile they left, if it is open.
     const back = this.restoreTile;
-    if (back && !this.map.isBlocked(back.x, back.y)) spawn = back;
+    if (
+      back &&
+      !this.map.isBlocked(back.x, back.y) &&
+      !isNoteStone(this.mapId, back.x, back.y)
+    )
+      spawn = back;
     // Coming up from below lands on the ladder that was taken down.
     const ladder = this.floorState?.ladder;
     if (this.entryName === "from_below" && ladder) {
@@ -1309,6 +1337,8 @@ export class FarmScene extends Phaser.Scene {
       callback: () => {
         // Time stands still on a festival map, as in Stardew. In a session the host's gate holds it, once every
         // player is in (note 111), whatever map the host stands on.
+        // In bed for the fade: the night is under way, so the day must not run out under it.
+        if (this.lying) return;
         if (
           this.net instanceof HostSession
             ? this.net.world.festival.clockHeld()
@@ -1347,12 +1377,14 @@ export class FarmScene extends Phaser.Scene {
       },
     ) => {
       syncCombatSettings(this);
+      // Back from the night's screens: the next night may end.
+      this.nightGate.open();
       if (this.pendingWake) {
         const w = this.pendingWake;
         this.pendingWake = undefined;
         return this.applyWake(w);
       }
-      if (data?.sleep) return this.endDay();
+      if (data?.sleep) return this.goToSleep();
       if (data?.goto)
         return this.travel(data.goto.map, data.goto.entry, data.goto.at);
       // Slept or passed out away from the farm: the night put the farm's world
@@ -1374,6 +1406,7 @@ export class FarmScene extends Phaser.Scene {
       // A new house tier (the carpenter finished, or the debug menu) means
       // more rooms to draw: reload the house at its door.
       if (this.tier !== this.buildingTier(this.mapId)) {
+        this.woke = undefined;
         const data: SceneData = { map: this.mapId, entry: "door" };
         this.scene.restart(data);
         return;
@@ -1388,6 +1421,7 @@ export class FarmScene extends Phaser.Scene {
         this.scene.restart(data);
         return;
       }
+      if (this.woke) this.getUp(this.woke);
       this.message = "";
       this.render();
       // Fall 2 of year one: the orders board goes up, in any weather.
@@ -1477,10 +1511,17 @@ export class FarmScene extends Phaser.Scene {
       pollFestivalNet(this);
       updateHuntView(this);
     } else updateHunt(this, dt);
-    this.checkHeartEvent();
-    this.checkStoryScene();
-    this.checkWedding();
-    const marching = updateParade(this, dt) || this.petScene;
+    // One scene at a time: a second opened in the same frame would replace the first.
+    if (!this.lying)
+      void (
+        this.checkHeartEvent() ||
+        this.checkStoryScene() ||
+        this.checkWedding()
+      );
+    this.syncTrailSigns();
+    this.syncRing();
+    const marching =
+      updateParade(this, dt) || this.petScene || this.lying !== undefined;
     if (marching) cancelTap(this);
     const parts = updateParts(this);
     const stick = marching ? { x: 0, y: 0 } : this.controls.vector();
@@ -1555,7 +1596,8 @@ export class FarmScene extends Phaser.Scene {
       }
     }
     const riding = this.state.animals.mounted;
-    const depth = sortDepth(this.pos.y);
+    // In bed the farmer lies between the bed's picture and the copy of its cover.
+    const depth = this.lying ? this.lying.depth - 0.02 : sortDepth(this.pos.y);
     this.steed
       .setVisible(riding)
       .setPosition(this.pos.x, this.pos.y)
@@ -1994,7 +2036,24 @@ export class FarmScene extends Phaser.Scene {
       this.render();
       return true;
     }
-    const heldItem = held.kind === "item" ? held.id : undefined;
+    let heldItem = held.kind === "item" ? held.id : undefined;
+    // The stew quest (note 113): Rosmarin takes the dish, so it is not also given as a gift.
+    const stew =
+      this.net instanceof GuestSession
+        ? undefined
+        : stewTalk(this.state, who.id, heldItem);
+    if (stew !== undefined) heldItem = undefined;
+    // A song or a tale comes in place of the day's line, never of a gift (note 144).
+    const piece =
+      this.net || heldItem || stew !== undefined
+        ? undefined
+        : talkPiece(this.state, this.mapId, who.id);
+    if (piece) {
+      meet(this.state, who.id, undefined);
+      this.message = "";
+      this.playPiece(piece);
+      return true;
+    }
     const r = meet(this.state, who.id, heldItem);
     // A guest's talk or gift counts on the host too, against their own friendship (note 53).
     if (this.net instanceof GuestSession)
@@ -2010,11 +2069,12 @@ export class FarmScene extends Phaser.Scene {
       this.message +=
         " A lantern hangs over this seat: hold a gift and give it.";
     // Spoken lines go to the dialogue box (note 124 U5); an empty line stays a HUD notice.
-    if (r.message)
-      this.speak(
-        who.id,
-        r.message + (this.message ? ` ${this.message.trim()}` : ""),
-      );
+    const said = stew ?? r.message;
+    if (said)
+      this.speak(who.id, said, [
+        ...r.notes,
+        ...(this.message ? [this.message.trim()] : []),
+      ]);
     else this.message = this.message.trim();
     if (r.kiss)
       floatText(
@@ -2029,18 +2089,24 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** Open the dialogue box over the paused farm with a villager's line. */
-  private speak(id: string, text: string): void {
+  private speak(id: string, text: string, notes?: readonly string[]): void {
     this.speakLine(
       villagerById(id)?.name ?? "",
       text,
       villagerById(id) ? id : undefined,
+      notes,
     );
   }
 
   /** Open the dialogue box with any speaker: a name, and a portrait where one exists (the pet has none). */
-  speakLine(name: string, text: string, portrait?: string): void {
+  speakLine(
+    name: string,
+    text: string,
+    portrait?: string,
+    notes?: readonly string[],
+  ): void {
     this.message = "";
-    this.scene.launch("dialogue", { name, text, portrait });
+    this.scene.launch("dialogue", { name, text, portrait, notes });
     this.scene.pause();
   }
 
@@ -2655,15 +2721,16 @@ export class FarmScene extends Phaser.Scene {
    * The wedding morning (note 12, 84): once a day, when it is the wedding day
    * the scene starts at once. A festival or a rain day puts it off a day.
    */
-  private checkWedding(): void {
+  private checkWedding(): boolean {
     const g = this.state;
     const day = g.day.clock.day;
-    if (this.weddingDay === day || g.marriage.stage !== "engaged") return;
+    if (this.weddingDay === day || g.marriage.stage !== "engaged") return false;
     this.weddingDay = day;
     const r = weddingMorning(g);
     // A put-off wedding is told in the morning report, with the reason (marriage.putOffWhy).
-    if (r === "go" && g.marriage.spouse)
-      this.open("heart-event", { id: weddingId(g.marriage.spouse) });
+    if (r !== "go" || !g.marriage.spouse) return false;
+    this.open("heart-event", { id: weddingId(g.marriage.spouse) });
+    return true;
   }
 
   /**
@@ -2672,18 +2739,18 @@ export class FarmScene extends Phaser.Scene {
    * tile changes, so an event starts once on entry; the clock moving on inside an area checks
    * again, for a window that opens while the player stands there. A seen event is never due.
    */
-  private checkHeartEvent(): void {
-    if (isFestivalMap(this.mapId) || this.state.animals.mounted) return;
+  private checkHeartEvent(): boolean {
+    if (isFestivalMap(this.mapId) || this.state.animals.mounted) return false;
     const t = tileOf(this.pos, PLAYER, this.map.tileSize);
     const places = placesAt(this.mapId, t.x, t.y);
     // Nothing to offer outside every area; forget it so the next entry counts as one.
     if (places.length === 0) {
       this.eventTile = "";
-      return;
+      return false;
     }
     const minute = this.state.day.clock.minutes;
     const key = `${this.mapId}|${places.join(",")}|${minute}`;
-    if (key === this.eventTile) return;
+    if (key === this.eventTile) return false;
     this.eventTile = key;
     const day = this.state.day.clock.day;
     const event = eventAtTile(this.state, this.mapId, t.x, t.y, {
@@ -2692,39 +2759,98 @@ export class FarmScene extends Phaser.Scene {
       minute,
     });
     if (event) this.open("heart-event", { id: event.id });
+    return !!event;
+  }
+
+  /** Show a song or tale with whoever is here (`core/songs.ts`). */
+  private playPiece(piece: Piece): void {
+    const id = stageSong(piece, this.mapId, {
+      player: tileOf(this.pos, PLAYER, this.map.tileSize),
+      present: this.villagers,
+      open: (x, y) => !this.map.isBlocked(x, y) && !this.map.isWater(x, y),
+    });
+    this.open("heart-event", { id });
   }
 
   /**
    * Story scenes (note 144): note the day a hall room is finished, and start the scene owed on
    * this map. A guest sees none yet (ADR 0020 leaves that to M4).
    */
-  private checkStoryScene(): void {
-    if (this.leaving) return;
-    this.checkFarBank();
-    if (isGuest()) return;
+  private checkStoryScene(): boolean {
+    if (this.leaving) return false;
+    if (this.checkFarBank()) return true;
+    if (isGuest()) return false;
     noteRooms(this.state);
-    if (isFestivalMap(this.mapId)) return;
-    const s = dueStoryScene(
-      this.state,
-      this.mapId,
-      this.registry.get(STORY_VISIT) === true,
-    );
-    if (!s) return;
+    const s = isFestivalMap(this.mapId)
+      ? undefined
+      : dueStoryScene(
+          this.state,
+          this.mapId,
+          this.registry.get(STORY_VISIT) === true,
+        );
+    // A story scene goes before a song or a tale that starts by itself (note 144).
+    if (!s) {
+      const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+      const piece = enterPiece(this.state, this.mapId, here);
+      if (piece) this.playPiece(piece);
+      return !!piece;
+    }
     this.registry.set(STORY_VISIT, true);
     this.open("heart-event", { id: s.id });
+    return true;
+  }
+
+  private ring: Phaser.GameObjects.Image | undefined;
+
+  /** The fairy ring on the farm, once sown (note 113). */
+  private syncRing(): void {
+    const t = ringTile(this.state, this.mapId);
+    if (!t === !this.ring?.active) return;
+    this.ring?.destroy();
+    const { season } = dateOf(this.state.day.clock.day);
+    this.ring = t && drawRing(this, t, this.map.tileSize, season);
+    if (this.ring) this.uiCamera.ignore(this.ring);
   }
 
   private builtBridge: BridgeState = "broken";
+  private signs: Phaser.GameObjects.Image[] = [];
+  private signsKey = "";
+
+  /** The note trail's stone, papers and chalk candle (note 113), redrawn when they change. */
+  private syncTrailSigns(): void {
+    const signs = trailSigns(this.state, this.mapId);
+    const { season } = dateOf(this.state.day.clock.day);
+    const key = JSON.stringify([season, signs]);
+    if (key === this.signsKey) return;
+    this.signsKey = key;
+    for (const s of this.signs) s.destroy();
+    const ts = this.map.tileSize;
+    this.signs = signs.map(({ kind, x, y, lift }) => {
+      const flat = kind !== "notestone";
+      const img = this.add
+        .image(
+          (x + 0.5) * ts,
+          (y + 1) * ts - 2 - (lift ?? 0),
+          propTexture(this, kind, season),
+        )
+        .setOrigin(0.5, 1)
+        // Chalk and paper lie on a wall or a shelf whose picture reaches a row further down.
+        .setDepth(sortDepth((y + 1) * ts + (flat ? 2 : 0)));
+      this.uiCamera.ignore(img);
+      return img;
+    });
+  }
   private saidFarBank = false;
 
   /** Over the bridge the road goes on, and says so once a visit (note 144). */
-  private checkFarBank(): void {
-    if (this.saidFarBank || this.mapId !== BRIDGE_MAP) return;
+  private checkFarBank(): boolean {
+    if (this.saidFarBank || this.mapId !== BRIDGE_MAP) return false;
     const t = tileOf(this.pos, PLAYER, this.map.tileSize);
-    if (!onFarBank(this.mapId, t.x)) return;
+    if (!onFarBank(this.mapId, t.x)) return false;
     this.saidFarBank = true;
     cancelTap(this);
-    this.open("dialogue", { name: "The road", text: FAR_BANK_LINE });
+    this.open("dialogue", { name: "", text: FAR_BANK_LINE });
+    return true;
   }
 
   /** Open a screen over the farm. The farm is paused until it closes. */
@@ -2735,7 +2861,7 @@ export class FarmScene extends Phaser.Scene {
   private doorStamp = "";
 
   private openMenu(tab: string): void {
-    if (this.leaving || this.marching) return;
+    if (this.leaving || this.marching || this.lying) return;
     // A menu that closes on Esc or E resumes the farm in the same key event:
     // do not open it again.
     if (performance.now() - this.resumedAt < 250) return;
@@ -2744,7 +2870,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** The journal window (note 49), on J or its HUD button. */
   private openJournal(): void {
-    if (this.leaving || this.marching) return;
+    if (this.leaving || this.marching || this.lying) return;
     if (performance.now() - this.resumedAt < 250) return;
     this.open("journal");
   }
@@ -3156,7 +3282,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** Use the held tool on the tile the player faces. Services are Action's. */
   use(): void {
-    if (this.leaving || this.marching || this.petScene) return;
+    if (this.leaving || this.marching || this.lying || this.petScene) return;
     if (this.useDoor()) return;
     if (isGuest()) return this.guestUse();
     if (this.state.animals.mounted) {
@@ -3343,7 +3469,7 @@ export class FarmScene extends Phaser.Scene {
    * nothing edible held, does nothing and says nothing.
    */
   action(): void {
-    if (this.leaving || this.marching) return;
+    if (this.leaving || this.marching || this.lying) return;
     if (this.useDoor()) return;
     if (this.getOutOfBed()) return;
     // Action on a bed tile asks the same question as walking onto it (note 134).
@@ -3520,6 +3646,9 @@ export class FarmScene extends Phaser.Scene {
         return this.report(intent.result, true);
       case "eat":
         return this.eatHeld();
+      case "fairy-ring":
+        audio.sfx("door.open");
+        return this.travel(RING_TARGET.map, RING_TARGET.entry);
       case "ride-cart":
         return this.rideCart(intent.id);
       case "sit":
@@ -3674,7 +3803,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** Eat the held item, if it is food. */
   eatHeld(): void {
-    if (this.leaving || this.marching) return;
+    if (this.leaving || this.marching || this.lying) return;
     const held = heldAt(this.state, this.selected);
     const drinking = held.kind === "item" && isDrink(held.id);
     const result =
@@ -3843,9 +3972,71 @@ export class FarmScene extends Phaser.Scene {
     this.onBed = on;
     // Arriving on a bed (a restored position) does not ask.
     if (!on || was !== false) return;
-    if (this.leaving || this.marching || this.inBed || this.scene.isPaused())
+    if (
+      this.leaving ||
+      this.marching ||
+      this.inBed ||
+      this.lying ||
+      this.scene.isPaused()
+    )
       return;
     this.open("bed");
+  }
+
+  /** The cover over the farmer while they lie in a bed (note 134); the controls are held meanwhile. */
+  private lying: Phaser.GameObjects.Image | undefined;
+  /** Lets each night run once, whoever asks. */
+  private readonly nightGate = new NightGate();
+  /** The bed to be seen waking in, once the night's screens are closed. */
+  private woke: BedPiece | undefined;
+
+  /** The bed under the player's feet in a game of one, where the fades show them lying. */
+  private bedUnderFeet(): BedPiece | undefined {
+    if (this.net || !isHouseMap(this.mapId)) return undefined;
+    const t = tileOf(this.pos, PLAYER, this.map.tileSize);
+    return bedAt(this.state, this.mapId, t.x, t.y);
+  }
+
+  /** Lie on the pillow of a bed, under its cover. Returns false for a bed with no picture. */
+  private lieIn(bed: BedPiece): boolean {
+    const tucked = tuckIn(this, bed, this.map.tileSize);
+    if (!tucked) return false;
+    this.uiCamera.ignore(tucked.cover);
+    this.lying = tucked.cover;
+    this.facing = "down";
+    this.pos = tucked.at;
+    return true;
+  }
+
+  private riseFromBed(at: { x: number; y: number }): void {
+    this.lying?.destroy();
+    this.lying = undefined;
+    this.pos = at;
+  }
+
+  /** Yes to "Go to sleep?": the farmer is seen in bed while the light goes, then the day ends. */
+  private goToSleep(): void {
+    if (this.lying) return;
+    const night = this.state.day.clock.day;
+    const bed = this.bedUnderFeet();
+    const stood = { ...this.pos };
+    if (!bed || !this.lieIn(bed)) return void this.endDay(night);
+    this.cameras.main.fadeOut(SLEEP_FADE_MS);
+    this.cameras.main.once("camerafadeoutcomplete", () => {
+      this.riseFromBed(stood);
+      this.cameras.main.resetFX();
+      if (!this.endDay(night)) return;
+      this.woke = bed;
+    });
+  }
+
+  /** The night's screens are closed: the light comes back on the farmer in bed, who then gets up. */
+  private getUp(bed: BedPiece): void {
+    this.woke = undefined;
+    const stood = { ...this.pos };
+    if (!this.lieIn(bed)) return;
+    this.cameras.main.fadeIn(WAKE_FADE_MS);
+    this.time.delayedCall(WAKE_FADE_MS + 300, () => this.riseFromBed(stood));
   }
 
   /** True once this player is in bed in a session, until they get up or the night passes. */
@@ -3885,10 +4076,18 @@ export class FarmScene extends Phaser.Scene {
   /** Energy at the last check, for the tired warnings. */
   private lastEnergy = Infinity;
 
-  endDay(): void {
-    if (this.net instanceof GuestSession) return this.getInBed(this.net);
+  /** End the day of `night`; false when that night has already been run (note 134). */
+  endDay(night = this.state.day.clock.day): boolean {
+    if (this.net instanceof GuestSession) {
+      this.getInBed(this.net);
+      return false;
+    }
     detonateAll(this, true);
-    if (this.net instanceof HostSession) return this.getInBed(this.net);
+    if (this.net instanceof HostSession) {
+      this.getInBed(this.net);
+      return false;
+    }
+    if (!this.nightGate.take(night, this.state.day.clock.day)) return false;
     const g = this.state;
     const farmMap = farmMapOf(g);
     // The bed slept in is held by its anchor tile (note 134); none under the player means a pass-out.
@@ -3907,6 +4106,7 @@ export class FarmScene extends Phaser.Scene {
       ),
       sleptAt,
     );
+    return true;
   }
 
   /** The morning after: redraw, save, and open the report (the steps after sleep()). */
@@ -3994,7 +4194,10 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit,
         drawn: drawnHere("exit", e.id) || this.cabinDrawn(e.id),
-        pictured: pictureLotAt(this.mapId, e.x, e.y + e.h - 1),
+        pictured:
+          pictureLotAt(this.mapId, e.x, e.y + e.h - 1) ||
+          // The hall's door case is its own sign, and the tag would cover its words.
+          (this.mapId === HALL_ART_MAP && e.id === "door"),
       });
     }
     for (const s of this.map.services) {

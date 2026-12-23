@@ -1,3 +1,5 @@
+import { isFarmMap } from "./farmtypes";
+import { ringKeeps } from "./ringspot";
 import furnitureData from "../content/furniture.json";
 import type { Outcome } from "./actions";
 import { HOUSE_LAYOUT, houseTile5, isHouseMap, legacyHouseTile } from "./house";
@@ -21,6 +23,8 @@ import type { GameState } from "./save";
 export interface FurnitureDef {
   id: string;
   name: string;
+  /** A line for the item tip (the heart gifts). Absent: the tip says that it is not for sale. */
+  description?: string;
   /** The carpenter's price, a placeholder. */
   price: number;
   /** Placeholder colour as `#rrggbb`. */
@@ -432,6 +436,7 @@ export function canStand(
       !map.exitAt(t.x, t.y) &&
       !map.entries.some((e) => e.x === t.x && e.y === t.y) &&
       !map.serviceAt(t.x, t.y) &&
+      !(isFarmMap(mapId) && ringKeeps(g, t.x, t.y)) &&
       (id
         ? def?.rug
           ? !g.furniture.rugAt(mapId, t.x, t.y)
@@ -760,7 +765,10 @@ export const styleOfPeople = (p: People): FurnitureStyle =>
 const START_PREFERRED = new Set(["rush-chair", "farmhouse-table", "wool-rug"]);
 
 /** The start piece of a kind in a style's core set: the preferred one, else the first in data order. */
-function startPiece(style: FurnitureStyle, kind: string): string | undefined {
+export function startPiece(
+  style: FurnitureStyle,
+  kind: string,
+): string | undefined {
   // A wall piece belongs to the window slot only (the elf's hanging planter is not the plant).
   const of = coreSet(style).filter(
     (f) => f.kind === kind && !!f.wall === (kind === "window"),

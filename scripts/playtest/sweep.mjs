@@ -17,6 +17,7 @@
 // Results: each finished run is appended to OUT/sweep.jsonl as it completes
 // (a fresh run truncates it). RESUME=1 keeps the file, skips the ids already in
 // it, and merges old and new records into OUT/sweep.json.
+import songs from "../../src/content/songs.json" with { type: "json" };
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -815,6 +816,14 @@ async function runEvent(w, run) {
   // It must not start again: another day, back to the place.
   const dbg2 = await w.p.evaluate(
     () => window.__game.registry.get("state").day.clock.day,
+  );
+  // A song or a tale that starts by itself (note 144) is not this event starting again.
+  await w.p.evaluate(
+    (ids) => {
+      const s = window.__game.registry.get("state");
+      (s.heard ??= {})[s.players.localId] = ids;
+    },
+    songs.pieces.map((p) => p.id),
   );
   await w.p.evaluate((x) => window.farmState(x), {
     day: dbg2 + 1,

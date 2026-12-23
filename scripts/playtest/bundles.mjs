@@ -10,6 +10,7 @@ import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+bot.skipScenes = true;
 await bot.dismissModals();
 
 // ---------- helpers (the same walking and menu moves as play.mjs)
@@ -224,7 +225,8 @@ async function fillBundle(def, bi) {
     finding(
       `${tag}: money reward ${rw.money} but money changed by ${after.money - snapBefore.money}`,
     );
-  if (rw.item) {
+  // The letter to the elves is handed over on the bridge, not in the hall (note 144).
+  if (rw.item && rw.item.id !== "elf-letter") {
     const got =
       bot.count(after, rw.item.id) - bot.count(snapBefore, rw.item.id);
     if (got !== rw.item.count)

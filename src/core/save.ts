@@ -1,4 +1,5 @@
 import { cropById } from "./crops";
+import { giveBedroomBeds } from "./bedroombed";
 import { FARM_STORE, GREENHOUSE_STORE } from "./mapstore";
 import {
   PlacedStore,
@@ -173,6 +174,10 @@ export interface WorldState {
   lore?: LoreFound;
   /** The pages each player has read, by player id. Absent until one is. */
   loreReadBy?: Record<string, string[]>;
+  /** The songs and tales each player has heard (`core/songs.ts`). Absent until one is. */
+  heard?: Record<string, string[]>;
+  /** The last day a song, a tale or the summit played (`core/songs.ts`). */
+  sceneDay?: number;
   /** Gallery reward keys each guest has collected, by player id (note 108 group 5). Absent until a guest collects one. */
   galleryClaimedBy?: Record<string, string[]>;
   /** The tool each guest has at the smithy, by player id (note 108 group 5); the host's is `toolOrder`. */
@@ -503,6 +508,8 @@ interface SaveData {
   galleryPlaced?: Record<string, number>;
   lore?: LoreFound;
   loreReadBy?: Record<string, string[]>;
+  heard?: Record<string, string[]>;
+  sceneDay?: number;
   galleryClaimed?: string[];
   galleryClaimedBy?: Record<string, string[]>;
   toolOrdersBy?: Record<string, ToolOrder>;
@@ -531,6 +538,8 @@ interface SaveData {
   storyRooms?: Record<string, number>;
   storyDay?: number;
   storyLastSeatDay?: number;
+  storyBridgeDay?: number;
+  storyTrail?: Record<string, { step: number; day: number }>;
   /** Absent in saves made before professions existed. */
   professions?: ReturnType<Skills["saveProfessions"]>;
   /** The level 10 professions. Absent in older saves. */
@@ -794,6 +803,14 @@ export function serialize(
           ),
         }
       : {}),
+    ...(g.sceneDay !== undefined ? { sceneDay: g.sceneDay } : {}),
+    ...(g.heard
+      ? {
+          heard: Object.fromEntries(
+            Object.entries(g.heard).map(([k, v]) => [k, [...v]]),
+          ),
+        }
+      : {}),
     ...(g.galleryClaimed?.length
       ? { galleryClaimed: [...g.galleryClaimed] }
       : {}),
@@ -850,6 +867,10 @@ export function serialize(
     ...(g.story.lastSeatDay !== undefined
       ? { storyLastSeatDay: g.story.lastSeatDay }
       : {}),
+    ...(g.story.bridgeDay !== undefined
+      ? { storyBridgeDay: g.story.bridgeDay }
+      : {}),
+    storyTrail: structuredClone(g.story.trail),
     toolTiers: { ...g.toolTiers },
     canWater: g.canWater,
     toolOrder: g.toolOrder ? { ...g.toolOrder } : undefined,
@@ -1195,6 +1216,7 @@ export function deserialize(text: string): GameState | undefined {
   }
   loadGallery(g, raw);
   loadLore(g, raw);
+  loadHeard(g, raw);
   const machineRows = placed ? placed.machines : raw.machines;
   if (Array.isArray(machineRows)) g.machines.load(validMachines(machineRows));
   if (Array.isArray(raw.indoorMachines))
@@ -1472,6 +1494,8 @@ export function deserialize(text: string): GameState | undefined {
     .combat.load(raw.combat, g.players.get(LOCAL_PLAYER).skills);
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
+  // A save already past the first upgrade gets its bedroom bed here, once (note 134).
+  giveBedroomBeds(g);
   return g;
 }
 
@@ -1487,6 +1511,21 @@ function loadStory(g: GameState, raw: Record<string, unknown>): void {
   if (Number.isInteger(raw.storyDay)) g.story.day = raw.storyDay as number;
   if (Number.isInteger(raw.storyLastSeatDay))
     g.story.lastSeatDay = raw.storyLastSeatDay as number;
+  if (Number.isInteger(raw.storyBridgeDay))
+    g.story.bridgeDay = raw.storyBridgeDay as number;
+  if (isObject(raw.storyTrail))
+    for (const [id, t] of Object.entries(raw.storyTrail))
+      if (isObject(t) && Number.isInteger(t.step) && Number.isInteger(t.day))
+        g.story.trail[id] = { step: t.step as number, day: t.day as number };
+}
+
+/** Read the songs and tales heard. */
+function loadHeard(g: GameState, raw: Record<string, unknown>): void {
+  if (Number.isInteger(raw.sceneDay)) g.sceneDay = raw.sceneDay as number;
+  if (!isObject(raw.heard)) return;
+  for (const [by, ids] of Object.entries(raw.heard))
+    if (Array.isArray(ids))
+      (g.heard ??= {})[by] = ids.filter((id) => typeof id === "string");
 }
 
 /** Read the found library pages (note 144). Saves from before have none. */

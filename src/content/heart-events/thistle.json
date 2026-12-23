@@ -1,40 +1,97 @@
 {
   "lines": {
-    "thistle_2_a": "PLACEHOLDER TEXT. Reads under a counter, hides the book.",
-    "thistle_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thistle_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thistle_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thistle_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thistle_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thistle_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "thistle_6_a": "PLACEHOLDER TEXT. Reads a poem aloud to the river.",
-    "thistle_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thistle_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thistle_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thistle_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thistle_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thistle_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "thistle_rain4_a": "PLACEHOLDER TEXT. Reads a rain poem to the player in the inn kitchen and asks which line is best.",
-    "thistle_rain4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thistle_rain4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thistle_rain4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thistle_rain4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thistle_rain4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thistle_rain4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "thistle_8_a": "PLACEHOLDER TEXT. Thistle, scene for 8 hearts. The story comes with the voice sheet.",
-    "thistle_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thistle_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thistle_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thistle_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thistle_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thistle_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "thistle_10_a": "PLACEHOLDER TEXT. Thistle, scene for 10 hearts. The story comes with the voice sheet.",
-    "thistle_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thistle_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thistle_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thistle_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thistle_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thistle_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "thistle_2_01": "'But the widow only said.'",
+    "thistle_2_02": "Oh. Yes. Good morning. No.",
+    "thistle_2_03": "Thistle. What is that you are reading?",
+    "thistle_2_04": "Good morning, Dunmar.",
+    "thistle_2_05": "Good morning.",
+    "thistle_2_06": "It isn't mine. I found it in the back room, under a cushion. I put it back every day, the same way up.",
+    "thistle_2_07": "I shall go and sit down for a quarter of an hour. I have a cushion.",
+    "thistle_2_ans1": "Dunmar, where are the maps?",
+    "thistle_2_ans2": "Dunmar, tell me about the missing book.",
+    "thistle_2_08": "Which maps? Come here, please. There are hill maps and river maps, and there is a map of a pie.",
+    "thistle_2_09": "At last. Come here, please. I have nineteen years of notes.",
+    "thistle_2_10": "That is the first part.",
+    "thistle_2_11": "There are four more parts. But I must sit down.",
+    "thistle_2_12": "Thank you. That was in at page ninety. I can't put it back now. He'd know somebody had stopped there.",
+    "thistle_2_13": "My cushion is warm.",
+    "thistle_2_14": "It's about a goat.",
+    "thistle_2_15": "I said, I'll get my coat.",
+    "thistle_4_01": "'The barn was alight from end to end. And who had the key?'",
+    "thistle_4_02": "You're wet. No. That was the last person.",
+    "thistle_4_03": "It's rice. I'm stirring it.",
+    "thistle_4_04": "'Smoke came in under the door.' Isn't it good? You can almost smell it.",
+    "thistle_4_ans1": "The pan!",
+    "thistle_4_ans2": "Who had the key?",
+    "thistle_4_05": "There isn't a pan in it. It's mostly hay.",
+    "thistle_4_06": "Oh. That pan.",
+    "thistle_4_07": "I've got to turn over.",
+    "thistle_4_08": "I don't like to. It's getting quite warm.",
+    "thistle_4_09": "You got it out.",
+    "thistle_4_10": "I was so worried about the horses.",
+    "thistle_4_11": "It's meant to go yellow. There's a crocus for that. I'd put it in the book, so I'd remember to put it in the rice.",
+    "thistle_4_12": "You'd better have it. The rice is past it.",
+    "thistle_4_13": "It was in his boot. All the time.",
+    "thistle_4_14": "Is something burning?",
+    "thistle_4_15": "The barn.",
+    "thistle_4_16": "They all got out.",
+    "thistle_6_01": "Not yet. Oh, sorry. I was saying it to the river.",
+    "thistle_6_02": "It's gone past talking all day. I thought somebody ought to say something back.",
+    "thistle_6_03": "It's one verse. It was in the lid of the flour bin, folded up, to stop it rattling.",
+    "thistle_6_04": "You'd better come nearer. I only get quieter.",
+    "thistle_6_05": "'They say the river took the bridge,\nThey say she went astray.'",
+    "thistle_6_06": "'We say whatever people say,\nAnd lay the place each day.'",
+    "thistle_6_ans1": "Who is she?",
+    "thistle_6_ans2": "Read me the end again.",
+    "thistle_6_07": "It doesn't say. I've looked on the back.",
+    "thistle_6_08": "It's a sum.",
+    "thistle_6_09": "'And lay the place each day.'",
+    "thistle_6_10": "I like that line. It's got a table in it.",
+    "thistle_6_11": "I brought the stand so that I'd have my hands free. I don't know what I meant to do with them.",
+    "thistle_6_12": "You have it. It holds a place very well.",
+    "thistle_6_13": "Who are you talking to, can't stop, bye!",
+    "thistle_6_14": "The river.",
+    "thistle_6_15": "No. That's all there is.",
+    "thistle_6_16": "I know. I wanted another one, too.",
+    "thistle_8_01": "Yes, do sit down. Oh. You hadn't asked yet.",
+    "thistle_8_02": "There's a book I've read a good many times. The last leaf's gone. It was cut out, with a ruler.",
+    "thistle_8_03": "So it was somebody who minded.",
+    "thistle_8_04": "It stops at 'and from the top of the hill she saw'. Then it's the cover.",
+    "thistle_8_05": "I wrote one.",
+    "thistle_8_ans1": "Read it to me.",
+    "thistle_8_ans2": "Was it hard?",
+    "thistle_8_06": "'And from the top of the hill she saw another hill. And she thought, well.'",
+    "thistle_8_07": "That's as far as it goes. It took me three weeks to get to 'well'.",
+    "thistle_8_08": "It was the only page of it that I hadn't read.",
+    "thistle_8_09": "So I had to go and look.",
+    "thistle_8_10": "It was only to be the one leaf. I've done sixty. It wouldn't stop at the hill.",
+    "thistle_8_11": "They're under the counter. People think it's a book I'm reading.",
+    "thistle_8_12": "This is the blotter. It's got all of it on, back to front. You'd want a mirror. I think I'd like it to be slow.",
+    "thistle_8_13": "I am taking the air. It is adequate.",
+    "thistle_8_14": "What is that you have written?",
+    "thistle_8_15": "An ending.",
+    "thistle_8_16": "To what?",
+    "thistle_8_17": "Something that stopped.",
+    "thistle_8_18": "Does it come home?",
+    "thistle_8_19": "I haven't decided.",
+    "thistle_8_20": "I should let it.",
+    "thistle_8_21": "I'd have to leave the gate open.",
+    "thistle_10_01": "You're late. No. I was early. I've had the page wet for an hour.",
+    "thistle_10_02": "I made it. I sewed the back. There's nothing in it yet.",
+    "thistle_10_03": "There's one line. I put it down before you came. 'Somebody came along the path.'",
+    "thistle_10_04": "Then I had to wait and see.",
+    "thistle_10_ans1": "Will it be a long book?",
+    "thistle_10_ans2": "Will I be in the rest of it?",
+    "thistle_10_05": "There's a blot, just there. I heard your boots, and I jumped.",
+    "thistle_10_06": "I'm leaving it in.",
+    "thistle_10_07": "That's you, there. It's a blot. I heard your boots, and I jumped.",
+    "thistle_10_08": "It's the truest thing on the page.",
+    "thistle_10_09": "Oh, the wind. Would you put your finger there? I've lost my place twice today, from looking up.",
+    "thistle_10_10": "There.",
+    "thistle_10_11": "I've always used my own.",
+    "thistle_10_12": "This was going to be the marker. I shan't want one, if you're stopping there.",
+    "thistle_10_13": "Yes.",
+    "thistle_10_14": "You asked me something. Yes."
   },
   "events": [
     {
@@ -53,63 +110,184 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "thistle",
+          "mark": "at_19_25"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "bk",
+          "kind": "openbook",
+          "at": "centre",
+          "dx": 48,
+          "dy": 80
+        },
+        {
+          "cmd": "carry",
+          "who": "thistle",
+          "prop": "bk",
+          "dx": 0,
+          "dy": -8
         },
         {
           "cmd": "place",
-          "who": "thistle",
-          "mark": "centre"
+          "who": "dunmar",
+          "mark": "at_10_23"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "up"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "at_14_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_15_25",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thistle"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_31_to_19_27_by_14_28_19_28"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_2_a"
+          "line": "thistle_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "pose",
           "who": "thistle",
-          "emote": "smile"
+          "pose": "surprise"
+        },
+        {
+          "cmd": "remove",
+          "prop": "bk"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.close"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_2_b"
+          "line": "thistle_2_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_2_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_2_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_2_05"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_2_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_2_07"
+        },
+        {
+          "cmd": "pose",
+          "who": "thistle",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "thistle_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "thistle_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
-          "who": "thistle",
-          "line": "thistle_2_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "thistle",
-          "speed": 1.5
+          "who": "dunmar",
+          "line": "thistle_2_08"
         },
         {
           "cmd": "jump",
@@ -117,21 +295,132 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
-          "who": "thistle",
-          "line": "thistle_2_r2"
+          "who": "dunmar",
+          "line": "thistle_2_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thistle",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_19_27_to_12_23_by_19_28_14_28_14_24_12_24"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "bk",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": 48,
+          "dy": 80
+        },
+        {
+          "cmd": "carry",
+          "who": "thistle",
+          "prop": "bk",
+          "dx": 0,
+          "dy": -6
+        },
+        {
+          "cmd": "walk",
+          "who": "thistle",
+          "path": "from_19_25_to_19_15_by_19_23_17_23_17_20_19_20",
+          "ms": 90
+        },
+        {
+          "cmd": "hide",
+          "who": "thistle"
+        },
+        {
+          "cmd": "remove",
+          "prop": "bk"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_2_10"
+        },
+        {
+          "cmd": "show",
+          "who": "thistle"
+        },
+        {
+          "cmd": "walk",
+          "who": "thistle",
+          "path": "from_19_15_to_19_25_by_19_20_17_20_17_23_19_23",
+          "ms": 90
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "thistle",
+          "pose": "slump"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_2_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_10_23_to_19_15_by_10_24_16_24_16_20_19_20"
+        },
+        {
+          "cmd": "hide",
+          "who": "dunmar"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_12_23_to_19_27_by_12_24_14_24_14_28_19_28"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_2_c"
+          "line": "thistle_2_12"
         },
         {
           "cmd": "give",
@@ -143,7 +432,69 @@
           "flag": "thistle-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "show",
+          "who": "dunmar"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "from_19_15_to_19_19"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "down"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_17_20",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_2_13"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_2_14"
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_2_15"
         },
         {
           "cmd": "end"
@@ -164,68 +515,173 @@
       },
       "scene": [
         {
+          "cmd": "music",
+          "action": "play",
+          "id": "placeholder-rain-theme"
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "cmd": "put",
+          "prop": "pt",
+          "kind": "pot",
+          "at": "centre",
+          "dx": 144,
+          "dy": -48,
+          "up": 20
         },
         {
           "cmd": "place",
           "who": "thistle",
-          "mark": "centre"
+          "mark": "at_29_17"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "bk",
+          "kind": "openbook",
+          "at": "centre",
+          "dx": 144,
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "thistle",
+          "prop": "bk",
+          "dx": 0,
+          "dy": -8
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "at_20_19"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_28_18",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thistle"
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_20_19_to_27_17_by_25_19_25_17"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_rain4_a"
+          "line": "thistle_4_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
           "who": "thistle",
-          "emote": "smile"
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_rain4_b"
+          "line": "thistle_4_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_4_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_4_04"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "remove",
+          "prop": "pt"
+        },
+        {
+          "cmd": "put",
+          "prop": "pb",
+          "kind": "burnt",
+          "at": "centre",
+          "dx": 144,
+          "dy": -48,
+          "up": 20
+        },
+        {
+          "cmd": "shake",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
-              "line": "thistle_rain4_ans1",
-              "goto": "yes"
+              "line": "thistle_4_ans1",
+              "goto": "one"
             },
             {
-              "line": "thistle_rain4_ans2",
-              "goto": "later"
+              "line": "thistle_4_ans2",
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_rain4_r1"
+          "line": "thistle_4_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
           "who": "thistle",
-          "speed": 1.5
+          "line": "thistle_4_06"
         },
         {
           "cmd": "jump",
@@ -233,21 +689,123 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_rain4_r2"
+          "line": "thistle_4_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_4_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thistle",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_27_17_to_28_17"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "move",
+          "prop": "pb",
+          "to": "at_28_17",
+          "ms": 200
+        },
+        {
+          "cmd": "remove",
+          "prop": "pb"
+        },
+        {
+          "cmd": "put",
+          "prop": "pc",
+          "kind": "burnt",
+          "at": "centre",
+          "dx": 128,
+          "dy": -48,
+          "up": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_rain4_c"
+          "line": "thistle_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_4_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "thistle",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_4_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_4_12"
         },
         {
           "cmd": "give",
@@ -259,7 +817,77 @@
           "flag": "thistle-rain-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.tab"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_22_18"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_22_18_to_26_17_by_25_18_25_17"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "thistle_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_4_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_4_16"
+        },
+        {
+          "cmd": "music",
+          "action": "stop"
         },
         {
           "cmd": "end"
@@ -280,68 +908,181 @@
       },
       "scene": [
         {
+          "cmd": "put",
+          "prop": "sd",
+          "kind": "bookstand",
+          "at": "river_path_centre",
+          "dx": 16,
+          "dy": 32
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "thistle",
+          "mark": "river_path_at_55_39"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "thistle",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_39",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thistle"
+          "cmd": "put",
+          "prop": "v",
+          "kind": "paper",
+          "at": "river_path_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "thistle",
+          "prop": "v",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_42"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_6_a"
+          "line": "thistle_6_01"
         },
         {
-          "cmd": "emote",
-          "who": "thistle",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_6_b"
+          "line": "thistle_6_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_6_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_42_to_54_40"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_6_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_6_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2100
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "thistle_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "thistle_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_6_r1"
+          "line": "thistle_6_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "thistle",
-          "speed": 1.5
+          "line": "thistle_6_08"
         },
         {
           "cmd": "jump",
@@ -349,21 +1090,62 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_6_r2"
+          "line": "thistle_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_6_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thistle",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "up"
+        },
+        {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_6_c"
+          "line": "thistle_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_6_12"
         },
         {
           "cmd": "give",
@@ -374,7 +1156,88 @@
           "flag": "thistle-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "sd"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "linnet",
+          "mark": "river_path_at_52_45"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_52_45_to_52_39",
+          "ms": 80
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "thistle"
+        },
+        {
+          "cmd": "say",
+          "who": "linnet",
+          "line": "thistle_6_13"
+        },
+        {
+          "cmd": "walk",
+          "who": "linnet",
+          "path": "river_path_from_52_39_to_52_32",
+          "ms": 75
+        },
+        {
+          "cmd": "hide",
+          "who": "linnet"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_6_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_6_16"
         },
         {
           "cmd": "end"
@@ -400,63 +1263,148 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "thistle",
+          "mark": "river_path_at_55_39"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "thistle",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_39",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thistle"
+          "cmd": "put",
+          "prop": "v",
+          "kind": "paper",
+          "at": "river_path_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "thistle",
+          "prop": "v",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_41_by_54_42"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_8_a"
+          "line": "thistle_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "thistle",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_41_to_54_40"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_8_b"
+          "line": "thistle_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "thistle_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "thistle_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_8_r1"
+          "line": "thistle_8_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
           "who": "thistle",
-          "speed": 1.5
+          "line": "thistle_8_07"
         },
         {
           "cmd": "jump",
@@ -464,21 +1412,62 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_8_r2"
+          "line": "thistle_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thistle",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "player"
+        },
+        {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_8_c"
+          "line": "thistle_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_12"
         },
         {
           "cmd": "give",
@@ -489,7 +1478,133 @@
           "flag": "thistle-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "dunmar",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "river_path_from_54_45_to_55_41_by_54_43_55_43"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_15"
+        },
+        {
+          "cmd": "pose",
+          "who": "dunmar",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_8_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_17"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2100
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_8_18"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_19"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "dunmar",
+          "line": "thistle_8_20"
+        },
+        {
+          "cmd": "walk",
+          "who": "dunmar",
+          "path": "river_path_from_55_41_to_54_45_by_55_43_54_43"
+        },
+        {
+          "cmd": "hide",
+          "who": "dunmar"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_8_21"
         },
         {
           "cmd": "end"
@@ -515,63 +1630,146 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "thistle",
+          "mark": "river_path_at_55_39"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "thistle",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_54_39",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thistle"
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "bk",
+          "kind": "openbook",
+          "at": "river_path_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "thistle",
+          "prop": "bk",
+          "dx": 0,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_42"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_10_a"
+          "line": "thistle_10_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_42_to_54_40"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
           "who": "thistle",
-          "emote": "smile"
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_10_b"
+          "line": "thistle_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_10_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "thistle_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "thistle_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_10_r1"
+          "line": "thistle_10_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "thistle",
-          "speed": 1.5
+          "line": "thistle_10_06"
         },
         {
           "cmd": "jump",
@@ -579,21 +1777,94 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_10_r2"
+          "line": "thistle_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_10_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thistle",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.scythe"
+        },
+        {
+          "cmd": "pose",
+          "who": "thistle",
+          "pose": "surprise"
+        },
+        {
           "cmd": "say",
           "who": "thistle",
-          "line": "thistle_10_c"
+          "line": "thistle_10_09"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_40_to_54_39"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_10_12"
         },
         {
           "cmd": "give",
@@ -604,7 +1875,44 @@
           "flag": "thistle-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2100
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "thistle",
+          "line": "thistle_10_14"
         },
         {
           "cmd": "end"

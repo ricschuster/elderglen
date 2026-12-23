@@ -1,40 +1,88 @@
 {
   "lines": {
-    "thalwen_2_a": "PLACEHOLDER TEXT. Gazes at the land and asks what a tree is.",
-    "thalwen_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thalwen_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thalwen_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thalwen_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thalwen_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thalwen_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "thalwen_6_a": "PLACEHOLDER TEXT. Shows a sea song, the tide answers.",
-    "thalwen_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thalwen_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thalwen_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thalwen_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thalwen_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thalwen_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "thalwen_4_a": "PLACEHOLDER TEXT. Thalwen, scene for 4 hearts. The story comes with the voice sheet.",
-    "thalwen_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thalwen_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thalwen_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thalwen_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thalwen_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thalwen_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "thalwen_8_a": "PLACEHOLDER TEXT. Thalwen, scene for 8 hearts. The story comes with the voice sheet.",
-    "thalwen_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thalwen_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thalwen_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thalwen_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thalwen_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thalwen_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "thalwen_10_a": "PLACEHOLDER TEXT. Thalwen, scene for 10 hearts. The story comes with the voice sheet.",
-    "thalwen_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "thalwen_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "thalwen_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "thalwen_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "thalwen_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "thalwen_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "thalwen_2_01": "...and you must not feel that you have to answer.",
+    "thalwen_2_02": "Good day. Forgive me, I was speaking with this tree. It is a tree?",
+    "thalwen_2_ans1": "It is an oar.",
+    "thalwen_2_ans2": "It was one, once.",
+    "thalwen_2_03": "An oar. I see.",
+    "thalwen_2_04": "And when will it be a tree?",
+    "thalwen_2_05": "It has retired. How sensible.",
+    "thalwen_2_06": "Then I ought not to keep it standing.",
+    "thalwen_2_07": "I have asked it a number of things. It has been very discreet. Before I go, I should so like to know what they are for.",
+    "thalwen_2_08": "They stand. The wind comes, and they say no to it, all day, quite gently. And they do not go home at night?",
+    "thalwen_2_09": "How do they bear it?",
+    "thalwen_2_10": "I shall try. One should not ask about a thing that one has not tried.",
+    "thalwen_2_11": "I am waiting in the same place.",
+    "thalwen_2_12": "Something has come loose in my left foot. Is that a root?",
+    "thalwen_2_13": "Oh.",
+    "thalwen_2_14": "I have a leaf.",
+    "thalwen_2_15": "Do take that clam. It is from my side. It stands in one place too, but it lies down to do it.",
+    "thalwen_2_16": "You will have to reach. I do not like to move. It has only just sat down.",
+    "thalwen_2_17": "How long does one generally do this for?",
+    "thalwen_4_01": "You are in good time. Dinner is standing up.",
+    "thalwen_4_02": "I have done it all as you do it here. I asked a man on the road. First one lays a cloth over the ground, so that the ground cannot see.",
+    "thalwen_4_03": "Then boots. He was most particular. He said, 'You'd never get that lot up here without boots.'",
+    "thalwen_4_ans1": "We mostly eat from plates.",
+    "thalwen_4_ans2": "I have never had a finer boot.",
+    "thalwen_4_04": "On plates?",
+    "thalwen_4_05": "But then what do you do with your feet?",
+    "thalwen_4_06": "I am so relieved. The left boot is the better one. It has been nearer the fire.",
+    "thalwen_4_07": "That is honey. It was the only thing in the shop that looked like the inside of a shell.",
+    "thalwen_4_08": "It is quite unlike food.",
+    "thalwen_4_09": "I am told that is how one can tell it has been cooked.",
+    "thalwen_4_10": "You must have the way of doing it. Clams, and honey, and a warm boot. I have left out the boot. I expect that you have your own.",
+    "thalwen_4_11": "And then the washing up. I do know this part. It is the part we invented.",
+    "thalwen_4_12": "They come back when they are clean.",
+    "thalwen_4_13": "Were those yours?",
+    "thalwen_6_01": "Good evening. I am so glad. I was about to go, and one ought not to do it with nobody looking.",
+    "thalwen_6_02": "There is a song for leaving. One sings it at the edge, and then one leaves. I have sung it a good many times. I must be doing it wrong.",
+    "thalwen_6_ans1": "Shall I stand with you?",
+    "thalwen_6_ans2": "I would like to hear all of it.",
+    "thalwen_6_03": "Would you? You might stand by me. It sits rather badly on one person.",
+    "thalwen_6_04": "Then I shall be careful. I have a way of stopping in the middle, to see how the kettle is.",
+    "thalwen_6_05": "The tide goes out with what you meant to say.\nThe tide comes in with someone else's day.",
+    "thalwen_6_06": "I left a gate, a pear tree and a wall,\nA name for every gull. I've lost them all.",
+    "thalwen_6_07": "Before I go, before I go,\nI'll sit a while and watch it flow.",
+    "thalwen_6_08": "The ship is sound, the rope is newly spun.\nI've packed the cups. I have unpacked but one.",
+    "thalwen_6_09": "There's something I must do upon this shore,\nAnd I shall know it when it's at the door.",
+    "thalwen_6_10": "Before I go, before I go,\nI'll sit a while and watch it flow.",
+    "thalwen_6_11": "It does not generally do that.",
+    "thalwen_6_12": "It has brought a bowl. It is asking whether we are staying to supper.",
+    "thalwen_6_13": "You had better have it. If I took it I should have to pack it, and then I should have to begin again.",
+    "thalwen_8_01": "How well you come. I am packed. All of it. The lid went down, and it said 'click'.",
+    "thalwen_8_02": "There is one thing in it that I should have liked you to see.",
+    "thalwen_8_ans1": "Then show me.",
+    "thalwen_8_ans2": "What is it?",
+    "thalwen_8_03": "It would only take a moment.",
+    "thalwen_8_04": "It is quite at the bottom.",
+    "thalwen_8_05": "It is a window.",
+    "thalwen_8_06": "Not the glass. The part that moves.",
+    "thalwen_8_07": "It hung in my window, at home. The water came in through it, in the mornings. It used to come in and look at me.",
+    "thalwen_8_08": "If you would hold that end. One has to see it hung.",
+    "thalwen_8_09": "There. It remembers.",
+    "thalwen_8_10": "It was smaller, in the trunk.",
+    "thalwen_8_11": "I do not think that it will go back in. It has had some air.",
+    "thalwen_8_12": "You might take the key. A trunk that will not shut has no use for one. And I should only lose it, on the way.",
+    "thalwen_8_13": "How curious. There is an indoors now.",
+    "thalwen_8_14": "Do knock.",
+    "thalwen_8_15": "Who is it?",
+    "thalwen_10_01": "You are here. I had hoped to be gone, so that you need not see it.",
+    "thalwen_10_02": "The tide is right. The trunk is shut. I have only to drink my tea.",
+    "thalwen_10_03": "There is just the one cup. I am sorry. The other is packed.",
+    "thalwen_10_ans1": "We could share it.",
+    "thalwen_10_ans2": "I will wait while you drink it.",
+    "thalwen_10_04": "Turn about, then. You first.",
+    "thalwen_10_05": "You have left the warm side for me. How did you know which it was?",
+    "thalwen_10_06": "One cannot drink tea with somebody watching. It goes down quite the wrong shape.",
+    "thalwen_10_07": "No. I find that I do not want it by myself.",
+    "thalwen_10_08": "It is at the very bottom. One would have to take out everything.",
+    "thalwen_10_09": "There it is.",
+    "thalwen_10_10": "That is what it was wrapped in. It was to keep it from knocking against the other one. I do not think that I mind if they knock. It would do for your hat.",
+    "thalwen_10_11": "I had a thing to do here. I have looked for it everywhere, and I look up, and it is you, coming along the sand.",
+    "thalwen_10_12": "That is not it, I am sure. But I do always look up.",
+    "thalwen_10_13": "I shall leave tomorrow. Perhaps.",
+    "thalwen_10_14": "It has gone without me.",
+    "thalwen_10_15": "It will be back by supper. It has never once managed to leave."
   },
   "events": [
     {
@@ -55,64 +103,95 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "dunes_entry"
+          "cmd": "put",
+          "prop": "o",
+          "kind": "oar",
+          "at": "dunes_centre",
+          "dy": -16
         },
         {
           "cmd": "place",
           "who": "thalwen",
-          "mark": "dunes_centre"
+          "mark": "dunes_at_8_13"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "dunes_at_5_19"
+        },
+        {
+          "cmd": "pan",
+          "to": "dunes_at_8_13",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thalwen"
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_01"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dunes_from_5_19_to_7_14_by_7_19"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_2_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "thalwen",
-          "emote": "smile"
-        },
-        {
-          "cmd": "say",
-          "who": "thalwen",
-          "line": "thalwen_2_b"
+          "line": "thalwen_2_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "thalwen_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "thalwen_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_2_r1"
+          "line": "thalwen_2_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "thalwen",
-          "speed": 1.5
+          "line": "thalwen_2_04"
         },
         {
           "cmd": "jump",
@@ -120,21 +199,169 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_2_r2"
+          "line": "thalwen_2_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thalwen",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_2_c"
+          "line": "thalwen_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "thalwen",
+          "path": "dunes_from_8_13_to_10_11_by_8_11"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "g",
+          "kind": "gull",
+          "at": "dunes_centre",
+          "dx": 80,
+          "dy": -80
+        },
+        {
+          "cmd": "move",
+          "prop": "g",
+          "to": "dunes_centre",
+          "dx": 16,
+          "dy": -54,
+          "ms": 1300
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dunes_from_7_14_to_8_12_by_7_12"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_15"
         },
         {
           "cmd": "give",
@@ -146,7 +373,44 @@
           "flag": "thalwen-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_2_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
         },
         {
           "cmd": "end"
@@ -172,63 +436,127 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "dunes_entry"
+          "who": "thalwen",
+          "mark": "dunes_at_8_11"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "cl",
+          "kind": "rug",
+          "at": "dunes_centre",
+          "dx": -3,
+          "dy": -8
+        },
+        {
+          "cmd": "put",
+          "prop": "b0",
+          "kind": "clamboot",
+          "at": "dunes_centre",
+          "dx": -12,
+          "dy": -14
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "clamboot",
+          "at": "dunes_centre",
+          "dx": 4,
+          "dy": -14
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "clamboot",
+          "at": "dunes_centre",
+          "dx": 20,
+          "dy": -14
         },
         {
           "cmd": "place",
-          "who": "thalwen",
-          "mark": "dunes_centre"
+          "who": "player",
+          "mark": "dunes_at_5_19"
+        },
+        {
+          "cmd": "pan",
+          "to": "dunes_at_9_13",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thalwen"
+          "cmd": "walk",
+          "who": "player",
+          "path": "dunes_from_5_19_to_7_13_by_7_19_7_14"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_4_a"
+          "line": "thalwen_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "thalwen",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_4_b"
+          "line": "thalwen_4_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_4_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "thalwen_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "thalwen_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_4_r1"
+          "line": "thalwen_4_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "thalwen",
-          "speed": 1.5
+          "line": "thalwen_4_05"
         },
         {
           "cmd": "jump",
@@ -236,21 +564,80 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_4_r2"
+          "line": "thalwen_4_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thalwen",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_4_c"
+          "line": "thalwen_4_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "thalwen",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_4_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_4_09"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_4_10"
         },
         {
           "cmd": "give",
@@ -261,7 +648,153 @@
           "flag": "thalwen-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_4_11"
+        },
+        {
+          "cmd": "remove",
+          "prop": "b0"
+        },
+        {
+          "cmd": "remove",
+          "prop": "b1"
+        },
+        {
+          "cmd": "remove",
+          "prop": "b2"
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "clamboot",
+          "at": "dunes_centre",
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "thalwen",
+          "prop": "b1",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "thalwen",
+          "path": "dunes_from_8_11_to_13_12_by_10_11_13_11"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dunes_from_7_13_to_11_11_by_7_12_7_11"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "remove",
+          "prop": "b1"
+        },
+        {
+          "cmd": "put",
+          "prop": "b0",
+          "kind": "clamboot",
+          "at": "dunes_centre",
+          "dx": 96,
+          "dy": -32
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "move",
+          "prop": "b0",
+          "to": "dunes_centre",
+          "dx": 112,
+          "dy": -16,
+          "ms": 1700
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "clamboot",
+          "at": "dunes_centre",
+          "dx": 96,
+          "dy": -16
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "move",
+          "prop": "b1",
+          "to": "dunes_centre",
+          "dx": 112,
+          "ms": 1300
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "clamboot",
+          "at": "dunes_centre",
+          "dx": 96
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "move",
+          "prop": "b2",
+          "to": "dunes_centre",
+          "dx": 112,
+          "dy": 16,
+          "ms": 900
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_4_13"
         },
         {
           "cmd": "end"
@@ -287,63 +820,78 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "shore_entry"
+          "who": "thalwen",
+          "mark": "shore_at_11_29"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "thalwen",
-          "mark": "shore_centre"
+          "who": "player",
+          "mark": "shore_at_5_36"
+        },
+        {
+          "cmd": "pan",
+          "to": "shore_at_10_30",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thalwen"
+          "cmd": "walk",
+          "who": "player",
+          "path": "shore_from_5_36_to_9_29_by_9_36"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_6_a"
+          "line": "thalwen_6_01"
         },
         {
-          "cmd": "emote",
-          "who": "thalwen",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_6_b"
+          "line": "thalwen_6_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "thalwen_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "thalwen_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_6_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "thalwen",
-          "speed": 1.5
+          "line": "thalwen_6_03"
         },
         {
           "cmd": "jump",
@@ -351,21 +899,242 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_6_r2"
+          "line": "thalwen_6_04"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thalwen",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "shore_from_9_29_to_11_30_by_9_30"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_6_c"
+          "line": "thalwen_6_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_6_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "thalwen",
+          "path": "shore_from_11_29_to_12_29",
+          "ms": 420
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_6_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.reel"
+        },
+        {
+          "cmd": "put",
+          "prop": "td",
+          "kind": "tidesand",
+          "at": "shore_centre",
+          "dx": 2,
+          "dy": 24
+        },
+        {
+          "cmd": "move",
+          "prop": "td",
+          "to": "shore_centre",
+          "dx": 42,
+          "dy": 24,
+          "ms": 3200
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "put",
+          "prop": "bw",
+          "kind": "tidebowl",
+          "at": "shore_centre",
+          "dx": 64
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "move",
+              "prop": "td",
+              "to": "shore_centre",
+              "dx": 2,
+              "dy": 24,
+              "ms": 3000
+            },
+            {
+              "cmd": "move",
+              "prop": "bw",
+              "to": "shore_centre",
+              "dx": 16,
+              "ms": 3000
+            }
+          ]
+        },
+        {
+          "cmd": "remove",
+          "prop": "td"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "bw"
+        },
+        {
+          "cmd": "put",
+          "prop": "bw",
+          "kind": "tidebowl",
+          "at": "shore_centre",
+          "dx": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "bw",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_6_13"
+        },
+        {
+          "cmd": "remove",
+          "prop": "bw"
         },
         {
           "cmd": "give",
@@ -376,7 +1145,36 @@
           "flag": "thalwen-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "thalwen",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2300
         },
         {
           "cmd": "end"
@@ -401,64 +1199,95 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "shore_entry"
+          "cmd": "put",
+          "prop": "tr",
+          "kind": "trunk",
+          "at": "shore_centre",
+          "dx": -48,
+          "dy": -14
         },
         {
           "cmd": "place",
           "who": "thalwen",
-          "mark": "shore_centre"
+          "mark": "shore_at_9_28"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "shore_at_5_36"
+        },
+        {
+          "cmd": "pan",
+          "to": "shore_at_10_30",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thalwen"
+          "cmd": "walk",
+          "who": "player",
+          "path": "shore_from_5_36_to_10_29_by_9_36_9_31_10_31"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_8_a"
+          "line": "thalwen_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "thalwen",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_8_b"
+          "line": "thalwen_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "thalwen_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "thalwen_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_8_r1"
+          "line": "thalwen_8_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "thalwen",
-          "speed": 1.5
+          "line": "thalwen_8_04"
         },
         {
           "cmd": "jump",
@@ -466,21 +1295,210 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_8_r2"
+          "line": "thalwen_8_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_8_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thalwen",
+          "speed": 1.5
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "pose",
+          "who": "thalwen",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "ct",
+          "kind": "curtainbundle",
+          "at": "shore_centre",
+          "dx": -48,
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "thalwen",
+          "prop": "ct",
+          "dx": 0,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_8_c"
+          "line": "thalwen_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "put",
+          "prop": "p1",
+          "kind": "post",
+          "at": "shore_centre",
+          "dx": -16,
+          "dy": -32
+        },
+        {
+          "cmd": "put",
+          "prop": "p2",
+          "kind": "post",
+          "at": "shore_centre",
+          "dx": 16,
+          "dy": -32
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_8_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "shore_from_10_29_to_12_29"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "walk",
+          "who": "thalwen",
+          "path": "shore_from_9_28_to_12_28_by_9_27_12_27"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
+        },
+        {
+          "cmd": "remove",
+          "prop": "ct"
+        },
+        {
+          "cmd": "put",
+          "prop": "cu",
+          "kind": "curtain",
+          "at": "shore_centre",
+          "dy": -29
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "anim",
+          "prop": "cu",
+          "anim": "sway",
+          "ms": 1500
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "shore_from_12_29_to_12_30"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "walk",
+          "who": "thalwen",
+          "path": "shore_from_12_28_to_10_28_by_12_27_10_27"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.close"
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_8_12"
         },
         {
           "cmd": "give",
@@ -491,7 +1509,83 @@
           "flag": "thalwen-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "anim",
+          "prop": "cu",
+          "anim": "sway",
+          "ms": 1500
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "thalwen",
+          "path": "shore_from_10_28_to_12_27_by_10_27"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "shore_from_12_30_to_12_29"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_8_15"
         },
         {
           "cmd": "end"
@@ -516,64 +1610,140 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "shore_entry"
+          "cmd": "put",
+          "prop": "tr",
+          "kind": "trunk",
+          "at": "shore_centre",
+          "dy": -14
+        },
+        {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "seacup",
+          "at": "shore_centre",
+          "dx": -36,
+          "dy": 4
         },
         {
           "cmd": "place",
           "who": "thalwen",
-          "mark": "shore_centre"
+          "mark": "shore_at_10_29"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "shore_at_5_36"
+        },
+        {
+          "cmd": "pan",
+          "to": "shore_at_10_30",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "thalwen"
+          "cmd": "walk",
+          "who": "player",
+          "path": "shore_from_5_36_to_9_31_by_9_36"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_10_a"
+          "line": "thalwen_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "thalwen",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_10_b"
+          "line": "thalwen_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "thalwen_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "thalwen_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "shore_from_9_31_to_9_29"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_10_r1"
+          "line": "thalwen_10_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "drink"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "thalwen",
-          "speed": 1.5
+          "line": "thalwen_10_05"
         },
         {
           "cmd": "jump",
@@ -581,21 +1751,243 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "shore_from_9_31_to_9_29"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_10_r2"
+          "line": "thalwen_10_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_10_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "thalwen",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
           "cmd": "say",
           "who": "thalwen",
-          "line": "thalwen_10_c"
+          "line": "thalwen_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "walk",
+          "who": "thalwen",
+          "path": "shore_from_10_29_to_11_29"
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "pose",
+          "who": "thalwen",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "t0",
+          "kind": "jamjar",
+          "at": "shore_centre",
+          "dx": -16,
+          "dy": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "t1",
+          "kind": "curtainbundle",
+          "at": "shore_centre",
+          "dy": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "t2",
+          "kind": "clamboot",
+          "at": "shore_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "t3",
+          "kind": "paper",
+          "at": "shore_centre",
+          "dx": 4,
+          "dy": 32
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "t4",
+          "kind": "spoon",
+          "at": "shore_centre",
+          "dx": -12,
+          "dy": -32
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "t5",
+          "kind": "bowl",
+          "at": "shore_centre",
+          "dx": 20,
+          "dy": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "seacup",
+          "at": "shore_centre",
+          "dx": -16,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "thalwen",
+          "prop": "c2",
+          "dx": -5,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_10_09"
+        },
+        {
+          "cmd": "walk",
+          "who": "thalwen",
+          "path": "shore_from_11_29_to_10_29"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "left"
+        },
+        {
+          "cmd": "remove",
+          "prop": "c2"
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "seacup",
+          "at": "shore_centre",
+          "dx": -27,
+          "dy": 4
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_10_10"
         },
         {
           "cmd": "give",
@@ -606,7 +1998,98 @@
           "flag": "thalwen-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "thalwen",
+          "pose": "sit"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "emote",
+          "who": "thalwen",
+          "emote": "heart"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "move",
+          "prop": "tr",
+          "to": "shore_centre",
+          "dx": 48,
+          "dy": -14,
+          "ms": 2600
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "thalwen",
+          "line": "thalwen_10_15"
         },
         {
           "cmd": "end"

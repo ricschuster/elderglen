@@ -1,8 +1,16 @@
 import Phaser from "phaser";
 import { ringProgress, valleyPercent } from "../core/completion";
+import { BRIDGE_SCENE, scenePlayed } from "../core/storyscenes";
 import type { CategoryProgress } from "../core/completion";
 import type { GameState } from "../core/save";
-import { closeWindow, frame, Menu, type Row } from "./panel";
+import {
+  closeWindow,
+  frame,
+  Menu,
+  type Row,
+  hintLine,
+  isHosted,
+} from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
 
@@ -31,17 +39,16 @@ export class CollectionsScene extends Phaser.Scene {
 
   create(): void {
     frame(this, "Collections", () => this.close());
-    this.top = this.add.text(24, 58, "", {
+    // On its own the screen has a title first; as a menu tab it has none.
+    const top = isHosted(this) ? 58 : 80;
+    this.top = this.add.text(48, top, "", {
       ...TEXT.body,
       color: INK.gold,
     });
-    this.note = this.add.text(24, 500, "", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    this.note = hintLine(this, "");
     this.menu = new Menu(this, {
       x: 24,
-      y: 90,
+      y: top + 32,
       w: 600,
       title: "Categories",
       visible: 6,
@@ -61,7 +68,10 @@ export class CollectionsScene extends Phaser.Scene {
       `${ring.name} ${ring.percent}%   Valley total ${valleyPercent(rings)}%`,
     );
     this.note.setText(
-      "Arrows: move   Enter: open   Esc: close   The valley total drops when a new ring ships.",
+      // Once the bridge scene has played, the tracker says so (note 63). Not in the percent.
+      scenePlayed(this.state, BRIDGE_SCENE)
+        ? "The road to Evenglade is open."
+        : "Arrows: move   Enter: open   Esc: close   The valley total drops when a new ring ships.",
     );
     if (this.open) {
       const c = this.open;

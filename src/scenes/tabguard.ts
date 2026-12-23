@@ -1,5 +1,5 @@
 import type Phaser from "phaser";
-import { HEARTBEAT_MS, isNativeApp } from "../core/tabguard";
+import { HEARTBEAT_MS, isNativeApp, TAB_LOCK_KEY } from "../core/tabguard";
 import { tabGuard } from "./storage";
 
 /**
@@ -53,6 +53,11 @@ export function installTabGuard(game: Phaser.Game): void {
   window.setInterval(beat, HEARTBEAT_MS);
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) beat();
+  });
+  // The browser tells the other tabs at once when the lock changes hands. The beat alone leaves this tab
+  // seconds (more on a busy machine) in which it could still write a save.
+  window.addEventListener("storage", (e) => {
+    if (e.key === TAB_LOCK_KEY) beat();
   });
   window.addEventListener("pagehide", () => {
     if (!takingOver) tabGuard.release();

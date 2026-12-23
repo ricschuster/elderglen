@@ -313,7 +313,7 @@ guess, not simulated.
     direction from the village to the hall.
 11. **A road news line**, "the lights on the far hills are not fires", reads as a warning in the new light. Suggested: drop it.
 
-Items 1 to 3, 9 and 11 are small data edits, not made here (docs only).
+Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 
 ## Open
 
@@ -342,7 +342,7 @@ Items 1 to 3, 9 and 11 are small data edits, not made here (docs only).
 | `carve-well` | `hearthwell` | (67,68), the well |
 | `carve-lintel` | `hall` | (29,32), the wall beside the door: (27,32) is where the player arrives |
 | `carve-plaque` | `hall` | (24,2), as named |
-| `carve-nail` | `hall` | (11,5), the wall beside the lost and found, which holds (12,6) |
+| `carve-nail` | `hall` | (13,5), the wall right of the window, over the lost and found chest |
 | `carve-mine` | `mine` | (8,2): (9,3) is the stairs |
 | `carve-deep` | `mine-120` | (3,0), the top wall, clear of rocks on every day |
 | `carve-oak` | `secret-woods` | (23,4) |
@@ -353,9 +353,15 @@ Items 1 to 3, 9 and 11 are small data edits, not made here (docs only).
 | `carve-cove` | `cove` | (11,32), the rock that is there |
 | `carve-delta` | `delta` | (38,42), in the water west of the dock |
 
-- **Stand-in art, for the art pass.** A hard rock picture stands for `carve-lintel`, `carve-plaque`, `carve-nail`, `carve-mine`,
-  `carve-deep`, `carve-oak`, `carve-milestone`, `carve-stack`, `carve-footbridge` and `carve-delta`. The chalk candle is a line of
-  text only. `carve-oak`, `carve-milestone` and `carve-stack` stand on open ground and are made solid on load (`src/content/maps.ts`).
+- **Art (note 143 A1, not yet approved by the owner).** All ten carvings are drawn
+  (`art-source/objects/story-carve-*`, packed into `art/story/story-carvings`): the hall's door case with the words cut
+  in its beam, wall slabs, a short peg rail with the bent nail apart, a low flat slab under the oaks, the milestone with
+  its chalk candle, the bridge stones under a tarp, a stone on the old footbridge's pier and a mooring post with its
+  ring. The five out of doors have snow in winter. `picture` in `src/content/inscriptions.json` names each one. The door
+  case is drawn at the hall's way out (`src/scenes/hall-draw.ts`), walked under, with a sill that cuts the wall open;
+  the "Door" name tag is hidden there, and the words are still read at tile (29,32). The deep slab is drawn again over
+  the mine's tint so that it can be found. `carve-oak`, `carve-milestone` and `carve-stack` stand on open ground and
+  are made solid on load (`src/content/maps.ts`).
 
 ### C2: the doorstop and the hall's room scenes (2026-12-22)
 
@@ -370,10 +376,25 @@ Items 1 to 3, 9 and 11 are small data edits, not made here (docs only).
 - **Testing.** Stages `hall-scene-*`, `tests/storyscenes.test.ts`, `scripts/playtest/hall-scenes.mjs`.
 - **Known limit.** The scene marks suit the usual case, one room restored and the great hall still a ruin. The hearth
   scene played after the Last Seat would walk across the mended long table.
-- **Stand-in art, for the art pass.** Every prop is a few rectangles (`src/scenes/story-props.ts`): the doorstop, cheese,
-  crate, broom, jars and shelf, hooks and apron, bar of light, water, fish, chain, river marks, bellows, soot, lamp,
-  fire, wall lamps, ladder, leaves, sketch, pencil, peg rail, hats, plates, spoon, chair, stool and the moving bump in the
-  tablecloth. Kneeling, lying and rubbing are tilts and shakes of the standing sprite.
+- **Art (note 143 A1, not yet approved by the owner).** The props are drawn (`art-source/objects/story-hall-*.py`, one
+  picture per kind, `art/story/story-props`): the crown stone on its side as the doorstop, cheese, crate, broom, jars,
+  shelf, hooks, apron, water, fish, chain, river marks, bellows, soot, fire, ladder, leaves, sketch, pencil, peg rail,
+  hats, plates, spoon, chair, stool and the bump under the cloth. The hand lantern is the ending's, and the wall lamps
+  lit again are the hall's own lamp picture. The bar of light stays a rectangle, being light and no thing. Kneeling,
+  lying and rubbing are tilts and shakes of the standing sprite. The peg rail is a standing rack with two feet.
+
+### A1: the stew, the ring and the heart event props (2026-12-23, note 145)
+
+- **Drawn (note 143 A1, not yet approved by the owner).** The remembrance stew's icon
+  (`art-source/icons-dishes/icon-good-remembrance-stew.png`), the fairy ring with a winter sibling
+  (`story-ring-*.py`, in place of the shapes drawn in code), the props of the heart events that are held or looked at up
+  close (`story-heart-*.py`), and small pictures for the five emotes that showed as words (smile, content, surprise,
+  think, sweat). The climbing tree is the valley's grown oak of the season with one limb to sit on, put together when it
+  is first shown (`src/scenes/story-props.ts`).
+- **Still rectangles.** The patch of soil, the turned earth, the mark on the floor, the groove and the string are thin or
+  flat marks that read well as they are. The bar of light is light. The wall lamp and the hotbar stand for the hall's
+  lamp and the game's own bar. The signature hats of the ending are unchanged.
+- **Not drawn.** The 60 heart gifts, which are a later art job.
 
 ## Story scenes (the engine)
 
@@ -390,3 +411,42 @@ commands, camera, freeze, skip and hidden bystanders.
   the ones the player knows (Old Greencoat, Lane).
 - **For the bridge scene (C3).** Add a data file to the list in `storyscenes.ts`, its trigger beside `dueStoryScene`, and
   its marks on `hearthwell`. A scene with no room needs `room` made optional there. `choose` works as in heart events.
+
+## Built: C3, the ending and the note trail (2026-12-22)
+
+- **Scenes.** `story-scenes/ending.json`: `bridge-scene` (the next sunny day in Hearthwell after the Last Seat scene, not on a
+  festival day) and `stage-3-visit` (on the farm the day after). They give the elf letter and the carrier's mark, both kept.
+- **Trail.** `trail.json` and `core/ending.ts`: the note stone in the Secret Woods at (36,12), three drops and answers (each
+  answer the day after the gift), then the chalk line on the road news board. The inn's drop is at (25,16). The Secret Woods
+  need a steel axe at the log, which a player at the end of ring 1 is taken to have.
+- **Also.** The tracker line, eight stages (`ending-*`, `bridge-scene`, `stage-3-visit`, `trail-*`) and the playtest
+  `scripts/playtest/ending.mjs`, from the last hand-in to the chalk line. While a scene's own stage is on screen the farm
+  under it is not drawn.
+- **Left.** Multiplayer is left out (ADR 0020), so guests get neither scenes nor the letter. The frame time of the bridge
+  scene was only measured headless, in software; try it on a tablet.
+- **Stand-in art.** The signature hats stay rectangles.
+- **Drawn (note 143 A1, not approved by the owner).** The bridge in its three states with winter siblings
+  (`art-source/objects/story-bridge-*.png`), and the handcart, keystone, acorn cap, lamp post, lantern, fence, chalk candle
+  and note stone (`story-<kind>.png`). `scripts/art/export_story.py` packs them into `art/story/`; a prop's picture takes
+  the place of its rectangles when its key `story-prop-<kind>` exists. The bridge has a tablet at (109,60) for its carving.
+  After the first review: the crown stone sits on the arch's crown, the far lamp stands at (119,63),
+  and Toby and Aldreth stand three tiles west, clear of the south pillar.
+
+## Built: C5, songs, tales and the summit (2026-12-22)
+
+- **Data and rules.** `songs.json` holds the six songs and five tales, words as in the texts note; `core/songs.ts` says when
+  each is heard and builds its scene. Each plays once and is reread on the library shelf; the scattered song is one row with
+  `. . .` for each verse not yet heard.
+- **Staging.** A performance is a story scene built where people stand: listeners turn to the singer, a singer lifts on each
+  verse, a teller bows now and then. Tiles are named `@x,y`, so no map needs new marks. _Considered:_ marks on nine maps.
+- **Talk pieces** come in place of the day's line, never in place of a gift.
+- **One scene a day.** A song or tale that starts by itself does not play on a day that has already had a heart event, a
+  story scene (hall, bridge, visit), the summit or another song or tale; a heart event or story scene due at the same
+  moment goes first. Held back, it stays unheard and comes on a later day (Lamplight Evening's waits a year).
+  _Considered:_ one a visit (two scenes back to back after walking out and in).
+- **Heard through a heart event:** `song-stone` (Marl at 6, sung there), and `song-tide` and verse 4 (Thalwen and Thistle at
+  6). Those two events are still placeholder text: whoever writes them puts the verses in.
+- **The summit** is a scene at the hall: everyone along both sides of the Long Table in their usual hats, the camera going
+  to whoever speaks, then the choice of toast. `summit.json` names the villager for each line; the farmstead keeper is Dilly.
+- **Not built:** a hummed tune (no audio), the whole scattered song at the bridge and each Midwinter Feast, and the hats
+  rhyme at the Hat Parade.

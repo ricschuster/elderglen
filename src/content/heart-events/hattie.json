@@ -1,35 +1,81 @@
 {
   "lines": {
-    "hattie_2_a": "PLACEHOLDER TEXT. Rain on the roof and a kettle on. Sit, if you like.",
-    "hattie_2_b": "PLACEHOLDER TEXT. Folk talk more in the rain. I like that.",
-    "hattie_6_a": "PLACEHOLDER TEXT. The kitchen is short staffed, the player carries trays.",
-    "hattie_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "hattie_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "hattie_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "hattie_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "hattie_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "hattie_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "hattie_4_a": "PLACEHOLDER TEXT. Hattie, scene for 4 hearts. The story comes with the voice sheet.",
-    "hattie_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "hattie_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "hattie_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "hattie_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "hattie_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "hattie_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "hattie_8_a": "PLACEHOLDER TEXT. Hattie, scene for 8 hearts. The story comes with the voice sheet.",
-    "hattie_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "hattie_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "hattie_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "hattie_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "hattie_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "hattie_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "hattie_10_a": "PLACEHOLDER TEXT. Hattie, scene for 10 hearts. The story comes with the voice sheet.",
-    "hattie_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "hattie_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "hattie_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "hattie_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "hattie_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "hattie_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "hattie_2_01": "Door! Were you born in a boat? Podge, there's a wet one! Stand there. Drip there.",
+    "hattie_2_02": "Have you eaten? You've not eaten. Boots by the fire. Not you, Podge.",
+    "hattie_2_ans1": "I only came in out of the rain.",
+    "hattie_2_ans2": "Something smells good.",
+    "hattie_2_03": "That's what they all say. That's what an inn is. It's a roof with somebody shouting under it.",
+    "hattie_2_04": "That's the pot. It's been on since my mother's time. We don't look at the bottom.",
+    "hattie_2_05": "Sit where you like. Not there. I'm laying.",
+    "hattie_2_06": "Nine, ten, eleven. There's ten in. I always do that, I always have one over.",
+    "hattie_2_07": "Well! There you are, then. That one's yours. It's been waiting for you all morning, and I never knew who it was.",
+    "hattie_2_08": "Podge! How many have we got now?",
+    "hattie_2_09": "Then who's this one for?",
+    "hattie_4_01": "There you are! Have you eaten? That's mine, don't touch it. That's my supper. I'm sitting down to it.",
+    "hattie_4_02": "Coming! Two minutes. Watch that. Don't let Pim near it.",
+    "hattie_4_03": "Right. Now then. Fork.",
+    "hattie_4_04": "Leave it, Podge, I'll do it!",
+    "hattie_4_ans1": "Sit. I will go next time.",
+    "hattie_4_ans2": "Eat it standing up.",
+    "hattie_4_05": "Do you know where the mop is? Do you know which one's Walter's cup?",
+    "hattie_4_06": "There you are. It takes years, this.",
+    "hattie_4_07": "If I ate standing up I'd never stop. I'd be eating all day. Somebody has to have standards.",
+    "hattie_4_08": "I'll sit down in a minute.",
+    "hattie_4_09": "Evening! Shut that!",
+    "hattie_4_10": "Egg and corn, in butter. You toss the corn till it jumps, and you put the egg in last. Write that down.",
+    "hattie_4_11": "It's better cold, that.",
+    "hattie_4_12": "I suppose. I've never had it the other way.",
+    "hattie_6_01": "You! Two arms! Podge has cut his thumb, it's nothing, he's lying down, and they're all in at once.",
+    "hattie_6_02": "Table by the window. Don't look at the tray. Look at where you're going.",
+    "hattie_6_03": "Other window!",
+    "hattie_6_04": "That's the reeve's. He has it in two halves. Don't ask.",
+    "hattie_6_ans1": "Are there many more?",
+    "hattie_6_ans2": "How did I do?",
+    "hattie_6_05": "There's always more. That's the good thing about them, and it's the bad thing.",
+    "hattie_6_06": "You've put gravy in Walter's beer.",
+    "hattie_6_07": "He's drinking it. He's told them it's a fish he knows.",
+    "hattie_6_08": "Last one. Table seven.",
+    "hattie_6_09": "Six tables, yes. I can count.",
+    "hattie_6_10": "Seven's the back step. It's for whoever carried.",
+    "hattie_6_11": "It's potato and kale, that stew. I'll write it out, so you can have it when you're not running.",
+    "hattie_6_12": "Go on, sit down. Quick, before I see you.",
+    "hattie_8_01": "You've caught me. I like it, this bit. When they're laid and there's nobody in.",
+    "hattie_8_02": "Our first winter, the road shut. Ten weeks. Not one soul came in at that door.",
+    "hattie_8_03": "I laid all six. Every night. Podge cooked, and he never said a word about it.",
+    "hattie_8_04": "We sat at a different one each time. I complained about the service.",
+    "hattie_8_ans1": "Why did you lay all six?",
+    "hattie_8_ans2": "Was the service any good?",
+    "hattie_8_05": "Well, I thought, if I stop, then it's a house.",
+    "hattie_8_06": "It's a big house. You'd hear yourself in it.",
+    "hattie_8_07": "It was awful! The beds were damp, and the woman was always shouting.",
+    "hattie_8_08": "We left ourselves a penny.",
+    "hattie_8_09": "Tenth week, there's a knock. I ran. I'd my hair down and a ladle in my hand.",
+    "hattie_8_10": "It was Hester. She'd come for the ladle. I'd borrowed it.",
+    "hattie_8_11": "I put my arms round her and I couldn't stop. She's told this whole valley everything I ever did. She's never told that.",
+    "hattie_8_12": "That's the card out of the window. It says OPEN. I never turned it round, not one night. You'd best have it. It's paid for.",
+    "hattie_8_13": "That's them all. Now you go out.",
+    "hattie_8_14": "And come in again. Go on. I want to see it done.",
+    "hattie_10_01": "There you are! Have you eaten? Mind, that's hot.",
+    "hattie_10_02": "What are you doing? That's my tray.",
+    "hattie_10_ans1": "Sit down, Hattie.",
+    "hattie_10_ans2": "This is for table seven.",
+    "hattie_10_03": "Me? Where?",
+    "hattie_10_04": "On a chair, love. You'll have seen people do it.",
+    "hattie_10_05": "There isn't a seven.",
+    "hattie_10_06": "There is today.",
+    "hattie_10_07": "She's sitting! Mum's sitting down!",
+    "hattie_10_08": "That fire wants a log.",
+    "hattie_10_09": "It's had one.",
+    "hattie_10_10": "There's a draught.",
+    "hattie_10_11": "It's you. It's you not moving.",
+    "hattie_10_12": "It's hot.",
+    "hattie_10_13": "So that's what it's like.",
+    "hattie_10_14": "It wants salt, Podge.",
+    "hattie_10_15": "Does it?",
+    "hattie_10_16": "No. It doesn't want a thing.",
+    "hattie_10_17": "That's my apron string. You'd better wear it, since you've started.",
+    "hattie_10_18": "Who's doing the tables?",
+    "hattie_10_19": "Three wants bread."
   },
   "events": [
     {
@@ -46,45 +92,342 @@
       },
       "scene": [
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "door"
-        },
-        {
-          "cmd": "place",
-          "who": "hattie",
-          "mark": "counter"
-        },
-        {
           "cmd": "music",
           "action": "play",
           "id": "placeholder-rain-theme"
         },
         {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_13_24"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_27",
+          "ms": 1
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_2_a"
+          "line": "hattie_2_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_10_30"
+        },
+        {
+          "cmd": "put",
+          "prop": "towel",
+          "kind": "apron",
+          "at": "centre",
+          "dx": -112,
+          "dy": 80
+        },
+        {
+          "cmd": "carry",
           "who": "hattie",
-          "emote": "content"
+          "prop": "towel",
+          "dx": 6,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_13_24_to_11_30_by_13_25_13_29_11_29",
+          "ms": 150
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "player"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "towel",
+          "dx": 0,
+          "dy": -19
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "rub"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "rub"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_2_b"
+          "line": "hattie_2_02"
         },
         {
-          "cmd": "setFlag",
-          "flag": "hattie-rain-seen"
+          "cmd": "choose",
+          "answers": [
+            {
+              "line": "hattie_2_ans1",
+              "goto": "one"
+            },
+            {
+              "line": "hattie_2_ans2",
+              "goto": "two"
+            }
+          ]
+        },
+        {
+          "cmd": "label",
+          "name": "one"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_2_03"
+        },
+        {
+          "cmd": "jump",
+          "to": "after"
+        },
+        {
+          "cmd": "label",
+          "name": "two"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_2_04"
+        },
+        {
+          "cmd": "label",
+          "name": "after"
+        },
+        {
+          "cmd": "rise",
+          "who": "hattie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "remove",
+          "prop": "towel"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_23"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "hattie",
+              "path": "from_11_30_to_8_25_by_8_30",
+              "ms": 190
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "from_10_30_to_11_25_by_13_30_13_26_11_26",
+              "ms": 230
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_2_05"
+        },
+        {
+          "cmd": "put",
+          "prop": "p0",
+          "kind": "plate",
+          "at": "centre",
+          "dx": -176,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "put",
+          "prop": "p1",
+          "kind": "plate",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "put",
+          "prop": "p2",
+          "kind": "plate",
+          "at": "centre",
+          "dx": -144,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "put",
+          "prop": "p3",
+          "kind": "plate",
+          "at": "centre",
+          "dx": -128,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 230
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_2_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_2_07"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "soup",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -144,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_8_25_to_5_26_by_8_26"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "p5",
+          "kind": "plate",
+          "at": "centre",
+          "dx": -240,
+          "dy": 144,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_2_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_2_09"
         },
         {
           "cmd": "music",
           "action": "stop"
         },
         {
-          "cmd": "snap"
+          "cmd": "setFlag",
+          "flag": "hattie-rain-seen"
         },
         {
           "cmd": "end"
@@ -107,63 +450,151 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "hattie",
+          "mark": "at_10_17"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "hattie",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_19",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "hattie"
+          "cmd": "put",
+          "prop": "dish",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -160,
+          "dy": -16,
+          "up": 16
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_10_20_by_10_29_13_29_13_20"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_4_a"
+          "line": "hattie_4_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "face",
           "who": "hattie",
-          "emote": "smile"
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_4_b"
+          "line": "hattie_4_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_10_17_to_4_17",
+          "ms": 130
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_4_17_to_10_17",
+          "ms": 130
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_4_03"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_4_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_10_17_to_20_21_by_13_17_13_21",
+          "ms": 110
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_20_21_to_10_17_by_13_21_13_17",
+          "ms": 110
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "hattie_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "hattie_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_4_r1"
+          "line": "hattie_4_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "hattie",
-          "speed": 1.5
+          "line": "hattie_4_06"
         },
         {
           "cmd": "jump",
@@ -171,21 +602,91 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_4_r2"
+          "line": "hattie_4_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_4_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "hattie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_4_c"
+          "line": "hattie_4_09"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_10_17_to_11_29_by_13_17_13_29",
+          "ms": 120
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "fade",
+          "to": "black"
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_10_17"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "fade",
+          "to": "clear"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "slump"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_4_10"
         },
         {
           "cmd": "give",
@@ -196,7 +697,27 @@
           "flag": "hattie-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_4_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_4_12"
         },
         {
           "cmd": "end"
@@ -219,63 +740,206 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "hattie",
+          "mark": "at_12_17"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "hattie",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_21",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "hattie"
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_13_20_by_10_29_13_29"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_6_a"
+          "line": "hattie_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "hattie",
-          "emote": "smile"
+          "path": "from_12_17_to_13_19_by_13_17"
+        },
+        {
+          "cmd": "put",
+          "prop": "t1",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -112
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "t1",
+          "dx": 0,
+          "dy": -9
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_6_b"
+          "line": "hattie_6_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_13_20_to_8_23_by_13_21_8_21",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_6_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_23_to_14_23_by_8_25_14_25",
+          "ms": 130
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "put",
+          "prop": "t1",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -80,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_14_23_to_13_20_by_14_21_13_21",
+          "ms": 130
+        },
+        {
+          "cmd": "put",
+          "prop": "t2",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -112
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "t2",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_6_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_13_20_to_8_26_by_13_26",
+          "ms": 130
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_26_to_8_27"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "put",
+          "prop": "t2",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -176,
+          "dy": 144,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_27_to_13_20_by_8_26_13_26",
+          "ms": 130
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "hattie_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "hattie_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_6_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "hattie",
-          "speed": 1.5
+          "line": "hattie_6_05"
         },
         {
           "cmd": "jump",
@@ -283,21 +947,102 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_6_r2"
+          "line": "hattie_6_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_6_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "hattie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "put",
+          "prop": "t3",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -112
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "t3",
+          "dx": 0,
+          "dy": -9
+        },
+        {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_6_c"
+          "line": "hattie_6_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_13_20_to_7_26_by_13_26",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_26_to_13_20_by_13_26",
+          "ms": 170
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_6_10"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_6_11"
         },
         {
           "cmd": "give",
@@ -308,7 +1053,18 @@
           "flag": "hattie-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_13_19_to_14_19"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_6_12"
         },
         {
           "cmd": "end"
@@ -331,63 +1087,142 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "hattie",
+          "mark": "at_8_25"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "hattie",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_23",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "hattie"
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "p0",
+          "kind": "plate",
+          "at": "centre",
+          "dx": -176,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_13_25_by_10_29_13_29"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_8_a"
+          "line": "hattie_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "hattie",
-          "emote": "smile"
+          "path": "from_8_25_to_11_25_by_8_26_11_26"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "p1",
+          "kind": "plate",
+          "at": "centre",
+          "dx": -144,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_8_b"
+          "line": "hattie_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_8_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "hattie_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "hattie_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_8_r1"
+          "line": "hattie_8_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "hattie",
-          "speed": 1.5
+          "line": "hattie_8_06"
         },
         {
           "cmd": "jump",
@@ -395,21 +1230,67 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_8_r2"
+          "line": "hattie_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_8_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "hattie",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_8_c"
+          "line": "hattie_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_11_25_to_12_25"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_8_12"
         },
         {
           "cmd": "give",
@@ -420,7 +1301,54 @@
           "flag": "hattie-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_12_25_to_14_25_by_12_26_14_26"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "right"
+        },
+        {
+          "cmd": "put",
+          "prop": "p2",
+          "kind": "plate",
+          "at": "centre",
+          "dx": -80,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_8_14"
         },
         {
           "cmd": "end"
@@ -443,63 +1371,134 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "hattie",
+          "mark": "at_13_25"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "hattie",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_23",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "hattie"
+          "cmd": "place",
+          "who": "podge",
+          "mark": "at_8_20"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "pim",
+          "mark": "at_19_25"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "t",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -112,
+          "dy": 96
+        },
+        {
+          "cmd": "carry",
+          "who": "hattie",
+          "prop": "t",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_13_27_by_10_29_13_29"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_10_a"
+          "line": "hattie_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "hattie",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_13_27_to_13_26"
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "t",
+          "dx": 0,
+          "dy": -9
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_10_b"
+          "line": "hattie_10_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "hattie_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "hattie_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_10_r1"
+          "line": "hattie_10_03"
         },
         {
-          "cmd": "rise",
-          "who": "hattie",
-          "speed": 1.5
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "hattie_10_04"
         },
         {
           "cmd": "jump",
@@ -507,21 +1506,201 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_10_r2"
+          "line": "hattie_10_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "hattie_10_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "hattie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_13_25_to_14_24_by_14_25"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "put",
+          "prop": "ch",
+          "kind": "chair",
+          "at": "centre",
+          "dx": -96,
+          "dy": 80
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "hattie_10_07"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "surprise"
+        },
+        {
           "cmd": "say",
           "who": "hattie",
-          "line": "hattie_10_c"
+          "line": "hattie_10_08"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "hattie_10_09"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "sit"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_10_10"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "hattie_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_13_26_to_13_24"
+        },
+        {
+          "cmd": "put",
+          "prop": "t",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -99,
+          "dy": 72
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_13_24_to_13_26"
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "from_8_20_to_13_21_by_13_20",
+          "ms": 260
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "podge"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "hattie_10_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_10_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_10_17"
         },
         {
           "cmd": "give",
@@ -532,7 +1711,41 @@
           "flag": "hattie-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_10_18"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "player"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "hattie_10_19"
         },
         {
           "cmd": "end"

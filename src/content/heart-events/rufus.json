@@ -1,40 +1,77 @@
 {
   "lines": {
-    "rufus_2_a": "PLACEHOLDER TEXT. Whittles a bird and asks which it is.",
-    "rufus_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rufus_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rufus_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rufus_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rufus_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rufus_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rufus_6_a": "PLACEHOLDER TEXT. Fishing, tells where he caught nothing.",
-    "rufus_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rufus_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rufus_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rufus_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rufus_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rufus_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rufus_4_a": "PLACEHOLDER TEXT. Rufus, scene for 4 hearts. The story comes with the voice sheet.",
-    "rufus_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rufus_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rufus_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rufus_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rufus_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rufus_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rufus_8_a": "PLACEHOLDER TEXT. Rufus, scene for 8 hearts. The story comes with the voice sheet.",
-    "rufus_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rufus_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rufus_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rufus_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rufus_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rufus_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rufus_10_a": "PLACEHOLDER TEXT. Rufus, scene for 10 hearts. The story comes with the voice sheet.",
-    "rufus_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rufus_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rufus_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rufus_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rufus_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rufus_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "rufus_2_01": "You're just in time! Which bird is it? Everybody gets one guess.",
+    "rufus_2_ans1": "Is it a duck?",
+    "rufus_2_ans2": "Is it a hen?",
+    "rufus_2_02": "A duck! No. It's an owl.",
+    "rufus_2_03": "It's an owl that's seen a duck.",
+    "rufus_2_04": "A hen! It's got a look of a hen, I'll give you that. It's a heron.",
+    "rufus_2_05": "The legs came off.",
+    "rufus_2_06": "Cordelia said a boot. Hester said was it her, and was she sitting down. Wren says they're potatoes.",
+    "rufus_2_07": "That one's a hawk. That's not his hat, that's him being fierce.",
+    "rufus_2_08": "And that one was a spoon.",
+    "rufus_2_09": "There's a story in every plank. You take off everything that's not the bird. I generally take off a bit of the bird.",
+    "rufus_2_10": "He won't eat his corn. You have it.",
+    "rufus_2_11": "Hear that? Outside! He's answering!",
+    "rufus_2_12": "He says it's a boot.",
+    "rufus_4_01": "You're in luck. That's a pie. That's my own pie, that is. Mind the peg.",
+    "rufus_4_ans1": "Why is there a peg in it?",
+    "rufus_4_ans2": "Shall I cut it?",
+    "rufus_4_02": "That's oak. You don't eat the oak.",
+    "rufus_4_03": "That's what holds the lid down. It's a proper joint, that. It'd carry a floor.",
+    "rufus_4_04": "With a KNIFE?",
+    "rufus_4_05": "No, no. You want the small saw.",
+    "rufus_4_06": "She's a good firm crust. Corn, and milk, and you leave it till it knocks.",
+    "rufus_4_07": "Hear it? That's done. That's been done since Tuesday.",
+    "rufus_4_08": "I'll write it out for you. I'll draw it. It's easier drawn.",
+    "rufus_4_09": "Did he tell you about the peg?",
+    "rufus_4_10": "I told them about the peg.",
+    "rufus_4_11": "The thing about the peg is, you never, ever pull it.",
+    "rufus_4_12": "That was the peg.",
+    "rufus_6_01": "Sit down! Sit down. You've not missed anything. There's nothing here at all.",
+    "rufus_6_02": "I've caught nothing just there. I caught nothing under that bank, it was that long, you should have seen it.",
+    "rufus_6_03": "My dad caught nothing in this river for forty years. He showed me all his places.",
+    "rufus_6_ans1": "What bait do you use?",
+    "rufus_6_ans2": "Have you tried the other side?",
+    "rufus_6_04": "Bait! No, no.",
+    "rufus_6_05": "Then they'd come.",
+    "rufus_6_06": "The far side? That's a different nothing altogether.",
+    "rufus_6_07": "I'm saving that for when I retire.",
+    "rufus_6_08": "You see? You can't get that indoors. There's always somebody wants a shelf.",
+    "rufus_6_09": "What's that? Don't pull it! DON'T pull it!",
+    "rufus_6_10": "Let go! He wants his dinner, same as us. Go on, off you go! Sorry!",
+    "rufus_6_11": "That's Walter's bait, that was still on the hook. It works! You have it. Get it out of my house.",
+    "rufus_6_12": "Now, where was I? Nothing.",
+    "rufus_8_01": "I'll tell you one. I don't tell this one. It hasn't got a joke in it.",
+    "rufus_8_02": "I'd gone up to bed, and I'd left my hat in the shop. So down I go. And there's the lamp lit.",
+    "rufus_8_03": "And there's Tilda. She's got my chair up on the bench with its feet in the air, and she's taking the leg out.",
+    "rufus_8_ans1": "What did you do?",
+    "rufus_8_ans2": "Were you cross?",
+    "rufus_8_04": "I stood in the yard with no hat on.",
+    "rufus_8_05": "It was raining, a bit.",
+    "rufus_8_06": "I was, as far as the pump.",
+    "rufus_8_07": "Then I'd nowhere else to walk to, so I looked in again.",
+    "rufus_8_08": "She had her tongue out. She does that when a thing's going right. She did it over, and she put it in, and she patted it. Like a horse.",
+    "rufus_8_09": "Then she stood it back just where I'd had it. A bit crooked. So I'd not know.",
+    "rufus_8_10": "So I went up without the hat.",
+    "rufus_8_11": "Sixteen years, that is. I got good at joints about ten years back.",
+    "rufus_8_12": "I've had to put the bad ones in on purpose.",
+    "rufus_8_13": "Well, she'd have nothing to come down for.",
+    "rufus_8_14": "That's the first one she took out. She threw it on the fire, and I went and got it off. You look after it. I can't have it lying about.",
+    "rufus_8_15": "You'll not say? She'd only start getting her sleep.",
+    "rufus_10_01": "Don't guess.",
+    "rufus_10_02": "I've done one. Nobody's seen it. I've had it in my hat all morning. Don't guess, that's all. I don't know what I'd do.",
+    "rufus_10_ans1": "It is a wren.",
+    "rufus_10_ans2": "You do not have to tell me.",
+    "rufus_10_03": "Yes.",
+    "rufus_10_04": "It is, isn't it?",
+    "rufus_10_05": "No?",
+    "rufus_10_06": "No. I don't, do I?",
+    "rufus_10_07": "I wasn't even trying. I was talking to Tilda about the gutter, and I looked down, and she was looking at me.",
+    "rufus_10_08": "When our girl came she was that big, and she was furious. I said, 'That's a wren.' It's the only one I ever got in one go.",
+    "rufus_10_09": "This was round the first knife I had. Put it on your hat. You always had a good guess, and you were always wrong.",
+    "rufus_10_10": "Dad, Mum wants the small saw. What's that? Is it another duck?",
+    "rufus_10_11": "That's me."
   },
   "events": [
     {
@@ -53,63 +90,136 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "rufus",
+          "mark": "at_20_25"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "rufus",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_6_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_20_26",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rufus"
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "rub"
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "bird",
+          "at": "centre",
+          "dx": 144,
+          "dy": 128,
+          "up": 14
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "bird",
+          "at": "centre",
+          "dx": 184,
+          "dy": 128,
+          "up": 14
+        },
+        {
+          "cmd": "put",
+          "prop": "b3",
+          "kind": "bird",
+          "at": "centre",
+          "dx": 160,
+          "dy": 144
+        },
+        {
+          "cmd": "carry",
+          "who": "rufus",
+          "prop": "b3",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_6_31_to_20_26_by_6_26_15_26",
+          "ms": 150
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_2_a"
+          "line": "rufus_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "rufus",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_20_26_to_21_25_by_21_26"
         },
         {
-          "cmd": "say",
-          "who": "rufus",
-          "line": "rufus_2_b"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rufus_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rufus_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "laugh"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_2_r1"
+          "line": "rufus_2_02"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "rufus",
-          "speed": 1.5
+          "line": "rufus_2_03"
         },
         {
           "cmd": "jump",
@@ -117,21 +227,82 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "laugh"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_2_r2"
+          "line": "rufus_2_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_2_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rufus",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_2_c"
+          "line": "rufus_2_06"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_2_08"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_2_10"
         },
         {
           "cmd": "give",
@@ -143,7 +314,64 @@
           "flag": "rufus-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "rufus",
+          "path": "from_20_25_to_18_26_by_20_26"
+        },
+        {
+          "cmd": "put",
+          "prop": "b3",
+          "kind": "bird",
+          "at": "centre",
+          "dx": 112,
+          "dy": 160
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_2_12"
         },
         {
           "cmd": "end"
@@ -166,63 +394,95 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "rufus",
+          "mark": "at_20_25"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "rufus",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_6_31"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_20_26",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rufus"
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "tb",
+          "kind": "crate",
+          "at": "centre",
+          "dx": 160,
+          "dy": 160
+        },
+        {
+          "cmd": "put",
+          "prop": "pie",
+          "kind": "cheese",
+          "at": "centre",
+          "dx": 160,
+          "dy": 160,
+          "up": 10
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_6_31_to_18_26_by_6_26_15_26",
+          "ms": 150
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_4_a"
+          "line": "rufus_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "rufus",
-          "emote": "smile"
-        },
-        {
-          "cmd": "say",
-          "who": "rufus",
-          "line": "rufus_4_b"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rufus_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rufus_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_4_r1"
+          "line": "rufus_4_02"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "rufus",
-          "speed": 1.5
+          "line": "rufus_4_03"
         },
         {
           "cmd": "jump",
@@ -230,21 +490,100 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_4_r2"
+          "line": "rufus_4_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_4_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rufus",
+          "speed": 1.5
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.axe"
+        },
+        {
+          "cmd": "shake",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.axe"
+        },
+        {
+          "cmd": "shake",
+          "ms": 100
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_4_c"
+          "line": "rufus_4_06"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_4_07"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_4_08"
         },
         {
           "cmd": "give",
@@ -255,7 +594,126 @@
           "flag": "rufus-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "tilda",
+          "mark": "at_14_26"
+        },
+        {
+          "cmd": "walk",
+          "who": "tilda",
+          "path": "from_14_26_to_23_27_by_16_26_16_27"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "rufus_4_09"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_4_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_4_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_18_26_to_19_26"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 350
+        },
+        {
+          "cmd": "remove",
+          "prop": "pie"
+        },
+        {
+          "cmd": "put",
+          "prop": "p1",
+          "kind": "cheese",
+          "at": "centre",
+          "dx": 180,
+          "dy": 176
+        },
+        {
+          "cmd": "put",
+          "prop": "p2",
+          "kind": "plate",
+          "at": "centre",
+          "dx": 128,
+          "dy": 176
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "rufus_4_12"
         },
         {
           "cmd": "end"
@@ -278,63 +736,103 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "rufus",
+          "mark": "river_path_at_55_40"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "rufus",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_55_40",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rufus"
+          "cmd": "put",
+          "prop": "rd",
+          "kind": "rod",
+          "at": "river_path_centre",
+          "dx": 16,
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "rufus",
+          "prop": "rd",
+          "dx": 11,
+          "dy": -6
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_55_42_by_54_42"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_6_a"
+          "line": "rufus_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "face",
           "who": "rufus",
-          "emote": "smile"
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_6_b"
+          "line": "rufus_6_02"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_6_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rufus_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rufus_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_6_r1"
+          "line": "rufus_6_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "rufus",
-          "speed": 1.5
+          "line": "rufus_6_05"
         },
         {
           "cmd": "jump",
@@ -342,21 +840,150 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_6_r2"
+          "line": "rufus_6_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_6_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rufus",
+          "speed": 1.5
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "sit"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_6_c"
+          "line": "rufus_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.bite"
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_6_09"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.reel"
+        },
+        {
+          "cmd": "shake",
+          "ms": 120
+        },
+        {
+          "cmd": "put",
+          "prop": "f",
+          "kind": "fish",
+          "at": "river_path_centre",
+          "dx": 48,
+          "dy": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_6_10"
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "remove",
+          "prop": "f"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_6_11"
         },
         {
           "cmd": "give",
@@ -368,7 +995,27 @@
           "flag": "rufus-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_6_12"
         },
         {
           "cmd": "end"
@@ -391,63 +1038,105 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "rufus",
+          "mark": "river_path_at_55_40"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "rufus",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_55_40",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rufus"
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "sit"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_55_42_by_54_42"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_8_a"
+          "line": "rufus_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "rufus",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_8_b"
+          "line": "rufus_8_02"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rufus_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rufus_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_8_r1"
+          "line": "rufus_8_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "rufus",
-          "speed": 1.5
+          "line": "rufus_8_05"
         },
         {
           "cmd": "jump",
@@ -455,21 +1144,94 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_8_r2"
+          "line": "rufus_8_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_8_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rufus",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_8_c"
+          "line": "rufus_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_8_14"
         },
         {
           "cmd": "give",
@@ -480,7 +1242,27 @@
           "flag": "rufus-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "rufus",
+          "path": "river_path_from_55_40_to_54_43_by_54_40"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_8_15"
         },
         {
           "cmd": "end"
@@ -503,63 +1285,123 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "rufus",
+          "mark": "river_path_at_55_40"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "right"
         },
         {
           "cmd": "place",
-          "who": "rufus",
-          "mark": "river_path_centre"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_55_40",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rufus"
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_40_by_54_42"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_10_a"
+          "line": "rufus_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "rufus",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_10_b"
+          "line": "rufus_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "w",
+          "kind": "wrenbird",
+          "at": "river_path_centre",
+          "dx": 16,
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "rufus",
+          "prop": "w",
+          "dx": -6,
+          "dy": -8
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2100
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rufus_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rufus_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_10_r1"
+          "line": "rufus_10_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "rufus",
-          "speed": 1.5
+          "line": "rufus_10_04"
         },
         {
           "cmd": "jump",
@@ -567,21 +1409,53 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_10_r2"
+          "line": "rufus_10_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_10_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rufus",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "rufus",
-          "line": "rufus_10_c"
+          "line": "rufus_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "rufus_10_09"
         },
         {
           "cmd": "give",
@@ -592,7 +1466,63 @@
           "flag": "rufus-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "wren",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "walk",
+          "who": "wren",
+          "path": "river_path_from_54_45_to_55_41_by_54_42_55_42",
+          "ms": 170
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "rufus_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "wren"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "w",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "wren",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "rufus_10_11"
         },
         {
           "cmd": "end"

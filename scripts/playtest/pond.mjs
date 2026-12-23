@@ -15,6 +15,7 @@ import {
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+bot.skipScenes = true;
 const expect = (what, got, want) => {
   const ok = JSON.stringify(got) === JSON.stringify(want);
   log(`${ok ? "ok  " : "FAIL"} ${what}: ${JSON.stringify(got)}`);

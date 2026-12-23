@@ -11,10 +11,13 @@ import {
   sleepMs,
   finding,
   findings,
+  waitTitle,
 } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
+// Listen from the start: the first file chooser is missed when the listener is added right before the click.
+p.on("filechooser", () => {});
 const keys = () =>
   p.evaluate(() =>
     Object.keys(localStorage)
@@ -54,7 +57,7 @@ await sleepMs(3000);
 const mid = await st();
 const spot = await bot.dbg();
 await p.reload();
-await sleepMs(2000);
+await waitTitle(p);
 let sc = await scenes();
 log("after reload scenes", sc);
 await bot.shot("save-title");
@@ -80,7 +83,7 @@ if (spot.tile.x !== spotAfter.x || spot.tile.y !== spotAfter.y)
 
 // 4. Restart this day returns to the morning record.
 await p.reload();
-await sleepMs(2000);
+await waitTitle(p);
 await p.mouse.click(745, 142);
 await sleepMs(300);
 await p.mouse.click(745, 142);
@@ -102,7 +105,7 @@ log(
 
 // 6. Export from Options, then Import the file into the first empty slot.
 await p.reload();
-await sleepMs(2000);
+await waitTitle(p);
 await p.keyboard.press("KeyO");
 await sleepMs(800);
 await bot.shot("save-options");

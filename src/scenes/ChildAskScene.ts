@@ -11,7 +11,7 @@ import { STATE_KEY } from "./state";
  * The spouse's question after the player goes to bed (note 12, slice 5): would
  * you like a child, yes or not now. Never pressed: either answer is fine and
  * "not now" only waits a few days. Shown before the morning report, which it
- * hands on to. Placeholder text.
+ * hands on to, along with what the spouse says to the answer.
  */
 export class ChildAskScene extends Phaser.Scene {
   private state!: GameState;
@@ -35,7 +35,10 @@ export class ChildAskScene extends Phaser.Scene {
     const { message } = frame(this, "Before the day begins", () =>
       this.answer(false, name),
     );
-    message.setText(askText(name));
+    message
+      .setPosition(48, 260)
+      .setWordWrapWidth(860)
+      .setText(askText(id, name));
     this.menu = new Menu(this, {
       x: 24,
       y: 64,
@@ -64,7 +67,8 @@ export class ChildAskScene extends Phaser.Scene {
   }
 
   private answer(yes: boolean, name: string): void {
-    answerAsk(this.state, yes, name);
+    const reply = answerAsk(this.state, yes, name);
+    if (reply) this.report.childReply = reply;
     nightSave(this.state);
     this.scene.stop();
     // The farm is still paused: the report opens over it as it would have.

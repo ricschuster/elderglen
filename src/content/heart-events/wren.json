@@ -1,40 +1,108 @@
 {
   "lines": {
-    "wren_2_a": "PLACEHOLDER TEXT. Climbs a tree, cannot get down.",
-    "wren_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "wren_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "wren_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "wren_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "wren_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "wren_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "wren_6_a": "PLACEHOLDER TEXT. Found a nest, wants it kept secret.",
-    "wren_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "wren_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "wren_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "wren_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "wren_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "wren_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "wren_4_a": "PLACEHOLDER TEXT. Wren, scene for 4 hearts. The story comes with the voice sheet.",
-    "wren_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "wren_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "wren_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "wren_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "wren_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "wren_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "wren_8_a": "PLACEHOLDER TEXT. Wren, scene for 8 hearts. The story comes with the voice sheet.",
-    "wren_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "wren_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "wren_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "wren_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "wren_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "wren_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "wren_10_a": "PLACEHOLDER TEXT. Wren, scene for 10 hearts. The story comes with the voice sheet.",
-    "wren_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "wren_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "wren_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "wren_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "wren_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "wren_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "wren_2_01": "Don't look up.",
+    "wren_2_02": "I said.",
+    "wren_2_03": "I'm not stuck. I've finished.",
+    "wren_2_04": "Finished going up.",
+    "wren_2_ans1": "Shall I fetch your father?",
+    "wren_2_ans2": "What can you see?",
+    "wren_2_05": "He'd come up after me.",
+    "wren_2_06": "Then there'd be two.",
+    "wren_2_07": "Twenty-six chimneys. One cow.",
+    "wren_2_08": "It's been the same cow since dinner.",
+    "wren_2_09": "That's four rungs short.",
+    "wren_2_10": "It's a good ladder, though.",
+    "wren_2_11": "You could go away. Then I'd come down. Not far away. Just so you can't see.",
+    "wren_2_12": "You can turn round. I was always going to be here.",
+    "wren_2_13": "You hold on with your hands, and then you don't.",
+    "wren_2_14": "That was in my hair. It's a good one.",
+    "wren_2_15": "That's one shoe.",
+    "wren_2_16": "Don't look up.",
+    "wren_4_01": "Is that milk? Put it in the boot.",
+    "wren_4_02": "Not to the top. It slops.",
+    "wren_4_03": "That's rain.",
+    "wren_4_04": "It isn't. Stay there. There's some left.",
+    "wren_4_ans1": "Why not have it at the table?",
+    "wren_4_ans2": "Is that a boot?",
+    "wren_4_05": "It's loud. They both tell you about their day.",
+    "wren_4_06": "It's the same day.",
+    "wren_4_07": "It's clean. It's been rained in.",
+    "wren_4_08": "It's got a tongue. That's for pouring.",
+    "wren_4_09": "It's pine nuts, in milk. You wait till they sink. Then you've waited enough.",
+    "wren_4_10": "That's yours. I wrote it on the leaf.",
+    "wren_4_11": "You've not seen a boot, have you? I'd two at breakfast.",
+    "wren_4_12": "I've been the length of the river on the one foot. Ah, well. They come home when they're hungry.",
+    "wren_4_13": "He never looks up.",
+    "wren_4_14": "I had the nuts in the other one.",
+    "wren_4_15": "There's a nut in this!",
+    "wren_4_16": "I thought I was one short.",
+    "wren_6_01": "Stop. Walk like you're going to the shop.",
+    "wren_6_02": "Nobody goes to the shop like that.",
+    "wren_6_03": "That's worse. Just come.",
+    "wren_6_04": "Look over there. Now look down, as if you'd dropped something.",
+    "wren_6_05": "Five. It was four on Monday.",
+    "wren_6_06": "It's the lowest one I ever found. Nobody's seen it. Everybody looks up.",
+    "wren_6_07": "Good morning. One has come for one's bucket. The post drips.",
+    "wren_6_ans1": "Somebody is using it.",
+    "wren_6_ans2": "Could it stay where it is?",
+    "wren_6_08": "Using it? Are they wet?",
+    "wren_6_09": "No.",
+    "wren_6_10": "Then they are doing better than one is.",
+    "wren_6_11": "Stay? It is a wet post.",
+    "wren_6_12": "One could move the post.",
+    "wren_6_13": "One's bucket chirped.",
+    "wren_6_14": "Yes.",
+    "wren_6_15": "One shall enter it as 'lent'.",
+    "wren_6_16": "He won't tell. He'll write it in the book, and nobody reads that.",
+    "wren_6_17": "This is for feathers. Only the ones that fell. It's a rule. I've put the first one in.",
+    "wren_6_18": "Now go home. As if you hadn't seen anything.",
+    "wren_6_19": "That's the shop one.",
+    "wren_8_01": "There's none.",
+    "wren_8_02": "There was five. I told one person.",
+    "wren_8_03": "I'm not cross. I'm only saying what order it went in.",
+    "wren_8_04": "I looked for bits. If it's a cat, there's bits.",
+    "wren_8_05": "There's no bits. So I don't know what it was.",
+    "wren_8_ans1": "They have flown.",
+    "wren_8_ans2": "Have you looked up?",
+    "wren_8_06": "Nobody said.",
+    "wren_8_07": "They could have said.",
+    "wren_8_08": "No.",
+    "wren_8_09": "I've been looking in the bucket.",
+    "wren_8_10": "It's on the post. It can't get down.",
+    "wren_8_11": "Don't shout at it. Everybody'll shout at it.",
+    "wren_8_12": "It isn't stuck. It's finished.",
+    "wren_8_13": "You've got to go off a bit, and not look.",
+    "wren_8_14": "Now.",
+    "wren_8_15": "One.",
+    "wren_8_16": "Two. That's by the hall. Three, four.",
+    "wren_8_17": "They make a new one. It's a rule. So you can have this. It's got some of my hair in it.",
+    "wren_8_18": "Good morning. What a very quiet morning.",
+    "wren_8_19": "Five.",
+    "wren_10_01": "It's thirteen. I did them at your legs. I measured when you were looking at something else.",
+    "wren_10_ans1": "Will it hold me?",
+    "wren_10_ans2": "You always had a way up.",
+    "wren_10_02": "I've had a sheep on it. And Mum's bench.",
+    "wren_10_03": "Not at once.",
+    "wren_10_04": "There was a way. It was only my way.",
+    "wren_10_05": "You couldn't put it anywhere.",
+    "wren_10_06": "Dad did the joints. Then I left it in the shop overnight.",
+    "wren_10_07": "So they're very good.",
+    "wren_10_08": "You go first. I go under. If you fall off, you fall on me.",
+    "wren_10_09": "That's up.",
+    "wren_10_10": "This is the good bit. You put your foot over, and you feel about, and the top one's there.",
+    "wren_10_11": "It's always there. I nailed it.",
+    "wren_10_12": "That's the way down. It's the same one.",
+    "wren_10_13": "I didn't know that.",
+    "wren_10_14": "This was tied on the branch, so I'd know it from the others. I know it now.",
+    "wren_10_15": "Who did these joints?",
+    "wren_10_16": "I did.",
+    "wren_10_17": "They're good.",
+    "wren_10_18": "I know! I was surprised.",
+    "wren_10_19": "Is there room?",
+    "wren_10_20": "If Dad stops on the ladder.",
+    "wren_10_21": "I'm all right here. I like a ladder. Did I tell you about the heron?",
+    "wren_10_22": "He did. What's this branch? Is it ash?",
+    "wren_10_23": "It's loud up here now."
   },
   "events": [
     {
@@ -55,64 +123,120 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "cmd": "put",
+          "prop": "tree",
+          "kind": "climbtree",
+          "at": "river_path_centre",
+          "dx": -16,
+          "dy": -16
         },
         {
           "cmd": "place",
           "who": "wren",
-          "mark": "river_path_centre"
+          "mark": "river_path_at_53_39"
+        },
+        {
+          "cmd": "lift",
+          "who": "wren",
+          "by": 54,
+          "ms": 1
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_53_38",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "wren"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_43"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_2_a"
+          "line": "wren_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "wren",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_2_b"
+          "line": "wren_2_02"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "wren_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "wren_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_2_r1"
+          "line": "wren_2_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "wren",
-          "speed": 1.5
+          "line": "wren_2_06"
         },
         {
           "cmd": "jump",
@@ -120,21 +244,178 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_2_r2"
+          "line": "wren_2_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "wren",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_43_to_54_45",
+          "ms": 120
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "put",
+          "prop": "ld",
+          "kind": "ladder",
+          "at": "river_path_centre",
+          "dy": 96
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "ld",
+          "dx": 5,
+          "dy": -2
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_40_by_54_41",
+          "ms": 190
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "ld",
+          "kind": "ladder",
+          "at": "river_path_centre"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_2_c"
+          "line": "wren_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_40_to_54_43"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "lift",
+          "who": "wren",
+          "by": 0,
+          "ms": 260
+        },
+        {
+          "cmd": "shake",
+          "ms": 200
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "pose",
+          "who": "wren",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_12"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_13"
+        },
+        {
+          "cmd": "walk",
+          "who": "wren",
+          "path": "river_path_from_53_39_to_53_42"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_14"
         },
         {
           "cmd": "give",
@@ -146,7 +427,65 @@
           "flag": "wren-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "wren",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "walk",
+          "who": "wren",
+          "path": "river_path_from_53_42_to_53_39"
+        },
+        {
+          "cmd": "lift",
+          "who": "wren",
+          "by": 54,
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_2_16"
         },
         {
           "cmd": "end"
@@ -171,64 +510,222 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "cmd": "put",
+          "prop": "tree",
+          "kind": "climbtree",
+          "at": "river_path_centre",
+          "dx": -16,
+          "dy": -16
         },
         {
           "cmd": "place",
           "who": "wren",
-          "mark": "river_path_centre"
+          "mark": "river_path_at_53_39"
+        },
+        {
+          "cmd": "lift",
+          "who": "wren",
+          "by": 54,
+          "ms": 1
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "st",
+          "kind": "string",
+          "at": "river_path_centre"
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "st",
+          "dx": 16,
+          "dy": 20
+        },
+        {
+          "cmd": "put",
+          "prop": "bt",
+          "kind": "boot",
+          "at": "river_path_centre"
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "bt",
+          "dx": 16,
+          "dy": 31
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "put",
+          "prop": "ml",
+          "kind": "bottle",
+          "at": "river_path_centre",
+          "dy": 96
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "ml",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_53_38",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "wren"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_54_42"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_4_a"
+          "line": "wren_4_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "sfx",
+          "id": "ui.move"
+        },
+        {
+          "cmd": "carry",
           "who": "wren",
-          "emote": "smile"
+          "prop": "st",
+          "dx": 16,
+          "dy": 35
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "bt",
+          "dx": 16,
+          "dy": 46
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_42_to_54_40"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.fill"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_4_b"
+          "line": "wren_4_02"
+        },
+        {
+          "cmd": "remove",
+          "prop": "ml"
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "st",
+          "dx": 16,
+          "dy": 20
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "bt",
+          "dx": 16,
+          "dy": 31
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_4_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_4_04"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "wren_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "wren_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_4_r1"
+          "line": "wren_4_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "wren",
-          "speed": 1.5
+          "line": "wren_4_06"
         },
         {
           "cmd": "jump",
@@ -236,21 +733,62 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_4_r2"
+          "line": "wren_4_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_4_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "wren",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_4_c"
+          "line": "wren_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "st",
+          "dx": 16,
+          "dy": 35
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "bt",
+          "dx": 16,
+          "dy": 46
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.move"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_4_10"
         },
         {
           "cmd": "give",
@@ -261,7 +799,162 @@
           "flag": "wren-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_40_to_55_40"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "bw",
+          "kind": "bowl",
+          "at": "river_path_centre",
+          "dx": 16,
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "bw",
+          "dx": -6,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "place",
+          "who": "rufus",
+          "mark": "river_path_at_52_45"
+        },
+        {
+          "cmd": "hop",
+          "who": "rufus",
+          "to": "river_path_at_52_44",
+          "ms": 350
+        },
+        {
+          "cmd": "hop",
+          "who": "rufus",
+          "to": "river_path_at_52_43",
+          "ms": 350
+        },
+        {
+          "cmd": "hop",
+          "who": "rufus",
+          "to": "river_path_at_52_42",
+          "ms": 350
+        },
+        {
+          "cmd": "hop",
+          "who": "rufus",
+          "to": "river_path_at_52_41",
+          "ms": 350
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "wren_4_11"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "wren_4_12"
+        },
+        {
+          "cmd": "hop",
+          "who": "rufus",
+          "to": "river_path_at_52_42",
+          "ms": 350
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "st",
+          "dx": 16,
+          "dy": 20
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "bt",
+          "dx": 16,
+          "dy": 31
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "hop",
+          "who": "rufus",
+          "to": "river_path_at_52_43",
+          "ms": 350
+        },
+        {
+          "cmd": "pose",
+          "who": "rufus",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "wren_4_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_4_16"
         },
         {
           "cmd": "end"
@@ -286,64 +979,202 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "cmd": "put",
+          "prop": "bk",
+          "kind": "bucket",
+          "at": "green_centre",
+          "dy": -32
+        },
+        {
+          "cmd": "put",
+          "prop": "ns",
+          "kind": "nesteggs",
+          "at": "green_centre",
+          "dy": -32,
+          "up": 9
         },
         {
           "cmd": "place",
           "who": "wren",
-          "mark": "green_centre"
+          "mark": "green_at_82_89"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "green_at_80_97"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_90",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "wren"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_97_to_80_94"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_6_a"
+          "line": "wren_6_01"
         },
         {
-          "cmd": "emote",
-          "who": "wren",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_94_to_82_93_by_82_94",
+          "ms": 120
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_6_b"
+          "line": "wren_6_02"
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "green_at_81_93",
+          "ms": 300
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "green_at_80_93",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_6_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_93_to_79_89_by_79_93"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_6_04"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_6_05"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_6_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "green_at_72_89"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "green_from_72_89_to_76_89"
+        },
+        {
+          "cmd": "walk",
+          "who": "wren",
+          "path": "green_from_82_89_to_81_88_by_82_88"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "wren_6_07"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "wren_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "wren_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "wren_6_08"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_6_r1"
+          "line": "wren_6_09"
         },
         {
-          "cmd": "rise",
-          "who": "wren",
-          "speed": 1.5
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "wren_6_10"
         },
         {
           "cmd": "jump",
@@ -351,21 +1182,94 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
-          "who": "wren",
-          "line": "wren_6_r2"
+          "who": "cuthbert",
+          "line": "wren_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "wren_6_12"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "wren",
+          "speed": 1.5
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "wren_6_13"
+        },
+        {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_6_c"
+          "line": "wren_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "wren_6_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "green_from_76_89_to_72_89"
+        },
+        {
+          "cmd": "hide",
+          "who": "cuthbert"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_6_16"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_6_17"
         },
         {
           "cmd": "give",
@@ -376,7 +1280,38 @@
           "flag": "wren-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_6_18"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_79_89_to_83_92_by_79_92",
+          "ms": 120
+        },
+        {
+          "cmd": "wait",
+          "ms": 200
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_83_92_to_83_94",
+          "ms": 120
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_6_19"
         },
         {
           "cmd": "end"
@@ -401,64 +1336,151 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "cmd": "put",
+          "prop": "bk",
+          "kind": "bucket",
+          "at": "green_centre",
+          "dy": -32
+        },
+        {
+          "cmd": "put",
+          "prop": "ns",
+          "kind": "nest",
+          "at": "green_centre",
+          "dy": -32,
+          "up": 9
+        },
+        {
+          "cmd": "put",
+          "prop": "ps",
+          "kind": "lamppost",
+          "at": "green_centre",
+          "dx": 64,
+          "dy": -32
         },
         {
           "cmd": "place",
           "who": "wren",
-          "mark": "green_centre"
+          "mark": "green_at_79_89"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "wren",
+          "pose": "sit"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "green_at_80_97"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_90",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "wren"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_97_to_80_90_by_80_93"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_8_a"
+          "line": "wren_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "wren",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_8_b"
+          "line": "wren_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "wren_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "wren_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_8_r1"
+          "line": "wren_8_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "wren",
-          "speed": 1.5
+          "line": "wren_8_07"
         },
         {
           "cmd": "jump",
@@ -466,21 +1488,279 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_8_r2"
+          "line": "wren_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "wren",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "put",
+          "prop": "ch",
+          "kind": "chick",
+          "at": "green_centre",
+          "dx": 64,
+          "dy": -32,
+          "up": 26
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "wren",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "wren",
+          "path": "green_from_79_89_to_83_89",
+          "ms": 130
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "up"
+        },
+        {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_8_c"
+          "line": "wren_8_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_90_to_82_90"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_13"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "green_from_82_90_to_82_93"
+            },
+            {
+              "cmd": "walk",
+              "who": "wren",
+              "path": "green_from_83_89_to_83_93"
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
+        },
+        {
+          "cmd": "remove",
+          "prop": "ch"
+        },
+        {
+          "cmd": "put",
+          "prop": "ch",
+          "kind": "chick",
+          "at": "green_centre",
+          "dx": 64,
+          "dy": -16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_14"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "move",
+          "prop": "ch",
+          "to": "green_at_88_86",
+          "ms": 900
+        },
+        {
+          "cmd": "remove",
+          "prop": "ch"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_15"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "right"
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "wren",
+          "path": "green_from_83_93_to_80_89_by_80_93"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "up"
+        },
+        {
+          "cmd": "remove",
+          "prop": "ns"
+        },
+        {
+          "cmd": "put",
+          "prop": "ns",
+          "kind": "nest",
+          "at": "green_centre",
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "wren",
+          "prop": "ns",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_82_93_to_81_90_by_82_90"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_17"
         },
         {
           "cmd": "give",
@@ -491,7 +1771,87 @@
           "flag": "wren-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "carry",
+          "who": "player",
+          "prop": "ns",
+          "dx": 6,
+          "dy": -8
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "green_at_72_91"
+        },
+        {
+          "cmd": "put",
+          "prop": "c5",
+          "kind": "chick",
+          "at": "green_centre",
+          "dx": -128,
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "cuthbert",
+          "prop": "c5",
+          "dx": 0,
+          "dy": -25
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "green_from_72_91_to_77_91"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "wren"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "wren_8_18"
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "green_from_77_91_to_86_94_by_77_94"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_8_19"
         },
         {
           "cmd": "end"
@@ -516,64 +1876,88 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "cmd": "put",
+          "prop": "tree",
+          "kind": "climbtree",
+          "at": "green_centre",
+          "dy": -48
+        },
+        {
+          "cmd": "put",
+          "prop": "rg",
+          "kind": "rungs",
+          "at": "green_centre",
+          "dy": -46
         },
         {
           "cmd": "place",
           "who": "wren",
-          "mark": "green_centre"
+          "mark": "green_at_82_89"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "green_at_80_97"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_86",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "wren"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_97_to_80_90"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_10_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "wren",
-          "emote": "smile"
-        },
-        {
-          "cmd": "say",
-          "who": "wren",
-          "line": "wren_10_b"
+          "line": "wren_10_01"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "wren_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "wren_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_10_r1"
+          "line": "wren_10_02"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "wren",
-          "speed": 1.5
+          "line": "wren_10_03"
         },
         {
           "cmd": "jump",
@@ -581,21 +1965,150 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_10_r2"
+          "line": "wren_10_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "wren",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "wren",
-          "line": "wren_10_c"
+          "line": "wren_10_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_90_to_80_88"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "lift",
+          "who": "player",
+          "by": 54,
+          "ms": 1700
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "wren",
+          "path": "green_from_82_89_to_81_88_by_82_88"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "up"
+        },
+        {
+          "cmd": "lift",
+          "who": "wren",
+          "by": 54,
+          "ms": 1100
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_13"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_14"
         },
         {
           "cmd": "give",
@@ -606,7 +2119,178 @@
           "flag": "wren-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "tilda",
+          "mark": "green_at_76_97"
+        },
+        {
+          "cmd": "place",
+          "who": "rufus",
+          "mark": "green_at_75_97"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "tilda",
+              "path": "green_from_76_97_to_79_90_by_76_90"
+            },
+            {
+              "cmd": "walk",
+              "who": "rufus",
+              "path": "green_from_75_97_to_78_91_by_75_91"
+            }
+          ]
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "tilda",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "wren_10_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "wren_10_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "wren_10_17"
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "wren_10_18"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "wren_10_19"
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_20"
+        },
+        {
+          "cmd": "walk",
+          "who": "tilda",
+          "path": "green_from_79_90_to_79_88"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
+          "cmd": "lift",
+          "who": "tilda",
+          "by": 54,
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "rufus",
+          "path": "green_from_78_91_to_80_89_by_80_91"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "up"
+        },
+        {
+          "cmd": "lift",
+          "who": "rufus",
+          "by": 30,
+          "ms": 1100
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "rufus",
+          "line": "wren_10_21"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "wren_10_22"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "wren",
+          "line": "wren_10_23"
         },
         {
           "cmd": "end"

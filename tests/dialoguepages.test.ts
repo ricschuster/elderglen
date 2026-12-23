@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pages, typed } from "../src/core/dialoguepages";
+import { layout, pages, typed } from "../src/core/dialoguepages";
 
 describe("pages", () => {
   it("gives one empty page for empty text", () => {
@@ -34,5 +34,27 @@ describe("typed", () => {
     expect(typed("hello", 50, 40)).toBe("he");
     expect(typed("hello", 1000, 40)).toBe("hello");
     expect(typed("hello", -5, 40)).toBe("");
+  });
+});
+
+describe("layout with notes", () => {
+  it("puts notes under the words when they fit", () => {
+    const { initial, list } = layout("Hello there", 20, 30, ["One.", "Two."]);
+    expect(initial).toBe("H");
+    expect(list).toEqual([
+      { head: "ello there", body: "", note: "One.\nTwo.", noteAt: 2 },
+    ]);
+  });
+  it("gives them their own page when they do not", () => {
+    const text = "Aaaa bbbb cccc dddd eeee ffff gggg";
+    const { list } = layout(text, 10, 10, ["A note of three lines"]);
+    expect(list.at(-1)).toMatchObject({ head: "", body: "", noteAt: 0 });
+    expect(list.at(-1)!.note.replace(/\n/g, " ")).toBe("A note of three lines");
+    expect(list.slice(0, -1).every((p) => p.note === "")).toBe(true);
+  });
+  it("is the plain pages with no notes", () => {
+    expect(layout("Hi", 20, 30).list).toEqual([
+      { head: "i", body: "", note: "", noteAt: 0 },
+    ]);
   });
 });

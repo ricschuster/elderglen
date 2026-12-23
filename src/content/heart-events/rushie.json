@@ -1,40 +1,84 @@
 {
   "lines": {
-    "rushie_2_a": "PLACEHOLDER TEXT. Laughs at a tangled line.",
-    "rushie_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rushie_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rushie_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rushie_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rushie_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rushie_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rushie_6_a": "PLACEHOLDER TEXT. Shows a favourite spot at dusk.",
-    "rushie_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rushie_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rushie_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rushie_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rushie_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rushie_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rushie_4_a": "PLACEHOLDER TEXT. Rushie, scene for 4 hearts. The story comes with the voice sheet.",
-    "rushie_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rushie_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rushie_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rushie_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rushie_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rushie_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rushie_8_a": "PLACEHOLDER TEXT. Rushie, scene for 8 hearts. The story comes with the voice sheet.",
-    "rushie_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rushie_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rushie_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rushie_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rushie_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rushie_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "rushie_10_a": "PLACEHOLDER TEXT. Rushie, scene for 10 hearts. The story comes with the voice sheet.",
-    "rushie_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "rushie_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "rushie_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "rushie_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "rushie_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "rushie_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "rushie_2_01": "Morning! I've caught one! It's me! Ha!",
+    "rushie_2_02": "I turned round to look at a gull. That's all I did. Twice, maybe.",
+    "rushie_2_ans1": "Where do I start?",
+    "rushie_2_ans2": "Shall I cut it?",
+    "rushie_2_03": "You find an end. Any end. There's one in my ear.",
+    "rushie_2_04": "That's it. Now walk round me. I'd do it myself, but that's how we got here.",
+    "rushie_2_05": "Cut it? That's good line! I'd sooner you cut me.",
+    "rushie_2_06": "Ha! Don't. Take that end, there, and walk round me.",
+    "rushie_2_07": "Keep going! Other way! No, that was right!",
+    "rushie_2_08": "Ha! Arms! I'd forgotten I had those. Here, that was down my back the whole time. I thought it was nerves.",
+    "rushie_2_09": "It's a lot of line, this. I don't know where it's all from. It was tied on to something, down there by the post.",
+    "rushie_2_10": "What are you looking at?",
+    "rushie_2_11": "Ha! That's my boat.",
+    "rushie_2_12": "That was tied to my boat.",
+    "rushie_2_13": "Come back! We've got bread!",
+    "rushie_4_01": "You're just in time. There's mackerel, and there's an egg on it. That one's yours, that one's mine.",
+    "rushie_4_02": "That one's his.",
+    "rushie_4_03": "He used to steal it. So now I give it to him, and he can't. He's furious. Ha!",
+    "rushie_4_ans1": "Does he know about the egg?",
+    "rushie_4_ans2": "What does he eat?",
+    "rushie_4_04": "It's a hen's!",
+    "rushie_4_05": "I've told him. He does count them, though.",
+    "rushie_4_06": "He gets the head. He looks at me while he does it.",
+    "rushie_4_07": "I've had worse company at dinner. I've been worse company.",
+    "rushie_4_08": "Sit in, before it's cold. It's cold! Ha! It's always cold, I like to hear the end of a joke first.",
+    "rushie_4_09": "There's a bone. There's always the one. I put it in so you'll slow down.",
+    "rushie_4_10": "Fry the fish, break the egg on, get it out before the gull sees. You can have that. It's the whole of my cooking.",
+    "rushie_4_11": "There he goes. Not a word. He never says it was nice.",
+    "rushie_4_12": "That's on your plate.",
+    "rushie_4_13": "He's never brought ME one.",
+    "rushie_4_14": "Four years! Four years I've done him mackerel!",
+    "rushie_6_01": "Quick, before it's dark! I'm going to show you the best place in the whole delta.",
+    "rushie_6_02": "Mind the middle. It's mostly bucket.",
+    "rushie_6_03": "There. This is it.",
+    "rushie_6_04": "Ha! Your face! No, we're not going anywhere. You've got to turn round.",
+    "rushie_6_05": "I light the lamp first. Then I come out here.",
+    "rushie_6_06": "From here it looks like somebody's in.",
+    "rushie_6_ans1": "Who would be in?",
+    "rushie_6_ans2": "It looks warm.",
+    "rushie_6_07": "Nobody. That's the lamp.",
+    "rushie_6_08": "Plenty of gulls on the roof, mind. Ha.",
+    "rushie_6_09": "Doesn't it? You'd think there was a pan on.",
+    "rushie_6_10": "I nearly wiped my feet, once. Ha.",
+    "rushie_6_11": "You get the moths, as well. They come all that way over the water to see who it is.",
+    "rushie_6_12": "So do the fish. That's what this does. It's the lamp, only little. Here, I've two.",
+    "rushie_6_13": "Where are you off to? You've not had the stars yet!",
+    "rushie_6_14": "What are you doing?",
+    "rushie_6_15": "Oh.",
+    "rushie_6_16": "Hello, the house!",
+    "rushie_8_01": "Not that one. Sorry. It's Gran's day.",
+    "rushie_8_02": "I don't do jokes on it. She did all of them. She did them all day.",
+    "rushie_8_03": "There was one she never got to the end of. She always went first. She'd be laughing so hard she'd have to be sat down.",
+    "rushie_8_ans1": "Will you tell it to me?",
+    "rushie_8_ans2": "Did you never find out?",
+    "rushie_8_04": "A man goes into a shop for a rope. And the woman says, 'How long do you want it?' And he says...",
+    "rushie_8_05": "And then she'd go.",
+    "rushie_8_06": "No. I asked. She said, 'I'm telling you, aren't I?'",
+    "rushie_8_07": "It's a man buying a rope. The woman says, 'How long do you want it?' And that's as far as anybody's been.",
+    "rushie_8_08": "I've had a go at it. I've done him forty endings. They're all right. You can tell it's me doing it.",
+    "rushie_8_09": "I laugh before the end so I'll not hear it stop.",
+    "rushie_8_10": "This was her float. It's got a face on. She said it was the only one of us that ever listened. You have it. It's a good listener.",
+    "rushie_8_11": "Tea. Two sugars. She'd be wild if I'd let it go cold.",
+    "rushie_8_12": "He's never sat there.",
+    "rushie_8_13": "Leave him. He's got the tide to look at.",
+    "rushie_10_01": "Don't look yet! No, you can look. It's only a chair.",
+    "rushie_10_02": "It's always looked at the water. It's had fifty years of water. I thought it might like a change.",
+    "rushie_10_03": "Ha.",
+    "rushie_10_ans1": "Is that for me?",
+    "rushie_10_ans2": "It looks better that way.",
+    "rushie_10_04": "It's for whoever sits in it.",
+    "rushie_10_05": "Yes. It's for you. I'd a whole joke worked out, to get round to that.",
+    "rushie_10_06": "It does, doesn't it? I moved it three times.",
+    "rushie_10_07": "I sat in both of them, to see. It's better with somebody in the other one. I'd to guess.",
+    "rushie_10_08": "I've nothing to do with my hands. I've always had a rod, at this bit.",
+    "rushie_10_09": "Here. It's a bit of that line you got me out of. I kept the end. It's for your hat.",
+    "rushie_10_10": "I've done Gran's joke. I've got the end. It came in the night, and I'd nobody to go and tell, so I've been sat here with it.",
+    "rushie_10_11": "A man goes into a shop for a rope. And the woman says, 'How long do you want it?'",
+    "rushie_10_12": "And he says, 'Well, I'd hoped to keep it.'",
+    "rushie_10_13": "You went first!"
   },
   "events": [
     {
@@ -48,68 +92,124 @@
       },
       "scene": [
         {
+          "cmd": "put",
+          "prop": "bt",
+          "kind": "boat",
+          "at": "dock_centre",
+          "dx": -56,
+          "dy": 48
+        },
+        {
+          "cmd": "put",
+          "prop": "tg",
+          "kind": "tangle",
+          "at": "dock_centre",
+          "dx": 16,
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "rushie",
+          "prop": "tg",
+          "dx": 0,
+          "dy": -3
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "dock_entry"
+          "who": "rushie",
+          "mark": "dock_at_41_43"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "rushie",
-          "mark": "dock_centre"
+          "who": "player",
+          "mark": "dock_at_45_48"
+        },
+        {
+          "cmd": "pan",
+          "to": "dock_at_41_43",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rushie"
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_45_48_to_44_43_by_44_48"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_2_a"
+          "line": "rushie_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "rushie",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_2_b"
+          "line": "rushie_2_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rushie_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rushie_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_2_r1"
+          "line": "rushie_2_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "say",
           "who": "rushie",
-          "speed": 1.5
+          "line": "rushie_2_04"
         },
         {
           "cmd": "jump",
@@ -117,21 +217,83 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_2_r2"
+          "line": "rushie_2_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_2_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rushie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_44_43_to_42_44_by_43_43_43_44_41_44_40_44_40_42_42_42",
+          "ms": 190
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.reel"
+        },
+        {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_2_c"
+          "line": "rushie_2_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_42_44_to_42_43_by_40_44_40_42_42_42",
+          "ms": 150
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
+          "cmd": "remove",
+          "prop": "tg"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_2_08"
         },
         {
           "cmd": "give",
@@ -143,7 +305,86 @@
           "flag": "rushie-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "move",
+          "prop": "bt",
+          "to": "dock_centre",
+          "dx": -80,
+          "dy": 16,
+          "ms": 2400
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_2_10"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
+        },
+        {
+          "cmd": "move",
+          "prop": "bt",
+          "to": "dock_centre",
+          "dx": -96,
+          "dy": -16,
+          "ms": 1800
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_2_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "rushie",
+          "path": "dock_from_41_43_to_39_41_by_39_43",
+          "ms": 130
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_2_13"
         },
         {
           "cmd": "end"
@@ -161,68 +402,181 @@
       },
       "scene": [
         {
+          "cmd": "put",
+          "prop": "c",
+          "kind": "crate",
+          "at": "dock_centre",
+          "dx": 16,
+          "dy": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "p1",
+          "kind": "plate",
+          "at": "dock_centre",
+          "dx": 12,
+          "dy": 7
+        },
+        {
+          "cmd": "put",
+          "prop": "p2",
+          "kind": "plate",
+          "at": "dock_centre",
+          "dx": 20,
+          "dy": 7
+        },
+        {
+          "cmd": "put",
+          "prop": "p3",
+          "kind": "plate",
+          "at": "dock_centre",
+          "dx": -4,
+          "dy": 34
+        },
+        {
+          "cmd": "put",
+          "prop": "g",
+          "kind": "gull",
+          "at": "dock_centre",
+          "dx": -16,
+          "dy": 64
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "dock_entry"
+          "who": "rushie",
+          "mark": "dock_at_40_43"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "rushie",
-          "mark": "dock_centre"
+          "who": "player",
+          "mark": "dock_at_46_47"
+        },
+        {
+          "cmd": "pan",
+          "to": "dock_at_41_43",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rushie"
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_46_47_to_42_43_by_42_47"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_4_a"
+          "line": "rushie_4_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
           "who": "rushie",
-          "emote": "smile"
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_4_b"
+          "line": "rushie_4_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "move",
+          "prop": "g",
+          "to": "dock_centre",
+          "dx": -4,
+          "dy": 48,
+          "ms": 600
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_4_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rushie_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rushie_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_4_r1"
+          "line": "rushie_4_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "rushie",
-          "speed": 1.5
+          "line": "rushie_4_05"
         },
         {
           "cmd": "jump",
@@ -230,21 +584,63 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_4_r2"
+          "line": "rushie_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_4_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rushie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_4_c"
+          "line": "rushie_4_08"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "eat"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_4_09"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_4_10"
         },
         {
           "cmd": "give",
@@ -255,7 +651,133 @@
           "flag": "rushie-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "move",
+          "prop": "g",
+          "to": "dock_centre",
+          "dx": -48,
+          "dy": 16,
+          "ms": 600
+        },
+        {
+          "cmd": "move",
+          "prop": "g",
+          "to": "dock_centre",
+          "dx": -64,
+          "dy": -16,
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_4_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "move",
+          "prop": "g",
+          "to": "dock_centre",
+          "dx": -32,
+          "ms": 600
+        },
+        {
+          "cmd": "move",
+          "prop": "g",
+          "to": "dock_centre",
+          "dx": 32,
+          "dy": -6,
+          "ms": 700
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "put",
+          "prop": "f",
+          "kind": "fish",
+          "at": "dock_centre",
+          "dx": 22,
+          "dy": 5
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "move",
+          "prop": "g",
+          "to": "dock_centre",
+          "dx": -16,
+          "dy": 64,
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_4_14"
         },
         {
           "cmd": "end"
@@ -273,68 +795,193 @@
       },
       "scene": [
         {
+          "cmd": "put",
+          "prop": "bt",
+          "kind": "boat",
+          "at": "dock_centre",
+          "dx": -50,
+          "dy": 24
+        },
+        {
+          "cmd": "put",
+          "prop": "lp",
+          "kind": "lamp",
+          "at": "dock_centre",
+          "dx": 74,
+          "dy": -16
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "dock_entry"
+          "who": "rushie",
+          "mark": "dock_at_39_43"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "rushie",
-          "mark": "dock_centre"
+          "who": "player",
+          "mark": "dock_at_46_47"
+        },
+        {
+          "cmd": "pan",
+          "to": "dock_at_41_42",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rushie"
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_46_47_to_40_43_by_44_47_44_43"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_6_a"
+          "line": "rushie_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
           "who": "rushie",
-          "emote": "smile"
+          "toward": "left"
+        },
+        {
+          "cmd": "hop",
+          "who": "rushie",
+          "to": "dock_stone_36_43",
+          "ms": 450
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_6_b"
+          "line": "rushie_6_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_40_43_to_39_43"
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "dock_stone_37_43",
+          "ms": 450
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_04"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rushie_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rushie_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_6_r1"
+          "line": "rushie_6_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "rushie",
-          "speed": 1.5
+          "line": "rushie_6_08"
         },
         {
           "cmd": "jump",
@@ -342,21 +989,48 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_6_r2"
+          "line": "rushie_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rushie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_6_c"
+          "line": "rushie_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_12"
         },
         {
           "cmd": "give",
@@ -368,7 +1042,101 @@
           "flag": "rushie-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "hop",
+          "who": "player",
+          "to": "dock_at_39_43",
+          "ms": 450
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_13"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_39_43_to_44_41_by_39_42_44_42"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_6_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
         },
         {
           "cmd": "end"
@@ -386,68 +1154,159 @@
       },
       "scene": [
         {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "seachair",
+          "at": "dock_centre",
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "oldchair",
+          "at": "dock_centre",
+          "dx": 32,
+          "dy": 17
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "dock_entry"
+          "who": "rushie",
+          "mark": "dock_at_40_43"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "rushie",
-          "mark": "dock_centre"
+          "who": "player",
+          "mark": "dock_at_46_48"
+        },
+        {
+          "cmd": "pan",
+          "to": "dock_at_42_43",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rushie"
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "sit"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_46_48_to_43_44_by_44_48_44_44"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_8_a"
+          "line": "rushie_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_43_44_to_41_44"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
           "who": "rushie",
-          "emote": "smile"
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_8_b"
+          "line": "rushie_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rushie_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rushie_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_8_r1"
+          "line": "rushie_8_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
           "who": "rushie",
-          "speed": 1.5
+          "line": "rushie_8_05"
         },
         {
           "cmd": "jump",
@@ -455,21 +1314,72 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_8_r2"
+          "line": "rushie_8_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_8_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rushie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_8_c"
+          "line": "rushie_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_8_10"
         },
         {
           "cmd": "give",
@@ -480,7 +1390,130 @@
           "flag": "rushie-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "rushie",
+          "path": "dock_from_40_43_to_39_42_by_40_42"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "cu",
+          "kind": "teamug",
+          "at": "dock_centre",
+          "dx": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "rushie",
+          "prop": "cu",
+          "dx": -6,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_8_11"
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "fish.splash"
+        },
+        {
+          "cmd": "remove",
+          "prop": "cu"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "put",
+          "prop": "g",
+          "kind": "gull",
+          "at": "dock_centre",
+          "dx": -64,
+          "dy": -32
+        },
+        {
+          "cmd": "move",
+          "prop": "g",
+          "to": "dock_centre",
+          "dx": 32,
+          "dy": 7,
+          "ms": 1500
+        },
+        {
+          "cmd": "sfx",
+          "id": "animal.chirp"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_8_13"
+        },
+        {
+          "cmd": "walk",
+          "who": "rushie",
+          "path": "dock_from_39_42_to_40_43_by_40_42"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "sit"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
         },
         {
           "cmd": "end"
@@ -498,68 +1531,163 @@
       },
       "scene": [
         {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "seachair",
+          "at": "dock_centre",
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "oldchair",
+          "at": "dock_centre",
+          "dx": 32,
+          "dy": 17
+        },
+        {
+          "cmd": "put",
+          "prop": "lp",
+          "kind": "lamp",
+          "at": "dock_centre",
+          "dx": 74,
+          "dy": -16
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "dock_entry"
+          "who": "rushie",
+          "mark": "dock_at_43_43"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "rushie",
-          "mark": "dock_centre"
+          "who": "player",
+          "mark": "dock_at_46_48"
+        },
+        {
+          "cmd": "pan",
+          "to": "dock_at_42_43",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "rushie"
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_46_48_to_41_45_by_44_48_44_45"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_10_a"
+          "line": "rushie_10_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "remove",
+          "prop": "c2"
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "chair",
+          "at": "dock_centre",
+          "dx": 32,
+          "dy": 17
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
           "who": "rushie",
-          "emote": "smile"
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_10_b"
+          "line": "rushie_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "rushie_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "rushie_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_10_r1"
+          "line": "rushie_10_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "rushie",
-          "speed": 1.5
+          "line": "rushie_10_05"
         },
         {
           "cmd": "jump",
@@ -567,21 +1695,78 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_10_r2"
+          "line": "rushie_10_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_10_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "rushie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "rushie",
+          "path": "dock_from_43_43_to_40_43_by_43_42_40_42"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "sit"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "dock_from_41_45_to_42_43_by_42_45"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
           "cmd": "say",
           "who": "rushie",
-          "line": "rushie_10_c"
+          "line": "rushie_10_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_10_09"
         },
         {
           "cmd": "give",
@@ -592,7 +1777,81 @@
           "flag": "rushie-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1900
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "rushie_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "emote",
+          "who": "rushie",
+          "emote": "heart"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "rushie",
+          "path": "dock_from_40_43_to_41_43"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
         },
         {
           "cmd": "end"

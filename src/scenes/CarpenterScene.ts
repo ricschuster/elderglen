@@ -43,14 +43,13 @@ import {
   type Placeable,
 } from "../core/placement";
 import { pondCostLine, pondOrderProblem } from "../core/pond";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import { currentSession, playerNameOf } from "../net/session";
 import { demolishLine } from "../core/cabinmove";
 import { LOCAL_PLAYER } from "../core/players";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The carpenter's counter, drawn over the sawmill. Orders the next house
@@ -81,10 +80,7 @@ export class CarpenterScene extends Phaser.Scene {
     const { money, message } = frame(this, "Carpenter", () => this.close());
     this.money = money;
     this.message = message;
-    this.add.text(24, 500, "Arrows: move   Enter: order or buy   Esc: close", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    hintLine(this, "Arrows: move   Enter: order or buy   Esc: close");
     this.menu = new Menu(this, {
       x: 24,
       y: 64,

@@ -193,6 +193,8 @@ through `Inventory`). There is no "run actions" extra: a state that needs action
 | Fishing | `fishing-reed-pole` (level 1), `fishing-hazel-rod` (3), `fishing-heron-rod` (6), `fishing-hearthwell-rod` (9): the rod in the pack, on a sunny day of a season that suits it |
 | Ponds | `farm-pond-stocked` (spring 3, 10,000g; a built pond at 50,18 holding 2 carp, with 3 more carp, a perch, 200 stone, 5 seaweed and 5 pondweed in the pack, to stock, wait for roe and try a second kind); `farm-pond-to-order` (the same pack, no pond, to order one at the carpenter). `farm-pond-product` (a full pond of 3 carp with 2 carp roe waiting); `farm-pond-quest` (a full pond asking for 3 copper ore, the ore in the pack, to hand in by hand). Patch key `pond` (`{x, y, species, count, out, quest}`) builds it through `putFish`; `out` is a waiting product (`{item, count}`) and `quest` an open capacity quest (`{item, need}`) |
 | Places | `forest-farmstead`, `fisher-hut` (at each door, summer 10 am); `farm-night-lights` (fall 5, 10 pm, on the farm among two lamp-posts, two torches, a lit and an unlit campfire, more in the pack). Patch key `lights` (`[{id, x, y, lit}]`), placed through `placeLight` |
+| Story | The library pages, hall scenes, ending and note trail stand under Start. `heart-event-first`, `heart-gift-8`, `heart-gift-10`, `tailoring` (that person's event is due where the stage starts), `hearts-everyone-10`, `songs-friday-inn`, `stew-ready` |
+| Farm | `farm-tapper-tea-bombs` (group Places): tappers and bombs in the pack, and a grown tea bush through the patch key `teaBush` (`{x, y, age}`, planted by the game's own rule) |
 | Late game | `late-game-100`: day 100, `hall-6` done, house tier 3, all five skills 8, mine floor 60, 100,000g, a full pack |
 
 Small points decided: day 100 is winter 16, the first Night Market day, so the market stage shares
@@ -219,7 +221,7 @@ Checked 2026-11-17 through the real debug menu (backtick, Stages, group, Go): al
 
 ### Not built: needs patch keys that do not exist
 
-Tool tiers, a chosen hat or outfit, the tailoring and tea bush setups, Secret Woods progress
+Tool tiers, a chosen hat or outfit, Secret Woods progress
 (the statue), the heart-event stories as a unit (`eventsSeen` marks single events),
 the cart, herb stall and tapper being built, inside a festival (map, zone and time in the festival
 run), divorce and re-dating as states (`married` plus the ledger covers the check), the Special Items

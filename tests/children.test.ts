@@ -65,7 +65,7 @@ describe("the ask", () => {
 
   it("a not now only waits, and is never pressed", () => {
     const g = family();
-    expect(answerAsk(g, false, "Bramwell")).not.toBe("");
+    expect(answerAsk(g, false, "Bramwell")).toMatch(/^Bramwell: ".+"$/);
     expect(g.marriage.childDue).toBe(0);
     expect(childAskDue(g)).toBe(false);
     g.day.clock.day += ASK_GAP_DAYS - 1;
@@ -85,7 +85,7 @@ describe("the ask", () => {
     g.day.clock.day = 20 + ARRIVAL_DAYS - 1;
     expect(childMorning(g)).toBeUndefined();
     g.day.clock.day = 20 + ARRIVAL_DAYS;
-    expect(childMorning(g)?.name).toBe("Wren");
+    expect(childMorning(g)?.name).toBe("Teasel");
     expect(g.marriage.children).toBe(1);
     for (let i = 1; i < MAX_CHILDREN; i++) g.marriage.addChild(g.day.clock.day);
     g.day.clock.day += 30;
@@ -98,12 +98,13 @@ describe("the ask", () => {
     g.day.clock.day = 19;
     const r = sleep(g, [], () => 0.99);
     expect(r.childAsk).toBe(true);
-    answerAsk(g, true, "Bramwell");
+    r.childReply = answerAsk(g, true, "Bramwell");
+    expect(reportLines(r)).toContain(r.childReply);
     g.day.clock.day = g.marriage.childDue - 1;
     const r2 = sleep(g, [], () => 0.99);
-    expect(r2.child?.name).toBe("Wren");
+    expect(r2.child?.name).toBe("Teasel");
     expect(r2.childAsk).toBeUndefined();
-    expect(reportLines(r2).join("\n")).toMatch(/Wren/);
+    expect(reportLines(r2).join("\n")).toMatch(/Teasel/);
   });
 });
 
@@ -154,7 +155,7 @@ describe("the child", () => {
     const g = family();
     g.marriage.addChild(20);
     const first = meet(g, "child-1", undefined);
-    expect(first.message).toMatch(/Wren/);
+    expect(first.message).toMatch(/Teasel/);
     expect(g.marriage.kids[0]!.points).toBe(TALK_POINTS);
     expect(talkToChild(g, "child-1").gained).toBe(false);
     expect(g.marriage.kids[0]!.points).toBe(TALK_POINTS);

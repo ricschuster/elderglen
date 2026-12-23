@@ -170,6 +170,33 @@ export async function toStage(p, name) {
   return r;
 }
 
+/** Wait for the title after a reload: loading takes longer as the art grows. */
+export async function waitTitle(p) {
+  await p
+    .waitForFunction(
+      () => window.__game?.scene?.isActive("title") === true,
+      null,
+      { timeout: 60000 },
+    )
+    .catch(() => {});
+  await sleepMs(500);
+}
+
+/**
+ * Wait for the dev hooks and the farm scene: a cold load (the first page of a new server, a reload, a restart
+ * from the title) takes far longer than any fixed sleep.
+ */
+export async function waitHooks(p) {
+  await p.waitForFunction(
+    () =>
+      typeof window.farmDebug === "function" &&
+      window.__game?.scene.isActive("farm"),
+    null,
+    { timeout: 90000 },
+  );
+  await sleepMs(500);
+}
+
 export async function launch({
   fresh,
   context,
@@ -548,6 +575,21 @@ export class Bot {
     }
   }
 
+  /** Set to true in a script that is not about the story: scenes that start by themselves are skipped. */
+  skipScenes = false;
+
+  /** Skip the heart event, song or story scene on screen, and any that follows it at once. */
+  async skipScene() {
+    const on = () =>
+      this.p.evaluate(() => window.__game.scene.isActive("heart-event"));
+    for (let i = 0; i < 40 && (await on()); i++) {
+      if (i === 0) log("skipping a scene (started by the game)");
+      await this.p.keyboard.press("Escape");
+      await sleepMs(500);
+    }
+    if (await on()) finding("a story scene could not be skipped");
+  }
+
   /**
    * Close a story screen the game opens by itself in the morning (the Greencoat
    * when the mines open, the cave choice, the orders board intro). It pauses the
@@ -555,6 +597,7 @@ export class Bot {
    * this a persona run stalled for minutes at the first of them (day 5).
    */
   async dismissModals() {
+    if (this.skipScenes) await this.skipScene();
     for (let i = 0; i < 3; i++) {
       const open = await this.p.evaluate(() =>
         ["greencoat", "cave-choice", "orders", "name-horse"].filter((k) =>
@@ -566,6 +609,19 @@ export class Bot {
       await this.p.keyboard.press("Escape");
       await sleepMs(500);
     }
+  }
+
+  /**
+   * Walk onto a tile that opens a screen as soon as it is stepped on (a bed, note 134), which `walkTo` cannot:
+   * the walk never arrives. True once `scene` is up.
+   */
+  async stepInto(tx, ty, scene) {
+    await this.p.evaluate(([x, y]) => window.farmWalk(x, y), [tx, ty]);
+    for (let i = 0; i < 100; i++) {
+      if ((await this.snap()).scenes.includes(scene)) return true;
+      await sleepMs(100);
+    }
+    return false;
   }
 
   async walkTo(tx, ty) {

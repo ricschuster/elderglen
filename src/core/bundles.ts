@@ -1,3 +1,4 @@
+import { ELF_LETTER } from "./items";
 import bundleData from "../content/bundles.json";
 import roomData from "../content/rooms.json";
 import type { Inventory } from "./inventory";
@@ -292,7 +293,8 @@ export class Hall {
     wallet.money += gold;
     if (gold > 0) onGold?.(gold);
     const prize = def.reward.item;
-    if (prize) inv.add(prize.id, prize.count);
+    // The letter is named as the reward but handed over on the bridge (note 144).
+    if (prize && prize.id !== ELF_LETTER) inv.add(prize.id, prize.count);
     return "completed";
   }
 
@@ -316,6 +318,20 @@ export class Hall {
     if (qualityRank(quality) < qualityRank(item.minQuality))
       return `This needs ${item.minQuality} quality or better.`;
     if (inv.count(stackId) < 1) return "You do not have one.";
+    // A prize that did not fit would be lost, so the last hand-in waits for room.
+    const filled = this.handedIn(bundleId).length;
+    const last =
+      this.have(bundleId, item.id) + 1 >= item.count &&
+      filled + 1 >= def.required;
+    const prize = def.reward.item;
+    if (
+      last &&
+      prize &&
+      prize.id !== ELF_LETTER &&
+      inv.count(stackId) > 1 &&
+      inv.room(prize.id) < prize.count
+    )
+      return "Make room in your backpack for the reward first.";
     return undefined;
   }
 

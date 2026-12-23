@@ -6,6 +6,7 @@ import {
   sleepMs,
   finding,
   findings,
+  waitTitle,
   isWalk,
   OUT,
 } from "./lib.mjs";
@@ -836,7 +837,7 @@ async function overdo() {
 async function reloadAndContinue() {
   const before = await bot.snap();
   await page.reload();
-  await sleepMs(1500);
+  await waitTitle(page);
   log("title text:", await uiText("title"));
   await bot.shot("title-continue");
   await bot.key("Enter", 1200);
@@ -868,6 +869,7 @@ async function main() {
   page = l.p;
   errs = l.errs;
   bot = new Bot(page, errs);
+  bot.skipScenes = true;
   let reloaded = false;
   // The house, once, for coverage.
   await visitHouse();

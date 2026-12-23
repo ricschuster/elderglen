@@ -328,7 +328,8 @@
   },
   {
     "id": "alder-token",
-    "name": "Alder's Token",
+    "name": "The Plum Pot",
+    "description": "An empty pot from Alder. It is for a plum, when somebody is ready.",
     "price": 120,
     "color": "#b8a446",
     "keepsake": true,
@@ -336,7 +337,8 @@
   },
   {
     "id": "aldreth-token",
-    "name": "Aldreth's Token",
+    "name": "The Old Bag Strap",
+    "description": "It has done every road there is, and it was never hung up. You have walls.",
     "price": 120,
     "color": "#6eb846",
     "keepsake": true,
@@ -344,7 +346,8 @@
   },
   {
     "id": "aurelle-token",
-    "name": "Aurelle's Token",
+    "name": "The Right Bottle",
+    "description": "A bottle from Aurelle's shelf, with the label written and the cork still in.",
     "price": 120,
     "color": "#46b87b",
     "keepsake": true,
@@ -352,7 +355,8 @@
   },
   {
     "id": "barnaby-token",
-    "name": "Barnaby's Token",
+    "name": "Hat with Nobody in It",
+    "description": "A very good drawing of a hat, by Barnaby. That is as far as it got.",
     "price": 120,
     "color": "#4697b8",
     "keepsake": true,
@@ -360,7 +364,8 @@
   },
   {
     "id": "bramwell-token",
-    "name": "Bramwell's Token",
+    "name": "Best Hinge This Month",
+    "description": "Bramwell's own words. It is not going on any gate.",
     "price": 120,
     "color": "#5246b8",
     "keepsake": true,
@@ -368,7 +373,8 @@
   },
   {
     "id": "cordelia-token",
-    "name": "Cordelia's Token",
+    "name": "Cordelia's Hat Block",
+    "description": "A wooden head, from the back of Cordelia's shelf. It has never had a hat on it.",
     "price": 120,
     "color": "#b146b8",
     "keepsake": true,
@@ -376,7 +382,8 @@
   },
   {
     "id": "cuthbert-token",
-    "name": "Cuthbert's Token",
+    "name": "The Nineteenth Key",
+    "description": "The reeve has nineteen keys and eighteen doors. This is the odd one.",
     "price": 120,
     "color": "#b84662",
     "keepsake": true,
@@ -384,7 +391,8 @@
   },
   {
     "id": "dilly-token",
-    "name": "Dilly's Token",
+    "name": "Thursday's Quiet Bell",
+    "description": "A lamb's bell, from Dilly. You only hear it if he is near.",
     "price": 120,
     "color": "#b88846",
     "keepsake": true,
@@ -392,7 +400,8 @@
   },
   {
     "id": "dorrie-token",
-    "name": "Dorrie's Token",
+    "name": "The Night Lamp",
+    "description": "A small lamp from Dorrie. It gives almost no light, and that was all that was wanted.",
     "price": 120,
     "color": "#8bb846",
     "keepsake": true,
@@ -400,7 +409,8 @@
   },
   {
     "id": "dunmar-token",
-    "name": "Dunmar's Token",
+    "name": "Board from the Gap",
+    "description": "It kept a book's place on Dunmar's shelf. It is a good board.",
     "price": 120,
     "color": "#46b85f",
     "keepsake": true,
@@ -408,7 +418,8 @@
   },
   {
     "id": "fitch-token",
-    "name": "Fitch's Token",
+    "name": "Thing from a Pocket",
+    "description": "It was in Fitch's other pocket. Nobody has worked out what it is for.",
     "price": 120,
     "color": "#46b4b8",
     "keepsake": true,
@@ -416,7 +427,8 @@
   },
   {
     "id": "hattie-token",
-    "name": "Hattie's Token",
+    "name": "The OPEN Card",
+    "description": "The card from the inn window. Hattie never once turned it round.",
     "price": 120,
     "color": "#4655b8",
     "keepsake": true,
@@ -424,7 +436,8 @@
   },
   {
     "id": "hester-token",
-    "name": "Hester's Token",
+    "name": "A Mitten, Too Small",
+    "description": "Knitted by Hester. If anybody asks, it is the cat's.",
     "price": 120,
     "color": "#9446b8",
     "keepsake": true,
@@ -432,7 +445,8 @@
   },
   {
     "id": "korvi-token",
-    "name": "Korvi's Token",
+    "name": "Korvi's First Nail",
+    "description": "The first thing Korvi ever made. It came out a hook, and it holds.",
     "price": 120,
     "color": "#b8467e",
     "keepsake": true,
@@ -440,7 +454,8 @@
   },
   {
     "id": "linnet-token",
-    "name": "Linnet's Token",
+    "name": "Map as Far as the Gate",
+    "description": "Linnet's own map. After the last gate it is all white.",
     "price": 120,
     "color": "#b86b46",
     "keepsake": true,
@@ -448,7 +463,8 @@
   },
   {
     "id": "maren-token",
-    "name": "Maren's Token",
+    "name": "A Peg with a Turnip",
+    "description": "Your peg for Maren's board. It was going to be a hat, but it came out a turnip.",
     "price": 120,
     "color": "#a7b846",
     "keepsake": true,
@@ -456,7 +472,8 @@
   },
   {
     "id": "marl-token",
-    "name": "Marl's Token",
+    "name": "Very Small Crown Stone",
+    "description": "The top stone of a very small arch, cut by Marl. There was a better one.",
     "price": 120,
     "color": "#49b846",
     "keepsake": true,
@@ -464,7 +481,8 @@
   },
   {
     "id": "odette-token",
-    "name": "Odette's Token",
+    "name": "An Inch of Pencil",
+    "description": "What is left of Odette's pencil. It has written down a great deal of flour.",
     "price": 120,
     "color": "#46b8a1",
     "keepsake": true,
@@ -472,7 +490,8 @@
   },
   {
     "id": "pim-token",
-    "name": "Pim's Token",
+    "name": "One End of a Rope",
+    "description": "Your end. Pim has the other one, so nobody can start without you.",
     "price": 120,
     "color": "#4671b8",
     "keepsake": true,
@@ -480,7 +499,8 @@
   },
   {
     "id": "podge-token",
-    "name": "Podge's Token",
+    "name": "The Apron Spoon",
+    "description": "Podge's own spoon. It has been in every soup the inn ever made.",
     "price": 120,
     "color": "#7846b8",
     "keepsake": true,
@@ -488,7 +508,8 @@
   },
   {
     "id": "rosmarin-token",
-    "name": "Rosmarin's Token",
+    "name": "Half a Tally Stick",
+    "description": "One notch, split down the middle. Rosmarin has the half that fits.",
     "price": 120,
     "color": "#b8469a",
     "keepsake": true,
@@ -496,7 +517,8 @@
   },
   {
     "id": "rufus-token",
-    "name": "Rufus's Token",
+    "name": "The First Chair Leg",
+    "description": "From one of Rufus's chairs. It is a bit burnt, and it was never very straight.",
     "price": 120,
     "color": "#b84f46",
     "keepsake": true,
@@ -504,7 +526,8 @@
   },
   {
     "id": "rundahl-token",
-    "name": "Rundahl's Token",
+    "name": "The Third Cup",
+    "description": "A cup that leaks a little, from Old Greencoat's camp. It was one too many.",
     "price": 120,
     "color": "#b8ae46",
     "keepsake": true,
@@ -512,7 +535,8 @@
   },
   {
     "id": "rushie-token",
-    "name": "Rushie's Token",
+    "name": "Gran's Fishing Float",
+    "description": "It has a face on it. Rushie's gran said that it was the only one who listened.",
     "price": 120,
     "color": "#65b846",
     "keepsake": true,
@@ -520,7 +544,8 @@
   },
   {
     "id": "thalwen-token",
-    "name": "Thalwen's Token",
+    "name": "The Trunk Key",
+    "description": "The key to Thalwen's trunk. The trunk will not shut any more.",
     "price": 120,
     "color": "#46b885",
     "keepsake": true,
@@ -528,7 +553,8 @@
   },
   {
     "id": "thistle-token",
-    "name": "Thistle's Token",
+    "name": "Thistle's Blotter",
+    "description": "A great deal of ink is on it, back to front. You would want a mirror.",
     "price": 120,
     "color": "#468eb8",
     "keepsake": true,
@@ -536,7 +562,8 @@
   },
   {
     "id": "tilda-token",
-    "name": "Tilda's Token",
+    "name": "Plan of an Unbuilt Room",
+    "description": "Drawn by Tilda, a long time ago. One round window, north, and a drip.",
     "price": 120,
     "color": "#5c46b8",
     "keepsake": true,
@@ -544,7 +571,8 @@
   },
   {
     "id": "toby-token",
-    "name": "Toby's Token",
+    "name": "Stamp with a Boat",
+    "description": "Peeled off a letter by Toby. Now you know what to look for.",
     "price": 120,
     "color": "#b846b7",
     "keepsake": true,
@@ -552,7 +580,8 @@
   },
   {
     "id": "walter-token",
-    "name": "Walter's Token",
+    "name": "One Coat Button",
+    "description": "An old button from Walter, who would only tell you that it was a whale's.",
     "price": 120,
     "color": "#b84658",
     "keepsake": true,
@@ -560,7 +589,8 @@
   },
   {
     "id": "wren-token",
-    "name": "Wren's Token",
+    "name": "Nest from the Bucket",
+    "description": "Last year's nest, from Wren. It has some of her hair in it.",
     "price": 120,
     "color": "#b89146",
     "keepsake": true,

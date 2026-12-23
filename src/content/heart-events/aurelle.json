@@ -1,40 +1,97 @@
 {
   "lines": {
-    "aurelle_2_a": "PLACEHOLDER TEXT. Evening walk, notices a herb on the bank.",
-    "aurelle_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aurelle_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aurelle_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aurelle_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aurelle_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aurelle_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "aurelle_6_a": "PLACEHOLDER TEXT. Needs a remedy brewed, the player gathers.",
-    "aurelle_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aurelle_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aurelle_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aurelle_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aurelle_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aurelle_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "aurelle_rain4_a": "PLACEHOLDER TEXT. Brews a damp-weather remedy and lets the player stir.",
-    "aurelle_rain4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aurelle_rain4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aurelle_rain4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aurelle_rain4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aurelle_rain4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aurelle_rain4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "aurelle_8_a": "PLACEHOLDER TEXT. Aurelle, scene for 8 hearts. The story comes with the voice sheet.",
-    "aurelle_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aurelle_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aurelle_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aurelle_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aurelle_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aurelle_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "aurelle_10_a": "PLACEHOLDER TEXT. Aurelle, scene for 10 hearts. The story comes with the voice sheet.",
-    "aurelle_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aurelle_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aurelle_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aurelle_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aurelle_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aurelle_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "aurelle_2_01": "Stop there.",
+    "aurelle_2_02": "Your left foot.",
+    "aurelle_2_03": "Thank you. That one is not due until morning. This one is tonight.",
+    "aurelle_2_ans1": "What is it for?",
+    "aurelle_2_ans2": "I can go round.",
+    "aurelle_2_04": "Nothing. It is a fern.",
+    "aurelle_2_05": "I have other plants for being useful.",
+    "aurelle_2_06": "No. It has begun, and you would miss it.",
+    "aurelle_2_07": "Stand where you are. You are keeping the wind off.",
+    "aurelle_2_08": "While we wait. Your hands.",
+    "aurelle_2_09": "A thorn, right thumb. Two days old. You told somebody it was nothing.",
+    "aurelle_2_10": "Now it is nothing. It will close in three days. Four, if you look at it.",
+    "aurelle_2_11": "There.",
+    "aurelle_2_12": "How long was that? You may tell me. I do not always know.",
+    "aurelle_2_13": "As little as that.",
+    "aurelle_2_14": "This one is for eating. I picked it yesterday.",
+    "aurelle_2_15": "Smell it first. It may have been a different yesterday.",
+    "aurelle_4_01": "It's my knee.",
+    "aurelle_4_02": "It is your left knee. Last time it was your right.",
+    "aurelle_4_03": "It moves about.",
+    "aurelle_4_04": "Does it ache when it rains?",
+    "aurelle_4_05": "It's raining now.",
+    "aurelle_4_06": "And?",
+    "aurelle_4_07": "No. It's quite nice in here.",
+    "aurelle_4_08": "Next.",
+    "aurelle_4_09": "Oh, I'm only here with him.",
+    "aurelle_4_10": "You came an hour before him.",
+    "aurelle_4_11": "I was early.",
+    "aurelle_4_12": "Hands. You have been digging in the wet, and you have a cough. It goes in six days. With this, five.",
+    "aurelle_4_ans1": "Are they very ill?",
+    "aurelle_4_ans2": "You have a full house.",
+    "aurelle_4_13": "No. There is nothing the matter with either of them.",
+    "aurelle_4_14": "I have them down for every wet morning. Under treatment.",
+    "aurelle_4_15": "It is raining. In dry weather they are perfectly well.",
+    "aurelle_4_16": "I have never cured anybody as fast as the sun does.",
+    "aurelle_4_17": "Drink that. All of you. It is mint. It does nothing whatever.",
+    "aurelle_4_18": "That's gone straight to my knee.",
+    "aurelle_4_19": "Which one?",
+    "aurelle_4_20": "And this is for the sill. I kept it from spring. Look at it until you stop coughing.",
+    "aurelle_4_21": "Same time tomorrow?",
+    "aurelle_4_22": "Tomorrow will be dry.",
+    "aurelle_4_23": "I'll see if I can feel something coming on.",
+    "aurelle_6_01": "Do not speak. I am listening to it.",
+    "aurelle_6_02": "Ginger. Fern. Water. That is all there is in it. And it is not right.",
+    "aurelle_6_03": "I have made this for a hundred and forty years. Now and then it is right.",
+    "aurelle_6_04": "It wants one thing more. Smell it, and tell me what.",
+    "aurelle_6_ans1": "It is boiling over.",
+    "aurelle_6_ans2": "How long has it been on?",
+    "aurelle_6_05": "Is it?",
+    "aurelle_6_06": "It is.",
+    "aurelle_6_07": "I put it on when you came in.",
+    "aurelle_6_08": "No. Before that. There was frost on the window.",
+    "aurelle_6_09": "My teacher kept a boy by the fire. He said 'when'. I thought he was there for the wood.",
+    "aurelle_6_10": "Again, then. Watch it. When it is ready, pull my sleeve. I shall not notice by myself.",
+    "aurelle_6_11": "Yes.",
+    "aurelle_6_12": "I shall write it properly. Ginger, fern, water, and somebody who is hungry. Here is yours.",
+    "aurelle_6_13": "It is hot. That part I can do.",
+    "aurelle_8_01": "Your salve. It wants a while yet. Hold these for me. In order.",
+    "aurelle_8_02": "It is everybody. One card each. Hands, chiefly. Hattie, burns. Podge, the same burns. Fitch has eaten a button. Twice. It was the same button.",
+    "aurelle_8_ans1": "What does mine say?",
+    "aurelle_8_ans2": "What is in the other drawer?",
+    "aurelle_8_03": "'Thorn, right thumb. Cough, five days. Will not sit down.'",
+    "aurelle_8_04": "I have left a good deal of room.",
+    "aurelle_8_05": "Everybody.",
+    "aurelle_8_06": "Those ones are finished.",
+    "aurelle_8_07": "He made baskets. He sent to say that his chest was bad, and would I look in when I had a while.",
+    "aurelle_8_08": "I had a while. I finished the shelf I was on. I wrote the labels.",
+    "aurelle_8_09": "Then I walked down with the bottle. It was the right bottle.",
+    "aurelle_8_10": "There was somebody else's washing on the line.",
+    "aurelle_8_11": "It had been fourteen years.",
+    "aurelle_8_12": "So I write the day on every card now. I do not say 'in a while' to anybody. I say which morning.",
+    "aurelle_8_13": "I have kept it where I can see it from here. I know what it looks like by now. You have it.",
+    "aurelle_8_14": "Your salve is ready.",
+    "aurelle_8_15": "It was ready when you came in.",
+    "aurelle_10_01": "I have shut. It is the middle of the day, and I have shut.",
+    "aurelle_10_02": "Your people are a bad habit to count. You turn round to put a cup down, and it is another year.",
+    "aurelle_10_03": "I counted yours. I got a number. I am not going to tell you what it was.",
+    "aurelle_10_04": "There was nothing wrong with it. Somebody else would have been very pleased with it.",
+    "aurelle_10_05": "Where I come from, you say, 'Walk by the river with me, some time.' And they do. It may be a hundred years, but they do.",
+    "aurelle_10_06": "I was going to say that to you. I had it ready.",
+    "aurelle_10_ans1": "Some time, then.",
+    "aurelle_10_ans2": "When?",
+    "aurelle_10_07": "No.",
+    "aurelle_10_08": "I know what I do with some time. I label a shelf.",
+    "aurelle_10_09": "Yes.",
+    "aurelle_10_10": "That is exactly what is wrong with it. You have found it at once.",
+    "aurelle_10_11": "Today.",
+    "aurelle_10_12": "I have not said that before. It is very short. There is hardly anywhere to stand in it.",
+    "aurelle_10_13": "This has tied every bandage I ever put on. Wear it on your hat, so that I can see which way you went.",
+    "aurelle_10_14": "How is it done? Do you only go?",
+    "aurelle_10_15": "The kettle.",
+    "aurelle_10_16": "No. Leave it on. I should like to be back before it boils."
   },
   "events": [
     {
@@ -56,13 +113,31 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "river_path_entry"
+          "who": "aurelle",
+          "mark": "river_path_at_53_39"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "aurelle",
-          "mark": "river_path_left"
+          "who": "player",
+          "mark": "river_path_at_54_45"
+        },
+        {
+          "cmd": "put",
+          "prop": "fern",
+          "kind": "fernbud",
+          "at": "river_path_centre",
+          "dx": -16,
+          "dy": 16
+        },
+        {
+          "cmd": "pan",
+          "to": "river_path_at_53_39",
+          "ms": 1
         },
         {
           "cmd": "fade",
@@ -70,74 +145,82 @@
         },
         {
           "cmd": "walk",
+          "who": "player",
+          "path": "river_path_from_54_45_to_53_42_by_54_42"
+        },
+        {
+          "cmd": "say",
           "who": "aurelle",
-          "path": "river_path_left_to_right"
+          "line": "aurelle_2_01"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_2_02"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "walk",
           "who": "player",
-          "path": "river_path_entry_to_centre"
-        },
-        {
-          "cmd": "face",
-          "who": "aurelle",
-          "toward": "player"
+          "path": "river_path_from_53_42_to_54_42"
         },
         {
           "cmd": "face",
           "who": "player",
-          "toward": "aurelle"
-        },
-        {
-          "cmd": "pan",
-          "to": "aurelle"
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_2_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "aurelle",
-          "emote": "smile"
-        },
-        {
-          "cmd": "pose",
-          "who": "aurelle",
-          "pose": "surprise"
-        },
-        {
-          "cmd": "say",
-          "who": "aurelle",
-          "line": "aurelle_2_b"
+          "line": "aurelle_2_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "aurelle_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "aurelle_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_2_r1"
+          "line": "aurelle_2_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "aurelle",
-          "speed": 1.5
+          "line": "aurelle_2_05"
         },
         {
           "cmd": "jump",
@@ -145,21 +228,140 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_2_r2"
+          "line": "aurelle_2_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_2_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aurelle",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_2_c"
+          "line": "aurelle_2_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "aurelle",
+          "path": "river_path_from_53_39_to_54_41_by_54_39"
+        },
+        {
+          "cmd": "pose",
+          "who": "aurelle",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_2_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "aurelle",
+          "path": "river_path_from_54_41_to_53_39_by_54_39"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "remove",
+          "prop": "fern"
+        },
+        {
+          "cmd": "put",
+          "prop": "open",
+          "kind": "fern",
+          "at": "river_path_centre",
+          "dx": -16,
+          "dy": 16
+        },
+        {
+          "cmd": "pose",
+          "who": "aurelle",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_2_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_2_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_2_13"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_2_14"
         },
         {
           "cmd": "give",
@@ -171,7 +373,22 @@
           "flag": "aurelle-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_2_15"
         },
         {
           "cmd": "end"
@@ -192,68 +409,172 @@
       },
       "scene": [
         {
+          "cmd": "music",
+          "action": "play",
+          "id": "placeholder-rain-theme"
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "aurelle",
+          "mark": "at_4_20"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "aurelle",
-          "mark": "centre"
+          "who": "walter",
+          "mark": "at_4_22"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "up"
+        },
+        {
+          "cmd": "place",
+          "who": "hester",
+          "mark": "at_1_22"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "right"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "at_5_26"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_7_22",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "aurelle"
+          "cmd": "say",
+          "who": "walter",
+          "line": "aurelle_4_01"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_rain4_a"
+          "line": "aurelle_4_02"
         },
         {
-          "cmd": "emote",
-          "who": "aurelle",
-          "emote": "smile"
+          "cmd": "say",
+          "who": "walter",
+          "line": "aurelle_4_03"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_rain4_b"
+          "line": "aurelle_4_04"
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "aurelle_4_05"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "aurelle_4_07"
+        },
+        {
+          "cmd": "walk",
+          "who": "walter",
+          "path": "from_4_22_to_2_22"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_4_08"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "aurelle_4_09"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_4_10"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "aurelle_4_11"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_5_26_to_4_22_by_5_22"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_4_12"
         },
         {
           "cmd": "choose",
           "answers": [
             {
-              "line": "aurelle_rain4_ans1",
-              "goto": "yes"
+              "line": "aurelle_4_ans1",
+              "goto": "one"
             },
             {
-              "line": "aurelle_rain4_ans2",
-              "goto": "later"
+              "line": "aurelle_4_ans2",
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_rain4_r1"
+          "line": "aurelle_4_13"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "aurelle",
-          "speed": 1.5
+          "line": "aurelle_4_14"
         },
         {
           "cmd": "jump",
@@ -261,21 +582,103 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_rain4_r2"
+          "line": "aurelle_4_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_4_16"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aurelle",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "aurelle",
+          "path": "from_4_20_to_3_22_by_8_20_8_22",
+          "ms": 200
+        },
+        {
+          "cmd": "put",
+          "prop": "tea",
+          "kind": "tray",
+          "at": "centre",
+          "dx": -96,
+          "dy": 128
+        },
+        {
+          "cmd": "carry",
+          "who": "aurelle",
+          "prop": "tea",
+          "dx": -5,
+          "dy": -7
+        },
+        {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_rain4_c"
+          "line": "aurelle_4_17"
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "aurelle_4_18"
+        },
+        {
+          "cmd": "say",
+          "who": "hester",
+          "line": "aurelle_4_19"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "pose",
+          "who": "walter",
+          "pose": "slump"
+        },
+        {
+          "cmd": "walk",
+          "who": "aurelle",
+          "path": "from_3_22_to_7_22"
+        },
+        {
+          "cmd": "remove",
+          "prop": "tea"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_4_20"
         },
         {
           "cmd": "give",
@@ -287,7 +690,40 @@
           "flag": "aurelle-rain-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "aurelle_4_21"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_4_22"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "aurelle_4_23"
+        },
+        {
+          "cmd": "music",
+          "action": "stop"
         },
         {
           "cmd": "end"
@@ -310,63 +746,127 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "aurelle",
+          "mark": "at_6_11"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "aurelle",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_9_19"
+        },
+        {
+          "cmd": "put",
+          "prop": "pot",
+          "kind": "pot",
+          "at": "centre",
+          "dx": -60,
+          "dy": -60
+        },
+        {
+          "cmd": "pan",
+          "to": "at_7_13",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "aurelle"
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_9_19_to_8_11_by_9_14_9_13_9_11"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_6_a"
+          "line": "aurelle_6_01"
         },
         {
-          "cmd": "emote",
-          "who": "aurelle",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 1300
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_6_b"
+          "line": "aurelle_6_02"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_6_04"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_8_11_to_7_11_by_8_12_7_12"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "aurelle_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "aurelle_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_6_r1"
+          "line": "aurelle_6_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "aurelle",
-          "speed": 1.5
+          "line": "aurelle_6_06"
         },
         {
           "cmd": "jump",
@@ -374,21 +874,122 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_6_r2"
+          "line": "aurelle_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_6_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aurelle",
+          "speed": 1.5
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "put",
+          "prop": "pot",
+          "kind": "pot",
+          "at": "centre",
+          "dx": -80,
+          "dy": -44
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_6_c"
+          "line": "aurelle_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "pot",
+          "kind": "pot",
+          "at": "centre",
+          "dx": -60,
+          "dy": -60
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_6_10"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2100
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "pot",
+          "kind": "pot",
+          "at": "centre",
+          "dx": -80,
+          "dy": -44
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.done"
+        },
+        {
+          "cmd": "pose",
+          "who": "aurelle",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_6_11"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_6_12"
         },
         {
           "cmd": "give",
@@ -399,7 +1000,50 @@
           "flag": "aurelle-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "bowl",
+          "at": "centre",
+          "dx": -64,
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "b1",
+          "dx": -6,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_6_13"
         },
         {
           "cmd": "end"
@@ -422,63 +1066,115 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "aurelle",
+          "mark": "at_4_20"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "aurelle",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_5_26"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_7_22",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "aurelle"
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "paper",
+          "at": "centre",
+          "dx": -96,
+          "dy": 112,
+          "up": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "paper",
+          "at": "centre",
+          "dx": -77,
+          "dy": 112,
+          "up": 16
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_5_26_to_4_22_by_5_22"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_8_a"
+          "line": "aurelle_8_01"
         },
         {
-          "cmd": "emote",
-          "who": "aurelle",
-          "emote": "smile"
+          "cmd": "put",
+          "prop": "c3",
+          "kind": "paper",
+          "at": "centre",
+          "dx": -80,
+          "dy": 128
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "c3",
+          "dx": 0,
+          "dy": -7
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_8_b"
+          "line": "aurelle_8_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "aurelle_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "aurelle_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_8_r1"
+          "line": "aurelle_8_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "aurelle",
-          "speed": 1.5
+          "line": "aurelle_8_04"
         },
         {
           "cmd": "jump",
@@ -486,21 +1182,143 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_8_r2"
+          "line": "aurelle_8_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_8_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aurelle",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "aurelle",
+          "path": "from_4_20_to_6_20"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "down"
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "put",
+          "prop": "old",
+          "kind": "paper",
+          "at": "centre",
+          "dx": -48,
+          "dy": 112,
+          "up": 16
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_4_22_to_6_22"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_8_c"
+          "line": "aurelle_8_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_8_08"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.close"
+        },
+        {
+          "cmd": "remove",
+          "prop": "old"
+        },
+        {
+          "cmd": "put",
+          "prop": "bt",
+          "kind": "bottle",
+          "at": "centre",
+          "dx": -64,
+          "dy": 112,
+          "up": 16
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_8_13"
         },
         {
           "cmd": "give",
@@ -511,7 +1329,46 @@
           "flag": "aurelle-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "bt"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "aurelle",
+          "path": "from_6_20_to_4_20"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "down"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_6_22_to_4_22"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_8_15"
         },
         {
           "cmd": "end"
@@ -534,63 +1391,138 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "aurelle",
+          "mark": "at_5_20"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "aurelle",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_5_26"
+        },
+        {
+          "cmd": "put",
+          "prop": "k",
+          "kind": "pot",
+          "at": "centre",
+          "dx": -48,
+          "dy": 112,
+          "up": 16
+        },
+        {
+          "cmd": "pan",
+          "to": "at_7_22",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "aurelle"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_5_26_to_5_22"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "down"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_10_a"
+          "line": "aurelle_10_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
           "who": "aurelle",
-          "emote": "smile"
+          "path": "from_5_20_to_7_22_by_8_20_8_22"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "aurelle"
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_10_b"
+          "line": "aurelle_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_03"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_05"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_06"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "aurelle_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "aurelle_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_10_r1"
+          "line": "aurelle_10_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "aurelle",
-          "speed": 1.5
+          "line": "aurelle_10_08"
         },
         {
           "cmd": "jump",
@@ -598,21 +1530,71 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_10_r2"
+          "line": "aurelle_10_09"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aurelle",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
           "cmd": "say",
           "who": "aurelle",
-          "line": "aurelle_10_c"
+          "line": "aurelle_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "emote",
+          "who": "player",
+          "emote": "heart"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "aurelle",
+          "path": "from_7_22_to_6_22"
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_13"
         },
         {
           "cmd": "give",
@@ -623,7 +1605,65 @@
           "flag": "aurelle-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "from_5_22_to_5_25",
+              "ms": 300
+            },
+            {
+              "cmd": "walk",
+              "who": "aurelle",
+              "path": "from_6_22_to_6_24",
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "aurelle",
+          "line": "aurelle_10_16"
         },
         {
           "cmd": "end"

@@ -116,8 +116,8 @@ export function haveCount(
   chests: PlacedChest[] = [],
 ): number {
   return (
-    g.inventory.count(item) +
-    chests.reduce((n, c) => n + c.items.count(item), 0)
+    g.inventory.countAny(item) +
+    chests.reduce((n, c) => n + c.items.countAny(item), 0)
   );
 }
 
@@ -148,12 +148,12 @@ export function craft(
   const chestsBefore = chests.map((c) => c.items.save());
   for (const i of r.ingredients) {
     let left = i.count;
-    const fromPack = Math.min(left, g.inventory.count(i.item));
-    g.inventory.remove(i.item, fromPack);
+    const fromPack = Math.min(left, g.inventory.countAny(i.item));
+    g.inventory.removeAny(i.item, fromPack);
     left -= fromPack;
     for (const c of chests) {
-      const take = Math.min(left, c.items.count(i.item));
-      if (take > 0) c.items.remove(i.item, take);
+      const take = Math.min(left, c.items.countAny(i.item));
+      if (take > 0) c.items.removeAny(i.item, take);
       left -= take;
     }
   }

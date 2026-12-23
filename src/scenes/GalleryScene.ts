@@ -24,7 +24,7 @@ import type { GameState } from "../core/save";
 import { fitIcon } from "./icon-fit";
 import { iconKey } from "./art";
 import { takeEsc } from "./escape";
-import { closeWindow, frame } from "./panel";
+import { closeWindow, frame, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import type { Intent } from "../core/protocol";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
@@ -111,13 +111,11 @@ export class GalleryScene extends Phaser.Scene {
       for (let i = 0; i < this.state.inventory.size; i++) this.packCell(i);
       this.button(PACK_X, 376, "Collect rewards", () => this.collect());
     }
-    this.add.text(
-      48,
-      478,
+    hintLine(
+      this,
       this.readOnly
         ? "Hover a piece to read it.   Wheel or swipe: scroll.   Esc: close"
         : "Tap a pack item to donate one.   Tap a shelf piece, then a slot, to move it.   Esc: close",
-      { ...TEXT.body, color: INK.inkSoft },
     );
     this.input.on("pointerup", () => this.up());
     this.input.on("pointerupoutside", () => this.up());

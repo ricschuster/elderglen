@@ -1,5 +1,5 @@
 {
-  "_note": "Spouse life (note 12 slice 3, #936). Every time, number and line is a placeholder (note 07, voice sheets are M3d). Times are H:MM on the 6:00 to 26:00 day. The route is built from the person's own route in src/core/spouse.ts.",
+  "_note": "Spouse life (note 12 slice 3, #936). Every time and number is a placeholder (note 07). What they say is in spouse-voices.json. Times are H:MM on the 6:00 to 26:00 day. The route is built from the person's own route in src/core/spouse.ts.",
   "times": {
     "wake": "6:00",
     "chores": "6:30",
@@ -37,46 +37,9 @@
     "fx": "hearts"
   },
   "perk": {
-    "hearts": 12.5,
-    "line": "PLACEHOLDER TEXT: {name} left something small and bright on the table. It is for you."
+    "hearts": 12.5
   },
   "idleDefault": "rest",
-  "lines": [
-    {
-      "from": 0,
-      "lines": [
-        "PLACEHOLDER TEXT: {name} says good morning and hands you a cup.",
-        "PLACEHOLDER TEXT: {name} asks how the fields look today.",
-        "PLACEHOLDER TEXT: {name} hums while tidying the table."
-      ]
-    },
-    {
-      "from": 6,
-      "lines": [
-        "PLACEHOLDER TEXT: {name} says the house feels like home now.",
-        "PLACEHOLDER TEXT: {name} saved you the warm end of the loaf.",
-        "PLACEHOLDER TEXT: {name} tells you a small story from the village."
-      ]
-    },
-    {
-      "from": 10,
-      "lines": [
-        "PLACEHOLDER TEXT: {name} takes your hand and says nothing, which says plenty.",
-        "PLACEHOLDER TEXT: {name} says every day here is a good one.",
-        "PLACEHOLDER TEXT: {name} says the two ledgers read well together."
-      ]
-    },
-    {
-      "from": 12,
-      "lines": [
-        "PLACEHOLDER TEXT: {name} says there is nobody they would rather share a roof with.",
-        "PLACEHOLDER TEXT: {name} says the valley was waiting for you.",
-        "PLACEHOLDER TEXT: {name} says they are happy, simply and fully."
-      ]
-    }
-  ],
-  "kissLine": "PLACEHOLDER TEXT: {name} kisses you. You feel rested.",
-  "jealousy": "PLACEHOLDER TEXT: {spouse} sees the gift and smiles a little wistfully.",
   "props": {
     "_note": "Per-spouse prop block, 4 by 4 tiles at the spouse-props mark (back right corner of the spouse room, note 85). Each prop: name, dx, dy, w, h inside the block. Placeholder rectangles until the art pass.",
     "default": [

@@ -346,6 +346,12 @@ export class Friendship {
     return this.giftBlock(id, day) === undefined;
   }
 
+  /** The gift limit that stops a gift now, if one does: one a day, or two a week. */
+  giftLimit(id: string, day: number): "today" | "week" | undefined {
+    const block = this.giftBlock(id, day);
+    return block === "today" || block === "week" ? block : undefined;
+  }
+
   private giftBlock(
     id: string,
     day: number,

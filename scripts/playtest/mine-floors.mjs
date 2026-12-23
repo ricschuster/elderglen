@@ -9,6 +9,7 @@ const secs = Number(process.argv[2] || 12);
 for (const id of ["mines-30", "mines-60", "mines-100"]) {
   const { b, p, errs } = await launch({ fresh: true });
   const bot = new Bot(p, errs);
+  bot.skipScenes = true;
   const r = await p.evaluate((n) => JSON.stringify(window.farmStage(n)), id);
   if (!r.includes('"problems":[]')) finding(`${id}: stage problems ${r}`);
   await sleepMs(1500);

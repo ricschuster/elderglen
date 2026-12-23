@@ -7,6 +7,7 @@ import {
   tileBlockedNoHorse,
   type BlockWorld,
 } from "../src/core/blocking";
+import { NOTE_STONE } from "../src/core/ending";
 import { FarmMap, type TiledMapJson } from "../src/core/map";
 import { newGame } from "../src/core/save";
 
@@ -60,6 +61,22 @@ describe("tile blocking", () => {
   it("reads soil and the outdoor world off the map", () => {
     expect(outdoorSoil(soilMap())).toBe(true);
     expect(outdoorWorld(soilMap(), "farm")).toBe(true);
+  });
+
+  it("has the note's stone solid in the Secret Woods, outside the hall", () => {
+    const w = { ...world(), mapId: NOTE_STONE.map };
+    expect(tileBlockedNoHorse(w, 4, 4)).toBe(false);
+    w.map = FarmMap.fromTiled({
+      width: 40,
+      height: 20,
+      tilewidth: 16,
+      tileheight: 16,
+      layers: [
+        { name: "collision", type: "tilelayer", data: new Array(800).fill(0) },
+      ],
+    } as TiledMapJson);
+    expect(tileBlockedNoHorse(w, NOTE_STONE.x, NOTE_STONE.y)).toBe(true);
+    expect(tileBlockedNoHorse(w, NOTE_STONE.x, NOTE_STONE.y + 1)).toBe(false);
   });
 
   it("has no gate on a plain tile", () => {

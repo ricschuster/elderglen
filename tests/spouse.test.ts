@@ -346,7 +346,6 @@ describe("the kiss and the lines", () => {
       new Set([0, 1, 2, 3, 4, 5].map((d) => spouseLine(g, "bramwell", d)));
     expect(seen(low).size).toBeGreaterThan(1);
     for (const l of seen(low)) expect(seen(high)).not.toContain(l);
-    expect([...seen(low)][0]).toContain("Bramwell");
   });
 
   it("saves the kiss day", () => {
@@ -400,14 +399,14 @@ describe("jealousy", () => {
     g.inventory.add("pearl-lobster");
     const r = meet(g, "aurelle", "pearl-lobster");
     expect(r.consumed).toBe("pearl-lobster");
-    expect(r.message).toMatch(/wistful/);
+    expect(r.message).toContain(jealousyLine(g, "aurelle", "love"));
     const single = newGame();
     single.friendship.meet("aurelle");
     single.friendship.award("aurelle", 8 * HEART);
     single.friendship.giveBouquet("aurelle");
     single.inventory.add("pearl-lobster");
-    expect(meet(single, "aurelle", "pearl-lobster").message).not.toMatch(
-      /wistful/,
+    expect(meet(single, "aurelle", "pearl-lobster").message).not.toContain(
+      "hears of it",
     );
   });
 });

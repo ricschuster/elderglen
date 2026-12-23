@@ -46,7 +46,7 @@ const first = await w.p.evaluate(async () => {
 });
 log("goal staged", JSON.stringify(first));
 
-await bot.actAt(6, 1);
+await bot.actAt(6, 3);
 await sleepMs(400);
 ok(
   (await scenes()).includes("walllist"),

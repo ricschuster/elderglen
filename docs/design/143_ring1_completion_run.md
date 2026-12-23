@@ -21,8 +21,8 @@ shortened context can go on from it. Tick the list as packages land.
    at a time (the machine has frozen under load).
 9. **Agents:** at most three at once. Opus writes the lore, story and scenes; Sonnet builds.
 
-**Pause (owner, 2026-12-22):** stop after the first pull request is merged and wait for the owner. Start no
-new package before it. The run goes on from the open boxes below when the owner says so.
+**Paused and resumed (owner, 2026-12-22):** the run stopped after the first pull request (#1186) and goes on since
+18:10 the same day.
 
 ## Blocks
 
@@ -34,22 +34,39 @@ new package before it. The run goes on from the open boxes below when the owner 
   - [x] Greenhouse, farm cave, barn and coop lanterns: drawn (N7a), passed by review (N7b).
 - [x] **B, lore and story design:** the history, the books, songs, inscriptions and room scenes. Written and
       read through 2026-12-22 (note 144).
-- [ ] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
+- [x] **C, story build:** note 113 (#1024), the bridge scene and letter (#603), the lore systems, the
       summit scene's lines (#196). Packages:
   - [x] C1 found pages, the page shelf, inscriptions.
   - [x] C2 the doorstop and the six hall room scenes.
-  - [ ] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit.
-  - [ ] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring.
-  - [ ] C5 songs, tales, the summit lines and the small data edits of note 144 section 9.
-- [ ] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
+  - [x] C3 the bridge scene, the letter, Aldreth's trail and stage 3 visit. Played by `ending.mjs`.
+  - [x] C4 the stew quest, its recipe, Rosmarin's ring shop with the beach ring. Played by `stew.mjs`.
+  - [x] C5 songs, tales, the summit lines and the small data edits of note 144 section 9. Played by `songs.mjs`.
+- [x] **D, heart events:** all 150 scenes (#950). The 2 and 6 heart scenes are placeholder text too, so they
       are written with the 90. Five batches of six people, voices in note 145.
-  - [ ] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30.
-  - [ ] D2 to D5, the other 24 people. D6, the placeholder lines in `spouse.json`, `children.json` and
-        `letters.json`.
-- [ ] **E, systems left in M3b:** #876, #951, Last Seat numbers (#181), open bugs #1142 and #1124.
-  - [ ] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts.
+  - [x] D1 Rosmarin, Rundahl, Dilly, Korvi, Marl, Maren, and the voice sheet for all 30.
+  - [x] D2 Odette, Dorrie, Fitch, Alder, Bramwell, Hattie.
+  - [x] D3 Podge, Pim, Aurelle, Dunmar, Tilda, Rufus. Played both ways and swept on current code.
+  - [x] D4 Wren, Cuthbert, Cordelia, Barnaby, Linnet, Thistle. Played both ways on current code.
+  - [x] D5 Hester, Walter, Toby, Rushie, Thalwen, Aldreth. All 30 scenes swept, both answers.
+  - [x] D6 the placeholder text everywhere else: spouse, children, letters, courtship, ledger, feast.
+  - [x] D7 everyday talk and gift lines in each villager's own voice (they were one shared line for all).
+  - [x] D8 the villagers stand at the wedding.
+  - [x] D9 names and descriptions for the 60 heart gifts. Their pictures are an art job (list below).
+- [x] **E, systems left in M3b:** #951 (`docs/play-checklist.md`), open bugs #1142 and #1124. Last Seat numbers (#181) are settled in note
+      16; the festivals (#876) are all built and only need their playtests in block F.
+  - [x] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts. Played by `bed.mjs`,
+        `restart-day.mjs` and `touch.mjs`; #1142 was already fixed (#1153). The tablet script
+        `wedding-morning.mjs` was not run.
+- [ ] **A1, story art:** the bridge and its props, ten carvings, hall scene props, stew icon and fairy ring, heart event
+      props. All drawn and in the game. An independent reviewer passed the bridge and the carvings; the hall props had
+      seven fixes that were not looked at again; the stew icon, fairy ring, heart props and emotes were not reviewed. The
+      climbing tree and the tide strip were not seen in the game, nor the winter ring and tree.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
+  - [x] F1 the simulation finishes the Last Seat and reaches the ending from day 1; `finish.mjs` plays the last days in the
+        game from its save.
+  - [x] F2 `sweep.mjs`: all nine festivals with both variants, 11 of 11, and the 150 heart events (2026-12-23).
+  - [ ] F3 `all.mjs`, every pass or fail playtest, on the final code.
 
 ## Decisions made in the run
 
@@ -65,13 +82,37 @@ new package before it. The run goes on from the open boxes below when the owner 
 
 ## Art still wanted by the story build
 
-- Carvings drawn with a rock as a stand-in: lintel, plaque, nail, mine, deep, oak, milestone (with the chalk
-  candle), stack, footbridge, delta. The doorstop and the scene props are
-  rectangles in `src/scenes/story-props.ts` (list in note 144, C2).
+- The 60 heart gifts (D9) still show as colour swatches. How each should look:
+  - Keepsakes at 8 hearts (furniture, `<person>-token`): Half a Tally Stick: split stick, one notch; The Third Cup:
+    chipped tin cup; Thursday's Quiet Bell: small dented lamb bell; Korvi's First Nail: hooked iron nail; Very Small
+    Crown Stone: tiny wedge of cut stone; A Peg with a Turnip: wooden peg, turnip on top; An Inch of Pencil: chewed
+    pencil stub; The Night Lamp: small brass lamp, low flame; Thing from a Pocket: odd fluffy pocket thing; The Plum
+    Pot: empty clay pot; Best Hinge This Month: shining iron gate hinge; The OPEN Card: window card reading OPEN; The
+    Apron Spoon: long worn wooden spoon; One End of a Rope: rope end, tight knot; The Right Bottle: full bottle, old
+    label; Board from the Gap: thin board, shelf label; Plan of an Unbuilt Room: plan, round window, water stain; The
+    First Chair Leg: crooked chair leg, singed; Nest from the Bucket: small round wren's nest; The Nineteenth Key: old
+    key, blank tag; Cordelia's Hat Block: bare wooden head; Hat with Nobody in It: sketch of empty hat; Map as Far as
+    the Gate: map, one half blank; Thistle's Blotter: blotter, backward ink; A Mitten, Too Small: tiny blue mitten;
+    One Coat Button: big horn coat button; Stamp with a Boat: small blue boat stamp; Gran's Fishing Float: red float,
+    painted face; The Trunk Key: shell-headed brass key; The Old Bag Strap: worn leather strap, buckle.
+  - Ribbons at 10 hearts (worn on the hat, `<person>-ribbon`): Rosmarin's Hat Ribbon: old gold hat ribbon; Greencoat
+    Lining: strip of green lining; Second Prize Ribbon: faded red show ribbon; The Hammer Cord: dark leather hammer
+    cord; First Yard of Line: knotted measuring cord; Maren's Hand Wrap: washed linen hand wrap; Ribbon, Forty Gold:
+    fine red shop ribbon; First Apron String: floury white string; Parcel Ribbon: blue parcel ribbon, creased; Young
+    Tree Tie: soft loop of green twine; Old Apron Lace: worn brown leather lace; Hattie's Apron String: white apron
+    string, bow; Roasting String: clean kitchen string; River Root Ribbon: muddy orange ribbon; Bandage Tie: white
+    linen bandage tie; Page 211 Marker: grey silk book marker; Plumb Line Cord: chalky blue cord; First Knife Cord:
+    rough cord, wood shavings; Branch Marker: bright knotted cloth strip; The 'Urgent' Ribbon: red tape, wax crumbs;
+    Matching Hat Strip: plain grey felt strip; Barnaby's Hatband: hatband with pencil loop; Linnet's Hair Ribbon:
+    green hair ribbon; Thistle's Page Marker: plum ribbon, frayed end; Edging with a Loose End: wool edging, loose
+    thread; Lamp Holder's String: short knife-cut string; Bit of Barge Rope: frayed tarry rope; Line from the Tangle:
+    kinked pale fishing line; Wrapping off a Cup: sea blue silk strip; Post Bundle Tie: brown post twine.
 
 ## Pictures for the owner (drawn, not approved by the owner)
 
 In `art-source/build/review/`: `n1e-fisher-ingame.png`, `n2f-farm-ingame.png`, `n2g-incubator.png`,
 `n1-farmstead-ingame.png`, `n3-forge-ingame.png`, `n3f-ingame.png` (mine hall, forge at night),
 `n4c-tower-ingame.png`, `n8-ingame.png` (Maren's room, the tent, the elf house),
-`n7b-ingame.png` (greenhouse, farm cave, barn and coop at night).
+`n7b-ingame.png` (greenhouse, farm cave, barn and coop at night). Story art: `a1-bridge-ingame.png`,
+`a1-carvings-ingame.png`, `a1-hall-ingame.png` (from before the last seven fixes), `a1-stew.png`, `a1-heart.png`,
+`a1-heart-ingame.png`.

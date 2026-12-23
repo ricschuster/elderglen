@@ -7,7 +7,7 @@
   },
   {
     "id": "alder-token",
-    "name": "Alder's Token",
+    "name": "The Plum Pot",
     "sellPrice": 0,
     "keep": true
   },
@@ -19,7 +19,7 @@
   },
   {
     "id": "aldreth-token",
-    "name": "Aldreth's Token",
+    "name": "The Old Bag Strap",
     "sellPrice": 0,
     "keep": true
   },
@@ -146,7 +146,7 @@
   },
   {
     "id": "aurelle-token",
-    "name": "Aurelle's Token",
+    "name": "The Right Bottle",
     "sellPrice": 0,
     "keep": true
   },
@@ -180,7 +180,7 @@
   },
   {
     "id": "barnaby-token",
-    "name": "Barnaby's Token",
+    "name": "Hat with Nobody in It",
     "sellPrice": 0,
     "keep": true
   },
@@ -363,7 +363,7 @@
   },
   {
     "id": "bramwell-token",
-    "name": "Bramwell's Token",
+    "name": "Best Hinge This Month",
     "sellPrice": 0,
     "keep": true
   },
@@ -519,6 +519,12 @@
     "id": "carp-roe",
     "name": "Carp roe",
     "sellPrice": 25
+  },
+  {
+    "id": "carriers-mark",
+    "name": "Carrier's mark",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "carved-bead",
@@ -801,7 +807,7 @@
   },
   {
     "id": "cordelia-token",
-    "name": "Cordelia's Token",
+    "name": "Cordelia's Hat Block",
     "sellPrice": 0,
     "keep": true
   },
@@ -1033,7 +1039,7 @@
   },
   {
     "id": "cuthbert-token",
-    "name": "Cuthbert's Token",
+    "name": "The Nineteenth Key",
     "sellPrice": 0,
     "keep": true
   },
@@ -1138,7 +1144,7 @@
   },
   {
     "id": "dilly-token",
-    "name": "Dilly's Token",
+    "name": "Thursday's Quiet Bell",
     "sellPrice": 0,
     "keep": true
   },
@@ -1156,7 +1162,7 @@
   },
   {
     "id": "dorrie-token",
-    "name": "Dorrie's Token",
+    "name": "The Night Lamp",
     "sellPrice": 0,
     "keep": true
   },
@@ -1193,7 +1199,7 @@
   },
   {
     "id": "dunmar-token",
-    "name": "Dunmar's Token",
+    "name": "Board from the Gap",
     "sellPrice": 0,
     "keep": true
   },
@@ -1488,7 +1494,7 @@
   },
   {
     "id": "fitch-token",
-    "name": "Fitch's Token",
+    "name": "Thing from a Pocket",
     "sellPrice": 0,
     "keep": true
   },
@@ -2048,7 +2054,7 @@
   },
   {
     "id": "hattie-token",
-    "name": "Hattie's Token",
+    "name": "The OPEN Card",
     "sellPrice": 0,
     "keep": true
   },
@@ -2246,7 +2252,7 @@
   },
   {
     "id": "hester-token",
-    "name": "Hester's Token",
+    "name": "A Mitten, Too Small",
     "sellPrice": 0,
     "keep": true
   },
@@ -2512,7 +2518,7 @@
   },
   {
     "id": "korvi-token",
-    "name": "Korvi's Token",
+    "name": "Korvi's First Nail",
     "sellPrice": 0,
     "keep": true
   },
@@ -2611,7 +2617,7 @@
   },
   {
     "id": "linnet-token",
-    "name": "Linnet's Token",
+    "name": "Map as Far as the Gate",
     "sellPrice": 0,
     "keep": true
   },
@@ -2687,7 +2693,7 @@
   },
   {
     "id": "maren-token",
-    "name": "Maren's Token",
+    "name": "A Peg with a Turnip",
     "sellPrice": 0,
     "keep": true
   },
@@ -2711,7 +2717,7 @@
   },
   {
     "id": "marl-token",
-    "name": "Marl's Token",
+    "name": "Very Small Crown Stone",
     "sellPrice": 0,
     "keep": true
   },
@@ -3000,7 +3006,7 @@
   },
   {
     "id": "odette-token",
-    "name": "Odette's Token",
+    "name": "An Inch of Pencil",
     "sellPrice": 0,
     "keep": true
   },
@@ -3257,7 +3263,7 @@
   },
   {
     "id": "pim-token",
-    "name": "Pim's Token",
+    "name": "One End of a Rope",
     "sellPrice": 0,
     "keep": true
   },
@@ -3335,7 +3341,7 @@
   },
   {
     "id": "podge-token",
-    "name": "Podge's Token",
+    "name": "The Apron Spoon",
     "sellPrice": 0,
     "keep": true
   },
@@ -3650,6 +3656,12 @@
     "sellPrice": 50
   },
   {
+    "id": "remembrance-stew",
+    "name": "Remembrance stew",
+    "sellPrice": 300,
+    "energy": 200
+  },
+  {
     "id": "rime-crystal",
     "name": "Rime crystal",
     "sellPrice": 75
@@ -3719,7 +3731,7 @@
   },
   {
     "id": "rosmarin-token",
-    "name": "Rosmarin's Token",
+    "name": "Half a Tally Stick",
     "sellPrice": 0,
     "keep": true
   },
@@ -3755,19 +3767,19 @@
   },
   {
     "id": "rufus-token",
-    "name": "Rufus's Token",
+    "name": "The First Chair Leg",
     "sellPrice": 0,
     "keep": true
   },
   {
     "id": "rundahl-supper",
-    "name": "Rundahl's Hash",
+    "name": "Greencoat's Hash",
     "sellPrice": 150,
     "energy": 140
   },
   {
     "id": "rundahl-token",
-    "name": "Rundahl's Token",
+    "name": "The Third Cup",
     "sellPrice": 0,
     "keep": true
   },
@@ -3803,7 +3815,7 @@
   },
   {
     "id": "rushie-token",
-    "name": "Rushie's Token",
+    "name": "Gran's Fishing Float",
     "sellPrice": 0,
     "keep": true
   },
@@ -4377,13 +4389,13 @@
   },
   {
     "id": "thalwen-token",
-    "name": "Thalwen's Token",
+    "name": "The Trunk Key",
     "sellPrice": 0,
     "keep": true
   },
   {
     "id": "thistle-token",
-    "name": "Thistle's Token",
+    "name": "Thistle's Blotter",
     "sellPrice": 0,
     "keep": true
   },
@@ -4417,7 +4429,7 @@
   },
   {
     "id": "tilda-token",
-    "name": "Tilda's Token",
+    "name": "Plan of an Unbuilt Room",
     "sellPrice": 0,
     "keep": true
   },
@@ -4440,7 +4452,7 @@
   },
   {
     "id": "toby-token",
-    "name": "Toby's Token",
+    "name": "Stamp with a Boat",
     "sellPrice": 0,
     "keep": true
   },
@@ -4629,7 +4641,7 @@
   },
   {
     "id": "walter-token",
-    "name": "Walter's Token",
+    "name": "One Coat Button",
     "sellPrice": 0,
     "keep": true
   },
@@ -4836,7 +4848,7 @@
   },
   {
     "id": "wren-token",
-    "name": "Wren's Token",
+    "name": "Nest from the Bucket",
     "sellPrice": 0,
     "keep": true
   },

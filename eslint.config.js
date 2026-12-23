@@ -9,6 +9,7 @@ export default tseslint.config(
       "android",
       "node_modules",
       "scripts",
+      "art-source/build",
       "spikes",
       "docs/reference",
       "docs/wiki",

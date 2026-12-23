@@ -38,7 +38,7 @@
     "id": "summit-letter",
     "sender": "The hat-makers",
     "title": "A crown, and a lamp",
-    "body": "The whole valley is tended, and word of it has reached our workshop. There is a hat waiting at the hatter's counter. With this letter comes a brass lamp from the lamp-makers, with a flame that holds steady through ash and wind. Hang it somewhere you will see it.",
+    "body": "The whole valley is tended, and word of it has reached our workshop. There is a hat waiting at the hatter's counter. With this letter comes a brass lamp from the lamp-makers, with a flame that holds steady in any wind. Hang it somewhere you will see it.",
     "trigger": {
       "kind": "achievement",
       "id": "summit"
@@ -51,7 +51,7 @@
     "id": "odette-recipe-5",
     "sender": "Odette",
     "title": "A pie for market day",
-    "body": "PLACEHOLDER TEXT. Here is the pie I make when the shelves are full. Do not let the leeks go soft.",
+    "body": "This is the pie I make when the shelves are full. One potato, one leek, one cheese. Use the leek first, it won't wait. I don't charge for the recipe. I charge for leek seed.",
     "trigger": {
       "kind": "hearts",
       "villager": "odette",
@@ -65,7 +65,7 @@
     "id": "odette-recipe-10",
     "sender": "Odette",
     "title": "The hotpot",
-    "body": "PLACEHOLDER TEXT. This one I keep for the cold evenings. I do not write it down for just anyone.",
+    "body": "The hotpot. One pumpkin, one mushroom, one potato, and an evening. I've never sold this one, because I couldn't agree a price with myself. Don't leave it lying about.",
     "trigger": {
       "kind": "hearts",
       "villager": "odette",
@@ -79,7 +79,7 @@
     "id": "odette-tea-sapling",
     "sender": "Odette",
     "title": "Tea from the back room",
-    "body": "PLACEHOLDER TEXT. You asked about the tea I keep behind the counter. Here is how to start a bush of your own.",
+    "body": "You count honestly, so here's something from the back room. It's how to start a tea bush. Two mixed seeds, five fiber, five wood. Plant it, leave it be, and pick the leaves when they come. It's cheaper than buying mine. Tell nobody I wrote that.",
     "trigger": {
       "kind": "event",
       "event": "odette-store-2"
@@ -92,7 +92,7 @@
     "id": "alder-garden-pot",
     "sender": "Alder",
     "title": "Pots for the greenhouse",
-    "body": "PLACEHOLDER TEXT. The Larder is mended, and the glass wants something growing in it. A pot takes a little clay, some stone and a clear crystal. Here is how it is made.",
+    "body": "The Larder's mended, and there's all that glass with nothing growing behind it. You'll want pots. One clay, ten stone and a refined crystal makes one, and I've written out how. Put in anything you like. Then stop and look at it a while. That's the main part.",
     "trigger": {
       "kind": "room",
       "room": "larder"
@@ -105,7 +105,7 @@
     "id": "hattie-recipe-5",
     "sender": "Hattie",
     "title": "Custard from the inn",
-    "body": "PLACEHOLDER TEXT. The inn's custard, as promised. Two eggs, and patience.",
+    "body": "Have you eaten? This is the custard, the inn's own. Two eggs, one milk, and don't you walk away from it. I walked away from it once. Podge still talks about that pan. Eat it hot, and bring the dish back!",
     "trigger": {
       "kind": "hearts",
       "villager": "hattie",
@@ -119,7 +119,7 @@
     "id": "hattie-recipe-10",
     "sender": "Hattie",
     "title": "My roast",
-    "body": "PLACEHOLDER TEXT. The roast the inn is known for. Keep it in the family of friends.",
+    "body": "This is the roast. Everybody asks, and I always say it's a secret, and then I shout it across the kitchen. Two potatoes, one leek, one mushroom. Make too much. Somebody always turns up.",
     "trigger": {
       "kind": "hearts",
       "villager": "hattie",
@@ -133,7 +133,7 @@
     "id": "fish-seed-letter",
     "sender": "The harbour fishers",
     "title": "Every fish on the line",
-    "body": "PLACEHOLDER TEXT. Word came up the coast that you have landed every fish the valley holds. We have kept something back for such a day. It is an elderfruit, and it is yours.",
+    "body": "Word came down the river that you've landed every ordinary fish the valley has. We checked with the fish. We'd put something by for the day somebody did it: an elderfruit. Eat it, and you'll find you've a bit more go in you, for good. The first of us to try it rowed home twice.",
     "trigger": {
       "kind": "fish-roster"
     },
@@ -150,7 +150,7 @@
     "id": "cuthbert-hall-hint",
     "sender": "Cuthbert",
     "title": "A word about the hall",
-    "body": "PLACEHOLDER TEXT. The next bundle the hall wants is the one you are closest to. Look at the board by the door, then come and tell me how it goes.",
+    "body": "One does not like to press. But if any of the hall's bundles are still open, one would begin with whichever is nearest done. The list is on the board by the door. Then do come and say how it goes. One has a form for it, and nobody has ever filled one in.",
     "trigger": {
       "kind": "event",
       "event": "cuthbert-square-6"
@@ -160,7 +160,7 @@
     "id": "price-rise-letter",
     "sender": "The carpenter and the smith",
     "title": "A change in prices",
-    "body": "PLACEHOLDER TEXT. The price of raw materials at the carpenter's and the smith's has gone up.",
+    "body": "Dear customer. The price of raw materials has gone up at both our counters: ore, coal and the rest. What we pay you has not changed. Tilda says that's the measure of it. Bramwell says sorry. You can still dig your own, and that costs what it always did.",
     "trigger": {
       "kind": "year",
       "year": 2

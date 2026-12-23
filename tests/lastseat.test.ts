@@ -90,7 +90,8 @@ describe("the Last Seat, bundles 27 to 30", () => {
     const wallet = { money: 0 };
     fillHall(hall, inv, wallet);
     expect(hall.bridgeMended).toBe(true);
-    expect(inv.count("elf-letter")).toBe(1);
+    // The letter is the reward, but it is handed over on the bridge (note 144).
+    expect(inv.count("elf-letter")).toBe(0);
     expect(inv.count("magnet-ring")).toBe(1);
     expect(hall.allComplete).toBe(true);
   });

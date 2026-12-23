@@ -1,5 +1,5 @@
 {
-  "note": "The carved inscriptions (docs/design/144_ring1_lore_texts.md section 4). Action on the tile shows the words. standin: no picture exists there yet, so a rock picture is drawn (art pass). block: the tile is open ground in the map file, so it is made solid on load.",
+  "note": "The carved inscriptions (docs/design/144_ring1_lore_texts.md section 4). Action on the tile shows the words. picture: the carving drawn on the tile (art-source/objects/story-carve-<picture>.png); without it the map's own art already holds the words. block: the tile is open ground in the map file, so it is made solid on load.",
   "inscriptions": [
     {
       "id": "carve-bridge",
@@ -24,7 +24,7 @@
       "y": 32,
       "holder": "Beam over the door",
       "words": "COME IN. SIT DOWN. HATS STAY ON.",
-      "standin": true
+      "picture": "lintel"
     },
     {
       "id": "carve-plaque",
@@ -33,16 +33,16 @@
       "y": 2,
       "holder": "Hearth stone",
       "words": "ONE PLACE MORE THAN WE ARE.",
-      "standin": true
+      "picture": "plaque"
     },
     {
       "id": "carve-nail",
       "map": "hall",
-      "x": 11,
+      "x": 13,
       "y": 5,
       "holder": "A row of hat pegs with one bent nail at the end",
       "words": "CROWNS.",
-      "standin": true
+      "picture": "nail"
     },
     {
       "id": "carve-mine",
@@ -51,7 +51,7 @@
       "y": 2,
       "holder": "Wall slab, the last word half gone",
       "words": "METAL FOR TWELVE LAMPS. WHEN YOU HAVE IT, ST",
-      "standin": true
+      "picture": "mine"
     },
     {
       "id": "carve-deep",
@@ -60,7 +60,7 @@
       "y": 0,
       "holder": "Wall slab",
       "words": "HERE THE WARM METAL ENDS. WE LEFT SOME. LEAVE SOME.",
-      "standin": true
+      "picture": "deep"
     },
     {
       "id": "carve-oak",
@@ -69,7 +69,7 @@
       "y": 4,
       "holder": "Moss covered stone",
       "words": "PLANTED FOR NO ONE YOU WILL MEET. SIT IN THE SHADE ANYWAY.",
-      "standin": true,
+      "picture": "oak",
       "block": true
     },
     {
@@ -79,7 +79,7 @@
       "y": 45,
       "holder": "Leaning milestone",
       "words": "HIGHSILL, TWELVE LAMPS. SUPPER, NOT FAR.",
-      "standin": true,
+      "picture": "milestone",
       "block": true,
       "candle": "Below the words, a candle in fresh chalk."
     },
@@ -98,7 +98,7 @@
       "y": 26,
       "holder": "Neat old stack, each stone numbered",
       "words": "HEARTHWELL, 1 TO 60. KEEP DRY. 61 IS WITH THE WARDEN.",
-      "standin": true,
+      "picture": "stack",
       "block": true
     },
     {
@@ -108,7 +108,7 @@
       "y": 38,
       "holder": "Parapet stone",
       "words": "QUOIN AND DAUGHTERS. NOT FINISHED.",
-      "standin": true
+      "picture": "footbridge"
     },
     {
       "id": "carve-cove",
@@ -125,7 +125,7 @@
       "y": 42,
       "holder": "Mooring stone",
       "words": "TIE UP. THE TIDE WILL WAIT. THE SOUP WILL NOT.",
-      "standin": true
+      "picture": "delta"
     }
   ]
 }

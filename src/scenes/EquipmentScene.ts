@@ -4,7 +4,7 @@ import { bootsById, RING_SLOTS, RINGS, ringById } from "../core/equipment";
 import { packRings } from "../core/forge";
 import { packBoots } from "../core/tailoring";
 import type { GameState } from "../core/save";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
 
@@ -27,16 +27,8 @@ export class EquipmentScene extends Phaser.Scene {
 
   create(): void {
     frame(this, "Rings and boots", () => this.close());
-    this.add.text(
-      48,
-      482,
-      "Arrows: move   Enter: wear or take off   Esc: close",
-      {
-        ...TEXT.body,
-        color: INK.inkSoft,
-      },
-    );
-    this.note = this.add.text(24, 470, "", {
+    hintLine(this, "Arrows: move   Enter: wear or take off   Esc: close");
+    this.note = this.add.text(48, 432, "", {
       ...TEXT.body,
       color: INK.gold,
     });

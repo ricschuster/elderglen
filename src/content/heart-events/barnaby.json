@@ -1,40 +1,91 @@
 {
   "lines": {
-    "barnaby_2_a": "PLACEHOLDER TEXT. Sketches the player in the wrong hat.",
-    "barnaby_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "barnaby_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "barnaby_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "barnaby_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "barnaby_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "barnaby_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "barnaby_6_a": "PLACEHOLDER TEXT. Plays a prank on Cordelia, the player is in on it.",
-    "barnaby_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "barnaby_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "barnaby_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "barnaby_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "barnaby_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "barnaby_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "barnaby_4_a": "PLACEHOLDER TEXT. Barnaby, scene for 4 hearts. The story comes with the voice sheet.",
-    "barnaby_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "barnaby_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "barnaby_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "barnaby_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "barnaby_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "barnaby_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "barnaby_8_a": "PLACEHOLDER TEXT. Barnaby, scene for 8 hearts. The story comes with the voice sheet.",
-    "barnaby_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "barnaby_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "barnaby_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "barnaby_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "barnaby_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "barnaby_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "barnaby_10_a": "PLACEHOLDER TEXT. Barnaby, scene for 10 hearts. The story comes with the voice sheet.",
-    "barnaby_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "barnaby_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "barnaby_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "barnaby_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "barnaby_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "barnaby_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "barnaby_2_01": "Good morning! Lovely sunrise. Stand there. I need somebody with no expression.",
+    "barnaby_2_02": "Put this on. It doesn't suit you.",
+    "barnaby_2_03": "Perfect. That's exactly wrong. Now be a heron. Up on one leg.",
+    "barnaby_2_04": "The other one.",
+    "barnaby_2_05": "Don't turn round. There's nothing behind you.",
+    "barnaby_2_ans1": "Is it the right hat?",
+    "barnaby_2_ans2": "How do I look?",
+    "barnaby_2_06": "No. It's Cordelia's second worst.",
+    "barnaby_2_07": "The worst one's out. It's got a customer in it.",
+    "barnaby_2_08": "Like a heron at a wedding.",
+    "barnaby_2_09": "On the bride's side.",
+    "barnaby_2_10": "Beaks up, please. Yours. Only yours. There's nobody else here.",
+    "barnaby_2_11": "Done. Have this, for the leg. I've been carrying it about all day, to keep it from somebody who'd drink it.",
+    "barnaby_2_12": "It's a good one, too. I've got all four of you.",
+    "barnaby_2_13": "May one put one's leg down?",
+    "barnaby_2_14": "I finished ages ago.",
+    "barnaby_4_01": "Sit down! I've made supper. Cordelia made it. I've improved it.",
+    "barnaby_4_02": "It's a pie with wine in it. I felt there was too much pie, so I took some out.",
+    "barnaby_4_03": "That's the lid. Isn't it good? It goes right down to the plate.",
+    "barnaby_4_ans1": "There is no pie in this.",
+    "barnaby_4_ans2": "What is in the cup?",
+    "barnaby_4_04": "No. You've put your finger on it.",
+    "barnaby_4_05": "It's a short walk from the shop, but there's a stile. One gets peckish on a stile.",
+    "barnaby_4_06": "Wine. With corn in it.",
+    "barnaby_4_07": "That's the crust. It's fallen in.",
+    "barnaby_4_08": "I call it a pie without the pie. I've written it down for you. Where it says 'pastry', take no notice.",
+    "barnaby_4_09": "You see? You'd never get that out of a pie.",
+    "barnaby_4_10": "Barnaby. I left a pie on the sill.",
+    "barnaby_4_11": "It's here. I've been guarding it.",
+    "barnaby_4_12": "There's a note in it.",
+    "barnaby_4_13": "'It was me. The Reeve.'",
+    "barnaby_4_14": "There you are, then. He's confessed.",
+    "barnaby_6_01": "Sh! No, don't sh, it looks odd. That's Cordelia's hat. And this is a hat with bells on.",
+    "barnaby_6_02": "There. She'll put it on without looking. She'll go right across the inn in it, with her chin up!",
+    "barnaby_6_ans1": "She will be furious.",
+    "barnaby_6_ans2": "Will she know that it was us?",
+    "barnaby_6_03": "Furious! I'm counting on it. I've brought a spare handkerchief.",
+    "barnaby_6_04": "Not possibly. We'll be the two people lying on the floor.",
+    "barnaby_6_05": "Look natural. More natural. Oh, never mind.",
+    "barnaby_6_06": "Good evening, Barnaby.",
+    "barnaby_6_07": "She hasn't noticed.",
+    "barnaby_6_08": "Hattie's got one.",
+    "barnaby_6_09": "Podge has got one.",
+    "barnaby_6_10": "What a nice quiet evening. Why have you two come without?",
+    "barnaby_6_11": "Who told you?",
+    "barnaby_6_12": "You did. On Tuesday, in your sleep. You did all the voices.",
+    "barnaby_6_13": "I ran up fourteen. These were left.",
+    "barnaby_6_14": "I'd like it known that it all went just as I meant it to.",
+    "barnaby_6_15": "One was told that it was compulsory.",
+    "barnaby_8_01": "You're late, so I've started without either of us. Have a look at my book. It's the brown one. I'll get the cups.",
+    "barnaby_8_02": "That's the other brown one.",
+    "barnaby_8_03": "It isn't mine. I found it. In my coat. In my drawing.",
+    "barnaby_8_04": "That's Hattie, asleep. She's got a plate in each hand.",
+    "barnaby_8_05": "That's the reeve, saying good night to the lamp.",
+    "barnaby_8_06": "Cordelia's not in there. She's on the wall, at home, behind a calendar.",
+    "barnaby_8_ans1": "These are not jokes.",
+    "barnaby_8_ans2": "Why do you hide them?",
+    "barnaby_8_07": "No.",
+    "barnaby_8_08": "It's an awful thing to have found on you.",
+    "barnaby_8_09": "If it's a pear, nobody tells you it's a good pear.",
+    "barnaby_8_10": "They'd say these were good. Then I'd have to be.",
+    "barnaby_8_11": "I do everybody in the hats, on the green, and we all laugh. Then I go home, and I take the hats off.",
+    "barnaby_8_12": "That's you. That's as far as I've got. I've got the hat.",
+    "barnaby_8_13": "I've got the hat seventeen times.",
+    "barnaby_8_14": "Have it. It's quite safe. There's nobody in it.",
+    "barnaby_8_15": "Is that the funny book? Go on, who's that?",
+    "barnaby_8_16": "A cow.",
+    "barnaby_8_17": "She wants to sit down, that cow.",
+    "barnaby_10_01": "Don't move.",
+    "barnaby_10_02": "No, move. It was better when I didn't know what I was looking at.",
+    "barnaby_10_03": "I've got the table. Look at that table. You could eat off it. I've a whole drawer of your ears.",
+    "barnaby_10_04": "I look up, and there you are. I look down, and I've drawn somebody who's only been told about you.",
+    "barnaby_10_ans1": "Draw the hat, then.",
+    "barnaby_10_ans2": "Give me the pencil.",
+    "barnaby_10_05": "I know the hat. I could do the hat asleep.",
+    "barnaby_10_06": "I've been standing behind that hat since the day you came.",
+    "barnaby_10_07": "Is that me? It's a potato. It's got my hat on.",
+    "barnaby_10_08": "It's the best one here.",
+    "barnaby_10_09": "I'm going to say something, and it isn't the other way round.",
+    "barnaby_10_10": "I like looking at you.",
+    "barnaby_10_11": "That's all it ever was. The pencil was so I'd have an excuse.",
+    "barnaby_10_12": "Is that your hand?",
+    "barnaby_10_13": "Good. I thought it might be the table.",
+    "barnaby_10_14": "That's my hatband. It's where the pencil lives. It won't be wanting it tonight.",
+    "barnaby_10_15": "You've dropped your pencil, Barnaby.",
+    "barnaby_10_16": "Have I?"
   },
   "events": [
     {
@@ -53,63 +104,169 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "barnaby",
+          "mark": "green_at_80_88"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#4a6890"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "down"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "green_at_80_97"
+        },
+        {
+          "cmd": "put",
+          "prop": "sk",
+          "kind": "sketchhat",
+          "at": "green_centre",
+          "dy": -32
+        },
+        {
+          "cmd": "carry",
           "who": "barnaby",
-          "mark": "green_centre"
+          "prop": "sk",
+          "dx": 6,
+          "dy": -7
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_91",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "barnaby"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_97_to_80_91"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_2_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "barnaby",
-          "emote": "smile"
+          "line": "barnaby_2_01"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_2_b"
+          "line": "barnaby_2_02"
+        },
+        {
+          "cmd": "hat",
+          "who": "player",
+          "color": "#c8587a"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_2_03"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_2_04"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "pose",
+          "who": "barnaby",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "fitch",
+          "mark": "green_at_71_94"
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "green_from_71_94_to_79_93_by_79_94",
+          "ms": 130
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "fitch",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_2_05"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "barnaby_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "barnaby_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_2_r1"
+          "line": "barnaby_2_06"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "barnaby",
-          "speed": 1.5
+          "line": "barnaby_2_07"
         },
         {
           "cmd": "jump",
@@ -117,21 +274,99 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_2_r2"
+          "line": "barnaby_2_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_2_09"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "barnaby",
+          "speed": 1.5
+        },
+        {
+          "cmd": "pose",
+          "who": "barnaby",
+          "pose": "rub"
+        },
+        {
+          "cmd": "place",
+          "who": "podge",
+          "mark": "green_at_89_94"
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "green_from_89_94_to_81_93_by_81_94",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "green_at_71_94"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "green_from_71_94_to_78_93_by_78_94"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_2_c"
+          "line": "barnaby_2_10"
+        },
+        {
+          "cmd": "pose",
+          "who": "barnaby",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_2_11"
         },
         {
           "cmd": "give",
@@ -143,7 +378,45 @@
           "flag": "barnaby-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_2_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "barnaby_2_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_2_14"
         },
         {
           "cmd": "end"
@@ -165,64 +438,129 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "cmd": "put",
+          "prop": "k",
+          "kind": "crate",
+          "at": "green_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "pie",
+          "kind": "cheese",
+          "at": "green_centre",
+          "dx": 13,
+          "up": 10
+        },
+        {
+          "cmd": "put",
+          "prop": "cp",
+          "kind": "cup",
+          "at": "green_centre",
+          "dx": 21,
+          "up": 10
         },
         {
           "cmd": "place",
           "who": "barnaby",
-          "mark": "green_centre"
+          "mark": "green_at_81_89"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#4a6890"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "down"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "green_at_80_97"
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_81_91",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "barnaby"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_80_97_to_81_92_by_80_93_81_93"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_4_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "barnaby",
-          "emote": "smile"
+          "line": "barnaby_4_01"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_4_b"
+          "line": "barnaby_4_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_4_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "barnaby_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "barnaby_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_4_r1"
+          "line": "barnaby_4_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
           "who": "barnaby",
-          "speed": 1.5
+          "line": "barnaby_4_05"
         },
         {
           "cmd": "jump",
@@ -230,21 +568,35 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_4_r2"
+          "line": "barnaby_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_4_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "barnaby",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_4_c"
+          "line": "barnaby_4_08"
         },
         {
           "cmd": "give",
@@ -255,7 +607,148 @@
           "flag": "barnaby-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "put",
+          "prop": "cp",
+          "kind": "cup",
+          "at": "green_centre",
+          "dx": 16,
+          "dy": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "cp",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "drink"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "place",
+          "who": "cordelia",
+          "mark": "green_at_71_90"
+        },
+        {
+          "cmd": "hat",
+          "who": "cordelia",
+          "color": "#8a5fa8"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "green_from_71_90_to_80_90_by_79_90",
+          "ms": 130
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "barnaby_4_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_4_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "cordelia",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "barnaby_4_12"
+        },
+        {
+          "cmd": "put",
+          "prop": "n",
+          "kind": "paper",
+          "at": "green_centre"
+        },
+        {
+          "cmd": "carry",
+          "who": "cordelia",
+          "prop": "n",
+          "dx": 5,
+          "dy": -8
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "barnaby_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_4_14"
         },
         {
           "cmd": "end"
@@ -278,63 +771,136 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "barnaby",
+          "mark": "at_13_28"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#4a6890"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "barnaby",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_12_26",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "barnaby"
+          "cmd": "put",
+          "prop": "st",
+          "kind": "stool",
+          "at": "centre",
+          "dx": -128,
+          "dy": 144
+        },
+        {
+          "cmd": "put",
+          "prop": "ch",
+          "kind": "hat-plum",
+          "at": "centre",
+          "dx": -128,
+          "dy": 144,
+          "up": 8
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_11_29_by_10_29"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_6_a"
+          "line": "barnaby_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "put",
+          "prop": "jh",
+          "kind": "hat-jester",
+          "at": "centre",
+          "dx": -112,
+          "dy": 144
+        },
+        {
+          "cmd": "carry",
           "who": "barnaby",
-          "emote": "smile"
+          "prop": "jh",
+          "dx": 6,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "remove",
+          "prop": "ch"
+        },
+        {
+          "cmd": "remove",
+          "prop": "jh"
+        },
+        {
+          "cmd": "put",
+          "prop": "ch2",
+          "kind": "hat-jester",
+          "at": "centre",
+          "dx": -128,
+          "dy": 144,
+          "up": 8
+        },
+        {
+          "cmd": "sfx",
+          "id": "money.sell"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_6_b"
+          "line": "barnaby_6_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "barnaby_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "barnaby_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_6_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "barnaby",
-          "speed": 1.5
+          "line": "barnaby_6_03"
         },
         {
           "cmd": "jump",
@@ -342,21 +908,230 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_6_r2"
+          "line": "barnaby_6_04"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "barnaby",
+          "speed": 1.5
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_11_29_to_9_29"
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "from_13_28_to_10_29_by_13_29"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_6_c"
+          "line": "barnaby_6_05"
+        },
+        {
+          "cmd": "place",
+          "who": "cordelia",
+          "mark": "at_14_15"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_14_15_to_13_28_by_14_27_13_27",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "remove",
+          "prop": "ch2"
+        },
+        {
+          "cmd": "hat",
+          "who": "cordelia",
+          "color": "#7a4fb5"
+        },
+        {
+          "cmd": "sfx",
+          "id": "money.sell"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "barnaby_6_06"
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_13_28_to_13_25"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_10_17"
+        },
+        {
+          "cmd": "hat",
+          "who": "hattie",
+          "color": "#7a4fb5"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_10_17_to_14_24_by_13_17_13_19_14_19"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_6_08"
+        },
+        {
+          "cmd": "place",
+          "who": "podge",
+          "mark": "at_22_18"
+        },
+        {
+          "cmd": "hat",
+          "who": "podge",
+          "color": "#7a4fb5"
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "from_22_18_to_17_25_by_20_18_20_25"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_6_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "walk",
+          "who": "cordelia",
+          "path": "from_13_25_to_11_29_by_13_29"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "barnaby_6_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_6_11"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "barnaby_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "barnaby_6_13"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#7a4fb5"
+        },
+        {
+          "cmd": "hat",
+          "who": "player",
+          "color": "#7a4fb5"
+        },
+        {
+          "cmd": "sfx",
+          "id": "money.sell"
         },
         {
           "cmd": "give",
@@ -367,7 +1142,46 @@
           "flag": "barnaby-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "at_10_33"
+        },
+        {
+          "cmd": "hat",
+          "who": "cuthbert",
+          "color": "#7a4fb5"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "from_10_33_to_10_30",
+          "ms": 220
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "barnaby_6_15"
         },
         {
           "cmd": "end"
@@ -390,63 +1204,279 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "barnaby",
+          "mark": "at_11_25"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#4a6890"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "barnaby",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_12_25",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "barnaby"
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": -172,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": -130,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_12_25_by_10_29_13_29_13_25"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_8_a"
+          "line": "barnaby_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "walk",
           "who": "barnaby",
-          "emote": "smile"
+          "path": "from_11_25_to_11_20_by_11_26_14_26_14_20"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.open"
+        },
+        {
+          "cmd": "remove",
+          "prop": "b2"
+        },
+        {
+          "cmd": "put",
+          "prop": "s1",
+          "kind": "sketch",
+          "at": "centre",
+          "dx": -130,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.tab"
+        },
+        {
+          "cmd": "remove",
+          "prop": "s1"
+        },
+        {
+          "cmd": "put",
+          "prop": "s2",
+          "kind": "sketch",
+          "at": "centre",
+          "dx": -128,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "put",
+          "prop": "cp",
+          "kind": "cup",
+          "at": "centre",
+          "dx": -144,
+          "dy": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "barnaby",
+          "prop": "cp",
+          "dx": 5,
+          "dy": -7
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "from_11_20_to_14_25_by_14_20"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "put",
+          "prop": "cp",
+          "kind": "cup",
+          "at": "centre",
+          "dx": -96,
+          "dy": 112
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "shake",
+          "ms": 60
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_8_b"
+          "line": "barnaby_8_02"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_8_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "from_14_25_to_13_25"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_8_04"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.tab"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_8_05"
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.tab"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_8_06"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "barnaby_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "barnaby_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_8_r1"
+          "line": "barnaby_8_07"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "barnaby",
-          "speed": 1.5
+          "line": "barnaby_8_08"
         },
         {
           "cmd": "jump",
@@ -454,21 +1484,88 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_8_r2"
+          "line": "barnaby_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_8_10"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "barnaby",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_8_c"
+          "line": "barnaby_8_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.tab"
+        },
+        {
+          "cmd": "remove",
+          "prop": "s2"
+        },
+        {
+          "cmd": "put",
+          "prop": "s3",
+          "kind": "sketchhat",
+          "at": "centre",
+          "dx": -128,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_8_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_8_14"
         },
         {
           "cmd": "give",
@@ -479,7 +1576,82 @@
           "flag": "barnaby-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "s3"
+        },
+        {
+          "cmd": "put",
+          "prop": "s4",
+          "kind": "sketch",
+          "at": "centre",
+          "dx": -128,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_13_17"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_13_17_to_14_25_by_13_21_14_21"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "barnaby_8_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_8_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2100
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "barnaby_8_17"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_14_25_to_13_17_by_14_21_13_21"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
         },
         {
           "cmd": "end"
@@ -502,63 +1674,194 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "barnaby",
+          "mark": "at_13_25"
+        },
+        {
+          "cmd": "hat",
+          "who": "barnaby",
+          "color": "#4a6890"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "barnaby",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_25"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_12_25",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "barnaby"
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "put",
+          "prop": "c0",
+          "kind": "crumple",
+          "at": "centre",
+          "dx": -93,
+          "dy": 112
+        },
+        {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "crumple",
+          "at": "centre",
+          "dx": -132,
+          "dy": 112
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "crumple",
+          "at": "centre",
+          "dx": -110,
+          "dy": 128
+        },
+        {
+          "cmd": "put",
+          "prop": "c3",
+          "kind": "crumple",
+          "at": "centre",
+          "dx": -91,
+          "dy": 128
+        },
+        {
+          "cmd": "put",
+          "prop": "c4",
+          "kind": "crumple",
+          "at": "centre",
+          "dx": -140,
+          "dy": 112
+        },
+        {
+          "cmd": "put",
+          "prop": "c5",
+          "kind": "crumple",
+          "at": "centre",
+          "dx": -99,
+          "dy": 144
+        },
+        {
+          "cmd": "pose",
+          "who": "barnaby",
+          "pose": "rub"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_10_a"
+          "line": "barnaby_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "barnaby",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_10_b"
+          "line": "barnaby_10_02"
+        },
+        {
+          "cmd": "pose",
+          "who": "barnaby",
+          "pose": "rub"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "put",
+          "prop": "cn",
+          "kind": "crumple",
+          "at": "centre",
+          "dx": -112,
+          "dy": 96
+        },
+        {
+          "cmd": "move",
+          "prop": "cn",
+          "to": "at_13_29",
+          "ms": 400
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.close"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_10_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_10_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "barnaby_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "barnaby_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_10_r1"
+          "line": "barnaby_10_05"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "barnaby",
-          "speed": 1.5
+          "line": "barnaby_10_06"
         },
         {
           "cmd": "jump",
@@ -566,21 +1869,144 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "craft.tap"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_10_r2"
+          "line": "barnaby_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_10_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "barnaby",
+          "speed": 1.5
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "barnaby",
+          "path": "from_13_25_to_11_25"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "pn",
+          "kind": "pencil",
+          "at": "centre",
+          "dx": -144,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "ui.click"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "player"
+        },
+        {
           "cmd": "say",
           "who": "barnaby",
-          "line": "barnaby_10_c"
+          "line": "barnaby_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_10_14"
         },
         {
           "cmd": "give",
@@ -591,7 +2017,51 @@
           "flag": "barnaby-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_13_17"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_13_17_to_13_26"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "move",
+          "prop": "pn",
+          "to": "at_12_26",
+          "ms": 350
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "barnaby_10_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "barnaby",
+          "line": "barnaby_10_16"
         },
         {
           "cmd": "end"

@@ -6,6 +6,7 @@
 /** Every good, and the fish drawn as goods (Frostfin, the Night Market fish), with a picture. */
 export const GOOD_IDS: ReadonlySet<string> = new Set([
   "frostfin",
+  "remembrance-stew",
   "apple-dried",
   "apricot-dried",
   "bramble-berry-dried",
@@ -116,6 +117,7 @@ export const GOOD_IDS: ReadonlySet<string> = new Set([
   "elderfruit",
   "frost-berry",
   "elf-letter",
+  "carriers-mark",
   "feather",
   "glass-bead",
   "homeward-pin",

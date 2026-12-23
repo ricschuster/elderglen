@@ -1,40 +1,86 @@
 {
   "lines": {
-    "dorrie_2_a": "PLACEHOLDER TEXT. Walks the green, asks what the player is growing.",
-    "dorrie_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dorrie_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dorrie_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dorrie_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dorrie_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dorrie_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dorrie_6_a": "PLACEHOLDER TEXT. Finds a ledger mistake and the player helps find it.",
-    "dorrie_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dorrie_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dorrie_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dorrie_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dorrie_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dorrie_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dorrie_4_a": "PLACEHOLDER TEXT. Dorrie, scene for 4 hearts. The story comes with the voice sheet.",
-    "dorrie_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dorrie_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dorrie_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dorrie_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dorrie_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dorrie_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dorrie_8_a": "PLACEHOLDER TEXT. Dorrie, scene for 8 hearts. The story comes with the voice sheet.",
-    "dorrie_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dorrie_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dorrie_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dorrie_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dorrie_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dorrie_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "dorrie_10_a": "PLACEHOLDER TEXT. Dorrie, scene for 10 hearts. The story comes with the voice sheet.",
-    "dorrie_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "dorrie_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "dorrie_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "dorrie_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "dorrie_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "dorrie_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "dorrie_2_01": "Good morning. You are the farm. I have three questions, and none of them is personal.",
+    "dorrie_2_02": "What is up, what is in flower, and what has been eaten?",
+    "dorrie_2_ans1": "Everything is coming up.",
+    "dorrie_2_ans2": "Something ate half of it.",
+    "dorrie_2_03": "Everything. I shall put 'most'. People say everything when they mean most.",
+    "dorrie_2_04": "Alder says everything in the first week. I have it here, every year, in his voice.",
+    "dorrie_2_05": "By what?",
+    "dorrie_2_06": "'Something.' I shall put 'something'. It has had half of Alder's as well. It is doing better than any of us.",
+    "dorrie_2_07": "Walk with me, please. I do the green in rows.",
+    "dorrie_2_08": "Odette orders by what she hopes. Last year she hoped for ninety cabbages, and bought the sacks.",
+    "dorrie_2_09": "We have curtains made of sacks. We have a very stout tablecloth.",
+    "dorrie_2_10": "So now I go round first and ask.",
+    "dorrie_2_11": "This is a peach. I bring three. One for the walk out, one for whoever I meet, and one for the walk home.",
+    "dorrie_2_12": "That is the list done, then.",
+    "dorrie_2_13": "It is quite a nice morning.",
+    "dorrie_2_14": "I may have missed a row.",
+    "dorrie_4_01": "Good morning. It is peaches and honey, and you are in time. Sit anywhere but there.",
+    "dorrie_4_ans1": "Who is the fourth bowl for?",
+    "dorrie_4_ans2": "Why not there?",
+    "dorrie_4_02": "There are three of us. Odette, you and I. There are four bowls.",
+    "dorrie_4_03": "I can count. I am coming to that.",
+    "dorrie_4_04": "Because that one is mine, and you will see what happens to it.",
+    "dorrie_4_05": "It happens every day. I have stopped being cross and begun to plan.",
+    "dorrie_4_06": "I can't stop. I'm not hungry. Is that peaches?",
+    "dorrie_4_07": "There is a bowl for you.",
+    "dorrie_4_08": "I couldn't. I've only a minute.",
+    "dorrie_4_09": "That's very good. I'll just have the one bite.",
+    "dorrie_4_10": "Right. Forty things to do.",
+    "dorrie_4_11": "She has now eaten mine, and she will tell people she went without.",
+    "dorrie_4_12": "So I make hers, which she refuses, and mine, which she eats. And this one, which I have.",
+    "dorrie_4_13": "Slice the peach, warm the honey, and make one more than you need. That is the whole of it.",
+    "dorrie_4_14": "Fourteen years.",
+    "dorrie_4_15": "She says I can't count.",
+    "dorrie_6_01": "Good. A second pair of eyes. Nine hundred and four here. Nine hundred and twenty there. They ought to agree.",
+    "dorrie_6_02": "I shall read, and you will tell me when I say something foolish.",
+    "dorrie_6_03": "'Candles, two. Rope, one. Flour, a sack, spoiled by mice.'",
+    "dorrie_6_ans1": "That is a lot for a mouse.",
+    "dorrie_6_ans2": "Do you have mice?",
+    "dorrie_6_04": "A sack. Yes. In one night. They would have needed a cart.",
+    "dorrie_6_05": "We have not. We have never had one mouse. We have a cat's dish, for appearances.",
+    "dorrie_6_06": "Mice in the winter. Mice again when Hester's roof went. Mice whenever anybody has a baby.",
+    "dorrie_6_07": "She gives it away, and she cannot bear to be seen. So it is mice.",
+    "dorrie_6_08": "I sell bread to the inn. It comes to sixteen, or near it. It goes in on Fridays, when she is at the scales.",
+    "dorrie_6_09": "There. Nine hundred and twenty.",
+    "dorrie_6_10": "Have a pie. That is one the inn believes I burnt.",
+    "dorrie_6_11": "Is it out?",
+    "dorrie_6_12": "To the penny.",
+    "dorrie_6_13": "Ha! It always is. I don't know why people find it hard.",
+    "dorrie_6_14": "Mice. One sack.",
+    "dorrie_8_01": "I am not asleep. I am resting the top half.",
+    "dorrie_8_02": "I want a wick, a small one, and I should be glad if you had not seen me take it.",
+    "dorrie_8_03": "It is for the kitchen lamp. People have remarked on the kitchen lamp.",
+    "dorrie_8_04": "Fitch had a chest, his first winter. Somebody had to hear him breathe, and Odette sleeps like a sack.",
+    "dorrie_8_05": "So I sat up and listened. In spring he was well. He was perfectly well.",
+    "dorrie_8_06": "Nobody told me how one stops.",
+    "dorrie_8_07": "One o'clock. I get up, I listen, he is breathing. Then there is nothing to do till five. So I bake.",
+    "dorrie_8_ans1": "Does Odette know?",
+    "dorrie_8_ans2": "I could come and sit with you.",
+    "dorrie_8_08": "She asked me once. I said that pastry wants the cold.",
+    "dorrie_8_09": "It does. That is the worst of it.",
+    "dorrie_8_10": "At one in the morning?",
+    "dorrie_8_11": "Nobody has offered. I should have to think what one says at that hour.",
+    "dorrie_8_12": "This was the lamp by his bed. It gives almost no light. One could see the blanket go up and down.",
+    "dorrie_8_13": "That was all that was wanted. Take it. I have another, and he is six.",
+    "dorrie_8_14": "I can hold my breath for a hundred.",
+    "dorrie_8_15": "Please do not.",
+    "dorrie_10_01": "It is one o'clock. I said to myself, they will not come, they have a farm.",
+    "dorrie_10_02": "That chair is yours. I bring it up from the shop at night, and I take it down again in the morning.",
+    "dorrie_10_03": "I have been doing that since Tuesday.",
+    "dorrie_10_ans1": "What are we making?",
+    "dorrie_10_ans2": "Shall I say something?",
+    "dorrie_10_04": "Bread. It is always bread. I did try to be interesting, and we had to bury it.",
+    "dorrie_10_05": "No. It is nice to have somebody not talking. Usually nobody is.",
+    "dorrie_10_06": "You fold it, you turn it, you leave it alone. I am good at the first two.",
+    "dorrie_10_07": "This is the string off my first apron. I had meant to make a speech with it.",
+    "dorrie_10_08": "Now it wants an hour.",
+    "dorrie_10_09": "At this point I generally listen for a while. He is in the room above, and there is a board that.",
+    "dorrie_10_10": "Is she asleep?",
+    "dorrie_10_11": "Don't you dare move.",
+    "dorrie_10_12": "Six years I've lain up there pretending she didn't wake me. She'd only have come back to bed and worried there.",
+    "dorrie_10_13": "I listened, on the stairs. He's breathing. Tell her, when she wakes."
   },
   "events": [
     {
@@ -56,63 +102,94 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "dorrie",
+          "mark": "green_at_78_89"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "down"
         },
         {
           "cmd": "place",
+          "who": "player",
+          "mark": "green_at_87_91"
+        },
+        {
+          "cmd": "put",
+          "prop": "list",
+          "kind": "paper",
+          "at": "green_centre",
+          "dx": -32,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
           "who": "dorrie",
-          "mark": "green_centre"
+          "prop": "list",
+          "dx": -5,
+          "dy": -7
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_89",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dorrie"
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "green_from_78_89_to_80_91_by_78_91"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_87_91_to_82_91"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_2_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "dorrie",
-          "emote": "smile"
+          "line": "dorrie_2_01"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_2_b"
+          "line": "dorrie_2_02"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dorrie_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dorrie_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_2_r1"
+          "line": "dorrie_2_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "pose",
           "who": "dorrie",
-          "speed": 1.5
+          "pose": "rub"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_2_04"
         },
         {
           "cmd": "jump",
@@ -120,21 +197,79 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_2_r2"
+          "line": "dorrie_2_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_2_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dorrie",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_2_c"
+          "line": "dorrie_2_07"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "dorrie",
+              "path": "green_from_80_91_to_75_87_by_80_87"
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "green_from_82_91_to_77_88_by_82_88"
+            }
+          ]
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_2_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_2_09"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_2_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "green_from_75_87_to_76_87"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_2_11"
         },
         {
           "cmd": "give",
@@ -146,7 +281,45 @@
           "flag": "dorrie-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "remove",
+          "prop": "list"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_2_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "green_from_76_87_to_73_88_by_76_88"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_2_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_2_14"
         },
         {
           "cmd": "end"
@@ -172,63 +345,122 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "green_entry"
+          "who": "dorrie",
+          "mark": "green_at_79_88"
         },
         {
           "cmd": "place",
-          "who": "dorrie",
-          "mark": "green_centre"
+          "who": "player",
+          "mark": "green_at_88_90"
+        },
+        {
+          "cmd": "put",
+          "prop": "b0",
+          "kind": "bowl",
+          "at": "green_centre",
+          "dx": -32
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "bowl",
+          "at": "green_centre",
+          "dx": -16
+        },
+        {
+          "cmd": "put",
+          "prop": "b2",
+          "kind": "bowl",
+          "at": "green_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "b3",
+          "kind": "bowl",
+          "at": "green_centre",
+          "dx": 32
+        },
+        {
+          "cmd": "pan",
+          "to": "green_at_80_89",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dorrie"
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "green_from_79_88_to_80_88"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "dorrie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_88_90_to_84_90"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_4_a"
+          "line": "dorrie_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "dorrie",
-          "emote": "smile"
+          "cmd": "walk",
+          "who": "player",
+          "path": "green_from_84_90_to_82_89_by_84_89"
         },
         {
-          "cmd": "say",
-          "who": "dorrie",
-          "line": "dorrie_4_b"
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dorrie_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dorrie_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_4_r1"
+          "line": "dorrie_4_02"
         },
         {
-          "cmd": "rise",
+          "cmd": "say",
           "who": "dorrie",
-          "speed": 1.5
+          "line": "dorrie_4_03"
         },
         {
           "cmd": "jump",
@@ -236,21 +468,161 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_4_r2"
+          "line": "dorrie_4_04"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_4_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dorrie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "place",
+          "who": "odette",
+          "mark": "green_at_71_91"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "green_from_71_91_to_77_91",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "dorrie"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_4_06"
+        },
+        {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_4_c"
+          "line": "dorrie_4_07"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_4_08"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "green_from_77_91_to_79_89_by_77_89"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "b1"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "put",
+          "prop": "b1",
+          "kind": "bowl",
+          "at": "green_centre",
+          "dx": -16
+        },
+        {
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_4_10"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "green_from_79_89_to_71_89_by_77_89",
+          "ms": 170
+        },
+        {
+          "cmd": "hide",
+          "who": "odette"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_4_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "green_from_80_88_to_81_88"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_4_12"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_4_13"
         },
         {
           "cmd": "give",
@@ -261,7 +633,27 @@
           "flag": "dorrie-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "pose",
+          "who": "dorrie",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_4_15"
         },
         {
           "cmd": "end"
@@ -284,63 +676,91 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "dorrie",
+          "mark": "at_4_27"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "dorrie",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "put",
+          "prop": "book",
+          "kind": "ledger",
+          "at": "centre",
+          "dx": -112,
+          "up": 16
+        },
+        {
+          "cmd": "pan",
+          "to": "at_8_29",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dorrie"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_5_29_by_7_35_11_35_11_30_5_30"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_6_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "dorrie",
-          "emote": "smile"
+          "line": "dorrie_6_01"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_6_b"
+          "line": "dorrie_6_02"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 800
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dorrie_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dorrie_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_6_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "dorrie",
-          "speed": 1.5
+          "line": "dorrie_6_04"
         },
         {
           "cmd": "jump",
@@ -348,21 +768,98 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_6_r2"
+          "line": "dorrie_6_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dorrie",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_6_c"
+          "line": "dorrie_6_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_6_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "from_4_27_to_1_27"
+        },
+        {
+          "cmd": "pose",
+          "who": "dorrie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "chest.open"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "from_1_27_to_3_27"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "down"
+        },
+        {
+          "cmd": "put",
+          "prop": "coins",
+          "kind": "coins",
+          "at": "centre",
+          "dx": -128,
+          "up": 16
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_6_09"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_6_10"
         },
         {
           "cmd": "give",
@@ -374,7 +871,69 @@
           "flag": "dorrie-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 400
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "place",
+          "who": "odette",
+          "mark": "at_13_24"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_13_24_to_8_27_by_13_27"
+        },
+        {
+          "cmd": "remove",
+          "prop": "coins"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "dorrie"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_6_11"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_6_12"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_6_13"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_8_27_to_13_24_by_13_27"
+        },
+        {
+          "cmd": "hide",
+          "who": "odette"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_6_14"
         },
         {
           "cmd": "end"
@@ -397,63 +956,144 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "dorrie",
+          "mark": "at_8_30"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "up"
         },
         {
           "cmd": "place",
-          "who": "dorrie",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_8_29",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dorrie"
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_7_37_to_11_30_by_7_35_11_35"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_8_a"
+          "line": "dorrie_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "face",
           "who": "dorrie",
-          "emote": "smile"
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_8_b"
+          "line": "dorrie_8_02"
+        },
+        {
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "from_8_30_to_10_27_by_12_30_12_27"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "up"
+        },
+        {
+          "cmd": "pose",
+          "who": "dorrie",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "from_10_27_to_10_30"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_8_03"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_8_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_8_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_8_06"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_8_07"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dorrie_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dorrie_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_8_r1"
+          "line": "dorrie_8_08"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
           "who": "dorrie",
-          "speed": 1.5
+          "line": "dorrie_8_09"
         },
         {
           "cmd": "jump",
@@ -461,21 +1101,59 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_8_r2"
+          "line": "dorrie_8_10"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_8_11"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dorrie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "put",
+          "prop": "lamp",
+          "kind": "lamp",
+          "at": "centre",
+          "dx": -16,
+          "dy": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "dorrie",
+          "prop": "lamp",
+          "dx": -6,
+          "dy": -6
+        },
+        {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_8_c"
+          "line": "dorrie_8_12"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_8_13"
+        },
+        {
+          "cmd": "remove",
+          "prop": "lamp"
         },
         {
           "cmd": "give",
@@ -486,7 +1164,51 @@
           "flag": "dorrie-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "place",
+          "who": "fitch",
+          "mark": "at_7_37"
+        },
+        {
+          "cmd": "walk",
+          "who": "fitch",
+          "path": "from_7_37_to_12_31_by_7_35_12_35",
+          "ms": 130
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "fitch"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "fitch"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "dorrie_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1200
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_8_15"
         },
         {
           "cmd": "end"
@@ -509,63 +1231,127 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "dorrie",
+          "mark": "at_29_20"
         },
         {
           "cmd": "place",
-          "who": "dorrie",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_18_20"
+        },
+        {
+          "cmd": "put",
+          "prop": "lamp",
+          "kind": "walllamp",
+          "at": "centre",
+          "dx": 304,
+          "dy": -160,
+          "up": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "c1",
+          "kind": "chair",
+          "at": "centre",
+          "dx": 256,
+          "dy": -128
+        },
+        {
+          "cmd": "put",
+          "prop": "dough",
+          "kind": "cheese",
+          "at": "centre",
+          "dx": 288,
+          "dy": -160,
+          "up": 16
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pan",
+          "to": "at_27_20",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "dorrie"
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "up"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_18_20_to_25_20"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "player"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_10_a"
-        },
-        {
-          "cmd": "emote",
-          "who": "dorrie",
-          "emote": "smile"
+          "line": "dorrie_10_01"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_10_b"
+          "line": "dorrie_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_10_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_25_20_to_27_20"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "dorrie_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "dorrie_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_10_r1"
-        },
-        {
-          "cmd": "rise",
-          "who": "dorrie",
-          "speed": 1.5
+          "line": "dorrie_10_04"
         },
         {
           "cmd": "jump",
@@ -573,21 +1359,45 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_10_r2"
+          "line": "dorrie_10_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "dorrie",
+          "speed": 1.5
+        },
+        {
+          "cmd": "pose",
+          "who": "dorrie",
+          "pose": "rub"
+        },
+        {
+          "cmd": "pose",
+          "who": "dorrie",
+          "pose": "rub"
+        },
+        {
           "cmd": "say",
           "who": "dorrie",
-          "line": "dorrie_10_c"
+          "line": "dorrie_10_06"
+        },
+        {
+          "cmd": "remove",
+          "prop": "dough"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_10_07"
         },
         {
           "cmd": "give",
@@ -598,7 +1408,126 @@
           "flag": "dorrie-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_10_08"
+        },
+        {
+          "cmd": "put",
+          "prop": "c2",
+          "kind": "chair",
+          "at": "centre",
+          "dx": 272,
+          "dy": -128
+        },
+        {
+          "cmd": "walk",
+          "who": "dorrie",
+          "path": "from_29_20_to_28_20"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "dorrie",
+          "pose": "sit"
+        },
+        {
+          "cmd": "say",
+          "who": "dorrie",
+          "line": "dorrie_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "pose",
+          "who": "dorrie",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "place",
+          "who": "odette",
+          "mark": "at_18_20"
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_18_20_to_24_20",
+          "ms": 330
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_10_11"
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_10_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "odette",
+          "path": "from_24_20_to_31_18_by_24_21_31_21",
+          "ms": 260
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "odette",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "lamp"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "odette",
+          "line": "dorrie_10_13"
         },
         {
           "cmd": "end"

@@ -1,40 +1,100 @@
 {
   "lines": {
-    "aldreth_2_a": "PLACEHOLDER TEXT. Sorts bags, asks the player to carry one.",
-    "aldreth_2_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aldreth_2_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aldreth_2_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aldreth_2_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aldreth_2_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aldreth_2_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "aldreth_6_a": "PLACEHOLDER TEXT. Tired of roads, says what the warden's work costs.",
-    "aldreth_6_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aldreth_6_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aldreth_6_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aldreth_6_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aldreth_6_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aldreth_6_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "aldreth_4_a": "PLACEHOLDER TEXT. Aldreth, scene for 4 hearts. The story comes with the voice sheet.",
-    "aldreth_4_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aldreth_4_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aldreth_4_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aldreth_4_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aldreth_4_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aldreth_4_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "aldreth_8_a": "PLACEHOLDER TEXT. Aldreth, scene for 8 hearts. The story comes with the voice sheet.",
-    "aldreth_8_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aldreth_8_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aldreth_8_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aldreth_8_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aldreth_8_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aldreth_8_c": "PLACEHOLDER TEXT. Here, I want you to have this.",
-    "aldreth_10_a": "PLACEHOLDER TEXT. Aldreth, scene for 10 hearts. The story comes with the voice sheet.",
-    "aldreth_10_b": "PLACEHOLDER TEXT. Do you have a moment?",
-    "aldreth_10_ans1": "PLACEHOLDER TEXT. Of course.",
-    "aldreth_10_ans2": "PLACEHOLDER TEXT. I should be going, but go on.",
-    "aldreth_10_r1": "PLACEHOLDER TEXT. Thank you. That means a lot.",
-    "aldreth_10_r2": "PLACEHOLDER TEXT. Then I will be quick.",
-    "aldreth_10_c": "PLACEHOLDER TEXT. Here, I want you to have this."
+    "aldreth_2_01": "Morning. Post's sorted. Mind the bag.",
+    "aldreth_2_02": "You can lift it, if you like. People like to.",
+    "aldreth_2_ans1": "What is in it?",
+    "aldreth_2_ans2": "How do you carry that?",
+    "aldreth_2_03": "Paper.",
+    "aldreth_2_04": "Eighty-one letters. And a cheese, for the ford. The cheese is the light part.",
+    "aldreth_2_05": "You don't carry it with your arms.",
+    "aldreth_2_06": "Everybody goes for it with their arms.",
+    "aldreth_2_07": "That's the heavy one. Go on.",
+    "aldreth_2_08": "One page. He asked me to go careful with it. It says he's sorry.",
+    "aldreth_2_09": "He walked with me as far as the second gate. He'd have taken it back, if I'd slowed down.",
+    "aldreth_2_10": "So I didn't slow down.",
+    "aldreth_2_11": "You've not eaten. That's an egg. I had two. It's still warm, it's been next to the cheese.",
+    "aldreth_2_12": "There. You think about where it's going. That's all.",
+    "aldreth_2_13": "Has she gone? One had hoped to help her with the bag.",
+    "aldreth_4_01": "Sit, if you're stopping. It's an egg and a potato.",
+    "aldreth_4_ans1": "Is that all there is?",
+    "aldreth_4_ans2": "Do you have it every day?",
+    "aldreth_4_02": "On a good day there's salt.",
+    "aldreth_4_03": "It's a good day. I've left the salt somewhere.",
+    "aldreth_4_04": "Any road. Any weather. You can get them anywhere that there's a door.",
+    "aldreth_4_05": "I've had it with snow in. That was more of a soup.",
+    "aldreth_4_06": "You start with the potato. One in each pocket, hot, first thing. That's your hands seen to until noon.",
+    "aldreth_4_07": "Then you've warm hands, and you've dinner. It wants an egg by then, so you fry one.",
+    "aldreth_4_08": "In a YARD! On the FLOOR! I've a kitchen! I've six tables! I've been looking at your chair since seven!",
+    "aldreth_4_09": "Morning, Hattie.",
+    "aldreth_4_10": "What is it? Is it an egg? Is that ALL it is?",
+    "aldreth_4_11": "What am I to do with that? There's no plate! There's no...",
+    "aldreth_4_12": "Oh, it's warm.",
+    "aldreth_4_13": "You two have the others.",
+    "aldreth_4_14": "You can put it in your pocket.",
+    "aldreth_4_15": "I'm not putting a potato in my pocket.",
+    "aldreth_4_16": "Not a word to Podge.",
+    "aldreth_6_01": "Evening. There's room.",
+    "aldreth_6_02": "You asked me once what it costs. Or somebody did. I've been thinking about it, on the hill.",
+    "aldreth_6_03": "Birthdays, mostly.",
+    "aldreth_6_ans1": "Whose birthdays?",
+    "aldreth_6_ans2": "Do you miss them all?",
+    "aldreth_6_04": "Mine. Other people's.",
+    "aldreth_6_05": "There's a boy past the ford. I've brought him a card every year. He was four. Now he has to duck to sign for it.",
+    "aldreth_6_06": "I'm there for all of them. I'm there for as long as it takes to sign.",
+    "aldreth_6_07": "You see a lot of cake, from the step.",
+    "aldreth_6_08": "It's a good trade. I'd not have another. You asked.",
+    "aldreth_6_09": "When's yours, then?",
+    "aldreth_6_10": "It's been.",
+    "aldreth_6_11": "When's it been?",
+    "aldreth_6_12": "A few times.",
+    "aldreth_6_13": "Right.",
+    "aldreth_6_14": "I shouldn't have said that.",
+    "aldreth_6_15": "It's an omelette. I'd no cake. Blow it out.",
+    "aldreth_6_16": "Thank you.",
+    "aldreth_6_17": "That was last year's.",
+    "aldreth_6_18": "You'd better help me with this. There's a second one in the pan. She'll have done enough for all of them.",
+    "aldreth_6_19": "How many did you say?",
+    "aldreth_6_20": "I didn't.",
+    "aldreth_8_01": "Hattie's put up a hook.",
+    "aldreth_8_02": "It's got my name on it.",
+    "aldreth_8_03": "I've been stood here a while. I don't know what it's for.",
+    "aldreth_8_ans1": "You could hang up your coat.",
+    "aldreth_8_ans2": "You could leave it empty.",
+    "aldreth_8_04": "Then I'd be up there, and the coat'd be here.",
+    "aldreth_8_05": "No. That's the wrong way round. You see how it is.",
+    "aldreth_8_06": "I thought of that. She looks at it, though. Every time she goes by.",
+    "aldreth_8_07": "She dusted it this morning. It's a day old.",
+    "aldreth_8_08": "I've had a peg. I've had half a shelf, for a winter. They're always somebody else's. You take your things down, and you say thank you.",
+    "aldreth_8_09": "It holds.",
+    "aldreth_8_10": "There's letters in it.",
+    "aldreth_8_11": "Take this. It's the old strap. It's done every road there is, and it's never been hung up. You've got walls.",
+    "aldreth_8_12": "Well, if you're not using it, I've a wet cloth.",
+    "aldreth_8_13": "I'm using it.",
+    "aldreth_8_14": "There's nothing ON it!",
+    "aldreth_8_15": "Not yet.",
+    "aldreth_10_01": "SHH!",
+    "aldreth_10_02": "She's asleep! She went up for five minutes!",
+    "aldreth_10_03": "That was YESTERDAY!",
+    "aldreth_10_04": "I've been frying it quietly. You do it with the lid on, and you think about something else.",
+    "aldreth_10_ans1": "Shall I wake her?",
+    "aldreth_10_ans2": "Is she ill?",
+    "aldreth_10_05": "NO! No. She's never slept past four in her life. She sleeps like a cat on a gate.",
+    "aldreth_10_06": "I looked in. She'd both boots off.",
+    "aldreth_10_07": "She's not ill. I listened at the door. Then Podge listened.",
+    "aldreth_10_08": "It was lovely. It was like a little saw.",
+    "aldreth_10_09": "We've done the post. The whole street did it. We all took the ones next door, and we got most of them right.",
+    "aldreth_10_10": "It slipped.",
+    "aldreth_10_11": "Evening.",
+    "aldreth_10_12": "Is it evening?",
+    "aldreth_10_13": "It's tomorrow!",
+    "aldreth_10_14": "I sat down to take a boot off.",
+    "aldreth_10_15": "I don't do that. I hear the gate go. I hear it if somebody turns over.",
+    "aldreth_10_16": "I didn't hear anything.",
+    "aldreth_10_17": "Not the pan?",
+    "aldreth_10_18": "What pan?",
+    "aldreth_10_19": "That's the tie off the bundle. There's no bundle, so it's yours. Put it on your hat. I'll do the post again on Monday.",
+    "aldreth_10_20": "I heard that one.",
+    "aldreth_10_21": "It was all right."
   },
   "events": [
     {
@@ -53,63 +113,137 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "outpost_yard_entry"
+          "who": "aldreth",
+          "mark": "outpost_yard_at_100_68"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "bg",
+          "kind": "postbag",
+          "at": "outpost_yard_centre"
         },
         {
           "cmd": "place",
-          "who": "aldreth",
-          "mark": "outpost_yard_centre"
+          "who": "player",
+          "mark": "outpost_yard_at_94_73"
+        },
+        {
+          "cmd": "pan",
+          "to": "outpost_yard_at_101_68",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "aldreth"
+          "cmd": "walk",
+          "who": "player",
+          "path": "outpost_yard_from_94_73_to_102_68_by_102_73"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_2_a"
+          "line": "aldreth_2_01"
         },
         {
-          "cmd": "emote",
-          "who": "aldreth",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_2_b"
+          "line": "aldreth_2_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "bow"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "move",
+          "prop": "bg",
+          "to": "outpost_yard_centre",
+          "dy": -2,
+          "ms": 300
+        },
+        {
+          "cmd": "move",
+          "prop": "bg",
+          "to": "outpost_yard_centre",
+          "ms": 150
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "slump"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "aldreth_2_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "aldreth_2_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_2_r1"
+          "line": "aldreth_2_03"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
           "who": "aldreth",
-          "speed": 1.5
+          "line": "aldreth_2_04"
         },
         {
           "cmd": "jump",
@@ -117,21 +251,133 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_2_r2"
+          "line": "aldreth_2_05"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_2_06"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aldreth",
+          "speed": 1.5
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "mail"
+        },
+        {
+          "cmd": "put",
+          "prop": "l",
+          "kind": "letter",
+          "at": "outpost_yard_centre",
+          "dx": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "aldreth",
+          "prop": "l",
+          "dx": 6,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_2_c"
+          "line": "aldreth_2_07"
+        },
+        {
+          "cmd": "remove",
+          "prop": "l"
+        },
+        {
+          "cmd": "put",
+          "prop": "l",
+          "kind": "letter",
+          "at": "outpost_yard_centre",
+          "dx": 16
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "l",
+          "dx": -6,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_2_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_2_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_2_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "remove",
+          "prop": "l"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "mail"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_2_11"
         },
         {
           "cmd": "give",
@@ -143,7 +389,100 @@
           "flag": "aldreth-2-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "carry",
+          "who": "aldreth",
+          "prop": "bg",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_2_12"
+        },
+        {
+          "cmd": "walk",
+          "who": "aldreth",
+          "path": "outpost_yard_from_100_68_to_94_71_by_100_71"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "outpost_yard_at_101_64"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "outpost_yard_from_101_64_to_101_67"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "aldreth_2_13"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "left"
+        },
+        {
+          "cmd": "walk",
+          "who": "aldreth",
+          "path": "outpost_yard_from_94_71_to_92_71",
+          "ms": 130
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "end"
@@ -165,64 +504,108 @@
           "to": "black"
         },
         {
-          "cmd": "place",
-          "who": "player",
-          "mark": "outpost_yard_entry"
+          "cmd": "put",
+          "prop": "fi",
+          "kind": "fire",
+          "at": "outpost_yard_centre",
+          "dy": 16
+        },
+        {
+          "cmd": "put",
+          "prop": "pt",
+          "kind": "pot",
+          "at": "outpost_yard_centre",
+          "dy": 17,
+          "up": 8
         },
         {
           "cmd": "place",
           "who": "aldreth",
-          "mark": "outpost_yard_centre"
+          "mark": "outpost_yard_at_99_68"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "sit"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "outpost_yard_at_94_73"
+        },
+        {
+          "cmd": "pan",
+          "to": "outpost_yard_at_101_69",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "aldreth"
+          "cmd": "walk",
+          "who": "player",
+          "path": "outpost_yard_from_94_73_to_103_68_by_103_73"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_4_a"
+          "line": "aldreth_4_01"
         },
         {
-          "cmd": "emote",
-          "who": "aldreth",
-          "emote": "smile"
+          "cmd": "pose",
+          "who": "player",
+          "pose": "sit"
         },
         {
-          "cmd": "say",
-          "who": "aldreth",
-          "line": "aldreth_4_b"
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "aldreth_4_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "aldreth_4_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_4_r1"
+          "line": "aldreth_4_02"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "aldreth",
-          "speed": 1.5
+          "line": "aldreth_4_03"
         },
         {
           "cmd": "jump",
@@ -230,21 +613,44 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_4_r2"
+          "line": "aldreth_4_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_4_05"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aldreth",
+          "speed": 1.5
+        },
+        {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_4_c"
+          "line": "aldreth_4_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_4_07"
         },
         {
           "cmd": "give",
@@ -255,7 +661,193 @@
           "flag": "aldreth-4-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "outpost_yard_at_101_63"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "outpost_yard_from_101_63_to_101_67_by_101_66"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_4_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_4_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_4_10"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "forage.pick"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "put",
+          "prop": "po",
+          "kind": "potato",
+          "at": "outpost_yard_centre",
+          "dx": -6,
+          "dy": -16
+        },
+        {
+          "cmd": "carry",
+          "who": "hattie",
+          "prop": "po",
+          "dx": -6,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_4_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_4_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_4_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "pp",
+          "kind": "potato",
+          "at": "outpost_yard_centre",
+          "dx": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "player",
+          "prop": "pp",
+          "dx": 6,
+          "dy": -6
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_4_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_4_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "remove",
+          "prop": "po"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_4_16"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "outpost_yard_from_101_67_to_101_63",
+          "ms": 300
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "end"
@@ -278,63 +870,123 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "aldreth",
+          "mark": "at_10_21"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "sit"
         },
         {
           "cmd": "place",
-          "who": "aldreth",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_23",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "aldreth"
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_13_19"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "bg",
+          "kind": "postbag",
+          "at": "centre",
+          "dx": -178,
+          "dy": 32
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_12_21_by_10_29_13_29_13_21"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_6_a"
+          "line": "aldreth_6_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
           "who": "aldreth",
-          "emote": "smile"
+          "toward": "right"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_6_b"
+          "line": "aldreth_6_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_6_03"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "aldreth_6_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "aldreth_6_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_6_r1"
+          "line": "aldreth_6_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "aldreth",
-          "speed": 1.5
+          "line": "aldreth_6_05"
         },
         {
           "cmd": "jump",
@@ -342,21 +994,298 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_6_r2"
+          "line": "aldreth_6_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_6_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aldreth",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_6_c"
+          "line": "aldreth_6_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_6_09"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_6_10"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_6_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_6_12"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_6_13"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_13_19_to_23_19",
+          "ms": 110
+        },
+        {
+          "cmd": "hide",
+          "who": "hattie"
+        },
+        {
+          "cmd": "sfx",
+          "id": "cook.sizzle"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_6_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_23_19"
+        },
+        {
+          "cmd": "put",
+          "prop": "om",
+          "kind": "omelette",
+          "at": "centre",
+          "dx": 48
+        },
+        {
+          "cmd": "carry",
+          "who": "hattie",
+          "prop": "om",
+          "dx": 0,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_23_19_to_11_20_by_13_19_13_20"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
+        },
+        {
+          "cmd": "remove",
+          "prop": "om"
+        },
+        {
+          "cmd": "put",
+          "prop": "om",
+          "kind": "omelettelit",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_6_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "om"
+        },
+        {
+          "cmd": "put",
+          "prop": "om",
+          "kind": "omelette",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_6_16"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_6_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "remove",
+          "prop": "om"
+        },
+        {
+          "cmd": "put",
+          "prop": "om",
+          "kind": "omelettelit",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "om"
+        },
+        {
+          "cmd": "put",
+          "prop": "om",
+          "kind": "omelette",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "remove",
+          "prop": "om"
+        },
+        {
+          "cmd": "put",
+          "prop": "om",
+          "kind": "omelettelit",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_6_18"
         },
         {
           "cmd": "give",
@@ -368,7 +1297,70 @@
           "flag": "aldreth-6-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_6_19"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_6_20"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "om"
+        },
+        {
+          "cmd": "put",
+          "prop": "om",
+          "kind": "omelette",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "remove",
+          "prop": "om"
+        },
+        {
+          "cmd": "put",
+          "prop": "om",
+          "kind": "omelettelit",
+          "at": "centre",
+          "dx": -160,
+          "dy": 80,
+          "up": 21
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "end"
@@ -386,68 +1378,139 @@
       },
       "scene": [
         {
+          "cmd": "put",
+          "prop": "hk",
+          "kind": "hook",
+          "at": "centre",
+          "dx": 16,
+          "dy": -84
+        },
+        {
           "cmd": "fade",
           "to": "black"
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "aldreth",
+          "mark": "at_21_16"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "aldreth",
-          "mark": "centre"
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_19_17",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "aldreth"
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "up"
+        },
+        {
+          "cmd": "put",
+          "prop": "bg",
+          "kind": "postbag",
+          "at": "centre",
+          "dx": 16,
+          "dy": -48
+        },
+        {
+          "cmd": "carry",
+          "who": "aldreth",
+          "prop": "bg",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_19_16_by_10_29_14_29_14_18_19_18"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "left"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_8_a"
+          "line": "aldreth_8_01"
         },
         {
-          "cmd": "emote",
+          "cmd": "face",
           "who": "aldreth",
-          "emote": "smile"
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_8_b"
+          "line": "aldreth_8_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_8_03"
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "aldreth_8_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "aldreth_8_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_8_r1"
+          "line": "aldreth_8_04"
         },
         {
-          "cmd": "rise",
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "say",
           "who": "aldreth",
-          "speed": 1.5
+          "line": "aldreth_8_05"
         },
         {
           "cmd": "jump",
@@ -455,21 +1518,123 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_8_r2"
+          "line": "aldreth_8_06"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_8_07"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aldreth",
+          "speed": 1.5
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_8_c"
+          "line": "aldreth_8_08"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "remove",
+          "prop": "bg"
+        },
+        {
+          "cmd": "put",
+          "prop": "bg",
+          "kind": "postbag",
+          "at": "centre",
+          "dx": 16,
+          "dy": -74
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_8_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "remove",
+          "prop": "bg"
+        },
+        {
+          "cmd": "put",
+          "prop": "bg",
+          "kind": "postbag",
+          "at": "centre",
+          "dx": 16,
+          "dy": -48
+        },
+        {
+          "cmd": "carry",
+          "who": "aldreth",
+          "prop": "bg",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.pickup"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_8_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_8_11"
         },
         {
           "cmd": "give",
@@ -480,7 +1645,161 @@
           "flag": "aldreth-8-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "at_23_18"
+        },
+        {
+          "cmd": "walk",
+          "who": "hattie",
+          "path": "from_23_18_to_22_16_by_22_18"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "tw",
+          "kind": "apron",
+          "at": "centre",
+          "dx": 32,
+          "dy": -48
+        },
+        {
+          "cmd": "carry",
+          "who": "hattie",
+          "prop": "tw",
+          "dx": -6,
+          "dy": -7
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_8_12"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "up"
+        },
+        {
+          "cmd": "remove",
+          "prop": "tw"
+        },
+        {
+          "cmd": "put",
+          "prop": "tw",
+          "kind": "apron",
+          "at": "centre",
+          "dx": 16,
+          "dy": -74
+        },
+        {
+          "cmd": "sfx",
+          "id": "item.drop"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1500
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "up"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "tw"
+        },
+        {
+          "cmd": "put",
+          "prop": "tw",
+          "kind": "apron",
+          "at": "centre",
+          "dx": 16,
+          "dy": -48
+        },
+        {
+          "cmd": "carry",
+          "who": "aldreth",
+          "prop": "tw",
+          "dx": 6,
+          "dy": -7
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_8_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_8_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_8_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "end"
@@ -503,63 +1822,144 @@
         },
         {
           "cmd": "place",
-          "who": "player",
-          "mark": "door"
+          "who": "hattie",
+          "mark": "at_12_20"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "down"
         },
         {
           "cmd": "place",
-          "who": "aldreth",
-          "mark": "centre"
+          "who": "podge",
+          "mark": "at_17_21"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "left"
+        },
+        {
+          "cmd": "put",
+          "prop": "pn",
+          "kind": "pot",
+          "at": "centre",
+          "dx": -48,
+          "dy": 32
+        },
+        {
+          "cmd": "carry",
+          "who": "podge",
+          "prop": "pn",
+          "dx": -6,
+          "dy": -7
+        },
+        {
+          "cmd": "put",
+          "prop": "bg",
+          "kind": "postbag",
+          "at": "centre",
+          "dx": -178,
+          "dy": 32
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "at_10_32"
+        },
+        {
+          "cmd": "pan",
+          "to": "at_13_21",
+          "ms": 1
         },
         {
           "cmd": "fade",
           "to": "clear"
         },
         {
-          "cmd": "pan",
-          "to": "aldreth"
+          "cmd": "sfx",
+          "id": "door.open"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_32_to_10_29",
+          "ms": 260
         },
         {
           "cmd": "say",
-          "who": "aldreth",
-          "line": "aldreth_10_a"
+          "who": "hattie",
+          "line": "aldreth_10_01"
         },
         {
-          "cmd": "emote",
-          "who": "aldreth",
-          "emote": "smile"
+          "cmd": "wait",
+          "ms": 900
         },
         {
           "cmd": "say",
-          "who": "aldreth",
-          "line": "aldreth_10_b"
+          "who": "hattie",
+          "line": "aldreth_10_02"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_10_03"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "from_10_29_to_13_22_by_13_29",
+          "ms": 420
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "aldreth_10_04"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
         },
         {
           "cmd": "choose",
           "answers": [
             {
               "line": "aldreth_10_ans1",
-              "goto": "yes"
+              "goto": "one"
             },
             {
               "line": "aldreth_10_ans2",
-              "goto": "later"
+              "goto": "two"
             }
           ]
         },
         {
           "cmd": "label",
-          "name": "yes"
+          "name": "one"
         },
         {
           "cmd": "say",
-          "who": "aldreth",
-          "line": "aldreth_10_r1"
+          "who": "hattie",
+          "line": "aldreth_10_05"
         },
         {
-          "cmd": "rise",
-          "who": "aldreth",
-          "speed": 1.5
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_10_06"
         },
         {
           "cmd": "jump",
@@ -567,21 +1967,229 @@
         },
         {
           "cmd": "label",
-          "name": "later"
+          "name": "two"
         },
         {
           "cmd": "say",
-          "who": "aldreth",
-          "line": "aldreth_10_r2"
+          "who": "hattie",
+          "line": "aldreth_10_07"
+        },
+        {
+          "cmd": "wait",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "aldreth_10_08"
         },
         {
           "cmd": "label",
           "name": "after"
         },
         {
+          "cmd": "rise",
+          "who": "aldreth",
+          "speed": 1.5
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_10_09"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "podge",
+          "path": "from_17_21_to_15_21_by_17_20_15_20",
+          "ms": 520
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "left"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "remove",
+          "prop": "pn"
+        },
+        {
+          "cmd": "put",
+          "prop": "pn",
+          "kind": "pot",
+          "at": "centre",
+          "dx": -96,
+          "dy": 32
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 300
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 2300
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "aldreth_10_10"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "up"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "up"
+        },
+        {
+          "cmd": "place",
+          "who": "aldreth",
+          "mark": "at_13_15"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
           "cmd": "say",
           "who": "aldreth",
-          "line": "aldreth_10_c"
+          "line": "aldreth_10_11"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_10_12"
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "aldreth_10_13"
+        },
+        {
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "walk",
+          "who": "aldreth",
+          "path": "from_13_15_to_13_19",
+          "ms": 360
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_10_14"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_10_15"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_10_16"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "aldreth_10_17"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1300
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_10_18"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1700
+        },
+        {
+          "cmd": "pose",
+          "who": "hattie",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "walk",
+          "who": "aldreth",
+          "path": "from_13_19_to_13_20"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_10_19"
         },
         {
           "cmd": "give",
@@ -592,7 +2200,81 @@
           "flag": "aldreth-10-seen"
         },
         {
-          "cmd": "snap"
+          "cmd": "wait",
+          "ms": 900
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "aldreth",
+          "path": "from_13_20_to_10_21_by_13_21"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "sit"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "pose",
+          "who": "podge",
+          "pose": "bow"
+        },
+        {
+          "cmd": "sfx",
+          "id": "mine.rock"
+        },
+        {
+          "cmd": "shake",
+          "ms": 300
+        },
+        {
+          "cmd": "pose",
+          "who": "player",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "wait",
+          "ms": 1100
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_10_20"
+        },
+        {
+          "cmd": "wait",
+          "ms": 700
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "down"
+        },
+        {
+          "cmd": "wait",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "aldreth_10_21"
         },
         {
           "cmd": "end"

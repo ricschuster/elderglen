@@ -597,8 +597,8 @@ function drawHall(farm: FarmScene): void {
     const ts = farm.map.tileSize;
     const y = (DOORSTOP.y + 1) * ts - 2;
     add(
-      DOORSTOP.x * ts + 2,
-      y - 7,
+      DOORSTOP.x * ts - 8, // clear of the door case's west post
+      y - 9,
       propTexture(farm, "doorstop"),
       sortDepth(y),
     );
@@ -638,9 +638,25 @@ export function drawGround(farm: FarmScene): void {
         farm.map.rocks.filter((r) => r.boulder).map((r) => tileKey(r.x, r.y)),
       )
     : undefined;
-  // Carved stones with no picture of their own yet stand as a rock (note 144, art pass).
-  for (const c of INSCRIPTIONS)
-    if (c.standin && c.map === farm.mapId) put(c.x, c.y, ROCK_KEYS.hard);
+  // The carved stones (note 144), snowed on in winter where they stand out of doors.
+  const { season } = dateOf(farm.state.day.clock.day);
+  for (const c of INSCRIPTIONS) {
+    if (!c.picture || c.map !== farm.mapId) continue;
+    const key = `carve-${c.picture}-${season}`;
+    if (!farm.textures.exists(key)) continue;
+    const image = put(c.x, c.y, key);
+    // The lintel is the hall's whole door case (note 144): drawn at the way out, not here.
+    if (c.picture === "lintel") {
+      image.destroy();
+      farm.sprites.pop();
+      continue;
+    }
+    // The deep slab is lifted out of the mine's dark a little, so it can be found.
+    if (c.picture === "deep")
+      put(c.x, c.y, key).setDepth(DEPTH.glow).setAlpha(0.4);
+    // The three on open ground cast the ground shadow; the rest are in a wall or in water.
+    if (c.block) standing(farm, image, image.width - 3);
+  }
   for (const r of farm.rocks()?.each() ?? []) {
     if (!looks || r.kind !== "stone") {
       put(r.x, r.y, ROCK_KEYS[r.kind]);

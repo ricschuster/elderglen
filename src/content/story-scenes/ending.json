@@ -1,0 +1,1313 @@
+{
+  "lines": {
+    "br.1": "Friends, neighbours, hat wearers. The Long Table is whole, and so, very nearly, is the bridge. I am told I should say something clever. I will let Old Greencoat do it.",
+    "br.2": "Is mine a crown or a hat?",
+    "br.3": "I made every one of these, and that one is paper. It is a hat. Keep it on.",
+    "br.4": "Sixty-one. Job closed.",
+    "br.5": "It could be improved.",
+    "br.6": "I have crossed a good many bridges, and mended very few. {name} mended this one, with a good deal of help and a great deal of wood.",
+    "br.7": "The road goes on, as roads do. Across it there are people who have waited a long time for a visitor.",
+    "br.soon": "I will go soon.",
+    "br.valley": "The valley comes first.",
+    "br.soon_r": "Good. Pack something warm.",
+    "br.valley_r": "Spoken like a farmer. The road will wait. It has had practice.",
+    "br.8": "Either way, I have written them a letter. It says you are to be trusted, which saves you the trouble of saying so.",
+    "br.letter1": "To the keepers of Evenglade,",
+    "br.letter2": "The road is open. The bearer is the one who mended the bridge. Be kind to them, and feed them, and do not make them answer riddles before supper.",
+    "br.letter3": "Old Greencoat",
+    "br.9": "No hurry. The river will be here tomorrow, and so will the bridge.",
+    "br.10": "You can have a lend of mine.",
+    "br.11": "Well, who goes first? It ought to be a king.",
+    "br.12": "He'll be late.",
+    "br.13": "It's just more grass! It's the SAME GRASS!",
+    "br.song1": "So lay a cloth and lay a cup\nAnd put the lamp in sight,",
+    "br.song2": "The road runs right up to the door,\nAnd someone comes tonight.",
+    "br.road": "The road to Evenglade is open.",
+    "vi.1": "Good morning. People call me Lane. It was the nearest word to hand.",
+    "vi.2": "I have gone round by the ford for years. My boots would like to thank you for the bridge.",
+    "vi.3": "I knew Oriel. We worked the same road for a time. I came to see who got the field.",
+    "vi.4": "It is in good hands. Dirty ones.",
+    "vi.5": "Take this. My name is on one side. The other side is for later.",
+    "vi.6": "Nothing to be done today. Your beans want picking."
+  },
+  "scenes": [
+    {
+      "id": "bridge-scene",
+      "map": "hearthwell",
+      "title": "The bridge",
+      "hats": {
+        "cuthbert": "#4a3626",
+        "rundahl": "#3f7a46",
+        "cordelia": "#c85a78",
+        "barnaby": "#8a5a3a",
+        "odette": "#3f5ea8",
+        "dorrie": "#e0c060",
+        "fitch": "#f4f0e4",
+        "alder": "#7a8a3a",
+        "bramwell": "#5a4438",
+        "hattie": "#e8e2d0",
+        "podge": "#3a3a44",
+        "pim": "#e0503c",
+        "aurelle": "#58a870",
+        "dunmar": "#70508a",
+        "tilda": "#d08a50",
+        "rufus": "#b09a50",
+        "wren": "#f0ecd8",
+        "linnet": "#e878a8",
+        "thistle": "#a878c8",
+        "hester": "#f8f4f4",
+        "walter": "#c8a860",
+        "toby": "#8a6a2c",
+        "dilly": "#d8b050",
+        "rushie": "#d8c038",
+        "rosmarin": "#3a2a4a",
+        "thalwen": "#4a6a80",
+        "maren": "#b83c3c",
+        "korvi": "#d88030",
+        "marl": "#808088"
+      },
+      "scene": [
+        {
+          "cmd": "pan",
+          "to": "br_square",
+          "ms": 1
+        },
+        {
+          "cmd": "place",
+          "who": "aurelle",
+          "mark": "br_aurelle"
+        },
+        {
+          "cmd": "place",
+          "who": "dunmar",
+          "mark": "br_dunmar"
+        },
+        {
+          "cmd": "place",
+          "who": "odette",
+          "mark": "br_odette"
+        },
+        {
+          "cmd": "place",
+          "who": "dorrie",
+          "mark": "br_dorrie"
+        },
+        {
+          "cmd": "place",
+          "who": "cordelia",
+          "mark": "br_cordelia"
+        },
+        {
+          "cmd": "place",
+          "who": "barnaby",
+          "mark": "br_barnaby"
+        },
+        {
+          "cmd": "place",
+          "who": "hattie",
+          "mark": "br_hattie"
+        },
+        {
+          "cmd": "place",
+          "who": "podge",
+          "mark": "br_podge"
+        },
+        {
+          "cmd": "place",
+          "who": "pim",
+          "mark": "br_pim"
+        },
+        {
+          "cmd": "place",
+          "who": "fitch",
+          "mark": "br_fitch"
+        },
+        {
+          "cmd": "place",
+          "who": "walter",
+          "mark": "br_walter"
+        },
+        {
+          "cmd": "place",
+          "who": "hester",
+          "mark": "br_hester"
+        },
+        {
+          "cmd": "place",
+          "who": "alder",
+          "mark": "br_alder"
+        },
+        {
+          "cmd": "place",
+          "who": "tilda",
+          "mark": "br_tilda"
+        },
+        {
+          "cmd": "place",
+          "who": "rufus",
+          "mark": "br_rufus"
+        },
+        {
+          "cmd": "place",
+          "who": "linnet",
+          "mark": "br_linnet"
+        },
+        {
+          "cmd": "place",
+          "who": "thistle",
+          "mark": "br_thistle"
+        },
+        {
+          "cmd": "place",
+          "who": "dilly",
+          "mark": "br_dilly"
+        },
+        {
+          "cmd": "place",
+          "who": "rushie",
+          "mark": "br_rushie"
+        },
+        {
+          "cmd": "place",
+          "who": "wren",
+          "mark": "br_wren"
+        },
+        {
+          "cmd": "place",
+          "who": "toby",
+          "mark": "br_toby"
+        },
+        {
+          "cmd": "place",
+          "who": "rosmarin",
+          "mark": "br_rosmarin"
+        },
+        {
+          "cmd": "place",
+          "who": "thalwen",
+          "mark": "br_thalwen"
+        },
+        {
+          "cmd": "place",
+          "who": "maren",
+          "mark": "br_maren"
+        },
+        {
+          "cmd": "place",
+          "who": "korvi",
+          "mark": "br_korvi"
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "br_cuthbert"
+        },
+        {
+          "cmd": "place",
+          "who": "rundahl",
+          "mark": "br_rundahl"
+        },
+        {
+          "cmd": "place",
+          "who": "aldreth",
+          "mark": "br_aldreth"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "br_player_start"
+        },
+        {
+          "cmd": "face",
+          "who": "aurelle",
+          "toward": "dunmar"
+        },
+        {
+          "cmd": "face",
+          "who": "dunmar",
+          "toward": "aurelle"
+        },
+        {
+          "cmd": "face",
+          "who": "odette",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "dorrie",
+          "toward": "odette"
+        },
+        {
+          "cmd": "face",
+          "who": "cordelia",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "barnaby",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "hattie",
+          "toward": "podge"
+        },
+        {
+          "cmd": "face",
+          "who": "podge",
+          "toward": "hattie"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "fitch",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "walter",
+          "toward": "hester"
+        },
+        {
+          "cmd": "face",
+          "who": "hester",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "rufus"
+        },
+        {
+          "cmd": "face",
+          "who": "rufus",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "linnet",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "thistle",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "dilly",
+          "toward": "wren"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "wren",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "rosmarin",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "thalwen",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "korvi",
+          "toward": "maren"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "br_rundahl"
+        },
+        {
+          "cmd": "place",
+          "who": "marl",
+          "mark": "br_cart_marl"
+        },
+        {
+          "cmd": "place",
+          "who": "bramwell",
+          "mark": "br_cart_bramwell"
+        },
+        {
+          "cmd": "put",
+          "prop": "handcart",
+          "kind": "handcart",
+          "at": "br_cart_start"
+        },
+        {
+          "cmd": "put",
+          "prop": "doorstop",
+          "kind": "doorstop",
+          "at": "br_cart_start",
+          "dy": -7
+        },
+        {
+          "cmd": "hold",
+          "ms": 900
+        },
+        {
+          "cmd": "pan",
+          "to": "br_hold",
+          "ms": 7000
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "br_player_in",
+          "ms": 160
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "br.1"
+        },
+        {
+          "cmd": "say",
+          "who": "fitch",
+          "line": "br.2"
+        },
+        {
+          "cmd": "say",
+          "who": "cordelia",
+          "line": "br.3"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "move",
+              "prop": "handcart",
+              "path": "br_cart_in",
+              "ms": 240
+            },
+            {
+              "cmd": "move",
+              "prop": "doorstop",
+              "path": "br_cart_in",
+              "ms": 240,
+              "dy": -7
+            },
+            {
+              "cmd": "walk",
+              "who": "marl",
+              "path": "br_marl_in",
+              "ms": 240
+            },
+            {
+              "cmd": "walk",
+              "who": "bramwell",
+              "path": "br_bramwell_in",
+              "ms": 240
+            }
+          ]
+        },
+        {
+          "cmd": "carry",
+          "prop": "doorstop",
+          "who": "marl",
+          "dy": -6
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "br_hold"
+        },
+        {
+          "cmd": "hold",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "marl",
+          "toward": "br_cuthbert"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "sit"
+        },
+        {
+          "cmd": "remove",
+          "prop": "doorstop"
+        },
+        {
+          "cmd": "put",
+          "prop": "keystone",
+          "kind": "keystone",
+          "xy": [1816, 964]
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.pickaxe"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.pickaxe"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "rub"
+        },
+        {
+          "cmd": "pose",
+          "who": "marl",
+          "pose": "bow"
+        },
+        {
+          "cmd": "hold",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "br.4"
+        },
+        {
+          "cmd": "say",
+          "who": "marl",
+          "line": "br.5"
+        },
+        {
+          "cmd": "walk",
+          "who": "rundahl",
+          "path": "br_forward",
+          "ms": 260
+        },
+        {
+          "cmd": "face",
+          "who": "rundahl",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "rundahl"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "br.6"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "br.7"
+        },
+        {
+          "cmd": "choose",
+          "answers": [
+            {
+              "line": "br.soon",
+              "goto": "soon"
+            },
+            {
+              "line": "br.valley",
+              "goto": "valley"
+            }
+          ]
+        },
+        {
+          "cmd": "label",
+          "name": "soon"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "br.soon_r"
+        },
+        {
+          "cmd": "jump",
+          "to": "letter"
+        },
+        {
+          "cmd": "label",
+          "name": "valley"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "br.valley_r"
+        },
+        {
+          "cmd": "label",
+          "name": "letter"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "br.8"
+        },
+        {
+          "cmd": "put",
+          "prop": "letter",
+          "kind": "paper",
+          "at": "br_hold"
+        },
+        {
+          "cmd": "carry",
+          "prop": "letter",
+          "who": "rundahl",
+          "dx": -4,
+          "dy": -9
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "br.letter1"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "br.letter2"
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "br.letter3"
+        },
+        {
+          "cmd": "carry",
+          "prop": "letter",
+          "who": "player",
+          "dx": 4,
+          "dy": -9
+        },
+        {
+          "cmd": "hold",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "rundahl",
+          "line": "br.9"
+        },
+        {
+          "cmd": "remove",
+          "prop": "letter"
+        },
+        {
+          "cmd": "hat",
+          "who": "toby"
+        },
+        {
+          "cmd": "put",
+          "prop": "cap",
+          "kind": "acorncap",
+          "at": "br_toby"
+        },
+        {
+          "cmd": "carry",
+          "prop": "cap",
+          "who": "toby",
+          "dx": 5,
+          "dy": -8
+        },
+        {
+          "cmd": "walk",
+          "who": "toby",
+          "path": "br_toby_over",
+          "ms": 420
+        },
+        {
+          "cmd": "face",
+          "who": "toby",
+          "toward": "aldreth"
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "toby"
+        },
+        {
+          "cmd": "carry",
+          "prop": "cap",
+          "who": "toby",
+          "dx": 0,
+          "dy": -13
+        },
+        {
+          "cmd": "hold",
+          "ms": 500
+        },
+        {
+          "cmd": "say",
+          "who": "toby",
+          "line": "br.10"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "carry",
+          "prop": "cap",
+          "who": "aldreth",
+          "head": true
+        },
+        {
+          "cmd": "hold",
+          "ms": 1800
+        },
+        {
+          "cmd": "say",
+          "who": "walter",
+          "line": "br.11"
+        },
+        {
+          "cmd": "say",
+          "who": "podge",
+          "line": "br.12"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "pim",
+              "path": "br_pim_run",
+              "ms": 90
+            },
+            {
+              "cmd": "pan",
+              "to": "br_far",
+              "ms": 2200
+            }
+          ]
+        },
+        {
+          "cmd": "put",
+          "prop": "lost-hat",
+          "kind": "hat-red",
+          "at": "br_near"
+        },
+        {
+          "cmd": "hat",
+          "who": "pim"
+        },
+        {
+          "cmd": "face",
+          "who": "pim",
+          "toward": "br_near"
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "pose",
+          "who": "pim",
+          "pose": "surprise"
+        },
+        {
+          "cmd": "say",
+          "who": "pim",
+          "line": "br.13"
+        },
+        {
+          "cmd": "pan",
+          "to": "br_hold",
+          "ms": 1200
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "pose",
+              "who": "hattie",
+              "pose": "laugh"
+            },
+            {
+              "cmd": "pose",
+              "who": "podge",
+              "pose": "laugh"
+            },
+            {
+              "cmd": "pose",
+              "who": "walter",
+              "pose": "laugh"
+            },
+            {
+              "cmd": "pose",
+              "who": "cordelia",
+              "pose": "laugh"
+            },
+            {
+              "cmd": "pose",
+              "who": "cuthbert",
+              "pose": "laugh"
+            },
+            {
+              "cmd": "pose",
+              "who": "toby",
+              "pose": "laugh"
+            }
+          ]
+        },
+        {
+          "cmd": "remove",
+          "prop": "handcart"
+        },
+        {
+          "cmd": "together",
+          "cmds": [
+            {
+              "cmd": "walk",
+              "who": "bramwell",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "walk",
+              "who": "aurelle",
+              "path": "br_cross_n",
+              "off": true,
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "dunmar",
+              "path": "br_cross_n",
+              "off": true,
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "odette",
+              "path": "br_cross_n",
+              "off": true,
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "dorrie",
+              "path": "br_cross_n",
+              "off": true,
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "cordelia",
+              "path": "br_cross_n",
+              "off": true,
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "barnaby",
+              "path": "br_cross_n",
+              "off": true,
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "hattie",
+              "path": "br_cross_n",
+              "off": true,
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "podge",
+              "path": "br_cross_n",
+              "off": true,
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "fitch",
+              "path": "br_cross_n",
+              "off": true,
+              "ms": 170
+            },
+            {
+              "cmd": "walk",
+              "who": "walter",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "hester",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "alder",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "tilda",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "rufus",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "linnet",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "thistle",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "dilly",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "rushie",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "walk",
+              "who": "wren",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "toby",
+              "path": "br_cross_s",
+              "off": true,
+              "ms": 200
+            },
+            {
+              "cmd": "walk",
+              "who": "rosmarin",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "walk",
+              "who": "thalwen",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "walk",
+              "who": "maren",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "walk",
+              "who": "korvi",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "walk",
+              "who": "marl",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "walk",
+              "who": "rundahl",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "walk",
+              "who": "aldreth",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "walk",
+              "who": "player",
+              "path": "br_cross",
+              "off": true,
+              "ms": 185
+            },
+            {
+              "cmd": "say",
+              "who": "hattie",
+              "line": "br.song1"
+            }
+          ]
+        },
+        {
+          "cmd": "pan",
+          "to": "br_near",
+          "ms": 1500
+        },
+        {
+          "cmd": "hold",
+          "ms": 1500
+        },
+        {
+          "cmd": "pan",
+          "to": "br_far",
+          "ms": 3000
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "br_lamp_walk",
+          "ms": 200
+        },
+        {
+          "cmd": "put",
+          "prop": "post",
+          "kind": "lamppost",
+          "at": "br_lantern"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "br_lantern"
+        },
+        {
+          "cmd": "hold",
+          "ms": 400
+        },
+        {
+          "cmd": "put",
+          "prop": "lamp",
+          "kind": "lamp",
+          "at": "br_lantern",
+          "dx": -1,
+          "dy": -14
+        },
+        {
+          "cmd": "sfx",
+          "id": "tool.pickaxe"
+        },
+        {
+          "cmd": "anim",
+          "prop": "lamp",
+          "anim": "flicker",
+          "ms": 600
+        },
+        {
+          "cmd": "say",
+          "who": "hattie",
+          "line": "br.song2"
+        },
+        {
+          "cmd": "hold",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
+          "who": "",
+          "line": "br.road"
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "stage-3-visit",
+      "map": "farm",
+      "title": "A visitor on the fence",
+      "scene": [
+        {
+          "cmd": "put",
+          "prop": "fence",
+          "kind": "fence",
+          "at": "vi_fence"
+        },
+        {
+          "cmd": "place",
+          "who": "aldreth",
+          "mark": "vi_fence"
+        },
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "vi_player"
+        },
+        {
+          "cmd": "lift",
+          "who": "aldreth",
+          "by": 7,
+          "ms": 1
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "player"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "aldreth"
+        },
+        {
+          "cmd": "put",
+          "prop": "patch",
+          "kind": "patch",
+          "at": "vi_fence"
+        },
+        {
+          "cmd": "carry",
+          "prop": "patch",
+          "who": "aldreth",
+          "dx": -5,
+          "dy": -9
+        },
+        {
+          "cmd": "put",
+          "prop": "cap",
+          "kind": "acorncap",
+          "at": "vi_fence"
+        },
+        {
+          "cmd": "carry",
+          "prop": "cap",
+          "who": "aldreth",
+          "dx": 2,
+          "dy": -6
+        },
+        {
+          "cmd": "hold",
+          "ms": 800
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "vi.1"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "vi.2"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "vi.3"
+        },
+        {
+          "cmd": "lift",
+          "who": "aldreth",
+          "by": 0,
+          "ms": 300
+        },
+        {
+          "cmd": "walk",
+          "who": "aldreth",
+          "path": "vi_down",
+          "ms": 300
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "player"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "earth",
+          "kind": "earth",
+          "at": "vi_earth"
+        },
+        {
+          "cmd": "carry",
+          "prop": "earth",
+          "who": "aldreth",
+          "dx": 3,
+          "dy": -9
+        },
+        {
+          "cmd": "hold",
+          "ms": 900
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "bow"
+        },
+        {
+          "cmd": "remove",
+          "prop": "earth"
+        },
+        {
+          "cmd": "hold",
+          "ms": 300
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "vi.4"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "vi.5"
+        },
+        {
+          "cmd": "put",
+          "prop": "mark",
+          "kind": "mark",
+          "at": "vi_earth"
+        },
+        {
+          "cmd": "carry",
+          "prop": "mark",
+          "who": "player",
+          "dx": 4,
+          "dy": -9
+        },
+        {
+          "cmd": "hold",
+          "ms": 900
+        },
+        {
+          "cmd": "remove",
+          "prop": "mark"
+        },
+        {
+          "cmd": "carry",
+          "prop": "cap",
+          "who": "aldreth",
+          "dx": 3,
+          "dy": -7
+        },
+        {
+          "cmd": "hold",
+          "ms": 400
+        },
+        {
+          "cmd": "remove",
+          "prop": "cap"
+        },
+        {
+          "cmd": "pose",
+          "who": "aldreth",
+          "pose": "rub"
+        },
+        {
+          "cmd": "walk",
+          "who": "aldreth",
+          "path": "vi_gate",
+          "ms": 260
+        },
+        {
+          "cmd": "face",
+          "who": "aldreth",
+          "toward": "player"
+        },
+        {
+          "cmd": "say",
+          "who": "aldreth",
+          "line": "vi.6"
+        },
+        {
+          "cmd": "walk",
+          "who": "aldreth",
+          "path": "vi_off",
+          "ms": 260
+        },
+        {
+          "cmd": "hide",
+          "who": "aldreth"
+        },
+        {
+          "cmd": "hold",
+          "ms": 600
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    }
+  ]
+}

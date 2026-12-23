@@ -19,6 +19,7 @@ import {
   type JoinResult,
 } from "./cabins";
 import { advanceCabinBuilds } from "./cabinhome";
+import { giveBedroomBeds } from "./bedroombed";
 import {
   bedAt,
   homeData,
@@ -699,6 +700,7 @@ export class GameRoomWorld implements RoomWorld {
       if (c.ownerKey !== null)
         this.lastCabinNews[c.ownerKey] =
           `The carpenter finished your cabin's ${HOUSE_UPGRADE_NAMES[c.tier - 1]!.toLowerCase()}.`;
+    giveBedroomBeds(g);
     const day = this.day();
     this.lastVillagerNews = {};
     for (const id of g.players.ids) {

@@ -12,14 +12,13 @@ import {
   sendWorldIntent,
 } from "../net/session";
 import { resumeSave } from "./storage";
-import { frame, Menu, type Row } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { TEXT, INK } from "./ui-kit";
 
 /**
  * The hall's ledger (note 12, slice 4): where a divorce is filed and, before
  * the day ends, cancelled. The wedding was a ledger joining, so the ledger is
- * the one place to undo it. Placeholder text.
+ * the one place to undo it.
  */
 export class LedgerScene extends Phaser.Scene {
   private state!: GameState;
@@ -39,10 +38,7 @@ export class LedgerScene extends Phaser.Scene {
     const { money, message } = frame(this, "The ledger", () => this.close());
     this.money = money;
     this.message = message;
-    this.add.text(24, 500, "Arrows: move   Enter: choose   Esc: close", {
-      ...TEXT.body,
-      color: INK.inkSoft,
-    });
+    hintLine(this, "Arrows: move   Enter: choose   Esc: close");
     this.menu = new Menu(this, {
       x: 24,
       y: 64,
@@ -95,7 +91,9 @@ export class LedgerScene extends Phaser.Scene {
         this.menu.setRows(rows);
         return;
       }
-      this.message.setText("PLACEHOLDER TEXT: your page is a single one.");
+      this.message.setText(
+        "The clerk looks twice. There is one name on your page, and it is yours.",
+      );
       rows.push({
         label: "Nothing joined",
         detail: "Only a wedded player has anything to file here",
@@ -125,7 +123,7 @@ export class LedgerScene extends Phaser.Scene {
     const net = currentSession();
     if (!net || !kind) return;
     const why = sendWorldIntent(net, { kind });
-    this.message.setText(why ?? "PLACEHOLDER TEXT: the clerk writes it in.");
+    this.message.setText(why ?? "The clerk writes it in, and blots it.");
     this.refresh();
   }
 
@@ -135,13 +133,13 @@ export class LedgerScene extends Phaser.Scene {
     const net = currentSession();
     if (net instanceof GuestSession && !problem) {
       net.sendIntent({ kind: "villager-divorce" });
-      this.message.setText("PLACEHOLDER TEXT: the clerk writes it in.");
+      this.message.setText("The clerk writes it in, and blots it.");
       return this.refresh();
     }
     this.message.setText(
       problem ||
         (fileDivorce(this.state)
-          ? "PLACEHOLDER TEXT: the clerk writes it in. It takes effect in the morning unless you cancel."
+          ? "The clerk writes it in. It holds from the morning, unless you cancel tonight."
           : "It cannot be filed."),
     );
     this.refresh();
@@ -151,12 +149,12 @@ export class LedgerScene extends Phaser.Scene {
     const net = currentSession();
     if (net instanceof GuestSession) {
       net.sendIntent({ kind: "villager-divorce-cancel" });
-      this.message.setText("PLACEHOLDER TEXT: the page is struck through.");
+      this.message.setText("The clerk strikes it out, with a ruler.");
       return this.refresh();
     }
     this.message.setText(
       cancelDivorce(this.state)
-        ? "PLACEHOLDER TEXT: the page is struck through. Your fee is handed back."
+        ? "The clerk strikes it out, with a ruler. Your fee is handed back."
         : "Nothing is filed.",
     );
     this.refresh();
