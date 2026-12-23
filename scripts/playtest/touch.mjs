@@ -191,6 +191,8 @@ async function walkTo(tx, ty) {
   const startMap = (await bot.dbg()).map;
   for (let attempt = 0; attempt < 4; attempt++) {
     const d = await bot.dbg();
+    // The last try took an exit, and the fade was still on when it was checked.
+    if (d.map !== startMap) return;
     // The live blocked tiles (trees, rocks, machines) change per game: plan around them.
     await bot.refreshMap();
     const path = bot.bfs(d.tile, { x: tx, y: ty });
@@ -207,6 +209,7 @@ async function walkTo(tx, ty) {
       // An exit on the way takes the farmer to the next map: that walk is over.
       if (now.map !== startMap || (now.tile.x === tx && now.tile.y === ty))
         return;
+      await sleepMs(900);
       continue;
     }
     let i = 0;
