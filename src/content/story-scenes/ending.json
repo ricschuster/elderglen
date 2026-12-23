@@ -220,42 +220,42 @@
         {
           "cmd": "face",
           "who": "aurelle",
-          "toward": "br_hold"
+          "toward": "dunmar"
         },
         {
           "cmd": "face",
           "who": "dunmar",
-          "toward": "br_hold"
+          "toward": "aurelle"
         },
         {
           "cmd": "face",
           "who": "odette",
-          "toward": "br_hold"
+          "toward": "br_cuthbert"
         },
         {
           "cmd": "face",
           "who": "dorrie",
-          "toward": "br_hold"
+          "toward": "odette"
         },
         {
           "cmd": "face",
           "who": "cordelia",
-          "toward": "br_hold"
+          "toward": "br_cuthbert"
         },
         {
           "cmd": "face",
           "who": "barnaby",
-          "toward": "br_hold"
+          "toward": "br_cuthbert"
         },
         {
           "cmd": "face",
           "who": "hattie",
-          "toward": "br_hold"
+          "toward": "podge"
         },
         {
           "cmd": "face",
           "who": "podge",
-          "toward": "br_hold"
+          "toward": "hattie"
         },
         {
           "cmd": "face",
@@ -270,12 +270,12 @@
         {
           "cmd": "face",
           "who": "walter",
-          "toward": "br_hold"
+          "toward": "hester"
         },
         {
           "cmd": "face",
           "who": "hester",
-          "toward": "br_hold"
+          "toward": "br_cuthbert"
         },
         {
           "cmd": "face",
@@ -285,12 +285,12 @@
         {
           "cmd": "face",
           "who": "tilda",
-          "toward": "br_hold"
+          "toward": "rufus"
         },
         {
           "cmd": "face",
           "who": "rufus",
-          "toward": "br_hold"
+          "toward": "br_cuthbert"
         },
         {
           "cmd": "face",
@@ -300,12 +300,12 @@
         {
           "cmd": "face",
           "who": "thistle",
-          "toward": "br_hold"
+          "toward": "br_cuthbert"
         },
         {
           "cmd": "face",
           "who": "dilly",
-          "toward": "br_hold"
+          "toward": "wren"
         },
         {
           "cmd": "face",
@@ -325,7 +325,7 @@
         {
           "cmd": "face",
           "who": "rosmarin",
-          "toward": "br_hold"
+          "toward": "br_cuthbert"
         },
         {
           "cmd": "face",
@@ -335,12 +335,12 @@
         {
           "cmd": "face",
           "who": "maren",
-          "toward": "br_hold"
+          "toward": "br_cuthbert"
         },
         {
           "cmd": "face",
           "who": "korvi",
-          "toward": "br_hold"
+          "toward": "maren"
         },
         {
           "cmd": "face",
@@ -475,7 +475,10 @@
           "who": "marl",
           "pose": "sit"
         },
-        { "cmd": "remove", "prop": "doorstop" },
+        {
+          "cmd": "remove",
+          "prop": "doorstop"
+        },
         {
           "cmd": "put",
           "prop": "keystone",
@@ -809,203 +812,203 @@
               "who": "bramwell",
               "path": "br_cross",
               "off": true,
-              "ms": 130
+              "ms": 185
             },
             {
               "cmd": "walk",
               "who": "aurelle",
-              "path": "br_cross",
+              "path": "br_cross_n",
               "off": true,
-              "ms": 193
+              "ms": 170
             },
             {
               "cmd": "walk",
               "who": "dunmar",
-              "path": "br_cross",
+              "path": "br_cross_n",
               "off": true,
-              "ms": 161
+              "ms": 170
             },
             {
               "cmd": "walk",
               "who": "odette",
-              "path": "br_cross",
+              "path": "br_cross_n",
               "off": true,
-              "ms": 224
+              "ms": 170
             },
             {
               "cmd": "walk",
               "who": "dorrie",
-              "path": "br_cross",
+              "path": "br_cross_n",
               "off": true,
-              "ms": 152
+              "ms": 170
             },
             {
               "cmd": "walk",
               "who": "cordelia",
-              "path": "br_cross",
+              "path": "br_cross_n",
               "off": true,
-              "ms": 215
+              "ms": 170
             },
             {
               "cmd": "walk",
               "who": "barnaby",
-              "path": "br_cross",
+              "path": "br_cross_n",
               "off": true,
-              "ms": 171
+              "ms": 170
             },
             {
               "cmd": "walk",
               "who": "hattie",
-              "path": "br_cross",
+              "path": "br_cross_n",
               "off": true,
-              "ms": 124
+              "ms": 170
             },
             {
               "cmd": "walk",
               "who": "podge",
-              "path": "br_cross",
+              "path": "br_cross_n",
               "off": true,
-              "ms": 237
+              "ms": 170
             },
             {
               "cmd": "walk",
               "who": "fitch",
-              "path": "br_cross",
+              "path": "br_cross_n",
               "off": true,
-              "ms": 155
+              "ms": 170
             },
             {
               "cmd": "walk",
               "who": "walter",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 198
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "hester",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 176
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "alder",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 207
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "tilda",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 140
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "rufus",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 183
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "linnet",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 136
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "thistle",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 209
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "dilly",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 150
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "rushie",
               "path": "br_cross",
               "off": true,
-              "ms": 223
+              "ms": 185
             },
             {
               "cmd": "walk",
               "who": "wren",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 171
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "toby",
-              "path": "br_cross",
+              "path": "br_cross_s",
               "off": true,
-              "ms": 189
+              "ms": 200
             },
             {
               "cmd": "walk",
               "who": "rosmarin",
               "path": "br_cross",
               "off": true,
-              "ms": 222
+              "ms": 185
             },
             {
               "cmd": "walk",
               "who": "thalwen",
               "path": "br_cross",
               "off": true,
-              "ms": 157
+              "ms": 185
             },
             {
               "cmd": "walk",
               "who": "maren",
               "path": "br_cross",
               "off": true,
-              "ms": 189
+              "ms": 185
             },
             {
               "cmd": "walk",
               "who": "korvi",
               "path": "br_cross",
               "off": true,
-              "ms": 172
+              "ms": 185
             },
             {
               "cmd": "walk",
               "who": "marl",
               "path": "br_cross",
               "off": true,
-              "ms": 139
+              "ms": 185
             },
             {
               "cmd": "walk",
               "who": "rundahl",
               "path": "br_cross",
               "off": true,
-              "ms": 240
+              "ms": 185
             },
             {
               "cmd": "walk",
               "who": "aldreth",
               "path": "br_cross",
               "off": true,
-              "ms": 300
+              "ms": 185
             },
             {
               "cmd": "walk",
               "who": "player",
               "path": "br_cross",
               "off": true,
-              "ms": 260
+              "ms": 185
             },
             {
               "cmd": "say",
