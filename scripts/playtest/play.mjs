@@ -868,6 +868,7 @@ async function main() {
   page = l.p;
   errs = l.errs;
   bot = new Bot(page, errs);
+  bot.skipScenes = true;
   let reloaded = false;
   // The house, once, for coverage.
   await visitHouse();
