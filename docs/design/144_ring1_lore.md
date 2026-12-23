@@ -342,7 +342,7 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 | `carve-well` | `hearthwell` | (67,68), the well |
 | `carve-lintel` | `hall` | (29,32), the wall beside the door: (27,32) is where the player arrives |
 | `carve-plaque` | `hall` | (24,2), as named |
-| `carve-nail` | `hall` | (11,5), the wall beside the lost and found, which holds (12,6) |
+| `carve-nail` | `hall` | (13,5), the wall right of the window, over the lost and found chest |
 | `carve-mine` | `mine` | (8,2): (9,3) is the stairs |
 | `carve-deep` | `mine-120` | (3,0), the top wall, clear of rocks on every day |
 | `carve-oak` | `secret-woods` | (23,4) |
@@ -353,13 +353,15 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 | `carve-cove` | `cove` | (11,32), the rock that is there |
 | `carve-delta` | `delta` | (38,42), in the water west of the dock |
 
-- **Art (note 143 A1, not yet approved by the owner).** All ten carvings are drawn, one picture each
-  (`art-source/objects/story-carve-*`, packed into `art/story/story-carvings`): an oak board over the hall door, wall
-  plates and slabs, the peg rail with its last nail, standing stones with cut words (the milestone with its chalk
-  candle) and two stones in the water. The five out of doors have snow in winter. `picture` in
-  `src/content/inscriptions.json` names each one. The lintel is drawn offset from its tile so that it hangs over the
-  doorway. `carve-oak`, `carve-milestone` and `carve-stack` stand on open ground and are made solid on load
-  (`src/content/maps.ts`).
+- **Art (note 143 A1, not yet approved by the owner).** All ten carvings are drawn
+  (`art-source/objects/story-carve-*`, packed into `art/story/story-carvings`): the hall's door case with the words cut
+  in its beam, wall slabs, a short peg rail with the bent nail apart, a low flat slab under the oaks, the milestone with
+  its chalk candle, the bridge stones under a tarp, a stone on the old footbridge's pier and a mooring post with its
+  ring. The five out of doors have snow in winter. `picture` in `src/content/inscriptions.json` names each one. The door
+  case is drawn at the hall's way out (`src/scenes/hall-draw.ts`), walked under, with a sill that cuts the wall open;
+  the "Door" name tag is hidden there, and the words are still read at tile (29,32). The deep slab is drawn again over
+  the mine's tint so that it can be found. `carve-oak`, `carve-milestone` and `carve-stack` stand on open ground and
+  are made solid on load (`src/content/maps.ts`).
 
 ### C2: the doorstop and the hall's room scenes (2026-12-22)
 
@@ -374,10 +376,12 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 - **Testing.** Stages `hall-scene-*`, `tests/storyscenes.test.ts`, `scripts/playtest/hall-scenes.mjs`.
 - **Known limit.** The scene marks suit the usual case, one room restored and the great hall still a ruin. The hearth
   scene played after the Last Seat would walk across the mended long table.
-- **Stand-in art, for the art pass.** Every prop is a few rectangles (`src/scenes/story-props.ts`): the doorstop, cheese,
-  crate, broom, jars and shelf, hooks and apron, bar of light, water, fish, chain, river marks, bellows, soot, lamp,
-  fire, wall lamps, ladder, leaves, sketch, pencil, peg rail, hats, plates, spoon, chair, stool and the moving bump in the
-  tablecloth. Kneeling, lying and rubbing are tilts and shakes of the standing sprite.
+- **Art (note 143 A1, not yet approved by the owner).** The props are drawn (`art-source/objects/story-hall-*.py`, one
+  picture per kind, `art/story/story-props`): the crown stone on its side as the doorstop, cheese, crate, broom, jars,
+  shelf, hooks, apron, water, fish, chain, river marks, bellows, soot, fire, ladder, leaves, sketch, pencil, peg rail,
+  hats, plates, spoon, chair, stool and the bump under the cloth. The hand lantern is the ending's, and the wall lamps
+  lit again are the hall's own lamp picture. The bar of light stays a rectangle, being light and no thing. Kneeling,
+  lying and rubbing are tilts and shakes of the standing sprite.
 
 ## Story scenes (the engine)
 
@@ -412,7 +416,7 @@ commands, camera, freeze, skip and hidden bystanders.
   (`art-source/objects/story-bridge-*.png`), and the handcart, keystone, acorn cap, lamp post, lantern, fence, chalk candle
   and note stone (`story-<kind>.png`). `scripts/art/export_story.py` packs them into `art/story/`; a prop's picture takes
   the place of its rectangles when its key `story-prop-<kind>` exists. The bridge has a tablet at (109,60) for its carving.
-  After the first review: the crown stone is numbered 61 and sits on the arch's crown, the far lamp stands at (119,63),
+  After the first review: the crown stone sits on the arch's crown, the far lamp stands at (119,63),
   and Toby and Aldreth stand three tiles west, clear of the south pillar.
 
 ## Built: C5, songs, tales and the summit (2026-12-22)

@@ -93,16 +93,15 @@ for (let i = 0; i < 9; i++)
   hooks.push([IRON, 4 + i * 7, 4, 1, 3], [IRON, 5 + i * 7, 6, 2, 1]);
 
 export const PROP_KINDS: Record<string, Kind> = {
-  // The stone set in the bridge's crown: it fills the gap (14 by 13).
+  // The stone set in the bridge's crown: it fills the gap (16 by 13).
   keystone: {
-    w: 14,
+    w: 16,
     h: 13,
     rects: [
-      [OUT, 0, 0, 14, 13],
-      [STONE, 1, 1, 12, 11],
-      [STONE_L, 1, 1, 12, 2],
-      [OUT, 1, 6, 12, 1],
-      [OUT, 7, 7, 1, 5],
+      [OUT, 0, 0, 16, 13],
+      [STONE, 1, 1, 14, 11],
+      [STONE_L, 1, 1, 14, 2],
+      [OUT, 1, 5, 14, 1],
     ],
   },
   handcart: {
@@ -1389,6 +1388,9 @@ export function propTexture(
     return `story-prop-${kind}-winter`;
   const key = `story-prop-${kind}`;
   if (scene.textures.exists(key)) return key;
+  // A lamp lit again on the hall's wall is the hall's own lamp.
+  if (kind === "walllamp" && scene.textures.exists("int-kingdom-lamp-lit"))
+    return "int-kingdom-lamp-lit";
   const def = PROP_KINDS[kind]!;
   const g = scene.make.graphics({ x: 0, y: 0 }, false);
   const alpha = kind === "lightbar" ? 0.38 : kind === "water" ? 0.75 : 1;

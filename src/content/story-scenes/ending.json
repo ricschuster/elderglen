@@ -483,7 +483,7 @@
           "cmd": "put",
           "prop": "keystone",
           "kind": "keystone",
-          "xy": [1817, 964]
+          "xy": [1816, 964]
         },
         {
           "cmd": "sfx",

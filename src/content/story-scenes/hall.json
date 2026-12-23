@@ -1571,7 +1571,7 @@
           "cmd": "put",
           "prop": "wall1",
           "kind": "walllamp",
-          "xy": [493, 75]
+          "xy": [496, 75]
         },
         {
           "cmd": "sfx",
@@ -1610,7 +1610,7 @@
           "cmd": "put",
           "prop": "wall2",
           "kind": "walllamp",
-          "xy": [701, 155]
+          "xy": [704, 155]
         },
         {
           "cmd": "sfx",
@@ -1649,7 +1649,7 @@
           "cmd": "put",
           "prop": "wall3",
           "kind": "walllamp",
-          "xy": [125, 155]
+          "xy": [128, 155]
         },
         {
           "cmd": "sfx",
@@ -1688,7 +1688,7 @@
           "cmd": "put",
           "prop": "wall4",
           "kind": "walllamp",
-          "xy": [349, 75]
+          "xy": [352, 75]
         },
         {
           "cmd": "sfx",
