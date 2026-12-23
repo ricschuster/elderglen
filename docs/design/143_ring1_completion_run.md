@@ -51,16 +51,17 @@ shortened context can go on from it. Tick the list as packages land.
   - [x] D6 the placeholder text everywhere else: spouse, children, letters, courtship, ledger, feast.
   - [x] D7 everyday talk and gift lines in each villager's own voice (they were one shared line for all).
   - [x] D8 the villagers stand at the wedding.
-  - [x] D9 names and descriptions for the 60 heart gifts. Their pictures are an art job (list below).
+  - [x] D9 names and descriptions for the 60 heart gifts. Their pictures: block A1.
 - [x] **E, systems left in M3b:** #951 (`docs/play-checklist.md`), open bugs #1142 and #1124. Last Seat numbers (#181) are settled in note
       16; the festivals (#876) are all built and only need their playtests in block F.
   - [x] E1 the double bed at the first upgrade, #1142 and the broken playtest scripts. Played by `bed.mjs`,
         `restart-day.mjs` and `touch.mjs`; #1142 was already fixed (#1153). The tablet script
         `wedding-morning.mjs` was not run.
-- [ ] **A1, story art:** the bridge and its props, ten carvings, hall scene props, stew icon and fairy ring, heart event
-      props. All drawn and in the game. An independent reviewer passed the bridge and the carvings; the hall props had
-      seven fixes that were not looked at again; the stew icon, fairy ring, heart props and emotes were not reviewed. The
-      climbing tree and the tide strip were not seen in the game, nor the winter ring and tree.
+- [x] **A1, story art:** the bridge and its props, ten carvings, hall scene props, stew icon and fairy ring, heart event
+      props, emotes and the 60 heart gifts. An independent reviewer passed all of it (2026-12-23) and the climbing tree,
+      tide strip, barge and gifts were seen in the game. The owner has not looked yet. Matters of taste the reviewer
+      left for the owner: the climbing tree's limbs are nearly mirrored, its sitters look more like standing, and
+      Thistle's blotter looks a little like a boat.
 - [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
   - [x] F1 the simulation finishes the Last Seat and reaches the ending from day 1; `finish.mjs` plays the last days in the
@@ -80,33 +81,11 @@ shortened context can go on from it. Tick the list as packages land.
   would be gone from scenes that use it).
 - **Rushie is she** (note 80). "His" in note 142 is a slip.
 
-## Art still wanted by the story build
+## The 60 heart gifts
 
-- The 60 heart gifts (D9) still show as colour swatches. How each should look:
-  - Keepsakes at 8 hearts (furniture, `<person>-token`): Half a Tally Stick: split stick, one notch; The Third Cup:
-    chipped tin cup; Thursday's Quiet Bell: small dented lamb bell; Korvi's First Nail: hooked iron nail; Very Small
-    Crown Stone: tiny wedge of cut stone; A Peg with a Turnip: wooden peg, turnip on top; An Inch of Pencil: chewed
-    pencil stub; The Night Lamp: small brass lamp, low flame; Thing from a Pocket: odd fluffy pocket thing; The Plum
-    Pot: empty clay pot; Best Hinge This Month: shining iron gate hinge; The OPEN Card: window card reading OPEN; The
-    Apron Spoon: long worn wooden spoon; One End of a Rope: rope end, tight knot; The Right Bottle: full bottle, old
-    label; Board from the Gap: thin board, shelf label; Plan of an Unbuilt Room: plan, round window, water stain; The
-    First Chair Leg: crooked chair leg, singed; Nest from the Bucket: small round wren's nest; The Nineteenth Key: old
-    key, blank tag; Cordelia's Hat Block: bare wooden head; Hat with Nobody in It: sketch of empty hat; Map as Far as
-    the Gate: map, one half blank; Thistle's Blotter: blotter, backward ink; A Mitten, Too Small: tiny blue mitten;
-    One Coat Button: big horn coat button; Stamp with a Boat: small blue boat stamp; Gran's Fishing Float: red float,
-    painted face; The Trunk Key: shell-headed brass key; The Old Bag Strap: worn leather strap, buckle.
-  - Ribbons at 10 hearts (worn on the hat, `<person>-ribbon`): Rosmarin's Hat Ribbon: old gold hat ribbon; Greencoat
-    Lining: strip of green lining; Second Prize Ribbon: faded red show ribbon; The Hammer Cord: dark leather hammer
-    cord; First Yard of Line: knotted measuring cord; Maren's Hand Wrap: washed linen hand wrap; Ribbon, Forty Gold:
-    fine red shop ribbon; First Apron String: floury white string; Parcel Ribbon: blue parcel ribbon, creased; Young
-    Tree Tie: soft loop of green twine; Old Apron Lace: worn brown leather lace; Hattie's Apron String: white apron
-    string, bow; Roasting String: clean kitchen string; River Root Ribbon: muddy orange ribbon; Bandage Tie: white
-    linen bandage tie; Page 211 Marker: grey silk book marker; Plumb Line Cord: chalky blue cord; First Knife Cord:
-    rough cord, wood shavings; Branch Marker: bright knotted cloth strip; The 'Urgent' Ribbon: red tape, wax crumbs;
-    Matching Hat Strip: plain grey felt strip; Barnaby's Hatband: hatband with pencil loop; Linnet's Hair Ribbon:
-    green hair ribbon; Thistle's Page Marker: plum ribbon, frayed end; Edging with a Loose End: wool edging, loose
-    thread; Lamp Holder's String: short knife-cut string; Bit of Barge Rope: frayed tarry rope; Line from the Tangle:
-    kinked pale fishing line; Wrapping off a Cup: sea blue silk strip; Post Bundle Tie: brown post twine.
+Drawn 2026-12-23 (`art-source/gifts/`). The keepsakes are cells of `placed-furniture.png`, the ribbon icons are
+`items-ribbons`, and a worn ribbon recolours the band of the straw hat (`src/scenes/art-ribbons.ts`). The words each
+picture was drawn from are in this file's history (pull request 1187).
 
 ## Pictures for the owner (drawn, not approved by the owner)
 
@@ -114,5 +93,5 @@ In `art-source/build/review/`: `n1e-fisher-ingame.png`, `n2f-farm-ingame.png`, `
 `n1-farmstead-ingame.png`, `n3-forge-ingame.png`, `n3f-ingame.png` (mine hall, forge at night),
 `n4c-tower-ingame.png`, `n8-ingame.png` (Maren's room, the tent, the elf house),
 `n7b-ingame.png` (greenhouse, farm cave, barn and coop at night). Story art: `a1-bridge-ingame.png`,
-`a1-carvings-ingame.png`, `a1-hall-ingame.png` (from before the last seven fixes), `a1-stew.png`, `a1-heart.png`,
-`a1-heart-ingame.png`.
+`a1-carvings-ingame.png`, `a1-stew.png`, `a1-heart.png`,
+`a1-heart-ingame.png`, `a1-hall.png`, `gifts-keepsakes.png`, `gifts-ribbons.png`, `gifts-ingame.png`.

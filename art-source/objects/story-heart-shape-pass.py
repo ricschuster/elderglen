@@ -52,6 +52,7 @@ for x in range(35, bare.shape[1]):
     for y in range(bare.shape[0]):
         if bare[y, x] in leaves or y < 2 or y > 5:
             bare[y, x] = 0
+bare[:, 36:] = 0  # the leaves' outline would float beyond the tip
 snow = [px.INDEX_OF[("bark", 5)]]
 for x in range(bare.shape[1]):
     for y in range(bare.shape[0]):
