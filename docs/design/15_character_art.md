@@ -84,7 +84,7 @@ Draw order, back to front:
 Tool use (note 146 G2) has no drawn sheets. `src/scenes/toolswing.ts` makes each pose from the
 approved idle cell: the near arm comes off, a new arm goes to the hand spot, and the tool's own
 icon turns round that hand. Spots, angles and times are one table in `src/core/swingpose.ts`. The
-rule acts on the press, so the strike shows first; the raise shows only while Use is held.
+rule acts on the press, so a chop shows a raise of 70 ms at most before the strike; the tool goes back up only while Use is held.
 Look run: `scripts/playtest/tool-swing-look.mjs`.
 
 ## What is saved

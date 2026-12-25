@@ -14,9 +14,9 @@ fs.mkdirSync(DIR, { recursive: true });
 const { b, p, errs } = await launch({ fresh: true });
 const DIRS = ["down", "right", "up", "left"];
 const ALL = [
-  ["hoe", "chop", "icon-hoe", [0, 150, 250, 350]],
-  ["axe", "chop", "icon-axe-t1", [0, 150, 250, 350]],
-  ["pickaxe", "chop", "icon-pickaxe-t3", [0, 150, 250, 350]],
+  ["hoe", "chop", "icon-hoe", [0, 50, 100, 250]],
+  ["axe", "chop", "icon-axe-t1", [0, 50, 100, 250]],
+  ["pickaxe", "chop", "icon-pickaxe-t3", [0, 50, 100, 250]],
   ["can", "pour", "icon-can", [0, 130, 270]],
   ["scythe", "sweep", "icon-scythe", [0, 50, 100, 150]],
   ["weapon", "sweep", "icon-good-iron-switch", [0, 50, 100, 150]],
@@ -94,7 +94,7 @@ if (TOOLS.length) {
         w.wear("straw-boater");
       });
     extra.push(await shot(`${body}-walk`, "right"));
-    for (const t of [0, 150, 250, 350])
+    for (const t of [0, 50, 100, 250])
       extra.push(await shot(`${body}-${t}`, "right", "chop", "icon-hoe", t));
   }
   rows.push(extra);

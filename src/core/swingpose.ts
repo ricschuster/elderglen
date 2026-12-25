@@ -2,8 +2,9 @@
  * The farmer's tool use poses (note 146 G2): one table of hand spots, tool angles and times, and
  * the pure function that picks the pose. Free of Phaser; `src/scenes/toolswing.ts` draws it.
  *
- * The rule acts on the press, so time 0 IS the hit: the strike shows first, then a short rest, and
- * the tool goes back up only while Use is held, in time for the next hit.
+ * The rule acts on the press. A sweep, a pour and a cast show at once; a chop first shows the tool
+ * up and on its way down for `CHOP_MS.wind`, too short to feel late, so one press reads as a blow and
+ * not a poke. After a short rest the tool goes back up only while Use is held.
  *
  * Spots are in the 16 by 36 body cell: x from its left edge, y from the shirt's top row, so every
  * body fits. Angles are degrees on screen, clockwise, 0 pointing right. The left side is the right
@@ -52,8 +53,11 @@ export const CHOP: Record<Side, Record<"hit" | "rest" | "mid" | "up", Key>> = {
     up: [14, -7, -90],
   },
 };
-/** End of each chop phase in ms. The hit phase shows even while walking. */
-export const CHOP_MS = { hit: 120, rest: 200, mid: 280 };
+/** End of each chop phase in ms. Raise and hit show even while walking. */
+export const CHOP_MS = { up: 35, wind: 70, hit: 200, rest: 320, mid: 380 };
+
+/** A pour or cast still shows this long when the farmer walks off. */
+const WALK_MS = 120;
 
 /** The watering can: tilted while it pours, then level. */
 export const POUR: Record<Side, Record<"pour" | "level", Key>> = {
@@ -121,6 +125,7 @@ export function swingPose(
   const side = sideOf(facing);
   if (kind === "chop") {
     const k = CHOP[side];
+    if (ms < CHOP_MS.wind) return pose(ms < CHOP_MS.up ? k.up : k.mid, facing);
     if (ms < CHOP_MS.hit) return pose(k.hit, facing, true);
     if (moving) return undefined;
     if (ms < CHOP_MS.rest) return pose(k.rest, facing);
@@ -129,16 +134,14 @@ export function swingPose(
   }
   if (kind === "pour") {
     const k = POUR[side];
-    if (ms < (moving ? CHOP_MS.hit : POUR_MS.pour))
-      return pose(k.pour, facing, ms < CHOP_MS.hit);
+    if (ms < (moving ? WALK_MS : POUR_MS.pour))
+      return pose(k.pour, facing, ms < WALK_MS);
     return !moving && ms < POUR_MS.level ? pose(k.level, facing) : undefined;
   }
   if (kind === "sling")
     return ms < SLING_MS ? pose(SLING[side], facing) : undefined;
   if (kind === "rod")
-    return ms < (moving ? CHOP_MS.hit : ROD_MS)
-      ? rodPose(facing, true)
-      : undefined;
+    return ms < (moving ? WALK_MS : ROD_MS) ? rodPose(facing, true) : undefined;
   // The same arc the white sweep follows, so tool and effect move as one.
   const arc = swingArc(kind === "club" ? "club" : "blade", facing)!;
   if (ms >= arc.ms) return undefined;

@@ -14,9 +14,12 @@ import {
 const DIRS = ["down", "right", "up", "left"] as const;
 
 describe("swingPose", () => {
-  it("shows the strike with the dip at the moment of the hit, on every side", () => {
+  it("raises the tool for a blink, then strikes with the dip, on every side", () => {
     for (const d of DIRS) {
-      const p = swingPose("chop", d, 0)!;
+      const up = swingPose("chop", d, 0)!;
+      expect(up.dip).toBe(false);
+      const p = swingPose("chop", d, CHOP_MS.wind)!;
+      expect(up.hand[1]).toBeLessThan(p.hand[1]);
       expect(p.dip).toBe(true);
       expect(p.flip).toBe(d === "left");
       expect(p.behind).toBe(d === "up");
@@ -28,7 +31,7 @@ describe("swingPose", () => {
     expect(swingPose("chop", "right", CHOP_MS.rest)).toBeUndefined();
     const mid = swingPose("chop", "right", CHOP_MS.rest, true)!;
     const up = swingPose("chop", "right", 400, true)!;
-    const hit = swingPose("chop", "right", 0)!;
+    const hit = swingPose("chop", "right", CHOP_MS.wind)!;
     expect(up.angle).toBeLessThan(mid.angle);
     expect(mid.angle).toBeLessThan(hit.angle);
     expect(swingPose("chop", "right", 450, true)).toEqual(up);
@@ -37,7 +40,7 @@ describe("swingPose", () => {
   it("ends after the hit when the farmer walks off", () => {
     expect(swingPose("chop", "down", 60, true, true)).toBeDefined();
     expect(swingPose("chop", "down", CHOP_MS.hit, true, true)).toBeUndefined();
-    expect(swingPose("pour", "down", CHOP_MS.hit, false, true)).toBeUndefined();
+    expect(swingPose("pour", "down", 120, false, true)).toBeUndefined();
   });
 
   it("sweeps with the weapon's arc and for as long", () => {
