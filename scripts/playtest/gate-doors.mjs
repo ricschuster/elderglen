@@ -143,10 +143,22 @@ for (const look of which === "both" ? ["shut", "open"] : [which])
             await p.evaluate(() => {
               window.__game.scene.getScene("farm").scene.resume();
             });
+            // the pause lets go of the keys: press again and walk on in
+            await push(key, false);
+            await push(key, true);
             await sleepMs(500);
-            res.after = await farmAt().catch(() => "left the map");
+            res.after = await farmAt();
           },
-          () => (res.stuck = true),
+          // the fisher's ladder is an exit, not a way through
+          async () => {
+            // it is climbed with Action, with the hatch drawn back
+            await push(key, false);
+            res.at = await farmAt();
+            await shot(`${out}/${g.map}-${g.name}-open.png`, box);
+            await p.keyboard.press("KeyX");
+            await sleepMs(1500);
+            res.now = await p.evaluate(() => window.farmDebug().map);
+          },
         );
       await push(key, false);
     }
