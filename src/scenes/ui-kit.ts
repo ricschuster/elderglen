@@ -433,7 +433,7 @@ export function resizeBox(
   box.setSize(Math.ceil(w / UNIT), Math.ceil(h / UNIT));
 }
 
-/** The clock panel's date box (nine slice, 6 art pixel edges). */
+/** The clock panel (nine slice, 8 art pixel edges). */
 export function clockBox(
   scene: Phaser.Scene,
   x: number,
@@ -443,6 +443,18 @@ export function clockBox(
   unit: number = UNIT,
 ): Phaser.GameObjects.NineSlice {
   return nine(scene, "ui-clock", x, y, w, h, unit);
+}
+
+/** An energy or health bar's frame: a tall well with a vellum plate at its foot. */
+export function energyFrame(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  unit: number,
+): Phaser.GameObjects.NineSlice {
+  return nine(scene, "ui-energy-frame", x, y, w, h, unit);
 }
 
 /** A menu tab's width in units: sixteen art pixels, a finger wide. */

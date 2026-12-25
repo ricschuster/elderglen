@@ -391,3 +391,10 @@ knotwork is left only in a short braid in the middle of a window's top edge (`ui
 (`ui-tabicon-*`) with the open page's name on a plate, and the name of another tab on hover. Menu pages stand
 20 units lower than their own coordinates (`HOST_SHIFT` in `ui-kit.ts`). While a window made by `frame` or
 `fullPanel` is open, the farm and its HUD are dimmed and the hint box and place tags are hidden (`coverWorld`).
+
+Redrawn 2026-12-25 (note 146, G8): the clock, the money and the bars are one set in the calm rim, drawn at
+two units a pixel, from `art-source/ui/ui-clock.py`. One panel of 228 by 122 units (was 300 by 240 with the
+money box) holds the sky dial, the date and the time, and under a fine line the weather, the season and the
+money. Beside the date a red pennant means a festival today and a gift means a villager's birthday. The dial's
+sky turns by angle: the hand reaches dusk at about 5 pm and night at about 8 pm. The energy and health bars
+carry their letter on a vellum plate in the frame. The toolbar keeps its size and place.
