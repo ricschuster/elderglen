@@ -1552,6 +1552,8 @@ export class FarmScene extends Phaser.Scene {
     this.clampLabels();
     this.fadeLabels(delta);
     drawTracker(this);
+    this.tickNews(delta);
+    this.flushBox();
     // Desktop: the toolbar goes to the top while the player is low on the screen (note 102).
     const cam = this.cameras.main;
     this.hud.followPlayer(cam.y + (this.pos.y - cam.worldView.y) * cam.zoom);
