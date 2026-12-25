@@ -21,6 +21,22 @@ import type { Season } from "./calendar";
  *   `jetty-middle` (16 px each), then `jetty-end` with its posts.
  * - `stepping-stone-*`, `sunk-log`, `shore-stone-*`, `jetty-end` and the reeds stand in water and
  *   bring their own ripple.
+ *
+ * The Mountain, the Quarry and the Lake cove (package A4):
+ * - The waterfalls are `offset` below the cliff's foot, so mark the last wall row: the fall covers
+ *   the face from the lip down and its foam lies on the water of the next row.
+ * - The stone bridge: `stonebridge-left` (2 tiles), any `-middle-a` and `-b` (1 each), `-right` (2),
+ *   all marked on the row under the deck. The deck is the three rows above that one. The same run of
+ *   `stonebridge-front-*` on the same tiles is the near parapet, in front of a walker.
+ * - `plankbridge` fills 6 by 5 tiles, marked on the last row; its deck is the middle three rows, and
+ *   `plankbridge-front` on the same tile is the near rail. `plankbridge-ruined` has no way over.
+ * - The ravine is 5 tiles wide: `ravine-top` (3 rows), `ravine-middle` (2, repeats), `ravine-bottom`.
+ *   Flat pieces draw in the map's order, so the ravine's markers come before the bridge's.
+ * - Rails: `rail-bend-down` joins the east side to the south, `rail-bend-up` the east to the north;
+ *   `flip` gives the west. `rail-buffer` ends a track that comes from the west.
+ * - `*-lit` is the same lamp burning. The ferry's names are its two states; both lie in water.
+ * - `glint-stones` marks the cove's treasure; the chest itself is the game's own chest picture.
+ * - `ivy-*` hangs on a cliff's face: mark the face's row its tips should reach.
  */
 export interface SceneryPiece {
   /** Width and height of the picture in px. */
@@ -297,6 +313,345 @@ const PIECES = {
   "shore-stone-b": {
     size: [18, 13],
     footprint: [1, 1],
+    shadow: 0,
+  },
+  "waterfall-tall": {
+    size: [48, 100],
+    footprint: null,
+    shadow: 0,
+    frames: 4,
+    offset: [0, 10],
+  },
+  "waterfall-short": {
+    size: [32, 65],
+    footprint: null,
+    shadow: 0,
+    frames: 4,
+    offset: [8, 9],
+  },
+  rapids: {
+    size: [48, 32],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    frames: 4,
+  },
+  "stonebridge-left": {
+    size: [32, 74],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "stonebridge-middle-a": {
+    size: [16, 74],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "stonebridge-middle-b": {
+    size: [16, 74],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "stonebridge-right": {
+    size: [32, 74],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "stonebridge-front-left": {
+    size: [32, 30],
+    footprint: null,
+    shadow: 0,
+    offset: [8, 0],
+  },
+  "stonebridge-front-middle-a": {
+    size: [16, 30],
+    footprint: null,
+    shadow: 0,
+  },
+  "stonebridge-front-middle-b": {
+    size: [16, 30],
+    footprint: null,
+    shadow: 0,
+  },
+  "stonebridge-front-right": {
+    size: [32, 30],
+    footprint: null,
+    shadow: 0,
+    offset: [8, 0],
+  },
+  "plankbridge-ruined": {
+    size: [96, 80],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  plankbridge: {
+    size: [96, 80],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "plankbridge-front": {
+    size: [96, 32],
+    footprint: null,
+    shadow: 0,
+    offset: [8, 0],
+  },
+  "ravine-top": {
+    size: [80, 48],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "ravine-middle": {
+    size: [80, 32],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "ravine-bottom": {
+    size: [80, 24],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "grey-boulder-large": {
+    size: [48, 42],
+    footprint: [3, 2],
+    shadow: 44,
+  },
+  "grey-boulder-medium": {
+    size: [32, 30],
+    footprint: [2, 1],
+    shadow: 30,
+  },
+  "grey-boulder-cluster": {
+    size: [48, 26],
+    footprint: [3, 1],
+    shadow: 44,
+  },
+  "rock-stack": {
+    size: [48, 72],
+    footprint: [3, 1],
+    shadow: 44,
+    seeThrough: true,
+  },
+  "bent-pine": {
+    size: [100, 88],
+    footprint: [1, 1],
+    shadow: 30,
+    seeThrough: true,
+  },
+  "heather-a": {
+    size: [32, 18],
+    footprint: null,
+    shadow: 0,
+  },
+  "heather-b": {
+    size: [20, 14],
+    footprint: null,
+    shadow: 0,
+  },
+  "alpine-flowers": {
+    size: [28, 15],
+    footprint: null,
+    shadow: 0,
+    seasons: ["spring", "summer"],
+    standIn: "grass-tuft",
+  },
+  "dry-shrub": {
+    size: [30, 24],
+    footprint: null,
+    shadow: 12,
+  },
+  "waymark-stone": {
+    size: [24, 32],
+    footprint: [1, 1],
+    shadow: 22,
+  },
+  "cairn-shrine": {
+    size: [32, 34],
+    footprint: [2, 1],
+    shadow: 30,
+  },
+  rockfall: {
+    size: [112, 88],
+    footprint: [7, 5],
+    shadow: 104,
+  },
+  "yard-bench": {
+    size: [48, 32],
+    footprint: [3, 1],
+    shadow: 44,
+  },
+  "cut-blocks-small": {
+    size: [32, 24],
+    footprint: [2, 1],
+    shadow: 30,
+  },
+  "cut-blocks-large": {
+    size: [48, 40],
+    footprint: [3, 1],
+    shadow: 46,
+  },
+  "stone-sledge": {
+    size: [56, 28],
+    footprint: [3, 1],
+    shadow: 48,
+  },
+  "carved-lintel": {
+    size: [56, 28],
+    footprint: [3, 1],
+    shadow: 50,
+  },
+  derrick: {
+    size: [84, 96],
+    footprint: [3, 1],
+    shadow: 44,
+    seeThrough: true,
+  },
+  "mine-cart": {
+    size: [28, 25],
+    footprint: [1, 1],
+    shadow: 24,
+  },
+  "rail-across": {
+    size: [16, 16],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "rail-down": {
+    size: [16, 16],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "rail-bend-down": {
+    size: [16, 16],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "rail-bend-up": {
+    size: [16, 16],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "rail-buffer": {
+    size: [20, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "tool-rack": {
+    size: [40, 32],
+    footprint: [2, 1],
+    shadow: 36,
+  },
+  "stone-stack": {
+    size: [48, 36],
+    footprint: [3, 1],
+    shadow: 46,
+  },
+  "timber-props": {
+    size: [48, 28],
+    footprint: [3, 1],
+    shadow: 46,
+  },
+  "spoil-heap": {
+    size: [48, 32],
+    footprint: [3, 1],
+    shadow: 46,
+  },
+  "pit-lantern": {
+    size: [30, 38],
+    footprint: [1, 1],
+    shadow: 10,
+  },
+  "pit-lantern-lit": {
+    size: [30, 38],
+    footprint: [1, 1],
+    shadow: 10,
+  },
+  ladder: {
+    size: [20, 60],
+    footprint: null,
+    shadow: 0,
+  },
+  willow: {
+    size: [96, 104],
+    footprint: [2, 1],
+    shadow: 64,
+    seeThrough: true,
+  },
+  "willow-small": {
+    size: [64, 72],
+    footprint: [1, 1],
+    shadow: 40,
+    seeThrough: true,
+  },
+  "cove-lantern": {
+    size: [16, 40],
+    footprint: [1, 1],
+    shadow: 10,
+  },
+  "cove-lantern-lit": {
+    size: [16, 40],
+    footprint: [1, 1],
+    shadow: 10,
+  },
+  "stone-bench": {
+    size: [48, 24],
+    footprint: [3, 1],
+    shadow: 44,
+  },
+  "glint-stones": {
+    size: [24, 18],
+    footprint: [1, 1],
+    shadow: 20,
+    frames: 3,
+  },
+  "ivy-a": {
+    size: [24, 48],
+    footprint: null,
+    shadow: 0,
+  },
+  "ivy-b": {
+    size: [20, 30],
+    footprint: null,
+    shadow: 0,
+  },
+  "water-lilies-a": {
+    size: [48, 26],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    seasons: ["spring", "summer", "fall"],
+  },
+  "water-lilies-b": {
+    size: [30, 18],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    seasons: ["spring", "summer", "fall"],
+  },
+  "mooring-post": {
+    size: [16, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  ferry: {
+    size: [72, 42],
+    footprint: null,
+    shadow: 0,
+  },
+  "ferry-ruined": {
+    size: [72, 42],
+    footprint: null,
     shadow: 0,
   },
 } as const satisfies Record<string, SceneryPiece>;

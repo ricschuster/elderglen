@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GLIMPSE_SEASONS } from "../src/core/artseason";
+import { sceneryPlace } from "../src/core/scenerymark";
 import {
   isSceneryName,
   SCENERY_NAMES,
@@ -63,6 +64,25 @@ describe("wild scenery table (note 147 A3a)", () => {
     }
     expect(sceneryIn("foxglove", "winter")).toBeUndefined();
     expect(sceneryIn("bluebells", "fall")).toBe("fern-small");
+  });
+
+  it("puts a bridge's near rail exactly over its deck (A4)", () => {
+    const pairs = [
+      ["plankbridge", "plankbridge-front"],
+      ...["left", "middle-a", "middle-b", "right"].map((p) => [
+        `stonebridge-${p}`,
+        `stonebridge-front-${p}`,
+      ]),
+    ];
+    for (const [deck, front] of pairs) {
+      if (!deck || !front || !isSceneryName(deck) || !isSceneryName(front))
+        throw new Error(`${deck} or ${front} is not in the table`);
+      const mark = { x: 5, y: 9, art: deck };
+      expect(sceneryPlace(mark, front), front).toEqual(
+        sceneryPlace(mark, deck),
+      );
+      expect(SCENERY_PIECES[front].size[0]).toBe(SCENERY_PIECES[deck].size[0]);
+    }
   });
 
   it("blocks no wider than the picture and nothing under a flat piece", () => {

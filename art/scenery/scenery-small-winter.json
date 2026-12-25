@@ -25,7 +25,21 @@
     "scenery-winter-jetty-end",
     "scenery-winter-reeds-c",
     "scenery-winter-shore-stone-a",
-    "scenery-winter-shore-stone-b"
+    "scenery-winter-shore-stone-b",
+    "scenery-winter-heather-a",
+    "scenery-winter-heather-b",
+    "scenery-winter-dry-shrub",
+    "scenery-winter-cut-blocks-small",
+    "scenery-winter-mine-cart",
+    "scenery-winter-rail-across",
+    "scenery-winter-rail-down",
+    "scenery-winter-rail-bend-down",
+    "scenery-winter-rail-bend-up",
+    "scenery-winter-rail-buffer",
+    "scenery-winter-glint-stones-0",
+    "scenery-winter-glint-stones-1",
+    "scenery-winter-glint-stones-2",
+    "scenery-winter-mooring-post"
   ],
   "anchors": {
     "scenery-winter-bush-small-a": [17, 25],
@@ -52,6 +66,20 @@
     "scenery-winter-jetty-end": [17, 25],
     "scenery-winter-reeds-c": [17, 25],
     "scenery-winter-shore-stone-a": [17, 25],
-    "scenery-winter-shore-stone-b": [17, 25]
+    "scenery-winter-shore-stone-b": [17, 25],
+    "scenery-winter-heather-a": [17, 25],
+    "scenery-winter-heather-b": [17, 25],
+    "scenery-winter-dry-shrub": [17, 25],
+    "scenery-winter-cut-blocks-small": [17, 25],
+    "scenery-winter-mine-cart": [17, 25],
+    "scenery-winter-rail-across": [17, 25],
+    "scenery-winter-rail-down": [17, 25],
+    "scenery-winter-rail-bend-down": [17, 25],
+    "scenery-winter-rail-bend-up": [17, 25],
+    "scenery-winter-rail-buffer": [17, 25],
+    "scenery-winter-glint-stones-0": [17, 25],
+    "scenery-winter-glint-stones-1": [17, 25],
+    "scenery-winter-glint-stones-2": [17, 25],
+    "scenery-winter-mooring-post": [17, 25]
   }
 }

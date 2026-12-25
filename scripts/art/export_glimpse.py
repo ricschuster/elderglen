@@ -468,16 +468,36 @@ SCENERY = {
         "bluebells", "dock-leaves", "mushroom-log", "old-stump", "boulder-small", "camp-fire-out",
         "camp-fire-0", "camp-fire-1", "camp-fire-2", "camp-fire-3", "camp-bench", "camp-pack",
         "stepping-stone-a", "stepping-stone-b", "stepping-stone-c", "jetty-shore", "jetty-middle",
-        "jetty-end", "reeds-c", "shore-stone-a", "shore-stone-b"],
+        "jetty-end", "reeds-c", "shore-stone-a", "shore-stone-b",
+        # package A4: the Mountain, the Quarry and the Lake cove
+        "heather-a", "heather-b", "alpine-flowers", "dry-shrub", "cut-blocks-small", "mine-cart",
+        "rail-across", "rail-down", "rail-bend-down", "rail-bend-up", "rail-buffer",
+        "glint-stones-0", "glint-stones-1", "glint-stones-2", "water-lilies-b", "mooring-post"],
     "scenery-spring": [
         "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
         "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
         "toadstools-front", "camp-tent", "camp-kettle", "signpost", "footbridge", "reeds-a",
-        "reeds-b", "bulrushes", "sunk-log"],
-    "scenery-large-spring": ["giant-oak"],
+        "reeds-b", "bulrushes", "sunk-log",
+        "rapids-0", "rapids-1", "rapids-2", "rapids-3", "stonebridge-front-left",
+        "stonebridge-front-middle-a", "stonebridge-front-middle-b", "stonebridge-front-right",
+        "grey-boulder-large", "grey-boulder-medium", "grey-boulder-cluster", "waymark-stone",
+        "cairn-shrine", "yard-bench", "cut-blocks-large", "stone-sledge", "carved-lintel",
+        "tool-rack", "stone-stack", "timber-props", "spoil-heap", "pit-lantern",
+        "pit-lantern-lit", "ladder", "cove-lantern", "cove-lantern-lit", "stone-bench", "ivy-a",
+        "ivy-b", "water-lilies-a"],
+    "scenery-large-spring": [
+        "giant-oak",
+        "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
+        "waterfall-short-0", "waterfall-short-1", "waterfall-short-2", "waterfall-short-3",
+        "stonebridge-left", "stonebridge-middle-a", "stonebridge-middle-b", "stonebridge-right",
+        "plankbridge-ruined", "plankbridge", "plankbridge-front", "ravine-top", "ravine-middle",
+        "ravine-bottom", "rock-stack", "bent-pine", "rockfall", "derrick", "willow",
+        "willow-small", "ferry", "ferry-ruined"],
 }
 SCENERY_ONLY = {"bluebells": ["spring"], "foxglove": ["spring", "summer", "fall"],
-                "dock-leaves": ["spring", "summer", "fall"]}
+                "dock-leaves": ["spring", "summer", "fall"], "alpine-flowers": ["spring", "summer"],
+                "water-lilies-a": ["spring", "summer", "fall"],
+                "water-lilies-b": ["spring", "summer", "fall"]}
 
 
 def scenery(pal):

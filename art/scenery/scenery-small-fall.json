@@ -26,7 +26,22 @@
     "scenery-fall-jetty-end",
     "scenery-fall-reeds-c",
     "scenery-fall-shore-stone-a",
-    "scenery-fall-shore-stone-b"
+    "scenery-fall-shore-stone-b",
+    "scenery-fall-heather-a",
+    "scenery-fall-heather-b",
+    "scenery-fall-dry-shrub",
+    "scenery-fall-cut-blocks-small",
+    "scenery-fall-mine-cart",
+    "scenery-fall-rail-across",
+    "scenery-fall-rail-down",
+    "scenery-fall-rail-bend-down",
+    "scenery-fall-rail-bend-up",
+    "scenery-fall-rail-buffer",
+    "scenery-fall-glint-stones-0",
+    "scenery-fall-glint-stones-1",
+    "scenery-fall-glint-stones-2",
+    "scenery-fall-water-lilies-b",
+    "scenery-fall-mooring-post"
   ],
   "anchors": {
     "scenery-fall-bush-small-a": [17, 25],
@@ -54,6 +69,21 @@
     "scenery-fall-jetty-end": [17, 25],
     "scenery-fall-reeds-c": [17, 25],
     "scenery-fall-shore-stone-a": [17, 25],
-    "scenery-fall-shore-stone-b": [17, 25]
+    "scenery-fall-shore-stone-b": [17, 25],
+    "scenery-fall-heather-a": [17, 25],
+    "scenery-fall-heather-b": [17, 25],
+    "scenery-fall-dry-shrub": [17, 25],
+    "scenery-fall-cut-blocks-small": [17, 25],
+    "scenery-fall-mine-cart": [17, 25],
+    "scenery-fall-rail-across": [17, 25],
+    "scenery-fall-rail-down": [17, 25],
+    "scenery-fall-rail-bend-down": [17, 25],
+    "scenery-fall-rail-bend-up": [17, 25],
+    "scenery-fall-rail-buffer": [17, 25],
+    "scenery-fall-glint-stones-0": [17, 25],
+    "scenery-fall-glint-stones-1": [17, 25],
+    "scenery-fall-glint-stones-2": [17, 25],
+    "scenery-fall-water-lilies-b": [17, 25],
+    "scenery-fall-mooring-post": [17, 25]
   }
 }

@@ -27,7 +27,23 @@
     "scenery-spring-jetty-end",
     "scenery-spring-reeds-c",
     "scenery-spring-shore-stone-a",
-    "scenery-spring-shore-stone-b"
+    "scenery-spring-shore-stone-b",
+    "scenery-spring-heather-a",
+    "scenery-spring-heather-b",
+    "scenery-spring-alpine-flowers",
+    "scenery-spring-dry-shrub",
+    "scenery-spring-cut-blocks-small",
+    "scenery-spring-mine-cart",
+    "scenery-spring-rail-across",
+    "scenery-spring-rail-down",
+    "scenery-spring-rail-bend-down",
+    "scenery-spring-rail-bend-up",
+    "scenery-spring-rail-buffer",
+    "scenery-spring-glint-stones-0",
+    "scenery-spring-glint-stones-1",
+    "scenery-spring-glint-stones-2",
+    "scenery-spring-water-lilies-b",
+    "scenery-spring-mooring-post"
   ],
   "anchors": {
     "scenery-spring-bush-small-a": [17, 25],
@@ -56,6 +72,22 @@
     "scenery-spring-jetty-end": [17, 25],
     "scenery-spring-reeds-c": [17, 25],
     "scenery-spring-shore-stone-a": [17, 25],
-    "scenery-spring-shore-stone-b": [17, 25]
+    "scenery-spring-shore-stone-b": [17, 25],
+    "scenery-spring-heather-a": [17, 25],
+    "scenery-spring-heather-b": [17, 25],
+    "scenery-spring-alpine-flowers": [17, 25],
+    "scenery-spring-dry-shrub": [17, 25],
+    "scenery-spring-cut-blocks-small": [17, 25],
+    "scenery-spring-mine-cart": [17, 25],
+    "scenery-spring-rail-across": [17, 25],
+    "scenery-spring-rail-down": [17, 25],
+    "scenery-spring-rail-bend-down": [17, 25],
+    "scenery-spring-rail-bend-up": [17, 25],
+    "scenery-spring-rail-buffer": [17, 25],
+    "scenery-spring-glint-stones-0": [17, 25],
+    "scenery-spring-glint-stones-1": [17, 25],
+    "scenery-spring-glint-stones-2": [17, 25],
+    "scenery-spring-water-lilies-b": [17, 25],
+    "scenery-spring-mooring-post": [17, 25]
   }
 }
