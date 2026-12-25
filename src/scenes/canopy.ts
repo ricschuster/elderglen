@@ -289,12 +289,14 @@ export class CanopyFade {
     } = {},
   ): void {
     const h = image.height;
-    const baseUp = Math.max(h - anchorY, DEPTH_LINE_UP);
+    const alone = opts.alone === true || !this.layer;
+    // A building hides whoever sorts behind it, down to the depth line; its pixels decide the rest.
+    const baseUp = alone ? DEPTH_LINE_UP : Math.max(h - anchorY, DEPTH_LINE_UP);
     const rect = canopyRect(image.x, image.y, image.width, h, baseUp);
     const canopy: Canopy = {
       image,
       rect,
-      alone: opts.alone === true || !this.layer,
+      alone,
       shadow: opts.shadow,
       followers: opts.followers,
     };
