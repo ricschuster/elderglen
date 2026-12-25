@@ -1,5 +1,6 @@
 // Turn a downloaded (or hand made) music file into a shipped, looping slot.
 // Usage: node scripts/audio/ingest.mjs <input> <slot-id> [--loopready] [--xfade 3] [--max 150]
+//          [--start 0 (s, after the silence)] [--len 0 (loop length in s, a whole number of bars)]
 //          [--oneshot (a stinger, no loop)] [--lufs -18] [--q 2] [--licence CC0] [--author "Name"] [--title "Title"] [--url https://...]
 // Steps: decode to stereo 44.1 kHz, trim silence at both ends, cap the length, cross fade the tail into
 // the head (unless --loopready) so the loop point is seamless, wrap with loop pre-roll, normalise to the
@@ -43,7 +44,13 @@ while (
   b--;
 x = x.slice(a * CH, b * CH);
 
-const max = parseFloat(val("--max", "150")) * SR;
+const start = Math.round(parseFloat(val("--start", "0")) * SR);
+if (start) x = x.slice(start * CH);
+const len = parseFloat(val("--len", "0"));
+const max =
+  (len
+    ? len + parseFloat(val("--xfade", "3"))
+    : parseFloat(val("--max", "150"))) * SR;
 if (frames() > max) x = x.slice(0, max * CH);
 
 const oneshot = flag("--oneshot");
@@ -103,7 +110,7 @@ writeFileSync(extPath, JSON.stringify(ext, null, 2) + "\n");
 
 const ledger = join(root, "docs", "audio", "LICENCES.md");
 if (val("--author") && val("--url") && existsSync(ledger)) {
-  const row = `| music/${id}.ogg | ${val("--title", id)} | ${val("--author")} | ${val("--licence", "CC0")} | ${val("--url")} |\n`;
+  const row = `| music/${id}.ogg | ${val("--title", id)} | ${val("--author")} | ${val("--licence", "CC0")} | <${val("--url")}> |\n`;
   const text = readFileSync(ledger, "utf8");
   if (!text.includes(`| music/${id}.ogg |`))
     writeFileSync(ledger, text.replace(/\n*$/, "\n") + row);

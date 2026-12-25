@@ -1,5 +1,5 @@
 {
-  "_note": "Shown by Options > Sound credits. Generated from docs/audio/LICENCES.md by scripts/audio/credits.mjs. CC-BY files must be listed; CC0 ones are listed as thanks.",
+  "_note": "Shown by Options > Sound credits. Generated from docs/audio/LICENCES.md and scripts/audio/recorded-sources.json by scripts/audio/credits.mjs. CC-BY files must be listed; CC0 ones are thanked.",
   "credits": [
     {
       "file": "music/summer.ogg",
@@ -84,6 +84,132 @@
       "author": "Zane Little Music",
       "licence": "CC0",
       "url": "https://opengameart.org/content/apple-cider-juiced"
+    },
+    {
+      "file": "music/mines.ogg",
+      "title": "Night Cave",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "licence": "CC-BY 4.0",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Night%20Cave.mp3"
+    },
+    {
+      "file": "music/festival.ogg",
+      "title": "Thatched Villagers",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "licence": "CC-BY 4.0",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Thatched%20Villagers.mp3"
+    },
+    {
+      "file": "music/night-market.ogg",
+      "title": "Enchanted Valley",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "licence": "CC-BY 4.0",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Enchanted%20Valley.mp3"
+    },
+    {
+      "file": "music/heart-event.ogg",
+      "title": "Midnight Tale",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "licence": "CC-BY 4.0",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Midnight%20Tale.mp3"
+    },
+    {
+      "file": "music/wedding.ogg",
+      "title": "Canon in D for Two Renaissance Harps",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "licence": "CC-BY 4.0",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Canon%20in%20D%20for%20Two%20Renaissance%20Harps.mp3"
+    },
+    {
+      "file": "music/fishing.ogg",
+      "title": "Morning",
+      "author": "Kevin MacLeod (incompetech.com)",
+      "licence": "CC-BY 4.0",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Morning.mp3"
+    },
+    {
+      "file": "sfx",
+      "title": "Goat 2 (D)",
+      "author": "confusion_music",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/103411",
+      "url": "https://freesound.org/s/103411/"
+    },
+    {
+      "file": "sfx",
+      "title": "Goat 3 (C)",
+      "author": "confusion_music",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/103412",
+      "url": "https://freesound.org/s/103412/"
+    },
+    {
+      "file": "sfx",
+      "title": "20110503_clucking.00",
+      "author": "dobroide",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/120582",
+      "url": "https://freesound.org/s/120582/"
+    },
+    {
+      "file": "sfx",
+      "title": "Cheerful clapping, laughing crowd's applause",
+      "author": "qubodup",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/160512",
+      "url": "https://freesound.org/s/160512/"
+    },
+    {
+      "file": "sfx",
+      "title": "Footsteps_Water_Light_002",
+      "author": "duckduckpony",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/204013",
+      "url": "https://freesound.org/s/204013/"
+    },
+    {
+      "file": "sfx",
+      "title": "Footsteps_Water_Light_001",
+      "author": "duckduckpony",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/204014",
+      "url": "https://freesound.org/s/204014/"
+    },
+    {
+      "file": "sfx",
+      "title": "Footsteps_Water_Light_004",
+      "author": "duckduckpony",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/204017",
+      "url": "https://freesound.org/s/204017/"
+    },
+    {
+      "file": "sfx",
+      "title": "Water Splash 2",
+      "author": "qubodup",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/210427",
+      "url": "https://freesound.org/s/210427/"
+    },
+    {
+      "file": "sfx",
+      "title": "Water Splash 1",
+      "author": "qubodup",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/210428",
+      "url": "https://freesound.org/s/210428/"
+    },
+    {
+      "file": "sfx",
+      "title": "Tree stump breaks and falls",
+      "author": "speedygonzo",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/257650",
+      "url": "https://freesound.org/s/257650/"
+    },
+    {
+      "file": "sfx",
+      "title": "HandRubbed_FrotadoManos",
+      "author": "rimolvo",
+      "licence": "CC-BY 3.0, edited, freesound.org/s/381324",
+      "url": "https://freesound.org/s/381324/"
+    },
+    {
+      "file": "sfx",
+      "title": "107 more sounds",
+      "author": "60 people on Freesound, from the FSD50K collection",
+      "licence": "CC0",
+      "url": "https://zenodo.org/records/4060432"
     }
   ]
 }
