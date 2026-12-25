@@ -758,6 +758,24 @@ window.WIKI_INDEX = [
     kw: "Options has a page called Controls for this device. Keys can be changed there. Choose how touch works there. menu opens the menu. action is Action. use uses a tool. The menu button opens this menu.",
   },
   {
+    name: "Cooking",
+    cat: "How to play",
+    path: "howto.html#cooking",
+    kw: "The first bigger house has a kitchen with a stove. Pick a dish to see what it takes. Eating it gives back energy. You learn dishes from skill levels, friends and the weather glass.",
+  },
+  {
+    name: "Courting and marriage",
+    cat: "How to play",
+    path: "howto.html#courting",
+    kw: "Some people can be courted. A bouquet from the general store asks them, at eight hearts. At ten hearts, a promise token asks for their hand. A peddler sells it on rainy days. You need the first bigger house before you can marry.",
+  },
+  {
+    name: "Crafting",
+    cat: "How to play",
+    path: "howto.html#crafting",
+    kw: "The Crafting page of the menu shows what you can make and what it takes. It uses what is in your pack. A workbench also uses the chests beside it. New recipes come with skill levels, bundles, orders and friends.",
+  },
+  {
     name: "Farming",
     cat: "How to play",
     path: "howto.html#farming",
@@ -788,6 +806,12 @@ window.WIKI_INDEX = [
     kw: "Hand goods in at the hall to fill bundles. Filled bundles bring rewards and open new things in the valley.",
   },
   {
+    name: "Machines",
+    cat: "How to play",
+    path: "howto.html#machines",
+    kw: "Set a machine down, hold what goes in, and use it on the machine. Each takes its own time, day and night. Come back when it shows what it made.",
+  },
+  {
     name: "The valley map",
     cat: "How to play",
     path: "howto.html#map",
@@ -810,6 +834,12 @@ window.WIKI_INDEX = [
     cat: "How to play",
     path: "howto.html#people",
     kw: "Stand by someone and press action to talk. Hold an item to give it. Tap someone to talk. Hold an item to give it. You can give each person one gift a day and two a week. The Social page shows how close you are. A closed door to a private room opens once you have two hearts with the one who sleeps there.",
+  },
+  {
+    name: "Your pet",
+    cat: "How to play",
+    path: "howto.html#pet",
+    kw: "A pet finds its way to your farm in the first days, on a dry morning. Pet it once a day and keep its bowl filled with water. A pet that loves you brings a small gift now and then.",
   },
   {
     name: "Your saves",

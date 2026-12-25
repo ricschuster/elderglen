@@ -309,10 +309,12 @@ if (on("b")) {
     T.place(spot.x - d.dx * 3, spot.y - d.dy * 3);
     const start = { ...s.pos };
     const res = T.push(12, { x: d.dx, y: d.dy }, 100);
-    // And back out again: never trapped.
+    // And back out again: never trapped. Stop level with the start: walking on
+    // would end wherever the ground behind it leads, even onto another map.
     const st = T.stepper();
     s.controls.vector = () => ({ x: -d.dx, y: -d.dy });
-    st(80);
+    const ahead = () => (s.pos.x - start.x) * d.dx + (s.pos.y - start.y) * d.dy;
+    for (let i = 0; i < 80 && ahead() > 0; i++) st(1);
     s.controls.vector = () => ({ x: 0, y: 0 });
     const back = Math.hypot(s.pos.x - start.x, s.pos.y - start.y);
     s.tileBlocked = orig;

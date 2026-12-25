@@ -39,6 +39,35 @@
     ]
   },
   {
+    "id": "crafting",
+    "name": "Crafting",
+    "icon": "wood",
+    "lines": [
+      "The Crafting page of the menu shows what you can make and what it takes.",
+      "It uses what is in your pack. A workbench also uses the chests beside it.",
+      "New recipes come with skill levels, bundles, orders and friends."
+    ]
+  },
+  {
+    "id": "machines",
+    "name": "Machines",
+    "icon": "copper-bar",
+    "lines": [
+      "Set a machine down, hold what goes in, and use it on the machine.",
+      "Each takes its own time, day and night. Come back when it shows what it made."
+    ]
+  },
+  {
+    "id": "cooking",
+    "name": "Cooking",
+    "icon": "bread",
+    "lines": [
+      "The first bigger house has a kitchen with a stove.",
+      "Pick a dish to see what it takes. Eating it gives back energy.",
+      "You learn dishes from skill levels, friends and the weather glass."
+    ]
+  },
+  {
     "id": "selling",
     "name": "Selling and sleep",
     "icon": "gold-bar",
@@ -96,6 +125,16 @@
     ]
   },
   {
+    "id": "courting",
+    "name": "Courting and marriage",
+    "icon": "tulip",
+    "lines": [
+      "Some people can be courted. A bouquet from the general store asks them, at eight hearts.",
+      "At ten hearts, a promise token asks for their hand. A peddler sells it on rainy days.",
+      "You need the first bigger house before you can marry."
+    ]
+  },
+  {
     "id": "hall",
     "name": "The village hall",
     "icon": "field-mushroom",
@@ -146,6 +185,16 @@
         "touch": "Tap the animal gate to open or shut it."
       },
       "Pet each animal every day."
+    ]
+  },
+  {
+    "id": "pet",
+    "name": "Your pet",
+    "icon": "egg",
+    "lines": [
+      "A pet finds its way to your farm in the first days, on a dry morning.",
+      "Pet it once a day and keep its bowl filled with water.",
+      "A pet that loves you brings a small gift now and then."
     ]
   },
   {

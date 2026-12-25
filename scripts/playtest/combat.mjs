@@ -182,7 +182,10 @@ if (other) {
   await sleepMs(900);
   d = await bot.dbg();
   if (d.map !== "farm") finding(`woke on ${d.map}, not at home`);
-  if (d.health !== 100) finding(`health ${d.health} after waking`);
+  // Waking restores full health, and the maximum rises with the combat level.
+  const max = await farm((g, f, s) => s.combat.health.max);
+  if (d.health !== max)
+    finding(`health ${d.health} after waking, maximum ${max}`);
 }
 
 for (const e of errs) finding(`console: ${e}`);

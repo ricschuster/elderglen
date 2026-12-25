@@ -4,16 +4,14 @@ import { bodyFrame } from "../core/body";
 import { bootsById, ringById } from "../core/equipment";
 import { hatById } from "../core/hats";
 import { wornColour } from "../core/look";
+import { WORN_PLACES, type WornKey } from "../core/wornslots";
 import type { GameState } from "../core/save";
 import { hatCell, playerBody, PLAYER_ORIGIN_Y } from "./art-body";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { paintPlayer } from "./art";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { itemIcon } from "./ui-items";
-import { inset, slot } from "./ui-kit";
-
-/** A slot round the farmer: ring 0, ring 1, the boots, and the three wardrobe pieces. */
-export type WornKey = number | "boots" | "hat" | PieceKind;
+import { COLOR, inset, slot } from "./ui-kit";
 
 const UNIT = 3;
 const SIZE = 16 * UNIT;
@@ -42,15 +40,6 @@ const EMPTY_NAMES: Record<string, string> = {
   shirt: "Shirt",
   pants: "Trousers",
 };
-
-const PLACES: [WornKey, number, number][] = [
-  [0, 0, 0],
-  [1, 0, 1],
-  ["boots", 0, 2],
-  ["hat", 1, 0],
-  ["shirt", 1, 1],
-  ["pants", 1, 2],
-];
 
 /**
  * The farmer as he looks now with the worn slots on both sides (note 146 G32).
@@ -84,7 +73,7 @@ export class WornPanel {
       .image(wellX + 48, footY, hatCell("down", 0, playerBody()).key)
       .setOrigin(0.5, PLAYER_ORIGIN_Y)
       .setScale(SCALE);
-    for (const [key, side, row] of PLACES) {
+    for (const [key, side, row] of WORN_PLACES) {
       const sx = x + side * (SIZE + 8 + 96 + 8);
       const sy = y + row * STEP;
       const { hit } = slot(scene, sx, sy, "empty", UNIT);
@@ -110,7 +99,8 @@ export class WornPanel {
     return this.state.wardrobe.wornOf(key);
   }
 
-  private describe(key: WornKey): string {
+  /** What a slot is and holds, in words. */
+  describe(key: WornKey): string {
     const id = this.wornId(key);
     const def =
       id === undefined
@@ -162,11 +152,18 @@ export class WornPanel {
     this.drawn.push(g);
   }
 
-  refresh(): void {
+  /** Draw what is worn, with a ring round the slot the keyboard stands on. */
+  refresh(focus?: WornKey): void {
     paintPlayer(this.scene, this.state);
     for (const o of this.drawn) o.destroy();
     this.drawn = [];
     for (const { key, cx, cy } of this.slots) {
+      if (key === focus)
+        this.drawn.push(
+          this.scene.add
+            .rectangle(cx, cy, SIZE + 2, SIZE + 2)
+            .setStrokeStyle(4, COLOR.gold),
+        );
       if (key === "hat" || key === "shirt" || key === "pants") {
         this.shape(key, cx, cy, this.colour(key));
         continue;

@@ -92,16 +92,16 @@ def stone():
     return a
 
 
-# The Thimblemoss sign: a sprig with a bud and two uneven leaves (a pot under it made a face).
+# The Thimblemoss sign: a sprig with leaves by turns left and right (two leaves level read as an anchor).
 SIGN = (6, 6, [
-    "....#....",
-    "...###...",
-    "...###...",
-    "....#....",
+    "....##...",
+    "....##...",
     ".##.#....",
-    "..###.##.",
-    "....###..",
-    "....#....",
+    ".####....",
+    "...##.##.",
+    "....####.",
+    ".##.#....",
+    "..###....",
     "....#....",
 ])
 # One mark for each of the three: Hester's spade, Fenwick's ear of seed, Bram's key.

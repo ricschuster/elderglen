@@ -22,6 +22,16 @@ const farm = (fn, arg) =>
     },
     [`return (${fn.toString()})(g, f, s, arg)`, arg],
   );
+// A shut door opens a text box, which pauses the farm a frame later. Close it
+// before calling the scene again: a travel started on a paused farm never ends.
+const closeBox = async () => {
+  await sleepMs(300);
+  for (let i = 0; i < 5; i++) {
+    if (!(await farm((g) => g.scene.isActive("dialogue")))) return;
+    await bot.key("Escape", 300);
+  }
+  finding("a text box would not close");
+};
 const shot = (n) => p.screenshot({ path: `${OUT}/shots/greenhouse-${n}.png` });
 
 // The ruin on the farm, door shut.
@@ -37,6 +47,8 @@ const shut = await farm((g, f) => {
 });
 log("shut door says:", shut);
 if (!/ruin/.test(shut)) finding(`ruin message missing: ${shut}`);
+
+await closeBox();
 
 // Repair it as the Larder would, make it winter, and go in.
 await farm((g, f, s) => {
@@ -58,6 +70,7 @@ await shot("inside");
 
 // Dig, plant and water the plot ahead of the entry.
 await sleepMs(500);
+await closeBox();
 await bot.refreshMap();
 await bot.walkTo(9, 14);
 await bot.face("up");
@@ -102,14 +115,16 @@ if (grown !== 1) finding(`crop did not grow overnight in winter: ${grown}`);
 // (The scene is called directly from here: a morning summary covers the keyboard after a night.)
 // Items from the toolbar: a sprinkler on the border beside the crop, then a fruit
 // tree on the border. Both are the greenhouse's own (#634).
-const stand = (x, y, facing) =>
-  farm(
+const stand = async (x, y, facing) => {
+  await closeBox();
+  await farm(
     (g, f, s, a) => {
       f.pos = { x: a[0] * 16 + 8, y: a[1] * 16 + 8 };
       f.facing = a[2];
     },
     [x, y, facing],
   );
+};
 // The toolbar slot is the pack slot (tools sit in the pack, note 102).
 const slotOf = (id) =>
   farm(
@@ -178,6 +193,7 @@ log(
     await farm((g) => g.scene.getScenes(true).map((x) => x.scene.key)),
   ),
 );
+await closeBox();
 await farm((g, f) => {
   f.scene.launch("carpenter");
 });

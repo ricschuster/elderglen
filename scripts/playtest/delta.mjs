@@ -173,18 +173,19 @@ if (d.tile.x > 85)
 await p.keyboard.press("KeyX");
 await sleepMs(300);
 d = await bot.dbg();
-log(`first press: ${d.message}`);
-if (!/broken/i.test(d.message))
-  finding("the ruined footbridge did not ask first");
+const asked = (await bot.snap()).scenes;
+log(`first press opens: ${asked.join(" ")}`);
+await bot.shot("mend-card");
+if (!asked.includes("mend")) finding("the ruined footbridge did not ask first");
 const wood0 = await state((s) => s.inventory.count("wood"));
 if (wood0 !== 300) finding(`the first press changed the wood to ${wood0}`);
-await p.keyboard.press("KeyX");
+await p.keyboard.press("Enter");
 await sleepMs(1500);
 const mended = await state((s) => ({
   flag: (s.flags ?? []).includes("tide-bridge-mended"),
   wood: s.inventory.count("wood"),
 }));
-log(`after the second press: ${JSON.stringify(mended)}`);
+log(`after the yes: ${JSON.stringify(mended)}`);
 if (!mended.flag || mended.wood !== 0)
   finding("the footbridge was not mended for 300 wood");
 d = await bot.dbg();
