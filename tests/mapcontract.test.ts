@@ -6,7 +6,11 @@ import {
   type TiledMapJson,
   type TiledObject,
 } from "../src/core/map";
-import { sceneryGlows, sceneryPlace } from "../src/core/scenerymark";
+import {
+  litScenery,
+  sceneryGlows,
+  sceneryPlace,
+} from "../src/core/scenerymark";
 import { MapRegistry } from "../src/core/maps";
 import { newGame, serialize, deserialize } from "../src/core/save";
 import { maps } from "../src/content/maps";
@@ -636,5 +640,13 @@ describe("fixed scenery (note 147 E2)", () => {
         { x: 5, y: 6, art: "camp-fire-out" },
       ]),
     ).toEqual([{ x: 3, y: 6, radius: 3, onlyAtNight: true }]);
+  });
+
+  it("knows the lanterns' lit pictures", () => {
+    for (const name of ["pit-lantern", "cove-lantern", "dock-lantern"] as const)
+      expect(litScenery(name)).toBe(`${name}-lit`);
+    expect(litScenery("camp-fire")).toBeUndefined();
+    expect(litScenery("pit-lantern-lit")).toBeUndefined();
+    expect(sceneryGlows([{ x: 1, y: 2, art: "cove-lantern" }])).toHaveLength(1);
   });
 });

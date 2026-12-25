@@ -82,7 +82,18 @@ export function sceneryProblems(
 /** The pieces that give light through the night's light map (note 129), radius in tiles. */
 export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "camp-fire": 3,
+  "pit-lantern": 3,
+  "cove-lantern": 3,
+  "dock-lantern": 3,
+  brazier: 3,
+  "snow-lantern": 2,
 };
+
+/** The picture a piece shows while the village lamps burn (note 129), if it has one. */
+export function litScenery(name: SceneryName): SceneryName | undefined {
+  const lit = `${name}-lit`;
+  return isSceneryName(lit) ? lit : undefined;
+}
 
 /** The glows of a map's lit scenery, for the scene to add to `lightLayer`. */
 export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
