@@ -72,6 +72,7 @@ describe("wild scenery table (note 147 A3a)", () => {
   it("puts a bridge's near rail exactly over its deck (A4)", () => {
     const pairs = [
       ["plankbridge", "plankbridge-front"],
+      ["tidebridge", "tidebridge-front"],
       ...["left", "middle-a", "middle-b", "right"].map((p) => [
         `stonebridge-${p}`,
         `stonebridge-front-${p}`,
@@ -119,5 +120,30 @@ describe("wild scenery table (note 147 A3a)", () => {
     expect(SCENERY_PIECES["spirit-stone-awake"]).toEqual(
       SCENERY_PIECES["spirit-stone"],
     );
+  });
+
+  it("keeps the two states of a shore piece on one lot (A5)", () => {
+    expect(SCENERY_PIECES["dock-lantern-lit"]).toEqual(
+      SCENERY_PIECES["dock-lantern"],
+    );
+    expect(SCENERY_PIECES["tidebridge-ruined"]).toEqual(
+      SCENERY_PIECES.tidebridge,
+    );
+    // Marked at 87,48 the bridge covers columns 85 to 90, so its deck lies on 86 to 89.
+    const at = sceneryPlace({ x: 87, y: 48, art: "tidebridge" }, "tidebridge");
+    expect(at).toEqual({ x: 88 * 16, y: 49 * 16 });
+  });
+
+  it("centres the pier's and the dock's parts on the marker's tile (A5)", () => {
+    for (const set of ["pier", "dock"])
+      for (const part of ["shore", "plank", "middle", "end"]) {
+        const name = `${set}-${part}`;
+        if (!isSceneryName(name))
+          throw new Error(`${name} is not in the table`);
+        expect(sceneryPlace({ x: 4, y: 2, art: name }, name), name).toEqual({
+          x: 4.5 * 16,
+          y: 3 * 16,
+        });
+      }
   });
 });

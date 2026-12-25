@@ -47,6 +47,22 @@ import type { Season } from "./calendar";
  *   root's top belongs on the bank.
  * - Flat pieces draw in the map's order: moss first, then leaf litter, then roots.
  * - The sun shafts are not scenery: see `SUN_SHAFTS`.
+ *
+ * The Beach and the delta (package A5):
+ * - The pier (3 tiles wide) and the dock (5 wide) run down the picture into the water, marked on the
+ *   middle tile: `-shore` on the first deck row, then any run of `-plank` (1 row) and `-middle` (2 rows,
+ *   marked on the lower one, with a pile on each side), then `-end`, marked on the first water row below
+ *   the deck: it brings the last deck row and the piles under it.
+ * - `dock-lantern` takes the place of a pile: mark a water tile right beside the deck.
+ * - The ferry lies across the dock's end: mark it on the second row below the deck, on the dock's
+ *   middle column. Its far side then meets the deck's edge, and the player steps down into it.
+ * - `tidebridge` fills 6 by 6 tiles, marked on the last row, left of the middle: the first and last
+ *   column lie on the banks, the deck is rows 2 to 5, open to walk from edge to edge. The top row
+ *   holds the far stakes, the last row the piles; both are water. `tidebridge-front` on the same tile
+ *   is the near rope. `tidebridge-ruined` is the same lot with no way over.
+ * - Pieces with `sea-` in their name, the skerry, the reed beds, the alder and the weir stand in water and
+ *   bring their own foam or ripple; the alder brings its hummock too. (`sea-holly` grows on sand.)
+ * - `shell-grit` and the seaweed lines are ground dressing. They are no forage and look like none.
  */
 export interface SceneryPiece {
   /** Width and height of the picture in px. */
@@ -800,6 +816,270 @@ const PIECES = {
     footprint: null,
     shadow: 0,
     flat: true,
+  },
+  "pier-shore": {
+    size: [56, 16],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "pier-plank": {
+    size: [56, 16],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "pier-middle": {
+    size: [56, 32],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "pier-end": {
+    size: [56, 32],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "dock-shore": {
+    size: [88, 16],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "dock-plank": {
+    size: [88, 16],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "dock-middle": {
+    size: [88, 32],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "dock-end": {
+    size: [88, 32],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "dock-lantern": {
+    size: [28, 46],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "dock-lantern-lit": {
+    size: [28, 46],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "tidebridge-ruined": {
+    size: [96, 96],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  tidebridge: {
+    size: [96, 96],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "tidebridge-front": {
+    size: [96, 32],
+    footprint: null,
+    shadow: 0,
+    offset: [8, 0],
+  },
+  "driftwood-small-a": {
+    size: [30, 14],
+    footprint: null,
+    shadow: 0,
+  },
+  "driftwood-small-b": {
+    size: [24, 12],
+    footprint: null,
+    shadow: 0,
+  },
+  "driftwood-log": {
+    size: [64, 30],
+    footprint: [4, 1],
+    shadow: 0,
+  },
+  "driftwood-root": {
+    size: [48, 38],
+    footprint: [2, 1],
+    shadow: 0,
+  },
+  "old-hull": {
+    size: [128, 76],
+    footprint: [7, 2],
+    shadow: 0,
+    seeThrough: true,
+  },
+  "rowboat-beached": {
+    size: [62, 34],
+    footprint: [3, 1],
+    shadow: 0,
+  },
+  "net-rack": {
+    size: [60, 44],
+    footprint: [3, 1],
+    shadow: 50,
+  },
+  "crab-pots": {
+    size: [38, 32],
+    footprint: [2, 1],
+    shadow: 34,
+  },
+  "rope-coil": {
+    size: [22, 14],
+    footprint: null,
+    shadow: 18,
+  },
+  "fish-casks": {
+    size: [36, 32],
+    footprint: [2, 1],
+    shadow: 32,
+  },
+  "net-floats": {
+    size: [22, 38],
+    footprint: [1, 1],
+    shadow: 10,
+  },
+  "marram-a": {
+    size: [38, 28],
+    footprint: null,
+    shadow: 0,
+  },
+  "marram-b": {
+    size: [24, 20],
+    footprint: null,
+    shadow: 0,
+  },
+  "marram-c": {
+    size: [54, 24],
+    footprint: null,
+    shadow: 0,
+  },
+  "sea-holly": {
+    size: [24, 16],
+    footprint: null,
+    shadow: 0,
+  },
+  thrift: {
+    size: [30, 18],
+    footprint: null,
+    shadow: 0,
+  },
+  "seaweed-line-a": {
+    size: [52, 12],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "seaweed-line-b": {
+    size: [34, 10],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "shell-grit": {
+    size: [36, 14],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "sea-rock-large": {
+    size: [50, 42],
+    footprint: [3, 2],
+    shadow: 0,
+  },
+  "sea-rock-medium": {
+    size: [34, 26],
+    footprint: [2, 1],
+    shadow: 0,
+  },
+  "sea-rock-small": {
+    size: [22, 15],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  skerry: {
+    size: [76, 26],
+    footprint: [4, 1],
+    shadow: 0,
+  },
+  "sea-stack": {
+    size: [84, 104],
+    footprint: [5, 2],
+    shadow: 0,
+    seeThrough: true,
+  },
+  "sea-stack-small": {
+    size: [48, 58],
+    footprint: [3, 1],
+    shadow: 0,
+    seeThrough: true,
+  },
+  "reedbed-a": {
+    size: [48, 50],
+    footprint: null,
+    shadow: 0,
+    seeThrough: true,
+  },
+  "reedbed-b": {
+    size: [72, 54],
+    footprint: null,
+    shadow: 0,
+    seeThrough: true,
+  },
+  "reedbed-c": {
+    size: [32, 40],
+    footprint: null,
+    shadow: 0,
+  },
+  "bulrush-bed": {
+    size: [48, 44],
+    footprint: null,
+    shadow: 0,
+  },
+  "mud-bank-a": {
+    size: [64, 18],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "mud-bank-b": {
+    size: [38, 12],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "marsh-alder": {
+    size: [80, 100],
+    footprint: [3, 1],
+    shadow: 0,
+    seeThrough: true,
+  },
+  "fish-weir": {
+    size: [88, 44],
+    footprint: [5, 2],
+    shadow: 0,
+  },
+  "eel-traps": {
+    size: [44, 34],
+    footprint: [2, 1],
+    shadow: 36,
+  },
+  kingcups: {
+    size: [24, 12],
+    footprint: null,
+    shadow: 0,
+    seasons: ["spring", "summer"],
+    standIn: "reeds-c",
   },
 } as const satisfies Record<string, SceneryPiece>;
 

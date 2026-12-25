@@ -46,7 +46,18 @@
     "scenery-summer-root-run-c",
     "scenery-summer-mushrooms-brown",
     "scenery-summer-carved-stone-star",
-    "scenery-summer-leaf-litter-b"
+    "scenery-summer-leaf-litter-b",
+    "scenery-summer-driftwood-small-a",
+    "scenery-summer-driftwood-small-b",
+    "scenery-summer-rope-coil",
+    "scenery-summer-marram-b",
+    "scenery-summer-sea-holly",
+    "scenery-summer-thrift",
+    "scenery-summer-seaweed-line-b",
+    "scenery-summer-shell-grit",
+    "scenery-summer-sea-rock-medium",
+    "scenery-summer-sea-rock-small",
+    "scenery-summer-kingcups"
   ],
   "anchors": {
     "scenery-summer-bush-small-a": [18, 25],
@@ -94,6 +105,17 @@
     "scenery-summer-root-run-c": [18, 25],
     "scenery-summer-mushrooms-brown": [18, 25],
     "scenery-summer-carved-stone-star": [18, 25],
-    "scenery-summer-leaf-litter-b": [18, 25]
+    "scenery-summer-leaf-litter-b": [18, 25],
+    "scenery-summer-driftwood-small-a": [18, 25],
+    "scenery-summer-driftwood-small-b": [18, 25],
+    "scenery-summer-rope-coil": [18, 25],
+    "scenery-summer-marram-b": [18, 25],
+    "scenery-summer-sea-holly": [18, 25],
+    "scenery-summer-thrift": [18, 25],
+    "scenery-summer-seaweed-line-b": [18, 25],
+    "scenery-summer-shell-grit": [18, 25],
+    "scenery-summer-sea-rock-medium": [18, 25],
+    "scenery-summer-sea-rock-small": [18, 25],
+    "scenery-summer-kingcups": [18, 25]
   }
 }

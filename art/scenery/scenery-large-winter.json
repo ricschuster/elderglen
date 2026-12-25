@@ -28,7 +28,19 @@
     "scenery-winter-willow-small",
     "scenery-winter-ferry",
     "scenery-winter-ferry-ruined",
-    "scenery-winter-root-arch"
+    "scenery-winter-root-arch",
+    "scenery-winter-dock-shore",
+    "scenery-winter-dock-plank",
+    "scenery-winter-dock-middle",
+    "scenery-winter-dock-end",
+    "scenery-winter-tidebridge-ruined",
+    "scenery-winter-tidebridge",
+    "scenery-winter-tidebridge-front",
+    "scenery-winter-sea-stack",
+    "scenery-winter-skerry",
+    "scenery-winter-reedbed-b",
+    "scenery-winter-marsh-alder",
+    "scenery-winter-fish-weir"
   ],
   "anchors": {
     "scenery-winter-giant-oak": [56, 127],
@@ -58,6 +70,18 @@
     "scenery-winter-willow-small": [56, 127],
     "scenery-winter-ferry": [56, 127],
     "scenery-winter-ferry-ruined": [56, 127],
-    "scenery-winter-root-arch": [56, 127]
+    "scenery-winter-root-arch": [56, 127],
+    "scenery-winter-dock-shore": [56, 127],
+    "scenery-winter-dock-plank": [56, 127],
+    "scenery-winter-dock-middle": [56, 127],
+    "scenery-winter-dock-end": [56, 127],
+    "scenery-winter-tidebridge-ruined": [56, 127],
+    "scenery-winter-tidebridge": [56, 127],
+    "scenery-winter-tidebridge-front": [56, 127],
+    "scenery-winter-sea-stack": [56, 127],
+    "scenery-winter-skerry": [56, 127],
+    "scenery-winter-reedbed-b": [56, 127],
+    "scenery-winter-marsh-alder": [56, 127],
+    "scenery-winter-fish-weir": [56, 127]
   }
 }

@@ -4,12 +4,14 @@
     "scenery-spring-elder-spreading",
     "scenery-spring-elder-silver",
     "scenery-spring-elder-hollow",
-    "scenery-spring-fallen-giant"
+    "scenery-spring-fallen-giant",
+    "scenery-spring-old-hull"
   ],
   "anchors": {
     "scenery-spring-elder-spreading": [88, 191],
     "scenery-spring-elder-silver": [88, 191],
     "scenery-spring-elder-hollow": [88, 191],
-    "scenery-spring-fallen-giant": [88, 191]
+    "scenery-spring-fallen-giant": [88, 191],
+    "scenery-spring-old-hull": [88, 191]
   }
 }

@@ -28,7 +28,19 @@
     "scenery-spring-willow-small",
     "scenery-spring-ferry",
     "scenery-spring-ferry-ruined",
-    "scenery-spring-root-arch"
+    "scenery-spring-root-arch",
+    "scenery-spring-dock-shore",
+    "scenery-spring-dock-plank",
+    "scenery-spring-dock-middle",
+    "scenery-spring-dock-end",
+    "scenery-spring-tidebridge-ruined",
+    "scenery-spring-tidebridge",
+    "scenery-spring-tidebridge-front",
+    "scenery-spring-sea-stack",
+    "scenery-spring-skerry",
+    "scenery-spring-reedbed-b",
+    "scenery-spring-marsh-alder",
+    "scenery-spring-fish-weir"
   ],
   "anchors": {
     "scenery-spring-giant-oak": [56, 127],
@@ -58,6 +70,18 @@
     "scenery-spring-willow-small": [56, 127],
     "scenery-spring-ferry": [56, 127],
     "scenery-spring-ferry-ruined": [56, 127],
-    "scenery-spring-root-arch": [56, 127]
+    "scenery-spring-root-arch": [56, 127],
+    "scenery-spring-dock-shore": [56, 127],
+    "scenery-spring-dock-plank": [56, 127],
+    "scenery-spring-dock-middle": [56, 127],
+    "scenery-spring-dock-end": [56, 127],
+    "scenery-spring-tidebridge-ruined": [56, 127],
+    "scenery-spring-tidebridge": [56, 127],
+    "scenery-spring-tidebridge-front": [56, 127],
+    "scenery-spring-sea-stack": [56, 127],
+    "scenery-spring-skerry": [56, 127],
+    "scenery-spring-reedbed-b": [56, 127],
+    "scenery-spring-marsh-alder": [56, 127],
+    "scenery-spring-fish-weir": [56, 127]
   }
 }

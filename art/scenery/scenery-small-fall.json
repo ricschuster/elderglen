@@ -45,7 +45,17 @@
     "scenery-fall-root-run-c",
     "scenery-fall-mushrooms-brown",
     "scenery-fall-carved-stone-star",
-    "scenery-fall-leaf-litter-b"
+    "scenery-fall-leaf-litter-b",
+    "scenery-fall-driftwood-small-a",
+    "scenery-fall-driftwood-small-b",
+    "scenery-fall-rope-coil",
+    "scenery-fall-marram-b",
+    "scenery-fall-sea-holly",
+    "scenery-fall-thrift",
+    "scenery-fall-seaweed-line-b",
+    "scenery-fall-shell-grit",
+    "scenery-fall-sea-rock-medium",
+    "scenery-fall-sea-rock-small"
   ],
   "anchors": {
     "scenery-fall-bush-small-a": [18, 25],
@@ -92,6 +102,16 @@
     "scenery-fall-root-run-c": [18, 25],
     "scenery-fall-mushrooms-brown": [18, 25],
     "scenery-fall-carved-stone-star": [18, 25],
-    "scenery-fall-leaf-litter-b": [18, 25]
+    "scenery-fall-leaf-litter-b": [18, 25],
+    "scenery-fall-driftwood-small-a": [18, 25],
+    "scenery-fall-driftwood-small-b": [18, 25],
+    "scenery-fall-rope-coil": [18, 25],
+    "scenery-fall-marram-b": [18, 25],
+    "scenery-fall-sea-holly": [18, 25],
+    "scenery-fall-thrift": [18, 25],
+    "scenery-fall-seaweed-line-b": [18, 25],
+    "scenery-fall-shell-grit": [18, 25],
+    "scenery-fall-sea-rock-medium": [18, 25],
+    "scenery-fall-sea-rock-small": [18, 25]
   }
 }

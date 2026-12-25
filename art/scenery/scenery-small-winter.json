@@ -43,7 +43,17 @@
     "scenery-winter-root-run-c",
     "scenery-winter-mushrooms-brown",
     "scenery-winter-carved-stone-star",
-    "scenery-winter-leaf-litter-b"
+    "scenery-winter-leaf-litter-b",
+    "scenery-winter-driftwood-small-a",
+    "scenery-winter-driftwood-small-b",
+    "scenery-winter-rope-coil",
+    "scenery-winter-marram-b",
+    "scenery-winter-sea-holly",
+    "scenery-winter-thrift",
+    "scenery-winter-seaweed-line-b",
+    "scenery-winter-shell-grit",
+    "scenery-winter-sea-rock-medium",
+    "scenery-winter-sea-rock-small"
   ],
   "anchors": {
     "scenery-winter-bush-small-a": [18, 25],
@@ -88,6 +98,16 @@
     "scenery-winter-root-run-c": [18, 25],
     "scenery-winter-mushrooms-brown": [18, 25],
     "scenery-winter-carved-stone-star": [18, 25],
-    "scenery-winter-leaf-litter-b": [18, 25]
+    "scenery-winter-leaf-litter-b": [18, 25],
+    "scenery-winter-driftwood-small-a": [18, 25],
+    "scenery-winter-driftwood-small-b": [18, 25],
+    "scenery-winter-rope-coil": [18, 25],
+    "scenery-winter-marram-b": [18, 25],
+    "scenery-winter-sea-holly": [18, 25],
+    "scenery-winter-thrift": [18, 25],
+    "scenery-winter-seaweed-line-b": [18, 25],
+    "scenery-winter-shell-grit": [18, 25],
+    "scenery-winter-sea-rock-medium": [18, 25],
+    "scenery-winter-sea-rock-small": [18, 25]
   }
 }

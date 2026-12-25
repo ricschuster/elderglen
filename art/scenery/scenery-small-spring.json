@@ -47,7 +47,18 @@
     "scenery-spring-root-run-c",
     "scenery-spring-mushrooms-brown",
     "scenery-spring-carved-stone-star",
-    "scenery-spring-leaf-litter-b"
+    "scenery-spring-leaf-litter-b",
+    "scenery-spring-driftwood-small-a",
+    "scenery-spring-driftwood-small-b",
+    "scenery-spring-rope-coil",
+    "scenery-spring-marram-b",
+    "scenery-spring-sea-holly",
+    "scenery-spring-thrift",
+    "scenery-spring-seaweed-line-b",
+    "scenery-spring-shell-grit",
+    "scenery-spring-sea-rock-medium",
+    "scenery-spring-sea-rock-small",
+    "scenery-spring-kingcups"
   ],
   "anchors": {
     "scenery-spring-bush-small-a": [18, 25],
@@ -96,6 +107,17 @@
     "scenery-spring-root-run-c": [18, 25],
     "scenery-spring-mushrooms-brown": [18, 25],
     "scenery-spring-carved-stone-star": [18, 25],
-    "scenery-spring-leaf-litter-b": [18, 25]
+    "scenery-spring-leaf-litter-b": [18, 25],
+    "scenery-spring-driftwood-small-a": [18, 25],
+    "scenery-spring-driftwood-small-b": [18, 25],
+    "scenery-spring-rope-coil": [18, 25],
+    "scenery-spring-marram-b": [18, 25],
+    "scenery-spring-sea-holly": [18, 25],
+    "scenery-spring-thrift": [18, 25],
+    "scenery-spring-seaweed-line-b": [18, 25],
+    "scenery-spring-shell-grit": [18, 25],
+    "scenery-spring-sea-rock-medium": [18, 25],
+    "scenery-spring-sea-rock-small": [18, 25],
+    "scenery-spring-kingcups": [18, 25]
   }
 }

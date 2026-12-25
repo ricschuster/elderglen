@@ -28,7 +28,19 @@
     "scenery-summer-willow-small",
     "scenery-summer-ferry",
     "scenery-summer-ferry-ruined",
-    "scenery-summer-root-arch"
+    "scenery-summer-root-arch",
+    "scenery-summer-dock-shore",
+    "scenery-summer-dock-plank",
+    "scenery-summer-dock-middle",
+    "scenery-summer-dock-end",
+    "scenery-summer-tidebridge-ruined",
+    "scenery-summer-tidebridge",
+    "scenery-summer-tidebridge-front",
+    "scenery-summer-sea-stack",
+    "scenery-summer-skerry",
+    "scenery-summer-reedbed-b",
+    "scenery-summer-marsh-alder",
+    "scenery-summer-fish-weir"
   ],
   "anchors": {
     "scenery-summer-giant-oak": [56, 127],
@@ -58,6 +70,18 @@
     "scenery-summer-willow-small": [56, 127],
     "scenery-summer-ferry": [56, 127],
     "scenery-summer-ferry-ruined": [56, 127],
-    "scenery-summer-root-arch": [56, 127]
+    "scenery-summer-root-arch": [56, 127],
+    "scenery-summer-dock-shore": [56, 127],
+    "scenery-summer-dock-plank": [56, 127],
+    "scenery-summer-dock-middle": [56, 127],
+    "scenery-summer-dock-end": [56, 127],
+    "scenery-summer-tidebridge-ruined": [56, 127],
+    "scenery-summer-tidebridge": [56, 127],
+    "scenery-summer-tidebridge-front": [56, 127],
+    "scenery-summer-sea-stack": [56, 127],
+    "scenery-summer-skerry": [56, 127],
+    "scenery-summer-reedbed-b": [56, 127],
+    "scenery-summer-marsh-alder": [56, 127],
+    "scenery-summer-fish-weir": [56, 127]
   }
 }

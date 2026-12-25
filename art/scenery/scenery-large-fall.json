@@ -28,7 +28,19 @@
     "scenery-fall-willow-small",
     "scenery-fall-ferry",
     "scenery-fall-ferry-ruined",
-    "scenery-fall-root-arch"
+    "scenery-fall-root-arch",
+    "scenery-fall-dock-shore",
+    "scenery-fall-dock-plank",
+    "scenery-fall-dock-middle",
+    "scenery-fall-dock-end",
+    "scenery-fall-tidebridge-ruined",
+    "scenery-fall-tidebridge",
+    "scenery-fall-tidebridge-front",
+    "scenery-fall-sea-stack",
+    "scenery-fall-skerry",
+    "scenery-fall-reedbed-b",
+    "scenery-fall-marsh-alder",
+    "scenery-fall-fish-weir"
   ],
   "anchors": {
     "scenery-fall-giant-oak": [56, 127],
@@ -58,6 +70,18 @@
     "scenery-fall-willow-small": [56, 127],
     "scenery-fall-ferry": [56, 127],
     "scenery-fall-ferry-ruined": [56, 127],
-    "scenery-fall-root-arch": [56, 127]
+    "scenery-fall-root-arch": [56, 127],
+    "scenery-fall-dock-shore": [56, 127],
+    "scenery-fall-dock-plank": [56, 127],
+    "scenery-fall-dock-middle": [56, 127],
+    "scenery-fall-dock-end": [56, 127],
+    "scenery-fall-tidebridge-ruined": [56, 127],
+    "scenery-fall-tidebridge": [56, 127],
+    "scenery-fall-tidebridge-front": [56, 127],
+    "scenery-fall-sea-stack": [56, 127],
+    "scenery-fall-skerry": [56, 127],
+    "scenery-fall-reedbed-b": [56, 127],
+    "scenery-fall-marsh-alder": [56, 127],
+    "scenery-fall-fish-weir": [56, 127]
   }
 }

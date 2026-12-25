@@ -474,7 +474,10 @@ SCENERY = {
         "rail-across", "rail-down", "rail-bend-down", "rail-bend-up", "rail-buffer",
         "glint-stones-0", "glint-stones-1", "glint-stones-2", "water-lilies-b", "mooring-post",
         # package A3b: the Secret Woods
-        "root-run-c", "mushrooms-brown", "carved-stone-star", "leaf-litter-b"],
+        "root-run-c", "mushrooms-brown", "carved-stone-star", "leaf-litter-b",
+        # package A5: the Beach and the delta
+        "driftwood-small-a", "driftwood-small-b", "rope-coil", "marram-b", "sea-holly", "thrift",
+        "seaweed-line-b", "shell-grit", "sea-rock-medium", "sea-rock-small", "kingcups"],
     "scenery-spring": [
         "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
         "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
@@ -489,7 +492,12 @@ SCENERY = {
         "ivy-b", "water-lilies-a", "root-run-a", "root-run-b", "fern-bank", "fern-tall",
         "mushrooms-pale", "glowcaps", "glowcaps-lit", "spirit-stone", "spirit-stone-awake",
         "carved-stone-leaf", "carved-stone-slab", "pool-root", "pool-stones", "moss-patch-a",
-        "moss-patch-b", "leaf-litter-a"],
+        "moss-patch-b", "leaf-litter-a",
+        "pier-shore", "pier-plank", "pier-middle", "pier-end", "driftwood-log", "driftwood-root",
+        "rowboat-beached", "net-rack", "crab-pots", "fish-casks", "net-floats", "dock-lantern",
+        "dock-lantern-lit", "marram-a", "marram-c", "seaweed-line-a", "sea-rock-large",
+        "sea-stack-small", "reedbed-a", "reedbed-c", "bulrush-bed", "mud-bank-a", "mud-bank-b",
+        "eel-traps"],
     "scenery-large-spring": [
         "giant-oak",
         "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
@@ -497,9 +505,12 @@ SCENERY = {
         "stonebridge-left", "stonebridge-middle-a", "stonebridge-middle-b", "stonebridge-right",
         "plankbridge-ruined", "plankbridge", "plankbridge-front", "ravine-top", "ravine-middle",
         "ravine-bottom", "rock-stack", "bent-pine", "rockfall", "derrick", "willow",
-        "willow-small", "ferry", "ferry-ruined", "root-arch"],
+        "willow-small", "ferry", "ferry-ruined", "root-arch",
+        "dock-shore", "dock-plank", "dock-middle", "dock-end", "tidebridge-ruined", "tidebridge",
+        "tidebridge-front", "sea-stack", "skerry", "reedbed-b", "marsh-alder", "fish-weir"],
     # The elder trees have a sheet of their own, so that their size stays out of the others' cells.
-    "scenery-huge-spring": ["elder-spreading", "elder-silver", "elder-hollow", "fallen-giant"],
+    "scenery-huge-spring": ["elder-spreading", "elder-silver", "elder-hollow", "fallen-giant",
+                            "old-hull"],
 }
 # The sun shafts: cream 0 to 4 in the source stand for these strengths of one warm white. One
 # sheet for all seasons.
@@ -509,7 +520,7 @@ LIGHT_ALPHA = (22, 40, 58, 76, 150)
 SCENERY_ONLY = {"bluebells": ["spring"], "foxglove": ["spring", "summer", "fall"],
                 "dock-leaves": ["spring", "summer", "fall"], "alpine-flowers": ["spring", "summer"],
                 "water-lilies-a": ["spring", "summer", "fall"],
-                "water-lilies-b": ["spring", "summer", "fall"]}
+                "water-lilies-b": ["spring", "summer", "fall"], "kingcups": ["spring", "summer"]}
 
 
 def scenery(pal):
