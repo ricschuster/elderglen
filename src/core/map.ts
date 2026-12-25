@@ -297,12 +297,18 @@ export interface MapTraits {
    * trees, rocks, weeds, twigs and forage (the Forest). See `core/areas.ts`.
    */
   wild: boolean;
+  /**
+   * The map property `layoutRev`: raised when an area map is reshaped, so old
+   * saves move what is owned off the new walls and water (`core/relayout.ts`).
+   */
+  layoutRev: number;
 }
 
 const DEFAULT_TRAITS: MapTraits = {
   waterKind: "river",
   rideable: false,
   wild: false,
+  layoutRev: 1,
 };
 
 /** Whether the player may use an exit, given the conditions that hold. */
@@ -348,10 +354,13 @@ function traitsOf(json: TiledMapJson): MapTraits {
     json.properties?.find((p) => p.name === name)?.value;
   const days = prop("stumpRegrowDays");
   const kind = prop("waterKind");
+  const rev = prop("layoutRev");
   return {
     waterKind: typeof kind === "string" ? (kind as WaterKind) : "river",
     rideable: prop("rideable") === true,
     wild: prop("wild") === true,
+    layoutRev:
+      Number.isInteger(rev) && (rev as number) > 1 ? (rev as number) : 1,
     ...(typeof days === "number" ? { stumpRegrowDays: days } : {}),
   };
 }
@@ -478,6 +487,11 @@ export class FarmMap {
   /** Whether this map keeps its own trees, rocks, weeds, twigs and forage (the map property `wild`). */
   get wild(): boolean {
     return this.traits.wild;
+  }
+
+  /** The layout revision of the map (`layoutRev`), 1 when it has none. */
+  get layoutRev(): number {
+    return this.traits.layoutRev;
   }
 
   /** The map's own stump regrow days, if it sets them (`stumpRegrowDays`). */

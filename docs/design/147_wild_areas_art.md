@@ -161,3 +161,14 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Sources:** `art-source/scenery/`; the PNGs are the source, seeds and `scenery-a4-shape-pass.py` are frozen.
 - **Review images:** `art-source/build/review/wild/a4-*`, from `scripts/art/mock_wild_places.py`.
 - **Left:** the markers on the maps, and `pit-lantern-lit` and `cove-lantern-lit` in `SCENERY_LIGHTS` with the swap at dusk.
+
+### E3: old saves on reshaped maps (2026-12-25)
+
+- **Each map package** adds this to its map's `properties` when its new layout lands, and raises the number at a later
+  reshape: `{ "name": "layoutRev", "type": "int", "value": 2 }`.
+- **On load** (`src/core/relayout.ts`), an area saved with a lower revision gets the new map's trees, rocks, weeds, twigs,
+  forage and artifact spots as in a new game, and fresh creatures. The Quarry's grown nodes stay where their tile is open.
+- **Owned things** (chests, placed pieces, goods on the ground, planted trees, tappers, crab pots) stay, or move to the
+  nearest tile reachable from an entry that shuts nothing off. The resume spot and a parked horse move the same way.
+- **Planted trees** carry `planted` from now on. In older saves they are told apart by the revision 1 tree spots
+  (`src/content/relayout-rev1.json`).

@@ -790,10 +790,10 @@ export function plantTree(
   if (!leavesWaysOpen(g, map, x, y)) return fail("a tree would shut the way");
   g.inventory.remove(seedId);
   g.trees.add(x, y, SEED_STAGE);
-  if (kind) {
-    const t = g.trees.at(x, y);
-    if (t) t.kind = kind as TreeKind;
-  }
+  const t = g.trees.at(x, y);
+  if (t && kind) t.kind = kind as TreeKind;
+  // An area rebuilds its trees when its map is reshaped; this one is the player's.
+  if (t && g.away) t.planted = true;
   return { ok: true };
 }
 
