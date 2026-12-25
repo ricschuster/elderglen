@@ -277,6 +277,12 @@ covers the span); an always on top overlay would wrongly cover a figure standing
 The game gives it two blocking boxes, one per pier foot, and none in the opening (note 115:
 what blocks or sorts stays a whole sprite).
 
+Note 147 A3a adds `scenery/`, the wild areas' fixed scenery: `<name>.png` with `-spring`, `-summer`, `-fall` and
+`-winter` siblings where the look differs, all anchored at the bottom centre. Sizes, seasons, footprints and shadows are in
+`src/core/scenery.ts`. Drawn by the three `scenery-*-seed.py` on `scenery_lib.py`, then a hand pass (`scenery-shape-pass.py`);
+all frozen, the PNGs are the source. Moss is on `leaf` in spring and summer and on `moss` in fall and winter; the tufts at a
+foot are on `lawn`, so they follow the ground. Review sheets: `scripts/art/mock_wild_scenery.py`.
+
 ## Opening in LibreSprite or Aseprite
 
 Open the PNG directly: it is indexed and carries the palette. To load the palette on its
