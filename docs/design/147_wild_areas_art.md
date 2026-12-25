@@ -51,7 +51,7 @@ Valley will enjoy it.
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
 | A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
-| A5 | Shore and marsh scenery, docks, bridges, ferry | |
+| A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
 | A6 | Festival props, hedge, green | |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
@@ -207,3 +207,27 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   `m1-festivals.png`.
 - **Left:** a smooth outline for `path` cells on the wild maps (the main roads' edges still step by whole tiles); the Frostday ice,
   its barriers and the fair's stalls are still placeholder tiles (A6).
+
+### A5: Beach and delta scenery (2026-12-25)
+
+- **Pieces:** 48 more in `src/core/scenery.ts`, whose head comment says how the sets go together: the pier (3 wide) and the dock
+  (5 wide) in four parts each, the dock lantern (dark, lit), the tide pool footbridge (ruined, mended, near rope); driftwood, the old
+  hull as the Beach's landmark, the beached rowing boat, net rack, crab pots, coil, casks, floats; dune grass, sea holly, thrift,
+  seaweed lines, shell grit; sea rocks, a skerry and two sea stacks; tall reed beds, bulrushes, mud banks, the alder, the wattle
+  weir, eel traps, kingcups.
+- **Reused:** the ferry, the plank bridge (river footbridge), willows, mooring post, stepping stones, lilies, grey boulders, small reeds.
+- **Places on today's `delta` map** (marker tiles):
+  - Pier, deck x 80 to 82, y 48 to 58: `pier-shore` (81, 48), `pier-middle` (81, 50), (81, 52), (81, 54), (81, 56), `pier-plank`
+    (81, 57), `pier-end` (81, 59). The deck is open, the columns beside it and row 59 are closed.
+  - Dock, deck x 24 to 28, y 54 to 57: `dock-shore` (26, 54), `dock-middle` (26, 56), `dock-end` (26, 58), `ferry` (26, 59). The
+    exit tiles (25 to 27, 58) stay open; (24, 58), (28, 58) and row 59 are closed. **There is no water at the dock today**: M4 must
+    bring it to at least x 23 to 29, y 56 to 60.
+  - Tide bridge: `tidebridge` and `tidebridge-front` (87, 48). The deck is exactly x 86 to 89, y 44 to 47, all open once mended.
+    Rows 43 and 48 are closed from x 85 to 90, and the wall cells south of it (x 86 to 89, y 48 to 51) should be sea.
+  - River footbridge: `plankbridge` and `plankbridge-front` (63, 38). Rows 35 to 37 are open, rows 34 and 38 closed from x 61 to 66.
+- **Seasons:** all four, except kingcups (spring and summer; small reeds stand in).
+- **Winter redrawn:** the A3a and A3b ferns as bent bracken half under snow, the two small bushes and the bramble as dark twigs under
+  loads of snow, the toadstool ring dull and snow capped. Same names and sizes.
+- **Sources:** `art-source/scenery/`; the PNGs are the source, the seeds and `scenery-a5-shape-pass.py` are frozen.
+- **Review images:** `art-source/build/review/wild/a5-*.png`, from `scripts/art/mock_shore.py`.
+- **Left:** the markers on the map (M4), and `dock-lantern-lit` in `SCENERY_LIGHTS` with the swap at dusk.
