@@ -153,6 +153,24 @@ export function wearFromPack(
   return eq.wear(inv, free >= 0 ? free : 0, id) ? "ring" : "full";
 }
 
+/**
+ * Wear an item in the slot the player chose (note 146 G32): a ring only in a ring
+ * slot, boots only in the boots slot. What was there goes back to the pack.
+ */
+export function wearInSlot(
+  eq: Equipment,
+  inv: Inventory,
+  id: string,
+  slot: number | "boots",
+): WearResult {
+  if (slot === "boots") {
+    if (!bootsById(id)) return "none";
+    return eq.wearBoots(inv, id) ? "boots" : "full";
+  }
+  if (!ringById(id)) return "none";
+  return eq.wear(inv, slot, id) ? "ring" : "full";
+}
+
 /** Take off what is worn in a slot: 0 and 1 are rings, "boots" the boots. False if empty or the pack is full. */
 export function takeOff(
   eq: Equipment,

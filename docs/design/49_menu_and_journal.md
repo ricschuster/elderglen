@@ -34,7 +34,7 @@ and the options door (`45`). This note gives them one home.
 
 | Tab | Holds | Built | Note |
 | --- | --- | --- | --- |
-| Pack | The whole backpack, with the equipment slots and paper doll below it. Move items between slots, split and combine stacks. Wear or take off an item here. The toolbar row is the top row | no | Inventory page, `37` |
+| Pack | The whole backpack; below it the farmer as he looks now with slots for two rings, boots, hat, shirt and trousers (note 146 G32). Rings and boots are worn here; the last three slots open the hat box. The toolbar row is the top row | no | Inventory page, `37` |
 | Skills | What `SkillsScene` shows now | screen exists | `SkillsScene` |
 | Social | A placeholder page until villager hearts exist (`18_dialogue.md`) | no | Stardew tab |
 | Map | A placeholder page until there is a map worth showing | no | Stardew tab |
