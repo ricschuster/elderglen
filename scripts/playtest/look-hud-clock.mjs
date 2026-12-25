@@ -14,11 +14,13 @@ const cases = [
   // Festival and birthday icons, with the health bar showing and low energy.
   { name: "fest", day: 10, minutes: 600, weather: "sunny", money: 99999999 },
 ];
+const only = process.env.SIZES?.split(",");
 for (const [size, context] of [
   ["1280", { viewport: { width: 1280, height: 720 } }],
   ["960", { viewport: { width: 960, height: 540 } }],
   ["tablet", TABLET],
 ]) {
+  if (only && !only.includes(size)) continue;
   const { b, p } = await launch({
     fresh: true,
     profile: size === "tablet" ? "touch" : "desktop",
@@ -29,8 +31,8 @@ for (const [size, context] of [
     const { name, ...state } = c;
     await p.evaluate((s) => window.farmState(s), state);
     // The scene restarts, and a new day can open a notice window over the panel.
-    await sleepMs(1500);
-    await waitHooks(p);
+    // A window pauses the farm scene, so this waits by the clock, not for the scene.
+    await sleepMs(2500);
     for (let i = 0; i < 8; i++) {
       const open = await p.evaluate(() =>
         window.__game.scene
