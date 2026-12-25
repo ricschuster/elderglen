@@ -137,6 +137,8 @@ export class SavesScene extends Phaser.Scene {
   create(): void {
     // A guest's farm belongs to the host: nothing here is theirs to change.
     if (isGuest()) return this.leave();
+    // The menu raises its open tab, so this screen has to raise itself over both.
+    this.scene.bringToTop();
     const kb = this.input.keyboard;
     for (const [key, dx, dy] of [
       ["LEFT", -1, 0],
@@ -175,7 +177,7 @@ export class SavesScene extends Phaser.Scene {
     else if (v.name === "file") this.drawFile(v.parsed, v.file);
     else if (v.name === "pick") this.drawPick(v);
     else this.drawConfirm(v);
-    this.text(480, 462, this.message, INK.danger).setOrigin(0.5);
+    this.text(480, 462, this.message, INK.ink).setOrigin(0.5);
   }
 
   private text(
