@@ -188,6 +188,7 @@ import {
   syncVillagers as syncVillagerSprites,
   type VillagerSprite,
 } from "./farm-walkers";
+import { GateDoors } from "./gate-doors";
 import { rowsOver } from "../core/interior-rooms";
 import {
   furnishedInterior,
@@ -973,6 +974,8 @@ export class FarmScene extends Phaser.Scene {
         if (o.getData(SHOP_DOOR_DATA) !== undefined) this.doorParts.push(o);
     this.doorSig = undefined;
     this.applyShopDoors();
+    this.gateDoors = new GateDoors(this, this.mapId, this.map.gates);
+    world.push(...this.gateDoors.images);
     for (const drawn of painted) {
       world.push(...drawn.objects);
       if (
@@ -1562,6 +1565,7 @@ export class FarmScene extends Phaser.Scene {
     this.drawGlow();
     updateBombs(this, dt);
     this.syncVillagers(undefined, dt);
+    this.updateGateDoors(delta);
     syncPet(this, dt);
     syncAnimals(this, dt);
     syncFarmInside(this);
@@ -2034,6 +2038,28 @@ export class FarmScene extends Phaser.Scene {
    */
   private syncVillagers(world?: Phaser.GameObjects.GameObject[], dt = 0): void {
     syncVillagerSprites(this, dt, !(this.net instanceof GuestSession), world);
+  }
+
+  /** The drawn doors of this map's private rooms (note 146 G6). */
+  private gateDoors: GateDoors | undefined;
+
+  private updateGateDoors(delta: number): void {
+    const ts = this.map.tileSize;
+    const me = {
+      ...this.pos,
+      ahead: facingTile(this.pos, PLAYER, this.facing, ts),
+    };
+    const others = [
+      ...this.villagers
+        .filter((v) => !v.lying)
+        .map((v) => ({
+          x: ((v.fx ?? v.x) + 0.5) * ts,
+          y: ((v.fy ?? v.y) + 1) * ts - 1,
+          ahead: v.ahead,
+        })),
+      ...(this.net?.remotes() ?? []).filter((p) => p.map === this.mapId),
+    ];
+    this.gateDoors?.update(delta, me, (g) => this.gateShut(g.x, g.y), others);
   }
 
   /** The villager Action last talked to, to settle a tie between two people beside the faced tile. */
