@@ -49,7 +49,7 @@ Valley will enjoy it.
 | A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | built 2026-12-25 |
 | A2 | Sand, stone floor and surf sheets | drawn, not yet wired in |
 | E2 | Cliff pass and scenery markers | |
-| A3 | Forest and Secret Woods scenery | |
+| A3 | Forest and Secret Woods scenery | A3a (Forest) drawn, not yet wired in |
 | A4 | Mountain, Quarry and cove scenery, waterfall | |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | |
 | A6 | Festival props, hedge, green | |
@@ -95,3 +95,15 @@ inner corners, two wide pieces, a piece where brown turns to grey, rims for the 
 Names, sizes and placing rules: `src/core/wildcliff.ts`. Sources: `art-source/cliffs/` (the PNGs are the source; the seed is frozen,
 the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cliffs.py` writes
 `art-source/build/review/wild/a1-<season>.png` and `-3x.png`. Left for E2: the placement in the game.
+
+### A3a: Forest scenery, usable on every wild map (2026-12-25)
+
+- **Pieces:** 48 in `src/core/scenery.ts` (size, footprint, shadow, see through, flat, frames, seasons, stand in): bushes,
+  bramble, thicket, ferns, flowers, dead wood, mossy boulders, the giant oak, the toadstool ring in two halves, the Wanderer's
+  camp, signpost, log footbridge, stepping stones, jetty in three parts, reeds, bulrushes, sunk log, shore stones.
+- **Sheets:** `art/scenery/scenery-small-`, `scenery-` and `scenery-large-<season>`, keys `scenery-<season>-<name>`, anchor
+  bottom centre, no shadow drawn in.
+- **Seasons:** all four, except bluebells (spring; a small fern stands in), foxglove (not in winter; nothing stands in) and dock
+  (not in winter; a grass tuft stands in). The third bush is a holly: green all year, berries in fall and winter.
+- **Review images:** `art-source/build/review/wild/a3a-*.png`, from `scripts/art/mock_wild_scenery.py`.
+- **Left:** wiring into the game (E2); the Secret Woods pieces (A3b).
