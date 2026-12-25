@@ -53,7 +53,7 @@ Valley will enjoy it.
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
 | A6 | Festival props, hedge, green | |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) and M2 (Mountain) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -234,3 +234,14 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Sources:** `art-source/scenery/`; the PNGs are the source, the seeds and `scenery-a5-shape-pass.py` are frozen.
 - **Review images:** `art-source/build/review/wild/a5-*.png`, from `scripts/art/mock_shore.py`.
 - **Left:** the markers on the map (M4), and `dock-lantern-lit` in `SCENERY_LIGHTS` with the swap at dusk.
+
+### M2: the Mountain reshaped (2026-12-25)
+
+- **Map:** `mountain.json`, layout revision 2, by `scripts/maps/reshape-mountain.mjs`. What moved is in note 74, "Reshaped".
+- **Engine:** the Mountain's `earth` cells are stone; grey rock also from x 66 east; no back rim where a stream crosses a cliff's
+  top; the lit pit lantern and the cairn glow at night (`SCENERY_LIGHTS`). The lantern map markers are the lit picture all day.
+- **For the next maps:** water under wall cells of brown rock shows as a stream on the top, so a fall needs no gap in the mass (grey
+  tops hide it). A water zone must hold a place to cast from. Two walls with two or three closed rows between them read as a
+  terraced mountainside.
+- **Review images:** `art-source/build/review/wild/m2-*.png`.
+- **Left:** the roads' stepped edges (E4); steps in stone for a way up a cliff would be a good new picture.

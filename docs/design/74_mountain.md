@@ -311,3 +311,18 @@ The forge hut and its counter (#643) were built on 2026-11-09 (above). The forge
 shop hours (note 79: 9:00 to 19:00, open daily; see note 77 "Built status (2026-11-12)"). Lamps and
 rest-camp supplies are still not built: no lamp item or camp supply design exists, and placing a lamp
 needs the placement system.
+
+## Reshaped (2026-12-25, note 147 M2)
+
+`mountain.json` is layout revision 2, made once by `scripts/maps/reshape-mountain.mjs`; the JSON is the source. Map size, exits,
+entries, doors, building lots, bridge places and the counts of pines (80), rocks, twigs, weeds and forage are as before.
+
+- **Terraces:** the wall behind the lake, a step down from the lake to the valley road, and lower shelves toward Hearthwell. The rock
+  is brown in the west and grey from the lake's east side on, with bare stone ground at the mine, the yard and the scree.
+- **Water:** a stream falls into the lake (x 32 to 34) and the river falls again just above the stone footbridge (x 48 to 50). The
+  river bends; its zones are wider so that every cell keeps its kind. The lake has an islet nobody can reach.
+- **Quiet places:** the lit cairn on the north west shelf (8, 8), the bench over the fall (54, 24), an old drift with a cart
+  (71, 23), the hollow with the balanced stones (9, 61) and a bench above the village (72, 62).
+- **Layers:** `rockfall` and `bridge-ruined` are now marker layers, and `bridge-mended` (`when: quarry-open`) is new. Rows 45 and 49
+  of the plank bridge are always closed (its rails); the deck is rows 46 to 48.
+- **Yard:** the service post `stonekeeper` stands on a pair of cut blocks at (66, 46).
