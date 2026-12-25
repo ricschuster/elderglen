@@ -52,7 +52,7 @@ export function planAt(farm: FarmScene, tap: Vec): TapPlan | undefined {
       {
         width: farm.map.width,
         height: farm.map.height,
-        blocked: (x, y) => farm.tileBlocked(x, y) || !!extra?.(x, y),
+        blocked: (x, y) => farm.walkBlocked(x, y) || !!extra?.(x, y),
       },
       tileOf(farm.pos, PLAYER, ts),
       tap,
@@ -146,14 +146,14 @@ export function initTapInput(farm: FarmScene): void {
       ? "other"
       : tapUse(farm.state, farm.map, held, tap.x, tap.y);
     const thing =
-      hand || (tapObject(farm, tap.x, tap.y) && farm.tileBlocked(tap.x, tap.y));
+      hand || (tapObject(farm, tap.x, tap.y) && farm.walkBlocked(tap.x, tap.y));
     const exit = !!farm.map.exitAt(tap.x, tap.y);
     // A tapper goes on a tree, whose tile is blocked (note 92).
     const tapper = held.kind === "item" && isTapperItem(held.id);
     if (
       fit === "use" &&
       (tapper ||
-        !farm.tileBlocked(tap.x, tap.y) ||
+        !farm.walkBlocked(tap.x, tap.y) ||
         farm.map.isWater(tap.x, tap.y))
     ) {
       // A drag uses each new tile beside the farmer at once.
@@ -169,7 +169,7 @@ export function initTapInput(farm: FarmScene): void {
         {
           width: farm.map.width,
           height: farm.map.height,
-          blocked: (x, y) => farm.tileBlocked(x, y),
+          blocked: (x, y) => farm.walkBlocked(x, y),
         },
         here,
         tap,
@@ -194,13 +194,13 @@ export function initTapInput(farm: FarmScene): void {
       return;
     }
     let plan = planAt(farm, tap);
-    if (hand && !farm.tileBlocked(tap.x, tap.y)) {
+    if (hand && !farm.walkBlocked(tap.x, tap.y)) {
       // Walk beside an open tile, then pick by hand (not use the held item).
       const beside = planUse(
         {
           width: farm.map.width,
           height: farm.map.height,
-          blocked: (x, y) => farm.tileBlocked(x, y),
+          blocked: (x, y) => farm.walkBlocked(x, y),
         },
         here,
         tap,
