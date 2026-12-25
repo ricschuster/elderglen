@@ -2,15 +2,18 @@ import { variantHash } from "../core/dualgrid";
 import { groundShape, type GroundKind } from "../core/groundshape";
 
 /** A box of map cells, its last ones included. */
-export interface TileBox {
+interface TileBox {
   x0: number;
   y0: number;
   x1: number;
   y1: number;
 }
 
-/** Draws a ground layer's pieces in map pixels; only those on `box` are seen. */
-export type DrawFull = (ctx: CanvasRenderingContext2D, box: TileBox) => void;
+/** Draws a ground layer's pieces in map pixels; only the cells `seen` names are read. */
+export type DrawFull = (
+  ctx: CanvasRenderingContext2D,
+  seen: (x: number, y: number) => boolean,
+) => void;
 
 /**
  * Lays the field earth's wandering outline over the ground canvas (note 125 step 2, K2
@@ -50,14 +53,20 @@ export function paintEarthEdges(
   const top = box.y0 * ts;
   const bw = (box.x1 + 1) * ts - left;
   const bh = (box.y1 + 1) * ts - top;
+  const seen = (x: number, y: number) =>
+    x >= 0 &&
+    y >= 0 &&
+    x < width &&
+    y < height &&
+    shape.band[y * width + x] === 1;
   const pixels = (draw: DrawFull) => {
     const c = document.createElement("canvas");
     c.width = bw;
     c.height = bh;
-    const cx = c.getContext("2d")!;
+    const cx = c.getContext("2d", { willReadFrequently: true })!;
     cx.imageSmoothingEnabled = false;
     cx.translate(-left, -top);
-    draw(cx, box);
+    draw(cx, seen);
     return cx.getImageData(0, 0, bw, bh).data;
   };
   const earth = pixels(layers.earth);

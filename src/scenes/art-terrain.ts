@@ -10,6 +10,7 @@ import { DRIFT_HSV, hsvToRgb, snowDrifts } from "../core/drifts";
 import {
   FLOOR_ALPHA,
   woodPixels,
+  WOODS_FLOOR,
   woodsFloor,
   type FloorTree,
 } from "../core/woodsfloor";
@@ -18,7 +19,7 @@ import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
 import { pondShapes, type PondShape } from "../core/pondshape";
 import { type Coast, paintPondEdges, partOn } from "./pond-edge";
 import { paintSurfEdge } from "./surf-edge";
-import { paintEarthEdges, type TileBox } from "./earth-edge";
+import { paintEarthEdges } from "./earth-edge";
 import { TRACK_RIM, trackPixel, trackRim } from "../core/wintertrack";
 import { EARTH, GRASS, OTHER } from "../core/groundshape";
 import {
@@ -79,7 +80,7 @@ import {
   ZONE_MEADOW,
   type MeadowMap,
 } from "../core/meadows";
-import { hashBytes, Memo } from "../core/mapcache";
+import { hashBytes } from "../core/mapcache";
 import { grownArtKey, treeArtOf, youngArtKey } from "../core/treeart";
 import { clumpGroups } from "../core/treeclumps";
 import { leafLitter, LITTER_STAMPS } from "../core/litter";
@@ -140,6 +141,7 @@ export const terrainPass: MapArtPass = {
     const env = base;
     // A new map: the live soil layer is the old map's until this map's ground makes one.
     if (env.index === 0) {
+      bakes.set(env.scene, bakeOf(env));
       setSoilLayer(env.scene, undefined);
       setAmbientSources(env.scene, undefined);
       resetPerchPictures(env.scene);
@@ -149,7 +151,13 @@ export const terrainPass: MapArtPass = {
     }
     if (!env.outdoors) return;
     const woods = paintWoods(env);
-    const ground = paintGround(env);
+    const bake = bakes.get(env.scene);
+    if (env.layer.name === "ground" && bake?.ground) {
+      drawWhole(env.ctx, bake.ground);
+      paintGround(env, true);
+      return;
+    }
+    const ground = paintGround(env, false);
     stampPlaceholder(env, TILES_KEY, [
       ...(ground
         ? []
@@ -158,8 +166,80 @@ export const terrainPass: MapArtPass = {
     ]);
     // The woods floor over the finished ground and the wood cells (note 125 step 4).
     if (woods || ground) shadeMapFloor(env);
+    if (ground && bake) {
+      bake.ground = copyCanvas(env.ctx.canvas);
+      trimBakes();
+    }
   },
 };
+
+/**
+ * The finished pictures of a map's ground (note 147 E4), kept for the next visit: the ground
+ * layer, the strips past the map's edge and the woods floor's strength. Sprites and what
+ * moves are made anew every time.
+ */
+interface Bake {
+  ground?: HTMLCanvasElement;
+  strips: Map<string, HTMLCanvasElement>;
+  floor?: FloorField;
+}
+
+/** The kept maps by all their pictures are made from, the least recently visited first. */
+const kept = new Map<string, Bake>();
+/** The bake of the map on each scene. */
+const bakes = new WeakMap<Phaser.Scene, Bake>();
+/** Room for the kept pictures, in pixels of 4 bytes: the two largest maps and the farm. */
+const BAKE_PIXELS = 13_000_000;
+
+/** This map's bake: the kept one, or a new empty one. */
+function bakeOf(env: MapArtEnv): Bake {
+  const cells = new TextEncoder().encode(JSON.stringify(env.json.layers));
+  const key = [
+    env.mapId,
+    env.season,
+    env.houseTier ?? 0,
+    env.hallRestored ?? false,
+    env.layers.map((l) => l.name).join(","),
+    hashBytes(cells),
+  ].join("|");
+  const bake = kept.get(key) ?? { strips: new Map() };
+  kept.delete(key);
+  kept.set(key, bake);
+  return bake;
+}
+
+function trimBakes(): void {
+  const size = (b: Bake) =>
+    [b.ground, ...b.strips.values()].reduce(
+      (n, c) => n + (c ? c.width * c.height : 0),
+      (b.floor?.steps.length ?? 0) / 4,
+    );
+  let total = [...kept.values()].reduce((n, b) => n + size(b), 0);
+  for (const [key, b] of kept) {
+    if (total <= BAKE_PIXELS || kept.size === 1) return;
+    total -= size(b);
+    kept.delete(key);
+  }
+}
+
+function copyCanvas(from: HTMLCanvasElement): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = from.width;
+  c.height = from.height;
+  c.getContext("2d", { willReadFrequently: true })!.drawImage(from, 0, 0);
+  return c;
+}
+
+/** Draws a kept canvas over the whole of a blank one, whatever its transform. */
+function drawWhole(
+  ctx: CanvasRenderingContext2D,
+  from: HTMLCanvasElement,
+): void {
+  ctx.save();
+  ctx.resetTransform();
+  ctx.drawImage(from, 0, 0);
+  ctx.restore();
+}
 
 /**
  * Snow lies on the grass and the field earth on a farm map; on Hearthwell the roads and
@@ -371,9 +451,10 @@ function groundSheetsOf(env: MapArtEnv): Record<GroundSheet, string> {
  * sheet is missing), the lip (the earth, path and water bank one step down, from the
  * pre-coloured lip sheets, kept only under the grass shade mask), then the grass.
  * Flowers cells are grass ground. Returns false (and paints nothing) otherwise, so the
- * placeholders are stamped.
+ * placeholders are stamped. With `baked` the canvas already holds the finished ground, and
+ * only the sprites and the live layers over it are made.
  */
-function paintGround(env: MapArtEnv): boolean {
+function paintGround(env: MapArtEnv, baked: boolean): boolean {
   if (!hasGlimpseArt(env.season) || !hasGroundArt(env.mapId)) return false;
   // A festival's own ground patch is a few cells over this one: it is stamped.
   if (env.layer.name !== "ground") return false;
@@ -397,14 +478,6 @@ function paintGround(env: MapArtEnv): boolean {
     const id = env.tile(x, y);
     return id === TILE.grass || id === TILE.flowers;
   };
-  const allEarth = placeGround(
-    width,
-    height,
-    () => true,
-    "earth",
-    pieces.earth,
-  );
-  const path = placeGround(width, height, isPath, "path", pieces.path);
   // Winter (note 120 ruling 4): snow covers the field earth, so the snow (grass) pieces are
   // laid over it; the paths are not covered but draw as the pale blue track (note 127 G9).
   const snow = snowCovers(env);
@@ -412,15 +485,6 @@ function paintGround(env: MapArtEnv): boolean {
     if (!snow) return isGrass(x, y);
     return isGrass(x, y) || env.tile(x, y) === TILE.earth;
   };
-  const grass = placeGround(width, height, isGround, "grass", pieces.grass);
-  // A full grass piece hides all of its spot: no earth, lip or shade is drawn under it.
-  const hidden = new Set(
-    grass
-      .filter((p) => p.name.startsWith("full"))
-      .map((p) => p.y * (width + 1) + p.x),
-  );
-  const shows = (p: PlacedPiece) => !hidden.has(p.y * (width + 1) + p.x);
-  const earth = allEarth.filter(shows);
   const waterPieces = Object.fromEntries(
     Object.entries(glimpseSheets(WATER_SHEETS, env.season)).map(
       ([k, prefix]) => [k, sheetPieces(env, prefix)],
@@ -434,6 +498,153 @@ function paintGround(env: MapArtEnv): boolean {
   );
   if (lilies.length === LILY_KEYS.length)
     for (const set of Object.values(waterPieces)) set.delete(LILY_VARIANT);
+  const wild = isWildGround(env.mapId);
+  // Made when first asked for: a kept map never asks.
+  let paintWater: PaintWater | undefined;
+  if (wild && waterPieces.water.has("full"))
+    waters.set(env.scene, (ctx, ox, oy) => {
+      paintWater ??= wildWater(env, isGround, sheets, pieces, waterPieces);
+      paintWater(ctx, ox, oy);
+    });
+  if (!baked)
+    paintGroundPixels(env, {
+      sheets,
+      pieces,
+      waterPieces,
+      isGrass,
+      isGround,
+      isPath,
+      isWater,
+      snow,
+      wild,
+    });
+  const seed = seedOf(env.mapId);
+  let pads: AmbientSources["pads"] = [];
+  let glints: AmbientSources["glints"] = [];
+  if (waterPieces.water.has("full")) {
+    if (lilies.length === LILY_KEYS.length && padsFloat(env.season))
+      pads = drawLilies(env, isWater);
+    // Winter: no glints on the ice shelf, which lies on the water tiles next to land.
+    const shelf = (x: number, y: number) => {
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++)
+          if (!isWater(x + dx, y + dy)) return true;
+      return false;
+    };
+    glints = drawGlints(
+      env,
+      env.season === "winter"
+        ? (x, y) => isWater(x, y) && !shelf(x, y)
+        : isWater,
+      seed,
+      pads,
+    );
+  }
+  flowerHeads = [];
+  paintMeadowDecor(env, isGrass);
+  const farm = isFarmMap(env.mapId);
+
+  // Tilled soil, dry and wet, is drawn live over this ground (part B), when its sheets
+  // are there; `drawSoil` then syncs it instead of placing per tile soil pictures.
+  const soil = Object.fromEntries(
+    Object.entries(glimpseSheets(SOIL_SHEETS, env.season)).map(
+      ([k, prefix]) => [k, sheetPieces(env, prefix)],
+    ),
+  ) as Record<keyof typeof SOIL_SHEETS, Set<string>>;
+  if (farm && SoilLayer.ready(soil)) {
+    const layer = new SoilLayer(
+      env.scene,
+      width,
+      height,
+      ts,
+      soil,
+      glimpseSheets(SOIL_SHEETS, env.season),
+      {
+        has: isGrass,
+        grass: pieces.grass,
+        shade: pieces.shade,
+        grassPrefix: sheets.grass,
+        shadePrefix: sheets.shade,
+        tones: grassToner(env, isGrass),
+      },
+    );
+    env.add(layer.image);
+    setSoilLayer(env.scene, layer);
+  }
+  // What the ambient movement needs (step 11.7b): the pads, glints, meadows and perches.
+  const { meadow, patches } = meadowsOf(env, isGrass);
+  setAmbientSources(env.scene, {
+    seed,
+    season: env.season,
+    width: width * ts,
+    height: height * ts,
+    ts,
+    pads,
+    glints,
+    flowers: flowerHeads,
+    patches,
+    perchOf: (extras) =>
+      perchSpots(
+        width,
+        height,
+        ts,
+        (x, y) => meadow.grass(x, y) && !meadow.farmland?.(x, y),
+        seed,
+        undefined,
+        extras,
+      ),
+  });
+  return true;
+}
+
+/** Whether a piece lies on a cell that is read: it covers the four cells round its spot. */
+function coversSeen(
+  p: PlacedPiece,
+  seen: (x: number, y: number) => boolean,
+): boolean {
+  return (
+    seen(p.x, p.y) ||
+    seen(p.x - 1, p.y) ||
+    seen(p.x, p.y - 1) ||
+    seen(p.x - 1, p.y - 1)
+  );
+}
+
+/** What `paintGroundPixels` is told by `paintGround`: the sheets and what each cell is. */
+interface GroundPlan {
+  sheets: Record<GroundSheet, string>;
+  pieces: Record<GroundSheet, Set<string>>;
+  waterPieces: Record<keyof typeof WATER_SHEETS, Set<string>>;
+  isGrass: (x: number, y: number) => boolean;
+  isGround: (x: number, y: number) => boolean;
+  isPath: (x: number, y: number) => boolean;
+  isWater: (x: number, y: number) => boolean;
+  snow: boolean;
+  wild: boolean;
+}
+
+/** All of `paintGround` that lies on the canvas and stays the same from visit to visit. */
+function paintGroundPixels(env: MapArtEnv, plan: GroundPlan): void {
+  const { width, height, ts } = env;
+  const { sheets, pieces, waterPieces, snow, wild } = plan;
+  const { isGrass, isGround, isPath, isWater } = plan;
+  const allEarth = placeGround(
+    width,
+    height,
+    () => true,
+    "earth",
+    pieces.earth,
+  );
+  const path = placeGround(width, height, isPath, "path", pieces.path);
+  const grass = placeGround(width, height, isGround, "grass", pieces.grass);
+  // A full grass piece hides all of its spot: no earth, lip or shade is drawn under it.
+  const hidden = new Set(
+    grass
+      .filter((p) => p.name.startsWith("full"))
+      .map((p) => p.y * (width + 1) + p.x),
+  );
+  const shows = (p: PlacedPiece) => !hidden.has(p.y * (width + 1) + p.x);
+  const earth = allEarth.filter(shows);
   const water = waterPieces.water.has("full")
     ? placeGround(width, height, isWater, "water", waterPieces.water)
     : undefined;
@@ -442,7 +653,6 @@ function paintGround(env: MapArtEnv): boolean {
   // outline is laid over the finished ground below.
   const edgeKey = glimpseSheets(WATER_SHEETS, env.season).water + "edge-bottom";
   const outlined = water !== undefined && waterPieces.water.has("edge-bottom");
-  const wild = isWildGround(env.mapId);
   const shapes =
     outlined && !wild ? pondShapes(width, height, ts, isWater) : [];
   const smooth = shapes.length > 0 || (outlined && wild);
@@ -461,29 +671,9 @@ function paintGround(env: MapArtEnv): boolean {
   };
   draw(env.ctx, earth, sheets.earth);
   draw(env.ctx, path, sheets.path);
-  const seed = seedOf(env.mapId);
-  let pads: AmbientSources["pads"] = [];
-  let glints: AmbientSources["glints"] = [];
   if (water) {
     if (!smooth)
       draw(env.ctx, water, glimpseSheets(WATER_SHEETS, env.season).water);
-    if (lilies.length === LILY_KEYS.length && padsFloat(env.season))
-      pads = drawLilies(env, isWater);
-    // Winter: no glints on the ice shelf, which lies on the water tiles next to land.
-    const shelf = (x: number, y: number) => {
-      for (let dy = -1; dy <= 1; dy++)
-        for (let dx = -1; dx <= 1; dx++)
-          if (!isWater(x + dx, y + dy)) return true;
-      return false;
-    };
-    glints = drawGlints(
-      env,
-      env.season === "winter"
-        ? (x, y) => isWater(x, y) && !shelf(x, y)
-        : isWater,
-      seed,
-      pads,
-    );
   } else stampPlaceholder(env, TILES_KEY, [TILE.water]);
 
   // The lip (rules `lip`): what lies under the grass shade mask, one step down. RGBA
@@ -517,8 +707,8 @@ function paintGround(env: MapArtEnv): boolean {
   // winter, where the snow covers both).
   if (!snow) {
     const lawn = placeGround(width, height, () => true, "grass", pieces.grass);
-    const inBox = (b: TileBox) => (p: PlacedPiece) =>
-      p.x >= b.x0 && p.x <= b.x1 + 1 && p.y >= b.y0 && p.y <= b.y1 + 1;
+    const on = (seen: (x: number, y: number) => boolean) => (p: PlacedPiece) =>
+      coversSeen(p, seen);
     paintEarthEdges(
       env.ctx,
       width,
@@ -528,22 +718,15 @@ function paintGround(env: MapArtEnv): boolean {
         isGrass(x, y) ? GRASS : env.tile(x, y) === TILE.earth ? EARTH : OTHER,
       seedOf(env.mapId + ":earth"),
       {
-        earth: (c, box) => draw(c, allEarth.filter(inBox(box)), sheets.earth),
-        earthLip: (c, box) =>
-          draw(
-            c,
-            allEarth.filter(inBox(box)),
-            sheets.earthLip,
-            pieces.earthLip,
-          ),
-        grass: (c, box) => draw(c, lawn.filter(inBox(box)), sheets.grass),
+        earth: (c, seen) => draw(c, allEarth.filter(on(seen)), sheets.earth),
+        earthLip: (c, seen) =>
+          draw(c, allEarth.filter(on(seen)), sheets.earthLip, pieces.earthLip),
+        grass: (c, seen) => draw(c, lawn.filter(on(seen)), sheets.grass),
       },
     );
   }
   if (smooth && wild) {
-    const paintWater = wildWater(env, isGround, sheets, pieces, waterPieces);
-    paintWater(env.ctx, 0, 0);
-    waters.set(env.scene, paintWater);
+    waters.get(env.scene)?.(env.ctx, 0, 0);
   } else if (smooth) {
     // Open water and unbroken grass over the ponds' neighbourhood, for the outline to
     // pick from; water a tile wider than the pond so the full pieces cover its box.
@@ -563,8 +746,14 @@ function paintGround(env: MapArtEnv): boolean {
     );
     const layer =
       (placed: readonly PlacedPiece[], prefix: string) =>
-      (c: CanvasRenderingContext2D, x0: number, y0: number) => {
+      (
+        c: CanvasRenderingContext2D,
+        x0: number,
+        y0: number,
+        seen: (x: number, y: number) => boolean = () => true,
+      ) => {
         for (const p of placed) {
+          if (!coversSeen(p, seen)) continue;
           const source = pieceSource(env, prefix + p.name);
           c.drawImage(source, p.x * ts - ts / 2 - x0, p.y * ts - ts / 2 - y0);
         }
@@ -580,9 +769,13 @@ function paintGround(env: MapArtEnv): boolean {
     );
   }
   if (smooth && env.season === "winter")
-    paintPondIce(env.ctx, shapes, texturePixels(env, edgeKey), seed);
-  flowerHeads = [];
-  const tones = paintGrassTones(env, isGrass);
+    paintPondIce(
+      env.ctx,
+      shapes,
+      texturePixels(env, edgeKey),
+      seedOf(env.mapId),
+    );
+  grassToner(env, isGrass)?.(env.ctx, 0, 0, width * ts, height * ts);
   if (env.season !== "winter")
     paintPathEdges(env, isWater, path, grass, pieces);
   else rimTrack(env.ctx, width * ts, height * ts);
@@ -590,59 +783,6 @@ function paintGround(env: MapArtEnv): boolean {
   const open = (x: number, y: number) => isGrass(x, y) && !blocked(x, y);
   paintLitter(env, open, isPath);
   paintDrifts(env, open);
-  const farm = isFarmMap(env.mapId);
-
-  // Tilled soil, dry and wet, is drawn live over this ground (part B), when its sheets
-  // are there; `drawSoil` then syncs it instead of placing per tile soil pictures.
-  const soil = Object.fromEntries(
-    Object.entries(glimpseSheets(SOIL_SHEETS, env.season)).map(
-      ([k, prefix]) => [k, sheetPieces(env, prefix)],
-    ),
-  ) as Record<keyof typeof SOIL_SHEETS, Set<string>>;
-  if (farm && SoilLayer.ready(soil)) {
-    const layer = new SoilLayer(
-      env.scene,
-      width,
-      height,
-      ts,
-      soil,
-      glimpseSheets(SOIL_SHEETS, env.season),
-      {
-        has: isGrass,
-        grass: pieces.grass,
-        shade: pieces.shade,
-        grassPrefix: sheets.grass,
-        shadePrefix: sheets.shade,
-        tones,
-      },
-    );
-    env.add(layer.image);
-    setSoilLayer(env.scene, layer);
-  }
-  // What the ambient movement needs (step 11.7b): the pads, glints, meadows and perches.
-  const meadow = meadowMapOf(env, isGrass);
-  setAmbientSources(env.scene, {
-    seed,
-    season: env.season,
-    width: width * ts,
-    height: height * ts,
-    ts,
-    pads,
-    glints,
-    flowers: flowerHeads,
-    patches: meadowPatches(meadow, env.mapId),
-    perchOf: (extras) =>
-      perchSpots(
-        width,
-        height,
-        ts,
-        (x, y) => meadow.grass(x, y) && !meadow.farmland?.(x, y),
-        seed,
-        undefined,
-        extras,
-      ),
-  });
-  return true;
 }
 
 /** Paints a wild map's water on a canvas whose (0, 0) is map pixel (-`ox`, -`oy`). */
@@ -726,8 +866,14 @@ function wildWater(
   ).map(shift);
   const layer =
     (placed: readonly PlacedPiece[], prefix: string) =>
-    (c: CanvasRenderingContext2D, x0: number, y0: number) => {
+    (
+      c: CanvasRenderingContext2D,
+      x0: number,
+      y0: number,
+      seen: (x: number, y: number) => boolean = () => true,
+    ) => {
       for (const p of placed) {
+        if (!coversSeen(p, seen)) continue;
         const x = p.x * ts - ts / 2 - x0;
         const y = p.y * ts - ts / 2 - y0;
         if (x <= -ts || y <= -ts || x >= c.canvas.width || y >= c.canvas.height)
@@ -852,20 +998,26 @@ function paintPathEdges(
   const { width, height, ts } = env;
   const w = width * ts;
   const h = height * ts;
+  // Only the path's own spots and their neighbours matter: the wear reaches 3 pixels.
+  const near = new Uint8Array((width + 1) * (height + 1));
+  for (const p of path)
+    for (let y = Math.max(0, p.y - 1); y <= Math.min(height, p.y + 1); y++)
+      for (let x = Math.max(0, p.x - 1); x <= Math.min(width, p.x + 1); x++)
+        near[y * (width + 1) + x] = 1;
   const alphaOf = (placed: readonly PlacedPiece[], prefix: string) => {
-    const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
-    const cx = c.getContext("2d")!;
-    for (const p of placed) {
-      const source = env.scene.textures
-        .get(prefix + p.name)
-        .getSourceImage() as CanvasImageSource;
-      cx.drawImage(source, p.x * ts - ts / 2, p.y * ts - ts / 2);
-    }
-    const d = cx.getImageData(0, 0, w, h).data;
     const m = new Uint8Array(w * h);
-    for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3]! > 0 ? 1 : 0;
+    const solid = new Map<string, ImageData>();
+    for (const p of placed) {
+      if (!near[p.y * (width + 1) + p.x]) continue;
+      let d = solid.get(p.name);
+      if (!d) solid.set(p.name, (d = texturePixels(env, prefix + p.name)));
+      const left = p.x * ts - ts / 2;
+      const top = p.y * ts - ts / 2;
+      for (let y = Math.max(0, -top); y < Math.min(d.height, h - top); y++)
+        for (let x = Math.max(0, -left); x < Math.min(d.width, w - left); x++)
+          if (d.data[(y * d.width + x) * 4 + 3])
+            m[(top + y) * w + left + x] = 1;
+    }
     return m;
   };
   const grassPx = alphaOf(
@@ -916,19 +1068,14 @@ function paintPathEdges(
   for (const b of edge.pebbles) stone(b);
 }
 
-function paintGrassTones(
+function grassToner(
   env: MapArtEnv,
   isGrass: (x: number, y: number) => boolean,
 ): GrassToner | undefined {
-  const { ctx, width, height, ts } = env;
+  const { width, height, ts } = env;
   const textures = env.scene.textures;
   let toner: GrassToner | undefined;
-  const meadow = meadowMapOf(env, isGrass);
-  const density = meadowDensity(
-    meadow,
-    meadowPatches(meadow, env.mapId),
-    env.mapId,
-  );
+  const { meadow, density } = meadowsOf(env, isGrass);
   if (glimpseKeys(ZONE_KEYS, env.season).every((k) => textures.exists(k))) {
     const [base, shade, sunlit] = glimpseKeys(ZONE_KEYS, env.season).map((k) =>
       texturePixels(env, k),
@@ -992,10 +1139,22 @@ function paintGrassTones(
         }
       c.putImageData(img, x0, y0);
     };
-    toner(ctx, 0, 0, mapW, mapH);
   }
+  return toner;
+}
+
+/**
+ * The meadows' flowers and tufts (note 119 steps 12.1 and 12.23), drawn into chunks over the
+ * ground, not into it: each split into the feet that stay and the heads that sway.
+ */
+function paintMeadowDecor(
+  env: MapArtEnv,
+  isGrass: (x: number, y: number) => boolean,
+): void {
+  const textures = env.scene.textures;
   if (!glimpseKeys(DECOR_KEYS, env.season).every((k) => textures.exists(k)))
-    return toner;
+    return;
+  const { meadow, density } = meadowsOf(env, isGrass);
   const source = (k: string) =>
     textures.get(k).getSourceImage() as HTMLCanvasElement;
   // Step 12.1: the meadows' own flowers and tufts when their sheet is there, else the
@@ -1084,7 +1243,6 @@ function paintGrassTones(
     });
   }
   flowerHeads = heads;
-  return toner;
 }
 
 /** The last painted map's meadow flower heads (step 12.23), for the ambient sources. */
@@ -1264,6 +1422,29 @@ function paintDrifts(
   env.ctx.putImageData(img, 0, 0);
 }
 
+interface Meadows {
+  meadow: MeadowMap;
+  patches: ReturnType<typeof meadowPatches>;
+  density: Float32Array;
+}
+
+/** A layer's meadows, asked for by several steps of its pass. */
+const meadowsMade = new WeakMap<MapArtEnv, Meadows>();
+
+function meadowsOf(
+  env: MapArtEnv,
+  isGrass: (x: number, y: number) => boolean,
+): Meadows {
+  let made = meadowsMade.get(env);
+  if (!made) {
+    const meadow = meadowMapOf(env, isGrass);
+    const patches = meadowPatches(meadow, env.mapId);
+    const density = meadowDensity(meadow, patches, env.mapId);
+    meadowsMade.set(env, (made = { meadow, patches, density }));
+  }
+  return made;
+}
+
 function meadowMapOf(
   env: MapArtEnv,
   isGrass: (x: number, y: number) => boolean,
@@ -1396,6 +1577,7 @@ function paintMargin(env: MapArtEnv, floor: FloorField, m: Margin): void {
       paths.push({ ...p, x: p.x - m.left, y: p.y - m.top });
   }
   const pathPrefix = glimpseSheets(GROUND_SHEETS, env.season).path;
+  const bake = bakes.get(scene);
   // Four strips round the map, each a tile over its edge, and no canvas under the map
   // itself: a big wild map's would be the largest texture of all (note 147 E1).
   const strip = (x0: number, y0: number, x1: number, y1: number) => {
@@ -1404,6 +1586,30 @@ function paintMargin(env: MapArtEnv, floor: FloorField, m: Margin): void {
     const texture = mapCanvas(scene, w, h);
     const ctx = texture.getContext();
     ctx.imageSmoothingEnabled = false;
+    const name = `${env.layer.name}:${x0},${y0}`;
+    const old = bake?.strips.get(name);
+    if (old) drawWhole(ctx, old);
+    else {
+      paintStrip(ctx, x0, y0, x1, y1);
+      bake?.strips.set(name, copyCanvas(ctx.canvas));
+    }
+    texture.refresh();
+    env.add(
+      scene.add
+        .image(x0 * ts, y0 * ts, texture)
+        .setOrigin(0)
+        .setDepth(DEPTH.map - 1),
+    );
+  };
+  const paintStrip = (
+    ctx: CanvasRenderingContext2D,
+    x0: number,
+    y0: number,
+    x1: number,
+    y1: number,
+  ) => {
+    const w = (x1 - x0) * ts;
+    const h = (y1 - y0) * ts;
     ctx.translate(-x0 * ts, -y0 * ts);
     for (const c of cells) {
       if (c.x < x0 || c.y < y0 || c.x >= x1 || c.y >= y1) continue;
@@ -1430,11 +1636,10 @@ function paintMargin(env: MapArtEnv, floor: FloorField, m: Margin): void {
       (x0 + m.left) * ts,
       (y0 + m.top) * ts,
       env.season,
-      (x, y) => {
-        if (x >= 0 && y >= 0 && x < width * ts && y < height * ts) return true;
+      ts,
+      (cx, cy) => {
+        if (cx >= 0 && cy >= 0 && cx < width && cy < height) return true;
         // The paths and the water leaving the map stay out of the floor, as on the map.
-        const cx = Math.floor(x / ts);
-        const cy = Math.floor(y / ts);
         const src = marginSource(cx, cy, width, height);
         if (runsOn(src.x, src.y)) return true;
         if (snowCoversGround(env.season)) return false;
@@ -1444,18 +1649,12 @@ function paintMargin(env: MapArtEnv, floor: FloorField, m: Margin): void {
       w,
       h,
     );
-    texture.refresh();
-    env.add(
-      scene.add
-        .image(x0 * ts, y0 * ts, texture)
-        .setOrigin(0)
-        .setDepth(DEPTH.map - 1),
-    );
   };
   strip(-m.left, -1, 1, height + 1);
   strip(width - 1, -1, width + m.right, height + 1);
   strip(-m.left, -m.top, width + m.right, 1);
   strip(-m.left, height - 1, width + m.right, height + m.bottom);
+  trimBakes();
   for (const t of marginWoodTrees(
     width,
     height,
@@ -1653,7 +1852,9 @@ function paintWoods(env: MapArtEnv): boolean {
  * of the margin canvas: the map starts at (`ox`, `oy`).
  */
 interface FloorField {
-  field: Float32Array;
+  /** The strength in `WOODS_FLOOR.steps` steps, and which cells hold any. */
+  steps: Uint8Array;
+  cells: Uint8Array;
   w: number;
   h: number;
   ox: number;
@@ -1663,16 +1864,14 @@ interface FloorField {
 /** The woods floor of the map on screen, by scene: made once, read by every layer's pass. */
 const floors = new WeakMap<Phaser.Scene, FloorField>();
 
-/** The last two maps' floors (note 147 E1), by all they are made from; only ever read. */
-const floorMemo = new Memo<Float32Array>(2);
-
 /**
  * The woods floor of this farm map (made on the first layer that asks), or undefined when
  * the map has no edge woods or their art is missing. The trees are read from the
  * `objects` layer, so the ground layer's pass and the woods' pass get the same floor.
  */
 function floorFieldOf(env: MapArtEnv): FloorField | undefined {
-  const made = floors.get(env.scene);
+  const bake = bakes.get(env.scene);
+  const made = floors.get(env.scene) ?? bake?.floor;
   if (made) return made;
   if (!hasWoodsArt(env.mapId) || !hasGlimpseArt(env.season)) return undefined;
   const objects = layerOf(env, "objects");
@@ -1694,6 +1893,7 @@ function floorFieldOf(env: MapArtEnv): FloorField | undefined {
   if (mapTrees.length === 0) return undefined;
   const floor = woodsFloorField(env, isWood, mapTrees);
   floors.set(env.scene, floor);
+  if (bake) bake.floor = floor;
   return floor;
 }
 
@@ -1702,7 +1902,7 @@ function shadeMapFloor(env: MapArtEnv): void {
   const floor = floorFieldOf(env);
   if (!floor) return;
   const { ctx, ts } = env;
-  const ground = env.json.layers.find((l) => l.name === "ground");
+  const ground = layerOf(env, "ground");
   // The canvas covers only the layer's used cells; its translate says where it starts.
   const t = ctx.getTransform();
   shadeWoodsFloor(
@@ -1711,10 +1911,11 @@ function shadeMapFloor(env: MapArtEnv): void {
     floor.ox - t.e,
     floor.oy - t.f,
     env.season,
+    ts,
     (x, y) => {
-      const id = ground
-        ? env.tile(Math.floor(x / ts), Math.floor(y / ts), ground)
-        : env.under(Math.floor(x / ts), Math.floor(y / ts));
+      // Off the ground layer only a layer's own cells hold a picture yet.
+      if (env.layer !== ground && env.tile(x, y) === 0) return true;
+      const id = ground ? env.tile(x, y, ground) : env.under(x, y);
       // Water, the winter track and the field earth unless snow covers it, stay out.
       if (id === TILE.water) return true;
       if (id === TILE.path) return true;
@@ -1770,16 +1971,16 @@ function woodsFloorField(
   );
   const clumps = fieldClumps(env, ox, oy);
   const seed = seedOf(env.mapId + ":woods");
-  return {
-    field: floorMemo.get(
-      `${gw}x${gh}|${seed}|${hashBytes(mask)}|${JSON.stringify([trees, clumps])}`,
-      () => woodsFloor(gw * ts, gh * ts, mask, trees, seed, clumps),
-    ),
-    w: gw * ts,
-    h: gh * ts,
-    ox,
-    oy,
-  };
+  const field = woodsFloor(gw * ts, gh * ts, mask, trees, seed, clumps);
+  const steps = new Uint8Array(field.length);
+  const cells = new Uint8Array(gw * gh);
+  for (let i = 0, y = 0; y < gh * ts; y++)
+    for (let x = 0; x < gw * ts; x++, i++) {
+      if (field[i] === 0) continue;
+      steps[i] = Math.round(field[i]! * WOODS_FLOOR.steps);
+      cells[Math.floor(y / ts) * gw + Math.floor(x / ts)] = 1;
+    }
+  return { steps, cells, w: gw * ts, h: gh * ts, ox, oy };
 }
 
 /**
@@ -1842,7 +2043,8 @@ function floorTreeOf(
  * Lay the woods floor on a canvas whose (0, 0) is the field's (`left`, `top`): each pixel
  * is multiplied toward the K8 tint of the ground it shows (teal on green grass, the dirt's red
  * brown on earth and path, the violet blue on snow) by the floor's strength. `skip` (in
- * map pixels) leaves water or another canvas's pixels alone.
+ * map cells) leaves water or another canvas's pixels alone. `left` and `top` lie on the
+ * cell grid; only the cells the floor darkens are read and written.
  */
 function shadeWoodsFloor(
   ctx: CanvasRenderingContext2D,
@@ -1850,29 +2052,72 @@ function shadeWoodsFloor(
   left: number,
   top: number,
   season: MapArtEnv["season"],
-  skip: (x: number, y: number) => boolean,
-  w = floor.w - left,
-  h = floor.h - top,
+  ts: number,
+  skip: (cx: number, cy: number) => boolean,
+  w: number,
+  h: number,
 ): void {
-  const img = ctx.getImageData(0, 0, w, h);
-  const d = img.data;
   const snow = snowCoversGround(season);
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      const fx = x + left;
-      const fy = y + top;
-      if (fx < 0 || fy < 0 || fx >= floor.w || fy >= floor.h) continue;
-      const s = floor.field[fy * floor.w + fx]!;
-      if (s === 0) continue;
-      const i = (y * w + x) * 4;
-      if (d[i + 3] !== 255 || skip(fx - floor.ox, fy - floor.oy)) continue;
-      const kind = snow ? "snow" : d[i + 1]! >= d[i]! ? "grass" : "dirt";
-      // A multiply by the tint at the floor's strength: the grass keeps its own grain
-      // and saturation, darkening toward the tint's hue.
-      const a = s * FLOOR_ALPHA[kind];
+  const gw = floor.w / ts;
+  const gh = floor.h / ts;
+  const cols = Math.ceil(w / ts);
+  // The floor's first cell on the canvas, and the map's first cell in the floor.
+  const [fx, fy] = [left / ts, top / ts];
+  const [mx, my] = [floor.ox / ts, floor.oy / ts];
+  const dark = (cx: number, cy: number) =>
+    cx >= 0 &&
+    cx < gw &&
+    floor.cells[cy * gw + cx] === 1 &&
+    !skip(cx - mx, cy - my);
+  for (let row = 0; row < Math.ceil(h / ts); row++) {
+    const cy = fy + row;
+    if (cy < 0 || cy >= gh) continue;
+    for (let col = 0; col < cols; col++) {
+      if (!dark(fx + col, cy)) continue;
+      const from = col;
+      while (col < cols && dark(fx + col, cy)) col++;
+      const x0 = from * ts;
+      const y0 = row * ts;
+      const rw = Math.min(col * ts, w) - x0;
+      const rh = Math.min(y0 + ts, h) - y0;
+      const img = ctx.getImageData(x0, y0, rw, rh);
+      const d = img.data;
+      for (let y = 0, i = 0; y < rh; y++) {
+        let f = (y0 + y + top) * floor.w + x0 + left;
+        for (let x = 0; x < rw; x++, i += 4) {
+          const s = floor.steps[f++]!;
+          if (s === 0 || d[i + 3] !== 255) continue;
+          const kind = snow ? "snow" : d[i + 1]! >= d[i]! ? "grass" : "dirt";
+          const to = FLOOR_LUT[kind];
+          const at = (s - 1) * 768;
+          d[i] = to[at + d[i]!]!;
+          d[i + 1] = to[at + 256 + d[i + 1]!]!;
+          d[i + 2] = to[at + 512 + d[i + 2]!]!;
+        }
+      }
+      ctx.putImageData(img, x0, y0);
+    }
+  }
+}
+
+/**
+ * The floor's tint worked out once: for each kind of ground, each step of strength, each
+ * channel and each value of it. A multiply by the tint at the floor's strength: the grass
+ * keeps its own grain and saturation, darkening toward the tint's hue.
+ */
+const FLOOR_LUT = (() => {
+  const table = (kind: "grass" | "dirt" | "snow") => {
+    const out = new Uint8Array(WOODS_FLOOR.steps * 768);
+    for (let s = 1; s <= WOODS_FLOOR.steps; s++) {
+      const a = Math.fround(s / WOODS_FLOOR.steps) * FLOOR_ALPHA[kind];
       const rgb = SHADOW_TINTS[kind].rgb;
       for (let c = 0; c < 3; c++)
-        d[i + c] = Math.round(d[i + c]! * (1 - a + (a * rgb[c]!) / 255));
+        for (let v = 0; v < 256; v++)
+          out[(s - 1) * 768 + c * 256 + v] = Math.round(
+            v * (1 - a + (a * rgb[c]!) / 255),
+          );
     }
-  ctx.putImageData(img, 0, 0);
-}
+    return out;
+  };
+  return { grass: table("grass"), dirt: table("dirt"), snow: table("snow") };
+})();

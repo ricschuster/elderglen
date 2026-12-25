@@ -179,6 +179,16 @@ export function stringSalt(s: string): number {
   return h;
 }
 
+/** The variants of `name` the sheet holds, for the even spots and the odd ones. */
+function variantSides(cells: ReadonlySet<string>, name: string): string[][] {
+  const opts = VARIANTS.suffixes
+    .map((s) => name + s)
+    .filter((n) => cells.has(n));
+  return opts.length >= VARIANTS.checker_from
+    ? [0, 1].map((side) => opts.filter((_, i) => i % 2 === side))
+    : [opts, opts];
+}
+
 /**
  * Pick `name` or one of its variants (`-v2` to `-v8`) that the sheet holds, by the
  * spot's hash; with `checker_from` or more options, spots side by side never match.
@@ -191,10 +201,8 @@ export function pickVariant(
   y: number,
   ground: string,
 ): string | null {
-  let opts = VARIANTS.suffixes.map((s) => name + s).filter((n) => cells.has(n));
+  const opts = variantSides(cells, name)[(x + y) % 2] ?? [];
   if (!opts.length) return null;
-  if (opts.length >= VARIANTS.checker_from)
-    opts = opts.filter((_, i) => i % 2 === (x + y) % 2);
   return opts[variantHash(x, y, stringSalt(ground)) % opts.length]!;
 }
 
@@ -244,6 +252,16 @@ export function placeGroundAt(
   const hasAt: HasGround = (x, y) => has(clamp(x, width), clamp(y, height));
   const suffix = DIAGONAL.strip.suffix;
   const out: PlacedPiece[] = [];
+  // `pickVariant`, with the sheet's options for a name looked up once a call.
+  const salt = stringSalt(ground);
+  const known = new Map<string, string[][]>();
+  const pick = (name: string, x: number, y: number): string | null => {
+    let sides = known.get(name);
+    if (!sides) known.set(name, (sides = variantSides(cells, name)));
+    const opts = sides[(x + y) & 1]!;
+    if (!opts.length) return null;
+    return opts[variantHash(x, y, salt) % opts.length]!;
+  };
   for (const { x, y } of spots) {
     const got = straight ? plainPiece(hasAt, x, y) : choosePiece(hasAt, x, y);
     if (!got) continue;
@@ -255,16 +273,14 @@ export function placeGroundAt(
       ground,
     ).map(
       (n) =>
-        pickVariant(cells, n, x, y, ground) ??
-        (n.endsWith(suffix)
-          ? pickVariant(cells, n.slice(0, -suffix.length), x, y, ground)
-          : null),
+        pick(n, x, y) ??
+        (n.endsWith(suffix) ? pick(n.slice(0, -suffix.length), x, y) : null),
     );
     if (
       names.includes(null) &&
       !(got.names.length === 1 && got.names[0] === got.plain)
     )
-      names = [pickVariant(cells, got.plain, x, y, ground)];
+      names = [pick(got.plain, x, y)];
     if (names.includes(null)) continue;
     for (const name of names as string[]) out.push({ name, x, y });
   }

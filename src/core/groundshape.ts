@@ -86,7 +86,7 @@ export function groundShape(
   );
 }
 
-const shapeMemo = mapMemo<GroundShape>(4, (s) => ({
+const shapeMemo = mapMemo<GroundShape>(2, (s) => ({
   ...s,
   band: copyBytes(s.band),
   inside: copyBytes(s.inside),

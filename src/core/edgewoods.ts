@@ -98,17 +98,44 @@ export function pickWoodTrees(
   inner.sort(byRand);
   const kept: [number, number][] = [];
   const [rx, ry] = INNER_SPACING;
-  const free = (
-    x: number,
-    y: number,
+  // The kept trees by cell, so a cell asks only the few cells its spacing covers.
+  const taken = new Uint8Array(width * height);
+  const keep = (
+    cells: readonly [number, number][],
+    reach: number,
     near: (dx: number, dy: number) => boolean,
-  ) => kept.every(([kx, ky]) => !near(kx - x, ky - y));
-  for (const [x, y] of edge)
-    if (free(x, y, (dx, dy) => dx * dx + dy * dy < EDGE_SPACING * EDGE_SPACING))
+  ) => {
+    const offsets: [number, number][] = [];
+    for (let dy = -reach; dy <= reach; dy++)
+      for (let dx = -reach; dx <= reach; dx++)
+        if (near(dx, dy)) offsets.push([dx, dy]);
+    for (const [x, y] of cells) {
+      const clash = offsets.some(([dx, dy]) => {
+        const kx = x + dx;
+        const ky = y + dy;
+        return (
+          kx >= 0 &&
+          ky >= 0 &&
+          kx < width &&
+          ky < height &&
+          taken[ky * width + kx] === 1
+        );
+      });
+      if (clash) continue;
+      taken[y * width + x] = 1;
       kept.push([x, y]);
-  for (const [x, y] of inner)
-    if (free(x, y, (dx, dy) => (dx / rx) ** 2 + (dy / ry) ** 2 < 1))
-      kept.push([x, y]);
+    }
+  };
+  keep(
+    edge,
+    EDGE_SPACING,
+    (dx, dy) => dx * dx + dy * dy < EDGE_SPACING * EDGE_SPACING,
+  );
+  keep(
+    inner,
+    Math.max(rx, ry),
+    (dx, dy) => (dx / rx) ** 2 + (dy / ry) ** 2 < 1,
+  );
   kept.sort((a, b) => a[1] - b[1] || a[0] - b[0]);
   return kept.map(([x, y]) => ({
     x,

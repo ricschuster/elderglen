@@ -18,7 +18,7 @@
 import { stringSalt, variantHash } from "./dualgrid";
 import {
   cellPixels,
-  deepPixels,
+  deepBox,
   grassDecor,
   mixMask,
   ZONE_NONE,
@@ -290,8 +290,8 @@ const copyPlaced = (a: PlacedDecor[]): PlacedDecor[] =>
   a.map((d) => ({ ...d }));
 const decorMemo = mapMemo<PlacedDecor[]>(4, copyPlaced);
 const tuftMemo = mapMemo<PlacedDecor[]>(4, copyPlaced);
-const softenMemo = mapMemo<Uint8Array>(4, copyBytes);
-const toneMemo = mapMemo<Uint8Array>(4, copyBytes);
+const softenMemo = mapMemo<Uint8Array>(2, copyBytes);
+const toneMemo = mapMemo<Uint8Array>(2, copyBytes);
 
 function computeMeadowDecor(
   map: MeadowMap,
@@ -327,12 +327,7 @@ function computeMeadowDecor(
   }
   const w = width * CELL;
   const h = height * CELL;
-  const deep = deepPixels(
-    cellPixels(width, height, grass),
-    w,
-    h,
-    spec.min_depth,
-  );
+  const deep = deepBox(width, height, grass, spec.min_depth);
   // Only the stamps there are sizes for (the rules' six alone when the meadows' own are missing).
   const weights = Object.values(meadowStamps.flowers).slice(0, sizes.length);
   const sum = weights.reduce((a, b) => a + b, 0);
@@ -401,11 +396,8 @@ function computeMeadowDecor(
         size,
       );
       if ((hv & 0xff) / 255 >= Math.min(1, MEADOW.chance * d)) continue;
-      let ok = true;
-      for (let y = y0; y < y0 + size.height && ok; y++)
-        for (let x = x0; x < x0 + size.width && ok; x++)
-          ok = deep[y * w + x] === 1;
-      if (!ok || touches(x0, y0, size)) continue;
+      if (!deep(x0, y0, size.width, size.height) || touches(x0, y0, size))
+        continue;
       const d2 = { stamp, x: x0, y: y0, flip: spec.flip && hv >>> 31 === 1 };
       placed.push(d2);
       file(d2);
@@ -563,12 +555,7 @@ function computeMeadowTufts(
   if (!sizes.length) return [];
   const w = width * CELL;
   const h = height * CELL;
-  const deep = deepPixels(
-    cellPixels(width, height, map.grass),
-    w,
-    h,
-    MEADOW.tuftDepth,
-  );
+  const deep = deepBox(width, height, map.grass, MEADOW.tuftDepth);
   const weights = Object.values(meadowStamps.tufts);
   const sum = weights.reduce((a, b) => a + b, 0);
   let acc = 0;
@@ -594,11 +581,7 @@ function computeMeadowTufts(
       );
       if (d <= 0) continue;
       if ((hv & 0xff) / 255 >= Math.min(1, MEADOW.tuftChance * d)) continue;
-      let ok = true;
-      for (let y = y0; y < y0 + size.height && ok; y++)
-        for (let x = x0; x < x0 + size.width && ok; x++)
-          ok = deep[y * w + x] === 1;
-      if (!ok) continue;
+      if (!deep(x0, y0, size.width, size.height)) continue;
       out.push({ stamp, x: x0, y: y0, flip: hv >>> 31 === 1 });
     }
   return out.sort((a, b) => a.y - b.y || a.x - b.x);

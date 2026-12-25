@@ -7,6 +7,8 @@ export type DrawLayer = (
   ctx: CanvasRenderingContext2D,
   x0: number,
   y0: number,
+  /** The map cells that are read, when not all of them are. */
+  seen?: (tx: number, ty: number) => boolean,
 ) => void;
 
 /** Where the sea lies on a wild map (note 147 E1), and where the canvas starts. */
@@ -46,6 +48,42 @@ export function partOn(
   return { x: left - bx, y: top - by, left, top, out };
 }
 
+/** More cells than any map is wide, for one number a cell. */
+const CELL_ROW = 4096;
+
+/** The map cells of a part that are water or hold a pixel in or beside the outline. */
+function touched(
+  shape: PondShape,
+  part: BoxPart,
+  ts: number,
+  isWater: (x: number, y: number) => boolean,
+): Set<number> {
+  const out = new Set<number>();
+  const x1 = part.x + part.out.width;
+  const y1 = part.y + part.out.height;
+  for (
+    let ty = Math.floor((shape.y0 + part.y) / ts);
+    ty * ts < shape.y0 + y1;
+    ty++
+  )
+    for (
+      let tx = Math.floor((shape.x0 + part.x) / ts);
+      tx * ts < shape.x0 + x1;
+      tx++
+    ) {
+      let any = isWater(tx, ty);
+      const bx = Math.max(part.x, tx * ts - shape.x0);
+      const ex = Math.min(x1, (tx + 1) * ts - shape.x0);
+      const by = Math.max(part.y, ty * ts - shape.y0);
+      const ey = Math.min(y1, (ty + 1) * ts - shape.y0);
+      for (let y = by; y < ey && !any; y++)
+        for (let i = y * shape.w + bx; i < y * shape.w + ex && !any; i++)
+          any = shape.inside[i]! > 0 || shape.outer[i]! > 0;
+      if (any) out.add(ty * CELL_ROW + tx);
+    }
+  return out;
+}
+
 /** The bank's outer rows break up: grass hangs over some pixels of the first two rows. */
 function raggedBank(x: number, y: number, depth: number): boolean {
   const h = variantHash(x, y, 0x9d12) % 12;
@@ -80,7 +118,7 @@ export function paintPondEdges(
     const c = document.createElement("canvas");
     c.width = part.out.width;
     c.height = part.out.height;
-    const cx = c.getContext("2d")!;
+    const cx = c.getContext("2d", { willReadFrequently: true })!;
     cx.imageSmoothingEnabled = false;
     draw(cx, shape.x0 + part.x, shape.y0 + part.y);
     return cx.getImageData(0, 0, c.width, c.height).data;
@@ -89,12 +127,24 @@ export function paintPondEdges(
     const { x0, y0, w } = shape;
     const part = partOn(ctx, shape, coast);
     if (!part) continue;
-    const water = scratch(shape, part, drawWater);
-    const grass = scratch(shape, part, drawGrass);
     const { left, top, out } = part;
+    // Most of a long river's box is open ground: only the cells its outline or the water
+    // touch are looked at (note 147 E4).
+    const cells = touched(shape, part, ts, isWater);
+    const seen = (tx: number, ty: number) => cells.has(ty * CELL_ROW + tx);
+    const water = scratch(shape, part, (c, x, y) => drawWater(c, x, y, seen));
+    const grass = scratch(shape, part, (c, x, y) => drawGrass(c, x, y, seen));
     const px = out.data;
     for (let y = part.y; y < part.y + out.height; y++)
       for (let x = part.x; x < part.x + out.width; x++) {
+        const run = ts - ((((x0 + x) % ts) + ts) % ts);
+        if (
+          (run === ts || x === part.x) &&
+          !seen(Math.floor((x0 + x) / ts), Math.floor((y0 + y) / ts))
+        ) {
+          x += run - 1;
+          continue;
+        }
         const i = y * w + x;
         const j = ((y - part.y) * out.width + x - part.x) * 4;
         let from: Uint8ClampedArray | undefined;
