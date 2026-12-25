@@ -72,7 +72,7 @@ import {
   type IceFishing,
 } from "../core/icefishing";
 
-import { villagerById } from "../core/villagers";
+import { villagerById, shownNameOf } from "../core/villagers";
 import { meet, presentAt, talkTarget, type Present } from "../core/townfolk";
 
 import type { GameState } from "../core/save";
@@ -2107,7 +2107,7 @@ export class FarmScene extends Phaser.Scene {
   /** Open the dialogue box over the paused farm with a villager's line. */
   private speak(id: string, text: string, notes?: readonly string[]): void {
     this.speakLine(
-      villagerById(id)?.name ?? "",
+      shownNameOf(id) ?? "",
       text,
       villagerById(id) ? id : undefined,
       notes,

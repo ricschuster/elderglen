@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { cancelDivorce, divorceProblem, fileDivorce } from "../core/divorce";
 import { DIVORCE_FEE } from "../core/marriage";
 import type { GameState } from "../core/save";
-import { villagerById } from "../core/villagers";
+import { shownNameOf } from "../core/villagers";
 import { ledgerRows } from "../core/marriagecard";
 import {
   currentSession,
@@ -101,7 +101,7 @@ export class LedgerScene extends Phaser.Scene {
         buttons: [],
       });
     } else {
-      const name = villagerById(m.spouse)?.name ?? m.spouse;
+      const name = shownNameOf(m.spouse) ?? m.spouse;
       if (m.divorcing)
         rows.push({
           label: "Cancel the divorce",

@@ -4,7 +4,7 @@ import { childDivorceLine } from "./children";
 import { DIVORCE_FEE } from "./marriage";
 import { LOCAL_PLAYER } from "./playerid";
 import type { GameState } from "./save";
-import { villagerById } from "./villagers";
+import { shownNameOf } from "./villagers";
 import { tileKey } from "./tilekey";
 
 /**
@@ -19,7 +19,7 @@ import { tileKey } from "./tilekey";
 /** The chest that holds the spouse room's furniture and chests after a divorce (note 85). */
 export const DIVORCE_CHEST = "chest";
 
-const nameOf = (id: string): string => villagerById(id)?.name ?? id;
+const nameOf = (id: string): string => shownNameOf(id) ?? id;
 
 export const isEx = (g: Pick<GameState, "marriage">, id: string): boolean =>
   g.marriage.isEx(id);

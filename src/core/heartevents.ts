@@ -18,6 +18,7 @@ import {
   planDay,
   splitPlace,
   villagerById,
+  shownNameOf,
 } from "./villagers";
 import type { Weather } from "./weather";
 
@@ -557,7 +558,7 @@ function postGift(
 ): void {
   const letter: LetterDef = {
     id: `${e.id}-gift`,
-    sender: villagerById(e.villager)?.name ?? e.villager,
+    sender: shownNameOf(e.villager) ?? e.villager,
     title: "Left behind",
     body: "Your pack was full when I gave you this, so it has come by post instead. It is yours. Mind you find a pocket for it.",
     trigger: { kind: "first-achievement" },

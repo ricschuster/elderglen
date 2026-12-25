@@ -833,7 +833,7 @@
     {
       "id": "stage-3-visit",
       "group": "Start",
-      "label": "Ending: Aldreth's visit is due",
+      "label": "Ending: Lane (Aldreth)'s visit is due",
       "patch": {
         "season": "summer",
         "dayOfSeason": 3,
