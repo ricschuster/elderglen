@@ -48,7 +48,7 @@ Valley will enjoy it.
 | E1 | Ground painter on all outdoor maps, ground kinds, edge woods and margins | |
 | A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | built 2026-12-25 |
 | A2 | Sand, stone floor and surf sheets | drawn, not yet wired in |
-| E2 | Cliff pass and scenery markers | |
+| E2 | Cliff pass and scenery markers | built 2026-12-25 |
 | A3 | Forest and Secret Woods scenery | A3a (Forest) drawn, not yet wired in |
 | A4 | Mountain, Quarry and cove scenery, waterfall | |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | |
@@ -107,3 +107,19 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   (not in winter; a grass tuft stands in). The third bush is a holly: green all year, berries in fall and winter.
 - **Review images:** `art-source/build/review/wild/a3a-*.png`, from `scripts/art/mock_wild_scenery.py`.
 - **Left:** wiring into the game (E2); the Secret Woods pieces (A3b).
+
+**E2, cliffs and scenery markers in the game (2026-12-25).**
+
+- **Cliffs:** on every outdoor map but the farms and the village, a mass of wall cells draws as a cliff (`wildCliffMass` and
+  `wildCliffs` in `src/core/wildcliff.ts`, drawn by `src/scenes/art-wildcliff.ts`). Which rock is grey is a list of boxes a map,
+  `WILD_CLIFF_GREY`. Past the map's edge the rock is taken to run on. A single column, a single row under 5 cells, and walls that
+  touch a placeholder roof or door keep the old tile.
+- **For the reshaped maps:** give a mass at least 2 rows (4 for the farm's height, 6 for the tall face), and one more row where a
+  top should show; a border at the map's top the same.
+- **Scenery:** a marker of class `scenery` with a string `art` (a name in `src/core/scenery.ts`) and an optional bool `flip`, on any
+  marker layer. Its tile is the middle of the piece's front row; for an even width it is the tile left of the middle. The map check
+  fails for an unknown name and for a footprint tile that is open. Rules: `src/core/scenerymark.ts`; drawing:
+  `src/scenes/art-scenery.ts`. Lit pieces: `SCENERY_LIGHTS`, so far the camp fire.
+- **Review image:** `art-source/build/review/wild/e2.png`.
+- **Left:** the props still drawn as wall cells (benches, posts, the ruined bridges and ferry, the lake's rim), and the rockfall at
+  the mines, which reads as plain cliff until it has its own picture.
