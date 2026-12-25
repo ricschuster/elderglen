@@ -72,12 +72,14 @@ Up to three agents share this folder and branch, so:
 
 ## Coordinator's state (2026-12-25, afternoon)
 
-- **Running:** M1 (Forest map and `scripts/maps/reshape-lib.mjs`), E3 (old saves, `layoutRev`), E4 (map entry speed, then surf,
-  ground stamps and lamp lights).
-- **Before the Forest pull request:** E3 in, with `layoutRev` set on `forest.json`; E4's speed part in (Forest first visit 3.1 s, was
+- **Running:** M1 (Forest map and `scripts/maps/reshape-lib.mjs`), E4 (map entry speed, then surf, ground stamps and lamp
+  lights), A5 (shore and marsh, with the winter ferns and bushes redrawn).
+- **Before the Forest pull request:** `layoutRev` set on `forest.json` (E3 is in); E4's speed part in (Forest first visit 3.1 s, was
   0.3 s); Hearthwell's festival days compared with `main` (their collision layers are no longer drawn); an independent reviewer; the
   full suite, the build and the playtests.
-- **Next, in order:** A3b Secret Woods, A5 shore and marsh, A6 festival props with hedge and green; then the maps M2 on, F1 and R.
+- **Next, in order:** A6 festival props with hedge and green; then the maps M2 on, F1 and R.
+- **For M6 (Secret Woods map):** the spirit's stone stays at the map's marker (24, 13); the (9, 15) of note 73 is the older plan.
+  The engine still needs the sun shafts and the `glowcaps` and `spirit-stone` swaps (A3b entry).
 - **To fix on the way:** small winter bushes, ferns and the bramble vanish or look messy on snow; the shadow strip west of the
   farmstead burrow; long cliffs read as bands, so bend them; the Frostday ice is still stamped.
 
