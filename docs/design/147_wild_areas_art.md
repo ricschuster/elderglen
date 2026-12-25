@@ -202,13 +202,14 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   (glades, shores), `tidy`, `scatterClumps`, `map.scenery` (marker and footprint), `map.move`, `flood`, `ascii`, `map.save` (keeps the
   file's format and raises `layoutRev`). `scripts/maps/reshape-forest.mjs` shows the order: keep-open mask, clear, water, roads,
   cliffs, woods, places, trees, litter, undergrowth. It refuses to run on a map that has scenery.
-- **Learned:** step a ledge's foot by one row, two at most, and keep its back edge level; leave three rows south of a road or a
-  place free of trees, or the crowns hide it; `earth` cells get a smooth outline and `path` cells a stepped one, so side trails are
-  earth (the snow covers them in winter).
+- **Second pass:** `reshape-forest-2.mjs` cleared the fair's ground, moved its grove north, broke up tree rows, calmed the cliffs and
+  curved the jetty road. `map.save({ sameRev: true })` keeps `layoutRev` for a pass over an unshipped layout.
+- **Learned:** give a ledge runs of 4 to 8 columns with one row steps and one bend of two (runs of 2 or 3 read as battlements), and
+  keep its back edge level; keep festival ground free of trees and litter; leave three rows south of a road or a
+  place free of trees, or the crowns hide it; side trails are `earth`, which the snow covers in winter.
 - **Review images:** `art-source/build/review/wild/m1-map.png`, `m1-spring.png`, `m1-fall.png`, `m1-winter.png`, `m1-night.png`,
   `m1-festivals.png`.
-- **Left:** a smooth outline for `path` cells on the wild maps (the main roads' edges still step by whole tiles); the Frostday ice,
-  its barriers and the fair's stalls are still placeholder tiles (A6).
+- **Left:** the Frostday ice, its barriers and the fair's stalls are still placeholder tiles (A6).
 
 ### A5: Beach and delta scenery (2026-12-25)
 
