@@ -285,7 +285,7 @@ function personEntry(g: GameState, v: Villager): GuideEntry | undefined {
   }
   const shop = SHOPS.find((s) => s.id === v.shop);
   if (shop) {
-    lines.push(`Keeps ${shop.name}`);
+    lines.push(`Shop: ${shop.name}`);
     if (g.guide.shopSeen(shop.id)) lines.push(...shopHoursLines(shop));
   }
   return {
