@@ -1,5 +1,9 @@
 import { variantHash } from "../core/dualgrid";
-import { groundShape, type GroundKind } from "../core/groundshape";
+import {
+  groundShape,
+  type GroundKind,
+  type GroundShape,
+} from "../core/groundshape";
 
 /** A box of map cells, its last ones included. */
 interface TileBox {
@@ -34,6 +38,7 @@ export function paintEarthEdges(
   kind: (x: number, y: number) => GroundKind,
   seed: number,
   layers: { earth: DrawFull; earthLip: DrawFull; grass: DrawFull },
+  tuft?: TuftOn,
 ): void {
   const shape = groundShape(width, height, ts, kind, seed);
   // Only the box round the band is read and painted.
@@ -108,4 +113,47 @@ export function paintEarthEdges(
         }
     }
   ctx.putImageData(out, left, top);
+  if (tuft) plantTufts(shape, width, ts, tuft);
+}
+
+/** Draws an edge piece's tufts with the piece's top left at a map pixel. */
+export type TuftOn = (
+  side: "top" | "bottom" | "left" | "right",
+  x: number,
+  y: number,
+  tx: number,
+  ty: number,
+) => void;
+
+/**
+ * Dune grass on the wandering outline (note 147 E4): each band cell whose middle column or
+ * row crosses it gets the edge piece of that side, moved so that the piece's own edge (its
+ * middle) lies on the outline.
+ */
+function plantTufts(
+  shape: GroundShape,
+  width: number,
+  ts: number,
+  tuft: TuftOn,
+): void {
+  const { w, inside } = shape;
+  const half = ts / 2;
+  shape.band.forEach((b, i) => {
+    if (b !== 1) return;
+    const tx = i % width;
+    const ty = (i - tx) / width;
+    const [x0, y0] = [tx * ts, ty * ts];
+    for (let k = 1; k < ts; k++) {
+      const at = (y0 + k) * w + x0 + half;
+      if (inside[at] === inside[at - w]) continue;
+      tuft(inside[at] ? "bottom" : "top", x0, y0 + k - half, tx, ty);
+      return;
+    }
+    for (let k = 1; k < ts; k++) {
+      const at = (y0 + half) * w + x0 + k;
+      if (inside[at] === inside[at - 1]) continue;
+      tuft(inside[at] ? "right" : "left", x0 + k - half, y0, tx, ty);
+      return;
+    }
+  });
 }

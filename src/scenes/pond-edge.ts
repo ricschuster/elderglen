@@ -102,7 +102,7 @@ function raggedBank(x: number, y: number, depth: number): boolean {
  *
  * `edge` holds the 16 by 16 edge piece's pixels. `isWater` asks about map cells. With a
  * `coast`, the water by the sea is open to its outline and the ground beside it is left
- * as it is painted (sand), for `paintSurfEdge`.
+ * as it is painted (sand), for `paintShore`.
  */
 export function paintPondEdges(
   ctx: CanvasRenderingContext2D,

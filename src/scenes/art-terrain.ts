@@ -17,9 +17,28 @@ import {
 import { placeGround, type PlacedPiece } from "../core/dualgrid";
 import { pathEdge, WEAR_BARE, WEAR_FLECK, type Pebble } from "../core/pathedge";
 import { pondShapes, type PondShape } from "../core/pondshape";
-import { type Coast, paintPondEdges, partOn } from "./pond-edge";
-import { paintSurfEdge } from "./surf-edge";
-import { paintEarthEdges } from "./earth-edge";
+import {
+  type Coast,
+  type DrawLayer,
+  paintPondEdges,
+  partOn,
+} from "./pond-edge";
+import {
+  addSurf,
+  drawShore,
+  paintShore,
+  SURF_FRAMES,
+  type ShorePicture,
+  type SurfChunk,
+} from "./surf-edge";
+import {
+  paintSandDetail,
+  paintStoneDetail,
+  paintTrodden,
+} from "./ground-detail";
+import { isDeck, troddenCells } from "../core/grounddetail";
+import { shoreOf } from "../core/shore";
+import { paintEarthEdges, type TuftOn } from "./earth-edge";
 import { TRACK_RIM, trackPixel, trackRim } from "../core/wintertrack";
 import { EARTH, GRASS, OTHER } from "../core/groundshape";
 import {
@@ -32,6 +51,7 @@ import {
 import { hasGroundArt, isFarmMap, isWildGround } from "../core/farmtypes";
 import {
   earthKindOf,
+  EARTH_SHEETS,
   earthSheetsOf,
   hasWoodsArt,
   waterLookAt,
@@ -182,6 +202,7 @@ interface Bake {
   ground?: HTMLCanvasElement;
   strips: Map<string, HTMLCanvasElement>;
   floor?: FloorField;
+  surf?: readonly SurfChunk[];
 }
 
 /** The kept maps by all their pictures are made from, the least recently visited first. */
@@ -210,7 +231,11 @@ function bakeOf(env: MapArtEnv): Bake {
 
 function trimBakes(): void {
   const size = (b: Bake) =>
-    [b.ground, ...b.strips.values()].reduce(
+    [
+      b.ground,
+      ...b.strips.values(),
+      ...(b.surf ?? []).map((c) => c.frames),
+    ].reduce(
       (n, c) => n + (c ? c.width * c.height : 0),
       (b.floor?.steps.length ?? 0) / 4,
     );
@@ -500,12 +525,13 @@ function paintGround(env: MapArtEnv, baked: boolean): boolean {
     for (const set of Object.values(waterPieces)) set.delete(LILY_VARIANT);
   const wild = isWildGround(env.mapId);
   // Made when first asked for: a kept map never asks.
-  let paintWater: PaintWater | undefined;
+  let water: WildWater | undefined;
   if (wild && waterPieces.water.has("full"))
-    waters.set(env.scene, (ctx, ox, oy) => {
-      paintWater ??= wildWater(env, isGround, sheets, pieces, waterPieces);
-      paintWater(ctx, ox, oy);
+    waters.set(env.scene, () => {
+      water ??= wildWater(env, isGround, sheets, pieces, waterPieces);
+      return water;
     });
+  const bake = bakes.get(env.scene);
   if (!baked)
     paintGroundPixels(env, {
       sheets,
@@ -518,6 +544,9 @@ function paintGround(env: MapArtEnv, baked: boolean): boolean {
       snow,
       wild,
     });
+  const surf = baked ? bake?.surf : waters.get(env.scene)?.().surf;
+  if (surf) addSurf(env, surf);
+  if (bake) bake.surf = surf;
   const seed = seedOf(env.mapId);
   let pads: AmbientSources["pads"] = [];
   let glints: AmbientSources["glints"] = [];
@@ -627,7 +656,28 @@ interface GroundPlan {
 function paintGroundPixels(env: MapArtEnv, plan: GroundPlan): void {
   const { width, height, ts } = env;
   const { sheets, pieces, waterPieces, snow, wild } = plan;
-  const { isGrass, isGround, isPath, isWater } = plan;
+  const { isGrass, isGround, isWater } = plan;
+  const kind = earthKindOf(env.mapId);
+  const own = sheets.earth === glimpseKey(EARTH_SHEETS[kind].earth, env.season);
+  // A path over open sand is trodden sand, not a path laid on it (note 147 E4).
+  const map = wild ? maps.get(env.mapId) : undefined;
+  const isSea = (x: number, y: number) =>
+    map !== undefined && waterLookAt(map, x, y) === "sea";
+  const isEarth = (x: number, y: number) => env.tile(x, y) === TILE.earth;
+  const sandy = kind === "sand" && own;
+  const trodden = sandy
+    ? troddenCells(
+        width,
+        height,
+        (x, y) => plan.isPath(x, y) && !isDeck(x, y, plan.isPath, isSea),
+        isEarth,
+        isGrass,
+      )
+    : undefined;
+  const isTrodden = (x: number, y: number) =>
+    x >= 0 && x < width && trodden?.[y * width + x] === 1;
+  const isPath = (x: number, y: number) =>
+    plan.isPath(x, y) && !isTrodden(x, y);
   const allEarth = placeGround(
     width,
     height,
@@ -705,6 +755,7 @@ function paintGroundPixels(env: MapArtEnv, plan: GroundPlan): void {
   draw(env.ctx, grass, sheets.grass);
   // Note 125 step 2: the field earth's wandering outline where it meets grass (not in
   // winter, where the snow covers both).
+  const tufts: Parameters<TuftOn>[] = [];
   if (!snow) {
     const lawn = placeGround(width, height, () => true, "grass", pieces.grass);
     const on = (seen: (x: number, y: number) => boolean) => (p: PlacedPiece) =>
@@ -715,7 +766,11 @@ function paintGroundPixels(env: MapArtEnv, plan: GroundPlan): void {
       height,
       ts,
       (x, y) =>
-        isGrass(x, y) ? GRASS : env.tile(x, y) === TILE.earth ? EARTH : OTHER,
+        isGrass(x, y)
+          ? GRASS
+          : isEarth(x, y) || isTrodden(x, y)
+            ? EARTH
+            : OTHER,
       seedOf(env.mapId + ":earth"),
       {
         earth: (c, seen) => draw(c, allEarth.filter(on(seen)), sheets.earth),
@@ -723,10 +778,24 @@ function paintGroundPixels(env: MapArtEnv, plan: GroundPlan): void {
           draw(c, allEarth.filter(on(seen)), sheets.earthLip, pieces.earthLip),
         grass: (c, seen) => draw(c, lawn.filter(on(seen)), sheets.grass),
       },
+      sandy
+        ? (side, x, y, tx, ty) => tufts.push([side, x, y, tx, ty])
+        : undefined,
     );
   }
+  if (trodden)
+    paintTrodden(
+      env.ctx,
+      width,
+      height,
+      ts,
+      trodden,
+      isEarth,
+      commonColours(env, sheets.earth + "full", 3).map(rgbOf),
+      seedOf(env.mapId + ":trodden"),
+    );
   if (smooth && wild) {
-    waters.get(env.scene)?.(env.ctx, 0, 0);
+    waters.get(env.scene)?.().paint(env.ctx, 0, 0);
   } else if (smooth) {
     // Open water and unbroken grass over the ponds' neighbourhood, for the outline to
     // pick from; water a tile wider than the pond so the full pieces cover its box.
@@ -781,6 +850,45 @@ function paintGroundPixels(env: MapArtEnv, plan: GroundPlan): void {
   else rimTrack(env.ctx, width * ts, height * ts);
   const blocked = detailBlocked(env);
   const open = (x: number, y: number) => isGrass(x, y) && !blocked(x, y);
+  if (own && kind !== "earth") {
+    const objects = layerOf(env, "objects");
+    const ground = {
+      width,
+      height,
+      ts,
+      mapId: env.mapId,
+      winter: env.season === "winter",
+      open: (x: number, y: number) =>
+        isEarth(x, y) &&
+        !blocked(x, y) &&
+        !(objects && env.tile(x, y, objects)),
+      grass: isGrass,
+      shores: (waters.get(env.scene)?.().shores ?? []).map((s) => s.shore),
+    };
+    const stamps = (family: string) => (name: string) => {
+      const key = glimpseKey(`ground-${family}-spring-`, env.season) + name;
+      const { textures } = env.scene;
+      return textures.exists(key)
+        ? (textures.get(key).getSourceImage() as HTMLCanvasElement)
+        : undefined;
+    };
+    if (kind === "sand") {
+      const dune = stamps("dune");
+      for (const [side, x, y, tx, ty] of tufts) {
+        // Three edge cells in four have a tuft.
+        const pick = Math.floor(env.rand(tx, ty, 81) * 4);
+        const pic = pick < 3 && dune(`edge-${side}${["", "-v2", "-v3"][pick]}`);
+        if (pic && !blocked(tx, ty)) env.ctx.drawImage(pic, x, y);
+      }
+      paintSandDetail(env.ctx, ground, stamps("sand-detail"));
+    } else
+      paintStoneDetail(
+        env.ctx,
+        ground,
+        stamps("stonefloor-detail"),
+        stamps("stonefloor-snow"),
+      );
+  }
   paintLitter(env, open, isPath);
   paintDrifts(env, open);
 }
@@ -793,13 +901,20 @@ type PaintWater = (
 ) => void;
 
 /** The wild map's water painter, by scene: the ground's pass makes it, the margin's uses it. */
-const waters = new WeakMap<Phaser.Scene, PaintWater>();
+const waters = new WeakMap<Phaser.Scene, () => WildWater>();
+
+/** A wild map's water: its painter, and what lies at its sea shores. */
+interface WildWater {
+  paint: PaintWater;
+  shores: readonly ShorePicture[];
+  surf: readonly SurfChunk[];
+}
 
 /**
  * The water of a wild map (note 147 E1), worked out on the map grown by its margin so a
  * river or the sea runs off the map's edge with no bank across it. A lake and a river get
  * the ponds' outline and, in winter, their ice; the sea and the tiles beside it get open
- * water with no bank, then the surf (`paintSurfEdge`). The river's water and the sea's are
+ * water with no bank, then the shore and its surf (`paintShore`). The river's water and the sea's are
  * one outline, so nothing is drawn between them.
  */
 function wildWater(
@@ -808,7 +923,7 @@ function wildWater(
   sheets: Record<GroundSheet, string>,
   pieces: Record<GroundSheet, Set<string>>,
   waterPieces: Record<keyof typeof WATER_SHEETS, Set<string>>,
-): PaintWater {
+): WildWater {
   const { width, height, ts } = env;
   const m = marginOf(env) ?? { left: 0, right: 0, top: 0, bottom: 0 };
   const gw = width + m.left + m.right;
@@ -830,8 +945,14 @@ function wildWater(
         if (flags[ny * gw + nx]) return true;
     return false;
   };
-  const wet = cells((x, y) => env.tile(x, y) === TILE.water);
-  const sea = cells((x, y) => waterLookAt(map, x, y) === "sea");
+  const isPath = (x: number, y: number) => env.tile(x, y) === TILE.path;
+  const isSea = (x: number, y: number) => waterLookAt(map, x, y) === "sea";
+  // The sea runs on under a pier; its cells are put back as they were.
+  const deck = cells((x, y) => isDeck(x, y, isPath, isSea));
+  const wet = cells((x, y) => env.tile(x, y) === TILE.water).map(
+    (v, i) => v || deck[i]!,
+  );
+  const sea = cells(isSea).map((v, i) => v || deck[i]!);
   // Sand runs into the shore's paths, so no grass comes between those and the water.
   const sandy = earthKindOf(env.mapId) === "sand";
   const bare = cells((x, y) => {
@@ -893,7 +1014,26 @@ function wildWater(
   const edge = texturePixels(env, water + "edge-bottom");
   const coast = { ox: 0, oy: 0, sea: at(nearSea) };
   const ice = new Map<PondShape, Uint8Array>();
-  return (ctx, ox, oy) => {
+  const shores = seaShores(env, shapes, {
+    gw,
+    gh,
+    shift,
+    layer,
+    sheets,
+    pieces,
+    sea: at(sea),
+    wet: at(wet),
+    grass: at(lawn),
+    deck: at(deck),
+  });
+  const decks = deck.flatMap((d, i) =>
+    d ? [[(i % gw) - m.left, Math.floor(i / gw) - m.top] as const] : [],
+  );
+  const paint: PaintWater = (ctx, ox, oy) => {
+    const kept = decks.map(
+      ([x, y]) =>
+        [ctx.getImageData(x * ts + ox, y * ts + oy, ts, ts), x, y] as const,
+    );
     const where = { ...coast, ox, oy };
     paintPondEdges(
       ctx,
@@ -907,8 +1047,75 @@ function wildWater(
     );
     if (env.season === "winter")
       paintPondIce(ctx, shapes, edge, seedOf(env.mapId), where, ice);
-    if (sea.includes(true)) paintSurfEdge(ctx, ts, shapes, edge, where);
+    for (const s of shores) drawShore(ctx, s, ox, oy);
+    for (const [img, x, y] of kept)
+      ctx.putImageData(img, x * ts + ox, y * ts + oy);
   };
+  return { paint, shores, surf: shores.flatMap((s) => s.chunks) };
+}
+
+/** The sea shores of a wild map's water, painted; none when the sheets are missing. */
+function seaShores(
+  env: MapArtEnv,
+  shapes: readonly PondShape[],
+  on: {
+    gw: number;
+    gh: number;
+    shift: (p: PlacedPiece) => PlacedPiece;
+    layer: (placed: readonly PlacedPiece[], prefix: string) => DrawLayer;
+    sheets: Record<GroundSheet, string>;
+    pieces: Record<GroundSheet, Set<string>>;
+    sea: (x: number, y: number) => boolean;
+    wet: (x: number, y: number) => boolean;
+    grass: (x: number, y: number) => boolean;
+    deck: (x: number, y: number) => boolean;
+  },
+): ShorePicture[] {
+  const key = (name: string) => glimpseKey(name, env.season);
+  const strip = key("ground-shore-spring-");
+  const names = [
+    "shallows",
+    ...Array.from({ length: SURF_FRAMES }, (_, f) => `surf-${f}`),
+  ];
+  const ready = [
+    ...names.map((n) => strip + n),
+    ...["sea", "seadeep"].map((n) => key(`ground-${n}-spring-`) + "full"),
+    key("ground-sea-detail-spring-") + "swell-a",
+  ].every((k) => env.scene.textures.exists(k));
+  if (!ready) return [];
+  const { gw, gh, shift, layer, sheets, pieces } = on;
+  const fill = (prefix: string, cells: ReadonlySet<string>, salt: string) =>
+    layer(placeGround(gw, gh, () => true, salt, cells).map(shift), prefix);
+  const [shallows, ...surf] = names.map((n) => texturePixels(env, strip + n));
+  const seaOf = (name: string) => {
+    const prefix = key(`ground-${name}-spring-`);
+    return fill(prefix, sheetPieces(env, prefix), "sea");
+  };
+  return shapes.flatMap((shape) => {
+    const shore = shoreOf(shape, env.ts, {
+      sea: on.sea,
+      river: (x, y) => on.wet(x, y) && !on.sea(x, y),
+    });
+    if (!shore) return [];
+    return paintShore(
+      shore,
+      env.ts,
+      {
+        deep: seaOf("seadeep"),
+        shallow: seaOf("sea"),
+        sand: fill(sheets.earth, pieces.earth, "earth"),
+        sandLip: fill(sheets.earthLip, pieces.earthLip, "earth"),
+        shallows: shallows!,
+        surf,
+        swell: (n) =>
+          env.scene.textures
+            .get(key("ground-sea-detail-spring-") + n)
+            .getSourceImage() as HTMLCanvasElement,
+      },
+      on,
+      env.mapId,
+    );
+  });
 }
 
 /** The zone ramp's steps (base, one step down, one step up), one pixel row each. */
@@ -977,6 +1184,12 @@ function commonColours(env: MapArtEnv, key: string, n: number): string[] {
     .sort((a, b) => b[1] - a[1])
     .slice(0, n)
     .map(([c]) => "#" + c.toString(16).padStart(6, "0"));
+}
+
+/** "#rrggbb" as its three numbers. */
+function rgbOf(hex: string): [number, number, number] {
+  const n = parseInt(hex.slice(1), 16);
+  return [n >> 16, (n >> 8) & 255, n & 255];
 }
 
 /**
@@ -1461,10 +1674,20 @@ function meadowMapOf(
   const object = (x: number, y: number) =>
     objects ? env.tile(x, y, objects) : 0;
   const blocked = detailBlocked(env);
+  // The sand rim between a lawn and the sea bears no meadow (note 147 E4).
+  const map = isWildGround(env.mapId) ? maps.get(env.mapId) : undefined;
+  const bySea = (x: number, y: number) => {
+    if (!map) return false;
+    for (let dy = -1; dy <= 1; dy++)
+      for (let dx = -1; dx <= 1; dx++)
+        if (waterLookAt(map, x + dx, y + dy) === "sea") return true;
+    return false;
+  };
   return {
     width: env.width,
     height: env.height,
-    grass: (x, y) => isGrass(x, y) && object(x, y) === 0 && !blocked(x, y),
+    grass: (x, y) =>
+      isGrass(x, y) && object(x, y) === 0 && !blocked(x, y) && !bySea(x, y),
     edge: (x, y) => {
       const id = object(x, y);
       return id === TILE.tree || id === TILE.wall;
@@ -1628,7 +1851,9 @@ function paintMargin(env: MapArtEnv, floor: FloorField, m: Margin): void {
         );
     if (paths.length > 0 && env.season === "winter") rimTrack(ctx, w, h);
     // A wild map's river or sea runs on past the edge.
-    waters.get(scene)?.(ctx, -x0 * ts, -y0 * ts);
+    waters
+      .get(scene)?.()
+      .paint(ctx, -x0 * ts, -y0 * ts);
     // The woods floor on the margin's own pixels (the map's are shaded on the map canvas).
     shadeWoodsFloor(
       ctx,
