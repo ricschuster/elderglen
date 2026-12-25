@@ -9,9 +9,10 @@ import {
   withRoom,
 } from "../src/core/backups";
 import { pack, unpack } from "../src/core/pack";
-import { newGame, serialize } from "../src/core/save";
+import { deserialize, newGame, serialize } from "../src/core/save";
 import {
   copySlot,
+  describeSave,
   freeSlot,
   lastSaved,
   putImport,
@@ -245,5 +246,22 @@ describe("save manager", () => {
     expect(readBackup(kv, 1, b!.id)).toBeUndefined();
     kv.set("elderglen-backups-slot-1", "{oops");
     expect(listBackups(kv, 1)).toEqual([]);
+  });
+});
+
+describe("time played", () => {
+  it("is kept in the save in whole seconds and shown on the card", () => {
+    const g = newGame();
+    expect(describeSave(g).played).toBeUndefined();
+    g.playedMs = 3_900_500;
+    const back = deserialize(serialize(g))!;
+    expect(back.playedMs).toBe(3_900_000);
+    expect(describeSave(back).played).toBe("1h 5m");
+  });
+
+  it("is absent in an older save, which still loads", () => {
+    const raw = JSON.parse(serialize(newGame())) as Record<string, unknown>;
+    expect("playedSeconds" in raw).toBe(false);
+    expect(deserialize(JSON.stringify(raw))!.playedMs).toBeUndefined();
   });
 });

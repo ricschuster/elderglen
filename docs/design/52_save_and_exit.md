@@ -486,7 +486,7 @@ optional `by` (absent means p1).
   `core/savemanager.ts` and `core/backups.ts`). It replaces the Options Export and Import row, the title's
   Delete button, and the "first empty slot, no pick, no replace" import of 2026-11-17.
 - A card per save: farmer, farm, date, money, last saved, "Playing now" (in a game) or "Last played"
-  (title). Time played is not stored, so it is not shown. A guest does not get the screen.
+  (title). Time played is real time in the game, menus included; an older save starts to count when next played. A guest does not get the screen.
 - Actions: Play (title only), Copy to a free slot, Save to file
   (`elderglen-<farm>-<season>-<day>-year-<y>.json`), Backups, Delete, and Load from file (shows the file,
   then a free slot or Replace with a check naming both). The save being played cannot be deleted, replaced

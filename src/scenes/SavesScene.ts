@@ -298,6 +298,8 @@ export class SavesScene extends Phaser.Scene {
       this.face(g, 90, y + 102, `${slot}`, 2.75);
       this.text(x, y + 8, `${d.farmer}, ${d.farm}`);
       this.text(x, y + 30, `${d.date}, ${gold(d.money)}`);
+      if (d.played)
+        this.text(x + 300, y + 8, `Played ${d.played}`, INK.inkSoft);
       const at = when(lastSaved(slotStores(browserKv, slot)));
       this.text(
         x + 300,
@@ -619,6 +621,7 @@ export class SavesScene extends Phaser.Scene {
     this.face(game, 90, 222, "file", 2.75);
     this.text(148, 140, `${d.farmer}, ${d.farm}`);
     this.text(148, 170, `${d.date}, ${gold(d.money)}`);
+    if (d.played) this.text(448, 140, `Played ${d.played}`, INK.inkSoft);
     if (parsed.droppedResume)
       this.text(
         148,

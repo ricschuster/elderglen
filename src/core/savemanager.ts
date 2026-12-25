@@ -27,6 +27,15 @@ export interface SaveCard {
   /** "spring 3, year 1". */
   date: string;
   money: number;
+  /** "12h 5m", or undefined for a save from before play time was counted. */
+  played?: string;
+}
+
+/** Play time in hours and minutes. */
+export function playedText(ms: number): string {
+  const minutes = Math.floor(ms / 60_000);
+  const h = Math.floor(minutes / 60);
+  return h > 0 ? `${h}h ${minutes % 60}m` : `${minutes}m`;
 }
 
 export function farmTitle(g: GameState): string {
@@ -41,6 +50,7 @@ export function describeSave(g: GameState): SaveCard {
     farm: farmTitle(g),
     date: `${season} ${dayOfSeason}, year ${year}`,
     money: g.money,
+    ...(g.playedMs ? { played: playedText(g.playedMs) } : {}),
   };
 }
 
