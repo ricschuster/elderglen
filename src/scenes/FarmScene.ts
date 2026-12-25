@@ -1152,10 +1152,14 @@ export class FarmScene extends Phaser.Scene {
     this.guestLit = [];
     this.watchBombs();
     this.events.once("shutdown", () => detonateAll(this, true));
-    // Play time (note 52) counts under menus too, so it hangs on the game's own step. A stalled or
-    // hidden page adds a second at most.
-    const played = (_: number, delta: number) => {
-      this.state.playedMs = (this.state.playedMs ?? 0) + Math.min(delta, 1000);
+    // Play time (note 52) counts under menus too, so it hangs on the game's own step. Read from the
+    // clock, since Phaser smooths its delta on slow frames. A hidden page adds a second at most.
+    let last = performance.now();
+    const played = () => {
+      const now = performance.now();
+      this.state.playedMs =
+        (this.state.playedMs ?? 0) + Math.min(now - last, 1000);
+      last = now;
     };
     this.game.events.on(Phaser.Core.Events.STEP, played);
     this.events.once("shutdown", () =>
