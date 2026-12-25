@@ -268,4 +268,3 @@ weather, the day's luck, a tip, and a recipe. Rows work by mouse, touch, arrows 
 - **Recipe**: a neighbour shares one dish on Sunday, repeated on Wednesday. Opening the page
   teaches it (world flag `glass:<dish>`, the farm's for all players). Ten dishes that were learned
   by skill level only until now, then the list starts over. No heart, quest or festival recipes.
-

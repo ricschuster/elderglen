@@ -1183,4 +1183,3 @@ Built numbers (`src/core/clock.ts`), all placeholders:
 are 3, 6, 10, 6 and 3, so the average is unchanged. Change per step: rare fish weight 10%, ladder
 chance 8%, each creature drop chance 8%. A chance that a very good day would push past 1 is left
 alone. The market lantern's rare fish lift multiplies on top.
-
