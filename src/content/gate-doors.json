@@ -1,0 +1,37 @@
+{
+  "_note": "The drawn door of each gated room (note 146 G6), keyed like gates.json: map id, then the slug in the gate property. `look` is the picture in the int-door sheets (art-source/interiors/doors). `swing` is for side doors: the way the leaf opens, into the room it closes.",
+  "general-store": {
+    "parents": { "look": "front-brimmer" },
+    "child": { "look": "side-oak", "swing": "west" }
+  },
+  "inn": {
+    "parents": { "look": "front-brimmer" },
+    "child": { "look": "side-oak", "swing": "east" },
+    "courier": { "look": "side-oak", "swing": "east" }
+  },
+  "sawmill": {
+    "parents": { "look": "side-oak", "swing": "west" },
+    "child": { "look": "side-oak", "swing": "east" }
+  },
+  "burrow-gardener": { "gardener": { "look": "side-oak", "swing": "west" } },
+  "burrow-retired": {
+    "couple": { "look": "side-oak", "swing": "west" },
+    "grandchild": { "look": "side-oak", "swing": "east" }
+  },
+  "burrow-young": {
+    "young-a": { "look": "side-oak", "swing": "west" },
+    "young-b": { "look": "side-oak", "swing": "east" }
+  },
+  "fisher-hut": { "fisher-loft": { "look": "hatch" } },
+  "forge": { "korvi": { "look": "front-dwarf" } },
+  "forest-farmstead": { "keeper": { "look": "side-oak", "swing": "west" } },
+  "hatter": {
+    "cordelia": { "look": "side-oak", "swing": "west" },
+    "barnaby": { "look": "front-brimmer" }
+  },
+  "healer": { "healer": { "look": "side-elf", "swing": "east" } },
+  "hermit-tower": { "hermit": { "look": "front-wizard" } },
+  "library": { "librarian": { "look": "side-dwarf", "swing": "east" } },
+  "outpost-rooms": { "steward": { "look": "side-oak", "swing": "east" } },
+  "smithy": { "smith": { "look": "side-oak", "swing": "west" } }
+}

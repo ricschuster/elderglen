@@ -407,8 +407,7 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
     Korvi's head, a larger hammer on the anvil.
   - **New:** `first-hammer` 16x32 (hung), Korvi's first hammer on a red cord over her shelf. A proposal: no note
     names a personal thing of hers, only that she is generous with fire (note 90) and shows an alloy (note 62).
-  - **Open:** the game draws no leaf on any gated doorway: `gateShut` only blocks the step and gives the line.
-    So this opening looks the same shut and open, as the library's does.
+  - **Closed by note 146 G6:** every gated doorway has a drawn door now (note 86, build work 2).
 - **F1, people among the furniture (2026-12-21):** drawing faults of every furnished interior; no map,
   collision, placement or art changed.
   - **Depth:** the standing built-ins of a room plan are images sorted by their foot row, so people
@@ -502,7 +501,7 @@ look in game, with a human and a Brimmer in the picture and an approved room bes
   - **Judgement calls:** round windows only in the study and the bedroom, as the outside shows none on the ground floor.
     The perch holds a nest and a seed cup but no bird (living animals are sprites). The covering takes the place of the
     plan's bedroom rug. The name tags of the counter and the stand hide, as F1 does.
-  - **Open:** the gate to the bedroom shows no leaf, as in the forge. Where the curve cuts a tile, feet can stand up to
+  - **Open:** (the bedroom gate has its door since note 146 G6.) Where the curve cuts a tile, feet can stand up to
     5 px over the wall's foot or stop up to 10 px short of it.
 - **N4c, the hermit's tower, review and hand draw round (2026-12-22):** by someone who did not draw it; map,
   collision, spots and `stage` layer unchanged. The player was walked against every curved edge in the game.

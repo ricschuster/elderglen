@@ -980,8 +980,10 @@ Final art waits for M3d (ADR 0012).
    the maps are the source (ADR 0014), and `tests/interior-reach.test.ts` checks every door is
    one walkable tile.
    The pilot is built with `scripts/interiors/tmj-to-map.mjs <id>`, which the later maps reuse.
-   Gates are data only for now: a `gate` object (`friendship:<name>:2`) over the door tiles,
-   left walkable, because nothing in `src/` reads a friendship gate yet.
+   A `gate` object (`friendship:<name>:2`) covers the door tiles; `src/core/gates.ts` reads it.
+   **Every gate has a drawn door since 2026-12-25 (note 146 G6):** shut until this player has the hearts, then it
+   swings open as they step up and shuts behind them; residents and other players always open it to walk through.
+   Pictures per gate in `src/content/gate-doors.json`, drawn in `art-source/interiors/doors/`.
 5. **Fold the generator into the build** if the layout page (step 5) wants to read `plans.py`
    rather than the `.tmj` files. Until then the `.tmj` files are the hand off.
 
