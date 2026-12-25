@@ -46,7 +46,7 @@ Valley will enjoy it.
 | Step | What | State |
 | --- | --- | --- |
 | E1 | Ground painter on all outdoor maps, ground kinds, edge woods and margins | |
-| A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | |
+| A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | built 2026-12-25 |
 | A2 | Sand, stone floor and surf sheets | drawn, not yet wired in |
 | E2 | Cliff pass and scenery markers | |
 | A3 | Forest and Secret Woods scenery | |
@@ -88,3 +88,10 @@ Each package adds one short entry here: what was built, its review images, and w
 - **Palette:** new `home-shore` variants, no new entries (four are left of 256).
 - **Review images:** `art-source/build/review/wild/a2-*.png` and `a2-surf.gif`, from `scripts/art/mock_wild_ground.py`.
 - **Left:** wiring into the game (engine work); the marsh mud has only been seen as a flat field, not beside its lake.
+
+**A1, the cliff picture set (2026-12-25).** Two families in the farm cliff's rock, brown with a grass lip and grey with a broken
+stone lip, in all four seasons with their own snow: faces in three heights (2, 3 and 5 rows; the tall one has a ledge), outer and
+inner corners, two wide pieces, a piece where brown turns to grey, rims for the sides and the back, bare rock tops and loose marks.
+Names, sizes and placing rules: `src/core/wildcliff.ts`. Sources: `art-source/cliffs/` (the PNGs are the source; the seed is frozen,
+the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cliffs.py` writes
+`art-source/build/review/wild/a1-<season>.png` and `-3x.png`. Left for E2: the placement in the game.

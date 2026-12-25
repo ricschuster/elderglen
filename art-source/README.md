@@ -115,6 +115,9 @@ sign board (0, 0, 24, 32), bench (24, 0, 32, 32), ore crate (56, 0, 24, 32). See
 anchor (40, 95), lot x 66 to 70, y 7 to 10, door (68, 10)): the old dwarf portal in the cliff,
 rail leaving to the lower left. Seeded by `objects/mine-mouth-seed.py`. Both seeds have
 `FROZEN = False` until the shape pass sets it; review sheets from `scripts/art/review_o2.py`.
+Note 147 A1 adds the wild maps' cliffs in `cliffs/`: `faces`, `faces-grey`, `tiles` and `tiles-grey` (each with a `-winter`
+sibling) are contact sheets, cut by the boxes in `wildcliff.json` at export; stone with meadow lips and leaf moss. Edit the PNGs;
+`wildcliff-seed.py` is frozen and `wildcliff-hand.py` holds the shape pass. Placing rules: `src/core/wildcliff.ts`.
 Note 146 G27 adds the ancestors' shrine, `objects/shrine-*.png`: `shrine-stone` (26 by 38, states plain, `-note`,
 `-open`, `-ore`), `shrine-stand-1` to `-4` (16 by 26, `-lit`), `shrine-flame-0` to `-3` (9 by 10) and `shrine-ring` (90 by 58, flat),
 all but the flame with a `-winter` sibling. Drawn by `objects/shrine-seed.py`, exported by `scripts/art/export_shrine.py`, review
