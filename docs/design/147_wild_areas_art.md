@@ -47,7 +47,7 @@ Valley will enjoy it.
 | --- | --- | --- |
 | E1 | Ground painter on all outdoor maps, ground kinds, edge woods and margins | |
 | A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | |
-| A2 | Sand, stone floor and surf sheets | |
+| A2 | Sand, stone floor and surf sheets | drawn, not yet wired in |
 | E2 | Cliff pass and scenery markers | |
 | A3 | Forest and Secret Woods scenery | |
 | A4 | Mountain, Quarry and cove scenery, waterfall | |
@@ -73,3 +73,18 @@ Up to three agents share this folder and branch, so:
 ## Built
 
 Each package adds one short entry here: what was built, its review images, and what is left.
+
+### A2: sand, stone floor, sea and surf sheets (2026-12-25)
+
+- **Sheets** in `art/ground/`, one per season, keys `ground-<name>-<season>-<piece>`: `sand`, `stonefloor`, `sea` (the shallows),
+  `seadeep`, `mud`, `dune` (dune grass over the grass pieces' own edges) and `surf-0` to `surf-3`; lips for sand, stone floor
+  and mud; loose stamps `sand-detail`, `stonefloor-detail`, `mud-detail`, `sea-detail`, and `stonefloor-snow` (winter only);
+  `rockpool` a to c.
+- **Smooth shore:** `ground-shore-<season>-shallows` and `-surf-0` to `-3` are strips 64 px along the shore (periodic) by 40
+  across it. Row 8 is the first sea pixel, rows 0 to 7 are land. Pick the row by distance to the smoothed outline and the column
+  by place along it.
+- **Order:** sand, stamps, path, grass with its lip, dune, `seadeep` inside the outline, swells, shallows, then one surf frame
+  (about 320 ms each). Surf belongs only where the sea meets sand.
+- **Palette:** new `home-shore` variants, no new entries (four are left of 256).
+- **Review images:** `art-source/build/review/wild/a2-*.png` and `a2-surf.gif`, from `scripts/art/mock_wild_ground.py`.
+- **Left:** wiring into the game (engine work); the marsh mud has only been seen as a flat field, not beside its lake.
