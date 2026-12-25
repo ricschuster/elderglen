@@ -72,12 +72,14 @@ Up to three agents share this folder and branch, so:
 
 ## Coordinator's state (2026-12-25, afternoon)
 
-- **Running:** M1 (Forest map and `scripts/maps/reshape-lib.mjs`), E4 (map entry speed, then surf, ground stamps and lamp
-  lights), A5 (shore and marsh, with the winter ferns and bushes redrawn).
-- **Before the Forest pull request:** `layoutRev` set on `forest.json` (E3 is in); E4's speed part in (Forest first visit 3.1 s, was
-  0.3 s); Hearthwell's festival days compared with `main` (their collision layers are no longer drawn); an independent reviewer; the
-  full suite, the build and the playtests.
-- **Next, in order:** A6 festival props with hedge and green; then the maps M2 on, F1 and R.
+- **Running:** M1 follow-up (birch grove off the fair ground and irregular, calmer cliff lines, jetty path), E4 (speed and surf
+  committed; now the main roads as smooth earth with trodden snow in winter), A6a (Seedswap Fair and Frostday art with the ice).
+  If a session ends, look at `git status` for their unfinished files and give each package to a new agent.
+- **Before the Forest pull request:** those three; then the ice and festival props wired into the renderer and `forest.json`;
+  speed measured again (first visit was 3.1 s, before the art 0.3 s); Hearthwell's festival days compared with `main` (their
+  collision layers are no longer drawn); an independent reviewer; the full suite, the build and the playtests.
+- **Next, in order:** A6b (Beach lamps, green, hedge maze); then the maps M2 on, F1 and R. `marsh-alder` (A5) is weak: redraw it or
+  leave it out of the delta map.
 - **For M6 (Secret Woods map):** the spirit's stone stays at the map's marker (24, 13); the (9, 15) of note 73 is the older plan.
   The engine still needs the sun shafts and the `glowcaps` and `spirit-stone` swaps (A3b entry).
 - **To fix on the way:** small winter bushes, ferns and the bramble vanish or look messy on snow; the shadow strip west of the
