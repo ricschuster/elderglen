@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { DEBUG_TOOLS } from "./core/debugtools";
 import { DialogueScene } from "./scenes/DialogueScene";
 import { BedScene } from "./scenes/BedScene";
+import { MendScene } from "./scenes/MendScene";
 import { BootScene } from "./scenes/BootScene";
 import { BinScene } from "./scenes/BinScene";
 import { EndScene } from "./scenes/EndScene";
@@ -156,6 +157,7 @@ void loadUiFont().then(() => {
       ReportScene,
       BinScene,
       BedScene,
+      MendScene,
       RingScene,
       GlassScene,
       PackOfferScene,

@@ -121,7 +121,7 @@ import { festivalHolds } from "../core/festivalroutes";
 import { marketHolds, stallOf } from "../core/nightmarket";
 import { holdsOf } from "../core/worldflags";
 import { gateShutLine, parseGate } from "../core/gates";
-import { mendTideBridge, TIDE_BRIDGE_WOOD } from "../core/tidebridge";
+import { mendTideBridge } from "../core/tidebridge";
 import { HERMIT_LINE } from "../core/forestfolk";
 import { hermitStock } from "../core/elderfruit";
 import { STONEKEEPER_LINE } from "../core/smith";
@@ -610,8 +610,6 @@ export class FarmScene extends Phaser.Scene {
   };
   /** True while the Hat Parade script holds the farmer in the line (input off, note 82). */
   marching = false;
-  /** True after the first Action press on the ruined footbridge, which asks first. */
-  private mendAsked = false;
   hud!: Hud;
   uiCamera!: Phaser.Cameras.Scene2D.Camera;
   /** The placeholder map labels and the world x each is centred on. */
@@ -1444,6 +1442,7 @@ export class FarmScene extends Phaser.Scene {
       _sys: unknown,
       data?: {
         sleep?: boolean;
+        mend?: boolean;
         goto?: { map: string; entry: string; at?: { x: number; y: number } };
       },
     ) => {
@@ -1456,6 +1455,7 @@ export class FarmScene extends Phaser.Scene {
         return this.applyWake(w);
       }
       if (data?.sleep) return this.goToSleep();
+      if (data?.mend) return this.mendBridge();
       if (data?.goto)
         return this.travel(data.goto.map, data.goto.entry, data.goto.at);
       // Slept or passed out away from the farm: the night put the farm's world
@@ -3751,8 +3751,6 @@ export class FarmScene extends Phaser.Scene {
       return this.render();
     }
     if (onLaunchLine(this, front)) return launchLanternAt(this);
-    if (this.map.serviceAt(front.x, front.y)?.kind !== "tide-bridge")
-      this.mendAsked = false;
     const intent = resolveAction(
       this.state,
       LOCAL_PLAYER,
@@ -3832,7 +3830,7 @@ export class FarmScene extends Phaser.Scene {
       case "shrine":
         return this.shrineAction();
       case "mend-bridge":
-        return this.mendBridge();
+        return this.open("mend");
       case "treasure":
         return this.openTreasure();
       case "stonekeeper":
@@ -3865,28 +3863,11 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /**
-   * The ruined tide pool footbridge asks first, as a purchase does: the first
-   * press says what it costs, the second hands in the wood. Mending reloads the
+   * The player said yes at the ruined tide pool footbridge. Mending reloads the
    * map, since the way through is a collision layer read at load (note 75).
    */
   private mendBridge(): void {
-    if (!this.mendAsked) {
-      this.mendAsked = true;
-      this.tell(
-        `The footbridge is broken. Press Action again to mend it for ${TIDE_BRIDGE_WOOD} wood.`,
-      );
-      return this.render();
-    }
-    this.mendAsked = false;
-    const result = mendTideBridge(this.state);
-    if (!result.ok) {
-      this.tell(
-        result.reason === "not enough wood"
-          ? `Mending the footbridge takes ${TIDE_BRIDGE_WOOD} wood.`
-          : "The footbridge is already mended.",
-      );
-      return this.render();
-    }
+    if (!mendTideBridge(this.state).ok) return;
     this.saveResume();
     this.travel(this.mapId, "at_bridge");
   }
