@@ -1206,36 +1206,6 @@ def seed_packets():
     print(f"wrote {len(ids)} seed packets into art/items/items-seeds.png")
 
 
-def main():
-    global SEASON
-    for SEASON, variant in SEASONS:
-        export(px.variant_palette(variant))
-    people()
-    pets()
-    animals()
-    creatures()
-    crop_art()
-    tool_icons()
-    materials_icons()
-    dishes_icons()
-    minerals_icons()
-    artisan_icons()
-    forage_icons()
-    forage_goods_icons()
-    fish_icons()
-    fish_goods_icons()
-    roe_icons()
-    seed_packets()
-    ui_art()
-
-
-def export(pal):
-    rules = px.load_rules()
-    objects("trees", "trees-spring", TREES, pal)
-    tree_parts(pal)
-    young = []
-    for key, src in YOUNG:
-        h, w = px.read_indexed(source(src)).shape
 # The wild ground sheets (note 147 A2, art-source/terrain/wild/), exported on the season's
 # `home-shore` palette, where sand, sea, grit, mud and dune grass have their colours:
 #   ground-<name>-<season>-<piece>          sand, stonefloor, sea, seadeep, mud, dune (the last
@@ -1298,6 +1268,36 @@ def wild_grounds():
     objects("ground", "ground-rockpool-spring", rockpools, pal)
 
 
+def main():
+    global SEASON
+    for SEASON, variant in SEASONS:
+        export(px.variant_palette(variant))
+    people()
+    pets()
+    animals()
+    creatures()
+    crop_art()
+    tool_icons()
+    materials_icons()
+    dishes_icons()
+    minerals_icons()
+    artisan_icons()
+    forage_icons()
+    forage_goods_icons()
+    fish_icons()
+    fish_goods_icons()
+    roe_icons()
+    seed_packets()
+    ui_art()
+
+
+def export(pal):
+    rules = px.load_rules()
+    objects("trees", "trees-spring", TREES, pal)
+    tree_parts(pal)
+    young = []
+    for key, src in YOUNG:
+        h, w = px.read_indexed(source(src)).shape
         young.append((key, src, (w // 2, h - 1)))
     objects("trees", "young-spring", young, pal)
     objects("trees", "fruit-trees-spring", FRUIT_TREES, pal, shared=FRUIT_SHARED,
@@ -1354,8 +1354,8 @@ def wild_grounds():
     meadow(rules, pal)
     if SEASON == "fall":
         litter(pal)
+    wild_grounds()
 
 
 if __name__ == "__main__":
     main()
-    wild_grounds()
