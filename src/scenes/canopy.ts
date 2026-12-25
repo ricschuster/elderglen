@@ -4,6 +4,9 @@ import {
   canopyRect,
   type CanopyRect,
   canopyTiles,
+  COVER_END,
+  COVER_START,
+  coverShare,
   fadedTone,
 } from "../core/treeart";
 import { tileKey } from "../core/tilekey";
@@ -28,12 +31,51 @@ function setAlphaAll(c: Canopy, alpha: number): void {
 interface Canopy {
   image: Phaser.GameObjects.Image;
   rect: CanopyRect;
-  /** Faded on its own by its alpha and only when the feet are inside it (the cottage). */
+  /** Faded on its own by its alpha, and only while its opaque pixels hide the body (the buildings). */
   alone: boolean;
   /** The foot shadow under it, faded with it. */
   shadow?: Phaser.GameObjects.Image;
   /** Pictures drawn on it that take its alpha when it fades alone (the cottage's tier overlays). */
   followers?: Phaser.GameObjects.Image[];
+}
+
+/** Which pixels of a picture are opaque, by texture key (note 146 G11). */
+const solids = new WeakMap<
+  Phaser.Textures.Texture,
+  (x: number, y: number) => boolean
+>();
+
+/** The opaque test of an image's picture, read from its pixels once. Without pixels all of it counts. */
+function solidOf(
+  image: Phaser.GameObjects.Image,
+): (x: number, y: number) => boolean {
+  const texture = image.texture;
+  const known = solids.get(texture);
+  if (known) return known;
+  const f = image.frame;
+  const w = f.cutWidth;
+  const h = f.cutHeight;
+  const inside = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h;
+  let test = inside;
+  const src = texture.getSourceImage();
+  const ctx = document.createElement("canvas").getContext("2d", {
+    willReadFrequently: true,
+  });
+  if (
+    ctx &&
+    (src instanceof HTMLCanvasElement || src instanceof HTMLImageElement)
+  ) {
+    ctx.canvas.width = w;
+    ctx.canvas.height = h;
+    ctx.drawImage(src, f.cutX, f.cutY, w, h, 0, 0, w, h);
+    const px = ctx.getImageData(0, 0, w, h).data;
+    const solid = new Uint8Array(w * h);
+    for (let i = 0; i < solid.length; i++)
+      solid[i] = px[i * 4 + 3]! > 127 ? 1 : 0;
+    test = (x, y) => inside(x, y) && solid[y * w + x] === 1;
+  }
+  solids.set(texture, test);
+  return test;
 }
 
 /**
@@ -215,7 +257,8 @@ export class FadeLayer {
  * decision 4). Each canopy is listed under every tile its area touches, so a frame
  * looks up only the canopies over the tiles under the player, not every tree on the
  * map. The faded trees go to a shared `FadeLayer`, which draws them as one picture;
- * a canopy added `alone` (the cottage) keeps fading by its own alpha.
+ * a canopy added `alone` (a building) keeps fading by its own alpha, and only while its
+ * drawn pixels, not its rectangle, hide the farmer (note 146 G11).
  */
 export class CanopyFade {
   private byTile = new Map<string, Canopy[]>();
@@ -263,6 +306,19 @@ export class CanopyFade {
     }
   }
 
+  /** Whether a building's opaque pixels hide enough of the farmer at (`x`, `y`) to fade it. */
+  private hides(c: Canopy, x: number, y: number): boolean {
+    const { image } = c;
+    const share = coverShare(
+      solidOf(image),
+      image.x - image.width * image.originX,
+      image.y - image.height * image.originY,
+      x,
+      y,
+    );
+    return share >= (this.faded.has(c) ? COVER_END : COVER_START);
+  }
+
   /** Fade the canopies that cover the feet at (`x`, `y`) and restore the rest. */
   update(x: number, y: number, tileSize: number): void {
     const ty = Math.floor(y / tileSize);
@@ -271,7 +327,10 @@ export class CanopyFade {
       for (const c of this.byTile.get(
         tileKey(Math.floor((x + dx) / tileSize), ty),
       ) ?? [])
-        if (behindCanopy(c.rect, x, y, c.alone ? 0 : FIGURE_HALF_WIDTH))
+        if (
+          behindCanopy(c.rect, x, y, FIGURE_HALF_WIDTH) &&
+          (!c.alone || this.hides(c, x, y))
+        )
           now.add(c);
     let changed = now.size !== this.faded.size;
     for (const c of this.faded)

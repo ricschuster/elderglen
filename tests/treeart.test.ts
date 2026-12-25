@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   behindCanopy,
+  COVER_END,
+  COVER_START,
+  coverShare,
   canopyRect,
   canopyTiles,
   FADE_TONE,
@@ -132,5 +135,23 @@ describe("faded canopy tone (note 119 step 10)", () => {
   });
   it("keeps the order of light and dark", () => {
     expect(fadedTone(60, 90, 50)[1]).toBeLessThan(fadedTone(120, 160, 90)[1]);
+  });
+});
+
+describe("a building fades only where it is drawn (note 146 G11)", () => {
+  // A 40 by 40 gable: opaque inside the triangle, clear in the two top corners.
+  const gable = (x: number, y: number) =>
+    x >= 0 && y >= 0 && x < 40 && y < 40 && Math.abs(x - 20) <= y / 2;
+
+  it("counts opaque pixels over the body, not the rectangle", () => {
+    expect(coverShare(gable, 0, 0, 20, 34)).toBeGreaterThan(COVER_START);
+    expect(coverShare(gable, 0, 0, 3, 28)).toBeLessThan(COVER_END);
+    expect(coverShare(gable, 100, 0, 20, 34)).toBe(0);
+  });
+
+  it("is 1 behind a solid wall and 0 above it", () => {
+    const wall = (x: number, y: number) => x >= 0 && y >= 0 && x < 60 && y < 60;
+    expect(coverShare(wall, 0, 0, 30, 50)).toBe(1);
+    expect(coverShare(wall, 0, 0, 30, 0)).toBe(0);
   });
 });
