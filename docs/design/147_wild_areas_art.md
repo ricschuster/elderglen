@@ -72,3 +72,4 @@ Up to three agents share this folder and branch, so:
 
 ## Built
 
+Each package adds one short entry here: what was built, its review images, and what is left.
