@@ -121,12 +121,12 @@ still load.
 | `items/items-tools` | 16 by 16 | 51 | tool tiers, tappers, rods, baits, lures, slings |
 | `items/items-fish` | 16 by 16 | 194 | fish, roe, shells, jellies |
 | `items/items-forage` | 16 by 16 | 7 | `icon-good-*` forage goods |
-| `items/items-minerals` | 16 by 16 | 69 | ores, bars, gems, geodes |
+| `items/items-minerals` | 16 by 16 | 70 | ores, bars, gems, geodes |
 | `items/items-artifacts` | 16 by 16 | 42 | `icon-<artifact>` |
-| `items/items-dishes` | 16 by 16 | 30 | cooked dishes, elixirs |
+| `items/items-dishes` | 16 by 16 | 62 | cooked dishes, elixirs |
 | `items/items-artisan` | 16 by 16 | 43 | `icon-artisan-*` goods |
 | `items/items-wear` | 16 by 16 | 112 | rings, forged combos, boots |
-| `items/items-materials` | 16 by 16 | 24 | wood, fibre, fertilizers, hay, wax |
+| `items/items-materials` | 16 by 16 | 25 | wood, fibre, fertilizers, hay, wax, garden pot |
 | `items/items-misc` | 16 by 16 | 23 | the rest |
 | `crops/crops-stages` | 16 by 16 | 108 | `crop-<id>-<stage>` |
 | `placed/placed-machines` | 16 by 16 | 25 | `machine-*`, `tapper-*`, `sprinkler-*`, `shellfish-*`, `garden-pot-*` |

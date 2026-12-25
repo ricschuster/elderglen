@@ -413,6 +413,7 @@ const MINE_ICON_IDS = [
   "stone",
   "coal",
   "quartz-crystal",
+  "refined-crystal",
   ...GEODE_ITEMS.map((i) => i.id),
   ...GEM_ITEMS.map((i) => i.id),
   "copper-ore",
