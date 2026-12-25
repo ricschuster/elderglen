@@ -283,6 +283,10 @@ Note 147 A3a adds `scenery/`, the wild areas' fixed scenery: `<name>.png` with `
 all frozen, the PNGs are the source. Moss is on `leaf` in spring and summer and on `moss` in fall and winter; the tufts at a
 foot are on `lawn`, so they follow the ground. Review sheets: `scripts/art/mock_wild_scenery.py`.
 
+The Secret Woods pieces (A3b) come from `scenery-secret-woods-seed.py` and `scenery-secret-woods-shape-pass.py` in the same
+folder. `sun-shafts-a` and `-b` are not colour pictures: `cream` 0 to 4 there stand for five strengths of see through light,
+which the export turns into alpha (`LIGHT_ALPHA`).
+
 ## Opening in LibreSprite or Aseprite
 
 Open the PNG directly: it is indexed and carries the palette. To load the palette on its
