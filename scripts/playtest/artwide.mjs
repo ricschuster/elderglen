@@ -117,7 +117,8 @@ for (const name of want) {
     }
     if (process.env.ZOOM)
       await farm(
-        (g, f, s, z) => f.cameras.main.setZoom(z),
+        // Return nothing: the camera itself is too big to send back.
+        (g, f, s, z) => void f.cameras.main.setZoom(z),
         Number(process.env.ZOOM),
       );
     await sleepMs(300);
