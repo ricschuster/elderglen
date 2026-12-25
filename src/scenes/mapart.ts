@@ -1,7 +1,11 @@
 import type { BridgeState } from "../core/bridge";
 import Phaser from "phaser";
 import type { Season } from "../core/calendar";
-import type { TiledLayer, TiledMapJson } from "../core/map";
+import {
+  COLLISION_LAYER,
+  type TiledLayer,
+  type TiledMapJson,
+} from "../core/map";
 import type { ShopState } from "../core/villagers";
 import { DEPTH } from "./depth";
 
@@ -127,7 +131,9 @@ export function drawMapArt(
   const inside = (x: number, y: number) =>
     x >= 0 && y >= 0 && x < width && y < height;
   return layers.map((layer, index) => {
-    const data = layer.data ?? [];
+    // Under the sky a collision layer is never a picture, even one left visible in the map file.
+    const hidden = options.outdoors && layer.name.startsWith(COLLISION_LAYER);
+    const data = hidden ? [] : (layer.data ?? []);
     // The canvas covers only the cells the layer uses, with room around them for a
     // fringe or an eave that spills into the next cell.
     let x0 = width;

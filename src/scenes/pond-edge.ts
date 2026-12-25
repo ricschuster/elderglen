@@ -9,6 +9,43 @@ export type DrawLayer = (
   y0: number,
 ) => void;
 
+/** Where the sea lies on a wild map (note 147 E1), and where the canvas starts. */
+export interface Coast {
+  /** The canvas pixel of map pixel (0, 0). */
+  ox: number;
+  oy: number;
+  /** Whether a map cell is sea or touches it: no bank, no ice, the surf instead. */
+  sea: (tx: number, ty: number) => boolean;
+}
+
+/** The part of a pond's box that lies on a canvas: its pixels, and where they start in both. */
+export interface BoxPart {
+  /** The part's top left in the shape's box. */
+  x: number;
+  y: number;
+  /** The same corner on the canvas. */
+  left: number;
+  top: number;
+  out: ImageData;
+}
+
+/** The part of `shape`'s box on the canvas of `ctx`, or undefined when none of it is. */
+export function partOn(
+  ctx: CanvasRenderingContext2D,
+  shape: PondShape,
+  coast?: Coast,
+): BoxPart | undefined {
+  const bx = shape.x0 + (coast?.ox ?? 0);
+  const by = shape.y0 + (coast?.oy ?? 0);
+  const left = Math.max(0, bx);
+  const top = Math.max(0, by);
+  const w = Math.min(ctx.canvas.width, bx + shape.w) - left;
+  const h = Math.min(ctx.canvas.height, by + shape.h) - top;
+  if (w <= 0 || h <= 0) return undefined;
+  const out = ctx.getImageData(left, top, w, h);
+  return { x: left - bx, y: top - by, left, top, out };
+}
+
 /** The bank's outer rows break up: grass hangs over some pixels of the first two rows. */
 function raggedBank(x: number, y: number, depth: number): boolean {
   const h = variantHash(x, y, 0x9d12) % 12;
@@ -25,7 +62,9 @@ function raggedBank(x: number, y: number, depth: number): boolean {
  * the bank's first two rows take the grass too, a ragged outer bank. The pieces' own tile
  * stepped edge is never drawn for the pond.
  *
- * `edge` holds the 16 by 16 edge piece's pixels. `isWater` asks about map cells.
+ * `edge` holds the 16 by 16 edge piece's pixels. `isWater` asks about map cells. With a
+ * `coast`, the water by the sea is open to its outline and the ground beside it is left
+ * as it is painted (sand), for `paintSurfEdge`.
  */
 export function paintPondEdges(
   ctx: CanvasRenderingContext2D,
@@ -35,28 +74,34 @@ export function paintPondEdges(
   edge: ImageData,
   drawWater: DrawLayer,
   drawGrass: DrawLayer,
+  coast?: Coast,
 ): void {
-  const scratch = (shape: PondShape, draw: DrawLayer) => {
+  const scratch = (shape: PondShape, part: BoxPart, draw: DrawLayer) => {
     const c = document.createElement("canvas");
-    c.width = shape.w;
-    c.height = shape.h;
+    c.width = part.out.width;
+    c.height = part.out.height;
     const cx = c.getContext("2d")!;
     cx.imageSmoothingEnabled = false;
-    draw(cx, shape.x0, shape.y0);
-    return cx.getImageData(0, 0, shape.w, shape.h).data;
+    draw(cx, shape.x0 + part.x, shape.y0 + part.y);
+    return cx.getImageData(0, 0, c.width, c.height).data;
   };
   for (const shape of shapes) {
-    const { x0, y0, w, h } = shape;
-    const water = scratch(shape, drawWater);
-    const grass = scratch(shape, drawGrass);
-    const out = ctx.getImageData(x0, y0, w, h);
+    const { x0, y0, w } = shape;
+    const part = partOn(ctx, shape, coast);
+    if (!part) continue;
+    const water = scratch(shape, part, drawWater);
+    const grass = scratch(shape, part, drawGrass);
+    const { left, top, out } = part;
     const px = out.data;
-    for (let y = 0; y < h; y++)
-      for (let x = 0; x < w; x++) {
+    for (let y = part.y; y < part.y + out.height; y++)
+      for (let x = part.x; x < part.x + out.width; x++) {
         const i = y * w + x;
+        const j = ((y - part.y) * out.width + x - part.x) * 4;
         let from: Uint8ClampedArray | undefined;
-        let at = i * 4;
-        if (shape.inside[i]) {
+        let at = j;
+        if (coast?.sea(Math.floor((x0 + x) / ts), Math.floor((y0 + y) / ts))) {
+          if (shape.inside[i]) from = water;
+        } else if (shape.inside[i]) {
           const d = shape.depth[i]!;
           if (d >= DEPTH_CAP) from = water;
           else if (raggedBank(x0 + x, y0 + y, d)) from = grass;
@@ -73,11 +118,11 @@ export function paintPondEdges(
           if (shape.outer[i] || isWater(tx, ty)) from = grass;
         }
         if (!from || from[at + 3] === 0) continue;
-        px[i * 4] = from[at]!;
-        px[i * 4 + 1] = from[at + 1]!;
-        px[i * 4 + 2] = from[at + 2]!;
-        px[i * 4 + 3] = 255;
+        px[j] = from[at]!;
+        px[j + 1] = from[at + 1]!;
+        px[j + 2] = from[at + 2]!;
+        px[j + 3] = 255;
       }
-    ctx.putImageData(out, x0, y0);
+    ctx.putImageData(out, left, top);
   }
 }

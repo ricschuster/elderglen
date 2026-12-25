@@ -47,15 +47,20 @@ export interface WoodTree {
   dy: number;
 }
 
-/** The kind for a cell, by `WOOD_KIND_WEIGHTS`. */
-export function woodKind(x: number, y: number, rand: CellRand): TreeArt {
-  const total = WOOD_KIND_WEIGHTS.reduce((s, [, w]) => s + w, 0);
+/** The kind for a cell, by `weights` (the usual woods, unless a map has its own mix). */
+export function woodKind(
+  x: number,
+  y: number,
+  rand: CellRand,
+  weights = WOOD_KIND_WEIGHTS,
+): TreeArt {
+  const total = weights.reduce((s, [, w]) => s + w, 0);
   let r = rand(x, y, SALT.kind) * total;
-  for (const [kind, w] of WOOD_KIND_WEIGHTS) {
+  for (const [kind, w] of weights) {
     if (r < w) return kind;
     r -= w;
   }
-  return WOOD_KIND_WEIGHTS[0]![0];
+  return weights[0]![0];
 }
 
 /**
@@ -71,6 +76,7 @@ export function pickWoodTrees(
   isWood: (x: number, y: number) => boolean,
   rand: CellRand,
   jitter = 4,
+  weights = WOOD_KIND_WEIGHTS,
 ): WoodTree[] {
   const wood = (x: number, y: number) =>
     x < 0 || y < 0 || x >= width || y >= height || isWood(x, y);
@@ -107,7 +113,7 @@ export function pickWoodTrees(
   return kept.map(([x, y]) => ({
     x,
     y,
-    kind: woodKind(x, y, rand),
+    kind: woodKind(x, y, rand, weights),
     flip: rand(x, y, SALT.flip) < 0.5,
     dx: Math.round((rand(x, y, SALT.dx) * 2 - 1) * jitter),
     dy: -Math.round(rand(x, y, SALT.dy) * jitter),
@@ -195,7 +201,8 @@ export function pastPathEnd(
  * continues a border cell that `solid` says is wood, wall or cliff) or open (it continues
  * the ground of an open border cell, such as a path leaving the map). Top to bottom, then
  * left to right. With `pathRows` above 0 the last rows of the margin are wood everywhere
- * (`pastPathEnd`), so an open cell there is a path's dead end in the woods.
+ * (`pastPathEnd`), so an open cell there is a path's dead end in the woods, unless
+ * `runsOn` says the border cell it continues runs on to the end (water).
  */
 export function marginCells(
   width: number,
@@ -203,6 +210,7 @@ export function marginCells(
   m: Margin,
   solid: (x: number, y: number) => boolean,
   pathRows = 0,
+  runsOn: (x: number, y: number) => boolean = () => false,
 ): { x: number; y: number; wood: boolean }[] {
   const out: { x: number; y: number; wood: boolean }[] = [];
   for (let y = -m.top; y < height + m.bottom; y++)
@@ -214,7 +222,9 @@ export function marginCells(
         y,
         wood:
           solid(s.x, s.y) ||
-          (pathRows > 0 && pastPathEnd(x, y, width, height, m, pathRows)),
+          (pathRows > 0 &&
+            pastPathEnd(x, y, width, height, m, pathRows) &&
+            !runsOn(s.x, s.y)),
       });
     }
   return out;
@@ -235,6 +245,8 @@ export function marginWoodTrees(
   rand: CellRand,
   jitter = 4,
   pathRows = 0,
+  runsOn: (x: number, y: number) => boolean = () => false,
+  weights = WOOD_KIND_WEIGHTS,
 ): WoodTree[] {
   const w = width + m.left + m.right;
   const h = height + m.top + m.bottom;
@@ -245,12 +257,14 @@ export function marginWoodTrees(
     const s = marginSource(x, y, width, height);
     return (
       solid(s.x, s.y) ||
-      (pathRows > 0 && pastPathEnd(x, y, width, height, m, pathRows))
+      (pathRows > 0 &&
+        pastPathEnd(x, y, width, height, m, pathRows) &&
+        !runsOn(s.x, s.y))
     );
   };
   const shifted: CellRand = (ex, ey, salt) =>
     rand(ex - m.left, ey - m.top, salt);
-  return pickWoodTrees(w, h, isWood, shifted, jitter)
+  return pickWoodTrees(w, h, isWood, shifted, jitter, weights)
     .map((t) => ({ ...t, x: t.x - m.left, y: t.y - m.top }))
     .filter((t) => inMargin(t.x, t.y, width, height, m));
 }

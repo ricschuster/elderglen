@@ -184,3 +184,34 @@ describe("woods past the farm edge (note 119 step 11.8b)", () => {
       expect(inMargin(t.x, t.y, farm.width, farm.height, m)).toBe(true);
   });
 });
+
+describe("a wild map's woods (note 147 E1)", () => {
+  const m = WOOD_MARGIN;
+
+  it("runs water on through the margin to its end, with no tree in it", () => {
+    // A border of woods with water leaving at the south.
+    const solid = (x: number) => x < 4 || x > 7;
+    const water = (x: number, y: number) => y === 9 && x >= 4 && x <= 7;
+    const cells = marginCells(12, 10, m, solid, PATH_END_ROWS, water);
+    const south = cells.filter((c) => c.y >= 10 && c.x >= 4 && c.x <= 7);
+    expect(south).toHaveLength(4 * m.bottom);
+    expect(south.some((c) => c.wood)).toBe(false);
+    const stand = marginWoodTrees(
+      12,
+      10,
+      m,
+      solid,
+      rand,
+      4,
+      PATH_END_ROWS,
+      water,
+    );
+    expect(stand.some((t) => t.y >= 10 && t.x >= 4 && t.x <= 7)).toBe(false);
+  });
+
+  it("picks from a map's own mix of kinds", () => {
+    const all = pickWoodTrees(20, 20, () => true, rand, 4, [["pine", 1]]);
+    expect(all.length).toBeGreaterThan(20);
+    expect(all.every((t) => t.kind === "pine")).toBe(true);
+  });
+});

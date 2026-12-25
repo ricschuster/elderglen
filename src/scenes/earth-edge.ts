@@ -1,8 +1,16 @@
 import { variantHash } from "../core/dualgrid";
 import { groundShape, type GroundKind } from "../core/groundshape";
 
-/** Draws a ground layer's pieces onto a map sized scratch canvas. */
-export type DrawFull = (ctx: CanvasRenderingContext2D) => void;
+/** A box of map cells, its last ones included. */
+export interface TileBox {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+/** Draws a ground layer's pieces in map pixels; only those on `box` are seen. */
+export type DrawFull = (ctx: CanvasRenderingContext2D, box: TileBox) => void;
 
 /**
  * Lays the field earth's wandering outline over the ground canvas (note 125 step 2, K2
@@ -25,30 +33,47 @@ export function paintEarthEdges(
   layers: { earth: DrawFull; earthLip: DrawFull; grass: DrawFull },
 ): void {
   const shape = groundShape(width, height, ts, kind, seed);
-  if (!shape.band.some((b) => b === 1)) return;
+  // Only the box round the band is read and painted.
+  const box: TileBox = { x0: width, y0: height, x1: -1, y1: -1 };
+  shape.band.forEach((b, i) => {
+    if (b !== 1) return;
+    const x = i % width;
+    const y = (i - x) / width;
+    box.x0 = Math.min(box.x0, x);
+    box.x1 = Math.max(box.x1, x);
+    box.y0 = Math.min(box.y0, y);
+    box.y1 = Math.max(box.y1, y);
+  });
+  if (box.x1 < 0) return;
   const { w, h, inside, depth } = shape;
+  const left = box.x0 * ts;
+  const top = box.y0 * ts;
+  const bw = (box.x1 + 1) * ts - left;
+  const bh = (box.y1 + 1) * ts - top;
   const pixels = (draw: DrawFull) => {
     const c = document.createElement("canvas");
-    c.width = w;
-    c.height = h;
+    c.width = bw;
+    c.height = bh;
     const cx = c.getContext("2d")!;
     cx.imageSmoothingEnabled = false;
-    draw(cx);
-    return cx.getImageData(0, 0, w, h).data;
+    cx.translate(-left, -top);
+    draw(cx, box);
+    return cx.getImageData(0, 0, bw, bh).data;
   };
   const earth = pixels(layers.earth);
   const lip = pixels(layers.earthLip);
   const grass = pixels(layers.grass);
-  const out = ctx.getImageData(0, 0, w, h);
+  const out = ctx.getImageData(left, top, bw, bh);
   const px = out.data;
   const outside = (x: number, y: number) =>
     y >= 0 && x >= 0 && x < w && y < h && inside[y * w + x] === 0;
-  for (let ty = 0; ty < height; ty++)
-    for (let tx = 0; tx < width; tx++) {
+  for (let ty = box.y0; ty <= box.y1; ty++)
+    for (let tx = box.x0; tx <= box.x1; tx++) {
       if (!shape.band[ty * width + tx]) continue;
       for (let y = ty * ts; y < (ty + 1) * ts; y++)
         for (let x = tx * ts; x < (tx + 1) * ts; x++) {
           const i = y * w + x;
+          const j = ((y - top) * bw + x - left) * 4;
           let from = grass;
           if (inside[i]) {
             const d = depth[i]!;
@@ -63,15 +88,15 @@ export function paintEarthEdges(
             // (in the sun); two to three rows under grass to the north (in its shade).
             const shaded = north ? d <= 3 : d === 1 && hash < 9;
             if (tip) from = grass;
-            else if (shaded) from = lip[i * 4 + 3] ? lip : earth;
+            else if (shaded) from = lip[j + 3] ? lip : earth;
             else from = earth;
           }
-          if (from[i * 4 + 3] === 0) continue;
-          px[i * 4] = from[i * 4]!;
-          px[i * 4 + 1] = from[i * 4 + 1]!;
-          px[i * 4 + 2] = from[i * 4 + 2]!;
-          px[i * 4 + 3] = 255;
+          if (from[j + 3] === 0) continue;
+          px[j] = from[j]!;
+          px[j + 1] = from[j + 1]!;
+          px[j + 2] = from[j + 2]!;
+          px[j + 3] = 255;
         }
     }
-  ctx.putImageData(out, 0, 0);
+  ctx.putImageData(out, left, top);
 }
