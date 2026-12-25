@@ -34,9 +34,8 @@ Node 22 and npm. Gates run in CI and a non-zero exit blocks a merge.
   `playtest:sweep` always runs under a `systemd-run --user --scope` cap (`SWEEP_MEM` default 6G,
   `SWEEP_CPU` default 800 percent, `SWEEP_UNCAPPED=1` to run without), `WORKERS` default 4, writes
   `playtest-out/sweep.jsonl` per run, and `RESUME=1` continues a killed run.
-- `npm run audio:build`: render every synthesised effect, ambient loop and music placeholder to
-  `public/audio/` and rewrite `src/content/audio-manifest.json` (about 10 s; needs `ffmpeg` with libvorbis;
-  deterministic). `npm run audio:verify`: clipping, true peak, loudness, silence, loop seams and total size for
+- `npm run audio:build`: write `src/content/audio-manifest.json`; it renders only slots that are not recorded or
+  downloaded (`scripts/audio/external.json`). New recordings: `docs/audio/README.md`. `npm run audio:verify`: clipping, true peak, loudness, silence, loop seams and total size for
   every file (exit 1 on a problem). `npm run audio:ingest -- <file> <slot> [options]`: turn a downloaded
   track into a looping music slot (`scripts/audio/ingest.mjs`, options in its header; the commands used so
   far are in `scripts/audio/ingest-downloads.sh`). `node scripts/audio/credits.mjs` rebuilds the Options

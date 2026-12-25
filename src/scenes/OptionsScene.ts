@@ -444,7 +444,7 @@ export class OptionsScene extends Phaser.Scene {
       },
       {
         label: "Sound credits",
-        detail: `${credits.credits.length} tracks`,
+        detail: `${credits.credits.length} credits`,
         buttons: [
           {
             text: "Next",

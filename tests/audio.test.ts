@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import rules from "../src/content/audio-rules.json";
+import credits from "../src/content/audio-credits.json";
+import recorded from "../scripts/audio/recorded-sources.json";
 import {
   AMBIENT,
   AUDIO_TIMING,
@@ -114,6 +116,40 @@ describe("manifest and files", () => {
     for (const m of Object.values(MUSIC))
       if (m.source === "downloaded")
         expect(ledger.includes(`| ${m.file} |`), m.file).toBe(true);
+  });
+});
+
+describe("recorded effects and loops (note 107)", () => {
+  const sources = Object.entries(recorded.sources);
+  const ledger = readFileSync(join(root, "docs/audio/LICENCES.md"), "utf8");
+  it("every file has a ledger row", () => {
+    const plain = ledger.replaceAll("\\", "");
+    for (const f of [
+      ...Object.values(SFX).flatMap((s) => s.files),
+      ...Object.values(AMBIENT).map((a) => a.file),
+    ])
+      expect(plain.includes(f), f).toBe(true);
+  });
+  it("uses only CC0 and CC-BY, and names every CC-BY author in the credits", () => {
+    for (const [id, s] of sources) {
+      expect(s.licence, id).toMatch(/^(CC0|CC-BY [34]\.0)$/);
+      if (s.licence !== "CC0")
+        expect(
+          credits.credits.some((c) => c.author === s.author && c.url === s.url),
+          id,
+        ).toBe(true);
+    }
+  });
+  it("credits every CC-BY track", () => {
+    for (const row of ledger.matchAll(/^\| (music\/\S+) \|.*CC-BY/gm))
+      expect(
+        credits.credits.some((c) => c.file === row[1]),
+        row[1],
+      ).toBe(true);
+  });
+  it("steps stay far quieter than the big moments", () => {
+    for (const s of ["grass", "dirt", "wood", "stone", "sand", "water"])
+      expect(SFX[`step.${s}`]!.gain).toBeLessThan(0.3);
   });
 });
 
@@ -245,9 +281,9 @@ describe("variation", () => {
       gain: 1,
     });
   });
-  it("footsteps have three variants per surface", () => {
+  it("footsteps have at least three variants per surface", () => {
     for (const s of ["grass", "dirt", "wood", "stone", "sand", "water"])
-      expect(SFX[`step.${s}`]!.files.length).toBe(3);
+      expect(SFX[`step.${s}`]!.files.length).toBeGreaterThanOrEqual(3);
   });
   it("cooldowns hold a repeat back", () => {
     const c = new Cooldowns();
