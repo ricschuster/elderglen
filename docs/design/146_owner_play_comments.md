@@ -111,15 +111,20 @@ section 1, S1 to S6 are section 2. The tablet was not checked.
 | G5, S4 | answered; the checklist lines are reworded |
 | S1, S2 | worked in the owner's play, nothing to do |
 | S6 | the owner has not checked the tablet yet |
-| G2, G4, G6, G7, G8, G14, G17, G19, G25, G29, G30, G31, G32, S3, S5 | merged (round two, #1190) |
+| G2, G6, G7, G8, G14, G17, G19, G25, G29, G30, G31, G32, S3, S5 | merged (round two, #1190) |
 | G9 | merged (round two, #1190); the owner still has to judge the movement (`G09-tree-sway.gif`) |
-| G3 | menu frame and icon tabs merged (#1190); the drawn Map tab is built, on `fix/play-comments-round3` |
-| G27 | built, on `fix/play-comments-round3`; the owner still has to judge the look |
-| G28 | guide built, on the same branch; the wiki is in work |
+| G4 | merged (round two, #1190); pictures for the last 31 dishes, the garden pot and the refined crystal in round three |
+| G3 | frame and icon tabs merged (#1190); the drawn Map tab in round three |
+| G27 | round three; the owner still has to judge the look (the sprig sign can read as an anchor) |
+| G28 | round three: guide with pictures, how-to, festivals and animals; wiki with a How to play page and all places |
 
-Left over from round two, for later packages or issues:
+Left over, for later packages or issues:
 
-- No picture yet: 31 dishes, garden pot, refined crystal.
+- The guide has no how-to for crafting, cooking, machines, the pet or marriage, and "More" there needs a click or a tap.
+- The wiki names the courier by her real name; the owner has been asked whether it should.
+- The old tree of note 83 does not stand on the farm map. Taking the ore from the shrine was not watched in the game.
+- The Map tab's pin was not looked at indoors or in a mine (tested by unit tests).
+- The delta, beach, Forest, Mountain and Secret Woods ground is still placeholder art.
 - Tools show one picture for all grades, so a better hoe looks the same on the toolbar.
 - The arrow keys do not reach the worn slots on the pack page.
 - Multiplayer, from the code only: other players wear your clothes, their tool swings and a guest's drops do not show, and

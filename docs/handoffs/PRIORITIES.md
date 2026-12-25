@@ -8,10 +8,10 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
-## PAUSED: finish ring 1 (owner, 2026-12-23)
+## NOW WITH THE OWNER: play comments (note 146, 2026-12-25)
 
-Interiors, story, ending, all text and the story art are built; the sim reaches the ending from day 1. Left: one
-full playtest run (note 143, F3), the owner's play (`docs/play-checklist.md`) and looks. Handoff 2026-12-23b.
+All 38 comments from sections 1 and 2 of `docs/play-checklist.md` are answered or built (#1189, #1190 and round three).
+Left: the owner's look (tree sway, sounds, shrine, map, tablet), then sections 3 on. The full playtest run (note 143, F3) waits.
 
 ## FOCUS NOW: biggest payoff art (owner, 2026-12-04)
 
@@ -42,7 +42,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
     **the interiors (note 142): all drawn and reviewed 2026-12-22; left the owner's looks (list in note 143).**
 6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
    young stages and all five furniture sets done and approved by 2026-12-13 (detail in
-   `PRIORITIES_ARCHIVE.md`). Fruit tree sway built 2026-12-21; tree sway not natural yet, all trees (#1183, later). Left: the owner's look at the in-game young trees;
+   `PRIORITIES_ARCHIVE.md`). Tree sway redone 2026-12-25 (#1183, owner to judge). Left: the owner's look at the in-game young trees;
    **creatures in game 2026-12-21** (note 141 C5: sheets, poses, shadows; look and motion approved by the owner); ferns done and approved. **Next: ponds (2)**, which need the owner's Stardew fish pond screenshots (empty, stocked, beside the farmer). **Sellers (note 132):** S1, S2 and
    S1b built (corners sell their own core set, ruling 5); the stands (S3) are drawn in item 5b.
 6b. **Farm animal pass (note 140):** A1 to A5 built 2026-12-19f to 20d (coop, barn and cows approved); random walk check fixed 2026-12-20e. Left the owner's look at the farm herd in game.
