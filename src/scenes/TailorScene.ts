@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { paintPlayer } from "./art";
 import { bootsById } from "../core/equipment";
 import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
@@ -73,6 +74,7 @@ export class TailorScene extends Phaser.Scene {
   }
 
   private refresh(): void {
+    paintPlayer(this, this.state);
     this.menu.setRows(this.mode === "sew" ? this.sewRows() : this.dyeRows());
   }
 

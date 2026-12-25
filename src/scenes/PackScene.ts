@@ -15,6 +15,7 @@ import {
 } from "../core/packmenu";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
 import { itemTip } from "../core/itemtip";
+import { MAX_SLOTS } from "../core/inventory";
 import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
@@ -151,6 +152,8 @@ export class PackScene extends Phaser.Scene {
       "Tap or drag a stack to a slot. Tap a worn thing to take it off.   Esc or E: close",
     );
 
+    this.lockedSlots();
+
     const kb = this.input.keyboard;
     kb?.on("keydown-LEFT", () => this.moveCursor(-1));
     kb?.on("keydown-RIGHT", () => this.moveCursor(1));
@@ -158,6 +161,26 @@ export class PackScene extends Phaser.Scene {
     kb?.on("keydown-DOWN", () => this.moveCursor(COLS));
     kb?.on("keydown-ENTER", () => this.tap(this.cursor));
     this.refresh();
+  }
+
+  /** The rows a bigger backpack would add, faded: they take no stack (note 146 G32). */
+  private lockedSlots(): void {
+    for (let i = this.state.inventory.size; i < MAX_SLOTS; i++) {
+      const { hit, img } = slot(
+        this,
+        LEFT + (i % COLS) * (CELL + GAP),
+        TOP + Math.floor(i / COLS) * (CELL + GAP),
+      );
+      img.setAlpha(0.4);
+      const say = () =>
+        this.note.setText("A bigger backpack is sold at the general store.");
+      hit.on("pointerover", say);
+      hit.on("pointerdown", say);
+      // A finger "leaves" as it lifts: keep the words up after a tap.
+      hit.on("pointerout", (p: Phaser.Input.Pointer) => {
+        if (!p.wasTouch) this.refresh();
+      });
+    }
   }
 
   private wear(): void {
@@ -222,7 +245,7 @@ export class PackScene extends Phaser.Scene {
     this.scene.stop("menu");
     this.scene.launch(
       key,
-      key === "journal" ? { section: "projects" } : undefined,
+      key === "journal" ? { section: "projects" } : { from: "pack" },
     );
   }
 

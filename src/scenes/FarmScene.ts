@@ -361,6 +361,7 @@ import {
   nextTurn,
 } from "../core/furniture";
 import { hatById } from "../core/hats";
+import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { greenhouseHolds } from "../core/greenhouse";
 import { houseHolds, houseSpouse, isHouseMap } from "../core/house";
@@ -369,7 +370,7 @@ import { placedChestTip } from "../core/itemtip";
 import {
   iconKey,
   lightStillKey,
-  paintLook,
+  paintPlayer,
   TOOL_ICONS,
   toolTierKey,
 } from "./art";
@@ -406,7 +407,7 @@ import {
   ZOOM_MAX,
   ZOOM_MIN,
 } from "../core/view";
-import { makePlaceholderTextures, PLAYER_KEY } from "./placeholder-textures";
+import { makePlaceholderTextures } from "./placeholder-textures";
 import { guestMayOpen } from "../core/menupages";
 import type { ScreenRef } from "../core/screens";
 import type { ShopStock } from "../core/shopoffers";
@@ -793,7 +794,7 @@ export class FarmScene extends Phaser.Scene {
     // (painted in create, they overwrote the chosen look on the first map until a restart).
     makePlaceholderTextures(this);
     // The saved look (cached: a repaint only when the look differs from the last paint).
-    paintLook(this, PLAYER_KEY, this.state.look);
+    paintPlayer(this, this.state);
     paintPet(this, this.state.look.pet);
     this.net = currentSession();
     // A new map load is a new entry: the next area test offers its event (note 62, point 6).
@@ -1527,6 +1528,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   update(time: number, delta: number): void {
+    paintPlayer(this, this.state); // worn clothes may change under any screen
     updateLoops(this, time);
     updateChestLids(this, performance.now());
     this.clampLabels();
@@ -2729,10 +2731,11 @@ export class FarmScene extends Phaser.Scene {
       : cell.key;
     if (this.hat.frame.texture.key !== key) this.hat.setTexture(key);
     this.hat.setFlipX(cell.flip);
-    if (this.hatTint.id !== def.id)
+    const colour = wornColour(this.state.wardrobe, "hat")!;
+    if (this.hatTint.id !== colour)
       this.hatTint = {
-        id: def.id,
-        color: Phaser.Display.Color.HexStringToColor(def.color).color,
+        id: colour,
+        color: Phaser.Display.Color.HexStringToColor(colour).color,
       };
     this.hat
       .setTint(ribbon ? 0xffffff : this.hatTint.color)

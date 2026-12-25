@@ -3,9 +3,11 @@ import { pieceById, type PieceKind } from "../core/clothes";
 import { bodyFrame } from "../core/body";
 import { bootsById, ringById } from "../core/equipment";
 import { hatById } from "../core/hats";
+import { wornColour } from "../core/look";
 import type { GameState } from "../core/save";
 import { hatCell, playerBody, PLAYER_ORIGIN_Y } from "./art-body";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { paintPlayer } from "./art";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { itemIcon } from "./ui-items";
 import { inset, slot } from "./ui-kit";
@@ -88,7 +90,10 @@ export class WornPanel {
       const { hit } = slot(scene, sx, sy, "empty", UNIT);
       hit.on("pointerdown", () => on.tap(key));
       hit.on("pointerover", () => on.say(this.describe(key)));
-      hit.on("pointerout", () => on.say(undefined));
+      // A finger "leaves" as it lifts: keep the words up after a tap.
+      hit.on("pointerout", (p: Phaser.Input.Pointer) => {
+        if (!p.wasTouch) on.say(undefined);
+      });
       this.slots.push({ key, hit, cx: sx + SIZE / 2, cy: sy + SIZE / 2 });
     }
   }
@@ -123,19 +128,9 @@ export class WornPanel {
 
   /** The colour of the hat, shirt or trousers in a slot, dye included. */
   private colour(key: "hat" | PieceKind): number | undefined {
-    const w = this.state.wardrobe;
-    const id = w.wornOf(key);
-    const tint = id === undefined ? undefined : w.tintOf(key, id);
-    if (tint)
-      return Phaser.Display.Color.HSVToRGB(tint.h / 360, tint.s, tint.v).color;
-    const def =
-      key === "hat"
-        ? id === undefined
-          ? undefined
-          : hatById(id)
-        : pieceById(key, id);
     const hex =
-      def?.color ?? (key === "hat" ? undefined : this.state.look[key]);
+      wornColour(this.state.wardrobe, key) ??
+      (key === "hat" ? undefined : this.state.look[key]);
     return hex ? Phaser.Display.Color.HexStringToColor(hex).color : undefined;
   }
 
@@ -168,6 +163,7 @@ export class WornPanel {
   }
 
   refresh(): void {
+    paintPlayer(this.scene, this.state);
     for (const o of this.drawn) o.destroy();
     this.drawn = [];
     for (const { key, cx, cy } of this.slots) {

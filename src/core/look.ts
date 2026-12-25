@@ -11,6 +11,8 @@ import {
   type DrawnBodyId,
   parseBodyId,
 } from "./body";
+import { pieceById, type PieceKind, type Tint } from "./clothes";
+import { hatById, type Wardrobe } from "./hats";
 
 export const PET_KINDS = ["cat", "dog", "fox", "beaver"] as const;
 export type PetKind = (typeof PET_KINDS)[number];
@@ -200,5 +202,37 @@ export function randomLook(look: PlayerLook, rand: () => number): PlayerLook {
     shirt: colour(0.35, 0.8, 0.4, 0.9),
     pants: colour(0.2, 0.6, 0.25, 0.7),
     boots: pick(BOOT_COLOURS),
+  };
+}
+
+function tintHex({ h, s, v }: Tint): string {
+  const part = (n: number): string => {
+    const k = (n + h / 60) % 6;
+    const value = v - v * s * Math.max(0, Math.min(k, 4 - k, 1));
+    return Math.round(value * 255)
+      .toString(16)
+      .padStart(2, "0");
+  };
+  return `#${part(5)}${part(3)}${part(1)}`;
+}
+
+/** The colour of the hat, shirt or trousers worn from the wardrobe, dye included; undefined when none is. */
+export function wornColour(
+  wardrobe: Wardrobe,
+  kind: "hat" | PieceKind,
+): string | undefined {
+  const id = wardrobe.wornOf(kind);
+  if (id === undefined) return undefined;
+  const tint = wardrobe.tintOf(kind, id);
+  if (tint) return tintHex(tint);
+  return (kind === "hat" ? hatById(id) : pieceById(kind, id))?.color;
+}
+
+/** The look to paint: a worn shirt or trousers replaces the creator's colour (note 146 G32). */
+export function dressedLook(look: PlayerLook, wardrobe: Wardrobe): PlayerLook {
+  return {
+    ...look,
+    shirt: wornColour(wardrobe, "shirt") ?? look.shirt,
+    pants: wornColour(wardrobe, "pants") ?? look.pants,
   };
 }

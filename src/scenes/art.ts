@@ -42,6 +42,9 @@ import { paintPeople, PLAYER_LOOK, type PersonLook } from "./art-people";
 import type { PlayerLook } from "../core/look";
 import { parseBodyId } from "../core/body";
 import { paintPlayerBody, paintVillagers } from "./art-body";
+import { dressedLook } from "../core/look";
+import type { Wardrobe } from "../core/hats";
+import { PLAYER_KEY } from "./placeholder-textures";
 import { ALL_CROPS } from "../core/crops";
 import { FORAGE } from "../core/forage";
 import { fruitTreeById, treeOfSapling } from "../core/fruittrees";
@@ -639,6 +642,14 @@ export function paintLook(
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
   paintPlayerBody(scene, playerKey, body, personLookOf(look));
+}
+
+/** Paint the player of a running game, worn clothes included. Cheap when nothing changed. */
+export function paintPlayer(
+  scene: Phaser.Scene,
+  state: { look: PlayerLook; wardrobe: Wardrobe },
+): void {
+  paintLook(scene, PLAYER_KEY, dressedLook(state.look, state.wardrobe));
 }
 
 /**

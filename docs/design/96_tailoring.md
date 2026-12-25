@@ -97,3 +97,5 @@ player sprite wearing shirts and pants (art, M3d), the Hat-maker's order board c
 cloth prices, the hatter map generator (it does not know the two new services, so
 regenerating the map drops them). Placeholders: all piece names and colours, the 29 spool
 rows, cloth cost 1, the pot item list.
+
+A worn shirt or trousers, dye included, replaces the creator colours on the farmer (`dressedLook` in `src/core/look.ts`, note 146 G32).
