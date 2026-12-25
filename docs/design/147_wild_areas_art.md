@@ -1,0 +1,74 @@
+# 147 Wild areas art
+
+Status: **settled** (owner, 2026-12-25), being built. The goal: no placeholder art left on any outdoor map. Done when Claude is
+at least 90 percent sure that the art works, is consistent across the game, and that a player who comes from a game like Stardew
+Valley will enjoy it.
+
+## Owner's rulings (2026-12-25, do not re-ask)
+
+1. **Scope: all of it.** Forest, Mountain, delta, Beach, Lake cove, Secret Woods, Quarry; then the green and the hedge maze with
+   their festival props, the festival layers on the Forest and the Beach, and the Woodland farm's buildings.
+2. **Reshape within the plan.** Curve paths and shores, group trees, add cliffs, ledges, undergrowth and landmarks. Every feature
+   stays roughly where its design note puts it. Map sizes, exits, entries, doors and fishing waters stay.
+3. **Fixed places, as Stardew.** Most of an area is fixed scenery, with special landscape features. Trees always stand in the same
+   places. Some of them can be chopped, and those grow back in their own place. No random or spreading trees, unlike the farm.
+4. **No stops for approval.** An independent reviewer agent judges each place against the approved farm and village art. The owner
+   looks at the end. Never write that the owner approved a picture.
+5. **One pull request per finished area,** with auto-merge, after the gates and the area's playtest pass. At most 3 sub-agents.
+6. **Rock:** the farm's cliff, grown up: the same rock family, taller, in ledges, greyer and barer toward the mine and the Quarry.
+7. **Secret Woods: an old elven wood.** Dim green light with a few sun shafts, huge mossy trunks and roots, ferns, mushrooms, a few
+   worn carved stones near the spirit's stone.
+8. **Beach and delta: a northern shore.** Warm pale sand, dune grass, driftwood, grey boulders, rock pools, moving surf; reeds and
+   mud banks in the marsh.
+9. **Lake cove: a lantern-lit hollow.** Cliffs all round, a small waterfall, willows, water lilies, lanterns and fireflies; at its
+   best at night.
+
+## What was found (2026-12-25)
+
+- The farm's ground painter (`paintGround` in `art-terrain.ts`) was tried on every wild map by widening `hasGroundArt`. Grass,
+  meadows, curved ponds and paths work at once.
+- Still placeholder with it on: wall cells (brick), single tree cells (bush stamps), roofs and bridges, sand and quarry floor (drawn
+  as field earth), the sea (drawn as a pond with lily pads), straight 90 degree paths.
+- Ruling 3 mostly holds in the rules already: `regrowGroves` brings a felled tree back only on its own spot, and seeds do not
+  spread on area maps. `TreeSpot.cosmetic` marks a tree that cannot be chopped.
+
+## How a wild map is drawn
+
+- **Ground kind per map:** the `earth` cells read as field earth, sand (delta, cove) or stone floor (Quarry, the Mountain's
+  bare ground).
+- **Cliffs from wall cells** on any map: the face stands on the foot of the wall mass, with sides, back edge and corners.
+- **Fixed scenery** is a marker of kind `scenery` with an `art` name: a depth sorted picture with a ground shadow. What blocks the player
+  stays in the `collision` layer. Trees that cannot be chopped are cosmetic tree markers.
+- **All four seasons** for every picture that changes with the season (note 120).
+
+## Packages
+
+| Step | What | State |
+| --- | --- | --- |
+| E1 | Ground painter on all outdoor maps, ground kinds, edge woods and margins | |
+| A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | |
+| A2 | Sand, stone floor and surf sheets | |
+| E2 | Cliff pass and scenery markers | |
+| A3 | Forest and Secret Woods scenery | |
+| A4 | Mountain, Quarry and cove scenery, waterfall | |
+| A5 | Shore and marsh scenery, docks, bridges, ferry | |
+| A6 | Festival props, hedge, green | |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | |
+| F1 | Woodland farm's buildings | |
+| R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
+
+A reshaped map must also mind: villager walks (note 80), heart event stages, festival layers, forage regions, the wild pond and
+river water zones, and **old saves** (saved trees, rocks and drops may now lie in water or rock).
+
+## Working together in one folder
+
+Up to three agents share this folder and branch, so:
+
+- one browser at a time on the machine: run every playtest or look script as
+  `flock playtest-out/browser.lock timeout 300 <command>`;
+- one art export at a time: `flock playtest-out/export.lock npm run art:export`;
+- commit only your own files by name (`git commit <paths>`), never `git add -A`, never stash, reset or switch branch;
+- another agent's half done change may be in the tree: report a failure outside your files, do not fix it.
+
+## Built
+
