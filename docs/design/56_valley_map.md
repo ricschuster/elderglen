@@ -3,6 +3,13 @@
 Status: reference asset, built 2026-11-06. Design only. Nothing here is built
 into the game.
 
+## The Map tab (built 2026-12-25, note 146 G3)
+
+The game's Map tab is its own drawing, not this page: areas, positions and
+visibility in `src/content/valley-areas.json` and `src/core/valleymap.ts`
+(tests hold it to the real exits). Shut areas are faint, the Secret Woods is
+absent until found, the farmer's face marks where he stands, and it only shows.
+
 ## Why
 
 The valley layout (`19_valley_layout.md`), the cast (`20_ring1_cast.md`) and the
