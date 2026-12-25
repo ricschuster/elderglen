@@ -1,5 +1,6 @@
 import data from "../content/market-pier.json";
 import { dateOf } from "./calendar";
+import { luckFactor } from "./dayluck";
 import { FESTIVALS, festivalToday } from "./festivals";
 import { RARITY_WEIGHT, type Bite, type FishDef } from "./fishing";
 import type { GameState } from "./save";
@@ -124,11 +125,11 @@ export const hasLuck = (g: GameState): boolean =>
   hasFlag(g, luckKey(g.day.clock.day));
 
 /**
- * The luck buff's multiplier on the rare-bite weight (placeholder: there is no
- * wider luck system yet; it is read by the fishing bite roll only).
+ * The multiplier on the rare-bite weight: the day's luck (`dayluck.ts`), times
+ * the lantern's while one is afloat.
  */
 export const luckRare = (g: GameState): number =>
-  hasLuck(g) ? data.luckRare : 1;
+  (hasLuck(g) ? data.luckRare : 1) * luckFactor("rareFish", g.day.clock.day);
 
 /** Why a lantern cannot be floated now, or undefined if it can. */
 export function floatProblem(g: GameState): string | undefined {

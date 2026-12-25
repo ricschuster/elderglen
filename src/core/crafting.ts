@@ -34,7 +34,9 @@ export type RecipeSource =
   /** Taught by a heart event: known once that event has been seen (note 62). */
   | { kind: "event"; event: string }
   /** Bought as a recipe (a festival counter, note 66): known once the world flag is raised. */
-  | { kind: "flag"; flag: string };
+  | { kind: "flag"; flag: string }
+  /** Read in the weather glass on its recipe day (note 146 G25). */
+  | { kind: "glass"; dish: string };
 
 export interface Recipe {
   id: string;
@@ -55,6 +57,9 @@ export function buildable(r: Recipe): boolean {
   return [...r.ingredients, r.result].every((i) => itemById(i.item));
 }
 
+/** The world flag raised once a dish has been read in the weather glass. */
+export const glassFlag = (dish: string): string => `glass:${dish}`;
+
 /** True when the player has met the recipe's source. */
 export function known(g: GameState, r: { sources: RecipeSource[] }): boolean {
   return r.sources.some((s) =>
@@ -72,7 +77,9 @@ export function known(g: GameState, r: { sources: RecipeSource[] }): boolean {
                 ? g.heartEvents.seen(s.event)
                 : s.kind === "flag"
                   ? hasFlag(g, s.flag)
-                  : g.hall.complete(s.bundle),
+                  : s.kind === "glass"
+                    ? hasFlag(g, glassFlag(s.dish))
+                    : g.hall.complete(s.bundle),
   );
 }
 
@@ -92,6 +99,7 @@ export function sourceText(r: { sources: RecipeSource[] }): string {
     if (s.kind === "letter") return ["a letter from a friend"];
     if (s.kind === "event") return ["a friend's story"];
     if (s.kind === "flag") return ["a festival booth"];
+    if (s.kind === "glass") return ["the weather glass"];
     return [];
   });
   return parts.length === 0

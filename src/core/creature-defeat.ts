@@ -60,12 +60,13 @@ export function defeatCreature(
   state.combat.startKillBuffs(eq.killSpeed(), eq.killDamage());
   // A map's spawn table adds drops to every creature beaten there (note 73: Mahogany Seed).
   const extra: CreatureDef = { ...def, drops: mapDrops(mapId) };
+  const day = state.day.clock.day;
   const rolls = [
-    ...rollDrops(def, rng, dangerous),
-    ...rollDrops(extra, rng, dangerous),
-    ...(bonus.extraDrop ? rollDrops(def, rng, dangerous) : []),
+    ...rollDrops(def, rng, dangerous, day),
+    ...rollDrops(extra, rng, dangerous, day),
+    ...(bonus.extraDrop ? rollDrops(def, rng, dangerous, day) : []),
     // The burglar ring rolls the creature's own drops a second time (note 37).
-    ...(eq.dropsTwice() ? rollDrops(def, rng, dangerous) : []),
+    ...(eq.dropsTwice() ? rollDrops(def, rng, dangerous, day) : []),
     // A rare Diamond from any monster, once the bottom of the mines is reached (note 83).
     ...(monsterDiamond(state.mines.deepest, rng)
       ? [{ id: DIAMOND.id, count: 1 }]

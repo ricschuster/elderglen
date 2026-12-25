@@ -1,4 +1,5 @@
 import campChest from "../content/camp-chest.json";
+import { luckyChance } from "./dayluck";
 import type { Spot } from "./forage";
 import bandData from "../content/mine-bands.json";
 import { GEODE_SHARE } from "./geodes";
@@ -621,7 +622,8 @@ export class Mines {
     // An infested floor shows no ladder until every creature is beaten.
     if (!peaceful && this.infested(floor, day) && f.creatures.length > 0)
       return false;
-    if (random() < ladderChance(this.misses) || f.rocks.count === 0) {
+    const chance = luckyChance(ladderChance(this.misses), "ladder", day);
+    if (random() < chance || f.rocks.count === 0) {
       f.ladder = { x, y };
       this.misses = 0;
       return true;
@@ -651,7 +653,7 @@ export class Mines {
       this.misses = 0;
       return true;
     }
-    if (random() < ladderChance(this.misses)) {
+    if (random() < luckyChance(ladderChance(this.misses), "ladder", day)) {
       f.ladder = { x, y };
       this.misses = 0;
       return true;

@@ -28,6 +28,7 @@
     "energy": 90,
     "sellPrice": 70,
     "sources": [
+      { "kind": "glass", "dish": "baked-potato" },
       {
         "kind": "level",
         "skill": "farming",
@@ -51,6 +52,7 @@
     "energy": 110,
     "sellPrice": 110,
     "sources": [
+      { "kind": "glass", "dish": "garden-salad" },
       {
         "kind": "level",
         "skill": "foraging",
@@ -74,6 +76,7 @@
     "energy": 125,
     "sellPrice": 100,
     "sources": [
+      { "kind": "glass", "dish": "hearty-omelette" },
       {
         "kind": "level",
         "skill": "farming",
@@ -97,6 +100,7 @@
     "energy": 150,
     "sellPrice": 190,
     "sources": [
+      { "kind": "glass", "dish": "mushroom-stew" },
       {
         "kind": "level",
         "skill": "foraging",
@@ -120,6 +124,7 @@
     "energy": 160,
     "sellPrice": 240,
     "sources": [
+      { "kind": "glass", "dish": "cheese-melt" },
       {
         "kind": "level",
         "skill": "farming",
@@ -143,6 +148,7 @@
     "energy": 140,
     "sellPrice": 260,
     "sources": [
+      { "kind": "glass", "dish": "mayo-slaw" },
       {
         "kind": "level",
         "skill": "farming",
@@ -166,6 +172,7 @@
     "energy": 200,
     "sellPrice": 400,
     "sources": [
+      { "kind": "glass", "dish": "pumpkin-soup" },
       {
         "kind": "level",
         "skill": "farming",
@@ -307,6 +314,7 @@
     "energy": 60,
     "sellPrice": 60,
     "sources": [
+      { "kind": "glass", "dish": "bread" },
       {
         "kind": "level",
         "skill": "farming",
@@ -326,6 +334,7 @@
     "energy": 50,
     "sellPrice": 80,
     "sources": [
+      { "kind": "glass", "dish": "herb-tea" },
       {
         "kind": "level",
         "skill": "foraging",
@@ -353,6 +362,7 @@
     "energy": 120,
     "sellPrice": 160,
     "sources": [
+      { "kind": "glass", "dish": "honey-cake" },
       {
         "kind": "level",
         "skill": "farming",
