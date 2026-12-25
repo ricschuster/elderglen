@@ -49,7 +49,7 @@ Valley will enjoy it.
 | A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | built 2026-12-25 |
 | A2 | Sand, stone floor and surf sheets | drawn, not yet wired in |
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
-| A3 | Forest and Secret Woods scenery | A3a (Forest) drawn, not yet wired in |
+| A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | |
 | A6 | Festival props, hedge, green | |
@@ -172,3 +172,21 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   nearest tile reachable from an entry that shuts nothing off. The resume spot and a parked horse move the same way.
 - **Planted trees** carry `planted` from now on. In older saves they are told apart by the revision 1 tree spots
   (`src/content/relayout-rev1.json`).
+
+### A3b: Secret Woods scenery (2026-12-25)
+
+- **Pieces:** 25 more in `src/core/scenery.ts`: three elder trees (the spreading oak, the silver beech that turns gold in fall, the
+  hollow broken one), the fallen giant, the root arch to walk under, root runs, two fern banks, brown and pale mushrooms, the
+  glowcaps (dark and lit), the spirit's stone (asleep and awake), three carved stones, a root and stones for the pool's edge, moss
+  and leaf litter. Small ferns, bluebells, reeds, lilies, logs and boulders come from A3a and A4.
+- **Sheets:** the four biggest in `scenery-huge-<season>`; the rest in the three older sheets.
+- **Sun shafts:** `SUN_SHAFTS`, sheet `art/scenery/scenery-light`, one for all seasons, keys `scenery-light-sun-shafts-a` and `-b`.
+  They are drawn over figures and crowns with additive blending, by day in dry weather, at full strength (about 0.45 in winter,
+  as snow is bright already), fading in and out over an hour or so.
+- **Dim green light:** the mocks multiply the picture by (0.80, 0.91, 0.83) in summer before the shafts are added; the other seasons'
+  values are `DIM` in the mock script. It is a proposal for the engine, not built.
+- **Night:** `glowcaps` becomes `glowcaps-lit`, and `spirit-stone` becomes `spirit-stone-awake` for good after the gift.
+- **Sources:** `art-source/scenery/`; the PNGs are the source, `scenery-secret-woods-shape-pass.py` is frozen.
+- **Review images:** `art-source/build/review/wild/a3b-*.png`, from `scripts/art/mock_secret_woods.py`.
+- **Left:** the markers on the map (M6), `SCENERY_LIGHTS` for `glowcaps-lit` and `spirit-stone-awake` with their swaps, the shafts and
+  the dim light in the engine. The winter bracken is the weakest piece.

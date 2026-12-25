@@ -38,7 +38,7 @@ def pic(name, season, frame=0):
                 if os.path.exists(os.path.join(folder, n)):
                     idx = px.read_indexed(os.path.join(folder, n))
                     return Image.fromarray(px.to_rgba(idx, px.variant_palette(PALETTE[season])), "RGBA")
-    for s in ("scenery-small", "scenery", "scenery-large"):
+    for s in ("scenery-small", "scenery", "scenery-large", "scenery-huge"):
         cells, anchors = sheet(f"scenery/{s}-{season}")
         k = f"scenery-{season}-{key}"
         if k in cells:
