@@ -25,7 +25,8 @@ import { fitIcon } from "./icon-fit";
 import { iconKey, toolTierKey } from "./art";
 import { frame, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { WornPanel, type WornKey } from "./pack-worn";
+import { WornPanel } from "./pack-worn";
+import { wornStep, type WornKey } from "../core/wornslots";
 import { button, slot, TEXT, type UiButton, type UiSlot } from "./ui-kit";
 
 const COLS = 12;
@@ -53,6 +54,8 @@ export class PackScene extends Phaser.Scene {
   private state!: GameState;
   private selected: number | undefined;
   private cursor = 0;
+  /** The worn slot the keyboard stands on; undefined while it is in the pack. */
+  private wornKey: WornKey | undefined;
   private splitting = false;
   private trashAsked = false;
   private cells: {
@@ -82,6 +85,7 @@ export class PackScene extends Phaser.Scene {
     this.state = this.registry.get(STATE_KEY) as GameState;
     this.selected = undefined;
     this.cursor = 0;
+    this.wornKey = undefined;
     this.splitting = false;
     this.trashAsked = false;
     this.flash = undefined;
@@ -155,11 +159,14 @@ export class PackScene extends Phaser.Scene {
     this.lockedSlots();
 
     const kb = this.input.keyboard;
-    kb?.on("keydown-LEFT", () => this.moveCursor(-1));
-    kb?.on("keydown-RIGHT", () => this.moveCursor(1));
-    kb?.on("keydown-UP", () => this.moveCursor(-COLS));
-    kb?.on("keydown-DOWN", () => this.moveCursor(COLS));
-    kb?.on("keydown-ENTER", () => this.tap(this.cursor));
+    kb?.on("keydown-LEFT", () => this.moveCursor(-1, 0));
+    kb?.on("keydown-RIGHT", () => this.moveCursor(1, 0));
+    kb?.on("keydown-UP", () => this.moveCursor(0, -1));
+    kb?.on("keydown-DOWN", () => this.moveCursor(0, 1));
+    kb?.on("keydown-ENTER", () => {
+      if (this.wornKey === undefined) this.tap(this.cursor);
+      else this.tapWorn(this.wornKey);
+    });
     this.refresh();
   }
 
@@ -259,10 +266,17 @@ export class PackScene extends Phaser.Scene {
     return button(this, x, y, 96, 44, label, run, { danger });
   }
 
-  private moveCursor(by: number): void {
-    const next = this.cursor + by;
-    if (next < 0 || next >= this.state.inventory.size) return;
-    this.cursor = next;
+  /** Arrow keys: down from the last pack row goes to the slots round the farmer, up comes back. */
+  private moveCursor(dx: number, dy: number): void {
+    if (this.wornKey !== undefined)
+      this.wornKey = wornStep(this.wornKey, dx, dy);
+    else {
+      const next = this.cursor + dx + dy * COLS;
+      if (next < 0) return;
+      if (next < this.state.inventory.size) this.cursor = next;
+      else if (dy > 0) this.wornKey = this.cursor % COLS < 2 ? 0 : "hat";
+      else return;
+    }
     this.refresh();
   }
 
@@ -272,6 +286,7 @@ export class PackScene extends Phaser.Scene {
    * taps at once.
    */
   private down(i: number, p: Phaser.Input.Pointer): void {
+    this.wornKey = undefined;
     if (!this.state.inventory.slot(i)) {
       this.tap(i);
       return;
@@ -398,7 +413,7 @@ export class PackScene extends Phaser.Scene {
     this.cells.forEach((c, i) => {
       const stack = inv.slot(i);
       const picked = i === this.selected;
-      const here = i === this.cursor;
+      const here = i === this.cursor && this.wornKey === undefined;
       c.slot.set(picked ? "selected" : here ? "hover" : "empty");
       const toolId = stack ? toolOfId(splitQuality(stack.id).base) : undefined;
       const tier = toolId
@@ -428,14 +443,16 @@ export class PackScene extends Phaser.Scene {
         dateText(this.state.day.clock.day),
       ].filter(Boolean),
     );
-    this.worn.refresh();
+    this.worn.refresh(this.wornKey);
     this.splitBtn.setLabel(this.splitting ? "Split: on" : "Split");
     const at = this.selected ?? this.cursor;
     const stack = inv.slot(at);
     if (this.flash !== undefined) {
       this.note.setText(this.flash);
       this.flash = undefined;
-    } else if (stack) {
+    } else if (this.wornKey !== undefined)
+      this.note.setText(this.worn.describe(this.wornKey));
+    else if (stack) {
       const { base, quality } = splitQuality(stack.id);
       const tool = toolOfId(base);
       const name = tool
