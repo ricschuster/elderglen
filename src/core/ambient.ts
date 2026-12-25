@@ -59,9 +59,9 @@ export const WIND = {
  * Placeholder numbers.
  */
 export const CROWN = {
-  calm: { slotMs: 12000, odds: 0.3, mid: 0.4, gust: 0.5 },
-  rain: { slotMs: 8500, odds: 0.55, mid: 0.8, gust: 0.7 },
-  storm: { slotMs: 6500, odds: 0.8, mid: 1, gust: 0.9 },
+  calm: { slotMs: 12000, odds: 0.3, mid: 0.4, gust: 0.4 },
+  rain: { slotMs: 8500, odds: 0.55, mid: 0.8, gust: 0.55 },
+  storm: { slotMs: 6500, odds: 0.8, mid: 1, gust: 0.7 },
   leanMs: [3000, 4800] as const,
   lagMs: 600,
   /** A tree's own delay after a gust reaches it, up to this. */
