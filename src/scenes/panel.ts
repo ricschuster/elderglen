@@ -399,22 +399,25 @@ export class Menu {
       this.objects.push(label);
       if (row.detail) {
         const detailX = x + w - row.buttons.length * (bw + 4) - 12;
-        this.objects.push(
-          this.scene.add
-            .text(detailX, ry + this.rowH / 2 - 2, row.detail, {
-              ...TEXT.small,
-              align: "right",
-              // Wrap into the room between the label and the buttons, not over the label.
-              wordWrap: {
-                width: Math.max(
-                  120,
-                  detailX - (x + 12 + iconW + label.width) - 24,
-                ),
-              },
-            })
-            .setOrigin(1, 0.5)
-            .setAlpha(alpha),
-        );
+        const detail = this.scene.add
+          .text(detailX, ry + this.rowH / 2 - 2, row.detail, {
+            ...TEXT.small,
+            align: "right",
+            // Wrap into the room between the label and the buttons, not over the label.
+            wordWrap: {
+              width: Math.max(
+                120,
+                detailX - (x + 12 + iconW + label.width) - 24,
+              ),
+            },
+          })
+          .setOrigin(1, 0.5)
+          .setAlpha(alpha);
+        this.objects.push(detail);
+        // Beside an icon, a long name is narrowed rather than run under the words.
+        const room = detailX - detail.width - (x + 12 + iconW) - 8;
+        if (row.icon !== undefined && label.width > room)
+          label.setScale(room / label.width, 1);
       }
       const bh = Math.floor((this.rowH - 6) / 4) * 4;
       row.buttons.forEach((b, n) => {
