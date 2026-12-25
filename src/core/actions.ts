@@ -430,9 +430,9 @@ function dropSpot(
 }
 
 /**
- * Goods from a tree, stump, log or twig. Outdoors they lie on the ground on the
- * nearest open tile and are pulled in by walking over them (note 43, "Drops
- * lie on the ground"), so a full pack never refuses them. Indoors a pile would
+ * Goods from a tree, stump, twig or weed. Outdoors they lie on the ground on its
+ * tile and are pulled in from any tile beside it (note 43, "Drops lie on the
+ * ground"; note 146, G19), so a full pack never refuses them. Indoors a pile would
  * land on the farm, so they go straight to the pack, and what does not fit
  * lies on the farm ground as before.
  */
@@ -450,8 +450,9 @@ function giveGoods(
     noteGathered(g, id, fits);
   }
   if (fits < n) {
-    const spot = dropSpot(g, map, x, y);
-    g.ground.drop(spot.x, spot.y, id, n - fits);
+    // Outdoors they land where the thing stood, in reach of whoever hit it.
+    const spot = map?.indoors ? dropSpot(g, map, x, y) : { x, y };
+    g.ground.drop(spot.x, spot.y, id, n - fits, { x, y });
     if (!map?.indoors) noteGathered(g, id, n);
   }
 }
@@ -799,8 +800,8 @@ export function plantTree(
 /**
  * Cut a weed with any tool, in one swing at that tool's energy cost, so a tap
  * never needs a tool swap (`docs/design/29_weeds.md`). A weed has a 50 percent
- * chance of 1 fiber. Fiber goes to the backpack, or lands on the ground nearby
- * if it does not fit. A weed that drops no fiber may drop a mixed seed.
+ * chance of 1 fiber. Fiber lands on the ground nearby, to be pulled in (note
+ * 146, G19). A weed that drops no fiber may drop a mixed seed.
  */
 export function clearWeed(
   g: GameState,
@@ -831,13 +832,8 @@ export function clearWeed(
         ? MIXED_SEED
         : undefined;
   if (!drop) return { ok: true };
-  if (g.inventory.add(drop)) {
-    noteGathered(g, drop);
-    return { ok: true, item: drop };
-  }
-  const spot = dropSpot(g, map, x, y);
-  g.ground.drop(spot.x, spot.y, drop, 1);
-  return { ok: true };
+  giveGoods(g, map, x, y, drop, 1);
+  return { ok: true, item: drop };
 }
 
 /**

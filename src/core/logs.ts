@@ -39,7 +39,7 @@ export function chopLog(g: GameState, log: LogSpot): LogResult {
     swingCost(LOG_ENERGY, g.toolTiers.axe, g.skills.level("foraging")),
     0,
   );
-  g.ground.drop(log.x, log.y, HARDWOOD, LOG_HARDWOOD);
+  g.ground.drop(log.x, log.y, HARDWOOD, LOG_HARDWOOD, log);
   noteGathered(g, HARDWOOD, LOG_HARDWOOD);
   const level = g.skills.gain("foraging", LOG_XP);
   setFlag(g, log.flag);

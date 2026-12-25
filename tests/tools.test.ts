@@ -164,7 +164,8 @@ describe("injected RNG (issue 977)", () => {
       0,
     );
     expect(out.ok).toBe(true);
-    return g.inventory.count("fiber");
+    // the fiber bursts onto the ground (note 146, G19)
+    return g.ground.each().filter((p) => p.id === "fiber").length;
   };
 
   it("a fixed RNG makes the weed drop deterministic", () => {

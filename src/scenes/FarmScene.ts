@@ -375,7 +375,7 @@ import {
 } from "./farm-pet";
 import { animalAction, syncAnimals, type AnimalHerd } from "./farm-animals";
 import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
-import { pickupRadius } from "../core/ground";
+import { GroundDrops } from "./drops";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
 import { COVERS_KEY, UI_SIZE_KEY, WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
@@ -623,6 +623,8 @@ export class FarmScene extends Phaser.Scene {
     (image) => this.touch.partsOf(image),
   );
   canopies = new CanopyFade(this.fadeLayer);
+  /** Goods bursting out and flying to the farmer (`drops.ts`). */
+  drops = new GroundDrops(this);
   /** The edge wood trees the map art drew, which fade the same way; kept until the map is redrawn (note 119 step 4). */
   woodCanopies = new CanopyFade(this.fadeLayer);
   /** Weeds, grass and bushes rustle and trees shake when touched (note 119 step 11.7a, look only). */
@@ -957,6 +959,7 @@ export class FarmScene extends Phaser.Scene {
     const ts = this.map.tileSize;
     // Plots and forage sit on the tiles, under the player.
     this.ground = this.add.graphics().setDepth(DEPTH.decal);
+    this.drops.reset();
     this.sprites = [];
     this.canopies.clear();
     this.woodCanopies.clear();
@@ -1648,7 +1651,7 @@ export class FarmScene extends Phaser.Scene {
     if (!isGuest()) {
       this.repeatUse(delta * DEV_SPEED);
       this.dragSoilWork();
-      this.pickUp();
+      this.drops.update(delta);
       updateCombat(this, dt);
     } else guestCombatView(this);
 
@@ -2184,28 +2187,6 @@ export class FarmScene extends Phaser.Scene {
     if (last && last.x === t.x && last.y === t.y) return;
     this.dragTile = t;
     if (last) this.use();
-  }
-
-  /** Pull in goods lying on the ground near the player, as far as the bag has room. */
-  private pickUp(): void {
-    // A mine floor has its own ground; elsewhere the farm or an area map outdoors.
-    const ground = this.floorState
-      ? this.floorState.ground
-      : this.outdoorWorld
-        ? this.state.ground
-        : undefined;
-    if (!ground || ground.count === 0) return;
-    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
-    if (
-      ground.collect(
-        this.state.inventory,
-        here,
-        pickupRadius(this.state.equipment.magnetBonus()),
-      )
-    ) {
-      audio.sfx("item.pickup");
-      this.render();
-    }
   }
 
   /**
@@ -3795,7 +3776,12 @@ export class FarmScene extends Phaser.Scene {
   private report(result: Outcome, silent = false): void {
     if (!silent)
       audio.sfx(
-        result.ok ? (result.item ? "item.pickup" : "world.place") : "ui.error",
+        // goods on their way out of a tree or rock sound when they reach the farmer
+        result.ok
+          ? result.item && !this.drops.pending()
+            ? "item.pickup"
+            : "world.place"
+          : "ui.error",
       );
     if (result.ok && result.levelUp) audio.sfx("ui.levelup");
     if (!result.ok) {
