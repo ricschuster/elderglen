@@ -185,8 +185,13 @@ export class ShopScene extends Phaser.Scene {
         ? this.buyIds[this.buyMenu.cursor]
         : this.sellIds[this.sellMenu.cursor];
     if (id === undefined) return void this.about.setText("");
+    const def = itemById(id);
     const tip = itemTip(id);
-    this.about.setText(`${tip.name}: ${ABOUT[id] ?? tip.text}`);
+    // Something to buy with no words of its own: its sell price would mislead.
+    const text =
+      ABOUT[id] ??
+      (column === 1 || def?.description || tip.kind !== "Item" ? tip.text : "");
+    this.about.setText(text ? `${tip.name}: ${text}` : tip.name);
   }
 
   private refresh(): void {
@@ -219,7 +224,7 @@ export class ShopScene extends Phaser.Scene {
         icon: iconKey(id) ?? "",
         detail:
           short > 0
-            ? `${price}g, ${short}g short`
+            ? `${price}g\n${short}g short`
             : `${price}g  have ${g.inventory.count(id)}`,
         buttons: furnStyle(this.stockName)
           ? [{ text: "Buy", run: tryBuy(1) }]

@@ -294,3 +294,5 @@ Settled where the notes left gaps. All numbers are placeholders (note 07).
 - The split of the 81 recipes between rings once the regions are designed.
 - The house upgrade price is Stardew's and may need tuning, since our economy
   is untested at that scale.
+
+Since note 146 (G4) the stove shows the dishes as a grid of icons with a detail panel, like crafting; a dish with no icon shows its name in the cell.
