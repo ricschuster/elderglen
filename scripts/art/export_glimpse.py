@@ -471,8 +471,8 @@ UI = [
     ("ui-close", None), ("ui-close-pressed", None),
     ("ui-tooltip", [3, 3, 3, 3]), ("ui-nameplate", [4, 4, 4, 4]),
     ("ui-dialogue", [10, 10, 10, 10]), ("ui-portrait-well", [4, 4, 4, 4]),
-    ("ui-initial", None), ("ui-clock", [6, 6, 6, 6]), ("ui-dial", None),
-    ("ui-energy-frame", [3, 3, 4, 4]), ("ui-energy-fill", None), ("ui-energy-low", None),
+    ("ui-initial", None), ("ui-clock", [8, 8, 8, 8]), ("ui-dial", None),
+    ("ui-energy-frame", [6, 6, 6, 17]), ("ui-energy-fill", None), ("ui-energy-low", None),
     ("ui-heart-full", None), ("ui-heart-empty", None), ("ui-heart-grey", None),
     ("ui-box-ticked", None), ("ui-box-open", None),
     ("ui-dial-big", None), ("ui-coin", None),
@@ -484,6 +484,11 @@ UI = [
     (f"ui-tabicon-{t}", None)
     for t in ("pack", "skills", "social", "map", "crafting", "animals", "special",
               "collections", "guide", "options", "exit")
+] + [
+    # Note 146 G8 (art-source/ui/ui-clock.py): the clock panel's weather and event icons.
+    (f"ui-{i}", None)
+    for i in ("weather-sun", "weather-rain", "weather-storm", "weather-snow",
+              "event-festival", "event-birthday")
 ]
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]

@@ -1,5 +1,5 @@
 {
-  "cell": [32, 32],
+  "cell": [37, 36],
   "names": [
     "ui-panel",
     "ui-inset",
@@ -47,7 +47,13 @@
     "ui-tabicon-collections",
     "ui-tabicon-guide",
     "ui-tabicon-options",
-    "ui-tabicon-exit"
+    "ui-tabicon-exit",
+    "ui-weather-sun",
+    "ui-weather-rain",
+    "ui-weather-storm",
+    "ui-weather-snow",
+    "ui-event-festival",
+    "ui-event-birthday"
   ],
   "sizes": {
     "ui-panel": [32, 32],
@@ -69,20 +75,20 @@
     "ui-dialogue": [32, 32],
     "ui-portrait-well": [16, 16],
     "ui-initial": [14, 14],
-    "ui-clock": [16, 16],
+    "ui-clock": [24, 24],
     "ui-dial": [16, 12],
-    "ui-energy-frame": [10, 24],
-    "ui-energy-fill": [4, 4],
-    "ui-energy-low": [4, 4],
+    "ui-energy-frame": [18, 36],
+    "ui-energy-fill": [8, 4],
+    "ui-energy-low": [8, 4],
     "ui-heart-full": [7, 6],
     "ui-heart-empty": [7, 6],
     "ui-heart-grey": [7, 6],
     "ui-box-ticked": [7, 7],
     "ui-box-open": [7, 7],
-    "ui-dial-big": [26, 30],
+    "ui-dial-big": [37, 26],
     "ui-coin": [9, 9],
     "ui-season-spring": [11, 11],
-    "ui-season-summer": [11, 11],
+    "ui-season-summer": [13, 13],
     "ui-season-fall": [11, 11],
     "ui-season-winter": [11, 11],
     "ui-crest": [26, 9],
@@ -96,7 +102,13 @@
     "ui-tabicon-collections": [16, 16],
     "ui-tabicon-guide": [16, 16],
     "ui-tabicon-options": [16, 16],
-    "ui-tabicon-exit": [16, 16]
+    "ui-tabicon-exit": [16, 16],
+    "ui-weather-sun": [13, 13],
+    "ui-weather-rain": [13, 13],
+    "ui-weather-storm": [13, 13],
+    "ui-weather-snow": [13, 13],
+    "ui-event-festival": [13, 13],
+    "ui-event-birthday": [13, 13]
   },
   "slices": {
     "ui-panel": [10, 10, 10, 10],
@@ -112,7 +124,7 @@
     "ui-nameplate": [4, 4, 4, 4],
     "ui-dialogue": [10, 10, 10, 10],
     "ui-portrait-well": [4, 4, 4, 4],
-    "ui-clock": [6, 6, 6, 6],
-    "ui-energy-frame": [3, 3, 4, 4]
+    "ui-clock": [8, 8, 8, 8],
+    "ui-energy-frame": [6, 6, 6, 17]
   }
 }

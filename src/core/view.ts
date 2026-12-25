@@ -123,8 +123,9 @@ export function hudContentW(slot: number): number {
 }
 
 /**
- * Desktop HUD units beside the bar on the top row: the clock panel (300), its margin from the
- * window's right edge (16), and a 12 unit gap each side of the bar (note 102).
+ * Desktop HUD units beside the bar on the top row: 300 kept for the clock panel (228 wide since
+ * note 146 G8; the room is unchanged so the toolbar keeps its size and place), its margin from
+ * the window's right edge (16), and a 12 unit gap each side of the bar (note 102).
  */
 export const TOP_ROW_EXTRA = 300 + 16 + 2 * 12;
 

@@ -20,7 +20,7 @@ import type { GameState } from "../core/save";
 import { weaponById } from "../core/combat";
 import type { Settings } from "../core/bindings";
 import { desktopHint } from "./controls";
-import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
+import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE, PANEL_W } from "./hudpanel";
 import { itemTip, type ItemTip } from "../core/itemtip";
 import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
@@ -347,7 +347,7 @@ export class Hud {
     );
     if (this.touch) {
       // Menu and Journal stack under the clock panel; Craft and Hats sit beside it.
-      const colX = PANEL_LEFT_BASE + 86;
+      const colX = PANEL_LEFT_BASE + (PANEL_W - 92) / 2;
       skills.move(colX, PANEL_BOTTOM + 52);
       journal.move(colX, PANEL_BOTTOM + 8);
       craft.move(PANEL_LEFT_BASE - 96, 16);
