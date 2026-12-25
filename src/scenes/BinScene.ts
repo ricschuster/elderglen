@@ -6,7 +6,7 @@ import { isOre } from "../core/ore";
 import { isToolId } from "../core/toolitems";
 import { sellMultiplier } from "../core/professions";
 import type { GameState } from "../core/save";
-import { frame, Menu, TOUCH_ROW_H, type Row, hintLine } from "./panel";
+import { frame, hintLine } from "./panel";
 import { pendingByPlayer, settlementSplitText } from "../core/settlementsplit";
 import {
   currentSession,
@@ -16,8 +16,26 @@ import {
 } from "../net/session";
 import { closeWhenDone, followGuest } from "./guestlive";
 import { STATE_KEY } from "./state";
+import { iconKey } from "./art";
 import { WINDOW_FILL } from "./panel";
-import { button, COLOR, TEXT, INK, panel } from "./ui-kit";
+import { button, COLOR, TEXT, INK, panel, inset } from "./ui-kit";
+import { itemCell, itemIcon } from "./ui-items";
+
+/** The two grids of cells: the pack at the left, the bin at the right. */
+const COLS = 6;
+const ROWS = 3;
+const STEP = 68;
+const GRID_X = [44, 508] as const;
+const GRID_Y = 108;
+
+/** One cell's goods: what it shows, its words, and how all or a part of it moves. */
+interface Entry {
+  item: string;
+  count: number;
+  words: string;
+  all: () => void;
+  part: () => void;
+}
 
 /** The quantity prompt: which item, how many, and the most the backpack holds. */
 interface Prompt {
@@ -28,14 +46,24 @@ interface Prompt {
 
 /**
  * The shipping bin screen, drawn over the paused farm. The backpack is on the
- * left and what is in the bin on the right. Tapping a stack moves all of it;
- * the prompt moves part. Anything shipped can come back until the player
+ * left and what is in the bin on the right, both as cells of icons. Tapping a
+ * stack moves all of it; a right click, or a tap with "Tap: part" on, asks how
+ * many to ship or takes one back. The goods last put in have their own line. Anything shipped can come back until the player
  * sleeps (`docs/design/28_shipping_bin.md`).
  */
 export class BinScene extends Phaser.Scene {
   private state!: GameState;
-  private packMenu!: Menu;
-  private binMenu!: Menu;
+  /** The cursor's cell and first shown row, for the pack and the bin. */
+  private cursor: [number, number] = [0, 0];
+  private first: [number, number] = [0, 0];
+  private entries: [Entry[], Entry[]] = [[], []];
+  private drawn: { destroy(): void }[] = [];
+  private detail!: Phaser.GameObjects.Text;
+  private waiting = false;
+  /** A tap moves a part of the stack instead of all of it. */
+  private partly = false;
+  /** What this player shipped last here; a guest's bin does not say. */
+  private lastId: string | undefined;
   private money!: Phaser.GameObjects.Text;
   private message!: Phaser.GameObjects.Text;
   private pays!: Phaser.GameObjects.Text;
@@ -53,6 +81,12 @@ export class BinScene extends Phaser.Scene {
     this.oreOnly = data?.oreOnly === true;
     this.state = this.registry.get(STATE_KEY) as GameState;
     this.column = 0;
+    this.cursor = [0, 0];
+    this.first = [0, 0];
+    this.drawn = [];
+    this.waiting = false;
+    this.partly = false;
+    this.lastId = undefined;
     this.prompt = undefined;
     this.promptObjects = [];
   }
@@ -71,67 +105,116 @@ export class BinScene extends Phaser.Scene {
     );
     this.money = money;
     this.message = message;
-    this.pays = this.add.text(48, 432, "", {
+    this.pays = this.add.text(48, 424, "", {
       ...TEXT.body,
       color: INK.ink,
     });
+    this.detail = this.add.text(48, 402, "", {
+      ...TEXT.body,
+      color: INK.inkSoft,
+    });
     hintLine(
       this,
-      "Arrows: move   Enter: ship all / take all   Space: ship some / take 1   Esc: close",
+      "Arrows: move  Tab: side  Enter: all  Space: part  Esc: close",
     );
-    this.packMenu = new Menu(this, {
-      x: 44,
-      y: 64,
-      w: 430,
-      title: "Backpack",
-      visible: 6,
-      rowH: TOUCH_ROW_H,
-    });
-    this.binMenu = new Menu(this, {
-      x: 486,
-      y: 64,
-      w: 430,
-      title: "Shipped today",
-      visible: 6,
-      rowH: TOUCH_ROW_H,
-    });
+    this.add.text(GRID_X[0], 82, "Backpack", TEXT.body);
+    this.add.text(GRID_X[1], 82, "Shipped today", TEXT.body);
     const kb = this.input.keyboard;
+    kb?.addCapture("TAB");
     const free = (f: () => void) => () => {
       if (!this.prompt) f();
     };
     kb?.on("keydown-UP", () =>
-      this.prompt ? this.adjust(1) : this.active.move(-1),
+      this.prompt ? this.adjust(1) : this.move(0, -1),
     );
     kb?.on("keydown-DOWN", () =>
-      this.prompt ? this.adjust(-1) : this.active.move(1),
+      this.prompt ? this.adjust(-1) : this.move(0, 1),
     );
     kb?.on(
       "keydown-LEFT",
-      free(() => this.focus(0)),
+      free(() => this.move(-1, 0)),
     );
     kb?.on(
       "keydown-RIGHT",
-      free(() => this.focus(1)),
+      free(() => this.move(1, 0)),
+    );
+    kb?.on(
+      "keydown-TAB",
+      free(() => this.focus(this.column === 0 ? 1 : 0)),
     );
     kb?.on("keydown-ENTER", () =>
-      this.prompt ? this.confirm() : this.active.press(0),
+      this.prompt ? this.confirm() : this.press(false),
     );
     kb?.on(
       "keydown-SPACE",
-      free(() => this.active.press(1)),
+      free(() => this.press(true)),
     );
-    this.focus(0);
-  }
-
-  private get active(): Menu {
-    return this.column === 0 ? this.packMenu : this.binMenu;
+    this.input.mouse?.disableContextMenu();
+    const wheel = (
+      p: Phaser.Input.Pointer,
+      _o: unknown,
+      _x: number,
+      dy: number,
+    ) => {
+      if (this.prompt) return;
+      this.scroll(p.worldX < 480 ? 0 : 1, Math.sign(dy));
+    };
+    this.input.on("wheel", wheel);
+    this.events.once("shutdown", () => this.input.off("wheel", wheel));
+    this.refresh();
   }
 
   private focus(column: 0 | 1): void {
     this.column = column;
-    this.packMenu.setFocus(column === 0);
-    this.binMenu.setFocus(column === 1);
     this.refresh();
+  }
+
+  /** Step the cursor; past a side edge it goes over to the other grid. */
+  private move(dx: number, dy: number): void {
+    const side = this.column;
+    const n = this.entries[side].length;
+    const at = this.cursor[side];
+    const col = at % COLS;
+    if (dx > 0 && side === 0 && (col === COLS - 1 || at >= n - 1))
+      return this.focus(1);
+    if (dx < 0 && side === 1 && col === 0) return this.focus(0);
+    const next = at + dx + dy * COLS;
+    if (next < 0 || next >= n) return;
+    this.point(side, next);
+    this.refresh();
+  }
+
+  /** Put the cursor on a cell and scroll its row into view. */
+  private point(side: 0 | 1, at: number): void {
+    this.column = side;
+    this.cursor[side] = at;
+    const row = Math.floor(at / COLS);
+    this.first[side] = Phaser.Math.Clamp(this.first[side], row - ROWS + 1, row);
+  }
+
+  private scroll(side: 0 | 1, step: number): void {
+    const rows = Math.ceil(this.entries[side].length / COLS);
+    const first = Phaser.Math.Clamp(
+      this.first[side] + step,
+      0,
+      Math.max(0, rows - ROWS),
+    );
+    if (first === this.first[side]) return;
+    this.first[side] = first;
+    // The cursor comes along, so it stays on a shown row.
+    const row = Math.floor(this.cursor[side] / COLS);
+    const to = Phaser.Math.Clamp(row, first, first + ROWS - 1);
+    this.cursor[side] = Math.min(
+      this.cursor[side] + (to - row) * COLS,
+      this.entries[side].length - 1,
+    );
+    this.refresh();
+  }
+
+  private press(part: boolean): void {
+    const entry = this.entries[this.column][this.cursor[this.column]];
+    if (part) entry?.part();
+    else entry?.all();
   }
 
   private say(text: string): void {
@@ -145,6 +228,7 @@ export class BinScene extends Phaser.Scene {
 
   private ship(id: string, n: number): void {
     const g = this.state;
+    this.lastId = id;
     const net = currentSession();
     if (net instanceof GuestSession)
       return void net.sendIntent({ kind: "ship", id, n, ore: this.oreOnly });
@@ -175,14 +259,18 @@ export class BinScene extends Phaser.Scene {
     );
   }
 
+  /** Draw again on the next frame: the cell or button that asked is destroyed by it. */
   private refresh(): void {
-    const g = this.state;
-    this.money.setText(`Money ${g.money}g`);
-    const split = settlementSplitText(pendingByPlayer(g.bin.each()));
-    this.pays.setText(
-      `The bin pays ${g.bin.total()}g tonight.${split ? ` (${split})` : ""}`,
-    );
+    if (this.waiting) return;
+    this.waiting = true;
+    this.time.delayedCall(0, () => {
+      this.waiting = false;
+      this.draw();
+    });
+  }
 
+  private packEntries(): Entry[] {
+    const g = this.state;
     const ids: string[] = [];
     for (let i = 0; i < g.inventory.size; i++) {
       const slot = g.inventory.slot(i);
@@ -194,52 +282,155 @@ export class BinScene extends Phaser.Scene {
       )
         ids.push(slot.id);
     }
-    const packRows: Row[] = ids.map((id) => {
-      const def = itemById(id);
+    return ids.map((id) => {
       const count = g.inventory.count(id);
       const unit = Math.floor(
-        (def?.sellPrice ?? 0) * sellMultiplier(g.skills, id),
+        (itemById(id)?.sellPrice ?? 0) * sellMultiplier(g.skills, id),
       );
       return {
-        label: `${itemTip(id).name}  x${count}`,
-        detail: `${unit}g`,
-        dim: !def,
-        buttons: [
-          { text: "Ship all", run: () => this.ship(id, count) },
-          {
-            text: "Ship some",
-            run: () => this.ask({ id, have: count, n: Math.min(count, 1) }),
-          },
-        ],
+        item: id,
+        count,
+        words: `${this.name(id)}  x${count}  ${unit}g each`,
+        all: () => this.ship(id, count),
+        part: () => this.ask({ id, have: count, n: 1 }),
       };
     });
-    this.packMenu.setRows(
-      packRows.length > 0
-        ? packRows
-        : [
-            {
-              label: this.oreOnly ? "No ore to ship." : "Nothing to ship.",
-              dim: true,
-              buttons: [],
-            },
-          ],
-    );
+  }
 
-    const binRows: Row[] = g.bin.each().map((line, index) => ({
-      label: `${this.name(line.id)}  x${line.count}`,
-      detail: `${line.unit}g each`,
-      buttons: [
-        {
-          text: "Take all",
-          run: () => this.take(index, line.count),
-        },
-        { text: "Take 1", run: () => this.take(index, 1) },
-      ],
+  private binEntries(): Entry[] {
+    return this.state.bin.each().map((line, index) => ({
+      item: line.id,
+      count: line.count,
+      words: `${this.name(line.id)}  x${line.count}  ${line.unit}g each`,
+      all: () => this.take(index, line.count),
+      part: () => this.take(index, 1),
     }));
-    this.binMenu.setRows(
-      binRows.length > 0
-        ? binRows
-        : [{ label: "The bin is empty.", dim: true, buttons: [] }],
+  }
+
+  private draw(): void {
+    const g = this.state;
+    this.money.setText(`Money ${g.money}g`);
+    const split = settlementSplitText(pendingByPlayer(g.bin.each()));
+    this.pays.setText(
+      `The bin pays ${g.bin.total()}g tonight.${split ? ` (${split})` : ""}`,
+    );
+    for (const o of this.drawn.splice(0)) o.destroy();
+    this.entries = [this.packEntries(), this.binEntries()];
+    this.drawGrid(0, this.oreOnly ? "No ore to ship." : "Nothing to ship.");
+    this.drawGrid(1, "The bin is empty.");
+    this.drawLast();
+    const at = this.entries[this.column][this.cursor[this.column]];
+    this.detail.setText(at?.words ?? "");
+    this.drawn.push(
+      button(
+        this,
+        660,
+        448,
+        136,
+        44,
+        this.partly ? "Tap: part" : "Tap: all",
+        () => {
+          this.partly = !this.partly;
+          this.refresh();
+        },
+      ),
+    );
+    // An open prompt stays on top of what was just drawn.
+    if (this.prompt) this.drawPrompt();
+  }
+
+  private drawGrid(side: 0 | 1, empty: string): void {
+    const list = this.entries[side];
+    const x0 = GRID_X[side];
+    this.cursor[side] = Math.max(
+      0,
+      Math.min(this.cursor[side], list.length - 1),
+    );
+    const rows = Math.ceil(list.length / COLS);
+    this.first[side] = Math.max(0, Math.min(this.first[side], rows - ROWS));
+    const from = this.first[side] * COLS;
+    for (let i = 0; i < COLS * ROWS; i++) {
+      const at = from + i;
+      const entry = list[at];
+      const x = x0 + (i % COLS) * STEP;
+      const y = GRID_Y + Math.floor(i / COLS) * STEP;
+      const cell = itemCell(this, x, y, {
+        item: entry?.item,
+        count: entry?.count,
+        selected: !!entry && side === this.column && at === this.cursor[side],
+      });
+      this.drawn.push(cell);
+      if (!entry) continue;
+      // Goods with no picture yet show the start of their name.
+      if (!iconKey(entry.item))
+        this.drawn.push(
+          this.add
+            .text(x + 32, y + 24, this.name(entry.item).slice(0, 6), TEXT.body)
+            .setOrigin(0.5),
+        );
+      cell.hit.on("pointerover", () => {
+        if (this.prompt) return;
+        if (this.column === side && this.cursor[side] === at) return;
+        this.point(side, at);
+        this.refresh();
+      });
+      cell.hit.on("pointerdown", (p: Phaser.Input.Pointer) => {
+        this.point(side, at);
+        if (this.partly || p.rightButtonDown()) entry.part();
+        else entry.all();
+        this.refresh();
+      });
+    }
+    if (list.length === 0)
+      this.drawn.push(
+        this.add
+          .text(x0 + (COLS * STEP - 4) / 2, GRID_Y + 100, empty, {
+            ...TEXT.body,
+            color: INK.inkSoft,
+          })
+          .setOrigin(0.5),
+      );
+    if (rows <= ROWS) return;
+    const first = this.first[side];
+    this.drawn.push(
+      button(this, x0 + 260, 68, 68, 36, "Up", () => this.scroll(side, -1), {
+        disabled: first === 0,
+      }),
+      button(this, x0 + 332, 68, 72, 36, "Down", () => this.scroll(side, 1), {
+        disabled: first >= rows - ROWS,
+      }),
+    );
+  }
+
+  /** The goods last put in, with a way back right beside them. */
+  private drawLast(): void {
+    const g = this.state;
+    const lines = g.bin.each();
+    const by = g.players.localId;
+    let index = lines.findIndex(
+      (l) => l.id === this.lastId && (l.by ?? by) === by,
+    );
+    if (index < 0 || !(currentSession() instanceof GuestSession))
+      index = g.bin.lastIndex(by);
+    const line = lines[index];
+    if (!line) return;
+    const y = 334;
+    const back = inset(this, 44, y, 868, 60);
+    const icon = itemIcon(this, 156, y + 30, line.id, 40);
+    this.drawn.push(
+      back,
+      this.add.text(64, y + 18, "Last in", { ...TEXT.body, color: INK.gold }),
+      ...(icon ? [icon] : []),
+      this.add.text(
+        184,
+        y + 18,
+        `${this.name(line.id)}  x${line.count}  ${line.count * line.unit}g`,
+        TEXT.body,
+      ),
+      button(this, 620, y + 8, 160, 44, "Take it back", () =>
+        this.take(index, line.count),
+      ),
+      button(this, 788, y + 8, 108, 44, "Take 1", () => this.take(index, 1)),
     );
   }
 
@@ -316,7 +507,7 @@ export class BinScene extends Phaser.Scene {
         .rectangle(480, 270, WINDOW_FILL, WINDOW_FILL, COLOR.outline, 0.6)
         .setInteractive(),
     );
-    add(panel(this, 250, 144, 460, 252));
+    add(panel(this, 210, 144, 540, 268));
     add(
       this.add
         .text(480, 200, `Ship ${this.name(p.id)}`, {
@@ -352,7 +543,7 @@ export class BinScene extends Phaser.Scene {
     key(592, 330, 92, "Cancel", () => this.closePrompt());
     add(
       this.add
-        .text(480, 380, "Up and down: change   Enter: ship   Esc: cancel", {
+        .text(480, 364, "Up and down: change   Enter: ship   Esc: cancel", {
           ...TEXT.body,
           color: INK.inkSoft,
         })

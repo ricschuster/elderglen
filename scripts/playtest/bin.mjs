@@ -37,11 +37,11 @@ if ((await have(first)) !== 0)
 if (!(await binLines()).some((l) => l.id === first && l.count === firstCount))
   finding("the shipped stack is not in the bin");
 
-// Take it back with the right-hand list, then ship part through the prompt.
-await bot.key("ArrowRight", 100);
+// Take it back from the right-hand grid, then ship part through the prompt.
+await bot.key("Tab", 100);
 await bot.key("Enter", 200);
 if ((await have(first)) !== firstCount) finding("Take all did not return it");
-await bot.key("ArrowLeft", 100);
+await bot.key("Tab", 100);
 await bot.key("Space", 200); // Ship some: opens the prompt at 1
 await bot.key("ArrowUp", 100);
 await bot.key("ArrowUp", 100); // 3
