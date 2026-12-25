@@ -304,7 +304,7 @@ function paintSoil(scene: Phaser.Scene, wet: boolean): void {
   const t = paintCanvas(scene, soilKey(wet), SIZE, SIZE);
   const c = t.getContext();
   const [base, furrow, ridge, dot] = wet
-    ? ["#4e3722", "#3c2a19", "#5c4128", "#6a4d31"]
+    ? ["#5f4630", "#4a3522", "#6d5238", "#7b5e40"]
     : ["#9a7a4c", "#7f6339", "#ad8d5c", "#b89868"];
   px(c, base, 0, 0, SIZE, SIZE);
   for (const y of [3, 8, 13]) {

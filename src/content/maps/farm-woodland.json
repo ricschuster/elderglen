@@ -1875,11 +1875,6 @@
               "name": "entry",
               "type": "string",
               "value": "door"
-            },
-            {
-              "name": "requires",
-              "type": "string",
-              "value": "cave-open"
             }
           ]
         },

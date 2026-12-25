@@ -144,6 +144,34 @@ export function canopyTiles(
   return out;
 }
 
+/** The part of the farmer a building may hide, in pixels from the feet: half the width, and the height. */
+export const COVER_BODY = { halfWidth: 5, height: 28 } as const;
+/** A building fades once it hides this share of the farmer's body... */
+export const COVER_START = 0.35;
+/** ...and stays faded until it hides less than this, so one step never makes it flicker. */
+export const COVER_END = 0.25;
+
+/**
+ * The share (0 to 1) of the farmer's body that a picture's opaque pixels hide (note 146 G11).
+ * `opaque` answers for a pixel of the picture; `left`, `top` is where the picture starts on the
+ * map and `x`, `y` where the feet are. Transparent corners beside a gable hide nothing.
+ */
+export function coverShare(
+  opaque: (px: number, py: number) => boolean,
+  left: number,
+  top: number,
+  x: number,
+  y: number,
+): number {
+  const x0 = Math.round(x - left) - COVER_BODY.halfWidth;
+  const y0 = Math.round(y - top) - COVER_BODY.height;
+  let hit = 0;
+  for (let dy = 0; dy < COVER_BODY.height; dy++)
+    for (let dx = 0; dx < COVER_BODY.halfWidth * 2; dx++)
+      if (opaque(x0 + dx, y0 + dy)) hit++;
+  return hit / (COVER_BODY.height * COVER_BODY.halfWidth * 2);
+}
+
 /** The light leaf green a faded canopy's colours move toward (note 119 step 10). */
 export const FADE_TONE: readonly [number, number, number] = [196, 228, 150];
 /** How far toward `FADE_TONE` each colour moves, 0 to 1. */
