@@ -22,7 +22,7 @@ from mock_wild_ground import OUT, T, Scene, big, box_blur, sheet
 
 W, H = 40, 26
 NAMES = re.findall(r'\n  "?([\w-]+)"?: \{\s*size', TABLE[:TABLE.index("export const SUN_SHAFTS")])
-NAMES = NAMES[NAMES.index("seed-stall"):]
+NAMES = NAMES[NAMES.index("seed-stall"):NAMES.index("bandstand")]
 LOOKS = {  # body, hair, and the ramps of hair, shirt and trousers
     "player": ("human-m", "short", "hair", "azure", "wool"), "odette": ("human-f", "bun", "limewash", "root", "wool"),
     "dorrie": ("human-f", "braid", "hair", "gold", "bark"), "alder": ("human-m", "short", "bark", "crop", "wool"),

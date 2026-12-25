@@ -54,7 +54,7 @@ Valley will enjoy it.
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, not yet on the map |
-| A6b | Beach lamps, hedge and green | |
+| A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
@@ -275,3 +275,26 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Lanterns:** any piece `x` with an `x-lit` in the table shows it while the village lamps burn (note 129); the glow comes from
   `SCENERY_LIGHTS`. A lit picture's own frames do not play yet (`brazier-lit` has four).
 - **Review images:** `art-source/build/review/wild/e4*.png` and `e4-surf.gif`.
+
+### A6b: the green, the hedge maze and the Beach's lanterns (2026-12-25)
+
+- **Hedge walls:** `art/scenery/hedge-maze-fall`, 376 tiles of 16 by 32: 47 shapes by the neighbours, 8 pictures of each whose leaves
+  run on from cell to cell. `hedgeMazeKey` in `src/core/scenery.ts` picks the tile. Draw one for every hedge cell and for the row past
+  the south edge, lower half on the cell, sorted by the cell's bottom edge, over a 3 px strip of shade. Cells past the edge count as
+  hedge, so do not leave the edge open. `lay_hedge` in the mock is the reference. The hedge covers 9 px of the cell to its north.
+- **Pieces:** 40 more in `src/core/scenery.ts`, whose head comment says how the sets go together. Fall, the green: bandstand, display
+  table, prize counter, cider stall, judge, three guests, apple barrels, corn stook, gourd heap, bale. Fall, the maze: booth,
+  scarecrow, gourd stack, gourd, ghost, raven, masked guest; lantern, sign, wicket door and clipped ball on the hedge. Summer, the
+  Beach: lantern stall, pole, basket, driftwood bench, three floating lanterns. Both: bonfire and the string of lanterns.
+- **Reused:** `bunting` and its post, `camp-bench`, `signpost`, `dock-lantern` on the pier, the village burrows, the game's chest.
+- **Places on today's maps** (marker tiles):
+  - Green: `bandstand` (18, 6), `show-table` (16, 8), `show-judge` (19, 8), `show-counter` (23, 8), `cider-stall` (10, 12), `camp-bench`
+    (6, 14), `show-neighbour` (9, 9), `show-child` (26, 10), `show-baker` (12, 16), `signpost` (17, 20). The table and both stalls are
+    3 wide on a closed cell of 1: close the cell on each side. The cider stall hides (9, 9), so move that sight to (7, 9).
+  - The green's three roofs are plain houses in no note. The bandstand hides the middle one: drop it, and put a burrow on each side.
+  - Maze: `eve-booth` (3, 4), `bonfire-lit` (2, 8), `hay-seat` (1, 7), `signpost` (2, 14). By sight: a `eve-scarecrow`, b `eve-gourds`,
+    c `eve-ghost`, d `eve-raven`, v `eve-guest`, `sign-g` `hedge-sign`. The cart home stands on a hedge cell, so it is `hedge-wicket`.
+    The chest is the game's own, 7 px higher. Lantern tiles for both years are in the mock.
+  - Beach: `lantern-stall` (73, 44), `bonfire-lit` (67, 46), `driftwood-bench` (76, 46). `dock-lantern` beside the pier's deck.
+- **Review images:** `art-source/build/review/wild/a6b-*.png`, from `scripts/art/mock_green_hedge.py`.
+- **Left:** the hedge pass, the markers, the lights of the lit pieces, and floating lanterns that drift at the launch.
