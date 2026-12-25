@@ -64,11 +64,11 @@ describe("the cottage farmhouse (note 119 step 7)", () => {
     expect(cottageDraws({ ...base, mapId: "farm-woodland" })).toBe(false);
   });
 
-  it("keeps the placeholder house's whole block in the map", () => {
+  it("blocks the house below the two free rows behind its roof (note 146 G12)", () => {
     for (let y = 5; y <= 11; y++)
       for (let x = 57; x <= 67; x++)
         expect(map.isBlocked(x, y), `${x},${y}`).toBe(
-          x !== door.x || y !== door.y,
+          y >= 7 && (x !== door.x || y !== door.y),
         );
   });
 
@@ -77,7 +77,7 @@ describe("the cottage farmhouse (note 119 step 7)", () => {
     expect(open).toEqual([]);
   });
 
-  it("blocks exactly the tiles the solid rect touches, the door tile walkable from the path", () => {
+  it("blocks the tiles the solid rect touches but the strip behind, the door tile walkable from the path", () => {
     const x0 = Math.floor((at.left + COTTAGE_ART.solid.x) / TS);
     const x1 = Math.floor(
       (at.left + COTTAGE_ART.solid.x + COTTAGE_ART.solid.w - 1) / TS,
@@ -95,7 +95,8 @@ describe("the cottage farmhouse (note 119 step 7)", () => {
       for (let x = 0; x < farm.width; x++) {
         const inside = touched.has(`${x},${y}`);
         if (x === door.x && y === door.y) continue;
-        if (inside) expect(map.isBlocked(x, y), `${x},${y}`).toBe(true);
+        if (inside)
+          expect(map.isBlocked(x, y), `${x},${y}`).toBe(!map.isBehind(x, y));
         else
           expect(houseFootprint(tileAt, door, [7, 8, 9]).has(`${x},${y}`)).toBe(
             false,
@@ -126,6 +127,8 @@ describe("the cottage farmhouse (note 119 step 7)", () => {
       const x = Math.floor(o.x / TS);
       const y = Math.floor(o.y / TS);
       if (x < x0 || x > x1 || y < y0 || y > y1) continue;
+      // The walkable strip behind the roof is a region of the house itself (note 146 G12).
+      if (o.name === "behind-house") continue;
       // Only the house door and the entry just below it stand here, and the bin and the
       // mailbox on the front row, off the path (owner, 2026-12-12).
       const allowed =
