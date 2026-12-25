@@ -356,10 +356,11 @@ export class MapFile {
   }
   /**
    * Write the reshaped map. Its `layoutRev` goes up by one, so that an old save is brought over to
-   * the new layout on load (`src/core/relayout.ts`).
+   * the new layout on load (`src/core/relayout.ts`). `sameRev` keeps it, for a second pass over a
+   * layout that no player has seen yet.
    */
-  async save() {
-    this.setProp("layoutRev", (this.prop("layoutRev") ?? 1) + 1);
+  async save({ sameRev = false } = {}) {
+    if (!sameRev) this.setProp("layoutRev", (this.prop("layoutRev") ?? 1) + 1);
     const file = mapPath(this.id);
     const text = await formatMap(this.json, file);
     writeFileSync(file, text);
