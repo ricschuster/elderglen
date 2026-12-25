@@ -10,7 +10,7 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 ## NOW WITH THE OWNER: play comments (note 146, 2026-12-25)
 
-All 38 comments from sections 1 and 2 of `docs/play-checklist.md` are answered or built (#1189, #1190 and round three).
+All 38 comments from sections 1 and 2 of `docs/play-checklist.md` are answered or built (#1189 to #1191 and round four).
 Left: the owner's look (tree sway, sounds, shrine, map, tablet), then sections 3 on. The full playtest run (note 143, F3) waits.
 
 ## FOCUS NOW: biggest payoff art (owner, 2026-12-04)

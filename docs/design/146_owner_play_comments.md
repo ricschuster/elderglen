@@ -118,12 +118,14 @@ section 1, S1 to S6 are section 2. The tablet was not checked.
 | G27 | round three; the sign was redrawn in round four; the owner still has to judge the look |
 | G28 | round three: guide with pictures, how-to, festivals and animals; wiki with a How to play page and all places |
 
+Watched in the game in round four: taking the ore from the shrine, the Map tab's pin in a house, a store and a mine, the
+weather glass by touch, crafting, the pack page, and the save manager (delete, backup, restore, damaged slot, files).
+
 Left over, for later packages or issues:
 
 - "More" in the guide needs a click or a tap.
 - The wiki names the courier by her real name; the owner has been asked whether it should.
-- The old tree of note 83 does not stand on the farm map. Taking the ore from the shrine was not watched in the game.
-- The Map tab's pin was not looked at indoors or in a mine (tested by unit tests).
+- The old tree of note 83 does not stand on the farm map.
 - The delta, beach, Forest, Mountain and Secret Woods ground is still placeholder art.
 - Tools show one picture for all grades, so a better hoe looks the same on the toolbar (#1194).
 - Two players: clothes, tool swings, a guest's drops and time played are not shared (#1193, from the code only).
