@@ -6,17 +6,18 @@ import {
 } from "../core/groundshape";
 
 /** A box of map cells, its last ones included. */
-interface TileBox {
+export interface TileBox {
   x0: number;
   y0: number;
   x1: number;
   y1: number;
 }
 
-/** Draws a ground layer's pieces in map pixels; only the cells `seen` names are read. */
+/** Draws a ground layer's pieces in map pixels; only the cells `seen` names, all in `box`, are read. */
 export type DrawFull = (
   ctx: CanvasRenderingContext2D,
   seen: (x: number, y: number) => boolean,
+  box: TileBox,
 ) => void;
 
 /**
@@ -28,7 +29,9 @@ export type DrawFull = (
  * from the pre-coloured `earthLip` layer (one broken row, two to three rows under grass
  * to the north). Every layer is drawn as if it ran on unbroken, so the textures stay
  * continuous; the pieces' own tile stepped edge is not
- * seen on the band. `kind` asks about map cells.
+ * seen on the band. `kind` asks about map cells. `at` is the canvas pixel of map pixel (0, 0).
+ * `block` paints the band in squares of so many cells and skips the empty ones: quicker on a
+ * big map whose layers can find a box's pieces without looking at them all.
  */
 export function paintEarthEdges(
   ctx: CanvasRenderingContext2D,
@@ -39,30 +42,55 @@ export function paintEarthEdges(
   seed: number,
   layers: { earth: DrawFull; earthLip: DrawFull; grass: DrawFull },
   tuft?: TuftOn,
+  at: { ox: number; oy: number } = { ox: 0, oy: 0 },
+  block = Math.max(width, height),
 ): void {
   const shape = groundShape(width, height, ts, kind, seed);
-  // Only the box round the band is read and painted.
-  const box: TileBox = { x0: width, y0: height, x1: -1, y1: -1 };
+  // Only the boxes round the band are read and painted, one a block.
+  const boxes = new Map<number, TileBox>();
+  const across = Math.ceil(width / block);
   shape.band.forEach((b, i) => {
     if (b !== 1) return;
     const x = i % width;
     const y = (i - x) / width;
+    const n = Math.floor(y / block) * across + Math.floor(x / block);
+    let box = boxes.get(n);
+    if (!box) boxes.set(n, (box = { x0: x, y0: y, x1: x, y1: y }));
     box.x0 = Math.min(box.x0, x);
     box.x1 = Math.max(box.x1, x);
     box.y0 = Math.min(box.y0, y);
     box.y1 = Math.max(box.y1, y);
   });
-  if (box.x1 < 0) return;
+  for (const box of boxes.values())
+    paintBox(ctx, shape, width, ts, layers, at, box);
+  if (tuft && boxes.size > 0) plantTufts(shape, width, ts, tuft);
+}
+
+/** One box of the band, as far as it lies on the canvas. */
+function paintBox(
+  ctx: CanvasRenderingContext2D,
+  shape: GroundShape,
+  width: number,
+  ts: number,
+  layers: { earth: DrawFull; earthLip: DrawFull; grass: DrawFull },
+  at: { ox: number; oy: number },
+  box: TileBox,
+): void {
+  box.x0 = Math.max(box.x0, Math.floor(-at.ox / ts));
+  box.y0 = Math.max(box.y0, Math.floor(-at.oy / ts));
+  box.x1 = Math.min(box.x1, Math.ceil((ctx.canvas.width - at.ox) / ts) - 1);
+  box.y1 = Math.min(box.y1, Math.ceil((ctx.canvas.height - at.oy) / ts) - 1);
+  if (box.x1 < box.x0 || box.y1 < box.y0) return;
   const { w, h, inside, depth } = shape;
   const left = box.x0 * ts;
   const top = box.y0 * ts;
   const bw = (box.x1 + 1) * ts - left;
   const bh = (box.y1 + 1) * ts - top;
   const seen = (x: number, y: number) =>
-    x >= 0 &&
-    y >= 0 &&
-    x < width &&
-    y < height &&
+    x >= box.x0 &&
+    y >= box.y0 &&
+    x <= box.x1 &&
+    y <= box.y1 &&
     shape.band[y * width + x] === 1;
   const pixels = (draw: DrawFull) => {
     const c = document.createElement("canvas");
@@ -71,13 +99,13 @@ export function paintEarthEdges(
     const cx = c.getContext("2d", { willReadFrequently: true })!;
     cx.imageSmoothingEnabled = false;
     cx.translate(-left, -top);
-    draw(cx, seen);
+    draw(cx, seen, box);
     return cx.getImageData(0, 0, bw, bh).data;
   };
   const earth = pixels(layers.earth);
   const lip = pixels(layers.earthLip);
   const grass = pixels(layers.grass);
-  const out = ctx.getImageData(left, top, bw, bh);
+  const out = ctx.getImageData(left + at.ox, top + at.oy, bw, bh);
   const px = out.data;
   const outside = (x: number, y: number) =>
     y >= 0 && x >= 0 && x < w && y < h && inside[y * w + x] === 0;
@@ -112,8 +140,7 @@ export function paintEarthEdges(
           px[j + 3] = 255;
         }
     }
-  ctx.putImageData(out, left, top);
-  if (tuft) plantTufts(shape, width, ts, tuft);
+  ctx.putImageData(out, left + at.ox, top + at.oy);
 }
 
 /** Draws an edge piece's tufts with the piece's top left at a map pixel. */
