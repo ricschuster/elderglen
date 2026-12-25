@@ -116,6 +116,7 @@ export function buildMore(c) {
       return `Taught by ${esc(who?.name ?? "a neighbour")} at ${e?.hearts ?? "?"} hearts`;
     }
     if (s.kind === "flag") return "Sold at the Hollow Eve booth";
+    if (s.kind === "glass") return "Read in the weather glass at home";
     errors.push(`${from}: unknown recipe source ${JSON.stringify(s)}`);
     return "";
   };

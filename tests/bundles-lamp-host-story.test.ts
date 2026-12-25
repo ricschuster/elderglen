@@ -117,7 +117,10 @@ describe("the Host's dishes", () => {
   it("are starter recipes learned at a skill level, with ingredients that exist", () => {
     for (const id of ["bread", "honey-cake", "herb-tea"]) {
       const d = dishById(id)!;
-      expect(d.sources[0]!.kind).toBe("level");
+      expect(
+        d.sources.some((s) => s.kind === "level"),
+        id,
+      ).toBe(true);
       for (const i of d.ingredients)
         expect(itemById(i.item), i.item).toBeDefined();
       expect(itemById(id)?.sellPrice).toBe(d.sellPrice);
