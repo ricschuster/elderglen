@@ -107,11 +107,11 @@ Columns: 8
 201 245 113	turf 7
 195 151 104	earth 0
 205 167 120	earth 1
- 20   1   1	wet 0
- 36   4   1	wet 1
- 46   8   2	wet 2
- 55  11   2	wet 3
- 66  21   7	wet 4
+ 33   3   1	wet 0
+ 52  14   6	wet 1
+ 63  25  11	wet 2
+ 74  35  18	wet 3
+ 91  52  29	wet 4
 240 208 153	track 0
 245 215 159	track 1
 250 224 167	track 2
