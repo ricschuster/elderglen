@@ -35,11 +35,25 @@ cross fades, ducking and ambient layers are ours and testable. Rules (what plays
 `docs/audio/LICENCES.md` (file, title, author, licence, source URL). Sites that block
 automated clients are listed in `docs/audio/urls_music.txt` for the owner to save by hand.
 
+## Change 2026-12-25: effects are now recordings
+
+The owner called the sounds terrible (note 146, G1). Every effect, all seven ambient loops and the six
+synthesised music tracks are replaced by real recordings and composed tracks. What stays: offline rendering
+to Ogg, one file per take, swappable by id, WebAudio playback, CC0 or CC-BY only. What changes:
+
+- Sources are Freesound recordings from the published FSD50K collection, which lists title, author and licence
+  per clip, and six Kevin MacLeod tracks (CC-BY 4.0). Recipes: `scripts/audio/recorded.mjs`; sources:
+  `scripts/audio/recorded-sources.json`; render: `scripts/audio/ingest-recorded.mjs <folder of sources>`.
+- The sources are not in the repo (about 100 MB), only the rendered files. A rebuild needs them downloaded again.
+- The build no longer renders these ids (`external.json`). The synthesised recipes stay as a fallback.
+- Kenney, OpenGameArt, Freesound and BigSoundBank do not allow automated AI clients, so nothing was fetched from
+  them. `docs/audio/urls_sfx.txt` lists what the owner could save by hand for the weaker slots.
+
 ## Consequences
 
 - Positive: original, deterministic, small, swappable by id, no runtime synthesis cost, objectively
   verifiable (loudness, clipping, seams).
-- Negative: synthesised effects sound simpler than recorded ones, and the build cannot judge taste. The
+- Negative: the build cannot judge taste. The
   owner should audition (`audio.html`) and swap weak slots.
 - The build needs `ffmpeg` on the machine that runs `npm run audio:build`; the output is committed so
   nobody else needs it.

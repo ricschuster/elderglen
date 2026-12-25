@@ -9,25 +9,28 @@ Design: `docs/design/107_audio.md`. Decision: `docs/decisions/0017-audio.md`. Li
 
 | Folder | What | Made by |
 | --- | --- | --- |
-| `sfx/` | 91 effect ids, 152 files (variants as `id_1.ogg`, `id_2.ogg`) | `scripts/audio/sfx/*.mjs` |
-| `ambient/` | 7 seamless loops | `scripts/audio/sfx/ambient.mjs` |
-| `music/` | 18 slots, loops or a stinger | downloaded CC0 tracks (12 slots) or `scripts/audio/music/` |
+| `sfx/` | 91 effect ids, 172 files (variants as `id_1.ogg`, `id_2.ogg`) | recordings, `scripts/audio/recorded.mjs` |
+| `ambient/` | 7 seamless loops | recordings, `scripts/audio/recorded.mjs` |
+| `music/` | 18 slots, loops or a stinger | downloaded CC0 (12) and CC-BY (6) tracks |
 
 ## Rebuild
 
-1. `npm run audio:build` (ffmpeg with libvorbis on the path). Seeded, so the same inputs give the same notes.
-2. `npm run audio:verify`.
-3. Commit `public/audio/` and `src/content/audio-manifest.json`.
+1. Only when a recipe changed: save the sources as `<freesound id>.wav` in a folder outside the repo (FSD50K, see
+   `LICENCES.md`; ids in `scripts/audio/recorded-sources.json`), then
+   `node scripts/audio/ingest-recorded.mjs <folder> [--only id,id]`, `node scripts/audio/ledger.mjs` and
+   `node scripts/audio/credits.mjs`.
+2. `npm run audio:build` writes the manifest (it renders only slots that are not in `external.json`).
+3. `npm run audio:verify`.
+4. Commit `public/audio/` and `src/content/audio-manifest.json`.
 
 Loops are stored with 0.5 s of their own tail before them and head after them (`loopStart` and `loopEnd` in
 the manifest), so codec edge effects never reach the loop and playback is gapless.
 
 ## Tune a sound
 
-Effects: edit the def in `scripts/audio/sfx/defs-a.mjs` or `defs-b.mjs` (`gain` is the in-game level,
-`peakDb` the file peak, `pitch` and `gainJitter` the per-play jitter, `variants`, `cooldownMs`), then
-`npm run audio:build -- --only <id>`. Ambient: `scripts/audio/sfx/ambient.mjs` (`gain`, `level` in LUFS).
-Music placeholder: `scripts/audio/music/tracks.mjs` (tempo, mode, progression, voices, mix, reverb). Mixer
+Effects and loops: edit `scripts/audio/recorded.mjs`. `db` is the level in the game, a layer is
+`[source, at, length, { g, t, hp, lp, r, fi, fo }]`. To change only a level, no sources are needed: edit `gain` in
+`scripts/audio/external.json`, do the same change to `db`, and run `npm run audio:build`. Mixer
 defaults, ducking, cross fades and the map to area table: `src/content/audio-rules.json`.
 
 ## Swap in a file

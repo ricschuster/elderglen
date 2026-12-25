@@ -166,12 +166,25 @@ export function giftLogRows(g: GameState, id: string): GiftLogRow[] {
     .sort((a, b) => a.item.localeCompare(b.item));
 }
 
-const RELATION_KIND: Record<Relationship, string> = {
-  friend: "Friend",
+/** The word for a bond with no romance, by whole hearts (note 146 G13): the lowest heart each one starts at. */
+const HEART_WORDS: readonly (readonly [number, string])[] = [
+  [8, "Close friend"],
+  [5, "Friend"],
+  [2, "Friendly"],
+  [0, "Acquaintance"],
+];
+
+const ROMANCE_WORD: Record<Exclude<Relationship, "friend">, string> = {
   dating: "Dating",
   engaged: "Engaged",
   spouse: "Spouse",
 };
+
+/** The one label for a Social row and its tip; "friend" means no romance, so hearts pick the word. */
+export const relationWord = (r: Relationship, hearts: number): string =>
+  r === "friend"
+    ? HEART_WORDS.find(([from]) => hearts >= from)![1]
+    : ROMANCE_WORD[r];
 
 /** How many known loves and likes a Social tip lists before "and more". */
 const TIP_LIKES = 4;
@@ -208,7 +221,7 @@ export function socialTip(g: GameState, r: SocialRow): ItemTip {
   }
   return {
     name: r.name,
-    kind: RELATION_KIND[r.relationship],
+    kind: relationWord(r.relationship, r.hearts),
     text: lines.join("\n"),
   };
 }

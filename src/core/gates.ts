@@ -1,5 +1,5 @@
 import data from "../content/gates.json";
-import { villagerById } from "./villagers";
+import { shownNameOf } from "./villagers";
 
 /**
  * Gated interior doors (notes 61 decision 6 and 86). A `gate` object on a map
@@ -40,7 +40,7 @@ export function gateOpen(
 /** The line shown at a shut gate: names the person, or the first of a couple. */
 export function gateShutLine(mapId: string, rule: GateRule): string {
   const names = gateOwners(mapId, rule.slug)
-    .map((id) => villagerById(id)?.name)
+    .map((id) => shownNameOf(id))
     .filter((n): n is string => n !== undefined);
   const who =
     names.length === 0

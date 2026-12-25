@@ -2,7 +2,11 @@ import { BRIDGE_MAP } from "../core/bridge";
 import { paintEastBridge } from "./bridge-draw";
 import { glimpseKey } from "../core/artseason";
 import { footOrigin } from "./ambient";
-import { WOOD_CANOPY_DATA, FADE_ALONE_DATA } from "./art-terrain";
+import {
+  FADE_ALONE_DATA,
+  FADE_FOLLOW_DATA,
+  WOOD_CANOPY_DATA,
+} from "./art-terrain";
 import { DEPTH, sortDepth } from "./depth";
 import { footShadow } from "./shadows";
 import { TILE, type MapArtEnv } from "./mapart";
@@ -241,16 +245,17 @@ export function paintVillage(env: MapArtEnv): Set<string> {
       object: T,
       part: DoorPart,
     ): T => env.add(object.setData(SHOP_DOOR_DATA, `${d.exit}|${part}`));
+    // The overlays fade with the picture they lie on.
+    const followers: Phaser.GameObjects.Image[] = [];
+    pic.setData(FADE_FOLLOW_DATA, followers);
     for (const part of ["shut", "open"] as const) {
       const overlayKey = season(`${d.id}-door-${part}-spring`);
       if (!have(overlayKey)) continue;
       const over = footOrigin(
         env.scene.add.image(pic.x, pic.y, overlayKey),
         overlayKey,
-      )
-        .setDepth(pic.depth + 0.001)
-        .setData(FADE_ALONE_DATA, true);
-      over.setData(WOOD_CANOPY_DATA, pic.getData(WOOD_CANOPY_DATA));
+      ).setDepth(pic.depth + 0.001);
+      followers.push(over);
       tag(over, part);
     }
     // Picture coordinates: the door's foot is picture pixel (anchor x, d.anchorY), on pic's foot.

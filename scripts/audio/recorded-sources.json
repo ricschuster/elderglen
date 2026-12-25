@@ -1,0 +1,713 @@
+{
+  "_note": "Source recordings of recorded.mjs, from FSD50K (https://zenodo.org/records/4060432). Title, author and licence are copied from its clip list. The url is the clip page on Freesound.",
+  "sources": {
+    "17012": {
+      "title": "hammering 2.wav",
+      "author": "cognito perceptu",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/17012/"
+    },
+    "28326": {
+      "title": "sheep_1-2.aif",
+      "author": "ftha",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/28326/"
+    },
+    "75536": {
+      "title": "swish Bamboo pole w insect net 04.wav",
+      "author": "ra_gun",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/75536/"
+    },
+    "75540": {
+      "title": "swish Bamboo pole w insect net 08.wav",
+      "author": "ra_gun",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/75540/"
+    },
+    "75541": {
+      "title": "swish Bamboo pole w insect net 09.wav",
+      "author": "ra_gun",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/75541/"
+    },
+    "75542": {
+      "title": "swish Bamboo pole w insect net 10.wav",
+      "author": "ra_gun",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/75542/"
+    },
+    "84461": {
+      "title": "clockchime2.aif",
+      "author": "slumbermonkey",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/84461/"
+    },
+    "103411": {
+      "title": "Goat 2 (D).wav",
+      "author": "confusion_music",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/103411/"
+    },
+    "103412": {
+      "title": "Goat 3 (C).wav",
+      "author": "confusion_music",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/103412/"
+    },
+    "117614": {
+      "title": "Door close.wav",
+      "author": "soundmary",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/117614/"
+    },
+    "120582": {
+      "title": "20110503_clucking.00.wav",
+      "author": "dobroide",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/120582/"
+    },
+    "138113": {
+      "title": "Small Crowd Applause 1",
+      "author": "snakebarney",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/138113/"
+    },
+    "140715": {
+      "title": "fuse2.wav",
+      "author": "j1987",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/140715/"
+    },
+    "148972": {
+      "title": "Squelch_4.wav",
+      "author": "Adam_N",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/148972/"
+    },
+    "153558": {
+      "title": "Light Hollow Wooden Door Open Close.wav",
+      "author": "SpliceSound",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/153558/"
+    },
+    "160512": {
+      "title": "Cheerful clapping, laughing crowd's applause",
+      "author": "qubodup",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/160512/"
+    },
+    "162804": {
+      "title": "Wind-up4.aif",
+      "author": "timgormly",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/162804/"
+    },
+    "162807": {
+      "title": "Wind-up3.aif",
+      "author": "timgormly",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/162807/"
+    },
+    "164472": {
+      "title": "Crack of branch 3.wav",
+      "author": "Adam_N",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/164472/"
+    },
+    "166315": {
+      "title": "Water_drop_3.wav",
+      "author": "Adam_N",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/166315/"
+    },
+    "166316": {
+      "title": "Water_drop_2.wav",
+      "author": "Adam_N",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/166316/"
+    },
+    "166317": {
+      "title": "Water_drop_1.wav",
+      "author": "Adam_N",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/166317/"
+    },
+    "166509": {
+      "title": "concrete footstep 1",
+      "author": "Yoyodaman234",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/166509/"
+    },
+    "167564": {
+      "title": "coin2.wav",
+      "author": "Skirox",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/167564/"
+    },
+    "174941": {
+      "title": "Snapping Carrot.wav",
+      "author": "ABouch",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/174941/"
+    },
+    "177253": {
+      "title": "Cow moos",
+      "author": "josephsardin",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/177253/"
+    },
+    "184870": {
+      "title": "bird chirps5.wav",
+      "author": "keweldog",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/184870/"
+    },
+    "187381": {
+      "title": "Foley Snow Footsteps .wav",
+      "author": "jamesrodavidson",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/187381/"
+    },
+    "187772": {
+      "title": "6th May 2013 distant thunder",
+      "author": "csengeri",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/187772/"
+    },
+    "192053": {
+      "title": "MXL993_Yarstick_Swoosh_1.wav",
+      "author": "Wdfourtee",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/192053/"
+    },
+    "192054": {
+      "title": "MXL993_Yarstick_Swoosh_6.wav",
+      "author": "Wdfourtee",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/192054/"
+    },
+    "195522": {
+      "title": "Distant Thunder.wav",
+      "author": "sarson",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/195522/"
+    },
+    "202749": {
+      "title": "Soft, Chilled Crickets Field Recording",
+      "author": "rayjensen",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/202749/"
+    },
+    "204013": {
+      "title": "Footsteps_Water_Light_002.wav",
+      "author": "duckduckpony",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/204013/"
+    },
+    "204014": {
+      "title": "Footsteps_Water_Light_001.wav",
+      "author": "duckduckpony",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/204014/"
+    },
+    "204017": {
+      "title": "Footsteps_Water_Light_004.wav",
+      "author": "duckduckpony",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/204017/"
+    },
+    "210427": {
+      "title": "Water Splash 2",
+      "author": "qubodup",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/210427/"
+    },
+    "210428": {
+      "title": "Water Splash 1",
+      "author": "qubodup",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/210428/"
+    },
+    "219047": {
+      "title": "Church Clock Strikes 1.wav",
+      "author": "JarredGibb",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/219047/"
+    },
+    "233065": {
+      "title": "Stairs.wav",
+      "author": "LukeUPF",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/233065/"
+    },
+    "233093": {
+      "title": "Chicken - Buck - 96kHz.wav",
+      "author": "JarredGibb",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/233093/"
+    },
+    "233097": {
+      "title": "Chicken - Buck 2 - 96kHz.wav",
+      "author": "JarredGibb",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/233097/"
+    },
+    "233141": {
+      "title": "Cow - Moan 1 - 96kHz.wav",
+      "author": "JarredGibb",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/233141/"
+    },
+    "233147": {
+      "title": "Pig - Snort 1 - 96kHz.wav",
+      "author": "JarredGibb",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/233147/"
+    },
+    "233183": {
+      "title": "Pig - Multiple Snorts 2 (2 pigs) - 96kHz.wav",
+      "author": "JarredGibb",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/233183/"
+    },
+    "235754": {
+      "title": "Crumple Dry Leaf 2",
+      "author": "elliotlp",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/235754/"
+    },
+    "235755": {
+      "title": "Crumple Dry Leaf 1",
+      "author": "elliotlp",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/235755/"
+    },
+    "242013": {
+      "title": "Thunder Powerful (mono)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/242013/"
+    },
+    "242024": {
+      "title": "Alto Recorder B5",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/242024/"
+    },
+    "242027": {
+      "title": "Alto Recorder D6",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/242027/"
+    },
+    "242867": {
+      "title": "blowing out candle.wav",
+      "author": "Reitanna",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/242867/"
+    },
+    "243757": {
+      "title": "Rain Distant Thunder",
+      "author": "GeronimoGeronimo",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/243757/"
+    },
+    "254866": {
+      "title": "swish twig.wav",
+      "author": "blukotek",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/254866/"
+    },
+    "257650": {
+      "title": "Tree stump breaks and falls.wav",
+      "author": "speedygonzo",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/257650/"
+    },
+    "268018": {
+      "title": "Rooster - single cry.wav",
+      "author": "luckylittleraven",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/268018/"
+    },
+    "276535": {
+      "title": "sea waves beach Poland Sopot",
+      "author": "blukotek",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/276535/"
+    },
+    "340567": {
+      "title": "Hollow_Thuds_Many.wav",
+      "author": "mickyman5000",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/340567/"
+    },
+    "344597": {
+      "title": "Opening_Letter.wav",
+      "author": "kmyers1316",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/344597/"
+    },
+    "346692": {
+      "title": "Body fall_04.wav",
+      "author": "Adam_N",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/346692/"
+    },
+    "348243": {
+      "title": "PUNCH-BOXING-02.wav",
+      "author": "newagesoup",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/348243/"
+    },
+    "353799": {
+      "title": "Footsteps_6_Dirt_shoe.wav",
+      "author": "monte32",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/353799/"
+    },
+    "369710": {
+      "title": "Wood Knock",
+      "author": "Mrguff",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/369710/"
+    },
+    "370732": {
+      "title": "door_rattle_04.mp3",
+      "author": "smokenweewALT",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/370732/"
+    },
+    "373364": {
+      "title": "Glockenspiel - C5 (glock_medium_C5.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373364/"
+    },
+    "373365": {
+      "title": "Glockenspiel - C6 (glock_medium_C6.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373365/"
+    },
+    "373368": {
+      "title": "Glockenspiel - F#5 (glock_medium_G5.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373368/"
+    },
+    "373555": {
+      "title": "Harp - A2 (KSHarp_A2_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373555/"
+    },
+    "373556": {
+      "title": "Harp - A4 (KSHarp_A4_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373556/"
+    },
+    "373559": {
+      "title": "Harp - B3 (KSHarp_B3_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373559/"
+    },
+    "373560": {
+      "title": "Harp - B5 (KSHarp_B5_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373560/"
+    },
+    "373562": {
+      "title": "Harp - C3 (KSHarp_C3_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373562/"
+    },
+    "373563": {
+      "title": "Harp - C5 (KSHarp_C5_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373563/"
+    },
+    "373565": {
+      "title": "Harp - D4 (KSHarp_D4_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373565/"
+    },
+    "373567": {
+      "title": "Harp - E3 (KSHarp_E3_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373567/"
+    },
+    "373568": {
+      "title": "Harp - E5 (KSHarp_E5_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373568/"
+    },
+    "373570": {
+      "title": "Harp - E#4 (KSHarp_F4_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373570/"
+    },
+    "373572": {
+      "title": "Harp - F#3 (KSHarp_G3_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373572/"
+    },
+    "373573": {
+      "title": "Harp - F#5 (KSHarp_G5_mf.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373573/"
+    },
+    "373577": {
+      "title": "Marimba - B3 (Marimba_hit_Outrigger_B2_loud_01.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373577/"
+    },
+    "373580": {
+      "title": "Marimba - C5 (Marimba_hit_Outrigger_C4_loud_01.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373580/"
+    },
+    "373583": {
+      "title": "Marimba - E#4 (Marimba_hit_Outrigger_F3_loud_01.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373583/"
+    },
+    "373586": {
+      "title": "Marimba - F#5 (Marimba_hit_Outrigger_G4_loud_01.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/373586/"
+    },
+    "375696": {
+      "title": "Log Drum (slitdrum3_mp_3.wav)",
+      "author": "Samulis",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/375696/"
+    },
+    "378274": {
+      "title": "2. Small_bells.WAV",
+      "author": "13GPanska_Jirova_Tereza",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/378274/"
+    },
+    "379343": {
+      "title": "Carrot Crunching.wav",
+      "author": "Leafs67",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/379343/"
+    },
+    "381156": {
+      "title": "Rock drop (edited).wav",
+      "author": "16coreyn",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/381156/"
+    },
+    "381324": {
+      "title": "HandRubbed_FrotadoManos.wav",
+      "author": "rimolvo",
+      "licence": "CC-BY 3.0",
+      "url": "https://freesound.org/s/381324/"
+    },
+    "381865": {
+      "title": "Door Opening (Wooden)",
+      "author": "moviebuffgavin",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/381865/"
+    },
+    "386222": {
+      "title": "Wood - Chopping 4",
+      "author": "ldezem",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/386222/"
+    },
+    "386695": {
+      "title": "climbing steps.wav",
+      "author": "tommy_mooney",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/386695/"
+    },
+    "389170": {
+      "title": "Fabric Flap.wav",
+      "author": "akennedybrewer",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/389170/"
+    },
+    "389692": {
+      "title": "Tiny Hammer on Stone.wav",
+      "author": "meggiepie",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/389692/"
+    },
+    "389999": {
+      "title": "thump- cloth",
+      "author": "morganveilleux",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/389999/"
+    },
+    "390005": {
+      "title": "water splash- small",
+      "author": "morganveilleux",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/390005/"
+    },
+    "392668": {
+      "title": "Ambience INT water drip dropping cave grotto spooky (quinta da regaleira portugal).flac",
+      "author": "corkob",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/392668/"
+    },
+    "393655": {
+      "title": "Bird Chirp.wav",
+      "author": "hmoosher",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/393655/"
+    },
+    "396429": {
+      "title": "ClothingEquip.mp3",
+      "author": "SoundEffEcks",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/396429/"
+    },
+    "397236": {
+      "title": "Horse Snort.wav",
+      "author": "black_trillium",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/397236/"
+    },
+    "398038": {
+      "title": "water splash 1",
+      "author": "swordofkings128",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/398038/"
+    },
+    "398039": {
+      "title": "water splash 2",
+      "author": "swordofkings128",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/398039/"
+    },
+    "398741": {
+      "title": "rain - outside window.wav",
+      "author": "Anthousai",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/398741/"
+    },
+    "400112": {
+      "title": "Natural Metal Coin Sound 4.wav",
+      "author": "shnur_",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/400112/"
+    },
+    "400113": {
+      "title": "Natural Metal Coin Sound 3.wav",
+      "author": "shnur_",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/400113/"
+    },
+    "405114": {
+      "title": "WoodType_1_Footstep_Sneakers.wav",
+      "author": "monte32",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/405114/"
+    },
+    "405755": {
+      "title": "sizzle2-water-into-hot-pan.wav",
+      "author": "davidh4976",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/405755/"
+    },
+    "406270": {
+      "title": "hit - wooden 04.wav",
+      "author": "Anthousai",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/406270/"
+    },
+    "407143": {
+      "title": "Putting coins in wallet.wav",
+      "author": "contadordehistoriascast",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/407143/"
+    },
+    "411148": {
+      "title": "running in grass",
+      "author": "ETM654",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/411148/"
+    },
+    "413272": {
+      "title": "Door Close",
+      "author": "Timmeh515",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/413272/"
+    },
+    "413284": {
+      "title": "Drawer Open and Close",
+      "author": "Timmeh515",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/413284/"
+    },
+    "418274": {
+      "title": "Fire_Wood_Crackle_Dry.WAV",
+      "author": "29chaza",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/418274/"
+    },
+    "418853": {
+      "title": "clean wet gulps.wav",
+      "author": "Wizage",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/418853/"
+    },
+    "422756": {
+      "title": "Footsteps_Stone_2.wav",
+      "author": "KieranKeegan",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/422756/"
+    },
+    "422762": {
+      "title": "Footsteps_Stone_4.wav",
+      "author": "KieranKeegan",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/422762/"
+    },
+    "423488": {
+      "title": "pouring water 1.wav",
+      "author": "swordofkings128",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/423488/"
+    },
+    "424740": {
+      "title": "Wind on grass",
+      "author": "Joaofmms",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/424740/"
+    },
+    "427085": {
+      "title": "Forest Birds singing",
+      "author": "Maxyspb",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/427085/"
+    },
+    "428338": {
+      "title": "Underlining Stroke on Paper",
+      "author": "zembacraftworks",
+      "licence": "CC0",
+      "url": "https://freesound.org/s/428338/"
+    }
+  }
+}

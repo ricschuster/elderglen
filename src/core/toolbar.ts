@@ -24,10 +24,26 @@ export function rowOf(index: number): number {
   return Math.floor(index / SLOT_COUNT);
 }
 
-/** The first slot of the next backpack row, wrapping (Stardew's Tab). */
-export function nextRow(g: GameState, index: number): number {
+/** The same column one backpack row on (Stardew's Tab) or back (Shift with Tab), wrapping. */
+export function stepRow(g: GameState, index: number, step: 1 | -1): number {
   const rows = Math.ceil(g.inventory.size / SLOT_COUNT);
-  return ((rowOf(index) + 1) % rows) * SLOT_COUNT;
+  const row = cycle(rowOf(index), step, rows);
+  return Math.min(
+    row * SLOT_COUNT + (index % SLOT_COUNT),
+    g.inventory.size - 1,
+  );
+}
+
+/** The slot a number key picks: in the row that is up. */
+export function slotInRow(g: GameState, index: number, n: number): number {
+  return Math.min(rowOf(index) * SLOT_COUNT + n, g.inventory.size - 1);
+}
+
+/** The wheel: one slot on or back, staying in the row that is up. */
+export function wheelSlot(g: GameState, index: number, step: 1 | -1): number {
+  const first = rowOf(index) * SLOT_COUNT;
+  const length = Math.min(SLOT_COUNT, g.inventory.size - first);
+  return first + cycle(index - first, step, length);
 }
 
 /** What the player is holding. An item is a backpack stack: seeds, produce or forage. */

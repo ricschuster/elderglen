@@ -69,6 +69,8 @@ and the options door (`45`). This note gives them one home.
   the farmhouse upgrade level, the deepest mine floor and the stardrop-like
   finds, when each exists. Professions show on hover or long press. Added as
   those systems allow.
+- **The Social row's word follows hearts (note 146 G13):** 0 to 1 "Acquaintance", 2 to 4 "Friendly", 5 to 7
+  "Friend", 8 and up "Close friend"; dating, engaged and spouse keep their own words.
 - **The Social tab gets a gift log (note 61):** pick a villager to see the gift
   tastes learned so far.
 - **Tab order of the first build (2026-11-14):** Pack, Skills, Social, Map,

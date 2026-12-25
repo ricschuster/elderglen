@@ -145,6 +145,11 @@ export function collectUpgrade(g: GameState): Upgradable | undefined {
   return order.tool;
 }
 
+/** The service kind of the store's pack display, and its line once every size is bought. */
+export const PACK_STAND = "pack-stand";
+export const PACK_STAND_EMPTY =
+  "The stand is empty. No bigger pack is made than yours.";
+
 /** Price to grow the backpack to 24 and then 36 slots. From memory. */
 export const BACKPACK_COST = [2000, 10000];
 

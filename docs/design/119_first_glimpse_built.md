@@ -981,6 +981,7 @@ same shape: what was built, numbers, tests, the review image and its command, we
     29 (was 17, 25, 29, 32, 36), saturation 54 to 60: the bulk wet step 2 at 22 against
     dry soil 2 at 40 (was 29). Re-exported: the wet ground, its lip and the wet sown stages
     (`crop-0-wet`, `root-0-wet`). The palette lock is unchanged (variants are drafts).
+    Lifted again on 2026-12-25 to values 17, 24, 28, 32, 38, less red (note 146 G18).
   - **Mailbox:** two new pictures, `mailbox` and `mailbox-flag` (15 by 22): a timber post
     box on a post on `siding` as the bin and the cottage's boards, a `stone` iron band, a
     dark slot, and a `paint` flag down by the box or up on its arm while mail waits.

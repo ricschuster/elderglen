@@ -22,7 +22,8 @@ import { orderById } from "../core/orders";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
 import { toolOfId } from "../core/toolitems";
 import type { GameState } from "../core/save";
-import { canWaterLine } from "../core/canwater";
+import { CanBar } from "./can-bar";
+import { canFraction, canWaterLine } from "../core/canwater";
 import { fitIcon } from "./icon-fit";
 import { iconKey, toolTierKey } from "./art";
 import { frame } from "./panel";
@@ -59,6 +60,7 @@ interface Cell {
   box: UiSlot;
   icon: Phaser.GameObjects.Image;
   count: Phaser.GameObjects.Text;
+  can: CanBar;
 }
 
 /**
@@ -315,7 +317,7 @@ export class ChestScene extends Phaser.Scene {
           color: INK.ink,
         })
         .setOrigin(1, 1);
-      this.cells[side].push({ box, icon, count });
+      this.cells[side].push({ box, icon, count, can: new CanBar(this) });
     }
   }
 
@@ -676,7 +678,12 @@ export class ChestScene extends Phaser.Scene {
         const stack = inv.slot(i);
         const picked = this.selected?.side === side && this.selected.slot === i;
         const here = this.cursor.side === side && this.cursor.slot === i;
-        if (side === "chest" && !c.box.hit.visible) return;
+        const { x, y, visible } = c.box.hit;
+        const frac =
+          visible && stack?.id === "tool:can" ? canFraction(this.state) : -1;
+        const u = SLOT / 16;
+        c.can.draw(x + 2 * u, y + 13 * u, 12 * u, 2 * u, frac);
+        if (side === "chest" && !visible) return;
         c.box.set(picked ? "selected" : here ? "hover" : "empty");
         const toolId = stack
           ? toolOfId(splitQuality(stack.id).base)

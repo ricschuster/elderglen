@@ -116,6 +116,12 @@ const toOverride = (o: RawOverride): Override => ({
 export const shownName = (v: { name: string; knownAs?: string }): string =>
   v.knownAs ?? v.name;
 
+/** `shownName` by id, or undefined for an id that is not on the roster. */
+export const shownNameOf = (id: string): string | undefined => {
+  const v = villagerById(id);
+  return v && shownName(v);
+};
+
 const BEDS = data.beds as Record<string, string>;
 
 export const VILLAGERS: readonly Villager[] = data.villagers.map((v) => {

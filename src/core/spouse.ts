@@ -17,9 +17,9 @@ import {
   parseTime,
   planDay,
   splitPlace,
-  villagerById,
   type Stop,
   type Villager,
+  shownNameOf,
 } from "./villagers";
 import { isRaining, type Weather } from "./weather";
 import { dailyLine, momentLine } from "./spousevoice";
@@ -323,7 +323,7 @@ export function spouseMorning(
     short: fed.short,
     gift: leaveGift(g),
     id,
-    name: villagerById(id)?.name ?? id,
+    name: shownNameOf(id) ?? id,
   };
 }
 
@@ -376,7 +376,7 @@ export function kiss(g: GameState, id: string): number | undefined {
 }
 
 export const kissLine = (id: string): string =>
-  `${momentLine(id, "kiss", villagerById(id)?.name ?? id)} You feel rested.`;
+  `${momentLine(id, "kiss", shownNameOf(id) ?? id)} You feel rested.`;
 
 /**
  * A gentle jealousy line: the player gives a gift that was not hated to another
@@ -386,5 +386,5 @@ export function jealousyLine(g: GameState, to: string, taste: string): string {
   const spouse = spouseId(g);
   if (!spouse || to === spouse || taste === "hate") return "";
   if (!g.friendship.hasBouquet(to)) return "";
-  return momentLine(spouse, "jealousy", villagerById(spouse)?.name ?? spouse);
+  return momentLine(spouse, "jealousy", shownNameOf(spouse) ?? spouse);
 }

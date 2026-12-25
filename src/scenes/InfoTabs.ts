@@ -6,12 +6,12 @@ import {
   CHILD_MAX_HEARTS,
   childRows,
   playerRows,
+  relationWord,
   socialRows,
   socialTip,
   specialItems,
   type ChildRow,
   type PlayerRow,
-  type Relationship,
   type SocialRow,
 } from "../core/menupages";
 import { replayList, type ReplayLine } from "../core/heartevents";
@@ -30,13 +30,6 @@ import { button, COLOR, icon, INK, inset, TEXT } from "./ui-kit";
 
 const TITLE = { ...TEXT.title, color: INK.gold };
 const BODY = { ...TEXT.body, lineSpacing: 8 };
-
-const RELATION_WORD: Record<Relationship, string> = {
-  friend: "Friend",
-  dating: "Dating",
-  engaged: "Engaged",
-  spouse: "Spouse",
-};
 
 const hearts = (n: number, max: number): string =>
   "♥".repeat(n) + "♡".repeat(Math.max(0, max - n));
@@ -375,10 +368,15 @@ export class SocialScene extends Phaser.Scene {
     );
     if (!r.met) return;
     add(
-      this.add.text(LIST_X + 56, y + 30, RELATION_WORD[r.relationship], {
-        ...TEXT.body,
-        color: INK.gold,
-      }),
+      this.add.text(
+        LIST_X + 56,
+        y + 30,
+        relationWord(r.relationship, r.hearts),
+        {
+          ...TEXT.body,
+          color: INK.gold,
+        },
+      ),
     );
     this.drawHearts(r.hearts, r.maxHearts, 270, y + 12, add);
     // Two gift boxes (none for a spouse) and one talk box.
@@ -412,7 +410,7 @@ export class SocialScene extends Phaser.Scene {
       this.add.text(
         LIST_X + 160,
         LIST_TOP + 76,
-        `${RELATION_WORD[r.relationship]}   Birthday: ${birthdayText(r.id)}`,
+        `${relationWord(r.relationship, r.hearts)}   Birthday: ${birthdayText(r.id)}`,
         BODY,
       ),
     );

@@ -1,6 +1,7 @@
 import { litterEdge } from "./litterbunch";
 import { dateOf } from "./calendar";
 import { returnDebris, Twigs } from "./debris";
+import { litterKeepsWays } from "./treeways";
 import { ForageField, type Spot } from "./forage";
 import { ArtifactSpots, ARTIFACT_AREAS, rollAreaSpots } from "./artifacts";
 import { Farm } from "./farm";
@@ -332,6 +333,7 @@ export function areasEndDay(g: GameState, random: () => number): void {
       free,
       () => openTiles(map),
       litterEdge(map),
+      (x, y) => litterKeepsWays(g, w, map, id, x, y),
     );
     // A map with a nightly spawn table (the Quarry) fills its free tiles.
     const table = spawnTableOf(id);

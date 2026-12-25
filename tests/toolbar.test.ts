@@ -39,17 +39,18 @@ describe("toolbar", () => {
 });
 
 describe("backpack rows", () => {
-  it("cycles through every slot and jumps rows with nextRow", async () => {
-    const { toolbarSize, nextRow, rowOf } = await import("../src/core/toolbar");
+  it("turns rows in the same column, and keys and wheel stay in the row", async () => {
+    const t = await import("../src/core/toolbar");
     const g = startGame();
-    expect(toolbarSize(g)).toBe(TOOLBAR_SIZE);
-    expect(nextRow(g, 4)).toBe(0);
-    g.inventory.grow(24);
-    expect(toolbarSize(g)).toBe(24);
-    expect(nextRow(g, 1)).toBe(12);
-    expect(nextRow(g, 12)).toBe(0);
-    expect(rowOf(11)).toBe(0);
-    expect(rowOf(12)).toBe(1);
+    expect(t.toolbarSize(g)).toBe(TOOLBAR_SIZE);
+    expect(t.stepRow(g, 4, 1)).toBe(4);
+    g.inventory.grow(36);
+    expect(t.stepRow(g, 1, 1)).toBe(13);
+    expect(t.stepRow(g, 25, 1)).toBe(1);
+    expect(t.stepRow(g, 1, -1)).toBe(25);
+    expect(t.slotInRow(g, 13, 4)).toBe(16);
+    expect(t.wheelSlot(g, 23, 1)).toBe(12);
+    expect(t.wheelSlot(g, 12, -1)).toBe(23);
     expect(cycle(23, 1, 24)).toBe(0);
   });
 });

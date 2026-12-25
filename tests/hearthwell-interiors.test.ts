@@ -107,6 +107,8 @@ describe("the Hearthwell interiors", () => {
       const stand = STANDS[id];
       const extra =
         id === "hatter" ? ["sewing-machine", "dye-pots"] : stand ? [stand] : [];
+      // The store also shows the bigger backpack on its own stand (note 146 G10).
+      if (id === "general-store") extra.push("pack-stand");
       expect([...new Set(m.services.map((s) => s.kind))], id).toEqual([
         kind,
         ...extra,

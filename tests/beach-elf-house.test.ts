@@ -39,7 +39,10 @@ describe("Thalwen's cottage on the Beach", () => {
   it("is a solid building with its wall around the door, and the door reachable from the dunes", () => {
     for (let x = 77; x <= 83; x++)
       for (let y = 23; y <= 27; y++)
-        expect(delta.isBlocked(x, y), `${x},${y}`).toBe(x !== 80 || y !== 27);
+        expect(delta.isBlocked(x, y), `${x},${y}`).toBe(
+          // The top two rows are the free strip behind the roof (note 146 G12).
+          y >= 25 && (x !== 80 || y !== 27),
+        );
     const walkable = delta.reachable(delta.entry("from_farm")!);
     expect(walkable.has("80,28")).toBe(true);
   });

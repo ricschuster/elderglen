@@ -71,7 +71,8 @@ interface RockField {
  * soil, crops, objects and the 3 by 3 round a fruit tree), `tiles` lists the
  * candidates, and `random` is a 0 to 1 roll. With `edge` (note 125 step 5a,
  * `litterEdge`), debris lands in small clumps on edge tiles while any are free,
- * and on open ground only after.
+ * and on open ground only after. `keeps` is asked as each piece lands, and a piece that
+ * would close a way is left out.
  */
 export function returnDebris(
   season: string,
@@ -83,6 +84,7 @@ export function returnDebris(
   free: (x: number, y: number) => boolean,
   tiles: () => Twig[],
   edge?: (x: number, y: number) => boolean,
+  keeps: (x: number, y: number) => boolean = () => true,
 ): void {
   if (season === "winter" || dayOfSeason !== 1) return;
   const spots = tiles().filter((t) => free(t.x, t.y));
@@ -120,16 +122,16 @@ export function returnDebris(
   for (let n = 0; n < Math.max(rockN, twigN); n++) {
     if (n < rockN) {
       const t = take();
-      if (t) rocks.add(t.x, t.y, "stone");
+      if (t && keeps(t.x, t.y)) rocks.add(t.x, t.y, "stone");
     }
     if (n < twigN) {
       const t = take();
-      if (t) twigs.add(t.x, t.y);
+      if (t && keeps(t.x, t.y)) twigs.add(t.x, t.y);
     }
   }
   if (random() < DEBRIS_STUMP_CHANCE) {
     const t = take();
-    if (t && trees.add(t.x, t.y, MATURE_STAGE)) {
+    if (t && keeps(t.x, t.y) && trees.add(t.x, t.y, MATURE_STAGE)) {
       const stump = trees.at(t.x, t.y);
       if (stump) stump.stump = true;
     }

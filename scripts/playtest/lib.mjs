@@ -685,11 +685,13 @@ export class Bot {
   }
 
   async select(i) {
-    if (i < 9) await this.key(String(i + 1));
-    else {
-      await this.key("9");
-      for (let n = 8; n < i; n++) await this.key("Tab");
+    // Tab turns the pack row; the number keys pick a slot in it.
+    for (let n = 0; n < 4; n++) {
+      if (Math.floor((await this.snap()).selected / 12) === Math.floor(i / 12))
+        break;
+      await this.key("Tab");
     }
+    await this.key("1234567890-="[i % 12]);
     const s = (await this.snap()).selected;
     if (s !== i) throw new Error(`select ${i} got ${s}`);
   }

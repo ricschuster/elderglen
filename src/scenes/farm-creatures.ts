@@ -62,6 +62,9 @@ export function walkAmongCreatures(
   let inWay: number | undefined;
   const blocked = (x: number, y: number): boolean => {
     if (farm.tileBlocked(x, y)) return true;
+    // A player already on a door's tile (an old save) can still walk off it.
+    if (farm.walkBlocked(x, y) && !boxOverlaps(start, PLAYER, ts, x, y))
+      return true;
     const id = held.get(key(x, y));
     if (
       id === undefined ||

@@ -72,20 +72,22 @@ import {
   type IceFishing,
 } from "../core/icefishing";
 
-import { villagerById } from "../core/villagers";
+import { villagerById, shownNameOf } from "../core/villagers";
 import { meet, presentAt, talkTarget, type Present } from "../core/townfolk";
 
 import type { GameState } from "../core/save";
 import {
-  cycle,
   heldAt,
   isLiftTool,
-  nextRow,
+  slotInRow,
+  stepRow,
+  wheelSlot,
   toolbarSize,
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
 import { HALL_ART_MAP } from "../core/hall-art";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
+import { doorStops, isWalkThrough } from "../core/doorstep";
 import { dateOf } from "../core/calendar";
 import {
   darknessIndoors,
@@ -239,7 +241,6 @@ import {
   counterShutLine,
   doorShopId,
   doorShutLine,
-  shopDoorOpen,
   doorLook,
   shopDoorStates,
 } from "../core/shophours";
@@ -436,6 +437,7 @@ import {
   drawRooms,
   drawBuild,
   drawFurnace,
+  drawPackStand,
   drawShrine,
   cabinPictures,
   drawCabins,
@@ -1180,7 +1182,7 @@ export class FarmScene extends Phaser.Scene {
       () => this.openMenu("crafting"),
       () => this.open("hats"),
       () => this.openJournal(),
-      () => this.select(nextRow(this.state, this.selected)),
+      () => this.select(stepRow(this.state, this.selected, 1)),
       () => this.open("debug"),
       () => this.rotateHeld(),
       settings,
@@ -1212,10 +1214,9 @@ export class FarmScene extends Phaser.Scene {
           saveSettings(browserSettingsStore, settings);
         },
         openDebug: () => this.open("debug"),
-        nextSlot: () =>
-          this.select(cycle(this.selected, 1, toolbarSize(this.state))),
-        nextRow: () => this.select(nextRow(this.state, this.selected)),
-        selectSlot: (i) => this.select(i),
+        nextRow: () => this.select(stepRow(this.state, this.selected, 1)),
+        prevRow: () => this.select(stepRow(this.state, this.selected, -1)),
+        selectSlot: (i) => this.select(slotInRow(this.state, this.selected, i)),
       },
       (p) => this.hud.covers(p.x, p.y),
     );
@@ -1297,7 +1298,7 @@ export class FarmScene extends Phaser.Scene {
         while (Math.abs(this.wheelDelta) >= WHEEL_STEP) {
           const step = this.wheelDelta > 0 ? 1 : -1;
           this.wheelDelta -= step * WHEEL_STEP;
-          this.select(cycle(this.selected, step, toolbarSize(this.state)));
+          this.select(wheelSlot(this.state, this.selected, step));
         }
       };
       this.input.on("wheel", onWheel);
@@ -1821,25 +1822,8 @@ export class FarmScene extends Phaser.Scene {
     );
   }
 
-  /**
-   * True for an exit you walk onto: one on the map edge that is three or more
-   * tiles wide (open land), or any edge exit inside a building, or its door (leaving).
-   * Going into a building still needs the door opened (click or Action), except an open shop door (note 139).
-   */
   private isWalkThrough(e: Exit): boolean {
-    const edge =
-      e.x === 0 ||
-      e.y === 0 ||
-      e.x + e.w >= this.map.width ||
-      e.y + e.h >= this.map.height;
-    // Rebuilt interiors keep their door a tile inside the walls, so the way out is the exit named "door".
-    // The farm house's cellar doorway is walked through the same way (owner, 2026-12-13).
-    if (!this.outdoorWorld && (e.id === "door" || e.id === "cellar"))
-      return true;
-    // An open shop door is walked through, no click (note 139 ruling 2); a shut one still needs the click.
-    if (this.outdoorWorld && shopDoorOpen(this.state, this.mapId, e.id))
-      return true;
-    return edge && (!this.outdoorWorld || Math.max(e.w, e.h) >= 3);
+    return isWalkThrough(this.state, this.map, this.mapId, e);
   }
 
   /** The tier layers a growing building map shows: the house rooms or the coop size built so far. */
@@ -1856,6 +1840,14 @@ export class FarmScene extends Phaser.Scene {
    */
   tileBlocked(x: number, y: number): boolean {
     return tileBlocked(this.blockWorld(), x, y);
+  }
+
+  /** `tileBlocked` for the player's own feet: a door opened by hand stops them on its step (note 146 G24). */
+  walkBlocked(x: number, y: number): boolean {
+    return (
+      this.tileBlocked(x, y) ||
+      doorStops(this.state, this.map, this.mapId, x, y)
+    );
   }
 
   tileBlockedNoHorse(x: number, y: number): boolean {
@@ -2107,7 +2099,7 @@ export class FarmScene extends Phaser.Scene {
   /** Open the dialogue box over the paused farm with a villager's line. */
   private speak(id: string, text: string, notes?: readonly string[]): void {
     this.speakLine(
-      villagerById(id)?.name ?? "",
+      shownNameOf(id) ?? "",
       text,
       villagerById(id) ? id : undefined,
       notes,
@@ -3962,7 +3954,6 @@ export class FarmScene extends Phaser.Scene {
   private refreshHolds(): void {
     this.holds = new Set(holdsOf(this.state));
     if (minesOpen(this.state.day.clock.day)) this.holds.add("mines-open");
-    if (this.state.cave.open) this.holds.add("cave-open");
     if (this.state.animals.coopBuilt) this.holds.add(COOP_BUILT);
     if (this.state.animals.barnBuilt) this.holds.add(BARN_BUILT);
     for (const h of this.houseHoldsHere(this.mapId)) this.holds.add(h);
@@ -4725,6 +4716,7 @@ export class FarmScene extends Phaser.Scene {
     drawCoop(this);
     drawGreenhouse(this);
     drawFurnace(this);
+    drawPackStand(this);
     drawMailbox(this);
     drawCabins(this);
     drawShrine(this);

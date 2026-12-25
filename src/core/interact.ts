@@ -83,6 +83,7 @@ import { forecastLine, roadNews } from "./roadnews";
 import { sellerProblem } from "./courtship";
 import { herbStallProblem } from "./roomrewards";
 import { SHRINE_SERVICE } from "./shrine";
+import { nextBackpack, PACK_STAND, PACK_STAND_EMPTY } from "./upgrades";
 import { counterShopId, counterShutLine } from "./shophours";
 import { furnStandStock } from "./furniturecorners";
 import { DYE_POTS_SERVICE, SEWING_SERVICE, tailoringLine } from "./tailoring";
@@ -419,6 +420,11 @@ function serviceAction(
   }
   if (kind === "herb-stall")
     return gated(herbStallProblem(g), "shop", { stock: "herb" });
+  // The backpack on show in the store (note 146 G10): the only place a bigger one is sold.
+  if (kind === PACK_STAND)
+    return nextBackpack(g.inventory)
+      ? open("packoffer")
+      : say(PACK_STAND_EMPTY);
   const corner = furnStandStock(kind);
   if (corner) return open("shop", { stock: corner });
   if (kind === "fisher-shop") return open("shop", { stock: "fisher" });

@@ -491,6 +491,21 @@ export class FarmMap {
     return region?.forage ?? "default";
   }
 
+  /**
+   * True on the walkable strip a building's roof hides (a region named `behind-<building>`, note 146 G12).
+   * The player may walk there; villagers keep to ground where they can be seen.
+   */
+  isBehind(x: number, y: number): boolean {
+    return this.regions.some(
+      (r) =>
+        r.id.startsWith("behind-") &&
+        x >= r.x &&
+        x < r.x + r.w &&
+        y >= r.y &&
+        y < r.y + r.h,
+    );
+  }
+
   /** True on a clear pad (a region with `pad`): nothing is placed there overnight. */
   isPad(x: number, y: number): boolean {
     return this.regions.some(

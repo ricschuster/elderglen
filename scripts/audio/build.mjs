@@ -26,8 +26,10 @@ const external = JSON.parse(readFileSync(join(here, "external.json"), "utf8"));
 const SFX = [...DEFS_A, ...DEFS_B];
 
 const tasks = [];
-for (const d of SFX) tasks.push({ kind: "sfx", id: d.id });
-for (const d of AMBIENT) tasks.push({ kind: "ambient", id: d.id });
+for (const d of SFX)
+  if (!external.sfx?.[d.id]) tasks.push({ kind: "sfx", id: d.id });
+for (const d of AMBIENT)
+  if (!external.ambient?.[d.id]) tasks.push({ kind: "ambient", id: d.id });
 for (const t of TRACKS)
   if (!external.music[t.id]) tasks.push({ kind: "music", id: t.id });
 const todo = tasks.filter(
@@ -75,6 +77,10 @@ const old = existsSync(manifestPath)
   : { sfx: {}, ambient: {}, music: {} };
 const manifest = { version: 1, sfx: {}, ambient: {}, music: {} };
 for (const d of SFX) {
+  if (external.sfx?.[d.id]) {
+    manifest.sfx[d.id] = external.sfx[d.id];
+    continue;
+  }
   const files = Array.from(
     { length: d.variants },
     (_, v) => `sfx/${d.variants > 1 ? `${d.id}_${v + 1}` : d.id}.ogg`,
@@ -94,7 +100,7 @@ const loops = (kind, id) => {
   return { loopStart: +r.loopStart.toFixed(4), loopEnd: +r.loopEnd.toFixed(4) };
 };
 for (const d of AMBIENT)
-  manifest.ambient[d.id] = {
+  manifest.ambient[d.id] = external.ambient?.[d.id] ?? {
     file: `ambient/${d.id}.ogg`,
     gain: d.gain,
     ...loops("ambient", d.id),

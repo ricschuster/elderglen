@@ -265,7 +265,9 @@ VARIANTS = {
         # Wet beds a clearer step darker than dry (step 11.8a, owner 2026-12-02), so
         # watering reads under crops at zoom 2: bulk wet 2 at value 22 against dry soil 2
         # at 40 (was 29), a touch more saturated. Was (58, 56, 54, 52, 50) (17, 25, 29, 32, 36).
-        "wet": ([18, 22, 25, 26, 28], [60, 60, 58, 56, 54], [12, 18, 22, 25, 29]),
+        # Too dark in play (owner, note 146 G18): bulk wet 2 lifted from value 22 to 28
+        # and less red, so it reads as dark damp earth, not near black.
+        "wet": ([22, 27, 30, 31, 32], [52, 48, 46, 44, 42], [17, 24, 28, 32, 38]),
         "leaf": ([170, 158, 140, 118, 100, 86, 74], [60, 62, 60, 58, 56, 52, 44],
                  [14, 22, 32, 43, 55, 68, 80]),
         "emerald": ([92, 80], [46, 36], [74, 86]),

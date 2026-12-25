@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { answerAsk, askText } from "../core/children";
 import type { GameState } from "../core/save";
 import type { SleepReport } from "../core/sleep";
-import { villagerById } from "../core/villagers";
+import { shownNameOf } from "../core/villagers";
 import { nightSave } from "./storage";
 import { frame, Menu } from "./panel";
 import { STATE_KEY } from "./state";
@@ -31,7 +31,7 @@ export class ChildAskScene extends Phaser.Scene {
 
   create(): void {
     const id = this.state.marriage.spouse ?? "";
-    const name = villagerById(id)?.name ?? id;
+    const name = shownNameOf(id) ?? id;
     const { message } = frame(this, "Before the day begins", () =>
       this.answer(false, name),
     );

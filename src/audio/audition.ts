@@ -22,7 +22,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 const status = (): void => {
-  now.textContent = `context: ${audio.state}   music: ${audio.currentMusic ?? "none"}   ambient: ${audio.currentAmbient.join(", ") || "none"}   decoded: ${audio.loaded}   errors: ${audio.errors.length}`;
+  now.textContent = `${now.dataset.id ? `${now.dataset.id}   ` : ""}context: ${audio.state}   music: ${audio.currentMusic ?? "none"}   ambient: ${audio.currentAmbient.join(", ") || "none"}   decoded: ${audio.loaded}   errors: ${audio.errors.length}`;
 };
 setInterval(status, 400);
 
@@ -96,8 +96,20 @@ for (const id of Object.keys(SFX)) {
 }
 el("h2", `Effects (${Object.keys(SFX).length} ids)`, app);
 for (const [g, ids] of groups) {
-  const h = el("div", g, app);
+  const h = el("div", `${g} `, app);
   h.className = "note";
+  // The whole group in turn, every take, so a group can be judged by ear in one go.
+  const all = el("button", "play group", h);
+  all.onclick = async () => {
+    audio.unlock();
+    for (const id of ids)
+      for (let k = 0; k < SFX[id]!.files.length; k++) {
+        now.dataset.id = id;
+        audio.sfx(id);
+        await new Promise((r) => setTimeout(r, 1100));
+      }
+    delete now.dataset.id;
+  };
   const row = el("div", "", app);
   row.className = "row";
   for (const id of ids) {

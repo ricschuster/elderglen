@@ -53,7 +53,6 @@ describe("the cave offer", () => {
     expect(c.choose("mushrooms")).toBe(true);
     expect(c.choose("bats")).toBe(false);
     expect(c.choice).toBe("mushrooms");
-    expect(c.open).toBe(true);
   });
 
   it("counts earnings from the bin overnight and offers the cave the next morning", () => {
@@ -103,13 +102,12 @@ describe("the cave map", () => {
     expect(cave.forageSpots.length).toBeGreaterThan(10);
   });
 
-  it("opens from every farm only once the choice is made", () => {
+  it("is open from every farm from day 1 (note 146 G26)", () => {
     for (const t of FARM_TYPES) {
       const farm = maps.get(t.map);
       const door = farm.exits.find((e) => e.map === CAVE_MAP)!;
       expect(door, t.map).toBeDefined();
-      expect(exitOpen(door, new Set())).toBe(false);
-      expect(exitOpen(door, new Set(["cave-open"]))).toBe(true);
+      expect(exitOpen(door, new Set())).toBe(true);
       expect(cave.entry(door.entry), t.map).toBeDefined();
     }
     expect(

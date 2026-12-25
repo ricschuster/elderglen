@@ -28,8 +28,8 @@ export interface Intents {
   endDay?: () => void;
   toggleHints?: () => void;
   openDebug?: () => void;
-  nextSlot?: () => void;
   nextRow?: () => void;
+  prevRow?: () => void;
   selectSlot?: (index: number) => void;
 }
 
@@ -93,8 +93,8 @@ class DesktopControls implements Controls {
         journal: intents.openJournal,
         endDay: intents.endDay,
         hints: intents.toggleHints,
-        nextSlot: intents.nextSlot,
         nextRow: intents.nextRow,
+        prevRow: intents.prevRow,
       };
       by[action]?.();
     };
@@ -106,7 +106,8 @@ class DesktopControls implements Controls {
       e.preventDefault();
       if (seen.get(e.code) === e.timeStamp) return;
       seen.set(e.code, e.timeStamp);
-      run(action);
+      // Shift with the row key steps back.
+      run(action === "nextRow" && e.shiftKey ? "prevRow" : action);
     };
     const onUp = (e: KeyboardEvent): void => void this.down.delete(e.code);
     const onBlur = (): void => this.down.clear();
@@ -325,7 +326,7 @@ export function desktopHint(b: Bindings): string {
     `Move: ${k("moveUp")}${k("moveLeft")}${k("moveDown")}${k("moveRight")} or arrows`,
     `Use: ${k("use")}   Action: ${k("action")}   Eat: ${k("eat")}   Turn furniture: ${k("rotate")}`,
     `Skills: ${k("skills")}   Craft: ${k("craft")}   Hats: ${k("hats")}   Journal: ${k("journal")}`,
-    `Tools: 1-9, ${k("nextSlot")}: next, ${k("nextRow")}: row`,
+    `Tools: 1-9   ${k("nextRow")}: row (Shift: back)`,
     `Sleep: bed or ${k("endDay")}`,
     `Hide hints: ${k("hints")}`,
   ].join("\n");

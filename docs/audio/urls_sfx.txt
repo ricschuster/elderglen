@@ -1,0 +1,16 @@
+# Better sources for weaker slots, for the owner to save by hand (these sites do not allow AI clients).
+# BigSoundBank is CC0 (https://bigsoundbank.com/licenses.html). Slot, then the page.
+fish.reel      https://bigsoundbank.com/fishing-reel-slow-s1437.html
+fish.cast      https://bigsoundbank.com/fishing-reel-fast-s1435.html
+tool.hoe       https://bigsoundbank.com/dig-with-a-shovel-s1305.html
+tool.water     https://bigsoundbank.com/watering-1-s1302.html
+tool.water     https://bigsoundbank.com/watering-2-s1303.html
+ui.open ui.tab https://bigsoundbank.com/turned-page-s0164.html
+ui.open ui.tab https://bigsoundbank.com/pages-that-turn-3-s2210.html
+ui.close       https://bigsoundbank.com/closed-book-1-s1410.html
+chest.open     https://bigsoundbank.com/wooden-drawer-opening-s1499.html
+chest.close    https://bigsoundbank.com/wooden-drawer-closing-s1500.html
+step.grass     https://bigsoundbank.com/steps-in-the-short-grass-s0854.html
+animal.pet     https://bigsoundbank.com/horsehair-brush-s1856.html
+door.shop      https://bigsoundbank.com/shop-doorbell-chime-s3588.html
+mine.rock      https://bigsoundbank.com/fall-of-stone-s1022.html

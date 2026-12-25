@@ -13,7 +13,8 @@ import { tileKey } from "./tilekey";
 
 /**
  * The farm cave (`docs/design/66_fall_winter_festivals_and_farm_cave.md`).
- * Once total earnings pass the mark, a villager asks to use the cave and the
+ * The cave is open and empty from day 1 (note 146 G26). Once total earnings
+ * pass the mark, a villager asks to use the cave and the
  * player picks fruit bats or mushrooms for good. Pure rules; the numbers are
  * the Stardew shape with our placeholders (`07_tuning_numbers.md`).
  */
@@ -119,11 +120,6 @@ export class FarmCave {
     return (
       this.pending && day >= (this.arrivalDay ?? 0) && this.shownDay !== day
     );
-  }
-
-  /** The cave door is open once a choice is made. */
-  get open(): boolean {
-    return this.choice !== undefined;
   }
 
   /**

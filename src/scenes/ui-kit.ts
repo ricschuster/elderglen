@@ -38,6 +38,7 @@ export const COLOR = {
   gold: 0x946221,
   danger: 0x853118,
   good: 0x265434,
+  water: 0x4aa8ff,
   light: 0xf7f2e1,
   outline: 0x291418,
 } as const;

@@ -15,7 +15,6 @@ import {
   shopBuy,
   type ShopStock,
 } from "../core/shopoffers";
-import { nextBackpack, upgradeBackpack } from "../core/upgrades";
 import { frame, Menu, TOUCH_ROW_H, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 
@@ -192,41 +191,7 @@ export class ShopScene extends Phaser.Scene {
             ],
       };
     });
-    const pack = nextBackpack(g.inventory);
-    const packRow: Row = pack
-      ? {
-          label: `Backpack (${g.inventory.size} slots)`,
-          detail: `${pack.size} slots: ${pack.cost}g`,
-          buttons: [
-            {
-              text: "Upgrade",
-              run: () =>
-                this.guestAsks(undefined) ||
-                this.say(
-                  upgradeBackpack(g.inventory, g)
-                    ? `Your backpack now holds ${pack.size} things.`
-                    : "Not enough money.",
-                ),
-            },
-          ],
-        }
-      : {
-          label: `Backpack (${g.inventory.size} slots)`,
-          detail: "Biggest",
-          dim: true,
-          buttons: [],
-        };
-    this.buyMenu.setRows(
-      furnStyle(this.stockName) ||
-        this.fisher ||
-        this.pin ||
-        this.trader ||
-        this.rain ||
-        this.hermit ||
-        this.herb
-        ? buyRows
-        : [...buyRows, packRow],
-    );
+    this.buyMenu.setRows(buyRows);
 
     const ids: string[] = [];
     for (let i = 0; i < g.inventory.size; i++) {

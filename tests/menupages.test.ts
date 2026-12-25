@@ -9,6 +9,7 @@ import {
   hiddenTabs,
   skillExtras,
   playerRows,
+  relationWord,
   socialRows,
   socialTip,
   specialItems,
@@ -201,7 +202,7 @@ describe("socialTip", () => {
     g.friendship.meet(first);
     const row = () => socialRows(g).find((r) => r.id === first)!;
     let tip = socialTip(g, row());
-    expect(tip.kind).toBe("Friend");
+    expect(tip.kind).toBe("Acquaintance");
     expect(tip.text).toContain("Hearts: 0 of");
     expect(tip.text).toContain("Gifts this week: 0 of 2.");
     expect(tip.text).toContain("Talked today: no.");
@@ -321,5 +322,28 @@ describe("playerRows", () => {
   });
   it("is empty alone", () => {
     expect(playerRows([], "p1")).toEqual([]);
+  });
+});
+
+describe("relationWord", () => {
+  it("follows hearts for a bond with no romance", () => {
+    const words = [0, 1, 2, 4, 5, 7, 8, 14].map((h) =>
+      relationWord("friend", h),
+    );
+    expect(words).toEqual([
+      "Acquaintance",
+      "Acquaintance",
+      "Friendly",
+      "Friendly",
+      "Friend",
+      "Friend",
+      "Close friend",
+      "Close friend",
+    ]);
+  });
+  it("keeps the romance words at any hearts", () => {
+    expect(relationWord("dating", 0)).toBe("Dating");
+    expect(relationWord("engaged", 10)).toBe("Engaged");
+    expect(relationWord("spouse", 3)).toBe("Spouse");
   });
 });

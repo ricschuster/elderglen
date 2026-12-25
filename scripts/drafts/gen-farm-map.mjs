@@ -177,7 +177,7 @@ exit("hearthwell", 79, 12, 1, 5, "hearthwell", "from_farm");
 entry("from_hearthwell", 78, 14);
 exit("delta", 44, 64, 5, 1, "delta", "from_farm");
 entry("from_delta", 46, 63);
-exit("cave", CAVE.x, CAVE.y, 2, 1, "farm-cave", "door", "cave-open");
+exit("cave", CAVE.x, CAVE.y, 2, 1, "farm-cave", "door");
 entry("from_cave", CAVE.x, CAVE.y + 1);
 
 exit(
