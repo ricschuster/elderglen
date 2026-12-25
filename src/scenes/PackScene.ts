@@ -15,6 +15,7 @@ import {
 } from "../core/packmenu";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
 import { itemTip } from "../core/itemtip";
+import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
 import { toolOfId } from "../core/toolitems";
@@ -61,8 +62,7 @@ export class PackScene extends Phaser.Scene {
     slot: UiSlot;
     icon: Phaser.GameObjects.Image;
     count: Phaser.GameObjects.Text;
-    back: Phaser.GameObjects.Rectangle;
-    fill: Phaser.GameObjects.Rectangle;
+    can: CanBar;
   }[] = [];
   private tooltip!: Tooltip;
   private info!: Phaser.GameObjects.Text;
@@ -137,15 +137,8 @@ export class PackScene extends Phaser.Scene {
       const count = this.add
         .text(x + CELL - 6, y + CELL - 4, "", TEXT.number)
         .setOrigin(1, 1);
-      const back = this.add
-        .rectangle(x + 4, y + CELL - 8, CELL - 8, 4, 0x000000, 0.7)
-        .setOrigin(0)
-        .setVisible(false);
-      const fill = this.add
-        .rectangle(x + 4, y + CELL - 8, CELL - 8, 4, 0x4aa8ff)
-        .setOrigin(0)
-        .setVisible(false);
-      this.cells.push({ slot: cell, icon, count, back, fill });
+      const can = new CanBar(this);
+      this.cells.push({ slot: cell, icon, count, can });
     }
 
     const rows = Math.ceil(this.state.inventory.size / COLS);
@@ -395,14 +388,9 @@ export class PackScene extends Phaser.Scene {
         c.icon.setTint(QUALITY_TINT[splitQuality(stack!.id).quality]);
       }
       c.count.setText(stack && stack.count > 1 ? String(stack.count) : "");
-      const isCan = stack?.id === "tool:can";
-      c.back.setVisible(isCan);
-      c.fill
-        .setVisible(isCan && canFraction(this.state) > 0)
-        .setSize(
-          Math.max(1, Math.round((CELL - 8) * canFraction(this.state))),
-          4,
-        );
+      const frac = stack?.id === "tool:can" ? canFraction(this.state) : -1;
+      const { x, y } = c.slot.hit;
+      c.can.draw(x + 4, y + CELL - 8, CELL - 8, 4, frac);
     });
     this.info.setText(
       `Funds: ${this.state.money} gold\n${dateText(this.state.day.clock.day)}\nFarm: ${farmTypeById(this.state.farmType).name}`,
