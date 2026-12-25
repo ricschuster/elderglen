@@ -4,13 +4,17 @@
  */
 import type Phaser from "phaser";
 import { lookTones, recolourPixels } from "../core/body";
+import hats from "../content/hats.json";
 
 /** The band colours of the drawn hat (`art-source/people/hat.png`), darker first. */
 const BAND = ["#6b0f2b", "#941b2f"];
 
+/** Only hats: the kelp ribbon is a fish and the faded ribbon an artifact. */
+const HAT_IDS: ReadonlySet<string> = new Set(hats.map((h) => h.id));
+
 /** A ribbon given at 10 hearts, not the other hats (the Parade Ribbon is a hat of its own). */
 export const isGiftRibbon = (hatId: string) =>
-  hatId.endsWith("-ribbon") && hatId !== "parade-ribbon";
+  hatId.endsWith("-ribbon") && hatId !== "parade-ribbon" && HAT_IDS.has(hatId);
 
 /**
  * The texture of a hat cell with the band in `color`, made once per ribbon and cell. The
