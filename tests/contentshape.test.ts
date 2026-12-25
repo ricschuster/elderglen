@@ -118,6 +118,7 @@ const LIST_SHAPES: Record<string, Record<string, Kind>> = {
     sellPrice: N,
   },
   "furniture.json": { id: S, name: S, color: S, price: N },
+  "guide-howto.json": { id: S, name: S, icon: S, lines: "array" },
   "guide-places.json": { id: S, name: S, line: S },
   "hats.json": { id: S, name: S, color: S },
   "house-renos.json": { id: S, name: S, price: N },
