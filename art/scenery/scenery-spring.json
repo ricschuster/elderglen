@@ -92,7 +92,15 @@
     "scenery-spring-bulrush-bed",
     "scenery-spring-mud-bank-a",
     "scenery-spring-mud-bank-b",
-    "scenery-spring-eel-traps"
+    "scenery-spring-eel-traps",
+    "scenery-spring-swap-table",
+    "scenery-spring-swap-table-b",
+    "scenery-spring-seed-sacks",
+    "scenery-spring-seedling-crates",
+    "scenery-spring-seedling-cart",
+    "scenery-spring-fair-board",
+    "scenery-spring-bunting",
+    "scenery-spring-bunting-post"
   ],
   "anchors": {
     "scenery-spring-bush-a": [32, 63],
@@ -186,6 +194,14 @@
     "scenery-spring-bulrush-bed": [32, 63],
     "scenery-spring-mud-bank-a": [32, 63],
     "scenery-spring-mud-bank-b": [32, 63],
-    "scenery-spring-eel-traps": [32, 63]
+    "scenery-spring-eel-traps": [32, 63],
+    "scenery-spring-swap-table": [32, 63],
+    "scenery-spring-swap-table-b": [32, 63],
+    "scenery-spring-seed-sacks": [32, 63],
+    "scenery-spring-seedling-crates": [32, 63],
+    "scenery-spring-seedling-cart": [32, 63],
+    "scenery-spring-fair-board": [32, 63],
+    "scenery-spring-bunting": [32, 63],
+    "scenery-spring-bunting-post": [32, 63]
   }
 }

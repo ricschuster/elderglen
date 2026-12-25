@@ -477,7 +477,10 @@ SCENERY = {
         "root-run-c", "mushrooms-brown", "carved-stone-star", "leaf-litter-b",
         # package A5: the Beach and the delta
         "driftwood-small-a", "driftwood-small-b", "rope-coil", "marram-b", "sea-holly", "thrift",
-        "seaweed-line-b", "shell-grit", "sea-rock-medium", "sea-rock-small", "kingcups"],
+        "seaweed-line-b", "shell-grit", "sea-rock-medium", "sea-rock-small", "kingcups",
+        # package A6a: the Forest's festivals
+        "seedling-crate", "seed-baskets", "flower-tub", "rope-rail", "rope-rail-end", "sledge",
+        "snow-lantern", "snow-lantern-lit", "ice-hole-a", "ice-hole-b", "ice-stool"],
     "scenery-spring": [
         "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
         "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
@@ -497,7 +500,11 @@ SCENERY = {
         "rowboat-beached", "net-rack", "crab-pots", "fish-casks", "net-floats", "dock-lantern",
         "dock-lantern-lit", "marram-a", "marram-c", "seaweed-line-a", "sea-rock-large",
         "sea-stack-small", "reedbed-a", "reedbed-c", "bulrush-bed", "mud-bank-a", "mud-bank-b",
-        "eel-traps"],
+        "eel-traps",
+        "swap-table", "swap-table-b", "seed-sacks", "seedling-crates", "seedling-cart", "fair-board", "bunting",
+        "bunting-post", "prize-table", "brazier", "brazier-lit-0", "brazier-lit-1",
+        "brazier-lit-2", "brazier-lit-3", "wood-sledge", "fish-scale", "snowman-a", "snowman-b",
+        "ice-carving"],
     "scenery-large-spring": [
         "giant-oak",
         "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
@@ -507,7 +514,8 @@ SCENERY = {
         "ravine-bottom", "rock-stack", "bent-pine", "rockfall", "derrick", "willow",
         "willow-small", "ferry", "ferry-ruined", "root-arch",
         "dock-shore", "dock-plank", "dock-middle", "dock-end", "tidebridge-ruined", "tidebridge",
-        "tidebridge-front", "sea-stack", "skerry", "reedbed-b", "marsh-alder", "fish-weir"],
+        "tidebridge-front", "sea-stack", "skerry", "reedbed-b", "marsh-alder", "fish-weir",
+        "seed-stall", "fair-arch", "frost-counter"],
     # The elder trees have a sheet of their own, so that their size stays out of the others' cells.
     "scenery-huge-spring": ["elder-spreading", "elder-silver", "elder-hollow", "fallen-giant",
                             "old-hull"],
@@ -521,6 +529,14 @@ SCENERY_ONLY = {"bluebells": ["spring"], "foxglove": ["spring", "summer", "fall"
                 "dock-leaves": ["spring", "summer", "fall"], "alpine-flowers": ["spring", "summer"],
                 "water-lilies-a": ["spring", "summer", "fall"],
                 "water-lilies-b": ["spring", "summer", "fall"], "kingcups": ["spring", "summer"]}
+# The festivals' own pieces are there in one season only.
+FAIR = ["seed-stall", "swap-table", "swap-table-b", "seed-sacks", "seedling-crate", "seedling-crates",
+        "seed-baskets", "flower-tub", "seedling-cart", "fair-board", "fair-arch"]
+FROST = ["frost-counter", "prize-table", "rope-rail", "rope-rail-end", "brazier", "sledge",
+         "wood-sledge", "fish-scale", "snow-lantern", "snow-lantern-lit", "snowman-a",
+         "snowman-b", "ice-carving", "ice-hole-a", "ice-hole-b", "ice-stool", "brazier-lit-0",
+         "brazier-lit-1", "brazier-lit-2", "brazier-lit-3"]
+SCENERY_ONLY |= {n: ["spring"] for n in FAIR} | {n: ["winter"] for n in FROST}
 
 
 def scenery(pal):
@@ -1341,6 +1357,8 @@ def seed_packets():
 #                                           across: rows 0 to 7 land, row 8 the first sea pixel,
 #                                           for a painter with a smooth outline and distances
 #   ground-rockpool-<season>-<a..c>         the rock pools, anchored bottom centre
+#   ground-ice-winter-fill, ground-iceshore-winter-edge, ground-ice-detail-winter-<stamp>
+#                                           the frozen lake, see lake_ice
 WILD = ["sand", "stonefloor", "sea", "seadeep", "mud", "dune"] + [f"surf-{f}" for f in range(4)]
 WILD_LIPS = {"sand": {"thatch": {"to": "t2"}}, "stonefloor": {"siding": {"to": "H2"}},
              "mud": {"soil": {"shift": -1}}}
@@ -1366,6 +1384,20 @@ def wild_stamps(name, stamps, pics, pal):
           sizes={n: [p.shape[1], p.shape[0]] for n, p in zip(names, pics)})
 
 
+ICE_DETAIL = ["crack-a", "crack-b", "crack-c", "scratch-a", "scratch-b", "scratch-c", "drift-a",
+              "drift-b", "drift-c", "drift-d", "sheen-a", "sheen-b"]
+
+
+def lake_ice(pal):
+    """The frozen lake (note 147 A6a), winter only: `ground-ice-winter-fill`, one 256 by 192 field that
+    repeats both ways; `ground-iceshore-winter-edge`, a strip laid out as `ground-shore`'s; and the
+    loose stamps `ground-ice-detail-winter-<stamp>`."""
+    ground("ice", "terrain/wild/ice.png", None, None, pal)
+    ground("iceshore", "terrain/wild/iceshore.png", None, None, pal)
+    wild_stamps("ground-ice-detail-spring", ICE_DETAIL, [
+        px.read_indexed(source(f"terrain/wild/ice-detail-{n}.png")) for n in ICE_DETAIL], pal)
+
+
 def wild_grounds():
     """The wild ground sheets, stamps and rock pools (note 147 A2) for the season."""
     tail = "" if SEASON == "spring" else "-" + SEASON
@@ -1382,6 +1414,8 @@ def wild_grounds():
         wild_stamps("ground-stonefloor-snow-spring", stamps, [
             px.read_indexed(source(f"terrain/wild/stonefloor-snow-{n}.png")) for n in stamps], pal)
     ground("shore", "terrain/wild/shore.png", None, None, pal)
+    if SEASON == "winter":  # the lake ice of Frostday, on the land's palette
+        lake_ice(px.variant_palette("home-winter"))
     rockpools = []
     for n in "abc":
         h, w = px.read_indexed(source(f"terrain/wild/rockpool-{n}.png")).shape

@@ -90,7 +90,20 @@
     "scenery-winter-bulrush-bed",
     "scenery-winter-mud-bank-a",
     "scenery-winter-mud-bank-b",
-    "scenery-winter-eel-traps"
+    "scenery-winter-eel-traps",
+    "scenery-winter-bunting",
+    "scenery-winter-bunting-post",
+    "scenery-winter-prize-table",
+    "scenery-winter-brazier",
+    "scenery-winter-brazier-lit-0",
+    "scenery-winter-brazier-lit-1",
+    "scenery-winter-brazier-lit-2",
+    "scenery-winter-brazier-lit-3",
+    "scenery-winter-wood-sledge",
+    "scenery-winter-fish-scale",
+    "scenery-winter-snowman-a",
+    "scenery-winter-snowman-b",
+    "scenery-winter-ice-carving"
   ],
   "anchors": {
     "scenery-winter-bush-a": [32, 63],
@@ -182,6 +195,19 @@
     "scenery-winter-bulrush-bed": [32, 63],
     "scenery-winter-mud-bank-a": [32, 63],
     "scenery-winter-mud-bank-b": [32, 63],
-    "scenery-winter-eel-traps": [32, 63]
+    "scenery-winter-eel-traps": [32, 63],
+    "scenery-winter-bunting": [32, 63],
+    "scenery-winter-bunting-post": [32, 63],
+    "scenery-winter-prize-table": [32, 63],
+    "scenery-winter-brazier": [32, 63],
+    "scenery-winter-brazier-lit-0": [32, 63],
+    "scenery-winter-brazier-lit-1": [32, 63],
+    "scenery-winter-brazier-lit-2": [32, 63],
+    "scenery-winter-brazier-lit-3": [32, 63],
+    "scenery-winter-wood-sledge": [32, 63],
+    "scenery-winter-fish-scale": [32, 63],
+    "scenery-winter-snowman-a": [32, 63],
+    "scenery-winter-snowman-b": [32, 63],
+    "scenery-winter-ice-carving": [32, 63]
   }
 }

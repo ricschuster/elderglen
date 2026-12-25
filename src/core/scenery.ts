@@ -63,6 +63,17 @@ import type { Season } from "./calendar";
  * - Pieces with `sea-` in their name, the skerry, the reed beds, the alder and the weir stand in water and
  *   bring their own foam or ripple; the alder brings its hummock too. (`sea-holly` grows on sand.)
  * - `shell-grit` and the seaweed lines are ground dressing. They are no forage and look like none.
+ *
+ * The Forest's festivals (package A6a), on the festivals' own marker layers:
+ * - `seed-stall` and `frost-counter` are open behind: a keeper on the row north of the counter is seen
+ *   between the counter and the awning.
+ * - `bunting` hangs between two `bunting-post`s four tiles apart: mark it on the posts' row, on the
+ *   middle tile. The next length starts at the same post. Its winter picture has the winter colours.
+ * - `fair-arch` is walked under: mark the middle of the way and close only the tiles two to the left
+ *   and two to the right, where its posts stand. The way between is three tiles wide.
+ * - `rope-rail` is two tiles long and repeats to the east; `rope-rail-end` is the last stake.
+ * - `ice-hole-*` lies on the ice of one tile; the map closes that tile itself.
+ * - `brazier-lit` has four frames; it and `snow-lantern-lit` stand in the place of the unlit piece.
  */
 export interface SceneryPiece {
   /** Width and height of the picture in px. */
@@ -1080,6 +1091,190 @@ const PIECES = {
     shadow: 0,
     seasons: ["spring", "summer"],
     standIn: "reeds-c",
+  },
+  "seed-stall": {
+    size: [76, 66],
+    footprint: [4, 1],
+    shadow: 70,
+    seasons: ["spring"],
+  },
+  "swap-table": {
+    size: [52, 34],
+    footprint: [3, 1],
+    shadow: 46,
+    seasons: ["spring"],
+  },
+  "swap-table-b": {
+    size: [52, 34],
+    footprint: [3, 1],
+    shadow: 46,
+    seasons: ["spring"],
+  },
+  "seed-sacks": {
+    size: [40, 28],
+    footprint: [2, 1],
+    shadow: 36,
+    seasons: ["spring"],
+  },
+  "seedling-crate": {
+    size: [22, 22],
+    footprint: [1, 1],
+    shadow: 20,
+    seasons: ["spring"],
+  },
+  "seedling-crates": {
+    size: [36, 38],
+    footprint: [2, 1],
+    shadow: 34,
+    seasons: ["spring"],
+  },
+  "seed-baskets": {
+    size: [36, 26],
+    footprint: [2, 1],
+    shadow: 32,
+    seasons: ["spring"],
+  },
+  "flower-tub": {
+    size: [22, 28],
+    footprint: [1, 1],
+    shadow: 18,
+    seasons: ["spring"],
+  },
+  "seedling-cart": {
+    size: [60, 36],
+    footprint: [3, 1],
+    shadow: 46,
+    seasons: ["spring"],
+  },
+  "fair-board": {
+    size: [26, 32],
+    footprint: [1, 1],
+    shadow: 20,
+    seasons: ["spring"],
+  },
+  "fair-arch": {
+    size: [100, 72],
+    footprint: null,
+    shadow: 0,
+    seeThrough: true,
+    seasons: ["spring"],
+  },
+  bunting: {
+    size: [64, 44],
+    footprint: null,
+    shadow: 0,
+  },
+  "bunting-post": {
+    size: [14, 48],
+    footprint: [1, 1],
+    shadow: 8,
+  },
+  "frost-counter": {
+    size: [46, 66],
+    footprint: [2, 1],
+    shadow: 40,
+    seasons: ["winter"],
+  },
+  "prize-table": {
+    size: [52, 38],
+    footprint: [3, 1],
+    shadow: 48,
+    seasons: ["winter"],
+  },
+  "rope-rail": {
+    size: [32, 22],
+    footprint: [2, 1],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  "rope-rail-end": {
+    size: [16, 22],
+    footprint: [1, 1],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  brazier: {
+    size: [24, 36],
+    footprint: [1, 1],
+    shadow: 20,
+    seasons: ["winter"],
+  },
+  "brazier-lit": {
+    size: [24, 36],
+    footprint: [1, 1],
+    shadow: 20,
+    frames: 4,
+    seasons: ["winter"],
+  },
+  sledge: {
+    size: [34, 20],
+    footprint: [2, 1],
+    shadow: 28,
+    seasons: ["winter"],
+  },
+  "wood-sledge": {
+    size: [52, 32],
+    footprint: [3, 1],
+    shadow: 46,
+    seasons: ["winter"],
+  },
+  "fish-scale": {
+    size: [46, 50],
+    footprint: [2, 1],
+    shadow: 24,
+    seasons: ["winter"],
+  },
+  "snow-lantern": {
+    size: [20, 20],
+    footprint: [1, 1],
+    shadow: 16,
+    seasons: ["winter"],
+  },
+  "snow-lantern-lit": {
+    size: [20, 20],
+    footprint: [1, 1],
+    shadow: 16,
+    seasons: ["winter"],
+  },
+  "snowman-a": {
+    size: [30, 40],
+    footprint: [1, 1],
+    shadow: 20,
+    seasons: ["winter"],
+  },
+  "snowman-b": {
+    size: [30, 40],
+    footprint: [1, 1],
+    shadow: 20,
+    seasons: ["winter"],
+  },
+  "ice-carving": {
+    size: [34, 50],
+    footprint: [2, 1],
+    shadow: 30,
+    seasons: ["winter"],
+  },
+  "ice-hole-a": {
+    size: [26, 22],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    offset: [0, 3],
+    seasons: ["winter"],
+  },
+  "ice-hole-b": {
+    size: [26, 22],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    offset: [0, 3],
+    seasons: ["winter"],
+  },
+  "ice-stool": {
+    size: [34, 24],
+    footprint: [2, 1],
+    shadow: 30,
+    seasons: ["winter"],
   },
 } as const satisfies Record<string, SceneryPiece>;
 

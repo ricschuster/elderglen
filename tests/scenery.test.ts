@@ -146,4 +146,32 @@ describe("wild scenery table (note 147 A3a)", () => {
         });
       }
   });
+
+  it("keeps the lit festival pieces on the unlit ones' lot (A6a)", () => {
+    for (const [lit, dark] of [
+      ["brazier-lit", "brazier"],
+      ["snow-lantern-lit", "snow-lantern"],
+    ] as const) {
+      expect(SCENERY_PIECES[lit].size).toEqual(SCENERY_PIECES[dark].size);
+      expect(SCENERY_PIECES[lit].footprint).toEqual(
+        SCENERY_PIECES[dark].footprint,
+      );
+    }
+  });
+
+  it("has the frozen lake's field, edge and stamps in winter (A6a)", () => {
+    const read = (name: string) =>
+      JSON.parse(
+        fs.readFileSync(`art/ground/${name}.json`, "utf8"),
+      ) as NameFile;
+    const fill = read("ground-ice-winter");
+    expect(fill.names).toEqual(["ground-ice-winter-fill"]);
+    // Whole tiles, so that the field can be laid from map pixel (0, 0).
+    expect(fill.cell.map((n) => n % 16)).toEqual([0, 0]);
+    // The same strip as the sea's: 64 along the shore, 8 rows of land and 32 of ice.
+    const edge = read("ground-iceshore-winter");
+    expect(edge.names).toEqual(["ground-iceshore-winter-edge"]);
+    expect(edge.cell).toEqual([64, 40]);
+    expect(read("ground-ice-detail-winter").names).toHaveLength(12);
+  });
 });

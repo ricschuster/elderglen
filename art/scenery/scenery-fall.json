@@ -92,7 +92,9 @@
     "scenery-fall-bulrush-bed",
     "scenery-fall-mud-bank-a",
     "scenery-fall-mud-bank-b",
-    "scenery-fall-eel-traps"
+    "scenery-fall-eel-traps",
+    "scenery-fall-bunting",
+    "scenery-fall-bunting-post"
   ],
   "anchors": {
     "scenery-fall-bush-a": [32, 63],
@@ -186,6 +188,8 @@
     "scenery-fall-bulrush-bed": [32, 63],
     "scenery-fall-mud-bank-a": [32, 63],
     "scenery-fall-mud-bank-b": [32, 63],
-    "scenery-fall-eel-traps": [32, 63]
+    "scenery-fall-eel-traps": [32, 63],
+    "scenery-fall-bunting": [32, 63],
+    "scenery-fall-bunting-post": [32, 63]
   }
 }

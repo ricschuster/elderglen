@@ -40,7 +40,8 @@
     "scenery-winter-skerry",
     "scenery-winter-reedbed-b",
     "scenery-winter-marsh-alder",
-    "scenery-winter-fish-weir"
+    "scenery-winter-fish-weir",
+    "scenery-winter-frost-counter"
   ],
   "anchors": {
     "scenery-winter-giant-oak": [56, 127],
@@ -82,6 +83,7 @@
     "scenery-winter-skerry": [56, 127],
     "scenery-winter-reedbed-b": [56, 127],
     "scenery-winter-marsh-alder": [56, 127],
-    "scenery-winter-fish-weir": [56, 127]
+    "scenery-winter-fish-weir": [56, 127],
+    "scenery-winter-frost-counter": [56, 127]
   }
 }
