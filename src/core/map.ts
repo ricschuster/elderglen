@@ -1140,7 +1140,10 @@ export class FarmMap {
     const days = this.traits.stumpRegrowDays;
     if (days !== undefined && (!Number.isInteger(days) || days < 0))
       out.push("stumpRegrowDays must be a whole number, zero or more");
-    out.push(...sceneryProblems(this.scenery, (x, y) => this.isBlocked(x, y)));
+    // The massive log blocks by its own rule until it is chopped, not in the collision layer.
+    const shut = (x: number, y: number) =>
+      this.isBlocked(x, y) || this.logAt(x, y) !== undefined;
+    out.push(...sceneryProblems(this.scenery, shut));
     for (const z of this.waterZones)
       if (!WATER_KINDS.includes(z.kind))
         out.push(

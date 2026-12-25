@@ -95,7 +95,7 @@ afterEach(() => {
 
 describe("layoutRev", () => {
   it("is 1 when the map has none, and does nothing at an equal revision", () => {
-    expect(maps.get(ID).layoutRev).toBe(1);
+    expect(maps.get("farm").layoutRev).toBe(1);
     const g = emptied();
     const w = g.areas[ID]!;
     w.ground.drop(0, 0, "wood", 1);
@@ -277,10 +277,11 @@ describe("a saved game on a reshaped real map", () => {
     w.ground.drop(3, 0, "diamond", 4);
     const authored = [...w.trees.each()].length;
     const text = serialize(g);
-    expect(JSON.parse(text).areas[ID].layoutRev).toBeUndefined();
+    const rev = real.layoutRev;
+    expect(JSON.parse(text).areas[ID].layoutRev ?? 1).toBe(rev);
 
     const next = Object.create(real, {
-      layoutRev: { value: 2 },
+      layoutRev: { value: rev + 1 },
     }) as FarmMap;
     const get = maps.get.bind(maps);
     vi.spyOn(maps, "get").mockImplementation((id, tier) =>
@@ -299,7 +300,7 @@ describe("a saved game on a reshaped real map", () => {
     expect([...area.trees.each()]).toHaveLength(authored);
 
     const again = serialize(back);
-    expect(JSON.parse(again).areas[ID].layoutRev).toBe(2);
+    expect(JSON.parse(again).areas[ID].layoutRev).toBe(rev + 1);
     const spot = { ...area.ground.each()[0]! };
     const twice = deserialize(again)!;
     expect(twice.areas[ID]!.ground.each()).toEqual([spot]);

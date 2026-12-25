@@ -26,6 +26,13 @@ import { dateOf } from "../src/core/calendar";
 import { sweep } from "./helpers/sweep";
 
 const forest = maps.get("forest");
+/** The groves; the other trees on the map are for show (note 147 M1). */
+const groveTrees = forest.trees.filter((t) => !t.cosmetic);
+const onJetty = (x: number, y: number) =>
+  forest.scenery.some(
+    (s) =>
+      s.art.startsWith("jetty-") && s.y === y && (s.x === x || s.x + 1 === x),
+  );
 const never = () => 0.99;
 const always = () => 0;
 
@@ -67,7 +74,7 @@ describe("the Forest map (note 72, part 1)", () => {
       "farmstead",
       "hermit",
     ]);
-    expect(forest.logs.length).toBe(2);
+    expect(forest.logs.length).toBe(4);
   });
 
   it("has the Forest lake, fished as forest-lake water", () => {
@@ -80,10 +87,43 @@ describe("the Forest map (note 72, part 1)", () => {
       for (let x = 0; x < forest.width; x++)
         if (forest.isWater(x, y)) {
           tiles++;
-          expect(forest.isBlocked(x, y)).toBe(true);
+          expect(forest.isBlocked(x, y)).toBe(!onJetty(x, y));
           expect(forest.waterKindAt(x, y)).toBe("forest-lake");
         }
     expect(tiles).toBeGreaterThan(300);
+  });
+
+  it("has a jetty two tiles wide to fish from, where nothing sprouts", () => {
+    const walkable = forest.reachable(forest.entry("from_farm")!);
+    const planks = forest.scenery.filter((s) => s.art.startsWith("jetty-"));
+    expect(planks.length).toBe(5);
+    for (const s of planks)
+      for (const x of [s.x, s.x + 1]) {
+        expect(forest.isWater(x, s.y)).toBe(true);
+        expect(walkable.has(`${x},${s.y}`)).toBe(true);
+        expect(forest.canPlantTree(x, s.y)).toBe(false);
+      }
+  });
+
+  it("frames the clearings with trees for show, and keeps its scenery fixed", () => {
+    const show = forest.trees.length - groveTrees.length;
+    expect(show).toBeGreaterThan(100);
+    const arts = new Set(forest.scenery.map((s) => s.art));
+    for (const art of [
+      "giant-oak",
+      "camp-tent",
+      "camp-fire",
+      "toadstools-back",
+      "log-side",
+      "boulder-large",
+      "bluebells",
+      "signpost",
+    ])
+      expect(arts.has(art), art).toBe(true);
+    // Nothing solid stands on a road.
+    for (const s of forest.scenery)
+      if (!s.art.startsWith("jetty-"))
+        expect(forest.isPath(s.x, s.y), `${s.art} ${s.x},${s.y}`).toBe(false);
   });
 
   it("holds the six lake fish of note 21", () => {
@@ -111,14 +151,14 @@ describe("the Forest map (note 72, part 1)", () => {
   });
 
   it("has six groves of oak and maple, about 150 choppable trees", () => {
-    const stage = (n: number) => forest.trees.filter((t) => t.stage === n);
-    expect(forest.trees.length).toBe(152);
+    const stage = (n: number) => groveTrees.filter((t) => t.stage === n);
+    expect(groveTrees.length).toBe(152);
     expect(stage(5).length).toBe(110);
     expect(stage(4).length).toBe(25);
     expect(stage(2).length + stage(3).length).toBe(17);
-    expect(forest.trees.filter((t) => t.kind === "oak").length).toBe(82);
-    expect(forest.trees.filter((t) => t.kind === "maple").length).toBe(70);
-    expect(forest.trees.every((t) => !t.large)).toBe(true);
+    expect(groveTrees.filter((t) => t.kind === "oak").length).toBe(82);
+    expect(groveTrees.filter((t) => t.kind === "maple").length).toBe(70);
+    expect(groveTrees.every((t) => !t.large)).toBe(true);
     const groves = [
       [8, 40, 30, 54, "oak"],
       [6, 58, 28, 76, "oak"],
@@ -128,7 +168,7 @@ describe("the Forest map (note 72, part 1)", () => {
       [88, 92, 112, 112, "maple"],
     ] as const;
     for (const [x0, y0, x1, y1, kind] of groves) {
-      const here = forest.trees.filter(
+      const here = groveTrees.filter(
         (t) => t.x >= x0 && t.x <= x1 && t.y >= y0 && t.y <= y1,
       );
       expect(here.length).toBeGreaterThanOrEqual(18);
@@ -138,7 +178,7 @@ describe("the Forest map (note 72, part 1)", () => {
 
   it("can be walked to every tree, and the lanes between them stay open", () => {
     const walkable = forest.reachable(forest.entry("from_farm")!);
-    for (const t of forest.trees) {
+    for (const t of groveTrees) {
       const beside = [
         [1, 0],
         [-1, 0],
@@ -238,7 +278,7 @@ describe("area worlds", () => {
   it("starts a new game with the Forest's trees, rocks, weeds and twigs", () => {
     const g = newGame();
     const w = g.areas["forest"]!;
-    expect(w.trees.count).toBe(152);
+    expect(w.trees.count).toBe(forest.trees.length);
     expect(w.rocks.count).toBe(40);
     expect(w.weeds.count).toBe(60);
     expect(w.twigs.count).toBe(50);
@@ -256,7 +296,7 @@ describe("area worlds", () => {
     // The farm's soil, sprinklers and machines are out of reach here.
     expect(g.farm.cropCount).toBe(0);
     expect(g.sprinklers.count).toBe(0);
-    const t = forest.trees.find((s) => s.stage === 5)!;
+    const t = groveTrees.find((s) => s.stage === 5)!;
     g.toolTiers.axe = 4;
     for (let i = 0; i < swingsToFell(4); i++)
       useHeld(g, forest, { kind: "tool", tool: "axe" }, t.x, t.y);
@@ -294,7 +334,7 @@ describe("area worlds", () => {
     g.trees.add(5, 5, MATURE_STAGE);
     const farmCount = g.trees.count;
     enterArea(g, "forest");
-    const t = forest.trees.find((s) => s.stage === 5)!;
+    const t = groveTrees.find((s) => s.stage === 5)!;
     g.trees.remove(t.x, t.y);
     g.weeds.add(60, 60);
     const loaded = deserialize(serialize(g))!;
@@ -303,7 +343,7 @@ describe("area worlds", () => {
     expect(loaded.weeds.at(60, 60)).toBe(false);
     const w = loaded.areas["forest"]!;
     expect(w.trees.at(t.x, t.y)).toBeUndefined();
-    expect(w.trees.count).toBe(151);
+    expect(w.trees.count).toBe(forest.trees.length - 1);
     expect(w.weeds.at(60, 60)).toBe(true);
     expect(loaded.farm.cropCount).toBe(g.away!.home.farm.cropCount);
   });
@@ -313,7 +353,7 @@ describe("area worlds", () => {
     const data = JSON.parse(serialize(g)) as Record<string, unknown>;
     delete data["areas"];
     const old = deserialize(JSON.stringify(data))!;
-    expect(old.areas["forest"]!.trees.count).toBe(152);
+    expect(old.areas["forest"]!.trees.count).toBe(forest.trees.length);
   });
 });
 
@@ -388,7 +428,7 @@ describe("the night and the Forest", () => {
     const g = newGame();
     enterArea(g, "forest");
     g.toolTiers.axe = 4;
-    const t = forest.trees.find((s) => s.stage === 5)!;
+    const t = groveTrees.find((s) => s.stage === 5)!;
     for (let i = 0; i < swingsToFell(4); i++)
       chop(g, t.x, t.y, Math.random, forest);
     sweep(g);

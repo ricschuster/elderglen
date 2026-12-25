@@ -150,7 +150,7 @@ describe("daily large stumps (note 73)", () => {
 describe("the massive log in the Forest", () => {
   const log = forest.logs[0]!;
 
-  it("seals the corridor: walls above and below, and a log on both open tiles", () => {
+  it("seals the corridor: walls above and below, and a log two tiles deep between them", () => {
     const walkable = forest.reachable(forest.entry("from_farm")!);
     expect(walkable.has("11,16")).toBe(true);
     // The corridor is two tiles wide; walls close it at y 14 and y 17.
@@ -161,6 +161,8 @@ describe("the massive log in the Forest", () => {
     expect(forest.logs.map((l) => `${l.x},${l.y}`).sort()).toEqual([
       "7,15",
       "7,16",
+      "8,15",
+      "8,16",
     ]);
     for (const l of forest.logs) {
       expect(forest.isBlocked(l.x, l.y)).toBe(false);
