@@ -182,6 +182,10 @@ export interface Detail {
   /** Ingredients as have / need. */
   lines?: { item: string; have: number; need: number }[];
   button?: { text: string; enabled: boolean; run: () => void };
+  /** A picture in place of the item's icon, in a 64 unit square at (x, y). */
+  art?: (x: number, y: number) => { destroy(): void }[];
+  /** Longer text under `about`, turned a page at a time when it does not fit. */
+  body?: string;
 }
 
 /** The panel about one cell, from `y` down to `bottom`. Returns the pieces to destroy. */
@@ -213,6 +217,8 @@ export function detailPanel(
       maxLines: 3,
     }),
   );
+  if (d.art) parts.push(...d.art(x + 14, y + 14));
+  if (d.body) parts.push(...pagedText(scene, x, y + 92, bottom, d.body));
   d.lines?.forEach((line, n) => {
     const short = line.have < line.need;
     parts.push(
@@ -245,4 +251,43 @@ export function detailPanel(
       ),
     );
   return parts;
+}
+
+/** Wrapped text from `top` to the panel's foot, with a "More" button when there is more of it. */
+function pagedText(
+  scene: Phaser.Scene,
+  x: number,
+  top: number,
+  bottom: number,
+  body: string,
+): { destroy(): void }[] {
+  const text = scene.add.text(x + 16, top, "", {
+    ...TEXT.small,
+    wordWrap: { width: DETAIL_W - 32 },
+  });
+  const all = text.getWrappedText(body);
+  const lineH = text.setText("Ag").height;
+  const fits = (room: number) => Math.max(1, Math.floor(room / lineH));
+  if (all.length <= fits(bottom - top - 8)) {
+    text.setText(all);
+    return [text];
+  }
+  const per = fits(bottom - top - 60);
+  const pages = Math.ceil(all.length / per);
+  let page = 0;
+  const show = () => text.setText(all.slice(page * per, (page + 1) * per));
+  show();
+  const more = button(
+    scene,
+    x + 16,
+    bottom - 52,
+    DETAIL_W - 32,
+    44,
+    "More",
+    () => {
+      page = (page + 1) % pages;
+      show();
+    },
+  );
+  return [text, more];
 }

@@ -2,66 +2,127 @@
   {
     "id": "farm",
     "name": "The farm",
-    "line": "Your land, with the house, the barn and the fields."
+    "line": "Your land, with the house, the fields, the coop, the barn and the cave. It lies west of Hearthwell.",
+    "icon": "parsnip"
+  },
+  {
+    "id": "farm-cave",
+    "name": "The farm cave",
+    "line": "A cool, dry cave on your farm.",
+    "icon": "cave-mushroom"
   },
   {
     "id": "forest",
     "name": "The Forest",
-    "line": "Trees, forage and a lake north of the farm."
+    "line": "Trees, forage and a lake north of the farm.",
+    "icon": "wood"
   },
   {
     "id": "mountain",
     "name": "The mountain",
-    "line": "Rock, ore and a lake high above the valley."
+    "line": "Rock, ore and a lake high above the valley. The mines and the quarry are up here.",
+    "icon": "stone"
   },
   {
     "id": "delta",
     "name": "The delta",
-    "line": "Marsh and river mouth, good for fish and wild plants."
+    "line": "Marsh and river mouth south of the farm, good for fish and wild plants. The Beach is here.",
+    "icon": "reedling"
   },
   {
     "id": "green",
     "name": "The green",
-    "line": "The open ground at the middle of the village."
+    "line": "The open ground beside Hearthwell.",
+    "icon": "tulip"
   },
   {
     "id": "hearthwell",
     "name": "Hearthwell",
-    "line": "The hearth town beyond the green."
+    "line": "The hearth town east of the farm, with the shops, the inn, the library and the hall.",
+    "icon": "bread"
   },
   {
     "id": "hall",
     "name": "The village hall",
-    "line": "Where the bundles are handed in."
+    "line": "Where the bundles are handed in.",
+    "icon": "field-mushroom"
   },
   {
     "id": "mine",
     "name": "The mines",
-    "line": "Floors of rock, ore and creatures."
+    "line": "Floors of rock, ore and creatures under the mountain.",
+    "icon": "copper-ore"
   },
   {
     "id": "quarry",
     "name": "The quarry",
-    "line": "Broken stone, and the rocks that come from it."
+    "line": "Broken stone, and the rocks that come from it.",
+    "icon": "iron-ore"
   },
   {
     "id": "outpost",
     "name": "The outpost",
-    "line": "The carriers' post, at the edge of the village."
+    "line": "The carriers' post, at the edge of the village.",
+    "icon": "cloth"
   },
   {
     "id": "cove",
     "name": "The lake cove",
-    "line": "A quiet cove on the lake."
+    "line": "A quiet cove on the lake, south of the delta.",
+    "icon": "sardine"
   },
   {
     "id": "secret-woods",
     "name": "The Secret Woods",
-    "line": "A hidden wood behind the Forest."
+    "line": "A hidden wood at the west edge of the Forest.",
+    "icon": "cave-mushroom"
   },
   {
     "id": "hedge",
     "name": "The hedge maze",
-    "line": "A maze of hedges, open on festival days."
+    "line": "A maze of hedges off Hearthwell, hung with lanterns for Hollow Eve.",
+    "icon": "sunflower"
+  },
+  {
+    "id": "general-store",
+    "name": "The general store",
+    "line": "Seeds and everyday goods, and a bigger backpack on show.",
+    "icon": "parsnip-seed"
+  },
+  {
+    "id": "smithy",
+    "name": "The smithy",
+    "line": "The smith's shop, for work in metal.",
+    "icon": "copper-bar"
+  },
+  {
+    "id": "sawmill",
+    "name": "The sawmill",
+    "line": "The carpenter's shop, for wood and buildings.",
+    "icon": "hardwood"
+  },
+  {
+    "id": "hatter",
+    "name": "The hatter",
+    "line": "Hats to buy and wear.",
+    "icon": "cloth"
+  },
+  {
+    "id": "library",
+    "name": "The library",
+    "line": "Books, and the valley's gallery of finds.",
+    "icon": "quartz-crystal"
+  },
+  {
+    "id": "healer",
+    "name": "The healer",
+    "line": "The healer's house in Hearthwell.",
+    "icon": "wild-garlic"
+  },
+  {
+    "id": "inn",
+    "name": "The inn",
+    "line": "A warm room, a kitchen and good food.",
+    "icon": "mushroom-stew"
   }
 ]

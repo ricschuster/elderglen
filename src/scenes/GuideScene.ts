@@ -2,26 +2,32 @@ import Phaser from "phaser";
 import { guideCategories } from "../core/guide";
 import type { GuideCategory, GuideEntry } from "../core/guide";
 import type { GameState } from "../core/save";
+import { iconKey } from "./art";
+import { detailPanel, type Detail } from "./item-grid";
 import {
   closeWindow,
   frame,
+  isHosted,
+  LIST_BOTTOM,
   Menu,
   TOUCH_ROW_H,
   type Row,
   hintLine,
 } from "./panel";
+import { addPortrait } from "./portrait";
 import { STATE_KEY } from "./state";
-import { TEXT, INK } from "./ui-kit";
+import { loadDeviceSettings } from "./storage";
 
 /**
  * The Guide tab (note 101): a reference of what the player has found. The list
- * shows the categories, then the entries of one, and a card for the entry under
- * the cursor. Cards are built by `core/guide.ts`; nothing here holds a fact.
+ * shows the categories, then the entries of one, each with its picture, and a
+ * panel about the entry under the cursor. Entries are built by `core/guide.ts`;
+ * nothing here holds a fact.
  */
 export class GuideScene extends Phaser.Scene {
   private state!: GameState;
   private menu!: Menu;
-  private card!: Phaser.GameObjects.Text;
+  private detail: { destroy(): void }[] = [];
   private hint!: Phaser.GameObjects.Text;
   private cats: GuideCategory[] = [];
   /** The category whose entries are open, or undefined for the category list. */
@@ -34,25 +40,20 @@ export class GuideScene extends Phaser.Scene {
   init(): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
     this.open = undefined;
+    this.detail = [];
   }
 
   create(): void {
     frame(this, "Guide", () => closeWindow(this));
-    this.card = this.add.text(520, 96, "", {
-      ...TEXT.body,
-      color: INK.ink,
-      wordWrap: { width: 400 },
-      lineSpacing: 6,
-    });
     this.hint = hintLine(this, "");
     this.menu = new Menu(this, {
       x: 24,
-      y: 90,
-      w: 470,
+      y: isHosted(this) ? 60 : 82,
+      w: 528,
       title: "Guide",
       rowH: TOUCH_ROW_H,
       visible: 7,
-      onCursor: () => this.showCard(),
+      onCursor: () => this.showDetail(),
     });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.menu.move(-1));
@@ -64,35 +65,50 @@ export class GuideScene extends Phaser.Scene {
   }
 
   private refresh(): void {
-    this.cats = guideCategories(this.state);
+    this.cats = guideCategories(this.state, loadDeviceSettings());
     const c = this.open && this.cats.find((x) => x.id === this.open!.id);
     this.open = c;
+    this.menu.setTitle(c ? c.name : "You see only what you have found.");
     if (!c) {
-      this.hint.setText(
-        "Arrows: move   Enter: open   Backspace: back   You see only what you have found.",
-      );
+      this.hint.setText("Arrows: move   Enter: open   Esc: close");
       this.menu.setRows(
         this.cats.map((cat) => ({
           label: cat.name,
-          detail: `${cat.entries.length} found`,
-          buttons: [{ text: "Open", run: () => this.show(cat) }],
+          detail: `${cat.entries.length}`,
+          icon: iconKey(cat.icon) ?? "",
+          // After this event: opening rebuilds the list that sent it.
+          buttons: [{ text: "Open", run: () => this.later(cat) }],
         })),
       );
     } else {
       this.hint.setText("Arrows: move   Backspace: back to the categories");
       const rows: Row[] = [
-        { label: "Back", buttons: [{ text: "Back", run: () => this.back() }] },
-        ...c.entries.map((e) => ({
-          label: e.name,
-          detail: e.state === "seen" ? "Seen" : undefined,
-          buttons: [],
-        })),
+        {
+          label: "Back to the categories",
+          buttons: [{ text: "Back", run: () => this.later(undefined) }],
+        },
+        ...c.entries.map((e) => this.row(e)),
       ];
       if (c.entries.length === 0)
         rows.push({ label: "Nothing found yet.", dim: true, buttons: [] });
       this.menu.setRows(rows);
     }
-    this.showCard();
+    this.showDetail();
+  }
+
+  private row(e: GuideEntry): Row {
+    const id = e.portrait;
+    return {
+      label: e.name,
+      detail: e.state === "seen" ? "Seen" : undefined,
+      buttons: [],
+      ...(id
+        ? {
+            art: (x: number, y: number) =>
+              addPortrait(this, id, x, y, 40, true),
+          }
+        : { icon: (e.icon && iconKey(e.icon)) || "" }),
+    };
   }
 
   private entry(): GuideEntry | undefined {
@@ -100,34 +116,54 @@ export class GuideScene extends Phaser.Scene {
     return this.open.entries[this.menu.cursor - 1];
   }
 
-  private showCard(): void {
-    const e = this.entry();
-    if (!e) {
-      this.card.setText(
-        this.open
-          ? ""
-          : "Pick a category to read what you have found: crops, fish, forage, recipes, hall bundles, places, the people you have met and the things you have held.",
+  private showDetail(): void {
+    for (const o of this.detail.splice(0)) o.destroy();
+    const d = this.describe();
+    if (d)
+      this.detail = detailPanel(
+        this,
+        isHosted(this) ? 94 : 116,
+        LIST_BOTTOM,
+        d,
       );
-      return;
-    }
-    const parts = [e.name, ""];
-    if (e.blurb) parts.push(e.blurb, "");
-    parts.push(...e.lines);
-    if (e.state === "seen")
-      parts.push("", "There is more to learn once you grow one.");
-    this.card.setText(parts.join("\n"));
   }
 
-  private show(c: GuideCategory): void {
+  private describe(): Detail | undefined {
+    const e = this.entry();
+    if (!e) {
+      const cat = this.open ?? this.cats[this.menu.cursor];
+      return (
+        cat && { item: cat.icon, title: cat.name, about: "", body: cat.about }
+      );
+    }
+    const body = [...(e.blurb ? [e.blurb, ""] : []), ...e.lines];
+    if (e.state === "seen")
+      body.push("", "There is more to learn once you make or grow one.");
+    const id = e.portrait;
+    return {
+      title: e.name,
+      about: "",
+      body: body.join("\n"),
+      ...(id
+        ? {
+            art: (x: number, y: number) =>
+              addPortrait(this, id, x, y, 64, true),
+          }
+        : { item: e.icon }),
+    };
+  }
+
+  private later(c: GuideCategory | undefined): void {
+    this.time.delayedCall(0, () => this.show(c));
+  }
+
+  private show(c: GuideCategory | undefined): void {
     this.open = c;
     this.menu.cursor = 0;
     this.refresh();
   }
 
   private back(): void {
-    if (!this.open) return;
-    this.open = undefined;
-    this.menu.cursor = 0;
-    this.refresh();
+    if (this.open) this.show(undefined);
   }
 }

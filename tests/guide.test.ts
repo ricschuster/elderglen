@@ -4,6 +4,11 @@ import {
   keeperlessShops,
   shopHoursLines,
 } from "../src/core/guide";
+import { defaultBindings } from "../src/core/bindings";
+import { itemById } from "../src/core/items";
+import { toolOfId } from "../src/core/toolitems";
+import howto from "../src/content/guide-howto.json";
+import places from "../src/content/guide-places.json";
 import { clockText } from "../src/core/clock";
 import { SHOPS } from "../src/core/villagers";
 import { deserialize, newGame, serialize } from "../src/core/save";
@@ -17,7 +22,7 @@ describe("the Guide (note 101)", () => {
   it("lists nothing in a new game except nobody met", () => {
     const g = newGame();
     for (const c of guideCategories(g))
-      if (!["items", "recipes", "bundles"].includes(c.id))
+      if (!["howto", "festivals", "items", "recipes", "bundles"].includes(c.id))
         expect(c.entries).toEqual([]);
   });
 
@@ -143,5 +148,50 @@ describe("the Guide (note 101)", () => {
     expect(shopHoursLines({ ...shop, closedDay: null }).join(" ")).toContain(
       "every day",
     );
+  });
+});
+
+describe("the Guide's how-to, festivals and animals (note 146 G28)", () => {
+  it("words the how-to for this device's keys", () => {
+    const g = newGame();
+    const text = (profile: "desktop" | "touch", nextRow: string) =>
+      guideCategories(g, {
+        profile,
+        bindings: { ...defaultBindings(), nextRow },
+      })
+        .find((c) => c.id === "howto")!
+        .entries.flatMap((e) => e.lines)
+        .join("\n");
+    expect(text("desktop", "KeyT")).toContain("T brings up the next pack row");
+    expect(text("touch", "KeyT")).toContain("The row button");
+    expect(text("desktop", "Tab")).not.toMatch(/[{}]/);
+  });
+
+  it("gives every entry and category a picture", () => {
+    const g = newGame();
+    g.inventory.add("parsnip", 1);
+    for (const c of guideCategories(g)) {
+      expect(itemById(c.icon) ?? toolOfId(c.icon), c.icon).toBeDefined();
+      for (const e of c.entries)
+        if (!e.portrait && e.icon)
+          expect(itemById(e.icon) ?? toolOfId(e.icon), e.icon).toBeDefined();
+    }
+  });
+
+  it("lists a festival once its season has begun", () => {
+    const g = newGame();
+    expect(cat(g, "festivals").entries.map((e) => e.id)).toEqual([
+      "hat-parade",
+      "seedswap-fair",
+    ]);
+  });
+
+  it("lists only the kinds of animal kept", () => {
+    expect(cat(newGame(), "animals").entries).toEqual([]);
+  });
+
+  it("names only known items in its how-to and places", () => {
+    for (const row of [...howto, ...places])
+      expect(itemById(row.icon) ?? toolOfId(row.icon), row.icon).toBeDefined();
   });
 });

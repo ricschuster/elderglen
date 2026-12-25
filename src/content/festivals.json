@@ -257,7 +257,7 @@
     "opens": 720,
     "closes": 1080,
     "ends": 1320,
-    "blurb": "The Forest lake is frozen and the shore is full of snowmen and ice sculptures. Fishing through the ice joins in a later build.",
+    "blurb": "The Forest lake is frozen and the shore is full of snowmen and ice sculptures. There is a fishing contest through holes in the ice.",
     "activity": "sights",
     "sights": [
       {
@@ -337,7 +337,7 @@
     "opens": 720,
     "closes": 1080,
     "ends": 1320,
-    "blurb": "A long table in the hall, a fire in the grate and gifts for the village. The gift pairing comes with friendship, a later layer.",
+    "blurb": "A long table in the hall, a fire in the grate, and a gift for the neighbour whose name you drew.",
     "counter": [
       {
         "item": "fireside-chair",
