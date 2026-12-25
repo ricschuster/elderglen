@@ -135,6 +135,7 @@ describe("natural things", () => {
     const g = emptied();
     const w = g.areas.quarry!;
     for (const r of w.rocks.save()) w.rocks.remove(r.x, r.y);
+    for (const t of [...w.trees.each()]) w.trees.remove(t.x, t.y);
     w.rocks.add(1, 0, "iron", 2);
     w.rocks.add(3, 0, "gold");
     relayoutSave(g, NONE, only(mapOfRows(["E..#.."]), "quarry"), {});
