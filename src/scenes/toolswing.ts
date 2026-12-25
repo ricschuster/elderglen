@@ -76,6 +76,11 @@ export class ToolSwing {
     this.drops = scene.add.graphics();
   }
 
+  /** True during a swing; the rod held under the fishing screen does not count. */
+  get swinging(): boolean {
+    return !!this.now && !this.now.held;
+  }
+
   /** The world objects, for the interface camera to skip. */
   objects(): Phaser.GameObjects.GameObject[] {
     return [this.tool, this.drops];

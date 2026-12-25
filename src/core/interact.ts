@@ -1,3 +1,4 @@
+import type { MessageKind } from "./messages";
 import type { Outcome } from "./actions";
 import { ringAt, ringOffered } from "./stew";
 import { asPlayer } from "./asplayer";
@@ -328,7 +329,7 @@ export type ActionIntent =
   /** Nothing here, and nothing said. */
   | { kind: "none" }
   /** Show this line (and play `cue` first, if given). */
-  | { kind: "message"; text: string; cue?: string }
+  | { kind: "message"; text: string; cue?: string; kindOfLine?: MessageKind }
   /** Open the screen `scene` with its data (`cue` plays first). */
   | {
       kind: "open";
@@ -372,6 +373,12 @@ const reported = (result: Outcome): ActionIntent => ({
   result,
 });
 const say = (text: string): ActionIntent => ({ kind: "message", text });
+/** A quick line that is small news, not something to read in the box (note 146 G7). */
+const note = (text: string): ActionIntent => ({
+  kind: "message",
+  text,
+  kindOfLine: "news",
+});
 const open = (
   scene: string,
   data?: Record<string, unknown>,
@@ -537,7 +544,7 @@ function actOn(
   const fire = lightAt(g, mapId, x, y);
   if (!service && isHandLit(fire?.id) && toggleFire(g, mapId, x, y).ok) {
     const on = lightAt(g, mapId, x, y)?.state?.lit === true;
-    return say(fireLine(fire!.id, on));
+    return note(fireLine(fire!.id, on));
   }
   if (service)
     return open(
@@ -551,7 +558,7 @@ function actOn(
     // the axe or pickaxe's job, so a stray press never resets the ageing.
     const cask = g.casks.get(x, y, mapId)!;
     if (!cask.job) return reported({ ok: false, reason: "cask empty" });
-    if (!caskDone(g, cask)) return say(caskStatus(g, x, y, mapId));
+    if (!caskDone(g, cask)) return note(caskStatus(g, x, y, mapId));
     return reported(collectCask(g, x, y, mapId));
   }
   if (isFarmMap(mapId) && packWaiting(g, x, y))
@@ -569,7 +576,7 @@ function actOn(
         style: catalogueStyleOf(piece) ?? "brimmer",
       });
     if (isHearth(piece) && toggleHearth(g, mapId, x, y).ok)
-      return say(
+      return note(
         g.furniture.pieceAt(mapId, x, y)?.lit
           ? "You light the hearth."
           : "You put out the hearth.",
@@ -593,6 +600,7 @@ function actOn(
     return {
       kind: "message",
       text: gateLine(g, gate),
+      kindOfLine: "news",
       cue: g.animals.gates[gate] ? "door.open" : "door.close",
     };
   const pond = isFarmMap(mapId) ? pondCovering(g, x, y) : undefined;

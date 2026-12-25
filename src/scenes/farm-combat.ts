@@ -180,13 +180,13 @@ export function cast(farm: FarmScene, rodId: string): void {
   );
   const ice = farm.iceFor(here.x + step.x * first, here.y + step.y * first);
   if (ice === "shut") {
-    farm.message = "The lake opens at noon.";
+    farm.tell("The lake opens at noon.");
     return farm.render();
   }
   // The Night Market pier needs a permit and closes at 23:00 (note 14).
   const pierProblem = pierCastProblem(farm.state, here.x, here.y);
   if (pierProblem) {
-    farm.message = pierProblem;
+    farm.tell(pierProblem);
     return farm.render();
   }
   const pier = isPierCast(farm.state, here.x, here.y);
@@ -791,7 +791,7 @@ export function beaten(farm: FarmScene, c: Creature): void {
     Math.random,
   );
   if (!r) return;
-  farm.message = defeatMessage(r);
+  farm.tell(defeatMessage(r));
   farm.render();
   if (r.levelUp && pendingChoice(farm.state.skills)) farm.open("profession");
 }
