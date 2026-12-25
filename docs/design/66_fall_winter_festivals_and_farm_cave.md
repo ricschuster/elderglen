@@ -119,9 +119,9 @@ The booth sells winter furniture from the build 8 list.
 ## The farm cave
 
 - **Place.** An opening in the farm's north edge leads to a small cave. A floor
-  of about 50 tiles, a single room, a lamp at the entrance. It is empty and the
-  door is shut until the choice is made (checked on the saved page, which
-  gives the entrance near the north edge and a floor of about 50 tiles).
+  of about 50 tiles, a single room, a lamp at the entrance. It is open
+  and empty from day 1 (owner, note 146 G26), and the choice fills it. The saved page
+  gives the entrance near the north edge and a floor of about 50 tiles.
 - **Trigger.** The game counts total earnings over the whole game (all gold
   received, as Stardew, owner 2026-11-07, SC-54). When the count passes 25,000g, a villager (name open,
   a wildlife-minded one from notes 19 and 20) arrives the next morning and asks
@@ -191,8 +191,8 @@ points, so first place (85) needs five groups of top goods.
 The farm cave is built too (2026-11-07). Earnings from the bin and the shop
 count toward 25,000g. All gold received counts (SC-54, 2026-11-07), so bundle rewards count too (built in parity pass 521). The villager
 comes the next morning as a choice screen, once a morning until answered. The
-door sits at the north edge of every farm map (column 36), shut until the
-choice. Fruit bats and mushroom boxes follow the numbers above, picked with
+door sits at the north edge of every farm map (column 36), open from
+day 1 since note 146 G26. Fruit bats and mushroom boxes follow the numbers above, picked with
 Action. The free dehydrator lives in the cave as its own state, not in the
 farm's machine list, so it needs no map awareness in `Machines`. The villager's
 name is still open, so the screen says "a neighbour".

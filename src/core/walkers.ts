@@ -126,7 +126,7 @@ function walk(a: Node, b: Node): readonly Node[] | null {
     {
       width: m.width,
       height: m.height,
-      blocked: (x, y) => m.isBlocked(x, y),
+      blocked: (x, y) => m.isBlocked(x, y) || m.isBehind(x, y),
     },
     a,
     b,

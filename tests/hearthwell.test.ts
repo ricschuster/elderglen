@@ -410,7 +410,7 @@ describe("the Hearthwell shell (note 77, #645)", () => {
     }
   });
 
-  it("builds every lot as a solid building with one open door tile on the bottom row", () => {
+  it("builds every lot as a solid building with one open door tile on the bottom row, and a free strip behind", () => {
     for (const lot of lots) {
       let solid = 0;
       let open = 0;
@@ -419,8 +419,11 @@ describe("the Hearthwell shell (note 77, #645)", () => {
         else open++;
       }
       const id = lot.id.slice(4);
-      // Every lot has one walkable door now (#646 opened the other ten).
-      expect(open, id).toBe(1);
+      // Every lot has one walkable door now (#646 opened the other ten), and the rows its
+      // roof hides are free ground (note 146 G12).
+      const behind = region(`behind-${id}`);
+      expect(behind.w, id).toBe(lot.w);
+      expect(open, id).toBe(1 + behind.w * behind.h);
       expect(solid + open, id).toBe(lot.w * lot.h);
     }
   });
