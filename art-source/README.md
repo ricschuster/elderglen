@@ -115,6 +115,10 @@ sign board (0, 0, 24, 32), bench (24, 0, 32, 32), ore crate (56, 0, 24, 32). See
 anchor (40, 95), lot x 66 to 70, y 7 to 10, door (68, 10)): the old dwarf portal in the cliff,
 rail leaving to the lower left. Seeded by `objects/mine-mouth-seed.py`. Both seeds have
 `FROZEN = False` until the shape pass sets it; review sheets from `scripts/art/review_o2.py`.
+Note 146 G27 adds the ancestors' shrine, `objects/shrine-*.png`: `shrine-stone` (26 by 38, states plain, `-note`,
+`-open`, `-ore`), `shrine-stand-1` to `-4` (16 by 26, `-lit`), `shrine-flame-0` to `-3` (9 by 10) and `shrine-ring` (90 by 58, flat),
+all but the flame with a `-winter` sibling. Drawn by `objects/shrine-seed.py`, exported by `scripts/art/export_shrine.py`, review
+sheet `scripts/art/review_shrine.py`.
 Version 10's cottage round (note 117, "Next" item 1) adds `cottage` (118 by 70, anchor
 bottom centre (59, 69); top left at scene (0, 0), the wall's foot on row 65, the door over
 col 4), the house of the new direction, structure pass only. Seeded once by
