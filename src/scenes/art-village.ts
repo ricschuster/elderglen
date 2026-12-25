@@ -229,7 +229,9 @@ export function paintVillage(env: MapArtEnv): Set<string> {
       .setData(FADE_ALONE_DATA, true);
     image.setData(WOOD_CANOPY_DATA, image.originY * image.height);
     env.add(image);
-    env.add(footShadow(env.scene, x, y - 1, lot.w * ts * 0.8));
+    // An outlying building's door is well off its middle; the shadow lies under the lot.
+    const middle = column === undefined ? x : (lot.x + lot.w / 2) * ts;
+    env.add(footShadow(env.scene, middle, y - 1, lot.w * ts * 0.8));
     placed = image;
     return true;
   };
