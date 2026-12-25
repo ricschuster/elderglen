@@ -75,9 +75,10 @@ box. The Social page and the witch test draw a crude portrait (the sprite's head
   into pages that fit the box (a pure function in `src/core/`, tested); text types out at
   a steady rate; a click, tap or the use key first finishes the page, then goes on; the
   last page closes it. The portrait well is on the right with the name plate under it.
-  Villager talk, gifts, shrine notes and other spoken lines go to the box; system notices
-  (a full pack, a saved game) stay on the HUD message line. The player keeps still while
-  it is open, as with any menu.
+  Villager talk, gifts, shrine notes and other spoken lines go to the box. The player keeps still while
+  it is open, as with any menu. Since note 146 G7 the HUD message line is gone: what stops you or is to be
+  read (shut doors, signs, letters) also opens the box, and small news (item gains, eating, quick notes)
+  slides in at the bottom left with an icon (`src/core/messages.ts`).
 - **11. The HUD.** The toolbar becomes slots on a panel strip; the clock panel and the
   energy bar get their drawn pieces; the hint panel becomes a tooltip box. Positions stay
   where note 64 anchors them.

@@ -427,15 +427,18 @@ export function maybeStartArrival(farm: FarmScene): void {
       const lines = arrival.lines;
       const say = (): void => {
         if (stage < lines.length) {
-          farm.message = `Dilly: ${lines[stage++]}`;
-          farm.render();
-          farm.time.delayedCall(2600, say);
+          // Each line waits in the box; the next follows when it is closed (note 146 G7).
+          farm.events.once("resume", () => farm.time.delayedCall(300, say));
+          farm.speakLine("Dilly", lines[stage++]!);
         } else {
           farm.petStart = { x: Math.floor(pet.x / ts), y: me.y };
           farm.petNaming = {
             finish: (): void => {
               farm.petNaming = undefined;
-              farm.message = `Dilly: ${arrival.named.replace("{name}", farm.state.pet.name)}`;
+              farm.speakLine(
+                "Dilly",
+                arrival.named.replace("{name}", farm.state.pet.name),
+              );
               pet.destroy();
               farm.petScene = false;
               farm.render();

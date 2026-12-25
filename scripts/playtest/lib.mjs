@@ -315,6 +315,22 @@ export async function launch({
   return { b, p, errs };
 }
 
+/**
+ * The farm's last line (news or box, note 146 G7). Closes the dialogue box if it is up, so the
+ * script can walk on.
+ */
+export async function said(p) {
+  await sleepMs(200);
+  const line = await p.evaluate(
+    () => window.__game.scene.getScene("farm").message ?? "",
+  );
+  if (await p.evaluate(() => window.__game.scene.isActive("dialogue"))) {
+    await p.keyboard.press("Escape");
+    await sleepMs(300);
+  }
+  return line;
+}
+
 export class Bot {
   constructor(p, errs) {
     this.p = p;

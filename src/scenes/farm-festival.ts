@@ -150,7 +150,7 @@ export function updateParade(farm: FarmScene, dt: number): boolean {
   if (at.state === "done") {
     if (farm.marching) {
       farm.marching = false;
-      farm.message = finishParade(farm.state);
+      farm.tell(finishParade(farm.state));
       if (farm.net instanceof GuestSession)
         farm.net.sendIntent({ kind: "parade-done" });
       audio.sfx("festival.cheer");
@@ -205,8 +205,9 @@ export function festivalAction(
     case "hedge-cart":
       return farm.travel(farm.mapId, "door");
     case "sight":
-      farm.message =
-        sightLine(f, service.id, dateOf(farm.state.day.clock.day).year) ?? "";
+      farm.tell(
+        sightLine(f, service.id, dateOf(farm.state.day.clock.day).year) ?? "",
+      );
       return farm.render();
   }
 }
@@ -222,7 +223,7 @@ function askSay(
 ): void {
   festivalAsk(farm.net, intent, (why) => {
     if (why === undefined) return ok?.();
-    farm.message = why;
+    farm.tell(why);
     farm.render();
   });
 }
@@ -231,7 +232,8 @@ function askSay(
 export function pierKeeper(farm: FarmScene): void {
   if (farm.net) return askSay(farm, { kind: "pier-permit" });
   const problem = permitProblem(farm.state);
-  farm.message = problem ?? (buyPermit(farm.state) ? PIER_LINES.sold : "");
+  if (problem) farm.tell(problem);
+  else farm.message = buyPermit(farm.state) ? PIER_LINES.sold : "";
   farm.render();
 }
 
@@ -241,7 +243,7 @@ export function pierFloat(farm: FarmScene): void {
     return askSay(farm, { kind: "pier-float" }, () => driftLantern(farm));
   const problem = floatProblem(farm.state);
   if (problem) {
-    farm.message = problem;
+    farm.tell(problem);
     return farm.render();
   }
   const line = floatLantern(farm.state);
@@ -254,11 +256,11 @@ export function pierFloat(farm: FarmScene): void {
 export function lanternStall(farm: FarmScene): void {
   if (farm.net) return askSay(farm, { kind: "lantern-buy" });
   const problem = lanternBuyProblem(farm.state);
-  farm.message =
-    problem ??
-    (buyLantern(farm.state)
+  if (problem) farm.tell(problem);
+  else
+    farm.message = buyLantern(farm.state)
       ? "You buy a paper lantern. Set it afloat from the shore."
-      : "");
+      : "";
   farm.render();
 }
 
@@ -302,7 +304,7 @@ export function launchLanternAt(farm: FarmScene): void {
     return askSay(farm, { kind: "lantern-launch" }, () => driftLantern(farm));
   const problem = launchProblem(farm.state);
   if (problem) {
-    farm.message = problem;
+    farm.tell(problem);
     return farm.render();
   }
   const r = launchLantern(farm.state);
@@ -320,7 +322,7 @@ export function cakeTable(farm: FarmScene): void {
     problem === "There is no cake table today." ||
     problem === "Your dish is already on the table."
   ) {
-    farm.message = problem;
+    farm.tell(problem);
     return farm.render();
   }
   farm.open("cake");
@@ -351,15 +353,16 @@ export function updateHunt(farm: FarmScene, dt: number): void {
     farm.huntGfx.fillRect(t[0] * ts + 4, t[1] * ts + 4, ts - 8, ts - 8);
   farm.huntText?.setText(huntLine(s));
   if (s.status === "running" || !f) return;
-  farm.message = huntEndLine(f, s) ?? "";
+  let line = huntEndLine(f, s) ?? "";
   audio.sfx("festival.cheer");
   const won = awardHuntPrize(farm.state, s);
   if (won)
-    farm.message +=
+    line +=
       ` ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}.` : ""}${won.packet ? " You get a rare seed packet." : ""}`.replace(
         / +/g,
         " ",
       );
+  farm.tell(line);
   if (finishHunt(farm.state, f, s)) homeAfterContest(farm);
   farm.huntGfx.destroy();
   farm.huntText?.destroy();
@@ -486,6 +489,6 @@ export function drawFestivalProps(farm: FarmScene): void {
 /** The farm sign: says where and when today's festival is. The player walks there (note 82 decision 11). */
 export function openFestival(farm: FarmScene): void {
   const clock = farm.state.day.clock;
-  farm.message = festivalSignLine(clock.day, clock.minutes);
+  farm.tell(festivalSignLine(clock.day, clock.minutes));
   farm.render();
 }
