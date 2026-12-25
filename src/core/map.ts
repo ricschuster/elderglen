@@ -1,5 +1,6 @@
 import type { Spot } from "./forage";
 import { ROCK_KINDS, type RockKind } from "./rocks";
+import { sceneryProblems, type SceneryMark } from "./scenerymark";
 import { tileKey } from "./tilekey";
 import { treeTiles } from "./trees";
 
@@ -404,6 +405,27 @@ function boundsAt(
     : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
 }
 
+/** The `scenery` markers of an object layer that show at a tier (note 147). */
+export function layerScenery(
+  layer: TiledLayer,
+  tier: number,
+  tileSize: number,
+): SceneryMark[] {
+  if (layer.type !== "objectgroup") return [];
+  return (layer.objects ?? [])
+    .filter(
+      (o) =>
+        objectClass(o) === "scenery" &&
+        (num(o, "tier") ?? layerTier(layer.name)) <= tier,
+    )
+    .map((o) => ({
+      x: Math.floor(o.x / tileSize),
+      y: Math.floor(o.y / tileSize),
+      art: text(o, "art") ?? "",
+      ...(flag(o, "flip") ? { flip: true } : {}),
+    }));
+}
+
 /** What the rules need to know about a map, in tile units. */
 export class FarmMap {
   private constructor(
@@ -439,6 +461,8 @@ export class FarmMap {
     readonly gates: GateRect[] = [],
     /** Back wall tiles by cell index: a wall tile of the ground layer with floor directly below (note 130 F3). */
     private readonly wallRow: boolean[] = [],
+    /** Fixed scenery pictures (the object class `scenery`, note 147): look only. */
+    readonly scenery: readonly SceneryMark[] = [],
   ) {}
 
   /** True for a back wall tile, where a wall piece may hang. */
@@ -738,6 +762,7 @@ export class FarmMap {
       litter,
       gates,
       wallRow,
+      layers.flatMap((l) => layerScenery(l, at, size)),
     );
   }
 
@@ -783,6 +808,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -823,6 +849,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -859,6 +886,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -905,6 +933,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -958,6 +987,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -1096,6 +1126,7 @@ export class FarmMap {
     const days = this.traits.stumpRegrowDays;
     if (days !== undefined && (!Number.isInteger(days) || days < 0))
       out.push("stumpRegrowDays must be a whole number, zero or more");
+    out.push(...sceneryProblems(this.scenery, (x, y) => this.isBlocked(x, y)));
     for (const z of this.waterZones)
       if (!WATER_KINDS.includes(z.kind))
         out.push(

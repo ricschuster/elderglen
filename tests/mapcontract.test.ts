@@ -6,6 +6,7 @@ import {
   type TiledMapJson,
   type TiledObject,
 } from "../src/core/map";
+import { sceneryGlows, sceneryPlace } from "../src/core/scenerymark";
 import { MapRegistry } from "../src/core/maps";
 import { newGame, serialize, deserialize } from "../src/core/save";
 import { maps } from "../src/content/maps";
@@ -549,5 +550,91 @@ describe("tablet load test (placeholder 120 by 120 map)", () => {
     expect(problems.filter((p) => !p.includes("start map"))).toEqual([]);
     // Generous: a tablet is several times slower than the test machine.
     expect(ms).toBeLessThan(2000);
+  });
+});
+
+describe("fixed scenery (note 147 E2)", () => {
+  /** A map with these scenery markers and these cells closed. */
+  const map = (objects: TiledObject[], closed: [number, number][] = []) => {
+    const json = build(objects);
+    for (const [x, y] of closed) json.layers[1]!.data![y * W + x] = 1;
+    return FarmMap.fromTiled(json);
+  };
+
+  it("reads the art and the flip", () => {
+    const m = map([
+      obj("scenery", "", 1, 5, { art: "fern-small" }),
+      obj("scenery", "", 3, 5, { art: "fern-large", flip: true }),
+    ]);
+    expect(m.scenery).toEqual([
+      { x: 1, y: 5, art: "fern-small" },
+      { x: 3, y: 5, art: "fern-large", flip: true },
+    ]);
+    expect(m.problems()).toEqual([]);
+    expect(m.withOpen([{ x: 6, y: 1 }]).scenery).toEqual(m.scenery);
+  });
+
+  it("follows its layer's condition and tier", () => {
+    const json = build([], {}, [
+      {
+        name: "markers-fair",
+        type: "objectgroup",
+        properties: props({ when: "fair" }),
+        objects: [obj("scenery", "", 1, 5, { art: "fern-small" })],
+      },
+    ]);
+    expect(FarmMap.fromTiled(json).scenery).toEqual([]);
+    expect(FarmMap.fromTiled(json, 0, new Set(["fair"])).scenery).toHaveLength(
+      1,
+    );
+    const tiered = map([
+      obj("scenery", "", 1, 5, { art: "fern-small", tier: 1 }),
+    ]);
+    expect(tiered.scenery).toEqual([]);
+  });
+
+  it("flags an unknown art", () => {
+    const m = map([obj("scenery", "", 1, 5, { art: "no-such-thing" })]);
+    expect(m.problems().join()).toContain('"no-such-thing"');
+    expect(map([obj("scenery", "", 1, 5)]).problems()).toHaveLength(1);
+  });
+
+  it("flags a piece whose foot is open, by its cells", () => {
+    // Three wide and two deep, its front row on the marker's.
+    const rock = [obj("scenery", "", 3, 6, { art: "boulder-large" })];
+    const foot: [number, number][] = [
+      [2, 5],
+      [3, 5],
+      [4, 5],
+      [2, 6],
+      [3, 6],
+      [4, 6],
+    ];
+    expect(map(rock, foot).problems()).toEqual([]);
+    expect(map(rock, foot.slice(1)).problems()).toEqual([
+      'scenery at 3,6 ("boulder-large") stands on open tiles: 2,5',
+    ]);
+    // An even width: the marker is the tile left of the middle.
+    const bush = [obj("scenery", "", 3, 6, { art: "bush-a" })];
+    expect(
+      map(bush, [
+        [3, 6],
+        [4, 6],
+      ]).problems(),
+    ).toEqual([]);
+  });
+
+  it("stands a piece on whole tiles, and lights the fire", () => {
+    expect(sceneryPlace({ x: 3, y: 6, art: "" }, "boulder-large")).toEqual({
+      x: 56,
+      y: 112,
+    });
+    expect(sceneryPlace({ x: 3, y: 6, art: "" }, "bush-a").x).toBe(64);
+    expect(
+      sceneryGlows([
+        { x: 3, y: 6, art: "camp-fire" },
+        { x: 5, y: 6, art: "camp-fire-out" },
+      ]),
+    ).toEqual([{ x: 3, y: 6, radius: 3, onlyAtNight: true }]);
   });
 });

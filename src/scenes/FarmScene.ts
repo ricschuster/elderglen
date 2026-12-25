@@ -197,6 +197,8 @@ import {
   outsideColour,
 } from "./art-interiors";
 import { drawMapArt } from "./mapart";
+import { drawScenery } from "./art-scenery";
+import { sceneryGlows } from "../core/scenerymark";
 import { MAP_PASSES } from "./map-passes";
 
 import { storeOf } from "../core/mapstore";
@@ -967,6 +969,10 @@ export class FarmScene extends Phaser.Scene {
         bridge: (this.builtBridge = bridgeState(this.state)),
       },
       MAP_PASSES,
+    );
+    // After the ground is painted: the shadows take its tint.
+    painted.push(
+      ...drawScenery(this, json, this.tier, holds, dateOf(day).season),
     );
     this.doorParts = [];
     for (const drawn of painted)
@@ -4794,6 +4800,7 @@ export class FarmScene extends Phaser.Scene {
     const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
     const lights = [
       ...lightLayer(this.state, this.mapId, at, on),
+      ...(on ? sceneryGlows(this.map.scenery) : []),
       ...candleGlows(shrineStands(this), this.state.shrine.candles),
     ];
     // The texture keeps its picture between frames, so refill it only on a change.

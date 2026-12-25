@@ -55,6 +55,7 @@ import {
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { outsideColour } from "./art-interiors";
+import { drawScenery } from "./art-scenery";
 import { drawMapArtBeside } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
 import { PLAYER_KEY } from "./placeholder-textures";
@@ -570,6 +571,7 @@ export class HeartEventScene extends Phaser.Scene {
     this.cameras.cameras.unshift(cam);
     cam.setBackgroundColor(outsideColour(this, this.mapIdOf()!));
     this.cam = cam;
+    art.push(...drawScenery(this, json, 0, holds, dateOf(day).season));
     for (const layer of art) for (const o of layer.objects) this.world(o);
     if (id === HALL_ART_MAP) this.dressHall();
     this.layoutStage();
