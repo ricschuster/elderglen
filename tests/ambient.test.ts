@@ -42,7 +42,7 @@ describe("wind sway", () => {
       );
   });
 
-  it("gives whole pixels, at most 2 for a canopy and 1 for grass", () => {
+  it("gives whole pixels, at most 1", () => {
     const seen = new Set<number>();
     for (let t = 0; t < 3 * wind.cycle; t += 53)
       for (let x = 0; x < W * TS; x += 37) {
@@ -54,7 +54,7 @@ describe("wind sway", () => {
         seen.add(tree);
       }
     // It does lean, both ways over several gusts.
-    expect([...seen].some((v) => Math.abs(v) === 2)).toBe(true);
+    expect([...seen].some((v) => Math.abs(v) === 1)).toBe(true);
   });
 
   it("has calm spells between gusts", () => {

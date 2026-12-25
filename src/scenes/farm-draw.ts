@@ -1125,6 +1125,7 @@ export function drawSoil(
       if (sway)
         touch?.register(`f:${tileKey(t.x, t.y)}`, tree, sway.kind, {
           row: sway.row,
+          crown: true,
           hung,
         });
       if (stage < 3) {
@@ -1306,7 +1307,9 @@ export function drawWorld(
       // a bush, taller than the figures, fades over the player like a grown tree.
       const image = put(t.x, t.y, young);
       if (t.stage > SEED_STAGE)
-        touch?.register(`t:${tileKey(t.x, t.y)}`, image, "bush");
+        touch?.register(`t:${tileKey(t.x, t.y)}`, image, "bush", {
+          crown: true,
+        });
       const foot =
         shadows && t.stage >= SAPLING_STAGE
           ? shadow(
@@ -1330,6 +1333,7 @@ export function drawWorld(
           `t:${tileKey(t.x, t.y)}`,
           image,
           t.stage < MATURE_STAGE ? "bush" : "tree",
+          { crown: true },
         );
       if (shadows && (t.stump || t.large))
         shadow((t.x + 0.5) * ts, (t.y + 1) * ts - STUMP_BASE_UP, "stump");

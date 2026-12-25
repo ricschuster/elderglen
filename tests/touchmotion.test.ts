@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { crownStill, WindField } from "../src/core/ambient";
 import {
   bendBands,
+  crownBands,
   MAX_OFFSET,
   splitRow,
   TouchTracker,
@@ -169,5 +171,76 @@ describe("bendBands (note 119 step 12.19)", () => {
 
   it("gives nothing for no rows", () => {
     expect(bendBands(5, 5, 2)).toEqual([]);
+  });
+});
+
+describe("a crown in the wind (note 146 G9)", () => {
+  it("moves the upper runs and keeps the rows by the trunk still", () => {
+    expect(crownBands(10, 60, 1, 0, 0.4, 0.7)).toEqual([
+      { from: 10, to: 30, dx: 1 },
+      { from: 30, to: 60, dx: 0 },
+    ]);
+    expect(crownBands(10, 60, -1, -1, 0.4, 0.7)).toEqual([
+      { from: 10, to: 45, dx: -1 },
+      { from: 45, to: 60, dx: 0 },
+    ]);
+  });
+});
+
+describe("the crown's lean (note 146 G9)", () => {
+  const wind = new WindField(7, 1200, 800);
+  const feet = [
+    [100, 100],
+    [116, 100],
+    [400, 300],
+    [900, 640],
+  ] as const;
+  const series = (x: number, y: number, weather: string) =>
+    Array.from({ length: 6000 }, (_, i) => wind.crown(i * 100, x, y, weather));
+
+  it("is at most 1 px, the middle only under a leaning top", () => {
+    for (const [x, y] of feet)
+      for (const l of series(x, y, "stormy")) {
+        expect(Math.abs(l.top)).toBeLessThanOrEqual(1);
+        if (l.mid !== 0) expect(l.mid).toBe(l.top);
+      }
+  });
+
+  it("never jitters: a band holds at least half a second and never flips", () => {
+    for (const [x, y] of feet)
+      for (const weather of ["sunny", "rainy", "stormy"])
+        for (const band of ["top", "mid"] as const) {
+          const leans = series(x, y, weather);
+          let last = leans[0]![band];
+          let since = -10;
+          leans.forEach((l, i) => {
+            const v = l[band];
+            if (v === last) return;
+            expect(Math.abs(v - last)).toBe(1);
+            expect(i - since).toBeGreaterThanOrEqual(4);
+            last = v;
+            since = i;
+          });
+        }
+  });
+
+  it("gives each tree its own time, and more motion in rain and storm", () => {
+    const calm = feet.map(([x, y]) => series(x, y, "sunny"));
+    expect(calm[0]).not.toEqual(calm[1]);
+    const moving = (w: string) =>
+      feet.reduce(
+        (n, [x, y]) => n + series(x, y, w).filter((l) => l.top !== 0).length,
+        0,
+      );
+    expect(moving("sunny")).toBeGreaterThan(0);
+    expect(moving("sunny")).toBeLessThan(moving("rainy"));
+    expect(moving("rainy")).toBeLessThan(moving("stormy"));
+  });
+
+  it("stands a bare winter crown still, not the needle trees", () => {
+    expect(crownStill("tree-oak-grown-winter")).toBe(true);
+    expect(crownStill("tree-fruit-apple-grown-winter")).toBe(true);
+    expect(crownStill("tree-pine-grown-winter")).toBe(false);
+    expect(crownStill("tree-oak-grown-spring")).toBe(false);
   });
 });
