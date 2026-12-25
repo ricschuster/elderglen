@@ -55,7 +55,7 @@ Valley will enjoy it.
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, not yet on the map |
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) and M2 (Mountain) built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain) and M3 (Quarry) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -309,3 +309,13 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   - Beach: `lantern-stall` (73, 44), `bonfire-lit` (67, 46), `driftwood-bench` (76, 46). `dock-lantern` beside the pier's deck.
 - **Review images:** `art-source/build/review/wild/a6b-*.png`, from `scripts/art/mock_green_hedge.py`.
 - **Left:** the hedge pass, the markers, the lights of the lit pieces, and floating lanterns that drift at the launch.
+
+### M3: the Quarry reshaped (2026-12-25)
+
+- **Map:** `quarry.json`, layout revision 2, by `scripts/maps/reshape-quarry.mjs`. What moved is in note 78, "Reshaped".
+- **Engine:** a map whose whole south edge is grey rock runs on under the toolbar (`rock-margin.ts`, one call in `paintWoods`); the
+  Quarry's pool is rain water, with no fish and no crab pots (`isRainPool`).
+- **For the next maps:** the dev server does not watch files under `.claude/`, so restart it after each change in a worktree. A `maple`
+  tree marker is drawn as a birch. A round patch of grass under about 5 tiles wide reads as an egg in winter: lay it along a wall.
+- **Review images:** `art-source/build/review/wild/m3-*.png`.
+- **Left:** a stone stair for the ways between the benches, as on the Mountain.
