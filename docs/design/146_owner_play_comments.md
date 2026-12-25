@@ -106,11 +106,22 @@ section 1, S1 to S6 are section 2. The tablet was not checked.
 
 | Comment | State |
 | --- | --- |
-| G1 | built, in the first pull request; the owner still has to judge the sounds by ear |
-| G10, G13, G15, G20, G21, G22, G23 | built, in the first pull request; touch not tried |
-| G11, G12, G16, G18, G24, G26 | built, in the first pull request; touch and old saves not tried |
+| G1 | merged (round one, #1189); the owner still has to judge the sounds by ear |
+| G10, G11, G12, G13, G15, G16, G18, G20, G21, G22, G23, G24, G26 | merged (round one, #1189); touch and old saves not tried |
 | G5, S4 | answered; the checklist lines are reworded |
 | S1, S2 | worked in the owner's play, nothing to do |
 | S6 | the owner has not checked the tablet yet |
-| G3 (menu frame), G14, G19 | in work |
-| all others | open |
+| G2, G4, G6, G7, G8, G14, G17, G19, G25, G29, G30, G31, G32, S3 | built, on `fix/play-comments-round2`; full tests, build and playtests still to run |
+| G9 | built, on the same branch; the owner still has to judge the movement (`G09-tree-sway.gif`) |
+| G3 | menu frame and icon tabs built; the Map tab still says "Not drawn yet" |
+| G27, G28, S5 | open |
+
+Left over from round two, for later packages or issues:
+
+- No picture yet: 31 dishes, garden pot, refined crystal.
+- Tools show one picture for all grades, so a better hoe looks the same on the toolbar.
+- The arrow keys do not reach the worn slots on the pack page.
+- Multiplayer, from the code only: other players wear your clothes, their tool swings and a guest's drops do not show, and
+  time played does not count in a hosted game. The doors and the message box were not tried with two players.
+- Save to file in the Android app probably does not work.
+- Not looked at in the game: Hearthwell's east bridge, the delta and mountain crossings, the clock panel in the mines.
