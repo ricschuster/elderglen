@@ -472,6 +472,12 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   blades) between the groups. Each tuft sits inside one 16 px window off its edge rows and
   columns, so window pairings stay calm (`px wrap` ratio 0.6). The edge pieces keep their
   `tip-a` stamps.
+- **Wild ground (note 147 A2), `terrain/wild/`.** Sand, quarry floor, sea, surf, mud, dune grass, loose stamps and rock pools,
+  drawn on ramps the `home-shore` palette variants recolour (`make_palette.py`): `thatch` is sand, `water` the sea, `siding`
+  quarry grit, `soil` marsh mud, `needle` dune grass. Look at them with `px render --palette home-shore` (`-summer`,
+  `-fall`, `-winter`). Seeded by `wild-seed.py`, hand edited after, now frozen: the PNGs are the source. Pieces carry the dual
+  grid names; `shore.png` holds the same shoreline as strips for a painter with a smooth outline. Mock and review
+  pictures: `scripts/art/mock_wild_ground.py`.
 - **Decor (wildflowers).** The rules' `decor` block scatters stamps over a piece ground after
   everything is drawn (`px dualgrid`, `decor_paint`): one stamp at most per `spacing` square
   of world pixels (28), kept by the square's hash with `chance` (0.6), stamp by weight,
