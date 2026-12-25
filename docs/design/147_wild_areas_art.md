@@ -45,7 +45,7 @@ Valley will enjoy it.
 
 | Step | What | State |
 | --- | --- | --- |
-| E1 | Ground painter on all outdoor maps, ground kinds, edge woods and margins | |
+| E1 | Ground painter on all outdoor maps, ground kinds, edge woods and margins | built |
 | A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | built 2026-12-25 |
 | A2 | Sand, stone floor and surf sheets | drawn, not yet wired in |
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
@@ -123,3 +123,17 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Review image:** `art-source/build/review/wild/e2.png`.
 - **Left:** the props still drawn as wall cells (benches, posts, the ruined bridges and ferry, the lake's rim), and the rockfall at
   the mines, which reads as plain cliff until it has its own picture.
+
+### E1: the painted ground on every outdoor map (2026-12-25)
+
+- **Ground kinds** (`src/core/groundkind.ts`): the `earth` cells are sand on the delta and the cove, stone in the Quarry, field earth
+  elsewhere, with the earth sheets as fallback. Water is sea, still or river by the map's `water` zones.
+- **Water:** wild rivers and the sea run on past the map's edge. The sea has no bank, ice or lily pads; `paintSurfEdge`
+  (`src/scenes/surf-edge.ts`) draws a stand-in foam line and is the place for A2's surf. Pads float only on still water.
+- **Trees:** groups of more than 3 tree cells, or any at the map's edge, are woods as on the farm; smaller ones are bushes
+  and saplings. The mountain's are mostly pine and yew. The hedge maps' walls are still stamped (A6).
+- **Margins** past the edge on maps with woods on their border; the Quarry, the cove and the hedge maps have none.
+- **Winter:** snow covers grass and earth, not sand or stone.
+- **Fixed on the way:** the Forest's lake was hidden under a visible collision layer (`collision-lake-frostday`).
+- **Review image:** `art-source/build/review/wild/e1.png`.
+- **Left:** the surf and the loose sand and stone stamps are not wired in; the Frost Day ice on the lake is still stamped.
