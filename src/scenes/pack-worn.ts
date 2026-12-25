@@ -1,0 +1,204 @@
+import Phaser from "phaser";
+import { pieceById, type PieceKind } from "../core/clothes";
+import { bodyFrame } from "../core/body";
+import { bootsById, ringById } from "../core/equipment";
+import { hatById } from "../core/hats";
+import type { GameState } from "../core/save";
+import { hatCell, playerBody, PLAYER_ORIGIN_Y } from "./art-body";
+import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { PLAYER_KEY } from "./placeholder-textures";
+import { itemIcon } from "./ui-items";
+import { inset, slot } from "./ui-kit";
+
+/** A slot round the farmer: ring 0, ring 1, the boots, and the three wardrobe pieces. */
+export type WornKey = number | "boots" | "hat" | PieceKind;
+
+const UNIT = 3;
+const SIZE = 16 * UNIT;
+const STEP = SIZE + 6;
+/** The farmer's picture is this many units per art pixel. */
+const SCALE = 4;
+const INK = 0x3a2a1a;
+
+/** The shapes of what belongs in a slot, 12 by 12 art pixels. */
+const SHAPES = {
+  ring: "............/.....##...../....####..../.....##...../...######.../..##....##../.##......##./.##......##./..##....##../...######.../............/............",
+  boots:
+    "............/..####....../..####....../..####.####./..####.####./..####.####./..####.####./..########../..##########/..##########/............/............",
+  hat: "............/............/....####..../...######.../...######.../...######.../..########../############/############/............/............/............",
+  shirt:
+    "............/..###..###../.##########./############/############/##.######.##/...######.../...######.../...######.../...######.../...######.../............",
+  pants:
+    "............/...######.../...######.../...######.../...######.../...##..##.../...##..##.../...##..##.../...##..##.../...##..##.../..###..###../............",
+} as const;
+
+const EMPTY_NAMES: Record<string, string> = {
+  0: "Ring",
+  1: "Ring",
+  boots: "Boots",
+  hat: "Hat",
+  shirt: "Shirt",
+  pants: "Trousers",
+};
+
+const PLACES: [WornKey, number, number][] = [
+  [0, 0, 0],
+  [1, 0, 1],
+  ["boots", 0, 2],
+  ["hat", 1, 0],
+  ["shirt", 1, 1],
+  ["pants", 1, 2],
+];
+
+/**
+ * The farmer as he looks now with the worn slots on both sides (note 146 G32).
+ * It only draws and reports taps; the pack scene applies the rules.
+ */
+export class WornPanel {
+  private slots: {
+    key: WornKey;
+    hit: Phaser.GameObjects.Rectangle;
+    cx: number;
+    cy: number;
+  }[] = [];
+  private drawn: Phaser.GameObjects.GameObject[] = [];
+  private hat: Phaser.GameObjects.Image;
+
+  constructor(
+    private readonly scene: Phaser.Scene,
+    private readonly state: GameState,
+    x: number,
+    y: number,
+    on: { tap(key: WornKey): void; say(text: string | undefined): void },
+  ) {
+    const wellX = x + SIZE + 8;
+    inset(scene, wellX, y, 96, 156);
+    const footY = y + 6 + 36 * SCALE * PLAYER_ORIGIN_Y;
+    scene.add
+      .image(wellX + 48, footY, PLAYER_KEY)
+      .setOrigin(0.5, PLAYER_ORIGIN_Y)
+      .setScale(SCALE);
+    this.hat = scene.add
+      .image(wellX + 48, footY, hatCell("down", 0, playerBody()).key)
+      .setOrigin(0.5, PLAYER_ORIGIN_Y)
+      .setScale(SCALE);
+    for (const [key, side, row] of PLACES) {
+      const sx = x + side * (SIZE + 8 + 96 + 8);
+      const sy = y + row * STEP;
+      const { hit } = slot(scene, sx, sy, "empty", UNIT);
+      hit.on("pointerdown", () => on.tap(key));
+      hit.on("pointerover", () => on.say(this.describe(key)));
+      hit.on("pointerout", () => on.say(undefined));
+      this.slots.push({ key, hit, cx: sx + SIZE / 2, cy: sy + SIZE / 2 });
+    }
+  }
+
+  /** The slot under a point, for a dragged stack. */
+  at(x: number, y: number): WornKey | undefined {
+    return this.slots.find((s) => s.hit.getBounds().contains(x, y))?.key;
+  }
+
+  /** The id worn in a slot, undefined when empty. */
+  wornId(key: WornKey): string | undefined {
+    if (key === "boots") return this.state.equipment.wornBoots();
+    if (typeof key === "number") return this.state.equipment.worn()[key];
+    return this.state.wardrobe.wornOf(key);
+  }
+
+  private describe(key: WornKey): string {
+    const id = this.wornId(key);
+    const def =
+      id === undefined
+        ? undefined
+        : key === "hat"
+          ? hatById(id)
+          : key === "shirt" || key === "pants"
+            ? pieceById(key, id)
+            : (ringById(id) ?? bootsById(id));
+    const slotName = EMPTY_NAMES[key]!;
+    if (def) return `${slotName}: ${def.name}`;
+    if (key === "shirt" || key === "pants") return `${slotName}: everyday`;
+    return `${slotName}: nothing`;
+  }
+
+  /** The colour of the hat, shirt or trousers in a slot, dye included. */
+  private colour(key: "hat" | PieceKind): number | undefined {
+    const w = this.state.wardrobe;
+    const id = w.wornOf(key);
+    const tint = id === undefined ? undefined : w.tintOf(key, id);
+    if (tint)
+      return Phaser.Display.Color.HSVToRGB(tint.h / 360, tint.s, tint.v).color;
+    const def =
+      key === "hat"
+        ? id === undefined
+          ? undefined
+          : hatById(id)
+        : pieceById(key, id);
+    const hex =
+      def?.color ?? (key === "hat" ? undefined : this.state.look[key]);
+    return hex ? Phaser.Display.Color.HexStringToColor(hex).color : undefined;
+  }
+
+  /** A slot's shape: faint when empty, else in its colour with a dark edge. */
+  private shape(key: WornKey, cx: number, cy: number, fill?: number): void {
+    const rows = SHAPES[typeof key === "number" ? "ring" : key].split("/");
+    const g = this.scene.add.graphics();
+    const left = cx - 6 * UNIT;
+    const top = cy - 6 * UNIT;
+    const paint = (colour: number, alpha: number, grow: number) => {
+      g.fillStyle(colour, alpha);
+      rows.forEach((row, j) =>
+        [...row].forEach((c, i) => {
+          if (c === "#")
+            g.fillRect(
+              left + i * UNIT - grow,
+              top + j * UNIT - grow,
+              UNIT + 2 * grow,
+              UNIT + 2 * grow,
+            );
+        }),
+      );
+    };
+    if (fill === undefined) paint(INK, 0.22, 0);
+    else {
+      paint(INK, 1, 2);
+      paint(fill, 1, 0);
+    }
+    this.drawn.push(g);
+  }
+
+  refresh(): void {
+    for (const o of this.drawn) o.destroy();
+    this.drawn = [];
+    for (const { key, cx, cy } of this.slots) {
+      if (key === "hat" || key === "shirt" || key === "pants") {
+        this.shape(key, cx, cy, this.colour(key));
+        continue;
+      }
+      const id = this.wornId(key);
+      const icon = id ? itemIcon(this.scene, cx, cy, id, 36) : undefined;
+      if (icon) this.drawn.push(icon);
+      else this.shape(key, cx, cy, id ? INK : undefined);
+    }
+    this.drawHat();
+  }
+
+  /** The worn hat over the farmer, as the farm draws it. */
+  private drawHat(): void {
+    const id = this.state.wardrobe.worn;
+    const def = id ? hatById(id) : undefined;
+    this.hat.setVisible(def !== undefined);
+    if (!def) return;
+    const f = bodyFrame("down", false, 0, false);
+    const cell = hatCell(f.dir, 0, playerBody());
+    const ribbon = isGiftRibbon(def.id);
+    this.hat
+      .setTexture(
+        ribbon
+          ? ribbonHatKey(this.scene, def.id, def.color, cell.key)
+          : cell.key,
+      )
+      .setFlipX(cell.flip)
+      .setTint(ribbon ? 0xffffff : this.colour("hat")!);
+  }
+}

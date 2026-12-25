@@ -4,6 +4,7 @@ import { BOOTS, Equipment, RINGS } from "../src/core/equipment";
 import {
   takeOff,
   wearFromPack,
+  wearInSlot,
   moveStack,
   dropOnTrash,
   dropStack,
@@ -157,5 +158,33 @@ describe("dropOnTrash and dropStack", () => {
     expect(dropStack(i, 0, undefined)).toBe(false);
     expect(dropStack(i, 0, 2)).toBe(true);
     expect(i.slot(2)?.id).toBe("wood");
+  });
+});
+
+describe("wearing in a chosen slot (note 146 G32)", () => {
+  it("puts a ring in the ring slot asked for and hands the old one back", () => {
+    const eq = new Equipment();
+    const inv = new Inventory(12);
+    const [a, b] = [RINGS[0]!.id, RINGS[1]!.id];
+    inv.add(a, 1);
+    inv.add(b, 1);
+    expect(wearInSlot(eq, inv, a, 1)).toBe("ring");
+    expect(eq.worn()).toEqual([undefined, a]);
+    expect(wearInSlot(eq, inv, b, 1)).toBe("ring");
+    expect(eq.worn()).toEqual([undefined, b]);
+    expect(inv.count(a)).toBe(1);
+  });
+
+  it("takes only boots in the boots slot and only rings in a ring slot", () => {
+    const eq = new Equipment();
+    const inv = new Inventory(12);
+    const ring = RINGS[0]!.id;
+    const boots = BOOTS[0]!.id;
+    inv.add(ring, 1);
+    inv.add(boots, 1);
+    expect(wearInSlot(eq, inv, ring, "boots")).toBe("none");
+    expect(wearInSlot(eq, inv, boots, 0)).toBe("none");
+    expect(wearInSlot(eq, inv, boots, "boots")).toBe("boots");
+    expect(eq.wornBoots()).toBe(boots);
   });
 });
