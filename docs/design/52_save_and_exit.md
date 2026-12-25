@@ -479,3 +479,23 @@ player (id, money, pack, skills, professions, tool tiers, can water, energy). Th
 authoritative for "p1" (the host), so a v2 or v3 save loads with no migration step: the flat fields are p1, the
 wallet is shared, and an absent `players` list adds nobody. A malformed guest record is skipped. Bin lines gain an
 optional `by` (absent means p1).
+
+## Saves screen and backups (built 2026-12-25, note 146 S3)
+
+- One **Saves** screen, from the title and from Options (`scenes/SavesScene.ts`; rules in
+  `core/savemanager.ts` and `core/backups.ts`). It replaces the Options Export and Import row, the title's
+  Delete button, and the "first empty slot, no pick, no replace" import of 2026-11-17.
+- A card per save: farmer, farm, date, money, last saved, "Playing now" (in a game) or "Last played"
+  (title). Time played is not stored, so it is not shown. A guest does not get the screen.
+- Actions: Play (title only), Copy to a free slot, Save to file
+  (`elderglen-<farm>-<season>-<day>-year-<y>.json`), Backups, Delete, and Load from file (shows the file,
+  then a free slot or Replace with a check naming both). The save being played cannot be deleted, replaced
+  or restored; copies and files of it hold its last save.
+- Backups per slot: the last 4 mornings and 3 others (before delete, replace, restore, "Back up now", and
+  Start over). They stay after a delete. They are packed (`core/pack.ts`) in localStorage, at most 1.5
+  million characters together (a day 100 record is 97k, 22k packed). A refused write of a save drops the
+  oldest backup and tries again. A failed backup never stops a save; a delete or replace with no room for
+  one asks again first.
+- A refused import, restore or copy now puts the old records back, the resume included.
+- Open: twenty late saves of three records each can pass the browser's 5 million characters; Save to file
+  in the Android app is untested.

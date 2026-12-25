@@ -1,4 +1,5 @@
-import { loadSlot, type SlotStores } from "./records";
+import { loadSlot, writeRecords, type SlotStores } from "./records";
+import { saveFileName } from "./savemanager";
 import { SAVE_VERSION, deserialize, type GameState } from "./save";
 
 /**
@@ -26,17 +27,16 @@ export type ExportResult =
   { ok: true; filename: string; text: string } | { ok: false; message: string };
 
 /** The slot as one downloadable file. Only records that read are included. */
-export function exportSlot(
-  stores: SlotStores,
-  slot: number,
-  now: number,
-): ExportResult {
+export function exportSlot(stores: SlotStores, now: number): ExportResult {
   const loaded = loadSlot(stores);
-  if (loaded.status !== "used" || !loaded.night)
-    return { ok: false, message: "Nothing readable to export in this slot." };
-  const nightText = stores.night.read();
-  if (nightText === null)
-    return { ok: false, message: "Nothing readable to export in this slot." };
+  const none: ExportResult = {
+    ok: false,
+    message: "Nothing readable to export in this slot.",
+  };
+  if (loaded.status !== "used") return none;
+  // A morning that cannot be read leaves the day in progress, sent as the save.
+  const nightText = loaded.night ? stores.night.read() : stores.resume.read();
+  if (nightText === null) return none;
   const file: ExportFile = {
     format: EXPORT_FORMAT,
     exportVersion: EXPORT_VERSION,
@@ -45,12 +45,11 @@ export function exportSlot(
     night: JSON.parse(nightText),
   };
   const resumeText = stores.resume.read();
-  if (loaded.resume && resumeText !== null)
+  if (loaded.night && loaded.resume && resumeText !== null)
     file.resume = JSON.parse(resumeText);
-  const day = loaded.night.day.clock.day;
   return {
     ok: true,
-    filename: `elderglen-slot-${slot}-day-${day}.json`,
+    filename: saveFileName(loaded.night ?? loaded.play),
     text: JSON.stringify(file),
   };
 }
@@ -115,23 +114,10 @@ export function parseImport(text: string, bytes = text.length): ImportParse {
   };
 }
 
-/**
- * Store a checked import in a slot. The order is clear resume, write night,
- * write resume, so any stopping point is a coherent slot (the old night with
- * no resume, or the new night). Each record is read back and compared.
- */
+/** Store a checked import in a slot: whole or not at all (`writeRecords`). */
 export function applyImport(
   stores: SlotStores,
   parsed: Extract<ImportParse, { ok: true }>,
 ): boolean {
-  stores.resume.clear();
-  const old = stores.night.read();
-  if (!stores.night.write(parsed.night)) return false;
-  if (old !== null) stores.prev.write(old);
-  if (stores.night.read() !== parsed.night) return false;
-  if (parsed.resume !== undefined) {
-    if (!stores.resume.write(parsed.resume)) return false;
-    if (stores.resume.read() !== parsed.resume) return false;
-  }
-  return true;
+  return writeRecords(stores, parsed.night, parsed.resume);
 }

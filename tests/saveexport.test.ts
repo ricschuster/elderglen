@@ -45,10 +45,10 @@ function filled() {
 describe("export", () => {
   it("holds both records, named by slot and day", () => {
     const { s } = filled();
-    const r = exportSlot(s, 2, 1788000000000);
+    const r = exportSlot(s, 1788000000000);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect(r.filename).toBe("elderglen-slot-2-day-3.json");
+    expect(r.filename).toBe("elderglen-standard-farm-spring-3-year-1.json");
     const file = JSON.parse(r.text);
     expect(file).toMatchObject({
       format: "elderglen-export",
@@ -63,23 +63,24 @@ describe("export", () => {
   it("leaves out a resume that is stale or unreadable", () => {
     const { kv, s } = filled();
     kv.data.set(resumeKey(2), serialize(gameOn(2, 1)));
-    const r = exportSlot(s, 2, 0);
+    const r = exportSlot(s, 0);
     expect(r.ok && JSON.parse(r.text).resume).toBeUndefined();
   });
 
-  it("refuses an empty slot or one with an unreadable night", () => {
+  it("refuses an empty slot or records that cannot be read", () => {
     const kv = memory();
-    expect(exportSlot(slotStores(kv, 1), 1, 0).ok).toBe(false);
+    expect(exportSlot(slotStores(kv, 1), 0).ok).toBe(false);
     const { kv: kv2, s } = filled();
     kv2.data.set(slotKey(2), "garbage");
-    expect(exportSlot(s, 2, 0).ok).toBe(false);
+    kv2.data.delete(resumeKey(2));
+    expect(exportSlot(s, 0).ok).toBe(false);
   });
 });
 
 describe("import", () => {
   it("round-trips an export into another slot", () => {
     const { s } = filled();
-    const exp = exportSlot(s, 2, 0);
+    const exp = exportSlot(s, 0);
     if (!exp.ok) throw new Error("export failed");
     const parsed = parseImport(exp.text);
     expect(parsed.ok).toBe(true);
@@ -95,7 +96,7 @@ describe("import", () => {
   it("rejects each bad file with its message", () => {
     const good = JSON.parse(
       (() => {
-        const r = exportSlot(filled().s, 2, 0);
+        const r = exportSlot(filled().s, 0);
         if (!r.ok) throw new Error("x");
         return r.text;
       })(),
@@ -128,7 +129,7 @@ describe("import", () => {
 
   it("drops a bad or other-day resume and still imports the night", () => {
     const { s } = filled();
-    const exp = exportSlot(s, 2, 0);
+    const exp = exportSlot(s, 0);
     if (!exp.ok) throw new Error("export failed");
     const file = JSON.parse(exp.text);
     for (const resume of [
@@ -141,9 +142,9 @@ describe("import", () => {
     }
   });
 
-  it("writes clear, night, resume, so a refusal never half-applies", () => {
+  it("a refused write leaves the old save whole", () => {
     const { s } = filled();
-    const exp = exportSlot(s, 2, 0);
+    const exp = exportSlot(s, 0);
     if (!exp.ok) throw new Error("export failed");
     const parsed = parseImport(exp.text);
     if (!parsed.ok) throw new Error("parse failed");
@@ -155,25 +156,28 @@ describe("import", () => {
     saveResume(t, gameOn(1, 6));
     const oldNight = kv.data.get(slotKey(1));
 
-    // Night refused: the old night stays, the resume is already cleared.
+    const oldResume = kv.data.get(resumeKey(1));
+    // Night refused: the old night and the old resume both stay.
     kv.refuse.add(slotKey(1));
     expect(applyImport(t, parsed)).toBe(false);
     expect(kv.data.get(slotKey(1))).toBe(oldNight);
-    expect(kv.data.has(resumeKey(1))).toBe(false);
+    expect(kv.data.get(resumeKey(1))).toBe(oldResume);
     kv.refuse.clear();
 
-    // Resume refused: the new night is in, with no resume. Still coherent.
+    // Resume refused: the old night is put back.
     kv.refuse.add(resumeKey(1));
     expect(applyImport(t, parsed)).toBe(false);
-    expect(kv.data.get(slotKey(1))).toBe(parsed.night);
-    expect(kv.data.has(resumeKey(1))).toBe(false);
-    // The replaced night is kept as the previous record.
+    expect(kv.data.get(slotKey(1))).toBe(oldNight);
+    kv.refuse.clear();
+
+    // Taken: the replaced night is kept as the previous record.
+    expect(applyImport(t, parsed)).toBe(true);
     expect(kv.data.get(prevKey(1))).toBe(oldNight);
   });
 
   it("fails the read-back check when the store alters what it kept", () => {
     const { s } = filled();
-    const exp = exportSlot(s, 2, 0);
+    const exp = exportSlot(s, 0);
     if (!exp.ok) throw new Error("export failed");
     const parsed = parseImport(exp.text);
     if (!parsed.ok) throw new Error("parse failed");
