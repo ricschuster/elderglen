@@ -70,6 +70,17 @@ Up to three agents share this folder and branch, so:
 - commit only your own files by name (`git commit <paths>`), never `git add -A`, never stash, reset or switch branch;
 - another agent's half done change may be in the tree: report a failure outside your files, do not fix it.
 
+## Coordinator's state (2026-12-25, afternoon)
+
+- **Running:** M1 (Forest map and `scripts/maps/reshape-lib.mjs`), E3 (old saves, `layoutRev`), E4 (map entry speed, then surf,
+  ground stamps and lamp lights).
+- **Before the Forest pull request:** E3 in, with `layoutRev` set on `forest.json`; E4's speed part in (Forest first visit 3.1 s, was
+  0.3 s); Hearthwell's festival days compared with `main` (their collision layers are no longer drawn); an independent reviewer; the
+  full suite, the build and the playtests.
+- **Next, in order:** A3b Secret Woods, A5 shore and marsh, A6 festival props with hedge and green; then the maps M2 on, F1 and R.
+- **To fix on the way:** small winter bushes, ferns and the bramble vanish or look messy on snow; the shadow strip west of the
+  farmstead burrow; long cliffs read as bands, so bend them; the Frostday ice is still stamped.
+
 ## Built
 
 Each package adds one short entry here: what was built, its review images, and what is left.
