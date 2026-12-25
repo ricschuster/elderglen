@@ -36,6 +36,12 @@ export function playerBody(): BodyId {
   return activeBody;
 }
 
+let activeLook: BodyColours = PLAYER_LOOK;
+/** The colours the player was last painted with (the swing cells follow them). */
+export function playerLook(): BodyColours {
+  return activeLook;
+}
+
 const drawn = new WeakMap<
   Phaser.Textures.TextureManager,
   Map<string, string>
@@ -231,6 +237,7 @@ export function paintPlayerBody(
   look: BodyColours = PLAYER_LOOK,
 ): void {
   activeBody = bodyId;
+  activeLook = look;
   paintBody(
     scene,
     PLAYER_BODY_KEY,

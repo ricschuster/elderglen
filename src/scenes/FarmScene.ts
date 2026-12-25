@@ -366,7 +366,15 @@ import { greenhouseHolds } from "../core/greenhouse";
 import { houseHolds, houseSpouse, isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
 import { placedChestTip } from "../core/itemtip";
-import { lightStillKey, paintLook } from "./art";
+import {
+  iconKey,
+  lightStillKey,
+  paintLook,
+  TOOL_ICONS,
+  toolTierKey,
+} from "./art";
+import { ToolSwing } from "./toolswing";
+import type { Upgradable } from "../core/upgrades";
 import { paintPet } from "./art-pet";
 import {
   type PetActor,
@@ -692,6 +700,7 @@ export class FarmScene extends Phaser.Scene {
   playerShadow?: FollowShadow;
   /** The swing flash, drawn in the world. */
   swingFx!: Phaser.GameObjects.Graphics;
+  toolSwing!: ToolSwing;
   /** The scene time before which the next weapon swing is refused. */
   swingReady = 0;
   /** The weapon last swung, for auto-attack's equip pick (note 27). */
@@ -1042,6 +1051,8 @@ export class FarmScene extends Phaser.Scene {
       .image(0, 0, hatCell("down", 0, playerBody()).key)
       .setOrigin(0.5, PLAYER_ORIGIN_Y)
       .setVisible(false);
+    this.toolSwing = new ToolSwing(this, this.player, this.hat);
+    world.push(...this.toolSwing.objects());
     this.target = this.add
       .rectangle(0, 0, ts, ts)
       .setOrigin(0)
@@ -1642,7 +1653,10 @@ export class FarmScene extends Phaser.Scene {
     this.walkMs = moved ? this.walkMs + dt * 1000 : 0;
     const frame = bodyFrame(this.facing, moved, this.walkMs, riding);
     this.bodyName = frame.name;
-    if (this.player.frame.name !== frame.name) this.player.setFrame(frame.name);
+    if (this.player.texture.key !== PLAYER_BODY_KEY)
+      this.player.setTexture(PLAYER_BODY_KEY, frame.name);
+    else if (this.player.frame.name !== frame.name)
+      this.player.setFrame(frame.name);
     this.player
       .setPosition(
         this.pos.x,
@@ -1659,6 +1673,7 @@ export class FarmScene extends Phaser.Scene {
     this.woodCanopies.update(this.pos.x, this.pos.y, ts);
     this.touchUpdate(v);
     this.drawHat();
+    this.toolSwing.update(delta * DEV_SPEED, this.heldMs > 0, moved, lift);
     this.syncNet();
     // Until intents exist a guest can only walk and look (note 53).
     if (!isGuest()) {
@@ -3210,6 +3225,7 @@ export class FarmScene extends Phaser.Scene {
     // A bomb: the host places it, counts the fuse and blasts as this player (note 109).
     if (held.kind === "item" && isBomb(held.id))
       return void net.sendIntent({ kind: "bomb", ...at, item: held.id });
+    this.swingTool(true);
     if (held.kind === "tool" && held.tool === "hoe")
       net.sendIntent({ kind: "till", ...at });
     else if (held.kind === "tool" && held.tool === "can")
@@ -3297,6 +3313,33 @@ export class FarmScene extends Phaser.Scene {
     });
   }
 
+  /** The farmer swings the held tool; `worked` is false when it did nothing (an empty can pours no drops). */
+  private swingTool(worked: boolean): void {
+    const held = heldAt(this.state, this.selected);
+    if (held.kind !== "tool") return;
+    this.toolSwing.pouring = worked;
+    this.toolSwing.start(
+      held.tool === "can" ? "pour" : held.tool === "scythe" ? "sweep" : "chop",
+      toolTierKey(
+        TOOL_ICONS[held.tool],
+        this.state.toolTiers[held.tool as Upgradable] ?? 0,
+      ),
+      this.facing,
+    );
+  }
+
+  /** The rod goes back for a cast, out with the line, and is lowered when the fishing screen closes. */
+  showRod(rodId: string, held: "back" | "out" | undefined): void {
+    if (!held) return this.toolSwing.start("rod", iconKey(rodId), this.facing);
+    this.toolSwing.rod(iconKey(rodId), this.facing, held);
+    this.toolSwing.update(
+      0,
+      false,
+      false,
+      deckLift(this.map, this.pos.x, this.pos.y),
+    );
+  }
+
   /** Use the held tool on the tile the player faces. Services are Action's. */
   use(): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
@@ -3313,6 +3356,8 @@ export class FarmScene extends Phaser.Scene {
       heldAt(this.state, this.selected),
       this.aimTile(),
     );
+    if (intent.kind !== "swing" && intent.kind !== "cast")
+      this.swingTool("result" in intent && intent.result.ok);
     switch (intent.kind) {
       case "none":
         return;
