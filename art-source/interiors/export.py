@@ -36,7 +36,7 @@ column. `int-human-rim` is a swatch: column c (0 to 5) is the colour of rim clas
 the inner bevel, the bevel, the lit edge, the outline, void), for cells the rule draws that no
 named piece covers (`src/core/interior-shell.ts`).
 
-    python3 art-source/interiors/export.py all      (every set but the farm's, the wizard's, the tent's, the shore's, the greenhouse's and the cave's; also rewrites the baked hall)
+    python3 art-source/interiors/export.py all      (every set but the farm's, the wizard's, the tent's, the shore's, the greenhouse's, the cave's and the doors'; also rewrites the baked hall)
     python3 art-source/interiors/export.py hall     (only the baked hall, note 136 V6s1)
     python3 art-source/interiors/export.py dwarf    (only the dwarf set with the forge's and the mine hall's pieces, note 142 N3b, N3d)
     python3 art-source/interiors/export.py wizard   (only the hermit's tower, note 142 N4b)
@@ -45,6 +45,7 @@ named piece covers (`src/core/interior-shell.ts`).
     python3 art-source/interiors/export.py shore    (only Thalwen's cottage, note 142 N5a)
     python3 art-source/interiors/export.py glasshouse   (only the greenhouse, note 142 N7a)
     python3 art-source/interiors/export.py cave     (only the farm cave, note 142 N7a)
+    python3 art-source/interiors/export.py doors    (only the doors of private rooms, note 146 G6)
 """
 import importlib.util
 import json
@@ -742,6 +743,11 @@ def shore():
         write(f"interior-shore-{w}x{h}", pics, w, h, pal, "int-shore-")
 
 
+def doors():
+    """G6 (note 146): the doors of private rooms (`doors/hand_doors.py`) as `int-door-<piece>`, a sheet for each picture size."""
+    hand_set("doors", "door")
+
+
 def hand_set(folder, prefix):
     """N7a (note 142): a set whose `hand_<folder>.py` has a `load()`, as `int-<prefix>-<piece>`, a sheet for each picture
     size. The shell is one picture and `<shell>-over` the part above the map's edge."""
@@ -757,7 +763,8 @@ def hand_set(folder, prefix):
 
 
 SETS = {"hall": lambda: hall(), "dwarf": lambda: dwarf(px.variant_palette("home")), "farm": farm, "wizard": wizard, "tent": tent,
-        "shore": shore, "glasshouse": lambda: hand_set("glasshouse", "glass"), "cave": lambda: hand_set("cave", "cave")}
+        "shore": shore, "glasshouse": lambda: hand_set("glasshouse", "glass"), "cave": lambda: hand_set("cave", "cave"),
+        "doors": doors}
 
 
 def run(args):
