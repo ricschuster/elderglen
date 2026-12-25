@@ -35,6 +35,8 @@ export interface Settlement {
 export class ShippingBin {
   private lines: BinLine[] = [];
   private shipped: Record<string, number> = {};
+  /** The line the last goods went into. Not saved. */
+  private last: BinLine | undefined;
 
   each(): readonly BinLine[] {
     return this.lines;
@@ -57,6 +59,16 @@ export class ShippingBin {
   }
 
   /**
+   * Where the goods last put in lie, or -1 for an empty bin. Once that line is
+   * gone, and after a load, it is the shipper's newest line.
+   */
+  lastIndex(by: PlayerId = LOCAL_PLAYER): number {
+    const mine = (l: BinLine) => (l.by ?? LOCAL_PLAYER) === by;
+    const at = this.lines.findIndex((l) => l === this.last && mine(l));
+    return at >= 0 ? at : this.lines.map(mine).lastIndexOf(true);
+  }
+
+  /**
    * Move up to `n` of an item from the backpack into the bin at `multiplier`
    * times its price. Returns how many went in, 0 for an unknown item.
    */
@@ -76,6 +88,7 @@ export class ShippingBin {
     );
     if (line) line.count += count;
     else this.lines.push({ id, count, unit, by });
+    this.last = line ?? this.lines[this.lines.length - 1];
     return count;
   }
 

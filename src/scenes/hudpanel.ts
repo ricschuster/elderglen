@@ -373,7 +373,7 @@ function cloud(g: Phaser.GameObjects.Graphics, x: number, y: number): void {
   g.fillRect(x - 6, y, 14, 5);
 }
 
-function drawWeather(
+export function drawWeather(
   g: Phaser.GameObjects.Graphics,
   w: WeatherIcon,
   x: number,

@@ -1,12 +1,16 @@
 import Phaser from "phaser";
-import { itemById } from "../core/items";
+import { itemTip } from "../core/itemtip";
 import type { SleepReport } from "../core/sleep";
 import { settlementSplitText } from "../core/settlementsplit";
 import { fullPanel } from "./panel";
 import { button, TEXT, INK } from "./ui-kit";
+import { itemRow } from "./ui-items";
+import { Pager } from "./pager";
 
-/** Item lines shown before "and N more". */
-const SHOWN = 9;
+/** Rows in a column, and the columns of goods on a page. */
+const ROWS = 8;
+const COLS = 2;
+const PER_PAGE = ROWS * COLS;
 
 /**
  * The shipping summary, shown after sleeping when the bin was not empty: each
@@ -30,29 +34,31 @@ export class ShippingScene extends Phaser.Scene {
     this.add
       .text(480, 68, "Shipped", { ...TEXT.title, color: INK.ink })
       .setOrigin(0.5);
-    lines.slice(0, SHOWN).forEach((line, i) => {
-      const y = 100 + i * 32;
-      const name = itemById(line.id)?.name ?? line.id;
-      this.add
-        .text(250, y, `${name}  x${line.count}`, {
-          ...TEXT.body,
-          color: INK.ink,
-        })
-        .setOrigin(0, 0.5);
-      this.add
-        .text(710, y, `${line.count * line.unit}g`, {
-          ...TEXT.body,
-          color: INK.gold,
-        })
-        .setOrigin(1, 0.5);
-    });
-    if (lines.length > SHOWN)
-      this.add
-        .text(250, 100 + SHOWN * 32, `and ${lines.length - SHOWN} more`, {
-          ...TEXT.body,
-          color: INK.inkSoft,
-        })
-        .setOrigin(0, 0.5);
+    // A short list stands in one column in the middle.
+    const narrow = lines.length <= ROWS;
+    const pieces: { destroy(): void }[] = [];
+    const show = (page: number) => {
+      for (const o of pieces.splice(0)) o.destroy();
+      lines.slice(page * PER_PAGE, (page + 1) * PER_PAGE).forEach((line, i) => {
+        const x = narrow ? 260 : 52 + Math.floor(i / ROWS) * 440;
+        pieces.push(
+          ...itemRow(
+            this,
+            x,
+            94 + (i % ROWS) * 37,
+            narrow ? 440 : 416,
+            {
+              item: line.id,
+              name: `${itemTip(line.id).name}  x${line.count}`,
+              right: `${line.count * line.unit}g`,
+              rightInk: INK.gold,
+            },
+            34,
+          ),
+        );
+      });
+    };
+    new Pager(this, Math.max(1, Math.ceil(lines.length / PER_PAGE)), 396, show);
     this.add
       .text(480, 416, `Total  ${total}g`, {
         ...TEXT.title,
