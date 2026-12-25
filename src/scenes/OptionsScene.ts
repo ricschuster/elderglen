@@ -24,16 +24,9 @@ import {
 } from "./panel";
 import { ASSIST_NAMES, type Assist } from "../core/fishing";
 import { stepPercent, UI_MAX, UI_MIN, ZOOM_MAX, ZOOM_MIN } from "../core/view";
-import {
-  MAX_IMPORT_BYTES,
-  applyImport,
-  exportSlot,
-  parseImport,
-} from "../core/saveexport";
-import { activeSlot, allSlots, deleteSlot, slotStores } from "../core/slots";
-import { browserKv, browserSettingsStore, loadDeviceSettings } from "./storage";
+import { browserSettingsStore, loadDeviceSettings } from "./storage";
 import { audio } from "../audio/engine";
-import { currentSession, GuestSession } from "../net/session";
+import { currentSession, GuestSession, isGuest } from "../net/session";
 import credits from "../content/audio-credits.json";
 
 export const PROFILE_NAMES: Record<Profile, string> = {
@@ -315,59 +308,24 @@ export class OptionsScene extends Phaser.Scene {
         ],
       });
     }
-    rows.push({
-      label: "Save file",
-      detail: "export the current slot, or import a file into an empty slot",
-      buttons: [
-        { text: "Export", run: () => this.exportSave() },
-        { text: "Import", run: () => this.importSave() },
-      ],
-    });
+    // A guest's farm is the host's, so there is nothing here for them to manage.
+    if (!isGuest())
+      rows.push({
+        label: "Saves",
+        detail: "copy, save to file, load, backups",
+        buttons: [{ text: "Open", run: () => this.openSaves() }],
+      });
     this.menu.setRows(rows);
   }
 
-  /** Download the active slot, both records, as one file (note 52). */
-  private exportSave(): void {
-    const slot = activeSlot(browserKv);
-    const r = exportSlot(slotStores(browserKv, slot), slot, Date.now());
-    if (!r.ok) return this.say(r.message);
-    const url = URL.createObjectURL(
-      new Blob([r.text], { type: "application/json" }),
-    );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = r.filename;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    this.say(`Exported slot ${slot} as ${r.filename}.`);
-  }
-
-  /** Read a chosen file into the first empty slot. A full set of slots refuses. */
-  private importSave(): void {
-    const free = allSlots(browserKv).find((s) => s.status === "empty");
-    if (!free) return this.say("Every slot is used. Delete one first.");
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = ".json,application/json";
-    input.onchange = () => {
-      const file = input.files?.[0];
-      if (!file) return;
-      if (file.size > MAX_IMPORT_BYTES)
-        return this.say("That file is too large to be a save.");
-      void file.text().then((text) => {
-        const parsed = parseImport(text, file.size);
-        if (!parsed.ok) return this.say(parsed.message);
-        const stores = slotStores(browserKv, free.slot);
-        if (!applyImport(stores, parsed)) {
-          deleteSlot(browserKv, free.slot);
-          return this.say("Could not store the save.");
-        }
-        this.say(
-          `Imported into slot ${free.slot}.${parsed.droppedResume ? " The day in progress could not be used." : ""}`,
-        );
-      });
-    };
-    input.click();
+  /** The Saves screen: over a running farm, or in place of this screen at the title. */
+  private openSaves(): void {
+    this.persist();
+    if (!isHosted(this)) return void this.scene.start("saves");
+    // The menu under it must not hear Esc or E, nor this screen its arrows.
+    this.scene.pause("menu");
+    this.scene.pause();
+    this.scene.launch("saves", { from: "options" });
   }
 
   /** A setting in 5 percent steps: Left and Right press the two buttons. */

@@ -18,6 +18,7 @@ import { ShippingScene } from "./scenes/ShippingScene";
 import { WitchTestScene } from "./scenes/WitchTestScene";
 import { WitchWalkScene } from "./scenes/WitchWalkScene";
 import { OptionsScene } from "./scenes/OptionsScene";
+import { SavesScene } from "./scenes/SavesScene";
 import { TitleScene } from "./scenes/TitleScene";
 import { CreatorScene } from "./scenes/CreatorScene";
 import { NameScene } from "./scenes/NameScene";
@@ -158,6 +159,8 @@ void loadUiFont().then(() => {
       PackOfferScene,
       SkillsScene,
       MenuScene,
+      // Above the menu, whose Options tab opens it.
+      SavesScene,
       JournalScene,
       PackScene,
       ExitScene,

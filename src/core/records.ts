@@ -138,6 +138,41 @@ export function restartDay(stores: SlotStores): GameState | undefined {
   return slot.night;
 }
 
+/**
+ * Put these records in a slot, whole or not at all. The order is clear resume,
+ * write night, write resume, so a page killed at any point leaves a coherent
+ * slot. A refused or unfaithful write puts the old records back.
+ */
+export function writeRecords(
+  stores: SlotStores,
+  night: string | undefined,
+  resume: string | undefined,
+): boolean {
+  const old = {
+    night: stores.night.read(),
+    resume: stores.resume.read(),
+    prev: stores.prev.read(),
+  };
+  const put = (s: RecordStore, text: string): boolean =>
+    s.write(text) && s.read() === text;
+  const back = (s: RecordStore, text: string | null) => {
+    if (s.read() === text) return;
+    if (text === null) s.clear();
+    else s.write(text);
+  };
+  stores.resume.clear();
+  let ok = true;
+  if (night === undefined) stores.night.clear();
+  else ok = put(stores.night, night);
+  if (ok && old.night !== null) stores.prev.write(old.night);
+  if (ok && resume !== undefined) ok = put(stores.resume, resume);
+  if (ok) return true;
+  back(stores.night, old.night);
+  back(stores.prev, old.prev);
+  back(stores.resume, old.resume);
+  return false;
+}
+
 /** Empty a slot: all three records. */
 export function clearSlot(stores: SlotStores): void {
   stores.night.clear();
