@@ -2345,7 +2345,9 @@ export class FarmScene extends Phaser.Scene {
     const dir = v.x < 0 || (v.x === 0 && this.facing === "left") ? -1 : 1;
     const now = this.time.now;
     this.touch.touch(keys, now, dir);
-    this.fadeLayer.refresh(this.touch.update(now, this.cameras.main.worldView));
+    this.fadeLayer.refresh(
+      this.touch.update(now, this.cameras.main.worldView, this.state.weather),
+    );
     this.wearOf()?.update(now);
     this.millWheel.update(now);
     this.ambient.update(

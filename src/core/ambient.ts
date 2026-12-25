@@ -32,15 +32,15 @@ const TAU = Math.PI * 2;
 
 // ---------------------------------------------------------------- wind
 
-/** What sways: a tree's canopy, or a weed, grass tuft or bush. */
+/** What sways: a tree's crown, or a weed, grass tuft or bush. */
 export type SwayKind = "tree" | "grass";
 
 /**
  * Placeholder numbers (note 119 step 11.7b). A gust is a band `band` px either side of
  * its front, slanted by `slant` px of x per px of y, that crosses the map at `speed` px a
  * second, west to east or east to west. Between gusts the air is calm for `calmMs` to
- * three times that. In the band a canopy leans up to 2 px, a weed or tuft 1 px, with a
- * small flutter.
+ * three times that. In the band a weed or tuft leans 1 px, with a small flutter. Trees
+ * move by their own rule (`WindField.crown`, `CROWN`).
  */
 export const WIND = {
   speed: 170,
@@ -48,8 +48,61 @@ export const WIND = {
   slant: 0.35,
   calmMs: 7000,
   flutterMs: 650,
-  amp: { tree: 2, grass: 1 } as Readonly<Record<SwayKind, number>>,
+  amp: { tree: 1, grass: 1 } as Readonly<Record<SwayKind, number>>,
 } as const;
+
+/**
+ * A tree's crown (note 146 G9): it leans 1 px and comes back, slowly, each tree in its
+ * own time, the top first and the middle `lagMs` later and back `lagMs` sooner. Each
+ * `slotMs` a tree leans once with `odds`; `mid` is the share of leans the middle joins.
+ * A passing gust leans `gust` of the trees it reaches, its way. Rain and storm are livelier.
+ * Placeholder numbers.
+ */
+export const CROWN = {
+  calm: { slotMs: 12000, odds: 0.3, mid: 0.4, gust: 0.4 },
+  rain: { slotMs: 8500, odds: 0.55, mid: 0.8, gust: 0.55 },
+  storm: { slotMs: 6500, odds: 0.8, mid: 1, gust: 0.7 },
+  leanMs: [3000, 4800] as const,
+  lagMs: 600,
+  /** A tree's own delay after a gust reaches it, up to this. */
+  gustLagMs: 700,
+  /** An own lean keeps this far from a gust's lean, so the two never meet. */
+  gapMs: 400,
+  /** Where the top band ends and the still rows begin, as shares of the bending rows. */
+  topShare: 0.4,
+  stillFrom: 0.7,
+} as const;
+
+/** The lean of a crown's top band and middle band in whole pixels: -1, 0 or 1. */
+export interface CrownLean {
+  top: number;
+  mid: number;
+}
+
+const STILL: CrownLean = { top: 0, mid: 0 };
+
+/** One lean of one tree: when it starts, how long, its way, and whether the middle joins. */
+interface Lean {
+  start: number;
+  ms: number;
+  dir: 1 | -1;
+  mid: boolean;
+}
+
+function leanAt(l: Lean, t: number): CrownLean | undefined {
+  const u = t - l.start;
+  if (u < 0 || u >= l.ms) return undefined;
+  const mid = l.mid && u >= CROWN.lagMs && u < l.ms - CROWN.lagMs;
+  return { top: l.dir, mid: mid ? l.dir : 0 };
+}
+
+/**
+ * Whether a tree's picture stands still in the wind: a bare winter crown. The pine and
+ * the yew keep their needles and move.
+ */
+export function crownStill(key: string): boolean {
+  return /-winter\b/.test(key) && !/-(pine|yew)-/.test(key);
+}
 
 /** One gust: when it starts (ms), how long its front takes to cross, and its way. */
 export interface Gust {
@@ -110,9 +163,68 @@ export class WindField {
     return (g.dir * (1 + Math.cos(Math.PI * d))) / 2;
   }
 
+  /** The lean gust `n` gives the tree with its foot at (x, y). */
+  private gustLean(n: number, x: number, y: number): Lean {
+    const g = this.gust(n);
+    const along = (g.dir === 1 ? x : this.width - x) + WIND.slant * y;
+    const reach = g.start + ((along + WIND.band) / WIND.speed) * 1000;
+    const [lo, hi] = CROWN.leanMs;
+    return {
+      start: reach + hash01(this.seed, x, y, 71 + (n % 97)) * CROWN.gustLagMs,
+      ms: lo + (hi - lo) * 0.25 * hash01(this.seed, x, y, 72),
+      dir: g.dir,
+      mid: true,
+    };
+  }
+
   /**
-   * The sideways lean in whole pixels of a sprite whose foot is at (x, y): 0 in the calm,
-   * at most 2 for a canopy and 1 for grass in a gust, leaning the way the gust blows.
+   * The lean of the crown of the tree with its foot at (x, y) at `t`, in the day's
+   * weather: a gust's lean, else the tree's own now and then, else still.
+   */
+  crown(t: number, x: number, y: number, weather: string = "sunny"): CrownLean {
+    const air =
+      weather === "stormy"
+        ? CROWN.storm
+        : weather === "rainy"
+          ? CROWN.rain
+          : CROWN.calm;
+    const k = Math.floor(t / this.cycle);
+    for (const n of [k, k - 1]) {
+      if (hash01(this.seed, x, y, 173 + (n % 97)) >= air.gust) continue;
+      const lean = leanAt(this.gustLean(n, x, y), t);
+      if (lean) return lean;
+    }
+    const phase = hash01(this.seed, x, y, 73) * air.slotMs;
+    const slot = Math.floor((t + phase) / air.slotMs);
+    const h = (i: number) => hash01(this.seed ^ Math.imul(x, 8191), y, slot, i);
+    if (h(74) >= air.odds) return STILL;
+    const [lo, hi] = CROWN.leanMs;
+    const ms = lo + (hi - lo) * h(75);
+    const own: Lean = {
+      start:
+        slot * air.slotMs -
+        phase +
+        CROWN.gapMs +
+        h(76) * (air.slotMs - ms - 2 * CROWN.gapMs),
+      ms,
+      dir: h(77) < 0.5 ? 1 : -1,
+      mid: h(78) < air.mid,
+    };
+    const lean = leanAt(own, t);
+    if (!lean) return STILL;
+    const near = [k - 1, k, k + 1].some((n) => {
+      const g = this.gustLean(n, x, y);
+      return (
+        own.start < g.start + g.ms + CROWN.gapMs &&
+        g.start < own.start + own.ms + CROWN.gapMs
+      );
+    });
+    return near ? STILL : lean;
+  }
+
+  /**
+   * The sideways lean in whole pixels of a weed or tuft whose foot is at (x, y): 0 in the
+   * calm, at most 1 in a gust, leaning the way the gust blows.
    */
   sway(t: number, x: number, y: number, kind: SwayKind): number {
     const s = this.strength(t, x, y);

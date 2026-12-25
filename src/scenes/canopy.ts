@@ -119,7 +119,8 @@ function rowsFrame(
   const name = `rows-${from}-${to}`;
   const texture = scene.textures.get(key);
   if (!texture.has(name)) {
-    const base = texture.get();
+    // Named: once a texture has a frame of its own, `get()` gives that one.
+    const base = texture.get("__BASE");
     texture.add(name, 0, base.cutX, base.cutY + from, base.cutWidth, to - from);
   }
   return name;
@@ -209,7 +210,7 @@ export class FadeLayer {
       if (!pieces) {
         rt.stamp(
           fadedKey(rt.scene, image.texture.key),
-          undefined,
+          "__BASE",
           image.x - left,
           image.y - top,
           {

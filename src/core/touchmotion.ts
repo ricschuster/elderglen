@@ -189,3 +189,36 @@ export function bendBands(top: number, bottom: number, offset: number): Band[] {
   }
   return bands;
 }
+
+/**
+ * A tree's crown leaning in the wind (note 146 G9): rows `top` to `bottom - 1` in runs,
+ * the upper `topShare` moving `topDx`, the rows down to `stillFrom` moving `midDx`, and
+ * the rows next to the trunk still. Equal neighbours join.
+ */
+export function crownBands(
+  top: number,
+  bottom: number,
+  topDx: number,
+  midDx: number,
+  topShare: number,
+  stillFrom: number,
+): Band[] {
+  const span = bottom - top;
+  const runs = [
+    { from: top, to: top + Math.round(span * topShare), dx: topDx },
+    {
+      from: top + Math.round(span * topShare),
+      to: top + Math.round(span * stillFrom),
+      dx: midDx,
+    },
+    { from: top + Math.round(span * stillFrom), to: bottom, dx: 0 },
+  ];
+  const bands: Band[] = [];
+  for (const r of runs) {
+    if (r.to <= r.from) continue;
+    const last = bands[bands.length - 1];
+    if (last && last.dx === r.dx) last.to = r.to;
+    else bands.push(r);
+  }
+  return bands;
+}
