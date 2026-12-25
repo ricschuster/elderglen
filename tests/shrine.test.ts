@@ -3,6 +3,7 @@ import { DAYS_PER_SEASON, SEASONS } from "../src/core/calendar";
 import { newGame, type GameState } from "../src/core/save";
 import {
   SHRINE,
+  candleGlows,
   candlesFor,
   evaluate,
   finishFirstScene,
@@ -11,6 +12,7 @@ import {
   redoLine,
   shrineNote,
   shrineScore,
+  stoneLook,
   useStatue,
 } from "../src/core/shrine";
 import { HEARTHSILVER_ORE } from "../src/core/ore";
@@ -174,6 +176,38 @@ describe("the redo and the statue", () => {
     const g = game();
     g.shrine.seen = true;
     expect(shrineNote(g)).toBe(SHRINE.notes.after);
+  });
+});
+
+describe("the pictures (note 146 G27)", () => {
+  it("the stone shows the note, then bare, then silver with the day's ore", () => {
+    const { shrine } = game();
+    expect(stoneLook(shrine, 5)).toBe("stone-note");
+    shrine.seen = true;
+    shrine.candles = 3;
+    expect(stoneLook(shrine, 5)).toBe("stone");
+    shrine.candles = 4;
+    expect(stoneLook(shrine, 5)).toBe("stone-ore");
+    shrine.statueDay = 5;
+    expect(stoneLook(shrine, 5)).toBe("stone-open");
+    expect(stoneLook(shrine, 6)).toBe("stone-ore");
+  });
+
+  it("only lit candles give light, in lighting order, day and night", () => {
+    const stands = [
+      { x: 5, y: 4 },
+      { x: 9, y: 4 },
+      { x: 5, y: 6 },
+      { x: 9, y: 6 },
+    ];
+    expect(candleGlows(stands, 0)).toEqual([]);
+    const two = candleGlows(stands, 2);
+    expect(two.map((g) => [g.x, g.y])).toEqual([
+      [5, 3],
+      [9, 3],
+    ]);
+    expect(two.every((g) => !g.onlyAtNight)).toBe(true);
+    expect(candleGlows([], 4)).toEqual([]);
   });
 });
 

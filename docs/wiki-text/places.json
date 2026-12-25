@@ -1,26 +1,65 @@
 {
   "farm": {
-    "text": "Your own land. The house, the coop, the barn and the fields are here."
+    "text": "Your own land, west of Hearthwell. The house, the coop, the barn, the fields and the farm cave are here."
+  },
+  "farm-cave": {
+    "text": "A cool cave on your farm, open from the first day and empty at first. Once you have earned 25,000 coins someone asks to use it, and you choose fruit bats or mushrooms for good."
   },
   "forest": {
     "text": "A big wood north of the farm, with its own lake, forage in every season and the old farmstead."
   },
   "secret-woods": {
-    "text": "A small hidden wood with a quiet pond. Few people come here."
+    "text": "A small hidden wood with a quiet pond, at the west edge of the Forest. Few people come here."
   },
   "mountain": {
-    "text": "The high ground above the valley, with a mountain lake and the way down to the mines."
+    "text": "The high ground above the valley, with a mountain lake, the quarry and the way down to the mines."
   },
   "delta": {
-    "text": "Where the river reaches the sea. Marsh, tide pools and the Beach all lie here."
+    "text": "Where the river reaches the sea, south of the farm. Marsh, tide pools and the Beach all lie here."
   },
-  "cove": {
-    "text": "A sheltered cove on the lake. It opens once the Water room of the hall is finished."
+  "green": {
+    "text": "The open ground beside Hearthwell."
+  },
+  "hearthwell": {
+    "text": "The hearth town east of the farm, with the shops, the inn, the library and the hall."
+  },
+  "hall": {
+    "text": "The village hall, where goods are handed in to fill bundles."
+  },
+  "mine": {
+    "text": "The way into the mines. Below are floors of rock, ore and creatures."
   },
   "quarry": {
     "text": "A rocky pit where ore and stone come out of the ground, and it keeps refilling."
   },
-  "hearthwell": {
-    "text": "The village at the heart of the valley, with the shops, the inn, the library and the hall."
+  "outpost": {
+    "text": "The carriers' post, at the edge of the village."
+  },
+  "cove": {
+    "text": "A sheltered cove on the lake, south of the delta. It opens once the Water room of the hall is finished."
+  },
+  "hedge": {
+    "text": "A maze of hedges off Hearthwell, hung with lanterns for Hollow Eve."
+  },
+  "general-store": {
+    "text": "Seeds and everyday goods, with a bigger backpack on show."
+  },
+  "smithy": {
+    "text": "The smith's shop, for work in metal."
+  },
+  "sawmill": {
+    "text": "The carpenter's shop, for wood and buildings."
+  },
+  "hatter": {
+    "text": "Hats to buy and wear."
+  },
+  "library": {
+    "text": "Books, and the gallery where the valley's finds are shown."
+  },
+  "healer": {
+    "text": "The healer's house in Hearthwell."
+  },
+  "inn": {
+    "text": "A warm room, a kitchen and good food."
   }
 }

@@ -1,0 +1,15 @@
+{
+  "cell": [90, 58],
+  "names": [
+    "shrine-ring-spring",
+    "shrine-ring-summer",
+    "shrine-ring-fall",
+    "shrine-ring-winter"
+  ],
+  "sizes": {
+    "shrine-ring-spring": [90, 58],
+    "shrine-ring-summer": [90, 58],
+    "shrine-ring-fall": [90, 58],
+    "shrine-ring-winter": [90, 58]
+  }
+}

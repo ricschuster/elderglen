@@ -42,7 +42,7 @@ import { PackScene } from "./scenes/PackScene";
 import { ExitScene } from "./scenes/ExitScene";
 import { AnimalsScene, SocialScene, SpecialScene } from "./scenes/InfoTabs";
 import { JournalScene } from "./scenes/JournalScene";
-import { PLACEHOLDER_TABS } from "./scenes/TabPageScene";
+import { MapScene } from "./scenes/MapScene";
 import { LiftScene } from "./scenes/LiftScene";
 import { SmithScene } from "./scenes/SmithScene";
 import { SmithyScene } from "./scenes/SmithyScene";
@@ -169,7 +169,7 @@ void loadUiFont().then(() => {
       SocialScene,
       AnimalsScene,
       SpecialScene,
-      ...PLACEHOLDER_TABS,
+      MapScene,
       // Dev builds only: Vite drops the debug menu from `npm run build`.
       ...(DEBUG_TOOLS ? [DebugScene] : []),
       ProfessionScene,

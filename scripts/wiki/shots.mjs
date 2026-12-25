@@ -44,20 +44,46 @@ const sprites = await p.evaluate(
   async ({ people, crops }) => {
     const { villagerKey } = await import("/src/scenes/art-people.ts");
     const { ALL_CROPS } = await import("/src/core/crops.ts");
+    const { BODY_W, BODY_H } = await import("/src/scenes/art-body.ts");
     const tm = window.__game.textures;
     const png = (imgs) => {
       const c = document.createElement("canvas");
-      c.width = 16 * imgs.length;
-      c.height = 16;
+      // Each picture keeps its own size (people and tall crops are 16 by 32), feet level.
+      c.width = imgs.reduce((n, im) => n + im.width, 0);
+      c.height = Math.max(...imgs.map((im) => im.height));
       const g = c.getContext("2d");
-      imgs.forEach((im, i) => g.drawImage(im, 16 * i, 0));
+      let x = 0;
+      for (const im of imgs) {
+        g.drawImage(im, x, c.height - im.height);
+        x += im.width;
+      }
       return c.toDataURL("image/png");
     };
     const src = (k) => (tm.exists(k) ? tm.get(k).getSourceImage() : null);
     const result = { people: {}, crops: {} };
+    // Each sheet's first frame (standing, facing the viewer), all cut to one height so they
+    // line up: the empty rows above the tallest head are left out.
+    const frames = [];
+    let top = BODY_H;
     for (const id of people) {
       const im = src(villagerKey(id));
-      if (im) result.people[id] = png([im]);
+      if (!im) continue;
+      const c = document.createElement("canvas");
+      c.width = BODY_W;
+      c.height = BODY_H;
+      const g = c.getContext("2d");
+      g.drawImage(im, 0, 0);
+      const data = g.getImageData(0, 0, BODY_W, BODY_H).data;
+      const first = data.findIndex((v, i) => i % 4 === 3 && v > 0);
+      if (first >= 0) top = Math.min(top, Math.floor(first / 4 / BODY_W));
+      frames.push([id, c]);
+    }
+    for (const [id, c] of frames) {
+      const cut = document.createElement("canvas");
+      cut.width = BODY_W;
+      cut.height = BODY_H - top;
+      cut.getContext("2d").drawImage(c, 0, -top);
+      result.people[id] = cut.toDataURL("image/png");
     }
     for (const id of crops) {
       const stages = ALL_CROPS.find((c) => c.id === id)?.stages;

@@ -1,0 +1,112 @@
+{
+  "size": [328, 220],
+  "areas": [
+    {
+      "id": "farm",
+      "place": "farm",
+      "at": [96, 108],
+      "maps": [
+        "farm",
+        "farm-woodland",
+        "house",
+        "cellar",
+        "coop",
+        "barn",
+        "greenhouse",
+        "farm-cave"
+      ]
+    },
+    {
+      "id": "hearthwell",
+      "place": "hearthwell",
+      "line": "The village: shops, the green and the hall.",
+      "at": [206, 110],
+      "maps": [
+        "hearthwell",
+        "green",
+        "hedge",
+        "hedge-even",
+        "hall",
+        "sawmill",
+        "general-store",
+        "healer",
+        "inn",
+        "library",
+        "smithy",
+        "hatter",
+        "outpost",
+        "outpost-rooms",
+        "burrow-gardener",
+        "burrow-retired",
+        "burrow-young"
+      ]
+    },
+    {
+      "id": "forest",
+      "place": "forest",
+      "at": [112, 40],
+      "maps": ["forest", "forest-farmstead", "hermit-tower"]
+    },
+    {
+      "id": "secret-woods",
+      "place": "secret-woods",
+      "at": [36, 38],
+      "maps": ["secret-woods"],
+      "secretUntil": "secret-log-cleared"
+    },
+    {
+      "id": "mountain",
+      "place": "mountain",
+      "at": [216, 40],
+      "maps": ["mountain", "forge"]
+    },
+    {
+      "id": "mines",
+      "place": "mine",
+      "at": [284, 30],
+      "maps": ["mine", "mine-room"],
+      "opens": "mines-open"
+    },
+    {
+      "id": "quarry",
+      "place": "quarry",
+      "at": [290, 88],
+      "maps": ["quarry", "quarry-tent"],
+      "opens": "quarry-open"
+    },
+    {
+      "id": "delta",
+      "place": "delta",
+      "at": [142, 166],
+      "maps": ["delta", "fisher-hut", "fisher-loft"]
+    },
+    {
+      "id": "beach",
+      "name": "The beach",
+      "line": "Sand and sea at the east end of the delta.",
+      "at": [252, 170],
+      "within": "delta",
+      "fromTileX": 60,
+      "maps": ["beach-elf-house"]
+    },
+    {
+      "id": "cove",
+      "place": "cove",
+      "at": [58, 184],
+      "maps": ["cove"],
+      "opens": "cove-open"
+    }
+  ],
+  "roads": [
+    ["farm", "forest"],
+    ["farm", "hearthwell"],
+    ["farm", "delta"],
+    ["forest", "secret-woods"],
+    ["forest", "mountain"],
+    ["mountain", "mines"],
+    ["mountain", "quarry"],
+    ["mountain", "hearthwell"],
+    ["hearthwell", "delta"],
+    ["delta", "cove"]
+  ]
+}

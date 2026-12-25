@@ -161,14 +161,16 @@ table.info th {
   margin: 1rem 0;
 }
 .strip {
-  height: 64px;
-  width: 256px;
+  max-width: 100%;
   image-rendering: pixelated;
 }
 .portrait {
-  width: 96px;
-  height: 96px;
   image-rendering: pixelated;
+}
+.who {
+  image-rendering: pixelated;
+  vertical-align: middle;
+  margin-right: 0.35rem;
 }
 .ico.gap {
   display: inline-block;

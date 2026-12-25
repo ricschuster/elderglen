@@ -1,0 +1,39 @@
+{
+  "cell": [26, 38],
+  "names": [
+    "shrine-stone-spring",
+    "shrine-stone-note-spring",
+    "shrine-stone-open-spring",
+    "shrine-stone-ore-spring",
+    "shrine-stone-summer",
+    "shrine-stone-note-summer",
+    "shrine-stone-open-summer",
+    "shrine-stone-ore-summer",
+    "shrine-stone-fall",
+    "shrine-stone-note-fall",
+    "shrine-stone-open-fall",
+    "shrine-stone-ore-fall",
+    "shrine-stone-winter",
+    "shrine-stone-note-winter",
+    "shrine-stone-open-winter",
+    "shrine-stone-ore-winter"
+  ],
+  "sizes": {
+    "shrine-stone-spring": [26, 38],
+    "shrine-stone-note-spring": [26, 38],
+    "shrine-stone-open-spring": [26, 38],
+    "shrine-stone-ore-spring": [26, 38],
+    "shrine-stone-summer": [26, 38],
+    "shrine-stone-note-summer": [26, 38],
+    "shrine-stone-open-summer": [26, 38],
+    "shrine-stone-ore-summer": [26, 38],
+    "shrine-stone-fall": [26, 38],
+    "shrine-stone-note-fall": [26, 38],
+    "shrine-stone-open-fall": [26, 38],
+    "shrine-stone-ore-fall": [26, 38],
+    "shrine-stone-winter": [26, 38],
+    "shrine-stone-note-winter": [26, 38],
+    "shrine-stone-open-winter": [26, 38],
+    "shrine-stone-ore-winter": [26, 38]
+  }
+}

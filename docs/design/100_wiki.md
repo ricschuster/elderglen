@@ -189,6 +189,9 @@ items (bundles already show the hint text); the owner clearing `draft` flags; re
 `status` values other than `built` (stubs for decided, unbuilt fish and bundles); the public
 view for people who have not reached a place; more categories; hosting.
 
+Updated 2026-12-25 (note 146 G28): a How to play page (the guide's `guide-howto.json` plus
+`docs/wiki-text/howto.json`), the place pages follow `guide-places.json`, and the true people lines are cleared.
+
 ## People (owner, 2026-11-13)
 
 One page per named person (30), generated from `villagers.json`, `friendship.json` and

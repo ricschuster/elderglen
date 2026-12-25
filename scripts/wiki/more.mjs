@@ -1,16 +1,8 @@
 // Crops, forage, recipes and places for the wiki (note 100, later categories).
 // Called from build() in build.mjs with its helpers. Reads game data only.
 
-const PLACES = {
-  farm: "The Farm",
-  forest: "The Forest",
-  "secret-woods": "Secret Woods",
-  mountain: "The Mountain",
-  delta: "River Delta and the Beach",
-  cove: "Lake Cove",
-  quarry: "The Quarry",
-  hearthwell: "Hearthwell",
-};
+/** Wiki names that differ from the in-game guide's. */
+const PLACE_NAMES = { delta: "River Delta and the Beach" };
 /** Places with a forage table in forage-areas.json, and where else a fish may live. */
 const EXTRA_WATER = { delta: ["sea"] };
 const SKILLS = {
@@ -40,12 +32,17 @@ export function buildMore(c) {
     internal,
   } = c;
   const nice = (s) => cap(s.replace(/-/g, " "));
+  // The same places as the in-game guide; each id is also its map's name.
+  const PLACES = Object.fromEntries(
+    d.guidePlaces.map((p) => [p.id, PLACE_NAMES[p.id] ?? cap(p.name)]),
+  );
   const seasonText = (s) =>
     s.length === 0
       ? "None"
       : s.length === 4
         ? "Any season"
         : s.map(cap).join(", ");
+  const days = (n) => (n === 1 ? "1 day" : `${n} days`);
   const bundleById = new Map(d.bundles.map((b) => [b.id, b]));
   const fishByWater = new Map();
   for (const f of d.fish) {
@@ -185,16 +182,20 @@ ${infobox([
         "Growth",
         shot(
           `crops/${k.id}`,
-          `${k.name} growing: seedling, sprout, leafy, ripe`,
+          `${k.name} growing, from seed to ripe`,
           "strip",
-          256,
-          64,
+          ...d.shots.get(`crops/${k.id}`).map((n) => n * 3),
         ),
       ]
     : null,
   ["Grows in", esc(seasonText(k.seasons))],
-  ["Time to grow", `${k.growDays} days`],
-  k.regrowDays ? ["Regrows every", `${k.regrowDays} days`] : null,
+  ["Time to grow", days(k.growDays)],
+  k.regrowDays
+    ? [
+        "Regrows",
+        k.regrowDays === 1 ? "Every day" : `Every ${days(k.regrowDays)}`,
+      ]
+    : null,
   k.yield ? ["Harvest", `${k.yield} each time`] : null,
   ["Seed", link(from, seed)],
   ["Seed price", sold ? `${k.seedPrice} coins` : "Not sold in shops"],
@@ -342,10 +343,21 @@ ${prose("forage", f.id)}${where ? `<h2>Found in</h2><ul>${where}</ul>` : ""}${cr
     const body = `<h1>${esc(name)}</h1>${status("places", id)}
 ${infobox([
   ["Size", `${map.width} by ${map.height} tiles`],
-  ["Riding", prop("rideable") === false ? "On foot only" : "Ride a horse here"],
+  prop("rideable") === undefined
+    ? null
+    : ["Riding", prop("rideable") ? "Ride a horse here" : "On foot only"],
   fishHere.length ? ["Fishing", `${fishHere.length} fish`] : null,
   inside.length
-    ? ["Buildings", inside.map((i) => esc(nice(i))).join(", ")]
+    ? [
+        "Buildings",
+        inside
+          .map((i) =>
+            PLACES[i]
+              ? `<a href="@places/${i}.html">${esc(PLACES[i])}</a>`
+              : esc(nice(i)),
+          )
+          .join(", "),
+      ]
     : null,
 ])}
 ${prose("places", id)}${shot(`places/${id}`, `A map of ${name}`, "figure", map.width * 16, map.height * 16)}${forageBlock ? `<h2>Forage</h2><ul>${forageBlock}</ul>` : ""}${rocks ? `<h2>What comes out of the ground</h2><p>${rocks}.</p>` : ""}${fishHere.length ? `<h2>Fish</h2><ul class="cols">${fishHere.map((f) => `<li><a href="@fish/${f.id}.html">${esc(f.name)}</a></li>`).join("")}</ul>` : ""}`;

@@ -49,8 +49,8 @@ export const isWayService = (kind: string): boolean => WAY_SERVICES.has(kind);
 /**
  * The objects drawn with the new glimpse art, whose tags hide under it: doors by exit
  * id, counters by service kind. A later step that draws new art for an object adds it
- * here in one line. Not listed, so still placeholders with their tags: the shrine
- * (note 83), the furnace, the cart. Guest cabin doors hide their tags under the pictures
+ * here in one line. Not listed, so still placeholders with their tags: the furnace,
+ * the cart. Guest cabin doors hide their tags under the pictures
  * by the cabin id (FarmScene), the cabin mailbox tag stays.
  */
 const GLIMPSE_ART = new Set([
@@ -61,6 +61,7 @@ const GLIMPSE_ART = new Set([
   "exit:barn", // the barn pictures (note 137 F6b)
   "service:bin", // the shipping bin (step 11.4)
   "service:mailbox", // the post box (step 11.8a)
+  "service:shrine", // the ancestors' shrine (note 146 G27)
 ]);
 
 /**

@@ -1,5 +1,15 @@
 import guideText from "../content/guide-text.json";
 import guidePlaces from "../content/guide-places.json";
+import guideHowto from "../content/guide-howto.json";
+import { SPECIES, type Species } from "./animals";
+import {
+  defaultBindings,
+  keyLabel,
+  type Bindings,
+  type Profile,
+} from "./bindings";
+import { DAYS_PER_SEASON, SEASONS } from "./calendar";
+import { FESTIVALS } from "./festivals";
 import { BUNDLES, HALL_ROOMS, rewardText } from "./bundles";
 import {
   dishKnown,
@@ -111,12 +121,26 @@ export interface GuideEntry {
   blurb?: string;
   /** The facts the player has earned, one per line. */
   lines: string[];
+  /** The item pictured beside the entry. */
+  icon?: string;
+  /** The villager pictured beside the entry, in place of an item. */
+  portrait?: string;
 }
 
 export interface GuideCategory {
   id: string;
   name: string;
+  /** The item pictured beside the category. */
+  icon: string;
+  /** What the category holds, for the panel. */
+  about: string;
   entries: GuideEntry[];
+}
+
+/** How this device is played, so the how-to lines name the right keys. */
+export interface GuideControls {
+  profile: Profile;
+  bindings: Bindings;
 }
 
 type TextBook = Record<string, Record<string, string>>;
@@ -161,6 +185,7 @@ function cropEntry(g: GameState, c: CropDef): GuideEntry | undefined {
     name: c.name,
     state: grown ? "known" : "seen",
     lines,
+    icon: grown ? c.id : seedId(c.id),
   };
 }
 
@@ -179,6 +204,7 @@ function fishEntry(g: GameState, f: FishDef): GuideEntry | undefined {
     id: f.id,
     name: f.name,
     state: "known",
+    icon: f.id,
     blurb: blurbOf("fish", f.id),
     lines,
   };
@@ -197,6 +223,7 @@ function forageEntries(g: GameState): GuideEntry[] {
       id: f.id,
       name: f.name,
       state: "known",
+      icon: f.id,
       blurb: blurbOf("forage", f.id),
       lines,
     });
@@ -258,13 +285,14 @@ function personEntry(g: GameState, v: Villager): GuideEntry | undefined {
   }
   const shop = SHOPS.find((s) => s.id === v.shop);
   if (shop) {
-    lines.push(`Keeps ${shop.name}`);
+    lines.push(`Shop: ${shop.name}`);
     if (g.guide.shopSeen(shop.id)) lines.push(...shopHoursLines(shop));
   }
   return {
     id: v.id,
     name: shownName(v),
     state: "known",
+    portrait: v.id,
     blurb: blurbOf("people", v.id),
     lines,
   };
@@ -288,6 +316,7 @@ function itemEntries(g: GameState): GuideEntry[] {
       id,
       name: def.name,
       state: "known",
+      icon: id,
       blurb: blurbOf("items", id),
       lines,
     });
@@ -308,7 +337,13 @@ function recipeEntries(g: GameState): GuideEntry[] {
     const name = itemById(resultId)?.name ?? id;
     const lines = [`Needs: ${ingredients}`];
     if (made) lines.push(source);
-    out.push({ id, name, state: made ? "known" : "seen", lines });
+    out.push({
+      id,
+      name,
+      state: made ? "known" : "seen",
+      lines,
+      icon: resultId,
+    });
   };
   for (const r of RECIPES) {
     if (!buildable(r) || !recipeKnown(g, r)) continue;
@@ -355,7 +390,13 @@ function bundleEntries(g: GameState): GuideEntry[] {
     if (b.required < b.items.length)
       lines.push(`Fill ${b.required} of ${b.items.length}.`);
     if (done) lines.push(`Reward: ${rewardText(b)}`);
-    out.push({ id: b.id, name: b.name, state: done ? "known" : "seen", lines });
+    out.push({
+      id: b.id,
+      name: b.name,
+      state: done ? "known" : "seen",
+      lines,
+      icon: b.items[0]?.id,
+    });
   }
   return out;
 }
@@ -364,6 +405,7 @@ interface PlaceRow {
   id: string;
   name: string;
   line: string;
+  icon: string;
 }
 
 /** Shops no villager keeps have no People card, so their hours show here once seen (note 101). */
@@ -379,6 +421,7 @@ function placeEntries(g: GameState): GuideEntry[] {
     name: s.name,
     state: "known",
     lines: shopHoursLines(s),
+    icon: "cloth",
   }));
   return [
     ...(guidePlaces as PlaceRow[])
@@ -388,37 +431,171 @@ function placeEntries(g: GameState): GuideEntry[] {
         name: p.name,
         state: "known" as const,
         lines: [p.line],
+        icon: p.icon,
       })),
     ...shops,
   ];
 }
 
+interface HowtoRow {
+  id: string;
+  name: string;
+  icon: string;
+  lines: (string | Record<Profile, string>)[];
+}
+
+/** The how-to pages, worded for this device and its own keys. They are open from the first day. */
+function howtoEntries(c: GuideControls): GuideEntry[] {
+  const word = (line: string) =>
+    line.replace(/\{(\w+)\}/g, (_, id: string) =>
+      keyLabel(c.bindings[id] ?? id),
+    );
+  return (guideHowto as HowtoRow[]).map((h) => ({
+    id: h.id,
+    name: h.name,
+    state: "known",
+    icon: h.icon,
+    lines: h.lines.map((l) => word(typeof l === "string" ? l : l[c.profile])),
+  }));
+}
+
+/** Festivals of the seasons the player has reached: a season's dates are known as it starts. */
+function festivalEntries(g: GameState): GuideEntry[] {
+  const day = g.day.clock.day;
+  const places = guidePlaces as PlaceRow[];
+  return FESTIVALS.filter(
+    (f) => SEASONS.indexOf(f.season) * DAYS_PER_SEASON < day,
+  ).map((f) => {
+    const place = places.find((p) => p.id === f.place?.map);
+    const when = f.lastDay ? `${f.day} to ${f.lastDay}` : `${f.day}`;
+    return {
+      id: f.id,
+      name: f.name,
+      state: "known",
+      icon: place?.icon ?? "tulip",
+      blurb: f.blurb,
+      lines: [
+        `${cap(f.season)} ${when}`,
+        `${clockText(f.opens)} to ${clockText(f.closes)}`,
+        ...(place ? [`At: ${place.name}`] : []),
+      ],
+    };
+  });
+}
+
+/** The kinds of animal the player has kept. */
+function animalEntries(g: GameState): GuideEntry[] {
+  const kept = new Set<Species>(g.animals.animals.map((a) => a.species));
+  return [...kept].map((id) => {
+    const s = SPECIES[id];
+    const product = itemById(s.item)?.name ?? s.item;
+    return {
+      id,
+      name: s.name,
+      state: "known",
+      icon: s.item,
+      lines: [
+        `Lives in the ${s.building}`,
+        `Gives: ${product}`,
+        s.days === 1 ? "Every day when fed" : `Every ${s.days} fed days`,
+        ...(s.outdoors ? ["Only on a day it has been outside"] : []),
+      ],
+    };
+  });
+}
+
 const byName = (a: GuideEntry, b: GuideEntry) => a.name.localeCompare(b.name);
 
+const DEFAULT_CONTROLS: GuideControls = {
+  profile: "desktop",
+  bindings: defaultBindings(),
+};
+
 /** Every category with the entries the player has earned. Empty categories are kept so the page shows them. */
-export function guideCategories(g: GameState): GuideCategory[] {
+export function guideCategories(
+  g: GameState,
+  controls: GuideControls = DEFAULT_CONTROLS,
+): GuideCategory[] {
   g.guide.sweep(g);
   const some = <T>(xs: (T | undefined)[]) => xs.filter((x): x is T => !!x);
+  const cat = (
+    id: string,
+    name: string,
+    icon: string,
+    about: string,
+    entries: GuideEntry[],
+  ): GuideCategory => ({ id, name, icon, about, entries });
   return [
-    {
-      id: "crops",
-      name: "Crops",
-      entries: some(ALL_CROPS.map((c) => cropEntry(g, c))).sort(byName),
-    },
-    {
-      id: "fish",
-      name: "Fish",
-      entries: some(FISH.map((f) => fishEntry(g, f))).sort(byName),
-    },
-    { id: "forage", name: "Forage", entries: forageEntries(g).sort(byName) },
-    {
-      id: "people",
-      name: "People",
-      entries: some(VILLAGERS.map((v) => personEntry(g, v))).sort(byName),
-    },
-    { id: "items", name: "Items", entries: itemEntries(g).sort(byName) },
-    { id: "recipes", name: "Recipes", entries: recipeEntries(g).sort(byName) },
-    { id: "bundles", name: "Bundles", entries: bundleEntries(g) },
-    { id: "places", name: "Places", entries: placeEntries(g) },
+    cat(
+      "howto",
+      "How to",
+      "tool:hoe",
+      "How things are done in the valley.",
+      howtoEntries(controls),
+    ),
+    cat(
+      "crops",
+      "Crops",
+      "parsnip",
+      "Seeds you have held and crops you have grown.",
+      some(ALL_CROPS.map((c) => cropEntry(g, c))).sort(byName),
+    ),
+    cat(
+      "fish",
+      "Fish",
+      "reedling",
+      "The fish you have caught.",
+      some(FISH.map((f) => fishEntry(g, f))).sort(byName),
+    ),
+    cat(
+      "forage",
+      "Forage",
+      "field-mushroom",
+      "The wild things you have picked.",
+      forageEntries(g).sort(byName),
+    ),
+    cat(
+      "animals",
+      "Animals",
+      "egg",
+      "The animals you have kept.",
+      animalEntries(g).sort(byName),
+    ),
+    cat(
+      "people",
+      "People",
+      "tulip",
+      "The people you have met.",
+      some(VILLAGERS.map((v) => personEntry(g, v))).sort(byName),
+    ),
+    cat("places", "Places", "stone", "Where you have been.", placeEntries(g)),
+    cat(
+      "festivals",
+      "Festivals",
+      "sunflower",
+      "The festivals of the seasons you have seen.",
+      festivalEntries(g),
+    ),
+    cat(
+      "items",
+      "Items",
+      "wood",
+      "Other things you have held.",
+      itemEntries(g).sort(byName),
+    ),
+    cat(
+      "recipes",
+      "Recipes",
+      "mushroom-stew",
+      "What you know how to make and cook.",
+      recipeEntries(g).sort(byName),
+    ),
+    cat(
+      "bundles",
+      "Bundles",
+      "bread",
+      "The hall's projects that are open to you.",
+      bundleEntries(g),
+    ),
   ];
 }

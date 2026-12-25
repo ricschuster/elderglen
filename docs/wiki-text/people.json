@@ -1,152 +1,122 @@
 {
   "odette": {
     "giftsDraft": true,
-    "text": "Keeps the general store in Hearthwell, where seeds and everyday goods are sold. Lives above the shop with Dorrie and Fitch.",
-    "draft": true
+    "text": "Keeps the general store in Hearthwell, where seeds and everyday goods are sold. Lives at the store with Dorrie and Fitch."
   },
   "dorrie": {
     "giftsDraft": true,
-    "text": "Odette's partner. Helps keep the household and the general store running.",
-    "draft": true
+    "text": "Odette's partner. Helps keep the household and the general store running."
   },
   "fitch": {
     "giftsDraft": true,
-    "text": "The store keeper's child, growing up among the shelves and the village square.",
-    "draft": true
+    "text": "The store keeper's child, growing up among the shelves and the village square."
   },
   "alder": {
     "giftsDraft": true,
-    "text": "The village gardener. Tends the beds around Hearthwell and knows the soil better than anyone.",
-    "draft": true
+    "text": "The village gardener. Weeds the burrow garden and helps stock the general store."
   },
   "bramwell": {
     "giftsDraft": true,
-    "text": "The village smith. Sells tools and metalwork from the smithy.",
-    "draft": true
+    "text": "The village smith. Upgrades tools and opens geodes at the smithy."
   },
   "hattie": {
     "giftsDraft": true,
-    "text": "Runs the inn at the heart of the village, where the evening crowd gathers.",
-    "draft": true
+    "text": "Runs the inn at the heart of the village, where the evening crowd gathers."
   },
   "podge": {
     "giftsDraft": true,
-    "text": "Hattie's partner, who shares the work of the inn and its kitchen.",
-    "draft": true
+    "text": "Hattie's partner, who shares the work of the inn and its kitchen."
   },
   "pim": {
     "giftsDraft": true,
-    "text": "The inn keepers' child, who knows every guest and every corner of the inn.",
-    "draft": true
+    "text": "The inn keepers' child, who knows every guest and every corner of the inn."
   },
   "aurelle": {
     "giftsDraft": true,
-    "text": "The healer. Keeps a small clinic for those who come back from the mines worse for wear.",
-    "draft": true
+    "text": "The healer. Serves at the healer's counter in Hearthwell and studies in the evenings."
   },
   "dunmar": {
     "giftsDraft": true,
-    "text": "The librarian. Looks after the village library and its collection of old books.",
-    "draft": true
+    "text": "The librarian. Looks after the village library and its collection of old books."
   },
   "tilda": {
     "giftsDraft": true,
-    "text": "The carpenter. Runs the sawmill, builds and upgrades buildings, and sells timber.",
-    "draft": true
+    "text": "The carpenter. Runs the sawmill, builds and upgrades buildings, and sells furniture."
   },
   "rufus": {
     "giftsDraft": true,
-    "text": "Tilda's partner, who works beside the carpenter at the sawmill.",
-    "draft": true
+    "text": "Tilda's partner, who works beside the carpenter at the sawmill."
   },
   "wren": {
     "giftsDraft": true,
-    "text": "The carpenter's child, often found around the sawmill among the wood shavings.",
-    "draft": true
+    "text": "The carpenter's child, often found around the sawmill among the wood shavings."
   },
   "cuthbert": {
     "giftsDraft": true,
-    "text": "The reeve, who is also steward of the village hall and keeper of the post. Tracks the hall's community projects.",
-    "draft": true
+    "text": "The reeve, who is also steward of the village hall and keeper of the post. Tracks the hall's community projects."
   },
   "cordelia": {
     "giftsDraft": true,
-    "text": "The village hat-maker, with a shop full of hats for every season and festival.",
-    "draft": true
+    "text": "The village hat-maker, with a shop full of hats for every season and festival."
   },
   "barnaby": {
     "giftsDraft": true,
-    "text": "Cordelia's sibling, who lives and works at the hatter's shop.",
-    "draft": true
+    "text": "Cordelia's sibling, who lives and works at the hatter's shop."
   },
   "linnet": {
     "giftsDraft": true,
-    "text": "A young adult from the village who works at the inn.",
-    "draft": true
+    "text": "A young adult from the village who works at the inn."
   },
   "thistle": {
     "giftsDraft": true,
-    "text": "A young adult from the village who works at the inn.",
-    "draft": true
+    "text": "A young adult from the village who works at the inn."
   },
   "hester": {
     "giftsDraft": true,
-    "text": "A retired villager who has seen many seasons come and go in the valley, and lives with Walter and their grandchild Toby.",
-    "draft": true
+    "text": "A retired villager who has seen many seasons come and go in the valley, and lives with Walter and their grandchild Toby."
   },
   "walter": {
     "giftsDraft": true,
-    "text": "A retired villager who shares a home with Hester and their grandchild Toby.",
-    "draft": true
+    "text": "A retired villager who shares a home with Hester and their grandchild Toby."
   },
   "toby": {
     "giftsDraft": true,
-    "text": "Hester and Walter's grandchild, who spends the days running about Hearthwell.",
-    "draft": true
+    "text": "Hester and Walter's grandchild, who spends the days running about Hearthwell."
   },
   "dilly": {
     "giftsDraft": true,
-    "text": "Keeps animals on the farmstead in the forest.",
-    "draft": true
+    "text": "Keeps animals on the farmstead in the forest."
   },
   "rosmarin": {
     "giftsDraft": true,
-    "text": "A hermit witch who lives in a tower deep in the forest and keeps to herself.",
-    "draft": true
+    "text": "A hermit witch who lives in a tower deep in the forest and keeps to herself."
   },
   "rundahl": {
     "giftsDraft": true,
-    "text": "An old wanderer who makes camp in the forest and knows its paths.",
-    "draft": true
+    "text": "An old wanderer who makes camp in the forest and knows its paths."
   },
   "korvi": {
     "giftsDraft": true,
-    "text": "A dwarf smith who works a forge high on the mountain.",
-    "draft": true
+    "text": "A dwarf smith who works a forge high on the mountain."
   },
   "marl": {
     "giftsDraft": true,
-    "text": "A dwarf who keeps the quarry and its stone.",
-    "draft": true
+    "text": "A dwarf who keeps the quarry and its stone."
   },
   "maren": {
     "giftsDraft": true,
-    "text": "Trains fighters at the hall by the mines and knows what waits below.",
-    "draft": true
+    "text": "Trains fighters at the hall by the mines and knows what waits below."
   },
   "rushie": {
     "giftsDraft": true,
-    "text": "A fisher who lives on the river delta and sells fishing gear from a hut.",
-    "draft": true
+    "text": "A fisher who lives on the river delta and sells fishing gear from a hut."
   },
   "thalwen": {
     "giftsDraft": true,
-    "text": "A sea elf who lives in a cottage on the beach and keeps a stall there.",
-    "draft": true
+    "text": "A sea elf who lives in a cottage on the beach and keeps a stall there."
   },
   "aldreth": {
     "giftsDraft": true,
-    "text": "A courier who lodges at the inn and carries letters across the valley.",
-    "draft": true
+    "text": "A courier who lodges at the inn and carries letters across the valley."
   }
 }

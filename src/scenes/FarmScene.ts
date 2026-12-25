@@ -130,6 +130,7 @@ import {
   placeDiamond,
   redoLine,
   SHRINE,
+  candleGlows,
   shrineNote,
   shrineStep,
   useStatue,
@@ -451,6 +452,7 @@ import {
   drawFurnace,
   drawPackStand,
   drawShrine,
+  shrineStands,
   cabinPictures,
   drawCabins,
   drawMailbox,
@@ -4809,7 +4811,10 @@ export class FarmScene extends Phaser.Scene {
       (Math.round(255 * g) << 8) |
       Math.round(255 * b);
     const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
-    const lights = lightLayer(this.state, this.mapId, at, on);
+    const lights = [
+      ...lightLayer(this.state, this.mapId, at, on),
+      ...candleGlows(shrineStands(this), this.state.shrine.candles),
+    ];
     // The texture keeps its picture between frames, so refill it only on a change.
     if (this.lightRedraw.changed(this.mapId, ox, oy, w, h, colour, lights)) {
       this.night.fill(colour, 1);

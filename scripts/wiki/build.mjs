@@ -115,6 +115,9 @@ export function load() {
   const planned = JSON.parse(
     readFileSync(join(textDir, "planned.json"), "utf8"),
   );
+  const howtoText = JSON.parse(
+    readFileSync(join(textDir, "howto.json"), "utf8"),
+  );
   const maps = {};
   for (const id of readdirSync(join(root, "src/content/maps")))
     maps[id.replace(/\.json$/, "")] = read(`src/content/maps/${id}`);
@@ -125,13 +128,19 @@ export function load() {
         )
       : [],
   );
-  // Pictures in sub folders (places, people, crops), as "folder/name".
-  const shots = new Set();
+  // Pictures in sub folders (places, people, crops), as "folder/name" to their pixel size.
+  const shots = new Map();
   for (const dir of ["places", "people", "crops", "rooms"]) {
     const f = join(root, "docs/wiki/img", dir);
     if (existsSync(f))
-      for (const n of readdirSync(f))
-        shots.add(`${dir}/${n.replace(/\.png$/, "")}`);
+      for (const n of readdirSync(f)) {
+        // The width and height in a PNG's header.
+        const head = readFileSync(join(f, n));
+        shots.set(`${dir}/${n.replace(/\.png$/, "")}`, [
+          head.readUInt32BE(16),
+          head.readUInt32BE(20),
+        ]);
+      }
   }
   return {
     shots,
@@ -159,6 +168,11 @@ export function load() {
     creatures: content("creatures"),
     maps,
     planned,
+    howto: {
+      keys: howtoText.keys,
+      rows: [...content("guide-howto"), ...howtoText.extra],
+    },
+    guidePlaces: content("guide-places"),
     text,
     images,
   };
@@ -203,6 +217,16 @@ export function build(d, { internal }) {
   const shot = (key, alt, cls, w, h) =>
     d.shots.has(key)
       ? `<img class="${cls}" src="@img/${key}.png" alt="${esc(alt)}" width="${w}" height="${h}">`
+      : "";
+  /** A person's sprite, at a whole multiple of its own size. */
+  const sprite = (id, alt, cls, scale) =>
+    d.shots.has(`people/${id}`)
+      ? shot(
+          `people/${id}`,
+          alt,
+          cls,
+          ...d.shots.get(`people/${id}`).map((n) => n * scale),
+        )
       : "";
   const link = (from, id, count) => {
     const name = itemName(id);
@@ -463,7 +487,7 @@ ${prose("rooms", r.id)}${shot(`rooms/${r.id}`, `The ${r.name} counter in the vil
     cap,
     link,
     ico,
-    shot,
+    sprite,
     status,
     prose,
     infobox,
@@ -647,7 +671,7 @@ ${prose("items", id)}${
       })
       .join("");
     return `<table><thead><tr><th>Category</th><th>Pages</th><th>With prose</th><th>Still draft</th><th>No prose</th></tr></thead><tbody>${rows}</tbody></table>
-<p>Not yet in the wiki: hosting and the licence line (M3d). Every item has a picture. Left: the owner clearing the <code>draft</code> flags on the bundle, recipe, people and newest item text so it shows publicly.</p>`;
+<p>Not yet in the wiki: hosting and the licence line (M3d). Items without a picture: ${[...d.items.keys()].filter((i) => !d.images.has(i)).length}. Left: the owner clearing the <code>draft</code> flags on the bundle, recipe and item text so it shows publicly.</p>`;
   };
 
   // ---- What is left (internal view only): the NOW section of the priority list.
@@ -693,6 +717,44 @@ ${prose("items", id)}${
     );
   }
 
+  // ---- How to play: the in-game guide's how-to lines, plus what only the wiki adds.
+  {
+    const word = (from, line) =>
+      esc(
+        line.replace(/\{(\w+)\}/g, (_, id) => {
+          if (!d.howto.keys[id])
+            errors.push(`howto ${from}: unknown key ${id}`);
+          return d.howto.keys[id] ?? id;
+        }),
+      );
+    const line = (from, l) =>
+      typeof l === "string"
+        ? `<li>${word(from, l)}</li>`
+        : `<li><strong>Keyboard and mouse:</strong> ${word(from, l.desktop)}<br><strong>Touch:</strong> ${word(from, l.touch)}</li>`;
+    const sections = d.howto.rows
+      .map(
+        (h) =>
+          `<h2 id="${h.id}">${ico(h.icon)}${esc(h.name)}</h2><ul>${h.lines.map((l) => line(h.id, l)).join("")}</ul>`,
+      )
+      .join("");
+    add(
+      "howto.html",
+      "How to play",
+      `<h1>How to play</h1><p>The keys named here are the ones the game starts with.</p><ul class="cols">${d.howto.rows.map((h) => `<li><a href="#${h.id}">${esc(h.name)}</a></li>`).join("")}</ul>${sections}`,
+      null,
+    );
+    for (const h of d.howto.rows)
+      index.push({
+        name: h.name,
+        cat: "How to play",
+        path: `howto.html#${h.id}`,
+        kw: h.lines
+          .map((l) => (typeof l === "string" ? l : `${l.desktop} ${l.touch}`))
+          .join(" ")
+          .replace(/[{}]/g, ""),
+      });
+  }
+
   // ---- Front page
   add(
     "index.html",
@@ -701,6 +763,7 @@ ${prose("items", id)}${
 <p>What is in the game, and where to find it. Start with a category or use the search box.</p>
 ${shot("places/delta", "The river delta", "hero", 640, 200)}
 <div class="tiles">
+<a class="tile" href="@howto.html"><strong>How to play</strong><span>Tools, the pack, the weather glass, saves and controls</span></a>
 <a class="tile" href="@fish/index.html"><strong>Fish</strong><span>${d.fish.length} fish, by water, season and time</span></a>
 <a class="tile" href="@bundles/index.html"><strong>Bundles</strong><span>${d.bundles.length} hall bundles in ${d.rooms.length} rooms</span></a>
 ${internal ? '<a class="tile" href="@left.html"><strong>What is left</strong><span>The M3b list (internal)</span></a>' : ""}
@@ -708,7 +771,7 @@ ${internal ? '<a class="tile" href="@left.html"><strong>What is left</strong><sp
 <a class="tile" href="@forage/index.html">${ico("bramble-berry")}<strong>Forage</strong><span>${d.forage.length} things to gather</span></a>
 <a class="tile" href="@recipes/index.html"><strong>Recipes</strong><span>${d.recipes.length + d.dishes.length} dishes and craftable things</span></a>
 <a class="tile" href="@places/index.html"><strong>Places</strong><span>The areas of the home valley</span></a>
-<a class="tile" href="@people/index.html">${["odette", "dorrie", "fitch", "alder"].map((i) => shot(`people/${i}`, "", "ico", 32, 32)).join("")}<strong>People</strong><span>The 30 named people, their days and gifts</span></a>
+<a class="tile" href="@people/index.html">${["odette", "dorrie", "fitch", "alder"].map((i) => sprite(i, "", "who", 2)).join("")}<strong>People</strong><span>The 30 named people, their days and gifts</span></a>
 ${internal ? `<a class="tile" href="@planned.html"><strong>Planned</strong><span>${d.planned.length} decided, not built (internal)</span></a>` : ""}
 <a class="tile" href="@gallery/index.html"><strong>Gallery</strong><span>The library gallery list and rewards</span></a>\n<a class="tile" href="@items/index.html">${ico("amber-drop")}<strong>Items</strong><span>Goods the hall and the ponds ask for</span></a>
 </div>`,
@@ -735,7 +798,7 @@ table.info th{width:6.5rem;color:var(--muted);font-weight:600}
 .ico{width:32px;height:32px;image-rendering:pixelated;vertical-align:middle;margin-right:.35rem}
 .hero{display:block;width:100%;height:12rem;object-fit:cover;object-position:center;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px;margin-top:1rem}
 .figure{display:block;max-width:100%;height:auto;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px;margin:1rem 0}
-.strip{height:64px;width:256px;image-rendering:pixelated}.portrait{width:96px;height:96px;image-rendering:pixelated}
+.strip{max-width:100%;image-rendering:pixelated}.portrait{image-rendering:pixelated}.who{image-rendering:pixelated;vertical-align:middle;margin-right:.35rem}
 .ico.gap{display:inline-block}.tile .ico{margin-bottom:.4rem}.tile strong{display:block}
 .thumb{width:12rem;height:7rem;object-fit:cover;image-rendering:pixelated;border:1px solid var(--line);border-radius:6px;display:block;margin-bottom:.3rem}
 .num{text-align:right}th[data-sort]{cursor:pointer}ul.cols{columns:14rem}
@@ -769,7 +832,7 @@ function shell(path, title, body, internal) {
 <link rel="stylesheet" href="${base}wiki.css">
 </head>
 <body>
-<header><a class="home" href="${base}index.html">Elderglen wiki</a><a href="${base}fish/index.html">Fish</a><a href="${base}bundles/index.html">Bundles</a><a href="${base}crops/index.html">Crops</a><a href="${base}forage/index.html">Forage</a><a href="${base}recipes/index.html">Recipes</a><a href="${base}places/index.html">Places</a><a href="${base}people/index.html">People</a><a href="${base}items/index.html">Items</a><a href="${base}gallery/index.html">Gallery</a>${internal ? `<a href="${base}planned.html">Planned</a><a href="${base}left.html">What is left</a>` : ""}<input id="q" type="search" placeholder="Search" aria-label="Search the wiki" autocomplete="off"><ul id="results" hidden></ul></header>
+<header><a class="home" href="${base}index.html">Elderglen wiki</a><a href="${base}howto.html">How to play</a><a href="${base}fish/index.html">Fish</a><a href="${base}bundles/index.html">Bundles</a><a href="${base}crops/index.html">Crops</a><a href="${base}forage/index.html">Forage</a><a href="${base}recipes/index.html">Recipes</a><a href="${base}places/index.html">Places</a><a href="${base}people/index.html">People</a><a href="${base}items/index.html">Items</a><a href="${base}gallery/index.html">Gallery</a>${internal ? `<a href="${base}planned.html">Planned</a><a href="${base}left.html">What is left</a>` : ""}<input id="q" type="search" placeholder="Search" aria-label="Search the wiki" autocomplete="off"><ul id="results" hidden></ul></header>
 <main>
 ${html}
 </main>

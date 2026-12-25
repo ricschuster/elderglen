@@ -120,3 +120,7 @@ card, so once seen their hours show as an entry under Places (added 2026-11-16, 
 Left: seen fish (in a pond), heart events seen on a card, a search box, the tab count check on a tablet, and
 cards with pictures. Items are noted from the backpack only, so something that was only ever in a
 chest or the bin stays hidden until held.
+
+Updated 2026-12-25 (note 146 G28): each category and entry has a picture (item icon or portrait) and a panel at the
+right, with "More" for long text. New: How to (`guide-howto.json`, open from day 1, worded for the device's keys),
+Festivals (once their season has begun), Animals (kinds kept); Places now lists the farm cave and the shops' interiors.
