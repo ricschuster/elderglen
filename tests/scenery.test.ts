@@ -9,6 +9,9 @@ import {
   sceneryAnchor,
   sceneryIn,
   sceneryKey,
+  SUN_SHAFTS,
+  sunShaftKey,
+  type SunShaftName,
 } from "../src/core/scenery";
 
 interface NameFile {
@@ -16,7 +19,7 @@ interface NameFile {
   cell: [number, number];
   anchors: Record<string, [number, number]>;
 }
-const SHEETS = ["scenery-small", "scenery", "scenery-large"];
+const SHEETS = ["scenery-small", "scenery", "scenery-large", "scenery-huge"];
 const sheets = (season: string): NameFile[] =>
   SHEETS.map((s) =>
     JSON.parse(fs.readFileSync(`art/scenery/${s}-${season}.json`, "utf8")),
@@ -92,5 +95,29 @@ describe("wild scenery table (note 147 A3a)", () => {
       if (footprint) expect(footprint[0] * 16, name).toBeLessThan(size[0] + 16);
     }
     expect(isSceneryName("toString")).toBe(false);
+  });
+
+  it("has the sun shafts on a sheet of their own, anchored at the bottom centre (A3b)", () => {
+    const sheet: NameFile = JSON.parse(
+      fs.readFileSync("art/scenery/scenery-light.json", "utf8"),
+    );
+    const names = Object.keys(SUN_SHAFTS) as SunShaftName[];
+    expect(sheet.names).toEqual(names.map(sunShaftKey));
+    for (const name of names) {
+      const [w, h] = SUN_SHAFTS[name].size;
+      const [cw, ch] = sheet.cell;
+      expect(sheet.anchors[sunShaftKey(name)], name).toEqual([
+        Math.floor((cw - w) / 2) + Math.floor(w / 2),
+        ch - 1,
+      ]);
+      expect(h).toBeLessThanOrEqual(ch);
+    }
+  });
+
+  it("keeps the two states of a Secret Woods piece in one place (A3b)", () => {
+    expect(SCENERY_PIECES["glowcaps-lit"]).toEqual(SCENERY_PIECES.glowcaps);
+    expect(SCENERY_PIECES["spirit-stone-awake"]).toEqual(
+      SCENERY_PIECES["spirit-stone"],
+    );
   });
 });

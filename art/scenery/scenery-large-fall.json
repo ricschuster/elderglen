@@ -27,7 +27,8 @@
     "scenery-fall-willow",
     "scenery-fall-willow-small",
     "scenery-fall-ferry",
-    "scenery-fall-ferry-ruined"
+    "scenery-fall-ferry-ruined",
+    "scenery-fall-root-arch"
   ],
   "anchors": {
     "scenery-fall-giant-oak": [56, 127],
@@ -56,6 +57,7 @@
     "scenery-fall-willow": [56, 127],
     "scenery-fall-willow-small": [56, 127],
     "scenery-fall-ferry": [56, 127],
-    "scenery-fall-ferry-ruined": [56, 127]
+    "scenery-fall-ferry-ruined": [56, 127],
+    "scenery-fall-root-arch": [56, 127]
   }
 }

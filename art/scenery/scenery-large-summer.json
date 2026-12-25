@@ -27,7 +27,8 @@
     "scenery-summer-willow",
     "scenery-summer-willow-small",
     "scenery-summer-ferry",
-    "scenery-summer-ferry-ruined"
+    "scenery-summer-ferry-ruined",
+    "scenery-summer-root-arch"
   ],
   "anchors": {
     "scenery-summer-giant-oak": [56, 127],
@@ -56,6 +57,7 @@
     "scenery-summer-willow": [56, 127],
     "scenery-summer-willow-small": [56, 127],
     "scenery-summer-ferry": [56, 127],
-    "scenery-summer-ferry-ruined": [56, 127]
+    "scenery-summer-ferry-ruined": [56, 127],
+    "scenery-summer-root-arch": [56, 127]
   }
 }

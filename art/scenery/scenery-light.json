@@ -1,0 +1,8 @@
+{
+  "cell": [128, 160],
+  "names": ["scenery-light-sun-shafts-a", "scenery-light-sun-shafts-b"],
+  "anchors": {
+    "scenery-light-sun-shafts-a": [64, 159],
+    "scenery-light-sun-shafts-b": [64, 159]
+  }
+}

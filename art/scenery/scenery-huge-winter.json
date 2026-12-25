@@ -1,0 +1,15 @@
+{
+  "cell": [176, 192],
+  "names": [
+    "scenery-winter-elder-spreading",
+    "scenery-winter-elder-silver",
+    "scenery-winter-elder-hollow",
+    "scenery-winter-fallen-giant"
+  ],
+  "anchors": {
+    "scenery-winter-elder-spreading": [88, 191],
+    "scenery-winter-elder-silver": [88, 191],
+    "scenery-winter-elder-hollow": [88, 191],
+    "scenery-winter-fallen-giant": [88, 191]
+  }
+}

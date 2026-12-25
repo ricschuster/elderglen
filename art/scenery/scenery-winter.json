@@ -50,7 +50,23 @@
     "scenery-winter-cove-lantern-lit",
     "scenery-winter-stone-bench",
     "scenery-winter-ivy-a",
-    "scenery-winter-ivy-b"
+    "scenery-winter-ivy-b",
+    "scenery-winter-root-run-a",
+    "scenery-winter-root-run-b",
+    "scenery-winter-fern-bank",
+    "scenery-winter-fern-tall",
+    "scenery-winter-mushrooms-pale",
+    "scenery-winter-glowcaps",
+    "scenery-winter-glowcaps-lit",
+    "scenery-winter-spirit-stone",
+    "scenery-winter-spirit-stone-awake",
+    "scenery-winter-carved-stone-leaf",
+    "scenery-winter-carved-stone-slab",
+    "scenery-winter-pool-root",
+    "scenery-winter-pool-stones",
+    "scenery-winter-moss-patch-a",
+    "scenery-winter-moss-patch-b",
+    "scenery-winter-leaf-litter-a"
   ],
   "anchors": {
     "scenery-winter-bush-a": [32, 63],
@@ -102,6 +118,22 @@
     "scenery-winter-cove-lantern-lit": [32, 63],
     "scenery-winter-stone-bench": [32, 63],
     "scenery-winter-ivy-a": [32, 63],
-    "scenery-winter-ivy-b": [32, 63]
+    "scenery-winter-ivy-b": [32, 63],
+    "scenery-winter-root-run-a": [32, 63],
+    "scenery-winter-root-run-b": [32, 63],
+    "scenery-winter-fern-bank": [32, 63],
+    "scenery-winter-fern-tall": [32, 63],
+    "scenery-winter-mushrooms-pale": [32, 63],
+    "scenery-winter-glowcaps": [32, 63],
+    "scenery-winter-glowcaps-lit": [32, 63],
+    "scenery-winter-spirit-stone": [32, 63],
+    "scenery-winter-spirit-stone-awake": [32, 63],
+    "scenery-winter-carved-stone-leaf": [32, 63],
+    "scenery-winter-carved-stone-slab": [32, 63],
+    "scenery-winter-pool-root": [32, 63],
+    "scenery-winter-pool-stones": [32, 63],
+    "scenery-winter-moss-patch-a": [32, 63],
+    "scenery-winter-moss-patch-b": [32, 63],
+    "scenery-winter-leaf-litter-a": [32, 63]
   }
 }

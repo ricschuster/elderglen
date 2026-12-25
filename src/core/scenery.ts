@@ -37,6 +37,16 @@ import type { Season } from "./calendar";
  * - `*-lit` is the same lamp burning. The ferry's names are its two states; both lie in water.
  * - `glint-stones` marks the cove's treasure; the chest itself is the game's own chest picture.
  * - `ivy-*` hangs on a cliff's face: mark the face's row its tips should reach.
+ *
+ * The Secret Woods (package A3b):
+ * - `root-arch` is walked under: mark the left tile of a way two tiles wide, and close the two tiles
+ *   on each side of the way on that row.
+ * - `elder-hollow`'s doorway is a look only; nobody goes in.
+ * - `spirit-stone-awake` is the same stone once the spirit has had its fruit.
+ * - `pool-root` and `pool-stones` stand with their foot in the water and bring their own ripple; the
+ *   root's top belongs on the bank.
+ * - Flat pieces draw in the map's order: moss first, then leaf litter, then roots.
+ * - The sun shafts are not scenery: see `SUN_SHAFTS`.
  */
 export interface SceneryPiece {
   /** Width and height of the picture in px. */
@@ -654,6 +664,143 @@ const PIECES = {
     footprint: null,
     shadow: 0,
   },
+  "elder-spreading": {
+    size: [176, 176],
+    footprint: [8, 2],
+    shadow: 132,
+    seeThrough: true,
+  },
+  "elder-silver": {
+    size: [128, 192],
+    footprint: [5, 2],
+    shadow: 96,
+    seeThrough: true,
+  },
+  "elder-hollow": {
+    size: [128, 128],
+    footprint: [6, 2],
+    shadow: 108,
+    seeThrough: true,
+  },
+  "fallen-giant": {
+    size: [144, 72],
+    footprint: [8, 2],
+    shadow: 132,
+  },
+  "root-arch": {
+    size: [88, 76],
+    footprint: null,
+    shadow: 0,
+    seeThrough: true,
+    offset: [8, 0],
+  },
+  "root-run-a": {
+    size: [64, 28],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "root-run-b": {
+    size: [48, 32],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "root-run-c": {
+    size: [32, 18],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "fern-bank": {
+    size: [64, 38],
+    footprint: null,
+    shadow: 48,
+  },
+  "fern-tall": {
+    size: [48, 38],
+    footprint: null,
+    shadow: 32,
+  },
+  "mushrooms-brown": {
+    size: [36, 24],
+    footprint: null,
+    shadow: 22,
+  },
+  "mushrooms-pale": {
+    size: [28, 28],
+    footprint: null,
+    shadow: 18,
+  },
+  glowcaps: {
+    size: [36, 28],
+    footprint: null,
+    shadow: 24,
+  },
+  "glowcaps-lit": {
+    size: [36, 28],
+    footprint: null,
+    shadow: 24,
+  },
+  "spirit-stone": {
+    size: [34, 52],
+    footprint: [1, 1],
+    shadow: 28,
+  },
+  "spirit-stone-awake": {
+    size: [34, 52],
+    footprint: [1, 1],
+    shadow: 28,
+  },
+  "carved-stone-leaf": {
+    size: [26, 32],
+    footprint: [1, 1],
+    shadow: 20,
+  },
+  "carved-stone-slab": {
+    size: [48, 24],
+    footprint: [3, 1],
+    shadow: 42,
+  },
+  "carved-stone-star": {
+    size: [30, 26],
+    footprint: [2, 1],
+    shadow: 26,
+  },
+  "pool-root": {
+    size: [48, 32],
+    footprint: null,
+    shadow: 0,
+  },
+  "pool-stones": {
+    size: [48, 26],
+    footprint: [3, 1],
+    shadow: 0,
+  },
+  "moss-patch-a": {
+    size: [64, 40],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "moss-patch-b": {
+    size: [48, 24],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "leaf-litter-a": {
+    size: [48, 32],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "leaf-litter-b": {
+    size: [32, 20],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
 } as const satisfies Record<string, SceneryPiece>;
 
 export type SceneryName = keyof typeof PIECES;
@@ -665,6 +812,22 @@ export const SCENERY_NAMES = Object.keys(PIECES) as SceneryName[];
 
 export const isSceneryName = (name: string): name is SceneryName =>
   Object.hasOwn(PIECES, name);
+
+/**
+ * Light falling through the Secret Woods' crowns (note 147 A3b): white and warm, see through, the
+ * same picture in every season. Not a scenery marker, since it lies over everything. Anchor
+ * bottom centre, on the pool of light the shaft throws on the ground. Draw it above the figures
+ * and the crowns with additive blending, by day only, and never on a wet or grey day.
+ */
+export const SUN_SHAFTS = {
+  "sun-shafts-a": { size: [128, 160] },
+  "sun-shafts-b": { size: [80, 128] },
+} as const satisfies Record<string, { size: readonly [number, number] }>;
+
+export type SunShaftName = keyof typeof SUN_SHAFTS;
+
+export const sunShaftKey = (name: SunShaftName): string =>
+  `scenery-light-${name}`;
 
 /** The px of the picture that stands on the marker's place: the bottom centre. */
 export const sceneryAnchor = (name: SceneryName): [number, number] => {

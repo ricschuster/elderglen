@@ -52,7 +52,23 @@
     "scenery-summer-stone-bench",
     "scenery-summer-ivy-a",
     "scenery-summer-ivy-b",
-    "scenery-summer-water-lilies-a"
+    "scenery-summer-water-lilies-a",
+    "scenery-summer-root-run-a",
+    "scenery-summer-root-run-b",
+    "scenery-summer-fern-bank",
+    "scenery-summer-fern-tall",
+    "scenery-summer-mushrooms-pale",
+    "scenery-summer-glowcaps",
+    "scenery-summer-glowcaps-lit",
+    "scenery-summer-spirit-stone",
+    "scenery-summer-spirit-stone-awake",
+    "scenery-summer-carved-stone-leaf",
+    "scenery-summer-carved-stone-slab",
+    "scenery-summer-pool-root",
+    "scenery-summer-pool-stones",
+    "scenery-summer-moss-patch-a",
+    "scenery-summer-moss-patch-b",
+    "scenery-summer-leaf-litter-a"
   ],
   "anchors": {
     "scenery-summer-bush-a": [32, 63],
@@ -106,6 +122,22 @@
     "scenery-summer-stone-bench": [32, 63],
     "scenery-summer-ivy-a": [32, 63],
     "scenery-summer-ivy-b": [32, 63],
-    "scenery-summer-water-lilies-a": [32, 63]
+    "scenery-summer-water-lilies-a": [32, 63],
+    "scenery-summer-root-run-a": [32, 63],
+    "scenery-summer-root-run-b": [32, 63],
+    "scenery-summer-fern-bank": [32, 63],
+    "scenery-summer-fern-tall": [32, 63],
+    "scenery-summer-mushrooms-pale": [32, 63],
+    "scenery-summer-glowcaps": [32, 63],
+    "scenery-summer-glowcaps-lit": [32, 63],
+    "scenery-summer-spirit-stone": [32, 63],
+    "scenery-summer-spirit-stone-awake": [32, 63],
+    "scenery-summer-carved-stone-leaf": [32, 63],
+    "scenery-summer-carved-stone-slab": [32, 63],
+    "scenery-summer-pool-root": [32, 63],
+    "scenery-summer-pool-stones": [32, 63],
+    "scenery-summer-moss-patch-a": [32, 63],
+    "scenery-summer-moss-patch-b": [32, 63],
+    "scenery-summer-leaf-litter-a": [32, 63]
   }
 }

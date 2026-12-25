@@ -52,7 +52,23 @@
     "scenery-fall-stone-bench",
     "scenery-fall-ivy-a",
     "scenery-fall-ivy-b",
-    "scenery-fall-water-lilies-a"
+    "scenery-fall-water-lilies-a",
+    "scenery-fall-root-run-a",
+    "scenery-fall-root-run-b",
+    "scenery-fall-fern-bank",
+    "scenery-fall-fern-tall",
+    "scenery-fall-mushrooms-pale",
+    "scenery-fall-glowcaps",
+    "scenery-fall-glowcaps-lit",
+    "scenery-fall-spirit-stone",
+    "scenery-fall-spirit-stone-awake",
+    "scenery-fall-carved-stone-leaf",
+    "scenery-fall-carved-stone-slab",
+    "scenery-fall-pool-root",
+    "scenery-fall-pool-stones",
+    "scenery-fall-moss-patch-a",
+    "scenery-fall-moss-patch-b",
+    "scenery-fall-leaf-litter-a"
   ],
   "anchors": {
     "scenery-fall-bush-a": [32, 63],
@@ -106,6 +122,22 @@
     "scenery-fall-stone-bench": [32, 63],
     "scenery-fall-ivy-a": [32, 63],
     "scenery-fall-ivy-b": [32, 63],
-    "scenery-fall-water-lilies-a": [32, 63]
+    "scenery-fall-water-lilies-a": [32, 63],
+    "scenery-fall-root-run-a": [32, 63],
+    "scenery-fall-root-run-b": [32, 63],
+    "scenery-fall-fern-bank": [32, 63],
+    "scenery-fall-fern-tall": [32, 63],
+    "scenery-fall-mushrooms-pale": [32, 63],
+    "scenery-fall-glowcaps": [32, 63],
+    "scenery-fall-glowcaps-lit": [32, 63],
+    "scenery-fall-spirit-stone": [32, 63],
+    "scenery-fall-spirit-stone-awake": [32, 63],
+    "scenery-fall-carved-stone-leaf": [32, 63],
+    "scenery-fall-carved-stone-slab": [32, 63],
+    "scenery-fall-pool-root": [32, 63],
+    "scenery-fall-pool-stones": [32, 63],
+    "scenery-fall-moss-patch-a": [32, 63],
+    "scenery-fall-moss-patch-b": [32, 63],
+    "scenery-fall-leaf-litter-a": [32, 63]
   }
 }

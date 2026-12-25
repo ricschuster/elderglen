@@ -1,0 +1,15 @@
+{
+  "cell": [176, 192],
+  "names": [
+    "scenery-fall-elder-spreading",
+    "scenery-fall-elder-silver",
+    "scenery-fall-elder-hollow",
+    "scenery-fall-fallen-giant"
+  ],
+  "anchors": {
+    "scenery-fall-elder-spreading": [88, 191],
+    "scenery-fall-elder-silver": [88, 191],
+    "scenery-fall-elder-hollow": [88, 191],
+    "scenery-fall-fallen-giant": [88, 191]
+  }
+}

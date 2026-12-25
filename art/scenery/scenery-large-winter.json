@@ -27,7 +27,8 @@
     "scenery-winter-willow",
     "scenery-winter-willow-small",
     "scenery-winter-ferry",
-    "scenery-winter-ferry-ruined"
+    "scenery-winter-ferry-ruined",
+    "scenery-winter-root-arch"
   ],
   "anchors": {
     "scenery-winter-giant-oak": [56, 127],
@@ -56,6 +57,7 @@
     "scenery-winter-willow": [56, 127],
     "scenery-winter-willow-small": [56, 127],
     "scenery-winter-ferry": [56, 127],
-    "scenery-winter-ferry-ruined": [56, 127]
+    "scenery-winter-ferry-ruined": [56, 127],
+    "scenery-winter-root-arch": [56, 127]
   }
 }

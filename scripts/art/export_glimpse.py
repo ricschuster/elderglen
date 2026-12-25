@@ -472,7 +472,9 @@ SCENERY = {
         # package A4: the Mountain, the Quarry and the Lake cove
         "heather-a", "heather-b", "alpine-flowers", "dry-shrub", "cut-blocks-small", "mine-cart",
         "rail-across", "rail-down", "rail-bend-down", "rail-bend-up", "rail-buffer",
-        "glint-stones-0", "glint-stones-1", "glint-stones-2", "water-lilies-b", "mooring-post"],
+        "glint-stones-0", "glint-stones-1", "glint-stones-2", "water-lilies-b", "mooring-post",
+        # package A3b: the Secret Woods
+        "root-run-c", "mushrooms-brown", "carved-stone-star", "leaf-litter-b"],
     "scenery-spring": [
         "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
         "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
@@ -484,7 +486,10 @@ SCENERY = {
         "cairn-shrine", "yard-bench", "cut-blocks-large", "stone-sledge", "carved-lintel",
         "tool-rack", "stone-stack", "timber-props", "spoil-heap", "pit-lantern",
         "pit-lantern-lit", "ladder", "cove-lantern", "cove-lantern-lit", "stone-bench", "ivy-a",
-        "ivy-b", "water-lilies-a"],
+        "ivy-b", "water-lilies-a", "root-run-a", "root-run-b", "fern-bank", "fern-tall",
+        "mushrooms-pale", "glowcaps", "glowcaps-lit", "spirit-stone", "spirit-stone-awake",
+        "carved-stone-leaf", "carved-stone-slab", "pool-root", "pool-stones", "moss-patch-a",
+        "moss-patch-b", "leaf-litter-a"],
     "scenery-large-spring": [
         "giant-oak",
         "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
@@ -492,8 +497,15 @@ SCENERY = {
         "stonebridge-left", "stonebridge-middle-a", "stonebridge-middle-b", "stonebridge-right",
         "plankbridge-ruined", "plankbridge", "plankbridge-front", "ravine-top", "ravine-middle",
         "ravine-bottom", "rock-stack", "bent-pine", "rockfall", "derrick", "willow",
-        "willow-small", "ferry", "ferry-ruined"],
+        "willow-small", "ferry", "ferry-ruined", "root-arch"],
+    # The elder trees have a sheet of their own, so that their size stays out of the others' cells.
+    "scenery-huge-spring": ["elder-spreading", "elder-silver", "elder-hollow", "fallen-giant"],
 }
+# The sun shafts: cream 0 to 4 in the source stand for these strengths of one warm white. One
+# sheet for all seasons.
+SHAFTS = ["sun-shafts-a", "sun-shafts-b"]
+LIGHT = (255, 244, 200)
+LIGHT_ALPHA = (22, 40, 58, 76, 150)
 SCENERY_ONLY = {"bluebells": ["spring"], "foxglove": ["spring", "summer", "fall"],
                 "dock-leaves": ["spring", "summer", "fall"], "alpine-flowers": ["spring", "summer"],
                 "water-lilies-a": ["spring", "summer", "fall"],
@@ -510,6 +522,22 @@ def scenery(pal):
             h, w = px.read_indexed(source(f"scenery/{n}.png")).shape
             items.append((f"scenery-spring-{n}", f"scenery/{n}.png", (w // 2, h - 1)))
         objects("scenery", sheet, items, pal)
+    if SEASON == "spring":
+        sun_shafts()
+
+
+def sun_shafts():
+    """The shafts of light as see through pictures (SHAFTS), anchored at their bottom centre."""
+    pics = [px.read_indexed(os.path.join(SRC, "scenery", n + ".png")) for n in SHAFTS]
+    cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
+    packed, offsets = pack(pics, cell)
+    rgba = np.zeros(packed.shape + (4,), np.uint8)
+    for step, alpha in enumerate(LIGHT_ALPHA):
+        rgba[packed == px.INDEX_OF[("cream", step)]] = LIGHT + (alpha,)
+    names = [f"scenery-light-{n}" for n in SHAFTS]
+    anchors = {n: [p.shape[1] // 2 + ox, p.shape[0] - 1 + oy]
+               for n, p, (ox, oy) in zip(names, pics, offsets)}
+    write("scenery", "scenery-light", rgba, cell, names, anchors)
 
 
 # The yard wall, the north fence and the hedgerows (step 11.3).

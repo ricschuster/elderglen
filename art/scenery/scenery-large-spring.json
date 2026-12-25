@@ -27,7 +27,8 @@
     "scenery-spring-willow",
     "scenery-spring-willow-small",
     "scenery-spring-ferry",
-    "scenery-spring-ferry-ruined"
+    "scenery-spring-ferry-ruined",
+    "scenery-spring-root-arch"
   ],
   "anchors": {
     "scenery-spring-giant-oak": [56, 127],
@@ -56,6 +57,7 @@
     "scenery-spring-willow": [56, 127],
     "scenery-spring-willow-small": [56, 127],
     "scenery-spring-ferry": [56, 127],
-    "scenery-spring-ferry-ruined": [56, 127]
+    "scenery-spring-ferry-ruined": [56, 127],
+    "scenery-spring-root-arch": [56, 127]
   }
 }

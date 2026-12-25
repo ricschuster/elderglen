@@ -52,7 +52,23 @@
     "scenery-spring-stone-bench",
     "scenery-spring-ivy-a",
     "scenery-spring-ivy-b",
-    "scenery-spring-water-lilies-a"
+    "scenery-spring-water-lilies-a",
+    "scenery-spring-root-run-a",
+    "scenery-spring-root-run-b",
+    "scenery-spring-fern-bank",
+    "scenery-spring-fern-tall",
+    "scenery-spring-mushrooms-pale",
+    "scenery-spring-glowcaps",
+    "scenery-spring-glowcaps-lit",
+    "scenery-spring-spirit-stone",
+    "scenery-spring-spirit-stone-awake",
+    "scenery-spring-carved-stone-leaf",
+    "scenery-spring-carved-stone-slab",
+    "scenery-spring-pool-root",
+    "scenery-spring-pool-stones",
+    "scenery-spring-moss-patch-a",
+    "scenery-spring-moss-patch-b",
+    "scenery-spring-leaf-litter-a"
   ],
   "anchors": {
     "scenery-spring-bush-a": [32, 63],
@@ -106,6 +122,22 @@
     "scenery-spring-stone-bench": [32, 63],
     "scenery-spring-ivy-a": [32, 63],
     "scenery-spring-ivy-b": [32, 63],
-    "scenery-spring-water-lilies-a": [32, 63]
+    "scenery-spring-water-lilies-a": [32, 63],
+    "scenery-spring-root-run-a": [32, 63],
+    "scenery-spring-root-run-b": [32, 63],
+    "scenery-spring-fern-bank": [32, 63],
+    "scenery-spring-fern-tall": [32, 63],
+    "scenery-spring-mushrooms-pale": [32, 63],
+    "scenery-spring-glowcaps": [32, 63],
+    "scenery-spring-glowcaps-lit": [32, 63],
+    "scenery-spring-spirit-stone": [32, 63],
+    "scenery-spring-spirit-stone-awake": [32, 63],
+    "scenery-spring-carved-stone-leaf": [32, 63],
+    "scenery-spring-carved-stone-slab": [32, 63],
+    "scenery-spring-pool-root": [32, 63],
+    "scenery-spring-pool-stones": [32, 63],
+    "scenery-spring-moss-patch-a": [32, 63],
+    "scenery-spring-moss-patch-b": [32, 63],
+    "scenery-spring-leaf-litter-a": [32, 63]
   }
 }
