@@ -141,10 +141,10 @@ export class TitleScene extends Phaser.Scene {
       const note = slotNote(info.note);
       if (note) second = note;
     }
-    this.add.text(60, second ? y - 10 : y, label, TEXT.body).setOrigin(0, 0.5);
+    this.add.text(60, second ? y - 11 : y, label, TEXT.body).setOrigin(0, 0.5);
     if (second)
       this.add
-        .text(60, y + 12, second, { ...TEXT.small, color: INK.gold })
+        .text(60, y + 9, second, { ...TEXT.small, color: INK.gold })
         .setOrigin(0, 0.5);
     if (info.status === "used")
       this.button(
