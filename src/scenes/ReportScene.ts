@@ -10,7 +10,7 @@ import { engagedReportLine } from "../core/courtship";
 import { currentSession, HostSession, playerNameOf } from "../net/session";
 import { STATE_KEY } from "./state";
 import { fullPanel } from "./panel";
-import { button, COLOR, TEXT, INK } from "./ui-kit";
+import { button, TEXT, INK } from "./ui-kit";
 import { itemIcon } from "./ui-items";
 import { Pager } from "./pager";
 
