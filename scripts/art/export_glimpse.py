@@ -459,6 +459,39 @@ def wildcliffs(pal):
         write("objects", sheet, px.to_rgba(packed, pal), cell, names, anchors)
 
 
+# The wild maps' fixed scenery (note 147, package A3a): art-source/scenery/<name>[-<season>].png,
+# listed with its sizes and seasons in src/core/scenery.ts. Three sheets by size, so that the
+# giant oak does not set every piece's cell. A name in SCENERY_ONLY is left out elsewhere.
+SCENERY = {
+    "scenery-small-spring": [
+        "bush-small-a", "bush-small-b", "bramble", "fern-small", "fern-medium", "grass-tuft",
+        "bluebells", "dock-leaves", "mushroom-log", "old-stump", "boulder-small", "camp-fire-out",
+        "camp-fire-0", "camp-fire-1", "camp-fire-2", "camp-fire-3", "camp-bench", "camp-pack",
+        "stepping-stone-a", "stepping-stone-b", "stepping-stone-c", "jetty-shore", "jetty-middle",
+        "jetty-end", "reeds-c", "shore-stone-a", "shore-stone-b"],
+    "scenery-spring": [
+        "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
+        "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
+        "toadstools-front", "camp-tent", "camp-kettle", "signpost", "footbridge", "reeds-a",
+        "reeds-b", "bulrushes", "sunk-log"],
+    "scenery-large-spring": ["giant-oak"],
+}
+SCENERY_ONLY = {"bluebells": ["spring"], "foxglove": ["spring", "summer", "fall"],
+                "dock-leaves": ["spring", "summer", "fall"]}
+
+
+def scenery(pal):
+    """The scenery sheets of one season, each picture anchored at its bottom centre."""
+    for sheet, names in SCENERY.items():
+        items = []
+        for n in names:
+            if SEASON not in SCENERY_ONLY.get(n, [SEASON]):
+                continue
+            h, w = px.read_indexed(source(f"scenery/{n}.png")).shape
+            items.append((f"scenery-spring-{n}", f"scenery/{n}.png", (w // 2, h - 1)))
+        objects("scenery", sheet, items, pal)
+
+
 # The yard wall, the north fence and the hedgerows (step 11.3).
 BOUNDARY = [
     ("boundary-spring-wall-a", "objects/drystone-wall.png"),
@@ -1357,6 +1390,7 @@ def export(pal):
         cliff.append((key, src, (w // 2, h - 1)))
     objects("objects", "cliff-spring", cliff, pal)
     wildcliffs(pal)
+    scenery(pal)
     boundary = []
     for key, src in BOUNDARY:
         h, w = px.read_indexed(source(src)).shape
