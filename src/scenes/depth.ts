@@ -27,3 +27,19 @@ export const sortDepth = (footY: number): number => DEPTH.sorted + footY / 8;
 /** The depth of something standing on tile row `y` (16 px tiles), a little behind a figure on the same row. */
 export const tileDepth = (y: number, tileSize = 16): number =>
   sortDepth((y + 1) * tileSize - 4);
+
+/**
+ * Draw a standing picture `lift` pixels above its position (note 146 G14, the bridge decks).
+ * Position, and so depth and camera, stay on the ground. `originY` is its unlifted origin.
+ */
+export function liftFigure(
+  image: {
+    height: number;
+    originX: number;
+    setOrigin(x: number, y: number): unknown;
+  },
+  originY: number,
+  lift: number,
+): void {
+  image.setOrigin(image.originX, originY + lift / image.height);
+}

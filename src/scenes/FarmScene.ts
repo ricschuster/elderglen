@@ -1,3 +1,4 @@
+import { deckLift } from "../core/decklift";
 import { furnitureFrame } from "../core/furnitureart";
 import { feastGive, lanternOn } from "../core/feastexchange";
 import { playFeastReveal } from "./farm-feast-reveal";
@@ -156,7 +157,7 @@ import {
   playerBody,
 } from "./art-body";
 import { bodyFrame } from "../core/body";
-import { DEPTH, sortDepth } from "./depth";
+import { DEPTH, sortDepth, liftFigure } from "./depth";
 import { FollowShadow } from "./shadows";
 import type { PoseMemory } from "../core/creature-pose";
 import {
@@ -1063,8 +1064,12 @@ export class FarmScene extends Phaser.Scene {
       this.previewPic,
     );
     this.remote = this.net
-      ? new RemotePlayerLayer(this, this.net, this.mapId, (o) =>
-          this.uiCamera.ignore(o),
+      ? new RemotePlayerLayer(
+          this,
+          this.net,
+          this.mapId,
+          (o) => this.uiCamera.ignore(o),
+          () => this.map,
         )
       : undefined;
     if (this.net instanceof GuestSession) {
@@ -1619,6 +1624,10 @@ export class FarmScene extends Phaser.Scene {
       .setVisible(riding)
       .setPosition(this.pos.x, this.pos.y)
       .setDepth(depth);
+    const lift = deckLift(this.map, this.pos.x, this.pos.y);
+    liftFigure(this.steed, 1, lift);
+    liftFigure(this.player, PLAYER_ORIGIN_Y, lift);
+    liftFigure(this.hat, PLAYER_ORIGIN_Y, lift);
     const moved =
       Math.hypot(this.pos.x - before.x, this.pos.y - before.y) > 0.01;
     this.walkMs = moved ? this.walkMs + dt * 1000 : 0;
@@ -1632,7 +1641,11 @@ export class FarmScene extends Phaser.Scene {
       )
       .setDepth(depth);
     this.hat.setDepth(depth);
-    this.playerShadow?.place(this.pos.x, this.pos.y, this.player.visible);
+    this.playerShadow?.place(
+      this.pos.x,
+      this.pos.y - lift,
+      this.player.visible,
+    );
     this.canopies.update(this.pos.x, this.pos.y, ts);
     this.woodCanopies.update(this.pos.x, this.pos.y, ts);
     this.touchUpdate(v);
@@ -1649,7 +1662,11 @@ export class FarmScene extends Phaser.Scene {
     const mark = this.tapMark;
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
     const front = this.tapMark ?? this.aimTile();
-    this.target.setPosition(front.x * ts, front.y * ts);
+    this.target.setPosition(
+      front.x * ts,
+      front.y * ts -
+        deckLift(this.map, (front.x + 0.5) * ts, (front.y + 0.5) * ts),
+    );
     this.showFootprint(front);
     // Red when the mouse points at a tile that can never be used (note 46),
     // or a tap found no route (note 27).
@@ -2124,8 +2141,7 @@ export class FarmScene extends Phaser.Scene {
     this.mouseAim = true;
     const ts = this.map.tileSize;
     const p = this.input.activePointer;
-    const w = this.cameras.main.getWorldPoint(p.x, p.y);
-    const cursor = { x: Math.floor(w.x / ts), y: Math.floor(w.y / ts) };
+    const cursor = tileAtPointer(this, p);
     this.facing = aimAt(
       tileOf(this.pos, PLAYER, ts),
       cursor,
@@ -2147,8 +2163,7 @@ export class FarmScene extends Phaser.Scene {
     const ts = this.map.tileSize;
     if (!this.mouseAim) return facingTile(this.pos, PLAYER, this.facing, ts);
     const p = this.input.activePointer;
-    const w = this.cameras.main.getWorldPoint(p.x, p.y);
-    const cursor = { x: Math.floor(w.x / ts), y: Math.floor(w.y / ts) };
+    const cursor = tileAtPointer(this, p);
     const here = tileOf(this.pos, PLAYER, ts);
     // The hoe, can and seeds work the tile the farmer stands on when the cursor is on it.
     if (cursor.x === here.x && cursor.y === here.y && this.heldSoilTool())

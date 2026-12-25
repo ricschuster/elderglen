@@ -1,3 +1,4 @@
+import { deckLift } from "../core/decklift";
 import type Phaser from "phaser";
 import walkerData from "../content/walkers.json";
 import { hallRestored } from "../core/bundles";
@@ -11,7 +12,7 @@ import { TILES_PER_MINUTE } from "../core/walkers";
 import { bodyFrame, type BodyDir } from "../core/body";
 import { PLAYER_ORIGIN_Y } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
-import { sortDepth } from "./depth";
+import { sortDepth, liftFigure } from "./depth";
 import { lyingDepth } from "./room-pieces-draw";
 import { FollowShadow } from "./shadows";
 import { DEV_SPEED, PLAYER, TICK_MINUTES, TICK_MS } from "./farm-consts";
@@ -209,6 +210,7 @@ export function syncVillagers(
       s.box.setFrame(VILLAGER_IDLE_FRAME);
       s.box.setPosition(px, py - s.box.width / 2);
       s.tag.setPosition(px, py - 13);
+      liftFigure(s.box, 0.5, 0);
       continue;
     }
     animate(s, v, dt);
@@ -226,18 +228,31 @@ export function syncVillagers(
         duration: 600,
         onUpdate: () => {
           sprite.box.setDepth(sortDepth(sprite.box.y));
-          sprite.tag.setPosition(sprite.box.x, sprite.box.y - 13);
+          sprite.tag.setPosition(
+            sprite.box.x,
+            sprite.box.y - 13 - lifted(sprite),
+          );
         },
       });
     } else {
       s.box.setPosition(px, py).setDepth(sortDepth(py));
-      s.tag.setPosition(px, py - 13);
+      s.tag.setPosition(px, py - 13 - deckLift(farm.map, px, py));
     }
   }
   // The shadows follow the figures, whether they were placed, tweened or lying down.
-  for (const s of farm.villagerSprites.values())
-    s.shadow?.place(s.box.x, s.box.y, s.box.angle === 0 && s.box.visible);
+  // On an arch bridge the figure is drawn up onto the deck (note 146 G14).
+  for (const s of farm.villagerSprites.values()) {
+    const standing = s.box.angle === 0;
+    const lift = standing ? deckLift(farm.map, s.box.x, s.box.y) : 0;
+    if (standing) liftFigure(s.box, PLAYER_ORIGIN_Y, lift);
+    s.shadow?.place(s.box.x, s.box.y - lift, standing && s.box.visible);
+  }
   placeVillagerTags(farm);
+}
+
+/** How far a villager's picture is drawn above its feet. */
+function lifted(s: { box: Phaser.GameObjects.Image }): number {
+  return (s.box.originY - PLAYER_ORIGIN_Y) * s.box.height;
 }
 
 /**
@@ -269,7 +284,7 @@ export function placeVillagerTags(farm: FarmScene): void {
   }));
   const base = settled.map(([, s]) => ({
     x: s.box.x,
-    y: s.box.y - 13,
+    y: s.box.y - 13 - lifted(s),
     text: s.tag.text,
   }));
   const off = stackOffsets([...fixed, ...base]).slice(fixed.length);
