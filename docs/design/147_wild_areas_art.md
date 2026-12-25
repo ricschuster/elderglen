@@ -52,7 +52,8 @@ Valley will enjoy it.
 | A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
-| A6 | Festival props, hedge, green | |
+| A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, not yet on the map |
+| A6b | Beach lamps, hedge and green | |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
@@ -72,10 +73,15 @@ Up to three agents share this folder and branch, so:
 
 ## Coordinator's state (2026-12-25, afternoon)
 
-- **Running:** M1 follow-up (birch grove off the fair ground and irregular, calmer cliff lines, jetty path), E4 (speed and surf
-  committed; now the main roads as smooth earth with trodden snow in winter), A6a (Seedswap Fair and Frostday art with the ice).
-  If a session ends, look at `git status` for their unfinished files and give each package to a new agent.
-- **Before the Forest pull request:** those three; then the ice and festival props wired into the renderer and `forest.json`;
+- **Running:** E4 (roads, burrow shadow, final speed numbers; its `wildroad.ts` and `art-*.ts` changes are not committed yet),
+  A6a (Seedswap Fair and Frostday art with the ice), and M2 (Mountain) in its own worktree
+  `.claude/worktrees/wild-mountain`, branch `feat/wild-mountain`, dev server port 5174. M1 is done, second pass included.
+  If a session ends, look at `git status` in both folders for unfinished files and give each package to a new agent.
+- **Later areas:** one worktree and branch each, so that every area gets its own pull request; merge `main` in after the
+  Forest is merged.
+- **Forest pictures:** `m1-fall`, `m1-winter` and `m1-night` show the first layout; retake them. Run the Seedswap Fair playtest
+  again on settled code (it failed twice with script errors while others edited, then passed).
+- **Before the Forest pull request:** E4 and A6a; then the ice and festival props wired into the renderer and `forest.json`;
   speed measured again (first visit was 3.1 s, before the art 0.3 s); Hearthwell's festival days compared with `main` (their
   collision layers are no longer drawn); an independent reviewer; the full suite, the build and the playtests.
 - **Next, in order:** A6b (Beach lamps, green, hedge maze); then the maps M2 on, F1 and R. `marsh-alder` (A5) is weak: redraw it or
@@ -234,3 +240,20 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Sources:** `art-source/scenery/`; the PNGs are the source, the seeds and `scenery-a5-shape-pass.py` are frozen.
 - **Review images:** `art-source/build/review/wild/a5-*.png`, from `scripts/art/mock_shore.py`.
 - **Left:** the markers on the map (M4), and `dock-lantern-lit` in `SCENERY_LIGHTS` with the swap at dusk.
+
+### A6a: the Forest's festivals (2026-12-25)
+
+- **Pieces:** 32 more in `src/core/scenery.ts`, whose head comment says how the sets go together. Spring: seed stall, two swap
+  tables, sacks, crates, baskets, flower tub, handcart, signboard, the withy arch. Winter: festival counter, prize table, rope rail,
+  brazier (dark, lit), two sledges, fish scale, snow lantern (dark, lit), two snowmen, ice carving, two fishing holes, angler's seat.
+  Bunting and its post are in all seasons, with winter colours of their own.
+- **Reused:** `camp-bench` for the benches, `cove-lantern` for tall lamps.
+- **The four blocks on the lake's east shore are snowmen** (note 82), not a barrier. The rope rail is new dressing.
+- **Frozen lake,** winter only: `ground-ice-winter-fill` (256 by 192, repeats both ways), `ground-iceshore-winter-edge` (a strip laid
+  out like `ground-shore-*`: row 8 is the first pixel of ice, rows 0 to 7 are land) and 12 stamps `ground-ice-detail-winter-*`.
+- **Order:** the field inside the smoothed outline, from map pixel (0, 0); stamps, whole and clear of the edge; the strip by distance
+  and place along the shore; then the holes as flat scenery. No pond bank, `pondIce` shelf or lily pads on that day. `lay_ice` in
+  the mock is the reference.
+- **Review images:** `art-source/build/review/wild/a6a-*.png`, from `scripts/art/mock_festivals.py`.
+- **Left:** the markers on the map, the ice in the ground painter, and the lights of `brazier` and `snow-lantern`. The rope rail has no
+  piece that runs up the picture.
