@@ -55,13 +55,13 @@ export const WIND = {
  * A tree's crown (note 146 G9): it leans 1 px and comes back, slowly, each tree in its
  * own time, the top first and the middle `lagMs` later and back `lagMs` sooner. Each
  * `slotMs` a tree leans once with `odds`; `mid` is the share of leans the middle joins.
- * A passing gust leans every tree it reaches, its way. Rain and storm are livelier.
+ * A passing gust leans `gust` of the trees it reaches, its way. Rain and storm are livelier.
  * Placeholder numbers.
  */
 export const CROWN = {
-  calm: { slotMs: 10000, odds: 0.45, mid: 0.4 },
-  rain: { slotMs: 7500, odds: 0.75, mid: 0.8 },
-  storm: { slotMs: 6000, odds: 0.9, mid: 1 },
+  calm: { slotMs: 12000, odds: 0.3, mid: 0.4, gust: 0.5 },
+  rain: { slotMs: 8500, odds: 0.55, mid: 0.8, gust: 0.7 },
+  storm: { slotMs: 6500, odds: 0.8, mid: 1, gust: 0.9 },
   leanMs: [3000, 4800] as const,
   lagMs: 600,
   /** A tree's own delay after a gust reaches it, up to this. */
@@ -171,7 +171,7 @@ export class WindField {
     const [lo, hi] = CROWN.leanMs;
     return {
       start: reach + hash01(this.seed, x, y, 71 + (n % 97)) * CROWN.gustLagMs,
-      ms: lo + (hi - lo) * 0.5 * hash01(this.seed, x, y, 72),
+      ms: lo + (hi - lo) * 0.25 * hash01(this.seed, x, y, 72),
       dir: g.dir,
       mid: true,
     };
@@ -182,17 +182,18 @@ export class WindField {
    * weather: a gust's lean, else the tree's own now and then, else still.
    */
   crown(t: number, x: number, y: number, weather: string = "sunny"): CrownLean {
-    const k = Math.floor(t / this.cycle);
-    for (const n of [k, k - 1]) {
-      const lean = leanAt(this.gustLean(n, x, y), t);
-      if (lean) return lean;
-    }
     const air =
       weather === "stormy"
         ? CROWN.storm
         : weather === "rainy"
           ? CROWN.rain
           : CROWN.calm;
+    const k = Math.floor(t / this.cycle);
+    for (const n of [k, k - 1]) {
+      if (hash01(this.seed, x, y, 173 + (n % 97)) >= air.gust) continue;
+      const lean = leanAt(this.gustLean(n, x, y), t);
+      if (lean) return lean;
+    }
     const phase = hash01(this.seed, x, y, 73) * air.slotMs;
     const slot = Math.floor((t + phase) / air.slotMs);
     const h = (i: number) => hash01(this.seed ^ Math.imul(x, 8191), y, slot, i);

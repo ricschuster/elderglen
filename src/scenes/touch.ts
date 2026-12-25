@@ -156,6 +156,8 @@ interface Entry {
   bands: Phaser.GameObjects.Image[];
   /** The rows each band copy draws now, and its offset. */
   layout: Band[];
+  /** Split for a lean in the wind, not a shake. */
+  leaning?: boolean;
   /** The pose drawn now, while split: the pieces are laid out only when it changes. */
   pose?: string;
 }
@@ -303,7 +305,10 @@ export class TouchMotion {
         this.restKey(key, changed);
         continue;
       }
-      if (!e.bend) this.split(e, key);
+      // A shake draws a grown tree from its two pictures, a lean from the one.
+      const leaning = mid !== undefined;
+      if (e.bend && e.leaning !== leaning) this.rest(e);
+      if (!e.bend) this.split(e, key, leaning);
       const pose = `${dx},${mid ?? "bend"}`;
       if (e.pose !== pose) {
         const { top, bottom } = e.bend!;
@@ -356,21 +361,26 @@ export class TouchMotion {
    * Start drawing the sprite in pieces (note 119 step 12.19). A grown tree with its two
    * pictures in the sheets draws its trunk picture whole and its crown in bands over it;
    * any other sprite draws its own picture cropped to the rows under the bend, and its
-   * rows above in bands.
+   * rows above in bands. A lean in the wind (`leaning`) takes the second way for every
+   * tree, so a leaning tree costs one more picture to draw, over the crown's rows.
    */
-  private split(e: Entry, key: string): void {
+  private split(e: Entry, key: string, leaning: boolean): void {
+    e.leaning = leaning;
     const { image } = e;
     const rest = image.texture.key;
     const textures = image.scene.textures;
     const parts = treePartKeys(rest);
     let bend: Bend;
-    if (
+    const two =
       e.kind === "tree" &&
       textures.exists(parts.trunk) &&
-      textures.exists(parts.crown)
-    ) {
+      textures.exists(parts.crown);
+    const crownRows = () => {
       const crown = textures.get(parts.crown);
-      const [top, last] = paintedRows(crown, crown.get());
+      return paintedRows(crown, crown.get());
+    };
+    if (two && !leaning) {
+      const [top, last] = crownRows();
       bend = {
         rest,
         still: parts.trunk,
@@ -382,19 +392,25 @@ export class TouchMotion {
       image.setTexture(parts.trunk);
     } else {
       const h = image.frame.height;
-      const [top] = paintedRows(image.texture, image.frame);
+      let [top] = paintedRows(image.texture, image.frame);
       const { row, hung } = e.opts;
       const picture = hung?.length ? hungKey(image, hung) : rest;
       if (picture !== rest) {
         image.setTexture(picture);
         for (const p of hung!) p.setVisible(false);
       }
+      let bottom = Math.min((row ?? splitRow(e.kind, h, top)) + 1, h);
+      if (two) {
+        const [first, last] = crownRows();
+        top = first;
+        bottom = last + 1;
+      }
       bend = {
         rest,
         still: picture,
         moving: picture,
         top,
-        bottom: Math.min((row ?? splitRow(e.kind, h, top)) + 1, h),
+        bottom,
         parts: false,
       };
     }
