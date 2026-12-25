@@ -251,6 +251,8 @@ export interface UiSlot {
   setVisible(on: boolean): void;
   /** Empty, selected (gold ring) or hover (pale ring); a pointer over the slot also shows hover. */
   set(state: SlotState): void;
+  /** Remove the slot (for grids that redraw). */
+  destroy(): void;
 }
 
 /** A 16 pixel item slot (64 units at the default 4 units per pixel). */
@@ -296,6 +298,10 @@ export function slot(
     setVisible(on) {
       img.setVisible(on);
       area.setVisible(on);
+    },
+    destroy() {
+      img.destroy();
+      area.destroy();
     },
   };
 }
