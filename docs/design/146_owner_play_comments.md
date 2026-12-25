@@ -106,4 +106,11 @@ section 1, S1 to S6 are section 2. The tablet was not checked.
 
 | Comment | State |
 | --- | --- |
-| all | open |
+| G1 | built, in the first pull request; the owner still has to judge the sounds by ear |
+| G10, G13, G15, G20, G21, G22, G23 | built, in the first pull request; touch not tried |
+| G11, G12, G16, G18, G24, G26 | built, in the first pull request; touch and old saves not tried |
+| G5, S4 | answered; the checklist lines are reworded |
+| S1, S2 | worked in the owner's play, nothing to do |
+| S6 | the owner has not checked the tablet yet |
+| G3 (menu frame), G14, G19 | in work |
+| all others | open |
