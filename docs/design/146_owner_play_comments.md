@@ -61,3 +61,49 @@ section 1, S1 to S6 are section 2. The tablet was not checked.
 5. "Controls for this device" and details should get its own sub-menu that shows once 'Controls for this device' is
    selected.
 6. I did not check things on the tablet.
+
+## Owner rulings (2026-12-25)
+
+1. **Sounds (G1):** replace the scripted effects, the ambience and the six scripted music tracks with real recordings under
+   CC0 or CC-BY. The downloaded music stays.
+2. **UI look (G3, G8):** keep the old book of oak and vellum (note 124), redrawn finer: a calm thin rim, icon tabs, better
+   spacing, a smaller clock panel, item icons everywhere.
+3. **Messages (G7):** split by kind. What stops you, or is to be read, opens the dialogue box. Small news slides in at the
+   bottom left with an icon.
+4. **House glass (G25):** the glass opens a small menu: tomorrow's weather, the day's luck, a tip on some days, and a weekly
+   recipe from a villager, learned by reading it.
+5. **Aldreth (G15):** she stays "Lane" until the ending. Every place that shows "Aldreth" too early is a bug.
+6. **Farm litter (G20):** wood and stones block the farmer. Weeds stay walkable.
+7. **Saves (S3):** a full save manager: cards, files, copy, delete with a check, automatic backups to restore.
+8. **Working:** four to six pull requests, auto-merge on, playtests by day, one browser at a time, up to three sub-agents.
+
+## Design calls (Claude)
+
+- **G2 tool use:** the farmer swings the tool in hand on all four sides (hoe, axe, pickaxe, can, scythe, weapon, rod), a few
+  frames each, in step with the moment of the hit. Drawn from the approved walk cells. No rule or speed changes.
+- **G4, G17, G29 icons:** one shared "item row" and "item cell" in the UI kit, used by crafting, cooking, shops, the bin, the
+  morning report, collections, the guide and the debug menu. Crafting becomes a grid of icons with a detail panel.
+- **G6 rooms:** a gated room gets a drawn closed door. It opens when the friendship rule lets the player in.
+- **G9 sway:** #1183. The trunk stands still, the crown moves by whole pixels, little and slowly, each tree in its own time;
+  if that cannot look natural, trees stand still and only loose leaves move.
+- **G10 backpack:** a pack on show on its own spot in the general store. Using it offers the next size and its price; once
+  both are bought it is gone. The row leaves the shop list.
+- **G11, G12 houses:** a building blocks only its ground footprint, so there is a walkable strip behind it, hidden by the roof.
+  It fades only when the picture really covers the farmer's body.
+- **G13 social:** words follow hearts, from "Acquaintance" up to "Close friend"; only friendship earned says "Friend".
+- **G14 bridges:** the farmer's feet follow the drawn deck; if an arch cannot be made to read, it is drawn flatter.
+- **G19 drops:** goods from trees, stumps, rocks and litter burst out, land, and fly to a farmer who is near and has room.
+  What is not taken stays under the rules of `src/core/ground.ts`.
+- **G21 rows:** Tab goes to the next pack row and Shift with Tab to the one before; a click on a small row button beside the
+  toolbar does the same. Number keys and the wheel pick the slot. A player's own key bindings are kept.
+- **G26 cave:** open and empty from day 1. The later choice fills it as now.
+- **G30 debug menu:** search box, icons, tools and their levels, and whatever else a tester needs.
+- **G32 pack page:** the farmer drawn in the middle, with slots round it for hat, shirt, trousers, boots and two rings.
+- **S5:** "Controls for this device" is one row that opens its own page.
+- **G5 and S4** were unclear lines in the play checklist. They are reworded.
+
+## Status
+
+| Comment | State |
+| --- | --- |
+| all | open |

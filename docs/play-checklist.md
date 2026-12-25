@@ -15,7 +15,8 @@ stays in `docs/handoffs/PLAYCHECKS.md`.
 - Ship a crop in the bin and sleep. Expect the summary, then the money. `[bin]`
 - Stay out until 2 am. Expect to pass out and to wake in bed. `[late]`
 - Talk to five people in Hearthwell. Expect five voices that you could tell apart. `[-]`
-- Hold a finger on a chest, then drag its list. Expect the tip, then a smooth scroll. `[-]`
+- On a tablet only: open a chest and hold a finger on an item in it. Expect a box that names the item. Then drag the list up
+  and down. Expect it to follow your finger. `[-]`
 
 ## 2. Saves and controls (`new-game`, `late-game-100`)
 
@@ -25,7 +26,8 @@ stays in `docs/handoffs/PLAYCHECKS.md`.
 - On the tablet, sleep one night at day 100. Expect no long wait. `late-game-100` `[-]`
 - On the tablet, try all nine control schemes in Options for a minute each, with a tool and with a weapon. Expect to like at
   least one. `[tap]` and `[touch]` play a part of them. Compare with Stardew if you can (SC-188 is the one check still open).
-- On the desktop, play ten minutes with the mouse, then with keys. Expect no wrong tile. `[mouse]` `[controls]`
+- On the desktop, walk with the keys and use tools with the mouse for ten minutes, then play with keys alone. Expect no
+  wrong tile. `[mouse]` `[controls]`
 
 ## 3. Fishing and ponds
 
