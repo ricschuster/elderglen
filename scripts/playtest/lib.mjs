@@ -182,6 +182,30 @@ export async function waitTitle(p) {
   await sleepMs(500);
 }
 
+/** Click a button by its words (the nth from the top), wherever the screen has put it now. */
+export async function clickText(p, words, nth = 0) {
+  const at = await p.evaluate(
+    ([words, nth]) => {
+      const hits = window.__game.scene.getScenes(true).flatMap((sc) => {
+        const c = sc.cameras.main;
+        return sc.children.list
+          .filter((o) => o.type === "Text" && o.visible && o.text === words)
+          .map((o) => {
+            const m = o.getCenter();
+            return {
+              x: c.x + c.width / 2 + (m.x - c.scrollX - c.width / 2) * c.zoom,
+              y: c.y + c.height / 2 + (m.y - c.scrollY - c.height / 2) * c.zoom,
+            };
+          });
+      });
+      return hits.sort((a, b) => a.y - b.y)[nth];
+    },
+    [words, nth],
+  );
+  if (!at) throw new Error(`no "${words}" on the screen`);
+  await p.mouse.click(at.x, at.y);
+}
+
 /**
  * Wait for the dev hooks and the farm scene: a cold load (the first page of a new server, a reload, a restart
  * from the title) takes far longer than any fixed sleep.
@@ -313,6 +337,22 @@ export async function launch({
   const stage = stageArg();
   if (stage) await toStage(p, stage);
   return { b, p, errs };
+}
+
+/**
+ * The farm's last line (news or box, note 146 G7). Closes the dialogue box if it is up, so the
+ * script can walk on.
+ */
+export async function said(p) {
+  await sleepMs(200);
+  const line = await p.evaluate(
+    () => window.__game.scene.getScene("farm").message ?? "",
+  );
+  if (await p.evaluate(() => window.__game.scene.isActive("dialogue"))) {
+    await p.keyboard.press("Escape");
+    await sleepMs(300);
+  }
+  return line;
 }
 
 export class Bot {

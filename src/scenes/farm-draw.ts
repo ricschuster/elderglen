@@ -1,3 +1,5 @@
+import { pileNudge } from "./drops";
+import type { Pile } from "../core/ground";
 import { hasGlimpseArt } from "../core/artseason";
 import { INSCRIPTIONS } from "../core/lore";
 import {
@@ -1123,6 +1125,7 @@ export function drawSoil(
       if (sway)
         touch?.register(`f:${tileKey(t.x, t.y)}`, tree, sway.kind, {
           row: sway.row,
+          crown: true,
           hung,
         });
       if (stage < 3) {
@@ -1195,17 +1198,29 @@ export function drawGardenPots(
   }
 }
 
+/** Goods lying still; a pile still in the air is drawn by `GroundDrops`. */
+function drawPiles(
+  farm: FarmScene,
+  put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
+  piles: readonly Pile[],
+): void {
+  for (const p of piles) {
+    const key = iconKey(p.id);
+    if (!key || farm.drops.airborne(p)) continue;
+    const image = put(p.x, p.y, key);
+    const n = pileNudge(piles, p);
+    image.x += n.x;
+    image.y += n.y;
+  }
+}
+
 /** What stands and lies outdoors: forage, weeds, twigs, machines, trees and goods on the ground. */
 export function drawWorld(
   farm: FarmScene,
   put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
 ): void {
   // Goods left on a mine floor lie in that floor's own ground.
-  if (farm.floorState)
-    for (const p of farm.floorState.ground.each()) {
-      const key = iconKey(p.id);
-      if (key) put(p.x, p.y, key);
-    }
+  if (farm.floorState) drawPiles(farm, put, farm.floorState.ground.each());
   if (!farm.outdoorWorld) return;
   for (const { x, y, id } of farm.state.forage.each()) put(x, y, forageKey(id));
   for (const s of farm.state.spots.each())
@@ -1292,7 +1307,9 @@ export function drawWorld(
       // a bush, taller than the figures, fades over the player like a grown tree.
       const image = put(t.x, t.y, young);
       if (t.stage > SEED_STAGE)
-        touch?.register(`t:${tileKey(t.x, t.y)}`, image, "bush");
+        touch?.register(`t:${tileKey(t.x, t.y)}`, image, "bush", {
+          crown: true,
+        });
       const foot =
         shadows && t.stage >= SAPLING_STAGE
           ? shadow(
@@ -1316,6 +1333,7 @@ export function drawWorld(
           `t:${tileKey(t.x, t.y)}`,
           image,
           t.stage < MATURE_STAGE ? "bush" : "tree",
+          { crown: true },
         );
       if (shadows && (t.stump || t.large))
         shadow((t.x + 0.5) * ts, (t.y + 1) * ts - STUMP_BASE_UP, "stump");
@@ -1351,10 +1369,7 @@ export function drawWorld(
         objectShadow(farm, logLookKey(wood), (b.x + 1) * ts, (b.y + 2) * ts);
       }
   }
-  for (const p of farm.state.ground.each()) {
-    const key = iconKey(p.id);
-    if (key) put(p.x, p.y, key);
-  }
+  drawPiles(farm, put, farm.state.ground.each());
   drawBunting(farm);
 }
 

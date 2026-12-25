@@ -693,20 +693,43 @@ else {
         .bin.each()
         .reduce((n, l) => n + l.count, 0),
     );
-  const rowOf = async (name) =>
-    (await targets("bin")).find((t) => t.label.startsWith(name));
-  const sapRow = await rowOf("Sap");
-  const sap = Number(sapRow.label.split("x")[1]);
-  await tap(sapRow.cx, sapRow.cy, 250);
-  if ((await binCount()) !== sap)
-    finding(`tapping a stack shipped ${await binCount()}, wanted all ${sap}`);
-  const parRow = (await targets("bin")).filter((t) => t.label === "Ship some");
-  await tap(parRow[parRow.length - 1].cx, parRow[parRow.length - 1].cy, 250);
+  // The cell of a kind of goods in the backpack grid, by the scene's own list.
+  const packCells = () =>
+    p.evaluate(() => {
+      const sc = window.__game.scene.getScene("bin");
+      const i = sc.entries[0].findIndex((e) => e.item === "sap");
+      const parsnip = sc.entries[0].findIndex((e) => e.item === "parsnip");
+      return { sap: i, parsnip, count: sc.entries[0][i]?.count };
+    });
+  // The first cells drawn are the backpack grid, on the left.
+  const tapCell = async (index) => {
+    const at = await p.evaluate((i) => {
+      const sc = window.__game.scene.getScene("bin");
+      const m = sc.drawn.filter((c) => c.hit)[i].hit.getCenter();
+      const c = sc.cameras.main;
+      const css =
+        document.querySelector("canvas").getBoundingClientRect().width /
+        window.__game.scale.width;
+      return {
+        x: (c.x + c.width / 2 + (m.x - c.scrollX - c.width / 2) * c.zoom) * css,
+        y:
+          (c.y + c.height / 2 + (m.y - c.scrollY - c.height / 2) * c.zoom) *
+          css,
+      };
+    }, index);
+    await tap(at.x, at.y, 250);
+  };
+  const { sap, count } = await packCells();
+  await tapCell(sap);
+  if ((await binCount()) !== count)
+    finding(`tapping a stack shipped ${await binCount()}, wanted all ${count}`);
+  await tapLabel("bin", "Tap: all");
+  await tapCell((await packCells()).parsnip);
   await tapLabel("bin", "+");
   await tapLabel("bin", "+");
   await tapLabel("bin", "Ship");
   await sleepMs(200);
-  if ((await binCount()) < sap + 1)
+  if ((await binCount()) !== count + 3)
     finding(`the prompt by touch left ${await binCount()} in the bin`);
   else log("shipping bin by touch: tap a stack, prompt for part: done");
   await tapLabel("bin", "Close");

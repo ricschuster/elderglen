@@ -1,3 +1,4 @@
+import { luckyChance } from "./dayluck";
 import creatureData from "../content/creatures.json";
 import type { Inflicts } from "./effects";
 import { dangerCount, dangerDropChance, dangerHealth } from "./danger";
@@ -458,10 +459,14 @@ export function rollDrops(
   def: CreatureDef,
   random: () => number,
   dangerous = false,
+  /** The game day, for the day's luck on each chance. Without it the plain chances apply. */
+  day?: number,
 ): { id: string; count: number }[] {
   const out: { id: string; count: number }[] = [];
   for (const d of def.drops) {
-    if (random() >= dangerDropChance(d.chance, dangerous)) continue;
+    const base = dangerDropChance(d.chance, dangerous);
+    const chance = day === undefined ? base : luckyChance(base, "drop", day);
+    if (random() >= chance) continue;
     out.push({
       id: d.oneOf ? d.oneOf[Math.floor(random() * d.oneOf.length)]! : d.id,
       count: d.min + Math.floor(random() * (d.max - d.min + 1)),

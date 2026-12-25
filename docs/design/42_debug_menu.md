@@ -75,6 +75,37 @@ needs no change to the menu. The picker needs a way to list all items, so
 - Unlock-everything buttons (all bundles, all tool tiers). Add one per system
   when a playtest needs it, not before.
 
+## Layout: groups, search and tools (note 146 G29 and G30, 2026-12-25)
+
+The one long list is now a side list of groups with pictures: **Items, Tools, Farmer, World, Farm,
+People, Story, Mine, Art**. It reopens on the group last used. Tab or Page Down and Up change group,
+arrows move, 1 to 5 press a row's buttons, Esc steps back and then closes. It still opens only for
+the host. The tables and sections below describe what each tool does; where they say "a row", the
+row now stands in its group.
+
+- **Items:** an icon grid over every item (the name where there is no icon) with a detail panel:
+  Give 1, Give 10, Stack and a quality switch where the good has one. Typing searches every group by
+  name and id at once; Esc clears the search first. Shift and left or right, or the two arrows, filter
+  by group. On touch, tapping the search box raises the device keyboard.
+- **Tools:** each tool with its grade up and down (the smith's list; a tool at the smith comes
+  back), the can's water, a bigger pack (never smaller, as in play), rods and weapons to give and
+  take, and jumps to rings, boots and bait on the Items page. The scythe has no grades.
+- **Farmer:** money, energy, health, skills (+100 XP or one level; never lower).
+- **World:** next morning, hour, season, weather, Quick go, Go to.
+- **Farm:** ripen all crops, water all, clear weeds, twigs and rocks, wood and stone, house, buildings.
+- **People:** hearts per villager or all (above 8 a candidate gets the bouquet), meet all, reset the
+  day's talk and the gift limits, and watch a heart event (a replay, which changes nothing).
+- **Story:** stages, and finishing a hall bundle through the hand-in (no reward; a closed room refuses).
+- **Mine:** floors, the two mine jumps, and on a mine floor spawn a creature of its band beside you.
+- **Art:** the sheet keys and Glimpse art off.
+
+Code: `DebugScene.ts` (the side list), `debug-items.ts`, `debug-pages.ts`, `core/debug.ts` and
+`core/debugedit.ts`.
+
+Not in it, because each needs a rule or a patch key the game does not have: teaching every recipe
+(recipes are known only through their sources), starting a festival or a heart event for real (use
+the stages), setting world flags, lowering a skill or the pack size, a creature outside the mine.
+
 ## Time and Go to (added 2026-12-17)
 
 The owner asked for both on 2026-12-17; the first version had left them out.

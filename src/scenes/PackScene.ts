@@ -3,7 +3,6 @@ import { isDrag } from "../core/dragscroll";
 import { dateText } from "../core/calendar";
 import { farmTypeById } from "../core/farmtypes";
 import { itemById } from "../core/items";
-import { bootsById, ringById } from "../core/equipment";
 import {
   dropOnTrash,
   dropStack,
@@ -12,9 +11,11 @@ import {
   splitStack,
   takeOff,
   wearFromPack,
+  wearInSlot,
 } from "../core/packmenu";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
 import { itemTip } from "../core/itemtip";
+import { MAX_SLOTS } from "../core/inventory";
 import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
@@ -22,22 +23,18 @@ import { toolOfId } from "../core/toolitems";
 import type { GameState } from "../core/save";
 import { fitIcon } from "./icon-fit";
 import { iconKey, toolTierKey } from "./art";
-import { frame } from "./panel";
+import { frame, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import {
-  button,
-  inset,
-  slot,
-  TEXT,
-  type UiButton,
-  type UiSlot,
-} from "./ui-kit";
+import { WornPanel, type WornKey } from "./pack-worn";
+import { button, slot, TEXT, type UiButton, type UiSlot } from "./ui-kit";
 
 const COLS = 12;
 const CELL = 64;
 const GAP = 8;
 const LEFT = (960 - (COLS * (CELL + GAP) - GAP)) / 2;
-const TOP = 90;
+const TOP = 66;
+/** The top of the lower part, below three pack rows. */
+const LOW = TOP + 3 * (CELL + GAP) + 6;
 const TOOL_NAMES: Record<string, string> = {
   hoe: "Hoe",
   can: "Watering can",
@@ -75,12 +72,7 @@ export class PackScene extends Phaser.Scene {
   /** A mouse press on a stack, not yet a drag until the pointer moves a few pixels. */
   private press: { slot: number; x: number; y: number } | undefined;
   private dragging: number | undefined;
-  private worn: {
-    slot: number | "boots";
-    box: Phaser.GameObjects.Rectangle;
-    icon: Phaser.GameObjects.Image;
-    label: Phaser.GameObjects.Text;
-  }[] = [];
+  private worn!: WornPanel;
 
   constructor() {
     super("pack");
@@ -96,18 +88,11 @@ export class PackScene extends Phaser.Scene {
     this.press = undefined;
     this.dragging = undefined;
     this.cells = [];
-    this.worn = [];
   }
 
   create(): void {
     const { message } = frame(this, "Pack", () => undefined);
     this.note = message;
-    this.add.text(
-      LEFT,
-      56,
-      "The backpack. The tools are in it too: move them, but they cannot be trashed.",
-      TEXT.small,
-    );
     this.tooltip = new Tooltip(this);
     for (let i = 0; i < this.state.inventory.size; i++) {
       const x = LEFT + (i % COLS) * (CELL + GAP);
@@ -141,15 +126,19 @@ export class PackScene extends Phaser.Scene {
       this.cells.push({ slot: cell, icon, count, can });
     }
 
-    const rows = Math.ceil(this.state.inventory.size / COLS);
-    const panelY = TOP + rows * (CELL + GAP) + 12;
-    this.info = this.add.text(LEFT, panelY, "", {
+    this.info = this.add.text(276, LOW + 4, "", {
       ...TEXT.body,
-      lineSpacing: 6,
+      lineSpacing: 10,
     });
-    this.button(500, panelY, "Sort", () => this.sort());
-    this.splitBtn = this.button(604, panelY, "Split", () => this.toggleSplit());
-    this.trashBtn = this.button(708, panelY, "Trash", () => this.trash(), true);
+    this.button(492, LOW, "Sort", () => this.sort());
+    this.splitBtn = this.button(596, LOW, "Split", () => this.toggleSplit());
+    this.trashBtn = this.button(700, LOW, "Trash", () => this.trash(), true);
+    this.button(804, LOW, "Wear", () => this.wear());
+    this.button(804, LOW + 52, "Projects", () => this.leaveFor("journal"));
+    this.worn = new WornPanel(this, this.state, LEFT, LOW, {
+      tap: (k) => this.tapWorn(k),
+      say: (text) => (text ? this.note.setText(text) : this.refresh()),
+    });
     this.dragIcon = this.add
       .image(0, 0, "__DEFAULT")
       .setDisplaySize(54, 54)
@@ -158,19 +147,12 @@ export class PackScene extends Phaser.Scene {
       .setVisible(false);
     this.input.on("pointermove", (p: Phaser.Input.Pointer) => this.move(p));
     this.input.on("pointerup", (p: Phaser.Input.Pointer) => this.up(p));
-    this.button(812, panelY, "Wear", () => this.wear());
-    this.equipmentStrip(panelY + 88);
-    this.button(812, panelY + 52, "Projects", () => {
-      this.scene.stop("menu");
-      this.scene.launch("journal", { section: "projects" });
-    });
-    // Wrapped inside the frame; a single line ran to the right edge.
-    this.add.text(
-      LEFT,
-      410,
-      "Tap a stack, then a slot to move or swap, or drag it to a slot or Trash. Wear, Split and Sort are the buttons.   Esc or E: close   Page Up, Page Down: tabs",
-      { ...TEXT.small, wordWrap: { width: 960 - 2 * LEFT } },
+    hintLine(
+      this,
+      "Tap or drag a stack to a slot. Tap a worn thing to take it off.   Esc or E: close",
     );
+
+    this.lockedSlots();
 
     const kb = this.input.keyboard;
     kb?.on("keydown-LEFT", () => this.moveCursor(-1));
@@ -181,27 +163,24 @@ export class PackScene extends Phaser.Scene {
     this.refresh();
   }
 
-  /** Two ring slots and the boots under the backpack (note 37). Tap a worn one to take it off. */
-  private equipmentStrip(y: number): void {
-    this.add.text(LEFT, y, "Worn (tap to take off):", TEXT.body);
-    (["0", "1", "boots"] as const).forEach((k, n) => {
-      const slot = k === "boots" ? "boots" : Number(k);
-      const x = LEFT + 230 + n * 150;
-      inset(this, x, y - 6, 140, 40);
-      const box = this.add
-        .rectangle(x, y - 6, 140, 40, 0x000000, 0)
-        .setOrigin(0)
-        .setInteractive({ useHandCursor: true });
-      box.on("pointerdown", () => this.takeOffSlot(slot));
-      const icon = this.add
-        .image(x + 20, y + 14, "__DEFAULT")
-        .setDisplaySize(28, 28)
-        .setVisible(false);
-      const label = this.add
-        .text(x + 38, y + 14, "", TEXT.body)
-        .setOrigin(0, 0.5);
-      this.worn.push({ slot, box, icon, label });
-    });
+  /** The rows a bigger backpack would add, faded: they take no stack (note 146 G32). */
+  private lockedSlots(): void {
+    for (let i = this.state.inventory.size; i < MAX_SLOTS; i++) {
+      const { hit, img } = slot(
+        this,
+        LEFT + (i % COLS) * (CELL + GAP),
+        TOP + Math.floor(i / COLS) * (CELL + GAP),
+      );
+      img.setAlpha(0.4);
+      const say = () =>
+        this.note.setText("A bigger backpack is sold at the general store.");
+      hit.on("pointerover", say);
+      hit.on("pointerdown", say);
+      // A finger "leaves" as it lifts: keep the words up after a tap.
+      hit.on("pointerout", (p: Phaser.Input.Pointer) => {
+        if (!p.wasTouch) this.refresh();
+      });
+    }
   }
 
   private wear(): void {
@@ -225,10 +204,49 @@ export class PackScene extends Phaser.Scene {
     this.refresh();
   }
 
-  private takeOffSlot(slot: number | "boots"): void {
-    if (!takeOff(this.state.equipment, this.state.inventory, slot))
-      this.flash = "Nothing to take off, or the pack is full.";
+  /**
+   * A tap on a slot round the farmer. Rings and boots: the selected stack goes on,
+   * else what is worn comes off. Hats, shirts and trousers are not pack items, so
+   * their slots open the hat box, where they are worn (note 146 G32).
+   */
+  private tapWorn(k: WornKey): void {
+    if (k === "hat") return this.leaveFor("hats");
+    if (k === "shirt" || k === "pants") {
+      if (this.state.wardrobe.listPieces(k).length > 0)
+        return this.leaveFor("hats");
+      this.flash = `${k === "shirt" ? "Shirts" : "Trousers"} are made at the sewing machine.`;
+    } else if (this.selected !== undefined) {
+      this.wearInto(this.selected, k);
+    } else if (!takeOff(this.state.equipment, this.state.inventory, k))
+      this.flash = this.worn.wornId(k)
+        ? "The pack is full."
+        : "Tap a ring or boots in the pack, then this slot.";
     this.refresh();
+  }
+
+  /** Put the stack in pack slot `from` on in a ring or boots slot. */
+  private wearInto(from: number, k: WornKey): void {
+    const stack = this.state.inventory.slot(from);
+    if (!stack) return;
+    const r =
+      k === "boots" || typeof k === "number"
+        ? wearInSlot(this.state.equipment, this.state.inventory, stack.id, k)
+        : "none";
+    if (r === "none") this.flash = "That does not go there.";
+    else if (r === "full") this.flash = "The pack is full.";
+    else {
+      this.selected = undefined;
+      this.splitting = false;
+    }
+  }
+
+  /** Leave the menu for a screen of its own over the farm. */
+  private leaveFor(key: "hats" | "journal"): void {
+    this.scene.stop("menu");
+    this.scene.launch(
+      key,
+      key === "journal" ? { section: "projects" } : { from: "pack" },
+    );
   }
 
   private button(
@@ -290,6 +308,12 @@ export class PackScene extends Phaser.Scene {
     this.splitting = false;
     if (this.trashBtn.hit.getBounds().contains(p.worldX, p.worldY)) {
       this.trashSlotAt(from);
+      return;
+    }
+    const on = this.worn.at(p.worldX, p.worldY);
+    if (on !== undefined) {
+      this.wearInto(from, on);
+      this.refresh();
       return;
     }
     const to = this.cells.findIndex((c) =>
@@ -359,7 +383,7 @@ export class PackScene extends Phaser.Scene {
       const name = stack
         ? (itemById(splitQuality(stack.id).base)?.name ?? stack.id)
         : "this";
-      this.flash = `Destroy ${name}${stack && stack.count > 1 ? ` x${stack.count}` : ""}? Drop it on Trash again, or press Trash, to confirm. Tap another slot to keep it.`;
+      this.flash = `Destroy ${name}${stack && stack.count > 1 ? ` x${stack.count}` : ""}? Trash it again to confirm, or tap another slot to keep it.`;
       this.refresh();
       return;
     }
@@ -392,19 +416,19 @@ export class PackScene extends Phaser.Scene {
       const { x, y } = c.slot.hit;
       c.can.draw(x + 4, y + CELL - 8, CELL - 8, 4, frac);
     });
+    const { look, farmType } = this.state;
+    const farm = look.farmName
+      ? `${look.farmName} Farm`
+      : `Farm: ${farmTypeById(farmType).name}`;
     this.info.setText(
-      `Funds: ${this.state.money} gold\n${dateText(this.state.day.clock.day)}\nFarm: ${farmTypeById(this.state.farmType).name}`,
+      [
+        farm,
+        look.name,
+        `Funds: ${this.state.money} gold`,
+        dateText(this.state.day.clock.day),
+      ].filter(Boolean),
     );
-    const eq = this.state.equipment;
-    for (const w of this.worn) {
-      const id = w.slot === "boots" ? eq.wornBoots() : eq.worn()[w.slot];
-      const def = id ? (ringById(id) ?? bootsById(id)) : undefined;
-      const key = id ? iconKey(id) : undefined;
-      w.icon.setVisible(key !== undefined);
-      if (key) fitIcon(w.icon, key, 28);
-      const empty = w.slot === "boots" ? "Boots" : `Ring ${w.slot + 1}`;
-      w.label.setText(def?.name ?? empty).setAlpha(def ? 1 : 0.6);
-    }
+    this.worn.refresh();
     this.splitBtn.setLabel(this.splitting ? "Split: on" : "Split");
     const at = this.selected ?? this.cursor;
     const stack = inv.slot(at);

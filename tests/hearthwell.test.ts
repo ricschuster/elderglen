@@ -60,7 +60,9 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
       else widths.add(n);
       for (let x = 56; x <= 62; x++) {
         if (straight.has(y)) expect(town.isWater(x, y)).toBe(!rows.has(y));
-        if (rows.has(y)) expect(town.isBlocked(x, y)).toBe(false);
+        // The third row is the front wall (note 146 G14).
+        if (rows.has(y))
+          expect(town.isBlocked(x, y)).toBe(bridges.some((b) => y === b.y + 2));
       }
     }
     // Every row is one run 6 to 8 tiles wide (a bend never splits it) and it does bend.
@@ -72,7 +74,7 @@ describe("the Hearthwell river layout (note 77, #661)", () => {
       [7, 3],
       [7, 3],
     ]);
-    // North street, cart road and south street; each deck is a walkable road.
+    // North street, cart road and south street; each deck is a road.
     expect(bridges.map((b) => b.y)).toEqual([44, 60, 90]);
     for (const b of bridges)
       for (const [x, y] of inside(b)) expect(town.isPath(x, y)).toBe(true);

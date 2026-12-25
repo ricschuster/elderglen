@@ -1750,7 +1750,6 @@
         ["face-pier-1", 11, 2],
         ["face-pier-2", 11, 3],
         ["part-sill", 11, 14],
-        ["part-leaf", 11.375, 14, 8],
         ["int-brimmer-burrow-rug-0", 5, 16],
         ["int-brimmer-braided-rug-0", 13, 16],
         ["window", 3, 2, 16],

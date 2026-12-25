@@ -125,6 +125,41 @@ export function reportLines(r: SleepReport): string[] {
   return lines;
 }
 
+/** What a news line can be marked with: a picture the game already has. */
+export type NewsIcon =
+  | { weather: "sun" | "rain" | "storm" | "snow" }
+  | { tab: "animals" | "collections" | "special" | "map" }
+  | { item: string }
+  | "coin"
+  | "heart";
+
+const NEWS_ICONS: [RegExp, NewsIcon][] = [
+  [/^A thunderstorm rolls/, { weather: "storm" }],
+  [/^It is raining/, { weather: "rain" }],
+  [/^Snow is falling/, { weather: "snow" }],
+  [/^The sun is out/, { weather: "sun" }],
+  [/^Achievement:|^Collections:/, { tab: "collections" }],
+  [/^Order filled|\border\b|\brequest\b/i, { tab: "special" }],
+  [/furnace/, { item: "furnace" }],
+  [/kept \d+g|cost you nothing|asked for nothing/, "coin"],
+  [
+    /\b(coop|barn|silo|stable|horse|hay|animals?|hatched|grown up)\b/,
+    { tab: "animals" },
+  ],
+  [/bridge|ferry|carts are running/i, { tab: "map" }],
+  [/this morning\.$|two ledgers|\b(wed|wedding|married|engaged)\b/i, "heart"],
+];
+
+/**
+ * The picture for a line of the morning report, or none. It reads the words, as
+ * a guest's report arrives as words only.
+ */
+export function newsIcon(line: string): NewsIcon | undefined {
+  const tool = /^Your (.+) is ready at the smithy/.exec(line)?.[1];
+  if (tool) return { item: `tool:${tool === "watering can" ? "can" : tool}` };
+  return NEWS_ICONS.find(([re]) => re.test(line))?.[1];
+}
+
 /** A heading for the season notice, shown on a new season's first day. */
 export function seasonNotice(r: SleepReport): string | undefined {
   return r.newSeason ? `A new season begins: ${r.newSeason}` : undefined;

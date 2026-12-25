@@ -8,6 +8,7 @@ import {
   finding,
   findings,
   waitHooks,
+  clickText,
 } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
@@ -57,9 +58,9 @@ await p.waitForFunction(() => window.__game?.scene.isActive("title"), null, {
   timeout: 90000,
 });
 await sleepMs(1000);
-await p.mouse.click(745, 142);
+await clickText(p, "Restart this day");
 await sleepMs(300);
-await p.mouse.click(745, 142);
+await clickText(p, "Sure?");
 await waitHooks(p);
 const rest = await bot.dbg();
 log("restart", rest.map, JSON.stringify(rest.tile));

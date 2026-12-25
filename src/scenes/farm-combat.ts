@@ -8,6 +8,7 @@ import { rodById, waterAhead } from "../core/fishing";
 import { isPierCast, pierCastProblem } from "../core/marketpier";
 import { itemLabel } from "../core/items";
 import { sortDepth } from "./depth";
+import { iconKey } from "./art";
 import { creatureTexture } from "./art-creatures";
 import { creaturePose } from "../core/creature-pose";
 import { FollowShadow } from "./shadows";
@@ -21,6 +22,7 @@ import {
 } from "../core/movement";
 import { partsFor, schemeById, type Parts } from "../core/controlschemes";
 import { swingArc, type SwingArc } from "../core/swingfx";
+import { weaponSwing } from "../core/swingpose";
 import { autoSwings, autoWeaponSlot, mayAutoEquip } from "../core/autoattack";
 import { loadDeviceSettings } from "./storage";
 import {
@@ -178,13 +180,13 @@ export function cast(farm: FarmScene, rodId: string): void {
   );
   const ice = farm.iceFor(here.x + step.x * first, here.y + step.y * first);
   if (ice === "shut") {
-    farm.message = "The lake opens at noon.";
+    farm.tell("The lake opens at noon.");
     return farm.render();
   }
   // The Night Market pier needs a permit and closes at 23:00 (note 14).
   const pierProblem = pierCastProblem(farm.state, here.x, here.y);
   if (pierProblem) {
-    farm.message = pierProblem;
+    farm.tell(pierProblem);
     return farm.render();
   }
   const pier = isPierCast(farm.state, here.x, here.y);
@@ -484,6 +486,11 @@ export function guestSwing(
   if (aim) farm.facing = facingFrom(aim, farm.facing);
   const mid = { x: farm.pos.x, y: farm.pos.y - 6 };
   const arc = swingArc(weapon.family, farm.facing);
+  farm.toolSwing.start(
+    weaponSwing(weapon.family),
+    iconKey(weapon.id),
+    farm.facing,
+  );
   if (aim) {
     const len = weapon.reach * ts;
     const n = Math.hypot(aim.x, aim.y);
@@ -678,6 +685,11 @@ export function swing(farm: FarmScene, weapon: WeaponDef): void {
   ];
   // A flash of the swing: a short line for a shot, an arc for a melee swing.
   const arc = swingArc(weapon.family, farm.facing);
+  farm.toolSwing.start(
+    weaponSwing(weapon.family),
+    iconKey(weapon.id),
+    farm.facing,
+  );
   farm.swingFx.clear().fillStyle(0xffffff, 0.35);
   const mid = { x: farm.pos.x, y: farm.pos.y - 6 };
   const len =
@@ -779,7 +791,7 @@ export function beaten(farm: FarmScene, c: Creature): void {
     Math.random,
   );
   if (!r) return;
-  farm.message = defeatMessage(r);
+  farm.tell(defeatMessage(r));
   farm.render();
   if (r.levelUp && pendingChoice(farm.state.skills)) farm.open("profession");
 }

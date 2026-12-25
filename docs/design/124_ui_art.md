@@ -75,9 +75,10 @@ box. The Social page and the witch test draw a crude portrait (the sprite's head
   into pages that fit the box (a pure function in `src/core/`, tested); text types out at
   a steady rate; a click, tap or the use key first finishes the page, then goes on; the
   last page closes it. The portrait well is on the right with the name plate under it.
-  Villager talk, gifts, shrine notes and other spoken lines go to the box; system notices
-  (a full pack, a saved game) stay on the HUD message line. The player keeps still while
-  it is open, as with any menu.
+  Villager talk, gifts, shrine notes and other spoken lines go to the box. The player keeps still while
+  it is open, as with any menu. Since note 146 G7 the HUD message line is gone: what stops you or is to be
+  read (shut doors, signs, letters) also opens the box, and small news (item gains, eating, quick notes)
+  slides in at the bottom left with an icon (`src/core/messages.ts`).
 - **11. The HUD.** The toolbar becomes slots on a panel strip; the clock panel and the
   energy bar get their drawn pieces; the hint panel becomes a tooltip box. Positions stay
   where note 64 anchors them.
@@ -383,3 +384,18 @@ gone), tested in `tests/bindings.test.ts`.
   code shapes are gone). The money bar's empty right side is now a sunken inset well beside the
   coin with the digits right-aligned in it. Edits are recorded in `art-source/ui/ui-hud-p1b.py`;
   `ui-hud-seed.py` is frozen. Review: `art-source/build/review/p1b-before-after-8x.png`.
+
+Redrawn 2026-12-25 (note 146, G3 and its ruling 2): the frame pieces are calm now. The rim is five art
+pixels of smooth oak with one highlight and one shadow line, the corners have a small gold cap, and the
+knotwork is left only in a short braid in the middle of a window's top edge (`ui-crest`). The source is
+`art-source/ui/ui-frame.py`; the clock and energy pieces are not part of it. The menu has square icon tabs
+(`ui-tabicon-*`) with the open page's name on a plate, and the name of another tab on hover. Menu pages stand
+20 units lower than their own coordinates (`HOST_SHIFT` in `ui-kit.ts`). While a window made by `frame` or
+`fullPanel` is open, the farm and its HUD are dimmed and the hint box and place tags are hidden (`coverWorld`).
+
+Redrawn 2026-12-25 (note 146, G8): the clock, the money and the bars are one set in the calm rim, drawn at
+two units a pixel, from `art-source/ui/ui-clock.py`. One panel of 228 by 122 units (was 300 by 240 with the
+money box) holds the sky dial, the date and the time, and under a fine line the weather, the season and the
+money. Beside the date a red pennant means a festival today and a gift means a villager's birthday. The dial's
+sky turns by angle: the hand reaches dusk at about 5 pm and night at about 8 pm. The energy and health bars
+carry their letter on a vellum plate in the frame. The toolbar keeps its size and place.

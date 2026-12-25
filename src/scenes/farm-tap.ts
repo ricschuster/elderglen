@@ -1,3 +1,4 @@
+import { deckGroundY } from "../core/decklift";
 import Phaser from "phaser";
 import { presentAt } from "../core/townfolk";
 import { findTool, heldAt } from "../core/toolbar";
@@ -30,7 +31,8 @@ import type { FarmScene } from "./FarmScene";
 export function tileAtPointer(farm: FarmScene, p: Phaser.Input.Pointer): Vec {
   const ts = farm.map.tileSize;
   const w = farm.cameras.main.getWorldPoint(p.x, p.y);
-  return { x: Math.floor(w.x / ts), y: Math.floor(w.y / ts) };
+  const y = deckGroundY(farm.map, w.x, w.y);
+  return { x: Math.floor(w.x / ts), y: Math.floor(y / ts) };
 }
 
 /** Something a tap can act on: a thing that blocks the way, or a door. */

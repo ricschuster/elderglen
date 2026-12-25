@@ -1,3 +1,5 @@
+import { boxTiming, gains, messageKind, NewsLog } from "../core/messages";
+import { deckLift } from "../core/decklift";
 import { furnitureFrame } from "../core/furnitureart";
 import { feastGive, lanternOn } from "../core/feastexchange";
 import { playFeastReveal } from "./farm-feast-reveal";
@@ -156,7 +158,7 @@ import {
   playerBody,
 } from "./art-body";
 import { bodyFrame } from "../core/body";
-import { DEPTH, sortDepth } from "./depth";
+import { DEPTH, sortDepth, liftFigure } from "./depth";
 import { FollowShadow } from "./shadows";
 import type { PoseMemory } from "../core/creature-pose";
 import {
@@ -186,6 +188,7 @@ import {
   syncVillagers as syncVillagerSprites,
   type VillagerSprite,
 } from "./farm-walkers";
+import { GateDoors } from "./gate-doors";
 import { rowsOver } from "../core/interior-rooms";
 import {
   furnishedInterior,
@@ -360,12 +363,21 @@ import {
   nextTurn,
 } from "../core/furniture";
 import { hatById } from "../core/hats";
+import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { greenhouseHolds } from "../core/greenhouse";
 import { houseHolds, houseSpouse, isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
 import { placedChestTip } from "../core/itemtip";
-import { lightStillKey, paintLook } from "./art";
+import {
+  iconKey,
+  lightStillKey,
+  paintPlayer,
+  TOOL_ICONS,
+  toolTierKey,
+} from "./art";
+import { ToolSwing } from "./toolswing";
+import type { Upgradable } from "../core/upgrades";
 import { paintPet } from "./art-pet";
 import {
   type PetActor,
@@ -375,10 +387,10 @@ import {
 } from "./farm-pet";
 import { animalAction, syncAnimals, type AnimalHerd } from "./farm-animals";
 import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
-import { pickupRadius } from "../core/ground";
+import { GroundDrops } from "./drops";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
-import { UI_SIZE_KEY, WORLD_ZOOM_KEY } from "./panel";
+import { COVERS_KEY, UI_SIZE_KEY, WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
 import {
   barInsetH,
   barRoom,
@@ -397,7 +409,7 @@ import {
   ZOOM_MAX,
   ZOOM_MIN,
 } from "../core/view";
-import { makePlaceholderTextures, PLAYER_KEY } from "./placeholder-textures";
+import { makePlaceholderTextures } from "./placeholder-textures";
 import { guestMayOpen } from "../core/menupages";
 import type { ScreenRef } from "../core/screens";
 import type { ShopStock } from "../core/shopoffers";
@@ -512,7 +524,7 @@ import {
 } from "./farm-combat";
 import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
-import { INK, TEXT } from "./ui-kit";
+import { COLOR, INK, TEXT } from "./ui-kit";
 
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
@@ -578,7 +590,22 @@ export class FarmScene extends Phaser.Scene {
   private dragTile: { x: number; y: number } | undefined;
   /** Conditions that currently hold, for gated exits: "mines-open" from spring 5. */
   private holds = new Set<string>();
-  message = "";
+  /** Every line said goes through here (note 146 G7): setting it is small news, `tell` opens the box. */
+  get message(): string {
+    return this.lastLine;
+  }
+  set message(text: string) {
+    this.lastLine = text;
+    if (text) this.news.post(text);
+  }
+  private lastLine = "";
+  private readonly news = new NewsLog();
+  private boxLines: string[] = [];
+  /** The wall line last walked into, so it is said once until the player turns away. */
+  private bumped = "";
+  private packSeen: { state?: GameState; counts: Map<string, number> } = {
+    counts: new Map(),
+  };
   /** True while the Hat Parade script holds the farmer in the line (input off, note 82). */
   marching = false;
   /** True after the first Action press on the ruined footbridge, which asks first. */
@@ -623,6 +650,8 @@ export class FarmScene extends Phaser.Scene {
     (image) => this.touch.partsOf(image),
   );
   canopies = new CanopyFade(this.fadeLayer);
+  /** Goods bursting out and flying to the farmer (`drops.ts`). */
+  drops = new GroundDrops(this);
   /** The edge wood trees the map art drew, which fade the same way; kept until the map is redrawn (note 119 step 4). */
   woodCanopies = new CanopyFade(this.fadeLayer);
   /** Weeds, grass and bushes rustle and trees shake when touched (note 119 step 11.7a, look only). */
@@ -689,6 +718,7 @@ export class FarmScene extends Phaser.Scene {
   playerShadow?: FollowShadow;
   /** The swing flash, drawn in the world. */
   swingFx!: Phaser.GameObjects.Graphics;
+  toolSwing!: ToolSwing;
   /** The scene time before which the next weapon swing is refused. */
   swingReady = 0;
   /** The weapon last swung, for auto-attack's equip pick (note 27). */
@@ -781,7 +811,7 @@ export class FarmScene extends Phaser.Scene {
     // (painted in create, they overwrote the chosen look on the first map until a restart).
     makePlaceholderTextures(this);
     // The saved look (cached: a repaint only when the look differs from the last paint).
-    paintLook(this, PLAYER_KEY, this.state.look);
+    paintPlayer(this, this.state);
     paintPet(this, this.state.look.pet);
     this.net = currentSession();
     // A new map load is a new entry: the next area test offers its event (note 62, point 6).
@@ -944,6 +974,8 @@ export class FarmScene extends Phaser.Scene {
         if (o.getData(SHOP_DOOR_DATA) !== undefined) this.doorParts.push(o);
     this.doorSig = undefined;
     this.applyShopDoors();
+    this.gateDoors = new GateDoors(this, this.mapId, this.map.gates);
+    world.push(...this.gateDoors.images);
     for (const drawn of painted) {
       world.push(...drawn.objects);
       if (
@@ -957,6 +989,7 @@ export class FarmScene extends Phaser.Scene {
     const ts = this.map.tileSize;
     // Plots and forage sit on the tiles, under the player.
     this.ground = this.add.graphics().setDepth(DEPTH.decal);
+    this.drops.reset();
     this.sprites = [];
     this.canopies.clear();
     this.woodCanopies.clear();
@@ -1038,6 +1071,8 @@ export class FarmScene extends Phaser.Scene {
       .image(0, 0, hatCell("down", 0, playerBody()).key)
       .setOrigin(0.5, PLAYER_ORIGIN_Y)
       .setVisible(false);
+    this.toolSwing = new ToolSwing(this, this.player, this.hat);
+    world.push(...this.toolSwing.objects());
     this.target = this.add
       .rectangle(0, 0, ts, ts)
       .setOrigin(0)
@@ -1063,8 +1098,12 @@ export class FarmScene extends Phaser.Scene {
       this.previewPic,
     );
     this.remote = this.net
-      ? new RemotePlayerLayer(this, this.net, this.mapId, (o) =>
-          this.uiCamera.ignore(o),
+      ? new RemotePlayerLayer(
+          this,
+          this.net,
+          this.mapId,
+          (o) => this.uiCamera.ignore(o),
+          () => this.map,
         )
       : undefined;
     if (this.net instanceof GuestSession) {
@@ -1084,7 +1123,9 @@ export class FarmScene extends Phaser.Scene {
       // Fainted in a fight: the host charged the cost, and they wake at home (note 109 rule 6).
       this.net.onFaint = (f) => {
         audio.sfx("player.die");
-        this.message = `You fainted and were carried home.${f.gold > 0 ? ` It cost ${f.gold}g.` : ""}`;
+        this.tell(
+          `You fainted and were carried home.${f.gold > 0 ? ` It cost ${f.gold}g.` : ""}`,
+        );
         // Home is the guest's own cabin, by their bed (note 110 rule 1).
         if (f.at) this.travel(f.at.map, "door", { x: f.at.x, y: f.at.y });
         else this.travel("farm", "from_house");
@@ -1099,7 +1140,7 @@ export class FarmScene extends Phaser.Scene {
     } else if (this.net instanceof HostSession) {
       // The typed-address fallback (a router that blocks broadcasts) needs the real port.
       const { address, port } = this.net.host;
-      if (address) this.message = `Others can join at ${address}:${port}`;
+      if (address) this.tell(`Others can join at ${address}:${port}`);
     }
     this.swingFx = this.add.graphics().setDepth(900);
     world.push(this.swingFx);
@@ -1111,6 +1152,19 @@ export class FarmScene extends Phaser.Scene {
     this.guestLit = [];
     this.watchBombs();
     this.events.once("shutdown", () => detonateAll(this, true));
+    // Play time (note 52) counts under menus too, so it hangs on the game's own step. Read from the
+    // clock, since Phaser smooths its delta on slow frames. A hidden page adds a second at most.
+    let last = performance.now();
+    const played = () => {
+      const now = performance.now();
+      this.state.playedMs =
+        (this.state.playedMs ?? 0) + Math.min(now - last, 1000);
+      last = now;
+    };
+    this.game.events.on(Phaser.Core.Events.STEP, played);
+    this.events.once("shutdown", () =>
+      this.game.events.off(Phaser.Core.Events.STEP, played),
+    );
     this.creatureSprites = new Map();
     this.creatureLooks = new Map();
     syncCombatSettings(this);
@@ -1221,7 +1275,13 @@ export class FarmScene extends Phaser.Scene {
       (p) => this.hud.covers(p.x, p.y),
     );
     this.trackerGfx = this.add.graphics().setDepth(9000);
-    const ui = [...this.controls.objects, ...this.hud.objects, this.trackerGfx];
+    const dim = this.watchCovers();
+    const ui = [
+      ...this.controls.objects,
+      ...this.hud.objects,
+      this.trackerGfx,
+      dim,
+    ];
 
     const { width, height } = this.scale.gameSize;
     const uiCamera = this.cameras.add(0, 0, width, height);
@@ -1502,11 +1562,14 @@ export class FarmScene extends Phaser.Scene {
   }
 
   update(time: number, delta: number): void {
+    paintPlayer(this, this.state); // worn clothes may change under any screen
     updateLoops(this, time);
     updateChestLids(this, performance.now());
     this.clampLabels();
     this.fadeLabels(delta);
     drawTracker(this);
+    this.tickNews(delta);
+    this.flushBox();
     // Desktop: the toolbar goes to the top while the player is low on the screen (note 102).
     const cam = this.cameras.main;
     this.hud.followPlayer(cam.y + (this.pos.y - cam.worldView.y) * cam.zoom);
@@ -1515,6 +1578,7 @@ export class FarmScene extends Phaser.Scene {
     this.drawGlow();
     updateBombs(this, dt);
     this.syncVillagers(undefined, dt);
+    this.updateGateDoors(delta);
     syncPet(this, dt);
     syncAnimals(this, dt);
     syncFarmInside(this);
@@ -1583,21 +1647,14 @@ export class FarmScene extends Phaser.Scene {
       (v.x !== 0 || v.y !== 0) &&
       this.tileShutForFestival(ahead.x, ahead.y)
     ) {
-      const line = festivalShutLine(this.state.day.clock.day);
-      if (this.message !== line) {
-        this.message = line;
-        this.render();
-      }
-    }
+      this.bump(festivalShutLine(this.state.day.clock.day));
+    } else if ((v.x !== 0 || v.y !== 0) && !this.gateShut(ahead.x, ahead.y))
+      this.bumped = "";
     if (v.x !== 0 || v.y !== 0) {
       const g = this.map.gateAt(ahead.x, ahead.y);
       const rule = g && parseGate(g.rule);
       if (rule && this.gateShut(ahead.x, ahead.y)) {
-        const line = gateShutLine(this.mapId, rule);
-        if (this.message !== line) {
-          this.message = line;
-          this.render();
-        }
+        this.bump(gateShutLine(this.mapId, rule));
       }
     }
     if (walking && this.tapPath.length > 0) {
@@ -1619,12 +1676,19 @@ export class FarmScene extends Phaser.Scene {
       .setVisible(riding)
       .setPosition(this.pos.x, this.pos.y)
       .setDepth(depth);
+    const lift = deckLift(this.map, this.pos.x, this.pos.y);
+    liftFigure(this.steed, 1, lift);
+    liftFigure(this.player, PLAYER_ORIGIN_Y, lift);
+    liftFigure(this.hat, PLAYER_ORIGIN_Y, lift);
     const moved =
       Math.hypot(this.pos.x - before.x, this.pos.y - before.y) > 0.01;
     this.walkMs = moved ? this.walkMs + dt * 1000 : 0;
     const frame = bodyFrame(this.facing, moved, this.walkMs, riding);
     this.bodyName = frame.name;
-    if (this.player.frame.name !== frame.name) this.player.setFrame(frame.name);
+    if (this.player.texture.key !== PLAYER_BODY_KEY)
+      this.player.setTexture(PLAYER_BODY_KEY, frame.name);
+    else if (this.player.frame.name !== frame.name)
+      this.player.setFrame(frame.name);
     this.player
       .setPosition(
         this.pos.x,
@@ -1632,24 +1696,33 @@ export class FarmScene extends Phaser.Scene {
       )
       .setDepth(depth);
     this.hat.setDepth(depth);
-    this.playerShadow?.place(this.pos.x, this.pos.y, this.player.visible);
+    this.playerShadow?.place(
+      this.pos.x,
+      this.pos.y - lift,
+      this.player.visible,
+    );
     this.canopies.update(this.pos.x, this.pos.y, ts);
     this.woodCanopies.update(this.pos.x, this.pos.y, ts);
     this.touchUpdate(v);
     this.drawHat();
+    this.toolSwing.update(delta * DEV_SPEED, this.heldMs > 0, moved, lift);
     this.syncNet();
     // Until intents exist a guest can only walk and look (note 53).
     if (!isGuest()) {
       this.repeatUse(delta * DEV_SPEED);
       this.dragSoilWork();
-      this.pickUp();
+      this.drops.update(delta);
       updateCombat(this, dt);
     } else guestCombatView(this);
 
     const mark = this.tapMark;
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
     const front = this.tapMark ?? this.aimTile();
-    this.target.setPosition(front.x * ts, front.y * ts);
+    this.target.setPosition(
+      front.x * ts,
+      front.y * ts -
+        deckLift(this.map, (front.x + 0.5) * ts, (front.y + 0.5) * ts),
+    );
     this.showFootprint(front);
     // Red when the mouse points at a tile that can never be used (note 46),
     // or a tap found no route (note 27).
@@ -1980,6 +2053,28 @@ export class FarmScene extends Phaser.Scene {
     syncVillagerSprites(this, dt, !(this.net instanceof GuestSession), world);
   }
 
+  /** The drawn doors of this map's private rooms (note 146 G6). */
+  private gateDoors: GateDoors | undefined;
+
+  private updateGateDoors(delta: number): void {
+    const ts = this.map.tileSize;
+    const me = {
+      ...this.pos,
+      ahead: facingTile(this.pos, PLAYER, this.facing, ts),
+    };
+    const others = [
+      ...this.villagers
+        .filter((v) => !v.lying)
+        .map((v) => ({
+          x: ((v.fx ?? v.x) + 0.5) * ts,
+          y: ((v.fy ?? v.y) + 1) * ts - 1,
+          ahead: v.ahead,
+        })),
+      ...(this.net?.remotes() ?? []).filter((p) => p.map === this.mapId),
+    ];
+    this.gateDoors?.update(delta, me, (g) => this.gateShut(g.x, g.y), others);
+  }
+
   /** The villager Action last talked to, to settle a tie between two people beside the faced tile. */
   lastTalkedId: string | undefined;
 
@@ -2073,17 +2168,13 @@ export class FarmScene extends Phaser.Scene {
     this.message = "";
     if (r.consumed) audio.sfx(r.taste === "love" ? "gift.loved" : "gift.give");
     if (r.kiss) audio.sfx("heart.up");
+    let extra = "";
     if (lanternOn(this.state, this.mapId, hall, who.id))
-      this.message +=
-        " A lantern hangs over this seat: hold a gift and give it.";
+      extra = "A lantern hangs over this seat: hold a gift and give it.";
     // Spoken lines go to the dialogue box (note 124 U5); an empty line stays a HUD notice.
     const said = stew ?? r.message;
-    if (said)
-      this.speak(who.id, said, [
-        ...r.notes,
-        ...(this.message ? [this.message.trim()] : []),
-      ]);
-    else this.message = this.message.trim();
+    if (said) this.speak(who.id, said, [...r.notes, ...(extra ? [extra] : [])]);
+    else this.message = extra;
     if (r.kiss)
       floatText(
         this,
@@ -2106,6 +2197,50 @@ export class FarmScene extends Phaser.Scene {
     );
   }
 
+  /** A line that stops the player or is to be read: the dialogue box, as soon as it may open. */
+  tell(text: string): void {
+    this.lastLine = text;
+    if (text && !this.boxLines.includes(text)) this.boxLines.push(text);
+  }
+
+  private flushBox(): void {
+    const text = this.boxLines[0];
+    if (text === undefined) return;
+    const when = boxTiming({
+      busy:
+        this.leaving ||
+        this.petScene ||
+        !!this.lying ||
+        this.openedFrame === this.game.loop.frame ||
+        this.scene.isPaused(),
+      swinging: this.toolSwing.swinging,
+      activity: this.marching || !!this.hunt || !!this.ice,
+    });
+    if (when === "wait") return;
+    this.boxLines.shift();
+    if (when === "news") this.news.post(text);
+    else {
+      this.speakLine("", text);
+      this.lastLine = text;
+    }
+  }
+
+  /** Item gains become news, and the news ages (note 146 G7). */
+  private tickNews(delta: number): void {
+    const counts = new Map<string, number>();
+    const inv = this.state.inventory;
+    for (let i = 0; i < inv.size; i++) {
+      const s = inv.slot(i);
+      if (s) counts.set(s.id, (counts.get(s.id) ?? 0) + s.count);
+    }
+    if (this.packSeen.state === this.state)
+      for (const [id, n] of gains(this.packSeen.counts, counts))
+        this.news.gain(id, itemById(id)?.name ?? id, n);
+    this.packSeen = { state: this.state, counts };
+    this.news.tick(delta);
+    this.hud.showNews(this.news);
+  }
+
   /** Open the dialogue box with any speaker: a name, and a portrait where one exists (the pet has none). */
   speakLine(
     name: string,
@@ -2119,13 +2254,19 @@ export class FarmScene extends Phaser.Scene {
     this.scene.pause();
   }
 
+  /** Walking into something shut says why, once. */
+  private bump(line: string): void {
+    if (this.bumped === line) return;
+    this.bumped = line;
+    this.tell(line);
+  }
+
   /** A click turns the farmer toward the aim, on click only (note 46). */
   private turnToAim(): void {
     this.mouseAim = true;
     const ts = this.map.tileSize;
     const p = this.input.activePointer;
-    const w = this.cameras.main.getWorldPoint(p.x, p.y);
-    const cursor = { x: Math.floor(w.x / ts), y: Math.floor(w.y / ts) };
+    const cursor = tileAtPointer(this, p);
     this.facing = aimAt(
       tileOf(this.pos, PLAYER, ts),
       cursor,
@@ -2147,8 +2288,7 @@ export class FarmScene extends Phaser.Scene {
     const ts = this.map.tileSize;
     if (!this.mouseAim) return facingTile(this.pos, PLAYER, this.facing, ts);
     const p = this.input.activePointer;
-    const w = this.cameras.main.getWorldPoint(p.x, p.y);
-    const cursor = { x: Math.floor(w.x / ts), y: Math.floor(w.y / ts) };
+    const cursor = tileAtPointer(this, p);
     const here = tileOf(this.pos, PLAYER, ts);
     // The hoe, can and seeds work the tile the farmer stands on when the cursor is on it.
     if (cursor.x === here.x && cursor.y === here.y && this.heldSoilTool())
@@ -2178,28 +2318,6 @@ export class FarmScene extends Phaser.Scene {
     if (last && last.x === t.x && last.y === t.y) return;
     this.dragTile = t;
     if (last) this.use();
-  }
-
-  /** Pull in goods lying on the ground near the player, as far as the bag has room. */
-  private pickUp(): void {
-    // A mine floor has its own ground; elsewhere the farm or an area map outdoors.
-    const ground = this.floorState
-      ? this.floorState.ground
-      : this.outdoorWorld
-        ? this.state.ground
-        : undefined;
-    if (!ground || ground.count === 0) return;
-    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
-    if (
-      ground.collect(
-        this.state.inventory,
-        here,
-        pickupRadius(this.state.equipment.magnetBonus()),
-      )
-    ) {
-      audio.sfx("item.pickup");
-      this.render();
-    }
   }
 
   /**
@@ -2266,7 +2384,9 @@ export class FarmScene extends Phaser.Scene {
     const dir = v.x < 0 || (v.x === 0 && this.facing === "left") ? -1 : 1;
     const now = this.time.now;
     this.touch.touch(keys, now, dir);
-    this.fadeLayer.refresh(this.touch.update(now, this.cameras.main.worldView));
+    this.fadeLayer.refresh(
+      this.touch.update(now, this.cameras.main.worldView, this.state.weather),
+    );
     this.wearOf()?.update(now);
     this.millWheel.update(now);
     this.ambient.update(
@@ -2312,24 +2432,26 @@ export class FarmScene extends Phaser.Scene {
     }
     if (doorShut) {
       audio.sfx("door.locked");
-      this.message = doorShut;
+      this.tell(doorShut);
       this.render();
     } else if (this.exitShutForFestival(exit)) {
       audio.sfx("door.locked");
-      this.message = festivalShutLine(this.state.day.clock.day);
+      this.tell(festivalShutLine(this.state.day.clock.day));
       this.render();
     } else if (exitOpen(exit, this.holds)) this.leave(exit);
     else {
       audio.sfx("door.locked");
-      this.message = exit.requires?.startsWith("festival-gate")
-        ? "Nothing is on there today."
-        : exit.id === "greenhouse"
-          ? "The greenhouse is a ruin. Finish the Larder bundles at the village hall to repair it."
-          : exit.id === "to_quarry"
-            ? QUARRY_BRIDGE_LINE
-            : exit.id === "ferry"
-              ? FERRY_LINE
-              : "It is shut.";
+      this.tell(
+        exit.requires?.startsWith("festival-gate")
+          ? "Nothing is on there today."
+          : exit.id === "greenhouse"
+            ? "The greenhouse is a ruin. Finish the Larder bundles at the village hall to repair it."
+            : exit.id === "to_quarry"
+              ? QUARRY_BRIDGE_LINE
+              : exit.id === "ferry"
+                ? FERRY_LINE
+                : "It is shut.",
+      );
       this.render();
     }
     return true;
@@ -2431,7 +2553,7 @@ export class FarmScene extends Phaser.Scene {
     if (!isFestivalMap(this.mapId)) {
       const problem = walkIntoFestival(this.state, exit.map);
       if (problem) {
-        this.message = problem;
+        this.tell(problem);
         return this.render();
       }
     }
@@ -2712,10 +2834,11 @@ export class FarmScene extends Phaser.Scene {
       : cell.key;
     if (this.hat.frame.texture.key !== key) this.hat.setTexture(key);
     this.hat.setFlipX(cell.flip);
-    if (this.hatTint.id !== def.id)
+    const colour = wornColour(this.state.wardrobe, "hat")!;
+    if (this.hatTint.id !== colour)
       this.hatTint = {
-        id: def.id,
-        color: Phaser.Display.Color.HexStringToColor(def.color).color,
+        id: colour,
+        color: Phaser.Display.Color.HexStringToColor(colour).color,
       };
     this.hat
       .setTint(ribbon ? 0xffffff : this.hatTint.color)
@@ -2945,7 +3068,7 @@ export class FarmScene extends Phaser.Scene {
     let scene = "";
     let data: object | undefined;
     const closed = (line: string): true => {
-      this.message = line;
+      this.tell(line);
       this.render();
       return true;
     };
@@ -3118,7 +3241,7 @@ export class FarmScene extends Phaser.Scene {
     const held = heldAt(g, this.selected);
     const step = shrineStep(g, held.kind === "item" ? held.id : undefined);
     const say = (text: string): true => {
-      this.message = text;
+      this.tell(text);
       this.render();
       return true;
     };
@@ -3208,6 +3331,7 @@ export class FarmScene extends Phaser.Scene {
     // A bomb: the host places it, counts the fuse and blasts as this player (note 109).
     if (held.kind === "item" && isBomb(held.id))
       return void net.sendIntent({ kind: "bomb", ...at, item: held.id });
+    this.swingTool(true);
     if (held.kind === "tool" && held.tool === "hoe")
       net.sendIntent({ kind: "till", ...at });
     else if (held.kind === "tool" && held.tool === "can")
@@ -3295,6 +3419,33 @@ export class FarmScene extends Phaser.Scene {
     });
   }
 
+  /** The farmer swings the held tool; `worked` is false when it did nothing (an empty can pours no drops). */
+  private swingTool(worked: boolean): void {
+    const held = heldAt(this.state, this.selected);
+    if (held.kind !== "tool") return;
+    this.toolSwing.pouring = worked;
+    this.toolSwing.start(
+      held.tool === "can" ? "pour" : held.tool === "scythe" ? "sweep" : "chop",
+      toolTierKey(
+        TOOL_ICONS[held.tool],
+        this.state.toolTiers[held.tool as Upgradable] ?? 0,
+      ),
+      this.facing,
+    );
+  }
+
+  /** The rod goes back for a cast, out with the line, and is lowered when the fishing screen closes. */
+  showRod(rodId: string, held: "back" | "out" | undefined): void {
+    if (!held) return this.toolSwing.start("rod", iconKey(rodId), this.facing);
+    this.toolSwing.rod(iconKey(rodId), this.facing, held);
+    this.toolSwing.update(
+      0,
+      false,
+      false,
+      deckLift(this.map, this.pos.x, this.pos.y),
+    );
+  }
+
   /** Use the held tool on the tile the player faces. Services are Action's. */
   use(): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
@@ -3311,6 +3462,8 @@ export class FarmScene extends Phaser.Scene {
       heldAt(this.state, this.selected),
       this.aimTile(),
     );
+    if (intent.kind !== "swing" && intent.kind !== "cast")
+      this.swingTool("result" in intent && intent.result.ok);
     switch (intent.kind) {
       case "none":
         return;
@@ -3592,7 +3745,7 @@ export class FarmScene extends Phaser.Scene {
     // A guest's mailbox is theirs: the host reads only the farm's own (note 110).
     const post = this.map.serviceAt(front.x, front.y);
     if (post?.kind === "mailbox" && cabinOwnerOfId(post.id) !== undefined) {
-      this.message = this.mailboxLine(post.id);
+      this.tell(this.mailboxLine(post.id));
       return this.render();
     }
     if (onLaunchLine(this, front)) return launchLanternAt(this);
@@ -3621,7 +3774,9 @@ export class FarmScene extends Phaser.Scene {
         return;
       case "message":
         if (intent.cue) audio.sfx(intent.cue);
-        this.message = intent.text;
+        if (messageKind({ kind: intent.kindOfLine ?? "box" }) === "box")
+          this.tell(intent.text);
+        else this.message = intent.text;
         return this.render();
       case "open":
         if (intent.cue) audio.sfx(intent.cue);
@@ -3680,12 +3835,13 @@ export class FarmScene extends Phaser.Scene {
         return this.openTreasure();
       case "stonekeeper":
         this.refreshHolds();
-        this.message =
+        this.tell(
           this.mapId === QUARRY_MAP
             ? campLine(this.state.day.clock.day)
             : this.holds.has(QUARRY_OPEN)
               ? YARD_EMPTY_LINE
-              : STONEKEEPER_LINE;
+              : STONEKEEPER_LINE,
+        );
         return this.render();
       case "festival":
         return openFestival(this);
@@ -3714,16 +3870,19 @@ export class FarmScene extends Phaser.Scene {
   private mendBridge(): void {
     if (!this.mendAsked) {
       this.mendAsked = true;
-      this.message = `The footbridge is broken. Press Action again to mend it for ${TIDE_BRIDGE_WOOD} wood.`;
+      this.tell(
+        `The footbridge is broken. Press Action again to mend it for ${TIDE_BRIDGE_WOOD} wood.`,
+      );
       return this.render();
     }
     this.mendAsked = false;
     const result = mendTideBridge(this.state);
     if (!result.ok) {
-      this.message =
+      this.tell(
         result.reason === "not enough wood"
           ? `Mending the footbridge takes ${TIDE_BRIDGE_WOOD} wood.`
-          : "The footbridge is already mended.";
+          : "The footbridge is already mended.",
+      );
       return this.render();
     }
     this.saveResume();
@@ -3735,7 +3894,7 @@ export class FarmScene extends Phaser.Scene {
   private rideCart(serviceId: string): void {
     const stop = stopOfService(serviceId);
     if (!stop || !cartsRunning(this.state)) {
-      this.message = CART_IDLE_LINE;
+      this.tell(CART_IDLE_LINE);
       return this.render();
     }
     this.open("cart", { from: stop.id });
@@ -3747,11 +3906,9 @@ export class FarmScene extends Phaser.Scene {
       const name = itemById(r.id)?.name ?? r.id;
       this.message = `A chest under the ledge. Inside: ${r.count} ${name}.`;
       this.saveResume();
-    } else
-      this.message =
-        r.reason === "taken"
-          ? "The ledge is bare. Something may turn up next season."
-          : "Your backpack is full.";
+    } else if (r.reason === "taken")
+      this.tell("The ledge is bare. Something may turn up next season.");
+    else this.message = "Your backpack is full.";
     this.render();
   }
 
@@ -3789,12 +3946,17 @@ export class FarmScene extends Phaser.Scene {
   private report(result: Outcome, silent = false): void {
     if (!silent)
       audio.sfx(
-        result.ok ? (result.item ? "item.pickup" : "world.place") : "ui.error",
+        // goods on their way out of a tree or rock sound when they reach the farmer
+        result.ok
+          ? result.item && !this.drops.pending()
+            ? "item.pickup"
+            : "world.place"
+          : "ui.error",
       );
     if (result.ok && result.levelUp) audio.sfx("ui.levelup");
     if (!result.ok) {
       const front = this.aimTile();
-      this.message =
+      const why =
         result.reason === "machine busy"
           ? statusText(this.state, front.x, front.y)
           : result.reason === "cask busy"
@@ -3802,6 +3964,8 @@ export class FarmScene extends Phaser.Scene {
             : result.reason === "tap busy"
               ? tapStatus(this.state, front.x, front.y)
               : reasonText(result.reason);
+      if (messageKind({ refusal: result.reason }) === "box") this.tell(why);
+      else this.message = why;
     } else if (result.note) {
       this.message = result.note;
     } else if (result.ladder) {
@@ -3828,9 +3992,13 @@ export class FarmScene extends Phaser.Scene {
           : eat(this.state, held.id)
         : { ok: false as const, reason: "not food" };
     audio.sfx(result.ok ? (drinking ? "drink" : "eat") : "ui.error");
-    this.message = result.ok
-      ? `${drinking ? "Drank" : "Ate"} ${itemById(held.kind === "item" ? held.id : "")?.name.toLowerCase()}.`
-      : reasonText(result.reason);
+    const id = held.kind === "item" ? held.id : "";
+    if (result.ok)
+      this.news.post(
+        (this.lastLine = `${drinking ? "Drank" : "Ate"} ${itemById(id)?.name.toLowerCase()}.`),
+        id,
+      );
+    else this.message = reasonText(result.reason);
     this.afterAction();
   }
 
@@ -3933,7 +4101,7 @@ export class FarmScene extends Phaser.Scene {
   /** Say once that a write was refused, so the player can export the game. */
   private noteSaveFailure(): void {
     if (takeSaveNotice())
-      this.message = "Could not save. Export from Options to keep your game.";
+      this.tell("Could not save. Export from Options to keep your game.");
   }
 
   /**
@@ -4264,7 +4432,8 @@ export class FarmScene extends Phaser.Scene {
         })
         .setOrigin(0.5, 1)
         .setDepth(900)
-        .setAlpha(mode === "always" ? 1 : 0);
+        .setAlpha(mode === "always" ? 1 : 0)
+        .setVisible(!this.covered());
       this.labelTags.push({
         o: label,
         x: t.x,
@@ -4274,6 +4443,36 @@ export class FarmScene extends Phaser.Scene {
       });
       return label;
     });
+  }
+
+  private covered(): boolean {
+    return ((this.registry.get(COVERS_KEY) as number | undefined) ?? 0) > 0;
+  }
+
+  /**
+   * While a menu window is open over the farm (`coverWorld`), dim the world and the HUD a little and put
+   * away the hint box and the place tags (note 146 G3). Returns the dim, for the HUD camera.
+   */
+  private watchCovers(): Phaser.GameObjects.Rectangle {
+    // The registry tells of changes only once a value is there.
+    if (!this.registry.has(COVERS_KEY)) this.registry.set(COVERS_KEY, 0);
+    const dim = this.add
+      .rectangle(0, 0, WINDOW_FILL, WINDOW_FILL, COLOR.outline, 0.4)
+      .setScrollFactor(0)
+      .setDepth(100000);
+    const apply = (): void => {
+      const on = this.covered();
+      dim.setVisible(on);
+      this.hud.setCovered(on);
+      for (const t of this.labelTags) t.o.setVisible(!on);
+    };
+    apply();
+    const event = `changedata-${COVERS_KEY}`;
+    this.registry.events.on(event, apply);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
+      this.registry.events.off(event, apply),
+    );
+    return dim;
   }
 
   /** Fade the exit tags under the glimpse art in near the player and out again. */
@@ -4725,7 +4924,6 @@ export class FarmScene extends Phaser.Scene {
     this.hud.update(
       this.state,
       this.selected,
-      this.message,
       showHealth(this),
       this.ice ? iceCounter(this.ice) : "",
     );

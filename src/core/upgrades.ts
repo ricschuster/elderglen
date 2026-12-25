@@ -86,6 +86,11 @@ function setOrder(g: GameState, order: ToolOrder | undefined): void {
   g.toolOrdersBy = rest;
 }
 
+/** Dev only (note 42): take a tool back from the smith without finishing the work. */
+export function cancelOrder(g: GameState, tool: Upgradable): void {
+  if (orderOf(g)?.tool === tool) setOrder(g, undefined);
+}
+
 /** True while a tool is at the smith, so it cannot be used. */
 export function toolAway(g: GameState, tool: string): boolean {
   return orderOf(g)?.tool === tool;

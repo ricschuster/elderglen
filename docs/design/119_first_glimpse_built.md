@@ -1752,3 +1752,9 @@ fruit spots; the stages' kinds; no row, no grown sway).
 **Owner's look (2026-12-21): not approved.** The fruit tree sway does not look very natural
 yet, and neither does the sway of the other trees (step 11.7). No fix for now; tracked
 in #1183.
+
+**Crown lean (2026-12-25, note 146 G9).** Trees no longer slide 2 px. A crown leans 1 px
+and back over 3 to 5 s, top first, the rows by the trunk and the trunk still, each tree in
+its own time, in calm weather too, more in gusts, rain and storm (`CROWN` and
+`WindField.crown` in `src/core/ambient.ts`). Bare winter crowns stand still. Weeds, grass
+and tea bushes sway as before; a touch or chop shakes as before.

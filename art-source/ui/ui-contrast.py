@@ -13,8 +13,8 @@ INK = {"ink": 0x3D211F, "inkSoft": 0x6b4a33, "danger": 0x853118, "gold": 0x94622
        "light": 0xF7F2E1}
 # (what, text colour, piece, pixel [x, y] of the face the text sits on)
 PAIRS = [
-    ("date, time (30 px)", "ink", "ui-inset", (4, 4)),
-    ("money digits (40 px)", "danger", "ui-clock", (8, 8)),
+    ("date, time (20, 30 px)", "ink", "ui-clock", (12, 12)),
+    ("money digits (20 px)", "danger", "ui-clock", (12, 12)),
     ("tooltip and hint text", "ink", "ui-tooltip", (5, 5)),
     ("small text on inset", "inkSoft", "ui-inset", (4, 4)),
     ("small text on vellum", "inkSoft", "ui-tooltip", (5, 5)),

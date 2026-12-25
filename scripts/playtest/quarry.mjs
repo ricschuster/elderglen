@@ -5,7 +5,7 @@
 // Run with `npm run dev` going: node scripts/playtest/quarry.mjs
 // (BASE_URL=http://localhost:5174/ if the dev server picked another port.)
 // The start is a scene restart on the Mountain, not a walk from the farm.
-import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
+import { launch, Bot, log, sleepMs, finding, findings, said } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
@@ -29,8 +29,7 @@ const travel = (map, entry) =>
     },
     [map, entry],
   );
-const message = () =>
-  p.evaluate(() => window.__game.scene.getScenes(true)[0].message ?? "");
+const message = () => said(p);
 
 // ---- the bridge is out.
 await travel("mountain", "from_forest");
@@ -113,6 +112,11 @@ for (let n = 0; n < 4; n++) {
   await sleepMs(300);
   const gone = await state((s, r) => !s.rocks.at(r.x, r.y), rock);
   if (gone) break;
+}
+// The stone bursts out, lands and flies to the farmer (note 146 G19): give it a few seconds.
+for (let n = 0; n < 20; n++) {
+  if ((await state((s) => s.inventory.count("stone"))) > stone0) break;
+  await sleepMs(250);
 }
 const stone1 = await state((s) => s.inventory.count("stone"));
 log(`stone ${stone0} -> ${stone1}`);

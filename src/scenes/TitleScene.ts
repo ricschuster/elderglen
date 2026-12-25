@@ -8,7 +8,7 @@ import { restartDay } from "../core/records";
 import {
   activeSlot,
   allSlots,
-  deleteSlot,
+  slotInfo,
   slotNote,
   slotStores,
   resumeLine,
@@ -30,7 +30,7 @@ const PAGE_SIZE = 5;
 
 /**
  * The first screen: save slots, five to a page (note 52). A used slot shows its farm and
- * has Continue and Delete, and Restart this day while a day is in progress; an
+ * has Continue, and Restart this day while a day is in progress; an
  * empty one starts a new game. `?new` skips this screen and starts
  * fresh, for development.
  */
@@ -41,7 +41,7 @@ export class TitleScene extends Phaser.Scene {
     super("title");
   }
 
-  create(): void {
+  create(data?: { play?: number }): void {
     // Back at the title: leave any game being hosted or joined.
     setSession(undefined);
     if (location.search.includes("new")) {
@@ -52,6 +52,11 @@ export class TitleScene extends Phaser.Scene {
       history.replaceState(null, "", location.pathname);
       return this.begin(startGame(farm));
     }
+
+    // Play, pressed on a card of the Saves screen.
+    const chosen = data?.play && slotInfo(browserKv, data.play);
+    if (chosen && chosen.status === "used")
+      return this.play(chosen.slot, chosen.game);
 
     const slots = allSlots(browserKv);
     const last = activeSlot(browserKv);
@@ -70,6 +75,7 @@ export class TitleScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.button(780, 66, "Play together", () => this.scene.start("lobby"), 200);
+    this.button(180, 66, "Saves", () => this.scene.start("saves"), 200);
     const pages = Math.ceil(slots.length / PAGE_SIZE);
     const lastPage = Math.floor((last - 1) / PAGE_SIZE);
     const page = Math.min(pages - 1, Math.max(0, titlePage ?? lastPage));
@@ -103,17 +109,20 @@ export class TitleScene extends Phaser.Scene {
       if (first?.status === "used") this.play(first.slot, first.game);
     });
     kb?.on("keydown-O", () => this.scene.start("options"));
+    kb?.on("keydown-S", () => this.scene.start("saves"));
     this.add
       .text(
         480,
         446,
-        first ? "Enter: continue   O: options" : "O: options",
+        first
+          ? "Enter: continue   S: saves   O: options"
+          : "S: saves   O: options",
         TEXT.small,
       )
       .setOrigin(0.5);
   }
 
-  /** One slot: what it holds, with Continue, Restart and Delete, or New game when empty. */
+  /** One slot: what it holds, with Continue and Restart, or New game when empty. */
   private card(info: SlotInfo, y: number): void {
     inset(this, 44, y - 26, 872, 52);
     let label = `Slot ${info.slot}: empty`;
@@ -139,7 +148,7 @@ export class TitleScene extends Phaser.Scene {
         .setOrigin(0, 0.5);
     if (info.status === "used")
       this.button(
-        590,
+        670,
         y,
         "Continue",
         () => this.play(info.slot, info.game),
@@ -147,17 +156,17 @@ export class TitleScene extends Phaser.Scene {
       );
     if (info.status === "used" && makeNativePipe)
       this.button(
-        490,
+        560,
         y,
         "Host",
         () => void this.host(info.slot, info.game),
         90,
       );
     if (info.status === "used" && info.resume && info.night)
-      this.restartButton(info.slot, 722, y);
+      this.restartButton(info.slot, 830, y);
     if (info.status === "empty")
       this.button(
-        722,
+        830,
         y,
         "New game",
         () => {
@@ -166,7 +175,6 @@ export class TitleScene extends Phaser.Scene {
         },
         130,
       );
-    if (info.status !== "empty") this.deleteButton(info.slot, 858, y);
   }
 
   /** Restart this day drops the day in progress for the morning. It asks twice. */
@@ -190,28 +198,6 @@ export class TitleScene extends Phaser.Scene {
         else this.scene.restart();
       },
       150,
-    );
-  }
-
-  /** Delete asks twice, so one stray tap cannot erase a save. */
-  private deleteButton(slot: number, x: number, y: number): void {
-    let asked = false;
-    const b = this.button(
-      x,
-      y,
-      "Delete",
-      () => {
-        if (!asked) {
-          asked = true;
-          b.setLabel("Sure?");
-          this.note.setText(`Delete slot ${slot}? Press Sure? to confirm.`);
-          return;
-        }
-        deleteSlot(browserKv, slot);
-        this.scene.restart();
-      },
-      90,
-      true,
     );
   }
 

@@ -30,7 +30,7 @@ import {
   type Cmd,
   type HeartEvent,
 } from "../core/heartevents";
-import { hatById } from "../core/hats";
+import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { dateOf } from "../core/calendar";
 import {
@@ -979,7 +979,9 @@ export class HeartEventScene extends Phaser.Scene {
         .setOrigin(0.5, 1)
         .setVisible(false);
     const worn = who === "player" ? this.state.wardrobe.worn : undefined;
-    const color = worn ? hatById(worn)?.color : this.story?.hats?.[who];
+    const color = worn
+      ? wornColour(this.state.wardrobe, "hat")
+      : this.story?.hats?.[who];
     if (color) this.wear(a, color, worn);
     this.actors.set(who, a);
     return a;

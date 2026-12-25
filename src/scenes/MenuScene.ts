@@ -5,7 +5,8 @@ import { isGuest } from "../net/session";
 import type { GameState } from "../core/save";
 import { escTaken } from "./escape";
 import { STATE_KEY } from "./state";
-import { closeButton, STRIP_H, tab } from "./ui-kit";
+import { coverWorld } from "./panel";
+import { closeButton, nameplate, tab, TAB_W, TEXT, tipBox } from "./ui-kit";
 
 /** The tabs of the in-game menu, in Stardew's order (note 49). */
 export const MENU_TABS = [
@@ -13,10 +14,10 @@ export const MENU_TABS = [
   { key: "skills", label: "Skills" },
   { key: "social", label: "Social" },
   { key: "map", label: "Map" },
-  { key: "crafting", label: "Craft" },
+  { key: "crafting", label: "Crafting" },
   { key: "animals", label: "Animals" },
-  { key: "special", label: "Special" },
-  { key: "collections", label: "Collect" },
+  { key: "special", label: "Special Items" },
+  { key: "collections", label: "Collections" },
   { key: "guide", label: "Guide" },
   { key: "options", label: "Options" },
   { key: "exit", label: "Exit" },
@@ -28,17 +29,17 @@ export type MenuTab = (typeof MENU_TABS)[number]["key"];
 interface TabHooks {
   /** True while the tab owns the keyboard (a key capture), so Esc, E and Page keys wait. */
   menuBusy?: () => boolean;
+  /** Offered Esc before the menu closes; true when the tab used it (a sub-page). */
+  menuEscape?: () => boolean;
   /** Called before the menu closes, so the tab can save. */
   beforeMenuClose?: () => void;
 }
 
-const TAB_W = 72;
-const TAB_GAP = 3;
-/** The on tab runs to the panel's inner line: panel rows 0 to 9 are 40 units. */
-const ON_H = STRIP_H + 40;
-/** Off tabs stand on the frame, a pixel lower than the on tab's foot would be. */
-const OFF_TOP = 4;
-const OFF_BOTTOM = STRIP_H + 16;
+const TAB_GAP = 4;
+/** Clear of the panel's gold corner. */
+const TABS_X = 32;
+/** Where the open page's name plate ends: beside the close button. */
+const NAME_RIGHT = 904;
 
 /**
  * The tabbed in-game menu (note 49). It draws only the tab strip. Each tab is
@@ -50,7 +51,9 @@ export class MenuScene extends Phaser.Scene {
   private tab: MenuTab = "pack";
   /** The tabs shown: Animals and Special Items stay hidden until they have something (note 49). */
   private tabs: (typeof MENU_TABS)[number][] = [...MENU_TABS];
-  private tabObjs: Phaser.GameObjects.GameObject[] = [];
+  private tabObjs: { destroy(): void }[] = [];
+  /** The name under the tab that the mouse is on. */
+  private tip: { destroy(): void }[] = [];
 
   constructor() {
     super("menu");
@@ -61,6 +64,7 @@ export class MenuScene extends Phaser.Scene {
       ? (data!.tab as MenuTab)
       : "pack";
     this.tabObjs = [];
+    this.tip = [];
     const g = this.registry.get(STATE_KEY) as GameState | undefined;
     const hide = g ? hiddenTabs(g, isGuest()) : [];
     this.tabs = MENU_TABS.filter((t) => !hide.includes(t.key));
@@ -70,10 +74,12 @@ export class MenuScene extends Phaser.Scene {
 
   create(): void {
     // A touch screen has no Esc: a close button ends the strip.
-    closeButton(this, 872, 0, () => this.close());
+    coverWorld(closeButton(this, 908, 2, () => this.close()));
     const kb = this.input.keyboard;
     kb?.on("keydown-ESC", () => {
-      if (!escTaken(this)) this.close();
+      // A paused tab has a screen over it, which owns Esc.
+      if (escTaken(this) || this.busyOver()) return;
+      if (!this.hooks().menuEscape?.()) this.close();
     });
     kb?.on("keydown-E", () => this.close());
     kb?.on("keydown-PAGE_UP", () => this.step(-1));
@@ -82,37 +88,53 @@ export class MenuScene extends Phaser.Scene {
     this.launchTab();
   }
 
-  /** The strip: the current tab opens into the panel (bottom at 40, the panel's rim), the others sit lower. */
+  /** The strip: an icon a page, the open one raised and joined to it, and the open page's name. */
   private drawTabs(): void {
+    this.hideTip();
     this.tabObjs.forEach((o) => o.destroy());
     this.tabObjs = [];
     this.tabs.forEach((t, i) => {
-      const on = t.key === this.tab;
-      const x = 8 + i * (TAB_W + TAB_GAP);
-      const made = tab(
-        this,
-        x,
-        on ? 0 : OFF_TOP,
-        TAB_W,
-        on ? ON_H : OFF_BOTTOM - OFF_TOP,
-        t.label,
-        on,
-        // The hit area stays at least the old 36 units.
-        on ? ON_H : 36,
-        on ? 22 : (OFF_BOTTOM - OFF_TOP) / 2,
-      );
+      const x = TABS_X + i * (TAB_W + TAB_GAP);
+      const made = tab(this, x, t.key, t.key === this.tab);
       made.hit.on("pointerdown", () => this.show(t.key));
-      this.tabObjs.push(made.hit, made.label);
+      // A finger opens the page at once, and the plate names it.
+      made.hit.on("pointerover", (p: Phaser.Input.Pointer) => {
+        if (!p.wasTouch && t.key !== this.tab) this.showTip(x, t.label);
+      });
+      made.hit.on("pointerout", () => this.hideTip());
+      this.tabObjs.push(...made.parts);
     });
+    const open = this.tabs.find((t) => t.key === this.tab)!;
+    this.tabObjs.push(...nameplate(this, NAME_RIGHT, 28, open.label));
+  }
+
+  private showTip(x: number, name: string): void {
+    this.hideTip();
+    const text = this.add
+      .text(x + TAB_W / 2, 74, name, TEXT.body)
+      .setOrigin(0.5)
+      .setDepth(2);
+    const w = Math.ceil((text.width + 32) / 8) * 8;
+    const box = tipBox(this, x + TAB_W / 2 - w / 2, 56, w, 40).setDepth(1);
+    this.tip = [box, text];
+  }
+
+  private hideTip(): void {
+    this.tip.forEach((o) => o.destroy());
+    this.tip = [];
   }
 
   private hooks(): TabHooks {
     return this.scene.get(this.tab) as unknown as TabHooks;
   }
 
+  /** A screen opened over the tab (the gallery shelf) pauses it and owns Esc. */
+  private busyOver(): boolean {
+    return this.scene.isPaused(this.tab);
+  }
+
   private busy(): boolean {
-    // A screen opened over the tab (the gallery shelf) pauses it and owns Esc.
-    if (this.scene.isPaused(this.tab)) return true;
+    if (this.busyOver()) return true;
     return this.hooks().menuBusy?.() === true;
   }
 

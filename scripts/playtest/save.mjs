@@ -1,5 +1,5 @@
 // Save split browser check (note 52): night and resume records, Continue,
-// Restart this day, Export and Import, the two-tab guard and persist().
+// Restart this day, the Saves screen (copy, save to file, load), the two-tab guard and persist().
 // Needs `npm run dev`. About 1 minute.
 import fs from "node:fs";
 import {
@@ -12,6 +12,7 @@ import {
   finding,
   findings,
   waitTitle,
+  clickText,
 } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
@@ -38,7 +39,6 @@ const st = () =>
   });
 const scenes = () =>
   p.evaluate(() => window.__game.scene.getScenes(true).map((x) => x.scene.key));
-const card = (slot) => ({ x: 600, y: 142 + (slot - 1) * 64 });
 
 // 1. A night record and a resume record after the first sleep.
 await bot.key("z", 600);
@@ -64,7 +64,7 @@ await bot.shot("save-title");
 if (!sc.includes("title")) finding(`reload did not reach the title: ${sc}`);
 
 // 3. Continue loads the day in progress, not the morning.
-await p.mouse.click(card(1).x, card(1).y);
+await clickText(p, "Continue");
 await sleepMs(1500);
 const cont = await st();
 log("continue", JSON.stringify(cont), "mid", JSON.stringify(mid));
@@ -84,9 +84,9 @@ if (spot.tile.x !== spotAfter.x || spot.tile.y !== spotAfter.y)
 // 4. Restart this day returns to the morning record.
 await p.reload();
 await waitTitle(p);
-await p.mouse.click(745, 142);
+await clickText(p, "Restart this day");
 await sleepMs(300);
-await p.mouse.click(745, 142);
+await clickText(p, "Sure?");
 await sleepMs(1500);
 const rest = await st();
 log("restart", JSON.stringify(rest));
@@ -103,92 +103,75 @@ log(
   await p.evaluate(() => typeof navigator.storage?.persist),
 );
 
-// 6. Export from Options, then Import the file into the first empty slot.
+// 6. The Saves screen: copy, save to a file, load that file into a free slot, refuse bad files.
 await p.reload();
 await waitTitle(p);
-await p.keyboard.press("KeyO");
+await clickText(p, "Saves");
 await sleepMs(800);
-await bot.shot("save-options");
-const optTexts = () =>
+await bot.shot("save-manager");
+const texts = () =>
   p.evaluate(() =>
     window.__game.scene
       .getScenes(true)
       .flatMap((x) => x.children.list)
       .filter((o) => o.type === "Text")
-      .map((o) => `${o.text}@${Math.round(o.x)},${Math.round(o.y)}`),
+      .map((o) => o.text),
   );
-let found;
-for (let i = 0; i < 45 && !found; i++) {
-  await p.keyboard.press("ArrowDown");
-  await sleepMs(60);
-  found = (await optTexts()).find((t) => t.startsWith("Export@"));
-}
-if (!found) finding("never reached the Save file row in Options");
+const hasSlot = async (n) => {
+  const k = await keys();
+  return (
+    k.includes(`elderglen-save-slot-${n}`) &&
+    k.includes(`elderglen-resume-slot-${n}`)
+  );
+};
+const record = (n) =>
+  p.evaluate((n) => localStorage[`elderglen-save-slot-${n}`], n);
+await clickText(p, "Copy");
+await sleepMs(500);
+if (!(await hasSlot(2))) finding("Copy did not fill slot 2 with both records");
+if ((await record(2)) !== (await record(1)))
+  finding("the copy in slot 2 is not the night of slot 1");
+const dl = p.waitForEvent("download", { timeout: 5000 }).catch(() => null);
+await clickText(p, "Save to file");
+const d = await dl;
+if (!d) finding("Save to file gave no download");
 else {
-  await bot.shot("save-options-file");
-  const [x, y] = found.split("@")[1].split(",").map(Number);
-  const dl = p.waitForEvent("download", { timeout: 5000 }).catch(() => null);
-  await p.mouse.click(x, y);
-  const d = await dl;
-  if (!d) finding("Export gave no download");
-  else {
-    const path = `${OUT}/${d.suggestedFilename()}`;
-    await d.saveAs(path);
-    const j = JSON.parse(fs.readFileSync(path, "utf8"));
-    log(
-      "export",
-      d.suggestedFilename(),
-      fs.statSync(path).size,
-      "bytes",
-      Object.keys(j),
-    );
-    if (j.format !== "elderglen-export" || !j.night)
-      finding("export file shape wrong");
-    if (!j.resume) finding("export has no resume record");
-    // Import into the first empty slot (slot 2).
-    const imp = (await optTexts()).find((t) => t.startsWith("Import@"));
-    const [ix, iy] = imp.split("@")[1].split(",").map(Number);
+  const path = `${OUT}/${d.suggestedFilename()}`;
+  await d.saveAs(path);
+  const j = JSON.parse(fs.readFileSync(path, "utf8"));
+  log("file", d.suggestedFilename(), fs.statSync(path).size, "bytes");
+  if (j.format !== "elderglen-export" || !j.night)
+    finding("export file shape wrong");
+  if (!j.resume) finding("export has no resume record");
+  const load = async (file) => {
     const fc = p.waitForEvent("filechooser", { timeout: 5000 });
-    await p.mouse.click(ix, iy);
-    await (await fc).setFiles(path);
+    await clickText(p, "Load from file");
+    await (await fc).setFiles(file);
     await sleepMs(800);
-    const said = (await optTexts()).filter((t) =>
-      /Imported|slot|file/i.test(t),
-    );
-    log("import says", JSON.stringify(said));
-    if (!(await keys()).includes("elderglen-save-slot-2"))
-      finding("Import did not fill slot 2");
-    if (!(await keys()).includes("elderglen-resume-slot-2"))
-      finding("Import did not carry the resume record");
-    // Bad files.
-    for (const [name, body] of [
-      ["junk.json", "not json"],
-      ["wrong.json", JSON.stringify({ format: "other" })],
-      ["newer.json", JSON.stringify({ ...j, exportVersion: 99 })],
-    ]) {
-      const again = (await optTexts()).find((t) => t.startsWith("Import@"));
-      log("import button now at", again);
-      const [jx, jy] = again.split("@")[1].split(",").map(Number);
-      const fc2 = p.waitForEvent("filechooser", { timeout: 5000 });
-      await p.mouse.click(jx, jy);
-      await (
-        await fc2
-      ).setFiles({
-        name,
-        mimeType: "application/json",
-        buffer: Buffer.from(body),
-      });
-      await sleepMs(500);
-      log(
-        name,
-        JSON.stringify(
-          (await optTexts()).filter((t) =>
-            /not an|newer|could not|Imported/i.test(t),
-          ),
-        ),
-      );
-    }
+  };
+  await load(path);
+  await bot.shot("save-load-file");
+  await clickText(p, "Put in free slot 3");
+  await sleepMs(500);
+  if (!(await hasSlot(3))) finding("the file did not fill slot 3");
+  // Bad files say so and change nothing.
+  const before = (await keys()).join();
+  for (const [name, body] of [
+    ["junk.json", "not json"],
+    ["wrong.json", JSON.stringify({ format: "other" })],
+    ["newer.json", JSON.stringify({ ...j, exportVersion: 99 })],
+  ]) {
+    await load({
+      name,
+      mimeType: "application/json",
+      buffer: Buffer.from(body),
+    });
+    const now = await texts();
+    if (now.some((t) => t.startsWith("Put in free slot")))
+      finding(`${name} was taken as a save`);
+    log(name, JSON.stringify(now.filter((t) => /file|newer/i.test(t))));
   }
+  if ((await keys()).join() !== before) finding("a bad file changed the saves");
 }
 
 // 7. Two-tab guard: a second tab in the same browser context is covered.
@@ -278,4 +261,4 @@ await b.close();
   await l.b.close();
 }
 log("FINDINGS:\n" + (findings.length ? findings.join("\n") : "none"));
-process.exit(0);
+process.exit(findings.length ? 1 : 0);

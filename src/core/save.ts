@@ -316,6 +316,11 @@ export interface GameState extends WorldState {
   /** Water left in the can (note 103). */
   canWater: number;
   /**
+   * Real time spent in this game, in ms (note 52). Display only, never game logic. Absent until
+   * some has passed; a save from before it starts to count when next played.
+   */
+  playedMs?: number;
+  /**
    * Random source for tool outcomes (issue 977). Unset means Math.random. Never
    * saved; tests and replays set it to a fixed or seeded function.
    */
@@ -560,6 +565,8 @@ interface SaveData {
   kind?: "night" | "resume";
   /** Wall clock ms when written. Display only, never game logic. */
   savedAt?: number;
+  /** Whole seconds of play. Absent in saves made before it was counted. */
+  playedSeconds?: number;
   /** Resume only: where the player stands. Absent in the mines and combat areas. */
   at?: ResumeSpot;
   /** The farm field's wild goods, stored so a load does not roll them again. */
@@ -757,6 +764,7 @@ export function serialize(
   const data: SaveData = {
     version: SAVE_VERSION,
     farmType: g.farmType,
+    ...(g.playedMs ? { playedSeconds: Math.floor(g.playedMs / 1000) } : {}),
     look: g.look,
     day: g.day.clock.day,
     energy: g.day.energy.current,
@@ -1123,6 +1131,7 @@ export function deserialize(text: string): GameState | undefined {
     g.elderfruit = Math.min(raw.elderfruit, ELDERFRUIT_TOTAL);
     g.day.energy.max = maxEnergyFor(g.elderfruit);
   }
+  if (isCount(raw.playedSeconds)) g.playedMs = raw.playedSeconds * 1000;
   g.day.restore(day, energy, isCount(raw.minutes) ? raw.minutes : undefined);
   g.day.energy.wasExhausted = raw.exhausted === true;
   g.skills.levelledToday = raw.levelled === true;

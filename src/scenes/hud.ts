@@ -1,3 +1,5 @@
+import { NewsFeed } from "./newsfeed";
+import type { NewsLog } from "../core/messages";
 import Phaser from "phaser";
 import { audio } from "../audio/engine";
 import { DEBUG_TOOLS } from "../core/debugtools";
@@ -20,7 +22,7 @@ import type { GameState } from "../core/save";
 import { weaponById } from "../core/combat";
 import type { Settings } from "../core/bindings";
 import { desktopHint } from "./controls";
-import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
+import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE, PANEL_W } from "./hudpanel";
 import { itemTip, type ItemTip } from "../core/itemtip";
 import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
@@ -103,7 +105,7 @@ const ROW_W = 76;
 export class Hud {
   readonly objects: Phaser.GameObjects.GameObject[] = [];
   private readonly status: Phaser.GameObjects.Text;
-  private readonly message: Phaser.GameObjects.Text;
+  private readonly news: NewsFeed;
   private readonly panel: HudPanel;
   private readonly hint: Phaser.GameObjects.Text;
   private readonly hintBox: Phaser.GameObjects.NineSlice;
@@ -139,6 +141,8 @@ export class Hud {
   /** Which row of backpack slots the bar is showing. */
   private row = 0;
   private hintsOn = true;
+  /** True while a menu window is open over the farm. */
+  private covered = false;
   /** Touch column: the first slot position shown, and how many fit. */
   private scrollTop = 0;
   private visibleCount = 1;
@@ -156,7 +160,7 @@ export class Hud {
   private sideObjects: Phaser.GameObjects.Components.Transform[] = [];
   private readonly tooltip: Tooltip;
   private lastState: GameState | undefined;
-  private lastMessage = "";
+  private chimed = 0;
   private drag: { y: number; top: number; moved: boolean } | undefined;
 
   constructor(
@@ -190,10 +194,6 @@ export class Hud {
     this.hint.setText(this.touch ? "" : desktopHint(settings.bindings));
     this.hintsOn = settings.showHints && !this.touch;
     this.showHint();
-    this.message = scene.add.text(16 + ox, 84, "", {
-      ...TEXT.body,
-      ...WORLD_TEXT,
-    });
     // Clock panel, energy and health bars (note 102).
     this.panel = new HudPanel(
       scene,
@@ -202,14 +202,8 @@ export class Hud {
       USE_R,
     );
     this.objects.push(...this.panel.objects);
-    this.objects.push(
-      this.strip,
-      this.status,
-      this.hintBox,
-      this.hint,
-      this.message,
-    );
-    this.sideObjects = [this.status, this.hintBox, this.hint, this.message];
+    this.objects.push(this.strip, this.status, this.hintBox, this.hint);
+    this.sideObjects = [this.status, this.hintBox, this.hint];
     this.sideBaseY = this.sideObjects.map((o) => o.y);
 
     const BAR_W = barWidth(SLOT);
@@ -219,6 +213,8 @@ export class Hud {
       .text(BASE_W / 2, BAR_Y - 14, "", { ...TEXT.body, ...WORLD_TEXT })
       .setOrigin(0.5, 1);
     this.objects.push(this.heldName);
+    this.news = new NewsFeed(scene);
+    this.objects.push(...this.news.objects);
     this.tooltip = new Tooltip(scene);
     this.objects.push(...this.tooltip.objects);
     for (let i = 0; i < TOOLBAR_SIZE; i++) {
@@ -345,7 +341,7 @@ export class Hud {
     );
     if (this.touch) {
       // Menu and Journal stack under the clock panel; Craft and Hats sit beside it.
-      const colX = PANEL_LEFT_BASE + 86;
+      const colX = PANEL_LEFT_BASE + (PANEL_W - 92) / 2;
       skills.move(colX, PANEL_BOTTOM + 52);
       journal.move(colX, PANEL_BOTTOM + 8);
       craft.move(PANEL_LEFT_BASE - 96, 16);
@@ -536,14 +532,34 @@ export class Hud {
     return this.slot + 2 * COL_X;
   }
 
+  /** Draw the small news above the lowest parts of the HUD (note 146 G7). */
+  showNews(log: NewsLog): void {
+    // A new line chimes, unless the action that made it already made a sound.
+    if (log.posted !== this.chimed && audio.quietFor(300))
+      audio.sfx("ui.notify");
+    this.chimed = log.posted;
+    const bottomBar = !this.touch && !this.barUp;
+    this.news.draw(
+      this.covered ? [] : log.lines,
+      this.touch ? this.colW() + 12 : 16,
+      bottomBar ? this.barBox.y - 12 : this.uh - 16,
+    );
+  }
+
   /** Show or hide the control hint box. Touch has no keyboard hint. */
   setHintsShown(on: boolean): void {
     this.hintsOn = on && !this.touch;
     this.showHint();
   }
 
+  /** A menu window is open (or gone again): the hint box makes room. */
+  setCovered(on: boolean): void {
+    this.covered = on;
+    this.showHint();
+  }
+
   private showHint(): void {
-    const on = this.hintsOn;
+    const on = this.hintsOn && !this.covered;
     this.hint.setVisible(on);
     this.hintBox.setVisible(on);
     resizeBox(this.hintBox, this.hint.width + 32, this.hint.height + 24);
@@ -632,21 +648,10 @@ export class Hud {
     return uy >= b.y && uy <= b.y + b.h && ux >= b.x && ux <= b.x + b.w;
   }
 
-  update(
-    g: GameState,
-    selected: number,
-    message: string,
-    showHealth = false,
-    note = "",
-  ): void {
+  update(g: GameState, selected: number, showHealth = false, note = ""): void {
     this.lastState = g;
     this.panel.update(g, showHealth);
     this.status.setText(note);
-    this.message.setText(message);
-    // A new line of news chimes, unless the action that made it already made a sound.
-    if (message !== this.lastMessage && message !== "" && audio.quietFor(300))
-      audio.sfx("ui.notify");
-    this.lastMessage = message;
     const now = heldAt(g, selected);
     this.heldName.setText(
       now.kind === "item" ? (itemById(now.id)?.name ?? now.id) : "",

@@ -6,7 +6,7 @@
 // Run with `npm run dev` going: node scripts/playtest/hearthwell.mjs
 // (BASE_URL=http://localhost:5174/ if the dev server picked another port.)
 import { readFileSync } from "node:fs";
-import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
+import { launch, Bot, log, sleepMs, finding, findings, said } from "./lib.mjs";
 
 // Interior sizes change, so read each interior's standing tile at its door (the
 // "entry" marker) and the tile below its counter from the map file.
@@ -140,7 +140,7 @@ for (const [id, x, doorX, doorY, cx] of [
   await bot.walkTo(...interior(id).counter);
   await bot.face("up");
   await bot.key("KeyX", 300);
-  const said = (await bot.dbg()).message;
+  const text = await said(p);
   if (id === "library") {
     // The library counter opens the gallery (note 104), not a line.
     const open = await p.evaluate(() =>
@@ -151,9 +151,9 @@ for (const [id, x, doorX, doorY, cx] of [
       log("the library counter: the gallery opened");
       await bot.key("Escape", 350);
     }
-  } else if (!said.includes("Nobody is here yet"))
-    finding(`the ${id} counter said "${said}"`);
-  else log(`the ${id} counter: "${said}"`);
+  } else if (!text.includes("Nobody is here yet"))
+    finding(`the ${id} counter said "${text}"`);
+  else log(`the ${id} counter: "${text}"`);
   await door(
     ...interior(id).exit,
     "down",
@@ -206,12 +206,12 @@ for (const [x, what, line] of [[101, "road news board", ""]]) {
   }
   await bot.face("up");
   await bot.key("KeyX", 300);
+  const text = await said(p);
   const s = await bot.snap();
-  const said = (await bot.dbg()).message;
   if (s.scenes.length !== 1 || s.scenes[0] !== "farm")
     finding(`the ${what} opened ${s.scenes}`);
-  if (!said || !said.includes(line)) finding(`the ${what} said "${said}"`);
-  else log(`the ${what}: "${said}"`);
+  if (!text || !text.includes(line)) finding(`the ${what} said "${text}"`);
+  else log(`the ${what}: "${text}"`);
 }
 
 // Out by the Mountain exit and back.

@@ -4,7 +4,8 @@ import {
   type SlotStores,
   type WriteResult,
 } from "../core/records";
-import type { GameState, ResumeSpot } from "../core/save";
+import { keepBackup, withRoom } from "../core/backups";
+import { deserialize, type GameState, type ResumeSpot } from "../core/save";
 import {
   activeSlot,
   migrateLegacySave,
@@ -21,7 +22,8 @@ import {
 } from "../core/bindings";
 
 /** Browser storage as plain key and value. Reads and writes never throw. */
-export const browserKv: KeyValue = {
+/** The plain store. Backups and the save manager use it; everything else uses `browserKv`. */
+export const rawKv: KeyValue = {
   get(key) {
     try {
       return localStorage.getItem(key);
@@ -46,6 +48,9 @@ export const browserKv: KeyValue = {
     }
   },
 };
+
+/** A refused write drops the oldest backup first: a save always wins (note 52). */
+export const browserKv: KeyValue = withRoom(rawKv);
 
 // The one save from before slots, and the "beaver-valley" one before it, move
 // into slot 1 the first time this loads (note 52, ADR 0011).
@@ -127,7 +132,25 @@ export function nightSave(
   sleptAt?: { x: number; y: number },
 ): WriteResult {
   if (tabGuard.blocked || isGuest()) return BLOCKED;
-  return noted(saveNight(browserStores(), g, sleptAt));
+  const slot = activeSlot(browserKv);
+  backup(() => {
+    // Starting over writes an earlier day over a farm: keep that farm first.
+    const old = browserStores().night.read();
+    const day = old ? (deserialize(old)?.day.clock.day ?? 0) : 0;
+    if (day > g.day.clock.day) keepBackup(rawKv, slot, "replace", Date.now());
+  });
+  const r = noted(saveNight(browserStores(), g, sleptAt));
+  if (r.ok) backup(() => keepBackup(rawKv, slot, "morning", Date.now()));
+  return r;
+}
+
+/** A backup that fails must never stop the save itself. */
+function backup(run: () => void): void {
+  try {
+    run();
+  } catch {
+    // Play on without this backup.
+  }
 }
 
 /** Write the resume record, with the player's tile where the farm gives one. */

@@ -1,3 +1,4 @@
+import { DECK_ROWS } from "../core/decklift";
 import { BRIDGE_MAP } from "../core/bridge";
 import { paintEastBridge } from "./bridge-draw";
 import { glimpseKey } from "../core/artseason";
@@ -321,7 +322,8 @@ function pick(
 /**
  * The three arch bridges (note 127 C8): `bridge-arch` centred on each `bridge-<name>` region,
  * its foot 74 px below the region's top edge (the key frame's placement), flat on the ground
- * under the figures so a walker on the deck shows over it.
+ * under the figures so a walker on the deck shows over it. The near parapet and the stonework
+ * below it are drawn again in front of everyone on the deck (note 146 G14).
  */
 function paintBridges(env: MapArtEnv, season: (key: string) => string): void {
   const key = pick(env, season, "bridge-arch-spring");
@@ -330,13 +332,40 @@ function paintBridges(env: MapArtEnv, season: (key: string) => string): void {
   for (const name of ["north", "middle", "south"]) {
     const r = regionOf(env, `bridge-${name}`);
     if (!r) continue;
-    env.add(
-      footOrigin(
-        env.scene.add.image((r.x + r.w / 2) * ts, r.y * ts + 74, key),
-        key,
-      ).setDepth(DEPTH.decal + 1),
-    );
+    const at = (k: string, depth: number): void => {
+      env.add(
+        footOrigin(
+          env.scene.add.image((r.x + r.w / 2) * ts, r.y * ts + 74, k),
+          key,
+        ).setDepth(depth),
+      );
+    };
+    // Under the figures' ground shadows (decal + 0.5).
+    at(key, DEPTH.decal + 0.25);
+    at(parapetKey(env.scene, key), sortDepth((r.y + DECK_ROWS) * ts + 1));
   }
+}
+
+/**
+ * The arch picture with everything above its near parapet cut away. The parapet's top follows
+ * the hump of the picture's own seed (bridge-arch3-seed.py).
+ */
+function parapetKey(scene: Phaser.Scene, key: string): string {
+  const out = `${key}-near`;
+  if (scene.textures.exists(out)) return out;
+  const src = scene.textures.get(key).getSourceImage() as CanvasImageSource & {
+    width: number;
+    height: number;
+  };
+  const canvas = scene.textures.createCanvas(out, src.width, src.height)!;
+  for (let x = 0; x < src.width; x++) {
+    const u = (x + 0.5 - src.width / 2) / (src.width / 2);
+    const top = 49 - Math.round(16 * (1 - u * u));
+    const h = src.height - top;
+    canvas.context.drawImage(src, x, top, 1, h, x, top, 1, h);
+  }
+  canvas.refresh();
+  return out;
 }
 
 /**

@@ -25,7 +25,15 @@ const SCREENS = [
   ["cooking"],
   ["coop-bench"],
   ["crafting"],
-  ["debug"],
+  ["debug", { group: "items" }],
+  ["debug", { group: "tools" }],
+  ["debug", { group: "farmer" }],
+  ["debug", { group: "world" }],
+  ["debug", { group: "farm" }],
+  ["debug", { group: "people" }],
+  ["debug", { group: "story" }],
+  ["debug", { group: "mine" }],
+  ["debug", { group: "art" }],
   ["equipment"],
   ["furnace"],
   ["gallery"],
@@ -46,6 +54,7 @@ const SCREENS = [
   ["mailbox"],
   // As the title opens it, with a frame of its own.
   ["options"],
+  ["options", { page: "controls" }],
   ["orders", { intro: false }],
   ["requests"],
   ["requests", { list: true }],
@@ -123,8 +132,8 @@ const measure = (key) => {
     if (own) b.name = `button ${own.name}`;
   }
   const out = [];
-  // The panel's rim is 40 units wide; its inner line may be touched.
-  const rim = { l: 36, r: 924, t: hosted ? 44 : 34, b: 504 };
+  // Text keeps 36 units from the sides. A menu page's own rim (20 units) starts at 32, under the tabs, and at 500.
+  const rim = { l: 36, r: 924, t: hosted ? 50 : 34, b: hosted ? 500 : 504 };
   for (const a of all)
     if (!inside(a, rim))
       out.push(
@@ -210,8 +219,16 @@ for (const [size, width, height, touch] of SIZES) {
       }
       for (const f of await p.evaluate(measure, key)) found.add(f);
       const cut = await p.evaluate((k) => {
-        const v = window.__game.scene.getScene(k).cameras.main.worldView;
-        return v.x > 0.5 || v.y > 0.5 || v.right < 959.5 || v.bottom < 539.5;
+        const sc = window.__game.scene.getScene(k);
+        const v = sc.cameras.main.worldView;
+        // A menu page stands 20 units lower in the window (HOST_SHIFT).
+        const up = sc.scene.settings.data?.menuHost === true ? 20 : 0;
+        return (
+          v.x > 0.5 ||
+          v.y > 0.5 - up ||
+          v.right < 959.5 ||
+          v.bottom < 539.5 - up
+        );
       }, key);
       if (cut) found.add("the box is larger than the window");
       if (found.size)

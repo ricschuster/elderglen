@@ -24,6 +24,9 @@ It is slice 1 work (`33_build_order.md`).
 - **How crafting works follows Stardew.** A crafting tab in the pause menu lists
   the recipes the player knows. A recipe crafts when the pack holds every
   ingredient. The result goes to the pack and is placed from the toolbar.
+  The tab is a grid of icons (note 146 G4): known recipes first, faded when goods
+  are missing, unlearned ones as dark shapes; a panel shows the picked recipe
+  with each ingredient as have / need.
 - **A workbench is bought from the carpenter** for 2,000g (Stardew's price) and
   placed in the house. Crafting at it also draws on any chest next to it, so a
   player can keep wood and stone in chests. The pause menu tab still works

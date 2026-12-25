@@ -93,3 +93,7 @@ Each bin line records who shipped it (`by`; lines of different players do not me
 shipper their own lines, into the host's pooled wallet when the wallet mode is shared. `Settlement.byPlayer` gives
 the split for the summary. Single player is unchanged. The bin panel and the Shipped summary print the split
 (`settlementSplitText`, placeholder labels Host and Player N) only when two or more players have proceeds.
+
+Note 146 G17: the bin screen shows the pack and the bin as icon cells, with the goods last put in on
+their own line. A tap moves a stack; a right click, or "Tap: part", moves a part. The summary and the
+morning report show icons and turn pages when long.

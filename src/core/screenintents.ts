@@ -3,6 +3,7 @@
 // Applied by the host, and again on every guest's copy when the host's `applied` arrives. Whether
 // the sender may use the screen at all (open, lock, reach) is judged by the host first
 // (`GameRoomWorld`, `Screens`). Free of Phaser and the DOM.
+import { readGlassRecipe } from "./glass";
 import {
   type Building,
   SPECIES,
@@ -182,6 +183,8 @@ export function applyScreenIntent(
       const chests = b ? g.chests.near(b.map, b.x, b.y) : [];
       return asPlayer(g, by, () => craft(g, id, chests));
     }
+    case "glass-read":
+      return asPlayer(g, by, () => readGlassRecipe(g));
     case "cook": {
       const id = intent.dish;
       if (typeof id !== "string") return "bad cook";

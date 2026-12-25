@@ -1,3 +1,4 @@
+import type { FarmScene } from "./FarmScene";
 import { ENERGY_FLOOR } from "../core/energy";
 import { audio } from "../audio/engine";
 import { itemById } from "../core/items";
@@ -217,6 +218,7 @@ export class FishingScene extends Phaser.Scene {
           : { kind: b.kind, item: b.item ?? "" };
     this.effects = PLAIN_RIG;
     this.distance = 0.5;
+    this.pose("out");
     this.tutorial = this.state.fishing.total === 0;
     this.info.setText("");
     this.biteArrives();
@@ -256,8 +258,14 @@ export class FishingScene extends Phaser.Scene {
       this.cast();
   }
 
+  /** The farmer behind the panel holds the rod back, then out with the line (note 146 G2). */
+  private pose(held: "back" | "out" | undefined): void {
+    (this.scene.get("farm") as FarmScene).showRod(this.cfg.rod, held);
+  }
+
   private showAim(): void {
     this.phase = "aim";
+    this.pose("back");
     this.charge = 0;
     this.fight = undefined;
     this.bang.setVisible(false);
@@ -391,6 +399,7 @@ export class FishingScene extends Phaser.Scene {
       return;
     }
     this.distance = distanceShare(spot, this.rod.range);
+    this.pose("out");
     const g = this.state;
     const { season } = dateOf(g.day.clock.day);
     this.tutorial = g.fishing.total === 0;
@@ -727,6 +736,7 @@ export class FishingScene extends Phaser.Scene {
   }
 
   private close(): void {
+    this.pose(undefined);
     this.scene.stop();
     this.scene.resume("farm");
   }

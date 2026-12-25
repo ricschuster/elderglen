@@ -254,3 +254,17 @@ swapping the window's style.
   piece hangs on a built-in spot. Bought windows still hang anywhere else on the wall.
 - **Start set:** no window slot any more. Old saves keep the start window they have as
   furniture; at (34, 29) at tiers 0 and 1 it sits on spot A, so it reads as a swapped style.
+
+## The glass menu (note 146 G25, 2026-12-25)
+
+Action on the weather glass opens a small menu (`GlassScene`; Stardew's TV also has several
+channels, from memory, but ours is an old glass of shapes and voices). Four rows: tomorrow's
+weather, the day's luck, a tip, and a recipe. Rows work by mouse, touch, arrows and 1 to 4.
+
+- **Luck** (`core/dayluck.ts`): five steps from the day number, so every player and every reload
+  agrees. Each season balances to zero. Numbers in note 07, "Day luck".
+- **Tip** (`content/glass.json`): Tuesday and Friday; other days the row is faded. Each tip is
+  true of the rules, so a rule change must check the list.
+- **Recipe**: a neighbour shares one dish on Sunday, repeated on Wednesday. Opening the page
+  teaches it (world flag `glass:<dish>`, the farm's for all players). Ten dishes that were learned
+  by skill level only until now, then the list starts over. No heart, quest or festival recipes.

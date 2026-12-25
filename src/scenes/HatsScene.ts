@@ -3,7 +3,7 @@ import { pieceById } from "../core/clothes";
 import { hatById } from "../core/hats";
 import type { GameState } from "../core/save";
 import { frame, Menu, type Row, hintLine } from "./panel";
-import { iconKey } from "./art";
+import { iconKey, paintPlayer } from "./art";
 import { isGiftRibbon } from "./art-ribbons";
 import { STATE_KEY } from "./state";
 import { dispatch, followGuest } from "./guestlive";
@@ -16,12 +16,16 @@ import type { TailorKind } from "../core/clothes";
 export class HatsScene extends Phaser.Scene {
   private state!: GameState;
   private menu!: Menu;
+  /** Opened from a slot on the pack page, so closing goes back there. */
+  private fromPack = false;
 
   constructor() {
     super("hats");
   }
 
-  init(): void {
+  init(data?: { from?: "pack" }): void {
+    this.fromPack = data?.from === "pack";
+    this.scene.settings.data = {}; // a later plain open must not inherit it
     this.state = this.registry.get(STATE_KEY) as GameState;
   }
 
@@ -49,6 +53,7 @@ export class HatsScene extends Phaser.Scene {
   }
 
   private refresh(): void {
+    paintPlayer(this, this.state);
     const w = this.state.wardrobe;
     const row = (id: string | undefined, label: string): Row => ({
       label,
@@ -132,6 +137,7 @@ export class HatsScene extends Phaser.Scene {
 
   private close(): void {
     this.scene.stop();
-    this.scene.resume("farm");
+    if (this.fromPack) this.scene.launch("menu", { tab: "pack" });
+    else this.scene.resume("farm");
   }
 }

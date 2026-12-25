@@ -1176,3 +1176,10 @@ Built numbers (`src/core/clock.ts`), all placeholders:
 - Lamps and lamp halos burn outdoors from night depth 0.1 (`LAMPS_ON_DEPTH`); window patches keep 0.4 of
   their strength in rain (`WINDOW_RAIN`). Both placeholders.
 - Rain cast by day, outdoors only (`RAIN_CAST`): red x0.73 - 29, green x0.79 - 3, blue x0.78 + 52.
+
+## Day luck
+
+`src/core/dayluck.ts` (note 146 G25). Steps very poor (-2) to very good (+2). Days in each season of 28
+are 3, 6, 10, 6 and 3, so the average is unchanged. Change per step: rare fish weight 10%, ladder
+chance 8%, each creature drop chance 8%. A chance that a very good day would push past 1 is left
+alone. The market lantern's rare fish lift multiplies on top.

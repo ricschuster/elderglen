@@ -1,3 +1,4 @@
+import { deckLift } from "../core/decklift";
 import type Phaser from "phaser";
 import { boxOverlaps } from "../core/creature-block";
 import { asideTiles } from "../core/creature-block";
@@ -13,7 +14,7 @@ import { PLAYER } from "./farm-consts";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { BOWL_KEY, PET_SHEET_KEY, paintBowl, paintPet } from "./art-pet";
 import { FollowShadow } from "./shadows";
-import { sortDepth } from "./depth";
+import { sortDepth, liftFigure } from "./depth";
 import type { FarmScene } from "./FarmScene";
 
 // The pet on the farm (note 122): wanders by day in fair weather, sleeps in the house at night and
@@ -299,7 +300,9 @@ export function syncPet(farm: FarmScene, dt: number): void {
     if (now >= a.until) pick(farm, a);
   }
   a.sprite.setPosition(a.x, a.y).setDepth(sortDepth(a.y));
-  a.shadow?.place(a.x, a.y, true, 1);
+  const lift = deckLift(farm.map, a.x, a.y);
+  liftFigure(a.sprite, 1, lift);
+  a.shadow?.place(a.x, a.y - lift, true, 1);
 }
 
 /** A small heart over a spot, rising and fading (placeholder, painted in code). */
@@ -424,15 +427,18 @@ export function maybeStartArrival(farm: FarmScene): void {
       const lines = arrival.lines;
       const say = (): void => {
         if (stage < lines.length) {
-          farm.message = `Dilly: ${lines[stage++]}`;
-          farm.render();
-          farm.time.delayedCall(2600, say);
+          // Each line waits in the box; the next follows when it is closed (note 146 G7).
+          farm.events.once("resume", () => farm.time.delayedCall(300, say));
+          farm.speakLine("Dilly", lines[stage++]!);
         } else {
           farm.petStart = { x: Math.floor(pet.x / ts), y: me.y };
           farm.petNaming = {
             finish: (): void => {
               farm.petNaming = undefined;
-              farm.message = `Dilly: ${arrival.named.replace("{name}", farm.state.pet.name)}`;
+              farm.speakLine(
+                "Dilly",
+                arrival.named.replace("{name}", farm.state.pet.name),
+              );
               pet.destroy();
               farm.petScene = false;
               farm.render();

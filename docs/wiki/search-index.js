@@ -740,7 +740,7 @@ window.WIKI_INDEX = [
     kw: "",
   },
   {
-    name: "Aldreth's Pot",
+    name: "Lane's Pot",
     cat: "Item",
     path: "items/aldreth-supper.html",
     kw: "",
@@ -1915,7 +1915,7 @@ window.WIKI_INDEX = [
     kw: "Cooking Kale Honey",
   },
   {
-    name: "Aldreth's Pot",
+    name: "Lane's Pot",
     cat: "Recipe",
     path: "recipes/aldreth-supper.html",
     kw: "Cooking Fried egg Potato",

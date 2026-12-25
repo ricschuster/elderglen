@@ -79,6 +79,14 @@ Draw order, back to front:
   2026-12-04; Stardew from memory, not checked). Aiming at a diagonal tile still turns
   vertically.
 
+## Tool use poses
+
+Tool use (note 146 G2) has no drawn sheets. `src/scenes/toolswing.ts` makes each pose from the
+approved idle cell: the near arm comes off, a new arm goes to the hand spot, and the tool's own
+icon turns round that hand. Spots, angles and times are one table in `src/core/swingpose.ts`. The
+rule acts on the press, so a chop shows a raise of 70 ms at most before the strike; the tool goes back up only while Use is held.
+Look run: `scripts/playtest/tool-swing-look.mjs`.
+
 ## What is saved
 
 A look is stored as ids, never as pixels: body, hair style and colour, outfit

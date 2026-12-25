@@ -45,11 +45,25 @@ export interface Count {
   done: number;
   total: number;
   missing: string[];
+  /** Each thing to collect, for a category of items; absent for the others. */
+  entries?: CountEntry[];
+}
+
+export interface CountEntry {
+  item: string;
+  name: string;
+  done: boolean;
 }
 
 export type Counter = (g: GameState) => Count;
 
 const nameOf = (id: string) => itemById(id)?.name ?? id;
+
+const entry = (item: string, done: boolean, name = nameOf(item)) => ({
+  item,
+  name,
+  done,
+});
 
 /** Crops and forage, the produce and forage that Stardew's tracker counts. */
 export const SHIPPABLE = [
@@ -64,6 +78,7 @@ export const COUNTERS: Record<string, Counter> = {
       done: SHIPPABLE.length - missing.length,
       total: SHIPPABLE.length,
       missing: missing.map(nameOf),
+      entries: SHIPPABLE.map((id) => entry(id, shippedOf(g, id) > 0)),
     };
   },
   bundles: (g) => {
@@ -105,6 +120,9 @@ export const COUNTERS: Record<string, Counter> = {
       done: all.length - missing.length,
       total: all.length,
       missing: missing.map((r) => nameOf(r.result.item)),
+      entries: all.map((r) =>
+        entry(r.result.item, g.achievements.hasCrafted(r.id)),
+      ),
     };
   },
   fish: (g) => {
@@ -118,6 +136,10 @@ export const COUNTERS: Record<string, Counter> = {
       done: total - missing.length,
       total,
       missing: missing.map((f) => f.name),
+      entries: [
+        ...FISH.map((f) => entry(f.id, g.fishing.has(f.id), f.name)),
+        ...SHELLFISH.map((s) => entry(s.id, g.pots.has(s.id), s.name)),
+      ],
     };
   },
   elderfruit: (g) => ({
@@ -136,6 +158,9 @@ export const COUNTERS: Record<string, Counter> = {
       done: all.length - missing.length,
       total: all.length,
       missing: missing.map((d) => d.name),
+      entries: all.map((d) =>
+        entry(d.id, g.achievements.hasCooked(d.id), d.name),
+      ),
     };
   },
 };
@@ -153,6 +178,7 @@ export interface CategoryProgress {
   /** Points this category adds to the ring's total, before rounding. */
   points: number;
   missing: string[];
+  entries?: CountEntry[];
 }
 
 export interface RingProgress {
@@ -189,6 +215,7 @@ export function sumRing(
       locked,
       points: c.weight * progress,
       missing: count?.missing ?? [],
+      ...(count?.entries ? { entries: count.entries } : {}),
     };
   });
   const exact = categories.reduce((n, c) => n + c.points, 0);
