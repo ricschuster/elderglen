@@ -57,7 +57,22 @@
     "scenery-summer-shell-grit",
     "scenery-summer-sea-rock-medium",
     "scenery-summer-sea-rock-small",
-    "scenery-summer-kingcups"
+    "scenery-summer-kingcups",
+    "scenery-summer-lantern-basket",
+    "scenery-summer-lantern-basket-lit",
+    "scenery-summer-driftwood-bench",
+    "scenery-summer-float-lantern-a-0",
+    "scenery-summer-float-lantern-a-1",
+    "scenery-summer-float-lantern-a-2",
+    "scenery-summer-float-lantern-a-3",
+    "scenery-summer-float-lantern-b-0",
+    "scenery-summer-float-lantern-b-1",
+    "scenery-summer-float-lantern-b-2",
+    "scenery-summer-float-lantern-b-3",
+    "scenery-summer-float-lantern-c-0",
+    "scenery-summer-float-lantern-c-1",
+    "scenery-summer-float-lantern-c-2",
+    "scenery-summer-float-lantern-c-3"
   ],
   "anchors": {
     "scenery-summer-bush-small-a": [18, 25],
@@ -116,6 +131,21 @@
     "scenery-summer-shell-grit": [18, 25],
     "scenery-summer-sea-rock-medium": [18, 25],
     "scenery-summer-sea-rock-small": [18, 25],
-    "scenery-summer-kingcups": [18, 25]
+    "scenery-summer-kingcups": [18, 25],
+    "scenery-summer-lantern-basket": [18, 25],
+    "scenery-summer-lantern-basket-lit": [18, 25],
+    "scenery-summer-driftwood-bench": [18, 25],
+    "scenery-summer-float-lantern-a-0": [18, 25],
+    "scenery-summer-float-lantern-a-1": [18, 25],
+    "scenery-summer-float-lantern-a-2": [18, 25],
+    "scenery-summer-float-lantern-a-3": [18, 25],
+    "scenery-summer-float-lantern-b-0": [18, 25],
+    "scenery-summer-float-lantern-b-1": [18, 25],
+    "scenery-summer-float-lantern-b-2": [18, 25],
+    "scenery-summer-float-lantern-b-3": [18, 25],
+    "scenery-summer-float-lantern-c-0": [18, 25],
+    "scenery-summer-float-lantern-c-1": [18, 25],
+    "scenery-summer-float-lantern-c-2": [18, 25],
+    "scenery-summer-float-lantern-c-3": [18, 25]
   }
 }

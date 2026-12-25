@@ -74,6 +74,19 @@ import type { Season } from "./calendar";
  * - `rope-rail` is two tiles long and repeats to the east; `rope-rail-end` is the last stake.
  * - `ice-hole-*` lies on the ice of one tile; the map closes that tile itself.
  * - `brazier-lit` has four frames; it and `snow-lantern-lit` stand in the place of the unlit piece.
+ *
+ * The Harvest Showing, Hollow Eve and Lamplight Evening (package A6b), on the festivals' own layers:
+ * - `show-counter`, `cider-stall` and `lantern-stall` are open behind, like the seed stall.
+ * - `show-judge`, `show-neighbour`, `show-child`, `show-baker` and `eve-guest` are the unnamed people of
+ *   the festivals: they stand still and have one look. Their faces are the people's own layers.
+ * - Hollow Eve's hedge is no scenery but a wall drawn from the map's cells: see `hedgeMazeKey`. The
+ *   `hedge-*` pieces are marked on a hedge cell: `-lantern`, `-sign` and `-wicket` hang on its front, so
+ *   the cell south of it is open; `-ball` is a clipped shape that stands on its top and hides
+ *   what lies north, so mark it only where hedge stands north of the cell.
+ * - The `eve-*` figures stand 6 px high in their tile, since the hedge south of a dead end covers 9 px.
+ * - `lantern-string` hangs between two `bunting-post`s, laid out like `bunting`.
+ * - `float-lantern-*` lies on the water, always burning, four frames. The rest of the lit pieces stand
+ *   in the place of the unlit one; `bonfire-lit` has four frames too.
  */
 export interface SceneryPiece {
   /** Width and height of the picture in px. */
@@ -1276,6 +1289,265 @@ const PIECES = {
     shadow: 30,
     seasons: ["winter"],
   },
+  bandstand: {
+    size: [100, 104],
+    footprint: [5, 3],
+    shadow: 84,
+    seeThrough: true,
+    seasons: ["fall"],
+  },
+  "show-table": {
+    size: [56, 42],
+    footprint: [3, 1],
+    shadow: 50,
+    seasons: ["fall"],
+  },
+  "show-counter": {
+    size: [60, 66],
+    footprint: [3, 1],
+    shadow: 52,
+    seasons: ["fall"],
+  },
+  "show-judge": {
+    size: [24, 44],
+    footprint: [1, 1],
+    shadow: 14,
+    seasons: ["fall"],
+  },
+  "show-neighbour": {
+    size: [28, 40],
+    footprint: [1, 1],
+    shadow: 14,
+    seasons: ["fall"],
+  },
+  "show-child": {
+    size: [18, 38],
+    footprint: [1, 1],
+    shadow: 14,
+    seasons: ["fall"],
+  },
+  "show-baker": {
+    size: [20, 40],
+    footprint: [1, 1],
+    shadow: 14,
+    seasons: ["fall"],
+  },
+  "cider-stall": {
+    size: [60, 66],
+    footprint: [3, 1],
+    shadow: 52,
+    seasons: ["fall"],
+  },
+  "apple-barrels": {
+    size: [40, 32],
+    footprint: [2, 1],
+    shadow: 36,
+    seasons: ["fall"],
+  },
+  "corn-stook": {
+    size: [28, 40],
+    footprint: [1, 1],
+    shadow: 24,
+    seasons: ["fall"],
+  },
+  "gourd-heap": {
+    size: [46, 32],
+    footprint: [3, 1],
+    shadow: 42,
+    seasons: ["fall"],
+  },
+  "hay-seat": {
+    size: [22, 18],
+    footprint: [1, 1],
+    shadow: 20,
+    seasons: ["fall"],
+  },
+  "eve-booth": {
+    size: [32, 46],
+    footprint: [1, 1],
+    shadow: 26,
+    seasons: ["fall"],
+  },
+  "eve-scarecrow": {
+    size: [34, 48],
+    footprint: [1, 1],
+    shadow: 14,
+    offset: [0, -6],
+    seasons: ["fall"],
+  },
+  "eve-gourds": {
+    size: [28, 46],
+    footprint: [1, 1],
+    shadow: 24,
+    offset: [0, -6],
+    seasons: ["fall"],
+  },
+  "eve-gourds-lit": {
+    size: [28, 46],
+    footprint: [1, 1],
+    shadow: 24,
+    offset: [0, -6],
+    seasons: ["fall"],
+  },
+  "eve-gourd": {
+    size: [18, 18],
+    footprint: [1, 1],
+    shadow: 16,
+    seasons: ["fall"],
+  },
+  "eve-gourd-lit": {
+    size: [18, 18],
+    footprint: [1, 1],
+    shadow: 16,
+    seasons: ["fall"],
+  },
+  "eve-ghost": {
+    size: [26, 42],
+    footprint: [1, 1],
+    shadow: 14,
+    frames: 4,
+    offset: [0, -6],
+    seasons: ["fall"],
+  },
+  "eve-raven": {
+    size: [22, 46],
+    footprint: [1, 1],
+    shadow: 10,
+    offset: [0, -6],
+    seasons: ["fall"],
+  },
+  "eve-guest": {
+    size: [26, 42],
+    footprint: [1, 1],
+    shadow: 16,
+    offset: [0, -6],
+    seasons: ["fall"],
+  },
+  "hedge-lantern": {
+    size: [12, 22],
+    footprint: null,
+    shadow: 0,
+    offset: [0, 1],
+    seasons: ["fall"],
+  },
+  "hedge-lantern-lit": {
+    size: [12, 22],
+    footprint: null,
+    shadow: 0,
+    offset: [0, 1],
+    seasons: ["fall"],
+  },
+  "hedge-sign": {
+    size: [18, 24],
+    footprint: null,
+    shadow: 0,
+    offset: [0, 1],
+    seasons: ["fall"],
+  },
+  "hedge-wicket": {
+    size: [20, 32],
+    footprint: null,
+    shadow: 0,
+    offset: [0, 1],
+    seasons: ["fall"],
+  },
+  "hedge-ball": {
+    size: [24, 44],
+    footprint: null,
+    shadow: 0,
+    offset: [0, 1],
+    seasons: ["fall"],
+  },
+  bonfire: {
+    size: [32, 50],
+    footprint: [1, 1],
+    shadow: 30,
+    offset: [0, -3],
+    seasons: ["summer", "fall"],
+  },
+  "bonfire-lit": {
+    size: [32, 50],
+    footprint: [1, 1],
+    shadow: 0,
+    frames: 4,
+    offset: [0, -3],
+    seasons: ["summer", "fall"],
+  },
+  "lantern-string": {
+    size: [64, 44],
+    footprint: null,
+    shadow: 0,
+    seasons: ["summer", "fall"],
+  },
+  "lantern-string-lit": {
+    size: [64, 44],
+    footprint: null,
+    shadow: 0,
+    seasons: ["summer", "fall"],
+  },
+  "lantern-stall": {
+    size: [60, 66],
+    footprint: [3, 1],
+    shadow: 52,
+    seasons: ["summer"],
+  },
+  "lantern-stall-lit": {
+    size: [60, 66],
+    footprint: [3, 1],
+    shadow: 52,
+    seasons: ["summer"],
+  },
+  "lantern-pole": {
+    size: [34, 48],
+    footprint: [1, 1],
+    shadow: 10,
+    seasons: ["summer"],
+  },
+  "lantern-pole-lit": {
+    size: [34, 48],
+    footprint: [1, 1],
+    shadow: 10,
+    seasons: ["summer"],
+  },
+  "lantern-basket": {
+    size: [26, 26],
+    footprint: [1, 1],
+    shadow: 22,
+    seasons: ["summer"],
+  },
+  "lantern-basket-lit": {
+    size: [26, 26],
+    footprint: [1, 1],
+    shadow: 22,
+    seasons: ["summer"],
+  },
+  "driftwood-bench": {
+    size: [36, 20],
+    footprint: [2, 1],
+    shadow: 32,
+    seasons: ["summer"],
+  },
+  "float-lantern-a": {
+    size: [20, 24],
+    footprint: null,
+    shadow: 0,
+    frames: 4,
+    seasons: ["summer"],
+  },
+  "float-lantern-b": {
+    size: [20, 24],
+    footprint: null,
+    shadow: 0,
+    frames: 4,
+    seasons: ["summer"],
+  },
+  "float-lantern-c": {
+    size: [20, 24],
+    footprint: null,
+    shadow: 0,
+    frames: 4,
+    seasons: ["summer"],
+  },
 } as const satisfies Record<string, SceneryPiece>;
 
 export type SceneryName = keyof typeof PIECES;
@@ -1303,6 +1575,57 @@ export type SunShaftName = keyof typeof SUN_SHAFTS;
 
 export const sunShaftKey = (name: SunShaftName): string =>
   `scenery-light-${name}`;
+
+/**
+ * The clipped hedge of the Hollow Eve maze (note 147 A6b), `art/scenery/hedge-maze-fall`: one picture
+ * of 16 by 32 for every hedge cell, drawn with its lower half on the cell and depth sorted by the
+ * cell's bottom edge. Its upper half is the hedge's height over the cell to the north, so the row past
+ * the map's south edge is drawn too. There are 47
+ * shapes by the neighbours and 8 pictures of each, by the cell's place, whose leaves run on into the
+ * next cell's.
+ */
+export const HEDGE_MAZE = { tile: [16, 32], shapes: 47, phases: 8 } as const;
+
+/** The neighbours clockwise from the north, one bit each. */
+const HEDGE_BESIDE = [
+  [0, -1],
+  [1, -1],
+  [1, 0],
+  [1, 1],
+  [0, 1],
+  [-1, 1],
+  [-1, 0],
+  [-1, -1],
+] as const;
+
+/** Drop a corner's bit unless hedge stands on both sides of it. */
+const hedgeShape = (bits: number): number => {
+  let shape = bits;
+  for (const corner of [1, 3, 5, 7]) {
+    const sides = (1 << (corner - 1)) | (1 << ((corner + 1) % 8));
+    if ((bits & sides) !== sides) shape &= ~(1 << corner);
+  }
+  return shape;
+};
+
+const HEDGE_SHAPES = [
+  ...new Set(Array.from({ length: 256 }, (_, bits) => hedgeShape(bits))),
+].sort((a, b) => a - b);
+
+/** The sheet key of the hedge on a cell. `isHedge` must say true for the cells past the map's edge. */
+export function hedgeMazeKey(
+  isHedge: (x: number, y: number) => boolean,
+  x: number,
+  y: number,
+): string {
+  let bits = 0;
+  HEDGE_BESIDE.forEach(([dx, dy], k) => {
+    if (isHedge(x + dx, y + dy)) bits |= 1 << k;
+  });
+  const shape = HEDGE_SHAPES.indexOf(hedgeShape(bits));
+  const phase = ((x + 2 * (y >> 1)) & 3) + 4 * (y & 1);
+  return `hedge-maze-fall-${shape}-${phase}`;
+}
 
 /** The px of the picture that stands on the marker's place: the bottom centre. */
 export const sceneryAnchor = (name: SceneryName): [number, number] => {

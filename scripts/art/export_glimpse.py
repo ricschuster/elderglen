@@ -480,7 +480,11 @@ SCENERY = {
         "seaweed-line-b", "shell-grit", "sea-rock-medium", "sea-rock-small", "kingcups",
         # package A6a: the Forest's festivals
         "seedling-crate", "seed-baskets", "flower-tub", "rope-rail", "rope-rail-end", "sledge",
-        "snow-lantern", "snow-lantern-lit", "ice-hole-a", "ice-hole-b", "ice-stool"],
+        "snow-lantern", "snow-lantern-lit", "ice-hole-a", "ice-hole-b", "ice-stool",
+        # package A6b: the green, the hedge maze and the Beach's lanterns
+        "hay-seat", "eve-gourd", "eve-gourd-lit", "hedge-lantern", "hedge-lantern-lit", "hedge-sign",
+        "lantern-basket", "lantern-basket-lit", "driftwood-bench",
+        *[f"float-lantern-{k}-{f}" for k in "abc" for f in range(4)]],
     "scenery-spring": [
         "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
         "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
@@ -504,7 +508,11 @@ SCENERY = {
         "swap-table", "swap-table-b", "seed-sacks", "seedling-crates", "seedling-cart", "fair-board", "bunting",
         "bunting-post", "prize-table", "brazier", "brazier-lit-0", "brazier-lit-1",
         "brazier-lit-2", "brazier-lit-3", "wood-sledge", "fish-scale", "snowman-a", "snowman-b",
-        "ice-carving"],
+        "ice-carving",
+        "show-table", "show-judge", "show-neighbour", "show-child", "show-baker", "apple-barrels",
+        "corn-stook", "gourd-heap", "eve-scarecrow", "eve-gourds", "eve-gourds-lit", "eve-raven", "eve-guest",
+        "eve-ghost-0", "eve-ghost-1", "eve-ghost-2", "eve-ghost-3", "hedge-wicket", "hedge-ball",
+        "lantern-string", "lantern-string-lit", "lantern-pole", "lantern-pole-lit"],
     "scenery-large-spring": [
         "giant-oak",
         "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
@@ -515,7 +523,9 @@ SCENERY = {
         "willow-small", "ferry", "ferry-ruined", "root-arch",
         "dock-shore", "dock-plank", "dock-middle", "dock-end", "tidebridge-ruined", "tidebridge",
         "tidebridge-front", "sea-stack", "skerry", "reedbed-b", "marsh-alder", "fish-weir",
-        "seed-stall", "fair-arch", "frost-counter"],
+        "seed-stall", "fair-arch", "frost-counter",
+        "bandstand", "show-counter", "cider-stall", "eve-booth", "lantern-stall", "lantern-stall-lit",
+        "bonfire", "bonfire-lit-0", "bonfire-lit-1", "bonfire-lit-2", "bonfire-lit-3"],
     # The elder trees have a sheet of their own, so that their size stays out of the others' cells.
     "scenery-huge-spring": ["elder-spreading", "elder-silver", "elder-hollow", "fallen-giant",
                             "old-hull"],
@@ -537,6 +547,17 @@ FROST = ["frost-counter", "prize-table", "rope-rail", "rope-rail-end", "brazier"
          "snowman-b", "ice-carving", "ice-hole-a", "ice-hole-b", "ice-stool", "brazier-lit-0",
          "brazier-lit-1", "brazier-lit-2", "brazier-lit-3"]
 SCENERY_ONLY |= {n: ["spring"] for n in FAIR} | {n: ["winter"] for n in FROST}
+HARVEST = ["bandstand", "show-table", "show-counter", "show-judge", "show-neighbour", "show-child", "show-baker",
+           "cider-stall", "apple-barrels", "corn-stook", "gourd-heap", "hay-seat"]
+EVE = ["eve-booth", "eve-scarecrow", "eve-gourds", "eve-gourds-lit", "eve-gourd", "eve-gourd-lit", "eve-raven",
+       "eve-guest", "eve-ghost-0", "eve-ghost-1", "eve-ghost-2", "eve-ghost-3", "hedge-lantern",
+       "hedge-lantern-lit", "hedge-sign", "hedge-wicket", "hedge-ball"]
+LAMPLIGHT = ["lantern-stall", "lantern-stall-lit", "lantern-pole", "lantern-pole-lit", "lantern-basket",
+             "lantern-basket-lit", "driftwood-bench"]
+LAMPLIGHT += [f"float-lantern-{k}-{f}" for k in "abc" for f in range(4)]
+BOTH = ["bonfire", "lantern-string", "lantern-string-lit"] + [f"bonfire-lit-{f}" for f in range(4)]
+SCENERY_ONLY |= {n: ["fall"] for n in HARVEST + EVE} | {n: ["summer"] for n in LAMPLIGHT}
+SCENERY_ONLY |= {n: ["summer", "fall"] for n in BOTH}
 
 
 def scenery(pal):
@@ -551,6 +572,21 @@ def scenery(pal):
         objects("scenery", sheet, items, pal)
     if SEASON == "spring":
         sun_shafts()
+    if SEASON == "fall":
+        hedge_maze(pal)
+
+
+HEDGE_MASKS = 47  # the shapes of a hedge cell by its open neighbours, in rising order
+
+
+def hedge_maze(pal):
+    """The clipped hedge of the Hollow Eve maze (note 147 A6b), fall only: `hedge-maze-fall`, one tile
+    of 16 by 32 a wall cell, 8 to a row. `hedgeMazeKey` in src/core/scenery.ts picks the tile."""
+    sheet = px.read_indexed(os.path.join(SRC, "scenery", "hedge-maze-fall.png"))
+    if sheet.shape != (HEDGE_MASKS * 32, 8 * 16):
+        raise SystemExit(f"hedge-maze-fall.png is {sheet.shape}")
+    names = [f"hedge-maze-spring-{m}-{p}" for m in range(HEDGE_MASKS) for p in range(8)]
+    write("scenery", "hedge-maze-spring", px.to_rgba(sheet, pal), (16, 32), names)
 
 
 def sun_shafts():

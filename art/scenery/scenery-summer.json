@@ -94,7 +94,11 @@
     "scenery-summer-mud-bank-b",
     "scenery-summer-eel-traps",
     "scenery-summer-bunting",
-    "scenery-summer-bunting-post"
+    "scenery-summer-bunting-post",
+    "scenery-summer-lantern-string",
+    "scenery-summer-lantern-string-lit",
+    "scenery-summer-lantern-pole",
+    "scenery-summer-lantern-pole-lit"
   ],
   "anchors": {
     "scenery-summer-bush-a": [32, 63],
@@ -190,6 +194,10 @@
     "scenery-summer-mud-bank-b": [32, 63],
     "scenery-summer-eel-traps": [32, 63],
     "scenery-summer-bunting": [32, 63],
-    "scenery-summer-bunting-post": [32, 63]
+    "scenery-summer-bunting-post": [32, 63],
+    "scenery-summer-lantern-string": [32, 63],
+    "scenery-summer-lantern-string-lit": [32, 63],
+    "scenery-summer-lantern-pole": [32, 63],
+    "scenery-summer-lantern-pole-lit": [32, 63]
   }
 }
