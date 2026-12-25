@@ -32,9 +32,14 @@ const expectEvent = async (what, pattern) => {
   else log(`${what}: ok (${got.filter((e) => pattern.test(e))[0]})`);
   return got;
 };
+// The director looks four times a second and a track has to decode first, so wait for it, up to 4 s.
 const expectMusic = async (what, id, wait = 700) => {
   await sleepMs(wait);
-  const m = await music();
+  let m = await music();
+  for (let i = 0; i < 20 && m !== id; i++) {
+    await sleepMs(200);
+    m = await music();
+  }
   if (m !== id) finding(`${what}: music is ${m}, wanted ${id}`);
   else log(`${what}: music ${m} ok`);
 };
@@ -225,7 +230,9 @@ for (
 await expectEvent("morning report closes", /sfx:day\.start/);
 
 // 9. The title screen plays the title track; story scenes override.
-await A(() => window.__game.scene.getScene("farm").scene.start("title"));
+await A(() => {
+  window.__game.scene.getScene("farm").scene.start("title");
+});
 await expectMusic("title", "title", 1200);
 
 // 10. Settings: mute and volumes reach the engine without error.
