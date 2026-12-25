@@ -162,6 +162,8 @@ describe("clearing a weed", () => {
       const before = g.day.energy.current;
       expect(clearWeed(g, 1, 1, tool, () => 0).ok).toBe(true);
       expect(g.weeds.at(1, 1)).toBe(false);
+      // it bursts onto the ground, to be pulled in (note 146, G19)
+      g.ground.collect(g.inventory, { x: 1, y: 1 }, 3);
       expect(g.inventory.count(FIBER)).toBe(1);
       expect(g.day.energy.current).toBeLessThan(before);
     }

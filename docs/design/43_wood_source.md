@@ -185,14 +185,17 @@ and drops should lie on the ground "just like in Stardew", not only when the
 pack is full. Believed to be Stardew's behaviour, not checked (SC-211, SC-212).
 
 **Always drop as ground piles** at the source tile (or the nearest open tile if
-the source tile is blocked, `dropSpot`), picked up by walking within
+the source tile is blocked, `dropSpot`; outdoors the goods of trees, stumps,
+twigs and weeds stay on the source tile, note 146 G19), picked up by walking within
 `pickupRadius` (1 tile, magnet rings widen it): rocks, ore, coal, quartz, gem
 and geode nodes (and a Rockhound's extra geode or gem), bomb-broken rocks, mine
 monster drops, the hoe's dirt and artifact finds, tree wood, sap and seeds,
 fruit tree wood and sapling, stump wood, hardwood logs and twigs. A full pack
 never refuses one of these; the pile waits until there is room. Experience,
 quest "gathered" counts, node removal and quality are unchanged (a gathered
-count is noted when the pile is made).
+count is noted when the pile is made). On screen the goods burst out, land and
+fly to a farmer who is near and has room; the pickup sound and "+N item" come as
+they arrive, and the pack is filled only then (`src/scenes/drops.ts`, note 146).
 
 **Stay direct to the pack**, as in Stardew: crop harvest, hand-picked forage,
 fishing catches, animal products, machine, cask and furnace outputs, shop and

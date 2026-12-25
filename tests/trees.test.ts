@@ -151,16 +151,14 @@ describe("chop", () => {
     ).toBeGreaterThan(0);
   });
 
-  it("drops beside the tree when a map is given", () => {
+  it("drops on the tree's own tile, in reach from any side (note 146, G19)", () => {
     const g = game([{ x: 5, y: 5, stage: 4 }]);
     for (let i = 0; i < g.inventory.size; i++) g.inventory.add(`junk-${i}`, 1);
     chop(g, 5, 5, never, mapWithTrees([], 10));
     const piles = g.ground.each();
     expect(piles).toHaveLength(1);
     expect(piles[0]).toMatchObject({ id: "wood", count: 4 });
-    expect(Math.max(Math.abs(piles[0]!.x - 5), Math.abs(piles[0]!.y - 5))).toBe(
-      1,
-    );
+    expect(piles[0]).toMatchObject({ x: 5, y: 5 });
   });
 
   it("takes 10 swings for a tree and 5 for a stump at tier 0", () => {
