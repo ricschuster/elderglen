@@ -55,7 +55,13 @@
     "scenery-fall-seaweed-line-b",
     "scenery-fall-shell-grit",
     "scenery-fall-sea-rock-medium",
-    "scenery-fall-sea-rock-small"
+    "scenery-fall-sea-rock-small",
+    "scenery-fall-hay-seat",
+    "scenery-fall-eve-gourd",
+    "scenery-fall-eve-gourd-lit",
+    "scenery-fall-hedge-lantern",
+    "scenery-fall-hedge-lantern-lit",
+    "scenery-fall-hedge-sign"
   ],
   "anchors": {
     "scenery-fall-bush-small-a": [18, 25],
@@ -112,6 +118,12 @@
     "scenery-fall-seaweed-line-b": [18, 25],
     "scenery-fall-shell-grit": [18, 25],
     "scenery-fall-sea-rock-medium": [18, 25],
-    "scenery-fall-sea-rock-small": [18, 25]
+    "scenery-fall-sea-rock-small": [18, 25],
+    "scenery-fall-hay-seat": [18, 25],
+    "scenery-fall-eve-gourd": [18, 25],
+    "scenery-fall-eve-gourd-lit": [18, 25],
+    "scenery-fall-hedge-lantern": [18, 25],
+    "scenery-fall-hedge-lantern-lit": [18, 25],
+    "scenery-fall-hedge-sign": [18, 25]
   }
 }

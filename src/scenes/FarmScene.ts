@@ -196,8 +196,8 @@ import {
   interiorDrawn,
   outsideColour,
 } from "./art-interiors";
-import { drawMapArt } from "./mapart";
-import { drawScenery } from "./art-scenery";
+import { drawMapArt, type MapLayerArt } from "./mapart";
+import { drawScenery, lightScenery } from "./art-scenery";
 import { sceneryGlows } from "../core/scenerymark";
 import { MAP_PASSES } from "./map-passes";
 
@@ -971,9 +971,14 @@ export class FarmScene extends Phaser.Scene {
       MAP_PASSES,
     );
     // After the ground is painted: the shadows take its tint.
-    painted.push(
-      ...drawScenery(this, json, this.tier, holds, dateOf(day).season),
+    this.scenery = drawScenery(
+      this,
+      json,
+      this.tier,
+      holds,
+      dateOf(day).season,
     );
+    painted.push(...this.scenery);
     this.doorParts = [];
     for (const drawn of painted)
       for (const o of drawn.objects)
@@ -4755,6 +4760,7 @@ export class FarmScene extends Phaser.Scene {
     this.lampsNow = on;
     if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
       this.render();
+    if (this.lampsWereOn !== on) lightScenery(this.scenery, on);
     this.lampsWereOn = on;
     this.checkLights();
     this.checkShopDoors();
@@ -4846,6 +4852,8 @@ export class FarmScene extends Phaser.Scene {
     return !this.openAir || lampsLit(dateOf(clock.day).season, clock.minutes);
   }
   private lampsWereOn: boolean | undefined;
+  /** The map's fixed scenery, whose lanterns light with the lamps. */
+  private scenery: MapLayerArt[] = [];
 
   /** With other players, a light one of them places, lifts, lights or puts out changes here too (note 129). */
   private checkLights(): void {

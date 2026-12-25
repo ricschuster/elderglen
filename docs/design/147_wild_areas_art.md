@@ -47,12 +47,14 @@ Valley will enjoy it.
 | --- | --- | --- |
 | E1 | Ground painter on all outdoor maps, ground kinds, edge woods and margins | built |
 | A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | built 2026-12-25 |
-| A2 | Sand, stone floor and surf sheets | drawn, not yet wired in |
+| A2 | Sand, stone floor and surf sheets | built 2026-12-25, wired in by E4 |
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
+| E4 | Speed, the shore, stamps on sand and stone, roads, lanterns | built 2026-12-25 |
 | A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
-| A6 | Festival props, hedge, green | |
+| A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, not yet on the map |
+| A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) and M2 (Mountain) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
@@ -72,10 +74,15 @@ Up to three agents share this folder and branch, so:
 
 ## Coordinator's state (2026-12-25, afternoon)
 
-- **Running:** M1 follow-up (birch grove off the fair ground and irregular, calmer cliff lines, jetty path), E4 (speed and surf
-  committed; now the main roads as smooth earth with trodden snow in winter), A6a (Seedswap Fair and Frostday art with the ice).
-  If a session ends, look at `git status` for their unfinished files and give each package to a new agent.
-- **Before the Forest pull request:** those three; then the ice and festival props wired into the renderer and `forest.json`;
+- **Running:** E4 (roads, burrow shadow, final speed numbers; its `wildroad.ts` and `art-*.ts` changes are not committed yet),
+  A6a (Seedswap Fair and Frostday art with the ice), and M2 (Mountain) in its own worktree
+  `.claude/worktrees/wild-mountain`, branch `feat/wild-mountain`, dev server port 5174. M1 is done, second pass included.
+  If a session ends, look at `git status` in both folders for unfinished files and give each package to a new agent.
+- **Later areas:** one worktree and branch each, so that every area gets its own pull request; merge `main` in after the
+  Forest is merged.
+- **Forest pictures:** `m1-fall`, `m1-winter` and `m1-night` show the first layout; retake them. Run the Seedswap Fair playtest
+  again on settled code (it failed twice with script errors while others edited, then passed).
+- **Before the Forest pull request:** E4 and A6a; then the ice and festival props wired into the renderer and `forest.json`;
   speed measured again (first visit was 3.1 s, before the art 0.3 s); Hearthwell's festival days compared with `main` (their
   collision layers are no longer drawn); an independent reviewer; the full suite, the build and the playtests.
 - **Next, in order:** A6b (Beach lamps, green, hedge maze); then the maps M2 on, F1 and R. `marsh-alder` (A5) is weak: redraw it or
@@ -239,9 +246,66 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 
 - **Map:** `mountain.json`, layout revision 2, by `scripts/maps/reshape-mountain.mjs`. What moved is in note 74, "Reshaped".
 - **Engine:** the Mountain's `earth` cells are stone; grey rock also from x 66 east; no back rim where a stream crosses a cliff's
-  top; the lit pit lantern and the cairn glow at night (`SCENERY_LIGHTS`). The lantern map markers are the lit picture all day.
+  top; the lit pit lantern and the cairn glow at night (`SCENERY_LIGHTS`).
 - **For the next maps:** water under wall cells of brown rock shows as a stream on the top, so a fall needs no gap in the mass (grey
   tops hide it). A water zone must hold a place to cast from. Two walls with two or three closed rows between them read as a
   terraced mountainside.
 - **Review images:** `art-source/build/review/wild/m2-*.png`.
-- **Left:** the roads' stepped edges (E4); steps in stone for a way up a cliff would be a good new picture.
+- **Left:** steps in stone for a way up a cliff would be a good new picture.
+
+### A6a: the Forest's festivals (2026-12-25)
+
+- **Pieces:** 30 more in `src/core/scenery.ts`, whose head comment says how the sets go together. Spring: seed stall, two swap
+  tables, sacks, crates, baskets, flower tub, handcart, signboard, the withy arch. Winter: festival counter, prize table, rope rail,
+  brazier (dark, lit), two sledges, fish scale, snow lantern (dark, lit), two snowmen, ice carving, two fishing holes, angler's seat.
+  Bunting and its post are in all seasons, with winter colours of their own.
+- **Reused:** `camp-bench` for the benches, `cove-lantern` for tall lamps.
+- **The four blocks on the lake's east shore are snowmen** (note 82), not a barrier. The rope rail is new dressing.
+- **Frozen lake,** winter only: `ground-ice-winter-fill` (256 by 192, repeats both ways), `ground-iceshore-winter-edge` (a strip laid
+  out like `ground-shore-*`: row 8 is the first pixel of ice, rows 0 to 7 are land) and 12 stamps `ground-ice-detail-winter-*`.
+- **Order:** the field inside the smoothed outline, from map pixel (0, 0); stamps, whole and clear of the edge; the strip by distance
+  and place along the shore; then the holes as flat scenery. No pond bank, `pondIce` shelf or lily pads on that day. `lay_ice` in
+  the mock is the reference.
+- **Review images:** `art-source/build/review/wild/a6a-*.png`, from `scripts/art/mock_festivals.py`.
+- **Left:** the markers on the map, the ice in the ground painter, and the lights of `brazier` and `snow-lantern`. The rope rail has no
+  piece that runs up the picture.
+
+### E4: speed, the shore, roads and lanterns (2026-12-25)
+
+- **Speed:** cheaper noise, blur and depth rules, and finished ground pictures kept for return visits (`Bake` in `art-terrain.ts`,
+  at most 13 million pixels). `createMs` on the desktop: Forest first visit 3438 to about 2.2 s with the roads and M1's map
+  (1964 before both), again 1607 to about 370; Hearthwell first 2245 to about 1600, again 1060 to about 250.
+- **Shore:** `src/core/shore.ts` gives each pixel its distance to the smooth outline and its place along it; `surf-edge.ts` lays
+  the strips by them. Four frames of 320 ms, prepared in blocks of 128 px and swapped. A sand rim where the sea meets a lawn.
+  There is no reduced motion setting to stop it by.
+- **Stamps:** `src/core/grounddetail.ts` picks them by a stable hash. A path over sand is trodden sand (`troddenCells`); a path
+  with sea on both sides is a deck (`isDeck`) and stays a flat strip until the docks stand there.
+- **Roads:** on wild maps `path` is drawn as field earth, a little paler than the `earth` trails, with their outline
+  (`src/core/wildroad.ts`, `wildEarth` in `art-terrain.ts`). In winter it is neutral trodden snow, trails fainter. The map data,
+  the farm and Hearthwell are unchanged.
+- **Lanterns:** any piece `x` with an `x-lit` in the table shows it while the village lamps burn (note 129); the glow comes from
+  `SCENERY_LIGHTS`. A lit picture's own frames do not play yet (`brazier-lit` has four).
+- **Review images:** `art-source/build/review/wild/e4*.png` and `e4-surf.gif`.
+
+### A6b: the green, the hedge maze and the Beach's lanterns (2026-12-25)
+
+- **Hedge walls:** `art/scenery/hedge-maze-fall`, 376 tiles of 16 by 32: 47 shapes by the neighbours, 8 pictures of each whose leaves
+  run on from cell to cell. `hedgeMazeKey` in `src/core/scenery.ts` picks the tile. Draw one for every hedge cell and for the row past
+  the south edge, lower half on the cell, sorted by the cell's bottom edge, over a 3 px strip of shade. Cells past the edge count as
+  hedge, so do not leave the edge open. `lay_hedge` in the mock is the reference. The hedge covers 9 px of the cell to its north.
+- **Pieces:** 40 more in `src/core/scenery.ts`, whose head comment says how the sets go together. Fall, the green: bandstand, display
+  table, prize counter, cider stall, judge, three guests, apple barrels, corn stook, gourd heap, bale. Fall, the maze: booth,
+  scarecrow, gourd stack, gourd, ghost, raven, masked guest; lantern, sign, wicket door and clipped ball on the hedge. Summer, the
+  Beach: lantern stall, pole, basket, driftwood bench, three floating lanterns. Both: bonfire and the string of lanterns.
+- **Reused:** `bunting` and its post, `camp-bench`, `signpost`, `dock-lantern` on the pier, the village burrows, the game's chest.
+- **Places on today's maps** (marker tiles):
+  - Green: `bandstand` (18, 6), `show-table` (16, 8), `show-judge` (19, 8), `show-counter` (23, 8), `cider-stall` (10, 12), `camp-bench`
+    (6, 14), `show-neighbour` (9, 9), `show-child` (26, 10), `show-baker` (12, 16), `signpost` (17, 20). The table and both stalls are
+    3 wide on a closed cell of 1: close the cell on each side. The cider stall hides (9, 9), so move that sight to (7, 9).
+  - The green's three roofs are plain houses in no note. The bandstand hides the middle one: drop it, and put a burrow on each side.
+  - Maze: `eve-booth` (3, 4), `bonfire-lit` (2, 8), `hay-seat` (1, 7), `signpost` (2, 14). By sight: a `eve-scarecrow`, b `eve-gourds`,
+    c `eve-ghost`, d `eve-raven`, v `eve-guest`, `sign-g` `hedge-sign`. The cart home stands on a hedge cell, so it is `hedge-wicket`.
+    The chest is the game's own, 7 px higher. Lantern tiles for both years are in the mock.
+  - Beach: `lantern-stall` (73, 44), `bonfire-lit` (67, 46), `driftwood-bench` (76, 46). `dock-lantern` beside the pier's deck.
+- **Review images:** `art-source/build/review/wild/a6b-*.png`, from `scripts/art/mock_green_hedge.py`.
+- **Left:** the hedge pass, the markers, the lights of the lit pieces, and floating lanterns that drift at the launch.

@@ -291,6 +291,14 @@ The Beach and delta pieces (A5) come from `scenery-shore-seed.py` and `scenery-m
 and toadstool ring from `scenery-winter-plants-seed.py`, all with the hand pass `scenery-a5-shape-pass.py`. Blown sand at a foot is
 on `siding` 6 and `thatch` 7, which stay sand in winter. Review sheets: `scripts/art/mock_shore.py`.
 
+The Forest's festival pieces (A6a) come from `scenery-fair-seed.py` and `scenery-frost-seed.py` with the hand pass
+`scenery-a6a-shape-pass.py`. The frozen lake is `terrain/wild/ice.png` (one field that repeats), `iceshore.png` (a strip like
+`shore.png`) and the `ice-detail-*` stamps, all from `ice-seed.py`. Review sheets: `scripts/art/mock_festivals.py`.
+
+The other festivals' pieces (A6b) come from `scenery-harvest-eve-seed.py` with the hand pass `scenery-a6b-shape-pass.py`. The hedge
+maze's tiles are `hedge-maze-fall.png` (47 rows of shapes, 8 columns of phases) from `hedge-maze-seed.py`, whose hand marks sit on
+the leaf field and not on the tiles, so change them there. Review sheets: `scripts/art/mock_green_hedge.py`.
+
 ## Opening in LibreSprite or Aseprite
 
 Open the PNG directly: it is indexed and carries the palette. To load the palette on its

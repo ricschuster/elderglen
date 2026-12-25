@@ -40,7 +40,16 @@
     "scenery-fall-skerry",
     "scenery-fall-reedbed-b",
     "scenery-fall-marsh-alder",
-    "scenery-fall-fish-weir"
+    "scenery-fall-fish-weir",
+    "scenery-fall-bandstand",
+    "scenery-fall-show-counter",
+    "scenery-fall-cider-stall",
+    "scenery-fall-eve-booth",
+    "scenery-fall-bonfire",
+    "scenery-fall-bonfire-lit-0",
+    "scenery-fall-bonfire-lit-1",
+    "scenery-fall-bonfire-lit-2",
+    "scenery-fall-bonfire-lit-3"
   ],
   "anchors": {
     "scenery-fall-giant-oak": [56, 127],
@@ -82,6 +91,15 @@
     "scenery-fall-skerry": [56, 127],
     "scenery-fall-reedbed-b": [56, 127],
     "scenery-fall-marsh-alder": [56, 127],
-    "scenery-fall-fish-weir": [56, 127]
+    "scenery-fall-fish-weir": [56, 127],
+    "scenery-fall-bandstand": [56, 127],
+    "scenery-fall-show-counter": [56, 127],
+    "scenery-fall-cider-stall": [56, 127],
+    "scenery-fall-eve-booth": [56, 127],
+    "scenery-fall-bonfire": [56, 127],
+    "scenery-fall-bonfire-lit-0": [56, 127],
+    "scenery-fall-bonfire-lit-1": [56, 127],
+    "scenery-fall-bonfire-lit-2": [56, 127],
+    "scenery-fall-bonfire-lit-3": [56, 127]
   }
 }

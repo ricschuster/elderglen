@@ -1,0 +1,31 @@
+{
+  "cell": [62, 34],
+  "names": [
+    "ground-ice-detail-winter-crack-a",
+    "ground-ice-detail-winter-crack-b",
+    "ground-ice-detail-winter-crack-c",
+    "ground-ice-detail-winter-scratch-a",
+    "ground-ice-detail-winter-scratch-b",
+    "ground-ice-detail-winter-scratch-c",
+    "ground-ice-detail-winter-drift-a",
+    "ground-ice-detail-winter-drift-b",
+    "ground-ice-detail-winter-drift-c",
+    "ground-ice-detail-winter-drift-d",
+    "ground-ice-detail-winter-sheen-a",
+    "ground-ice-detail-winter-sheen-b"
+  ],
+  "sizes": {
+    "ground-ice-detail-winter-crack-a": [46, 24],
+    "ground-ice-detail-winter-crack-b": [26, 34],
+    "ground-ice-detail-winter-crack-c": [24, 12],
+    "ground-ice-detail-winter-scratch-a": [40, 18],
+    "ground-ice-detail-winter-scratch-b": [32, 14],
+    "ground-ice-detail-winter-scratch-c": [20, 22],
+    "ground-ice-detail-winter-drift-a": [46, 16],
+    "ground-ice-detail-winter-drift-b": [32, 12],
+    "ground-ice-detail-winter-drift-c": [20, 8],
+    "ground-ice-detail-winter-drift-d": [62, 22],
+    "ground-ice-detail-winter-sheen-a": [16, 12],
+    "ground-ice-detail-winter-sheen-b": [12, 9]
+  }
+}

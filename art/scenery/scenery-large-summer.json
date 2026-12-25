@@ -40,7 +40,14 @@
     "scenery-summer-skerry",
     "scenery-summer-reedbed-b",
     "scenery-summer-marsh-alder",
-    "scenery-summer-fish-weir"
+    "scenery-summer-fish-weir",
+    "scenery-summer-lantern-stall",
+    "scenery-summer-lantern-stall-lit",
+    "scenery-summer-bonfire",
+    "scenery-summer-bonfire-lit-0",
+    "scenery-summer-bonfire-lit-1",
+    "scenery-summer-bonfire-lit-2",
+    "scenery-summer-bonfire-lit-3"
   ],
   "anchors": {
     "scenery-summer-giant-oak": [56, 127],
@@ -82,6 +89,13 @@
     "scenery-summer-skerry": [56, 127],
     "scenery-summer-reedbed-b": [56, 127],
     "scenery-summer-marsh-alder": [56, 127],
-    "scenery-summer-fish-weir": [56, 127]
+    "scenery-summer-fish-weir": [56, 127],
+    "scenery-summer-lantern-stall": [56, 127],
+    "scenery-summer-lantern-stall-lit": [56, 127],
+    "scenery-summer-bonfire": [56, 127],
+    "scenery-summer-bonfire-lit-0": [56, 127],
+    "scenery-summer-bonfire-lit-1": [56, 127],
+    "scenery-summer-bonfire-lit-2": [56, 127],
+    "scenery-summer-bonfire-lit-3": [56, 127]
   }
 }

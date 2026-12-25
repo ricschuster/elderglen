@@ -6769,7 +6769,7 @@
         },
         {
           "id": 299,
-          "name": "pit-lantern-lit",
+          "name": "pit-lantern",
           "class": "scenery",
           "type": "scenery",
           "x": 1000,
@@ -6783,7 +6783,7 @@
             {
               "name": "art",
               "type": "string",
-              "value": "pit-lantern-lit"
+              "value": "pit-lantern"
             },
             {
               "name": "flip",
@@ -6794,7 +6794,7 @@
         },
         {
           "id": 300,
-          "name": "pit-lantern-lit",
+          "name": "pit-lantern",
           "class": "scenery",
           "type": "scenery",
           "x": 1160,
@@ -6808,7 +6808,7 @@
             {
               "name": "art",
               "type": "string",
-              "value": "pit-lantern-lit"
+              "value": "pit-lantern"
             }
           ]
         },
@@ -7174,7 +7174,7 @@
         },
         {
           "id": 319,
-          "name": "pit-lantern-lit",
+          "name": "pit-lantern",
           "class": "scenery",
           "type": "scenery",
           "x": 1160,
@@ -7188,7 +7188,7 @@
             {
               "name": "art",
               "type": "string",
-              "value": "pit-lantern-lit"
+              "value": "pit-lantern"
             }
           ]
         },

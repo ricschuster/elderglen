@@ -27,7 +27,7 @@ TABLE = open(os.path.join(ROOT, "src", "core", "scenery.ts")).read()
 SIZE = {m[0] or m[1]: (int(m[2]), int(m[3])) for m in re.findall(
     r'\n  (?:"([\w-]+)"|(\w+)): \{\s*size: \[(\d+), (\d+)\]', TABLE)}
 STANDIN = {**STANDIN, "alpine-flowers": "grass-tuft"}
-FRAMES = {"waterfall-tall": 4, "waterfall-short": 4, "rapids": 4, "camp-fire": 4, "glint-stones": 3}
+FRAMES = {"brazier-lit": 4, "waterfall-tall": 4, "waterfall-short": 4, "rapids": 4, "camp-fire": 4, "glint-stones": 3}
 
 
 def pic(name, season, frame=0):

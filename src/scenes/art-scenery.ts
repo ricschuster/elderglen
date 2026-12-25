@@ -7,7 +7,11 @@ import {
   sceneryIn,
   sceneryKey,
 } from "../core/scenery";
-import { sceneryPlace, type SceneryMark } from "../core/scenerymark";
+import {
+  litScenery,
+  sceneryPlace,
+  type SceneryMark,
+} from "../core/scenerymark";
 import { footOrigin } from "./ambient";
 import {
   FADE_ALONE_DATA,
@@ -49,6 +53,21 @@ export function drawScenery(
   return out;
 }
 
+/** On a lantern's picture: its texture keys by day and while the lamps burn. */
+const LANTERN_DATA = "sceneryLantern";
+
+/** Shows the lanterns among a map's drawn objects lit or unlit (notes 129 and 147). */
+export function lightScenery(
+  painted: readonly MapLayerArt[],
+  on: boolean,
+): void {
+  for (const { objects } of painted)
+    for (const o of objects) {
+      const keys = o.getData(LANTERN_DATA) as [string, string] | undefined;
+      if (keys) (o as Phaser.GameObjects.Image).setTexture(keys[on ? 1 : 0]);
+    }
+}
+
 function drawPiece(
   scene: Phaser.Scene,
   mark: SceneryMark,
@@ -69,6 +88,9 @@ function drawPiece(
     .setFlipX(mark.flip === true)
     // Flat pieces lie under the figures and their shadows; the rest sort as the trees do.
     .setDepth(piece.flat ? DEPTH.decal + 0.2 : sortDepth(y - 4));
+  const lit = litScenery(name);
+  if (lit && scene.textures.exists(sceneryKey(lit, from)))
+    image.setData(LANTERN_DATA, [key, sceneryKey(lit, from)]);
   const objects = [image];
   if (piece.shadow > 0) {
     const tall = piece.seeThrough ? 24 : piece.shadow >= 40 ? 8 : 5;
