@@ -287,6 +287,10 @@ The Secret Woods pieces (A3b) come from `scenery-secret-woods-seed.py` and `scen
 folder. `sun-shafts-a` and `-b` are not colour pictures: `cream` 0 to 4 there stand for five strengths of see through light,
 which the export turns into alpha (`LIGHT_ALPHA`).
 
+The Beach and delta pieces (A5) come from `scenery-shore-seed.py` and `scenery-marsh-seed.py`, the winter ferns, low bushes, bramble
+and toadstool ring from `scenery-winter-plants-seed.py`, all with the hand pass `scenery-a5-shape-pass.py`. Blown sand at a foot is
+on `siding` 6 and `thatch` 7, which stay sand in winter. Review sheets: `scripts/art/mock_shore.py`.
+
 ## Opening in LibreSprite or Aseprite
 
 Open the PNG directly: it is indexed and carries the palette. To load the palette on its
