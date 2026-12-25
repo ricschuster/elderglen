@@ -1,0 +1,187 @@
+{
+  "tips": [
+    {
+      "text": "A crop grows only after a day it was watered. Miss a day and it waits for you.",
+      "seasons": ["spring", "summer", "fall"]
+    },
+    {
+      "text": "Rain waters your tilled soil for you. A wet morning is a free one.",
+      "seasons": ["spring", "summer", "fall"]
+    },
+    {
+      "text": "A sprinkler waters the tiles in its reach every morning.",
+      "seasons": ["spring", "summer", "fall"]
+    },
+    {
+      "text": "Rain never reaches the greenhouse. Water there by can or by sprinkler.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "When a season turns, field crops that do not belong to the new one wither overnight.",
+      "seasons": ["spring", "summer", "fall"]
+    },
+    {
+      "text": "The greenhouse grows in every season.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "Goods left in the shipping bin are paid for overnight.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "Eating gives you energy back and takes no time at all.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "A neighbour takes one gift a day, and two a week count.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "A birthday gift counts eight times over, and is not one of the week's two.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "Friendship does not fade while you are busy elsewhere.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "A word with a neighbour once a day brings you a little closer.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "The road trader stops by on Wednesdays and Saturdays, from nine to eight.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "A storm never harms your farm. A lightning rod can even catch you a battery pack.",
+      "seasons": ["spring", "summer", "fall"]
+    },
+    {
+      "text": "A tapper on an oak gives resin about once a week.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "Every tenth floor of the mines has a rest camp.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "Where a mine floor crawls with creatures and shows no ladder, beat them all to find it.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "The mine lift stops at every floor you have already reached.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "A beaten creature can show the ladder down, just as a broken rock can.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "A bee house with a flower crop in reach gives that flower's honey.",
+      "seasons": ["spring", "summer", "fall"]
+    },
+    {
+      "text": "The smith cracks geodes for a small fee.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "Some of the oldest fish only rise while it rains.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "Animals stay in while it rains or snows.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    },
+    {
+      "text": "There is no grazing in winter, so lay in hay while the grass is up.",
+      "seasons": ["spring", "summer", "fall"]
+    },
+    {
+      "text": "Cut grass with the scythe and some of it becomes hay, if a silo stands to hold it.",
+      "seasons": ["spring", "summer", "fall"]
+    },
+    {
+      "text": "Night comes early in winter, around four in the afternoon.",
+      "seasons": ["winter"]
+    },
+    {
+      "text": "Still be out at two in the morning and you will drop where you stand, and wake poorer.",
+      "seasons": ["spring", "summer", "fall", "winter"]
+    }
+  ],
+  "recipes": [
+    {
+      "dish": "garden-salad",
+      "villager": "hattie"
+    },
+    {
+      "dish": "baked-potato",
+      "villager": "odette"
+    },
+    {
+      "dish": "herb-tea",
+      "villager": "aurelle"
+    },
+    {
+      "dish": "bread",
+      "villager": "podge"
+    },
+    {
+      "dish": "hearty-omelette",
+      "villager": "dorrie"
+    },
+    {
+      "dish": "mushroom-stew",
+      "villager": "rosmarin"
+    },
+    {
+      "dish": "cheese-melt",
+      "villager": "dilly"
+    },
+    {
+      "dish": "mayo-slaw",
+      "villager": "pim"
+    },
+    {
+      "dish": "pumpkin-soup",
+      "villager": "marl"
+    },
+    {
+      "dish": "honey-cake",
+      "villager": "wren"
+    }
+  ],
+  "voice": {
+    "weather": "Clouds gather in the old glass, and a far voice reads the sky.",
+    "luck": "The silver needle stirs and settles.",
+    "tip": "An old voice murmurs behind the glass.",
+    "recipe": "{teller} steps close in the glass, sleeves rolled.",
+    "repeat": "{teller} again, going over Sunday's dish.",
+    "noRecipe": "The glass is quiet. Neighbours share their cooking on Sunday, and once more on Wednesday.",
+    "learned": "You write it down. It is yours for good.",
+    "known": "You know this one already.",
+    "lantern": "Your lantern adds to it until morning."
+  },
+  "luck": [
+    {
+      "word": "Very poor",
+      "line": "Fish keep low and the rock keeps its secrets. A fine day for chores."
+    },
+    {
+      "word": "Poor",
+      "line": "The day drags its feet a little."
+    },
+    {
+      "word": "Ordinary",
+      "line": "Neither here nor there. An honest day."
+    },
+    {
+      "word": "Good",
+      "line": "The day leans your way, on the water and under the hill."
+    },
+    {
+      "word": "Very good",
+      "line": "Rare fish are about, and the mine feels generous."
+    }
+  ]
+}

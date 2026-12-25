@@ -48,6 +48,7 @@ import { SmithyScene } from "./scenes/SmithyScene";
 import { TrainerScene } from "./scenes/TrainerScene";
 import { WallListScene } from "./scenes/WallListScene";
 import { RingScene } from "./scenes/RingScene";
+import { GlassScene } from "./scenes/GlassScene";
 import { PackOfferScene } from "./scenes/PackOfferScene";
 import { LostFoundScene } from "./scenes/LostFoundScene";
 import { CraftingScene } from "./scenes/CraftingScene";
@@ -155,6 +156,7 @@ void loadUiFont().then(() => {
       BinScene,
       BedScene,
       RingScene,
+      GlassScene,
       PackOfferScene,
       SkillsScene,
       MenuScene,

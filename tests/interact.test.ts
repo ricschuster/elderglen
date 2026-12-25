@@ -368,15 +368,11 @@ describe("resolveAction: services", () => {
     ).toEqual({ kind: "open", scene: "hall", data: { room: "pantry" } });
   });
 
-  it("reads the forecast at the weather glass (note 135 I2b)", () => {
+  it("opens the weather glass menu (note 135 I2b, note 146 G25)", () => {
     const g = newGame();
-    g.tomorrow = "rainy";
     expect(
       act(g, empty, actCtx({ map: withService("weather-glass") })),
-    ).toEqual({
-      kind: "message",
-      text: expect.stringMatching(/Forecast for tomorrow: rain/),
-    });
+    ).toEqual({ kind: "open", scene: "glass" });
   });
 
   it("answers a message service with its line", () => {

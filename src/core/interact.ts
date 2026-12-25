@@ -80,7 +80,7 @@ import { CART_KIND, type Service } from "./map";
 import { PIER_FLOAT_KIND, PIER_KEEPER_KIND } from "./marketpier";
 import { stallOf } from "./nightmarket";
 import { QUARRY_BRIDGE_LINE } from "./quarry";
-import { forecastLine, roadNews } from "./roadnews";
+import { roadNews } from "./roadnews";
 import { sellerProblem } from "./courtship";
 import { herbStallProblem } from "./roomrewards";
 import { SHRINE_SERVICE } from "./shrine";
@@ -458,8 +458,7 @@ function serviceAction(
       ? open("dialogue", { name: "", text: `${news} ${chalk}` })
       : say(news);
   }
-  if (kind === "weather-glass")
-    return say(forecastLine(g.day.clock.day, g.tomorrow));
+  if (kind === "weather-glass") return open("glass");
   if (kind === "rain-seller")
     return gated(sellerProblem(g), "shop", { stock: "rain" });
   if (kind === "trader")
