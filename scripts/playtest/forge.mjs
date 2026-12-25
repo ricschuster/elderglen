@@ -5,7 +5,7 @@
 // stonekeeper.
 // Run with `npm run dev` going: node scripts/playtest/forge.mjs
 // (BASE_URL=http://localhost:5174/ if the dev server picked another port.)
-import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
+import { launch, Bot, log, sleepMs, finding, findings, said } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
@@ -96,9 +96,7 @@ await bot.walkTo(66, 47);
 await bot.face("up");
 await p.keyboard.press("KeyX");
 await sleepMs(500);
-const line = await p.evaluate(
-  () => window.__game.scene.getScenes(true)[0].message ?? "",
-);
+const line = await said(p);
 log(`stonekeeper: ${line}`);
 if (!/bridge/.test(line))
   finding("the stonekeeper said nothing about the bridge");
