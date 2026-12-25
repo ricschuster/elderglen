@@ -36,6 +36,8 @@ export interface CellLook {
   dimmed?: boolean;
   /** A dark shape: not known yet. */
   hidden?: boolean;
+  /** Words to show in place of an icon the item does not have. */
+  short?: string;
 }
 
 export interface ItemCell {
@@ -63,6 +65,20 @@ export function itemCell(
   if (look.dimmed) icon?.setAlpha(0.35);
   if (look.hidden)
     icon?.setTint(COLOR.ink).setTintMode(Phaser.TintModes.FILL).setAlpha(0.3);
+  const words =
+    !icon && look.short
+      ? scene.add
+          .text(x + size / 2, y + size / 2, look.short, {
+            ...TEXT.small,
+            align: "center",
+            wordWrap: { width: size - 4 },
+            maxLines: 3,
+          })
+          .setOrigin(0.5)
+          .setAlpha(look.dimmed ? 0.5 : 1)
+      : undefined;
+  // One long word cannot wrap: narrow it into the cell.
+  if (words && words.width > size - 4) words.setScale((size - 4) / words.width);
   const count =
     look.count !== undefined && look.count > 1
       ? scene.add
@@ -78,6 +94,7 @@ export function itemCell(
     destroy() {
       back.destroy();
       icon?.destroy();
+      words?.destroy();
       count?.destroy();
     },
   };

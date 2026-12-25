@@ -212,7 +212,7 @@ export class ShopScene extends Phaser.Scene {
           this.say(refused);
         }
       };
-      // Words as well as a fainter picture and row: never colour alone.
+      // Said in words, not by colour.
       const short = price - g.money;
       return {
         label: def.name,
