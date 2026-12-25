@@ -1,10 +1,11 @@
 // The other players on the farm (note 53): one placeholder sprite and a name label each, from
 // the session's snapshots. Only players on the map this scene shows are drawn. Kept out of
 // FarmScene (note 106); the scene makes one layer in create and calls `sync` each frame.
+import { deckLift, type DeckMap } from "../core/decklift";
 import Phaser from "phaser";
 import { RemoteInterpolator } from "../net/interp";
 import type { NetSession } from "../net/session";
-import { sortDepth } from "./depth";
+import { sortDepth, liftFigure } from "./depth";
 import { PLAYER_BODY_KEY, PLAYER_ORIGIN_Y } from "./art-body";
 import { bodyFrame, dirFromIndex } from "../core/body";
 import { TEXT } from "./ui-kit";
@@ -34,6 +35,7 @@ export class RemotePlayerLayer {
     private readonly mapId: string,
     /** Hide a new object from the UI camera, which does not draw the world. */
     private readonly ignoreInUi: (o: Phaser.GameObjects.GameObject) => void,
+    private readonly map: () => DeckMap,
   ) {}
 
   /** Move, add and remove figures to match the session. */
@@ -71,8 +73,10 @@ export class RemotePlayerLayer {
       const frame = bodyFrame(dirFromIndex(r.dir), moved, f.walkMs, false);
       if (f.body.frame.name !== frame.name) f.body.setFrame(frame.name);
       f.body.setPosition(r.x, r.y).setDepth(depth);
+      const lift = deckLift(this.map(), r.x, r.y);
+      liftFigure(f.body, PLAYER_ORIGIN_Y, lift);
       if (f.label.text !== r.name) f.label.setText(r.name);
-      f.label.setPosition(r.x, r.y - 34).setDepth(depth + 0.1);
+      f.label.setPosition(r.x, r.y - 34 - lift).setDepth(depth + 0.1);
     }
     for (const [id, f] of this.figures)
       if (!seen.has(id)) {

@@ -131,6 +131,8 @@ the cottage pattern, note 125 step 6 A4):
   centred on the region, placed as the key frame places it (`keyframe-village.mjs`). It is flat
   on the ground under the figures, so a walker on the deck shows over it. The deck stays the
   map's walkable earth; the river stays blocked.
+  Note 146 G14: feet follow the drawn deck (`core/decklift.ts`, picture only), the near parapet
+  is drawn over walkers, and the region's third row (the front wall) is solid.
 - **C9 Square props.** The well, the stall and a fence run go into the map as markers (the
   key frame's spots: the well 4.5 tiles in from the square's west edge, the stall 4 tiles in
   from its east edge, both with their foot on row 5 of the square; the fence along the south

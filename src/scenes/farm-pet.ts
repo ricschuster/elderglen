@@ -1,3 +1,4 @@
+import { deckLift } from "../core/decklift";
 import type Phaser from "phaser";
 import { boxOverlaps } from "../core/creature-block";
 import { asideTiles } from "../core/creature-block";
@@ -13,7 +14,7 @@ import { PLAYER } from "./farm-consts";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { BOWL_KEY, PET_SHEET_KEY, paintBowl, paintPet } from "./art-pet";
 import { FollowShadow } from "./shadows";
-import { sortDepth } from "./depth";
+import { sortDepth, liftFigure } from "./depth";
 import type { FarmScene } from "./FarmScene";
 
 // The pet on the farm (note 122): wanders by day in fair weather, sleeps in the house at night and
@@ -299,7 +300,9 @@ export function syncPet(farm: FarmScene, dt: number): void {
     if (now >= a.until) pick(farm, a);
   }
   a.sprite.setPosition(a.x, a.y).setDepth(sortDepth(a.y));
-  a.shadow?.place(a.x, a.y, true, 1);
+  const lift = deckLift(farm.map, a.x, a.y);
+  liftFigure(a.sprite, 1, lift);
+  a.shadow?.place(a.x, a.y - lift, true, 1);
 }
 
 /** A small heart over a spot, rising and fading (placeholder, painted in code). */
