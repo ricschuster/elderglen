@@ -76,6 +76,11 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   cliff-spring-cave (32 by 52), the north edge's rock
                                   face (note 119 step 11.2), each picture bottom centre,
                                   anchored there; a sheet of its own (tall cells)
+  art/objects/wildcliff-spring    wildcliff-spring-<piece> and wildcliff-grey-spring-<piece>, the
+  and wildcliff-grey-spring       wild maps' cliff faces (note 147 A1; short-, tall- and low-),
+                                  each bottom centre in a 32 by 84 cell, anchored there
+  art/objects/wildcliff-tiles-spring  the same families' 16 by 16 rims, corners, bare tops and
+  and wildcliff-grey-tiles-spring     loose marks; names and placing: src/core/wildcliff.ts
   art/objects/boundary-spring     boundary-spring-wall-<a, b, end-l, end-r> (16 by 24),
                                   -wall-side-<a, b> (16 by 16), -post-<a, b> and -rail
                                   (16 by 24), -hedge-<a, b, end-l, end-r> (16 by 32): the
@@ -429,6 +434,31 @@ CLIFF = [
     (f"cliff-spring-{n}", f"objects/cliff-{n}.png")
     for n in ("a", "b", "c", "d", "foot", "end-l", "end-r", "cave")
 ]
+# The wild maps' cliffs (note 147, package A1): art-source/cliffs/<sheet>[-winter].png, cut by the
+# boxes in wildcliff.json. (Key family, output sheet, source sheet, box group.)
+WILDCLIFF = [
+    ("wildcliff-spring", "wildcliff-spring", "faces", "faces"),
+    ("wildcliff-spring", "wildcliff-tiles-spring", "tiles", "tiles"),
+    ("wildcliff-grey-spring", "wildcliff-grey-spring", "faces-grey", "faces-grey"),
+    ("wildcliff-grey-spring", "wildcliff-grey-tiles-spring", "tiles-grey", "tiles"),
+]
+
+
+def wildcliffs(pal):
+    """The wild cliff sheets of one season (WILDCLIFF)."""
+    with open(os.path.join(SRC, "cliffs", "wildcliff.json")) as f:
+        boxes = json.load(f)
+    for family, sheet, src, group in WILDCLIFF:
+        idx = px.read_indexed(source(f"cliffs/{src}.png"))
+        names = [f"{family}-{n}" for n in boxes[group]]
+        pics = [idx[y:y + h, x:x + w] for x, y, w, h in boxes[group].values()]
+        cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
+        packed, offsets = pack(pics, cell)
+        anchors = {n: [p.shape[1] // 2 + ox, p.shape[0] - 1 + oy]
+                   for n, p, (ox, oy) in zip(names, pics, offsets)}
+        write("objects", sheet, px.to_rgba(packed, pal), cell, names, anchors)
+
+
 # The yard wall, the north fence and the hedgerows (step 11.3).
 BOUNDARY = [
     ("boundary-spring-wall-a", "objects/drystone-wall.png"),
@@ -1326,6 +1356,7 @@ def export(pal):
         h, w = px.read_indexed(source(src)).shape
         cliff.append((key, src, (w // 2, h - 1)))
     objects("objects", "cliff-spring", cliff, pal)
+    wildcliffs(pal)
     boundary = []
     for key, src in BOUNDARY:
         h, w = px.read_indexed(source(src)).shape
