@@ -79,11 +79,12 @@ def mass(x, y):
     return 0 <= y < 26 and 0 <= x < 40 and SCENE[y][x] in "#o"
 
 
-def scene(season):
+def scene(season, base=None):
+    """The cliffs of SCENE and the things for size; over `base` (a 40 by 26 tile picture) only the cliffs."""
     art = Art()
     art.load(f"ground/ground-grass-{season}", f"objects/cliff-{season}", f"trees/trees-{season}",
              *(f"objects/wildcliff-{k}{season}" for k in ("", "tiles-", "grey-", "grey-tiles-")))
-    img = Image.new("RGBA", (40 * T, 26 * T))
+    img = base or Image.new("RGBA", (40 * T, 26 * T))
 
     def tile(key, x, y):
         p, _ = art.pic(key)
@@ -96,7 +97,7 @@ def scene(season):
         img.alpha_composite(p, (x + sx, y + sy), (sx, sy))
 
     full = [k for k in art.where if k.startswith(f"ground-grass-{season}-full")]
-    for y in range(26):
+    for y in range(0 if base else 26):
         for x in range(40):
             tile(full[int(rnd(x, y, 1) * len(full))], x, y)
 
@@ -211,6 +212,8 @@ def scene(season):
                 n = {"a": "c", "b": "d", "c": "b", "d": "a"}.get(n, "a")
         last[y] = n
         stand(fam(x) + f"{h}-{n}", x * T + 8, (y + 1) * T)
+    if base:
+        return img
     # For size: the farm's cliff, a Scots pine and the player.
     run = ["end-l", "a", "b", "a", "c", "foot", "d", "a", "b", "end-r"]
     for k, n in enumerate(run):

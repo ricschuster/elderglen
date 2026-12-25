@@ -50,7 +50,7 @@ Valley will enjoy it.
 | A2 | Sand, stone floor and surf sheets | drawn, not yet wired in |
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
 | A3 | Forest and Secret Woods scenery | A3a (Forest) drawn, not yet wired in |
-| A4 | Mountain, Quarry and cove scenery, waterfall | |
+| A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | |
 | A6 | Festival props, hedge, green | |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | |
@@ -137,3 +137,16 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Fixed on the way:** the Forest's lake was hidden under a visible collision layer (`collision-lake-frostday`).
 - **Review image:** `art-source/build/review/wild/e1.png`.
 - **Left:** the surf and the loose sand and stone stamps are not wired in; the Frost Day ice on the lake is still stamped.
+
+### A4: Mountain, Quarry and Lake cove scenery (2026-12-25)
+
+- **Pieces:** 61 more in `src/core/scenery.ts`, whose head comment says how the sets go together: two waterfalls and rapids (4
+  frames), the stone footbridge (6 tiles and up) and the plank bridge (ruined, mended) with a near rail of their own, the ravine;
+  grey boulders, rock stack, bent pine, heather, waymark, cairn; the rockfall; the stonekeeper's yard; the quarry's derrick, cart,
+  rails and gear; willows, cove lantern, bench, glint, ivy, water lilies, mooring post and the ferry (ruined, repaired).
+- **Decks are three rows deep.** The plank bridge fills the 6 by 5 lot with its rails, so its first and last row must be closed.
+- **Seasons:** all four, except alpine flowers (spring and summer; a grass tuft stands in) and water lilies (not in winter).
+- **Treasure chest:** no new picture; the game's own chest (`chest-chest`, `chest-open-chest`) serves.
+- **Sources:** `art-source/scenery/`; the PNGs are the source, seeds and `scenery-a4-shape-pass.py` are frozen.
+- **Review images:** `art-source/build/review/wild/a4-*`, from `scripts/art/mock_wild_places.py`.
+- **Left:** the markers on the maps, and `pit-lantern-lit` and `cove-lantern-lit` in `SCENERY_LIGHTS` with the swap at dusk.

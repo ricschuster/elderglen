@@ -42,7 +42,7 @@ PIECES = table()
 
 
 def pic(name, season):
-    name += "-0" if name == "camp-fire" else ""
+    name += "-0" if os.path.exists(os.path.join(SRC, name + "-0.png")) else ""
     own = os.path.join(SRC, f"{name}-{season}.png")
     idx = px.read_indexed(own if os.path.exists(own) else os.path.join(SRC, name + ".png"))
     return Image.fromarray(px.to_rgba(idx, px.variant_palette(PALETTE[season])), "RGBA")
