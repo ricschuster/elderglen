@@ -99,7 +99,7 @@ export class GlassScene extends Phaser.Scene {
     i: number,
     x: number,
     y: number,
-  ): Phaser.GameObjects.Image | undefined {
+  ): (Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle) | undefined {
     const g = this.state;
     const day = g.day.clock.day;
     if (i === 0)
@@ -110,8 +110,22 @@ export class GlassScene extends Phaser.Scene {
       return this.add
         .image(x, y, `ui-season-${dateOf(day).season}`)
         .setScale(3);
-    const item = i === 1 ? "quartz" : (airingFor(day)?.dish.id ?? "fried-egg");
+    if (i === 1) return this.pip(x, y, true);
+    const item = airingFor(day)?.dish.id ?? "fried-egg";
     return itemIcon(this, x, y, item, 48);
+  }
+
+  /** One diamond of the luck needle. */
+  private pip(
+    x: number,
+    y: number,
+    full: boolean,
+  ): Phaser.GameObjects.Rectangle {
+    return this.add
+      .rectangle(x, y, 28, 28)
+      .setAngle(45)
+      .setFillStyle(0xd9a441, full ? 1 : 0)
+      .setStrokeStyle(4, 0x4a3524);
   }
 
   /** Step the cursor, over the faded tip row. */
@@ -163,12 +177,7 @@ export class GlassScene extends Phaser.Scene {
       this.text(top, GLASS_VOICE.luck, INK.inkSoft);
       for (let n = 0; n < 5; n++)
         this.parts.push(
-          this.add
-            .rectangle(MID + (n - 2) * 56, top + 100, 36, 36)
-            .setAngle(45)
-            .setScale(0.8)
-            .setFillStyle(0xd9a441, n <= dayLuck(day) + 2 ? 1 : 0)
-            .setStrokeStyle(4, 0x4a3524),
+          this.pip(MID + (n - 2) * 56, top + 100, n <= dayLuck(day) + 2),
         );
       this.text(top + 155, words.word, INK.ink, TEXT.title);
       this.text(top + 205, words.line);
