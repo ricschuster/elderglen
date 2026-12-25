@@ -61,3 +61,6 @@ asked that every shop show from outside whether it is open.
   cabins keep the click. The four door tiles are not blocked, so stepping on them works.
 - Door times are placeholders in `shops.json`: forge 20:00, beach stall 20:00; farmstead 18:00 and
   fisher 17:00 kept.
+
+Since note 146 G24 every door that needs the click stops the farmer on the step in front of it
+(`src/core/doorstep.ts`), so nobody vanishes behind the picture. Open shop doors still walk through.

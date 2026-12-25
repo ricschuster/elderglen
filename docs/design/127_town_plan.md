@@ -591,3 +591,10 @@ the hall wing's), and crops to `art-source/build/review/village-fade/` (spring, 
 - **Fix:** `paintHall` (`art-village.ts`) gives the wing its own fade box (`WOOD_CANOPY_DATA`,
   `FADE_ALONE_DATA`). Rerun: behind the hall both fade (0.55 and 0.55); behind the wing's outer part
   only the wing fades (hall 1, wing 0.55), ruined and restored. Cottage and wood trees untouched.
+
+### Ground behind a building (note 146 G11, G12)
+
+- A building blocks the lower 60 percent of its lot. The rows above are walkable, marked by a
+  `behind-<building>` region with `pad`, so nothing spawns there. Villagers keep off them.
+- A building fades once its opaque pixels hide 35 percent of the farmer's body, and shows again
+  under 25 percent. Its rectangle no longer counts.
