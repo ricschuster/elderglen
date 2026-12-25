@@ -32,10 +32,10 @@ describe("name tags (note 119 step 12.5)", () => {
   it("lists the objects drawn with glimpse art", () => {
     for (const id of ["house", "greenhouse", "cave", "coop", "barn"])
       expect(hasGlimpseArt("exit", id)).toBe(true);
-    for (const kind of ["bin", "mailbox"])
+    for (const kind of ["bin", "mailbox", "shrine"])
       expect(hasGlimpseArt("service", kind)).toBe(true);
     // Placeholders keep their tags.
-    for (const kind of ["shrine", "furnace", "cart"])
+    for (const kind of ["furnace", "cart"])
       expect(hasGlimpseArt("service", kind)).toBe(false);
     for (const id of ["forest", "hearthwell"])
       expect(hasGlimpseArt("exit", id)).toBe(false);

@@ -1,4 +1,5 @@
 import data from "../content/shrine.json";
+import type { Glow } from "./lights";
 import { dateOf } from "./calendar";
 import { COUNTERS } from "./completion";
 import { DIAMOND } from "./gems";
@@ -218,6 +219,31 @@ export function evaluate(g: GameState): number {
   const lit = candlesFor(shrineScore(g).total);
   g.shrine.candles = Math.max(g.shrine.candles, lit);
   return g.shrine.candles;
+}
+
+/** What the stone shows (comment G27): the pinned note until the first scene, then bare, and at four candles silver, with the day's ore while it waits. */
+export type StoneLook = "stone-note" | "stone" | "stone-open" | "stone-ore";
+
+export function stoneLook(shrine: Shrine, day: number): StoneLook {
+  if (shrine.statueOpen)
+    return shrine.statueDay === day ? "stone-open" : "stone-ore";
+  return shrine.seen ? "stone" : "stone-note";
+}
+
+/** A candle's pool of light, in tiles: smaller than a torch's (note 129). */
+const CANDLE_RADIUS = 3;
+
+/** The lit candles in the light layer, day and night, each at its flame: a tile over its stand's foot. */
+export function candleGlows(
+  stands: readonly { x: number; y: number }[],
+  candles: number,
+): Glow[] {
+  return stands.slice(0, candles).map((s) => ({
+    x: s.x,
+    y: s.y - 1,
+    radius: CANDLE_RADIUS,
+    onlyAtNight: false,
+  }));
 }
 
 export interface ShrineBeat {

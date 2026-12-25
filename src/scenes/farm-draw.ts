@@ -73,6 +73,15 @@ import {
 } from "../core/hall-art";
 import { DOORSTOP, doorstopThere } from "../core/storyscenes";
 import { paintHall } from "./hall-draw";
+import {
+  FLAME_LOOP,
+  RING_KEY,
+  WICKS,
+  flameKey,
+  hasShrineArt,
+  standKey,
+  stoneKey,
+} from "./shrine-draw";
 import { propTexture } from "./story-props";
 import { propShadow } from "./shadows";
 import { objectShadowWidth } from "../core/shadow";
@@ -115,7 +124,7 @@ import {
 } from "./footshadow";
 import { artAnchor } from "./art-sheets";
 import { CAMP_CHEST, chestLidKey, drawChest } from "./chest-lids";
-import { clearLoops, startLoop } from "./machine-loops";
+import { clearLoops, playLoop, startLoop } from "./machine-loops";
 import { caskWorking, machineWorking } from "../core/machineloop";
 import { soilLayerOf } from "./soil-layer";
 import { absoluteMinutes } from "../core/furnace";
@@ -1600,34 +1609,45 @@ export function drawPackStand(farm: FarmScene): void {
   farm.sprites.push(image);
 }
 
-/** The ancestors' shrine: a standing stone and four candle stands, placeholder shapes (note 83). */
+/** The ancestors' shrine (note 83): the ring in the grass, the family stone and the four candle stands. */
 export function drawShrine(farm: FarmScene): void {
   const stone = farm.map.services.find((s) => s.id === "shrine-stone");
-  if (!stone) return;
+  const day = farm.state.day.clock.day;
+  const { season } = dateOf(day);
+  if (!stone || !hasShrineArt(farm, season)) return;
   const ts = farm.map.tileSize;
-  const lit = farm.state.shrine.candles;
-  const g = farm.wash;
-  g.fillStyle(0x1f3d24, 0.35).fillEllipse(
-    stone.x * ts + ts / 2,
-    stone.y * ts + ts / 2,
-    7 * ts,
-    5 * ts,
+  const { shrine } = farm.state;
+  const put = (x: number, y: number, key: string, depth: number) => {
+    const image = farm.add.image(x, y, key).setOrigin(0.5, 1).setDepth(depth);
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return image;
+  };
+  const foot = (t: { x: number; y: number }): [number, number] => [
+    (t.x + 0.5) * ts,
+    (t.y + 1) * ts,
+  ];
+  const [sx, sy] = foot(stone);
+  put(sx, sy, RING_KEY(season), DEPTH.decal).setOrigin(0.5, 0.5);
+  standing(
+    farm,
+    put(sx, sy, stoneKey(shrine, day, season), tileDepth(stone.y, ts)),
   );
-  g.fillStyle(farm.state.shrine.statueOpen ? 0xb9c8d8 : 0x8a8a92, 1)
-    .fillRect(stone.x * ts + 3, stone.y * ts - 4, ts - 6, ts + 2)
-    .fillStyle(0x55555c, 1)
-    .fillRect(stone.x * ts + 3, stone.y * ts - 4, ts - 6, 2);
-  const stands = farm.map.services.filter((s) =>
-    s.id.startsWith("shrine-stand-"),
-  );
-  stands.forEach((s, i) => {
-    const x = s.x * ts;
-    const y = s.y * ts;
-    g.fillStyle(0x6b4a2e, 1).fillRect(x + 6, y + 6, 4, ts - 6);
-    g.fillStyle(0xf0e6c8, 1).fillRect(x + 5, y + 1, 6, 6);
-    if (i < lit) g.fillStyle(0xffc860, 1).fillRect(x + 6, y - 4, 4, 5);
+  shrineStands(farm).forEach((s, i) => {
+    const lit = i < shrine.candles;
+    const [x, y] = foot(s);
+    const depth = tileDepth(s.y, ts);
+    standing(farm, put(x, y, standKey(i, lit, season), depth));
+    const wick = WICKS[i];
+    if (!lit || !wick) return;
+    const flame = put(x + wick.x, y + wick.y, flameKey(0), depth + 0.01);
+    playLoop(farm, flame, "shrine-flame", FLAME_LOOP, s, flameKey);
   });
 }
+
+/** The four candle stands in the order they light. */
+export const shrineStands = (farm: FarmScene) =>
+  farm.map.services.filter((s) => s.id.startsWith("shrine-stand-"));
 
 /**
  * The drawn timber post box (note 119 step 11.8a) on tile (tx, ty) where the clutter art

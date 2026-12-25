@@ -123,6 +123,29 @@ export function startLoop(
   });
 }
 
+/** Play a loop of its own keys on a picture already drawn, with no particles (the shrine's candle flames). */
+export function playLoop(
+  farm: FarmScene,
+  image: Phaser.GameObjects.Image,
+  id: string,
+  loop: MachineLoop,
+  tile: { x: number; y: number },
+  key: (n: number) => string,
+): void {
+  farm.loopers.push({
+    image,
+    id,
+    loop,
+    tx: tile.x,
+    ty: tile.y,
+    frame: 0,
+    key: (_id, n) => key(n),
+    motes: [],
+    colour: 0,
+    wingColour: 0,
+  });
+}
+
 /** Per frame: set each working machine's frame when it changes, and move its particles. */
 export function updateLoops(farm: FarmScene, timeMs: number): void {
   for (const l of farm.loopers) {

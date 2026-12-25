@@ -203,7 +203,7 @@ cannot be reached yet.
 Built: `src/core/shrine.ts` (score, candles, scene beats, redo, statue, Oriel's letter, save), `src/content/shrine.json`
 (text, cuts, thresholds), `src/scenes/ShrineScene.ts` (first and redo modes), the farm hook (`FarmScene.shrineAction`
 and `drawShrine`), the morning check in `sleep.ts` (`shrineCall`), the `ReportScene` launch, and stage
-`shrine-year-three`. Tests: `tests/shrine.test.ts`. All art is plain shapes, all lines are the draft text above.
+`shrine-year-three`. Tests: `tests/shrine.test.ts`. All lines are the draft text above.
 The stone takes one Diamond for a redo (used up). At four candles the bare stone gives 2 to 8 Hearthsilver ore a day.
 
 Confirmed by the owner 2026-11-18: point total 21 (rows kept, the note's "20" is wrong), 1 candle at 0 to 3,
@@ -230,4 +230,9 @@ Placeholders, owner to confirm:
 - **Letter:** queued when the scene ends, arrives next morning. The player has no name, so `{name}` reads "farmer".
 - **Statue:** used with Action on the stone, no Diamond held. Not a machine.
 
-Not built: a drawn tree and real art, real voices, the fishing treasure Diamond source, co-op's shared score (M4), Woodland.
+Real art, 2026-12-25 (note 146 G27): the pictures are `art-source/objects/shrine-*.png` (`shrine-seed.py`, exported by
+`scripts/art/export_shrine.py`), drawn by `src/scenes/shrine-draw.ts` on the farm and in the scene. The stone shows a pinned note
+until the first scene, then stands bare; at four candles its cuts turn silver and the day's ore lies on its foot until taken. Lit
+candles flicker and light the night, radius 3 (placeholder).
+
+Not built: a drawn tree on the farm, real voices, the fishing treasure Diamond source, co-op's shared score (M4), Woodland.
