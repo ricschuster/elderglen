@@ -121,7 +121,13 @@ export function paintWildCliffs(
       : plan.draws.filter(
           (d) => mine(d.x, d.y) || (d.span === 2 && mine(d.x + 1, d.y)),
         );
-  for (const d of draws) draw(ctx, d);
+  // A stream on a brown top runs over its back edge to the fall: no rim across the water.
+  const ground = env.json.layers.find((l) => l.name === "ground");
+  const wet = (d: CliffDraw): boolean =>
+    d.piece.startsWith("back") &&
+    ground !== undefined &&
+    env.tile(d.x, d.y, ground) === TILE.water;
+  for (const d of draws) if (!wet(d)) draw(ctx, d);
 
   // The lips over open ground, one picture a run. 3 px more at each end for the rough edges.
   const EDGE = 3;

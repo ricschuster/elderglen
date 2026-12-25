@@ -175,7 +175,10 @@ export interface CliffBox {
  */
 export const WILD_CLIFF_GREY: Readonly<Record<string, readonly CliffBox[]>> = {
   quarry: [{ x0: 0, y0: 0, x1: 999, y1: 999 }],
-  mountain: [{ x0: 44, y0: 0, x1: 999, y1: 30 }],
+  mountain: [
+    { x0: 44, y0: 0, x1: 999, y1: 30 },
+    { x0: 66, y0: 0, x1: 999, y1: 999 },
+  ],
 };
 
 /** The rock of a column whose foot is at a cell of a map. */
