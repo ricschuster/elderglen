@@ -139,6 +139,8 @@ export class Hud {
   /** Which row of backpack slots the bar is showing. */
   private row = 0;
   private hintsOn = true;
+  /** True while a menu window is open over the farm. */
+  private covered = false;
   /** Touch column: the first slot position shown, and how many fit. */
   private scrollTop = 0;
   private visibleCount = 1;
@@ -542,8 +544,14 @@ export class Hud {
     this.showHint();
   }
 
+  /** A menu window is open (or gone again): the hint box makes room. */
+  setCovered(on: boolean): void {
+    this.covered = on;
+    this.showHint();
+  }
+
   private showHint(): void {
-    const on = this.hintsOn;
+    const on = this.hintsOn && !this.covered;
     this.hint.setVisible(on);
     this.hintBox.setVisible(on);
     resizeBox(this.hintBox, this.hint.width + 32, this.hint.height + 24);
