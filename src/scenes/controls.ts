@@ -326,7 +326,7 @@ export function desktopHint(b: Bindings): string {
     `Move: ${k("moveUp")}${k("moveLeft")}${k("moveDown")}${k("moveRight")} or arrows`,
     `Use: ${k("use")}   Action: ${k("action")}   Eat: ${k("eat")}   Turn furniture: ${k("rotate")}`,
     `Skills: ${k("skills")}   Craft: ${k("craft")}   Hats: ${k("hats")}   Journal: ${k("journal")}`,
-    `Tools: 1-9 or wheel. ${k("nextRow")}: next row, Shift+${k("nextRow")}: back`,
+    `Tools: 1-9   ${k("nextRow")}: row (Shift: back)`,
     `Sleep: bed or ${k("endDay")}`,
     `Hide hints: ${k("hints")}`,
   ].join("\n");
