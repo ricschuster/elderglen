@@ -1,0 +1,23 @@
+{
+  "keys": {
+    "use": "C",
+    "action": "X",
+    "menu": "E",
+    "nextRow": "Tab"
+  },
+  "extra": [
+    {
+      "id": "map",
+      "name": "The valley map",
+      "icon": "wood",
+      "lines": [
+        "The Map page of the menu shows a drawn map of the home valley, with your farmer's face where you are.",
+        {
+          "desktop": "Point at a place or use the arrows to read about it.",
+          "touch": "Tap a place to read about it."
+        },
+        "The map only shows. You cannot travel by it."
+      ]
+    }
+  ]
+}

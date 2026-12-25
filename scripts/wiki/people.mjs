@@ -5,7 +5,7 @@ const AREAS = {
   forest: ["The Forest", "forest"],
   mtn: ["The Mountain", "mountain"],
   quarry: ["The Quarry", "quarry"],
-  mines: ["The Mines", null],
+  mines: ["The Mines", "mine"],
   delta: ["River Delta", "delta"],
   beach: ["The Beach", "delta"],
 };
@@ -30,7 +30,7 @@ export function buildPeople(c) {
     cap,
     link,
     ico,
-    shot,
+    sprite,
     status,
     prose,
     infobox,
@@ -158,7 +158,7 @@ export function buildPeople(c) {
     const body = `<h1>${esc(p.name)}</h1>${status("people", p.id)}
 ${infobox([
   d.shots.has(`people/${p.id}`)
-    ? ["Picture", shot(`people/${p.id}`, p.name, "portrait", 96, 96)]
+    ? ["Picture", sprite(p.id, p.name, "portrait", 4)]
     : null,
   ["Role", esc(p.role)],
   p.knownAs ? ["Also known as", esc(p.knownAs)] : null,
@@ -198,7 +198,7 @@ ${prose("people", p.id)}${gifts}${routes}${events}`;
 <table class="sortable"><thead><tr><th>Name</th><th>Role</th><th>Lives in</th><th>Birthday</th><th>Courted</th></tr></thead><tbody>${sorted
       .map(
         (p) =>
-          `<tr><td>${shot(`people/${p.id}`, "", "ico", 32, 32)}<a href="@people/${p.id}.html">${esc(p.name)}</a></td><td>${esc(p.role)}</td><td>${areaLink(p.home.split(":")[0])}</td><td>${cap(p.birthday.season)} ${p.birthday.day}</td><td>${candidates.has(p.id) ? "Yes" : "No"}</td></tr>`,
+          `<tr><td>${sprite(p.id, "", "who", 2)}<a href="@people/${p.id}.html">${esc(p.name)}</a></td><td>${esc(p.role)}</td><td>${areaLink(p.home.split(":")[0])}</td><td>${cap(p.birthday.season)} ${p.birthday.day}</td><td>${candidates.has(p.id) ? "Yes" : "No"}</td></tr>`,
       )
       .join("")}</tbody></table>${birthdays}`,
     null,
