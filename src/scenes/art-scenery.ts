@@ -6,6 +6,7 @@ import {
   isSceneryName,
   sceneryIn,
   sceneryKey,
+  type SceneryName,
 } from "../core/scenery";
 import {
   litScenery,
@@ -53,7 +54,7 @@ export function drawScenery(
   return out;
 }
 
-/** On a lantern's picture: its texture keys by day and while the lamps burn. */
+/** On a lantern's picture: shows it lit or unlit. */
 const LANTERN_DATA = "sceneryLantern";
 
 /** Shows the lanterns among a map's drawn objects lit or unlit (notes 129 and 147). */
@@ -63,8 +64,9 @@ export function lightScenery(
 ): void {
   for (const { objects } of painted)
     for (const o of objects) {
-      const keys = o.getData(LANTERN_DATA) as [string, string] | undefined;
-      if (keys) (o as Phaser.GameObjects.Image).setTexture(keys[on ? 1 : 0]);
+      const light = o.getData(LANTERN_DATA) as
+        ((on: boolean) => void) | undefined;
+      light?.(on);
     }
 }
 
@@ -88,9 +90,6 @@ function drawPiece(
     .setFlipX(mark.flip === true)
     // Flat pieces lie under the figures and their shadows; the rest sort as the trees do.
     .setDepth(piece.flat ? DEPTH.decal + 0.2 : sortDepth(y - 4));
-  const lit = litScenery(name);
-  if (lit && scene.textures.exists(sceneryKey(lit, from)))
-    image.setData(LANTERN_DATA, [key, sceneryKey(lit, from)]);
   const objects = [image];
   if (piece.shadow > 0) {
     const tall = piece.seeThrough ? 24 : piece.shadow >= 40 ? 8 : 5;
@@ -110,16 +109,30 @@ function drawPiece(
     image
       .setData(WOOD_CANOPY_DATA, image.originY * image.height)
       .setData(FADE_ALONE_DATA, true);
-  const frames = piece.frames ?? 1;
-  if (frames > 1) {
-    let frame = 0;
+  const lit = litScenery(name);
+  const hasLit = lit && scene.textures.exists(sceneryKey(lit, from));
+  // The piece shown now, itself or its lit picture, and its own frames: any piece may move.
+  let shown = name;
+  // Pieces of a kind do not all move in step.
+  let frame = mark.x * 3 + mark.y;
+  const framesOf = (n: SceneryName) => SCENERY_PIECES[n].frames ?? 1;
+  const show = () => {
+    const next = sceneryKey(shown, from, frame % framesOf(shown));
+    if (scene.textures.exists(next)) image.setTexture(next);
+  };
+  if (hasLit)
+    image.setData(LANTERN_DATA, (on: boolean) => {
+      shown = on ? lit : name;
+      show();
+    });
+  if (framesOf(name) > 1 || (hasLit && framesOf(lit) > 1)) {
+    show();
     const timer = scene.time.addEvent({
       delay: FRAME_MS,
       loop: true,
       callback: () => {
-        frame = (frame + 1) % frames;
-        const next = sceneryKey(name, from, frame);
-        if (scene.textures.exists(next)) image.setTexture(next);
+        frame++;
+        if (framesOf(shown) > 1) show();
       },
     });
     image.once("destroy", () => timer.remove());

@@ -456,8 +456,12 @@ export function drawFeastProps(farm: FarmScene): void {
   farm.propsGfx = [t, g];
 }
 
-/** Placeholder props on a festival map: tables, booths, villagers and the chest. */
+/**
+ * Placeholder props on a festival map: tables, booths, villagers and the chest. A map whose
+ * festival has scenery markers draws those instead (note 147 W1).
+ */
 export function drawFestivalProps(farm: FarmScene): void {
+  if (farm.map.scenery.length > 0) return;
   const ts = farm.map.tileSize;
   const colour: Record<string, number> = {
     showing: 0x8b5a2b,

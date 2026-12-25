@@ -198,7 +198,7 @@ import {
 } from "./art-interiors";
 import { drawMapArt, type MapLayerArt } from "./mapart";
 import { drawScenery, lightScenery } from "./art-scenery";
-import { sceneryGlows } from "../core/scenerymark";
+import { sceneryAt, sceneryGlows } from "../core/scenerymark";
 import { MAP_PASSES } from "./map-passes";
 
 import { storeOf } from "../core/mapstore";
@@ -4393,6 +4393,8 @@ export class FarmScene extends Phaser.Scene {
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
+        // A festival's stall stands there in its own picture (note 147 W1).
+        pictured: sceneryAt(this.map.scenery, s.x, s.y),
       });
     }
     this.labelTags = [];
