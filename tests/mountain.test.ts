@@ -16,6 +16,8 @@ import { holdsOf } from "../src/core/worldflags";
 const mountain = maps.get("mountain");
 const open = maps.getWith("mountain", new Set(["mines-open"]));
 const shut = maps.getWith("mountain", new Set());
+/** The pines to chop; the other trees on the map are for show (note 147 M2). */
+const pines = mountain.trees.filter((t) => !t.cosmetic);
 
 describe("the Mountain map (note 74, steps 1 to 3)", () => {
   it("is 80 by 70, rideable, wild, mountain lake by default, and meets the contract", () => {
@@ -157,18 +159,16 @@ describe("the Mountain map (note 74, steps 1 to 3)", () => {
   });
 
   it("holds about 80 pines, 60 rocks, 30 twigs, 30 weeds and 24 forage spots", () => {
-    expect(mountain.trees.length).toBe(80);
-    expect(mountain.trees.every((t) => t.kind === "pine" && !t.large)).toBe(
-      true,
-    );
-    expect(mountain.trees.filter((t) => t.stage === 5).length).toBe(56);
+    expect(pines.length).toBe(80);
+    expect(pines.every((t) => t.kind === "pine" && !t.large)).toBe(true);
+    expect(pines.filter((t) => t.stage === 5).length).toBe(56);
     expect(mountain.rocks.length).toBe(60);
     expect(mountain.litter.twigs.length).toBe(30);
     expect(mountain.litter.weeds.length).toBe(30);
     expect(mountain.forageSpots.length).toBe(24);
     // Every pine can be reached from beside it.
     const walkable = mountain.reachable(mountain.entry("from_forest")!);
-    for (const t of mountain.trees) {
+    for (const t of pines) {
       const beside = [
         [1, 0],
         [-1, 0],
@@ -177,6 +177,29 @@ describe("the Mountain map (note 74, steps 1 to 3)", () => {
       ].some(([dx, dy]) => walkable.has(`${t.x + dx!},${t.y + dy!}`));
       expect(beside, `pine at ${t.x},${t.y}`).toBe(true);
     }
+  });
+
+  it("falls into the lake and out of it, and shows the ruin or the mended bridge", () => {
+    const arts = (holds: string[]) =>
+      maps.getWith("mountain", new Set(holds)).scenery.map((s) => s.art);
+    expect(arts([]).filter((a) => a === "waterfall-tall").length).toBe(2);
+    expect(arts([])).toContain("rockfall");
+    expect(arts([])).toContain("plankbridge-ruined");
+    expect(arts([])).not.toContain("plankbridge");
+    const done = arts(["mines-open", "quarry-open"]);
+    expect(done).toContain("plankbridge");
+    expect(done).not.toContain("plankbridge-ruined");
+    expect(done).not.toContain("rockfall");
+    // The ravine lies under the bridge: flat pieces draw in the map's order.
+    expect(done.lastIndexOf("ravine-bottom")).toBeLessThan(
+      done.indexOf("plankbridge"),
+    );
+  });
+
+  it("leads by side trails to the shrine, the hollow, the nook and the bench", () => {
+    const walkable = mountain.reachable(mountain.entry("from_forest")!);
+    for (const at of ["9,9", "11,62", "54,25", "72,63", "71,24"])
+      expect(walkable.has(at), at).toBe(true);
   });
 
   it("has its own forage table, cap 4, from goods that exist", () => {

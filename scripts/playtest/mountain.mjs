@@ -110,8 +110,8 @@ async function castOn(name, kind, tx, ty, dir) {
   await sleepMs(500);
   await bot.dismissModals();
 }
-await castOn("mountain-lake", "mountain-lake", 32, 26, "up");
-await castOn("river", "river", 46, 25, "right");
+await castOn("mountain-lake", "mountain-lake", 32, 25, "up");
+await castOn("river", "river", 47, 24, "right");
 
 // ---- Spring 5: the mines open and the rockfall is gone.
 await state((s) => {
