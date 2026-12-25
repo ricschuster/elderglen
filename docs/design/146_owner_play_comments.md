@@ -125,8 +125,6 @@ Left over, for later packages or issues:
 - The old tree of note 83 does not stand on the farm map. Taking the ore from the shrine was not watched in the game.
 - The Map tab's pin was not looked at indoors or in a mine (tested by unit tests).
 - The delta, beach, Forest, Mountain and Secret Woods ground is still placeholder art.
-- Tools show one picture for all grades, so a better hoe looks the same on the toolbar.
-- Multiplayer, from the code only: other players wear your clothes, their tool swings and a guest's drops do not show, and
-  time played does not count in a hosted game. The doors and the message box were not tried with two players.
-- Save to file in the Android app probably does not work.
-- Not looked at in the game: Hearthwell's east bridge, the delta and mountain crossings, the clock panel in the mines.
+- Tools show one picture for all grades, so a better hoe looks the same on the toolbar (#1194).
+- Two players: clothes, tool swings, a guest's drops and time played are not shared (#1193, from the code only).
+- Save to file in the Android app probably does nothing (#1192).
