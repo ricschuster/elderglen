@@ -53,7 +53,7 @@ Valley will enjoy it.
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | |
 | A6 | Festival props, hedge, green | |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -192,3 +192,18 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Review images:** `art-source/build/review/wild/a3b-*.png`, from `scripts/art/mock_secret_woods.py`.
 - **Left:** the markers on the map (M6), `SCENERY_LIGHTS` for `glowcaps-lit` and `spirit-stone-awake` with their swaps, the shafts and
   the dim light in the engine. The winter bracken is the weakest piece.
+
+### M1: the Forest reshaped (2026-12-25)
+
+- **Map:** `forest.json`, layout revision 2. What moved is in note 72, "Reshaped".
+- **Helpers for M2 on:** `scripts/maps/reshape-lib.mjs`: `loadMap`, `Mask`, `curve` and `brush` (roads), `blob` and `outline`
+  (glades, shores), `tidy`, `scatterClumps`, `map.scenery` (marker and footprint), `map.move`, `flood`, `ascii`, `map.save` (keeps the
+  file's format and raises `layoutRev`). `scripts/maps/reshape-forest.mjs` shows the order: keep-open mask, clear, water, roads,
+  cliffs, woods, places, trees, litter, undergrowth. It refuses to run on a map that has scenery.
+- **Learned:** step a ledge's foot by one row, two at most, and keep its back edge level; leave three rows south of a road or a
+  place free of trees, or the crowns hide it; `earth` cells get a smooth outline and `path` cells a stepped one, so side trails are
+  earth (the snow covers them in winter).
+- **Review images:** `art-source/build/review/wild/m1-map.png`, `m1-spring.png`, `m1-fall.png`, `m1-winter.png`, `m1-night.png`,
+  `m1-festivals.png`.
+- **Left:** a smooth outline for `path` cells on the wild maps (the main roads' edges still step by whole tiles); the Frostday ice,
+  its barriers and the fair's stalls are still placeholder tiles (A6).

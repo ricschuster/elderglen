@@ -209,6 +209,22 @@ Work packages: "Forest map part 1" (steps 2 to 4) and "Forest part 2" (steps 5 a
 
 ## Built status
 
+**Reshaped (note 147 M1, 2026-12-25).** The map has its final layout, made once by `scripts/maps/reshape-forest.mjs`; edit
+`forest.json` from now on. The plan above holds: size, exits, entries, doors, lots, the onion bank, festival places, stage marks
+and all counts (152 choppable trees with the same kinds, 40 rocks, 50 twigs, 60 weeds, 56 forage spots). What moved:
+
+- **Roads** wander by a few tiles round their old lines, 3 to 4 wide. Side trails of bare earth, 2 wide, lead to the log, the
+  camp and through the giant oak's glade. The lake road ends at the jetty.
+- **Lake** (545 tiles, same zone): cliffs on the north shore, a headland at (59, 29) with a small bay east of it, a walkable jetty
+  at x 61 to 62, y 18 to 22. The jetty is water that does not block, and counts as path so nothing sprouts on it.
+- **Groves** keep their boxes; the trees stand in clumps. 203 more trees are for show, and cannot be chopped.
+- **Woods** 3 to 13 tiles deep along every border. Rock ledges: north of the log (foot y 10 to 13), over the lake, at
+  (47 to 61, 79 to 83) and in the east at (102 to 119, 34 to 42).
+- **Log:** two by two tiles, x 7 to 8, y 15 to 16, one flag and one drop as before.
+- **Places:** giant oak (51, 47), toadstool rings (14, 95) and (30, 30, the fairy ring stage), the Wanderer's camp round its fire
+  (85, 83), fallen giant (38 to 44, 80), boulder field (100 to 113, 80 to 88), hidden bluebell glade (13, 109), signposts at
+  (76, 65), (65, 39) and (36, 67).
+
 **Part 1, #637 (2026-11-09): slices 2 to 4 are built.** Map `forest.json` (120 by
 120, `placeholder`, `rideable`, `wild`, `waterKind` forest-lake), authored once by
 `scripts/drafts/gen-forest-map.mjs` and now edited by hand or in Tiled.
