@@ -111,11 +111,10 @@ section 1, S1 to S6 are section 2. The tablet was not checked.
 | G5, S4 | answered; the checklist lines are reworded |
 | S1, S2 | worked in the owner's play, nothing to do |
 | S6 | the owner has not checked the tablet yet |
-| G2, G4, G6, G7, G8, G14, G17, G19, G25, G29, G30, G31, G32, S3 | built, on `fix/play-comments-round2`; full tests, build and playtests still to run |
-| G9 | built, on the same branch; the owner still has to judge the movement (`G09-tree-sway.gif`) |
-| G3 | menu frame and icon tabs built; the Map tab still says "Not drawn yet" |
-| S5 | done: one row in Options opens its own page (round two) |
-| G27, G28 | open |
+| G2, G4, G6, G7, G8, G14, G17, G19, G25, G29, G30, G31, G32, S3, S5 | merged (round two, #1190) |
+| G9 | merged (round two, #1190); the owner still has to judge the movement (`G09-tree-sway.gif`) |
+| G3 | menu frame and icon tabs merged (#1190); the drawn Map tab is built, on `fix/play-comments-round3` |
+| G27, G28 | in work (round three) |
 
 Left over from round two, for later packages or issues:
 
