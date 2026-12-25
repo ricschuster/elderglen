@@ -113,6 +113,11 @@ for (let n = 0; n < 4; n++) {
   const gone = await state((s, r) => !s.rocks.at(r.x, r.y), rock);
   if (gone) break;
 }
+// The stone bursts out, lands and flies to the farmer (note 146 G19): give it a few seconds.
+for (let n = 0; n < 20; n++) {
+  if ((await state((s) => s.inventory.count("stone"))) > stone0) break;
+  await sleepMs(250);
+}
 const stone1 = await state((s) => s.inventory.count("stone"));
 log(`stone ${stone0} -> ${stone1}`);
 if (stone1 <= stone0) finding("breaking a rock gave no stone");

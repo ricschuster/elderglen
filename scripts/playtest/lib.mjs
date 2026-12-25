@@ -182,6 +182,30 @@ export async function waitTitle(p) {
   await sleepMs(500);
 }
 
+/** Click a button by its words (the nth from the top), wherever the screen has put it now. */
+export async function clickText(p, words, nth = 0) {
+  const at = await p.evaluate(
+    ([words, nth]) => {
+      const hits = window.__game.scene.getScenes(true).flatMap((sc) => {
+        const c = sc.cameras.main;
+        return sc.children.list
+          .filter((o) => o.type === "Text" && o.visible && o.text === words)
+          .map((o) => {
+            const m = o.getCenter();
+            return {
+              x: c.x + c.width / 2 + (m.x - c.scrollX - c.width / 2) * c.zoom,
+              y: c.y + c.height / 2 + (m.y - c.scrollY - c.height / 2) * c.zoom,
+            };
+          });
+      });
+      return hits.sort((a, b) => a.y - b.y)[nth];
+    },
+    [words, nth],
+  );
+  if (!at) throw new Error(`no "${words}" on the screen`);
+  await p.mouse.click(at.x, at.y);
+}
+
 /**
  * Wait for the dev hooks and the farm scene: a cold load (the first page of a new server, a reload, a restart
  * from the title) takes far longer than any fixed sleep.
