@@ -30,7 +30,7 @@ describe("defaults", () => {
     const b = defaultBindings();
     expect(b.use).toBe("KeyC");
     expect(b.action).toBe("KeyX");
-    expect(b.nextSlot).toBe("Tab");
+    expect(b.nextRow).toBe("Tab");
     expect(b.slot12).toBe("Equal");
   });
 });
@@ -239,5 +239,23 @@ describe("a saved record older than an action", () => {
       for (const k of Object.keys(old)) expect(b[k]).toBe(old[k]);
       expect(new Set(Object.values(b)).size).toBe(ACTIONS.length);
     }
+  });
+});
+
+describe("the pack row key (note 146 G21)", () => {
+  const load = (bindings: Record<string, string>) =>
+    deserializeSettings(
+      JSON.stringify({ version: 1, profile: "desktop", bindings }),
+    ).bindings;
+
+  it("moves an old record's default to Tab", () => {
+    const b = load({ nextSlot: "Tab", nextRow: "ShiftLeft", use: "KeyV" });
+    expect(b.nextRow).toBe("Tab");
+    expect(b.use).toBe("KeyV");
+    expect(b.nextSlot).toBeUndefined();
+  });
+
+  it("keeps a row key the player chose", () => {
+    expect(load({ nextSlot: "Tab", nextRow: "KeyV" }).nextRow).toBe("KeyV");
   });
 });

@@ -77,10 +77,11 @@ import { meet, presentAt, talkTarget, type Present } from "../core/townfolk";
 
 import type { GameState } from "../core/save";
 import {
-  cycle,
   heldAt,
   isLiftTool,
-  nextRow,
+  slotInRow,
+  stepRow,
+  wheelSlot,
   toolbarSize,
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
@@ -1180,7 +1181,7 @@ export class FarmScene extends Phaser.Scene {
       () => this.openMenu("crafting"),
       () => this.open("hats"),
       () => this.openJournal(),
-      () => this.select(nextRow(this.state, this.selected)),
+      () => this.select(stepRow(this.state, this.selected, 1)),
       () => this.open("debug"),
       () => this.rotateHeld(),
       settings,
@@ -1212,10 +1213,9 @@ export class FarmScene extends Phaser.Scene {
           saveSettings(browserSettingsStore, settings);
         },
         openDebug: () => this.open("debug"),
-        nextSlot: () =>
-          this.select(cycle(this.selected, 1, toolbarSize(this.state))),
-        nextRow: () => this.select(nextRow(this.state, this.selected)),
-        selectSlot: (i) => this.select(i),
+        nextRow: () => this.select(stepRow(this.state, this.selected, 1)),
+        prevRow: () => this.select(stepRow(this.state, this.selected, -1)),
+        selectSlot: (i) => this.select(slotInRow(this.state, this.selected, i)),
       },
       (p) => this.hud.covers(p.x, p.y),
     );
@@ -1297,7 +1297,7 @@ export class FarmScene extends Phaser.Scene {
         while (Math.abs(this.wheelDelta) >= WHEEL_STEP) {
           const step = this.wheelDelta > 0 ? 1 : -1;
           this.wheelDelta -= step * WHEEL_STEP;
-          this.select(cycle(this.selected, step, toolbarSize(this.state)));
+          this.select(wheelSlot(this.state, this.selected, step));
         }
       };
       this.input.on("wheel", onWheel);

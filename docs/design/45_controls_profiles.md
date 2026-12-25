@@ -57,9 +57,8 @@ is not checked.
 | Use the held tool | C, or left-click | Stardew |
 | Action (check, talk, open) | X, or right-click | Stardew |
 | Open the menu | E or Esc | Stardew |
-| Next toolbar slot | Tab, or the mouse wheel | Stardew (wheel from memory) |
-| Shift the toolbar to the next row | Left Shift | Stardew |
-| Pick a slot | 1 to 9, 0, minus and equals (12) | Stardew |
+| Next pack row (Shift with Tab: the one before) | Tab, or the row button by the toolbar | Stardew (from memory; note 146 G21) |
+| Pick a slot in that row | 1 to 9, 0, minus and equals (12), or the mouse wheel | Stardew (from memory) |
 | Eat the held food | F | Ours |
 | Skills | K now, dropped when the menu is built (`49_menu_and_journal.md`) | Ours |
 | End the day | Z | Ours |

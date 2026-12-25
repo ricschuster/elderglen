@@ -92,6 +92,9 @@ function caption(held: Held, g: GameState): string {
   return String(held.count);
 }
 
+/** Width of the pack row button. */
+const ROW_W = 76;
+
 /**
  * The on-screen interface: a status readout, the toolbar and a use button. It
  * draws from the game state and reports taps through two callbacks. Every
@@ -292,7 +295,7 @@ export class Hud {
     // On touch the Row button sits at the foot of the column, beside it.
     const rowX = this.touch ? COL_W_BIG + 8 : left;
     const rowY = this.touch ? BASE_H - 48 : BAR_Y - 46;
-    this.rowButton = kitButton(scene, rowX, rowY, 92, 40, "Row", onRow);
+    this.rowButton = kitButton(scene, rowX, rowY, ROW_W, 40, "Row 1", () => {});
     this.rowButton.hit.on("pointerdown", onRow);
     this.objects.push(...parts(this.rowButton));
 
@@ -503,7 +506,16 @@ export class Hud {
       this.heldName.setOrigin(0.5, 1).setPosition(left + w / 2, barY - 14);
     else
       this.heldName.setOrigin(0.5, 0).setPosition(left + w / 2, barY + s + 14);
-    this.rowButton.move(left, barY - 46);
+    // The row button stands left of the bar, or off its left end where there is no room.
+    const beside = left - ROW_W - RIM - 6;
+    this.rowButton.move(
+      beside >= 4 ? beside : left,
+      beside >= 4
+        ? barY + (s - 40) / 2
+        : top === undefined
+          ? barY - 46
+          : barY + s + RIM + 4,
+    );
     this.strip.setPosition(left - RIM, barY - RIM);
     resizeBox(this.strip, w + 2 * RIM, s + 2 * RIM);
     this.slotUis.forEach((ui, i) => {
@@ -618,6 +630,8 @@ export class Hud {
     const ux = x / this.scale;
     const uy = y / this.scale;
     // On touch the whole left strip is the toolbar's; the map starts beside it.
+    const row = this.rowButton.hit;
+    if (row.input?.enabled && row.getBounds().contains(ux, uy)) return true;
     if (this.touch) return ux <= this.colW();
     const b = this.barBox;
     return uy >= b.y && uy <= b.y + b.h && ux >= b.x && ux <= b.x + b.w;
@@ -644,7 +658,9 @@ export class Hud {
     );
     this.row = rowOf(selected);
     const multiRow = g.inventory.size > SLOT_COUNT;
-    this.rowButton.setVisible(multiRow && this.touch);
+    this.rowButton.setVisible(multiRow);
+    this.rowButton.hit.input!.enabled = multiRow;
+    this.rowButton.label?.setText(`Row ${this.row + 1}`);
     // Tools are ordinary pack stacks, so every row shows the same twelve slots.
     const order: number[] = [];
     for (let i = 0; i < this.slots.length; i++) order.push(i);

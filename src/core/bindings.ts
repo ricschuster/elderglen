@@ -52,8 +52,7 @@ export const ACTIONS: readonly ActionInfo[] = [
   { id: "use", label: "Use the held tool", key: "KeyC" },
   { id: "action", label: "Action", key: "KeyX" },
   { id: "menu", label: "Open the menu", key: "KeyE" },
-  { id: "nextSlot", label: "Next toolbar slot", key: "Tab" },
-  { id: "nextRow", label: "Next toolbar row", key: "ShiftLeft" },
+  { id: "nextRow", label: "Next pack row (Shift: back)", key: "Tab" },
   ...SLOT_CODES.map((key, i) => ({
     id: `slot${i + 1}`,
     label: `Toolbar slot ${i + 1}`,
@@ -239,6 +238,9 @@ function cleanBindings(raw: unknown): Bindings {
   if (!isObject(raw)) return out;
   const saved = Object.keys(out).flatMap((id): [string, string][] => {
     const v = raw[id];
+    // Left Shift was the old default for the row, saved in every record: it is not a choice
+    // of the player's, so it gives way to Tab (note 146 G21).
+    if (id === "nextRow" && v === "ShiftLeft") return [];
     return typeof v === "string" && v !== "" ? [[id, v]] : [];
   });
   const codes = saved.map(([, code]) => code);
