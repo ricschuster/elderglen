@@ -467,7 +467,7 @@ UI = [
     ("ui-button", [3, 3, 3, 4]), ("ui-button-pressed", [3, 3, 3, 4]),
     ("ui-button-disabled", [3, 3, 3, 4]), ("ui-button-danger", [3, 3, 3, 4]),
     ("ui-button-danger-pressed", [3, 3, 3, 4]),
-    ("ui-tab-on", [4, 4, 4, 3]), ("ui-tab-off", [4, 4, 4, 2]),
+    ("ui-tab-on", [4, 4, 5, 5]), ("ui-tab-off", [4, 4, 4, 2]),
     ("ui-close", None), ("ui-close-pressed", None),
     ("ui-tooltip", [3, 3, 3, 3]), ("ui-nameplate", [4, 4, 4, 4]),
     ("ui-dialogue", [10, 10, 10, 10]), ("ui-portrait-well", [4, 4, 4, 4]),
@@ -478,6 +478,12 @@ UI = [
     ("ui-dial-big", None), ("ui-coin", None),
     ("ui-season-spring", None), ("ui-season-summer", None),
     ("ui-season-fall", None), ("ui-season-winter", None),
+    # Note 146 G3 (art-source/ui/ui-frame.py): the top edge's braid and the menu's tab icons.
+    ("ui-crest", None),
+] + [
+    (f"ui-tabicon-{t}", None)
+    for t in ("pack", "skills", "social", "map", "crafting", "animals", "special",
+              "collections", "guide", "options", "exit")
 ]
 # The lily pads (step 11.5), placed in clusters on open water by src/core/lilypads.ts.
 LILIES = [(f"lily-spring-{n}", f"objects/lily-{n}.png") for n in "abcde"]

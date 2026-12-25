@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import type { ItemTip } from "../core/itemtip";
-import { INK, resizeBox, TEXT, tipBox } from "./ui-kit";
+import { isHosted } from "./panel";
+import { HOST_SHIFT, INK, resizeBox, STRIP_H, TEXT, tipBox } from "./ui-kit";
 
 /** The box's art edge is 12 units; text sits a little inside it. */
 const PAD = 16;
@@ -76,10 +77,14 @@ export class Tooltip {
       ) * 4;
     resizeBox(this.bg, WIDTH, h);
     let x = anchor.x + anchor.w / 2 - WIDTH / 2;
+    // A menu page is shifted down under the tabs, which are drawn over it.
+    const hosted = isHosted(this.scene);
+    const top = hosted ? STRIP_H - HOST_SHIFT : 0;
+    const bottom = bounds.h - (hosted ? HOST_SHIFT : 0);
     let y = anchor.y - h - 6;
-    if (y < 4) y = anchor.y + anchor.h + 6;
+    if (y < top + 4) y = anchor.y + anchor.h + 6;
     x = Math.round(Math.max(4, Math.min(bounds.w - WIDTH - 4, x)));
-    y = Math.round(Math.max(4, Math.min(bounds.h - h - 4, y)));
+    y = Math.round(Math.max(top + 4, Math.min(bottom - h - 4, y)));
     this.bg.setPosition(x, y);
     this.name.setPosition(x + PAD, y + PAD_Y);
     this.kind.setPosition(x + PAD, y + PAD_Y + this.name.height);

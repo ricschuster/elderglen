@@ -378,7 +378,7 @@ import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
 import { pickupRadius } from "../core/ground";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
-import { UI_SIZE_KEY, WORLD_ZOOM_KEY } from "./panel";
+import { COVERS_KEY, UI_SIZE_KEY, WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
 import {
   barInsetH,
   barRoom,
@@ -512,7 +512,7 @@ import {
 } from "./farm-combat";
 import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
-import { INK, TEXT } from "./ui-kit";
+import { COLOR, INK, TEXT } from "./ui-kit";
 
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
@@ -1221,7 +1221,13 @@ export class FarmScene extends Phaser.Scene {
       (p) => this.hud.covers(p.x, p.y),
     );
     this.trackerGfx = this.add.graphics().setDepth(9000);
-    const ui = [...this.controls.objects, ...this.hud.objects, this.trackerGfx];
+    const dim = this.watchCovers();
+    const ui = [
+      ...this.controls.objects,
+      ...this.hud.objects,
+      this.trackerGfx,
+      dim,
+    ];
 
     const { width, height } = this.scale.gameSize;
     const uiCamera = this.cameras.add(0, 0, width, height);
@@ -4274,7 +4280,8 @@ export class FarmScene extends Phaser.Scene {
         })
         .setOrigin(0.5, 1)
         .setDepth(900)
-        .setAlpha(mode === "always" ? 1 : 0);
+        .setAlpha(mode === "always" ? 1 : 0)
+        .setVisible(!this.covered());
       this.labelTags.push({
         o: label,
         x: t.x,
@@ -4284,6 +4291,36 @@ export class FarmScene extends Phaser.Scene {
       });
       return label;
     });
+  }
+
+  private covered(): boolean {
+    return ((this.registry.get(COVERS_KEY) as number | undefined) ?? 0) > 0;
+  }
+
+  /**
+   * While a menu window is open over the farm (`coverWorld`), dim the world and the HUD a little and put
+   * away the hint box and the place tags (note 146 G3). Returns the dim, for the HUD camera.
+   */
+  private watchCovers(): Phaser.GameObjects.Rectangle {
+    // The registry tells of changes only once a value is there.
+    if (!this.registry.has(COVERS_KEY)) this.registry.set(COVERS_KEY, 0);
+    const dim = this.add
+      .rectangle(0, 0, WINDOW_FILL, WINDOW_FILL, COLOR.outline, 0.4)
+      .setScrollFactor(0)
+      .setDepth(100000);
+    const apply = (): void => {
+      const on = this.covered();
+      dim.setVisible(on);
+      this.hud.setCovered(on);
+      for (const t of this.labelTags) t.o.setVisible(!on);
+    };
+    apply();
+    const event = `changedata-${COVERS_KEY}`;
+    this.registry.events.on(event, apply);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
+      this.registry.events.off(event, apply),
+    );
+    return dim;
   }
 
   /** Fade the exit tags under the glimpse art in near the player and out again. */

@@ -383,3 +383,11 @@ gone), tested in `tests/bindings.test.ts`.
   code shapes are gone). The money bar's empty right side is now a sunken inset well beside the
   coin with the digits right-aligned in it. Edits are recorded in `art-source/ui/ui-hud-p1b.py`;
   `ui-hud-seed.py` is frozen. Review: `art-source/build/review/p1b-before-after-8x.png`.
+
+Redrawn 2026-12-25 (note 146, G3 and its ruling 2): the frame pieces are calm now. The rim is five art
+pixels of smooth oak with one highlight and one shadow line, the corners have a small gold cap, and the
+knotwork is left only in a short braid in the middle of a window's top edge (`ui-crest`). The source is
+`art-source/ui/ui-frame.py`; the clock and energy pieces are not part of it. The menu has square icon tabs
+(`ui-tabicon-*`) with the open page's name on a plate, and the name of another tab on hover. Menu pages stand
+20 units lower than their own coordinates (`HOST_SHIFT` in `ui-kit.ts`). While a window made by `frame` or
+`fullPanel` is open, the farm and its HUD are dimmed and the hint box and place tags are hidden (`coverWorld`).

@@ -5,6 +5,7 @@ import { dragFirst, isDrag } from "../core/dragscroll";
 import {
   button,
   COLOR,
+  HOST_SHIFT,
   inset,
   INK,
   panel,
@@ -19,13 +20,33 @@ import {
  */
 export const WINDOW_FILL = 20000;
 
+/** Registry key: how many menu windows are open over the farm. The farm dims itself while it is above 0. */
+export const COVERS_KEY = "menuCovers";
+
+/**
+ * Count `window` as an open menu until it is destroyed (its scene stops or redraws): behind it the farm
+ * dims and puts away its hint box and place tags (note 146 G3).
+ */
+export function coverWorld(window: Phaser.GameObjects.GameObject): void {
+  const registry = window.scene.registry;
+  const add = (n: number) =>
+    registry.set(
+      COVERS_KEY,
+      ((registry.get(COVERS_KEY) as number | undefined) ?? 0) + n,
+    );
+  add(1);
+  window.once(Phaser.GameObjects.Events.DESTROY, () => add(-1));
+}
+
 /**
  * A whole-window panel for a small screen that has no frame (shipping, report, the bed and the
  * like). It blocks taps behind it, like the panel `frame()` draws. Content stays inside the
  * 40 unit border.
  */
 export function fullPanel(scene: Phaser.Scene): Phaser.GameObjects.Image {
-  return panel(scene, 0, 0, 960, 540).setInteractive();
+  const back = panel(scene, 0, 0, 960, 540).setInteractive();
+  coverWorld(back);
+  return back;
 }
 
 /** Registry key for the UI size percent (live copy of the setting). */
@@ -35,7 +56,8 @@ export const WORLD_ZOOM_KEY = "worldZoom";
 
 /**
  * Put the 960 by 540 menu box in the middle of the window, scaled by the UI
- * size and shrunk if the window is smaller than the box.
+ * size and shrunk if the window is smaller than the box. A menu page stands a
+ * little lower in it, under the tabs.
  */
 export function centreView(scene: Phaser.Scene): void {
   const { width, height } = scene.scale.gameSize;
@@ -43,7 +65,7 @@ export function centreView(scene: Phaser.Scene): void {
   scene.cameras.main
     .setSize(width, height)
     .setZoom(menuZoom(ui, width, height))
-    .centerOn(MENU_W / 2, MENU_H / 2);
+    .centerOn(MENU_W / 2, MENU_H / 2 - (isHosted(scene) ? HOST_SHIFT : 0));
 }
 
 /**
@@ -99,18 +121,23 @@ export const TOUCH_ROW_H = 52;
 
 /**
  * The foot of every framed screen, in menu units: a list ends at `LIST_BOTTOM`, above the message line, the
- * key hint and the Close button. The panel's rim starts at 500.
+ * key hint and the Close button. A menu page's rim starts at 500 too.
  */
 export const LIST_BOTTOM = 446;
 export const MESSAGE_Y = 454;
 export const HINT_Y = 477;
+
+/** `HINT_Y`, a little higher on a menu page, whose panel ends nearer to it. */
+export function hintY(scene: Phaser.Scene): number {
+  return HINT_Y - (isHosted(scene) ? 5 : 0);
+}
 
 /** The line of keys at the foot of a screen. */
 export function hintLine(
   scene: Phaser.Scene,
   text: string,
 ): Phaser.GameObjects.Text {
-  return scene.add.text(48, HINT_Y, text, {
+  return scene.add.text(48, hintY(scene), text, {
     ...TEXT.body,
     color: INK.inkSoft,
   });
@@ -450,8 +477,11 @@ export function frame(
   // blocks clicks to the scene behind.
   const hosted = isHosted(scene);
   // Hosted, the menu's tab strip stands above the panel.
-  const top = hosted ? STRIP_H : 0;
-  panel(scene, 0, top, 960, 540 - top).setInteractive();
+  const top = hosted ? STRIP_H - HOST_SHIFT : 0;
+  const h = hosted ? MENU_H - STRIP_H : MENU_H;
+  coverWorld(
+    panel(scene, 0, top, MENU_W, h, "panel", !hosted).setInteractive(),
+  );
   if (!hosted) scene.add.text(48, 44, title, TEXT.title);
   const money = scene.add
     .text(720, hosted ? 54 : 48, "", TEXT.body)
