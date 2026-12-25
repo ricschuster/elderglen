@@ -126,6 +126,8 @@ export function tileBlockedNoHorse(
     !!store.fruitTrees.at(x, y) ||
     !!store.teaBushes.at(x, y) ||
     !!w.rocks?.at(x, y) ||
+    // Wood on the ground is in the way like stones; weeds are walked through (note 146 G20).
+    (outdoorWorld(map, mapId) && state.twigs.at(x, y)) ||
     furnaceAt(state, map, x, y) ||
     coopBlocks(state, mapId, x, y) ||
     barnBlocks(state, mapId, x, y) ||

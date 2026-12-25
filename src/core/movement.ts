@@ -90,6 +90,22 @@ export function facingTile(
   };
 }
 
+/** True if the feet box at `pos` overlaps the tile. */
+function overlaps(
+  pos: Vec,
+  body: Body,
+  tileSize: number,
+  x: number,
+  y: number,
+): boolean {
+  return (
+    x >= Math.floor((pos.x - body.hw) / tileSize) &&
+    x <= Math.floor((pos.x + body.hw - EPS) / tileSize) &&
+    y >= Math.floor((pos.y - body.h) / tileSize) &&
+    y <= Math.floor((pos.y - EPS) / tileSize)
+  );
+}
+
 /** True if the feet box at `pos` overlaps a blocked tile. */
 function hits(
   pos: Vec,
@@ -123,10 +139,14 @@ export function move(
     Math.ceil(Math.max(Math.abs(delta.x), Math.abs(delta.y)) / (tileSize / 2)),
   );
   let { x, y } = pos;
+  // A tile the box already stands in does not stop it, so a farmer who finds litter or
+  // anything else underfoot (an old save) can step off (note 146 G20).
+  const open = (bx: number, by: number) =>
+    !overlaps({ x, y }, body, tileSize, bx, by) && blocked(bx, by);
   for (let i = 0; i < steps; i++) {
     const dx = delta.x / steps;
     let nx = x + dx;
-    if (hits({ x: nx, y }, body, tileSize, blocked)) {
+    if (hits({ x: nx, y }, body, tileSize, open)) {
       // Stop flush against the wall instead of short of it.
       const edge =
         dx > 0
@@ -141,7 +161,7 @@ export function move(
 
     const dy = delta.y / steps;
     let ny = y + dy;
-    if (hits({ x, y: ny }, body, tileSize, blocked)) {
+    if (hits({ x, y: ny }, body, tileSize, open)) {
       const edge =
         dy > 0
           ? (Math.floor(y / tileSize) + 1) * tileSize - EPS
