@@ -1,0 +1,54 @@
+import Phaser from "phaser";
+import type { GameState } from "../core/save";
+import { nextBackpack, upgradeBackpack } from "../core/upgrades";
+import { fullPanel } from "./panel";
+import { STATE_KEY } from "./state";
+import { button, TEXT, INK } from "./ui-kit";
+
+/**
+ * The offer at the store's pack display (note 146 G10): the next backpack size, its price,
+ * Buy and Close. The farm is paused behind it.
+ */
+export class PackOfferScene extends Phaser.Scene {
+  constructor() {
+    super("packoffer");
+  }
+
+  create(): void {
+    const g = this.registry.get(STATE_KEY) as GameState;
+    const pack = nextBackpack(g.inventory);
+    if (!pack) return this.close();
+    fullPanel(this);
+    const line = (y: number, text: string, color: string = INK.ink) =>
+      this.add
+        .text(480, y, text, { ...TEXT.body, color, align: "center" })
+        .setOrigin(0.5);
+    this.add
+      .text(480, 130, "A bigger backpack", { ...TEXT.title, color: INK.gold })
+      .setOrigin(0.5);
+    line(200, `It holds ${pack.size} things. Yours holds ${g.inventory.size}.`);
+    line(240, `${pack.cost}g (you have ${g.money}g)`);
+    const note = line(320, "", INK.inkSoft);
+    let bought = false;
+    const buy = () => {
+      if (bought) return;
+      if (upgradeBackpack(g.inventory, g)) {
+        bought = true;
+        note.setText(`Your backpack now holds ${pack.size} things.`);
+        this.time.delayedCall(900, () => this.close());
+      } else note.setText("Not enough money.");
+    };
+    button(this, 230, 380, 220, 60, "Buy", buy);
+    button(this, 510, 380, 220, 60, "Close", () => this.close(), {
+      danger: true,
+    });
+    line(484, "Enter: buy   Esc: close", INK.inkSoft);
+    this.input.keyboard?.on("keydown-ENTER", buy);
+    this.input.keyboard?.on("keydown-ESC", () => this.close());
+  }
+
+  private close(): void {
+    this.scene.stop();
+    this.scene.resume("farm");
+  }
+}

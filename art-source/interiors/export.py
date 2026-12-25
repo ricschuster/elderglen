@@ -224,6 +224,12 @@ FARMSTEAD = {
 }
 
 
+# the store's pack display (note 146 G10), `brimmer/pack-stand*.png`, packed last of all
+PACK_STAND = {
+    (16, 32): ["pack-stand", "pack-stand-pack"],
+}
+
+
 def household_tiles():
     src = os.path.join(HERE, "..", "furniture", "brimmer")
     out = {n: px.read_indexed(os.path.join(src, n + ".png"))
@@ -274,6 +280,8 @@ def brimmer(pal):
     bs = brimmer_seed()
     tiles = bs.load()
     trades = {**trade_tiles(), **household_tiles()}
+    for n in PACK_STAND[(16, 32)]:
+        trades[n] = px.read_indexed(os.path.join(HERE, "brimmer", n + ".png"))
     data = json.load(open(os.path.join(ROOT, "src", "content", "interior-rooms.json")))["sets"]["brimmer"]
     out = {}
     faces = [n for n in tiles if n[1:].startswith("face-")]
@@ -311,7 +319,7 @@ def brimmer(pal):
     def more(size):
         return {n: trades[n] for n in TRADES.get(size, []) + HOUSEHOLD.get(size, [])
                 + HOUSEHOLD_SEED.get(size, []) + SIGNATURE.get(size, []) + WINDOWS.get(size, []) + FISHER.get(size, [])
-                + FARMSTEAD.get(size, [])}
+                + FARMSTEAD.get(size, []) + PACK_STAND.get(size, [])}
     write("interior-brimmer-16x16", {**out, **more((16, 16))}, TS, TS, pal, pre)
     write("interior-brimmer-16x48", {**{n: tiles[n] for n in faces}, **{n: tiles[n] for n in B16_48},
                                      **more((16, 48))}, TS, 3 * TS, pal, pre, foot=True)

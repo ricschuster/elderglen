@@ -45,6 +45,8 @@
     "int-brimmer-net-tub",
     "int-brimmer-creel-stack",
     "int-brimmer-byre-sill",
-    "int-brimmer-byre-post"
+    "int-brimmer-byre-post",
+    "int-brimmer-pack-stand",
+    "int-brimmer-pack-stand-pack"
   ]
 }

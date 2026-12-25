@@ -107,6 +107,7 @@ const SERVICES: Record<string, string> = {
   "sewing-machine": "Sewing Machine",
   "dye-pots": "Dye Pots",
   "counter-outpost": "Post Counter",
+  "pack-stand": "Backpacks",
   "furn-stand-human": "Odette's Furniture Stand",
   "furn-stand-elf": "Aurelle's Furniture Stand",
   "furn-stand-dwarf": "Dunmar's Furniture Stand",

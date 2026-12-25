@@ -162,3 +162,8 @@ The Social person page now has an Events column beside the gift log: the person'
 
 The can's bar is one blue bar on the toolbar, in the pack and in a chest, and moves with the toolbar (note 146
 G22, G23).
+
+## The pack display (note 146 G10, 2026-12-25)
+
+A bigger backpack is sold at its own display in the general store, not in the shop list. Using it offers the
+next size and its price; once both are bought the display is empty.
