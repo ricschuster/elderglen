@@ -111,6 +111,8 @@ export interface Row {
    * leaves its place empty, so the labels of a list stay in line.
    */
   icon?: string;
+  /** A picture drawn in place of `icon`, in a 40 unit square at (x, y). */
+  art?: (x: number, y: number) => { destroy(): void }[];
   /** A dim row is shown but cannot be acted on. */
   dim?: boolean;
   buttons: RowButton[];
@@ -383,7 +385,9 @@ export class Menu {
         );
       const alpha = row.dim ? 0.45 : 1;
       // An icon takes a square at the left, at twice its 16 px.
-      const iconW = row.icon === undefined ? 0 : 40;
+      const iconW = row.icon === undefined && !row.art ? 0 : 40;
+      if (row.art)
+        this.objects.push(...row.art(x + 8, ry + this.rowH / 2 - 22));
       if (row.icon)
         this.objects.push(
           fitIcon(

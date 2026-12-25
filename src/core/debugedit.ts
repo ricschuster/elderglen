@@ -48,7 +48,7 @@ export function growPack(g: GameState): boolean {
 /** Make every crop on the farm ripe. Returns how many grew. */
 export function ripenCrops(g: GameState): number {
   let n = 0;
-  for (const [, plot] of g.farm.each()) {
+  for (const { plot } of g.farm.each()) {
     const def = plot.crop && cropById(plot.crop.id);
     if (!plot.crop || !def || plot.crop.daysGrown >= def.growDays) continue;
     plot.crop.daysGrown = def.growDays;
