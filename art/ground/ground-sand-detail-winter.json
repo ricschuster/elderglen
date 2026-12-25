@@ -1,0 +1,39 @@
+{
+  "cell": [42, 17],
+  "names": [
+    "ground-sand-detail-winter-ripple-a",
+    "ground-sand-detail-winter-ripple-b",
+    "ground-sand-detail-winter-ripple-c",
+    "ground-sand-detail-winter-pebbles-a",
+    "ground-sand-detail-winter-pebbles-b",
+    "ground-sand-detail-winter-pebbles-c",
+    "ground-sand-detail-winter-shell-a",
+    "ground-sand-detail-winter-shell-b",
+    "ground-sand-detail-winter-crumbs-a",
+    "ground-sand-detail-winter-crumbs-b",
+    "ground-sand-detail-winter-weed-a",
+    "ground-sand-detail-winter-weed-b",
+    "ground-sand-detail-winter-weed-c",
+    "ground-sand-detail-winter-dune-a",
+    "ground-sand-detail-winter-dune-b",
+    "ground-sand-detail-winter-dune-c"
+  ],
+  "sizes": {
+    "ground-sand-detail-winter-ripple-a": [20, 12],
+    "ground-sand-detail-winter-ripple-b": [11, 8],
+    "ground-sand-detail-winter-ripple-c": [29, 16],
+    "ground-sand-detail-winter-pebbles-a": [10, 7],
+    "ground-sand-detail-winter-pebbles-b": [6, 4],
+    "ground-sand-detail-winter-pebbles-c": [9, 5],
+    "ground-sand-detail-winter-shell-a": [5, 5],
+    "ground-sand-detail-winter-shell-b": [5, 4],
+    "ground-sand-detail-winter-crumbs-a": [8, 6],
+    "ground-sand-detail-winter-crumbs-b": [7, 6],
+    "ground-sand-detail-winter-weed-a": [42, 8],
+    "ground-sand-detail-winter-weed-b": [21, 7],
+    "ground-sand-detail-winter-weed-c": [11, 3],
+    "ground-sand-detail-winter-dune-a": [28, 17],
+    "ground-sand-detail-winter-dune-b": [22, 12],
+    "ground-sand-detail-winter-dune-c": [20, 16]
+  }
+}

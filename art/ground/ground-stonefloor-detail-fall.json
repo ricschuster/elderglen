@@ -1,0 +1,25 @@
+{
+  "cell": [54, 32],
+  "names": [
+    "ground-stonefloor-detail-fall-slab-a",
+    "ground-stonefloor-detail-fall-slab-b",
+    "ground-stonefloor-detail-fall-slab-c",
+    "ground-stonefloor-detail-fall-rubble-a",
+    "ground-stonefloor-detail-fall-rubble-b",
+    "ground-stonefloor-detail-fall-picks-a",
+    "ground-stonefloor-detail-fall-picks-b",
+    "ground-stonefloor-detail-fall-ruts-across",
+    "ground-stonefloor-detail-fall-ruts-along"
+  ],
+  "sizes": {
+    "ground-stonefloor-detail-fall-slab-a": [39, 22],
+    "ground-stonefloor-detail-fall-slab-b": [25, 17],
+    "ground-stonefloor-detail-fall-slab-c": [54, 29],
+    "ground-stonefloor-detail-fall-rubble-a": [21, 11],
+    "ground-stonefloor-detail-fall-rubble-b": [8, 7],
+    "ground-stonefloor-detail-fall-picks-a": [9, 5],
+    "ground-stonefloor-detail-fall-picks-b": [5, 4],
+    "ground-stonefloor-detail-fall-ruts-across": [32, 16],
+    "ground-stonefloor-detail-fall-ruts-along": [16, 32]
+  }
+}

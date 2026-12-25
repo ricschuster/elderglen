@@ -1,0 +1,13 @@
+{
+  "cell": [33, 4],
+  "names": [
+    "ground-sea-detail-winter-swell-a",
+    "ground-sea-detail-winter-swell-b",
+    "ground-sea-detail-winter-swell-c"
+  ],
+  "sizes": {
+    "ground-sea-detail-winter-swell-a": [33, 4],
+    "ground-sea-detail-winter-swell-b": [24, 4],
+    "ground-sea-detail-winter-swell-c": [18, 4]
+  }
+}

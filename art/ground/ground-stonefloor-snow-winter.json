@@ -1,0 +1,13 @@
+{
+  "cell": [42, 17],
+  "names": [
+    "ground-stonefloor-snow-winter-a",
+    "ground-stonefloor-snow-winter-b",
+    "ground-stonefloor-snow-winter-c"
+  ],
+  "sizes": {
+    "ground-stonefloor-snow-winter-a": [42, 17],
+    "ground-stonefloor-snow-winter-b": [28, 12],
+    "ground-stonefloor-snow-winter-c": [18, 9]
+  }
+}

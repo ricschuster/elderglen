@@ -1,0 +1,13 @@
+{
+  "cell": [33, 4],
+  "names": [
+    "ground-sea-detail-fall-swell-a",
+    "ground-sea-detail-fall-swell-b",
+    "ground-sea-detail-fall-swell-c"
+  ],
+  "sizes": {
+    "ground-sea-detail-fall-swell-a": [33, 4],
+    "ground-sea-detail-fall-swell-b": [24, 4],
+    "ground-sea-detail-fall-swell-c": [18, 4]
+  }
+}

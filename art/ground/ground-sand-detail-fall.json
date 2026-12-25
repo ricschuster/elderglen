@@ -1,0 +1,39 @@
+{
+  "cell": [42, 17],
+  "names": [
+    "ground-sand-detail-fall-ripple-a",
+    "ground-sand-detail-fall-ripple-b",
+    "ground-sand-detail-fall-ripple-c",
+    "ground-sand-detail-fall-pebbles-a",
+    "ground-sand-detail-fall-pebbles-b",
+    "ground-sand-detail-fall-pebbles-c",
+    "ground-sand-detail-fall-shell-a",
+    "ground-sand-detail-fall-shell-b",
+    "ground-sand-detail-fall-crumbs-a",
+    "ground-sand-detail-fall-crumbs-b",
+    "ground-sand-detail-fall-weed-a",
+    "ground-sand-detail-fall-weed-b",
+    "ground-sand-detail-fall-weed-c",
+    "ground-sand-detail-fall-dune-a",
+    "ground-sand-detail-fall-dune-b",
+    "ground-sand-detail-fall-dune-c"
+  ],
+  "sizes": {
+    "ground-sand-detail-fall-ripple-a": [20, 12],
+    "ground-sand-detail-fall-ripple-b": [11, 8],
+    "ground-sand-detail-fall-ripple-c": [29, 16],
+    "ground-sand-detail-fall-pebbles-a": [10, 7],
+    "ground-sand-detail-fall-pebbles-b": [6, 4],
+    "ground-sand-detail-fall-pebbles-c": [9, 5],
+    "ground-sand-detail-fall-shell-a": [5, 5],
+    "ground-sand-detail-fall-shell-b": [5, 4],
+    "ground-sand-detail-fall-crumbs-a": [8, 6],
+    "ground-sand-detail-fall-crumbs-b": [7, 6],
+    "ground-sand-detail-fall-weed-a": [42, 8],
+    "ground-sand-detail-fall-weed-b": [21, 7],
+    "ground-sand-detail-fall-weed-c": [11, 3],
+    "ground-sand-detail-fall-dune-a": [28, 17],
+    "ground-sand-detail-fall-dune-b": [22, 12],
+    "ground-sand-detail-fall-dune-c": [20, 16]
+  }
+}

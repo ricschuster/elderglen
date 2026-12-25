@@ -1,0 +1,25 @@
+{
+  "cell": [54, 32],
+  "names": [
+    "ground-stonefloor-detail-summer-slab-a",
+    "ground-stonefloor-detail-summer-slab-b",
+    "ground-stonefloor-detail-summer-slab-c",
+    "ground-stonefloor-detail-summer-rubble-a",
+    "ground-stonefloor-detail-summer-rubble-b",
+    "ground-stonefloor-detail-summer-picks-a",
+    "ground-stonefloor-detail-summer-picks-b",
+    "ground-stonefloor-detail-summer-ruts-across",
+    "ground-stonefloor-detail-summer-ruts-along"
+  ],
+  "sizes": {
+    "ground-stonefloor-detail-summer-slab-a": [39, 22],
+    "ground-stonefloor-detail-summer-slab-b": [25, 17],
+    "ground-stonefloor-detail-summer-slab-c": [54, 29],
+    "ground-stonefloor-detail-summer-rubble-a": [21, 11],
+    "ground-stonefloor-detail-summer-rubble-b": [8, 7],
+    "ground-stonefloor-detail-summer-picks-a": [9, 5],
+    "ground-stonefloor-detail-summer-picks-b": [5, 4],
+    "ground-stonefloor-detail-summer-ruts-across": [32, 16],
+    "ground-stonefloor-detail-summer-ruts-along": [16, 32]
+  }
+}

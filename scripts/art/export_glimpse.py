@@ -1236,6 +1236,68 @@ def export(pal):
     young = []
     for key, src in YOUNG:
         h, w = px.read_indexed(source(src)).shape
+# The wild ground sheets (note 147 A2, art-source/terrain/wild/), exported on the season's
+# `home-shore` palette, where sand, sea, grit, mud and dune grass have their colours:
+#   ground-<name>-<season>-<piece>          sand, stonefloor, sea, seadeep, mud, dune (the last
+#                                           over the grass pieces' edges, same piece names)
+#   ground-surf-<0..3>-<season>-<piece>     the shoreline's four frames, over sand and sea
+#   ground-<name>-lip-<season>-<piece>      sand, stonefloor and mud under the grass shade
+#   ground-<family>-detail-<season>-<stamp> loose stamps, own size in the name file's `sizes`
+#   ground-stonefloor-snow-winter-<a..c>    loose patches of lying snow, winter only
+#   ground-shore-<season>-shallows, -surf-<0..3>
+#                                           the shoreline as strips, 64 px along (periodic) by 40
+#                                           across: rows 0 to 7 land, row 8 the first sea pixel,
+#                                           for a painter with a smooth outline and distances
+#   ground-rockpool-<season>-<a..c>         the rock pools, anchored bottom centre
+WILD = ["sand", "stonefloor", "sea", "seadeep", "mud", "dune"] + [f"surf-{f}" for f in range(4)]
+WILD_LIPS = {"sand": {"thatch": {"to": "t2"}}, "stonefloor": {"siding": {"to": "H2"}},
+             "mud": {"soil": {"shift": -1}}}
+WILD_DETAIL = {
+    "sand": ["ripple-a", "ripple-b", "ripple-c", "pebbles-a", "pebbles-b", "pebbles-c",
+             "shell-a", "shell-b", "crumbs-a", "crumbs-b", "weed-a", "weed-b", "weed-c",
+             "dune-a", "dune-b", "dune-c"],
+    "stonefloor": ["slab-a", "slab-b", "slab-c", "rubble-a", "rubble-b", "picks-a", "picks-b",
+                   "ruts-across", "ruts-along"],
+    "mud": ["puddle-a", "puddle-b", "prints"],
+    "sea": ["swell-a", "swell-b", "swell-c"],
+}
+
+
+def wild_stamps(name, stamps, pics, pal):
+    """Loose stamps, each at the top left of a cell as big as the largest."""
+    cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
+    sheet = np.zeros((ch, cw * len(pics)), np.uint8)
+    names = [f"{name}-{n}" for n in stamps]
+    for k, p in enumerate(pics):
+        sheet[:p.shape[0], k * cw:k * cw + p.shape[1]] = p
+    write("ground", name, px.to_rgba(sheet, pal), (cw, ch), names,
+          sizes={n: [p.shape[1], p.shape[0]] for n, p in zip(names, pics)})
+
+
+def wild_grounds():
+    """The wild ground sheets, stamps and rock pools (note 147 A2) for the season."""
+    tail = "" if SEASON == "spring" else "-" + SEASON
+    pal = px.variant_palette("home-shore" + tail)
+    for g in WILD:
+        ground(g, f"terrain/wild/{g}.png", None, None, pal)
+    for g, down in WILD_LIPS.items():
+        lip(g, f"terrain/wild/{g}.png", None, {"lip": {"step_down": down}}, pal)
+    for family, stamps in WILD_DETAIL.items():
+        pics = [px.read_indexed(source(f"terrain/wild/{family}-detail-{n}.png")) for n in stamps]
+        wild_stamps(f"ground-{family}-detail-spring", stamps, pics, pal)
+    if SEASON == "winter":  # the lying snow's loose patches: winter only
+        stamps = ["a", "b", "c"]
+        wild_stamps("ground-stonefloor-snow-spring", stamps, [
+            px.read_indexed(source(f"terrain/wild/stonefloor-snow-{n}.png")) for n in stamps], pal)
+    ground("shore", "terrain/wild/shore.png", None, None, pal)
+    rockpools = []
+    for n in "abc":
+        h, w = px.read_indexed(source(f"terrain/wild/rockpool-{n}.png")).shape
+        rockpools.append((f"ground-rockpool-spring-{n}", f"terrain/wild/rockpool-{n}.png",
+                          (w // 2, h - 1)))
+    objects("ground", "ground-rockpool-spring", rockpools, pal)
+
+
         young.append((key, src, (w // 2, h - 1)))
     objects("trees", "young-spring", young, pal)
     objects("trees", "fruit-trees-spring", FRUIT_TREES, pal, shared=FRUIT_SHARED,
@@ -1296,3 +1358,4 @@ def export(pal):
 
 if __name__ == "__main__":
     main()
+    wild_grounds()
