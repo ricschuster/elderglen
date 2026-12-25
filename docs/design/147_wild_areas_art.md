@@ -243,7 +243,7 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 
 ### A6a: the Forest's festivals (2026-12-25)
 
-- **Pieces:** 32 more in `src/core/scenery.ts`, whose head comment says how the sets go together. Spring: seed stall, two swap
+- **Pieces:** 30 more in `src/core/scenery.ts`, whose head comment says how the sets go together. Spring: seed stall, two swap
   tables, sacks, crates, baskets, flower tub, handcart, signboard, the withy arch. Winter: festival counter, prize table, rope rail,
   brazier (dark, lit), two sledges, fish scale, snow lantern (dark, lit), two snowmen, ice carving, two fishing holes, angler's seat.
   Bunting and its post are in all seasons, with winter colours of their own.
