@@ -481,7 +481,26 @@ if (c2 && (await treeHere(tr2.x, tr2.y))) {
       st.inventory.remove("wood", st.inventory.count("wood"));
     });
     const away = (await bot.dbg()).tile;
-    await walkTo(away.x, away.y + 2);
+    // Step away to a free tile: litter, stones and trees block (note 146 G20).
+    await bot.refreshMap();
+    const blocked = new Set(await p.evaluate(() => window.farmBlocked()));
+    const spot = [
+      [0, 2],
+      [0, -2],
+      [2, 0],
+      [-2, 0],
+      [0, 3],
+      [3, 0],
+      [-3, 0],
+      [0, -3],
+    ]
+      .map(([dx, dy]) => ({ x: away.x + dx, y: away.y + dy }))
+      .find((t) => !blocked.has(`${t.x},${t.y}`) && bot.bfs(away, t));
+    log(
+      `pickup walk from ${away.x},${away.y} by ${JSON.stringify(spot)}; two below is ${blocked.has(`${away.x},${away.y + 2}`) ? "blocked" : "free"}`,
+    );
+    if (!spot) throw new Error(`no free tile near ${away.x},${away.y}`);
+    await walkTo(spot.x, spot.y);
     await sleepMs(1500);
     await walkTo(away.x, away.y);
     await sleepMs(1500);
