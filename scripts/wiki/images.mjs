@@ -27,8 +27,10 @@ const shots = await p.evaluate(async (ids) => {
   const tm = window.__game.textures;
   const result = {};
   for (const id of ids) {
-    const key = iconKey(id);
-    if (!key || !tm.exists(key)) continue;
+    let key = iconKey(id);
+    // A fish whose pack key points at no texture still has its painted fish picture.
+    if (!key || !tm.exists(key)) key = `icon-fish-${id}`;
+    if (!tm.exists(key)) continue;
     const img = tm.get(key).getSourceImage();
     const c = document.createElement("canvas");
     c.width = img.width;
