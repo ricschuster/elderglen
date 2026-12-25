@@ -5,7 +5,7 @@
 // and after the day ends the mine is dangerous.
 // Run: npm run dev, then `BASE_URL=http://localhost:5173/ node scripts/playtest/wall-lever.mjs`. About 30 seconds.
 // Exit code 1 when a check fails.
-import { launch, Bot, log, sleepMs } from "./lib.mjs";
+import { launch, Bot, log, sleepMs, said } from "./lib.mjs";
 
 const w = await launch({ fresh: true });
 const bot = new Bot(w.p, w.errs);
@@ -171,7 +171,7 @@ const flip = async () => {
   if (!at) throw new Error("could not stand beside the lever");
   await bot.face(at.dir);
   await bot.key("KeyX", 200);
-  return (await bot.dbg()).message;
+  return said(bot.p);
 };
 const m1 = await flip();
 log("message:", m1);

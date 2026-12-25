@@ -6,7 +6,7 @@
 // Run with `npm run dev` going: node scripts/playtest/cove.mjs
 // (BASE_URL=http://localhost:5174/ if the dev server picked another port.)
 // A scene restart stands in for the walk from the farm to the dock.
-import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
+import { launch, Bot, log, sleepMs, finding, findings, said } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
@@ -48,8 +48,7 @@ const fishing = () =>
     };
   });
 
-const message = () =>
-  p.evaluate(() => window.__game.scene.getScenes(true)[0].message ?? "");
+const message = () => said(p);
 
 // ---- the ferry is a wreck.
 await state((s) => {

@@ -4,7 +4,7 @@
 // the camp and look at the fire.
 // Run with `npm run dev` going: node scripts/playtest/farmstead.mjs
 // (BASE_URL=http://localhost:5174/ if the dev server picked another port.)
-import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
+import { launch, Bot, log, sleepMs, finding, findings, said } from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
@@ -28,11 +28,7 @@ const travel = (map, entry) =>
     },
     [map, entry],
   );
-const message = () =>
-  p.evaluate(() => {
-    const m = window.__game.scene.getScenes(true)[0].message;
-    return typeof m === "string" ? m : (m?.text ?? JSON.stringify(m ?? ""));
-  });
+const message = () => said(p);
 
 await state((s) => {
   s.money += 3000;
