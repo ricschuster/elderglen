@@ -159,3 +159,11 @@ SC-184 to SC-187 in note 54.
 ## Event list on the person page (2026-11-22)
 
 The Social person page now has an Events column beside the gift log: the person's heart events by heart level, a seen one with a Replay button (tap, or its number key) and an unseen one as a dim line with its heart level only (note 62, decisions 8 and 9). A replay returns to the same page.
+
+The can's bar is one blue bar on the toolbar, in the pack and in a chest, and moves with the toolbar (note 146
+G22, G23).
+
+## The pack display (note 146 G10, 2026-12-25)
+
+A bigger backpack is sold at its own display in the general store, not in the shop list. Using it offers the
+next size and its price; once both are bought the display is empty.

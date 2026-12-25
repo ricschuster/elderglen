@@ -14,7 +14,7 @@ import { HEART, isCandidate } from "./friendship";
 import type { Cmd, HeartEvent } from "./heartevents";
 import type { GameState } from "./save";
 import type { Marriage } from "./marriage";
-import { parseTime, villagerById } from "./villagers";
+import { parseTime, shownNameOf } from "./villagers";
 import { isRaining } from "./weather";
 import { momentLine } from "./spousevoice";
 import { setFlag } from "./worldflags";
@@ -74,7 +74,7 @@ export interface CourtResult {
   consumed: boolean;
 }
 
-const nameOf = (id: string): string => villagerById(id)?.name ?? id;
+const nameOf = (id: string): string => shownNameOf(id) ?? id;
 
 /** Whether another player than the one acting is engaged or married to `id` (note 12 step 7: off limits to the rest). */
 export function heldByAnother(g: GameState, id: string): boolean {

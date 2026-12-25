@@ -22,12 +22,12 @@ import type { Settings } from "../core/bindings";
 import { desktopHint } from "./controls";
 import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
 import { itemTip, type ItemTip } from "../core/itemtip";
+import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
 import { toolAway, type Upgradable } from "../core/upgrades";
 import {
   button as kitButton,
-  COLOR,
   INK,
   inset,
   resizeBox,
@@ -92,6 +92,9 @@ function caption(held: Held, g: GameState): string {
   return String(held.count);
 }
 
+/** Width of the pack row button. */
+const ROW_W = 76;
+
 /**
  * The on-screen interface: a status readout, the toolbar and a use button. It
  * draws from the game state and reports taps through two callbacks. Every
@@ -109,10 +112,7 @@ export class Hud {
   private readonly slots: Phaser.GameObjects.Rectangle[] = [];
   private readonly captions: Phaser.GameObjects.Text[] = [];
   /** The can's water strip on the slot's lower edge: a fill per slot, the well stays hidden (note 103, 124). */
-  private readonly meters: {
-    well: Phaser.GameObjects.NineSlice;
-    fill: Phaser.GameObjects.Rectangle;
-  }[] = [];
+  private readonly meters: CanBar[] = [];
   private readonly icons: Phaser.GameObjects.Image[] = [];
   private readonly heldName: Phaser.GameObjects.Text;
   private readonly rowButton: UiButton;
@@ -270,14 +270,9 @@ export class Hud {
       this.slotUis.push(ui);
       this.captions.push(text);
       this.icons.push(icon);
-      // The well is 14 by 7 art pixels at the slot's scale, set in `update`.
-      const well = inset(scene, x, BAR_Y, 56, 28).setVisible(false);
-      const fill = scene.add
-        .rectangle(x, BAR_Y, 4, 4, COLOR.good)
-        .setOrigin(0)
-        .setVisible(false);
-      this.meters.push({ well, fill });
-      this.objects.push(ui.img, box, icon, text, well, fill);
+      const can = new CanBar(scene);
+      this.meters.push(can);
+      this.objects.push(ui.img, box, icon, text, ...can.parts);
     }
 
     if (this.touch)
@@ -292,7 +287,7 @@ export class Hud {
     // On touch the Row button sits at the foot of the column, beside it.
     const rowX = this.touch ? COL_W_BIG + 8 : left;
     const rowY = this.touch ? BASE_H - 48 : BAR_Y - 46;
-    this.rowButton = kitButton(scene, rowX, rowY, 92, 40, "Row", onRow);
+    this.rowButton = kitButton(scene, rowX, rowY, ROW_W, 40, "Row 1", () => {});
     this.rowButton.hit.on("pointerdown", onRow);
     this.objects.push(...parts(this.rowButton));
 
@@ -503,7 +498,16 @@ export class Hud {
       this.heldName.setOrigin(0.5, 1).setPosition(left + w / 2, barY - 14);
     else
       this.heldName.setOrigin(0.5, 0).setPosition(left + w / 2, barY + s + 14);
-    this.rowButton.move(left, barY - 46);
+    // The row button stands left of the bar, or off its left end where there is no room.
+    const beside = left - ROW_W - RIM - 6;
+    this.rowButton.move(
+      beside >= 4 ? beside : left,
+      beside >= 4
+        ? barY + (s - 40) / 2
+        : top === undefined
+          ? barY - 46
+          : barY + s + RIM + 4,
+    );
     this.strip.setPosition(left - RIM, barY - RIM);
     resizeBox(this.strip, w + 2 * RIM, s + 2 * RIM);
     this.slotUis.forEach((ui, i) => {
@@ -518,6 +522,9 @@ export class Hud {
     // The top left texts step down under a top bar and its held name.
     const drop = top === undefined ? 0 : barY + s + RIM + 28;
     this.sideObjects.forEach((o, i) => o.setY(this.sideBaseY[i]! + drop));
+    // What sits in the slots moves in the same frame (note 146 G23).
+    this.tooltip.hide();
+    if (this.lastState) this.drawMeters(this.lastState);
   }
 
   /** Touch column: the slot step and the column width for the slot size. */
@@ -618,6 +625,8 @@ export class Hud {
     const ux = x / this.scale;
     const uy = y / this.scale;
     // On touch the whole left strip is the toolbar's; the map starts beside it.
+    const row = this.rowButton.hit;
+    if (row.input?.enabled && row.getBounds().contains(ux, uy)) return true;
     if (this.touch) return ux <= this.colW();
     const b = this.barBox;
     return uy >= b.y && uy <= b.y + b.h && ux >= b.x && ux <= b.x + b.w;
@@ -644,7 +653,9 @@ export class Hud {
     );
     this.row = rowOf(selected);
     const multiRow = g.inventory.size > SLOT_COUNT;
-    this.rowButton.setVisible(multiRow && this.touch);
+    this.rowButton.setVisible(multiRow);
+    this.rowButton.hit.input!.enabled = multiRow;
+    this.rowButton.label?.setText(`Row ${this.row + 1}`);
     // Tools are ordinary pack stacks, so every row shows the same twelve slots.
     const order: number[] = [];
     for (let i = 0; i < this.slots.length; i++) order.push(i);
@@ -710,20 +721,29 @@ export class Hud {
         held.kind === "item" ? splitQuality(held.id).quality : "normal";
       icon.setTint(QUALITY_TINT[quality]);
       this.captions[i]!.setText(caption(held, g));
-      const m = this.meters[i]!;
+    });
+    this.drawMeters(g);
+  }
+
+  /** The can's bar sits in its slot: redrawn whenever the slot moves, so it never lags the bar. */
+  private drawMeters(g: GameState): void {
+    this.slots.forEach((box, i) => {
+      const held = heldAt(g, this.indexOf(i));
       const frac =
-        held.kind === "tool" && held.tool === "can" ? canFraction(g) : -1;
-      const showMeter = shown && frac >= 0;
-      // A thin strip along the slot's inner bottom edge, 2 art pixels thick (4 wide fill px
-      // per 12 slot px), so the icon stays whole. The well is 12 by 2 art pixels, the fill
-      // grows inside it by whole pixels.
+        box.visible && held.kind === "tool" && held.tool === "can"
+          ? canFraction(g)
+          : -1;
+      // A thin strip along the slot's inner bottom edge, 2 art pixels thick and 12 wide,
+      // so the icon stays whole.
       const u = box.width / 16;
-      m.well.setVisible(false);
-      const px = Math.round(12 * frac);
-      m.fill
-        .setVisible(showMeter && px > 0)
-        .setPosition(box.x + 2 * u, box.y + 13 * u)
-        .setSize(px * u, 2 * u);
+      this.meters[i]!.draw(
+        box.x + 2 * u,
+        box.y + 13 * u,
+        12 * u,
+        2 * u,
+        frac,
+        u,
+      );
     });
   }
 }

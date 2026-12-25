@@ -19,6 +19,7 @@ import {
 /** Counter service kind on a map, to the shop whose hours it keeps. */
 const COUNTERS: Record<string, string> = {
   "general-store:shop": "store",
+  "general-store:pack-stand": "store",
   "smithy:smithy": "smithy",
   "forge:smith": "forge",
   "sawmill:carpenter": "sawmill",

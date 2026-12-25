@@ -90,6 +90,7 @@ const INTERIOR_ART = new Set([
   "service:sewing-machine",
   "service:dye-pots",
   "service:furn-stand-human",
+  "service:pack-stand",
   "service:furn-stand-elf",
   "service:furn-stand-dwarf",
   "service:furn-stand-wizard",

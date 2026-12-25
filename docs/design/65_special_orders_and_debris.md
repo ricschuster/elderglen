@@ -206,3 +206,8 @@ check in `src/core/orders.ts`; the binding is `order` and `closed` on a placed c
 ## Decided 2026-11-13: keep the bound chest
 
 Stardew takes the goods by hand at the order board and they cannot be taken back (owner's play memory, SC-166). We keep our bound chest, where goods can be taken back by hand until the order ends. It is gentler and fits the cozy brief. Nothing to change in code.
+
+## Litter blocks (note 146 G20, 2026-12-25)
+
+Twigs block like stones and stumps; weeds stay walkable. No returning piece may close a way between
+exits, doors and things used by hand (`litterKeepsWays`), and a farmer already on a blocked tile can step off.

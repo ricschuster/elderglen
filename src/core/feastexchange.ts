@@ -8,7 +8,7 @@ import type { LetterDef } from "./mail";
 import { LOCAL_PLAYER } from "./players";
 import type { GameState } from "./save";
 import { splitQuality } from "./quality";
-import { villagerById } from "./villagers";
+import { villagerById, shownNameOf } from "./villagers";
 import { seeded } from "./rng";
 
 /**
@@ -87,10 +87,10 @@ export function queueFeastLetter(g: GameState, day: number): boolean {
   if (season !== "winter" || dayOfSeason !== data.letterDay) return false;
   const id = `feast-letter-${year}`;
   if (g.mail.has(id)) return false;
-  const who = villagerById(feastRecipient(g, false))?.name ?? "someone";
+  const who = shownNameOf(feastRecipient(g, false)) ?? "someone";
   const letter: LetterDef = {
     id,
-    sender: villagerById(data.host)?.name ?? "The steward",
+    sender: shownNameOf(data.host) ?? "The steward",
     title: "The Midwinter Feast",
     body: `One has drawn the names for the Midwinter Feast, from a hat, twice, because of the draught. Yours is ${who}. On Winter 25, kindly hold your gift and speak to ${who} at the table. Tell nobody. Somebody has drawn you, too, and one has told them the same.`,
     trigger: { kind: "first-achievement" },
@@ -207,7 +207,7 @@ export function feastGive(
   g.inventory.remove(held, 1);
   const year = yearOf(g);
   g.festivalsJoined.push(keyFor("feast-given", year));
-  const name = villagerById(id)?.name ?? id;
+  const name = shownNameOf(id) ?? id;
   const mood = {
     love: "loves",
     like: "likes",
@@ -219,7 +219,7 @@ export function feastGive(
   const draw = drawGiver(g, id, hallRestored);
   if (!draw) return { message, consumed: held };
   g.festivalsJoined.push(`${keyFor("feast-giver", year)}:${draw.giver}`);
-  const giverName = villagerById(draw.giver)?.name ?? draw.giver;
+  const giverName = shownNameOf(draw.giver) ?? draw.giver;
   const presentName =
     itemById(splitQuality(draw.present).base)?.name ?? draw.present;
   message += ` ${giverName} steps forward: "I was your secret giver. Happy Midwinter!"`;

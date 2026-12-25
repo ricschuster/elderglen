@@ -422,6 +422,7 @@ nothing and she never mentions it (see Neglect).
   and no title (this replaces the Mrs. Post style above). Strider is Tolkien's
   and is not used. The old candidates (Hesper Calloway, Marrow Vane, Tamsin
   Wick) are dropped.
+  Until stage 4 every player-facing place reads "Lane" (debug menu: "Lane (Aldreth)"; note 146 G15).
 - **Her old line (decided, 2026-11-09, ADR 0013).** She descends from the old
   ruling line of the kingdom the dark lord broke, and it matters to the ending
   (ring 3, centre 3 #5, M6). How is not designed, and it waits for ring 2 (#20)

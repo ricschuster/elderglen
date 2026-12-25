@@ -39,12 +39,13 @@ import type { Settlement } from "./shipping";
 import { fruitTreeById } from "./fruittrees";
 import { CAVE_MAP } from "./cave";
 import { returnDebris } from "./debris";
+import { farmTypeById } from "./farmtypes";
 import { fillBins } from "./machines";
 import { endDayOrders, type OrdersNews } from "./orders";
 import { ENERGY_FLOOR } from "./energy";
 import { loseItems, type Lost } from "./combat";
 import { maps } from "../content/maps";
-import { leavesWaysOpen } from "./treeways";
+import { leavesWaysOpen, litterKeepsWays } from "./treeways";
 import { storeOf } from "./mapstore";
 import { areasEndDay, leaveArea } from "./areas";
 import { quarryBridgeNews } from "./quarry";
@@ -338,6 +339,7 @@ export function sleep(
         !nearFruitTree(g, x, y),
       () => map.tillableTiles(),
       litterEdge(map),
+      (x, y) => litterKeepsWays(g, g, map, farmTypeById(g.farmType).map, x, y),
     );
   }
   const stuck = g.fruitTrees.endDay(season, (x, y) => !blocksGrowth(g, x, y));

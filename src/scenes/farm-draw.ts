@@ -43,6 +43,7 @@ import {
   windowPatchRect,
 } from "../core/interior-rooms";
 import { OVER, type Box, type PlacedPiece } from "../core/room-pieces";
+import { nextBackpack } from "../core/upgrades";
 import { cutOnto, pictureOf, placedPieces } from "./room-pieces-draw";
 import { areaOf } from "../core/areas";
 import { stageOf as fruitStageOf } from "../core/fruittrees";
@@ -1566,6 +1567,22 @@ export function drawFurnace(farm: FarmScene): void {
     ts - 8,
     5,
   );
+}
+
+/** The pack on the store's display while there is a bigger one to buy (note 146 G10). */
+export function drawPackStand(farm: FarmScene): void {
+  const rooms = roomsOf(farm.mapId);
+  if (!rooms || !nextBackpack(farm.state.inventory)) return;
+  const stand = placedPieces(farm, rooms.plan, rooms.set).find(
+    (p) => p.name === "pack-stand",
+  );
+  if (!stand || stand.sortY === undefined) return;
+  const image = farm.add
+    .image(stand.x, stand.y, pieceKey(rooms.set.prefix, "pack-stand-pack"))
+    .setOrigin(0, 0)
+    .setDepth(sortDepth(stand.sortY + OVER.lit));
+  farm.uiCamera.ignore(image);
+  farm.sprites.push(image);
 }
 
 /** The ancestors' shrine: a standing stone and four candle stands, placeholder shapes (note 83). */
