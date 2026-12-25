@@ -54,6 +54,7 @@ const SCREENS = [
   ["mailbox"],
   // As the title opens it, with a frame of its own.
   ["options"],
+  ["options", { page: "controls" }],
   ["orders", { intro: false }],
   ["requests"],
   ["requests", { list: true }],

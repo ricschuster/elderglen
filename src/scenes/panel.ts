@@ -309,6 +309,10 @@ export class Menu {
     this.draw();
   }
 
+  setTitle(text: string): void {
+    this.title.setText(text);
+  }
+
   setFocus(on: boolean): void {
     this.focused = on;
     this.draw();
@@ -485,7 +489,12 @@ export function frame(
   scene: Phaser.Scene,
   title: string,
   onClose: () => void,
-): { money: Phaser.GameObjects.Text; message: Phaser.GameObjects.Text } {
+): {
+  money: Phaser.GameObjects.Text;
+  message: Phaser.GameObjects.Text;
+  /** The Close button; a menu tab has none of its own. */
+  close?: UiButton;
+} {
   // The panel covers the whole box; it is also the interactive backdrop that
   // blocks clicks to the scene behind.
   const hosted = isHosted(scene);
@@ -501,7 +510,7 @@ export function frame(
     .setOrigin(0, 0);
   const message = scene.add.text(48, MESSAGE_Y, "", TEXT.body);
   if (hosted) return { money, message };
-  button(scene, 808, 448, 96, 44, "Close", onClose);
+  const close = button(scene, 808, 448, 96, 44, "Close", onClose);
   scene.input.keyboard?.on("keydown-ESC", onClose);
-  return { money, message };
+  return { money, message, close };
 }

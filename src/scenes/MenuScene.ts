@@ -29,6 +29,8 @@ export type MenuTab = (typeof MENU_TABS)[number]["key"];
 interface TabHooks {
   /** True while the tab owns the keyboard (a key capture), so Esc, E and Page keys wait. */
   menuBusy?: () => boolean;
+  /** Offered Esc before the menu closes; true when the tab used it (a sub-page). */
+  menuEscape?: () => boolean;
   /** Called before the menu closes, so the tab can save. */
   beforeMenuClose?: () => void;
 }
@@ -75,7 +77,9 @@ export class MenuScene extends Phaser.Scene {
     coverWorld(closeButton(this, 908, 2, () => this.close()));
     const kb = this.input.keyboard;
     kb?.on("keydown-ESC", () => {
-      if (!escTaken(this)) this.close();
+      // A paused tab has a screen over it, which owns Esc.
+      if (escTaken(this) || this.busyOver()) return;
+      if (!this.hooks().menuEscape?.()) this.close();
     });
     kb?.on("keydown-E", () => this.close());
     kb?.on("keydown-PAGE_UP", () => this.step(-1));
@@ -124,9 +128,13 @@ export class MenuScene extends Phaser.Scene {
     return this.scene.get(this.tab) as unknown as TabHooks;
   }
 
+  /** A screen opened over the tab (the gallery shelf) pauses it and owns Esc. */
+  private busyOver(): boolean {
+    return this.scene.isPaused(this.tab);
+  }
+
   private busy(): boolean {
-    // A screen opened over the tab (the gallery shelf) pauses it and owns Esc.
-    if (this.scene.isPaused(this.tab)) return true;
+    if (this.busyOver()) return true;
     return this.hooks().menuBusy?.() === true;
   }
 

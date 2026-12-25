@@ -30,6 +30,9 @@ is not checked.
   door is ours.
 - **Options holds controls only for now.** The profile, the touch scheme and the
   keys. Sound, display and a UI scale wait for the systems they need.
+- **Controls have their own page (note 146 S5).** Options keeps one row,
+  "Controls for this device"; the profile, the hints box, the schemes and the
+  keys are on the page it opens. Esc or Back returns to that row.
 
 ## Choosing the profile
 

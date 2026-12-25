@@ -22,6 +22,8 @@ import {
   WORLD_ZOOM_KEY,
   hintLine,
 } from "./panel";
+import { takeEsc } from "./escape";
+import { button, type UiButton } from "./ui-kit";
 import { ASSIST_NAMES, type Assist } from "../core/fishing";
 import { stepPercent, UI_MAX, UI_MIN, ZOOM_MAX, ZOOM_MIN } from "../core/view";
 import { browserSettingsStore, loadDeviceSettings } from "./storage";
@@ -37,8 +39,9 @@ export const PROFILE_NAMES: Record<Profile, string> = {
 /**
  * The options screen, opened from the title (note 45 step 3). It holds the
  * view (world zoom, UI size and window mode, note 64) and the controls: the
- * profile, the touch scheme, and the desktop key list. Zoom and UI size apply
- * at once, here and in the farm.
+ * profile, the touch scheme, and the desktop key list, which stand on a page of
+ * their own behind one row (note 146 S5). Zoom and UI size apply at once, here
+ * and in the farm.
  * Choosing a key row waits for the next key press; a key already in use asks
  * before it swaps. Changes apply at once and are saved when the screen closes.
  */
@@ -46,6 +49,12 @@ export class OptionsScene extends Phaser.Scene {
   private settings!: Settings;
   private menu!: Menu;
   private message!: Phaser.GameObjects.Text;
+  private hint!: Phaser.GameObjects.Text;
+  /** Back to the list from the controls page; "Close" on the list itself. */
+  private back!: UiButton;
+  private page: "main" | "controls" = "main";
+  /** The row of the list to come back to. */
+  private mainCursor = 0;
   /** The action waiting for a key, if any. */
   private capturing: string | undefined;
   /** A key that is taken, waiting for the player to confirm the swap. */
@@ -55,29 +64,31 @@ export class OptionsScene extends Phaser.Scene {
     super("options");
   }
 
-  init(): void {
+  init(data?: { page?: "controls" }): void {
+    this.page = data?.page ?? "main";
+    this.mainCursor = 0;
     this.settings = loadDeviceSettings();
     this.capturing = undefined;
     this.clash = undefined;
   }
 
   create(): void {
-    const { message } = frame(this, "Options", () => this.escape());
+    const { message, close } = frame(this, "Options", () => this.escape());
     this.message = message;
     this.say("");
-    hintLine(
-      this,
-      "Up and Down: move   Left and Right: smaller, larger or default   Enter: change a key   Esc: close",
-    );
+    this.hint = hintLine(this, "");
+    // One button at the foot: the frame's Close, or one of our own as a menu tab.
+    this.back =
+      close ?? button(this, 808, 448, 96, 44, "Back", () => this.escape());
     this.menu = new Menu(this, {
       x: 24,
       y: 64,
       w: 912,
-      title: "Controls",
+      title: "",
       visible: 8,
     });
     this.menu.setFocus(true);
-    this.refresh();
+    this.showPage(this.page);
     const kb = this.input.keyboard;
     const idle = (f: () => void) => () => {
       if (!this.capturing && !this.clash) f();
@@ -115,7 +126,35 @@ export class OptionsScene extends Phaser.Scene {
     return ACTIONS.find((a) => a.id === id)?.label ?? id;
   }
 
-  /** Esc backs out of a key prompt first, and closes the screen otherwise. */
+  /** Turn to the list or the controls page; the list keeps its selected row. */
+  private showPage(page: "main" | "controls"): void {
+    const controls = page === "controls";
+    if (controls && this.page === "main") this.mainCursor = this.menu.cursor;
+    this.page = page;
+    this.menu.cursor = controls ? 0 : this.mainCursor;
+    this.menu.setTitle(controls ? "Controls for this device" : "Settings");
+    this.hint.setText(
+      controls
+        ? "Up and Down: move   Left and Right: choose, change or default   Enter: select   Esc: back"
+        : "Up and Down: move   Left and Right: smaller or larger   Enter: select   Esc: close",
+    );
+    this.back.setLabel(controls ? "Back" : "Close");
+    if (isHosted(this)) this.back.setVisible(controls);
+    this.say("");
+    this.refresh();
+  }
+
+  /**
+   * The menu offers Esc to its tab first: true when this screen used it, to
+   * leave a key prompt or the controls page.
+   */
+  menuEscape(): boolean {
+    if (!this.menuBusy() && this.page === "main") return false;
+    takeEsc(this);
+    this.escape();
+    return true;
+  }
+
   /** The menu asks before it closes or switches tab: a key capture owns Esc and E. */
   menuBusy(): boolean {
     return this.capturing !== undefined || this.clash !== undefined;
@@ -137,6 +176,7 @@ export class OptionsScene extends Phaser.Scene {
     this.persist();
   }
 
+  /** Esc backs out of a key prompt, then of the controls page, then closes. */
   private escape(): void {
     if (this.capturing || this.clash) {
       this.capturing = undefined;
@@ -144,6 +184,7 @@ export class OptionsScene extends Phaser.Scene {
       this.say("");
       return;
     }
+    if (this.page === "controls") return this.showPage("main");
     this.close();
   }
 
@@ -195,24 +236,18 @@ export class OptionsScene extends Phaser.Scene {
   }
 
   private refresh(): void {
+    this.menu.setRows(
+      this.page === "controls" ? this.controlRows() : this.mainRows(),
+    );
+  }
+
+  private mainRows(): Row[] {
     const s = this.settings;
     const rows: Row[] = [
       this.percentRow("World zoom", "worldZoom", ZOOM_MIN, ZOOM_MAX),
       this.percentRow("UI size", "uiSize", UI_MIN, UI_MAX),
       ...this.windowRows(),
       ...this.soundRows(),
-      {
-        label: "Control hints box",
-        detail: "keyboard hints at the top left of the farm",
-        buttons: [true, false].map((on) => ({
-          toggle: true,
-          text: this.mark(s.showHints === on, on ? "On" : "Off"),
-          run: () => {
-            s.showHints = on;
-            this.refresh();
-          },
-        })),
-      },
       {
         label: "Fishing assist",
         detail: "bigger bar, calmer fish",
@@ -251,6 +286,26 @@ export class OptionsScene extends Phaser.Scene {
       },
       {
         label: "Controls for this device",
+        detail: PROFILE_NAMES[s.profile],
+        buttons: [{ text: "Open", run: () => this.showPage("controls") }],
+      },
+    ];
+    // A guest's farm is the host's, so there is nothing here for them to manage.
+    if (!isGuest())
+      rows.push({
+        label: "Saves",
+        detail: "copy, save to file, load, backups",
+        buttons: [{ text: "Open", run: () => this.openSaves() }],
+      });
+    return rows;
+  }
+
+  /** The controls page: the profile, its hints box, and its schemes or keys. */
+  private controlRows(): Row[] {
+    const s = this.settings;
+    const rows: Row[] = [
+      {
+        label: "Profile",
         buttons: (Object.keys(PROFILE_NAMES) as Profile[]).map((p) => ({
           text: this.mark(s.profile === p, PROFILE_NAMES[p]),
           run: () => {
@@ -258,6 +313,18 @@ export class OptionsScene extends Phaser.Scene {
             this.capturing = undefined;
             this.clash = undefined;
             this.say("");
+            this.refresh();
+          },
+        })),
+      },
+      {
+        label: "Control hints box",
+        detail: "keyboard hints at the top left of the farm",
+        buttons: [true, false].map((on) => ({
+          toggle: true,
+          text: this.mark(s.showHints === on, on ? "On" : "Off"),
+          run: () => {
+            s.showHints = on;
             this.refresh();
           },
         })),
@@ -308,14 +375,7 @@ export class OptionsScene extends Phaser.Scene {
         ],
       });
     }
-    // A guest's farm is the host's, so there is nothing here for them to manage.
-    if (!isGuest())
-      rows.push({
-        label: "Saves",
-        detail: "copy, save to file, load, backups",
-        buttons: [{ text: "Open", run: () => this.openSaves() }],
-      });
-    this.menu.setRows(rows);
+    return rows;
   }
 
   /** The Saves screen: over a running farm, or in place of this screen at the title. */
