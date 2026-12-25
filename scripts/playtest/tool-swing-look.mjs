@@ -13,7 +13,7 @@ fs.rmSync(DIR, { recursive: true, force: true });
 fs.mkdirSync(DIR, { recursive: true });
 const { b, p, errs } = await launch({ fresh: true });
 const DIRS = ["down", "right", "up", "left"];
-const TOOLS = [
+const ALL = [
   ["hoe", "chop", "icon-hoe", [0, 150, 250, 350]],
   ["axe", "chop", "icon-axe-t1", [0, 150, 250, 350]],
   ["pickaxe", "chop", "icon-pickaxe-t3", [0, 150, 250, 350]],
@@ -22,6 +22,7 @@ const TOOLS = [
   ["weapon", "sweep", "icon-good-iron-switch", [0, 50, 100, 150]],
   ["rod", "rod", "icon-good-hazel-rod", ["back", "out"]],
 ];
+const TOOLS = process.env.GIF_ONLY ? [] : ALL;
 
 const load = async (body) => {
   await p.goto(`${GAME_URL}?new&body=${body}`);
@@ -79,27 +80,28 @@ for (const [name, kind, icon, times] of TOOLS) {
   }
   rows.push(row);
 }
-const extra = [];
-for (const [body, hat] of [
-  ["dwarf-f", true],
-  ["halfling-m", false],
-]) {
-  await load(body);
-  if (hat)
-    await p.evaluate(() => {
-      const w = window.__game.registry.get("state").wardrobe;
-      w.add("straw-boater");
-      w.wear("straw-boater");
-    });
-  extra.push(await shot(`${body}-walk`, "right"));
-  for (const t of [0, 150, 250, 350])
-    extra.push(await shot(`${body}-${t}`, "right", "chop", "icon-hoe", t));
-}
-rows.push(extra);
-fs.writeFileSync(`${DIR}/rows.json`, JSON.stringify(rows));
-execFileSync("python3", [
-  "-c",
-  `import json,sys
+if (TOOLS.length) {
+  const extra = [];
+  for (const [body, hat] of [
+    ["dwarf-f", true],
+    ["halfling-m", false],
+  ]) {
+    await load(body);
+    if (hat)
+      await p.evaluate(() => {
+        const w = window.__game.registry.get("state").wardrobe;
+        w.add("straw-boater");
+        w.wear("straw-boater");
+      });
+    extra.push(await shot(`${body}-walk`, "right"));
+    for (const t of [0, 150, 250, 350])
+      extra.push(await shot(`${body}-${t}`, "right", "chop", "icon-hoe", t));
+  }
+  rows.push(extra);
+  fs.writeFileSync(`${DIR}/rows.json`, JSON.stringify(rows));
+  execFileSync("python3", [
+    "-c",
+    `import json,sys
 from PIL import Image
 rows=json.load(open(sys.argv[1]))
 W,H=156,204
@@ -107,9 +109,10 @@ o=Image.new('RGB',(W*max(map(len,rows)),H*len(rows)),(40,40,40))
 for y,r in enumerate(rows):
   for x,f in enumerate(r): o.paste(Image.open(f).convert('RGB').resize((W-4,H-4),0),(x*W,y*H))
 o.save(sys.argv[2])`,
-  `${DIR}/rows.json`,
-  `${REVIEW}pc-g2.png`,
-]);
+    `${DIR}/rows.json`,
+    `${REVIEW}pc-g2.png`,
+  ]);
+}
 
 if (!process.env.NOGIF) {
   await load("human-m");
@@ -136,32 +139,39 @@ if (!process.env.NOGIF) {
       }
       f.toolSwing.end();
     }, tool);
-    // Read back from the game's own canvas: a page screenshot is too slow for a 120 ms pose.
-    await p.evaluate(() => {
-      const f = window.__game.scene.getScene("farm");
-      const cam = f.cameras.main;
-      const z = cam.zoom;
-      const x = Math.round((f.pos.x - cam.worldView.x - 48) * z);
-      const y = Math.round((f.pos.y - cam.worldView.y - 56) * z);
-      window.__film = [];
-      window.__filming = setInterval(
-        () =>
-          window.__game.renderer.snapshotArea(x, y, 96 * z, 80 * z, (img) =>
-            window.__film.push(img.src),
-          ),
-        70,
-      );
-    });
+    // The headless game runs too slowly to sample live: step its own loop 70 ms a frame.
     if (held) await p.keyboard.down("c");
-    for (let t = 0; t < ms; t += 500) {
-      if (!held) await p.keyboard.press("c");
-      await sleepMs(500);
-    }
+    const film = await p.evaluate(
+      async ([ms, held]) => {
+        const g = window.__game;
+        const f = g.scene.getScene("farm");
+        g.loop.sleep();
+        let now = (window.__now ??= g.loop.time + 1000);
+        const out = [];
+        for (let t = 0; t < ms; t += 70) {
+          if (!held && t % 490 === 0) f.use();
+          now += 70;
+          const cam = f.cameras.main;
+          const z = cam.zoom;
+          const got = new Promise((done) =>
+            g.renderer.snapshotArea(
+              Math.round((f.pos.x - cam.worldView.x - 48) * z),
+              Math.round((f.pos.y - cam.worldView.y - 56) * z),
+              Math.round(96 * z),
+              Math.round(80 * z),
+              (img) => done(img.src),
+            ),
+          );
+          g.step(now, 70);
+          out.push(await got);
+        }
+        window.__now = now;
+        g.loop.wake();
+        return out;
+      },
+      [ms, held],
+    );
     if (held) await p.keyboard.up("c");
-    const film = await p.evaluate(() => {
-      clearInterval(window.__filming);
-      return window.__film;
-    });
     for (const src of film)
       fs.writeFileSync(
         `${DIR}/gif-${String(n++).padStart(3, "0")}.png`,
@@ -169,7 +179,14 @@ if (!process.env.NOGIF) {
       );
     log(tool, await p.evaluate(() => window.farmDebug().message));
   };
-  await p.evaluate(() => window.farmFace("right"));
+  // The bare soil south west of the door.
+  await p.evaluate(() => {
+    const f = window.__game.scene.getScene("farm");
+    f.cameras.main.resetFX();
+    f.pos = { x: f.pos.x - 56, y: f.pos.y + 32 };
+    f.facing = "left";
+  });
+  await sleepMs(1500);
   await film("hoe", 1500, false);
   await film("can", 1500, false);
   if (spot) {
