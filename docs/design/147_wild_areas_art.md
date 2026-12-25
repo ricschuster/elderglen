@@ -47,8 +47,9 @@ Valley will enjoy it.
 | --- | --- | --- |
 | E1 | Ground painter on all outdoor maps, ground kinds, edge woods and margins | built |
 | A1 | Cliff picture set: face, sides, back edge, corners, brown and grey | built 2026-12-25 |
-| A2 | Sand, stone floor and surf sheets | drawn, not yet wired in |
+| A2 | Sand, stone floor and surf sheets | built 2026-12-25, wired in by E4 |
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
+| E4 | Speed, the shore, stamps on sand and stone, roads, lanterns | built 2026-12-25 |
 | A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
@@ -257,3 +258,20 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Review images:** `art-source/build/review/wild/a6a-*.png`, from `scripts/art/mock_festivals.py`.
 - **Left:** the markers on the map, the ice in the ground painter, and the lights of `brazier` and `snow-lantern`. The rope rail has no
   piece that runs up the picture.
+
+### E4: speed, the shore, roads and lanterns (2026-12-25)
+
+- **Speed:** cheaper noise, blur and depth rules, and finished ground pictures kept for return visits (`Bake` in `art-terrain.ts`,
+  at most 13 million pixels). `createMs` on the desktop: Forest first visit 3438 to about 2.2 s with the roads and M1's map
+  (1964 before both), again 1607 to about 370; Hearthwell first 2245 to about 1600, again 1060 to about 250.
+- **Shore:** `src/core/shore.ts` gives each pixel its distance to the smooth outline and its place along it; `surf-edge.ts` lays
+  the strips by them. Four frames of 320 ms, prepared in blocks of 128 px and swapped. A sand rim where the sea meets a lawn.
+  There is no reduced motion setting to stop it by.
+- **Stamps:** `src/core/grounddetail.ts` picks them by a stable hash. A path over sand is trodden sand (`troddenCells`); a path
+  with sea on both sides is a deck (`isDeck`) and stays a flat strip until the docks stand there.
+- **Roads:** on wild maps `path` is drawn as field earth, a little paler than the `earth` trails, with their outline
+  (`src/core/wildroad.ts`, `wildEarth` in `art-terrain.ts`). In winter it is neutral trodden snow, trails fainter. The map data,
+  the farm and Hearthwell are unchanged.
+- **Lanterns:** any piece `x` with an `x-lit` in the table shows it while the village lamps burn (note 129); the glow comes from
+  `SCENERY_LIGHTS`. A lit picture's own frames do not play yet (`brazier-lit` has four).
+- **Review images:** `art-source/build/review/wild/e4*.png` and `e4-surf.gif`.
