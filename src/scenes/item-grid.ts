@@ -27,6 +27,8 @@ export interface CellGridOptions {
   /** The top of the grid. */
   y: number;
   cols: number;
+  /** The left of the grid, `GRID_X` if not given. */
+  x?: number;
   /** The grid shows whole rows that fit above this. */
   bottom: number;
   /** What the cells hold now; read on every draw. `selected` is the grid's. */
@@ -106,6 +108,13 @@ export class CellGrid {
     this.draw();
   }
 
+  /** Back to the first cell, for a new list. */
+  reset(): void {
+    this.cursor = 0;
+    this.first = 0;
+    this.hover = undefined;
+  }
+
   move(dx: number, dy: number): void {
     const { cols } = this.opts;
     const next = gridStep(this.cursor, dx, dy, cols, this.count);
@@ -134,7 +143,7 @@ export class CellGrid {
         const index = from + i;
         const cell = itemCell(
           this.scene,
-          GRID_X + (i % cols) * CELL,
+          (this.opts.x ?? GRID_X) + (i % cols) * CELL,
           y + Math.floor(i / cols) * CELL,
           { ...look, selected: index === this.cursor },
         );
