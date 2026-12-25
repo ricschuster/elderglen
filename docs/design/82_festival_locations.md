@@ -353,12 +353,13 @@ decided 2026-11-13: the emberseed, Stardew, in place of a random uncommon packet
 
 Place: `forest.json`, the clearing x 68 to 83, y 12 to 34 (16 by 23), east of the
 lake path (x 65 to 67) and west of the farmstead (x 84 and up). The farmstead road
-(y 35 to 37) runs along its south edge, so players arrive from the south. G4's
-maples are not shown on the festival map and come back the next day.
+(y 35 to 37) runs along its south edge, so players arrive from the south. Since the
+Forest was reshaped (note 147 M1) the grove stands north of the clearing and stays on the day.
 
 **Props:** the seed stall x 74 to 77, y 16 (4 tiles, blocks, the built mixed-seed
-counter); two benches at (70,18) and (71,18) (block). Bunting and a banner over the
-entry at (75,34) are decoration only.
+counter); two benches at (70,18) and (71,18) (block). The arch over the entry stands at
+(75,36), its posts at (73,36) and (77,36) (block). Tables, crates, lamps and bunting are
+decoration; their posts and feet block (note 147 W1).
 
 **Player starts (8):** (72,33) to (79,33), a row inside the south edge.
 
@@ -465,8 +466,9 @@ path is x 65 to 67. Players arrive from the south.
 (one tile each, cast into from an adjacent ice tile, no stand-on); a festival
 counter at (58,36) and (59,36) (blocks, the built hat and furniture counter);
 two benches at (40,37) and (41,37) (block); four snowmen on the east shore at
-(66,18), (66,22), (66,26), (66,30) (block). Ice sculptures and bunting are
-decoration only.
+(64,19), (65,22), (66,26), (66,30) (block; the first two moved off the reshaped path to the
+jetty). The ice carving, braziers, lanterns and bunting are decoration; their feet block
+(note 147 W1).
 
 **Player starts (8):** (46,36) to (53,36), a row on the south shore.
 

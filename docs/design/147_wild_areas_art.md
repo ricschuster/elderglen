@@ -53,8 +53,9 @@ Valley will enjoy it.
 | A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
-| A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, not yet on the map |
+| A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
+| W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
@@ -298,3 +299,18 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   - Beach: `lantern-stall` (73, 44), `bonfire-lit` (67, 46), `driftwood-bench` (76, 46). `dock-lantern` beside the pier's deck.
 - **Review images:** `art-source/build/review/wild/a6b-*.png`, from `scripts/art/mock_green_hedge.py`.
 - **Left:** the hedge pass, the markers, the lights of the lit pieces, and floating lanterns that drift at the launch.
+
+### W1: the Forest's festivals and the frozen lake in the game (2026-12-25)
+
+- **Scenery:** `scenery` markers on `markers-seedswap-fair` and `markers-frostday`, their cells in the festivals' collision layers. They
+  show with the layer. `scripts/maps/festivals-forest.mjs` is the record; it checks spots, starts, packets, the sides of the holes and
+  the ways to them. The `objects-` layers with the wall tiles are gone. `layoutRev` stays 2.
+- **The fair's undergrowth** (ferns, foxgloves, dock) moved to `quiet-seedswap-fair`, so it does not hide packets.
+- **Ice:** the property `surface: ice` on a `ground-` layer. `src/core/lakeice.ts` has the rule, `src/scenes/lake-ice.ts` paints it over the
+  lake's outline in `wildWater`. The kept ground pictures go by the layers shown, so the lake is water again the next day. No
+  glints on the ice.
+- **Moving pieces:** a lit picture's own frames play now, for any piece with frames, and pieces of a kind are out of step.
+- **For the green, the hedge and the Beach:** put markers on the festival's layer and close their cells. `drawFestivalProps` paints no
+  squares on a map that has scenery, so give every sight and stall its piece in one go. A service under a piece has no name tag.
+- **Review images:** `art-source/build/review/wild/w1-*.png`.
+- **Left:** the hunt's packets are still yellow squares.
