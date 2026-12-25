@@ -4,6 +4,9 @@ import type { Intent } from "../core/protocol";
 import { currentSession, GuestSession } from "../net/session";
 import { closeWhenDone, followGuest } from "./guestlive";
 import { itemById } from "../core/items";
+import { itemTip } from "../core/itemtip";
+import guideText from "../content/guide-text.json";
+import { iconKey } from "./art";
 import type { GameState } from "../core/save";
 import { sellMultiplier } from "../core/professions";
 import { byName, sell, sellAll } from "../core/shop";
@@ -17,12 +20,16 @@ import {
 } from "../core/shopoffers";
 import { frame, Menu, TOUCH_ROW_H, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
+import { INK, TEXT } from "./ui-kit";
 
 /**
  * The shop screen, drawn over the farm. Buy seeds on the left, sell what the
  * backpack holds on the right. The farm is paused while it is open, so the
  * day clock stands still.
  */
+/** The guide's line about an item says what it does; the item tip is the fallback. */
+const ABOUT: Record<string, string> = guideText.items;
+
 /** The title of each furniture corner (note 132). */
 const FURN_TITLES: Record<string, string> = {
   "furn-human": "Odette's furniture corner",
@@ -38,6 +45,10 @@ export class ShopScene extends Phaser.Scene {
   private money!: Phaser.GameObjects.Text;
   private message!: Phaser.GameObjects.Text;
   private column: 0 | 1 = 0;
+  /** The line under the lists that says what the picked thing is. */
+  private about!: Phaser.GameObjects.Text;
+  private buyIds: string[] = [];
+  private sellIds: string[] = [];
   /** The fisher's counter sells rods, bait and lures; the general store the rest (note 75). */
   private fisher = false;
   /** Thalwen's pin stall sells the Homeward pin only (note 09). */
@@ -100,6 +111,14 @@ export class ShopScene extends Phaser.Scene {
       this,
       "Arrows: move   Enter: buy 1 / sell 1   Space: buy 5 / sell all   Esc: close",
     );
+    this.about = this.add.text(48, 386, "", {
+      ...TEXT.body,
+      color: INK.inkSoft,
+      wordWrap: { width: 864 },
+      maxLines: 3,
+    });
+    this.buyIds = [];
+    this.sellIds = [];
     this.buyMenu = new Menu(this, {
       x: 24,
       y: 64,
@@ -107,7 +126,8 @@ export class ShopScene extends Phaser.Scene {
       title: "Buy",
       buttonsOnly: true,
       rowH: TOUCH_ROW_H,
-      visible: 6,
+      visible: 5,
+      onCursor: () => this.describe(0),
     });
     this.sellMenu = new Menu(this, {
       x: 490,
@@ -116,7 +136,8 @@ export class ShopScene extends Phaser.Scene {
       title: "Sell",
       buttonsOnly: true,
       rowH: TOUCH_ROW_H,
-      visible: 6,
+      visible: 5,
+      onCursor: () => this.describe(1),
     });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.active.move(-1));
@@ -157,6 +178,22 @@ export class ShopScene extends Phaser.Scene {
     this.refresh();
   }
 
+  /** Say what the row under a column's cursor is. */
+  private describe(column: 0 | 1): void {
+    const id =
+      column === 0
+        ? this.buyIds[this.buyMenu.cursor]
+        : this.sellIds[this.sellMenu.cursor];
+    if (id === undefined) return void this.about.setText("");
+    const def = itemById(id);
+    const tip = itemTip(id);
+    // Something to buy with no words of its own: its sell price would mislead.
+    const text =
+      ABOUT[id] ??
+      (column === 1 || def?.description || tip.kind !== "Item" ? tip.text : "");
+    this.about.setText(text ? `${tip.name}: ${text}` : tip.name);
+  }
+
   private refresh(): void {
     const g = this.state;
     this.money.setText(`Money ${g.money}g`);
@@ -180,9 +217,15 @@ export class ShopScene extends Phaser.Scene {
           this.say(refused);
         }
       };
+      // Said in words, not by colour.
+      const short = price - g.money;
       return {
         label: def.name,
-        detail: `${price}g  have ${g.inventory.count(id)}`,
+        icon: iconKey(id) ?? "",
+        detail:
+          short > 0
+            ? `${price}g\n${short}g short`
+            : `${price}g  have ${g.inventory.count(id)}`,
         buttons: furnStyle(this.stockName)
           ? [{ text: "Buy", run: tryBuy(1) }]
           : [
@@ -191,6 +234,7 @@ export class ShopScene extends Phaser.Scene {
             ],
       };
     });
+    this.buyIds = stock;
     this.buyMenu.setRows(buyRows);
 
     const ids: string[] = [];
@@ -200,12 +244,14 @@ export class ShopScene extends Phaser.Scene {
       const def = slot && itemById(slot.id);
       if (slot && def && !def.keep && !ids.includes(slot.id)) ids.push(slot.id);
     }
-    const sellRows: Row[] = byName(ids).map((id) => {
+    this.sellIds = byName(ids);
+    const sellRows: Row[] = this.sellIds.map((id) => {
       const def = itemById(id);
       const count = g.inventory.count(id);
       const mult = sellMultiplier(g.skills, id);
       return {
         label: `${def?.name ?? id}  x${count}`,
+        icon: iconKey(id) ?? "",
         detail: `${Math.floor((def?.sellPrice ?? 0) * mult)}g`,
         dim: !def,
         buttons: [
@@ -237,6 +283,7 @@ export class ShopScene extends Phaser.Scene {
       this.sellMenu.setRows([
         { label: "Nothing to sell.", dim: true, buttons: [] },
       ]);
+    this.describe(this.column);
   }
 
   private close(): void {

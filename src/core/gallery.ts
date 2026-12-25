@@ -80,6 +80,11 @@ export function galleryCount(g: GameState): Count {
     done: GALLERY_TOTAL - missing.length,
     total: GALLERY_TOTAL,
     missing: missing.map((e) => itemById(e.id)?.name ?? e.id),
+    entries: GALLERY_LIST.map((e) => ({
+      item: e.id,
+      name: itemById(e.id)?.name ?? e.id,
+      done: done.has(e.id),
+    })),
   };
 }
 

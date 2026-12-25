@@ -112,3 +112,18 @@ describe("day-end recheck", () => {
     );
   });
 });
+
+describe("entries for the collections grid", () => {
+  it("match each item category's counts", () => {
+    const item = ringProgress(newGame())
+      .flatMap((r) => r.categories)
+      .filter((c) => c.entries);
+    expect(item.map((c) => c.id).length).toBeGreaterThan(3);
+    for (const c of item) {
+      expect(c.entries!.length).toBe(c.total);
+      expect(c.entries!.filter((e) => !e.done).map((e) => e.name)).toEqual(
+        c.missing,
+      );
+    }
+  });
+});

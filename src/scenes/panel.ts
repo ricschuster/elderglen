@@ -1,5 +1,6 @@
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
+import { fitIcon } from "./icon-fit";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
 import { dragFirst, isDrag } from "../core/dragscroll";
 import {
@@ -105,7 +106,10 @@ export interface RowButton {
 export interface Row {
   label: string;
   detail?: string;
-  /** A texture drawn at the left of the row, before the label. */
+  /**
+   * A texture drawn at the left of the row, before the label. An empty string
+   * leaves its place empty, so the labels of a list stay in line.
+   */
   icon?: string;
   /** A dim row is shown but cannot be acted on. */
   dim?: boolean;
@@ -290,6 +294,7 @@ export class Menu {
 
   /** Remove the menu and its rows from the screen. */
   destroy(): void {
+    this.unhook();
     for (const o of this.objects) o.destroy();
     this.objects.length = 0;
     this.title.destroy();
@@ -378,13 +383,14 @@ export class Menu {
         );
       const alpha = row.dim ? 0.45 : 1;
       // An icon takes a square at the left, at twice its 16 px.
-      const iconW = row.icon ? 40 : 0;
+      const iconW = row.icon === undefined ? 0 : 40;
       if (row.icon)
         this.objects.push(
-          this.scene.add
-            .image(x + 28, ry + this.rowH / 2 - 2, row.icon)
-            .setDisplaySize(32, 32)
-            .setAlpha(alpha),
+          fitIcon(
+            this.scene.add.image(x + 28, ry + this.rowH / 2 - 2, row.icon),
+            row.icon,
+            32,
+          ).setAlpha(alpha),
         );
       const label = this.scene.add
         .text(x + 12 + iconW, ry + this.rowH / 2 - 2, row.label, TEXT.body)
@@ -393,22 +399,25 @@ export class Menu {
       this.objects.push(label);
       if (row.detail) {
         const detailX = x + w - row.buttons.length * (bw + 4) - 12;
-        this.objects.push(
-          this.scene.add
-            .text(detailX, ry + this.rowH / 2 - 2, row.detail, {
-              ...TEXT.small,
-              align: "right",
-              // Wrap into the room between the label and the buttons, not over the label.
-              wordWrap: {
-                width: Math.max(
-                  120,
-                  detailX - (x + 12 + iconW + label.width) - 24,
-                ),
-              },
-            })
-            .setOrigin(1, 0.5)
-            .setAlpha(alpha),
-        );
+        const detail = this.scene.add
+          .text(detailX, ry + this.rowH / 2 - 2, row.detail, {
+            ...TEXT.small,
+            align: "right",
+            // Wrap into the room between the label and the buttons, not over the label.
+            wordWrap: {
+              width: Math.max(
+                120,
+                detailX - (x + 12 + iconW + label.width) - 24,
+              ),
+            },
+          })
+          .setOrigin(1, 0.5)
+          .setAlpha(alpha);
+        this.objects.push(detail);
+        // Beside an icon, a long name is narrowed rather than run under the words.
+        const room = detailX - detail.width - (x + 12 + iconW) - 8;
+        if (row.icon !== undefined && label.width > room)
+          label.setScale(room / label.width, 1);
       }
       const bh = Math.floor((this.rowH - 6) / 4) * 4;
       row.buttons.forEach((b, n) => {
