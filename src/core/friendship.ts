@@ -325,6 +325,15 @@ export class Friendship {
     return this.rows.get(id)?.log ?? {};
   }
 
+  /** Dev only (note 42): forget today's talk and gift and this week's gifts. */
+  resetLimits(id: string): void {
+    const r = this.rows.get(id);
+    if (!r) return;
+    r.talkDay = 0;
+    r.giftDay = 0;
+    r.weekGifts = 0;
+  }
+
   /** Mark someone met without talking (a cutscene or the hall). */
   meet(id: string): void {
     const r = this.row(id);
