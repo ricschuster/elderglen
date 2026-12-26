@@ -15,7 +15,7 @@ import { dressedLook } from "../core/look";
 import { personLookOf } from "./art";
 import { BODY_H, BODY_W, paintBody } from "./art-body";
 import type { FarmScene } from "./FarmScene";
-import { frame } from "./panel";
+import { footWords, frame } from "./panel";
 import { STATE_KEY } from "./state";
 import { INK, TEXT } from "./ui-kit";
 import { COMPASS_AT, paintValleyMap } from "./valley-map-draw";
@@ -235,7 +235,7 @@ export class MapScene extends Phaser.Scene {
       SIDE_X,
       448,
       this.sys.game.device.input.touch
-        ? "Tap a place."
+        ? footWords("Tap a place.")
         : "Arrows pick a place.",
       { ...TEXT.small, ...wrap },
     );

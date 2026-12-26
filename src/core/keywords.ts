@@ -11,7 +11,9 @@ const ONLY_KEYS = new RegExp(
 );
 
 export function deviceWords(text: string, touch: boolean): string {
-  if (!touch) return text;
+  // With a mouse a tap is a click.
+  if (!touch)
+    return text.replace(/\bTap\b/g, "Click").replace(/\btap\b/g, "click");
   return text
     .split(/ {2,}/)
     .map((part) =>
@@ -20,6 +22,7 @@ export function deviceWords(text: string, touch: boolean): string {
         .replace(/^Drag, Up and Down, or the wheel/, "Drag")
         .replace(/^Space or press and hold/, "Press and hold")
         .replace(/^Wheel or swipe/, "Swipe")
+        .replace(/^Hold or right-click: ([^(]*) \(.*\)/, "Hold: $1")
         .replace(/^Hover a piece/, "Hold a piece"),
     )
     .filter((part) => part && !ONLY_KEYS.test(part))

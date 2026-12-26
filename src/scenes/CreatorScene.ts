@@ -32,7 +32,7 @@ import { paintPet, PET_SHEET_KEY } from "./art-pet";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { nightSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { fullPanel } from "./panel";
+import { footWords, fullPanel } from "./panel";
 import { titleBackdrop } from "./title-flow";
 import { COLOR, INK, TEXT, button, inset, type UiButton } from "./ui-kit";
 
@@ -120,7 +120,7 @@ export class CreatorScene extends Phaser.Scene {
       .setOrigin(0.5, 1)
       .setScale(4);
     this.add
-      .text(248, 388, "Tap to turn", {
+      .text(248, 388, footWords("Tap to turn"), {
         ...TEXT.body,
         color: INK.light,
         stroke: INK.outline,

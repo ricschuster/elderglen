@@ -13,6 +13,12 @@ describe("the foot line of a screen", () => {
     expect(deviceWords(line, false)).toBe(line);
   });
 
+  it("says click, not tap, with a mouse", () => {
+    expect(deviceWords("Tap or Enter: open", false)).toBe(
+      "Click or Enter: open",
+    );
+  });
+
   it("names no key by touch, and keeps the touch way", () => {
     expect(deviceWords("Arrows: move   Enter: buy   Esc: close", true)).toBe(
       "",

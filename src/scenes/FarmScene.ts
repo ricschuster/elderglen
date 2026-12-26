@@ -572,6 +572,9 @@ import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
 import { COLOR, INK, TEXT } from "./ui-kit";
 
+/** How near a village door its name shows, in tiles. */
+const DOOR_NEAR = 4;
+
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
 
@@ -1328,7 +1331,7 @@ export class FarmScene extends Phaser.Scene {
         openHats: () => this.open("hats"),
         openJournal: () => this.openJournal(),
         openMap: () => this.openMenu("map"),
-        endDay: () => this.endDay(),
+        endDay: () => this.askSleep(),
         toggleHints: () => this.hud.toggleCard(controlLines(this.helpDevice())),
         openDebug: () => this.open("debug"),
         nextRow: () => this.select(stepRow(this.state, this.selected, 1)),
@@ -1398,6 +1401,7 @@ export class FarmScene extends Phaser.Scene {
       ): void => {
         if (!mine(p, over)) return;
         this.turnToAim();
+        if (this.outOfReach(p)) return;
         if (p.rightButtonDown()) this.action();
         else if (p.leftButtonDown()) {
           this.mouseHeld = true;
@@ -2411,6 +2415,29 @@ export class FarmScene extends Phaser.Scene {
       cursor,
       this.facing,
     ).facing;
+  }
+
+  /**
+   * A click on a plant too far away says so (note 148). Without this the tool worked the faced tile instead, and a
+   * new player who watered a bed from one spot left its far row dry without knowing.
+   */
+  private outOfReach(p: Phaser.Input.Pointer): boolean {
+    if (p.leftButtonDown() && !this.heldSoilTool()) return false;
+    const at = tileAtPointer(this, p);
+    const aim = this.aimTile();
+    if (at.x === aim.x && at.y === aim.y) return false;
+    if (!this.map.indoors && !this.map.hasSoil) return false;
+    if (!this.store.soil.plotAt(at.x, at.y)?.crop) return false;
+    this.message = "Too far to reach. Step closer.";
+    this.render();
+    return true;
+  }
+
+  /** The end the day key asks first, as the bed does: one stray press must not cost a day (note 148). */
+  private askSleep(): void {
+    if (this.leaving || this.marching || this.lying || this.inBed) return;
+    if (this.scene.isPaused()) return;
+    this.open("bed");
   }
 
   /** A key press or a step hands the aim back to the faced tile. */
@@ -4020,7 +4047,10 @@ export class FarmScene extends Phaser.Scene {
     const exit = this.exitAtAim();
     if (exit) {
       // An open way out is walked through; only a door wants the button.
-      return this.isWalkThrough(exit) ? undefined : { words: "Go in", tile };
+      // The door's name tag hangs over it, so the prompt goes above that, as over a person.
+      return this.isWalkThrough(exit)
+        ? undefined
+        : { words: "Go in", tile, person: true };
     }
     if (this.inBed && this.net) return { words: "Get up", tile };
     if (this.onBedHere()) return { words: "Go to bed", tile: this.hereTile() };
@@ -4628,9 +4658,13 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit,
         edge,
+        // Far enough to read the hall's name from the foot of its steps.
+        ...(nearAll && !edge ? { near: DOOR_NEAR } : {}),
         drawn: drawnHere("exit", e.id) || this.cabinDrawn(e.id),
+        // In the village a door says whose it is once the player is near: a newcomer took the library for the hall
+        // (note 148). On the farm the player knows the buildings.
         pictured:
-          pictureLotAt(this.mapId, e.x, e.y + e.h - 1) ||
+          (!nearAll && pictureLotAt(this.mapId, e.x, e.y + e.h - 1)) ||
           // The hall's door case is its own sign, and the tag would cover its words.
           (this.mapId === HALL_ART_MAP && e.id === "door"),
       });

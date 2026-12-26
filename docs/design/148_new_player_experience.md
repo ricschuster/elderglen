@@ -142,6 +142,25 @@ Filled in as packages land.
 - **Left, in this order:** `play`; the fresh players, one browser at a time (this machine freezes with several); what they
   find; `npm run check`; merge into `feat/new-player-experience`; pull request; both tablets; the handoff and priorities.
 
+#### What the fresh players met on the new build
+
+**Player 1** (keyboard and mouse, 117 commands, days 1 to 6): frustration 2 of 5, would play on. It planted within 5 commands of
+control, found the shop and the hall on day 1, and named both its next goal and the long one. Two moments cost 4, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Took the library for the hall, 24 commands lost | 4 | The goal says the way; village doors show their name from 4 tiles |
+| Clicks on far plants watered nothing and said nothing | 4 | "Too far to reach. Step closer." |
+| Z ends the day at once, anywhere | 3 | It asks, as the bed does |
+| Name tags on top of each other; the crop tip covers the work; no count for "Say hello" | 2 | Tags stack by their drawn size; a tip waits for the mouse to rest; "(2 of 5)" |
+| "Tap" on desktop, the bin's words over its slots, "0 of 4" above six goods, no reason to go to the mines | 1 | All reworded |
+| The gilded first letter splits a name ("W alter"); other rooms show above a shop; no portrait for Dilly | 1 to 2 | Open: the owner's approved looks |
+| The letter's trunk of odd seeds is nowhere to be found | small | Open: a question for the owner |
+
+Check: `scripts/playtest/first-player.mjs`. Found on the way, by touch: a tap on a shop counter could swing the axe (the farm's trees
+were looked up by tile number indoors), no plant tip with the stick, and key names on screens played by touch
+(`scripts/playtest/reading.mjs`). Loading is timed by `scripts/playtest/first-second.mjs`.
+
 #### How to run a fresh player
 
 Serve this worktree (`node node_modules/vite/bin/vite.js --port 5213 --strictPort`), then in the background

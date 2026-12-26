@@ -256,12 +256,20 @@ export interface GoalView {
   warning?: string;
 }
 
+/** " (2 of 5)" after a goal that counts people met, so the player sees each hello land. */
+function countOf(g: GameState, d: GoalDef): string {
+  const met = d.done.find(([name]) => name === "met");
+  if (!met) return "";
+  const n = VILLAGERS.filter((v) => g.friendship.met(v.id)).length;
+  return ` (${Math.min(n, Number(met[1]))} of ${met[1]})`;
+}
+
 function viewOf(g: GameState, d: GoalDef, c?: GuideControls): GoalView {
   const shop = SHOPS.find((s) => s.id === d.shop);
   return {
     id: d.id,
     title: d.title,
-    line: d.title,
+    line: d.title + countOf(g, d),
     how: [
       ...d.how.map((l) => deviceWords(l, c)),
       ...(shop ? [`${shopHoursLines(shop).join(". ")}.`] : []),

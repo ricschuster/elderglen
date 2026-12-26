@@ -230,7 +230,7 @@ export function projectView(
       const isOpen = open.has(b.id);
       out.push(
         title(
-          `${b.name}: ${given.length} of ${b.required}`,
+          `${b.name}: ${given.length} of ${b.required}${isOpen && b.items.length > b.required ? `, any ${b.required} of these ${b.items.length}` : ""}`,
           b.id,
           isOpen,
           selected,

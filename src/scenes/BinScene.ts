@@ -48,7 +48,7 @@ interface Prompt {
 /**
  * The shipping bin screen, drawn over the paused farm. The backpack is on the
  * left and what is in the bin on the right, both as cells of icons. Tapping a
- * stack moves all of it; a right click, or a tap with "Tap: part" on, asks how
+ * stack moves all of it; a right click, or a tap with "Move: part" on, asks how
  * many to ship or takes one back. The goods last put in have their own line. Anything shipped can come back until the player
  * sleeps (`docs/design/28_shipping_bin.md`).
  */
@@ -332,7 +332,7 @@ export class BinScene extends Phaser.Scene {
         448,
         136,
         44,
-        this.partly ? "Tap: part" : "Tap: all",
+        this.partly ? "Move: part" : "Move: all",
         () => {
           this.partly = !this.partly;
           this.refresh();
@@ -389,7 +389,7 @@ export class BinScene extends Phaser.Scene {
     if (list.length === 0)
       this.drawn.push(
         this.add
-          .text(x0 + (COLS * STEP - 4) / 2, GRID_Y + 100, empty, {
+          .text(x0 + (COLS * STEP - 4) / 2, GRID_Y + ROWS * STEP + 14, empty, {
             ...TEXT.body,
             color: INK.inkSoft,
           })

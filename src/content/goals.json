@@ -78,9 +78,10 @@
     "id": "hall",
     "chain": "first",
     "weight": 865,
-    "title": "Look in at the village hall",
+    "title": "Find the village hall, over the bridge",
     "how": [
-      "The hall stands at the north end of Hearthwell. It needs mending, and it asks the valley for goods to do it.",
+      "From the village square, cross the stone bridge beside the smithy and follow the road north. The hall is the big old house at the top.",
+      "It needs mending, and it asks the valley for goods to do it.",
       "Its shelves show what each project wants."
     ],
     "where": "hearthwell",
@@ -183,6 +184,7 @@
     "weight": 625,
     "title": "Go up to the mines",
     "how": [
+      "Stone and metal come from the mines, and the hall and your tools both need them.",
       "The way in is in the north-east corner of the mountain, north of Hearthwell.",
       "Take your pickaxe and something to eat."
     ],

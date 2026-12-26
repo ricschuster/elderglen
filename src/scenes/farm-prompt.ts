@@ -32,17 +32,22 @@ interface Spot {
 export function initReading(farm: FarmScene): (now: number) => void {
   let settings: Settings = loadDeviceSettings();
   let hovering = false;
+  /** When the mouse last moved or clicked: a tip waits for it to rest, so it stays out of the way of work. */
+  let busy = 0;
   let press: { x: number; y: number; at: number } | undefined;
   const prompt: Settling = { key: "", since: 0 };
   const faced: Settling = { key: "", since: 0 };
   let tipShown = "";
 
   const onMove = (p: Phaser.Input.Pointer): void => {
-    if (!p.wasTouch) hovering = true;
-    else if (press && Math.hypot(p.x - press.x, p.y - press.y) > 12)
+    if (!p.wasTouch) {
+      hovering = true;
+      busy = farm.time.now;
+    } else if (press && Math.hypot(p.x - press.x, p.y - press.y) > 12)
       press = undefined;
   };
   const onDown = (p: Phaser.Input.Pointer): void => {
+    busy = farm.time.now;
     // A finger resting on the stick's half counts too: the stick walks only once it is pushed.
     if (p.wasTouch) press = { x: p.x, y: p.y, at: farm.time.now };
   };
@@ -92,7 +97,7 @@ export function initReading(farm: FarmScene): (now: number) => void {
     const p = farm.input.activePointer;
     const over = press
       ? now - press.at >= PRESS_MS
-      : hovering && !p.wasTouch && !p.isDown;
+      : hovering && !p.wasTouch && !p.isDown && now - busy >= PRESS_MS;
     if (!over || farm.hud.covers(p.x, p.y)) return undefined;
     return tileAtPointer(farm, p);
   };

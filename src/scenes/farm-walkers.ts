@@ -377,11 +377,15 @@ export function placeVillagerTags(farm: FarmScene): void {
       x: t.x,
       y: t.y,
       text: t.o.text,
+      w: t.o.displayWidth,
+      h: t.o.displayHeight,
     }));
   const base = settled.map(([, s]) => ({
     x: s.box.x,
     y: s.box.y - (s.box.angle ? LYING_TAG : headTop(s.box)) - lifted(s),
     text: s.tag.text,
+    w: s.tag.displayWidth,
+    h: s.tag.displayHeight,
   }));
   const off = stackOffsets([...fixed, ...base]).slice(fixed.length);
   settled.forEach(([, s], i) =>

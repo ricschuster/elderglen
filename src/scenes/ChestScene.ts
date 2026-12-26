@@ -26,7 +26,7 @@ import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { fitIcon } from "./icon-fit";
 import { iconKey, toolTierKey } from "./art";
-import { frame } from "./panel";
+import { footWords, frame } from "./panel";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import type { Intent } from "../core/protocol";
 import { STATE_KEY } from "./state";
@@ -210,7 +210,7 @@ export class ChestScene extends Phaser.Scene {
     else {
       this.say(
         this.chest.items.slot(0)
-          ? "Tap the gift to take it."
+          ? footWords("Tap the gift to take it.")
           : "The chest is empty.",
       );
     }
@@ -229,7 +229,9 @@ export class ChestScene extends Phaser.Scene {
     this.add.text(
       LEFT,
       474,
-      "Tap a stack, then a slot (or drag). Hold or right-click: send one (Shift: half). Space: send all. Tab: other grid.",
+      footWords(
+        "Tap a stack, then a slot (or drag).  Hold or right-click: send one (Shift: half).  Space: send all.  Tab: other grid.",
+      ),
       { ...TEXT.body, color: INK.inkSoft },
     );
     const kb = this.input.keyboard;

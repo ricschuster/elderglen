@@ -25,7 +25,7 @@ import { toolOfId } from "../core/toolitems";
 import type { GameState } from "../core/save";
 import { fitIcon } from "./icon-fit";
 import { iconKey, toolTierKey } from "./art";
-import { frame, hintLine } from "./panel";
+import { footWords, frame, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { WornPanel } from "./pack-worn";
 import { wornStep, type WornKey } from "../core/wornslots";
@@ -203,7 +203,7 @@ export class PackScene extends Phaser.Scene {
         ? undefined
         : this.state.inventory.slot(this.selected);
     if (!stack) {
-      this.flash = "Tap a ring or boots first, then Wear.";
+      this.flash = footWords("Tap a ring or boots first, then Wear.");
       this.refresh();
       return;
     }
@@ -234,7 +234,7 @@ export class PackScene extends Phaser.Scene {
     } else if (!takeOff(this.state.equipment, this.state.inventory, k))
       this.flash = this.worn.wornId(k)
         ? "The pack is full."
-        : "Tap a ring or boots in the pack, then this slot.";
+        : footWords("Tap a ring or boots in the pack, then this slot.");
     this.refresh();
   }
 
@@ -384,7 +384,7 @@ export class PackScene extends Phaser.Scene {
 
   private trash(): void {
     if (this.selected === undefined) {
-      this.flash = "Tap a stack first, then Trash.";
+      this.flash = footWords("Tap a stack first, then Trash.");
       this.refresh();
       return;
     }
