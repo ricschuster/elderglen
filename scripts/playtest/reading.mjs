@@ -35,6 +35,18 @@ for (const device of only ? [only] : ["desktop", "tablet", "stick"]) {
       await sleepMs(500);
       await p.screenshot({ path: `${OUT}/shots/reading-${device}-${n}.png` });
     };
+    // By touch no words on the screen name a key (row 8).
+    const noKeys = async (where) => {
+      const bad = await p.evaluate(() =>
+        window.__game.scene
+          .getScenes(true)
+          .flatMap((sc) => sc.children.list)
+          .filter((o) => o.type === "Text" && o.visible)
+          .map((o) => o.text)
+          .filter((t) => /\b(Esc|Enter|Arrows|Space)\b/.test(t)),
+      );
+      if (bad.length) finding(`${device} ${where} names keys: ${bad[0]}`);
+    };
     const spots = await p.evaluate(() => {
       const s = window.__game.registry.get("state");
       const f = window.__game.scene.getScene("farm");
@@ -96,6 +108,7 @@ for (const device of only ? [only] : ["desktop", "tablet", "stick"]) {
     await sleepMs(800);
     log(device, "menu scenes", (await bot.snap()).scenes);
     await shot("pack");
+    if (touch) await noKeys("pack");
     await p.keyboard.press("Escape");
     await sleepMs(500);
     await p.evaluate(() => {
@@ -142,6 +155,7 @@ for (const device of only ? [only] : ["desktop", "tablet", "stick"]) {
     if (!(await bot.snap()).scenes.includes("shop"))
       finding(`${device}: the shop did not open`);
     await shot("shop");
+    if (touch) await noKeys("shop");
     if (errs.length) finding(`${device}: ${errs.slice(0, 3).join(" ; ")}`);
   } catch (e) {
     finding(`${device}: ${e.message}`);

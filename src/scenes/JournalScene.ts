@@ -16,7 +16,7 @@ import {
 import { currentGoal, openGoals, pinGoal } from "../core/goals";
 import { isDrag } from "../core/dragscroll";
 import type { GameState } from "../core/save";
-import { closeWindow, frame } from "./panel";
+import { closeWindow, footWords, frame } from "./panel";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
 import { button, COLOR, inset, TEXT } from "./ui-kit";
@@ -303,9 +303,11 @@ export class JournalScene extends Phaser.Scene {
       y += obj.height + LINE_GAP;
     }
     this.more.setText(
-      this.lines.length > this.rows.length
-        ? `Drag, Up and Down, or the wheel: scroll (${this.top + 1} of ${this.lines.length})   Left and Right: section   J or Esc: close${hint}`
-        : `Left and Right: section   J or Esc: close${hint}`,
+      footWords(
+        this.lines.length > this.rows.length
+          ? `Drag, Up and Down, or the wheel: scroll (${this.top + 1} of ${this.lines.length})   Left and Right: section   J or Esc: close${hint}`
+          : `Left and Right: section   J or Esc: close${hint}`,
+      ),
     );
   }
 

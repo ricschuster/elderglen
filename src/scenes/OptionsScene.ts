@@ -23,6 +23,7 @@ import {
   UI_SIZE_KEY,
   WORLD_ZOOM_KEY,
   hintLine,
+  footWords,
 } from "./panel";
 import { takeEsc } from "./escape";
 import { button, type UiButton } from "./ui-kit";
@@ -137,9 +138,11 @@ export class OptionsScene extends Phaser.Scene {
     this.menu.cursor = controls ? 0 : this.mainCursor;
     this.menu.setTitle(controls ? "Controls for this device" : "Settings");
     this.hint.setText(
-      controls
-        ? "Up and Down: move   Left and Right: choose, change or default   Enter: select   Esc: back"
-        : "Up and Down: move   Left and Right: smaller or larger   Enter: select   Esc: close",
+      footWords(
+        controls
+          ? "Up and Down: move   Left and Right: choose, change or default   Enter: select   Esc: back"
+          : "Up and Down: move   Left and Right: smaller or larger   Enter: select   Esc: close",
+      ),
     );
     this.back.setLabel(controls ? "Back" : "Close");
     if (isHosted(this)) this.back.setVisible(controls);

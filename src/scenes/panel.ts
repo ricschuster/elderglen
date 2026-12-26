@@ -1,3 +1,5 @@
+import { deviceWords } from "../core/keywords";
+import { loadDeviceSettings } from "./storage";
 import { hallMark } from "./hall-mark";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
@@ -145,12 +147,16 @@ export function hintY(scene: Phaser.Scene): number {
   return HINT_Y - (isHosted(scene) ? 5 : 0);
 }
 
+/** A foot line's words for this device: by touch it names no keys. */
+export const footWords = (text: string): string =>
+  deviceWords(text, loadDeviceSettings().profile === "touch");
+
 /** The line of keys at the foot of a screen. */
 export function hintLine(
   scene: Phaser.Scene,
   text: string,
 ): Phaser.GameObjects.Text {
-  return scene.add.text(48, hintY(scene), text, {
+  return scene.add.text(48, hintY(scene), footWords(text), {
     ...TEXT.body,
     color: INK.inkSoft,
   });

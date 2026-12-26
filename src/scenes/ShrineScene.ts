@@ -20,7 +20,7 @@ import {
 } from "./shrine-draw";
 import { resumeSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { fullPanel } from "./panel";
+import { footWords, fullPanel } from "./panel";
 import { TEXT, INK } from "./ui-kit";
 
 /**
@@ -109,7 +109,7 @@ export class ShrineScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
     this.add
-      .text(480, 484, "Enter or tap: go on", {
+      .text(480, 484, footWords("Enter or tap: go on"), {
         ...TEXT.body,
         color: INK.inkSoft,
       })
