@@ -467,4 +467,4 @@ Second pass, the same day:
   `paths` layer, so a tree may still be planted there.
 - **Review images:** `art-source/build/review/wild/f1-*.png`.
 - **Left:** the long road between the fields is straight, as soil lies on both sides; the Beach road's last stretch runs under
-  the border's crowns; the farm has no shrine and no spouse's corner, which the Standard farm has.
+  the border's crowns; the Forest road is one tile wide, so by the door rule it needs Action to leave; the farm has no shrine and no spouse's corner, which the Standard farm has.
