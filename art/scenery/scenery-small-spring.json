@@ -1,6 +1,14 @@
 {
   "cell": [36, 28],
   "names": [
+    "scenery-spring-garden-fence-left",
+    "scenery-spring-garden-fence-mid",
+    "scenery-spring-garden-fence-right",
+    "scenery-spring-garden-fence-post",
+    "scenery-spring-garden-wall-a",
+    "scenery-spring-garden-wall-b",
+    "scenery-spring-garden-wall-left",
+    "scenery-spring-garden-wall-right",
     "scenery-spring-bush-small-a",
     "scenery-spring-bush-small-b",
     "scenery-spring-bramble",
@@ -72,6 +80,14 @@
     "scenery-spring-seed-packet-7"
   ],
   "anchors": {
+    "scenery-spring-garden-fence-left": [18, 27],
+    "scenery-spring-garden-fence-mid": [18, 27],
+    "scenery-spring-garden-fence-right": [18, 27],
+    "scenery-spring-garden-fence-post": [18, 27],
+    "scenery-spring-garden-wall-a": [18, 27],
+    "scenery-spring-garden-wall-b": [18, 27],
+    "scenery-spring-garden-wall-left": [18, 27],
+    "scenery-spring-garden-wall-right": [18, 27],
     "scenery-spring-bush-small-a": [18, 27],
     "scenery-spring-bush-small-b": [18, 27],
     "scenery-spring-bramble": [18, 27],

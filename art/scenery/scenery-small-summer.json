@@ -1,6 +1,14 @@
 {
   "cell": [36, 28],
   "names": [
+    "scenery-summer-garden-fence-left",
+    "scenery-summer-garden-fence-mid",
+    "scenery-summer-garden-fence-right",
+    "scenery-summer-garden-fence-post",
+    "scenery-summer-garden-wall-a",
+    "scenery-summer-garden-wall-b",
+    "scenery-summer-garden-wall-left",
+    "scenery-summer-garden-wall-right",
     "scenery-summer-bush-small-a",
     "scenery-summer-bush-small-b",
     "scenery-summer-bramble",
@@ -76,6 +84,14 @@
     "scenery-summer-float-lantern-c-3"
   ],
   "anchors": {
+    "scenery-summer-garden-fence-left": [18, 27],
+    "scenery-summer-garden-fence-mid": [18, 27],
+    "scenery-summer-garden-fence-right": [18, 27],
+    "scenery-summer-garden-fence-post": [18, 27],
+    "scenery-summer-garden-wall-a": [18, 27],
+    "scenery-summer-garden-wall-b": [18, 27],
+    "scenery-summer-garden-wall-left": [18, 27],
+    "scenery-summer-garden-wall-right": [18, 27],
     "scenery-summer-bush-small-a": [18, 27],
     "scenery-summer-bush-small-b": [18, 27],
     "scenery-summer-bramble": [18, 27],

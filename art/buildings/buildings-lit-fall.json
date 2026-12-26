@@ -1,0 +1,31 @@
+{
+  "cell": [288, 224],
+  "names": [
+    "inn-lit-fall",
+    "outpost-lit-fall",
+    "library-lit-fall",
+    "healer-lit-fall",
+    "store-lit-fall",
+    "hatter-lit-fall",
+    "smithy-lit-fall",
+    "sawmill-lit-fall",
+    "burrow-young-lit-fall",
+    "burrow-retired-lit-fall",
+    "burrow-gardener-lit-fall",
+    "long-table-restored-lit-fall"
+  ],
+  "anchors": {
+    "inn-lit-fall": [144, 223],
+    "outpost-lit-fall": [152, 223],
+    "library-lit-fall": [152, 223],
+    "healer-lit-fall": [152, 203],
+    "store-lit-fall": [152, 223],
+    "hatter-lit-fall": [152, 223],
+    "smithy-lit-fall": [152, 223],
+    "sawmill-lit-fall": [152, 223],
+    "burrow-young-lit-fall": [152, 223],
+    "burrow-retired-lit-fall": [152, 223],
+    "burrow-gardener-lit-fall": [152, 223],
+    "long-table-restored-lit-fall": [144, 223]
+  }
+}

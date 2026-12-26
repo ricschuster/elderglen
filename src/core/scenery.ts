@@ -102,6 +102,13 @@ import type { Season } from "./calendar";
  * - `hall-spread-*`, `hall-candles` and `hall-pudding` are what stands on the hall's own Long Table, marked on
  *   its front row; the table is the hall's. `hall-garland` (four tiles) and `hall-wreath` hang on a wall: mark
  *   the row of the wall's face, the garland one tile right of its left end.
+ *
+ * Hearthwell itself (package W2):
+ * - `tree-*` are the finished trees standing for good: no axe, no saved state. A map that keeps its own
+ *   world (`wild`) places `tree` markers instead.
+ * - `garden-fence-*`, `garden-hedge-*` and `garden-wall-*` are one tile each, run from `-left` to `-right`;
+ *   `garden-fence-post` goes down a side.
+ * - The beds are planted anew each season.
  */
 export interface SceneryPiece {
   /** Width and height of the picture in px. */
@@ -125,6 +132,8 @@ export interface SceneryPiece {
   seasons?: readonly Season[];
   /** What stands in its place in the other seasons; nothing if left out. */
   standIn?: string;
+  /** Drawn from another sheet: its keys are this and `-<season>` (the finished trees). */
+  texture?: string;
 }
 
 const PIECES = {
@@ -1269,7 +1278,6 @@ const PIECES = {
     size: [22, 28],
     footprint: [1, 1],
     shadow: 18,
-    seasons: ["spring", "summer"],
   },
   "seedling-cart": {
     size: [60, 36],
@@ -1934,6 +1942,134 @@ const PIECES = {
     seeThrough: true,
     seasons: ["winter"],
   },
+  // Hearthwell (package W2).
+  "garden-fence-left": {
+    size: [16, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-fence-mid": {
+    size: [16, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-fence-right": {
+    size: [16, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-fence-post": {
+    size: [16, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-hedge-a": {
+    size: [16, 32],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-hedge-b": {
+    size: [16, 32],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-hedge-left": {
+    size: [16, 32],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-hedge-right": {
+    size: [16, 32],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-wall-a": {
+    size: [16, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-wall-b": {
+    size: [16, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-wall-left": {
+    size: [16, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "garden-wall-right": {
+    size: [16, 24],
+    footprint: [1, 1],
+    shadow: 0,
+  },
+  "veg-bed-a": {
+    size: [48, 40],
+    footprint: [3, 2],
+    shadow: 0,
+  },
+  "veg-bed-b": {
+    size: [48, 48],
+    footprint: [3, 2],
+    shadow: 0,
+  },
+  "flower-bed-a": {
+    size: [32, 30],
+    footprint: [2, 1],
+    shadow: 0,
+  },
+  "flower-bed-b": {
+    size: [48, 32],
+    footprint: [3, 1],
+    shadow: 0,
+  },
+  "herb-bed": {
+    size: [48, 26],
+    footprint: [3, 1],
+    shadow: 0,
+  },
+  "tree-oak": {
+    size: [48, 72],
+    footprint: [1, 1],
+    shadow: 48,
+    seeThrough: true,
+    texture: "tree-oak-grown",
+  },
+  "tree-birch": {
+    size: [36, 80],
+    footprint: [1, 1],
+    shadow: 36,
+    seeThrough: true,
+    texture: "tree-birch-grown",
+  },
+  "tree-pine": {
+    size: [48, 80],
+    footprint: [1, 1],
+    shadow: 48,
+    seeThrough: true,
+    texture: "tree-pine-grown",
+  },
+  "tree-yew": {
+    size: [48, 64],
+    footprint: [1, 1],
+    shadow: 48,
+    seeThrough: true,
+    texture: "tree-yew-grown",
+  },
+  "tree-apple": {
+    size: [48, 80],
+    footprint: [1, 1],
+    shadow: 44,
+    seeThrough: true,
+    texture: "tree-fruit-apple-grown",
+  },
+  "tree-cherry": {
+    size: [48, 80],
+    footprint: [1, 1],
+    shadow: 44,
+    seeThrough: true,
+    texture: "tree-fruit-cherry-grown",
+  },
 } as const satisfies Record<string, SceneryPiece>;
 
 export type SceneryName = keyof typeof PIECES;
@@ -2036,5 +2172,8 @@ export const sceneryKey = (
   name: SceneryName,
   season: Season,
   frame = 0,
-): string =>
-  `scenery-${season}-${name}${SCENERY_PIECES[name].frames ? `-${frame}` : ""}`;
+): string => {
+  const { texture, frames } = SCENERY_PIECES[name];
+  if (texture) return `${texture}-${season}`;
+  return `scenery-${season}-${name}${frames ? `-${frame}` : ""}`;
+};
