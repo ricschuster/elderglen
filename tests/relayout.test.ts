@@ -309,4 +309,12 @@ describe("a saved game on a reshaped real map", () => {
       [...back.chests.each(ID)].map(at),
     );
   });
+
+  it("leaves a player in the mine yard once the mines are open", () => {
+    const g = newGame();
+    g.day.clock.day = 8;
+    g.at = { map: "mountain", x: 70, y: 13 };
+    relayoutSave(g, { mountain: 1 });
+    expect(g.at).toEqual({ map: "mountain", x: 70, y: 13 });
+  });
 });
