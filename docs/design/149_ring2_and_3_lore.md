@@ -39,9 +39,22 @@ is not a blessed land. Their going is a choice about the other peoples, and it c
 **Fits ring 1 as it stands.** Vesperine's "We were called east, under our own trees" (`page-12`) is the elves drawing back
 into Evenglade, which lies east of the valley. It is not the leaving.
 
+### Oriel in Evenglade (owner, 2026-12-26)
+
+- **Oriel keeps a table there.** Oriel retired to Evenglade for the company of its elves, as note 09 says, and is happy. But
+  an old carrier from the valley cannot help feeding people. Oriel's kitchen has become the one place where elves, a passing
+  dwarf and the odd carrier still sit down together.
+- **It is the alliance in miniature, and Oriel never says so.** Oriel calls it supper.
+- **Some elves have put off leaving because of it:** "after the pears", "after one more winter".
+- **Oriel is not a secret hero.** One table cannot hold a whole people. That is why the open road matters.
+- A player who ignores the lore finds a warm relative with a full kitchen.
+
+_Considered:_ simply retired (little to do in ring 2); thinking of sailing too (turns the reunion into a goodbye); only a
+voice in letters, never met (Stardew: the grandfather has died and is met through a letter and his spirit).
+
 ## Open
 
-1. What the leaving means for Oriel, and for Thalwen and her ship.
+1. What the leaving means for Thalwen and her ship.
 2. How a war in ring 3 fits the tone rules (no scares, Surt never seen).
 3. How Aldreth descends from the old rulers.
 4. Why Surt's name was in the hall's guest book at all.
