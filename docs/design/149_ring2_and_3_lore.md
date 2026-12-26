@@ -89,10 +89,14 @@ unchecked). For the call: the laid table in the hall (more abstract); both; neve
 - **The player does not fight in it.** They help as they always have, by feeding people and mending things.
 - **Why it can be heavier than rings 1 and 2.** A player who gets this far has chosen to, and is most likely committed to the
   story.
+- **The enemy is an army of monsters, with wicked people among them.** Monsters are the main force: orcs, for example, and
+  other kinds too. Orcs are general fantasy and not only Tolkien's, so they are allowed. This lifts "orcs" from the off
+  limits list in note 09. Their look, names and ways must still be our own (ADR 0003).
 - The tone rules of note 09 still hold: no scares, no lose state, and Surt is never seen.
 
 _Considered:_ a war of lamps, a long watch with no battles; a war the player fights in (breaks the tone rules); a distant war
-the player only hears of (Stardew, from memory, unchecked).
+the player only hears of (Stardew, from memory, unchecked). For the enemy: only people who listened to the whispers; empty
+armour.
 
 ### Aldreth and the old line (owner, 2026-12-26)
 
@@ -166,7 +170,7 @@ unchecked).
 ## Open
 
 1. Vesperine: her look and nature. Her Keeping wants to stay; whether she does herself is not said yet.
-2. The war: who or what Highsill fights, whether anyone we know is lost, and how it ends.
+2. The war: which monsters besides orcs, whether anyone we know is lost, and how it ends.
 3. How Aldreth telling Highsill about the valley plays into the ending.
 4. Who wrote the warning in the guest book. An idea, not settled: Dickon Carter, who has two mules before the gap and one after.
 5. The four Keepings: their heads and their looks.
@@ -184,5 +188,6 @@ For the session that owns notes 09, 144 and 148 and the game text.
 - Note 09, "Kestrey and the rings" ("Dropped from note 144") and "The warden head": how Aldreth descends is settled here.
 - Note 09, "Kestrey and the rings", last bullet: why the name stood in the guest book is settled here.
 - Note 09, "Elves" and "Open questions": the elf "houses" are now four Keepings, settled here. Say Keeping, not house, for the elves.
+- Note 09, "The dark lord", off limits list: remove "orcs" (owner, 2026-12-26).
 - Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
