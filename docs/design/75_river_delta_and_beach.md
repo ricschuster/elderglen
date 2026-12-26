@@ -290,7 +290,8 @@ bridge's rule and the heart event marks are as they were. Coordinates above that
 - **River:** it winds, and opens into a wide mouth with mud banks at y 44 to 52. The side channel is one bend. Zones are boxes round the bends.
 - **Beach:** coves and grass tufted dunes; the old hull at (81, 36) is its landmark; the pier is at its old place. The shore row y 51, x 68
   to 79, is still the launch line.
-- **Tide pools:** the lagoon and the sea are one water now (x 86 to 89, y 40 on), and the block of rock south of the bridge is gone.
+- **Tide pools:** the lagoon and the sea are one water now (x 86 to 89, y 39 on), up to the
+  foot of the headland, and the block of rock south of the bridge is gone. Only the mended footbridge leads over.
 - **Heath (new):** the empty north-east meadow is a heath above the Beach, reached along the river or by stone stairs at (78, 13 to 15). At its
   end a bench looks out from the headland over the tide pools (93, 27).
 - **Quiet corners:** a pool in the north wood (24, 11), a glade with a toadstool ring in the south west (8, 60), a bench on the spit between

@@ -367,10 +367,17 @@ Second pass, the same day:
 - **Conditional pictures:** `bridge-ruined`, `bridge-mended`, `ferry-ruined` and `ferry-repaired` are marker layers now. The fisher's boat, nets
   and pots lie on `quiet-lamplight-evening`, with their cells in `collision-quiet-lamplight-evening`, so the shore is clear that evening.
 - **The launched lantern** is the painted one and drifts out to sea; it used to float up over the sand.
+- **Second pass** (`scripts/maps/reshape-delta-2.mjs`): the cliffs taper in steps of one to three rows instead of ending square, the
+  headland's foot stands in the lagoon, dune grass lies in patches without corners, and three more lantern poles light the way in from the
+  footbridge on Lamplight Evening.
+- **Name tags:** the ferry's and the broken footbridge's fade in near the player (`isPicturedWay` in `src/core/nametags.ts`). They used to
+  slide along the edge of the view and lie over the lake. On every map a tag is now held on screen only while its place is in view.
+- **Aurelle's song** starts by itself on this map from 21:00 on Lamplight Evening. A song or tale played live now shows the map's festival
+  and the night with its lights (`darkenStage` in `src/scenes/HeartEventScene.ts`); it was drawn in daylight with the fisher's boat among
+  the singers. Heart events and story scenes still play in daylight. A picture taken by script at 21:00 must close the song first.
 - **Left out:** `marsh-alder`; willows, oaks and birches stand in its place. The Beach's grey cliffs would need `WILD_CLIFF_GREY`; they are
   brown like the Forest's.
-- **Review images:** `art-source/build/review/wild/m4-*.png`.
-
+- **Review images:** `art-source/build/review/wild/m4b-*.png`.
 
 ### R1: the Forest's independent review (2026-12-25)
 

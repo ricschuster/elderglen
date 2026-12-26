@@ -420,7 +420,8 @@ is also the walk from the farm (decision 11). The elf's house (x 78 to 84, y 23 
 
 **Props (block):** a lantern stall x 72 to 74, y 44, with a basket of lanterns on each side; a
 driftwood bench at (76,46) and (77,46); a bonfire at (67,46); posts with strings of lanterns
-behind the stall (y 42); three lantern poles. Lanterns float on the sea, and the pier's
+behind the stall (y 42); three lantern poles, and three more on the way in from the footbridge
+(68,35), (75,35), (73,40). Lanterns float on the sea, and the pier's
 own lamps burn. The fisher's boat, nets and pots are cleared off the shore for the evening
 (note 147 M4).
 
@@ -449,6 +450,8 @@ People stand in small groups that look at something (`looks` in `festival-spots.
 | On the shore, looking out | Aurelle; Hattie, Podge; Linnet, Thistle; Odette, Dorrie | (68,50); (70,50), (71,50); (73,49), (74,50); (77,50), (78,50) |
 | On the pier, children over the rail | Rushie; Fitch, Wren, Toby, Pim | (81,49); (80,50), (82,50), (80,52), (82,52) |
 | Apart, by the tide pools' bridge | Thalwen | (84,48) |
+
+From 21:00 Aurelle's song (`song-candle`, note 144) plays by itself once, on the festival's own stage.
 
 Hester leaves at 20:30 (decision 6). Open: the lantern's price, art and keepsake,
 the friendship numbers, the drifting animation, how the lanterns look at dusk on
