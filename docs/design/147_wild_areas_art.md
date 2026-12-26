@@ -58,7 +58,7 @@ Valley will enjoy it.
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
 | A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) and M2 (Mountain, with E5's cliffs and stairs) built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain) and M3 (Quarry), both with E5's cliffs and stairs, built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -320,6 +320,23 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   - Beach: `lantern-stall` (73, 44), `bonfire-lit` (67, 46), `driftwood-bench` (76, 46). `dock-lantern` beside the pier's deck.
 - **Review images:** `art-source/build/review/wild/a6b-*.png`, from `scripts/art/mock_green_hedge.py`.
 - **Left:** the hedge pass, the markers, the lights of the lit pieces, and floating lanterns that drift at the launch.
+
+### M3: the Quarry reshaped (2026-12-25)
+
+- **Map:** `quarry.json`, layout revision 2, by `scripts/maps/reshape-quarry.mjs`. What moved is in note 78, "Reshaped".
+- **Engine:** a map whose whole south edge is grey rock runs on under the toolbar (`rock-margin.ts`, one call in `paintWoods`); the
+  Quarry's pool is rain water, with no fish and no crab pots (`isRainPool`).
+- **For the next maps:** the dev server does not watch files under `.claude/`, so restart it after each change in a worktree. A `maple`
+  tree marker is drawn as a birch. A round patch of grass under about 5 tiles wide reads as an egg in winter: lay it along a wall.
+- **Review images:** `art-source/build/review/wild/m3-*.png`.
+- **Second pass (E5's cliffs and stairs):** `scripts/maps/reshape-quarry-2.mjs`, same revision, as nobody has played the layout. Grey
+  stairs, each in a gap of 3 tiles: tall at (16, 17) up to the camp, tall at (51, 16) up to the lookout, short at (45, 36) down to the
+  cut. The rails keep a ramp of their own, a cutting 3 tiles wide. The lump of rock in the east wall is gone, and the benches step by
+  one to three rows. Grass lies along the foot of the rock in place of round patches. Two more lanterns, at the feet of the
+  lookout stair and the stair to the cut; ten in all, so the far corners stay dark.
+- **Review images of the second pass:** `art-source/build/review/wild/m3b-*.png`.
+- **Left:** where a bench ends against the map's side wall, its face stops in a hard upright line (E5's inner corner). A pine hides it
+  in two places. The fire painted into the tent's picture gives no light at night.
 
 ### W1: the Forest's festivals and the frozen lake in the game (2026-12-25)
 
