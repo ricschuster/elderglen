@@ -2,7 +2,7 @@ import type Phaser from "phaser";
 import { hasGlimpseArt } from "../core/artseason";
 import { worldOfMap } from "../core/areas";
 import type { Season } from "../core/calendar";
-import { isWildGround } from "../core/farmtypes";
+import { isFarmMap, isWildGround } from "../core/farmtypes";
 import type { GameState } from "../core/save";
 import {
   behindCanopy,
@@ -24,7 +24,7 @@ const HIDES_ALPHA = 0.45;
 const HALF_WIDTH = 5;
 
 /**
- * The standing trees of a wild map on a scene's stage (note 147 R4), as the player left them:
+ * The standing trees of the farm or a wild map on a scene's stage (note 147 R4), as the player left them:
  * felled, planted and grown, from the map's own world, else as its markers place them. The
  * painted ground lays their shadows, so without them the shadows lay there alone.
  */
@@ -35,7 +35,8 @@ export function drawStageTrees(
   season: Season,
   ts: number,
 ): Phaser.GameObjects.Image[] {
-  if (!isWildGround(mapId) || !hasGlimpseArt(season)) return [];
+  if (!(isWildGround(mapId) || isFarmMap(mapId)) || !hasGlimpseArt(season))
+    return [];
   const trees =
     worldOfMap(state, mapId)?.w.trees ?? new Trees(maps.get(mapId).trees);
   const out: Phaser.GameObjects.Image[] = [];
