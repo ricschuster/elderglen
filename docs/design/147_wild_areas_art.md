@@ -614,7 +614,7 @@ Every choice here is Claude's; the owner has not seen it yet. Lots, streets, squ
     forge its fire and wall lamp (`villagelights.ts`). Four lanterns in the Forest, two by the farmstead and two at the main crossing
     (`scripts/maps/lanterns-forest.mjs`); the rest of the Forest stays dark.
   - *Winter pictures:* the inn's turf and the grass on the hall's terrace had kept their summer greens; they take their neighbours' tones, and
-    the terrace's ends are ragged. The other village and outlying buildings' winter pictures had no bright green left.
+    the terrace's ends are ragged. The reeds at the fisher's hut stand dry. No other building's winter picture had bright green left.
   - *The wedding* (`src/core/weddingdress.ts`): a flower arch over Cuthbert, a runner with petals, garlands, hay seats and tubs, in the season's
     flowers; in winter evergreen, berries, benches and candles. Pictures of the scene only: no tile, place or line changed.
   - *North west lawn:* 25 trees in six clumps with open glades, for 27 single ones (`reshape-hearthwell-2.mjs`). `layoutRev` stays 2, since

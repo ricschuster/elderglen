@@ -3,7 +3,7 @@
 - `wedding-arch`, `-garland`, `-runner`: greenery on withies as the fair's arch, in each season's
   flowers; evergreen, red berries and snow in winter. `wedding-candles` stand in winter only.
 - `well-lit`, `stall-lit`: a lantern hung on the square's well and stall, over the approved picture.
-- `wintered()`: the inn's turf and the hall forecourt's grass had kept their summer greens in winter.
+- `wintered()`: the inn's turf, the hall forecourt's grass and the fisher's reeds had kept their summer greens in winter.
   They take the ramp and the frost of their neighbours, and the forecourt's hard ends are broken up.
 
 Run once: python3 art-source/scenery/scenery-wedding-seed.py. The PNGs are the source.
@@ -179,6 +179,11 @@ def wintered():
             if h2(x // 2, y // 2, 31) < 0.3:
                 inn[y, x] = c("lawn", 4 + (h2(x, y, 32) < 0.5))
     save(inn, "objects/inn-winter.png")
+    hut = read("objects/fisher-hut-winter.png")              # its reeds stand dry
+    for y, x in zip(*np.nonzero(hut)):
+        if px.RAMP_OF[hut[y, x]] == "grass":
+            hut[y, x] = c("thatch", min(6, px.STEP_OF[hut[y, x]] + 2))
+    save(hut, "objects/fisher-hut-winter.png")
     for state in ("ruined", "restored"):
         rel = f"objects/long-table-forecourt-{state}-winter.png"
         a = read(rel)
