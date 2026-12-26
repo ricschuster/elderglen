@@ -91,6 +91,7 @@ import type { HeartEvents, HeartEventsSave } from "./heartevents";
 import { Quests, type QuestsSave } from "./quests";
 import { FishLog, type FishingSave } from "./fishing";
 import { Guide } from "./guide";
+import { loadGoals, newGoals, saveGoals, type GoalsState } from "./goals";
 import { Tackle, type TackleSave } from "./tackle";
 import { Pots, type PotsSave } from "./pots";
 import { Equipment } from "./equipment";
@@ -279,6 +280,8 @@ export interface WorldState {
   fishing: FishLog;
   /** What the in-game Guide has seen (note 101). */
   guide: Guide;
+  /** Story goals: which are met, and the one kept on screen (note 148). */
+  goals: GoalsState;
   /** Bait and lures on each rod (note 21). */
   tackle: Tackle;
   /** Shellfish pots on the water, and the shellfish landed. */
@@ -407,6 +410,7 @@ export function newGame(
     quests: new Quests(),
     fishing: new FishLog(),
     guide: new Guide(),
+    goals: newGoals(),
     tackle: new Tackle(),
     pots: new Pots(),
     combat: players.get(LOCAL_PLAYER).combat,
@@ -633,6 +637,8 @@ interface SaveData {
   guide?: string[];
   guidePlaces?: string[];
   guideShops?: string[];
+  /** Absent in saves made before story goals (note 148): a farm under way. */
+  goals?: GoalsState;
   /** Absent in saves made before bait and lures. */
   tackle?: TackleSave;
   /** Absent in saves made before shellfish pots. */
@@ -937,6 +943,7 @@ export function serialize(
     guide: (g.guide.sweep(g), g.guide.save()),
     guidePlaces: g.guide.savePlaces(),
     guideShops: g.guide.saveShops(),
+    goals: saveGoals(g.goals),
     tackle: g.tackle.save(),
     pots: g.pots.save(),
     combat: g.players.get(LOCAL_PLAYER).combat.save(),
@@ -1520,6 +1527,7 @@ export function deserialize(text: string): GameState | undefined {
       ? { [farmTypeById(g.farmType).map]: raw.farmLayoutRev }
       : {}),
   });
+  loadGoals(g, raw.goals);
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
   // A save already past the first upgrade gets its bedroom bed here, once (note 134).

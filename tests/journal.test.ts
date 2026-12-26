@@ -2,21 +2,24 @@ import { describe, expect, it } from "vitest";
 import {
   cancelQuest,
   defaultExpanded,
-  journalLines,
-  projectLines,
-  questLines,
+  defaultProjects,
+  goalView,
+  mailLines,
+  projectView,
+  questEntries,
   questView,
   toggleExpanded,
   type QuestEntry,
 } from "../src/core/journal";
+import { openGoals, tickGoals } from "../src/core/goals";
 import { newGame } from "../src/core/save";
 import { HALL_ROOMS } from "../src/core/bundles";
 
 describe("journal", () => {
   it("says so when there are no requests or letters", () => {
     const g = newGame();
-    expect(questLines(g)[0]).toBe("No open requests.");
-    expect(journalLines(g, "mail")).toEqual(["No letters yet."]);
+    expect(questEntries(g)).toEqual([]);
+    expect(mailLines(g)).toEqual(["No letters yet."]);
   });
 
   it("lists an accepted request with its progress", () => {
@@ -26,17 +29,38 @@ describe("journal", () => {
     const offer = g.quests.posted(day)[0]!;
     expect(offer).toBeDefined();
     g.quests.accept(offer.id, day);
-    const lines = questLines(g);
-    expect(lines).toHaveLength(3);
-    expect(lines[2]).toContain(`Pays ${offer.reward.gold}g`);
+    const [entry] = questEntries(g);
+    expect(entry!.details).toHaveLength(2);
+    expect(entry!.details[1]).toContain(`Pays ${offer.reward.gold}g`);
   });
 
   it("lists the open room's bundles and what they still need", () => {
     const g = newGame();
-    const lines = projectLines(g);
-    const first = HALL_ROOMS[0]!;
-    expect(lines[0]).toBe(first.name);
-    expect(lines.some((l) => l.includes("Still needs:"))).toBe(true);
+    const open = defaultProjects(g);
+    const lines = projectView(g, open);
+    expect(lines[0]!.text).toBe(HALL_ROOMS[0]!.name);
+    expect(lines.some((l) => l.text.includes("Still needs:"))).toBe(true);
+    const good = lines.find((l) => l.row?.includes("/"))!;
+    const how = projectView(g, new Set([...open, good.row!]));
+    expect(how.length).toBe(lines.length + 1);
+    expect(how[how.findIndex((l) => l.row === good.row) + 1]!.text).toMatch(
+      /\.$/,
+    );
+  });
+
+  it("lists the goals, where and how, and the ones just met", () => {
+    const g = newGame();
+    tickGoals(g);
+    const goals = openGoals(g);
+    const lines = goalView(g, goals, new Set([goals[0]!.id]), goals[0]!.id);
+    expect(lines[0]).toMatchObject({ row: "plant" });
+    expect(lines[0]!.text).toContain("(on screen)");
+    expect(lines.some((l) => l.text.includes("Where: "))).toBe(true);
+    expect(lines.find((l) => l.pin)!.pin).toBe("plant");
+    g.goals.done.plant = 1;
+    expect(goalView(g, [], new Set()).at(-1)!.text).toContain(
+      "[x] Plant your parsnip seeds",
+    );
   });
 
   it("lists a delivered letter, newest first", () => {
@@ -49,7 +73,7 @@ describe("journal", () => {
       trigger: { kind: "day", day: 1 },
     } as never);
     g.mail.deliver(1);
-    const [line] = journalLines(g, "mail");
+    const [line] = mailLines(g);
     expect(line).toContain("Hello");
     expect(line).toContain("unread");
   });
@@ -76,7 +100,7 @@ describe("quest expand", () => {
 
   it("shows details only for open entries and tags titles", () => {
     const view = questView(entries, new Set(["b"]), "a");
-    expect(view.map((l) => l.quest)).toEqual([
+    expect(view.map((l) => l.row)).toEqual([
       "a",
       "b",
       undefined,

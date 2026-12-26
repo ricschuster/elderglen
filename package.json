@@ -61,6 +61,7 @@
     "playtest:sweep": "node scripts/playtest/sweep.mjs",
     "sim": "node scripts/sim/run.mjs scripts/sim/main.ts",
     "sim:finish": "node scripts/sim/run.mjs scripts/sim/finish.ts",
+    "sim:goals": "node scripts/sim/run.mjs scripts/sim/goals.ts",
     "android:sync": "npm run build && cap sync android",
     "android:apk": "node scripts/android/build-apk.mjs",
     "android:install": "node scripts/android/install.mjs"

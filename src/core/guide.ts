@@ -444,18 +444,25 @@ interface HowtoRow {
   lines: (string | Record<Profile, string>)[];
 }
 
+/** A line of help in the words of this device: `{use}` and the like become the player's own keys. */
+export function deviceWords(
+  line: string | Record<Profile, string>,
+  c: GuideControls = DEFAULT_CONTROLS,
+): string {
+  return (typeof line === "string" ? line : line[c.profile]).replace(
+    /\{(\w+)\}/g,
+    (_, id: string) => keyLabel(c.bindings[id] ?? id),
+  );
+}
+
 /** The how-to pages, worded for this device and its own keys. They are open from the first day. */
 function howtoEntries(c: GuideControls): GuideEntry[] {
-  const word = (line: string) =>
-    line.replace(/\{(\w+)\}/g, (_, id: string) =>
-      keyLabel(c.bindings[id] ?? id),
-    );
   return (guideHowto as HowtoRow[]).map((h) => ({
     id: h.id,
     name: h.name,
     state: "known",
     icon: h.icon,
-    lines: h.lines.map((l) => word(typeof l === "string" ? l : l[c.profile])),
+    lines: h.lines.map((l) => deviceWords(l, c)),
   }));
 }
 

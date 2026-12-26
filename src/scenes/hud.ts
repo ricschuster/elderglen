@@ -1,3 +1,4 @@
+import { GoalLine } from "./goalline";
 import { NewsFeed } from "./newsfeed";
 import type { NewsLog } from "../core/messages";
 import Phaser from "phaser";
@@ -71,6 +72,11 @@ const BAR_DOWN_AT = 0.55;
 const TOP_GAP = 12;
 const EAT_R = 36;
 
+/** The goal line under the clock panel, or left of it on touch, where the buttons are (note 148). */
+const GOAL_GAP = 6;
+const GOAL_W_TOUCH = 188;
+const GOAL_Y_TOUCH = 62;
+
 /** The pieces of a kit button, for lists of objects. */
 function parts(
   b: UiButton,
@@ -106,6 +112,7 @@ export class Hud {
   readonly objects: Phaser.GameObjects.GameObject[] = [];
   private readonly status: Phaser.GameObjects.Text;
   private readonly news: NewsFeed;
+  private readonly goal: GoalLine;
   private readonly panel: HudPanel;
   private readonly hint: Phaser.GameObjects.Text;
   private readonly hintBox: Phaser.GameObjects.NineSlice;
@@ -172,6 +179,7 @@ export class Hud {
     onCraft: () => void,
     onHats: () => void,
     onJournal: () => void,
+    onGoal: () => void,
     onRow: () => void,
     onDebug: (() => void) | undefined,
     onTurn: () => void,
@@ -215,6 +223,12 @@ export class Hud {
     this.objects.push(this.heldName);
     this.news = new NewsFeed(scene);
     this.objects.push(...this.news.objects);
+    this.goal = new GoalLine(
+      scene,
+      this.touch ? GOAL_W_TOUCH : PANEL_W,
+      onGoal,
+    );
+    this.objects.push(...this.goal.objects);
     this.tooltip = new Tooltip(scene);
     this.objects.push(...this.tooltip.objects);
     for (let i = 0; i < TOOLBAR_SIZE; i++) {
@@ -432,6 +446,9 @@ export class Hud {
     const dx = uw - BASE_W;
     const dy = uh - BASE_H;
     this.panel.layout(uw, uh);
+    const panelX = PANEL_LEFT_BASE + dx;
+    if (this.touch) this.goal.place(panelX - GOAL_W_TOUCH - 4, GOAL_Y_TOUCH);
+    else this.goal.place(panelX, PANEL_BOTTOM + GOAL_GAP);
     this.visibleCount = Math.max(
       1,
       Math.floor((uh - 2 * COL_TOP + GAP) / this.step()),
@@ -546,6 +563,17 @@ export class Hud {
     );
   }
 
+  /** The goal line (note 148): the current goal's words, and whether this is a moment to show them. */
+  showGoal(words: string, shown: boolean, delta: number): void {
+    this.goal.tick(words, shown && !this.covered, delta);
+  }
+
+  /** A goal was met: tick it, with the news' chime. */
+  goalMet(title: string): void {
+    this.goal.cheer(title);
+    if (audio.quietFor(300)) audio.sfx("ui.notify");
+  }
+
   /** Show or hide the control hint box. Touch has no keyboard hint. */
   setHintsShown(on: boolean): void {
     this.hintsOn = on && !this.touch;
@@ -555,6 +583,8 @@ export class Hud {
   /** A menu window is open (or gone again): the hint box makes room. */
   setCovered(on: boolean): void {
     this.covered = on;
+    // The farm is paused under a window, so the goal line is hidden here and comes back with the next frame.
+    if (on) this.goal.hide();
     this.showHint();
   }
 
@@ -643,6 +673,7 @@ export class Hud {
     // On touch the whole left strip is the toolbar's; the map starts beside it.
     const row = this.rowButton.hit;
     if (row.input?.enabled && row.getBounds().contains(ux, uy)) return true;
+    if (this.goal.covers(ux, uy)) return true;
     if (this.touch) return ux <= this.colW();
     const b = this.barBox;
     return uy >= b.y && uy <= b.y + b.h && ux >= b.x && ux <= b.x + b.w;

@@ -2,42 +2,49 @@ import Phaser from "phaser";
 import {
   JOURNAL_SECTIONS,
   defaultExpanded,
+  defaultProjects,
   cancelQuest,
-  journalLines,
+  goalView,
+  mailLines,
+  projectView,
   questEntries,
-  questView,
+  questLines,
   toggleExpanded,
   type JournalLine,
   type JournalSection,
-  type QuestEntry,
 } from "../core/journal";
+import { currentGoal, openGoals, pinGoal } from "../core/goals";
 import { isDrag } from "../core/dragscroll";
-import { weddingMark } from "../core/courtship";
 import type { GameState } from "../core/save";
 import { closeWindow, frame } from "./panel";
 import { STATE_KEY } from "./state";
+import { loadDeviceSettings } from "./storage";
 import { button, COLOR, inset, TEXT } from "./ui-kit";
 
 const VISIBLE = 13;
 const BODY_TOP = 96;
-const BODY_BOTTOM = 440;
+const BODY_BOTTOM = 432;
 const LINE_GAP = 6;
+/** The width of a space in the body text. */
+const SPACE_W = 4;
 /** Pixels of drag that move the list by one line. */
 const ROW_GUESS = 28;
 
 /**
  * The journal (note 49): its own window, not a menu tab, on J or the HUD
- * button. Three sections, switched with Left and Right or a tap: Quests,
- * Projects and Mail. A quest collapses to its title and expands on a tap or
- * click on it, or Enter on the marked one (Up and Down move the mark). X, or a tap on Cancel under an open request, gives it up. Otherwise it only reads. The farm and the clock stay paused.
+ * button. Four sections, switched with Left and Right or a tap: Goals (note 148),
+ * Quests, Projects and Mail. A row collapses to its title and opens on a tap or
+ * click on it, or Enter on the marked one (Up and Down move the mark). In Goals, K or
+ * a tap on Keep on screen pins a goal to the goal line. In Quests, X or a tap on Cancel
+ * gives a request up. The farm and the clock stay paused.
  */
 export class JournalScene extends Phaser.Scene {
-  private section: JournalSection = "quests";
+  private section: JournalSection = "goals";
   private top = 0;
   private lines: JournalLine[] = [];
-  private entries: QuestEntry[] = [];
   private expanded = new Set<string>();
-  private selected = 0;
+  /** The marked row's id: a goal, a request, or a bundle and its goods. */
+  private selected: string | undefined;
   private tabs: {
     ring: Phaser.GameObjects.Rectangle;
     key: JournalSection;
@@ -55,12 +62,11 @@ export class JournalScene extends Phaser.Scene {
   init(data?: { section?: JournalSection }): void {
     this.section = JOURNAL_SECTIONS.some((s) => s.key === data?.section)
       ? data!.section!
-      : "quests";
+      : "goals";
     this.top = 0;
     this.tabs = [];
-    this.entries = [];
     this.expanded = new Set();
-    this.selected = 0;
+    this.selected = undefined;
     this.rows = [];
     this.confirming = undefined;
     this.drag = { y: 0, top: 0, moved: false };
@@ -69,7 +75,7 @@ export class JournalScene extends Phaser.Scene {
   create(): void {
     frame(this, "Journal", () => this.close());
     JOURNAL_SECTIONS.forEach((s, i) => {
-      const x = 240 + i * 132;
+      const x = 236 + i * 132;
       button(this, x, 44, 120, 36, s.label, () => this.show(s.key));
       // The open section wears a gold ring.
       const ring = this.add
@@ -90,6 +96,7 @@ export class JournalScene extends Phaser.Scene {
     kb?.on("keydown-UP", () => this.move(-1));
     kb?.on("keydown-DOWN", () => this.move(1));
     kb?.on("keydown-ENTER", () => this.toggleSelected());
+    kb?.on("keydown-K", () => this.pin());
     kb?.on("keydown-X", () => this.askCancel());
     kb?.on("keydown-Y", () => this.answer(true));
     kb?.on("keydown-N", () => this.answer(false));
@@ -116,22 +123,28 @@ export class JournalScene extends Phaser.Scene {
     this.show(this.section);
   }
 
+  private get state(): GameState {
+    return this.registry.get(STATE_KEY) as GameState;
+  }
+
   private show(section: JournalSection): void {
     this.section = section;
     this.top = 0;
-    this.selected = 0;
-    if (section === "quests") {
-      this.entries = questEntries(this.registry.get(STATE_KEY) as GameState);
-      this.expanded = defaultExpanded(this.entries);
-      this.selected = Math.max(0, this.entries.length - 1);
-      this.build();
-      this.followSelected();
-    } else {
-      this.lines = journalLines(
-        this.registry.get(STATE_KEY) as GameState,
-        section,
-      ).map((text) => ({ text }));
+    this.confirming = undefined;
+    this.selected = undefined;
+    this.expanded = new Set();
+    if (section === "goals") {
+      this.selected = currentGoal(this.state)?.id;
+      if (this.selected) this.expanded = new Set([this.selected]);
+    } else if (section === "quests") {
+      this.expanded = defaultExpanded(questEntries(this.state));
+      this.selected = [...this.expanded][0];
+    } else if (section === "projects") {
+      this.expanded = defaultProjects(this.state);
+      this.selected = [...this.expanded][0];
     }
+    this.build();
+    this.followSelected();
     this.tabs.forEach((t) => t.ring.setVisible(t.key === section));
     this.draw();
   }
@@ -142,66 +155,79 @@ export class JournalScene extends Phaser.Scene {
     this.show(JOURNAL_SECTIONS[(i + by + n) % n]!.key);
   }
 
-  /** Rebuild the quest lines from the entries and what is expanded. */
+  /** Rebuild the lines from the state, what is open and what is marked. */
   private build(): void {
-    const g = this.registry.get(STATE_KEY) as GameState;
-    const wedding = weddingMark(g);
-    const head: JournalLine[] = wedding ? [{ text: wedding }] : [];
-    if (this.entries.length === 0) {
-      this.lines = [
-        ...head,
-        { text: "No open requests." },
-        { text: "Take one from the request board and it will be listed here." },
-      ];
-      return;
+    const g = this.state;
+    if (this.section === "goals") {
+      const goals = openGoals(g, loadDeviceSettings());
+      const shown = currentGoal(g)?.id;
+      this.lines = goalView(
+        g,
+        // The one on screen leads, also when it was pinned from further down.
+        [...goals].sort((a, b) => +(b.id === shown) - +(a.id === shown)),
+        this.expanded,
+        shown,
+        this.selected,
+      );
+    } else if (this.section === "quests")
+      this.lines = questLines(g, this.expanded, this.selected, this.confirming);
+    else if (this.section === "projects")
+      this.lines = projectView(g, this.expanded, this.selected);
+    else this.lines = mailLines(g).map((text) => ({ text }));
+  }
+
+  /** Rebuild and draw, with the marked row in sight. */
+  private refresh(): void {
+    this.build();
+    this.followSelected();
+    this.draw();
+    // What opened under the marked row comes into sight too, as far as the row stays.
+    const at = this.lines.findIndex((l) => l.row === this.selected);
+    if (at < 0) return;
+    const next = this.lines.findIndex((l, i) => i > at && l.row !== undefined);
+    const end = next < 0 ? this.lines.length : next;
+    while (this.top < at && this.top + this.rows.length < end) {
+      this.top++;
+      this.draw();
     }
-    const view: JournalLine[] = [];
-    for (const l of questView(
-      this.entries,
-      this.expanded,
-      this.entries[this.selected]?.id,
-    )) {
-      if (l.cancel && l.cancel === this.confirming) {
-        view.push({ text: "       Cancel this request?" });
-        view.push({ text: "       [ Yes, cancel it ]", yes: l.cancel });
-        view.push({ text: "       [ No, keep it ]", no: l.cancel });
-      } else view.push(l);
-    }
-    this.lines = [...head, ...view];
   }
 
   private followSelected(): void {
-    const i = this.lines.findIndex(
-      (l) => l.quest === this.entries[this.selected]?.id,
-    );
+    const i = this.lines.findIndex((l) => l.row === this.selected);
     if (i < 0) return;
     if (i < this.top) this.top = i;
     else if (i >= this.top + VISIBLE) this.top = i - VISIBLE + 1;
   }
 
   private move(by: number): void {
-    if (this.section !== "quests" || this.entries.length === 0) {
+    const ids = this.lines.flatMap((l) => (l.row ? [l.row] : []));
+    if (ids.length === 0) {
       this.scroll(by);
       return;
     }
-    const n = this.entries.length;
-    this.selected = Math.max(0, Math.min(n - 1, this.selected + by));
-    this.build();
-    this.followSelected();
-    this.draw();
+    const at = ids.indexOf(this.selected ?? "");
+    // Past the last row the list scrolls on to its foot.
+    if (at + by >= ids.length) return this.scroll(by);
+    this.selected = ids[Math.max(0, at + by)];
+    this.refresh();
   }
 
   private toggleSelected(): void {
-    const e = this.entries[this.selected];
-    if (this.section !== "quests" || !e) return;
-    this.expanded = toggleExpanded(this.expanded, e.id);
-    this.build();
-    this.followSelected();
-    this.draw();
+    if (!this.selected) return;
+    this.expanded = toggleExpanded(this.expanded, this.selected);
+    this.refresh();
+  }
+
+  /** Keep a goal on the goal line, or let it go. */
+  private pin(id = this.selected): void {
+    if (this.section !== "goals" || !id) return;
+    pinGoal(this.state, id);
+    this.selected = id;
+    this.refresh();
   }
 
   /** Ask before giving up a request. */
-  private askCancel(id = this.entries[this.selected]?.id): void {
+  private askCancel(id = this.selected): void {
     if (this.section !== "quests" || !id) return;
     this.confirming = id;
     this.build();
@@ -212,53 +238,28 @@ export class JournalScene extends Phaser.Scene {
     const id = this.confirming;
     if (!id) return;
     this.confirming = undefined;
-    if (yes) this.cancelSelected(id);
-    else {
-      this.build();
-      this.draw();
-    }
-  }
-
-  /** Give up a request (costs nothing), then rebuild the list. */
-  private cancelSelected(id = this.entries[this.selected]?.id): void {
-    if (this.section !== "quests" || !id) return;
-    if (!cancelQuest(this.registry.get(STATE_KEY) as GameState, id)) return;
-    this.entries = questEntries(this.registry.get(STATE_KEY) as GameState);
-    this.selected = Math.max(
-      0,
-      Math.min(this.selected, this.entries.length - 1),
-    );
-    this.build();
-    this.followSelected();
-    this.draw();
+    // Giving one up costs nothing.
+    if (yes && cancelQuest(this.state, id))
+      this.selected = questEntries(this.state).at(-1)?.id;
+    this.refresh();
   }
 
   /** A tap hits the line that is drawn under it (lines differ in height when they wrap). */
   private tap(p: Phaser.Input.Pointer): void {
-    if (this.section !== "quests") return;
     const y = this.cameras.main.getWorldPoint(p.x, p.y).y;
-    const hit = this.rows.find(
+    const line = this.rows.find(
       (r) => y >= r.obj.y && y < r.obj.y + r.obj.height + LINE_GAP,
-    );
-    const line = hit?.line;
+    )?.line;
     if (!line) return;
-    if (line.yes) {
-      this.answer(true);
-      return;
+    if (line.yes) this.answer(true);
+    else if (line.no) this.answer(false);
+    else if (line.cancel) this.askCancel(line.cancel);
+    else if (line.pin) this.pin(line.pin);
+    else if (line.row) {
+      this.confirming = undefined;
+      this.selected = line.row;
+      this.toggleSelected();
     }
-    if (line.no) {
-      this.answer(false);
-      return;
-    }
-    if (line.cancel) {
-      this.askCancel(line.cancel);
-      return;
-    }
-    const at = this.entries.findIndex((e) => e.id === line.quest);
-    if (at < 0) return;
-    this.confirming = undefined;
-    this.selected = at;
-    this.toggleSelected();
   }
 
   /** Keep the top line in range; stop once the last line is on screen. */
@@ -274,18 +275,25 @@ export class JournalScene extends Phaser.Scene {
   }
 
   private draw(): void {
-    const hint =
-      this.section === "quests" && this.entries.length
-        ? "   Tap or Enter: open   X: cancel (Y or N to confirm)"
-        : "";
+    const rows = this.lines.some((l) => l.row);
+    const hint = !rows
+      ? ""
+      : this.section === "goals"
+        ? "   Tap or Enter: open   K: keep on screen"
+        : this.section === "quests"
+          ? "   Tap or Enter: open   X: cancel (Y or N to confirm)"
+          : "   Tap or Enter: open, and how to get a good";
     for (const r of this.rows) r.obj.destroy();
     this.rows = [];
     let y = BODY_TOP;
     for (let i = this.top; i < this.lines.length; i++) {
       const line = this.lines[i]!;
-      const obj = this.add.text(56, y, line.text, {
+      // The leading spaces become a left edge, so a long line wraps under itself.
+      const words = line.text.trimStart();
+      const indent = (line.text.length - words.length) * SPACE_W;
+      const obj = this.add.text(56 + indent, y, words, {
         ...TEXT.body,
-        wordWrap: { width: 848 },
+        wordWrap: { width: 848 - indent },
       });
       if (y + obj.height > BODY_BOTTOM && this.rows.length > 0) {
         obj.destroy();

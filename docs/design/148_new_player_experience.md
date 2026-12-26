@@ -152,3 +152,16 @@ It never handed anything in. Walking was by timed key holds, so snags may feel w
 | Watered and dry soil look alike; the gift icon on the clock says nothing; signposts cannot be read; the mailbox flag is up with no letters | 2 | R1, H1 |
 
 What worked: the art, the seed tip, farming by mouse, the shop and bin screens, "opens at 9:00 am", Hester's lines, the cat.
+
+- **G1 goals (built 2026-12-26).** Rules in `src/core/goals.ts`, data in
+  `src/content/goals.json`: seven chains (first days, fishing, mines, crafting, animals,
+  house, friends) and the ending. A goal starts and ends on named tests over the state
+  (`GOAL_TESTS`). The save's optional `goals` field holds the goals met, the pinned one and
+  the day each was first asked. A save without it counts as a farm under way and never sees
+  the first days. A goal the player leaves alone loses weight after three days, so the
+  hall's goals pass it. Hall goals come from the open bundles (`hallGoals`), with a warning
+  in the last 4 days for seeds and the last 7 for wild goods and fish, only when the bundle
+  cannot be filled without them. `src/core/goods.ts` says where every good comes from
+  (`whereFrom`) and what can be done about it today (`prospect`). Shown in the journal's
+  Goals section (K keeps one on screen), on the goal line (`src/scenes/goalline.ts`, Options:
+  Goal line), and as stars on the Map. Proof: `npm run sim:goals` and `tests/goals.test.ts`.

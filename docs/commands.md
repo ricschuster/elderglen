@@ -48,5 +48,7 @@ Node 22 and npm. Gates run in CI and a non-zero exit blocks a merge.
   know the Last Seat's list before the hall shows it. `SIM_SAVE=<file>` writes the
   save of the Last Seat day, and `SAVE_FILE=<file> node scripts/playtest/finish.mjs` (needs
   `npm run dev`) plays the ending from it in the real game.
+- `npm run sim:goals -- [persona] [seed] [maxDay]`: proof that a whole run always has a next
+  goal (note 148). Prints every change of the goal line; under a minute a run.
 - `npm run sim`: headless sim bot. `android:sync`, `android:apk`, `android:install`: the
   Capacitor app (ADR 0008).

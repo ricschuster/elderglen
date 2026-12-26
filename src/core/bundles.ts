@@ -141,6 +141,18 @@ function slotFor(def: BundleDef, base: string): BundleItem | undefined {
 
 const qualityRank = (q: Quality) => QUALITIES.indexOf(q);
 
+/** The slot of a bundle a stack may go in, its quality counted, or undefined if the bundle has no use for it. */
+export function slotTaking(
+  def: BundleDef,
+  stackId: string,
+): BundleItem | undefined {
+  const { base, quality } = splitQuality(stackId);
+  const slot = slotFor(def, base);
+  return slot && qualityRank(quality) >= qualityRank(slot.minQuality)
+    ? slot
+    : undefined;
+}
+
 /** The village hall: rooms of bundles, handed in one item at a time. */
 export class Hall {
   private given = new Map<string, Map<string, number>>();
