@@ -2,21 +2,22 @@ import type Phaser from "phaser";
 
 /**
  * The hall mark (note 148, ruling 6): a tiny village hall, gold roof and
- * pillars in a dark outline, in the top left corner of a slot. Counts sit
- * bottom right, so the two never meet.
+ * pale pillars on a dark badge, so it reads over any picture, in the top left
+ * corner of a slot. Counts sit bottom right, so the two never meet.
  */
 
 const KEY = "hall-mark";
-/** `o` the outline, `r` the roof, `w` the wall. */
+/** `o` the dark badge, `r` the roof, `w` the pillars. */
 const ROWS = [
-  "....o....",
-  "...oro...",
-  "..orrro..",
-  ".orrrrro.",
-  "ooooooooo",
-  ".owowowo.",
-  ".owowowo.",
-  "ooooooooo",
+  ".ooooooooo.",
+  "ooooorooooo",
+  "ooorrrrrooo",
+  "orrrrrrrrro",
+  "ooooooooooo",
+  "oowowowowoo",
+  "oowowowowoo",
+  "owwwwwwwwwo",
+  ".ooooooooo.",
 ];
 const INKS: Record<string, string> = {
   o: "#2b1a12",

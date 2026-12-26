@@ -151,10 +151,13 @@ export function initReading(farm: FarmScene): (now: number) => void {
       const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
       const under = at.y > here.y;
       const box = screen(at);
-      // People, animals and the pet stand a tile taller than their tile.
+      // Things stand a tile taller than their tile; a person has a name above that.
+      const tall = offer?.person ? 1.5 : 1;
       farm.hud.showPrompt(
         line,
-        under ? box : { ...box, y: box.y - box.h, h: box.h * 2 },
+        under
+          ? box
+          : { ...box, y: box.y - tall * box.h, h: box.h * (1 + tall) },
         under,
       );
     } else farm.hud.hidePrompt();

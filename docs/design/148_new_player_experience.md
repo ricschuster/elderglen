@@ -111,3 +111,14 @@ missed one waits. What is true already is skipped.
 ## State of the run
 
 Filled in as packages land.
+
+### R1 reading the world (branch wp/np-reading)
+
+- **Tips:** hover, a held finger, or on desktop the faced tile after standing still 0.9 s: crops (soil, pots, greenhouse),
+  fruit trees, tea bushes, machines, casks, tapped trees, chests. Rules in `src/core/croptip.ts`.
+- **Seed facts:** `seedFacts` (`src/core/seedfacts.ts`) in the shop line, the slot tips and the Guide. A late sowing says so
+  once a day and is never refused.
+- **Hall mark:** `hallWants` (`src/core/hallwants.ts`), shown once the hall has been stood in or something handed in.
+- **Prompt:** the words come from the same chain that runs Action (`actionTarget` in `src/core/interact.ts`,
+  `actionChoice` in the farm scene), after 0.25 s on one thing. Options, "Prompts", on by default. Touch says "Tap:",
+  "Hold:" or "Action:" by the scheme. Not shown to a guest, whose Action has its own smaller rules, nor for eating.

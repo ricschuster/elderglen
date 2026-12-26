@@ -3826,7 +3826,7 @@ export class FarmScene extends Phaser.Scene {
    * stands on. Undefined while nothing is to be said: a scene is on, the player
    * lies or walks out, or a guest (whose Action has its own, smaller rules).
    */
-  actionPrompt(): { words: string; tile: Vec } | undefined {
+  actionPrompt(): { words: string; tile: Vec; person?: boolean } | undefined {
     if (
       this.leaving ||
       this.marching ||
@@ -3847,7 +3847,10 @@ export class FarmScene extends Phaser.Scene {
     if (this.inBed && this.net) return { words: "Get up", tile };
     if (this.onBedHere()) return { words: "Go to bed", tile: this.hereTile() };
     const { words, at } = this.actionChoice();
-    return words ? { words, tile: at ?? tile } : undefined;
+    if (!words) return undefined;
+    const spot = at ?? tile;
+    const person = !!presentAt(this.villagers, spot.x, spot.y);
+    return { words, tile: spot, ...(person ? { person } : {}) };
   }
 
   /** Show what the Action rule decided: sounds, lines, screens and the scene-owned follow-ups. */
