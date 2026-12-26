@@ -115,7 +115,8 @@
         "kind": "enter",
         "map": "delta",
         "festival": "lamplight-evening",
-        "from": "21:00"
+        "from": "21:00",
+        "launch": true
       },
       "parts": [
         {

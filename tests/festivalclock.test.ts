@@ -8,6 +8,8 @@ import {
   inPlaceOn,
   paradeRunning,
   startParade,
+  DUSK_DRAWN,
+  drawnMinutes,
 } from "../src/core/festivalclock";
 import { enterFestival, FESTIVALS } from "../src/core/festivals";
 import { PARADE_START } from "../src/core/festivalroutes";
@@ -98,5 +100,34 @@ describe("the clock at a festival held in place (note 111, owner 2026-11-29)", (
   it("only the parade festival can be started", () => {
     const g = game("spring", 21, 13 * 60);
     expect(startParade(g).ok).toBe(false);
+  });
+});
+
+describe("Lamplight Evening's light (note 82, note 147 R4)", () => {
+  const at = (minutes: number) => {
+    const g = newGame();
+    g.day.clock.day =
+      SEASONS.indexOf("summer") * DAYS_PER_SEASON +
+      FESTIVALS.find((f) => f.id === "lamplight-evening")!.day;
+    g.day.clock.minutes = minutes;
+    return g;
+  };
+
+  it("is late dusk on the Beach's map from the moment the player is in, and the clock stays", () => {
+    const g = at(17 * 60 + 30);
+    expect(drawnMinutes(g, "delta")).toBe(17 * 60 + 30);
+    enterFestival(g);
+    expect(drawnMinutes(g, "delta")).toBe(DUSK_DRAWN);
+    expect(g.day.clock.minutes).toBe(17 * 60 + 30);
+    expect(drawnMinutes(g, "farm")).toBe(17 * 60 + 30);
+  });
+
+  it("never draws the evening lighter than the clock has it, nor any other day", () => {
+    const g = at(21 * 60 + 30);
+    enterFestival(g);
+    expect(drawnMinutes(g, "delta")).toBe(21 * 60 + 30);
+    g.day.clock.day += 1;
+    g.day.clock.minutes = 18 * 60;
+    expect(drawnMinutes(g, "delta")).toBe(18 * 60);
   });
 });

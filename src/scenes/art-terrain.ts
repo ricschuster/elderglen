@@ -83,6 +83,7 @@ import {
   marginSource,
   marginWoodTrees,
   PATH_END_ROWS,
+  roadExits,
   pickWoodTrees,
   WOOD_KIND_WEIGHTS,
   WOOD_MARGIN,
@@ -1857,6 +1858,40 @@ let flowerHeads: AmbientSources["flowers"] = [];
 /** The fall leaf litter stamps' keys (note 120 package 12); a fall only sheet. */
 const LITTER_KEYS = LITTER_STAMPS.map((f) => "ground-litter-fall-" + f);
 
+/** Over how many pixels a river's ice shelf thins out toward the sea. */
+const ICE_TAPER_PX = 64;
+
+/** How much of its width the ice keeps at a map pixel: none at the sea, all of it well up the river. */
+function iceShare(
+  sea: (tx: number, ty: number) => boolean,
+  ts: number,
+): (x: number, y: number) => number {
+  const reach = Math.ceil(ICE_TAPER_PX / ts);
+  const near = new Map<string, [number, number][]>();
+  return (x, y) => {
+    const tx = Math.floor(x / ts);
+    const ty = Math.floor(y / ts);
+    let cells = near.get(`${tx},${ty}`);
+    if (!cells) {
+      cells = [];
+      for (let cy = ty - reach; cy <= ty + reach; cy++)
+        for (let cx = tx - reach; cx <= tx + reach; cx++)
+          if (sea(cx, cy)) cells.push([cx * ts, cy * ts]);
+      near.set(`${tx},${ty}`, cells);
+    }
+    let best = ICE_TAPER_PX;
+    for (const [cx, cy] of cells)
+      best = Math.min(
+        best,
+        Math.hypot(
+          Math.max(cx - x, 0, x - (cx + ts - 1)),
+          Math.max(cy - y, 0, y - (cy + ts - 1)),
+        ),
+      );
+    return best / ICE_TAPER_PX;
+  };
+}
+
 /**
  * Winter pond ice (note 120 W5), baked over the water inside each pond's outline, after
  * the edge pieces: the shelf `pondIce` lays, in the winter water ramp's own steps (water
@@ -1882,9 +1917,11 @@ function paintPondIce(
     [ICE_CRACK]: at(14),
     [ICE_SPECK]: at(13),
   };
+  const share = coast && iceShare(coast.sea, 16);
   for (const shape of shapes) {
     const { x0, y0, w, h } = shape;
-    const ice = made?.get(shape) ?? pondIce(shape.inside, w, h, x0, y0, seed);
+    const ice =
+      made?.get(shape) ?? pondIce(shape.inside, w, h, x0, y0, seed, share);
     made?.set(shape, ice);
     const part = partOn(ctx, shape, coast);
     if (!part) continue;
@@ -2368,11 +2405,28 @@ function marginOf(env: MapArtEnv): Margin | undefined {
   return undefined;
 }
 
-/** Whether a border cell of a wild map is water, which runs on through the margin to its end. */
+/**
+ * Whether a border cell of a wild map runs on through the margin to its end: water, and the
+ * opening a road leaves by (`roadExits`).
+ */
 function runsOnOf(env: MapArtEnv): (x: number, y: number) => boolean {
   const ground = isWildGround(env.mapId) ? layerOf(env, "ground") : undefined;
+  if (!ground) return () => false;
+  const objects = layerOf(env, "objects");
+  const exits = roadExits(
+    env.width,
+    env.height,
+    (x, y) => {
+      const id = env.tile(x, y, objects);
+      return id === TILE.tree || id === TILE.wall;
+    },
+    (x, y) => {
+      const id = env.tile(x, y, ground);
+      return id === TILE.path || id === TILE.earth;
+    },
+  );
   return (x, y) =>
-    ground !== undefined && env.tile(x, y, ground) === TILE.water;
+    env.tile(x, y, ground) === TILE.water || exits.has(`${x},${y}`);
 }
 
 /**

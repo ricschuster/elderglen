@@ -438,7 +438,7 @@ own lamps burn. The fisher's boat, nets and pots are cleared off the shore for t
 stays clear.
 
 **Lantern floating:** buy a paper lantern at the stall, then stand on the launch
-line (the shore row y 51, x 68 to 79, 12 tiles, kept clear) and set it afloat. All
+line (the shore, x 67 to 79, y 51 and 52, every tile that faces the sea, kept clear) and set it afloat. All
 lanterns drift out together as the festival closes at 22:00. Once a year the
 launch gives a small friendship gain with every attendee and a keepsake lantern for
 the farm the first time. The price, the gain and the keepsake are open. Row y 50
@@ -460,11 +460,17 @@ People stand in small groups that look at something (`looks` in `festival-spots.
 | On the pier, children over the rail | Rushie; Fitch, Wren, Toby, Pim | (81,49); (80,50), (82,50), (80,52), (82,52) |
 | Apart, by the tide pools' bridge | Thalwen | (84,48) |
 
-From 21:00 Aurelle's song (`song-candle`, note 144) plays by itself once, on the festival's own stage.
+**Light:** the clock stands still from the moment the player is in (note 111, the owner's rule, unchanged), so whoever came at 17:30
+would stay in daylight. The Beach's map is therefore drawn as at 20:30, late dusk, with its lamps and floating lanterns lit, from the
+moment the player has joined, or darker if the clock is later. Only the picture: the clock on screen, the stall's hours and every other
+rule read the clock itself (`drawnMinutes` in `src/core/festivalclock.ts`). Claude's decision (2026-12-25), not yet seen by the owner.
+
+**Aurelle's song** (`song-candle`, note 144) starts once that evening after the player's own lantern launch, when the lantern has
+drifted off, each year and at any hour. If it has never been heard, it also starts by itself from 21:00. It plays on the festival's own
+stage, and everyone at the festival stays where they stand but for whoever is in the cast's way. Also Claude's decision.
 
 Hester leaves at 20:30 (decision 6). Open: the lantern's price, art and keepsake,
-the friendship numbers, the drifting animation, how the lanterns look at dusk on
-the dark Beach (the dusk tint is the festival's, not built), and whether the
+the friendship numbers, the drifting animation, and whether the
 lantern stall keepers should be the hat-makers (they are the Cake Day costume
 stall's too).
 
