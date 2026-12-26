@@ -281,10 +281,10 @@ import {
   isWayOut,
   isAlwaysDrawn,
   isEdgeExit,
-  isNearOutdoors,
   isWayService,
   tagMode,
   type TagMode,
+  SERVICE_NEAR,
   tagWanted,
   tileGap,
   type TileRect,
@@ -635,6 +635,8 @@ export class FarmScene extends Phaser.Scene {
     rect: TileRect;
     /** Always on, faded in near the player, or hidden (`core/nametags.ts`). */
     mode: TagMode;
+    /** How near, when not as near as an exit. */
+    near?: number;
   }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
   sprites: Phaser.GameObjects.Image[] = [];
@@ -4334,11 +4336,15 @@ export class FarmScene extends Phaser.Scene {
     const drawnHere = interior ? hasInteriorArt : hasGlimpseArt;
     // Out of doors an edge exit's tag shows near its path only (note 147), as on the farm.
     const nearEdges = glimpse || this.openAir;
+    // On the other maps out of doors every place's tag does, so none covers the people there (note 147 R2).
+    const nearAll = this.openAir && !isFarmMap(this.mapId);
     const tags: (LabelTag & {
       rect: TileRect;
       exit: boolean;
-      /** An exit at the map's edge, or a service whose tag shows only near it. */
+      /** An exit at the map's edge. */
       edge?: boolean;
+      /** How near its tag shows, when not as near as an exit's. */
+      near?: number;
       drawn: boolean;
       /** A door on a lot drawn as a building picture: the tag hides on any map. */
       pictured?: boolean;
@@ -4386,8 +4392,8 @@ export class FarmScene extends Phaser.Scene {
         y: s.y * ts,
         text,
         rect,
-        exit: isWayService(s.kind) || (this.openAir && isNearOutdoors(s.kind)),
-        edge: this.openAir && isNearOutdoors(s.kind),
+        exit: isWayService(s.kind),
+        near: SERVICE_NEAR,
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
@@ -4412,8 +4418,8 @@ export class FarmScene extends Phaser.Scene {
       const mode = group.every((g) => g.pictured)
         ? "hidden"
         : tagMode(
-            glimpse || (this.openAir && group.every((g) => g.edge)),
-            group.some((g) => g.exit),
+            glimpse || nearAll || (this.openAir && group.every((g) => g.edge)),
+            nearAll || group.some((g) => g.exit),
             group.every((g) => g.drawn),
           );
       const label = this.add
@@ -4434,6 +4440,7 @@ export class FarmScene extends Phaser.Scene {
         y: label.y,
         rect: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
         mode,
+        near: nearAll ? group[0]!.near : undefined,
       });
       return label;
     });
@@ -4476,7 +4483,7 @@ export class FarmScene extends Phaser.Scene {
     const feet = { x: this.pos.x / ts, y: this.pos.y / ts };
     for (const t of this.labelTags) {
       if (t.mode === "always") continue;
-      const want = tagWanted(t.mode, tileGap(feet, t.rect));
+      const want = tagWanted(t.mode, tileGap(feet, t.rect), t.near);
       const a = fadeAlpha(t.o.alpha, want, deltaMs);
       if (a !== t.o.alpha) t.o.setAlpha(a);
     }
