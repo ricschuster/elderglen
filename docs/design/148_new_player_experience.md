@@ -112,7 +112,7 @@ missed one waits. What is true already is skipped.
 
 Filled in as packages land.
 
-### Coordinator's state (2026-12-26, morning)
+### Coordinator's state (2026-12-26, morning, now history)
 
 - **Branches:** `feat/new-player-experience` in the main folder is the branch the packages are merged into; it goes to `main`
   by pull request. Packages are built in worktrees under `.claude/worktrees/` (`node_modules` is a symlink there, never
@@ -131,6 +131,26 @@ Filled in as packages land.
   `scripts/playtest/opening.mjs`. The title art is drawn (`wp/np-title-art`); the cart's is being drawn.
 - **Order after that:** a separate shape pass and an independent reviewer for the title and cart art; V1 the guide visits; H1 the hint box replaced and
   what the baseline finds; then balance, the three fresh players and later stages, all playtests, both tablets, the handoff.
+
+### Coordinator's state (2026-12-26, afternoon, after a power cut)
+
+- **Everything built is merged on `wp/np-front`** (worktree `.claude/worktrees/np-front`): G1, R1, F1, I1, the title and cart
+  art with its shape pass and review, V1, H1 and the balance fixes. No package branch is ahead of it. Nothing is pushed yet.
+- **Playtests that pass on it:** `front-door`, `opening`, `guides`, `touch`, `tap`, `controls`, `mouse`, `save`,
+  `restart-day`, `hearthwell`, `menu-fit`, `smoke`, `finish`. `play` (six days) was cut off and is being rerun.
+- **Simulations that pass:** `sim:goals` (no evening without a goal), `sim:finish -- newcomer 1-6 420` (all six finish).
+- **Left, in this order:** `play`; the fresh players, one browser at a time (this machine freezes with several); what they
+  find; `npm run check`; merge into `feat/new-player-experience`; pull request; both tablets; the handoff and priorities.
+
+#### How to run a fresh player
+
+Serve this worktree (`node node_modules/vite/bin/vite.js --port 5213 --strictPort`), then in the background
+`BASE_URL=http://localhost:5213/ node scripts/playtest/fresh.mjs serve <name>` (`TOUCH=1` for touch, `STAGE=<id>` for a
+later save). The agent gets a brief with these points: it is a newcomer who has never played a farming game; it ignores all
+project context and says so if it could not; it reads no file of the repository and runs only `fresh.mjs <name> <input>..` and
+Read on the picture that prints; it plays 4 or 5 days in about 130 commands like a person, not a tester. It reports first
+impressions; a timeline; when it first understood, planted, watered, slept, found the shop and the hall; every confusion with
+a cost of 1 to 5 and the picture number; its next goal and the long goal, and where it learned them; frustration overall.
 
 ### What the baseline player met (the game before this work, days 1 to 7)
 
