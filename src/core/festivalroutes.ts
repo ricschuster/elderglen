@@ -1,5 +1,6 @@
 import { dateOf } from "./calendar";
 import data from "../content/festival-spots.json";
+import { maps } from "../content/maps";
 import { festivalDayToday, festivalToday, type Festival } from "./festivals";
 import {
   parseTime,
@@ -47,17 +48,6 @@ export interface FestivalLayout {
   keepClear: readonly Tile[];
   holes: readonly Tile[];
   hunt?: SeedHunt;
-  /** Placeholder props drawn while the festival is on (note 82). */
-  props?: FestivalPropSet;
-}
-
-/** The long table, lantern posts and bonfire of a feast layout. Only the table blocks. */
-export interface FestivalPropSet {
-  /** Table: first x, last x, the row and an optional last row (a table 2 deep), all inclusive. */
-  table?: readonly [number, number, number, number?];
-  /** Lantern posts, drawn on the table ends; they never block. */
-  lanterns: readonly Tile[];
-  bonfire?: Tile;
 }
 
 /** The Seedswap hunt (Stardew's egg hunt): packet tiles by year parity. */
@@ -82,7 +72,6 @@ interface RawLayout {
   niches?: number[][];
   keepClear?: number[][];
   holes?: number[][];
-  props?: { table?: number[]; lanterns?: number[][]; bonfire?: number[] };
   hunt?: {
     seconds: number;
     win: number;
@@ -116,28 +105,6 @@ export const LAYOUTS: readonly FestivalLayout[] = Object.entries(
   niches: tiles(r.niches),
   keepClear: tiles(r.keepClear),
   holes: tiles(r.holes),
-  ...(r.props
-    ? {
-        props: {
-          ...(r.props.table
-            ? {
-                table: (r.props.table[3] === undefined
-                  ? [r.props.table[0]!, r.props.table[1]!, r.props.table[2]!]
-                  : [
-                      r.props.table[0]!,
-                      r.props.table[1]!,
-                      r.props.table[2]!,
-                      r.props.table[3],
-                    ]) as unknown as NonNullable<FestivalPropSet["table"]>,
-              }
-            : {}),
-          lanterns: tiles(r.props.lanterns),
-          ...(r.props.bonfire
-            ? { bonfire: [r.props.bonfire[0]!, r.props.bonfire[1]!] as const }
-            : {}),
-        },
-      }
-    : {}),
   ...(r.hunt
     ? {
         hunt: {
@@ -227,12 +194,12 @@ export const PARADE_LINE: readonly string[] = [
 /** The player marches at the tail, behind the last villager. */
 export const PARADE_TAIL = PARADE_LINE.length;
 
-/** The out lane west to the turn, across, and the back lane east (Hearthwell street). */
+/** The out lane west to the turn, across, and the back lane east: the two rows of the bridge's deck. */
 export const PARADE_PATH: readonly Tile[] = [
   [64, 61],
   [48, 61],
-  [48, 63],
-  [64, 63],
+  [48, 60],
+  [64, 60],
 ];
 
 /** The march starts at 14:00 (placeholder, note 82). */
@@ -267,9 +234,72 @@ export function paradeLapMinutes(index: number, stand: Tile): number {
   return steps[steps.length - 1]!.t;
 }
 
-interface Step {
+export interface Step {
   t: number;
   p: Tile;
+}
+
+/** The ground people cross to and from the line: the square, its green and the street's mouth. */
+const PARADE_GROUND = { x: 62, y: 54, w: 24, h: 24 };
+/** What a step onto a tile someone stands on costs, against 1 for a free one: people go round each other. */
+const STAND_COST = 4;
+/** A small price on a corner, so that a way runs straight where it can. */
+const TURN_COST = 0.01;
+const STEPS: readonly Tile[] = [
+  [-1, 0],
+  [0, -1],
+  [0, 1],
+  [1, 0],
+];
+const ways = new Map<string, readonly Tile[]>();
+
+/**
+ * The corners of the way from a tile on the square to the head or the end of the lanes, round what stands
+ * there on the day. Straight there when no way is open. The same for everyone in a session.
+ */
+function wayTo(stand: Tile, mouth: Tile): readonly Tile[] {
+  const id = `${stand}|${mouth}`;
+  const known = ways.get(id);
+  if (known) return known;
+  const layout = LAYOUTS.find((l) => l.key === "hat-parade")!;
+  const day = maps.getWith(layout.map, new Set([layout.hold!]));
+  const people = new Set(Object.values(layout.spots).map(String));
+  const { x: x0, y: y0, w, h } = PARADE_GROUND;
+  // A place is a tile and the way it was entered by, so that corners can cost a little.
+  type Place = { at: Tile; dir: number; cost: number; from?: Place };
+  const best = new Map<string, number>();
+  const open: Place[] = [{ at: stand, dir: -1, cost: 0 }];
+  let end: Place | undefined;
+  while (open.length > 0) {
+    let k = 0;
+    for (let i = 1; i < open.length; i++)
+      if (open[i]!.cost < open[k]!.cost) k = i;
+    const p = open.splice(k, 1)[0]!;
+    if (p.at[0] === mouth[0] && p.at[1] === mouth[1]) {
+      end = p;
+      break;
+    }
+    STEPS.forEach(([dx, dy], dir) => {
+      const at: Tile = [p.at[0] + dx, p.at[1] + dy];
+      if (at[0] < x0 || at[0] >= x0 + w || at[1] < y0 || at[1] >= y0 + h)
+        return;
+      if (day.isBlocked(at[0], at[1])) return;
+      const cost =
+        p.cost +
+        (people.has(String(at)) ? STAND_COST : 1) +
+        (p.dir !== -1 && p.dir !== dir ? TURN_COST : 0);
+      const key = `${at}|${dir}`;
+      if (cost >= (best.get(key) ?? Infinity)) return;
+      best.set(key, cost);
+      open.push({ at, dir, cost, from: p });
+    });
+  }
+  const way: Tile[] = [mouth];
+  for (let p = end; p?.from; p = p.from)
+    if (p.from.dir !== p.dir) way.unshift(p.from.at);
+  if (!end) way.unshift(stand);
+  ways.set(id, way);
+  return way;
 }
 
 /** The timed waypoints of marcher `index` for the lap that starts at `lapStart`. */
@@ -278,31 +308,31 @@ export function paradeSteps(
   index: number,
   lapStart: number,
 ): Step[] {
-  const arrive = lapStart + index * PARADE_STAGGER;
-  const depart = arrive - manhattan(stand, PARADE_PATH[0]!) * WALK_MIN_PER_TILE;
-  const steps: Step[] = [
-    { t: depart, p: stand },
-    { t: arrive, p: PARADE_PATH[0]! },
-  ];
-  for (let i = 1; i < PARADE_PATH.length; i++)
-    steps.push({
-      t:
-        steps[steps.length - 1]!.t +
-        manhattan(PARADE_PATH[i - 1]!, PARADE_PATH[i]!) * MARCH_MIN_PER_TILE,
-      p: PARADE_PATH[i]!,
-    });
-  steps.push({
-    t:
-      steps[steps.length - 1]!.t +
-      manhattan(PARADE_PATH[PARADE_PATH.length - 1]!, stand) *
-        WALK_MIN_PER_TILE,
-    p: stand,
-  });
+  const mouth = PARADE_PATH[0]!;
+  const last = PARADE_PATH[PARADE_PATH.length - 1]!;
+  const there = wayTo(stand, mouth);
+  const back = [...wayTo(stand, last)].reverse();
+  const steps: Step[] = [{ t: 0, p: there[0]! }];
+  const walk = (tiles: readonly Tile[], pace: number): void => {
+    for (const p of tiles) {
+      const from = steps[steps.length - 1]!;
+      steps.push({ t: from.t + manhattan(from.p, p) * pace, p });
+    }
+  };
+  walk(there.slice(1), WALK_MIN_PER_TILE);
+  // The walk in is timed back from the marcher's turn at the head of the lanes.
+  const late = lapStart + index * PARADE_STAGGER - steps[steps.length - 1]!.t;
+  for (const s of steps) s.t += late;
+  walk(PARADE_PATH.slice(1), MARCH_MIN_PER_TILE);
+  walk(back.slice(1), WALK_MIN_PER_TILE);
   return steps;
 }
 
-/** The tile on a timed path at a minute, or undefined outside it. */
-export function along(steps: readonly Step[], t: number): Tile | undefined {
+/** The place on a timed path at a minute, between tiles too, or undefined outside it. */
+export function alongExact(
+  steps: readonly Step[],
+  t: number,
+): Tile | undefined {
   const first = steps[0]!;
   const last = steps[steps.length - 1]!;
   if (t < first.t || t > last.t) return undefined;
@@ -311,13 +341,16 @@ export function along(steps: readonly Step[], t: number): Tile | undefined {
     const b = steps[i]!;
     if (t <= b.t) {
       const k = b.t === a.t ? 1 : (t - a.t) / (b.t - a.t);
-      return [
-        Math.round(a.p[0] + (b.p[0] - a.p[0]) * k),
-        Math.round(a.p[1] + (b.p[1] - a.p[1]) * k),
-      ];
+      return [a.p[0] + (b.p[0] - a.p[0]) * k, a.p[1] + (b.p[1] - a.p[1]) * k];
     }
   }
   return last.p;
+}
+
+/** The tile on a timed path at a minute, or undefined outside it. */
+export function along(steps: readonly Step[], t: number): Tile | undefined {
+  const at = alongExact(steps, t);
+  return at && [Math.round(at[0]), Math.round(at[1])];
 }
 
 /** Where a villager is during a festival, or undefined when their normal day applies. */
@@ -326,6 +359,9 @@ export interface FestivalWhere {
   x: number;
   y: number;
   state: "standing" | "marching" | "home";
+  /** A marcher's place between tiles. */
+  fx?: number;
+  fy?: number;
   look?: Look;
 }
 
@@ -335,6 +371,18 @@ export interface FestivalOpts {
   paradeJoinedAt?: number;
   /** The calendar year, for the even-year Hollow Eve layout. Defaults to year 1. */
   year?: number;
+}
+
+/** A person on their spot, looking the way the layout says. */
+function standing(layout: FestivalLayout, id: string, at: Tile): FestivalWhere {
+  const look = layout.looks[id];
+  return {
+    map: layout.map,
+    x: at[0],
+    y: at[1],
+    state: "standing",
+    ...(look ? { look } : {}),
+  };
 }
 
 /**
@@ -356,7 +404,7 @@ export function festivalWhere(
   const stay = layout.windows[v.id];
   if (stay) {
     if (t < stay[0] || t >= stay[1]) return undefined;
-    return { map: layout.map, x: stand[0], y: stand[1], state: "standing" };
+    return standing(layout, v.id, stand);
   }
   if (t < f.opens || t >= f.ends) return undefined;
   const leaves = LEAVES[v.id];
@@ -368,19 +416,19 @@ export function festivalWhere(
     const index = PARADE_LINE.indexOf(v.id);
     if (index >= 0)
       for (const lap of paradeLaps(opts.paradeJoinedAt)) {
-        const at = along(paradeSteps(stand, index, lap), t);
+        const at = alongExact(paradeSteps(stand, index, lap), t);
         if (at)
-          return { map: layout.map, x: at[0], y: at[1], state: "marching" };
+          return {
+            map: layout.map,
+            x: Math.round(at[0]),
+            y: Math.round(at[1]),
+            fx: at[0],
+            fy: at[1],
+            state: "marching",
+          };
       }
   }
-  const look = layout.looks[v.id];
-  return {
-    map: layout.map,
-    x: stand[0],
-    y: stand[1],
-    state: "standing",
-    ...(look ? { look } : {}),
-  };
+  return standing(layout, v.id, stand);
 }
 
 /**

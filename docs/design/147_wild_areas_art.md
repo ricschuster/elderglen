@@ -56,6 +56,7 @@ Valley will enjoy it.
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
+| A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) and M2 (Mountain, with E5's cliffs and stairs) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
@@ -341,7 +342,7 @@ Second pass, the same day:
 - **The hunt's packets** are the piece `seed-packet`, eight frames that rise and glint, drawn by `src/scenes/hunt-packets.ts` alone and
   with other players.
 - **Light on snow:** a pool is added to the night's colour. At 17:00 that is still bright, so the sum passed full light: a white disc
-  with a hard edge. Scenery pools are `soft` now: `softPoolTint` in `src/core/clock.ts` adds only what is missing to a warm cream.
+  with a hard edge. Scenery pools are `soft` now (reworked in A6c, below).
 - **Forage** spots follow the festival's layers in the morning too (`respawnAreaForage`), so none lies on the fair's ground.
 - **Ice cost:** entering the Forest on Frostday against winter 7, dev server: 3606 and 3081 ms against 3685 and 3077 for a first visit,
   346 and 367 against 383 and 336 for a second. No difference.
@@ -373,6 +374,23 @@ Second pass, the same day:
     kerb laps 4 px over the rock on each side.
   - It is flat, under every figure, with no footprint and no shadow. Where the two benches' feet differ, use the higher foot row.
 
+### A6c: Hearthwell's festivals and the hall's feast (2026-12-25)
+
+- **Pictures:** `scenery-hearthwell-seed.py` and the shape pass `scenery-a6c-shape-pass.py` (both frozen); sheet by
+  `scripts/art/mock_hearthwell_festivals.py`. A6a's and A6b's bunting, tubs, benches, fires and lanterns are used again.
+- **Placement:** W1's way, recorded in `scripts/maps/festivals-hearthwell.mjs`; `layoutRev` is unchanged. The `objects-` layers of
+  the five festivals are gone, and so is `ground-night-market-pier`: the planks are a flat piece and stay walkable.
+- **The old feast props are gone** (`props` in `festival-spots.json`, `festivalprops.ts`, `drawFeastProps`): they drew a table over the
+  inn and closed row 56. The collision layers do the blocking now.
+- **Light:** a tall piece's light can hang above its foot (`LIGHT_RISE` in `scenerymark.ts`).
+- **The hall** keeps its painted Long Table; the food and candles are pieces on it.
+- **People** stand in groups with `looks`, as W1 did (tables in note 82); no one stands in front of the food.
+- **Soft pools** are laid over the night's colour, not added to it (`SOFT_POOL`, `softPoolAlpha` in `src/core/clock.ts`), so they stay
+  warm on snow and where they overlap. This replaces W1's `softPoolTint`, for the Forest's festivals too.
+- **The feast evening in the hall** is lit by the tables, trees and the great hearth, under its swag `hall-mantel`. The violet around
+  it is the indoor night of note 131, the same every evening.
+- **Review images:** `art-source/build/review/wild/a6c-*.png`.
+
 ### R1: the Forest's independent review (2026-12-25)
 
 - **Verdict:** ship after fixes, 88 percent sure that a player coming from Stardew enjoys it. An old save made with `main`'s code loads
@@ -384,6 +402,22 @@ Second pass, the same day:
 - **Left:** bare cliff tops and the straight right end of the east ledge (102 to 119, 34 to 42); no light at night at the farmstead and
   the tower; the onion bank looks like a tidy crop field; 19 closed cells south of the log corridor look open (x 0 to 9, y 17 to 19);
   a birch half hides the milestone (72, 45); name tags cover heads.
+
+### R2: Hearthwell festivals' independent review (2026-12-25)
+
+- **Verdict:** ship after fixes, 85 percent. Pictures: `art-source/build/review/wild/rh-*.png`, after the fixes `a6d-*.png`.
+- **Fixed, the Hat Parade:** both lanes run over the bridge's deck (rows 60 and 61); people walk round the new pieces to and from
+  the line (a test checks every way, the player's too); everyone wears a hat; the clock runs on for a late player's extra lap, which
+  stopped half way with the input off; the green counts as the square, so whoever starts the march at Cuthbert's falls in at once.
+- **Fixed, all days:** whoever crossed an arch bridge was hidden behind the whole picture, not its near parapet alone, since the
+  sheet's cells grew (`ARCH_SIZE` in `art-village.ts`).
+- **Fixed, name tags:** on every map out of doors but the farm, the tag of a door, counter or board fades in only near it (4 tiles for
+  a service, `SERVICE_NEAR`).
+- **Fixed, the rest:** counters and the cake table close at 18:00; the costume stall says a line; Cake Day's text speaks of baking;
+  the Night Market's fire and river lanterns burn while the lamps do, none on the bank; Hattie stands before the inn, and at the
+  feast Fitch, Wren, Marl and Maren stand where they are seen.
+- **Left:** the market's keepers stand in their booths by day too, as they are part of the booths' pictures: an unstaffed booth needs
+  its own picture. Its lamps, fire and lanterns light at dusk, at about 16:00, an hour before it opens.
 
 ### R3: the Mountain's and the Quarry's independent review (2026-12-25)
 
