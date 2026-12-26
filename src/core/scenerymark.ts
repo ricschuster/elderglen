@@ -55,6 +55,23 @@ export function sceneryPlace(
   };
 }
 
+/** Whether a piece of scenery stands on a tile. */
+export const sceneryAt = (
+  marks: readonly SceneryMark[],
+  x: number,
+  y: number,
+): boolean =>
+  marks.some((m) => {
+    const foot = isSceneryName(m.art) ? sceneryFoot(m, m.art) : undefined;
+    return (
+      foot !== undefined &&
+      x >= foot.x &&
+      x < foot.x + foot.w &&
+      y >= foot.y &&
+      y < foot.y + foot.h
+    );
+  });
+
 /** What is wrong with a map's scenery: an unknown piece, or one the player could walk through. */
 export function sceneryProblems(
   marks: readonly SceneryMark[],
@@ -87,6 +104,7 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "cove-lantern": 3,
   "dock-lantern": 3,
   brazier: 3,
+  "brazier-lit": 3,
   "snow-lantern": 2,
 };
 
@@ -102,6 +120,6 @@ export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
     const radius = isSceneryName(m.art) ? SCENERY_LIGHTS[m.art] : undefined;
     return radius === undefined
       ? []
-      : [{ x: m.x, y: m.y, radius, onlyAtNight: true }];
+      : [{ x: m.x, y: m.y, radius, onlyAtNight: true, soft: true }];
   });
 }

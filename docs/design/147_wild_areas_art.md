@@ -50,12 +50,14 @@ Valley will enjoy it.
 | A2 | Sand, stone floor and surf sheets | built 2026-12-25, wired in by E4 |
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
 | E4 | Speed, the shore, stamps on sand and stone, roads, lanterns | built 2026-12-25 |
+| E5 | Cliffs that bend: slanted shoulders, round ends, broken ledges | built 2026-12-25 |
 | A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
-| A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, not yet on the map |
+| A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain) and M3 (Quarry) built 2026-12-25 |
+| W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain, with E5's cliffs and stairs) and M3 (Quarry) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -72,25 +74,25 @@ Up to three agents share this folder and branch, so:
 - commit only your own files by name (`git commit <paths>`), never `git add -A`, never stash, reset or switch branch;
 - another agent's half done change may be in the tree: report a failure outside your files, do not fix it.
 
-## Coordinator's state (2026-12-25, afternoon)
+## Coordinator's state (2026-12-25, evening)
 
-- **Running:** E4 (roads, burrow shadow, final speed numbers; its `wildroad.ts` and `art-*.ts` changes are not committed yet),
-  A6a (Seedswap Fair and Frostday art with the ice), and M2 (Mountain) in its own worktree
-  `.claude/worktrees/wild-mountain`, branch `feat/wild-mountain`, dev server port 5174. M1 is done, second pass included.
-  If a session ends, look at `git status` in both folders for unfinished files and give each package to a new agent.
-- **Later areas:** one worktree and branch each, so that every area gets its own pull request; merge `main` in after the
-  Forest is merged.
-- **Forest pictures:** `m1-fall`, `m1-winter` and `m1-night` show the first layout; retake them. Run the Seedswap Fair playtest
-  again on settled code (it failed twice with script errors while others edited, then passed).
-- **Before the Forest pull request:** E4 and A6a; then the ice and festival props wired into the renderer and `forest.json`;
-  speed measured again (first visit was 3.1 s, before the art 0.3 s); Hearthwell's festival days compared with `main` (their
-  collision layers are no longer drawn); an independent reviewer; the full suite, the build and the playtests.
-- **Next, in order:** A6b (Beach lamps, green, hedge maze); then the maps M2 on, F1 and R. `marsh-alder` (A5) is weak: redraw it or
-  leave it out of the delta map.
+- **Running:** E5 (natural cliff shapes, in the main folder, uncommitted `wildcliff` files and cliff pictures); M3 (Quarry) in
+  `.claude/worktrees/wild-quarry`, branch `feat/wild-quarry`, port 5174; W1 second pass in `.claude/worktrees/wild-festivals`, branch
+  `feat/wild-festivals`, port 5175 (villagers in groups, name tags off faces, packet picture, soft evening lights, forage on the fair,
+  both festival playtests). If a session ends, look at `git status` in each folder and give the package to a new agent.
+- **Branches:** `feat/wild-areas-art` (Forest) is the base; `feat/wild-mountain` holds M2 and was merged with it after E4;
+  `feat/wild-quarry` starts from `feat/wild-mountain`. Nothing is pushed. Merge `main` into each after the one before it merges.
+- **Before the Forest pull request:** E5 in; `feat/wild-festivals` merged in; retake `m1-fall`, `m1-winter`, `m1-night`; Hearthwell's
+  festival days compared with `main` (their collision layers are no longer drawn); an independent reviewer; the full suite, the
+  build and the playtests (forest, smoke, farmstead, seedswap-fair, frostday), one browser at a time.
+- **Before the Mountain pull request:** merge the Forest branch in again (E5's cliffs), look at it in the game, new pictures.
+- **New package A6c:** Hearthwell's own festivals (hat parade, cake day, midwinter feast, night market with its pier) and the hall's
+  midwinter feast still have placeholder tiles in their `objects-*` layers: draw and place them, W1's way.
+- **Next, in order:** A6c; the maps M4 (delta with the Beach), M5 (cove), M6 (Secret Woods), M7 (green and both mazes, with the hedge
+  pass), one worktree, branch and pull request each; F1; R. `marsh-alder` (A5) is weak: redraw it or leave it out of the delta map.
 - **For M6 (Secret Woods map):** the spirit's stone stays at the map's marker (24, 13); the (9, 15) of note 73 is the older plan.
-  The engine still needs the sun shafts and the `glowcaps` and `spirit-stone` swaps (A3b entry).
-- **To fix on the way:** small winter bushes, ferns and the bramble vanish or look messy on snow; the shadow strip west of the
-  farmstead burrow; long cliffs read as bands, so bend them; the Frostday ice is still stamped.
+  The engine still needs the sun shafts, and `glowcaps` now swap at lamp time (E4): check that it suits (A3b entry).
+- **Known weak spots:** the Forest's first visit is 2.2 s on the desktop, no tablet timed; dark specks at the delta's river mouth.
 
 ## Built
 
@@ -251,7 +253,15 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   tops hide it). A water zone must hold a place to cast from. Two walls with two or three closed rows between them read as a
   terraced mountainside.
 - **Review images:** `art-source/build/review/wild/m2-*.png`.
-- **Left:** steps in stone for a way up a cliff would be a good new picture.
+- **Second pass (E5's cliffs and stairs):** `scripts/maps/reshape-mountain-2.mjs`, same revision, as nobody has played the layout. Stone
+  stairs where a road climbs a ledge: brown and tall at (20, 32) up to the lake, grey and tall at (63, 31) up to the mine, brown and
+  short at (23, 57) on the lower shelf, each in a gap of 3 tiles. The benches beside them reach the stairs and step by one or two rows;
+  the two lower shelves in the west are one ledge now. Above the mine stair the road is bare stone. Ten pit lanterns stand along the
+  roads, at the forge, the footbridge and the stairs. Heather, shrubs and grass tufts on the bare tops.
+- **Tags:** a name tag of a place out of view no longer slides in at the screen's edge (every map), and the broken bridge has one tag,
+  shown near it only.
+- **Grey rock** on the Mountain starts at x 58 for the lower benches, so the mine stair stands between grey ends.
+- **Review images of the second pass:** `art-source/build/review/wild/m2b-*.png`.
 
 ### A6a: the Forest's festivals (2026-12-25)
 
@@ -319,3 +329,68 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   tree marker is drawn as a birch. A round patch of grass under about 5 tiles wide reads as an egg in winter: lay it along a wall.
 - **Review images:** `art-source/build/review/wild/m3-*.png`.
 - **Left:** a stone stair for the ways between the benches, as on the Mountain.
+
+### W1: the Forest's festivals and the frozen lake in the game (2026-12-25)
+
+- **Scenery:** `scenery` markers on `markers-seedswap-fair` and `markers-frostday`, their cells in the festivals' collision layers. They
+  show with the layer. `scripts/maps/festivals-forest.mjs` is the record; it checks spots, starts, packets, the sides of the holes and
+  the ways to them. The `objects-` layers with the wall tiles are gone. `layoutRev` stays 2.
+- **The fair's undergrowth** (ferns, foxgloves, dock) moved to `quiet-seedswap-fair`, so it does not hide packets.
+- **Ice:** the property `surface: ice` on a `ground-` layer. `src/core/lakeice.ts` has the rule, `src/scenes/lake-ice.ts` paints it over the
+  lake's outline in `wildWater`. The kept ground pictures go by the layers shown, so the lake is water again the next day. No
+  glints on the ice.
+- **Moving pieces:** a lit picture's own frames play now, for any piece with frames, and pieces of a kind are out of step.
+- **For the green, the hedge and the Beach:** put markers on the festival's layer and close their cells. `drawFestivalProps` paints no
+  squares on a map that has scenery, so give every sight and stall its piece in one go. A service under a piece has no name tag.
+- **Review images:** `art-source/build/review/wild/w1-*.png`.
+
+Second pass, the same day:
+
+- **People** stand in small groups that look at something: `looks` beside `spots` in `festival-spots.json` (tables in note 82).
+- **Name tags** in a crowd show within 2 tiles of the player only, at every festival (`CROWD_NEAR` in `src/core/labels.ts`).
+- **The hunt's packets** are the piece `seed-packet`, eight frames that rise and glint, drawn by `src/scenes/hunt-packets.ts` alone and
+  with other players.
+- **Light on snow:** a pool is added to the night's colour. At 17:00 that is still bright, so the sum passed full light: a white disc
+  with a hard edge. Scenery pools are `soft` now: `softPoolTint` in `src/core/clock.ts` adds only what is missing to a warm cream.
+- **Forage** spots follow the festival's layers in the morning too (`respawnAreaForage`), so none lies on the fair's ground.
+- **Ice cost:** entering the Forest on Frostday against winter 7, dev server: 3606 and 3081 ms against 3685 and 3077 for a first visit,
+  346 and 367 against 383 and 336 for a second. No difference.
+- **Play-through:** `scripts/playtest/forest-festivals.mjs` wins the hunt and lands a fish that counts at a hole.
+- **Left:** the lamps the player places make the same white disc on snow at dusk, the village included. They are approved (note 129), so
+  they are unchanged; the pair is `w1b-village-lamp-before-after.png`. An ice hole takes only a short tap of the cast, since it is the next
+  tile (the open cast distance question in note 82).
+
+### E5: cliffs that bend (2026-12-25)
+
+- **Shape:** `src/core/cliffshape.ts` works out the foot, the rim and the back edge of a cliff for every pixel column and lays strips
+  of A1's pieces along them. A step of one to three rows is a slanted shoulder, often with a rib of rock; a larger step keeps its
+  corner pieces. Outer ends are round, sides, rims and feet wander a little, and a tall wall's rim comes down to a low bench beside it.
+  Cells, collision and map files are unchanged. Rock stands at most 6 px over an open cell at a foot; stones lie in the pockets.
+- **Ledges** are pieces of their own (`ledge-a` to `-d`, `-l`, `-r`) that start, stop and slant; the tall faces lost theirs. Also new:
+  `scree-a` to `-c` and rounder `back-l`, `back-r`. Made once by `art-source/cliffs/wildcliff-soft.py`.
+- **Straight on purpose:** a column under a stream or behind a building picture. On a map with side margins a cliff ends at the
+  map's side edge; on the others the rock runs on.
+- **Drawing:** strips are copied as pixels (`src/core/pixelblocks.ts`); a canvas call for each was twice as slow.
+- **Speed of the cliff pass** (desktop, dev server, old to new): Forest first visit 14 to 25 ms, again about the same (8 to 15);
+  Mountain first 18 to 45 ms, again 12 to 17 becomes 16 to 26. Most of the first visit is reading the pieces and cold code.
+- **For map makers:** steps of one to three rows, at least three columns apart, look best. Steps of four or more keep a hard corner.
+- **Review images:** `art-source/build/review/wild/e5-*.png` (old above or left, new below or right).
+- **Stairs:** `stairs-2-` and `stairs-3-`, each `low`, `short` and `tall`, in grey, and `stairs-brown-*` the same for brown cliffs; all
+  seasons, from `scenery-stairs-seed.py`. The Mountain has three (M2). To place one:
+  - The gap between the benches is 2 or 3 open tiles wide and as deep as the face beside it: 2 rows for `low` (a bench 2 or 3 rows
+    deep), 3 for `short` (4 or 5 deep), 5 for `tall` (6 or more). In a wider gap the stair stands free and looks lost.
+  - Mark the gap's lowest row, on the middle tile, for 2 tiles on the left one. Keep every tile of the way open in `collision`; the
+    kerb laps 4 px over the rock on each side.
+  - It is flat, under every figure, with no footprint and no shadow. Where the two benches' feet differ, use the higher foot row.
+
+### R1: the Forest's independent review (2026-12-25)
+
+- **Verdict:** ship after fixes, 88 percent sure that a player coming from Stardew enjoys it. An old save made with `main`'s code loads
+  without trouble. Pictures: `art-source/build/review/wild/rf-*.png`.
+- **Fixed:** stones, weeds, twigs, stumps and logs draw their season's pictures on every wild map (`clutterDrawn` in
+  `src/scenes/farm-draw.ts`), no longer on the farms alone; the tag of an exit at a map's edge shows only near it on every outdoor map;
+  meadow rims wander on wild maps, so none ends in a square corner; the scenery log at (100, 45) that looked like the Secret Woods log
+  is gone; the grass strip by the jetty is two cells wide, so its edge curves.
+- **Left:** bare cliff tops and the straight right end of the east ledge (102 to 119, 34 to 42); no light at night at the farmstead and
+  the tower; the onion bank looks like a tidy crop field; 19 closed cells south of the log corridor look open (x 0 to 9, y 17 to 19);
+  a birch half hides the milestone (72, 45); name tags cover heads.

@@ -39,7 +39,16 @@
     "wildcliff-winter-mark-a",
     "wildcliff-winter-mark-b",
     "wildcliff-winter-mark-c",
-    "wildcliff-winter-mark-d"
+    "wildcliff-winter-mark-d",
+    "wildcliff-winter-ledge-a",
+    "wildcliff-winter-ledge-b",
+    "wildcliff-winter-ledge-c",
+    "wildcliff-winter-ledge-d",
+    "wildcliff-winter-ledge-l",
+    "wildcliff-winter-ledge-r",
+    "wildcliff-winter-scree-a",
+    "wildcliff-winter-scree-b",
+    "wildcliff-winter-scree-c"
   ],
   "anchors": {
     "wildcliff-winter-top-1": [8, 15],
@@ -80,6 +89,15 @@
     "wildcliff-winter-mark-a": [8, 15],
     "wildcliff-winter-mark-b": [8, 15],
     "wildcliff-winter-mark-c": [8, 15],
-    "wildcliff-winter-mark-d": [8, 15]
+    "wildcliff-winter-mark-d": [8, 15],
+    "wildcliff-winter-ledge-a": [8, 15],
+    "wildcliff-winter-ledge-b": [8, 15],
+    "wildcliff-winter-ledge-c": [8, 15],
+    "wildcliff-winter-ledge-d": [8, 15],
+    "wildcliff-winter-ledge-l": [8, 15],
+    "wildcliff-winter-ledge-r": [8, 15],
+    "wildcliff-winter-scree-a": [8, 15],
+    "wildcliff-winter-scree-b": [8, 15],
+    "wildcliff-winter-scree-c": [8, 15]
   }
 }

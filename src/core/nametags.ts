@@ -46,6 +46,12 @@ const WAY_SERVICES = new Set(["festival", "festival-leave"]);
 
 export const isWayService = (kind: string): boolean => WAY_SERVICES.has(kind);
 
+/** Services out of doors whose picture tells what they are: the tag shows only near them (note 147). */
+const NEAR_OUTDOORS = new Set(["quarry-bridge"]);
+
+export const isNearOutdoors = (kind: string): boolean =>
+  NEAR_OUTDOORS.has(kind);
+
 /**
  * The objects drawn with the new glimpse art, whose tags hide under it: doors by exit
  * id, counters by service kind. A later step that draws new art for an object adds it

@@ -39,7 +39,16 @@
     "wildcliff-fall-mark-a",
     "wildcliff-fall-mark-b",
     "wildcliff-fall-mark-c",
-    "wildcliff-fall-mark-d"
+    "wildcliff-fall-mark-d",
+    "wildcliff-fall-ledge-a",
+    "wildcliff-fall-ledge-b",
+    "wildcliff-fall-ledge-c",
+    "wildcliff-fall-ledge-d",
+    "wildcliff-fall-ledge-l",
+    "wildcliff-fall-ledge-r",
+    "wildcliff-fall-scree-a",
+    "wildcliff-fall-scree-b",
+    "wildcliff-fall-scree-c"
   ],
   "anchors": {
     "wildcliff-fall-top-1": [8, 15],
@@ -80,6 +89,15 @@
     "wildcliff-fall-mark-a": [8, 15],
     "wildcliff-fall-mark-b": [8, 15],
     "wildcliff-fall-mark-c": [8, 15],
-    "wildcliff-fall-mark-d": [8, 15]
+    "wildcliff-fall-mark-d": [8, 15],
+    "wildcliff-fall-ledge-a": [8, 15],
+    "wildcliff-fall-ledge-b": [8, 15],
+    "wildcliff-fall-ledge-c": [8, 15],
+    "wildcliff-fall-ledge-d": [8, 15],
+    "wildcliff-fall-ledge-l": [8, 15],
+    "wildcliff-fall-ledge-r": [8, 15],
+    "wildcliff-fall-scree-a": [8, 15],
+    "wildcliff-fall-scree-b": [8, 15],
+    "wildcliff-fall-scree-c": [8, 15]
   }
 }

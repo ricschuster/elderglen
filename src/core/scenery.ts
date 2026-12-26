@@ -37,6 +37,10 @@ import type { Season } from "./calendar";
  * - `*-lit` is the same lamp burning. The ferry's names are its two states; both lie in water.
  * - `glint-stones` marks the cove's treasure; the chest itself is the game's own chest picture.
  * - `ivy-*` hangs on a cliff's face: mark the face's row its tips should reach.
+ * - `stairs-<2|3>-<low|short|tall>` (grey) and `stairs-brown-*` climb a cliff through a gap 2 or 3 tiles
+ *   wide, 2, 3 or 5 rows high like the cliff faces of those names. Mark the lowest row of the gap, on
+ *   the middle tile or left of the middle. Every tile of the way stays open; the kerb laps 4 px over the
+ *   rock on each side. It is flat: whoever climbs is in front of it.
  *
  * The Secret Woods (package A3b):
  * - `root-arch` is walked under: mark the left tile of a way two tiles wide, and close the two tiles
@@ -73,6 +77,7 @@ import type { Season } from "./calendar";
  *   and two to the right, where its posts stand. The way between is three tiles wide.
  * - `rope-rail` is two tiles long and repeats to the east; `rope-rail-end` is the last stake.
  * - `ice-hole-*` lies on the ice of one tile; the map closes that tile itself.
+ * - `seed-packet` is the seed hunt's, drawn by the hunt and not from a marker.
  * - `brazier-lit` has four frames; it and `snow-lantern-lit` stand in the place of the unlit piece.
  *
  * The Harvest Showing, Hollow Eve and Lamplight Evening (package A6b), on the festivals' own layers:
@@ -627,6 +632,84 @@ const PIECES = {
     footprint: [1, 1],
     shadow: 10,
   },
+  "stairs-2-low": {
+    size: [40, 36],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    offset: [8, 0],
+  },
+  "stairs-2-short": {
+    size: [40, 52],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    offset: [8, 0],
+  },
+  "stairs-2-tall": {
+    size: [40, 84],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    offset: [8, 0],
+  },
+  "stairs-3-low": {
+    size: [56, 36],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "stairs-3-short": {
+    size: [56, 52],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "stairs-3-tall": {
+    size: [56, 84],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "stairs-brown-2-low": {
+    size: [40, 36],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    offset: [8, 0],
+  },
+  "stairs-brown-2-short": {
+    size: [40, 52],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    offset: [8, 0],
+  },
+  "stairs-brown-2-tall": {
+    size: [40, 84],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    offset: [8, 0],
+  },
+  "stairs-brown-3-low": {
+    size: [56, 36],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "stairs-brown-3-short": {
+    size: [56, 52],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "stairs-brown-3-tall": {
+    size: [56, 84],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
   ladder: {
     size: [20, 60],
     footprint: null,
@@ -1104,6 +1187,13 @@ const PIECES = {
     shadow: 0,
     seasons: ["spring", "summer"],
     standIn: "reeds-c",
+  },
+  "seed-packet": {
+    size: [14, 18],
+    footprint: null,
+    shadow: 10,
+    frames: 8,
+    seasons: ["spring"],
   },
   "seed-stall": {
     size: [76, 66],

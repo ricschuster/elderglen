@@ -49,7 +49,11 @@
     "scenery-fall-bonfire-lit-0",
     "scenery-fall-bonfire-lit-1",
     "scenery-fall-bonfire-lit-2",
-    "scenery-fall-bonfire-lit-3"
+    "scenery-fall-bonfire-lit-3",
+    "scenery-fall-stairs-2-tall",
+    "scenery-fall-stairs-3-tall",
+    "scenery-fall-stairs-brown-2-tall",
+    "scenery-fall-stairs-brown-3-tall"
   ],
   "anchors": {
     "scenery-fall-giant-oak": [56, 127],
@@ -100,6 +104,10 @@
     "scenery-fall-bonfire-lit-0": [56, 127],
     "scenery-fall-bonfire-lit-1": [56, 127],
     "scenery-fall-bonfire-lit-2": [56, 127],
-    "scenery-fall-bonfire-lit-3": [56, 127]
+    "scenery-fall-bonfire-lit-3": [56, 127],
+    "scenery-fall-stairs-2-tall": [56, 127],
+    "scenery-fall-stairs-3-tall": [56, 127],
+    "scenery-fall-stairs-brown-2-tall": [56, 127],
+    "scenery-fall-stairs-brown-3-tall": [56, 127]
   }
 }

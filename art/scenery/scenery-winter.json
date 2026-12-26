@@ -103,7 +103,15 @@
     "scenery-winter-fish-scale",
     "scenery-winter-snowman-a",
     "scenery-winter-snowman-b",
-    "scenery-winter-ice-carving"
+    "scenery-winter-ice-carving",
+    "scenery-winter-stairs-2-low",
+    "scenery-winter-stairs-2-short",
+    "scenery-winter-stairs-3-low",
+    "scenery-winter-stairs-3-short",
+    "scenery-winter-stairs-brown-2-low",
+    "scenery-winter-stairs-brown-2-short",
+    "scenery-winter-stairs-brown-3-low",
+    "scenery-winter-stairs-brown-3-short"
   ],
   "anchors": {
     "scenery-winter-bush-a": [32, 63],
@@ -208,6 +216,14 @@
     "scenery-winter-fish-scale": [32, 63],
     "scenery-winter-snowman-a": [32, 63],
     "scenery-winter-snowman-b": [32, 63],
-    "scenery-winter-ice-carving": [32, 63]
+    "scenery-winter-ice-carving": [32, 63],
+    "scenery-winter-stairs-2-low": [32, 63],
+    "scenery-winter-stairs-2-short": [32, 63],
+    "scenery-winter-stairs-3-low": [32, 63],
+    "scenery-winter-stairs-3-short": [32, 63],
+    "scenery-winter-stairs-brown-2-low": [32, 63],
+    "scenery-winter-stairs-brown-2-short": [32, 63],
+    "scenery-winter-stairs-brown-3-low": [32, 63],
+    "scenery-winter-stairs-brown-3-short": [32, 63]
   }
 }

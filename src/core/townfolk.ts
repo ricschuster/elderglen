@@ -11,7 +11,7 @@ import {
   spouseLine,
   villagerForDay,
 } from "./spouse";
-import { villagerNow, type FestivalOpts } from "./festivalroutes";
+import { villagerNow, type FestivalOpts, type Look } from "./festivalroutes";
 import { walkingAt } from "./walkers";
 import { Friendship, isBirthday, type Taste } from "./friendship";
 import type { GameState } from "./save";
@@ -50,6 +50,8 @@ export interface Present {
   lying?: boolean;
   /** -1 left, 1 right, 0 unknown, while walking. */
   facing?: number;
+  /** The way someone at a festival looks where they stand (note 147 W1). */
+  look?: Look;
   /** The next tile on the way, while walking. */
   ahead?: { x: number; y: number };
 }
@@ -88,6 +90,7 @@ export function villagersOn(
         y: n.festival.y,
         placeholder: false,
         ...(n.festival.state === "marching" ? { marching: true } : {}),
+        ...(n.festival.look ? { look: n.festival.look } : {}),
       });
       continue;
     }
