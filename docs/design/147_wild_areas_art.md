@@ -59,7 +59,7 @@ Valley will enjoy it.
 | A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain) and M3 (Quarry), both with E5's cliffs and stairs, built 2026-12-25 |
-| F1 | Woodland farm's buildings | |
+| F1 | Woodland farm: the real cottage, the cave's rock face, roads, trees in groups | built 2026-12-25 |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
 A reshaped map must also mind: villager walks (note 80), heart event stages, festival layers, forage regions, the wild pond and
@@ -446,3 +446,25 @@ Second pass, the same day:
 - **Left:** brown rock meets grey in an upright seam at x 58, rows 26 to 31; square grass corners by the shore in winter, near (37 to 39,
   24) and (20, 17); hard upright rock ends in the Quarry at (57, 33 to 36) and (6, 35); its moss stays green on snow; its middle floor is
   a little empty.
+
+### F1: the Woodland farm (2026-12-25)
+
+- **Found:** the barn, coop, greenhouse, silo, stable, cabins, bin and mailbox drew already. Still placeholder were the farmhouse, a
+  building left in the south east from before the hall and sawmill moved to Hearthwell (no door led anywhere), and the cave and the
+  Forest road, two black tiles at the top edge.
+- **The real cottage (Claude's decision):** the home looks the same on both farms and grows with its upgrades. It needs 11 by 4
+  closed tiles where the old house had 6 by 4, so 20 tiles closed, four of them soil, which came back at the field's edge. One
+  row behind the roof stays open; the Standard farm has two, but here the map ends.
+- **Stumps:** six large ones as before; (1, 1) is now at (2, 16) and (11, 3) at (25, 6).
+- **Old saves** (`src/core/relayoutfarm.ts`, called by `relayout.ts`; places in `src/content/relayout-farm.json`): `layoutRev` works on
+  farm maps now, saved as `farmLayoutRev`. A farm is not rebuilt. Only what stands on closed ground moves, to the nearest free
+  tile that can be walked to: chests, machines, placed pieces, sprinklers, trees, bushes, crops, grass, goods, coop, barn, stable,
+  greenhouse, cabins, ponds, the horse and the player. A crop with no soil left comes back as its seed, or as the crop if ripe.
+  The two stumps keep their state. Wild rocks, weeds and twigs there are gone. The Standard farm has no revision, so nothing runs.
+- **Cave:** the Standard farm's cliff pieces on the border row; the part above the map's edge is a picture of its own (`art-cliff.ts`).
+- **Map:** `scripts/maps/reshape-woodland-farm.mjs`. Roads to the Forest, the cave, Hearthwell and the Beach; the same 46 trees in
+  groups of oak, birch and pine (a new game only); bushes and ferns on tiles that blocked before. New road tiles are not on the
+  `paths` layer, so a tree may still be planted there.
+- **Review images:** `art-source/build/review/wild/f1-*.png`.
+- **Left:** the long road between the fields is straight, as soil lies on both sides; the Beach road's last stretch runs under
+  the border's crowns; the farm has no shrine and no spouse's corner, which the Standard farm has.
