@@ -98,6 +98,17 @@ _Considered:_ a war of lamps, a long watch with no battles; a war the player fig
 the player only hears of (Stardew, from memory, unchecked). For the enemy: only people who listened to the whispers; empty
 armour.
 
+### Ring 3 brings the alliance back, not the end of the war (owner, 2026-12-26)
+
+- **The game does not end the war.** If it did, the game would be over. There is no final victory, and Surt is not beaten.
+- **The main thrust of ring 3 is that the alliance comes back.** The player helps the peoples take up their shares again, so
+  that Highsill no longer stands alone.
+- The road the player reopened is what lets help reach Highsill. Who brings what, and in which order, is for the ring 3
+  design.
+
+_Considered:_ the alliance returns and drives the army off; a midwinter truce; Surt beaten for good; a war that stays in the
+distance and is never resolved (Stardew, from memory, unchecked), which is partly what was chosen.
+
 ### Aldreth and the old line (owner, 2026-12-26)
 
 - **The line never ended, it went back on the road.** Queen Edony's family stayed in Highsill and kept the kitchens lit. In
@@ -170,8 +181,8 @@ unchecked).
 ## Open
 
 1. Vesperine: her look and nature. Her Keeping wants to stay; whether she does herself is not said yet.
-2. The war: which monsters besides orcs, whether anyone we know is lost, and how it ends.
-3. How Aldreth telling Highsill about the valley plays into the ending.
+2. The war: which monsters besides orcs, and whether anyone we know is lost.
+3. The big moment of ring 3, when the alliance is back, and what Aldreth telling Highsill about the valley does for it.
 4. Who wrote the warning in the guest book. An idea, not settled: Dickon Carter, who has two mules before the gap and one after.
 5. The four Keepings: their heads and their looks.
 
@@ -189,5 +200,6 @@ For the session that owns notes 09, 144 and 148 and the game text.
 - Note 09, "Kestrey and the rings", last bullet: why the name stood in the guest book is settled here.
 - Note 09, "Elves" and "Open questions": the elf "houses" are now four Keepings, settled here. Say Keeping, not house, for the elves.
 - Note 09, "The dark lord", off limits list: remove "orcs" (owner, 2026-12-26).
+- Note 09, "Open questions" and issue #5: ring 3 is about the alliance coming back, and the war does not end.
 - Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
