@@ -55,6 +55,7 @@ Valley will enjoy it.
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
+| A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
@@ -314,3 +315,16 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   squares on a map that has scenery, so give every sight and stall its piece in one go. A service under a piece has no name tag.
 - **Review images:** `art-source/build/review/wild/w1-*.png`.
 - **Left:** the hunt's packets are still yellow squares.
+
+### A6c: Hearthwell's festivals and the hall's feast (2026-12-25)
+
+- **Pictures:** `scenery-hearthwell-seed.py` and the shape pass `scenery-a6c-shape-pass.py` (both frozen); sheet by
+  `scripts/art/mock_hearthwell_festivals.py`. A6a's and A6b's bunting, tubs, benches, fires and lanterns are used again.
+- **Placement:** W1's way, recorded in `scripts/maps/festivals-hearthwell.mjs`; `layoutRev` is unchanged. The `objects-` layers of
+  the five festivals are gone, and so is `ground-night-market-pier`: the planks are a flat piece and stay walkable.
+- **The old feast props are gone** (`props` in `festival-spots.json`, `festivalprops.ts`, `drawFeastProps`): they drew a table over the
+  inn and closed row 56. The collision layers do the blocking now.
+- **Light:** a tall piece's light can hang above its foot (`LIGHT_RISE` in `scenerymark.ts`).
+- **The hall** keeps its painted Long Table; the food and candles are pieces on it.
+- **Left:** villagers on both sides hide much of the square's feast table, and their name tags cover more; the spots did not move.
+- **Review images:** `art-source/build/review/wild/a6c-*.png`.
