@@ -70,8 +70,8 @@ def hat_counter():
         hat(pic, x, 45 - up, k, r, b)
     fair.awning(pic, 8, 37, 1, 12, 6, [("root", 3), ("cream", 3)], 6)
     rect(pic, 8, 1, 30, 1, c("root", 0))
-    for k, (x, r) in enumerate(((11, "cloth"), (15, "gold"), (28, "azure"), (32, "crop"))):
-        ribbon(pic, x, 18, 9 + (k * 5) % 4, r, 1.0, k)
+    for k, (x, r) in enumerate(((11, "cloth"), (33, "azure"))):   # clear of the keepers' faces
+        ribbon(pic, x, 18, 8 + 2 * k, r, 1.0, k)
     over(pic, grid("..YYYY..\n..YyyY..\n..rrrr..\n.YYyyyo.\nYYyyyyoo\n.oooooo.", {**G, "o": ("gold", 1), "r": ("cloth", 3)}), 19, 54)
     return pic
 
@@ -711,6 +711,8 @@ def garland():
             if h2(x, dy, 6) > (0.62 if abs(dy) == 3 else 0.1):
                 s = 4 - (dy + 3) // 2 + (h2(x // 2, dy, 3) > 0.72)
                 dot(pic, x, y + dy, c("needle", max(0, min(5, s + 1))))
+        low = np.nonzero(pic[:, x])[0][-1]                 # a dark edge under it, off the grey stone
+        pic[low, x] = c("needle", 0)
         if x % 9 == 4:
             dot(pic, x, y, c("cloth", 4)), dot(pic, x + 1, y, c("cloth", 2)), dot(pic, x, y + 1, c("cloth", 2))
         if x % 9 == 0:
