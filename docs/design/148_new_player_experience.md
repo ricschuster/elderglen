@@ -136,11 +136,20 @@ Filled in as packages land.
 
 - **Everything built is merged on `wp/np-front`** (worktree `.claude/worktrees/np-front`): G1, R1, F1, I1, the title and cart
   art with its shape pass and review, V1, H1 and the balance fixes. No package branch is ahead of it. Nothing is pushed yet.
-- **Playtests that pass on it:** `front-door`, `opening`, `guides`, `touch`, `tap`, `controls`, `mouse`, `save`,
-  `restart-day`, `hearthwell`, `menu-fit`, `smoke`, `finish`. `play` (six days) was cut off and is being rerun.
-- **Simulations that pass:** `sim:goals` (no evening without a goal), `sim:finish -- newcomer 1-6 420` (all six finish).
-- **Left, in this order:** `play`; the fresh players, one browser at a time (this machine freezes with several); what they
-  find; `npm run check`; merge into `feat/new-player-experience`; pull request; both tablets; the handoff and priorities.
+- **Proven rows:** 1, 4, 5, 6, 7, 9, 10, 11. Rows 2, 3 and 8 wait on the fresh players.
+- **Fresh players:** 1 (keys) and 2 (touch) each met one or two moments of cost 4, all fixed. Player 3 (keys, Woodland) is playing as
+  `p3` in `playtest-out/fresh/p3`. A pass needs no 4 or 5 and 2 or less overall, from three first days players, one by touch, on
+  the final build. So: read 3, fix, then a new touch player, more keyboard players as needed, then players from later saves
+  (`STAGE=`, for example `day-28-first-bundle`, `season-fall`, `hall-3`).
+- **One browser at a time**, a Monitor beside each long job, restart the dev server (port 5213) after each edit.
+- **To rerun after the last fix:** `front-door`, `opening`, `guides`, `touch`, `tap`, `controls`, `mouse`, `hearthwell`, `menu-fit`,
+  `smoke`, `hall-scenes` (the new Sixty Hooks words), `first-second`, `first-player`, `touch-meant`, `reading`.
+  All but the last four and `hall-scenes` passed before today's fixes; `play` ran its six days (one finding, the script's own).
+- **Then:** `npm run check`; merge into `feat/new-player-experience`; pull request with auto-merge; both tablets; the handoff and
+  priorities (they go in that pull request).
+- **Lore:** `docs/lore-talk` is merged up to 3c740bb8 and its texts are in the game. A second session, "Elderglen lore", runs by remote
+  control in `.claude/worktrees/lore`; the owner says when to stop it. Oriel's trunk of odd seeds is an open question there.
+- **Seen once, not explained:** the page reloaded by itself on entering the store in three early runs of `reading.mjs`.
 
 #### What the fresh players met on the new build
 
