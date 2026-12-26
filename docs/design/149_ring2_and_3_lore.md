@@ -118,15 +118,28 @@ unchecked).
 _Considered:_ he was a guest himself (then he knew of the valley, and hiding it makes little sense); a harmless namesake (makes
 the biggest gap in ring 1 a joke); never explained (nothing like it in Stardew, from memory, unchecked).
 
+### The road's two names (owner, 2026-12-26)
+
+- **The Folkway** is the old, true name, from the time of the alliance: the road of all the peoples. "Folkways" are also the
+  customs a people keeps without remembering why, which is the valley with its hats, ledgers and extra plate. Elves, dwarves
+  and old books use it.
+- **The Queensroad** is the common name, after Queen Edony, and what Highsill says. What was once the folk's road became the
+  queen's.
+- **In the valley it is only "the road".** Nobody there remembers that it had a name, so ring 1 uses neither.
+- The Folkway replaces "Candleway" in note 144, which never reached the game text. Checked against Tolkien and Stardew Valley
+  from memory only: search both names before release.
+
+_Considered:_ Candleway; Guestway, the Welcome, Fourshare, Evenway, Lampway, Hearthway; Allgate, Commonway, Mootway; one name
+only; a plain "the old road" (Stardew, from memory, unchecked).
+
 ## Open
 
 1. Vesperine: her look and nature, and whether she means to leave Evenglade or stay.
 2. The war: who or what Highsill fights, whether anyone we know is lost, and how it ends.
 3. How Aldreth telling Highsill about the valley plays into the ending.
 4. Who wrote the warning in the guest book. An idea, not settled: Dickon Carter, who has two mules before the gap and one after.
-5. The road's name: Candleway, or something like "Queensroad".
-6. Where Aurelle, the elf healer in Hearthwell, stands in all this. She already lives and works among the small folk.
-7. The elf houses: how many, their names and what sets them apart.
+5. Where Aurelle, the elf healer in Hearthwell, stands in all this. She already lives and works among the small folk.
+6. The elf houses: how many, their names and what sets them apart.
 
 ## Changes to pass on
 
@@ -134,6 +147,8 @@ For the session that owns notes 09, 144 and 148 and the game text.
 
 - Note 09, "Kestrey and the rings", last bullet: the elves' leaving is settled here, so drop it from the open list.
 - Note 09, "The sea elf, owner answers": who the haven elf is, and whether she sails or stays, are settled here.
+- Note 09, last bullet of "Kestrey and the rings", and note 144 sections 1 and 2: the road is the Folkway (old name) and the
+  Queensroad (common name), not the Candleway. Ring 1 uses neither.
 - Note 144: Vesperine (`page-12`) is now Thalwen's sister and lives in Evenglade. No ring 1 text changes, and ring 1 must
   not hint at it further.
 - Note 09, "Kestrey and the rings" ("Dropped from note 144") and "The warden head": how Aldreth descends is settled here.
