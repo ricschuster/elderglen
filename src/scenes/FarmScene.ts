@@ -2419,13 +2419,7 @@ export class FarmScene extends Phaser.Scene {
       ? nightDepth(dateOf(this.state.day.clock.day).season, light)
       : 0;
     this.fireflies.update(now, night);
-    this.ambient.update(
-      now,
-      light,
-      this.pos.x,
-      this.pos.y,
-      night,
-    );
+    this.ambient.update(now, light, this.pos.x, this.pos.y, night);
   }
 
   /** The door on the faced tile, or the one under the player. */
