@@ -140,7 +140,17 @@ for (const [id, x, doorX, doorY, cx] of [
   await bot.walkTo(...interior(id).counter);
   await bot.face("up");
   await bot.key("KeyX", 300);
-  const text = await said(p);
+  await sleepMs(300);
+  // The keeper answers across the counter (note 148), or a line says nobody is at it.
+  const talk = await p.evaluate(() => {
+    if (!window.__game.scene.isActive("dialogue")) return "";
+    const d = window.__game.scene.getScene("dialogue");
+    return d.children.list
+      .filter((o) => o.type === "Text" && o.visible)
+      .map((o) => o.text)
+      .join(" | ");
+  });
+  const text = (await said(p)) || talk;
   if (id === "library") {
     // The library counter opens the gallery (note 104), not a line.
     const open = await p.evaluate(() =>
@@ -151,7 +161,7 @@ for (const [id, x, doorX, doorY, cx] of [
       log("the library counter: the gallery opened");
       await bot.key("Escape", 350);
     }
-  } else if (!text.includes("Nobody is here yet"))
+  } else if (!talk && !text.includes("Nobody is at it just now"))
     finding(`the ${id} counter said "${text}"`);
   else log(`the ${id} counter: "${text}"`);
   await door(

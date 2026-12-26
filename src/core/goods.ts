@@ -508,10 +508,13 @@ function made(g: GameState, id: string, what: string): Prospect {
     return { state: "now", todo: `make ${what}`, place: "farm" };
   }
   const r = machineRecipe(m.machine);
-  const name = goodWord(m.machine);
   return r && known(g, r)
     ? { state: "now", todo: `build ${countWord(m.machine)}`, place: "farm" }
-    : { state: "work", todo: `get a ${name}`, place: "farm" };
+    : {
+        state: "work",
+        todo: `get ${countWord(m.machine)}`,
+        place: "farm",
+      };
 }
 
 /** What a player can do today about one good. `n` is how many are still wanted. */
