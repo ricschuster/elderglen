@@ -55,9 +55,9 @@ Valley will enjoy it.
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25; the cove's on the map by M5 |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, on the map by M4 |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
-| A6b | Beach lamps, hedge and green | drawn 2026-12-25; the Beach's on the map by M4, the green and the hedge not yet |
+| A6b | Beach lamps, hedge and green | drawn 2026-12-25; the Beach's on the map by M4, the green's and the hedge's by M7 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M4 (delta with the Beach) and M5 (cove) built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M4 (delta with the Beach), M5 (cove) and M7 (the green and both mazes) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -299,7 +299,7 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
     The chest is the game's own, 7 px higher. Lantern tiles for both years are in the mock.
   - Beach: `lantern-stall` (73, 44), `bonfire-lit` (67, 46), `driftwood-bench` (76, 46). `dock-lantern` beside the pier's deck.
 - **Review images:** `art-source/build/review/wild/a6b-*.png`, from `scripts/art/mock_green_hedge.py`.
-- **Left:** the hedge pass, the markers, the lights of the lit pieces, and floating lanterns that drift at the launch.
+- **Left:** nothing here: M4 and M7 put them in the game.
 
 ### W1: the Forest's festivals and the frozen lake in the game (2026-12-25)
 
@@ -391,6 +391,25 @@ Second pass, the same day:
   `src/scenes/fireflies.ts`. They need a deep night and no rain, and do not fly in winter.
 - **Lamps:** `cove-lantern` was in `SCENERY_LIGHTS` already, so the map needed no new light.
 - **Review images:** `art-source/build/review/wild/m5-*.png`.
+
+### M7: the green and both mazes (2026-12-25)
+
+- **Record:** `scripts/maps/festivals-green-hedge.mjs`. These maps open on their festival only, so everything lies on the plain layers.
+  It checks that no piece takes a person's tile or hides them, that hung pieces have a hedge, and every way. The people are in note 82.
+- **Hedge pass:** `src/core/hedgemaze.ts` (rows, rim, wood, night) and `src/scenes/art-hedge.ts`. One picture a map row, sorted by its
+  bottom edge, not one a cell. The hedge runs on past the map, one row north and south and two columns at the sides, then a
+  dark wood stands round it, so no black shows. No crown reaches over an open cell.
+- **Night in the maze** is lighter than elsewhere (`HEDGE_NIGHT`), so the paths can be read between the lanterns at 22:00.
+- **Lights:** the hedge lanterns, gourds, booth, masked guest, ghost, sign and wicket; on the green the bandstand, the table and both
+  stalls too, since its last hours are after dark (`SCENERY_LIGHTS`).
+- **Chest:** the game's own chest, 7 px higher; its lid swings open and it stays open for the year (`drawHedgeChest`).
+- **Name tags:** pieces that hang on a hedge hide theirs. "Way Home" and "Cart Home" stay and fade in near the player.
+- **Green:** curved roads and wood edges, and two burrows as backdrops: the gardener's west and the retired pair's east, as they lie
+  from the green in Hearthwell. They are `OUTLYING` pictures; their doors do not open.
+- **Changed from A6b's places:** no gourd at (3, 10) on the plaza, no clipped ball at (18, 13) in the even year (no hedge north of it),
+  no `hay-seat` at (14, 15), (21, 11) or (29, 10) on the green, and strings of lanterns in place of bunting by the way in.
+- **Playtest:** `scripts/playtest/green-hedge.mjs [green|odd|even]` takes the pictures and walks each maze to its chest with the keys.
+- **Review images:** `art-source/build/review/wild/m7-*.png`.
 
 ### R1: the Forest's independent review (2026-12-25)
 
