@@ -275,12 +275,17 @@ give a gift there, the secret giver hands over the return gift (note 105).
 **Villager tiles (draft for the owner to check):** the same 25 people as the hall
 version, 24 seats, each person seated, so Aldreth sits too.
 
-| Zone | Person | Tile |
+People stand in small groups that look at something (`looks` in `festival-spots.json`, note 147 A6c).
+The two rows in front of the table stay empty, so the food shows.
+
+| Group | Person | Tile |
 | --- | --- | --- |
-| Head | Cuthbert | (78,56) |
-| West end, children | Fitch, Wren, Pim, Toby | (66,55), (67,55), (66,57), (67,57) |
-| North side | Odette, Dorrie, Tilda, Rufus, Cordelia, Barnaby, Linnet, Thistle, Dunmar, Aurelle | (68,55) to (77,55), in that order |
-| South side | Hattie, Podge, Hester, Walter, Alder, Bramwell, Aldreth, Korvi, Marl, Maren | (68,57) to (77,57), in that order |
+| Behind the table | Fitch, Wren, Odette, Dorrie, Tilda, Rufus, Cordelia, Barnaby, Hattie | (66,64), (67,64), (69,64), (70,64), (72,64), (73,64), (75,64), (76,64), (77,64) |
+| At its ends | Aldreth, Korvi, Cuthbert | (64,65), (65,65), (78,65) |
+| At the cauldron | Podge | (79,64) |
+| By the well | Bramwell, Alder | (65,68), (66,68) |
+| Either side of the tree | Toby, Linnet, Thistle, Pim | (69,70), (70,70), (76,70), (77,70) |
+| Talking on the square | Dunmar, Aurelle, Walter, Hester, Marl, Maren | (76,68), (77,68), (79,69), (80,69), (65,70), (66,70) |
 
 Hester leaves at 20:30 (decision 6). Open: the well and bench tiles (the square
 has none placed yet, the shell has only the town-square region and the cart stop),
@@ -320,16 +325,18 @@ only for show and for the villagers' lines.
 Aldreth. No area resident attends (decision 5). Every halfling wears a food
 costume, the elf Aurelle, the dwarf Dunmar and the courier Aldreth do not.
 
-| Zone | Person | Tile |
+People stand in small groups that look at something (`looks` in `festival-spots.json`, note 147 A6c).
+The row in front of the table stays empty, so the cakes show.
+
+| Group | Person | Tile |
 | --- | --- | --- |
-| Hosts behind the table | Hattie, Podge, Linnet, Thistle | (19,61), (21,61), (23,61), (25,61) |
-| Head of the table | Cuthbert | (30,62) |
-| Tasters at the table | Bramwell, Odette, Dorrie, Alder, Tilda, Rufus, Barnaby | (16,63), (17,63), (18,63), (19,63), (26,63), (27,63), (28,63) |
-| Benches | Hester, Walter | (31,60), (32,60) |
-| Costume stall | Cordelia | (33,60) |
-| By the east end | Dunmar, Aurelle | (33,63), (34,63) |
-| Visitor | Aldreth | (14,63) |
-| Children, running | Fitch, Wren, Pim, Toby | (16,64), (18,64), (30,64), (32,64) |
+| Behind the table | Bramwell, Hattie, Podge, Linnet, Thistle, Odette, Dorrie | (16,61), (18,61), (20,61), (24,61), (26,61), (28,61), (29,61) |
+| At its ends | Alder, Aldreth, Cuthbert | (15,62), (14,63), (30,62) |
+| Tasters | Tilda, Rufus | (28,64), (29,64) |
+| Bench | Hester, Walter | (31,60), (32,60) |
+| Costume stall | Cordelia, Barnaby | (33,60), (34,61) |
+| By the east end | Dunmar, Aurelle | (32,63), (34,63) |
+| Children | Fitch, Wren, Pim, Toby | (17,64), (18,64), (31,64), (33,64) |
 
 Hester leaves at 20:30 (decision 6). Settled 2026-11-12: cake points follow the saved Luau
 scale, 60 normal, 90 silver, 120 gold per attendee, and a bad dish is just not accepted. Open: the costume items (names, prices, art, slot), whether Pim stands behind
@@ -639,16 +646,19 @@ early.
 check; every tile is free ground off the street):** the 22 town residents with
 Aldreth. No area resident attends.
 
-| Zone | Person | Tile |
+People stand in small groups that look at something (`looks` in `festival-spots.json`, note 147 A6c).
+
+| Group | Person | Tile |
 | --- | --- | --- |
-| Host, leads the march | Cuthbert | (66,65) |
-| Hat counter | Cordelia, Barnaby | (74,55), (75,55) |
-| North row, inn family | Hattie, Podge, Linnet, Thistle | (68,58) to (71,58) |
-| North row, store | Odette, Dorrie, Alder | (73,58), (74,58), (75,58) |
-| North edge, trades | Tilda, Rufus, Bramwell, Aurelle, Dunmar | (66,56) to (70,56) |
-| Benches | Hester, Walter | (77,57), (78,57) |
-| By the north wall | Aldreth | (79,56) |
-| Children, south half | Fitch, Wren, Pim, Toby | (70,66), (72,66), (74,66), (76,66) |
+| Behind the hat counter | Cordelia, Barnaby | (74,64), (75,64) |
+| At the mirror | Odette, Dorrie | (76,67), (75,68) |
+| At the west hat stand | Linnet, Thistle | (71,66), (70,65) |
+| At the east hat stand | Tilda, Rufus | (78,70), (80,70) |
+| Round the ribbon pole | Aurelle, Aldreth, Dunmar, Fitch, Wren, Pim, Toby | (70,72), (69,71), (78,73), (73,75), (75,75), (71,74), (77,74) |
+| Over the well | Hattie, Podge | (66,68), (68,68) |
+| Bench | Hester, Walter | (77,66), (78,66) |
+| West side | Alder, Bramwell | (67,65), (66,65) |
+| By the fence | Cuthbert | (66,74) |
 
 The 17 marchers after the children are, in order: Hattie, Podge, Linnet, Thistle,
 Odette, Dorrie, Alder, Tilda, Rufus, Bramwell, Aurelle, Dunmar, Cordelia, Barnaby,

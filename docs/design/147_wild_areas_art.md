@@ -323,7 +323,7 @@ Second pass, the same day:
 - **The hunt's packets** are the piece `seed-packet`, eight frames that rise and glint, drawn by `src/scenes/hunt-packets.ts` alone and
   with other players.
 - **Light on snow:** a pool is added to the night's colour. At 17:00 that is still bright, so the sum passed full light: a white disc
-  with a hard edge. Scenery pools are `soft` now: `softPoolTint` in `src/core/clock.ts` adds only what is missing to a warm cream.
+  with a hard edge. Scenery pools are `soft` now (reworked in A6c, below).
 - **Forage** spots follow the festival's layers in the morning too (`respawnAreaForage`), so none lies on the fair's ground.
 - **Ice cost:** entering the Forest on Frostday against winter 7, dev server: 3606 and 3081 ms against 3685 and 3077 for a first visit,
   346 and 367 against 383 and 336 for a second. No difference.
@@ -358,5 +358,9 @@ Second pass, the same day:
   inn and closed row 56. The collision layers do the blocking now.
 - **Light:** a tall piece's light can hang above its foot (`LIGHT_RISE` in `scenerymark.ts`).
 - **The hall** keeps its painted Long Table; the food and candles are pieces on it.
-- **Left:** villagers on both sides hide much of the square's feast table, and their name tags cover more; the spots did not move.
+- **People** stand in groups with `looks`, as W1 did (tables in note 82); no one stands in front of the food.
+- **Soft pools** are laid over the night's colour, not added to it (`SOFT_POOL`, `softPoolAlpha` in `src/core/clock.ts`), so they stay
+  warm on snow and where they overlap. This replaces W1's `softPoolTint`, for the Forest's festivals too.
+- **The feast evening in the hall** is lit by the tables, trees and the great hearth, under its swag `hall-mantel`. The violet around
+  it is the indoor night of note 131, the same every evening.
 - **Review images:** `art-source/build/review/wild/a6c-*.png`.
