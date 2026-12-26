@@ -65,8 +65,8 @@ voice in letters, never met (Stardew: the grandfather has died and is met throug
   has slipped out of reach. "Forgotten" is not quite the word: it is still there, she has only stopped looking at it.
 - **The valley called to her.** Something here seemed to call, and she followed it. What it was is open.
 - **She stays, and her sibling comes to her.** The player takes the token to Evenglade and brings the keepsake back. Some days
-  later the sibling comes down the mended road to the beach. It is the first time in centuries that an elf has come into the
-  valley by the road, and the bridge the player mended is what makes it possible.
+  later the sibling comes down the mended road to the beach. It is the first time since the bridge came down that an
+  elf of Evenglade comes that way to visit, and the player mending it is what makes it possible.
 - **Afterwards** she keeps her ship and her half-packed trunk. She could still go, and no longer feels she has to. It works the
   same whether she is a neighbour or the player's wife, and the sibling can visit now and then.
 - Ring 1 stays as it is: she still says only that something is left to do.
@@ -84,7 +84,8 @@ unchecked).
 3. How Aldreth descends from the old rulers.
 4. Why Surt's name was in the hall's guest book at all.
 5. The road's name: Candleway, or something like "Queensroad".
-6. The elf houses: how many, their names and what sets them apart.
+6. Where Aurelle, the elf healer in Hearthwell, stands in all this. She already lives and works among the small folk.
+7. The elf houses: how many, their names and what sets them apart.
 
 ## Changes to pass on
 
