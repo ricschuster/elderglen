@@ -114,6 +114,7 @@ function targets(key) {
           w: o.displayWidth * sz,
           h: o.displayHeight * sz,
           label: t ? t.text.replace(/\n/g, " ") : "",
+          tip: o.name === "tip",
         };
       });
   }, key);
@@ -142,6 +143,8 @@ async function checkSizes(scene) {
   const small = (await targets(scene))
     // The E and H bars are readouts: their narrow hit zones only pin a tooltip.
     .filter((t) => !(scene === "farm" && (t.label === "E" || t.label === "H")))
+    // So do the clock's small pictures (note 148).
+    .filter((t) => !t.tip)
     .filter((t) => Math.min(t.w, t.h) < MIN_TARGET)
     .map((t) => `${t.label || "?"} ${t.w.toFixed(0)}x${t.h.toFixed(0)}`);
   if (small.length)

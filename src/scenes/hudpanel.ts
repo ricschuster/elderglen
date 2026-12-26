@@ -150,7 +150,10 @@ export class HudPanel {
     this.healthHit = hit().setInteractive();
     // The clock panel's small pictures say what they are (note 148).
     const spot = () =>
-      scene.add.rectangle(0, 0, 28, 28, 0xffffff, 0.001).setInteractive();
+      scene.add
+        .rectangle(0, 0, 28, 28, 0xffffff, 0.001)
+        .setName("tip")
+        .setInteractive();
     this.iconHits = { weather: spot(), season: spot(), event: spot() };
     for (const [h, which] of [
       [this.energyHit, "energy"],

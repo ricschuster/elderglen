@@ -469,6 +469,7 @@ async function enterStore() {
   const d = await bot.dbg();
   if (d.map === "general-store") return true;
   log(`store door shut, skipping the shop: "${d.message}"`);
+  await bot.dismissModals(); // the line comes in a box, which holds the farm still
   await bot.walkTo(1, 61);
   await walkThrough("left", 1200, "farm");
   return false;
