@@ -111,3 +111,22 @@ missed one waits. What is true already is skipped.
 ## State of the run
 
 Filled in as packages land.
+
+### Coordinator's state (2026-12-26, morning)
+
+- **Branches:** `feat/new-player-experience` in the main folder is the branch the packages are merged into; it goes to `main`
+  by pull request. Packages are built in worktrees under `.claude/worktrees/` (`node_modules` is a symlink there, never
+  committed): `np-goals` (`wp/np-goals`, G1), `np-reading` (`wp/np-reading`, R1), `np-front` (`wp/np-front`, F1, built by Claude).
+- **Running agents:** the baseline fresh player (`fresh.mjs base`, against the dev server on port 5199, which serves the main
+  folder: do not edit `src/` there while it plays), G1 and R1.
+- **Known so far:** the finishing bot at the intermediate level ends ring 1 on day 162 and 189 (seeds 1 and 2), knowing what
+  the bundles want. The careless persona finishes no room in 224 days (6 runs). The pet on the new game screen is an orange
+  square with a letter.
+- **F1, the front door (started, no code yet):** a loading view inside `index.html`, a bar fed by `BootScene`, a retry on a
+  failed load; `TitleScene` becomes the picture with buttons and its slot cards move to a scene of their own (`slots`); the real
+  pet on the creator. One picture of 640 by 360, scaled by whole steps to cover the window, used by both, with small moving
+  layers (smoke, mist, window light). Playtests that press Continue or Restart this day on the title: `finish`, `save`, `touch`,
+  `restart-day`, `play`.
+- **Order after that:** the title picture and the cart ride's art (an agent, then a separate shape pass and an independent reviewer);
+  I1 the opening (letter, cart, Cuthbert at the farm, both farm types); V1 the guide visits; H1 the hint box replaced and
+  what the baseline finds; then balance, the three fresh players and later stages, all playtests, both tablets, the handoff.
