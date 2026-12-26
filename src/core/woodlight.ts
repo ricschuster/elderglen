@@ -39,7 +39,7 @@ export const SHAFTS: Readonly<Record<string, readonly Shaft[]>> = {
     { art: "sun-shafts-b", x: 12, y: 17 },
     // The arch, and the great oak's floor.
     { art: "sun-shafts-b", x: 38, y: 26.6 },
-    { art: "sun-shafts-a", x: 19, y: 32 },
+    { art: "sun-shafts-a", x: 14, y: 32 },
   ],
 };
 

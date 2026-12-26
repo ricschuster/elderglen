@@ -70,6 +70,7 @@ import {
   earthKindOf,
   EARTH_SHEETS,
   earthSheetsOf,
+  hasMeadows,
   hasWoodsArt,
   waterLookAt,
   woodMasses,
@@ -2038,7 +2039,9 @@ function meadowsOf(
   let made = meadowsMade.get(env);
   if (!made) {
     const meadow = meadowMapOf(env, isGrass);
-    const patches = meadowPatches(meadow, env.mapId);
+    const patches = hasMeadows(env.mapId)
+      ? meadowPatches(meadow, env.mapId)
+      : [];
     const density = meadowDensity(meadow, patches, env.mapId);
     meadowsMade.set(env, (made = { meadow, patches, density }));
   }

@@ -3782,6 +3782,7 @@ export class FarmScene extends Phaser.Scene {
       return this.render();
     }
     if (onLaunchLine(this, front)) return launchLanternAt(this);
+    const flags = this.state.flags?.length ?? 0;
     const intent = resolveAction(
       this.state,
       LOCAL_PLAYER,
@@ -3795,7 +3796,6 @@ export class FarmScene extends Phaser.Scene {
       heldAt(this.state, this.selected),
       front,
     );
-    const flags = this.state.flags?.length ?? 0;
     this.applyAction(intent, front);
     if ((this.state.flags?.length ?? 0) > flags) this.wakeWaiting();
   }

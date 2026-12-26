@@ -123,8 +123,8 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
 const SCENERY_COLOURS: Partial<
   Record<SceneryName, readonly [number, number, number]>
 > = {
-  "glowcaps-lit": [0.55, 0.95, 0.8],
-  "spirit-stone-awake": [1, 0.92, 0.68],
+  "glowcaps-lit": [0.36, 0.74, 0.6],
+  "spirit-stone-awake": [0.92, 0.78, 0.5],
 };
 
 /** The picture a piece shows while the village lamps burn (note 129), if it has one. */

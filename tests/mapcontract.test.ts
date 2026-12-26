@@ -650,7 +650,7 @@ describe("fixed scenery (note 147 E2)", () => {
     expect(sceneryGlows([{ x: 1, y: 2, art: "cove-lantern" }])).toHaveLength(1);
     // Named unlit on the map, the glowcaps give the light of their lit picture, in its colour.
     expect(sceneryGlows([{ x: 1, y: 2, art: "glowcaps" }])).toMatchObject([
-      { radius: 2, soft: true, colour: [0.55, 0.95, 0.8] },
+      { radius: 2, soft: true, colour: [0.36, 0.74, 0.6] },
     ]);
     expect(sceneryGlows([{ x: 1, y: 2, art: "spirit-stone" }])).toEqual([]);
   });

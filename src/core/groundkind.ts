@@ -77,6 +77,9 @@ export function hasWoodsArt(mapId: string): boolean {
   return isFarmMap(mapId) || (isWildGround(mapId) && !HEDGE_MAPS.has(mapId));
 }
 
+/** Whether meadows of tall grass and flowers grow on a map: not under the crowns of the Secret Woods. */
+export const hasMeadows = (mapId: string): boolean => mapId !== "secret-woods";
+
 /** Weights of the tree kinds on the mountain: conifers, a few birches. */
 const MOUNTAIN_WOODS: readonly (readonly [TreeArt, number])[] = [
   ["pine", 6],
