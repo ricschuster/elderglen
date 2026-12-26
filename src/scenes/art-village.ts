@@ -67,6 +67,19 @@ interface Outlying {
 /** A put-out prop: sheet cell, the picture x of its left edge, its width. */
 type Prop = readonly [index: number, at: number, width: number];
 const OUTLYING: Readonly<Record<string, readonly Outlying[]>> = {
+  // The two homes that look on the festival green (note 147 M7), as they lie from it in Hearthwell.
+  green: [
+    {
+      key: "burrow-gardener-spring",
+      lot: { x: 3, y: 0, w: 8, h: 4 },
+      doorX: 7,
+    },
+    {
+      key: "burrow-retired-spring",
+      lot: { x: 25, y: 0, w: 8, h: 4 },
+      doorX: 29,
+    },
+  ],
   delta: [
     {
       key: "fisher-hut-spring",

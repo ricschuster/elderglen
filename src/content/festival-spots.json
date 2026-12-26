@@ -274,34 +274,57 @@
         [20, 18]
       ],
       "spots": {
-        "cuthbert": [21, 9],
-        "odette": [14, 10],
-        "dorrie": [15, 10],
-        "alder": [16, 10],
-        "tilda": [17, 10],
-        "rufus": [18, 10],
-        "cordelia": [13, 10],
+        "cuthbert": [20, 10],
+        "odette": [14, 9],
+        "dorrie": [15, 9],
+        "alder": [13, 11],
+        "tilda": [17, 9],
+        "rufus": [18, 9],
+        "cordelia": [12, 11],
         "barnaby": [22, 9],
-        "aldreth": [24, 9],
+        "aldreth": [23, 7],
         "hattie": [10, 11],
         "podge": [11, 11],
         "linnet": [9, 11],
         "pim": [10, 13],
-        "dunmar": [15, 7],
-        "aurelle": [17, 7],
-        "bramwell": [19, 7],
-        "thistle": [21, 7],
+        "dunmar": [20, 7],
+        "aurelle": [18, 7],
+        "bramwell": [25, 9],
+        "thistle": [14, 6],
         "hester": [6, 13],
         "walter": [7, 13],
-        "fitch": [20, 15],
-        "wren": [22, 15],
-        "toby": [21, 17],
-        "korvi": [26, 7],
-        "marl": [27, 7],
-        "maren": [30, 12],
-        "dilly": [4, 11],
-        "rushie": [4, 17],
-        "thalwen": [31, 5]
+        "fitch": [21, 16],
+        "wren": [23, 16],
+        "toby": [11, 13],
+        "korvi": [27, 12],
+        "marl": [29, 12],
+        "maren": [28, 14],
+        "dilly": [9, 6],
+        "rushie": [10, 7],
+        "thalwen": [14, 5]
+      },
+      "looks": {
+        "odette": "right",
+        "dorrie": "up",
+        "alder": "left",
+        "tilda": "up",
+        "rufus": "left",
+        "cordelia": "right",
+        "barnaby": "up",
+        "pim": "up",
+        "bramwell": "left",
+        "thistle": "right",
+        "hester": "right",
+        "walter": "left",
+        "fitch": "up",
+        "wren": "up",
+        "toby": "left",
+        "korvi": "right",
+        "marl": "left",
+        "maren": "up",
+        "dilly": "right",
+        "rushie": "up",
+        "thalwen": "right"
       }
     },
     "hollow-eve": {
@@ -318,12 +341,12 @@
         [3, 13]
       ],
       "spots": {
-        "cuthbert": [3, 2],
+        "cuthbert": [3, 1],
         "odette": [2, 4],
         "hester": [1, 7],
         "fitch": [1, 8],
         "wren": [3, 8],
-        "toby": [2, 7],
+        "toby": [1, 9],
         "pim": [2, 9],
         "hattie": [6, 1],
         "podge": [10, 1],
@@ -356,7 +379,19 @@
         [16, 15],
         [8, 15]
       ],
-      "seated": ["hester"]
+      "seated": ["hester"],
+      "looks": {
+        "fitch": "right",
+        "wren": "left",
+        "pim": "up",
+        "tilda": "left",
+        "rufus": "left",
+        "cordelia": "left",
+        "barnaby": "left",
+        "dunmar": "left",
+        "hester": "right",
+        "toby": "right"
+      }
     },
     "frostday": {
       "map": "forest",
@@ -545,7 +580,7 @@
         [3, 13]
       ],
       "spots": {
-        "cuthbert": [3, 2],
+        "cuthbert": [3, 1],
         "odette": [2, 4],
         "hester": [1, 7],
         "fitch": [1, 8],
@@ -584,7 +619,19 @@
         [18, 21],
         [13, 21],
         [9, 21]
-      ]
+      ],
+      "looks": {
+        "fitch": "right",
+        "wren": "left",
+        "pim": "up",
+        "alder": "left",
+        "tilda": "left",
+        "rufus": "left",
+        "cordelia": "left",
+        "dunmar": "up",
+        "aldreth": "up",
+        "hester": "right"
+      }
     },
     "night-market": {
       "map": "hearthwell",
