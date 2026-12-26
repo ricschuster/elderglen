@@ -1,0 +1,412 @@
+[
+  {
+    "id": "sleep",
+    "chain": "first",
+    "weight": 895,
+    "title": "Go to bed for the night",
+    "how": [
+      "The first bed is in your house. Walk onto it and say yes.",
+      "Sleep ends the day, saves the game and gives your energy back. Be in bed before 2:00."
+    ],
+    "where": "farm",
+    "start": [["done", "water"], ["evening"]],
+    "done": [["day", 2]]
+  },
+  {
+    "id": "plant",
+    "chain": "first",
+    "weight": 890,
+    "title": "Plant your parsnip seeds",
+    "how": [
+      {
+        "desktop": "Hold the hoe and press {use} on open ground by the house to turn the soil.",
+        "touch": "Hold the hoe and tap open ground by the house to turn the soil."
+      },
+      {
+        "desktop": "Then hold the seeds and press {use} on the turned soil. Clear weeds and stones that are in the way.",
+        "touch": "Then hold the seeds and tap the turned soil. Clear weeds and stones that are in the way."
+      }
+    ],
+    "where": "farm",
+    "start": [],
+    "done": [["planted"]]
+  },
+  {
+    "id": "water",
+    "chain": "first",
+    "weight": 885,
+    "title": "Water what you planted",
+    "how": [
+      {
+        "desktop": "Hold the watering can and press {use} on each bed, once a day. Rain does it for you.",
+        "touch": "Hold the watering can and tap each bed, once a day. Rain does it for you."
+      },
+      "Fill the can at any water when it runs dry."
+    ],
+    "where": "farm",
+    "start": [["done", "plant"]],
+    "done": [["watered"]]
+  },
+  {
+    "id": "harvest",
+    "chain": "first",
+    "weight": 880,
+    "title": "Pick your ripe crop",
+    "how": [
+      {
+        "desktop": "Something in your field is ripe. Stand by it and press {action}.",
+        "touch": "Something in your field is ripe. Tap it."
+      }
+    ],
+    "where": "farm",
+    "start": [["ripe"]],
+    "done": [["harvested"]]
+  },
+  {
+    "id": "village",
+    "chain": "first",
+    "weight": 870,
+    "title": "Walk east to Hearthwell",
+    "how": [
+      "The road leaves your farm on the east side. Hearthwell is the village at the other end."
+    ],
+    "where": "hearthwell",
+    "start": [["done", "water"]],
+    "done": [["visited", "hearthwell"]]
+  },
+  {
+    "id": "hall",
+    "chain": "first",
+    "weight": 865,
+    "title": "Look in at the village hall",
+    "how": [
+      "The hall stands at the north end of Hearthwell. It needs mending, and it asks the valley for goods to do it.",
+      "Its shelves show what each project wants."
+    ],
+    "where": "hearthwell",
+    "start": [["done", "village"]],
+    "done": [["visited", "hall"], ["hall-begun"]]
+  },
+  {
+    "id": "store",
+    "chain": "first",
+    "weight": 860,
+    "title": "See what the general store sells",
+    "how": [
+      "Odette's store is on the west side of the village square. She sells seeds for the season."
+    ],
+    "shop": "store",
+    "where": "hearthwell",
+    "start": [["done", "village"]],
+    "done": [
+      ["visited", "general-store"],
+      ["shop", "store"]
+    ]
+  },
+  {
+    "id": "ship",
+    "chain": "first",
+    "weight": 660,
+    "title": "Sell something in the shipping bin",
+    "how": [
+      {
+        "desktop": "The bin stands beside your house. Press {action} at it and put goods in.",
+        "touch": "The bin stands beside your house. Tap it and put goods in."
+      },
+      "You are paid the next morning. Keep one of anything the hall still needs."
+    ],
+    "where": "farm",
+    "start": [["done", "harvest"]],
+    "done": [["shipped"]]
+  },
+  {
+    "id": "meet",
+    "chain": "first",
+    "weight": 590,
+    "title": "Say hello to five people",
+    "how": [
+      {
+        "desktop": "Stand by someone and press {action} to talk. The shops, the inn and the square are good places to meet them.",
+        "touch": "Tap someone to talk. The shops, the inn and the square are good places to meet them."
+      }
+    ],
+    "where": "hearthwell",
+    "start": [["done", "village"]],
+    "done": [["met", 5]]
+  },
+
+  {
+    "id": "rod",
+    "chain": "fishing",
+    "weight": 640,
+    "title": "Get a fishing rod",
+    "how": [
+      "Rushie the fisher sells the Reed Pole for 50g at her hut in the delta, south of your farm."
+    ],
+    "shop": "delta-fisher",
+    "where": "delta",
+    "start": [["day", 5]],
+    "done": [["rod"], ["fish", 1]]
+  },
+  {
+    "id": "first-fish",
+    "chain": "fishing",
+    "weight": 630,
+    "title": "Catch your first fish",
+    "how": [
+      {
+        "desktop": "Hold the rod at the water's edge. Hold {use} to draw back and let go to cast.",
+        "touch": "Hold the rod at the water's edge. Press and hold to draw back, and let go to cast."
+      },
+      "Press when a fish bites, then hold to lift the bar and let go to drop it. The river, the lakes and the sea all hold different fish."
+    ],
+    "where": "delta",
+    "start": [["rod"]],
+    "done": [["fish", 1]]
+  },
+  {
+    "id": "fish-kinds",
+    "chain": "fishing",
+    "weight": 470,
+    "title": "Catch five kinds of fish",
+    "how": [
+      "Try another water, another hour, or a rainy day. The Guide keeps what you have caught."
+    ],
+    "where": "beach",
+    "start": [["fish", 1]],
+    "done": [["fish", 5]]
+  },
+
+  {
+    "id": "mine",
+    "chain": "mines",
+    "weight": 625,
+    "title": "Go up to the mines",
+    "how": [
+      "The way in is in the north-east corner of the mountain, north of Hearthwell.",
+      "Take your pickaxe and something to eat."
+    ],
+    "where": "mines",
+    "start": [["day", 5]],
+    "done": [
+      ["visited", "mine"],
+      ["floor", 1]
+    ]
+  },
+  {
+    "id": "weapon",
+    "chain": "mines",
+    "weight": 624,
+    "title": "Ask Maren for a weapon",
+    "how": [
+      "Maren trains people in the hall at the top of the mines. She gives you a first weapon for nothing."
+    ],
+    "where": "mines",
+    "start": [["visited", "mine"]],
+    "done": [["trainer"], ["weapon"]]
+  },
+  {
+    "id": "floor-5",
+    "chain": "mines",
+    "weight": 620,
+    "title": "Reach floor 5 of the mines",
+    "how": [
+      "Break rocks until you find the ladder down.",
+      "The lift remembers every floor you have reached, so you can always come back to it."
+    ],
+    "where": "mines",
+    "start": [["trainer"]],
+    "done": [["floor", 5]]
+  },
+  {
+    "id": "copper",
+    "chain": "mines",
+    "weight": 618,
+    "title": "Find copper ore",
+    "how": [
+      "Some of the rocks on the upper floors of the mines have copper in them. It shows in the stone."
+    ],
+    "where": "mines",
+    "start": [["floor", 1]],
+    "done": [["held", "copper-ore"], ["copper-shown"]]
+  },
+  {
+    "id": "furnace",
+    "chain": "mines",
+    "weight": 645,
+    "title": "Show Korvi a copper ore",
+    "how": [
+      "Korvi's forge is in the south-west of the mountain.",
+      "Hand her one copper ore and she brings a furnace to your house the next morning."
+    ],
+    "shop": "forge",
+    "where": "mountain",
+    "start": [["held", "copper-ore"]],
+    "done": [["copper-shown"], ["furnace"]]
+  },
+  {
+    "id": "copper-bar",
+    "chain": "mines",
+    "weight": 615,
+    "title": "Smelt a copper bar",
+    "how": [
+      "Put 5 copper ore and 1 coal in the furnace by your house and wait half an hour.",
+      "Coal turns up in the mines too, and Korvi sells it for 50g."
+    ],
+    "where": "farm",
+    "start": [["furnace"]],
+    "done": [["held", "copper-bar"], ["tool-better"]]
+  },
+  {
+    "id": "tool",
+    "chain": "mines",
+    "weight": 580,
+    "title": "Have a tool made better",
+    "how": [
+      "Bramwell's smithy in Hearthwell takes 2000g and 5 copper bars, and keeps the tool for two days.",
+      "Water your beds first if you hand over the can."
+    ],
+    "shop": "smithy",
+    "where": "hearthwell",
+    "start": [["held", "copper-bar"]],
+    "done": [["tool-better"]]
+  },
+
+  {
+    "id": "chest",
+    "chain": "crafting",
+    "weight": 635,
+    "title": "Make a chest",
+    "how": [
+      {
+        "desktop": "Open the menu with {menu} and go to Crafting. A chest takes 50 wood.",
+        "touch": "Open the menu and go to Crafting. A chest takes 50 wood."
+      },
+      "Trees and branches on your farm give the wood. Keep things for the hall in it."
+    ],
+    "where": "farm",
+    "start": [
+      ["day", 3],
+      ["held", "wood"]
+    ],
+    "done": [["crafted", "chest"], ["crafted", "stone-chest"], ["chest"]]
+  },
+
+  {
+    "id": "coop",
+    "chain": "animals",
+    "weight": 480,
+    "title": "Have a coop built",
+    "how": [
+      "Tilda the carpenter builds one in 3 days for 4000g, 300 wood and 100 stone.",
+      "Her sawmill is in the south-west of Hearthwell."
+    ],
+    "shop": "sawmill",
+    "where": "hearthwell",
+    "start": [
+      ["day", 14],
+      ["money", 2000]
+    ],
+    "done": [
+      ["building", "coop"],
+      ["building", "barn"]
+    ]
+  },
+  {
+    "id": "hen",
+    "chain": "animals",
+    "weight": 650,
+    "title": "Bring home a first animal",
+    "how": [
+      "Dilly at the Forest farmstead sells young ones. A chicken is 800g and a cow 1500g.",
+      "Buy some hay there too."
+    ],
+    "shop": "farmstead",
+    "where": "forest",
+    "start": [["built"]],
+    "done": [["animal"]]
+  },
+
+  {
+    "id": "kitchen",
+    "chain": "house",
+    "weight": 475,
+    "title": "Have a kitchen added to your house",
+    "how": [
+      "Tilda asks 10000g and 450 wood. You need its stove to cook, and the hall asks for a few dishes."
+    ],
+    "shop": "sawmill",
+    "where": "hearthwell",
+    "start": [
+      ["day", 20],
+      ["money", 4000]
+    ],
+    "done": [["house", 1]]
+  },
+
+  {
+    "id": "gift",
+    "chain": "friends",
+    "weight": 520,
+    "title": "Give someone a gift",
+    "how": [
+      {
+        "desktop": "Hold the gift, stand by them and press {action}.",
+        "touch": "Hold the gift and tap them."
+      },
+      "Most people like flowers and good food. One gift a day each, two a week."
+    ],
+    "where": "hearthwell",
+    "start": [["met", 5]],
+    "done": [["gifted"]]
+  },
+  {
+    "id": "friend",
+    "chain": "friends",
+    "weight": 420,
+    "title": "Reach two hearts with someone",
+    "how": [
+      "Talk to them each day and bring what they like. The Social page of the menu shows the hearts.",
+      "Friends send recipes, and the hall needs a few of them."
+    ],
+    "where": "hearthwell",
+    "start": [["gifted"]],
+    "done": [["hearts", 2]]
+  },
+
+  {
+    "id": "hall-stories",
+    "chain": "ending",
+    "weight": 890,
+    "title": "Go to the village hall",
+    "how": [
+      "The last shelf is full. Step inside the hall and see what comes of it.",
+      "If nothing happens, come back between 9:00 and 20:00."
+    ],
+    "where": "hearthwell",
+    "start": [["room", "last-seat"]],
+    "done": [["scene", "hall-scene-last-seat"]]
+  },
+  {
+    "id": "bridge",
+    "chain": "ending",
+    "weight": 890,
+    "title": "Visit Hearthwell on a sunny day",
+    "how": [
+      "There is work to see at the river. Walk into the village on the next sunny day that has no festival."
+    ],
+    "where": "hearthwell",
+    "start": [["scene", "hall-scene-last-seat"]],
+    "done": [["scene", "bridge-scene"]]
+  },
+  {
+    "id": "visit",
+    "chain": "ending",
+    "weight": 890,
+    "title": "Be on your farm in the morning",
+    "how": ["Someone means to call on you. Sleep, then step out of the house."],
+    "where": "farm",
+    "start": [["scene", "bridge-scene"]],
+    "done": [["scene", "stage-3-visit"]]
+  }
+]
