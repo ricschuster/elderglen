@@ -253,8 +253,9 @@ function liftOff(
     });
   }
   const plots = g.farm.save();
+  // Also a plot on open ground that is soil no longer: a road may cross the field now.
   for (const { x, y, plot } of [...g.farm.each()]) {
-    if (!shut(x, y)) continue;
+    if (!shut(x, y) && soilAt({ x, y })) continue;
     const ripe = g.farm.isRipe(x, y);
     delete plots[tileKey(x, y)];
     if (!plot.crop && !plot.fertilizer) continue;

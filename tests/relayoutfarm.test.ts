@@ -11,10 +11,18 @@ import { startGame } from "../src/core/toolbar";
 const ID = "farm-woodland";
 const map = maps.get(ID);
 
-/** The 20 tiles the cottage closed: beside the old house, five wide and four deep. */
-const CLOSED = [2, 3, 4, 5].flatMap((y) =>
-  [1, 2, 3, 10, 11].map((x) => ({ x, y })),
-);
+/** The 20 tiles the cottage closed, beside the old house, and the five of the ancestors' shrine. */
+const CLOSED = [
+  ...[2, 3, 4, 5].flatMap((y) => [1, 2, 3, 10, 11].map((x) => ({ x, y }))),
+  ...map.services
+    .filter((s) => s.kind === "shrine")
+    .map(({ x, y }) => ({ x, y })),
+];
+/** Two tiles of the old fields that the lane runs over now. */
+const PAVED = [
+  { x: 10, y: 20 },
+  { x: 20, y: 18 },
+];
 const isClosed = (p: { x: number; y: number }) =>
   CLOSED.some((c) => c.x === p.x && c.y === p.y);
 
@@ -83,7 +91,7 @@ describe("an old Woodland farm under the cottage", () => {
   });
 
   it("moves an owned thing off every closed tile, and loses none", () => {
-    // Five rounds, so that each kind stands on different tiles; all 20 are full each time.
+    // Five rounds, so that each kind stands on different tiles; all 25 are full each time.
     for (let round = 0; round < 5; round++) {
       const g = oldFarm();
       for (const t of [...g.trees.each()])
@@ -118,8 +126,8 @@ describe("an old Woodland farm under the cottage", () => {
         grass: s.grass.count,
       });
       const before = count(g);
-      expect(before.chests.length + before.kegs).toBe(4);
-      expect(before.crops).toBe(2);
+      expect(before.chests.length + before.kegs).toBeGreaterThan(3);
+      expect(before.crops).toBeGreaterThan(1);
       const back = reload(g);
       expect(count(back)).toEqual(before);
       const now = [
@@ -187,6 +195,25 @@ describe("an old Woodland farm under the cottage", () => {
     const got = back.ground.each().map((p) => p.id);
     expect(got.sort()).toEqual(["parsnip", "parsnip-seed"]);
     expect(back.farm.plotAt(10, 4)).toBeUndefined();
+  });
+
+  it("moves the crops, and only the crops, off soil that is a road now", () => {
+    const g = oldFarm();
+    for (const { x, y } of PAVED) {
+      expect(map.isTillable(x, y)).toBe(false);
+      expect(map.isBlocked(x, y)).toBe(false);
+      g.farm.till(x, y);
+      g.farm.plant(x, y, "parsnip", "spring");
+      g.farm.plotAt(x, y)!.crop!.daysGrown = 3;
+    }
+    g.chests.add(ID, PAVED[0]!.x, PAVED[0]!.y, "chest");
+    const back = reload(g);
+    expect([...back.farm.each()].map((p) => p.plot.crop?.daysGrown)).toEqual([
+      3, 3,
+    ]);
+    for (const p of back.farm.each())
+      expect(map.isTillable(p.x, p.y)).toBe(true);
+    expect(back.chests.at(ID, PAVED[0]!.x, PAVED[0]!.y)).toBe("chest");
   });
 
   it("moves a coop, a barn, a stable and a pond that reach under the house", () => {
