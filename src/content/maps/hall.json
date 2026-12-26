@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 12,
-  "nextobjectid": 299,
+  "nextobjectid": 300,
   "properties": [
     {
       "name": "placeholder",
@@ -1157,6 +1157,26 @@
               "name": "art",
               "type": "string",
               "value": "hall-wreath"
+            }
+          ]
+        },
+        {
+          "id": 299,
+          "name": "hall-mantel",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 424,
+          "y": 24,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "hall-mantel"
             }
           ]
         }

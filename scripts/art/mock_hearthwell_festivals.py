@@ -24,7 +24,7 @@ ROWS = {
     "summer": ([("lantern-stall", 9, 6), ("cake-board", 14, 6), ("cake-table-left", 18, 6), ("cake-table-middle", 22, 6), ("cake-table-right", 27, 6), ("costume-stall", 32, 6),
                 ("flower-tub", 34, 6)], [("podge", 11, 6, "down"), ("alder", 12, 6, "down")], [("burrow-gardener", 4, 7)]),
     "winter": ([("frost-counter", 9, 7), ("feast-tree", 14, 7), ("gift-pile", 17, 7), ("feast-cauldron", 20, 7), ("feast-table-west", 25, 7), ("feast-table-east", 32, 7),
-                ("market-lanterns", 2, 13), ("market-curios", 6, 13), ("market-trader", 10, 13), ("market-hats", 14, 13), ("pier-booth", 17, 13), ("hall-tree", 20, 13), ("hall-garland", 23, 11),
+                ("market-lanterns", 2, 13), ("market-curios", 6, 13), ("market-trader", 10, 13), ("market-hats", 14, 13), ("pier-booth", 17, 13), ("hall-tree", 20, 13), ("hall-garland", 23, 11), ("hall-mantel", 29, 11),
                 ("hall-wreath", 27, 11), ("hall-spread-a", 23, 13), ("hall-spread-b", 27, 13), ("hall-candles", 30, 13), ("hall-pudding", 33, 13)],
                [("podge", 11, 7, "down"), ("alder", 12, 7, "down")], [("burrow-gardener", 4, 8)]),
 }

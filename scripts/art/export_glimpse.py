@@ -522,7 +522,7 @@ SCENERY = {
         "market-lanterns", "market-lanterns-lit", "market-curios", "market-curios-lit", "market-trader",
         "market-trader-lit", "market-hats", "market-hats-lit", "pier-booth", "pier-booth-lit",
         "hall-spread-a", "hall-spread-a-lit", "hall-spread-b", "hall-spread-b-lit", "hall-candles",
-        "hall-candles-lit", "hall-pudding", "hall-pudding-lit", "hall-garland"],
+        "hall-candles-lit", "hall-pudding", "hall-pudding-lit", "hall-garland", "hall-mantel"],
     "scenery-large-spring": [
         "giant-oak",
         "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
@@ -582,7 +582,7 @@ MIDWINTER = ["feast-tree", "feast-tree-lit", "feast-table-west", "feast-table-we
              "pier-booth", "pier-booth-lit", "market-pier", "hall-spread-a", "hall-spread-a-lit",
              "hall-spread-b",
              "hall-spread-b-lit", "hall-candles", "hall-candles-lit", "hall-pudding", "hall-pudding-lit",
-             "hall-garland", "hall-wreath", "hall-tree", "hall-tree-lit"]
+             "hall-garland", "hall-mantel", "hall-wreath", "hall-tree", "hall-tree-lit"]
 SCENERY_ONLY |= {n: ["spring"] for n in PARADE} | {n: ["summer"] for n in CAKES} | {n: ["winter"] for n in MIDWINTER}
 SCENERY_ONLY |= {n: ["summer", "fall", "winter"] for n in BOTH} | {"flower-tub": ["spring", "summer"]}
 SCENERY_ONLY |= {n: ["summer", "winter"] for n in LAMPLIGHT if n.startswith(("lantern-basket", "float-"))}

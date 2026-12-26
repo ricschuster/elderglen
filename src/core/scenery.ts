@@ -1805,6 +1805,13 @@ const PIECES = {
     offset: [8, 0],
     seasons: ["winter"],
   },
+  "hall-mantel": {
+    size: [40, 16],
+    footprint: null,
+    shadow: 0,
+    offset: [8, 4],
+    seasons: ["winter"],
+  },
   "hall-wreath": {
     size: [22, 24],
     footprint: null,

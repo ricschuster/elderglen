@@ -129,7 +129,8 @@
     "scenery-winter-hall-candles-lit",
     "scenery-winter-hall-pudding",
     "scenery-winter-hall-pudding-lit",
-    "scenery-winter-hall-garland"
+    "scenery-winter-hall-garland",
+    "scenery-winter-hall-mantel"
   ],
   "anchors": {
     "scenery-winter-bush-a": [32, 63],
@@ -260,6 +261,7 @@
     "scenery-winter-hall-candles-lit": [32, 63],
     "scenery-winter-hall-pudding": [32, 63],
     "scenery-winter-hall-pudding-lit": [32, 63],
-    "scenery-winter-hall-garland": [32, 63]
+    "scenery-winter-hall-garland": [32, 63],
+    "scenery-winter-hall-mantel": [32, 63]
   }
 }

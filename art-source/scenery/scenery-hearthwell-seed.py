@@ -722,6 +722,25 @@ def garland():
     return pic
 
 
+def mantel():
+    """A short swag for the great hearth's mantel, a bow at each end and a gold star in the middle."""
+    pic = new(40, 16)
+    part = garland()[:, 12:52]
+    part = np.where(np.isin(part, [c("cloth", k) for k in range(6)]), 0, part)
+    for x in range(40):                                    # one shallow fall on the brass rail, not two deep ones
+        rows = np.nonzero(part[:, x])[0]
+        drop = int(round(4 * (1 - ((x - 19.5) / 19.5) ** 2)))
+        for k, y in enumerate(rows[-6:]):
+            dot(pic, x, 1 + drop + k, int(part[y, x]))
+        if x % 7 == 3:
+            dot(pic, x, 4 + drop, c("cloth", 4)), dot(pic, x + 1, 4 + drop, c("cloth", 2))
+    for x in (3, 36):
+        bow(pic, x, 3, "cloth"), ribbon(pic, x - 1, 6, 8, "cloth", 0.6, x)
+    for dx, dy, k in ((0, -2, 5), (-2, 0, 4), (-1, 0, 5), (0, 0, 5), (1, 0, 4), (2, 0, 3), (0, -1, 5), (-1, 1, 3), (0, 1, 4), (1, 1, 2), (-2, 2, 2), (2, 2, 2)):
+        dot(pic, 19 + dx, 8 + dy, c("gold", k))
+    return pic
+
+
 def wreath():
     pic = new(22, 24)
     for k in range(150):
@@ -898,4 +917,4 @@ if __name__ == "__main__":
         save("pier-booth" + tail, pier_booth(lit))
     for f in range(4):
         save(f"feast-cauldron-{f}", cauldron(f))
-    save("gift-pile", gifts()), save("hall-garland", garland()), save("hall-wreath", wreath()), save("market-pier", walk())
+    save("gift-pile", gifts()), save("hall-garland", garland()), save("hall-mantel", mantel()), save("hall-wreath", wreath()), save("market-pier", walk())

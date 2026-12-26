@@ -120,15 +120,20 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "market-trader": 3,
   "market-hats": 3,
   "pier-booth": 3,
-  "hall-candles": 4,
+  // The hearth under it burns bright on the feast evening.
+  "hall-mantel": 7,
+  "hall-spread-a": 4,
+  "hall-spread-b": 4,
+  "hall-candles": 5,
   "hall-pudding": 3,
-  "hall-tree": 4,
+  "hall-tree": 5,
 };
 
-/** How far above a tall piece's foot its light hangs, in tiles; 0 if left out. */
+/** How far above a piece's foot its light hangs, in tiles; 0 if left out, less than 0 for below. */
 const LIGHT_RISE: Partial<Record<SceneryName, number>> = {
   "feast-tree": 2.5,
   "hall-tree": 1.5,
+  "hall-mantel": -2,
   "hall-candles": 1,
   "hall-pudding": 1,
 };
