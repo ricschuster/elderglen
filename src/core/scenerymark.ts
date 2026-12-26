@@ -55,7 +55,7 @@ export function sceneryPlace(
   };
 }
 
-/** Whether a piece of scenery stands on a tile. */
+/** Whether a piece of scenery stands on a tile, or hangs on the maze's hedge there. */
 export const sceneryAt = (
   marks: readonly SceneryMark[],
   x: number,
@@ -63,6 +63,7 @@ export const sceneryAt = (
 ): boolean =>
   marks.some((m) => {
     const foot = isSceneryName(m.art) ? sceneryFoot(m, m.art) : undefined;
+    if (!foot && m.art.startsWith("hedge-")) return m.x === x && m.y === y;
     return (
       foot !== undefined &&
       x >= foot.x &&
@@ -106,6 +107,20 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   brazier: 3,
   "brazier-lit": 3,
   "snow-lantern": 2,
+  // Hollow Eve (note 147 M7): the maze must be dark between its lanterns.
+  "hedge-lantern": 2,
+  "eve-booth": 3,
+  "eve-gourds": 3,
+  "eve-gourd": 2,
+  "eve-guest": 2,
+  "eve-ghost": 1,
+  "hedge-sign": 1,
+  "hedge-wicket": 2,
+  // The Harvest Showing: lamps under the roofs, for its last hours.
+  bandstand: 4,
+  "cider-stall": 3,
+  "show-counter": 3,
+  "show-table": 3,
   bonfire: 5,
   "bonfire-lit": 5,
   "lantern-string": 3,

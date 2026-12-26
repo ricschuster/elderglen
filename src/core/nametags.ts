@@ -45,7 +45,7 @@ export function isEdgeExit(r: TileRect, mapW: number, mapH: number): boolean {
 }
 
 /** Services that are a way somewhere rather than an object: exit tags, not object tags. */
-const WAY_SERVICES = new Set(["festival", "festival-leave"]);
+const WAY_SERVICES = new Set(["festival", "festival-leave", "hedge-cart"]);
 
 export const isWayService = (kind: string): boolean => WAY_SERVICES.has(kind);
 

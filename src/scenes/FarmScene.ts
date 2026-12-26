@@ -202,6 +202,7 @@ import {
 import { drawMapArt, type MapLayerArt } from "./mapart";
 import { drawScenery, lightScenery, wakeScenery, WAKE_MS } from "./art-scenery";
 import { sceneryAt, sceneryGlows, type SceneryMark } from "../core/scenerymark";
+import { HEDGE_NIGHT, isHedgeMap } from "../core/hedgemaze";
 import { MAP_PASSES } from "./map-passes";
 import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
 
@@ -537,6 +538,9 @@ import { COLOR, INK, TEXT } from "./ui-kit";
 
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
+
+/** Pixels below a place's tile where a tag hung under it has its foot. */
+const LOW_TAG = 18;
 
 /** While Use is held with the axe or pickaxe, swing again this often, in milliseconds. */
 const REPEAT_MS = 400;
@@ -4407,7 +4411,8 @@ export class FarmScene extends Phaser.Scene {
       const rect = { x: s.x, y: s.y, w: 1, h: 1 };
       tags.push({
         x: (s.x + 0.5) * ts,
-        y: s.y * ts,
+        // The party arrives just above the signpost home, so its tag hangs below it (note 147 R6).
+        y: s.kind === "festival-leave" ? (s.y + 1) * ts + LOW_TAG : s.y * ts,
         text,
         rect,
         exit: isWayService(s.kind),
@@ -4416,30 +4421,33 @@ export class FarmScene extends Phaser.Scene {
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
         // A festival's stall stands there in its own picture (note 147 W1).
-        pictured: sceneryAt(this.map.scenery, s.x, s.y),
+        // The ways home keep theirs: the tag says what the signpost and the wicket do.
+        pictured:
+          !isWayService(s.kind) &&
+          (sceneryAt(this.map.scenery, s.x, s.y) || s.kind === "hedge-chest"),
       });
     }
     this.labelTags = [];
     this.labelView = "";
     // One tag per object (a two tile stall or desk has two service tiles), and
     // tags that would overlap are stacked upward so each stays readable.
-    const placed = tags.map((t) => ({ ...t, y: t.y - 2 }));
+    // A place that is its own sign takes no room: a tag beside it stays over its own place (note 147 R6).
+    const shown = tags.filter((t) => !t.pictured);
+    const placed = shown.map((t) => ({ ...t, y: t.y - 2 }));
     const groups = mergeGroups(placed, ts * 2.5);
     const merged = mergeTags(placed, ts * 2.5);
     const offsets = stackOffsets(merged);
     return merged.map((t, i) => {
-      const group = groups[i]!.map((k) => tags[k]!);
+      const group = groups[i]!.map((k) => shown[k]!);
       const x0 = Math.min(...group.map((g) => g.rect.x));
       const y0 = Math.min(...group.map((g) => g.rect.y));
       const x1 = Math.max(...group.map((g) => g.rect.x + g.rect.w));
       const y1 = Math.max(...group.map((g) => g.rect.y + g.rect.h));
-      const mode = group.every((g) => g.pictured)
-        ? "hidden"
-        : tagMode(
-            glimpse || nearAll || (this.openAir && group.every((g) => g.edge)),
-            nearAll || group.some((g) => g.exit),
-            group.every((g) => g.drawn),
-          );
+      const mode = tagMode(
+        glimpse || nearAll || (this.openAir && group.every((g) => g.edge)),
+        nearAll || group.some((g) => g.exit),
+        group.every((g) => g.drawn),
+      );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
           ...TEXT.small,
@@ -4821,7 +4829,9 @@ export class FarmScene extends Phaser.Scene {
     const oy = Math.floor(view.y) - 1;
     this.night.setPosition(ox, oy).setVisible(true);
     const [r, g, b] = outdoors
-      ? nightTintOn(this.mapId, depth, raining)
+      ? isHedgeMap(this.mapId)
+        ? nightTint(depth, HEDGE_NIGHT)
+        : nightTintOn(this.mapId, depth, raining)
       : this.floor !== undefined
         ? mineLight(this.floor)
         : nightTint(depth, NIGHT_MULT_INDOORS);

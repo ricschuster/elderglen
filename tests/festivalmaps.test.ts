@@ -236,6 +236,14 @@ describe("the even-year hedge map (note 82)", () => {
     expect(map.height).toBe(MAZE_EVEN.rows.length + 2);
   });
 
+  it("has no open plaza tile that props shut off", () => {
+    const reach = map.reachable(map.entry("door")!);
+    for (let y = 0; y < map.height; y++)
+      for (let x = 0; x < OX; x++)
+        if (!map.isBlocked(x, y))
+          expect(reach.has(`${x},${y}`), `${x},${y}`).toBe(true);
+  });
+
   it("has the services, a reachable chest and cart, and a way home", () => {
     const ids = map.services.map((s) => s.id);
     for (const k of Object.keys(MAZE_EVEN.scares))

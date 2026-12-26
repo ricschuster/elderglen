@@ -34,7 +34,8 @@ import {
   isFestivalMap,
   sightLine,
 } from "../core/festivals";
-import { openChest } from "../core/maze";
+import { chestOpened, openChest } from "../core/maze";
+import { chestLidKey, drawChest, setChestLid } from "./chest-lids";
 import {
   PIER_LINES,
   buyPermit,
@@ -55,7 +56,9 @@ import { clearHunt, drawPackets, huntClock } from "./hunt-packets";
 import { LOCAL_PLAYER } from "../core/players";
 import { sceneryKey } from "../core/scenery";
 import { POOL_KEY, poolTexture } from "./night-pool";
-import { DEPTH } from "./depth";
+import { DEPTH, tileDepth } from "./depth";
+import { chestKey, chestOpenKey } from "./art";
+import { footShadow } from "./shadows";
 import { tileOf } from "../core/movement";
 import { hallRestored } from "../core/bundles";
 import { hatById } from "../core/hats";
@@ -211,7 +214,11 @@ export function festivalAction(
           farm.message = why;
           farm.render();
         });
-      farm.message = openChest(farm.state);
+      if (!chestOpened(farm.state)) {
+        farm.message = openChest(farm.state);
+        const key = chestLidKey(farm.mapId, service.x, service.y);
+        if (chestOpened(farm.state)) setChestLid(farm, key, true);
+      } else farm.message = openChest(farm.state);
       return farm.render();
     case "hedge-cart":
       return farm.travel(farm.mapId, "door");
@@ -431,12 +438,41 @@ export function drawFeastLantern(farm: FarmScene): void {
   }
 }
 
+const HEDGE_CHEST = "chest";
+/** Px the maze's chest stands higher in its tile: the hedge south of it covers 9 (note 147 A6b). */
+const CHEST_LIFT = 7;
+
+/** The chest at the end of the maze, open once this year's prize is taken. */
+function drawHedgeChest(farm: FarmScene): void {
+  const s = farm.map.services.find((q) => q.kind === "hedge-chest");
+  if (!s) return;
+  const ts = farm.map.tileSize;
+  const x = (s.x + 0.5) * ts;
+  const y = (s.y + 1) * ts - CHEST_LIFT;
+  const key = chestLidKey(farm.mapId, s.x, s.y);
+  const taken = chestOpened(farm.state) && farm.chestLid?.key !== key;
+  const put = (k: string) => {
+    const image = farm.add
+      .image(x, y, k)
+      .setOrigin(0.5, 1)
+      .setDepth(tileDepth(s.y, ts));
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return image;
+  };
+  const shadow = footShadow(farm, x, y - 1, 14);
+  farm.uiCamera.ignore(shadow);
+  farm.sprites.push(shadow);
+  if (taken) put(chestOpenKey(HEDGE_CHEST));
+  else drawChest(farm, key, HEDGE_CHEST, undefined, put, chestKey(HEDGE_CHEST));
+}
+
 /**
  * Placeholder props on a festival map: tables, booths, villagers and the chest. A map whose
  * festival has scenery markers draws those instead (note 147 W1).
  */
 export function drawFestivalProps(farm: FarmScene): void {
-  if (farm.map.scenery.length > 0) return;
+  if (farm.map.scenery.length > 0) return drawHedgeChest(farm);
   const ts = farm.map.tileSize;
   const colour: Record<string, number> = {
     showing: 0x8b5a2b,

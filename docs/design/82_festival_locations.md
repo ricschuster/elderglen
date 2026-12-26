@@ -169,26 +169,31 @@ unchecked, SC-127). Everyone stands from 12:00 to the end at 22:00, except Heste
 (home 20:30).
 
 **Built (kept):** display table (16,8), judge (19,8), prize counter (23,8), sights
-(9,9), (26,10), (12,16), entry (17,19), leave (17,20).
+(7,9) (it was (9,9), behind the cider stall's awning), (26,10), (12,16), entry (17,19), leave (17,20).
 
-**New props:** bandstand x 16 to 20, y 4 to 6 (blocks); cider and pie stall at
-(10,12) (blocks); two benches at (6,14) and (7,14); bunting is decoration only
-and does not block.
+**Props (note 147 M7):** bandstand x 16 to 20, y 4 to 6; the table x 15 to 17, the prize counter x 22 to 24 and the
+cider and pie stall x 9 to 11, y 12 (all block); a bench at (6,14) and (7,14); gourds, apple barrels, corn, hay
+seats, lamps and strings of lanterns; two burrows at the north edge as backdrops. `scripts/maps/festivals-green-hedge.mjs`
+is the record.
 
 **Player starts:** (13,18) to (20,18), eight tiles in a row above the entrance.
 
-**Villager tiles (a draft for the owner to check; every tile is free ground):**
+**Villager tiles (a draft for the owner to check; every tile is free ground).** People stand in small groups and look
+at something (`looks` in `festival-spots.json`):
 
-| Zone | Person | Tile |
+| Group | Person | Tile |
 | --- | --- | --- |
-| Host | Cuthbert | (21,9) |
-| Table | Odette, Dorrie, Alder, Tilda, Rufus, Cordelia | (14,10), (15,10), (16,10), (17,10), (18,10), (13,10) |
-| Prize counter | Barnaby, Aldreth | (22,9), (24,9) |
-| Cider stall | Hattie, Podge, Linnet, Pim | (10,11), (11,11), (9,11), (10,13) |
-| Bandstand | Dunmar, Aurelle, Bramwell, Thistle | (15,7), (17,7), (19,7), (21,7) |
-| Benches | Hester, Walter | (6,13), (7,13) |
-| Children | Fitch, Wren, Toby | (20,15), (22,15), (21,17) |
-| Visitors, by trade | Korvi, Marl, Maren, Dilly, Rushie, Thalwen | (26,7), (27,7), (30,12), (4,11), (4,17), (31,5) |
+| Host | Cuthbert | (20,10) |
+| At the table, with (16,9) left free | Odette, Dorrie, Tilda, Rufus | (14,9), (15,9), (17,9), (18,9) |
+| Prize counter | Aldreth behind it, Barnaby, Bramwell | (23,7), (22,9), (25,9) |
+| Cider stall | Hattie, Podge, Linnet behind it, Pim, Toby | (10,11), (11,11), (9,11), (10,13), (11,13) |
+| Talking beside the stall | Cordelia, Alder | (12,11), (13,11) |
+| Music, before the bandstand | Aurelle, Dunmar | (18,7), (20,7) |
+| Listening from the side | Thalwen, Thistle | (14,5), (14,6) |
+| Behind the bench | Hester, Walter | (6,13), (7,13) |
+| Children at the gourds | Fitch, Wren | (21,16), (23,16) |
+| Round the hay seats | Korvi, Marl, Maren | (27,12), (29,12), (28,14) |
+| At the west gourds | Dilly, Rushie | (9,6), (10,7) |
 
 That is 28 people: the 22 town residents (with Aldreth) and the six area
 residents who attend (decision 5). Open: the stall's stock and prices, the
@@ -556,8 +561,9 @@ way. No two niches touch. The map grows by one hedge column on the east (23 to 2
 tiles wide) so the east niches have a back wall. Owner accepted the niches on
 2026-11-11.
 
-**Props:** the plaza bonfire at (2,8) (blocks); a bench at (1,7) (blocks); the booth
-and the lanterns as built. Hedge niches are cut at the 15 tiles below.
+**Props (note 147 M7):** the plaza bonfire at (2,8) and a hay seat at (1,7) (both block); the booth; lit gourds at (1,1),
+(1,5) and (3,14) and a corn stook at (1,14) (all block); lanterns on the hedges' fronts, clipped balls on their tops.
+Hedge niches are cut at the 15 tiles below.
 
 **Player starts (8):** (1,11), (2,11), (3,11), (1,12), (2,12), (3,12), (1,13), (3,13),
 a block on the plaza below the bonfire. The path to the opening at (4,2) stays
@@ -569,10 +575,10 @@ are at their own festivals).
 
 | Zone | Person | Tile |
 | --- | --- | --- |
-| Gate, at the maze mouth | Cuthbert | (3,2) |
+| Gate, beside the maze mouth | Cuthbert | (3,1), clear of the booth's awning |
 | Booth keeper | Odette | (2,4) |
 | Bench by the fire | Hester | (1,7) |
-| Children, round the fire | Fitch, Wren, Toby, Pim | (1,8), (3,8), (2,7), (2,9) |
+| Children, round the fire | Fitch, Wren, Toby, Pim | (1,8), (3,8), (1,9), (2,9) |
 | Top niches, inn family first | Hattie, Podge, Linnet, Thistle | (6,1), (10,1), (12,1), (16,1) |
 | Top niches, store | Dorrie, Alder | (18,1), (20,1) |
 | East niches | Tilda, Rufus, Cordelia, Barnaby | (22,3), (22,5), (22,9), (22,11) |
