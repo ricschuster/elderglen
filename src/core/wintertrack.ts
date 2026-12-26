@@ -1,7 +1,8 @@
 /**
  * The winter track (note 127 G9): in winter the earth roads, the village square and the
- * farm's paths draw as a smooth pale blue trodden snow track with a soft darker rim, as
- * Stardew's dirt paths in winter. Pure palette and rim rules; the painter in
+ * farm's paths draw as a pale blue trodden snow track. So that it does not read as a frozen
+ * stream (note 147 W3b) it is only a little bluer and darker than the snow, with no line of
+ * blue at its rim: the edge is broken snow with bare earth here and there. Pure palette and rim rules; the painter in
  * `art-terrain.ts` recolours the earth and path pieces with `trackPixel` and rims the
  * finished ground with `trackRim`. The colours are used by nothing else in the ground,
  * so the track can be found again by colour.
@@ -11,16 +12,69 @@ import { atOnce, type Work } from "./work";
 
 /** Track fill: the body, then two rare tints for a few specks. RGB. */
 export const TRACK_FILL: readonly (readonly [number, number, number])[] = [
-  [176, 218, 244],
-  [192, 230, 248],
-  [164, 208, 240],
+  [203, 222, 235],
+  [214, 230, 240],
+  [193, 214, 229],
 ];
 
-/** Rim tones: the ring against the snow (1 px), then the softer ring inside it. RGB. */
+/** The edge's shade against the snow, and its softer step inside. RGB. */
 export const TRACK_RIM: readonly (readonly [number, number, number])[] = [
-  [112, 172, 224],
-  [142, 192, 232],
+  [177, 199, 215],
+  [190, 210, 224],
 ];
+
+/** Snow left lying on the track and broken off its edge, and earth trodden bare. RGB. */
+export const TRACK_SNOW = [225, 239, 244] as const;
+export const TRACK_EARTH: readonly (readonly [number, number, number])[] = [
+  [167, 148, 131],
+  [186, 172, 158],
+];
+
+/** Smooth noise from 0 to 1 at a pixel, on a lattice of `cell` pixels. */
+function noise(x: number, y: number, cell: number, salt: number): number {
+  const at = (i: number, j: number) => {
+    let n = Math.imul(i + salt * 131, 374761393) ^ Math.imul(j, 668265263);
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    return ((n ^ (n >>> 16)) >>> 0) / 0x100000000;
+  };
+  const i = Math.floor(x / cell);
+  const j = Math.floor(y / cell);
+  const u = x / cell - i;
+  const v = y / cell - j;
+  const [tx, ty] = [u * u * (3 - 2 * u), v * v * (3 - 2 * v)];
+  const top = at(i, j) * (1 - tx) + at(i + 1, j) * tx;
+  return (
+    top * (1 - ty) + (at(i, j + 1) * (1 - tx) + at(i + 1, j + 1) * tx) * ty
+  );
+}
+
+/** The colour a track pixel takes `depth` pixels in from the snow, if not its own. */
+export function trodden(
+  x: number,
+  y: number,
+  depth: number,
+): readonly [number, number, number] | undefined {
+  const grain = noise(x, y, 1, 3);
+  if (depth >= 3) {
+    // Thin snow still lying in ragged patches.
+    // Two lattices, askew, so that no patch follows the rows of the map.
+    const lying =
+      0.62 * noise(x * 0.8 + y * 0.6, y * 0.8 - x * 0.6, 17, 5) +
+      0.38 * noise(x * 0.6 - y * 0.8, y * 0.6 + x * 0.8, 8, 6) +
+      (grain - 0.5) * 0.08;
+    if (lying > 0.69) return TRACK_SNOW;
+    return lying > 0.64 && grain > 0.5 ? TRACK_FILL[1] : undefined;
+  }
+  // Now and then a stretch of the edge is worn down to the earth.
+  if (noise(x, y, 26, 7) > 0.7 && noise(x, y, 4, 9) > 0.35) {
+    if (depth === 1) return TRACK_EARTH[grain > 0.4 ? 0 : 1];
+    return grain > 0.62 ? TRACK_EARTH[1] : undefined;
+  }
+  const crumbs = noise(x, y, 5, 11);
+  if (depth === 1) return crumbs > 0.55 ? TRACK_SNOW : TRACK_RIM[0];
+  if (crumbs > 0.72) return TRACK_SNOW;
+  return grain > 0.6 ? TRACK_RIM[1] : undefined;
+}
 
 /** The pale blue a track piece pixel becomes: mostly the body, about 1 in 24 a speck. */
 export function trackPixel(
@@ -66,9 +120,8 @@ export function* trackMaskWork(
 export const trackMask = atOnce(trackMaskWork);
 
 /**
- * Rims the track in place: a track pixel next to the snow (within 1 px, 8 neighbours)
- * takes the rim tone, and one 2 px in takes the softer tone on a checker of every other
- * pixel, so the edge is soft rather than a hard line. The image border counts as track.
+ * Treads the track in place: its edge against the snow (2 px, 8 neighbours) is broken up and
+ * snow lies on it in patches (`trodden`). The image border counts as track.
  * Returns the depth of every track pixel: 0 off the track, 1 and 2 at its rim, 3 inside.
  */
 export function* trackRimWork(
@@ -106,8 +159,8 @@ export function* trackRimWork(
         if (y + d < h) near = Math.min(near, Math.max(d, across[i + d * w]!));
       }
       depth[i] = near;
-      if (near === 1) paint(i, TRACK_RIM[0]!);
-      else if (near === 2 && (x + y) % 2 === 0) paint(i, TRACK_RIM[1]!);
+      const c = trodden(x, y, near);
+      if (c) paint(i, c);
     }
   }
   return depth;
@@ -117,21 +170,23 @@ export const trackRim = atOnce(trackRimWork);
 
 /** A boot's print, and the crumb of snow thrown up beside it. RGB. */
 export const TRACK_MARK = {
-  pressed: [128, 178, 218],
-  crumb: [226, 244, 252],
+  pressed: [161, 185, 204],
+  crumb: [233, 244, 248],
 } as const;
 
 /** Pixels each way between two places a walker may set out from. */
-const MARK_STEP = 64;
+const MARK_STEP = 72;
 /** How far a walker looks to each side for the middle of the track, in pixels. */
 const REACH = 44;
 /** Pixels between two prints. */
-const STRIDE = 8;
+const STRIDE = 11;
+/** A boot seen from above, toe first: the sole, the gap before the heel, the heel. */
+const BOOT = [[0, 1, 2], [0, 1, 2], [0, 1, 2], [], [0, 1, 2], [0, 1]] as const;
 
 /**
  * Footprints along the track (note 147 W3), so that it reads as a way people take and not as
  * a frozen stream. (Cart ruts were tried and read as cracks in ice.) From places chosen by a
- * stable hash a walker goes the way the track runs, keeping off its rims, for 4 to 11 tiles.
+ * stable hash a walker goes the way the track runs, keeping off its rims, for 2 to 6 tiles.
  * Marks lie only well inside the rim (`depth` from `trackRim`).
  */
 export function trackMarks(
@@ -171,7 +226,7 @@ export function trackMarks(
       const wide = run(x, y, 1, 0) + run(x, y, -1, 0);
       const tall = run(x, y, 0, 1) + run(x, y, 0, -1);
       const down = tall >= wide;
-      const length = 64 + Math.floor(rand(gx, gy, 4) * 112);
+      const length = 40 + Math.floor(rand(gx, gy, 4) * 64);
       const lean = Math.round((rand(gx, gy, 5) - 0.5) * 18);
       const mark = (along: number, side: number, c: readonly number[]) =>
         down ? put(x + side, y + along, c) : put(x + along, y + side, c);
@@ -180,19 +235,24 @@ export function trackMarks(
         if (k % 3 === 0) {
           const a = down ? run(x, y, -1, 0) : run(x, y, 0, -1);
           const b = down ? run(x, y, 1, 0) : run(x, y, 0, 1);
-          // In the open (the square, a crossing) it goes straight on.
-          if (a < REACH && b < REACH) {
-            const off = Math.sign(Math.trunc((b - a) / 2) + lean);
+          // In the open (the square, a crossing) it goes on aslant.
+          const open = a >= REACH || b >= REACH;
+          if (!open || k % (12 - Math.abs(lean)) < 3) {
+            const off = Math.sign(open ? lean : Math.trunc((b - a) / 2) + lean);
             if (down) x += off;
             else y += off;
           }
         }
         if (k % STRIDE === 0) {
-          const side = Math.floor(k / STRIDE) % 2 ? 1 : -3;
-          for (let i = 0; i < 3; i++)
-            for (let j = 0; j < 2; j++) mark(i, side + j, TRACK_MARK.pressed);
-          mark(3, side, TRACK_MARK.crumb);
-          mark(3, side + 1, TRACK_MARK.crumb);
+          const side = Math.floor(k / STRIDE) % 2 ? 2 : -4;
+          const back = rand(gx, gy, 6) < 0.5;
+          BOOT.forEach((row, i) => {
+            for (const j of row)
+              mark(back ? i : 5 - i, side + j, TRACK_MARK.pressed);
+          });
+          // The snow the toe pushed up.
+          mark(back ? -1 : 6, side + 1, TRACK_MARK.crumb);
+          mark(back ? -1 : 6, side + 2, TRACK_MARK.crumb);
         }
         if (down) y++;
         else x++;

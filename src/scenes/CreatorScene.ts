@@ -25,6 +25,8 @@ import { ownWakeStand } from "../core/homes";
 import { LOCAL_PLAYER } from "../core/playerid";
 import { startGame } from "../core/toolbar";
 import { maps } from "../content/maps";
+import { warmUp } from "./art-options";
+import type { BakeAhead } from "./bake-ahead";
 import { paintLook } from "./art";
 import { PLAYER_BODY_KEY } from "./art-body";
 import { PLAYER_KEY } from "./placeholder-textures";
@@ -60,6 +62,7 @@ interface Row {
 export class CreatorScene extends Phaser.Scene {
   private look: PlayerLook = DEFAULT_LOOK;
   private farm = 0;
+  private warm?: BakeAhead;
   private rows: Row[] = [];
   /** The three buttons below: a gold ring for the keyboard cursor and the action. */
   private buttons: { ring: Phaser.GameObjects.Rectangle; run: () => void }[] =
@@ -88,7 +91,13 @@ export class CreatorScene extends Phaser.Scene {
     this.dir = 0;
   }
 
+  update(): void {
+    this.warm?.step("resting");
+  }
+
   create(): void {
+    // The first maps are painted while the player chooses (note 147 W3).
+    this.warm = warmUp(this, startGame());
     fullPanel(this);
     this.add.text(60, 50, "New game", TEXT.title);
     inset(this, 56, 96, 384, 320);
