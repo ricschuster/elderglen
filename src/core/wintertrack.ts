@@ -63,26 +63,160 @@ export function trackMask(
  * Rims the track in place: a track pixel next to the snow (within 1 px, 8 neighbours)
  * takes the rim tone, and one 2 px in takes the softer tone on a checker of every other
  * pixel, so the edge is soft rather than a hard line. The image border counts as track.
+ * Returns the depth of every track pixel: 0 off the track, 1 and 2 at its rim, 3 inside.
  */
-export function trackRim(data: Uint8ClampedArray, w: number, h: number): void {
+export function trackRim(
+  data: Uint8ClampedArray,
+  w: number,
+  h: number,
+): Uint8Array {
   const mask = trackMask(data, w, h);
-  const out = (x: number, y: number) =>
-    x >= 0 && y >= 0 && x < w && y < h && mask[y * w + x] === 0;
-  const near = (x: number, y: number, r: number) => {
-    for (let dy = -r; dy <= r; dy++)
-      for (let dx = -r; dx <= r; dx++) if (out(x + dx, y + dy)) return true;
-    return false;
-  };
+  const depth = new Uint8Array(w * h);
+  // The nearest snow within 2 px across, then down.
+  const across = new Uint8Array(w * h).fill(3);
+  for (let y = 0; y < h; y++)
+    for (let x = 0, i = y * w; x < w; x++, i++) {
+      if (mask[i]) continue;
+      across[i] = 0;
+      for (let d = 1; d <= 2; d++) {
+        if (x >= d && across[i - d]! > d) across[i - d] = d;
+        if (x + d < w && across[i + d]! > d && mask[i + d]) across[i + d] = d;
+      }
+    }
   const paint = (i: number, c: readonly number[]) => {
     data[i * 4] = c[0]!;
     data[i * 4 + 1] = c[1]!;
     data[i * 4 + 2] = c[2]!;
   };
   for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x;
+    for (let x = 0, i = y * w; x < w; x++, i++) {
       if (!mask[i]) continue;
-      if (near(x, y, 1)) paint(i, TRACK_RIM[0]!);
-      else if (near(x, y, 2) && (x + y) % 2 === 0) paint(i, TRACK_RIM[1]!);
+      let near = across[i]!;
+      for (let d = 1; d <= 2; d++) {
+        if (y >= d) near = Math.min(near, Math.max(d, across[i - d * w]!));
+        if (y + d < h) near = Math.min(near, Math.max(d, across[i + d * w]!));
+      }
+      depth[i] = near;
+      if (near === 1) paint(i, TRACK_RIM[0]!);
+      else if (near === 2 && (x + y) % 2 === 0) paint(i, TRACK_RIM[1]!);
     }
+  return depth;
+}
+
+/** A boot's print, and the crumb of snow thrown up beside it. RGB. */
+export const TRACK_MARK = {
+  pressed: [128, 178, 218],
+  crumb: [226, 244, 252],
+} as const;
+
+/** Pixels each way between two places a walker may set out from. */
+const MARK_STEP = 64;
+/** How far a walker looks to each side for the middle of the track, in pixels. */
+const REACH = 44;
+/** Pixels between two prints. */
+const STRIDE = 8;
+
+/**
+ * Footprints along the track (note 147 W3), so that it reads as a way people take and not as
+ * a frozen stream. (Cart ruts were tried and read as cracks in ice.) From places chosen by a
+ * stable hash a walker goes the way the track runs, keeping off its rims, for 4 to 11 tiles.
+ * Marks lie only well inside the rim (`depth` from `trackRim`).
+ */
+export function trackMarks(
+  data: Uint8ClampedArray,
+  depth: Uint8Array,
+  w: number,
+  h: number,
+  seed: number,
+): void {
+  const free = (x: number, y: number) =>
+    x >= 0 && y >= 0 && x < w && y < h && depth[y * w + x] === 3;
+  const put = (x: number, y: number, c: readonly number[]) => {
+    if (!free(x, y)) return;
+    data.set(c, (y * w + x) * 4);
+  };
+  const rand = (x: number, y: number, salt: number) => {
+    let n =
+      Math.imul(x + salt * 131, 374761393) ^ Math.imul(y + seed, 668265263);
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    return ((n ^ (n >>> 16)) >>> 0) / 0x100000000;
+  };
+  /** Free pixels from (x, y) one way, up to `REACH`. */
+  const run = (x: number, y: number, dx: number, dy: number) => {
+    let n = 0;
+    while (n < REACH && free(x + dx * (n + 1), y + dy * (n + 1))) n++;
+    return n;
+  };
+  for (let gy = 0; gy * MARK_STEP < h; gy++)
+    for (let gx = 0; gx * MARK_STEP < w; gx++) {
+      let x = Math.floor((gx + rand(gx, gy, 1)) * MARK_STEP);
+      let y = Math.floor((gy + rand(gx, gy, 2)) * MARK_STEP);
+      // The first track pixel to the right of the place, or below it.
+      for (let k = 0; k < MARK_STEP && !free(x, y); k++)
+        if (free(x + k, y)) x += k;
+        else if (free(x, y + k)) y += k;
+      if (!free(x, y)) continue;
+      const wide = run(x, y, 1, 0) + run(x, y, -1, 0);
+      const tall = run(x, y, 0, 1) + run(x, y, 0, -1);
+      const down = tall >= wide;
+      const length = 64 + Math.floor(rand(gx, gy, 4) * 112);
+      const lean = Math.round((rand(gx, gy, 5) - 0.5) * 18);
+      const mark = (along: number, side: number, c: readonly number[]) =>
+        down ? put(x + side, y + along, c) : put(x + along, y + side, c);
+      for (let k = 0; k < length; k++) {
+        if (!free(x, y)) break;
+        if (k % 3 === 0) {
+          const a = down ? run(x, y, -1, 0) : run(x, y, 0, -1);
+          const b = down ? run(x, y, 1, 0) : run(x, y, 0, 1);
+          // In the open (the square, a crossing) it goes straight on.
+          if (a < REACH && b < REACH) {
+            const off = Math.sign(Math.trunc((b - a) / 2) + lean);
+            if (down) x += off;
+            else y += off;
+          }
+        }
+        if (k % STRIDE === 0) {
+          const side = Math.floor(k / STRIDE) % 2 ? 1 : -3;
+          for (let i = 0; i < 3; i++)
+            for (let j = 0; j < 2; j++) mark(i, side + j, TRACK_MARK.pressed);
+          mark(3, side, TRACK_MARK.crumb);
+          mark(3, side + 1, TRACK_MARK.crumb);
+        }
+        if (down) y++;
+        else x++;
+      }
+    }
+}
+
+/**
+ * The road cells of a farm (note 147 W3): every `path` cell, and the `earth` cells that lead
+ * on from one, side by side.
+ */
+export function roadCells(
+  width: number,
+  height: number,
+  path: (x: number, y: number) => boolean,
+  earth: (x: number, y: number) => boolean,
+): Uint8Array {
+  const out = new Uint8Array(width * height);
+  const open: number[] = [];
+  const add = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= width || y >= height) return;
+    const i = y * width + x;
+    if (out[i] || !(path(x, y) || earth(x, y))) return;
+    out[i] = 1;
+    open.push(i);
+  };
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) if (path(x, y)) add(x, y);
+  // The list grows while it is walked: a flood fill.
+  for (const i of open) {
+    const x = i % width;
+    const y = (i - x) / width;
+    add(x - 1, y);
+    add(x + 1, y);
+    add(x, y - 1);
+    add(x, y + 1);
+  }
+  return out;
 }
