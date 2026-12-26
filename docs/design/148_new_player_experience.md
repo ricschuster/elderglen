@@ -138,7 +138,7 @@ Filled in as packages land.
   art with its shape pass and review, V1, H1 and the balance fixes. No package branch is ahead of it. Nothing is pushed yet.
 - **Proven rows:** 1, 4, 5, 6, 7, 9, 10, 11. Rows 2, 3 and 8 wait on the fresh players.
 - **Fresh players:** 1 (keys), 2 (touch) and 3 (keys, Woodland) each met one or two moments of cost 4, all fixed. 4 (touch) and 5 (keys) passed. A pass needs no 4 or 5 and 2 or less overall, from three first days players, one by touch, on
-  the final build. So: one more first days player (`p6`, keys), more keyboard players as needed, then players from later saves
+  the final build. The three first days runs are done (`p4`, `p5`, `p6`). So: players from later saves
   (`STAGE=`, for example `day-28-first-bundle`, `season-fall`, `hall-3`).
 - **One browser at a time**, a Monitor beside each long job, restart the dev server (port 5213) after each edit.
 - **To rerun after the last fix:** `front-door`, `opening`, `guides`, `touch`, `tap`, `controls`, `mouse`, `hearthwell`, `menu-fit`,
@@ -232,6 +232,22 @@ found Oriel's trunk unasked, right about the next goal and the long one. **A pas
 
 Check: `scripts/playtest/beside.mjs`.
 
+**Player 6** (keyboard and mouse, the Woodland farm, 150 commands, days 1 to 5): frustration 2 of 5, would play on, nothing above
+3, right about the next goal and the long one. **A pass, and the third: players 4 (touch), 5 and 6.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| "The ground is too hard here" in the middle of the field, on soil that looks like the rest | 3 | An old coop lot (6 by 3) without soil; the coop stands where the player puts it now, so it digs. The strip by the path still does not |
+| The Water room's scroll said nothing | 2 | Feet three tiles under a scroll reach it too: the head is beside it there |
+| Stuck behind the sign at the hall's way out, only the doorstop answered | 2 | The doorstop no longer blocks; the whole opening of a doorway is the way out (the hall and six more had a wider one than their door) |
+| Cordelia did not answer from the side of her counter, and nothing said why | 2 | Open |
+| A dandelion drawn over the farmer | 2 | Open |
+| The farm's name and the favourite thing never came up in five days | 1 | Open |
+| Cordelia says "come in at once" inside her own shop | 1 | Open, a line for the lore session |
+| Labels over things, the red "No", the gilded letter | 1 to 2 | Open, as before |
+
+Check: `scripts/playtest/beside.mjs`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight
@@ -243,8 +259,10 @@ sold. A farm from before gets it once, on its spot or in the furniture stash. Ru
 #### How to run a fresh player
 
 Serve this worktree (`node node_modules/vite/bin/vite.js --port 5213 --strictPort`), then in the background
-`BASE_URL=http://localhost:5213/ node scripts/playtest/fresh.mjs serve <name>` (`TOUCH=1` for touch, `STAGE=<id>` for a
-later save). The agent gets a brief with these points: it is a newcomer who has never played a farming game; it ignores all
+`BASE_URL=http://localhost:5213/ node scripts/playtest/fresh.mjs serve <name>` (`TOUCH=1` for touch, `SAVE=<file>` for a
+later save: a farm the simulation played, waiting behind Continue, made with
+`SIM_SAVE=<file> SIM_SAVE_DAY=29 npm run sim:finish -- newcomer 1 30`; set its `minutes` to 420. The dev stages, `STAGE=<id>`, only jump
+the date: they still ask for the first parsnips, so they do not serve here). The agent gets a brief with these points: it is a newcomer who has never played a farming game; it ignores all
 project context and says so if it could not; it reads no file of the repository and runs only `fresh.mjs <name> <input>..` and
 Read on the picture that prints; it plays 4 or 5 days in about 130 commands like a person, not a tester. It reports first
 impressions; a timeline; when it first understood, planted, watered, slept, found the shop and the hall; every confusion with

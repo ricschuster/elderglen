@@ -1,7 +1,7 @@
 // A new player who knows nothing (note 148): one browser that is played by hand from a shell, one input at a
 // time, seeing only the screen. The game stands still between inputs, so thinking costs no game time.
 //
-//   node scripts/playtest/fresh.mjs serve <name>     start (run it in the background; BASE_URL, TOUCH=1, STAGE=<id>)
+//   node scripts/playtest/fresh.mjs serve <name>     start (run it in the background; BASE_URL, TOUCH=1, STAGE=<id>, SAVE=<file>)
 //   node scripts/playtest/fresh.mjs <name> <input>.. play, then print the path of a new picture
 //
 // Inputs, any number in a row:  key:w  key:w:800 (hold ms)  click:x,y  rclick:x,y  move:x,y  hold:x,y:ms
@@ -125,6 +125,18 @@ async function serve(name) {
       });
     });
     await p.goto(URL_);
+    if (process.env.SAVE) {
+      // A farm the simulation played (`sim:finish`, SIM_SAVE_DAY), waiting behind Continue.
+      await p.evaluate(
+        (text) => {
+          for (const k of Object.keys(localStorage))
+            if (k !== "elderglen-settings") localStorage.removeItem(k);
+          localStorage.setItem("elderglen-save", text);
+        },
+        fs.readFileSync(process.env.SAVE, "utf8"),
+      );
+      await p.goto(URL_);
+    }
     await shot();
     if (process.env.STAGE) {
       await p.waitForFunction(() => window.freshGame, null, { timeout: 60000 });
