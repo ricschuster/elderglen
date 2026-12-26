@@ -1,3 +1,4 @@
+import arrivalData from "../content/story-scenes/arrival.json";
 import endingData from "../content/story-scenes/ending.json";
 import hallData from "../content/story-scenes/hall.json";
 import { BRIDGE_MAP } from "./bridge";
@@ -45,6 +46,7 @@ interface StoryFile {
 const files: StoryFile[] = [
   hallData as unknown as StoryFile,
   endingData as unknown as StoryFile,
+  arrivalData as unknown as StoryFile,
 ];
 
 export const STORY_LINES: Record<string, string> = Object.assign(
@@ -105,6 +107,8 @@ export interface StoryState {
   lastSeatDay?: number;
   /** The day of the bridge scene; the visit on the farm waits for the morning after. */
   bridgeDay?: number;
+  /** A new farmer's welcome is still to come (note 148): set by the new game screen, gone once played. */
+  arrival?: true;
   /** Aldreth's note trail by player (`core/ending.ts`). */
   trail: Record<string, TrailState>;
 }
@@ -118,6 +122,8 @@ export const newStory = (): StoryState => ({
 
 export const BRIDGE_SCENE = "bridge-scene";
 export const VISIT_SCENE = "stage-3-visit";
+/** Cuthbert at the farm on the first morning (note 148). */
+export const ARRIVAL_SCENE = "arrival";
 
 /**
  * The ending's scenes: the bridge on the first dry, sunny, ordinary day after the
@@ -216,13 +222,15 @@ export function lastSeatDue(g: GameState): StoryScene | undefined {
  * 20:00 in the order the rooms were finished, on a day after the room's, one a day.
  * Once The Last Seat room is open the days fall away and each visit to the hall plays
  * the next (`visitUsed`: this visit has had one, or has just finished a room). The
- * Last Seat comes after them all, at any hour.
+ * Last Seat comes after them all, at any hour. A new farmer's welcome goes before all.
  */
 export function dueStoryScene(
   g: GameState,
   mapId: string,
   visitUsed = false,
 ): StoryScene | undefined {
+  if (g.story.arrival)
+    return isFarmMap(mapId) ? storySceneById(ARRIVAL_SCENE) : undefined;
   const ending = dueEndingScene(g, mapId);
   if (ending) return ending;
   const open = g.hall.roomOpen(LAST_ROOM);
@@ -253,6 +261,8 @@ export function finishStory(g: GameState, id: string): void {
     giveElfLetter(g);
   }
   if (id === VISIT_SCENE) giveMark(g);
+  // The welcome is not the day's one scene.
+  if (id === ARRIVAL_SCENE) return void delete g.story.arrival;
   g.story.day = g.day.clock.day;
   if (id === LAST_SEAT_SCENE) g.story.lastSeatDay = g.day.clock.day;
 }

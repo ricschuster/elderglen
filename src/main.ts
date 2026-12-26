@@ -23,6 +23,7 @@ import { SavesScene } from "./scenes/SavesScene";
 import { TitleScene } from "./scenes/TitleScene";
 import { SlotsScene } from "./scenes/SlotsScene";
 import { CreatorScene } from "./scenes/CreatorScene";
+import { IntroScene } from "./scenes/IntroScene";
 import { NameScene } from "./scenes/NameScene";
 import { LobbyScene } from "./scenes/LobbyScene";
 import { ShopScene } from "./scenes/ShopScene";
@@ -110,6 +111,7 @@ loadUiFont()
         TitleScene,
         SlotsScene,
         CreatorScene,
+        IntroScene,
         OptionsScene,
         FarmScene,
         ShopScene,

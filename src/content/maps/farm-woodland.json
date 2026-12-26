@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 9,
-  "nextobjectid": 949,
+  "nextobjectid": 956,
   "properties": [
     {
       "name": "waterKind",
@@ -2951,8 +2951,8 @@
           "name": "vi_fence",
           "class": "mark",
           "type": "mark",
-          "x": 992,
-          "y": 256,
+          "x": 96,
+          "y": 160,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -2964,8 +2964,8 @@
           "name": "vi_player",
           "class": "mark",
           "type": "mark",
-          "x": 992,
-          "y": 224,
+          "x": 96,
+          "y": 128,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -2977,8 +2977,8 @@
           "name": "vi_earth",
           "class": "mark",
           "type": "mark",
-          "x": 992,
-          "y": 240,
+          "x": 96,
+          "y": 144,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -2990,8 +2990,8 @@
           "name": "vi_down",
           "class": "path",
           "type": "path",
-          "x": 992,
-          "y": 256,
+          "x": 96,
+          "y": 160,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -3012,8 +3012,8 @@
           "name": "vi_gate",
           "class": "path",
           "type": "path",
-          "x": 992,
-          "y": 240,
+          "x": 96,
+          "y": 144,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -3038,8 +3038,8 @@
           "name": "vi_off",
           "class": "path",
           "type": "path",
-          "x": 1056,
-          "y": 272,
+          "x": 160,
+          "y": 176,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -3051,6 +3051,128 @@
             },
             {
               "x": 80,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 949,
+          "name": "ar_cuthbert",
+          "class": "mark",
+          "type": "mark",
+          "x": 96,
+          "y": 128,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 950,
+          "name": "ar_far",
+          "class": "mark",
+          "type": "mark",
+          "x": 224,
+          "y": 128,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 951,
+          "name": "ar_player",
+          "class": "mark",
+          "type": "mark",
+          "x": 128,
+          "y": 128,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 952,
+          "name": "ar_view",
+          "class": "mark",
+          "type": "mark",
+          "x": 160,
+          "y": 112,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 953,
+          "name": "ar_in",
+          "class": "path",
+          "type": "path",
+          "x": 224,
+          "y": 128,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -96,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 954,
+          "name": "ar_off_1",
+          "class": "path",
+          "type": "path",
+          "x": 96,
+          "y": 128,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 16
+            },
+            {
+              "x": 32,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "id": 955,
+          "name": "ar_off_2",
+          "class": "path",
+          "type": "path",
+          "x": 128,
+          "y": 144,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 128,
               "y": 0
             }
           ]
