@@ -141,6 +141,7 @@ import {
   type MapArtEnv,
   type MapArtPass,
 } from "./mapart";
+import { paintRockMargin } from "./rock-margin";
 import { TILES_KEY } from "./placeholder-textures";
 import {
   setSoilLayer,
@@ -2448,6 +2449,10 @@ function paintWoods(env: MapArtEnv): boolean {
       const source = textures.get(key).getSourceImage() as CanvasImageSource;
       ctx.drawImage(source, x * ts, y * ts, ts, ts);
     }
+  if (!marginOf(env)) {
+    const rock = paintRockMargin(env);
+    if (rock) margins.set(env.scene, rock);
+  }
   if (!any) return true;
   for (const t of pickWoodTrees(
     env.width,

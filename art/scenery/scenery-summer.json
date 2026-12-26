@@ -109,7 +109,9 @@
     "scenery-summer-stairs-brown-2-low",
     "scenery-summer-stairs-brown-2-short",
     "scenery-summer-stairs-brown-3-low",
-    "scenery-summer-stairs-brown-3-short"
+    "scenery-summer-stairs-brown-3-short",
+    "scenery-summer-costume-stall",
+    "scenery-summer-cake-board"
   ],
   "anchors": {
     "scenery-summer-bush-a": [33, 63],
@@ -220,6 +222,8 @@
     "scenery-summer-stairs-brown-2-low": [33, 63],
     "scenery-summer-stairs-brown-2-short": [33, 63],
     "scenery-summer-stairs-brown-3-low": [33, 63],
-    "scenery-summer-stairs-brown-3-short": [33, 63]
+    "scenery-summer-stairs-brown-3-short": [33, 63],
+    "scenery-summer-costume-stall": [33, 63],
+    "scenery-summer-cake-board": [33, 63]
   }
 }

@@ -347,15 +347,18 @@ export function castDistance(power: number, range: number): number {
 
 /**
  * The tile a cast lands on, or undefined if the line falls on dry ground. With
- * assist on, the cast is fixed to the middle of the water in range (note 21).
+ * assist on, the cast is fixed to the middle of the water in range (note 21). At an ice
+ * hole every cast lands in the nearest hole, however long the charge (note 82).
  */
 export function landing(
   water: number[],
   range: number,
   power: number,
   assist: Assist,
+  hole = false,
 ): number | undefined {
   if (water.length === 0) return undefined;
+  if (hole) return water[0];
   if (assist === 0) {
     const d = castDistance(power, range);
     return water.includes(d) ? d : undefined;

@@ -40,6 +40,12 @@ export function quarryBridgeNews(g: GameState): boolean {
   return true;
 }
 
+/** The Quarry's pool is rain water: nothing lives in it, so no rod and no pot works there (note 147 M3). */
+export function isRainPool(mapId: string): boolean {
+  return mapId === "quarry";
+}
+export const RAIN_POOL_LINE = "Only rain water. Nothing lives in it.";
+
 /** What the ruined bridge says when tried, as the greenhouse door does. */
 export const QUARRY_BRIDGE_LINE =
   "The bridge is out. Finish the Foragers' Shelf bundles at the village hall to mend it.";

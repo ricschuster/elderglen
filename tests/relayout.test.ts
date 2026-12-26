@@ -135,6 +135,7 @@ describe("natural things", () => {
     const g = emptied();
     const w = g.areas.quarry!;
     for (const r of w.rocks.save()) w.rocks.remove(r.x, r.y);
+    for (const t of [...w.trees.each()]) w.trees.remove(t.x, t.y);
     w.rocks.add(1, 0, "iron", 2);
     w.rocks.add(3, 0, "gold");
     relayoutSave(g, NONE, only(mapOfRows(["E..#.."]), "quarry"), {});
@@ -307,5 +308,13 @@ describe("a saved game on a reshaped real map", () => {
     expect([...twice.chests.each(ID)].map(at)).toEqual(
       [...back.chests.each(ID)].map(at),
     );
+  });
+
+  it("leaves a player in the mine yard once the mines are open", () => {
+    const g = newGame();
+    g.day.clock.day = 8;
+    g.at = { map: "mountain", x: 70, y: 13 };
+    relayoutSave(g, { mountain: 1 });
+    expect(g.at).toEqual({ map: "mountain", x: 70, y: 13 });
   });
 });

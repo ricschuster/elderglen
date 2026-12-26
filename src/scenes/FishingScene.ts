@@ -392,6 +392,7 @@ export class FishingScene extends Phaser.Scene {
       this.rod.range,
       Math.min(this.charge, 1),
       this.assist,
+      this.cfg.ice !== undefined,
     );
     if (spot === undefined) {
       this.text.setText("The line falls on dry ground. Try again.");
