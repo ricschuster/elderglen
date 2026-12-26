@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mapFiles, maps } from "../src/content/maps";
+import { sceneryGlows } from "../src/core/scenerymark";
+import { houseGlows } from "../src/core/villagelights";
 import { markTile, pathTiles, stageNames } from "../src/core/map";
 import spots from "../src/content/festival-spots.json";
 import { serviceLabel } from "../src/core/labels";
@@ -514,24 +516,65 @@ describe("the Hearthwell shell (note 77, #645)", () => {
   });
 });
 
-describe("village trees (note 77 decision 6)", () => {
-  it("are placed, all cosmetic oaks, and the maps still validate", () => {
-    expect(town.trees.length).toBeGreaterThanOrEqual(20);
-    expect(town.trees.every((t) => t.cosmetic === true)).toBe(true);
+// Note 147 W2: the trees stand for good, as scenery on closed tiles, and a wood frames the map.
+const standing = town.scenery.filter((m) => /^tree-|^giant-oak$/.test(m.art));
+
+describe("village trees (note 77 decision 6, note 147 W2)", () => {
+  it("are fixed scenery, with none left to chop or shake", () => {
+    expect(town.trees).toEqual([]);
+    expect(standing.length).toBeGreaterThanOrEqual(80);
+    expect(standing.filter((t) => t.art === "giant-oak")).toHaveLength(1);
     expect(maps.problems()).toEqual([]);
   });
-  it("are mature, off the streets, and stay reachable around", () => {
-    for (const t of town.trees) {
-      expect(t.stage).toBe(5);
-      expect(town.canPlantTree(t.x, t.y)).toBe(true);
+  it("stand on closed tiles off the streets, and every door stays in reach", () => {
+    for (const t of standing) {
+      expect(town.isBlocked(t.x, t.y), `${t.x},${t.y}`).toBe(true);
+      expect(town.isPath(t.x, t.y), `${t.x},${t.y}`).toBe(false);
     }
-    const entry = town.entry("from_farm");
-    expect(entry).toBeDefined();
-    const seen = town.reachable(entry as { x: number; y: number });
+    const seen = town.reachable(town.entry("from_farm")!);
     for (const id of DOORS) {
       const e = town.entry(`from_${id}`);
       expect(seen.has(`${e?.x},${e?.y}`)).toBe(true);
     }
+  });
+  it("leaves no open tile shut in", () => {
+    const seen = town.reachable(town.entry("from_farm")!);
+    const before = [
+      [3, 16],
+      [97, 12],
+      [61, 105],
+    ] as const;
+    for (const [x, y] of before)
+      expect(seen.has(`${x},${y}`) || town.isBlocked(x, y)).toBe(true);
+  });
+});
+
+describe("the village's light (note 147 W2)", () => {
+  it("lights every house, and the hall only once it is restored", () => {
+    const dark = houseGlows(town, "hearthwell", false);
+    const lit = houseGlows(town, "hearthwell", true);
+    expect(lit.length).toBe(dark.length + 4);
+    for (const id of DOORS.filter((d) => d !== "hall")) {
+      const door = town.exits.find((e) => e.id === id)!;
+      expect(
+        dark.some((l) => Math.hypot(l.x - door.x, l.y - door.y) < 9),
+        id,
+      ).toBe(true);
+    }
+    expect(houseGlows(town, "forest", true)).toEqual([]);
+  });
+  it("keeps the middle of the square dark enough for its festivals", () => {
+    const pools = [
+      ...houseGlows(town, "hearthwell", true),
+      ...sceneryGlows(town.scenery),
+    ];
+    for (const [x, y] of [
+      [74, 70],
+      [70, 70],
+      [78, 71],
+    ] as const)
+      for (const l of pools)
+        expect(Math.hypot(l.x - x, l.y - y)).toBeGreaterThan(l.radius);
   });
 });
 
@@ -616,8 +659,6 @@ describe("the Hearthwell town plan (note 127)", () => {
       expect(net.has(`${x},62`), `${x}`).toBe(true);
       expect(net.has(`${x},63`), `${x}`).toBe(true);
     }
-    // Every cosmetic tree stands clear of the new roads and lots.
-    for (const t of town.trees) expect(town.isPath(t.x, t.y)).toBe(false);
   });
 });
 

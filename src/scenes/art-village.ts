@@ -3,6 +3,7 @@ import { BRIDGE_MAP } from "../core/bridge";
 import { paintEastBridge } from "./bridge-draw";
 import { glimpseKey } from "../core/artseason";
 import { footOrigin } from "./ambient";
+import { LANTERN_DATA } from "./art-scenery";
 import {
   FADE_ALONE_DATA,
   FADE_FOLLOW_DATA,
@@ -245,6 +246,16 @@ export function paintVillage(env: MapArtEnv): Set<string> {
     // An outlying building's door is well off its middle; the shadow lies under the lot.
     const middle = column === undefined ? x : (lot.x + lot.w / 2) * ts;
     env.add(footShadow(env.scene, middle, y - 1, lot.w * ts * 0.8));
+    // The windows lit from inside (note 147 W2), shown while the village lamps burn.
+    const litKey = key.replace(/-([a-z]+)$/, "-lit-$1");
+    if (have(litKey)) {
+      const lit = footOrigin(env.scene.add.image(x, y, litKey), litKey)
+        .setDepth(image.depth + 0.001)
+        .setVisible(false);
+      lit.setData(LANTERN_DATA, (on: boolean) => lit.setVisible(on));
+      image.setData(FADE_FOLLOW_DATA, [lit]);
+      env.add(lit);
+    }
     placed = image;
     return true;
   };

@@ -68,6 +68,10 @@ function walked(map: FarmMap, from: [number, number]): Set<string> {
   return seen;
 }
 
+/** What the day adds to the village's own trees, gardens and lamps (note 147 W2). */
+const added = (day: FarmMap, plain: FarmMap) =>
+  day.scenery.slice(plain.scenery.length);
+
 describe("Hearthwell's festivals in their own pictures (note 147 A6c)", () => {
   for (const [key, season, from, own] of DAYS) {
     const l = LAYOUTS.find((q) => q.key === key)!;
@@ -75,8 +79,8 @@ describe("Hearthwell's festivals in their own pictures (note 147 A6c)", () => {
     const day = maps.getWith(l.map, new Set([l.hold!]));
 
     it(`${key}: draws its scenery that day only, on closed ground`, () => {
-      expect(plain.scenery).toEqual([]);
-      expect(day.scenery.length).toBeGreaterThan(12);
+      expect(plain.scenery.some((m) => m.art === own)).toBe(false);
+      expect(added(day, plain).length).toBeGreaterThan(12);
       expect(day.problems()).toEqual([]);
       expect(day.scenery.some((m) => m.art === own)).toBe(true);
       const id = l.hold!.replace("festival-", "");
@@ -86,7 +90,7 @@ describe("Hearthwell's festivals in their own pictures (note 147 A6c)", () => {
     });
 
     it(`${key}: has every piece in its season`, () => {
-      for (const m of day.scenery) {
+      for (const m of added(day, plain)) {
         if (!isSceneryName(m.art)) throw new Error(m.art);
         expect(sceneryIn(m.art, season), m.art).toBe(m.art);
       }

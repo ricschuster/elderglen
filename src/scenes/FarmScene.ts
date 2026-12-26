@@ -202,6 +202,7 @@ import {
 import { drawMapArt, type MapLayerArt } from "./mapart";
 import { drawScenery, lightScenery, wakeScenery, WAKE_MS } from "./art-scenery";
 import { sceneryAt, sceneryGlows, type SceneryMark } from "../core/scenerymark";
+import { houseGlows } from "../core/villagelights";
 import { HEDGE_NIGHT, isHedgeMap } from "../core/hedgemaze";
 import { MAP_PASSES } from "./map-passes";
 import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
@@ -993,6 +994,7 @@ export class FarmScene extends Phaser.Scene {
     );
     this.sceneryMarks = this.map.scenery;
     painted.push(...this.scenery);
+    this.lampArt = painted;
     this.doorParts = [];
     for (const drawn of painted)
       for (const o of drawn.objects)
@@ -4785,7 +4787,7 @@ export class FarmScene extends Phaser.Scene {
     this.lampsNow = on;
     if (this.lampsWereOn !== undefined && this.lampsWereOn !== on)
       this.render();
-    if (this.lampsWereOn !== on) lightScenery(this.scenery, on);
+    if (this.lampsWereOn !== on) lightScenery(this.lampArt, on);
     this.lampsWereOn = on;
     this.checkLights();
     this.checkShopDoors();
@@ -4843,8 +4845,18 @@ export class FarmScene extends Phaser.Scene {
     const lights = [
       ...lightLayer(this.state, this.mapId, at, on),
       ...(on ? sceneryGlows(this.sceneryMarks) : []),
+      ...(on
+        ? houseGlows(this.map, this.mapId, hallRestored(this.state.hall))
+        : []),
       ...candleGlows(shrineStands(this), this.state.shrine.candles),
-    ];
+    ].filter(
+      // Only what reaches the view: a village has some eighty lights.
+      ({ x, y, radius }) =>
+        (x + radius + 1) * ts > ox &&
+        (x - radius) * ts < ox + w &&
+        (y + radius + 1) * ts > oy &&
+        (y - radius) * ts < oy + h,
+    );
     // The texture keeps its picture between frames, so refill it only on a change.
     if (this.lightRedraw.changed(this.mapId, ox, oy, w, h, colour, lights)) {
       this.night.fill(colour, 1);
@@ -4893,6 +4905,8 @@ export class FarmScene extends Phaser.Scene {
   private lampsWereOn: boolean | undefined;
   /** The map's fixed scenery, whose lanterns light with the lamps. */
   private scenery: MapLayerArt[] = [];
+  /** All the map's painted art, whose lanterns and lit windows go on with the lamps. */
+  private lampArt: readonly MapLayerArt[] = [];
   /** The scenery that shows now, for its light. */
   private sceneryMarks: readonly SceneryMark[] = [];
 

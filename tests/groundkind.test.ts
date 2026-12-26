@@ -42,8 +42,11 @@ describe("ground kinds (note 147 E1)", () => {
   });
 
   it("draws the hedge mazes' walls by their own pass, not as woods", () => {
-    expect(["forest", "green", "farm"].every(hasWoodsArt)).toBe(true);
-    expect(["hedge", "hedge-even", "hearthwell"].some(hasWoodsArt)).toBe(false);
+    // The village has the painted woods without being a wild map (note 147 W2).
+    expect(["forest", "green", "farm", "hearthwell"].every(hasWoodsArt)).toBe(
+      true,
+    );
+    expect(["hedge", "hedge-even"].some(hasWoodsArt)).toBe(false);
     expect(woodWeightsOf("mountain")![0]![0]).toBe("pine");
     expect(woodWeightsOf("forest")).toBeUndefined();
   });

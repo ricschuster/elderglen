@@ -71,6 +71,7 @@ import {
   EARTH_SHEETS,
   earthSheetsOf,
   hasMeadows,
+  hasWildWoods,
   hasWoodsArt,
   waterLookAt,
   woodMasses,
@@ -120,10 +121,15 @@ import {
   type MeadowMap,
 } from "../core/meadows";
 import { hashBytes } from "../core/mapcache";
-import { grownArtKey, treeArtOf, youngArtKey } from "../core/treeart";
+import {
+  grownArtKey,
+  treeArtOf,
+  youngArtKey,
+  type TreeArt,
+} from "../core/treeart";
 import { clumpGroups } from "../core/treeclumps";
 import { leafLitter, LITTER_STAMPS } from "../core/litter";
-import type { TreeKind } from "../core/map";
+import type { TiledObject, TreeKind } from "../core/map";
 import {
   type AmbientSources,
   ensureAmbientTextures,
@@ -2097,7 +2103,7 @@ function meadowMapOf(
   const objects = layer("objects");
   const soil = layer("soil");
   const trees = (layer("markers")?.objects ?? [])
-    .filter((o) => (o.class ?? o.type) === "tree")
+    .filter((o) => (o.class ?? o.type) === "tree" || standingTreeOf(o))
     .map((o) => ({
       x: Math.floor(o.x / env.ts),
       y: Math.floor(o.y / env.ts),
@@ -2379,7 +2385,7 @@ const layerOf = (env: MapArtEnv, name: string) =>
  * masses of them (`woodMasses`; the rest are lone bushes).
  */
 function woodCells(env: MapArtEnv): (x: number, y: number) => boolean {
-  const objects = isWildGround(env.mapId) ? layerOf(env, "objects") : undefined;
+  const objects = hasWildWoods(env.mapId) ? layerOf(env, "objects") : undefined;
   const isTree = (x: number, y: number) =>
     env.tile(x, y, objects) === TILE.tree;
   if (!objects) return isTree;
@@ -2397,6 +2403,8 @@ function woodCells(env: MapArtEnv): (x: number, y: number) => boolean {
  * on its border. The Quarry and the cove are closed in by rock and get none.
  */
 function marginOf(env: MapArtEnv): Margin | undefined {
+  // The village's rivers and roads end at its edge (note 147 W2), so nothing is drawn past it.
+  if (env.mapId === "hearthwell") return undefined;
   if (!isWildGround(env.mapId)) return WOOD_MARGIN;
   if (!hasWoodsArt(env.mapId)) return undefined;
   const { width, height } = env;
@@ -2415,7 +2423,7 @@ function marginOf(env: MapArtEnv): Margin | undefined {
  * opening a road leaves by (`roadExits`).
  */
 function runsOnOf(env: MapArtEnv): (x: number, y: number) => boolean {
-  const ground = isWildGround(env.mapId) ? layerOf(env, "ground") : undefined;
+  const ground = hasWildWoods(env.mapId) ? layerOf(env, "ground") : undefined;
   if (!ground) return () => false;
   const objects = layerOf(env, "objects");
   const exits = roadExits(
@@ -2474,7 +2482,7 @@ function loneTreeKey(env: MapArtEnv, x: number, y: number): string {
  */
 function paintWoods(env: MapArtEnv): boolean {
   if (!hasWoodsArt(env.mapId) || !hasGlimpseArt(env.season)) return false;
-  const wild = isWildGround(env.mapId);
+  const wild = hasWildWoods(env.mapId);
   if (wild && env.layer.name !== "objects") return false;
   const textures = env.scene.textures;
   const weights = woodWeightsOf(env.mapId) ?? WOOD_KIND_WEIGHTS;
@@ -2560,7 +2568,7 @@ function floorFieldOf(env: MapArtEnv): FloorField | undefined {
   if (!hasWoodsArt(env.mapId) || !hasGlimpseArt(env.season)) return undefined;
   const objects = layerOf(env, "objects");
   if (!objects) return undefined;
-  const isWood = isWildGround(env.mapId)
+  const isWood = hasWildWoods(env.mapId)
     ? woodCells(env)
     : (x: number, y: number) => env.tile(x, y, objects) === TILE.tree;
   const weights = woodWeightsOf(env.mapId) ?? WOOD_KIND_WEIGHTS;
@@ -2617,7 +2625,7 @@ function woodsFloorField(
 ): FloorField {
   const m = WOOD_MARGIN;
   const { ts, width, height } = env;
-  const objects = isWildGround(env.mapId) ? layerOf(env, "objects") : undefined;
+  const objects = hasWildWoods(env.mapId) ? layerOf(env, "objects") : undefined;
   const solid = (x: number, y: number) => {
     const id = env.tile(x, y, objects);
     return id === TILE.tree || id === TILE.wall;
@@ -2667,22 +2675,32 @@ function woodsFloorField(
   return { steps, cells, w: gw * ts, h: gh * ts, ox, oy };
 }
 
+/** The drawn tree of a `tree-*` scenery marker (the village's trees), if it is one. */
+function standingTreeOf(o: TiledObject): TreeArt | undefined {
+  if ((o.class ?? o.type) !== "scenery") return undefined;
+  const name = o.properties?.find((q) => q.name === "art")?.value;
+  return (["oak", "birch", "pine", "yew"] as const).find(
+    (art) => name === `tree-${art}`,
+  );
+}
+
 /**
  * The farm's free standing trees (the `markers` layer's `tree` objects) as clumps of floor
  * trees (note 125 step 6 T3): each clump stands on one shared pool. A tree drawn with
  * no art yet (a kind without a sheet) is left out.
  */
 function fieldClumps(env: MapArtEnv, ox: number, oy: number): FloorTree[][] {
-  const wild = isWildGround(env.mapId);
+  const wild = hasWildWoods(env.mapId);
   const markers = env.json.layers.find((l) => l.name === "markers");
   const placed: { x: number; y: number; tree: FloorTree }[] = [];
   for (const o of markers?.objects ?? []) {
-    if (o.type !== "tree") continue;
+    const standing = standingTreeOf(o);
+    if (o.type !== "tree" && !standing) continue;
     const kind = o.properties?.find((q) => q.name === "kind")?.value;
     // A wild map marks seedlings and saplings too: they cast no pool.
     const stage = o.properties?.find((q) => q.name === "stage")?.value;
     if (wild && typeof stage === "number" && stage < 5) continue;
-    const art = treeArtOf(kind as TreeKind | undefined);
+    const art = standing ?? treeArtOf(kind as TreeKind | undefined);
     if (!env.scene.textures.exists(grownArtKey(art, env.season))) continue;
     const tx = Math.floor(o.x / env.ts);
     const ty = Math.floor(o.y / env.ts);

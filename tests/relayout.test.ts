@@ -318,3 +318,37 @@ describe("a saved game on a reshaped real map", () => {
     expect(g.at).toEqual({ map: "mountain", x: 70, y: 13 });
   });
 });
+
+describe("a save from before Hearthwell was dressed (note 147 W2)", () => {
+  const town = maps.get("hearthwell");
+  // A trunk now, open lawn before.
+  const shut = town.scenery.find((m) => m.art === "tree-oak")!;
+
+  it("puts the player and a parked horse back on open ground in reach", () => {
+    const g = newGame();
+    g.animals.stableBuilt = true;
+    const back = deserialize(
+      JSON.stringify({
+        ...JSON.parse(serialize(g)),
+        at: { map: "hearthwell", x: shut.x, y: shut.y },
+      }),
+    )!;
+    back.animals.horse.parked = { map: "hearthwell", x: shut.x, y: shut.y };
+    relayoutSave(back, {});
+    const seen = town.reachable(town.entry("from_farm")!);
+    for (const p of [back.at!, back.animals.horse.parked!]) {
+      expect(town.isBlocked(p.x, p.y)).toBe(false);
+      expect(seen.has(tileKey(p.x, p.y))).toBe(true);
+      expect(Math.hypot(p.x - shut.x, p.y - shut.y)).toBeLessThan(6);
+    }
+  });
+
+  it("leaves somebody who stands well where they are", () => {
+    const g = newGame();
+    const text = JSON.stringify({
+      ...JSON.parse(serialize(g)),
+      at: { map: "hearthwell", x: 75, y: 66 },
+    });
+    expect(deserialize(text)!.at).toMatchObject({ x: 75, y: 66 });
+  });
+});
