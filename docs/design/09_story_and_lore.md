@@ -65,7 +65,7 @@ remains of an old waystation, and finishing the hall bundles restores it.
 
 ### The lore so far
 
-- A kingdom once stood along the old road. A dark lord broke it and was in turn
+- (Order of events replaced 2026-12-26, see "Kestrey and the rings".) A kingdom once stood along the old road. A dark lord broke it and was in turn
   driven back, then banished far away. He is not in the game as a physical
   presence. His influence can leak back in.
 - The valley was the kingdom's kitchen garden. It fed the road. It survived
@@ -582,6 +582,85 @@ nothing and she never mentions it (see Neglect).
   Open: the exact gold and item counts (note 07), and how she differs from
   Radagast beyond the hook.
 
+### The true story of ring 1 (locked by the owner, 2026-12-26)
+
+This is the settled version. Where anything else in the notes or the game text differs, this wins. Do not re-ask.
+
+1. An age ago an evil rose to huge power and was pushed back. The world went quiet, and people slowly forgot.
+2. In that quiet a kingdom grew, Kestrey, along a road with houses where any traveller was fed. Its capital was
+   Highsill, far in the east.
+3. The road's last and smallest house was in our valley. It fed whoever came that far. It is now the hall.
+4. The ruler served the midwinter soup at a different house each year. When it was Hearthwell's turn she borrowed the
+   cook's hat, and hats have stayed on ever since.
+5. Guests repaid a meal by helping the next person, and one extra place was always laid for whoever was still on the
+   road.
+6. About 500 years ago the dark began to stir again. Lamps failed, travel grew rare and the kingdom faded. Only a few
+   people saw why, and nobody believed them.
+7. Those few cut his name out of the books and let small places be forgotten, to keep them safe.
+8. One midwinter night a stranger knocked at the hall's back door, washed up and left. It was Queen Edony, saying
+   goodbye. The next day friends took the bridge down and numbered its stones.
+9. Edony went home to Highsill and kept its kitchens lit.
+
+When the game begins, ring 1 keeps its hats, ledgers and extra plate and has no idea why; in ring 2 the elves are
+starting to leave; in ring 3 Highsill is at war and thinks the valley is long gone. The player mends the hall for
+ordinary, neighbourly reasons. That fills the table, which brings back the bridge, which reopens the road.
+
+### Kestrey and the rings, owner answers (2026-12-26)
+
+- **What ring 1 should feel like (owner).** Folk living together in peace, mostly unaware of what goes on outside
+  the valley. Travel still happens (Lane's cart by the ford), but not often and not at scale. The game must feel
+  good to a player who never gets into the lore. The Shire is shorthand for feel only (ADR 0003).
+- **Where Kestrey was (decided).** It was the whole road (note 144). Ring 1 holds its last house, the kitchen. Ring 2,
+  Evenglade, lies partway along it. Ring 3 is Highsill, the old capital, where the first lamp was hung and where the
+  lamps began to fail. The owner likened ring 2 to Rivendell and ring 3 to Minas Tirith: feel only, the look and
+  names must be our own.
+- **Highsill now (decided).** Still lived in, but faded: a few proud people keep a city much too big for them. They
+  believe the valley is lost, as the valley has forgotten them. _Considered:_ empty ruins; lost to the shadow and won
+  back; no fallen capital (Stardew, from memory, unchecked).
+- **How Highsill held on (decided).** Some people would not leave, so Queen Edony stayed with them. The road lamps were
+  out, but they kept their kitchen fires lit and got by. Ring 1 does not tell this.
+- **The valley was never important (decided).** It is a small valley in a big country. It did not feed the kingdom; its
+  house was the last and smallest on the road and fed whoever came that far. This replaces "the kingdom's kitchen
+  garden" above and in note 144.
+- **Why it was forgotten (decided).** The evil in the East was rising again, and travel on the old road grew dangerous
+  and rare. Small places like this one were hidden, or rather left to be forgotten, so as not to draw attention. It
+  felt important at the time. Nobody now knows why it was done, and nothing marks this valley out from the others.
+- **The bridge (decided).** Friends took it down with care, as part of that. It was not a flood and not an enemy.
+- **The folk (decided).** They do not seem special either, until the story unfolds over the rings.
+- **The rest of the retelling (owner: "mostly right").** The ruler served the midwinter soup at a different house each
+  year, and once it was Hearthwell's turn: she borrowed the cook's hat, and hats have stayed on since. Highsill supposes
+  the little places at the road's end are long gone. The valley supposes the road never went anywhere much.
+- **The visit by the back door (decided, kept small).** The night before the bridge came down, a stranger in a borrowed
+  post coat knocked at the hall's back door, washed up, and left. The valley never knew who she was. A careful reader
+  can guess it was Edony, saying goodbye to one small place among many. The extra plate, the scattered song, the last
+  page and Lane's first errand lead to it.
+- **Dropped from note 144:** the valley feeding the whole road and the crowds of refugees. The
+  child sent west is dropped too (decided): the visit is only a goodbye. How Aldreth descends from the old line needs
+  another explanation, for ring 2 or 3. Built pages, hall scenes and Lane's note trail still tell the old version. They
+  are listed under "To rewrite" in note 144.
+- **The long history (decided, owner's telling).** This replaces "a dark lord broke the kingdom" in "The lore so far".
+  1. An age ago the evil rose to huge power and was at last pushed back.
+  2. Things seemed quiet, and in that quiet the kingdom rose. The old stories passed into myth, and fewer and fewer
+     people remembered them.
+  3. About 500 years ago the dark began to rise again, very slowly and at first unnoticed. The kingdom faded, old
+     alliances were forgotten, and the evil crept back across ring 3, hidden and mostly as whispers.
+  4. As the game begins, ring 3 is at war with it again. In ring 2 elves are leaving for other shores. Ring 1 is
+     blissfully unaware.
+- **Who had it forgotten (decided).** A few people did notice, and nobody believed them: Queen Edony, who saw the first
+  lamps fail, the stonekeeper who took down the bridge, and the carriers. The small places were quietly left off the
+  maps, nobody wrote down the real reason, and it was lost within a few generations. The carriers, and so Lane, still
+  know a little. Ring 1 holds no record of the reason for the player to find.
+- **The ford (decided).** It is a long way round: days away by cart, and often too high to cross. A carrier can make the
+  trip, a farmer with crops to water cannot. The mended bridge turns days into an afternoon. It stays off every map.
+  The lines that mention it (Lane, the road news) already fit. _Considered:_ a ford that leads only to local farms.
+- **The scraped-away name (decided).** It is Surt's. The few who noticed feared that naming him would draw his attention,
+  so they cut the name out wherever they found it, the same thinking that hid the valley. It backfired: with no name
+  left, people forgot there was anything to watch for. The player learns this in ring 2 or 3. Ring 1 shows only the
+  gap (note 144). _Considered:_ no gap; someone else's name; nothing like it (Stardew, from memory, unchecked).
+- Open: why his name stood in the hall's guest book at all; how a war in ring 3 fits the tone rules (no scares) and "Highsill now" above; how the elves' leaving is made
+  our own (ADR 0003) and what it means for Oriel and Thalwen; and the road's name (Candleway in note 144; the owner
+  said "queensroad").
+
 ## Cast balance
 
 The current state of the ring 1 cast, with races, genders and households, is in
@@ -712,5 +791,5 @@ Rule for this game, in the same spirit:
   the stage 5 errand plan are decided above.
 - Who fills the open named slots in the cast balance table.
 - The crossroads town's full building list.
-- The shadow in ring 3 (issue #5, what centre 3 is).
+- The shadow in ring 3 (issue #5). Its place is Highsill, decided above.
 - Whether any of this needs an ADR once settled.

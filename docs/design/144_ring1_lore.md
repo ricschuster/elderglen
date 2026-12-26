@@ -1,5 +1,7 @@
 # 144 Ring 1 lore: the kingdom of the road
 
+**Partly replaced 2026-12-26.** Where this note differs from "The true story of ring 1" in note 09, note 09 wins.
+
 Status: written 2026-12-22 under the completion run (note 143, block B, rulings 4 and 5). Nothing is built. Note
 09 is binding and this note only adds to it. The finished texts are in `144_ring1_lore_texts.md`. All numbers are
 placeholders for note 07. Everything about Stardew here is from memory and unchecked.
@@ -320,6 +322,24 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 - A search of the new names before release.
 - Whether Hester Thimblemoss of note 83 and Hester of the village should share a name. Left alone. If asked, the villager was named for her.
 - What was scraped away, and by whom, is for the ring 2 design (#20).
+
+## To rewrite (2026-12-26)
+
+For the locked story in note 09. The new wording is in `drafts/ring1_lore_rewrites.md`, approved by the owner.
+Nothing is changed yet: the words are in the texts note and in
+`src/content/` (`lore-pages.json`, `songs.json`, `story-scenes/hall.json`).
+
+| Text | What no longer fits |
+| --- | --- |
+| `page-04`, Kitchen Ledger | 1,140 loaves in a week, sent east |
+| `page-08`, The Four Shares | Agreed at Hearthwell; the valley folk alone feed the road |
+| `page-14`, Log from the Fall | The crowds; the queen coming "as always" |
+| `page-16`, Last Leaf of the Roll | The queen's ride with forty companions; the road lost in one winter |
+| `page-17`, Nettie's Copybook | The baby that went with the post. The little hammer (also `page-11`) needs a new end |
+| `page-18`, the queen's letter | One special valley, where it should be one small place of many |
+| `page-20`, the last leaf | The child; the warden must not know who she is |
+| `hall-scene-larder` | The tally of 1,140 and "somebody's kitchen garden" |
+| `page-05`, `page-07`, `page-12`, `song-place` | Read again for size and for a ruler who came once |
 
 ## Built
 
