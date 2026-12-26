@@ -34,6 +34,16 @@ import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { dateOf } from "../core/calendar";
 import {
+  lampsLit,
+  nightDepth,
+  outdoorNightTint,
+  softPoolTint,
+} from "../core/clock";
+import { festivalHolds } from "../core/festivalroutes";
+import { sceneryGlows } from "../core/scenerymark";
+import { pieceById } from "../core/songs";
+import { isRaining } from "../core/weather";
+import {
   layersAtTier,
   markTile,
   pathTiles,
@@ -55,8 +65,9 @@ import {
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { outsideColour } from "./art-interiors";
-import { drawScenery } from "./art-scenery";
-import { drawMapArtBeside } from "./mapart";
+import { drawScenery, lightScenery } from "./art-scenery";
+import { POOL_KEY, poolTexture } from "./night-pool";
+import { drawMapArtBeside, type MapLayerArt } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
@@ -541,6 +552,12 @@ export class HeartEventScene extends Phaser.Scene {
     if (!id || !json) return;
     const holds = holdsOf(this.state);
     const day = this.state.day.clock.day;
+    // A song or tale is played where the player stands, on the map as it is that hour: with its
+    // festival, and by lantern light after dark. Reread from the shelf, it is an ordinary day.
+    const live = !this.replay && pieceById(this.event.id) !== undefined;
+    if (live)
+      for (const h of festivalHolds(day, hallRestored(this.state.hall)))
+        holds.add(h);
     const { art, release } = drawMapArtBeside(
       this,
       {
@@ -574,6 +591,8 @@ export class HeartEventScene extends Phaser.Scene {
     art.push(...drawScenery(this, json, 0, holds, dateOf(day).season));
     for (const layer of art) for (const o of layer.objects) this.world(o);
     if (id === HALL_ART_MAP) this.dressHall();
+    if (live && json.layers.some((l) => l.name === "objects"))
+      this.darkenStage(id, json, holds, art);
     this.layoutStage();
     this.scale.on(Phaser.Scale.Events.RESIZE, this.layoutStage, this);
     const first =
@@ -581,6 +600,56 @@ export class HeartEventScene extends Phaser.Scene {
       this.event.scene.find((c) => c.cmd === "place");
     const at = first?.cmd === "place" ? this.markPoint(first.mark) : undefined;
     if (at) cam.centerOn(at.x, at.y + this.low());
+  }
+
+  /** The night over an outdoor stage, as the farm draws it: its colour, with a pool at each light. */
+  private darkenStage(
+    id: string,
+    json: TiledMapJson,
+    holds: ReadonlySet<string>,
+    art: readonly MapLayerArt[],
+  ): void {
+    const { day, minutes } = this.state.day.clock;
+    const { season } = dateOf(day);
+    const depth = nightDepth(season, minutes);
+    if (depth <= 0) return;
+    const on = lampsLit(season, minutes);
+    lightScenery(art, on);
+    poolTexture(this);
+    const ts = this.ts;
+    const map = maps.getWith(id, holds, 0);
+    // The painted ground runs on past the map's edge, and so does the dark.
+    const past = 16 * ts;
+    const tint = outdoorNightTint(depth, isRaining(this.state.weather));
+    const night = this.world(
+      this.add
+        .renderTexture(
+          -past,
+          -past,
+          json.width * ts + 2 * past,
+          json.height * ts + 2 * past,
+        )
+        .setOrigin(0)
+        .setRenderMode("all")
+        .setBlendMode(Phaser.BlendModes.MULTIPLY)
+        .setDepth(DEPTH.night),
+    );
+    const [r, g, b] = tint.map((v) => Math.round(255 * v));
+    night.fill((r! << 16) | (g! << 8) | b!, 1);
+    if (!on) return;
+    const size = this.textures.getFrame(POOL_KEY).width;
+    for (const l of sceneryGlows(map.scenery))
+      night.stamp(
+        POOL_KEY,
+        undefined,
+        (l.x + 0.5) * ts + past,
+        (l.y + 0.5) * ts + past,
+        {
+          scale: (l.radius * 2 * ts) / size,
+          blendMode: Phaser.BlendModes.ADD,
+          ...(l.soft ? { tint: softPoolTint(tint) } : {}),
+        },
+      );
   }
 
   /** Size the stage camera to the window, and keep the map within its bounds. */

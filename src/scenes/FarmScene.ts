@@ -201,6 +201,7 @@ import { drawMapArt, type MapLayerArt } from "./mapart";
 import { drawScenery, lightScenery } from "./art-scenery";
 import { sceneryAt, sceneryGlows } from "../core/scenerymark";
 import { MAP_PASSES } from "./map-passes";
+import { POOL_KEY, poolTexture } from "./night-pool";
 
 import { storeOf } from "../core/mapstore";
 import { mapWithDoors } from "../core/placement";
@@ -556,7 +557,6 @@ const HALO_HEADS: Record<string, { top?: number; frac?: number; dx?: number }> =
   };
 /** The one canvas texture the drawn wallpaper and flooring of a map are composed on. */
 const DECOR_CANVAS = "decor-coverings";
-const POOL_KEY = "night-pool";
 const HALO_KEY = "night-halo";
 
 /** Where the scene starts. Game state lives in the game registry, not here. */
@@ -4686,25 +4686,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** The pool and halo textures, made once. */
   private nightTextures(): void {
-    if (!this.textures.exists(POOL_KEY)) {
-      const n = 128;
-      const c = this.textures.createCanvas(POOL_KEY, n, n)!;
-      const ctx = c.getContext();
-      const img = ctx.createImageData(n, n);
-      for (let y = 0; y < n; y++)
-        for (let x = 0; x < n; x++) {
-          const r = Math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2) / (n / 2);
-          const t = Math.min(Math.max((r - 0.35) / 0.65, 0), 1);
-          const v = 1 - t * t * (3 - 2 * t);
-          const i = (y * n + x) * 4;
-          img.data[i] = POOL_WARM[0] * v;
-          img.data[i + 1] = POOL_WARM[1] * v;
-          img.data[i + 2] = POOL_WARM[2] * v;
-          img.data[i + 3] = 255;
-        }
-      ctx.putImageData(img, 0, 0);
-      c.refresh();
-    }
+    poolTexture(this);
     if (!this.textures.exists(HALO_KEY)) {
       const n = 64;
       const sigma = 7.2;
