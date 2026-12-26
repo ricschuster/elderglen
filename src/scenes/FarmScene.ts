@@ -281,6 +281,7 @@ import {
   isWayOut,
   isAlwaysDrawn,
   isEdgeExit,
+  isNearOutdoors,
   isWayService,
   tagMode,
   type TagMode,
@@ -4336,7 +4337,7 @@ export class FarmScene extends Phaser.Scene {
     const tags: (LabelTag & {
       rect: TileRect;
       exit: boolean;
-      /** An exit at the map's edge. */
+      /** An exit at the map's edge, or a service whose tag shows only near it. */
       edge?: boolean;
       drawn: boolean;
       /** A door on a lot drawn as a building picture: the tag hides on any map. */
@@ -4385,7 +4386,8 @@ export class FarmScene extends Phaser.Scene {
         y: s.y * ts,
         text,
         rect,
-        exit: isWayService(s.kind),
+        exit: isWayService(s.kind) || (this.openAir && isNearOutdoors(s.kind)),
+        edge: this.openAir && isNearOutdoors(s.kind),
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
@@ -4398,8 +4400,8 @@ export class FarmScene extends Phaser.Scene {
     // One tag per object (a two tile stall or desk has two service tiles), and
     // tags that would overlap are stacked upward so each stays readable.
     const placed = tags.map((t) => ({ ...t, y: t.y - 2 }));
-    const groups = mergeGroups(placed, ts * 2);
-    const merged = mergeTags(placed, ts * 2);
+    const groups = mergeGroups(placed, ts * 2.5);
+    const merged = mergeTags(placed, ts * 2.5);
     const offsets = stackOffsets(merged);
     return merged.map((t, i) => {
       const group = groups[i]!.map((k) => tags[k]!);
@@ -4504,6 +4506,11 @@ export class FarmScene extends Phaser.Scene {
     const stripBottom = 64 * scale;
     for (const t of this.labelTags) {
       const half = t.o.displayWidth / 2;
+      // A place off to the side of the view keeps its tag there, out of sight.
+      if (t.x + half < view.x || t.x - half > view.right) {
+        t.o.x = t.x;
+        continue;
+      }
       const top = (t.o.y - t.o.displayHeight - view.y) * zoom;
       // The edge, in world pixels, that the label's right side may reach.
       let limit = view.right - 1;
