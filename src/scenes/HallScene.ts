@@ -187,9 +187,16 @@ export class HallScene extends Phaser.Scene {
       if (slot && !isToolId(slot.id) && !ids.includes(slot.id))
         ids.push(slot.id);
     }
+    // Only goods this bundle takes have the button, and they come first (note 148).
+    const takes = (id: string) => !g.hall.problem(g.inventory, bundle.id, id);
+    ids.sort((a, b) => Number(takes(b)) - Number(takes(a)));
     const rows: Row[] = ids.map((id) => ({
       label: `${name(id)}  x${g.inventory.count(id)}`,
-      buttons: [{ text: "Hand in", run: () => this.give(bundle.id, id) }],
+      ...(takes(id)
+        ? {
+            buttons: [{ text: "Hand in", run: () => this.give(bundle.id, id) }],
+          }
+        : { detail: "Not for this one", dim: true, buttons: [] }),
     }));
     this.packMenu.setRows(
       rows.length > 0

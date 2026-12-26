@@ -12,7 +12,7 @@ import { PLAYER_ORIGIN_Y } from "./art-body";
 import { PLAYER_KEY } from "./placeholder-textures";
 import type { GameState } from "../core/save";
 import { currentSession, playerNameOf, sendWorldIntent } from "../net/session";
-import { fullPanel } from "./panel";
+import { footWords, fullPanel } from "./panel";
 import { STATE_KEY } from "./state";
 import { TEXT, INK } from "./ui-kit";
 
@@ -53,7 +53,7 @@ export class WeddingScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
     this.add
-      .text(480, 484, "Enter: go on   Esc: skip", {
+      .text(480, 484, footWords("Enter: go on   Esc: skip"), {
         ...TEXT.body,
         color: INK.inkSoft,
       })

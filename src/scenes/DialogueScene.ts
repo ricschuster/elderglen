@@ -214,7 +214,8 @@ export class DialogueBox {
     // Later pages have no initial: the body starts at the left on the first line.
     this.body.setPosition(
       TEXT_X,
-      this.at === 0 && p.head ? TEXT_Y + 2 * LINE_H : TEXT_Y,
+      // The initial reaches a little below the two lines beside it.
+      this.at === 0 && p.head ? TEXT_Y + 2 * LINE_H + 6 : TEXT_Y,
     );
     // Clear of the initial, which reaches a little below the two lines beside it.
     const gap = p.head && !p.body ? 8 : 0;

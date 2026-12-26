@@ -4787,7 +4787,15 @@ export class FarmScene extends Phaser.Scene {
         (t.mode === "always" ||
           tagWanted(t.mode, tileGap(feet, t.rect), t.near));
       const a = fadeAlpha(t.o.alpha, want, deltaMs);
-      if (a !== t.o.alpha) t.o.setAlpha(a);
+      // A tag over the player goes faint, so nobody loses themselves under a name (note 148).
+      const over =
+        want &&
+        t.mode === "near" &&
+        t.o
+          .getBounds()
+          .contains(this.pos.x, this.pos.y - this.map.tileSize / 2);
+      const shown = over ? Math.min(a, 0.35) : a;
+      if (shown !== t.o.alpha) t.o.setAlpha(shown);
     }
   }
 

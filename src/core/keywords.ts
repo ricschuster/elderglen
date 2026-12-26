@@ -23,6 +23,7 @@ export function deviceWords(text: string, touch: boolean): string {
         .replace(/^Space or press and hold/, "Press and hold")
         .replace(/^Wheel or swipe/, "Swipe")
         .replace(/^Hold or right-click: ([^(]*) \(.*\)/, "Hold: $1")
+        .replace(/ \((?:Esc|Enter)\)$/, "")
         .replace(/^Hover a piece/, "Hold a piece"),
     )
     .filter((part) => part && !ONLY_KEYS.test(part))

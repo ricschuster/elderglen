@@ -742,6 +742,14 @@ export class Hud {
     );
   }
 
+  /** True on the prompt bubble: by touch it says "Tap: ..." and looks like a button, so it is one (note 148). */
+  onPrompt(x: number, y: number): boolean {
+    return (
+      this.promptBox.visible &&
+      this.promptBox.getBounds().contains(x / this.scale, y / this.scale)
+    );
+  }
+
   hidePrompt(): void {
     this.promptBox.setVisible(false);
     this.promptText.setVisible(false);

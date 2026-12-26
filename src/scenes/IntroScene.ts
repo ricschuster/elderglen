@@ -10,7 +10,7 @@ import { mapFiles } from "../content/maps";
 import { paintVillagers, PLAYER_BODY_KEY, PLAYER_ORIGIN_Y } from "./art-body";
 import { villagerKey } from "./art-people";
 import { DialogueBox } from "./DialogueScene";
-import { WINDOW_FILL } from "./panel";
+import { footWords, WINDOW_FILL } from "./panel";
 import { STATE_KEY } from "./state";
 import { propTexture } from "./story-props";
 import { titleBackdrop } from "./title-flow";
@@ -94,7 +94,7 @@ export class IntroScene extends Phaser.Scene {
 
   private skipButton(): void {
     this.add
-      .text(930, 14, "Skip (Esc)", {
+      .text(930, 14, footWords("Skip (Esc)"), {
         ...TEXT.body,
         color: INK.light,
         stroke: INK.outline,

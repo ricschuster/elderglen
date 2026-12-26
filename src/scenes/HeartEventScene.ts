@@ -72,7 +72,7 @@ import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
 import { drawMapArtBeside, type MapLayerArt } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
 import { PLAYER_KEY } from "./placeholder-textures";
-import { WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
+import { footWords, WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
 import { takeEsc } from "./escape";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings, resumeSave } from "./storage";
@@ -236,7 +236,7 @@ export class HeartEventScene extends Phaser.Scene {
         .setDepth(50),
     );
     const skip = this.add
-      .text(930, 14, "Skip (Esc)", {
+      .text(930, 14, footWords("Skip (Esc)"), {
         ...TEXT.body,
         color: INK.light,
         stroke: INK.outline,

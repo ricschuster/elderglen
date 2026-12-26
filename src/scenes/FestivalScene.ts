@@ -27,7 +27,7 @@ import {
   showTokens,
 } from "../core/showing";
 import { clockText } from "../core/clock";
-import { frame, fullPanel, Menu } from "./panel";
+import { footWords, frame, fullPanel, Menu } from "./panel";
 import { STATE_KEY } from "./state";
 import { currentSession } from "../net/session";
 import type { ScreenRef } from "../core/screens";
@@ -113,7 +113,7 @@ export class FestivalScene extends Phaser.Scene {
       if (!this.inside) go();
     });
     this.add
-      .text(480, 484, "Enter: yes   Esc: no", {
+      .text(480, 484, footWords("Enter: yes   Esc: no"), {
         ...TEXT.body,
         color: INK.inkSoft,
       })

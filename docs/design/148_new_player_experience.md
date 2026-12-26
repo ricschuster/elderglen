@@ -157,7 +157,24 @@ control, found the shop and the hall on day 1, and named both its next goal and 
 | The gilded first letter splits a name ("W alter"); other rooms show above a shop; no portrait for Dilly | 1 to 2 | Open: the owner's approved looks |
 | The letter's trunk of odd seeds is nowhere to be found | small | Open: a question for the owner |
 
-Check: `scripts/playtest/first-player.mjs`. Found on the way, by touch: a tap on a shop counter could swing the axe (the farm's trees
+**Player 2** (touch only, about 120 commands, days 1 to 5): frustration 2 of 5, would play on, always knew the next goal and named
+the long one. One moment cost 4, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| "Tap: Look at the shelf", but the bubble, the shelf and its sign took no tap | 4 | The bubble is a button; a name tag stands for its place; the upper part of a tall door or shelf counts as its foot |
+| The hall's arch took no tap; the house door only at its foot | 3 | The same |
+| Lost under the "Hearthwell" tag at the farm's edge, two game hours gone | 3 | A tap on the tag walks out; a tag over the player goes faint |
+| Taps on Alder behind the store counter did nothing | 3 | A tap on a keeper works the counter |
+| Taps on wet plants only walked there | 3 | "Already watered." |
+| "Skip (Esc)", "Enter: yes" and others by touch | 2 | Gone from every screen |
+| "Hand in" beside goods the bundle does not take | 1 | "Not for this one", and wanted goods come first |
+| The dev build's DBG button | 2 | Not in a real build |
+| The gilded letter; the scribble over the hall's inner door; daisies that look pickable; no portrait for Dilly | 1 to 2 | Open |
+
+Check: `scripts/playtest/touch-meant.mjs`.
+
+Check for player 1: `scripts/playtest/first-player.mjs`. Found on the way, by touch: a tap on a shop counter could swing the axe (the farm's trees
 were looked up by tile number indoors), no plant tip with the stick, and key names on screens played by touch
 (`scripts/playtest/reading.mjs`). Loading is timed by `scripts/playtest/first-second.mjs`.
 

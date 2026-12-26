@@ -4,7 +4,7 @@ import { dateOf } from "../core/calendar";
 import { newGame, type GameState } from "../core/save";
 import { nightSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { fullPanel } from "./panel";
+import { footWords, fullPanel } from "./panel";
 import type { FarmScene } from "./FarmScene";
 import { button, TEXT, INK } from "./ui-kit";
 
@@ -59,7 +59,7 @@ export class EndScene extends Phaser.Scene {
       danger: true,
     });
     this.add
-      .text(480, 480, "Enter: keep playing", {
+      .text(480, 480, footWords("Enter: keep playing"), {
         ...TEXT.body,
         color: INK.inkSoft,
       })
