@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 12,
-  "nextobjectid": 4171,
+  "nextobjectid": 4172,
   "properties": [
     {
       "name": "waterKind",
@@ -20499,6 +20499,26 @@
               "name": "pad",
               "type": "string",
               "value": "true"
+            }
+          ]
+        },
+        {
+          "id": 4171,
+          "name": "signpost",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 1192,
+          "y": 264,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "signpost"
             }
           ]
         }
