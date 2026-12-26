@@ -35,6 +35,8 @@ export interface ShorePicture {
 
 /** How much sea it takes for the first tint of shallow water, for the second and for all of it. */
 const MOUTH_MIX = [0.04, 0.2, 0.36] as const;
+/** Taken off at the river's end, so its water gives way in tongues, not along one line. */
+const MOUTH_BIAS = 0.3;
 /** Pixels from the bank within which a river's mouth keeps shallow water. */
 const MOUTH_SHALLOWS = 26;
 
@@ -135,7 +137,8 @@ export function paintShore(
           ? 1
           : much +
             0.5 * (shoreNoise(mx * 0.3, my, 9, salt) - 0.5) +
-            0.16 * (shoreNoise(mx * 0.4, my, 3, salt + 3) - 0.5);
+            0.16 * (shoreNoise(mx * 0.4, my, 3, salt + 3) - 0.5) -
+            MOUTH_BIAS * (1 - much) ** 2;
       if (d > 0) {
         if (much === 1 || (mixed > 0.7 && d > MOUTH_SHALLOWS))
           put(still, i * 4, deep, i * 4);
