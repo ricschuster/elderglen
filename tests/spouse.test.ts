@@ -520,7 +520,7 @@ describe("the spouse room and the wedding mark", () => {
     expect(weddingMark(g)).toBe("");
     g.marriage.engage("bramwell", 99999, g.day.clock.day);
     expect(weddingMark(g)).toMatch(/Bramwell.*in 3 days/);
-    expect(questLines(g)[0]).toMatch(/Wedding/);
+    expect(questLines(g)[0]!.text).toMatch(/Wedding/);
   });
 
   it("keeps a married-since line in the journal after the wedding", () => {
@@ -532,7 +532,7 @@ describe("the spouse room and the wedding mark", () => {
     g.day.clock.day += 3;
     expect(g.marriage.marry(g.day.clock.day)).toBe(true);
     expect(weddingMark(g)).toMatch(/Married to Bramwell since .* year 1\./);
-    expect(questLines(g)[0]).toMatch(/Married to/);
+    expect(questLines(g)[0]!.text).toMatch(/Married to/);
   });
 });
 

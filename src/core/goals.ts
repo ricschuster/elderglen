@@ -147,10 +147,14 @@ const holds = (g: GameState, [name, arg]: GoalTest): boolean =>
 
 const isDone = (g: GameState, d: GoalDef): boolean =>
   d.id in g.goals.done || d.done.some((t) => holds(g, t));
-const isOpen = (g: GameState, d: GoalDef): boolean =>
-  !isDone(g, d) &&
-  (g.goals.beginner || d.chain !== FIRST_CHAIN) &&
+/** The first days are asked for in the first season, on a farm that began with goals. */
+const firstDays = (g: GameState): boolean =>
+  g.goals.beginner && g.day.clock.day <= DAYS_PER_SEASON;
+const started = (g: GameState, d: GoalDef): boolean =>
+  (d.chain !== FIRST_CHAIN || firstDays(g)) &&
   d.start.every((t) => holds(g, t));
+const isOpen = (g: GameState, d: GoalDef): boolean =>
+  !isDone(g, d) && started(g, d);
 
 /**
  * Mark the goals that are met now. Returns the ones that were on the list a moment
@@ -164,9 +168,7 @@ export function tickGoals(g: GameState): GoalDef[] {
     if (d.id in g.goals.done || !d.done.some((t) => holds(g, t))) continue;
     delete g.goals.since[d.id];
     // Met before it was ever asked for: nothing to cheer.
-    const asked =
-      (g.goals.beginner || d.chain !== FIRST_CHAIN) &&
-      d.start.every((t) => holds(g, t));
+    const asked = started(g, d);
     g.goals.done[d.id] = asked ? g.day.clock.day : 0;
     if (asked) news.push(d);
   }
@@ -465,7 +467,11 @@ function hallHow(
 
 /** True once the player knows of the hall's lists. */
 const hallKnown = (g: GameState): boolean =>
-  !g.goals.beginner || "hall" in g.goals.done;
+  !firstDays(g) || "hall" in g.goals.done;
+
+/** "Weaver's bundle", and "Spring Crops" as it is. */
+const bundleWord = (b: BundleDef): string =>
+  b.name.endsWith("'s") ? `${b.name} bundle` : b.name;
 
 /** The goals of the bundles in the rooms that have opened, most pressing first. */
 export function hallGoals(g: GameState): GoalView[] {
@@ -475,10 +481,11 @@ export function hallGoals(g: GameState): GoalView[] {
     .map((b): GoalView => {
       const missing = missingGoods(g, b);
       const plan = planOf(g, b, missing);
+      const words = `${bundleWord(b)}: ${plan.todo}`;
       return {
         id: `hall:${b.id}`,
-        title: `${b.name}: ${plan.todo}`,
-        line: `${b.name}: ${plan.todo}`,
+        title: words,
+        line: words,
         how: hallHow(b, missing, b.required - g.hall.handedIn(b.id).length),
         where: plan.where,
         bundle: b.id,
