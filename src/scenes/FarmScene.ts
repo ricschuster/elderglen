@@ -1403,7 +1403,11 @@ export class FarmScene extends Phaser.Scene {
         if (!mine(p, over)) return;
         this.turnToAim();
         if (this.outOfReach(p)) return;
-        if (p.rightButtonDown()) this.action(this.meantBeside(p));
+        const meant = this.meantBeside(p);
+        if (p.rightButtonDown()) this.action(meant);
+        // No tool works a door, a shelf or a sign, so a left click there is Action too (note 148).
+        else if (p.leftButtonDown() && meant && this.isFixture(meant))
+          this.action(meant);
         else if (p.leftButtonDown()) {
           this.mouseHeld = true;
           this.dragTile = this.aimTile();
@@ -2423,15 +2427,20 @@ export class FarmScene extends Phaser.Scene {
    * new player who watered a bed from one spot left its far row dry without knowing.
    */
   private outOfReach(p: Phaser.Input.Pointer): boolean {
-    if (p.leftButtonDown() && !this.heldSoilTool()) return false;
     const at = tileAtPointer(this, p);
     const aim = this.aimTile();
     if (at.x === aim.x && at.y === aim.y) return false;
-    if (p.rightButtonDown() && this.meantAt(p) && !this.meantBeside(p)) {
+    const meant = this.meantAt(p);
+    if (
+      meant &&
+      (p.rightButtonDown() || this.isFixture(meant)) &&
+      !this.meantBeside(p)
+    ) {
       this.message = "Too far to reach. Step closer.";
       this.render();
       return true;
     }
+    if (p.leftButtonDown() && !this.heldSoilTool()) return false;
     if (!this.map.indoors && !this.map.hasSoil) return false;
     if (!this.store.soil.plotAt(at.x, at.y)?.crop) return false;
     this.message = "Too far to reach. Step closer.";
@@ -2453,13 +2462,23 @@ export class FarmScene extends Phaser.Scene {
       : undefined;
   }
 
-  /** What a right click means, when it is on or beside the player's tile. */
+  /** True for a door, a shelf, a sign or a counter: a thing that stands there, not a person. */
+  private isFixture(at: Vec): boolean {
+    return !!(this.map.serviceAt(at.x, at.y) ?? this.map.exitAt(at.x, at.y));
+  }
+
+  /** True when the player is near enough to a tile to work what stands on it. */
+  private inReach(at: Vec): boolean {
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    // A hall scroll hangs over its tile, so a head beside it is two tiles off (note 148).
+    const reach = this.map.serviceAt(at.x, at.y)?.kind === "hall" ? 2 : 1;
+    return Math.max(Math.abs(at.x - here.x), Math.abs(at.y - here.y)) <= reach;
+  }
+
+  /** What a click means, when it is within the player's reach. */
   private meantBeside(p: Phaser.Input.Pointer): Vec | undefined {
     const at = this.meantAt(p);
-    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
-    return at && Math.max(Math.abs(at.x - here.x), Math.abs(at.y - here.y)) <= 1
-      ? at
-      : undefined;
+    return at && this.inReach(at) ? at : undefined;
   }
 
   /**
@@ -3999,6 +4018,14 @@ export class FarmScene extends Phaser.Scene {
       if (!this.map.serviceAt(t.x, t.y)) continue;
       const side = this.actionChoice(t);
       if (side.words) return { at: t, ...side };
+    }
+    const scroll = this.map.services.find(
+      (s) => s.kind === "hall" && this.inReach(s),
+    );
+    if (scroll) {
+      const at = { x: scroll.x, y: scroll.y };
+      const side = this.actionChoice(at);
+      if (side.words) return { at, ...side };
     }
     return undefined;
   }

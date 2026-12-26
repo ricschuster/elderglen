@@ -131,8 +131,9 @@ export const GUIDES: readonly Guide[] = [
     id: GUIDE_CUTHBERT,
     who: "cuthbert",
     map: "hall",
+    // From when he is up: a keen new player is at the hall well before 9:00 (note 148).
     when: (g) =>
-      g.day.clock.minutes >= parseTime("9:00") &&
+      g.day.clock.minutes >= parseTime("6:30") &&
       g.day.clock.minutes < parseTime("20:00"),
     known: (g) => g.hall.bundles.some((b) => g.hall.complete(b.id)),
   },
