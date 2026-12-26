@@ -65,7 +65,7 @@ remains of an old waystation, and finishing the hall bundles restores it.
 
 ### The lore so far
 
-- A kingdom once stood along the old road. A dark lord broke it and was in turn
+- (Order of events replaced 2026-12-26, see "Kestrey and the rings".) A kingdom once stood along the old road. A dark lord broke it and was in turn
   driven back, then banished far away. He is not in the game as a physical
   presence. His influence can leak back in.
 - The valley was the kingdom's kitchen garden. It fed the road. It survived
@@ -610,8 +610,18 @@ nothing and she never mentions it (see Neglect).
 - **Dropped from note 144:** the valley feeding the whole road, the crowds of refugees, the queen's last visit by the
   back door, and the child sent west. Built pages, hall scenes and Lane's note trail still tell the old version. They
   are to be listed for rewriting once the story is settled.
-- Open: when the evil rises again (then, now, or both), the road's name (Candleway in note 144; the owner said
-  "queensroad"), and why the player cannot reach ring 2 by the ford.
+- **The long history (decided, owner's telling).** This replaces "a dark lord broke the kingdom" in "The lore so far".
+  1. An age ago the evil rose to huge power and was at last pushed back.
+  2. Things seemed quiet, and in that quiet the kingdom rose. The old stories passed into myth, and fewer and fewer
+     people remembered them.
+  3. About 500 years ago the dark began to rise again, very slowly and at first unnoticed. The kingdom faded, old
+     alliances were forgotten, and the evil crept back across ring 3, hidden and mostly as whispers.
+  4. As the game begins, ring 3 is at war with it again. In ring 2 elves are leaving for other shores. Ring 1 is
+     blissfully unaware.
+- Open: who saw enough 500 years ago to have the valley forgotten, if the rising went unnoticed; how a war in ring 3
+  fits the tone rules (no scares) and "Highsill now" above; how the elves' leaving is made our own (ADR 0003) and what
+  it means for Oriel and Thalwen; the road's name (Candleway in note 144; the owner said "queensroad"); and why the
+  player cannot reach ring 2 by the ford.
 
 ## Cast balance
 
