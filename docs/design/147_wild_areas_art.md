@@ -369,7 +369,7 @@ Second pass, the same day:
 - **The launched lantern** is the painted one and drifts out to sea; it used to float up over the sand.
 - **Second pass** (`scripts/maps/reshape-delta-2.mjs`): the cliffs taper in steps of one to three rows instead of ending square, the
   headland's foot stands in the lagoon, dune grass lies in patches without corners, and three more lantern poles light the way in from the
-  footbridge on Lamplight Evening.
+  footbridge on Lamplight Evening. A lamp burns at night by the footbridge, the fisher's hut and the beach cottage.
 - **Name tags:** the ferry's and the broken footbridge's fade in near the player (`isPicturedWay` in `src/core/nametags.ts`). They used to
   slide along the edge of the view and lie over the lake. On every map a tag is now held on screen only while its place is in view.
 - **Aurelle's song** starts by itself on this map from 21:00 on Lamplight Evening. A song or tale played live now shows the map's festival

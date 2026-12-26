@@ -139,6 +139,10 @@ put("camp-bench", 24, 14);
 put("grey-boulder-medium", 98, 45);
 put("grey-boulder-medium", 98, 48, true);
 put("marram-a", 97, 43);
+// A lamp for the night by the footbridge and by each of the two doors.
+put("cove-lantern", 60, 38);
+put("cove-lantern", 49, 41);
+put("cove-lantern", 77, 28);
 // Life on the bare tops.
 for (const [art, x, y, flip] of [
   ["bush-small-a", 1, 13],
@@ -155,7 +159,7 @@ const FEST = "lamplight-evening";
 for (const [x, y] of [
   [68, 35],
   [75, 35],
-  [73, 40],
+  [71, 40],
 ]) {
   if (map.blocked(x, y) || map.get(`collision-${FEST}`, x, y))
     problems.push(`lantern-pole ${x},${y} has no room`);

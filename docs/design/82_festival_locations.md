@@ -421,7 +421,7 @@ is also the walk from the farm (decision 11). The elf's house (x 78 to 84, y 23 
 **Props (block):** a lantern stall x 72 to 74, y 44, with a basket of lanterns on each side; a
 driftwood bench at (76,46) and (77,46); a bonfire at (67,46); posts with strings of lanterns
 behind the stall (y 42); three lantern poles, and three more on the way in from the footbridge
-(68,35), (75,35), (73,40). Lanterns float on the sea, and the pier's
+(68,35), (75,35), (71,40). Lanterns float on the sea, and the pier's
 own lamps burn. The fisher's boat, nets and pots are cleared off the shore for the evening
 (note 147 M4).
 
