@@ -1,0 +1,113 @@
+# 148 The new player's way in, and through ring 1
+
+Status: running from 2026-12-26 (owner's goal). This note holds the rulings, the finish line, the design and the
+state of the run, so a fresh session can go on from it.
+
+## Why
+
+The owner, 2026-12-26: a new player should find their way around the game and complete ring 1 without getting too
+frustrated. Before this work a new game went from a blank page to a list of save slots, then to a farm at 6:00 with a
+box of key names. Nothing said who the player is, what to do, or that the village hall exists. The journal was empty.
+
+## Owner rulings (2026-12-26)
+
+1. **Intro:** Oriel's short letter, a cart ride into the valley with Aldreth, a welcome by Cuthbert at the farm. About a
+   minute. One press skips it. Oriel's note stays a plain welcome (note 09).
+2. **Guidance:** story goals in the journal, one small goal line on screen, a mark on the Map page. The line can be
+   switched off in Options. Nothing is forced or timed.
+3. **Guides:** a fitting villager for each main system, who comes to the farm or meets the player on the spot, with a small
+   gift. Five or six short visits over spring.
+4. **Balance:** small fixes to numbers and rules, only where test play shows a new player stuck. Each is listed here with
+   its reason. The 30 bundles and six rooms keep their shape.
+5. **Loading and title:** a painted view of the valley at dawn. The loading bar sits on it, then it becomes the title with
+   Continue, New game, Load and Options. Save slots get their own page.
+6. **Hall goods:** items an open bundle still needs carry a small mark in the pack, shop and bin, once the player has seen
+   the hall's list. No question, no block. (Replaces the "no sell warning" ruling of note 08.)
+7. **The owner's own pain points:** not knowing what to do next; controls and menus; not seeing what is growing in a bed or how
+   long a crop takes, in the menu or the store.
+8. **Allowed without asking:** pull requests with auto-merge, long playtests, installs on the two tablets, new art after an
+   independent reviewer passes it (listed below for the owner). At most three agents at once.
+9. All other decisions are Claude's, and are written here.
+
+## The finish line
+
+Claude's criteria. The goal is met when every row is met by the evidence named, on the final build.
+
+| # | A new player... | Evidence |
+| --- | --- | --- |
+| 1 | sees something moving within a second of opening the game, and never a blank page or a silent failure | Timed on the production build; a broken download shows words and a retry |
+| 2 | knows who they are, whose farm this is and what to try first when they get control, at most 90 s after OK, skippable by one press | Fresh players say it back; a script times it |
+| 3 | plants, waters and sleeps on day 1 with no outside help, and finds the shop and the hall by day 3 | Fresh players (below) |
+| 4 | always has a next goal that names what to do and where, from day 1 to the end of ring 1 | A test walks a whole finished run and finds no day without one |
+| 5 | meets each system (crops, shop, hall, fishing, mines, animals, crafting) through a person, at a good time, one a day at most, on both farm types, and loses nothing by ignoring it | Core tests, and a playtest script that plays each visit |
+| 6 | can find out in the game where every good that a bundle wants comes from, and is told in time when a season is running out | A test covers every good of all 30 bundles |
+| 7 | can see for any plant what it is, how long it still needs and whether it is dry, and for any seed its days and seasons, in the shop, pack and Guide | Tests, and pictures on desktop and tablet |
+| 8 | is told which key or tap does what at the thing in front of them, in the words of their own device | Playtest script for desktop and touch |
+| 9 | does not sell what the hall needs without seeing that it is needed | Tests and pictures |
+| 10 | gets to the end: a middling player who follows the goals finishes ring 1, and a careless one keeps finishing bundles | `sim:finish` with a persona that knows only what the goals say |
+| 11 | who already plays sees no beginner's scenes in an old save | Test on an old save |
+
+**Fresh players.** The proof for rows 2, 3 and 8 is a player who knows nothing: an agent that sees only the screen and sends
+key presses and clicks (`scripts/playtest/fresh.mjs`), and may not read the code or the notes. The game stands still while it
+thinks. One plays before any change (the baseline). On the final build three play the first days, one of them by touch, and
+others start from later saves and are asked what they would do next. Passing means: nothing rated 4 or 5 of 5 for
+frustration, an overall rating of 2 or less from each, and the right answer to "what is your next goal". It is not a real
+person, so the owner's own look stays the last word.
+
+## Design
+
+### The front door
+
+- `index.html` draws the dawn sky and the name at once, without waiting for any script; the painted picture and a bar follow. A
+  failed load says so and offers Try again.
+- **Title:** the picture fills the window with a slow drift of mist, smoke from the chimney and a lit window. Buttons: Continue
+  (names the farm and the day; only with a save), New game (takes the first free slot), Load (the slot cards that
+  were the title), Play together, Options.
+
+### The opening
+
+- **The letter** (vellum, one page), then **the cart:** the road, the hills going by, Aldreth at the reins and the player
+  behind, four or five short lines. Then **the farm:** Cuthbert at the door, formal and undone. He gives the farm over, points at the
+  tools and the seed, and says the hall would be glad of a visit. Skip is always on screen.
+
+### Goals
+
+- A goal is data (`src/content/goals.json`): a title, what to do, where (a place on the Map), a start test and a done test.
+  **Both tests read the game state,** never "was the lesson shown", so a player who already did it is never told to do
+  it, and nothing can be missed or done in the wrong order. Old saves work for the same reason.
+- **Chains:** first days; then one short chain for each system; then the hall.
+- **The hall's goals are made from the bundles:** for each open bundle the goods still missing that can be got now, and where
+  each comes from. Goods of another season wait, and say when.
+- **The journal opens on Goals.** The goal line shows one: the one the player pinned, else the most pressing.
+- A test walks a run from day 1 to the end and fails on a day with no goal.
+
+### Guides
+
+One visit a day at most, in the morning on leaving the house, never on a festival, the pet's day or a day with another scene. A
+missed one waits. What is true already is skipped.
+
+| Who | When | Teaches | Brings |
+| --- | --- | --- | --- |
+| Cuthbert | Day 1, part of the opening | The farm, the tools, bed; the hall | The key to the farm |
+| Alder | Day 2 | Reading a bed; seasons; days to grow | A few seeds |
+| Dilly | From day 3, first dry morning (built, note 122) | The pet | The pet |
+| Rushie | Day 4 or later | Fishing, what the water holds | The Reed Pole |
+| Tilda | Once there is wood to show for it | Crafting, a chest, the carpenter, the coop | Wood |
+| Maren | At the mine, on the first visit; an invitation comes by post | Rocks, the ladder, the lift, a fight | A starter weapon (as built) |
+| Cuthbert | At the hall, on the first visit | Bundles, one shelf at a time | nothing |
+
+- _Considered:_ all by letter (nobody meets anyone); all by Cuthbert (one voice for everything).
+
+### Reading the world
+
+- **Crops:** pointing at a plant (hover, or a long press by touch) shows its name, days left, and "Needs water". A plant that
+  cannot ripen before the season ends says so.
+- **Seeds:** the shop, the pack and the Guide show seasons, days to grow, regrowth and what the crop sells for. A seed sown too late for the
+  season gets one line of warning, not a refusal.
+- **Prompt:** at a thing that can be used, a small line names the key and the act ("X Talk", "X Open").
+- **The key box** is replaced by a line for what is needed now, and How to in the Guide for the rest.
+- **Hall mark:** ruling 6.
+
+## State of the run
+
+Filled in as packages land.
