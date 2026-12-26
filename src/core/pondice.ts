@@ -42,7 +42,8 @@ function noise(x: number, y: number, cell: number, seed: number): number {
 /**
  * The ice over one pond's box: `inside` is 1 inside the pond outline over a `w` by `h`
  * box whose top left is map pixel (x0, y0); the hash and wave use map pixels so the
- * result does not depend on the box. Returns `ICE_*` per pixel.
+ * result does not depend on the box. `share` says how much of its width the shelf keeps at a
+ * map pixel, 0 to 1: it thins out where a river nears the sea. Returns `ICE_*` per pixel.
  */
 export function pondIce(
   inside: Uint8Array,
@@ -51,6 +52,7 @@ export function pondIce(
   x0: number,
   y0: number,
   seed = 0,
+  share: (x: number, y: number) => number = () => 1,
 ): Uint8Array {
   const dist = distance(inside, w, h, 1, 200);
   let deepest = 0;
@@ -62,7 +64,10 @@ export function pondIce(
     const n =
       noise(x0 + x, y0 + y, 9, seed) * 0.65 +
       noise(x0 + x, y0 + y, 5, seed + 1) * 0.35;
-    return Math.min(reach, ICE_BAND + (n - 0.5) * 2 * ICE_SWING);
+    return (
+      Math.min(reach, ICE_BAND + (n - 0.5) * 2 * ICE_SWING) *
+      share(x0 + x, y0 + y)
+    );
   };
   const ice = (x: number, y: number) =>
     x >= 0 &&

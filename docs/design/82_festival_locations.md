@@ -427,16 +427,18 @@ Players arrive by the footbridge (x 61 to 66, y 35 to 37) from the farm side, wh
 is also the walk from the farm (decision 11). The elf's house (x 78 to 84, y 23 to
 27) and the tide pool footbridge (x 86 to 89, y 44 to 47) are untouched.
 
-**Props (new):** a lantern stall x 72 to 74, y 44 (3 tiles, blocks); two driftwood
-benches at (76,46) and (77,46) (block); a bonfire at (67,46) (blocks). String
-lanterns on the pier (x 80 to 82, y 48 to 58) and lamp posts along the shore are
-decoration only.
+**Props (block):** a lantern stall x 72 to 74, y 44, with a basket of lanterns on each side; a
+driftwood bench at (76,46) and (77,46); a bonfire at (67,46); posts with strings of lanterns
+behind the stall (y 42); three lantern poles, and three more on the way in from the footbridge
+(68,35), (75,35), (71,40). Lanterns float on the sea, and the pier's
+own lamps burn. The fisher's boat, nets and pots are cleared off the shore for the evening
+(note 147 M4).
 
 **Player starts (8):** (68,38) to (75,38), a row below the footbridge landing, which
 stays clear.
 
 **Lantern floating:** buy a paper lantern at the stall, then stand on the launch
-line (the shore row y 51, x 68 to 79, 12 tiles, kept clear) and set it afloat. All
+line (the shore, x 67 to 79, y 51 and 52, every tile that faces the sea, kept clear) and set it afloat. All
 lanterns drift out together as the festival closes at 22:00. Once a year the
 launch gives a small friendship gain with every attendee and a keepsake lantern for
 the farm the first time. The price, the gain and the keepsake are open. Row y 50
@@ -446,21 +448,29 @@ stays open for walking along the shore.
 people, the 22 town residents with Aldreth plus Thalwen and Rushie (decision 5).
 Dilly, Korvi, Marl, Maren, Rosmarin and Rundahl do not come.
 
-| Zone | Person | Tile |
+People stand in small groups that look at something (`looks` in `festival-spots.json`).
+
+| Group | Person | Tile |
 | --- | --- | --- |
-| Lantern stall, behind it | Cordelia, Barnaby | (72,43), (73,43) |
-| Host | Cuthbert | (74,47) |
-| Shore row, inn family | Hattie, Podge, Linnet, Thistle | (68,49) to (71,49) |
-| Shore row, store | Odette, Dorrie, Alder | (72,49), (73,49), (74,49) |
-| Shore row, trades | Tilda, Rufus, Bramwell, Aurelle, Dunmar | (75,49) to (79,49) |
-| Benches | Hester, Walter | (76,45), (77,45) |
-| By the bonfire | Aldreth | (69,45) |
-| Children | Fitch, Wren, Pim, Toby | (70,47), (72,47), (78,47), (79,46) |
-| Beach residents | Thalwen, Rushie | (80,47), (81,50) |
+| Lantern stall, behind it, and a customer | Cordelia, Barnaby, Tilda | (72,43), (73,43), (74,46) |
+| Host | Cuthbert | (77,48) |
+| Round the bonfire | Alder, Aldreth, Bramwell, Rufus | (68,44), (69,45), (70,46), (68,48) |
+| Behind the bench, and a friend | Hester, Walter, Dunmar | (76,45), (77,45), (79,46) |
+| On the shore, looking out | Aurelle; Hattie, Podge; Linnet, Thistle; Odette, Dorrie | (68,50); (70,50), (71,50); (73,49), (74,50); (77,50), (78,50) |
+| On the pier, children over the rail | Rushie; Fitch, Wren, Toby, Pim | (81,49); (80,50), (82,50), (80,52), (82,52) |
+| Apart, by the tide pools' bridge | Thalwen | (84,48) |
+
+**Light:** the clock stands still from the moment the player is in (note 111, the owner's rule, unchanged), so whoever came at 17:30
+would stay in daylight. The Beach's map is therefore drawn as at 20:30, late dusk, with its lamps and floating lanterns lit, from the
+moment the player has joined, or darker if the clock is later. Only the picture: the clock on screen, the stall's hours and every other
+rule read the clock itself (`drawnMinutes` in `src/core/festivalclock.ts`). Claude's decision (2026-12-25), not yet seen by the owner.
+
+**Aurelle's song** (`song-candle`, note 144) starts once that evening after the player's own lantern launch, when the lantern has
+drifted off, each year and at any hour. If it has never been heard, it also starts by itself from 21:00. It plays on the festival's own
+stage, and everyone at the festival stays where they stand but for whoever is in the cast's way. Also Claude's decision.
 
 Hester leaves at 20:30 (decision 6). Open: the lantern's price, art and keepsake,
-the friendship numbers, the drifting animation, how the lanterns look at dusk on
-the dark Beach (the dusk tint is the festival's, not built), and whether the
+the friendship numbers, the drifting animation, and whether the
 lantern stall keepers should be the hat-makers (they are the Cake Day costume
 stall's too).
 
@@ -516,10 +526,8 @@ hole stay free to cast from.
 | By a snowman | Wren, Pim | (65,26), (67,26) |
 | Beside the holes, and watching | Dilly with Fitch, Walter, Rushie with Toby | (41,23), (40,23), (53,23), (55,27), (54,28) |
 
-Hester leaves at 20:30 (decision 6). Open: the Frostfin (price, art, bundle use),
-the hat, and whether
-holes need a cast distance rule on a tablet (Stardew's holes are small and hard
-to cast into).
+Hester leaves at 20:30 (decision 6). Open: the Frostfin (price, art, bundle use) and the hat. A cast at a hole always lands in it, however long the charge (Claude's decision under note 147's
+goal, 2026-12-25: a hole is the next tile, so only a tap of a tenth of a second hit it before).
 
 ## Hollow Eve in the hedge maze (drafted 2026-11-11, owner answered the setup)
 

@@ -110,6 +110,9 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "bonfire-lit": 5,
   "lantern-string": 3,
   "lantern-basket": 2,
+  // Lamplight Evening (note 147 M4).
+  "lantern-stall": 3,
+  "lantern-pole": 3,
   "float-lantern-a": 1,
   "float-lantern-b": 1,
   "float-lantern-c": 1,

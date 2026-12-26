@@ -82,6 +82,7 @@ import {
   marginSource,
   marginWoodTrees,
   PATH_END_ROWS,
+  roadExits,
   pickWoodTrees,
   WOOD_KIND_WEIGHTS,
   WOOD_MARGIN,
@@ -708,15 +709,14 @@ function paintGroundPixels(env: MapArtEnv, plan: GroundPlan): void {
   const own = sheets.earth === glimpseKey(EARTH_SHEETS[kind].earth, env.season);
   // A path over open sand is trodden sand, not a path laid on it (note 147 E4).
   const map = wild ? maps.get(env.mapId) : undefined;
-  const isSea = (x: number, y: number) =>
-    map !== undefined && waterLookAt(map, x, y) === "sea";
+  const isWet = deckWater(map, env);
   const isEarth = (x: number, y: number) => env.tile(x, y) === TILE.earth;
   const sandy = kind === "sand" && own;
   const trodden = sandy
     ? troddenCells(
         width,
         height,
-        (x, y) => plan.isPath(x, y) && !isDeck(x, y, plan.isPath, isSea),
+        (x, y) => plan.isPath(x, y) && !isDeck(x, y, plan.isPath, isWet),
         isEarth,
         isGrass,
       )
@@ -1244,6 +1244,19 @@ interface WildWater {
 }
 
 /**
+ * The water a deck may cross: the sea, and on a map with scenery, whose piers, docks and bridges
+ * are pictures of their own (note 147 M4), any water.
+ */
+function deckWater(
+  map: ReturnType<typeof maps.get> | undefined,
+  env: MapArtEnv,
+): (x: number, y: number) => boolean {
+  if (map && map.scenery.length > 0)
+    return (x, y) => env.tile(x, y) === TILE.water;
+  return (x, y) => map !== undefined && waterLookAt(map, x, y) === "sea";
+}
+
+/**
  * The water of a wild map (note 147 E1), worked out on the map grown by its margin so a
  * river or the sea runs off the map's edge with no bank across it. A lake and a river get
  * the ponds' outline and, in winter, their ice; the sea and the tiles beside it get open
@@ -1282,15 +1295,31 @@ function wildWater(
   const isPath = (x: number, y: number) => env.tile(x, y) === TILE.path;
   const isSea = (x: number, y: number) => waterLookAt(map, x, y) === "sea";
   // The sea runs on under a pier; its cells are put back as they were.
-  const deck = cells((x, y) => isDeck(x, y, isPath, isSea));
+  const isWet = deckWater(map, env);
+  const deck = cells((x, y) => isDeck(x, y, isPath, isWet));
+  // Where the pictures are placed they are the planks; else the bare strip is all there is.
+  const planked = map.scenery.length > 0;
   const wet = cells((x, y) => env.tile(x, y) === TILE.water).map(
     (v, i) => v || deck[i]!,
   );
-  const sea = cells(isSea).map((v, i) => v || deck[i]!);
+  const nearestSea = (x: number, y: number) =>
+    [1, 2, 3, 4].some(
+      (k) =>
+        isSea(x - k, y) ||
+        isSea(x + k, y) ||
+        isSea(x, y - k) ||
+        isSea(x, y + k),
+    );
+  const sea = cells(
+    (x, y) => isSea(x, y) || (isDeck(x, y, isPath, isWet) && nearestSea(x, y)),
+  );
   // The bare ground runs into the shore's roads: no grass between those and the water.
   const bare = cells((x, y) => {
     const id = env.tile(x, y);
-    return id === TILE.earth || id === TILE.path;
+    return (
+      id === TILE.earth ||
+      (id === TILE.path && !(planked && isDeck(x, y, isPath, isWet)))
+    );
   });
   const lawn = cells(isGround);
   const at = (flags: readonly boolean[]) => (x: number, y: number) =>
@@ -1355,10 +1384,12 @@ function wildWater(
     sea: at(sea),
     wet: at(wet),
     grass: at(lawn),
-    deck: at(deck),
+    deck: planked ? () => false : at(deck),
   });
   const decks = deck.flatMap((d, i) =>
-    d ? [[(i % gw) - m.left, Math.floor(i / gw) - m.top] as const] : [],
+    d && !planked
+      ? [[(i % gw) - m.left, Math.floor(i / gw) - m.top] as const]
+      : [],
   );
   const frozen = frozenOf(env);
   const lakes = new Map<PondShape, LakeIce>();
@@ -1826,6 +1857,40 @@ let flowerHeads: AmbientSources["flowers"] = [];
 /** The fall leaf litter stamps' keys (note 120 package 12); a fall only sheet. */
 const LITTER_KEYS = LITTER_STAMPS.map((f) => "ground-litter-fall-" + f);
 
+/** Over how many pixels a river's ice shelf thins out toward the sea. */
+const ICE_TAPER_PX = 64;
+
+/** How much of its width the ice keeps at a map pixel: none at the sea, all of it well up the river. */
+function iceShare(
+  sea: (tx: number, ty: number) => boolean,
+  ts: number,
+): (x: number, y: number) => number {
+  const reach = Math.ceil(ICE_TAPER_PX / ts);
+  const near = new Map<string, [number, number][]>();
+  return (x, y) => {
+    const tx = Math.floor(x / ts);
+    const ty = Math.floor(y / ts);
+    let cells = near.get(`${tx},${ty}`);
+    if (!cells) {
+      cells = [];
+      for (let cy = ty - reach; cy <= ty + reach; cy++)
+        for (let cx = tx - reach; cx <= tx + reach; cx++)
+          if (sea(cx, cy)) cells.push([cx * ts, cy * ts]);
+      near.set(`${tx},${ty}`, cells);
+    }
+    let best = ICE_TAPER_PX;
+    for (const [cx, cy] of cells)
+      best = Math.min(
+        best,
+        Math.hypot(
+          Math.max(cx - x, 0, x - (cx + ts - 1)),
+          Math.max(cy - y, 0, y - (cy + ts - 1)),
+        ),
+      );
+    return best / ICE_TAPER_PX;
+  };
+}
+
 /**
  * Winter pond ice (note 120 W5), baked over the water inside each pond's outline, after
  * the edge pieces: the shelf `pondIce` lays, in the winter water ramp's own steps (water
@@ -1851,9 +1916,11 @@ function paintPondIce(
     [ICE_CRACK]: at(14),
     [ICE_SPECK]: at(13),
   };
+  const share = coast && iceShare(coast.sea, 16);
   for (const shape of shapes) {
     const { x0, y0, w, h } = shape;
-    const ice = made?.get(shape) ?? pondIce(shape.inside, w, h, x0, y0, seed);
+    const ice =
+      made?.get(shape) ?? pondIce(shape.inside, w, h, x0, y0, seed, share);
     made?.set(shape, ice);
     const part = partOn(ctx, shape, coast);
     if (!part) continue;
@@ -2335,11 +2402,28 @@ function marginOf(env: MapArtEnv): Margin | undefined {
   return undefined;
 }
 
-/** Whether a border cell of a wild map is water, which runs on through the margin to its end. */
+/**
+ * Whether a border cell of a wild map runs on through the margin to its end: water, and the
+ * opening a road leaves by (`roadExits`).
+ */
 function runsOnOf(env: MapArtEnv): (x: number, y: number) => boolean {
   const ground = isWildGround(env.mapId) ? layerOf(env, "ground") : undefined;
+  if (!ground) return () => false;
+  const objects = layerOf(env, "objects");
+  const exits = roadExits(
+    env.width,
+    env.height,
+    (x, y) => {
+      const id = env.tile(x, y, objects);
+      return id === TILE.tree || id === TILE.wall;
+    },
+    (x, y) => {
+      const id = env.tile(x, y, ground);
+      return id === TILE.path || id === TILE.earth;
+    },
+  );
   return (x, y) =>
-    ground !== undefined && env.tile(x, y, ground) === TILE.water;
+    env.tile(x, y, ground) === TILE.water || exits.has(`${x},${y}`);
 }
 
 /**

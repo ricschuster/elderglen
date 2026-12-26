@@ -7,6 +7,7 @@ import {
   PATH_END_ROWS,
   pastPathEnd,
   pickWoodTrees,
+  roadExits,
   WOOD_MARGIN,
   woodKind,
 } from "../src/core/edgewoods";
@@ -207,6 +208,19 @@ describe("a wild map's woods (note 147 E1)", () => {
       water,
     );
     expect(stand.some((t) => t.y >= 10 && t.x >= 4 && t.x <= 7)).toBe(false);
+  });
+
+  it("runs a road and its verges on, but no meadow and no wood", () => {
+    const solid = (x: number, y: number) => y === 0 && (x < 3 || x > 7);
+    const road = (x: number, y: number) => x === 5 && y === 0;
+    const at = [...roadExits(12, 10, solid, road)].sort();
+    expect(at).toEqual(["3,0", "4,0", "5,0", "6,0", "7,0"]);
+    const runs = (x: number, y: number) => at.includes(`${x},${y}`);
+    const cells = marginCells(12, 10, m, solid, PATH_END_ROWS, runs);
+    const north = cells.filter((c) => c.y < 0 && c.x >= 3 && c.x <= 7);
+    expect(north).toHaveLength(5 * m.top);
+    expect(north.some((c) => c.wood)).toBe(false);
+    expect(cells.some((c) => c.wood && c.y < 0 && c.x === 8)).toBe(true);
   });
 
   it("picks from a map's own mix of kinds", () => {

@@ -53,12 +53,12 @@ Valley will enjoy it.
 | E5 | Cliffs that bend: slanted shoulders, round ends, broken ledges | built 2026-12-25 |
 | A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
-| A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
+| A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, on the map by M4 |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
-| A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
+| A6b | Beach lamps, hedge and green | drawn 2026-12-25; the Beach's on the map by M4, the green and the hedge not yet |
 | A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain) and M3 (Quarry), both with E5's cliffs and stairs, built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M4 (delta with the Beach), M1 (Forest), M2 (Mountain) and M3 (Quarry), both with E5's cliffs and stairs, built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -391,6 +391,31 @@ Second pass, the same day:
     kerb laps 4 px over the rock on each side.
   - It is flat, under every figure, with no footprint and no shadow. Where the two benches' feet differ, use the higher foot row.
 
+### M4: the delta and the Beach reshaped, with Lamplight Evening (2026-12-25)
+
+- **Map:** `delta.json`, layout revision 2; `scripts/maps/reshape-delta.mjs` is the record. What moved is in note 75, "Reshaped". Lamplight
+  Evening's people, props and lights are in note 82.
+- **Decks over any water:** on a map with scenery, `path` cells between water are decks: the lake, the river or the sea is painted under
+  them, and the pier, dock and bridge pictures are the planks (`deckWater` in `art-terrain.ts`). Give a deck `path` ground, open
+  `collision` and close the rows beside it.
+- **River mouth:** the dark specks were open sea showing where the surf thins out. The river, the shallows and the open sea now meet
+  in long streaks over 72 px, and open sea keeps 26 px off the bank (`surf-edge.ts`, `MOUTH_PX`).
+- **Rock pools** are the scenery pieces `rockpool-a` to `-c` (A2's pictures, exported into the scenery sheet).
+- **Conditional pictures:** `bridge-ruined`, `bridge-mended`, `ferry-ruined` and `ferry-repaired` are marker layers now. The fisher's boat, nets
+  and pots lie on `quiet-lamplight-evening`, with their cells in `collision-quiet-lamplight-evening`, so the shore is clear that evening.
+- **The launched lantern** is the painted one and drifts out to sea; it used to float up over the sand.
+- **Second pass** (`scripts/maps/reshape-delta-2.mjs`): the cliffs taper in steps of one to three rows instead of ending square, the
+  headland's foot stands in the lagoon, dune grass lies in patches without corners, and three more lantern poles light the way in from the
+  footbridge on Lamplight Evening. A lamp burns at night by the footbridge, the fisher's hut and the beach cottage.
+- **Name tags:** the ferry's and the broken footbridge's fade in near the player (R2's rule for every place out of doors). They used to
+  slide along the edge of the view and lie over the lake. On every map a tag is now held on screen only while its place is in view.
+- **Aurelle's song** starts by itself on this map from 21:00 on Lamplight Evening (since R4 also after the player's launch). A song or tale played live now shows the map's festival
+  and the night with its lights (`darkenStage` in `src/scenes/HeartEventScene.ts`); it was drawn in daylight with the fisher's boat among
+  the singers. Heart events and story scenes still play in daylight. A picture taken by script at 21:00 must close the song first.
+- **Left out:** `marsh-alder`; willows, oaks and birches stand in its place. The Beach's grey cliffs would need `WILD_CLIFF_GREY`; they are
+  brown like the Forest's.
+- **Review images:** `art-source/build/review/wild/m4b-*.png`.
+
 ### A6c: Hearthwell's festivals and the hall's feast (2026-12-25)
 
 - **Pictures:** `scenery-hearthwell-seed.py` and the shape pass `scenery-a6c-shape-pass.py` (both frozen); sheet by
@@ -446,3 +471,18 @@ Second pass, the same day:
 - **Left:** brown rock meets grey in an upright seam at x 58, rows 26 to 31; square grass corners by the shore in winter, near (37 to 39,
   24) and (20, 17); hard upright rock ends in the Quarry at (57, 33 to 36) and (6, 35); its moss stays green on snow; its middle floor is
   a little empty.
+
+### R4: the delta's, Beach's and cove's independent review (2026-12-25)
+
+- **Verdict:** delta and Beach ship after fixes, 88 percent; cove ship, 92 percent. Pictures: `art-source/build/review/wild/rbc-*.png`, after
+  the fixes `m4c-*.png`.
+- **Fixed, Lamplight Evening:** the launch line holds every shore tile that faces the sea (row 52 too), and the lantern is set down on the
+  water; the map is drawn as late dusk from the moment the player is in, and Aurelle's song follows the player's own launch (Claude's
+  decision, rules in note 82); the festival's people stay on the song's stage.
+- **Fixed, every wild map:** a road that leaves the map runs on through the margin with its verges, no trees across it (`roadExits` in
+  `src/core/edgewoods.ts`); heart events and songs show the standing trees as the player left them, thinned while they hide one of the
+  cast (`src/scenes/stage-trees.ts`), where only their shadows lay.
+- **Fixed, the rest:** the lamp at the elf's cottage stands along the path at (73, 28); a river's ice thins out over 64 px toward the sea,
+  and its water gives way to the sea in tongues, not along a line. Record: `scripts/maps/reshape-delta-3.mjs`.
+- **Left:** the strip of water under the fisher's hut; the ivy gully in the cove (x 45 to 46, y 9 to 14); in winter the trees past a map's
+  north edge end in a straight line where the map's own snow begins; scenes on the farm's own maps still show no standing trees.

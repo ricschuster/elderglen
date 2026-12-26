@@ -1,5 +1,7 @@
 import type { Season } from "./calendar";
+import { stumpLookKey } from "./clutterlook";
 import type { TreeKind } from "./map";
+import type { Tree } from "./trees";
 
 /**
  * Which drawn tree stands for each tree kind (note 118, note 119 step 3). Kind ids
@@ -196,4 +198,18 @@ export function fadedTone(
 ): [number, number, number] {
   const mix = (c: number, t: number) => Math.round(c + (t - c) * FADE_TONE_MIX);
   return [mix(r, FADE_TONE[0]), mix(g, FADE_TONE[1]), mix(b, FADE_TONE[2])];
+}
+
+/**
+ * The sheet key of a tree as it stands: its stump, its young look or the grown tree. A
+ * chopped large stump that has not grown back yet shows nothing.
+ */
+export function standingTreeKey(
+  t: Pick<Tree, "kind" | "stage" | "stump" | "large" | "regrow">,
+  season: Season,
+): string | undefined {
+  if (t.regrow !== undefined) return undefined;
+  if (t.large) return stumpLookKey(true, season);
+  if (t.stump) return felledStumpKey(t.kind, season);
+  return youngTreeKey(t.kind, t.stage, season) ?? grownTreeKey(t.kind, season);
 }

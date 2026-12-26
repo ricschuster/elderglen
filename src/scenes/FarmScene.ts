@@ -58,6 +58,7 @@ import {
 } from "../core/storyscenes";
 import { enterPiece, talkPiece, type Piece } from "../core/songs";
 import {
+  drawnMinutes,
   inPlaceClockHeld,
   ORGANISER,
   startParade,
@@ -101,8 +102,6 @@ import {
   WINDOW_RAIN,
   nightTint,
   outdoorNightTint,
-  softPoolAlpha,
-  SOFT_POOL,
   rainLayers,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
@@ -202,6 +201,7 @@ import { drawMapArt, type MapLayerArt } from "./mapart";
 import { drawScenery, lightScenery } from "./art-scenery";
 import { sceneryAt, sceneryGlows } from "../core/scenerymark";
 import { MAP_PASSES } from "./map-passes";
+import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
 
 import { storeOf } from "../core/mapstore";
 import { mapWithDoors } from "../core/placement";
@@ -557,9 +557,7 @@ const HALO_HEADS: Record<string, { top?: number; frac?: number; dx?: number }> =
   };
 /** The one canvas texture the drawn wallpaper and flooring of a map are composed on. */
 const DECOR_CANVAS = "decor-coverings";
-const POOL_KEY = "night-pool";
 const HALO_KEY = "night-halo";
-const SOFT_KEY = "night-pool-soft";
 
 /** Where the scene starts. Game state lives in the game registry, not here. */
 interface SceneData {
@@ -812,6 +810,7 @@ export class FarmScene extends Phaser.Scene {
 
   init(data: Partial<SceneData>): void {
     this.reloading = false;
+    this.driftUntil = 0;
     this.state = this.registry.get(STATE_KEY) as GameState;
     // The code painters first: they paint the default player, so the look must come after
     // (painted in create, they overwrote the chosen look on the first map until a restart).
@@ -2406,16 +2405,14 @@ export class FarmScene extends Phaser.Scene {
     );
     this.wearOf()?.update(now);
     this.millWheel.update(now);
+    const light = this.lightMinutes();
     this.ambient.update(
       now,
-      this.state.day.clock.minutes,
+      light,
       this.pos.x,
       this.pos.y,
       this.openAir
-        ? nightDepth(
-            dateOf(this.state.day.clock.day).season,
-            this.state.day.clock.minutes,
-          )
+        ? nightDepth(dateOf(this.state.day.clock.day).season, light)
         : 0,
     );
   }
@@ -2910,11 +2907,17 @@ export class FarmScene extends Phaser.Scene {
   private playPiece(piece: Piece): void {
     const id = stageSong(piece, this.mapId, {
       player: tileOf(this.pos, PLAYER, this.map.tileSize),
-      present: this.villagers,
+      present: this.villagers.map((v) => ({
+        ...v,
+        look: v.look ?? this.villagerSprites.get(v.id)?.dir,
+      })),
       open: (x, y) => !this.map.isBlocked(x, y) && !this.map.isWater(x, y),
     });
     this.open("heart-event", { id });
   }
+
+  /** Until when the lantern just set afloat is seen drifting, in scene time (`driftLantern`). */
+  driftUntil = 0;
 
   /**
    * Story scenes (note 144): note the day a hall room is finished, and start the scene owed on
@@ -2934,6 +2937,8 @@ export class FarmScene extends Phaser.Scene {
         );
     // A story scene goes before a song or a tale that starts by itself (note 144).
     if (!s) {
+      // The player's own lantern is watched out to sea before anyone sings.
+      if (this.time.now < this.driftUntil) return false;
       const here = tileOf(this.pos, PLAYER, this.map.tileSize);
       const piece = enterPiece(this.state, this.mapId, here);
       if (piece) this.playPiece(piece);
@@ -4525,6 +4530,11 @@ export class FarmScene extends Phaser.Scene {
         limit = Math.min(limit, view.x + (colX - cam.x) / zoom);
       if (top < stripBottom)
         limit = Math.min(limit, view.x + (stripX - cam.x) / zoom);
+      // A place off to the side keeps its tag out there: only one in view is held on screen.
+      if (t.x < view.x || t.x > view.right) {
+        t.o.x = t.x;
+        continue;
+      }
       const lo = view.x + half + 1;
       t.o.x = Math.max(lo, Math.min(t.x, limit - half));
     }
@@ -4690,25 +4700,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** The pool and halo textures, made once. */
   private nightTextures(): void {
-    const pools = [
-      [POOL_KEY, (v: number) => [...POOL_WARM.map((c) => c * v), 255]],
-      [SOFT_KEY, (v: number) => [...SOFT_POOL.map((c) => c * 255), v * 255]],
-    ] as const;
-    for (const [key, colour] of pools)
-      if (!this.textures.exists(key)) {
-        const n = 128;
-        const c = this.textures.createCanvas(key, n, n)!;
-        const ctx = c.getContext();
-        const img = ctx.createImageData(n, n);
-        for (let y = 0; y < n; y++)
-          for (let x = 0; x < n; x++) {
-            const r = Math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2) / (n / 2);
-            const t = Math.min(Math.max((r - 0.35) / 0.65, 0), 1);
-            img.data.set(colour(1 - t * t * (3 - 2 * t)), (y * n + x) * 4);
-          }
-        ctx.putImageData(img, 0, 0);
-        c.refresh();
-      }
+    poolTexture(this);
     if (!this.textures.exists(HALO_KEY)) {
       const n = 64;
       const sigma = 7.2;
@@ -4777,15 +4769,16 @@ export class FarmScene extends Phaser.Scene {
     this.checkLights();
     this.checkShopDoors();
     const season = dateOf(clock.day).season;
+    const minutes = this.lightMinutes();
     const outdoors = this.openAir;
     const raining = outdoors && isRaining(this.state.weather);
     const depth = outdoors
-      ? nightDepth(season, clock.minutes)
+      ? nightDepth(season, minutes)
       : this.floor !== undefined
         ? 1
-        : darknessIndoors(season, clock.minutes);
+        : darknessIndoors(season, minutes);
     this.drawRainCast(raining);
-    const shaft = windowLight(season, clock.minutes);
+    const shaft = windowLight(season, minutes);
     const patch = raining ? shaft * WINDOW_RAIN : shaft;
     for (const w of this.windowPatches) w.setAlpha(patch).setVisible(patch > 0);
     for (const w of this.windowNights)
@@ -4831,16 +4824,7 @@ export class FarmScene extends Phaser.Scene {
         // `stamp` keeps the scale with each draw. One resized image would give every pool the last one's
         // size, since the texture reads the image only when it renders.
         this.night.stamp(
-          l.soft ? SOFT_KEY : POOL_KEY,
-          undefined,
-          cx - ox,
-          cy - oy,
-          {
-            scale: (l.radius * 2 * ts) / size,
-            ...(l.soft
-              ? { alpha: softPoolAlpha(depth) }
-              : { blendMode: Phaser.BlendModes.ADD }),
-          },
+          ...poolStamp(l, depth, cx - ox, cy - oy, (l.radius * 2 * ts) / size),
         );
       }
     }
@@ -4868,8 +4852,12 @@ export class FarmScene extends Phaser.Scene {
 
   /** True when placed lamps burn: dusk or later outdoors, and always indoors (they light themselves, note 131 ruling 3; the indoor dark map fades their pools in). */
   lampsOn(): boolean {
-    const clock = this.state.day.clock;
-    return !this.openAir || lampsLit(dateOf(clock.day).season, clock.minutes);
+    const { day } = this.state.day.clock;
+    return !this.openAir || lampsLit(dateOf(day).season, this.lightMinutes());
+  }
+  /** The minute the light is drawn at: the clock's, or late dusk at Lamplight Evening (note 82). */
+  private lightMinutes(): number {
+    return drawnMinutes(this.state, this.mapId, hallRestored(this.state.hall));
   }
   private lampsWereOn: boolean | undefined;
   /** The map's fixed scenery, whose lanterns light with the lamps. */
