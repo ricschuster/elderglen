@@ -13,6 +13,7 @@ import type { GameState } from "./save";
 import { spawnTableOf } from "./spawns";
 import { HEAVY_TAPPER, goodOfTree, tapReady, TAPPER } from "./tapper";
 import { tileKey } from "./tilekey";
+import { holdsOf } from "./worldflags";
 import { MATURE_STAGE, SEED_STAGE, type Tree } from "./trees";
 
 /**
@@ -38,7 +39,7 @@ export function relayoutSave(
   mapOf: MapOf = fromRegistry,
   oldSpots: OldTreeSpots = rev1Trees,
 ): void {
-  const holds = new Set(g.flags ?? []);
+  const holds = holdsOf(g);
   for (const id of Object.keys(g.areas)) {
     const map = mapOf(id, holds);
     const rev = saved[id] ?? 1;
@@ -108,7 +109,7 @@ function relayoutArea(
   rev: number,
   oldSpots: OldTreeSpots,
 ): void {
-  const holds = new Set(g.flags ?? []);
+  const holds = holdsOf(g);
   const fresh = newWorld(map);
   const grows = spawnTableOf(id) !== undefined;
   const old = new Set((oldSpots[id] ?? []).map(([x, y]) => tileKey(x!, y!)));

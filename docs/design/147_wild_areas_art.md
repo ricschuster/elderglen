@@ -384,3 +384,14 @@ Second pass, the same day:
 - **Left:** bare cliff tops and the straight right end of the east ledge (102 to 119, 34 to 42); no light at night at the farmstead and
   the tower; the onion bank looks like a tidy crop field; 19 closed cells south of the log corridor look open (x 0 to 9, y 17 to 19);
   a birch half hides the milestone (72, 45); name tags cover heads.
+
+### R3: the Mountain's and the Quarry's independent review (2026-12-25)
+
+- **Verdict:** Mountain ship after two small fixes, 90 percent; Quarry ship, 85 percent. 1,060 old saves made with `main`'s code lost
+  nothing. Pictures: `art-source/build/review/wild/rmq-*.png`.
+- **Fixed:** the cart waits at its stop and the rails lead to it; an old save made in the mine yard keeps its place (`relayout.ts` asks
+  `holdsOf`, so the cleared rockfall and the bridge count); a bit of road at the plank bridge's east end; a lantern at the village end.
+  Record: `scripts/maps/reshape-mountain-3.mjs`.
+- **Left:** brown rock meets grey in an upright seam at x 58, rows 26 to 31; square grass corners by the shore in winter, near (37 to 39,
+  24) and (20, 17); hard upright rock ends in the Quarry at (57, 33 to 36) and (6, 35); its moss stays green on snow; its middle floor is
+  a little empty.
