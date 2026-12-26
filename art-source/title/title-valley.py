@@ -1,6 +1,7 @@
 """Draw art/title/title-valley.png: the home valley at dawn in spring (note 148).
 
-Run: python3 art-source/title/title-valley.py
+Frozen since the shape pass (note 148): the PNG is the source and is edited by hand;
+running this refuses to overwrite it.
 The sun is low on the right, so roofs and crowns are lit on their right side and
 shadows fall to the left. Layers are painted from far to near.
 """
@@ -1065,6 +1066,10 @@ def limit(count):
 
 
 if __name__ == "__main__":
+    raise SystemExit(
+        "title-valley.py: frozen since the shape pass of note 148. The PNG is the source;"
+        " it refuses to overwrite."
+    )
     main()
     limit(64)
     used = {tuple(c) for c in img.reshape(-1, 3)}

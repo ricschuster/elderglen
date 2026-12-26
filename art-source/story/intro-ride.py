@@ -1,6 +1,7 @@
 """Draw the cart ride of the opening (note 148): hills, road, post cart and mule.
 
-Run: python3 art-source/story/intro-ride.py
+Frozen since the shape pass (note 148): the PNG is the source and is edited by hand;
+running this refuses to overwrite it.
 Writes art/story/intro-{hills,road,cart,mule}.png with their name files. Uses the
 title picture's colours and helpers, so the strips sit in front of it as one place.
 """
@@ -545,4 +546,8 @@ def main():
 
 
 if __name__ == "__main__":
+    raise SystemExit(
+        "intro-ride.py: frozen since the shape pass of note 148. The PNG is the source;"
+        " it refuses to overwrite."
+    )
     main()

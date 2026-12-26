@@ -1,6 +1,7 @@
 """Draw art/title/title-mist.png: a band of valley mist that tiles sideways (note 148).
 
-Run: python3 art-source/title/title-mist.py
+Frozen since the shape pass (note 148): the PNG is the source and is edited by hand;
+running this refuses to overwrite it.
 Long flat lenses of mist in three alpha steps with torn, not dotted, edges.
 """
 
@@ -30,4 +31,8 @@ def main():
 
 
 if __name__ == "__main__":
+    raise SystemExit(
+        "title-mist.py: frozen since the shape pass of note 148. The PNG is the source;"
+        " it refuses to overwrite."
+    )
     main()

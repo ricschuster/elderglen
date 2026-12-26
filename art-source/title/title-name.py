@@ -1,6 +1,7 @@
 """Draw art/title/title-name.png: the word Elderglen, lettered for the title (note 148).
 
-Run: python3 art-source/title/title-name.py
+Frozen since the shape pass (note 148): the PNG is the source and is edited by hand;
+running this refuses to overwrite it.
 Each letter is a set of pen strokes with a slanted broad nib, in the manner of an
 uncial book hand, then coloured as raised gold with a dark oak outline.
 """
@@ -217,4 +218,8 @@ def main():
 
 
 if __name__ == "__main__":
+    raise SystemExit(
+        "title-name.py: frozen since the shape pass of note 148. The PNG is the source;"
+        " it refuses to overwrite."
+    )
     main()
