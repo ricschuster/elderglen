@@ -30,6 +30,15 @@ const farm = (fn, arg) =>
   p.evaluate(
     `(${fn})(window.__game.scene.getScene("farm"), ${JSON.stringify(arg)})`,
   );
+/** The same, in a large window that shows most of the map. */
+const wide = async (tag) => {
+  const was = p.viewportSize();
+  await p.setViewportSize({ width: 1600, height: 1000 });
+  await sleepMs(700);
+  await shot(`${tag}-wide`);
+  await p.setViewportSize(was);
+  await sleepMs(400);
+};
 let hints = true;
 const goto = async (patch) => {
   await p.evaluate((x) => window.farmState(x), {
@@ -66,6 +75,7 @@ async function green() {
     await place(x, y);
     await sleepMs(700);
     await shot(`green-${minutes}-${x}-${y}`);
+    if (x === 16) await wide(`green-${minutes}`);
   }
 }
 
@@ -115,10 +125,33 @@ async function stepTo([x, y]) {
   }
 }
 
+/** How long the scene takes to make a map, in ms: a first visit, then a second. */
+async function enterMs(id) {
+  const times = [];
+  for (const map of [id, "green", id]) {
+    const ms = await farm(
+      (f, to) =>
+        new Promise((done) => {
+          let shut = 0;
+          f.events.once("shutdown", () => (shut = performance.now()));
+          f.events.once("create", () => done(performance.now() - shut));
+          f.travel(to, "door");
+        }),
+      map,
+    );
+    if (map === id) times.push(Math.round(ms));
+    await sleepMs(800);
+  }
+  log(`${id}: made in ${times[0]} ms, again in ${times[1]} ms`);
+}
+
 async function maze(id, year, chest) {
+  await goto({ year, dayOfSeason: 21, minutes: 1200, map: "green" });
+  await enterMs(id);
   for (const minutes of [1200, 1320]) {
     await goto({ year, dayOfSeason: 21, minutes, map: id });
     await shot(`${id}-${minutes}-plaza`);
+    await wide(`${id}-${minutes}`);
   }
   const way = route(id, await tile(), [chest[0] - 1, chest[1]]);
   log(`${id}: ${way.length} tiles to the chest`);
