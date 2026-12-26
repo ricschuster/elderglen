@@ -1,0 +1,13 @@
+{
+  "cell": [66, 39],
+  "names": [
+    "ground-rockpool-summer-a",
+    "ground-rockpool-summer-b",
+    "ground-rockpool-summer-c"
+  ],
+  "anchors": {
+    "ground-rockpool-summer-a": [33, 38],
+    "ground-rockpool-summer-b": [32, 38],
+    "ground-rockpool-summer-c": [33, 38]
+  }
+}

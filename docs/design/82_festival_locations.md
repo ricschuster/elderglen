@@ -263,8 +263,9 @@ well and benches stay. Bunting and lanterns do not block.
 blocks, with a lantern on each table end and the bonfire with a glow; lanterns and
 the bonfire do not block (the bonfire is on the north edge, clear of the rows).
 The hall layout gets the same table and lanterns, no bonfire. Name tags: a crowd
-of more than 8 people names only the 4 nearest the player, the gift recipient and
-the person last talked to (walk closer to read the rest); tags that still overlap
+of more than 8 people names only the 4 nearest the player and within 2 tiles, the gift
+recipient, and the person last talked to while still near (the 2 tiles came with note
+147 W1, for tags covered faces and props across the ground); tags that still overlap
 each other or a door or counter label stack upward (`taggedIds`, `stackOffsets`
 in `src/core/labels.ts`).
 
@@ -353,12 +354,13 @@ decided 2026-11-13: the emberseed, Stardew, in place of a random uncommon packet
 
 Place: `forest.json`, the clearing x 68 to 83, y 12 to 34 (16 by 23), east of the
 lake path (x 65 to 67) and west of the farmstead (x 84 and up). The farmstead road
-(y 35 to 37) runs along its south edge, so players arrive from the south. G4's
-maples are not shown on the festival map and come back the next day.
+(y 35 to 37) runs along its south edge, so players arrive from the south. Since the
+Forest was reshaped (note 147 M1) the grove stands north of the clearing and stays on the day.
 
 **Props:** the seed stall x 74 to 77, y 16 (4 tiles, blocks, the built mixed-seed
-counter); two benches at (70,18) and (71,18) (block). Bunting and a banner over the
-entry at (75,34) are decoration only.
+counter); two benches at (70,18) and (71,18) (block). The arch over the entry stands at
+(75,36), its posts at (73,36) and (77,36) (block). Tables, crates, lamps and bunting are
+decoration; their posts and feet block (note 147 W1).
 
 **Player starts (8):** (72,33) to (79,33), a row inside the south edge.
 
@@ -378,16 +380,21 @@ people, the 22 town residents with Aldreth and Dilly (decision 5). The rest of t
 area residents do not come (Korvi, Marl, Maren: Showing and Midwinter; Thalwen and
 Rushie: Lamplight; Rosmarin and Rundahl never).
 
-| Zone | Person | Tile |
+People stand in small groups with a reason to be there, and look at it (`looks` in
+`festival-spots.json`, note 147 W1). Nobody stands on a packet, or on the tile south of one,
+where they would hide it.
+
+| Group | Person | Tile |
 | --- | --- | --- |
 | Seed stall, behind it | Odette, Dorrie, Alder | (74,15), (75,15), (76,15) |
 | Host | Cuthbert | (75,31) |
-| West edge, inn family | Hattie, Podge, Linnet, Thistle | (69,20), (69,22), (69,24), (69,26) |
-| East edge, trades | Tilda, Rufus, Cordelia, Barnaby, Bramwell | (82,20), (82,22), (82,24), (82,26), (82,28) |
-| North edge | Aurelle, Dunmar | (80,13), (81,13) |
-| Benches | Hester, Walter | (70,17), (71,17) |
-| Visitors | Aldreth, Dilly | (79,32), (83,30) |
-| Children | Toby, Fitch, Wren, Pim | (72,23), (72,27), (78,27), (78,23) |
+| At the seed sacks | Dunmar, Aldreth | (80,16), (81,15) |
+| Behind the bench, and a friend | Hester, Walter, Thistle | (70,17), (71,17), (72,18) |
+| Talking in the middle | Linnet, Toby | (77,20), (78,20) |
+| West swap table | Podge behind it, Tilda, Hattie | (71,23), (70,25), (74,25) |
+| East swap table | Cordelia behind it, Barnaby, Aurelle | (80,23), (79,25), (81,25) |
+| At the seedling cart | Rufus, Bramwell, Dilly | (79,28), (82,28), (81,30) |
+| Children, heads together | Fitch, Wren, Pim | (75,27), (77,27), (76,28) |
 
 Hester leaves at 20:30 (decision 6).
 
@@ -465,8 +472,9 @@ path is x 65 to 67. Players arrive from the south.
 (one tile each, cast into from an adjacent ice tile, no stand-on); a festival
 counter at (58,36) and (59,36) (blocks, the built hat and furniture counter);
 two benches at (40,37) and (41,37) (block); four snowmen on the east shore at
-(66,18), (66,22), (66,26), (66,30) (block). Ice sculptures and bunting are
-decoration only.
+(64,19), (65,22), (66,26), (66,30) (block; the first two moved off the reshaped path to the
+jetty). The ice carving, braziers, lanterns and bunting are decoration; their feet block
+(note 147 W1).
 
 **Player starts (8):** (46,36) to (53,36), a row on the south shore.
 
@@ -482,15 +490,22 @@ the hat are open. Decided 2026-11-13 (owner): the Frostfin sells for 300g and ha
 **Villager tiles (draft for the owner to check; every tile is free ground):** 24
 people, the 22 town residents with Aldreth, Rushie and Dilly (decision 5).
 
-| Zone | Person | Tile |
+Small groups that look at something, as at the fair (note 147 W1). The four sides of every
+hole stay free to cast from.
+
+| Group | Person | Tile |
 | --- | --- | --- |
 | Host | Cuthbert | (55,36) |
 | Festival counter | Cordelia, Barnaby | (58,35), (59,35) |
-| South shore, inn family | Hattie, Podge, Linnet, Thistle | (36,37) to (39,37) |
-| Benches | Hester, Aldreth | (40,36), (41,36) |
-| South shore, store and trades | Odette, Dorrie, Alder, Tilda, Rufus, Bramwell, Aurelle, Dunmar | (42,37) to (49,37), in that order |
-| Children, on the ice | Fitch, Wren, Pim, Toby | (44,32), (47,32), (50,32), (53,32) |
-| At the holes | Dilly, Walter, Rushie | (42,23), (54,23), (54,27) |
+| At the prize table | Podge, Hattie | (63,35), (64,35) |
+| At the fish scale | Alder | (58,32) |
+| Behind the bench | Hester, Aldreth | (40,36), (41,36) |
+| Round the west brazier | Bramwell, Rufus, Tilda | (46,38), (45,39), (47,39) |
+| At the east brazier | Odette, Dorrie | (60,39), (62,39) |
+| Either side of the ice carving | Aurelle, Dunmar | (47,28), (50,28) |
+| At the sledge on the ice | Linnet, Thistle | (59,25), (62,25) |
+| By a snowman | Wren, Pim | (65,26), (67,26) |
+| Beside the holes, and watching | Dilly with Fitch, Walter, Rushie with Toby | (41,23), (40,23), (53,23), (55,27), (54,28) |
 
 Hester leaves at 20:30 (decision 6). Open: the Frostfin (price, art, bundle use),
 the hat, and whether

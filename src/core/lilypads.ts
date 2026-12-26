@@ -27,6 +27,9 @@ export const padsFloat = (season: string): boolean => season !== "winter";
 export const CLUSTER_ODDS = 7;
 /** Clusters keep at least this many tiles apart (both ways). */
 export const SPACING = 4;
+/** The same two on the wild maps' lakes (note 147 E1), which are many times a pond's size. */
+export const LAKE_ODDS = 24;
+export const LAKE_SPACING = 7;
 /** Pad offsets round a cluster's tile middle, in pixels, the first ones used first. */
 const OFFSETS: readonly (readonly [number, number])[] = [
   [-4, -2],
@@ -81,7 +84,8 @@ export function deepWater(isWater: IsWater, x: number, y: number): boolean {
 /**
  * The pads over a map of `width` by `height` cells of `ts` pixels, sorted top to bottom
  * (the draw order). `pictures` is how many pad pictures there are; the last two are
- * the flowering ones and come at most once per cluster.
+ * the flowering ones and come at most once per cluster. `odds` and `spacing` thin the
+ * clusters on a big lake.
  */
 export function lilyPads(
   width: number,
@@ -89,6 +93,8 @@ export function lilyPads(
   ts: number,
   isWater: IsWater,
   pictures: number,
+  odds = CLUSTER_ODDS,
+  spacing = SPACING,
 ): LilyPad[] {
   if (pictures < 1) return [];
   const inMap = (x: number, y: number) =>
@@ -97,11 +103,11 @@ export function lilyPads(
   for (let y = 1; y < height - 1; y++)
     for (let x = 1; x < width - 1; x++) {
       if (!deepWater(inMap, x, y)) continue;
-      if (variantHash(x, y, SALT) % CLUSTER_ODDS !== 0) continue;
+      if (variantHash(x, y, SALT) % odds !== 0) continue;
       if (
         centres.some(
           ([cx, cy]) =>
-            Math.abs(cx - x) < SPACING && Math.abs(cy - y) < SPACING,
+            Math.abs(cx - x) < spacing && Math.abs(cy - y) < spacing,
         )
       )
         continue;

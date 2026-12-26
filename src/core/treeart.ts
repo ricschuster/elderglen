@@ -55,6 +55,13 @@ export type YoungLook = (typeof YOUNG_LOOKS)[number];
 export const youngLookOf = (stage: number): YoungLook | undefined =>
   YOUNG_LOOKS[stage - 1];
 
+/** The sheet key of a young drawn tree in this season (the wild maps pick by drawing, not kind). */
+export const youngArtKey = (
+  art: TreeArt,
+  look: YoungLook,
+  season: Season,
+): string => `tree-${art}-${look}-${season}`;
+
 /**
  * The sheet key of a young tree of this kind at this stage in this season, as
  * `art/trees/young-spring` names it; undefined for a grown tree.
@@ -65,7 +72,7 @@ export function youngTreeKey(
   season: Season,
 ): string | undefined {
   const look = youngLookOf(stage);
-  return look ? `tree-${treeArtOf(kind)}-${look}-${season}` : undefined;
+  return look ? youngArtKey(treeArtOf(kind), look, season) : undefined;
 }
 
 /**

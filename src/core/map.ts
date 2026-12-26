@@ -1,5 +1,6 @@
 import type { Spot } from "./forage";
 import { ROCK_KINDS, type RockKind } from "./rocks";
+import { sceneryProblems, type SceneryMark } from "./scenerymark";
 import { tileKey } from "./tilekey";
 import { treeTiles } from "./trees";
 
@@ -296,12 +297,18 @@ export interface MapTraits {
    * trees, rocks, weeds, twigs and forage (the Forest). See `core/areas.ts`.
    */
   wild: boolean;
+  /**
+   * The map property `layoutRev`: raised when an area map is reshaped, so old
+   * saves move what is owned off the new walls and water (`core/relayout.ts`).
+   */
+  layoutRev: number;
 }
 
 const DEFAULT_TRAITS: MapTraits = {
   waterKind: "river",
   rideable: false,
   wild: false,
+  layoutRev: 1,
 };
 
 /** Whether the player may use an exit, given the conditions that hold. */
@@ -347,10 +354,13 @@ function traitsOf(json: TiledMapJson): MapTraits {
     json.properties?.find((p) => p.name === name)?.value;
   const days = prop("stumpRegrowDays");
   const kind = prop("waterKind");
+  const rev = prop("layoutRev");
   return {
     waterKind: typeof kind === "string" ? (kind as WaterKind) : "river",
     rideable: prop("rideable") === true,
     wild: prop("wild") === true,
+    layoutRev:
+      Number.isInteger(rev) && (rev as number) > 1 ? (rev as number) : 1,
     ...(typeof days === "number" ? { stumpRegrowDays: days } : {}),
   };
 }
@@ -404,6 +414,27 @@ function boundsAt(
     : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
 }
 
+/** The `scenery` markers of an object layer that show at a tier (note 147). */
+export function layerScenery(
+  layer: TiledLayer,
+  tier: number,
+  tileSize: number,
+): SceneryMark[] {
+  if (layer.type !== "objectgroup") return [];
+  return (layer.objects ?? [])
+    .filter(
+      (o) =>
+        objectClass(o) === "scenery" &&
+        (num(o, "tier") ?? layerTier(layer.name)) <= tier,
+    )
+    .map((o) => ({
+      x: Math.floor(o.x / tileSize),
+      y: Math.floor(o.y / tileSize),
+      art: text(o, "art") ?? "",
+      ...(flag(o, "flip") ? { flip: true } : {}),
+    }));
+}
+
 /** What the rules need to know about a map, in tile units. */
 export class FarmMap {
   private constructor(
@@ -439,6 +470,8 @@ export class FarmMap {
     readonly gates: GateRect[] = [],
     /** Back wall tiles by cell index: a wall tile of the ground layer with floor directly below (note 130 F3). */
     private readonly wallRow: boolean[] = [],
+    /** Fixed scenery pictures (the object class `scenery`, note 147): look only. */
+    readonly scenery: readonly SceneryMark[] = [],
   ) {}
 
   /** True for a back wall tile, where a wall piece may hang. */
@@ -454,6 +487,11 @@ export class FarmMap {
   /** Whether this map keeps its own trees, rocks, weeds, twigs and forage (the map property `wild`). */
   get wild(): boolean {
     return this.traits.wild;
+  }
+
+  /** The layout revision of the map (`layoutRev`), 1 when it has none. */
+  get layoutRev(): number {
+    return this.traits.layoutRev;
   }
 
   /** The map's own stump regrow days, if it sets them (`stumpRegrowDays`). */
@@ -738,6 +776,7 @@ export class FarmMap {
       litter,
       gates,
       wallRow,
+      layers.flatMap((l) => layerScenery(l, at, size)),
     );
   }
 
@@ -783,6 +822,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -823,6 +863,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -859,6 +900,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -905,6 +947,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -958,6 +1001,7 @@ export class FarmMap {
       this.litter,
       this.gates,
       this.wallRow,
+      this.scenery,
     );
   }
 
@@ -1096,6 +1140,10 @@ export class FarmMap {
     const days = this.traits.stumpRegrowDays;
     if (days !== undefined && (!Number.isInteger(days) || days < 0))
       out.push("stumpRegrowDays must be a whole number, zero or more");
+    // The massive log blocks by its own rule until it is chopped, not in the collision layer.
+    const shut = (x: number, y: number) =>
+      this.isBlocked(x, y) || this.logAt(x, y) !== undefined;
+    out.push(...sceneryProblems(this.scenery, shut));
     for (const z of this.waterZones)
       if (!WATER_KINDS.includes(z.kind))
         out.push(

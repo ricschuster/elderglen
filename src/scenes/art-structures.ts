@@ -22,6 +22,7 @@ import { paintBoundaries } from "./art-boundaries";
 import { paintCliff } from "./art-cliff";
 import { paintFences } from "./art-fence";
 import { paintVillage } from "./art-village";
+import { paintWildCliffs } from "./art-wildcliff";
 import {
   FADE_ALONE_DATA,
   FADE_FOLLOW_DATA,
@@ -47,7 +48,8 @@ const IDS = [TILE.wall, TILE.roof, TILE.door, TILE.bed, TILE.scroll, TILE.bin];
  * For now it stamps the old one picture tiles, except the farmhouse when `cottageDraws`
  * (note 119 step 7) and the farm's north edge band as a rock cliff (step 11.2). Then
  * the yard wall, the north fence and the hedgerows over it all (step 11.3), and the
- * shipping bin as its drawn picture on the spring farm (step 11.4).
+ * shipping bin as its drawn picture on the spring farm (step 11.4). The wall masses of the
+ * wild maps draw as cliffs (note 147 E2); what is left over keeps the one picture tiles.
  */
 export const structuresPass: MapArtPass = {
   paint(env) {
@@ -58,6 +60,7 @@ export const structuresPass: MapArtPass = {
     for (const cell of paintBin(env)) skip.add(cell);
     for (const cell of paintVillage(env)) skip.add(cell);
     for (const cell of paintFences(env)) skip.add(cell);
+    for (const cell of paintWildCliffs(env, skip)) skip.add(cell);
     if (skip.size === 0) stampPlaceholder(env, TILES_KEY, IDS);
     else stampRest(env, skip);
     paintBoundaries(env, cliff.size > 0);

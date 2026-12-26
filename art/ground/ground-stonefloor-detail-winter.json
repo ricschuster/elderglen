@@ -1,0 +1,25 @@
+{
+  "cell": [54, 32],
+  "names": [
+    "ground-stonefloor-detail-winter-slab-a",
+    "ground-stonefloor-detail-winter-slab-b",
+    "ground-stonefloor-detail-winter-slab-c",
+    "ground-stonefloor-detail-winter-rubble-a",
+    "ground-stonefloor-detail-winter-rubble-b",
+    "ground-stonefloor-detail-winter-picks-a",
+    "ground-stonefloor-detail-winter-picks-b",
+    "ground-stonefloor-detail-winter-ruts-across",
+    "ground-stonefloor-detail-winter-ruts-along"
+  ],
+  "sizes": {
+    "ground-stonefloor-detail-winter-slab-a": [39, 22],
+    "ground-stonefloor-detail-winter-slab-b": [25, 17],
+    "ground-stonefloor-detail-winter-slab-c": [54, 29],
+    "ground-stonefloor-detail-winter-rubble-a": [21, 11],
+    "ground-stonefloor-detail-winter-rubble-b": [8, 7],
+    "ground-stonefloor-detail-winter-picks-a": [9, 5],
+    "ground-stonefloor-detail-winter-picks-b": [5, 4],
+    "ground-stonefloor-detail-winter-ruts-across": [32, 16],
+    "ground-stonefloor-detail-winter-ruts-along": [16, 32]
+  }
+}

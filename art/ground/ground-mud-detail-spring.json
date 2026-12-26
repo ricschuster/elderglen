@@ -1,0 +1,13 @@
+{
+  "cell": [12, 8],
+  "names": [
+    "ground-mud-detail-spring-puddle-a",
+    "ground-mud-detail-spring-puddle-b",
+    "ground-mud-detail-spring-prints"
+  ],
+  "sizes": {
+    "ground-mud-detail-spring-puddle-a": [12, 6],
+    "ground-mud-detail-spring-puddle-b": [7, 4],
+    "ground-mud-detail-spring-prints": [10, 8]
+  }
+}

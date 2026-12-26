@@ -48,7 +48,14 @@ const trees = await state((s) => s.trees.save());
 const here = d.tile;
 const target = trees
   .filter(
-    (t) => t.stage === 5 && !t.stump && t.x >= 38 && t.x <= 62 && t.y >= 84,
+    (t) =>
+      t.stage === 5 &&
+      !t.stump &&
+      !t.cosmetic &&
+      t.x >= 38 &&
+      t.x <= 62 &&
+      t.y >= 84 &&
+      t.y <= 104,
   )
   .sort(
     (a, c) =>

@@ -103,7 +103,7 @@ it needs a steady supply and room for it.
 | G1 | x 8 to 30, y 40 to 54 | oak | 26 |
 | G2 | x 6 to 28, y 58 to 76 | oak | 28 |
 | G3 | x 38 to 62, y 84 to 104 | oak | 28 |
-| G4 | x 70 to 82, y 12 to 30 | maple | 18 |
+| G4 | x 60 to 92, y 5 to 11, north of the fair's ground (first x 70 to 82, y 12 to 30) | maple | 18 |
 | G5 | x 88 to 112, y 44 to 58 | maple | 26 |
 | G6 | x 88 to 112, y 92 to 112 | maple | 26 |
 
@@ -208,6 +208,23 @@ Work packages: "Forest map part 1" (steps 2 to 4) and "Forest part 2" (steps 5 a
 - Names and looks for the keeper, hermit and Wanderer (#136, #178).
 
 ## Built status
+
+**Reshaped (note 147 M1, 2026-12-25).** The map has its final layout, made once by `scripts/maps/reshape-forest.mjs`
+and its second pass `reshape-forest-2.mjs`; edit `forest.json` from now on. The plan above holds: size, exits, entries, doors, lots, the onion bank, festival places, stage marks
+and all counts (152 choppable trees with the same kinds, 40 rocks, 50 twigs, 60 weeds, 56 forage spots). What moved:
+
+- **Roads** wander by a few tiles round their old lines, 3 to 4 wide. Side trails of bare earth, 2 wide, lead to the log, the
+  camp and through the giant oak's glade. The lake road curves once to the jetty.
+- **Lake** (541 tiles, same zone): cliffs on the north shore, a headland at (59, 29) with a small bay east of it, a walkable jetty
+  at x 61 to 62, y 18 to 22. The jetty is water that does not block, and counts as path so nothing sprouts on it.
+- **Groves** stand in clumps, in their boxes but for G4: it moved north, so that the Seedswap Fair's ground (x 68 to 83, y 12 to 33)
+  is an open green all year. No tree, rock, twig or weed belongs there. 193 more trees are for show, and cannot be chopped.
+- **Woods** 3 to 13 tiles deep along every border. Rock ledges, in runs of 4 to 8 columns: north of the log (foot y 11 to 13), over the lake
+  (foot y 11 to 14), at (47 to 61, 77 to 82) and in the east at (102 to 119, 34 to 42).
+- **Log:** two by two tiles, x 7 to 8, y 15 to 16, one flag and one drop as before.
+- **Places:** giant oak (51, 47), toadstool rings (14, 95) and (30, 30, the fairy ring stage), the Wanderer's camp round its fire
+  (85, 83), fallen giant (38 to 44, 80), boulder field (100 to 113, 80 to 88), hidden bluebell glade (13, 109), signposts at
+  (76, 65), (65, 39) and (36, 67).
 
 **Part 1, #637 (2026-11-09): slices 2 to 4 are built.** Map `forest.json` (120 by
 120, `placeholder`, `rideable`, `wild`, `waterKind` forest-lake), authored once by

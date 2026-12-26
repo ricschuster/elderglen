@@ -59,23 +59,34 @@ function reach(
 ): Uint8Array {
   const dist = new Uint8Array(from.length);
   let front: number[] = [];
-  for (let i = 0; i < from.length; i++) if (from[i]) front.push(i);
-  for (let d = 1; d <= max; d++) {
+  // The first step from the region's side: the paths and their rims are a small part of a
+  // map, the grass most of it.
+  for (let i = 0; i < region.length; i++) {
+    if (!region[i] || from[i]) continue;
+    const x = i % w;
+    if (
+      (x > 0 && from[i - 1]) ||
+      (x < w - 1 && from[i + 1]) ||
+      (i >= w && from[i - w]) ||
+      (i + w < from.length && from[i + w])
+    ) {
+      dist[i] = 1;
+      front.push(i);
+    }
+  }
+  for (let d = 2; d <= max; d++) {
     const next: number[] = [];
+    const visit = (j: number) => {
+      if (!region[j] || dist[j] || from[j]) return;
+      dist[j] = d;
+      next.push(j);
+    };
     for (const i of front) {
       const x = i % w;
-      const y = (i - x) / w;
-      const near = [
-        x > 0 ? i - 1 : -1,
-        x < w - 1 ? i + 1 : -1,
-        y > 0 ? i - w : -1,
-        y < h - 1 ? i + w : -1,
-      ];
-      for (const j of near)
-        if (j >= 0 && region[j] && !dist[j] && !from[j]) {
-          dist[j] = d;
-          next.push(j);
-        }
+      if (x > 0) visit(i - 1);
+      if (x < w - 1) visit(i + 1);
+      if (i >= w) visit(i - w);
+      if (i + w < region.length) visit(i + w);
     }
     front = next;
   }

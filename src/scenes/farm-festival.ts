@@ -51,6 +51,7 @@ import {
   festivalView,
   goHomeFromFestival,
 } from "./farm-festival-net";
+import { clearHunt, drawPackets, huntClock } from "./hunt-packets";
 import { LOCAL_PLAYER } from "../core/players";
 import { DEPTH, sortDepth } from "./depth";
 import { tileOf } from "../core/movement";
@@ -59,7 +60,6 @@ import { hatById } from "../core/hats";
 import { DEV_SPEED, PLAYER } from "./farm-consts";
 import { TICK_MINUTES, TICK_MS } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
-import { TEXT } from "./ui-kit";
 
 // Festival activities and the parade of the farm scene, moved out of
 // FarmScene.ts (note 106, step 7). Each function takes the scene first.
@@ -328,30 +328,17 @@ export function cakeTable(farm: FarmScene): void {
   farm.open("cake");
 }
 
-/** The Seedswap hunt: clock, pick-up by walking, packet markers and the end (placeholder). */
+/** The Seedswap hunt: clock, pick-up by walking, the packets and the end. */
 export function updateHunt(farm: FarmScene, dt: number): void {
   const s = farm.hunt;
   if (!s) return;
   const ts = farm.map.tileSize;
   const f = festivalDayToday(farm.state.day.clock.day);
-  if (!farm.huntGfx) {
-    farm.huntGfx = farm.add.graphics().setDepth(850);
-    farm.uiCamera.ignore(farm.huntGfx);
-    const { width } = farm.scale.gameSize;
-    farm.huntText = farm.add
-      .text(width / 2, 48, "", { ...TEXT.body, color: "#ffffff" })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(2000);
-    farm.cameras.main.ignore(farm.huntText);
-  }
   const here = tileOf(farm.pos, PLAYER, ts);
   pickUpPacket(s, here.x, here.y);
   tickHunt(s, dt);
-  farm.huntGfx.clear().fillStyle(0xf0d040, 1);
-  for (const t of s.packets)
-    farm.huntGfx.fillRect(t[0] * ts + 4, t[1] * ts + 4, ts - 8, ts - 8);
-  farm.huntText?.setText(huntLine(s));
+  drawPackets(farm, s.packets);
+  huntClock(farm, huntLine(s));
   if (s.status === "running" || !f) return;
   let line = huntEndLine(f, s) ?? "";
   audio.sfx("festival.cheer");
@@ -364,9 +351,8 @@ export function updateHunt(farm: FarmScene, dt: number): void {
       );
   farm.tell(line);
   if (finishHunt(farm.state, f, s)) homeAfterContest(farm);
-  farm.huntGfx.destroy();
-  farm.huntText?.destroy();
-  farm.huntGfx = farm.huntText = farm.hunt = undefined;
+  clearHunt(farm);
+  farm.hunt = undefined;
   farm.render();
 }
 
@@ -456,8 +442,12 @@ export function drawFeastProps(farm: FarmScene): void {
   farm.propsGfx = [t, g];
 }
 
-/** Placeholder props on a festival map: tables, booths, villagers and the chest. */
+/**
+ * Placeholder props on a festival map: tables, booths, villagers and the chest. A map whose
+ * festival has scenery markers draws those instead (note 147 W1).
+ */
 export function drawFestivalProps(farm: FarmScene): void {
+  if (farm.map.scenery.length > 0) return;
   const ts = farm.map.tileSize;
   const colour: Record<string, number> = {
     showing: 0x8b5a2b,

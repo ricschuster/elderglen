@@ -87,6 +87,8 @@ export interface Tree {
   kind?: TreeKind;
   /** A tapper stands on this tree (note 92). `since` is the game day its cycle began. */
   tap?: { since: number; heavy?: boolean };
+  /** Planted by the player in an area, so a reshaped map keeps it (`relayout.ts`). Absent otherwise. */
+  planted?: boolean;
   /** A cosmetic tree from the map: shaken for a seed, never chopped or tapped (SC-30). Absent otherwise. */
   cosmetic?: boolean;
   /** Days until a chopped large stump is whole again. Absent while it stands. */

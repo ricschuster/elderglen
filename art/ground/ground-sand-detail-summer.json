@@ -1,0 +1,39 @@
+{
+  "cell": [42, 17],
+  "names": [
+    "ground-sand-detail-summer-ripple-a",
+    "ground-sand-detail-summer-ripple-b",
+    "ground-sand-detail-summer-ripple-c",
+    "ground-sand-detail-summer-pebbles-a",
+    "ground-sand-detail-summer-pebbles-b",
+    "ground-sand-detail-summer-pebbles-c",
+    "ground-sand-detail-summer-shell-a",
+    "ground-sand-detail-summer-shell-b",
+    "ground-sand-detail-summer-crumbs-a",
+    "ground-sand-detail-summer-crumbs-b",
+    "ground-sand-detail-summer-weed-a",
+    "ground-sand-detail-summer-weed-b",
+    "ground-sand-detail-summer-weed-c",
+    "ground-sand-detail-summer-dune-a",
+    "ground-sand-detail-summer-dune-b",
+    "ground-sand-detail-summer-dune-c"
+  ],
+  "sizes": {
+    "ground-sand-detail-summer-ripple-a": [20, 12],
+    "ground-sand-detail-summer-ripple-b": [11, 8],
+    "ground-sand-detail-summer-ripple-c": [29, 16],
+    "ground-sand-detail-summer-pebbles-a": [10, 7],
+    "ground-sand-detail-summer-pebbles-b": [6, 4],
+    "ground-sand-detail-summer-pebbles-c": [9, 5],
+    "ground-sand-detail-summer-shell-a": [5, 5],
+    "ground-sand-detail-summer-shell-b": [5, 4],
+    "ground-sand-detail-summer-crumbs-a": [8, 6],
+    "ground-sand-detail-summer-crumbs-b": [7, 6],
+    "ground-sand-detail-summer-weed-a": [42, 8],
+    "ground-sand-detail-summer-weed-b": [21, 7],
+    "ground-sand-detail-summer-weed-c": [11, 3],
+    "ground-sand-detail-summer-dune-a": [28, 17],
+    "ground-sand-detail-summer-dune-b": [22, 12],
+    "ground-sand-detail-summer-dune-c": [20, 16]
+  }
+}

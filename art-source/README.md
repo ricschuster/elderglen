@@ -115,6 +115,9 @@ sign board (0, 0, 24, 32), bench (24, 0, 32, 32), ore crate (56, 0, 24, 32). See
 anchor (40, 95), lot x 66 to 70, y 7 to 10, door (68, 10)): the old dwarf portal in the cliff,
 rail leaving to the lower left. Seeded by `objects/mine-mouth-seed.py`. Both seeds have
 `FROZEN = False` until the shape pass sets it; review sheets from `scripts/art/review_o2.py`.
+Note 147 A1 adds the wild maps' cliffs in `cliffs/`: `faces`, `faces-grey`, `tiles` and `tiles-grey` (each with a `-winter`
+sibling) are contact sheets, cut by the boxes in `wildcliff.json` at export; stone with meadow lips and leaf moss. Edit the PNGs;
+`wildcliff-seed.py` is frozen and `wildcliff-hand.py` holds the shape pass. `wildcliff-soft.py` (E5) made the loose ledges and stones and has run. Placing rules: `src/core/wildcliff.ts`.
 Note 146 G27 adds the ancestors' shrine, `objects/shrine-*.png`: `shrine-stone` (26 by 38, states plain, `-note`,
 `-open`, `-ore`), `shrine-stand-1` to `-4` (16 by 26, `-lit`), `shrine-flame-0` to `-3` (9 by 10) and `shrine-ring` (90 by 58, flat),
 all but the flame with a `-winter` sibling. Drawn by `objects/shrine-seed.py`, exported by `scripts/art/export_shrine.py`, review
@@ -273,6 +276,28 @@ north of that line is drawn first (the span covers her head) and one south of it
 covers the span); an always on top overlay would wrongly cover a figure standing in front.
 The game gives it two blocking boxes, one per pier foot, and none in the opening (note 115:
 what blocks or sorts stays a whole sprite).
+
+Note 147 A3a adds `scenery/`, the wild areas' fixed scenery: `<name>.png` with `-spring`, `-summer`, `-fall` and
+`-winter` siblings where the look differs, all anchored at the bottom centre. Sizes, seasons, footprints and shadows are in
+`src/core/scenery.ts`. Drawn by the three `scenery-*-seed.py` on `scenery_lib.py`, then a hand pass (`scenery-shape-pass.py`);
+all frozen, the PNGs are the source. Moss is on `leaf` in spring and summer and on `moss` in fall and winter; the tufts at a
+foot are on `lawn`, so they follow the ground. Review sheets: `scripts/art/mock_wild_scenery.py`.
+
+The Secret Woods pieces (A3b) come from `scenery-secret-woods-seed.py` and `scenery-secret-woods-shape-pass.py` in the same
+folder. `sun-shafts-a` and `-b` are not colour pictures: `cream` 0 to 4 there stand for five strengths of see through light,
+which the export turns into alpha (`LIGHT_ALPHA`).
+
+The Beach and delta pieces (A5) come from `scenery-shore-seed.py` and `scenery-marsh-seed.py`, the winter ferns, low bushes, bramble
+and toadstool ring from `scenery-winter-plants-seed.py`, all with the hand pass `scenery-a5-shape-pass.py`. Blown sand at a foot is
+on `siding` 6 and `thatch` 7, which stay sand in winter. Review sheets: `scripts/art/mock_shore.py`.
+
+The Forest's festival pieces (A6a) come from `scenery-fair-seed.py` and `scenery-frost-seed.py` with the hand pass
+`scenery-a6a-shape-pass.py`. The frozen lake is `terrain/wild/ice.png` (one field that repeats), `iceshore.png` (a strip like
+`shore.png`) and the `ice-detail-*` stamps, all from `ice-seed.py`. Review sheets: `scripts/art/mock_festivals.py`.
+
+The other festivals' pieces (A6b) come from `scenery-harvest-eve-seed.py` with the hand pass `scenery-a6b-shape-pass.py`. The hedge
+maze's tiles are `hedge-maze-fall.png` (47 rows of shapes, 8 columns of phases) from `hedge-maze-seed.py`, whose hand marks sit on
+the leaf field and not on the tiles, so change them there. Review sheets: `scripts/art/mock_green_hedge.py`.
 
 ## Opening in LibreSprite or Aseprite
 
@@ -472,6 +497,12 @@ pond, X3 to X4 the surface, X0 the ink, X5 the shelf, X7 foam).
   blades) between the groups. Each tuft sits inside one 16 px window off its edge rows and
   columns, so window pairings stay calm (`px wrap` ratio 0.6). The edge pieces keep their
   `tip-a` stamps.
+- **Wild ground (note 147 A2), `terrain/wild/`.** Sand, quarry floor, sea, surf, mud, dune grass, loose stamps and rock pools,
+  drawn on ramps the `home-shore` palette variants recolour (`make_palette.py`): `thatch` is sand, `water` the sea, `siding`
+  quarry grit, `soil` marsh mud, `needle` dune grass. Look at them with `px render --palette home-shore` (`-summer`,
+  `-fall`, `-winter`). Seeded by `wild-seed.py`, hand edited after, now frozen: the PNGs are the source. Pieces carry the dual
+  grid names; `shore.png` holds the same shoreline as strips for a painter with a smooth outline. Mock and review
+  pictures: `scripts/art/mock_wild_ground.py`.
 - **Decor (wildflowers).** The rules' `decor` block scatters stamps over a piece ground after
   everything is drawn (`px dualgrid`, `decor_paint`): one stamp at most per `spacing` square
   of world pixels (28), kept by the square's hash with `chance` (0.6), stamp by weight,

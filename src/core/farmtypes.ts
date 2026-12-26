@@ -49,9 +49,26 @@ export function isFarmMap(id: string): boolean {
   return FARM_TYPES.some((t) => t.map === id);
 }
 
-/** The maps drawn with the farm's ground art (note 127 G1): every farm map and Hearthwell. */
+/** The outdoor maps past the farm and the village (note 147): the wild areas and the festival maps. */
+export const WILD_GROUND_MAPS: readonly string[] = [
+  "forest",
+  "mountain",
+  "delta",
+  "cove",
+  "secret-woods",
+  "quarry",
+  "green",
+  "hedge",
+  "hedge-even",
+];
+
+export function isWildGround(id: string): boolean {
+  return WILD_GROUND_MAPS.includes(id);
+}
+
+/** The maps drawn with the painted ground (notes 127 G1 and 147 E1): every outdoor map. */
 export function hasGroundArt(id: string): boolean {
-  return isFarmMap(id) || id === "hearthwell";
+  return isFarmMap(id) || id === "hearthwell" || isWildGround(id);
 }
 
 /** The map of the farm a game is played on. */

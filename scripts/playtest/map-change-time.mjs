@@ -81,15 +81,18 @@ async function change(label, map, entry) {
   log("  top total time:\n" + top(totalBy, 30));
 }
 
-const stepsList = [
-  ["farm -> hearthwell", "hearthwell", "from_farm"],
-  ["hearthwell -> general-store", "general-store", "door"],
-  ["general-store -> hearthwell", "hearthwell", "from_general-store"],
-  ["hearthwell -> farm", "farm", "from_hearthwell"],
-  ["farm -> house", "house", "door"],
-  ["house -> farm", "farm", "from_house"],
-  ["farm -> hearthwell (2nd, warm)", "hearthwell", "from_farm"],
-];
+// STEPS="forest:from_farm;farm:from_forest" times those changes instead of the usual list.
+const stepsList = process.env.STEPS
+  ? process.env.STEPS.split(";").map((t) => [t, ...t.split(":")])
+  : [
+      ["farm -> hearthwell", "hearthwell", "from_farm"],
+      ["hearthwell -> general-store", "general-store", "door"],
+      ["general-store -> hearthwell", "hearthwell", "from_general-store"],
+      ["hearthwell -> farm", "farm", "from_hearthwell"],
+      ["farm -> house", "house", "door"],
+      ["house -> farm", "farm", "from_house"],
+      ["farm -> hearthwell (2nd, warm)", "hearthwell", "from_farm"],
+    ];
 for (const [l, m, e] of stepsList) await change(l, m, e);
 
 await b.close();

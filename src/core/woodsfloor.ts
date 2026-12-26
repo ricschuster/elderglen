@@ -70,6 +70,58 @@ export function floorNoise(
   return top * (1 - fy) + bot * fy;
 }
 
+/**
+ * `floorNoise` a pixel row at a time, `w` wide, for a whole field: `row(y)` readies `top`,
+ * `bot` and `fy`, and the noise at x is `top[x] * (1 - fy) + bot[x] * fy`, the very same
+ * number. The hashes are made once for each lattice row, not four times a pixel.
+ */
+class NoiseRows {
+  top: Float64Array;
+  bot: Float64Array;
+  fy = 0;
+  private at = NaN;
+  private readonly fx: Float64Array;
+  private readonly ix: Int32Array;
+
+  constructor(
+    w: number,
+    private readonly cell: number,
+    private readonly seed: number,
+  ) {
+    this.top = new Float64Array(w);
+    this.bot = new Float64Array(w);
+    this.fx = new Float64Array(w);
+    this.ix = new Int32Array(w);
+    for (let x = 0; x < w; x++) {
+      const gx = x / cell;
+      const t = gx - Math.floor(gx);
+      this.ix[x] = Math.floor(gx);
+      this.fx[x] = t * t * (3 - 2 * t);
+    }
+  }
+
+  row(y: number): void {
+    const gy = y / this.cell;
+    const y0 = Math.floor(gy);
+    const t = gy - y0;
+    this.fy = t * t * (3 - 2 * t);
+    if (y0 === this.at) return;
+    if (y0 === this.at + 1) [this.top, this.bot] = [this.bot, this.top];
+    else this.fill(this.top, y0);
+    this.fill(this.bot, y0 + 1);
+    this.at = y0;
+  }
+
+  private fill(to: Float64Array, b: number): void {
+    const { fx, ix, seed } = this;
+    const span = ix[ix.length - 1]! + 2;
+    const line = new Float64Array(span);
+    for (let a = 0; a < span; a++) line[a] = lattice(a, b, seed);
+    for (let x = 0; x < to.length; x++)
+      to[x] = line[ix[x]!]! * (1 - fx[x]!) + line[ix[x]! + 1]! * fx[x]!;
+  }
+}
+
 /** The wood tile mask blown up to `ts` pixels a cell: 1 on wood pixels. */
 export function woodPixels(
   width: number,
@@ -101,25 +153,30 @@ function woodDistance(
 ): Float32Array {
   const d = new Float32Array(w * h);
   for (let i = 0; i < w * h; i++) d[i] = wood[i] ? 0 : cap;
-  const pass = (y: number, x: number, sx: number, sy: number) => {
-    const i = y * w + x;
-    let v = d[i]!;
-    if (v === 0) return;
-    const px = x - sx;
-    const py = y - sy;
-    if (px >= 0 && px < w) v = Math.min(v, d[i - sx]! + 1);
-    if (py >= 0 && py < h) {
-      const r = py * w;
-      v = Math.min(v, d[r + x]! + 1);
-      if (px >= 0 && px < w) v = Math.min(v, d[r + px]! + 1.4);
-      const qx = x + sx;
-      if (qx >= 0 && qx < w) v = Math.min(v, d[r + qx]! + 1.4);
+  // Down and right, then up and left: `s` is the step back to the pixels already done.
+  for (const s of [1, -1]) {
+    const x0 = s > 0 ? 0 : w - 1;
+    const x1 = w - 1 - x0;
+    for (let k = 0; k < h; k++) {
+      const y = s > 0 ? k : h - 1 - k;
+      const back = k > 0;
+      for (let x = x0, i = y * w + x0; ; x += s, i += s) {
+        let v = d[i]!;
+        if (v !== 0) {
+          let n: number;
+          if (x !== x0 && (n = d[i - s]! + 1) < v) v = n;
+          if (back) {
+            const r = i - s * w;
+            if ((n = d[r]! + 1) < v) v = n;
+            if (x !== x0 && (n = d[r - s]! + 1.4) < v) v = n;
+            if (x !== x1 && (n = d[r + s]! + 1.4) < v) v = n;
+          }
+          d[i] = v;
+        }
+        if (x === x1) break;
+      }
     }
-    d[i] = v;
-  };
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) pass(y, x, 1, 1);
-  for (let y = h - 1; y >= 0; y--)
-    for (let x = w - 1; x >= 0; x--) pass(y, x, -1, -1);
+  }
   return d;
 }
 
@@ -270,15 +327,24 @@ export function woodsFloor(
   const clump = new Float32Array(w * h);
   for (const c of clumps) if (c.length > 0) clumpPool(w, h, c, clump);
   const out = new Float32Array(w * h);
-  for (let y = 0; y < h; y++)
+  const reachRows = new NoiseRows(w, F.reachCell, seed);
+  const dappleRows = new NoiseRows(w, F.dappleCell, seed + 1);
+  const lightRows = new NoiseRows(w, F.lightCell, seed + 2);
+  const blotchRows = new NoiseRows(w, 3, seed + 3);
+  const rows = [reachRows, dappleRows, lightRows, blotchRows];
+  const at = (n: NoiseRows, x: number) =>
+    n.top[x]! * (1 - n.fy) + n.bot[x]! * n.fy;
+  for (let y = 0; y < h; y++) {
+    for (const n of rows) n.row(y);
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
       const d = dist[i]!;
-      const cp = Math.min(Math.max(clump[i]!, 0) * 2, 1) ** 0.9;
+      const cl = clump[i]!;
+      const cp = cl > 0 ? Math.min(cl * 2, 1) ** 0.9 : 0;
       if (d >= F.fringeMax && cp <= 0) continue;
-      const dapple = 0.72 + 0.4 * floorNoise(x, y, F.dappleCell, seed + 1);
+      const dapple = 0.72 + 0.4 * at(dappleRows, x);
       const lightNoise = Math.min(
-        Math.max(floorNoise(x, y, F.lightCell, seed + 2) - 0.35, 0) * 1.5,
+        Math.max(at(lightRows, x) - 0.35, 0) * 1.5,
         1,
       );
       let dark = 0;
@@ -286,8 +352,7 @@ export function woodsFloor(
         let base = 1;
         if (d > 0) {
           const reach =
-            F.fringeMin +
-            (F.fringeMax - F.fringeMin) * floorNoise(x, y, F.reachCell, seed);
+            F.fringeMin + (F.fringeMax - F.fringeMin) * at(reachRows, x);
           base = d >= reach ? 0 : Math.pow(1 - d / reach, 1.4);
         }
         const shade = Math.min(base * dapple, 1);
@@ -321,8 +386,9 @@ export function woodsFloor(
       const frac = k - step;
       // Between two steps a seeded blotch (3 px lattice) picks the step, so the edge
       // between them wanders and never forms a regular checker.
-      const up = frac > 0.5 + 0.8 * (floorNoise(x, y, 3, seed + 3) - 0.5);
+      const up = frac > 0.5 + 0.8 * (at(blotchRows, x) - 0.5);
       out[i] = Math.min(step + (up ? 1 : 0), F.steps) / F.steps;
     }
+  }
   return out;
 }

@@ -16,9 +16,10 @@
  * Look only. Free of Phaser and the DOM; the same map gives the same meadows every run.
  */
 import { stringSalt, variantHash } from "./dualgrid";
+import { isWildGround } from "./farmtypes";
 import {
   cellPixels,
-  deepPixels,
+  deepBox,
   grassDecor,
   mixMask,
   ZONE_NONE,
@@ -290,8 +291,8 @@ const copyPlaced = (a: PlacedDecor[]): PlacedDecor[] =>
   a.map((d) => ({ ...d }));
 const decorMemo = mapMemo<PlacedDecor[]>(4, copyPlaced);
 const tuftMemo = mapMemo<PlacedDecor[]>(4, copyPlaced);
-const softenMemo = mapMemo<Uint8Array>(4, copyBytes);
-const toneMemo = mapMemo<Uint8Array>(4, copyBytes);
+const softenMemo = mapMemo<Uint8Array>(2, copyBytes);
+const toneMemo = mapMemo<Uint8Array>(2, copyBytes);
 
 function computeMeadowDecor(
   map: MeadowMap,
@@ -327,12 +328,7 @@ function computeMeadowDecor(
   }
   const w = width * CELL;
   const h = height * CELL;
-  const deep = deepPixels(
-    cellPixels(width, height, grass),
-    w,
-    h,
-    spec.min_depth,
-  );
+  const deep = deepBox(width, height, grass, spec.min_depth);
   // Only the stamps there are sizes for (the rules' six alone when the meadows' own are missing).
   const weights = Object.values(meadowStamps.flowers).slice(0, sizes.length);
   const sum = weights.reduce((a, b) => a + b, 0);
@@ -401,11 +397,8 @@ function computeMeadowDecor(
         size,
       );
       if ((hv & 0xff) / 255 >= Math.min(1, MEADOW.chance * d)) continue;
-      let ok = true;
-      for (let y = y0; y < y0 + size.height && ok; y++)
-        for (let x = x0; x < x0 + size.width && ok; x++)
-          ok = deep[y * w + x] === 1;
-      if (!ok || touches(x0, y0, size)) continue;
+      if (!deep(x0, y0, size.width, size.height) || touches(x0, y0, size))
+        continue;
       const d2 = { stamp, x: x0, y: y0, flip: spec.flip && hv >>> 31 === 1 };
       placed.push(d2);
       file(d2);
@@ -499,9 +492,16 @@ function computeMeadowZones(
 ): Uint8Array {
   const { width, height } = map;
   const w = width * CELL;
-  const on = cellPixels(width, height, map.grass);
+  // On a wild map the rim wanders by up to half a tile and runs on past the grass cells, so no
+  // patch ends in a square corner (note 147): only grass colours take the tone, so a road does
+  // not. The farms and the village keep the look they were judged with.
+  const wild = isWildGround(mapId);
+  const on = cellPixels(width, height, wild ? () => true : map.grass);
   const salt = stringSalt(`${mapId}:meadow-tone`);
   const out = zones.slice();
+  const wander = wild ? CELL : 0;
+  const drift = (px: number, py: number, s: number) =>
+    wander && (tileNoise(px / CELL, py / CELL, 0.8, s) - 0.5) * wander;
   for (let ty = 0; ty < height; ty++)
     for (let tx = 0; tx < width; tx++) {
       // Only tiles near a patch can take the tone.
@@ -518,7 +518,13 @@ function computeMeadowZones(
         for (let px = tx * CELL; px < (tx + 1) * CELL; px++) {
           const i = py * w + px;
           if (!on[i]) continue;
-          const d = pixelDensity(density, width, height, px, py);
+          const d = pixelDensity(
+            density,
+            width,
+            height,
+            px + drift(px, py, salt + 17),
+            py + drift(px, py, salt + 23),
+          );
           if (d <= 0) continue;
           const n =
             0.6 * tileNoise(px / CELL, py / CELL, 0.5, salt) +
@@ -563,12 +569,7 @@ function computeMeadowTufts(
   if (!sizes.length) return [];
   const w = width * CELL;
   const h = height * CELL;
-  const deep = deepPixels(
-    cellPixels(width, height, map.grass),
-    w,
-    h,
-    MEADOW.tuftDepth,
-  );
+  const deep = deepBox(width, height, map.grass, MEADOW.tuftDepth);
   const weights = Object.values(meadowStamps.tufts);
   const sum = weights.reduce((a, b) => a + b, 0);
   let acc = 0;
@@ -594,11 +595,7 @@ function computeMeadowTufts(
       );
       if (d <= 0) continue;
       if ((hv & 0xff) / 255 >= Math.min(1, MEADOW.tuftChance * d)) continue;
-      let ok = true;
-      for (let y = y0; y < y0 + size.height && ok; y++)
-        for (let x = x0; x < x0 + size.width && ok; x++)
-          ok = deep[y * w + x] === 1;
-      if (!ok) continue;
+      if (!deep(x0, y0, size.width, size.height)) continue;
       out.push({ stamp, x: x0, y: y0, flip: hv >>> 31 === 1 });
     }
   return out.sort((a, b) => a.y - b.y || a.x - b.x);

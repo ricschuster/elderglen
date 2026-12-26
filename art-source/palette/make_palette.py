@@ -475,6 +475,56 @@ VARIANTS["home"] = {k: grade_v3(k, r) for k, r in _HOME_DRAFT.items()}
 # so art/ui and the named colours in src/scenes/ui-kit.ts stay as approved.
 VARIANTS["home-ui"] = _HOME_DRAFT
 
+# HOME-SHORE (note 147 A2): the wild ground sheets (terrain/wild/). The shared palette has four
+# free entries left, too few for sand, sea, quarry grit, mud and dune grass, so those sheets are
+# drawn on existing land ramps that no ground piece uses together, and this variant gives the
+# ramps their shore colours (ADR 0019: the same entries, recoloured). thatch = sand, water = sea,
+# siding = quarry grit, soil = marsh mud, needle = dune grass; every other ramp is the season's own.
+# Sand is yellower than the field earth (hue 42 to 46 against 30) and a step under the path in
+# value, so the peach path still reads as the lightest ground. The sea is the pond's ramp a
+# step deeper and bluer, its light end kept for foam. Sand and sea move only a little in fall and
+# winter: the sea never freezes. Drawn colours, set by rule, not graded and never sampled.
+_SHORE = {
+    "thatch": ([25, 29, 33, 36, 39, 42, 44, 46], [44, 40, 36, 33, 30.5, 28, 24, 16],
+               [44, 58, 69, 79, 87, 91, 94, 97.5]),
+    "water": ([222, 214, 207, 202, 196, 190, 180, 168], [64, 62, 60, 56, 46, 33, 19, 6],
+              [18, 28, 39, 49, 58, 68, 82, 96]),
+    "siding": ([16, 22, 28, 32, 35, 38, 42, 46], [38, 33, 29, 27, 25, 22, 17, 14],
+               [24, 36, 47, 56, 62.5, 67, 73, 81]),
+    "soil": ([14, 20, 25, 29, 34], [44, 42, 39, 35, 28], [23, 32, 40, 48, 60]),
+    "needle": ([160, 128, 98, 78, 66, 57, 50], [58, 48, 42, 38, 36, 33, 27],
+               [24, 36, 48, 60, 72, 83, 92]),
+}
+_SHORE_OWN = {
+    "home": {},
+    "home-summer": {
+        "needle": ([160, 130, 98, 74, 62, 54, 49], [56, 48, 44, 43, 41, 36, 29],
+                   [22, 35, 48, 60, 72, 82, 90]),
+    },
+    "home-fall": {
+        "thatch": ([24, 28, 32, 36, 39, 41, 43, 45], [44, 40, 36, 33, 31, 28, 24, 16],
+                   [42, 56, 67, 75, 82, 86.5, 90, 95]),
+        "water": ([224, 217, 211, 206, 200, 194, 184, 170], [60, 57, 54, 49, 40, 28, 16, 5],
+                  [17, 27, 38, 48, 57, 67, 81, 95]),
+        "needle": ([40, 38, 36, 38, 41, 44, 47], [52, 50, 48, 46, 42, 36, 28],
+                   [22, 35, 49, 62, 73, 83, 91]),
+    },
+    "home-winter": {
+        "thatch": ([24, 28, 33, 37, 40, 42, 44, 46], [38, 33, 29, 26, 23, 21, 17, 10],
+                   [43, 57, 68, 77, 84, 88, 92, 97]),
+        "water": ([226, 219, 213, 208, 203, 197, 188, 176], [62, 58, 53, 47, 37, 25, 13, 4],
+                  [16, 25, 35, 44, 54, 66, 81, 96]),
+        "siding": ([14, 20, 26, 30, 33, 36, 40, 44], [32, 26, 22, 19, 17, 15, 12, 9],
+                   [24, 36, 47, 56, 62.5, 67, 73, 81]),
+        "soil": ([12, 18, 23, 27, 32], [36, 34, 30, 26, 20], [23, 32, 40, 48, 60]),
+        "needle": ([36, 34, 34, 37, 40, 43, 46], [42, 40, 38, 36, 32, 27, 20],
+                   [24, 38, 52, 65, 76, 85, 92]),
+    },
+}
+for _vname, _own in _SHORE_OWN.items():
+    VARIANTS[_vname.replace("home", "home-shore")] = dict(VARIANTS[_vname], **_SHORE)
+    VARIANTS[_vname.replace("home", "home-shore")].update(_own)
+
 
 def variant_entries(name):
     """The variant's (colour, name) list: every entry, the overridden ramps recoloured."""

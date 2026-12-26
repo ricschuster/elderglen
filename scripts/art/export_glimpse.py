@@ -76,6 +76,11 @@ Sheets (keys carry the season, so no key is in two sheets):
                                   cliff-spring-cave (32 by 52), the north edge's rock
                                   face (note 119 step 11.2), each picture bottom centre,
                                   anchored there; a sheet of its own (tall cells)
+  art/objects/wildcliff-spring    wildcliff-spring-<piece> and wildcliff-grey-spring-<piece>, the
+  and wildcliff-grey-spring       wild maps' cliff faces (note 147 A1; short-, tall- and low-),
+                                  each bottom centre in a 32 by 84 cell, anchored there
+  art/objects/wildcliff-tiles-spring  the same families' 16 by 16 rims, corners, bare tops and
+  and wildcliff-grey-tiles-spring     loose marks; names and placing: src/core/wildcliff.ts
   art/objects/boundary-spring     boundary-spring-wall-<a, b, end-l, end-r> (16 by 24),
                                   -wall-side-<a, b> (16 by 16), -post-<a, b> and -rail
                                   (16 by 24), -hedge-<a, b, end-l, end-r> (16 by 32): the
@@ -429,6 +434,177 @@ CLIFF = [
     (f"cliff-spring-{n}", f"objects/cliff-{n}.png")
     for n in ("a", "b", "c", "d", "foot", "end-l", "end-r", "cave")
 ]
+# The wild maps' cliffs (note 147, package A1): art-source/cliffs/<sheet>[-winter].png, cut by the
+# boxes in wildcliff.json. (Key family, output sheet, source sheet, box group.)
+WILDCLIFF = [
+    ("wildcliff-spring", "wildcliff-spring", "faces", "faces"),
+    ("wildcliff-spring", "wildcliff-tiles-spring", "tiles", "tiles"),
+    ("wildcliff-grey-spring", "wildcliff-grey-spring", "faces-grey", "faces-grey"),
+    ("wildcliff-grey-spring", "wildcliff-grey-tiles-spring", "tiles-grey", "tiles"),
+]
+
+
+def wildcliffs(pal):
+    """The wild cliff sheets of one season (WILDCLIFF)."""
+    with open(os.path.join(SRC, "cliffs", "wildcliff.json")) as f:
+        boxes = json.load(f)
+    for family, sheet, src, group in WILDCLIFF:
+        idx = px.read_indexed(source(f"cliffs/{src}.png"))
+        names = [f"{family}-{n}" for n in boxes[group]]
+        pics = [idx[y:y + h, x:x + w] for x, y, w, h in boxes[group].values()]
+        cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
+        packed, offsets = pack(pics, cell)
+        anchors = {n: [p.shape[1] // 2 + ox, p.shape[0] - 1 + oy]
+                   for n, p, (ox, oy) in zip(names, pics, offsets)}
+        write("objects", sheet, px.to_rgba(packed, pal), cell, names, anchors)
+
+
+# The wild maps' fixed scenery (note 147, package A3a): art-source/scenery/<name>[-<season>].png,
+# listed with its sizes and seasons in src/core/scenery.ts. Three sheets by size, so that the
+# giant oak does not set every piece's cell. A name in SCENERY_ONLY is left out elsewhere.
+SCENERY = {
+    "scenery-small-spring": [
+        "bush-small-a", "bush-small-b", "bramble", "fern-small", "fern-medium", "grass-tuft",
+        "bluebells", "dock-leaves", "mushroom-log", "old-stump", "boulder-small", "camp-fire-out",
+        "camp-fire-0", "camp-fire-1", "camp-fire-2", "camp-fire-3", "camp-bench", "camp-pack",
+        "stepping-stone-a", "stepping-stone-b", "stepping-stone-c", "jetty-shore", "jetty-middle",
+        "jetty-end", "reeds-c", "shore-stone-a", "shore-stone-b",
+        # package A4: the Mountain, the Quarry and the Lake cove
+        "heather-a", "heather-b", "alpine-flowers", "dry-shrub", "cut-blocks-small", "mine-cart",
+        "rail-across", "rail-down", "rail-bend-down", "rail-bend-up", "rail-buffer",
+        "glint-stones-0", "glint-stones-1", "glint-stones-2", "water-lilies-b", "mooring-post",
+        # package A3b: the Secret Woods
+        "root-run-c", "mushrooms-brown", "carved-stone-star", "leaf-litter-b",
+        # package A5: the Beach and the delta
+        "driftwood-small-a", "driftwood-small-b", "rope-coil", "marram-b", "sea-holly", "thrift",
+        "seaweed-line-b", "shell-grit", "sea-rock-medium", "sea-rock-small", "kingcups",
+        # package A6a: the Forest's festivals
+        "seedling-crate", "seed-baskets", "flower-tub", "rope-rail", "rope-rail-end", "sledge",
+        "snow-lantern", "snow-lantern-lit", "ice-hole-a", "ice-hole-b", "ice-stool",
+        *[f"seed-packet-{f}" for f in range(8)],
+        # package A6b: the green, the hedge maze and the Beach's lanterns
+        "hay-seat", "eve-gourd", "eve-gourd-lit", "hedge-lantern", "hedge-lantern-lit", "hedge-sign",
+        "lantern-basket", "lantern-basket-lit", "driftwood-bench",
+        *[f"float-lantern-{k}-{f}" for k in "abc" for f in range(4)]],
+    "scenery-spring": [
+        "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
+        "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
+        "toadstools-front", "camp-tent", "camp-kettle", "signpost", "footbridge", "reeds-a",
+        "reeds-b", "bulrushes", "sunk-log",
+        "rapids-0", "rapids-1", "rapids-2", "rapids-3", "stonebridge-front-left",
+        "stonebridge-front-middle-a", "stonebridge-front-middle-b", "stonebridge-front-right",
+        "grey-boulder-large", "grey-boulder-medium", "grey-boulder-cluster", "waymark-stone",
+        "cairn-shrine", "yard-bench", "cut-blocks-large", "stone-sledge", "carved-lintel",
+        "tool-rack", "stone-stack", "timber-props", "spoil-heap", "pit-lantern",
+        "pit-lantern-lit", "ladder", "cove-lantern", "cove-lantern-lit", "stone-bench", "ivy-a",
+        "ivy-b", "water-lilies-a", "root-run-a", "root-run-b", "fern-bank", "fern-tall",
+        "mushrooms-pale", "glowcaps", "glowcaps-lit", "spirit-stone", "spirit-stone-awake",
+        "carved-stone-leaf", "carved-stone-slab", "pool-root", "pool-stones", "moss-patch-a",
+        "moss-patch-b", "leaf-litter-a",
+        "pier-shore", "pier-plank", "pier-middle", "pier-end", "driftwood-log", "driftwood-root",
+        "rowboat-beached", "net-rack", "crab-pots", "fish-casks", "net-floats", "dock-lantern",
+        "dock-lantern-lit", "marram-a", "marram-c", "seaweed-line-a", "sea-rock-large",
+        "sea-stack-small", "reedbed-a", "reedbed-c", "bulrush-bed", "mud-bank-a", "mud-bank-b",
+        "eel-traps",
+        "swap-table", "swap-table-b", "seed-sacks", "seedling-crates", "seedling-cart", "fair-board", "bunting",
+        "bunting-post", "prize-table", "brazier", "brazier-lit-0", "brazier-lit-1",
+        "brazier-lit-2", "brazier-lit-3", "wood-sledge", "fish-scale", "snowman-a", "snowman-b",
+        "ice-carving",
+        "show-table", "show-judge", "show-neighbour", "show-child", "show-baker", "apple-barrels",
+        "corn-stook", "gourd-heap", "eve-scarecrow", "eve-gourds", "eve-gourds-lit", "eve-raven", "eve-guest",
+        "eve-ghost-0", "eve-ghost-1", "eve-ghost-2", "eve-ghost-3", "hedge-wicket", "hedge-ball",
+        "lantern-string", "lantern-string-lit", "lantern-pole", "lantern-pole-lit"],
+    "scenery-large-spring": [
+        "giant-oak",
+        "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
+        "waterfall-short-0", "waterfall-short-1", "waterfall-short-2", "waterfall-short-3",
+        "stonebridge-left", "stonebridge-middle-a", "stonebridge-middle-b", "stonebridge-right",
+        "plankbridge-ruined", "plankbridge", "plankbridge-front", "ravine-top", "ravine-middle",
+        "ravine-bottom", "rock-stack", "bent-pine", "rockfall", "derrick", "willow",
+        "willow-small", "ferry", "ferry-ruined", "root-arch",
+        "dock-shore", "dock-plank", "dock-middle", "dock-end", "tidebridge-ruined", "tidebridge",
+        "tidebridge-front", "sea-stack", "skerry", "reedbed-b", "marsh-alder", "fish-weir",
+        "seed-stall", "fair-arch", "frost-counter",
+        "bandstand", "show-counter", "cider-stall", "eve-booth", "lantern-stall", "lantern-stall-lit",
+        "bonfire", "bonfire-lit-0", "bonfire-lit-1", "bonfire-lit-2", "bonfire-lit-3"],
+    # The elder trees have a sheet of their own, so that their size stays out of the others' cells.
+    "scenery-huge-spring": ["elder-spreading", "elder-silver", "elder-hollow", "fallen-giant",
+                            "old-hull"],
+}
+# The sun shafts: cream 0 to 4 in the source stand for these strengths of one warm white. One
+# sheet for all seasons.
+SHAFTS = ["sun-shafts-a", "sun-shafts-b"]
+LIGHT = (255, 244, 200)
+LIGHT_ALPHA = (22, 40, 58, 76, 150)
+SCENERY_ONLY = {"bluebells": ["spring"], "foxglove": ["spring", "summer", "fall"],
+                "dock-leaves": ["spring", "summer", "fall"], "alpine-flowers": ["spring", "summer"],
+                "water-lilies-a": ["spring", "summer", "fall"],
+                "water-lilies-b": ["spring", "summer", "fall"], "kingcups": ["spring", "summer"]}
+# The festivals' own pieces are there in one season only.
+FAIR = ["seed-stall", "swap-table", "swap-table-b", "seed-sacks", "seedling-crate", "seedling-crates",
+        "seed-baskets", "flower-tub", "seedling-cart", "fair-board", "fair-arch",
+        *[f"seed-packet-{f}" for f in range(8)]]
+FROST = ["frost-counter", "prize-table", "rope-rail", "rope-rail-end", "brazier", "sledge",
+         "wood-sledge", "fish-scale", "snow-lantern", "snow-lantern-lit", "snowman-a",
+         "snowman-b", "ice-carving", "ice-hole-a", "ice-hole-b", "ice-stool", "brazier-lit-0",
+         "brazier-lit-1", "brazier-lit-2", "brazier-lit-3"]
+SCENERY_ONLY |= {n: ["spring"] for n in FAIR} | {n: ["winter"] for n in FROST}
+HARVEST = ["bandstand", "show-table", "show-counter", "show-judge", "show-neighbour", "show-child", "show-baker",
+           "cider-stall", "apple-barrels", "corn-stook", "gourd-heap", "hay-seat"]
+EVE = ["eve-booth", "eve-scarecrow", "eve-gourds", "eve-gourds-lit", "eve-gourd", "eve-gourd-lit", "eve-raven",
+       "eve-guest", "eve-ghost-0", "eve-ghost-1", "eve-ghost-2", "eve-ghost-3", "hedge-lantern",
+       "hedge-lantern-lit", "hedge-sign", "hedge-wicket", "hedge-ball"]
+LAMPLIGHT = ["lantern-stall", "lantern-stall-lit", "lantern-pole", "lantern-pole-lit", "lantern-basket",
+             "lantern-basket-lit", "driftwood-bench"]
+LAMPLIGHT += [f"float-lantern-{k}-{f}" for k in "abc" for f in range(4)]
+BOTH = ["bonfire", "lantern-string", "lantern-string-lit"] + [f"bonfire-lit-{f}" for f in range(4)]
+SCENERY_ONLY |= {n: ["fall"] for n in HARVEST + EVE} | {n: ["summer"] for n in LAMPLIGHT}
+SCENERY_ONLY |= {n: ["summer", "fall"] for n in BOTH}
+
+
+def scenery(pal):
+    """The scenery sheets of one season, each picture anchored at its bottom centre."""
+    for sheet, names in SCENERY.items():
+        items = []
+        for n in names:
+            if SEASON not in SCENERY_ONLY.get(n, [SEASON]):
+                continue
+            h, w = px.read_indexed(source(f"scenery/{n}.png")).shape
+            items.append((f"scenery-spring-{n}", f"scenery/{n}.png", (w // 2, h - 1)))
+        objects("scenery", sheet, items, pal)
+    if SEASON == "spring":
+        sun_shafts()
+    if SEASON == "fall":
+        hedge_maze(pal)
+
+
+HEDGE_MASKS = 47  # the shapes of a hedge cell by its open neighbours, in rising order
+
+
+def hedge_maze(pal):
+    """The clipped hedge of the Hollow Eve maze (note 147 A6b), fall only: `hedge-maze-fall`, one tile
+    of 16 by 32 a wall cell, 8 to a row. `hedgeMazeKey` in src/core/scenery.ts picks the tile."""
+    sheet = px.read_indexed(os.path.join(SRC, "scenery", "hedge-maze-fall.png"))
+    if sheet.shape != (HEDGE_MASKS * 32, 8 * 16):
+        raise SystemExit(f"hedge-maze-fall.png is {sheet.shape}")
+    names = [f"hedge-maze-spring-{m}-{p}" for m in range(HEDGE_MASKS) for p in range(8)]
+    write("scenery", "hedge-maze-spring", px.to_rgba(sheet, pal), (16, 32), names)
+
+
+def sun_shafts():
+    """The shafts of light as see through pictures (SHAFTS), anchored at their bottom centre."""
+    pics = [px.read_indexed(os.path.join(SRC, "scenery", n + ".png")) for n in SHAFTS]
+    cell = (max(p.shape[1] for p in pics), max(p.shape[0] for p in pics))
+    packed, offsets = pack(pics, cell)
+    rgba = np.zeros(packed.shape + (4,), np.uint8)
+    for step, alpha in enumerate(LIGHT_ALPHA):
+        rgba[packed == px.INDEX_OF[("cream", step)]] = LIGHT + (alpha,)
+    names = [f"scenery-light-{n}" for n in SHAFTS]
+    anchors = {n: [p.shape[1] // 2 + ox, p.shape[0] - 1 + oy]
+               for n, p, (ox, oy) in zip(names, pics, offsets)}
+    write("scenery", "scenery-light", rgba, cell, names, anchors)
+
+
 # The yard wall, the north fence and the hedgerows (step 11.3).
 BOUNDARY = [
     ("boundary-spring-wall-a", "objects/drystone-wall.png"),
@@ -1206,6 +1382,86 @@ def seed_packets():
     print(f"wrote {len(ids)} seed packets into art/items/items-seeds.png")
 
 
+# The wild ground sheets (note 147 A2, art-source/terrain/wild/), exported on the season's
+# `home-shore` palette, where sand, sea, grit, mud and dune grass have their colours:
+#   ground-<name>-<season>-<piece>          sand, stonefloor, sea, seadeep, mud, dune (the last
+#                                           over the grass pieces' edges, same piece names)
+#   ground-surf-<0..3>-<season>-<piece>     the shoreline's four frames, over sand and sea
+#   ground-<name>-lip-<season>-<piece>      sand, stonefloor and mud under the grass shade
+#   ground-<family>-detail-<season>-<stamp> loose stamps, own size in the name file's `sizes`
+#   ground-stonefloor-snow-winter-<a..c>    loose patches of lying snow, winter only
+#   ground-shore-<season>-shallows, -surf-<0..3>
+#                                           the shoreline as strips, 64 px along (periodic) by 40
+#                                           across: rows 0 to 7 land, row 8 the first sea pixel,
+#                                           for a painter with a smooth outline and distances
+#   ground-rockpool-<season>-<a..c>         the rock pools, anchored bottom centre
+#   ground-ice-winter-fill, ground-iceshore-winter-edge, ground-ice-detail-winter-<stamp>
+#                                           the frozen lake, see lake_ice
+WILD = ["sand", "stonefloor", "sea", "seadeep", "mud", "dune"] + [f"surf-{f}" for f in range(4)]
+WILD_LIPS = {"sand": {"thatch": {"to": "t2"}}, "stonefloor": {"siding": {"to": "H2"}},
+             "mud": {"soil": {"shift": -1}}}
+WILD_DETAIL = {
+    "sand": ["ripple-a", "ripple-b", "ripple-c", "pebbles-a", "pebbles-b", "pebbles-c",
+             "shell-a", "shell-b", "crumbs-a", "crumbs-b", "weed-a", "weed-b", "weed-c",
+             "dune-a", "dune-b", "dune-c"],
+    "stonefloor": ["slab-a", "slab-b", "slab-c", "rubble-a", "rubble-b", "picks-a", "picks-b",
+                   "ruts-across", "ruts-along"],
+    "mud": ["puddle-a", "puddle-b", "prints"],
+    "sea": ["swell-a", "swell-b", "swell-c"],
+}
+
+
+def wild_stamps(name, stamps, pics, pal):
+    """Loose stamps, each at the top left of a cell as big as the largest."""
+    cw, ch = max(p.shape[1] for p in pics), max(p.shape[0] for p in pics)
+    sheet = np.zeros((ch, cw * len(pics)), np.uint8)
+    names = [f"{name}-{n}" for n in stamps]
+    for k, p in enumerate(pics):
+        sheet[:p.shape[0], k * cw:k * cw + p.shape[1]] = p
+    write("ground", name, px.to_rgba(sheet, pal), (cw, ch), names,
+          sizes={n: [p.shape[1], p.shape[0]] for n, p in zip(names, pics)})
+
+
+ICE_DETAIL = ["crack-a", "crack-b", "crack-c", "scratch-a", "scratch-b", "scratch-c", "drift-a",
+              "drift-b", "drift-c", "drift-d", "sheen-a", "sheen-b"]
+
+
+def lake_ice(pal):
+    """The frozen lake (note 147 A6a), winter only: `ground-ice-winter-fill`, one 256 by 192 field that
+    repeats both ways; `ground-iceshore-winter-edge`, a strip laid out as `ground-shore`'s; and the
+    loose stamps `ground-ice-detail-winter-<stamp>`."""
+    ground("ice", "terrain/wild/ice.png", None, None, pal)
+    ground("iceshore", "terrain/wild/iceshore.png", None, None, pal)
+    wild_stamps("ground-ice-detail-spring", ICE_DETAIL, [
+        px.read_indexed(source(f"terrain/wild/ice-detail-{n}.png")) for n in ICE_DETAIL], pal)
+
+
+def wild_grounds():
+    """The wild ground sheets, stamps and rock pools (note 147 A2) for the season."""
+    tail = "" if SEASON == "spring" else "-" + SEASON
+    pal = px.variant_palette("home-shore" + tail)
+    for g in WILD:
+        ground(g, f"terrain/wild/{g}.png", None, None, pal)
+    for g, down in WILD_LIPS.items():
+        lip(g, f"terrain/wild/{g}.png", None, {"lip": {"step_down": down}}, pal)
+    for family, stamps in WILD_DETAIL.items():
+        pics = [px.read_indexed(source(f"terrain/wild/{family}-detail-{n}.png")) for n in stamps]
+        wild_stamps(f"ground-{family}-detail-spring", stamps, pics, pal)
+    if SEASON == "winter":  # the lying snow's loose patches: winter only
+        stamps = ["a", "b", "c"]
+        wild_stamps("ground-stonefloor-snow-spring", stamps, [
+            px.read_indexed(source(f"terrain/wild/stonefloor-snow-{n}.png")) for n in stamps], pal)
+    ground("shore", "terrain/wild/shore.png", None, None, pal)
+    if SEASON == "winter":  # the lake ice of Frostday, on the land's palette
+        lake_ice(px.variant_palette("home-winter"))
+    rockpools = []
+    for n in "abc":
+        h, w = px.read_indexed(source(f"terrain/wild/rockpool-{n}.png")).shape
+        rockpools.append((f"ground-rockpool-spring-{n}", f"terrain/wild/rockpool-{n}.png",
+                          (w // 2, h - 1)))
+    objects("ground", "ground-rockpool-spring", rockpools, pal)
+
+
 def main():
     global SEASON
     for SEASON, variant in SEASONS:
@@ -1264,6 +1520,8 @@ def export(pal):
         h, w = px.read_indexed(source(src)).shape
         cliff.append((key, src, (w // 2, h - 1)))
     objects("objects", "cliff-spring", cliff, pal)
+    wildcliffs(pal)
+    scenery(pal)
     boundary = []
     for key, src in BOUNDARY:
         h, w = px.read_indexed(source(src)).shape
@@ -1292,6 +1550,7 @@ def export(pal):
     meadow(rules, pal)
     if SEASON == "fall":
         litter(pal)
+    wild_grounds()
 
 
 if __name__ == "__main__":

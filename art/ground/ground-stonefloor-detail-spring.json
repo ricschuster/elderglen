@@ -1,0 +1,25 @@
+{
+  "cell": [54, 32],
+  "names": [
+    "ground-stonefloor-detail-spring-slab-a",
+    "ground-stonefloor-detail-spring-slab-b",
+    "ground-stonefloor-detail-spring-slab-c",
+    "ground-stonefloor-detail-spring-rubble-a",
+    "ground-stonefloor-detail-spring-rubble-b",
+    "ground-stonefloor-detail-spring-picks-a",
+    "ground-stonefloor-detail-spring-picks-b",
+    "ground-stonefloor-detail-spring-ruts-across",
+    "ground-stonefloor-detail-spring-ruts-along"
+  ],
+  "sizes": {
+    "ground-stonefloor-detail-spring-slab-a": [39, 22],
+    "ground-stonefloor-detail-spring-slab-b": [25, 17],
+    "ground-stonefloor-detail-spring-slab-c": [54, 29],
+    "ground-stonefloor-detail-spring-rubble-a": [21, 11],
+    "ground-stonefloor-detail-spring-rubble-b": [8, 7],
+    "ground-stonefloor-detail-spring-picks-a": [9, 5],
+    "ground-stonefloor-detail-spring-picks-b": [5, 4],
+    "ground-stonefloor-detail-spring-ruts-across": [32, 16],
+    "ground-stonefloor-detail-spring-ruts-along": [16, 32]
+  }
+}

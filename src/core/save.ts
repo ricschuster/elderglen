@@ -49,6 +49,7 @@ import { SummitCall, type SummitSave } from "./summit";
 import { Shrine, type ShrineSave } from "./shrine";
 import { ShippingBin, type BinLine, type BinSave } from "./shipping";
 import { maps } from "../content/maps";
+import { relayoutSave } from "./relayout";
 import { DEFAULT_FARM_TYPE, farmTypeById } from "./farmtypes";
 import { DEFAULT_LOOK, parseLook, type PlayerLook } from "./look";
 import { ForageField, type ForageSave } from "./forage";
@@ -641,6 +642,8 @@ interface SaveData {
 
 /** One area's saved world. Forage is not saved: it respawns each morning. */
 interface AreaSave {
+  /** The map's layout revision when saved (`relayout.ts`). Absent means 1. */
+  layoutRev?: number;
   trees?: Tree[];
   ground?: Pile[];
   weeds?: Weed[];
@@ -849,6 +852,9 @@ export function serialize(
           weeds: w.weeds.save(),
           twigs: w.twigs.save(),
           rocks: w.rocks.save(),
+          ...(maps.get(id).layoutRev > 1
+            ? { layoutRev: maps.get(id).layoutRev }
+            : {}),
           forage: w.forage.save(),
           ...(ARTIFACT_AREAS.includes(id) ? { spots: w.spots.save() } : {}),
           ...(w.creatures
@@ -1501,11 +1507,23 @@ export function deserialize(text: string): GameState | undefined {
   g.players
     .get(LOCAL_PLAYER)
     .combat.load(raw.combat, g.players.get(LOCAL_PLAYER).skills);
+  // A save from before an area was reshaped (note 147): move what is owned.
+  relayoutSave(g, savedRevs(raw.areas));
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
   // A save already past the first upgrade gets its bedroom bed here, once (note 134).
   giveBedroomBeds(g);
   return g;
+}
+
+/** The layout revision each saved area was made with, where it has one. */
+function savedRevs(areas: unknown): Record<string, number> {
+  if (!isObject(areas)) return {};
+  return Object.fromEntries(
+    Object.entries(areas).flatMap(([id, a]) =>
+      isObject(a) && isCount(a.layoutRev) ? [[id, a.layoutRev]] : [],
+    ),
+  );
 }
 
 /** Read the story scenes (note 144). A save from before them counts its finished rooms as seen. */

@@ -96,15 +96,18 @@ export function boxBlur(
         a[y * w + Math.min(w - 1, x + r + 1)]! - a[y * w + Math.max(0, x - r)]!;
     }
   }
-  for (let x = 0; x < w; x++) {
-    let sum = 0;
-    for (let i = -r; i <= r; i++)
-      sum += tmp[Math.min(h - 1, Math.max(0, i)) * w + x]!;
-    for (let y = 0; y < h; y++) {
-      out[y * w + x] = sum / k;
-      sum +=
-        tmp[Math.min(h - 1, y + r + 1) * w + x]! -
-        tmp[Math.max(0, y - r) * w + x]!;
+  // Down the columns, a whole row at a time, so the memory is read in order.
+  const sums = new Float64Array(w);
+  for (let i = -r; i <= r; i++) {
+    const from = Math.min(h - 1, Math.max(0, i)) * w;
+    for (let x = 0; x < w; x++) sums[x]! += tmp[from + x]!;
+  }
+  for (let y = 0; y < h; y++) {
+    const add = Math.min(h - 1, y + r + 1) * w;
+    const drop = Math.max(0, y - r) * w;
+    for (let x = 0; x < w; x++) {
+      out[y * w + x] = sums[x]! / k;
+      sums[x]! += tmp[add + x]! - tmp[drop + x]!;
     }
   }
   return out;
@@ -185,7 +188,7 @@ const copyPonds = (shapes: PondShape[]): PondShape[] =>
     outer: copyBytes(s.outer),
   }));
 
-const pondMemo = mapMemo<PondShape[]>(4, copyPonds);
+const pondMemo = mapMemo<PondShape[]>(2, copyPonds);
 
 function computePondShapes(
   width: number,

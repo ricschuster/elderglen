@@ -37,7 +37,7 @@ export function zoneNoise(
   const h = height * CELL;
   const out = new Float64Array(w * h);
   const salt = stringSalt(mapId);
-  octaves.forEach(([size, weight], k) => {
+  const layers = octaves.map(([size, weight], k) => {
     const s = (salt + k * 977) >>> 0;
     const ix = new Int32Array(w);
     const tx = new Float64Array(w);
@@ -51,14 +51,22 @@ export function zoneNoise(
     // of each lattice point, made once per lattice row, not four times per pixel).
     const a0 = ix[0]!;
     const span = ix[w - 1]! + 2 - a0;
-    let row0 = new Float64Array(span);
-    let row1 = new Float64Array(span);
-    const fill = (row: Float64Array, b: number) => {
+    const row = new Float64Array(span);
+    // Both rows blended across, once for each lattice row, not for each pixel row.
+    let row0 = new Float64Array(w);
+    let row1 = new Float64Array(w);
+    const fill = (to: Float64Array, b: number) => {
       for (let a = 0; a < span; a++)
         row[a] = variantHash(a + a0, b, s) / 0xffffffff;
+      for (let x = 0; x < w; x++) {
+        const a = ix[x]! - a0;
+        const t = tx[x]!;
+        to[x] = row[a]! * (1 - t) + row[a + 1]! * t;
+      }
     };
     let at = NaN;
-    for (let y = 0; y < h; y++) {
+    // Adds the octave to the pixels of row y.
+    return (y: number) => {
       const v = (y + 0.5) / CELL / size!;
       const iy = Math.floor(v);
       let ty = v - iy;
@@ -70,15 +78,12 @@ export function zoneNoise(
         at = iy;
       }
       const o = y * w;
-      for (let x = 0; x < w; x++) {
-        const a = ix[x]! - a0;
-        const t = tx[x]!;
-        const top = row0[a]! * (1 - t) + row0[a + 1]! * t;
-        const bot = row1[a]! * (1 - t) + row1[a + 1]! * t;
-        out[o + x]! += weight! * (top * (1 - ty) + bot * ty);
-      }
-    }
+      for (let x = 0; x < w; x++)
+        out[o + x]! += weight! * (row0[x]! * (1 - ty) + row1[x]! * ty);
+    };
   });
+  // Row by row through every octave, so a row is still at hand for the next one.
+  for (let y = 0; y < h; y++) for (const add of layers) add(y);
   return out;
 }
 
@@ -93,7 +98,8 @@ export function quantileSorted(sorted: ArrayLike<number>, q: number): number {
 /**
  * `quantileSorted` of the values of `a` at the pixels where `on` is set, for each of
  * `qs`, without sorting them all: the two values each quantile reads are found by
- * selection (note 128, MC3), so the results are exactly those of a full sort.
+ * counting the values into bins and sorting only the bins they fall in (note 147 E4), so
+ * the results are exactly those of a full sort.
  */
 export function quantilesOn(
   a: Float64Array,
@@ -102,76 +108,65 @@ export function quantilesOn(
 ): number[] {
   let n = 0;
   for (let i = 0; i < on.length; i++) n += on[i]!;
-  const vals = new Float64Array(n);
-  let j = 0;
-  for (let i = 0; i < on.length; i++) if (on[i]) vals[j++] = a[i]!;
-  if (!n) return qs.map((q) => quantileSorted(vals, q));
-  return qs.map((q) => {
+  if (!n) return qs.map((q) => quantileSorted([], q));
+  const ranks = qs.map((q) => {
     const pos = q * (n - 1);
     const lo = Math.floor(pos);
-    const hi = Math.min(n - 1, lo + 1);
-    selectK(vals, lo, 0, n - 1);
-    const vlo = vals[lo]!;
-    let vhi = vlo;
-    if (hi !== lo) {
-      // After the selection every value past `lo` is at least `vals[lo]`: the next in
-      // order is their least.
-      vhi = vals[lo + 1]!;
-      for (let k = lo + 2; k < n; k++) if (vals[k]! < vhi) vhi = vals[k]!;
-    }
-    return vlo + (vhi - vlo) * (pos - lo);
+    return { pos, lo, hi: Math.min(n - 1, lo + 1) };
+  });
+  const at = valuesAt(
+    a,
+    on,
+    ranks.flatMap((r) => [r.lo, r.hi]),
+  );
+  return ranks.map(({ pos, lo }, k) => {
+    const vlo = at[k * 2]!;
+    return vlo + (at[k * 2 + 1]! - vlo) * (pos - lo);
   });
 }
 
-/**
- * Floyd and Rivest's selection: reorders `arr[left..right]` so that `arr[k]` is the value
- * a full ascending sort would put there, the values before it no greater and after it no
- * less.
- */
-function selectK(
-  arr: Float64Array,
-  k: number,
-  left: number,
-  right: number,
-): void {
-  while (right > left) {
-    if (right - left > 600) {
-      const n = right - left + 1;
-      const m = k - left + 1;
-      const z = Math.log(n);
-      const s = 0.5 * Math.exp((2 * z) / 3);
-      const sd =
-        0.5 * Math.sqrt((z * s * (n - s)) / n) * (m - n / 2 < 0 ? -1 : 1);
-      const newLeft = Math.max(left, Math.floor(k - (m * s) / n + sd));
-      const newRight = Math.min(right, Math.floor(k + ((n - m) * s) / n + sd));
-      selectK(arr, k, newLeft, newRight);
-    }
-    const t = arr[k]!;
-    let i = left;
-    let j = right;
-    swap(arr, left, k);
-    if (arr[right]! > t) swap(arr, left, right);
-    while (i < j) {
-      swap(arr, i, j);
-      i++;
-      j--;
-      while (arr[i]! < t) i++;
-      while (arr[j]! > t) j--;
-    }
-    if (arr[left] === t) swap(arr, left, j);
-    else {
-      j++;
-      swap(arr, j, right);
-    }
-    if (j <= k) left = j + 1;
-    if (k <= j) right = j - 1;
+/** What a full ascending sort of `vals` where `on` is set (somewhere) puts at `ranks`. */
+function valuesAt(
+  vals: Float64Array,
+  on: Uint8Array,
+  ranks: readonly number[],
+): number[] {
+  const n = on.length;
+  let min = Infinity;
+  let max = -Infinity;
+  for (let i = 0; i < n; i++) {
+    if (!on[i]) continue;
+    const v = vals[i]!;
+    if (v < min) min = v;
+    if (v > max) max = v;
   }
-}
-
-function swap(arr: Float64Array, i: number, j: number): void {
-  const t = arr[i]!;
-  arr[i] = arr[j]!;
-  arr[j] = t;
+  if (min === max) return ranks.map(() => min);
+  // A larger value never gets a lower bin, so the bins are the sort cut into pieces.
+  const BINS = 1 << 14;
+  const scale = (BINS - 1) / (max - min);
+  const count = new Int32Array(BINS);
+  for (let i = 0; i < n; i++)
+    if (on[i]) count[((vals[i]! - min) * scale) | 0]!++;
+  const binOf: number[] = [];
+  const before: number[] = [];
+  const wanted = new Map<number, number[]>();
+  const want = new Uint8Array(BINS);
+  for (const r of ranks) {
+    let sum = 0;
+    let b = 0;
+    while (sum + count[b]! <= r) sum += count[b++]!;
+    binOf.push(b);
+    before.push(sum);
+    wanted.set(b, []);
+    want[b] = 1;
+  }
+  for (let i = 0; i < n; i++) {
+    if (!on[i]) continue;
+    const b = ((vals[i]! - min) * scale) | 0;
+    if (want[b]) wanted.get(b)!.push(vals[i]!);
+  }
+  for (const list of wanted.values()) list.sort((a, b) => a - b);
+  return ranks.map((r, k) => wanted.get(binOf[k]!)![r - before[k]!]!);
 }
 
 /** A per pixel mask of the map's cells that have the ground (1) or not (0). */
@@ -226,7 +221,7 @@ export function grassZones(
   );
 }
 
-const zonesMemo = mapMemo<Uint8Array>(4, copyBytes);
+const zonesMemo = mapMemo<Uint8Array>(2, copyBytes);
 
 function computeGrassZones(
   width: number,
@@ -250,13 +245,19 @@ function computeGrassZones(
     Math.min(1, sunlit.above + band),
   ]);
   const mix = mixMask(width, height, mapId, on, shade.mix);
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x;
-      const t = (BAYER4[y % 4]![x % 4]! + 0.5) / 16;
-      if (n[i]! > ulo! + (1 - t) * (uhi! - ulo!)) out[i] = ZONE_SUNLIT;
-      else if (n[i]! < slo! + t * (shi! - slo!) && mix[i]) out[i] = ZONE_SHADE;
+  const over = new Float64Array(4);
+  const under = new Float64Array(4);
+  for (let y = 0; y < h; y++) {
+    for (let k = 0; k < 4; k++) {
+      const t = (BAYER4[y % 4]![k]! + 0.5) / 16;
+      over[k] = ulo! + (1 - t) * (uhi! - ulo!);
+      under[k] = slo! + t * (shi! - slo!);
     }
+    for (let x = 0, i = y * w; x < w; x++, i++) {
+      if (n[i]! > over[x & 3]!) out[i] = ZONE_SUNLIT;
+      else if (n[i]! < under[x & 3]! && mix[i]) out[i] = ZONE_SHADE;
+    }
+  }
   return out;
 }
 
@@ -306,7 +307,7 @@ export function deepPixels(
   );
 }
 
-const deepMemo = mapMemo<Uint8Array>(4, copyBytes);
+const deepMemo = mapMemo<Uint8Array>(2, copyBytes);
 
 function computeDeepPixels(
   mask: Uint8Array,
@@ -317,6 +318,7 @@ function computeDeepPixels(
   let cur = mask;
   for (let k = 1; k < min; k++) {
     const nxt = new Uint8Array(cur.length);
+    const diagonal = k % 2 === 0;
     // Neighbours off the image copy the edge pixel (the rows and columns clamped).
     for (let y = 0; y < h; y++) {
       const r = y * w;
@@ -326,15 +328,56 @@ function computeDeepPixels(
         if (!cur[r + x]) continue;
         const xl = x > 0 ? x - 1 : 0;
         const xr = x < w - 1 ? x + 1 : w - 1;
-        let keep = cur[ru + x] && cur[rd + x] && cur[r + xl] && cur[r + xr];
-        if (keep && k % 2 === 0)
-          keep = cur[ru + xl] && cur[ru + xr] && cur[rd + xl] && cur[rd + xr];
-        nxt[r + x] = keep ? 1 : 0;
+        let keep = cur[ru + x]! & cur[rd + x]! & cur[r + xl]! & cur[r + xr]!;
+        if (diagonal)
+          keep &= cur[ru + xl]! & cur[ru + xr]! & cur[rd + xl]! & cur[rd + xr]!;
+        nxt[r + x] = keep;
       }
     }
     cur = nxt;
   }
   return cur;
+}
+
+/**
+ * Whether every pixel of a box is at least `min` steps inside the ground of a map:
+ * `deepPixels` of `cellPixels`, asked for one stamp and worked out only round it (note 147
+ * E4). `min` is less than a cell.
+ */
+export function deepBox(
+  width: number,
+  height: number,
+  has: HasCell,
+  min: number,
+): (x: number, y: number, w: number, h: number) => boolean {
+  const ground = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) if (has(x, y)) ground[y * width + x] = 1;
+  return (x, y, w, h) => {
+    const x0 = Math.max(0, x - min);
+    const y0 = Math.max(0, y - min);
+    const x1 = Math.min(width * CELL, x + w + min);
+    const y1 = Math.min(height * CELL, y + h + min);
+    const on = (px: number, py: number) =>
+      ground[Math.floor(py / CELL) * width + Math.floor(px / CELL)]!;
+    let all = 1;
+    for (let cy = y0 - (y0 % CELL); cy < y1; cy += CELL)
+      for (let cx = x0 - (x0 % CELL); cx < x1; cx += CELL) all &= on(cx, cy);
+    if (all) return true;
+    const bw = x1 - x0;
+    const mask = new Uint8Array(bw * (y1 - y0));
+    for (let py = y0; py < y1; py++)
+      for (let px = x0; px < x1; px++)
+        mask[(py - y0) * bw + px - x0] = on(px, py);
+    for (let py = y; py < y + h; py++)
+      for (let px = x; px < x + w; px++)
+        if (!mask[(py - y0) * bw + px - x0]) return false;
+    const deep = computeDeepPixels(mask, bw, y1 - y0, min);
+    for (let py = y; py < y + h; py++)
+      for (let px = x; px < x + w; px++)
+        if (deep[(py - y0) * bw + px - x0] !== 1) return false;
+    return true;
+  };
 }
 
 /** One placed clump: the stamp's index in the rules' list, its top left, mirrored. */
@@ -367,12 +410,7 @@ export function grassDecor(
   const spec = DECOR.grass;
   const w = width * CELL;
   const h = height * CELL;
-  const deep = deepPixels(
-    cellPixels(width, height, grass),
-    w,
-    h,
-    spec.min_depth,
-  );
+  const deep = deepBox(width, height, grass, spec.min_depth);
   const salt = stringSalt(`${mapId}:grass:decor`);
   const weights = Object.values(spec.stamps);
   const sum = weights.reduce((a, b) => a + b, 0);
@@ -391,11 +429,7 @@ export function grassDecor(
       const x0 = gx * sp + Math.floor((((hv >>> 16) & 0xff) * sp) / 256);
       const y0 = gy * sp + Math.floor((((hv >>> 24) & 0x7f) * sp) / 128);
       if (x0 + size.width > w || y0 + size.height > h) continue;
-      let ok = true;
-      for (let y = y0; y < y0 + size.height && ok; y++)
-        for (let x = x0; x < x0 + size.width && ok; x++)
-          ok = deep[y * w + x] === 1;
-      if (!ok) continue;
+      if (!deep(x0, y0, size.width, size.height)) continue;
       out.push({ stamp, x: x0, y: y0, flip: spec.flip && hv >>> 31 === 1 });
     }
   return out;
