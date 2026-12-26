@@ -52,9 +52,24 @@ into Evenglade, which lies east of the valley. It is not the leaving.
 _Considered:_ simply retired (little to do in ring 2); thinking of sailing too (turns the reunion into a goodbye); only a
 voice in letters, never met (Stardew: the grandfather has died and is met through a letter and his spirit).
 
+### Thalwen, the one who came back (owner, 2026-12-26)
+
+- **She came back.** Her house was among the first to sail south, hundreds of years ago. She crossed back over the sea, so
+  leaving is not final: a ship can return.
+- **Her partner is why she came.** The elf in Evenglade who knew her long ago (note 09, "The sea elf") is her partner, who
+  stayed behind when her house left. The token she sends and the keepsake that answers it pass between the two.
+- **She is in no rush.** Elves feel time so differently that the last stretch to Evenglade can wait. Why she should go there
+  has slipped out of reach. "Forgotten" is not quite the word: it is still there, she has only stopped looking at it.
+- **The valley called to her.** Something here seemed to call, and she followed it. What it was is open.
+- Ring 1 stays as it is: she still says only that something is left to do.
+
+_Considered:_ she came to fetch the elves of Evenglade and forgot (too careless); no link to the leaving (players would expect
+one); never explained (Stardew's Krobus, from memory, unchecked).
+
 ## Open
 
-1. What the leaving means for Thalwen and her ship.
+1. Thalwen: what "partner" means, since she is a marriage candidate in ring 1 (`villagers.json`, `spouse-voices.json`); what
+   in the valley called to her; whether she sails, stays or goes to Evenglade; who the partner is.
 2. How a war in ring 3 fits the tone rules (no scares, Surt never seen).
 3. How Aldreth descends from the old rulers.
 4. Why Surt's name was in the hall's guest book at all.
