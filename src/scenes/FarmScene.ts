@@ -201,6 +201,7 @@ import {
 import { drawMapArt, type MapLayerArt } from "./mapart";
 import { drawScenery, lightScenery } from "./art-scenery";
 import { sceneryAt, sceneryGlows } from "../core/scenerymark";
+import { HEDGE_NIGHT, isHedgeMap } from "../core/hedgemaze";
 import { MAP_PASSES } from "./map-passes";
 import { POOL_KEY, poolTexture } from "./night-pool";
 
@@ -4418,7 +4419,10 @@ export class FarmScene extends Phaser.Scene {
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
         // A festival's stall stands there in its own picture (note 147 W1).
-        pictured: sceneryAt(this.map.scenery, s.x, s.y),
+        // The ways home keep theirs: the tag says what the signpost and the wicket do.
+        pictured:
+          !way &&
+          (sceneryAt(this.map.scenery, s.x, s.y) || s.kind === "hedge-chest"),
       });
     }
     this.labelTags = [];
@@ -4808,7 +4812,9 @@ export class FarmScene extends Phaser.Scene {
     const oy = Math.floor(view.y) - 1;
     this.night.setPosition(ox, oy).setVisible(true);
     const [r, g, b] = outdoors
-      ? outdoorNightTint(depth, raining)
+      ? isHedgeMap(this.mapId)
+        ? nightTint(depth, HEDGE_NIGHT)
+        : outdoorNightTint(depth, raining)
       : this.floor !== undefined
         ? mineLight(this.floor)
         : nightTint(depth, NIGHT_MULT_INDOORS);

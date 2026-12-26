@@ -1,5 +1,6 @@
 import type { FarmMap, WaterKind } from "./map";
 import { isFarmMap, isWildGround } from "./farmtypes";
+import { isHedgeMap } from "./hedgemaze";
 import type { TreeArt } from "./treeart";
 
 /**
@@ -69,12 +70,12 @@ export function waterLookAt(
   return kind === undefined ? undefined : waterLookOf(kind);
 }
 
-/** Maps whose tree cells are clipped hedge walls, not woods: drawn by their own pass. */
-const HEDGE_MAPS: ReadonlySet<string> = new Set(["hedge", "hedge-even"]);
-
-/** Whether a map's `tree` cells are drawn as woods (the farms' edge woods and the wild maps'). */
+/**
+ * Whether a map's `tree` cells are drawn as woods (the farms' edge woods and the wild maps').
+ * The mazes' are clipped hedges, drawn by their own pass (`core/hedgemaze.ts`).
+ */
 export function hasWoodsArt(mapId: string): boolean {
-  return isFarmMap(mapId) || (isWildGround(mapId) && !HEDGE_MAPS.has(mapId));
+  return isFarmMap(mapId) || (isWildGround(mapId) && !isHedgeMap(mapId));
 }
 
 /** Weights of the tree kinds on the mountain: conifers, a few birches. */

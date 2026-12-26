@@ -141,6 +141,7 @@ import {
   type MapArtEnv,
   type MapArtPass,
 } from "./mapart";
+import { paintHedges } from "./art-hedge";
 import { TILES_KEY } from "./placeholder-textures";
 import {
   setSoilLayer,
@@ -190,7 +191,9 @@ export const terrainPass: MapArtPass = {
     if (!env.outdoors) return;
     // A frozen lake is painted with the ground under it.
     if (isIceLayer(env.layer) && hasIceArt(env)) return;
-    const woods = paintWoods(env);
+    const woods =
+      paintWoods(env) ||
+      paintHedges(env, TILE.tree, (m) => margins.set(env.scene, m));
     const bake = bakes.get(env.scene);
     if (env.layer.name === "ground" && bake?.ground) {
       drawWhole(env.ctx, bake.ground);
@@ -2224,9 +2227,11 @@ function paintMargin(env: MapArtEnv, floor: FloorField, m: Margin): void {
     ctx.translate(-x0 * ts, -y0 * ts);
     for (const c of cells) {
       if (c.x < x0 || c.y < y0 || c.x >= x1 || c.y >= y1) continue;
-      const key = c.wood
-        ? floorKey(c.x, c.y)
-        : glimpseKey(FLOOR_KEYS[0]!, env.season);
+      // A wild map's lawn may run on over a wide edge, where one piece repeated would show.
+      const key =
+        c.wood || wild
+          ? floorKey(c.x, c.y)
+          : glimpseKey(FLOOR_KEYS[0]!, env.season);
       const source = textures.get(key).getSourceImage() as CanvasImageSource;
       ctx.drawImage(source, c.x * ts, c.y * ts, ts, ts);
     }

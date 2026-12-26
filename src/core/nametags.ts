@@ -50,7 +50,12 @@ export const isWayService = (kind: string): boolean => WAY_SERVICES.has(kind);
  * Ways out of doors that stand in a picture of their own (note 147): their tags fade in near the
  * player, as an edge exit's does, so none lies over the view from far off.
  */
-const PICTURED_WAYS = new Set(["exit:ferry", "service:tide-bridge"]);
+const PICTURED_WAYS = new Set([
+  "exit:ferry",
+  "service:tide-bridge",
+  "service:festival-leave",
+  "service:hedge-cart",
+]);
 
 /** Whether an exit (by id) or a service (by kind) is a way drawn in its own picture. */
 export const isPicturedWay = (what: "exit" | "service", key: string): boolean =>
