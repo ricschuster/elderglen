@@ -177,6 +177,22 @@ describe("the Forest's festivals in their own pictures (note 147 W1)", () => {
     expect(softPoolAlpha(0.25)).toBe(0.5);
   });
 
+  it("leaves every side of a fishing hole free to stand on", () => {
+    const l = layoutOf("frostday");
+    const day = maps.getWith("forest", new Set([l.hold!]));
+    for (const [x, y] of l.holes)
+      for (const [dx, dy] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ])
+        expect(day.isBlocked(x + dx!, y + dy!), `${x},${y}`).toBe(false);
+    expect(
+      day.scenery.filter((m) => m.art.startsWith("ice-hole")),
+    ).toHaveLength(12);
+  });
+
   it("leaves a way all round the ice carving", () => {
     const day = maps.getWith("forest", new Set(["festival-frostday"]));
     for (let x = 47; x <= 50; x++)
