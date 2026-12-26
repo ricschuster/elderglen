@@ -33,7 +33,8 @@ import {
 import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { dateOf } from "../core/calendar";
-import { lampsLit, nightDepth, outdoorNightTint } from "../core/clock";
+import { lampsLit, nightDepth } from "../core/clock";
+import { nightTintOn } from "../core/woodlight";
 import { festivalHolds } from "../core/festivalroutes";
 import { sceneryGlows } from "../core/scenerymark";
 import { drawnMinutes } from "../core/festivalclock";
@@ -630,7 +631,7 @@ export class HeartEventScene extends Phaser.Scene {
     const map = maps.getWith(id, holds, 0);
     // The painted ground runs on past the map's edge, and so does the dark.
     const past = 16 * ts;
-    const tint = outdoorNightTint(depth, isRaining(this.state.weather));
+    const tint = nightTintOn(id, depth, isRaining(this.state.weather));
     const night = this.world(
       this.add
         .renderTexture(

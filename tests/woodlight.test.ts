@@ -2,9 +2,29 @@ import { describe, expect, it } from "vitest";
 import { maps } from "../src/content/maps";
 import { SEASONS } from "../src/core/calendar";
 import { depthMinute, nightDepth } from "../src/core/clock";
-import { SHAFTS, shaftPower, woodDim } from "../src/core/woodlight";
+import { NIGHT_MULT, NIGHT_MULT_RAIN, nightTint } from "../src/core/clock";
+import {
+  SHAFTS,
+  WOOD_NIGHT,
+  WOOD_NIGHT_RAIN,
+  nightTintOn,
+  shaftPower,
+  woodDim,
+} from "../src/core/woodlight";
 
 describe("the light of the Secret Woods (note 147 M6)", () => {
+  it("keeps a lighter night than elsewhere, dry or wet, on the wood's map only", () => {
+    WOOD_NIGHT.forEach((v, i) => {
+      expect(v).toBeGreaterThan(NIGHT_MULT[i]!);
+      expect(WOOD_NIGHT_RAIN[i]!).toBeGreaterThan(NIGHT_MULT_RAIN[i]!);
+      expect(v).toBeLessThan(0.5);
+    });
+    nightTintOn("secret-woods", 1, false).forEach((v, i) =>
+      expect(v).toBeCloseTo(WOOD_NIGHT[i]!),
+    );
+    expect(nightTintOn("forest", 1, false)).toEqual(nightTint(1, NIGHT_MULT));
+  });
+
   it("dims the woods by day in every season and no other map", () => {
     for (const season of SEASONS) {
       const dim = woodDim("secret-woods", season, 720, false)!;

@@ -1,5 +1,5 @@
 import type { Season } from "./calendar";
-import { depthMinute, nightDepth } from "./clock";
+import { depthMinute, nightDepth, nightTint, outdoorNightTint } from "./clock";
 import type { SunShaftName } from "./scenery";
 
 /**
@@ -17,6 +17,28 @@ const DIM: Readonly<Record<string, Readonly<Record<Season, Rgb>>>> = {
     winter: [0.84, 0.9, 0.97],
   },
 };
+
+/**
+ * The dark the wood keeps at full night: lighter and greener than elsewhere. Its ground and
+ * its crowns are the darkest in the valley, and a player must see themselves and a creature (R6).
+ */
+export const WOOD_NIGHT: Rgb = [0.27, 0.3, 0.42];
+
+/** The same in rain, whose own cast darkens it once more. */
+export const WOOD_NIGHT_RAIN: Rgb = [0.46, 0.48, 0.5];
+
+/** Whether a map lies under the old wood's crowns, with a light of its own. */
+const isDeepWood = (mapId: string): boolean => DIM[mapId] !== undefined;
+
+/** The night colour of a map out of doors: the wood's own, else the valley's. */
+export const nightTintOn = (
+  mapId: string,
+  depth: number,
+  raining: boolean,
+): [number, number, number] =>
+  isDeepWood(mapId)
+    ? nightTint(depth, raining ? WOOD_NIGHT_RAIN : WOOD_NIGHT)
+    : outdoorNightTint(depth, raining);
 
 /** How much of the dim stays on a rainy day, which has a grey cast of its own (note 129). */
 const DIM_IN_RAIN = 0.55;

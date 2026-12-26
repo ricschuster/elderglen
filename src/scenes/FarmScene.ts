@@ -101,7 +101,6 @@ import {
   lampsLit,
   WINDOW_RAIN,
   nightTint,
-  outdoorNightTint,
   rainLayers,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
@@ -174,6 +173,7 @@ import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
 import { Fireflies } from "./fireflies";
 import { WoodLight } from "./woodlight";
+import { nightTintOn } from "../core/woodlight";
 import { MillWheel } from "./mill-wheel";
 import { SoilWear } from "./soilwear";
 import { soilLayerOf } from "./soil-layer";
@@ -4821,7 +4821,7 @@ export class FarmScene extends Phaser.Scene {
     const oy = Math.floor(view.y) - 1;
     this.night.setPosition(ox, oy).setVisible(true);
     const [r, g, b] = outdoors
-      ? outdoorNightTint(depth, raining)
+      ? nightTintOn(this.mapId, depth, raining)
       : this.floor !== undefined
         ? mineLight(this.floor)
         : nightTint(depth, NIGHT_MULT_INDOORS);

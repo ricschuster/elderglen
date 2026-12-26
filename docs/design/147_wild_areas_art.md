@@ -446,6 +446,8 @@ Second pass, the same day:
 - **Tree mix:** `ELDER_WOODS` in `groundkind.ts`: oaks and yews, few birches. No meadows grow here (`hasMeadows`): under this
   light their tall grass read as a wheat field.
 - **Fireflies** fly over the whole floor here (`FIREFLIES.everywhere`), not by the water alone.
+- **Its own night (review R6):** `WOOD_NIGHT` in `src/core/woodlight.ts`, lighter and greener than the valley's, with one for rain. With the
+  common night colour the player and a gloop vanished between the pools.
 - **Learned:** an elder's crown is 7 rows deep, so its foot belongs at the south end of a band of wood; low growth with closed cells, not
   trees, goes south of a way in.
 - **Review images:** `art-source/build/review/wild/m6-*.png`.
