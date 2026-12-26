@@ -86,7 +86,7 @@ import { propTexture } from "./story-props";
 import { propShadow } from "./shadows";
 import { objectShadowWidth } from "../core/shadow";
 import { FARM_STORE } from "../core/mapstore";
-import { isFarmMap } from "../core/farmtypes";
+import { isFarmMap, isWildGround } from "../core/farmtypes";
 import { LOCAL_PLAYER } from "../core/players";
 import {
   cabinDoorTile,
@@ -923,13 +923,16 @@ function countNear(
   return n;
 }
 
+/** Whether stones, weeds, twigs and stumps draw their pictures: the farms and the wild maps (note 147). */
+const clutterDrawn = (mapId: string): boolean =>
+  isFarmMap(mapId) || isWildGround(mapId);
+
 /**
- * The season whose field stone and weed pictures draw (note 119 step 10.6): on a farm
- * map in spring, when a sheet gave them. Otherwise undefined and the placeholders draw
- * (other maps and seasons, or "Glimpse art off").
+ * The season whose field stone and weed pictures draw (note 119 step 10.6), when a sheet
+ * gave them. Otherwise undefined and the placeholders draw (other maps, or "Glimpse art off").
  */
 function clutterLooks(farm: FarmScene): string | undefined {
-  if (!isFarmMap(farm.mapId)) return undefined;
+  if (!clutterDrawn(farm.mapId)) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
   if (!hasGlimpseArt(season)) return undefined;
   return farm.textures.exists(stoneLookKey(0, 0, false, season)) &&
@@ -943,14 +946,14 @@ function clutterLooks(farm: FarmScene): string | undefined {
  * glimpse art on), the rule the clutter pictures use. Name tags follow it (step 12.5).
  */
 export const glimpseArtOn = (farm: FarmScene): boolean =>
-  clutterLooks(farm) !== undefined;
+  isFarmMap(farm.mapId) && clutterLooks(farm) !== undefined;
 
 /**
  * The season whose stump and log pictures draw (note 119 step 10.7): on a farm map in
  * spring, when a sheet gave all three. Otherwise undefined and the placeholders draw.
  */
 function woodLooks(farm: FarmScene): string | undefined {
-  if (!isFarmMap(farm.mapId)) return undefined;
+  if (!clutterDrawn(farm.mapId)) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
   if (!hasGlimpseArt(season)) return undefined;
   return [

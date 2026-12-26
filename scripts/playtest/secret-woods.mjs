@@ -41,13 +41,13 @@ log(`on ${d.map} at ${JSON.stringify(d.tile)}`);
 
 // ---- the log is solid and the exit is shut until it is chopped.
 await bot.select(2); // axe
-await bot.walkTo(8, 15);
+await bot.walkTo(9, 15); // the log lies on x 7 and 8
 await bot.face("left");
 await p.keyboard.down("ArrowLeft");
 await sleepMs(500);
 await p.keyboard.up("ArrowLeft");
 d = await bot.dbg();
-if (d.tile.x < 8)
+if (d.tile.x < 9)
   finding(`walked through the log to ${JSON.stringify(d.tile)}`);
 const hw0 = await state((s) => s.inventory.count("hardwood"));
 await p.keyboard.press("KeyC");

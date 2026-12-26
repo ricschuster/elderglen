@@ -370,3 +370,16 @@ Second pass, the same day:
 - **Left out:** `marsh-alder`; willows, oaks and birches stand in its place. The Beach's grey cliffs would need `WILD_CLIFF_GREY`; they are
   brown like the Forest's.
 - **Review images:** `art-source/build/review/wild/m4-*.png`.
+
+
+### R1: the Forest's independent review (2026-12-25)
+
+- **Verdict:** ship after fixes, 88 percent sure that a player coming from Stardew enjoys it. An old save made with `main`'s code loads
+  without trouble. Pictures: `art-source/build/review/wild/rf-*.png`.
+- **Fixed:** stones, weeds, twigs, stumps and logs draw their season's pictures on every wild map (`clutterDrawn` in
+  `src/scenes/farm-draw.ts`), no longer on the farms alone; the tag of an exit at a map's edge shows only near it on every outdoor map;
+  meadow rims wander on wild maps, so none ends in a square corner; the scenery log at (100, 45) that looked like the Secret Woods log
+  is gone; the grass strip by the jetty is two cells wide, so its edge curves.
+- **Left:** bare cliff tops and the straight right end of the east ledge (102 to 119, 34 to 42); no light at night at the farmstead and
+  the tower; the onion bank looks like a tidy crop field; 19 closed cells south of the log corridor look open (x 0 to 9, y 17 to 19);
+  a birch half hides the milestone (72, 45); name tags cover heads.
