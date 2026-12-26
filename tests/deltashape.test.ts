@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { maps } from "../src/content/maps";
+import { DAYS_PER_SEASON } from "../src/core/calendar";
 import { FESTIVALS } from "../src/core/festivals";
-import { festivalLayout } from "../src/core/festivalroutes";
+import { festivalHolds, festivalLayout } from "../src/core/festivalroutes";
 import type { FarmMap } from "../src/core/map";
 import { relayoutSave } from "../src/core/relayout";
 import { newGame } from "../src/core/save";
@@ -38,6 +39,36 @@ const box = (x0: number, y0: number, x1: number, y1: number) => {
     for (let x = x0; x <= x1; x++) out.push([x, y]);
   return out;
 };
+
+describe("Lamplight Evening's launch line (note 147 R4)", () => {
+  it("holds every tile of the shore that faces the sea", () => {
+    const f = FESTIVALS.find((x) => x.id === "lamplight-evening")!;
+    const zone = f.place!.zone!;
+    const evening = maps.getWith(
+      "delta",
+      new Set(festivalHolds(DAYS_PER_SEASON + f.day)),
+    );
+    const line = evening.regions.find((r) => r.id === "launch-line")!;
+    const within = (x: number, y: number) =>
+      x >= line.x && x < line.x + line.w && y >= line.y && y < line.y + line.h;
+    // The pier's deck (x 80 to 82) and what lies past it are no shore to launch from.
+    const shore = [...walked(evening)]
+      .map((k) => k.split(",").map(Number) as [number, number])
+      .filter(
+        ([x, y]) =>
+          x >= zone.x &&
+          x < 80 &&
+          y >= zone.y &&
+          y < zone.y + zone.h &&
+          evening.waterKindAt(x, y + 1) === "sea",
+      );
+    expect(shore.map(([x]) => x).sort()).toEqual(
+      box(67, 0, 79, 0).map(([x]) => x),
+    );
+    expect(shore).toContainEqual([74, 52]);
+    expect(shore.filter(([x, y]) => !within(x, y))).toEqual([]);
+  });
+});
 
 describe("the reshaped delta (note 147 M4)", () => {
   const reach = walked(plain);

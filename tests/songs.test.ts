@@ -17,6 +17,7 @@ import {
 } from "../src/core/songs";
 import { stageLongTable } from "../src/core/summitscene";
 import { VILLAGER_IDS } from "../src/core/villager-look";
+import { buyLantern, launchLantern } from "../src/core/lanterns";
 import {
   finishStory,
   stageSong,
@@ -86,6 +87,63 @@ describe("songs and tales", () => {
       "song-candle",
     );
     expect(enterPiece(game(28 + 23, 21 * 60, 0), "delta", at)).toBeUndefined();
+  });
+
+  it("sings after the player's own lantern launch, once that evening and each year", () => {
+    const at = { x: 74, y: 52 };
+    const evening = 17 * 60 + 30;
+    const launch = (day: number) => {
+      const g = game(day, evening, 0);
+      g.money = 1000;
+      return g;
+    };
+    const g = launch(28 + 24);
+    expect(enterPiece(g, "delta", at)).toBeUndefined();
+    buyLantern(g);
+    expect(enterPiece(g, "delta", at)).toBeUndefined();
+    // A scene seen that morning does not hold it back.
+    g.sceneDay = g.day.clock.day;
+    launchLantern(g);
+    expect(enterPiece(g, "farm", at)).toBeUndefined();
+    expect(enterPiece(g, "delta", at)?.id).toBe("song-candle");
+    finishStory(g, "song-candle");
+    expect(enterPiece(g, "delta", at)).toBeUndefined();
+    g.day.clock.minutes = 21 * 60;
+    expect(enterPiece(g, "delta", at)).toBeUndefined();
+    // Next year it is known by heart, and still sung after the launch alone.
+    g.day.restore(28 * 4 + 28 + 24, 100, evening);
+    expect(enterPiece(g, "delta", at)).toBeUndefined();
+    buyLantern(g);
+    launchLantern(g);
+    expect(enterPiece(g, "delta", at)?.id).toBe("song-candle");
+  });
+
+  it("does not sing twice when the song came first by itself", () => {
+    const g = game(28 + 24, 21 * 60, 0);
+    g.money = 1000;
+    finishStory(g, "song-candle");
+    buyLantern(g);
+    launchLantern(g);
+    expect(enterPiece(g, "delta", { x: 74, y: 52 })).toBeUndefined();
+  });
+
+  it("keeps a festival's people where they are, but for those in the cast's way", () => {
+    const { scene } = stagePiece(pieceById("song-candle")!, {
+      player: { x: 74, y: 52 },
+      present: [
+        { id: "aurelle", x: 68, y: 50 },
+        { id: "cordelia", x: 72, y: 43, look: "down" },
+        { id: "wren", x: 82, y: 50, look: "right" },
+        { id: "rushie", x: 95, y: 49 },
+        { id: "toby", x: 95, y: 60, look: "left" },
+        { id: "pim", x: 68, y: 51 },
+      ],
+      open: () => true,
+    });
+    const placed = scene.flatMap((c) => (c.cmd === "place" ? [c.who] : []));
+    expect(placed).toEqual(expect.arrayContaining(["wren", "toby", "rushie"]));
+    expect(new Set(placed).size).toBe(placed.length);
+    expect(scene).toContainEqual({ cmd: "face", who: "toby", toward: "left" });
   });
 
   it("stages each piece with everyone on a tile of their own", () => {

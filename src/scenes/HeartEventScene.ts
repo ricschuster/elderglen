@@ -33,9 +33,11 @@ import {
 import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { dateOf } from "../core/calendar";
-import { lampsLit, nightDepth, outdoorNightTint } from "../core/clock";
+import { lampsLit, nightDepth } from "../core/clock";
+import { nightTintOn } from "../core/woodlight";
 import { festivalHolds } from "../core/festivalroutes";
 import { sceneryGlows } from "../core/scenerymark";
+import { drawnMinutes } from "../core/festivalclock";
 import { pieceById } from "../core/songs";
 import { isRaining } from "../core/weather";
 import {
@@ -59,6 +61,7 @@ import {
 } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
+import { StageCanopies, drawStageTrees } from "./stage-trees";
 import { outsideColour } from "./art-interiors";
 import { drawScenery, lightScenery } from "./art-scenery";
 import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
@@ -166,6 +169,7 @@ export class HeartEventScene extends Phaser.Scene {
   /** A story scene (note 144): story state started it, not friendship. */
   private story: StoryScene | undefined;
   private props = new Map<string, Prop>();
+  private canopies: StageCanopies | undefined;
 
   constructor() {
     super("heart-event");
@@ -193,6 +197,7 @@ export class HeartEventScene extends Phaser.Scene {
     this.json = undefined;
     this.cam = undefined;
     this.releaseArt = undefined;
+    this.canopies = undefined;
     this.extra = [];
     this.awaitTap = undefined;
     this.over = false;
@@ -507,6 +512,11 @@ export class HeartEventScene extends Phaser.Scene {
   update(): void {
     this.box.tick();
     this.carried();
+    this.canopies?.update(
+      [...this.actors.values()]
+        .filter((a) => a.box.visible)
+        .map((a) => ({ x: a.box.x, y: a.baseY })),
+    );
   }
 
   private speakerName(who: string): string {
@@ -583,7 +593,11 @@ export class HeartEventScene extends Phaser.Scene {
     this.cameras.cameras.unshift(cam);
     cam.setBackgroundColor(outsideColour(this, this.mapIdOf()!));
     this.cam = cam;
-    art.push(...drawScenery(this, json, 0, holds, dateOf(day).season));
+    const { season } = dateOf(day);
+    art.push(...drawScenery(this, json, 0, holds, season));
+    const trees = drawStageTrees(this, this.state, id, season, this.ts);
+    for (const o of trees) this.world(o);
+    this.canopies = new StageCanopies(art, trees);
     for (const layer of art) for (const o of layer.objects) this.world(o);
     if (id === HALL_ART_MAP) this.dressHall();
     if (live && json.layers.some((l) => l.name === "objects"))
@@ -604,8 +618,10 @@ export class HeartEventScene extends Phaser.Scene {
     holds: ReadonlySet<string>,
     art: readonly MapLayerArt[],
   ): void {
-    const { day, minutes } = this.state.day.clock;
+    const { day } = this.state.day.clock;
     const { season } = dateOf(day);
+    // Lamplight Evening is drawn at dusk here too, whatever the clock says.
+    const minutes = drawnMinutes(this.state, id, hallRestored(this.state.hall));
     const depth = nightDepth(season, minutes);
     if (depth <= 0) return;
     const on = lampsLit(season, minutes);
@@ -615,7 +631,7 @@ export class HeartEventScene extends Phaser.Scene {
     const map = maps.getWith(id, holds, 0);
     // The painted ground runs on past the map's edge, and so does the dark.
     const past = 16 * ts;
-    const tint = outdoorNightTint(depth, isRaining(this.state.weather));
+    const tint = nightTintOn(id, depth, isRaining(this.state.weather));
     const night = this.world(
       this.add
         .renderTexture(

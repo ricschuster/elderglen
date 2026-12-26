@@ -253,7 +253,7 @@ world flag once (ADR 0020 leaves how guests see it to M4).
 | `song-place` 3 | Talk to Rushie after 17:00, 2 hearts | `delta`, dock (40,42) | Player |
 | `song-place` 4 | Thistle's 6 heart event | `hearthwell`, river path | Player |
 | `song-place` 5 | `hall-scene-last-seat` | `hall` | World, with the scene |
-| `song-candle` | Lamplight Evening, 21:00 | `delta` | Player, for the songbook |
+| `song-candle` | Lamplight Evening, after the player's own lantern launch, or from 21:00 (note 82) | `delta` | Player, for the songbook |
 | `song-hamond` | Friday, 20:00 to 22:00, player enters the inn | `inn` | Player |
 | `song-stone` | Marl's 6 heart event | `quarry`, bridge | Player |
 | `song-tide` | Thalwen's 6 heart event | `cove`, shore (12,30) | Player |

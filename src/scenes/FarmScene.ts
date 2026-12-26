@@ -58,6 +58,7 @@ import {
 } from "../core/storyscenes";
 import { enterPiece, talkPiece, type Piece } from "../core/songs";
 import {
+  drawnMinutes,
   inPlaceClockHeld,
   ORGANISER,
   startParade,
@@ -100,7 +101,6 @@ import {
   lampsLit,
   WINDOW_RAIN,
   nightTint,
-  outdoorNightTint,
   rainLayers,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
@@ -173,6 +173,7 @@ import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
 import { Fireflies } from "./fireflies";
 import { WoodLight } from "./woodlight";
+import { nightTintOn } from "../core/woodlight";
 import { MillWheel } from "./mill-wheel";
 import { SoilWear } from "./soilwear";
 import { soilLayerOf } from "./soil-layer";
@@ -538,6 +539,9 @@ import { COLOR, INK, TEXT } from "./ui-kit";
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
 
+/** Pixels below a place's tile where a tag hung under it has its foot. */
+const LOW_TAG = 18;
+
 /** While Use is held with the axe or pickaxe, swing again this often, in milliseconds. */
 const REPEAT_MS = 400;
 
@@ -816,6 +820,7 @@ export class FarmScene extends Phaser.Scene {
 
   init(data: Partial<SceneData>): void {
     this.reloading = false;
+    this.driftUntil = 0;
     this.state = this.registry.get(STATE_KEY) as GameState;
     // The code painters first: they paint the default player, so the look must come after
     // (painted in create, they overwrote the chosen look on the first map until a restart).
@@ -2419,20 +2424,12 @@ export class FarmScene extends Phaser.Scene {
     );
     this.wearOf()?.update(now);
     this.millWheel.update(now);
+    const light = this.lightMinutes();
     const night = this.openAir
-      ? nightDepth(
-          dateOf(this.state.day.clock.day).season,
-          this.state.day.clock.minutes,
-        )
+      ? nightDepth(dateOf(this.state.day.clock.day).season, light)
       : 0;
     this.fireflies.update(now, night);
-    this.ambient.update(
-      now,
-      this.state.day.clock.minutes,
-      this.pos.x,
-      this.pos.y,
-      night,
-    );
+    this.ambient.update(now, light, this.pos.x, this.pos.y, night);
   }
 
   /** The door on the faced tile, or the one under the player. */
@@ -2925,11 +2922,17 @@ export class FarmScene extends Phaser.Scene {
   private playPiece(piece: Piece): void {
     const id = stageSong(piece, this.mapId, {
       player: tileOf(this.pos, PLAYER, this.map.tileSize),
-      present: this.villagers,
+      present: this.villagers.map((v) => ({
+        ...v,
+        look: v.look ?? this.villagerSprites.get(v.id)?.dir,
+      })),
       open: (x, y) => !this.map.isBlocked(x, y) && !this.map.isWater(x, y),
     });
     this.open("heart-event", { id });
   }
+
+  /** Until when the lantern just set afloat is seen drifting, in scene time (`driftLantern`). */
+  driftUntil = 0;
 
   /**
    * Story scenes (note 144): note the day a hall room is finished, and start the scene owed on
@@ -2949,6 +2952,8 @@ export class FarmScene extends Phaser.Scene {
         );
     // A story scene goes before a song or a tale that starts by itself (note 144).
     if (!s) {
+      // The player's own lantern is watched out to sea before anyone sings.
+      if (this.time.now < this.driftUntil) return false;
       const here = tileOf(this.pos, PLAYER, this.map.tileSize);
       const piece = enterPiece(this.state, this.mapId, here);
       if (piece) this.playPiece(piece);
@@ -4406,7 +4411,8 @@ export class FarmScene extends Phaser.Scene {
       const rect = { x: s.x, y: s.y, w: 1, h: 1 };
       tags.push({
         x: (s.x + 0.5) * ts,
-        y: s.y * ts,
+        // The party arrives just above the signpost home, so its tag hangs below it (note 147 R6).
+        y: s.kind === "festival-leave" ? (s.y + 1) * ts + LOW_TAG : s.y * ts,
         text,
         rect,
         exit: isWayService(s.kind),
@@ -4425,23 +4431,23 @@ export class FarmScene extends Phaser.Scene {
     this.labelView = "";
     // One tag per object (a two tile stall or desk has two service tiles), and
     // tags that would overlap are stacked upward so each stays readable.
-    const placed = tags.map((t) => ({ ...t, y: t.y - 2 }));
+    // A place that is its own sign takes no room: a tag beside it stays over its own place (note 147 R6).
+    const shown = tags.filter((t) => !t.pictured);
+    const placed = shown.map((t) => ({ ...t, y: t.y - 2 }));
     const groups = mergeGroups(placed, ts * 2.5);
     const merged = mergeTags(placed, ts * 2.5);
     const offsets = stackOffsets(merged);
     return merged.map((t, i) => {
-      const group = groups[i]!.map((k) => tags[k]!);
+      const group = groups[i]!.map((k) => shown[k]!);
       const x0 = Math.min(...group.map((g) => g.rect.x));
       const y0 = Math.min(...group.map((g) => g.rect.y));
       const x1 = Math.max(...group.map((g) => g.rect.x + g.rect.w));
       const y1 = Math.max(...group.map((g) => g.rect.y + g.rect.h));
-      const mode = group.every((g) => g.pictured)
-        ? "hidden"
-        : tagMode(
-            glimpse || nearAll || (this.openAir && group.every((g) => g.edge)),
-            nearAll || group.some((g) => g.exit),
-            group.every((g) => g.drawn),
-          );
+      const mode = tagMode(
+        glimpse || nearAll || (this.openAir && group.every((g) => g.edge)),
+        nearAll || group.some((g) => g.exit),
+        group.every((g) => g.drawn),
+      );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
           ...TEXT.small,
@@ -4784,23 +4790,24 @@ export class FarmScene extends Phaser.Scene {
     this.checkLights();
     this.checkShopDoors();
     const season = dateOf(clock.day).season;
+    const minutes = this.lightMinutes();
     const outdoors = this.openAir;
     const raining = outdoors && isRaining(this.state.weather);
     const depth = outdoors
-      ? nightDepth(season, clock.minutes)
+      ? nightDepth(season, minutes)
       : this.floor !== undefined
         ? 1
-        : darknessIndoors(season, clock.minutes);
+        : darknessIndoors(season, minutes);
     this.drawRainCast(raining);
     this.woodLight.update(
       this.time.now,
       this.cameras.main.worldView,
       season,
-      clock.minutes,
+      minutes,
       raining,
       this.state.weather === "sunny",
     );
-    const shaft = windowLight(season, clock.minutes);
+    const shaft = windowLight(season, minutes);
     const patch = raining ? shaft * WINDOW_RAIN : shaft;
     for (const w of this.windowPatches) w.setAlpha(patch).setVisible(patch > 0);
     for (const w of this.windowNights)
@@ -4824,7 +4831,7 @@ export class FarmScene extends Phaser.Scene {
     const [r, g, b] = outdoors
       ? isHedgeMap(this.mapId)
         ? nightTint(depth, HEDGE_NIGHT)
-        : outdoorNightTint(depth, raining)
+        : nightTintOn(this.mapId, depth, raining)
       : this.floor !== undefined
         ? mineLight(this.floor)
         : nightTint(depth, NIGHT_MULT_INDOORS);
@@ -4876,8 +4883,12 @@ export class FarmScene extends Phaser.Scene {
 
   /** True when placed lamps burn: dusk or later outdoors, and always indoors (they light themselves, note 131 ruling 3; the indoor dark map fades their pools in). */
   lampsOn(): boolean {
-    const clock = this.state.day.clock;
-    return !this.openAir || lampsLit(dateOf(clock.day).season, clock.minutes);
+    const { day } = this.state.day.clock;
+    return !this.openAir || lampsLit(dateOf(day).season, this.lightMinutes());
+  }
+  /** The minute the light is drawn at: the clock's, or late dusk at Lamplight Evening (note 82). */
+  private lightMinutes(): number {
+    return drawnMinutes(this.state, this.mapId, hallRestored(this.state.hall));
   }
   private lampsWereOn: boolean | undefined;
   /** The map's fixed scenery, whose lanterns light with the lamps. */

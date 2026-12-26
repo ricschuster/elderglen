@@ -409,7 +409,7 @@ Second pass, the same day:
   footbridge on Lamplight Evening. A lamp burns at night by the footbridge, the fisher's hut and the beach cottage.
 - **Name tags:** the ferry's and the broken footbridge's fade in near the player (R2's rule for every place out of doors). They used to
   slide along the edge of the view and lie over the lake. On every map a tag is now held on screen only while its place is in view.
-- **Aurelle's song** starts by itself on this map from 21:00 on Lamplight Evening. A song or tale played live now shows the map's festival
+- **Aurelle's song** starts by itself on this map from 21:00 on Lamplight Evening (since R4 also after the player's launch). A song or tale played live now shows the map's festival
   and the night with its lights (`darkenStage` in `src/scenes/HeartEventScene.ts`); it was drawn in daylight with the fisher's boat among
   the singers. Heart events and story scenes still play in daylight. A picture taken by script at 21:00 must close the song first.
 - **Left out:** `marsh-alder`; willows, oaks and birches stand in its place. The Beach's grey cliffs would need `WILD_CLIFF_GREY`; they are
@@ -448,6 +448,17 @@ Second pass, the same day:
 - **Playtest:** `scripts/playtest/green-hedge.mjs [green|odd|even]` takes the pictures and walks each maze to its chest with the keys.
 - **Review images:** `art-source/build/review/wild/m7-*.png`.
 
+### R6: the review of the Secret Woods, the green and both mazes (2026-12-25)
+
+An independent reviewer said ship after small fixes: Secret Woods 90, green 90, mazes 92 percent. Done:
+
+- **Secret Woods:** a lighter night of its own (`WOOD_NIGHT`).
+- **Way Home** hangs below its signpost, for the party arrives just above it.
+- **Tags:** a place that is its own sign no longer takes room when tags are stacked. In the odd maze the chest's hidden tag had pushed
+  Cart Home off its wicket.
+- **Even maze:** a gourd and the signpost shut off the plaza's south end; the gourd stands at (1, 15) now and a test walks every plaza tile.
+- **Left:** the odd maze's chest shows on the first screen (the maze's size is older than this work); names crowd at the cider stall.
+
 ### M6: the Secret Woods reshaped (2026-12-25)
 
 - **Map:** `secret-woods.json`, layout revision 2; `scripts/maps/reshape-secret-woods.mjs` is the record. What moved is in note 73,
@@ -465,6 +476,8 @@ Second pass, the same day:
 - **Tree mix:** `ELDER_WOODS` in `groundkind.ts`: oaks and yews, few birches. No meadows grow here (`hasMeadows`): under this
   light their tall grass read as a wheat field.
 - **Fireflies** fly over the whole floor here (`FIREFLIES.everywhere`), not by the water alone.
+- **Its own night (review R6):** `WOOD_NIGHT` in `src/core/woodlight.ts`, lighter and greener than the valley's, with one for rain. With the
+  common night colour the player and a gloop vanished between the pools.
 - **Learned:** an elder's crown is 7 rows deep, so its foot belongs at the south end of a band of wood; low growth with closed cells, not
   trees, goes south of a way in.
 - **Review images:** `art-source/build/review/wild/m6-*.png`.
@@ -524,3 +537,18 @@ Second pass, the same day:
 - **Left:** brown rock meets grey in an upright seam at x 58, rows 26 to 31; square grass corners by the shore in winter, near (37 to 39,
   24) and (20, 17); hard upright rock ends in the Quarry at (57, 33 to 36) and (6, 35); its moss stays green on snow; its middle floor is
   a little empty.
+
+### R4: the delta's, Beach's and cove's independent review (2026-12-25)
+
+- **Verdict:** delta and Beach ship after fixes, 88 percent; cove ship, 92 percent. Pictures: `art-source/build/review/wild/rbc-*.png`, after
+  the fixes `m4c-*.png`.
+- **Fixed, Lamplight Evening:** the launch line holds every shore tile that faces the sea (row 52 too), and the lantern is set down on the
+  water; the map is drawn as late dusk from the moment the player is in, and Aurelle's song follows the player's own launch (Claude's
+  decision, rules in note 82); the festival's people stay on the song's stage.
+- **Fixed, every wild map:** a road that leaves the map runs on through the margin with its verges, no trees across it (`roadExits` in
+  `src/core/edgewoods.ts`); heart events and songs show the standing trees as the player left them, thinned while they hide one of the
+  cast (`src/scenes/stage-trees.ts`), where only their shadows lay.
+- **Fixed, the rest:** the lamp at the elf's cottage stands along the path at (73, 28); a river's ice thins out over 64 px toward the sea,
+  and its water gives way to the sea in tongues, not along a line. Record: `scripts/maps/reshape-delta-3.mjs`.
+- **Left:** the strip of water under the fisher's hut; the ivy gully in the cove (x 45 to 46, y 9 to 14); in winter the trees past a map's
+  north edge end in a straight line where the map's own snow begins; scenes on the farm's own maps still show no standing trees.

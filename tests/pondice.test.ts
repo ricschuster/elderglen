@@ -44,4 +44,18 @@ describe("pondIce", () => {
     const c = Math.floor(w / 2);
     expect(a[c * w + c]).not.toBe(ICE_NONE);
   });
+  it("thins out where its share falls, and ends where there is none (note 147 R4)", () => {
+    const { inside, w } = disc(60);
+    const c = Math.floor(w / 2);
+    // All of it at the top of the pond, none from the middle down.
+    const share = (_x: number, y: number) => Math.max(0, 1 - y / c);
+    const a = pondIce(inside, w, w, 0, 0, 0, share);
+    const thick = (from: number, to: number) => {
+      let n = 0;
+      for (let i = from * w; i < to * w; i++) if (a[i] !== ICE_NONE) n++;
+      return n;
+    };
+    expect(thick(0, c >> 1)).toBeGreaterThan(thick(c >> 1, c));
+    expect(thick(c, w)).toBe(0);
+  });
 });

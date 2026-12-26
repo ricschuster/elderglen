@@ -2,6 +2,7 @@ import data from "../content/songs.json";
 import { dateOf, WEEKDAYS } from "./calendar";
 import { eventAtTile } from "./eventrun";
 import { festivalToday } from "./festivals";
+import { lanternLaunched } from "./lanterns";
 import type { Cmd } from "./heartevents";
 import type { GameState } from "./save";
 import { parseTime } from "./villagers";
@@ -34,6 +35,8 @@ export type PieceTrigger =
       weekday?: string;
       dry?: boolean;
       festival?: string;
+      /** Also played once each year after the player's own lantern launch, at any hour (note 82). */
+      launch?: boolean;
       /** Play only within a screen of this tile; the cast gathers round it. */
       near?: [number, number];
     }
@@ -76,9 +79,17 @@ export const sceneSeenToday = (g: GameState): boolean => {
   );
 };
 
+/** Kept with the festivals joined: a festival's piece has been played this year. */
+const playedKey = (p: Piece, day: number): string =>
+  `${p.id}:${dateOf(day).year}`;
+
 export function markHeard(g: GameState, id: string): void {
   const p = pieceById(id);
   if (!p) return;
+  if (p.trigger.kind === "enter" && p.trigger.launch) {
+    const key = playedKey(p, g.day.clock.day);
+    if (!g.festivalsJoined.includes(key)) g.festivalsJoined.push(key);
+  }
   g.sceneDay = g.day.clock.day;
   if (heard(g, p)) return;
   const all = (g.heard ??= {});
@@ -111,10 +122,27 @@ export function talkPiece(
 /** How far from `near` a gathering is noticed, in tiles. */
 export const NEAR_TILES = 8;
 
+/** The piece owed to the player's own lantern launch: once that evening, heard before or not. */
+function launchPiece(g: GameState, mapId: string): Piece | undefined {
+  const { day } = g.day.clock;
+  if (!lanternLaunched(g)) return undefined;
+  return PIECES.find((p) => {
+    const t = p.trigger;
+    return (
+      t.kind === "enter" &&
+      t.launch === true &&
+      t.map === mapId &&
+      festivalToday(day)?.id === t.festival &&
+      !g.festivalsJoined.includes(playedKey(p, day))
+    );
+  });
+}
+
 /**
  * The piece that starts by itself where the player now stands. None on a day that
  * has had a scene already, and none while a heart event is due here: the event
- * goes first. A piece held back stays unheard and comes on a later day.
+ * goes first. A piece held back stays unheard and comes on a later day. The song
+ * after a lantern launch belongs to the festival, so an earlier scene does not hold it back.
  */
 export function enterPiece(
   g: GameState,
@@ -122,9 +150,11 @@ export function enterPiece(
   at: { x: number; y: number },
 ): Piece | undefined {
   const { day, minutes } = g.day.clock;
-  if (sceneSeenToday(g)) return undefined;
   const due = { day, weather: g.weather, minute: minutes };
+  const launched = launchPiece(g, mapId);
+  if (!launched && sceneSeenToday(g)) return undefined;
   if (eventAtTile(g, mapId, at.x, at.y, due)) return undefined;
+  if (launched) return launched;
   return PIECES.find((p) => {
     const t = p.trigger;
     if (t.kind !== "enter" || t.map !== mapId || heard(g, p)) return false;
@@ -145,10 +175,13 @@ export function enterPiece(
 
 type Spot = { x: number; y: number };
 
+/** Which way someone looks who is not listening. */
+export type Side = "up" | "down" | "left" | "right";
+
 /** Who is where when a piece starts, and which tiles can be stood on. */
 export interface Room {
   player: Spot;
-  present: readonly ({ id: string } & Spot)[];
+  present: readonly ({ id: string; look?: Side } & Spot)[];
   open: (x: number, y: number) => boolean;
 }
 
@@ -227,9 +260,25 @@ export function stagePiece(
     .slice(0, LISTENERS);
   for (const v of listeners) put(v.id, { x: v.x, y: v.y });
 
+  // At a festival everyone else stays too, busy as they were, but for whoever stands right
+  // before or behind one of the cast and would cover them or be covered.
+  const others =
+    p.trigger.kind === "enter" && p.trigger.festival
+      ? room.present.filter(
+          (v) =>
+            !at.has(v.id) &&
+            [-1, 0, 1].every((dy) => !taken.has(`${v.x},${v.y + dy}`)),
+        )
+      : [];
+
   const scene: Cmd[] = [{ cmd: "fade", to: "black" }];
-  for (const [who, s] of at)
+  for (const [who, s] of [
+    ...at,
+    ...others.map((v): [string, Spot] => [v.id, v]),
+  ])
     scene.push({ cmd: "place", who, mark: `@${s.x},${s.y}` });
+  for (const v of others)
+    scene.push({ cmd: "face", who: v.id, toward: v.look ?? "down" });
   for (const who of at.keys())
     if (who !== lead) scene.push({ cmd: "face", who, toward: lead });
   scene.push(
