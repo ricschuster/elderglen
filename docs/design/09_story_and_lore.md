@@ -594,7 +594,13 @@ nothing and she never mentions it (see Neglect).
 - **Highsill now (decided).** Still lived in, but faded: a few proud people keep a city much too big for them. They
   believe the valley is lost, as the valley has forgotten them. _Considered:_ empty ruins; lost to the shadow and won
   back; no fallen capital (Stardew, from memory, unchecked).
-- Open: how its people held on when the lamps failed there first, and why the player cannot reach ring 2 by the ford.
+- **How Highsill held on (decided).** Some people would not leave, so Queen Edony went home to look after them (this is
+  where she went after Serving Night, note 144). The road lamps were out, but they kept their kitchen fires lit and
+  got by. She told them the valley was gone, to keep it safe, and the city has believed it since. Ring 1 does not tell
+  this. _Considered:_ the city emptied and resettled; fed by the elves (they would know everything); nothing like it
+  (Stardew, from memory, unchecked).
+- Open: whether the child sent west with the post is the start of Aldreth's line (proposed, not decided), and why the
+  player cannot reach ring 2 by the ford.
 
 ## Cast balance
 
