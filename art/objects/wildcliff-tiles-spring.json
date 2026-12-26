@@ -39,7 +39,16 @@
     "wildcliff-spring-mark-a",
     "wildcliff-spring-mark-b",
     "wildcliff-spring-mark-c",
-    "wildcliff-spring-mark-d"
+    "wildcliff-spring-mark-d",
+    "wildcliff-spring-ledge-a",
+    "wildcliff-spring-ledge-b",
+    "wildcliff-spring-ledge-c",
+    "wildcliff-spring-ledge-d",
+    "wildcliff-spring-ledge-l",
+    "wildcliff-spring-ledge-r",
+    "wildcliff-spring-scree-a",
+    "wildcliff-spring-scree-b",
+    "wildcliff-spring-scree-c"
   ],
   "anchors": {
     "wildcliff-spring-top-1": [8, 15],
@@ -80,6 +89,15 @@
     "wildcliff-spring-mark-a": [8, 15],
     "wildcliff-spring-mark-b": [8, 15],
     "wildcliff-spring-mark-c": [8, 15],
-    "wildcliff-spring-mark-d": [8, 15]
+    "wildcliff-spring-mark-d": [8, 15],
+    "wildcliff-spring-ledge-a": [8, 15],
+    "wildcliff-spring-ledge-b": [8, 15],
+    "wildcliff-spring-ledge-c": [8, 15],
+    "wildcliff-spring-ledge-d": [8, 15],
+    "wildcliff-spring-ledge-l": [8, 15],
+    "wildcliff-spring-ledge-r": [8, 15],
+    "wildcliff-spring-scree-a": [8, 15],
+    "wildcliff-spring-scree-b": [8, 15],
+    "wildcliff-spring-scree-c": [8, 15]
   }
 }

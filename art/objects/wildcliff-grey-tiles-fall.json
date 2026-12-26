@@ -39,7 +39,16 @@
     "wildcliff-grey-fall-mark-a",
     "wildcliff-grey-fall-mark-b",
     "wildcliff-grey-fall-mark-c",
-    "wildcliff-grey-fall-mark-d"
+    "wildcliff-grey-fall-mark-d",
+    "wildcliff-grey-fall-ledge-a",
+    "wildcliff-grey-fall-ledge-b",
+    "wildcliff-grey-fall-ledge-c",
+    "wildcliff-grey-fall-ledge-d",
+    "wildcliff-grey-fall-ledge-l",
+    "wildcliff-grey-fall-ledge-r",
+    "wildcliff-grey-fall-scree-a",
+    "wildcliff-grey-fall-scree-b",
+    "wildcliff-grey-fall-scree-c"
   ],
   "anchors": {
     "wildcliff-grey-fall-top-1": [8, 15],
@@ -80,6 +89,15 @@
     "wildcliff-grey-fall-mark-a": [8, 15],
     "wildcliff-grey-fall-mark-b": [8, 15],
     "wildcliff-grey-fall-mark-c": [8, 15],
-    "wildcliff-grey-fall-mark-d": [8, 15]
+    "wildcliff-grey-fall-mark-d": [8, 15],
+    "wildcliff-grey-fall-ledge-a": [8, 15],
+    "wildcliff-grey-fall-ledge-b": [8, 15],
+    "wildcliff-grey-fall-ledge-c": [8, 15],
+    "wildcliff-grey-fall-ledge-d": [8, 15],
+    "wildcliff-grey-fall-ledge-l": [8, 15],
+    "wildcliff-grey-fall-ledge-r": [8, 15],
+    "wildcliff-grey-fall-scree-a": [8, 15],
+    "wildcliff-grey-fall-scree-b": [8, 15],
+    "wildcliff-grey-fall-scree-c": [8, 15]
   }
 }

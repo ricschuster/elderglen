@@ -39,7 +39,16 @@
     "wildcliff-summer-mark-a",
     "wildcliff-summer-mark-b",
     "wildcliff-summer-mark-c",
-    "wildcliff-summer-mark-d"
+    "wildcliff-summer-mark-d",
+    "wildcliff-summer-ledge-a",
+    "wildcliff-summer-ledge-b",
+    "wildcliff-summer-ledge-c",
+    "wildcliff-summer-ledge-d",
+    "wildcliff-summer-ledge-l",
+    "wildcliff-summer-ledge-r",
+    "wildcliff-summer-scree-a",
+    "wildcliff-summer-scree-b",
+    "wildcliff-summer-scree-c"
   ],
   "anchors": {
     "wildcliff-summer-top-1": [8, 15],
@@ -80,6 +89,15 @@
     "wildcliff-summer-mark-a": [8, 15],
     "wildcliff-summer-mark-b": [8, 15],
     "wildcliff-summer-mark-c": [8, 15],
-    "wildcliff-summer-mark-d": [8, 15]
+    "wildcliff-summer-mark-d": [8, 15],
+    "wildcliff-summer-ledge-a": [8, 15],
+    "wildcliff-summer-ledge-b": [8, 15],
+    "wildcliff-summer-ledge-c": [8, 15],
+    "wildcliff-summer-ledge-d": [8, 15],
+    "wildcliff-summer-ledge-l": [8, 15],
+    "wildcliff-summer-ledge-r": [8, 15],
+    "wildcliff-summer-scree-a": [8, 15],
+    "wildcliff-summer-scree-b": [8, 15],
+    "wildcliff-summer-scree-c": [8, 15]
   }
 }

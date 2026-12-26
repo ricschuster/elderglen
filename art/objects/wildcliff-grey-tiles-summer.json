@@ -39,7 +39,16 @@
     "wildcliff-grey-summer-mark-a",
     "wildcliff-grey-summer-mark-b",
     "wildcliff-grey-summer-mark-c",
-    "wildcliff-grey-summer-mark-d"
+    "wildcliff-grey-summer-mark-d",
+    "wildcliff-grey-summer-ledge-a",
+    "wildcliff-grey-summer-ledge-b",
+    "wildcliff-grey-summer-ledge-c",
+    "wildcliff-grey-summer-ledge-d",
+    "wildcliff-grey-summer-ledge-l",
+    "wildcliff-grey-summer-ledge-r",
+    "wildcliff-grey-summer-scree-a",
+    "wildcliff-grey-summer-scree-b",
+    "wildcliff-grey-summer-scree-c"
   ],
   "anchors": {
     "wildcliff-grey-summer-top-1": [8, 15],
@@ -80,6 +89,15 @@
     "wildcliff-grey-summer-mark-a": [8, 15],
     "wildcliff-grey-summer-mark-b": [8, 15],
     "wildcliff-grey-summer-mark-c": [8, 15],
-    "wildcliff-grey-summer-mark-d": [8, 15]
+    "wildcliff-grey-summer-mark-d": [8, 15],
+    "wildcliff-grey-summer-ledge-a": [8, 15],
+    "wildcliff-grey-summer-ledge-b": [8, 15],
+    "wildcliff-grey-summer-ledge-c": [8, 15],
+    "wildcliff-grey-summer-ledge-d": [8, 15],
+    "wildcliff-grey-summer-ledge-l": [8, 15],
+    "wildcliff-grey-summer-ledge-r": [8, 15],
+    "wildcliff-grey-summer-scree-a": [8, 15],
+    "wildcliff-grey-summer-scree-b": [8, 15],
+    "wildcliff-grey-summer-scree-c": [8, 15]
   }
 }
