@@ -31,7 +31,8 @@ describe("the Guide (note 101)", () => {
     g.inventory.add("parsnip-seed", 1);
     let e = cat(g, "crops").entries.find((x) => x.id === "parsnip")!;
     expect(e.state).toBe("seen");
-    expect(e.lines.join(" ")).not.toMatch(/days|Sells/);
+    // A seed in hand already tells what it will do (note 148).
+    expect(e.lines.join(" ")).toMatch(/Takes 4 days.*Sells for/);
     g.inventory.add("parsnip", 1);
     e = cat(g, "crops").entries.find((x) => x.id === "parsnip")!;
     expect(e.state).toBe("known");

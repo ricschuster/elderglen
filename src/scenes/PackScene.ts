@@ -19,6 +19,8 @@ import { MAX_SLOTS } from "../core/inventory";
 import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
+import { hallMark } from "./hall-mark";
+import { hallLine, hallWants } from "../core/hallwants";
 import { toolOfId } from "../core/toolitems";
 import type { GameState } from "../core/save";
 import { fitIcon } from "./icon-fit";
@@ -63,6 +65,7 @@ export class PackScene extends Phaser.Scene {
     icon: Phaser.GameObjects.Image;
     count: Phaser.GameObjects.Text;
     can: CanBar;
+    mark: Phaser.GameObjects.Image;
   }[] = [];
   private tooltip!: Tooltip;
   private info!: Phaser.GameObjects.Text;
@@ -114,7 +117,10 @@ export class PackScene extends Phaser.Scene {
           return itemTip(
             id,
             base.startsWith("tool:") ? (tiers[base.slice(5)] ?? 0) : 0,
-            base === "tool:can" ? canWaterLine(this.state) : undefined,
+            base === "tool:can"
+              ? canWaterLine(this.state)
+              : hallLine(this.state, id),
+            this.state.day.clock.day,
           );
         },
         () => ({ w: 960, h: 540 }),
@@ -127,7 +133,8 @@ export class PackScene extends Phaser.Scene {
         .text(x + CELL - 6, y + CELL - 4, "", TEXT.number)
         .setOrigin(1, 1);
       const can = new CanBar(this);
-      this.cells.push({ slot: cell, icon, count, can });
+      const mark = hallMark(this, x, y, CELL);
+      this.cells.push({ slot: cell, icon, count, can, mark });
     }
 
     this.info = this.add.text(276, LOW + 4, "", {
@@ -427,6 +434,7 @@ export class PackScene extends Phaser.Scene {
         c.icon.setTint(QUALITY_TINT[splitQuality(stack!.id).quality]);
       }
       c.count.setText(stack && stack.count > 1 ? String(stack.count) : "");
+      c.mark.setVisible(!!stack && hallWants(this.state, stack.id));
       const frac = stack?.id === "tool:can" ? canFraction(this.state) : -1;
       const { x, y } = c.slot.hit;
       c.can.draw(x + 4, y + CELL - 8, CELL - 8, 4, frac);

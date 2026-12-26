@@ -62,6 +62,15 @@ import {
 } from "./gardenpot";
 
 import { bowlTile, fillBowl } from "./pet";
+import type { Farm } from "./farm";
+import type { FruitTrees } from "./fruittrees";
+import type { TeaBushes } from "./teabush";
+import { potLook } from "./gardenpot";
+import { itemById } from "./items";
+import { splitQuality } from "./quality";
+import { jobDone } from "./machines";
+import { goodOfTree } from "./tapper";
+import { MATURE_STAGE } from "./trees";
 
 const fail = (reason: string): Outcome => ({ ok: false, reason });
 
@@ -300,32 +309,125 @@ function useInGreenhouse(
 export const NOTHING_TO_ACT_ON = "nothing to act on";
 
 /** Shake a tree, pick forage or harvest a crop: what the hand does on one tile. */
-function pick(g: GameState, x: number, y: number): Outcome {
-  if (tapReady(g, g.trees.at(x, y))) return collectTap(g, x, y);
-  if (g.trees.at(x, y)) {
-    const shaken = shake(g, x, y);
-    // A tapped tree with nothing to shake says how long the tap has left.
-    return !shaken.ok &&
-      shaken.reason === "nothing to shake" &&
-      g.trees.at(x, y)?.tap
-      ? { ok: false, reason: "tap busy" }
-      : shaken;
-  }
-  if (g.fruitTrees.at(x, y)) return pickFruit(g, x, y);
-  if (g.teaBushes.at(x, y)) return pickTeaLeaves(g, x, y);
-  if (g.sprinklers.at(x, y)) return pickUpSprinkler(g, x, y);
-  if (g.machines.at(x, y)) return handOnMachine(g, x, y);
-  return g.forage.itemAt(x, y) ? forage(g, x, y) : harvest(g, x, y);
+/** One tile's picking: what it is called, when it would do something, and the rule. */
+interface Picking {
+  words?: string;
+  run: () => Outcome;
 }
 
+const picking = (words: string | undefined, run: () => Outcome): Picking => ({
+  ...(words ? { words } : {}),
+  run,
+});
+
+const lower = (id: string) =>
+  (itemById(splitQuality(id).base)?.name ?? id).toLowerCase();
+
+/** A ripe crop on this soil, else a plain harvest that finds nothing. */
+const cropPicking = (g: GameState, x: number, y: number, soil: Farm): Picking =>
+  picking(
+    soil.isRipe(x, y)
+      ? `Pick ${lower(soil.plotAt(x, y)!.crop!.id)}`
+      : undefined,
+    () => harvest(g, x, y, rngOf(g), soil),
+  );
+
+function pick(g: GameState, x: number, y: number): Picking {
+  const tree = g.trees.at(x, y);
+  if (tree && tapReady(g, tree))
+    return picking(`Collect ${goodOfTree(tree).name.toLowerCase()}`, () =>
+      collectTap(g, x, y),
+    );
+  if (tree) {
+    const grown = !tree.stump && tree.stage === MATURE_STAGE;
+    const words =
+      grown && tree.moss
+        ? "Gather moss"
+        : grown && tree.seed
+          ? "Shake the tree"
+          : tree.tap
+            ? "Check the tapper"
+            : undefined;
+    return picking(words, () => {
+      const shaken = shake(g, x, y);
+      // A tapped tree with nothing to shake says how long the tap has left.
+      return !shaken.ok && shaken.reason === "nothing to shake" && tree.tap
+        ? { ok: false, reason: "tap busy" }
+        : shaken;
+    });
+  }
+  if (g.fruitTrees.at(x, y)) return fruitPicking(g, x, y, g.fruitTrees);
+  if (g.teaBushes.at(x, y)) return teaPicking(g, x, y, g.teaBushes);
+  if (g.sprinklers.at(x, y))
+    return picking("Pick up the sprinkler", () => pickUpSprinkler(g, x, y));
+  const machine = g.machines.at(x, y) ? g.machines.get(x, y) : undefined;
+  if (machine)
+    return picking(
+      machine.job && jobDone(g, machine)
+        ? `Take ${lower(machine.job.output)}`
+        : `Pick up the ${lower(machine.id)}`,
+      () => handOnMachine(g, x, y),
+    );
+  const wild = g.forage.itemAt(x, y);
+  return wild
+    ? picking(`Pick ${lower(wild)}`, () => forage(g, x, y))
+    : cropPicking(g, x, y, g.farm);
+}
+
+const fruitPicking = (
+  g: GameState,
+  x: number,
+  y: number,
+  trees: FruitTrees,
+): Picking => {
+  const ripe = trees.ripe(x, y);
+  return picking(ripe ? `Pick ${lower(ripe.item)}` : undefined, () =>
+    pickFruit(g, x, y, trees),
+  );
+};
+
+const teaPicking = (
+  g: GameState,
+  x: number,
+  y: number,
+  bushes: TeaBushes,
+): Picking =>
+  picking(
+    (bushes.at(x, y)?.leaves ?? 0) > 0 ? "Pick tea leaves" : undefined,
+    () => pickTeaLeaves(g, x, y, bushes),
+  );
+
 /** The greenhouse's tile: pick fruit, lift a sprinkler, or harvest its soil. */
-function pickIndoors(g: GameState, x: number, y: number): Outcome {
+function pickIndoors(g: GameState, x: number, y: number): Picking {
   const here = storeOf(g, true);
-  if (here.fruitTrees.at(x, y)) return pickFruit(g, x, y, here.fruitTrees);
-  if (here.teaBushes.at(x, y)) return pickTeaLeaves(g, x, y, here.teaBushes);
+  if (here.fruitTrees.at(x, y)) return fruitPicking(g, x, y, here.fruitTrees);
+  if (here.teaBushes.at(x, y)) return teaPicking(g, x, y, here.teaBushes);
   if (here.sprinklers.at(x, y))
-    return pickUpSprinkler(g, x, y, here.sprinklers);
-  return harvest(g, x, y, rngOf(g), here.soil);
+    return picking("Pick up the sprinkler", () =>
+      pickUpSprinkler(g, x, y, here.sprinklers),
+    );
+  return cropPicking(g, x, y, here.soil);
+}
+
+/** A garden pot's own picking (note 97). */
+function potWords(g: GameState, map: FarmMap, x: number, y: number) {
+  const pot = potAt(g, map, x, y);
+  const look = pot && potLook(pot);
+  if (look?.kind === "tea")
+    return look.leaves > 0 ? "Pick tea leaves" : undefined;
+  return look?.ripe ? `Pick ${lower(look.id)}` : undefined;
+}
+
+/** What `act` on this tile would pick, in words. Undefined when it would do nothing. Changes nothing. */
+export function actWords(
+  g: GameState,
+  map: FarmMap,
+  x: number,
+  y: number,
+): string | undefined {
+  if (!map.hasSoil && !map.wild) return undefined;
+  if (potAt(g, map, x, y)) return potWords(g, map, x, y);
+  return (map.indoors ? pickIndoors(g, x, y) : pick(g, x, y)).words;
 }
 
 /**
@@ -340,7 +442,7 @@ export function act(g: GameState, map: FarmMap, x: number, y: number): Outcome {
   if (!map.hasSoil && !map.wild) return fail(NOTHING_TO_ACT_ON);
   const result =
     actOnPot(g, map, x, y) ??
-    (map.indoors ? pickIndoors(g, x, y) : pick(g, x, y));
+    (map.indoors ? pickIndoors(g, x, y) : pick(g, x, y)).run();
   if (result.ok) return result;
   return QUIET.has(result.reason) ? fail(NOTHING_TO_ACT_ON) : result;
 }

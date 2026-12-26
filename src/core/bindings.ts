@@ -192,6 +192,8 @@ export interface Settings {
   uiSize: number;
   /** Whether the control hint box shows on the farm. */
   showHints: boolean;
+  /** Whether the line naming what Action does shows by the thing (note 148). */
+  prompts: boolean;
   /** Fishing assist: 0 off, 1 bigger bar and calmer fish, 2 skip the fight (note 21). */
   fishingAssist: 0 | 1 | 2;
   /** Combat assist: half damage, wider telegraphs, no items lost on defeat (note 22). */
@@ -217,6 +219,7 @@ export function defaultSettings(coarsePointer = false): Settings {
     worldZoom: DEFAULT_PERCENT,
     uiSize: DEFAULT_PERCENT,
     showHints: true,
+    prompts: true,
     fishingAssist: 0,
     combatAssist: false,
     noCreatures: false,
@@ -295,6 +298,7 @@ export function deserializeSettings(
     uiSize: clampPercent(raw.uiSize ?? base.uiSize, UI_MIN, UI_MAX),
     showHints:
       typeof raw.showHints === "boolean" ? raw.showHints : base.showHints,
+    prompts: typeof raw.prompts === "boolean" ? raw.prompts : base.prompts,
     fishingAssist:
       raw.fishingAssist === 1 || raw.fishingAssist === 2
         ? raw.fishingAssist

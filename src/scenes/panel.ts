@@ -1,3 +1,4 @@
+import { hallMark } from "./hall-mark";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { fitIcon } from "./icon-fit";
@@ -113,6 +114,8 @@ export interface Row {
   icon?: string;
   /** A picture drawn in place of `icon`, in a 40 unit square at (x, y). */
   art?: (x: number, y: number) => { destroy(): void }[];
+  /** The village hall still needs it (note 148): the mark sits on the icon. */
+  wanted?: boolean;
   /** A dim row is shown but cannot be acted on. */
   dim?: boolean;
   buttons: RowButton[];
@@ -159,6 +162,8 @@ export interface MenuOptions {
   visible?: number;
   /** Called with the new cursor row whenever the cursor moves. */
   onCursor?: (row: number) => void;
+  /** Called when a mouse comes over a row. The cursor stays where it is. */
+  onHover?: (row: number) => void;
   /** When true, tapping a row only selects it; only a button press acts. For shops. */
   buttonsOnly?: boolean;
 }
@@ -378,6 +383,9 @@ export class Menu {
           if (!this.opts.buttonsOnly) this.press(0);
         }),
       );
+      bg.on("pointerover", (p: Phaser.Input.Pointer) => {
+        if (!p.wasTouch) this.opts.onHover?.(index);
+      });
       this.objects.push(bg);
       // The cursor row wears a gold ring.
       if (on)
@@ -399,6 +407,10 @@ export class Menu {
             row.icon,
             32,
           ).setAlpha(alpha),
+        );
+      if (row.wanted)
+        this.objects.push(
+          hallMark(this.scene, x + 8, ry + 6, 64).setVisible(true),
         );
       const label = this.scene.add
         .text(x + 12 + iconW, ry + this.rowH / 2 - 2, row.label, TEXT.body)

@@ -1,7 +1,8 @@
 import toolText from "../content/tool-text.json";
 import { chestById } from "./chestdefs";
-import { itemById } from "./items";
+import { cropOfSeed, itemById } from "./items";
 import { splitQuality } from "./quality";
+import { seedFacts } from "./seedfacts";
 import { TIER_NAMES } from "./upgrades";
 
 /** What a hover or long-press tooltip shows (note 103, decision 4). */
@@ -19,7 +20,12 @@ const TOOLS = toolText as Record<string, { name: string; text: string }>;
  * `tier` is the tool's upgrade tier, used only for tools. Unknown ids still
  * get a tip, so a hover never shows nothing.
  */
-export function itemTip(id: string, tier = 0, extra?: string): ItemTip {
+export function itemTip(
+  id: string,
+  tier = 0,
+  extra?: string,
+  day?: number,
+): ItemTip {
   const { base, quality } = splitQuality(id);
   if (base.startsWith("tool:")) {
     const tool = base.slice(5);
@@ -36,25 +42,26 @@ export function itemTip(id: string, tier = 0, extra?: string): ItemTip {
   const name = def?.name ?? base;
   const suffix = quality === "normal" ? "" : ` (${quality})`;
   const described = def?.description;
-  if (base.endsWith("-seed") && def)
-    return {
-      name: name + suffix,
-      kind: "Seed",
-      text: described ?? "Plant it in tilled soil.",
-    };
-  if (def?.energy !== undefined && def.energy > 0)
-    return {
-      name: name + suffix,
-      kind: "Food",
-      text: described ?? `Eat it to gain ${def.energy} energy.`,
-    };
-  return {
+  const tip = (kind: string, text: string): ItemTip => ({
     name: name + suffix,
-    kind: "Item",
-    text:
-      described ??
+    kind,
+    text: [text, extra].filter(Boolean).join("\n"),
+  });
+  if (base.endsWith("-seed") && def) {
+    // A crop seed says what it will do; other seeds keep their own words.
+    const facts = cropOfSeed(base) ? seedFacts(base, day) : undefined;
+    return tip(
+      "Seed",
+      facts?.lines.join("\n") ?? described ?? "Plant it in tilled soil.",
+    );
+  }
+  if (def?.energy !== undefined && def.energy > 0)
+    return tip("Food", described ?? `Eat it to gain ${def.energy} energy.`);
+  return tip(
+    "Item",
+    described ??
       (def?.keep ? "Not for sale." : def ? `Sells for ${def.sellPrice}g.` : ""),
-  };
+  );
 }
 
 /**

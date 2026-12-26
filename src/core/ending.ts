@@ -172,6 +172,21 @@ function stacksOf(g: GameState, held: string): { id: string; n: number }[] {
  * Action on a tile of the trail. Undefined where the trail has nothing to say, so
  * the tile behaves as it always did.
  */
+/** True on a tile where `trailAction` has something to say. Changes nothing. */
+export function atTrail(
+  g: GameState,
+  map: string,
+  x: number,
+  y: number,
+): boolean {
+  if (g.players.localId !== LOCAL_PLAYER) return false;
+  if (at(NOTE_STONE, map, x, y)) return true;
+  const drop = DROPS.find((d) => at(d, map, x, y));
+  if (!drop) return false;
+  const { step } = trailOf(g);
+  return step === drop.step || step === drop.step + 1;
+}
+
 export function trailAction(
   g: GameState,
   map: string,

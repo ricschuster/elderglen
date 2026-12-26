@@ -25,6 +25,8 @@ import { desktopHint } from "./controls";
 import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE, PANEL_W } from "./hudpanel";
 import { itemTip, type ItemTip } from "../core/itemtip";
 import { CanBar } from "./can-bar";
+import { hallMark, markScale } from "./hall-mark";
+import { hallLine, hallWants } from "../core/hallwants";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
 import { toolAway, type Upgradable } from "../core/upgrades";
@@ -116,6 +118,7 @@ export class Hud {
   /** The can's water strip on the slot's lower edge: a fill per slot, the well stays hidden (note 103, 124). */
   private readonly meters: CanBar[] = [];
   private readonly icons: Phaser.GameObjects.Image[] = [];
+  private readonly marks: Phaser.GameObjects.Image[] = [];
   private readonly heldName: Phaser.GameObjects.Text;
   private readonly rowButton: UiButton;
   private usePressed = false;
@@ -159,6 +162,10 @@ export class Hud {
   private colShifted = COL_W_BIG;
   private sideObjects: Phaser.GameObjects.Components.Transform[] = [];
   private readonly tooltip: Tooltip;
+  /** The world's own tip (chests, crops), apart from the slots' so neither hides the other. */
+  private readonly worldTip: Tooltip;
+  private readonly promptBox: Phaser.GameObjects.NineSlice;
+  private readonly promptText: Phaser.GameObjects.Text;
   private lastState: GameState | undefined;
   private chimed = 0;
   private drag: { y: number; top: number; moved: boolean } | undefined;
@@ -216,6 +223,13 @@ export class Hud {
     this.news = new NewsFeed(scene);
     this.objects.push(...this.news.objects);
     this.tooltip = new Tooltip(scene);
+    this.worldTip = new Tooltip(scene, 999);
+    this.promptBox = tipBox(scene, 0, 0, 40, 32).setVisible(false);
+    this.promptText = scene.add.text(0, 0, "", TEXT.body).setVisible(false);
+    this.promptBox.setDepth(998);
+    this.promptText.setDepth(998);
+    this.objects.push(this.promptBox, this.promptText);
+    this.objects.push(...this.worldTip.objects);
     this.objects.push(...this.tooltip.objects);
     for (let i = 0; i < TOOLBAR_SIZE; i++) {
       const x = left + i * (SLOT + GAP);
@@ -258,7 +272,7 @@ export class Hud {
                 g.toolTiers[held.tool as Upgradable],
                 held.tool === "can" ? canWaterLine(g) : undefined,
               )
-            : itemTip(held.id);
+            : itemTip(held.id, 0, hallLine(g, held.id), g.day.clock.day);
         },
         () => ({ w: this.uw, h: this.uh }),
       );
@@ -268,7 +282,9 @@ export class Hud {
       this.icons.push(icon);
       const can = new CanBar(scene);
       this.meters.push(can);
-      this.objects.push(ui.img, box, icon, text, ...can.parts);
+      const mark = hallMark(scene, x, BAR_Y, SLOT);
+      this.marks.push(mark);
+      this.objects.push(ui.img, box, icon, text, ...can.parts, mark);
     }
 
     if (this.touch)
@@ -514,6 +530,7 @@ export class Hud {
       );
       const d = Math.round(s * 0.75);
       this.icons[i]!.setPosition(x + s / 2, barY + s / 2).setDisplaySize(d, d);
+      this.marks[i]!.setPosition(x + 2, barY + 2).setScale(markScale(s));
     });
     // The top left texts step down under a top bar and its held name.
     const drop = top === undefined ? 0 : barY + s + RIM + 28;
@@ -606,34 +623,61 @@ export class Hud {
     return i + this.row * SLOT_COUNT;
   }
 
-  /** Show a tip near a screen point (the world's hover and long press, such as over a chest). */
-  showTipAt(tip: ItemTip, sx: number, sy: number): void {
-    this.tooltip.show(
-      tip,
-      { x: sx / this.scale, y: sy / this.scale - 8, w: 0, h: 24 },
-      { w: this.uw, h: this.uh },
-    );
-  }
-
-  /** Show a tip above a screen box (for example a tile), kept on screen. */
+  /** Show the world's tip above a screen box (for example a tile), kept on screen. */
   showTipOver(
     tip: ItemTip,
     box: { x: number; y: number; w: number; h: number },
   ): void {
-    this.tooltip.show(
-      tip,
-      {
-        x: box.x / this.scale,
-        y: box.y / this.scale,
-        w: box.w / this.scale,
-        h: box.h / this.scale,
-      },
-      { w: this.uw, h: this.uh },
-    );
+    this.worldTip.show(tip, this.units(box), { w: this.uw, h: this.uh });
   }
 
   hideTip(): void {
-    this.tooltip.hide();
+    this.worldTip.hide();
+  }
+
+  private units(box: { x: number; y: number; w: number; h: number }) {
+    return {
+      x: box.x / this.scale,
+      y: box.y / this.scale,
+      w: box.w / this.scale,
+      h: box.h / this.scale,
+    };
+  }
+
+  /**
+   * The action prompt by a screen box (note 148): above it, or under it when the
+   * thing stands below the player, so it never covers the farmer.
+   */
+  showPrompt(
+    text: string,
+    box: { x: number; y: number; w: number; h: number },
+    under: boolean,
+  ): void {
+    const b = this.units(box);
+    this.promptText.setText(text).setVisible(true);
+    const w = Math.ceil((this.promptText.width + 28) / 4) * 4;
+    const h = Math.ceil((this.promptText.height + 16) / 4) * 4;
+    const left = this.touch ? this.colW() + 4 : 4;
+    const x = Math.round(
+      Math.max(left, Math.min(this.uw - w - 4, b.x + b.w / 2 - w / 2)),
+    );
+    const y = Math.round(
+      Math.max(
+        4,
+        Math.min(this.uh - h - 4, under ? b.y + b.h + 4 : b.y - h - 4),
+      ),
+    );
+    resizeBox(this.promptBox, w, h);
+    this.promptBox.setPosition(x, y).setVisible(true);
+    this.promptText.setPosition(
+      x + Math.round((w - this.promptText.width) / 2),
+      y + Math.round((h - this.promptText.height) / 2),
+    );
+  }
+
+  hidePrompt(): void {
+    this.promptBox.setVisible(false);
+    this.promptText.setVisible(false);
   }
 
   /** True if a screen point falls on the toolbar, which owns its touches. */
@@ -726,6 +770,12 @@ export class Hud {
         held.kind === "item" ? splitQuality(held.id).quality : "normal";
       icon.setTint(QUALITY_TINT[quality]);
       this.captions[i]!.setText(caption(held, g));
+      const mark = this.marks[i]!;
+      mark.setVisible(shown && held.kind === "item" && hallWants(g, held.id));
+      if (this.touch)
+        mark
+          .setPosition(ui.img.x + 2, ui.img.y + 2)
+          .setScale(markScale(this.slot));
     });
     this.drawMeters(g);
   }

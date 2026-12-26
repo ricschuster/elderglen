@@ -28,6 +28,7 @@ import { ALL_CROPS, type CropDef } from "./crops";
 import { FISH, type FishDef } from "./fishing";
 import { FORAGE } from "./forage";
 import { shippedOf } from "./achievements";
+import { seedFacts } from "./seedfacts";
 import { seedId, itemById, itemLabel } from "./items";
 import { splitQuality } from "./quality";
 import { clockText } from "./clock";
@@ -175,7 +176,10 @@ function cropEntry(g: GameState, c: CropDef): GuideEntry | undefined {
   const seed = g.guide.has(seedId(c.id));
   if (!grown && !seed) return undefined;
   const lines = [`Grows in: ${seasons(c.seasons)}`];
-  if (grown) {
+  if (!grown) {
+    // A seed in hand already says what it will do (note 148).
+    lines.push(...seedFacts(c.id, g.day.clock.day)!.lines.slice(1));
+  } else {
     lines.push(`Takes ${c.growDays} days to grow`);
     if (c.regrowDays) lines.push(`Gives more every ${c.regrowDays} days`);
     lines.push(`Sells for ${c.sellPrice} g`);

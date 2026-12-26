@@ -126,7 +126,7 @@ export type HallProgress = Record<string, string[] | Record<string, number>>;
  * The slot of a bundle a good fills: the good itself, else its artisan
  * category, so "Any jam" takes every jam.
  */
-function slotFor(def: BundleDef, base: string): BundleItem | undefined {
+export function slotFor(def: BundleDef, base: string): BundleItem | undefined {
   const own = def.items.find((i) => i.id === base);
   if (own) return own;
   const category = categoryOf(base);
