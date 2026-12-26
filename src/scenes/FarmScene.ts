@@ -101,7 +101,8 @@ import {
   WINDOW_RAIN,
   nightTint,
   outdoorNightTint,
-  softPoolTint,
+  softPoolAlpha,
+  SOFT_POOL,
   rainLayers,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
@@ -557,6 +558,7 @@ const HALO_HEADS: Record<string, { top?: number; frac?: number; dx?: number }> =
 const DECOR_CANVAS = "decor-coverings";
 const POOL_KEY = "night-pool";
 const HALO_KEY = "night-halo";
+const SOFT_KEY = "night-pool-soft";
 
 /** Where the scene starts. Game state lives in the game registry, not here. */
 interface SceneData {
@@ -4669,25 +4671,25 @@ export class FarmScene extends Phaser.Scene {
 
   /** The pool and halo textures, made once. */
   private nightTextures(): void {
-    if (!this.textures.exists(POOL_KEY)) {
-      const n = 128;
-      const c = this.textures.createCanvas(POOL_KEY, n, n)!;
-      const ctx = c.getContext();
-      const img = ctx.createImageData(n, n);
-      for (let y = 0; y < n; y++)
-        for (let x = 0; x < n; x++) {
-          const r = Math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2) / (n / 2);
-          const t = Math.min(Math.max((r - 0.35) / 0.65, 0), 1);
-          const v = 1 - t * t * (3 - 2 * t);
-          const i = (y * n + x) * 4;
-          img.data[i] = POOL_WARM[0] * v;
-          img.data[i + 1] = POOL_WARM[1] * v;
-          img.data[i + 2] = POOL_WARM[2] * v;
-          img.data[i + 3] = 255;
-        }
-      ctx.putImageData(img, 0, 0);
-      c.refresh();
-    }
+    const pools = [
+      [POOL_KEY, (v: number) => [...POOL_WARM.map((c) => c * v), 255]],
+      [SOFT_KEY, (v: number) => [...SOFT_POOL.map((c) => c * 255), v * 255]],
+    ] as const;
+    for (const [key, colour] of pools)
+      if (!this.textures.exists(key)) {
+        const n = 128;
+        const c = this.textures.createCanvas(key, n, n)!;
+        const ctx = c.getContext();
+        const img = ctx.createImageData(n, n);
+        for (let y = 0; y < n; y++)
+          for (let x = 0; x < n; x++) {
+            const r = Math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2) / (n / 2);
+            const t = Math.min(Math.max((r - 0.35) / 0.65, 0), 1);
+            img.data.set(colour(1 - t * t * (3 - 2 * t)), (y * n + x) * 4);
+          }
+        ctx.putImageData(img, 0, 0);
+        c.refresh();
+      }
     if (!this.textures.exists(HALO_KEY)) {
       const n = 64;
       const sigma = 7.2;
@@ -4800,7 +4802,6 @@ export class FarmScene extends Phaser.Scene {
       ...(on ? sceneryGlows(this.map.scenery) : []),
       ...candleGlows(shrineStands(this), this.state.shrine.candles),
     ];
-    const soft = softPoolTint([r, g, b]);
     // The texture keeps its picture between frames, so refill it only on a change.
     if (this.lightRedraw.changed(this.mapId, ox, oy, w, h, colour, lights)) {
       this.night.fill(colour, 1);
@@ -4810,11 +4811,18 @@ export class FarmScene extends Phaser.Scene {
         const cy = (l.worn ? l.y : l.y + 0.5) * ts;
         // `stamp` keeps the scale with each draw. One resized image would give every pool the last one's
         // size, since the texture reads the image only when it renders.
-        this.night.stamp(POOL_KEY, undefined, cx - ox, cy - oy, {
-          scale: (l.radius * 2 * ts) / size,
-          blendMode: Phaser.BlendModes.ADD,
-          ...(l.soft ? { tint: soft } : {}),
-        });
+        this.night.stamp(
+          l.soft ? SOFT_KEY : POOL_KEY,
+          undefined,
+          cx - ox,
+          cy - oy,
+          {
+            scale: (l.radius * 2 * ts) / size,
+            ...(l.soft
+              ? { alpha: softPoolAlpha(depth) }
+              : { blendMode: Phaser.BlendModes.ADD }),
+          },
+        );
       }
     }
     this.drawHalos(depth, ts);

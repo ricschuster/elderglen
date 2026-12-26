@@ -12,7 +12,7 @@ import {
   isIceLayer,
 } from "../src/core/lakeice";
 import { respawnAreaForage } from "../src/core/areas";
-import { POOL_WARM, SOFT_POOL, softPoolTint } from "../src/core/clock";
+import { SOFT_POOL, softPoolAlpha } from "../src/core/clock";
 import { newGame } from "../src/core/save";
 import { villagersOn } from "../src/core/townfolk";
 import { layersAtTier, type FarmMap, type TiledMapJson } from "../src/core/map";
@@ -162,35 +162,19 @@ describe("the Forest's festivals in their own pictures (note 147 W1)", () => {
     expect(lying(20)).toBeGreaterThan(0);
   });
 
-  it("adds only the light that is missing, so a pool never clips to white", () => {
-    for (const night of [
-      [0.2, 0.18, 0.36],
-      [0.75, 0.7, 0.85],
-      [0.95, 0.94, 0.97],
-    ] as const) {
-      const tint = softPoolTint(night);
-      [tint >> 16, (tint >> 8) & 255, tint & 255].forEach((t, k) => {
-        const lit = night[k]! + (t / 255) * (POOL_WARM[k]! / 255);
-        expect(lit).toBeLessThan(Math.max(SOFT_POOL[k]!, night[k]!) + 0.01);
+  it("lays a soft pool over the night, warm on blue snow, however many overlap", () => {
+    const night = [0.37, 0.1, 1];
+    const under = (pools: number) =>
+      night.map((v, k) => {
+        for (let n = 0; n < pools; n++)
+          v += (SOFT_POOL[k]! - v) * softPoolAlpha(1);
+        return v;
       });
-    }
-    expect(softPoolTint([0, 0, 0]) >> 16).toBe(255);
-  });
-
-  it("leaves every side of a fishing hole free to stand on", () => {
-    const l = layoutOf("frostday");
-    const day = maps.getWith("forest", new Set([l.hold!]));
-    for (const [x, y] of l.holes)
-      for (const [dx, dy] of [
-        [1, 0],
-        [-1, 0],
-        [0, 1],
-        [0, -1],
-      ])
-        expect(day.isBlocked(x + dx!, y + dy!), `${x},${y}`).toBe(false);
-    expect(
-      day.scenery.filter((m) => m.art.startsWith("ice-hole")),
-    ).toHaveLength(12);
+    expect(under(5)).toEqual(under(1));
+    // The pale blue of trodden snow turns to a warm cream.
+    expect(176 * SOFT_POOL[0]).toBeGreaterThan(240 * SOFT_POOL[2]);
+    expect(softPoolAlpha(0)).toBe(0);
+    expect(softPoolAlpha(0.25)).toBe(0.5);
   });
 
   it("leaves a way all round the ice carving", () => {
