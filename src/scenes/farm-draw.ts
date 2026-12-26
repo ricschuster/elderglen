@@ -180,11 +180,7 @@ import {
   WEED_KEY,
 } from "./art";
 import { growthPicture } from "../core/cropstage";
-import {
-  drawFeastLantern,
-  drawFeastProps,
-  drawFestivalProps,
-} from "./farm-festival";
+import { drawFeastLantern, drawFestivalProps } from "./farm-festival";
 import { LEVER_KIND } from "../core/danger";
 import { afterLastSeat } from "../core/yeartwo";
 import type { FarmScene } from "./FarmScene";
@@ -864,7 +860,6 @@ export function drawGround(farm: FarmScene): void {
     if (jobDone(farm.state, m)) readyMark(put, m.x, m.y);
   }
   if (farm.mapId === CAVE_MAP) drawCave(farm, put);
-  drawFeastProps(farm);
   drawFeastLantern(farm);
   if (isFestivalMap(farm.mapId)) drawFestivalProps(farm);
   if (farm.map.hasSoil) drawSoil(farm, put);

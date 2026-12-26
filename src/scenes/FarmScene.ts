@@ -286,7 +286,6 @@ import {
   tileGap,
   type TileRect,
 } from "../core/nametags";
-import { festivalPropBlocks } from "../core/festivalprops";
 import {
   facingFrom,
   facingTile,
@@ -776,7 +775,6 @@ export class FarmScene extends Phaser.Scene {
   hunt?: HuntState;
   huntGfx?: Phaser.GameObjects.Graphics;
   lanternGfx?: Phaser.GameObjects.Graphics;
-  propsGfx: Phaser.GameObjects.Graphics[] = [];
   huntText?: Phaser.GameObjects.Text;
   /** The Frostday ice fishing count (placeholder, note 82). */
   private ice?: IceFishing;
@@ -2529,16 +2527,6 @@ export class FarmScene extends Phaser.Scene {
 
   private tileShutForFestival(x: number, y: number): boolean {
     const clock = this.state.day.clock;
-    if (
-      festivalPropBlocks(
-        clock.day,
-        this.mapId,
-        hallRestored(this.state.hall),
-        x,
-        y,
-      )
-    )
-      return true;
     return festivalStepShut(
       clock.day,
       clock.minutes,

@@ -379,14 +379,6 @@
     "midwinter-feast": {
       "map": "hearthwell",
       "hold": "festival-midwinter-feast",
-      "props": {
-        "table": [66, 77, 56],
-        "lanterns": [
-          [66, 65],
-          [77, 65]
-        ],
-        "bonfire": [72, 53]
-      },
       "starts": [
         [68, 68],
         [69, 68],
@@ -428,13 +420,6 @@
     "midwinter-feast@hall": {
       "map": "hall",
       "hold": "festival-midwinter-feast-hall",
-      "props": {
-        "table": [14, 39, 11, 12],
-        "lanterns": [
-          [14, 11],
-          [39, 11]
-        ]
-      },
       "starts": [
         [23, 16],
         [24, 16],

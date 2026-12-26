@@ -111,7 +111,7 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "float-lantern-a": 1,
   "float-lantern-b": 1,
   "float-lantern-c": 1,
-  "feast-tree": 4,
+  "feast-tree": 5,
   "feast-table-west": 3,
   "feast-table-east": 3,
   "feast-cauldron": 3,
@@ -120,9 +120,17 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "market-trader": 3,
   "market-hats": 3,
   "pier-booth": 3,
-  "hall-candles": 2,
-  "hall-pudding": 2,
-  "hall-tree": 3,
+  "hall-candles": 4,
+  "hall-pudding": 3,
+  "hall-tree": 4,
+};
+
+/** How far above a tall piece's foot its light hangs, in tiles; 0 if left out. */
+const LIGHT_RISE: Partial<Record<SceneryName, number>> = {
+  "feast-tree": 2.5,
+  "hall-tree": 1.5,
+  "hall-candles": 1,
+  "hall-pudding": 1,
 };
 
 /** The picture a piece shows while the village lamps burn (note 129), if it has one. */
@@ -135,8 +143,8 @@ export function litScenery(name: SceneryName): SceneryName | undefined {
 export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
   return marks.flatMap((m) => {
     const radius = isSceneryName(m.art) ? SCENERY_LIGHTS[m.art] : undefined;
-    return radius === undefined
-      ? []
-      : [{ x: m.x, y: m.y, radius, onlyAtNight: true }];
+    if (radius === undefined) return [];
+    const y = m.y - (LIGHT_RISE[m.art as SceneryName] ?? 0);
+    return [{ x: m.x, y, radius, onlyAtNight: true }];
   });
 }
