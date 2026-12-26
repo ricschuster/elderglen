@@ -98,7 +98,9 @@
     "scenery-summer-lantern-string",
     "scenery-summer-lantern-string-lit",
     "scenery-summer-lantern-pole",
-    "scenery-summer-lantern-pole-lit"
+    "scenery-summer-lantern-pole-lit",
+    "scenery-summer-costume-stall",
+    "scenery-summer-cake-board"
   ],
   "anchors": {
     "scenery-summer-bush-a": [32, 63],
@@ -198,6 +200,8 @@
     "scenery-summer-lantern-string": [32, 63],
     "scenery-summer-lantern-string-lit": [32, 63],
     "scenery-summer-lantern-pole": [32, 63],
-    "scenery-summer-lantern-pole-lit": [32, 63]
+    "scenery-summer-lantern-pole-lit": [32, 63],
+    "scenery-summer-costume-stall": [32, 63],
+    "scenery-summer-cake-board": [32, 63]
   }
 }

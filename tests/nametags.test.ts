@@ -11,6 +11,7 @@ import {
   isAlwaysDrawn,
   isEdgeExit,
   isWayService,
+  SERVICE_NEAR,
   TAG_FADE_MS,
   TAG_NEAR,
   tagMode,
@@ -47,6 +48,8 @@ describe("name tags (note 119 step 12.5)", () => {
     expect(tagWanted("near", 0)).toBe(true);
     expect(tagWanted("near", TAG_NEAR)).toBe(true);
     expect(tagWanted("near", TAG_NEAR + 0.1)).toBe(false);
+    expect(tagWanted("near", SERVICE_NEAR, SERVICE_NEAR)).toBe(true);
+    expect(tagWanted("near", SERVICE_NEAR + 0.1, SERVICE_NEAR)).toBe(false);
     expect(tagWanted("hidden", 0)).toBe(false);
     expect(tagWanted("always", 99)).toBe(true);
   });

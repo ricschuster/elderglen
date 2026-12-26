@@ -485,7 +485,9 @@ SCENERY = {
         # package A6b: the green, the hedge maze and the Beach's lanterns
         "hay-seat", "eve-gourd", "eve-gourd-lit", "hedge-lantern", "hedge-lantern-lit", "hedge-sign",
         "lantern-basket", "lantern-basket-lit", "driftwood-bench",
-        *[f"float-lantern-{k}-{f}" for k in "abc" for f in range(4)]],
+        *[f"float-lantern-{k}-{f}" for k in "abc" for f in range(4)],
+        # package A6c: Hearthwell's festivals
+        "hall-wreath"],
     "scenery-spring": [
         "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
         "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
@@ -513,7 +515,14 @@ SCENERY = {
         "show-table", "show-judge", "show-neighbour", "show-child", "show-baker", "apple-barrels",
         "corn-stook", "gourd-heap", "eve-scarecrow", "eve-gourds", "eve-gourds-lit", "eve-raven", "eve-guest",
         "eve-ghost-0", "eve-ghost-1", "eve-ghost-2", "eve-ghost-3", "hedge-wicket", "hedge-ball",
-        "lantern-string", "lantern-string-lit", "lantern-pole", "lantern-pole-lit"],
+        "lantern-string", "lantern-string-lit", "lantern-pole", "lantern-pole-lit",
+        # package A6c: Hearthwell's festivals
+        "hat-stand-a", "hat-stand-b", "hat-mirror", "parade-standard", "costume-stall", "cake-board",
+        "feast-cauldron-0", "feast-cauldron-1", "feast-cauldron-2", "feast-cauldron-3", "gift-pile",
+        "market-lanterns", "market-lanterns-lit", "market-curios", "market-curios-lit", "market-trader",
+        "market-trader-lit", "market-hats", "market-hats-lit", "pier-booth", "pier-booth-lit",
+        "hall-spread-a", "hall-spread-a-lit", "hall-spread-b", "hall-spread-b-lit", "hall-candles",
+        "hall-candles-lit", "hall-pudding", "hall-pudding-lit", "hall-garland", "hall-mantel"],
     "scenery-large-spring": [
         "giant-oak",
         "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
@@ -526,7 +535,11 @@ SCENERY = {
         "tidebridge-front", "sea-stack", "skerry", "reedbed-b", "marsh-alder", "fish-weir",
         "seed-stall", "fair-arch", "frost-counter",
         "bandstand", "show-counter", "cider-stall", "eve-booth", "lantern-stall", "lantern-stall-lit",
-        "bonfire", "bonfire-lit-0", "bonfire-lit-1", "bonfire-lit-2", "bonfire-lit-3"],
+        "bonfire", "bonfire-lit-0", "bonfire-lit-1", "bonfire-lit-2", "bonfire-lit-3",
+        # package A6c: Hearthwell's festivals
+        "hat-counter", "ribbon-pole", "cake-table-left", "cake-table-middle", "cake-table-right",
+        "feast-tree", "feast-tree-lit", "feast-table-west", "feast-table-west-lit", "feast-table-east",
+        "feast-table-east-lit", "market-pier", "hall-tree", "hall-tree-lit"],
     # The elder trees have a sheet of their own, so that their size stays out of the others' cells.
     "scenery-huge-spring": ["elder-spreading", "elder-silver", "elder-hollow", "fallen-giant",
                             "old-hull"],
@@ -559,7 +572,20 @@ LAMPLIGHT = ["lantern-stall", "lantern-stall-lit", "lantern-pole", "lantern-pole
 LAMPLIGHT += [f"float-lantern-{k}-{f}" for k in "abc" for f in range(4)]
 BOTH = ["bonfire", "lantern-string", "lantern-string-lit"] + [f"bonfire-lit-{f}" for f in range(4)]
 SCENERY_ONLY |= {n: ["fall"] for n in HARVEST + EVE} | {n: ["summer"] for n in LAMPLIGHT}
-SCENERY_ONLY |= {n: ["summer", "fall"] for n in BOTH}
+# Package A6c, one season each; the fire and the lanterns are at the Night Market and the feast too.
+PARADE = ["hat-counter", "hat-stand-a", "hat-stand-b", "hat-mirror", "ribbon-pole", "parade-standard"]
+CAKES = ["cake-table-left", "cake-table-middle", "cake-table-right", "costume-stall", "cake-board"]
+MIDWINTER = ["feast-tree", "feast-tree-lit", "feast-table-west", "feast-table-west-lit", "feast-table-east",
+             "feast-table-east-lit", "feast-cauldron-0", "feast-cauldron-1", "feast-cauldron-2",
+             "feast-cauldron-3", "gift-pile", "market-lanterns", "market-lanterns-lit", "market-curios",
+             "market-curios-lit", "market-trader", "market-trader-lit", "market-hats", "market-hats-lit",
+             "pier-booth", "pier-booth-lit", "market-pier", "hall-spread-a", "hall-spread-a-lit",
+             "hall-spread-b",
+             "hall-spread-b-lit", "hall-candles", "hall-candles-lit", "hall-pudding", "hall-pudding-lit",
+             "hall-garland", "hall-mantel", "hall-wreath", "hall-tree", "hall-tree-lit"]
+SCENERY_ONLY |= {n: ["spring"] for n in PARADE} | {n: ["summer"] for n in CAKES} | {n: ["winter"] for n in MIDWINTER}
+SCENERY_ONLY |= {n: ["summer", "fall", "winter"] for n in BOTH} | {"flower-tub": ["spring", "summer"]}
+SCENERY_ONLY |= {n: ["summer", "winter"] for n in LAMPLIGHT if n.startswith(("lantern-basket", "float-"))}
 
 
 def scenery(pal):

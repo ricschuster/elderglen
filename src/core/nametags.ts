@@ -9,12 +9,15 @@
  * festival's way in and out) stay, fading in only while the player is near, an edge
  * exit's tag on its path in the middle of the exit, clear of art. An interior drawn in its
  * art set follows the same rule with its own list (note 142 F1): the pieces drawn there hide
- * their tags, and the way out fades in near the player. Elsewhere (other maps, other seasons,
- * "Glimpse art off") every tag shows as before.
+ * their tags, and the way out fades in near the player. On every other map out of doors all tags
+ * fade in near the player (note 147 R2): they covered the people and stalls they name. Elsewhere
+ * (rooms without art, the farm in other seasons, "Glimpse art off") every tag shows as before.
  */
 
 /** A tag shows while the player's feet are this many tiles or fewer from the object. */
 export const TAG_NEAR = 3;
+/** The same for a counter, a board or another service out of doors, which people stand in front of (note 147 R2). */
+export const SERVICE_NEAR = 4;
 /** How long a full fade in or out takes, in milliseconds. */
 export const TAG_FADE_MS = 200;
 
@@ -153,8 +156,11 @@ export function edgeTagAnchor(
 }
 
 /** Whether a tag should be showing, its mode and the feet's gap (tiles) to its object. */
-export const tagWanted = (mode: TagMode, gap: number): boolean =>
-  mode === "always" || (mode === "near" && gap <= TAG_NEAR);
+export const tagWanted = (
+  mode: TagMode,
+  gap: number,
+  near = TAG_NEAR,
+): boolean => mode === "always" || (mode === "near" && gap <= near);
 
 /** One frame of a fade: alpha moves toward 1 (wanted) or 0 by `dtMs` of the fade. */
 export function fadeAlpha(

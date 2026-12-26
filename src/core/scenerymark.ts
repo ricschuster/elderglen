@@ -105,6 +105,38 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   brazier: 3,
   "brazier-lit": 3,
   "snow-lantern": 2,
+  bonfire: 5,
+  "bonfire-lit": 5,
+  "lantern-string": 3,
+  "lantern-basket": 2,
+  "float-lantern-a": 1,
+  "float-lantern-b": 1,
+  "float-lantern-c": 1,
+  "feast-tree": 5,
+  "feast-table-west": 3,
+  "feast-table-east": 3,
+  "feast-cauldron": 3,
+  "market-lanterns": 4,
+  "market-curios": 3,
+  "market-trader": 3,
+  "market-hats": 3,
+  "pier-booth": 3,
+  // The hearth under it burns bright on the feast evening.
+  "hall-mantel": 7,
+  "hall-spread-a": 4,
+  "hall-spread-b": 4,
+  "hall-candles": 5,
+  "hall-pudding": 3,
+  "hall-tree": 5,
+};
+
+/** How far above a piece's foot its light hangs, in tiles; 0 if left out, less than 0 for below. */
+const LIGHT_RISE: Partial<Record<SceneryName, number>> = {
+  "feast-tree": 2.5,
+  "hall-tree": 1.5,
+  "hall-mantel": -2,
+  "hall-candles": 1,
+  "hall-pudding": 1,
 };
 
 /** The picture a piece shows while the village lamps burn (note 129), if it has one. */
@@ -113,12 +145,16 @@ export function litScenery(name: SceneryName): SceneryName | undefined {
   return isSceneryName(lit) ? lit : undefined;
 }
 
+/** Whether a piece is out only while the lamps burn: the lanterns afloat on the water. */
+export const outByNight = (name: SceneryName): boolean =>
+  name.startsWith("float-lantern-");
+
 /** The glows of a map's lit scenery, for the scene to add to `lightLayer`. */
 export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
   return marks.flatMap((m) => {
     const radius = isSceneryName(m.art) ? SCENERY_LIGHTS[m.art] : undefined;
-    return radius === undefined
-      ? []
-      : [{ x: m.x, y: m.y, radius, onlyAtNight: true, soft: true }];
+    if (radius === undefined) return [];
+    const y = m.y - (LIGHT_RISE[m.art as SceneryName] ?? 0);
+    return [{ x: m.x, y, radius, onlyAtNight: true, soft: true }];
   });
 }

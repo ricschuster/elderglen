@@ -47,7 +47,10 @@
     "scenery-summer-bonfire-lit-0",
     "scenery-summer-bonfire-lit-1",
     "scenery-summer-bonfire-lit-2",
-    "scenery-summer-bonfire-lit-3"
+    "scenery-summer-bonfire-lit-3",
+    "scenery-summer-cake-table-left",
+    "scenery-summer-cake-table-middle",
+    "scenery-summer-cake-table-right"
   ],
   "anchors": {
     "scenery-summer-giant-oak": [56, 127],
@@ -96,6 +99,9 @@
     "scenery-summer-bonfire-lit-0": [56, 127],
     "scenery-summer-bonfire-lit-1": [56, 127],
     "scenery-summer-bonfire-lit-2": [56, 127],
-    "scenery-summer-bonfire-lit-3": [56, 127]
+    "scenery-summer-bonfire-lit-3": [56, 127],
+    "scenery-summer-cake-table-left": [56, 127],
+    "scenery-summer-cake-table-middle": [56, 127],
+    "scenery-summer-cake-table-right": [56, 127]
   }
 }
