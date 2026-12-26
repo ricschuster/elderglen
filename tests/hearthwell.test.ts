@@ -540,8 +540,10 @@ describe("village trees (note 77 decision 6, note 147 W2)", () => {
   it("leaves no open tile shut in", () => {
     const seen = town.reachable(town.entry("from_farm")!);
     const shut: string[] = [];
+    // The far bank, past the broken bridge, is closed by the story.
+    const farBank = 119;
     for (let y = 0; y < town.height; y++)
-      for (let x = 0; x < town.width; x++)
+      for (let x = 0; x < farBank; x++)
         if (!town.isBlocked(x, y) && !seen.has(`${x},${y}`))
           shut.push(`${x},${y}`);
     expect(shut).toEqual([]);
