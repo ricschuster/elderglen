@@ -39,7 +39,17 @@ function start(): void {
   const cores = navigator.hardwareConcurrency || 2;
   const n = Math.max(1, Math.min(3, cores - 2));
   try {
-    for (; alive < n; alive++) idle.push(new AwayWorker());
+    for (; alive < n; alive++) {
+      const worker = new AwayWorker();
+      // One that never starts (a shell that forbids workers) tells so later, without a job.
+      worker.onerror = () => {
+        const at = idle.indexOf(worker);
+        if (at < 0) return;
+        idle.splice(at, 1);
+        alive--;
+      };
+      idle.push(worker);
+    }
   } catch {
     // No workers here: `away` does every job itself.
   }
