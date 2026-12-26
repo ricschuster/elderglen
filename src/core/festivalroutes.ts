@@ -17,6 +17,8 @@ import {
  */
 
 export type Tile = readonly [number, number];
+/** The way a figure looks. */
+export type Look = "up" | "down" | "left" | "right";
 
 /** One festival's layout on its map (a variant of the map through a `when` condition, note 81). */
 export interface FestivalLayout {
@@ -35,6 +37,8 @@ export interface FestivalLayout {
    * it; everyone else, and every day festival, stands from opening to the end.
    */
   windows: Readonly<Record<string, readonly [number, number]>>;
+  /** Which way a person looks at their spot; down, to the player, when not given. */
+  looks: Readonly<Record<string, Look>>;
   /** People who sit on a prop (a bench) rather than stand on free ground. */
   seated: readonly string[];
   /** Hedge niches cut for Hollow Eve, odd year. */
@@ -62,6 +66,7 @@ interface RawLayout {
   starts: number[][];
   spots: Record<string, number[]>;
   windows?: Record<string, string[]>;
+  looks?: Record<string, Look>;
   seated?: string[];
   niches?: number[][];
   keepClear?: number[][];
@@ -94,6 +99,7 @@ export const LAYOUTS: readonly FestivalLayout[] = Object.entries(
       [parseTime(w[0]!), parseTime(w[1]!)] as const,
     ]),
   ),
+  looks: r.looks ?? {},
   seated: r.seated ?? [],
   niches: tiles(r.niches),
   keepClear: tiles(r.keepClear),
@@ -286,6 +292,7 @@ export interface FestivalWhere {
   x: number;
   y: number;
   state: "standing" | "marching" | "home";
+  look?: Look;
 }
 
 export interface FestivalOpts {
@@ -332,7 +339,14 @@ export function festivalWhere(
           return { map: layout.map, x: at[0], y: at[1], state: "marching" };
       }
   }
-  return { map: layout.map, x: stand[0], y: stand[1], state: "standing" };
+  const look = layout.looks[v.id];
+  return {
+    map: layout.map,
+    x: stand[0],
+    y: stand[1],
+    state: "standing",
+    ...(look ? { look } : {}),
+  };
 }
 
 /**

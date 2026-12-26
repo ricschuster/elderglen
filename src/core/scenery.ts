@@ -73,6 +73,7 @@ import type { Season } from "./calendar";
  *   and two to the right, where its posts stand. The way between is three tiles wide.
  * - `rope-rail` is two tiles long and repeats to the east; `rope-rail-end` is the last stake.
  * - `ice-hole-*` lies on the ice of one tile; the map closes that tile itself.
+ * - `seed-packet` is the seed hunt's, drawn by the hunt and not from a marker.
  * - `brazier-lit` has four frames; it and `snow-lantern-lit` stand in the place of the unlit piece.
  *
  * The Harvest Showing, Hollow Eve and Lamplight Evening (package A6b), on the festivals' own layers:
@@ -1113,6 +1114,13 @@ const PIECES = {
     shadow: 0,
     seasons: ["spring", "summer"],
     standIn: "reeds-c",
+  },
+  "seed-packet": {
+    size: [14, 18],
+    footprint: null,
+    shadow: 10,
+    frames: 8,
+    seasons: ["spring"],
   },
   "seed-stall": {
     size: [76, 66],

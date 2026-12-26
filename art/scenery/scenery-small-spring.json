@@ -61,7 +61,15 @@
     "scenery-spring-kingcups",
     "scenery-spring-seedling-crate",
     "scenery-spring-seed-baskets",
-    "scenery-spring-flower-tub"
+    "scenery-spring-flower-tub",
+    "scenery-spring-seed-packet-0",
+    "scenery-spring-seed-packet-1",
+    "scenery-spring-seed-packet-2",
+    "scenery-spring-seed-packet-3",
+    "scenery-spring-seed-packet-4",
+    "scenery-spring-seed-packet-5",
+    "scenery-spring-seed-packet-6",
+    "scenery-spring-seed-packet-7"
   ],
   "anchors": {
     "scenery-spring-bush-small-a": [18, 27],
@@ -124,6 +132,14 @@
     "scenery-spring-kingcups": [18, 27],
     "scenery-spring-seedling-crate": [18, 27],
     "scenery-spring-seed-baskets": [18, 27],
-    "scenery-spring-flower-tub": [18, 27]
+    "scenery-spring-flower-tub": [18, 27],
+    "scenery-spring-seed-packet-0": [18, 27],
+    "scenery-spring-seed-packet-1": [18, 27],
+    "scenery-spring-seed-packet-2": [18, 27],
+    "scenery-spring-seed-packet-3": [18, 27],
+    "scenery-spring-seed-packet-4": [18, 27],
+    "scenery-spring-seed-packet-5": [18, 27],
+    "scenery-spring-seed-packet-6": [18, 27],
+    "scenery-spring-seed-packet-7": [18, 27]
   }
 }

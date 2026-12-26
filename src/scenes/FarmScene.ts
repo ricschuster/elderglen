@@ -101,6 +101,7 @@ import {
   WINDOW_RAIN,
   nightTint,
   outdoorNightTint,
+  softPoolTint,
   rainLayers,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
@@ -773,7 +774,7 @@ export class FarmScene extends Phaser.Scene {
   private animalMark: number | undefined;
   /** The running Seedswap hunt (placeholder markers and countdown). */
   hunt?: HuntState;
-  huntGfx?: Phaser.GameObjects.Graphics;
+  huntPackets?: Map<string, Phaser.GameObjects.Image[]>;
   lanternGfx?: Phaser.GameObjects.Graphics;
   huntText?: Phaser.GameObjects.Text;
   /** The Frostday ice fishing count (placeholder, note 82). */
@@ -1185,7 +1186,7 @@ export class FarmScene extends Phaser.Scene {
       });
     for (const c of fightState(this)?.creatures ?? [])
       world.push(addCreatureSprite(this, c));
-    this.hunt = this.huntGfx = this.huntText = undefined;
+    this.hunt = this.huntPackets = this.huntText = undefined;
     this.ice = undefined;
     this.villagers = [];
     this.villagerSprites = new Map();
@@ -4799,6 +4800,7 @@ export class FarmScene extends Phaser.Scene {
       ...(on ? sceneryGlows(this.map.scenery) : []),
       ...candleGlows(shrineStands(this), this.state.shrine.candles),
     ];
+    const soft = softPoolTint([r, g, b]);
     // The texture keeps its picture between frames, so refill it only on a change.
     if (this.lightRedraw.changed(this.mapId, ox, oy, w, h, colour, lights)) {
       this.night.fill(colour, 1);
@@ -4811,6 +4813,7 @@ export class FarmScene extends Phaser.Scene {
         this.night.stamp(POOL_KEY, undefined, cx - ox, cy - oy, {
           scale: (l.radius * 2 * ts) / size,
           blendMode: Phaser.BlendModes.ADD,
+          ...(l.soft ? { tint: soft } : {}),
         });
       }
     }

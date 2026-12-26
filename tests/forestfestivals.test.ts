@@ -11,6 +11,10 @@ import {
   iceStamps,
   isIceLayer,
 } from "../src/core/lakeice";
+import { respawnAreaForage } from "../src/core/areas";
+import { POOL_WARM, SOFT_POOL, softPoolTint } from "../src/core/clock";
+import { newGame } from "../src/core/save";
+import { villagersOn } from "../src/core/townfolk";
 import { layersAtTier, type FarmMap, type TiledMapJson } from "../src/core/map";
 import { pondShapes } from "../src/core/pondshape";
 import { litScenery, sceneryAt, sceneryGlows } from "../src/core/scenerymark";
@@ -81,6 +85,98 @@ describe("the Forest's festivals in their own pictures (note 147 W1)", () => {
     });
   }
 
+  it("stands people off the packets, the starts, the holes and their sides", () => {
+    for (const id of ["seedswap-fair", "frostday"]) {
+      const l = layoutOf(id);
+      const packets = [...(l.hunt?.odd ?? []), ...(l.hunt?.even ?? [])];
+      const kept = new Set(
+        [
+          ...packets,
+          // A figure on the tile south of a packet would hide it.
+          ...packets.map(([x, y]) => [x, y + 1]),
+          ...l.starts,
+          ...l.holes.flatMap(([x, y]) => [
+            [x, y],
+            [x + 1, y],
+            [x - 1, y],
+            [x, y + 1],
+            [x, y - 1],
+          ]),
+        ].map(String),
+      );
+      for (const [who, t] of Object.entries(l.spots))
+        expect(kept.has(String(t)), `${id} ${who} ${t.join()}`).toBe(false);
+      expect(new Set(Object.values(l.spots).map(String)).size).toBe(
+        Object.keys(l.spots).length,
+      );
+    }
+  });
+
+  it("stands no more than three people side by side", () => {
+    for (const id of ["seedswap-fair", "frostday"]) {
+      const at = new Set(Object.values(layoutOf(id).spots).map(String));
+      for (const key of at) {
+        const [x, y] = key.split(",").map(Number) as [number, number];
+        for (const [dx, dy] of [
+          [1, 0],
+          [0, 1],
+        ] as const)
+          expect(
+            [1, 2, 3].every((n) => at.has(`${x + n * dx},${y + n * dy}`)),
+            `${id} ${key}`,
+          ).toBe(false);
+      }
+    }
+  });
+
+  it("has people look at what they came for", () => {
+    const g = newGame();
+    const day = 3 * 28 + 8;
+    const there = villagersOn(g, "forest", day, 13 * 60);
+    const look = (id: string) => there.find((p) => p.id === id)?.look;
+    expect(Object.keys(layoutOf("frostday").spots)).toHaveLength(24);
+    expect(look("rufus")).toBe("right");
+    expect(look("podge")).toBe("up");
+    expect(look("cuthbert")).toBeUndefined();
+  });
+
+  it("lays no forage on the fair's ground that morning", () => {
+    const g = newGame();
+    const quiet = json.layers
+      .find((l) => l.name === "quiet-seedswap-fair")!
+      .objects!.filter((o) => (o.class ?? o.type) === "forage")
+      .map((o) => [Math.floor(o.x / 16), Math.floor(o.y / 16)] as const);
+    const lying = (day: number) => {
+      g.day.clock.day = day;
+      let n = 0;
+      for (let k = 0; k < 30; k++) {
+        respawnAreaForage(g, Math.random);
+        n += quiet.filter(([x, y]) =>
+          g.areas["forest"]!.forage.itemAt(x, y),
+        ).length;
+      }
+      return n;
+    };
+    expect(quiet.length).toBeGreaterThan(5);
+    expect(lying(21)).toBe(0);
+    expect(lying(20)).toBeGreaterThan(0);
+  });
+
+  it("adds only the light that is missing, so a pool never clips to white", () => {
+    for (const night of [
+      [0.2, 0.18, 0.36],
+      [0.75, 0.7, 0.85],
+      [0.95, 0.94, 0.97],
+    ] as const) {
+      const tint = softPoolTint(night);
+      [tint >> 16, (tint >> 8) & 255, tint & 255].forEach((t, k) => {
+        const lit = night[k]! + (t / 255) * (POOL_WARM[k]! / 255);
+        expect(lit).toBeLessThan(Math.max(SOFT_POOL[k]!, night[k]!) + 0.01);
+      });
+    }
+    expect(softPoolTint([0, 0, 0]) >> 16).toBe(255);
+  });
+
   it("leaves every side of a fishing hole free to stand on", () => {
     const l = layoutOf("frostday");
     const day = maps.getWith("forest", new Set([l.hold!]));
@@ -95,6 +191,15 @@ describe("the Forest's festivals in their own pictures (note 147 W1)", () => {
     expect(
       day.scenery.filter((m) => m.art.startsWith("ice-hole")),
     ).toHaveLength(12);
+  });
+
+  it("leaves a way all round the ice carving", () => {
+    const day = maps.getWith("forest", new Set(["festival-frostday"]));
+    for (let x = 47; x <= 50; x++)
+      for (const y of [27, 28, 29])
+        expect(day.isBlocked(x, y), `${x},${y}`).toBe(
+          y === 28 && (x === 48 || x === 49),
+        );
   });
 
   it("lights the braziers and the lanterns", () => {

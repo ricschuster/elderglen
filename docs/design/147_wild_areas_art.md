@@ -50,6 +50,7 @@ Valley will enjoy it.
 | A2 | Sand, stone floor and surf sheets | built 2026-12-25, wired in by E4 |
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
 | E4 | Speed, the shore, stamps on sand and stone, roads, lanterns | built 2026-12-25 |
+| E5 | Cliffs that bend: slanted shoulders, round ends, broken ledges | built 2026-12-25 |
 | A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
@@ -314,7 +315,38 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **For the green, the hedge and the Beach:** put markers on the festival's layer and close their cells. `drawFestivalProps` paints no
   squares on a map that has scenery, so give every sight and stall its piece in one go. A service under a piece has no name tag.
 - **Review images:** `art-source/build/review/wild/w1-*.png`.
-- **Left:** the hunt's packets are still yellow squares.
+
+Second pass, the same day:
+
+- **People** stand in small groups that look at something: `looks` beside `spots` in `festival-spots.json` (tables in note 82).
+- **Name tags** in a crowd show within 2 tiles of the player only, at every festival (`CROWD_NEAR` in `src/core/labels.ts`).
+- **The hunt's packets** are the piece `seed-packet`, eight frames that rise and glint, drawn by `src/scenes/hunt-packets.ts` alone and
+  with other players.
+- **Light on snow:** a pool is added to the night's colour. At 17:00 that is still bright, so the sum passed full light: a white disc
+  with a hard edge. Scenery pools are `soft` now: `softPoolTint` in `src/core/clock.ts` adds only what is missing to a warm cream.
+- **Forage** spots follow the festival's layers in the morning too (`respawnAreaForage`), so none lies on the fair's ground.
+- **Ice cost:** entering the Forest on Frostday against winter 7, dev server: 3606 and 3081 ms against 3685 and 3077 for a first visit,
+  346 and 367 against 383 and 336 for a second. No difference.
+- **Play-through:** `scripts/playtest/forest-festivals.mjs` wins the hunt and lands a fish that counts at a hole.
+- **Left:** the lamps the player places make the same white disc on snow at dusk, the village included. They are approved (note 129), so
+  they are unchanged; the pair is `w1b-village-lamp-before-after.png`. An ice hole takes only a short tap of the cast, since it is the next
+  tile (the open cast distance question in note 82).
+
+### E5: cliffs that bend (2026-12-25)
+
+- **Shape:** `src/core/cliffshape.ts` works out the foot, the rim and the back edge of a cliff for every pixel column and lays strips
+  of A1's pieces along them. A step of one to three rows is a slanted shoulder, often with a rib of rock; a larger step keeps its
+  corner pieces. Outer ends are round, sides, rims and feet wander a little, and a tall wall's rim comes down to a low bench beside it.
+  Cells, collision and map files are unchanged. Rock stands at most 6 px over an open cell at a foot; stones lie in the pockets.
+- **Ledges** are pieces of their own (`ledge-a` to `-d`, `-l`, `-r`) that start, stop and slant; the tall faces lost theirs. Also new:
+  `scree-a` to `-c` and rounder `back-l`, `back-r`. Made once by `art-source/cliffs/wildcliff-soft.py`.
+- **Straight on purpose:** a column under a stream or behind a building picture. On a map with side margins a cliff ends at the
+  map's side edge; on the others the rock runs on.
+- **Drawing:** strips are copied as pixels (`src/core/pixelblocks.ts`); a canvas call for each was twice as slow.
+- **Speed of the cliff pass** (desktop, dev server, old to new): Forest first visit 14 to 25 ms, again about the same (8 to 15);
+  Mountain first 18 to 45 ms, again 12 to 17 becomes 16 to 26. Most of the first visit is reading the pieces and cold code.
+- **For map makers:** steps of one to three rows, at least three columns apart, look best. Steps of four or more keep a hard corner.
+- **Review images:** `art-source/build/review/wild/e5-*.png` (old above or left, new below or right).
 
 ### A6c: Hearthwell's festivals and the hall's feast (2026-12-25)
 

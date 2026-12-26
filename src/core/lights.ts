@@ -155,6 +155,8 @@ export interface Glow {
   radius: number;
   /** True for a light that shows only after dusk. */
   onlyAtNight: boolean;
+  /** True for a pool that keeps its falloff at dusk (`softPoolTint`): the wild maps' scenery. */
+  soft?: boolean;
   /** True for the worn ring, which moves with the player. */
   worn?: boolean;
 }
