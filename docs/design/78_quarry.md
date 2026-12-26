@@ -227,3 +227,26 @@ Mountain (note 74 "Built status (2026-11-09, #649)") and the dwarf's camp.
   of that night's draw. Numbers need the owner's say (note 07).
 - **Still not built:** gem nodes (wait for the final mineral list, note 69) and artifact spots (no
   artifact design), the dwarf's sprite and gifts, the Last Seat bridge job (#603).
+
+## Reshaped (2026-12-25, note 147 M3)
+
+`quarry.json` is layout revision 2, made once by `scripts/maps/reshape-quarry.mjs`; the JSON is the source. Map size, exits,
+entries, the tent, the three pads, every heart event mark and path, and the counts of rocks (60 stone, 8 copper, 4 coal, 2 iron) are
+as before.
+
+- **Benches:** grey rock steps down from the camp (rows 4 to 11) to the working floor (rows 12 to 31) and to the drowned cut (rows 35
+  to 41). Ways between them, each 3 tiles wide: stone stairs at x 15 to 17 below the camp, x 50 to 52 up to the lookout and
+  x 44 to 46 down to the cut, and the ramp of the rails at x 15 to 17 (second pass, `scripts/maps/reshape-quarry-2.mjs`).
+- **Lanterns:** ten, at the bridge, the camp, the stairs, the great face, the derrick and the pool. The rest is dark at night.
+- **West edge:** the ravine and the bridge's east end. The deck is rows 21 to 23; rows 20 and 24 of the exit are closed by the rails.
+- **Works:** the derrick (38, 21) stands at the end of a track that runs over the floor, down the ramp and into the pool. Cut blocks lie
+  below the great face behind pad B, and an unfinished lintel waits by the bridge (10, 19).
+- **Rain pool** (x 21 to 33, y 36 to 39), under a spring. This changes decision 6 only in look: nothing lives in it, so a rod says so
+  and no crab pot goes in (`isRainPool` in `src/core/quarry.ts`). A watering can fills there.
+- **Quiet corners,** regions with `pad` true, so no rock grows there: the camp's nook (18, 6), the lookout with a cold fire (44, 5)
+  and the bench by the pool (34, 38). The rails and the ways between the benches take none either (`paths` layer).
+- **Rocks** start in fields: the widest under the lookout's bench with the copper, others by the spoil heaps and in the cut. New
+  ones come up on any open tile, about 1,270 are walkable against 2,240 before.
+- **Trees:** eleven for show (birch and pine). The night still brings oak and maple seeds.
+- **Post:** the `stonekeeper` service at (9, 9) is a carved waymark stone; the placeholder scroll is gone.
+- **South edge:** the rock runs on under the toolbar (`src/scenes/rock-margin.ts`) in place of a black strip.

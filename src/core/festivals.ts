@@ -86,6 +86,8 @@ export interface Festival {
   evenYear?: { map: string; zone: Zone };
   /** What the festival's counter sells. Hats sell once, items without limit. */
   counter: CounterEntry[];
+  /** What a stall says while there is nothing for sale at it. */
+  stallLine?: string;
   /**
    * Lines that rotate by year (Harvest Showing, note 66): `perYear` of the `pool`
    * join the counter, taken in order from where the last year stopped, so the
@@ -343,6 +345,15 @@ export function takeEntry(g: GameState, e: CounterEntry): boolean {
   return true;
 }
 
+/** What a festival's counter or table says once the festival has closed, though people stay on. */
+export const counterClosedLine = (
+  f: Festival,
+  minutes: number,
+): string | undefined =>
+  minutes >= f.closes
+    ? `That closed at ${clockTextOf(f.closes)}. Stay and enjoy the evening.`
+    : undefined;
+
 /** Why the player cannot buy this counter line now, or undefined if they can. */
 export function counterProblem(
   g: GameState,
@@ -353,6 +364,8 @@ export function counterProblem(
     return "That is not on sale here.";
   if (!g.festivalsJoined.includes(joinKey(f, g.day.clock.day)))
     return "Go to the festival first.";
+  const closed = counterClosedLine(f, g.day.clock.minutes);
+  if (closed) return closed;
   return entryProblem(g, e);
 }
 

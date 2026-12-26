@@ -4,6 +4,7 @@ import { isAreaMap } from "./areas";
 import { isFarmMap } from "./farmtypes";
 import { catchQuality, potKindOf, sizeRoll, type PotKind } from "./fishing";
 import type { FarmMap } from "./map";
+import { isRainPool } from "./quarry";
 import { withQuality, type Quality } from "./quality";
 import type { GameState } from "./save";
 import { harvestXp } from "./skills";
@@ -190,7 +191,7 @@ const fail = (reason: string): Outcome => ({ ok: false, reason });
 
 /** Pots stand on fishable water: the farm and the area maps. */
 export function potMap(mapId: string): boolean {
-  return isFarmMap(mapId) || isAreaMap(mapId);
+  return (isFarmMap(mapId) || isAreaMap(mapId)) && !isRainPool(mapId);
 }
 
 /** Stand a pot from the backpack on the faced water tile. Free. */

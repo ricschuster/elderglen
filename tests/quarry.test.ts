@@ -12,6 +12,7 @@ import { exitOpen } from "../src/core/map";
 import { exitLabel } from "../src/core/labels";
 import {
   campLine,
+  isRainPool,
   CAMP_LINES,
   QUARRY_OPEN,
   quarryBridgeMended,
@@ -19,6 +20,7 @@ import {
   quarryHolds,
   QUARRY_ROOM,
 } from "../src/core/quarry";
+import { placePot, POT_ITEM } from "../src/core/pots";
 import { reportLines } from "../src/core/report";
 import { newGame } from "../src/core/save";
 import { sleep } from "../src/core/sleep";
@@ -79,6 +81,36 @@ describe("the Quarry map (note 78)", () => {
     expect(quarry.isPad(28, 12)).toBe(true);
     expect(quarry.isPad(46, 26)).toBe(true);
     expect(quarry.isPad(14, 5)).toBe(false);
+  });
+
+  it("is an open pit whose benches, pool and quiet corners can all be walked to (note 147 M3)", () => {
+    const walkable = quarry.reachable(quarry.entry("from_mountain")!);
+    // The camp's nook, the lookout, both ends of the drowned cut.
+    for (const at of ["19,10", "49,9", "36,40", "12,37", "44,38"])
+      expect(walkable.has(at), at).toBe(true);
+    // The ravine is shut beside the bridge, and its deck is open.
+    expect(quarry.isBlocked(1, 26)).toBe(true);
+    expect(walkable.has("0,22")).toBe(true);
+    // Room for the nodes to come back.
+    expect(walkable.size).toBeGreaterThan(1200);
+    for (const [x, y] of [
+      [22, 10],
+      [49, 9],
+      [36, 40],
+    ] as const)
+      expect(quarry.isPad(x, y)).toBe(true);
+    // The trees are for show: nobody logs in the Quarry on day one.
+    expect(quarry.trees.every((t) => t.cosmetic)).toBe(true);
+  });
+
+  it("has a pool of rain water that takes no pot", () => {
+    expect(quarry.isWater(28, 38)).toBe(true);
+    expect(isRainPool("quarry")).toBe(true);
+    expect(isRainPool("mountain")).toBe(false);
+    const g = newGame();
+    g.inventory.add(POT_ITEM);
+    expect(placePot(g, quarry, "quarry", 28, 38).ok).toBe(false);
+    expect(g.inventory.count(POT_ITEM)).toBe(1);
   });
 
   it("starts with about 60 rocks, 8 copper, 4 coal and 2 iron, none on a pad", () => {

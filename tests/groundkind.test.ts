@@ -23,10 +23,10 @@ describe("ground kinds (note 147 E1)", () => {
     expect(isWildGround("hearthwell")).toBe(false);
   });
 
-  it("reads the earth cells as sand on the shore, stone in the Quarry, else earth", () => {
+  it("reads the earth cells as sand on the shore, stone in the Quarry and on the Mountain, else earth", () => {
     expect(["delta", "cove"].map(earthKindOf)).toEqual(["sand", "sand"]);
-    expect(earthKindOf("quarry")).toBe("stone");
-    for (const id of ["farm", "hearthwell", "forest", "mountain", "green"])
+    expect(["quarry", "mountain"].map(earthKindOf)).toEqual(["stone", "stone"]);
+    for (const id of ["farm", "hearthwell", "forest", "green"])
       expect(earthKindOf(id)).toBe("earth");
   });
 
