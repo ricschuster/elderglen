@@ -144,12 +144,12 @@ It never handed anything in. Walking was by timed key holds, so snags may feel w
 | The Request Board did not answer from many places, before and after 9:00 | 4 | Fixed: the notice is painted 4 tiles from where it worked; the Outpost's two boards were off too |
 | A counter named Cuthbert that says "Nobody is here yet"; he could not be found | 4 | Fixed: every name tag hung over the body, not the head, and a counter's tag hid its keeper. Talking across the counter: H1 |
 | Wall boards in that building light up and do nothing | 3 | H1 |
-| Shop and house doors need exact lining up | 3 | H1 |
+| Shop and house doors need exact lining up | 3 | Fixed: a push into the side of an opening slides into it (`roundCorner`); it took 3 px of aim before, now the whole tile |
 | No map found (M does nothing), long walks to and fro | 3 | G1 mark, H1 |
 | No growing days in the shop or on seeds, no sign that a crop is ripe | 3 | R1 |
 | Which wild plants can be picked is not plain | 3 | R1 prompt |
 | Name tags over empty ground: Cart, Road Trader, Rain Peddler | 3 | H1 |
-| Snags at the bridge, the forest exit and tree edges | 3 | H1: check with the walk test |
+| Snags at the bridge, the forest exit and tree edges | 3 | The same fix; to judge with the next fresh players |
 | Watered and dry soil look alike; the gift icon on the clock says nothing; signposts cannot be read; the mailbox flag is up with no letters | 2 | R1, H1 |
 
 What worked: the art, the seed tip, farming by mouse, the shop and bin screens, "opens at 9:00 am", Hester's lines, the cat.
