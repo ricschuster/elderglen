@@ -751,11 +751,18 @@ const startSlots = (): { kind: string; at: [number, number][] }[] => [
   },
 ];
 
+/** The trunk the letter names (note 09, note 148). */
+export const ORIEL_TRUNK = "oriel-trunk";
+
 /** Oriel's keepsake, the same for every people. */
 const startKeepsake = () => ({
   id: "oriel-keepsake",
   at: at5([40, 29], [39, 30]),
 });
+
+/** Oriel's trunk of odd seeds (note 148): against the back wall, in sight of the door. */
+export const trunkSpots = (): [number, number][] =>
+  at5([32, 24], [32, 25], [32, 26]);
 
 /** The furniture style of a people: the halflings are the Brimmer style. */
 export const styleOfPeople = (p: People): FurnitureStyle =>
@@ -791,6 +798,7 @@ export function giveStartFurniture(
     at: s.at,
   }));
   pieces.push(startKeepsake());
+  pieces.push({ id: ORIEL_TRUNK, at: trunkSpots() });
   for (const piece of pieces) {
     if (!piece.id) continue;
     const id = piece.id;

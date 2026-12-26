@@ -1,3 +1,4 @@
+import { openTrunk, trunkClosed, TRUNK_FULL, TRUNK_LINE } from "./orieltrunk";
 import type { MessageKind } from "./messages";
 import type { Outcome } from "./actions";
 import { ringAt, ringOffered } from "./stew";
@@ -40,6 +41,7 @@ import {
   furnitureById,
   anchorFromFaced,
   footprintSize,
+  ORIEL_TRUNK,
   pickUpFurniture,
   isHearth,
   toggleHearth,
@@ -736,6 +738,16 @@ function actionTarget(
     if (furnitureById(piece)?.catalogueBook)
       return target("Read the catalogue", () =>
         open("catalogue", { style: catalogueStyleOf(piece) ?? "brimmer" }),
+      );
+    if (piece === ORIEL_TRUNK && trunkClosed(g))
+      return target("Open Oriel's trunk", () =>
+        openTrunk(g)
+          ? open(
+              "dialogue",
+              { name: "Oriel's trunk", text: TRUNK_LINE },
+              "chest.open",
+            )
+          : say(TRUNK_FULL),
       );
     if (isHearth(piece))
       return target(

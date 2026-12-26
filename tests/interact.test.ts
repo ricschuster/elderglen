@@ -484,7 +484,7 @@ describe("resolveAction: things on the ground", () => {
               x,
               y,
             }).kind === "report" &&
-            t.furniture.at("house", x, y)
+            t.furniture.at("house", x, y) === "potted-fern"
           )
             return { x, y };
         }

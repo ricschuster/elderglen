@@ -284,6 +284,15 @@
     "kind": "keepsake"
   },
   {
+    "id": "oriel-trunk",
+    "name": "Oriel's trunk",
+    "price": 0,
+    "color": "#8a6a3a",
+    "keepsake": true,
+    "kind": "keepsake",
+    "size": [2, 1]
+  },
+  {
     "id": "green-glass-lantern",
     "name": "Green-glass lantern",
     "price": 0,

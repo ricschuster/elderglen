@@ -1,5 +1,6 @@
 import { cropById } from "./crops";
 import { giveBedroomBeds } from "./bedroombed";
+import { giveTrunk, markTrunkGiven } from "./orieltrunk";
 import { FARM_STORE, GREENHOUSE_STORE } from "./mapstore";
 import {
   PlacedStore,
@@ -438,6 +439,7 @@ export function newGame(
     maps.get(HOUSE_MAP),
     HOUSE_MAP,
   );
+  markTrunkGiven(world as unknown as GameState);
   return world as unknown as GameState;
 }
 
@@ -1541,6 +1543,8 @@ export function deserialize(text: string): GameState | undefined {
   checkAchievements(g);
   // A save already past the first upgrade gets its bedroom bed here, once (note 134).
   giveBedroomBeds(g);
+  // A farm from before the trunk gets it here, once (note 148).
+  giveTrunk(g);
   return g;
 }
 

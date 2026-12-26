@@ -147,7 +147,7 @@ Filled in as packages land.
 - **Then:** `npm run check`; merge into `feat/new-player-experience`; pull request with auto-merge; both tablets; the handoff and
   priorities (they go in that pull request).
 - **Lore:** `docs/lore-talk` is merged up to 3c740bb8 and its texts are in the game. A second session, "Elderglen lore", runs by remote
-  control in `.claude/worktrees/lore`; the owner says when to stop it. Oriel's trunk of odd seeds is an open question there.
+  control in `.claude/worktrees/lore`; the owner says when to stop it. 
 - **Seen once, not explained:** the page reloaded by itself on entering the store in three early runs of `reading.mjs`.
 
 #### What the fresh players met on the new build
@@ -163,7 +163,7 @@ control, found the shop and the hall on day 1, and named both its next goal and 
 | Name tags on top of each other; the crop tip covers the work; no count for "Say hello" | 2 | Tags stack by their drawn size; a tip waits for the mouse to rest; "(2 of 5)" |
 | "Tap" on desktop, the bin's words over its slots, "0 of 4" above six goods, no reason to go to the mines | 1 | All reworded |
 | The gilded first letter splits a name ("W alter"); other rooms show above a shop; no portrait for Dilly | 1 to 2 | Open: the owner's approved looks |
-| The letter's trunk of odd seeds is nowhere to be found | small | Open: a question for the owner |
+| The letter's trunk of odd seeds is nowhere to be found | small | It stands in the farmhouse (owner, 2026-12-26: the player can find it) |
 
 **Player 2** (touch only, about 120 commands, days 1 to 5): frustration 2 of 5, would play on, always knew the next goal and named
 the long one. One moment cost 4, so it did not pass.
@@ -202,6 +202,14 @@ Check: `scripts/playtest/beside.mjs`.
 Check for player 1: `scripts/playtest/first-player.mjs`. Found on the way, by touch: a tap on a shop counter could swing the axe (the farm's trees
 were looked up by tile number indoors), no plant tip with the stick, and key names on screens played by touch
 (`scripts/playtest/reading.mjs`). Loading is timed by `scripts/playtest/first-second.mjs`.
+
+#### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
+
+The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight
+of the door. "Open Oriel's trunk" gives 10 mixed seeds once ("Paper packets, right up to the lid. Hardly any of them say what is
+inside. You take ten."); with no room it stays shut and says so. After that it is a piece of furniture like any other, never
+sold. A farm from before gets it once, on its spot or in the furniture stash. Rules: `src/core/orieltrunk.ts`; picture:
+`art-source/furniture/human/hand_trunk.py`, an old travelling trunk beside the approved clothes chest. The words are Claude's.
 
 #### How to run a fresh player
 
