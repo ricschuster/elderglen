@@ -42,7 +42,9 @@
     "scenery-spring-marsh-alder",
     "scenery-spring-fish-weir",
     "scenery-spring-seed-stall",
-    "scenery-spring-fair-arch"
+    "scenery-spring-fair-arch",
+    "scenery-spring-hat-counter",
+    "scenery-spring-ribbon-pole"
   ],
   "anchors": {
     "scenery-spring-giant-oak": [56, 127],
@@ -86,6 +88,8 @@
     "scenery-spring-marsh-alder": [56, 127],
     "scenery-spring-fish-weir": [56, 127],
     "scenery-spring-seed-stall": [56, 127],
-    "scenery-spring-fair-arch": [56, 127]
+    "scenery-spring-fair-arch": [56, 127],
+    "scenery-spring-hat-counter": [56, 127],
+    "scenery-spring-ribbon-pole": [56, 127]
   }
 }

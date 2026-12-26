@@ -61,7 +61,22 @@
     "scenery-winter-snow-lantern-lit",
     "scenery-winter-ice-hole-a",
     "scenery-winter-ice-hole-b",
-    "scenery-winter-ice-stool"
+    "scenery-winter-ice-stool",
+    "scenery-winter-lantern-basket",
+    "scenery-winter-lantern-basket-lit",
+    "scenery-winter-float-lantern-a-0",
+    "scenery-winter-float-lantern-a-1",
+    "scenery-winter-float-lantern-a-2",
+    "scenery-winter-float-lantern-a-3",
+    "scenery-winter-float-lantern-b-0",
+    "scenery-winter-float-lantern-b-1",
+    "scenery-winter-float-lantern-b-2",
+    "scenery-winter-float-lantern-b-3",
+    "scenery-winter-float-lantern-c-0",
+    "scenery-winter-float-lantern-c-1",
+    "scenery-winter-float-lantern-c-2",
+    "scenery-winter-float-lantern-c-3",
+    "scenery-winter-hall-wreath"
   ],
   "anchors": {
     "scenery-winter-bush-small-a": [18, 25],
@@ -124,6 +139,21 @@
     "scenery-winter-snow-lantern-lit": [18, 25],
     "scenery-winter-ice-hole-a": [18, 25],
     "scenery-winter-ice-hole-b": [18, 25],
-    "scenery-winter-ice-stool": [18, 25]
+    "scenery-winter-ice-stool": [18, 25],
+    "scenery-winter-lantern-basket": [18, 25],
+    "scenery-winter-lantern-basket-lit": [18, 25],
+    "scenery-winter-float-lantern-a-0": [18, 25],
+    "scenery-winter-float-lantern-a-1": [18, 25],
+    "scenery-winter-float-lantern-a-2": [18, 25],
+    "scenery-winter-float-lantern-a-3": [18, 25],
+    "scenery-winter-float-lantern-b-0": [18, 25],
+    "scenery-winter-float-lantern-b-1": [18, 25],
+    "scenery-winter-float-lantern-b-2": [18, 25],
+    "scenery-winter-float-lantern-b-3": [18, 25],
+    "scenery-winter-float-lantern-c-0": [18, 25],
+    "scenery-winter-float-lantern-c-1": [18, 25],
+    "scenery-winter-float-lantern-c-2": [18, 25],
+    "scenery-winter-float-lantern-c-3": [18, 25],
+    "scenery-winter-hall-wreath": [18, 25]
   }
 }

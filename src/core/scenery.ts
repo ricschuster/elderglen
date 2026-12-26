@@ -87,6 +87,15 @@ import type { Season } from "./calendar";
  * - `lantern-string` hangs between two `bunting-post`s, laid out like `bunting`.
  * - `float-lantern-*` lies on the water, always burning, four frames. The rest of the lit pieces stand
  *   in the place of the unlit one; `bonfire-lit` has four frames too.
+ *
+ * Hearthwell's festivals and the hall's Midwinter Feast (package A6c), on the festivals' own layers:
+ * - `hat-counter` is open behind, like the seed stall. The `market-*` booths are not: their keepers are part
+ *   of the picture, and they fill two rows, marked on the front one.
+ * - The cake table is `cake-table-left` (5 tiles), `-middle` (4) and `-right` (5) side by side, one cloth.
+ * - `market-pier` lies along the river bank: mark the last of its five plank rows, on the water tile.
+ * - `hall-spread-*`, `hall-candles` and `hall-pudding` are what stands on the hall's own Long Table, marked on
+ *   its front row; the table is the hall's. `hall-garland` (four tiles) and `hall-wreath` hang on a wall: mark
+ *   the row of the wall's face, the garland one tile right of its left end.
  */
 export interface SceneryPiece {
   /** Width and height of the picture in px. */
@@ -1151,7 +1160,7 @@ const PIECES = {
     size: [22, 28],
     footprint: [1, 1],
     shadow: 18,
-    seasons: ["spring"],
+    seasons: ["spring", "summer"],
   },
   "seedling-cart": {
     size: [60, 36],
@@ -1463,7 +1472,7 @@ const PIECES = {
     footprint: [1, 1],
     shadow: 30,
     offset: [0, -3],
-    seasons: ["summer", "fall"],
+    seasons: ["summer", "fall", "winter"],
   },
   "bonfire-lit": {
     size: [32, 50],
@@ -1471,19 +1480,19 @@ const PIECES = {
     shadow: 0,
     frames: 4,
     offset: [0, -3],
-    seasons: ["summer", "fall"],
+    seasons: ["summer", "fall", "winter"],
   },
   "lantern-string": {
     size: [64, 44],
     footprint: null,
     shadow: 0,
-    seasons: ["summer", "fall"],
+    seasons: ["summer", "fall", "winter"],
   },
   "lantern-string-lit": {
     size: [64, 44],
     footprint: null,
     shadow: 0,
-    seasons: ["summer", "fall"],
+    seasons: ["summer", "fall", "winter"],
   },
   "lantern-stall": {
     size: [60, 66],
@@ -1513,13 +1522,13 @@ const PIECES = {
     size: [26, 26],
     footprint: [1, 1],
     shadow: 22,
-    seasons: ["summer"],
+    seasons: ["summer", "winter"],
   },
   "lantern-basket-lit": {
     size: [26, 26],
     footprint: [1, 1],
     shadow: 22,
-    seasons: ["summer"],
+    seasons: ["summer", "winter"],
   },
   "driftwood-bench": {
     size: [36, 20],
@@ -1532,21 +1541,282 @@ const PIECES = {
     footprint: null,
     shadow: 0,
     frames: 4,
-    seasons: ["summer"],
+    seasons: ["summer", "winter"],
   },
   "float-lantern-b": {
     size: [20, 24],
     footprint: null,
     shadow: 0,
     frames: 4,
-    seasons: ["summer"],
+    seasons: ["summer", "winter"],
   },
   "float-lantern-c": {
     size: [20, 24],
     footprint: null,
     shadow: 0,
     frames: 4,
+    seasons: ["summer", "winter"],
+  },
+  "hat-counter": {
+    size: [46, 66],
+    footprint: [2, 1],
+    shadow: 38,
+    seasons: ["spring"],
+  },
+  "hat-stand-a": {
+    size: [28, 50],
+    footprint: [1, 1],
+    shadow: 20,
+    seasons: ["spring"],
+  },
+  "hat-stand-b": {
+    size: [28, 50],
+    footprint: [1, 1],
+    shadow: 20,
+    seasons: ["spring"],
+  },
+  "hat-mirror": {
+    size: [26, 42],
+    footprint: [1, 1],
+    shadow: 22,
+    seasons: ["spring"],
+  },
+  "ribbon-pole": {
+    size: [76, 96],
+    footprint: [1, 1],
+    shadow: 16,
+    seasons: ["spring"],
+  },
+  "parade-standard": {
+    size: [30, 64],
+    footprint: [1, 1],
+    shadow: 10,
+    seasons: ["spring"],
+  },
+  "cake-table-left": {
+    size: [80, 72],
+    footprint: [5, 1],
+    shadow: 76,
     seasons: ["summer"],
+  },
+  "cake-table-middle": {
+    size: [64, 72],
+    footprint: [4, 1],
+    shadow: 64,
+    seasons: ["summer"],
+  },
+  "cake-table-right": {
+    size: [80, 72],
+    footprint: [5, 1],
+    shadow: 76,
+    seasons: ["summer"],
+  },
+  "costume-stall": {
+    size: [30, 36],
+    footprint: [1, 1],
+    shadow: 26,
+    seasons: ["summer"],
+  },
+  "cake-board": {
+    size: [26, 32],
+    footprint: [1, 1],
+    shadow: 20,
+    seasons: ["summer"],
+  },
+  "feast-tree": {
+    size: [72, 100],
+    footprint: [2, 1],
+    shadow: 44,
+    seeThrough: true,
+    seasons: ["winter"],
+  },
+  "feast-tree-lit": {
+    size: [72, 100],
+    footprint: [2, 1],
+    shadow: 44,
+    seeThrough: true,
+    seasons: ["winter"],
+  },
+  "feast-table-west": {
+    size: [96, 46],
+    footprint: [6, 1],
+    shadow: 90,
+    seasons: ["winter"],
+  },
+  "feast-table-west-lit": {
+    size: [96, 46],
+    footprint: [6, 1],
+    shadow: 90,
+    seasons: ["winter"],
+  },
+  "feast-table-east": {
+    size: [80, 46],
+    footprint: [5, 1],
+    shadow: 74,
+    seasons: ["winter"],
+  },
+  "feast-table-east-lit": {
+    size: [80, 46],
+    footprint: [5, 1],
+    shadow: 74,
+    seasons: ["winter"],
+  },
+  "feast-cauldron": {
+    size: [40, 48],
+    footprint: [2, 1],
+    shadow: 34,
+    frames: 4,
+    seasons: ["winter"],
+  },
+  "gift-pile": {
+    size: [38, 26],
+    footprint: [2, 1],
+    shadow: 34,
+    seasons: ["winter"],
+  },
+  "market-lanterns": {
+    size: [46, 62],
+    footprint: [2, 2],
+    shadow: 40,
+    seasons: ["winter"],
+  },
+  "market-lanterns-lit": {
+    size: [46, 62],
+    footprint: [2, 2],
+    shadow: 40,
+    seasons: ["winter"],
+  },
+  "market-curios": {
+    size: [46, 62],
+    footprint: [2, 2],
+    shadow: 40,
+    seasons: ["winter"],
+  },
+  "market-curios-lit": {
+    size: [46, 62],
+    footprint: [2, 2],
+    shadow: 40,
+    seasons: ["winter"],
+  },
+  "market-trader": {
+    size: [46, 62],
+    footprint: [2, 2],
+    shadow: 40,
+    seasons: ["winter"],
+  },
+  "market-trader-lit": {
+    size: [46, 62],
+    footprint: [2, 2],
+    shadow: 40,
+    seasons: ["winter"],
+  },
+  "market-hats": {
+    size: [46, 62],
+    footprint: [2, 2],
+    shadow: 40,
+    seasons: ["winter"],
+  },
+  "market-hats-lit": {
+    size: [46, 62],
+    footprint: [2, 2],
+    shadow: 40,
+    seasons: ["winter"],
+  },
+  "pier-booth": {
+    size: [26, 52],
+    footprint: [1, 1],
+    shadow: 22,
+    seasons: ["winter"],
+  },
+  "pier-booth-lit": {
+    size: [26, 52],
+    footprint: [1, 1],
+    shadow: 22,
+    seasons: ["winter"],
+  },
+  "market-pier": {
+    size: [32, 96],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+    offset: [4, 0],
+    seasons: ["winter"],
+  },
+  "hall-spread-a": {
+    size: [64, 48],
+    footprint: [4, 2],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  "hall-spread-a-lit": {
+    size: [64, 48],
+    footprint: [4, 2],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  "hall-spread-b": {
+    size: [64, 48],
+    footprint: [4, 2],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  "hall-spread-b-lit": {
+    size: [64, 48],
+    footprint: [4, 2],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  "hall-candles": {
+    size: [32, 48],
+    footprint: [2, 2],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  "hall-candles-lit": {
+    size: [32, 48],
+    footprint: [2, 2],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  "hall-pudding": {
+    size: [32, 48],
+    footprint: [2, 2],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  "hall-pudding-lit": {
+    size: [32, 48],
+    footprint: [2, 2],
+    shadow: 0,
+    seasons: ["winter"],
+  },
+  "hall-garland": {
+    size: [64, 24],
+    footprint: null,
+    shadow: 0,
+    offset: [8, 0],
+    seasons: ["winter"],
+  },
+  "hall-wreath": {
+    size: [22, 24],
+    footprint: null,
+    shadow: 0,
+    offset: [0, -6],
+    seasons: ["winter"],
+  },
+  "hall-tree": {
+    size: [44, 70],
+    footprint: [1, 1],
+    shadow: 20,
+    seeThrough: true,
+    seasons: ["winter"],
+  },
+  "hall-tree-lit": {
+    size: [44, 70],
+    footprint: [1, 1],
+    shadow: 20,
+    seeThrough: true,
+    seasons: ["winter"],
   },
 } as const satisfies Record<string, SceneryPiece>;
 

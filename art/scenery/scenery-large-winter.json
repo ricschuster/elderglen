@@ -41,7 +41,21 @@
     "scenery-winter-reedbed-b",
     "scenery-winter-marsh-alder",
     "scenery-winter-fish-weir",
-    "scenery-winter-frost-counter"
+    "scenery-winter-frost-counter",
+    "scenery-winter-bonfire",
+    "scenery-winter-bonfire-lit-0",
+    "scenery-winter-bonfire-lit-1",
+    "scenery-winter-bonfire-lit-2",
+    "scenery-winter-bonfire-lit-3",
+    "scenery-winter-feast-tree",
+    "scenery-winter-feast-tree-lit",
+    "scenery-winter-feast-table-west",
+    "scenery-winter-feast-table-west-lit",
+    "scenery-winter-feast-table-east",
+    "scenery-winter-feast-table-east-lit",
+    "scenery-winter-market-pier",
+    "scenery-winter-hall-tree",
+    "scenery-winter-hall-tree-lit"
   ],
   "anchors": {
     "scenery-winter-giant-oak": [56, 127],
@@ -84,6 +98,20 @@
     "scenery-winter-reedbed-b": [56, 127],
     "scenery-winter-marsh-alder": [56, 127],
     "scenery-winter-fish-weir": [56, 127],
-    "scenery-winter-frost-counter": [56, 127]
+    "scenery-winter-frost-counter": [56, 127],
+    "scenery-winter-bonfire": [56, 127],
+    "scenery-winter-bonfire-lit-0": [56, 127],
+    "scenery-winter-bonfire-lit-1": [56, 127],
+    "scenery-winter-bonfire-lit-2": [56, 127],
+    "scenery-winter-bonfire-lit-3": [56, 127],
+    "scenery-winter-feast-tree": [56, 127],
+    "scenery-winter-feast-tree-lit": [56, 127],
+    "scenery-winter-feast-table-west": [56, 127],
+    "scenery-winter-feast-table-west-lit": [56, 127],
+    "scenery-winter-feast-table-east": [56, 127],
+    "scenery-winter-feast-table-east-lit": [56, 127],
+    "scenery-winter-market-pier": [56, 127],
+    "scenery-winter-hall-tree": [56, 127],
+    "scenery-winter-hall-tree-lit": [56, 127]
   }
 }
