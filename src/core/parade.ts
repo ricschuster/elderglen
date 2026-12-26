@@ -1,4 +1,6 @@
+import spots from "../content/festival-spots.json";
 import { dateOf } from "./calendar";
+import { hatById } from "./hats";
 import { festivalDayToday, inZone, type Zone } from "./festivals";
 import {
   PARADE_JOIN_CUTOFF,
@@ -39,6 +41,13 @@ export const lateLapFlag = (g: Pick<GameState, "day">): string =>
 
 const year = (g: Pick<GameState, "day">): number =>
   dateOf(g.day.clock.day).year;
+
+/** The colour of the hat someone wears at the Hat Parade, all day long, or undefined on another day or for others. */
+export function paradeHatColour(id: string, day: number): string | undefined {
+  if (festivalDayToday(day)?.id !== PARADE_FESTIVAL) return undefined;
+  const hat = (spots.paradeHats as Record<string, string>)[id];
+  return hat ? hatById(hat)?.color : undefined;
+}
 
 /** Where and when the player fell into this year's line: the minute and the tile they stood on. */
 export interface Joined {

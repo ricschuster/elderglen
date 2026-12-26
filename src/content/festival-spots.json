@@ -1,6 +1,30 @@
 {
   "_note": "Festival layouts (note 82): the 8 player start tiles, one standing tile per villager (the note 79 festival spot) and the per-festival extras. Tiles are map tiles on the festival's map. Placeholder numbers; every tile is a draft for the owner to check.",
   "hesterLeaves": "20:30",
+  "paradeHats": {
+    "cuthbert": "gilded-derby",
+    "fitch": "feathered-cap",
+    "wren": "tall-red-cap",
+    "pim": "buttercup-wreath",
+    "toby": "craftsmans-cap",
+    "hattie": "linen-bonnet",
+    "podge": "clay-cap",
+    "linnet": "seed-wreath",
+    "thistle": "wool-beret",
+    "odette": "tailored-pillbox",
+    "dorrie": "sun-bonnet",
+    "alder": "peaked-cap",
+    "tilda": "spotted-bow",
+    "rufus": "plaid-brim",
+    "bramwell": "wide-leather-hat",
+    "aurelle": "icewarden-cap",
+    "dunmar": "slate-cap",
+    "cordelia": "jesters-cap",
+    "barnaby": "harbour-cap",
+    "walter": "tall-brim",
+    "aldreth": "tailored-flatcap",
+    "hester": "hester-knit-cap"
+  },
   "festivals": {
     "hat-parade": {
       "map": "hearthwell",
@@ -469,8 +493,8 @@
       ],
       "spots": {
         "cuthbert": [78, 65],
-        "fitch": [66, 64],
-        "wren": [67, 64],
+        "fitch": [71, 70],
+        "wren": [75, 70],
         "pim": [77, 70],
         "toby": [69, 70],
         "odette": [69, 64],
@@ -491,8 +515,8 @@
         "bramwell": [65, 68],
         "aldreth": [64, 65],
         "korvi": [65, 65],
-        "marl": [65, 70],
-        "maren": [66, 70]
+        "marl": [80, 67],
+        "maren": [78, 67]
       },
       "looks": {
         "cuthbert": "left",
@@ -509,8 +533,10 @@
         "bramwell": "right",
         "aldreth": "right",
         "korvi": "right",
-        "marl": "right",
-        "maren": "left"
+        "marl": "left",
+        "maren": "right",
+        "fitch": "right",
+        "wren": "left"
       }
     },
     "midwinter-feast@hall": {
@@ -633,7 +659,7 @@
         "podge": [79, 70],
         "cordelia": [80, 72],
         "barnaby": [81, 72],
-        "hattie": [23, 60],
+        "hattie": [80, 61],
         "aurelle": [64, 75],
         "walter": [64, 76],
         "dunmar": [70, 71],
@@ -643,6 +669,7 @@
         "toby": [74, 75]
       },
       "looks": {
+        "hattie": "down",
         "cuthbert": "right",
         "aldreth": "left",
         "dorrie": "right",
@@ -682,7 +709,7 @@
         "toby": ["18:00", "20:00"]
       },
       "keepClear": [
-        [22, 60],
+        [78, 60],
         [66, 66],
         [67, 66],
         [70, 66],

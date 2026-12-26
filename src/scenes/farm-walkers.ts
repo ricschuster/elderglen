@@ -1,16 +1,17 @@
 import { deckLift } from "../core/decklift";
-import type Phaser from "phaser";
+import Phaser from "phaser";
 import walkerData from "../content/walkers.json";
 import { hallRestored } from "../core/bundles";
 import { isFestivalMap, festivalToday } from "../core/festivals";
 import { lanternOn } from "../core/feastexchange";
 import { CROWD_NEAR, stackOffsets, taggedIds } from "../core/labels";
 import { tileOf } from "../core/movement";
-import { paradeJoinedAt } from "../core/parade";
+import { paradeHatColour, paradeJoinedAt } from "../core/parade";
 import { spreadPresent, villagersOn, type Present } from "../core/townfolk";
 import { TILES_PER_MINUTE } from "../core/walkers";
 import { bodyFrame, type BodyDir } from "../core/body";
-import { PLAYER_ORIGIN_Y } from "./art-body";
+import { villagerLooks } from "../core/villager-look";
+import { hatCell, PLAYER_ORIGIN_Y } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { sortDepth, liftFigure } from "./depth";
 import { lyingDepth } from "./room-pieces-draw";
@@ -30,6 +31,10 @@ export interface VillagerSprite {
   tag: Phaser.GameObjects.Text;
   /** The soft ground shadow under the feet (note 125 step 3). */
   shadow?: FollowShadow;
+  /** The hat worn at the Hat Parade, drawn over the figure as the player's is. */
+  hat?: Phaser.GameObjects.Image;
+  /** The walk frame drawn last, which the hat follows. */
+  frame?: number;
   /** The tile a marcher is gliding to, so the glide starts once per tile. */
   goal?: string;
   /** Where the box was last frame, the facing last drawn and the time spent walking. */
@@ -59,7 +64,25 @@ function animate(s: VillagerSprite, v: Present, dt: number): void {
   else dir = v.facing ? (v.facing < 0 ? "left" : "right") : "down";
   s.dir = dir;
   s.walkMs = moving ? (s.walkMs ?? 0) + dt * 1000 : 0;
-  s.box.setFrame(bodyFrame(dir, moving, s.walkMs, false).name);
+  const f = bodyFrame(dir, moving, s.walkMs, false);
+  s.frame = f.frame;
+  s.box.setFrame(f.name);
+}
+
+const BODIES = new Map(villagerLooks().map((l) => [l.id, l.body]));
+
+/** Keep someone's hat on their head: the same cell, place and depth as the figure. */
+function followHat(id: string, s: VillagerSprite): void {
+  const body = BODIES.get(id);
+  if (!s.hat || !body) return;
+  const cell = hatCell(s.dir ?? "down", s.frame ?? 0, body);
+  if (s.hat.texture.key !== cell.key) s.hat.setTexture(cell.key);
+  s.hat
+    .setFlipX(cell.flip)
+    .setOrigin(0.5, s.box.originY)
+    .setPosition(s.box.x, s.box.y)
+    .setDepth(s.box.depth + 0.01)
+    .setVisible(s.box.visible && s.box.angle === 0);
 }
 
 /** Game minutes per real second (the clock runs 10 minutes per tick). */
@@ -173,6 +196,7 @@ export function syncVillagers(
       s.box.destroy();
       s.tag.destroy();
       s.shadow?.destroy();
+      s.hat?.destroy();
       farm.villagerSprites.delete(id);
       delete ws.lag[id];
       delete ws.waited[id];
@@ -193,9 +217,16 @@ export function syncVillagers(
         .setOrigin(0.5, 1)
         .setDepth(900);
       const shadow = new FollowShadow(farm, 10);
-      if (world) world.push(box, tag, shadow.image);
-      else farm.uiCamera.ignore([box, tag, shadow.image]);
-      s = { box, tag, shadow };
+      const colour = paradeHatColour(v.id, clock.day);
+      const hat = colour
+        ? farm.add
+            .image(0, 0, hatCell("down", 0, BODIES.get(v.id)!).key)
+            .setTint(Phaser.Display.Color.HexStringToColor(colour).color)
+        : undefined;
+      const drawn = [box, tag, shadow.image, ...(hat ? [hat] : [])];
+      if (world) world.push(...drawn);
+      else farm.uiCamera.ignore(drawn);
+      s = { box, tag, shadow, ...(hat ? { hat } : {}) };
       farm.villagerSprites.set(v.id, s);
     }
     if (ws.busy.has(v.id)) continue;
@@ -252,11 +283,12 @@ export function syncVillagers(
   }
   // The shadows follow the figures, whether they were placed, tweened or lying down.
   // On an arch bridge the figure is drawn up onto the deck (note 146 G14).
-  for (const s of farm.villagerSprites.values()) {
+  for (const [id, s] of farm.villagerSprites) {
     const standing = s.box.angle === 0;
     const lift = standing ? deckLift(farm.map, s.box.x, s.box.y) : 0;
     if (standing) liftFigure(s.box, PLAYER_ORIGIN_Y, lift);
     s.shadow?.place(s.box.x, s.box.y - lift, standing && s.box.visible);
+    followHat(id, s);
   }
   placeVillagerTags(farm);
 }
