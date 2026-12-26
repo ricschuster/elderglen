@@ -59,7 +59,7 @@ Valley will enjoy it.
 | A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain), M3 (Quarry), M4 (delta with the Beach), M5 (cove), M6 (Secret Woods) and M7 (the green and both mazes) built 2026-12-25 |
-| F1 | Woodland farm's buildings | |
+| F1 | Woodland farm: the real cottage, the cave's rock face, roads, trees in groups | built 2026-12-25 |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
 A reshaped map must also mind: villager walks (note 80), heart event stages, festival layers, forage regions, the wild pond and
@@ -552,3 +552,40 @@ An independent reviewer said ship after small fixes: Secret Woods 90, green 90, 
   and its water gives way to the sea in tongues, not along a line. Record: `scripts/maps/reshape-delta-3.mjs`.
 - **Left:** the strip of water under the fisher's hut; the ivy gully in the cove (x 45 to 46, y 9 to 14); in winter the trees past a map's
   north edge end in a straight line where the map's own snow begins; scenes on the farm's own maps still show no standing trees.
+
+### F1: the Woodland farm (2026-12-25)
+
+- **Found:** the barn, coop, greenhouse, silo, stable, cabins, bin and mailbox drew already. Still placeholder were the farmhouse, a
+  building left in the south east from before the hall and sawmill moved to Hearthwell (no door led anywhere), and the cave and the
+  Forest road, two black tiles at the top edge.
+- **The real cottage (Claude's decision):** the home looks the same on both farms and grows with its upgrades. It needs 11 by 4
+  closed tiles where the old house had 6 by 4, so 20 tiles closed, four of them soil, which came back at the field's edge. One
+  row behind the roof stays open; the Standard farm has two, but here the map ends.
+- **Stumps:** six large ones as before; (1, 1) is now at (2, 16) and (11, 3) at (25, 6).
+- **Old saves** (`src/core/relayoutfarm.ts`, called by `relayout.ts`; places in `src/content/relayout-farm.json`): `layoutRev` works on
+  farm maps now, saved as `farmLayoutRev`. A farm is not rebuilt. Only what stands on closed ground moves, to the nearest free
+  tile that can be walked to: chests, machines, placed pieces, sprinklers, trees, bushes, crops, grass, goods, coop, barn, stable,
+  greenhouse, cabins, ponds, the horse and the player. A crop with no soil left comes back as its seed, or as the crop if ripe.
+  The two stumps keep their state. Wild rocks, weeds and twigs there are gone. The Standard farm has no revision, so nothing runs.
+- **Cave:** the Standard farm's cliff pieces on the border row; the part above the map's edge is a picture of its own (`art-cliff.ts`).
+- **Map:** `scripts/maps/reshape-woodland-farm.mjs`. Roads to the Forest, the cave, Hearthwell and the Beach; the same 46 trees in
+  groups of oak, birch and pine (a new game only); bushes and ferns on tiles that blocked before. New road tiles are not on the
+  `paths` layer, so a tree may still be planted there.
+- **Review images:** `art-source/build/review/wild/f1-*.png`.
+- **Second round, 2026-12-25 (Claude's decisions, `scripts/maps/reshape-woodland-farm-2.mjs`, still map revision 2):**
+  - *Roads* are field earth, two tiles wide, as the tracks of the Standard farm and the Forest, so they take the same soft outline;
+    only the gates' own cells are the pale path. In winter snow covers them, as on the Standard farm. The lane between the fields
+    bends: 30 soil tiles became road and 30 came back in the holes of the south field (still 374), with grass verges that can be
+    tilled. A crop on such a tile moves to the nearest free soil in an old save.
+  - *The Beach road* leaves the lane and runs through the gap in the south field; the old way round by the south border is grass.
+  - *The Forest gate* is three wide, so it is walked through without Action.
+  - *The ancestors' shrine* stands in the south west glade, stone at (6, 24). Note 83 left Woodland out only because its map was a
+    stub. Without it the year 3 scene played but nothing showed the candles, no Diamond could be set and the daily ore was lost.
+  - *The festival sign* was a brick tile on the Standard farm, (74, 16), and nothing here, (36, 14); both draw the Forest's signpost.
+- **Review R7, 2026-12-26:** an independent reviewer said ship after two fixes, 80 percent (the doubt is room to farm). Done: the cave's
+  mouth moved from (36, 0) to (33, 0), out from under the clock (`reshape-woodland-farm-3.mjs`; an old save clears the step before
+  it), and a large stump goes on soil rather than back into the house when a packed farm has no other room. For the owner: the farm
+  has 374 soil tiles against the Standard farm's 3,513, as before this work. The pale gate cells stay, as on the Standard farm.
+- **Left:** no spouse's corner. The routes name the map `farm`, so on this farm a spouse is not seen from 6:30 to 7:30 (the yard) and,
+  on a fair evening, from 18:00 to about 21:30 (the corner), and the corner's props are missing. Rain, snow and winter evenings are
+  spent indoors and work.

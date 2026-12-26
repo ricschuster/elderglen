@@ -6,8 +6,8 @@ import type { TiledMapJson } from "./map";
  * its roof and in front of its base. Pure placement maths; the scene draws it.
  */
 
-/** The maps whose house collision is fitted to the cottage (the Standard farm). */
-export const COTTAGE_MAPS: readonly string[] = ["farm"];
+/** The maps whose house collision is fitted to the cottage: every farm map so far. */
+export const COTTAGE_MAPS: readonly string[] = ["farm", "farm-woodland"];
 
 /** The cottage sheet key for a season (`art/buildings/buildings-<season>.png`). */
 export const cottageKey = (season: string): string =>

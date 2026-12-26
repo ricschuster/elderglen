@@ -61,11 +61,19 @@ export const structuresPass: MapArtPass = {
     for (const cell of paintVillage(env)) skip.add(cell);
     for (const cell of paintFences(env)) skip.add(cell);
     for (const cell of paintWildCliffs(env, skip)) skip.add(cell);
+    for (const cell of sceneryCells(env)) skip.add(cell);
     if (skip.size === 0) stampPlaceholder(env, TILES_KEY, IDS);
     else stampRest(env, skip);
     paintBoundaries(env, cliff.size > 0);
   },
 };
+
+/** The cells a scenery piece stands on: its picture takes the placeholder tile's place (the festival sign). */
+const sceneryCells = (env: MapArtEnv): string[] =>
+  env.json.layers
+    .flatMap((l) => l.objects ?? [])
+    .filter((o) => (o.class ?? o.type) === "scenery")
+    .map((o) => `${Math.floor(o.x / env.ts)},${Math.floor(o.y / env.ts)}`);
 
 /** Stamp the old one picture tiles everywhere but the cells in `skip`. */
 function stampRest(env: MapArtEnv, skip: Set<string>): void {

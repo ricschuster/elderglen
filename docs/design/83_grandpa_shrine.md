@@ -216,9 +216,10 @@ dropped).
 
 Placeholders, owner to confirm:
 
-- **Tiles (Standard farm only):** stone at x 7, y 5, with stands at (5,4), (9,4),
+- **Tiles (Standard farm):** stone at x 7, y 5, with stands at (5,4), (9,4),
   (5,6) and (9,6), on the far north-west grass strip (rows 4 to 7), as `shrine` services in `farm.json`. No tree is drawn
-  yet, only a shadow. Woodland has no shrine (its map is a stub).
+  yet, only a shadow. On the Woodland farm the stone is at (6, 24)
+  and the stands two tiles to each side, a row above and a row below (2026-12-25, note 147 F1).
 - **Candle minimum:** the table says 1 candle at 0 to 3, decision 5 says 1 to 3. Built as 1 candle at 0 to 3.
 - **Point total:** the table's rows add to 21, its total says 20. Built as the rows (21 reachable).
 - **Friends:** counted from friendship hearts directly (8 hearts, non-children, 5 then 10), not the locked completion counter.
@@ -235,4 +236,4 @@ Real art, 2026-12-25 (note 146 G27): the pictures are `art-source/objects/shrine
 until the first scene, then stands bare; at four candles its cuts turn silver and the day's ore lies on its foot until taken. Lit
 candles flicker and light the night, radius 3 (placeholder).
 
-Not built: a drawn tree on the farm, real voices, the fishing treasure Diamond source, co-op's shared score (M4), Woodland.
+Not built: a drawn tree on the farm, real voices, the fishing treasure Diamond source, co-op's shared score (M4).

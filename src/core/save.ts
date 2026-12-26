@@ -50,7 +50,7 @@ import { Shrine, type ShrineSave } from "./shrine";
 import { ShippingBin, type BinLine, type BinSave } from "./shipping";
 import { maps } from "../content/maps";
 import { relayoutSave } from "./relayout";
-import { DEFAULT_FARM_TYPE, farmTypeById } from "./farmtypes";
+import { DEFAULT_FARM_TYPE, farmMapOf, farmTypeById } from "./farmtypes";
 import { DEFAULT_LOOK, parseLook, type PlayerLook } from "./look";
 import { ForageField, type ForageSave } from "./forage";
 import { ARTIFACT_AREAS, ArtifactSpots } from "./artifacts";
@@ -843,6 +843,10 @@ export function serialize(
       ? { buildOwners: { ...g.buildOwners } }
       : {}),
     ...(g.buildRule !== undefined ? { buildRule: g.buildRule } : {}),
+    // Only a farm map that was reshaped has one (`relayoutfarm.ts`).
+    ...(farmMapOf(g).layoutRev > 1
+      ? { farmLayoutRev: farmMapOf(g).layoutRev }
+      : {}),
     areas: Object.fromEntries(
       Object.entries(g.areas).map(([id, w]) => [
         id,
@@ -1508,7 +1512,12 @@ export function deserialize(text: string): GameState | undefined {
     .get(LOCAL_PLAYER)
     .combat.load(raw.combat, g.players.get(LOCAL_PLAYER).skills);
   // A save from before an area was reshaped (note 147): move what is owned.
-  relayoutSave(g, savedRevs(raw.areas));
+  relayoutSave(g, {
+    ...savedRevs(raw.areas),
+    ...(isCount(raw.farmLayoutRev)
+      ? { [farmTypeById(g.farmType).map]: raw.farmLayoutRev }
+      : {}),
+  });
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
   // A save already past the first upgrade gets its bedroom bed here, once (note 134).

@@ -61,7 +61,8 @@ describe("the cottage farmhouse (note 119 step 7)", () => {
     for (const t of [1, 2, 3])
       expect(cottageDraws({ ...base, houseTier: t })).toBe(true);
     expect(cottageDraws({ ...base, hasSheet: false })).toBe(false);
-    expect(cottageDraws({ ...base, mapId: "farm-woodland" })).toBe(false);
+    expect(cottageDraws({ ...base, mapId: "farm-woodland" })).toBe(true);
+    expect(cottageDraws({ ...base, mapId: "forest" })).toBe(false);
   });
 
   it("blocks the house below the two free rows behind its roof (note 146 G12)", () => {
