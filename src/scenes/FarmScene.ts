@@ -2956,6 +2956,7 @@ export class FarmScene extends Phaser.Scene {
           this.state,
           this.mapId,
           this.registry.get(STORY_VISIT) === true,
+          this.atSceneStart(),
         );
     // A story scene goes before a song or a tale that starts by itself (note 144).
     if (!s) {
@@ -2969,6 +2970,23 @@ export class FarmScene extends Phaser.Scene {
     this.registry.set(STORY_VISIT, true);
     this.open("heart-event", { id: s.id });
     return true;
+  }
+
+  /** Stand where a guide's scene left the player, if nothing of theirs is on the tile. */
+  standAt(t: { x: number; y: number }, facing: Facing): void {
+    if (this.tileBlockedNoHorse(t.x, t.y)) return;
+    const ts = this.map.tileSize;
+    this.pos = { x: (t.x + 0.5) * ts, y: (t.y + 1) * ts - 2 };
+    this.facing = facing;
+    this.render();
+  }
+
+  /** By the door a guide's scene begins at, so nobody is carried across the map (note 148). */
+  private atSceneStart(): boolean {
+    const door = this.map.entry(isFarmMap(this.mapId) ? "from_house" : "door");
+    if (!door) return false;
+    const at = tileOf(this.pos, PLAYER, this.map.tileSize);
+    return Math.max(Math.abs(at.x - door.x), Math.abs(at.y - door.y)) <= 2;
   }
 
   private ring: Phaser.GameObjects.Image | undefined;

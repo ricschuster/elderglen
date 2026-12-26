@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 12,
-  "nextobjectid": 300,
+  "nextobjectid": 306,
   "properties": [
     {
       "name": "placeholder",
@@ -4091,6 +4091,127 @@
             {
               "x": 32,
               "y": 16
+            }
+          ]
+        },
+        {
+          "id": 300,
+          "name": "gv_player",
+          "class": "mark",
+          "type": "mark",
+          "x": 432,
+          "y": 512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 301,
+          "name": "gv_cuthbert",
+          "class": "mark",
+          "type": "mark",
+          "x": 432,
+          "y": 288,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 302,
+          "name": "gv_view",
+          "class": "mark",
+          "type": "mark",
+          "x": 432,
+          "y": 400,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 303,
+          "name": "gv_out",
+          "class": "path",
+          "type": "path",
+          "x": 432,
+          "y": 512,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -96
+            }
+          ]
+        },
+        {
+          "id": 304,
+          "name": "gv_in",
+          "class": "path",
+          "type": "path",
+          "x": 432,
+          "y": 288,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 96
+            },
+            {
+              "x": -32,
+              "y": 96
+            },
+            {
+              "x": -32,
+              "y": 128
+            }
+          ]
+        },
+        {
+          "id": 305,
+          "name": "gv_off",
+          "class": "path",
+          "type": "path",
+          "x": 400,
+          "y": 416,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": -32
+            },
+            {
+              "x": 32,
+              "y": -32
+            },
+            {
+              "x": 32,
+              "y": -128
             }
           ]
         }

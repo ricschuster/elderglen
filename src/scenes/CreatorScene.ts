@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { respawnAreaForage } from "../core/areas";
 import { dateOf } from "../core/calendar";
+import { newGuides } from "../core/guides";
 import { FARM_TYPES } from "../core/farmtypes";
 import {
   BOOT_COLOURS,
@@ -549,6 +550,8 @@ export class CreatorScene extends Phaser.Scene {
     respawnAreaForage(state, Math.random);
     // Cuthbert's welcome is owed until it has been seen or skipped (note 148).
     state.story.arrival = true;
+    // And only a farm begun here is called on by the guides.
+    state.story.guides = newGuides();
     nightSave(state);
     this.registry.set(STATE_KEY, state);
     this.scene.start("intro");
