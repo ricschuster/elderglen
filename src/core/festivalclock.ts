@@ -95,6 +95,28 @@ export function inPlaceClockHeld(
   return inPlaceOn(g, mapId, hallRestored) && !paradeRunning(g);
 }
 
+/** The festival that is drawn after dark, and the minute its light is drawn at (note 82, note 147 R4). */
+const DUSK_FESTIVAL = "lamplight-evening";
+export const DUSK_DRAWN = 20 * 60 + 30;
+
+/**
+ * The minute the light of this map is drawn at: the clock's, but at Lamplight Evening never earlier than
+ * late dusk once the player is in, since the clock stands still from then on. Look only: every rule, the
+ * clock on screen included, reads the clock itself.
+ */
+export function drawnMinutes(
+  g: Pick<GameState, "day" | "festivalsJoined">,
+  mapId: string,
+  hallRestored = false,
+): number {
+  const { day, minutes } = g.day.clock;
+  return minutes < DUSK_DRAWN &&
+    festivalDayToday(day)?.id === DUSK_FESTIVAL &&
+    inPlaceOn(g, mapId, hallRestored)
+    ? DUSK_DRAWN
+    : minutes;
+}
+
 /**
  * Cuthbert starts the march. The clock goes to two o'clock (the march's own time, so every villager's path and the
  * join window work as before) and runs until the march is over. Returns Cuthbert's line, or a problem.

@@ -302,7 +302,14 @@ const DRIFT_TILES = 5;
 export function driftLantern(farm: FarmScene, down = false): void {
   const ts = farm.map.tileSize;
   const x = farm.pos.x + ts / 2;
-  const from = down ? farm.pos.y + 1.6 * ts : farm.pos.y;
+  // It is set down on the sea itself, which may begin a row or two below the player.
+  const here = tileOf(farm.pos, PLAYER, ts);
+  let wet = here.y + 1;
+  for (let n = 0; n < 3 && !farm.map.isWater(here.x, wet); n++) wet++;
+  const from = !down
+    ? farm.pos.y
+    : Math.max(farm.pos.y + 1.6 * ts, (wet + 0.8) * ts);
+  if (down) farm.driftUntil = farm.time.now + DRIFT_MS;
   const frame = (n: number) => sceneryKey("float-lantern-a", "summer", n % 4);
   const painted = down && farm.textures.exists(frame(0));
   const light = painted
