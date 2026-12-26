@@ -481,6 +481,7 @@ SCENERY = {
         # package A6a: the Forest's festivals
         "seedling-crate", "seed-baskets", "flower-tub", "rope-rail", "rope-rail-end", "sledge",
         "snow-lantern", "snow-lantern-lit", "ice-hole-a", "ice-hole-b", "ice-stool",
+        *[f"seed-packet-{f}" for f in range(8)],
         # package A6b: the green, the hedge maze and the Beach's lanterns
         "hay-seat", "eve-gourd", "eve-gourd-lit", "hedge-lantern", "hedge-lantern-lit", "hedge-sign",
         "lantern-basket", "lantern-basket-lit", "driftwood-bench",
@@ -541,7 +542,8 @@ SCENERY_ONLY = {"bluebells": ["spring"], "foxglove": ["spring", "summer", "fall"
                 "water-lilies-b": ["spring", "summer", "fall"], "kingcups": ["spring", "summer"]}
 # The festivals' own pieces are there in one season only.
 FAIR = ["seed-stall", "swap-table", "swap-table-b", "seed-sacks", "seedling-crate", "seedling-crates",
-        "seed-baskets", "flower-tub", "seedling-cart", "fair-board", "fair-arch"]
+        "seed-baskets", "flower-tub", "seedling-cart", "fair-board", "fair-arch",
+        *[f"seed-packet-{f}" for f in range(8)]]
 FROST = ["frost-counter", "prize-table", "rope-rail", "rope-rail-end", "brazier", "sledge",
          "wood-sledge", "fish-scale", "snow-lantern", "snow-lantern-lit", "snowman-a",
          "snowman-b", "ice-carving", "ice-hole-a", "ice-hole-b", "ice-stool", "brazier-lit-0",

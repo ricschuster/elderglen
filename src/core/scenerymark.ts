@@ -119,6 +119,6 @@ export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
     const radius = isSceneryName(m.art) ? SCENERY_LIGHTS[m.art] : undefined;
     return radius === undefined
       ? []
-      : [{ x: m.x, y: m.y, radius, onlyAtNight: true }];
+      : [{ x: m.x, y: m.y, radius, onlyAtNight: true, soft: true }];
   });
 }

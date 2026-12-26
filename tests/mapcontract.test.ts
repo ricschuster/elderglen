@@ -639,7 +639,7 @@ describe("fixed scenery (note 147 E2)", () => {
         { x: 3, y: 6, art: "camp-fire" },
         { x: 5, y: 6, art: "camp-fire-out" },
       ]),
-    ).toEqual([{ x: 3, y: 6, radius: 3, onlyAtNight: true }]);
+    ).toEqual([{ x: 3, y: 6, radius: 3, onlyAtNight: true, soft: true }]);
   });
 
   it("knows the lanterns' lit pictures", () => {

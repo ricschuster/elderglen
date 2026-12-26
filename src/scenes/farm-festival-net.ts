@@ -15,8 +15,8 @@ import {
   sendWorldIntent,
   type NetSession,
 } from "../net/session";
+import { clearHunt, drawPackets, huntClock } from "./hunt-packets";
 import type { FarmScene } from "./FarmScene";
-import { TEXT } from "./ui-kit";
 
 // The farm scene's part of festivals with several players (note 111): the gate (entering, the waiting line,
 // leaving together), the festival lines the host sends, and the hunt drawn from the host's view. Free of game
@@ -136,26 +136,10 @@ export function updateHuntView(farm: FarmScene): void {
   const f = festivalDayToday(farm.state.day.clock.day);
   const onMap = f && festivalLayout(f)?.map === farm.mapId;
   if (!view || view.done || !onMap) {
-    farm.huntGfx?.destroy();
-    farm.huntText?.destroy();
-    farm.huntGfx = farm.huntText = undefined;
+    clearHunt(farm);
     return;
   }
-  const ts = farm.map.tileSize;
-  if (!farm.huntGfx) {
-    farm.huntGfx = farm.add.graphics().setDepth(850);
-    farm.uiCamera.ignore(farm.huntGfx);
-    const { width } = farm.scale.gameSize;
-    farm.huntText = farm.add
-      .text(width / 2, 48, "", { ...TEXT.body, color: "#ffffff" })
-      .setOrigin(0.5, 0)
-      .setScrollFactor(0)
-      .setDepth(2000);
-    farm.cameras.main.ignore(farm.huntText);
-  }
-  farm.huntGfx.clear().fillStyle(0xf0d040, 1);
-  for (const t of view.packets)
-    farm.huntGfx.fillRect(t[0] * ts + 4, t[1] * ts + 4, ts - 8, ts - 8);
+  drawPackets(farm, view.packets);
   const mine = view.counts[farm.net!.localId] ?? 0;
-  farm.huntText?.setText(`Seed hunt: ${view.left}s  ${mine}/${view.target}`);
+  huntClock(farm, `Seed hunt: ${view.left}s  ${mine}/${view.target}`);
 }

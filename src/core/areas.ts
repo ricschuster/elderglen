@@ -5,6 +5,8 @@ import { litterKeepsWays } from "./treeways";
 import { ForageField, type Spot } from "./forage";
 import { ArtifactSpots, ARTIFACT_AREAS, rollAreaSpots } from "./artifacts";
 import { Farm } from "./farm";
+import { hallRestored } from "./bundles";
+import { festivalHolds } from "./festivalroutes";
 import { isFarmMap } from "./farmtypes";
 import type { Creature } from "./creatures";
 import { creatureSpawnsOf, placeMapCreatures } from "./mapcreatures";
@@ -276,8 +278,10 @@ export function respawnAreaForage(
   keepLoaded = false,
 ): void {
   const { season } = dateOf(g.day.clock.day);
+  // A festival's own ground is clear that day: its map leaves those spots out (note 82).
+  const holds = new Set(festivalHolds(g.day.clock.day, hallRestored(g.hall)));
   for (const [id, w] of Object.entries(g.areas)) {
-    const map = maps.get(id);
+    const map = maps.getWith(id, holds);
     if (!(keepLoaded && w.forage.loaded))
       w.forage.respawnArea(
         id,

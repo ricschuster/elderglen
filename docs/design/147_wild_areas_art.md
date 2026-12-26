@@ -313,4 +313,19 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **For the green, the hedge and the Beach:** put markers on the festival's layer and close their cells. `drawFestivalProps` paints no
   squares on a map that has scenery, so give every sight and stall its piece in one go. A service under a piece has no name tag.
 - **Review images:** `art-source/build/review/wild/w1-*.png`.
-- **Left:** the hunt's packets are still yellow squares.
+
+Second pass, the same day:
+
+- **People** stand in small groups that look at something: `looks` beside `spots` in `festival-spots.json` (tables in note 82).
+- **Name tags** in a crowd show within 2 tiles of the player only, at every festival (`CROWD_NEAR` in `src/core/labels.ts`).
+- **The hunt's packets** are the piece `seed-packet`, eight frames that rise and glint, drawn by `src/scenes/hunt-packets.ts` alone and
+  with other players.
+- **Light on snow:** a pool is added to the night's colour. At 17:00 that is still bright, so the sum passed full light: a white disc
+  with a hard edge. Scenery pools are `soft` now: `softPoolTint` in `src/core/clock.ts` adds only what is missing to a warm cream.
+- **Forage** spots follow the festival's layers in the morning too (`respawnAreaForage`), so none lies on the fair's ground.
+- **Ice cost:** entering the Forest on Frostday against winter 7, dev server: 3606 and 3081 ms against 3685 and 3077 for a first visit,
+  346 and 367 against 383 and 336 for a second. No difference.
+- **Play-through:** `scripts/playtest/forest-festivals.mjs` wins the hunt and lands a fish that counts at a hole.
+- **Left:** the lamps the player places make the same white disc on snow at dusk, the village included. They are approved (note 129), so
+  they are unchanged; the pair is `w1b-village-lamp-before-after.png`. An ice hole takes only a short tap of the cast, since it is the next
+  tile (the open cast distance question in note 82).

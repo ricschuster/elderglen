@@ -70,7 +70,8 @@ export function lightScenery(
     }
 }
 
-function drawPiece(
+/** One piece of scenery at a tile, moving if it has frames: its shadow, then its picture. */
+export function drawPiece(
   scene: Phaser.Scene,
   mark: SceneryMark,
   season: Season,
