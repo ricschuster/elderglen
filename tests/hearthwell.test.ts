@@ -539,13 +539,12 @@ describe("village trees (note 77 decision 6, note 147 W2)", () => {
   });
   it("leaves no open tile shut in", () => {
     const seen = town.reachable(town.entry("from_farm")!);
-    const before = [
-      [3, 16],
-      [97, 12],
-      [61, 105],
-    ] as const;
-    for (const [x, y] of before)
-      expect(seen.has(`${x},${y}`) || town.isBlocked(x, y)).toBe(true);
+    const shut: string[] = [];
+    for (let y = 0; y < town.height; y++)
+      for (let x = 0; x < town.width; x++)
+        if (!town.isBlocked(x, y) && !seen.has(`${x},${y}`))
+          shut.push(`${x},${y}`);
+    expect(shut).toEqual([]);
   });
 });
 
