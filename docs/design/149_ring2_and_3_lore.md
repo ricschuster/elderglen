@@ -56,20 +56,24 @@ voice in letters, never met (Stardew: the grandfather has died and is met throug
 
 - **She came back.** Her house was among the first to sail south, hundreds of years ago. She crossed back over the sea, so
   leaving is not final: a ship can return.
-- **Her partner is why she came.** The elf in Evenglade who knew her long ago (note 09, "The sea elf") is her partner, who
-  stayed behind when her house left. The token she sends and the keepsake that answers it pass between the two.
+- **Her kin is why she came.** The elf in Evenglade who knew her long ago (note 09, "The sea elf") is close kin, most simply
+  a sibling, who stayed behind when her house left. The two may also have shared a stewardship. The token she sends and the
+  keepsake that answers it pass between them.
+- **Kin, not a spouse,** because Thalwen is a marriage candidate in ring 1. Nobody is waiting for her in that way, so her
+  romance, wedding and married life stand as built.
 - **She is in no rush.** Elves feel time so differently that the last stretch to Evenglade can wait. Why she should go there
   has slipped out of reach. "Forgotten" is not quite the word: it is still there, she has only stopped looking at it.
 - **The valley called to her.** Something here seemed to call, and she followed it. What it was is open.
 - Ring 1 stays as it is: she still says only that something is left to do.
 
 _Considered:_ she came to fetch the elves of Evenglade and forgot (too careless); no link to the leaving (players would expect
-one); never explained (Stardew's Krobus, from memory, unchecked).
+one); never explained (Stardew's Krobus, from memory, unchecked); a partner in love, past or present (clashes with marrying the
+player).
 
 ## Open
 
-1. Thalwen: what "partner" means, since she is a marriage candidate in ring 1 (`villagers.json`, `spouse-voices.json`); what
-   in the valley called to her; whether she sails, stays or goes to Evenglade; who the partner is.
+1. Thalwen: what in the valley called to her; whether she sails, stays or goes to Evenglade; who her kin is (name, look,
+   nature).
 2. How a war in ring 3 fits the tone rules (no scares, Surt never seen).
 3. How Aldreth descends from the old rulers.
 4. Why Surt's name was in the hall's guest book at all.
