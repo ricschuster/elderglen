@@ -31,6 +31,8 @@ import { closeWhenDone, dispatch, followGuest } from "./guestlive";
 import type { Intent } from "../core/protocol";
 import { STATE_KEY } from "./state";
 import { Tooltip } from "./tooltip";
+import { hallMark } from "./hall-mark";
+import { hallLine, hallWants } from "../core/hallwants";
 import {
   button,
   COLOR,
@@ -61,6 +63,7 @@ interface Cell {
   icon: Phaser.GameObjects.Image;
   count: Phaser.GameObjects.Text;
   can: CanBar;
+  mark: Phaser.GameObjects.Image;
 }
 
 /**
@@ -301,7 +304,10 @@ export class ChestScene extends Phaser.Scene {
           return itemTip(
             id,
             base.startsWith("tool:") ? (tiers[base.slice(5)] ?? 0) : 0,
-            base === "tool:can" ? canWaterLine(this.state) : undefined,
+            base === "tool:can"
+              ? canWaterLine(this.state)
+              : hallLine(this.state, id),
+            this.state.day.clock.day,
           );
         },
         () => ({ w: 960, h: 540 }),
@@ -317,7 +323,8 @@ export class ChestScene extends Phaser.Scene {
           color: INK.ink,
         })
         .setOrigin(1, 1);
-      this.cells[side].push({ box, icon, count, can: new CanBar(this) });
+      const mark = hallMark(this, x, y, cell);
+      this.cells[side].push({ box, icon, count, can: new CanBar(this), mark });
     }
   }
 
@@ -393,6 +400,7 @@ export class ChestScene extends Phaser.Scene {
       if (!on) {
         c.icon.setVisible(false);
         c.count.setVisible(false);
+        c.mark.setVisible(false);
       }
     });
   }
@@ -699,6 +707,9 @@ export class ChestScene extends Phaser.Scene {
           c.icon.setTint(QUALITY_TINT[splitQuality(stack!.id).quality]);
         }
         c.count.setText(stack && stack.count > 1 ? String(stack.count) : "");
+        c.mark
+          .setPosition(x + 2, y + 2)
+          .setVisible(!!stack && hallWants(this.state, stack.id));
       });
     }
     this.splitLabel?.setLabel(this.splitting ? "Split: on" : "Split");

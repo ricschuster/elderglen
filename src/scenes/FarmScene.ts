@@ -13,7 +13,9 @@ import {
 } from "../core/animals";
 import { DEBUG_TOOLS } from "../core/debugtools";
 import {
+  actionWords,
   resolveAction,
+  type ActionContext,
   resolveUse,
   type ActionIntent,
   type UseContext,
@@ -146,6 +148,7 @@ import {
 import { FERRY_LINE, takeTreasure } from "../core/cove";
 import { isBomb } from "../core/bombs";
 import { cropOfSeed, itemById } from "../core/items";
+import { splitQuality } from "../core/quality";
 import { distanceShare, rodById, waterAhead } from "../core/fishing";
 import { MIXED_SEED } from "../core/weeds";
 import { reasonText } from "../core/tools";
@@ -310,7 +313,6 @@ import {
   type Vec,
 } from "../core/movement";
 import { aimAt } from "../core/aim";
-import { tileScreenRect } from "../core/tipanchor";
 import { createControls, type Controls } from "./controls";
 import { DEFAULT_SCHEME, schemeById, usesTap } from "../core/controlschemes";
 
@@ -385,7 +387,7 @@ import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { greenhouseHolds } from "../core/greenhouse";
 import { isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
-import { placedChestTip } from "../core/itemtip";
+import { initReading } from "./farm-prompt";
 import {
   iconKey,
   lightStillKey,
@@ -400,9 +402,17 @@ import {
   type PetActor,
   maybeStartArrival,
   petAction,
+  petFaced,
+  petTile,
   syncPet,
 } from "./farm-pet";
-import { animalAction, syncAnimals, type AnimalHerd } from "./farm-animals";
+import {
+  animalAction,
+  animalFaced,
+  animalTiles,
+  syncAnimals,
+  type AnimalHerd,
+} from "./farm-animals";
 import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
 import { GroundDrops } from "./drops";
 import { Hud } from "./hud";
@@ -1419,7 +1429,7 @@ export class FarmScene extends Phaser.Scene {
     )
       initTapDuration(this);
 
-    this.initWorldTips();
+    this.reading = initReading(this);
 
     this.cameras.main.fadeIn(FADE_MS);
     // The villager at the door asks about the cave, once a morning.
@@ -1607,6 +1617,7 @@ export class FarmScene extends Phaser.Scene {
     this.clampLabels();
     this.fadeLabels(delta);
     drawTracker(this);
+    this.reading(time);
     this.tickNews(delta);
     this.tickGoal(delta);
     this.flushBox();
@@ -2016,59 +2027,6 @@ export class FarmScene extends Phaser.Scene {
     return outdoorWorld(this.map, this.mapId);
   }
 
-  /**
-   * The tip over a placed chest: a mouse hover on desktop, a held finger on
-   * touch (about half a second, no travel). Shown in the HUD's tooltip.
-   */
-  private initWorldTips(): void {
-    // Only hide a tip this code showed: the HUD's slot tooltips are its own.
-    let shown = false;
-    const hideOwn = (): void => {
-      if (!shown) return;
-      shown = false;
-      this.hud.hideTip();
-    };
-    const tipAt = (p: Phaser.Input.Pointer): void => {
-      if (this.hud.covers(p.x, p.y) || this.leaving) return hideOwn();
-      const t = tileAtPointer(this, p);
-      const chest = this.state.chests.get(this.mapId, t.x, t.y);
-      if (chest) {
-        const cam = this.cameras.main;
-        shown = true;
-        this.hud.showTipOver(
-          placedChestTip(chest),
-          tileScreenRect(t.x, t.y, this.map.tileSize, cam.worldView, cam.zoom),
-        );
-      } else hideOwn();
-    };
-    let timer: Phaser.Time.TimerEvent | undefined;
-    let from = { x: 0, y: 0 };
-    const stop = (): void => {
-      timer?.remove();
-      timer = undefined;
-      hideOwn();
-    };
-    const onMove = (p: Phaser.Input.Pointer): void => {
-      if (!p.wasTouch) return tipAt(p);
-      if (Math.hypot(p.x - from.x, p.y - from.y) > 12) stop();
-    };
-    const onDown = (p: Phaser.Input.Pointer): void => {
-      if (!p.wasTouch) return;
-      from = { x: p.x, y: p.y };
-      timer?.remove();
-      timer = this.time.delayedCall(450, () => tipAt(p));
-    };
-    this.input.on("pointermove", onMove);
-    this.input.on("pointerdown", onDown);
-    this.input.on("pointerup", stop);
-    this.events.once("shutdown", () => {
-      timer?.remove();
-      this.input.off("pointermove", onMove);
-      this.input.off("pointerdown", onDown);
-      this.input.off("pointerup", stop);
-    });
-  }
-
   slingHeld(): boolean {
     const h = heldAt(this.state, this.selected);
     return (
@@ -2108,12 +2066,15 @@ export class FarmScene extends Phaser.Scene {
     this.gateDoors?.update(delta, me, (g) => this.gateShut(g.x, g.y), others);
   }
 
+  /** The tips and the action prompt, run each frame (`farm-prompt.ts`). */
+  private reading!: (now: number) => void;
+
   /** The villager Action last talked to, to settle a tie between two people beside the faced tile. */
   lastTalkedId: string | undefined;
 
-  /** Talk to a villager, or give them the held item (#599, note 61). Returns false if nobody is on or beside the faced tile. */
-  private meetVillager(tile: Vec): boolean {
-    const who = talkTarget(
+  /** The villager on, or beside, the faced tile. Changes nothing. */
+  private villagerFaced(tile: Vec) {
+    return talkTarget(
       this.villagers,
       tile,
       tileOf(this.pos, PLAYER, this.map.tileSize),
@@ -2121,6 +2082,11 @@ export class FarmScene extends Phaser.Scene {
       // A service on the faced tile wins over someone standing beside it.
       !!this.map.serviceAt(tile.x, tile.y),
     );
+  }
+
+  /** Talk to a villager, or give them the held item (#599, note 61). Returns false if nobody is on or beside the faced tile. */
+  private meetVillager(tile: Vec): boolean {
+    const who = this.villagerFaced(tile);
     if (!who) return false;
     this.lastTalkedId = who.id;
     this.walkers.hold(who.id, this.time.now);
@@ -2347,7 +2313,7 @@ export class FarmScene extends Phaser.Scene {
    * mouse mode the tile under the cursor (note 46). The pointer is read each
    * call, so the aim follows the camera as the farmer walks.
    */
-  private aimTile(): { x: number; y: number } {
+  aimTile(): { x: number; y: number } {
     const ts = this.map.tileSize;
     if (!this.mouseAim) return facingTile(this.pos, PLAYER, this.facing, ts);
     const p = this.input.activePointer;
@@ -3803,36 +3769,129 @@ export class FarmScene extends Phaser.Scene {
         this.net.sendIntent({ kind: "harvest", x: at.x, y: at.y });
       return;
     }
-    if (this.state.animals.mounted) return this.getOff();
+    this.actionChoice().run();
+  }
+
+  /**
+   * What the Action button does right now, outside a guest's game: the words for
+   * the prompt (note 148) and the rule itself. `action` runs it and the prompt
+   * reads it, so the two cannot disagree. Finding it changes nothing.
+   */
+  private actionChoice(): { words?: string; at?: Vec; run: () => void } {
+    const choice = (words: string | undefined, run: () => void, at?: Vec) => ({
+      ...(words ? { words } : {}),
+      ...(at ? { at } : {}),
+      run,
+    });
+    if (this.state.animals.mounted)
+      return choice("Get off", () => this.getOff());
     const front = this.aimTile();
     const spot = this.horseSpot();
-    if (spot && spot.x === front.x && spot.y === front.y) return this.getOn();
-    if (this.meetVillager(front)) return;
-    if (petAction(this, front)) return;
-    if (animalAction(this, front)) return;
+    if (spot && spot.x === front.x && spot.y === front.y)
+      return choice("Ride the horse", () => this.getOn());
+    const who = this.villagerFaced(front);
+    if (who)
+      return choice(
+        this.villagerWords(who.id),
+        () => {
+          this.meetVillager(front);
+        },
+        { x: who.x, y: who.y },
+      );
+    if (petFaced(this, front))
+      return choice(
+        `Pet ${this.state.pet.name}`,
+        () => {
+          petAction(this, front);
+        },
+        petTile(this),
+      );
+    const animal = animalFaced(this, front);
+    if (animal)
+      return choice(
+        `Pet ${animal.name}`,
+        () => {
+          animalAction(this, front);
+        },
+        animalTiles(this).find((t) => t.id === animal.id),
+      );
     // A guest's mailbox is theirs: the host reads only the farm's own (note 110).
     const post = this.map.serviceAt(front.x, front.y);
-    if (post?.kind === "mailbox" && cabinOwnerOfId(post.id) !== undefined) {
-      this.tell(this.mailboxLine(post.id));
-      return this.render();
-    }
-    if (onLaunchLine(this, front)) return launchLanternAt(this);
-    const flags = this.state.flags?.length ?? 0;
-    const intent = resolveAction(
-      this.state,
-      LOCAL_PLAYER,
-      {
-        ...this.useContext(),
-        ladderAt: (x, y) => {
-          const ladder = this.floorState?.ladder;
-          return !!ladder && ladder.x === x && ladder.y === y;
-        },
+    if (post?.kind === "mailbox" && cabinOwnerOfId(post.id) !== undefined)
+      return choice("Look at the mailbox", () => {
+        this.tell(this.mailboxLine(post.id));
+        this.render();
+      });
+    if (onLaunchLine(this, front))
+      return choice("Launch a lantern", () => launchLanternAt(this));
+    const ctx: ActionContext = {
+      ...this.useContext(),
+      ladderAt: (x, y) => {
+        const ladder = this.floorState?.ladder;
+        return !!ladder && ladder.x === x && ladder.y === y;
       },
-      heldAt(this.state, this.selected),
-      front,
+    };
+    const held = heldAt(this.state, this.selected);
+    return choice(
+      actionWords(this.state, LOCAL_PLAYER, ctx, held, front),
+      () => {
+        const flags = this.state.flags?.length ?? 0;
+        const intent = resolveAction(
+          this.state,
+          LOCAL_PLAYER,
+          ctx,
+          held,
+          front,
+        );
+        this.applyAction(intent, front);
+        if ((this.state.flags?.length ?? 0) > flags) this.wakeWaiting();
+      },
     );
-    this.applyAction(intent, front);
-    if ((this.state.flags?.length ?? 0) > flags) this.wakeWaiting();
+  }
+
+  /** "Talk to Hattie", or "Give parsnip to Hattie" when the held thing would be handed over. */
+  private villagerWords(id: string): string {
+    const name = shownNameOf(id) ?? "them";
+    const held = heldAt(this.state, this.selected);
+    const gives =
+      held.kind === "item" &&
+      this.state.friendship.met(id) &&
+      this.state.friendship.canGift(id, this.state.day.clock.day);
+    return gives
+      ? `Give ${(itemById(splitQuality(held.id).base)?.name ?? held.id).toLowerCase()} to ${name}`
+      : `Talk to ${name}`;
+  }
+
+  /**
+   * The words for the prompt over the thing the player stands at, and the tile it
+   * stands on. Undefined while nothing is to be said: a scene is on, the player
+   * lies or walks out, or a guest (whose Action has its own, smaller rules).
+   */
+  actionPrompt(): { words: string; tile: Vec; person?: boolean } | undefined {
+    if (
+      this.leaving ||
+      this.marching ||
+      this.petScene ||
+      this.lying ||
+      this.sitting ||
+      this.hunt ||
+      this.ice ||
+      isGuest()
+    )
+      return undefined;
+    const tile = this.aimTile();
+    const exit = this.exitAtAim();
+    if (exit) {
+      // An open way out is walked through; only a door wants the button.
+      return this.isWalkThrough(exit) ? undefined : { words: "Go in", tile };
+    }
+    if (this.inBed && this.net) return { words: "Get up", tile };
+    if (this.onBedHere()) return { words: "Go to bed", tile: this.hereTile() };
+    const { words, at } = this.actionChoice();
+    if (!words) return undefined;
+    const spot = at ?? tile;
+    const person = !!presentAt(this.villagers, spot.x, spot.y);
+    return { words, tile: spot, ...(person ? { person } : {}) };
   }
 
   /** Show what the Action rule decided: sounds, lines, screens and the scene-owned follow-ups. */

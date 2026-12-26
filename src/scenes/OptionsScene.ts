@@ -297,6 +297,18 @@ export class OptionsScene extends Phaser.Scene {
         })),
       },
       {
+        label: "Prompts",
+        detail: "what Action does, by the thing",
+        buttons: [true, false].map((on) => ({
+          toggle: true,
+          text: this.mark(s.prompts === on, on ? "On" : "Off"),
+          run: () => {
+            s.prompts = on;
+            this.refresh();
+          },
+        })),
+      },
+      {
         label: "Controls for this device",
         detail: PROFILE_NAMES[s.profile],
         buttons: [{ text: "Open", run: () => this.showPage("controls") }],

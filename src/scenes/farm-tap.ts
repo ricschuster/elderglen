@@ -3,6 +3,7 @@ import Phaser from "phaser";
 import { presentAt } from "../core/townfolk";
 import { findTool, heldAt } from "../core/toolbar";
 import { loreAt } from "../core/lore";
+import { worldTip } from "../core/croptip";
 import { itemById } from "../core/items";
 import { facingFrom, tileOf, type Vec } from "../core/movement";
 import { isLongPress } from "../core/tipanchor";
@@ -224,8 +225,8 @@ export function initTapInput(farm: FarmScene): void {
     if (!mine(p, over)) return;
     farm.tapDown = true;
     const t = tileAtPointer(farm, p);
-    if (p.wasTouch && farm.state.chests.get(farm.mapId, t.x, t.y)) {
-      // Wait: a held finger shows the chest tip, a quick tap opens it.
+    if (p.wasTouch && worldTip(farm.state, farm.map, farm.mapId, t.x, t.y)) {
+      // Wait: a held finger shows the tile's tip, a quick tap acts on it.
       pending = { p, at: farm.time.now, x: p.x, y: p.y };
       return;
     }
@@ -242,7 +243,7 @@ export function initTapInput(farm: FarmScene): void {
     { p: Phaser.Input.Pointer; at: number; x: number; y: number } | undefined;
   const onMove = (p: Phaser.Input.Pointer): void => {
     if (pending) {
-      // A drag off the chest is a move, not a press.
+      // A drag off the tile is a move, not a press.
       if (Math.hypot(p.x - pending.x, p.y - pending.y) > 12) settle(true);
       else return;
     }
@@ -280,6 +281,33 @@ export function tapHand(farm: FarmScene, tile: Vec): boolean {
     !!spot &&
     spot.x === tile.x &&
     spot.y === tile.y
+  );
+}
+
+/**
+ * True when a tap on the thing at this tile does what Action does, not what the
+ * held tool does: the prompt of a tap scheme must not promise otherwise.
+ */
+export function tapActs(farm: FarmScene, tile: Vec): boolean {
+  if (tapHand(farm, tile)) return true;
+  const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+  if (tile.x === here.x && tile.y === here.y) return true;
+  if (farm.map.exitAt(tile.x, tile.y)) return true;
+  const held = heldAt(farm.state, farm.selected);
+  const blocked = farm.walkBlocked(tile.x, tile.y);
+  if (!tapObject(farm, tile.x, tile.y) || !blocked) return false;
+  // A tree or rock takes its tool, and a held thing that fits there is used on it.
+  if (
+    (!farm.map.indoors && farm.state.trees.at(tile.x, tile.y)) ||
+    farm.store.fruitTrees.at(tile.x, tile.y) ||
+    farm.store.teaBushes.at(tile.x, tile.y) ||
+    farm.rocks()?.at(tile.x, tile.y)
+  )
+    return false;
+  const tapper = held.kind === "item" && isTapperItem(held.id);
+  return !(
+    tapUse(farm.state, farm.map, held, tile.x, tile.y) === "use" &&
+    (tapper || farm.map.isWater(tile.x, tile.y))
   );
 }
 

@@ -16,8 +16,10 @@ import { isBomb, placeBomb, type LitBomb } from "./bombs";
 import {
   collectMachine,
   handOnMachine,
+  jobDone,
   loadMachine,
   placeMachine,
+  type PlacedMachine,
 } from "./machines";
 import { isIndoorMachineMap } from "./placeables";
 import { machineById } from "./processing";
@@ -60,7 +62,8 @@ import {
 import { LIGHTNING_ROD, pickUpRod, placeRod, rodAt } from "./lightning";
 import type { FarmMap } from "./map";
 import { FACING_STEP, type Facing } from "./movement";
-import { pondCovering, pondUse, takeFish } from "./pond";
+import { pondCovering, pondStep, pondUse, takeFish } from "./pond";
+import type { PlacedItem } from "./placedstore";
 import { POT_ITEM, baitPot, collectPot, pickUpPot, placePot } from "./pots";
 import { rngOf } from "./rng";
 import type { PlayerId } from "./players";
@@ -91,11 +94,12 @@ import { DYE_POTS_SERVICE, SEWING_SERVICE, tailoringLine } from "./tailoring";
 import { traderProblem } from "./trader";
 import { standInLine } from "./labels";
 import { itemById } from "./items";
-import { boardChalk, trailAction } from "./ending";
+import { atTrail, boardChalk, trailAction } from "./ending";
 import { inscriptionAt, inscriptionLine, isPageShelf } from "./lore";
 import { DOORSTOP, doorstopAt } from "./storyscenes";
 import { packWaiting, takePack } from "./lightning";
-import { NOTHING_TO_ACT_ON, act } from "./tools";
+import { NOTHING_TO_ACT_ON, act, actWords } from "./tools";
+import { caveDehydratorDone } from "./cave";
 
 /**
  * Rules for what the Use button does, free of Phaser (note 106). Each function
@@ -408,104 +412,408 @@ export function resolveAction(
   held: Held,
   aim: { x: number; y: number },
 ): ActionIntent {
-  return asPlayer(g, by, () => actOn(g, ctx, held, aim.x, aim.y));
+  return asPlayer(g, by, () => actionTarget(g, ctx, held, aim.x, aim.y).run());
+}
+
+/** The mine's lever: tomorrow's mine turns dangerous or calm. */
+function pullLever(g: GameState): ActionIntent {
+  const on = g.mines.flipDangerous();
+  return {
+    kind: "message",
+    cue: "mine.stairs",
+    text:
+      on === undefined
+        ? "The lever will not move yet."
+        : on
+          ? "From tomorrow, the mine is dangerous: harder, with richer rewards."
+          : "From tomorrow, the mine is calm.",
+  };
 }
 
 function serviceAction(
   g: GameState,
   ctx: ActionContext,
   service: Service,
-): ActionIntent | undefined {
+): (() => ActionIntent) | undefined {
   const { kind } = service;
-  if (kind === CART_KIND) return { kind: "ride-cart", id: service.id };
+  if (kind === CART_KIND) return () => ({ kind: "ride-cart", id: service.id });
   if (kind === "market-stall" && stallOf(service.id))
-    return open("market", { stall: stallOf(service.id) });
+    return () => open("market", { stall: stallOf(service.id) });
   if (kind === SEWING_SERVICE || kind === DYE_POTS_SERVICE) {
     const line = tailoringLine(g);
-    if (line) return say(line);
-    return open("tailor", { mode: kind === SEWING_SERVICE ? "sew" : "dye" });
+    if (line) return () => say(line);
+    return () =>
+      open("tailor", { mode: kind === SEWING_SERVICE ? "sew" : "dye" });
   }
   if (kind === "herb-stall")
-    return gated(herbStallProblem(g), "shop", { stock: "herb" });
+    return () => gated(herbStallProblem(g), "shop", { stock: "herb" });
   // The backpack on show in the store (note 146 G10): the only place a bigger one is sold.
   if (kind === PACK_STAND)
-    return nextBackpack(g.inventory)
-      ? open("packoffer")
-      : say(PACK_STAND_EMPTY);
+    return () =>
+      nextBackpack(g.inventory) ? open("packoffer") : say(PACK_STAND_EMPTY);
   const corner = furnStandStock(kind);
-  if (corner) return open("shop", { stock: corner });
-  if (kind === "fisher-shop") return open("shop", { stock: "fisher" });
-  if (kind === "pin-stall") return open("shop", { stock: "pin" });
-  if (kind === PIER_KEEPER_KIND) return { kind: "pier-keeper" };
-  if (kind === PIER_FLOAT_KIND) return { kind: "pier-float" };
-  if (kind === "keeper") return open("keeper");
+  if (corner) return () => open("shop", { stock: corner });
+  if (kind === "fisher-shop") return () => open("shop", { stock: "fisher" });
+  if (kind === "pin-stall") return () => open("shop", { stock: "pin" });
+  if (kind === PIER_KEEPER_KIND) return () => ({ kind: "pier-keeper" });
+  if (kind === PIER_FLOAT_KIND) return () => ({ kind: "pier-float" });
+  if (kind === "keeper") return () => open("keeper");
   // Rosmarin's counter sells the beach ring once the stew is brought (note 113).
-  if (kind === "hermit" && ringOffered(g)) return open("ring");
+  if (kind === "hermit" && ringOffered(g)) return () => open("ring");
   if (kind === "hermit")
-    return hermitStock(g).length > 0
-      ? open("shop", { stock: "hermit" })
-      : say(HERMIT_LINE);
-  if (kind === SPIRIT_STATUE) return say(giveToSpirit(g));
-  if (kind === SHRINE_SERVICE) return { kind: "shrine" };
-  if (kind === "camp") return say(CAMP_LINE);
-  if (kind === "tide-bridge") return { kind: "mend-bridge" };
-  if (kind === "quarry-bridge") return say(QUARRY_BRIDGE_LINE);
+    return () =>
+      hermitStock(g).length > 0
+        ? open("shop", { stock: "hermit" })
+        : say(HERMIT_LINE);
+  if (kind === SPIRIT_STATUE) return () => say(giveToSpirit(g));
+  if (kind === SHRINE_SERVICE) return () => ({ kind: "shrine" });
+  if (kind === "camp") return () => say(CAMP_LINE);
+  if (kind === "tide-bridge") return () => ({ kind: "mend-bridge" });
+  if (kind === "quarry-bridge") return () => say(QUARRY_BRIDGE_LINE);
   if (kind === "board-news") {
     const news = roadNews(g.day.clock.day, g.tomorrow);
     const chalk = boardChalk(g);
     // With her chalk line under it the board's text is too long for one message row.
-    return chalk
-      ? open("dialogue", { name: "", text: `${news} ${chalk}` })
-      : say(news);
+    return () =>
+      chalk
+        ? open("dialogue", { name: "", text: `${news} ${chalk}` })
+        : say(news);
   }
-  if (kind === "weather-glass") return open("glass");
+  if (kind === "weather-glass") return () => open("glass");
   if (kind === "rain-seller")
-    return gated(sellerProblem(g), "shop", { stock: "rain" });
+    return () => gated(sellerProblem(g), "shop", { stock: "rain" });
   if (kind === "trader")
-    return gated(traderProblem(g.day.clock.day, g.day.clock.minutes), "shop", {
-      stock: "trader",
-    });
-  if (kind === "counter-library") return open("gallery");
+    return () =>
+      gated(traderProblem(g.day.clock.day, g.day.clock.minutes), "shop", {
+        stock: "trader",
+      });
+  if (kind === "counter-library") return () => open("gallery");
   const line = standInLine(kind);
-  if (line) return say(line);
-  if (kind === COVE_TREASURE) return { kind: "treasure" };
-  if (kind === "stonekeeper") return { kind: "stonekeeper" };
-  if (kind === "festival") return { kind: "festival" };
-  if (kind === "camp-chest" && ctx.floor !== undefined)
-    return { kind: "camp-chest", floor: ctx.floor };
-  if (kind === LEVER_KIND && ctx.floor !== undefined) {
-    const on = g.mines.flipDangerous();
-    return {
-      kind: "message",
-      cue: "mine.stairs",
-      text:
-        on === undefined
-          ? "The lever will not move yet."
-          : on
-            ? "From tomorrow, the mine is dangerous: harder, with richer rewards."
-            : "From tomorrow, the mine is calm.",
-    };
+  if (line) return () => say(line);
+  if (kind === COVE_TREASURE) return () => ({ kind: "treasure" });
+  if (kind === "stonekeeper") return () => ({ kind: "stonekeeper" });
+  if (kind === "festival") return () => ({ kind: "festival" });
+  if (kind === "camp-chest" && ctx.floor !== undefined) {
+    const floor = ctx.floor;
+    return () => ({ kind: "camp-chest", floor });
   }
-  if (kind === "ore-bin") return open("bin", { oreOnly: true });
-  if (kind === "trainer") return open("trainer");
-  if (kind === "wall-list") return open("walllist");
-  if (kind === "lost-found") return open("lostfound");
+  if (kind === LEVER_KIND && ctx.floor !== undefined) return () => pullLever(g);
+  if (kind === "ore-bin") return () => open("bin", { oreOnly: true });
+  if (kind === "trainer") return () => open("trainer");
+  if (kind === "wall-list") return () => open("walllist");
+  if (kind === "lost-found") return () => open("lostfound");
   if (kind === "dummy")
-    return say("The training dummy. Hold a weapon and swing at it.");
-  if (kind === "stairs") return { kind: "stairs" };
+    return () => say("The training dummy. Hold a weapon and swing at it.");
+  if (kind === "stairs") return () => ({ kind: "stairs" });
   if (
     isFestivalMap(ctx.mapId) ||
     kind === "cake-table" ||
     (kind === "festival-counter" && festivalDayToday(g.day.clock.day))
   )
-    return { kind: "festival-action", service };
-  if (ctx.mapId === CAVE_MAP) return { kind: "cave", service: kind };
+    return () => ({ kind: "festival-action", service });
+  if (ctx.mapId === CAVE_MAP) return () => ({ kind: "cave", service: kind });
   if (kind === "furnace")
-    return g.furnace.gifted ? open("furnace") : say("Nothing is here yet.");
+    return () =>
+      g.furnace.gifted ? open("furnace") : say("Nothing is here yet.");
   return undefined;
 }
 
-function actOn(
+/**
+ * What the Action button would do on a tile: the words for the prompt (note 148)
+ * and the rule that does it. One chain decides both, so the prompt cannot lie.
+ * Finding the target changes nothing; only `run` does.
+ */
+export interface ActionTarget {
+  /** Undefined where nothing is worth saying (nothing there, or only eating). */
+  words?: string;
+  run: () => ActionIntent;
+}
+
+const target = (
+  words: string | undefined,
+  run: () => ActionIntent,
+): ActionTarget => ({ ...(words ? { words } : {}), run });
+
+/** What a tile's Action is called, as player `by`. Undefined when it would do nothing. */
+export function actionWords(
+  g: GameState,
+  by: PlayerId,
+  ctx: ActionContext,
+  held: Held,
+  aim: { x: number; y: number },
+): string | undefined {
+  return asPlayer(g, by, () => actionTarget(g, ctx, held, aim.x, aim.y).words);
+}
+
+const lower = (id: string) => (itemById(id)?.name ?? id).toLowerCase();
+
+/** A counter or a fixture by its kind; anything not listed is "Look". */
+function serviceWords(
+  g: GameState,
+  ctx: ActionContext,
+  service: Service,
+  x: number,
+  y: number,
+): string {
+  const { kind } = service;
+  if (kind === "mushroom-box") {
+    const box = g.cave.boxes[Number(service.id.split("-")[1]) - 1];
+    return box?.ready ? "Pick mushrooms" : "Look at the box";
+  }
+  if (kind === "cave-dehydrator")
+    return caveDehydratorDone(g) ? "Take dried goods" : "Use the dehydrator";
+  if (ctx.mapId === CAVE_MAP && g.cave.fruitAt(x, y)) return "Pick fruit";
+  return SERVICE_WORDS[kind] ?? (furnStandStock(kind) ? "Shop" : "Look");
+}
+
+const SERVICE_WORDS: Record<string, string> = {
+  [CART_KIND]: "Take the cart",
+  "market-stall": "Shop",
+  shop: "Shop",
+  [SEWING_SERVICE]: "Sew",
+  [DYE_POTS_SERVICE]: "Dye clothes",
+  "herb-stall": "Shop",
+  "fisher-shop": "Shop",
+  "pin-stall": "Shop",
+  "rain-seller": "Shop",
+  trader: "Shop",
+  hermit: "Talk to the hermit",
+  [PACK_STAND]: "Look at the backpack",
+  [SPIRIT_STATUE]: "Touch the statue",
+  [SHRINE_SERVICE]: "Look at the shrine",
+  "board-news": "Read the board",
+  requests: "Read the requests",
+  orders: "Read the orders",
+  ledger: "Read the ledger",
+  "weather-glass": "Read the glass",
+  "counter-library": "Visit the library",
+  [LEVER_KIND]: "Pull the lever",
+  bin: "Open the shipping bin",
+  "ore-bin": "Ship ore",
+  mailbox: "Read the mail",
+  hall: "Look at the shelf",
+  smith: "See the smith",
+  smithy: "Use the smithy",
+  carpenter: "See the carpenter",
+  cooking: "Cook",
+  furnace: "Use the furnace",
+  lift: "Use the lift",
+  stairs: "Take the stairs",
+  [COVE_TREASURE]: "Open the chest",
+  "camp-chest": "Open the camp chest",
+  "hedge-chest": "Open the chest",
+  festival: "Join the festival",
+};
+
+/** A cave tile with no service: only a bat fruit is worth a word. */
+const caveFloorWords = (g: GameState, x: number, y: number) =>
+  g.cave.fruitAt(x, y) ? "Pick fruit" : undefined;
+
+/** The pond's own rule in words. */
+function pondWords(pond: PlacedItem, held: string | undefined): string {
+  const step = pondStep(pond, held);
+  if (step === "quest") return `Give ${lower(held!)} to the pond`;
+  if (step === "fish") return `Put ${lower(held!)} in the pond`;
+  return step === "product" ? "Empty the pond" : "Look at the pond";
+}
+
+function actionTarget(
+  g: GameState,
+  ctx: ActionContext,
+  held: Held,
+  x: number,
+  y: number,
+): ActionTarget {
+  const { map, mapId } = ctx;
+  // Aldreth's note trail (note 113).
+  if (atTrail(g, mapId, x, y))
+    return target("Look", () => {
+      const trail = trailAction(g, mapId, x, y, held)!;
+      return trail.kind === "note"
+        ? open("mailbox", { read: trail.id })
+        : open("dialogue", { name: "", text: trail.text });
+    });
+  // The carved stones and the library's page shelf (note 144).
+  const carving = inscriptionAt(mapId, x, y);
+  if (carving)
+    return target("Read the carving", () =>
+      open("dialogue", { name: "Carving", text: inscriptionLine(carving) }),
+    );
+  if (isPageShelf(mapId, x, y))
+    return target("Read the pages", () => open("lore", {}));
+  if (doorstopAt(g, mapId, x, y))
+    return target("Look", () =>
+      open("dialogue", { name: DOORSTOP.name, text: DOORSTOP.text }),
+    );
+  const service = map.serviceAt(x, y);
+  const shut = service ? counterShutLine(g, mapId, service.kind) : "";
+  if (shut) return target("Try the counter", () => say(shut));
+  if (service) {
+    const visit = () => {
+      const sid = counterShopId(mapId, service.kind);
+      if (sid) g.guide.visitShop(sid);
+    };
+    const done = serviceAction(g, ctx, service);
+    if (done)
+      return target(serviceWords(g, ctx, service, x, y), () => {
+        visit();
+        return done();
+      });
+    if (ctx.ladderAt(x, y))
+      return target("Climb down", () => (visit(), { kind: "descend" }));
+    return target(serviceWords(g, ctx, service, x, y), () => {
+      visit();
+      return open(
+        service.kind,
+        service.kind === "hall" ? { room: service.id } : undefined,
+      );
+    });
+  }
+  if (mapId === CAVE_MAP)
+    return target(caveFloorWords(g, x, y), () => ({ kind: "cave" }));
+  if (ctx.ladderAt(x, y))
+    return target("Climb down", () => ({ kind: "descend" }));
+  const fire = fireTarget(g, mapId, x, y);
+  if (fire) return fire;
+  const indoor = g.indoorMachines.get(x, y, mapId);
+  if (indoor)
+    return target(machineWords(g, indoor), () =>
+      reported(collectMachine(g, x, y, undefined, mapId)),
+    );
+  const cask = g.casks.at(x, y, mapId) ? g.casks.get(x, y, mapId) : undefined;
+  if (cask)
+    // Action reads a cask and takes a gold good out. Taking one out early is
+    // the axe or pickaxe's job, so a stray press never resets the ageing.
+    return target(
+      cask.job && caskDone(g, cask)
+        ? `Take ${lower(cask.job.item)}`
+        : "Check the cask",
+      () => {
+        if (!cask.job) return reported({ ok: false, reason: "cask empty" });
+        if (!caskDone(g, cask)) return note(caskStatus(g, x, y, mapId));
+        return reported(collectCask(g, x, y, mapId));
+      },
+    );
+  if (isFarmMap(mapId) && packWaiting(g, x, y))
+    return target("Take the battery pack", () => reported(takePack(g, x, y)));
+  const pot = g.pots.get(mapId, x, y);
+  if (pot)
+    return target(pot.catch ? "Empty the pot" : "Check the pot", () =>
+      reported(collectPot(g, mapId, x, y, rngOf(g))),
+    );
+  if (g.chests.at(mapId, x, y))
+    return target("Open the chest", () =>
+      open("chest", { mapId, x, y }, "chest.open"),
+    );
+  if (isHouseMap(mapId)) {
+    const piece = g.furniture.at(mapId, x, y);
+    if (furnitureById(piece)?.station === "workbench")
+      return target("Use the workbench", () =>
+        open("crafting", { bench: { mapId, x, y } }),
+      );
+    if (furnitureById(piece)?.catalogueBook)
+      return target("Read the catalogue", () =>
+        open("catalogue", { style: catalogueStyleOf(piece) ?? "brimmer" }),
+      );
+    if (isHearth(piece))
+      return target(
+        g.furniture.pieceAt(mapId, x, y)?.lit
+          ? "Put out the hearth"
+          : "Light the hearth",
+        () => {
+          toggleHearth(g, mapId, x, y);
+          return note(
+            g.furniture.pieceAt(mapId, x, y)?.lit
+              ? "You light the hearth."
+              : "You put out the hearth.",
+          );
+        },
+      );
+    const seat = seatAt(g, mapId, x, y);
+    if (seat) return target("Sit", () => ({ kind: "sit", ...seat }));
+    const table = g.furniture.pieceAt(mapId, x, y);
+    const lift = (): ActionTarget =>
+      target(`Pick up ${lower(piece!)}`, () =>
+        reported(pickUpBedChecked(g, mapId, x, y)),
+      );
+    if (furnitureById(piece)?.kind === "table" && table) {
+      if (table.item)
+        return target(`Take ${lower(table.item)}`, () =>
+          reported(takeFromTable(g, mapId, x, y)),
+        );
+      if (held.kind === "item" && !furnitureById(held.id))
+        return target(`Put ${lower(held.id)} down`, () => {
+          const put = putOnTable(g, mapId, x, y, held.id);
+          return put.ok || put.reason !== "that cannot go on a table"
+            ? reported(put)
+            : reported(pickUpBedChecked(g, mapId, x, y));
+        });
+    }
+    if (piece) return lift();
+  }
+  // The animal gate of the coop or barn: Action on its tiles opens or shuts it (note 140 ruling 4).
+  const gate = isFarmMap(mapId) ? gateAt(g, mapId, x, y) : undefined;
+  if (gate)
+    return target(
+      `${g.animals.gates[gate] ? "Shut" : "Open"} the ${gate} gate`,
+      () => {
+        toggleGate(g, gate);
+        return {
+          kind: "message",
+          text: gateLine(g, gate),
+          kindOfLine: "news",
+          cue: g.animals.gates[gate] ? "door.open" : "door.close",
+        };
+      },
+    );
+  const pond = isFarmMap(mapId) ? pondCovering(g, x, y) : undefined;
+  if (pond) {
+    const item = held.kind === "item" ? held.id : undefined;
+    return target(pondWords(pond, item), () => {
+      const r = pondUse(g, pond, item);
+      // Nothing to put in, take or give: the pond menu shows how it stands.
+      return r.ok && r.item === undefined
+        ? open("pond", { x: pond.x, y: pond.y })
+        : reported(r);
+    });
+  }
+  const words = actWords(g, map, x, y);
+  return target(
+    words ??
+      (ringAt(g, mapId, x, y) && !g.farm.plotAt(x, y)?.crop
+        ? "Step into the ring"
+        : undefined),
+    () => harvestOrEat(g, ctx, held, x, y),
+  );
+}
+
+/** A campfire or brazier under the tile (note 129). */
+function fireTarget(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): ActionTarget | undefined {
+  const fire = lightAt(g, mapId, x, y);
+  if (!fire || !isHandLit(fire.id)) return undefined;
+  return target(
+    fire.state?.lit === true ? "Put out the fire" : "Light the fire",
+    () => {
+      toggleFire(g, mapId, x, y);
+      const on = lightAt(g, mapId, x, y)?.state?.lit === true;
+      return note(fireLine(fire.id, on));
+    },
+  );
+}
+
+function machineWords(g: GameState, m: PlacedMachine): string {
+  return m.job && jobDone(g, m)
+    ? `Take ${lower(m.job.output)}`
+    : `Check the ${lower(m.id)}`;
+}
+
+/** The last link: shake, pick or harvest, else the fairy ring, else eat the held food. */
+function harvestOrEat(
   g: GameState,
   ctx: ActionContext,
   held: Held,
@@ -513,103 +821,6 @@ function actOn(
   y: number,
 ): ActionIntent {
   const { map, mapId } = ctx;
-  // Aldreth's note trail (note 113).
-  const trail = trailAction(g, mapId, x, y, held);
-  if (trail)
-    return trail.kind === "note"
-      ? open("mailbox", { read: trail.id })
-      : open("dialogue", { name: "", text: trail.text });
-  // The carved stones and the library's page shelf (note 144).
-  const carving = inscriptionAt(mapId, x, y);
-  if (carving)
-    return open("dialogue", {
-      name: "Carving",
-      text: inscriptionLine(carving),
-    });
-  if (isPageShelf(mapId, x, y)) return open("lore", {});
-  if (doorstopAt(g, mapId, x, y))
-    return open("dialogue", { name: DOORSTOP.name, text: DOORSTOP.text });
-  const service = map.serviceAt(x, y);
-  const shut = service ? counterShutLine(g, mapId, service.kind) : "";
-  if (shut) return say(shut);
-  if (service) {
-    const sid = counterShopId(mapId, service.kind);
-    if (sid) g.guide.visitShop(sid);
-    const done = serviceAction(g, ctx, service);
-    if (done) return done;
-  } else if (mapId === CAVE_MAP) return { kind: "cave" };
-  if (ctx.ladderAt(x, y)) return { kind: "descend" };
-  // Action lights a campfire or brazier, or puts it out (note 129, ruling 6); Use still lifts it.
-  const fire = lightAt(g, mapId, x, y);
-  if (!service && isHandLit(fire?.id) && toggleFire(g, mapId, x, y).ok) {
-    const on = lightAt(g, mapId, x, y)?.state?.lit === true;
-    return note(fireLine(fire!.id, on));
-  }
-  if (service)
-    return open(
-      service.kind,
-      service.kind === "hall" ? { room: service.id } : undefined,
-    );
-  if (g.indoorMachines.get(x, y, mapId))
-    return reported(collectMachine(g, x, y, undefined, mapId));
-  if (g.casks.at(x, y, mapId)) {
-    // Action reads a cask and takes a gold good out. Taking one out early is
-    // the axe or pickaxe's job, so a stray press never resets the ageing.
-    const cask = g.casks.get(x, y, mapId)!;
-    if (!cask.job) return reported({ ok: false, reason: "cask empty" });
-    if (!caskDone(g, cask)) return note(caskStatus(g, x, y, mapId));
-    return reported(collectCask(g, x, y, mapId));
-  }
-  if (isFarmMap(mapId) && packWaiting(g, x, y))
-    return reported(takePack(g, x, y));
-  if (g.pots.get(mapId, x, y))
-    return reported(collectPot(g, mapId, x, y, rngOf(g)));
-  if (g.chests.at(mapId, x, y))
-    return open("chest", { mapId, x, y }, "chest.open");
-  if (isHouseMap(mapId)) {
-    const piece = g.furniture.at(mapId, x, y);
-    if (furnitureById(piece)?.station === "workbench")
-      return open("crafting", { bench: { mapId, x, y } });
-    if (furnitureById(piece)?.catalogueBook)
-      return open("catalogue", {
-        style: catalogueStyleOf(piece) ?? "brimmer",
-      });
-    if (isHearth(piece) && toggleHearth(g, mapId, x, y).ok)
-      return note(
-        g.furniture.pieceAt(mapId, x, y)?.lit
-          ? "You light the hearth."
-          : "You put out the hearth.",
-      );
-    const seat = seatAt(g, mapId, x, y);
-    if (seat) return { kind: "sit", ...seat };
-    const table = g.furniture.pieceAt(mapId, x, y);
-    if (furnitureById(piece)?.kind === "table" && table) {
-      if (table.item) return reported(takeFromTable(g, mapId, x, y));
-      if (held.kind === "item" && !furnitureById(held.id)) {
-        const put = putOnTable(g, mapId, x, y, held.id);
-        if (put.ok || put.reason !== "that cannot go on a table")
-          return reported(put);
-      }
-    }
-    if (piece) return reported(pickUpBedChecked(g, mapId, x, y));
-  }
-  // The animal gate of the coop or barn: Action on its tiles opens or shuts it (note 140 ruling 4).
-  const gate = isFarmMap(mapId) ? gateAt(g, mapId, x, y) : undefined;
-  if (gate && toggleGate(g, gate) !== undefined)
-    return {
-      kind: "message",
-      text: gateLine(g, gate),
-      kindOfLine: "news",
-      cue: g.animals.gates[gate] ? "door.open" : "door.close",
-    };
-  const pond = isFarmMap(mapId) ? pondCovering(g, x, y) : undefined;
-  if (pond) {
-    const r = pondUse(g, pond, held.kind === "item" ? held.id : undefined);
-    // Nothing to put in, take or give: the pond menu shows how it stands.
-    if (r.ok && r.item === undefined)
-      return open("pond", { x: pond.x, y: pond.y });
-    return reported(r);
-  }
   const cropHere = !!g.farm.plotAt(x, y)?.crop;
   const result = act(g, map, x, y);
   // Anything standing on the ring's tile has had its Action above: the ring takes only what is left.

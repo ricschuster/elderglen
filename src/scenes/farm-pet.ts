@@ -331,19 +331,29 @@ export function heartAt(farm: FarmScene, x: number, y: number): void {
 }
 
 /** Action on the pet: the player is beside it and faces it. True when it was petted. */
+/** True when the Action button on this tile is for the pet. Changes nothing. */
+export function petFaced(
+  farm: FarmScene,
+  front: { x: number; y: number },
+): boolean {
+  const at = petTile(farm);
+  if (!farm.petActor || !at || farm.petScene || !farm.state.pet.arrived)
+    return false;
+  const me = farm.hereTile();
+  const near = Math.max(Math.abs(at.x - me.x), Math.abs(at.y - me.y)) <= 1;
+  return (
+    Math.max(Math.abs(at.x - front.x), Math.abs(at.y - front.y)) <=
+    (near ? 1 : 0)
+  );
+}
+
 export function petAction(
   farm: FarmScene,
   front: { x: number; y: number },
 ): boolean {
-  const a = farm.petActor;
-  const at = petTile(farm);
-  if (!a || !at || farm.petScene) return false;
-  const me = farm.hereTile();
-  const near = Math.max(Math.abs(at.x - me.x), Math.abs(at.y - me.y)) <= 1;
-  const faced =
-    Math.max(Math.abs(at.x - front.x), Math.abs(at.y - front.y)) <=
-    (near ? 1 : 0);
-  if (!faced) return false;
+  if (!petFaced(farm, front)) return false;
+  const a = farm.petActor!;
+  const at = petTile(farm)!;
   const r = petPet(farm.state, Math.random);
   if (!r) return false;
   const name = farm.state.pet.name;

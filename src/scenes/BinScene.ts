@@ -20,6 +20,7 @@ import { iconKey } from "./art";
 import { WINDOW_FILL } from "./panel";
 import { button, COLOR, TEXT, INK, panel, inset } from "./ui-kit";
 import { itemCell, itemIcon } from "./ui-items";
+import { hallLine, hallWants } from "../core/hallwants";
 
 /** The two grids of cells: the pack at the left, the bin at the right. */
 const COLS = 6;
@@ -320,7 +321,10 @@ export class BinScene extends Phaser.Scene {
     this.drawGrid(1, "The bin is empty.");
     this.drawLast();
     const at = this.entries[this.column][this.cursor[this.column]];
-    this.detail.setText(at?.words ?? "");
+    const wanted = at && hallLine(this.state, at.item);
+    this.detail.setText(
+      at ? [at.words, wanted].filter(Boolean).join("   ") : "",
+    );
     this.drawn.push(
       button(
         this,
@@ -357,6 +361,7 @@ export class BinScene extends Phaser.Scene {
       const cell = itemCell(this, x, y, {
         item: entry?.item,
         count: entry?.count,
+        wanted: !!entry && hallWants(this.state, entry.item),
         selected: !!entry && side === this.column && at === this.cursor[side],
       });
       this.drawn.push(cell);

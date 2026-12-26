@@ -194,6 +194,8 @@ export interface Settings {
   showHints: boolean;
   /** Whether the next goal shows under the clock panel (note 148). */
   goalLine: boolean;
+  /** Whether the line naming what Action does shows by the thing (note 148). */
+  prompts: boolean;
   /** Fishing assist: 0 off, 1 bigger bar and calmer fish, 2 skip the fight (note 21). */
   fishingAssist: 0 | 1 | 2;
   /** Combat assist: half damage, wider telegraphs, no items lost on defeat (note 22). */
@@ -220,6 +222,7 @@ export function defaultSettings(coarsePointer = false): Settings {
     uiSize: DEFAULT_PERCENT,
     showHints: true,
     goalLine: true,
+    prompts: true,
     fishingAssist: 0,
     combatAssist: false,
     noCreatures: false,
@@ -299,6 +302,7 @@ export function deserializeSettings(
     showHints:
       typeof raw.showHints === "boolean" ? raw.showHints : base.showHints,
     goalLine: typeof raw.goalLine === "boolean" ? raw.goalLine : base.goalLine,
+    prompts: typeof raw.prompts === "boolean" ? raw.prompts : base.prompts,
     fishingAssist:
       raw.fishingAssist === 1 || raw.fishingAssist === 2
         ? raw.fishingAssist

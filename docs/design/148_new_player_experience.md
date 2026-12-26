@@ -117,8 +117,6 @@ Filled in as packages land.
 - **Branches:** `feat/new-player-experience` in the main folder is the branch the packages are merged into; it goes to `main`
   by pull request. Packages are built in worktrees under `.claude/worktrees/` (`node_modules` is a symlink there, never
   committed): `np-goals` (`wp/np-goals`, G1), `np-reading` (`wp/np-reading`, R1), `np-front` (`wp/np-front`, F1, built by Claude).
-- **Running agents:** the baseline fresh player (`fresh.mjs base`, against the dev server on port 5199, which serves the main
-  folder: do not edit `src/` there while it plays), G1 and R1.
 - **Known so far:** the finishing bot at the intermediate level ends ring 1 on day 162 and 189 (seeds 1 and 2), knowing what
   the bundles want. The careless persona finishes no room in 224 days (6 runs). The pet on the new game screen is an orange
   square with a letter.
@@ -127,8 +125,11 @@ Filled in as packages land.
   New game, Load, Play together and Options; the slot cards are the Load page (`slots`). The new game screen shows the real pet
   and says what OK waits for, and its colour bars now follow the pointer in every window size. Check:
   `scripts/playtest/front-door.mjs`. The pictures are `art/title/title-valley.png` (640 by 360) and `title-name.png` (220 by 64).
-- **Order after that:** the title picture and the cart ride's art (an agent, then a separate shape pass and an independent reviewer);
-  I1 the opening (letter, cart, Cuthbert at the farm, both farm types); V1 the guide visits; H1 the hint box replaced and
+- **I1, the opening (built):** `IntroScene` (the letter, then the cart with Lane) and the story scene `arrival` (Cuthbert at the farm,
+  `src/content/story-scenes/arrival.json`, marks `ar_*` on both farms), owed by `story.arrival`, which only the new game screen
+  sets. It ends before the house door, where control starts. 38 s at an easy pace; Escape skips it all. Check:
+  `scripts/playtest/opening.mjs`. The title art is drawn (`wp/np-title-art`); the cart's is being drawn.
+- **Order after that:** a separate shape pass and an independent reviewer for the title and cart art; V1 the guide visits; H1 the hint box replaced and
   what the baseline finds; then balance, the three fresh players and later stages, all playtests, both tablets, the handoff.
 
 ### What the baseline player met (the game before this work, days 1 to 7)
@@ -153,7 +154,9 @@ It never handed anything in. Walking was by timed key holds, so snags may feel w
 
 What worked: the art, the seed tip, farming by mouse, the shop and bin screens, "opens at 9:00 am", Hester's lines, the cat.
 
-- **G1 goals (built 2026-12-26).** Rules in `src/core/goals.ts`, data in
+### G1 goals (merged)
+
+- Rules in `src/core/goals.ts`, data in
   `src/content/goals.json`: seven chains (first days, fishing, mines, crafting, animals,
   house, friends) and the ending. A goal starts and ends on named tests over the state
   (`GOAL_TESTS`). The save's optional `goals` field holds the goals met, the pinned one and
@@ -165,3 +168,22 @@ What worked: the art, the seed tip, farming by mouse, the shop and bin screens, 
   (`whereFrom`) and what can be done about it today (`prospect`). Shown in the journal's
   Goals section (K keeps one on screen), on the goal line (`src/scenes/goalline.ts`, Options:
   Goal line), and as stars on the Map. Proof: `npm run sim:goals` and `tests/goals.test.ts`.
+
+### R1 reading the world (merged)
+
+- **Tips:** hover, a held finger, or on desktop the faced tile after standing still 0.9 s: crops (soil, pots, greenhouse),
+  fruit trees, tea bushes, machines, casks, tapped trees, chests. Rules in `src/core/croptip.ts`.
+- **Seed facts:** `seedFacts` (`src/core/seedfacts.ts`) in the shop line, the slot tips and the Guide. A late sowing says so
+  once a day and is never refused.
+- **Hall mark:** `hallWants` (`src/core/hallwants.ts`), shown once the hall has been stood in or something handed in.
+- **Prompt:** the words come from the same chain that runs Action (`actionTarget` in `src/core/interact.ts`,
+  `actionChoice` in the farm scene), after 0.25 s on one thing. Options, "Prompts", on by default. Touch says "Tap:",
+  "Hold:" or "Action:" by the scheme. Not shown to a guest, whose Action has its own smaller rules, nor for eating.
+
+### Open points from the packages
+
+- Cave mushroom (Rare Finds) comes only from the road trader (Wednesday, Saturday) or farm cave boxes; red cabbage and artichoke
+  seeds are sold only from year 2 and are in bundle pools; hay is sold only once there is a coop or barn. To judge in the
+  balance step.
+- The general store is shut on Wednesday, day 3. The first days' goals must not send anybody there that day.
+- Vite does not see edits in a worktree under `.claude/`: restart the dev server after each one.

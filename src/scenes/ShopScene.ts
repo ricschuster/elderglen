@@ -5,6 +5,9 @@ import { currentSession, GuestSession } from "../net/session";
 import { closeWhenDone, followGuest } from "./guestlive";
 import { itemById } from "../core/items";
 import { itemTip } from "../core/itemtip";
+import { hallLine, hallWants } from "../core/hallwants";
+import { seedFacts } from "../core/seedfacts";
+import { cropOfSeed } from "../core/items";
 import guideText from "../content/guide-text.json";
 import { iconKey } from "./art";
 import type { GameState } from "../core/save";
@@ -128,6 +131,7 @@ export class ShopScene extends Phaser.Scene {
       rowH: TOUCH_ROW_H,
       visible: 5,
       onCursor: () => this.describe(0),
+      onHover: (row) => this.describe(0, row),
     });
     this.sellMenu = new Menu(this, {
       x: 490,
@@ -138,6 +142,7 @@ export class ShopScene extends Phaser.Scene {
       rowH: TOUCH_ROW_H,
       visible: 5,
       onCursor: () => this.describe(1),
+      onHover: (row) => this.describe(1, row),
     });
     const kb = this.input.keyboard;
     kb?.on("keydown-UP", () => this.active.move(-1));
@@ -178,19 +183,25 @@ export class ShopScene extends Phaser.Scene {
     this.refresh();
   }
 
-  /** Say what the row under a column's cursor is. */
-  private describe(column: 0 | 1): void {
-    const id =
-      column === 0
-        ? this.buyIds[this.buyMenu.cursor]
-        : this.sellIds[this.sellMenu.cursor];
+  /** Say what a row is: the one hovered, else the one under the column's cursor. */
+  private describe(column: 0 | 1, row?: number): void {
+    const menu = column === 0 ? this.buyMenu : this.sellMenu;
+    const at = row ?? menu.cursor;
+    const id = column === 0 ? this.buyIds[at] : this.sellIds[at];
     if (id === undefined) return void this.about.setText("");
     const def = itemById(id);
     const tip = itemTip(id);
+    // A seed says what it will do (seasons, days, price, too late or not).
+    const facts = cropOfSeed(id)
+      ? seedFacts(id, this.state.day.clock.day)
+      : undefined;
     // Something to buy with no words of its own: its sell price would mislead.
-    const text =
+    const words =
+      facts?.lines.join(" ") ??
       ABOUT[id] ??
       (column === 1 || def?.description || tip.kind !== "Item" ? tip.text : "");
+    const wanted = column === 1 ? hallLine(this.state, id) : undefined;
+    const text = [words, wanted].filter(Boolean).join(" ");
     this.about.setText(text ? `${tip.name}: ${text}` : tip.name);
   }
 
@@ -252,6 +263,7 @@ export class ShopScene extends Phaser.Scene {
       return {
         label: `${def?.name ?? id}  x${count}`,
         icon: iconKey(id) ?? "",
+        wanted: hallWants(g, id),
         detail: `${Math.floor((def?.sellPrice ?? 0) * mult)}g`,
         dim: !def,
         buttons: [
