@@ -2033,6 +2033,24 @@ export class FarmScene extends Phaser.Scene {
     return storeOf(this.state, this.map.indoors);
   }
 
+  /** True where the state's plants stand: outdoors on the farm or an area map, or in the greenhouse. A room has none. */
+  get growsHere(): boolean {
+    return this.map.indoors || this.outdoorWorld;
+  }
+
+  /**
+   * True when a tree, fruit tree or tea bush stands on this tile of this map. Rooms share tile numbers with the
+   * farm, so asking the state alone finds the farm's trees at a shop counter.
+   */
+  treeAt(x: number, y: number): boolean {
+    return (
+      this.growsHere &&
+      ((!this.map.indoors && !!this.state.trees.at(x, y)) ||
+        !!this.store.fruitTrees.at(x, y) ||
+        !!this.store.teaBushes.at(x, y))
+    );
+  }
+
   /** True on a map with the farm's soil: its trees, weeds, forage and machines live here. The greenhouse has its own soil. */
   get outdoorSoil(): boolean {
     return outdoorSoil(this.map);
@@ -2453,11 +2471,7 @@ export class FarmScene extends Phaser.Scene {
     const axe =
       held.kind === "tool" &&
       held.tool === "axe" &&
-      !!(
-        (!this.map.indoors && this.state.trees.at(front.x, front.y)) ||
-        this.store.fruitTrees.at(front.x, front.y) ||
-        this.store.teaBushes.at(front.x, front.y)
-      );
+      this.treeAt(front.x, front.y);
     const pick =
       held.kind === "tool" &&
       held.tool === "pickaxe" &&

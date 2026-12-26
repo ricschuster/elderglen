@@ -69,6 +69,27 @@
         height: 100%;
         background: #946221;
       }
+      /* A light that runs along the bar: something moves before any script has loaded. */
+      #boot-bar {
+        position: relative;
+        overflow: hidden;
+      }
+      #boot-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 25%;
+        background: #fff6;
+        animation: boot-run 1.4s linear infinite;
+      }
+      @keyframes boot-run {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(400%);
+        }
+      }
       #boot button {
         min-height: 44px;
         margin: 10px 4px 0;

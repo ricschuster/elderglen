@@ -26,6 +26,10 @@ try {
       window.barMoves = [];
       let last = "";
       const look = () => {
+        if (
+          document.getAnimations().some((a) => a.animationName === "boot-run")
+        )
+          window.lightRan ??= performance.now();
         const w = document.getElementById("boot-fill")?.style.width ?? "";
         if (w !== last) window.barMoves.push([performance.now(), (last = w)]);
         if (performance.now() < 60000) requestAnimationFrame(look);
@@ -39,13 +43,17 @@ try {
         ?.startTime,
       moves: window.barMoves,
       up: performance.now(),
+      light: window.lightRan,
     }));
     const moved = r.moves[0]?.[0];
+    log(`${name}: the light runs along the bar from ${Math.round(r.light)} ms`);
+    if (!(r.light < 500)) finding(`${name}: the light on the bar is late`);
     log(
       `${name}: first picture ${Math.round(r.paint)} ms, bar first moves ${Math.round(moved)} ms, ${r.moves.length} moves, title ${Math.round(r.up)} ms`,
     );
     if (!(r.paint < 1000)) finding(`${name}: first picture after 1 s`);
-    if (!(moved < 1000)) finding(`${name}: nothing moves within 1 s`);
+    if (!(moved < 1000) && !r.light)
+      finding(`${name}: nothing moves within 1 s`);
     await p.screenshot({ path: `${OUT}/shots/first-${mbit}.png` });
     await ctx.close();
   }

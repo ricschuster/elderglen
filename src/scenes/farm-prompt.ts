@@ -43,8 +43,8 @@ export function initReading(farm: FarmScene): (now: number) => void {
       press = undefined;
   };
   const onDown = (p: Phaser.Input.Pointer): void => {
-    if (p.wasTouch && !farm.controls.claims?.(p))
-      press = { x: p.x, y: p.y, at: farm.time.now };
+    // A finger resting on the stick's half counts too: the stick walks only once it is pushed.
+    if (p.wasTouch) press = { x: p.x, y: p.y, at: farm.time.now };
   };
   const onUp = (): void => void (press = undefined);
   const onKey = (): void => void (hovering = false);

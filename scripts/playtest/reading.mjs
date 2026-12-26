@@ -12,14 +12,22 @@ import {
   sleepMs,
 } from "./lib.mjs";
 
-for (const device of ["desktop", "tablet"]) {
-  const touch = device === "tablet";
+// One device a run when named: node scripts/playtest/reading.mjs tablet
+const only = process.argv[2];
+for (const device of only ? [only] : ["desktop", "tablet", "stick"]) {
+  const touch = device !== "desktop"; // "tablet" has the default tap controls, "stick" the walking stick
   const { b, p, errs } = await launch({
     fresh: true,
     context: touch ? TABLET : { viewport: { width: 1120, height: 630 } },
     profile: touch ? "touch" : "desktop",
+    scheme: device === "stick" ? "stick" : "tapAuto",
   });
   try {
+    p.on("framenavigated", (f) => log(device, "the page went to", f.url()));
+    // The tip needs a real finger: the game ignores a held mouse here.
+    const cdp = touch ? await p.context().newCDPSession(p) : undefined;
+    const finger = (type, points) =>
+      cdp.send("Input.dispatchTouchEvent", { type, touchPoints: points });
     const bot = new Bot(p, errs);
     bot.skipScenes = true;
     await bot.dismissModals();
@@ -68,11 +76,20 @@ for (const device of ["desktop", "tablet"]) {
         },
         [x, y],
       );
-      await p.mouse.move(at.x, at.y);
-      if (touch) await p.mouse.down();
+      if (touch) await finger("touchStart", [at]);
+      else await p.mouse.move(at.x, at.y);
       await sleepMs(1200);
+      const tip = await p.evaluate(() =>
+        window.__game.scene
+          .getScene("farm")
+          .children.list.some(
+            (o) =>
+              o.type === "Text" && o.visible && /Ready (in|to)/.test(o.text),
+          ),
+      );
+      if (!tip) finding(`${device}: no tip over plant ${i}`);
       await shot(`plant-${i}`);
-      if (touch) await p.mouse.up();
+      if (touch) await finger("touchEnd", []);
     }
     await p.mouse.move(5, 5);
     await p.keyboard.press("Escape");
@@ -81,16 +98,13 @@ for (const device of ["desktop", "tablet"]) {
     await shot("pack");
     await p.keyboard.press("Escape");
     await sleepMs(500);
-    await p.evaluate(() =>
-      window.__game.scene
-        .getScene("farm")
-        .scene.restart({ map: "general-store", entry: "door" }),
-    );
-    await sleepMs(2500);
     await p.evaluate(() => {
       window.__game.registry.get("state").day.clock.minutes = 600;
+      window.__game.scene
+        .getScene("farm")
+        .scene.restart({ map: "general-store", entry: "door" });
     });
-    await sleepMs(500);
+    await sleepMs(3000);
     const map = (await import("node:fs")).readFileSync(
       "src/content/maps/general-store.json",
       "utf8",
@@ -102,7 +116,29 @@ for (const device of ["desktop", "tablet"]) {
       );
     await bot.walkTo(Math.floor(c.x / 16), Math.floor(c.y / 16) + 1);
     await bot.face("up");
-    await bot.key("KeyX", 800);
+    if (touch) {
+      // The default controls tap the counter itself; the stick has an Action button.
+      const at = await p.evaluate((stick) => {
+        const f = window.__game.scene.getScene("farm");
+        const k = window.__game.scale.displayScale;
+        if (stick) {
+          const o = f.children.list.find(
+            (o) => o.type === "Text" && o.visible && o.text === "Action",
+          );
+          const c = f.cameras.cameras.at(-1);
+          const m = o.getCenter();
+          return { x: (m.x * c.zoom) / k.x, y: (m.y * c.zoom) / k.y };
+        }
+        const c = f.cameras.main;
+        const { x, y } = window.farmDebug().tile;
+        return {
+          x: ((x * 16 + 8 - c.worldView.x) * c.zoom + c.x) / k.x,
+          y: (((y - 1) * 16 + 8 - c.worldView.y) * c.zoom + c.y) / k.y,
+        };
+      }, device === "stick");
+      await p.touchscreen.tap(at.x, at.y);
+    } else await bot.key("KeyX");
+    await sleepMs(800);
     if (!(await bot.snap()).scenes.includes("shop"))
       finding(`${device}: the shop did not open`);
     await shot("shop");

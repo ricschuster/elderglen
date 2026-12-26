@@ -274,7 +274,8 @@ export function tapHand(farm: FarmScene, tile: Vec): boolean {
   if (presentAt(farm.villagers, tile.x, tile.y)) return true;
   if (petAtTile(farm, tile)) return true;
   if (animalIdAtTile(farm, tile) !== undefined) return true;
-  if (tapPick(farm.state, farm.map, tile.x, tile.y)) return true;
+  if (farm.growsHere && tapPick(farm.state, farm.map, tile.x, tile.y))
+    return true;
   const spot = farm.horseSpot();
   return (
     !farm.state.animals.mounted &&
@@ -297,12 +298,7 @@ export function tapActs(farm: FarmScene, tile: Vec): boolean {
   const blocked = farm.walkBlocked(tile.x, tile.y);
   if (!tapObject(farm, tile.x, tile.y) || !blocked) return false;
   // A tree or rock takes its tool, and a held thing that fits there is used on it.
-  if (
-    (!farm.map.indoors && farm.state.trees.at(tile.x, tile.y)) ||
-    farm.store.fruitTrees.at(tile.x, tile.y) ||
-    farm.store.teaBushes.at(tile.x, tile.y) ||
-    farm.rocks()?.at(tile.x, tile.y)
-  )
+  if (farm.treeAt(tile.x, tile.y) || farm.rocks()?.at(tile.x, tile.y))
     return false;
   const tapper = held.kind === "item" && isTapperItem(held.id);
   return !(
@@ -321,10 +317,7 @@ export function actOn(farm: FarmScene, tile: Vec): void {
   )
     return farm.use();
   if (tapHand(farm, tile)) return farm.action();
-  const tree =
-    (!farm.map.indoors && farm.state.trees.at(tile.x, tile.y)) ||
-    farm.store.fruitTrees.at(tile.x, tile.y) ||
-    farm.store.teaBushes.at(tile.x, tile.y);
+  const tree = farm.treeAt(tile.x, tile.y);
   const rock = farm.rocks()?.at(tile.x, tile.y);
   if (tree || rock) {
     // Find the tool by what it is: the first one in the pack, wherever it sits.
