@@ -334,9 +334,9 @@ For the story in note 09, "Kestrey and the rings". Nothing is changed yet: the w
 | `page-08`, The Four Shares | Agreed at Hearthwell; the valley folk alone feed the road |
 | `page-14`, Log from the Fall | The crowds; the queen coming "as always" |
 | `page-16`, Last Leaf of the Roll | The queen's ride with forty companions; the road lost in one winter |
-| `page-17`, Nettie's Copybook | The baby that went with the post (if the child goes) |
+| `page-17`, Nettie's Copybook | The baby that went with the post. The little hammer (also `page-11`) needs a new end |
 | `page-18`, the queen's letter | One special valley, where it should be one small place of many |
-| `page-20`, the last leaf | The child (if it goes); the warden must not know who she is |
+| `page-20`, the last leaf | The child; the warden must not know who she is |
 | `hall-scene-larder` | The tally of 1,140 and "somebody's kitchen garden" |
 | `page-05`, `page-07`, `page-12`, `song-place` | Read again for size and for a ruler who came once |
 
