@@ -9,6 +9,7 @@ import { facingFrom, tileOf, type Vec } from "../core/movement";
 import { isLongPress } from "../core/tipanchor";
 import { tapIsAction } from "../core/controlschemes";
 import { planTap, planUse, type TapPlan } from "../core/pathing";
+import { isWalkThrough } from "../core/doorstep";
 import { tapPick, tapUse } from "../core/tapuse";
 import { isTapperItem } from "../core/tapper";
 import { swapsOnTap } from "../core/chests";
@@ -89,7 +90,39 @@ export function tapMeant(
       return { x: tile.x, y };
     if (!farm.walkBlocked(tile.x, y)) break;
   }
-  return tile;
+  return wayOutNear(farm, tile) ?? tile;
+}
+
+/** How far from a way out a tap on the trees, the wall or the dark beside it still means leaving. */
+const WAY_OUT = 3;
+
+/**
+ * The way out a tap beside it means (note 148): at a map's edge the open tiles are few and half under the buttons, and
+ * in a room the dark below the doorway is the natural place to tap. Only a tile that is good for nothing else counts.
+ */
+function wayOutNear(farm: FarmScene, tile: Vec): Vec | undefined {
+  const { map } = farm;
+  const edge = (at: number, size: number) =>
+    Math.min(at, size - 1 - at) < WAY_OUT;
+  let best: Vec | undefined;
+  let far = WAY_OUT + 1;
+  for (const e of map.exits) {
+    if (!isWalkThrough(farm.state, map, farm.mapId, e)) continue;
+    const at = {
+      x: Math.max(e.x, Math.min(e.x + e.w - 1, tile.x)),
+      y: Math.max(e.y, Math.min(e.y + e.h - 1, tile.y)),
+    };
+    // Outdoors only at the map's own edge: a shop's wall is not its door.
+    if (
+      farm.openAir &&
+      !(edge(at.x, map.width) && edge(tile.x, map.width)) &&
+      !(edge(at.y, map.height) && edge(tile.y, map.height))
+    )
+      continue;
+    const d = Math.max(Math.abs(at.x - tile.x), Math.abs(at.y - tile.y));
+    if (d < far) [best, far] = [at, d];
+  }
+  return best;
 }
 
 /** The can on a plant that is wet already only walks there, which reads as a miss: say why. */

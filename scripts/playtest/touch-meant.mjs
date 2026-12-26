@@ -124,6 +124,36 @@ try {
   await sleepMs(900);
   await tap({ tag: "Hearthwell" }, "the way out");
   await until((d) => d.map === "hearthwell", "the way out by its name");
+  // The ground beside a way out means leaving too: the trees at the farm's edge, the dark below a room's doorway.
+  await go("farm", 62, 12);
+  await bot.walkTo(77, 14);
+  await sleepMs(600);
+  const beside = await p.evaluate(() => {
+    const f = window.__game.scene.getScene("farm");
+    const e = f.map.exits.find((e) => e.map === "hearthwell");
+    for (const y of [e.y + e.h + 1, e.y + e.h, e.y - 1])
+      for (const x of [e.x - 1, e.x])
+        if (f.map.isBlocked(x, y)) return { x, y };
+  });
+  await tap(beside, "the trees beside the way out");
+  await until((d) => d.map === "hearthwell", "the way out by its trees");
+  await go("hall", 27, 30);
+  const below = await p.evaluate(() => {
+    const e = window.__game.scene
+      .getScene("farm")
+      .map.exits.find((e) => e.id === "door");
+    return { x: e.x, y: e.y + e.h };
+  });
+  await tap(below, "the dark below the hall's doorway");
+  await until((d) => d.map === "hearthwell", "out of the hall from below");
+  // The seeds' count lies over their picture.
+  const order = await p.evaluate(() => {
+    const h = window.__game.scene.getScene("farm").hud;
+    const all = h.captions[5].displayList?.list ?? [];
+    return all.indexOf(h.captions[5]) > all.indexOf(h.icons[5]);
+  });
+  if (!order) finding("a slot's count lies under its picture");
+  await p.screenshot({ path: `${OUT}/shots/touch-meant-bar.png` });
   if (errs.length) finding(errs.slice(0, 3).join(" ; "));
 } catch (e) {
   finding(e.message);

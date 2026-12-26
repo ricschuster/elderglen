@@ -1,3 +1,4 @@
+import { itemWords } from "./itemwords";
 import {
   chop,
   clearSeedling,
@@ -66,8 +67,6 @@ import type { Farm } from "./farm";
 import type { FruitTrees } from "./fruittrees";
 import type { TeaBushes } from "./teabush";
 import { potLook } from "./gardenpot";
-import { itemById } from "./items";
-import { splitQuality } from "./quality";
 import { jobDone } from "./machines";
 import { goodOfTree } from "./tapper";
 import { MATURE_STAGE } from "./trees";
@@ -320,8 +319,7 @@ const picking = (words: string | undefined, run: () => Outcome): Picking => ({
   run,
 });
 
-const lower = (id: string) =>
-  (itemById(splitQuality(id).base)?.name ?? id).toLowerCase();
+const lower = itemWords;
 
 /** A ripe crop on this soil, else a plain harvest that finds nothing. */
 const cropPicking = (g: GameState, x: number, y: number, soil: Farm): Picking =>

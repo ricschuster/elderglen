@@ -137,8 +137,8 @@ Filled in as packages land.
 - **Everything built is merged on `wp/np-front`** (worktree `.claude/worktrees/np-front`): G1, R1, F1, I1, the title and cart
   art with its shape pass and review, V1, H1 and the balance fixes. No package branch is ahead of it. Nothing is pushed yet.
 - **Proven rows:** 1, 4, 5, 6, 7, 9, 10, 11. Rows 2, 3 and 8 wait on the fresh players.
-- **Fresh players:** 1 (keys), 2 (touch) and 3 (keys, Woodland) each met one or two moments of cost 4, all fixed. A pass needs no 4 or 5 and 2 or less overall, from three first days players, one by touch, on
-  the final build. So: a new touch player (`p4`), more keyboard players as needed, then players from later saves
+- **Fresh players:** 1 (keys), 2 (touch) and 3 (keys, Woodland) each met one or two moments of cost 4, all fixed. 4 (touch) passed. A pass needs no 4 or 5 and 2 or less overall, from three first days players, one by touch, on
+  the final build. So: two more first days players (`p5`, `p6`, keys), more keyboard players as needed, then players from later saves
   (`STAGE=`, for example `day-28-first-bundle`, `season-fall`, `hall-3`).
 - **One browser at a time**, a Monitor beside each long job, restart the dev server (port 5213) after each edit.
 - **To rerun after the last fix:** `front-door`, `opening`, `guides`, `touch`, `tap`, `controls`, `mouse`, `hearthwell`, `menu-fit`,
@@ -198,6 +198,21 @@ after control, named the next goal and the long one. One moment cost 4, so it di
 | The gilded letter | 2 | Open |
 
 Check: `scripts/playtest/beside.mjs`.
+
+**Player 4** (touch only, the Woodland farm, 133 commands, days 1 to 5): frustration 2 of 5, would play on, nothing above 3, right
+about the next goal and the long one. **A pass, by touch.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Leaving the farm: taps on the trees beside the way out did nothing, 9 commands | 3 | A tap beside a way out, on ground good for nothing else, walks out |
+| A slot's count lay under its picture: 11 seeds read as 1 | 3 | The count lies over the picture |
+| Taps under the hall's doorway did nothing | 2 | The same as the farm's edge |
+| A walking villager is gone when the farmer arrives | 2 | Open |
+| The gilded letter; name labels pile up or hide under the buttons | 2 | Open |
+| "Female" and "Male" look alike; no falling rain in the storm; the birthday notice over the Hats button | 1 to 2 | Open: approved looks |
+| The letter's trunk | 1 | Built since, below |
+
+Check: `scripts/playtest/touch-meant.mjs`.
 
 Check for player 1: `scripts/playtest/first-player.mjs`. Found on the way, by touch: a tap on a shop counter could swing the axe (the farm's trees
 were looked up by tile number indoors), no plant tip with the stick, and key names on screens played by touch

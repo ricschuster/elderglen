@@ -1,3 +1,4 @@
+import { itemWords } from "./itemwords";
 import { openTrunk, trunkClosed, TRUNK_FULL, TRUNK_LINE } from "./orieltrunk";
 import type { MessageKind } from "./messages";
 import type { Outcome } from "./actions";
@@ -549,7 +550,7 @@ export function actionWords(
   return asPlayer(g, by, () => actionTarget(g, ctx, held, aim.x, aim.y).words);
 }
 
-const lower = (id: string) => (itemById(id)?.name ?? id).toLowerCase();
+const lower = itemWords;
 
 /** A counter or a fixture by its kind; anything not listed is "Look". */
 function serviceWords(

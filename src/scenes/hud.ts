@@ -256,7 +256,10 @@ export class Hud {
         });
         box.on("pointerupoutside", () => (this.drag = undefined));
       } else box.on("pointerdown", () => onSelect(this.indexOf(i)));
-      // Stack counts: the number style, light with a dark outline, in the slot's corner.
+      const icon = scene.add
+        .image(x + SLOT / 2, BAR_Y + SLOT / 2, TOOL_ICONS.hoe)
+        .setVisible(false);
+      // Stack counts: the number style, light with a dark outline, in the slot's corner, over the picture.
       const text = scene.add
         .text(x + SLOT - 5, BAR_Y + SLOT - 3, "", {
           ...TEXT.number,
@@ -265,9 +268,6 @@ export class Hud {
           wordWrap: { width: SLOT - 4 },
         })
         .setOrigin(1, 1);
-      const icon = scene.add
-        .image(x + SLOT / 2, BAR_Y + SLOT / 2, TOOL_ICONS.hoe)
-        .setVisible(false);
       this.tooltip.attach(
         box,
         () => {

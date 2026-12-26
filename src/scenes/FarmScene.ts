@@ -1,3 +1,4 @@
+import { itemWords } from "../core/itemwords";
 import { boxTiming, gains, messageKind, NewsLog } from "../core/messages";
 import { deckLift } from "../core/decklift";
 import { furnitureFrame } from "../core/furnitureart";
@@ -148,7 +149,6 @@ import {
 import { FERRY_LINE, takeTreasure } from "../core/cove";
 import { isBomb } from "../core/bombs";
 import { cropOfSeed, itemById } from "../core/items";
-import { splitQuality } from "../core/quality";
 import { distanceShare, rodById, waterAhead } from "../core/fishing";
 import { MIXED_SEED } from "../core/weeds";
 import { reasonText } from "../core/tools";
@@ -4114,9 +4114,7 @@ export class FarmScene extends Phaser.Scene {
       held.kind === "item" &&
       this.state.friendship.met(id) &&
       this.state.friendship.canGift(id, this.state.day.clock.day);
-    return gives
-      ? `Give ${(itemById(splitQuality(held.id).base)?.name ?? held.id).toLowerCase()} to ${name}`
-      : `Talk to ${name}`;
+    return gives ? `Give ${itemWords(held.id)} to ${name}` : `Talk to ${name}`;
   }
 
   /**
@@ -4376,7 +4374,7 @@ export class FarmScene extends Phaser.Scene {
     const id = held.kind === "item" ? held.id : "";
     if (result.ok)
       this.news.post(
-        (this.lastLine = `${drinking ? "Drank" : "Ate"} ${itemById(id)?.name.toLowerCase()}.`),
+        (this.lastLine = `${drinking ? "Drank" : "Ate"} ${itemWords(id)}.`),
         id,
       );
     else this.message = reasonText(result.reason);
