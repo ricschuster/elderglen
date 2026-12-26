@@ -328,4 +328,5 @@ entries, doors, building lots, bridge places and the counts of pines (80), rocks
 - **Stairs** (second pass, `scripts/maps/reshape-mountain-2.mjs`): stone stairs climb from the valley road to the lake (x 19 to 21, rows 28
   to 32), from the east road to the mine (x 62 to 64, rows 27 to 31) and over the lower shelf to the hollow (x 22 to 24, rows 55 to 57).
   Pit lanterns light the roads at night.
+- **The mine's mouth** stands in the rock face, so there is no strip of ground behind it (note 146 G12 is for free standing buildings).
 - **Yard:** the service post `stonekeeper` stands on a pair of cut blocks at (66, 46).

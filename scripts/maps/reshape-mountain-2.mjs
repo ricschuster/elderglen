@@ -274,6 +274,10 @@ for (const [art, x, y] of [
 ])
   map.scenery(art, x, y);
 
+// The mine's mouth stands in the rock now, so the strip of ground behind it (note 146 G12) is closed.
+map.remove("markers", (o) => o.name === "behind-mine");
+for (let x = 66; x <= 70; x++) map.set("collision", x, 7, 1);
+
 // ---------------------------------------------------------------- the checks
 const reach = flood(map, START);
 const lost = [];
