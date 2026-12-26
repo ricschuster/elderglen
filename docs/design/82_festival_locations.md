@@ -280,12 +280,13 @@ The two rows in front of the table stay empty, so the food shows.
 
 | Group | Person | Tile |
 | --- | --- | --- |
-| Behind the table | Fitch, Wren, Odette, Dorrie, Tilda, Rufus, Cordelia, Barnaby, Hattie | (66,64), (67,64), (69,64), (70,64), (72,64), (73,64), (75,64), (76,64), (77,64) |
+| Behind the table | Odette, Dorrie, Tilda, Rufus, Cordelia, Barnaby, Hattie | (69,64), (70,64), (72,64), (73,64), (75,64), (76,64), (77,64) |
 | At its ends | Aldreth, Korvi, Cuthbert | (64,65), (65,65), (78,65) |
 | At the cauldron | Podge | (79,64) |
 | By the well | Bramwell, Alder | (65,68), (66,68) |
-| Either side of the tree | Toby, Linnet, Thistle, Pim | (69,70), (70,70), (76,70), (77,70) |
-| Talking on the square | Dunmar, Aurelle, Walter, Hester, Marl, Maren | (76,68), (77,68), (79,69), (80,69), (65,70), (66,70) |
+| Either side of the tree | Toby, Linnet, Fitch, Wren, Thistle, Pim | (69,70), (70,70), (71,70), (75,70), (76,70), (77,70) |
+| Warming at the brazier | Maren, Marl | (78,67), (80,67) |
+| Talking on the square | Dunmar, Aurelle, Walter, Hester | (76,68), (77,68), (79,69), (80,69) |
 
 Hester leaves at 20:30 (decision 6). Open: the well and bench tiles (the square
 has none placed yet, the shell has only the town-square region and the cart stop),
@@ -314,6 +315,10 @@ walking through.
 
 **Player starts (8):** (20,64) to (27,64), in a row south of the table. The
 hand-in spot is the south side of the table at (21,63) to (24,63), kept free.
+
+**As built (2026-12-25):** no costume is defined yet, so the stall sells nothing and says one line
+(`stallLine` in `festivals.json`), nobody wears one, and the festival's text speaks of baking only.
+The cake table and every festival counter close with the festival at 18:00 (`counterClosedLine`).
 
 **Costume stall:** sells one or two food costumes (name, price and art are open,
 and the costume is a hat or outfit slot, note 10). Keeper Cordelia (hat-maker).
@@ -614,19 +619,21 @@ x 14 to 80, y 54 to 70.
 
 **The march.** Out and back, along the same street, because the owner wants the
 crowd at the square before and after. At 14:00 the line forms at the square's west
-mouth (64,61) and walks west along the **out lane y 61** to the turn at (48,61),
-just west of the main bridge, crosses to the **back lane y 63** and walks east to
-the square mouth (64,63) by 15:00. Rows y 60, 62 and 64 stay free for onlookers and
-players, so a player is never on a lane. At 14:00 a player at the square joins the line
+mouth (64,61) and walks west along the **out lane y 61**, over the main bridge, to the
+turn at (48,61), crosses to the **back lane y 60** and walks east to
+(64,60) by 15:00. These are the two rows of the bridge's deck, the only ones over the river
+(the back lane was y 63 until 2026-12-25, over the water). To and from the lanes everyone takes the
+shortest way round what stands on the square that day, and round each other's spots
+(`paradeSteps`). At 14:00 a player at the square joins the line
 and the script walks them with the rest, with input off, so there is no pass-through
 or wait rule and no jam on a tablet or between players. A player elsewhere when it
 starts just sees the march go by. The line, from the head: Cuthbert, the four
 children, then the other 17 in the same order as the table below. Placeholder
-numbers: 48 tiles of walking in 60 game minutes is a slow march, to tune in play.
+numbers: 33 tiles of walking a person, 22 people a minute apart, to tune in play.
 
 **The player's part.** Wear any hat (the Parade Ribbon is free the first time,
 built). Be at the square's west mouth at 14:00; the script walks the player out to
-the turn marker (48,62) and back, then returns control at the square, and Cuthbert at
+the turn at (48,61) and back, then returns control at the square, and Cuthbert at
 (66,65) says his closing line. Once a year this gives **+20 friendship with each
 villager who marched** (owner, 2026-11-11, a placeholder to tune in play; no hat-count
 scaling). A player who skips it loses nothing, and the
@@ -641,6 +648,9 @@ the lamp posts are decoration only. The cart stop (66,58) stays.
 the farm exit. The `from_farm` entry (3,61) stays clear. The player walks the 60
 tiles from here to the square (decision 11), so the farm invitation says to leave
 early.
+
+**Hats (2026-12-25):** all 22 wear a hat from `hats.json` all day (`paradeHats` in
+`festival-spots.json`), drawn as the player's hat is, so in one shape and its own colour.
 
 **Standing tiles, 12:00 to 14:00 and 15:00 to 18:00 (draft for the owner to
 check; every tile is free ground off the street):** the 22 town residents with
@@ -667,8 +677,7 @@ march. The route data is a waypoint list per person (the note 79 data shape): st
 tile, then the out lane tiles, the turn, the back lane tiles, the stand tile.
 
 Open: the exact march speed, whether a late player joins at the head or misses it,
-the unnamed hats the villagers wear (the 28 in `hats.json` are the player's), the
-lines, and whether the turn marker needs a sign. The well and bench tiles (72,57),
+the lines, and whether the turn marker needs a sign. The well and bench tiles (72,57),
 (77,58) and (78,58) need checking against the Hearthwell square when it is drawn.
 
 ## Built status (2026-11-12, #876)
@@ -690,7 +699,7 @@ placeholders to check in play.
   after this pass (see the activities below and note 66), and `finishHunt` ends the Seedswap
   and Frostday festivals after their event.
 - **Hat Parade march:** a timed waypoint path per marcher (stand tile, mouth (64,61), out
-  lane y 61, turn (48,61), back lane y 63, mouth (64,63), stand tile). Placeholder pace:
+  lane y 61, turn (48,61), back lane y 60, mouth (64,60), stand tile). Placeholder pace:
   1 game minute per tile while marching, 0.5 while walking to and from the line, 1 minute
   between marchers; the whole march runs from 14:00 to about 14:55. `paradeLaps(joinedAt)`:
   one lap, or a second lap when the player joins after 14:00, starting at the join minute
@@ -781,7 +790,7 @@ gift or friendship step there). The walk-in at opening is dropped (decision 13, 
 
 ## Built status (2026-11-14, the player joins the march, #876)
 
-`src/core/parade.ts` and `FarmScene.updateParade`. A player standing on the square (x 64 to 80, y 54 to 70) with a
+`src/core/parade.ts` and `FarmScene.updateParade`. A player standing on the square or its green (x 64 to 80, y 60 to 75) with a
 hat worn, from 14:00 to 14:30, falls in at the tail with no prompt (the note said "joins the line"; a player who
 does not want it stays off the square or goes hatless). Input is off from that moment (use, action, taps, doors
 and walking), the farmer waits on the tile they stood on until the line reaches them, marches out to the turn and

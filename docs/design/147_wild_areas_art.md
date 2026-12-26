@@ -376,3 +376,19 @@ Second pass, the same day:
 - **Left:** bare cliff tops and the straight right end of the east ledge (102 to 119, 34 to 42); no light at night at the farmstead and
   the tower; the onion bank looks like a tidy crop field; 19 closed cells south of the log corridor look open (x 0 to 9, y 17 to 19);
   a birch half hides the milestone (72, 45); name tags cover heads.
+
+### R2: Hearthwell festivals' independent review (2026-12-25)
+
+- **Verdict:** ship after fixes, 85 percent. Pictures: `art-source/build/review/wild/rh-*.png`, after the fixes `a6d-*.png`.
+- **Fixed, the Hat Parade:** both lanes run over the bridge's deck (rows 60 and 61); people walk round the new pieces to and from
+  the line (a test checks every way, the player's too); everyone wears a hat; the clock runs on for a late player's extra lap, which
+  stopped half way with the input off; the green counts as the square, so whoever starts the march at Cuthbert's falls in at once.
+- **Fixed, all days:** whoever crossed an arch bridge was hidden behind the whole picture, not its near parapet alone, since the
+  sheet's cells grew (`ARCH_SIZE` in `art-village.ts`).
+- **Fixed, name tags:** on every map out of doors but the farm, the tag of a door, counter or board fades in only near it (4 tiles for
+  a service, `SERVICE_NEAR`).
+- **Fixed, the rest:** counters and the cake table close at 18:00; the costume stall says a line; Cake Day's text speaks of baking;
+  the Night Market's fire and river lanterns burn while the lamps do, none on the bank; Hattie stands before the inn, and at the
+  feast Fitch, Wren, Marl and Maren stand where they are seen.
+- **Left:** the market's keepers stand in their booths by day too, as they are part of the booths' pictures: an unstaffed booth needs
+  its own picture. Its lamps, fire and lanterns light at dusk, at about 16:00, an hour before it opens.
