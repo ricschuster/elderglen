@@ -55,6 +55,26 @@ export function relayoutSave(
     const now = relayoutFarm(g, farm, map);
     movePeople(g, farm, now.map, holds, homeWorld(g), now.reach);
   }
+  relayoutVillage(g, holds, mapOf);
+}
+
+/**
+ * A reshaped map without a world of its own (Hearthwell, note 147 W2) saves no revision: all that is
+ * kept there is the crab pots, the resume spot and a parked horse. They are looked over on every load,
+ * and one that stands well is not moved.
+ */
+function relayoutVillage(
+  g: GameState,
+  holds: ReadonlySet<string>,
+  mapOf: MapOf,
+): void {
+  const id = "hearthwell";
+  const map = mapOf(id, holds);
+  if (map.layoutRev < 2) return;
+  const w = newWorld(map);
+  const reach = reachFrom(map, holds, () => false);
+  movePots(g, id, map, reach);
+  movePeople(g, id, map, holds, w, reach);
 }
 
 const SIDES = [

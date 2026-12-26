@@ -589,3 +589,23 @@ An independent reviewer said ship after small fixes: Secret Woods 90, green 90, 
 - **Left:** no spouse's corner. The routes name the map `farm`, so on this farm a spouse is not seen from 6:30 to 7:30 (the yard) and,
   on a fair evening, from 18:00 to about 21:30 (the corner), and the corner's props are missing. Rain, snow and winter evenings are
   spent indoors and work.
+
+### W2: Hearthwell dressed (2026-12-26)
+
+Every choice here is Claude's; the owner has not seen it yet. Lots, streets, square, river, doors, routes, stages and festivals are as they were.
+
+- **Trees:** the 40 cosmetic oaks of note 77 were never drawn. Hearthwell does not become a `wild` map, since that would give it chopping,
+  foraging and a saved world of its own. Its trees are scenery pieces (`tree-oak`, `-birch`, `-pine`, `-yew`, `-apple`, `-cherry`) in the
+  finished tree art, one closed tile each; the wood round the edges is drawn by the Forest's painter (`hasWildWoods`). No axe works on them.
+- **The great oak** stands on the green's west bank at the south of the square, not on the square's island: every festival and most
+  scenes there use the island's tiles, and its crown would hide the ribbon pole, the feast tree and the people.
+- **Gardens by resident** (note 126): stone benches and a carved stone for the dwarf's library, an orchard by the farm road, herbs behind
+  a wall for the healer, flowers for the hatter, vegetables for the store, the inn and the burrows, stone for the smith, timber for the
+  sawmill, benches at the hall. The beds are planted anew each season from the crop pictures (`scenery-village-seed.py`).
+- **Light:** each house has a `<building>-lit` picture of its window glass, shown with the village lamps, and small soft pools
+  (`src/core/villagelights.ts`). The ruined hall stays dark and lights once it is restored. About 38 lanterns stand on streets, bridges
+  and round the square, none in its middle.
+- **Inn:** `inn-fall.png` turns the turf roof as its neighbours' do. No note said the green was meant.
+- **Closed tiles and old saves:** `layoutRev` 2. A player or a parked horse left on a tile that is closed now moves to the nearest open one.
+- **Record:** `scripts/maps/reshape-hearthwell.mjs`. **Review images:** `art-source/build/review/wild/w2-*.png`.
+- **Left:** the bridge into the square has no lantern on its east side, and the floor of the green stays open for weddings.

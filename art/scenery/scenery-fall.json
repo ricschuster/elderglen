@@ -1,6 +1,15 @@
 {
   "cell": [66, 64],
   "names": [
+    "scenery-fall-garden-hedge-a",
+    "scenery-fall-garden-hedge-b",
+    "scenery-fall-garden-hedge-left",
+    "scenery-fall-garden-hedge-right",
+    "scenery-fall-veg-bed-a",
+    "scenery-fall-veg-bed-b",
+    "scenery-fall-flower-bed-a",
+    "scenery-fall-flower-bed-b",
+    "scenery-fall-herb-bed",
     "scenery-fall-bush-a",
     "scenery-fall-bush-b",
     "scenery-fall-bush-c",
@@ -129,6 +138,15 @@
     "scenery-fall-stairs-brown-3-short"
   ],
   "anchors": {
+    "scenery-fall-garden-hedge-a": [33, 63],
+    "scenery-fall-garden-hedge-b": [33, 63],
+    "scenery-fall-garden-hedge-left": [33, 63],
+    "scenery-fall-garden-hedge-right": [33, 63],
+    "scenery-fall-veg-bed-a": [33, 63],
+    "scenery-fall-veg-bed-b": [33, 63],
+    "scenery-fall-flower-bed-a": [33, 63],
+    "scenery-fall-flower-bed-b": [33, 63],
+    "scenery-fall-herb-bed": [33, 63],
     "scenery-fall-bush-a": [33, 63],
     "scenery-fall-bush-b": [33, 63],
     "scenery-fall-bush-c": [33, 63],

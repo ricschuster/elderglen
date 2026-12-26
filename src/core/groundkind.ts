@@ -76,8 +76,15 @@ export function waterLookAt(
  * The mazes' are clipped hedges, drawn by their own pass (`core/hedgemaze.ts`).
  */
 export function hasWoodsArt(mapId: string): boolean {
-  return isFarmMap(mapId) || (isWildGround(mapId) && !isHedgeMap(mapId));
+  return isFarmMap(mapId) || (hasWildWoods(mapId) && !isHedgeMap(mapId));
 }
+
+/**
+ * Whether a map's woods are read from its `objects` layer and run on past its edges, as the wild
+ * maps' do. The village's too (note 147 W2): its ground and roads stay its own.
+ */
+export const hasWildWoods = (mapId: string): boolean =>
+  isWildGround(mapId) || mapId === "hearthwell";
 
 /** Whether meadows of tall grass and flowers grow on a map: not under the crowns of the Secret Woods. */
 export const hasMeadows = (mapId: string): boolean => mapId !== "secret-woods";
