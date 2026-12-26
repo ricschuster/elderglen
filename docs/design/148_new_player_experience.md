@@ -188,7 +188,8 @@ in five, fishes poorly and goes to the hall every fourth day, but keeps what the
 1. **The Lamplighter's bundle also teaches the oil maker** (before: farming 8 only). The Hearth Fire in the last room
    needs oil from everybody. Two of six newcomers had all else done by day 204 and never finished: they had stopped at
    farming 7, and nothing told them that a level was what they lacked. The bundle takes any two of lamps, oil and
-   candles, so it can be done without oil.
+   candles, so it can be done without oil. After: all six finish, the visit falling on day 237 to 281 (before: 351 to
+   363 for the four that did).
 2. **A shop's goal steps back on the day that shop is shut**, so day 3 sends nobody to a locked general store.
 
 ### Open points from the packages
