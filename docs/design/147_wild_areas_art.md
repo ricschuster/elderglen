@@ -60,6 +60,7 @@ Valley will enjoy it.
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain), M3 (Quarry), M4 (delta with the Beach), M5 (cove), M6 (Secret Woods) and M7 (the green and both mazes) built 2026-12-25 |
 | F1 | Woodland farm: the real cottage, the cave's rock face, roads, trees in groups | built 2026-12-25 |
+| W3 | Borders between maps: one road, the narrow way to the Secret Woods, quick first visits | built 2026-12-26 |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
 A reshaped map must also mind: villager walks (note 80), heart event stages, festival layers, forage regions, the wild pond and
@@ -589,3 +590,36 @@ An independent reviewer said ship after small fixes: Secret Woods 90, green 90, 
 - **Left:** no spouse's corner. The routes name the map `farm`, so on this farm a spouse is not seen from 6:30 to 7:30 (the yard) and,
   on a fair evening, from 18:00 to about 21:30 (the corner), and the corner's props are missing. Rain, snow and winter evenings are
   spent indoors and work.
+
+### W3: borders between maps (2026-12-26)
+
+What a player saw jump on the way from map to map, after the final review (`final-borders-*.png`). All decisions are Claude's.
+
+- **One road colour:** every earth road is the plain field earth Hearthwell's were approved with. The wild maps' paler dust (E4) and the
+  farms' cream path tiles are gone. No map file changed: `path` cells are only drawn as field earth, with the soft outline, on both farms
+  too (`wildEarth` in `art-terrain.ts`), and a farm's road runs on through the margin. The path's pebbles and worn rim
+  (note 119 step 12.14, `pathedge.ts`) went with the cream tiles.
+- **One winter track:** ruling G9's packed snow, fill and rim, on the wild maps' roads and earth trails. Stone floors and sand stay. On the
+  Woodland farm, whose roads are field earth, the earth that leads on from a gate is track as well; the Standard farm's other field
+  earth stays under the snow (note 120 ruling 4).
+- **Not a stream:** footprints on the track and dry grass at its rim, on every map alike (`trackMarks` in `wintertrack.ts`, the dune
+  sheet's tufts). Cart ruts were tried and read as cracks in ice.
+- **Exits:** a map edge that leads outdoors is walked through however narrow (`doorstep.ts`), so the Forest's 2 tile way to the Secret
+  Woods needs no Action. The log still shuts it. A test walks every edge exit of every map both ways. Not at an edge, so
+  still by Action: the ferry, the carts of the festival maps, and doors, the Woodland farm's cave among them.
+- **First visits:** the ground of the maps next door is painted ahead, the nearest way out first, 4 ms of a frame while walking and 8 at
+  rest (`bake-ahead.ts`; the painters are generators, `core/work.ts`). What is missing is finished behind the fade.
+  Up to 22 million pixels of finished ground are kept (88 MB, was 52), so Hearthwell and its neighbours all stay.
+- **Times**, production build in a headless browser, summer, from leaving to the first frame there (200 ms of it the fade out):
+
+  | First visit | Left at once | After 8 s on the map before |
+  | --- | --- | --- |
+  | Forest | 2.6 s | 0.7 s |
+  | Mountain | 1.5 s | 0.6 s |
+  | Hearthwell | 1.9 s | 0.5 s |
+  | Delta | 2.1 s | 0.5 s |
+
+- **Left on speed:** a player who leaves within the first seconds still waits, as before. Most slices stay under 20 ms, but one of 47 ms was
+  seen. Winter is more work (the Forest about 3.5 s of painting against 2 s) and its visits were not timed.
+- **Left on looks:** the winter track still hints at a stream where it is widest and at the Quarry bridge.
+- **Review images:** `art-source/build/review/wild/w3-*.png`.
