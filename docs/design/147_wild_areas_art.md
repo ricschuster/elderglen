@@ -622,24 +622,36 @@ What a player saw jump on the way from map to map, after the final review (`fina
 - **One winter track:** ruling G9's packed snow, fill and rim, on the wild maps' roads and earth trails. Stone floors and sand stay. On the
   Woodland farm, whose roads are field earth, the earth that leads on from a gate is track as well; the Standard farm's other field
   earth stays under the snow (note 120 ruling 4).
-- **Not a stream:** footprints on the track and dry grass at its rim, on every map alike (`trackMarks` in `wintertrack.ts`, the dune
-  sheet's tufts). Cart ruts were tried and read as cracks in ice.
+- **Not a stream (W3b, after the review):** the track is only a little bluer and darker than the snow. No blue line at its rim: the edge is
+  broken snow with bare earth here and there. On it lie thin patches of snow, boot prints and, at the rim, dry grass, on every map alike
+  (`wintertrack.ts`). Cart ruts were tried and read as cracks in ice.
 - **Exits:** a map edge that leads outdoors is walked through however narrow (`doorstep.ts`), so the Forest's 2 tile way to the Secret
   Woods needs no Action. The log still shuts it. A test walks every edge exit of every map both ways. Not at an edge, so
   still by Action: the ferry, the carts of the festival maps, and doors, the Woodland farm's cave among them.
-- **First visits:** the ground of the maps next door is painted ahead, the nearest way out first, 4 ms of a frame while walking and 8 at
-  rest (`bake-ahead.ts`; the painters are generators, `core/work.ts`). What is missing is finished behind the fade.
-  Up to 22 million pixels of finished ground are kept (88 MB, was 52), so Hearthwell and its neighbours all stay.
-- **Times**, production build in a headless browser, summer, from leaving to the first frame there (200 ms of it the fade out):
+- **First visits (W3b):** the ground of the maps next door is painted ahead (`bake-ahead.ts`), as follows:
+  - The slow sums (grass tones, woods floor, outlines, ponds, drifts) go to up to three workers (`core/awayjobs.ts`, `away.ts`). Without
+    workers the game does them itself. The painting left on the game's thread fell from about 1.8 s to 0.6 s for the summer Forest.
+  - The way out the player walks towards comes first (`core/ways.ts`); what was begun for another map is kept.
+  - It takes 4 ms of a frame while walking and 8 at rest, and up to 9 and 13 when the frame has time left.
+  - It starts on the title and new game screens, and from indoors it paints the maps round the one outside.
+  - A map that is not done when the screen is dark is finished there bit by bit, for 3 s at most, not in one long stop.
+  - Up to 22 million pixels of finished ground are kept (88 MB, was 52), so Hearthwell and its neighbours all stay.
+- **Times (W3b)**, fresh game without the title screen, production build, headless, middle of three runs, from leaving to the first
+  frame there (200 ms of it the fade out). "Longest stop" is the longest frame on the way:
 
-  | First visit | Left at once | After 8 s on the map before |
-  | --- | --- | --- |
-  | Forest | 2.6 s | 0.7 s |
-  | Mountain | 1.5 s | 0.6 s |
-  | Hearthwell | 1.9 s | 0.5 s |
-  | Delta | 2.1 s | 0.5 s |
+  | First visit | Without W3 | Now | Longest stop, without and now |
+  | --- | --- | --- | --- |
+  | Farm to Forest, 8 to 9 s of walking | 2.7 s | 1.1 s | 2.3 s, 0.6 s |
+  | Farm to Hearthwell, 6 s | 2.2 s | 0.9 s | 1.9 s, 0.4 s |
+  | Hearthwell to Mountain, 30 s | 1.4 s | 0.5 s | 1.1 s, 0.3 s |
+  | Farm to Forest, left at once | 3.1 s | 2.5 s | 2.5 s, 0.5 s |
+  | Farm to Hearthwell, left at once | 2.5 s | 1.9 s | 1.9 s, 0.4 s |
+  | Winter, farm to Forest, 8 s at the gate | 4.3 s | 0.9 s | 4.0 s, 0.5 s |
+  | Winter, farm to Hearthwell, 10 s | 4.0 s | 0.7 s | 3.7 s, 0.3 s |
+  | Winter, Hearthwell to Mountain, 30 s | 2.3 s | 0.6 s | 2.0 s, 0.2 s |
 
-- **Left on speed:** a player who leaves within the first seconds still waits, as before. Most slices stay under 20 ms, but one of 47 ms was
-  seen. Winter is more work (the Forest about 3.5 s of painting against 2 s) and its visits were not timed.
-- **Left on looks:** the winter track still hints at a stream where it is widest and at the Quarry bridge.
-- **Review images:** `art-source/build/review/wild/w3-*.png`.
+  On the dev server farm to Forest is 2.8 s without W3, 1.6 s with the first W3 and 1.0 s now; the review's 5 s was not seen again.
+  After 6 s on the title screen, leaving for the Forest at once takes 0.9 s.
+- **Left on speed:** walking frames in the headless browser, which draws in software, went from about 37 to 45 ms in the middle. Not
+  yet tried on a tablet, nor the workers in the desktop app. Making the sprites on arrival (0.3 to 0.5 s) is the stop that is left.
+- **Review images:** `art-source/build/review/wild/w3-*.png`, and `w3b-*.png` for the winter track before and after.
