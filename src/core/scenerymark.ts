@@ -105,6 +105,15 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   brazier: 3,
   "brazier-lit": 3,
   "snow-lantern": 2,
+  // Lamplight Evening (note 147 M4): the lanterns on the water are small and many.
+  "bonfire-lit": 4,
+  "lantern-stall": 3,
+  "lantern-pole": 3,
+  "lantern-basket": 2,
+  "lantern-string": 2,
+  "float-lantern-a": 1,
+  "float-lantern-b": 1,
+  "float-lantern-c": 1,
 };
 
 /** The picture a piece shows while the village lamps burn (note 129), if it has one. */

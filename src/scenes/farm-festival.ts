@@ -53,6 +53,7 @@ import {
 } from "./farm-festival-net";
 import { clearHunt, drawPackets, huntClock } from "./hunt-packets";
 import { LOCAL_PLAYER } from "../core/players";
+import { sceneryKey } from "../core/scenery";
 import { DEPTH, sortDepth } from "./depth";
 import { tileOf } from "../core/movement";
 import { hallRestored } from "../core/bundles";
@@ -280,35 +281,53 @@ export function onLaunchLine(
   return inside(here) || inside(front);
 }
 
-/** A glowing dot that drifts away from the player over the water and fades, for the lantern launch. */
-export function driftLantern(farm: FarmScene): void {
+/** How long a drifting lantern is seen, and how far it goes, in tiles. */
+const DRIFT_MS = 5000;
+const DRIFT_TILES = 5;
+
+/**
+ * A lantern that drifts away from the player over the water and fades: up the river at the Night
+ * Market, out to the sea (`down`) on Lamplight Evening, where it is the painted one (note 147 M4).
+ */
+export function driftLantern(farm: FarmScene, down = false): void {
   const ts = farm.map.tileSize;
-  const dot = farm.add
-    .circle(farm.pos.x + ts / 2, farm.pos.y, 5, 0xffc860, 1)
-    .setDepth(850);
-  farm.uiCamera.ignore(dot);
+  const x = farm.pos.x + ts / 2;
+  const from = down ? farm.pos.y + 1.6 * ts : farm.pos.y;
+  const frame = (n: number) => sceneryKey("float-lantern-a", "summer", n % 4);
+  const painted = down && farm.textures.exists(frame(0));
+  const light = painted
+    ? farm.add.image(x, from, frame(0)).setOrigin(0.5, 1)
+    : farm.add.circle(x, from, 5, 0xffc860, 1);
+  light.setDepth(DEPTH.above);
+  farm.uiCamera.ignore(light);
   farm.tweens.add({
-    targets: dot,
-    x: dot.x + Phaser.Math.Between(-3, 3) * ts,
-    y: dot.y - 5 * ts,
-    alpha: 0,
-    duration: 5000,
-    ease: "Sine.easeIn",
-    onComplete: () => dot.destroy(),
+    targets: light,
+    x: x + Phaser.Math.Between(-3, 3) * ts,
+    y: from + (down ? DRIFT_TILES : -DRIFT_TILES) * ts,
+    alpha: { value: 0, ease: "Cubic.easeIn" },
+    duration: DRIFT_MS,
+    ease: "Sine.easeInOut",
+    onUpdate: () => {
+      if (light instanceof Phaser.GameObjects.Image)
+        light.setTexture(frame(Math.floor(farm.time.now / 160)));
+    },
+    onComplete: () => light.destroy(),
   });
 }
 
 /** Sets the held lantern afloat and lets it drift off. */
 export function launchLanternAt(farm: FarmScene): void {
   if (farm.net)
-    return askSay(farm, { kind: "lantern-launch" }, () => driftLantern(farm));
+    return askSay(farm, { kind: "lantern-launch" }, () =>
+      driftLantern(farm, true),
+    );
   const problem = launchProblem(farm.state);
   if (problem) {
     farm.tell(problem);
     return farm.render();
   }
   const r = launchLantern(farm.state);
-  if (r) driftLantern(farm);
+  if (r) driftLantern(farm, true);
   farm.message = r
     ? `Your lantern drifts out with the rest. They like you a little more.${r.keepsake ? " You keep a small lantern." : ""}`
     : "";
