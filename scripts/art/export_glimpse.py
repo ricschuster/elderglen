@@ -380,6 +380,14 @@ FARM_BUILDINGS = (
        ("site-stable-spring", "objects/site-stable.png", (32, 59)),
        ("site-silo-spring", "objects/site-silo.png", (24, 95))]
 )
+# Note 147 W2: the village's windows lit from inside, each over its building's own picture and with
+# its anchor (scenery-village-seed.py). The ruined hall has none.
+BUILDINGS_LIT = [
+    (key.replace("-spring", "-lit-spring"), rel.replace(".png", "-lit.png"), at)
+    for key, rel, at in BUILDINGS
+    if os.path.exists(os.path.join(SRC, rel.replace(".png", "-lit.png")))
+    and not key.startswith("building-cottage")
+]
 # Field clutter (note 119 step 10.6): small stones, boulders (look only, a stone rock all
 # the same) and weeds, each anchored at its bottom centre; the painter picks one per tile.
 CLUTTER = [
@@ -464,6 +472,9 @@ def wildcliffs(pal):
 # giant oak does not set every piece's cell. A name in SCENERY_ONLY is left out elsewhere.
 SCENERY = {
     "scenery-small-spring": [
+        # package W2: Hearthwell's gardens
+        "garden-fence-left", "garden-fence-mid", "garden-fence-right", "garden-fence-post",
+        "garden-wall-a", "garden-wall-b", "garden-wall-left", "garden-wall-right",
         "bush-small-a", "bush-small-b", "bramble", "fern-small", "fern-medium", "grass-tuft",
         "bluebells", "dock-leaves", "mushroom-log", "old-stump", "boulder-small", "camp-fire-out",
         "camp-fire-0", "camp-fire-1", "camp-fire-2", "camp-fire-3", "camp-bench", "camp-pack",
@@ -489,6 +500,9 @@ SCENERY = {
         # package A6c: Hearthwell's festivals
         "hall-wreath"],
     "scenery-spring": [
+        # package W2: Hearthwell's gardens
+        "garden-hedge-a", "garden-hedge-b", "garden-hedge-left", "garden-hedge-right",
+        "veg-bed-a", "veg-bed-b", "flower-bed-a", "flower-bed-b", "herb-bed",
         "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
         "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
         "toadstools-front", "camp-tent", "camp-kettle", "signpost", "footbridge", "reeds-a",
@@ -589,7 +603,7 @@ MIDWINTER = ["feast-tree", "feast-tree-lit", "feast-table-west", "feast-table-we
              "hall-spread-b-lit", "hall-candles", "hall-candles-lit", "hall-pudding", "hall-pudding-lit",
              "hall-garland", "hall-mantel", "hall-wreath", "hall-tree", "hall-tree-lit"]
 SCENERY_ONLY |= {n: ["spring"] for n in PARADE} | {n: ["summer"] for n in CAKES} | {n: ["winter"] for n in MIDWINTER}
-SCENERY_ONLY |= {n: ["summer", "fall", "winter"] for n in BOTH} | {"flower-tub": ["spring", "summer"]}
+SCENERY_ONLY |= {n: ["summer", "fall", "winter"] for n in BOTH} | {"flower-tub": ["spring", "summer", "fall", "winter"]}
 SCENERY_ONLY |= {n: ["summer", "winter"] for n in LAMPLIGHT if n.startswith(("lantern-basket", "float-"))}
 
 
@@ -1539,6 +1553,7 @@ def export(pal):
         tea.append((f"tea-bush-{n}-spring", f"plants/tea-bush-{n}.png", (w // 2, h - 1)))
     objects("objects", "tea-bush-spring", tea, pal)
     objects("buildings", "buildings-spring", BUILDINGS, pal)
+    objects("buildings", "buildings-lit-spring", BUILDINGS_LIT, pal)
     objects("buildings", "greenhouse-spring", GREENHOUSE, pal)
     objects("buildings", "farm-buildings-spring", FARM_BUILDINGS, pal)
     objects("buildings", "mill-wheel-spring", WHEEL, pal)

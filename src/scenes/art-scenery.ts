@@ -22,6 +22,7 @@ import {
 } from "./art-terrain";
 import { DEPTH, sortDepth } from "./depth";
 import type { MapLayerArt } from "./mapart";
+import { SHADOW_DROP, footShadowKey } from "./footshadow";
 import { ensureShadowOval, tintAt } from "./shadows";
 
 /** How long one frame of a moving piece shows, in ms. */
@@ -85,8 +86,8 @@ export function wakeScenery(
   return woken;
 }
 
-/** On a lantern's picture: shows it lit or unlit. */
-const LANTERN_DATA = "sceneryLantern";
+/** On a lantern's picture, or a lit window's: shows it lit or unlit. */
+export const LANTERN_DATA = "sceneryLantern";
 
 /** Shows the lanterns among a map's drawn objects lit or unlit (notes 129 and 147). */
 export function lightScenery(
@@ -123,7 +124,18 @@ export function drawPiece(
     // Flat pieces lie under the figures and their shadows; the rest sort as the trees do.
     .setDepth(piece.flat ? DEPTH.decal + 0.2 : sortDepth(y - 4));
   const objects = [image];
-  if (piece.shadow > 0) {
+  if (piece.texture) {
+    // One of the finished trees: the woods' own foot shadow, and it shakes and fades as they do.
+    const shadow = scene.add
+      .image(
+        x,
+        y - 1 + SHADOW_DROP,
+        footShadowKey(scene, "tree", piece.shadow, { x, y }),
+      )
+      .setDepth(DEPTH.decal);
+    objects.unshift(shadow);
+    image.setData(WOOD_SHADOW_DATA, shadow);
+  } else if (piece.shadow > 0) {
     const tall = piece.seeThrough ? 24 : piece.shadow >= 40 ? 8 : 5;
     const height = Math.min(Math.max(Math.round(piece.shadow * 0.3), 3), tall);
     const shadow = scene.add
@@ -140,7 +152,7 @@ export function drawPiece(
   if (piece.seeThrough)
     image
       .setData(WOOD_CANOPY_DATA, image.originY * image.height)
-      .setData(FADE_ALONE_DATA, true);
+      .setData(FADE_ALONE_DATA, piece.texture === undefined);
   const lit = litScenery(name);
   const hasLit = lit && scene.textures.exists(sceneryKey(lit, from));
   // The piece shown now, itself or its lit picture, and its own frames: any piece may move.

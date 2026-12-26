@@ -1,6 +1,15 @@
 {
   "cell": [66, 64],
   "names": [
+    "scenery-spring-garden-hedge-a",
+    "scenery-spring-garden-hedge-b",
+    "scenery-spring-garden-hedge-left",
+    "scenery-spring-garden-hedge-right",
+    "scenery-spring-veg-bed-a",
+    "scenery-spring-veg-bed-b",
+    "scenery-spring-flower-bed-a",
+    "scenery-spring-flower-bed-b",
+    "scenery-spring-herb-bed",
     "scenery-spring-bush-a",
     "scenery-spring-bush-b",
     "scenery-spring-bush-c",
@@ -118,6 +127,15 @@
     "scenery-spring-parade-standard"
   ],
   "anchors": {
+    "scenery-spring-garden-hedge-a": [33, 63],
+    "scenery-spring-garden-hedge-b": [33, 63],
+    "scenery-spring-garden-hedge-left": [33, 63],
+    "scenery-spring-garden-hedge-right": [33, 63],
+    "scenery-spring-veg-bed-a": [33, 63],
+    "scenery-spring-veg-bed-b": [33, 63],
+    "scenery-spring-flower-bed-a": [33, 63],
+    "scenery-spring-flower-bed-b": [33, 63],
+    "scenery-spring-herb-bed": [33, 63],
     "scenery-spring-bush-a": [33, 63],
     "scenery-spring-bush-b": [33, 63],
     "scenery-spring-bush-c": [33, 63],

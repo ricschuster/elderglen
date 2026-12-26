@@ -37,6 +37,7 @@ import { lampsLit, nightDepth } from "../core/clock";
 import { nightTintOn } from "../core/woodlight";
 import { festivalHolds } from "../core/festivalroutes";
 import { sceneryGlows } from "../core/scenerymark";
+import { houseGlows } from "../core/villagelights";
 import { drawnMinutes } from "../core/festivalclock";
 import { pieceById } from "../core/songs";
 import { isRaining } from "../core/weather";
@@ -649,7 +650,10 @@ export class HeartEventScene extends Phaser.Scene {
     night.fill((r! << 16) | (g! << 8) | b!, 1);
     if (!on) return;
     const size = this.textures.getFrame(POOL_KEY).width;
-    for (const l of sceneryGlows(map.scenery))
+    for (const l of [
+      ...sceneryGlows(map.scenery),
+      ...houseGlows(map, id, hallRestored(this.state.hall)),
+    ])
       night.stamp(
         ...poolStamp(
           l,

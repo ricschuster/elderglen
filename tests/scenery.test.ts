@@ -31,7 +31,7 @@ describe("wild scenery table (note 147 A3a)", () => {
   it("has an exported picture for every piece in its seasons, and no other", () => {
     for (const season of GLIMPSE_SEASONS) {
       const want = SCENERY_NAMES.filter(
-        (n) => sceneryIn(n, season) === n,
+        (n) => sceneryIn(n, season) === n && !SCENERY_PIECES[n].texture,
       ).flatMap((n) =>
         Array.from({ length: SCENERY_PIECES[n].frames ?? 1 }, (_, f) =>
           sceneryKey(n, season, f),

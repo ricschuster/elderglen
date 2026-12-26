@@ -1,0 +1,31 @@
+{
+  "cell": [288, 224],
+  "names": [
+    "inn-lit-summer",
+    "outpost-lit-summer",
+    "library-lit-summer",
+    "healer-lit-summer",
+    "store-lit-summer",
+    "hatter-lit-summer",
+    "smithy-lit-summer",
+    "sawmill-lit-summer",
+    "burrow-young-lit-summer",
+    "burrow-retired-lit-summer",
+    "burrow-gardener-lit-summer",
+    "long-table-restored-lit-summer"
+  ],
+  "anchors": {
+    "inn-lit-summer": [144, 223],
+    "outpost-lit-summer": [152, 223],
+    "library-lit-summer": [152, 223],
+    "healer-lit-summer": [152, 203],
+    "store-lit-summer": [152, 223],
+    "hatter-lit-summer": [152, 223],
+    "smithy-lit-summer": [152, 223],
+    "sawmill-lit-summer": [152, 223],
+    "burrow-young-lit-summer": [152, 223],
+    "burrow-retired-lit-summer": [152, 223],
+    "burrow-gardener-lit-summer": [152, 223],
+    "long-table-restored-lit-summer": [144, 223]
+  }
+}

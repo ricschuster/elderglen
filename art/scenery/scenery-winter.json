@@ -1,6 +1,15 @@
 {
   "cell": [66, 64],
   "names": [
+    "scenery-winter-garden-hedge-a",
+    "scenery-winter-garden-hedge-b",
+    "scenery-winter-garden-hedge-left",
+    "scenery-winter-garden-hedge-right",
+    "scenery-winter-veg-bed-a",
+    "scenery-winter-veg-bed-b",
+    "scenery-winter-flower-bed-a",
+    "scenery-winter-flower-bed-b",
+    "scenery-winter-herb-bed",
     "scenery-winter-bush-a",
     "scenery-winter-bush-b",
     "scenery-winter-bush-c",
@@ -144,6 +153,15 @@
     "scenery-winter-hall-mantel"
   ],
   "anchors": {
+    "scenery-winter-garden-hedge-a": [33, 63],
+    "scenery-winter-garden-hedge-b": [33, 63],
+    "scenery-winter-garden-hedge-left": [33, 63],
+    "scenery-winter-garden-hedge-right": [33, 63],
+    "scenery-winter-veg-bed-a": [33, 63],
+    "scenery-winter-veg-bed-b": [33, 63],
+    "scenery-winter-flower-bed-a": [33, 63],
+    "scenery-winter-flower-bed-b": [33, 63],
+    "scenery-winter-herb-bed": [33, 63],
     "scenery-winter-bush-a": [33, 63],
     "scenery-winter-bush-b": [33, 63],
     "scenery-winter-bush-c": [33, 63],
