@@ -1,9 +1,9 @@
-# Ring 1 lore: rewritten texts (draft)
+# Ring 1 lore: rewritten texts (approved)
 
-Status: draft, 2026-12-26, waits on the owner's read. For the locked story in `09_story_and_lore.md`. Each text here
+Status: approved by the owner 2026-12-26, not yet in the game. For the locked story in `09_story_and_lore.md`. Each text here
 replaces the one with the same id in `144_ring1_lore_texts.md` and in `src/content/`. Texts not listed stay as they are.
 
-**One thing to confirm.** Serving Night goes round the houses, so in the last winter it was Hearthwell's turn again. The
+**Confirmed by the owner.** Serving Night goes round the houses, so in the last winter it was Hearthwell's turn again. The
 Queen sent word, the valley waited, and as far as anybody knew she never came. This keeps `song-place` whole.
 
 ## Pages
@@ -182,4 +182,4 @@ _Hattie takes off her apron and hangs it on the first hook._
 ## Read again, no change needed
 
 - `page-05`: the road stops in the valley because Aldith found her supper there. A joke, not a claim to be important.
-- `song-place`: all five verses hold, with the point to confirm above.
+- `song-place`: all five verses hold, with the point confirmed above.

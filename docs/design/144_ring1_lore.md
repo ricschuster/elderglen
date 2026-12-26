@@ -325,7 +325,7 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 
 ## To rewrite (2026-12-26)
 
-For the locked story in note 09. New wording is drafted in `drafts/ring1_lore_rewrites.md` and waits on the owner.
+For the locked story in note 09. The new wording is in `drafts/ring1_lore_rewrites.md`, approved by the owner.
 Nothing is changed yet: the words are in the texts note and in
 `src/content/` (`lore-pages.json`, `songs.json`, `story-scenes/hall.json`).
 
