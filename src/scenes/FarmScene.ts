@@ -1823,7 +1823,7 @@ export class FarmScene extends Phaser.Scene {
       if (this.ladderArmed) return this.descend();
     } else this.ladderArmed = true;
     // Walking onto an open-land exit, or out of a building, takes it. Doors into buildings need opening (click or Action).
-    const found = this.map.exitAt(here.x, here.y);
+    const found = this.map.exitUnder(here.x, here.y);
     const onExit = found && this.isWalkThrough(found) ? found : undefined;
     this.walkIntoPlaceHere(here);
     if (!onExit) this.exitArmed = true;
@@ -2470,9 +2470,12 @@ export class FarmScene extends Phaser.Scene {
   /** True when the player is near enough to a tile to work what stands on it. */
   private inReach(at: Vec): boolean {
     const here = tileOf(this.pos, PLAYER, this.map.tileSize);
-    // A hall scroll hangs over its tile, so a head beside it is two tiles off (note 148).
-    const reach = this.map.serviceAt(at.x, at.y)?.kind === "hall" ? 2 : 1;
-    return Math.max(Math.abs(at.x - here.x), Math.abs(at.y - here.y)) <= reach;
+    const across = Math.abs(at.x - here.x);
+    const down = here.y - at.y;
+    // A hall scroll hangs over its tile, so a head beside it has its feet up to three tiles under (note 148).
+    return this.map.serviceAt(at.x, at.y)?.kind === "hall"
+      ? across <= 2 && down >= -1 && down <= 3
+      : across <= 1 && Math.abs(down) <= 1;
   }
 
   /** What a click means, when it is within the player's reach. */

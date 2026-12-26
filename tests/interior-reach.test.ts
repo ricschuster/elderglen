@@ -63,6 +63,24 @@ describe("every rebuilt interior is reachable from its door", () => {
   });
 });
 
+describe("the whole opening of a doorway is the way out", () => {
+  it("takes the door from every open tile beside it, and from nowhere else", () => {
+    const hall = maps.get("hall");
+    const door = hall.exits.find((e) => e.id === "door")!;
+    for (const x of [25, 26, 27, 28])
+      expect(hall.exitUnder(x, door.y), `x ${x}`).toBe(door);
+    expect(hall.exitUnder(24, door.y)).toBeUndefined();
+    expect(hall.exitUnder(26, door.y - 1)).toBeUndefined();
+  });
+
+  it("leaves outdoor ground beside a door alone", () => {
+    const farm = maps.get("farm");
+    const e = farm.exits.find((d) => d.id === "greenhouse")!;
+    expect(farm.exitUnder(e.x, e.y)).toBe(e);
+    expect(farm.exitUnder(e.x, e.y + 1)).toBeUndefined();
+  });
+});
+
 describe("every interior door is one tile, like the door outside", () => {
   it("has a one tile door exit that is walkable, in every interior", () => {
     for (const id of all) {

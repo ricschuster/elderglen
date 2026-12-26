@@ -1066,6 +1066,21 @@ export class FarmMap {
     );
   }
 
+  /**
+   * The exit a walker on this tile takes. Out of a building (its exit is named "door") the whole opening is the way
+   * out: some doorways are wider than the one tile of their door, and a step beside it met only the wall (note 148).
+   */
+  exitUnder(x: number, y: number): Exit | undefined {
+    const on = this.exitAt(x, y);
+    if (on || this.isBlocked(x, y)) return on;
+    const door = this.exits.find((e) => e.id === "door" && e.y === y);
+    if (!door) return undefined;
+    const step = Math.sign(door.x - x);
+    for (let i = x; i !== door.x; i += step)
+      if (this.isBlocked(i, y)) return undefined;
+    return door;
+  }
+
   /** The service on this tile, if any. */
   serviceAt(x: number, y: number): Service | undefined {
     return this.services.find((s) => s.x === x && s.y === y);

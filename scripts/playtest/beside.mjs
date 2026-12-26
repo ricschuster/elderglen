@@ -125,6 +125,19 @@ try {
   check("a left click on a scroll opens it", (await scenes()).includes("hall"));
   await p.keyboard.press("Escape");
   await sleepMs(400);
+  // Where the sixth player stood: a row lower still, and a step left of the way out.
+  await go("hall", 22, 24);
+  const low = await face("left");
+  check("a scroll beside a head a row lower answers", !!low, low?.words);
+  await go("hall", 26, 30);
+  await p.keyboard.down("s");
+  await sleepMs(1500);
+  await p.keyboard.up("s");
+  await sleepMs(1200);
+  const out = await p.evaluate(
+    () => window.__game.scene.getScene("farm").mapId,
+  );
+  check("the doorstop does not bar the way out", out === "hearthwell", out);
   await go("hall", 27, 22);
   await click(32, 21, "right");
   const far = (await bot.dbg()).message;
