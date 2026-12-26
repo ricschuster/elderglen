@@ -1,6 +1,6 @@
 # 144 Ring 1 lore: the kingdom of the road
 
-**Partly replaced 2026-12-26.** Where this note differs from "Kestrey and the rings" in note 09, note 09 wins.
+**Partly replaced 2026-12-26.** Where this note differs from "The true story of ring 1" in note 09, note 09 wins.
 
 Status: written 2026-12-22 under the completion run (note 143, block B, rulings 4 and 5). Nothing is built. Note
 09 is binding and this note only adds to it. The finished texts are in `144_ring1_lore_texts.md`. All numbers are
@@ -325,7 +325,8 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 
 ## To rewrite (2026-12-26)
 
-For the story in note 09, "Kestrey and the rings". Nothing is changed yet: the words are in the texts note and in
+For the locked story in note 09. New wording is drafted in `drafts/ring1_lore_rewrites.md` and waits on the owner.
+Nothing is changed yet: the words are in the texts note and in
 `src/content/` (`lore-pages.json`, `songs.json`, `story-scenes/hall.json`).
 
 | Text | What no longer fits |

@@ -582,6 +582,29 @@ nothing and she never mentions it (see Neglect).
   Open: the exact gold and item counts (note 07), and how she differs from
   Radagast beyond the hook.
 
+### The true story of ring 1 (locked by the owner, 2026-12-26)
+
+This is the settled version. Where anything else in the notes or the game text differs, this wins. Do not re-ask.
+
+1. An age ago an evil rose to huge power and was pushed back. The world went quiet, and people slowly forgot.
+2. In that quiet a kingdom grew, Kestrey, along a road with houses where any traveller was fed. Its capital was
+   Highsill, far in the east.
+3. The road's last and smallest house was in our valley. It fed whoever came that far. It is now the hall.
+4. The ruler served the midwinter soup at a different house each year. When it was Hearthwell's turn she borrowed the
+   cook's hat, and hats have stayed on ever since.
+5. Guests repaid a meal by helping the next person, and one extra place was always laid for whoever was still on the
+   road.
+6. About 500 years ago the dark began to stir again. Lamps failed, travel grew rare and the kingdom faded. Only a few
+   people saw why, and nobody believed them.
+7. Those few cut his name out of the books and let small places be forgotten, to keep them safe.
+8. One midwinter night a stranger knocked at the hall's back door, washed up and left. It was Queen Edony, saying
+   goodbye. The next day friends took the bridge down and numbered its stones.
+9. Edony went home to Highsill and kept its kitchens lit.
+
+When the game begins, ring 1 keeps its hats, ledgers and extra plate and has no idea why; in ring 2 the elves are
+starting to leave; in ring 3 Highsill is at war and thinks the valley is long gone. The player mends the hall for
+ordinary, neighbourly reasons. That fills the table, which brings back the bridge, which reopens the road.
+
 ### Kestrey and the rings, owner answers (2026-12-26)
 
 - **What ring 1 should feel like (owner).** Folk living together in peace, mostly unaware of what goes on outside
