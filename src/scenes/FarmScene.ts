@@ -172,6 +172,7 @@ import {
 import { CanopyFade, FadeLayer } from "./canopy";
 import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
+import { Fireflies } from "./fireflies";
 import { MillWheel } from "./mill-wheel";
 import { SoilWear } from "./soilwear";
 import { soilLayerOf } from "./soil-layer";
@@ -665,6 +666,7 @@ export class FarmScene extends Phaser.Scene {
   ambient = new Ambient((image) => this.uiCamera.ignore(image));
   /** The sawmill's turning water wheel in the village river (note 126, WH1, look only). */
   millWheel = new MillWheel((image) => this.uiCamera.ignore(image));
+  fireflies = new Fireflies((image) => this.uiCamera.ignore(image));
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
   /** Bombs lit and counting down on this map. Never saved: they go off at once on leaving (note 89). */
@@ -1028,6 +1030,13 @@ export class FarmScene extends Phaser.Scene {
     // its sources (a farm map in spring with the glimpse art on).
     this.ambient.load(this, ambientSourcesOf(this));
     this.touch.setWind(this.ambient.windField());
+    this.fireflies.load(
+      this,
+      this.mapId,
+      this.map,
+      dateOf(this.state.day.clock.day).season,
+      isRaining(this.state.weather),
+    );
     this.millWheel.load(
       this,
       this.map.regions,
@@ -2406,15 +2415,11 @@ export class FarmScene extends Phaser.Scene {
     this.wearOf()?.update(now);
     this.millWheel.update(now);
     const light = this.lightMinutes();
-    this.ambient.update(
-      now,
-      light,
-      this.pos.x,
-      this.pos.y,
-      this.openAir
-        ? nightDepth(dateOf(this.state.day.clock.day).season, light)
-        : 0,
-    );
+    const night = this.openAir
+      ? nightDepth(dateOf(this.state.day.clock.day).season, light)
+      : 0;
+    this.fireflies.update(now, night);
+    this.ambient.update(now, light, this.pos.x, this.pos.y, night);
   }
 
   /** The door on the faced tile, or the one under the player. */

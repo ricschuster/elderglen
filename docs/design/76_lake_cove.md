@@ -182,3 +182,23 @@ legend waits (below).
 - **Playtest:** `npm run playtest:cove` (finds the ferry a wreck, repairs it by
   flag, crosses, casts on the cove, opens the chest and finds it bare the second
   time, sleeps, and steps back on the boat).
+
+## Reshaped (2026-12-25, note 147 M5)
+
+The map is drawn by hand now: a hollow in the rock, lit by lanterns. Size, the exit, the entry, the treasure, the fish table, forage
+count and cap, the shore rock's writing and the heart event marks are as they were. Coordinates above that differ are the older layout.
+
+- **Rock:** cliffs all round with woods on the rim. The north wall's foot swings between y 4 and y 11; there are shoulders over the west
+  lawn (x 2 to 6, y 20 to 27) and on the east side (x 45 to 47, y 19 to 27), and the south rim is seen from behind.
+- **Landing:** the ferry lies in an inlet (x 0 to 7, y 5 to 10) that runs out west through the rock. The quay is x 8 to 10, y 7 to 10, with
+  the exit on its west edge at its old place. A brook joins the inlet to the lake along the cliff's foot, under a footbridge (14 to 16, 8 to 9).
+- **Lake:** about the same bounds, now with bays and a point on the east shore, and a willow isle with a lantern (29 to 34, 17 to 21) that nobody
+  can reach. The inlet, the brook and the plunge are cove water too, with the same fish.
+- **The fall:** at (36, 7), into a plunge crossed on five stepping stones (34 to 38, 10). They are part of the way round.
+- **Trail:** a sandy path, two tiles wide, all round the lake. The ring of bare path is gone.
+- **Lanterns:** at every turn of the trail and on the isle, and a lamp on the quay. All burn at dusk.
+- **Bench:** at (24 to 26, 35), one row further north, between two lanterns, facing the isle.
+- **Shore rock:** a boulder at (10 to 11, 32) carries the writing, with a lantern beside it.
+- **Treasure:** the glinting stones at (41, 36), between boulders.
+- **Trees:** all fixed and none to chop, as before.
+- **Fireflies:** over the banks on dry nights from spring to fall. Look only.
