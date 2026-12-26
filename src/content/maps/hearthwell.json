@@ -10767,7 +10767,7 @@
           "name": "float-lantern-c",
           "class": "scenery",
           "type": "scenery",
-          "x": 984,
+          "x": 968,
           "y": 1176,
           "width": 0,
           "height": 0,
@@ -10824,7 +10824,7 @@
         },
         {
           "id": 768,
-          "name": "bonfire-lit",
+          "name": "bonfire",
           "class": "scenery",
           "type": "scenery",
           "x": 1176,
@@ -10838,7 +10838,7 @@
             {
               "name": "art",
               "type": "string",
-              "value": "bonfire-lit"
+              "value": "bonfire"
             }
           ]
         },

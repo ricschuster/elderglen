@@ -15,7 +15,12 @@ import {
 import { PARADE_SQUARE } from "../src/core/parade";
 import { isPierTile } from "../src/core/marketpier";
 import type { FarmMap, TiledMapJson } from "../src/core/map";
-import { litScenery, sceneryAt, sceneryGlows } from "../src/core/scenerymark";
+import {
+  litScenery,
+  outByNight,
+  sceneryAt,
+  sceneryGlows,
+} from "../src/core/scenerymark";
 import {
   isSceneryName,
   SCENERY_PIECES,
@@ -190,6 +195,25 @@ describe("Hearthwell's festivals in their own pictures (note 147 A6c)", () => {
       expect(isPierTile(63, y)).toBe(true);
       expect(day.isBlocked(63, y)).toBe(false);
     }
+  });
+
+  it("sets no lantern afloat on the bank, and burns the market's fire and lanterns by night only", () => {
+    const market = maps.getWith(
+      "hearthwell",
+      new Set(["festival-night-market"]),
+    );
+    const afloat = market.scenery.filter((m) =>
+      outByNight(m.art as SceneryName),
+    );
+    expect(afloat).toHaveLength(5);
+    const river = (jsons.hearthwell!.layers.find((l) => l.name === "ground")!
+      .data ?? []) as number[];
+    const at = (x: number, y: number) => river[y * jsons.hearthwell!.width + x];
+    for (const m of afloat)
+      expect(at(m.x, m.y), `${m.x},${m.y}`).toBe(at(59, 70));
+    expect(market.scenery.some((m) => m.art === "bonfire-lit")).toBe(false);
+    expect(litScenery("bonfire")).toBe("bonfire-lit");
+    expect(outByNight("market-lanterns")).toBe(false);
   });
 
   it("lights the evening pieces, each on the unlit one's lot", () => {

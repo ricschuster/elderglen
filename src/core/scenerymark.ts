@@ -105,6 +105,7 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   brazier: 3,
   "brazier-lit": 3,
   "snow-lantern": 2,
+  bonfire: 5,
   "bonfire-lit": 5,
   "lantern-string": 3,
   "lantern-basket": 2,
@@ -143,6 +144,10 @@ export function litScenery(name: SceneryName): SceneryName | undefined {
   const lit = `${name}-lit`;
   return isSceneryName(lit) ? lit : undefined;
 }
+
+/** Whether a piece is out only while the lamps burn: the lanterns afloat on the water. */
+export const outByNight = (name: SceneryName): boolean =>
+  name.startsWith("float-lantern-");
 
 /** The glows of a map's lit scenery, for the scene to add to `lightLayer`. */
 export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
