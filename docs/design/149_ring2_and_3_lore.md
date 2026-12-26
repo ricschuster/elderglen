@@ -82,10 +82,22 @@ player). For the ending: a visit to Evenglade and back (the stall and a marriage
 (takes away something the player has, see "Neglect" in note 09); a quiet scene and no change (Stardew, from memory,
 unchecked). For the call: the laid table in the hall (more abstract); both; never said (Stardew, from memory, unchecked).
 
+### The war in ring 3 (owner, 2026-12-26)
+
+- **A real war, just over the hill.** There is real fighting around Highsill, and it can be hinted at. The player sees what it
+  leaves behind: tired soldiers, carts, empty chairs, people waiting for news.
+- **The player does not fight in it.** They help as they always have, by feeding people and mending things.
+- **Why it can be heavier than rings 1 and 2.** A player who gets this far has chosen to, and is most likely committed to the
+  story.
+- The tone rules of note 09 still hold: no scares, no lose state, and Surt is never seen.
+
+_Considered:_ a war of lamps, a long watch with no battles; a war the player fights in (breaks the tone rules); a distant war
+the player only hears of (Stardew, from memory, unchecked).
+
 ## Open
 
 1. Vesperine: her look and nature, and whether she means to leave Evenglade or stay.
-2. How a war in ring 3 fits the tone rules (no scares, Surt never seen).
+2. The war: who or what Highsill fights, whether anyone we know is lost, and how it ends.
 3. How Aldreth descends from the old rulers.
 4. Why Surt's name was in the hall's guest book at all.
 5. The road's name: Candleway, or something like "Queensroad".
@@ -100,4 +112,5 @@ For the session that owns notes 09, 144 and 148 and the game text.
 - Note 09, "The sea elf, owner answers": who the haven elf is, and whether she sails or stays, are settled here.
 - Note 144: Vesperine (`page-12`) is now Thalwen's sister and lives in Evenglade. No ring 1 text changes, and ring 1 must
   not hint at it further.
+- Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
