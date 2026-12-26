@@ -47,6 +47,16 @@ const WAY_SERVICES = new Set(["festival", "festival-leave"]);
 export const isWayService = (kind: string): boolean => WAY_SERVICES.has(kind);
 
 /**
+ * Ways out of doors that stand in a picture of their own (note 147): their tags fade in near the
+ * player, as an edge exit's does, so none lies over the view from far off.
+ */
+const PICTURED_WAYS = new Set(["exit:ferry", "service:tide-bridge"]);
+
+/** Whether an exit (by id) or a service (by kind) is a way drawn in its own picture. */
+export const isPicturedWay = (what: "exit" | "service", key: string): boolean =>
+  PICTURED_WAYS.has(`${what}:${key}`);
+
+/**
  * The objects drawn with the new glimpse art, whose tags hide under it: doors by exit
  * id, counters by service kind. A later step that draws new art for an object adds it
  * here in one line. Not listed, so still placeholders with their tags: the furnace,

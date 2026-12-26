@@ -281,6 +281,7 @@ import {
   isWayOut,
   isAlwaysDrawn,
   isEdgeExit,
+  isPicturedWay,
   isWayService,
   tagMode,
   type TagMode,
@@ -4348,6 +4349,8 @@ export class FarmScene extends Phaser.Scene {
       exit: boolean;
       /** An exit at the map's edge. */
       edge?: boolean;
+      /** A way that stands in its own picture. */
+      way?: boolean;
       drawn: boolean;
       /** A door on a lot drawn as a building picture: the tag hides on any map. */
       pictured?: boolean;
@@ -4363,7 +4366,8 @@ export class FarmScene extends Phaser.Scene {
       if (!text) continue;
       const rect = { x: e.x, y: e.y, w: e.w, h: e.h };
       const edge = isEdgeExit(rect, this.map.width, this.map.height);
-      const exit = edge || (interior && isWayOut(e.id));
+      const way = isPicturedWay("exit", e.id);
+      const exit = edge || way || (interior && isWayOut(e.id));
       const at =
         nearEdges && edge
           ? edgeTagAnchor(rect, TAG_H / ts)
@@ -4375,6 +4379,7 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit,
         edge,
+        way,
         drawn: drawnHere("exit", e.id) || this.cabinDrawn(e.id),
         pictured:
           pictureLotAt(this.mapId, e.x, e.y + e.h - 1) ||
@@ -4390,12 +4395,14 @@ export class FarmScene extends Phaser.Scene {
       const text = this.cabinLabel(s.id) ?? serviceLabel(s.kind, s.id);
       if (!text) continue;
       const rect = { x: s.x, y: s.y, w: 1, h: 1 };
+      const way = isPicturedWay("service", s.kind);
       tags.push({
         x: (s.x + 0.5) * ts,
         y: s.y * ts,
         text,
         rect,
-        exit: isWayService(s.kind),
+        exit: isWayService(s.kind) || way,
+        way,
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
@@ -4420,7 +4427,7 @@ export class FarmScene extends Phaser.Scene {
       const mode = group.every((g) => g.pictured)
         ? "hidden"
         : tagMode(
-            glimpse || (this.openAir && group.every((g) => g.edge)),
+            glimpse || (this.openAir && group.every((g) => g.edge || g.way)),
             group.some((g) => g.exit),
             group.every((g) => g.drawn),
           );
@@ -4521,6 +4528,11 @@ export class FarmScene extends Phaser.Scene {
         limit = Math.min(limit, view.x + (colX - cam.x) / zoom);
       if (top < stripBottom)
         limit = Math.min(limit, view.x + (stripX - cam.x) / zoom);
+      // A place off to the side keeps its tag out there: only one in view is held on screen.
+      if (t.x < view.x || t.x > view.right) {
+        t.o.x = t.x;
+        continue;
+      }
       const lo = view.x + half + 1;
       t.o.x = Math.max(lo, Math.min(t.x, limit - half));
     }

@@ -10,6 +10,7 @@ import {
   isWayOut,
   isAlwaysDrawn,
   isEdgeExit,
+  isPicturedWay,
   isWayService,
   TAG_FADE_MS,
   TAG_NEAR,
@@ -114,6 +115,16 @@ describe("isAlwaysDrawn", () => {
   it("hides the weather glass tag everywhere, not the placeholders", () => {
     expect(isAlwaysDrawn("weather-glass")).toBe(true);
     expect(isAlwaysDrawn("bin")).toBe(false);
+  });
+});
+
+describe("ways out of doors in a picture of their own (note 147 M4)", () => {
+  it("fades the ferry's and the broken footbridge's tags in near the player", () => {
+    expect(isPicturedWay("exit", "ferry")).toBe(true);
+    expect(isPicturedWay("service", "tide-bridge")).toBe(true);
+    expect(isPicturedWay("exit", "elf")).toBe(false);
+    const delta = maps.get("delta");
+    expect(delta.exits.some((e) => e.id === "ferry")).toBe(true);
   });
 });
 
