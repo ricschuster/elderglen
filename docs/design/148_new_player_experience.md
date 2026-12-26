@@ -180,6 +180,17 @@ What worked: the art, the seed tip, farming by mouse, the shop and bin screens, 
   `actionChoice` in the farm scene), after 0.25 s on one thing. Options, "Prompts", on by default. Touch says "Tap:",
   "Hold:" or "Action:" by the scheme. Not shown to a guest, whose Action has its own smaller rules, nor for eating.
 
+### Balance fixes, each with its proof
+
+Proof runs: `npm run sim:finish -- newcomer 1-6 420`. The `newcomer` plays nine days in ten, forgets water one day
+in five, fishes poorly and goes to the hall every fourth day, but keeps what the hall wants, as the journal tells.
+
+1. **The Lamplighter's bundle also teaches the oil maker** (before: farming 8 only). The Hearth Fire in the last room
+   needs oil from everybody. Two of six newcomers had all else done by day 204 and never finished: they had stopped at
+   farming 7, and nothing told them that a level was what they lacked. The bundle takes any two of lamps, oil and
+   candles, so it can be done without oil.
+2. **A shop's goal steps back on the day that shop is shut**, so day 3 sends nobody to a locked general store.
+
 ### Open points from the packages
 
 - Cave mushroom (Rare Finds) comes only from the road trader (Wednesday, Saturday) or farm cave boxes; red cabbage and artichoke
