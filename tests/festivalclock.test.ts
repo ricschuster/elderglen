@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DAYS_PER_SEASON, SEASONS } from "../src/core/calendar";
 import {
+  PARADE_LATE_END,
   PARADE_RUN_END,
   inPlaceClockHeld,
   inPlaceHere,
@@ -75,8 +76,23 @@ describe("the clock at a festival held in place (note 111, owner 2026-11-29)", (
     g.wardrobe.wear("parade-ribbon");
     enterFestival(g);
     startParade(g);
-    expect(joinParade(g, "hearthwell", 64, 54)).toBeUndefined();
+    expect(joinParade(g, "hearthwell", 80, 75)).toBeUndefined();
     expect(paradeEnd(paradeJoin(g)!)).toBeLessThanOrEqual(PARADE_RUN_END);
+  });
+
+  it("runs the clock on for a late player's extra lap, so the march never stops half way", () => {
+    const g = game("spring", 10, 13 * 60);
+    g.wardrobe.add("parade-ribbon");
+    g.wardrobe.wear("parade-ribbon");
+    enterFestival(g);
+    startParade(g);
+    g.day.clock.minutes = PARADE_START + 10;
+    expect(joinParade(g, "hearthwell", 80, 75)).toBeUndefined();
+    g.day.clock.minutes = Math.ceil(paradeEnd(paradeJoin(g)!));
+    expect(g.day.clock.minutes).toBeGreaterThan(PARADE_RUN_END);
+    expect(inPlaceClockHeld(g, "hearthwell")).toBe(false);
+    g.day.clock.minutes = PARADE_LATE_END;
+    expect(inPlaceClockHeld(g, "hearthwell")).toBe(true);
   });
 
   it("only the parade festival can be started", () => {

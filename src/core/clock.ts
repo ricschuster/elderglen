@@ -69,21 +69,17 @@ export const RAIN_CAST = {
 /** The warm yellow at the centre of a light pool, red, green, blue of 255 (note 129, ruling 12, Stardew measured). */
 export const POOL_WARM: readonly [number, number, number] = [250, 190, 116];
 
-/** What the middle of a soft pool lifts the light to, of 1: a warm cream, never white. */
-export const SOFT_POOL: readonly [number, number, number] = [1, 0.85, 0.7];
+/** The light in the middle of a soft pool, of 1: a warm cream that stays warm on blue snow. */
+export const SOFT_POOL: readonly [number, number, number] = [1, 0.73, 0.54];
 
 /**
- * The tint of a soft light pool (note 147 W1). A pool is added to the night's colour, and at dusk
- * that is still bright: the whole pool then passes full light, which draws a white disc with a
- * hard edge, plain to see on snow. This tint makes the pool add only what is missing to
- * `SOFT_POOL`, channel by channel, so that its falloff and its warmth show at any hour.
+ * How strongly a soft pool (note 147 W1, A6c) covers the night's colour, 0 to 1, at a night depth.
+ * A pool that is added to the night passes full light at dusk, and where pools overlap: a white or
+ * cyan disc on snow. A soft pool is laid over it instead, so that any number of them ends at
+ * `SOFT_POOL`. It comes in with the first half of the dusk, so it never darkens a bright room.
  */
-export function softPoolTint(night: readonly [number, number, number]): number {
-  return night.reduce((out, v, k) => {
-    const part = (SOFT_POOL[k]! - v) / (POOL_WARM[k]! / 255);
-    return out * 256 + Math.round(255 * Math.min(1, Math.max(0, part)));
-  }, 0);
-}
+export const softPoolAlpha = (depth: number): number =>
+  Math.min(1, Math.max(0, depth * 2));
 
 /** Minutes from the fade start to full night outdoors (Stardew, measured, note 129 ruling 4). */
 export const FULL_DARK_MINUTES = 285;

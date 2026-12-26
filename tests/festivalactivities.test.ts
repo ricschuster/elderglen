@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { DAYS_PER_SEASON, SEASONS } from "../src/core/calendar";
-import { FESTIVALS } from "../src/core/festivals";
+import {
+  FESTIVALS,
+  counterProblem,
+  enterFestival,
+} from "../src/core/festivals";
 import { newGame } from "../src/core/save";
 import {
   awardHuntPrize,
@@ -132,6 +136,28 @@ describe("cake table", () => {
     const c = setup();
     expect(cakeProblem(c, "parsnip")).toBe("The table is for cooked dishes.");
     expect(cakeProblem(c, dish)).toBe("You do not have that.");
+  });
+
+  it("closes with the festival, as every counter does", () => {
+    const g = setup();
+    g.inventory.add(dish, 1);
+    g.day.clock.minutes = fest("cake-day").closes - 10;
+    expect(cakeProblem(g, dish)).toBeUndefined();
+    g.day.clock.minutes = fest("cake-day").closes;
+    expect(cakeProblem(g, dish)).toMatch(/closed at 6 pm/);
+    expect(cakeDishes(g)).toEqual([]);
+    const hat = fest("hat-parade");
+    const p = newGame();
+    p.money = 5000;
+    p.day.clock.day = dayOf("spring", 10);
+    p.day.clock.minutes = hat.opens;
+    enterFestival(p);
+    expect(counterProblem(p, hat, hat.counter[0]!)).toBeUndefined();
+    p.day.clock.minutes = 19 * 60;
+    expect(counterProblem(p, hat, hat.counter[0]!)).toMatch(/closed/);
+    // The costume stall has nothing for sale: it speaks instead.
+    expect(fest("cake-day").counter).toEqual([]);
+    expect(fest("cake-day").stallLine).toBeTruthy();
   });
 
   it("gives every attendee points by quality, once a year", () => {

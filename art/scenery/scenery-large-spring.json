@@ -46,7 +46,9 @@
     "scenery-spring-stairs-2-tall",
     "scenery-spring-stairs-3-tall",
     "scenery-spring-stairs-brown-2-tall",
-    "scenery-spring-stairs-brown-3-tall"
+    "scenery-spring-stairs-brown-3-tall",
+    "scenery-spring-hat-counter",
+    "scenery-spring-ribbon-pole"
   ],
   "anchors": {
     "scenery-spring-giant-oak": [56, 127],
@@ -94,6 +96,8 @@
     "scenery-spring-stairs-2-tall": [56, 127],
     "scenery-spring-stairs-3-tall": [56, 127],
     "scenery-spring-stairs-brown-2-tall": [56, 127],
-    "scenery-spring-stairs-brown-3-tall": [56, 127]
+    "scenery-spring-stairs-brown-3-tall": [56, 127],
+    "scenery-spring-hat-counter": [56, 127],
+    "scenery-spring-ribbon-pole": [56, 127]
   }
 }

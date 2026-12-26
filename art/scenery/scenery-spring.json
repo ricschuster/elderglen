@@ -108,7 +108,11 @@
     "scenery-spring-stairs-brown-2-low",
     "scenery-spring-stairs-brown-2-short",
     "scenery-spring-stairs-brown-3-low",
-    "scenery-spring-stairs-brown-3-short"
+    "scenery-spring-stairs-brown-3-short",
+    "scenery-spring-hat-stand-a",
+    "scenery-spring-hat-stand-b",
+    "scenery-spring-hat-mirror",
+    "scenery-spring-parade-standard"
   ],
   "anchors": {
     "scenery-spring-bush-a": [32, 63],
@@ -218,6 +222,10 @@
     "scenery-spring-stairs-brown-2-low": [32, 63],
     "scenery-spring-stairs-brown-2-short": [32, 63],
     "scenery-spring-stairs-brown-3-low": [32, 63],
-    "scenery-spring-stairs-brown-3-short": [32, 63]
+    "scenery-spring-stairs-brown-3-short": [32, 63],
+    "scenery-spring-hat-stand-a": [32, 63],
+    "scenery-spring-hat-stand-b": [32, 63],
+    "scenery-spring-hat-mirror": [32, 63],
+    "scenery-spring-parade-standard": [32, 63]
   }
 }

@@ -1,16 +1,19 @@
+import spots from "../content/festival-spots.json";
 import { dateOf } from "./calendar";
+import { hatById } from "./hats";
 import { festivalDayToday, inZone, type Zone } from "./festivals";
 import {
   PARADE_JOIN_CUTOFF,
   PARADE_LINE,
   PARADE_START,
   PARADE_TAIL,
-  along,
+  alongExact,
   paradeLaps,
   paradeSteps,
   type Tile,
 } from "./festivalroutes";
 import type { GameState } from "./save";
+import { setFlag } from "./worldflags";
 
 /**
  * The player's part in the Hat Parade march (`docs/design/82_festival_locations.md`,
@@ -24,16 +27,27 @@ import type { GameState } from "./save";
 
 export const PARADE_FESTIVAL = "hat-parade";
 export const PARADE_MAP = "hearthwell";
-/** The square, where the crowd stands and the line forms (x 64 to 80, y 54 to 70). */
-export const PARADE_SQUARE: Zone = { x: 64, y: 54, w: 17, h: 17 };
+/** The street's end, the square and its green, where the crowd stands (x 64 to 80, y 60 to 75). */
+export const PARADE_SQUARE: Zone = { x: 64, y: 60, w: 17, h: 16 };
 /** Friendship with each marcher for marching, once a year (placeholder). */
 export const PARADE_FRIENDSHIP = 20;
 
 const JOIN = "hat-parade-march";
 const PAID = "hat-parade-friends";
 
+/** The flag that says this year's march has an extra lap. */
+export const lateLapFlag = (g: Pick<GameState, "day">): string =>
+  `hat-parade-late:${year(g)}`;
+
 const year = (g: Pick<GameState, "day">): number =>
   dateOf(g.day.clock.day).year;
+
+/** The colour of the hat someone wears at the Hat Parade, all day long, or undefined on another day or for others. */
+export function paradeHatColour(id: string, day: number): string | undefined {
+  if (festivalDayToday(day)?.id !== PARADE_FESTIVAL) return undefined;
+  const hat = (spots.paradeHats as Record<string, string>)[id];
+  return hat ? hatById(hat)?.color : undefined;
+}
 
 /** Where and when the player fell into this year's line: the minute and the tile they stood on. */
 export interface Joined {
@@ -87,6 +101,8 @@ export function joinParade(
 ): string | undefined {
   const problem = paradeJoinProblem(g, mapId, x, y);
   if (problem) return problem;
+  // The clock runs on for the extra lap, whoever in the session joined it.
+  if (g.day.clock.minutes > PARADE_START) setFlag(g, lateLapFlag(g));
   g.festivalsJoined.push(`${JOIN}:${year(g)}:${g.day.clock.minutes}:${x}:${y}`);
   return undefined;
 }
@@ -104,8 +120,8 @@ export const paradeEnd = (j: Joined): number => {
 };
 
 /**
- * Where the scripted player is at a game minute: `held` while they wait for the
- * line at the tile they joined on, `tile` on the march, `done` once it is over.
+ * Where the scripted player is at a game minute: `waiting` at the
+ * tile they joined on until the line comes, `marching` with a place between tiles, `done` once it is over.
  */
 export function playerMarchAt(
   j: Joined,
@@ -114,7 +130,7 @@ export function playerMarchAt(
   const s = steps(j);
   if (minutes < s[0]!.t) return { state: "waiting", tile: j.stand };
   if (minutes > s[s.length - 1]!.t) return { state: "done", tile: j.stand };
-  return { state: "marching", tile: along(s, minutes) ?? j.stand };
+  return { state: "marching", tile: alongExact(s, minutes) ?? j.stand };
 }
 
 /**
