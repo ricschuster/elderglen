@@ -54,6 +54,7 @@ import {
 import { clearHunt, drawPackets, huntClock } from "./hunt-packets";
 import { LOCAL_PLAYER } from "../core/players";
 import { sceneryKey } from "../core/scenery";
+import { POOL_KEY, poolTexture } from "./night-pool";
 import { DEPTH, sortDepth } from "./depth";
 import { tileOf } from "../core/movement";
 import { hallRestored } from "../core/bundles";
@@ -298,8 +299,19 @@ export function driftLantern(farm: FarmScene, down = false): void {
   const light = painted
     ? farm.add.image(x, from, frame(0)).setOrigin(0.5, 1)
     : farm.add.circle(x, from, 5, 0xffc860, 1);
-  light.setDepth(DEPTH.above);
+  // The painted lantern shines through the night, in a small light of its own.
+  light.setDepth(painted ? DEPTH.glow : DEPTH.above);
   farm.uiCamera.ignore(light);
+  let glow: Phaser.GameObjects.Image | undefined;
+  if (painted) {
+    poolTexture(farm);
+    glow = farm.add
+      .image(x, from, POOL_KEY)
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setDepth(DEPTH.glow);
+    glow.setDisplaySize(3 * ts, 3 * ts).setAlpha(0);
+    farm.uiCamera.ignore(glow);
+  }
   farm.tweens.add({
     targets: light,
     x: x + Phaser.Math.Between(-3, 3) * ts,
@@ -310,8 +322,12 @@ export function driftLantern(farm: FarmScene, down = false): void {
     onUpdate: () => {
       if (light instanceof Phaser.GameObjects.Image)
         light.setTexture(frame(Math.floor(farm.time.now / 160)));
+      glow?.setPosition(light.x, light.y - 6).setAlpha(0.3 * light.alpha);
     },
-    onComplete: () => light.destroy(),
+    onComplete: () => {
+      light.destroy();
+      glow?.destroy();
+    },
   });
 }
 
