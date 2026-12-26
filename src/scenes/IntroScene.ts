@@ -17,8 +17,13 @@ import { titleBackdrop } from "./title-flow";
 import { COLOR, fontPx, INK, panel, TEXT } from "./ui-kit";
 
 const LANE_LINES = [1, 2, 3, 4, 5].map((n) => `ar.lane.${n}`);
-/** The road's middle, in picture pixels below the middle of the window. */
-const ROAD_Y = 24;
+/** Where the wheels stand, in picture pixels below the middle of the window; the talk box starts at 23. */
+const ROAD_Y = 20;
+/** The cart's middle: a little left, so the mule and the cart are centred together. */
+const CART_X = -14;
+/** Milliseconds a picture: the wheel's three make one spoke's turn, the mule's four a stride. */
+const WHEEL_MS = 92;
+const MULE_MS = 170;
 /** How fast the near ground goes by, in picture pixels a second. */
 const PACE = 34;
 
@@ -29,8 +34,9 @@ interface Strip {
   speed: number;
 }
 const STRIPS: Strip[] = [
-  { key: "intro-hills", y: ROAD_Y - 14, speed: 0.25 },
-  { key: "intro-road", y: ROAD_Y + 76, speed: 1 },
+  { key: "intro-hills", y: ROAD_Y + 50, speed: 0.25 },
+  // The wheels stand on row 27 of its 188.
+  { key: "intro-road", y: ROAD_Y + 161, speed: 1 },
 ];
 
 /**
@@ -193,18 +199,36 @@ export class IntroScene extends Phaser.Scene {
         this.add.image(x, y, key, side.name).setOrigin(0.5, PLAYER_ORIGIN_Y),
         y,
       );
-    seat(PLAYER_BODY_KEY, -14, ROAD_Y - 6);
-    seat(villagerKey("aldreth"), 8, ROAD_Y - 6);
+    seat(PLAYER_BODY_KEY, CART_X - 10, ROAD_Y - 18);
+    seat(villagerKey("aldreth"), CART_X + 5, ROAD_Y - 18);
     const cart = this.textures.exists("intro-cart")
       ? "intro-cart"
       : propTexture(this, "handcart");
-    ride(this.add.image(0, ROAD_Y + 8, cart).setOrigin(0.5, 1), ROAD_Y + 8);
+    const body = this.add.image(CART_X, ROAD_Y, cart).setOrigin(0.5, 1);
+    ride(body, ROAD_Y);
     if (this.textures.exists("intro-mule-0")) {
       this.mule = this.add
-        .image(46, ROAD_Y + 8, "intro-mule-0")
+        .image(CART_X + 38, ROAD_Y, "intro-mule-0")
         .setOrigin(0.5, 1);
       world.add(this.mule);
     }
+    // Each picture of a sheet is a texture of its own, so a step is a new texture.
+    const cycle = (
+      o: Phaser.GameObjects.Image | undefined,
+      delay: number,
+      keys: string[],
+    ) => {
+      if (!o || !keys.every((k) => this.textures.exists(k))) return;
+      let i = 0;
+      const callback = () => o.setTexture(keys[++i % keys.length]!);
+      this.time.addEvent({ delay, loop: true, callback });
+    };
+    cycle(body, WHEEL_MS, ["intro-cart", "intro-cart-1", "intro-cart-2"]);
+    cycle(
+      this.mule,
+      MULE_MS,
+      [0, 1, 2, 3].map((n) => `intro-mule-${n}`),
+    );
     this.box = new DialogueBox(this);
     this.time.delayedCall(900, () => this.speak(0));
   }
