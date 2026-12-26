@@ -323,6 +323,23 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 - Whether Hester Thimblemoss of note 83 and Hester of the village should share a name. Left alone. If asked, the villager was named for her.
 - What was scraped away, and by whom, is for the ring 2 design (#20).
 
+## To rewrite (2026-12-26)
+
+For the story in note 09, "Kestrey and the rings". Nothing is changed yet: the words are in the texts note and in
+`src/content/` (`lore-pages.json`, `songs.json`, `story-scenes/hall.json`).
+
+| Text | What no longer fits |
+| --- | --- |
+| `page-04`, Kitchen Ledger | 1,140 loaves in a week, sent east |
+| `page-08`, The Four Shares | Agreed at Hearthwell; the valley folk alone feed the road |
+| `page-14`, Log from the Fall | The crowds; the queen coming "as always" |
+| `page-16`, Last Leaf of the Roll | The queen's ride with forty companions; the road lost in one winter |
+| `page-17`, Nettie's Copybook | The baby that went with the post (if the child goes) |
+| `page-18`, the queen's letter | One special valley, where it should be one small place of many |
+| `page-20`, the last leaf | The child (if it goes); the warden must not know who she is |
+| `hall-scene-larder` | The tally of 1,140 and "somebody's kitchen garden" |
+| `page-05`, `page-07`, `page-12`, `song-place` | Read again for size and for a ruler who came once |
+
 ## Built
 
 ### C1: found pages and inscriptions (2026-12-22)

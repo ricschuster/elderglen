@@ -607,9 +607,12 @@ nothing and she never mentions it (see Neglect).
 - **The rest of the retelling (owner: "mostly right").** The ruler served the midwinter soup at a different house each
   year, and once it was Hearthwell's turn: she borrowed the cook's hat, and hats have stayed on since. Highsill supposes
   the little places at the road's end are long gone. The valley supposes the road never went anywhere much.
-- **Dropped from note 144:** the valley feeding the whole road, the crowds of refugees, the queen's last visit by the
-  back door, and the child sent west. Built pages, hall scenes and Lane's note trail still tell the old version. They
-  are to be listed for rewriting once the story is settled.
+- **The visit by the back door (decided, kept small).** The night before the bridge came down, a stranger in a borrowed
+  post coat knocked at the hall's back door, washed up, and left. The valley never knew who she was. A careful reader
+  can guess it was Edony, saying goodbye to one small place among many. The extra plate, the scattered song, the last
+  page and Lane's first errand lead to it.
+- **Dropped from note 144:** the valley feeding the whole road and the crowds of refugees. The child sent west is open. Built pages, hall scenes and Lane's note trail still tell the old version. They
+  are listed under "To rewrite" in note 144.
 - **The long history (decided, owner's telling).** This replaces "a dark lord broke the kingdom" in "The lore so far".
   1. An age ago the evil rose to huge power and was at last pushed back.
   2. Things seemed quiet, and in that quiet the kingdom rose. The old stories passed into myth, and fewer and fewer
