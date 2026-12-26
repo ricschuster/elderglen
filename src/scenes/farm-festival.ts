@@ -9,7 +9,7 @@ import {
   pickUp as pickUpPacket,
   tickHunt,
 } from "../core/seedhunt";
-import { cakeProblem } from "../core/cakeday";
+import { cakeTableShut } from "../core/cakeday";
 import {
   buyLantern,
   lanternBuyProblem,
@@ -26,6 +26,7 @@ import {
 } from "../core/parade";
 import { dateOf } from "../core/calendar";
 import {
+  counterClosedLine,
   festivalOfMap,
   festivalDayToday,
   festivalSignLine,
@@ -188,8 +189,17 @@ export function festivalAction(
         panel: "showing",
         ref: { kind: "showing", map: farm.mapId, x: service.x, y: service.y },
       });
-    case "festival-counter":
+    case "festival-counter": {
+      // A stall with nothing for sale yet speaks instead of opening an empty panel.
+      const line =
+        counterClosedLine(f, farm.state.day.clock.minutes) ??
+        (f.counter.length === 0 ? f.stallLine : undefined);
+      if (line) {
+        farm.tell(line);
+        return farm.render();
+      }
       return farm.open("festival", { mode: "panel", panel: "counter" });
+    }
     case "festival-leave":
       return farm.open("festival", { mode: "leave" });
     case "hedge-chest":
@@ -316,12 +326,9 @@ export function launchLanternAt(farm: FarmScene): void {
 
 /** Cake Day table: opens the dish picker, or says why there is nothing to do. */
 export function cakeTable(farm: FarmScene): void {
-  const problem = cakeProblem(farm.state, "");
-  if (
-    problem === "There is no cake table today." ||
-    problem === "Your dish is already on the table."
-  ) {
-    farm.tell(problem);
+  const shut = cakeTableShut(farm.state);
+  if (shut) {
+    farm.tell(shut);
     return farm.render();
   }
   farm.open("cake");
