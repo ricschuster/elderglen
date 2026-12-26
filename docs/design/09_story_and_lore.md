@@ -630,7 +630,11 @@ nothing and she never mentions it (see Neglect).
 - **The ford (decided).** It is a long way round: days away by cart, and often too high to cross. A carrier can make the
   trip, a farmer with crops to water cannot. The mended bridge turns days into an afternoon. It stays off every map.
   The lines that mention it (Lane, the road news) already fit. _Considered:_ a ford that leads only to local farms.
-- Open: how a war in ring 3 fits the tone rules (no scares) and "Highsill now" above; how the elves' leaving is made
+- **The scraped-away name (decided).** It is Surt's. The few who noticed feared that naming him would draw his attention,
+  so they cut the name out wherever they found it, the same thinking that hid the valley. It backfired: with no name
+  left, people forgot there was anything to watch for. The player learns this in ring 2 or 3. Ring 1 shows only the
+  gap (note 144). _Considered:_ no gap; someone else's name; nothing like it (Stardew, from memory, unchecked).
+- Open: why his name stood in the hall's guest book at all; how a war in ring 3 fits the tone rules (no scares) and "Highsill now" above; how the elves' leaving is made
   our own (ADR 0003) and what it means for Oriel and Thalwen; and the road's name (Candleway in note 144; the owner
   said "queensroad").
 
