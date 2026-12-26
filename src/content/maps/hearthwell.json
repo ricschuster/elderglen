@@ -23,7 +23,7 @@
   "width": 120,
   "height": 110,
   "nextlayerid": 24,
-  "nextobjectid": 1549,
+  "nextobjectid": 1550,
   "properties": [
     {
       "name": "placeholder",
@@ -2994,7 +2994,27 @@
           "name": "help-wanted",
           "class": "service",
           "type": "service",
-          "x": 776,
+          "x": 840,
+          "y": 952,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "requests"
+            }
+          ],
+          "rotation": 0,
+          "visible": true
+        },
+        {
+          "id": 1549,
+          "name": "help-wanted-2",
+          "class": "service",
+          "type": "service",
+          "x": 856,
           "y": 952,
           "width": 0,
           "height": 0,
@@ -3014,7 +3034,7 @@
           "name": "road-news",
           "class": "service",
           "type": "service",
-          "x": 1624,
+          "x": 1608,
           "y": 952,
           "width": 0,
           "height": 0,
@@ -3034,7 +3054,7 @@
           "name": "special-orders",
           "class": "service",
           "type": "service",
-          "x": 1688,
+          "x": 1592,
           "y": 952,
           "width": 0,
           "height": 0,

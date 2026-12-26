@@ -162,11 +162,11 @@ export function serviceLabel(kind: string, id: string): string | undefined {
  * built as shells by #646). Nobody stands behind them until villagers (#599).
  */
 export const COUNTER_LINES: Record<string, string> = {
-  "counter-healer": "The healer's counter. Nobody is here yet.",
-  "counter-inn": "The inn's counter. Nobody is here yet.",
-  "counter-library": "The library desk. Nobody is here yet.",
-  "counter-hatter": "The hatter's counter. Nobody is here yet.",
-  "counter-outpost": "The post counter. Nobody is here yet.",
+  "counter-healer": "The healer's counter. Nobody is at it just now.",
+  "counter-inn": "The inn's counter. Nobody is at it just now.",
+  "counter-library": "The library desk. Nobody is at it just now.",
+  "counter-hatter": "The hatter's counter. Nobody is at it just now.",
+  "counter-outpost": "The post counter. Nobody is at it just now.",
 };
 
 /** The line a stand-in counter or board says, if the kind has one. */

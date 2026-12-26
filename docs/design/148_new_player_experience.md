@@ -140,8 +140,8 @@ It never handed anything in. Walking was by timed key holds, so snags may feel w
 | Met | Cost (1 to 5) | Answer |
 | --- | --- | --- |
 | No opening, no reason to be there, an empty journal that points at the request board | 4 | I1, G1 |
-| The Request Board did not answer from many places, before and after 9:00 | 4 | H1: find out why |
-| A counter named Cuthbert that says "Nobody is here yet"; he could not be found | 4 | H1, V1 |
+| The Request Board did not answer from many places, before and after 9:00 | 4 | Fixed: the notice is painted 4 tiles from where it worked; the Outpost's two boards were off too |
+| A counter named Cuthbert that says "Nobody is here yet"; he could not be found | 4 | Fixed: every name tag hung over the body, not the head, and a counter's tag hid its keeper. Talking across the counter: H1 |
 | Wall boards in that building light up and do nothing | 3 | H1 |
 | Shop and house doors need exact lining up | 3 | H1 |
 | No map found (M does nothing), long walks to and fro | 3 | G1 mark, H1 |

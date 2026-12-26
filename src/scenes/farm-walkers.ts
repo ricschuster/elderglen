@@ -244,7 +244,7 @@ export function syncVillagers(
     if (lying) {
       s.box.setFrame(VILLAGER_IDLE_FRAME);
       s.box.setPosition(px, py - s.box.width / 2);
-      s.tag.setPosition(px, py - 13);
+      s.tag.setPosition(px, py - LYING_TAG);
       liftFigure(s.box, 0.5, 0);
       continue;
     }
@@ -255,7 +255,7 @@ export function syncVillagers(
       const x = s.box.x + (px - s.box.x) * k;
       const y = s.box.y + (py - s.box.y) * k;
       s.box.setPosition(x, y).setDepth(sortDepth(y));
-      s.tag.setPosition(x, y - 13);
+      s.tag.setPosition(x, y - headTop(s.box));
     } else if (v.marching && s.box.x !== 0 && s.box.x !== px) {
       // A guest's clock steps, so a marcher glides to the next tile instead of jumping.
       const goal = `${px},${py}`;
@@ -272,13 +272,13 @@ export function syncVillagers(
           sprite.box.setDepth(sortDepth(sprite.box.y));
           sprite.tag.setPosition(
             sprite.box.x,
-            sprite.box.y - 13 - lifted(sprite),
+            sprite.box.y - headTop(sprite.box) - lifted(sprite),
           );
         },
       });
     } else {
       s.box.setPosition(px, py).setDepth(sortDepth(py));
-      s.tag.setPosition(px, py - 13 - deckLift(farm.map, px, py));
+      s.tag.setPosition(px, py - headTop(s.box) - deckLift(farm.map, px, py));
     }
   }
   // The shadows follow the figures, whether they were placed, tweened or lying down.
@@ -291,6 +291,43 @@ export function syncVillagers(
     followHat(id, s);
   }
   placeVillagerTags(farm);
+}
+
+/** How far above the bed a sleeper's name tag hangs. */
+const LYING_TAG = 13;
+const headTops = new Map<string, number>();
+
+/** How far the top of a villager's head stands above the feet: a Brimmer is shorter than a human. */
+export function headTop(box: Phaser.GameObjects.Image): number {
+  const key = box.texture.key;
+  const known = headTops.get(key);
+  if (known !== undefined) return known;
+  const f = box.texture.get(VILLAGER_IDLE_FRAME);
+  const canvas = document.createElement("canvas");
+  canvas.width = f.cutWidth;
+  canvas.height = f.cutHeight;
+  const c = canvas.getContext("2d", { willReadFrequently: true })!;
+  c.drawImage(
+    f.source.image as CanvasImageSource,
+    f.cutX,
+    f.cutY,
+    f.cutWidth,
+    f.cutHeight,
+    0,
+    0,
+    f.cutWidth,
+    f.cutHeight,
+  );
+  const { data } = c.getImageData(0, 0, f.cutWidth, f.cutHeight);
+  let top = 0;
+  while (top < data.length / 4 && data[top * 4 + 3] === 0) top++;
+  const row = Math.floor(top / f.cutWidth);
+  const height = Math.max(
+    LYING_TAG,
+    Math.round(PLAYER_ORIGIN_Y * f.cutHeight) - row,
+  );
+  headTops.set(key, height);
+  return height;
 }
 
 /** How far a villager's picture is drawn above its feet. */
@@ -323,14 +360,27 @@ export function placeVillagerTags(farm: FarmScene): void {
   const settled = [...farm.villagerSprites.entries()].filter(
     ([id, s]) => shown.has(id) && !farm.tweens.isTweening(s.box),
   );
-  const fixed = farm.labelTags.map((t) => ({
-    x: t.x,
-    y: t.y,
-    text: t.o.text,
-  }));
+  // Whoever stands behind a counter is seen, and named; the counter's own tag makes way.
+  for (const t of farm.labelTags)
+    t.yields =
+      t.service &&
+      farm.villagers.some(
+        (v) =>
+          v.x >= t.rect.x - 1 &&
+          v.x <= t.rect.x + t.rect.w &&
+          v.y >= t.rect.y - 2 &&
+          v.y < t.rect.y,
+      );
+  const fixed = farm.labelTags
+    .filter((t) => t.o.alpha > 0)
+    .map((t) => ({
+      x: t.x,
+      y: t.y,
+      text: t.o.text,
+    }));
   const base = settled.map(([, s]) => ({
     x: s.box.x,
-    y: s.box.y - 13 - lifted(s),
+    y: s.box.y - (s.box.angle ? LYING_TAG : headTop(s.box)) - lifted(s),
     text: s.tag.text,
   }));
   const off = stackOffsets([...fixed, ...base]).slice(fixed.length);

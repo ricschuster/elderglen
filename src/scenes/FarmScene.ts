@@ -650,6 +650,10 @@ export class FarmScene extends Phaser.Scene {
     mode: TagMode;
     /** How near, when not as near as an exit. */
     near?: number;
+    /** A counter's or board's tag, not a way out. */
+    service: boolean;
+    /** Someone stands where the tag would cover them: it makes way (`placeVillagerTags`). */
+    yields?: boolean;
   }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
   sprites: Phaser.GameObjects.Image[] = [];
@@ -4463,6 +4467,7 @@ export class FarmScene extends Phaser.Scene {
         rect: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
         mode,
         near: nearAll ? group[0]!.near : undefined,
+        service: group.every((g) => !g.exit && g.near !== undefined),
       });
       return label;
     });
@@ -4504,8 +4509,10 @@ export class FarmScene extends Phaser.Scene {
     const ts = this.map.tileSize;
     const feet = { x: this.pos.x / ts, y: this.pos.y / ts };
     for (const t of this.labelTags) {
-      if (t.mode === "always") continue;
-      const want = tagWanted(t.mode, tileGap(feet, t.rect), t.near);
+      const want =
+        !t.yields &&
+        (t.mode === "always" ||
+          tagWanted(t.mode, tileGap(feet, t.rect), t.near));
       const a = fadeAlpha(t.o.alpha, want, deltaMs);
       if (a !== t.o.alpha) t.o.setAlpha(a);
     }

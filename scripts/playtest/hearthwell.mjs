@@ -97,7 +97,7 @@ await door(
 );
 
 // The Help Wanted board stays outside the general store, by its door.
-await counter(48, 60, "requests", "the Help Wanted board");
+await counter(52, 60, "requests", "the Help Wanted board");
 
 // The store: in by its door, the counter inside, out again.
 await door(50, 60, "up", "general-store", "the general store door");
@@ -193,12 +193,12 @@ for (const [id, x, y] of [
   );
 }
 
-// The Special Orders board is on the Outpost wall, right of the door (notes 57 and 65).
-await counter(105, 60, "orders", "the Orders board");
+// The Special Orders board is on the Outpost wall, left of the door, where it is painted (notes 57 and 65).
+await counter(99, 60, "orders", "the Orders board");
 
 // The road news board says something and opens nothing.
 // It speaks the road news (src/content/road-news.json), so any line will do.
-for (const [x, what, line] of [[101, "road news board", ""]]) {
+for (const [x, what, line] of [[100, "road news board", ""]]) {
   for (let tries = 0; tries < 3; tries++) {
     await bot.walkTo(x, 60);
     const at = (await bot.dbg()).tile;
