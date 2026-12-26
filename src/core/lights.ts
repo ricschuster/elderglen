@@ -159,6 +159,8 @@ export interface Glow {
   soft?: boolean;
   /** What the middle of a soft pool lifts the light to, where it is not the usual warm cream. */
   colour?: readonly [number, number, number];
+  /** How much of a soft pool's light comes through, 0 to 1; all of it if left out. */
+  strength?: number;
   /** True for the worn ring, which moves with the player. */
   worn?: boolean;
 }

@@ -36,8 +36,10 @@ import { dateOf } from "../core/calendar";
 import { lampsLit, nightDepth } from "../core/clock";
 import { nightTintOn } from "../core/woodlight";
 import { festivalHolds } from "../core/festivalroutes";
+import { festivalToday } from "../core/festivals";
 import { sceneryGlows } from "../core/scenerymark";
 import { houseGlows } from "../core/villagelights";
+import { weddingDress } from "../core/weddingdress";
 import { drawnMinutes } from "../core/festivalclock";
 import { pieceById } from "../core/songs";
 import { isRaining } from "../core/weather";
@@ -64,7 +66,7 @@ import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { StageCanopies, drawStageTrees } from "./stage-trees";
 import { outsideColour } from "./art-interiors";
-import { drawScenery, lightScenery } from "./art-scenery";
+import { drawPiece, drawScenery, lightScenery } from "./art-scenery";
 import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
 import { drawMapArtBeside, type MapLayerArt } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
@@ -596,6 +598,9 @@ export class HeartEventScene extends Phaser.Scene {
     this.cam = cam;
     const { season } = dateOf(day);
     art.push(...drawScenery(this, json, 0, holds, season));
+    if (isWeddingId(this.event.id))
+      for (const mark of weddingDress(season))
+        for (const o of drawPiece(this, mark, season)) this.world(o);
     const trees = drawStageTrees(this, this.state, id, season, this.ts);
     for (const o of trees) this.world(o);
     this.canopies = new StageCanopies(art, trees);
@@ -652,7 +657,12 @@ export class HeartEventScene extends Phaser.Scene {
     const size = this.textures.getFrame(POOL_KEY).width;
     for (const l of [
       ...sceneryGlows(map.scenery),
-      ...houseGlows(map, id, hallRestored(this.state.hall)),
+      ...houseGlows(
+        map,
+        id,
+        hallRestored(this.state.hall),
+        festivalToday(day) !== undefined,
+      ),
     ])
       night.stamp(
         ...poolStamp(
@@ -661,6 +671,7 @@ export class HeartEventScene extends Phaser.Scene {
           (l.x + 0.5) * ts + past,
           (l.y + 0.5) * ts + past,
           (l.radius * 2 * ts) / size,
+          season === "winter",
         ),
       );
   }

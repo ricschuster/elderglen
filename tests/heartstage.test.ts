@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { SEASONS } from "../src/core/calendar";
+import { sceneryIn, type SceneryName } from "../src/core/scenery";
+import { weddingDress } from "../src/core/weddingdress";
 import { readFileSync } from "node:fs";
 import { HEART_EVENTS, LINES, PLAYER, type Cmd } from "../src/core/heartevents";
 import { weddingEvent, WEDDING_SPOTS } from "../src/core/courtship";
@@ -357,6 +360,22 @@ describe("wedding guests", () => {
           all.some((q) => q.x === p.x && q.y === p.y + 1),
           p.who,
         ).toBe(false);
+      }
+    }
+  });
+
+  it("dresses the green in every season without standing on anybody", () => {
+    const stood = new Set(standing("alder").map((p) => `${p.x},${p.y}`));
+    for (const season of SEASONS) {
+      const dress = weddingDress(season);
+      expect(dress.some((m) => m.art === "wedding-arch")).toBe(true);
+      for (const m of dress) {
+        const art = m.art as SceneryName;
+        expect(sceneryIn(art, season), `${art} ${season}`).toBe(art);
+        // Cuthbert stands under the arch, and the pair at the ends of the cloth.
+        if (art === "wedding-arch" || art === "wedding-runner") continue;
+        expect(stood.has(`${m.x},${m.y}`), `${m.x},${m.y}`).toBe(false);
+        expect(map.isWater(m.x, m.y)).toBe(false);
       }
     }
   });

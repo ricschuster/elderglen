@@ -98,6 +98,7 @@ import {
   POOL_WARM,
   NIGHT_MULT_INDOORS,
   nightDepth,
+  SNOW_POOL_REACH,
   lampsLit,
   WINDOW_RAIN,
   nightTint,
@@ -108,6 +109,7 @@ import { isRaining } from "../core/weather";
 import {
   festivalOfMap,
   festivalDayToday,
+  festivalToday,
   festivalGateHolds,
   festivalShutLine,
   walkIntoFestival,
@@ -4885,28 +4887,41 @@ export class FarmScene extends Phaser.Scene {
       ...lightLayer(this.state, this.mapId, at, on),
       ...(on ? sceneryGlows(this.sceneryMarks) : []),
       ...(on
-        ? houseGlows(this.map, this.mapId, hallRestored(this.state.hall))
+        ? houseGlows(
+            this.map,
+            this.mapId,
+            hallRestored(this.state.hall),
+            festivalToday(clock.day) !== undefined,
+          )
         : []),
       ...candleGlows(shrineStands(this), this.state.shrine.candles),
     ].filter(
       // Only what reaches the view: a village has some eighty lights.
       ({ x, y, radius }) =>
-        (x + radius + 1) * ts > ox &&
-        (x - radius) * ts < ox + w &&
-        (y + radius + 1) * ts > oy &&
-        (y - radius) * ts < oy + h,
+        (x + radius * SNOW_POOL_REACH + 1) * ts > ox &&
+        (x - radius * SNOW_POOL_REACH) * ts < ox + w &&
+        (y + radius * SNOW_POOL_REACH + 1) * ts > oy &&
+        (y - radius * SNOW_POOL_REACH) * ts < oy + h,
     );
     // The texture keeps its picture between frames, so refill it only on a change.
     if (this.lightRedraw.changed(this.mapId, ox, oy, w, h, colour, lights)) {
       this.night.fill(colour, 1);
       const size = this.textures.getFrame(POOL_KEY).width;
+      const snow = outdoors && season === "winter";
       for (const l of lights) {
         const cx = (l.worn ? l.x : l.x + 0.5) * ts;
         const cy = (l.worn ? l.y : l.y + 0.5) * ts;
         // `stamp` keeps the scale with each draw. One resized image would give every pool the last one's
         // size, since the texture reads the image only when it renders.
         this.night.stamp(
-          ...poolStamp(l, depth, cx - ox, cy - oy, (l.radius * 2 * ts) / size),
+          ...poolStamp(
+            l,
+            depth,
+            cx - ox,
+            cy - oy,
+            (l.radius * 2 * ts) / size,
+            snow,
+          ),
         );
       }
     }

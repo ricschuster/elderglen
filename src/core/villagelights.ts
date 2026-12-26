@@ -123,15 +123,88 @@ const HOUSES: Readonly<Record<string, House>> = {
   },
 };
 
-/** The glows of the houses on a map, by their doors. The hall is dark until it is restored. */
+/** The homes that stand alone on the wild maps (note 147 W2b), by map and the door's exit. */
+const OUTLYING: Readonly<Record<string, Readonly<Record<string, House>>>> = {
+  forest: {
+    farmstead: {
+      anchor: [72, 159],
+      lights: [
+        [39, 127, 1.6],
+        [105, 127, 1.6],
+      ],
+    },
+    hermit: {
+      anchor: [56, 199],
+      lights: [
+        [70, 100, 1.4],
+        [57, 132, 1.2],
+      ],
+    },
+  },
+  mountain: {
+    forge: {
+      anchor: [56, 149],
+      lights: [
+        // The fire inside and the lamp on the wall.
+        [40, 144, 3],
+        [126, 92, 2],
+      ],
+    },
+  },
+  delta: {
+    fisher: {
+      anchor: [72, 143],
+      lights: [
+        [30, 78, 1],
+        [34, 111, 1.8],
+        [116, 111, 1.8],
+      ],
+    },
+    elf: {
+      anchor: [56, 127],
+      lights: [
+        [28, 101, 1.6],
+        [84, 101, 1.6],
+      ],
+    },
+  },
+};
+
+/**
+ * The square on an ordinary evening: the lanterns hung on the well and the stall, and the faint
+ * light all its lamps together leave in the middle, where no lamp may stand.
+ */
+const SQUARE: readonly Glow[] = [
+  { x: 66.6, y: 66, radius: 3, onlyAtNight: true, soft: true },
+  { x: 82.4, y: 65.6, radius: 2.5, onlyAtNight: true, soft: true },
+];
+const SQUARE_MIDDLE: Glow = {
+  x: 74.5,
+  y: 69.5,
+  radius: 9,
+  onlyAtNight: true,
+  soft: true,
+  strength: 0.24,
+};
+
+/**
+ * The glows of the houses on a map, by their doors. The hall is dark until it is restored, and the
+ * middle of the square brings its own light when a festival stands there (`festive`).
+ */
 export function houseGlows(
   map: Pick<FarmMap, "exits">,
   mapId: string,
   hallRestored: boolean,
+  festive = false,
 ): Glow[] {
-  if (mapId !== "hearthwell") return [];
-  return map.exits.flatMap((door) => {
-    const house = HOUSES[door.id];
+  const village = mapId === "hearthwell";
+  const houses = village ? HOUSES : OUTLYING[mapId];
+  if (!houses) return [];
+  const square = village
+    ? [...SQUARE, ...(festive ? [] : [SQUARE_MIDDLE])]
+    : [];
+  const homes = map.exits.flatMap((door) => {
+    const house = houses[door.id];
     if (!house || (door.id === "hall" && !hallRestored)) return [];
     const [ax, ay] = house.anchor;
     return house.lights.map(([px, py, radius]) => ({
@@ -142,4 +215,5 @@ export function houseGlows(
       soft: true,
     }));
   });
+  return [...homes, ...square];
 }

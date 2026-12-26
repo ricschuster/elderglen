@@ -81,6 +81,9 @@ export const SOFT_POOL: readonly [number, number, number] = [1, 0.73, 0.54];
 export const softPoolAlpha = (depth: number): number =>
   Math.min(1, Math.max(0, depth * 2));
 
+/** How much further a pool's light runs out on snow, which shows every step of it (note 147 W2b). */
+export const SNOW_POOL_REACH = 1.3;
+
 /** Minutes from the fade start to full night outdoors (Stardew, measured, note 129 ruling 4). */
 export const FULL_DARK_MINUTES = 285;
 
