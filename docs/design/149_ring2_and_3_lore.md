@@ -108,12 +108,22 @@ _Considered:_ through a brother or sister of Edony who founded the carriers (no 
 Highsill descends from Edony (funny, but then her line hardly matters); never explained (Stardew's Mr. Qi, from memory,
 unchecked).
 
+### Why Surt's name was in the guest book (owner, 2026-12-26)
+
+- **A guest wrote it as a warning.** Someone from the east came in, ate, and wrote the news in the only book there was: the
+  name, and that he was stirring again. The hall gave them supper and did not believe a word.
+- **Later one of the few who did believe cut it out** with a knife (`page-09`), for the reason in note 09.
+- The player learns this in ring 2 or 3. Ring 1 keeps only the gap.
+
+_Considered:_ he was a guest himself (then he knew of the valley, and hiding it makes little sense); a harmless namesake (makes
+the biggest gap in ring 1 a joke); never explained (nothing like it in Stardew, from memory, unchecked).
+
 ## Open
 
 1. Vesperine: her look and nature, and whether she means to leave Evenglade or stay.
 2. The war: who or what Highsill fights, whether anyone we know is lost, and how it ends.
 3. How Aldreth telling Highsill about the valley plays into the ending.
-4. Why Surt's name was in the hall's guest book at all.
+4. Who wrote the warning in the guest book. An idea, not settled: Dickon Carter, who has two mules before the gap and one after.
 5. The road's name: Candleway, or something like "Queensroad".
 6. Where Aurelle, the elf healer in Hearthwell, stands in all this. She already lives and works among the small folk.
 7. The elf houses: how many, their names and what sets them apart.
@@ -127,5 +137,6 @@ For the session that owns notes 09, 144 and 148 and the game text.
 - Note 144: Vesperine (`page-12`) is now Thalwen's sister and lives in Evenglade. No ring 1 text changes, and ring 1 must
   not hint at it further.
 - Note 09, "Kestrey and the rings" ("Dropped from note 144") and "The warden head": how Aldreth descends is settled here.
+- Note 09, "Kestrey and the rings", last bullet: why the name stood in the guest book is settled here.
 - Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
