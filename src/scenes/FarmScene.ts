@@ -4341,9 +4341,13 @@ export class FarmScene extends Phaser.Scene {
     const interior = furnishedInterior(this, this.mapId);
     const glimpse = glimpseArtOn(this) || interior;
     const drawnHere = interior ? hasInteriorArt : hasGlimpseArt;
+    // Out of doors an edge exit's tag shows near its path only (note 147), as on the farm.
+    const nearEdges = glimpse || this.openAir;
     const tags: (LabelTag & {
       rect: TileRect;
       exit: boolean;
+      /** An exit at the map's edge. */
+      edge?: boolean;
       drawn: boolean;
       /** A door on a lot drawn as a building picture: the tag hides on any map. */
       pictured?: boolean;
@@ -4361,7 +4365,7 @@ export class FarmScene extends Phaser.Scene {
       const edge = isEdgeExit(rect, this.map.width, this.map.height);
       const exit = edge || (interior && isWayOut(e.id));
       const at =
-        glimpse && edge
+        nearEdges && edge
           ? edgeTagAnchor(rect, TAG_H / ts)
           : { x: e.x + e.w / 2, y: e.y };
       tags.push({
@@ -4370,6 +4374,7 @@ export class FarmScene extends Phaser.Scene {
         text,
         rect,
         exit,
+        edge,
         drawn: drawnHere("exit", e.id) || this.cabinDrawn(e.id),
         pictured:
           pictureLotAt(this.mapId, e.x, e.y + e.h - 1) ||
@@ -4415,7 +4420,7 @@ export class FarmScene extends Phaser.Scene {
       const mode = group.every((g) => g.pictured)
         ? "hidden"
         : tagMode(
-            glimpse,
+            glimpse || (this.openAir && group.every((g) => g.edge)),
             group.some((g) => g.exit),
             group.every((g) => g.drawn),
           );
