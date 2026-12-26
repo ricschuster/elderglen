@@ -52,12 +52,12 @@ Valley will enjoy it.
 | E4 | Speed, the shore, stamps on sand and stone, roads, lanterns | built 2026-12-25 |
 | E5 | Cliffs that bend: slanted shoulders, round ends, broken ledges | built 2026-12-25 |
 | A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
-| A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
+| A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25; the cove's on the map by M5 |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, on the map by M4 |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25; the Beach's on the map by M4, the green and the hedge not yet |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) and M4 (delta with the Beach) built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M4 (delta with the Beach) and M5 (cove) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -378,6 +378,19 @@ Second pass, the same day:
 - **Left out:** `marsh-alder`; willows, oaks and birches stand in its place. The Beach's grey cliffs would need `WILD_CLIFF_GREY`; they are
   brown like the Forest's.
 - **Review images:** `art-source/build/review/wild/m4b-*.png`.
+
+### M5: the Lake cove reshaped (2026-12-25)
+
+- **Map:** `cove.json`, layout revision 2; `scripts/maps/reshape-cove.mjs` is the record. What moved is in note 76, "Reshaped".
+- **Landmarks:** the waterfall with stepping stones before it, the willow isle with its lantern, the ferry's inlet, the bench.
+- **Stepping stones** are a deck like any other: `path` ground, open `collision`, the water painted under them.
+- **A quay beside water:** `pier-shore` and `pier-plank` pieces along a bank, with land on the other side, need no piles.
+- **Trees on a cliff top** must be wood cells: a tree marker on a wall cell fails the map check. Wood along the map's edge also fills the
+  side margins.
+- **Fireflies:** `src/core/fireflies.ts` (where, when, how bright; the count per map is in `FIREFLIES.counts`) and
+  `src/scenes/fireflies.ts`. They need a deep night and no rain, and do not fly in winter.
+- **Lamps:** `cove-lantern` was in `SCENERY_LIGHTS` already, so the map needed no new light.
+- **Review images:** `art-source/build/review/wild/m5-*.png`.
 
 ### R1: the Forest's independent review (2026-12-25)
 
