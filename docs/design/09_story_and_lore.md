@@ -594,13 +594,24 @@ nothing and she never mentions it (see Neglect).
 - **Highsill now (decided).** Still lived in, but faded: a few proud people keep a city much too big for them. They
   believe the valley is lost, as the valley has forgotten them. _Considered:_ empty ruins; lost to the shadow and won
   back; no fallen capital (Stardew, from memory, unchecked).
-- **How Highsill held on (decided).** Some people would not leave, so Queen Edony went home to look after them (this is
-  where she went after Serving Night, note 144). The road lamps were out, but they kept their kitchen fires lit and
-  got by. She told them the valley was gone, to keep it safe, and the city has believed it since. Ring 1 does not tell
-  this. _Considered:_ the city emptied and resettled; fed by the elves (they would know everything); nothing like it
-  (Stardew, from memory, unchecked).
-- Open: whether the child sent west with the post is the start of Aldreth's line (proposed, not decided), and why the
-  player cannot reach ring 2 by the ford.
+- **How Highsill held on (decided).** Some people would not leave, so Queen Edony stayed with them. The road lamps were
+  out, but they kept their kitchen fires lit and got by. Ring 1 does not tell this.
+- **The valley was never important (decided).** It is a small valley in a big country. It did not feed the kingdom; its
+  house was the last and smallest on the road and fed whoever came that far. This replaces "the kingdom's kitchen
+  garden" above and in note 144.
+- **Why it was forgotten (decided).** The evil in the East was rising again, and travel on the old road grew dangerous
+  and rare. Small places like this one were hidden, or rather left to be forgotten, so as not to draw attention. It
+  felt important at the time. Nobody now knows why it was done, and nothing marks this valley out from the others.
+- **The bridge (decided).** Friends took it down with care, as part of that. It was not a flood and not an enemy.
+- **The folk (decided).** They do not seem special either, until the story unfolds over the rings.
+- **The rest of the retelling (owner: "mostly right").** The ruler served the midwinter soup at a different house each
+  year, and once it was Hearthwell's turn: she borrowed the cook's hat, and hats have stayed on since. Highsill supposes
+  the little places at the road's end are long gone. The valley supposes the road never went anywhere much.
+- **Dropped from note 144:** the valley feeding the whole road, the crowds of refugees, the queen's last visit by the
+  back door, and the child sent west. Built pages, hall scenes and Lane's note trail still tell the old version. They
+  are to be listed for rewriting once the story is settled.
+- Open: when the evil rises again (then, now, or both), the road's name (Candleway in note 144; the owner said
+  "queensroad"), and why the player cannot reach ring 2 by the ford.
 
 ## Cast balance
 

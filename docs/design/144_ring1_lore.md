@@ -1,5 +1,7 @@
 # 144 Ring 1 lore: the kingdom of the road
 
+**Partly replaced 2026-12-26.** Where this note differs from "Kestrey and the rings" in note 09, note 09 wins.
+
 Status: written 2026-12-22 under the completion run (note 143, block B, rulings 4 and 5). Nothing is built. Note
 09 is binding and this note only adds to it. The finished texts are in `144_ring1_lore_texts.md`. All numbers are
 placeholders for note 07. Everything about Stardew here is from memory and unchecked.
