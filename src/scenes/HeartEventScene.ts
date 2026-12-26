@@ -33,12 +33,7 @@ import {
 import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { dateOf } from "../core/calendar";
-import {
-  lampsLit,
-  nightDepth,
-  outdoorNightTint,
-  softPoolTint,
-} from "../core/clock";
+import { lampsLit, nightDepth, outdoorNightTint } from "../core/clock";
 import { festivalHolds } from "../core/festivalroutes";
 import { sceneryGlows } from "../core/scenerymark";
 import { pieceById } from "../core/songs";
@@ -66,7 +61,7 @@ import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
 import { outsideColour } from "./art-interiors";
 import { drawScenery, lightScenery } from "./art-scenery";
-import { POOL_KEY, poolTexture } from "./night-pool";
+import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
 import { drawMapArtBeside, type MapLayerArt } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
 import { PLAYER_KEY } from "./placeholder-textures";
@@ -640,15 +635,13 @@ export class HeartEventScene extends Phaser.Scene {
     const size = this.textures.getFrame(POOL_KEY).width;
     for (const l of sceneryGlows(map.scenery))
       night.stamp(
-        POOL_KEY,
-        undefined,
-        (l.x + 0.5) * ts + past,
-        (l.y + 0.5) * ts + past,
-        {
-          scale: (l.radius * 2 * ts) / size,
-          blendMode: Phaser.BlendModes.ADD,
-          ...(l.soft ? { tint: softPoolTint(tint) } : {}),
-        },
+        ...poolStamp(
+          l,
+          depth,
+          (l.x + 0.5) * ts + past,
+          (l.y + 0.5) * ts + past,
+          (l.radius * 2 * ts) / size,
+        ),
       );
   }
 

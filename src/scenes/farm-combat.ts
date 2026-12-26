@@ -6,6 +6,7 @@ import { heldAt } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
 import { rodById, waterAhead } from "../core/fishing";
 import { isPierCast, pierCastProblem } from "../core/marketpier";
+import { isRainPool, RAIN_POOL_LINE } from "../core/quarry";
 import { itemLabel } from "../core/items";
 import { sortDepth } from "./depth";
 import { iconKey } from "./art";
@@ -171,6 +172,10 @@ export function cast(farm: FarmScene, rodId: string): void {
       : [];
   if (water.length === 0) {
     farm.message = "Face the water to fish.";
+    return farm.render();
+  }
+  if (isRainPool(farm.mapId)) {
+    farm.tell(RAIN_POOL_LINE);
     return farm.render();
   }
   const first = water[0]!;

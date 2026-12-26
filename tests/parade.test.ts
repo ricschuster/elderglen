@@ -9,6 +9,7 @@ import {
   PARADE_FRIENDSHIP,
   finishParade,
   joinParade,
+  paradeHatColour,
   paradeEnd,
   paradeJoin,
   paradeJoinProblem,
@@ -86,6 +87,14 @@ describe("the player's part in the Hat Parade march (note 82)", () => {
       state: "done",
       tile: [66, 60],
     });
+  });
+
+  it("puts a hat on everyone who marches, that day only", () => {
+    for (const id of PARADE_LINE) {
+      expect(paradeHatColour(id, SPRING_10), id).toMatch(/^#/);
+      expect(paradeHatColour(id, SPRING_10 + 1), id).toBeUndefined();
+    }
+    expect(paradeHatColour("korvi", SPRING_10)).toBeUndefined();
   });
 
   it("pays +20 friendship with each marcher once a year", () => {

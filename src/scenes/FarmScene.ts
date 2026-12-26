@@ -101,7 +101,6 @@ import {
   WINDOW_RAIN,
   nightTint,
   outdoorNightTint,
-  softPoolTint,
   rainLayers,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
@@ -203,7 +202,7 @@ import { drawMapArt, type MapLayerArt } from "./mapart";
 import { drawScenery, lightScenery, wakeScenery, WAKE_MS } from "./art-scenery";
 import { sceneryAt, sceneryGlows, type SceneryMark } from "../core/scenerymark";
 import { MAP_PASSES } from "./map-passes";
-import { POOL_KEY, poolTexture } from "./night-pool";
+import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
 
 import { storeOf } from "../core/mapstore";
 import { mapWithDoors } from "../core/placement";
@@ -284,15 +283,14 @@ import {
   isWayOut,
   isAlwaysDrawn,
   isEdgeExit,
-  isPicturedWay,
   isWayService,
   tagMode,
   type TagMode,
+  SERVICE_NEAR,
   tagWanted,
   tileGap,
   type TileRect,
 } from "../core/nametags";
-import { festivalPropBlocks } from "../core/festivalprops";
 import {
   facingFrom,
   facingTile,
@@ -334,7 +332,6 @@ import {
   isHandLit,
   fireLine,
   lightLayer,
-  type Glow,
 } from "../core/lights";
 import { LightRedraw } from "../core/lightredraw";
 import { drink, isDrink } from "../core/elixirs";
@@ -638,6 +635,8 @@ export class FarmScene extends Phaser.Scene {
     rect: TileRect;
     /** Always on, faded in near the player, or hidden (`core/nametags.ts`). */
     mode: TagMode;
+    /** How near, when not as near as an exit. */
+    near?: number;
   }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
   sprites: Phaser.GameObjects.Image[] = [];
@@ -785,7 +784,6 @@ export class FarmScene extends Phaser.Scene {
   hunt?: HuntState;
   huntPackets?: Map<string, Phaser.GameObjects.Image[]>;
   lanternGfx?: Phaser.GameObjects.Graphics;
-  propsGfx: Phaser.GameObjects.Graphics[] = [];
   huntText?: Phaser.GameObjects.Text;
   /** The Frostday ice fishing count (placeholder, note 82). */
   private ice?: IceFishing;
@@ -2549,16 +2547,6 @@ export class FarmScene extends Phaser.Scene {
 
   private tileShutForFestival(x: number, y: number): boolean {
     const clock = this.state.day.clock;
-    if (
-      festivalPropBlocks(
-        clock.day,
-        this.mapId,
-        hallRestored(this.state.hall),
-        x,
-        y,
-      )
-    )
-      return true;
     return festivalStepShut(
       clock.day,
       clock.minutes,
@@ -4364,13 +4352,15 @@ export class FarmScene extends Phaser.Scene {
     const drawnHere = interior ? hasInteriorArt : hasGlimpseArt;
     // Out of doors an edge exit's tag shows near its path only (note 147), as on the farm.
     const nearEdges = glimpse || this.openAir;
+    // On the other maps out of doors every place's tag does, so none covers the people there (note 147 R2).
+    const nearAll = this.openAir && !isFarmMap(this.mapId);
     const tags: (LabelTag & {
       rect: TileRect;
       exit: boolean;
-      /** An exit at the map's edge. */
+      /** An exit at the map's edge, or a service whose tag shows only near it. */
       edge?: boolean;
-      /** A way that stands in its own picture. */
-      way?: boolean;
+      /** How near its tag shows, when not as near as an exit's. */
+      near?: number;
       drawn: boolean;
       /** A door on a lot drawn as a building picture: the tag hides on any map. */
       pictured?: boolean;
@@ -4386,8 +4376,7 @@ export class FarmScene extends Phaser.Scene {
       if (!text) continue;
       const rect = { x: e.x, y: e.y, w: e.w, h: e.h };
       const edge = isEdgeExit(rect, this.map.width, this.map.height);
-      const way = isPicturedWay("exit", e.id);
-      const exit = edge || way || (interior && isWayOut(e.id));
+      const exit = edge || (interior && isWayOut(e.id));
       const at =
         nearEdges && edge
           ? edgeTagAnchor(rect, TAG_H / ts)
@@ -4399,7 +4388,6 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit,
         edge,
-        way,
         drawn: drawnHere("exit", e.id) || this.cabinDrawn(e.id),
         pictured:
           pictureLotAt(this.mapId, e.x, e.y + e.h - 1) ||
@@ -4415,14 +4403,13 @@ export class FarmScene extends Phaser.Scene {
       const text = this.cabinLabel(s.id) ?? serviceLabel(s.kind, s.id);
       if (!text) continue;
       const rect = { x: s.x, y: s.y, w: 1, h: 1 };
-      const way = isPicturedWay("service", s.kind);
       tags.push({
         x: (s.x + 0.5) * ts,
         y: s.y * ts,
         text,
         rect,
-        exit: isWayService(s.kind) || way,
-        way,
+        exit: isWayService(s.kind),
+        near: SERVICE_NEAR,
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
@@ -4435,8 +4422,8 @@ export class FarmScene extends Phaser.Scene {
     // One tag per object (a two tile stall or desk has two service tiles), and
     // tags that would overlap are stacked upward so each stays readable.
     const placed = tags.map((t) => ({ ...t, y: t.y - 2 }));
-    const groups = mergeGroups(placed, ts * 2);
-    const merged = mergeTags(placed, ts * 2);
+    const groups = mergeGroups(placed, ts * 2.5);
+    const merged = mergeTags(placed, ts * 2.5);
     const offsets = stackOffsets(merged);
     return merged.map((t, i) => {
       const group = groups[i]!.map((k) => tags[k]!);
@@ -4447,8 +4434,8 @@ export class FarmScene extends Phaser.Scene {
       const mode = group.every((g) => g.pictured)
         ? "hidden"
         : tagMode(
-            glimpse || (this.openAir && group.every((g) => g.edge || g.way)),
-            group.some((g) => g.exit),
+            glimpse || nearAll || (this.openAir && group.every((g) => g.edge)),
+            nearAll || group.some((g) => g.exit),
             group.every((g) => g.drawn),
           );
       const label = this.add
@@ -4469,6 +4456,7 @@ export class FarmScene extends Phaser.Scene {
         y: label.y,
         rect: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
         mode,
+        near: nearAll ? group[0]!.near : undefined,
       });
       return label;
     });
@@ -4511,7 +4499,7 @@ export class FarmScene extends Phaser.Scene {
     const feet = { x: this.pos.x / ts, y: this.pos.y / ts };
     for (const t of this.labelTags) {
       if (t.mode === "always") continue;
-      const want = tagWanted(t.mode, tileGap(feet, t.rect));
+      const want = tagWanted(t.mode, tileGap(feet, t.rect), t.near);
       const a = fadeAlpha(t.o.alpha, want, deltaMs);
       if (a !== t.o.alpha) t.o.setAlpha(a);
     }
@@ -4541,6 +4529,11 @@ export class FarmScene extends Phaser.Scene {
     const stripBottom = 64 * scale;
     for (const t of this.labelTags) {
       const half = t.o.displayWidth / 2;
+      // A place off to the side of the view keeps its tag there, out of sight.
+      if (t.x + half < view.x || t.x - half > view.right) {
+        t.o.x = t.x;
+        continue;
+      }
       const top = (t.o.y - t.o.displayHeight - view.y) * zoom;
       // The edge, in world pixels, that the label's right side may reach.
       let limit = view.right - 1;
@@ -4839,9 +4832,6 @@ export class FarmScene extends Phaser.Scene {
       ...(on ? sceneryGlows(this.sceneryMarks) : []),
       ...candleGlows(shrineStands(this), this.state.shrine.candles),
     ];
-    const soft = softPoolTint([r, g, b]);
-    const pool = (l: Glow) =>
-      l.colour ? softPoolTint([r, g, b], l.colour) : soft;
     // The texture keeps its picture between frames, so refill it only on a change.
     if (this.lightRedraw.changed(this.mapId, ox, oy, w, h, colour, lights)) {
       this.night.fill(colour, 1);
@@ -4851,11 +4841,9 @@ export class FarmScene extends Phaser.Scene {
         const cy = (l.worn ? l.y : l.y + 0.5) * ts;
         // `stamp` keeps the scale with each draw. One resized image would give every pool the last one's
         // size, since the texture reads the image only when it renders.
-        this.night.stamp(POOL_KEY, undefined, cx - ox, cy - oy, {
-          scale: (l.radius * 2 * ts) / size,
-          blendMode: Phaser.BlendModes.ADD,
-          ...(l.soft ? { tint: pool(l) } : {}),
-        });
+        this.night.stamp(
+          ...poolStamp(l, depth, cx - ox, cy - oy, (l.radius * 2 * ts) / size),
+        );
       }
     }
     this.drawHalos(depth, ts);

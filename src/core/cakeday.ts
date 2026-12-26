@@ -1,7 +1,7 @@
 import data from "../content/cake-day.json";
 import { dateOf } from "./calendar";
 import { dishById } from "./dishes";
-import { FESTIVALS, festivalDayToday } from "./festivals";
+import { FESTIVALS, counterClosedLine, festivalDayToday } from "./festivals";
 import { attendees, festivalLayout } from "./festivalroutes";
 import type { PlayerId } from "./players";
 import { QUALITIES, splitQuality, type Quality } from "./quality";
@@ -21,11 +21,18 @@ const cakeKey = (day: number) => `cake-day-table:${dateOf(day).year}`;
 export const cakeHandedIn = (g: GameState) =>
   g.festivalsJoined.includes(cakeKey(g.day.clock.day));
 
+/** Why the table takes no dish at all, whatever is in the pack, or undefined while it does. */
+export function cakeTableShut(g: GameState): string | undefined {
+  const f = festivalDayToday(g.day.clock.day);
+  if (f?.id !== "cake-day") return "There is no cake table today.";
+  if (cakeHandedIn(g)) return "Your dish is already on the table.";
+  return counterClosedLine(f, g.day.clock.minutes);
+}
+
 /** Why a dish cannot go on the table, or undefined if it can. */
 export function cakeProblem(g: GameState, itemId: string): string | undefined {
-  if (festivalDayToday(g.day.clock.day)?.id !== "cake-day")
-    return "There is no cake table today.";
-  if (cakeHandedIn(g)) return "Your dish is already on the table.";
+  const shut = cakeTableShut(g);
+  if (shut) return shut;
   if (!dishById(splitQuality(itemId).base))
     return "The table is for cooked dishes.";
   if (g.inventory.count(itemId) < 1) return "You do not have that.";

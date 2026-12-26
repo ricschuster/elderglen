@@ -99,24 +99,42 @@ export function sceneryProblems(
 /** The pieces that give light through the night's light map (note 129), radius in tiles. */
 export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "camp-fire": 3,
+  "cairn-shrine": 2,
   "pit-lantern": 3,
   "cove-lantern": 3,
   "dock-lantern": 3,
   brazier: 3,
   "brazier-lit": 3,
   "snow-lantern": 2,
-  // Lamplight Evening (note 147 M4): the lanterns on the water are small and many.
-  "bonfire-lit": 4,
+  bonfire: 5,
+  "bonfire-lit": 5,
+  "lantern-string": 3,
+  "lantern-basket": 2,
+  // Lamplight Evening (note 147 M4).
   "lantern-stall": 3,
   "lantern-pole": 3,
-  "lantern-basket": 2,
-  "lantern-string": 2,
   "float-lantern-a": 1,
   "float-lantern-b": 1,
   "float-lantern-c": 1,
   // The Secret Woods (note 147 M6).
   "glowcaps-lit": 2,
   "spirit-stone-awake": 3,
+  "feast-tree": 5,
+  "feast-table-west": 3,
+  "feast-table-east": 3,
+  "feast-cauldron": 3,
+  "market-lanterns": 4,
+  "market-curios": 3,
+  "market-trader": 3,
+  "market-hats": 3,
+  "pier-booth": 3,
+  // The hearth under it burns bright on the feast evening.
+  "hall-mantel": 7,
+  "hall-spread-a": 4,
+  "hall-spread-b": 4,
+  "hall-candles": 5,
+  "hall-pudding": 3,
+  "hall-tree": 5,
 };
 
 /** Pieces whose light is not the usual warm cream, and what it lifts the night to. */
@@ -127,11 +145,24 @@ const SCENERY_COLOURS: Partial<
   "spirit-stone-awake": [0.92, 0.78, 0.5],
 };
 
+/** How far above a piece's foot its light hangs, in tiles; 0 if left out, less than 0 for below. */
+const LIGHT_RISE: Partial<Record<SceneryName, number>> = {
+  "feast-tree": 2.5,
+  "hall-tree": 1.5,
+  "hall-mantel": -2,
+  "hall-candles": 1,
+  "hall-pudding": 1,
+};
+
 /** The picture a piece shows while the village lamps burn (note 129), if it has one. */
 export function litScenery(name: SceneryName): SceneryName | undefined {
   const lit = `${name}-lit`;
   return isSceneryName(lit) ? lit : undefined;
 }
+
+/** Whether a piece is out only while the lamps burn: the lanterns afloat on the water. */
+export const outByNight = (name: SceneryName): boolean =>
+  name.startsWith("float-lantern-");
 
 /** The glows of a map's lit scenery, for the scene to add to `lightLayer`. */
 export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
@@ -141,12 +172,13 @@ export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
     const lit = litScenery(m.art);
     const radius = SCENERY_LIGHTS[m.art] ?? (lit && SCENERY_LIGHTS[lit]);
     const colour = SCENERY_COLOURS[lit ?? m.art];
+    const y = m.y - (LIGHT_RISE[m.art] ?? 0);
     return radius === undefined
       ? []
       : [
           {
             x: m.x,
-            y: m.y,
+            y,
             radius,
             onlyAtNight: true,
             soft: true,

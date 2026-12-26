@@ -10,6 +10,7 @@ import {
 } from "../core/scenery";
 import {
   litScenery,
+  outByNight,
   sceneryPlace,
   type SceneryMark,
 } from "../core/scenerymark";
@@ -156,6 +157,10 @@ export function drawPiece(
       shown = on ? lit : name;
       show();
     });
+  else if (outByNight(name))
+    image
+      .setVisible(false)
+      .setData(LANTERN_DATA, (on: boolean) => image.setVisible(on));
   if (framesOf(name) > 1 || (hasLit && framesOf(lit) > 1)) {
     show();
     const timer = scene.time.addEvent({

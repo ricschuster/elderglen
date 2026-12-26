@@ -10,12 +10,14 @@ import {
   joinKey,
 } from "./festivals";
 import {
+  PARADE_JOIN_CUTOFF,
   PARADE_PATH,
   PARADE_START,
   PARADE_TAIL,
   paradeLapMinutes,
+  paradeLaps,
 } from "./festivalroutes";
-import { PARADE_FESTIVAL } from "./parade";
+import { PARADE_FESTIVAL, lateLapFlag } from "./parade";
 import type { GameState } from "./save";
 import { hasFlag, setFlag } from "./worldflags";
 
@@ -23,7 +25,7 @@ import { hasFlag, setFlag } from "./worldflags";
 export const ORGANISER = "cuthbert";
 
 /** Slack after the last marcher is home, so a player who fell in from the far corner of the square is done too. */
-const PARADE_SLACK = 10;
+const PARADE_SLACK = 20;
 
 const startedFlag = (g: Pick<GameState, "day">): string =>
   `hat-parade-started:${dateOf(g.day.clock.day).year}`;
@@ -31,6 +33,12 @@ const startedFlag = (g: Pick<GameState, "day">): string =>
 /** The game minute the march is over for everyone (one lap from 14:00, the players walk home). */
 export const PARADE_RUN_END: number =
   PARADE_START + paradeLapMinutes(PARADE_TAIL, PARADE_PATH[0]!) + PARADE_SLACK;
+
+/** The same for the extra lap, which waits for the first one to end or the last join. */
+export const PARADE_LATE_END: number =
+  Math.max(...paradeLaps(PARADE_JOIN_CUTOFF)) +
+  paradeLapMinutes(PARADE_TAIL, PARADE_PATH[0]!) +
+  PARADE_SLACK;
 
 /** True while the march runs: started today and not over. The clock ticks only for this. */
 export function paradeRunning(
@@ -41,7 +49,7 @@ export function paradeRunning(
   return (
     f?.id === PARADE_FESTIVAL &&
     hasFlag(g, startedFlag(g)) &&
-    minutes < PARADE_RUN_END
+    minutes < (hasFlag(g, lateLapFlag(g)) ? PARADE_LATE_END : PARADE_RUN_END)
   );
 }
 

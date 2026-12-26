@@ -1,6 +1,5 @@
 import { audio } from "../audio/engine";
 import { lanternTile } from "../core/feastexchange";
-import { festivalPropsOn } from "../core/festivalprops";
 import Phaser from "phaser";
 import {
   awardHuntPrize,
@@ -10,7 +9,7 @@ import {
   pickUp as pickUpPacket,
   tickHunt,
 } from "../core/seedhunt";
-import { cakeProblem } from "../core/cakeday";
+import { cakeTableShut } from "../core/cakeday";
 import {
   buyLantern,
   lanternBuyProblem,
@@ -27,6 +26,7 @@ import {
 } from "../core/parade";
 import { dateOf } from "../core/calendar";
 import {
+  counterClosedLine,
   festivalOfMap,
   festivalDayToday,
   festivalSignLine,
@@ -55,7 +55,7 @@ import { clearHunt, drawPackets, huntClock } from "./hunt-packets";
 import { LOCAL_PLAYER } from "../core/players";
 import { sceneryKey } from "../core/scenery";
 import { POOL_KEY, poolTexture } from "./night-pool";
-import { DEPTH, sortDepth } from "./depth";
+import { DEPTH } from "./depth";
 import { tileOf } from "../core/movement";
 import { hallRestored } from "../core/bundles";
 import { hatById } from "../core/hats";
@@ -191,8 +191,17 @@ export function festivalAction(
         panel: "showing",
         ref: { kind: "showing", map: farm.mapId, x: service.x, y: service.y },
       });
-    case "festival-counter":
+    case "festival-counter": {
+      // A stall with nothing for sale yet speaks instead of opening an empty panel.
+      const line =
+        counterClosedLine(f, farm.state.day.clock.minutes) ??
+        (f.counter.length === 0 ? f.stallLine : undefined);
+      if (line) {
+        farm.tell(line);
+        return farm.render();
+      }
       return farm.open("festival", { mode: "panel", panel: "counter" });
+    }
     case "festival-leave":
       return farm.open("festival", { mode: "leave" });
     case "hedge-chest":
@@ -352,12 +361,9 @@ export function launchLanternAt(farm: FarmScene): void {
 
 /** Cake Day table: opens the dish picker, or says why there is nothing to do. */
 export function cakeTable(farm: FarmScene): void {
-  const problem = cakeProblem(farm.state, "");
-  if (
-    problem === "There is no cake table today." ||
-    problem === "Your dish is already on the table."
-  ) {
-    farm.tell(problem);
+  const shut = cakeTableShut(farm.state);
+  if (shut) {
+    farm.tell(shut);
     return farm.render();
   }
   farm.open("cake");
@@ -416,65 +422,6 @@ export function drawFeastLantern(farm: FarmScene): void {
       .fillRect(cx - 2, cy - 2, 4, 6);
     farm.lanternGfx = g;
   }
-}
-
-/**
- * The Midwinter Feast props, drawn as placeholders while the festival is on
- * (note 82): the long table (blocks), a lantern on each table end and the
- * bonfire with its glow (neither blocks).
- */
-export function drawFeastProps(farm: FarmScene): void {
-  for (const o of farm.propsGfx) o.destroy();
-  farm.propsGfx = [];
-  const ts = farm.map.tileSize;
-  const set = festivalPropsOn(
-    farm.state.day.clock.day,
-    farm.mapId,
-    hallRestored(farm.state.hall),
-  );
-  if (!set) return;
-  const t = farm.add.graphics();
-  const g = farm.add.graphics().setDepth(DEPTH.above);
-  farm.uiCamera.ignore([t, g]);
-  const [x0, x1, y, y2 = y] = set.table ?? [0, -1, 0];
-  // Sorted like a person standing on the table's last row: the far side stands behind it.
-  t.setDepth(sortDepth(y2 * ts + ts - 1));
-  for (let x = x0; x <= x1; x++) {
-    t.fillStyle(0x6b4423, 1)
-      .fillRect(x * ts, y * ts + 3, ts, (y2 - y + 1) * ts - 6)
-      .fillStyle(0x9a6a3a, 1)
-      .fillRect(x * ts, y * ts + 3, ts, 4)
-      .fillStyle(0x3d2812, 1)
-      .fillRect(x * ts, y2 * ts + ts - 5, ts, 2);
-  }
-  for (const [lx, ly] of set.lanterns) {
-    const cx = lx * ts + ts / 2;
-    const cy = ly * ts + ts / 2;
-    g.fillStyle(0xffd860, 0.25)
-      .fillCircle(cx, cy - 2, ts * 0.6)
-      .fillStyle(0x3d2812, 1)
-      .fillRect(cx - 1, cy - 2, 2, ts / 2)
-      .fillStyle(0xf0a030, 1)
-      .fillRoundedRect(cx - 3, cy - 7, 6, 8, 2)
-      .fillStyle(0xfff2a0, 1)
-      .fillRect(cx - 1, cy - 5, 2, 4);
-  }
-  if (set.bonfire) {
-    const cx = set.bonfire[0] * ts + ts / 2;
-    const cy = set.bonfire[1] * ts + ts / 2;
-    g.fillStyle(0xff9a30, 0.18)
-      .fillCircle(cx, cy, ts * 1.6)
-      .fillStyle(0xffc050, 0.25)
-      .fillCircle(cx, cy, ts)
-      .fillStyle(0x5a3a1c, 1)
-      .fillRect(cx - 6, cy + 3, 12, 3)
-      .fillRect(cx - 4, cy + 1, 8, 3)
-      .fillStyle(0xe8501a, 1)
-      .fillTriangle(cx - 5, cy + 2, cx + 5, cy + 2, cx, cy - 8)
-      .fillStyle(0xffd040, 1)
-      .fillTriangle(cx - 2, cy + 2, cx + 2, cy + 2, cx, cy - 4);
-  }
-  farm.propsGfx = [t, g];
 }
 
 /**
