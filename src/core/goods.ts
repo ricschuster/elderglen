@@ -331,7 +331,7 @@ const BY_HAND: Record<string, string> = {
     "The road trader at the Outpost has one now and then, on Wednesdays and Saturdays. Later on, mushroom boxes in your farm cave can grow it.",
   "carved-bead":
     "An old thing, and seldom found. The dirt floors of the upper mines hide a few, and so does soft ground far off the road. Dig with your hoe.",
-  candle: `Make it from 1 wax and 1 fiber. Wax comes from a bee house, and you learn to make candles at farming level 3.`,
+  candle: `Make it from 1 wax and 1 fiber. A bee house gives wax with about every second batch of honey, so three or four of them bring it much sooner. You learn to make candles at farming level 3.`,
 };
 
 function artifactText(id: string): string | undefined {

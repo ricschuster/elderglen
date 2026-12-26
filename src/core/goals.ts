@@ -18,7 +18,7 @@ import { deviceWords, shopHoursLines, type GuideControls } from "./guide";
 import { itemById } from "./items";
 import type { GameState } from "./save";
 import { UPGRADABLE } from "./upgrades";
-import { SHOPS, VILLAGERS } from "./villagers";
+import { SHOPS, VILLAGERS, dayContext } from "./villagers";
 
 /**
  * Story goals (`docs/design/148_new_player_experience.md`, Goals): what to try next,
@@ -185,8 +185,19 @@ const FADED = 300;
 /** The goals of the first day and of the ending never fade. */
 const FIRM = 800;
 
+/** The weight of a goal whose shop is shut today. */
+const SHUT = 1;
+
+function shutAllDay(g: GameState, shopId: string): boolean {
+  const day = g.day.clock.day;
+  const shop = SHOPS.find((s) => s.id === shopId);
+  return !!shop && dayContext(day, g.weather).weekday === shop.closedDay;
+}
+
 /** A goal the player leaves alone slips behind the hall's: nothing here is forced. */
 function weightNow(g: GameState, d: GoalDef): number {
+  // Nobody is sent to a shop on the day it stays shut: any other open goal goes first.
+  if (d.shop && shutAllDay(g, d.shop)) return Math.min(SHUT, d.weight);
   if (d.weight >= FIRM) return d.weight;
   const age = g.day.clock.day - (g.goals.since[d.id] ?? g.day.clock.day);
   return Math.max(

@@ -556,6 +556,10 @@
         "kind": "level",
         "skill": "farming",
         "level": 8
+      },
+      {
+        "kind": "bundle",
+        "bundle": "lamplighters"
       }
     ]
   },

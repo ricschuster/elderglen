@@ -147,15 +147,17 @@ describe("animal-goods unlocks", () => {
       ).toBe(true);
   });
 
-  it("teach mayonnaise at farming 2 and oil at farming 8, no bundle", () => {
+  it("teach mayonnaise at farming 2 and oil at farming 8 or with the Lamplighter's bundle", () => {
     const g = newGame();
     expect(known(g, recipe("mayonnaise-machine"))).toBe(false);
     expect(known(g, recipe("oil-maker"))).toBe(false);
     g.skills.gain("farming", LEVEL_XP[1]!);
     expect(known(g, recipe("mayonnaise-machine"))).toBe(true);
     expect(known(g, recipe("oil-maker"))).toBe(false);
-    expect(recipe("oil-maker").sources.every((s) => s.kind === "level")).toBe(
-      true,
-    );
+    // The Hearth Fire needs oil from everybody, so farming 8 is not the only way to it (note 148).
+    expect(recipe("oil-maker").sources).toContainEqual({
+      kind: "bundle",
+      bundle: "lamplighters",
+    });
   });
 });
