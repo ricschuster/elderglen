@@ -155,7 +155,7 @@ async function frostday() {
     await hold(false);
     if (f.phase === "aim") {
       if (++casts > 12) break;
-      // The hole is the next tile, so only a tap lands in it; a longer charge falls on the ice.
+      // Every charge lands in the hole.
       await hold(true);
       await sleepMs(90);
       await hold(false);

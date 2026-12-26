@@ -520,10 +520,8 @@ hole stay free to cast from.
 | By a snowman | Wren, Pim | (65,26), (67,26) |
 | Beside the holes, and watching | Dilly with Fitch, Walter, Rushie with Toby | (41,23), (40,23), (53,23), (55,27), (54,28) |
 
-Hester leaves at 20:30 (decision 6). Open: the Frostfin (price, art, bundle use),
-the hat, and whether
-holes need a cast distance rule on a tablet (Stardew's holes are small and hard
-to cast into).
+Hester leaves at 20:30 (decision 6). Open: the Frostfin (price, art, bundle use) and the hat. A cast at a hole always lands in it, however long the charge (Claude's decision under note 147's
+goal, 2026-12-25: a hole is the next tile, so only a tap of a tenth of a second hit it before).
 
 ## Hollow Eve in the hedge maze (drafted 2026-11-11, owner answered the setup)
 
