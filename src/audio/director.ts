@@ -43,6 +43,7 @@ const QUIET_SCENES = new Set([
   "options",
   "lobby",
   "creator",
+  "intro",
   "name",
   "heart-event",
   "wedding",
@@ -62,6 +63,7 @@ const TITLE_FLOW = new Set([
   "options",
   "lobby",
   "creator",
+  "intro",
   "name",
 ]);
 

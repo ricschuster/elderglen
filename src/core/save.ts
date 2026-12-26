@@ -545,6 +545,7 @@ interface SaveData {
   storyDay?: number;
   storyLastSeatDay?: number;
   storyBridgeDay?: number;
+  storyArrival?: true;
   storyTrail?: Record<string, { step: number; day: number }>;
   /** Absent in saves made before professions existed. */
   professions?: ReturnType<Skills["saveProfessions"]>;
@@ -888,6 +889,7 @@ export function serialize(
     ...(g.story.bridgeDay !== undefined
       ? { storyBridgeDay: g.story.bridgeDay }
       : {}),
+    ...(g.story.arrival ? { storyArrival: true as const } : {}),
     storyTrail: structuredClone(g.story.trail),
     toolTiers: { ...g.toolTiers },
     canWater: g.canWater,
@@ -1549,6 +1551,7 @@ function loadStory(g: GameState, raw: Record<string, unknown>): void {
     g.story.lastSeatDay = raw.storyLastSeatDay as number;
   if (Number.isInteger(raw.storyBridgeDay))
     g.story.bridgeDay = raw.storyBridgeDay as number;
+  if (raw.storyArrival === true) g.story.arrival = true;
   if (isObject(raw.storyTrail))
     for (const [id, t] of Object.entries(raw.storyTrail))
       if (isObject(t) && Number.isInteger(t.step) && Number.isInteger(t.day))

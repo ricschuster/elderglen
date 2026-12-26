@@ -120,6 +120,19 @@ export const PROP_KINDS: Record<string, Kind> = {
       [OUT, 21, 6, 5, 2],
     ],
   },
+  // The key to the farm house (note 148).
+  housekey: {
+    w: 11,
+    h: 7,
+    rects: [
+      [OUT, 0, 0, 7, 7],
+      [OUT, 6, 2, 5, 5],
+      [IRON, 1, 1, 5, 5],
+      [OUT, 2, 2, 3, 3],
+      [IRON, 6, 3, 4, 1],
+      [IRON, 8, 4, 1, 2],
+    ],
+  },
   acorncap: {
     w: 8,
     h: 6,

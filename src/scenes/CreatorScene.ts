@@ -21,8 +21,6 @@ import {
   skinTonesFor,
   withBody,
 } from "../core/look";
-import { ownWakeStand } from "../core/homes";
-import { LOCAL_PLAYER } from "../core/playerid";
 import { startGame } from "../core/toolbar";
 import { maps } from "../content/maps";
 import { warmUp } from "./art-options";
@@ -549,14 +547,11 @@ export class CreatorScene extends Phaser.Scene {
       Math.random,
     );
     respawnAreaForage(state, Math.random);
+    // Cuthbert's welcome is owed until it has been seen or skipped (note 148).
+    state.story.arrival = true;
     nightSave(state);
     this.registry.set(STATE_KEY, state);
-    // The first morning starts in the house, below the foot of the bed (owner, 2026-12-13; Stardew).
-    const bed = ownWakeStand(state, LOCAL_PLAYER);
-    this.scene.start(
-      "farm",
-      bed ? { map: bed.map, entry: "door", x: bed.x, y: bed.y } : undefined,
-    );
+    this.scene.start("intro");
   }
 
   /** A kit button centred on (x, y), 128 by 36, with a ring for the keyboard cursor. */
