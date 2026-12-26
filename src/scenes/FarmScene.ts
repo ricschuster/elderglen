@@ -19,6 +19,8 @@ import {
   type UseContext,
 } from "../core/interact";
 import { LOCAL_PLAYER } from "../core/players";
+import { currentGoal, tickGoals } from "../core/goals";
+import type { JournalSection } from "../core/journal";
 
 import Phaser from "phaser";
 
@@ -550,6 +552,9 @@ const LOW_TAG = 18;
 
 /** While Use is held with the axe or pickaxe, swing again this often, in milliseconds. */
 const REPEAT_MS = 400;
+
+/** How often the goals are looked at (note 148). */
+const GOAL_EVERY_MS = 500;
 
 /** Wheel movement that makes one slot step: one notch of a mouse wheel. */
 const WHEEL_STEP = 100;
@@ -1259,6 +1264,7 @@ export class FarmScene extends Phaser.Scene {
       () => this.openMenu("crafting"),
       () => this.open("hats"),
       () => this.openJournal(),
+      () => this.openJournal("goals"),
       () => this.select(stepRow(this.state, this.selected, 1)),
       () => this.open("debug"),
       () => this.rotateHeld(),
@@ -1598,6 +1604,7 @@ export class FarmScene extends Phaser.Scene {
     this.fadeLabels(delta);
     drawTracker(this);
     this.tickNews(delta);
+    this.tickGoal(delta);
     this.flushBox();
     // Desktop: the toolbar goes to the top while the player is low on the screen (note 102).
     const cam = this.cameras.main;
@@ -2261,6 +2268,36 @@ export class FarmScene extends Phaser.Scene {
     this.packSeen = { state: this.state, counts };
     this.news.tick(delta);
     this.hud.showNews(this.news);
+  }
+
+  /** Until the goals are looked at again, and the words of the current one (note 148). */
+  private goalWait = 0;
+  private goalWords = "";
+  private goalLineOn = true;
+
+  /** Twice a second: tick off the goals that are met, and find the next one for the goal line. */
+  private tickGoal(delta: number): void {
+    if (isGuest()) return this.hud.showGoal("", false, delta);
+    this.goalWait -= delta;
+    if (this.goalWait <= 0) {
+      this.goalWait = GOAL_EVERY_MS;
+      this.goalLineOn = loadDeviceSettings().goalLine;
+      const met = tickGoals(this.state);
+      if (this.goalLineOn) for (const d of met) this.hud.goalMet(d.title);
+      this.goalWords = currentGoal(this.state)?.line ?? "";
+    }
+    const busy =
+      this.leaving ||
+      this.marching ||
+      this.lying ||
+      this.petScene ||
+      this.hunt ||
+      this.ice;
+    this.hud.showGoal(
+      this.goalWords,
+      this.goalLineOn && !busy && !isFestivalMap(this.mapId),
+      delta,
+    );
   }
 
   /** Open the dialogue box with any speaker: a name, and a portrait where one exists (the pet has none). */
@@ -3033,10 +3070,10 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** The journal window (note 49), on J or its HUD button. */
-  private openJournal(): void {
+  private openJournal(section?: JournalSection): void {
     if (this.leaving || this.marching || this.lying) return;
     if (performance.now() - this.resumedAt < 250) return;
-    this.open("journal");
+    this.open("journal", section && { section });
   }
 
   /** The host's socket closed: close any screen over the farm and go to the Title with a note. */

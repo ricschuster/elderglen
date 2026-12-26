@@ -261,6 +261,18 @@ export class OptionsScene extends Phaser.Scene {
         })),
       },
       {
+        label: "Goal line",
+        detail: "what to try next, under the clock",
+        buttons: [true, false].map((on) => ({
+          toggle: true,
+          text: this.mark(s.goalLine === on, on ? "On" : "Off"),
+          run: () => {
+            s.goalLine = on;
+            this.refresh();
+          },
+        })),
+      },
+      {
         label: "Combat assist",
         detail: "half damage, nothing lost",
         buttons: [false, true].map((on) => ({
