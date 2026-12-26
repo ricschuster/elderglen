@@ -47,6 +47,12 @@ const STUMPS = moved.stumps as Record<string, number[][]>;
 /** Open ground behind a house's roof, by farm map: `[x, y, w, h]`. Nothing is put down there, out of sight. */
 const HIDDEN = moved.hidden as Record<string, number[]>;
 
+/** The tile before a door that has moved, by farm map: whatever stands there goes, and nothing is put there. */
+const DOORSTEPS = moved.doorsteps as Record<string, number[][]>;
+
+const isDoorstep = (id: string, x: number, y: number): boolean =>
+  (DOORSTEPS[id] ?? []).some(([dx, dy]) => dx === x && dy === y);
+
 const inRect = (r: Rect, x: number, y: number) =>
   x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
 
@@ -98,7 +104,8 @@ function siteFor(
 
 /** Move each building the new walls cut into, with its door and mailbox. Returns the ground they took. */
 function moveBuildings(g: GameState, raw: FarmMap, id: string): Rect[] {
-  const shut = (tiles: Spot[]) => tiles.some((t) => raw.isBlocked(t.x, t.y));
+  const shut = (tiles: Spot[]) =>
+    tiles.some((t) => raw.isBlocked(t.x, t.y) || isDoorstep(id, t.x, t.y));
   const taken: Rect[] = [];
   for (const b of ["coop", "barn", "stable", "greenhouse"] as Placeable[]) {
     const r = placedFootprint(g, b, id);
@@ -360,6 +367,7 @@ export function relayoutFarm(
     if (!map.canPlantTree(t.x, t.y) || buildingFrontAt(g, id, t.x, t.y))
       return false;
     if (hidden && inRect(hidden, t.x, t.y)) return false;
+    if (isDoorstep(id, t.x, t.y)) return false;
     if (clearing && litter(t)) {
       // Only the litter itself may be in the way, and a neighbour must be walked to.
       return (
@@ -441,13 +449,17 @@ export function relayoutFarm(
       ...{ x: t.x, y: t.y, size: [2, 2], blocks: true, put },
       needs: (s) => !map.isTillable(s.x, s.y),
     };
-    if (!settle(o, { x: nx!, y: ny! })) put(t);
+    // Off the soil if there is room, else on it: back where it was it would stand in the house.
+    const first = { x: nx!, y: ny! };
+    if (!settle(o, first) && !settle({ ...o, needs: undefined }, first)) put(t);
   }
 
   const taken = moveBuildings(g, raw, id);
   map = build();
   const shut = (x: number, y: number) =>
-    raw.isBlocked(x, y) || taken.some((r) => inRect(r, x, y));
+    raw.isBlocked(x, y) ||
+    isDoorstep(id, x, y) ||
+    taken.some((r) => inRect(r, x, y));
   const { owned, goods } = liftOff(g, id, shut, (t) =>
     map.isTillable(t.x, t.y),
   );

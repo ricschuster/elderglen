@@ -476,7 +476,10 @@ Second pass, the same day:
   - *The ancestors' shrine* stands in the south west glade, stone at (6, 24). Note 83 left Woodland out only because its map was a
     stub. Without it the year 3 scene played but nothing showed the candles, no Diamond could be set and the daily ore was lost.
   - *The festival sign* was a brick tile on the Standard farm, (74, 16), and nothing here, (36, 14); both draw the Forest's signpost.
+- **Review R7, 2026-12-26:** an independent reviewer said ship after two fixes, 80 percent (the doubt is room to farm). Done: the cave's
+  mouth moved from (36, 0) to (33, 0), out from under the clock (`reshape-woodland-farm-3.mjs`; an old save clears the step before
+  it), and a large stump goes on soil rather than back into the house when a packed farm has no other room. For the owner: the farm
+  has 374 soil tiles against the Standard farm's 3,513, as before this work. The pale gate cells stay, as on the Standard farm.
 - **Left:** no spouse's corner. The routes name the map `farm`, so on this farm a spouse is not seen from 6:30 to 7:30 (the yard) and,
   on a fair evening, from 18:00 to about 21:30 (the corner), and the corner's props are missing. Rain, snow and winter evenings are
   spent indoors and work.
-  the border's crowns; the Forest road is one tile wide, so by the door rule it needs Action to leave; the farm has no shrine and no spouse's corner, which the Standard farm has.

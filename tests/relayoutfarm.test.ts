@@ -177,6 +177,44 @@ describe("an old Woodland farm under the cottage", () => {
       }
   });
 
+  it("puts a stump on the soil rather than in the house when nothing else is free", () => {
+    const g = oldFarm();
+    // A chest in every block of two by two off the soil, with lanes between.
+    for (let y = 0; y < map.height; y += 2)
+      for (let x = 0; x < map.width; x += 2)
+        if (
+          !map.isBlocked(x, y) &&
+          !map.isTillable(x, y) &&
+          !g.trees.at(x, y) &&
+          !map.entries.some((e) => e.x === x && e.y === y)
+        )
+          g.chests.add(ID, x, y, "chest");
+    g.chests.add(ID, 25, 6, "chest");
+    g.chests.add(ID, 2, 16, "chest");
+    const chests = [...g.chests.each(ID)].length;
+    const back = reload(g);
+    const large = [...back.trees.each()].filter((t) => t.large);
+    expect(large).toHaveLength(6);
+    expect(large.some((t) => map.isTillable(t.x, t.y))).toBe(true);
+    for (const t of large) expect(map.isBlocked(t.x, t.y)).toBe(false);
+    expect([...back.chests.each(ID)]).toHaveLength(chests);
+  });
+
+  it("clears the step before the cave, which has moved", () => {
+    const step = map.entry("from_cave")!;
+    expect(map.exitAt(step.x, step.y - 1)?.id).toBe("cave");
+    const g = oldFarm();
+    g.chests.add(ID, step.x, step.y, "chest");
+    const [c] = [...reload(g).chests.each(ID)];
+    expect(c!.x === step.x && c!.y === step.y).toBe(false);
+    const h = oldFarm();
+    h.animals.coopBuilt = true;
+    h.animals.sites.coop = { x: step.x - 2, y: step.y };
+    const s = reload(h).animals.sites.coop!;
+    expect(s).not.toEqual(h.animals.sites.coop);
+    expect(placementBlockers(h, map, ID, "coop", s.x, s.y)).toEqual([]);
+  });
+
   it("gives back the seed or the ripe crop when no soil is left", () => {
     const g = oldFarm();
     for (const t of map.tillableTiles()) {
