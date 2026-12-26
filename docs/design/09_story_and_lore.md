@@ -627,10 +627,12 @@ nothing and she never mentions it (see Neglect).
   lamps fail, the stonekeeper who took down the bridge, and the carriers. The small places were quietly left off the
   maps, nobody wrote down the real reason, and it was lost within a few generations. The carriers, and so Lane, still
   know a little. Ring 1 holds no record of the reason for the player to find.
-- Open: how a war in ring 3
-  fits the tone rules (no scares) and "Highsill now" above; how the elves' leaving is made our own (ADR 0003) and what
-  it means for Oriel and Thalwen; the road's name (Candleway in note 144; the owner said "queensroad"); and why the
-  player cannot reach ring 2 by the ford.
+- **The ford (decided).** It is a long way round: days away by cart, and often too high to cross. A carrier can make the
+  trip, a farmer with crops to water cannot. The mended bridge turns days into an afternoon. It stays off every map.
+  The lines that mention it (Lane, the road news) already fit. _Considered:_ a ford that leads only to local farms.
+- Open: how a war in ring 3 fits the tone rules (no scares) and "Highsill now" above; how the elves' leaving is made
+  our own (ADR 0003) and what it means for Oriel and Thalwen; and the road's name (Candleway in note 144; the owner
+  said "queensroad").
 
 ## Cast balance
 
