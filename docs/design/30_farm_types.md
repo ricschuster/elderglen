@@ -57,7 +57,8 @@ types note (map data, rule changes, choice screen, fish tables) is
 ## The Woodland farm's map (2026-12-25, Claude's decision)
 
 - The farmhouse is the Standard farm's cottage, on 11 by 4 closed tiles with the door where it was. Farmland (374 soil tiles), exits and
-  the other lots keep their size; two of the six large stumps moved a few tiles and regrow as before.
+  the other lots keep their size (the Forest gate is now three wide); two of the six large stumps moved a few tiles and regrow as before.
+- It has the ancestors' shrine too, in the south west glade.
 - An old save keeps everything: what stood on the new ground moves to the nearest free tile. Details: `147_wild_areas_art.md`, F1.
 
 ## Open

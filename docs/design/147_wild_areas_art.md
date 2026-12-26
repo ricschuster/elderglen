@@ -466,5 +466,17 @@ Second pass, the same day:
   groups of oak, birch and pine (a new game only); bushes and ferns on tiles that blocked before. New road tiles are not on the
   `paths` layer, so a tree may still be planted there.
 - **Review images:** `art-source/build/review/wild/f1-*.png`.
-- **Left:** the long road between the fields is straight, as soil lies on both sides; the Beach road's last stretch runs under
+- **Second round, 2026-12-25 (Claude's decisions, `scripts/maps/reshape-woodland-farm-2.mjs`, still map revision 2):**
+  - *Roads* are field earth, two tiles wide, as the tracks of the Standard farm and the Forest, so they take the same soft outline;
+    only the gates' own cells are the pale path. In winter snow covers them, as on the Standard farm. The lane between the fields
+    bends: 30 soil tiles became road and 30 came back in the holes of the south field (still 374), with grass verges that can be
+    tilled. A crop on such a tile moves to the nearest free soil in an old save.
+  - *The Beach road* leaves the lane and runs through the gap in the south field; the old way round by the south border is grass.
+  - *The Forest gate* is three wide, so it is walked through without Action.
+  - *The ancestors' shrine* stands in the south west glade, stone at (6, 24). Note 83 left Woodland out only because its map was a
+    stub. Without it the year 3 scene played but nothing showed the candles, no Diamond could be set and the daily ore was lost.
+  - *The festival sign* was a brick tile on the Standard farm, (74, 16), and nothing here, (36, 14); both draw the Forest's signpost.
+- **Left:** no spouse's corner. The routes name the map `farm`, so on this farm a spouse is not seen from 6:30 to 7:30 (the yard) and,
+  on a fair evening, from 18:00 to about 21:30 (the corner), and the corner's props are missing. Rain, snow and winter evenings are
+  spent indoors and work.
   the border's crowns; the Forest road is one tile wide, so by the door rule it needs Action to leave; the farm has no shrine and no spouse's corner, which the Standard farm has.
