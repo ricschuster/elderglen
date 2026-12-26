@@ -141,7 +141,7 @@ sisters can belong to different Keepings. In speech: "She is of the Trees." "Whi
 | --- | --- | --- | --- | --- | --- |
 | Water | Wells, rivers, the sea | Shores, rivers, wells | Sea elves | Sailed among the first | Thalwen |
 | Trees | Woods, the road's trees | Deep in the woods | Wood elves | Wants to stay | Vesperine |
-| Living Things | Animals, and healing | Meadows and clearings | Meadow elves | Divided | Aurelle, perhaps |
+| Living Things | Animals and people, and healing | Meadows and clearings | Meadow elves | Divided | Aurelle |
 | Memory | Songs, weaving, old stories | The halls of Evenglade | Hall elves | Packing now | Nobody yet |
 
 - A player sees wood elves and sea elves and understands at once. Only those who ask learn that a Keeping is chosen.
@@ -153,14 +153,23 @@ sisters can belong to different Keepings. In speech: "She is of the Trees." "Whi
 _Considered:_ dividing them by homeland alone (easy to recognise, but nearest to Tolkien, and the sisters need a complicated
 explanation); by family line (the sisters would share one); no groups (Stardew, from memory, unchecked). For the word: house, Charge, Care, Circle. For the names: Well, Bough, Nest, Thread; times of day.
 
+### Aurelle, the healer in Hearthwell (owner, 2026-12-26)
+
+- **She is of the Living Things,** and that Keeping includes people.
+- **She was passing through, and stayed where the need was.** It is plain and simple, and it shows how flexible elves can be.
+  Where she was going is not said.
+- Ring 1 needs no change.
+
+_Considered:_ she came because her Keeping left people out; a quarrel with Evenglade; no reason given (Stardew, from memory,
+unchecked).
+
 ## Open
 
 1. Vesperine: her look and nature. Her Keeping wants to stay; whether she does herself is not said yet.
 2. The war: who or what Highsill fights, whether anyone we know is lost, and how it ends.
 3. How Aldreth telling Highsill about the valley plays into the ending.
 4. Who wrote the warning in the guest book. An idea, not settled: Dickon Carter, who has two mules before the gap and one after.
-5. Whether Aurelle, the elf healer in Hearthwell, is of the Living Things, and why she came to the valley. She already lives and works among the small folk.
-6. The four Keepings: their heads and their looks.
+5. The four Keepings: their heads and their looks.
 
 ## Changes to pass on
 
