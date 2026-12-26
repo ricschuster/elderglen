@@ -38,6 +38,8 @@ import {
 } from "./ground-detail";
 import { isDeck, troddenCells } from "../core/grounddetail";
 import { shoreOf } from "../core/shore";
+import { frozenCells, isIceLayer } from "../core/lakeice";
+import { type LakeIce, paintLakeIce } from "./lake-ice";
 import {
   type DrawFull,
   paintEarthEdges,
@@ -186,6 +188,8 @@ export const terrainPass: MapArtPass = {
       earths.delete(env.scene);
     }
     if (!env.outdoors) return;
+    // A frozen lake is painted with the ground under it.
+    if (isIceLayer(env.layer) && hasIceArt(env)) return;
     const woods = paintWoods(env);
     const bake = bakes.get(env.scene);
     if (env.layer.name === "ground" && bake?.ground) {
@@ -208,6 +212,30 @@ export const terrainPass: MapArtPass = {
     }
   },
 };
+
+const ICE_KEYS = {
+  fill: "ground-ice-winter-fill",
+  edge: "ground-iceshore-winter-edge",
+  mark: "ground-ice-detail-winter-",
+} as const;
+
+/** Whether this map's frozen lake is painted (note 147 W1); else its cells are stamped. */
+function hasIceArt(env: MapArtEnv): boolean {
+  const { textures } = env.scene;
+  return (
+    env.season === "winter" &&
+    isWildGround(env.mapId) &&
+    hasGroundArt(env.mapId) &&
+    textures.exists(glimpseKey(WATER_SHEETS.water, env.season) + "full") &&
+    [ICE_KEYS.fill, ICE_KEYS.edge, ICE_KEYS.mark + "crack-a"].every((k) =>
+      textures.exists(k),
+    )
+  );
+}
+
+/** The cells of this map that are ice today, when the ice is painted. */
+const frozenOf = (env: MapArtEnv) =>
+  hasIceArt(env) ? frozenCells(env.layers, env.width) : undefined;
 
 /**
  * The finished pictures of a map's ground (note 147 E4), kept for the next visit: the ground
@@ -577,10 +605,11 @@ function paintGround(env: MapArtEnv, baked: boolean): boolean {
           if (!isWater(x + dx, y + dy)) return true;
       return false;
     };
+    const frozen = frozenOf(env);
     glints = drawGlints(
       env,
       env.season === "winter"
-        ? (x, y) => isWater(x, y) && !shelf(x, y)
+        ? (x, y) => isWater(x, y) && !shelf(x, y) && !frozen?.(x, y)
         : isWater,
       seed,
       pads,
@@ -1218,7 +1247,8 @@ interface WildWater {
  * river or the sea runs off the map's edge with no bank across it. A lake and a river get
  * the ponds' outline and, in winter, their ice; the sea and the tiles beside it get open
  * water with no bank, then the shore and its surf (`paintShore`). The river's water and the sea's are
- * one outline, so nothing is drawn between them.
+ * one outline, so nothing is drawn between them. A lake frozen today (`lakeice.ts`) keeps
+ * its outline, with the painted ice over all of it.
  */
 function wildWater(
   env: MapArtEnv,
@@ -1329,6 +1359,32 @@ function wildWater(
   const decks = deck.flatMap((d, i) =>
     d ? [[(i % gw) - m.left, Math.floor(i / gw) - m.top] as const] : [],
   );
+  const frozen = frozenOf(env);
+  const lakes = new Map<PondShape, LakeIce>();
+  if (frozen) {
+    const hole = (x: number, y: number) =>
+      env.layers.some((l) => isIceLayer(l) && env.tile(x, y, l) === TILE.water);
+    const pictures = {
+      fill: texturePixels(env, ICE_KEYS.fill),
+      edge: texturePixels(env, ICE_KEYS.edge),
+      mark: (name: string) =>
+        env.scene.textures
+          .get(ICE_KEYS.mark + name)
+          .getSourceImage() as HTMLCanvasElement,
+    };
+    for (const shape of shapes) {
+      const lake = paintLakeIce(
+        shape,
+        ts,
+        frozen,
+        hole,
+        pictures,
+        env.mapId + ":ice",
+      );
+      if (lake) lakes.set(shape, lake);
+    }
+  }
+  const unfrozen = shapes.filter((s) => !lakes.has(s));
   const paint: PaintWater = (ctx, ox, oy) => {
     const kept = decks.map(
       ([x, y]) =>
@@ -1346,7 +1402,8 @@ function wildWater(
       where,
     );
     if (env.season === "winter")
-      paintPondIce(ctx, shapes, edge, seedOf(env.mapId), where, ice);
+      paintPondIce(ctx, unfrozen, edge, seedOf(env.mapId), where, ice);
+    for (const l of lakes.values()) ctx.drawImage(l.canvas, l.x + ox, l.y + oy);
     for (const s of shores) drawShore(ctx, s, ox, oy);
     for (const [img, x, y] of kept)
       ctx.putImageData(img, x * ts + ox, y * ts + oy);

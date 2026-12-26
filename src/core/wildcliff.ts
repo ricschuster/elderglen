@@ -1,8 +1,8 @@
 /**
  * The wild maps' cliffs (note 147, package A1): the names, sizes and sheet keys of the pictures
  * that turn a mass of wall cells into raised ground. Look only and pure: no Phaser here, and no
- * rule reads it. `wildCliffMass` finds the masses and `wildCliffs` places the pieces by the rules
- * below; `scenes/art-wildcliff.ts` draws them (package E2).
+ * rule reads it. `wildCliffMass` finds the masses, `wildCliffs` in `core/cliffshape.ts` lays the pieces
+ * along bent lines (E5), and `scenes/art-wildcliff.ts` draws them (package E2).
  *
  * Two families, the same pieces in both: `brown` (keys `wildcliff-<season>-<piece>`), the farm
  * cliff's rock with a grass lip, and `grey` (`wildcliff-grey-<season>-<piece>`), the mine side's
@@ -16,7 +16,7 @@
  * | ------- | ---------- | ---------------- | --------------------------------- |
  * | `low`   | 36 px high | 2 rows and 4 px  | 2 or 3 rows deep                  |
  * | `short` | 52 px high | 3 rows and 4 px  | 4 rows or more (the farm's height) |
- * | `tall`  | 84 px high | 5 rows and 4 px  | 6 rows or more; has a ledge       |
+ * | `tall`  | 84 px high | 5 rows and 4 px  | 6 rows or more                    |
  *
  * The 4 px are the lip hanging over the row above. Leave a row of top over the face where you
  * can. One run of columns with the same foot row takes one height: what its thinnest column
@@ -48,6 +48,11 @@
  * | `top-1` to `top-16`         | a bare rock top: `topPiece(x, y)`, one big 4 by 4 pattern    |
  * | `fringe-l` `-r` `-u` `-d`   | a bare top whose left, right, upper or lower neighbour has grass |
  * | `mark-a` to `mark-d`        | loose bits on a bare top, seldom: chips, a rock, moss, a crack |
+ * | `ledge-a` to `-d`, `-l` `-r` | a ledge on a face, in any order, and its thin west and east end |
+ * | `scree-a` to `-c`           | fallen stones at a foot, bottom row on the ground            |
+ *
+ * A step of one to three rows is no corner: the face bends over it. The corner pieces are for larger
+ * steps and for a mass's ends.
  *
  * Where a mass runs further south beside a face (an inner corner), the longer column shows its
  * side: from the row of the neighbour face's foot up to the face's top row it takes `west-*`
@@ -116,6 +121,15 @@ export const WILD_CLIFF_TILES = [
   "mark-b",
   "mark-c",
   "mark-d",
+  "ledge-a",
+  "ledge-b",
+  "ledge-c",
+  "ledge-d",
+  "ledge-l",
+  "ledge-r",
+  "scree-a",
+  "scree-b",
+  "scree-c",
 ] as const;
 
 /** The bare top's pattern is this many tiles wide and high. */
@@ -194,7 +208,7 @@ export function wildCliffRock(
     : "brown";
 }
 
-type CellTest = (x: number, y: number) => boolean;
+export type CellTest = (x: number, y: number) => boolean;
 const cellKey = (x: number, y: number): string => `${x},${y}`;
 
 /**
@@ -212,358 +226,50 @@ export function wildCliffMass(
   shell: CellTest = () => false,
 ): Set<string> {
   const out = new Set<string>();
-  const seen = new Set<string>();
-  const inside = (x: number, y: number) =>
-    x >= 0 && y >= 0 && x < width && y < height;
-  for (let sy = 0; sy < height; sy++)
-    for (let sx = 0; sx < width; sx++) {
-      if (seen.has(cellKey(sx, sy)) || !wall(sx, sy)) continue;
-      const group: [number, number][] = [[sx, sy]];
-      seen.add(cellKey(sx, sy));
-      let built = false;
-      const box = { x0: sx, y0: sy, x1: sx, y1: sy };
-      for (let i = 0; i < group.length; i++) {
-        const [x, y] = group[i]!;
-        box.x0 = Math.min(box.x0, x);
-        box.x1 = Math.max(box.x1, x);
-        box.y1 = Math.max(box.y1, y);
-        for (const [dx, dy] of [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ] as const) {
-          const [nx, ny] = [x + dx, y + dy];
-          if (!inside(nx, ny)) continue;
-          if (shell(nx, ny)) built = true;
-          if (seen.has(cellKey(nx, ny)) || !wall(nx, ny)) continue;
-          seen.add(cellKey(nx, ny));
-          group.push([nx, ny]);
-        }
-      }
-      const w = box.x1 - box.x0 + 1;
-      const h = box.y1 - box.y0 + 1;
-      if (built || w < 2 || (h < 2 && w < 5)) continue;
-      for (const [x, y] of group) {
-        out.add(cellKey(x, y));
-        for (let q = y + 1; q < height && claimed(x, q); q++)
-          out.add(cellKey(x, q));
+  // Every cell once: 1 for a wall, 0 when it is none or already in a group.
+  const left = new Uint8Array(width * height);
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) if (wall(x, y)) left[y * width + x] = 1;
+  for (let start = 0; start < left.length; start++) {
+    if (!left[start]) continue;
+    left[start] = 0;
+    const group = [start];
+    let built = false;
+    const box = { x0: width, x1: 0, y1: 0 };
+    const y0 = Math.floor(start / width);
+    for (let i = 0; i < group.length; i++) {
+      const at = group[i]!;
+      const x = at % width;
+      const y = (at - x) / width;
+      box.x0 = Math.min(box.x0, x);
+      box.x1 = Math.max(box.x1, x);
+      box.y1 = Math.max(box.y1, y);
+      for (let side = 0; side < 4; side++) {
+        const nx = x + (side === 0 ? 1 : side === 1 ? -1 : 0);
+        const ny = y + (side === 2 ? 1 : side === 3 ? -1 : 0);
+        if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+        const next = ny * width + nx;
+        if (left[next]) {
+          left[next] = 0;
+          group.push(next);
+        } else if (!built && shell(nx, ny)) built = true;
       }
     }
+    const w = box.x1 - box.x0 + 1;
+    const h = box.y1 - y0 + 1;
+    if (built || w < 2 || (h < 2 && w < 5)) continue;
+    for (const at of group) {
+      const x = at % width;
+      const y = (at - x) / width;
+      out.add(cellKey(x, y));
+      for (let q = y + 1; q < height && claimed(x, q); q++)
+        out.add(cellKey(x, q));
+    }
+  }
   return out;
-}
-
-/** One picture of a cliff, in draw order. */
-export interface CliffDraw {
-  /** A `face` stands with its bottom centre on the foot of cell `y`; a `tile` lies on its cell. */
-  kind: "face" | "tile";
-  piece: string;
-  rock: WildCliffRock;
-  /** The cell, or a face's westmost column and foot row. */
-  x: number;
-  y: number;
-  /** The columns a face covers. */
-  span: 1 | 2;
-  /** The part of the cell a tile keeps, in pixels: left, top, right, bottom. */
-  clip?: readonly [number, number, number, number];
-  /** Only this half of a face: a column that is a corner on both sides is made of two. */
-  half?: "l" | "r";
-  /** Mirrored: a `blend` that turns from grey on the left to brown. */
-  flip?: boolean;
-}
-
-/** Faces on one foot row that reach `px` pixels over open ground behind the mass. */
-export interface CliffOver {
-  x: number;
-  w: number;
-  /** The foot row, and the mass's top row in these columns. */
-  foot: number;
-  top: number;
-  px: number;
-}
-
-export interface CliffPlan {
-  draws: CliffDraw[];
-  /** The parts that must hide a figure standing north of the mass. */
-  over: CliffOver[];
 }
 
 /** A run's height, from the rows its thinnest column has. */
 export function wildCliffHeight(rows: number): WildCliffHeight {
   return rows >= 6 ? "tall" : rows >= 4 ? "short" : "low";
-}
-
-/** The dressed and plain columns by weight; `crack` is rare. */
-const COLUMN_WEIGHTS: readonly (readonly [string, number])[] = [
-  ...WILD_CLIFF_PLAIN.map((f) => [f, 8] as const),
-  ["foot", 3],
-  ["moss", 3],
-  ["crack", 1],
-];
-const WIDE_B = 0.09;
-const WIDE_A = 0.03;
-const MARKS = 0.08;
-
-function pickColumn(r: number, last: string | undefined): string {
-  const pool = COLUMN_WEIGHTS.filter(([f]) => f !== last);
-  let at = r * pool.reduce((sum, [, w]) => sum + w, 0);
-  for (const [f, w] of pool) if ((at -= w) < 0) return f;
-  return pool[0]![0];
-}
-
-/**
- * Place the pieces over a mass, by the rules at the top of this file. `rockAt` is asked at a
- * column's foot, `rand` is a stable 0 to 1 by cell and salt. Past the map's edge the mass is
- * taken to run on, so a border shows no side and no foot there.
- */
-export function wildCliffs(
-  width: number,
-  height: number,
-  mass: CellTest,
-  rockAt: (x: number, y: number) => WildCliffRock,
-  rand: (x: number, y: number, salt: number) => number,
-): CliffPlan {
-  const solid: CellTest = (x, y) =>
-    mass(
-      Math.min(width - 1, Math.max(0, x)),
-      Math.min(height - 1, Math.max(0, y)),
-    );
-  interface Column {
-    x: number;
-    y: number;
-    depth: number;
-    h: WildCliffHeight;
-    rock: WildCliffRock;
-  }
-  const feet = new Map<string, Column>();
-  const rockOf = new Map<string, WildCliffRock>();
-  const footOf = new Map<string, Column>();
-  const runs: Column[][] = [];
-  for (let y = 0; y < height; y++) {
-    let run: Column[] = [];
-    for (let x = 0; x < width; x++) {
-      if (!mass(x, y) || solid(x, y + 1)) {
-        run = [];
-        continue;
-      }
-      let depth = 1;
-      while (y - depth >= 0 && mass(x, y - depth)) depth++;
-      const c: Column = { x, y, depth, h: "low", rock: rockAt(x, y) };
-      if (run.length === 0) runs.push(run);
-      run.push(c);
-      feet.set(cellKey(x, y), c);
-    }
-  }
-  const plain = (c: Column | undefined): boolean =>
-    c !== undefined &&
-    solid(c.x - 1, c.y) &&
-    solid(c.x + 1, c.y) &&
-    !solid(c.x - 1, c.y + 1) &&
-    !solid(c.x + 1, c.y + 1);
-  /** The west column of each blend, true when it is mirrored. */
-  const blends = new Map<string, boolean>();
-  for (const run of runs) {
-    const h = wildCliffHeight(Math.min(...run.map((c) => c.depth)));
-    for (const c of run) c.h = h;
-    for (let i = 1; i < run.length; i++) {
-      const [west, east] = [run[i - 1]!.rock, run[i]!.rock];
-      if (west === east) continue;
-      // The two columns astride the change, or the nearest pair with no corner in it.
-      const at = [0, -1, 1, -2, 2, -3, 3]
-        .map((d) => i + d)
-        .find((k) => k > 0 && plain(run[k - 1]) && plain(run[k]));
-      if (at === undefined) continue;
-      for (let k = at; k < i; k++) run[k]!.rock = east;
-      for (let k = i; k < at; k++) run[k]!.rock = west;
-      blends.set(cellKey(run[at - 1]!.x, run[at - 1]!.y), west === "grey");
-      i = Math.max(i, at);
-    }
-    for (const c of run)
-      for (let k = 0; k < c.depth; k++) {
-        rockOf.set(cellKey(c.x, c.y - k), c.rock);
-        footOf.set(cellKey(c.x, c.y - k), c);
-      }
-  }
-  const rock = (x: number, y: number): WildCliffRock =>
-    rockOf.get(cellKey(x, y)) ?? rockAt(x, y);
-  const covered: CellTest = (x, y) => {
-    const c = footOf.get(cellKey(x, y));
-    return c !== undefined && c.y - y < WILD_CLIFF_HEIGHTS[c.h].rows;
-  };
-
-  const draws: CliffDraw[] = [];
-  const tile = (
-    piece: string,
-    x: number,
-    y: number,
-    clip?: CliffDraw["clip"],
-  ): void => {
-    draws.push({
-      kind: "tile",
-      piece,
-      rock: rock(x, y),
-      x,
-      y,
-      span: 1,
-      ...(clip ? { clip } : {}),
-    });
-  };
-  const abc = (x: number, y: number) =>
-    "abc"[Math.floor(rand(x, y, 151) * 3)] ?? "a";
-  const cells: [number, number][] = [];
-  for (let y = 0; y < height; y++)
-    for (let x = 0; x < width; x++) if (mass(x, y)) cells.push([x, y]);
-
-  // The bare tops of the grey rock; brown keeps the ground's own grass.
-  for (const [x, y] of cells) {
-    if (rock(x, y) !== "grey") continue;
-    const under = covered(x, y);
-    if (under && (covered(x, y - 1) || !solid(x, y - 1))) continue;
-    const clip = [
-      solid(x - 1, y) ? 0 : 4,
-      solid(x, y - 1) ? 0 : 4,
-      solid(x + 1, y) ? 16 : 12,
-      under ? 4 : 16,
-    ] as const;
-    tile(topPiece(x, y), x, y, clip);
-    if (under) continue;
-    for (const [n, dx, dy] of [
-      ["l", -1, 0],
-      ["r", 1, 0],
-      ["u", 0, -1],
-      ["d", 0, 1],
-    ] as const)
-      if (mass(x + dx, y + dy) && rock(x + dx, y + dy) === "brown")
-        tile(`fringe-${n}`, x, y);
-    const inner =
-      solid(x - 1, y) &&
-      solid(x + 1, y) &&
-      solid(x, y - 1) &&
-      !covered(x, y + 1);
-    if (inner && rand(x, y, 152) < MARKS)
-      tile(`mark-${"abcd"[Math.floor(rand(x, y, 153) * 4)] ?? "a"}`, x, y);
-  }
-
-  // The rims over the tops: back edge, sides and their corners.
-  for (const [x, y] of cells) {
-    if (covered(x, y)) continue;
-    const n = !solid(x, y - 1);
-    const w = !solid(x - 1, y);
-    const e = !solid(x + 1, y);
-    if (n && w && e) {
-      tile("back-l", x, y, [0, 0, 8, 16]);
-      tile("back-r", x, y, [8, 0, 16, 16]);
-    } else if (n && w) tile("back-l", x, y);
-    else if (n && e) tile("back-r", x, y);
-    else {
-      if (n) tile(`back-${abc(x, y)}`, x, y);
-      if (w) tile(`west-${abc(x, y)}`, x, y);
-      if (e) tile(`east-${abc(x, y)}`, x, y);
-    }
-    if (!n && !w && !solid(x - 1, y - 1)) tile("nook-l", x, y);
-    if (!n && !e && !solid(x + 1, y - 1)) tile("nook-r", x, y);
-  }
-
-  // The faces, back to front, each column's rims beside its neighbours' faces before its own.
-  const beside = (c: Column): void => {
-    for (let y = c.y; y > c.y - c.depth; y--) {
-      if (covered(c.x, y)) continue;
-      for (const side of [-1, 1] as const) {
-        const f = footOf.get(cellKey(c.x + side, y));
-        if (!f || f.y >= c.y || !covered(f.x, y)) continue;
-        const top = f.y - y === WILD_CLIFF_HEIGHTS[f.h].rows - 1;
-        if (top) tile(side < 0 ? "turn-r" : "turn-l", c.x, y);
-        else tile(`${side < 0 ? "west" : "east"}-${abc(c.x, y)}`, c.x, y);
-      }
-    }
-  };
-  for (const run of runs) {
-    let last: string | undefined;
-    const face = (
-      c: Column,
-      name: string,
-      more: Partial<CliffDraw> = {},
-    ): void => {
-      draws.push({
-        kind: "face",
-        piece: `${c.h}-${name}`,
-        rock: c.rock,
-        x: c.x,
-        y: c.y,
-        span: 1,
-        ...more,
-      });
-    };
-    for (const c of run) beside(c);
-    for (let i = 0; i < run.length; i++) {
-      const c = run[i]!;
-      const next = run[i + 1];
-      const flip = blends.get(cellKey(c.x, c.y));
-      if (flip !== undefined) {
-        // Only the grey family has the piece.
-        face(c, WILD_CLIFF_BLEND, {
-          span: 2,
-          rock: "grey",
-          ...(flip ? { flip } : {}),
-        });
-        last = undefined;
-        i++;
-        continue;
-      }
-      const left = !solid(c.x - 1, c.y)
-        ? "end-l"
-        : solid(c.x - 1, c.y + 1)
-          ? "in-l"
-          : undefined;
-      const right = !solid(c.x + 1, c.y)
-        ? "end-r"
-        : solid(c.x + 1, c.y + 1)
-          ? "in-r"
-          : undefined;
-      if (left && right) {
-        face(c, left, { half: "l" });
-        face(c, right, { half: "r" });
-        continue;
-      }
-      if (left ?? right) {
-        face(c, (left ?? right)!);
-        continue;
-      }
-      const r = rand(c.x, c.y, 154);
-      if (
-        c.h !== "low" &&
-        r < WIDE_A + WIDE_B &&
-        plain(next) &&
-        next!.rock === c.rock &&
-        !blends.has(cellKey(next!.x, next!.y))
-      ) {
-        const name = r < WIDE_A ? "wide-a" : "wide-b";
-        if (name !== last) {
-          face(c, name, { span: 2 });
-          last = name;
-          i++;
-          continue;
-        }
-      }
-      last = pickColumn(rand(c.x, c.y, 155), last);
-      face(c, last);
-    }
-  }
-
-  const over: CliffOver[] = [];
-  for (const run of runs)
-    for (const c of run) {
-      const px = WILD_CLIFF_HEIGHTS[c.h].px - c.depth * 16;
-      if (px <= 0) continue;
-      const prev = over[over.length - 1];
-      if (
-        prev &&
-        prev.foot === c.y &&
-        prev.px === px &&
-        prev.x + prev.w === c.x
-      )
-        prev.w++;
-      else over.push({ x: c.x, w: 1, foot: c.y, top: c.y - c.depth + 1, px });
-    }
-  return { draws, over };
 }

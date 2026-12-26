@@ -16,6 +16,7 @@
  * Look only. Free of Phaser and the DOM; the same map gives the same meadows every run.
  */
 import { stringSalt, variantHash } from "./dualgrid";
+import { isWildGround } from "./farmtypes";
 import {
   cellPixels,
   deepBox,
@@ -491,9 +492,16 @@ function computeMeadowZones(
 ): Uint8Array {
   const { width, height } = map;
   const w = width * CELL;
-  const on = cellPixels(width, height, map.grass);
+  // On a wild map the rim wanders by up to half a tile and runs on past the grass cells, so no
+  // patch ends in a square corner (note 147): only grass colours take the tone, so a road does
+  // not. The farms and the village keep the look they were judged with.
+  const wild = isWildGround(mapId);
+  const on = cellPixels(width, height, wild ? () => true : map.grass);
   const salt = stringSalt(`${mapId}:meadow-tone`);
   const out = zones.slice();
+  const wander = wild ? CELL : 0;
+  const drift = (px: number, py: number, s: number) =>
+    wander && (tileNoise(px / CELL, py / CELL, 0.8, s) - 0.5) * wander;
   for (let ty = 0; ty < height; ty++)
     for (let tx = 0; tx < width; tx++) {
       // Only tiles near a patch can take the tone.
@@ -510,7 +518,13 @@ function computeMeadowZones(
         for (let px = tx * CELL; px < (tx + 1) * CELL; px++) {
           const i = py * w + px;
           if (!on[i]) continue;
-          const d = pixelDensity(density, width, height, px, py);
+          const d = pixelDensity(
+            density,
+            width,
+            height,
+            px + drift(px, py, salt + 17),
+            py + drift(px, py, salt + 23),
+          );
           if (d <= 0) continue;
           const n =
             0.6 * tileNoise(px / CELL, py / CELL, 0.5, salt) +

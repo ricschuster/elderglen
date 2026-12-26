@@ -4,7 +4,7 @@ import walkerData from "../content/walkers.json";
 import { hallRestored } from "../core/bundles";
 import { isFestivalMap, festivalToday } from "../core/festivals";
 import { lanternOn } from "../core/feastexchange";
-import { stackOffsets, taggedIds } from "../core/labels";
+import { CROWD_NEAR, stackOffsets, taggedIds } from "../core/labels";
 import { tileOf } from "../core/movement";
 import { paradeJoinedAt } from "../core/parade";
 import { spreadPresent, villagersOn, type Present } from "../core/townfolk";
@@ -55,6 +55,7 @@ function animate(s: VillagerSprite, v: Present, dt: number): void {
         : dy < 0
           ? "up"
           : "down";
+  else if (v.look) dir = v.look;
   else dir = v.facing ? (v.facing < 0 ? "left" : "right") : "down";
   s.dir = dir;
   s.walkMs = moving ? (s.walkMs ?? 0) + dt * 1000 : 0;
@@ -270,7 +271,10 @@ export function placeVillagerTags(farm: FarmScene): void {
       .filter((v) => lanternOn(farm.state, farm.mapId, hall, v.id))
       .map((v) => v.id),
   );
-  if (farm.lastTalkedId) always.add(farm.lastTalkedId);
+  // The last one talked to keeps the name while the player stands by, not across the ground.
+  const last = farm.villagers.find((v) => v.id === farm.lastTalkedId);
+  if (last && Math.hypot(last.x - me.x, last.y - me.y) <= CROWD_NEAR)
+    always.add(last.id);
   const shown = taggedIds(farm.villagers, me, always);
   for (const [id, s] of farm.villagerSprites) s.tag.setVisible(shown.has(id));
   // Two villagers standing close would draw their names on top of each other.
