@@ -618,7 +618,11 @@ nothing and she never mentions it (see Neglect).
      alliances were forgotten, and the evil crept back across ring 3, hidden and mostly as whispers.
   4. As the game begins, ring 3 is at war with it again. In ring 2 elves are leaving for other shores. Ring 1 is
      blissfully unaware.
-- Open: who saw enough 500 years ago to have the valley forgotten, if the rising went unnoticed; how a war in ring 3
+- **Who had it forgotten (decided).** A few people did notice, and nobody believed them: Queen Edony, who saw the first
+  lamps fail, the stonekeeper who took down the bridge, and the carriers. The small places were quietly left off the
+  maps, nobody wrote down the real reason, and it was lost within a few generations. The carriers, and so Lane, still
+  know a little. Ring 1 holds no record of the reason for the player to find.
+- Open: how a war in ring 3
   fits the tone rules (no scares) and "Highsill now" above; how the elves' leaving is made our own (ADR 0003) and what
   it means for Oriel and Thalwen; the road's name (Candleway in note 144; the owner said "queensroad"); and why the
   player cannot reach ring 2 by the ford.
