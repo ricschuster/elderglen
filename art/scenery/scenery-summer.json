@@ -98,7 +98,15 @@
     "scenery-summer-lantern-string",
     "scenery-summer-lantern-string-lit",
     "scenery-summer-lantern-pole",
-    "scenery-summer-lantern-pole-lit"
+    "scenery-summer-lantern-pole-lit",
+    "scenery-summer-stairs-2-low",
+    "scenery-summer-stairs-2-short",
+    "scenery-summer-stairs-3-low",
+    "scenery-summer-stairs-3-short",
+    "scenery-summer-stairs-brown-2-low",
+    "scenery-summer-stairs-brown-2-short",
+    "scenery-summer-stairs-brown-3-low",
+    "scenery-summer-stairs-brown-3-short"
   ],
   "anchors": {
     "scenery-summer-bush-a": [32, 63],
@@ -198,6 +206,14 @@
     "scenery-summer-lantern-string": [32, 63],
     "scenery-summer-lantern-string-lit": [32, 63],
     "scenery-summer-lantern-pole": [32, 63],
-    "scenery-summer-lantern-pole-lit": [32, 63]
+    "scenery-summer-lantern-pole-lit": [32, 63],
+    "scenery-summer-stairs-2-low": [32, 63],
+    "scenery-summer-stairs-2-short": [32, 63],
+    "scenery-summer-stairs-3-low": [32, 63],
+    "scenery-summer-stairs-3-short": [32, 63],
+    "scenery-summer-stairs-brown-2-low": [32, 63],
+    "scenery-summer-stairs-brown-2-short": [32, 63],
+    "scenery-summer-stairs-brown-3-low": [32, 63],
+    "scenery-summer-stairs-brown-3-short": [32, 63]
   }
 }

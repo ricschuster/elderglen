@@ -346,3 +346,10 @@ Second pass, the same day:
   Mountain first 18 to 45 ms, again 12 to 17 becomes 16 to 26. Most of the first visit is reading the pieces and cold code.
 - **For map makers:** steps of one to three rows, at least three columns apart, look best. Steps of four or more keep a hard corner.
 - **Review images:** `art-source/build/review/wild/e5-*.png` (old above or left, new below or right).
+- **Stairs:** `stairs-2-` and `stairs-3-`, each `low`, `short` and `tall`, in grey, and `stairs-brown-*` the same for brown cliffs; all
+  seasons, from `scenery-stairs-seed.py`. They are on no map yet. To place one:
+  - The gap between the benches is 2 or 3 open tiles wide and as deep as the face beside it: 2 rows for `low` (a bench 2 or 3 rows
+    deep), 3 for `short` (4 or 5 deep), 5 for `tall` (6 or more). In a wider gap the stair stands free and looks lost.
+  - Mark the gap's lowest row, on the middle tile, for 2 tiles on the left one. Keep every tile of the way open in `collision`; the
+    kerb laps 4 px over the rock on each side.
+  - It is flat, under every figure, with no footprint and no shadow. Where the two benches' feet differ, use the higher foot row.

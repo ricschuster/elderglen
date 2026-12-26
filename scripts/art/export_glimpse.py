@@ -513,7 +513,9 @@ SCENERY = {
         "show-table", "show-judge", "show-neighbour", "show-child", "show-baker", "apple-barrels",
         "corn-stook", "gourd-heap", "eve-scarecrow", "eve-gourds", "eve-gourds-lit", "eve-raven", "eve-guest",
         "eve-ghost-0", "eve-ghost-1", "eve-ghost-2", "eve-ghost-3", "hedge-wicket", "hedge-ball",
-        "lantern-string", "lantern-string-lit", "lantern-pole", "lantern-pole-lit"],
+        "lantern-string", "lantern-string-lit", "lantern-pole", "lantern-pole-lit",
+        # package E5: steps up a cliff; the tall ones are in the large sheet
+        *[f"stairs{r}-{t}-{h}" for r in ("", "-brown") for t in (2, 3) for h in ("low", "short")]],
     "scenery-large-spring": [
         "giant-oak",
         "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
@@ -526,7 +528,8 @@ SCENERY = {
         "tidebridge-front", "sea-stack", "skerry", "reedbed-b", "marsh-alder", "fish-weir",
         "seed-stall", "fair-arch", "frost-counter",
         "bandstand", "show-counter", "cider-stall", "eve-booth", "lantern-stall", "lantern-stall-lit",
-        "bonfire", "bonfire-lit-0", "bonfire-lit-1", "bonfire-lit-2", "bonfire-lit-3"],
+        "bonfire", "bonfire-lit-0", "bonfire-lit-1", "bonfire-lit-2", "bonfire-lit-3",
+        *[f"stairs{r}-{t}-tall" for r in ("", "-brown") for t in (2, 3)]],
     # The elder trees have a sheet of their own, so that their size stays out of the others' cells.
     "scenery-huge-spring": ["elder-spreading", "elder-silver", "elder-hollow", "fallen-giant",
                             "old-hull"],

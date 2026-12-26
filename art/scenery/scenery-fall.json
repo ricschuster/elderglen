@@ -115,7 +115,15 @@
     "scenery-fall-hedge-wicket",
     "scenery-fall-hedge-ball",
     "scenery-fall-lantern-string",
-    "scenery-fall-lantern-string-lit"
+    "scenery-fall-lantern-string-lit",
+    "scenery-fall-stairs-2-low",
+    "scenery-fall-stairs-2-short",
+    "scenery-fall-stairs-3-low",
+    "scenery-fall-stairs-3-short",
+    "scenery-fall-stairs-brown-2-low",
+    "scenery-fall-stairs-brown-2-short",
+    "scenery-fall-stairs-brown-3-low",
+    "scenery-fall-stairs-brown-3-short"
   ],
   "anchors": {
     "scenery-fall-bush-a": [32, 63],
@@ -232,6 +240,14 @@
     "scenery-fall-hedge-wicket": [32, 63],
     "scenery-fall-hedge-ball": [32, 63],
     "scenery-fall-lantern-string": [32, 63],
-    "scenery-fall-lantern-string-lit": [32, 63]
+    "scenery-fall-lantern-string-lit": [32, 63],
+    "scenery-fall-stairs-2-low": [32, 63],
+    "scenery-fall-stairs-2-short": [32, 63],
+    "scenery-fall-stairs-3-low": [32, 63],
+    "scenery-fall-stairs-3-short": [32, 63],
+    "scenery-fall-stairs-brown-2-low": [32, 63],
+    "scenery-fall-stairs-brown-2-short": [32, 63],
+    "scenery-fall-stairs-brown-3-low": [32, 63],
+    "scenery-fall-stairs-brown-3-short": [32, 63]
   }
 }

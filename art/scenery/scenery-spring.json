@@ -100,7 +100,15 @@
     "scenery-spring-seedling-cart",
     "scenery-spring-fair-board",
     "scenery-spring-bunting",
-    "scenery-spring-bunting-post"
+    "scenery-spring-bunting-post",
+    "scenery-spring-stairs-2-low",
+    "scenery-spring-stairs-2-short",
+    "scenery-spring-stairs-3-low",
+    "scenery-spring-stairs-3-short",
+    "scenery-spring-stairs-brown-2-low",
+    "scenery-spring-stairs-brown-2-short",
+    "scenery-spring-stairs-brown-3-low",
+    "scenery-spring-stairs-brown-3-short"
   ],
   "anchors": {
     "scenery-spring-bush-a": [32, 63],
@@ -202,6 +210,14 @@
     "scenery-spring-seedling-cart": [32, 63],
     "scenery-spring-fair-board": [32, 63],
     "scenery-spring-bunting": [32, 63],
-    "scenery-spring-bunting-post": [32, 63]
+    "scenery-spring-bunting-post": [32, 63],
+    "scenery-spring-stairs-2-low": [32, 63],
+    "scenery-spring-stairs-2-short": [32, 63],
+    "scenery-spring-stairs-3-low": [32, 63],
+    "scenery-spring-stairs-3-short": [32, 63],
+    "scenery-spring-stairs-brown-2-low": [32, 63],
+    "scenery-spring-stairs-brown-2-short": [32, 63],
+    "scenery-spring-stairs-brown-3-low": [32, 63],
+    "scenery-spring-stairs-brown-3-short": [32, 63]
   }
 }
