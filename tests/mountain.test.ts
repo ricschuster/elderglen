@@ -202,6 +202,18 @@ describe("the Mountain map (note 74, steps 1 to 3)", () => {
       expect(walkable.has(at), at).toBe(true);
   });
 
+  it("climbs its three ledges by stone stairs that can be walked", () => {
+    const walkable = mountain.reachable(mountain.entry("from_forest")!);
+    const stairs = mountain.scenery.filter((s) => s.art.startsWith("stairs-"));
+    expect(stairs.length).toBe(3);
+    for (const s of stairs)
+      for (let dy = 0; dy < 5; dy++)
+        for (const dx of [-1, 0, 1]) {
+          const at = `${s.x + dx},${s.y - dy}`;
+          expect(walkable.has(at), `${s.art} at ${at}`).toBe(true);
+        }
+  });
+
   it("has its own forage table, cap 4, from goods that exist", () => {
     const area = FORAGE_AREAS["mountain"]!;
     expect(forageCap(area, "spring")).toBe(4);
