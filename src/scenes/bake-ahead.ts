@@ -14,17 +14,31 @@ export type Pace = keyof typeof SHARE;
 /** What a frame may take in all, of the 16.7 ms there are at 60 a second. */
 const FRAME_MS = 14;
 
-/** How long the game's last frame worked, without the painting ahead. */
-const frames = new WeakMap<Phaser.Game, { from: number; busy: number }>();
+/** The game's last frame, without the painting ahead: how long it worked, and how long it was. */
+interface Frame {
+  from: number;
+  busy: number;
+  gap: number;
+}
+/** A frame longer than this came late: the picture is slow to draw, though not on this thread. */
+const LATE_MS = 18;
+
+const frames = new WeakMap<Phaser.Game, Frame>();
 let painted = 0;
 
-function frameOf(game: Phaser.Game): { from: number; busy: number } {
+function frameOf(game: Phaser.Game): Frame {
   let f = frames.get(game);
   if (!f) {
-    const made = (f = { from: performance.now(), busy: FRAME_MS });
+    const made = (f = {
+      from: performance.now(),
+      busy: FRAME_MS,
+      gap: LATE_MS,
+    });
     frames.set(game, made);
     game.events.on("prestep", () => {
-      made.from = performance.now();
+      const now = performance.now();
+      made.gap = now - made.from - painted;
+      made.from = now;
       painted = 0;
     });
     game.events.on("postrender", () => {
@@ -64,7 +78,8 @@ export class BakeAhead {
   step(pace: Pace, at?: { x: number; y: number }, to?: string): void {
     this.steer(at);
     const [least, most] = SHARE[pace];
-    const left = FRAME_MS - frameOf(this.scene.game).busy;
+    const { busy, gap } = frameOf(this.scene.game);
+    const left = gap > LATE_MS ? 0 : FRAME_MS - busy;
     const from = performance.now();
     const end = from + Math.min(most, Math.max(least, left));
     const maps = rankWays(this.ways(), this.heading).map((w) => w.map);
