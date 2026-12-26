@@ -91,6 +91,7 @@ import type { HeartEvents, HeartEventsSave } from "./heartevents";
 import { Quests, type QuestsSave } from "./quests";
 import { FishLog, type FishingSave } from "./fishing";
 import { Guide } from "./guide";
+import { isLesson, type LessonId } from "./lessons";
 import { loadGoals, newGoals, saveGoals, type GoalsState } from "./goals";
 import { Tackle, type TackleSave } from "./tackle";
 import { Pots, type PotsSave } from "./pots";
@@ -280,6 +281,8 @@ export interface WorldState {
   fishing: FishLog;
   /** What the in-game Guide has seen (note 101). */
   guide: Guide;
+  /** The first lessons learned (note 148); absent on a farm that gets none. */
+  lessons?: LessonId[];
   /** Story goals: which are met, and the one kept on screen (note 148). */
   goals: GoalsState;
   /** Bait and lures on each rod (note 21). */
@@ -550,6 +553,8 @@ interface SaveData {
   storyLastSeatDay?: number;
   storyBridgeDay?: number;
   storyArrival?: true;
+  /** The first lessons learned (note 148). Only farms started with them have it. */
+  lessons?: string[];
   storyTrail?: Record<string, { step: number; day: number }>;
   /** Absent in saves made before professions existed. */
   professions?: ReturnType<Skills["saveProfessions"]>;
@@ -896,6 +901,7 @@ export function serialize(
       ? { storyBridgeDay: g.story.bridgeDay }
       : {}),
     ...(g.story.arrival ? { storyArrival: true as const } : {}),
+    ...(g.lessons ? { lessons: [...g.lessons] } : {}),
     storyTrail: structuredClone(g.story.trail),
     toolTiers: { ...g.toolTiers },
     canWater: g.canWater,
@@ -1560,6 +1566,7 @@ function loadStory(g: GameState, raw: Record<string, unknown>): void {
   if (Number.isInteger(raw.storyBridgeDay))
     g.story.bridgeDay = raw.storyBridgeDay as number;
   if (raw.storyArrival === true) g.story.arrival = true;
+  if (Array.isArray(raw.lessons)) g.lessons = raw.lessons.filter(isLesson);
   if (isObject(raw.storyTrail))
     for (const [id, t] of Object.entries(raw.storyTrail))
       if (isObject(t) && Number.isInteger(t.step) && Number.isInteger(t.day))

@@ -549,6 +549,8 @@ export class CreatorScene extends Phaser.Scene {
     respawnAreaForage(state, Math.random);
     // Cuthbert's welcome is owed until it has been seen or skipped (note 148).
     state.story.arrival = true;
+    // The first lessons, on new farms only.
+    state.lessons = [];
     nightSave(state);
     this.registry.set(STATE_KEY, state);
     this.scene.start("intro");

@@ -22,7 +22,7 @@ import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
 import { weaponById } from "../core/combat";
 import type { Settings } from "../core/bindings";
-import { desktopHint } from "./controls";
+import { helpCard, LessonLine } from "./help-card";
 import { HudPanel, PANEL_BOTTOM, PANEL_LEFT_BASE, PANEL_W } from "./hudpanel";
 import { itemTip, type ItemTip } from "../core/itemtip";
 import { CanBar } from "./can-bar";
@@ -116,8 +116,9 @@ export class Hud {
   private readonly news: NewsFeed;
   private readonly goal: GoalLine;
   private readonly panel: HudPanel;
-  private readonly hint: Phaser.GameObjects.Text;
-  private readonly hintBox: Phaser.GameObjects.NineSlice;
+  private readonly lesson: LessonLine;
+  /** The card of controls, while it is up. */
+  private card: Phaser.GameObjects.GameObject[] = [];
   private readonly strip: Phaser.GameObjects.NineSlice;
   private readonly slotUis: UiSlot[] = [];
   private readonly slots: Phaser.GameObjects.Rectangle[] = [];
@@ -129,6 +130,8 @@ export class Hud {
   private readonly heldName: Phaser.GameObjects.Text;
   private readonly rowButton: UiButton;
   private usePressed = false;
+  /** The on-screen buttons the prompt keeps clear of. */
+  private readonly buttons: Phaser.GameObjects.Rectangle[] = [];
   private useParts: Phaser.GameObjects.GameObject[] = [];
   private actionParts: Phaser.GameObjects.GameObject[] = [];
   private useLabel?: Phaser.GameObjects.Text;
@@ -150,7 +153,6 @@ export class Hud {
   private readonly touch: boolean;
   /** Which row of backpack slots the bar is showing. */
   private row = 0;
-  private hintsOn = true;
   /** True while a menu window is open over the farm. */
   private covered = false;
   /** Touch column: the first slot position shown, and how many fit. */
@@ -178,7 +180,7 @@ export class Hud {
   private drag: { y: number; top: number; moved: boolean } | undefined;
 
   constructor(
-    scene: Phaser.Scene,
+    private readonly scene: Phaser.Scene,
     onSelect: (index: number) => void,
     onUse: () => void,
     onAction: () => void,
@@ -191,6 +193,8 @@ export class Hud {
     onDebug: (() => void) | undefined,
     onTurn: () => void,
     settings: Settings,
+    /** New objects made later, so the world camera can be told to leave them. */
+    private readonly onAdded: (o: Phaser.GameObjects.GameObject[]) => void,
   ) {
     this.touch = settings.profile === "touch";
     const ox = this.touch ? COL_W_BIG : 0;
@@ -198,17 +202,8 @@ export class Hud {
       ...TEXT.title,
       ...WORLD_TEXT,
     });
-    // The hint sits in a tooltip box so it reads over any ground.
-    this.hint = scene.add.text(32 + ox, 124, "", TEXT.body);
-    this.hintBox = tipBox(scene, 16 + ox, 112, 40, 40);
     this.strip = inset(scene, 0, 0, 40, 40).setAlpha(0.85);
-    this.hintBox.setDepth(0);
-    this.hint.setDepth(1);
-    // The hint is for a keyboard; touch has the stick and the buttons, and
-    // desktop has no on-screen buttons (note 45).
-    this.hint.setText(this.touch ? "" : desktopHint(settings.bindings));
-    this.hintsOn = settings.showHints && !this.touch;
-    this.showHint();
+    this.lesson = new LessonLine(scene, 16 + ox, 112);
     // Clock panel, energy and health bars (note 102).
     this.panel = new HudPanel(
       scene,
@@ -217,8 +212,8 @@ export class Hud {
       USE_R,
     );
     this.objects.push(...this.panel.objects);
-    this.objects.push(this.strip, this.status, this.hintBox, this.hint);
-    this.sideObjects = [this.status, this.hintBox, this.hint];
+    this.objects.push(this.strip, this.status, ...this.lesson.objects);
+    this.sideObjects = [this.status, ...this.lesson.objects];
     this.sideBaseY = this.sideObjects.map((o) => o.y);
 
     const BAR_W = barWidth(SLOT);
@@ -379,6 +374,8 @@ export class Hud {
     }
     const topRight = [skills, craft, hats, journal].flatMap(parts);
     this.objects.push(...parts(use), ...parts(eat), ...topRight);
+    for (const b of [use, eat, skills, craft, hats, journal])
+      this.buttons.push(b.hit);
     if (this.touch) {
       // The column is placed from the top in `update`; only these ride the foot.
       this.heldName.setOrigin(0, 1).setPosition(COL_W_BIG + 8, BASE_H - 56);
@@ -420,6 +417,7 @@ export class Hud {
         onDebug,
       );
       this.objects.push(...parts(dbg));
+      this.buttons.push(dbg.hit);
       this.pin("r", "t", parts(dbg));
     }
   }
@@ -591,25 +589,43 @@ export class Hud {
     if (audio.quietFor(300)) audio.sfx("ui.notify");
   }
 
-  /** Show or hide the control hint box. Touch has no keyboard hint. */
-  setHintsShown(on: boolean): void {
-    this.hintsOn = on && !this.touch;
-    this.showHint();
+  /** The lesson line at the top left: its words, or empty for none. */
+  showLesson(words: string): void {
+    this.lesson.show(this.covered || this.card.length > 0 ? "" : words);
   }
 
-  /** A menu window is open (or gone again): the hint box makes room. */
+  get cardOpen(): boolean {
+    return this.card.length > 0;
+  }
+
+  /** The card of controls over the screen: open it, or put it away. */
+  toggleCard(lines: readonly string[]): void {
+    if (this.cardOpen) return this.closeCard();
+    this.lesson.show("");
+    this.card = helpCard(this.scene, lines, this.uw, this.uh, () =>
+      this.closeCard(),
+    );
+    this.objects.push(...this.card);
+    this.onAdded(this.card);
+  }
+
+  closeCard(): void {
+    for (const o of this.card) {
+      this.objects.splice(this.objects.indexOf(o), 1);
+      o.destroy();
+    }
+    this.card = [];
+  }
+
+  /** A menu window is open (or gone again): the lesson and the card make room. */
   setCovered(on: boolean): void {
     this.covered = on;
     // The farm is paused under a window, so the goal line is hidden here and comes back with the next frame.
-    if (on) this.goal.hide();
-    this.showHint();
-  }
-
-  private showHint(): void {
-    const on = this.hintsOn && !this.covered;
-    this.hint.setVisible(on);
-    this.hintBox.setVisible(on);
-    resizeBox(this.hintBox, this.hint.width + 32, this.hint.height + 24);
+    if (on) {
+      this.goal.hide();
+      this.lesson.show("");
+      this.closeCard();
+    }
   }
 
   /** Screen pixels the toolbar column takes from the left edge: touch only. */
@@ -688,15 +704,36 @@ export class Hud {
     const w = Math.ceil((this.promptText.width + 28) / 4) * 4;
     const h = Math.ceil((this.promptText.height + 16) / 4) * 4;
     const left = this.touch ? this.colW() + 4 : 4;
-    const x = Math.round(
+    let x = Math.round(
       Math.max(left, Math.min(this.uw - w - 4, b.x + b.w / 2 - w / 2)),
     );
-    const y = Math.round(
+    let y = Math.round(
       Math.max(
         4,
         Math.min(this.uh - h - 4, under ? b.y + b.h + 4 : b.y - h - 4),
       ),
     );
+    const hits = (o: { x: number; y: number; right: number; bottom: number }) =>
+      x < o.right && x + w > o.x && y < o.bottom && y + h > o.y;
+    // It steps left of the clock, the goal line and the buttons, off the toolbar,
+    // and under the lesson line.
+    const panel = this.uw - (BASE_W - PANEL_LEFT_BASE);
+    const beside = [
+      { x: panel, y: 0, right: this.uw, bottom: PANEL_BOTTOM },
+      this.goal.bounds(),
+      ...this.buttons.filter((b) => b.visible).map((b) => b.getBounds()),
+    ].flatMap((o) => (o ? [o] : []));
+    // Stepping clear of one may run into its neighbour, so furthest right first.
+    for (const o of beside.sort((a, c) => c.x - a.x))
+      if (hits(o)) x = Math.round(o.x - w - 4);
+    const bar = this.barBox;
+    if (
+      !this.touch &&
+      hits({ ...bar, right: bar.x + bar.w, bottom: bar.y + bar.h })
+    )
+      y = Math.round(this.barUp ? bar.y + bar.h + 4 : bar.y - h - 4);
+    const l = this.lesson.bounds();
+    if (l && hits(l)) y = Math.round(l.bottom + 4);
     resizeBox(this.promptBox, w, h);
     this.promptBox.setPosition(x, y).setVisible(true);
     this.promptText.setPosition(
@@ -717,7 +754,7 @@ export class Hud {
     // On touch the whole left strip is the toolbar's; the map starts beside it.
     const row = this.rowButton.hit;
     if (row.input?.enabled && row.getBounds().contains(ux, uy)) return true;
-    if (this.goal.covers(ux, uy)) return true;
+    if (this.goal.covers(ux, uy) || this.cardOpen) return true;
     if (this.touch) return ux <= this.colW();
     const b = this.barBox;
     return uy >= b.y && uy <= b.y + b.h && ux >= b.x && ux <= b.x + b.w;

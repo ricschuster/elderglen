@@ -314,7 +314,12 @@ import {
 } from "../core/movement";
 import { aimAt } from "../core/aim";
 import { createControls, type Controls } from "./controls";
-import { DEFAULT_SCHEME, schemeById, usesTap } from "../core/controlschemes";
+import {
+  DEFAULT_SCHEME,
+  partsFor,
+  schemeById,
+  usesTap,
+} from "../core/controlschemes";
 
 import { tapStatus } from "../core/tapper";
 import {
@@ -330,6 +335,19 @@ import { serialize, type ResumeSpot } from "../core/save";
 import { spawnTableOf } from "../core/spawns";
 import { hallRestored } from "../core/bundles";
 import { isWeapon, weaponById } from "../core/combat";
+import { itemTip } from "../core/itemtip";
+import { serviceThere } from "../core/presence";
+import { keeperBehind, talksAcross } from "../core/counters";
+import {
+  controlLines,
+  learn,
+  LESSON_GAP_MS,
+  lessonLine,
+  nextLesson,
+  WALKED_PX,
+  type HelpDevice,
+  type LessonId,
+} from "../core/lessons";
 import {} from "../core/creatures";
 
 import { jobDone, statusText } from "../core/machines";
@@ -656,6 +674,8 @@ export class FarmScene extends Phaser.Scene {
   private labelView = "";
   private hatTint = { id: "", color: 0 };
   labelTags: {
+    /** Whether anything is there now; a tag over empty ground stays off (note 148). */
+    there?: () => boolean;
     o: Phaser.GameObjects.Text;
     x: number;
     y: number;
@@ -1283,6 +1303,7 @@ export class FarmScene extends Phaser.Scene {
       () => this.open("debug"),
       () => this.rotateHeld(),
       settings,
+      (o) => this.cameras.main.ignore(o),
     );
     // Esc opens the menu (fixed key, note 45).
     this.events.on("resume", () => {
@@ -1290,7 +1311,9 @@ export class FarmScene extends Phaser.Scene {
       this.campScreenOpen = false; // never stale: closed unless its screen is up
       if (this.chestLid?.open) setChestLid(this, this.chestLid.key, false);
     });
-    this.input.keyboard?.on("keydown-ESC", () => this.openMenu("pack"));
+    this.input.keyboard?.on("keydown-ESC", () =>
+      this.hud.cardOpen ? this.hud.closeCard() : this.openMenu("pack"),
+    );
     this.controls = createControls(
       this,
       settings,
@@ -1304,12 +1327,9 @@ export class FarmScene extends Phaser.Scene {
         openMenu: () => this.openMenu("pack"),
         openHats: () => this.open("hats"),
         openJournal: () => this.openJournal(),
+        openMap: () => this.openMenu("map"),
         endDay: () => this.endDay(),
-        toggleHints: () => {
-          settings.showHints = !settings.showHints;
-          this.hud.setHintsShown(settings.showHints);
-          saveSettings(browserSettingsStore, settings);
-        },
+        toggleHints: () => this.hud.toggleCard(controlLines(this.helpDevice())),
         openDebug: () => this.open("debug"),
         nextRow: () => this.select(stepRow(this.state, this.selected, 1)),
         prevRow: () => this.select(stepRow(this.state, this.selected, -1)),
@@ -1620,6 +1640,7 @@ export class FarmScene extends Phaser.Scene {
     this.reading(time);
     this.tickNews(delta);
     this.tickGoal(delta);
+    this.tickLessons(delta);
     this.flushBox();
     // Desktop: the toolbar goes to the top while the player is low on the screen (note 102).
     const cam = this.cameras.main;
@@ -2270,6 +2291,77 @@ export class FarmScene extends Phaser.Scene {
     );
   }
 
+  /** The lesson on screen, how long since the last one was learned, and how far the farmer has walked. */
+  private lessonShown: LessonId | undefined;
+  private lessonQuiet = 0;
+  private lessonCount = -1;
+  private walked = 0;
+  private walkedFrom: Vec | undefined;
+
+  /** How this device is played now, for the help lines. */
+  private helpDevice(): HelpDevice {
+    const s = loadDeviceSettings();
+    if (this.controls.profile !== "touch")
+      return { touch: false, bindings: s.bindings };
+    const held = heldAt(this.state, this.selected);
+    const weapon = held.kind === "item" && isWeapon(held.id);
+    return { touch: true, parts: partsFor(this.scheme, weapon) };
+  }
+
+  /** The first lessons (note 148): one short line at a time, on a new farm. */
+  private tickLessons(delta: number): void {
+    const g = this.state;
+    const busy =
+      isGuest() ||
+      !g.lessons ||
+      g.story.arrival ||
+      this.leaving ||
+      this.marching ||
+      this.lying ||
+      this.petScene ||
+      this.hunt ||
+      this.ice;
+    if (busy || !g.lessons) {
+      this.walkedFrom = undefined;
+      return this.hud.showLesson("");
+    }
+    // Walking is learned by walking; a jump across the map is not a step.
+    const from = this.walkedFrom;
+    if (from) {
+      const step = Math.hypot(this.pos.x - from.x, this.pos.y - from.y);
+      if (step < this.map.tileSize) this.walked += step;
+      if (this.walked >= WALKED_PX) learn(g, "walk");
+    }
+    this.walkedFrom = { x: this.pos.x, y: this.pos.y };
+    if (g.lessons.length !== this.lessonCount) {
+      this.lessonCount = g.lessons.length;
+      this.lessonQuiet = 0;
+      this.lessonShown = undefined;
+    }
+    this.lessonQuiet += delta;
+    const held = heldAt(g, this.selected);
+    // A lesson on screen stays until it is learned, or stops being useful.
+    this.lessonShown =
+      this.lessonQuiet < LESSON_GAP_MS
+        ? undefined
+        : nextLesson(g.lessons, {
+            tool: held.kind === "tool",
+            thing:
+              !g.lessons.includes("act") && this.actionPrompt() !== undefined,
+          });
+    this.hud.showLesson(
+      this.lessonShown
+        ? lessonLine(
+            this.lessonShown,
+            this.helpDevice(),
+            held.kind === "tool"
+              ? itemTip(`tool:${held.tool}`).name.toLowerCase()
+              : undefined,
+          )
+        : "",
+    );
+  }
+
   /** Open the dialogue box with any speaker: a name, and a portrait where one exists (the pet has none). */
   speakLine(
     name: string,
@@ -2834,6 +2926,7 @@ export class FarmScene extends Phaser.Scene {
 
   select(index: number): void {
     if (index < 0 || index >= toolbarSize(this.state)) return;
+    if (index !== this.selected) learn(this.state, "choose");
     this.selected = index;
     this.heldRot = 0;
     this.registry.set(SELECTED_KEY, index);
@@ -3036,6 +3129,7 @@ export class FarmScene extends Phaser.Scene {
     // A menu that closes on Esc or E resumes the farm in the same key event:
     // do not open it again.
     if (performance.now() - this.resumedAt < 250) return;
+    learn(this.state, "menu");
     this.open("menu", { tab });
   }
 
@@ -3043,6 +3137,7 @@ export class FarmScene extends Phaser.Scene {
   private openJournal(section?: JournalSection): void {
     if (this.leaving || this.marching || this.lying) return;
     if (performance.now() - this.resumedAt < 250) return;
+    learn(this.state, "journal");
     this.open("journal", section && { section });
   }
 
@@ -3483,6 +3578,8 @@ export class FarmScene extends Phaser.Scene {
   /** Use the held tool on the tile the player faces. Services are Action's. */
   use(): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
+    if (heldAt(this.state, this.selected).kind === "tool")
+      learn(this.state, "use");
     if (this.useDoor()) return;
     if (isGuest()) return this.guestUse();
     if (this.state.animals.mounted) {
@@ -3672,6 +3769,7 @@ export class FarmScene extends Phaser.Scene {
    */
   action(): void {
     if (this.leaving || this.marching || this.lying) return;
+    if (this.actionPrompt()) learn(this.state, "act");
     if (this.useDoor()) return;
     if (this.getOutOfBed()) return;
     // Action on a bed tile asks the same question as walking onto it (note 134).
@@ -3789,12 +3887,19 @@ export class FarmScene extends Phaser.Scene {
     const spot = this.horseSpot();
     if (spot && spot.x === front.x && spot.y === front.y)
       return choice("Ride the horse", () => this.getOn());
-    const who = this.villagerFaced(front);
+    const counter = this.map.serviceAt(front.x, front.y);
+    const keeper =
+      counter && talksAcross(counter.kind)
+        ? keeperBehind(this.villagers, front, this.facing)
+        : undefined;
+    // Across a counter the keeper answers (note 148); their own tile is what is faced.
+    const faced = keeper ? { x: keeper.x, y: keeper.y } : front;
+    const who = keeper ?? this.villagerFaced(front);
     if (who)
       return choice(
         this.villagerWords(who.id),
         () => {
-          this.meetVillager(front);
+          this.meetVillager(faced);
         },
         { x: who.x, y: who.y },
       );
@@ -4466,6 +4571,7 @@ export class FarmScene extends Phaser.Scene {
       drawn: boolean;
       /** A door on a lot drawn as a building picture: the tag hides on any map. */
       pictured?: boolean;
+      there?: () => boolean;
     })[] = [];
     for (const e of this.map.exits) {
       // The coop and barn doors have nothing behind them until built.
@@ -4513,6 +4619,7 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit: isWayService(s.kind),
         near: SERVICE_NEAR,
+        there: () => serviceThere(this.state, s.kind, s.id),
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
@@ -4554,7 +4661,9 @@ export class FarmScene extends Phaser.Scene {
         })
         .setOrigin(0.5, 1)
         .setDepth(900)
-        .setAlpha(mode === "always" ? 1 : 0)
+        .setAlpha(
+          mode === "always" && group.some((g) => g.there?.() ?? true) ? 1 : 0,
+        )
         .setVisible(!this.covered());
       this.labelTags.push({
         o: label,
@@ -4564,6 +4673,7 @@ export class FarmScene extends Phaser.Scene {
         mode,
         near: nearAll ? group[0]!.near : undefined,
         service: group.every((g) => !g.exit && g.near !== undefined),
+        there: () => group.some((g) => g.there?.() ?? true),
       });
       return label;
     });
@@ -4607,6 +4717,7 @@ export class FarmScene extends Phaser.Scene {
     for (const t of this.labelTags) {
       const want =
         !t.yields &&
+        (t.there?.() ?? true) &&
         (t.mode === "always" ||
           tagWanted(t.mode, tileGap(feet, t.rect), t.near));
       const a = fadeAlpha(t.o.alpha, want, deltaMs);

@@ -1,5 +1,6 @@
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
+import { loadDeviceSettings } from "./storage";
 import { hiddenTabs } from "../core/menupages";
 import { isGuest } from "../net/session";
 import type { GameState } from "../core/save";
@@ -82,6 +83,13 @@ export class MenuScene extends Phaser.Scene {
       if (!this.hooks().menuEscape?.()) this.close();
     });
     kb?.on("keydown-E", () => this.close());
+    // The map key turns to the Map page, and closes the menu from it.
+    const { bindings } = loadDeviceSettings();
+    kb?.on("keydown", (e: KeyboardEvent) => {
+      if (e.code !== bindings.map || this.busy() || this.busyOver()) return;
+      if (this.tab === "map") this.close();
+      else this.show("map");
+    });
     kb?.on("keydown-PAGE_UP", () => this.step(-1));
     kb?.on("keydown-PAGE_DOWN", () => this.step(1));
     this.events.once("shutdown", () => this.stopTab());

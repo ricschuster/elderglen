@@ -142,15 +142,15 @@ It never handed anything in. Walking was by timed key holds, so snags may feel w
 | --- | --- | --- |
 | No opening, no reason to be there, an empty journal that points at the request board | 4 | I1, G1 |
 | The Request Board did not answer from many places, before and after 9:00 | 4 | Fixed: the notice is painted 4 tiles from where it worked; the Outpost's two boards were off too |
-| A counter named Cuthbert that says "Nobody is here yet"; he could not be found | 4 | Fixed: every name tag hung over the body, not the head, and a counter's tag hid its keeper. Talking across the counter: H1 |
-| Wall boards in that building light up and do nothing | 3 | H1 |
-| Shop and house doors need exact lining up | 3 | H1 |
-| No map found (M does nothing), long walks to and fro | 3 | G1 mark, H1 |
+| A counter named Cuthbert that says "Nobody is here yet"; he could not be found | 4 | Fixed: every name tag hung over the body, not the head, and a counter's tag hid its keeper. Talking across the counter: H1 (done) |
+| Wall boards in that building light up and do nothing | 3 | Open (not in H1) |
+| Shop and house doors need exact lining up | 3 | Open (not in H1) |
+| No map found (M does nothing), long walks to and fro | 3 | G1 mark; H1: M opens the Map page |
 | No growing days in the shop or on seeds, no sign that a crop is ripe | 3 | R1 |
 | Which wild plants can be picked is not plain | 3 | R1 prompt |
-| Name tags over empty ground: Cart, Road Trader, Rain Peddler | 3 | H1 |
-| Snags at the bridge, the forest exit and tree edges | 3 | H1: check with the walk test |
-| Watered and dry soil look alike; the gift icon on the clock says nothing; signposts cannot be read; the mailbox flag is up with no letters | 2 | R1, H1 |
+| Name tags over empty ground: Cart, Road Trader, Rain Peddler | 3 | H1 (done): tag and prompt only while usable |
+| Snags at the bridge, the forest exit and tree edges | 3 | Open: check with the walk test |
+| Watered and dry soil look alike; the gift icon on the clock says nothing; signposts cannot be read; the mailbox flag is up with no letters | 2 | R1 tips; H1: the clock pictures and signposts speak. The mailbox flag is open |
 
 What worked: the art, the seed tip, farming by mouse, the shop and bin screens, "opens at 9:00 am", Hester's lines, the cat.
 
@@ -179,6 +179,19 @@ What worked: the art, the seed tip, farming by mouse, the shop and bin screens, 
 - **Prompt:** the words come from the same chain that runs Action (`actionTarget` in `src/core/interact.ts`,
   `actionChoice` in the farm scene), after 0.25 s on one thing. Options, "Prompts", on by default. Touch says "Tap:",
   "Hold:" or "Action:" by the scheme. Not shown to a guest, whose Action has its own smaller rules, nor for eating.
+
+### H1 help on the screen (built)
+
+- **Lessons:** the key box is gone. A new farm (`lessons` in the save, `src/core/lessons.ts`) gets one short line at a
+  time, in the words of its keys or touch scheme: walk, choose a tool, use it, act (only at a thing), journal, menu. Each
+  comes 3 s after the last was learned; what is done unprompted counts. Old saves get none.
+- **Card:** G, or Options, "Control hints", Show: every control on one card. The `showHints` setting is gone.
+- **Map:** M (rebindable, "Map") opens the menu on the Map page and closes it from there.
+- **Counters:** Action at the inn's, healer's, hatter's or post counter talks to whoever stands one or two tiles behind.
+- **Small things:** the clock's weather, season and day pictures say what they are (hover or tap); a one line notice with
+  no speaker has no gilded initial; the cart, road trader and rain peddler have a tag and a prompt only while they can be
+  used; signposts say where the ways lead (the farm's also carries the festival notice, and is tagged "Signpost", not
+  "Village Green"); the prompt steps clear of the clock, goal line, buttons and toolbar.
 
 ### Open points from the packages
 

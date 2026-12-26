@@ -74,7 +74,7 @@ import { useHeld } from "./tools";
 import { sfxForAct } from "./audio";
 import { caskDone, caskStatus, collectCask } from "./cask";
 import { SPIRIT_STATUE, giveToSpirit, hermitStock } from "./elderfruit";
-import { festivalDayToday, isFestivalMap } from "./festivals";
+import { festivalDayToday, festivalSignLine, isFestivalMap } from "./festivals";
 import { CAMP_LINE, HERMIT_LINE } from "./forestfolk";
 import { CAVE_MAP } from "./cave";
 import { LEVER_KIND } from "./danger";
@@ -94,6 +94,8 @@ import { DYE_POTS_SERVICE, SEWING_SERVICE, tailoringLine } from "./tailoring";
 import { traderProblem } from "./trader";
 import { standInLine } from "./labels";
 import { itemById } from "./items";
+import { serviceThere } from "./presence";
+import { signpostText } from "./signposts";
 import { atTrail, boardChalk, trailAction } from "./ending";
 import { inscriptionAt, inscriptionLine, isPageShelf } from "./lore";
 import { DOORSTOP, doorstopAt } from "./storyscenes";
@@ -646,6 +648,26 @@ function actionTarget(
       open("dialogue", { name: DOORSTOP.name, text: DOORSTOP.text }),
     );
   const service = map.serviceAt(x, y);
+  // A signpost says where the ways lead. The farm's one carries the festival notice too; a
+  // signpost that is the way home from a festival keeps that job.
+  const post =
+    !service || service.kind === "festival"
+      ? signpostText(map, x, y)
+      : undefined;
+  if (post)
+    return target("Read the signpost", () => {
+      const { day, minutes } = g.day.clock;
+      const notice =
+        service && festivalDayToday(day)
+          ? `  ${festivalSignLine(day, minutes)}`
+          : "";
+      return open("dialogue", { name: "", text: post + notice });
+    });
+  // Nothing stands there now: no prompt, and Action says why (note 148).
+  const lookWords = (): string | undefined =>
+    service && serviceThere(g, service.kind, service.id)
+      ? serviceWords(g, ctx, service, x, y)
+      : undefined;
   const shut = service ? counterShutLine(g, mapId, service.kind) : "";
   if (shut) return target("Try the counter", () => say(shut));
   if (service) {
@@ -655,13 +677,13 @@ function actionTarget(
     };
     const done = serviceAction(g, ctx, service);
     if (done)
-      return target(serviceWords(g, ctx, service, x, y), () => {
+      return target(lookWords(), () => {
         visit();
         return done();
       });
     if (ctx.ladderAt(x, y))
       return target("Climb down", () => (visit(), { kind: "descend" }));
-    return target(serviceWords(g, ctx, service, x, y), () => {
+    return target(lookWords(), () => {
       visit();
       return open(
         service.kind,

@@ -83,6 +83,11 @@ export class GoalLine {
     this.show(false);
   }
 
+  /** The box on the HUD while it shows, in HUD units. */
+  bounds(): Phaser.Geom.Rectangle | undefined {
+    return this.on ? this.hit.getBounds() : undefined;
+  }
+
   /** True on the box, which owns its clicks and touches. In HUD units. */
   covers(x: number, y: number): boolean {
     return this.on && this.hit.getBounds().contains(x, y);

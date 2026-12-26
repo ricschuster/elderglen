@@ -86,7 +86,7 @@ export function cartArrival(
 
 /** What the cart says before the carts run. */
 export const CART_IDLE_LINE =
-  "An empty cart waits here, shafts up. Finish the Hearth room bundles at the village hall and it will run.";
+  "The cart stop. No cart runs yet. Finish the Hearth room bundles at the village hall and one will.";
 
 // ---- the Foragers' Shelf: the herb stall
 

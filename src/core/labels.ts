@@ -80,7 +80,7 @@ const SERVICES: Record<string, string> = {
   "board-news": "Road News Board",
   trader: "Road Trader",
   "rain-seller": "Rain Peddler",
-  festival: "Village Green",
+  festival: "Signpost",
   "festival-leave": "Way Home",
   "cake-table": "Cake Table",
   "market-stall": "Market Stall",
