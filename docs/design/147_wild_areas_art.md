@@ -57,7 +57,7 @@ Valley will enjoy it.
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) and M2 (Mountain) built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) and M2 (Mountain, with E5's cliffs and stairs) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -253,7 +253,15 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
   tops hide it). A water zone must hold a place to cast from. Two walls with two or three closed rows between them read as a
   terraced mountainside.
 - **Review images:** `art-source/build/review/wild/m2-*.png`.
-- **Left:** steps in stone for a way up a cliff would be a good new picture.
+- **Second pass (E5's cliffs and stairs):** `scripts/maps/reshape-mountain-2.mjs`, same revision, as nobody has played the layout. Stone
+  stairs where a road climbs a ledge: brown and tall at (20, 32) up to the lake, grey and tall at (63, 31) up to the mine, brown and
+  short at (23, 57) on the lower shelf, each in a gap of 3 tiles. The benches beside them reach the stairs and step by one or two rows;
+  the two lower shelves in the west are one ledge now. Above the mine stair the road is bare stone. Ten pit lanterns stand along the
+  roads, at the forge, the footbridge and the stairs. Heather, shrubs and grass tufts on the bare tops.
+- **Tags:** a name tag of a place out of view no longer slides in at the screen's edge (every map), and the broken bridge has one tag,
+  shown near it only.
+- **Grey rock** on the Mountain starts at x 58 for the lower benches, so the mine stair stands between grey ends.
+- **Review images of the second pass:** `art-source/build/review/wild/m2b-*.png`.
 
 ### A6a: the Forest's festivals (2026-12-25)
 
@@ -358,7 +366,7 @@ Second pass, the same day:
 - **For map makers:** steps of one to three rows, at least three columns apart, look best. Steps of four or more keep a hard corner.
 - **Review images:** `art-source/build/review/wild/e5-*.png` (old above or left, new below or right).
 - **Stairs:** `stairs-2-` and `stairs-3-`, each `low`, `short` and `tall`, in grey, and `stairs-brown-*` the same for brown cliffs; all
-  seasons, from `scenery-stairs-seed.py`. They are on no map yet. To place one:
+  seasons, from `scenery-stairs-seed.py`. The Mountain has three (M2). To place one:
   - The gap between the benches is 2 or 3 open tiles wide and as deep as the face beside it: 2 rows for `low` (a bench 2 or 3 rows
     deep), 3 for `short` (4 or 5 deep), 5 for `tall` (6 or more). In a wider gap the stair stands free and looks lost.
   - Mark the gap's lowest row, on the middle tile, for 2 tiles on the left one. Keep every tile of the way open in `collision`; the

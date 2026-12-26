@@ -325,4 +325,7 @@ entries, doors, building lots, bridge places and the counts of pines (80), rocks
   (71, 23), the hollow with the balanced stones (9, 61) and a bench above the village (72, 62).
 - **Layers:** `rockfall` and `bridge-ruined` are now marker layers, and `bridge-mended` (`when: quarry-open`) is new. Rows 45 and 49
   of the plank bridge are always closed (its rails); the deck is rows 46 to 48.
+- **Stairs** (second pass, `scripts/maps/reshape-mountain-2.mjs`): stone stairs climb from the valley road to the lake (x 19 to 21, rows 28
+  to 32), from the east road to the mine (x 62 to 64, rows 27 to 31) and over the lower shelf to the hollow (x 22 to 24, rows 55 to 57).
+  Pit lanterns light the roads at night.
 - **Yard:** the service post `stonekeeper` stands on a pair of cut blocks at (66, 46).
