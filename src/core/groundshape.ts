@@ -10,7 +10,8 @@
  */
 
 import { cellsKey, copyBytes, mapMemo } from "./mapcache";
-import { boxBlur, distance } from "./pondshape";
+import { atOnce, type Work } from "./work";
+import { boxBlurWork, distanceWork } from "./pondshape";
 
 /** What a map cell is to the outline. */
 export const GRASS = 0;
@@ -67,15 +68,15 @@ export function groundNoise(x: number, y: number, seed: number): number {
  * The wandering earth outline of a map of `width` by `height` cells of `ts` pixels.
  * `kind` asks about map cells only; `seed` makes it stable per map.
  */
-export function groundShape(
+export function* groundShapeWork(
   width: number,
   height: number,
   ts: number,
   kind: (x: number, y: number) => GroundKind,
   seed: number,
-): GroundShape {
+): Work<GroundShape> {
   // Slow and pure: remembered under the size, seed and every cell's kind (note 128, MC3b).
-  return shapeMemo.get(
+  return yield* shapeMemo.work(
     `${ts}|${seed}|${cellsKey(
       width,
       height,
@@ -86,6 +87,8 @@ export function groundShape(
   );
 }
 
+export const groundShape = atOnce(groundShapeWork);
+
 const shapeMemo = mapMemo<GroundShape>(2, (s) => ({
   ...s,
   band: copyBytes(s.band),
@@ -93,19 +96,20 @@ const shapeMemo = mapMemo<GroundShape>(2, (s) => ({
   depth: copyBytes(s.depth),
 }));
 
-function computeGroundShape(
+function* computeGroundShape(
   width: number,
   height: number,
   ts: number,
   kind: (x: number, y: number) => GroundKind,
   seed: number,
-): GroundShape {
+): Work<GroundShape> {
   const w = width * ts;
   const h = height * ts;
   const k = (x: number, y: number): GroundKind =>
     x < 0 || y < 0 || x >= width || y >= height ? OTHER : kind(x, y);
   const band = new Uint8Array(width * height);
-  for (let y = 0; y < height; y++)
+  for (let y = 0; y < height; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < width; x++) {
       const self = k(x, y);
       if (self === OTHER) continue;
@@ -121,15 +125,19 @@ function computeGroundShape(
         }
       if (grass && earth && !other) band[y * width + x] = 1;
     }
+  }
   let field: Float32Array = new Float32Array(w * h);
-  for (let ty = 0; ty < height; ty++)
+  for (let ty = 0; ty < height; ty++) {
+    yield;
     for (let tx = 0; tx < width; tx++)
       if (k(tx, ty) === EARTH)
         for (let y = ty * ts; y < (ty + 1) * ts; y++)
           field.fill(1, y * w + tx * ts, y * w + (tx + 1) * ts);
-  field = boxBlur(boxBlur(field, w, h, BLUR), w, h, BLUR);
+  }
+  field = yield* boxBlurWork(yield* boxBlurWork(field, w, h, BLUR), w, h, BLUR);
   const inside = new Uint8Array(w * h);
-  for (let ty = 0; ty < height; ty++)
+  for (let ty = 0; ty < height; ty++) {
+    yield;
     for (let tx = 0; tx < width; tx++) {
       const self = k(tx, ty);
       if (!band[ty * width + tx]) {
@@ -146,5 +154,7 @@ function computeGroundShape(
             field[i]! + NOISE_AMP * groundNoise(x, y, seed) >= 0.5 ? 1 : 0;
         }
     }
-  return { w, h, band, inside, depth: distance(inside, w, h, 1, EDGE_DEPTH) };
+  }
+  const depth = yield* distanceWork(inside, w, h, 1, EDGE_DEPTH);
+  return { w, h, band, inside, depth };
 }

@@ -151,7 +151,7 @@ import { MIXED_SEED } from "../core/weeds";
 import { reasonText } from "../core/tools";
 
 import { mapFiles, maps } from "../content/maps";
-import { START, baseMapId, safeSpawn } from "../core/maps";
+import { START, baseMapId, pairGap, safeSpawn } from "../core/maps";
 import {
   hatCell,
   PLAYER_BODY_KEY,
@@ -199,10 +199,11 @@ import {
   interiorDrawn,
   outsideColour,
 } from "./art-interiors";
-import { drawMapArt, type MapLayerArt } from "./mapart";
+import { drawMapArt, type MapArtOptions, type MapLayerArt } from "./mapart";
 import { drawScenery, lightScenery, wakeScenery, WAKE_MS } from "./art-scenery";
 import { sceneryAt, sceneryGlows, type SceneryMark } from "../core/scenerymark";
 import { HEDGE_NIGHT, isHedgeMap } from "../core/hedgemaze";
+import { BakeAhead } from "./bake-ahead";
 import { MAP_PASSES } from "./map-passes";
 import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
 
@@ -241,6 +242,7 @@ import {
   layerShows,
   type Exit,
   type TiledLayer,
+  type TiledMapJson,
 } from "../core/map";
 import {
   composeShell,
@@ -931,16 +933,7 @@ export class FarmScene extends Phaser.Scene {
     // The house is one map that grows: only the layers at or below the house
     // tier are read and drawn, and the rest is black void.
     this.tier = this.buildingTier(id);
-    const holds = holdsOf(this.state);
-    // The house's spouse, renovation and corner stair layers bake into the map
-    // (collision too), so its holds must be here and not only in `refreshHolds`.
-    // A renovation is ordered at the carpenter's, so the house is rebuilt on entry.
-    for (const h of this.houseHoldsHere(id)) holds.add(h);
-    // A festival day shows its layout on the map (note 82).
-    for (const h of festivalHolds(day, hallRestored(this.state.hall)))
-      holds.add(h);
-    // The Winter Night Market's stalls stand all three days (note 14).
-    for (const h of marketHolds(day)) holds.add(h);
+    const holds = this.drawnHolds(id);
     this.map = mineLayout
       ? FarmMap.fromTiled(json)
       : maps.getWith(id, holds, this.tier);
@@ -967,22 +960,11 @@ export class FarmScene extends Phaser.Scene {
     const world: Phaser.GameObjects.GameObject[] = [];
     const painted = drawMapArt(
       this,
-      {
-        mapId: id,
-        json,
-        layers: layersAtTier(json, this.tier, holds).filter(
-          (layer) => layer.type === "tilelayer" && layer.visible !== false,
-        ),
-        // Every map under the sky has an `objects` layer; interiors and caves do not.
-        outdoors: json.layers.some((layer) => layer.name === "objects"),
-        floor: this.floor,
-        season: dateOf(day).season,
-        houseTier: this.state.houseTier,
-        hallRestored: hallRestored(this.state.hall),
-        bridge: (this.builtBridge = bridgeState(this.state)),
-      },
+      this.artOptions(id, json, holds),
       MAP_PASSES,
     );
+    this.builtBridge = bridgeState(this.state);
+    this.bakeAhead.reset(id);
     // After the ground is painted: the shadows take its tint.
     this.scenery = drawScenery(
       this,
@@ -1599,6 +1581,7 @@ export class FarmScene extends Phaser.Scene {
   update(time: number, delta: number): void {
     paintPlayer(this, this.state); // worn clothes may change under any screen
     updateLoops(this, time);
+    this.bakeAhead.step(this.walkMs > 0 && !this.leaving);
     updateChestLids(this, performance.now());
     this.clampLabels();
     this.fadeLabels(delta);
@@ -4118,6 +4101,62 @@ export class FarmScene extends Phaser.Scene {
    * The house conditions on a map: the farmhouse's own, or for a guest's cabin its owner's tier and renovations
    * (note 110). On any other map the farmhouse's, as before (they only matter on a house map).
    */
+  /** The holds a map is drawn and walked by on the day it is entered. */
+  private drawnHolds(id: string): Set<string> {
+    const day = this.state.day.clock.day;
+    const holds = holdsOf(this.state);
+    // The house's spouse, renovation and corner stair layers bake into the map
+    // (collision too), so its holds must be here and not only in `refreshHolds`.
+    // A renovation is ordered at the carpenter's, so the house is rebuilt on entry.
+    for (const h of this.houseHoldsHere(id)) holds.add(h);
+    // A festival day shows its layout on the map (note 82).
+    for (const h of festivalHolds(day, hallRestored(this.state.hall)))
+      holds.add(h);
+    // The Winter Night Market's stalls stand all three days (note 14).
+    for (const h of marketHolds(day)) holds.add(h);
+    return holds;
+  }
+
+  /** What the map painter is told of a map as it is now. */
+  private artOptions(
+    id: string,
+    json: TiledMapJson,
+    holds: ReadonlySet<string>,
+  ): MapArtOptions {
+    const day = this.state.day.clock.day;
+    return {
+      mapId: id,
+      json,
+      layers: layersAtTier(json, this.buildingTier(id), holds).filter(
+        (layer) => layer.type === "tilelayer" && layer.visible !== false,
+      ),
+      // Every map under the sky has an `objects` layer; interiors and caves do not.
+      outdoors: json.layers.some((layer) => layer.name === "objects"),
+      floor: mineFloorOf(id),
+      season: dateOf(day).season,
+      houseTier: this.state.houseTier,
+      hallRestored: hallRestored(this.state.hall),
+      bridge: bridgeState(this.state),
+    };
+  }
+
+  /** The ground of the maps next door, painted before the player goes there (note 147 W3). */
+  private readonly bakeAhead = new BakeAhead(
+    this,
+    () => {
+      const { x, y } = tileOf(this.pos, PLAYER, this.map.tileSize);
+      return this.map.exits.map((e) => ({
+        map: resolveMapId(e.map, this.state.farmType),
+        far: pairGap({ x, y }, e),
+      }));
+    },
+    (id) => {
+      const json = mapFiles[baseMapId(id)];
+      const options = json && this.artOptions(id, json, this.drawnHolds(id));
+      return options?.outdoors ? options : undefined;
+    },
+  );
+
   private houseHoldsHere(id: string): string[] {
     if (id.startsWith("house@"))
       return homeHoldsOf(this.state, id, houseSpouse(this.state));

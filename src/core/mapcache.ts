@@ -9,6 +9,8 @@
  * Free of Phaser and the DOM.
  */
 
+import { finish, type Work } from "./work";
+
 /** A memory bound: at most `max` entries, the least recently used dropped first. */
 export class Memo<T> {
   private readonly entries = new Map<string, T>();
@@ -38,6 +40,15 @@ export class Memo<T> {
     while (this.entries.size > this.max)
       this.entries.delete(this.entries.keys().next().value as string);
     return value;
+  }
+
+  /** `get` for a value that is made a little at a time. */
+  *work(key: string, make: () => Work<T>): Work<T> {
+    if (!this.entries.has(key)) {
+      const value = yield* make();
+      return this.get(key, () => value);
+    }
+    return this.get(key, () => finish(make()));
   }
 
   get size(): number {

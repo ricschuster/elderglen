@@ -10,7 +10,8 @@ import {
   WEED_STAMPS,
   type StampWeights,
 } from "../core/grounddetail";
-import { boxBlur } from "../core/pondshape";
+import { type Work } from "../core/work";
+import { boxBlurWork } from "../core/pondshape";
 import { type Shore, shoreNoise } from "../core/shore";
 
 /** Asks about a map cell. */
@@ -158,7 +159,7 @@ export function paintStoneDetail(
  * ragged edge that wanders off the tiles and thins into the sand. `tones` are the sand's
  * own colours, light to dark.
  */
-export function paintTrodden(
+export function* paintTroddenWork(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
@@ -167,7 +168,7 @@ export function paintTrodden(
   sand: Cell,
   tones: readonly (readonly [number, number, number])[],
   salt: number,
-): void {
+): Work<void> {
   let [x0, y0, x1, y1] = [width, height, -1, -1];
   trodden.forEach((t, i) => {
     if (!t) return;
@@ -186,14 +187,17 @@ export function paintTrodden(
   const w = (x1 - x0 + 1) * ts;
   const h = (y1 - y0 + 1) * ts;
   let field: Float32Array = new Float32Array(w * h);
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++)
       field[y * w + x] =
         trodden[(y0 + Math.floor(y / ts)) * width + x0 + Math.floor(x / ts)]!;
-  field = boxBlur(boxBlur(field, w, h, 7), w, h, 7);
+  }
+  field = yield* boxBlurWork(yield* boxBlurWork(field, w, h, 7), w, h, 7);
   const img = ctx.getImageData(x0 * ts, y0 * ts, w, h);
   const [light, mid, dark] = [tones[0]!, tones[1]!, tones[2] ?? tones[1]!];
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++) {
       const f = field[y * w + x]!;
       if (f < 0.2) continue;
@@ -214,5 +218,6 @@ export function paintTrodden(
       if (img.data[i + 3] !== 255) continue;
       for (let n = 0; n < 3; n++) img.data[i + n] = rgb[n]!;
     }
+  }
   ctx.putImageData(img, x0 * ts, y0 * ts);
 }

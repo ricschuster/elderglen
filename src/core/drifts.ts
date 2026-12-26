@@ -8,6 +8,7 @@
  * Look only. Free of Phaser and the DOM; the same inputs give the same drifts every run.
  */
 import type { Season } from "./calendar";
+import { atOnce, type Work } from "./work";
 import { stringSalt, variantHash } from "./dualgrid";
 import type { HasCell } from "./grasstones";
 import { snowCoversGround } from "./artseason";
@@ -90,7 +91,7 @@ function valueNoise(x: number, y: number, step: number, salt: number): number {
  * object without a rim, but is kept `DRIFTS.shrink` px from any tile that is not `snow`
  * (water and the like), so it closes with its wavy rim on open ground.
  */
-export function snowDrifts(
+export function* snowDriftsWork(
   map: {
     width: number;
     height: number;
@@ -99,7 +100,7 @@ export function snowDrifts(
   },
   season: Season,
   seed: string,
-): Uint8Array {
+): Work<Uint8Array> {
   const w = map.width * CELL;
   const h = map.height * CELL;
   const out = new Uint8Array(w * h);
@@ -112,7 +113,8 @@ export function snowDrifts(
   const cellAt = (x: number, y: number) =>
     [Math.floor(x / CELL), Math.floor(y / CELL)] as const;
   let open = 0;
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++) {
       const v =
         (valueNoise(x, y, DRIFTS.big, salt) +
@@ -124,6 +126,7 @@ export function snowDrifts(
         open++;
       }
     }
+  }
   if (open === 0) return out;
   // The threshold below which the noise leaves `1 - cover` of the open ground.
   let acc = 0;
@@ -134,45 +137,65 @@ export function snowDrifts(
   // Pixels within `shrink` of a non snow tile, found by a separable box dilation.
   const near = new Uint8Array(w * h);
   const bad = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++)
       if (!map.snow(...cellAt(x, y)) || !map.ground(...cellAt(x, y)))
         bad[y * w + x] = 1;
+  }
   const k = DRIFTS.shrink;
   const tmp = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++)
       for (let d = -k; d <= k; d++)
         if (x + d >= 0 && x + d < w && bad[y * w + x + d]) {
           tmp[y * w + x] = 1;
           break;
         }
-  for (let y = 0; y < h; y++)
+  }
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++)
       for (let d = -k; d <= k; d++)
         if (y + d >= 0 && y + d < h && tmp[(y + d) * w + x]) {
           near[y * w + x] = 1;
           break;
         }
+  }
   // A box blurred share of non snow pixels, pulling the noise down so the field's edge
   // near them is a noise contour, not the straight edge of the tiles.
   const R = DRIFTS.pullRadius;
   const rowSum = new Float32Array(w * h);
   const frac = new Float32Array(w * h);
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
+    // A sliding sum, the window held at the map's sides.
+    let n = 0;
+    for (let d = -R; d <= R; d++)
+      n += bad[y * w + Math.min(w - 1, Math.max(0, d))]!;
     for (let x = 0; x < w; x++) {
-      let n = 0;
-      for (let d = -R; d <= R; d++)
-        n += bad[y * w + Math.min(w - 1, Math.max(0, x + d))]!;
       rowSum[y * w + x] = n / (2 * R + 1);
+      n +=
+        bad[y * w + Math.min(w - 1, x + R + 1)]! -
+        bad[y * w + Math.max(0, x - R)]!;
     }
-  for (let y = 0; y < h; y++)
+  }
+  // Down the columns, a row at a time; the sums of these values are exact.
+  const sums = new Float64Array(w);
+  for (let d = -R; d <= R; d++) {
+    const from = Math.min(h - 1, Math.max(0, d)) * w;
+    for (let x = 0; x < w; x++) sums[x]! += rowSum[from + x]!;
+  }
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
+    const add = Math.min(h - 1, y + R + 1) * w;
+    const drop = Math.max(0, y - R) * w;
     for (let x = 0; x < w; x++) {
-      let n = 0;
-      for (let d = -R; d <= R; d++)
-        n += rowSum[Math.min(h - 1, Math.max(0, y + d)) * w + x]!;
-      frac[y * w + x] = n / (2 * R + 1);
+      frac[y * w + x] = sums[x]! / (2 * R + 1);
+      sums[x]! += rowSum[add + x]! - rowSum[drop + x]!;
     }
+  }
   let f = new Uint8Array(w * h);
   for (let i = 0; i < w * h; i++)
     f[i] = value[i]! - DRIFTS.pull * frac[i]! >= thr && !near[i] ? 1 : 0;
@@ -180,7 +203,8 @@ export function snowDrifts(
   // of the same state as the edge pixel.
   for (let pass = 0; pass < 2; pass++) {
     const g = new Uint8Array(w * h);
-    for (let y = 0; y < h; y++)
+    for (let y = 0; y < h; y++) {
+      if ((y & 15) === 0) yield;
       for (let x = 0; x < w; x++) {
         let n = 0;
         for (let dy = -1; dy <= 1; dy++)
@@ -191,13 +215,15 @@ export function snowDrifts(
           }
         g[y * w + x] = n >= 5 ? 1 : 0;
       }
+    }
     f = g;
   }
   const inF = (x: number, y: number) =>
     x >= 0 && y >= 0 && x < w && y < h && f[y * w + x] === 1;
   const edge = (x: number, y: number) =>
     !inF(x - 1, y) || !inF(x + 1, y) || !inF(x, y - 1) || !inF(x, y + 1);
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++) {
       if (!map.ground(...cellAt(x, y))) continue;
       const i = y * w + x;
@@ -224,5 +250,8 @@ export function snowDrifts(
         out[i] = DRIFT_RIM;
       }
     }
+  }
   return out;
 }
+
+export const snowDrifts = atOnce(snowDriftsWork);

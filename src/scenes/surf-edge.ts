@@ -1,5 +1,6 @@
 import type Phaser from "phaser";
 import { stringSalt, variantHash } from "../core/dualgrid";
+import { type Work } from "../core/work";
 import { scatter, SWELL_STAMPS } from "../core/grounddetail";
 import {
   SHORE_LAND_ROWS,
@@ -65,25 +66,26 @@ export interface ShoreGround {
  * narrow rim of sand with a ragged outer edge lies between them. Where a river runs in, the
  * surf thins out and the river's water turns to the sea's over a few tiles.
  */
-export function paintShore(
+export function* paintShoreWork(
   shore: Shore,
   ts: number,
   sheets: ShoreSheets,
   ground: ShoreGround,
   seed: string,
-): ShorePicture {
+): Work<ShorePicture> {
   const { x0, y0, w, h, dist, along, sea } = shore;
   const salt = stringSalt(seed + ":shore");
-  const layer = (
+  const layer = function* (
     draw: DrawLayer,
     over?: (c: CanvasRenderingContext2D) => void,
-  ) => {
+  ): Work<Uint8ClampedArray> {
     const c = blank(w, h);
-    draw(c, x0, y0);
+    yield* draw(c, x0, y0);
+    yield;
     over?.(c);
     return c.getImageData(0, 0, w, h).data;
   };
-  const deep = layer(sheets.deep, (c) => {
+  const deep = yield* layer(sheets.deep, (c) => {
     const size = (n: string) => sheets.swell(n);
     const open = (x: number, y: number) =>
       dist[(y - y0) * w + x - x0]! > SHORE_ROWS &&
@@ -103,9 +105,9 @@ export function paintShore(
     ))
       c.drawImage(sheets.swell(s.name), s.x - x0, s.y - y0);
   });
-  const shallow = layer(sheets.shallow);
-  const sand = layer(sheets.sand);
-  const lip = layer(sheets.sandLip);
+  const shallow = yield* layer(sheets.shallow);
+  const sand = yield* layer(sheets.sand);
+  const lip = yield* layer(sheets.sandLip);
   const stillCx = blank(w, h);
   const still = stillCx.createImageData(w, h);
   const cols = Math.ceil(w / CHUNK);
@@ -118,7 +120,8 @@ export function paintShore(
   ) => {
     for (let n = 0; n < 4; n++) to.data[j + n] = from[i + n]!;
   };
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
       const much = sea[i]! / 255;
@@ -171,6 +174,7 @@ export function paintShore(
         put(to, j * 4, surf, strip);
       }
     }
+  }
   stillCx.putImageData(still, 0, 0);
   return {
     shore,

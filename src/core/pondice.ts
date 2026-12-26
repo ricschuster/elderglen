@@ -6,7 +6,8 @@
  * middle freezes over. Pure: no Phaser, no DOM.
  */
 import { variantHash } from "./dualgrid";
-import { distance } from "./pondshape";
+import { atOnce, type Work } from "./work";
+import { distanceWork } from "./pondshape";
 
 /** What an ice map holds per pixel. */
 export const ICE_NONE = 0;
@@ -45,7 +46,7 @@ function noise(x: number, y: number, cell: number, seed: number): number {
  * result does not depend on the box. `share` says how much of its width the shelf keeps at a
  * map pixel, 0 to 1: it thins out where a river nears the sea. Returns `ICE_*` per pixel.
  */
-export function pondIce(
+export function* pondIceWork(
   inside: Uint8Array,
   w: number,
   h: number,
@@ -53,8 +54,8 @@ export function pondIce(
   y0: number,
   seed = 0,
   share: (x: number, y: number) => number = () => 1,
-): Uint8Array {
-  const dist = distance(inside, w, h, 1, 200);
+): Work<Uint8Array> {
+  const dist = yield* distanceWork(inside, w, h, 1, 200);
   let deepest = 0;
   for (let i = 0; i < w * h; i++)
     if (inside[i] && dist[i]! > deepest) deepest = dist[i]!;
@@ -78,7 +79,8 @@ export function pondIce(
     dist[y * w + x]! >= ICE_FROM &&
     dist[y * w + x]! <= width(x, y);
   const out = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++) {
       if (!ice(x, y)) continue;
       const open =
@@ -98,5 +100,8 @@ export function pondIce(
       }
       out[y * w + x] = kind;
     }
+  }
   return out;
 }
+
+export const pondIce = atOnce(pondIceWork);

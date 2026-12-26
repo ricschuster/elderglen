@@ -7,6 +7,8 @@
  * so the track can be found again by colour.
  */
 
+import { atOnce, type Work } from "./work";
+
 /** Track fill: the body, then two rare tints for a few specks. RGB. */
 export const TRACK_FILL: readonly (readonly [number, number, number])[] = [
   [176, 218, 244],
@@ -44,20 +46,24 @@ export function isTrackColour(r: number, g: number, b: number): boolean {
 /**
  * The track mask of an RGBA image: 1 where an opaque pixel has a track colour.
  */
-export function trackMask(
+export function* trackMaskWork(
   data: Uint8ClampedArray,
   w: number,
   h: number,
-): Uint8Array {
+): Work<Uint8Array> {
   const m = new Uint8Array(w * h);
-  for (let i = 0; i < m.length; i++)
+  for (let i = 0; i < m.length; i++) {
+    if ((i & 0x7ffff) === 0) yield;
     if (
       data[i * 4 + 3] === 255 &&
       isTrackColour(data[i * 4]!, data[i * 4 + 1]!, data[i * 4 + 2]!)
     )
       m[i] = 1;
+  }
   return m;
 }
+
+export const trackMask = atOnce(trackMaskWork);
 
 /**
  * Rims the track in place: a track pixel next to the snow (within 1 px, 8 neighbours)
@@ -65,16 +71,17 @@ export function trackMask(
  * pixel, so the edge is soft rather than a hard line. The image border counts as track.
  * Returns the depth of every track pixel: 0 off the track, 1 and 2 at its rim, 3 inside.
  */
-export function trackRim(
+export function* trackRimWork(
   data: Uint8ClampedArray,
   w: number,
   h: number,
-): Uint8Array {
-  const mask = trackMask(data, w, h);
+): Work<Uint8Array> {
+  const mask = yield* trackMaskWork(data, w, h);
   const depth = new Uint8Array(w * h);
   // The nearest snow within 2 px across, then down.
   const across = new Uint8Array(w * h).fill(3);
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0, i = y * w; x < w; x++, i++) {
       if (mask[i]) continue;
       across[i] = 0;
@@ -83,12 +90,14 @@ export function trackRim(
         if (x + d < w && across[i + d]! > d && mask[i + d]) across[i + d] = d;
       }
     }
+  }
   const paint = (i: number, c: readonly number[]) => {
     data[i * 4] = c[0]!;
     data[i * 4 + 1] = c[1]!;
     data[i * 4 + 2] = c[2]!;
   };
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0, i = y * w; x < w; x++, i++) {
       if (!mask[i]) continue;
       let near = across[i]!;
@@ -100,8 +109,11 @@ export function trackRim(
       if (near === 1) paint(i, TRACK_RIM[0]!);
       else if (near === 2 && (x + y) % 2 === 0) paint(i, TRACK_RIM[1]!);
     }
+  }
   return depth;
 }
+
+export const trackRim = atOnce(trackRimWork);
 
 /** A boot's print, and the crumb of snow thrown up beside it. RGB. */
 export const TRACK_MARK = {
