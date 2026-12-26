@@ -94,11 +94,25 @@ unchecked). For the call: the laid table in the hall (more abstract); both; neve
 _Considered:_ a war of lamps, a long watch with no battles; a war the player fights in (breaks the tone rules); a distant war
 the player only hears of (Stardew, from memory, unchecked).
 
+### Aldreth and the old line (owner, 2026-12-26)
+
+- **The line never ended, it went back on the road.** Queen Edony's family stayed in Highsill and kept the kitchens lit. In
+  each generation one of them leaves to walk the road with the carriers and see who is still out there. Aldreth is that one.
+- **It has come full circle.** The first ruler, Aldith, was a carter's daughter (note 144). There is no lost heir, no hidden
+  crown and no claim to a throne (ADR 0013).
+- **The war is personal to her:** she has family in Highsill.
+- **She keeps a secret from them.** Highsill believes the valley is lost, and she knows it is not. She has told nobody, not
+  even her own family, because the silence was meant to keep the valley safe. In ring 3 she finally tells them.
+
+_Considered:_ through a brother or sister of Edony who founded the carriers (no home in Highsill, less at stake); half of
+Highsill descends from Edony (funny, but then her line hardly matters); never explained (Stardew's Mr. Qi, from memory,
+unchecked).
+
 ## Open
 
 1. Vesperine: her look and nature, and whether she means to leave Evenglade or stay.
 2. The war: who or what Highsill fights, whether anyone we know is lost, and how it ends.
-3. How Aldreth descends from the old rulers.
+3. How Aldreth telling Highsill about the valley plays into the ending.
 4. Why Surt's name was in the hall's guest book at all.
 5. The road's name: Candleway, or something like "Queensroad".
 6. Where Aurelle, the elf healer in Hearthwell, stands in all this. She already lives and works among the small folk.
@@ -112,5 +126,6 @@ For the session that owns notes 09, 144 and 148 and the game text.
 - Note 09, "The sea elf, owner answers": who the haven elf is, and whether she sails or stays, are settled here.
 - Note 144: Vesperine (`page-12`) is now Thalwen's sister and lives in Evenglade. No ring 1 text changes, and ring 1 must
   not hint at it further.
+- Note 09, "Kestrey and the rings" ("Dropped from note 144") and "The warden head": how Aldreth descends is settled here.
 - Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
