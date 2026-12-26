@@ -137,8 +137,8 @@ Filled in as packages land.
 - **Everything built is merged on `wp/np-front`** (worktree `.claude/worktrees/np-front`): G1, R1, F1, I1, the title and cart
   art with its shape pass and review, V1, H1 and the balance fixes. No package branch is ahead of it. Nothing is pushed yet.
 - **Proven rows:** 1, 4, 5, 6, 7, 9, 10, 11. Rows 2, 3 and 8 wait on the fresh players.
-- **Fresh players:** 1 (keys), 2 (touch) and 3 (keys, Woodland) each met one or two moments of cost 4, all fixed. 4 (touch) passed. A pass needs no 4 or 5 and 2 or less overall, from three first days players, one by touch, on
-  the final build. So: two more first days players (`p5`, `p6`, keys), more keyboard players as needed, then players from later saves
+- **Fresh players:** 1 (keys), 2 (touch) and 3 (keys, Woodland) each met one or two moments of cost 4, all fixed. 4 (touch) and 5 (keys) passed. A pass needs no 4 or 5 and 2 or less overall, from three first days players, one by touch, on
+  the final build. So: one more first days player (`p6`, keys), more keyboard players as needed, then players from later saves
   (`STAGE=`, for example `day-28-first-bundle`, `season-fall`, `hall-3`).
 - **One browser at a time**, a Monitor beside each long job, restart the dev server (port 5213) after each edit.
 - **To rerun after the last fix:** `front-door`, `opening`, `guides`, `touch`, `tap`, `controls`, `mouse`, `hearthwell`, `menu-fit`,
@@ -217,6 +217,20 @@ Check: `scripts/playtest/touch-meant.mjs`.
 Check for player 1: `scripts/playtest/first-player.mjs`. Found on the way, by touch: a tap on a shop counter could swing the axe (the farm's trees
 were looked up by tile number indoors), no plant tip with the stick, and key names on screens played by touch
 (`scripts/playtest/reading.mjs`). Loading is timed by `scripts/playtest/first-second.mjs`.
+
+**Player 5** (keyboard and mouse, the Standard farm, 130 commands, days 1 to 5): frustration 2 of 5, would play on, nothing above 3,
+found Oriel's trunk unasked, right about the next goal and the long one. **A pass.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The hall's scrolls: "Too far", "Nothing to do here", no prompt, 7 commands | 3 | A scroll answers two tiles off (it hangs over its tile); a left click on a door, shelf or sign is Action |
+| Cuthbert explains the shelves only on the way out | 3 | He came from 9:00 and near the entrance only; now from 6:30, so he meets an early player at the door |
+| People gone when reached; Dilly's visit does not count as a hello | 2 | Open |
+| "West side of the village square" is hard to place; the map shows the village as one spot | 2 | Open |
+| "No" in dark red looks chosen on the sleep question | 1 | Open: the kit's look for the way back |
+| The gilded letter; labels and tags that pile up; Dilly without a portrait | 1 to 2 | Open |
+
+Check: `scripts/playtest/beside.mjs`.
 
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
@@ -329,7 +343,7 @@ player without the mark (`casual`) finishes 2 to 10.
 | Rushie | Day 4 on | Reed Pole | Owns a rod: 2 bread and another line. Has caught a fish: no visit |
 | Tilda | 30 wood, or a chest, or day 12 | 50 wood, one chest | Has a chest: another line. Has built with her: no visit |
 | Maren | In the mine hall, when she is in (not Friday) | Nothing; she names the free weapon at her counter | Has the weapon: another line. Floor 5 reached: no visit |
-| Cuthbert | In the hall, 9:00 to 20:00 | Nothing | A bundle is finished: no visit |
+| Cuthbert | In the hall, 6:30 to 20:00 (9:00 until 2026-12-26) | Nothing | A bundle is finished: no visit |
 
 - **Post:** Maren's invitation comes on day 6 to a new farmer who has not been to the mine. A gift with no room in the pack goes to
   the mailbox as a letter and stays there until taken.

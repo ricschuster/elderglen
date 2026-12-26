@@ -117,6 +117,14 @@ try {
   check("and opens", (await scenes()).includes("hall"));
   await p.keyboard.press("Escape");
   await sleepMs(500);
+  // Where the fifth player stood: head beside the scroll, two tiles under it; and a left click on it.
+  await go("hall", 31, 23);
+  const high = await face("right");
+  check("a scroll beside the head answers", !!high, high?.words);
+  await click(32, 21, "left");
+  check("a left click on a scroll opens it", (await scenes()).includes("hall"));
+  await p.keyboard.press("Escape");
+  await sleepMs(400);
   await go("hall", 27, 22);
   await click(32, 21, "right");
   const far = (await bot.dbg()).message;
