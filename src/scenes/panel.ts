@@ -2,6 +2,7 @@ import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { fitIcon } from "./icon-fit";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
+import { titleZoom } from "../core/titleview";
 import { dragFirst, isDrag } from "../core/dragscroll";
 import {
   button,
@@ -63,9 +64,12 @@ export const WORLD_ZOOM_KEY = "worldZoom";
 export function centreView(scene: Phaser.Scene): void {
   const { width, height } = scene.scale.gameSize;
   const ui = (scene.registry.get(UI_SIZE_KEY) as number | undefined) ?? 100;
+  const zoom = menuZoom(ui, width, height);
   scene.cameras.main
     .setSize(width, height)
-    .setZoom(menuZoom(ui, width, height))
+    .setZoom(
+      scene.scene.key === "title" ? titleZoom(zoom, width, height) : zoom,
+    )
     .centerOn(MENU_W / 2, MENU_H / 2 - (isHosted(scene) ? HOST_SHIFT : 0));
 }
 

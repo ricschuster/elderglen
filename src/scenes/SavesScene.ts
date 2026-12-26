@@ -40,6 +40,7 @@ import { hatCell, paintBody, PLAYER_ORIGIN_Y } from "./art-body";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { takeEsc } from "./escape";
 import { fullPanel } from "./panel";
+import { playSlot } from "./title-flow";
 import { STATE_KEY } from "./state";
 import { browserKv, rawKv, tabGuard } from "./storage";
 import { button, COLOR, INK, inset, TEXT, type UiButton } from "./ui-kit";
@@ -114,6 +115,7 @@ const BACKUP_NAMES: Record<BackupEntry["kind"], string> = {
  */
 export class SavesScene extends Phaser.Scene {
   private inGame = false;
+  private back = "title";
   private view: View = { name: "list" };
   private page = 0;
   private message = "";
@@ -127,7 +129,8 @@ export class SavesScene extends Phaser.Scene {
     super("saves");
   }
 
-  init(data?: { from?: "title" | "options" }): void {
+  init(data?: { from?: "title" | "slots" | "options" }): void {
+    this.back = data?.from === "slots" ? "slots" : "title";
     this.inGame = data?.from === "options";
     this.view = { name: "list" };
     this.page = 0;
@@ -234,7 +237,7 @@ export class SavesScene extends Phaser.Scene {
   private leave(): void {
     takeEsc(this);
     if (!this.inGame) {
-      this.scene.start("title");
+      this.scene.start(this.back);
       return;
     }
     const game = this.registry.get(STATE_KEY) as GameState | undefined;
@@ -349,7 +352,7 @@ export class SavesScene extends Phaser.Scene {
       bx += w + 12;
     };
     if (info.status === "used" && !this.inGame)
-      add(96, "Play", () => this.scene.start("title", { play: slot }));
+      add(96, "Play", () => playSlot(this, slot, info.game));
     if (info.status === "used") {
       add(96, "Copy", () => this.copy(slot));
       add(150, "Save to file", () => this.toFile(slot));

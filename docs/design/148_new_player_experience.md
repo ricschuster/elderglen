@@ -122,11 +122,33 @@ Filled in as packages land.
 - **Known so far:** the finishing bot at the intermediate level ends ring 1 on day 162 and 189 (seeds 1 and 2), knowing what
   the bundles want. The careless persona finishes no room in 224 days (6 runs). The pet on the new game screen is an orange
   square with a letter.
-- **F1, the front door (started, no code yet):** a loading view inside `index.html`, a bar fed by `BootScene`, a retry on a
-  failed load; `TitleScene` becomes the picture with buttons and its slot cards move to a scene of their own (`slots`); the real
-  pet on the creator. One picture of 640 by 360, scaled by whole steps to cover the window, used by both, with small moving
-  layers (smoke, mist, window light). Playtests that press Continue or Restart this day on the title: `finish`, `save`, `touch`,
-  `restart-day`, `play`.
+- **F1, the front door (built, with placeholder pictures):** the loading view is in `index.html` and driven by
+  `src/boot-screen.ts`; a script or pictures that do not load say so, with Try again. The title is the picture with Continue,
+  New game, Load, Play together and Options; the slot cards are the Load page (`slots`). The new game screen shows the real pet
+  and says what OK waits for, and its colour bars now follow the pointer in every window size. Check:
+  `scripts/playtest/front-door.mjs`. The pictures are `art/title/title-valley.png` (640 by 360) and `title-name.png` (220 by 64).
 - **Order after that:** the title picture and the cart ride's art (an agent, then a separate shape pass and an independent reviewer);
   I1 the opening (letter, cart, Cuthbert at the farm, both farm types); V1 the guide visits; H1 the hint box replaced and
   what the baseline finds; then balance, the three fresh players and later stages, all playtests, both tablets, the handoff.
+
+### What the baseline player met (the game before this work, days 1 to 7)
+
+One player who saw only the screen, about 120 inputs. It had read some project notes, so it knew that a hall exists; a real
+newcomer knows less. Frustration 3 of 5; it would come back "for the art, the cat and the first parsnip, not for any goal".
+It never handed anything in. Walking was by timed key holds, so snags may feel worse there than by hand.
+
+| Met | Cost (1 to 5) | Answer |
+| --- | --- | --- |
+| No opening, no reason to be there, an empty journal that points at the request board | 4 | I1, G1 |
+| The Request Board did not answer from many places, before and after 9:00 | 4 | H1: find out why |
+| A counter named Cuthbert that says "Nobody is here yet"; he could not be found | 4 | H1, V1 |
+| Wall boards in that building light up and do nothing | 3 | H1 |
+| Shop and house doors need exact lining up | 3 | H1 |
+| No map found (M does nothing), long walks to and fro | 3 | G1 mark, H1 |
+| No growing days in the shop or on seeds, no sign that a crop is ripe | 3 | R1 |
+| Which wild plants can be picked is not plain | 3 | R1 prompt |
+| Name tags over empty ground: Cart, Road Trader, Rain Peddler | 3 | H1 |
+| Snags at the bridge, the forest exit and tree edges | 3 | H1: check with the walk test |
+| Watered and dry soil look alike; the gift icon on the clock says nothing; signposts cannot be read; the mailbox flag is up with no letters | 2 | R1, H1 |
+
+What worked: the art, the seed tip, farming by mouse, the shop and bin screens, "opens at 9:00 am", Hester's lines, the cat.
