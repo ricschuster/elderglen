@@ -1,6 +1,6 @@
 # 147 Wild areas art
 
-Status: **settled** (owner, 2026-12-25), being built. The goal: no placeholder art left on any outdoor map. Done when Claude is
+Status: **settled** (owner, 2026-12-25), built 2026-12-26; the owner has not looked yet. The goal: no placeholder art left on any outdoor map. Done when Claude is
 at least 90 percent sure that the art works, is consistent across the game, and that a player who comes from a game like Stardew
 Valley will enjoy it.
 
@@ -61,7 +61,7 @@ Valley will enjoy it.
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain), M3 (Quarry), M4 (delta with the Beach), M5 (cove), M6 (Secret Woods) and M7 (the green and both mazes) built 2026-12-25 |
 | F1 | Woodland farm: the real cottage, the cave's rock face, roads, trees in groups | built 2026-12-25 |
 | W3 | Borders between maps: one road, the narrow way to the Secret Woods, quick first visits | built 2026-12-26 |
-| R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
+| R | Old saves on new maps, all seasons and night, performance, whole game consistency review | done 2026-12-26, see R7 |
 
 A reshaped map must also mind: villager walks (note 80), heart event stages, festival layers, forage regions, the wild pond and
 river water zones, and **old saves** (saved trees, rocks and drops may now lie in water or rock).
@@ -668,3 +668,17 @@ What a player saw jump on the way from map to map, after the final review (`fina
 - **Left on speed:** walking frames in the headless browser, which draws in software, went from about 37 to 45 ms in the middle. Not
   yet tried on a tablet, nor the workers in the desktop app. Making the sprites on arrival (0.3 to 0.5 s) is the stop that is left.
 - **Review images:** `art-source/build/review/wild/w3-*.png`, and `w3b-*.png` for the winter track before and after.
+
+### R7: the final review (2026-12-26)
+
+An independent reviewer's scores: the art works 94, consistent across the game 93, a Stardew player enjoys it 90. Nothing had to be
+fixed before the merge. All exits of two loops round the valley worked in summer and winter. First visits took 0.7 to 1.2 s on the dev
+server under load, with a longest stop of 0.6 s.
+
+Left, can wait:
+
+- **Winter nights:** the track almost vanishes between lamps (Hearthwell's crossroads, the Forest's south road).
+- **Winter drifts:** the blue outline is loud, like a line on a chart, strongest at dusk; some sides are stepped and upright.
+- **"Cart" label** with no cart drawn: before Hearthwell's inn and on both farms.
+- **Woodland farm:** road and field are the same earth in spring and summer.
+- **Not checked by this reviewer:** autumn, rain, a tablet, the desktop app; the cove, the Beach, the mazes and the festivals only by playtest.
