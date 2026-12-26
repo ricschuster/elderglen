@@ -180,6 +180,31 @@ What worked: the art, the seed tip, farming by mouse, the shop and bin screens, 
   `actionChoice` in the farm scene), after 0.25 s on one thing. Options, "Prompts", on by default. Touch says "Tap:",
   "Hold:" or "Action:" by the scheme. Not shown to a guest, whose Action has its own smaller rules, nor for eating.
 
+### V1 guide visits (built)
+
+- **What:** five story scenes (`src/content/story-scenes/guides.json`, marks `gv_*`), rules in `src/core/guides.ts`, each
+  played once: Alder, Rushie and Tilda on both farms, Maren in the mine hall, Cuthbert in the village hall. The person walks in, says
+  four to six lines, holds the gift out, and goes. A watched scene leaves the player where they stood in it.
+- **Who gets them:** only a farm begun on the new game screen (`story.guides`, saved as `storyGuides`). Old saves, `?new` and guests see none.
+- **When:** one story scene a day in all, after a hall, bridge or ending scene that waits. Farm visits: by the house door before 11:00,
+  from day 2, dry, no festival, not the day of the pet, of Old Greencoat's mine news (day 5) or of the cave question, and a
+  free day after the last call, Dilly's counted.
+
+| Who | Due | Brings | Not needed or changed |
+| --- | --- | --- | --- |
+| Alder | Day 2 to spring 20 | 4 potato seeds (Spring Crops wants one) | Later the potatoes could not ripen, so he does not come |
+| Rushie | Day 4 on | Reed Pole | Owns a rod: 2 bread and another line. Has caught a fish: no visit |
+| Tilda | 30 wood, or a chest, or day 12 | 50 wood, one chest | Has a chest: another line. Has built with her: no visit |
+| Maren | In the mine hall, when she is in (not Friday) | Nothing; she names the free weapon at her counter | Has the weapon: another line. Floor 5 reached: no visit |
+| Cuthbert | In the hall, 9:00 to 20:00 | Nothing | A bundle is finished: no visit |
+
+- **Post:** Maren's invitation comes on day 6 to a new farmer who has not been to the mine. A gift with no room in the pack goes to
+  the mailbox as a letter and stays there until taken.
+- **Days** (`tests/guides.test.ts`, rain on 6, 13, 14 and 22): early player: Cuthbert 1, Alder 2, pet 3, Maren 6, Rushie 7,
+  Tilda 9. Late player: Alder 2, pet 3, Rushie 7, Tilda 12, Cuthbert 15, Maren 20.
+- **Words:** a story line may have a second wording for touch (`<id>.touch`). A prop kind `item:<id>` is the item's own picture.
+- **Check:** `scripts/playtest/guides.mjs`.
+
 ### Open points from the packages
 
 - Cave mushroom (Rare Finds) comes only from the road trader (Wednesday, Saturday) or farm cave boxes; red cabbage and artichoke

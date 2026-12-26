@@ -1,6 +1,7 @@
 import { dateOf } from "./calendar";
 import { FORAGE } from "./forage";
 import { cleanName } from "./guards";
+import { noteFarmCall } from "./guides";
 import type { PetKind } from "./look";
 import type { GameState } from "./save";
 import type { FarmMap } from "./map";
@@ -86,6 +87,7 @@ export function adoptPet(g: GameState, name: string): void {
   g.pet.arrived = true;
   g.pet.name =
     cleanName(name, PET_NAME_MAX) || DEFAULT_PET_NAMES[g.look.pet.kind];
+  noteFarmCall(g);
 }
 
 export interface PetResult {

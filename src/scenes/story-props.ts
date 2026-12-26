@@ -1,4 +1,6 @@
 import Phaser from "phaser";
+import { itemById } from "../core/items";
+import { iconKey } from "./art";
 
 /**
  * The things story scenes move about (note 144, "Story scenes"). Stand-ins drawn as
@@ -1415,12 +1417,23 @@ function climbTree(scene: Phaser.Scene, season: string): string | undefined {
   return key;
 }
 
+/** A kind named `item:<id>` is that item's own picture, as the pack shows it. */
+const ITEM = "item:";
+const ITEM_KIND: Kind = { w: 16, h: 16, rects: [] };
+
+export const propKind = (kind: string): Kind | undefined =>
+  kind.startsWith(ITEM)
+    ? itemById(kind.slice(ITEM.length)) && ITEM_KIND
+    : PROP_KINDS[kind];
+
 /** The texture of a prop kind, drawn the first time it is asked for. */
 export function propTexture(
   scene: Phaser.Scene,
   kind: string,
   season?: string,
 ): string {
+  if (kind.startsWith(ITEM))
+    return iconKey(kind.slice(ITEM.length)) ?? "__MISSING";
   if (kind === "climbtree") {
     const tree = climbTree(scene, season ?? "spring");
     if (tree) return tree;

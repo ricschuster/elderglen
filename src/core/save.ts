@@ -120,7 +120,7 @@ import {
   type ToolTiers,
   type Upgradable,
 } from "./upgrades";
-import { isObject } from "./guards";
+import { isNum, isObject } from "./guards";
 import { loadGuestFields, type BuildRule } from "./buildrule";
 
 /**
@@ -550,6 +550,8 @@ interface SaveData {
   storyLastSeatDay?: number;
   storyBridgeDay?: number;
   storyArrival?: true;
+  /** Only on farms begun on the new game screen (note 148). */
+  storyGuides?: { farmDay: number };
   storyTrail?: Record<string, { step: number; day: number }>;
   /** Absent in saves made before professions existed. */
   professions?: ReturnType<Skills["saveProfessions"]>;
@@ -896,6 +898,7 @@ export function serialize(
       ? { storyBridgeDay: g.story.bridgeDay }
       : {}),
     ...(g.story.arrival ? { storyArrival: true as const } : {}),
+    ...(g.story.guides ? { storyGuides: { ...g.story.guides } } : {}),
     storyTrail: structuredClone(g.story.trail),
     toolTiers: { ...g.toolTiers },
     canWater: g.canWater,
@@ -1560,6 +1563,10 @@ function loadStory(g: GameState, raw: Record<string, unknown>): void {
   if (Number.isInteger(raw.storyBridgeDay))
     g.story.bridgeDay = raw.storyBridgeDay as number;
   if (raw.storyArrival === true) g.story.arrival = true;
+  if (isObject(raw.storyGuides))
+    g.story.guides = {
+      farmDay: isNum(raw.storyGuides.farmDay) ? raw.storyGuides.farmDay : 0,
+    };
   if (isObject(raw.storyTrail))
     for (const [id, t] of Object.entries(raw.storyTrail))
       if (isObject(t) && Number.isInteger(t.step) && Number.isInteger(t.day))

@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 12,
-  "nextobjectid": 4179,
+  "nextobjectid": 4186,
   "properties": [
     {
       "name": "waterKind",
@@ -21023,6 +21023,124 @@
             },
             {
               "x": 128,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 4179,
+          "name": "gv_door",
+          "class": "mark",
+          "type": "mark",
+          "x": 992,
+          "y": 192,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 4180,
+          "name": "gv_far",
+          "class": "mark",
+          "type": "mark",
+          "x": 1200,
+          "y": 208,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 4181,
+          "name": "gv_guest",
+          "class": "mark",
+          "type": "mark",
+          "x": 1024,
+          "y": 208,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 4182,
+          "name": "gv_view",
+          "class": "mark",
+          "type": "mark",
+          "x": 1040,
+          "y": 192,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true
+        },
+        {
+          "id": 4183,
+          "name": "gv_out",
+          "class": "path",
+          "type": "path",
+          "x": 992,
+          "y": 192,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 0,
+              "y": 16
+            }
+          ]
+        },
+        {
+          "id": 4184,
+          "name": "gv_in",
+          "class": "path",
+          "type": "path",
+          "x": 1200,
+          "y": 208,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": -176,
+              "y": 0
+            }
+          ]
+        },
+        {
+          "id": 4185,
+          "name": "gv_off",
+          "class": "path",
+          "type": "path",
+          "x": 1024,
+          "y": 208,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "polyline": [
+            {
+              "x": 0,
+              "y": 0
+            },
+            {
+              "x": 176,
               "y": 0
             }
           ]
