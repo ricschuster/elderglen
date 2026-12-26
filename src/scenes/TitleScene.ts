@@ -7,7 +7,13 @@ import { audio } from "../audio/engine";
 import { warmUp } from "./art-options";
 import type { BakeAhead } from "./bake-ahead";
 import { browserKv, useSlot } from "./storage";
-import { beginGame, playSlot, titleBackdrop, titleName } from "./title-flow";
+import {
+  beginGame,
+  playSlot,
+  titleBackdrop,
+  titleLife,
+  titleName,
+} from "./title-flow";
 import { COLOR, INK, TEXT, button, inset } from "./ui-kit";
 
 interface Choice {
@@ -55,7 +61,7 @@ export class TitleScene extends Phaser.Scene {
     const free = slots.find((i) => i.status === "empty");
     const anySave = slots.some((i) => i.status !== "empty");
 
-    titleBackdrop(this);
+    titleLife(this, titleBackdrop(this));
     titleName(this);
     let y = 236;
     if (first) {

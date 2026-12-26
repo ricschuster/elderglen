@@ -83,8 +83,6 @@ export class IntroScene extends Phaser.Scene {
     this.riders.forEach((r, i) =>
       r.o.setY(r.y - (Math.sin(time / 190 - i * 0.7) > 0.55 ? 1 : 0)),
     );
-    if (this.mule?.texture.has("intro-mule-0"))
-      this.mule.setFrame(`intro-mule-${Math.floor(time / 170) % 4}`);
   }
 
   private words(id: string): string {
