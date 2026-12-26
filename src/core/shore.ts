@@ -54,7 +54,7 @@ export function shoreNoise(
 }
 
 /** Pixels from a river's cells over which the sea and its surf come up. */
-export const MOUTH_PX = 44;
+export const MOUTH_PX = 72;
 
 /**
  * The shore of the sea cells of one outline, or undefined when it has none. `ts` is the

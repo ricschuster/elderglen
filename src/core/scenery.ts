@@ -66,6 +66,7 @@ import type { Season } from "./calendar";
  *   is the near rope. `tidebridge-ruined` is the same lot with no way over.
  * - Pieces with `sea-` in their name, the skerry, the reed beds, the alder and the weir stand in water and
  *   bring their own foam or ripple; the alder brings its hummock too. (`sea-holly` grows on sand.)
+ * - `rockpool-*` lie in the sand and are walked over; they are the ground sheet's pictures (A2).
  * - `shell-grit` and the seaweed lines are ground dressing. They are no forage and look like none.
  *
  * The Forest's festivals (package A6a), on the festivals' own marker layers:
@@ -1161,6 +1162,24 @@ const PIECES = {
   },
   "mud-bank-b": {
     size: [38, 12],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "rockpool-a": {
+    size: [26, 14],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "rockpool-b": {
+    size: [45, 25],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "rockpool-c": {
+    size: [66, 39],
     footprint: null,
     shadow: 0,
     flat: true,

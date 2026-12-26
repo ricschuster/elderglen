@@ -33,6 +33,11 @@ export interface ShorePicture {
   chunks: SurfChunk[];
 }
 
+/** How much sea it takes for the first tint of shallow water, for the second and for all of it. */
+const MOUTH_MIX = [0.04, 0.2, 0.36] as const;
+/** Pixels from the bank within which a river's mouth keeps shallow water. */
+const MOUTH_SHALLOWS = 26;
+
 /** What a shore is painted from. The layers run on unbroken under the whole box. */
 export interface ShoreSheets {
   deep: DrawLayer;
@@ -123,12 +128,23 @@ export function paintShore(
       const tx = Math.floor(mx / ts);
       const ty = Math.floor(my / ts);
       if (row < -RIM[0] - RIM[1] || ground.deck(tx, ty)) continue;
-      const grain = shoreNoise(mx, my, 5, salt);
+      // At a mouth the river's water, shallow sea and open sea meet in long streaks, as currents
+      // do. Open sea never comes up to the bank there, where no surf covers it.
+      const mixed =
+        much === 1
+          ? 1
+          : much +
+            0.5 * (shoreNoise(mx * 0.3, my, 9, salt) - 0.5) +
+            0.16 * (shoreNoise(mx * 0.4, my, 3, salt + 3) - 0.5);
       if (d > 0) {
-        // The river's water, then shallow sea, then open sea, their edges broken.
-        const t = much + 0.3 * (grain - 0.5);
-        if (much === 1 || t > 0.66) put(still, i * 4, deep, i * 4);
-        else if (t > 0.14) put(still, i * 4, shallow, i * 4);
+        if (much === 1 || (mixed > 0.7 && d > MOUTH_SHALLOWS))
+          put(still, i * 4, deep, i * 4);
+        else if (mixed > MOUTH_MIX[0]) {
+          put(still, i * 4, shallow, i * 4);
+          // The river's water shows through, in two steps.
+          if (mixed < MOUTH_MIX[1]) still.data[i * 4 + 3] = 85;
+          else if (mixed < MOUTH_MIX[2]) still.data[i * 4 + 3] = 170;
+        }
       } else if (ground.grass(tx, ty)) {
         const rim =
           (RIM[0] + RIM[1] * shoreNoise(along[i]!, 0, 26, salt + 1)) * much;
@@ -137,7 +153,7 @@ export function paintShore(
         if (over > 3 || (over > 1 && tip > 2)) put(still, i * 4, sand, i * 4);
         else if (over > 0 && tip > 4) put(still, i * 4, lip, i * 4);
       }
-      if (row < 0 || row >= SHORE_ROWS || much * 1.2 - 0.1 < grain) continue;
+      if (row < 0 || row >= SHORE_ROWS || mixed < 0.5) continue;
       const strip = (row * sheets.shallows.width + (along[i]! & 63)) * 4;
       if (sheets.shallows.data[strip + 3])
         put(still, i * 4, sheets.shallows.data, strip);
