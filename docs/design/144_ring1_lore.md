@@ -19,6 +19,9 @@ treasure. The player finds out who the plate is for.
 
 ## 1. The history
 
+> **Overridden in part (2026-12-26)** by "The true story of ring 1" in `09_story_and_lore.md`: the valley was small and fed only
+> whoever came that far, Serving Night went round the houses, no child was sent west, and the road faded over years.
+
 **Kestrey** began with a lamp. Aldith, a carter's daughter, hung one on her doorsill at **Highsill** and woke to find nine
 strangers in her kitchen. She fed them, then walked west building a house and hanging a lamp at each day's end. The road
 was the **Candleway**; country people called it the **Long Lane**. Its twelfth and last house stood at Hearthwell, where
@@ -67,7 +70,7 @@ that nobody keeps.
 | Lamp 71 | The first Serving Night. Hats stay on |
 | Lamp 139 | Hamond's bridge, nine years late |
 | Lamp 288 | The river's highest mark |
-| Lamp 388 | The great harvest: 1,140 loaves in a week |
+| Lamp 388 | A good harvest at the twelfth house (`page-04`) |
 | Lamp 389 | Edony is queen |
 | Lamp 401 to 412 | Ferrow tends the lamps. They fail from house 1 westward |
 | Lamp 412, winter 18 to 27 | The queen's order, Serving Night (winter 25), the bridge taken down (26 and 27) |
@@ -323,13 +326,13 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 - Whether Hester Thimblemoss of note 83 and Hester of the village should share a name. Left alone. If asked, the villager was named for her.
 - What was scraped away, and by whom, is for the ring 2 design (#20).
 
-## To rewrite (2026-12-26)
+## To rewrite (done 2026-12-26)
 
 For the locked story in note 09. The new wording is in `drafts/ring1_lore_rewrites.md`, approved by the owner.
-Nothing is changed yet: the words are in the texts note and in
-`src/content/` (`lore-pages.json`, `songs.json`, `story-scenes/hall.json`).
+**Done:** the approved words are in the texts note and in the game (`lore-pages.json`, `story-scenes/hall.json`).
+`page-05` and `song-place` were read again and stay as they were.
 
-| Text | What no longer fits |
+| Text | What no longer fitted |
 | --- | --- |
 | `page-04`, Kitchen Ledger | 1,140 loaves in a week, sent east |
 | `page-08`, The Four Shares | Agreed at Hearthwell; the valley folk alone feed the road |

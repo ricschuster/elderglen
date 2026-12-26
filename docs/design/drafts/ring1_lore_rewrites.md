@@ -1,7 +1,7 @@
 # Ring 1 lore: rewritten texts (approved)
 
-Status: approved by the owner 2026-12-26, not yet in the game. For the locked story in `09_story_and_lore.md`. Each text here
-replaces the one with the same id in `144_ring1_lore_texts.md` and in `src/content/`. Texts not listed stay as they are.
+Status: approved by the owner 2026-12-26, in the game and in the texts note since the same day. For the locked story in `09_story_and_lore.md`. Each text here
+replaced the one with the same id in `144_ring1_lore_texts.md` and in `src/content/`. Texts not listed stay as they are.
 
 **Confirmed by the owner.** Serving Night goes round the houses, so in the last winter it was Hearthwell's turn again. The
 Queen sent word, the valley waited, and as far as anybody knew she never came. This keeps `song-place` whole.
