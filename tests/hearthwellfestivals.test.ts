@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { maps } from "../src/content/maps";
 import hall from "../src/content/maps/hall.json";
 import hearthwell from "../src/content/maps/hearthwell.json";
+import { newGame } from "../src/core/save";
+import { villagersOn } from "../src/core/townfolk";
 import { LAYOUTS } from "../src/core/festivalroutes";
 import { isPierTile } from "../src/core/marketpier";
 import type { FarmMap, TiledMapJson } from "../src/core/map";
@@ -107,6 +109,40 @@ describe("Hearthwell's festivals in their own pictures (note 147 A6c)", () => {
         }
     });
   }
+
+  it("leaves the front of the food and of each counter open to see", () => {
+    const at = (key: string) =>
+      Object.values(LAYOUTS.find((q) => q.key === key)!.spots);
+    // A person is two tiles tall: on the row in front they would hide the table.
+    const before = (key: string, x0: number, x1: number, y: number) =>
+      at(key).filter((t) => t[0] >= x0 && t[0] <= x1 && t[1] === y);
+    expect(before("cake-day", 16, 29, 63)).toEqual([]);
+    expect(before("midwinter-feast", 66, 77, 66)).toEqual([]);
+    expect(before("midwinter-feast", 66, 77, 67)).toEqual([]);
+    expect(before("hat-parade", 74, 75, 66)).toEqual([]);
+  });
+
+  it("turns the evening visitors to what they look at too", () => {
+    const day = 3 * 28 + 16;
+    const there = villagersOn(newGame(), "hearthwell", day, 19 * 60);
+    expect(there.find((p) => p.id === "odette")?.look).toBe("left");
+    expect(there.find((p) => p.id === "pim")?.look).toBe("up");
+  });
+
+  it("stands no more than three people side by side outdoors", () => {
+    for (const [key] of DAYS.filter((d) => !d[0].endsWith("@hall"))) {
+      const at = new Set(
+        Object.values(LAYOUTS.find((q) => q.key === key)!.spots).map(String),
+      );
+      for (const t of at) {
+        const [x, y] = t.split(",").map(Number) as [number, number];
+        expect(
+          [1, 2, 3].every((n) => at.has(`${x + n},${y}`)),
+          `${key} ${t}`,
+        ).toBe(false);
+      }
+    }
+  });
 
   it("keeps the lanes of the Hat Parade's march free past the bridge", () => {
     const l = LAYOUTS.find((q) => q.key === "hat-parade")!;

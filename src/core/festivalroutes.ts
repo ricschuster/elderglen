@@ -303,6 +303,18 @@ export interface FestivalOpts {
   year?: number;
 }
 
+/** A person on their spot, looking the way the layout says. */
+function standing(layout: FestivalLayout, id: string, at: Tile): FestivalWhere {
+  const look = layout.looks[id];
+  return {
+    map: layout.map,
+    x: at[0],
+    y: at[1],
+    state: "standing",
+    ...(look ? { look } : {}),
+  };
+}
+
 /**
  * The festival layer of the route (note 79 selection order: festival first).
  * Before the festival opens and after it ends, undefined: the normal day. From
@@ -322,7 +334,7 @@ export function festivalWhere(
   const stay = layout.windows[v.id];
   if (stay) {
     if (t < stay[0] || t >= stay[1]) return undefined;
-    return { map: layout.map, x: stand[0], y: stand[1], state: "standing" };
+    return standing(layout, v.id, stand);
   }
   if (t < f.opens || t >= f.ends) return undefined;
   const leaves = LEAVES[v.id];
@@ -339,14 +351,7 @@ export function festivalWhere(
           return { map: layout.map, x: at[0], y: at[1], state: "marching" };
       }
   }
-  const look = layout.looks[v.id];
-  return {
-    map: layout.map,
-    x: stand[0],
-    y: stand[1],
-    state: "standing",
-    ...(look ? { look } : {}),
-  };
+  return standing(layout, v.id, stand);
 }
 
 /**

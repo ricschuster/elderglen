@@ -73,7 +73,7 @@ const DRESS = {
     ["market-lanterns", 66, 65],
     ["market-curios", 70, 65],
     ["market-trader", 74, 65],
-    ["market-hats", 78, 68],
+    ["market-hats", 77, 69],
     ...strung("lantern-string", 65, 77, 63),
     ["cove-lantern", 80, 63],
     // The pier: the planks, the keeper's post, the lanterns to float.
@@ -107,6 +107,7 @@ const DRESS = {
     ...[12, 16, 20, 32, 36, 40].map((x) => ["hall-garland", x, 4]),
     ["hall-tree", 23, 6],
     ["hall-tree", 30, 6],
+    ["hall-mantel", 26, 1],
     ["hall-wreath", 35, 5],
     ["hall-wreath", 14, 5],
   ],

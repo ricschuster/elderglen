@@ -234,7 +234,7 @@ describe("the festival route layer", () => {
     expect(festivalWhere(v("odette"), hat, hat.ends)).toBeUndefined();
     expect(festivalWhere(v("odette"), hat, hat.opens)).toMatchObject({
       map: "hearthwell",
-      x: 73,
+      x: 76,
       y: 67,
       state: "standing",
     });

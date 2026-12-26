@@ -246,7 +246,7 @@ describe("the square", () => {
     lantern: [66, 64],
     curio: [70, 64],
     trader: [74, 64],
-    hatmaker: [78, 67],
+    hatmaker: [77, 68],
   } as const;
 
   it("puts a 2 by 2 stall on the square only while the market holds", () => {
