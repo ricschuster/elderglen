@@ -1,7 +1,12 @@
 import { glimpseKey, glimpseKeys, hasGlimpseArt } from "../core/artseason";
 import { WOOD_KIND_WEIGHTS } from "../core/edgewoods";
 import { isFarmMap } from "../core/farmtypes";
-import { CLIFF_PIECES, cliffKey, northCliff } from "../core/northcliff";
+import {
+  CLIFF_PIECES,
+  cliffKey,
+  northCliff,
+  type PlacedCliff,
+} from "../core/northcliff";
 import { grownArtKey } from "../core/treeart";
 import { artAnchor } from "./art-sheets";
 import { DEPTH } from "./depth";
@@ -90,8 +95,14 @@ export function paintCliff(env: MapArtEnv): Set<string> {
           .setDepth(DEPTH.map - 0.5 + 0.05),
       );
   }
-  // The face, each piece on the band's foot, centred on the columns it covers.
-  for (const p of cliff.pieces) {
+  // The face, each piece on the band's foot, centred on the columns it covers. A mouth in a
+  // single column is wider than it, so it goes over its neighbours.
+  const narrowMouth = (p: PlacedCliff) => p.piece === "cave" && p.span === 1;
+  const pieces = [
+    ...cliff.pieces.filter((p) => !narrowMouth(p)),
+    ...cliff.pieces.filter(narrowMouth),
+  ];
+  for (const p of pieces) {
     const key = cliffKey(p.piece, env.season);
     const source = textures.get(key).getSourceImage() as HTMLCanvasElement;
     const [ax, ay] = artAnchor(key) ?? [
@@ -99,7 +110,19 @@ export function paintCliff(env: MapArtEnv): Set<string> {
       source.height - 1,
     ];
     const cx = (p.x + p.span / 2) * ts;
-    ctx.drawImage(source, Math.round(cx - ax), p.rows * ts - 1 - ay);
+    const left = Math.round(cx - ax);
+    const top = p.rows * ts - 1 - ay;
+    ctx.drawImage(source, left, top);
+    // A band of one row (the Woodland farm's): the face rises over the map's edge, off the
+    // canvas, so a picture shows that part, in front of the margin's woods.
+    if (top < 0)
+      env.add(
+        env.scene.add
+          .image(left, top, key)
+          .setOrigin(0)
+          .setCrop(0, 0, source.width, -top)
+          .setDepth(DEPTH.map - 0.5 + 0.06),
+      );
   }
   return done;
 }

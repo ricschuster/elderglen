@@ -1,6 +1,8 @@
 import rev1Trees from "../content/relayout-rev1.json";
 import { maps } from "../content/maps";
-import { newWorld, type World } from "./areas";
+import { homeWorld, newWorld, type World } from "./areas";
+import { farmTypeById } from "./farmtypes";
+import { relayoutFarm } from "./relayoutfarm";
 import type { PlacedChest } from "./chests";
 import type { Spot } from "./forage";
 import { logCleared } from "./logs";
@@ -22,6 +24,7 @@ import { MATURE_STAGE, SEED_STAGE, type Tree } from "./trees";
  * area's natural things are rebuilt from the new map, and everything the player
  * owns or placed stays, or moves to the nearest tile where it can be. Nothing
  * owned is ever dropped. The next save records the new revision. Pure rules.
+ * The home farm is not rebuilt: see `relayoutfarm.ts`.
  */
 
 /** Where revision 1 of each map had its trees: a tree elsewhere in such a save was planted. */
@@ -45,6 +48,12 @@ export function relayoutSave(
     const rev = saved[id] ?? 1;
     if (map.layoutRev > rev)
       relayoutArea(g, id, g.areas[id]!, map, rev, oldSpots);
+  }
+  const farm = farmTypeById(g.farmType).map;
+  const map = mapOf(farm, holds);
+  if (map.layoutRev > (saved[farm] ?? 1)) {
+    const now = relayoutFarm(g, farm, map);
+    movePeople(g, farm, now.map, holds, homeWorld(g), now.reach);
   }
 }
 
