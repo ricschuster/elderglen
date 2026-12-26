@@ -1,6 +1,7 @@
 {
   "cell": [66, 64],
   "names": [
+    "scenery-summer-wedding-arch",
     "scenery-summer-garden-hedge-a",
     "scenery-summer-garden-hedge-b",
     "scenery-summer-garden-hedge-left",
@@ -123,6 +124,7 @@
     "scenery-summer-cake-board"
   ],
   "anchors": {
+    "scenery-summer-wedding-arch": [33, 63],
     "scenery-summer-garden-hedge-a": [33, 63],
     "scenery-summer-garden-hedge-b": [33, 63],
     "scenery-summer-garden-hedge-left": [33, 63],

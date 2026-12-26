@@ -1,6 +1,7 @@
 {
   "cell": [112, 128],
   "names": [
+    "scenery-summer-wedding-garland",
     "scenery-summer-giant-oak",
     "scenery-summer-waterfall-tall-0",
     "scenery-summer-waterfall-tall-1",
@@ -57,6 +58,7 @@
     "scenery-summer-cake-table-right"
   ],
   "anchors": {
+    "scenery-summer-wedding-garland": [56, 127],
     "scenery-summer-giant-oak": [56, 127],
     "scenery-summer-waterfall-tall-0": [56, 127],
     "scenery-summer-waterfall-tall-1": [56, 127],

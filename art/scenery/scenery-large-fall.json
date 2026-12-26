@@ -1,6 +1,7 @@
 {
   "cell": [112, 128],
   "names": [
+    "scenery-fall-wedding-garland",
     "scenery-fall-giant-oak",
     "scenery-fall-waterfall-tall-0",
     "scenery-fall-waterfall-tall-1",
@@ -56,6 +57,7 @@
     "scenery-fall-stairs-brown-3-tall"
   ],
   "anchors": {
+    "scenery-fall-wedding-garland": [56, 127],
     "scenery-fall-giant-oak": [56, 127],
     "scenery-fall-waterfall-tall-0": [56, 127],
     "scenery-fall-waterfall-tall-1": [56, 127],

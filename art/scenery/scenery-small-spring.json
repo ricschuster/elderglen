@@ -77,7 +77,8 @@
     "scenery-spring-seed-packet-4",
     "scenery-spring-seed-packet-5",
     "scenery-spring-seed-packet-6",
-    "scenery-spring-seed-packet-7"
+    "scenery-spring-seed-packet-7",
+    "scenery-spring-hay-seat"
   ],
   "anchors": {
     "scenery-spring-garden-fence-left": [18, 27],
@@ -156,6 +157,7 @@
     "scenery-spring-seed-packet-4": [18, 27],
     "scenery-spring-seed-packet-5": [18, 27],
     "scenery-spring-seed-packet-6": [18, 27],
-    "scenery-spring-seed-packet-7": [18, 27]
+    "scenery-spring-seed-packet-7": [18, 27],
+    "scenery-spring-hay-seat": [18, 27]
   }
 }
