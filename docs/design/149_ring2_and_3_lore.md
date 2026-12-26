@@ -56,24 +56,30 @@ voice in letters, never met (Stardew: the grandfather has died and is met throug
 
 - **She came back.** Her house was among the first to sail south, hundreds of years ago. She crossed back over the sea, so
   leaving is not final: a ship can return.
-- **Her kin is why she came.** The elf in Evenglade who knew her long ago (note 09, "The sea elf") is close kin, most simply
-  a sibling, who stayed behind when her house left. The two may also have shared a stewardship. The token she sends and the
+- **Her kin is why she came.** The elf in Evenglade who knew her long ago (note 09, "The sea elf") is her
+  sibling, who stayed behind when her house left. The two may also have shared a stewardship. The token she sends and the
   keepsake that answers it pass between them.
 - **Kin, not a spouse,** because Thalwen is a marriage candidate in ring 1. Nobody is waiting for her in that way, so her
   romance, wedding and married life stand as built.
 - **She is in no rush.** Elves feel time so differently that the last stretch to Evenglade can wait. Why she should go there
   has slipped out of reach. "Forgotten" is not quite the word: it is still there, she has only stopped looking at it.
 - **The valley called to her.** Something here seemed to call, and she followed it. What it was is open.
+- **She stays, and her sibling comes to her.** The player takes the token to Evenglade and brings the keepsake back. Some days
+  later the sibling comes down the mended road to the beach. It is the first time in centuries that an elf has come into the
+  valley by the road, and the bridge the player mended is what makes it possible.
+- **Afterwards** she keeps her ship and her half-packed trunk. She could still go, and no longer feels she has to. It works the
+  same whether she is a neighbour or the player's wife, and the sibling can visit now and then.
 - Ring 1 stays as it is: she still says only that something is left to do.
 
 _Considered:_ she came to fetch the elves of Evenglade and forgot (too careless); no link to the leaving (players would expect
 one); never explained (Stardew's Krobus, from memory, unchecked); a partner in love, past or present (clashes with marrying the
-player).
+player). For the ending: a visit to Evenglade and back (the stall and a marriage need cover); sailing south with her sibling
+(takes away something the player has, see "Neglect" in note 09); a quiet scene and no change (Stardew, from memory,
+unchecked).
 
 ## Open
 
-1. Thalwen: what in the valley called to her; whether she sails, stays or goes to Evenglade; who her kin is (name, look,
-   nature).
+1. Thalwen: what in the valley called to her; who her sibling is (name, look, nature).
 2. How a war in ring 3 fits the tone rules (no scares, Surt never seen).
 3. How Aldreth descends from the old rulers.
 4. Why Surt's name was in the hall's guest book at all.
@@ -85,4 +91,5 @@ player).
 For the session that owns notes 09, 144 and 148 and the game text.
 
 - Note 09, "Kestrey and the rings", last bullet: the elves' leaving is settled here, so drop it from the open list.
+- Note 09, "The sea elf, owner answers": who the haven elf is, and whether she sails or stays, are settled here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
