@@ -233,3 +233,20 @@ describe("there is always a next goal", () => {
     if (goal!.where) expect(AREAS.has(goal!.where)).toBe(true);
   });
 });
+
+describe("a shut shop", () => {
+  it("is not the goal on the day it stays shut", () => {
+    const g = newGame();
+    for (const id of ["plant", "water", "village", "hall"])
+      g.goals.done[id] = 1;
+    g.guide.visit("hearthwell");
+    const shut = (day: number) => {
+      g.day.clock.day = day;
+      return storyGoals(g).findIndex((o) => o.id === "store");
+    };
+    // The general store is shut on Wednesdays, day 3.
+    expect(shut(2)).toBe(0);
+    expect(shut(3)).toBeGreaterThan(0);
+    expect(shut(4)).toBe(0);
+  });
+});

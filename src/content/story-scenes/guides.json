@@ -1,0 +1,777 @@
+{
+  "lines": {
+    "gv.alder.1": "Morning. I'm Alder, I do the gardening over in the village. Don't mind me. I was looking at your ground.",
+    "gv.alder.2": "When it's pale like this, it's thirsty. When it's dark, it has had its drink, and you can leave it be.",
+    "gv.alder.3": "If you're not sure of a plant, stand by it a moment and look. You'll see how many days it still wants.",
+    "gv.alder.3.touch": "If you're not sure of a plant, put a finger to it and wait a moment. You'll see how many days it still wants.",
+    "gv.alder.4": "And each has its season. What likes spring is gone by summer, however kindly you ask. So I count the days before I sow.",
+    "gv.alder.5": "These are potatoes. Six days, if they're watered. They'd sooner be in your ground than in my pocket.",
+    "gv.alder.6": "They want a potato down at the hall, I believe. No hurry. It has to be one first.",
+    "gv.rushie.1": "There you are, landlubber! I'm Rushie, I fish the delta. All this grass. How do you stand up on it?",
+    "gv.rushie.2": "Here, a Reed Pole. It was going spare, and you had the look of somebody with no fish.",
+    "gv.rushie.2b": "And you've a rod already! Then it's only bread I've brought. It smells of mackerel. Everything does.",
+    "gv.rushie.3": "Throw your line in and wait. When it tugs, be quick. Then hold on, or ease off, and stay with the fish. It's mostly an argument.",
+    "gv.rushie.4": "Go out by the south end of your farm and you're in the delta. River one side, sea the other. Mine's the hut with the gulls.",
+    "gv.rushie.5": "Rain brings out different fish, and so does the dark. And if nothing bites, give me a shout. I'll come and laugh.",
+    "gv.tilda.1": "Tilda. Carpenter. I was looking at your door frame.",
+    "gv.tilda.2": "It's square.",
+    "gv.tilda.3": "That's fifty wood. It makes one chest, with nothing left over. Four sides and a lid. You'll manage.",
+    "gv.tilda.3b": "That's fifty wood. You've made a chest already, I see. You'll want a second. Everybody does.",
+    "gv.tilda.4": "Put in it what you're not using today. You can't carry a farm about on your back.",
+    "gv.tilda.5": "Anything bigger, come to me. A coop, a barn, a kitchen. You bring the wood and the money, and I build it once.",
+    "gv.tilda.6": "The sawmill's in the south-west of the village. Follow the noise. The noise is Rufus.",
+    "gv.maren.1": "Thirty-eight, thirty-nine. Hello! A new face. I'm Maren. That's the dummy. He's winning.",
+    "gv.maren.2": "Three things! One. Break the rocks with your pickaxe. Sooner or later there's a ladder under one, and down you go.",
+    "gv.maren.3": "Two. The lift. It stops at every floor you've reached, so nobody walks the same stairs twice.",
+    "gv.maren.4": "Three. Turn round while you've still got the legs for it. I count people down, and I count them back up.",
+    "gv.maren.5": "Some of what lives down there bites. Ask me at the counter for a weapon. The first one's free.",
+    "gv.maren.5b": "Some of what lives down there bites. You've had your weapon off me, so bite back.",
+    "gv.maren.6": "Off you go, then! Forty. No. Thirty-nine? You've spoiled my count.",
+    "gv.cuth.1": "You came! One saw you from the Outpost window. One may have run.",
+    "gv.cuth.2": "Now. Each of these shelves belongs to a room of the hall, and each asks for a few bundles of goods.",
+    "gv.cuth.3": "One bundle at a time does very nicely. Any you like, in any order. One did draw up an order, and nobody could read it.",
+    "gv.cuth.4": "When a bundle is full, you are given something back for it. That is the custom. One has never found out whose.",
+    "gv.cuth.5": "It looks rather a lot, all at once. One finds it helps to stand very close to a single shelf."
+  },
+  "scenes": [
+    {
+      "id": "guide-alder",
+      "map": "farm",
+      "title": "Alder looks at the ground",
+      "scene": [
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "gv_door"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pan",
+          "to": "gv_view",
+          "ms": 1
+        },
+        {
+          "cmd": "place",
+          "who": "alder",
+          "mark": "gv_far"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "gv_out",
+          "ms": 260
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "gv_in",
+          "ms": 210
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "gv.alder.1"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "down"
+        },
+        {
+          "cmd": "pose",
+          "who": "alder",
+          "pose": "bow"
+        },
+        {
+          "cmd": "put",
+          "prop": "soil",
+          "kind": "earth",
+          "at": "gv_guest"
+        },
+        {
+          "cmd": "carry",
+          "prop": "soil",
+          "who": "alder",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "gv.alder.2"
+        },
+        {
+          "cmd": "remove",
+          "prop": "soil"
+        },
+        {
+          "cmd": "face",
+          "who": "alder",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "gv.alder.3"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "gv.alder.4"
+        },
+        {
+          "cmd": "put",
+          "prop": "gift",
+          "kind": "item:potato-seed",
+          "at": "gv_guest"
+        },
+        {
+          "cmd": "carry",
+          "prop": "gift",
+          "who": "alder",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "gv.alder.5"
+        },
+        {
+          "cmd": "carry",
+          "prop": "gift",
+          "who": "player",
+          "dx": 6,
+          "dy": -2
+        },
+        {
+          "cmd": "hold",
+          "ms": 1200
+        },
+        {
+          "cmd": "remove",
+          "prop": "gift"
+        },
+        {
+          "cmd": "say",
+          "who": "alder",
+          "line": "gv.alder.6"
+        },
+        {
+          "cmd": "walk",
+          "who": "alder",
+          "path": "gv_off",
+          "ms": 200,
+          "off": true
+        },
+        {
+          "cmd": "hold",
+          "ms": 200
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "guide-rushie",
+      "map": "farm",
+      "title": "Rushie on dry land",
+      "scene": [
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "gv_door"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pan",
+          "to": "gv_view",
+          "ms": 1
+        },
+        {
+          "cmd": "place",
+          "who": "rushie",
+          "mark": "gv_far"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "gv_out",
+          "ms": 260
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "rushie",
+          "path": "gv_in",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "gv.rushie.1"
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "if",
+          "flag": "guide:rod",
+          "goto": "rod"
+        },
+        {
+          "cmd": "put",
+          "prop": "gift",
+          "kind": "item:reed-pole",
+          "at": "gv_guest"
+        },
+        {
+          "cmd": "carry",
+          "prop": "gift",
+          "who": "rushie",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "gv.rushie.2"
+        },
+        {
+          "cmd": "carry",
+          "prop": "gift",
+          "who": "player",
+          "dx": 6,
+          "dy": -2
+        },
+        {
+          "cmd": "hold",
+          "ms": 1200
+        },
+        {
+          "cmd": "remove",
+          "prop": "gift"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "gv.rushie.3"
+        },
+        {
+          "cmd": "jump",
+          "to": "on"
+        },
+        {
+          "cmd": "label",
+          "name": "rod"
+        },
+        {
+          "cmd": "put",
+          "prop": "supper",
+          "kind": "item:bread",
+          "at": "gv_guest"
+        },
+        {
+          "cmd": "carry",
+          "prop": "supper",
+          "who": "rushie",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "gv.rushie.2b"
+        },
+        {
+          "cmd": "carry",
+          "prop": "supper",
+          "who": "player",
+          "dx": 6,
+          "dy": -2
+        },
+        {
+          "cmd": "hold",
+          "ms": 1200
+        },
+        {
+          "cmd": "remove",
+          "prop": "supper"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "gv.rushie.3"
+        },
+        {
+          "cmd": "label",
+          "name": "on"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "down"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "gv.rushie.4"
+        },
+        {
+          "cmd": "face",
+          "who": "rushie",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "rushie",
+          "line": "gv.rushie.5"
+        },
+        {
+          "cmd": "pose",
+          "who": "rushie",
+          "pose": "laugh"
+        },
+        {
+          "cmd": "walk",
+          "who": "rushie",
+          "path": "gv_off",
+          "ms": 200,
+          "off": true
+        },
+        {
+          "cmd": "hold",
+          "ms": 200
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "guide-tilda",
+      "map": "farm",
+      "title": "Tilda looks at the door frame",
+      "scene": [
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "gv_door"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "down"
+        },
+        {
+          "cmd": "pan",
+          "to": "gv_view",
+          "ms": 1
+        },
+        {
+          "cmd": "place",
+          "who": "tilda",
+          "mark": "gv_far"
+        },
+        {
+          "cmd": "put",
+          "prop": "wood",
+          "kind": "item:wood",
+          "at": "gv_far"
+        },
+        {
+          "cmd": "carry",
+          "prop": "wood",
+          "who": "tilda",
+          "dx": -7,
+          "dy": -2
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "gv_out",
+          "ms": 260
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "tilda",
+          "path": "gv_in",
+          "ms": 170
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "gv.tilda.1"
+        },
+        {
+          "cmd": "hold",
+          "ms": 1200
+        },
+        {
+          "cmd": "face",
+          "who": "tilda",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "gv.tilda.2"
+        },
+        {
+          "cmd": "if",
+          "flag": "guide:chest",
+          "goto": "chest"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "gv.tilda.3"
+        },
+        {
+          "cmd": "jump",
+          "to": "on"
+        },
+        {
+          "cmd": "label",
+          "name": "chest"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "gv.tilda.3b"
+        },
+        {
+          "cmd": "label",
+          "name": "on"
+        },
+        {
+          "cmd": "carry",
+          "prop": "wood",
+          "who": "player",
+          "dx": 6,
+          "dy": -2
+        },
+        {
+          "cmd": "hold",
+          "ms": 1200
+        },
+        {
+          "cmd": "remove",
+          "prop": "wood"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "gv.tilda.4"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "gv.tilda.5"
+        },
+        {
+          "cmd": "say",
+          "who": "tilda",
+          "line": "gv.tilda.6"
+        },
+        {
+          "cmd": "walk",
+          "who": "tilda",
+          "path": "gv_off",
+          "ms": 200,
+          "off": true
+        },
+        {
+          "cmd": "hold",
+          "ms": 200
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "guide-maren",
+      "map": "mine",
+      "title": "Maren's three things",
+      "scene": [
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "gv_player"
+        },
+        {
+          "cmd": "pan",
+          "to": "gv_view",
+          "ms": 1
+        },
+        {
+          "cmd": "place",
+          "who": "maren",
+          "mark": "gv_maren"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "right"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "gv_out",
+          "ms": 260
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "bow"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "gv_in",
+          "ms": 180
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "left"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "gv.maren.1"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "gv.maren.2"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "gv.maren.3"
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "left"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "gv.maren.4"
+        },
+        {
+          "cmd": "if",
+          "flag": "guide:weapon",
+          "goto": "armed"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "gv.maren.5"
+        },
+        {
+          "cmd": "jump",
+          "to": "on"
+        },
+        {
+          "cmd": "label",
+          "name": "armed"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "gv.maren.5b"
+        },
+        {
+          "cmd": "label",
+          "name": "on"
+        },
+        {
+          "cmd": "say",
+          "who": "maren",
+          "line": "gv.maren.6"
+        },
+        {
+          "cmd": "walk",
+          "who": "maren",
+          "path": "gv_off",
+          "ms": 180
+        },
+        {
+          "cmd": "face",
+          "who": "maren",
+          "toward": "right"
+        },
+        {
+          "cmd": "pose",
+          "who": "maren",
+          "pose": "bow"
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    },
+    {
+      "id": "guide-cuthbert",
+      "map": "hall",
+      "title": "Cuthbert and the shelves",
+      "scene": [
+        {
+          "cmd": "place",
+          "who": "player",
+          "mark": "gv_player"
+        },
+        {
+          "cmd": "pan",
+          "to": "gv_view",
+          "ms": 1
+        },
+        {
+          "cmd": "place",
+          "who": "cuthbert",
+          "mark": "gv_cuthbert"
+        },
+        {
+          "cmd": "walk",
+          "who": "player",
+          "path": "gv_out",
+          "ms": 260
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "gv_in",
+          "ms": 150
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "right"
+        },
+        {
+          "cmd": "face",
+          "who": "player",
+          "toward": "left"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "gv.cuth.1"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "up"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "gv.cuth.2"
+        },
+        {
+          "cmd": "face",
+          "who": "cuthbert",
+          "toward": "right"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "gv.cuth.3"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "gv.cuth.4"
+        },
+        {
+          "cmd": "say",
+          "who": "cuthbert",
+          "line": "gv.cuth.5"
+        },
+        {
+          "cmd": "pose",
+          "who": "cuthbert",
+          "pose": "bow"
+        },
+        {
+          "cmd": "walk",
+          "who": "cuthbert",
+          "path": "gv_off",
+          "ms": 200,
+          "off": true
+        },
+        {
+          "cmd": "hold",
+          "ms": 200
+        },
+        {
+          "cmd": "end"
+        }
+      ]
+    }
+  ]
+}

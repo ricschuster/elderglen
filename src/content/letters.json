@@ -165,5 +165,12 @@
       "kind": "year",
       "year": 2
     }
+  },
+  {
+    "id": "mine-invitation",
+    "sender": "Maren",
+    "title": "One short",
+    "body": "To the new farm. The mines are open, and so is my door. Go up through the village to the mountain, then keep to the north-east corner. Bring your pickaxe and something to eat. I've counted everybody in the valley who has come up to say hello, and I'm one short. That's you. Maren.",
+    "trigger": { "kind": "mine-invite" }
   }
 ]

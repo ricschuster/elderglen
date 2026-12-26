@@ -6,6 +6,7 @@ import { hatById } from "./hats";
 import { absorbElderfruit } from "./elderfruit";
 import { ELDERFRUIT, itemById } from "./items";
 import { dateOf } from "./calendar";
+import { marenInvites } from "./guides";
 import type { GameState } from "./save";
 
 /**
@@ -42,7 +43,9 @@ export type LetterTrigger =
   /** A village hall room is restored (note 97, the garden pot); the letter comes the next morning. */
   | { kind: "room"; room: string }
   /** It is this year of play (note 112: the price notice, queued in year 2 and sent once). */
-  | { kind: "year"; year: number };
+  | { kind: "year"; year: number }
+  /** The trainer asks a new farmer up to the mines (note 148, `core/guides.ts`). */
+  | { kind: "mine-invite" };
 
 export interface LetterDef {
   id: string;
@@ -187,6 +190,7 @@ function triggered(g: GameState, t: LetterTrigger): boolean {
   if (t.kind === "hearts") return g.friendship.hearts(t.villager) >= t.hearts;
   if (t.kind === "event") return g.heartEvents.seen(t.event);
   if (t.kind === "room") return g.hall.roomComplete(t.room);
+  if (t.kind === "mine-invite") return marenInvites(g);
   if (t.kind === "year") return dateOf(g.day.clock.day).year === t.year;
   if (t.kind === "fish-roster")
     return ORDINARY_FISH.every((f) => g.fishing.has(f.id));

@@ -144,13 +144,13 @@ It never handed anything in. Walking was by timed key holds, so snags may feel w
 | The Request Board did not answer from many places, before and after 9:00 | 4 | Fixed: the notice is painted 4 tiles from where it worked; the Outpost's two boards were off too |
 | A counter named Cuthbert that says "Nobody is here yet"; he could not be found | 4 | Fixed: every name tag hung over the body, not the head, and a counter's tag hid its keeper. Talking across the counter: H1 (done) |
 | Wall boards in that building light up and do nothing | 3 | Open (not in H1) |
-| Shop and house doors need exact lining up | 3 | Open (not in H1) |
+| Shop and house doors need exact lining up | 3 | Fixed: a push into the side of an opening slides into it (`roundCorner`); it took 3 px of aim before, now the whole tile |
 | No map found (M does nothing), long walks to and fro | 3 | G1 mark; H1: M opens the Map page |
 | No growing days in the shop or on seeds, no sign that a crop is ripe | 3 | R1 |
 | Which wild plants can be picked is not plain | 3 | R1 prompt |
 | Name tags over empty ground: Cart, Road Trader, Rain Peddler | 3 | H1 (done): tag and prompt only while usable |
-| Snags at the bridge, the forest exit and tree edges | 3 | Open: check with the walk test |
-| Watered and dry soil look alike; the gift icon on the clock says nothing; signposts cannot be read; the mailbox flag is up with no letters | 2 | R1 tips; H1: the clock pictures and signposts speak. The mailbox flag is open |
+| Snags at the bridge, the forest exit and tree edges | 3 | The same fix; to judge with the next fresh players |
+| Watered and dry soil look alike; the gift icon on the clock says nothing; signposts cannot be read; the mailbox flag is up with no letters | 2 | R1 tips; H1: the clock pictures and signposts speak. The mailbox: the lowered flag was drawn red, now grey |
 
 What worked: the art, the seed tip, farming by mouse, the shop and bin screens, "opens at 9:00 am", Hester's lines, the cat.
 
@@ -192,6 +192,43 @@ What worked: the art, the seed tip, farming by mouse, the shop and bin screens, 
   no speaker has no gilded initial; the cart, road trader and rain peddler have a tag and a prompt only while they can be
   used; signposts say where the ways lead (the farm's also carries the festival notice, and is tagged "Signpost", not
   "Village Green"); the prompt steps clear of the clock, goal line, buttons and toolbar.
+
+### Balance fixes, each with its proof
+
+Proof runs: `npm run sim:finish -- newcomer 1-6 420`. The `newcomer` plays nine days in ten, forgets water one day
+in five, fishes poorly and goes to the hall every fourth day, but keeps what the hall wants, as the journal tells.
+
+1. **The Lamplighter's bundle also teaches the oil maker** (before: farming 8 only). The Hearth Fire in the last room
+   needs oil from everybody. Two of six newcomers had all else done by day 204 and never finished: they had stopped at
+   farming 7, and nothing told them that a level was what they lacked. The bundle takes any two of lamps, oil and
+   candles, so it can be done without oil. After: all six finish, the visit falling on day 237 to 281 (before: 351 to
+   363 for the four that did).
+2. **A shop's goal steps back on the day that shop is shut**, so day 3 sends nobody to a locked general store.
+
+### V1 guide visits (built)
+
+- **What:** five story scenes (`src/content/story-scenes/guides.json`, marks `gv_*`), rules in `src/core/guides.ts`, each
+  played once: Alder, Rushie and Tilda on both farms, Maren in the mine hall, Cuthbert in the village hall. The person walks in, says
+  four to six lines, holds the gift out, and goes. A watched scene leaves the player where they stood in it.
+- **Who gets them:** only a farm begun on the new game screen (`story.guides`, saved as `storyGuides`). Old saves, `?new` and guests see none.
+- **When:** one story scene a day in all, after a hall, bridge or ending scene that waits. Farm visits: by the house door before 11:00,
+  from day 2, dry, no festival, not the day of the pet, of Old Greencoat's mine news (day 5) or of the cave question, and a
+  free day after the last call, Dilly's counted.
+
+| Who | Due | Brings | Not needed or changed |
+| --- | --- | --- | --- |
+| Alder | Day 2 to spring 20 | 4 potato seeds (Spring Crops wants one) | Later the potatoes could not ripen, so he does not come |
+| Rushie | Day 4 on | Reed Pole | Owns a rod: 2 bread and another line. Has caught a fish: no visit |
+| Tilda | 30 wood, or a chest, or day 12 | 50 wood, one chest | Has a chest: another line. Has built with her: no visit |
+| Maren | In the mine hall, when she is in (not Friday) | Nothing; she names the free weapon at her counter | Has the weapon: another line. Floor 5 reached: no visit |
+| Cuthbert | In the hall, 9:00 to 20:00 | Nothing | A bundle is finished: no visit |
+
+- **Post:** Maren's invitation comes on day 6 to a new farmer who has not been to the mine. A gift with no room in the pack goes to
+  the mailbox as a letter and stays there until taken.
+- **Days** (`tests/guides.test.ts`, rain on 6, 13, 14 and 22): early player: Cuthbert 1, Alder 2, pet 3, Maren 6, Rushie 7,
+  Tilda 9. Late player: Alder 2, pet 3, Rushie 7, Tilda 12, Cuthbert 15, Maren 20.
+- **Words:** a story line may have a second wording for touch (`<id>.touch`). A prop kind `item:<id>` is the item's own picture.
+- **Check:** `scripts/playtest/guides.mjs`.
 
 ### Open points from the packages
 

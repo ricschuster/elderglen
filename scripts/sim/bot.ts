@@ -170,7 +170,7 @@ import { buyFurniture } from "../../src/core/furniture";
 import { openLetter } from "../../src/core/mail";
 import { tasteOf } from "../../src/core/friendship";
 import { DYE_INPUTS } from "../../src/core/artisan";
-import { BUNDLES, LAST_ROOM } from "../../src/core/bundles";
+import { BUNDLES, LAST_ROOM, type BundleDef } from "../../src/core/bundles";
 
 /** `SIM_ARTISAN`: "off" (default) leaves the bundle out, "parallel" crafts as soon as a recipe is known, "after" waits for Woodland and the Smith's. */
 const ARTISAN_MODE =
@@ -224,6 +224,9 @@ const MACHINES_TO_RUN = [
   "oil-maker",
   "dye-vat",
 ];
+
+/** Bee houses the bot sets down while the hall wants candles (note 148). */
+const CANDLE_HIVES = 4;
 
 /** Past this time of night a careful player heads for bed (midnight). */
 const BED_TIME = 24 * 60;
@@ -1048,8 +1051,8 @@ class Bot {
 
   /**
    * Goods an unfinished bundle still takes, one entry for each unit still
-   * owed. A bundle that asks for counts is played for its first `required`
-   * goods only, since a stack of five is a lot of farming.
+   * owed. A bundle that asks for counts is played for `required` of its goods
+   * only (`bulkGoods`), since a stack of five is a lot of farming.
    */
   private wanted(): Want[] {
     const key = `${this.day}:${this.handIns}`;
@@ -1060,7 +1063,7 @@ class Bot {
         continue;
       if (!this.listKnown(b.room)) continue;
       const bulk = b.items.some((i) => i.count > 1);
-      const goods = bulk ? b.items.slice(0, b.required) : b.items;
+      const goods = bulk ? this.bulkGoods(b) : b.items;
       for (const i of goods)
         for (let n = this.g.hall.have(b.id, i.id); n < i.count; n++)
           out.push({
@@ -1078,6 +1081,26 @@ class Bot {
     }
     this.wantsCache = { key, wants: out };
     return out;
+  }
+
+  private candlesChosen = false;
+
+  /**
+   * The goods of a counted bundle the bot goes for: the first `required`, but candles in place of oil for a
+   * player who can make them and not yet an oil maker (farming 3 against 8, note 148). The choice stays.
+   */
+  private bulkGoods(b: BundleDef): BundleDef["items"] {
+    const first = b.items.slice(0, b.required);
+    const candle = b.items.find((i) => i.id === "candle");
+    if (!candle || first.includes(candle)) return first;
+    const can = (id: string) => {
+      const r = recipeById(id);
+      return !!r && known(this.g, r);
+    };
+    this.candlesChosen ||= can("candle") && !can("oil-maker");
+    return this.candlesChosen
+      ? first.map((i) => (i.id === "oil" ? candle : i))
+      : first;
   }
 
   /** True when the player has a bundle's list: its room is open, or it is known beforehand. */
@@ -1179,9 +1202,16 @@ class Bot {
       open("preserves-jar")
     )
       gaps.push("preserves-jar");
+    // The candles want wax, which a hive gives now and then: a player with that list builds a few.
+    const hives =
+      this.unmetOf("candle") > 0
+        ? CANDLE_HIVES
+        : this.owes("honey") || this.plainOwed("honey") > 0
+          ? 1
+          : 0;
     if (
-      (this.owes("honey") || this.plainOwed("honey") > 0) &&
-      missing("bee-house") &&
+      this.placedOf("bee-house").length + g.inventory.count("bee-house") <
+        hives &&
       open("bee-house")
     )
       gaps.push("bee-house");
@@ -1447,6 +1477,7 @@ class Bot {
     }
     for (const m of this.placedOf("bee-house"))
       if (jobDone(g, m)) this.act(m, () => collectMachine(g, m.x, m.y));
+    while (this.unmetOf("candle") > 0 && !craft(g, "candle"));
     this.tendProcessors();
     for (const t of [...g.fruitTrees.each()])
       if (g.fruitTrees.ripe(t.x, t.y))
@@ -1672,6 +1703,8 @@ class Bot {
     add("milk", this.unmetOf("cheese") - this.brewing("cheese"));
     add("wool", this.unmetOf("cloth") - this.brewing("cloth"));
     add("corn", this.unmetOf("oil") - this.brewing("oil"));
+    add("wax", this.unmetOf("candle"));
+    add("fiber", this.unmetOf("candle"));
   }
 
   /** How hard the first known dish of a slot is to cook now: kinds of ingredient the pack lacks, then units. Slots with no known dish sort last. */

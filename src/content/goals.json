@@ -145,7 +145,7 @@
     ],
     "shop": "delta-fisher",
     "where": "delta",
-    "start": [["day", 5]],
+    "start": [["day", 9]],
     "done": [["rod"], ["fish", 1]]
   },
   {

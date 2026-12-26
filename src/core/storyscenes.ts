@@ -1,5 +1,6 @@
 import arrivalData from "../content/story-scenes/arrival.json";
 import endingData from "../content/story-scenes/ending.json";
+import guideData from "../content/story-scenes/guides.json";
 import hallData from "../content/story-scenes/hall.json";
 import { BRIDGE_MAP } from "./bridge";
 import { HALL_ROOMS, LAST_ROOM } from "./bundles";
@@ -7,6 +8,7 @@ import { giveElfLetter, giveMark, type TrailState } from "./ending";
 import { festivalToday } from "./festivals";
 import { validateScene, type Cmd, type HeartEvent } from "./heartevents";
 import { isFarmMap } from "./farmtypes";
+import { dueGuide, finishGuide, GUIDE_FLAGS, type GuidesState } from "./guides";
 import type { GameState } from "./save";
 import { parseTime } from "./villagers";
 import { SUMMIT_SCENE } from "./summit";
@@ -47,6 +49,7 @@ const files: StoryFile[] = [
   hallData as unknown as StoryFile,
   endingData as unknown as StoryFile,
   arrivalData as unknown as StoryFile,
+  guideData as unknown as StoryFile,
 ];
 
 export const STORY_LINES: Record<string, string> = Object.assign(
@@ -109,6 +112,8 @@ export interface StoryState {
   bridgeDay?: number;
   /** A new farmer's welcome is still to come (note 148): set by the new game screen, gone once played. */
   arrival?: true;
+  /** The guides still call on this farm (`core/guides.ts`): set by the new game screen only. */
+  guides?: GuidesState;
   /** Aldreth's note trail by player (`core/ending.ts`). */
   trail: Record<string, TrailState>;
 }
@@ -222,15 +227,39 @@ export function lastSeatDue(g: GameState): StoryScene | undefined {
  * 20:00 in the order the rooms were finished, on a day after the room's, one a day.
  * Once The Last Seat room is open the days fall away and each visit to the hall plays
  * the next (`visitUsed`: this visit has had one, or has just finished a room). The
- * Last Seat comes after them all, at any hour. A new farmer's welcome goes before all.
+ * Last Seat comes after them all, at any hour. A new farmer's welcome goes before all,
+ * and the guides' visits (`core/guides.ts`) after all. `near`: the player stands where a
+ * scene on this map begins, which only the guides ask.
  */
 export function dueStoryScene(
   g: GameState,
   mapId: string,
   visitUsed = false,
+  near = true,
 ): StoryScene | undefined {
   if (g.story.arrival)
     return isFarmMap(mapId) ? storySceneById(ARRIVAL_SCENE) : undefined;
+  const story = dueOldStory(g, mapId, visitUsed);
+  if (story || visitUsed || !near || storyOwed(g)) return story;
+  const { day } = g.day.clock;
+  const seen =
+    g.story.day === day || g.sceneDay === day || g.heartEvents.lastDay === day;
+  const guide = dueGuide(g, mapId, seen);
+  return guide ? storySceneById(guide) : undefined;
+}
+
+/** A scene of the hall, the bridge or Aldreth's visit could play today or waits for its weather. */
+const storyOwed = (g: GameState): boolean =>
+  lastSeatDue(g) !== undefined ||
+  waiting(g).some((w) => w.on < g.day.clock.day) ||
+  (scenePlayed(g, LAST_SEAT_SCENE) && !scenePlayed(g, VISIT_SCENE));
+
+/** The scene the hall, the bridge or Aldreth's visit owes here now. */
+function dueOldStory(
+  g: GameState,
+  mapId: string,
+  visitUsed: boolean,
+): StoryScene | undefined {
   const ending = dueEndingScene(g, mapId);
   if (ending) return ending;
   const open = g.hall.roomOpen(LAST_ROOM);
@@ -245,15 +274,19 @@ export function dueStoryScene(
   return next?.map === mapId ? next : undefined;
 }
 
-/** The end of a story scene, watched or skipped. */
-export function finishStory(g: GameState, id: string): void {
+/** The end of a story scene, watched or skipped. Returns words for a gift that had no room in the pack. */
+export function finishStory(g: GameState, id: string): string | undefined {
   // A song or tale is only heard: it takes none of the day's one story scene.
-  if (pieceById(id)) return markHeard(g, id);
+  if (pieceById(id)) {
+    markHeard(g, id);
+    return undefined;
+  }
   if (id === SUMMIT_ID) {
     g.sceneDay = g.day.clock.day;
-    return g.summit.finish();
+    g.summit.finish();
+    return undefined;
   }
-  if (scenePlayed(g, id)) return;
+  if (scenePlayed(g, id)) return undefined;
   g.story.played.push(id);
   // Each gives what it gives, watched or skipped.
   if (id === BRIDGE_SCENE) {
@@ -262,9 +295,14 @@ export function finishStory(g: GameState, id: string): void {
   }
   if (id === VISIT_SCENE) giveMark(g);
   // The welcome is not the day's one scene.
-  if (id === ARRIVAL_SCENE) return void delete g.story.arrival;
+  if (id === ARRIVAL_SCENE) {
+    delete g.story.arrival;
+    return undefined;
+  }
+  const words = finishGuide(g, id);
   g.story.day = g.day.clock.day;
   if (id === LAST_SEAT_SCENE) g.story.lastSeatDay = g.day.clock.day;
+  return words;
 }
 
 // ---- The doorstop -----------------------------------------------------------
@@ -306,7 +344,7 @@ export function validateStory(
     ids.add(s.id);
     if (s.room && !HALL_ROOMS.some((r) => r.id === s.room))
       at(`unknown room ${s.room}`);
-    for (const m of validateScene(s.scene, "", () => false, {
+    for (const m of validateScene(s.scene, "", (f) => f in GUIDE_FLAGS, {
       lines: STORY_LINES,
     }))
       at(m);
