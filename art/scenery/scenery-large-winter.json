@@ -41,7 +41,11 @@
     "scenery-winter-reedbed-b",
     "scenery-winter-marsh-alder",
     "scenery-winter-fish-weir",
-    "scenery-winter-frost-counter"
+    "scenery-winter-frost-counter",
+    "scenery-winter-stairs-2-tall",
+    "scenery-winter-stairs-3-tall",
+    "scenery-winter-stairs-brown-2-tall",
+    "scenery-winter-stairs-brown-3-tall"
   ],
   "anchors": {
     "scenery-winter-giant-oak": [56, 127],
@@ -84,6 +88,10 @@
     "scenery-winter-reedbed-b": [56, 127],
     "scenery-winter-marsh-alder": [56, 127],
     "scenery-winter-fish-weir": [56, 127],
-    "scenery-winter-frost-counter": [56, 127]
+    "scenery-winter-frost-counter": [56, 127],
+    "scenery-winter-stairs-2-tall": [56, 127],
+    "scenery-winter-stairs-3-tall": [56, 127],
+    "scenery-winter-stairs-brown-2-tall": [56, 127],
+    "scenery-winter-stairs-brown-3-tall": [56, 127]
   }
 }

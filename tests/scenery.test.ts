@@ -56,6 +56,26 @@ describe("wild scenery table (note 147 A3a)", () => {
         }
   });
 
+  it("fills a way of 2 or 3 tiles with a cliff's stairs, 4 px over on each side (E5)", () => {
+    for (const rock of ["stairs", "stairs-brown"])
+      for (const tiles of [2, 3])
+        for (const [rise, rows] of [
+          ["low", 2],
+          ["short", 3],
+          ["tall", 5],
+        ] as const) {
+          const name = `${rock}-${tiles}-${rise}`;
+          if (!isSceneryName(name)) throw new Error(name);
+          const { size, footprint, flat } = SCENERY_PIECES[name];
+          expect([...size], name).toEqual([tiles * 16 + 8, rows * 16 + 4]);
+          expect([footprint, flat], name).toEqual([null, true]);
+          // The way's first tile is (4, y): the marker is its middle, or left of it.
+          const x = 4 + Math.floor((tiles - 1) / 2);
+          const at = sceneryPlace({ x, y: 9, art: name }, name);
+          expect(at, name).toEqual({ x: 64 + tiles * 8, y: 160 });
+        }
+  });
+
   it("names stand ins that exist in every season they stand in for", () => {
     for (const name of SCENERY_NAMES) {
       const { standIn, seasons } = SCENERY_PIECES[name];
