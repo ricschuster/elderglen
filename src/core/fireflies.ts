@@ -2,12 +2,14 @@ import { hash01 } from "./ambient";
 import type { Season } from "./calendar";
 
 /**
- * Fireflies over the Lake cove (note 147, ruling 9 and M5): small warm lights that drift over the
+ * Fireflies over the Lake cove and in the Secret Woods (note 147, ruling 9, M5 and M6): small warm lights that drift over the
  * banks and the water's edge on warm, dry nights. Look only and pure: no Phaser here, no rule reads it.
  */
 export const FIREFLIES = {
   /** How many a map has. */
-  counts: { cove: 60 } as Readonly<Record<string, number>>,
+  counts: { cove: 60, "secret-woods": 45 } as Readonly<Record<string, number>>,
+  /** Maps where they fly over the whole floor and not by the water alone. */
+  everywhere: ["secret-woods"] as readonly string[],
   seasons: ["spring", "summer", "fall"] as readonly Season[],
   /** The night must be this deep (`nightDepth`, 0 to 1) before the first one glows. */
   depth: 0.35,

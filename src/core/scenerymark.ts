@@ -114,6 +114,17 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "float-lantern-a": 1,
   "float-lantern-b": 1,
   "float-lantern-c": 1,
+  // The Secret Woods (note 147 M6).
+  "glowcaps-lit": 2,
+  "spirit-stone-awake": 3,
+};
+
+/** Pieces whose light is not the usual warm cream, and what it lifts the night to. */
+const SCENERY_COLOURS: Partial<
+  Record<SceneryName, readonly [number, number, number]>
+> = {
+  "glowcaps-lit": [0.55, 0.95, 0.8],
+  "spirit-stone-awake": [1, 0.92, 0.68],
 };
 
 /** The picture a piece shows while the village lamps burn (note 129), if it has one. */
@@ -125,9 +136,22 @@ export function litScenery(name: SceneryName): SceneryName | undefined {
 /** The glows of a map's lit scenery, for the scene to add to `lightLayer`. */
 export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
   return marks.flatMap((m) => {
-    const radius = isSceneryName(m.art) ? SCENERY_LIGHTS[m.art] : undefined;
+    if (!isSceneryName(m.art)) return [];
+    // A piece with a lit picture may be named by either, and gives light as the lit one.
+    const lit = litScenery(m.art);
+    const radius = SCENERY_LIGHTS[m.art] ?? (lit && SCENERY_LIGHTS[lit]);
+    const colour = SCENERY_COLOURS[lit ?? m.art];
     return radius === undefined
       ? []
-      : [{ x: m.x, y: m.y, radius, onlyAtNight: true, soft: true }];
+      : [
+          {
+            x: m.x,
+            y: m.y,
+            radius,
+            onlyAtNight: true,
+            soft: true,
+            ...(colour ? { colour } : {}),
+          },
+        ];
   });
 }

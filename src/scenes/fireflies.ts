@@ -5,6 +5,7 @@ import {
   fireflyAt,
   fireflyCount,
   fireflyGlow,
+  FIREFLIES,
   type Firefly,
 } from "../core/fireflies";
 import type { FarmMap } from "../core/map";
@@ -67,9 +68,10 @@ export class Fireflies {
       [-2, 0, 2].some((dx) =>
         [-2, 0, 2].some((dy) => map.isWater(x + dx, y + dy)),
       );
+    const everywhere = FIREFLIES.everywhere.includes(mapId);
     const isBank = (x: number, y: number) =>
       !map.isBlocked(x, y) || (map.isWater(x, y) && !this.deep(map, x, y))
-        ? wet(x, y)
+        ? everywhere || wet(x, y)
         : false;
     this.flies = fireflies(map.width, map.height, isBank, count).map((fly) => {
       const image = scene.add

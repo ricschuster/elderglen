@@ -54,6 +54,36 @@ export function drawScenery(
   return out;
 }
 
+/** How long a layer that wakes takes to fade in, in ms. */
+export const WAKE_MS = 1200;
+
+/**
+ * Draws the marker layers whose condition holds now and did not when the map was drawn, fading
+ * in over what stood there. `drawn` is what the map has already.
+ */
+export function wakeScenery(
+  scene: Phaser.Scene,
+  json: TiledMapJson,
+  tier: number,
+  holds: ReadonlySet<string>,
+  season: Season,
+  drawn: readonly MapLayerArt[],
+): MapLayerArt[] {
+  const known = new Set(drawn.map((d) => d.layer));
+  const layers = json.layers.filter((l) => !known.has(l));
+  const woken = drawScenery(scene, { ...json, layers }, tier, holds, season);
+  for (const { objects } of woken)
+    for (const o of objects)
+      if ("alpha" in o)
+        scene.tweens.add({
+          targets: o,
+          alpha: { from: 0, to: o.alpha },
+          duration: WAKE_MS,
+          ease: "Sine.easeInOut",
+        });
+  return woken;
+}
+
 /** On a lantern's picture: shows it lit or unlit. */
 const LANTERN_DATA = "sceneryLantern";
 

@@ -84,10 +84,19 @@ const MOUNTAIN_WOODS: readonly (readonly [TreeArt, number])[] = [
   ["birch", 1],
 ];
 
+/** The Secret Woods: old oaks and dark yews, hardly a birch (note 147, ruling 7). */
+const ELDER_WOODS: readonly (readonly [TreeArt, number])[] = [
+  ["oak", 6],
+  ["yew", 3],
+  ["pine", 1],
+  ["birch", 1],
+];
+
 /** A map's own mix of tree kinds, or undefined for the usual one (`WOOD_KIND_WEIGHTS`). */
 export function woodWeightsOf(
   mapId: string,
 ): readonly (readonly [TreeArt, number])[] | undefined {
+  if (mapId === "secret-woods") return ELDER_WOODS;
   return mapId === "mountain" || mapId === "quarry"
     ? MOUNTAIN_WOODS
     : undefined;

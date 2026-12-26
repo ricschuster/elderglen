@@ -78,9 +78,12 @@ export const SOFT_POOL: readonly [number, number, number] = [1, 0.85, 0.7];
  * hard edge, plain to see on snow. This tint makes the pool add only what is missing to
  * `SOFT_POOL`, channel by channel, so that its falloff and its warmth show at any hour.
  */
-export function softPoolTint(night: readonly [number, number, number]): number {
+export function softPoolTint(
+  night: readonly [number, number, number],
+  middle: readonly [number, number, number] = SOFT_POOL,
+): number {
   return night.reduce((out, v, k) => {
-    const part = (SOFT_POOL[k]! - v) / (POOL_WARM[k]! / 255);
+    const part = (middle[k]! - v) / (POOL_WARM[k]! / 255);
     return out * 256 + Math.round(255 * Math.min(1, Math.max(0, part)));
   }, 0);
 }
