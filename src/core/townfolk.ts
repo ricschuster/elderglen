@@ -89,7 +89,9 @@ export function villagersOn(
         x: n.festival.x,
         y: n.festival.y,
         placeholder: false,
-        ...(n.festival.state === "marching" ? { marching: true } : {}),
+        ...(n.festival.state === "marching"
+          ? { marching: true, fx: n.festival.fx, fy: n.festival.fy }
+          : {}),
         ...(n.festival.look ? { look: n.festival.look } : {}),
       });
       continue;

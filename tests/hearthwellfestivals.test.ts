@@ -4,7 +4,15 @@ import hall from "../src/content/maps/hall.json";
 import hearthwell from "../src/content/maps/hearthwell.json";
 import { newGame } from "../src/core/save";
 import { villagersOn } from "../src/core/townfolk";
-import { LAYOUTS } from "../src/core/festivalroutes";
+import {
+  LAYOUTS,
+  PARADE_LINE,
+  PARADE_START,
+  PARADE_TAIL,
+  paradeSteps,
+  type Tile,
+} from "../src/core/festivalroutes";
+import { PARADE_SQUARE } from "../src/core/parade";
 import { isPierTile } from "../src/core/marketpier";
 import type { FarmMap, TiledMapJson } from "../src/core/map";
 import { litScenery, sceneryAt, sceneryGlows } from "../src/core/scenerymark";
@@ -144,13 +152,36 @@ describe("Hearthwell's festivals in their own pictures (note 147 A6c)", () => {
     }
   });
 
-  it("keeps the lanes of the Hat Parade's march free past the bridge", () => {
+  it("walks nobody in the Hat Parade over water, a prop or a wall, to and from the line too", () => {
     const l = LAYOUTS.find((q) => q.key === "hat-parade")!;
-    const plain = maps.get("hearthwell")!;
     const day = maps.getWith("hearthwell", new Set([l.hold!]));
-    for (let x = 48; x <= 64; x++)
-      for (const y of [61, 63])
-        expect(day.isBlocked(x, y), `${x},${y}`).toBe(plain.isBlocked(x, y));
+    const closed = (stand: Tile, index: number): string[] => {
+      const steps = paradeSteps(stand, index, PARADE_START);
+      expect(steps[0]!.p).toEqual(stand);
+      expect(steps.at(-1)!.p).toEqual(stand);
+      return steps.slice(1).flatMap(({ p: [x, y] }, i) => {
+        const [fx, fy] = steps[i]!.p;
+        // One way at a time: a slanted leg would cut over what stands beside it.
+        expect(x === fx || y === fy, `${fx},${fy} to ${x},${y}`).toBe(true);
+        const n = Math.max(Math.abs(x - fx), Math.abs(y - fy));
+        return Array.from({ length: n + 1 }, (_, k) => [
+          fx + Math.sign(x - fx) * k,
+          fy + Math.sign(y - fy) * k,
+        ])
+          .filter(([cx, cy]) => day.isBlocked(cx!, cy!))
+          .map(String);
+      });
+    };
+    PARADE_LINE.forEach((id, i) =>
+      expect(closed(l.spots[id]!, i), id).toEqual([]),
+    );
+    // A player falls in from any tile of the square they can walk to.
+    const { x, y, w, h } = PARADE_SQUARE;
+    const reach = walked(day, [3, 61]);
+    for (let py = y; py < y + h; py++)
+      for (let px = x; px < x + w; px++)
+        if (reach.has(`${px},${py}`))
+          expect(closed([px, py], PARADE_TAIL), `${px},${py}`).toEqual([]);
   });
 
   it("leaves the pier's planks open to fish from", () => {

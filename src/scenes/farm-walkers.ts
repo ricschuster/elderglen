@@ -96,6 +96,9 @@ function frameMinutes(farm: FarmScene, smooth: boolean): number {
   );
 }
 
+/** How fast a marcher closes on their place in the line, per second. */
+const MARCH_EASE = 12;
+
 /** Update each walker's lag from last frame's list: held for a talk, waiting on a blocker, or catching up. */
 function updateLags(farm: FarmScene, dt: number): void {
   const ws = farm.walkers;
@@ -215,8 +218,15 @@ export function syncVillagers(
       continue;
     }
     animate(s, v, dt);
-    if (v.marching && s.box.x !== 0 && s.box.x !== px) {
-      // A marcher glides to the next tile instead of jumping.
+    if (v.marching && smooth && s.box.x !== 0) {
+      // On the line's own path, easing in from where they stood when the clock jumps to two o'clock.
+      const k = Math.min(1, dt * MARCH_EASE);
+      const x = s.box.x + (px - s.box.x) * k;
+      const y = s.box.y + (py - s.box.y) * k;
+      s.box.setPosition(x, y).setDepth(sortDepth(y));
+      s.tag.setPosition(x, y - 13);
+    } else if (v.marching && s.box.x !== 0 && s.box.x !== px) {
+      // A guest's clock steps, so a marcher glides to the next tile instead of jumping.
       const goal = `${px},${py}`;
       if (s.goal === goal) continue;
       const sprite = s;
