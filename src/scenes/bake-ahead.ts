@@ -1,27 +1,50 @@
-import type { MapArtOptions } from "./mapart";
-import { bakeAheadWork } from "./art-terrain";
-import { spend, type Work } from "../core/work";
 import type Phaser from "phaser";
+import { rankWays, type WayOut } from "../core/ways";
+import { WAIT, spend, type Work } from "../core/work";
+import { bakeAheadWork } from "./art-terrain";
+import type { MapArtOptions } from "./mapart";
 
-/** Milliseconds of a frame given to the painting: while the player moves, and at rest or fading out. */
-const MOVING_MS = 4;
-const RESTING_MS = 8;
+/**
+ * Milliseconds of a frame given to the painting, the least and the most: while the player
+ * moves, at rest, and while the screen goes dark. Between the two it takes what the frame
+ * before left over.
+ */
+const SHARE = { moving: [4, 9], resting: [8, 13], dark: [24, 24] } as const;
+export type Pace = keyof typeof SHARE;
+/** What a frame may take in all, of the 16.7 ms there are at 60 a second. */
+const FRAME_MS = 14;
 
-/** A way out of the map on screen: where it leads, and how far off it is now. */
-export interface WayOut {
-  map: string;
-  far: number;
+/** How long the game's last frame worked, without the painting ahead. */
+const frames = new WeakMap<Phaser.Game, { from: number; busy: number }>();
+let painted = 0;
+
+function frameOf(game: Phaser.Game): { from: number; busy: number } {
+  let f = frames.get(game);
+  if (!f) {
+    const made = (f = { from: performance.now(), busy: FRAME_MS });
+    frames.set(game, made);
+    game.events.on("prestep", () => {
+      made.from = performance.now();
+      painted = 0;
+    });
+    game.events.on("postrender", () => {
+      made.busy = performance.now() - made.from - painted;
+    });
+  }
+  return f;
 }
 
 /**
  * Paints the ground of the maps next door while the player is still on this one (note 147 W3),
  * a few milliseconds a frame, so the first visit to a big map is as quick as the later ones.
- * The nearest way out comes first, and work begun for another waits. What is not done when the
- * player leaves is finished behind the fade.
+ * The map the player walks towards comes first; what was begun for another is kept, and goes
+ * on while this one waits for the workers.
  */
 export class BakeAhead {
   /** The work of each map begun from here; undefined once there is no more to do. */
   private works = new Map<string, Work<void> | undefined>();
+  private last: { x: number; y: number } | undefined;
+  private heading = { x: 0, y: 0 };
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -33,20 +56,57 @@ export class BakeAhead {
   /** The scene shows another map now. */
   reset(map: string): void {
     this.works = new Map([[map, undefined]]);
+    this.last = undefined;
+    this.heading = { x: 0, y: 0 };
   }
 
-  step(moving: boolean): void {
-    let next: WayOut | undefined;
-    for (const way of this.ways()) {
-      const over = this.works.has(way.map) && !this.works.get(way.map);
-      if (!over && (!next || way.far < next.far)) next = way;
+  /** One frame's painting. `at` is where the player is, `to` the map being gone to. */
+  step(pace: Pace, at?: { x: number; y: number }, to?: string): void {
+    this.steer(at);
+    const [least, most] = SHARE[pace];
+    const left = FRAME_MS - frameOf(this.scene.game).busy;
+    const from = performance.now();
+    const end = from + Math.min(most, Math.max(least, left));
+    const maps = rankWays(this.ways(), this.heading).map((w) => w.map);
+    if (to) maps.unshift(to);
+    for (const map of new Set(maps)) {
+      if (this.go(map, end) === "more" || performance.now() >= end) break;
     }
-    if (!next) return;
-    const work = this.works.get(next.map);
+    painted = performance.now() - from;
+  }
+
+  /** Whether nothing of a map is left to paint. */
+  ready(map: string): boolean {
+    return this.works.has(map) && !this.works.get(map);
+  }
+
+  private go(map: string, end: number): "done" | "more" | typeof WAIT {
+    if (this.ready(map)) return "done";
+    let work = this.works.get(map);
     if (!work) {
-      const options = this.options(next.map);
-      this.works.set(next.map, options && bakeAheadWork(this.scene, options));
-    } else if (spend(work, moving ? MOVING_MS : RESTING_MS))
-      this.works.set(next.map, undefined);
+      const options = this.options(map);
+      work = options && bakeAheadWork(this.scene, options);
+      this.works.set(map, work);
+      if (!work) return "done";
+      if (performance.now() >= end) return "more";
+    }
+    const state = spend(work, end);
+    if (state === "done") this.works.set(map, undefined);
+    return state;
+  }
+
+  /** The way the player has gone in about the last half second. */
+  private steer(at?: { x: number; y: number }): void {
+    if (at && this.last) {
+      const dx = at.x - this.last.x;
+      const dy = at.y - this.last.y;
+      const d = Math.hypot(dx, dy);
+      // At rest the last way stays the likeliest.
+      if (d > 0.01) {
+        this.heading.x += (dx / d - this.heading.x) * 0.08;
+        this.heading.y += (dy / d - this.heading.y) * 0.08;
+      }
+    }
+    this.last = at && { ...at };
   }
 }

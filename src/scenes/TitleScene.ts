@@ -17,6 +17,8 @@ import {
 import { startGame } from "../core/toolbar";
 import { makeNativePipe } from "../net/nativepipe";
 import { setSession, startHostSession, takeLostNotice } from "../net/session";
+import { warmUp } from "./art-options";
+import type { BakeAhead } from "./bake-ahead";
 import { PROFILE_NAMES } from "./OptionsScene";
 import { browserKv, loadDeviceSettings, useSlot } from "./storage";
 import { STATE_KEY } from "./state";
@@ -36,12 +38,14 @@ const PAGE_SIZE = 5;
  */
 export class TitleScene extends Phaser.Scene {
   private note!: Phaser.GameObjects.Text;
+  private warm?: BakeAhead;
 
   constructor() {
     super("title");
   }
 
   create(data?: { play?: number }): void {
+    this.warm = undefined;
     // Back at the title: leave any game being hosted or joined.
     setSession(undefined);
     if (location.search.includes("new")) {
@@ -104,6 +108,11 @@ export class TitleScene extends Phaser.Scene {
     );
     const resume = slots.find((i) => i.slot === last && i.status === "used");
     const first = resume ?? slots.find((i) => i.status === "used");
+    // The maps the game goes on at are painted while the player reads (note 147 W3).
+    this.warm = warmUp(
+      this,
+      first?.status === "used" ? first.game : startGame(),
+    );
     const kb = this.input.keyboard;
     kb?.on("keydown-ENTER", () => {
       if (first?.status === "used") this.play(first.slot, first.game);
@@ -120,6 +129,10 @@ export class TitleScene extends Phaser.Scene {
         TEXT.small,
       )
       .setOrigin(0.5);
+  }
+
+  update(): void {
+    this.warm?.step("resting");
   }
 
   /** One slot: what it holds, with Continue and Restart, or New game when empty. */

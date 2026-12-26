@@ -5,12 +5,8 @@ import { feastGive, lanternOn } from "../core/feastexchange";
 import { playFeastReveal } from "./farm-feast-reveal";
 import {
   BARN_BUILT,
-  BARN_MAP,
   stableHome,
-  barnVisibleTier,
   COOP_BUILT,
-  COOP_MAP,
-  coopVisibleTier,
   gateAt,
   gateLine,
   passAnimalTime,
@@ -151,7 +147,7 @@ import { MIXED_SEED } from "../core/weeds";
 import { reasonText } from "../core/tools";
 
 import { mapFiles, maps } from "../content/maps";
-import { START, baseMapId, pairGap, safeSpawn } from "../core/maps";
+import { START, baseMapId, safeSpawn } from "../core/maps";
 import {
   hatCell,
   PLAYER_BODY_KEY,
@@ -199,11 +195,19 @@ import {
   interiorDrawn,
   outsideColour,
 } from "./art-interiors";
-import { drawMapArt, type MapArtOptions, type MapLayerArt } from "./mapart";
+import { drawMapArt, type MapLayerArt } from "./mapart";
 import { drawScenery, lightScenery, wakeScenery, WAKE_MS } from "./art-scenery";
 import { sceneryAt, sceneryGlows, type SceneryMark } from "../core/scenerymark";
 import { houseGlows } from "../core/villagelights";
 import { HEDGE_NIGHT, isHedgeMap } from "../core/hedgemaze";
+import {
+  aheadOptions,
+  artOptions,
+  buildingTier,
+  drawnHolds,
+  houseHoldsHere,
+  waysOut,
+} from "./art-options";
 import { BakeAhead } from "./bake-ahead";
 import { MAP_PASSES } from "./map-passes";
 import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
@@ -217,8 +221,6 @@ import {
   bedPromptAt,
   type BedPiece,
   cabinOfHome,
-  homeHoldsOf,
-  homeVisibleTier,
   ownWakeStand,
 } from "../core/homes";
 import { farmMapOf, isFarmMap, resolveMapId } from "../core/farmtypes";
@@ -243,7 +245,6 @@ import {
   layerShows,
   type Exit,
   type TiledLayer,
-  type TiledMapJson,
 } from "../core/map";
 import {
   composeShell,
@@ -378,7 +379,7 @@ import { hatById } from "../core/hats";
 import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { greenhouseHolds } from "../core/greenhouse";
-import { houseHolds, houseSpouse, isHouseMap } from "../core/house";
+import { isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
 import { placedChestTip } from "../core/itemtip";
 import {
@@ -553,6 +554,8 @@ const WHEEL_STEP = 100;
 
 /** Fade time when the player walks through an exit, in milliseconds. */
 const FADE_MS = 200;
+/** How long the dark screen waits for the next map's ground, in milliseconds. */
+const DARK_MS = 3000;
 /** The fades around a night in bed (note 134). */
 const SLEEP_FADE_MS = 450;
 const WAKE_FADE_MS = 600;
@@ -933,8 +936,8 @@ export class FarmScene extends Phaser.Scene {
       : mapFiles[baseMapId(id)]!;
     // The house is one map that grows: only the layers at or below the house
     // tier are read and drawn, and the rest is black void.
-    this.tier = this.buildingTier(id);
-    const holds = this.drawnHolds(id);
+    this.tier = buildingTier(this.state, id);
+    const holds = drawnHolds(this.state, id);
     this.map = mineLayout
       ? FarmMap.fromTiled(json)
       : maps.getWith(id, holds, this.tier);
@@ -961,11 +964,12 @@ export class FarmScene extends Phaser.Scene {
     const world: Phaser.GameObjects.GameObject[] = [];
     const painted = drawMapArt(
       this,
-      this.artOptions(id, json, holds),
+      artOptions(this.state, id, json, holds),
       MAP_PASSES,
     );
     this.builtBridge = bridgeState(this.state);
     this.bakeAhead.reset(id);
+    this.goingTo = undefined;
     // After the ground is painted: the shadows take its tint.
     this.scenery = drawScenery(
       this,
@@ -1493,7 +1497,7 @@ export class FarmScene extends Phaser.Scene {
         return this.travel("farm", "from_house");
       // A new house tier (the carpenter finished, or the debug menu) means
       // more rooms to draw: reload the house at its door.
-      if (this.tier !== this.buildingTier(this.mapId)) {
+      if (this.tier !== buildingTier(this.state, this.mapId)) {
         this.woke = undefined;
         const data: SceneData = { map: this.mapId, entry: "door" };
         this.reloading = true;
@@ -1583,7 +1587,10 @@ export class FarmScene extends Phaser.Scene {
   update(time: number, delta: number): void {
     paintPlayer(this, this.state); // worn clothes may change under any screen
     updateLoops(this, time);
-    this.bakeAhead.step(this.walkMs > 0 && !this.leaving);
+    const pace = this.leaving ? "dark" : this.walkMs > 0 ? "moving" : "resting";
+    this.bakeAhead.step(pace, this.pos, this.goingTo?.map);
+    // The screen is dark: nothing moves until the next map is painted.
+    if (this.goingTo?.dark) return this.arrive();
     updateChestLids(this, performance.now());
     this.clampLabels();
     this.fadeLabels(delta);
@@ -1920,13 +1927,6 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** The tier layers a growing building map shows: the house rooms or the coop size built so far. */
-  private buildingTier(id: string): number {
-    if (isHouseMap(id)) return homeVisibleTier(this.state, id);
-    if (id === COOP_MAP) return coopVisibleTier(this.state.animals.tier);
-    if (id === BARN_MAP) return barnVisibleTier(this.state.animals.barnTier);
-    return 0;
-  }
-
   /**
    * True if the farmer cannot stand on the tile: a wall, tree, rock, machine or
    * a horse left standing there (never one that is ridden or at the stable).
@@ -2718,6 +2718,9 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** Fade out and restart the scene on another map. */
+  /** The map being left for, and since when the screen has been dark. */
+  private goingTo?: { map: string; data: SceneData; dark?: number };
+
   travel(map: string, entry: string, at?: { x: number; y: number }): void {
     if (this.leaving) return;
     this.leaving = true;
@@ -2737,10 +2740,20 @@ export class FarmScene extends Phaser.Scene {
       this.saveResume();
     }
     const data: SceneData = { map, entry, ...at };
+    this.goingTo = { map: resolveMapId(map, this.state.farmType), data };
     this.cameras.main.fadeOut(FADE_MS);
-    this.cameras.main.once("camerafadeoutcomplete", () =>
-      this.scene.restart(data),
-    );
+    this.cameras.main.once("camerafadeoutcomplete", () => {
+      if (this.goingTo) this.goingTo.dark = performance.now();
+    });
+  }
+
+  /** Goes on to the next map once its ground is there, or after `DARK_MS` all the same. */
+  private arrive(): void {
+    const { map, data, dark } = this.goingTo!;
+    const late = performance.now() - dark! > DARK_MS;
+    if (!late && !this.bakeAhead.ready(map)) return;
+    this.goingTo = undefined;
+    this.scene.restart(data);
   }
 
   /** The tile the horse stands on here, when it is not being ridden. */
@@ -4099,75 +4112,15 @@ export class FarmScene extends Phaser.Scene {
       this.tell("Could not save. Export from Options to keep your game.");
   }
 
-  /**
-   * The house conditions on a map: the farmhouse's own, or for a guest's cabin its owner's tier and renovations
-   * (note 110). On any other map the farmhouse's, as before (they only matter on a house map).
-   */
-  /** The holds a map is drawn and walked by on the day it is entered. */
-  private drawnHolds(id: string): Set<string> {
-    const day = this.state.day.clock.day;
-    const holds = holdsOf(this.state);
-    // The house's spouse, renovation and corner stair layers bake into the map
-    // (collision too), so its holds must be here and not only in `refreshHolds`.
-    // A renovation is ordered at the carpenter's, so the house is rebuilt on entry.
-    for (const h of this.houseHoldsHere(id)) holds.add(h);
-    // A festival day shows its layout on the map (note 82).
-    for (const h of festivalHolds(day, hallRestored(this.state.hall)))
-      holds.add(h);
-    // The Winter Night Market's stalls stand all three days (note 14).
-    for (const h of marketHolds(day)) holds.add(h);
-    return holds;
-  }
-
-  /** What the map painter is told of a map as it is now. */
-  private artOptions(
-    id: string,
-    json: TiledMapJson,
-    holds: ReadonlySet<string>,
-  ): MapArtOptions {
-    const day = this.state.day.clock.day;
-    return {
-      mapId: id,
-      json,
-      layers: layersAtTier(json, this.buildingTier(id), holds).filter(
-        (layer) => layer.type === "tilelayer" && layer.visible !== false,
-      ),
-      // Every map under the sky has an `objects` layer; interiors and caves do not.
-      outdoors: json.layers.some((layer) => layer.name === "objects"),
-      floor: mineFloorOf(id),
-      season: dateOf(day).season,
-      houseTier: this.state.houseTier,
-      hallRestored: hallRestored(this.state.hall),
-      bridge: bridgeState(this.state),
-    };
-  }
-
   /** The ground of the maps next door, painted before the player goes there (note 147 W3). */
   private readonly bakeAhead = new BakeAhead(
     this,
     () => {
       const { x, y } = tileOf(this.pos, PLAYER, this.map.tileSize);
-      return this.map.exits.map((e) => ({
-        map: resolveMapId(e.map, this.state.farmType),
-        far: pairGap({ x, y }, e),
-      }));
+      return waysOut(this.map, this.mapId, this.state.farmType, { x, y });
     },
-    (id) => {
-      const json = mapFiles[baseMapId(id)];
-      const options = json && this.artOptions(id, json, this.drawnHolds(id));
-      return options?.outdoors ? options : undefined;
-    },
+    (id) => aheadOptions(this.state, id),
   );
-
-  private houseHoldsHere(id: string): string[] {
-    if (id.startsWith("house@"))
-      return homeHoldsOf(this.state, id, houseSpouse(this.state));
-    return houseHolds(
-      this.state.houseTier,
-      houseSpouse(this.state),
-      this.state.houseRenos,
-    );
-  }
 
   /** The conditions that open doors. Rebuilt after sleeping, when a building may have landed overnight. */
   private refreshHolds(): void {
@@ -4175,7 +4128,7 @@ export class FarmScene extends Phaser.Scene {
     if (minesOpen(this.state.day.clock.day)) this.holds.add("mines-open");
     if (this.state.animals.coopBuilt) this.holds.add(COOP_BUILT);
     if (this.state.animals.barnBuilt) this.holds.add(BARN_BUILT);
-    for (const h of this.houseHoldsHere(this.mapId)) this.holds.add(h);
+    for (const h of houseHoldsHere(this.state, this.mapId)) this.holds.add(h);
     for (const h of greenhouseHolds(this.state)) this.holds.add(h);
     for (const h of festivalHolds(
       this.state.day.clock.day,
@@ -4662,7 +4615,7 @@ export class FarmScene extends Phaser.Scene {
     const json = mapFiles[baseMapId(this.mapId)];
     if (!json) return;
     const ts = this.map.tileSize;
-    const holds = new Set(this.houseHoldsHere(this.mapId));
+    const holds = new Set(houseHoldsHere(this.state, this.mapId));
     let shell: Shell | null | undefined;
     // One canvas of the drawn coverings for the whole map, an image over the ground.
     let canvas: Phaser.Textures.CanvasTexture | undefined;

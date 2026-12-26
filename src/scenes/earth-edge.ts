@@ -1,9 +1,5 @@
 import { variantHash } from "../core/dualgrid";
-import {
-  groundShapeWork,
-  type GroundKind,
-  type GroundShape,
-} from "../core/groundshape";
+import { type GroundShape } from "../core/groundshape";
 import { type Work } from "../core/work";
 
 /** A box of map cells, its last ones included. */
@@ -39,14 +35,13 @@ export function* paintEarthEdgesWork(
   width: number,
   height: number,
   ts: number,
-  kind: (x: number, y: number) => GroundKind,
-  seed: number,
+  outline: Work<GroundShape>,
   layers: { earth: DrawFull; earthLip: DrawFull; grass: DrawFull },
   tuft?: TuftOn,
   at: { ox: number; oy: number } = { ox: 0, oy: 0 },
   block = Math.max(width, height),
 ): Work<void> {
-  const shape = yield* groundShapeWork(width, height, ts, kind, seed);
+  const shape = yield* outline;
   // Only the boxes round the band are read and painted, one a block.
   const boxes = new Map<number, TileBox>();
   const across = Math.ceil(width / block);

@@ -6,17 +6,13 @@ import {
   hasGlimpseArt,
   snowCoversGround,
 } from "../core/artseason";
-import { finish, type Work } from "../core/work";
-import { DRIFT_HSV, hsvToRgb, snowDriftsWork } from "../core/drifts";
-import {
-  FLOOR_ALPHA,
-  woodPixels,
-  WOODS_FLOOR,
-  woodsFloorWork,
-  type FloorTree,
-} from "../core/woodsfloor";
+import { askBytes, cellBytes, type AwayJobs } from "../core/awayjobs";
+import { WAIT, finish, type Work } from "../core/work";
+import { askAway, away, dropAway } from "./away";
+import { DRIFT_HSV, hsvToRgb } from "../core/drifts";
+import { FLOOR_ALPHA, WOODS_FLOOR, type FloorTree } from "../core/woodsfloor";
 import { pickVariant, placeGround, type PlacedPiece } from "../core/dualgrid";
-import { type PondShape, pondShapesWork } from "../core/pondshape";
+import type { PondShape } from "../core/pondshape";
 import {
   type Coast,
   type DrawLayer,
@@ -53,7 +49,7 @@ import {
   trackPixel,
   trackRimWork,
 } from "../core/wintertrack";
-import { EARTH, GRASS, type GroundKind, OTHER } from "../core/groundshape";
+import { EARTH, GRASS, OTHER } from "../core/groundshape";
 import { BARE, NO_ROAD, onRoad, ROAD, type RoadCell } from "../core/wildroad";
 import {
   ICE_BODY,
@@ -100,7 +96,6 @@ import {
 } from "../core/ambient";
 import {
   GRASS_DECOR_STAMPS,
-  grassZonesWork,
   type PlacedDecor,
   ZONE_NONE,
   ZONE_SHADE,
@@ -113,8 +108,6 @@ import {
   meadowPatches,
   meadowTuftsWork,
   tuftLift,
-  meadowZonesWork,
-  softenSunlitWork,
   ZONE_MEADOW,
   type MeadowMap,
 } from "../core/meadows";
@@ -238,13 +231,17 @@ export function* bakeAheadWork(
 /** Goes on with a map's bake, begun here or by an earlier call, until it is whole. */
 function* bakeWork(env: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
   bake.work ??= paintBake(env, plan, bake);
+  let now: boolean | void = false;
   while (!bake.done) {
-    if (!bake.work || bake.work.next().done) {
+    const step: IteratorResult<void | typeof WAIT, void> | undefined =
+      bake.work?.next(now);
+    if (!step || step.done) {
       bake.done = true;
       bake.work = undefined;
+      dropAway(bake);
       trimBakes();
     }
-    yield;
+    now = yield step?.done ? undefined : (step?.value ?? undefined);
   }
 }
 
@@ -255,6 +252,8 @@ function* paintBake(at: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
   bakes.set(scene, bake);
   const ctx = blank(width * ts, height * ts);
   const env = { ...at, scene, ctx };
+  // With time to spare, the workers have all they can do from the start.
+  if ((yield) !== true) yield* askAhead(env, plan, bake);
   yield* paintGroundPixels(env, plan);
   yield* shadeMapFloorWork(env);
   bake.ground = ctx.canvas;
@@ -267,6 +266,25 @@ function* paintBake(at: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
   if (!margin || !hasWoodsArt(env.mapId) || !hasWoodPictures(woods)) return;
   const floor = yield* floorFieldWork(woods);
   if (floor) yield* paintStripsWork(woods, floor, margin, bake);
+}
+
+/** Hands the workers the sums of a bake that only its painting later on will ask for. */
+function* askAhead(env: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
+  const wild = isWildGround(env.mapId);
+  const wet = wild ? wildWet(env) : undefined;
+  if (env.season === "winter")
+    askAway(bake, "drifts", driftJob(env, plan.isGrass));
+  yield;
+  askAway(bake, "ponds", wet ? wet.job : pondJob(env, plan.isWater));
+  yield;
+  if (hasZoneArt(env))
+    askAway(
+      bake,
+      "tones",
+      toneJob(env, plan.isGrass, yield* meadowsOfWork(env, plan.isGrass)),
+    );
+  yield;
+  yield* floorPartsWork(env, true);
 }
 
 /** A blank canvas that is read back often. */
@@ -821,11 +839,6 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
   const { width, height, ts } = env;
   const { sheets, pieces, waterPieces, snow, wild } = plan;
   const { isGrass, isGround, isWater } = plan;
-  const wet =
-    wild && waterPieces.water.has("full")
-      ? yield* wildWaterWork(env, isGround, sheets, pieces, waterPieces)
-      : undefined;
-  if (wet) waters.set(env.scene, wet);
   const kind = earthKindOf(env.mapId);
   const own = sheets.earth === glimpseKey(EARTH_SHEETS[kind].earth, env.season);
   // A path over open sand is trodden sand, not a path laid on it (note 147 E4).
@@ -850,7 +863,17 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
       ? yield* wildEarthWork(env, plan, isTrodden)
       : undefined;
   if (roads) earths.set(env.scene, roads);
-  yield;
+  const field = (x: number, y: number) =>
+    isGrass(x, y) ? GRASS : isEarth(x, y) ? EARTH : OTHER;
+  const hearthJob = () => ({
+    width,
+    height,
+    ts,
+    kinds: cellBytes(width, height, field),
+    seed: seedOf(env.mapId + ":earth"),
+  });
+  if ((yield) !== true && !roads && !snow)
+    askAway(ownerOf(env), "earth", hearthJob);
   const allEarth = placeGround(
     width,
     height,
@@ -876,9 +899,9 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
   // outline is laid over the finished ground below.
   const edgeKey = glimpseSheets(WATER_SHEETS, env.season).water + "edge-bottom";
   const outlined = water !== undefined && waterPieces.water.has("edge-bottom");
-  const shapes =
-    outlined && !wild ? yield* pondShapesWork(width, height, ts, isWater) : [];
-  const smooth = shapes.length > 0 || (outlined && wild);
+  const ponds =
+    outlined && !wild && cellBytes(width, height, isWater).includes(1);
+  const smooth = ponds || (outlined && wild);
 
   const draw = function* (
     ctx: CanvasRenderingContext2D,
@@ -968,8 +991,7 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
       width,
       height,
       ts,
-      (x, y) => (isGrass(x, y) ? GRASS : isEarth(x, y) ? EARTH : OTHER),
-      seedOf(env.mapId + ":earth"),
+      away(ownerOf(env), "earth", hearthJob),
       {
         earth: some(allEarth, sheets.earth),
         earthLip: some(allEarth, sheets.earthLip, pieces.earthLip),
@@ -991,6 +1013,12 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
       commonColours(env, sheets.earth + "full", 3).map(rgbOf),
       seedOf(env.mapId + ":trodden"),
     );
+  const wet =
+    wild && waterPieces.water.has("full")
+      ? yield* wildWaterWork(env, isGround, sheets, pieces, waterPieces)
+      : undefined;
+  if (wet) waters.set(env.scene, wet);
+  const shapes = ponds ? yield* pondShapesAway(env, pondJob(env, isWater)) : [];
   if (smooth && wild) {
     yield* wet!.paint(env.ctx, 0, 0);
   } else if (smooth) {
@@ -1223,6 +1251,14 @@ function* wildEarthWork(
         : OTHER;
     if (bare) road[i] = id === TILE.path && !isTrodden(c.x, c.y) ? ROAD : BARE;
   }
+  const earthJob = () => ({
+    width: gw,
+    height: gh,
+    ts,
+    kinds: kinds.slice(),
+    seed: seedOf(env.mapId + ":earth"),
+  });
+  if ((yield) !== true) askAway(ownerOf(env), "earth", earthJob);
   const roadCell = (x: number, y: number) => {
     const gx = x + m.left;
     const gy = y + m.top;
@@ -1319,8 +1355,7 @@ function* wildEarthWork(
       gw,
       gh,
       ts,
-      (x, y) => kinds[y * gw + x] as GroundKind,
-      seedOf(env.mapId + ":earth"),
+      away(ownerOf(env), "earth", earthJob),
       { earth: grown(bare), earthLip: grown(lip), grass: grown(lawn) },
       tuft &&
         ((side, x, y, tx, ty) =>
@@ -1499,21 +1534,8 @@ function deckWater(
   return (x, y) => map !== undefined && waterLookAt(map, x, y) === "sea";
 }
 
-/**
- * The water of a wild map (note 147 E1), worked out on the map grown by its margin so a
- * river or the sea runs off the map's edge with no bank across it. A lake and a river get
- * the ponds' outline and, in winter, their ice; the sea and the tiles beside it get open
- * water with no bank, then the shore and its surf (`paintShore`). The river's water and the sea's are
- * one outline, so nothing is drawn between them. A lake frozen today (`lakeice.ts`) keeps
- * its outline, with the painted ice over all of it.
- */
-function* wildWaterWork(
-  env: MapArtEnv,
-  isGround: (x: number, y: number) => boolean,
-  sheets: Record<GroundSheet, string>,
-  pieces: Record<GroundSheet, Set<string>>,
-  waterPieces: Record<keyof typeof WATER_SHEETS, Set<string>>,
-): Work<WildWater> {
+/** Which cells of a wild map, grown by its margin, are water, those under a deck too. */
+function wildWet(env: MapArtEnv) {
   const { width, height, ts } = env;
   const m = marginOf(env) ?? { left: 0, right: 0, top: 0, bottom: 0 };
   const gw = width + m.left + m.right;
@@ -1529,22 +1551,72 @@ function* wildWaterWork(
       }
     return out;
   };
+  const isPath = (x: number, y: number) => env.tile(x, y) === TILE.path;
+  // The sea runs on under a pier; its cells are put back as they were.
+  const isWet = deckWater(map, env);
+  const deck = cells((x, y) => isDeck(x, y, isPath, isWet));
+  const wet = cells((x, y) => env.tile(x, y) === TILE.water).map(
+    (v, i) => v || deck[i]!,
+  );
+  const job = () => ({
+    width: gw,
+    height: gh,
+    ts,
+    wet: Uint8Array.from(wet, Number),
+  });
+  return { m, gw, gh, map, cells, isPath, isWet, deck, wet, job };
+}
+
+const pondJob =
+  (env: MapArtEnv, isWater: (x: number, y: number) => boolean) => () => ({
+    width: env.width,
+    height: env.height,
+    ts: env.ts,
+    wet: cellBytes(env.width, env.height, isWater),
+  });
+
+/** `pondShapes`, from a worker when there is time. */
+function* pondShapesAway(
+  env: MapArtEnv,
+  job: () => AwayJobs["ponds"],
+): Work<PondShape[]> {
+  const ponds = yield* away(ownerOf(env), "ponds", job);
+  const { width } = job();
+  return ponds.map(({ own, ...shape }) => ({
+    ...shape,
+    owns: askBytes(own, width),
+  }));
+}
+
+/** Whose work a painter's is for the workers: the map's bake. */
+const ownerOf = (env: MapArtEnv): object => bakes.get(env.scene) ?? env;
+
+/**
+ * The water of a wild map (note 147 E1), worked out on the map grown by its margin so a
+ * river or the sea runs off the map's edge with no bank across it. A lake and a river get
+ * the ponds' outline and, in winter, their ice; the sea and the tiles beside it get open
+ * water with no bank, then the shore and its surf (`paintShore`). The river's water and the sea's are
+ * one outline, so nothing is drawn between them. A lake frozen today (`lakeice.ts`) keeps
+ * its outline, with the painted ice over all of it.
+ */
+function* wildWaterWork(
+  env: MapArtEnv,
+  isGround: (x: number, y: number) => boolean,
+  sheets: Record<GroundSheet, string>,
+  pieces: Record<GroundSheet, Set<string>>,
+  waterPieces: Record<keyof typeof WATER_SHEETS, Set<string>>,
+): Work<WildWater> {
+  const { ts } = env;
+  const { m, gw, gh, map, cells, isPath, isWet, deck, wet, job } = wildWet(env);
   const near = (flags: readonly boolean[], x: number, y: number) => {
     for (let ny = Math.max(0, y - 1); ny <= Math.min(gh - 1, y + 1); ny++)
       for (let nx = Math.max(0, x - 1); nx <= Math.min(gw - 1, x + 1); nx++)
         if (flags[ny * gw + nx]) return true;
     return false;
   };
-  const isPath = (x: number, y: number) => env.tile(x, y) === TILE.path;
   const isSea = (x: number, y: number) => waterLookAt(map, x, y) === "sea";
-  // The sea runs on under a pier; its cells are put back as they were.
-  const isWet = deckWater(map, env);
-  const deck = cells((x, y) => isDeck(x, y, isPath, isWet));
   // Where the pictures are placed they are the planks; else the bare strip is all there is.
   const planked = map.scenery.length > 0;
-  const wet = cells((x, y) => env.tile(x, y) === TILE.water).map(
-    (v, i) => v || deck[i]!,
-  );
   const nearestSea = (x: number, y: number) =>
     [1, 2, 3, 4].some(
       (k) =>
@@ -1611,12 +1683,7 @@ function* wildWaterWork(
         c.drawImage(pieceSource(env, prefix + p.name), x, y);
       }
     };
-  const shapes = (yield* pondShapesWork(
-    gw,
-    gh,
-    ts,
-    (x, y) => wet[y * gw + x]!,
-  )).map((s): PondShape => ({
+  const shapes = (yield* pondShapesAway(env, job)).map((s): PondShape => ({
     ...s,
     x0: s.x0 - m.left * ts,
     y0: s.y0 - m.top * ts,
@@ -1834,6 +1901,31 @@ function commonColours(env: MapArtEnv, key: string, n: number): string[] {
     .map(([c]) => "#" + c.toString(16).padStart(6, "0"));
 }
 
+const hasZoneArt = (env: MapArtEnv): boolean =>
+  glimpseKeys(ZONE_KEYS, env.season).every((k) => env.scene.textures.exists(k));
+
+const toneJob =
+  (
+    env: MapArtEnv,
+    isGrass: (x: number, y: number) => boolean,
+    { meadow, density }: Meadows,
+  ) =>
+  () => {
+    const { width, height, mapId } = env;
+    const toned = env.scene.textures.exists(
+      glimpseKey(MEADOW_TONE_KEY, env.season),
+    );
+    return {
+      width,
+      height,
+      mapId,
+      grass: cellBytes(width, height, isGrass),
+      meadow: toned
+        ? { grass: cellBytes(width, height, meadow.grass), density }
+        : undefined,
+    };
+  };
+
 /** "#rrggbb" as its three numbers. */
 function rgbOf(hex: string): [number, number, number] {
   const n = parseInt(hex.slice(1), 16);
@@ -1847,8 +1939,8 @@ function* grassTonerWork(
   const { width, height, ts } = env;
   const textures = env.scene.textures;
   let toner: GrassToner | undefined;
-  const { meadow, density } = yield* meadowsOfWork(env, isGrass);
-  if (glimpseKeys(ZONE_KEYS, env.season).every((k) => textures.exists(k))) {
+  const made = yield* meadowsOfWork(env, isGrass);
+  if (hasZoneArt(env)) {
     const [base, shade, sunlit] = glimpseKeys(ZONE_KEYS, env.season).map((k) =>
       texturePixels(env, k),
     );
@@ -1876,17 +1968,9 @@ function* grassTonerWork(
       lutRows[s * 3 + 2] = tone ? rgb(tone) : rgb(base!);
     }
     const bake = bakes.get(env.scene);
-    let zones =
+    const zones =
       bake?.zones ??
-      (yield* softenSunlitWork(
-        yield* grassZonesWork(width, height, isGrass, env.mapId),
-        width,
-        height,
-        isGrass,
-        env.mapId,
-      ));
-    if (tone && !bake?.zones)
-      zones = yield* meadowZonesWork(zones, meadow, density, env.mapId);
+      (yield* away(ownerOf(env), "tones", toneJob(env, isGrass, made)));
     if (bake && isFarmMap(env.mapId)) bake.zones = zones;
     const mapW = width * ts;
     const mapH = height * ts;
@@ -2210,6 +2294,37 @@ function paintLitter(
   }
 }
 
+/** Where snow lies, and where a drift may be drawn. */
+const driftJob =
+  (env: MapArtEnv, isGrass: (x: number, y: number) => boolean) => () => {
+    const objects = env.json.layers.find((l) => l.name === "objects");
+    const track = snowCovers(env) ? farmTrack(env) : undefined;
+    const snowTile = (x: number, y: number) =>
+      isGrass(x, y) ||
+      (track !== undefined && env.tile(x, y) === TILE.earth && !track(x, y));
+    // A wild map's lone trees stand in the drifts, as the farm's own trees do.
+    const wood =
+      isWildGround(env.mapId) && hasWoodsArt(env.mapId)
+        ? woodCells(env)
+        : undefined;
+    const lone = (x: number, y: number) =>
+      wood !== undefined &&
+      env.tile(x, y, objects) === TILE.tree &&
+      !wood(x, y);
+    const { width, height, season, mapId } = env;
+    const ground = (x: number, y: number) =>
+      snowTile(x, y) &&
+      (!objects || env.tile(x, y, objects) === 0 || lone(x, y));
+    return {
+      width,
+      height,
+      season,
+      mapId,
+      snow: cellBytes(width, height, snowTile),
+      ground: cellBytes(width, height, ground),
+    };
+  };
+
 /**
  * Winter snow drifts (note 120 package 32), baked into the ground over the snow base, under
  * the trees and objects: raised white fields with a wavy blue rim (`snowDrifts`). Off the
@@ -2220,30 +2335,7 @@ function* paintDriftsWork(
   isGrass: (x: number, y: number) => boolean,
 ): Work<void> {
   if (env.season !== "winter") return;
-  const objects = env.json.layers.find((l) => l.name === "objects");
-  const track = snowCovers(env) ? farmTrack(env) : undefined;
-  const snowTile = (x: number, y: number) =>
-    isGrass(x, y) ||
-    (track !== undefined && env.tile(x, y) === TILE.earth && !track(x, y));
-  // A wild map's lone trees stand in the drifts, as the farm's own trees do.
-  const wood =
-    isWildGround(env.mapId) && hasWoodsArt(env.mapId)
-      ? woodCells(env)
-      : undefined;
-  const lone = (x: number, y: number) =>
-    wood !== undefined && env.tile(x, y, objects) === TILE.tree && !wood(x, y);
-  const codes = yield* snowDriftsWork(
-    {
-      width: env.width,
-      height: env.height,
-      snow: snowTile,
-      ground: (x, y) =>
-        snowTile(x, y) &&
-        (!objects || env.tile(x, y, objects) === 0 || lone(x, y)),
-    },
-    env.season,
-    env.mapId,
-  );
+  const codes = yield* away(ownerOf(env), "drifts", driftJob(env, isGrass));
   const w = env.width * env.ts;
   const h = env.height * env.ts;
   if (env.ts !== 16) return;
@@ -2737,6 +2829,14 @@ const floors = new WeakMap<Phaser.Scene, FloorField>();
  * `objects` layer, so the ground layer's pass and the woods' pass get the same floor.
  */
 function* floorFieldWork(env: MapArtEnv): Work<FloorField | undefined> {
+  return yield* floorPartsWork(env, false);
+}
+
+/** `floorFieldWork`, or with `ask` only the asking of the workers for it. */
+function* floorPartsWork(
+  env: MapArtEnv,
+  ask: boolean,
+): Work<FloorField | undefined> {
   const bake = bakes.get(env.scene);
   const made = floors.get(env.scene) ?? bake?.floor;
   if (made) return made;
@@ -2758,7 +2858,8 @@ function* floorFieldWork(env: MapArtEnv): Work<FloorField | undefined> {
     weights,
   ).filter((t) => !openGap(env, t.x, t.y));
   if (mapTrees.length === 0) return undefined;
-  const floor = yield* woodsFloorFieldWork(env, isWood, mapTrees);
+  const floor = yield* woodsFloorFieldWork(env, isWood, mapTrees, ask);
+  if (!floor) return undefined;
   floors.set(env.scene, floor);
   if (bake) bake.floor = floor;
   return floor;
@@ -2798,7 +2899,8 @@ function* woodsFloorFieldWork(
   env: MapArtEnv,
   isWood: (x: number, y: number) => boolean,
   mapTrees: WoodTree[],
-): Work<FloorField> {
+  ask: boolean,
+): Work<FloorField | undefined> {
   const m = WOOD_MARGIN;
   const { ts, width, height } = env;
   const objects = hasWildWoods(env.mapId) ? layerOf(env, "objects") : undefined;
@@ -2814,7 +2916,7 @@ function* woodsFloorFieldWork(
   const gw = width + m.left + m.right;
   const gh = height + m.top + m.bottom;
   yield;
-  const mask = woodPixels(gw, gh, ts, (gx, gy) => {
+  const wood = cellBytes(gw, gh, (gx, gy) => {
     const x = gx - m.left;
     const y = gy - m.top;
     if (x >= 0 && y >= 0 && x < width && y < height) return isWood(x, y);
@@ -2842,26 +2944,20 @@ function* woodsFloorFieldWork(
   );
   yield;
   const clumps = fieldClumps(env, ox, oy);
-  const seed = seedOf(env.mapId + ":woods");
-  const field = yield* woodsFloorWork(
-    gw * ts,
-    gh * ts,
-    mask,
+  const job = () => ({
+    width: gw,
+    height: gh,
+    ts,
+    wood,
     trees,
-    seed,
+    seed: seedOf(env.mapId + ":woods"),
     clumps,
-  );
-  yield;
-  const steps = new Uint8Array(field.length);
-  const cells = new Uint8Array(gw * gh);
-  for (let i = 0, y = 0; y < gh * ts; y++) {
-    if ((y & 15) === 0) yield;
-    for (let x = 0; x < gw * ts; x++, i++) {
-      if (field[i] === 0) continue;
-      steps[i] = Math.round(field[i]! * WOODS_FLOOR.steps);
-      cells[Math.floor(y / ts) * gw + Math.floor(x / ts)] = 1;
-    }
+  });
+  if (ask) {
+    askAway(ownerOf(env), "floor", job);
+    return undefined;
   }
+  const { steps, cells } = yield* away(ownerOf(env), "floor", job);
   return { steps, cells, w: gw * ts, h: gh * ts, ox, oy };
 }
 
