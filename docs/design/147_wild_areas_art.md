@@ -609,6 +609,19 @@ Every choice here is Claude's; the owner has not seen it yet. Lots, streets, squ
 - **Inn:** `inn-fall.png` turns the turf roof as its neighbours' do. No note said the green was meant.
 - **Closed tiles and old saves:** `layoutRev` 2. A player or a parked horse left on a tile that is closed now moves to the nearest open one.
 - **Record:** `scripts/maps/reshape-hearthwell.mjs`. **Review images:** `art-source/build/review/wild/w2-*.png`.
+- **Second round, 2026-12-26 (W2b, after an independent review; Claude's decisions):**
+  - *Homes on the wild maps:* the Forest's farmstead and tower, the fisher's hut and the elf's cottage have lit windows, the Mountain's
+    forge its fire and wall lamp (`villagelights.ts`). Four lanterns in the Forest, two by the farmstead and two at the main crossing
+    (`scripts/maps/lanterns-forest.mjs`); the rest of the Forest stays dark.
+  - *Winter pictures:* the inn's turf and the grass on the hall's terrace had kept their summer greens; they take their neighbours' tones, and
+    the terrace's ends are ragged. The other village and outlying buildings' winter pictures had no bright green left.
+  - *The wedding* (`src/core/weddingdress.ts`): a flower arch over Cuthbert, a runner with petals, garlands, hay seats and tubs, in the season's
+    flowers; in winter evergreen, berries, benches and candles. Pictures of the scene only: no tile, place or line changed.
+  - *North west lawn:* 25 trees in six clumps with open glades, for 27 single ones (`reshape-hearthwell-2.mjs`). `layoutRev` stays 2, since
+    the player and the horse are looked over on every load.
+  - *Pools on snow* fall off from their middle and reach a third further, on every map in winter, so no disc shows. The square has a lantern on the
+    well and the stall, and a faint light in its middle that is left out while a festival stands there.
+  - *Woodland farm:* the oak at (11, 10) stood before Dilly and the pet on their first morning; it is at (31, 15) in a new game.
 - **Left:** the bridge into the square has no lantern on its east side, and the floor of the green stays open for weddings.
 
 ### W3: borders between maps (2026-12-26)
