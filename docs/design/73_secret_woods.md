@@ -263,3 +263,23 @@ queued; the Mahogany seed drop in note 36 rides with it.
   step, swing, bomb and beaten code, so the health bar, defeat, assist, "no creatures" and lose
   interest rules apply unchanged. No ladder or kill-bonus rules run off the mines.
 - **Tests:** `tests/woodscreatures.test.ts`.
+
+## Reshaped (2026-12-25, note 147 M6)
+
+The map is drawn by hand now: an old elven wood, dense all round, with glades that open one after the other. Size, the exit, the entry,
+the six stumps at their places, the water kind, the counts of forage, stones, twigs and weeds, the note's stone (36, 12) and the covered
+passage are as they were. Coordinates above that differ are the older layout.
+
+- **The way in:** a glade under the hollow elder (foot at 39 to 44, 7 to 8), with S4 and the note's stone. A tongue of wood (x 30 to 33, y 0
+  to 13) hides what lies west, and the way bends south round it.
+- **The spirit's glade:** the stone at (24, 13), where the map has had it since the statue was built (the (9, 15) above is the older plan).
+  The silver beech stands behind it (foot at 21 to 25, 9 to 10) and three worn carved stones about it. S3 is here, S2 in a nook to the north.
+- **The west glade:** the fallen giant (7 to 14, 14 to 15), S1 before it and a quiet corner behind it.
+- **The passage:** still two wide at x 38 to 39, now with the root arch over it at y 25. It is the only way to the hollow.
+- **The hollow:** the great spreading oak (foot at 15 to 22, 28 to 29), S5 and S6, and the pool (about x 23 to 35, y 28 to 34) with bays,
+  lilies, reeds, a root and stones.
+- **The writing** `carve-oak` (note 144) moved from (23, 4) to (20, 31), so that it lies in the shade of the great oak it speaks of.
+- **Light:** dim and green by day with five shafts of sun on sunny days; glowcaps light at dusk; fireflies on dry nights from spring to fall.
+  Look only.
+- **After the gift** the stone wakes: the carving glows for good, and it gives light at night.
+- **Trees:** all fixed and none to chop, as before. Old saves get the new stones, twigs, weeds and forage (note 147 E3).
