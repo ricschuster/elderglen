@@ -39,7 +39,16 @@
     "wildcliff-grey-winter-mark-a",
     "wildcliff-grey-winter-mark-b",
     "wildcliff-grey-winter-mark-c",
-    "wildcliff-grey-winter-mark-d"
+    "wildcliff-grey-winter-mark-d",
+    "wildcliff-grey-winter-ledge-a",
+    "wildcliff-grey-winter-ledge-b",
+    "wildcliff-grey-winter-ledge-c",
+    "wildcliff-grey-winter-ledge-d",
+    "wildcliff-grey-winter-ledge-l",
+    "wildcliff-grey-winter-ledge-r",
+    "wildcliff-grey-winter-scree-a",
+    "wildcliff-grey-winter-scree-b",
+    "wildcliff-grey-winter-scree-c"
   ],
   "anchors": {
     "wildcliff-grey-winter-top-1": [8, 15],
@@ -80,6 +89,15 @@
     "wildcliff-grey-winter-mark-a": [8, 15],
     "wildcliff-grey-winter-mark-b": [8, 15],
     "wildcliff-grey-winter-mark-c": [8, 15],
-    "wildcliff-grey-winter-mark-d": [8, 15]
+    "wildcliff-grey-winter-mark-d": [8, 15],
+    "wildcliff-grey-winter-ledge-a": [8, 15],
+    "wildcliff-grey-winter-ledge-b": [8, 15],
+    "wildcliff-grey-winter-ledge-c": [8, 15],
+    "wildcliff-grey-winter-ledge-d": [8, 15],
+    "wildcliff-grey-winter-ledge-l": [8, 15],
+    "wildcliff-grey-winter-ledge-r": [8, 15],
+    "wildcliff-grey-winter-scree-a": [8, 15],
+    "wildcliff-grey-winter-scree-b": [8, 15],
+    "wildcliff-grey-winter-scree-c": [8, 15]
   }
 }
