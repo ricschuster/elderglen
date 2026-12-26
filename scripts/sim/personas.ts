@@ -127,3 +127,10 @@ export const PERSONAS: Record<string, Persona> = {
     plansWholeHall: true,
   },
 };
+
+/** The casual's hands and habits, but the hall mark keeps wanted goods from the till (note 148, row 10). */
+PERSONAS.careless = {
+  ...(PERSONAS.casual as Persona),
+  name: "careless",
+  keepsForHall: true,
+};

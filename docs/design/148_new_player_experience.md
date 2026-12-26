@@ -225,6 +225,10 @@ in five, fishes poorly and goes to the hall every fourth day, but keeps what the
    363 for the four that did).
 2. **A shop's goal steps back on the day that shop is shut**, so day 3 sends nobody to a locked general store.
 
+**The careless player** (`npm run sim:finish -- careless 1-6 336`): the casual's hands and habits, but the hall mark keeps wanted
+goods from the till. All six finish 19 or 20 of the 30 bundles in 336 days (three years), at most about 50 days apart. The same
+player without the mark (`casual`) finishes 2 to 10.
+
 ### V1 guide visits (built)
 
 - **What:** five story scenes (`src/content/story-scenes/guides.json`, marks `gv_*`), rules in `src/core/guides.ts`, each

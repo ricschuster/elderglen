@@ -71,6 +71,8 @@ export async function main(args: string[]): Promise<void> {
     console.log(
       `seed ${seed}: ${rooms.join(", ")}; Last Seat opens ${opened || "-"}, done ${done || "-"}, hall scene ${scenes[LAST_SEAT_SCENE] ?? "-"}, bridge ${scenes[BRIDGE_SCENE] ?? "-"}, visit ${scenes[VISIT_SCENE] ?? "-"}`,
     );
+    const ends = Object.values(r.bundleDays).sort((a, b) => a - b);
+    console.log(`      bundles ${ends.length}, on days ${ends.join(" ")}`);
     if (summary) console.log(summary);
   }
 }
