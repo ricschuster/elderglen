@@ -33,6 +33,7 @@ const MAPS = Object.fromEntries(
     "cove",
     "hearthwell",
     "general-store",
+    "secret-woods",
   ].map((id) => {
     const map = JSON.parse(
       fs.readFileSync(`${ROOT}src/content/maps/${id}.json`, "utf8"),

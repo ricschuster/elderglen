@@ -65,8 +65,8 @@
     {
       "id": "carve-oak",
       "map": "secret-woods",
-      "x": 23,
-      "y": 4,
+      "x": 20,
+      "y": 31,
       "holder": "Moss covered stone",
       "words": "PLANTED FOR NO ONE YOU WILL MEET. SIT IN THE SHADE ANYWAY.",
       "picture": "oak",
