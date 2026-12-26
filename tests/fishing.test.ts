@@ -204,6 +204,9 @@ describe("the cast", () => {
     expect(landing(water, 6, 0, 0)).toBeUndefined();
     expect(landing(water, 6, 0, 1)).toBe(4);
     expect(landing([], 6, 1, 1)).toBeUndefined();
+    // An ice hole takes every cast (note 82).
+    expect(landing([1], 6, 1, 0, true)).toBe(1);
+    expect(landing([], 6, 1, 0, true)).toBeUndefined();
   });
 
   it("scores a farther cast higher", () => {

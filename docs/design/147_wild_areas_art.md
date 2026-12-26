@@ -51,13 +51,14 @@ Valley will enjoy it.
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
 | E4 | Speed, the shore, stamps on sand and stone, roads, lanterns | built 2026-12-25 |
 | E5 | Cliffs that bend: slanted shoulders, round ends, broken ledges | built 2026-12-25 |
-| A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
+| A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b on its map by M6 |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25; the cove's on the map by M5 |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, on the map by M4 |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25; the Beach's on the map by M4, the green's and the hedge's by M7 |
+| A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M4 (delta with the Beach), M5 (cove) and M7 (the green and both mazes) built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain), M3 (Quarry), M4 (delta with the Beach), M5 (cove), M6 (Secret Woods) and M7 (the green and both mazes) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -244,6 +245,25 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Review images:** `art-source/build/review/wild/a5-*.png`, from `scripts/art/mock_shore.py`.
 - **Left:** the markers on the map (M4), and `dock-lantern-lit` in `SCENERY_LIGHTS` with the swap at dusk.
 
+### M2: the Mountain reshaped (2026-12-25)
+
+- **Map:** `mountain.json`, layout revision 2, by `scripts/maps/reshape-mountain.mjs`. What moved is in note 74, "Reshaped".
+- **Engine:** the Mountain's `earth` cells are stone; grey rock also from x 66 east; no back rim where a stream crosses a cliff's
+  top; the lit pit lantern and the cairn glow at night (`SCENERY_LIGHTS`).
+- **For the next maps:** water under wall cells of brown rock shows as a stream on the top, so a fall needs no gap in the mass (grey
+  tops hide it). A water zone must hold a place to cast from. Two walls with two or three closed rows between them read as a
+  terraced mountainside.
+- **Review images:** `art-source/build/review/wild/m2-*.png`.
+- **Second pass (E5's cliffs and stairs):** `scripts/maps/reshape-mountain-2.mjs`, same revision, as nobody has played the layout. Stone
+  stairs where a road climbs a ledge: brown and tall at (20, 32) up to the lake, grey and tall at (63, 31) up to the mine, brown and
+  short at (23, 57) on the lower shelf, each in a gap of 3 tiles. The benches beside them reach the stairs and step by one or two rows;
+  the two lower shelves in the west are one ledge now. Above the mine stair the road is bare stone. Ten pit lanterns stand along the
+  roads, at the forge, the footbridge and the stairs. Heather, shrubs and grass tufts on the bare tops.
+- **Tags:** a name tag of a place out of view no longer slides in at the screen's edge (every map), and the broken bridge has one tag,
+  shown near it only.
+- **Grey rock** on the Mountain starts at x 58 for the lower benches, so the mine stair stands between grey ends.
+- **Review images of the second pass:** `art-source/build/review/wild/m2b-*.png`.
+
 ### A6a: the Forest's festivals (2026-12-25)
 
 - **Pieces:** 30 more in `src/core/scenery.ts`, whose head comment says how the sets go together. Spring: seed stall, two swap
@@ -301,6 +321,23 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Review images:** `art-source/build/review/wild/a6b-*.png`, from `scripts/art/mock_green_hedge.py`.
 - **Left:** nothing here: M4 and M7 put them in the game.
 
+### M3: the Quarry reshaped (2026-12-25)
+
+- **Map:** `quarry.json`, layout revision 2, by `scripts/maps/reshape-quarry.mjs`. What moved is in note 78, "Reshaped".
+- **Engine:** a map whose whole south edge is grey rock runs on under the toolbar (`rock-margin.ts`, one call in `paintWoods`); the
+  Quarry's pool is rain water, with no fish and no crab pots (`isRainPool`).
+- **For the next maps:** the dev server does not watch files under `.claude/`, so restart it after each change in a worktree. A `maple`
+  tree marker is drawn as a birch. A round patch of grass under about 5 tiles wide reads as an egg in winter: lay it along a wall.
+- **Review images:** `art-source/build/review/wild/m3-*.png`.
+- **Second pass (E5's cliffs and stairs):** `scripts/maps/reshape-quarry-2.mjs`, same revision, as nobody has played the layout. Grey
+  stairs, each in a gap of 3 tiles: tall at (16, 17) up to the camp, tall at (51, 16) up to the lookout, short at (45, 36) down to the
+  cut. The rails keep a ramp of their own, a cutting 3 tiles wide. The lump of rock in the east wall is gone, and the benches step by
+  one to three rows. Grass lies along the foot of the rock in place of round patches. Two more lanterns, at the feet of the
+  lookout stair and the stair to the cut; ten in all, so the far corners stay dark.
+- **Review images of the second pass:** `art-source/build/review/wild/m3b-*.png`.
+- **Left:** where a bench ends against the map's side wall, its face stops in a hard upright line (E5's inner corner). A pine hides it
+  in two places. The fire painted into the tent's picture gives no light at night.
+
 ### W1: the Forest's festivals and the frozen lake in the game (2026-12-25)
 
 - **Scenery:** `scenery` markers on `markers-seedswap-fair` and `markers-frostday`, their cells in the festivals' collision layers. They
@@ -322,7 +359,7 @@ Second pass, the same day:
 - **The hunt's packets** are the piece `seed-packet`, eight frames that rise and glint, drawn by `src/scenes/hunt-packets.ts` alone and
   with other players.
 - **Light on snow:** a pool is added to the night's colour. At 17:00 that is still bright, so the sum passed full light: a white disc
-  with a hard edge. Scenery pools are `soft` now: `softPoolTint` in `src/core/clock.ts` adds only what is missing to a warm cream.
+  with a hard edge. Scenery pools are `soft` now (reworked in A6c, below).
 - **Forage** spots follow the festival's layers in the morning too (`respawnAreaForage`), so none lies on the fair's ground.
 - **Ice cost:** entering the Forest on Frostday against winter 7, dev server: 3606 and 3081 ms against 3685 and 3077 for a first visit,
   346 and 367 against 383 and 336 for a second. No difference.
@@ -347,7 +384,7 @@ Second pass, the same day:
 - **For map makers:** steps of one to three rows, at least three columns apart, look best. Steps of four or more keep a hard corner.
 - **Review images:** `art-source/build/review/wild/e5-*.png` (old above or left, new below or right).
 - **Stairs:** `stairs-2-` and `stairs-3-`, each `low`, `short` and `tall`, in grey, and `stairs-brown-*` the same for brown cliffs; all
-  seasons, from `scenery-stairs-seed.py`. They are on no map yet. To place one:
+  seasons, from `scenery-stairs-seed.py`. The Mountain has three (M2). To place one:
   - The gap between the benches is 2 or 3 open tiles wide and as deep as the face beside it: 2 rows for `low` (a bench 2 or 3 rows
     deep), 3 for `short` (4 or 5 deep), 5 for `tall` (6 or more). In a wider gap the stair stands free and looks lost.
   - Mark the gap's lowest row, on the middle tile, for 2 tiles on the left one. Keep every tile of the way open in `collision`; the
@@ -370,7 +407,7 @@ Second pass, the same day:
 - **Second pass** (`scripts/maps/reshape-delta-2.mjs`): the cliffs taper in steps of one to three rows instead of ending square, the
   headland's foot stands in the lagoon, dune grass lies in patches without corners, and three more lantern poles light the way in from the
   footbridge on Lamplight Evening. A lamp burns at night by the footbridge, the fisher's hut and the beach cottage.
-- **Name tags:** the ferry's and the broken footbridge's fade in near the player (`isPicturedWay` in `src/core/nametags.ts`). They used to
+- **Name tags:** the ferry's and the broken footbridge's fade in near the player (R2's rule for every place out of doors). They used to
   slide along the edge of the view and lie over the lake. On every map a tag is now held on screen only while its place is in view.
 - **Aurelle's song** starts by itself on this map from 21:00 on Lamplight Evening. A song or tale played live now shows the map's festival
   and the night with its lights (`darkenStage` in `src/scenes/HeartEventScene.ts`); it was drawn in daylight with the fisher's boat among
@@ -411,6 +448,44 @@ Second pass, the same day:
 - **Playtest:** `scripts/playtest/green-hedge.mjs [green|odd|even]` takes the pictures and walks each maze to its chest with the keys.
 - **Review images:** `art-source/build/review/wild/m7-*.png`.
 
+### M6: the Secret Woods reshaped (2026-12-25)
+
+- **Map:** `secret-woods.json`, layout revision 2; `scripts/maps/reshape-secret-woods.mjs` is the record. What moved is in note 73,
+  "Reshaped".
+- **Landmarks:** the hollow elder by the way in, the spirit's stone under the silver beech in a ring of carved stones, the fallen giant, the
+  root arch, and behind it the great oak and the pool.
+- **Dim green light and sun shafts:** `src/core/woodlight.ts` holds the values and the places, `src/scenes/woodlight.ts` draws them. The
+  dim starts from the mock's `DIM`, a little deeper; it is about half as strong in the rain and gives way to the night's own colour.
+  The five shafts come through on sunny days only, from 7:00 to 8:00, and go in the hour before the sky darkens; 0.45 in winter.
+- **Coloured light:** a scenery light may have its own colour (`SCENERY_COLOURS` in `scenerymark.ts`, `colour` on a `Glow`). `glowcaps`
+  light at lamp time (E4), pale green, 2 tiles; the awake stone gives a gold light of 3.
+- **A picture that waits for a flag** is a marker layer with `when`, beside one with `unless`: `spirit-asleep` and `spirit-awake`. After an
+  Action that raises a flag the scene draws the layers that waited and fades them in (`wakeScenery` in `art-scenery.ts`); it works for
+  any map.
+- **Tree mix:** `ELDER_WOODS` in `groundkind.ts`: oaks and yews, few birches. No meadows grow here (`hasMeadows`): under this
+  light their tall grass read as a wheat field.
+- **Fireflies** fly over the whole floor here (`FIREFLIES.everywhere`), not by the water alone.
+- **Learned:** an elder's crown is 7 rows deep, so its foot belongs at the south end of a band of wood; low growth with closed cells, not
+  trees, goes south of a way in.
+- **Review images:** `art-source/build/review/wild/m6-*.png`.
+
+### A6c: Hearthwell's festivals and the hall's feast (2026-12-25)
+
+- **Pictures:** `scenery-hearthwell-seed.py` and the shape pass `scenery-a6c-shape-pass.py` (both frozen); sheet by
+  `scripts/art/mock_hearthwell_festivals.py`. A6a's and A6b's bunting, tubs, benches, fires and lanterns are used again.
+- **Placement:** W1's way, recorded in `scripts/maps/festivals-hearthwell.mjs`; `layoutRev` is unchanged. The `objects-` layers of
+  the five festivals are gone, and so is `ground-night-market-pier`: the planks are a flat piece and stay walkable.
+- **The old feast props are gone** (`props` in `festival-spots.json`, `festivalprops.ts`, `drawFeastProps`): they drew a table over the
+  inn and closed row 56. The collision layers do the blocking now.
+- **Light:** a tall piece's light can hang above its foot (`LIGHT_RISE` in `scenerymark.ts`).
+- **The hall** keeps its painted Long Table; the food and candles are pieces on it.
+- **People** stand in groups with `looks`, as W1 did (tables in note 82); no one stands in front of the food.
+- **Soft pools** are laid over the night's colour, not added to it (`SOFT_POOL`, `softPoolAlpha` in `src/core/clock.ts`), so they stay
+  warm on snow and where they overlap. This replaces W1's `softPoolTint`, for the Forest's festivals too.
+- **The feast evening in the hall** is lit by the tables, trees and the great hearth, under its swag `hall-mantel`. The violet around
+  it is the indoor night of note 131, the same every evening.
+- **Review images:** `art-source/build/review/wild/a6c-*.png`.
+
 ### R1: the Forest's independent review (2026-12-25)
 
 - **Verdict:** ship after fixes, 88 percent sure that a player coming from Stardew enjoys it. An old save made with `main`'s code loads
@@ -422,3 +497,30 @@ Second pass, the same day:
 - **Left:** bare cliff tops and the straight right end of the east ledge (102 to 119, 34 to 42); no light at night at the farmstead and
   the tower; the onion bank looks like a tidy crop field; 19 closed cells south of the log corridor look open (x 0 to 9, y 17 to 19);
   a birch half hides the milestone (72, 45); name tags cover heads.
+
+### R2: Hearthwell festivals' independent review (2026-12-25)
+
+- **Verdict:** ship after fixes, 85 percent. Pictures: `art-source/build/review/wild/rh-*.png`, after the fixes `a6d-*.png`.
+- **Fixed, the Hat Parade:** both lanes run over the bridge's deck (rows 60 and 61); people walk round the new pieces to and from
+  the line (a test checks every way, the player's too); everyone wears a hat; the clock runs on for a late player's extra lap, which
+  stopped half way with the input off; the green counts as the square, so whoever starts the march at Cuthbert's falls in at once.
+- **Fixed, all days:** whoever crossed an arch bridge was hidden behind the whole picture, not its near parapet alone, since the
+  sheet's cells grew (`ARCH_SIZE` in `art-village.ts`).
+- **Fixed, name tags:** on every map out of doors but the farm, the tag of a door, counter or board fades in only near it (4 tiles for
+  a service, `SERVICE_NEAR`).
+- **Fixed, the rest:** counters and the cake table close at 18:00; the costume stall says a line; Cake Day's text speaks of baking;
+  the Night Market's fire and river lanterns burn while the lamps do, none on the bank; Hattie stands before the inn, and at the
+  feast Fitch, Wren, Marl and Maren stand where they are seen.
+- **Left:** the market's keepers stand in their booths by day too, as they are part of the booths' pictures: an unstaffed booth needs
+  its own picture. Its lamps, fire and lanterns light at dusk, at about 16:00, an hour before it opens.
+
+### R3: the Mountain's and the Quarry's independent review (2026-12-25)
+
+- **Verdict:** Mountain ship after two small fixes, 90 percent; Quarry ship, 85 percent. 1,060 old saves made with `main`'s code lost
+  nothing. Pictures: `art-source/build/review/wild/rmq-*.png`.
+- **Fixed:** the cart waits at its stop and the rails lead to it; an old save made in the mine yard keeps its place (`relayout.ts` asks
+  `holdsOf`, so the cleared rockfall and the bridge count); a bit of road at the plank bridge's east end; a lantern at the village end.
+  Record: `scripts/maps/reshape-mountain-3.mjs`.
+- **Left:** brown rock meets grey in an upright seam at x 58, rows 26 to 31; square grass corners by the shore in winter, near (37 to 39,
+  24) and (20, 17); hard upright rock ends in the Quarry at (57, 33 to 36) and (6, 35); its moss stays green on snow; its middle floor is
+  a little empty.

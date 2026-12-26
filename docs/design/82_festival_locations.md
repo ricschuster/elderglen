@@ -263,11 +263,8 @@ other day festivals.
 at both ends; a bonfire at (72,53) on the north edge; the cart stop (66,58), the
 well and benches stay. Bunting and lanterns do not block.
 
-**Settled 2026-11-20:** the props are drawn as placeholders while the Feast is on
-(data: `props` in `festival-spots.json`, `src/core/festivalprops.ts`): the table
-blocks, with a lantern on each table end and the bonfire with a glow; lanterns and
-the bonfire do not block (the bonfire is on the north edge, clear of the rows).
-The hall layout gets the same table and lanterns, no bonfire. Name tags: a crowd
+**Since 2026-12-25** (note 147 A6c) the props are pictures on the map's festival layers, which also do
+the blocking: the table is at y 65, with a lit tree, gifts and a fire on the square. Name tags: a crowd
 of more than 8 people names only the 4 nearest the player and within 2 tiles, the gift
 recipient, and the person last talked to while still near (the 2 tiles came with note
 147 W1, for tags covered faces and props across the ground); tags that still overlap
@@ -283,12 +280,18 @@ give a gift there, the secret giver hands over the return gift (note 105).
 **Villager tiles (draft for the owner to check):** the same 25 people as the hall
 version, 24 seats, each person seated, so Aldreth sits too.
 
-| Zone | Person | Tile |
+People stand in small groups that look at something (`looks` in `festival-spots.json`, note 147 A6c).
+The two rows in front of the table stay empty, so the food shows.
+
+| Group | Person | Tile |
 | --- | --- | --- |
-| Head | Cuthbert | (78,56) |
-| West end, children | Fitch, Wren, Pim, Toby | (66,55), (67,55), (66,57), (67,57) |
-| North side | Odette, Dorrie, Tilda, Rufus, Cordelia, Barnaby, Linnet, Thistle, Dunmar, Aurelle | (68,55) to (77,55), in that order |
-| South side | Hattie, Podge, Hester, Walter, Alder, Bramwell, Aldreth, Korvi, Marl, Maren | (68,57) to (77,57), in that order |
+| Behind the table | Odette, Dorrie, Tilda, Rufus, Cordelia, Barnaby, Hattie | (69,64), (70,64), (72,64), (73,64), (75,64), (76,64), (77,64) |
+| At its ends | Aldreth, Korvi, Cuthbert | (64,65), (65,65), (78,65) |
+| At the cauldron | Podge | (79,64) |
+| By the well | Bramwell, Alder | (65,68), (66,68) |
+| Either side of the tree | Toby, Linnet, Fitch, Wren, Thistle, Pim | (69,70), (70,70), (71,70), (75,70), (76,70), (77,70) |
+| Warming at the brazier | Maren, Marl | (78,67), (80,67) |
+| Talking on the square | Dunmar, Aurelle, Walter, Hester | (76,68), (77,68), (79,69), (80,69) |
 
 Hester leaves at 20:30 (decision 6). Open: the well and bench tiles (the square
 has none placed yet, the shell has only the town-square region and the cart stop),
@@ -318,6 +321,10 @@ walking through.
 **Player starts (8):** (20,64) to (27,64), in a row south of the table. The
 hand-in spot is the south side of the table at (21,63) to (24,63), kept free.
 
+**As built (2026-12-25):** no costume is defined yet, so the stall sells nothing and says one line
+(`stallLine` in `festivals.json`), nobody wears one, and the festival's text speaks of baking only.
+The cake table and every festival counter close with the festival at 18:00 (`counterClosedLine`).
+
 **Costume stall:** sells one or two food costumes (name, price and art are open,
 and the costume is a hat or outfit slot, note 10). Keeper Cordelia (hat-maker).
 A costume brought from home is one the player already owns; the rule that a
@@ -328,16 +335,18 @@ only for show and for the villagers' lines.
 Aldreth. No area resident attends (decision 5). Every halfling wears a food
 costume, the elf Aurelle, the dwarf Dunmar and the courier Aldreth do not.
 
-| Zone | Person | Tile |
+People stand in small groups that look at something (`looks` in `festival-spots.json`, note 147 A6c).
+The row in front of the table stays empty, so the cakes show.
+
+| Group | Person | Tile |
 | --- | --- | --- |
-| Hosts behind the table | Hattie, Podge, Linnet, Thistle | (19,61), (21,61), (23,61), (25,61) |
-| Head of the table | Cuthbert | (30,62) |
-| Tasters at the table | Bramwell, Odette, Dorrie, Alder, Tilda, Rufus, Barnaby | (16,63), (17,63), (18,63), (19,63), (26,63), (27,63), (28,63) |
-| Benches | Hester, Walter | (31,60), (32,60) |
-| Costume stall | Cordelia | (33,60) |
-| By the east end | Dunmar, Aurelle | (33,63), (34,63) |
-| Visitor | Aldreth | (14,63) |
-| Children, running | Fitch, Wren, Pim, Toby | (16,64), (18,64), (30,64), (32,64) |
+| Behind the table | Bramwell, Hattie, Podge, Linnet, Thistle, Odette, Dorrie | (16,61), (18,61), (20,61), (24,61), (26,61), (28,61), (29,61) |
+| At its ends | Alder, Aldreth, Cuthbert | (15,62), (14,63), (30,62) |
+| Tasters | Tilda, Rufus | (28,64), (29,64) |
+| Bench | Hester, Walter | (31,60), (32,60) |
+| Costume stall | Cordelia, Barnaby | (33,60), (34,61) |
+| By the east end | Dunmar, Aurelle | (32,63), (34,63) |
+| Children | Fitch, Wren, Pim, Toby | (17,64), (18,64), (31,64), (33,64) |
 
 Hester leaves at 20:30 (decision 6). Settled 2026-11-12: cake points follow the saved Luau
 scale, 60 normal, 90 silver, 120 gold per attendee, and a bad dish is just not accepted. Open: the costume items (names, prices, art, slot), whether Pim stands behind
@@ -516,10 +525,8 @@ hole stay free to cast from.
 | By a snowman | Wren, Pim | (65,26), (67,26) |
 | Beside the holes, and watching | Dilly with Fitch, Walter, Rushie with Toby | (41,23), (40,23), (53,23), (55,27), (54,28) |
 
-Hester leaves at 20:30 (decision 6). Open: the Frostfin (price, art, bundle use),
-the hat, and whether
-holes need a cast distance rule on a tablet (Stardew's holes are small and hard
-to cast into).
+Hester leaves at 20:30 (decision 6). Open: the Frostfin (price, art, bundle use) and the hat. A cast at a hole always lands in it, however long the charge (Claude's decision under note 147's
+goal, 2026-12-25: a hole is the next tile, so only a tap of a tenth of a second hit it before).
 
 ## Hollow Eve in the hedge maze (drafted 2026-11-11, owner answered the setup)
 
@@ -620,19 +627,21 @@ x 14 to 80, y 54 to 70.
 
 **The march.** Out and back, along the same street, because the owner wants the
 crowd at the square before and after. At 14:00 the line forms at the square's west
-mouth (64,61) and walks west along the **out lane y 61** to the turn at (48,61),
-just west of the main bridge, crosses to the **back lane y 63** and walks east to
-the square mouth (64,63) by 15:00. Rows y 60, 62 and 64 stay free for onlookers and
-players, so a player is never on a lane. At 14:00 a player at the square joins the line
+mouth (64,61) and walks west along the **out lane y 61**, over the main bridge, to the
+turn at (48,61), crosses to the **back lane y 60** and walks east to
+(64,60) by 15:00. These are the two rows of the bridge's deck, the only ones over the river
+(the back lane was y 63 until 2026-12-25, over the water). To and from the lanes everyone takes the
+shortest way round what stands on the square that day, and round each other's spots
+(`paradeSteps`). At 14:00 a player at the square joins the line
 and the script walks them with the rest, with input off, so there is no pass-through
 or wait rule and no jam on a tablet or between players. A player elsewhere when it
 starts just sees the march go by. The line, from the head: Cuthbert, the four
 children, then the other 17 in the same order as the table below. Placeholder
-numbers: 48 tiles of walking in 60 game minutes is a slow march, to tune in play.
+numbers: 33 tiles of walking a person, 22 people a minute apart, to tune in play.
 
 **The player's part.** Wear any hat (the Parade Ribbon is free the first time,
 built). Be at the square's west mouth at 14:00; the script walks the player out to
-the turn marker (48,62) and back, then returns control at the square, and Cuthbert at
+the turn at (48,61) and back, then returns control at the square, and Cuthbert at
 (66,65) says his closing line. Once a year this gives **+20 friendship with each
 villager who marched** (owner, 2026-11-11, a placeholder to tune in play; no hat-count
 scaling). A player who skips it loses nothing, and the
@@ -648,20 +657,26 @@ the farm exit. The `from_farm` entry (3,61) stays clear. The player walks the 60
 tiles from here to the square (decision 11), so the farm invitation says to leave
 early.
 
+**Hats (2026-12-25):** all 22 wear a hat from `hats.json` all day (`paradeHats` in
+`festival-spots.json`), drawn as the player's hat is, so in one shape and its own colour.
+
 **Standing tiles, 12:00 to 14:00 and 15:00 to 18:00 (draft for the owner to
 check; every tile is free ground off the street):** the 22 town residents with
 Aldreth. No area resident attends.
 
-| Zone | Person | Tile |
+People stand in small groups that look at something (`looks` in `festival-spots.json`, note 147 A6c).
+
+| Group | Person | Tile |
 | --- | --- | --- |
-| Host, leads the march | Cuthbert | (66,65) |
-| Hat counter | Cordelia, Barnaby | (74,55), (75,55) |
-| North row, inn family | Hattie, Podge, Linnet, Thistle | (68,58) to (71,58) |
-| North row, store | Odette, Dorrie, Alder | (73,58), (74,58), (75,58) |
-| North edge, trades | Tilda, Rufus, Bramwell, Aurelle, Dunmar | (66,56) to (70,56) |
-| Benches | Hester, Walter | (77,57), (78,57) |
-| By the north wall | Aldreth | (79,56) |
-| Children, south half | Fitch, Wren, Pim, Toby | (70,66), (72,66), (74,66), (76,66) |
+| Behind the hat counter | Cordelia, Barnaby | (74,64), (75,64) |
+| At the mirror | Odette, Dorrie | (76,67), (75,68) |
+| At the west hat stand | Linnet, Thistle | (71,66), (70,65) |
+| At the east hat stand | Tilda, Rufus | (78,70), (80,70) |
+| Round the ribbon pole | Aurelle, Aldreth, Dunmar, Fitch, Wren, Pim, Toby | (70,72), (69,71), (78,73), (73,75), (75,75), (71,74), (77,74) |
+| Over the well | Hattie, Podge | (66,68), (68,68) |
+| Bench | Hester, Walter | (77,66), (78,66) |
+| West side | Alder, Bramwell | (67,65), (66,65) |
+| By the fence | Cuthbert | (66,74) |
 
 The 17 marchers after the children are, in order: Hattie, Podge, Linnet, Thistle,
 Odette, Dorrie, Alder, Tilda, Rufus, Bramwell, Aurelle, Dunmar, Cordelia, Barnaby,
@@ -670,8 +685,7 @@ march. The route data is a waypoint list per person (the note 79 data shape): st
 tile, then the out lane tiles, the turn, the back lane tiles, the stand tile.
 
 Open: the exact march speed, whether a late player joins at the head or misses it,
-the unnamed hats the villagers wear (the 28 in `hats.json` are the player's), the
-lines, and whether the turn marker needs a sign. The well and bench tiles (72,57),
+the lines, and whether the turn marker needs a sign. The well and bench tiles (72,57),
 (77,58) and (78,58) need checking against the Hearthwell square when it is drawn.
 
 ## Built status (2026-11-12, #876)
@@ -693,7 +707,7 @@ placeholders to check in play.
   after this pass (see the activities below and note 66), and `finishHunt` ends the Seedswap
   and Frostday festivals after their event.
 - **Hat Parade march:** a timed waypoint path per marcher (stand tile, mouth (64,61), out
-  lane y 61, turn (48,61), back lane y 63, mouth (64,63), stand tile). Placeholder pace:
+  lane y 61, turn (48,61), back lane y 60, mouth (64,60), stand tile). Placeholder pace:
   1 game minute per tile while marching, 0.5 while walking to and from the line, 1 minute
   between marchers; the whole march runs from 14:00 to about 14:55. `paradeLaps(joinedAt)`:
   one lap, or a second lap when the player joins after 14:00, starting at the join minute
@@ -784,7 +798,7 @@ gift or friendship step there). The walk-in at opening is dropped (decision 13, 
 
 ## Built status (2026-11-14, the player joins the march, #876)
 
-`src/core/parade.ts` and `FarmScene.updateParade`. A player standing on the square (x 64 to 80, y 54 to 70) with a
+`src/core/parade.ts` and `FarmScene.updateParade`. A player standing on the square or its green (x 64 to 80, y 60 to 75) with a
 hat worn, from 14:00 to 14:30, falls in at the tail with no prompt (the note said "joins the line"; a player who
 does not want it stays off the square or goes hatless). Input is off from that moment (use, action, taps, doors
 and walking), the farmer waits on the tile they stood on until the line reaches them, marches out to the turn and

@@ -234,7 +234,7 @@ describe("the festival route layer", () => {
     expect(festivalWhere(v("odette"), hat, hat.ends)).toBeUndefined();
     expect(festivalWhere(v("odette"), hat, hat.opens)).toMatchObject({
       map: "hearthwell",
-      x: 73,
+      x: 76,
       y: 67,
       state: "standing",
     });
@@ -342,10 +342,10 @@ describe("the Hat Parade march", () => {
     });
     const turn = PARADE_START + 16 * MARCH_MIN_PER_TILE;
     expect(head(turn)).toMatchObject({ x: 48, y: 61 });
-    expect(head(turn + 2 * MARCH_MIN_PER_TILE)).toMatchObject({ x: 48, y: 63 });
+    expect(head(turn + MARCH_MIN_PER_TILE)).toMatchObject({ x: 48, y: 60 });
     for (let m = PARADE_START; m < PARADE_START + 34; m++) {
       const p = head(m);
-      expect([61, 62, 63]).toContain(p.y);
+      expect([60, 61]).toContain(p.y);
       expect(p.x).toBeGreaterThanOrEqual(48);
     }
   });
@@ -363,12 +363,15 @@ describe("the Hat Parade march", () => {
     }
   });
 
-  it("keeps the marchers on lanes y 61 to 63, never the rows y 60 and 64 the players use", () => {
+  it("keeps the lanes on the two rows of the bridge that are open", () => {
     const stands = festivalLayout(hat)!.spots;
     for (const id of PARADE_LINE) {
       const i = PARADE_LINE.indexOf(id);
       const steps = paradeSteps(stands[id]!, i, PARADE_START);
-      for (const s of steps.slice(1, 5)) expect([61, 63]).toContain(s.p[1]);
+      const first = steps.findIndex((s) => s.t === PARADE_START + i);
+      expect(steps.slice(first, first + 4).map((s) => s.p)).toEqual(
+        PARADE_PATH,
+      );
     }
   });
 

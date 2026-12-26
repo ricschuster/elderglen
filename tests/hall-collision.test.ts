@@ -83,7 +83,9 @@ const door = doorTile[1] * W + doorTile[0];
 const targets = markers.filter(
   (o) => o.type === "service" || o.name === "plaque",
 );
-const feast = layer("markers-midwinter-feast-hall").objects!;
+const feast = layer("markers-midwinter-feast-hall").objects!.filter(
+  (o) => o.type === "entry",
+);
 // The feast seats: the Long Table's benches, rows 10 and 13 beside the table (map rows 11 and 12 are the table).
 const seats = [10, 13].flatMap((y) =>
   Array.from({ length: 26 }, (_, i) => (y * W + 14 + i) as number),

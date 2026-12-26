@@ -91,8 +91,9 @@ log(`target stump ${JSON.stringify(target)}`);
 await bot.select(2);
 let stood = false;
 for (const [dx, dy, dir] of [
-  [1, 0, "left"],
-  [0, 1, "up"],
+  // A large stump stands on 2 by 2 tiles from its marker.
+  [2, 0, "left"],
+  [0, 2, "up"],
   [0, -1, "down"],
   [-1, 0, "right"],
 ]) {

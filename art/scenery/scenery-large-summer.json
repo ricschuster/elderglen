@@ -51,7 +51,10 @@
     "scenery-summer-stairs-2-tall",
     "scenery-summer-stairs-3-tall",
     "scenery-summer-stairs-brown-2-tall",
-    "scenery-summer-stairs-brown-3-tall"
+    "scenery-summer-stairs-brown-3-tall",
+    "scenery-summer-cake-table-left",
+    "scenery-summer-cake-table-middle",
+    "scenery-summer-cake-table-right"
   ],
   "anchors": {
     "scenery-summer-giant-oak": [56, 127],
@@ -104,6 +107,9 @@
     "scenery-summer-stairs-2-tall": [56, 127],
     "scenery-summer-stairs-3-tall": [56, 127],
     "scenery-summer-stairs-brown-2-tall": [56, 127],
-    "scenery-summer-stairs-brown-3-tall": [56, 127]
+    "scenery-summer-stairs-brown-3-tall": [56, 127],
+    "scenery-summer-cake-table-left": [56, 127],
+    "scenery-summer-cake-table-middle": [56, 127],
+    "scenery-summer-cake-table-right": [56, 127]
   }
 }

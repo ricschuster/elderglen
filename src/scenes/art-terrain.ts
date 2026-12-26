@@ -70,6 +70,7 @@ import {
   earthKindOf,
   EARTH_SHEETS,
   earthSheetsOf,
+  hasMeadows,
   hasWoodsArt,
   waterLookAt,
   woodMasses,
@@ -142,6 +143,7 @@ import {
   type MapArtPass,
 } from "./mapart";
 import { paintHedges } from "./art-hedge";
+import { paintRockMargin } from "./rock-margin";
 import { TILES_KEY } from "./placeholder-textures";
 import {
   setSoilLayer,
@@ -2041,7 +2043,9 @@ function meadowsOf(
   let made = meadowsMade.get(env);
   if (!made) {
     const meadow = meadowMapOf(env, isGrass);
-    const patches = meadowPatches(meadow, env.mapId);
+    const patches = hasMeadows(env.mapId)
+      ? meadowPatches(meadow, env.mapId)
+      : [];
     const density = meadowDensity(meadow, patches, env.mapId);
     meadowsMade.set(env, (made = { meadow, patches, density }));
   }
@@ -2453,6 +2457,10 @@ function paintWoods(env: MapArtEnv): boolean {
       const source = textures.get(key).getSourceImage() as CanvasImageSource;
       ctx.drawImage(source, x * ts, y * ts, ts, ts);
     }
+  if (!marginOf(env)) {
+    const rock = paintRockMargin(env);
+    if (rock) margins.set(env.scene, rock);
+  }
   if (!any) return true;
   for (const t of pickWoodTrees(
     env.width,

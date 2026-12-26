@@ -361,6 +361,9 @@ function paintBridges(env: MapArtEnv, season: (key: string) => string): void {
   }
 }
 
+/** The arch bridge's own picture, in pixels (`art-source/objects/bridge-arch.png`). */
+const ARCH_SIZE = [128, 92] as const;
+
 /**
  * The arch picture with everything above its near parapet cut away. The parapet's top follows
  * the hump of the picture's own seed (bridge-arch3-seed.py).
@@ -373,9 +376,12 @@ function parapetKey(scene: Phaser.Scene, key: string): string {
     height: number;
   };
   const canvas = scene.textures.createCanvas(out, src.width, src.height)!;
-  for (let x = 0; x < src.width; x++) {
-    const u = (x + 0.5 - src.width / 2) / (src.width / 2);
-    const top = 49 - Math.round(16 * (1 - u * u));
+  // The sheet's cell is larger than the bridge, which stands at the middle of its foot.
+  const [w, h0] = ARCH_SIZE;
+  const left = Math.round((src.width - w) / 2);
+  for (let x = left; x < left + w; x++) {
+    const u = (x + 0.5 - src.width / 2) / (w / 2);
+    const top = src.height - h0 + 49 - Math.round(16 * (1 - u * u));
     const h = src.height - top;
     canvas.context.drawImage(src, x, top, 1, h, x, top, 1, h);
   }

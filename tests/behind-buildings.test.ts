@@ -9,6 +9,7 @@ const strips = maps.ids.flatMap((id) => {
 });
 
 describe("the ground behind a building (note 146 G12)", () => {
+  // Not the mine: its mouth stands in the rock face, with no ground behind it (note 147 M2).
   it("every Hearthwell house, the cottage and every outlying building has a strip", () => {
     const town = maps.get("hearthwell");
     for (const lot of town.regions.filter((r) => r.id.startsWith("lot-")))
@@ -23,7 +24,6 @@ describe("the ground behind a building (note 146 G12)", () => {
       "farmstead",
       "hermit",
       "forge",
-      "mine",
       "tent",
     ])
       expect(
