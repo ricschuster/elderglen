@@ -582,6 +582,20 @@ nothing and she never mentions it (see Neglect).
   Open: the exact gold and item counts (note 07), and how she differs from
   Radagast beyond the hook.
 
+### Kestrey and the rings, owner answers (2026-12-26)
+
+- **What ring 1 should feel like (owner).** Folk living together in peace, mostly unaware of what goes on outside
+  the valley. Travel still happens (Lane's cart by the ford), but not often and not at scale. The game must feel
+  good to a player who never gets into the lore. The Shire is shorthand for feel only (ADR 0003).
+- **Where Kestrey was (decided).** It was the whole road (note 144). Ring 1 holds its last house, the kitchen. Ring 2,
+  Evenglade, lies partway along it. Ring 3 is Highsill, the old capital, where the first lamp was hung and where the
+  lamps began to fail. The owner likened ring 2 to Rivendell and ring 3 to Minas Tirith: feel only, the look and
+  names must be our own.
+- **Highsill now (decided).** Still lived in, but faded: a few proud people keep a city much too big for them. They
+  believe the valley is lost, as the valley has forgotten them. _Considered:_ empty ruins; lost to the shadow and won
+  back; no fallen capital (Stardew, from memory, unchecked).
+- Open: how its people held on when the lamps failed there first, and why the player cannot reach ring 2 by the ford.
+
 ## Cast balance
 
 The current state of the ring 1 cast, with races, genders and households, is in
@@ -712,5 +726,5 @@ Rule for this game, in the same spirit:
   the stage 5 errand plan are decided above.
 - Who fills the open named slots in the cast balance table.
 - The crossroads town's full building list.
-- The shadow in ring 3 (issue #5, what centre 3 is).
+- The shadow in ring 3 (issue #5). Its place is Highsill, decided above.
 - Whether any of this needs an ADR once settled.
