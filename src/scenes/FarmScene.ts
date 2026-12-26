@@ -58,6 +58,7 @@ import {
 } from "../core/storyscenes";
 import { enterPiece, talkPiece, type Piece } from "../core/songs";
 import {
+  drawnMinutes,
   inPlaceClockHeld,
   ORGANISER,
   startParade,
@@ -811,6 +812,7 @@ export class FarmScene extends Phaser.Scene {
 
   init(data: Partial<SceneData>): void {
     this.reloading = false;
+    this.driftUntil = 0;
     this.state = this.registry.get(STATE_KEY) as GameState;
     // The code painters first: they paint the default player, so the look must come after
     // (painted in create, they overwrote the chosen look on the first map until a restart).
@@ -2412,16 +2414,14 @@ export class FarmScene extends Phaser.Scene {
     );
     this.wearOf()?.update(now);
     this.millWheel.update(now);
+    const light = this.lightMinutes();
     const night = this.openAir
-      ? nightDepth(
-          dateOf(this.state.day.clock.day).season,
-          this.state.day.clock.minutes,
-        )
+      ? nightDepth(dateOf(this.state.day.clock.day).season, light)
       : 0;
     this.fireflies.update(now, night);
     this.ambient.update(
       now,
-      this.state.day.clock.minutes,
+      light,
       this.pos.x,
       this.pos.y,
       night,
@@ -2918,11 +2918,17 @@ export class FarmScene extends Phaser.Scene {
   private playPiece(piece: Piece): void {
     const id = stageSong(piece, this.mapId, {
       player: tileOf(this.pos, PLAYER, this.map.tileSize),
-      present: this.villagers,
+      present: this.villagers.map((v) => ({
+        ...v,
+        look: v.look ?? this.villagerSprites.get(v.id)?.dir,
+      })),
       open: (x, y) => !this.map.isBlocked(x, y) && !this.map.isWater(x, y),
     });
     this.open("heart-event", { id });
   }
+
+  /** Until when the lantern just set afloat is seen drifting, in scene time (`driftLantern`). */
+  driftUntil = 0;
 
   /**
    * Story scenes (note 144): note the day a hall room is finished, and start the scene owed on
@@ -2942,6 +2948,8 @@ export class FarmScene extends Phaser.Scene {
         );
     // A story scene goes before a song or a tale that starts by itself (note 144).
     if (!s) {
+      // The player's own lantern is watched out to sea before anyone sings.
+      if (this.time.now < this.driftUntil) return false;
       const here = tileOf(this.pos, PLAYER, this.map.tileSize);
       const piece = enterPiece(this.state, this.mapId, here);
       if (piece) this.playPiece(piece);
@@ -4772,15 +4780,16 @@ export class FarmScene extends Phaser.Scene {
     this.checkLights();
     this.checkShopDoors();
     const season = dateOf(clock.day).season;
+    const minutes = this.lightMinutes();
     const outdoors = this.openAir;
     const raining = outdoors && isRaining(this.state.weather);
     const depth = outdoors
-      ? nightDepth(season, clock.minutes)
+      ? nightDepth(season, minutes)
       : this.floor !== undefined
         ? 1
-        : darknessIndoors(season, clock.minutes);
+        : darknessIndoors(season, minutes);
     this.drawRainCast(raining);
-    const shaft = windowLight(season, clock.minutes);
+    const shaft = windowLight(season, minutes);
     const patch = raining ? shaft * WINDOW_RAIN : shaft;
     for (const w of this.windowPatches) w.setAlpha(patch).setVisible(patch > 0);
     for (const w of this.windowNights)
@@ -4854,8 +4863,12 @@ export class FarmScene extends Phaser.Scene {
 
   /** True when placed lamps burn: dusk or later outdoors, and always indoors (they light themselves, note 131 ruling 3; the indoor dark map fades their pools in). */
   lampsOn(): boolean {
-    const clock = this.state.day.clock;
-    return !this.openAir || lampsLit(dateOf(clock.day).season, clock.minutes);
+    const { day } = this.state.day.clock;
+    return !this.openAir || lampsLit(dateOf(day).season, this.lightMinutes());
+  }
+  /** The minute the light is drawn at: the clock's, or late dusk at Lamplight Evening (note 82). */
+  private lightMinutes(): number {
+    return drawnMinutes(this.state, this.mapId, hallRestored(this.state.hall));
   }
   private lampsWereOn: boolean | undefined;
   /** The map's fixed scenery, whose lanterns light with the lamps. */

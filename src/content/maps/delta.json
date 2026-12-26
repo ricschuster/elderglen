@@ -23,7 +23,7 @@
   "width": 100,
   "height": 70,
   "nextlayerid": 17,
-  "nextobjectid": 632,
+  "nextobjectid": 633,
   "properties": [
     {
       "name": "placeholder",
@@ -792,7 +792,7 @@
         0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1,
@@ -11680,26 +11680,6 @@
           ]
         },
         {
-          "id": 622,
-          "name": "cove-lantern",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 1240,
-          "y": 456,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "cove-lantern"
-            }
-          ]
-        },
-        {
           "id": 623,
           "name": "bush-small-a",
           "class": "scenery",
@@ -11826,6 +11806,26 @@
               "name": "flip",
               "type": "bool",
               "value": true
+            }
+          ]
+        },
+        {
+          "id": 632,
+          "name": "cove-lantern",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 1176,
+          "y": 456,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "cove-lantern"
             }
           ]
         }
@@ -12693,10 +12693,10 @@
           "name": "launch-line",
           "class": "region",
           "type": "region",
-          "x": 1088,
+          "x": 1072,
           "y": 816,
-          "width": 192,
-          "height": 16,
+          "width": 208,
+          "height": 32,
           "rotation": 0,
           "visible": true
         },
