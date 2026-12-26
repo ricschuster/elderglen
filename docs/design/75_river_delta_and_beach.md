@@ -157,7 +157,7 @@ Forest and Mountain, note 43).
 
 ## Debris and trees
 
-No choppable trees: willows and reeds are cosmetic. Driftwood twigs, 20, and a few
+Ten trees to chop on the north meadows since the reshape (note 147 M4; ruling 3 there); willows and reeds are cosmetic. Driftwood twigs, 20, and a few
 rocks, 12, hand placed. No weeds beyond a handful in the marsh meadow.
 
 ## Map contract needs
@@ -275,3 +275,24 @@ Drafted by `scripts/drafts/gen-beach-elf-house.mjs`; the JSON is the source from
   the haven elf's slot, the keepsake and token, whether she leaves, the pin's final price.
 - **Playtest:** `npm run playtest:beach-elf` (walks to the cottage, enters, opens the stall,
   is refused with 100g, buys the pin with a full purse, is refused a second).
+
+## Reshaped (2026-12-25, note 147 M4)
+
+The map is drawn by hand now. Size, exits, entries, doors, services, the fish tables, forage counts and caps, the tide pool
+bridge's rule and the heart event marks are as they were. Coordinates above that differ from this list are the older layout.
+
+- **Roads:** three tiles wide and curved, from both north exits to a fork at (39, 23), over a log bridge (50 to 52, 23 to 24) and on to the
+  river footbridge (61 to 66, 35 to 37), which is at its old place. A trail runs all the way round the marsh lake.
+- **Marsh lake:** the same bounds, with bays, a willow island (nobody gets there), a wattle weir at the inlet and reeds. The hut's shore
+  and the mooring stone are where they were.
+- **South lake (new):** the dock (24 to 28, 54 to 57) stands in water now, a second marsh lake from y 56 past the south edge, x 10 to 43. The
+  ferry leaves over it. A creek (16 to 18, 50 to 56) joins the two, with a log bridge at (16 to 18, 53 to 54). Same fish as the marsh lake.
+- **River:** it winds, and opens into a wide mouth with mud banks at y 44 to 52. The side channel is one bend. Zones are boxes round the bends.
+- **Beach:** coves and grass tufted dunes; the old hull at (81, 36) is its landmark; the pier is at its old place. The shore row y 51, x 68
+  to 79, is still the launch line.
+- **Tide pools:** the lagoon and the sea are one water now (x 86 to 89, y 40 on), and the block of rock south of the bridge is gone.
+- **Heath (new):** the empty north-east meadow is a heath above the Beach, reached along the river or by stone stairs at (78, 13 to 15). At its
+  end a bench looks out from the headland over the tide pools (93, 27).
+- **Quiet corners:** a pool in the north wood (24, 11), a glade with a toadstool ring in the south west (8, 60), a bench on the spit between
+  the lake and the sea (50, 63).
+- **Trees:** all in fixed places; ten can be chopped, on the north meadows.

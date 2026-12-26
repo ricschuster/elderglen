@@ -418,10 +418,11 @@ Players arrive by the footbridge (x 61 to 66, y 35 to 37) from the farm side, wh
 is also the walk from the farm (decision 11). The elf's house (x 78 to 84, y 23 to
 27) and the tide pool footbridge (x 86 to 89, y 44 to 47) are untouched.
 
-**Props (new):** a lantern stall x 72 to 74, y 44 (3 tiles, blocks); two driftwood
-benches at (76,46) and (77,46) (block); a bonfire at (67,46) (blocks). String
-lanterns on the pier (x 80 to 82, y 48 to 58) and lamp posts along the shore are
-decoration only.
+**Props (block):** a lantern stall x 72 to 74, y 44, with a basket of lanterns on each side; a
+driftwood bench at (76,46) and (77,46); a bonfire at (67,46); posts with strings of lanterns
+behind the stall (y 42); three lantern poles. Lanterns float on the sea, and the pier's
+own lamps burn. The fisher's boat, nets and pots are cleared off the shore for the evening
+(note 147 M4).
 
 **Player starts (8):** (68,38) to (75,38), a row below the footbridge landing, which
 stays clear.
@@ -437,17 +438,17 @@ stays open for walking along the shore.
 people, the 22 town residents with Aldreth plus Thalwen and Rushie (decision 5).
 Dilly, Korvi, Marl, Maren, Rosmarin and Rundahl do not come.
 
-| Zone | Person | Tile |
+People stand in small groups that look at something (`looks` in `festival-spots.json`).
+
+| Group | Person | Tile |
 | --- | --- | --- |
-| Lantern stall, behind it | Cordelia, Barnaby | (72,43), (73,43) |
-| Host | Cuthbert | (74,47) |
-| Shore row, inn family | Hattie, Podge, Linnet, Thistle | (68,49) to (71,49) |
-| Shore row, store | Odette, Dorrie, Alder | (72,49), (73,49), (74,49) |
-| Shore row, trades | Tilda, Rufus, Bramwell, Aurelle, Dunmar | (75,49) to (79,49) |
-| Benches | Hester, Walter | (76,45), (77,45) |
-| By the bonfire | Aldreth | (69,45) |
-| Children | Fitch, Wren, Pim, Toby | (70,47), (72,47), (78,47), (79,46) |
-| Beach residents | Thalwen, Rushie | (80,47), (81,50) |
+| Lantern stall, behind it, and a customer | Cordelia, Barnaby, Tilda | (72,43), (73,43), (74,46) |
+| Host | Cuthbert | (77,48) |
+| Round the bonfire | Alder, Aldreth, Bramwell, Rufus | (68,44), (69,45), (70,46), (68,48) |
+| Behind the bench, and a friend | Hester, Walter, Dunmar | (76,45), (77,45), (79,46) |
+| On the shore, looking out | Aurelle; Hattie, Podge; Linnet, Thistle; Odette, Dorrie | (68,50); (70,50), (71,50); (73,49), (74,50); (77,50), (78,50) |
+| On the pier, children over the rail | Rushie; Fitch, Wren, Toby, Pim | (81,49); (80,50), (82,50), (80,52), (82,52) |
+| Apart, by the tide pools' bridge | Thalwen | (84,48) |
 
 Hester leaves at 20:30 (decision 6). Open: the lantern's price, art and keepsake,
 the friendship numbers, the drifting animation, how the lanterns look at dusk on
