@@ -23,7 +23,7 @@ to a player who ignores all of this.
 - **The evil does not drive them out, but the timing is no accident.** Both grow in the same gap: the peoples let go of each
   other, and the dark crept in where they had stood together.
 - **The houses do not agree.** There are several kinds of elves (note 09). Some houses have gone, some are packing, some
-  want to stay. How many there are, and what they are called, is open.
+  want to stay. See "The four elf houses" below.
 - **The small folk never stopped.** Their share was to feed whoever comes, and the valley still does it without knowing why.
   When the player comes to Evenglade from the hall, the elves meet a share that is still being kept.
 - **They leave to the south, by sea.** Not east: that would take them past Highsill and the war. The valley's own beach lies
@@ -132,14 +132,34 @@ the biggest gap in ring 1 a joke); never explained (nothing like it in Stardew, 
 _Considered:_ Candleway; Guestway, the Welcome, Fourshare, Evenway, Lampway, Hearthway; Allgate, Commonway, Mootway; one name
 only; a plain "the old road" (Stardew, from memory, unchecked).
 
+### The four elf houses (owner, 2026-12-26)
+
+One people, four houses. An elf is not born into a house. Once grown, each chooses what to be a steward of, which is how two
+sisters can belong to different houses. Elves live near what they care for, so other people name them by place.
+
+| House (working name) | Cares for | Lives | Everyday name | Leaving? | Known |
+| --- | --- | --- | --- | --- | --- |
+| Water | Wells, rivers, the sea | Shores, rivers, wells | Sea elves | Sailed among the first | Thalwen |
+| Trees | Woods, the road's trees | Deep in the woods | Wood elves | Wants to stay | Vesperine |
+| Living things | Animals, and healing | Meadows and clearings | Meadow elves | Divided | Aurelle, perhaps |
+| Memory | Songs, weaving, old stories | The halls of Evenglade | Hall elves | Packing now | Nobody yet |
+
+- A player sees wood elves and sea elves and understands at once. Only those who ask learn that the house is chosen.
+- Each house that leaves takes something with it. Water has gone, so the wells along the road go untended. If Memory goes, the
+  best keepers of the alliance's story go too.
+- Each house can give ring 2 its own look, goods and tasks.
+
+_Considered:_ houses by homeland alone (easy to recognise, but nearest to Tolkien, and the sisters need a complicated
+explanation); by family line (the sisters would share a house); no houses (Stardew, from memory, unchecked).
+
 ## Open
 
-1. Vesperine: her look and nature, and whether she means to leave Evenglade or stay.
+1. Vesperine: her look and nature. Her house wants to stay; whether she does herself is not said yet.
 2. The war: who or what Highsill fights, whether anyone we know is lost, and how it ends.
 3. How Aldreth telling Highsill about the valley plays into the ending.
 4. Who wrote the warning in the guest book. An idea, not settled: Dickon Carter, who has two mules before the gap and one after.
-5. Where Aurelle, the elf healer in Hearthwell, stands in all this. She already lives and works among the small folk.
-6. The elf houses: how many, their names and what sets them apart.
+5. Whether Aurelle, the elf healer in Hearthwell, is of the house of living things, and why she came to the valley. She already lives and works among the small folk.
+6. The elf houses: their final names, their heads and their looks.
 
 ## Changes to pass on
 
@@ -153,5 +173,6 @@ For the session that owns notes 09, 144 and 148 and the game text.
   not hint at it further.
 - Note 09, "Kestrey and the rings" ("Dropped from note 144") and "The warden head": how Aldreth descends is settled here.
 - Note 09, "Kestrey and the rings", last bullet: why the name stood in the guest book is settled here.
+- Note 09, "Elves" and "Open questions": there are four elf houses, settled here.
 - Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
