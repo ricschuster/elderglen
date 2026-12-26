@@ -18,12 +18,12 @@ to a player who ignores all of this.
   slowly turns into ruling it, and they will not rule. So they look for a new place where stewardship can be shared. They
   leave out of principle and disappointment, not weariness, and they could change their minds.
 - **Stewards or guardians, never "gardeners".** Gardening is too centred on people for them.
-- **It is slow and old.** They have been leaving for hundreds of years, one house at a time. Evenglade is one of the last
+- **It is slow and old.** They have been leaving for hundreds of years, one Keeping at a time. Evenglade is one of the last
   elven strongholds, and now its people have begun to leave too.
 - **The evil does not drive them out, but the timing is no accident.** Both grow in the same gap: the peoples let go of each
   other, and the dark crept in where they had stood together.
-- **The houses do not agree.** There are several kinds of elves (note 09). Some houses have gone, some are packing, some
-  want to stay. See "The four elf houses" below.
+- **The Keepings do not agree.** There are several kinds of elves (note 09). Some have gone, some are packing, some
+  want to stay. See "The four Keepings" below.
 - **The small folk never stopped.** Their share was to feed whoever comes, and the valley still does it without knowing why.
   When the player comes to Evenglade from the hall, the elves meet a share that is still being kept.
 - **They leave to the south, by sea.** Not east: that would take them past Highsill and the war. The valley's own beach lies
@@ -54,10 +54,10 @@ voice in letters, never met (Stardew: the grandfather has died and is met throug
 
 ### Thalwen, the one who came back (owner, 2026-12-26)
 
-- **She came back.** Her house was among the first to sail south, hundreds of years ago. She crossed back over the sea, so
+- **She came back.** Her Keeping, the Water, was among the first to sail south, hundreds of years ago. She crossed back over the sea, so
   leaving is not final: a ship can return.
 - **Her kin is why she came.** The elf in Evenglade who knew her long ago (note 09, "The sea elf") is her
-  sibling, who stayed behind when her house left. The two may also have shared a stewardship. The token she sends and the
+  sibling, who stayed behind when the Water left. The two may also have shared a stewardship. The token she sends and the
   keepsake that answers it pass between them.
 - **Kin, not a spouse,** because Thalwen is a marriage candidate in ring 1. Nobody is waiting for her in that way, so her
   romance, wedding and married life stand as built.
@@ -132,34 +132,35 @@ the biggest gap in ring 1 a joke); never explained (nothing like it in Stardew, 
 _Considered:_ Candleway; Guestway, the Welcome, Fourshare, Evenway, Lampway, Hearthway; Allgate, Commonway, Mootway; one name
 only; a plain "the old road" (Stardew, from memory, unchecked).
 
-### The four elf houses (owner, 2026-12-26)
+### The four Keepings (owner, 2026-12-26)
 
-One people, four houses. An elf is not born into a house. Once grown, each chooses what to be a steward of, which is how two
-sisters can belong to different houses. Elves live near what they care for, so other people name them by place.
+One people, four Keepings: the Keeping of Water, of Trees, of Living Things and of Memory. An elf is not born into one. Once grown, each chooses what to be a steward of, which is how two
+sisters can belong to different Keepings. In speech: "She is of the Trees." "Which Keeping are you?" Elves live near what they care for, so other people name them by place.
 
-| House (working name) | Cares for | Lives | Everyday name | Leaving? | Known |
+| Keeping | Cares for | Lives | Everyday name | Leaving? | Known |
 | --- | --- | --- | --- | --- | --- |
 | Water | Wells, rivers, the sea | Shores, rivers, wells | Sea elves | Sailed among the first | Thalwen |
 | Trees | Woods, the road's trees | Deep in the woods | Wood elves | Wants to stay | Vesperine |
-| Living things | Animals, and healing | Meadows and clearings | Meadow elves | Divided | Aurelle, perhaps |
+| Living Things | Animals, and healing | Meadows and clearings | Meadow elves | Divided | Aurelle, perhaps |
 | Memory | Songs, weaving, old stories | The halls of Evenglade | Hall elves | Packing now | Nobody yet |
 
-- A player sees wood elves and sea elves and understands at once. Only those who ask learn that the house is chosen.
-- Each house that leaves takes something with it. Water has gone, so the wells along the road go untended. If Memory goes, the
+- A player sees wood elves and sea elves and understands at once. Only those who ask learn that a Keeping is chosen.
+- Each Keeping that leaves takes something with it. Water has gone, so the wells along the road go untended. If Memory goes, the
   best keepers of the alliance's story go too.
-- Each house can give ring 2 its own look, goods and tasks.
+- **Never "house" for the elves:** the twelve houses are the ones along the road. "Keepers" is already in Old Greencoat's letter ("To the keepers of Evenglade").
+- Each Keeping can give ring 2 its own look, goods and tasks.
 
-_Considered:_ houses by homeland alone (easy to recognise, but nearest to Tolkien, and the sisters need a complicated
-explanation); by family line (the sisters would share a house); no houses (Stardew, from memory, unchecked).
+_Considered:_ dividing them by homeland alone (easy to recognise, but nearest to Tolkien, and the sisters need a complicated
+explanation); by family line (the sisters would share one); no groups (Stardew, from memory, unchecked). For the word: house, Charge, Care, Circle. For the names: Well, Bough, Nest, Thread; times of day.
 
 ## Open
 
-1. Vesperine: her look and nature. Her house wants to stay; whether she does herself is not said yet.
+1. Vesperine: her look and nature. Her Keeping wants to stay; whether she does herself is not said yet.
 2. The war: who or what Highsill fights, whether anyone we know is lost, and how it ends.
 3. How Aldreth telling Highsill about the valley plays into the ending.
 4. Who wrote the warning in the guest book. An idea, not settled: Dickon Carter, who has two mules before the gap and one after.
-5. Whether Aurelle, the elf healer in Hearthwell, is of the house of living things, and why she came to the valley. She already lives and works among the small folk.
-6. The elf houses: their final names, their heads and their looks.
+5. Whether Aurelle, the elf healer in Hearthwell, is of the Living Things, and why she came to the valley. She already lives and works among the small folk.
+6. The four Keepings: their heads and their looks.
 
 ## Changes to pass on
 
@@ -173,6 +174,6 @@ For the session that owns notes 09, 144 and 148 and the game text.
   not hint at it further.
 - Note 09, "Kestrey and the rings" ("Dropped from note 144") and "The warden head": how Aldreth descends is settled here.
 - Note 09, "Kestrey and the rings", last bullet: why the name stood in the guest book is settled here.
-- Note 09, "Elves" and "Open questions": there are four elf houses, settled here.
+- Note 09, "Elves" and "Open questions": the elf "houses" are now four Keepings, settled here. Say Keeping, not house, for the elves.
 - Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
