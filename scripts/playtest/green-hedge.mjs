@@ -1,6 +1,6 @@
 // Visits the Harvest Showing and Hollow Eve in both years (note 147 M7): takes pictures at the festivals'
 // hours, and walks a maze from the plaza to its chest with the arrow keys.
-// Run with `npm run dev` going: node scripts/playtest/green-hedge.mjs [green|odd|even]
+// Run with `npm run dev` going: [VIEW=1600x1000] node scripts/playtest/green-hedge.mjs [green|odd|even]
 import { mkdirSync, readFileSync } from "node:fs";
 import {
   launch,
@@ -23,6 +23,9 @@ const mapOf = (id) =>
     ),
   );
 const { b, p, errs } = await launch({ fresh: true });
+// VIEW=1600x1000 shows most of a map in one picture. The scenes lay out again on the first map.
+const [width, height] = (process.env.VIEW ?? "").split("x").map(Number);
+if (width && height) await p.setViewportSize({ width, height });
 const bot = new Bot(p, errs);
 bot.skipScenes = true;
 const shot = (tag) => p.screenshot({ path: `${OUT}/${tag}.png` });
@@ -30,15 +33,6 @@ const farm = (fn, arg) =>
   p.evaluate(
     `(${fn})(window.__game.scene.getScene("farm"), ${JSON.stringify(arg)})`,
   );
-/** The same, in a large window that shows most of the map. */
-const wide = async (tag) => {
-  const was = p.viewportSize();
-  await p.setViewportSize({ width: 1600, height: 1000 });
-  await sleepMs(700);
-  await shot(`${tag}-wide`);
-  await p.setViewportSize(was);
-  await sleepMs(400);
-};
 let hints = true;
 const goto = async (patch) => {
   await p.evaluate((x) => window.farmState(x), {
@@ -75,7 +69,6 @@ async function green() {
     await place(x, y);
     await sleepMs(700);
     await shot(`green-${minutes}-${x}-${y}`);
-    if (x === 16) await wide(`green-${minutes}`);
   }
 }
 
@@ -151,7 +144,6 @@ async function maze(id, year, chest) {
   for (const minutes of [1200, 1320]) {
     await goto({ year, dayOfSeason: 21, minutes, map: id });
     await shot(`${id}-${minutes}-plaza`);
-    await wide(`${id}-${minutes}`);
   }
   const way = route(id, await tile(), [chest[0] - 1, chest[1]]);
   log(`${id}: ${way.length} tiles to the chest`);

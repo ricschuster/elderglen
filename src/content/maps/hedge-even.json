@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 6,
-  "nextobjectid": 70,
+  "nextobjectid": 74,
   "properties": [
     {
       "name": "placeholder",
@@ -140,13 +140,13 @@
         1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1,
         1, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1,
         1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1,
-        1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0,
+        1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0,
         1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1,
         1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0,
-        1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0,
-        1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0,
+        1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1,
-        1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0,
+        1, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0,
         1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1
       ]
@@ -640,6 +640,86 @@
         },
         {
           "id": 28,
+          "name": "eve-gourd",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 24,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "eve-gourd"
+            }
+          ]
+        },
+        {
+          "id": 29,
+          "name": "corn-stook",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 56,
+          "y": 312,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "corn-stook"
+            }
+          ]
+        },
+        {
+          "id": 30,
+          "name": "hay-seat",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 24,
+          "y": 328,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "hay-seat"
+            }
+          ]
+        },
+        {
+          "id": 31,
+          "name": "eve-gourd",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 40,
+          "y": 344,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "eve-gourd"
+            }
+          ]
+        },
+        {
+          "id": 32,
           "name": "hedge-wicket",
           "class": "scenery",
           "type": "scenery",
@@ -659,7 +739,7 @@
           ]
         },
         {
-          "id": 29,
+          "id": 33,
           "name": "eve-scarecrow",
           "class": "scenery",
           "type": "scenery",
@@ -679,7 +759,7 @@
           ]
         },
         {
-          "id": 30,
+          "id": 34,
           "name": "eve-gourds",
           "class": "scenery",
           "type": "scenery",
@@ -699,7 +779,7 @@
           ]
         },
         {
-          "id": 31,
+          "id": 35,
           "name": "eve-ghost",
           "class": "scenery",
           "type": "scenery",
@@ -719,7 +799,7 @@
           ]
         },
         {
-          "id": 32,
+          "id": 36,
           "name": "eve-raven",
           "class": "scenery",
           "type": "scenery",
@@ -739,7 +819,7 @@
           ]
         },
         {
-          "id": 33,
+          "id": 37,
           "name": "eve-guest",
           "class": "scenery",
           "type": "scenery",
@@ -759,7 +839,7 @@
           ]
         },
         {
-          "id": 34,
+          "id": 38,
           "name": "hedge-sign",
           "class": "scenery",
           "type": "scenery",
@@ -779,7 +859,7 @@
           ]
         },
         {
-          "id": 35,
+          "id": 39,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -799,7 +879,7 @@
           ]
         },
         {
-          "id": 36,
+          "id": 40,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -819,7 +899,7 @@
           ]
         },
         {
-          "id": 37,
+          "id": 41,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -839,7 +919,7 @@
           ]
         },
         {
-          "id": 38,
+          "id": 42,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -859,7 +939,7 @@
           ]
         },
         {
-          "id": 39,
+          "id": 43,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -879,7 +959,7 @@
           ]
         },
         {
-          "id": 40,
+          "id": 44,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -899,7 +979,7 @@
           ]
         },
         {
-          "id": 41,
+          "id": 45,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -919,7 +999,7 @@
           ]
         },
         {
-          "id": 42,
+          "id": 46,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -939,91 +1019,11 @@
           ]
         },
         {
-          "id": 43,
-          "name": "hedge-lantern",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 136,
-          "y": 120,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "hedge-lantern"
-            }
-          ]
-        },
-        {
-          "id": 44,
-          "name": "hedge-lantern",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 200,
-          "y": 120,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "hedge-lantern"
-            }
-          ]
-        },
-        {
-          "id": 45,
-          "name": "hedge-lantern",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 280,
-          "y": 120,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "hedge-lantern"
-            }
-          ]
-        },
-        {
-          "id": 46,
-          "name": "hedge-lantern",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 376,
-          "y": 120,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "hedge-lantern"
-            }
-          ]
-        },
-        {
           "id": 47,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
-          "x": 472,
+          "x": 136,
           "y": 120,
           "width": 0,
           "height": 0,
@@ -1043,6 +1043,86 @@
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
+          "x": 200,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "hedge-lantern"
+            }
+          ]
+        },
+        {
+          "id": 49,
+          "name": "hedge-lantern",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 280,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "hedge-lantern"
+            }
+          ]
+        },
+        {
+          "id": 50,
+          "name": "hedge-lantern",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 376,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "hedge-lantern"
+            }
+          ]
+        },
+        {
+          "id": 51,
+          "name": "hedge-lantern",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 472,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "hedge-lantern"
+            }
+          ]
+        },
+        {
+          "id": 52,
+          "name": "hedge-lantern",
+          "class": "scenery",
+          "type": "scenery",
           "x": 264,
           "y": 152,
           "width": 0,
@@ -1059,7 +1139,7 @@
           ]
         },
         {
-          "id": 49,
+          "id": 53,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1079,7 +1159,7 @@
           ]
         },
         {
-          "id": 50,
+          "id": 54,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1099,7 +1179,7 @@
           ]
         },
         {
-          "id": 51,
+          "id": 55,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1119,7 +1199,7 @@
           ]
         },
         {
-          "id": 52,
+          "id": 56,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1139,7 +1219,7 @@
           ]
         },
         {
-          "id": 53,
+          "id": 57,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1159,7 +1239,7 @@
           ]
         },
         {
-          "id": 54,
+          "id": 58,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1179,7 +1259,7 @@
           ]
         },
         {
-          "id": 55,
+          "id": 59,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1199,7 +1279,7 @@
           ]
         },
         {
-          "id": 56,
+          "id": 60,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1219,7 +1299,7 @@
           ]
         },
         {
-          "id": 57,
+          "id": 61,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1239,7 +1319,7 @@
           ]
         },
         {
-          "id": 58,
+          "id": 62,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1259,7 +1339,7 @@
           ]
         },
         {
-          "id": 59,
+          "id": 63,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1279,7 +1359,7 @@
           ]
         },
         {
-          "id": 60,
+          "id": 64,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1299,7 +1379,7 @@
           ]
         },
         {
-          "id": 61,
+          "id": 65,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1319,7 +1399,7 @@
           ]
         },
         {
-          "id": 62,
+          "id": 66,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1339,7 +1419,7 @@
           ]
         },
         {
-          "id": 63,
+          "id": 67,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1359,7 +1439,7 @@
           ]
         },
         {
-          "id": 64,
+          "id": 68,
           "name": "hedge-lantern",
           "class": "scenery",
           "type": "scenery",
@@ -1379,7 +1459,7 @@
           ]
         },
         {
-          "id": 65,
+          "id": 69,
           "name": "hedge-ball",
           "class": "scenery",
           "type": "scenery",
@@ -1399,7 +1479,7 @@
           ]
         },
         {
-          "id": 66,
+          "id": 70,
           "name": "hedge-ball",
           "class": "scenery",
           "type": "scenery",
@@ -1419,7 +1499,7 @@
           ]
         },
         {
-          "id": 67,
+          "id": 71,
           "name": "hedge-ball",
           "class": "scenery",
           "type": "scenery",
@@ -1439,7 +1519,7 @@
           ]
         },
         {
-          "id": 68,
+          "id": 72,
           "name": "hedge-ball",
           "class": "scenery",
           "type": "scenery",
@@ -1459,7 +1539,7 @@
           ]
         },
         {
-          "id": 69,
+          "id": 73,
           "name": "hedge-ball",
           "class": "scenery",
           "type": "scenery",

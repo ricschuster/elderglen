@@ -258,6 +258,13 @@ const PLAZA = [
   ["corn-stook", 1, 14],
   ["eve-gourd", 3, 14],
 ];
+/** The even year's plaza runs further south. */
+const PLAZA_SOUTH = [
+  ["eve-gourd", 1, 17],
+  ["corn-stook", 3, 19],
+  ["hay-seat", 1, 20],
+  ["eve-gourd", 2, 21],
+];
 const SIGHTS = {
   "scare-a": "eve-scarecrow",
   "scare-b": "eve-gourds",
@@ -350,6 +357,7 @@ const mazes = ["hedge", "hedge-even"].map((id) => {
   const f = spots[id === "hedge" ? "hollow-eve" : "hollow-eve@even"];
   dress(map, { ...f, spots: { ...f.spots, hester: f.spots.cuthbert } }, [
     ...PLAZA,
+    ...(id === "hedge-even" ? PLAZA_SOUTH : []),
     ...map
       .objects("service")
       .filter((s) => SIGHTS[s.o.name])
