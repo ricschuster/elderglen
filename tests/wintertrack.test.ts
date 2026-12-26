@@ -3,9 +3,14 @@ import {
   TRACK_FILL,
   TRACK_RIM,
   isTrackColour,
-  trackMask,
+  roadCells,
+  TRACK_MARK,
+  TRACK_EARTH,
+  TRACK_SNOW,
+  trackMarks,
   trackPixel,
   trackRim,
+  trodden,
 } from "../src/core/wintertrack";
 
 function image(
@@ -41,7 +46,24 @@ describe("winter track", () => {
     }
   });
 
-  it("rims the edge against snow, soft inside, leaving the middle", () => {
+  it("breaks the edge into shade, snow and a little bare earth, no line", () => {
+    const seen = new Map<string, number>();
+    for (let x = 0; x < 3000; x++) {
+      const c = trodden(x, 40, 1)!;
+      const kind = TRACK_EARTH.includes(c)
+        ? "earth"
+        : c === TRACK_SNOW
+          ? "snow"
+          : "shade";
+      seen.set(kind, (seen.get(kind) ?? 0) + 1);
+    }
+    expect(seen.get("shade")).toBeLessThan(2100);
+    expect(seen.get("snow")).toBeGreaterThan(600);
+    expect(seen.get("earth")).toBeGreaterThan(60);
+    expect(seen.get("earth")).toBeLessThan(900);
+  });
+
+  it("treads the edge against the snow and leaves the snow", () => {
     const w = 16;
     const d = image(w, 16, (x, y) => x >= 4 && x < 12 && y >= 4 && y < 12);
     trackRim(d, w, 16);
@@ -49,17 +71,54 @@ describe("winter track", () => {
       const i = (y * w + x) * 4;
       return [d[i], d[i + 1], d[i + 2]];
     };
-    expect(at(4, 8)).toEqual([...TRACK_RIM[0]!]);
-    expect(at(7, 7)).not.toEqual([...TRACK_RIM[0]!]);
-    expect(isTrackColour(...(at(7, 7) as [number, number, number]))).toBe(true);
+    expect(at(4, 8)).toEqual([...trodden(4, 8, 1)!]);
+    expect(at(7, 7)).toEqual([...(trodden(7, 7, 3) ?? trackPixel(7, 7))]);
     expect(at(0, 0)).toEqual([235, 245, 248]);
-    expect(trackMask(d, w, 16)[8 * w + 4]).toBe(1);
   });
 
   it("does not rim the image border", () => {
     const w = 8;
-    const d = image(w, 8, () => true);
-    trackRim(d, w, 8);
-    expect(d[0]).toBe(trackPixel(0, 0)[0]);
+    // No edge there, only what lies on the open track.
+    expect([
+      ...trackRim(
+        image(w, 8, () => true),
+        w,
+        8,
+      ),
+    ]).toEqual(Array(w * 8).fill(3));
+  });
+
+  it("lays marks well inside the rim only, the same on every run", () => {
+    const w = 400;
+    const h = 200;
+    const draw = () => {
+      const d = image(w, h, (_, y) => y >= 80 && y < 120);
+      const depth = trackRim(d, w, h);
+      const before = d.slice();
+      trackMarks(d, depth, w, h, 7);
+      return { d, depth, before };
+    };
+    const { d, depth, before } = draw();
+    let marked = 0;
+    for (let i = 0; i < w * h; i++) {
+      if (d[i * 4] === before[i * 4]) continue;
+      marked++;
+      expect(depth[i]).toBe(3);
+      expect([TRACK_MARK.pressed[0], TRACK_MARK.crumb[0]]).toContain(d[i * 4]);
+    }
+    expect(marked).toBeGreaterThan(100);
+    expect(marked).toBeLessThan(w * 40 * 0.2);
+    expect(draw().d).toEqual(d);
+  });
+
+  it("takes a farm's paths and the earth that leads on from them as road", () => {
+    // P path, e earth, . anything else.
+    const rows = ["Pee.e", "...e.", "ee..."];
+    const at = (c: string) => (x: number, y: number) => rows[y]![x] === c;
+    const cells = roadCells(5, 3, at("P"), at("e"));
+    expect([...cells]).toEqual([1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    expect(roadCells(5, 3, at("P"), () => false).reduce((a, b) => a + b)).toBe(
+      1,
+    );
   });
 });

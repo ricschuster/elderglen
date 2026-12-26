@@ -182,6 +182,7 @@ north bridge must draw as river. Rulings:
   paths and the square become a smooth pale blue trodden snow track with a soft edge, as
   Stardew's dirt paths in winter: clearly visible, but snow coloured. Not the grey speckled
   slush with a brown rim, and not hidden under the lawn's snow. Tilled soil is unchanged.
+  Since 2026-12-26 on the wild maps' earth roads too, with footprints and dry grass (note 147 W3).
 
 ## Village rivers (2026-12-07)
 

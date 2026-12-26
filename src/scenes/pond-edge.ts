@@ -1,5 +1,6 @@
 import type { PondShape } from "../core/pondshape";
 import { DEPTH_CAP } from "../core/pondshape";
+import { type Work } from "../core/work";
 import { variantHash } from "../core/dualgrid";
 
 /** Draws a ground layer's pieces onto a scratch canvas whose top left is map pixel (x0, y0). */
@@ -9,7 +10,7 @@ export type DrawLayer = (
   y0: number,
   /** The map cells that are read, when not all of them are. */
   seen?: (tx: number, ty: number) => boolean,
-) => void;
+) => Work<void>;
 
 /** Where the sea lies on a wild map (note 147 E1), and where the canvas starts. */
 export interface Coast {
@@ -104,7 +105,7 @@ function raggedBank(x: number, y: number, depth: number): boolean {
  * `coast`, the water by the sea is open to its outline and the ground beside it is left
  * as it is painted (sand), for `paintShore`.
  */
-export function paintPondEdges(
+export function* paintPondEdgesWork(
   ctx: CanvasRenderingContext2D,
   ts: number,
   shapes: readonly PondShape[],
@@ -113,14 +114,18 @@ export function paintPondEdges(
   drawWater: DrawLayer,
   drawGrass: DrawLayer,
   coast?: Coast,
-): void {
-  const scratch = (shape: PondShape, part: BoxPart, draw: DrawLayer) => {
+): Work<void> {
+  const scratch = function* (
+    shape: PondShape,
+    part: BoxPart,
+    draw: DrawLayer,
+  ): Work<Uint8ClampedArray> {
     const c = document.createElement("canvas");
     c.width = part.out.width;
     c.height = part.out.height;
     const cx = c.getContext("2d", { willReadFrequently: true })!;
     cx.imageSmoothingEnabled = false;
-    draw(cx, shape.x0 + part.x, shape.y0 + part.y);
+    yield* draw(cx, shape.x0 + part.x, shape.y0 + part.y);
     return cx.getImageData(0, 0, c.width, c.height).data;
   };
   for (const shape of shapes) {
@@ -130,12 +135,18 @@ export function paintPondEdges(
     const { left, top, out } = part;
     // Most of a long river's box is open ground: only the cells its outline or the water
     // touch are looked at (note 147 E4).
+    yield;
     const cells = touched(shape, part, ts, isWater);
     const seen = (tx: number, ty: number) => cells.has(ty * CELL_ROW + tx);
-    const water = scratch(shape, part, (c, x, y) => drawWater(c, x, y, seen));
-    const grass = scratch(shape, part, (c, x, y) => drawGrass(c, x, y, seen));
+    const water = yield* scratch(shape, part, (c, x, y) =>
+      drawWater(c, x, y, seen),
+    );
+    const grass = yield* scratch(shape, part, (c, x, y) =>
+      drawGrass(c, x, y, seen),
+    );
     const px = out.data;
-    for (let y = part.y; y < part.y + out.height; y++)
+    for (let y = part.y; y < part.y + out.height; y++) {
+      if ((y & 15) === 0) yield;
       for (let x = part.x; x < part.x + out.width; x++) {
         const run = ts - ((((x0 + x) % ts) + ts) % ts);
         if (
@@ -173,6 +184,7 @@ export function paintPondEdges(
         px[j + 2] = from[at + 2]!;
         px[j + 3] = 255;
       }
+    }
     ctx.putImageData(out, left, top);
   }
 }

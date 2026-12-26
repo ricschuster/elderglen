@@ -6,7 +6,15 @@
 // (BASE_URL=http://localhost:5174/ if the dev server picked another port.)
 // A cast here means the fishing screen opens on that water kind, a charged cast
 // lands and a bite is rolled; the bar fight itself is covered by the unit tests.
-import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
+import {
+  arrived,
+  launch,
+  Bot,
+  log,
+  sleepMs,
+  finding,
+  findings,
+} from "./lib.mjs";
 
 const { b, p, errs } = await launch({ fresh: true });
 const bot = new Bot(p, errs);
@@ -61,7 +69,7 @@ if (d.map !== "farm") finding(`expected the farm, on ${d.map}`);
 await bot.walkTo(46, 63);
 await bot.face("down");
 await bot.key("KeyX", 200);
-await sleepMs(900);
+await arrived(p);
 d = await bot.dbg();
 log(`after the south exit: ${d.map} at ${JSON.stringify(d.tile)}`);
 if (d.map !== "delta") {

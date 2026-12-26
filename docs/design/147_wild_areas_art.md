@@ -1,6 +1,6 @@
 # 147 Wild areas art
 
-Status: **settled** (owner, 2026-12-25), being built. The goal: no placeholder art left on any outdoor map. Done when Claude is
+Status: **settled** (owner, 2026-12-25), built 2026-12-26; the owner has not looked yet. The goal: no placeholder art left on any outdoor map. Done when Claude is
 at least 90 percent sure that the art works, is consistent across the game, and that a player who comes from a game like Stardew
 Valley will enjoy it.
 
@@ -60,7 +60,8 @@ Valley will enjoy it.
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
 | M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain), M3 (Quarry), M4 (delta with the Beach), M5 (cove), M6 (Secret Woods) and M7 (the green and both mazes) built 2026-12-25 |
 | F1 | Woodland farm: the real cottage, the cave's rock face, roads, trees in groups | built 2026-12-25 |
-| R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
+| W3 | Borders between maps: one road, the narrow way to the Secret Woods, quick first visits | built 2026-12-26 |
+| R | Old saves on new maps, all seasons and night, performance, whole game consistency review | done 2026-12-26, see R7 |
 
 A reshaped map must also mind: villager walks (note 80), heart event stages, festival layers, forage regions, the wild pond and
 river water zones, and **old saves** (saved trees, rocks and drops may now lie in water or rock).
@@ -608,4 +609,76 @@ Every choice here is Claude's; the owner has not seen it yet. Lots, streets, squ
 - **Inn:** `inn-fall.png` turns the turf roof as its neighbours' do. No note said the green was meant.
 - **Closed tiles and old saves:** `layoutRev` 2. A player or a parked horse left on a tile that is closed now moves to the nearest open one.
 - **Record:** `scripts/maps/reshape-hearthwell.mjs`. **Review images:** `art-source/build/review/wild/w2-*.png`.
+- **Second round, 2026-12-26 (W2b, after an independent review; Claude's decisions):**
+  - *Homes on the wild maps:* the Forest's farmstead and tower, the fisher's hut and the elf's cottage have lit windows, the Mountain's
+    forge its fire and wall lamp (`villagelights.ts`). Four lanterns in the Forest, two by the farmstead and two at the main crossing
+    (`scripts/maps/lanterns-forest.mjs`); the rest of the Forest stays dark.
+  - *Winter pictures:* the inn's turf and the grass on the hall's terrace had kept their summer greens; they take their neighbours' tones, and
+    the terrace's ends are ragged. The reeds at the fisher's hut stand dry. No other building's winter picture had bright green left.
+  - *The wedding* (`src/core/weddingdress.ts`): a flower arch over Cuthbert, a runner with petals, garlands, hay seats and tubs, in the season's
+    flowers; in winter evergreen, berries, benches and candles. Pictures of the scene only: no tile, place or line changed.
+  - *North west lawn:* 25 trees in six clumps with open glades, for 27 single ones (`reshape-hearthwell-2.mjs`). `layoutRev` stays 2, since
+    the player and the horse are looked over on every load.
+  - *Pools on snow* fall off from their middle and reach a third further, on every map in winter, so no disc shows. The square has a lantern on the
+    well and the stall, and a faint light in its middle that is left out while a festival stands there.
+  - *Woodland farm:* the oak at (11, 10) stood before Dilly and the pet on their first morning; it is at (31, 15) in a new game.
 - **Left:** the bridge into the square has no lantern on its east side, and the floor of the green stays open for weddings.
+
+### W3: borders between maps (2026-12-26)
+
+What a player saw jump on the way from map to map, after the final review (`final-borders-*.png`). All decisions are Claude's.
+
+- **One road colour:** every earth road is the plain field earth Hearthwell's were approved with. The wild maps' paler dust (E4) and the
+  farms' cream path tiles are gone. No map file changed: `path` cells are only drawn as field earth, with the soft outline, on both farms
+  too (`wildEarth` in `art-terrain.ts`), and a farm's road runs on through the margin. The path's pebbles and worn rim
+  (note 119 step 12.14, `pathedge.ts`) went with the cream tiles.
+- **One winter track:** ruling G9's packed snow, fill and rim, on the wild maps' roads and earth trails. Stone floors and sand stay. On the
+  Woodland farm, whose roads are field earth, the earth that leads on from a gate is track as well; the Standard farm's other field
+  earth stays under the snow (note 120 ruling 4).
+- **Not a stream (W3b, after the review):** the track is only a little bluer and darker than the snow. No blue line at its rim: the edge is
+  broken snow with bare earth here and there. On it lie thin patches of snow, boot prints and, at the rim, dry grass, on every map alike
+  (`wintertrack.ts`). Cart ruts were tried and read as cracks in ice.
+- **Exits:** a map edge that leads outdoors is walked through however narrow (`doorstep.ts`), so the Forest's 2 tile way to the Secret
+  Woods needs no Action. The log still shuts it. A test walks every edge exit of every map both ways. Not at an edge, so
+  still by Action: the ferry, the carts of the festival maps, and doors, the Woodland farm's cave among them.
+- **First visits (W3b):** the ground of the maps next door is painted ahead (`bake-ahead.ts`), as follows:
+  - The slow sums (grass tones, woods floor, outlines, ponds, drifts) go to up to three workers (`core/awayjobs.ts`, `away.ts`). Without
+    workers the game does them itself. The painting left on the game's thread fell from about 1.8 s to 0.6 s for the summer Forest.
+  - The way out the player walks towards comes first (`core/ways.ts`); what was begun for another map is kept.
+  - It takes 4 ms of a frame while walking and 8 at rest, and up to 9 and 13 when the frame has time left.
+  - It starts on the title and new game screens, and from indoors it paints the maps round the one outside.
+  - A map that is not done when the screen is dark is finished there bit by bit, for 3 s at most, not in one long stop.
+  - Up to 22 million pixels of finished ground are kept (88 MB, was 52), so Hearthwell and its neighbours all stay.
+- **Times (W3b)**, fresh game without the title screen, production build, headless, middle of three runs, from leaving to the first
+  frame there (200 ms of it the fade out). "Longest stop" is the longest frame on the way:
+
+  | First visit | Without W3 | Now | Longest stop, without and now |
+  | --- | --- | --- | --- |
+  | Farm to Forest, 8 to 9 s of walking | 2.7 s | 1.1 s | 2.3 s, 0.6 s |
+  | Farm to Hearthwell, 6 s | 2.2 s | 0.9 s | 1.9 s, 0.4 s |
+  | Hearthwell to Mountain, 30 s | 1.4 s | 0.5 s | 1.1 s, 0.3 s |
+  | Farm to Forest, left at once | 3.1 s | 2.5 s | 2.5 s, 0.5 s |
+  | Farm to Hearthwell, left at once | 2.5 s | 1.9 s | 1.9 s, 0.4 s |
+  | Winter, farm to Forest, 8 s at the gate | 4.3 s | 0.9 s | 4.0 s, 0.5 s |
+  | Winter, farm to Hearthwell, 10 s | 4.0 s | 0.7 s | 3.7 s, 0.3 s |
+  | Winter, Hearthwell to Mountain, 30 s | 2.3 s | 0.6 s | 2.0 s, 0.2 s |
+
+  On the dev server farm to Forest is 2.8 s without W3, 1.6 s with the first W3 and 1.0 s now; the review's 5 s was not seen again.
+  After 6 s on the title screen, leaving for the Forest at once takes 0.9 s.
+- **Left on speed:** walking frames in the headless browser, which draws in software, went from about 37 to 45 ms in the middle. Not
+  yet tried on a tablet, nor the workers in the desktop app. Making the sprites on arrival (0.3 to 0.5 s) is the stop that is left.
+- **Review images:** `art-source/build/review/wild/w3-*.png`, and `w3b-*.png` for the winter track before and after.
+
+### R7: the final review (2026-12-26)
+
+An independent reviewer's scores: the art works 94, consistent across the game 93, a Stardew player enjoys it 90. Nothing had to be
+fixed before the merge. All exits of two loops round the valley worked in summer and winter. First visits took 0.7 to 1.2 s on the dev
+server under load, with a longest stop of 0.6 s.
+
+Left, can wait:
+
+- **Winter nights:** the track almost vanishes between lamps (Hearthwell's crossroads, the Forest's south road).
+- **Winter drifts:** the blue outline is loud, like a line on a chart, strongest at dusk; some sides are stepped and upright.
+- **"Cart" label** with no cart drawn: before Hearthwell's inn and on both farms.
+- **Woodland farm:** road and field are the same earth in spring and summer.
+- **Not checked by this reviewer:** autumn, rain, a tablet, the desktop app; the cove, the Beach, the mazes and the festivals only by playtest.

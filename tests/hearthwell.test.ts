@@ -562,13 +562,37 @@ describe("the village's light (note 147 W2)", () => {
         id,
       ).toBe(true);
     }
-    expect(houseGlows(town, "forest", true)).toEqual([]);
+  });
+  it("lights the homes that stand alone on the wild maps", () => {
+    for (const [map, ids] of [
+      ["forest", ["farmstead", "hermit"]],
+      ["mountain", ["forge"]],
+      ["delta", ["fisher", "elf"]],
+    ] as const) {
+      const wild = maps.get(map);
+      const glows = houseGlows(wild, map, false);
+      for (const id of ids) {
+        const door = wild.exits.find((e) => e.id === id)!;
+        expect(
+          glows.filter((l) => Math.hypot(l.x - door.x, l.y - door.y) < 9)
+            .length,
+          id,
+        ).toBeGreaterThanOrEqual(2);
+      }
+    }
+    expect(houseGlows(town, "farm", true)).toEqual([]);
   });
   it("keeps the middle of the square dark enough for its festivals", () => {
     const pools = [
-      ...houseGlows(town, "hearthwell", true),
+      ...houseGlows(town, "hearthwell", true, true),
       ...sceneryGlows(town.scenery),
     ];
+    // On any other evening the lamps round it leave a faint light there.
+    const faint = houseGlows(town, "hearthwell", true).filter(
+      (l) => l.strength !== undefined,
+    );
+    expect(faint).toHaveLength(1);
+    expect(faint[0]!.strength).toBeLessThan(0.5);
     for (const [x, y] of [
       [74, 70],
       [70, 70],

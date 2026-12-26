@@ -273,7 +273,10 @@ export function paintVillage(env: MapArtEnv): Set<string> {
       part: DoorPart,
     ): T => env.add(object.setData(SHOP_DOOR_DATA, `${d.exit}|${part}`));
     // The overlays fade with the picture they lie on.
-    const followers: Phaser.GameObjects.Image[] = [];
+    const followers: Phaser.GameObjects.Image[] = [
+      ...((pic.getData(FADE_FOLLOW_DATA) as
+        Phaser.GameObjects.Image[] | undefined) ?? []),
+    ];
     pic.setData(FADE_FOLLOW_DATA, followers);
     for (const part of ["shut", "open"] as const) {
       const overlayKey = season(`${d.id}-door-${part}-spring`);
@@ -415,6 +418,13 @@ function paintSquareProps(
     if (!k) return;
     env.add(footOrigin(env.scene.add.image(x, y, k), k).setDepth(sortDepth(y)));
     if (shadow > 0) env.add(footShadow(env.scene, x, y - 1, shadow));
+    // The lantern hung on it at dusk (note 147 W2b).
+    const litKey = k.replace(/-([a-z]+)$/, "-lit-$1");
+    if (!env.scene.textures.exists(litKey)) return;
+    const lit = footOrigin(env.scene.add.image(x, y, litKey), litKey)
+      .setDepth(sortDepth(y) + 0.001)
+      .setVisible(false);
+    env.add(lit.setData(LANTERN_DATA, (on: boolean) => lit.setVisible(on)));
   };
   const well = regionOf(env, "well");
   if (well)

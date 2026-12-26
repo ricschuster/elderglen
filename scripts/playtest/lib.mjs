@@ -829,3 +829,17 @@ export class Bot {
     return this.useAt(tx, ty, prefer, "KeyX");
   }
 }
+
+/** Waits out a map change: the screen stays dark until the next map is painted (note 147 W3b). */
+export async function arrived(p) {
+  await sleepMs(300);
+  await p.waitForFunction(
+    () => {
+      const farm = window.__game.scene.getScene("farm");
+      return window.__game.scene.isActive("farm") && !farm.goingTo;
+    },
+    null,
+    { timeout: 10000 },
+  );
+  await sleepMs(900);
+}

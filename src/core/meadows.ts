@@ -16,12 +16,13 @@
  * Look only. Free of Phaser and the DOM; the same map gives the same meadows every run.
  */
 import { stringSalt, variantHash } from "./dualgrid";
+import { atOnce, type Work } from "./work";
 import { isWildGround } from "./farmtypes";
 import {
   cellPixels,
   deepBox,
   grassDecor,
-  mixMask,
+  mixMaskWork,
   ZONE_NONE,
   ZONE_SUNLIT,
   type HasCell,
@@ -211,15 +212,16 @@ function tileNoise(x: number, y: number, size: number, salt: number): number {
  * off straight to 0 at its rim, the rim bent in and out by noise so the patch is
  * irregular, the most of any patch; 0 off the grass, thinned on farmland.
  */
-export function meadowDensity(
+export function* meadowDensityWork(
   map: MeadowMap,
   patches: readonly MeadowPatch[],
   seed: string,
-): Float32Array {
+): Work<Float32Array> {
   const { width, height } = map;
   const out = new Float32Array(width * height);
   const salt = stringSalt(`${seed}:meadow-rim`);
-  for (let y = 0; y < height; y++)
+  for (let y = 0; y < height; y++) {
+    if ((y & 3) === 0) yield;
     for (let x = 0; x < width; x++) {
       if (!map.grass(x, y)) continue;
       const bent =
@@ -237,8 +239,11 @@ export function meadowDensity(
       if (d && map.farmland?.(x, y)) d *= MEADOW.farmland;
       out[y * width + x] = d;
     }
+  }
   return out;
 }
+
+export const meadowDensity = atOnce(meadowDensityWork);
 
 /** The density under a clump: the tile under its middle. */
 function densityAt(
@@ -261,16 +266,18 @@ function densityAt(
  * `overlap` pixels.
  * Sorted top to bottom, the draw order. `sizes` are the stamps' of `MEADOW_FLOWERS`.
  */
-export function meadowDecor(
+export function* meadowDecorWork(
   map: MeadowMap,
   mapId: string,
   sizes: readonly { width: number; height: number }[],
   density: Float32Array,
-): PlacedDecor[] {
-  return decorMemo.get(placeKey(map, mapId, sizes, density), () =>
+): Work<PlacedDecor[]> {
+  return yield* decorMemo.work(placeKey(map, mapId, sizes, density), () =>
     computeMeadowDecor(map, mapId, sizes, density),
   );
 }
+
+export const meadowDecor = atOnce(meadowDecorWork);
 
 /** What a placing step reads: the grass and farmland cells, the stamps' sizes, the density. */
 function placeKey(
@@ -294,12 +301,12 @@ const tuftMemo = mapMemo<PlacedDecor[]>(4, copyPlaced);
 const softenMemo = mapMemo<Uint8Array>(2, copyBytes);
 const toneMemo = mapMemo<Uint8Array>(2, copyBytes);
 
-function computeMeadowDecor(
+function* computeMeadowDecor(
   map: MeadowMap,
   mapId: string,
   sizes: readonly { width: number; height: number }[],
   density: Float32Array,
-): PlacedDecor[] {
+): Work<PlacedDecor[]> {
   const { width, height, grass } = map;
   const spec = decorRules.decor.grass;
   const strays = stringSalt(`${mapId}:meadow:stray`);
@@ -380,7 +387,8 @@ function computeMeadowDecor(
   };
   const salt = stringSalt(`${mapId}:meadow`);
   const sp = MEADOW.spacing;
-  for (let gy = 0; gy < Math.ceil(h / sp); gy++)
+  for (let gy = 0; gy < Math.ceil(h / sp); gy++) {
+    if ((gy & 3) === 0) yield;
     for (let gx = 0; gx < Math.ceil(w / sp); gx++) {
       const hv = variantHash(gx, gy, salt);
       const r = ((hv >>> 8) & 0xff) / 256;
@@ -403,6 +411,7 @@ function computeMeadowDecor(
       placed.push(d2);
       file(d2);
     }
+  }
   return placed.sort((a, b) => a.y - b.y || a.x - b.x);
 }
 
@@ -411,30 +420,35 @@ function computeMeadowDecor(
  * (the mix pattern, seeded by map id + ':lawn'), the rest back to no zone. A part step
  * up, as the shade is a part step down. Returns a new array.
  */
-export function softenSunlit(
+export function* softenSunlitWork(
   zones: Uint8Array,
   width: number,
   height: number,
   grass: HasCell,
   mapId: string,
   keep: number = MEADOW.sunlitKeep,
-): Uint8Array {
-  return softenMemo.get(
+): Work<Uint8Array> {
+  yield;
+  return yield* softenMemo.work(
     `${mapId}|${keep}|${cellsKey(width, height, grass)}|${hashBytes(zones)}`,
     () => computeSoftenSunlit(zones, width, height, grass, mapId, keep),
   );
 }
 
-function computeSoftenSunlit(
+export const softenSunlit = atOnce(softenSunlitWork);
+
+function* computeSoftenSunlit(
   zones: Uint8Array,
   width: number,
   height: number,
   grass: HasCell,
   mapId: string,
   keep: number,
-): Uint8Array {
+): Work<Uint8Array> {
   const on = cellPixels(width, height, grass);
-  const mix = mixMask(width, height, `${mapId}:lawn`, on, keep);
+  yield;
+  const mix = yield* mixMaskWork(width, height, `${mapId}:lawn`, on, keep);
+  yield;
   const out = zones.slice();
   for (let i = 0; i < out.length; i++)
     if (out[i] === ZONE_SUNLIT && !mix[i]) out[i] = ZONE_NONE;
@@ -472,24 +486,27 @@ function pixelDensity(
  * fifth of a tile, plus a per pixel jitter, seeded by map id + ':meadow-tone'), so a
  * patch is solid in its middle and ragged at its rim.
  */
-export function meadowZones(
+export function* meadowZonesWork(
   zones: Uint8Array,
   map: MeadowMap,
   density: Float32Array,
   mapId: string,
-): Uint8Array {
-  return toneMemo.get(
+): Work<Uint8Array> {
+  yield;
+  return yield* toneMemo.work(
     `${placeKey(map, mapId, [], density)}|${hashBytes(zones)}`,
     () => computeMeadowZones(zones, map, density, mapId),
   );
 }
 
-function computeMeadowZones(
+export const meadowZones = atOnce(meadowZonesWork);
+
+function* computeMeadowZones(
   zones: Uint8Array,
   map: MeadowMap,
   density: Float32Array,
   mapId: string,
-): Uint8Array {
+): Work<Uint8Array> {
   const { width, height } = map;
   const w = width * CELL;
   // On a wild map the rim wanders by up to half a tile and runs on past the grass cells, so no
@@ -497,12 +514,14 @@ function computeMeadowZones(
   // not. The farms and the village keep the look they were judged with.
   const wild = isWildGround(mapId);
   const on = cellPixels(width, height, wild ? () => true : map.grass);
+  yield;
   const salt = stringSalt(`${mapId}:meadow-tone`);
   const out = zones.slice();
   const wander = wild ? CELL : 0;
   const drift = (px: number, py: number, s: number) =>
     wander && (tileNoise(px / CELL, py / CELL, 0.8, s) - 0.5) * wander;
-  for (let ty = 0; ty < height; ty++)
+  for (let ty = 0; ty < height; ty++) {
+    yield;
     for (let tx = 0; tx < width; tx++) {
       // Only tiles near a patch can take the tone.
       let near = false;
@@ -533,6 +552,7 @@ function computeMeadowZones(
           if (d * MEADOW.toneGain > n) out[i] = ZONE_MEADOW;
         }
     }
+  }
   return out;
 }
 
@@ -548,23 +568,25 @@ export const tuftLift = (springHeight: number, height: number): number =>
  * pixels inside the grass (salt map id + ':meadow-tuft'). No tuft outside a patch.
  * Sorted top to bottom. `sizes` are the stamps' of `MEADOW_TUFTS`.
  */
-export function meadowTufts(
+export function* meadowTuftsWork(
   map: MeadowMap,
   mapId: string,
   sizes: readonly { width: number; height: number }[],
   density: Float32Array,
-): PlacedDecor[] {
-  return tuftMemo.get(placeKey(map, mapId, sizes, density), () =>
+): Work<PlacedDecor[]> {
+  return yield* tuftMemo.work(placeKey(map, mapId, sizes, density), () =>
     computeMeadowTufts(map, mapId, sizes, density),
   );
 }
 
-function computeMeadowTufts(
+export const meadowTufts = atOnce(meadowTuftsWork);
+
+function* computeMeadowTufts(
   map: MeadowMap,
   mapId: string,
   sizes: readonly { width: number; height: number }[],
   density: Float32Array,
-): PlacedDecor[] {
+): Work<PlacedDecor[]> {
   const { width, height } = map;
   if (!sizes.length) return [];
   const w = width * CELL;
@@ -577,7 +599,8 @@ function computeMeadowTufts(
   const salt = stringSalt(`${mapId}:meadow-tuft`);
   const sp = MEADOW.tuftSpacing;
   const out: PlacedDecor[] = [];
-  for (let gy = 0; gy < Math.ceil(h / sp); gy++)
+  for (let gy = 0; gy < Math.ceil(h / sp); gy++) {
+    if ((gy & 3) === 0) yield;
     for (let gx = 0; gx < Math.ceil(w / sp); gx++) {
       const hv = variantHash(gx, gy, salt);
       const r = ((hv >>> 8) & 0xff) / 256;
@@ -598,5 +621,6 @@ function computeMeadowTufts(
       if (!deep(x0, y0, size.width, size.height)) continue;
       out.push({ stamp, x: x0, y: y0, flip: hv >>> 31 === 1 });
     }
+  }
   return out.sort((a, b) => a.y - b.y || a.x - b.x);
 }

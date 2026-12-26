@@ -8,9 +8,10 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
-## GOAL RUNNING: art for all wild areas (note 147, handoff 2026-12-25b)
+## NOW WITH THE OWNER: the wild areas' art (note 147, 2026-12-26)
 
-Forest done. On local branches: Hearthwell festivals, Mountain, Quarry, delta with Beach. Then cove, Secret Woods, green and mazes, Woodland farm.
+Every outdoor map is in finished art (#1196 to #1205 and the last touches). Left: the owner's look (points in handoff 2026-12-26),
+then R7's small leftovers.
 
 ## NOW WITH THE OWNER: play comments (note 146, 2026-12-25)
 

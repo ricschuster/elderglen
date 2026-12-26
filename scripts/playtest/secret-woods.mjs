@@ -75,9 +75,11 @@ await bot.shot("log-cleared");
 
 // ---- walk on through the gap and out of the west exit.
 await bot.walkTo(1, 15);
-await bot.face("left");
-await bot.key("KeyX", 200);
-await sleepMs(800);
+// Walking onto the edge is enough, no Action (note 147 W3).
+await p.keyboard.down("ArrowLeft");
+await sleepMs(400);
+await p.keyboard.up("ArrowLeft");
+await sleepMs(1500);
 d = await bot.dbg();
 if (d.map !== "secret-woods") {
   finding(`expected the secret woods, on ${d.map}`);

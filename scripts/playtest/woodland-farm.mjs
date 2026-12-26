@@ -1,7 +1,15 @@
 // The Woodland farm (note 147, F1): a new game there, every exit and door by key both ways, the shrine.
 // Run with `npm run dev` going: node scripts/playtest/woodland-farm.mjs
 // (BASE_URL=http://localhost:5174/ if the dev server picked another port.) SHOTS=<folder> saves a picture at each exit.
-import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
+import {
+  arrived,
+  launch,
+  Bot,
+  log,
+  sleepMs,
+  finding,
+  findings,
+} from "./lib.mjs";
 
 const URL = process.env.BASE_URL ?? "http://localhost:5173/";
 const { b, p, errs } = await launch({ fresh: true });
@@ -25,7 +33,11 @@ const EXITS = [
 
 try {
   await p.goto(`${URL}?new&farm=woodland`);
-  await sleepMs(3500);
+  // The start takes as long as the machine needs: wait for the game, not the clock.
+  await p.waitForFunction(() => typeof window.farmDebug === "function", null, {
+    timeout: 30000,
+  });
+  await sleepMs(1000);
   const bot = new Bot(p, errs);
   bot.skipScenes = true;
   await bot.dismissModals();
@@ -34,7 +46,7 @@ try {
     await p.keyboard.down(KEYS[dir]);
     await sleepMs(1300);
     await p.keyboard.up(KEYS[dir]);
-    await sleepMs(1000);
+    await arrived(p);
   };
   if ((await map()) !== HOME) finding(`the game starts on ${await map()}`);
   for (const [name, [x, y], dir, walks] of EXITS) {
@@ -46,7 +58,7 @@ try {
       finding(`${name}: walking out does nothing`);
     if ((await map()) === HOME) {
       await p.keyboard.press("KeyX");
-      await sleepMs(1500);
+      await arrived(p);
     }
     const there = await map();
     if (there === HOME) finding(`${name}: no way out`);
@@ -54,7 +66,7 @@ try {
     await hold(BACK[dir]);
     if ((await map()) !== HOME) {
       await p.keyboard.press("KeyX");
-      await sleepMs(1500);
+      await arrived(p);
     }
     log(`${name}: ${there}, back on ${await map()}`);
     if ((await map()) !== HOME) {

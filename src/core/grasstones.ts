@@ -13,6 +13,7 @@ import {
   decor as DECOR,
   zones as ZONES,
 } from "../../art-source/terrain/dualgrid-rules.json";
+import { atOnce, type Work } from "./work";
 import { stringSalt, variantHash } from "./dualgrid";
 import { cellsKey, copyBytes, hashBytes, mapMemo } from "./mapcache";
 
@@ -27,12 +28,12 @@ export type HasCell = (x: number, y: number) => boolean;
  * res 16): per octave [size in tiles, weight] a lattice of hashed values (the variants
  * hash, salt + 977 * octave), smoothstep blended, weighted and summed. Row major.
  */
-export function zoneNoise(
+export function* zoneNoiseWork(
   width: number,
   height: number,
   mapId: string,
   octaves: readonly (readonly number[])[],
-): Float64Array {
+): Work<Float64Array> {
   const w = width * CELL;
   const h = height * CELL;
   const out = new Float64Array(w * h);
@@ -83,9 +84,14 @@ export function zoneNoise(
     };
   });
   // Row by row through every octave, so a row is still at hand for the next one.
-  for (let y = 0; y < h; y++) for (const add of layers) add(y);
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
+    for (const add of layers) add(y);
+  }
   return out;
 }
+
+export const zoneNoise = atOnce(zoneNoiseWork);
 
 /** numpy's default (linear) quantile of values already sorted ascending. */
 export function quantileSorted(sorted: ArrayLike<number>, q: number): number {
@@ -101,11 +107,11 @@ export function quantileSorted(sorted: ArrayLike<number>, q: number): number {
  * counting the values into bins and sorting only the bins they fall in (note 147 E4), so
  * the results are exactly those of a full sort.
  */
-export function quantilesOn(
+export function* quantilesOnWork(
   a: Float64Array,
   on: Uint8Array,
   qs: readonly number[],
-): number[] {
+): Work<number[]> {
   let n = 0;
   for (let i = 0; i < on.length; i++) n += on[i]!;
   if (!n) return qs.map((q) => quantileSorted([], q));
@@ -114,7 +120,8 @@ export function quantilesOn(
     const lo = Math.floor(pos);
     return { pos, lo, hi: Math.min(n - 1, lo + 1) };
   });
-  const at = valuesAt(
+  yield;
+  const at = yield* valuesAtWork(
     a,
     on,
     ranks.flatMap((r) => [r.lo, r.hi]),
@@ -125,16 +132,19 @@ export function quantilesOn(
   });
 }
 
+export const quantilesOn = atOnce(quantilesOnWork);
+
 /** What a full ascending sort of `vals` where `on` is set (somewhere) puts at `ranks`. */
-function valuesAt(
+function* valuesAtWork(
   vals: Float64Array,
   on: Uint8Array,
   ranks: readonly number[],
-): number[] {
+): Work<number[]> {
   const n = on.length;
   let min = Infinity;
   let max = -Infinity;
   for (let i = 0; i < n; i++) {
+    if ((i & 0x3ffff) === 0) yield;
     if (!on[i]) continue;
     const v = vals[i]!;
     if (v < min) min = v;
@@ -145,8 +155,11 @@ function valuesAt(
   const BINS = 1 << 14;
   const scale = (BINS - 1) / (max - min);
   const count = new Int32Array(BINS);
-  for (let i = 0; i < n; i++)
+  yield;
+  for (let i = 0; i < n; i++) {
+    if ((i & 0x3ffff) === 0) yield;
     if (on[i]) count[((vals[i]! - min) * scale) | 0]!++;
+  }
   const binOf: number[] = [];
   const before: number[] = [];
   const wanted = new Map<number, number[]>();
@@ -161,6 +174,7 @@ function valuesAt(
     want[b] = 1;
   }
   for (let i = 0; i < n; i++) {
+    if ((i & 0x3ffff) === 0) yield;
     if (!on[i]) continue;
     const b = ((vals[i]! - min) * scale) | 0;
     if (want[b]) wanted.get(b)!.push(vals[i]!);
@@ -209,46 +223,53 @@ export const ZONE_SUNLIT = 2;
  * the clumped mix pattern. Every pixel gets a code, but a painter recolours only the
  * grass ramp, so the zones show on grass alone. All none when the map has no grass.
  */
-export function grassZones(
+export function* grassZonesWork(
   width: number,
   height: number,
   grass: HasCell,
   mapId: string,
-): Uint8Array {
+): Work<Uint8Array> {
   // Slow and pure: remembered under the map id and every grass cell (note 128, MC2).
-  return zonesMemo.get(`${mapId}|${cellsKey(width, height, grass)}`, () =>
-    computeGrassZones(width, height, grass, mapId),
+  return yield* zonesMemo.work(
+    `${mapId}|${cellsKey(width, height, grass)}`,
+    () => computeGrassZones(width, height, grass, mapId),
   );
 }
 
+export const grassZones = atOnce(grassZonesWork);
+
 const zonesMemo = mapMemo<Uint8Array>(2, copyBytes);
 
-function computeGrassZones(
+function* computeGrassZones(
   width: number,
   height: number,
   grass: HasCell,
   mapId: string,
-): Uint8Array {
+): Work<Uint8Array> {
   const w = width * CELL;
   const h = height * CELL;
   const out = new Uint8Array(w * h);
+  yield;
   const on = cellPixels(width, height, grass);
-  const n = zoneNoise(width, height, mapId, ZONES.octaves);
+  const n = yield* zoneNoiseWork(width, height, mapId, ZONES.octaves);
   if (!on.includes(1)) return out;
+  yield;
   const band = ZONES.dither / 2;
   const shade = ZONES.types.shade;
   const sunlit = ZONES.types.sunlit;
-  const [slo, shi, ulo, uhi] = quantilesOn(n, on, [
+  const [slo, shi, ulo, uhi] = yield* quantilesOnWork(n, on, [
     Math.max(0, shade.below - band),
     Math.min(1, shade.below + band),
     Math.max(0, sunlit.above - band),
     Math.min(1, sunlit.above + band),
   ]);
-  const mix = mixMask(width, height, mapId, on, shade.mix);
+  const mix = yield* mixMaskWork(width, height, mapId, on, shade.mix);
   const over = new Float64Array(4);
   const under = new Float64Array(4);
   for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let k = 0; k < 4; k++) {
+      yield;
       const t = (BAYER4[y % 4]![k]! + 0.5) / 16;
       over[k] = ulo! + (1 - t) * (uhi! - ulo!);
       under[k] = slo! + t * (shi! - slo!);
@@ -266,29 +287,37 @@ function computeGrassZones(
  * noise (seeded by map id + ':mix', normalised by its weights) plus a per pixel hash
  * jitter, kept under its `share` quantile over the grass pixels, so they clump.
  */
-export function mixMask(
+export function* mixMaskWork(
   width: number,
   height: number,
   mapId: string,
   on: Uint8Array,
   share: number,
-): Uint8Array {
+): Work<Uint8Array> {
   const pat = ZONES.mix_pattern;
   const w = width * CELL;
-  const p = zoneNoise(width, height, `${mapId}:mix`, pat.octaves);
+  const p = yield* zoneNoiseWork(width, height, `${mapId}:mix`, pat.octaves);
   const total = pat.octaves.reduce((s, [, wt]) => s + wt!, 0);
   const salt = (stringSalt(`${mapId}:mix`) + 13) >>> 0;
   const h = p.length / w;
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0, i = y * w; x < w; x++, i++)
       p[i] =
         p[i]! / total +
         pat.jitter * (variantHash(x, y, salt) / 0xffffffff - 0.5);
-  const [q] = quantilesOn(p, on, [share]);
+  }
+  const [q] = yield* quantilesOnWork(p, on, [share]);
+  yield;
   const out = new Uint8Array(p.length);
-  for (let i = 0; i < p.length; i++) out[i] = p[i]! < q! ? 1 : 0;
+  for (let i = 0; i < p.length; i++) {
+    if ((i & 0xfffff) === 0) yield;
+    out[i] = p[i]! < q! ? 1 : 0;
+  }
   return out;
 }
+
+export const mixMask = atOnce(mixMaskWork);
 
 /**
  * The pixels at least `min` steps inside a mask (px `_depth(m) >= min`): octagonal, the 4

@@ -8,6 +8,7 @@
  * the bank, ink line, foam and shelf by distance. Pure: no Phaser, no DOM.
  */
 import { cellsKey, copyBytes, mapMemo } from "./mapcache";
+import { atOnce, type Work } from "./work";
 
 /** Is the map cell (x, y) water. Asked about map cells only. */
 export type IsWater = (x: number, y: number) => boolean;
@@ -77,16 +78,17 @@ function groups(
 }
 
 /** One separable box blur pass of radius `r` over a w by h field, edges replicated. */
-export function boxBlur(
+export function* boxBlurWork(
   a: Float32Array,
   w: number,
   h: number,
   r: number,
-): Float32Array {
+): Work<Float32Array> {
   const k = 2 * r + 1;
   const tmp = new Float32Array(w * h);
   const out = new Float32Array(w * h);
   for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     let sum = 0;
     for (let i = -r; i <= r; i++)
       sum += a[y * w + Math.min(w - 1, Math.max(0, i))]!;
@@ -103,6 +105,7 @@ export function boxBlur(
     for (let x = 0; x < w; x++) sums[x]! += tmp[from + x]!;
   }
   for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     const add = Math.min(h - 1, y + r + 1) * w;
     const drop = Math.max(0, y - r) * w;
     for (let x = 0; x < w; x++) {
@@ -113,23 +116,29 @@ export function boxBlur(
   return out;
 }
 
+export const boxBlur = atOnce(boxBlurWork);
+
 /**
  * Chamfer (3, 4) distance, in pixels, of each `want` pixel to the nearest pixel that is
  * not `want`, capped at `cap` when `want` is 1 (0 past it when `want` is 0); 0 for the others. Box edges count as `want`'s far side.
  */
-export function distance(
+export function* distanceWork(
   inside: Uint8Array,
   w: number,
   h: number,
   want: 0 | 1,
   cap: number,
-): Uint8Array {
+): Work<Uint8Array> {
   const big = 1 << 20;
   const d = new Int32Array(w * h);
-  for (let i = 0; i < w * h; i++) d[i] = inside[i] === want ? big : 0;
+  for (let i = 0; i < w * h; i++) {
+    if ((i & 0x7ffff) === 0) yield;
+    d[i] = inside[i] === want ? big : 0;
+  }
   const at = (x: number, y: number) =>
     x < 0 || y < 0 || x >= w || y >= h ? big : d[y * w + x]!;
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
       if (d[i] === 0) continue;
@@ -141,7 +150,9 @@ export function distance(
         at(x + 1, y - 1) + 4,
       );
     }
-  for (let y = h - 1; y >= 0; y--)
+  }
+  for (let y = h - 1; y >= 0; y--) {
+    if ((y & 15) === 0) yield;
     for (let x = w - 1; x >= 0; x--) {
       const i = y * w + x;
       if (d[i] === 0) continue;
@@ -153,8 +164,11 @@ export function distance(
         at(x - 1, y + 1) + 4,
       );
     }
+  }
+  yield;
   const out = new Uint8Array(w * h);
   for (let i = 0; i < w * h; i++) {
+    if ((i & 0x3ffff) === 0) yield;
     if (d[i] === 0) continue;
     const px = Math.max(1, Math.round(d[i]! / 3));
     // Inside, deep pixels stay at the cap; outside, pixels farther than it are 0.
@@ -163,22 +177,26 @@ export function distance(
   return out;
 }
 
+export const distance = atOnce(distanceWork);
+
 /**
  * The smoothed outline of each pond (each 4-connected group of water cells) on a map of
  * `width` by `height` cells of `ts` pixels. A pond's box takes `MARGIN` pixels of room
  * round its tiles, clipped to the map.
  */
-export function pondShapes(
+export function* pondShapesWork(
   width: number,
   height: number,
   ts: number,
   isWater: IsWater,
-): PondShape[] {
+): Work<PondShape[]> {
   // Slow and pure: remembered under the size and every water cell (note 128, MC3b).
-  return pondMemo.get(`${ts}|${cellsKey(width, height, isWater)}`, () =>
+  return yield* pondMemo.work(`${ts}|${cellsKey(width, height, isWater)}`, () =>
     computePondShapes(width, height, ts, isWater),
   );
 }
+
+export const pondShapes = atOnce(pondShapesWork);
 
 const copyPonds = (shapes: PondShape[]): PondShape[] =>
   shapes.map((s) => ({
@@ -190,13 +208,14 @@ const copyPonds = (shapes: PondShape[]): PondShape[] =>
 
 const pondMemo = mapMemo<PondShape[]>(2, copyPonds);
 
-function computePondShapes(
+function* computePondShapes(
   width: number,
   height: number,
   ts: number,
   isWater: IsWater,
-): PondShape[] {
-  return groups(width, height, isWater).map((tiles) => {
+): Work<PondShape[]> {
+  const out: PondShape[] = [];
+  for (const tiles of groups(width, height, isWater)) {
     const own = new Set(tiles.map(([x, y]) => y * width + x));
     const xs = tiles.map(([x]) => x);
     const ys = tiles.map(([, y]) => y);
@@ -215,18 +234,21 @@ function computePondShapes(
           (y - y0) * w + (tx + 1) * ts - x0,
         );
     for (let i = 0; i < BLUR_PASSES; i++)
-      field = boxBlur(field, w, h, BLUR_RADIUS);
+      field = yield* boxBlurWork(field, w, h, BLUR_RADIUS);
     const inside = new Uint8Array(w * h);
+    yield;
     for (let i = 0; i < w * h; i++) inside[i] = field[i]! >= LEVEL ? 1 : 0;
-    return {
+    yield;
+    out.push({
       x0,
       y0,
       w,
       h,
       inside,
-      depth: distance(inside, w, h, 1, DEPTH_CAP),
-      outer: distance(inside, w, h, 0, OUTER_CAP),
+      depth: yield* distanceWork(inside, w, h, 1, DEPTH_CAP),
+      outer: yield* distanceWork(inside, w, h, 0, OUTER_CAP),
       owns: (tx, ty) => own.has(ty * width + tx),
-    };
-  });
+    });
+  }
+  return out;
 }

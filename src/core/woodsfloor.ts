@@ -7,6 +7,8 @@
  * Pure, no Phaser; `src/scenes/art-terrain.ts` lays the tint (`SHADOW_TINTS`) by it.
  */
 
+import { atOnce, type Work } from "./work";
+
 export const WOODS_FLOOR = {
   /** The fringe's reach into the field, in pixels, before the dapple: 1 to 3 tiles. */
   fringeMin: 28,
@@ -145,19 +147,23 @@ export function woodPixels(
 }
 
 /** Distance in pixels (chamfer 1 and 1.4) of each pixel to the nearest wood pixel, capped. */
-function woodDistance(
+function* woodDistanceWork(
   wood: Uint8Array,
   w: number,
   h: number,
   cap: number,
-): Float32Array {
+): Work<Float32Array> {
   const d = new Float32Array(w * h);
-  for (let i = 0; i < w * h; i++) d[i] = wood[i] ? 0 : cap;
+  for (let i = 0; i < w * h; i++) {
+    if ((i & 0xfffff) === 0) yield;
+    d[i] = wood[i] ? 0 : cap;
+  }
   // Down and right, then up and left: `s` is the step back to the pixels already done.
   for (const s of [1, -1]) {
     const x0 = s > 0 ? 0 : w - 1;
     const x1 = w - 1 - x0;
     for (let k = 0; k < h; k++) {
+      if ((k & 15) === 0) yield;
       const y = s > 0 ? k : h - 1 - k;
       const back = k > 0;
       for (let x = x0, i = y * w + x0; ; x += s, i += s) {
@@ -181,13 +187,15 @@ function woodDistance(
 }
 
 /** The pools under the trees: 1 at a trunk base, falling to 0 at the oval's rim. */
-function poolField(
+function* poolFieldWork(
   w: number,
   h: number,
   trees: readonly FloorTree[],
-): Float32Array {
+): Work<Float32Array> {
   const pools = new Float32Array(w * h);
+  let n = 0;
   for (const t of trees) {
+    if ((++n & 15) === 0) yield;
     const rx = Math.max(t.crown * WOODS_FLOOR.poolShare, 6);
     const ry = rx * WOODS_FLOOR.poolFlat;
     const cy = t.y + 1;
@@ -313,19 +321,22 @@ export function clumpPool(
  * except under a field clump (`clumps`, step 6 T3): one shared deep pool each, with the same
  * dapple and blotch.
  */
-export function woodsFloor(
+export function* woodsFloorWork(
   w: number,
   h: number,
   wood: Uint8Array,
   trees: readonly FloorTree[],
   seed: number,
   clumps: readonly (readonly FloorTree[])[] = [],
-): Float32Array {
+): Work<Float32Array> {
   const F = WOODS_FLOOR;
-  const dist = woodDistance(wood, w, h, F.fringeMax + 1);
-  const pools = poolField(w, h, trees);
+  const dist = yield* woodDistanceWork(wood, w, h, F.fringeMax + 1);
+  const pools = yield* poolFieldWork(w, h, trees);
   const clump = new Float32Array(w * h);
-  for (const c of clumps) if (c.length > 0) clumpPool(w, h, c, clump);
+  for (const c of clumps) {
+    yield;
+    if (c.length > 0) clumpPool(w, h, c, clump);
+  }
   const out = new Float32Array(w * h);
   const reachRows = new NoiseRows(w, F.reachCell, seed);
   const dappleRows = new NoiseRows(w, F.dappleCell, seed + 1);
@@ -335,6 +346,7 @@ export function woodsFloor(
   const at = (n: NoiseRows, x: number) =>
     n.top[x]! * (1 - n.fy) + n.bot[x]! * n.fy;
   for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (const n of rows) n.row(y);
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
@@ -392,3 +404,5 @@ export function woodsFloor(
   }
   return out;
 }
+
+export const woodsFloor = atOnce(woodsFloorWork);

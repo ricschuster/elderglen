@@ -4,6 +4,7 @@
  * the shore, a row for each pixel across it) round any bend. Pure: no Phaser, no DOM.
  */
 import { variantHash } from "./dualgrid";
+import { atOnce, type Work } from "./work";
 import type { PondShape } from "./pondshape";
 
 /** Rows of a shore strip that lie on the land, and all of its rows. */
@@ -60,17 +61,18 @@ export const MOUTH_PX = 72;
  * The shore of the sea cells of one outline, or undefined when it has none. `ts` is the
  * tile size; the cells are asked by map cell and may lie off the map.
  */
-export function shoreOf(
+export function* shoreOfWork(
   shape: PondShape,
   ts: number,
   cells: ShoreCells,
-): Shore | undefined {
+): Work<Shore | undefined> {
   let [tx0, ty0, tx1, ty1] = [Infinity, Infinity, -Infinity, -Infinity];
   const cx0 = Math.floor(shape.x0 / ts);
   const cy0 = Math.floor(shape.y0 / ts);
   const cx1 = Math.ceil((shape.x0 + shape.w) / ts);
   const cy1 = Math.ceil((shape.y0 + shape.h) / ts);
-  for (let ty = cy0; ty < cy1; ty++)
+  for (let ty = cy0; ty < cy1; ty++) {
+    yield;
     for (let tx = cx0; tx < cx1; tx++) {
       if (!cells.sea(tx, ty) || !shape.owns(tx, ty)) continue;
       tx0 = Math.min(tx0, tx);
@@ -78,6 +80,7 @@ export function shoreOf(
       tx1 = Math.max(tx1, tx);
       ty1 = Math.max(ty1, ty);
     }
+  }
   if (tx1 < tx0) return undefined;
   const room = SHORE_REACH;
   const x0 = Math.max(shape.x0, tx0 * ts - room);
@@ -86,11 +89,12 @@ export function shoreOf(
   const h = Math.min(shape.y0 + shape.h, (ty1 + 1) * ts + room) - y0;
   const inside = new Uint8Array(w * h);
   for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     const from = (y + y0 - shape.y0) * shape.w + x0 - shape.x0;
     inside.set(shape.inside.subarray(from, from + w), y * w);
   }
   const line = shoreLine(inside, w, h);
-  const near = nearest(line, w, h);
+  const near = yield* nearestWork(line, w, h);
 
   // Pixels to the nearest river cell, asked of the few cells round a mouth.
   const reach = Math.ceil(MOUTH_PX / ts);
@@ -125,7 +129,8 @@ export function shoreOf(
   const dist = new Int8Array(w * h);
   const along = new Uint16Array(w * h);
   const sea = new Uint8Array(w * h);
-  for (let y = 0; y < h; y++)
+  for (let y = 0; y < h; y++) {
+    if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
       const k = near[i]!;
@@ -143,8 +148,11 @@ export function shoreOf(
         255 * Math.min(1, Math.max(0, (river - 2) / (MOUTH_PX - 2))),
       );
     }
+  }
   return { x0, y0, w, h, dist, along, sea };
 }
+
+export const shoreOf = atOnce(shoreOfWork);
 
 /** An outline pixel, and how far along its line it is. */
 export interface LinePixel {
@@ -222,7 +230,11 @@ export function shoreLine(
 }
 
 /** For each pixel the index of the nearest line pixel (within a hair), or -1 for no line. */
-function nearest(line: readonly LinePixel[], w: number, h: number): Int32Array {
+function* nearestWork(
+  line: readonly LinePixel[],
+  w: number,
+  h: number,
+): Work<Int32Array> {
   const near = new Int32Array(w * h).fill(-1);
   line.forEach((p, k) => (near[p.y * w + p.x] = k));
   const d2 = (k: number, x: number, y: number) => {
@@ -242,6 +254,7 @@ function nearest(line: readonly LinePixel[], w: number, h: number): Int32Array {
   // The usual two sweeps, each row there and back.
   for (const s of [1, -1]) {
     for (let r = 0; r < h; r++) {
+      if ((r & 15) === 0) yield;
       const y = s > 0 ? r : h - 1 - r;
       for (let x = 0; x < w; x++) {
         take(x, y, 0, -s);

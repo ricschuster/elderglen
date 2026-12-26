@@ -1,9 +1,6 @@
 import { variantHash } from "../core/dualgrid";
-import {
-  groundShape,
-  type GroundKind,
-  type GroundShape,
-} from "../core/groundshape";
+import { type GroundShape } from "../core/groundshape";
+import { type Work } from "../core/work";
 
 /** A box of map cells, its last ones included. */
 export interface TileBox {
@@ -33,19 +30,18 @@ export type DrawFull = (
  * `block` paints the band in squares of so many cells and skips the empty ones: quicker on a
  * big map whose layers can find a box's pieces without looking at them all.
  */
-export function paintEarthEdges(
+export function* paintEarthEdgesWork(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
   ts: number,
-  kind: (x: number, y: number) => GroundKind,
-  seed: number,
+  outline: Work<GroundShape>,
   layers: { earth: DrawFull; earthLip: DrawFull; grass: DrawFull },
   tuft?: TuftOn,
   at: { ox: number; oy: number } = { ox: 0, oy: 0 },
   block = Math.max(width, height),
-): void {
-  const shape = groundShape(width, height, ts, kind, seed);
+): Work<void> {
+  const shape = yield* outline;
   // Only the boxes round the band are read and painted, one a block.
   const boxes = new Map<number, TileBox>();
   const across = Math.ceil(width / block);
@@ -61,8 +57,10 @@ export function paintEarthEdges(
     box.y0 = Math.min(box.y0, y);
     box.y1 = Math.max(box.y1, y);
   });
-  for (const box of boxes.values())
+  for (const box of boxes.values()) {
+    yield;
     paintBox(ctx, shape, width, ts, layers, at, box);
+  }
   if (tuft && boxes.size > 0) plantTufts(shape, width, ts, tuft);
 }
 

@@ -1,6 +1,7 @@
 {
   "cell": [176, 192],
   "names": [
+    "scenery-spring-wedding-runner",
     "scenery-spring-elder-spreading",
     "scenery-spring-elder-silver",
     "scenery-spring-elder-hollow",
@@ -8,6 +9,7 @@
     "scenery-spring-old-hull"
   ],
   "anchors": {
+    "scenery-spring-wedding-runner": [88, 191],
     "scenery-spring-elder-spreading": [88, 191],
     "scenery-spring-elder-silver": [88, 191],
     "scenery-spring-elder-hollow": [88, 191],

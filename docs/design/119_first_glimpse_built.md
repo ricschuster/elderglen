@@ -1566,6 +1566,7 @@ same shape: what was built, numbers, tests, the review image and its command, we
 Owner ruling: "Path edging: worn edges and stray pebbles where the path meets the grass."
 Look only: no rule, map, collision or save change. Farm, spring, glimpse art on.
 
+- **Removed 2026-12-26** (note 147 W3): farm paths are drawn as field earth, with its outline.
 - **Rules:** `src/core/pathedge.ts` (`pathEdge`, pure, seeded by map id and tile) takes the
   path pixels still showing and the grass pixels, so the dual grid diagonals count. Grass
   within 3 px of the path wears: chance 0.6, 0.25 and 0.08 at 1, 2 and 3 px, times a per

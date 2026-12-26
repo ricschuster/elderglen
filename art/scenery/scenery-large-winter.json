@@ -1,6 +1,7 @@
 {
   "cell": [112, 128],
   "names": [
+    "scenery-winter-wedding-garland",
     "scenery-winter-giant-oak",
     "scenery-winter-waterfall-tall-0",
     "scenery-winter-waterfall-tall-1",
@@ -62,6 +63,7 @@
     "scenery-winter-hall-tree-lit"
   ],
   "anchors": {
+    "scenery-winter-wedding-garland": [56, 127],
     "scenery-winter-giant-oak": [56, 127],
     "scenery-winter-waterfall-tall-0": [56, 127],
     "scenery-winter-waterfall-tall-1": [56, 127],

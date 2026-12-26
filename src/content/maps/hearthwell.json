@@ -23,7 +23,7 @@
   "width": 120,
   "height": 110,
   "nextlayerid": 24,
-  "nextobjectid": 1431,
+  "nextobjectid": 1549,
   "properties": [
     {
       "name": "placeholder",
@@ -1219,8 +1219,8 @@
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -1234,113 +1234,113 @@
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1,
         0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0,
         0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+        1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+        1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0,
-        0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0,
+        1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
         0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0,
         0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1,
+        0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
+        1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1,
         1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0,
         0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0,
         0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
@@ -1349,7 +1349,7 @@
         0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
         0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+        1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0,
         0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -6801,56 +6801,6 @@
           ]
         },
         {
-          "id": 926,
-          "name": "tree-birch",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 168,
-          "y": 536,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-birch"
-            },
-            {
-              "name": "flip",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 927,
-          "name": "tree-birch",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 328,
-          "y": 536,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-birch"
-            },
-            {
-              "name": "flip",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
           "id": 928,
           "name": "tree-oak",
           "class": "scenery",
@@ -6892,71 +6842,6 @@
               "name": "flip",
               "type": "bool",
               "value": true
-            }
-          ]
-        },
-        {
-          "id": 930,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 136,
-          "y": 440,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 931,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 232,
-          "y": 440,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            },
-            {
-              "name": "flip",
-              "type": "bool",
-              "value": true
-            }
-          ]
-        },
-        {
-          "id": 932,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 504,
-          "y": 424,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
             }
           ]
         },
@@ -7707,446 +7592,6 @@
               "name": "art",
               "type": "string",
               "value": "tree-apple"
-            }
-          ]
-        },
-        {
-          "id": 968,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 440,
-          "y": 168,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 969,
-          "name": "tree-birch",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 584,
-          "y": 264,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-birch"
-            }
-          ]
-        },
-        {
-          "id": 970,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 376,
-          "y": 328,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 971,
-          "name": "tree-pine",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 552,
-          "y": 312,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-pine"
-            }
-          ]
-        },
-        {
-          "id": 972,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 200,
-          "y": 280,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 973,
-          "name": "tree-birch",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 520,
-          "y": 184,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-birch"
-            }
-          ]
-        },
-        {
-          "id": 974,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 344,
-          "y": 424,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 975,
-          "name": "tree-pine",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 520,
-          "y": 232,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-pine"
-            }
-          ]
-        },
-        {
-          "id": 976,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 216,
-          "y": 312,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 977,
-          "name": "tree-birch",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 216,
-          "y": 168,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-birch"
-            }
-          ]
-        },
-        {
-          "id": 978,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 328,
-          "y": 216,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 979,
-          "name": "tree-pine",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 376,
-          "y": 248,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-pine"
-            }
-          ]
-        },
-        {
-          "id": 980,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 456,
-          "y": 344,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 981,
-          "name": "tree-birch",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 408,
-          "y": 264,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-birch"
-            }
-          ]
-        },
-        {
-          "id": 982,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 280,
-          "y": 408,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 983,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 648,
-          "y": 328,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 984,
-          "name": "tree-birch",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 760,
-          "y": 264,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-birch"
-            }
-          ]
-        },
-        {
-          "id": 985,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 680,
-          "y": 456,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 986,
-          "name": "tree-birch",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 648,
-          "y": 248,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-birch"
-            }
-          ]
-        },
-        {
-          "id": 987,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 744,
-          "y": 408,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
-            }
-          ]
-        },
-        {
-          "id": 988,
-          "name": "tree-birch",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 712,
-          "y": 328,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-birch"
-            }
-          ]
-        },
-        {
-          "id": 989,
-          "name": "tree-oak",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 712,
-          "y": 280,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "tree-oak"
             }
           ]
         },
@@ -10071,512 +9516,12 @@
           ]
         },
         {
-          "id": 1086,
-          "name": "boulder-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 520,
-          "y": 120,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "boulder-small"
-            }
-          ]
-        },
-        {
-          "id": 1087,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 552,
-          "y": 120,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1088,
-          "name": "bush-small-a",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 584,
-          "y": 120,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "bush-small-a"
-            }
-          ]
-        },
-        {
-          "id": 1089,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 280,
-          "y": 136,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1090,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 344,
-          "y": 136,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1091,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 472,
-          "y": 152,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1092,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 488,
-          "y": 168,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1093,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 312,
-          "y": 184,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1094,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 744,
-          "y": 184,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1095,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 312,
-          "y": 200,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1096,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 328,
-          "y": 200,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1097,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 360,
-          "y": 200,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1098,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 456,
-          "y": 200,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1099,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 504,
-          "y": 200,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1100,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 168,
-          "y": 216,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1101,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 280,
-          "y": 216,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1102,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 440,
-          "y": 216,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1103,
-          "name": "bush-small-a",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 488,
-          "y": 216,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "bush-small-a"
-            }
-          ]
-        },
-        {
           "id": 1104,
           "name": "grass-tuft",
           "class": "scenery",
           "type": "scenery",
           "x": 1096,
           "y": 216,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1105,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 360,
-          "y": 232,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1106,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 552,
-          "y": 232,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1107,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 600,
-          "y": 232,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1108,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 760,
-          "y": 232,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1109,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 456,
-          "y": 248,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1110,
-          "name": "bush-b",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 552,
-          "y": 248,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "bush-b"
-            }
-          ]
-        },
-        {
-          "id": 1111,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 712,
-          "y": 248,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -10651,86 +9596,6 @@
           ]
         },
         {
-          "id": 1115,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 184,
-          "y": 264,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1116,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 728,
-          "y": 264,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1117,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 744,
-          "y": 264,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1118,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 776,
-          "y": 264,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
           "id": 1119,
           "name": "alpine-flowers",
           "class": "scenery",
@@ -10771,66 +9636,6 @@
           ]
         },
         {
-          "id": 1121,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 168,
-          "y": 280,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1122,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 392,
-          "y": 280,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1123,
-          "name": "bush-b",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 552,
-          "y": 280,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "bush-b"
-            }
-          ]
-        },
-        {
           "id": 1124,
           "name": "fern-small",
           "class": "scenery",
@@ -10851,86 +9656,6 @@
           ]
         },
         {
-          "id": 1125,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 232,
-          "y": 296,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1126,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 296,
-          "y": 296,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1127,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 680,
-          "y": 296,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1128,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 696,
-          "y": 296,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
           "id": 1129,
           "name": "grass-tuft",
           "class": "scenery",
@@ -10947,66 +9672,6 @@
               "name": "art",
               "type": "string",
               "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1130,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 200,
-          "y": 312,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1131,
-          "name": "boulder-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 344,
-          "y": 312,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "boulder-small"
-            }
-          ]
-        },
-        {
-          "id": 1132,
-          "name": "bush-small-b",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 456,
-          "y": 312,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "bush-small-b"
             }
           ]
         },
@@ -11037,66 +9702,6 @@
           "type": "scenery",
           "x": 1640,
           "y": 312,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1135,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 280,
-          "y": 328,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1136,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 520,
-          "y": 328,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1137,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 568,
-          "y": 328,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -11147,46 +9752,6 @@
               "name": "art",
               "type": "string",
               "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1140,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 536,
-          "y": 344,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1141,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 664,
-          "y": 344,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
             }
           ]
         },
@@ -11247,66 +9812,6 @@
               "name": "art",
               "type": "string",
               "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1145,
-          "name": "bush-small-b",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 456,
-          "y": 360,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "bush-small-b"
-            }
-          ]
-        },
-        {
-          "id": 1146,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 632,
-          "y": 360,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1147,
-          "name": "bush-b",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 712,
-          "y": 360,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "bush-b"
             }
           ]
         },
@@ -11411,46 +9916,6 @@
           ]
         },
         {
-          "id": 1153,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 296,
-          "y": 376,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1154,
-          "name": "boulder-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 744,
-          "y": 376,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "boulder-small"
-            }
-          ]
-        },
-        {
           "id": 1155,
           "name": "grass-tuft",
           "class": "scenery",
@@ -11487,26 +9952,6 @@
               "name": "art",
               "type": "string",
               "value": "bush-small-a"
-            }
-          ]
-        },
-        {
-          "id": 1157,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 248,
-          "y": 392,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
             }
           ]
         },
@@ -11571,46 +10016,6 @@
           ]
         },
         {
-          "id": 1161,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 216,
-          "y": 408,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1162,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 312,
-          "y": 408,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
           "id": 1163,
           "name": "grass-tuft",
           "class": "scenery",
@@ -11637,166 +10042,6 @@
           "type": "scenery",
           "x": 1640,
           "y": 408,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1165,
-          "name": "bush-b",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 104,
-          "y": 424,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "bush-b"
-            }
-          ]
-        },
-        {
-          "id": 1166,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 296,
-          "y": 424,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1167,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 664,
-          "y": 424,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1168,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 776,
-          "y": 424,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1169,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 216,
-          "y": 440,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1170,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 312,
-          "y": 440,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1171,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 344,
-          "y": 440,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1172,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 760,
-          "y": 440,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -11887,66 +10132,6 @@
               "name": "art",
               "type": "string",
               "value": "alpine-flowers"
-            }
-          ]
-        },
-        {
-          "id": 1177,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 344,
-          "y": 456,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1178,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 600,
-          "y": 456,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1179,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 696,
-          "y": 456,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
             }
           ]
         },
@@ -12047,46 +10232,6 @@
               "name": "art",
               "type": "string",
               "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1185,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 600,
-          "y": 488,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1186,
-          "name": "alpine-flowers",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 680,
-          "y": 488,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "alpine-flowers"
             }
           ]
         },
@@ -12197,66 +10342,6 @@
           "type": "scenery",
           "x": 1576,
           "y": 504,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1193,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 104,
-          "y": 520,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
-            }
-          ]
-        },
-        {
-          "id": 1194,
-          "name": "fern-small",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 136,
-          "y": 520,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1195,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 280,
-          "y": 520,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -12407,26 +10492,6 @@
               "name": "art",
               "type": "string",
               "value": "fern-small"
-            }
-          ]
-        },
-        {
-          "id": 1203,
-          "name": "grass-tuft",
-          "class": "scenery",
-          "type": "scenery",
-          "x": 152,
-          "y": 536,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true,
-          "point": true,
-          "properties": [
-            {
-              "name": "art",
-              "type": "string",
-              "value": "grass-tuft"
             }
           ]
         },
@@ -16967,6 +15032,2696 @@
               "name": "art",
               "type": "string",
               "value": "bush-small-a"
+            }
+          ]
+        },
+        {
+          "id": 1431,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 200,
+          "y": 232,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            }
+          ]
+        },
+        {
+          "id": 1432,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 248,
+          "y": 200,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            }
+          ]
+        },
+        {
+          "id": 1433,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 280,
+          "y": 248,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            }
+          ]
+        },
+        {
+          "id": 1434,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 232,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1435,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 312,
+          "y": 216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1436,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 440,
+          "y": 312,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1437,
+          "name": "tree-pine",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 488,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-pine"
+            }
+          ]
+        },
+        {
+          "id": 1438,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 536,
+          "y": 296,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            }
+          ]
+        },
+        {
+          "id": 1439,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 472,
+          "y": 344,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1440,
+          "name": "tree-pine",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 504,
+          "y": 328,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-pine"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1441,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 408,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1442,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 568,
+          "y": 328,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            }
+          ]
+        },
+        {
+          "id": 1443,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 712,
+          "y": 216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1444,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 744,
+          "y": 248,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1445,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 680,
+          "y": 232,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            }
+          ]
+        },
+        {
+          "id": 1446,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 712,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1447,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 744,
+          "y": 392,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            }
+          ]
+        },
+        {
+          "id": 1448,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 680,
+          "y": 408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1449,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 728,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            }
+          ]
+        },
+        {
+          "id": 1450,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 152,
+          "y": 440,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1451,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 200,
+          "y": 456,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1452,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 232,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1453,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 168,
+          "y": 504,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1454,
+          "name": "tree-birch",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 392,
+          "y": 504,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-birch"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1455,
+          "name": "tree-oak",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 424,
+          "y": 488,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "tree-oak"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1456,
+          "name": "bush-small-b",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 280,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-b"
+            }
+          ]
+        },
+        {
+          "id": 1457,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 440,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1458,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 456,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1459,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 568,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1460,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 760,
+          "y": 120,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1461,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 760,
+          "y": 136,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1462,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 216,
+          "y": 184,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1463,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 296,
+          "y": 184,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1464,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 328,
+          "y": 184,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1465,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 440,
+          "y": 184,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1466,
+          "name": "bush-small-b",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 200,
+          "y": 200,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-b"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1467,
+          "name": "bush-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 232,
+          "y": 200,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-a"
+            }
+          ]
+        },
+        {
+          "id": 1468,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 328,
+          "y": 200,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1469,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 344,
+          "y": 200,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1470,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 728,
+          "y": 200,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1471,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 168,
+          "y": 216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1472,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 264,
+          "y": 216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1473,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 696,
+          "y": 216,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1474,
+          "name": "bush-small-b",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 232,
+          "y": 232,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-b"
+            }
+          ]
+        },
+        {
+          "id": 1475,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 248,
+          "y": 232,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1476,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 296,
+          "y": 232,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1477,
+          "name": "bush-small-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 696,
+          "y": 232,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-a"
+            }
+          ]
+        },
+        {
+          "id": 1478,
+          "name": "bush-small-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 744,
+          "y": 232,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-a"
+            }
+          ]
+        },
+        {
+          "id": 1479,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 760,
+          "y": 232,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1480,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 296,
+          "y": 248,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1481,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 392,
+          "y": 248,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1482,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 696,
+          "y": 248,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1483,
+          "name": "bush-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 712,
+          "y": 248,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-a"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1484,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 776,
+          "y": 248,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1485,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 296,
+          "y": 264,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1486,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 312,
+          "y": 264,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1487,
+          "name": "bush-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 376,
+          "y": 264,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-a"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1488,
+          "name": "bush-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 488,
+          "y": 264,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-a"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1489,
+          "name": "bush-small-b",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 520,
+          "y": 264,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-b"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1490,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 696,
+          "y": 264,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1491,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 216,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1492,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 376,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1493,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 440,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1494,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 456,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1495,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 696,
+          "y": 280,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1496,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 248,
+          "y": 296,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1497,
+          "name": "bush-small-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 392,
+          "y": 296,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-a"
+            }
+          ]
+        },
+        {
+          "id": 1498,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 520,
+          "y": 296,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1499,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 248,
+          "y": 312,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1500,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 392,
+          "y": 312,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1501,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 488,
+          "y": 312,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1502,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 584,
+          "y": 312,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1503,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 408,
+          "y": 328,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1504,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 440,
+          "y": 328,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1505,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 488,
+          "y": 328,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1506,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 520,
+          "y": 328,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1507,
+          "name": "bush-small-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 584,
+          "y": 328,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-a"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1508,
+          "name": "bush-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 88,
+          "y": 344,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-a"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1509,
+          "name": "bush-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 424,
+          "y": 344,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-a"
+            }
+          ]
+        },
+        {
+          "id": 1510,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 488,
+          "y": 344,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1511,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 504,
+          "y": 344,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1512,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 744,
+          "y": 360,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1513,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 88,
+          "y": 376,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1514,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 104,
+          "y": 376,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1515,
+          "name": "bush-small-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 472,
+          "y": 376,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-a"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1516,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 680,
+          "y": 376,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1517,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 776,
+          "y": 376,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1518,
+          "name": "bush-small-b",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 216,
+          "y": 392,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-b"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1519,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 712,
+          "y": 392,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1520,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 200,
+          "y": 408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1521,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 760,
+          "y": 408,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1522,
+          "name": "bush-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 136,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-a"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1523,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 168,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            }
+          ]
+        },
+        {
+          "id": 1524,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 184,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1525,
+          "name": "bush-small-b",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 248,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-b"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1526,
+          "name": "bush-small-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 264,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-a"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1527,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 488,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1528,
+          "name": "bush-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 648,
+          "y": 424,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-a"
+            }
+          ]
+        },
+        {
+          "id": 1529,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 104,
+          "y": 440,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1530,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 200,
+          "y": 440,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1531,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 216,
+          "y": 440,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1532,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 680,
+          "y": 440,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1533,
+          "name": "bush-a",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 696,
+          "y": 440,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-a"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1534,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 152,
+          "y": 456,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1535,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 712,
+          "y": 456,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1536,
+          "name": "bush-small-b",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 760,
+          "y": 456,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-b"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1537,
+          "name": "bush-small-b",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 216,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "bush-small-b"
+            }
+          ]
+        },
+        {
+          "id": 1538,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 328,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1539,
+          "name": "fern-small",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 376,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "fern-small"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1540,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 712,
+          "y": 472,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1541,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 184,
+          "y": 488,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1542,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 440,
+          "y": 488,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1543,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 184,
+          "y": 504,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1544,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 168,
+          "y": 520,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1545,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 360,
+          "y": 520,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            }
+          ]
+        },
+        {
+          "id": 1546,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 88,
+          "y": 536,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            }
+          ]
+        },
+        {
+          "id": 1547,
+          "name": "alpine-flowers",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 152,
+          "y": 536,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "alpine-flowers"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": 1548,
+          "name": "grass-tuft",
+          "class": "scenery",
+          "type": "scenery",
+          "x": 376,
+          "y": 536,
+          "width": 0,
+          "height": 0,
+          "rotation": 0,
+          "visible": true,
+          "point": true,
+          "properties": [
+            {
+              "name": "art",
+              "type": "string",
+              "value": "grass-tuft"
+            },
+            {
+              "name": "flip",
+              "type": "bool",
+              "value": true
             }
           ]
         }

@@ -166,7 +166,9 @@ def tub():
 
 
 HOUSES = ("inn", "hatter", "store", "smithy", "sawmill", "healer", "library", "outpost",
-          "burrow-young", "burrow-retired", "burrow-gardener", "long-table-restored")
+          "burrow-young", "burrow-retired", "burrow-gardener", "long-table-restored",
+          # The outlying homes (W2b); the forge has a fire and no glass.
+          "farmstead", "hermit-tower", "fisher-hut", "beach-elf-house")
 
 
 def windows():

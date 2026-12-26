@@ -501,6 +501,7 @@ SCENERY = {
         "hall-wreath"],
     "scenery-spring": [
         # package W2: Hearthwell's gardens
+        "wedding-arch", "wedding-candles",
         "garden-hedge-a", "garden-hedge-b", "garden-hedge-left", "garden-hedge-right",
         "veg-bed-a", "veg-bed-b", "flower-bed-a", "flower-bed-b", "herb-bed",
         "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
@@ -542,6 +543,7 @@ SCENERY = {
         "hall-spread-a", "hall-spread-a-lit", "hall-spread-b", "hall-spread-b-lit", "hall-candles",
         "hall-candles-lit", "hall-pudding", "hall-pudding-lit", "hall-garland", "hall-mantel"],
     "scenery-large-spring": [
+        "wedding-garland",
         "giant-oak",
         "waterfall-tall-0", "waterfall-tall-1", "waterfall-tall-2", "waterfall-tall-3",
         "waterfall-short-0", "waterfall-short-1", "waterfall-short-2", "waterfall-short-3",
@@ -560,7 +562,7 @@ SCENERY = {
         "feast-tree", "feast-tree-lit", "feast-table-west", "feast-table-west-lit", "feast-table-east",
         "feast-table-east-lit", "market-pier", "hall-tree", "hall-tree-lit"],
     # The elder trees have a sheet of their own, so that their size stays out of the others' cells.
-    "scenery-huge-spring": ["elder-spreading", "elder-silver", "elder-hollow", "fallen-giant",
+    "scenery-huge-spring": ["wedding-runner", "elder-spreading", "elder-silver", "elder-hollow", "fallen-giant",
                             "old-hull"],
 }
 # The sun shafts: cream 0 to 4 in the source stand for these strengths of one warm white. One
@@ -604,6 +606,7 @@ MIDWINTER = ["feast-tree", "feast-tree-lit", "feast-table-west", "feast-table-we
              "hall-garland", "hall-mantel", "hall-wreath", "hall-tree", "hall-tree-lit"]
 SCENERY_ONLY |= {n: ["spring"] for n in PARADE} | {n: ["summer"] for n in CAKES} | {n: ["winter"] for n in MIDWINTER}
 SCENERY_ONLY |= {n: ["summer", "fall", "winter"] for n in BOTH} | {"flower-tub": ["spring", "summer", "fall", "winter"]}
+SCENERY_ONLY |= {"hay-seat": ["spring", "summer", "fall"], "wedding-candles": ["winter"]}
 SCENERY_ONLY |= {n: ["summer", "winter"] for n in LAMPLIGHT if n.startswith(("lantern-basket", "float-"))}
 
 

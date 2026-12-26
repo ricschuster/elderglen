@@ -19,8 +19,8 @@ const isTrail = (map: FarmMap, e: Exit): boolean =>
   onEdge(map, e) && isOutdoorMap(maps.get(e.map), e.map);
 
 /**
- * True for an exit you walk onto: one on the map edge that is three or more
- * tiles wide (open land), or any edge exit inside a building, or its door (leaving).
+ * True for an exit you walk onto: one on the map edge that leads to open land, however
+ * narrow (note 147 W3), or any edge exit inside a building, or its door (leaving).
  * Going into a building still needs the door opened (click or Action), except an open shop door (note 139).
  */
 export function isWalkThrough(
@@ -35,7 +35,7 @@ export function isWalkThrough(
   if (!outside && (e.id === "door" || e.id === "cellar")) return true;
   // An open shop door is walked through, no click (note 139 ruling 2); a shut one still needs the click.
   if (outside && shopDoorOpen(g, mapId, e.id)) return true;
-  return onEdge(map, e) && (!outside || Math.max(e.w, e.h) >= 3);
+  return onEdge(map, e) && (!outside || isTrail(map, e));
 }
 
 /**

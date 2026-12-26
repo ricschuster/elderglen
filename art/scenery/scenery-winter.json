@@ -1,6 +1,8 @@
 {
   "cell": [66, 64],
   "names": [
+    "scenery-winter-wedding-arch",
+    "scenery-winter-wedding-candles",
     "scenery-winter-garden-hedge-a",
     "scenery-winter-garden-hedge-b",
     "scenery-winter-garden-hedge-left",
@@ -153,6 +155,8 @@
     "scenery-winter-hall-mantel"
   ],
   "anchors": {
+    "scenery-winter-wedding-arch": [33, 63],
+    "scenery-winter-wedding-candles": [33, 63],
     "scenery-winter-garden-hedge-a": [33, 63],
     "scenery-winter-garden-hedge-b": [33, 63],
     "scenery-winter-garden-hedge-left": [33, 63],

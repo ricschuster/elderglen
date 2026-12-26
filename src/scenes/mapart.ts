@@ -123,6 +123,46 @@ export function mapCanvas(
   return texture;
 }
 
+/** What a pass sees of layer `index`, drawn on `ctx`; what it adds is put in `objects`. */
+export function layerEnv(
+  scene: Phaser.Scene,
+  options: MapArtOptions,
+  index: number,
+  ctx: CanvasRenderingContext2D,
+  objects: Phaser.GameObjects.GameObject[] = [],
+): MapArtEnv {
+  const { json, layers } = options;
+  const { width, height } = json;
+  const layer = layers[index]!;
+  const inside = (x: number, y: number) =>
+    x >= 0 && y >= 0 && x < width && y < height;
+  return {
+    ...options,
+    scene,
+    width,
+    height,
+    ts: json.tilewidth,
+    layer,
+    index,
+    ctx,
+    tile: (x, y, of = layer) =>
+      inside(x, y) ? (of.data?.[y * width + x] ?? 0) : 0,
+    under: (x, y) => {
+      if (!inside(x, y)) return 0;
+      for (let i = index - 1; i >= 0; i--) {
+        const id = layers[i]?.data?.[y * width + x];
+        if (id) return id;
+      }
+      return 0;
+    },
+    rand: (x, y, salt = 0) => hash(x, y, salt),
+    add: (object) => {
+      objects.push(object);
+      return object;
+    },
+  };
+}
+
 /** Paint every visible tile layer of a map. The caller adds the objects to its world. */
 export function drawMapArt(
   scene: Phaser.Scene,
@@ -135,8 +175,6 @@ export function drawMapArt(
   const { json, layers } = options;
   const { width, height } = json;
   const ts = json.tilewidth;
-  const inside = (x: number, y: number) =>
-    x >= 0 && y >= 0 && x < width && y < height;
   return layers.map((layer, index) => {
     // Under the sky a collision layer is never a picture, even one left visible in the map file.
     const hidden = options.outdoors && layer.name.startsWith(COLLISION_LAYER);
@@ -177,31 +215,7 @@ export function drawMapArt(
     const ctx = texture.getContext();
     ctx.imageSmoothingEnabled = false;
     ctx.translate(-x0 * ts, -y0 * ts);
-    const env: MapArtEnv = {
-      ...options,
-      scene,
-      width,
-      height,
-      ts,
-      layer,
-      index,
-      ctx,
-      tile: (x, y, of = layer) =>
-        inside(x, y) ? (of.data?.[y * width + x] ?? 0) : 0,
-      under: (x, y) => {
-        if (!inside(x, y)) return 0;
-        for (let i = index - 1; i >= 0; i--) {
-          const id = layers[i]?.data?.[y * width + x];
-          if (id) return id;
-        }
-        return 0;
-      },
-      rand: (x, y, salt = 0) => hash(x, y, salt),
-      add: (object) => {
-        objects.push(object);
-        return object;
-      },
-    };
+    const env = layerEnv(scene, options, index, ctx, objects);
     for (const pass of passes) pass.paint(env);
     texture.refresh();
     objects.unshift(

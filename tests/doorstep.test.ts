@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { doorStops, isWalkThrough } from "../src/core/doorstep";
+import { isOutdoorMap, outdoorWorld } from "../src/core/blocking";
+import { exitOpen } from "../src/core/map";
 import { maps } from "../src/content/maps";
 import { farmMapOf } from "../src/core/farmtypes";
 import { newGame } from "../src/core/save";
@@ -61,6 +63,45 @@ describe("doors under the player's feet (note 146 G24)", () => {
         );
         expect(free.some(Boolean), `${id}:${e.id}`).toBe(true);
       }
+    }
+  });
+
+  it("walks through every map edge that leads outdoors, and lands clear of the way back", () => {
+    const narrow: string[] = [];
+    for (const id of maps.ids) {
+      const map = maps.get(id);
+      if (!outdoorWorld(map, id)) continue;
+      for (const e of map.exits) {
+        const edge =
+          e.x === 0 ||
+          e.y === 0 ||
+          e.x + e.w >= map.width ||
+          e.y + e.h >= map.height;
+        const to = maps.get(e.map);
+        if (!edge || !isOutdoorMap(to, e.map)) continue;
+        const name = `${id}:${e.id}`;
+        if (Math.max(e.w, e.h) < 3) narrow.push(name);
+        expect(isWalkThrough(g, map, id, e), name).toBe(true);
+        expect(doorStops(g, map, id, e.x, e.y), name).toBe(false);
+        const at = to.entry(e.entry)!;
+        const back = to.exitAt(at.x, at.y);
+        expect(back && isWalkThrough(g, to, e.map, back), name).toBeFalsy();
+      }
+    }
+    expect(narrow).toEqual(["forest:to_secret_woods"]);
+  });
+
+  it("keeps the way to the Secret Woods shut behind its log", () => {
+    const forest = maps.get("forest");
+    const e = forest.exits.find((x) => x.id === "to_secret_woods")!;
+    expect(exitOpen(e, new Set())).toBe(false);
+    expect(exitOpen(e, new Set(["secret-log-cleared"]))).toBe(true);
+    // The log lies across the whole opening.
+    for (let y = e.y; y < e.y + e.h; y++) {
+      const across = Array.from({ length: 12 }, (_, x) => x + 1);
+      expect(
+        across.some((x) => forest.logAt(x, y) || forest.isBlocked(x, y)),
+      ).toBe(true);
     }
   });
 });

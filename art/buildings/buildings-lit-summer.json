@@ -12,6 +12,12 @@
     "burrow-young-lit-summer",
     "burrow-retired-lit-summer",
     "burrow-gardener-lit-summer",
+    "fisher-hut-lit-summer",
+    "farmstead-lit-summer",
+    "beach-elf-house-lit-summer",
+    "hermit-tower-lit-summer",
+    "well-lit-summer",
+    "stall-lit-summer",
     "long-table-restored-lit-summer"
   ],
   "anchors": {
@@ -26,6 +32,12 @@
     "burrow-young-lit-summer": [152, 223],
     "burrow-retired-lit-summer": [152, 223],
     "burrow-gardener-lit-summer": [152, 223],
+    "fisher-hut-lit-summer": [144, 223],
+    "farmstead-lit-summer": [88, 223],
+    "beach-elf-house-lit-summer": [144, 223],
+    "hermit-tower-lit-summer": [144, 223],
+    "well-lit-summer": [144, 223],
+    "stall-lit-summer": [144, 223],
     "long-table-restored-lit-summer": [144, 223]
   }
 }

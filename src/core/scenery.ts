@@ -1486,7 +1486,7 @@ const PIECES = {
     size: [22, 18],
     footprint: [1, 1],
     shadow: 20,
-    seasons: ["fall"],
+    seasons: ["spring", "summer", "fall"],
   },
   "eve-booth": {
     size: [32, 46],
@@ -1940,6 +1940,29 @@ const PIECES = {
     footprint: [1, 1],
     shadow: 20,
     seeThrough: true,
+    seasons: ["winter"],
+  },
+  // A wedding on the green (package W2b), drawn with its scene.
+  "wedding-arch": {
+    size: [56, 62],
+    footprint: null,
+    shadow: 0,
+  },
+  "wedding-garland": {
+    size: [68, 44],
+    footprint: null,
+    shadow: 0,
+  },
+  "wedding-runner": {
+    size: [144, 22],
+    footprint: null,
+    shadow: 0,
+    flat: true,
+  },
+  "wedding-candles": {
+    size: [16, 34],
+    footprint: null,
+    shadow: 10,
     seasons: ["winter"],
   },
   // Hearthwell (package W2).
