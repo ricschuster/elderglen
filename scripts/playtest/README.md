@@ -333,6 +333,10 @@ channel and the sea (checking the fishing screen opens on that water kind and a 
 from that table is rolled), buys a rod at the fisher's counter, finds the tide pool
 footbridge shut, mends it with 300 wood and crosses, then sleeps.
 
+`node scripts/playtest/green-hedge.mjs [green|odd|even]` (about 90 seconds, `npm run dev` running)
+takes pictures of the Harvest Showing by day and night and of Hollow Eve in both years, times the
+way into each maze, walks it to the chest with the arrow keys and opens it.
+
 `node scripts/playtest/mountain.mjs` (about 80 seconds, `npm run dev` running)
 leaves the Forest by its east exit onto the Mountain, finds the rockfall shut before
 Spring 5, casts a rod on the lake and the river, sets day 5, walks through the cleared

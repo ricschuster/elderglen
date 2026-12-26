@@ -34,7 +34,8 @@ import {
   isFestivalMap,
   sightLine,
 } from "../core/festivals";
-import { openChest } from "../core/maze";
+import { chestOpened, openChest } from "../core/maze";
+import { chestLidKey, drawChest, setChestLid } from "./chest-lids";
 import {
   PIER_LINES,
   buyPermit,
@@ -53,7 +54,11 @@ import {
 } from "./farm-festival-net";
 import { clearHunt, drawPackets, huntClock } from "./hunt-packets";
 import { LOCAL_PLAYER } from "../core/players";
-import { DEPTH } from "./depth";
+import { sceneryKey } from "../core/scenery";
+import { POOL_KEY, poolTexture } from "./night-pool";
+import { DEPTH, tileDepth } from "./depth";
+import { chestKey, chestOpenKey } from "./art";
+import { footShadow } from "./shadows";
 import { tileOf } from "../core/movement";
 import { hallRestored } from "../core/bundles";
 import { hatById } from "../core/hats";
@@ -209,7 +214,11 @@ export function festivalAction(
           farm.message = why;
           farm.render();
         });
-      farm.message = openChest(farm.state);
+      if (!chestOpened(farm.state)) {
+        farm.message = openChest(farm.state);
+        const key = chestLidKey(farm.mapId, service.x, service.y);
+        if (chestOpened(farm.state)) setChestLid(farm, key, true);
+      } else farm.message = openChest(farm.state);
       return farm.render();
     case "hedge-cart":
       return farm.travel(farm.mapId, "door");
@@ -289,35 +298,75 @@ export function onLaunchLine(
   return inside(here) || inside(front);
 }
 
-/** A glowing dot that drifts away from the player over the water and fades, for the lantern launch. */
-export function driftLantern(farm: FarmScene): void {
+/** How long a drifting lantern is seen, and how far it goes, in tiles. */
+const DRIFT_MS = 5000;
+const DRIFT_TILES = 5;
+
+/**
+ * A lantern that drifts away from the player over the water and fades: up the river at the Night
+ * Market, out to the sea (`down`) on Lamplight Evening, where it is the painted one (note 147 M4).
+ */
+export function driftLantern(farm: FarmScene, down = false): void {
   const ts = farm.map.tileSize;
-  const dot = farm.add
-    .circle(farm.pos.x + ts / 2, farm.pos.y, 5, 0xffc860, 1)
-    .setDepth(850);
-  farm.uiCamera.ignore(dot);
+  const x = farm.pos.x + ts / 2;
+  // It is set down on the sea itself, which may begin a row or two below the player.
+  const here = tileOf(farm.pos, PLAYER, ts);
+  let wet = here.y + 1;
+  for (let n = 0; n < 3 && !farm.map.isWater(here.x, wet); n++) wet++;
+  const from = !down
+    ? farm.pos.y
+    : Math.max(farm.pos.y + 1.6 * ts, (wet + 0.8) * ts);
+  if (down) farm.driftUntil = farm.time.now + DRIFT_MS;
+  const frame = (n: number) => sceneryKey("float-lantern-a", "summer", n % 4);
+  const painted = down && farm.textures.exists(frame(0));
+  const light = painted
+    ? farm.add.image(x, from, frame(0)).setOrigin(0.5, 1)
+    : farm.add.circle(x, from, 5, 0xffc860, 1);
+  // The painted lantern shines through the night, in a small light of its own.
+  light.setDepth(painted ? DEPTH.glow : DEPTH.above);
+  farm.uiCamera.ignore(light);
+  let glow: Phaser.GameObjects.Image | undefined;
+  if (painted) {
+    poolTexture(farm);
+    glow = farm.add
+      .image(x, from, POOL_KEY)
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setDepth(DEPTH.glow);
+    glow.setDisplaySize(3 * ts, 3 * ts).setAlpha(0);
+    farm.uiCamera.ignore(glow);
+  }
   farm.tweens.add({
-    targets: dot,
-    x: dot.x + Phaser.Math.Between(-3, 3) * ts,
-    y: dot.y - 5 * ts,
-    alpha: 0,
-    duration: 5000,
-    ease: "Sine.easeIn",
-    onComplete: () => dot.destroy(),
+    targets: light,
+    x: x + Phaser.Math.Between(-3, 3) * ts,
+    y: from + (down ? DRIFT_TILES : -DRIFT_TILES) * ts,
+    alpha: { value: 0, ease: "Cubic.easeIn" },
+    duration: DRIFT_MS,
+    ease: "Sine.easeInOut",
+    onUpdate: () => {
+      if (light instanceof Phaser.GameObjects.Image)
+        light.setTexture(frame(Math.floor(farm.time.now / 160)));
+      glow?.setPosition(light.x, light.y - 6).setAlpha(0.3 * light.alpha);
+    },
+    onComplete: () => {
+      light.destroy();
+      glow?.destroy();
+    },
   });
 }
 
 /** Sets the held lantern afloat and lets it drift off. */
 export function launchLanternAt(farm: FarmScene): void {
   if (farm.net)
-    return askSay(farm, { kind: "lantern-launch" }, () => driftLantern(farm));
+    return askSay(farm, { kind: "lantern-launch" }, () =>
+      driftLantern(farm, true),
+    );
   const problem = launchProblem(farm.state);
   if (problem) {
     farm.tell(problem);
     return farm.render();
   }
   const r = launchLantern(farm.state);
-  if (r) driftLantern(farm);
+  if (r) driftLantern(farm, true);
   farm.message = r
     ? `Your lantern drifts out with the rest. They like you a little more.${r.keepsake ? " You keep a small lantern." : ""}`
     : "";
@@ -389,12 +438,41 @@ export function drawFeastLantern(farm: FarmScene): void {
   }
 }
 
+const HEDGE_CHEST = "chest";
+/** Px the maze's chest stands higher in its tile: the hedge south of it covers 9 (note 147 A6b). */
+const CHEST_LIFT = 7;
+
+/** The chest at the end of the maze, open once this year's prize is taken. */
+function drawHedgeChest(farm: FarmScene): void {
+  const s = farm.map.services.find((q) => q.kind === "hedge-chest");
+  if (!s) return;
+  const ts = farm.map.tileSize;
+  const x = (s.x + 0.5) * ts;
+  const y = (s.y + 1) * ts - CHEST_LIFT;
+  const key = chestLidKey(farm.mapId, s.x, s.y);
+  const taken = chestOpened(farm.state) && farm.chestLid?.key !== key;
+  const put = (k: string) => {
+    const image = farm.add
+      .image(x, y, k)
+      .setOrigin(0.5, 1)
+      .setDepth(tileDepth(s.y, ts));
+    farm.uiCamera.ignore(image);
+    farm.sprites.push(image);
+    return image;
+  };
+  const shadow = footShadow(farm, x, y - 1, 14);
+  farm.uiCamera.ignore(shadow);
+  farm.sprites.push(shadow);
+  if (taken) put(chestOpenKey(HEDGE_CHEST));
+  else drawChest(farm, key, HEDGE_CHEST, undefined, put, chestKey(HEDGE_CHEST));
+}
+
 /**
  * Placeholder props on a festival map: tables, booths, villagers and the chest. A map whose
  * festival has scenery markers draws those instead (note 147 W1).
  */
 export function drawFestivalProps(farm: FarmScene): void {
-  if (farm.map.scenery.length > 0) return;
+  if (farm.map.scenery.length > 0) return drawHedgeChest(farm);
   const ts = farm.map.tileSize;
   const colour: Record<string, number> = {
     showing: 0x8b5a2b,

@@ -51,14 +51,14 @@ Valley will enjoy it.
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
 | E4 | Speed, the shore, stamps on sand and stone, roads, lanterns | built 2026-12-25 |
 | E5 | Cliffs that bend: slanted shoulders, round ends, broken ledges | built 2026-12-25 |
-| A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
-| A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25, not yet on the maps |
-| A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, not yet on the map |
+| A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b on its map by M6 |
+| A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25; the cove's on the map by M5 |
+| A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, on the map by M4 |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
-| A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
+| A6b | Beach lamps, hedge and green | drawn 2026-12-25; the Beach's on the map by M4, the green's and the hedge's by M7 |
 | A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain) and M3 (Quarry), both with E5's cliffs and stairs, built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain), M3 (Quarry), M4 (delta with the Beach), M5 (cove), M6 (Secret Woods) and M7 (the green and both mazes) built 2026-12-25 |
 | F1 | Woodland farm: the real cottage, the cave's rock face, roads, trees in groups | built 2026-12-25 |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -319,7 +319,7 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
     The chest is the game's own, 7 px higher. Lantern tiles for both years are in the mock.
   - Beach: `lantern-stall` (73, 44), `bonfire-lit` (67, 46), `driftwood-bench` (76, 46). `dock-lantern` beside the pier's deck.
 - **Review images:** `art-source/build/review/wild/a6b-*.png`, from `scripts/art/mock_green_hedge.py`.
-- **Left:** the hedge pass, the markers, the lights of the lit pieces, and floating lanterns that drift at the launch.
+- **Left:** nothing here: M4 and M7 put them in the game.
 
 ### M3: the Quarry reshaped (2026-12-25)
 
@@ -391,6 +391,97 @@ Second pass, the same day:
     kerb laps 4 px over the rock on each side.
   - It is flat, under every figure, with no footprint and no shadow. Where the two benches' feet differ, use the higher foot row.
 
+### M4: the delta and the Beach reshaped, with Lamplight Evening (2026-12-25)
+
+- **Map:** `delta.json`, layout revision 2; `scripts/maps/reshape-delta.mjs` is the record. What moved is in note 75, "Reshaped". Lamplight
+  Evening's people, props and lights are in note 82.
+- **Decks over any water:** on a map with scenery, `path` cells between water are decks: the lake, the river or the sea is painted under
+  them, and the pier, dock and bridge pictures are the planks (`deckWater` in `art-terrain.ts`). Give a deck `path` ground, open
+  `collision` and close the rows beside it.
+- **River mouth:** the dark specks were open sea showing where the surf thins out. The river, the shallows and the open sea now meet
+  in long streaks over 72 px, and open sea keeps 26 px off the bank (`surf-edge.ts`, `MOUTH_PX`).
+- **Rock pools** are the scenery pieces `rockpool-a` to `-c` (A2's pictures, exported into the scenery sheet).
+- **Conditional pictures:** `bridge-ruined`, `bridge-mended`, `ferry-ruined` and `ferry-repaired` are marker layers now. The fisher's boat, nets
+  and pots lie on `quiet-lamplight-evening`, with their cells in `collision-quiet-lamplight-evening`, so the shore is clear that evening.
+- **The launched lantern** is the painted one and drifts out to sea; it used to float up over the sand.
+- **Second pass** (`scripts/maps/reshape-delta-2.mjs`): the cliffs taper in steps of one to three rows instead of ending square, the
+  headland's foot stands in the lagoon, dune grass lies in patches without corners, and three more lantern poles light the way in from the
+  footbridge on Lamplight Evening. A lamp burns at night by the footbridge, the fisher's hut and the beach cottage.
+- **Name tags:** the ferry's and the broken footbridge's fade in near the player (R2's rule for every place out of doors). They used to
+  slide along the edge of the view and lie over the lake. On every map a tag is now held on screen only while its place is in view.
+- **Aurelle's song** starts by itself on this map from 21:00 on Lamplight Evening (since R4 also after the player's launch). A song or tale played live now shows the map's festival
+  and the night with its lights (`darkenStage` in `src/scenes/HeartEventScene.ts`); it was drawn in daylight with the fisher's boat among
+  the singers. Heart events and story scenes still play in daylight. A picture taken by script at 21:00 must close the song first.
+- **Left out:** `marsh-alder`; willows, oaks and birches stand in its place. The Beach's grey cliffs would need `WILD_CLIFF_GREY`; they are
+  brown like the Forest's.
+- **Review images:** `art-source/build/review/wild/m4b-*.png`.
+
+### M5: the Lake cove reshaped (2026-12-25)
+
+- **Map:** `cove.json`, layout revision 2; `scripts/maps/reshape-cove.mjs` is the record. What moved is in note 76, "Reshaped".
+- **Landmarks:** the waterfall with stepping stones before it, the willow isle with its lantern, the ferry's inlet, the bench.
+- **Stepping stones** are a deck like any other: `path` ground, open `collision`, the water painted under them.
+- **A quay beside water:** `pier-shore` and `pier-plank` pieces along a bank, with land on the other side, need no piles.
+- **Trees on a cliff top** must be wood cells: a tree marker on a wall cell fails the map check. Wood along the map's edge also fills the
+  side margins.
+- **Fireflies:** `src/core/fireflies.ts` (where, when, how bright; the count per map is in `FIREFLIES.counts`) and
+  `src/scenes/fireflies.ts`. They need a deep night and no rain, and do not fly in winter.
+- **Lamps:** `cove-lantern` was in `SCENERY_LIGHTS` already, so the map needed no new light.
+- **Review images:** `art-source/build/review/wild/m5-*.png`.
+
+### M7: the green and both mazes (2026-12-25)
+
+- **Record:** `scripts/maps/festivals-green-hedge.mjs`. These maps open on their festival only, so everything lies on the plain layers.
+  It checks that no piece takes a person's tile or hides them, that hung pieces have a hedge, and every way. The people are in note 82.
+- **Hedge pass:** `src/core/hedgemaze.ts` (rows, rim, wood, night) and `src/scenes/art-hedge.ts`. One picture a map row, sorted by its
+  bottom edge, not one a cell. The hedge runs on past the map, one row north and south and two columns at the sides, then a
+  dark wood stands round it, so no black shows. No crown reaches over an open cell.
+- **Night in the maze** is lighter than elsewhere (`HEDGE_NIGHT`), so the paths can be read between the lanterns at 22:00.
+- **Lights:** the hedge lanterns, gourds, booth, masked guest, ghost, sign and wicket; on the green the bandstand, the table and both
+  stalls too, since its last hours are after dark (`SCENERY_LIGHTS`).
+- **Chest:** the game's own chest, 7 px higher; its lid swings open and it stays open for the year (`drawHedgeChest`).
+- **Name tags:** pieces that hang on a hedge hide theirs. "Way Home" and "Cart Home" stay and fade in near the player.
+- **Green:** curved roads and wood edges, and two burrows as backdrops: the gardener's west and the retired pair's east, as they lie
+  from the green in Hearthwell. They are `OUTLYING` pictures; their doors do not open.
+- **Changed from A6b's places:** no gourd at (3, 10) on the plaza, no clipped ball at (18, 13) in the even year (no hedge north of it),
+  no `hay-seat` at (14, 15), (21, 11) or (29, 10) on the green, and strings of lanterns in place of bunting by the way in.
+- **Playtest:** `scripts/playtest/green-hedge.mjs [green|odd|even]` takes the pictures and walks each maze to its chest with the keys.
+- **Review images:** `art-source/build/review/wild/m7-*.png`.
+
+### R6: the review of the Secret Woods, the green and both mazes (2026-12-25)
+
+An independent reviewer said ship after small fixes: Secret Woods 90, green 90, mazes 92 percent. Done:
+
+- **Secret Woods:** a lighter night of its own (`WOOD_NIGHT`).
+- **Way Home** hangs below its signpost, for the party arrives just above it.
+- **Tags:** a place that is its own sign no longer takes room when tags are stacked. In the odd maze the chest's hidden tag had pushed
+  Cart Home off its wicket.
+- **Even maze:** a gourd and the signpost shut off the plaza's south end; the gourd stands at (1, 15) now and a test walks every plaza tile.
+- **Left:** the odd maze's chest shows on the first screen (the maze's size is older than this work); names crowd at the cider stall.
+
+### M6: the Secret Woods reshaped (2026-12-25)
+
+- **Map:** `secret-woods.json`, layout revision 2; `scripts/maps/reshape-secret-woods.mjs` is the record. What moved is in note 73,
+  "Reshaped".
+- **Landmarks:** the hollow elder by the way in, the spirit's stone under the silver beech in a ring of carved stones, the fallen giant, the
+  root arch, and behind it the great oak and the pool.
+- **Dim green light and sun shafts:** `src/core/woodlight.ts` holds the values and the places, `src/scenes/woodlight.ts` draws them. The
+  dim starts from the mock's `DIM`, a little deeper; it is about half as strong in the rain and gives way to the night's own colour.
+  The five shafts come through on sunny days only, from 7:00 to 8:00, and go in the hour before the sky darkens; 0.45 in winter.
+- **Coloured light:** a scenery light may have its own colour (`SCENERY_COLOURS` in `scenerymark.ts`, `colour` on a `Glow`). `glowcaps`
+  light at lamp time (E4), pale green, 2 tiles; the awake stone gives a gold light of 3.
+- **A picture that waits for a flag** is a marker layer with `when`, beside one with `unless`: `spirit-asleep` and `spirit-awake`. After an
+  Action that raises a flag the scene draws the layers that waited and fades them in (`wakeScenery` in `art-scenery.ts`); it works for
+  any map.
+- **Tree mix:** `ELDER_WOODS` in `groundkind.ts`: oaks and yews, few birches. No meadows grow here (`hasMeadows`): under this
+  light their tall grass read as a wheat field.
+- **Fireflies** fly over the whole floor here (`FIREFLIES.everywhere`), not by the water alone.
+- **Its own night (review R6):** `WOOD_NIGHT` in `src/core/woodlight.ts`, lighter and greener than the valley's, with one for rain. With the
+  common night colour the player and a gloop vanished between the pools.
+- **Learned:** an elder's crown is 7 rows deep, so its foot belongs at the south end of a band of wood; low growth with closed cells, not
+  trees, goes south of a way in.
+- **Review images:** `art-source/build/review/wild/m6-*.png`.
+
 ### A6c: Hearthwell's festivals and the hall's feast (2026-12-25)
 
 - **Pictures:** `scenery-hearthwell-seed.py` and the shape pass `scenery-a6c-shape-pass.py` (both frozen); sheet by
@@ -446,6 +537,21 @@ Second pass, the same day:
 - **Left:** brown rock meets grey in an upright seam at x 58, rows 26 to 31; square grass corners by the shore in winter, near (37 to 39,
   24) and (20, 17); hard upright rock ends in the Quarry at (57, 33 to 36) and (6, 35); its moss stays green on snow; its middle floor is
   a little empty.
+
+### R4: the delta's, Beach's and cove's independent review (2026-12-25)
+
+- **Verdict:** delta and Beach ship after fixes, 88 percent; cove ship, 92 percent. Pictures: `art-source/build/review/wild/rbc-*.png`, after
+  the fixes `m4c-*.png`.
+- **Fixed, Lamplight Evening:** the launch line holds every shore tile that faces the sea (row 52 too), and the lantern is set down on the
+  water; the map is drawn as late dusk from the moment the player is in, and Aurelle's song follows the player's own launch (Claude's
+  decision, rules in note 82); the festival's people stay on the song's stage.
+- **Fixed, every wild map:** a road that leaves the map runs on through the margin with its verges, no trees across it (`roadExits` in
+  `src/core/edgewoods.ts`); heart events and songs show the standing trees as the player left them, thinned while they hide one of the
+  cast (`src/scenes/stage-trees.ts`), where only their shadows lay.
+- **Fixed, the rest:** the lamp at the elf's cottage stands along the path at (73, 28); a river's ice thins out over 64 px toward the sea,
+  and its water gives way to the sea in tongues, not along a line. Record: `scripts/maps/reshape-delta-3.mjs`.
+- **Left:** the strip of water under the fisher's hut; the ivy gully in the cove (x 45 to 46, y 9 to 14); in winter the trees past a map's
+  north edge end in a straight line where the map's own snow begins; scenes on the farm's own maps still show no standing trees.
 
 ### F1: the Woodland farm (2026-12-25)
 

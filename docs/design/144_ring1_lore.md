@@ -253,7 +253,7 @@ world flag once (ADR 0020 leaves how guests see it to M4).
 | `song-place` 3 | Talk to Rushie after 17:00, 2 hearts | `delta`, dock (40,42) | Player |
 | `song-place` 4 | Thistle's 6 heart event | `hearthwell`, river path | Player |
 | `song-place` 5 | `hall-scene-last-seat` | `hall` | World, with the scene |
-| `song-candle` | Lamplight Evening, 21:00 | `delta` | Player, for the songbook |
+| `song-candle` | Lamplight Evening, after the player's own lantern launch, or from 21:00 (note 82) | `delta` | Player, for the songbook |
 | `song-hamond` | Friday, 20:00 to 22:00, player enters the inn | `inn` | Player |
 | `song-stone` | Marl's 6 heart event | `quarry`, bridge | Player |
 | `song-tide` | Thalwen's 6 heart event | `cove`, shore (12,30) | Player |
@@ -345,7 +345,7 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 | `carve-nail` | `hall` | (13,5), the wall right of the window, over the lost and found chest |
 | `carve-mine` | `mine` | (8,2): (9,3) is the stairs |
 | `carve-deep` | `mine-120` | (3,0), the top wall, clear of rocks on every day |
-| `carve-oak` | `secret-woods` | (23,4) |
+| `carve-oak` | `secret-woods` | (20,31), moved under the great oak of the reshaped map (note 147 M6) |
 | `carve-milestone` | `forest` | (72,45): (72,46) is a mark and path of the camp heart events |
 | `carve-tower` | `forest` | (23,92), beside the tower door |
 | `carve-stack` | `quarry` | (45,26), just off the build pad |

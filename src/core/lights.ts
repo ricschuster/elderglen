@@ -157,6 +157,8 @@ export interface Glow {
   onlyAtNight: boolean;
   /** True for a pool that keeps its falloff at dusk (`softPoolAlpha`): the wild maps' scenery. */
   soft?: boolean;
+  /** What the middle of a soft pool lifts the light to, where it is not the usual warm cream. */
+  colour?: readonly [number, number, number];
   /** True for the worn ring, which moves with the player. */
   worn?: boolean;
 }

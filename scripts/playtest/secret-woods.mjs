@@ -49,10 +49,24 @@ await p.keyboard.up("ArrowLeft");
 d = await bot.dbg();
 if (d.tile.x < 9)
   finding(`walked through the log to ${JSON.stringify(d.tile)}`);
-const hw0 = await state((s) => s.inventory.count("hardwood"));
+// Felled wood drops on the ground, so count the pack and the ground.
+const hardwoodAll = () =>
+  state(
+    (s) =>
+      s.inventory.count("hardwood") +
+      s.ground
+        .each()
+        .reduce((n, g) => (g.id === "hardwood" ? n + g.count : n), 0),
+  );
+const hw0 = await hardwoodAll();
 await p.keyboard.press("KeyC");
-await sleepMs(500);
-const hw1 = await state((s) => s.inventory.count("hardwood"));
+// The swing lands some frames later, and a busy machine draws few of them.
+for (let i = 0; i < 40; i++) {
+  if (await state((s) => (s.flags ?? []).includes("secret-log-cleared"))) break;
+  await sleepMs(100);
+}
+await sleepMs(100);
+const hw1 = await hardwoodAll();
 const flag = await state((s) => (s.flags ?? []).includes("secret-log-cleared"));
 log(`hardwood ${hw0} -> ${hw1}, flag ${flag}`);
 if (hw1 - hw0 !== 8) finding(`the log gave ${hw1 - hw0} hardwood, not 8`);
@@ -91,8 +105,9 @@ log(`target stump ${JSON.stringify(target)}`);
 await bot.select(2);
 let stood = false;
 for (const [dx, dy, dir] of [
-  [1, 0, "left"],
-  [0, 1, "up"],
+  // A large stump stands on 2 by 2 tiles from its marker.
+  [2, 0, "left"],
+  [0, 2, "up"],
   [0, -1, "down"],
   [-1, 0, "right"],
 ]) {
@@ -106,15 +121,6 @@ for (const [dx, dy, dir] of [
   }
 }
 if (!stood) finding("could not walk beside the stump");
-// Felled wood drops on the ground, so count the pack and the ground.
-const hardwoodAll = () =>
-  state(
-    (s) =>
-      s.inventory.count("hardwood") +
-      s.ground
-        .each()
-        .reduce((n, g) => (g.id === "hardwood" ? n + g.count : n), 0),
-  );
 const h0 = await hardwoodAll();
 await p.keyboard.down("KeyC");
 const t0 = Date.now();

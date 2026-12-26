@@ -516,6 +516,8 @@ SCENERY = {
         "corn-stook", "gourd-heap", "eve-scarecrow", "eve-gourds", "eve-gourds-lit", "eve-raven", "eve-guest",
         "eve-ghost-0", "eve-ghost-1", "eve-ghost-2", "eve-ghost-3", "hedge-wicket", "hedge-ball",
         "lantern-string", "lantern-string-lit", "lantern-pole", "lantern-pole-lit",
+        # package M4: the sand's rock pools (A2), from terrain/wild
+        "rockpool-a", "rockpool-b", "rockpool-c",
         # package E5: steps up a cliff; the tall ones are in the large sheet
         *[f"stairs{r}-{t}-{h}" for r in ("", "-brown") for t in (2, 3) for h in ("low", "short")],
         # package A6c: Hearthwell's festivals
@@ -598,8 +600,9 @@ def scenery(pal):
         for n in names:
             if SEASON not in SCENERY_ONLY.get(n, [SEASON]):
                 continue
-            h, w = px.read_indexed(source(f"scenery/{n}.png")).shape
-            items.append((f"scenery-spring-{n}", f"scenery/{n}.png", (w // 2, h - 1)))
+            path = f"terrain/wild/{n}.png" if n.startswith("rockpool") else f"scenery/{n}.png"
+            h, w = px.read_indexed(source(path)).shape
+            items.append((f"scenery-spring-{n}", path, (w // 2, h - 1)))
         objects("scenery", sheet, items, pal)
     if SEASON == "spring":
         sun_shafts()

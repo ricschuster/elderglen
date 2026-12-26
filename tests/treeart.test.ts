@@ -14,6 +14,7 @@ import {
   treePartKeys,
   youngLookOf,
   youngTreeKey,
+  standingTreeKey,
 } from "../src/core/treeart";
 import youngSheet from "../art/trees/young-spring.json";
 import treesSheet from "../art/trees/trees-spring.json";
@@ -153,5 +154,21 @@ describe("a building fades only where it is drawn (note 146 G11)", () => {
     const wall = (x: number, y: number) => x >= 0 && y >= 0 && x < 60 && y < 60;
     expect(coverShare(wall, 0, 0, 30, 50)).toBe(1);
     expect(coverShare(wall, 0, 0, 30, 0)).toBe(0);
+  });
+});
+
+describe("a tree as it stands (note 147 R4)", () => {
+  it("shows its stump, its young look or the grown tree of its season", () => {
+    const t = { stage: MATURE_STAGE, stump: false, kind: "pine" as const };
+    expect(standingTreeKey(t, "fall")).toBe("tree-pine-grown-fall");
+    expect(standingTreeKey({ ...t, stage: SEED_STAGE }, "fall")).toBe(
+      "tree-pine-seed-fall",
+    );
+    expect(standingTreeKey({ ...t, stump: true }, "winter")).toBe(
+      "stump-felled-pine-winter",
+    );
+    const large = { stage: MATURE_STAGE, stump: true, large: true };
+    expect(standingTreeKey(large, "summer")).toBe("stump-large-summer");
+    expect(standingTreeKey({ ...large, regrow: 3 }, "summer")).toBeUndefined();
   });
 });

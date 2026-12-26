@@ -1,5 +1,6 @@
 import type { FarmMap, WaterKind } from "./map";
 import { isFarmMap, isWildGround } from "./farmtypes";
+import { isHedgeMap } from "./hedgemaze";
 import type { TreeArt } from "./treeart";
 
 /**
@@ -70,13 +71,16 @@ export function waterLookAt(
   return kind === undefined ? undefined : waterLookOf(kind);
 }
 
-/** Maps whose tree cells are clipped hedge walls, not woods: drawn by their own pass. */
-const HEDGE_MAPS: ReadonlySet<string> = new Set(["hedge", "hedge-even"]);
-
-/** Whether a map's `tree` cells are drawn as woods (the farms' edge woods and the wild maps'). */
+/**
+ * Whether a map's `tree` cells are drawn as woods (the farms' edge woods and the wild maps').
+ * The mazes' are clipped hedges, drawn by their own pass (`core/hedgemaze.ts`).
+ */
 export function hasWoodsArt(mapId: string): boolean {
-  return isFarmMap(mapId) || (isWildGround(mapId) && !HEDGE_MAPS.has(mapId));
+  return isFarmMap(mapId) || (isWildGround(mapId) && !isHedgeMap(mapId));
 }
+
+/** Whether meadows of tall grass and flowers grow on a map: not under the crowns of the Secret Woods. */
+export const hasMeadows = (mapId: string): boolean => mapId !== "secret-woods";
 
 /** Weights of the tree kinds on the mountain: conifers, a few birches. */
 const MOUNTAIN_WOODS: readonly (readonly [TreeArt, number])[] = [
@@ -85,10 +89,19 @@ const MOUNTAIN_WOODS: readonly (readonly [TreeArt, number])[] = [
   ["birch", 1],
 ];
 
+/** The Secret Woods: old oaks and dark yews, hardly a birch (note 147, ruling 7). */
+const ELDER_WOODS: readonly (readonly [TreeArt, number])[] = [
+  ["oak", 6],
+  ["yew", 3],
+  ["pine", 1],
+  ["birch", 1],
+];
+
 /** A map's own mix of tree kinds, or undefined for the usual one (`WOOD_KIND_WEIGHTS`). */
 export function woodWeightsOf(
   mapId: string,
 ): readonly (readonly [TreeArt, number])[] | undefined {
+  if (mapId === "secret-woods") return ELDER_WOODS;
   return mapId === "mountain" || mapId === "quarry"
     ? MOUNTAIN_WOODS
     : undefined;

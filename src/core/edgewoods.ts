@@ -224,12 +224,40 @@ export function pastPathEnd(
 }
 
 /**
+ * The border cells of a map's ways out (note 147 R4): every open run along an edge that holds
+ * a road, its verges included, as `x,y`. Such a run goes on through the margin to its end, so
+ * a road leaves the view instead of stopping at a row of trees.
+ */
+export function roadExits(
+  width: number,
+  height: number,
+  solid: (x: number, y: number) => boolean,
+  road: (x: number, y: number) => boolean,
+): Set<string> {
+  const out = new Set<string>();
+  const edge = (n: number, cell: (i: number) => [number, number]) => {
+    for (let i = 0; i < n; i++) {
+      if (solid(...cell(i))) continue;
+      const run: [number, number][] = [];
+      for (; i < n && !solid(...cell(i)); i++) run.push(cell(i));
+      if (run.some(([x, y]) => road(x, y)))
+        for (const [x, y] of run) out.add(`${x},${y}`);
+    }
+  };
+  edge(width, (i) => [i, 0]);
+  edge(width, (i) => [i, height - 1]);
+  edge(height, (i) => [0, i]);
+  edge(height, (i) => [width - 1, i]);
+  return out;
+}
+
+/**
  * The margin cells, in map coordinates (negative or past the size), each either wood (it
  * continues a border cell that `solid` says is wood, wall or cliff) or open (it continues
  * the ground of an open border cell, such as a path leaving the map). Top to bottom, then
  * left to right. With `pathRows` above 0 the last rows of the margin are wood everywhere
  * (`pastPathEnd`), so an open cell there is a path's dead end in the woods, unless
- * `runsOn` says the border cell it continues runs on to the end (water).
+ * `runsOn` says the border cell it continues runs on to the end (water, a wild map's road).
  */
 export function marginCells(
   width: number,
