@@ -14,6 +14,7 @@ const EARTH_KIND: Readonly<Record<string, EarthKind>> = {
   delta: "sand",
   cove: "sand",
   quarry: "stone",
+  mountain: "stone",
 };
 
 /** What a map's `earth` cells are. */

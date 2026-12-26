@@ -516,6 +516,8 @@ SCENERY = {
         "corn-stook", "gourd-heap", "eve-scarecrow", "eve-gourds", "eve-gourds-lit", "eve-raven", "eve-guest",
         "eve-ghost-0", "eve-ghost-1", "eve-ghost-2", "eve-ghost-3", "hedge-wicket", "hedge-ball",
         "lantern-string", "lantern-string-lit", "lantern-pole", "lantern-pole-lit",
+        # package E5: steps up a cliff; the tall ones are in the large sheet
+        *[f"stairs{r}-{t}-{h}" for r in ("", "-brown") for t in (2, 3) for h in ("low", "short")],
         # package A6c: Hearthwell's festivals
         "hat-stand-a", "hat-stand-b", "hat-mirror", "parade-standard", "costume-stall", "cake-board",
         "feast-cauldron-0", "feast-cauldron-1", "feast-cauldron-2", "feast-cauldron-3", "gift-pile",
@@ -536,6 +538,7 @@ SCENERY = {
         "seed-stall", "fair-arch", "frost-counter",
         "bandstand", "show-counter", "cider-stall", "eve-booth", "lantern-stall", "lantern-stall-lit",
         "bonfire", "bonfire-lit-0", "bonfire-lit-1", "bonfire-lit-2", "bonfire-lit-3",
+        *[f"stairs{r}-{t}-tall" for r in ("", "-brown") for t in (2, 3)],
         # package A6c: Hearthwell's festivals
         "hat-counter", "ribbon-pole", "cake-table-left", "cake-table-middle", "cake-table-right",
         "feast-tree", "feast-tree-lit", "feast-table-west", "feast-table-west-lit", "feast-table-east",

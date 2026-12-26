@@ -58,7 +58,7 @@ Valley will enjoy it.
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25, not yet on the maps |
 | A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest) and M2 (Mountain, with E5's cliffs and stairs) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -245,6 +245,25 @@ the hand pass is `wildcliff-hand.py`). Review: `python3 scripts/art/mock_wild_cl
 - **Review images:** `art-source/build/review/wild/a5-*.png`, from `scripts/art/mock_shore.py`.
 - **Left:** the markers on the map (M4), and `dock-lantern-lit` in `SCENERY_LIGHTS` with the swap at dusk.
 
+### M2: the Mountain reshaped (2026-12-25)
+
+- **Map:** `mountain.json`, layout revision 2, by `scripts/maps/reshape-mountain.mjs`. What moved is in note 74, "Reshaped".
+- **Engine:** the Mountain's `earth` cells are stone; grey rock also from x 66 east; no back rim where a stream crosses a cliff's
+  top; the lit pit lantern and the cairn glow at night (`SCENERY_LIGHTS`).
+- **For the next maps:** water under wall cells of brown rock shows as a stream on the top, so a fall needs no gap in the mass (grey
+  tops hide it). A water zone must hold a place to cast from. Two walls with two or three closed rows between them read as a
+  terraced mountainside.
+- **Review images:** `art-source/build/review/wild/m2-*.png`.
+- **Second pass (E5's cliffs and stairs):** `scripts/maps/reshape-mountain-2.mjs`, same revision, as nobody has played the layout. Stone
+  stairs where a road climbs a ledge: brown and tall at (20, 32) up to the lake, grey and tall at (63, 31) up to the mine, brown and
+  short at (23, 57) on the lower shelf, each in a gap of 3 tiles. The benches beside them reach the stairs and step by one or two rows;
+  the two lower shelves in the west are one ledge now. Above the mine stair the road is bare stone. Ten pit lanterns stand along the
+  roads, at the forge, the footbridge and the stairs. Heather, shrubs and grass tufts on the bare tops.
+- **Tags:** a name tag of a place out of view no longer slides in at the screen's edge (every map), and the broken bridge has one tag,
+  shown near it only.
+- **Grey rock** on the Mountain starts at x 58 for the lower benches, so the mine stair stands between grey ends.
+- **Review images of the second pass:** `art-source/build/review/wild/m2b-*.png`.
+
 ### A6a: the Forest's festivals (2026-12-25)
 
 - **Pieces:** 30 more in `src/core/scenery.ts`, whose head comment says how the sets go together. Spring: seed stall, two swap
@@ -347,6 +366,13 @@ Second pass, the same day:
   Mountain first 18 to 45 ms, again 12 to 17 becomes 16 to 26. Most of the first visit is reading the pieces and cold code.
 - **For map makers:** steps of one to three rows, at least three columns apart, look best. Steps of four or more keep a hard corner.
 - **Review images:** `art-source/build/review/wild/e5-*.png` (old above or left, new below or right).
+- **Stairs:** `stairs-2-` and `stairs-3-`, each `low`, `short` and `tall`, in grey, and `stairs-brown-*` the same for brown cliffs; all
+  seasons, from `scenery-stairs-seed.py`. The Mountain has three (M2). To place one:
+  - The gap between the benches is 2 or 3 open tiles wide and as deep as the face beside it: 2 rows for `low` (a bench 2 or 3 rows
+    deep), 3 for `short` (4 or 5 deep), 5 for `tall` (6 or more). In a wider gap the stair stands free and looks lost.
+  - Mark the gap's lowest row, on the middle tile, for 2 tiles on the left one. Keep every tile of the way open in `collision`; the
+    kerb laps 4 px over the rock on each side.
+  - It is flat, under every figure, with no footprint and no shadow. Where the two benches' feet differ, use the higher foot row.
 
 ### A6c: Hearthwell's festivals and the hall's feast (2026-12-25)
 
@@ -392,3 +418,14 @@ Second pass, the same day:
   feast Fitch, Wren, Marl and Maren stand where they are seen.
 - **Left:** the market's keepers stand in their booths by day too, as they are part of the booths' pictures: an unstaffed booth needs
   its own picture. Its lamps, fire and lanterns light at dusk, at about 16:00, an hour before it opens.
+
+### R3: the Mountain's and the Quarry's independent review (2026-12-25)
+
+- **Verdict:** Mountain ship after two small fixes, 90 percent; Quarry ship, 85 percent. 1,060 old saves made with `main`'s code lost
+  nothing. Pictures: `art-source/build/review/wild/rmq-*.png`.
+- **Fixed:** the cart waits at its stop and the rails lead to it; an old save made in the mine yard keeps its place (`relayout.ts` asks
+  `holdsOf`, so the cleared rockfall and the bridge count); a bit of road at the plank bridge's east end; a lantern at the village end.
+  Record: `scripts/maps/reshape-mountain-3.mjs`.
+- **Left:** brown rock meets grey in an upright seam at x 58, rows 26 to 31; square grass corners by the shore in winter, near (37 to 39,
+  24) and (20, 17); hard upright rock ends in the Quarry at (57, 33 to 36) and (6, 35); its moss stays green on snow; its middle floor is
+  a little empty.

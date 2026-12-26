@@ -99,6 +99,7 @@ export function sceneryProblems(
 /** The pieces that give light through the night's light map (note 129), radius in tiles. */
 export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "camp-fire": 3,
+  "cairn-shrine": 2,
   "pit-lantern": 3,
   "cove-lantern": 3,
   "dock-lantern": 3,

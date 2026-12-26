@@ -99,7 +99,8 @@ describe("wild cliff masses (note 147 E2)", () => {
     expect(wildCliffRock("quarry", 3, 3)).toBe("grey");
     expect(wildCliffRock("mountain", 44, 30)).toBe("grey");
     expect(wildCliffRock("mountain", 43, 10)).toBe("brown");
-    expect(wildCliffRock("mountain", 60, 31)).toBe("brown");
+    expect(wildCliffRock("mountain", 56, 31)).toBe("brown");
+    expect(wildCliffRock("mountain", 60, 31)).toBe("grey"); // beside the mine stair
     expect(wildCliffRock("mountain", 70, 58)).toBe("grey");
     expect(wildCliffRock("forest", 60, 10)).toBe("brown");
   });

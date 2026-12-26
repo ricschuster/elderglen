@@ -4341,7 +4341,7 @@ export class FarmScene extends Phaser.Scene {
     const tags: (LabelTag & {
       rect: TileRect;
       exit: boolean;
-      /** An exit at the map's edge. */
+      /** An exit at the map's edge, or a service whose tag shows only near it. */
       edge?: boolean;
       /** How near its tag shows, when not as near as an exit's. */
       near?: number;
