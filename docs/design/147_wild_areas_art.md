@@ -51,14 +51,14 @@ Valley will enjoy it.
 | E2 | Cliff pass and scenery markers | built 2026-12-25 |
 | E4 | Speed, the shore, stamps on sand and stone, roads, lanterns | built 2026-12-25 |
 | E5 | Cliffs that bend: slanted shoulders, round ends, broken ledges | built 2026-12-25 |
-| A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b not yet on its map |
+| A3 | Forest and Secret Woods scenery | A3a (Forest) and A3b (Secret Woods) drawn 2026-12-25; A3b on its map by M6 |
 | A4 | Mountain, Quarry and cove scenery, waterfall | drawn 2026-12-25; the cove's on the map by M5 |
 | A5 | Shore and marsh scenery, docks, bridges, ferry | drawn 2026-12-25, on the map by M4 |
 | A6a | The Forest's festivals: Seedswap Fair, Frostday, the frozen lake | drawn 2026-12-25, on the map by W1 |
 | A6b | Beach lamps, hedge and green | drawn 2026-12-25; the Beach's on the map by M4, the green and the hedge not yet |
 | A6c | Hearthwell's own festivals and the hall's Midwinter Feast | drawn and on the maps 2026-12-25 |
 | W1 | The Forest's festivals and the frozen lake in the game | built 2026-12-25 |
-| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain), M3 (Quarry), M4 (delta with the Beach) and M5 (cove) built 2026-12-25 |
+| M1 to M7 | Reshaped maps: Forest, Mountain, Quarry, delta with the Beach, cove, Secret Woods, festival maps | M1 (Forest), M2 (Mountain), M3 (Quarry), M4 (delta with the Beach), M5 (cove) and M6 (Secret Woods) built 2026-12-25 |
 | F1 | Woodland farm's buildings | |
 | R | Old saves on new maps, all seasons and night, performance, whole game consistency review | |
 
@@ -428,6 +428,29 @@ Second pass, the same day:
   `src/scenes/fireflies.ts`. They need a deep night and no rain, and do not fly in winter.
 - **Lamps:** `cove-lantern` was in `SCENERY_LIGHTS` already, so the map needed no new light.
 - **Review images:** `art-source/build/review/wild/m5-*.png`.
+
+### M6: the Secret Woods reshaped (2026-12-25)
+
+- **Map:** `secret-woods.json`, layout revision 2; `scripts/maps/reshape-secret-woods.mjs` is the record. What moved is in note 73,
+  "Reshaped".
+- **Landmarks:** the hollow elder by the way in, the spirit's stone under the silver beech in a ring of carved stones, the fallen giant, the
+  root arch, and behind it the great oak and the pool.
+- **Dim green light and sun shafts:** `src/core/woodlight.ts` holds the values and the places, `src/scenes/woodlight.ts` draws them. The
+  dim starts from the mock's `DIM`, a little deeper; it is about half as strong in the rain and gives way to the night's own colour.
+  The five shafts come through on sunny days only, from 7:00 to 8:00, and go in the hour before the sky darkens; 0.45 in winter.
+- **Coloured light:** a scenery light may have its own colour (`SCENERY_COLOURS` in `scenerymark.ts`, `colour` on a `Glow`). `glowcaps`
+  light at lamp time (E4), pale green, 2 tiles; the awake stone gives a gold light of 3.
+- **A picture that waits for a flag** is a marker layer with `when`, beside one with `unless`: `spirit-asleep` and `spirit-awake`. After an
+  Action that raises a flag the scene draws the layers that waited and fades them in (`wakeScenery` in `art-scenery.ts`); it works for
+  any map.
+- **Tree mix:** `ELDER_WOODS` in `groundkind.ts`: oaks and yews, few birches. No meadows grow here (`hasMeadows`): under this
+  light their tall grass read as a wheat field.
+- **Fireflies** fly over the whole floor here (`FIREFLIES.everywhere`), not by the water alone.
+- **Its own night (review R6):** `WOOD_NIGHT` in `src/core/woodlight.ts`, lighter and greener than the valley's, with one for rain. With the
+  common night colour the player and a gloop vanished between the pools.
+- **Learned:** an elder's crown is 7 rows deep, so its foot belongs at the south end of a band of wood; low growth with closed cells, not
+  trees, goes south of a way in.
+- **Review images:** `art-source/build/review/wild/m6-*.png`.
 
 ### A6c: Hearthwell's festivals and the hall's feast (2026-12-25)
 

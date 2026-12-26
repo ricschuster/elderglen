@@ -116,6 +116,9 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "float-lantern-a": 1,
   "float-lantern-b": 1,
   "float-lantern-c": 1,
+  // The Secret Woods (note 147 M6).
+  "glowcaps-lit": 2,
+  "spirit-stone-awake": 3,
   "feast-tree": 5,
   "feast-table-west": 3,
   "feast-table-east": 3,
@@ -132,6 +135,14 @@ export const SCENERY_LIGHTS: Partial<Record<SceneryName, number>> = {
   "hall-candles": 5,
   "hall-pudding": 3,
   "hall-tree": 5,
+};
+
+/** Pieces whose light is not the usual warm cream, and what it lifts the night to. */
+const SCENERY_COLOURS: Partial<
+  Record<SceneryName, readonly [number, number, number]>
+> = {
+  "glowcaps-lit": [0.36, 0.74, 0.6],
+  "spirit-stone-awake": [0.92, 0.78, 0.5],
 };
 
 /** How far above a piece's foot its light hangs, in tiles; 0 if left out, less than 0 for below. */
@@ -156,9 +167,23 @@ export const outByNight = (name: SceneryName): boolean =>
 /** The glows of a map's lit scenery, for the scene to add to `lightLayer`. */
 export function sceneryGlows(marks: readonly SceneryMark[]): Glow[] {
   return marks.flatMap((m) => {
-    const radius = isSceneryName(m.art) ? SCENERY_LIGHTS[m.art] : undefined;
-    if (radius === undefined) return [];
-    const y = m.y - (LIGHT_RISE[m.art as SceneryName] ?? 0);
-    return [{ x: m.x, y, radius, onlyAtNight: true, soft: true }];
+    if (!isSceneryName(m.art)) return [];
+    // A piece with a lit picture may be named by either, and gives light as the lit one.
+    const lit = litScenery(m.art);
+    const radius = SCENERY_LIGHTS[m.art] ?? (lit && SCENERY_LIGHTS[lit]);
+    const colour = SCENERY_COLOURS[lit ?? m.art];
+    const y = m.y - (LIGHT_RISE[m.art] ?? 0);
+    return radius === undefined
+      ? []
+      : [
+          {
+            x: m.x,
+            y,
+            radius,
+            onlyAtNight: true,
+            soft: true,
+            ...(colour ? { colour } : {}),
+          },
+        ];
   });
 }

@@ -101,7 +101,6 @@ import {
   lampsLit,
   WINDOW_RAIN,
   nightTint,
-  outdoorNightTint,
   rainLayers,
 } from "../core/clock";
 import { mineLight } from "../core/minelight";
@@ -173,6 +172,8 @@ import { CanopyFade, FadeLayer } from "./canopy";
 import { TOUCH_KEY_DATA, TouchMotion } from "./touch";
 import { Ambient, ambientSourcesOf } from "./ambient";
 import { Fireflies } from "./fireflies";
+import { WoodLight } from "./woodlight";
+import { nightTintOn } from "../core/woodlight";
 import { MillWheel } from "./mill-wheel";
 import { SoilWear } from "./soilwear";
 import { soilLayerOf } from "./soil-layer";
@@ -199,8 +200,8 @@ import {
   outsideColour,
 } from "./art-interiors";
 import { drawMapArt, type MapLayerArt } from "./mapart";
-import { drawScenery, lightScenery } from "./art-scenery";
-import { sceneryAt, sceneryGlows } from "../core/scenerymark";
+import { drawScenery, lightScenery, wakeScenery, WAKE_MS } from "./art-scenery";
+import { sceneryAt, sceneryGlows, type SceneryMark } from "../core/scenerymark";
 import { MAP_PASSES } from "./map-passes";
 import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
 
@@ -235,6 +236,7 @@ import {
   exitOpen,
   FarmMap,
   layersAtTier,
+  layerScenery,
   layerShows,
   type Exit,
   type TiledLayer,
@@ -667,6 +669,8 @@ export class FarmScene extends Phaser.Scene {
   /** The sawmill's turning water wheel in the village river (note 126, WH1, look only). */
   millWheel = new MillWheel((image) => this.uiCamera.ignore(image));
   fireflies = new Fireflies((image) => this.uiCamera.ignore(image));
+  /** The Secret Woods' dim green light and sun shafts (note 147 M6, look only). */
+  woodLight = new WoodLight((o) => this.uiCamera.ignore(o));
   ground!: Phaser.GameObjects.Graphics;
   /** The light layer: glow rings of placed lights and the worn ring (note 89). */
   /** Bombs lit and counting down on this map. Never saved: they go off at once on leaving (note 89). */
@@ -983,6 +987,7 @@ export class FarmScene extends Phaser.Scene {
       holds,
       dateOf(day).season,
     );
+    this.sceneryMarks = this.map.scenery;
     painted.push(...this.scenery);
     this.doorParts = [];
     for (const drawn of painted)
@@ -1037,6 +1042,7 @@ export class FarmScene extends Phaser.Scene {
       dateOf(this.state.day.clock.day).season,
       isRaining(this.state.weather),
     );
+    this.woodLight.load(this, this.mapId, this.map.tileSize);
     this.millWheel.load(
       this,
       this.map.regions,
@@ -3766,6 +3772,7 @@ export class FarmScene extends Phaser.Scene {
       return this.render();
     }
     if (onLaunchLine(this, front)) return launchLanternAt(this);
+    const flags = this.state.flags?.length ?? 0;
     const intent = resolveAction(
       this.state,
       LOCAL_PLAYER,
@@ -3780,6 +3787,7 @@ export class FarmScene extends Phaser.Scene {
       front,
     );
     this.applyAction(intent, front);
+    if ((this.state.flags?.length ?? 0) > flags) this.wakeWaiting();
   }
 
   /** Show what the Action rule decided: sounds, lines, screens and the scene-owned follow-ups. */
@@ -4783,6 +4791,14 @@ export class FarmScene extends Phaser.Scene {
         ? 1
         : darknessIndoors(season, minutes);
     this.drawRainCast(raining);
+    this.woodLight.update(
+      this.time.now,
+      this.cameras.main.worldView,
+      season,
+      minutes,
+      raining,
+      this.state.weather === "sunny",
+    );
     const shaft = windowLight(season, minutes);
     const patch = raining ? shaft * WINDOW_RAIN : shaft;
     for (const w of this.windowPatches) w.setAlpha(patch).setVisible(patch > 0);
@@ -4805,7 +4821,7 @@ export class FarmScene extends Phaser.Scene {
     const oy = Math.floor(view.y) - 1;
     this.night.setPosition(ox, oy).setVisible(true);
     const [r, g, b] = outdoors
-      ? outdoorNightTint(depth, raining)
+      ? nightTintOn(this.mapId, depth, raining)
       : this.floor !== undefined
         ? mineLight(this.floor)
         : nightTint(depth, NIGHT_MULT_INDOORS);
@@ -4816,7 +4832,7 @@ export class FarmScene extends Phaser.Scene {
     const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
     const lights = [
       ...lightLayer(this.state, this.mapId, at, on),
-      ...(on ? sceneryGlows(this.map.scenery) : []),
+      ...(on ? sceneryGlows(this.sceneryMarks) : []),
       ...candleGlows(shrineStands(this), this.state.shrine.candles),
     ];
     // The texture keeps its picture between frames, so refill it only on a change.
@@ -4867,6 +4883,38 @@ export class FarmScene extends Phaser.Scene {
   private lampsWereOn: boolean | undefined;
   /** The map's fixed scenery, whose lanterns light with the lamps. */
   private scenery: MapLayerArt[] = [];
+  /** The scenery that shows now, for its light. */
+  private sceneryMarks: readonly SceneryMark[] = [];
+
+  /**
+   * After an Action that raised a flag: fade in the marker layers that wait for it, such as the
+   * spirit's stone awake (note 147 M6). On the next visit they are drawn with the map.
+   */
+  private wakeWaiting(): void {
+    const json = mapFiles[baseMapId(this.mapId)];
+    if (!json || this.floor !== undefined) return;
+    const holds = holdsOf(this.state);
+    const woken = wakeScenery(
+      this,
+      json,
+      this.tier,
+      holds,
+      dateOf(this.state.day.clock.day).season,
+      this.scenery,
+    );
+    if (woken.length === 0) return;
+    for (const drawn of woken) {
+      this.uiCamera.ignore(drawn.objects);
+      this.conditional.push({ drawn, layer: drawn.layer });
+    }
+    this.scenery.push(...woken);
+    this.sceneryMarks = layersAtTier(json, this.tier, holds).flatMap((l) =>
+      layerScenery(l, this.tier, this.map.tileSize),
+    );
+    lightScenery(woken, this.lampsNow);
+    // What stood there goes once the new picture has faded in over it.
+    this.time.delayedCall(WAKE_MS, () => this.refreshHolds());
+  }
 
   /** With other players, a light one of them places, lifts, lights or puts out changes here too (note 129). */
   private checkLights(): void {

@@ -345,7 +345,7 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 | `carve-nail` | `hall` | (13,5), the wall right of the window, over the lost and found chest |
 | `carve-mine` | `mine` | (8,2): (9,3) is the stairs |
 | `carve-deep` | `mine-120` | (3,0), the top wall, clear of rocks on every day |
-| `carve-oak` | `secret-woods` | (23,4) |
+| `carve-oak` | `secret-woods` | (20,31), moved under the great oak of the reshaped map (note 147 M6) |
 | `carve-milestone` | `forest` | (72,45): (72,46) is a mark and path of the camp heart events |
 | `carve-tower` | `forest` | (23,92), beside the tower door |
 | `carve-stack` | `quarry` | (45,26), just off the build pad |

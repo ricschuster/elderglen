@@ -1,16 +1,17 @@
 import Phaser from "phaser";
 import { POOL_WARM, SOFT_POOL, softPoolAlpha } from "../core/clock";
+import type { Glow } from "../core/lights";
 
 /** The round pool of warm light added to the light map (note 129). */
 export const POOL_KEY = "night-pool";
-/** The scenery's soft pool, laid over the light map (note 147 A6c). */
+/** The scenery's soft pool, white, tinted and laid over the light map (note 147 A6c). */
 const SOFT_KEY = "night-pool-soft";
 
 /** Makes the two pools' pictures once. */
 export function poolTexture(scene: Phaser.Scene): void {
   const pools = [
     [POOL_KEY, (v: number) => [...POOL_WARM.map((c) => c * v), 255]],
-    [SOFT_KEY, (v: number) => [...SOFT_POOL.map((c) => c * 255), v * 255]],
+    [SOFT_KEY, (v: number) => [255, 255, 255, v * 255]],
   ] as const;
   for (const [key, colour] of pools) {
     if (scene.textures.exists(key)) continue;
@@ -29,15 +30,28 @@ export function poolTexture(scene: Phaser.Scene): void {
   }
 }
 
+const hex = (colour: readonly number[]): number =>
+  colour.reduce((out, v) => out * 256 + Math.round(255 * v), 0);
+
 /** The arguments of `RenderTexture.stamp` for one light, at a night depth. */
 export function poolStamp(
-  light: { soft?: boolean },
+  light: Pick<Glow, "soft" | "colour">,
   depth: number,
   x: number,
   y: number,
   scale: number,
 ): [string, undefined, number, number, Phaser.Types.Textures.StampConfig] {
   return light.soft
-    ? [SOFT_KEY, undefined, x, y, { scale, alpha: softPoolAlpha(depth) }]
+    ? [
+        SOFT_KEY,
+        undefined,
+        x,
+        y,
+        {
+          scale,
+          alpha: softPoolAlpha(depth),
+          tint: hex(light.colour ?? SOFT_POOL),
+        },
+      ]
     : [POOL_KEY, undefined, x, y, { scale, blendMode: Phaser.BlendModes.ADD }];
 }

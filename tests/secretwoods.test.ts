@@ -4,6 +4,7 @@ import { areaOf, areasEndDay, enterArea, isAreaMap } from "../src/core/areas";
 import { chop } from "../src/core/actions";
 import { dateOf } from "../src/core/calendar";
 import { FORAGE_AREAS, forageCap } from "../src/core/forageareas";
+import { INSCRIPTIONS } from "../src/core/lore";
 import { exitOpen, layersAtTier } from "../src/core/map";
 import { logCleared } from "../src/core/logs";
 import { newGame } from "../src/core/save";
@@ -95,6 +96,47 @@ describe("the Secret Woods map (note 73, steps 1 to 4)", () => {
     const g = newGame();
     expect(g.areas["secret-woods"]!.trees.count).toBe(6);
     expect(g.areas["secret-woods"]!.rocks.count).toBe(6);
+  });
+});
+
+describe("the Secret Woods reshaped (note 147 M6)", () => {
+  const spirit = (holds: string[]) =>
+    maps
+      .getWith("secret-woods", new Set(holds), 0)
+      .scenery.filter((m) => m.art.startsWith("spirit-stone"));
+
+  it("keeps the spirit's stone on its marker, asleep until the gift", () => {
+    const { x, y } = woods.services.find((s) => s.kind === "spirit-statue")!;
+    expect([x, y]).toEqual([24, 13]);
+    expect(spirit([])).toEqual([{ x, y, art: "spirit-stone" }]);
+    expect(spirit(["elderfruit-spirit"])).toEqual([
+      { x, y, art: "spirit-stone-awake" },
+    ]);
+    expect(woods.isBlocked(x, y)).toBe(true);
+    expect(
+      woods.reachable(woods.entry("from_forest")!).has(`${x},${y + 1}`),
+    ).toBe(true);
+  });
+
+  it("leads to the hollow through the root arch alone, and has a new layout number", () => {
+    expect(woods.scenery.find((m) => m.art === "root-arch")).toMatchObject({
+      x: 38,
+      y: 25,
+    });
+    const gap = Array.from({ length: 48 }, (_, x) => x).filter(
+      (x) => !woods.isBlocked(x, 24),
+    );
+    expect(gap).toEqual([38, 39]);
+    const rev = mapFiles["secret-woods"]!.properties?.find(
+      (p) => p.name === "layoutRev",
+    );
+    expect(rev?.value).toBe(2);
+  });
+
+  it("has the writing under the great oak in reach", () => {
+    const stone = INSCRIPTIONS.find((c) => c.id === "carve-oak")!;
+    const walkable = woods.reachable(woods.entry("from_forest")!);
+    expect(walkable.has(`${stone.x},${stone.y + 1}`)).toBe(true);
   });
 });
 

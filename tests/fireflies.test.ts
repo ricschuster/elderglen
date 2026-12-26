@@ -8,11 +8,18 @@ import {
 } from "../src/core/fireflies";
 
 describe("the cove's fireflies (note 147 M5)", () => {
-  it("fly at the cove alone, on dry nights, not in winter", () => {
+  it("fly at the cove, not in the Forest, on dry nights, not in winter", () => {
     expect(fireflyCount("cove", "summer", false)).toBeGreaterThan(0);
     expect(fireflyCount("cove", "summer", true)).toBe(0);
     expect(fireflyCount("cove", "winter", false)).toBe(0);
     expect(fireflyCount("forest", "summer", false)).toBe(0);
+  });
+
+  it("fly in the Secret Woods too, over the whole floor (M6)", () => {
+    expect(fireflyCount("secret-woods", "fall", false)).toBeGreaterThan(0);
+    expect(fireflyCount("secret-woods", "winter", false)).toBe(0);
+    expect(FIREFLIES.everywhere).toContain("secret-woods");
+    expect(FIREFLIES.everywhere).not.toContain("cove");
   });
 
   it("glow only once it is dark", () => {
