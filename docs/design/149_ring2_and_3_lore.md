@@ -1,0 +1,56 @@
+# 149 Ring 2 and 3 lore
+
+Status: in discussion with the owner, started 2026-12-26. Only what is under "Decided" is settled. It builds on "The true
+story of ring 1" and "Kestrey and the rings, owner answers" in `09_story_and_lore.md`, which are locked.
+
+The Lord of the Rings is shorthand for feel only: names, looks and reasons are our own (ADR 0003). The game must feel good
+to a player who ignores all of this.
+
+## Decided
+
+### Why the elves are leaving (owner, 2026-12-26)
+
+- **The alliance fades, not the elves.** The elves are as strong as they ever were. They never held the land alone: elves,
+  dwarves, humans and the small folk each did a share (the Four Shares, note 144). The dwarves grew busy in their mines and
+  the humans with power (hence the kingdom), and the shares stopped being kept. The other peoples have mostly forgotten
+  the alliance. The elves have not.
+- **Why that makes them go.** Elves are stewards, not rulers. They believe that looking after a land nobody shares with you
+  slowly turns into ruling it, and they will not rule. So they look for a new place where stewardship can be shared. They
+  leave out of principle and disappointment, not weariness, and they could change their minds.
+- **Stewards or guardians, never "gardeners".** Gardening is too centred on people for them.
+- **It is slow and old.** They have been leaving for hundreds of years, one house at a time. Evenglade is one of the last
+  elven strongholds, and now its people have begun to leave too.
+- **The evil does not drive them out, but the timing is no accident.** Both grow in the same gap: the peoples let go of each
+  other, and the dark crept in where they had stood together.
+- **The houses do not agree.** There are several kinds of elves (note 09). Some houses have gone, some are packing, some
+  want to stay. How many there are, and what they are called, is open.
+- **The small folk never stopped.** Their share was to feed whoever comes, and the valley still does it without knowing why.
+  When the player comes to Evenglade from the hall, the elves meet a share that is still being kept.
+- **They leave to the south, by sea.** Not east: that would take them past Highsill and the war. The valley's own beach lies
+  south too, so Thalwen's shore is on the same sea.
+
+_Considered:_ gardeners whose planting is done (too people centric); the places themselves fade (nearer to Tolkien, sadder);
+the elves themselves fade (Tolkien's own reason, ruled out by ADR 0003); the evil drives them out (makes the haven a place of
+fear); nobody leaves (Stardew, from memory, unchecked).
+
+**How this stays clear of Tolkien.** The elves are not weary, their age is not over, they do not sail west, and the far shore
+is not a blessed land. Their going is a choice about the other peoples, and it can be answered.
+
+**Fits ring 1 as it stands.** Vesperine's "We were called east, under our own trees" (`page-12`) is the elves drawing back
+into Evenglade, which lies east of the valley. It is not the leaving.
+
+## Open
+
+1. What the leaving means for Oriel, and for Thalwen and her ship.
+2. How a war in ring 3 fits the tone rules (no scares, Surt never seen).
+3. How Aldreth descends from the old rulers.
+4. Why Surt's name was in the hall's guest book at all.
+5. The road's name: Candleway, or something like "Queensroad".
+6. The elf houses: how many, their names and what sets them apart.
+
+## Changes to pass on
+
+For the session that owns notes 09, 144 and 148 and the game text.
+
+- Note 09, "Kestrey and the rings", last bullet: the elves' leaving is settled here, so drop it from the open list.
+- Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
