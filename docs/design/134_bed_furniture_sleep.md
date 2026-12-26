@@ -127,3 +127,5 @@ the game, 2026-12-13).
 - A night ends once: the clock stands while the farmer lies in bed, nothing can be done from bed, and a second call
   for the same night is ignored (`core/onenight.ts`). A house finished in the night is drawn before the farmer gets
   up. Played by `sleep-edges.mjs`.
+- **Action beside a bed (note 148, 2026-12-26):** Action on a bed asks "Go to bed?", from the tile beside it as well as on
+  it; a new player's right click used to pick the bed up. The axe or pickaxe takes a bed up (rulings 3 and 4 stand).

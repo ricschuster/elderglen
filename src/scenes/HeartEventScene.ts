@@ -65,6 +65,7 @@ import {
 } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
+import { copyFarmPictures } from "./stage-farm";
 import { StageCanopies, drawStageTrees } from "./stage-trees";
 import { outsideColour } from "./art-interiors";
 import { drawPiece, drawScenery, lightScenery } from "./art-scenery";
@@ -608,7 +609,9 @@ export class HeartEventScene extends Phaser.Scene {
     if (isWeddingId(this.event.id))
       for (const mark of weddingDress(season))
         for (const o of drawPiece(this, mark, season)) this.world(o);
-    const trees = drawStageTrees(this, this.state, id, season, this.ts);
+    const trees =
+      copyFarmPictures(this, id) ??
+      drawStageTrees(this, this.state, id, season, this.ts);
     for (const o of trees) this.world(o);
     this.canopies = new StageCanopies(art, trees);
     for (const layer of art) for (const o of layer.objects) this.world(o);

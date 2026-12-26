@@ -518,6 +518,7 @@ import { updateLoops, type Looper } from "./machine-loops";
 import { drawTracker } from "./farm-tracker";
 import {
   tileAtPointer,
+  tapMeant,
   planAt,
   cancelTap,
   initTapInput,
@@ -1402,7 +1403,7 @@ export class FarmScene extends Phaser.Scene {
         if (!mine(p, over)) return;
         this.turnToAim();
         if (this.outOfReach(p)) return;
-        if (p.rightButtonDown()) this.action();
+        if (p.rightButtonDown()) this.action(this.meantBeside(p));
         else if (p.leftButtonDown()) {
           this.mouseHeld = true;
           this.dragTile = this.aimTile();
@@ -2426,11 +2427,67 @@ export class FarmScene extends Phaser.Scene {
     const at = tileAtPointer(this, p);
     const aim = this.aimTile();
     if (at.x === aim.x && at.y === aim.y) return false;
+    if (p.rightButtonDown() && this.meantAt(p) && !this.meantBeside(p)) {
+      this.message = "Too far to reach. Step closer.";
+      this.render();
+      return true;
+    }
     if (!this.map.indoors && !this.map.hasSoil) return false;
     if (!this.store.soil.plotAt(at.x, at.y)?.crop) return false;
     this.message = "Too far to reach. Step closer.";
     this.render();
     return true;
+  }
+
+  /**
+   * A right click on a door, a shelf, a sign or a person: the tile it means, tall pictures and name tags counted as
+   * for a finger (`tapMeant`). Undefined where the click means nothing of the kind.
+   */
+  private meantAt(p: Phaser.Input.Pointer): Vec | undefined {
+    const at = tapMeant(this, p, tileAtPointer(this, p));
+    const exit = this.map.exitAt(at.x, at.y);
+    return this.map.serviceAt(at.x, at.y) ||
+      presentAt(this.villagers, at.x, at.y) ||
+      (exit && !this.isWalkThrough(exit) && !unbuiltDoor(this.state, exit))
+      ? at
+      : undefined;
+  }
+
+  /** What a right click means, when it is on or beside the player's tile. */
+  private meantBeside(p: Phaser.Input.Pointer): Vec | undefined {
+    const at = this.meantAt(p);
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    return at && Math.max(Math.abs(at.x - here.x), Math.abs(at.y - here.y)) <= 1
+      ? at
+      : undefined;
+  }
+
+  /**
+   * The two tiles beside the faced one. A new player seldom lines up with a door or a sign to the tile, so a door or
+   * a service there answers when the faced tile has nothing (note 148).
+   */
+  private sideTiles(): Vec[] {
+    if (this.mouseAim) return [];
+    const { x, y } = this.aimTile();
+    const across = this.facing === "up" || this.facing === "down";
+    return across
+      ? [
+          { x: x - 1, y },
+          { x: x + 1, y },
+        ]
+      : [
+          { x, y: y - 1 },
+          { x, y: y + 1 },
+        ];
+  }
+
+  /** A shut door just beside the faced tile. */
+  private sideDoor(): Exit | undefined {
+    for (const t of this.sideTiles()) {
+      const e = this.map.exitAt(t.x, t.y);
+      if (e && !this.isWalkThrough(e) && !unbuiltDoor(this.state, e)) return e;
+    }
+    return undefined;
   }
 
   /** The end the day key asks first, as the bed does: one stray press must not cost a day (note 148). */
@@ -3826,10 +3883,11 @@ export class FarmScene extends Phaser.Scene {
    * pick or harvest, else eat the held food. A tile with nothing on it, and
    * nothing edible held, does nothing and says nothing.
    */
-  action(): void {
+  action(on?: Vec): void {
     if (this.leaving || this.marching || this.lying) return;
     if (this.actionPrompt()) learn(this.state, "act");
-    if (this.useDoor()) return;
+    if (this.useDoor(on && this.map.exitAt(on.x, on.y)) || this.useDoor())
+      return;
     if (this.getOutOfBed()) return;
     // Action on a bed tile asks the same question as walking onto it (note 134).
     if (this.onBedHere()) return this.open("bed");
@@ -3840,6 +3898,7 @@ export class FarmScene extends Phaser.Scene {
       if (this.guestSharedScreen(at)) return;
       if (animalAction(this, at)) return;
       if (kind && guestMayOpen(kind)) return this.open(kind);
+      if (this.bedFaced(at)) return this.askOnBed(at);
       // A campfire or brazier is lit or put out by the host for them: the same Action rule (note 129).
       const fire = kind
         ? undefined
@@ -3926,7 +3985,36 @@ export class FarmScene extends Phaser.Scene {
         this.net.sendIntent({ kind: "harvest", x: at.x, y: at.y });
       return;
     }
-    this.actionChoice().run();
+    if (on) return this.actionChoice(on).run();
+    const choice = this.actionChoice();
+    if (choice.words) return choice.run();
+    const door = this.sideDoor();
+    if (door && this.useDoor(door)) return;
+    (this.sideChoice() ?? choice).run();
+  }
+
+  /** What a service beside the faced tile offers. */
+  private sideChoice(): ReturnType<FarmScene["actionChoice"]> | undefined {
+    for (const t of this.sideTiles()) {
+      if (!this.map.serviceAt(t.x, t.y)) continue;
+      const side = this.actionChoice(t);
+      if (side.words) return { at: t, ...side };
+    }
+    return undefined;
+  }
+
+  /** True when the tile is a bed's: Action there is for sleeping, and the axe or pickaxe takes the bed up. */
+  private bedFaced(t: Vec): boolean {
+    return (
+      isHouseMap(this.mapId) && bedPromptAt(this.state, this.mapId, t.x, t.y)
+    );
+  }
+
+  /** Get onto a bed and be asked: the night reads the bed slept in from the tile under the feet. */
+  private askOnBed(t: Vec): void {
+    this.placeAt(t.x, t.y);
+    this.onBed = true;
+    this.open("bed");
   }
 
   /**
@@ -3934,7 +4022,11 @@ export class FarmScene extends Phaser.Scene {
    * the prompt (note 148) and the rule itself. `action` runs it and the prompt
    * reads it, so the two cannot disagree. Finding it changes nothing.
    */
-  private actionChoice(): { words?: string; at?: Vec; run: () => void } {
+  private actionChoice(front: Vec = this.aimTile()): {
+    words?: string;
+    at?: Vec;
+    run: () => void;
+  } {
     const choice = (words: string | undefined, run: () => void, at?: Vec) => ({
       ...(words ? { words } : {}),
       ...(at ? { at } : {}),
@@ -3942,7 +4034,6 @@ export class FarmScene extends Phaser.Scene {
     });
     if (this.state.animals.mounted)
       return choice("Get off", () => this.getOff());
-    const front = this.aimTile();
     const spot = this.horseSpot();
     if (spot && spot.x === front.x && spot.y === front.y)
       return choice("Ride the horse", () => this.getOn());
@@ -3988,6 +4079,8 @@ export class FarmScene extends Phaser.Scene {
       });
     if (onLaunchLine(this, front))
       return choice("Launch a lantern", () => launchLanternAt(this));
+    if (this.bedFaced(front))
+      return choice("Go to bed", () => this.askOnBed(front), front);
     const ctx: ActionContext = {
       ...this.useContext(),
       ladderAt: (x, y) => {
@@ -4054,7 +4147,16 @@ export class FarmScene extends Phaser.Scene {
     }
     if (this.inBed && this.net) return { words: "Get up", tile };
     if (this.onBedHere()) return { words: "Go to bed", tile: this.hereTile() };
-    const { words, at } = this.actionChoice();
+    let { words, at } = this.actionChoice();
+    if (!words) {
+      const door = this.sideDoor();
+      if (door) {
+        const x = Math.max(door.x, Math.min(door.x + door.w - 1, tile.x));
+        const y = Math.max(door.y, Math.min(door.y + door.h - 1, tile.y));
+        return { words: "Go in", tile: { x, y }, person: true };
+      }
+      ({ words, at } = this.sideChoice() ?? {});
+    }
     if (!words) return undefined;
     const spot = at ?? tile;
     const person = !!presentAt(this.villagers, spot.x, spot.y);
@@ -4240,7 +4342,9 @@ export class FarmScene extends Phaser.Scene {
             ? caskStatus(this.state, front.x, front.y, this.mapId)
             : result.reason === "tap busy"
               ? tapStatus(this.state, front.x, front.y)
-              : reasonText(result.reason);
+              : result.reason === "cannot place here" && isHouseMap(this.mapId)
+                ? "It does not fit there."
+                : reasonText(result.reason);
       if (messageKind({ refusal: result.reason }) === "box") this.tell(why);
       else this.message = why;
     } else if (result.note) {
@@ -4788,12 +4892,13 @@ export class FarmScene extends Phaser.Scene {
           tagWanted(t.mode, tileGap(feet, t.rect), t.near));
       const a = fadeAlpha(t.o.alpha, want, deltaMs);
       // A tag over the player goes faint, so nobody loses themselves under a name (note 148).
+      const box = want ? t.o.getBounds() : undefined;
       const over =
-        want &&
-        t.mode === "near" &&
-        t.o
-          .getBounds()
-          .contains(this.pos.x, this.pos.y - this.map.tileSize / 2);
+        !!box &&
+        box.left < this.pos.x + ts / 2 &&
+        box.right > this.pos.x - ts / 2 &&
+        box.top < this.pos.y - ts / 4 &&
+        box.bottom > this.pos.y - ts;
       const shown = over ? Math.min(a, 0.35) : a;
       if (shown !== t.o.alpha) t.o.setAlpha(shown);
     }

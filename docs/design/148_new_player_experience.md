@@ -137,14 +137,13 @@ Filled in as packages land.
 - **Everything built is merged on `wp/np-front`** (worktree `.claude/worktrees/np-front`): G1, R1, F1, I1, the title and cart
   art with its shape pass and review, V1, H1 and the balance fixes. No package branch is ahead of it. Nothing is pushed yet.
 - **Proven rows:** 1, 4, 5, 6, 7, 9, 10, 11. Rows 2, 3 and 8 wait on the fresh players.
-- **Fresh players:** 1 (keys) and 2 (touch) each met one or two moments of cost 4, all fixed. Player 3 (keys, Woodland) is playing as
-  `p3` in `playtest-out/fresh/p3`. A pass needs no 4 or 5 and 2 or less overall, from three first days players, one by touch, on
-  the final build. So: read 3, fix, then a new touch player, more keyboard players as needed, then players from later saves
+- **Fresh players:** 1 (keys), 2 (touch) and 3 (keys, Woodland) each met one or two moments of cost 4, all fixed. A pass needs no 4 or 5 and 2 or less overall, from three first days players, one by touch, on
+  the final build. So: a new touch player (`p4`), more keyboard players as needed, then players from later saves
   (`STAGE=`, for example `day-28-first-bundle`, `season-fall`, `hall-3`).
 - **One browser at a time**, a Monitor beside each long job, restart the dev server (port 5213) after each edit.
 - **To rerun after the last fix:** `front-door`, `opening`, `guides`, `touch`, `tap`, `controls`, `mouse`, `hearthwell`, `menu-fit`,
-  `smoke`, `hall-scenes` (the new Sixty Hooks words), `first-second`, `first-player`, `touch-meant`, `reading`.
-  All but the last four and `hall-scenes` passed before today's fixes; `play` ran its six days (one finding, the script's own).
+  `smoke`, `hall-scenes` (the new Sixty Hooks words), `first-second`, `first-player`, `touch-meant`, `beside`, `reading`.
+  All but the last five and `hall-scenes` passed before today's fixes; `play` ran its six days (one finding, the script's own).
 - **Then:** `npm run check`; merge into `feat/new-player-experience`; pull request with auto-merge; both tablets; the handoff and
   priorities (they go in that pull request).
 - **Lore:** `docs/lore-talk` is merged up to 3c740bb8 and its texts are in the game. A second session, "Elderglen lore", runs by remote
@@ -182,6 +181,23 @@ the long one. One moment cost 4, so it did not pass.
 | The gilded letter; the scribble over the hall's inner door; daisies that look pickable; no portrait for Dilly | 1 to 2 | Open |
 
 Check: `scripts/playtest/touch-meant.mjs`.
+
+**Player 3** (keyboard and mouse, the Woodland farm, 128 commands, days 1 to 4): frustration 2 of 5, would play on, planted 2 commands
+after control, named the next goal and the long one. One moment cost 4, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Right click on the bed picked it up; its prompt never said sleep | 4 | Action on a bed is "Go to bed", from beside it too; the axe or pickaxe takes it up |
+| Right clicks on the hall's scrolls did nothing and said nothing; X beside one did nothing | 3 | A right click takes the tall picture and the name for its place, and says "Too far to reach."; a shelf or door beside the faced tile answers |
+| The crops and the greenhouse were gone while Alder and Cuthbert talked | 3 | A visit on the farm shows the farm as it stands (`stage-farm.ts`) |
+| Nothing at the inn's door, half a step to the side | 2 | It offers "Go in", and says when it opens |
+| "Water room" hid the player | 2 | Every place name over the player goes faint |
+| "Place it on clear, diggable ground" for a bed | 2 | "It does not fit there." |
+| The toolbar at the top covers names in the hall | 2 | Open: settled in note 102 (Stardew) |
+| Lamp posts and barrels stop you; the way east out of the Woodland yard is not plain; drawn over the bridge's front wall | 2 | Open; the script's timed key presses made the first worse |
+| The gilded letter | 2 | Open |
+
+Check: `scripts/playtest/beside.mjs`.
 
 Check for player 1: `scripts/playtest/first-player.mjs`. Found on the way, by touch: a tap on a shop counter could swing the axe (the farm's trees
 were looked up by tile number indoors), no plant tip with the stick, and key names on screens played by touch
