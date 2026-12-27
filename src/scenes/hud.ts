@@ -586,6 +586,11 @@ export class Hud {
     this.goal.tick(words, shown && !this.covered, delta, item);
   }
 
+  /** Whether the goal's box lies, or would lie, over this spot of the screen. */
+  goalOver(x: number, y: number): boolean {
+    return this.goal.over(x / this.scale, y / this.scale);
+  }
+
   /** A goal was met: tick it, with the news' chime. */
   goalMet(title: string): void {
     this.goal.cheer(title);

@@ -104,6 +104,11 @@ export class GoalLine {
     return this.on && this.hit.getBounds().contains(x, y);
   }
 
+  /** Whether the box lies, or would lie, over this spot of the HUD. */
+  over(x: number, y: number): boolean {
+    return this.hit.getBounds().contains(x, y);
+  }
+
   private write(words: string, color: string): void {
     this.words = words;
     const key = this.item && words === this.goal && iconKey(this.item);

@@ -64,6 +64,7 @@ import { potLook, potsOf } from "../core/gardenpot";
 import { festivalDayToday, isFestivalMap } from "../core/festivals";
 import { cropById } from "../core/crops";
 import { DEPTH, sortDepth, tileDepth } from "./depth";
+import { pitPropKey } from "./pit-prop";
 import {
   HALL_ART_MAP,
   HALL_REGIONS,
@@ -708,6 +709,11 @@ export function drawGround(farm: FarmScene): void {
     if (up) put(up.x, up.y, LADDER_KEY).setAlpha(0.6).setDepth(DEPTH.decal);
     const down = farm.floorState?.ladder;
     if (down) put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
+    for (const p of farm.pillars)
+      put(p.x, p.y, pitPropKey(farm))
+        .setOrigin(0.5, 1)
+        .setPosition((p.x + 0.5) * ts, (p.y + 1) * ts)
+        .setDepth(sortDepth((p.y + 1) * ts));
   }
   if (isHouseMap(farm.mapId)) farm.drawDecor();
   drawRoomLight(farm, ts);

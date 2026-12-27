@@ -25,12 +25,12 @@ export class CaveChoiceScene extends Phaser.Scene {
 
   create(): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
-    frame(this, "The cave on your farm", () => this.close());
+    frame(this, "The cave on your farm", () => this.later());
     this.add
       .text(
         480,
         110,
-        `A neighbour comes to the door. Your farm has earned ${CAVE_MARK}g, and the empty cave in the north wall could be put to use. She asks which you would like. The choice is for good.`,
+        `A neighbour comes to the door. Your farm has earned ${CAVE_MARK}g, and the empty cave in the north wall could be put to use. She asks which you would like. The choice is for good, but there is no hurry: close this, and she asks again in a week.`,
         {
           ...TEXT.body,
           color: INK.ink,
@@ -91,6 +91,11 @@ export class CaveChoiceScene extends Phaser.Scene {
         : "The boxes are set up. The cave is in the north wall of the farm.",
     );
     this.time.delayedCall(1400, () => this.close());
+  }
+
+  private later(): void {
+    this.state.cave.putOff(this.state.day.clock.day);
+    this.close();
   }
 
   private close(): void {

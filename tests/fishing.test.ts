@@ -198,10 +198,10 @@ describe("the cast", () => {
     expect(castDistance(0.5, 5)).toBe(3);
   });
 
-  it("lands on water, misses dry ground and fixes the middle with assist", () => {
+  it("lands on water, in the nearest of it when thrown past, and fixes the middle with assist", () => {
     const water = [3, 4, 5, 6];
     expect(landing(water, 6, 0.4, 0)).toBe(3);
-    expect(landing(water, 6, 0, 0)).toBeUndefined();
+    expect(landing(water, 6, 0, 0)).toBe(3);
     expect(landing(water, 6, 0, 1)).toBe(4);
     expect(landing([], 6, 1, 1)).toBeUndefined();
     // An ice hole takes every cast (note 82).

@@ -77,6 +77,10 @@ export function petArrivesNow(g: GameState): boolean {
   return (
     !g.pet.arrived &&
     g.day.clock.day >= PET_ARRIVAL_DAY &&
+    // One caller a morning: the cave's question and the Orders Board go first (note 148, player m2).
+    !g.cave.due(g.day.clock.day) &&
+    !g.orders.introDue(g.day.clock.day) &&
+    g.story.guides?.farmDay !== g.day.clock.day &&
     !isRaining(g.weather)
   );
 }

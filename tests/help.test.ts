@@ -4,7 +4,6 @@ import { hallGoals, HALL_SPOT, HALL_WAY } from "../src/core/goals";
 import { describe, expect, it } from "vitest";
 import { dateOf } from "../src/core/calendar";
 import { keeperBehind, talksAcross } from "../src/core/counters";
-import { plainLine } from "../src/core/dialoguepages";
 import { iconWords } from "../src/core/hudpanel";
 import { maps } from "../src/content/maps";
 import { serviceThere } from "../src/core/presence";
@@ -53,14 +52,6 @@ describe("talking across a counter", () => {
 });
 
 describe("small words", () => {
-  it("gives a short notice no gilded letter", () => {
-    const text = "The general store opens at 9:00.";
-    expect(plainLine("", undefined, text, 60)?.initial).toBe("");
-    expect(plainLine("Hester", undefined, text, 60)).toBeUndefined();
-    expect(plainLine("", undefined, text, 20)).toBeUndefined();
-    expect(plainLine("", undefined, "a\nb", 60)).toBeUndefined();
-  });
-
   it("names the clock panel's pictures", () => {
     expect(iconWords("weather", 1, "rainy")).toBe("Rain");
     expect(iconWords("season", 1, "sunny").toLowerCase()).toBe(

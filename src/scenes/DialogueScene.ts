@@ -1,10 +1,10 @@
 import Phaser from "phaser";
 import { dialogueKeys } from "../core/bindings";
-import { layout, plainLine, typed, type Page } from "../core/dialoguepages";
+import { layout, typed, type Page } from "../core/dialoguepages";
 import { loadDeviceSettings } from "./storage";
 import { takeEsc } from "./escape";
 import { addPortrait } from "./portrait";
-import { INK, TEXT, UNIT, fontPx, panel } from "./ui-kit";
+import { INK, TEXT, UNIT, panel } from "./ui-kit";
 
 export interface DialogueData {
   name: string;
@@ -23,7 +23,6 @@ const TEXT_W = 700;
 const LINE_H = 24;
 /** Characters a second. */
 const CPS = 40;
-const INITIAL = 56;
 const WELL = 80;
 const PLATE_W = 96;
 const PLATE_H = 32;
@@ -34,14 +33,13 @@ function fit(avg: number, width: number): number {
 }
 
 /**
- * The dialogue box: the oak and gold panel, an illuminated initial, typed text, and a
+ * The dialogue box: the oak and gold panel, typed text, and a
  * portrait with a name plate. Shared by the dialogue scene and the heart events.
  * `track` marks each object it makes (the heart event's stage camera ignores them).
  */
 export class DialogueBox {
   private bg: Phaser.GameObjects.Image;
   private extras: Phaser.GameObjects.GameObject[] = [];
-  private head: Phaser.GameObjects.Text;
   private body: Phaser.GameObjects.Text;
   private note: Phaser.GameObjects.Text;
   private avg: number;
@@ -51,7 +49,6 @@ export class DialogueBox {
   private start = 0;
   private done: (() => void) | undefined;
   private open = false;
-  private initial = false;
 
   constructor(
     private scene: Phaser.Scene,
@@ -63,7 +60,6 @@ export class DialogueBox {
     this.avg = probe.width / 26;
     probe.destroy();
     this.bg = track(panel(scene, BOX.x, BOX.y, BOX.w, BOX.h, "dialogue"));
-    this.head = track(scene.add.text(TEXT_X + INITIAL + 8, TEXT_Y, "", style));
     this.body = track(scene.add.text(TEXT_X, TEXT_Y, "", style));
     this.note = track(
       scene.add.text(TEXT_X, TEXT_Y, "", { ...style, color: INK.inkSoft }),
@@ -78,7 +74,6 @@ export class DialogueBox {
   hide(): void {
     this.open = false;
     this.bg.setVisible(false);
-    this.head.setVisible(false);
     this.body.setVisible(false);
     this.note.setVisible(false);
     this.clear();
@@ -112,22 +107,11 @@ export class DialogueBox {
   ) {
     this.clear();
     this.done = done;
-    // A short word from nobody gets no gilded letter (note 148).
-    const plain = plainLine(name, portrait, text, fit(this.avg, TEXT_W), notes);
-    const laid =
-      plain ??
-      layout(
-        text,
-        fit(this.avg, TEXT_W - INITIAL - 8),
-        fit(this.avg, TEXT_W),
-        notes,
-      );
-    this.list = laid.list;
+    this.list = layout(text, fit(this.avg, TEXT_W), notes);
     this.at = 0;
     this.restart();
     this.open = true;
     this.bg.setVisible(true);
-    this.head.setVisible(true);
     this.body.setVisible(true);
     this.note.setVisible(true);
     this.setPage();
@@ -135,9 +119,6 @@ export class DialogueBox {
       this.extras.push(o);
       return this.track(o);
     };
-    // The initial: a gilded square with the first letter.
-    this.initial = laid.initial !== "";
-    if (laid.initial) this.initialObjs(add, laid.initial);
     if (portrait) {
       const wx = BOX.x + BOX.w - 40 - WELL - 8;
       const wy = BOX.y + 36;
@@ -181,60 +162,24 @@ export class DialogueBox {
     }
   }
 
-  private initialObjs(
-    add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
-    letter: string,
-  ): void {
-    add(
-      this.scene.add
-        .image(TEXT_X, TEXT_Y - 2, "ui-initial")
-        .setOrigin(0)
-        .setScale(UNIT),
-    );
-    add(
-      this.scene.add
-        .text(
-          TEXT_X + INITIAL / 2,
-          TEXT_Y - 2 + INITIAL / 2 - 2,
-          letter.toUpperCase(),
-          {
-            ...fontPx(4),
-            color: INK.light,
-            stroke: INK.outline,
-            strokeThickness: 4,
-          },
-        )
-        .setOrigin(0.5),
-    );
-  }
-
   private setPage(): void {
     const p = this.list[this.at]!;
-    this.head.setPosition(TEXT_X + INITIAL + 8, TEXT_Y);
-    // Later pages have no initial: the body starts at the left on the first line.
-    this.body.setPosition(
-      TEXT_X,
-      // The initial reaches a little below the two lines beside it.
-      this.at === 0 && p.head ? TEXT_Y + 2 * LINE_H + 6 : TEXT_Y,
-    );
-    // Clear of the initial, which reaches a little below the two lines beside it.
-    const gap = p.head && !p.body ? 8 : 0;
-    this.note.setPosition(TEXT_X, TEXT_Y + p.noteAt * LINE_H + gap);
+    this.body.setPosition(TEXT_X, TEXT_Y);
+    this.note.setPosition(TEXT_X, TEXT_Y + p.noteAt * LINE_H);
     this.render();
   }
 
   private render(): void {
     const p = this.list[this.at]!;
-    const spoken = p.head + p.body;
+    const spoken = p.body;
     const shown = typed(spoken + p.note, this.elapsed, CPS);
-    this.head.setText(shown.slice(0, p.head.length));
-    this.body.setText(shown.slice(p.head.length, spoken.length));
+    this.body.setText(shown.slice(0, spoken.length));
     this.note.setText(shown.slice(spoken.length));
   }
 
   private finished(): boolean {
     const p = this.list[this.at]!;
-    const all = p.head + p.body + p.note;
+    const all = p.body + p.note;
     return typed(all, this.elapsed, CPS).length >= all.length;
   }
 
@@ -264,21 +209,12 @@ export class DialogueBox {
     if (this.at < this.list.length - 1) {
       this.at += 1;
       this.restart();
-      this.clearInitial();
       this.setPage();
       return true;
     }
     this.open = false;
     this.done?.();
     return false;
-  }
-
-  /** Only the first page has the initial. */
-  private clearInitial(): void {
-    if (!this.initial) return;
-    this.initial = false;
-    // The first two extras are the initial's picture and letter.
-    for (const o of this.extras.splice(0, 2)) o.destroy();
   }
 }
 

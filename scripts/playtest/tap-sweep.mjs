@@ -435,7 +435,7 @@ try {
     const map = queue[i];
     if (seen.has(map)) continue;
     seen.add(map);
-    if (/^mine-\d|^maze|festival/.test(map)) continue;
+    if (/^mine-\d|^maze|^hedge|festival/.test(map)) continue;
     try {
       // Against the map before: what is tapped on the way changes the goals too.
       const home = await goalsNow();

@@ -533,7 +533,7 @@ const REASONS: Record<string, string> = {
   "recipe not known": "You do not know that recipe yet.",
   "missing ingredients": "You are missing ingredients.",
   "a tree is in the way": "A tree is in the way.",
-  "nothing to mine": "Nothing to break here.",
+  "nothing to mine": "Nothing to break here. The loose rocks break.",
   "no furnace": "There is no furnace yet.",
   "furnace busy": "The furnace is busy with another bar. Take those out first.",
   "furnace full": "The furnace holds five at a time.",

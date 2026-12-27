@@ -247,6 +247,7 @@ import {
   ownWakeStand,
 } from "../core/homes";
 import { farmMapOf, isFarmMap, resolveMapId } from "../core/farmtypes";
+import { noteFarmCall } from "../core/guides";
 import { pondCovering, pondStep } from "../core/pond";
 import {
   dismountSafely,
@@ -398,6 +399,7 @@ import {
 } from "../core/cave";
 import {
   BUILT_FLOORS,
+  pillarsOf,
   floorLayout,
   floorMapJson,
   mineFloorOf,
@@ -594,6 +596,8 @@ import { COLOR, INK, TEXT } from "./ui-kit";
 
 /** How near a village door its name shows, in tiles. */
 const DOOR_NEAR = 4;
+/** How near a door has to be for the goal's box to make room for it, in tiles. */
+const DOOR_SEEN = 9;
 
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
@@ -658,6 +662,8 @@ export class FarmScene extends Phaser.Scene {
   /** The mine floor this map is, if it is one. */
   floor: number | undefined;
   floorState: Floor | undefined;
+  /** The pit props of the mine floor shown. */
+  pillars: { x: number; y: number }[] = [];
   /** False right after arriving on a ladder, until the player steps off it. */
   private ladderArmed = true;
   /** True once the player has stood off every exit tile, so a walk onto one counts. */
@@ -1005,6 +1011,7 @@ export class FarmScene extends Phaser.Scene {
     // cached under a key that holds the day.
     const mineLayout =
       this.floor === undefined ? undefined : floorLayout(this.floor, day);
+    this.pillars = mineLayout ? pillarsOf(mineLayout.walls) : [];
     const json = mineLayout
       ? floorMapJson(mineLayout)
       : mapFiles[baseMapId(id)]!;
@@ -1497,8 +1504,13 @@ export class FarmScene extends Phaser.Scene {
       this.time.delayedCall(400, () => this.open("greencoat"));
     } else if (isFarmMap(this.mapId) && this.state.cave.due(today)) {
       this.state.cave.shownDay = today;
+      noteFarmCall(this.state);
       this.time.delayedCall(400, () => this.open("cave-choice"));
-    } else if (isFarmMap(this.mapId) && this.state.orders.introDue(today)) {
+    } else if (
+      isFarmMap(this.mapId) &&
+      this.state.orders.introDue(today) &&
+      this.state.cave.shownDay !== today
+    ) {
       this.time.delayedCall(400, () => this.showOrdersIntro());
     }
     this.tickAt = this.time.now;
@@ -1606,7 +1618,8 @@ export class FarmScene extends Phaser.Scene {
       // Fall 2 of year one: the orders board goes up, in any weather.
       if (
         isFarmMap(this.mapId) &&
-        this.state.orders.introDue(this.state.day.clock.day)
+        this.state.orders.introDue(this.state.day.clock.day) &&
+        this.state.cave.shownDay !== this.state.day.clock.day
       ) {
         this.showOrdersIntro();
         return;
@@ -2360,6 +2373,7 @@ export class FarmScene extends Phaser.Scene {
     this.goalWait -= delta;
     if (this.goalWait <= 0) {
       this.goalWait = GOAL_EVERY_MS;
+      this.goalHides = this.doorUnderGoal();
       this.goalLineOn = loadDeviceSettings().goalLine;
       const met = tickGoals(this.state);
       if (this.goalLineOn) for (const d of met) this.hud.goalMet(d.title);
@@ -2369,6 +2383,9 @@ export class FarmScene extends Phaser.Scene {
       this.goalWords = `${line ?? ""}${goal ? this.goalWay(goal) : ""}`;
       const sought = this.pinWords();
       if (sought) [this.goalWords, this.goalItem] = [sought, undefined];
+      // Down in the mine the hall can wait: which floor, and how to go on (note 148, player m2).
+      const deep = this.floorWords();
+      if (deep) [this.goalWords, this.goalItem] = [deep, undefined];
     }
     const busy =
       this.leaving ||
@@ -2379,10 +2396,43 @@ export class FarmScene extends Phaser.Scene {
       this.ice;
     this.hud.showGoal(
       this.goalWords,
-      this.goalLineOn && !busy && !isFestivalMap(this.mapId),
+      this.goalLineOn && !busy && !this.goalHides && !isFestivalMap(this.mapId),
       delta,
       this.goalItem,
     );
+  }
+
+  /** True while a door close by lies under the goal's box: the box makes room for it (note 148, player m2). */
+  private goalHides = false;
+
+  private doorUnderGoal(): boolean {
+    if (!this.openAir) return false;
+    const cam = this.cameras.main;
+    const view = cam.worldView;
+    const ts = this.map.tileSize;
+    const here = tileOf(this.pos, PLAYER, ts);
+    return this.map.exits.some(
+      (e) =>
+        !isEdgeExit(e, this.map.width, this.map.height) &&
+        Math.abs(e.x - here.x) <= DOOR_SEEN &&
+        Math.abs(e.y - here.y) <= DOOR_SEEN &&
+        [e.y - 0.5, e.y + 0.5].some((y) =>
+          this.hud.goalOver(
+            cam.x + ((e.x + e.w / 2) * ts - view.x) * cam.zoom,
+            cam.y + (y * ts - view.y) * cam.zoom,
+          ),
+        ),
+    );
+  }
+
+  /** "Mine, floor 2. Take the ladder down...", or nothing above ground. */
+  private floorWords(): string {
+    if (this.floor === undefined) return "";
+    const at = `The mine, floor ${this.floor}.`;
+    if (this.floor >= BUILT_FLOORS) return at;
+    return this.floorState?.ladder
+      ? `${at} A dark ladder leads on down.`
+      : `${at} Break rocks to find the ladder down.`;
   }
 
   /** The place picked on the map to be led to, until it is reached or the day ends (note 148, player 30). */
@@ -3331,6 +3381,7 @@ export class FarmScene extends Phaser.Scene {
   /** The short scene that opens the Special Orders board (note 65). Shown once. */
   private showOrdersIntro(): void {
     this.state.orders.opened = true;
+    noteFarmCall(this.state);
     this.saveResume();
     this.open("orders", { intro: true });
   }
@@ -3955,6 +4006,47 @@ export class FarmScene extends Phaser.Scene {
       false,
       deckLift(this.map, this.pos.x, this.pos.y),
     );
+  }
+
+  private castLine: Phaser.GameObjects.Graphics | undefined;
+
+  /**
+   * The fishing line in the water, `tiles` out from the farmer, or while the cast charges a ring where it would land
+   * (note 148): the panel used to hide all of it. `bites`: the float is pulled under.
+   */
+  drawCast(
+    what: "aim" | "out" | undefined,
+    tiles: number,
+    bites = false,
+  ): void {
+    if (!this.castLine?.scene) {
+      this.castLine = this.add.graphics().setDepth(DEPTH.glow);
+      this.uiCamera.ignore(this.castLine);
+    }
+    const g = this.castLine.clear();
+    if (!what || tiles <= 0) return;
+    const ts = this.map.tileSize;
+    const here = tileOf(this.pos, PLAYER, ts);
+    const by = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[
+      this.facing
+    ] as [number, number];
+    const x = (here.x + by[0] * tiles + 0.5) * ts;
+    const y = (here.y + by[1] * tiles + 0.5) * ts;
+    if (what === "aim") {
+      g.lineStyle(3, 0x2e0217, 0.6).strokeEllipse(x, y, 14, 9);
+      g.lineStyle(1, 0xf7f2e1, 1).strokeEllipse(x, y, 14, 9);
+      return;
+    }
+    const down = bites ? 2 : 0;
+    g.lineStyle(1, 0xf7f2e1, 0.8).lineBetween(
+      this.pos.x + by[0] * 14,
+      this.pos.y - 20 + by[1] * 6,
+      x,
+      y - 2 + down,
+    );
+    g.fillStyle(0xf7f2e1, 0.35).fillEllipse(x, y + 1, bites ? 14 : 8, 4);
+    g.fillStyle(0xc23b2e, 1).fillRect(x - 1, y - 3 + down, 3, 3);
+    g.fillStyle(0xf7f2e1, 1).fillRect(x - 1, y + down, 3, bites ? 1 : 2);
   }
 
   /** Use the held tool on the tile the player faces. Services are Action's. */

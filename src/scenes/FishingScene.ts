@@ -56,11 +56,19 @@ import { landFind } from "../core/waterfinds";
 import { isRaining } from "../core/weather";
 import type { Quality } from "../core/quality";
 import type { GameState } from "../core/save";
-import { frame, hintLine } from "./panel";
+import { MENU_H, MENU_W } from "../core/view";
 import type { WaterKind } from "../core/map";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
-import { button, COLOR, INK, TEXT, fontPx, type UiButton } from "./ui-kit";
+import {
+  button,
+  COLOR,
+  INK,
+  panel,
+  TEXT,
+  fontPx,
+  type UiButton,
+} from "./ui-kit";
 
 /** What the farm hands over when a rod is used facing water. */
 export interface FishingData {
@@ -112,7 +120,10 @@ const QUALITY_LABEL: Record<Quality, string> = {
   hearthsilver: "Hearthsilver",
 };
 
-const TRACK = { x: 560, y: 90, w: 44, h: 340 };
+/** The panel stands at one side, so the water, the farmer and the line stay in sight (note 148, players 30 and m3). */
+const SIDE = { w: 400, text: 232 };
+/** The bar's track, from the panel's left edge. */
+const TRACK = { x: 296, y: 84, w: 44, h: 340 };
 
 /**
  * The fishing screen (note 21, slices 1 and 2): hold to charge a cast and
@@ -144,6 +155,8 @@ export class FishingScene extends Phaser.Scene {
   private text!: Phaser.GameObjects.Text;
   private info!: Phaser.GameObjects.Text;
   private meter!: Phaser.GameObjects.Graphics;
+  /** The panel's left edge. */
+  private left = 0;
   private bang!: Phaser.GameObjects.Text;
 
   constructor() {
@@ -163,35 +176,40 @@ export class FishingScene extends Phaser.Scene {
     this.late = 0;
     this.charge = 0;
     this.fight = undefined;
-    const { back } = frame(this, "Fishing", () => this.close());
+    const farm = this.scene.get("farm") as FarmScene;
+    this.left = farm.facing === "left" ? MENU_W - SIDE.w : 0;
+    const x = this.left + 40;
+    const back = panel(this, this.left, 0, SIDE.w, MENU_H).setInteractive();
+    this.add.text(x, 44, "Fishing", TEXT.title);
+    button(this, this.left + 252, 448, 108, 44, "Close", () => this.close());
+    this.input.keyboard?.on("keydown-ESC", () => this.close());
     this.meter = this.add.graphics();
-    this.text = this.add.text(48, 70, "", {
+    this.text = this.add.text(x, 84, "", {
       ...TEXT.body,
       color: INK.ink,
-      wordWrap: { width: 480 },
+      wordWrap: { width: SIDE.text },
     });
-    this.info = this.add.text(48, 380, "", {
+    this.info = this.add.text(x, 190, "", {
       ...TEXT.body,
       color: INK.inkSoft,
-      wordWrap: { width: 740 },
+      wordWrap: { width: SIDE.text },
     });
-    this.rigText = this.add.text(48, 250, "", {
+    this.rigText = this.add.text(x, 270, "", {
       ...TEXT.body,
       color: INK.ink,
-      wordWrap: { width: 500 },
+      wordWrap: { width: SIDE.text },
     });
     this.buttons = [];
-    this.tackleButton(48, "Bait (B)", () => this.cycleBait());
-    this.tackleButton(208, "Add lure (L)", () => this.addLure());
-    this.tackleButton(368, "Drop lure (X)", () => this.dropLure());
+    this.tackleButton(x, 448, "Bait (B)", () => this.cycleBait());
+    this.tackleButton(x, 400, "Lure (L)", () => this.addLure());
+    this.tackleButton(x + 104, 400, "No lure (X)", () => this.dropLure());
     this.bang = this.add
-      .text(480, 250, "!", { ...fontPx(10), color: INK.gold })
+      .text(this.left + TRACK.x + TRACK.w / 2, 240, "!", {
+        ...fontPx(10),
+        color: INK.gold,
+      })
       .setOrigin(0.5)
       .setVisible(false);
-    hintLine(
-      this,
-      "Space or press and hold: cast, and later lift the bar   B, L, X: bait and lures   Esc: stop fishing",
-    );
     // A press anywhere but on a button is the one input, held or released. The panel takes presses too, so it has to
     // be let through: until note 148 no finger on it ever cast a line.
     this.input.on(
@@ -224,6 +242,7 @@ export class FishingScene extends Phaser.Scene {
           : { kind: b.kind, item: b.item ?? "" };
     this.effects = PLAIN_RIG;
     this.distance = 0.5;
+    this.spot = this.cfg.water[0] ?? 1;
     this.pose("out");
     this.tutorial = this.state.fishing.total === 0;
     this.info.setText("");
@@ -281,7 +300,7 @@ export class FishingScene extends Phaser.Scene {
     this.text.setText(
       this.assist > 0
         ? "Press to cast."
-        : "Hold to charge the cast, release to throw. A longer cast reaches bigger fish.",
+        : `${this.touch ? "Hold a finger down" : "Hold Space"} to charge the cast, let go to throw. The ring shows where it lands. Far out the fish are bigger.`,
     );
     this.info.setText(
       first
@@ -300,10 +319,15 @@ export class FishingScene extends Phaser.Scene {
     return this.touch ? "Tap to cast again." : "Cast again with Space.";
   }
 
-  private tackleButton(x: number, label: string, run: () => void): void {
+  private tackleButton(
+    x: number,
+    y: number,
+    label: string,
+    run: () => void,
+  ): void {
     // A tablet has no keys to name.
     const words = this.touch ? label.replace(/ \(.\)$/, "") : label;
-    this.buttons.push(button(this, x, 432, 150, 40, words, run));
+    this.buttons.push(button(this, x, y, 98, 40, words, run));
   }
 
   /** Bait and lures change between casts only. */
@@ -403,6 +427,24 @@ export class FishingScene extends Phaser.Scene {
     );
   }
 
+  /** Tiles out to where the line lies. */
+  private spot = 0;
+
+  /** Where a cast let go now would land. */
+  private lands(): number | undefined {
+    return landing(
+      this.cfg.water,
+      this.rod.range,
+      Math.min(this.charge, 1),
+      this.assist,
+      this.cfg.ice !== undefined,
+    );
+  }
+
+  private get track(): typeof TRACK {
+    return { ...TRACK, x: this.left + TRACK.x };
+  }
+
   private cast(): void {
     const cost = castEnergy(this.state.skills.level("fishing"));
     if (this.state.day.energy.current - cost <= ENERGY_FLOOR) {
@@ -410,18 +452,13 @@ export class FishingScene extends Phaser.Scene {
       this.charge = 0;
       return;
     }
-    const spot = landing(
-      this.cfg.water,
-      this.rod.range,
-      Math.min(this.charge, 1),
-      this.assist,
-      this.cfg.ice !== undefined,
-    );
+    const spot = this.lands();
     if (spot === undefined) {
-      this.text.setText("The line falls on dry ground. Try again.");
+      this.text.setText("There is no water in reach. Turn to it and cast.");
       this.charge = 0;
       return;
     }
+    this.spot = spot;
     this.distance = distanceShare(spot, this.rod.range);
     this.pose("out");
     const g = this.state;
@@ -719,12 +756,20 @@ export class FishingScene extends Phaser.Scene {
     const m = this.meter;
     m.clear();
     if (this.phase === "aim" && this.assist === 0) {
-      m.fillStyle(COLOR.ink, 0.35).fillRect(48, 360, 300, 18);
-      m.fillStyle(COLOR.gold, 1).fillRect(48, 360, 300 * this.charge, 18);
+      const { x, y, w, h } = this.track;
+      m.fillStyle(COLOR.ink, 0.35).fillRect(x, y, w, h);
+      const up = h * this.charge;
+      m.fillStyle(COLOR.gold, 1).fillRect(x, y + h - up, w, up);
     }
+    const line = this.phase === "aim" ? "aim" : "out";
+    (this.scene.get("farm") as FarmScene).drawCast(
+      this.phase === "result" ? undefined : line,
+      this.phase === "aim" ? (this.lands() ?? 0) : this.spot,
+      this.phase === "hook",
+    );
     const f = this.fight;
     if (this.phase !== "fight" || !f) return;
-    const { x, y, w, h } = TRACK;
+    const { x, y, w, h } = this.track;
     m.fillStyle(0x1b4f7a, 1).fillRect(x, y, w, h);
     const bar = f.setup.width * h;
     m.fillStyle(0x6fcf6a, 0.8).fillRect(x, y + h - f.barPos * h - bar, w, bar);
@@ -743,7 +788,8 @@ export class FishingScene extends Phaser.Scene {
         h * f.chestProgress,
       );
     }
-    const fy = y + h - f.fishPos * h;
+    // Whole inside the track, also at its ends.
+    const fy = Phaser.Math.Clamp(y + h - f.fishPos * h, y + 9, y + h - 9);
     m.fillStyle(0xffd34a, 1).fillCircle(x + w / 2, fy, 9);
     if (f.setup.legend) {
       // The crown of a legend: three points over the fish.
@@ -770,6 +816,7 @@ export class FishingScene extends Phaser.Scene {
   }
 
   private close(): void {
+    (this.scene.get("farm") as FarmScene).drawCast(undefined, 0);
     this.pose(undefined);
     this.scene.stop();
     this.scene.resume("farm");
