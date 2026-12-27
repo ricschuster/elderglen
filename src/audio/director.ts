@@ -39,9 +39,11 @@ export function setFarmProbe(p: (() => FarmProbe) | undefined): void {
 const QUIET_SCENES = new Set([
   "farm",
   "title",
+  "slots",
   "options",
   "lobby",
   "creator",
+  "intro",
   "name",
   "heart-event",
   "wedding",
@@ -54,7 +56,16 @@ const QUIET_SCENES = new Set([
 ]);
 
 /** Scenes that may show while no farm exists (the title flow). */
-const TITLE_FLOW = new Set(["title", "options", "lobby", "creator", "name"]);
+const TITLE_FLOW = new Set([
+  "title",
+  "slots",
+  "saves",
+  "options",
+  "lobby",
+  "creator",
+  "intro",
+  "name",
+]);
 
 /** Scenes whose music overrides the farm's even while the farm is alive. */
 const STORY_SCENES = new Set(["heart-event", "wedding", "fishing", "end"]);

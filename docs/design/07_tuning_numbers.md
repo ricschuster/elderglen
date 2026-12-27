@@ -754,7 +754,7 @@ Source: `24_processing_and_cooking.md`. Code: `processing.ts`, `artisan.ts`.
   15 wood, 15 stone, 1 quartz crystal, 1 copper bar; loom 60 wood, 30 fiber, 1
   sap; oil maker 50 wood, 10 coal, 1 gold bar (Stardew's lists with our items
   swapped in). Sources: farming 2 (mayonnaise), 6 (press), 7 (loom), 8 (oil
-  maker), and bundles 11 and 21 for the press and loom.
+  maker), and bundles 11, 21 and the Lamplighter's for the press, loom and oil maker (note 148).
 - Bundle 11 (Animal Goods, larder): 4 of egg, duck egg, milk, goat milk, wool.
   Bundle 21 (Weaver's, hearth): 8 wool and 20 fiber.
 

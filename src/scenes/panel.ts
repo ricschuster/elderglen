@@ -1,7 +1,11 @@
+import { deviceWords } from "../core/keywords";
+import { loadDeviceSettings } from "./storage";
+import { hallMark } from "./hall-mark";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { fitIcon } from "./icon-fit";
 import { MENU_H, MENU_W, menuZoom } from "../core/view";
+import { titleZoom } from "../core/titleview";
 import { dragFirst, isDrag } from "../core/dragscroll";
 import {
   button,
@@ -63,9 +67,12 @@ export const WORLD_ZOOM_KEY = "worldZoom";
 export function centreView(scene: Phaser.Scene): void {
   const { width, height } = scene.scale.gameSize;
   const ui = (scene.registry.get(UI_SIZE_KEY) as number | undefined) ?? 100;
+  const zoom = menuZoom(ui, width, height);
   scene.cameras.main
     .setSize(width, height)
-    .setZoom(menuZoom(ui, width, height))
+    .setZoom(
+      scene.scene.key === "title" ? titleZoom(zoom, width, height) : zoom,
+    )
     .centerOn(MENU_W / 2, MENU_H / 2 - (isHosted(scene) ? HOST_SHIFT : 0));
 }
 
@@ -113,6 +120,8 @@ export interface Row {
   icon?: string;
   /** A picture drawn in place of `icon`, in a 40 unit square at (x, y). */
   art?: (x: number, y: number) => { destroy(): void }[];
+  /** The village hall still needs it (note 148): the mark sits on the icon. */
+  wanted?: boolean;
   /** A dim row is shown but cannot be acted on. */
   dim?: boolean;
   buttons: RowButton[];
@@ -138,12 +147,16 @@ export function hintY(scene: Phaser.Scene): number {
   return HINT_Y - (isHosted(scene) ? 5 : 0);
 }
 
+/** A foot line's words for this device: by touch it names no keys. */
+export const footWords = (text: string): string =>
+  deviceWords(text, loadDeviceSettings().profile === "touch");
+
 /** The line of keys at the foot of a screen. */
 export function hintLine(
   scene: Phaser.Scene,
   text: string,
 ): Phaser.GameObjects.Text {
-  return scene.add.text(48, hintY(scene), text, {
+  return scene.add.text(48, hintY(scene), footWords(text), {
     ...TEXT.body,
     color: INK.inkSoft,
   });
@@ -159,6 +172,8 @@ export interface MenuOptions {
   visible?: number;
   /** Called with the new cursor row whenever the cursor moves. */
   onCursor?: (row: number) => void;
+  /** Called when a mouse comes over a row. The cursor stays where it is. */
+  onHover?: (row: number) => void;
   /** When true, tapping a row only selects it; only a button press acts. For shops. */
   buttonsOnly?: boolean;
 }
@@ -378,6 +393,9 @@ export class Menu {
           if (!this.opts.buttonsOnly) this.press(0);
         }),
       );
+      bg.on("pointerover", (p: Phaser.Input.Pointer) => {
+        if (!p.wasTouch) this.opts.onHover?.(index);
+      });
       this.objects.push(bg);
       // The cursor row wears a gold ring.
       if (on)
@@ -399,6 +417,10 @@ export class Menu {
             row.icon,
             32,
           ).setAlpha(alpha),
+        );
+      if (row.wanted)
+        this.objects.push(
+          hallMark(this.scene, x + 8, ry + 6, 64).setVisible(true),
         );
       const label = this.scene.add
         .text(x + 12 + iconW, ry + this.rowH / 2 - 2, row.label, TEXT.body)

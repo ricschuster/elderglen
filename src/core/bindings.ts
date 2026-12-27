@@ -64,8 +64,9 @@ export const ACTIONS: readonly ActionInfo[] = [
   { id: "craft", label: "Crafting", key: "KeyR" },
   { id: "hats", label: "Hats", key: "KeyH" },
   { id: "journal", label: "Journal", key: "KeyJ" },
+  { id: "map", label: "Map", key: "KeyM" },
   { id: "endDay", label: "End the day", key: "KeyZ" },
-  { id: "hints", label: "Show or hide the control hints", key: "KeyG" },
+  { id: "hints", label: "The card of controls", key: "KeyG" },
 ];
 
 export type ActionId = string;
@@ -190,8 +191,10 @@ export interface Settings {
   worldZoom: number;
   /** UI size in percent, 75 to 150 (note 64). */
   uiSize: number;
-  /** Whether the control hint box shows on the farm. */
-  showHints: boolean;
+  /** Whether the next goal shows under the clock panel (note 148). */
+  goalLine: boolean;
+  /** Whether the line naming what Action does shows by the thing (note 148). */
+  prompts: boolean;
   /** Fishing assist: 0 off, 1 bigger bar and calmer fish, 2 skip the fight (note 21). */
   fishingAssist: 0 | 1 | 2;
   /** Combat assist: half damage, wider telegraphs, no items lost on defeat (note 22). */
@@ -216,7 +219,8 @@ export function defaultSettings(coarsePointer = false): Settings {
     bindings: defaultBindings(),
     worldZoom: DEFAULT_PERCENT,
     uiSize: DEFAULT_PERCENT,
-    showHints: true,
+    goalLine: true,
+    prompts: true,
     fishingAssist: 0,
     combatAssist: false,
     noCreatures: false,
@@ -293,8 +297,8 @@ export function deserializeSettings(
       ZOOM_MAX,
     ),
     uiSize: clampPercent(raw.uiSize ?? base.uiSize, UI_MIN, UI_MAX),
-    showHints:
-      typeof raw.showHints === "boolean" ? raw.showHints : base.showHints,
+    goalLine: typeof raw.goalLine === "boolean" ? raw.goalLine : base.goalLine,
+    prompts: typeof raw.prompts === "boolean" ? raw.prompts : base.prompts,
     fishingAssist:
       raw.fishingAssist === 1 || raw.fishingAssist === 2
         ? raw.fishingAssist

@@ -97,7 +97,7 @@ await door(
 );
 
 // The Help Wanted board stays outside the general store, by its door.
-await counter(48, 60, "requests", "the Help Wanted board");
+await counter(52, 60, "requests", "the Help Wanted board");
 
 // The store: in by its door, the counter inside, out again.
 await door(50, 60, "up", "general-store", "the general store door");
@@ -140,7 +140,17 @@ for (const [id, x, doorX, doorY, cx] of [
   await bot.walkTo(...interior(id).counter);
   await bot.face("up");
   await bot.key("KeyX", 300);
-  const text = await said(p);
+  await sleepMs(300);
+  // The keeper answers across the counter (note 148), or a line says nobody is at it.
+  const talk = await p.evaluate(() => {
+    if (!window.__game.scene.isActive("dialogue")) return "";
+    const d = window.__game.scene.getScene("dialogue");
+    return d.children.list
+      .filter((o) => o.type === "Text" && o.visible)
+      .map((o) => o.text)
+      .join(" | ");
+  });
+  const text = (await said(p)) || talk;
   if (id === "library") {
     // The library counter opens the gallery (note 104), not a line.
     const open = await p.evaluate(() =>
@@ -151,7 +161,10 @@ for (const [id, x, doorX, doorY, cx] of [
       log("the library counter: the gallery opened");
       await bot.key("Escape", 350);
     }
-  } else if (!text.includes("Nobody is here yet"))
+  } else if (
+    !talk &&
+    !/Nobody is at it just now|for letters and parcels/.test(text)
+  )
     finding(`the ${id} counter said "${text}"`);
   else log(`the ${id} counter: "${text}"`);
   await door(
@@ -193,12 +206,12 @@ for (const [id, x, y] of [
   );
 }
 
-// The Special Orders board is on the Outpost wall, right of the door (notes 57 and 65).
-await counter(105, 60, "orders", "the Orders board");
+// The Special Orders board is on the Outpost wall, left of the door, where it is painted (notes 57 and 65).
+await counter(99, 60, "orders", "the Orders board");
 
 // The road news board says something and opens nothing.
 // It speaks the road news (src/content/road-news.json), so any line will do.
-for (const [x, what, line] of [[101, "road news board", ""]]) {
+for (const [x, what, line] of [[100, "road news board", ""]]) {
   for (let tries = 0; tries < 3; tries++) {
     await bot.walkTo(x, 60);
     const at = (await bot.dbg()).tile;

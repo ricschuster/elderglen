@@ -54,12 +54,21 @@ describe("actions", () => {
     g.inventory.add(seedId("melon"));
     expect(plant(g, 0, 0, seedId("melon"))).toEqual({
       ok: false,
-      reason: "cannot plant here",
+      reason: "wrong season",
     });
     expect(g.inventory.count(seedId("melon"))).toBe(1);
     g.inventory.add(seedId("parsnip"));
     expect(plant(g, 0, 0, seedId("parsnip")).ok).toBe(true);
     expect(g.inventory.count(seedId("parsnip"))).toBe(0);
+    g.inventory.add(seedId("parsnip"));
+    expect(plant(g, 0, 0, seedId("parsnip"))).toEqual({
+      ok: false,
+      reason: "already planted",
+    });
+    expect(plant(g, 5, 5, seedId("parsnip"))).toEqual({
+      ok: false,
+      reason: "not dug",
+    });
   });
 
   it("grows, harvests and awards XP", () => {

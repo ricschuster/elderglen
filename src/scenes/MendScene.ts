@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
 import { TIDE_BRIDGE_WOOD } from "../core/tidebridge";
-import { fullPanel } from "./panel";
+import { footWords, fullPanel } from "./panel";
 import { STATE_KEY } from "./state";
 import { button, INK, TEXT } from "./ui-kit";
 
@@ -37,7 +37,7 @@ export class MendScene extends Phaser.Scene {
     button(this, 230, 310, 220, 60, "Yes", yes).setDisabled(!enough);
     button(this, 510, 310, 220, 60, "No", no, { danger: true });
     this.add
-      .text(480, 484, enough ? "Enter: yes   Esc: no" : "Esc: no", {
+      .text(480, 484, footWords(enough ? "Enter: yes   Esc: no" : "Esc: no"), {
         ...TEXT.body,
         color: INK.inkSoft,
       })

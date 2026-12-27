@@ -1093,6 +1093,12 @@ function strokeDone(farm: FarmScene, id: number, first: boolean): void {
  * cannot tell where the animal stands (wandering is drawing only until A4e) and so checks only the map.
  * True when an animal took the press.
  */
+/** The animal the Action button on this tile would stroke. Changes nothing. */
+export function animalFaced(farm: FarmScene, front: Tile) {
+  const id = strokeTarget(farm, front);
+  return farm.state.animals.animals.find((x) => x.id === id);
+}
+
 export function animalAction(farm: FarmScene, front: Tile): boolean {
   const id = strokeTarget(farm, front);
   const an = farm.state.animals.animals.find((x) => x.id === id);

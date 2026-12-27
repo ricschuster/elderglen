@@ -8,10 +8,14 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
+## NOW WITH THE OWNER: the new player's way in (note 148, 2026-12-26)
+
+Title, opening, goals, guides and reading aids are built and passed fresh players. Left: the owner's play and three
+questions (handoff 2026-12-26b), then note 148's open rows.
+
 ## NOW WITH THE OWNER: the wild areas' art (note 147, 2026-12-26)
 
-Every outdoor map is in finished art (#1196 to #1205 and the last touches). Left: the owner's look (points in handoff 2026-12-26),
-then R7's small leftovers.
+Every outdoor map is finished (#1196 to #1206). Left: the owner's look (`archive/2026-12-26.md`), then R7's leftovers.
 
 ## NOW WITH THE OWNER: play comments (note 146, 2026-12-25)
 
@@ -54,7 +58,7 @@ The owner, 2026-12-04: the season polish went too far into the weeds. Next sessi
 7. **Map change speed (note 128):** built 2026-12-07; garbage collection measured 2026-12-21, 4 percent at
    most, nothing to do.
 8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131).  Farm at night approved 2026-12-21. Left: indoor look with the cottage art, window and lamp night pictures, castle sub-band light.
-5c done 2026-12-19e (archive). Owner's looks waiting: night indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
+Owner's looks waiting: night indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
 
 ## NOW: finish M3b (agreed 2026-11-12)
 
@@ -65,8 +69,6 @@ unless the owner says so.
 
 Decided 2026-11-12: the Last Seat opens after ALL other bundles (built). #876 and #879
 stay in M3b (#879 closed 2026-11-12). Guests' Board +500 friendship (built), up to five heart events a person.
-
-Decisions and built detail for sessions 7 to 10 (2026-11-12) are in `PRIORITIES_ARCHIVE.md`.
 
 Open, top to bottom:
 

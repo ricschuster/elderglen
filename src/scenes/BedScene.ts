@@ -3,7 +3,7 @@ import Phaser from "phaser";
 import { festivalToday } from "../core/festivals";
 import type { GameState } from "../core/save";
 import { STATE_KEY } from "./state";
-import { fullPanel } from "./panel";
+import { footWords, fullPanel } from "./panel";
 import { button, TEXT, INK } from "./ui-kit";
 
 /**
@@ -32,7 +32,7 @@ export class BedScene extends Phaser.Scene {
       danger: true,
     });
     this.add
-      .text(480, 484, "Enter: yes   Esc: no", {
+      .text(480, 484, footWords("Enter: yes   Esc: no"), {
         ...TEXT.body,
         color: INK.inkSoft,
       })

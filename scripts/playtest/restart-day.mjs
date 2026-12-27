@@ -58,6 +58,8 @@ await p.waitForFunction(() => window.__game?.scene.isActive("title"), null, {
   timeout: 90000,
 });
 await sleepMs(1000);
+await clickText(p, "Load");
+await sleepMs(500);
 await clickText(p, "Restart this day");
 await sleepMs(300);
 await clickText(p, "Sure?");

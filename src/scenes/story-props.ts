@@ -1,4 +1,6 @@
 import Phaser from "phaser";
+import { itemById } from "../core/items";
+import { iconKey } from "./art";
 
 /**
  * The things story scenes move about (note 144, "Story scenes"). Stand-ins drawn as
@@ -118,6 +120,19 @@ export const PROP_KINDS: Record<string, Kind> = {
       [IRON, 8, 10, 5, 5],
       [WOOD_L, 10, 12, 1, 1],
       [OUT, 21, 6, 5, 2],
+    ],
+  },
+  // The key to the farm house (note 148).
+  housekey: {
+    w: 11,
+    h: 7,
+    rects: [
+      [OUT, 0, 0, 7, 7],
+      [OUT, 6, 2, 5, 5],
+      [IRON, 1, 1, 5, 5],
+      [OUT, 2, 2, 3, 3],
+      [IRON, 6, 3, 4, 1],
+      [IRON, 8, 4, 1, 2],
     ],
   },
   acorncap: {
@@ -1402,12 +1417,23 @@ function climbTree(scene: Phaser.Scene, season: string): string | undefined {
   return key;
 }
 
+/** A kind named `item:<id>` is that item's own picture, as the pack shows it. */
+const ITEM = "item:";
+const ITEM_KIND: Kind = { w: 16, h: 16, rects: [] };
+
+export const propKind = (kind: string): Kind | undefined =>
+  kind.startsWith(ITEM)
+    ? itemById(kind.slice(ITEM.length)) && ITEM_KIND
+    : PROP_KINDS[kind];
+
 /** The texture of a prop kind, drawn the first time it is asked for. */
 export function propTexture(
   scene: Phaser.Scene,
   kind: string,
   season?: string,
 ): string {
+  if (kind.startsWith(ITEM))
+    return iconKey(kind.slice(ITEM.length)) ?? "__MISSING";
   if (kind === "climbtree") {
     const tree = climbTree(scene, season ?? "spring");
     if (tree) return tree;

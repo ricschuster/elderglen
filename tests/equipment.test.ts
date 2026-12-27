@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { BOOTS, Equipment, RINGS, ringById } from "../src/core/equipment";
-import { buyBoots, buyRing, claimSlayerRing, Health } from "../src/core/combat";
+import {
+  buyBoots,
+  buyRing,
+  claimSlayerRing,
+  Health,
+  asksForWeapon,
+} from "../src/core/combat";
 import { RECIPES } from "../src/core/crafting";
 import { pickupRadius } from "../src/core/ground";
 import { Inventory } from "../src/core/inventory";
@@ -152,7 +158,7 @@ describe("ring sources", () => {
   it("the Defense rings are sold at the trainer, +1 after meeting her, and the +5 ring is not sold", () => {
     const g = newGame();
     g.money = 10000;
-    expect(buyRing(g, "defense-ring")).toBe("Meet the trainer first.");
+    expect(buyRing(g, "defense-ring")).toBe("Take a weapon first.");
     g.combat.trainerMet = true;
     expect(buyRing(g, "defense-ring")).toBeUndefined();
     expect(g.money).toBe(9000);
@@ -222,5 +228,18 @@ describe("ring sources", () => {
     expect(r.sources).toEqual([{ kind: "level", skill: "combat", level: 1 }]);
     expect(ringById("sturdy-band")?.shop).toBeUndefined();
     expect(ringById("sturdy-band")?.slayer).toBeUndefined();
+  });
+});
+
+describe("asking the trainer", () => {
+  it("shows the free weapons once they have met, until one is taken", () => {
+    const g = newGame();
+    expect(asksForWeapon(g, "mine", "maren")).toBe(false);
+    g.friendship.meet("maren");
+    expect(asksForWeapon(g, "mine", "maren")).toBe(true);
+    expect(asksForWeapon(g, "hearthwell", "maren")).toBe(false);
+    expect(asksForWeapon(g, "mine", "alder")).toBe(false);
+    g.combat.trainerMet = true;
+    expect(asksForWeapon(g, "mine", "maren")).toBe(false);
   });
 });

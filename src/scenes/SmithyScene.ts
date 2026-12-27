@@ -1,3 +1,4 @@
+import { withArticle } from "../core/itemwords";
 import Phaser from "phaser";
 import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
@@ -90,7 +91,7 @@ export class SmithyScene extends Phaser.Scene {
       if (have < 1) continue;
       const def = itemById(kind)!;
       rows.push({
-        label: `Crack a ${def.name.toLowerCase()}`,
+        label: `Crack ${withArticle(def.name.toLowerCase())}`,
         detail: `${CRACK_FEE}g  have ${have}`,
         buttons: [
           {

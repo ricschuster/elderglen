@@ -4,6 +4,7 @@ import {
   facingTile,
   keyVector,
   move,
+  roundCorner,
   stickVector,
   tileOf,
   type Body,
@@ -104,5 +105,46 @@ describe("move", () => {
       x: 24,
       y: 40,
     });
+  });
+});
+
+describe("roundCorner", () => {
+  const feet: Body = { hw: 5, h: 6 };
+  // A wall along row 2 with a door in it at x = 4.
+  const wall = (x: number, y: number) => y === 2 && x !== 4;
+  /** Hold up from (x, just under the wall) for a second. */
+  const pushUp = (x: number, blocked = wall) => {
+    let at = { x, y: 3 * T + feet.h + 0.5 };
+    for (let i = 0; i < 60; i++) {
+      const by = { x: 0, y: -1 };
+      const to = move(at, by, feet, T, blocked);
+      at = roundCorner(at, to, by, feet, T, blocked);
+    }
+    return at;
+  };
+
+  it("goes through a door from anywhere in front of it", () => {
+    for (let x = 4 * T; x < 5 * T; x++)
+      expect(pushUp(x + 0.5).y, `from ${x}`).toBeLessThan(2 * T);
+  });
+
+  it("never slides off what the player faces", () => {
+    for (const x of [3 * T + 8, 4 * T - 1, 5 * T + 1])
+      expect(pushUp(x).x).toBe(x);
+  });
+
+  it("does not squeeze through where something stands beside the opening", () => {
+    const at = pushUp(4 * T + 1, (x, y) => wall(x, y) || (x === 4 && y === 1));
+    expect(at.y).toBeGreaterThan(2 * T);
+  });
+
+  it("leaves a diagonal and a free walk alone", () => {
+    const to = { x: 70, y: 60 };
+    expect(
+      roundCorner({ x: 71, y: 61 }, to, { x: -1, y: -1 }, feet, T, wall),
+    ).toBe(to);
+    expect(
+      roundCorner({ x: 70, y: 61 }, to, { x: 0, y: -1 }, feet, T, wall),
+    ).toBe(to);
   });
 });

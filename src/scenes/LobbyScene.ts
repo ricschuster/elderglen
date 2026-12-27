@@ -35,6 +35,7 @@ import { START } from "../core/maps";
 import { browserKv, loadDeviceSettings, useSlot } from "./storage";
 import { STATE_KEY } from "./state";
 import { fullPanel } from "./panel";
+import { titleBackdrop } from "./title-flow";
 import { TEXT, INK, button, inset, type UiButton } from "./ui-kit";
 
 const OUR_VERSION = PROTOCOL_VERSION;
@@ -104,6 +105,7 @@ export class LobbyScene extends Phaser.Scene {
 
   create(): void {
     const t = lobbyTransport;
+    titleBackdrop(this);
     fullPanel(this);
     this.add.text(480, 62, "Play together", TEXT.title).setOrigin(0.5);
 

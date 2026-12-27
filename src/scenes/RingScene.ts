@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
 import { buyRing, RING_GOLD, RING_GOODS, ringProblem } from "../core/stew";
-import { fullPanel } from "./panel";
+import { footWords, fullPanel } from "./panel";
 import { STATE_KEY } from "./state";
 import { button, TEXT, INK } from "./ui-kit";
 
@@ -47,7 +47,7 @@ export class RingScene extends Phaser.Scene {
     button(this, 510, 380, 220, 60, "Close", () => this.close(), {
       danger: true,
     });
-    line(484, "Enter: buy   Esc: close", INK.inkSoft);
+    line(484, footWords("Enter: buy   Esc: close"), INK.inkSoft);
     this.input.keyboard?.on("keydown-ENTER", buy);
     this.input.keyboard?.on("keydown-ESC", () => this.close());
   }

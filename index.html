@@ -8,6 +8,10 @@
     />
     <title>Elderglen</title>
     <style>
+      @font-face {
+        font-family: "Jersey 10";
+        src: url("/fonts/Jersey10-Regular.ttf");
+      }
       html,
       body {
         margin: 0;
@@ -22,10 +26,142 @@
       canvas {
         display: block;
       }
+      /* The loading view (note 148): it is up before any script has loaded, and src/boot-screen.ts drives it. */
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        background: linear-gradient(#54608c, #b296a8 45%, #ffe2b0 60%, #4c7c54);
+        color: #3d211f;
+        font:
+          20px "Jersey 10",
+          monospace;
+        text-align: center;
+        transition: opacity 0.25s;
+      }
+      #boot.done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot img {
+        position: absolute;
+        image-rendering: pixelated;
+      }
+      #boot-foot {
+        position: absolute;
+        left: 50%;
+        bottom: 12%;
+        width: min(320px, 80vw);
+        transform: translateX(-50%);
+        padding: 12px 16px;
+        box-sizing: border-box;
+        background: #f7f2e1;
+        border: 4px solid #733f2b;
+      }
+      #boot-bar {
+        height: 12px;
+        margin-top: 8px;
+        background: #c4b591;
+      }
+      #boot-fill {
+        width: 0;
+        height: 100%;
+        background: #946221;
+      }
+      /* A light that runs along the bar: something moves before any script has loaded. */
+      #boot-bar {
+        position: relative;
+        overflow: hidden;
+      }
+      #boot-bar::after {
+        content: "";
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 25%;
+        background: #fff6;
+        animation: boot-run 1.4s linear infinite;
+      }
+      @keyframes boot-run {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(400%);
+        }
+      }
+      #boot button {
+        min-height: 44px;
+        margin: 10px 4px 0;
+        padding: 0 16px;
+        font: inherit;
+        color: inherit;
+        background: #decaa2;
+        border: 3px solid #733f2b;
+        cursor: pointer;
+      }
+      #boot [hidden] {
+        display: none;
+      }
     </style>
   </head>
   <body>
     <div id="game"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="boot">
+      <img id="boot-valley" src="/art/title/title-valley.png" alt="" />
+      <img id="boot-name" src="/art/title/title-name.png" alt="Elderglen" />
+      <div id="boot-foot">
+        <div id="boot-words" role="status">Loading...</div>
+        <div id="boot-bar"><div id="boot-fill"></div></div>
+        <button id="boot-retry" type="button" hidden>Try again</button>
+        <button id="boot-go" type="button" hidden>Play anyway</button>
+      </div>
+      <noscript>Elderglen needs JavaScript to run.</noscript>
+    </div>
+    <script>
+      // Kept inline: it has to work when the game's own script did not load.
+      (function () {
+        var id = function (n) {
+          return document.getElementById(n);
+        };
+        // The same sums as src/core/titleview.ts, so the title takes over without a jump.
+        function fit() {
+          // The loading view is gone once the game is up.
+          if (!id("boot")) return window.removeEventListener("resize", fit);
+          var w = window.innerWidth;
+          var h = window.innerHeight;
+          var s = Math.max(1, Math.ceil(Math.max(w / 640, h / 360) - 1e-6));
+          var v = id("boot-valley").style;
+          v.width = 640 * s + "px";
+          v.left = Math.round((w - 640 * s) / 2) + "px";
+          v.top = Math.round((h - 360 * s) / 2) + "px";
+          var z = Math.min(w / 960, h / 540);
+          z = z > 1 ? Math.floor(z) : z;
+          var n = id("boot-name").style;
+          n.width = 440 * z + "px";
+          n.left = (w - 440 * z) / 2 + "px";
+          n.top = h / 2 - 246 * z + "px";
+        }
+        fit();
+        window.addEventListener("resize", fit);
+        window.bootFailed = function (words) {
+          id("boot-words").textContent = words;
+          id("boot-bar").hidden = true;
+          id("boot-retry").hidden = false;
+        };
+        id("boot-retry").onclick = function () {
+          location.reload();
+        };
+      })();
+    </script>
+    <script
+      type="module"
+      src="/src/main.ts"
+      onerror="
+        bootFailed(
+          'The game could not be loaded. Check your connection and try again.',
+        )
+      "
+    ></script>
   </body>
 </html>

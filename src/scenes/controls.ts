@@ -2,7 +2,6 @@ import Phaser from "phaser";
 import { DEBUG_TOOLS } from "../core/debugtools";
 import {
   actionFor,
-  keyLabel,
   type Bindings,
   type Profile,
   type Settings,
@@ -25,6 +24,7 @@ export interface Intents {
   openCraft?: () => void;
   openHats?: () => void;
   openJournal?: () => void;
+  openMap?: () => void;
   endDay?: () => void;
   toggleHints?: () => void;
   openDebug?: () => void;
@@ -91,6 +91,7 @@ class DesktopControls implements Controls {
         craft: intents.openCraft,
         hats: intents.openHats,
         journal: intents.openJournal,
+        map: intents.openMap,
         endDay: intents.endDay,
         hints: intents.toggleHints,
         nextRow: intents.nextRow,
@@ -317,17 +318,4 @@ export function createControls(
   // Tap-only schemes need no pad at all.
   if (def.stick === "none" && !def.aimStick) return new TapControls();
   return new TouchControls(scene, def.tap, ignore);
-}
-
-/** The keyboard hint line for the desktop profile, from the bindings. */
-export function desktopHint(b: Bindings): string {
-  const k = (a: string) => keyLabel(b[a]!);
-  return [
-    `Move: ${k("moveUp")}${k("moveLeft")}${k("moveDown")}${k("moveRight")} or arrows`,
-    `Use: ${k("use")}   Action: ${k("action")}   Eat: ${k("eat")}   Turn furniture: ${k("rotate")}`,
-    `Skills: ${k("skills")}   Craft: ${k("craft")}   Hats: ${k("hats")}   Journal: ${k("journal")}`,
-    `Tools: 1-9   ${k("nextRow")}: row (Shift: back)`,
-    `Sleep: bed or ${k("endDay")}`,
-    `Hide hints: ${k("hints")}`,
-  ].join("\n");
 }

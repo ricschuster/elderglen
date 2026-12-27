@@ -165,7 +165,7 @@ Three sections, switched with Left and Right or a tap.
   `src/core/menupages.ts`. Animals and Special Items are hidden until they have
   something. Skills tab shows farmhouse upgrade, deepest mine floor and
   elderfruit eaten. The journal (`JournalScene`, `src/core/journal.ts`): J
-  (rebindable) and a HUD button, Quests, Projects and Mail sections, Left and
+  (rebindable) and a HUD button, Goals (note 148), Quests, Projects and Mail sections, Left and
   Right to switch, Up and Down or the wheel to scroll, and a Projects shortcut
   button on the Pack tab. Exit saves (note 52).
 - Left: the trash can as a drop target, Pack farm name and total earnings (no

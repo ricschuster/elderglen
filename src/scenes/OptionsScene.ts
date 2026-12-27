@@ -1,4 +1,6 @@
-import { SCHEMES } from "../core/controlschemes";
+import { partsFor, SCHEMES } from "../core/controlschemes";
+import { controlLines } from "../core/lessons";
+import { helpCard } from "./help-card";
 import Phaser from "phaser";
 import {
   ACTIONS,
@@ -21,6 +23,7 @@ import {
   UI_SIZE_KEY,
   WORLD_ZOOM_KEY,
   hintLine,
+  footWords,
 } from "./panel";
 import { takeEsc } from "./escape";
 import { button, type UiButton } from "./ui-kit";
@@ -73,6 +76,7 @@ export class OptionsScene extends Phaser.Scene {
   }
 
   create(): void {
+    this.card = [];
     const { message, close } = frame(this, "Options", () => this.escape());
     this.message = message;
     this.say("");
@@ -134,9 +138,11 @@ export class OptionsScene extends Phaser.Scene {
     this.menu.cursor = controls ? 0 : this.mainCursor;
     this.menu.setTitle(controls ? "Controls for this device" : "Settings");
     this.hint.setText(
-      controls
-        ? "Up and Down: move   Left and Right: choose, change or default   Enter: select   Esc: back"
-        : "Up and Down: move   Left and Right: smaller or larger   Enter: select   Esc: close",
+      footWords(
+        controls
+          ? "Up and Down: move   Left and Right: choose, change or default   Enter: select   Esc: back"
+          : "Up and Down: move   Left and Right: smaller or larger   Enter: select   Esc: close",
+      ),
     );
     this.back.setLabel(controls ? "Back" : "Close");
     if (isHosted(this)) this.back.setVisible(controls);
@@ -149,6 +155,11 @@ export class OptionsScene extends Phaser.Scene {
    * leave a key prompt or the controls page.
    */
   menuEscape(): boolean {
+    if (this.card.length > 0) {
+      takeEsc(this);
+      this.closeCard();
+      return true;
+    }
     if (!this.menuBusy() && this.page === "main") return false;
     takeEsc(this);
     this.escape();
@@ -178,6 +189,7 @@ export class OptionsScene extends Phaser.Scene {
 
   /** Esc backs out of a key prompt, then of the controls page, then closes. */
   private escape(): void {
+    if (this.card.length > 0) return this.closeCard();
     if (this.capturing || this.clash) {
       this.capturing = undefined;
       this.clash = undefined;
@@ -261,6 +273,18 @@ export class OptionsScene extends Phaser.Scene {
         })),
       },
       {
+        label: "Goal line",
+        detail: "what to try next, under the clock",
+        buttons: [true, false].map((on) => ({
+          toggle: true,
+          text: this.mark(s.goalLine === on, on ? "On" : "Off"),
+          run: () => {
+            s.goalLine = on;
+            this.refresh();
+          },
+        })),
+      },
+      {
         label: "Combat assist",
         detail: "half damage, nothing lost",
         buttons: [false, true].map((on) => ({
@@ -280,6 +304,18 @@ export class OptionsScene extends Phaser.Scene {
           text: this.mark(s.noCreatures === off, off ? "None" : "Some"),
           run: () => {
             s.noCreatures = off;
+            this.refresh();
+          },
+        })),
+      },
+      {
+        label: "Prompts",
+        detail: "what Action does, by the thing",
+        buttons: [true, false].map((on) => ({
+          toggle: true,
+          text: this.mark(s.prompts === on, on ? "On" : "Off"),
+          run: () => {
+            s.prompts = on;
             this.refresh();
           },
         })),
@@ -318,16 +354,9 @@ export class OptionsScene extends Phaser.Scene {
         })),
       },
       {
-        label: "Control hints box",
-        detail: "keyboard hints at the top left of the farm",
-        buttons: [true, false].map((on) => ({
-          toggle: true,
-          text: this.mark(s.showHints === on, on ? "On" : "Off"),
-          run: () => {
-            s.showHints = on;
-            this.refresh();
-          },
-        })),
+        label: "Control hints",
+        detail: "every control, on one card",
+        buttons: [{ text: "Show", run: () => this.showCard() }],
       },
     ];
     if (s.profile === "touch") {
@@ -376,6 +405,24 @@ export class OptionsScene extends Phaser.Scene {
       });
     }
     return rows;
+  }
+
+  /** The card of controls over this screen (note 148). */
+  private card: Phaser.GameObjects.GameObject[] = [];
+
+  private showCard(): void {
+    const s = this.settings;
+    const lines = controlLines(
+      s.profile === "touch"
+        ? { touch: true, parts: partsFor(s.touchScheme, false) }
+        : { touch: false, bindings: s.bindings },
+    );
+    this.card = helpCard(this, lines, 960, 540, () => this.closeCard());
+  }
+
+  private closeCard(): void {
+    for (const o of this.card) o.destroy();
+    this.card = [];
   }
 
   /** The Saves screen: over a running farm, or in place of this screen at the title. */

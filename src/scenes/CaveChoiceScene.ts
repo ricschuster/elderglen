@@ -6,7 +6,7 @@ import {
   MUSHROOM_DAYS,
 } from "../core/cave";
 import type { GameState } from "../core/save";
-import { frame } from "./panel";
+import { footWords, frame } from "./panel";
 import { STATE_KEY } from "./state";
 import { button, inset, TEXT, INK } from "./ui-kit";
 
@@ -55,7 +55,10 @@ export class CaveChoiceScene extends Phaser.Scene {
       .text(480, 452, "", { ...TEXT.body, color: INK.gold })
       .setOrigin(0.5);
     this.add
-      .text(480, 484, "Esc: not yet", { ...TEXT.body, color: INK.inkSoft })
+      .text(480, 484, footWords("Esc: not yet"), {
+        ...TEXT.body,
+        color: INK.inkSoft,
+      })
       .setOrigin(0.5);
   }
 

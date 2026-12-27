@@ -126,7 +126,7 @@ export type HallProgress = Record<string, string[] | Record<string, number>>;
  * The slot of a bundle a good fills: the good itself, else its artisan
  * category, so "Any jam" takes every jam.
  */
-function slotFor(def: BundleDef, base: string): BundleItem | undefined {
+export function slotFor(def: BundleDef, base: string): BundleItem | undefined {
   const own = def.items.find((i) => i.id === base);
   if (own) return own;
   const category = categoryOf(base);
@@ -140,6 +140,18 @@ function slotFor(def: BundleDef, base: string): BundleItem | undefined {
 }
 
 const qualityRank = (q: Quality) => QUALITIES.indexOf(q);
+
+/** The slot of a bundle a stack may go in, its quality counted, or undefined if the bundle has no use for it. */
+export function slotTaking(
+  def: BundleDef,
+  stackId: string,
+): BundleItem | undefined {
+  const { base, quality } = splitQuality(stackId);
+  const slot = slotFor(def, base);
+  return slot && qualityRank(quality) >= qualityRank(slot.minQuality)
+    ? slot
+    : undefined;
+}
 
 /** The village hall: rooms of bundles, handed in one item at a time. */
 export class Hall {

@@ -1,3 +1,4 @@
+import { itemWords } from "../core/itemwords";
 import { boxTiming, gains, messageKind, NewsLog } from "../core/messages";
 import { deckLift } from "../core/decklift";
 import { furnitureFrame } from "../core/furnitureart";
@@ -13,12 +14,16 @@ import {
 } from "../core/animals";
 import { DEBUG_TOOLS } from "../core/debugtools";
 import {
+  actionWords,
   resolveAction,
+  type ActionContext,
   resolveUse,
   type ActionIntent,
   type UseContext,
 } from "../core/interact";
 import { LOCAL_PLAYER } from "../core/players";
+import { currentGoal, tickGoals } from "../core/goals";
+import type { JournalSection } from "../core/journal";
 
 import Phaser from "phaser";
 
@@ -308,9 +313,13 @@ import {
   type Vec,
 } from "../core/movement";
 import { aimAt } from "../core/aim";
-import { tileScreenRect } from "../core/tipanchor";
 import { createControls, type Controls } from "./controls";
-import { DEFAULT_SCHEME, schemeById, usesTap } from "../core/controlschemes";
+import {
+  DEFAULT_SCHEME,
+  partsFor,
+  schemeById,
+  usesTap,
+} from "../core/controlschemes";
 
 import { tapStatus } from "../core/tapper";
 import {
@@ -325,7 +334,20 @@ import { ResumeGate } from "../core/records";
 import { serialize, type ResumeSpot } from "../core/save";
 import { spawnTableOf } from "../core/spawns";
 import { hallRestored } from "../core/bundles";
-import { isWeapon, weaponById } from "../core/combat";
+import { isWeapon, weaponById, asksForWeapon } from "../core/combat";
+import { itemTip } from "../core/itemtip";
+import { serviceThere } from "../core/presence";
+import { keeperBehind, talksAcross } from "../core/counters";
+import {
+  controlLines,
+  learn,
+  LESSON_GAP_MS,
+  lessonLine,
+  nextLesson,
+  WALKED_PX,
+  type HelpDevice,
+  type LessonId,
+} from "../core/lessons";
 import {} from "../core/creatures";
 
 import { jobDone, statusText } from "../core/machines";
@@ -383,7 +405,7 @@ import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { greenhouseHolds } from "../core/greenhouse";
 import { isHouseMap } from "../core/house";
 import { SELECTED_KEY, STATE_KEY } from "./state";
-import { placedChestTip } from "../core/itemtip";
+import { initReading } from "./farm-prompt";
 import {
   iconKey,
   lightStillKey,
@@ -398,9 +420,17 @@ import {
   type PetActor,
   maybeStartArrival,
   petAction,
+  petFaced,
+  petTile,
   syncPet,
 } from "./farm-pet";
-import { animalAction, syncAnimals, type AnimalHerd } from "./farm-animals";
+import {
+  animalAction,
+  animalFaced,
+  animalTiles,
+  syncAnimals,
+  type AnimalHerd,
+} from "./farm-animals";
 import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
 import { GroundDrops } from "./drops";
 import { Hud } from "./hud";
@@ -488,6 +518,7 @@ import { updateLoops, type Looper } from "./machine-loops";
 import { drawTracker } from "./farm-tracker";
 import {
   tileAtPointer,
+  tapMeant,
   planAt,
   cancelTap,
   initTapInput,
@@ -542,6 +573,9 @@ import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
 import { COLOR, INK, TEXT } from "./ui-kit";
 
+/** How near a village door its name shows, in tiles. */
+const DOOR_NEAR = 4;
+
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
 
@@ -550,6 +584,9 @@ const LOW_TAG = 18;
 
 /** While Use is held with the axe or pickaxe, swing again this often, in milliseconds. */
 const REPEAT_MS = 400;
+
+/** How often the goals are looked at (note 148). */
+const GOAL_EVERY_MS = 500;
 
 /** Wheel movement that makes one slot step: one notch of a mouse wheel. */
 const WHEEL_STEP = 100;
@@ -641,6 +678,8 @@ export class FarmScene extends Phaser.Scene {
   private labelView = "";
   private hatTint = { id: "", color: 0 };
   labelTags: {
+    /** Whether anything is there now; a tag over empty ground stays off (note 148). */
+    there?: () => boolean;
     o: Phaser.GameObjects.Text;
     x: number;
     y: number;
@@ -650,6 +689,10 @@ export class FarmScene extends Phaser.Scene {
     mode: TagMode;
     /** How near, when not as near as an exit. */
     near?: number;
+    /** A counter's or board's tag, not a way out. */
+    service: boolean;
+    /** Someone stands where the tag would cover them: it makes way (`placeVillagerTags`). */
+    yields?: boolean;
   }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
   sprites: Phaser.GameObjects.Image[] = [];
@@ -1259,10 +1302,12 @@ export class FarmScene extends Phaser.Scene {
       () => this.openMenu("crafting"),
       () => this.open("hats"),
       () => this.openJournal(),
+      () => this.openJournal("goals"),
       () => this.select(stepRow(this.state, this.selected, 1)),
       () => this.open("debug"),
       () => this.rotateHeld(),
       settings,
+      (o) => this.cameras.main.ignore(o),
     );
     // Esc opens the menu (fixed key, note 45).
     this.events.on("resume", () => {
@@ -1270,7 +1315,9 @@ export class FarmScene extends Phaser.Scene {
       this.campScreenOpen = false; // never stale: closed unless its screen is up
       if (this.chestLid?.open) setChestLid(this, this.chestLid.key, false);
     });
-    this.input.keyboard?.on("keydown-ESC", () => this.openMenu("pack"));
+    this.input.keyboard?.on("keydown-ESC", () =>
+      this.hud.cardOpen ? this.hud.closeCard() : this.openMenu("pack"),
+    );
     this.controls = createControls(
       this,
       settings,
@@ -1284,12 +1331,9 @@ export class FarmScene extends Phaser.Scene {
         openMenu: () => this.openMenu("pack"),
         openHats: () => this.open("hats"),
         openJournal: () => this.openJournal(),
-        endDay: () => this.endDay(),
-        toggleHints: () => {
-          settings.showHints = !settings.showHints;
-          this.hud.setHintsShown(settings.showHints);
-          saveSettings(browserSettingsStore, settings);
-        },
+        openMap: () => this.openMenu("map"),
+        endDay: () => this.askSleep(),
+        toggleHints: () => this.hud.toggleCard(controlLines(this.helpDevice())),
         openDebug: () => this.open("debug"),
         nextRow: () => this.select(stepRow(this.state, this.selected, 1)),
         prevRow: () => this.select(stepRow(this.state, this.selected, -1)),
@@ -1358,7 +1402,12 @@ export class FarmScene extends Phaser.Scene {
       ): void => {
         if (!mine(p, over)) return;
         this.turnToAim();
-        if (p.rightButtonDown()) this.action();
+        if (this.outOfReach(p)) return;
+        const meant = this.meantBeside(p);
+        if (p.rightButtonDown()) this.action(meant);
+        // No tool works a door, a shelf or a sign, so a left click there is Action too (note 148).
+        else if (p.leftButtonDown() && meant && this.isFixture(meant))
+          this.action(meant);
         else if (p.leftButtonDown()) {
           this.mouseHeld = true;
           this.dragTile = this.aimTile();
@@ -1409,7 +1458,7 @@ export class FarmScene extends Phaser.Scene {
     )
       initTapDuration(this);
 
-    this.initWorldTips();
+    this.reading = initReading(this);
 
     this.cameras.main.fadeIn(FADE_MS);
     // The villager at the door asks about the cave, once a morning.
@@ -1597,7 +1646,10 @@ export class FarmScene extends Phaser.Scene {
     this.clampLabels();
     this.fadeLabels(delta);
     drawTracker(this);
+    this.reading(time);
     this.tickNews(delta);
+    this.tickGoal(delta);
+    this.tickLessons(delta);
     this.flushBox();
     // Desktop: the toolbar goes to the top while the player is low on the screen (note 102).
     const cam = this.cameras.main;
@@ -1771,7 +1823,7 @@ export class FarmScene extends Phaser.Scene {
       if (this.ladderArmed) return this.descend();
     } else this.ladderArmed = true;
     // Walking onto an open-land exit, or out of a building, takes it. Doors into buildings need opening (click or Action).
-    const found = this.map.exitAt(here.x, here.y);
+    const found = this.map.exitUnder(here.x, here.y);
     const onExit = found && this.isWalkThrough(found) ? found : undefined;
     this.walkIntoPlaceHere(here);
     if (!onExit) this.exitArmed = true;
@@ -1990,6 +2042,24 @@ export class FarmScene extends Phaser.Scene {
     return storeOf(this.state, this.map.indoors);
   }
 
+  /** True where the state's plants stand: outdoors on the farm or an area map, or in the greenhouse. A room has none. */
+  get growsHere(): boolean {
+    return this.map.indoors || this.outdoorWorld;
+  }
+
+  /**
+   * True when a tree, fruit tree or tea bush stands on this tile of this map. Rooms share tile numbers with the
+   * farm, so asking the state alone finds the farm's trees at a shop counter.
+   */
+  treeAt(x: number, y: number): boolean {
+    return (
+      this.growsHere &&
+      ((!this.map.indoors && !!this.state.trees.at(x, y)) ||
+        !!this.store.fruitTrees.at(x, y) ||
+        !!this.store.teaBushes.at(x, y))
+    );
+  }
+
   /** True on a map with the farm's soil: its trees, weeds, forage and machines live here. The greenhouse has its own soil. */
   get outdoorSoil(): boolean {
     return outdoorSoil(this.map);
@@ -2003,59 +2073,6 @@ export class FarmScene extends Phaser.Scene {
   /** True outdoors on the farm or an area map: the map whose trees, rocks and forage are the state's. */
   get outdoorWorld(): boolean {
     return outdoorWorld(this.map, this.mapId);
-  }
-
-  /**
-   * The tip over a placed chest: a mouse hover on desktop, a held finger on
-   * touch (about half a second, no travel). Shown in the HUD's tooltip.
-   */
-  private initWorldTips(): void {
-    // Only hide a tip this code showed: the HUD's slot tooltips are its own.
-    let shown = false;
-    const hideOwn = (): void => {
-      if (!shown) return;
-      shown = false;
-      this.hud.hideTip();
-    };
-    const tipAt = (p: Phaser.Input.Pointer): void => {
-      if (this.hud.covers(p.x, p.y) || this.leaving) return hideOwn();
-      const t = tileAtPointer(this, p);
-      const chest = this.state.chests.get(this.mapId, t.x, t.y);
-      if (chest) {
-        const cam = this.cameras.main;
-        shown = true;
-        this.hud.showTipOver(
-          placedChestTip(chest),
-          tileScreenRect(t.x, t.y, this.map.tileSize, cam.worldView, cam.zoom),
-        );
-      } else hideOwn();
-    };
-    let timer: Phaser.Time.TimerEvent | undefined;
-    let from = { x: 0, y: 0 };
-    const stop = (): void => {
-      timer?.remove();
-      timer = undefined;
-      hideOwn();
-    };
-    const onMove = (p: Phaser.Input.Pointer): void => {
-      if (!p.wasTouch) return tipAt(p);
-      if (Math.hypot(p.x - from.x, p.y - from.y) > 12) stop();
-    };
-    const onDown = (p: Phaser.Input.Pointer): void => {
-      if (!p.wasTouch) return;
-      from = { x: p.x, y: p.y };
-      timer?.remove();
-      timer = this.time.delayedCall(450, () => tipAt(p));
-    };
-    this.input.on("pointermove", onMove);
-    this.input.on("pointerdown", onDown);
-    this.input.on("pointerup", stop);
-    this.events.once("shutdown", () => {
-      timer?.remove();
-      this.input.off("pointermove", onMove);
-      this.input.off("pointerdown", onDown);
-      this.input.off("pointerup", stop);
-    });
   }
 
   slingHeld(): boolean {
@@ -2097,12 +2114,15 @@ export class FarmScene extends Phaser.Scene {
     this.gateDoors?.update(delta, me, (g) => this.gateShut(g.x, g.y), others);
   }
 
+  /** The tips and the action prompt, run each frame (`farm-prompt.ts`). */
+  private reading!: (now: number) => void;
+
   /** The villager Action last talked to, to settle a tie between two people beside the faced tile. */
   lastTalkedId: string | undefined;
 
-  /** Talk to a villager, or give them the held item (#599, note 61). Returns false if nobody is on or beside the faced tile. */
-  private meetVillager(tile: Vec): boolean {
-    const who = talkTarget(
+  /** The villager on, or beside, the faced tile. Changes nothing. */
+  private villagerFaced(tile: Vec) {
+    return talkTarget(
       this.villagers,
       tile,
       tileOf(this.pos, PLAYER, this.map.tileSize),
@@ -2110,6 +2130,11 @@ export class FarmScene extends Phaser.Scene {
       // A service on the faced tile wins over someone standing beside it.
       !!this.map.serviceAt(tile.x, tile.y),
     );
+  }
+
+  /** Talk to a villager, or give them the held item (#599, note 61). Returns false if nobody is on or beside the faced tile. */
+  private meetVillager(tile: Vec): boolean {
+    const who = this.villagerFaced(tile);
     if (!who) return false;
     this.lastTalkedId = who.id;
     this.walkers.hold(who.id, this.time.now);
@@ -2168,6 +2193,16 @@ export class FarmScene extends Phaser.Scene {
         ? undefined
         : stewTalk(this.state, who.id, heldItem);
     if (stew !== undefined) heldItem = undefined;
+    // Asked again before the first weapon is taken, Maren shows what she lends out (note 148).
+    if (
+      !heldItem &&
+      stew === undefined &&
+      asksForWeapon(this.state, this.mapId, who.id)
+    ) {
+      this.message = "";
+      this.open("trainer");
+      return true;
+    }
     // A song or a tale comes in place of the day's line, never of a gift (note 144).
     const piece =
       this.net || heldItem || stew !== undefined
@@ -2263,6 +2298,107 @@ export class FarmScene extends Phaser.Scene {
     this.hud.showNews(this.news);
   }
 
+  /** Until the goals are looked at again, and the words of the current one (note 148). */
+  private goalWait = 0;
+  private goalWords = "";
+  private goalLineOn = true;
+
+  /** Twice a second: tick off the goals that are met, and find the next one for the goal line. */
+  private tickGoal(delta: number): void {
+    if (isGuest()) return this.hud.showGoal("", false, delta);
+    this.goalWait -= delta;
+    if (this.goalWait <= 0) {
+      this.goalWait = GOAL_EVERY_MS;
+      this.goalLineOn = loadDeviceSettings().goalLine;
+      const met = tickGoals(this.state);
+      if (this.goalLineOn) for (const d of met) this.hud.goalMet(d.title);
+      this.goalWords = currentGoal(this.state)?.line ?? "";
+    }
+    const busy =
+      this.leaving ||
+      this.marching ||
+      this.lying ||
+      this.petScene ||
+      this.hunt ||
+      this.ice;
+    this.hud.showGoal(
+      this.goalWords,
+      this.goalLineOn && !busy && !isFestivalMap(this.mapId),
+      delta,
+    );
+  }
+
+  /** The lesson on screen, how long since the last one was learned, and how far the farmer has walked. */
+  private lessonShown: LessonId | undefined;
+  private lessonQuiet = 0;
+  private lessonCount = -1;
+  private walked = 0;
+  private walkedFrom: Vec | undefined;
+
+  /** How this device is played now, for the help lines. */
+  private helpDevice(): HelpDevice {
+    const s = loadDeviceSettings();
+    if (this.controls.profile !== "touch")
+      return { touch: false, bindings: s.bindings };
+    const held = heldAt(this.state, this.selected);
+    const weapon = held.kind === "item" && isWeapon(held.id);
+    return { touch: true, parts: partsFor(this.scheme, weapon) };
+  }
+
+  /** The first lessons (note 148): one short line at a time, on a new farm. */
+  private tickLessons(delta: number): void {
+    const g = this.state;
+    const busy =
+      isGuest() ||
+      !g.lessons ||
+      g.story.arrival ||
+      this.leaving ||
+      this.marching ||
+      this.lying ||
+      this.petScene ||
+      this.hunt ||
+      this.ice;
+    if (busy || !g.lessons) {
+      this.walkedFrom = undefined;
+      return this.hud.showLesson("");
+    }
+    // Walking is learned by walking; a jump across the map is not a step.
+    const from = this.walkedFrom;
+    if (from) {
+      const step = Math.hypot(this.pos.x - from.x, this.pos.y - from.y);
+      if (step < this.map.tileSize) this.walked += step;
+      if (this.walked >= WALKED_PX) learn(g, "walk");
+    }
+    this.walkedFrom = { x: this.pos.x, y: this.pos.y };
+    if (g.lessons.length !== this.lessonCount) {
+      this.lessonCount = g.lessons.length;
+      this.lessonQuiet = 0;
+      this.lessonShown = undefined;
+    }
+    this.lessonQuiet += delta;
+    const held = heldAt(g, this.selected);
+    // A lesson on screen stays until it is learned, or stops being useful.
+    this.lessonShown =
+      this.lessonQuiet < LESSON_GAP_MS
+        ? undefined
+        : nextLesson(g.lessons, {
+            tool: held.kind === "tool",
+            thing:
+              !g.lessons.includes("act") && this.actionPrompt() !== undefined,
+          });
+    this.hud.showLesson(
+      this.lessonShown
+        ? lessonLine(
+            this.lessonShown,
+            this.helpDevice(),
+            held.kind === "tool"
+              ? itemTip(`tool:${held.tool}`).name.toLowerCase()
+              : undefined,
+          )
+        : "",
+    );
+  }
+
   /** Open the dialogue box with any speaker: a name, and a portrait where one exists (the pet has none). */
   speakLine(
     name: string,
@@ -2296,6 +2432,103 @@ export class FarmScene extends Phaser.Scene {
     ).facing;
   }
 
+  /**
+   * A click on a plant too far away says so (note 148). Without this the tool worked the faced tile instead, and a
+   * new player who watered a bed from one spot left its far row dry without knowing.
+   */
+  private outOfReach(p: Phaser.Input.Pointer): boolean {
+    const at = tileAtPointer(this, p);
+    const aim = this.aimTile();
+    if (at.x === aim.x && at.y === aim.y) return false;
+    const meant = this.meantAt(p);
+    if (
+      meant &&
+      (p.rightButtonDown() || this.isFixture(meant)) &&
+      !this.meantBeside(p)
+    ) {
+      this.message = "Too far to reach. Step closer.";
+      this.render();
+      return true;
+    }
+    if (p.leftButtonDown() && !this.heldSoilTool()) return false;
+    if (!this.map.indoors && !this.map.hasSoil) return false;
+    if (!this.store.soil.plotAt(at.x, at.y)?.crop) return false;
+    this.message = "Too far to reach. Step closer.";
+    this.render();
+    return true;
+  }
+
+  /**
+   * A right click on a door, a shelf, a sign or a person: the tile it means, tall pictures and name tags counted as
+   * for a finger (`tapMeant`). Undefined where the click means nothing of the kind.
+   */
+  private meantAt(p: Phaser.Input.Pointer): Vec | undefined {
+    const at = tapMeant(this, p, tileAtPointer(this, p));
+    const exit = this.map.exitAt(at.x, at.y);
+    return this.map.serviceAt(at.x, at.y) ||
+      presentAt(this.villagers, at.x, at.y) ||
+      (exit && !this.isWalkThrough(exit) && !unbuiltDoor(this.state, exit))
+      ? at
+      : undefined;
+  }
+
+  /** True for a door, a shelf, a sign or a counter: a thing that stands there, not a person. */
+  private isFixture(at: Vec): boolean {
+    return !!(this.map.serviceAt(at.x, at.y) ?? this.map.exitAt(at.x, at.y));
+  }
+
+  /** True when the player is near enough to a tile to work what stands on it. */
+  private inReach(at: Vec): boolean {
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    const across = Math.abs(at.x - here.x);
+    const down = here.y - at.y;
+    // A hall scroll hangs over its tile, so a head beside it has its feet up to three tiles under (note 148).
+    return this.map.serviceAt(at.x, at.y)?.kind === "hall"
+      ? across <= 2 && down >= -1 && down <= 3
+      : across <= 1 && Math.abs(down) <= 1;
+  }
+
+  /** What a click means, when it is within the player's reach. */
+  private meantBeside(p: Phaser.Input.Pointer): Vec | undefined {
+    const at = this.meantAt(p);
+    return at && this.inReach(at) ? at : undefined;
+  }
+
+  /**
+   * The two tiles beside the faced one. A new player seldom lines up with a door or a sign to the tile, so a door or
+   * a service there answers when the faced tile has nothing (note 148).
+   */
+  private sideTiles(): Vec[] {
+    if (this.mouseAim) return [];
+    const { x, y } = this.aimTile();
+    const across = this.facing === "up" || this.facing === "down";
+    return across
+      ? [
+          { x: x - 1, y },
+          { x: x + 1, y },
+        ]
+      : [
+          { x, y: y - 1 },
+          { x, y: y + 1 },
+        ];
+  }
+
+  /** A shut door just beside the faced tile. */
+  private sideDoor(): Exit | undefined {
+    for (const t of this.sideTiles()) {
+      const e = this.map.exitAt(t.x, t.y);
+      if (e && !this.isWalkThrough(e) && !unbuiltDoor(this.state, e)) return e;
+    }
+    return undefined;
+  }
+
+  /** The end the day key asks first, as the bed does: one stray press must not cost a day (note 148). */
+  private askSleep(): void {
+    if (this.leaving || this.marching || this.lying || this.inBed) return;
+    if (this.scene.isPaused()) return;
+    this.open("bed");
+  }
+
   /** A key press or a step hands the aim back to the faced tile. */
   keyAim(): void {
     this.mouseAim = false;
@@ -2306,7 +2539,7 @@ export class FarmScene extends Phaser.Scene {
    * mouse mode the tile under the cursor (note 46). The pointer is read each
    * call, so the aim follows the camera as the farmer walks.
    */
-  private aimTile(): { x: number; y: number } {
+  aimTile(): { x: number; y: number } {
     const ts = this.map.tileSize;
     if (!this.mouseAim) return facingTile(this.pos, PLAYER, this.facing, ts);
     const p = this.input.activePointer;
@@ -2354,11 +2587,7 @@ export class FarmScene extends Phaser.Scene {
     const axe =
       held.kind === "tool" &&
       held.tool === "axe" &&
-      !!(
-        (!this.map.indoors && this.state.trees.at(front.x, front.y)) ||
-        this.store.fruitTrees.at(front.x, front.y) ||
-        this.store.teaBushes.at(front.x, front.y)
-      );
+      this.treeAt(front.x, front.y);
     const pick =
       held.kind === "tool" &&
       held.tool === "pickaxe" &&
@@ -2827,6 +3056,7 @@ export class FarmScene extends Phaser.Scene {
 
   select(index: number): void {
     if (index < 0 || index >= toolbarSize(this.state)) return;
+    if (index !== this.selected) learn(this.state, "choose");
     this.selected = index;
     this.heldRot = 0;
     this.registry.set(SELECTED_KEY, index);
@@ -2949,6 +3179,7 @@ export class FarmScene extends Phaser.Scene {
           this.state,
           this.mapId,
           this.registry.get(STORY_VISIT) === true,
+          this.atSceneStart(),
         );
     // A story scene goes before a song or a tale that starts by itself (note 144).
     if (!s) {
@@ -2962,6 +3193,23 @@ export class FarmScene extends Phaser.Scene {
     this.registry.set(STORY_VISIT, true);
     this.open("heart-event", { id: s.id });
     return true;
+  }
+
+  /** Stand where a guide's scene left the player, if nothing of theirs is on the tile. */
+  standAt(t: { x: number; y: number }, facing: Facing): void {
+    if (this.tileBlockedNoHorse(t.x, t.y)) return;
+    const ts = this.map.tileSize;
+    this.pos = { x: (t.x + 0.5) * ts, y: (t.y + 1) * ts - 2 };
+    this.facing = facing;
+    this.render();
+  }
+
+  /** By the door a guide's scene begins at, so nobody is carried across the map (note 148). */
+  private atSceneStart(): boolean {
+    const door = this.map.entry(isFarmMap(this.mapId) ? "from_house" : "door");
+    if (!door) return false;
+    const at = tileOf(this.pos, PLAYER, this.map.tileSize);
+    return Math.max(Math.abs(at.x - door.x), Math.abs(at.y - door.y)) <= 2;
   }
 
   private ring: Phaser.GameObjects.Image | undefined;
@@ -3029,14 +3277,16 @@ export class FarmScene extends Phaser.Scene {
     // A menu that closes on Esc or E resumes the farm in the same key event:
     // do not open it again.
     if (performance.now() - this.resumedAt < 250) return;
+    learn(this.state, "menu");
     this.open("menu", { tab });
   }
 
   /** The journal window (note 49), on J or its HUD button. */
-  private openJournal(): void {
+  private openJournal(section?: JournalSection): void {
     if (this.leaving || this.marching || this.lying) return;
     if (performance.now() - this.resumedAt < 250) return;
-    this.open("journal");
+    learn(this.state, "journal");
+    this.open("journal", section && { section });
   }
 
   /** The host's socket closed: close any screen over the farm and go to the Title with a note. */
@@ -3476,6 +3726,8 @@ export class FarmScene extends Phaser.Scene {
   /** Use the held tool on the tile the player faces. Services are Action's. */
   use(): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
+    if (heldAt(this.state, this.selected).kind === "tool")
+      learn(this.state, "use");
     if (this.useDoor()) return;
     if (isGuest()) return this.guestUse();
     if (this.state.animals.mounted) {
@@ -3663,9 +3915,11 @@ export class FarmScene extends Phaser.Scene {
    * pick or harvest, else eat the held food. A tile with nothing on it, and
    * nothing edible held, does nothing and says nothing.
    */
-  action(): void {
+  action(on?: Vec): void {
     if (this.leaving || this.marching || this.lying) return;
-    if (this.useDoor()) return;
+    if (this.actionPrompt()) learn(this.state, "act");
+    if (this.useDoor(on && this.map.exitAt(on.x, on.y)) || this.useDoor())
+      return;
     if (this.getOutOfBed()) return;
     // Action on a bed tile asks the same question as walking onto it (note 134).
     if (this.onBedHere()) return this.open("bed");
@@ -3676,6 +3930,7 @@ export class FarmScene extends Phaser.Scene {
       if (this.guestSharedScreen(at)) return;
       if (animalAction(this, at)) return;
       if (kind && guestMayOpen(kind)) return this.open(kind);
+      if (this.bedFaced(at)) return this.askOnBed(at);
       // A campfire or brazier is lit or put out by the host for them: the same Action rule (note 129).
       const fire = kind
         ? undefined
@@ -3762,36 +4017,193 @@ export class FarmScene extends Phaser.Scene {
         this.net.sendIntent({ kind: "harvest", x: at.x, y: at.y });
       return;
     }
-    if (this.state.animals.mounted) return this.getOff();
-    const front = this.aimTile();
+    if (on) return this.actionChoice(on).run();
+    const choice = this.actionChoice();
+    if (choice.words) return choice.run();
+    const door = this.sideDoor();
+    if (door && this.useDoor(door)) return;
+    (this.sideChoice() ?? choice).run();
+  }
+
+  /** What a service beside the faced tile offers. */
+  /** True when Action on a tile would take a machine or a sprinkler up. */
+  liftsAt(at: Vec): boolean {
+    return !!this.actionChoice(at).words?.startsWith("Pick up the ");
+  }
+
+  private sideChoice(): ReturnType<FarmScene["actionChoice"]> | undefined {
+    for (const t of this.sideTiles()) {
+      if (!this.map.serviceAt(t.x, t.y)) continue;
+      const side = this.actionChoice(t);
+      if (side.words) return { at: t, ...side };
+    }
+    const scroll = this.map.services.find(
+      (s) => s.kind === "hall" && this.inReach(s),
+    );
+    if (scroll) {
+      const at = { x: scroll.x, y: scroll.y };
+      const side = this.actionChoice(at);
+      if (side.words) return { at, ...side };
+    }
+    return undefined;
+  }
+
+  /** True when the tile is a bed's: Action there is for sleeping, and the axe or pickaxe takes the bed up. */
+  private bedFaced(t: Vec): boolean {
+    return (
+      isHouseMap(this.mapId) && bedPromptAt(this.state, this.mapId, t.x, t.y)
+    );
+  }
+
+  /** Get onto a bed and be asked: the night reads the bed slept in from the tile under the feet. */
+  private askOnBed(t: Vec): void {
+    this.placeAt(t.x, t.y);
+    this.onBed = true;
+    this.open("bed");
+  }
+
+  /**
+   * What the Action button does right now, outside a guest's game: the words for
+   * the prompt (note 148) and the rule itself. `action` runs it and the prompt
+   * reads it, so the two cannot disagree. Finding it changes nothing.
+   */
+  private actionChoice(front: Vec = this.aimTile()): {
+    words?: string;
+    at?: Vec;
+    run: () => void;
+  } {
+    const choice = (words: string | undefined, run: () => void, at?: Vec) => ({
+      ...(words ? { words } : {}),
+      ...(at ? { at } : {}),
+      run,
+    });
+    if (this.state.animals.mounted)
+      return choice("Get off", () => this.getOff());
     const spot = this.horseSpot();
-    if (spot && spot.x === front.x && spot.y === front.y) return this.getOn();
-    if (this.meetVillager(front)) return;
-    if (petAction(this, front)) return;
-    if (animalAction(this, front)) return;
+    if (spot && spot.x === front.x && spot.y === front.y)
+      return choice("Ride the horse", () => this.getOn());
+    const counter = this.map.serviceAt(front.x, front.y);
+    const keeper =
+      counter && talksAcross(counter.kind)
+        ? keeperBehind(this.villagers, front, this.facing)
+        : undefined;
+    // Across a counter the keeper answers (note 148); their own tile is what is faced.
+    const faced = keeper ? { x: keeper.x, y: keeper.y } : front;
+    const who = keeper ?? this.villagerFaced(front);
+    if (who)
+      return choice(
+        this.villagerWords(who.id),
+        () => {
+          this.meetVillager(faced);
+        },
+        { x: who.x, y: who.y },
+      );
+    if (petFaced(this, front))
+      return choice(
+        `Pet ${this.state.pet.name}`,
+        () => {
+          petAction(this, front);
+        },
+        petTile(this),
+      );
+    const animal = animalFaced(this, front);
+    if (animal)
+      return choice(
+        `Pet ${animal.name}`,
+        () => {
+          animalAction(this, front);
+        },
+        animalTiles(this).find((t) => t.id === animal.id),
+      );
     // A guest's mailbox is theirs: the host reads only the farm's own (note 110).
     const post = this.map.serviceAt(front.x, front.y);
-    if (post?.kind === "mailbox" && cabinOwnerOfId(post.id) !== undefined) {
-      this.tell(this.mailboxLine(post.id));
-      return this.render();
-    }
-    if (onLaunchLine(this, front)) return launchLanternAt(this);
-    const flags = this.state.flags?.length ?? 0;
-    const intent = resolveAction(
-      this.state,
-      LOCAL_PLAYER,
-      {
-        ...this.useContext(),
-        ladderAt: (x, y) => {
-          const ladder = this.floorState?.ladder;
-          return !!ladder && ladder.x === x && ladder.y === y;
-        },
+    if (post?.kind === "mailbox" && cabinOwnerOfId(post.id) !== undefined)
+      return choice("Look at the mailbox", () => {
+        this.tell(this.mailboxLine(post.id));
+        this.render();
+      });
+    if (onLaunchLine(this, front))
+      return choice("Launch a lantern", () => launchLanternAt(this));
+    if (this.bedFaced(front))
+      return choice("Go to bed", () => this.askOnBed(front), front);
+    const ctx: ActionContext = {
+      ...this.useContext(),
+      ladderAt: (x, y) => {
+        const ladder = this.floorState?.ladder;
+        return !!ladder && ladder.x === x && ladder.y === y;
       },
-      heldAt(this.state, this.selected),
-      front,
+    };
+    const held = heldAt(this.state, this.selected);
+    return choice(
+      actionWords(this.state, LOCAL_PLAYER, ctx, held, front),
+      () => {
+        const flags = this.state.flags?.length ?? 0;
+        const intent = resolveAction(
+          this.state,
+          LOCAL_PLAYER,
+          ctx,
+          held,
+          front,
+        );
+        this.applyAction(intent, front);
+        if ((this.state.flags?.length ?? 0) > flags) this.wakeWaiting();
+      },
     );
-    this.applyAction(intent, front);
-    if ((this.state.flags?.length ?? 0) > flags) this.wakeWaiting();
+  }
+
+  /** "Talk to Hattie", or "Give parsnip to Hattie" when the held thing would be handed over. */
+  private villagerWords(id: string): string {
+    const name = shownNameOf(id) ?? "them";
+    const held = heldAt(this.state, this.selected);
+    const gives =
+      held.kind === "item" &&
+      this.state.friendship.met(id) &&
+      this.state.friendship.canGift(id, this.state.day.clock.day);
+    return gives ? `Give ${itemWords(held.id)} to ${name}` : `Talk to ${name}`;
+  }
+
+  /**
+   * The words for the prompt over the thing the player stands at, and the tile it
+   * stands on. Undefined while nothing is to be said: a scene is on, the player
+   * lies or walks out, or a guest (whose Action has its own, smaller rules).
+   */
+  actionPrompt(): { words: string; tile: Vec; person?: boolean } | undefined {
+    if (
+      this.leaving ||
+      this.marching ||
+      this.petScene ||
+      this.lying ||
+      this.sitting ||
+      this.hunt ||
+      this.ice ||
+      isGuest()
+    )
+      return undefined;
+    const tile = this.aimTile();
+    const exit = this.exitAtAim();
+    if (exit) {
+      // An open way out is walked through; only a door wants the button.
+      // The door's name tag hangs over it, so the prompt goes above that, as over a person.
+      return this.isWalkThrough(exit)
+        ? undefined
+        : { words: "Go in", tile, person: true };
+    }
+    if (this.inBed && this.net) return { words: "Get up", tile };
+    if (this.onBedHere()) return { words: "Go to bed", tile: this.hereTile() };
+    let { words, at } = this.actionChoice();
+    if (!words) {
+      const door = this.sideDoor();
+      if (door) {
+        const x = Math.max(door.x, Math.min(door.x + door.w - 1, tile.x));
+        const y = Math.max(door.y, Math.min(door.y + door.h - 1, tile.y));
+        return { words: "Go in", tile: { x, y }, person: true };
+      }
+      ({ words, at } = this.sideChoice() ?? {});
+    }
+    if (!words) return undefined;
+    const spot = at ?? tile;
+    const person = !!presentAt(this.villagers, spot.x, spot.y);
+    return { words, tile: spot, ...(person ? { person } : {}) };
   }
 
   /** Show what the Action rule decided: sounds, lines, screens and the scene-owned follow-ups. */
@@ -3973,7 +4385,9 @@ export class FarmScene extends Phaser.Scene {
             ? caskStatus(this.state, front.x, front.y, this.mapId)
             : result.reason === "tap busy"
               ? tapStatus(this.state, front.x, front.y)
-              : reasonText(result.reason);
+              : result.reason === "cannot place here" && isHouseMap(this.mapId)
+                ? "It does not fit there."
+                : reasonText(result.reason);
       if (messageKind({ refusal: result.reason }) === "box") this.tell(why);
       else this.message = why;
     } else if (result.note) {
@@ -4005,7 +4419,7 @@ export class FarmScene extends Phaser.Scene {
     const id = held.kind === "item" ? held.id : "";
     if (result.ok)
       this.news.post(
-        (this.lastLine = `${drinking ? "Drank" : "Ate"} ${itemById(id)?.name.toLowerCase()}.`),
+        (this.lastLine = `${drinking ? "Drank" : "Ate"} ${itemWords(id)}.`),
         id,
       );
     else this.message = reasonText(result.reason);
@@ -4366,6 +4780,7 @@ export class FarmScene extends Phaser.Scene {
       drawn: boolean;
       /** A door on a lot drawn as a building picture: the tag hides on any map. */
       pictured?: boolean;
+      there?: () => boolean;
     })[] = [];
     for (const e of this.map.exits) {
       // The coop and barn doors have nothing behind them until built.
@@ -4390,9 +4805,13 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit,
         edge,
+        // Far enough to read the hall's name from the foot of its steps.
+        ...(nearAll && !edge ? { near: DOOR_NEAR } : {}),
         drawn: drawnHere("exit", e.id) || this.cabinDrawn(e.id),
+        // In the village a door says whose it is once the player is near: a newcomer took the library for the hall
+        // (note 148). On the farm the player knows the buildings.
         pictured:
-          pictureLotAt(this.mapId, e.x, e.y + e.h - 1) ||
+          (!nearAll && pictureLotAt(this.mapId, e.x, e.y + e.h - 1)) ||
           // The hall's door case is its own sign, and the tag would cover its words.
           (this.mapId === HALL_ART_MAP && e.id === "door"),
       });
@@ -4413,6 +4832,7 @@ export class FarmScene extends Phaser.Scene {
         rect,
         exit: isWayService(s.kind),
         near: SERVICE_NEAR,
+        there: () => serviceThere(this.state, s.kind, s.id),
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
@@ -4454,7 +4874,9 @@ export class FarmScene extends Phaser.Scene {
         })
         .setOrigin(0.5, 1)
         .setDepth(900)
-        .setAlpha(mode === "always" ? 1 : 0)
+        .setAlpha(
+          mode === "always" && group.some((g) => g.there?.() ?? true) ? 1 : 0,
+        )
         .setVisible(!this.covered());
       this.labelTags.push({
         o: label,
@@ -4463,6 +4885,8 @@ export class FarmScene extends Phaser.Scene {
         rect: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 },
         mode,
         near: nearAll ? group[0]!.near : undefined,
+        service: group.every((g) => !g.exit && g.near !== undefined),
+        there: () => group.some((g) => g.there?.() ?? true),
       });
       return label;
     });
@@ -4504,10 +4928,22 @@ export class FarmScene extends Phaser.Scene {
     const ts = this.map.tileSize;
     const feet = { x: this.pos.x / ts, y: this.pos.y / ts };
     for (const t of this.labelTags) {
-      if (t.mode === "always") continue;
-      const want = tagWanted(t.mode, tileGap(feet, t.rect), t.near);
+      const want =
+        !t.yields &&
+        (t.there?.() ?? true) &&
+        (t.mode === "always" ||
+          tagWanted(t.mode, tileGap(feet, t.rect), t.near));
       const a = fadeAlpha(t.o.alpha, want, deltaMs);
-      if (a !== t.o.alpha) t.o.setAlpha(a);
+      // A tag over the player goes faint, so nobody loses themselves under a name (note 148).
+      const box = want ? t.o.getBounds() : undefined;
+      const over =
+        !!box &&
+        box.left < this.pos.x + ts / 2 &&
+        box.right > this.pos.x - ts / 2 &&
+        box.top < this.pos.y - ts / 4 &&
+        box.bottom > this.pos.y - ts;
+      const shown = over ? Math.min(a, 0.35) : a;
+      if (shown !== t.o.alpha) t.o.setAlpha(shown);
     }
   }
 

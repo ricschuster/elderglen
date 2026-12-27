@@ -1,5 +1,5 @@
 import { CreaturePush, boxOverlaps, type Aside } from "../core/creature-block";
-import { move, tileOf, type Vec } from "../core/movement";
+import { move, roundCorner, tileOf, type Vec } from "../core/movement";
 import { DEV_SPEED, PLAYER } from "./farm-consts";
 import { animalTiles, moveAnimalAside } from "./farm-animals";
 import { movePetAside, petTiles } from "./farm-pet";
@@ -76,8 +76,10 @@ export function walkAmongCreatures(
     return true;
   };
   let pos = farm.pos;
-  for (let i = 0; i < DEV_SPEED; i++)
-    pos = move(pos, delta, PLAYER, ts, blocked);
+  for (let i = 0; i < DEV_SPEED; i++) {
+    const to = move(pos, delta, PLAYER, ts, blocked);
+    pos = roundCorner(pos, to, delta, PLAYER, ts, blocked);
+  }
   const overlapping = new Set<number>();
   for (const [k, id] of held)
     if (boxOverlaps(pos, PLAYER, ts, k % 4096, Math.floor(k / 4096)))

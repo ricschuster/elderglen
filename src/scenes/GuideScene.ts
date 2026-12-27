@@ -13,6 +13,7 @@ import {
   TOUCH_ROW_H,
   type Row,
   hintLine,
+  footWords,
 } from "./panel";
 import { addPortrait } from "./portrait";
 import { STATE_KEY } from "./state";
@@ -70,7 +71,7 @@ export class GuideScene extends Phaser.Scene {
     this.open = c;
     this.menu.setTitle(c ? c.name : "You see only what you have found.");
     if (!c) {
-      this.hint.setText("Arrows: move   Enter: open   Esc: close");
+      this.hint.setText(footWords("Arrows: move   Enter: open   Esc: close"));
       this.menu.setRows(
         this.cats.map((cat) => ({
           label: cat.name,
@@ -81,7 +82,9 @@ export class GuideScene extends Phaser.Scene {
         })),
       );
     } else {
-      this.hint.setText("Arrows: move   Backspace: back to the categories");
+      this.hint.setText(
+        footWords("Arrows: move   Backspace: back to the categories"),
+      );
       const rows: Row[] = [
         {
           label: "Back to the categories",

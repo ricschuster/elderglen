@@ -105,7 +105,7 @@ export class RequestsScene extends Phaser.Scene {
       rows.push({
         label: this.listOnly
           ? "You have no open requests."
-          : "Nothing is posted.",
+          : "Nothing is posted today. Look again tomorrow.",
         dim: true,
         buttons: [],
       });

@@ -1,0 +1,155 @@
+// A new player who knows nothing (note 148): one browser that is played by hand from a shell, one input at a
+// time, seeing only the screen. The game stands still between inputs, so thinking costs no game time.
+//
+//   node scripts/playtest/fresh.mjs serve <name>     start (run it in the background; BASE_URL, TOUCH=1, STAGE=<id>, SAVE=<file>)
+//   node scripts/playtest/fresh.mjs <name> <input>.. play, then print the path of a new picture
+//
+// Inputs, any number in a row:  key:w  key:w:800 (hold ms)  click:x,y  rclick:x,y  move:x,y  hold:x,y:ms
+//   drag:x1,y1:x2,y2  type:words  wait:ms  quit       (x and y are pixels of the last picture)
+import fs from "node:fs";
+import http from "node:http";
+import { chromium } from "playwright";
+import { OUT, toStage } from "./lib.mjs";
+
+const URL_ = process.env.BASE_URL ?? "http://localhost:5173/";
+const [mode, ...rest] = process.argv.slice(2);
+const dirOf = (name) => `${OUT}/fresh/${name}`;
+
+if (mode === "serve") await serve(rest[0]);
+else await send(mode, rest);
+
+async function send(name, inputs) {
+  const port = fs.readFileSync(`${dirOf(name)}/port`, "utf8");
+  const res = await fetch(`http://127.0.0.1:${port}/`, {
+    method: "POST",
+    body: JSON.stringify(inputs),
+  });
+  console.log(await res.text());
+}
+
+async function serve(name) {
+  const dir = dirOf(name);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const touch = process.env.TOUCH === "1";
+  const browser = await chromium.launch();
+  const stop = async () => {
+    await browser.close().catch(() => undefined);
+    process.exit(0);
+  };
+  process.on("SIGINT", stop);
+  process.on("SIGTERM", stop);
+  try {
+    const ctx = await browser.newContext({
+      viewport: { width: 1120, height: 630 },
+      hasTouch: touch,
+      isMobile: touch,
+    });
+    const p = await ctx.newPage();
+    const log = (line) => fs.appendFileSync(`${dir}/log.txt`, `${line}\n`);
+    p.on("pageerror", (e) => log(`ERROR ${e.message}`));
+    // The game is reached only to stop it between inputs, never to read it.
+    await p.route(/\/src\/main\.ts/, async (route) => {
+      const res = await route.fetch();
+      const text = (await res.text()).replace(
+        /new Phaser\.Game\(|new [\w$]+\.Game\(/,
+        (m) => `window.freshGame = ${m}`,
+      );
+      await route.fulfill({ response: res, body: text });
+    });
+    const freeze = (on) =>
+      p.evaluate((s) => {
+        const loop = window.freshGame?.loop;
+        if (!loop) return;
+        if (s) loop.sleep();
+        else loop.wake(true);
+      }, on);
+    let n = 0;
+    const shot = async () => {
+      const file = `${dir}/${String(++n).padStart(4, "0")}.png`;
+      await p.screenshot({ path: file });
+      return file;
+    };
+    const at = (s) => s.split(",").map(Number);
+    const run = async (input) => {
+      const [kind, a = "", b = ""] = input.split(/:(.*?)(?::(.*))?$/s);
+      if (kind === "key") {
+        await p.keyboard.down(a);
+        await p.waitForTimeout(Number(b) || 90);
+        await p.keyboard.up(a);
+      } else if (kind === "type")
+        await p.keyboard.type(input.slice(5), { delay: 40 });
+      else if (kind === "wait")
+        await p.waitForTimeout(Math.min(60000, Number(a)));
+      else if (kind === "move") await p.mouse.move(...at(a));
+      else if (kind === "click" && touch) await p.touchscreen.tap(...at(a));
+      else if (kind === "click" || kind === "rclick" || kind === "hold") {
+        await p.mouse.move(...at(a));
+        await p.waitForTimeout(80);
+        await p.mouse.down({ button: kind === "rclick" ? "right" : "left" });
+        await p.waitForTimeout(kind === "hold" ? Number(b) || 600 : 90);
+        await p.mouse.up({ button: kind === "rclick" ? "right" : "left" });
+      } else if (kind === "drag") {
+        await p.mouse.move(...at(a));
+        await p.mouse.down();
+        await p.mouse.move(...at(b), { steps: 12 });
+        await p.mouse.up();
+      } else return `unknown input ${input}`;
+      await p.waitForTimeout(150);
+      return "";
+    };
+    const server = http.createServer((req, res) => {
+      let body = "";
+      req.on("data", (d) => (body += d));
+      req.on("end", async () => {
+        const notes = [];
+        try {
+          const inputs = JSON.parse(body);
+          log(`${n + 1} ${inputs.join(" ")}`);
+          if (inputs.includes("quit")) {
+            res.end("bye");
+            return void stop();
+          }
+          await freeze(false);
+          for (const i of inputs) {
+            const note = await run(i);
+            if (note) notes.push(note);
+          }
+          await p.waitForTimeout(250);
+          const file = await shot();
+          await freeze(true);
+          res.end([file, ...notes].join("\n"));
+        } catch (e) {
+          res.end(`failed: ${e.message}`);
+        }
+      });
+    });
+    await p.goto(URL_);
+    if (process.env.SAVE) {
+      // A farm the simulation played (`sim:finish`, SIM_SAVE_DAY), waiting behind Continue.
+      await p.evaluate(
+        (text) => {
+          for (const k of Object.keys(localStorage))
+            if (k !== "elderglen-settings") localStorage.removeItem(k);
+          localStorage.setItem("elderglen-save", text);
+        },
+        fs.readFileSync(process.env.SAVE, "utf8"),
+      );
+      await p.goto(URL_);
+    }
+    await shot();
+    if (process.env.STAGE) {
+      await p.waitForFunction(() => window.freshGame, null, { timeout: 60000 });
+      await p.goto(`${URL_}?new`);
+      await p.waitForFunction(() => window.farmDebug, null, { timeout: 60000 });
+      await toStage(p, process.env.STAGE);
+    }
+    server.listen(0, "127.0.0.1", () => {
+      fs.writeFileSync(`${dir}/port`, String(server.address().port));
+      console.log(`ready: ${dir}`);
+    });
+  } catch (e) {
+    console.error(e);
+    await stop();
+  }
+}

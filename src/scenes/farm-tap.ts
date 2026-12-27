@@ -1,13 +1,16 @@
+import { barnBlocks, coopBlocks } from "../core/animals";
 import { deckGroundY } from "../core/decklift";
 import Phaser from "phaser";
 import { presentAt } from "../core/townfolk";
 import { findTool, heldAt } from "../core/toolbar";
 import { loreAt } from "../core/lore";
+import { worldTip } from "../core/croptip";
 import { itemById } from "../core/items";
 import { facingFrom, tileOf, type Vec } from "../core/movement";
 import { isLongPress } from "../core/tipanchor";
 import { tapIsAction } from "../core/controlschemes";
 import { planTap, planUse, type TapPlan } from "../core/pathing";
+import { isWalkThrough } from "../core/doorstep";
 import { tapPick, tapUse } from "../core/tapuse";
 import { isTapperItem } from "../core/tapper";
 import { swapsOnTap } from "../core/chests";
@@ -44,6 +47,102 @@ export function tapObject(farm: FarmScene, x: number, y: number): boolean {
   )
     return false;
   return true;
+}
+
+/** How far up a door's or shelf's picture stands over its own tile. */
+const TALL = 3;
+
+/**
+ * The tile a tap means (note 148). A name tag stands for its place; the upper part of a tall door, shelf or sign
+ * for the tile at its foot; a keeper behind a counter for the counter. Anything else is the tile under the finger.
+ */
+export function tapMeant(
+  farm: FarmScene,
+  p: Phaser.Input.Pointer,
+  tile: Vec,
+): Vec {
+  const w = farm.cameras.main.getWorldPoint(p.x, p.y);
+  const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+  const tag = farm.labelTags.find(
+    (t) => t.o.visible && t.o.alpha > 0.2 && t.o.getBounds().contains(w.x, w.y),
+  );
+  if (tag) {
+    // The nearest tile of the place, so an exit at the map's edge is walked out of.
+    const near = (v: number, from: number, size: number) =>
+      Math.max(from, Math.min(from + size - 1, v));
+    return {
+      x: near(me.x, tag.rect.x, tag.rect.w),
+      y: near(me.y, tag.rect.y, tag.rect.h),
+    };
+  }
+  const counter = (x: number, y: number) => farm.map.serviceAt(x, y);
+  for (const dy of [0, 1])
+    if (presentAt(farm.villagers, tile.x, tile.y + dy))
+      for (const down of [1, 2])
+        for (const dx of [0, -1, 1]) {
+          const at = { x: tile.x + dx, y: tile.y + dy + down };
+          if (counter(at.x, at.y) && farm.walkBlocked(at.x, at.y)) return at;
+        }
+  // The coop and the barn are not in the map's own walls, but their doors stand as tall as any.
+  const wall =
+    coopBlocks(farm.state, farm.mapId, tile.x, tile.y) ||
+    barnBlocks(farm.state, farm.mapId, tile.x, tile.y);
+  if (
+    !farm.walkBlocked(tile.x, tile.y) ||
+    (!wall && tapObject(farm, tile.x, tile.y))
+  )
+    return tile;
+  for (let dy = 1; dy <= TALL; dy++) {
+    const y = tile.y + dy;
+    if (farm.map.exitAt(tile.x, y) || counter(tile.x, y))
+      return { x: tile.x, y };
+    if (!farm.walkBlocked(tile.x, y)) break;
+  }
+  return wayOutNear(farm, tile) ?? tile;
+}
+
+/** How far from a way out a tap on the trees, the wall or the dark beside it still means leaving. */
+const WAY_OUT = 3;
+
+/**
+ * The way out a tap beside it means (note 148): at a map's edge the open tiles are few and half under the buttons, and
+ * in a room the dark below the doorway is the natural place to tap. Only a tile that is good for nothing else counts.
+ */
+function wayOutNear(farm: FarmScene, tile: Vec): Vec | undefined {
+  const { map } = farm;
+  const edge = (at: number, size: number) =>
+    Math.min(at, size - 1 - at) < WAY_OUT;
+  let best: Vec | undefined;
+  let far = WAY_OUT + 1;
+  for (const e of map.exits) {
+    if (!isWalkThrough(farm.state, map, farm.mapId, e)) continue;
+    const at = {
+      x: Math.max(e.x, Math.min(e.x + e.w - 1, tile.x)),
+      y: Math.max(e.y, Math.min(e.y + e.h - 1, tile.y)),
+    };
+    // Outdoors only at the map's own edge: a shop's wall is not its door.
+    if (
+      farm.openAir &&
+      !(edge(at.x, map.width) && edge(tile.x, map.width)) &&
+      !(edge(at.y, map.height) && edge(tile.y, map.height))
+    )
+      continue;
+    const d = Math.max(Math.abs(at.x - tile.x), Math.abs(at.y - tile.y));
+    if (d < far) [best, far] = [at, d];
+  }
+  return best;
+}
+
+/** The can on a plant that is wet already only walks there, which reads as a miss: say why. */
+function sayWatered(farm: FarmScene, p: Phaser.Input.Pointer): void {
+  const held = heldAt(farm.state, farm.selected);
+  if (held.kind !== "tool" || held.tool !== "can" || !farm.growsHere) return;
+  const t = tileAtPointer(farm, p);
+  const plot = farm.store.soil.plotAt(t.x, t.y);
+  if (!plot?.crop || !plot.wateredToday || farm.store.soil.isRipe(t.x, t.y))
+    return;
+  farm.message = "Already watered.";
+  farm.render();
 }
 
 /** Plan a tap on a tile, or undefined when there is no route (red target). */
@@ -100,6 +199,7 @@ export function initTapInput(farm: FarmScene): void {
     !over?.length &&
     !farm.controls.claims?.(p) &&
     !farm.hud.covers(p.x, p.y) &&
+    !farm.hud.onPrompt(p.x, p.y) &&
     !farm.leaving &&
     !farm.marching;
   const aimAtTap = (p: Phaser.Input.Pointer, fresh: boolean): void => {
@@ -113,6 +213,7 @@ export function initTapInput(farm: FarmScene): void {
       return;
     }
     let tap = tileAtPointer(farm, p);
+    if (fresh) tap = tapMeant(farm, p, tap);
     // A finger on an animal's body means the animal, unless a person, a pick or a service is on the tile.
     // The pet wins even when an animal shares its tile.
     const w = farm.cameras.main.getWorldPoint(p.x, p.y);
@@ -223,9 +324,10 @@ export function initTapInput(farm: FarmScene): void {
   ): void => {
     if (!mine(p, over)) return;
     farm.tapDown = true;
+    if (heldAt(farm.state, farm.selected).kind === "tool") sayWatered(farm, p);
     const t = tileAtPointer(farm, p);
-    if (p.wasTouch && farm.state.chests.get(farm.mapId, t.x, t.y)) {
-      // Wait: a held finger shows the chest tip, a quick tap opens it.
+    if (p.wasTouch && worldTip(farm.state, farm.map, farm.mapId, t.x, t.y)) {
+      // Wait: a held finger shows the tile's tip, a quick tap acts on it.
       pending = { p, at: farm.time.now, x: p.x, y: p.y };
       return;
     }
@@ -242,7 +344,7 @@ export function initTapInput(farm: FarmScene): void {
     { p: Phaser.Input.Pointer; at: number; x: number; y: number } | undefined;
   const onMove = (p: Phaser.Input.Pointer): void => {
     if (pending) {
-      // A drag off the chest is a move, not a press.
+      // A drag off the tile is a move, not a press.
       if (Math.hypot(p.x - pending.x, p.y - pending.y) > 12) settle(true);
       else return;
     }
@@ -273,13 +375,36 @@ export function tapHand(farm: FarmScene, tile: Vec): boolean {
   if (presentAt(farm.villagers, tile.x, tile.y)) return true;
   if (petAtTile(farm, tile)) return true;
   if (animalIdAtTile(farm, tile) !== undefined) return true;
-  if (tapPick(farm.state, farm.map, tile.x, tile.y)) return true;
+  if (farm.growsHere && tapPick(farm.state, farm.map, tile.x, tile.y))
+    return true;
   const spot = farm.horseSpot();
   return (
     !farm.state.animals.mounted &&
     !!spot &&
     spot.x === tile.x &&
     spot.y === tile.y
+  );
+}
+
+/**
+ * True when a tap on the thing at this tile does what Action does, not what the
+ * held tool does: the prompt of a tap scheme must not promise otherwise.
+ */
+export function tapActs(farm: FarmScene, tile: Vec): boolean {
+  if (tapHand(farm, tile)) return true;
+  const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+  if (tile.x === here.x && tile.y === here.y) return true;
+  if (farm.map.exitAt(tile.x, tile.y)) return true;
+  const held = heldAt(farm.state, farm.selected);
+  const blocked = farm.walkBlocked(tile.x, tile.y);
+  if (!tapObject(farm, tile.x, tile.y) || !blocked) return false;
+  // A tree or rock takes its tool, and a held thing that fits there is used on it.
+  if (farm.treeAt(tile.x, tile.y) || farm.rocks()?.at(tile.x, tile.y))
+    return false;
+  const tapper = held.kind === "item" && isTapperItem(held.id);
+  return !(
+    tapUse(farm.state, farm.map, held, tile.x, tile.y) === "use" &&
+    (tapper || farm.map.isWater(tile.x, tile.y))
   );
 }
 
@@ -293,10 +418,7 @@ export function actOn(farm: FarmScene, tile: Vec): void {
   )
     return farm.use();
   if (tapHand(farm, tile)) return farm.action();
-  const tree =
-    (!farm.map.indoors && farm.state.trees.at(tile.x, tile.y)) ||
-    farm.store.fruitTrees.at(tile.x, tile.y) ||
-    farm.store.teaBushes.at(tile.x, tile.y);
+  const tree = farm.treeAt(tile.x, tile.y);
   const rock = farm.rocks()?.at(tile.x, tile.y);
   if (tree || rock) {
     // Find the tool by what it is: the first one in the pack, wherever it sits.
@@ -335,7 +457,7 @@ export function startRoute(
 }
 
 /** The farmer is where the route ended: face the target and act on it. */
-export function arrive(farm: FarmScene): void {
+export function arrive(farm: FarmScene, walked = false): void {
   const act = farm.tapAct;
   const uses = farm.tapActUses;
   farm.tapAct = undefined;
@@ -363,6 +485,9 @@ export function arrive(farm: FarmScene): void {
     farm.facing = facingFrom({ x: dx, y: dy }, farm.facing);
   if (dx === 0 && dy === 0) return void farm.action();
   if (uses) return farm.use();
+  // A tap from afar only walks up to a machine: the prompt then says what the next tap does. Without it a look at a
+  // jar took it off the ground (note 148).
+  if (walked && farm.liftsAt(act)) return;
   actOn(farm, act);
 }
 
@@ -383,7 +508,7 @@ export function tapVector(farm: FarmScene, dt: number): Vec {
   if (dist <= (fast ? 2 : Math.max(2, reach))) {
     farm.tapPath.shift();
     farm.tapStuckMs = 0;
-    if (farm.tapPath.length === 0) arrive(farm);
+    if (farm.tapPath.length === 0) arrive(farm, true);
     else if (fast) return tapVector(farm, dt);
     return { x: 0, y: 0 };
   }

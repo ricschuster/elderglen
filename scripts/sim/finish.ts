@@ -4,7 +4,9 @@
 // the Last Seat, the bridge scene and the stage 3 visit, and for a run that
 // falls short, which hall slots are still empty.
 // SIM_SAVE=<file> writes the save of the first seed that finishes the Last
-// Seat, as it stands that evening, for `scripts/playtest/finish.mjs`.
+// Seat, as it stands that evening, for `scripts/playtest/finish.mjs`. With
+// SIM_SAVE_DAY=<day> it is the first seed's farm on that day instead, for a
+// fresh player who starts later (`scripts/playtest/fresh.mjs`, note 148).
 import { writeFileSync } from "node:fs";
 import { BUNDLES, HALL_ROOMS, LAST_ROOM } from "../../src/core/bundles";
 import { seeded } from "../../src/core/rng";
@@ -37,10 +39,14 @@ export async function main(args: string[]): Promise<void> {
     const r = playGame(persona, seeded(seed), maxDay, (g) => {
       const day = g.day.clock.day;
       for (const id of g.story.played) scenes[id] ??= day;
+      if (env.SIM_SAVE && !saved && day === Number(env.SIM_SAVE_DAY)) {
+        writeFileSync(env.SIM_SAVE, serialize(g));
+        saved = true;
+      }
       if (!opened && g.hall.roomOpen(LAST_ROOM)) opened = day;
       if (!done && g.hall.roomComplete(LAST_ROOM)) {
         done = day;
-        if (env.SIM_SAVE && !saved) {
+        if (env.SIM_SAVE && !env.SIM_SAVE_DAY && !saved) {
           writeFileSync(env.SIM_SAVE, serialize(g));
           saved = true;
         }
@@ -71,6 +77,8 @@ export async function main(args: string[]): Promise<void> {
     console.log(
       `seed ${seed}: ${rooms.join(", ")}; Last Seat opens ${opened || "-"}, done ${done || "-"}, hall scene ${scenes[LAST_SEAT_SCENE] ?? "-"}, bridge ${scenes[BRIDGE_SCENE] ?? "-"}, visit ${scenes[VISIT_SCENE] ?? "-"}`,
     );
+    const ends = Object.values(r.bundleDays).sort((a, b) => a - b);
+    console.log(`      bundles ${ends.length}, on days ${ends.join(" ")}`);
     if (summary) console.log(summary);
   }
 }

@@ -472,6 +472,12 @@ describe("the Hearthwell shell (note 77, #645)", () => {
     expect(serviceLabel(s.kind, s.id)).toBeDefined();
   });
 
+  it("answers where the boards are painted (note 148: a new player found them dead)", () => {
+    const at = (id: string) => town.services.find((s) => s.id === id)!.x;
+    expect([at("help-wanted"), at("help-wanted-2")]).toEqual([52, 53]);
+    expect([at("special-orders"), at("road-news")]).toEqual([99, 100]);
+  });
+
   it("reaches the hall, sawmill and shop from the house through Hearthwell", () => {
     const seen = new Map<string, string[]>([["house", ["house"]]]);
     const queue = ["house"];

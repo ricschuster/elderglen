@@ -2,6 +2,7 @@ import Phaser from "phaser";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
 import { iconKey } from "./art";
 import { fitIcon } from "./icon-fit";
+import { hallMark } from "./hall-mark";
 import { button, COLOR, INK, slot, TEXT, UNIT, type UiSlot } from "./ui-kit";
 
 /**
@@ -36,6 +37,8 @@ export interface CellLook {
   dimmed?: boolean;
   /** A dark shape: not known yet. */
   hidden?: boolean;
+  /** The village hall still needs it (note 148). */
+  wanted?: boolean;
   /** Words to show in place of an icon the item does not have. */
   short?: string;
 }
@@ -89,6 +92,9 @@ export function itemCell(
           })
           .setOrigin(1, 1)
       : undefined;
+  const mark = look.wanted
+    ? hallMark(scene, x, y, size).setVisible(true)
+    : undefined;
   return {
     hit: back.hit,
     destroy() {
@@ -96,6 +102,7 @@ export function itemCell(
       icon?.destroy();
       words?.destroy();
       count?.destroy();
+      mark?.destroy();
     },
   };
 }

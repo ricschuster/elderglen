@@ -288,7 +288,7 @@ export const SHOP_RINGS: RingDef[] = RINGS.filter((r) => r.shop);
 
 /** Why a shop ring is not on offer yet, or undefined when it is. */
 export function ringLocked(g: GameState, r: RingDef): string | undefined {
-  if (!g.combat.trainerMet) return "Meet the trainer first.";
+  if (!g.combat.trainerMet) return "Take a weapon first.";
   const floor = r.shop?.minFloor ?? 0;
   if (g.mines.deepest < floor) return `Reach floor ${floor} first.`;
   return undefined;
@@ -372,6 +372,20 @@ export function takeStarter(g: GameState, id: string): string | undefined {
   g.combat.trainerMet = true;
   return undefined;
 }
+
+/**
+ * True when talking to the trainer should show the free weapons: they have met, and none was taken yet. The goal says
+ * "Ask Maren for a weapon", so asking has to do it, not only the rack on the wall (note 148).
+ */
+export const asksForWeapon = (
+  g: GameState,
+  mapId: string,
+  who: string,
+): boolean =>
+  who === "maren" &&
+  mapId === "mine" &&
+  !g.combat.trainerMet &&
+  g.friendship.met(who);
 
 /** Items a defeat never takes: tools, weapons, seeds, bundle goods and anything kept (rods, bait, furniture, chests). Note 22, decision 16. */
 export function isSafeFromDefeat(id: string): boolean {

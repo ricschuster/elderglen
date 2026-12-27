@@ -64,15 +64,15 @@ From _A Gentleman's Guide to the West_, by Lorimer Spratt.
 
 By Marjory Ladle, head cook at the twelfth house.
 
-> Sent east by cart: loaves, 1,140. Loaves sent back: none.
-> Cheeses, 61, and one the mule had.
+> Sent up the road to House 11, who had run out: loaves, 14. Loaves sent back: none.
+> Cheeses, 1, and one the mule had.
 > Onions, too many. Have apologised to House 11.
-> Pears, 9 baskets, packed in moss by the elves, who will not be hurried.
+> Pears, 2 baskets, packed in moss by the elves, who will not be hurried.
 >
-> Seated here: 312. Asked to pay: none. Offered to: 300. Told them the usual. Write it in the book, and
-> pay the next one you meet.
+> Seated here: 31. Asked to pay: none. Offered to: 30. Told them the usual. Write it in the book, and pay the
+> next one you meet.
 >
-> The other 12 are in the book as Rude. Gave them pudding.
+> The other one is in the book as Rude. Gave him pudding.
 >
 > Plates broken, 4. Plates washed, all. Places laid, one over.
 
@@ -117,8 +117,8 @@ By the Queen's usher, Lamp 71.
 
 > In every court the head is bared before a queen. At the twelfth house it is not, for this reason.
 >
-> On the first Serving Night, Queen Ysmay came to carry the soup. A stable boy saw who it was, snatched
-> off his hat, and dropped it in. The Queen fished it out. Then she took off her crown, hung it on the
+> Serving Night goes round the houses, one each winter. When it first came to the twelfth, Queen Ysmay came
+> with it, to carry the soup. A stable boy saw who it was, snatched off his hat, and dropped it in. The Queen fished it out. Then she took off her crown, hung it on the
 > nail with the coats, and borrowed a hat from the cook.
 >
 > "Now," she said, "we are all dressed for the same work."
@@ -126,28 +126,29 @@ By the Queen's usher, Lamp 71.
 > Since that night hats stay on at this table, and crowns go on the nail. The usher wishes it recorded
 > that the nail is not a strong one.
 
-### `page-08` The Four Shares, Fair Copy
+### `page-08` The Four Shares, the Twelfth House's Copy
 
-Agreed at the twelfth house, Lamp 64.
+Agreed at Highsill, Lamp 64.
 
 > The parties having eaten, it is agreed:
 >
-> That the elves shall plant the road and keep its wells sweet, since they will be here to see the trees
-> grown.
+> That the elves shall plant the road and keep its wells sweet, since they will be here to see the trees grown.
 >
-> That the dwarves shall bridge it and light it, and shall call no bridge finished while they can think of
-> an improvement.
+> That the dwarves shall bridge it and light it, and shall call no bridge finished while they can think of an
+> improvement.
 >
 > That the tall folk shall walk it, by day and by night, and carry what they are given, and not read it.
 >
-> That the valley folk shall feed whoever comes.
+> That the small folk shall keep the kitchens, and feed whoever comes.
 >
-> The dwarves asked what the valley folk were to have in return. The valley folk said they had thought
-> this was the return.
+> The dwarves asked what the small folk were to have in return. The small folk said they had thought this was the
+> return.
 >
 > No one of the four is head of this table. Ysmay, who called them to it, signs last.
 >
 > _In another hand:_ and washed up.
+>
+> _In a third:_ The twelfth house sent nobody, having bread in. It sends word that it agrees, whatever it was.
 
 ### `page-09` A Leaf from the Guest Book
 
@@ -215,8 +216,8 @@ By Vesperine, of the elves who kept the road's trees.
 >
 > _Bees:_ content.
 >
-> _Travellers under the pears, first day of summer:_ one hundred and six. Last year I counted four
-> hundred. Last year feels to me like this morning.
+> _Travellers under the pears, first day of summer:_ eleven. Last year I counted forty.
+> Last year feels to me like this morning.
 >
 > _First fruit:_ small, and very sweet, as it is when a tree is worried.
 >
@@ -252,19 +253,20 @@ By Ferrow, dwarf.
 
 By Wilmot Crumb, Lamp 412.
 
-> _Fall 9._ Baked 40. Fed 9. Put 31 by.
+> _Fall 9._ Baked 20. Fed 9. Put 11 by.
 >
 > _Fall 12._ Post in. House 8 is dark. Rain. Mended the gutter.
 >
-> _Fall 17._ People on the road with their beds on carts. Baked 200. Fed 200.
+> _Fall 17._ A family on the road with their bed on a cart. Fed 5. Gave them the 11.
 >
-> _Fall 18._ The same. Told them to write it in the book. One old man asked who would be left to pay. I said
-> he would.
+> _Fall 18._ They went on. The old man asked who would be left to pay. I said he would.
 >
 > _Fall 26._ House 10 is dark. Nobody after noon.
 >
-> _Winter 2._ Post in, on foot. The Queen means to keep Serving Night with us as always, if the road allows.
-> Counted the spoons.
+> _Fall 27._ Nobody.
+>
+> _Winter 2._ Post in, on foot. It is our turn for Serving Night. The Queen means to come, if the road allows. Counted
+> the spoons.
 >
 > _Winter 3._ Counted them again.
 
@@ -295,17 +297,16 @@ By Jessamy Reed, miller.
 
 By Anselm, clerk.
 
-> _Lamp 412._ In the winter of this year the road was lost. I set down the houses in the order they went
-> dark: the first, the second, the third, and so on to the eleventh. In this year also **[scraped away]**.
+> _Lamp 412._ I set down the houses in the order they went dark: the first, the second, the third, and so on to the
+> eleventh. It took more years than it should have for anyone to call it a list. In these years also **[scraped away]**.
 >
-> On the nineteenth night of winter Queen Edony rode from Highsill, with forty companions, to keep Serving
-> Night at the twelfth house. She did not come to it. On the twenty-fourth night the river rose and took
-> the bridge at Hearthwell, and no one could go after her.
+> On the nineteenth night of winter Queen Edony set out from Highsill to keep Serving Night at the twelfth house, whose
+> turn it was. She did not come to it. On the twenty-fourth night the river rose and took the bridge at Hearthwell.
 >
 > I have written what I was told to write. The Roll of Kestrey is closed.
 >
-> For most of four hundred years a stranger could walk from the hills to the gardens and not sleep hungry
-> once. I do not know what else a kingdom is for.
+> For most of four hundred years a stranger could walk from the hills to the gardens and not sleep hungry once. I do not
+> know what else a kingdom is for.
 
 ### `page-17` Nettie's Copybook
 
@@ -317,15 +318,15 @@ By Nettie Crumb, aged seven.
 >
 > The river rose and took the brige.
 >
-> Da says ten times but I have done three. It did NOT. It was froze, I skated on it. The stone lady took it
-> down and it was two days. She is staying with us. She gave me a littel hammer for Midwinter.
+> Da says ten times but I have done three. It did NOT. It was froze, I skated on it. The stone lady took it down and it
+> was two days. She is staying with us. She gave me a littel hammer for Midwinter.
 >
-> Da says that is a secret and when I am big I must forget it. I said how do you forget a thing on purpose.
-> He said you say the other thing until it is so.
+> Da says that is a secret and when I am big I must forget it. I said how do you forget a thing on purpose. He said you
+> say the other thing until it is so.
 >
 > The river rose and took the bridge.
 >
-> I gave the hammer to the baby that went off with the post. She had nothing to hold.
+> I have put the hammer under the apple trees past the west road. If I have not got it I can not tell about it.
 
 ### `page-18` To Anselm, by the Queen's Own Hand
 
@@ -333,13 +334,16 @@ By Edony, Winter 18, Lamp 412.
 
 > Anselm,
 >
-> Take the valley out. Take it off the map and the tax roll and the list of good inns, that last one
-> first. Where it was, write "bog". Nobody looks twice at a bog.
+> Take the small places out. The ferry, the two mills, the valley at the end of the road, all of them. Take them off the
+> map and the tax roll and the list of good inns, that last one first. Where each one was, write something dull. For the
+> valley put "bog". Nobody looks twice at a bog.
 >
 > Write that the river took their bridge. Rivers do not mind what is said about them.
 >
-> You will tell me it is a hard thing to forget people who never did anything but feed us. It is. It is
-> also the only coat I have left to put round them.
+> You will tell me I am fussing. Everybody has. I hope they are right, and then it can all be put back.
+>
+> It is a hard thing to forget people who never did anything but give us supper. It is also the only coat I have left to
+> put round them.
 >
 > Write that I set out. Do not write that I arrived, whatever you hear.
 >
@@ -374,18 +378,18 @@ By Wilmot Crumb, Winter 25, Lamp 412.
 
 > Baked 60. Fed 58. Laid 59, the last for the Queen. Kept the soup back until ten.
 >
-> After midnight, a knock at the kitchen door. A woman in a post coat too big for her, with a small child
-> asleep inside it. I said the front was open. She said she knew, but the washing up was at the back.
+> After midnight, a knock at the kitchen door. A woman in a post coat too big for her, wet through. I said the front was
+> open. She said she knew, but the washing up was at the back.
 >
-> She washed. I dried. She asked after everyone, by trade. She had no hat, so I lent her mine. She said
-> that made twice, and would not say twice what.
+> She washed. I dried. She asked after everyone, by trade. I asked her name, and she asked where the big pot went.
 >
-> Before light the post took the child west by the farm track. The woman went east over the bridge.
-> She asked me to count to a hundred and then wake Quoin.
+> She had no hat, so I lent her mine. She said that made twice, and would not say twice what.
+>
+> Before light she went east over the bridge. She asked me to count to a hundred and then wake Quoin.
 >
 > Counted two hundred.
 >
-> Went up to clear. Her place was still laid. Left it.
+> Went up to clear. The Queen's place was still laid. Left it.
 >
 > Lamp full. Frost.
 
@@ -692,7 +696,7 @@ _He crosses to the player and holds out the last jar._
 
 ### `hall-scene-larder`: Sixty Hooks
 
-**Who:** Hattie, Podge, Alder. **Gives:** the valley was the garden of a whole road.
+**Who:** Hattie, Podge, Alder. **Gives:** the hall was a small house that fed whoever came.
 
 _The Larder is bright. Hattie walks along the beam counting with a finger. Alder opens the shutter and a bar of
 light falls across the floor. Podge rolls a cheese in through the passage, and it gets away from him._
@@ -708,13 +712,11 @@ back._
 
 _Alder kneels in the bar of light and rubs the floor with his sleeve._
 
-1. Alder: "There's a tally in the flags. Fives, all the way to the wall. Loaves, it says. Eleven hundred and
-   forty."
-2. Hattie: "In a year?"
-3. Alder: "'This week.'"
-4. Hattie: "This valley never ate that in a week. Not even with Podge."
-5. Alder: "So they baked it for somebody else. I think we were a garden once, the lot of us. Somebody's kitchen
-   garden, with a road for a table."
+1. Alder: "There's a tally in the flags. Fives, all the way to the wall. Suppers, it says."
+2. Hattie: "Whose suppers?"
+3. Alder: "'Whoever came.' There's notes by some of them. 'Wet.' 'Very wet.' 'Sang.'"
+4. Hattie: "They never even took the names?"
+5. Alder: "I think they fed them first. One small house at the end of a road, and nobody went past it hungry."
 
 _Hattie takes off her apron and hangs it on the first hook._
 

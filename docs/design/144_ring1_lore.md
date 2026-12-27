@@ -1,5 +1,7 @@
 # 144 Ring 1 lore: the kingdom of the road
 
+**Partly replaced 2026-12-26.** Where this note differs from "The true story of ring 1" in note 09, note 09 wins.
+
 Status: written 2026-12-22 under the completion run (note 143, block B, rulings 4 and 5). Nothing is built. Note
 09 is binding and this note only adds to it. The finished texts are in `144_ring1_lore_texts.md`. All numbers are
 placeholders for note 07. Everything about Stardew here is from memory and unchecked.
@@ -17,9 +19,13 @@ treasure. The player finds out who the plate is for.
 
 ## 1. The history
 
+> **Overridden in part (2026-12-26)** by "The true story of ring 1" in `09_story_and_lore.md`: the valley was small and fed only
+> whoever came that far, Serving Night went round the houses, no child was sent west, and the road faded over years.
+
 **Kestrey** began with a lamp. Aldith, a carter's daughter, hung one on her doorsill at **Highsill** and woke to find nine
 strangers in her kitchen. She fed them, then walked west building a house and hanging a lamp at each day's end. The road
-was the **Candleway**; country people called it the **Long Lane**. Its twelfth and last house stood at Hearthwell, where
+was the **Folkway**, its old name; in common speech it became the **Queensroad**, after Queen Edony (owner, 2026-12-26,
+`149_ring2_and_3_lore.md`, replaces "Candleway" and "Long Lane"). Ring 1 uses neither: in the valley it is only "the road". Its twelfth and last house stood at Hearthwell, where
 the black soil was, and where short, hatted people fed her until she could not stand. That house is the hall. Its table
 was made long because nobody was to be told to wait.
 
@@ -65,7 +71,7 @@ that nobody keeps.
 | Lamp 71 | The first Serving Night. Hats stay on |
 | Lamp 139 | Hamond's bridge, nine years late |
 | Lamp 288 | The river's highest mark |
-| Lamp 388 | The great harvest: 1,140 loaves in a week |
+| Lamp 388 | A good harvest at the twelfth house (`page-04`) |
 | Lamp 389 | Edony is queen |
 | Lamp 401 to 412 | Ferrow tends the lamps. They fail from house 1 westward |
 | Lamp 412, winter 18 to 27 | The queen's order, Serving Night (winter 25), the bridge taken down (26 and 27) |
@@ -124,7 +130,7 @@ used, so a proper search before release is still worth doing.
 | Name | What | Considered against |
 | --- | --- | --- |
 | Kestrey | The kingdom | None known in either |
-| Candleway, Long Lane | The road, its formal and country names | None known. "Lane" is also Aldreth's alias, on purpose |
+| Folkway, Queensroad | The road, its old and its common name; not used in ring 1 | None known, from memory only. Search both before release |
 | Highsill | The first lamp, the queen's house | None known |
 | The twelfth house | The hall, in old texts | None known |
 | Serving Night | The old Midwinter | None known |
@@ -138,7 +144,7 @@ used, so a proper search before release is still worth doing.
 | Wilmot Crumb, Nettie Crumb | Table-warden and his daughter | None known. "Table-warden" is a kitchen office here; Tolkien has a Warden of the Houses of Healing, so never write "house-warden" |
 | Quoin | Stonekeeper dwarf (a corner stone) | Not a Norse dwarf name. None known |
 | Ferrow | Lampwright dwarf | Not a Norse dwarf name. None known |
-| Vesperine | Elf of the orchards | None known |
+| Vesperine | Elf of the orchards. Thalwen's sister, and she lives in Evenglade (`149_ring2_and_3_lore.md`); ring 1 must not hint at it further | None known |
 | Sewal, Anselm, Perkin | Clerks and a page | Medieval names. None known |
 | Jessamy Reed | Miller | None known |
 | Dickon Carter, Sister Avice, Davy of the post | Guests | Common names. None known |
@@ -320,6 +326,24 @@ Items 1 to 3, 9 and 11 are small data edits, made in the story build.
 - A search of the new names before release.
 - Whether Hester Thimblemoss of note 83 and Hester of the village should share a name. Left alone. If asked, the villager was named for her.
 - What was scraped away, and by whom, is for the ring 2 design (#20).
+
+## To rewrite (done 2026-12-26)
+
+For the locked story in note 09. The new wording is in `drafts/ring1_lore_rewrites.md`, approved by the owner.
+**Done:** the approved words are in the texts note and in the game (`lore-pages.json`, `story-scenes/hall.json`).
+`page-05` and `song-place` were read again and stay as they were.
+
+| Text | What no longer fitted |
+| --- | --- |
+| `page-04`, Kitchen Ledger | 1,140 loaves in a week, sent east |
+| `page-08`, The Four Shares | Agreed at Hearthwell; the valley folk alone feed the road |
+| `page-14`, Log from the Fall | The crowds; the queen coming "as always" |
+| `page-16`, Last Leaf of the Roll | The queen's ride with forty companions; the road lost in one winter |
+| `page-17`, Nettie's Copybook | The baby that went with the post. The little hammer (also `page-11`) needs a new end |
+| `page-18`, the queen's letter | One special valley, where it should be one small place of many |
+| `page-20`, the last leaf | The child; the warden must not know who she is |
+| `hall-scene-larder` | The tally of 1,140 and "somebody's kitchen garden" |
+| `page-05`, `page-07`, `page-12`, `song-place` | Read again for size and for a ruler who came once |
 
 ## Built
 

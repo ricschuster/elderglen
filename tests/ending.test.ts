@@ -21,6 +21,7 @@ import {
   finishStory,
   STORY_LINES,
   storySceneById,
+  ARRIVAL_SCENE,
   VISIT_SCENE,
 } from "../src/core/storyscenes";
 import type { Cmd } from "../src/core/heartevents";
@@ -189,11 +190,17 @@ describe("the ending's scenes", () => {
       [BRIDGE_SCENE, "hearthwell"],
       [VISIT_SCENE, "farm"],
       [VISIT_SCENE, "farm-woodland"],
+      [ARRIVAL_SCENE, "farm"],
+      [ARRIVAL_SCENE, "farm-woodland"],
     ] as const) {
       const json = mapFiles[map]!;
+      const onMap = (at: { x: number; y: number } | undefined) => {
+        expect(at).toBeDefined();
+        expect(at!.x).toBeLessThan(json.width);
+        expect(at!.y).toBeLessThan(json.height);
+      };
       each(storySceneById(id)!.scene, (c) => {
-        if (c.cmd === "place")
-          expect(markTile(json, c.mark), c.mark).toBeDefined();
+        if (c.cmd === "place") onMap(markTile(json, c.mark));
         if (c.cmd === "walk" || (c.cmd === "move" && c.path))
           expect(pathTiles(json, c.path!), c.path).toBeDefined();
         if (c.cmd === "put") expect(PROP_KINDS[c.kind], c.kind).toBeDefined();

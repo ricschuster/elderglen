@@ -13,6 +13,7 @@ import {
   sleepMs,
   finding,
   findings,
+  clickText,
   waitTitle,
   GAME_URL,
   OUT,
@@ -39,15 +40,7 @@ await state((text) => {
 await p.goto(GAME_URL);
 await waitTitle(p);
 await shot("title");
-const at = await state(() => {
-  const title = window.__game.scene.getScene("title");
-  const text = title.children.list.find((c) => c.text === "Continue");
-  const box = window.__game.canvas.getBoundingClientRect();
-  const k = box.width / window.__game.scale.width;
-  return text && { x: box.left + text.x * k, y: box.top + text.y * k };
-});
-if (!at) throw new Error("no Continue on the title: the save did not load");
-await p.mouse.click(at.x, at.y);
+await clickText(p, "Continue");
 await p.waitForFunction(() => window.__game.scene.isActive("farm"), null, {
   timeout: 90000,
 });

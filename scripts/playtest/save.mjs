@@ -84,6 +84,8 @@ if (spot.tile.x !== spotAfter.x || spot.tile.y !== spotAfter.y)
 // 4. Restart this day returns to the morning record.
 await p.reload();
 await waitTitle(p);
+await clickText(p, "Load");
+await sleepMs(500);
 await clickText(p, "Restart this day");
 await sleepMs(300);
 await clickText(p, "Sure?");
@@ -106,7 +108,9 @@ log(
 // 6. The Saves screen: copy, save to a file, load that file into a free slot, refuse bad files.
 await p.reload();
 await waitTitle(p);
-await clickText(p, "Saves");
+await clickText(p, "Load");
+await sleepMs(500);
+await clickText(p, "Manage saves");
 await sleepMs(800);
 await bot.shot("save-manager");
 const texts = () =>

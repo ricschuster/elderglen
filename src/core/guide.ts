@@ -28,6 +28,7 @@ import { ALL_CROPS, type CropDef } from "./crops";
 import { FISH, type FishDef } from "./fishing";
 import { FORAGE } from "./forage";
 import { shippedOf } from "./achievements";
+import { seedFacts } from "./seedfacts";
 import { seedId, itemById, itemLabel } from "./items";
 import { splitQuality } from "./quality";
 import { clockText } from "./clock";
@@ -175,7 +176,10 @@ function cropEntry(g: GameState, c: CropDef): GuideEntry | undefined {
   const seed = g.guide.has(seedId(c.id));
   if (!grown && !seed) return undefined;
   const lines = [`Grows in: ${seasons(c.seasons)}`];
-  if (grown) {
+  if (!grown) {
+    // A seed in hand already says what it will do (note 148).
+    lines.push(...seedFacts(c.id, g.day.clock.day)!.lines.slice(1));
+  } else {
     lines.push(`Takes ${c.growDays} days to grow`);
     if (c.regrowDays) lines.push(`Gives more every ${c.regrowDays} days`);
     lines.push(`Sells for ${c.sellPrice} g`);
@@ -444,18 +448,25 @@ interface HowtoRow {
   lines: (string | Record<Profile, string>)[];
 }
 
+/** A line of help in the words of this device: `{use}` and the like become the player's own keys. */
+export function deviceWords(
+  line: string | Record<Profile, string>,
+  c: GuideControls = DEFAULT_CONTROLS,
+): string {
+  return (typeof line === "string" ? line : line[c.profile]).replace(
+    /\{(\w+)\}/g,
+    (_, id: string) => keyLabel(c.bindings[id] ?? id),
+  );
+}
+
 /** The how-to pages, worded for this device and its own keys. They are open from the first day. */
 function howtoEntries(c: GuideControls): GuideEntry[] {
-  const word = (line: string) =>
-    line.replace(/\{(\w+)\}/g, (_, id: string) =>
-      keyLabel(c.bindings[id] ?? id),
-    );
   return (guideHowto as HowtoRow[]).map((h) => ({
     id: h.id,
     name: h.name,
     state: "known",
     icon: h.icon,
-    lines: h.lines.map((l) => word(typeof l === "string" ? l : l[c.profile])),
+    lines: h.lines.map((l) => deviceWords(l, c)),
   }));
 }
 

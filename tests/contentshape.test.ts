@@ -151,6 +151,15 @@ const LIST_SHAPES: Record<string, Record<string, Kind>> = {
     result: "object",
     sources: "array",
   },
+  "goals.json": {
+    id: S,
+    chain: S,
+    weight: N,
+    title: S,
+    how: "array",
+    start: "array",
+    done: "array",
+  },
   "rings.json": { id: S, name: S, light: N, magnet: N },
   "rods.json": {
     id: S,

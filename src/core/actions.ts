@@ -9,12 +9,14 @@ import { eatElderfruit } from "./elderfruit";
 import { fertilizerById, qualityLevelOf } from "./fertilizer";
 import { HEALTH_PER_ENERGY } from "./combat";
 import {
+  growthRate,
   LUMBERJACK_HARDWOOD_CHANCE,
   doubleForageChance,
   forageFloor,
   woodYield,
 } from "./professions";
 import { cropQuality, forageQuality, withQuality } from "./quality";
+import { daysToRipe, endingSeason, growingNights } from "./seedfacts";
 import { FORAGE_XP, harvestXp, type Skill } from "./skills";
 import type { GameState } from "./save";
 import {
@@ -193,9 +195,34 @@ export function plant(
   if (!cropId) return fail("not a seed");
   if (g.inventory.count(seed) < 1) return fail("no seeds");
   if (!soil.indoors && g.weeds.at(x, y)) return fail("a weed is in the way");
-  if (!soil.plant(x, y, cropId, season)) return fail("cannot plant here");
+  const plot = soil.plotAt(x, y);
+  if (!plot) return fail("not dug");
+  if (plot.crop) return fail("already planted");
+  if (!soil.plant(x, y, cropId, season)) return fail("wrong season");
   g.inventory.remove(seed);
-  return { ok: true };
+  const late = lateSowing(g, cropId, soil, x, y);
+  return late ? { ok: true, note: late } : { ok: true };
+}
+
+/** The day each game last said a sowing was too late: said once a day, never saved. */
+const lateSaid = new WeakMap<GameState, number>();
+
+/** One line of news for a seed that can no longer ripen. The sowing stands. */
+function lateSowing(
+  g: GameState,
+  cropId: string,
+  soil: Farm,
+  x: number,
+  y: number,
+): string | undefined {
+  const def = cropById(cropId)!;
+  const day = g.day.clock.day;
+  const bonus = fertilizerById(soil.plotAt(x, y)?.fertilizer)?.growthBonus;
+  const days = daysToRipe(def.growDays, growthRate(g.skills) + (bonus ?? 0));
+  if (days <= growingNights(def, day, soil.indoors)) return undefined;
+  if (lateSaid.get(g) === day) return undefined;
+  lateSaid.set(g, day);
+  return `Sown too late: ${def.name.toLowerCase()} will not ripen before ${endingSeason(def, day)}.`;
 }
 
 /** Mix a fertilizer from the backpack into tilled soil. Free, like planting. */

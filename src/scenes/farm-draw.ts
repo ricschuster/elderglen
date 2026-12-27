@@ -14,6 +14,7 @@ import {
   coopSite,
   coopVisibleTier,
   barnVisibleTier,
+  waitingGoods,
 } from "../core/animals";
 import {
   cabinLookKey,
@@ -461,13 +462,15 @@ function farmInsideState(farm: FarmScene) {
   const { animals, silo, incubator } = farm.state.animals;
   const egg = incubator !== undefined;
   const filled = filledPlaces(animals, plan.building, places.length);
+  const goods = waitingGoods(farm.state, plan.building);
   return {
     plan,
     places,
     filled,
     silo,
     egg,
-    sig: `${farm.mapId} ${filled} ${silo} ${egg}`,
+    goods,
+    sig: `${farm.mapId} ${filled} ${silo} ${egg} ${goods.join()}`,
   };
 }
 
@@ -508,7 +511,7 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
   const now = farmInsideState(farm);
   farm.farmInsideSig = now?.sig;
   if (!now || !farm.textures.exists(`${FARM_PREFIX}doorway`)) return;
-  const { plan, places, filled, silo, egg } = now;
+  const { plan, places, filled, silo, egg, goods } = now;
   const tier =
     plan.building === "coop"
       ? coopVisibleTier(farm.state.animals.tier)
@@ -542,6 +545,18 @@ function drawFarmInside(farm: FarmScene, ts: number): void {
         propShadow(farm, f.x + image.width / 2, f.foot - 1, image.width - 4),
       );
   }
+  // What waits to be taken lies on the bench: the hens walk out, and an empty room hid their eggs (note 148).
+  goods.slice(0, places.length).forEach((item, i) => {
+    const key = iconKey(item);
+    const at = places[i]!;
+    if (!key || !farm.textures.exists(key)) return;
+    keep(
+      farm.add
+        .image((at.x + 0.5) * ts, (at.y + 0.5) * ts, key)
+        .setDisplaySize(10, 10)
+        .setDepth(sortDepth((at.y + 1) * ts) + 0.01),
+    );
+  });
   // The one lantern hangs from the tie beam, in front of what stands under it (note 142 N7a).
   const lantern = farmLantern(plan, tier);
   if (farm.textures.exists(`${FARM_PREFIX}lantern`))

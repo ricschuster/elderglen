@@ -10,7 +10,7 @@ import {
 import type { GameState } from "../core/save";
 import { afterLastSeat } from "../core/yeartwo";
 import type { Intent } from "../core/protocol";
-import { frame, Menu, type Row, hintLine } from "./panel";
+import { footWords, frame, Menu, type Row, hintLine } from "./panel";
 import { itemById } from "../core/items";
 import { STATE_KEY } from "./state";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
@@ -50,7 +50,12 @@ export class OrdersScene extends Phaser.Scene {
         })
         .setOrigin(0.5, 0);
       this.add
-        .text(480, 476, "Enter: read the board   Esc: close", TEXT.small)
+        .text(
+          480,
+          476,
+          footWords("Enter: read the board   Esc: close"),
+          TEXT.small,
+        )
         .setOrigin(0.5);
       const next = () => this.scene.restart({ intro: false });
       button(this, 360, 408, 240, 52, "Read the board", next);

@@ -173,3 +173,49 @@ export function move(
   }
   return { x, y };
 }
+
+/**
+ * Where a straight push into the corner of a doorway or a gap leads (note 148). The feet box is nearly as
+ * wide as a tile, so somebody whose middle is already in front of the opening still catches on its side.
+ * When a push along one axis got nowhere and the tile ahead of the middle is open, slide sideways into
+ * line, no faster than the push. Facing something solid never slides: the player means to use it.
+ */
+export function roundCorner(
+  from: Vec,
+  to: Vec,
+  delta: Vec,
+  body: Body,
+  tileSize: number,
+  blocked: (x: number, y: number) => boolean,
+): Vec {
+  const alongY = delta.x === 0 && delta.y !== 0;
+  if (!alongY && !(delta.y === 0 && delta.x !== 0)) return to;
+  const push = alongY ? delta.y : delta.x;
+  const gone = alongY ? to.y - from.y : to.x - from.x;
+  if (Math.abs(gone) > Math.abs(push) / 2) return to;
+  const here = tileOf(to, body, tileSize);
+  const step = Math.sign(push);
+  const ahead = alongY
+    ? { x: here.x, y: here.y + step }
+    : { x: here.x + step, y: here.y };
+  if (blocked(ahead.x, ahead.y)) return to;
+  // The span the middle may take so that the whole box fits the open tile's row or column.
+  const lo = alongY
+    ? here.x * tileSize + body.hw + EPS
+    : here.y * tileSize + body.h + EPS;
+  const hi = alongY
+    ? (here.x + 1) * tileSize - body.hw - EPS
+    : (here.y + 1) * tileSize - EPS;
+  const at = alongY ? to.x : to.y;
+  const want = Math.min(hi, Math.max(lo, at));
+  const slide =
+    Math.sign(want - at) * Math.min(Math.abs(want - at), Math.abs(push));
+  if (slide === 0) return to;
+  return move(
+    to,
+    alongY ? { x: slide, y: 0 } : { x: 0, y: slide },
+    body,
+    tileSize,
+    blocked,
+  );
+}

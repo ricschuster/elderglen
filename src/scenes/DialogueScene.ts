@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { dialogueKeys } from "../core/bindings";
-import { layout, typed, type Page } from "../core/dialoguepages";
+import { layout, plainLine, typed, type Page } from "../core/dialoguepages";
 import { loadDeviceSettings } from "./storage";
 import { takeEsc } from "./escape";
 import { addPortrait } from "./portrait";
@@ -51,6 +51,7 @@ export class DialogueBox {
   private start = 0;
   private done: (() => void) | undefined;
   private open = false;
+  private initial = false;
 
   constructor(
     private scene: Phaser.Scene,
@@ -111,12 +112,16 @@ export class DialogueBox {
   ) {
     this.clear();
     this.done = done;
-    const laid = layout(
-      text,
-      fit(this.avg, TEXT_W - INITIAL - 8),
-      fit(this.avg, TEXT_W),
-      notes,
-    );
+    // A short word from nobody gets no gilded letter (note 148).
+    const plain = plainLine(name, portrait, text, fit(this.avg, TEXT_W), notes);
+    const laid =
+      plain ??
+      layout(
+        text,
+        fit(this.avg, TEXT_W - INITIAL - 8),
+        fit(this.avg, TEXT_W),
+        notes,
+      );
     this.list = laid.list;
     this.at = 0;
     this.restart();
@@ -131,7 +136,8 @@ export class DialogueBox {
       return this.track(o);
     };
     // The initial: a gilded square with the first letter.
-    this.initialObjs(add, laid.initial);
+    this.initial = laid.initial !== "";
+    if (laid.initial) this.initialObjs(add, laid.initial);
     if (portrait) {
       const wx = BOX.x + BOX.w - 40 - WELL - 8;
       const wy = BOX.y + 36;
@@ -208,7 +214,8 @@ export class DialogueBox {
     // Later pages have no initial: the body starts at the left on the first line.
     this.body.setPosition(
       TEXT_X,
-      this.at === 0 && p.head ? TEXT_Y + 2 * LINE_H : TEXT_Y,
+      // The initial reaches a little below the two lines beside it.
+      this.at === 0 && p.head ? TEXT_Y + 2 * LINE_H + 6 : TEXT_Y,
     );
     // Clear of the initial, which reaches a little below the two lines beside it.
     const gap = p.head && !p.body ? 8 : 0;
@@ -268,6 +275,8 @@ export class DialogueBox {
 
   /** Only the first page has the initial. */
   private clearInitial(): void {
+    if (!this.initial) return;
+    this.initial = false;
     // The first two extras are the initial's picture and letter.
     for (const o of this.extras.splice(0, 2)) o.destroy();
   }

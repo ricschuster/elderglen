@@ -1,0 +1,252 @@
+import { describe, expect, it } from "vitest";
+import { BUNDLES, HALL_ROOMS, type BundleItem } from "../src/core/bundles";
+import { DAYS_PER_SEASON } from "../src/core/calendar";
+import {
+  goodWord,
+  prospect,
+  whereFrom,
+  whereFromSlot,
+} from "../src/core/goods";
+import {
+  FIRST_CHAIN,
+  GOALS,
+  GOAL_TESTS,
+  MAX_OPEN,
+  currentGoal,
+  dayWords,
+  hallGoals,
+  openGoals,
+  pinGoal,
+  recentGoals,
+  storyGoals,
+  tickGoals,
+} from "../src/core/goals";
+import { seeded } from "../src/core/rng";
+import { deserialize, newGame, serialize } from "../src/core/save";
+import { VISIT_SCENE, scenePlayed } from "../src/core/storyscenes";
+import { buildStage, stageList } from "../src/core/stages";
+import { VALLEY_AREAS } from "../src/core/valleymap";
+import { SHOPS } from "../src/core/villagers";
+
+const AREAS = new Set(VALLEY_AREAS.map((a) => a.id));
+/** Names a player must find alone (note 148). */
+const SECRETS = /secret woods|witch|cove|last seat|legend/i;
+const TOUCH = { profile: "touch", bindings: {} } as const;
+
+const slots: BundleItem[] = BUNDLES.flatMap((b) => b.items);
+const goods = [...new Set(slots.flatMap((s) => [s.id, ...(s.anyOf ?? [])]))];
+
+describe("goal data", () => {
+  it("names only tests, places, shops and goals that exist", () => {
+    const ids = new Set(GOALS.map((d) => d.id));
+    expect(ids.size).toBe(GOALS.length);
+    for (const d of GOALS) {
+      expect(d.done.length, d.id).toBeGreaterThan(0);
+      for (const [name, arg] of [...d.start, ...d.done]) {
+        expect(GOAL_TESTS[name], `${d.id}: ${name}`).toBeDefined();
+        if (name === "done") expect(ids.has(String(arg)), d.id).toBe(true);
+        if (name === "shop")
+          expect(
+            SHOPS.some((s) => s.id === arg),
+            d.id,
+          ).toBe(true);
+      }
+      if (d.where) expect(AREAS.has(d.where), d.id).toBe(true);
+      if (d.shop)
+        expect(
+          SHOPS.some((s) => s.id === d.shop),
+          d.id,
+        ).toBe(true);
+    }
+  });
+
+  it("keeps the words short, plain and free of secrets", () => {
+    for (const d of GOALS) {
+      expect(d.title.length, d.title).toBeLessThanOrEqual(40);
+      expect(d.how.length, d.id).toBeGreaterThan(0);
+      const text = JSON.stringify([d.title, d.how]);
+      expect(text).not.toMatch(/[\u2013\u2014]/);
+      expect(text, d.id).not.toMatch(SECRETS);
+    }
+  });
+
+  it("leaves no key word unfilled on either device", () => {
+    const g = newGame();
+    for (const c of [undefined, TOUCH])
+      for (const goal of openGoals(g, c as never))
+        expect(goal.how.join(" ")).not.toMatch(/[{}]/);
+  });
+});
+
+describe("whereFrom", () => {
+  it.each(goods)("says where %s comes from", (id) => {
+    const text = whereFrom(id);
+    expect(text).not.toContain("sooner or later");
+    expect(text).toMatch(/^[A-Z].*\.$/);
+    expect(text).not.toMatch(/[\u2013\u2014{}]|undefined|NaN|Infinity/);
+    expect(text).not.toMatch(SECRETS);
+    expect(goodWord(id)).not.toMatch(/undefined/);
+  });
+
+  it("adds what a quality slot asks", () => {
+    const silver = slots.find((s) => s.minQuality === "silver")!;
+    expect(whereFromSlot(silver)).toContain("silver quality");
+  });
+
+  it("reads the crop data", () => {
+    expect(whereFrom("parsnip")).toContain("spring");
+    expect(whereFrom("parsnip")).toContain("4 days");
+    expect(whereFrom("red-cabbage")).toContain("second year");
+  });
+});
+
+describe("first days", () => {
+  it("leads from the seeds to bed, one thing at a time", () => {
+    const g = newGame();
+    tickGoals(g);
+    expect(currentGoal(g)?.id).toBe("plant");
+    g.farm.till(5, 5);
+    g.farm.plant(5, 5, "parsnip", "spring");
+    expect(tickGoals(g).map((d) => d.id)).toEqual(["plant"]);
+    expect(currentGoal(g)?.id).toBe("water");
+    g.farm.water(5, 5);
+    expect(tickGoals(g).map((d) => d.id)).toEqual(["water"]);
+    expect(currentGoal(g)?.id).toBe("village");
+    g.day.clock.minutes = 20 * 60;
+    expect(currentGoal(g)?.id).toBe("sleep");
+    expect(recentGoals(g)).toHaveLength(2);
+  });
+
+  it("never opens more than a few at once, and hides the hall until it is seen", () => {
+    const g = newGame();
+    tickGoals(g);
+    expect(hallGoals(g)).toEqual([]);
+    g.guide.visit("hall");
+    tickGoals(g);
+    expect(hallGoals(g).length).toBeGreaterThan(0);
+    expect(storyGoals(g).length).toBeLessThanOrEqual(MAX_OPEN);
+  });
+
+  it("speaks only of rooms that have opened", () => {
+    const g = newGame();
+    g.guide.visit("hall");
+    tickGoals(g);
+    const open = new Set(
+      BUNDLES.filter((b) => b.room === HALL_ROOMS[0]!.id).map((b) => b.id),
+    );
+    for (const goal of hallGoals(g)) expect(open.has(goal.bundle!)).toBe(true);
+  });
+});
+
+describe("saves", () => {
+  it("round trips the goals", () => {
+    const g = newGame();
+    tickGoals(g);
+    g.guide.visit("hall");
+    tickGoals(g);
+    pinGoal(g, "plant");
+    const back = deserialize(serialize(g))!;
+    expect(back.goals).toEqual(g.goals);
+    expect(currentGoal(back)?.id).toBe("plant");
+    pinGoal(back, "plant");
+    expect(back.goals.pinned).toBeUndefined();
+  });
+
+  it("loads a save from before goals, without the first days", () => {
+    const { state } = buildStage(stageList()[3]!.id, seeded(1))!;
+    const raw = JSON.parse(serialize(state)) as { goals?: unknown };
+    delete raw.goals;
+    const g = deserialize(JSON.stringify(raw))!;
+    expect(g.day.clock.day).toBeGreaterThan(1);
+    expect(g.goals.beginner).toBe(false);
+    const first = new Set(
+      GOALS.filter((d) => d.chain === FIRST_CHAIN).map((d) => d.id),
+    );
+    expect(openGoals(g).some((o) => first.has(o.id))).toBe(false);
+    expect(tickGoals(g)).toEqual([]);
+    expect(recentGoals(g)).toEqual([]);
+    expect(currentGoal(g)).toBeDefined();
+  });
+
+  it("shrugs off a broken field", () => {
+    const raw = JSON.parse(serialize(newGame())) as { goals?: unknown };
+    raw.goals = { done: { nonsense: 3, plant: "x" }, pinned: 7 };
+    const g = deserialize(JSON.stringify(raw))!;
+    expect(g.goals.done).toEqual({});
+    expect(g.goals.pinned).toBeUndefined();
+  });
+});
+
+describe("the season", () => {
+  const onDay = (day: number) => {
+    const g = newGame();
+    g.day.clock.day = day;
+    g.guide.visit("hall");
+    tickGoals(g);
+    return g;
+  };
+
+  it("knows the last day to plant", () => {
+    // Cauliflower takes 12 days: the 16th is the last day that ripens in spring.
+    expect(prospect(onDay(3), "cauliflower")).toMatchObject({
+      state: "now",
+      until: 16,
+    });
+    const late = prospect(onDay(17), "cauliflower");
+    expect(late.state).toBe("wait");
+    expect(late.from).toBe(4 * DAYS_PER_SEASON + 1);
+  });
+
+  it("waits for the second year where the shop does", () => {
+    const summer = prospect(onDay(DAYS_PER_SEASON + 2), "red-cabbage");
+    expect(summer).toMatchObject({
+      state: "wait",
+      from: 5 * DAYS_PER_SEASON + 1,
+    });
+  });
+
+  it("warns when the season is nearly over, and not before", () => {
+    const warned = (day: number) =>
+      hallGoals(onDay(day))
+        .filter((o) => o.warning)
+        .map((o) => o.bundle);
+    expect(warned(3)).toEqual([]);
+    expect(warned(26)).toContain("spring-foraging");
+    const top = currentGoal(onDay(26))!;
+    expect(top.score).toBeLessThan(900);
+  });
+
+  it("writes days as a player reads them", () => {
+    expect(dayWords(16, 3)).toBe("the 16th");
+    expect(dayWords(22, 3)).toBe("the 22nd");
+    expect(dayWords(DAYS_PER_SEASON + 2, 3)).toBe("Summer 2");
+  });
+});
+
+describe("there is always a next goal", () => {
+  it.each(stageList().map((s) => s.id))("at the stage %s", (id) => {
+    const { state } = buildStage(id, seeded(1))!;
+    tickGoals(state);
+    const goal = currentGoal(state);
+    if (scenePlayed(state, VISIT_SCENE)) return;
+    expect(goal).toBeDefined();
+    if (goal!.where) expect(AREAS.has(goal!.where)).toBe(true);
+  });
+});
+
+describe("a shut shop", () => {
+  it("is not the goal on the day it stays shut", () => {
+    const g = newGame();
+    for (const id of ["plant", "water", "village", "hall"])
+      g.goals.done[id] = 1;
+    g.guide.visit("hearthwell");
+    const shut = (day: number) => {
+      g.day.clock.day = day;
+      return storyGoals(g).findIndex((o) => o.id === "store");
+    };
+    // The general store is shut on Wednesdays, day 3.
+    expect(shut(2)).toBe(0);
+    expect(shut(3)).toBeGreaterThan(0);
+    expect(shut(4)).toBe(0);
+  });
+});

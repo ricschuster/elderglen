@@ -7,6 +7,8 @@ import {
   barLabel,
   barsInset,
   eventIcon,
+  iconWords,
+  type PanelIcon,
   healthBarShown,
   shortDate,
   weatherIcon,
@@ -103,12 +105,14 @@ export class HudPanel {
   private readonly energyBar: Bar;
   private readonly healthBar: Bar;
   private readonly energyHit: Phaser.GameObjects.Rectangle;
+  private readonly iconHits: Record<PanelIcon, Phaser.GameObjects.Rectangle>;
   private readonly healthHit: Phaser.GameObjects.Rectangle;
   private uw = 960;
   private uh = 540;
   private readonly inset: number;
-  private hover: "energy" | "health" | undefined;
+  private hover: "energy" | "health" | PanelIcon | undefined;
   private pinnedTip = false;
+  private state: GameState | undefined;
 
   constructor(
     scene: Phaser.Scene,
@@ -135,25 +139,44 @@ export class HudPanel {
     this.healthBar = this.makeBar(scene);
     this.energyTag = scene.add.text(0, 0, "E", tag).setOrigin(0.5);
     this.healthTag = scene.add.text(0, 0, "H", tag).setOrigin(0.5);
-    this.tipBg = tipBox(scene, 0, 0, 40, 40).setVisible(false);
-    this.tip = scene.add.text(0, 0, "", TEXT.body).setVisible(false);
+    this.tipBg = tipBox(scene, 0, 0, 40, 40).setVisible(false).setDepth(1001);
+    this.tip = scene.add
+      .text(0, 0, "", TEXT.body)
+      .setVisible(false)
+      .setDepth(1001);
     const hit = () =>
       scene.add.rectangle(0, 0, BAR_W, BAR_H, 0xffffff, 0.001).setOrigin(0);
     this.energyHit = hit().setInteractive();
     this.healthHit = hit().setInteractive();
+    // The clock panel's small pictures say what they are (note 148).
+    const spot = () =>
+      scene.add
+        .rectangle(0, 0, 28, 28, 0xffffff, 0.001)
+        .setName("tip")
+        .setInteractive();
+    this.iconHits = { weather: spot(), season: spot(), event: spot() };
     for (const [h, which] of [
       [this.energyHit, "energy"],
       [this.healthHit, "health"],
+      [this.iconHits.weather, "weather"],
+      [this.iconHits.season, "season"],
+      [this.iconHits.event, "event"],
     ] as const) {
-      h.on("pointerover", () => (this.hover = which));
+      // The panel redraws only as the minutes pass, so the tip draws itself.
+      h.on("pointerover", () => {
+        this.hover = which;
+        this.drawTip();
+      });
       h.on("pointerout", () => {
         if (!this.pinnedTip) this.hover = undefined;
+        this.drawTip();
       });
-      // A tap shows the exact number on touch and stays until the next tap.
+      // A tap shows the words or the exact number on touch and stays until the next tap.
       h.on("pointerdown", () => {
         if (!this.touch) return;
         this.pinnedTip = !(this.pinnedTip && this.hover === which);
         this.hover = this.pinnedTip ? which : undefined;
+        this.drawTip();
       });
     }
     this.objects.push(
@@ -173,10 +196,11 @@ export class HudPanel {
       this.healthBar.fill,
       this.energyTag,
       this.healthTag,
-      this.tipBg,
-      this.tip,
       this.energyHit,
       this.healthHit,
+      ...Object.values(this.iconHits),
+      this.tipBg,
+      this.tip,
     );
   }
 
@@ -204,6 +228,10 @@ export class HudPanel {
     this.energyTag.setPosition(this.energyX() + BAR_W / 2, plate);
     this.healthTag.setPosition(this.healthX() + BAR_W / 2, plate);
     this.energyHit.setPosition(this.energyX(), top);
+    const row = PANEL_TOP + ROW_Y;
+    this.iconHits.weather.setPosition(x0 + WEATHER_X, row);
+    this.iconHits.season.setPosition(x0 + SEASON_X, row);
+    this.iconHits.event.setPosition(x0 + RIGHT_X - 14, PANEL_TOP + DATE_Y);
     this.healthHit.setPosition(this.healthX(), top);
     this.energyBar.frame.setPosition(this.energyX(), top);
     this.healthBar.frame.setPosition(this.healthX(), top);
@@ -262,27 +290,56 @@ export class HudPanel {
       );
     }
 
+    this.iconHits.event.setVisible(ev !== undefined);
+    if (!ev && this.hover === "event") this.hover = undefined;
+
     const top = this.barTop();
     this.bar(this.energyBar, energy.current, energy.max, top, true);
     this.bar(this.healthBar, health.current, health.max, top, showHealth);
 
+    this.state = g;
+    this.drawTip();
+  }
+
+  /** The words of the picture or bar under the pointer, or tapped. */
+  private drawTip(): void {
+    const g = this.state;
+    if (!g) return;
+    const { clock, energy } = g.day;
+    const { health } = g.combat;
+    const top = this.barTop();
+    const x0 = this.panelX();
     const shown = this.hover;
     this.tip.setVisible(shown !== undefined);
     this.tipBg.setVisible(shown !== undefined);
-    if (shown) {
-      const [name, cur, max, x] =
+    if (shown === "energy" || shown === "health") {
+      const [name, value, x] =
         shown === "energy"
-          ? (["Energy", energy.current, energy.max, this.energyX()] as const)
-          : (["Health", health.current, health.max, this.healthX()] as const);
-      this.tip.setText(barLabel(name, cur, max));
-      const w = Math.ceil((this.tip.width + 28) / UNIT) * UNIT;
-      const h = Math.ceil((this.tip.height + 20) / UNIT) * UNIT;
-      resizeBox(this.tipBg, w, h);
-      const bx = Math.round(x - 6 - w);
-      const by = Math.round(top + BAR_H / 2 - h / 2);
-      this.tipBg.setPosition(bx, by);
-      this.tip.setPosition(bx + 14, by + 10);
-    }
+          ? (["Energy", energy, this.energyX()] as const)
+          : (["Health", health, this.healthX()] as const);
+      this.showTip(barLabel(name, value.current, value.max), (w, h) => [
+        x - 6 - w,
+        top + BAR_H / 2 - h / 2,
+      ]);
+    } else if (shown)
+      // Left of the panel, level with its picture.
+      this.showTip(iconWords(shown, clock.day, g.weather), (w, h) => [
+        x0 - w - 4,
+        this.iconHits[shown].y - h / 2,
+      ]);
+  }
+
+  private showTip(
+    words: string,
+    at: (w: number, h: number) => [number, number],
+  ): void {
+    this.tip.setText(words);
+    const w = Math.ceil((this.tip.width + 28) / UNIT) * UNIT;
+    const h = Math.ceil((this.tip.height + 20) / UNIT) * UNIT;
+    resizeBox(this.tipBg, w, h);
+    const [x, y] = at(w, h);
+    this.tipBg.setPosition(Math.round(x), Math.round(y));
+    this.tip.setPosition(Math.round(x) + 14, Math.round(y) + 10);
   }
 
   /** An ink hand from the dial's base centre, one art pixel wide, moved a whole step an hour. */

@@ -1,4 +1,4 @@
-// The three players of note 08, as numbers. Each is a plan over the same core
+// The three players of note 08, as numbers, and note 148's newcomer. Each is a plan over the same core
 // actions, so the results stay comparable with the browser runs.
 export interface Persona {
   name: string;
@@ -101,4 +101,36 @@ export const PERSONAS: Record<string, Persona> = {
     socialEvery: 5,
     plansWholeHall: false,
   },
+  /**
+   * A new player who follows the journal's goals and the hall mark (note 148): the hands are close to the
+   * casual's, but what the hall wants is known and kept.
+   */
+  newcomer: {
+    name: "newcomer",
+    playChance: 0.9,
+    forageChance: 0.5,
+    forageMax: 6,
+    hallEvery: 4,
+    forgetWater: 0.2,
+    cropsPerBundleCrop: 2,
+    keepsForHall: true,
+    cashCrop: "parsnip",
+    cashPlots: 8,
+    savingPlots: 12,
+    fishChance: 0.25,
+    fishCasts: 5,
+    reaction: 0.3,
+    fumble: 0.5,
+    castShare: 0.5,
+    forestChance: 0.25,
+    socialEvery: 4,
+    plansWholeHall: true,
+  },
+};
+
+/** The casual's hands and habits, but the hall mark keeps wanted goods from the till (note 148, row 10). */
+PERSONAS.careless = {
+  ...(PERSONAS.casual as Persona),
+  name: "careless",
+  keepsForHall: true,
 };

@@ -1,4 +1,5 @@
 import { dueEvents, playable, type Cmd, type HeartEvent } from "./heartevents";
+import { GUIDE_FLAGS } from "./guides";
 import type { GameState } from "./save";
 import { areaRect } from "./map";
 import { shownName, villagerById } from "./villagers";
@@ -183,6 +184,6 @@ export class SceneRun {
 
 /** The run's world, read from the game state. */
 export const worldOf = (g: GameState): RunWorld => ({
-  flag: (f) => g.heartEvents.hasFlag(f),
+  flag: (f) => GUIDE_FLAGS[f]?.(g) ?? g.heartEvents.hasFlag(f),
   hearts: (who) => g.friendship.hearts(who),
 });

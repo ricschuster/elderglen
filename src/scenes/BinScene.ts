@@ -6,7 +6,7 @@ import { isOre } from "../core/ore";
 import { isToolId } from "../core/toolitems";
 import { sellMultiplier } from "../core/professions";
 import type { GameState } from "../core/save";
-import { frame, hintLine } from "./panel";
+import { footWords, frame, hintLine } from "./panel";
 import { pendingByPlayer, settlementSplitText } from "../core/settlementsplit";
 import {
   currentSession,
@@ -20,6 +20,7 @@ import { iconKey } from "./art";
 import { WINDOW_FILL } from "./panel";
 import { button, COLOR, TEXT, INK, panel, inset } from "./ui-kit";
 import { itemCell, itemIcon } from "./ui-items";
+import { hallLine, hallWants } from "../core/hallwants";
 
 /** The two grids of cells: the pack at the left, the bin at the right. */
 const COLS = 6;
@@ -47,7 +48,7 @@ interface Prompt {
 /**
  * The shipping bin screen, drawn over the paused farm. The backpack is on the
  * left and what is in the bin on the right, both as cells of icons. Tapping a
- * stack moves all of it; a right click, or a tap with "Tap: part" on, asks how
+ * stack moves all of it; a right click, or a tap with "Move: part" on, asks how
  * many to ship or takes one back. The goods last put in have their own line. Anything shipped can come back until the player
  * sleeps (`docs/design/28_shipping_bin.md`).
  */
@@ -320,7 +321,10 @@ export class BinScene extends Phaser.Scene {
     this.drawGrid(1, "The bin is empty.");
     this.drawLast();
     const at = this.entries[this.column][this.cursor[this.column]];
-    this.detail.setText(at?.words ?? "");
+    const wanted = at && hallLine(this.state, at.item);
+    this.detail.setText(
+      at ? [at.words, wanted].filter(Boolean).join("   ") : "",
+    );
     this.drawn.push(
       button(
         this,
@@ -328,7 +332,7 @@ export class BinScene extends Phaser.Scene {
         448,
         136,
         44,
-        this.partly ? "Tap: part" : "Tap: all",
+        this.partly ? "Move: part" : "Move: all",
         () => {
           this.partly = !this.partly;
           this.refresh();
@@ -357,6 +361,7 @@ export class BinScene extends Phaser.Scene {
       const cell = itemCell(this, x, y, {
         item: entry?.item,
         count: entry?.count,
+        wanted: !!entry && hallWants(this.state, entry.item),
         selected: !!entry && side === this.column && at === this.cursor[side],
       });
       this.drawn.push(cell);
@@ -384,7 +389,7 @@ export class BinScene extends Phaser.Scene {
     if (list.length === 0)
       this.drawn.push(
         this.add
-          .text(x0 + (COLS * STEP - 4) / 2, GRID_Y + 100, empty, {
+          .text(x0 + (COLS * STEP - 4) / 2, GRID_Y + ROWS * STEP + 14, empty, {
             ...TEXT.body,
             color: INK.inkSoft,
           })
@@ -543,10 +548,15 @@ export class BinScene extends Phaser.Scene {
     key(592, 330, 92, "Cancel", () => this.closePrompt());
     add(
       this.add
-        .text(480, 364, "Up and down: change   Enter: ship   Esc: cancel", {
-          ...TEXT.body,
-          color: INK.inkSoft,
-        })
+        .text(
+          480,
+          364,
+          footWords("Up and down: change   Enter: ship   Esc: cancel"),
+          {
+            ...TEXT.body,
+            color: INK.inkSoft,
+          },
+        )
         .setOrigin(0.5),
     );
   }

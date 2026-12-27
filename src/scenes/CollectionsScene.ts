@@ -14,6 +14,7 @@ import {
   hintLine,
   isHosted,
   LIST_BOTTOM,
+  footWords,
 } from "./panel";
 import { STATE_KEY } from "./state";
 import { button, TEXT, INK } from "./ui-kit";
@@ -99,7 +100,9 @@ export class CollectionsScene extends Phaser.Scene {
       // Once the bridge scene has played, the tracker says so (note 63). Not in the percent.
       scenePlayed(this.state, BRIDGE_SCENE)
         ? "The road to Evenglade is open."
-        : "Arrows: move   Enter: open   Esc: close   The valley total drops when a new ring ships.",
+        : footWords(
+            "Arrows: move   Enter: open   Esc: close   The valley total drops when a new ring ships.",
+          ),
     );
     if (this.open?.entries) return this.showGrid(this.open);
     this.grid?.destroy();
@@ -164,7 +167,7 @@ export class CollectionsScene extends Phaser.Scene {
     const entries = c.entries ?? [];
     this.menu?.destroy();
     this.menu = undefined;
-    this.note.setText("Arrows: move   Enter: back   Esc: close");
+    this.note.setText(footWords("Arrows: move   Enter: back   Esc: close"));
     const y = this.listY + 36;
     this.heading = [
       this.add.text(48, this.listY + 6, `${c.name}  ${c.done}/${c.total}`, {

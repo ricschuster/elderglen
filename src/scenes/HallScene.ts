@@ -107,6 +107,18 @@ export class HallScene extends Phaser.Scene {
     );
     closeWhenDone(this);
     this.focus(0);
+    // Open on a bundle the pack can add to, else on one still wanting: the list shows five and the sixth, the one
+    // the goal meant, stood below the fold (note 148).
+    const { hall, inventory } = this.state;
+    const held = inventory.save().flatMap((s) => (s ? [s.id] : []));
+    const list = hall.bundlesIn(this.room);
+    const wants = (b: BundleDef) =>
+      held.some((id) => !hall.problem(inventory, b.id, id));
+    const first = list.findIndex(wants);
+    const open =
+      first >= 0 ? first : list.findIndex((b) => !hall.complete(b.id));
+    if (hall.roomStatus(this.room) === "ready" && open > 0)
+      this.bundleMenu.move(open);
   }
 
   private get active(): Menu {
@@ -187,9 +199,16 @@ export class HallScene extends Phaser.Scene {
       if (slot && !isToolId(slot.id) && !ids.includes(slot.id))
         ids.push(slot.id);
     }
+    // Only goods this bundle takes have the button, and they come first (note 148).
+    const takes = (id: string) => !g.hall.problem(g.inventory, bundle.id, id);
+    ids.sort((a, b) => Number(takes(b)) - Number(takes(a)));
     const rows: Row[] = ids.map((id) => ({
       label: `${name(id)}  x${g.inventory.count(id)}`,
-      buttons: [{ text: "Hand in", run: () => this.give(bundle.id, id) }],
+      ...(takes(id)
+        ? {
+            buttons: [{ text: "Hand in", run: () => this.give(bundle.id, id) }],
+          }
+        : { detail: "Not for this one", dim: true, buttons: [] }),
     }));
     this.packMenu.setRows(
       rows.length > 0

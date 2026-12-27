@@ -1,7 +1,7 @@
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
 import { nextBackpack, upgradeBackpack } from "../core/upgrades";
-import { fullPanel } from "./panel";
+import { footWords, fullPanel } from "./panel";
 import { STATE_KEY } from "./state";
 import { button, TEXT, INK } from "./ui-kit";
 
@@ -42,7 +42,7 @@ export class PackOfferScene extends Phaser.Scene {
     button(this, 510, 380, 220, 60, "Close", () => this.close(), {
       danger: true,
     });
-    line(484, "Enter: buy   Esc: close", INK.inkSoft);
+    line(484, footWords("Enter: buy   Esc: close"), INK.inkSoft);
     this.input.keyboard?.on("keydown-ENTER", buy);
     this.input.keyboard?.on("keydown-ESC", () => this.close());
   }

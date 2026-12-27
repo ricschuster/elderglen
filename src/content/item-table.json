@@ -3113,6 +3113,12 @@
     "keep": true
   },
   {
+    "id": "oriel-trunk",
+    "name": "Oriel's trunk",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "ornamental-hay-bale",
     "name": "Ornamental hay bale",
     "sellPrice": 0,

@@ -420,6 +420,14 @@ export class Bot {
     // A level 5 skill opens the profession scene after the action that earned
     // it, and the farm stays paused until one is chosen.
     if (k === "KeyC" || k === "KeyX") await this.pickProfession();
+    // Z asks before it ends the day (note 148): the answer here is Yes.
+    if (
+      k === "z" &&
+      (await this.p.evaluate(() => window.__game.scene.isActive("bed")))
+    ) {
+      await this.p.keyboard.press("Enter");
+      await sleepMs(wait);
+    }
   }
   /** Answer the profession scene if it is open: key 1, or 2 with PROFESSION=2. */
   async pickProfession() {
@@ -631,6 +639,17 @@ export class Bot {
     if (await on()) finding("a story scene could not be skipped");
   }
 
+  /** The words in the dialogue box on screen. */
+  boxWords() {
+    return this.p.evaluate(() =>
+      window.__game.scene
+        .getScene("dialogue")
+        .children.list.filter((o) => o.type === "Text" && o.visible)
+        .map((o) => o.text)
+        .join(" | "),
+    );
+  }
+
   /**
    * Close a story screen the game opens by itself in the morning (the Greencoat
    * when the mines open, the cave choice, the orders board intro). It pauses the
@@ -641,12 +660,13 @@ export class Bot {
     if (this.skipScenes) await this.skipScene();
     for (let i = 0; i < 3; i++) {
       const open = await this.p.evaluate(() =>
-        ["greencoat", "cave-choice", "orders", "name-horse"].filter((k) =>
-          window.__game.scene.isActive(k),
+        ["greencoat", "cave-choice", "orders", "name-horse", "dialogue"].filter(
+          (k) => window.__game.scene.isActive(k),
         ),
       );
       if (open.length === 0) return;
-      log(`closing ${open} (opened by the game)`);
+      const words = open.includes("dialogue") ? await this.boxWords() : "";
+      log(`closing ${open} (opened by the game) ${words}`);
       await this.p.keyboard.press("Escape");
       await sleepMs(500);
     }

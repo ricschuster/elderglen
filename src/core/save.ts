@@ -1,5 +1,6 @@
 import { cropById } from "./crops";
 import { giveBedroomBeds } from "./bedroombed";
+import { giveTrunk, markTrunkGiven } from "./orieltrunk";
 import { FARM_STORE, GREENHOUSE_STORE } from "./mapstore";
 import {
   PlacedStore,
@@ -91,6 +92,8 @@ import type { HeartEvents, HeartEventsSave } from "./heartevents";
 import { Quests, type QuestsSave } from "./quests";
 import { FishLog, type FishingSave } from "./fishing";
 import { Guide } from "./guide";
+import { isLesson, type LessonId } from "./lessons";
+import { loadGoals, newGoals, saveGoals, type GoalsState } from "./goals";
 import { Tackle, type TackleSave } from "./tackle";
 import { Pots, type PotsSave } from "./pots";
 import { Equipment } from "./equipment";
@@ -119,7 +122,7 @@ import {
   type ToolTiers,
   type Upgradable,
 } from "./upgrades";
-import { isObject } from "./guards";
+import { isNum, isObject } from "./guards";
 import { loadGuestFields, type BuildRule } from "./buildrule";
 
 /**
@@ -279,6 +282,10 @@ export interface WorldState {
   fishing: FishLog;
   /** What the in-game Guide has seen (note 101). */
   guide: Guide;
+  /** The first lessons learned (note 148); absent on a farm that gets none. */
+  lessons?: LessonId[];
+  /** Story goals: which are met, and the one kept on screen (note 148). */
+  goals: GoalsState;
   /** Bait and lures on each rod (note 21). */
   tackle: Tackle;
   /** Shellfish pots on the water, and the shellfish landed. */
@@ -407,6 +414,7 @@ export function newGame(
     quests: new Quests(),
     fishing: new FishLog(),
     guide: new Guide(),
+    goals: newGoals(),
     tackle: new Tackle(),
     pots: new Pots(),
     combat: players.get(LOCAL_PLAYER).combat,
@@ -431,6 +439,7 @@ export function newGame(
     maps.get(HOUSE_MAP),
     HOUSE_MAP,
   );
+  markTrunkGiven(world as unknown as GameState);
   return world as unknown as GameState;
 }
 
@@ -545,6 +554,11 @@ interface SaveData {
   storyDay?: number;
   storyLastSeatDay?: number;
   storyBridgeDay?: number;
+  storyArrival?: true;
+  /** The first lessons learned (note 148). Only farms started with them have it. */
+  lessons?: string[];
+  /** Only on farms begun on the new game screen (note 148). */
+  storyGuides?: { farmDay: number };
   storyTrail?: Record<string, { step: number; day: number }>;
   /** Absent in saves made before professions existed. */
   professions?: ReturnType<Skills["saveProfessions"]>;
@@ -632,6 +646,8 @@ interface SaveData {
   guide?: string[];
   guidePlaces?: string[];
   guideShops?: string[];
+  /** Absent in saves made before story goals (note 148): a farm under way. */
+  goals?: GoalsState;
   /** Absent in saves made before bait and lures. */
   tackle?: TackleSave;
   /** Absent in saves made before shellfish pots. */
@@ -888,6 +904,9 @@ export function serialize(
     ...(g.story.bridgeDay !== undefined
       ? { storyBridgeDay: g.story.bridgeDay }
       : {}),
+    ...(g.story.arrival ? { storyArrival: true as const } : {}),
+    ...(g.lessons ? { lessons: [...g.lessons] } : {}),
+    ...(g.story.guides ? { storyGuides: { ...g.story.guides } } : {}),
     storyTrail: structuredClone(g.story.trail),
     toolTiers: { ...g.toolTiers },
     canWater: g.canWater,
@@ -935,6 +954,7 @@ export function serialize(
     guide: (g.guide.sweep(g), g.guide.save()),
     guidePlaces: g.guide.savePlaces(),
     guideShops: g.guide.saveShops(),
+    goals: saveGoals(g.goals),
     tackle: g.tackle.save(),
     pots: g.pots.save(),
     combat: g.players.get(LOCAL_PLAYER).combat.save(),
@@ -1518,10 +1538,13 @@ export function deserialize(text: string): GameState | undefined {
       ? { [farmTypeById(g.farmType).map]: raw.farmLayoutRev }
       : {}),
   });
+  loadGoals(g, raw.goals);
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
   // A save already past the first upgrade gets its bedroom bed here, once (note 134).
   giveBedroomBeds(g);
+  // A farm from before the trunk gets it here, once (note 148).
+  giveTrunk(g);
   return g;
 }
 
@@ -1549,6 +1572,12 @@ function loadStory(g: GameState, raw: Record<string, unknown>): void {
     g.story.lastSeatDay = raw.storyLastSeatDay as number;
   if (Number.isInteger(raw.storyBridgeDay))
     g.story.bridgeDay = raw.storyBridgeDay as number;
+  if (raw.storyArrival === true) g.story.arrival = true;
+  if (Array.isArray(raw.lessons)) g.lessons = raw.lessons.filter(isLesson);
+  if (isObject(raw.storyGuides))
+    g.story.guides = {
+      farmDay: isNum(raw.storyGuides.farmDay) ? raw.storyGuides.farmDay : 0,
+    };
   if (isObject(raw.storyTrail))
     for (const [id, t] of Object.entries(raw.storyTrail))
       if (isObject(t) && Number.isInteger(t.step) && Number.isInteger(t.day))

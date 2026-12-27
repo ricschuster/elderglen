@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import { respawnAreaForage } from "../core/areas";
 import { dateOf } from "../core/calendar";
+import { newGuides } from "../core/guides";
 import { FARM_TYPES } from "../core/farmtypes";
 import {
   BOOT_COLOURS,
@@ -21,18 +22,18 @@ import {
   skinTonesFor,
   withBody,
 } from "../core/look";
-import { ownWakeStand } from "../core/homes";
-import { LOCAL_PLAYER } from "../core/playerid";
 import { startGame } from "../core/toolbar";
 import { maps } from "../content/maps";
 import { warmUp } from "./art-options";
 import type { BakeAhead } from "./bake-ahead";
 import { paintLook } from "./art";
 import { PLAYER_BODY_KEY } from "./art-body";
+import { paintPet, PET_SHEET_KEY } from "./art-pet";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { nightSave } from "./storage";
 import { STATE_KEY } from "./state";
-import { fullPanel } from "./panel";
+import { footWords, fullPanel } from "./panel";
+import { titleBackdrop } from "./title-flow";
 import { COLOR, INK, TEXT, button, inset, type UiButton } from "./ui-kit";
 
 const DIRS = ["down", "right", "up", "left"] as const;
@@ -41,6 +42,7 @@ const X1 = 566; // right half: controls
 const ROW_H = 28;
 const TOP = 56;
 const CHIP_H = 28;
+const START_HINT = "Name yourself and your farm, then press OK.";
 
 interface Row {
   y: number;
@@ -71,10 +73,11 @@ export class CreatorScene extends Phaser.Scene {
   private dir = 0;
   private turner?: Phaser.Time.TimerEvent;
   private sprite?: Phaser.GameObjects.Image;
-  private pet?: Phaser.GameObjects.Rectangle;
-  private petInitial?: Phaser.GameObjects.Text;
+  private pet?: Phaser.GameObjects.Image;
   private perk?: Phaser.GameObjects.Text;
   private ok?: UiButton;
+  /** What is still missing before OK works. */
+  private hint?: Phaser.GameObjects.Text;
 
   constructor() {
     super("creator");
@@ -98,6 +101,7 @@ export class CreatorScene extends Phaser.Scene {
   create(): void {
     // The first maps are painted while the player chooses (note 147 W3).
     this.warm = warmUp(this, startGame());
+    titleBackdrop(this);
     fullPanel(this);
     this.add.text(60, 50, "New game", TEXT.title);
     inset(this, 56, 96, 384, 320);
@@ -110,12 +114,13 @@ export class CreatorScene extends Phaser.Scene {
       .setScale(4)
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", () => this.turn());
-    this.pet = this.add.rectangle(330, 310, 40, 40, 0xd9a05b, 1);
-    this.petInitial = this.add
-      .text(330, 310, "C", { ...TEXT.body, color: INK.ink })
-      .setOrigin(0.5);
+    paintPet(this, this.look.pet);
+    this.pet = this.add
+      .image(330, 330, PET_SHEET_KEY, "down-0")
+      .setOrigin(0.5, 1)
+      .setScale(4);
     this.add
-      .text(248, 388, "Tap to turn", {
+      .text(248, 388, footWords("Tap to turn"), {
         ...TEXT.body,
         color: INK.light,
         stroke: INK.outline,
@@ -187,7 +192,7 @@ export class CreatorScene extends Phaser.Scene {
           ...this.look,
           pet: { ...this.look.pet, kind: PET_KINDS[i]! },
         }),
-      60,
+      70,
     );
     this.strip(
       "Coat",
@@ -217,6 +222,10 @@ export class CreatorScene extends Phaser.Scene {
       ...TEXT.small,
       wordWrap: { width: 380 },
     });
+
+    this.hint = this.add
+      .text(60, 476, "", { ...TEXT.body, color: INK.gold })
+      .setOrigin(0, 0.5);
 
     this.button(536, 476, "Random", () =>
       this.set(randomLook(this.look, Math.random)),
@@ -248,18 +257,19 @@ export class CreatorScene extends Phaser.Scene {
       callback: () => this.turn(),
     });
     this.sprite?.setFrame(`${DIRS[this.dir]}-0`);
+    this.pet?.setFrame(`${DIRS[this.dir]}-0`);
   }
 
   private refreshAll(): void {
     paintLook(this, PLAYER_KEY, this.look);
     this.sprite?.setFrame(`${DIRS[this.dir]}-0`);
-    const coat = PET_COATS[this.look.pet.kind][this.look.pet.coat];
-    this.pet?.setFillStyle(Phaser.Display.Color.HexStringToColor(coat).color);
-    this.petInitial?.setText(this.look.pet.kind[0]!.toUpperCase());
-    this.perk?.setText(FARM_TYPES[this.farm]?.perk ?? "");
+    paintPet(this, this.look.pet);
+    this.pet?.setFrame(`${DIRS[this.dir]}-0`);
     for (const r of this.rows) r.refresh();
     const ready = canStart(this.look);
     this.ok?.setDisabled(!ready);
+    this.perk?.setText(FARM_TYPES[this.farm]?.perk ?? "");
+    this.hint?.setText(ready ? "" : START_HINT);
     this.rows.forEach((r, i) =>
       r.frame.setStrokeStyle(2, COLOR.gold, i === this.focus ? 1 : 0),
     );
@@ -418,7 +428,7 @@ export class CreatorScene extends Phaser.Scene {
           this.dragging?.field === field &&
           this.dragging.c === b.c
         )
-          set(b.c, (p.x - b.x) / BAR_W);
+          set(b.c, (this.menuX(p) - b.x) / BAR_W);
     });
     for (const b of bars)
       this.add
@@ -428,7 +438,7 @@ export class CreatorScene extends Phaser.Scene {
         .on("pointerdown", (p: Phaser.Input.Pointer) => {
           this.focus = this.rows.indexOf(row);
           this.dragging = { field, c: b.c };
-          set(b.c, (p.x - b.x) / BAR_W);
+          set(b.c, (this.menuX(p) - b.x) / BAR_W);
         });
     this.input.on("pointerup", () => (this.dragging = undefined));
     const row: Row = {
@@ -479,6 +489,11 @@ export class CreatorScene extends Phaser.Scene {
 
   private sliders: ((p: Phaser.Input.Pointer) => void)[] = [];
   private dragging?: { field: string; c: number };
+
+  /** Where the pointer is across the menu box, whatever the window's size. */
+  private menuX(p: Phaser.Input.Pointer): number {
+    return this.cameras.main.getWorldPoint(p.x, p.y).x;
+  }
 
   private drag(p: Phaser.Input.Pointer): void {
     for (const s of this.sliders) s(p);
@@ -533,14 +548,15 @@ export class CreatorScene extends Phaser.Scene {
       Math.random,
     );
     respawnAreaForage(state, Math.random);
+    // Cuthbert's welcome is owed until it has been seen or skipped (note 148).
+    state.story.arrival = true;
+    // The first lessons, on new farms only.
+    state.lessons = [];
+    // And only a farm begun here is called on by the guides.
+    state.story.guides = newGuides();
     nightSave(state);
     this.registry.set(STATE_KEY, state);
-    // The first morning starts in the house, below the foot of the bed (owner, 2026-12-13; Stardew).
-    const bed = ownWakeStand(state, LOCAL_PLAYER);
-    this.scene.start(
-      "farm",
-      bed ? { map: bed.map, entry: "door", x: bed.x, y: bed.y } : undefined,
-    );
+    this.scene.start("intro");
   }
 
   /** A kit button centred on (x, y), 128 by 36, with a ring for the keyboard cursor. */

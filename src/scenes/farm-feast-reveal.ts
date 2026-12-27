@@ -1,3 +1,4 @@
+import { headTop } from "./farm-walkers";
 import type Phaser from "phaser";
 import { planReveal } from "../core/feastreveal";
 import { sortDepth } from "./depth";
@@ -43,7 +44,7 @@ export function playFeastReveal(
   });
   const follow = () => {
     sprite.box.setDepth(sortDepth(sprite.box.y));
-    sprite.tag.setPosition(sprite.box.x, sprite.box.y - 13);
+    sprite.tag.setPosition(sprite.box.x, sprite.box.y - headTop(sprite.box));
   };
   const alive = () => busy.has(giverId) && sprite.box.active;
   const walk = (

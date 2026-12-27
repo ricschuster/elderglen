@@ -1,4 +1,5 @@
 import { hallRestored } from "../core/bundles";
+import { isGuideScene } from "../core/guides";
 import { HALL_ART_MAP } from "../core/hall-art";
 import {
   asEvent,
@@ -14,7 +15,7 @@ import { villagerLook } from "../core/villager-look";
 import { skullTop } from "./portrait";
 import { bridgeState } from "../core/bridge";
 import { paintHall } from "./hall-draw";
-import { PROP_KINDS, propTexture } from "./story-props";
+import { propKind, propTexture } from "./story-props";
 import Phaser from "phaser";
 import { audio } from "../audio/engine";
 import { isSfx } from "../core/audio";
@@ -64,6 +65,7 @@ import {
 } from "./art-body";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
 import { DEPTH, sortDepth } from "./depth";
+import { copyFarmPictures } from "./stage-farm";
 import { StageCanopies, drawStageTrees } from "./stage-trees";
 import { outsideColour } from "./art-interiors";
 import { drawPiece, drawScenery, lightScenery } from "./art-scenery";
@@ -71,12 +73,13 @@ import { POOL_KEY, poolStamp, poolTexture } from "./night-pool";
 import { drawMapArtBeside, type MapLayerArt } from "./mapart";
 import { MAP_PASSES } from "./map-passes";
 import { PLAYER_KEY } from "./placeholder-textures";
-import { WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
+import { footWords, WINDOW_FILL, WORLD_ZOOM_KEY } from "./panel";
 import { takeEsc } from "./escape";
 import { STATE_KEY } from "./state";
-import { resumeSave } from "./storage";
+import { loadDeviceSettings, resumeSave } from "./storage";
 import { DialogueBox } from "./DialogueScene";
 import { villagerById } from "../core/villagers";
+import type { FarmScene } from "./FarmScene";
 import { COLOR, INK, TEXT, button } from "./ui-kit";
 
 export interface HeartEventData {
@@ -234,7 +237,7 @@ export class HeartEventScene extends Phaser.Scene {
         .setDepth(50),
     );
     const skip = this.add
-      .text(930, 14, "Skip (Esc)", {
+      .text(930, 14, footWords("Skip (Esc)"), {
         ...TEXT.body,
         color: INK.light,
         stroke: INK.outline,
@@ -527,7 +530,12 @@ export class HeartEventScene extends Phaser.Scene {
   }
 
   private lineText(id: string): string {
-    const text = (this.story ? STORY_LINES : LINES)[id] ?? id;
+    // A story line may have a second wording for a touch screen.
+    const touch =
+      this.story && loadDeviceSettings().profile === "touch"
+        ? STORY_LINES[`${id}.touch`]
+        : undefined;
+    const text = touch ?? (this.story ? STORY_LINES : LINES)[id] ?? id;
     return text.replace("{name}", this.state.look.name || "Our farmer");
   }
 
@@ -601,7 +609,9 @@ export class HeartEventScene extends Phaser.Scene {
     if (isWeddingId(this.event.id))
       for (const mark of weddingDress(season))
         for (const o of drawPiece(this, mark, season)) this.world(o);
-    const trees = drawStageTrees(this, this.state, id, season, this.ts);
+    const trees =
+      copyFarmPictures(this, id) ??
+      drawStageTrees(this, this.state, id, season, this.ts);
     for (const o of trees) this.world(o);
     this.canopies = new StageCanopies(art, trees);
     for (const layer of art) for (const o of layer.objects) this.world(o);
@@ -733,7 +743,7 @@ export class HeartEventScene extends Phaser.Scene {
   }
 
   private put(c: Extract<Cmd, { cmd: "put" }>): void {
-    const def = PROP_KINDS[c.kind];
+    const def = propKind(c.kind);
     if (!def) return;
     const at = c.xy
       ? { x: c.xy[0], y: c.xy[1] }
@@ -761,7 +771,7 @@ export class HeartEventScene extends Phaser.Scene {
   }
 
   private sortProp(p: Prop): void {
-    const def = PROP_KINDS[p.kind]!;
+    const def = propKind(p.kind)!;
     const up = p.up ?? 0;
     const foot = p.img.y + p.img.displayHeight * (1 - p.img.originY) + up;
     // On a counter it is drawn over it, and still behind whoever stands in front.
@@ -1297,8 +1307,20 @@ export class HeartEventScene extends Phaser.Scene {
     this.fadeRect.setFillStyle(0x000000, 0);
     if (this.replay) return this.close();
     if (this.story) {
-      finishStory(this.state, this.story.id);
+      const words = finishStory(this.state, this.story.id);
       resumeSave(this.state);
+      const farm = this.scene.get("farm") as FarmScene;
+      // Said on the farm, so a skip is still one press.
+      if (words) farm.message = words;
+      const me = this.actors.get("player");
+      if (me && !this.run.wasSkipped && isGuideScene(this.story.id))
+        farm.standAt(
+          {
+            x: Math.floor(me.box.x / this.ts),
+            y: Math.floor(me.baseY / this.ts),
+          },
+          me.dir,
+        );
       return this.close();
     }
     if (isWeddingId(this.event.id)) {

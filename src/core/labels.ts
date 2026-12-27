@@ -80,7 +80,7 @@ const SERVICES: Record<string, string> = {
   "board-news": "Road News Board",
   trader: "Road Trader",
   "rain-seller": "Rain Peddler",
-  festival: "Village Green",
+  festival: "Signpost",
   "festival-leave": "Way Home",
   "cake-table": "Cake Table",
   "market-stall": "Market Stall",
@@ -162,11 +162,12 @@ export function serviceLabel(kind: string, id: string): string | undefined {
  * built as shells by #646). Nobody stands behind them until villagers (#599).
  */
 export const COUNTER_LINES: Record<string, string> = {
-  "counter-healer": "The healer's counter. Nobody is here yet.",
-  "counter-inn": "The inn's counter. Nobody is here yet.",
-  "counter-library": "The library desk. Nobody is here yet.",
-  "counter-hatter": "The hatter's counter. Nobody is here yet.",
-  "counter-outpost": "The post counter. Nobody is here yet.",
+  "counter-healer": "The healer's counter. Nobody is at it just now.",
+  "counter-inn": "The inn's counter. Nobody is at it just now.",
+  "counter-library": "The library desk. Nobody is at it just now.",
+  "counter-hatter": "The hatter's counter. Nobody is at it just now.",
+  "counter-outpost":
+    "The post counter, for letters and parcels. Goods for the hall go to the hall itself: over the stone bridge by the smithy, then north.",
 };
 
 /** The line a stand-in counter or board says, if the kind has one. */
@@ -178,6 +179,9 @@ export interface LabelTag {
   x: number;
   y: number;
   text: string;
+  /** The drawn size, when known; else a guess from the text. */
+  w?: number;
+  h?: number;
 }
 
 /** Rough size of an 8px tag: pixels per character plus padding, and the height. */
@@ -236,18 +240,21 @@ export function mergeGroups(tags: LabelTag[], near: number): number[][] {
  * Returns the y offsets to add (zero or negative), in the input order.
  */
 export function stackOffsets(tags: LabelTag[]): number[] {
-  const placed: { x: number; y: number; w: number }[] = [];
+  const placed: { x: number; y: number; w: number; h: number }[] = [];
   return tags.map((t) => {
-    const w = widthOf(t.text);
+    const w = t.w ?? widthOf(t.text);
+    const h = t.h ?? TAG_H;
     let y = t.y;
     for (let guard = 0; guard < 20; guard++) {
       const hit = placed.find(
-        (p) => Math.abs(p.x - t.x) < (p.w + w) / 2 && Math.abs(p.y - y) < TAG_H,
+        (p) =>
+          Math.abs(p.x - t.x) < (p.w + w) / 2 &&
+          (p.y >= y ? p.y - p.h < y : y - h < p.y),
       );
       if (!hit) break;
-      y = hit.y - TAG_H;
+      y = hit.y - hit.h;
     }
-    placed.push({ x: t.x, y, w });
+    placed.push({ x: t.x, y, w, h });
     return y - t.y;
   });
 }

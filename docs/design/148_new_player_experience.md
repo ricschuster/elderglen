@@ -1,0 +1,430 @@
+# 148 The new player's way in, and through ring 1
+
+Status: running from 2026-12-26 (owner's goal). This note holds the rulings, the finish line, the design and the
+state of the run, so a fresh session can go on from it.
+
+## Why
+
+The owner, 2026-12-26: a new player should find their way around the game and complete ring 1 without getting too
+frustrated. Before this work a new game went from a blank page to a list of save slots, then to a farm at 6:00 with a
+box of key names. Nothing said who the player is, what to do, or that the village hall exists. The journal was empty.
+
+## Owner rulings (2026-12-26)
+
+1. **Intro:** Oriel's short letter, a cart ride into the valley with Aldreth, a welcome by Cuthbert at the farm. About a
+   minute. One press skips it. Oriel's note stays a plain welcome (note 09).
+2. **Guidance:** story goals in the journal, one small goal line on screen, a mark on the Map page. The line can be
+   switched off in Options. Nothing is forced or timed.
+3. **Guides:** a fitting villager for each main system, who comes to the farm or meets the player on the spot, with a small
+   gift. Five or six short visits over spring.
+4. **Balance:** small fixes to numbers and rules, only where test play shows a new player stuck. Each is listed here with
+   its reason. The 30 bundles and six rooms keep their shape.
+5. **Loading and title:** a painted view of the valley at dawn. The loading bar sits on it, then it becomes the title with
+   Continue, New game, Load and Options. Save slots get their own page.
+6. **Hall goods:** items an open bundle still needs carry a small mark in the pack, shop and bin, once the player has seen
+   the hall's list. No question, no block. (Replaces the "no sell warning" ruling of note 08.)
+7. **The owner's own pain points:** not knowing what to do next; controls and menus; not seeing what is growing in a bed or how
+   long a crop takes, in the menu or the store.
+8. **Allowed without asking:** pull requests with auto-merge, long playtests, installs on the two tablets, new art after an
+   independent reviewer passes it (listed below for the owner). At most three agents at once.
+9. All other decisions are Claude's, and are written here.
+
+## The finish line
+
+Claude's criteria. The goal is met when every row is met by the evidence named, on the final build.
+
+| # | A new player... | Evidence |
+| --- | --- | --- |
+| 1 | sees something moving within a second of opening the game, and never a blank page or a silent failure | Timed on the production build; a broken download shows words and a retry |
+| 2 | knows who they are, whose farm this is and what to try first when they get control, at most 90 s after OK, skippable by one press | Fresh players say it back; a script times it |
+| 3 | plants, waters and sleeps on day 1 with no outside help, and finds the shop and the hall by day 3 | Fresh players (below) |
+| 4 | always has a next goal that names what to do and where, from day 1 to the end of ring 1 | A test walks a whole finished run and finds no day without one |
+| 5 | meets each system (crops, shop, hall, fishing, mines, animals, crafting) through a person, at a good time, one a day at most, on both farm types, and loses nothing by ignoring it | Core tests, and a playtest script that plays each visit |
+| 6 | can find out in the game where every good that a bundle wants comes from, and is told in time when a season is running out | A test covers every good of all 30 bundles |
+| 7 | can see for any plant what it is, how long it still needs and whether it is dry, and for any seed its days and seasons, in the shop, pack and Guide | Tests, and pictures on desktop and tablet |
+| 8 | is told which key or tap does what at the thing in front of them, in the words of their own device | Playtest script for desktop and touch |
+| 9 | does not sell what the hall needs without seeing that it is needed | Tests and pictures |
+| 10 | gets to the end: a middling player who follows the goals finishes ring 1, and a careless one keeps finishing bundles | `sim:finish` with a persona that knows only what the goals say |
+| 11 | who already plays sees no beginner's scenes in an old save | Test on an old save |
+
+**Fresh players.** The proof for rows 2, 3 and 8 is a player who knows nothing: an agent that sees only the screen and sends
+key presses and clicks (`scripts/playtest/fresh.mjs`), and may not read the code or the notes. The game stands still while it
+thinks. One plays before any change (the baseline). On the final build three play the first days, one of them by touch, and
+others start from later saves and are asked what they would do next. Passing means: nothing rated 4 or 5 of 5 for
+frustration, an overall rating of 2 or less from each, and the right answer to "what is your next goal". It is not a real
+person, so the owner's own look stays the last word.
+
+## Design
+
+### The front door
+
+- `index.html` draws the dawn sky and the name at once, without waiting for any script; the painted picture and a bar follow. A
+  failed load says so and offers Try again.
+- **Title:** the picture fills the window with a slow drift of mist, smoke from the chimney and a lit window. Buttons: Continue
+  (names the farm and the day; only with a save), New game (takes the first free slot), Load (the slot cards that
+  were the title), Play together, Options.
+
+### The opening
+
+- **The letter** (vellum, one page), then **the cart:** the road, the hills going by, Aldreth at the reins and the player
+  behind, four or five short lines. Then **the farm:** Cuthbert at the door, formal and undone. He gives the farm over, points at the
+  tools and the seed, and says the hall would be glad of a visit. Skip is always on screen.
+
+### Goals
+
+- A goal is data (`src/content/goals.json`): a title, what to do, where (a place on the Map), a start test and a done test.
+  **Both tests read the game state,** never "was the lesson shown", so a player who already did it is never told to do
+  it, and nothing can be missed or done in the wrong order. Old saves work for the same reason.
+- **Chains:** first days; then one short chain for each system; then the hall.
+- **The hall's goals are made from the bundles:** for each open bundle the goods still missing that can be got now, and where
+  each comes from. Goods of another season wait, and say when.
+- **The journal opens on Goals.** The goal line shows one: the one the player pinned, else the most pressing.
+- A test walks a run from day 1 to the end and fails on a day with no goal.
+
+### Guides
+
+One visit a day at most, in the morning on leaving the house, never on a festival, the pet's day or a day with another scene. A
+missed one waits. What is true already is skipped.
+
+| Who | When | Teaches | Brings |
+| --- | --- | --- | --- |
+| Cuthbert | Day 1, part of the opening | The farm, the tools, bed; the hall | The key to the farm |
+| Alder | Day 2 | Reading a bed; seasons; days to grow | A few seeds |
+| Dilly | From day 3, first dry morning (built, note 122) | The pet | The pet |
+| Rushie | Day 4 or later | Fishing, what the water holds | The Reed Pole |
+| Tilda | Once there is wood to show for it | Crafting, a chest, the carpenter, the coop | Wood |
+| Maren | At the mine, on the first visit; an invitation comes by post | Rocks, the ladder, the lift, a fight | A starter weapon (as built) |
+| Cuthbert | At the hall, on the first visit | Bundles, one shelf at a time | nothing |
+
+- _Considered:_ all by letter (nobody meets anyone); all by Cuthbert (one voice for everything).
+
+### Reading the world
+
+- **Crops:** pointing at a plant (hover, or a long press by touch) shows its name, days left, and "Needs water". A plant that
+  cannot ripen before the season ends says so.
+- **Seeds:** the shop, the pack and the Guide show seasons, days to grow, regrowth and what the crop sells for. A seed sown too late for the
+  season gets one line of warning, not a refusal.
+- **Prompt:** at a thing that can be used, a small line names the key and the act ("X Talk", "X Open").
+- **The key box** is replaced by a line for what is needed now, and How to in the Guide for the rest.
+- **Hall mark:** ruling 6.
+
+## State of the run
+
+Filled in as packages land.
+
+### Coordinator's state (2026-12-26, morning, now history)
+
+- **Branches:** `feat/new-player-experience` in the main folder is the branch the packages are merged into; it goes to `main`
+  by pull request. Packages are built in worktrees under `.claude/worktrees/` (`node_modules` is a symlink there, never
+  committed): `np-goals` (`wp/np-goals`, G1), `np-reading` (`wp/np-reading`, R1), `np-front` (`wp/np-front`, F1, built by Claude).
+- **Known so far:** the finishing bot at the intermediate level ends ring 1 on day 162 and 189 (seeds 1 and 2), knowing what
+  the bundles want. The careless persona finishes no room in 224 days (6 runs). The pet on the new game screen is an orange
+  square with a letter.
+- **F1, the front door (built, with placeholder pictures):** the loading view is in `index.html` and driven by
+  `src/boot-screen.ts`; a script or pictures that do not load say so, with Try again. The title is the picture with Continue,
+  New game, Load, Play together and Options; the slot cards are the Load page (`slots`). The new game screen shows the real pet
+  and says what OK waits for, and its colour bars now follow the pointer in every window size. Check:
+  `scripts/playtest/front-door.mjs`. The pictures are `art/title/title-valley.png` (640 by 360) and `title-name.png` (220 by 64).
+- **I1, the opening (built):** `IntroScene` (the letter, then the cart with Lane) and the story scene `arrival` (Cuthbert at the farm,
+  `src/content/story-scenes/arrival.json`, marks `ar_*` on both farms), owed by `story.arrival`, which only the new game screen
+  sets. It ends before the house door, where control starts. 38 s at an easy pace; Escape skips it all. Check:
+  `scripts/playtest/opening.mjs`. The title art is drawn (`wp/np-title-art`); the cart's is being drawn.
+- **Order after that:** a separate shape pass and an independent reviewer for the title and cart art; V1 the guide visits; H1 the hint box replaced and
+  what the baseline finds; then balance, the three fresh players and later stages, all playtests, both tablets, the handoff.
+
+### Coordinator's state (2026-12-26, afternoon, now history)
+
+- **Everything built is merged on `wp/np-front`** (worktree `.claude/worktrees/np-front`): G1, R1, F1, I1, the title and cart
+  art with its shape pass and review, V1, H1 and the balance fixes. No package branch is ahead of it. Nothing is pushed yet.
+- **Proven rows:** 1, 4, 5, 6, 7, 9, 10, 11. Rows 2, 3 and 8 wait on the fresh players.
+- **Fresh players:** 1 (keys), 2 (touch) and 3 (keys, Woodland) each met one or two moments of cost 4, all fixed. 4 (touch) and 5 (keys) passed. A pass needs no 4 or 5 and 2 or less overall, from three first days players, one by touch, on
+  the final build. The three first days runs are done (`p4`, `p5`, `p6`). So: players from later saves
+  (`STAGE=`, for example `day-28-first-bundle`, `season-fall`, `hall-3`).
+- **One browser at a time**, a Monitor beside each long job, restart the dev server (port 5213) after each edit.
+- **To rerun after the last fix:** `front-door`, `opening`, `guides`, `touch`, `tap`, `controls`, `mouse`, `hearthwell`, `menu-fit`,
+  `smoke`, `hall-scenes` (the new Sixty Hooks words), `first-second`, `first-player`, `touch-meant`, `beside`, `reading`.
+  All but the last five and `hall-scenes` passed before today's fixes; `play` ran its six days (one finding, the script's own).
+- **Then:** `npm run check`; merge into `feat/new-player-experience`; pull request with auto-merge; both tablets; the handoff and
+  priorities (they go in that pull request).
+- **Lore:** `docs/lore-talk` is merged up to 3c740bb8 and its texts are in the game. A second session, "Elderglen lore", runs by remote
+  control in `.claude/worktrees/lore`; the owner says when to stop it.
+- **Seen once, not explained:** the page reloaded by itself on entering the store in three early runs of `reading.mjs`.
+
+### Coordinator's state (2026-12-26, evening)
+
+- **Fresh players done:** 4, 5 and 6 (first days, 4 by touch) and 7 and 9 (later farms, 9 by touch) passed. Rows 2, 3 and 8 are met.
+- **Left:** the full playtest round, `npm run check`, the pull request, both tablets. Handoff: `docs/handoffs/2026-12-26b.md`.
+
+#### What the fresh players met on the new build
+
+**Player 1** (keyboard and mouse, 117 commands, days 1 to 6): frustration 2 of 5, would play on. It planted within 5 commands of
+control, found the shop and the hall on day 1, and named both its next goal and the long one. Two moments cost 4, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Took the library for the hall, 24 commands lost | 4 | The goal says the way; village doors show their name from 4 tiles |
+| Clicks on far plants watered nothing and said nothing | 4 | "Too far to reach. Step closer." |
+| Z ends the day at once, anywhere | 3 | It asks, as the bed does |
+| Name tags on top of each other; the crop tip covers the work; no count for "Say hello" | 2 | Tags stack by their drawn size; a tip waits for the mouse to rest; "(2 of 5)" |
+| "Tap" on desktop, the bin's words over its slots, "0 of 4" above six goods, no reason to go to the mines | 1 | All reworded |
+| The gilded first letter splits a name ("W alter"); other rooms show above a shop; no portrait for Dilly | 1 to 2 | Open: the owner's approved looks |
+| The letter's trunk of odd seeds is nowhere to be found | small | It stands in the farmhouse (owner, 2026-12-26: the player can find it) |
+
+**Player 2** (touch only, about 120 commands, days 1 to 5): frustration 2 of 5, would play on, always knew the next goal and named
+the long one. One moment cost 4, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| "Tap: Look at the shelf", but the bubble, the shelf and its sign took no tap | 4 | The bubble is a button; a name tag stands for its place; the upper part of a tall door or shelf counts as its foot |
+| The hall's arch took no tap; the house door only at its foot | 3 | The same |
+| Lost under the "Hearthwell" tag at the farm's edge, two game hours gone | 3 | A tap on the tag walks out; a tag over the player goes faint |
+| Taps on Alder behind the store counter did nothing | 3 | A tap on a keeper works the counter |
+| Taps on wet plants only walked there | 3 | "Already watered." |
+| "Skip (Esc)", "Enter: yes" and others by touch | 2 | Gone from every screen |
+| "Hand in" beside goods the bundle does not take | 1 | "Not for this one", and wanted goods come first |
+| The dev build's DBG button | 2 | Not in a real build |
+| The gilded letter; the scribble over the hall's inner door; daisies that look pickable; no portrait for Dilly | 1 to 2 | Open |
+
+Check: `scripts/playtest/touch-meant.mjs`.
+
+**Player 3** (keyboard and mouse, the Woodland farm, 128 commands, days 1 to 4): frustration 2 of 5, would play on, planted 2 commands
+after control, named the next goal and the long one. One moment cost 4, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Right click on the bed picked it up; its prompt never said sleep | 4 | Action on a bed is "Go to bed", from beside it too; the axe or pickaxe takes it up |
+| Right clicks on the hall's scrolls did nothing and said nothing; X beside one did nothing | 3 | A right click takes the tall picture and the name for its place, and says "Too far to reach."; a shelf or door beside the faced tile answers |
+| The crops and the greenhouse were gone while Alder and Cuthbert talked | 3 | A visit on the farm shows the farm as it stands (`stage-farm.ts`) |
+| Nothing at the inn's door, half a step to the side | 2 | It offers "Go in", and says when it opens |
+| "Water room" hid the player | 2 | Every place name over the player goes faint |
+| "Place it on clear, diggable ground" for a bed | 2 | "It does not fit there." |
+| The toolbar at the top covers names in the hall | 2 | Open: settled in note 102 (Stardew) |
+| Lamp posts and barrels stop you; the way east out of the Woodland yard is not plain; drawn over the bridge's front wall | 2 | Open; the script's timed key presses made the first worse |
+| The gilded letter | 2 | Open |
+
+Check: `scripts/playtest/beside.mjs`.
+
+**Player 4** (touch only, the Woodland farm, 133 commands, days 1 to 5): frustration 2 of 5, would play on, nothing above 3, right
+about the next goal and the long one. **A pass, by touch.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Leaving the farm: taps on the trees beside the way out did nothing, 9 commands | 3 | A tap beside a way out, on ground good for nothing else, walks out |
+| A slot's count lay under its picture: 11 seeds read as 1 | 3 | The count lies over the picture |
+| Taps under the hall's doorway did nothing | 2 | The same as the farm's edge |
+| A walking villager is gone when the farmer arrives | 2 | Open |
+| The gilded letter; name labels pile up or hide under the buttons | 2 | Open |
+| "Female" and "Male" look alike; no falling rain in the storm; the birthday notice over the Hats button | 1 to 2 | Open: approved looks |
+| The letter's trunk | 1 | Built since, below |
+
+Check: `scripts/playtest/touch-meant.mjs`.
+
+Check for player 1: `scripts/playtest/first-player.mjs`. Found on the way, by touch: a tap on a shop counter could swing the axe (the farm's trees
+were looked up by tile number indoors), no plant tip with the stick, and key names on screens played by touch
+(`scripts/playtest/reading.mjs`). Loading is timed by `scripts/playtest/first-second.mjs`.
+
+**Player 5** (keyboard and mouse, the Standard farm, 130 commands, days 1 to 5): frustration 2 of 5, would play on, nothing above 3,
+found Oriel's trunk unasked, right about the next goal and the long one. **A pass.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The hall's scrolls: "Too far", "Nothing to do here", no prompt, 7 commands | 3 | A scroll answers two tiles off (it hangs over its tile); a left click on a door, shelf or sign is Action |
+| Cuthbert explains the shelves only on the way out | 3 | He came from 9:00 and near the entrance only; now from 6:30, so he meets an early player at the door |
+| People gone when reached; Dilly's visit does not count as a hello | 2 | Open |
+| "West side of the village square" is hard to place; the map shows the village as one spot | 2 | Open |
+| "No" in dark red looks chosen on the sleep question | 1 | Open: the kit's look for the way back |
+| The gilded letter; labels and tags that pile up; Dilly without a portrait | 1 to 2 | Open |
+
+Check: `scripts/playtest/beside.mjs`.
+
+**Player 6** (keyboard and mouse, the Woodland farm, 150 commands, days 1 to 5): frustration 2 of 5, would play on, nothing above
+3, right about the next goal and the long one. **A pass, and the third: players 4 (touch), 5 and 6.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| "The ground is too hard here" in the middle of the field, on soil that looks like the rest | 3 | An old coop lot (6 by 3) without soil; the coop stands where the player puts it now, so it digs. The strip by the path still does not |
+| The Water room's scroll said nothing | 2 | Feet three tiles under a scroll reach it too: the head is beside it there |
+| Stuck behind the sign at the hall's way out, only the doorstop answered | 2 | The doorstop no longer blocks; the whole opening of a doorway is the way out (the hall and six more had a wider one than their door) |
+| Cordelia did not answer from the side of her counter, and nothing said why | 2 | Open |
+| A dandelion drawn over the farmer | 2 | Open |
+| The farm's name and the favourite thing never came up in five days | 1 | Open |
+| Cordelia says "come in at once" inside her own shop | 1 | Open, a line for the lore session |
+| Labels over things, the red "No", the gilded letter | 1 to 2 | Open, as before |
+
+Check: `scripts/playtest/beside.mjs`.
+
+**Player 7** (keyboard and mouse, a farm the simulation played for a month, summer 1 and 2, 116 commands): frustration 2 of 5,
+would play on, nothing above 3, knew what to do after 7 commands, right about the next goal and the long one. **A pass.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| "Ask Maren for a weapon", but talking gives chat; the weapons are behind a rack that says "Look" | 3 | Asked again, Maren shows the weapons; the rack says "Look at the weapons"; the locked ring says "Take a weapon first." |
+| The mine floor is very dark: rocks and the green slime are hard to see | 3 | Open, for the owner's look: note 129 ruling 11 set the light, its numbers wait for that look |
+| The way home through the woods, hidden behind trees | 3 | Mostly timed key presses on still pictures |
+| "Cannot plant here. Dig first, or wrong season" does not say which | 2 | Three lines: not dug, something grows there, wrong season |
+| A weapon's short name ran into the next slot | 1 | Gone: the picture and the tooltip name it |
+| The furnace says "have 0" iron with two bars in the pack; "Gloop beaten" stops the fight; an apple tree cannot grow, but where | 2 | Open |
+| Labels over things, the gilded letter | 1 | Open, as before |
+
+Checks: `scripts/playtest/weapon.mjs`, `tests/equipment.test.ts`, `tests/actions.test.ts`.
+
+**Player 8** (touch, a farm the simulation played for two months, fall 4 and 5, 108 commands): frustration 3.5 of 5, one thing
+rated 4 to 5. **Not a pass.** The hall was not found in 60 commands.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| "Take apple to the hall", but "Where: Hearthwell"; the Map shows the village as one spot; Cuthbert the hall's steward stands in the Outpost, far from the hall | 4 to 5 | Every goal that ends in the hall says where it stands and the way there, in the Journal and on the Map; both signposts and the Outpost's counter say it too |
+| "The post counter. Nobody is at it just now", with Cuthbert behind it | 3 | A line about the counter, and the way to the hall |
+| "2 things waiting in the coop", and the coop looks empty: the hens were out, their eggs drawn on the hens | 3 | Goods lie on the feeding bench; its prompt is "See what they left"; the report names the bench |
+| A tap on a jar from afar took it off the ground | 3 | A far tap walks up to a machine, the prompt says what the next tap does |
+| "A iron bar" | 1 | The right article, in nine screens |
+| Almost no energy at 7:00 | 2 | The test's own save (an evening one); made full |
+| Cuthbert's "do come tomorrow" reads as closed for business; the cave choice as the first screen; labels and the birthday line | 1 to 2 | Open |
+
+Checks: `scripts/playtest/way.mjs`, `tests/help.test.ts`.
+
+**Player 9** (touch, the same farm as player 8, 110 commands): frustration 2 of 5, would play on, nothing above 3, walked to the
+hall and handed in six kinds of goods. **A pass.** So the later saves have players 7 (keys) and 9 (touch).
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The Larder shows five of its six bundles, and the goal's own was the sixth | 3 | A shelf opens on a bundle the pack can add to |
+| "The village hall", but not which of its six shelves | 2 | The goal names the shelf |
+| The coop's door did nothing when its upper half was tapped | 3 | The coop's and barn's doors answer over their whole height, as the others do |
+| Pickup messages behind the Row button | 1 | They stand above it by touch |
+| "Take" on a hen with nothing to take | 1 | Gone |
+| "Your backpack is full" beside an empty third row that is locked | 2 | Open |
+| Which house is the smithy; long walks; forage that looks like scenery | 2 | Open |
+| The furnace says 6 h 26 min for an iron bar that takes 2 h | 2 | The test's own save: its clock was set back from the evening |
+
+Check: `scripts/playtest/way.mjs`.
+
+#### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
+
+The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight
+of the door. "Open Oriel's trunk" gives 10 mixed seeds once ("Paper packets, right up to the lid. Hardly any of them say what is
+inside. You take ten."); with no room it stays shut and says so. After that it is a piece of furniture like any other, never
+sold. A farm from before gets it once, on its spot or in the furniture stash. Rules: `src/core/orieltrunk.ts`; picture:
+`art-source/furniture/human/hand_trunk.py`, an old travelling trunk beside the approved clothes chest. The words are Claude's.
+
+#### How to run a fresh player
+
+Serve this worktree (`node node_modules/vite/bin/vite.js --port 5213 --strictPort`), then in the background
+`BASE_URL=http://localhost:5213/ node scripts/playtest/fresh.mjs serve <name>` (`TOUCH=1` for touch, `SAVE=<file>` for a
+later save: a farm the simulation played, waiting behind Continue, made with
+`SIM_SAVE=<file> SIM_SAVE_DAY=29 npm run sim:finish -- newcomer 1 30`; set its `minutes` to 420 and its `energy` to 270. The dev stages, `STAGE=<id>`, only jump
+the date: they still ask for the first parsnips, so they do not serve here). The agent gets a brief with these points: it is a newcomer who has never played a farming game; it ignores all
+project context and says so if it could not; it reads no file of the repository and runs only `fresh.mjs <name> <input>..` and
+Read on the picture that prints; it plays 4 or 5 days in about 130 commands like a person, not a tester. It reports first
+impressions; a timeline; when it first understood, planted, watered, slept, found the shop and the hall; every confusion with
+a cost of 1 to 5 and the picture number; its next goal and the long goal, and where it learned them; frustration overall.
+
+### What the baseline player met (the game before this work, days 1 to 7)
+
+One player who saw only the screen, about 120 inputs. It had read some project notes, so it knew that a hall exists; a real
+newcomer knows less. Frustration 3 of 5; it would come back "for the art, the cat and the first parsnip, not for any goal".
+It never handed anything in. Walking was by timed key holds, so snags may feel worse there than by hand.
+
+| Met | Cost (1 to 5) | Answer |
+| --- | --- | --- |
+| No opening, no reason to be there, an empty journal that points at the request board | 4 | I1, G1 |
+| The Request Board did not answer from many places, before and after 9:00 | 4 | Fixed: the notice is painted 4 tiles from where it worked; the Outpost's two boards were off too |
+| A counter named Cuthbert that says "Nobody is here yet"; he could not be found | 4 | Fixed: every name tag hung over the body, not the head, and a counter's tag hid its keeper. Talking across the counter: H1 (done) |
+| Wall boards in that building light up and do nothing | 3 | Open (not in H1) |
+| Shop and house doors need exact lining up | 3 | Fixed: a push into the side of an opening slides into it (`roundCorner`); it took 3 px of aim before, now the whole tile |
+| No map found (M does nothing), long walks to and fro | 3 | G1 mark; H1: M opens the Map page |
+| No growing days in the shop or on seeds, no sign that a crop is ripe | 3 | R1 |
+| Which wild plants can be picked is not plain | 3 | R1 prompt |
+| Name tags over empty ground: Cart, Road Trader, Rain Peddler | 3 | H1 (done): tag and prompt only while usable |
+| Snags at the bridge, the forest exit and tree edges | 3 | The same fix; to judge with the next fresh players |
+| Watered and dry soil look alike; the gift icon on the clock says nothing; signposts cannot be read; the mailbox flag is up with no letters | 2 | R1 tips; H1: the clock pictures and signposts speak. The mailbox: the lowered flag was drawn red, now grey |
+
+What worked: the art, the seed tip, farming by mouse, the shop and bin screens, "opens at 9:00 am", Hester's lines, the cat.
+
+### G1 goals (merged)
+
+- Rules in `src/core/goals.ts`, data in
+  `src/content/goals.json`: seven chains (first days, fishing, mines, crafting, animals,
+  house, friends) and the ending. A goal starts and ends on named tests over the state
+  (`GOAL_TESTS`). The save's optional `goals` field holds the goals met, the pinned one and
+  the day each was first asked. A save without it counts as a farm under way and never sees
+  the first days. A goal the player leaves alone loses weight after three days, so the
+  hall's goals pass it. Hall goals come from the open bundles (`hallGoals`), with a warning
+  in the last 4 days for seeds and the last 7 for wild goods and fish, only when the bundle
+  cannot be filled without them. `src/core/goods.ts` says where every good comes from
+  (`whereFrom`) and what can be done about it today (`prospect`). Shown in the journal's
+  Goals section (K keeps one on screen), on the goal line (`src/scenes/goalline.ts`, Options:
+  Goal line), and as stars on the Map. Proof: `npm run sim:goals` and `tests/goals.test.ts`.
+
+### R1 reading the world (merged)
+
+- **Tips:** hover, a held finger, or on desktop the faced tile after standing still 0.9 s: crops (soil, pots, greenhouse),
+  fruit trees, tea bushes, machines, casks, tapped trees, chests. Rules in `src/core/croptip.ts`.
+- **Seed facts:** `seedFacts` (`src/core/seedfacts.ts`) in the shop line, the slot tips and the Guide. A late sowing says so
+  once a day and is never refused.
+- **Hall mark:** `hallWants` (`src/core/hallwants.ts`), shown once the hall has been stood in or something handed in.
+- **Prompt:** the words come from the same chain that runs Action (`actionTarget` in `src/core/interact.ts`,
+  `actionChoice` in the farm scene), after 0.25 s on one thing. Options, "Prompts", on by default. Touch says "Tap:",
+  "Hold:" or "Action:" by the scheme. Not shown to a guest, whose Action has its own smaller rules, nor for eating.
+
+### H1 help on the screen (built)
+
+- **Lessons:** the key box is gone. A new farm (`lessons` in the save, `src/core/lessons.ts`) gets one short line at a
+  time, in the words of its keys or touch scheme: walk, choose a tool, use it, act (only at a thing), journal, menu. Each
+  comes 3 s after the last was learned; what is done unprompted counts. Old saves get none.
+- **Card:** G, or Options, "Control hints", Show: every control on one card. The `showHints` setting is gone.
+- **Map:** M (rebindable, "Map") opens the menu on the Map page and closes it from there.
+- **Counters:** Action at the inn's, healer's, hatter's or post counter talks to whoever stands one or two tiles behind.
+- **Small things:** the clock's weather, season and day pictures say what they are (hover or tap); a one line notice with
+  no speaker has no gilded initial; the cart, road trader and rain peddler have a tag and a prompt only while they can be
+  used; signposts say where the ways lead (the farm's also carries the festival notice, and is tagged "Signpost", not
+  "Village Green"); the prompt steps clear of the clock, goal line, buttons and toolbar.
+
+### Balance fixes, each with its proof
+
+Proof runs: `npm run sim:finish -- newcomer 1-6 420`. The `newcomer` plays nine days in ten, forgets water one day
+in five, fishes poorly and goes to the hall every fourth day, but keeps what the hall wants, as the journal tells.
+
+1. **The Lamplighter's bundle also teaches the oil maker** (before: farming 8 only). The Hearth Fire in the last room
+   needs oil from everybody. Two of six newcomers had all else done by day 204 and never finished: they had stopped at
+   farming 7, and nothing told them that a level was what they lacked. The bundle takes any two of lamps, oil and
+   candles, so it can be done without oil. After: all six finish, the visit falling on day 237 to 281 (before: 351 to
+   363 for the four that did).
+2. **A shop's goal steps back on the day that shop is shut**, so day 3 sends nobody to a locked general store.
+
+**The careless player** (`npm run sim:finish -- careless 1-6 336`): the casual's hands and habits, but the hall mark keeps wanted
+goods from the till. All six finish 19 or 20 of the 30 bundles in 336 days (three years), never more than 74 days apart. The same
+player without the mark (`casual`) finishes 2 to 10.
+
+### V1 guide visits (built)
+
+- **What:** five story scenes (`src/content/story-scenes/guides.json`, marks `gv_*`), rules in `src/core/guides.ts`, each
+  played once: Alder, Rushie and Tilda on both farms, Maren in the mine hall, Cuthbert in the village hall. The person walks in, says
+  four to six lines, holds the gift out, and goes. A watched scene leaves the player where they stood in it.
+- **Who gets them:** only a farm begun on the new game screen (`story.guides`, saved as `storyGuides`). Old saves, `?new` and guests see none.
+- **When:** one story scene a day in all, after a hall, bridge or ending scene that waits. Farm visits: by the house door before 11:00,
+  from day 2, dry, no festival, not the day of the pet, of Old Greencoat's mine news (day 5) or of the cave question, and a
+  free day after the last call, Dilly's counted.
+
+| Who | Due | Brings | Not needed or changed |
+| --- | --- | --- | --- |
+| Alder | Day 2 to spring 20 | 4 potato seeds (Spring Crops wants one) | Later the potatoes could not ripen, so he does not come |
+| Rushie | Day 4 on | Reed Pole | Owns a rod: 2 bread and another line. Has caught a fish: no visit |
+| Tilda | 30 wood, or a chest, or day 12 | 50 wood, one chest | Has a chest: another line. Has built with her: no visit |
+| Maren | In the mine hall, when she is in (not Friday) | Nothing; she names the free weapon at her counter | Has the weapon: another line. Floor 5 reached: no visit |
+| Cuthbert | In the hall, 6:30 to 20:00 (9:00 until 2026-12-26) | Nothing | A bundle is finished: no visit |
+
+- **Post:** Maren's invitation comes on day 6 to a new farmer who has not been to the mine. A gift with no room in the pack goes to
+  the mailbox as a letter and stays there until taken.
+- **Days** (`tests/guides.test.ts`, rain on 6, 13, 14 and 22): early player: Cuthbert 1, Alder 2, pet 3, Maren 6, Rushie 7,
+  Tilda 9. Late player: Alder 2, pet 3, Rushie 7, Tilda 12, Cuthbert 15, Maren 20.
+- **Words:** a story line may have a second wording for touch (`<id>.touch`). A prop kind `item:<id>` is the item's own picture.
+- **Check:** `scripts/playtest/guides.mjs`.
+
+### Open points from the packages
+
+- Cave mushroom (Rare Finds) comes only from the road trader (Wednesday, Saturday) or farm cave boxes; red cabbage and artichoke
+  seeds are sold only from year 2 and are in bundle pools; hay is sold only once there is a coop or barn. To judge in the
+  balance step.
+- The general store is shut on Wednesday, day 3. The first days' goals must not send anybody there that day.
+- Vite does not see edits in a worktree under `.claude/`: restart the dev server after each one.

@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import { headTop } from "../core/portrait";
+import { currentGoal, openGoals, type GoalView, HALL_WAY } from "../core/goals";
 import type { GameState } from "../core/save";
 import {
   areaOf,
@@ -14,7 +15,7 @@ import { dressedLook } from "../core/look";
 import { personLookOf } from "./art";
 import { BODY_H, BODY_W, paintBody } from "./art-body";
 import type { FarmScene } from "./FarmScene";
-import { frame } from "./panel";
+import { footWords, frame } from "./panel";
 import { STATE_KEY } from "./state";
 import { INK, TEXT } from "./ui-kit";
 import { COMPASS_AT, paintValleyMap } from "./valley-map-draw";
@@ -64,6 +65,9 @@ export class MapScene extends Phaser.Scene {
   private nameText!: Phaser.GameObjects.Text;
   private noteText!: Phaser.GameObjects.Text;
   private lineText!: Phaser.GameObjects.Text;
+  private goalText!: Phaser.GameObjects.Text;
+  private goals: GoalView[] = [];
+  private current: GoalView | undefined;
 
   constructor() {
     super("map");
@@ -94,7 +98,10 @@ export class MapScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
     this.ring = this.add.graphics();
+    this.goals = openGoals(g);
+    this.current = currentGoal(g);
     for (const a of this.shown) this.place(a);
+    for (const a of this.shown) this.goalMark(a);
     this.marker(g);
     this.side(g);
 
@@ -128,6 +135,36 @@ export class MapScene extends Phaser.Scene {
       zone.on("pointerover", pick);
       zone.on("pointerdown", pick);
     }
+  }
+
+  /** A gold star where the current goal is, and a fainter, smaller one where others are (note 148). */
+  private goalMark(a: ValleyArea): void {
+    const now = this.current?.where === a.id;
+    if (!now && !this.goals.some((o) => o.where === a.id)) return;
+    const { x, y } = at(a);
+    const star = this.add
+      .star(x + 34, y - 20, 5, now ? 7 : 4, now ? 15 : 9, 0xf2c14e)
+      .setStrokeStyle(now ? 4 : 2, 0x3d211f)
+      .setAlpha(now ? 1 : 0.6);
+    if (now)
+      this.tweens.add({
+        targets: star,
+        scale: 1.2,
+        duration: 700,
+        yoyo: true,
+        repeat: -1,
+        ease: "Sine.inOut",
+      });
+  }
+
+  /** What to do at a place: its most pressing goals, the current one first. */
+  private goalsAt(id: string): string {
+    const here = this.goals.filter((o) => o.where === id);
+    const first = here.find((o) => o.id === this.current?.id) ?? here[0];
+    if (!first) return "";
+    const more = here.length - 1;
+    const way = first.spot ? `\n${first.spot}. ${HALL_WAY}` : "";
+    return `${first.line}${way}${more > 0 ? `\n(and ${more} more in the journal)` : ""}`;
   }
 
   /** The farmer's face on a pin above the area he stands in. */
@@ -186,6 +223,11 @@ export class MapScene extends Phaser.Scene {
     });
     this.lineText = this.add.text(SIDE_X, 0, "", { ...TEXT.body, ...wrap });
     this.noteText = this.add.text(SIDE_X, 0, "", { ...TEXT.small, ...wrap });
+    this.goalText = this.add.text(SIDE_X, 0, "", {
+      ...TEXT.body,
+      color: INK.gold,
+      ...wrap,
+    });
     this.face(g, SIDE_X + 16, 424, 2);
     this.add
       .text(SIDE_X + 40, 424, "You are here", TEXT.body)
@@ -194,7 +236,7 @@ export class MapScene extends Phaser.Scene {
       SIDE_X,
       448,
       this.sys.game.device.input.touch
-        ? "Tap a place."
+        ? footWords("Tap a place.")
         : "Arrows pick a place.",
       { ...TEXT.small, ...wrap },
     );
@@ -211,6 +253,12 @@ export class MapScene extends Phaser.Scene {
     this.noteText
       .setText(this.sights[id] === "faint" ? "No way there yet." : "")
       .setY(this.lineText.y + this.lineText.height + 16);
+    const goal = this.goalsAt(id);
+    this.goalText
+      .setText(goal && `Goal: ${goal}`)
+      .setY(
+        this.noteText.y + (this.noteText.text ? this.noteText.height + 12 : 0),
+      );
     // A broken gold ring round the chosen mark.
     const { x, y } = at(a);
     this.ring.clear().lineStyle(4, 0x946221);

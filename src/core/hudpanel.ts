@@ -1,7 +1,7 @@
 import { dateOf, dateText, WEEKDAYS } from "./calendar";
 import { festivalToday } from "./festivals";
 import { isBirthday } from "./friendship";
-import { VILLAGERS } from "./villagers";
+import { shownName, VILLAGERS } from "./villagers";
 import type { Weather } from "./weather";
 
 /** Pure parts of the clock panel and the energy and health bars (note 102). */
@@ -87,4 +87,27 @@ export const barLabel = (name: string, current: number, max: number): string =>
  */
 export function barsInset(stick: boolean, buttonRadius: number): number {
   return stick ? buttonRadius * 2 + 16 : 0;
+}
+
+const WEATHER_WORDS: Record<WeatherIcon, string> = {
+  sun: "Clear sky",
+  rain: "Rain",
+  storm: "Storm",
+  snow: "Snow",
+};
+
+/** The pictures on the clock panel. */
+export type PanelIcon = "weather" | "season" | "event";
+
+/** What a picture on the clock panel says it is, on hover or a tap (note 148). */
+export function iconWords(icon: PanelIcon, day: number, w: Weather): string {
+  if (icon === "weather") return WEATHER_WORDS[weatherIcon(w)];
+  if (icon === "season") {
+    const s = dateOf(day).season;
+    return s[0]!.toUpperCase() + s.slice(1);
+  }
+  const festival = festivalToday(day);
+  if (festival) return festival.name;
+  const who = VILLAGERS.filter((v) => isBirthday(v.id, day)).map(shownName);
+  return who.length ? `Birthday: ${who.join(", ")}` : "";
 }

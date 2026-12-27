@@ -1,3 +1,4 @@
+import { withArticle } from "../core/itemwords";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import guideText from "../content/guide-text.json";
@@ -170,7 +171,9 @@ export class CraftingScene extends Phaser.Scene {
     }
     // Deferred: the redraw destroys the button that may have called this.
     this.time.delayedCall(0, () =>
-      this.say(why ? reasonText(why) : `You make a ${name.toLowerCase()}.`),
+      this.say(
+        why ? reasonText(why) : `You make ${withArticle(name.toLowerCase())}.`,
+      ),
     );
   }
 

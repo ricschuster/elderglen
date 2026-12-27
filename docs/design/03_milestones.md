@@ -26,7 +26,7 @@ the dark edge is Could.
 | M3c | Ring 1 story and ending | The story spine, the Last Seat (slice 5) and its numbers, the year two rules. The Forest and Mountain maps moved to M3b on 2026-11-08 (owner, note 71) and take tree types with them. Ring 1 plays from start to ending. | Not started | M4, the story spine design (#176 to #178) |
 | M3d | Ring 1 polish | Art, audio, onboarding, balance, minigames, packaging and the name register check. Ring 1 is releasable as a full game. | Not started. Audio first pass built early on 2026-11-21 (note 107, ADR 0017): 91 effects, 7 ambient loops, 18 music slots, Options volumes. It waits on the owner's ears. | M3c |
 | M5 | Ring 2 prototype | A haven and about 2 regions reachable from the home valley. Centre 2 in small form. | Not started | M3d, ring 2 shape (#20) |
-| M6 | Ring 3 and centre 3 | A logistics-only frontier outpost. Optional, late. Only if M1 to M5 prove fun. | Not started | M5, centre 3 (#5) |
+| M6 | Ring 3 and centre 3 | The lamps of the old road's houses and the alliance coming back; the war does not end and the player never fights in it (outline in `149_ring2_and_3_lore.md`, how it plays is open). Optional, late. Only if M1 to M5 prove fun. | Not started | M5, centre 3 (#5) |
 
 ## First playable scope (draft, issue #12)
 

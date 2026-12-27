@@ -12,16 +12,19 @@ import {
   type Sheet,
 } from "./art-sheets";
 import { makeFurnitureIcons } from "./art";
+import { bootDone, bootFailed, bootProgress } from "../boot-screen";
 
 /**
  * The first scene (note 119 step 1): load the art sheets under `art/`,
  * register their named cells as textures, then go on to the next scene in
  * the list (the title, or a test scene). The code painters run later, from
  * the farm, and skip every key a sheet gave. With no sheets it loads nothing;
- * the Debug toggle "glimpse art off" skips only the version 10 folders.
+ * the Debug toggle "glimpse art off" skips only the version 10 folders. It
+ * moves the bar of the loading view, and asks when pictures failed to load.
  */
 export class BootScene extends Phaser.Scene {
   private sheets: Sheet[] = [];
+  private failed = 0;
 
   constructor() {
     super("boot");
@@ -29,6 +32,8 @@ export class BootScene extends Phaser.Scene {
 
   preload(): void {
     this.sheets = artSheets();
+    this.load.on("progress", (part: number) => bootProgress(0.1 + part * 0.8));
+    this.load.on("loaderror", () => this.failed++);
     for (const s of this.sheets) this.load.image(sheetTextureKey(s), s.url);
   }
 
@@ -54,6 +59,15 @@ export class BootScene extends Phaser.Scene {
   }
 
   private finish(): void {
+    if (this.failed === 0) return this.go();
+    bootFailed(
+      "Some of the pictures did not load. Check your connection and try again.",
+      () => this.go(),
+    );
+  }
+
+  private go(): void {
+    bootProgress(1);
     if (DEBUG_TOOLS)
       (window as unknown as Record<string, unknown>).farmArt = () => ({
         glimpseOff: glimpseArtOff(),
@@ -62,6 +76,11 @@ export class BootScene extends Phaser.Scene {
       });
     const scenes = this.game.scene.getScenes(false);
     const next = scenes[scenes.indexOf(this) + 1];
-    if (next) this.scene.start(next.scene.key);
+    if (!next) return bootDone();
+    // The loading view goes once the next screen has been drawn under it.
+    next.events.once("create", () =>
+      this.game.events.once("postrender", bootDone),
+    );
+    this.scene.start(next.scene.key);
   }
 }

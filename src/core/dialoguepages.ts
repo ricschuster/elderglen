@@ -113,3 +113,20 @@ export function layout(
   }
   return { initial: text.slice(0, 1), list };
 }
+
+/**
+ * A system message or notice that fits one line, with no speaker: one page of plain text and no
+ * initial (note 148). Undefined for anything spoken or longer.
+ */
+export function plainLine(
+  name: string,
+  portrait: string | undefined,
+  text: string,
+  width: number,
+  notes: readonly string[] = [],
+): { initial: string; list: Page[] } | undefined {
+  if (name || portrait || notes.length > 0) return undefined;
+  if (pages(text, width, 2).join("").includes("\n") || text.length > width)
+    return undefined;
+  return { initial: "", list: [{ head: "", body: text, note: "", noteAt: 0 }] };
+}
