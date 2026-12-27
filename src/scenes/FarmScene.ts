@@ -2427,6 +2427,8 @@ export class FarmScene extends Phaser.Scene {
       const home = this.wayHome()[0];
       return home ? ` (home: ${home})` : "";
     }
+    // Its own words say east, along the road: the first stretch may bend another way.
+    if (goal.id === "village") return "";
     let go: string | undefined;
     const door = goal.shop ? shopDoor(goal.shop) : undefined;
     if (door?.map === this.mapId)

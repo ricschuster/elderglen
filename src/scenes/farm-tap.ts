@@ -77,7 +77,7 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   const w = farm.cameras.main.getWorldPoint(p.x, p.y);
   const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
   const tag = farm.labelTags.find(
-    (t) => t.o.visible && t.o.alpha > 0.2 && t.o.getBounds().contains(w.x, w.y),
+    (t) => t.o.visible && t.o.alpha > 0.6 && t.o.getBounds().contains(w.x, w.y),
   );
   if (tag) {
     // The nearest tile of the place, so an exit at the map's edge is walked out of.
