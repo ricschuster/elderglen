@@ -39,6 +39,27 @@ function look(farm: FarmScene): { scrolls: Vec[]; trail: Vec[] } {
   };
 }
 
+/** Small lights from tile to tile, one of them brighter and running on. */
+export function drawTrail(
+  g: Phaser.GameObjects.Graphics,
+  tiles: readonly Vec[],
+  ts: number,
+  now: number,
+  size = 2,
+): void {
+  const lit = Math.floor(now / STEP_MS) % 6;
+  tiles.forEach(({ x, y }, i) => {
+    const px = x * ts + ts / 2 - 1;
+    const py = y * ts + ts / 2 - 1;
+    g.fillStyle(INK, size > 2 ? 0.9 : 0.6);
+    g.fillRect(px - 1, py - 1, size + 2, size + 2);
+    // On open ground a pale light was lost: there each is whole, and the running one white.
+    const on = i % 6 === lit;
+    g.fillStyle(size > 2 && on ? 0xffffff : GOLD, size > 2 || on ? 1 : 0.55);
+    g.fillRect(px, py, size, size);
+  });
+}
+
 export function drawHallWay(
   farm: FarmScene,
   g: Phaser.GameObjects.Graphics,
@@ -48,13 +69,7 @@ export function drawHallWay(
   g.clear();
   if (!found || now - found.at > FIND_MS || now < found.at)
     found = { at: now, ...look(farm) };
-  const lit = Math.floor(now / STEP_MS) % 6;
-  found.trail.forEach(({ x, y }, i) => {
-    const px = x * ts + ts / 2 - 1;
-    const py = y * ts + ts / 2 - 1;
-    g.fillStyle(INK, 0.6).fillRect(px - 1, py - 1, 4, 4);
-    g.fillStyle(GOLD, i % 6 === lit ? 1 : 0.55).fillRect(px, py, 2, 2);
-  });
+  drawTrail(g, found.trail, ts, now);
   const bob = Math.floor(now / 250) % 2;
   for (const { x, y } of found.scrolls) {
     const px = x * ts + ts / 2;

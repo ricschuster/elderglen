@@ -6,6 +6,7 @@ import {
   homeLegs,
   legWords,
   nextStretch,
+  wayAhead,
   wayField,
 } from "../src/core/homeway";
 
@@ -85,6 +86,16 @@ describe("the way home", () => {
     );
     expect(homeLegs(f, { x: 0, y: 0 })).toEqual(["east", "south"]);
   });
+  it("gives the next tiles for the lights on the ground, and none close by", () => {
+    const f = wayField(
+      { width: 20, height: 3, blocked: () => false, isPath: () => true },
+      { x: 19, y: 1, w: 1, h: 1 },
+    );
+    const ahead = wayAhead(f, { x: 2, y: 1 }, 5);
+    expect(ahead).toEqual([4, 5, 6, 7, 8].map((x) => ({ x, y: 1 })));
+    expect(wayAhead(f, { x: 16, y: 1 }, 5)).toEqual([]);
+  });
+
   it("is silent where the way is shut", () => {
     const f = wayField(
       {

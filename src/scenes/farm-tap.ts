@@ -73,6 +73,9 @@ export function tapObject(farm: FarmScene, x: number, y: number): boolean {
 /** How far a counter runs on beside the tile that serves. */
 const COUNTER = 3;
 
+/** How far along it a counter is looked for from behind. */
+const DESK = 5;
+
 /** How far up a door's or shelf's picture stands over its own tile. */
 const TALL = 3;
 
@@ -149,6 +152,14 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
         )
           return at;
       }
+  // The floor behind a counter, tapped from in front of it, means the counter: the farmer walked round behind (player n1).
+  if (me.y > tile.y + 1 && !farm.walkBlocked(tile.x, tile.y)) {
+    const desk = deskOf(farm, tile);
+    const kept = farm.villagers.some(
+      (v) => v.y === tile.y && Math.abs(v.x - tile.x) <= DESK,
+    );
+    if (kept && desk?.y === tile.y + 1) return desk;
+  }
   // A hall shelf is on the wall, but its scroll hangs down over the floor tile in front of it.
   if (
     counter(tile.x, tile.y - 1)?.kind === "hall" &&
@@ -216,12 +227,15 @@ function personMeant(farm: FarmScene, tile: Vec): string | undefined {
 
 /** The counter a person stands behind. */
 function deskOf(farm: FarmScene, who: Vec): Vec | undefined {
-  for (const down of [1, 2])
-    for (const dx of [0, -1, 1]) {
-      const at = { x: who.x + dx, y: who.y + down };
-      if (farm.map.serviceAt(at.x, at.y) && farm.walkBlocked(at.x, at.y))
-        return at;
-    }
+  for (const down of [1, 2]) {
+    const y = who.y + down;
+    if (!farm.walkBlocked(who.x, y)) continue;
+    // Along the counter to the tile that serves: the keeper may stand at its other end (player n1).
+    for (const way of [-1, 1])
+      for (let n = 0; n <= DESK && farm.walkBlocked(who.x + n * way, y); n++)
+        if (farm.map.serviceAt(who.x + n * way, y))
+          return { x: who.x + n * way, y };
+  }
   return undefined;
 }
 

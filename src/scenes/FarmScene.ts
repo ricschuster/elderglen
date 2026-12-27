@@ -139,13 +139,14 @@ import { nicheLine } from "../core/maze";
 
 import { festivalHolds } from "../core/festivalroutes";
 import { marketHolds, stallOf } from "../core/nightmarket";
-import { drawHallWay } from "./hall-way";
+import { drawHallWay, drawTrail } from "./hall-way";
 import { drawGlints } from "./forage-glint";
 import { holdsOf, setFlag } from "../core/worldflags";
 import {
   exitToward,
   homeLegs,
   nextStretch,
+  wayAhead,
   wayField,
   type WayField,
 } from "../core/homeway";
@@ -655,6 +656,12 @@ interface SceneData {
 /** Whether the map content check has run this game start (note 128, MC1). */
 let mapsChecked = false;
 
+/** How many tiles ahead the lights of a lead go, and till which day they show for a plain goal. */
+const LEAD_TILES = 10;
+const LEAD_DAYS = 28;
+/** One light's width, in the map's pixels. */
+const LEAD_SIZE = 3;
+
 /**
  * A walkable map, a player and one `GameState`. The use key uses the held
  * tool, the end-day key sleeps (both rebindable, see `core/bindings.ts`). Walking through an exit restarts the scene on the next map; the
@@ -679,6 +686,12 @@ export class FarmScene extends Phaser.Scene {
   private exitArmed = false;
   /** The last tile a held hoe or can worked by mouse drag. */
   private dragTile: { x: number; y: number } | undefined;
+  /** The tile the held key works just now, when it is not the faced one (`dragSoilWork`). */
+  private rowAim: Vec | undefined;
+  /** The row a held key works: a y for a walk to the side, an x for one up or down. */
+  private rowLine: number | undefined;
+  /** What the press of a held key had to say. It is said when the key comes up, if no bed was worked till then. */
+  private rowMiss: Outcome | undefined;
   /** Conditions that currently hold, for gated exits: "mines-open" from spring 5. */
   private holds = new Set<string>();
   /** Every line said goes through here (note 146 G7): setting it is small news, `tell` opens the box. */
@@ -819,6 +832,8 @@ export class FarmScene extends Phaser.Scene {
   /** The swing flash, drawn in the world. */
   swingFx!: Phaser.GameObjects.Graphics;
   private glints!: Phaser.GameObjects.Graphics;
+  /** The lights of a lead, over the night. */
+  private leadGfx!: Phaser.GameObjects.Graphics;
   toolSwing!: ToolSwing;
   /** The squares on beds waiting for the tool (`farm-tap.ts`). */
   workMarks!: Phaser.GameObjects.Graphics;
@@ -1317,6 +1332,8 @@ export class FarmScene extends Phaser.Scene {
       .setVisible(false)
       .setDepth(DEPTH.night);
     world.push(this.night);
+    this.leadGfx = this.add.graphics().setDepth(DEPTH.night + 1);
+    world.push(this.leadGfx);
     this.lightRedraw.invalidate();
     // A restored WebGL context has an empty light map texture.
     const redraw = () => this.lightRedraw.invalidate();
@@ -1867,7 +1884,7 @@ export class FarmScene extends Phaser.Scene {
     } else guestCombatView(this);
 
     nextWork(this);
-    if (this.outdoorWorld)
+    if (this.outdoorWorld) {
       drawGlints(
         this.glints,
         this.state.forage.each(),
@@ -1875,8 +1892,9 @@ export class FarmScene extends Phaser.Scene {
         ts,
         this.time.now,
       );
-    else if (this.mapId === HALL_ART_MAP) drawHallWay(this, this.glints);
+    } else if (this.mapId === HALL_ART_MAP) drawHallWay(this, this.glints);
     else this.glints.clear();
+    this.drawLead(ts);
     this.drawThirst(ts);
     const mark = this.tapMark;
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
@@ -2421,8 +2439,16 @@ export class FarmScene extends Phaser.Scene {
       const goal = currentGoal(this.state);
       this.goalItem = goal?.item;
       const line = (this.mapId === HALL_ART_MAP && goal?.inHall) || goal?.line;
+      this.led = undefined;
       this.goalWords = `${line ?? ""}${goal ? this.goalWay(goal) : ""}`;
+      const goalLed = this.led;
+      this.led = undefined;
       const sought = this.pinWords();
+      this.leadField = sought
+        ? this.led
+        : this.state.day.clock.day <= LEAD_DAYS
+          ? goalLed
+          : undefined;
       if (sought) [this.goalWords, this.goalItem] = [sought, undefined];
       // Down in the mine the hall can wait: which floor, and how to go on (note 148, player m2).
       const deep = this.floorWords();
@@ -2440,6 +2466,29 @@ export class FarmScene extends Phaser.Scene {
       this.goalLineOn && !busy && !this.goalHides && !isFestivalMap(this.mapId),
       delta,
       this.goalItem,
+    );
+  }
+
+  /** The way the last words of `stretch` told. */
+  private led: WayField | undefined;
+  /** The way the lights on the ground follow: the one in the goal's box. */
+  private leadField: WayField | undefined;
+
+  /**
+   * A few lights on the ground along the way in the goal's box. Its words turn about as soon as another way is as short:
+   * a player in the Forest followed them into the thickets and gave up (note 148, player n1). For a goal in the first
+   * spring, for a place picked on the map at any time.
+   */
+  private drawLead(ts: number): void {
+    this.leadGfx.clear();
+    if (!this.leadField || !this.goalLineOn || !this.openAir) return;
+    const at = tileOf(this.pos, PLAYER, ts);
+    drawTrail(
+      this.leadGfx,
+      wayAhead(this.leadField, at, LEAD_TILES),
+      ts,
+      this.time.now,
+      LEAD_SIZE,
     );
   }
 
@@ -2572,10 +2621,12 @@ export class FarmScene extends Phaser.Scene {
 
   /** The way home on foot from here, outdoors and out of sight of the house. */
   wayHome(): string[] {
-    if (!this.openAir) return [];
-    return this.legsOf(
-      this.fieldTo("house", () => this.exitTo((map) => map === "house")),
-    );
+    return this.legsOf(this.homeField());
+  }
+
+  private homeField(): WayField | undefined {
+    if (!this.openAir) return undefined;
+    return this.fieldTo("house", () => this.exitTo((map) => map === "house"));
   }
 
   /** The way to the hall's door, from anywhere outdoors. */
@@ -2597,6 +2648,7 @@ export class FarmScene extends Phaser.Scene {
     const go =
       field && nextStretch(field, tileOf(this.pos, PLAYER, this.map.tileSize));
     if (!go) return "";
+    this.led = field;
     return leaves && !go.includes(",") ? `${go}, then along the road` : go;
   }
 
@@ -2644,10 +2696,14 @@ export class FarmScene extends Phaser.Scene {
   private goalWay(goal: GoalView): string {
     if (goal.id === "sleep") {
       const home = this.wayHome()[0];
+      this.led = this.homeField();
       return home ? ` (home: ${home})` : "";
     }
     // Its own words say east, along the road: the first stretch may bend another way.
-    if (goal.id === "village") return "";
+    if (goal.id === "village") {
+      this.led = this.hallField();
+      return "";
+    }
     let field: WayField | undefined;
     let leaves = false;
     const door = goal.shop ? shopDoor(goal.shop) : undefined;
@@ -2929,6 +2985,7 @@ export class FarmScene extends Phaser.Scene {
    * call, so the aim follows the camera as the farmer walks.
    */
   aimTile(): { x: number; y: number } {
+    if (this.rowAim) return this.rowAim;
     const ts = this.map.tileSize;
     if (!this.mouseAim) return facingTile(this.pos, PLAYER, this.facing, ts);
     const p = this.input.activePointer;
@@ -2962,6 +3019,10 @@ export class FarmScene extends Phaser.Scene {
     ) {
       this.dragTile = undefined;
       this.farDragTold = false;
+      this.rowLine = undefined;
+      const miss = this.rowMiss;
+      this.rowMiss = undefined;
+      if (miss) this.report(miss, true);
       return;
     }
     const held = heldAt(this.state, this.selected);
@@ -2979,10 +3040,57 @@ export class FarmScene extends Phaser.Scene {
     const last = this.dragTile;
     if (last && last.x === t.x && last.y === t.y) return;
     this.dragTile = t;
-    if (!last || !needs(t)) return;
+    if (mouse || (held.kind === "tool" && held.tool === "hoe")) {
+      if (last && needs(t)) this.workRow(t);
+      return;
+    }
+    for (const at of this.rowTiles(t, needs))
+      if ((last || at.x !== t.x || at.y !== t.y) && needs(at)) this.workRow(at);
+  }
+
+  /** One bed of a row, worked without a press of its own. */
+  private workRow(at: Vec): void {
     this.rowWorked = true;
+    this.rowMiss = undefined;
     learn(this.state, "row");
-    this.use();
+    this.rowAim = at;
+    try {
+      this.use();
+    } finally {
+      this.rowAim = undefined;
+    }
+  }
+
+  /**
+   * The beds a held can or seed packet reaches while the farmer walks: the one underfoot and the one ahead, in the row
+   * walked along, else in the row beside it. The row once begun is kept till the key comes up. A step too high or too
+   * low watered nothing at all (note 148, player n2). Not for the hoe, which would dig up the ground beside.
+   */
+  private rowTiles(ahead: Vec, needs: (v: Vec) => boolean): Vec[] {
+    const ts = this.map.tileSize;
+    const here = tileOf(this.pos, PLAYER, ts);
+    const flat = this.facing === "left" || this.facing === "right";
+    const own = flat ? here.y : here.x;
+    const both = (line: number): Vec[] =>
+      flat
+        ? [
+            { x: here.x, y: line },
+            { x: ahead.x, y: line },
+          ]
+        : [
+            { x: line, y: here.y },
+            { x: line, y: ahead.y },
+          ];
+    const foot = (flat ? this.pos.y - PLAYER.h / 2 : this.pos.x) / ts - own;
+    const near = foot < 0.5 ? -1 : 1;
+    const lines =
+      this.rowLine === undefined
+        ? [own, own + near, own - near]
+        : [own, this.rowLine];
+    const line = lines.find((l) => both(l).some(needs));
+    if (line === undefined) return [];
+    this.rowLine = line;
+    return both(line);
   }
 
   /** The third bed worked with a press of its own: say that a row can be done in one go. */
@@ -4239,7 +4347,17 @@ export class FarmScene extends Phaser.Scene {
         const aim = this.aimTile();
         if (intent.cue === "tool.hoe" && intent.result.ok)
           this.wearOf()?.hoe(aim.x, aim.y, this.time.now);
-        this.report(intent.result, true);
+        const at = heldAt(this.state, this.selected);
+        // The key goes down a step before the row begins: "Dig the soil first." was said at every sweep.
+        if (
+          !intent.result.ok &&
+          this.heldSoilTool() &&
+          !(at.kind === "tool" && at.tool === "hoe") &&
+          this.controls.profile === "desktop" &&
+          this.controls.useHeld()
+        )
+          this.rowMiss = intent.result;
+        else this.report(intent.result, true);
         if (intent.result.ok) this.rowTip();
         // A chop hit shakes the tree (note 119 step 11.7a); a felled one is no longer drawn.
         const held = heldAt(this.state, this.selected);

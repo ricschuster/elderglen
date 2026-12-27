@@ -113,6 +113,12 @@ function routeOf(f: WayField, at: Vec): Vec[] {
   return [];
 }
 
+/** The next tiles on foot, at most `n`, without the one stood on and the next, where the farmer's own head is. Empty close by, where the way out is on screen. */
+export function wayAhead(f: WayField, at: Vec, n: number): Vec[] {
+  const route = routeOf(f, at);
+  return route.length <= NEAR ? [] : route.slice(2, n + 2);
+}
+
 /** The corners of a route, without the small bends. */
 function corners(route: readonly Vec[]): Vec[] {
   const a = route[0]!;
