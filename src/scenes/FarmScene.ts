@@ -22,7 +22,7 @@ import {
   type UseContext,
 } from "../core/interact";
 import { LOCAL_PLAYER } from "../core/players";
-import { currentGoal, tickGoals } from "../core/goals";
+import { currentGoal, servedBy, tickGoals } from "../core/goals";
 import type { JournalSection } from "../core/journal";
 
 import Phaser from "phaser";
@@ -122,7 +122,7 @@ import { nicheLine } from "../core/maze";
 
 import { festivalHolds } from "../core/festivalroutes";
 import { marketHolds, stallOf } from "../core/nightmarket";
-import { holdsOf } from "../core/worldflags";
+import { holdsOf, setFlag } from "../core/worldflags";
 import { gateShutLine, parseGate } from "../core/gates";
 import { mendTideBridge } from "../core/tidebridge";
 import { HERMIT_LINE } from "../core/forestfolk";
@@ -4145,7 +4145,11 @@ export class FarmScene extends Phaser.Scene {
           held,
           front,
         );
+        const server =
+          counter && keeperBehind(this.villagers, front, this.facing);
         this.applyAction(intent, front);
+        if (server && this.openedFrame === this.game.loop.frame)
+          setFlag(this.state, servedBy(server.id));
         if ((this.state.flags?.length ?? 0) > flags) this.wakeWaiting();
       },
     );
@@ -4356,7 +4360,7 @@ export class FarmScene extends Phaser.Scene {
         return nothing("The dehydrator is still drying its batch.");
       const held = heldAt(g, this.selected);
       if (held.kind !== "item")
-        return nothing("Hold 5 fruit or mushrooms and press Action.");
+        return nothing("Hold 5 fruit or mushrooms, then use it.");
       return this.report(loadCaveDehydrator(g, held.id));
     }
     if (g.cave.fruitAt(front.x, front.y))

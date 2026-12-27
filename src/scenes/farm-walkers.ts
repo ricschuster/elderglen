@@ -102,9 +102,9 @@ export class WalkState {
    */
   busy = new Set<string>();
 
-  /** Pause a person for a moment because the player talked to them. */
-  hold(id: string, now: number): void {
-    this.heldUntil.set(id, now + walkerData.talkHoldSeconds * 1000);
+  /** Pause a person for a moment because the player talked to them, or for `ms` while the player walks up. */
+  hold(id: string, now: number, ms = walkerData.talkHoldSeconds * 1000): void {
+    this.heldUntil.set(id, now + ms);
   }
 }
 

@@ -98,6 +98,8 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
     wiki's Mines page: 31 to 39 shadow floors (near black, about 23, 23, 26), 71 to 79 castle (not
     measured), 111 to 119 darker crimson (about 48, 14, 28). Considered: random dark floors (the
     first reading, wrong); one light for all floors (ours until now, `MINE_DEPTH` 0.55 grey purple).
+    **Lighter since 2026-12-26** (note 148): a fresh player rated the first floors a 3 for darkness, and the owner wants no 3.
+    Same colours, numbers in `mine-bands.json`.
     Built (see Built, N5).
 12. **Light pools warm yellow (Stardew)** (owner, 2026-12-12). Lamps and torches read warm yellow at
     the centre, about 250, 190, 116, not salmon pink. Every pool (outdoors, indoors, mines) moves

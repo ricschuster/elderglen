@@ -1,3 +1,4 @@
+import { hasFlag } from "./worldflags";
 import goalData from "../content/goals.json";
 import { shippedOf } from "./achievements";
 import {
@@ -116,8 +117,7 @@ export const GOAL_TESTS: Record<string, (g: GameState, arg: Arg) => boolean> = {
     g.hall.bundles.some((b) =>
       b.items.some((i) => g.hall.have(b.id, i.id) > 0),
     ),
-  met: (g, n) =>
-    VILLAGERS.filter((v) => g.friendship.met(v.id)).length >= Number(n),
+  met: (g, n) => greeted(g) >= Number(n),
   gifted: (g) =>
     VILLAGERS.some((v) => Object.keys(g.friendship.giftLog(v.id)).length > 0),
   hearts: (g, n) =>
@@ -271,11 +271,19 @@ export const HALL_SPOT = "The village hall, north of Hearthwell";
 export const HALL_WAY =
   "Cross the stone bridge beside the smithy and follow the road north.";
 
+/** Raised when a keeper served the player over their counter: the counter opens the shop only, so this is their hello. */
+export const servedBy = (id: string): string => `served:${id}`;
+
+/** How many people the player has greeted: talked to, or bought from (note 148). */
+const greeted = (g: GameState): number =>
+  VILLAGERS.filter((v) => g.friendship.met(v.id) || hasFlag(g, servedBy(v.id)))
+    .length;
+
 /** " (2 of 5)" after a goal that counts people met, so the player sees each hello land. */
 function countOf(g: GameState, d: GoalDef): string {
   const met = d.done.find(([name]) => name === "met");
   if (!met) return "";
-  const n = VILLAGERS.filter((v) => g.friendship.met(v.id)).length;
+  const n = greeted(g);
   return ` (${Math.min(n, Number(met[1]))} of ${met[1]})`;
 }
 

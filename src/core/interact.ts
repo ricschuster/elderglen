@@ -105,7 +105,7 @@ import { inscriptionAt, inscriptionLine, isPageShelf } from "./lore";
 import { DOORSTOP, doorstopAt } from "./storyscenes";
 import { packWaiting, takePack } from "./lightning";
 import { NOTHING_TO_ACT_ON, act, actWords } from "./tools";
-import { caveDehydratorDone } from "./cave";
+import { caveDehydratorDone, hasCaveDehydrator } from "./cave";
 
 /**
  * Rules for what the Use button does, free of Phaser (note 106). Each function
@@ -562,6 +562,12 @@ function serviceWords(
   y: number,
 ): string {
   const { kind } = service;
+  // Neither is there before the cave is for mushrooms: no words, so nothing is offered.
+  if (
+    (kind === "mushroom-box" && g.cave.choice !== "mushrooms") ||
+    (kind === "cave-dehydrator" && !hasCaveDehydrator(g))
+  )
+    return "";
   if (kind === "mushroom-box") {
     const box = g.cave.boxes[Number(service.id.split("-")[1]) - 1];
     return box?.ready ? "Pick mushrooms" : "Look at the box";

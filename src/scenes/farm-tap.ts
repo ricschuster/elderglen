@@ -83,6 +83,9 @@ export function tapMeant(
           const at = { x: tile.x + dx, y: tile.y + dy + down };
           if (counter(at.x, at.y) && farm.walkBlocked(at.x, at.y)) return at;
         }
+  // A person is taller than their tile and has a name over them: both mean the person (note 148).
+  const person = personAtPoint(farm, w.x, w.y);
+  if (person) return { x: person.x, y: person.y };
   // The coop and the barn are not in the map's own walls, but their doors stand as tall as any.
   const wall =
     coopBlocks(farm.state, farm.mapId, tile.x, tile.y) ||
@@ -99,6 +102,30 @@ export function tapMeant(
     if (!farm.walkBlocked(tile.x, y)) break;
   }
   return wayOutNear(farm, tile) ?? tile;
+}
+
+/** The person whose figure or name tag is under a world point, the one drawn in front first. */
+function personAtPoint(farm: FarmScene, x: number, y: number) {
+  // Of two people within reach of the finger the nearer one, in half tiles.
+  const far = (v: { id: string }) =>
+    Math.floor(Math.abs(x - (farm.villagerSprites.get(v.id)?.box.x ?? x)) / 8);
+  return farm.villagers
+    .filter((v) => {
+      const s = farm.villagerSprites.get(v.id);
+      if (!s?.box.visible || v.lying) return false;
+      const body = s.box.getBounds();
+      // The cell is wider than the figure in it. Someone walking has gone on a step by the time the finger is up.
+      const give = v.ahead ? 20 : 8;
+      const onBody =
+        Math.abs(x - body.centerX) <= give &&
+        y >= body.top - (v.ahead ? 6 : 0) &&
+        y <= body.bottom + (v.ahead ? 12 : 0);
+      return (
+        onBody ||
+        (s.tag.visible && s.tag.alpha > 0.2 && s.tag.getBounds().contains(x, y))
+      );
+    })
+    .sort((a, b) => far(a) - far(b) || b.y - a.y)[0];
 }
 
 /** How far from a way out a tap on the trees, the wall or the dark beside it still means leaving. */
@@ -174,9 +201,14 @@ function tapCreature(farm: FarmScene, tile: Vec): number | undefined {
   return petAtTile(farm, tile) ? undefined : animalIdAtTile(farm, tile);
 }
 
+/** The person the walking tap is for, and how often the way to them was planned again (note 148). */
+let tapPerson: { id: string; again: number } | undefined;
+const FOLLOW = 4;
+
 /** Stop walking by route and forget what the last tap wanted. */
 export function cancelTap(farm: FarmScene): void {
   tapAnimal = undefined;
+  tapPerson = undefined;
   farm.tapPath = [];
   farm.tapAct = undefined;
   farm.tapActUses = false;
@@ -442,6 +474,15 @@ export function startRoute(
   // It waits for the player: about 5 tiles a second, and some to spare.
   if (tapAnimal !== undefined)
     settleAnimal(farm, tapAnimal, 2000 + plan.path.length * 300);
+  // A person stops and waits too: walking on, they were gone before the player got there.
+  const person = presentAt(farm.villagers, tap.x, tap.y);
+  tapPerson = person && { id: person.id, again: 0 };
+  if (person)
+    farm.walkers.hold(
+      person.id,
+      farm.time.now,
+      Math.min(10000, 2000 + plan.path.length * 300),
+    );
   farm.tapPath = plan.path;
   farm.tapAct = plan.act;
   farm.tapActUses = !!plan.use;
@@ -465,7 +506,10 @@ export function arrive(farm: FarmScene, walked = false): void {
   farm.tapMark = undefined;
   const animal = tapAnimal;
   tapAnimal = undefined;
+  const person = tapPerson;
+  tapPerson = undefined;
   if (!act) return;
+  if (person && meetTapped(farm, person)) return;
   if (animal !== undefined) {
     // Animals move while the player walks: pet it where it is now, else do nothing (never use the old tile).
     const at = animalBesidePlayer(farm, animal);
@@ -489,6 +533,37 @@ export function arrive(farm: FarmScene, walked = false): void {
   // jar took it off the ground (note 148).
   if (walked && farm.liftsAt(act)) return;
   actOn(farm, act);
+}
+
+/** Talk to the tapped person where they are now, or walk on to them. False when they have left the map. */
+function meetTapped(
+  farm: FarmScene,
+  who: { id: string; again: number },
+): boolean {
+  const at = farm.villagers.find((v) => v.id === who.id);
+  if (!at) return false;
+  const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+  const d = { x: at.x - me.x, y: at.y - me.y };
+  if (Math.abs(d.x) + Math.abs(d.y) <= 1) {
+    farm.keyAim();
+    if (d.x !== 0 || d.y !== 0) farm.facing = facingFrom(d, farm.facing);
+    farm.action();
+    return true;
+  }
+  if (who.again >= FOLLOW) return true;
+  const plan = planUse(
+    {
+      width: farm.map.width,
+      height: farm.map.height,
+      blocked: (x, y) => farm.walkBlocked(x, y),
+    },
+    me,
+    at,
+  );
+  if (!plan || plan.path.length === 0) return true;
+  startRoute(farm, { ...plan, use: false }, { x: at.x, y: at.y }, false);
+  if (tapPerson) tapPerson.again = who.again + 1;
+  return true;
 }
 
 /** The push for this frame along the route, and the end of it on arrival. */

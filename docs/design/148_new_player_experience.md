@@ -50,8 +50,9 @@ Claude's criteria. The goal is met when every row is met by the evidence named, 
 **Fresh players.** The proof for rows 2, 3 and 8 is a player who knows nothing: an agent that sees only the screen and sends
 key presses and clicks (`scripts/playtest/fresh.mjs`), and may not read the code or the notes. The game stands still while it
 thinks. One plays before any change (the baseline). On the final build three play the first days, one of them by touch, and
-others start from later saves and are asked what they would do next. Passing means: nothing rated 4 or 5 of 5 for
-frustration, an overall rating of 2 or less from each, and the right answer to "what is your next goal". It is not a real
+others start from later saves and are asked what they would do next. Passing means: nothing rated 3 or more of 5 for
+frustration (the owner, 2026-12-26: "No way 95% is possible with a 3"; until then it was 4), an overall rating of 2 or less from
+each, and the right answer to "what is your next goal". AI players are fine as proof (same day). It is not a real
 person, so the owner's own look stays the last word.
 
 ## Design
@@ -152,7 +153,7 @@ Filled in as packages land.
 
 ### Coordinator's state (2026-12-26, evening)
 
-- **Fresh players done:** 4, 5 and 6 (first days, 4 by touch) and 7 and 9 (later farms, 9 by touch) passed. Rows 2, 3 and 8 are met.
+- **Fresh players done:** 4, 5 and 6 (first days, 4 by touch) and 7 and 9 (later farms, 9 by touch) passed by the old rule. Rows 2, 3 and 8 wait on players of the final build.
 - **Left:** the full playtest round, `npm run check`, the pull request, both tablets. Handoff: `docs/handoffs/2026-12-26b.md`.
 
 #### What the fresh players met on the new build
@@ -298,6 +299,27 @@ hall and handed in six kinds of goods. **A pass.** So the later saves have playe
 | The furnace says 6 h 26 min for an iron bar that takes 2 h | 2 | The test's own save: its clock was set back from the evening |
 
 Check: `scripts/playtest/way.mjs`.
+
+**Players 10, 11 and 12** (new games on the build of #1207: touch on the Standard farm, keys on the Woodland farm, keys on the
+Standard farm): frustration 2, 2 and 1.5, all found shop and hall on day 1, all right about the next goal and the long one.
+11 and 12 met nothing above 2. **10 met a 3, so it does not pass by the owner's rule.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| A tapped villager had walked on when the player got there (10; 12 chased people too) | 3 | They stop and wait, the farmer goes to where they are, and a tap on their head, their name or just beside a walker counts |
+| A keeper behind a shop counter cannot be greeted for the five hellos (10, 12) | 2 | Being served counts as the hello; the counter still opens the shop only |
+| Taps meant for the ground hit Hats, the goal line, the bin (10) | 2 | Open |
+| X beside the shop counter does nothing one step to the left (11) | 2 | Open |
+| Wet and dry soil are close in colour (11); road and field too (12) | 2 | Open |
+| The Water Room is an empty window until it opens (12) | 2 | Open |
+| Name tags and signs on top of each other (all) | 1 to 2 | Open |
+
+**The open threes of earlier players, settled the same day:** the mine floors are lighter (all bands but the bright Cold Deeps,
+`mine-bands.json`; the colours of note 129 ruling 11 stay, floors 31 to 39 stay the darkest). Every counter, board and shelf in
+every building answers (`scripts/playtest/answers.mjs`); only the farm cave offered a box and a dehydrator that were not there
+yet, which is fixed. The woods of player 7: the tracks are plain and trees fade; it walked by timed key presses.
+
+Checks: `scripts/playtest/people.mjs`, `answers.mjs`.
 
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
