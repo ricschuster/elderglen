@@ -10,8 +10,8 @@ handoffs hold that. Full history to 2026-11-11 is in the archive.
 
 ## NOW WITH THE OWNER: the new player's way in (note 148, 2026-12-26)
 
-Title, opening, goals, guides and reading aids are built and passed fresh players. Left: the owner's play and three
-questions (handoff 2026-12-26b), then note 148's open rows.
+Built, and fixed until fresh players met nothing rated 3 or more. Left: the owner's play and two questions
+(handoff 2026-12-27), then note 148's open rows.
 
 ## NOW WITH THE OWNER: the wild areas' art (note 147, 2026-12-26)
 

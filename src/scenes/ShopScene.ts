@@ -221,7 +221,7 @@ export class ShopScene extends Phaser.Scene {
           this.say(
             this.hermit
               ? `Bought an elderfruit for ${price}g and ate it.`
-              : `Bought ${n} ${def.name} for ${price * n}g.`,
+              : `Bought ${def.name}${n > 1 ? ` x${n}` : ""} for ${price * n}g.`,
           );
         } else {
           audio.sfx("ui.error");

@@ -419,7 +419,11 @@ function planOf(
   );
   if (ready.length > 0) {
     const names = ready.map((m) =>
-      m.slot.anyOf ? m.name.toLowerCase() : goodWord(m.slot.id),
+      m.slot.anyOf
+        ? m.name.toLowerCase()
+        : m.want > 1
+          ? goodWord(m.slot.id)
+          : countWord(m.slot.id),
     );
     return {
       todo: `take ${names.length > 2 ? "what you carry" : listWords(names)} to the hall`,
@@ -503,7 +507,12 @@ function hallHow(
   today: number,
 ): string[] {
   const names = (list: readonly MissingGood[]): string =>
-    list.map((m) => `${m.name}${m.want > 1 ? ` x${m.want}` : ""}`).join(", ");
+    list
+      .map(
+        (m) =>
+          `${m.name.charAt(0).toUpperCase()}${m.name.slice(1)}${m.want > 1 ? ` x${m.want}` : ""}`,
+      )
+      .join(", ");
   const pack = missing.filter((m) => m.inPack);
   const rest = missing.filter((m) => !m.inPack);
   const by = (state: Prospect["state"]): MissingGood[] =>
