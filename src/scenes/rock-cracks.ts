@@ -5,7 +5,7 @@ import Phaser from "phaser";
  * and the player took it for a thing the pickaxe does not work. Dots of one dark colour, on the 16 by 16 of a tile.
  */
 const INK = "#1c1016";
-const LIGHT = "#d8c8b0";
+const LIGHT = "#f0e4cc";
 /** From the top down, a jagged line; the second stage adds two branches. */
 const FIRST = [
   [8, 4],

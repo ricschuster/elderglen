@@ -13,6 +13,7 @@ const travel = async (map, at) => {
     [map, at],
   );
   await sleepMs(2500);
+  await bot.dismissModals();
 };
 /** Click the middle of a tile. */
 const click = async (t) => {
@@ -33,9 +34,9 @@ const click = async (t) => {
 };
 const message = () =>
   p.evaluate(() => window.__game.scene.getScene("farm").message);
+const bot = new Bot(p, errs);
+bot.skipScenes = true;
 try {
-  const bot = new Bot(p, errs);
-  bot.skipScenes = true;
   await bot.dismissModals();
   await p.evaluate(() => {
     const g = window.__game.registry.get("state");
@@ -48,11 +49,7 @@ try {
   const rock = await p.evaluate(() => {
     const f = window.__game.scene.getScene("farm");
     const g = window.__game.registry.get("state");
-    f.select(
-      g.inventory.slots.findIndex(
-        (s) => s?.id === "pickaxe" || s?.tool === "pickaxe",
-      ),
-    );
+    f.select(g.inventory.slots.findIndex((s) => s?.id?.includes("pickaxe")));
     for (const r of [...f.rocks().each()]) {
       for (const d of [-1, 1])
         if (
@@ -107,7 +104,7 @@ try {
     await sleepMs(600);
     if ((await bot.dbg()).map === map) {
       // Face the ladder: it stands beside the place one arrives at.
-      await p.keyboard.press("KeyA");
+      await p.keyboard.press("KeyA", { delay: 120 });
       await sleepMs(300);
       await p.keyboard.press("KeyX");
     }
