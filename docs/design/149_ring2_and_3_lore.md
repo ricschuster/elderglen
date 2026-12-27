@@ -195,23 +195,9 @@ explanation); by family line (the sisters would share one); no groups (Stardew, 
 _Considered:_ she came because her Keeping left people out; a quarrel with Evenglade; no reason given (Stardew, from memory,
 unchecked).
 
-### How rings 1 and 2 live side by side (owner, 2026-12-26)
+### New things from Evenglade (owner, 2026-12-26)
 
-The owner liked parts of Stardew's Ginger Island, but not rushing between it and the farm, nor having two farms.
-
-- **The rule: nothing in Evenglade needs the player every day, and nothing at home is lost while they are away.** A short visit
-  and a stay of several days are both good ways to play.
-- **No second farm.** No crops, animals or machines need tending in Evenglade.
-- **Evenglade brings new things home.** The player can pick up new crops to plant, new animals and new machines there. They
-  live on the farm in ring 1, so each trip makes the valley richer.
-- **Work there stays done.** Something half mended is still half mended a month later.
-- **The player can sleep there.**
-- **The farm can be minded** while the player is away.
-- Left for tuning: how much the minders do and what it costs, how long a stay can be, and how fast travel gets.
-- To check in the design: being away must not cost hearts or upset a marriage, and festivals at home need a reminder.
-
-_Considered:_ the farm pauses while the player is away; single day outings only; sprinklers and quick travel alone (Stardew,
-from memory, unchecked).
+- The player should be able to pick up crops to plant, animals and machines from Evenglade.
 
 ## Open
 
@@ -223,8 +209,12 @@ from memory, unchecked).
 
 ## Where the talk stopped (2026-12-26)
 
-First settle how the player gets the new crops, animals and machines in Evenglade, and what they do there that they do not
-already do in the valley (the owner is not sure yet). Any idea that needs a daily visit is out.
+First: **how do rings 1 and 2 live side by side?** Not settled; the owner calls it one of the hardest decisions, with a huge
+impact on play. What the owner said: parts of Stardew's Ginger Island were good, but rushing between it and the farm was
+frustrating, and having two farms was not ideal. Ring 2 should be interesting while ring 1 keeps running.
+
+Proposed by Claude, **not agreed**: nothing in Evenglade needs the player every day, and nothing at home is lost while they are
+away; no second farm; work there stays done; the player can sleep there; neighbours can mind the farm.
 
 Then: **what is centre 2, the heart of Evenglade?** Asked, not answered. Decided before (note 01): it is a regional
 project that needs expedition goods, lasts about as long as centre 1, and should differ from it in play. Options put to the
@@ -259,5 +249,3 @@ For the session that owns notes 09, 144 and 148 and the game text.
 - Notes 00, 01 and 03 and issue #5: centre 3 is the lamps of the road's houses, settled in outline here.
 - Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
-- **New, not announced yet.** Note 01, "Open for further discussion" (whether outposts can be set up in other regions): ring 2
-  has no second farm, settled here under "How rings 1 and 2 live side by side".
