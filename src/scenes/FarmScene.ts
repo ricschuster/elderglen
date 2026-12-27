@@ -334,7 +334,7 @@ import { ResumeGate } from "../core/records";
 import { serialize, type ResumeSpot } from "../core/save";
 import { spawnTableOf } from "../core/spawns";
 import { hallRestored } from "../core/bundles";
-import { isWeapon, weaponById } from "../core/combat";
+import { isWeapon, weaponById, asksForWeapon } from "../core/combat";
 import { itemTip } from "../core/itemtip";
 import { serviceThere } from "../core/presence";
 import { keeperBehind, talksAcross } from "../core/counters";
@@ -2193,6 +2193,16 @@ export class FarmScene extends Phaser.Scene {
         ? undefined
         : stewTalk(this.state, who.id, heldItem);
     if (stew !== undefined) heldItem = undefined;
+    // Asked again before the first weapon is taken, Maren shows what she lends out (note 148).
+    if (
+      !heldItem &&
+      stew === undefined &&
+      asksForWeapon(this.state, this.mapId, who.id)
+    ) {
+      this.message = "";
+      this.open("trainer");
+      return true;
+    }
     // A song or a tale comes in place of the day's line, never of a gift (note 144).
     const piece =
       this.net || heldItem || stew !== undefined

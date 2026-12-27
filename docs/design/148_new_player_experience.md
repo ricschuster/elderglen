@@ -248,6 +248,21 @@ Check: `scripts/playtest/beside.mjs`.
 
 Check: `scripts/playtest/beside.mjs`.
 
+**Player 7** (keyboard and mouse, a farm the simulation played for a month, summer 1 and 2, 116 commands): frustration 2 of 5,
+would play on, nothing above 3, knew what to do after 7 commands, right about the next goal and the long one. **A pass.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| "Ask Maren for a weapon", but talking gives chat; the weapons are behind a rack that says "Look" | 3 | Asked again, Maren shows the weapons; the rack says "Look at the weapons"; the locked ring says "Take a weapon first." |
+| The mine floor is very dark: rocks and the green slime are hard to see | 3 | Open, for the owner's look: note 129 ruling 11 set the light, its numbers wait for that look |
+| The way home through the woods, hidden behind trees | 3 | Mostly timed key presses on still pictures |
+| "Cannot plant here. Dig first, or wrong season" does not say which | 2 | Three lines: not dug, something grows there, wrong season |
+| A weapon's short name ran into the next slot | 1 | Gone: the picture and the tooltip name it |
+| The furnace says "have 0" iron with two bars in the pack; "Gloop beaten" stops the fight; an apple tree cannot grow, but where | 2 | Open |
+| Labels over things, the gilded letter | 1 | Open, as before |
+
+Checks: `scripts/playtest/weapon.mjs`, `tests/equipment.test.ts`, `tests/actions.test.ts`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight

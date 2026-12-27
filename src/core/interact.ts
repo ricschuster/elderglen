@@ -597,6 +597,7 @@ const SERVICE_WORDS: Record<string, string> = {
   "ore-bin": "Ship ore",
   mailbox: "Read the mail",
   hall: "Look at the shelf",
+  trainer: "Look at the weapons",
   smith: "See the smith",
   smithy: "Use the smithy",
   carpenter: "See the carpenter",

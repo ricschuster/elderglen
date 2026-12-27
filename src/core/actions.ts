@@ -195,7 +195,10 @@ export function plant(
   if (!cropId) return fail("not a seed");
   if (g.inventory.count(seed) < 1) return fail("no seeds");
   if (!soil.indoors && g.weeds.at(x, y)) return fail("a weed is in the way");
-  if (!soil.plant(x, y, cropId, season)) return fail("cannot plant here");
+  const plot = soil.plotAt(x, y);
+  if (!plot) return fail("not dug");
+  if (plot.crop) return fail("already planted");
+  if (!soil.plant(x, y, cropId, season)) return fail("wrong season");
   g.inventory.remove(seed);
   const late = lateSowing(g, cropId, soil, x, y);
   return late ? { ok: true, note: late } : { ok: true };

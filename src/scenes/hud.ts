@@ -97,8 +97,8 @@ function caption(held: Held, g: GameState): string {
     return toolAway(g, held.tool) ? "(smithy)" : "";
   }
   if (held.kind === "empty") return "";
-  const weapon = weaponById(held.id);
-  if (weapon) return weapon.short;
+  // A weapon's picture and tooltip name it; its short name ran into the next slot (note 148).
+  if (weaponById(held.id)) return "";
   return String(held.count);
 }
 
