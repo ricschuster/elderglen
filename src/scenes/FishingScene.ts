@@ -2,11 +2,10 @@ import { withArticle } from "../core/itemwords";
 import type { FarmScene } from "./FarmScene";
 import { ENERGY_FLOOR } from "../core/energy";
 import { audio } from "../audio/engine";
-import { itemById } from "../core/items";
+import { itemById, MAKE_ROOM } from "../core/items";
 import { castFishById } from "../core/roomplay";
 import { currentSession, GuestSession, HostSession } from "../net/session";
 import Phaser from "phaser";
-import { MAKE_ROOM } from "../core/creature-defeat";
 import { dateOf } from "../core/calendar";
 import {
   CAST_MINUTES,

@@ -756,3 +756,6 @@ export function cropOfSeed(id: string): string | undefined {
   const cropId = id.endsWith("-seed") ? id.slice(0, -5) : undefined;
   return cropId && cropById(cropId) ? cropId : undefined;
 }
+
+/** What to do about a full backpack, said wherever goods stay on the ground (note 148, player m22). */
+export const MAKE_ROOM = "Send a stack home from the Pack in the Menu.";

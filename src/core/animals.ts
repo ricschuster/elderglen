@@ -3,7 +3,13 @@ import coatNameData from "../content/animal-coat-names.json";
 import { dateOf } from "./calendar";
 import { festivalDayToday } from "./festivals";
 import { loadHorse, newHorse, saveHorse, type Horse } from "./horse";
-import { COOP_HEATER, HARDWOOD, HEATER_PRICE, itemLabel } from "./items";
+import {
+  COOP_HEATER,
+  HARDWOOD,
+  HEATER_PRICE,
+  itemLabel,
+  MAKE_ROOM,
+} from "./items";
 import {
   animalQuality,
   splitQuality,
@@ -1465,7 +1471,8 @@ export function collect(
   let item: string | undefined;
   if (a.product) {
     item = withQuality(a.item ?? SPECIES[a.species].item, a.product);
-    if (!g.inventory.add(item)) return { problem: "Your pack is full." };
+    if (!g.inventory.add(item))
+      return { problem: `Your pack is full. ${MAKE_ROOM}` };
     a.product = undefined;
     if (a.species === "sheep" && item.startsWith("wool")) a.shorn = true;
   }
@@ -1475,7 +1482,7 @@ export function collect(
     if (g.inventory.add(moon)) {
       also = moon;
       a.bonus = undefined;
-    } else if (!item) return { problem: "Your pack is full." };
+    } else if (!item) return { problem: `Your pack is full. ${MAKE_ROOM}` };
   }
   return { item: item ?? also!, also: item ? also : undefined };
 }

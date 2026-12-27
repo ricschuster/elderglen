@@ -46,10 +46,14 @@ try {
         for (const v of f.villagers) {
           const s = f.villagerSprites.get(v.id);
           if (!v.ahead || seen.includes(v.id) || !s?.box.visible) continue;
-          // Two walkers side by side: the tap may rightly go to the other one.
+          // Two people drawn over each other: the tap may rightly go to the other one.
           if (
-            f.villagers.some(
-              (o) => o.id !== v.id && Math.hypot(o.x - v.x, o.y - v.y) < 3,
+            [...f.villagerSprites].some(
+              ([id, o]) =>
+                id !== v.id &&
+                o.box.visible &&
+                Math.abs(o.box.x - s.box.x) < 12 &&
+                Math.abs(o.box.y - s.box.y) < 32,
             )
           )
             continue;

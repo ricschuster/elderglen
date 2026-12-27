@@ -8,7 +8,7 @@ import {
   type CreatureDef,
 } from "./creatures";
 import { DIAMOND, monsterDiamond } from "./gems";
-import { itemLabel } from "./items";
+import { itemLabel, MAKE_ROOM } from "./items";
 import { dropGoods } from "./ground";
 import { mapDrops } from "./mapcreatures";
 import type { GameState } from "./save";
@@ -99,9 +99,6 @@ export function defeatCreature(
     ...(noRoom ? { noRoom } : {}),
   };
 }
-
-/** What to do about a full backpack, said wherever goods stay on the ground (note 148, player m22). */
-export const MAKE_ROOM = "Send a stack home from the Pack in the Menu.";
 
 /**
  * The line shown after a creature is beaten. With a full backpack the goods stay where they fell, and a player took
