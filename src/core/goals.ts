@@ -257,6 +257,8 @@ export interface GoalView {
   spot?: string;
   /** The hall bundle it is made from. */
   bundle?: string;
+  /** The goal line inside the hall, where "the hall" says nothing: it names the room. */
+  inHall?: string;
   /** The good to get, whose picture stands beside the goal line: a name alone does not show what to look for. */
   item?: string;
   /** How pressing it is, higher first. */
@@ -507,7 +509,7 @@ function hallHow(
   return [
     need >= missing.length
       ? "Everything below is needed."
-      : `Any ${need} of the goods below ${need === 1 ? "finishes" : "finish"} it.`,
+      : `Any ${need}${need < def.required ? " more" : ""} of the goods below ${need === 1 ? "finishes" : "finish"} it.`,
     ...row("You carry", pack),
     ...row("You can get now", near),
     ...row("Growing", by("growing")),
@@ -528,10 +530,10 @@ const bundleWord = (b: BundleDef): string =>
   b.name.endsWith("'s") ? `${b.name} bundle` : b.name;
 
 /** Which shelf of the hall takes a bundle: there are six, and walking round them all is no fun (note 148). */
-const shelfOf = (b: BundleDef): string => {
-  const room = HALL_ROOMS.find((r) => r.id === b.room);
-  return `In the hall, look at this shelf: ${room?.name ?? b.room}.`;
-};
+const roomName = (b: BundleDef): string =>
+  HALL_ROOMS.find((r) => r.id === b.room)?.name ?? b.room;
+const shelfOf = (b: BundleDef): string =>
+  `In the hall, look at this shelf: ${roomName(b)}.`;
 
 /** The goals of the bundles in the rooms that have opened, most pressing first. */
 export function hallGoals(g: GameState): GoalView[] {
@@ -546,6 +548,9 @@ export function hallGoals(g: GameState): GoalView[] {
         id: `hall:${b.id}`,
         title: words,
         line: words,
+        ...(plan.atHall
+          ? { inHall: words.replace(/to the hall$/, `to the ${roomName(b)}`) }
+          : {}),
         how: [
           ...(plan.atHall ? [HALL_WAY, shelfOf(b)] : []),
           ...hallHow(b, missing, b.required - g.hall.handedIn(b.id).length),

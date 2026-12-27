@@ -1,4 +1,5 @@
 import { slotFor } from "./bundles";
+import { serviceLabel } from "./labels";
 import { QUALITIES, splitQuality } from "./quality";
 import type { GameState } from "./save";
 
@@ -37,4 +38,37 @@ export function hallLine(g: GameState, itemId: string): string | undefined {
   return need === 1
     ? "The village hall needs this."
     : `The hall needs ${need} of these.`;
+}
+
+/** The open rooms that take something from the player's pack right now, in room order (note 148). */
+export function roomsWanting(g: GameState): string[] {
+  const held = g.inventory.save().flatMap((s) => (s ? [s.id] : []));
+  return g.hall.rooms
+    .filter(
+      (room) =>
+        g.hall.roomStatus(room.id) === "ready" &&
+        g.hall
+          .bundlesIn(room.id)
+          .some((b) =>
+            held.some((id) => !g.hall.problem(g.inventory, b.id, id)),
+          ),
+    )
+    .map((room) => room.id);
+}
+
+/** True until something has been handed in at this room. */
+export const roomUntouched = (g: GameState, room: string): boolean =>
+  g.hall.bundlesIn(room).every((b) => g.hall.handedIn(b.id).length === 0);
+
+/**
+ * What Action offers at a room's scroll. It names the room and says when it is not open yet: a new player took the
+ * Water room's scroll, which stands in the way, for the Foragers' Shelf (note 148).
+ */
+export function roomWords(g: GameState, room: string): string {
+  const name = serviceLabel("hall", room) ?? "shelf";
+  const status = g.hall.roomStatus(room);
+  if (status !== "ready" && status !== "done") return `${name}: not ready yet`;
+  return roomsWanting(g).includes(room)
+    ? `Hand in at the ${name}`
+    : `Look at the ${name}`;
 }

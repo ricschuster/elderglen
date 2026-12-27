@@ -122,6 +122,7 @@ import { nicheLine } from "../core/maze";
 
 import { festivalHolds } from "../core/festivalroutes";
 import { marketHolds, stallOf } from "../core/nightmarket";
+import { drawHallWay } from "./hall-way";
 import { drawGlints } from "./forage-glint";
 import { holdsOf, setFlag } from "../core/worldflags";
 import { exitHome, homeLegs, wayField, type WayField } from "../core/homeway";
@@ -1818,6 +1819,8 @@ export class FarmScene extends Phaser.Scene {
         ts,
         this.time.now,
       );
+    else if (this.mapId === HALL_ART_MAP) drawHallWay(this, this.glints);
+    else this.glints.clear();
     const mark = this.tapMark;
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
     const front = this.tapMark ?? this.aimTile();
@@ -2343,7 +2346,8 @@ export class FarmScene extends Phaser.Scene {
       const goal = currentGoal(this.state);
       this.goalItem = goal?.item;
       const way = goal?.id === "sleep" && this.wayHome()[0];
-      this.goalWords = `${goal?.line ?? ""}${way ? ` (home: ${way})` : ""}`;
+      const line = (this.mapId === HALL_ART_MAP && goal?.inHall) || goal?.line;
+      this.goalWords = `${line ?? ""}${way ? ` (home: ${way})` : ""}`;
     }
     const busy =
       this.leaving ||
@@ -4855,6 +4859,8 @@ export class FarmScene extends Phaser.Scene {
     const tags: (LabelTag & {
       rect: TileRect;
       exit: boolean;
+      /** A hall room that is not open yet. */
+      shut?: boolean;
       /** An exit at the map's edge, or a service whose tag shows only near it. */
       edge?: boolean;
       /** How near its tag shows, when not as near as an exit's. */
@@ -4915,6 +4921,7 @@ export class FarmScene extends Phaser.Scene {
         exit: isWayService(s.kind),
         near: SERVICE_NEAR,
         there: () => serviceThere(this.state, s.kind, s.id),
+        shut: s.kind === "hall" && !this.state.hall.roomOpen(s.id),
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
@@ -4950,8 +4957,9 @@ export class FarmScene extends Phaser.Scene {
         .text(t.x, t.y + offsets[i]!, t.text, {
           ...TEXT.small,
           // Ink on vellum (the kit's tooltip face) so it reads on any ground.
-          color: INK.ink,
-          backgroundColor: "#d9caad",
+          // A hall room that is not open yet stands back behind the ones that are (note 148).
+          color: group.every((g) => g.shut) ? "#5e5244" : INK.ink,
+          backgroundColor: group.every((g) => g.shut) ? "#a89c86" : "#d9caad",
           padding: { x: 4, y: 2 },
         })
         .setOrigin(0.5, 1)

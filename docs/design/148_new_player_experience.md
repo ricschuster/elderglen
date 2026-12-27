@@ -386,6 +386,19 @@ best thing in the game."
 | "No way there from here" toward a person | 2 | Its taps were on the river |
 | The gilded letter; no portrait for Dilly; "Will you keep them?" has no choice; tags cut off by the buttons | 1 to 2 | Open, the letter for the owner |
 
+**Player 18** (keys, Woodland farm, 172 commands, days 1 to 4, on de9fc9cb): frustration 2 of 5, would play on, planted 5 commands after
+control, shop and hall on day 1, two goods handed in. One thing cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| A dandelion for the hall: the closed Water room stands in the way and offered the same "Look at the shelf"; the way round it was not seen | 3 | A scroll's prompt names its room and says "not ready yet"; the goal names the room inside the hall; closed rooms' tags stand back; an arrow bobs under the scroll that takes what you carry, and small lights lead there until its first gift (`hall-way.ts`) |
+| "Any 3 of the goods below finish it" beside "any 4 of 6" | 2 | "Any 3 more" |
+| Watering by mouse as the view shifts; snagging on posts and the bridge | 2 | Mostly from still pictures |
+| Tags stack over people and buildings; crowns hide crops | 2 | Open |
+| The mailbox shows no key; "the smithy" is not known | 1 | Open |
+
+Check: `scripts/playtest/hall-way.mjs`, `tests/hall-room-words.test.ts`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight
