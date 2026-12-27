@@ -23,6 +23,12 @@ describe("first lessons", () => {
     expect(nextLesson([...LESSONS], all)).toBeUndefined();
   });
 
+  it("shows the row of plants only when there is one to water", () => {
+    const known: LessonId[] = ["walk", "choose", "use", "act"];
+    expect(nextLesson(known, all)).toBe("journal");
+    expect(nextLesson(known, { ...all, row: true })).toBe("row");
+  });
+
   it("counts what is done unprompted, once", () => {
     const g: { lessons: LessonId[] } = { lessons: [] };
     expect(learn(g, "menu")).toBe(true);

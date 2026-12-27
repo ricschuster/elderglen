@@ -3,9 +3,12 @@ import { deckGroundY } from "../core/decklift";
 import Phaser from "phaser";
 import { presentAt } from "../core/townfolk";
 import { findTool, heldAt } from "../core/toolbar";
+import { learn } from "../core/lessons";
 import { loreAt } from "../core/lore";
 import { worldTip } from "../core/croptip";
-import { itemById } from "../core/items";
+import { cropOfSeed, itemById } from "../core/items";
+import { fertilizerById } from "../core/fertilizer";
+import { MIXED_SEED } from "../core/weeds";
 import { facingFrom, tileOf, type Vec } from "../core/movement";
 import { isLongPress } from "../core/tipanchor";
 import { tapIsAction } from "../core/controlschemes";
@@ -30,8 +33,14 @@ import type { FarmScene } from "./FarmScene";
 // Tap-to-move and tap input of the farm scene, moved out of FarmScene.ts
 // (note 106, step 6). Each function takes the scene as its first argument.
 
+/** A place on the screen: a pointer, or where one was. */
+interface ScreenSpot {
+  x: number;
+  y: number;
+}
+
 /** The tile under a screen point, in the world. */
-export function tileAtPointer(farm: FarmScene, p: Phaser.Input.Pointer): Vec {
+export function tileAtPointer(farm: FarmScene, p: ScreenSpot): Vec {
   const ts = farm.map.tileSize;
   const w = farm.cameras.main.getWorldPoint(p.x, p.y);
   const y = deckGroundY(farm.map, w.x, w.y);
@@ -56,11 +65,7 @@ const TALL = 3;
  * The tile a tap means (note 148). A name tag stands for its place; the upper part of a tall door, shelf or sign
  * for the tile at its foot; a keeper behind a counter for the counter. Anything else is the tile under the finger.
  */
-export function tapMeant(
-  farm: FarmScene,
-  p: Phaser.Input.Pointer,
-  tile: Vec,
-): Vec {
+export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   meantId = undefined;
   const w = farm.cameras.main.getWorldPoint(p.x, p.y);
   const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
@@ -105,6 +110,13 @@ export function tapMeant(
       return { x: tile.x, y };
     if (!farm.walkBlocked(tile.x, y)) break;
   }
+  // A doorway is drawn wider than the one tile that is it: the jamb or the rubble beside it means the door too.
+  for (const dx of [-1, 1])
+    for (let dy = 0; dy <= TALL; dy++) {
+      const at = { x: tile.x + dx, y: tile.y + dy };
+      if (!farm.walkBlocked(tile.x, at.y)) break;
+      if (farm.map.exitAt(at.x, at.y)) return at;
+    }
   return wayOutNear(farm, tile) ?? tile;
 }
 
@@ -219,8 +231,93 @@ function tapCreature(farm: FarmScene, tile: Vec): number | undefined {
 let tapPerson: { id: string; again: number } | undefined;
 const FOLLOW = 4;
 
+/**
+ * Beds waiting for the held can, hoe, seeds or fertilizer (note 148): taps on the next plants while the farmer still
+ * walks to the first line up, and a finger drawn along a row lines up the whole row. `slot` is what they were tapped with.
+ */
+let work: { slot: number; tiles: Vec[]; last?: Vec } | undefined;
+/** The finger that is down began on a bed, so drawing it on is work and not a walk. */
+let drawing = false;
+
+const sameTile = (a: Vec | undefined, b: Vec): boolean =>
+  !!a && a.x === b.x && a.y === b.y;
+
+/** True for what is worked bed by bed. A machine or a sprinkler is set down once, where the last tap says. */
+function bedWork(held: ReturnType<typeof heldAt>): boolean {
+  if (held.kind === "tool") return held.tool === "can" || held.tool === "hoe";
+  return (
+    held.kind === "item" &&
+    (!!cropOfSeed(held.id) ||
+      held.id === MIXED_SEED ||
+      !!fertilizerById(held.id))
+  );
+}
+
+/** Forget the beds in line: another map, or the player wants something else. */
+export function dropWork(): void {
+  work = undefined;
+  drawing = false;
+}
+
+/** True while a bed is being walked to or others wait their turn. */
+const working = (farm: FarmScene): boolean =>
+  farm.tapActUses || !!work?.tiles.length;
+
+function lineUp(farm: FarmScene, tile: Vec): void {
+  if (work?.slot !== farm.selected) work = { slot: farm.selected, tiles: [] };
+  if (farm.tapActUses && sameTile(farm.tapAct, tile)) return;
+  if (!work.tiles.some((t) => sameTile(t, tile))) work.tiles.push(tile);
+}
+
+/** The next bed in line, each frame: once the farmer stands still and the last swing is over. */
+export function nextWork(farm: FarmScene): void {
+  if (!work) return void farm.workMarks.clear();
+  drawWork(farm);
+  if (work.slot !== farm.selected) return void (work = undefined);
+  if (farm.tapPath.length > 0 || farm.tapAct || farm.toolSwing.swinging) return;
+  // Not while the finger still draws: walking moves the view, and the row slides out from under it.
+  if (drawing && farm.tapDown && farm.input.activePointer.isDown) return;
+  const held = heldAt(farm.state, farm.selected);
+  const fits = (t: Vec) =>
+    tapUse(farm.state, farm.map, held, t.x, t.y) === "use";
+  // An empty can or no strength left: the farmer says so once, not at every bed.
+  const { last } = work;
+  const failed =
+    held.kind === "tool" &&
+    !!last &&
+    !farm.map.isWater(last.x, last.y) &&
+    fits(last);
+  const tile = failed ? undefined : work.tiles.shift();
+  if (!tile) return void (work = undefined);
+  if (!fits(tile)) return;
+  const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+  const plan = planUse(
+    {
+      width: farm.map.width,
+      height: farm.map.height,
+      blocked: (x, y) => farm.walkBlocked(x, y),
+    },
+    here,
+    tile,
+  );
+  if (!plan) return;
+  work.last = tile;
+  startRoute(farm, plan, tile, false);
+}
+
+/** A faint square on each bed in line. */
+function drawWork(farm: FarmScene): void {
+  const g = farm.workMarks;
+  g.clear();
+  const ts = farm.map.tileSize;
+  g.lineStyle(1, 0xffffff, 0.45);
+  for (const t of work?.tiles ?? [])
+    g.strokeRect(t.x * ts + 0.5, t.y * ts + 0.5, ts - 1, ts - 1);
+}
+
 /** Stop walking by route and forget what the last tap wanted. */
 export function cancelTap(farm: FarmScene): void {
+  dropWork();
   tapAnimal = undefined;
   tapPerson = undefined;
   farm.tapPath = [];
@@ -248,7 +345,8 @@ export function initTapInput(farm: FarmScene): void {
     !farm.hud.onPrompt(p.x, p.y) &&
     !farm.leaving &&
     !farm.marching;
-  const aimAtTap = (p: Phaser.Input.Pointer, fresh: boolean): void => {
+  const aimAtTap = (p: ScreenSpot, fresh: boolean): void => {
+    if (fresh) drawing = false;
     // With a sling held on a mine floor a tap shoots at the spot, no walking.
     if (fresh && farm.floorState && farm.slingHeld()) {
       const w = farm.cameras.main.getWorldPoint(p.x, p.y);
@@ -305,6 +403,14 @@ export function initTapInput(farm: FarmScene): void {
         !farm.walkBlocked(tap.x, tap.y) ||
         farm.map.isWater(tap.x, tap.y))
     ) {
+      if (bedWork(held)) {
+        if (fresh) drawing = true;
+        // One bed after the other, in the order they were touched (`nextWork`): a new one no longer drops the one being
+        // walked to. A finger drawn on over the pond is not asking for water.
+        if (fresh || !farm.map.isWater(tap.x, tap.y)) lineUp(farm, tap);
+        if (!fresh) learn(farm.state, "row");
+        return;
+      }
       // A drag uses each new tile beside the farmer at once.
       if (beside) {
         cancelTap(farm);
@@ -330,6 +436,13 @@ export function initTapInput(farm: FarmScene): void {
       }
       startRoute(farm, plan, tap, false);
       return;
+    }
+    if (!fresh && drawing) return;
+    if (fresh) {
+      // A second tap on a bed that is done already is a slip, not a wish to leave the rest.
+      const done = fit === "walk" && farm.store.soil.plotAt(tap.x, tap.y);
+      if (done && bedWork(held) && working(farm)) return;
+      dropWork();
     }
     if (fresh && beside && (fit === "other" || thing || exit)) {
       // A tap beside the farmer: face it and use the held tool.
@@ -381,20 +494,26 @@ export function initTapInput(farm: FarmScene): void {
     const t = tileAtPointer(farm, p);
     if (p.wasTouch && worldTip(farm.state, farm.map, farm.mapId, t.x, t.y)) {
       // Wait: a held finger shows the tile's tip, a quick tap acts on it.
-      pending = { p, at: farm.time.now, x: p.x, y: p.y };
+      pending = { at: farm.time.now, x: p.x, y: p.y };
       return;
     }
     // A finger that wobbles on the same tile is not a drag.
     last = `${t.x},${t.y}`;
     aimAtTap(p, true);
+    drawnTo = { x: p.x, y: p.y };
   };
   const settle = (act: boolean): void => {
     const w = pending;
     pending = undefined;
-    if (w && act) aimAtTap(w.p, true);
+    // Where the finger came down, not where a quick one has got to by now.
+    if (w && act) {
+      aimAtTap(w, true);
+      drawnTo = { x: w.x, y: w.y };
+    }
   };
-  let pending:
-    { p: Phaser.Input.Pointer; at: number; x: number; y: number } | undefined;
+  let pending: { at: number; x: number; y: number } | undefined;
+  /** Where the finger was at the last look, to fill in what a quick one passed over. */
+  let drawnTo: ScreenSpot | undefined;
   const onMove = (p: Phaser.Input.Pointer): void => {
     if (pending) {
       // A drag off the tile is a move, not a press.
@@ -402,6 +521,20 @@ export function initTapInput(farm: FarmScene): void {
       else return;
     }
     if (!farm.tapDown || !p.isDown || farm.hud.covers(p.x, p.y)) return;
+    if (drawing && drawnTo) {
+      const from = drawnTo;
+      const far = Math.hypot(p.x - from.x, p.y - from.y);
+      const steps = Math.ceil(far / (farm.cameras.main.zoom * 4));
+      for (let i = 1; i < steps; i++)
+        aimAtTap(
+          {
+            x: from.x + ((p.x - from.x) * i) / steps,
+            y: from.y + ((p.y - from.y) * i) / steps,
+          },
+          false,
+        );
+      drawnTo = { x: p.x, y: p.y };
+    }
     const t = tileAtPointer(farm, p);
     const k = `${t.x},${t.y}`;
     if (k === last) return;

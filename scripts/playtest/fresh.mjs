@@ -48,7 +48,14 @@ async function serve(name) {
     const p = await ctx.newPage();
     const log = (line) => fs.appendFileSync(`${dir}/log.txt`, `${line}\n`);
     p.on("pageerror", (e) => log(`ERROR ${e.message}`));
-    // The game is reached only to stop it between inputs, never to read it.
+    // A real build has no debug button, so no player should meet one.
+    await p.route(/\/src\/core\/debugtools\.ts/, (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: "export const DEBUG_TOOLS = false;",
+      }),
+    );
+    // The game is reached only to stop it between inputs, and to note short news that is gone before the picture.
     await p.route(/\/src\/main\.ts/, async (route) => {
       const res = await route.fetch();
       const text = (await res.text()).replace(
@@ -64,6 +71,23 @@ async function serve(name) {
         if (s) loop.sleep();
         else loop.wake(true);
       }, on);
+    /** The news lines at the bottom left now: they stay 3.5 seconds, and a player at the screen reads them. */
+    const watchNews = () =>
+      p.evaluate(() => {
+        window.freshSaid = new Set();
+        window.freshWatch ??= setInterval(() => {
+          for (const l of window.freshGame?.scene.getScene("farm")?.news
+            ?.lines ?? [])
+            window.freshSaid.add(l.text);
+        }, 200);
+      });
+    const goneNews = () =>
+      p.evaluate(() => {
+        const now = (
+          window.freshGame?.scene.getScene("farm")?.news?.lines ?? []
+        ).map((l) => l.text);
+        return [...(window.freshSaid ?? [])].filter((t) => !now.includes(t));
+      });
     let n = 0;
     const shot = async () => {
       const file = `${dir}/${String(++n).padStart(4, "0")}.png`;
@@ -136,12 +160,15 @@ async function serve(name) {
             return void stop();
           }
           await freeze(false);
+          await watchNews();
           for (const i of inputs) {
             const note = await run(i);
             if (note) notes.push(note);
           }
           await p.waitForTimeout(250);
           const file = await shot();
+          for (const t of await goneNews())
+            notes.push(`shown for a moment, bottom left: "${t}"`);
           await freeze(true);
           if (heldShot) notes.unshift(`while held: ${heldShot}`);
           heldShot = undefined;

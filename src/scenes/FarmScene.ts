@@ -522,6 +522,8 @@ import {
   tapMeant,
   planAt,
   cancelTap,
+  dropWork,
+  nextWork,
   initTapInput,
   tapVector,
   initTapDuration,
@@ -786,6 +788,8 @@ export class FarmScene extends Phaser.Scene {
   /** The swing flash, drawn in the world. */
   swingFx!: Phaser.GameObjects.Graphics;
   toolSwing!: ToolSwing;
+  /** The squares on beds waiting for the tool (`farm-tap.ts`). */
+  workMarks!: Phaser.GameObjects.Graphics;
   /** The scene time before which the next weapon swing is refused. */
   swingReady = 0;
   /** The weapon last swung, for auto-attack's equip pick (note 27). */
@@ -940,8 +944,10 @@ export class FarmScene extends Phaser.Scene {
     this.mouseAim = false;
     this.mouseHeld = false;
     this.wheelDelta = 0;
+    dropWork();
     this.tapPath = [];
     this.tapAct = undefined;
+    this.tapActUses = false;
     this.tapMark = undefined;
     this.tapDown = false;
     this.tapSwinging = false;
@@ -1145,6 +1151,7 @@ export class FarmScene extends Phaser.Scene {
       .setOrigin(0)
       .setStrokeStyle(1, 0xffffff, 0.6)
       .setDepth(DEPTH.decal + 2);
+    this.workMarks = this.add.graphics().setDepth(DEPTH.decal + 2);
     this.preview = this.add
       .rectangle(0, 0, ts, ts, 0x40ff60, 0.3)
       .setOrigin(0)
@@ -1161,6 +1168,7 @@ export class FarmScene extends Phaser.Scene {
       this.player,
       this.hat,
       this.target,
+      this.workMarks,
       this.preview,
       this.previewPic,
     );
@@ -1797,6 +1805,7 @@ export class FarmScene extends Phaser.Scene {
       updateCombat(this, dt);
     } else guestCombatView(this);
 
+    nextWork(this);
     const mark = this.tapMark;
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
     const front = this.tapMark ?? this.aimTile();
@@ -2426,6 +2435,7 @@ export class FarmScene extends Phaser.Scene {
             tool: held.kind === "tool",
             thing:
               !g.lessons.includes("act") && this.actionPrompt() !== undefined,
+            row: !g.lessons.includes("row") && this.rowToWater(),
           });
     this.hud.showLesson(
       this.lessonShown
@@ -2438,6 +2448,18 @@ export class FarmScene extends Phaser.Scene {
           )
         : "",
     );
+  }
+
+  /** Tapping, with the can in hand and enough dry plants that a drawn finger saves work (note 148). */
+  private rowToWater(): boolean {
+    const held = heldAt(this.state, this.selected);
+    const device = this.helpDevice();
+    if (!device.touch || !device.parts.tap || !this.growsHere) return false;
+    if (held.kind !== "tool" || held.tool !== "can") return false;
+    let dry = 0;
+    for (const { plot } of this.store.soil.each())
+      if (plot.crop && !plot.wateredToday && ++dry >= 3) return true;
+    return false;
   }
 
   /** Open the dialogue box with any speaker: a name, and a portrait where one exists (the pet has none). */

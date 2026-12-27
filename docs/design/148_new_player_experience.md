@@ -348,6 +348,20 @@ shop and hall on day 1. One moment cost 3, so it did not pass.
 | Decorative flowers look like forage; taps near the top hit the buttons; wet and dry soil alike | 2 | Open |
 | Tags cut off by the buttons; the gilded letter; the journal's "how to get a good"; "since spring" on the first day of spring | 1 | The last two reworded, the rest open |
 
+**Player 15** (touch only, 163 commands, days 1 to 4, on 4d441651): frustration 2 of 5, would play on, planted 5 commands after control,
+shop and hall on day 1, first good handed in on day 2. "Home: south" and "home: north-east" brought it back. One moment cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Watering, 5 to 7 commands each morning; a second tap dropped the plant being walked to, a drawn finger walked to the pond | 3 | Taps on beds line up; a finger drawn along a row does the row once it is lifted (can, hoe, seeds, fertilizer); a tip and the goal say so |
+| The hall's doorway took a tap only on its middle tile | 2 | The jamb and the rubble beside a door mean the door |
+| Taps where nobody can walk said nothing | 2 | They did; the line was gone before the picture. The harness now reports short news |
+| The debug button opened by mistake | 2 | Not in a real build, and no longer in the harness |
+| Buttons catch walking taps; wet and dry soil alike; the gilded letter; hard to see under trees; the west lane ends at the library | 2 | Open |
+| A villager walked off; the empty mailbox says nothing; tags cut off by the buttons; the 8 by 8 block of spring onions looks like a field | 1 | Open |
+
+Check: `scripts/playtest/watering.mjs`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight

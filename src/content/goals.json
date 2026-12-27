@@ -39,7 +39,7 @@
     "how": [
       {
         "desktop": "Hold the watering can and press {use} on each bed, once a day. Rain does it for you.",
-        "touch": "Hold the watering can and tap each bed, once a day. Rain does it for you."
+        "touch": "Hold the watering can and tap each bed, or draw a finger along a row, once a day. Rain does it for you."
       },
       "Fill the can at any water when it runs dry."
     ],
