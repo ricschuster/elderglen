@@ -101,7 +101,9 @@ const CHARGE_SECONDS = 1.2;
 /** The wait for a bite, in seconds, before bait and lures shorten it. */
 const WAIT: [number, number] = [1.5, 4.5];
 /** The window to hook a bite, in seconds, wider with assist. */
-const HOOK_WINDOW = [1.4, 3] as const;
+const HOOK_WINDOW = [2, 3.5] as const;
+/** For this long after a fish got away a press does nothing: a late one began a new cast unseen (note 148, player 29). */
+const LATE = 0.8;
 
 const QUALITY_LABEL: Record<Quality, string> = {
   normal: "Normal",
@@ -126,6 +128,7 @@ export class FishingScene extends Phaser.Scene {
   private assist: Assist = 0;
   private phase: Phase = "aim";
   private held = false;
+  private late = 0;
   private charge = 0;
   private timer = 0;
   private pending: Bite = { kind: "none" };
@@ -157,6 +160,7 @@ export class FishingScene extends Phaser.Scene {
     this.assist = loadDeviceSettings().fishingAssist;
     this.phase = "aim";
     this.held = false;
+    this.late = 0;
     this.charge = 0;
     this.fight = undefined;
     const { back } = frame(this, "Fishing", () => this.close());
@@ -186,7 +190,7 @@ export class FishingScene extends Phaser.Scene {
       .setVisible(false);
     hintLine(
       this,
-      "Space or press and hold: charge and lift   B, L, X: bait and lures   Esc: stop fishing",
+      "Space or press and hold: cast, and later lift the bar   B, L, X: bait and lures   Esc: stop fishing",
     );
     // A press anywhere but on a button is the one input, held or released. The panel takes presses too, so it has to
     // be let through: until note 148 no finger on it ever cast a line.
@@ -248,6 +252,7 @@ export class FishingScene extends Phaser.Scene {
       if (this.assist > 0) this.cast();
     } else if (this.phase === "hook") this.hooked();
     else if (this.phase === "result") {
+      if (this.late > 0) return;
       if (this.cfg.guest) this.close();
       else this.showAim();
     }
@@ -328,9 +333,15 @@ export class FishingScene extends Phaser.Scene {
       }
     }
     this.rigText.setText(lines.join("\n"));
-    const slots = this.rod.bait;
-    for (const b of this.buttons)
-      b.setVisible(slots && this.fitting && !this.cfg.guest);
+    // The first is for bait, the others for lures: none for what the rod cannot take.
+    this.buttons.forEach((b, i) =>
+      b.setVisible(
+        this.rod.bait &&
+          (i === 0 || this.rod.lures > 0) &&
+          this.fitting &&
+          !this.cfg.guest,
+      ),
+    );
   }
 
   private fit(refusal: string | undefined, done: string): void {
@@ -450,7 +461,9 @@ export class FishingScene extends Phaser.Scene {
     this.time.delayedCall(380, () => audio.sfx("fish.splash"));
     const [lo, hi] = WAIT;
     this.timer = (lo + Math.random() * (hi - lo)) * fx.wait;
-    this.text.setText("Waiting for a bite...");
+    this.text.setText(
+      `Waiting for a bite. ${this.touch ? "Tap" : "Press"} when the ! shows.`,
+    );
     this.info.setText(gone.length ? `${gone.join(" and ")} used up.` : "");
     this.showRig();
     this.draw();
@@ -471,7 +484,9 @@ export class FishingScene extends Phaser.Scene {
     this.text.setText(
       this.effects.sounding
         ? `A bite! It feels like a ${b.kind === "fish" ? b.fish.name : b.kind === "trash" || b.kind === "find" ? "Something heavy" : "Pearl Lobster"}. Press now.`
-        : "A bite! Press now.",
+        : this.touch
+          ? "A bite! Tap now!"
+          : "A bite! Press now!",
     );
   }
 
@@ -657,6 +672,7 @@ export class FishingScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     const dt = Math.min(delta / 1000, 0.05);
+    this.late = Math.max(0, this.late - dt);
     if (this.phase === "aim" && this.held && this.assist === 0)
       this.charge = Math.min(this.charge + dt / CHARGE_SECONDS, 1);
     else if (this.phase === "wait") {
@@ -667,7 +683,10 @@ export class FishingScene extends Phaser.Scene {
       if (this.timer <= 0) {
         this.bang.setVisible(false);
         audio.sfx("fish.lost");
-        this.text.setText("It got away. Cast again.");
+        this.late = LATE;
+        this.text.setText(
+          `It got away. ${this.touch ? "Tap" : "Press"} as soon as the ! shows.`,
+        );
         this.lostRemote();
         this.rest();
       }

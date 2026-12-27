@@ -146,6 +146,36 @@ export function homeLegs(f: WayField, at: Vec): string[] {
   return legs.slice(0, MAX_LEGS);
 }
 
+/** A first stretch shorter than this is over before it is read. */
+const SHORT = 4;
+
+/**
+ * "south about 30 steps, then east": the next two stretches, with the length of the first. Without it a player walked
+ * past the turn and met the opposite word (note 148, player 29). Empty close by, or where there is no way.
+ */
+export function nextStretch(f: WayField, at: Vec): string {
+  const route = routeOf(f, at);
+  if (route.length <= NEAR) return "";
+  const turns = corners(route);
+  const legs: { word: string; steps: number }[] = [];
+  for (let i = 1; i < turns.length; i++) {
+    const [a, b] = [turns[i - 1]!, turns[i]!];
+    const word = compassOf(Math.atan2(b.y - a.y, b.x - a.x));
+    const steps = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+    const last = legs[legs.length - 1];
+    if (last?.word === word) last.steps += steps;
+    else legs.push({ word, steps });
+  }
+  if (legs.length > 1 && legs[0]!.steps < SHORT) legs.shift();
+  const [first, then] = legs;
+  if (!first) return "";
+  const far =
+    first.steps < 10
+      ? "a few steps"
+      : `about ${Math.round(first.steps / 10) * 10} steps`;
+  return `${first.word} ${far}${then ? `, then ${then.word}` : ""}`;
+}
+
 /** "east, north, then south", or "west". */
 export const legWords = (legs: readonly string[]): string =>
   legs.length < 2

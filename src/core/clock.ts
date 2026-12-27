@@ -47,11 +47,11 @@ export const NIGHTFALL: Record<string, number> = {
 /** Night colour at full night: red, green and blue keep this much of day (note 129, ruling 3, F wine lean).
  * The same colour a step lighter since 2026-12-27 (from 0.13, 0.09, 0.3): a player could not find the farmer, the door or
  * the furnace at ten in the evening (note 148). */
-export const NIGHT_MULT: readonly [number, number, number] = [0.24, 0.18, 0.44];
+export const NIGHT_MULT: readonly [number, number, number] = [0.36, 0.29, 0.56];
 
 /** Night colour at full night while it rains outdoors: a lighter, greyer teal (note 129, ruling 8). Placeholders. */
 export const NIGHT_MULT_RAIN: readonly [number, number, number] = [
-  0.27, 0.32, 0.44,
+  0.38, 0.42, 0.55,
 ];
 
 /** Night colour at full night indoors: a blue violet (note 131, ruling 2), less strong since 2026-12-27

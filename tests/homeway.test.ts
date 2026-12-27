@@ -5,6 +5,7 @@ import {
   exitToward,
   homeLegs,
   legWords,
+  nextStretch,
   wayField,
 } from "../src/core/homeway";
 
@@ -24,6 +25,27 @@ const legs = (id: string, x: number, y: number): string[] => {
   );
   return homeLegs(f, { x, y });
 };
+
+describe("the next stretch", () => {
+  const open9 = {
+    width: 60,
+    height: 60,
+    blocked: (x: number, y: number) => x > 2 && y < 40 && x < 50,
+    isPath: () => true,
+  };
+  const f = wayField(open9, { x: 55, y: 45, w: 1, h: 1 });
+  it("says how far the first one goes, so nobody walks past the turn", () => {
+    expect(nextStretch(f, { x: 1, y: 2 })).toMatch(
+      /^south about 40 steps, then east$/,
+    );
+    expect(nextStretch(f, { x: 1, y: 34 })).toMatch(
+      /^(south|south-east|east) /,
+    );
+  });
+  it("is silent close by", () => {
+    expect(nextStretch(f, { x: 54, y: 45 })).toBe("");
+  });
+});
 
 describe("the way home", () => {
   it("takes the first way out toward the house", () => {

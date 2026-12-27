@@ -58,14 +58,14 @@ describe("nightTint", () => {
   it("is white at 0 and the wine lean at 1", () => {
     expect(nightTint(0)).toEqual([1, 1, 1]);
     const [r, g, b] = nightTint(1);
-    expect(r).toBeCloseTo(0.24, 5);
-    expect(g).toBeCloseTo(0.18, 5);
-    expect(b).toBeCloseTo(0.44, 5);
+    expect(r).toBeCloseTo(0.36, 5);
+    expect(g).toBeCloseTo(0.29, 5);
+    expect(b).toBeCloseTo(0.56, 5);
   });
   it("uses the rain colour while it rains outdoors, the clear one otherwise", () => {
     expect(outdoorNightTint(1, true)).toEqual(nightTint(1, NIGHT_MULT_RAIN));
     expect(outdoorNightTint(1, false)).toEqual(nightTint(1, NIGHT_MULT));
-    expect(outdoorNightTint(1, true)[1]).toBeCloseTo(0.32, 5);
+    expect(outdoorNightTint(1, true)[1]).toBeCloseTo(0.42, 5);
     expect(outdoorNightTint(0, true)).toEqual([1, 1, 1]);
   });
   it("has an indoor blue violet that keeps blue", () => {

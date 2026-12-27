@@ -1,3 +1,4 @@
+import { homeWorld } from "./areas";
 import { hasFlag } from "./worldflags";
 import goalData from "../content/goals.json";
 import { shippedOf } from "./achievements";
@@ -86,7 +87,7 @@ const goalById = (id: string): GoalDef | undefined =>
 // ---- the tests ---------------------------------------------------------------
 
 const crops = (g: GameState) =>
-  [g.farm, g.greenhouse].flatMap((soil) =>
+  [homeWorld(g).farm, g.greenhouse].flatMap((soil) =>
     [...soil.each()].map((p) => ({ ...p, soil })),
   );
 const grownBefore = (g: GameState): boolean =>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BUNDLES, HALL_ROOMS, type BundleItem } from "../src/core/bundles";
+import { enterArea } from "../src/core/areas";
 import { DAYS_PER_SEASON } from "../src/core/calendar";
 import {
   goodWord,
@@ -264,5 +265,23 @@ describe("say hello to five people (note 148)", () => {
     g.friendship.talk("dorrie", 1);
     expect(met(2)).toBe(true);
     expect(met(3)).toBe(false);
+  });
+});
+
+describe("goals away from the farm (note 148, player 29)", () => {
+  it("say the same as at home: the jar stands and the seeds are in", () => {
+    const g = newGame();
+    g.machines.add({ x: 5, y: 5, id: "preserves-jar" });
+    g.farm.till(6, 6);
+    g.farm.plant(6, 6, "parsnip", "spring");
+    const told = () => [
+      prospect(g, "pickles").todo,
+      GOAL_TESTS.planted!(g, undefined),
+    ];
+    const home = told();
+    expect(home).toEqual(["make pickles", true]);
+    enterArea(g, "delta");
+    expect(g.away?.mapId).toBe("delta");
+    expect(told()).toEqual(home);
   });
 });

@@ -156,7 +156,7 @@ Filled in as packages land.
 - **#1207 is merged.** Everything since is on `fix/nothing-above-two`, not pushed.
 - **Fresh players under the stricter rule** (nothing rated 3 or more): 17 (touch), 19 and 22 (keys) passed. 27 and 28 played the
   later farms on the tablets and did not; their points are answered below.
-- **Left:** the later farms once more (day 60 by touch, day 29 by keys); the full playtest round and `npm run check`; the pull request;
+- **Left:** the later farms once more on this build (day 60 by touch, day 29 by keys); the full playtest round and `npm run check`; the pull request;
   the last build on both tablets.
 - **Reports to the owner** as summary tables with a clear verdict.
 
@@ -511,6 +511,19 @@ it about 2". Would play on for the farm, the fishing and the hall.
 | The spice berry looks like grapes | 3 | New picture: one red berry in an open husk |
 | "No way there from here." with the rod by the water | 2 | The farmer walks to the bank and casts |
 | "No ore to ship." runs into the panel below | 1 | It stands in the middle of the empty slots |
+
+**Player 29** (touch, in the browser, the farm of day 60; not a pass): frustration 2 of 5, would play on. Two bundles done.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| A late press at the bite began a new cast unseen, bait after bait | 3 | A bite waits 2 s (was 1.4); for 0.8 s after a miss a press does nothing; "Tap when the ! shows." |
+| The farmer cannot be seen at night in the delta | 3 | Nights a step lighter (0.36, 0.29, 0.56), rain and the Secret Woods with them; still no light about the farmer |
+| Walked past the turn, and the way words turned about | 3 | The first stretch has its length: "(go south about 20 steps, then east)" |
+| Six hours to the sea | 3 | The harness: 9 s of waiting after each tap. The way is 185 tiles, 55 minutes. Test players now have `arrive` and `bite` |
+| The end of the shop counter led round behind it | 2 | A counter serves along its whole length |
+| Taps on water with the can did nothing, without a word | 2 | The can is filled from the nearest bank; a refusal is said |
+| "Build a preserves jar" with one at home | 2 | Away from the farm the goals saw no machines, crops or fruit trees; they read the home farm now |
+| Lure buttons on a rod without a lure slot | 1 | Gone there |
 
 Found along the way: menus opened and closed without their sound when the drawing was slow, for the sound watch ran on a timer the
 browser holds back. It runs on the game's own frames now. Checks: `scripts/playtest/new-player-3s.mjs`, `way-parts.mjs`, `audio.mjs`.

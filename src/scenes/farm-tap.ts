@@ -1,3 +1,4 @@
+import { talksAcross } from "../core/counters";
 import { barnBlocks, coopBlocks } from "../core/animals";
 import { deckGroundY } from "../core/decklift";
 import Phaser from "phaser";
@@ -65,6 +66,9 @@ export function tapObject(farm: FarmScene, x: number, y: number): boolean {
   return true;
 }
 
+/** How far a counter runs on beside the tile that serves. */
+const COUNTER = 3;
+
 /** How far up a door's or shelf's picture stands over its own tile. */
 const TALL = 3;
 
@@ -104,6 +108,20 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
     meantId = person.id;
     return { x: person.x, y: person.y };
   }
+  // A long counter is a counter to its very end: beside its two middle tiles a tap led round behind it (player 29).
+  if (!counter(tile.x, tile.y) && farm.walkBlocked(tile.x, tile.y))
+    for (const way of [-1, 1])
+      for (let n = 1; n <= COUNTER; n++) {
+        const at = { x: tile.x + n * way, y: tile.y };
+        if (!farm.walkBlocked(at.x, at.y)) break;
+        const kind = counter(at.x, at.y)?.kind;
+        // Counters are served from two tiles side by side, or have a keeper who answers.
+        if (
+          kind &&
+          (talksAcross(kind) || counter(at.x + way, at.y)?.kind === kind)
+        )
+          return at;
+      }
   // A hall shelf is on the wall, but its scroll hangs down over the floor tile in front of it.
   if (
     counter(tile.x, tile.y - 1)?.kind === "hall" &&
@@ -448,7 +466,22 @@ export function initTapInput(farm: FarmScene): void {
         if (fresh) drawing = true;
         // One bed after the other, in the order they were touched (`nextWork`): a new one no longer drops the one being
         // walked to. A finger drawn on over the pond is not asking for water.
-        if (fresh || !farm.map.isWater(tap.x, tap.y)) lineUp(farm, tap);
+        // Water farther out than the bank is filled from the bank nearest to it (player 29).
+        if (!farm.map.isWater(tap.x, tap.y)) lineUp(farm, tap);
+        else if (fresh)
+          lineUp(
+            farm,
+            nearestBank(
+              {
+                width: farm.map.width,
+                height: farm.map.height,
+                blocked: (x, y) => farm.walkBlocked(x, y),
+              },
+              here,
+              tap,
+              (x, y) => farm.map.isWater(x, y),
+            )?.water ?? tap,
+          );
         if (!fresh) {
           learn(farm.state, "row");
           // It came from open ground, where it was still a walk.
@@ -470,21 +503,19 @@ export function initTapInput(farm: FarmScene): void {
         farm.use();
         return;
       }
-      const plan = planUse(
-        {
-          width: farm.map.width,
-          height: farm.map.height,
-          blocked: (x, y) => farm.walkBlocked(x, y),
-        },
-        here,
-        tap,
-      );
-      if (!plan) {
-        cancelTap(farm);
-        farm.tapMark = { ...tap, bad: true, until: farm.time.now + 700 };
-        return;
+      const grid = {
+        width: farm.map.width,
+        height: farm.map.height,
+        blocked: (x: number, y: number) => farm.walkBlocked(x, y),
+      };
+      const plan = planUse(grid, here, tap);
+      if (plan) return void startRoute(farm, plan, tap, false);
+      cancelTap(farm);
+      farm.tapMark = { ...tap, bad: true, until: farm.time.now + 700 };
+      if (fresh) {
+        farm.message = "No way there from here.";
+        farm.render();
       }
-      startRoute(farm, plan, tap, false);
       return;
     }
     const bed = bedWork(held) && farm.store.soil.plotAt(tap.x, tap.y);

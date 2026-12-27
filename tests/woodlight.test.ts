@@ -17,7 +17,7 @@ describe("the light of the Secret Woods (note 147 M6)", () => {
     WOOD_NIGHT.forEach((v, i) => {
       expect(v).toBeGreaterThan(NIGHT_MULT[i]!);
       expect(WOOD_NIGHT_RAIN[i]!).toBeGreaterThan(NIGHT_MULT_RAIN[i]!);
-      expect(v).toBeLessThan(0.5);
+      expect(v).toBeLessThan(0.6);
     });
     nightTintOn("secret-woods", 1, false).forEach((v, i) =>
       expect(v).toBeCloseTo(WOOD_NIGHT[i]!),

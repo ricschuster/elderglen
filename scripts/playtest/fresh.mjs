@@ -6,6 +6,7 @@
 //
 // Inputs, any number in a row:  key:w  key:w:800 (hold ms)  click:x,y  rclick:x,y  move:x,y  hold:x,y:ms
 //   drag:x1,y1:x2,y2  type:words  wait:ms  quit       (x and y are pixels of the last picture)
+//   arrive (wait until the farmer has stopped walking)   bite:x,y (watch the line, press there when a fish bites)
 import fs from "node:fs";
 import http from "node:http";
 import { chromium } from "playwright";
@@ -112,7 +113,38 @@ async function serve(name) {
         await p.keyboard.up(a);
       } else if (kind === "type")
         await p.keyboard.type(input.slice(5), { delay: 40 });
-      else if (kind === "wait")
+      else if (kind === "arrive") {
+        // A person sees when the farmer has got there: no more of the day goes by than the walk takes.
+        const spot = () =>
+          p.evaluate(() => {
+            const f = window.freshGame?.scene.getScene("farm");
+            return f?.pos ? `${f.mapId} ${f.pos.x} ${f.pos.y}` : "";
+          });
+        await p.waitForTimeout(400);
+        let was = "";
+        for (let i = 0, still = 0; i < 100 && still < 3; i++) {
+          const now = await spot();
+          still = now === was ? still + 1 : 0;
+          was = now;
+          await p.waitForTimeout(150);
+        }
+      } else if (kind === "bite") {
+        // At the screen a person sees the "!" come up and presses, half a second later.
+        for (let i = 0; i < 100; i++) {
+          const phase = await p.evaluate(
+            () => window.freshGame?.scene.getScene("fishing")?.phase,
+          );
+          if (phase !== "wait") {
+            if (phase === "hook") {
+              await p.waitForTimeout(500);
+              if (touch) await p.touchscreen.tap(...at(a));
+              else await p.mouse.click(...at(a));
+            }
+            break;
+          }
+          await p.waitForTimeout(100);
+        }
+      } else if (kind === "wait")
         await p.waitForTimeout(Math.min(60000, Number(a)));
       else if (kind === "move") await p.mouse.move(...at(a));
       else if (kind === "click" && touch) await p.touchscreen.tap(...at(a));

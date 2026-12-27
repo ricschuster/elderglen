@@ -479,7 +479,8 @@ function inSeason(
 
 function machineStands(g: GameState, id: string): boolean {
   if (g.inventory.count(id) > 0) return true;
-  for (const m of g.machines.each()) if (m.id === id) return true;
+  // The farm's own, wherever the player is: an area swaps in empty ones (note 148, player 29).
+  for (const m of homeWorld(g).machines.each()) if (m.id === id) return true;
   for (const m of g.indoorMachines.each()) if (m.id === id) return true;
   return false;
 }
@@ -489,7 +490,7 @@ function cropProspect(g: GameState, c: CropDef, n: number): Prospect {
   const day = g.day.clock.day;
   const what = countWord(c.id, n);
   let growing = 0;
-  for (const soil of [g.farm, g.greenhouse])
+  for (const soil of [homeWorld(g).farm, g.greenhouse])
     for (const { plot } of soil.each()) if (plot.crop?.id === c.id) growing++;
   if (growing >= n)
     return {
@@ -621,7 +622,7 @@ export function prospect(g: GameState, id: string, n = 1): Prospect {
     };
   const tree = fruitTreeById(id);
   if (tree) {
-    for (const trees of [g.fruitTrees, g.greenhouseFruitTrees])
+    for (const trees of [homeWorld(g).fruitTrees, g.greenhouseFruitTrees])
       for (const t of trees.each())
         if (t.id === id) {
           const when = inSeason(day, [tree.season as Season]);

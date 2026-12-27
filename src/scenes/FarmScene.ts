@@ -129,7 +129,7 @@ import { holdsOf, setFlag } from "../core/worldflags";
 import {
   exitToward,
   homeLegs,
-  legWords,
+  nextStretch,
   wayField,
   type WayField,
 } from "../core/homeway";
@@ -2383,11 +2383,11 @@ export class FarmScene extends Phaser.Scene {
     fields: new Map(),
   };
 
-  /** ["north", "east"]: the way on foot from here to what `find` names, kept under `key` (note 148). */
-  private legsTo(
+  /** The way on foot from everywhere here to what `find` names, kept under `key` (note 148). */
+  private fieldTo(
     key: string,
     find: () => { x: number; y: number; w: number; h: number } | undefined,
-  ): string[] {
+  ): WayField | undefined {
     if (this.ways.of !== this.map)
       this.ways = { of: this.map, fields: new Map() };
     const { fields } = this.ways;
@@ -2402,7 +2402,11 @@ export class FarmScene extends Phaser.Scene {
       };
       fields.set(key, to && wayField(ground, to));
     }
-    const field = fields.get(key);
+    return fields.get(key);
+  }
+
+  /** ["north", "east"]: the stretches of a way from where the farmer stands. */
+  private legsOf(field: WayField | undefined): string[] {
     return field
       ? homeLegs(field, tileOf(this.pos, PLAYER, this.map.tileSize))
       : [];
@@ -2420,21 +2424,28 @@ export class FarmScene extends Phaser.Scene {
   /** The way home on foot from here, outdoors and out of sight of the house. */
   wayHome(): string[] {
     if (!this.openAir) return [];
-    return this.legsTo("house", () => this.exitTo((map) => map === "house"));
+    return this.legsOf(
+      this.fieldTo("house", () => this.exitTo((map) => map === "house")),
+    );
   }
 
   /** The way from here to a place of the map page, outdoors. Empty in it, close by, or where none is open. */
   wayToArea(id: string): string[] {
+    return this.legsOf(this.areaField(id));
+  }
+
+  private areaField(id: string): WayField | undefined {
     const area = VALLEY_AREAS.find((a) => a.id === id);
-    if (!area || !this.openAir || area.maps.includes(this.mapId)) return [];
+    if (!area || !this.openAir || area.maps.includes(this.mapId))
+      return undefined;
     if (area.within === this.mapId) {
       // The beach is a part of the delta's map: its direction must not end at the delta's edge (note 148).
       const here = tileOf(this.pos, PLAYER, this.map.tileSize);
-      if (valleyAreaOf(this.mapId, here.x) === id) return [];
-      return this.legsTo(id, () => this.partSpot(area.fromTileX ?? 0));
+      if (valleyAreaOf(this.mapId, here.x) === id) return undefined;
+      return this.fieldTo(id, () => this.partSpot(area.fromTileX ?? 0));
     }
     const to = area.within ? [area.within] : area.maps;
-    return this.legsTo(id, () => this.exitTo((map) => to.includes(map)));
+    return this.fieldTo(id, () => this.exitTo((map) => to.includes(map)));
   }
 
   /** The open tile beside the sea, west to east, in the part of the map from column `from` on. */
@@ -2450,7 +2461,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /**
-   * "(go east, then north)" after a goal that is somewhere else: the first two stretches of the way there. One word
+   * "(go east about 30 steps, then north)" after a goal that is somewhere else: the next two stretches of the way. One word
    * alone turned about with every crossroads passed, and a player stopped believing it (note 148, player 25).
    */
   private goalWay(goal: GoalView): string {
@@ -2460,23 +2471,25 @@ export class FarmScene extends Phaser.Scene {
     }
     // Its own words say east, along the road: the first stretch may bend another way.
     if (goal.id === "village") return "";
-    let go: string[] = [];
+    let field: WayField | undefined;
     const door = goal.shop ? shopDoor(goal.shop) : undefined;
     if (door?.map === this.mapId)
-      go = this.legsTo(`shop:${goal.shop}`, () =>
+      field = this.fieldTo(`shop:${goal.shop}`, () =>
         this.map.exits.find((e) => e.id === door.exit),
       );
     else if (goal.room && this.mapId === HALL_ART_MAP)
-      go = this.legsTo(goal.room, () => {
+      field = this.fieldTo(goal.room, () => {
         const s = this.map.services.find((s) => s.id === goal.room);
         return s && { x: s.x, y: s.y + 1, w: 1, h: 1 };
       });
     else if ((goal.spot || goal.id === "hall") && this.openAir)
-      go = this.legsTo("hall", () =>
+      field = this.fieldTo("hall", () =>
         this.exitTo((map) => map === HALL_ART_MAP),
       );
-    else if (goal.where) go = this.wayToArea(goal.where);
-    return go.length > 0 ? ` (go ${legWords(go.slice(0, 2))})` : "";
+    else if (goal.where) field = this.areaField(goal.where);
+    const go =
+      field && nextStretch(field, tileOf(this.pos, PLAYER, this.map.tileSize));
+    return go ? ` (go ${go})` : "";
   }
 
   /** The lesson on screen, how long since the last one was learned, and how far the farmer has walked. */
