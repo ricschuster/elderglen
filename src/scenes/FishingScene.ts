@@ -16,6 +16,7 @@ import {
   barWidth,
   bite,
   distanceShare,
+  emptyWaterLine,
   landFish,
   landing,
   rodById,
@@ -322,7 +323,7 @@ export class FishingScene extends Phaser.Scene {
     this.info.setText(
       first
         ? "Your first catch cannot get away. Keep the green bar over the fish while the meter fills."
-        : "",
+        : (this.emptyWater() ?? ""),
     );
     this.showRig();
     this.draw();
@@ -451,6 +452,19 @@ export class FishingScene extends Phaser.Scene {
   /** Tiles out to where the line lies. */
   private spot = 0;
 
+  /** Said before the cast costs bait: that nothing swims here now, and from when something does. */
+  private emptyWater(): string | undefined {
+    const { ice, pier, guest, kind } = this.cfg;
+    if (ice || pier || guest) return undefined;
+    const g = this.state;
+    return emptyWaterLine(kind ?? "river", {
+      season: dateOf(g.day.clock.day).season,
+      minutes: g.day.clock.minutes,
+      raining: isRaining(g.weather),
+      ...legendGates(g, this.rod.id),
+    });
+  }
+
   /** Where a cast let go now would land. */
   private lands(): number | undefined {
     return landing(
@@ -513,6 +527,8 @@ export class FishingScene extends Phaser.Scene {
       );
     // A cast takes game time, win or lose, and spends the bait and a lure cast.
     g.day.act(cost, CAST_MINUTES);
+    // The clock stood at 7:10 through a whole morning's fishing (note 148, player m12).
+    (this.scene.get("farm") as FarmScene).drawHud();
     const gone = g.tackle.spend(this.rod.id);
     this.phase = "wait";
     audio.sfx("fish.cast");
@@ -529,7 +545,7 @@ export class FishingScene extends Phaser.Scene {
 
   private biteArrives(): void {
     if (this.pending.kind === "none") {
-      this.text.setText("Nothing is biting. Cast again.");
+      this.text.setText(this.emptyWater() ?? "Nothing is biting. Cast again.");
       this.lostRemote();
       return this.rest();
     }

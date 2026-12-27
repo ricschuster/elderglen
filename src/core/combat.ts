@@ -368,8 +368,33 @@ export function takeStarter(g: GameState, id: string): string | undefined {
   const w = weaponById(id);
   if (!w || w.tier !== 0) return "She has no such thing.";
   if (g.inventory.count(id) > 0) return "You already carry one.";
-  if (!g.inventory.add(id)) return "Your backpack is full.";
+  if (!g.inventory.add(id)) {
+    // A free weapon cost a player whatever they threw away for it (note 148, player m13): she minds a thing instead.
+    if (!leaveCheapest(g) || !g.inventory.add(id))
+      return "Your backpack is full.";
+  }
   g.combat.trainerMet = true;
+  return undefined;
+}
+
+/** Hand the trainer the stack worth least, to keep for nothing. False when the pack holds only what is never left. */
+function leaveCheapest(g: GameState): boolean {
+  const [least] = g.inventory
+    .save()
+    .filter((s) => s !== null && !isSafeFromDefeat(s.id))
+    .map((s) => ({ id: s!.id, count: s!.count }))
+    .sort((a, b) => recoveryFee(a) - recoveryFee(b));
+  if (!least || !g.inventory.remove(least.id, least.count)) return false;
+  g.combat.kept.push(least);
+  return true;
+}
+
+/** Take back what the trainer minds. Returns an error line, or undefined when it worked. */
+export function takeKept(g: GameState, index: number): string | undefined {
+  const l = g.combat.kept[index];
+  if (!l) return "She has nothing like that.";
+  if (!g.inventory.add(l.id, l.count)) return "Your backpack is full.";
+  g.combat.kept.splice(index, 1);
   return undefined;
 }
 
@@ -467,6 +492,8 @@ export interface CombatSave {
   trainerMet: boolean;
   kills: Record<string, number>;
   counter: Lost[];
+  /** Stacks the trainer minds, free to take back (note 148). */
+  kept?: Lost[];
   /** The day Oil of Garlic was taken, so it lasts until the next morning (note 89). */
   oilDay?: number;
   /** Slayer rings already handed over, so a lost one costs coin to get again. */
@@ -475,6 +502,19 @@ export interface CombatSave {
   rareFound?: string[];
   /** Camp floors whose chest this player has opened (guests only; the host's are `Mines.campOpened`). */
   campOpened?: number[];
+}
+
+/** The sound stacks of a saved list. */
+function stacksOf(raw: unknown): Lost[] {
+  return (Array.isArray(raw) ? (raw as Partial<Lost>[]) : []).flatMap((l) =>
+    l &&
+    typeof l.id === "string" &&
+    itemById(l.id) &&
+    Number.isInteger(l.count) &&
+    l.count! > 0
+      ? [{ id: l.id, count: l.count! }]
+      : [],
+  );
 }
 
 /** What the player carries into a fight: health, the trainer's progress and the kill tally. */
@@ -488,6 +528,8 @@ export class Combat {
   defeatPending = false;
   /** The stacks the latest defeat took, for sale back at the trainer's counter (note 22). */
   counter: Lost[] = [];
+  /** What the trainer minds for the player, free to take back: no defeat clears it (note 148). */
+  kept: Lost[] = [];
   /** The day Oil of Garlic was taken, or 0 when none is working (note 89). */
   oilDay = 0;
   /** Slayer ring ids handed over once (note 22). */
@@ -551,6 +593,7 @@ export class Combat {
       trainerMet: this.trainerMet,
       kills: { ...this.kills },
       counter: this.counter.map((l) => ({ ...l })),
+      ...(this.kept.length ? { kept: this.kept.map((l) => ({ ...l })) } : {}),
       ...(this.oilDay > 0 ? { oilDay: this.oilDay } : {}),
       ...(this.slayerClaimed.length
         ? { slayerClaimed: [...this.slayerClaimed] }
@@ -593,16 +636,8 @@ export class Combat {
     this.kills = {};
     for (const [k, v] of Object.entries(raw?.kills ?? {}))
       if (Number.isInteger(v) && v > 0) this.kills[k] = v;
-    this.counter = [];
-    for (const l of Array.isArray(raw?.counter) ? raw.counter : [])
-      if (
-        l &&
-        typeof l.id === "string" &&
-        itemById(l.id) &&
-        Number.isInteger(l.count) &&
-        l.count > 0
-      )
-        this.counter.push({ id: l.id, count: l.count });
+    this.counter = stacksOf(raw?.counter);
+    this.kept = stacksOf(raw?.kept);
   }
 }
 

@@ -4094,8 +4094,12 @@ export class FarmScene extends Phaser.Scene {
     const by = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[
       this.facing
     ] as [number, number];
-    const x = (here.x + by[0] * tiles + 0.5) * ts;
-    const y = (here.y + by[1] * tiles + 0.5) * ts;
+    // The last tile of water is half bank to the eye: the ring lay on dry land there (note 148, player m12).
+    const wet = (d: number) =>
+      this.map.isWater(here.x + by[0] * d, here.y + by[1] * d);
+    const at = tiles + (wet(tiles + 1) ? 0 : -0.4) + (wet(tiles - 1) ? 0 : 0.4);
+    const x = (here.x + by[0] * at + 0.5) * ts;
+    const y = (here.y + by[1] * at + 0.5) * ts;
     if (what === "aim") {
       g.lineStyle(3, 0x2e0217, 0.6).strokeEllipse(x, y, 14, 9);
       g.lineStyle(1, 0xf7f2e1, 1).strokeEllipse(x, y, 14, 9);
@@ -5887,6 +5891,11 @@ export class FarmScene extends Phaser.Scene {
     drawShrine(this);
     drawRequestMark(this);
     drawBuild(this);
+    this.drawHud();
+  }
+
+  /** The clock box, the bars and the toolbar as they are now: also from a screen beside which they still show. */
+  drawHud(): void {
     this.hud.update(
       this.state,
       this.selected,

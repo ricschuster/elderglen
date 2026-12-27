@@ -248,11 +248,10 @@ export class MapScene extends Phaser.Scene {
       .text(
         SIDE_X + 40,
         424,
-        way.length ? `You are here.\nHome: ${legWords(way)}` : "You are here",
+        way.length ? `Home: ${legWords(way)}` : "You are here",
         { ...TEXT.body, wordWrap: { width: SIDE_W - 40 } },
       )
-      .setOrigin(0, way.length ? 1 : 0.5)
-      .setY(way.length ? 442 : 424);
+      .setOrigin(0, 0.5);
     this.add.text(
       SIDE_X,
       448,

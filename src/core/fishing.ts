@@ -6,6 +6,7 @@ import marketPier from "../content/market-pier.json";
 import { dateOf, type Season } from "./calendar";
 import { QUALITIES, withQuality, type Quality } from "./quality";
 import { harvestXp } from "./skills";
+import { DAY_END, clockText } from "./clock";
 import type { WaterKind } from "./map";
 import type { GameState } from "./save";
 import { hasFlag, setFlag } from "./worldflags";
@@ -207,6 +208,21 @@ export function fishAvailable(water: Water, c: Conditions): FishDef[] {
       (f.weather === undefined || (f.weather === "rain") === rain) &&
       (f.rarity !== "legend" || legendOpen(f, c)),
   );
+}
+
+/**
+ * What to say at a water with no fish out at this hour, or undefined when some are. A player cast five times into an
+ * empty pond before breakfast and blamed their aim (note 148, player m12).
+ */
+export function emptyWaterLine(
+  water: Water,
+  c: Conditions,
+): string | undefined {
+  if (fishAvailable(water, c).length > 0) return undefined;
+  for (let m = (Math.floor(c.minutes / 10) + 1) * 10; m < DAY_END; m += 10)
+    if (fishAvailable(water, { ...c, minutes: m }).length > 0)
+      return `No fish are out here at this hour. They bite from ${clockText(m)}.`;
+  return "No fish bite here any more today. Try another water.";
 }
 
 /** Odds multipliers from lures, among the fish the conditions allow (`tackle.ts`). */

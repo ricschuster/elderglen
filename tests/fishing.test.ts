@@ -12,6 +12,7 @@ import {
   catchQuality,
   catchXp,
   distanceShare,
+  emptyWaterLine,
   fishAvailable,
   fishById,
   fishLength,
@@ -25,6 +26,7 @@ import {
 import { deserialize, serialize } from "../src/core/save";
 import { SHELLFISH } from "../src/core/pots";
 import { startGame } from "../src/core/toolbar";
+import { clockText } from "../src/core/clock";
 import { itemById } from "../src/core/items";
 import { FarmMap } from "../src/core/map";
 import { maps } from "../src/content/maps";
@@ -118,6 +120,22 @@ describe("the roster by season, time and weather", () => {
     expect(ids("fall", 12 * 60)).not.toContain("old-mossback");
     expect(ids("fall", 12 * 60, true)).toContain("old-mossback");
     expect(ids("spring", 12 * 60, true)).not.toContain("old-mossback");
+  });
+});
+
+describe("water with no fish out", () => {
+  it("says from when they bite, and nothing while some do", () => {
+    const at = (minutes: number) => ({
+      season: "summer" as const,
+      minutes,
+      raining: false,
+    });
+    const early = emptyWaterLine("farm-pond", at(7 * 60 + 10));
+    const hour = [...Array(120).keys()]
+      .map((i) => 7 * 60 + 10 + i * 10)
+      .find((m) => fishAvailable("farm-pond", at(m)).length > 0)!;
+    expect(early).toContain(`They bite from ${clockText(hour)}.`);
+    expect(emptyWaterLine("farm-pond", at(hour))).toBeUndefined();
   });
 });
 
