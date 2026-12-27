@@ -154,7 +154,10 @@ Filled in as packages land.
 ### Coordinator's state (2026-12-26, evening)
 
 - **Fresh players done:** 4, 5 and 6 (first days, 4 by touch) and 7 and 9 (later farms, 9 by touch) passed by the old rule. Rows 2, 3 and 8 wait on players of the final build.
-- **Left:** the full playtest round, `npm run check`, the pull request, both tablets. Handoff: `docs/handoffs/2026-12-26b.md`.
+- **#1207 is merged.** The fixes after players 10 to 12 are on `fix/nothing-above-two` (worktree `.claude/worktrees/np-three`, not pushed).
+- **Left:** three new game players on this build (one by touch), then later farms (touch, and one in the mine), nothing rated 3 or more;
+  the full playtest round and `npm run check`; a second pull request; both tablets by USB; handoff `docs/handoffs/2026-12-26b.md` brought up to date.
+- **Reports to the owner** as summary tables with a clear verdict.
 
 #### What the fresh players met on the new build
 

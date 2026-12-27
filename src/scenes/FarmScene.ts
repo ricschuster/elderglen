@@ -2120,8 +2120,13 @@ export class FarmScene extends Phaser.Scene {
   /** The villager Action last talked to, to settle a tie between two people beside the faced tile. */
   lastTalkedId: string | undefined;
 
+  /** The villager a tap was for, while its talk begins: of two people close together it is this one (note 148). */
+  wantedId: string | undefined;
+
   /** The villager on, or beside, the faced tile. Changes nothing. */
   private villagerFaced(tile: Vec) {
+    const wanted = this.villagers.find((v) => v.id === this.wantedId);
+    if (wanted) return wanted;
     return talkTarget(
       this.villagers,
       tile,
