@@ -1,5 +1,5 @@
 import { readdirSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   FarmMap,
   exitOpen,
@@ -146,6 +146,11 @@ describe("FarmMap.fromTiled", () => {
     json.layers = json.layers.filter((l) => l.name !== "soil");
     const bare = FarmMap.fromTiled(json);
     expect(bare.hasSoil).toBe(false);
+    // Every tile of a path asks: reading the whole map each time froze a tablet for seconds (note 148).
+    const soil = (bare as unknown as { soil: boolean[] }).soil;
+    const some = vi.spyOn(soil, "some");
+    for (let i = 0; i < 100; i++) void bare.hasSoil;
+    expect(some).not.toHaveBeenCalled();
     expect(bare.isTillable(0, 0)).toBe(false);
     expect(bare.problems()).toEqual([]);
   });

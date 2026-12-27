@@ -196,9 +196,14 @@ export function registerSheets(scene: Phaser.Scene, sheets: Sheet[]): void {
       const r = cellRect(i, s.file.cell, img.width);
       const size = s.file.sizes?.[key];
       if (size) [r.w, r.h] = size;
-      const t = textures.createCanvas(key, r.w, r.h)!;
-      t.getContext().drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
-      t.refresh();
+      // Drawn before it becomes a texture, so it goes to the graphics chip once: there are thousands of cells.
+      const cell = document.createElement("canvas");
+      cell.width = r.w;
+      cell.height = r.h;
+      cell
+        .getContext("2d", { willReadFrequently: true })!
+        .drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+      textures.addCanvas(key, cell);
       artSources.record(key, s.name);
       const a = s.file.anchors?.[key];
       if (a) anchors.set(key, a);

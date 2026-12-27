@@ -8,6 +8,7 @@ import { coverStep, TITLE_H, TITLE_W } from "../core/titleview";
 import { MENU_H, MENU_W } from "../core/view";
 import { useSlot } from "./storage";
 import { STATE_KEY } from "./state";
+import { inset, TEXT } from "./ui-kit";
 
 /** The painted valley and the game's name (`art/title/`). */
 const VALLEY_KEY = "title-valley";
@@ -123,7 +124,24 @@ export function playSlot(
   state: GameState,
 ): void {
   useSlot(slot);
-  beginGame(scene, state);
+  loadingSign(scene, () => beginGame(scene, state));
+}
+
+/** Say that the farm is coming, and only then make it: a tablet takes seconds, and the still screen looked dead. */
+function loadingSign(scene: Phaser.Scene, run: () => void): void {
+  // The sheet below takes every press; the keys go with their listeners.
+  scene.input.keyboard?.removeAllListeners();
+  const [w, h] = [320, 64];
+  const [x, y] = [(MENU_W - w) / 2, (MENU_H - h) / 2];
+  scene.add
+    .rectangle(MENU_W / 2, MENU_H / 2, 4000, 4000, 0x1c1118, 0.45)
+    .setInteractive();
+  inset(scene, x, y, w, h);
+  scene.add
+    .text(MENU_W / 2, MENU_H / 2 - 2, "Loading...", TEXT.title)
+    .setOrigin(0.5);
+  // Long enough for the sign to be on the screen before the work starts.
+  scene.time.delayedCall(80, run);
 }
 
 /** Start the farm on `state`, where that save left off. */

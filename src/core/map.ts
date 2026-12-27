@@ -1277,9 +1277,11 @@ export class FarmMap {
     return false;
   }
 
-  /** Whether any tile can be tilled. */
+  private soilAnywhere: boolean | undefined;
+
+  /** Whether any tile can be tilled. Asked for every tile of a path, and the soil never changes, so read once. */
   get hasSoil(): boolean {
-    return this.soil.some(Boolean);
+    return (this.soilAnywhere ??= this.soil.some(Boolean));
   }
 
   private inside(x: number, y: number): boolean {

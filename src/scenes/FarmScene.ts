@@ -959,14 +959,18 @@ export class FarmScene extends Phaser.Scene {
   }
 
   create(): void {
-    // The content check is the same on every create: once per game start (note 128, MC1).
-    // The tests check every map.
-    if (!mapsChecked) {
+    // The content check is the same on every create: once per game start (note 128, MC1), in development only.
+    // The tests check every map, and on a tablet it held the first screen up for three seconds (note 148).
+    if (import.meta.env.DEV && !mapsChecked) {
       mapsChecked = true;
       const problems = maps.problems();
       if (problems.length > 0)
         console.warn("Map problems:", problems.join("; "));
     }
+    // First of all: the mill wheel and the wood light are kept off this camera as they are made, and a game that
+    // goes on in the village or the woods had none yet, which stopped it for good (note 148).
+    const { width, height } = this.scale.gameSize;
+    this.uiCamera = this.cameras.add(0, 0, width, height);
     const id = this.mapId;
     // The audio director reads the world through this (note 107).
     setFarmProbe(() => ({
@@ -1364,10 +1368,7 @@ export class FarmScene extends Phaser.Scene {
       dim,
     ];
 
-    const { width, height } = this.scale.gameSize;
-    const uiCamera = this.cameras.add(0, 0, width, height);
-    this.uiCamera = uiCamera;
-    uiCamera.ignore(world);
+    this.uiCamera.ignore(world);
     this.cameras.main.startFollow(this.player, true).ignore(ui);
     // The canvas is the window: zoom, bounds and the HUD follow its size and
     // the zoom and UI size settings (note 64).

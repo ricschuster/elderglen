@@ -30,6 +30,7 @@ import { paintLook } from "./art";
 import { PLAYER_BODY_KEY } from "./art-body";
 import { paintPet, PET_SHEET_KEY } from "./art-pet";
 import { PLAYER_KEY } from "./placeholder-textures";
+import type { NameAsk } from "./NameScene";
 import { nightSave } from "./storage";
 import { STATE_KEY } from "./state";
 import { footWords, fullPanel } from "./panel";
@@ -307,10 +308,7 @@ export class CreatorScene extends Phaser.Scene {
     const text = this.add.text(X1, y - 9, "", TEXT.body);
     const index = this.rows.length;
     frame.on("pointerdown", (p: Phaser.Input.Pointer) => {
-      // Touch: the browser's own prompt raises the on-screen keyboard.
-      if (!p.wasTouch || typeof window.prompt !== "function") return;
-      const v = window.prompt(label, this.look[field]);
-      if (v !== null) this.set({ ...this.look, [field]: cleanName(v) });
+      if (p.wasTouch) this.askFor(label, field);
     });
     this.rows.push({
       y,
@@ -337,6 +335,23 @@ export class CreatorScene extends Phaser.Scene {
           .setColor(v ? INK.ink : INK.inkSoft);
       },
     });
+  }
+
+  /** Touch: the game's own letter keys, as for a pet (the tablet's plain box took two taps to raise its keyboard). */
+  private askFor(
+    label: string,
+    field: "name" | "farmName" | "favourite",
+  ): void {
+    const ask: NameAsk = {
+      title: label,
+      value: this.look[field],
+      back: this.scene.key,
+      done: (next) => {
+        if (next !== null) this.set({ ...this.look, [field]: cleanName(next) });
+      },
+    };
+    this.scene.launch("name-horse", { ask });
+    this.scene.pause();
   }
 
   private strip(
