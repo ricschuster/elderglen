@@ -153,7 +153,9 @@ export class CoopScene extends Phaser.Scene {
         buttons: [
           // An animal that is out is petted where it stands (note 140 A4d), not from here.
           ...(an.outside ? [] : [{ text: "Pet", run: () => this.pet(an.id) }]),
-          { text: "Take", run: () => this.collect(an.id) },
+          ...(an.product || an.bonus
+            ? [{ text: "Take", run: () => this.collect(an.id) }]
+            : []),
           { text: "Name", run: () => this.name(an.id) },
         ],
       });

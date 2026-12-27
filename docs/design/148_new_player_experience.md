@@ -278,6 +278,22 @@ rated 4 to 5. **Not a pass.** The hall was not found in 60 commands.
 
 Checks: `scripts/playtest/way.mjs`, `tests/help.test.ts`.
 
+**Player 9** (touch, the same farm as player 8, 110 commands): frustration 2 of 5, would play on, nothing above 3, walked to the
+hall and handed in six kinds of goods. **A pass.** So the later saves have players 7 (keys) and 9 (touch).
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The Larder shows five of its six bundles, and the goal's own was the sixth | 3 | A shelf opens on a bundle the pack can add to |
+| "The village hall", but not which of its six shelves | 2 | The goal names the shelf |
+| The coop's door did nothing when its upper half was tapped | 3 | The coop's and barn's doors answer over their whole height, as the others do |
+| Pickup messages behind the Row button | 1 | They stand above it by touch |
+| "Take" on a hen with nothing to take | 1 | Gone |
+| "Your backpack is full" beside an empty third row that is locked | 2 | Open |
+| Which house is the smithy; long walks; forage that looks like scenery | 2 | Open |
+| The furnace says 6 h 26 min for an iron bar that takes 2 h | 2 | The test's own save: its clock was set back from the evening |
+
+Check: `scripts/playtest/way.mjs`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight

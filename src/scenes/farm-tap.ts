@@ -1,3 +1,4 @@
+import { barnBlocks, coopBlocks } from "../core/animals";
 import { deckGroundY } from "../core/decklift";
 import Phaser from "phaser";
 import { presentAt } from "../core/townfolk";
@@ -82,7 +83,14 @@ export function tapMeant(
           const at = { x: tile.x + dx, y: tile.y + dy + down };
           if (counter(at.x, at.y) && farm.walkBlocked(at.x, at.y)) return at;
         }
-  if (!farm.walkBlocked(tile.x, tile.y) || tapObject(farm, tile.x, tile.y))
+  // The coop and the barn are not in the map's own walls, but their doors stand as tall as any.
+  const wall =
+    coopBlocks(farm.state, farm.mapId, tile.x, tile.y) ||
+    barnBlocks(farm.state, farm.mapId, tile.x, tile.y);
+  if (
+    !farm.walkBlocked(tile.x, tile.y) ||
+    (!wall && tapObject(farm, tile.x, tile.y))
+  )
     return tile;
   for (let dy = 1; dy <= TALL; dy++) {
     const y = tile.y + dy;

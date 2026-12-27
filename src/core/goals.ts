@@ -1,6 +1,11 @@
 import goalData from "../content/goals.json";
 import { shippedOf } from "./achievements";
-import { slotTaking, type BundleDef, type BundleItem } from "./bundles";
+import {
+  slotTaking,
+  type BundleDef,
+  type BundleItem,
+  HALL_ROOMS,
+} from "./bundles";
 import { DAYS_PER_SEASON, dateOf } from "./calendar";
 import { isWeapon } from "./combat";
 import { ALL_CROPS } from "./crops";
@@ -505,6 +510,12 @@ const hallKnown = (g: GameState): boolean =>
 const bundleWord = (b: BundleDef): string =>
   b.name.endsWith("'s") ? `${b.name} bundle` : b.name;
 
+/** Which shelf of the hall takes a bundle: there are six, and walking round them all is no fun (note 148). */
+const shelfOf = (b: BundleDef): string => {
+  const room = HALL_ROOMS.find((r) => r.id === b.room);
+  return `In the hall, look at this shelf: ${room?.name ?? b.room}.`;
+};
+
 /** The goals of the bundles in the rooms that have opened, most pressing first. */
 export function hallGoals(g: GameState): GoalView[] {
   if (!hallKnown(g)) return [];
@@ -519,7 +530,7 @@ export function hallGoals(g: GameState): GoalView[] {
         title: words,
         line: words,
         how: [
-          ...(plan.atHall ? [HALL_WAY] : []),
+          ...(plan.atHall ? [HALL_WAY, shelfOf(b)] : []),
           ...hallHow(b, missing, b.required - g.hall.handedIn(b.id).length),
         ],
         where: plan.where,

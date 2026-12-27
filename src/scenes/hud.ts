@@ -574,7 +574,10 @@ export class Hud {
     this.news.draw(
       this.covered ? [] : log.lines,
       this.touch ? this.colW() + 12 : 16,
-      bottomBar ? this.barBox.y - 12 : this.uh - 16,
+      bottomBar
+        ? this.barBox.y - 12
+        : // By touch the row button and the held name stand in that corner (note 148).
+          this.uh - (this.touch ? 84 : 16),
     );
   }
 

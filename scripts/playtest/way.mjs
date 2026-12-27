@@ -41,7 +41,7 @@ try {
     return null;
   });
   if (!jar) throw new Error("no open tile for the jar");
-  const tap = async () => {
+  const tapTile = async (tile) => {
     const at = await p.evaluate(({ x, y }) => {
       const s = window.__game.scene.getScene("farm");
       const c = s.cameras.main;
@@ -50,7 +50,7 @@ try {
         x: ((x * 16 + 8 - c.worldView.x) * c.zoom + c.x) / k.x,
         y: ((y * 16 + 8 - c.worldView.y) * c.zoom + c.y) / k.y,
       };
-    }, jar);
+    }, tile);
     await p.mouse.click(at.x, at.y);
     await sleepMs(500);
     await p.waitForFunction(
@@ -59,6 +59,9 @@ try {
       { timeout: 15000 },
     );
     await sleepMs(700);
+  };
+  const tap = async () => {
+    await tapTile(jar);
     return p.evaluate(
       ({ x, y }) => !!window.__game.registry.get("state").machines.at(x, y),
       jar,
@@ -71,6 +74,44 @@ try {
   );
   check("the prompt says what comes", /^Pick up the/.test(words ?? ""), words);
   check("the next tap takes it", (await tap()) === false);
+
+  // The coop's door from all sides, one tap each.
+  const coop = await p.evaluate(() => {
+    const g = window.__game.registry.get("state");
+    // Dilly's morning call with the pet would stop the farm on every visit.
+    g.pet.arrived = true;
+    const a = g.animals;
+    a.coopBuilt = true;
+    a.tier = 1;
+    const s = window.__game.scene.getScene("farm");
+    const { x, y } = s.map.exits.find((e) => e.id === "coop");
+    return { x, y };
+  });
+  for (const [dx, dy, up] of [
+    [-5, 2, 0],
+    [4, -5, 0],
+    [0, 3, 1],
+    [-1, 1, 0],
+    [1, 1, 0],
+    [-3, -6, 0],
+  ]) {
+    await p.evaluate(
+      ([x, y]) => {
+        window.__game.scene
+          .getScene("farm")
+          .scene.restart({ map: "farm", entry: "door", x, y });
+      },
+      [coop.x + dx, coop.y + dy],
+    );
+    await sleepMs(1400);
+    await bot.dismissModals();
+    await tapTile({ x: coop.x, y: coop.y - up });
+    await sleepMs(900);
+    const at = await p.evaluate(
+      () => window.__game.scene.getScene("farm").mapId,
+    );
+    check(`the coop's door from ${dx},${dy}`, at === "coop", at);
+  }
 
   await p.evaluate(() => {
     window.__game.scene

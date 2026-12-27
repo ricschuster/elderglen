@@ -107,6 +107,18 @@ export class HallScene extends Phaser.Scene {
     );
     closeWhenDone(this);
     this.focus(0);
+    // Open on a bundle the pack can add to, else on one still wanting: the list shows five and the sixth, the one
+    // the goal meant, stood below the fold (note 148).
+    const { hall, inventory } = this.state;
+    const held = inventory.save().flatMap((s) => (s ? [s.id] : []));
+    const list = hall.bundlesIn(this.room);
+    const wants = (b: BundleDef) =>
+      held.some((id) => !hall.problem(inventory, b.id, id));
+    const first = list.findIndex(wants);
+    const open =
+      first >= 0 ? first : list.findIndex((b) => !hall.complete(b.id));
+    if (hall.roomStatus(this.room) === "ready" && open > 0)
+      this.bundleMenu.move(open);
   }
 
   private get active(): Menu {
