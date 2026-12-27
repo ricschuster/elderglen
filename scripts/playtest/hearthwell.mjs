@@ -161,7 +161,10 @@ for (const [id, x, doorX, doorY, cx] of [
       log("the library counter: the gallery opened");
       await bot.key("Escape", 350);
     }
-  } else if (!talk && !text.includes("Nobody is at it just now"))
+  } else if (
+    !talk &&
+    !/Nobody is at it just now|for letters and parcels/.test(text)
+  )
     finding(`the ${id} counter said "${text}"`);
   else log(`the ${id} counter: "${text}"`);
   await door(

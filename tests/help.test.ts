@@ -1,3 +1,6 @@
+import { withArticle } from "../src/core/itemwords";
+import { goalView } from "../src/core/journal";
+import { hallGoals, HALL_SPOT, HALL_WAY } from "../src/core/goals";
 import { describe, expect, it } from "vitest";
 import { dateOf } from "../src/core/calendar";
 import { keeperBehind, talksAcross } from "../src/core/counters";
@@ -63,5 +66,38 @@ describe("small words", () => {
     expect(iconWords("season", 1, "sunny").toLowerCase()).toBe(
       dateOf(1).season,
     );
+  });
+});
+
+describe("finding the hall again", () => {
+  it("stands on both of Hearthwell's signposts, and on the farm's not", () => {
+    const village = maps.get("hearthwell");
+    for (const [x, y] of [
+      [106, 64],
+      [27, 66],
+    ] as const)
+      expect(signpostText(village, x, y)).toContain("Village hall: over");
+    const farm = maps.get("farm");
+    const post = farm.scenery.find((m) => m.art === "signpost")!;
+    expect(signpostText(farm, post.x, post.y)).not.toContain("Village hall:");
+  });
+
+  it("is told by every hall goal that ends in the hall", () => {
+    const g = newGame();
+    g.goals.beginner = false;
+    g.inventory.add("dandelion");
+    const goal = hallGoals(g).find((o) => o.line.includes("to the hall"))!;
+    expect(goal.spot).toBe(HALL_SPOT);
+    expect(goal.how[0]).toBe(HALL_WAY);
+    const text = goalView(g, [goal], new Set([goal.id])).map((l) => l.text);
+    expect(text.some((t) => t.includes(`Where: ${HALL_SPOT}`))).toBe(true);
+  });
+});
+
+describe("a name with its article", () => {
+  it("says an iron bar and a copper bar", () => {
+    expect(withArticle("iron bar")).toBe("an iron bar");
+    expect(withArticle("copper bar")).toBe("a copper bar");
+    expect(withArticle("Eel")).toBe("an Eel");
   });
 });

@@ -1,3 +1,4 @@
+import { withArticle } from "../core/itemwords";
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
 import { COPPER_ORE } from "../core/ore";
@@ -125,7 +126,7 @@ export class SmithScene extends Phaser.Scene {
             run: () =>
               this.act(
                 { kind: "smith-buy", what: "weapon", id: w.id },
-                `She hands you a ${w.name.toLowerCase()}.`,
+                `She hands you ${withArticle(w.name.toLowerCase())}.`,
               ),
           },
         ],
@@ -212,7 +213,7 @@ export class SmithScene extends Phaser.Scene {
           run: () =>
             this.act(
               { kind: "smith-buy", what: "bomb", id: b.id },
-              `She hands you a ${b.name.toLowerCase()}.`,
+              `She hands you ${withArticle(b.name.toLowerCase())}.`,
             ),
         },
       ],

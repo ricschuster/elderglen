@@ -1,3 +1,4 @@
+import { withArticle } from "../core/itemwords";
 import Phaser from "phaser";
 import { paintPlayer } from "./art";
 import { bootsById } from "../core/equipment";
@@ -94,7 +95,7 @@ export class TailorScene extends Phaser.Scene {
             run: () =>
               this.act(
                 { kind: "tailor-sew", item },
-                `You sew a ${pieceName(row.kind, row.id).toLowerCase()}.`,
+                `You sew ${withArticle(pieceName(row.kind, row.id).toLowerCase())}.`,
               ),
           },
         ],

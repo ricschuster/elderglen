@@ -248,6 +248,8 @@ export interface GoalView {
   how: string[];
   /** A place on the Map (`valley-areas.json`). */
   where?: string;
+  /** The spot in that place, where its name alone does not find it (`HALL_SPOT`). */
+  spot?: string;
   /** The hall bundle it is made from. */
   bundle?: string;
   /** How pressing it is, higher first. */
@@ -255,6 +257,14 @@ export interface GoalView {
   /** A chance that ends soon, in words. */
   warning?: string;
 }
+
+/**
+ * The way to the hall. The Map shows the village as one place and the hall stands far north of it, so a player who came
+ * back to an old farm searched it for a day and never found the hall (note 148, player 8).
+ */
+export const HALL_SPOT = "The village hall, north of Hearthwell";
+export const HALL_WAY =
+  "Cross the stone bridge beside the smithy and follow the road north.";
 
 /** " (2 of 5)" after a goal that counts people met, so the player sees each hello land. */
 function countOf(g: GameState, d: GoalDef): string {
@@ -362,6 +372,8 @@ interface HallPlan {
   where: string;
   score: number;
   warning?: string;
+  /** True when it is done in the hall itself. */
+  atHall?: true;
 }
 
 const dayOrLate = (m: MissingGood): number => m.prospect.until ?? Infinity;
@@ -383,6 +395,7 @@ function planOf(
     return {
       todo: `take ${names.length > 2 ? "what you carry" : listWords(names)} to the hall`,
       where: "hearthwell",
+      atHall: true,
       score: 700 + 60 * share + (ready.length >= need ? 100 : 0),
     };
   }
@@ -505,8 +518,12 @@ export function hallGoals(g: GameState): GoalView[] {
         id: `hall:${b.id}`,
         title: words,
         line: words,
-        how: hallHow(b, missing, b.required - g.hall.handedIn(b.id).length),
+        how: [
+          ...(plan.atHall ? [HALL_WAY] : []),
+          ...hallHow(b, missing, b.required - g.hall.handedIn(b.id).length),
+        ],
         where: plan.where,
+        ...(plan.atHall ? { spot: HALL_SPOT } : {}),
         bundle: b.id,
         score: plan.score,
         ...(plan.warning ? { warning: plan.warning } : {}),

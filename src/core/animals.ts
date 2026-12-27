@@ -1443,6 +1443,15 @@ function bringIn(g: GameState, id: number): boolean {
   return true;
 }
 
+/** The goods lying at a building's feeding bench, whether their animals are in or out. */
+export const waitingGoods = (g: GameState, building: Building): string[] =>
+  g.animals.animals
+    .filter((a) => SPECIES[a.species].building === building)
+    .flatMap((a) => [
+      ...(a.product ? [a.item ?? SPECIES[a.species].item] : []),
+      ...(a.bonus ? [MOONWOOL] : []),
+    ]);
+
 /**
  * Take what an animal left into the pack: its product, then any Moonwool beside
  * it. A full pack keeps whatever did not fit. Returns the item ids, or why not.
@@ -1680,14 +1689,14 @@ export function animalReportLines(
   if (news.barn > 0)
     lines.push(
       news.barn === 1
-        ? "There is something waiting in the barn."
-        : `There are ${news.barn} things waiting in the barn.`,
+        ? "There is something waiting in the barn, at the feeding bench."
+        : `There are ${news.barn} things waiting in the barn, at the feeding bench.`,
     );
   if (news.eggs > 0)
     lines.push(
       news.eggs === 1
-        ? "There is something waiting in the coop."
-        : `There are ${news.eggs} things waiting in the coop.`,
+        ? "There is something waiting in the coop, at the feeding bench."
+        : `There are ${news.eggs} things waiting in the coop, at the feeding bench.`,
     );
   if (news.unfed > 0)
     lines.push(

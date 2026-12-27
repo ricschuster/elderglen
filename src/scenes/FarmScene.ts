@@ -4026,6 +4026,11 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** What a service beside the faced tile offers. */
+  /** True when Action on a tile would take a machine or a sprinkler up. */
+  liftsAt(at: Vec): boolean {
+    return !!this.actionChoice(at).words?.startsWith("Pick up the ");
+  }
+
   private sideChoice(): ReturnType<FarmScene["actionChoice"]> | undefined {
     for (const t of this.sideTiles()) {
       if (!this.map.serviceAt(t.x, t.y)) continue;

@@ -12,6 +12,7 @@ import {
   siloBlocks,
   siloCapacity,
   toggleGate,
+  waitingGoods,
 } from "./animals";
 import { sfxForUse } from "./audio";
 import { isBomb, placeBomb, type LitBomb } from "./bombs";
@@ -568,6 +569,12 @@ function serviceWords(
   if (kind === "cave-dehydrator")
     return caveDehydratorDone(g) ? "Take dried goods" : "Use the dehydrator";
   if (ctx.mapId === CAVE_MAP && g.cave.fruitAt(x, y)) return "Pick fruit";
+  if (kind === "coop-bench" || kind === "barn-bench") {
+    const home = kind === "coop-bench" ? "coop" : "barn";
+    return waitingGoods(g, home).length > 0
+      ? "See what they left"
+      : "Look at the feeding bench";
+  }
   return SERVICE_WORDS[kind] ?? (furnStandStock(kind) ? "Shop" : "Look");
 }
 

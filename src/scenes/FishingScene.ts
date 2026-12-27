@@ -1,3 +1,4 @@
+import { withArticle } from "../core/itemwords";
 import type { FarmScene } from "./FarmScene";
 import { ENERGY_FLOOR } from "../core/energy";
 import { audio } from "../audio/engine";
@@ -493,7 +494,7 @@ export class FishingScene extends Phaser.Scene {
     audio.sfx(b.kind === "fish" ? "fish.catch" : "item.pickup");
     this.text.setText(
       b.kind === "fish"
-        ? `You land a ${b.fish.name}.`
+        ? `You land ${withArticle(b.fish.name)}.`
         : b.kind === "lobster"
           ? "A Pearl Lobster! A rare catch."
           : b.kind === "none"
@@ -577,7 +578,7 @@ export class FishingScene extends Phaser.Scene {
       this.report({ perfect });
       audio.sfx("fish.catch");
       this.text.setText(
-        `You caught a ${b.fish.name}!${perfect ? "\nA perfect catch!" : ""}`,
+        `You caught ${withArticle(b.fish.name)}!${perfect ? "\nA perfect catch!" : ""}`,
       );
       this.info.setText("Press to go back to the bank.");
       return this.rest();
@@ -632,7 +633,7 @@ export class FishingScene extends Phaser.Scene {
     const lines = [
       r.fish.rarity === "legend"
         ? `A legend! You caught ${r.fish.name}! ${r.length} cm.`
-        : `You caught a ${r.fish.name}! ${r.length} cm.`,
+        : `You caught ${withArticle(r.fish.name)}! ${r.length} cm.`,
       r.quality === "normal" ? "" : `${QUALITY_LABEL[r.quality]} quality.`,
       r.perfect ? "A perfect catch!" : "",
       r.first ? "First catch!" : r.record ? "New record!" : "",

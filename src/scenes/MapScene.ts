@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { headTop } from "../core/portrait";
-import { currentGoal, openGoals, type GoalView } from "../core/goals";
+import { currentGoal, openGoals, type GoalView, HALL_WAY } from "../core/goals";
 import type { GameState } from "../core/save";
 import {
   areaOf,
@@ -163,7 +163,8 @@ export class MapScene extends Phaser.Scene {
     const first = here.find((o) => o.id === this.current?.id) ?? here[0];
     if (!first) return "";
     const more = here.length - 1;
-    return `${first.line}${more > 0 ? `\n(and ${more} more in the journal)` : ""}`;
+    const way = first.spot ? `\n${first.spot}. ${HALL_WAY}` : "";
+    return `${first.line}${way}${more > 0 ? `\n(and ${more} more in the journal)` : ""}`;
   }
 
   /** The farmer's face on a pin above the area he stands in. */

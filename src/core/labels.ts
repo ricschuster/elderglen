@@ -166,7 +166,8 @@ export const COUNTER_LINES: Record<string, string> = {
   "counter-inn": "The inn's counter. Nobody is at it just now.",
   "counter-library": "The library desk. Nobody is at it just now.",
   "counter-hatter": "The hatter's counter. Nobody is at it just now.",
-  "counter-outpost": "The post counter. Nobody is at it just now.",
+  "counter-outpost":
+    "The post counter, for letters and parcels. Goods for the hall go to the hall itself: over the stone bridge by the smithy, then north.",
 };
 
 /** The line a stand-in counter or board says, if the kind has one. */

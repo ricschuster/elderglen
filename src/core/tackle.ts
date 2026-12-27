@@ -1,3 +1,4 @@
+import { withArticle } from "./itemwords";
 import tackleData from "../content/tackle.json";
 import type { Inventory } from "./inventory";
 import type { RodDef } from "./fishing";
@@ -294,5 +295,5 @@ export function giveTreasure(
 export function treasureText(t: Treasure): string {
   return t.kind === "purse"
     ? `The hook also brought up a coin purse with ${t.gold}g.`
-    : `The hook also brought up a ${t.item.name}.`;
+    : `The hook also brought up ${withArticle(t.item.name)}.`;
 }

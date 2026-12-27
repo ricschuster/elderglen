@@ -1,3 +1,4 @@
+import { withArticle } from "../core/itemwords";
 import Phaser from "phaser";
 import { clockText } from "../core/clock";
 import { minutesLeft, ready } from "../core/furnace";
@@ -71,8 +72,8 @@ export class FurnaceScene extends Phaser.Scene {
       job === undefined
         ? "The furnace is empty."
         : ready(g)
-          ? `A ${itemById(job.bar)?.name.toLowerCase()} is ready.`
-          : `Smelting a ${itemById(job.bar)?.name.toLowerCase()}: ${span(left ?? 0)} left (it is ${clockText(g.day.clock.minutes)}).`,
+          ? `Ready: ${withArticle(itemById(job.bar)?.name.toLowerCase() ?? "bar")}.`
+          : `Smelting ${withArticle(itemById(job.bar)?.name.toLowerCase() ?? "bar")}: ${span(left ?? 0)} left (it is ${clockText(g.day.clock.minutes)}).`,
     );
     const rows: Row[] = [];
     if (job)
@@ -90,7 +91,7 @@ export class FurnaceScene extends Phaser.Scene {
               this.say(
                 why
                   ? reasonText(why)
-                  : `You take a ${itemById(bar ?? "")?.name.toLowerCase()}.`,
+                  : `You take ${withArticle(itemById(bar ?? "")?.name.toLowerCase() ?? "bar")}.`,
               );
             },
           },

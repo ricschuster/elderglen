@@ -1,3 +1,4 @@
+import { withArticle } from "./itemwords";
 import letterData from "../content/letters.json";
 import {
   BUILDINGS,
@@ -251,7 +252,7 @@ const houseOf = (s: SpeciesInfo): string =>
 
 function animalText(item: string): string {
   const from = animalsOf(item).map(
-    (s) => `a ${s.name.toLowerCase()} in a ${houseOf(s)}`,
+    (s) => `${withArticle(s.name.toLowerCase())} in a ${houseOf(s)}`,
   );
   return `It comes from ${listWords(from, "or")}. Tilda the carpenter builds those, and Dilly at the Forest farmstead sells the young animals.`;
 }
@@ -576,7 +577,7 @@ export function prospect(g: GameState, id: string, n = 1): Prospect {
     const s = animals[animals.length - 1]!;
     return {
       state: "work",
-      todo: `get a ${s.name.toLowerCase()}`,
+      todo: `get ${withArticle(s.name.toLowerCase())}`,
       place: "forest",
     };
   }

@@ -21,3 +21,7 @@ export function itemWords(id: string): string {
     ? who[0] + name.slice(who[0].length).toLowerCase()
     : name.toLowerCase();
 }
+
+/** "a copper bar", "an iron bar": the name as it is given, with its article. */
+export const withArticle = (name: string): string =>
+  `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;

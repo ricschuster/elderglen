@@ -449,7 +449,7 @@ export function startRoute(
 }
 
 /** The farmer is where the route ended: face the target and act on it. */
-export function arrive(farm: FarmScene): void {
+export function arrive(farm: FarmScene, walked = false): void {
   const act = farm.tapAct;
   const uses = farm.tapActUses;
   farm.tapAct = undefined;
@@ -477,6 +477,9 @@ export function arrive(farm: FarmScene): void {
     farm.facing = facingFrom({ x: dx, y: dy }, farm.facing);
   if (dx === 0 && dy === 0) return void farm.action();
   if (uses) return farm.use();
+  // A tap from afar only walks up to a machine: the prompt then says what the next tap does. Without it a look at a
+  // jar took it off the ground (note 148).
+  if (walked && farm.liftsAt(act)) return;
   actOn(farm, act);
 }
 
@@ -497,7 +500,7 @@ export function tapVector(farm: FarmScene, dt: number): Vec {
   if (dist <= (fast ? 2 : Math.max(2, reach))) {
     farm.tapPath.shift();
     farm.tapStuckMs = 0;
-    if (farm.tapPath.length === 0) arrive(farm);
+    if (farm.tapPath.length === 0) arrive(farm, true);
     else if (fast) return tapVector(farm, dt);
     return { x: 0, y: 0 };
   }

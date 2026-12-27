@@ -263,6 +263,21 @@ would play on, nothing above 3, knew what to do after 7 commands, right about th
 
 Checks: `scripts/playtest/weapon.mjs`, `tests/equipment.test.ts`, `tests/actions.test.ts`.
 
+**Player 8** (touch, a farm the simulation played for two months, fall 4 and 5, 108 commands): frustration 3.5 of 5, one thing
+rated 4 to 5. **Not a pass.** The hall was not found in 60 commands.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| "Take apple to the hall", but "Where: Hearthwell"; the Map shows the village as one spot; Cuthbert the hall's steward stands in the Outpost, far from the hall | 4 to 5 | Every goal that ends in the hall says where it stands and the way there, in the Journal and on the Map; both signposts and the Outpost's counter say it too |
+| "The post counter. Nobody is at it just now", with Cuthbert behind it | 3 | A line about the counter, and the way to the hall |
+| "2 things waiting in the coop", and the coop looks empty: the hens were out, their eggs drawn on the hens | 3 | Goods lie on the feeding bench; its prompt is "See what they left"; the report names the bench |
+| A tap on a jar from afar took it off the ground | 3 | A far tap walks up to a machine, the prompt says what the next tap does |
+| "A iron bar" | 1 | The right article, in nine screens |
+| Almost no energy at 7:00 | 2 | The test's own save (an evening one); made full |
+| Cuthbert's "do come tomorrow" reads as closed for business; the cave choice as the first screen; labels and the birthday line | 1 to 2 | Open |
+
+Checks: `scripts/playtest/way.mjs`, `tests/help.test.ts`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight
@@ -276,7 +291,7 @@ sold. A farm from before gets it once, on its spot or in the furniture stash. Ru
 Serve this worktree (`node node_modules/vite/bin/vite.js --port 5213 --strictPort`), then in the background
 `BASE_URL=http://localhost:5213/ node scripts/playtest/fresh.mjs serve <name>` (`TOUCH=1` for touch, `SAVE=<file>` for a
 later save: a farm the simulation played, waiting behind Continue, made with
-`SIM_SAVE=<file> SIM_SAVE_DAY=29 npm run sim:finish -- newcomer 1 30`; set its `minutes` to 420. The dev stages, `STAGE=<id>`, only jump
+`SIM_SAVE=<file> SIM_SAVE_DAY=29 npm run sim:finish -- newcomer 1 30`; set its `minutes` to 420 and its `energy` to 270. The dev stages, `STAGE=<id>`, only jump
 the date: they still ask for the first parsnips, so they do not serve here). The agent gets a brief with these points: it is a newcomer who has never played a farming game; it ignores all
 project context and says so if it could not; it reads no file of the repository and runs only `fresh.mjs <name> <input>..` and
 Read on the picture that prints; it plays 4 or 5 days in about 130 commands like a person, not a tester. It reports first

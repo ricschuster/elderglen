@@ -45,5 +45,10 @@ export function signpostText(
     const names = ways.get(side);
     return names ? [`${side}: ${names.join(", ")}.`] : [];
   });
+  // The hall is out of sight of both posts, over another bridge (note 148).
+  if (map.exits.some((e) => e.id === "hall"))
+    lines.push(
+      "Village hall: over the stone bridge by the smithy, then north.",
+    );
   return lines.length > 0 ? lines.join("  ") : "The paint has worn away.";
 }

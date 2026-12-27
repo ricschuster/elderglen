@@ -172,7 +172,7 @@ export function goalView(
     const mark = o.id === shown ? "   (on screen)" : "";
     out.push(title(`${o.title}${mark}`, o.id, isOpen, selected));
     if (!isOpen) continue;
-    const area = VALLEY_AREAS.find((a) => a.id === o.where)?.name;
+    const area = o.spot ?? VALLEY_AREAS.find((a) => a.id === o.where)?.name;
     if (o.warning) out.push({ text: `       ${o.warning}` });
     if (area) out.push({ text: `       Where: ${area}` });
     for (const h of o.how) out.push({ text: `       ${h}` });
