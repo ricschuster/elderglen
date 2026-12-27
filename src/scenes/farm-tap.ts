@@ -1,3 +1,4 @@
+import { lotAt } from "./art-village";
 import { talksAcross } from "../core/counters";
 import { barnBlocks, coopBlocks } from "../core/animals";
 import { deckGroundY } from "../core/decklift";
@@ -21,6 +22,7 @@ import {
   type TapPlan,
 } from "../core/pathing";
 import { rodById } from "../core/fishing";
+import { isFarmMap } from "../core/farmtypes";
 import { isWalkThrough } from "../core/doorstep";
 import { tapPick, tapUse } from "../core/tapuse";
 import { isTapperItem } from "../core/tapper";
@@ -83,7 +85,20 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   const tag = farm.labelTags.find(
     (t) => t.o.visible && t.o.alpha > 0.6 && t.o.getBounds().contains(w.x, w.y),
   );
-  if (tag) {
+  const inTag =
+    tag &&
+    tile.x >= tag.rect.x &&
+    tile.x < tag.rect.x + tag.rect.w &&
+    tile.y >= tag.rect.y &&
+    tile.y < tag.rect.y + tag.rect.h;
+  // The furnace's name hung over the house door: a door or counter right under the finger wins from a neighbour's name.
+  // A door or a board stands two tiles tall.
+  const place = (x: number, y: number) =>
+    farm.map.exitAt(x, y) ?? farm.map.serviceAt(x, y);
+  const under =
+    place(tile.x, tile.y) ??
+    (farm.walkBlocked(tile.x, tile.y) ? place(tile.x, tile.y + 1) : undefined);
+  if (tag && (inTag || !under)) {
     // The nearest tile of the place, so an exit at the map's edge is walked out of.
     const near = (v: number, from: number, size: number) =>
       Math.max(from, Math.min(from + size - 1, v));
@@ -103,8 +118,8 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   // A person is taller than their tile and has a name over them: both mean the person (note 148).
   const person = personAtPoint(farm, w.x, w.y);
   // A name may hang over the way down or a door behind them: the place under the finger wins from a mere name.
-  const place = farm.map.exitAt(tile.x, tile.y) || counter(tile.x, tile.y);
-  if (person && !(place && !onFigure(farm, person.id, w.x, w.y))) {
+  const onPlace = farm.map.exitAt(tile.x, tile.y) || counter(tile.x, tile.y);
+  if (person && !(onPlace && !onFigure(farm, person.id, w.x, w.y))) {
     // A keeper who has had their talk today, and is offered nothing, is there to sell (player 30).
     const desk = saidAll(farm, person.id) && deskOf(farm, person);
     if (desk) return desk;
@@ -112,7 +127,9 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
     return { x: person.x, y: person.y };
   }
   // A long counter is a counter to its very end: beside its two middle tiles a tap led round behind it (player 29).
-  if (!counter(tile.x, tile.y) && farm.walkBlocked(tile.x, tile.y))
+  // Not beside a door: the board by the store took every tap on the door (note 148).
+  const byDoor = [-1, 0, 1].some((dx) => farm.map.exitAt(tile.x + dx, tile.y));
+  if (!byDoor && !counter(tile.x, tile.y) && farm.walkBlocked(tile.x, tile.y))
     for (const way of [-1, 1])
       for (let n = 1; n <= COUNTER; n++) {
         const at = { x: tile.x + n * way, y: tile.y };
@@ -154,7 +171,30 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
       if (!farm.walkBlocked(tile.x, at.y)) break;
       if (farm.map.exitAt(at.x, at.y)) return at;
     }
-  return wayOutNear(farm, tile) ?? tile;
+  return wayOutNear(farm, tile) ?? shopFront(farm, tile) ?? tile;
+}
+
+/** How far above its door a building's front reaches; higher up is roof. */
+const FRONT = 3;
+
+/**
+ * The door of the building whose front was tapped: window, wall or counter painted on it. A tap there only walked up to
+ * the wall and said nothing (note 148, player m1). At home the farmer often works beside the walls, so not there.
+ */
+function shopFront(farm: FarmScene, tile: Vec): Vec | undefined {
+  if (!farm.openAir || isFarmMap(farm.mapId)) return undefined;
+  const lot = lotAt(farm.mapId, tile.x, tile.y);
+  if (!lot || !farm.walkBlocked(tile.x, tile.y)) return undefined;
+  const door = farm.map.exits.find(
+    (e) =>
+      e.x >= lot.x &&
+      e.x < lot.x + lot.w &&
+      e.y >= lot.y &&
+      e.y < lot.y + lot.h &&
+      tile.y <= e.y &&
+      e.y - tile.y <= FRONT,
+  );
+  return door && { x: door.x, y: door.y };
 }
 
 /** The person the last tap was on, for two who share a tile. */
@@ -467,8 +507,13 @@ export function initTapInput(farm: FarmScene): void {
     const fit = hand
       ? "other"
       : tapUse(farm.state, farm.map, held, tap.x, tap.y, farm.mapId);
+    // The letterbox stands on a tile one can walk over: a tap on it is still for the letters, not a walk.
+    const stand =
+      !!farm.map.serviceAt(tap.x, tap.y) && !farm.walkBlocked(tap.x, tap.y);
     const thing =
-      hand || (tapObject(farm, tap.x, tap.y) && farm.walkBlocked(tap.x, tap.y));
+      hand ||
+      stand ||
+      (tapObject(farm, tap.x, tap.y) && farm.walkBlocked(tap.x, tap.y));
     const exit = !!farm.map.exitAt(tap.x, tap.y);
     // A tapper goes on a tree, whose tile is blocked (note 92).
     const tapper = held.kind === "item" && isTapperItem(held.id);
@@ -571,7 +616,7 @@ export function initTapInput(farm: FarmScene): void {
       return;
     }
     let plan = planAt(farm, tap);
-    if (hand && !farm.walkBlocked(tap.x, tap.y)) {
+    if (stand || (hand && !farm.walkBlocked(tap.x, tap.y))) {
       // Walk beside an open tile, then pick by hand (not use the held item).
       const beside = planUse(
         {
@@ -582,7 +627,7 @@ export function initTapInput(farm: FarmScene): void {
         here,
         tap,
       );
-      plan = beside && { ...beside, use: false };
+      plan = beside ? { ...beside, use: false } : stand ? plan : undefined;
     }
     if (!plan && fresh) {
       // No way there: go as near as one can, and with the rod to the water's edge (note 148).

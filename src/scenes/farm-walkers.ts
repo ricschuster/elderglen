@@ -210,7 +210,7 @@ export function syncVillagers(
         .setOrigin(0.5, PLAYER_ORIGIN_Y);
       const tag = farm.add
         .text(0, 0, v.name, {
-          ...TEXT.small,
+          ...TEXT.world,
           color: "#ffffff",
           backgroundColor: "#000000aa",
           padding: { x: 2, y: 1 },

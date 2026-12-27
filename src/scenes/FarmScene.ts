@@ -5069,7 +5069,8 @@ export class FarmScene extends Phaser.Scene {
       const at =
         nearEdges && edge
           ? edgeTagAnchor(rect, TAG_H / ts)
-          : { x: e.x + e.w / 2, y: e.y };
+          : // Over the top of a street door, which is two tiles tall, and clear of the name of what hangs beside it.
+            { x: e.x + e.w / 2, y: nearAll ? e.y - 1 : e.y };
       tags.push({
         x: at.x * ts,
         y: at.y * ts,
@@ -5143,12 +5144,12 @@ export class FarmScene extends Phaser.Scene {
       );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
-          ...TEXT.small,
+          ...TEXT.world,
           // Ink on vellum (the kit's tooltip face) so it reads on any ground.
           // A hall room that is not open yet stands back behind the ones that are (note 148).
           color: group.every((g) => g.shut) ? "#5e5244" : INK.ink,
           backgroundColor: group.every((g) => g.shut) ? "#a89c86" : "#d9caad",
-          padding: { x: 4, y: 2 },
+          padding: { x: 2, y: 1 },
         })
         .setOrigin(0.5, 1)
         // Over the dusk wash: a sign has to be readable in a dark hall and on an evening road too.

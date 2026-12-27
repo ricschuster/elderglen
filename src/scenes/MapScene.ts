@@ -28,6 +28,8 @@ const MAP_X = 48;
 const MAP_Y = 56;
 const S = 2;
 const SIDE_X = 720;
+/** The lowest the button under the words may stand: above the farmer's own line. */
+const LEAD_LOW = 366;
 const SIDE_W = 188;
 /** Vellum, behind the lettering so it reads over the drawing. */
 const HALO = "#f8dcac";
@@ -162,13 +164,16 @@ export class MapScene extends Phaser.Scene {
   }
 
   /** What to do at a place: its most pressing goals, the current one first. */
-  private goalsAt(id: string): string {
+  /** What there is to do at a place, the fullest words first and shorter ones for when they do not fit. */
+  private goalsAt(id: string): string[] {
     const here = this.goals.filter((o) => o.where === id);
     const first = here.find((o) => o.id === this.current?.id) ?? here[0];
-    if (!first) return "";
+    if (!first) return [];
     const more = here.length - 1;
     const way = first.spot ? `\n${first.spot}. ${HALL_WAY}` : "";
-    return `${first.line}${way}${more > 0 ? `\n(and ${more} more in the journal)` : ""}`;
+    const line = `Goal: ${first.line}`;
+    const rest = more > 0 ? `\n(and ${more} more in the journal)` : "";
+    return [line + way + rest, line + rest, line];
   }
 
   /** The farmer's face on a pin above the area he stands in. */
@@ -292,24 +297,31 @@ export class MapScene extends Phaser.Scene {
     this.noteText
       .setText(this.sights[id] === "faint" ? "No way there yet." : "")
       .setY(this.lineText.y + this.lineText.height + 16);
-    const goal = this.goalsAt(id);
-    this.goalText
-      .setText(goal && `Goal: ${goal}`)
-      .setY(
-        this.noteText.y + (this.noteText.text ? this.noteText.height + 12 : 0),
-      );
     const farm = this.scene.get("farm") as FarmScene;
     const led = farm.pinned === id;
     this.lead.setLabel(led ? "Stop leading" : "Lead me there");
     this.lead.setVisible(this.canLead(id));
     if (led)
       this.noteText.setText("The box under the clock leads you there today.");
-    this.goalText.setY(
-      this.noteText.y + (this.noteText.text ? this.noteText.height + 12 : 0),
-    );
+    this.goalText
+      .setText("")
+      .setY(
+        this.noteText.y + (this.noteText.text ? this.noteText.height + 12 : 0),
+      );
+    // The words used to run on behind the button (player m1).
+    for (const words of this.goalsAt(id))
+      if (
+        this.goalText.setText(words).y + this.goalText.height + 12 <=
+        LEAD_LOW
+      )
+        break;
     this.lead.move(
       SIDE_X,
-      Phaser.Math.Clamp(this.goalText.y + this.goalText.height + 12, 300, 366),
+      Phaser.Math.Clamp(
+        this.goalText.y + this.goalText.height + 12,
+        300,
+        LEAD_LOW,
+      ),
     );
     // A broken gold ring round the chosen mark.
     const { x, y } = at(a);

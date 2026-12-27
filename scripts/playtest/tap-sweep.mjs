@@ -4,13 +4,14 @@
 //   uneven  a thing answers alike wherever it is tapped              error   no page error
 // Then, on each open map: the way to each place, read every few steps along the walk, never turns back or falls silent, and
 // the current goal reads as it does at home. Last: no open goal is cut off in its box.
-//   SAVE_FILE=<save> [MAPS=farm,hearthwell] BASE_URL=http://localhost:5173/ node scripts/playtest/tap-sweep.mjs
+//   SAVE_FILE=<save> [MAPS=farm,hearthwell] [THINGS=mailbox] BASE_URL=http://localhost:5173/ node scripts/playtest/tap-sweep.mjs
 import fs from "node:fs";
 import { clickText, GAME_URL, launch, log, OUT, sleepMs } from "./lib.mjs";
 
 const file = process.env.SAVE_FILE;
 if (!file) throw new Error("set SAVE_FILE to a save written by sim:finish");
 const only = process.env.MAPS?.split(",");
+const things = process.env.THINGS && new RegExp(process.env.THINGS);
 const { b, p, errs } = await launch({
   fresh: true,
   profile: "touch",
@@ -89,18 +90,29 @@ const install = () => {
     const f = F();
     const tag = (text) => f.labelTags.find((t) => t.o.text === text);
     return [
-      ...f.map.services.map((s) => ({
-        what: `${s.kind} ${s.id}`,
-        type: "service",
-        x: s.x,
-        y: s.y,
-      })),
-      ...f.map.exits.map((e) => ({
-        what: `exit ${e.id}`,
-        type: "exit",
-        x: e.x + Math.floor(e.w / 2),
-        y: e.y + Math.floor(e.h / 2),
-      })),
+      // The cave's boxes and dehydrator are there only when they were chosen or bought.
+      ...f.map.services
+        .filter((s) => !/mushroom-box|cave-dehydrator/.test(s.kind))
+        .map((s) => ({
+          what: `${s.kind} ${s.id}`,
+          type: "service",
+          x: s.x,
+          y: s.y,
+        })),
+      ...f.map.exits
+        .filter((e) => !/^(barn|coop)$/.test(e.id))
+        .map((e) => ({
+          what: `exit ${e.id}`,
+          type: "exit",
+          street:
+            f.openAir &&
+            !f.mapId.startsWith("farm") &&
+            f.walkBlocked(e.x, e.y) &&
+            !f.map.serviceAt(e.x + 2, e.y) &&
+            !f.map.serviceAt(e.x - 2, e.y),
+          x: e.x + Math.floor(e.w / 2),
+          y: e.y + Math.floor(e.h / 2),
+        })),
       ...f.villagers.map((v) => ({
         what: `person ${v.id}`,
         type: "person",
@@ -109,6 +121,13 @@ const install = () => {
         y: v.y,
       })),
     ].map((t) => ({ ...t, tag: !!tag(t.what) }));
+  };
+  /** Where a person is drawn now, in tiles. */
+  S.person = (id) => {
+    const s = F().villagerSprites.get(id);
+    if (!s || !F().villagers.some((v) => v.id === id)) return undefined;
+    const b = s.box.getBounds();
+    return { x: b.centerX / T - 0.5, y: b.bottom / T - 1 };
   };
   S.hold = (id) => {
     const f = F();
@@ -156,6 +175,8 @@ const install = () => {
     S.stand(x, y);
     S.run(20);
   };
+  /** Whether the finger comes down on open ground, where a tap is a walk. */
+  S.ground = (x, y) => !F().walkBlocked(Math.floor(x / T), Math.floor(y / T));
   S.look = () => {
     const f = F();
     return {
@@ -166,6 +187,7 @@ const install = () => {
       news: (f.news?.lines ?? []).map((l) => l.text).join(" | "),
       walking: f.tapPath.length > 0,
       me: S.me(),
+      prompt: f.actionPrompt() ?? "",
     };
   };
 };
@@ -198,6 +220,14 @@ const reload = async () => {
   });
   await sweep("close");
 };
+const goalsNow = () =>
+  p.evaluate(async () => {
+    const { openGoals } = await import("/src/core/goals.ts");
+    return openGoals(window.__game.registry.get("state")).map(
+      (o) => `${o.id}: ${o.line}`,
+    );
+  });
+
 const go = async (map, entry = "door") => {
   await page(
     (map, entry) => {
@@ -220,11 +250,16 @@ const go = async (map, entry = "door") => {
 
 const KEEP = /^tool:|rod$|pole$|ring$|switch$|sword$|blade$|boots$/;
 /** One tap, and what came of it in at most eight seconds of the game. */
-const tapAt = async (map, stand, point, hold) => {
+const tapAt = async (map, stand, t, dy, hold, dx) => {
   await sweep("reset", stand.x, stand.y, hold);
+  // People walk on while the farmer is set down: where they are now.
+  const now = t.type === "person" ? await sweep("person", t.id) : t;
+  if (!now) return { kind: "gone", lost: [], me: stand };
+  const point = { x: (now.x + 0.5 + dx) * 16, y: (now.y + dy) * 16 };
   const at = await sweep("screen", point.x, point.y);
   if (!at) return undefined;
   const before = await sweep("pack");
+  const ground = await sweep("ground", point.x, point.y);
   await p.touchscreen.tap(at.x, at.y);
   let o;
   for (let i = 0; i < 16; i++) {
@@ -244,7 +279,12 @@ const tapAt = async (map, stand, point, hold) => {
         ? `opens ${o.open.join("+")}`
         : o.said || o.news
           ? "says"
-          : "nothing";
+          : o.prompt
+            ? "asks"
+            : ground
+              ? "walks"
+              : "nothing";
+  if (things) log(JSON.stringify({ stand, point, ground, kind, ...o }));
   return { kind, lost, said: o.said || o.news, me: o.me };
 };
 
@@ -253,6 +293,7 @@ const tapped = { n: 0 };
 const sweepMap = async (map) => {
   const reach = await sweep("reach");
   for (const t of await sweep("things")) {
+    if (things && !things.test(t.what)) continue;
     // A few steps off, in the open: first below the thing, as one comes to it.
     const stands = reach
       .map((r) => ({
@@ -271,20 +312,29 @@ const sweepMap = async (map) => {
       ["foot", 0.5],
       ["upper", -0.4],
       ...(t.type === "person" ? [["name", -1.5]] : []),
+      // A street door: the front of its house beside it means the door too.
+      ...(t.street
+        ? [
+            ["left", 0.5, -2],
+            ["right", 0.5, 2],
+          ]
+        : []),
     ];
     const hands = t.type === "person" ? [undefined, "hazel-rod"] : [undefined];
     const out = [];
+    let again = false;
     for (const hold of hands)
-      for (const [name, dy] of points) {
+      for (const [name, dy, dx = 0] of points) {
         let o;
         for (const s of stands.slice(0, 3)) {
-          o = await tapAt(
-            map,
-            s,
-            { x: (t.x + 0.5) * 16, y: (t.y + dy) * 16 },
-            hold,
-          );
+          o = await tapAt(map, s, t, dy, hold, dx);
           if (o) break;
+        }
+        // The view may have stayed where the last tap led: come to the map anew, once for each thing.
+        if (!o && !again) {
+          again = true;
+          await go(map);
+          o = await tapAt(map, stands[0], t, dy, hold, dx);
         }
         const where = `${map} ${t.what} (${name}${hold ? `, ${hold} in hand` : ""})`;
         if (!o) {
@@ -294,12 +344,16 @@ const sweepMap = async (map) => {
         tapped.n++;
         out.push({ name, hold, ...o });
         if (o.lost.length) flag("lost", where, o.lost.join(", "));
-        if (o.kind === "nothing")
+        if (o.kind === "nothing" || (o.kind === "walks" && name === "foot"))
           flag("silent", where, `at ${o.me.x},${o.me.y}`);
         if (o.kind === "leaves") await go(map);
       }
     const kinds = [
-      ...new Set(out.filter((o) => o.kind !== "nothing").map((o) => o.kind)),
+      ...new Set(
+        out
+          .filter((o) => !/nothing|walks|asks|gone/.test(o.kind))
+          .map((o) => o.kind),
+      ),
     ];
     // The first word with a person is talk, and only then do they sell: that is meant.
     if (kinds.length > 1 && t.type !== "person")
@@ -372,18 +426,9 @@ const sweepWays = async (map) => {
   for (const what of bad) flag("way", map, what);
 };
 
-const goalsNow = () =>
-  p.evaluate(async () => {
-    const { openGoals } = await import("/src/core/goals.ts");
-    return openGoals(window.__game.registry.get("state")).map(
-      (o) => `${o.id}: ${o.line}`,
-    );
-  });
-
 const started = Date.now();
 try {
   await reload();
-  const home = await goalsNow();
   const queue = [await page(() => window.__game.scene.getScene("farm").mapId)];
   if (queue[0] !== "farm") queue.unshift("farm");
   for (let i = 0; i < queue.length; i++) {
@@ -392,6 +437,8 @@ try {
     seen.add(map);
     if (/^mine-\d|^maze|festival/.test(map)) continue;
     try {
+      // Against the map before: what is tapped on the way changes the goals too.
+      const home = await goalsNow();
       await go(map);
       const at = await sweep("look");
       if (at.map !== map) {
