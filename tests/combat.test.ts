@@ -18,6 +18,7 @@ import {
   maxHealth,
   recoveryFee,
   swingTargets,
+  leastStack,
   takeKept,
   takeStarter,
   unarmed,
@@ -210,6 +211,7 @@ describe("weapons", () => {
     g.inventory.add("moss");
     for (let i = 0; g.inventory.room("hazel-switch") > 0; i++)
       g.inventory.add("copper-bar", 999);
+    expect(leastStack(g)).toEqual({ id: "moss", count: 1 });
     expect(takeStarter(g, "hazel-switch")).toBeUndefined();
     expect(g.inventory.count("hazel-switch")).toBe(1);
     expect(g.combat.kept).toEqual([{ id: "moss", count: 1 }]);

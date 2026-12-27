@@ -897,6 +897,8 @@ export class FarmScene extends Phaser.Scene {
 
   /** The frame that last opened a screen over the farm. The farm pauses a frame later. */
   private openedFrame = -1;
+  /** What a shop opened just now says first, taken by its screen. */
+  shopWord = "";
 
   init(data: Partial<SceneData>): void {
     this.reloading = false;
@@ -1829,6 +1831,7 @@ export class FarmScene extends Phaser.Scene {
       )
       .setDepth(depth);
     this.hat.setDepth(depth);
+    this.fadeLayer.under(depth);
     this.playerShadow?.place(
       this.pos.x,
       this.pos.y - lift,
@@ -4542,8 +4545,19 @@ export class FarmScene extends Phaser.Scene {
         const server =
           counter && keeperBehind(this.villagers, front, this.facing);
         this.applyAction(intent, front);
-        if (server && this.openedFrame === this.game.loop.frame)
+        if (server && this.openedFrame === this.game.loop.frame) {
           setFlag(this.state, servedBy(server.id));
+          // A present held out over the counter only opened the shop, with no word on how to give it (player m14).
+          this.shopWord =
+            held.kind === "item" &&
+            giftable(held.id) &&
+            !this.state.friendship.giftLimit(
+              server.id,
+              this.state.day.clock.day,
+            )
+              ? `${shownNameOf(server.id) ?? "The keeper"} is serving. For a present, step round behind the counter, or meet them after work.`
+              : "";
+        }
         if ((this.state.flags?.length ?? 0) > flags) this.wakeWaiting();
       },
     );

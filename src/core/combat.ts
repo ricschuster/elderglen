@@ -377,13 +377,19 @@ export function takeStarter(g: GameState, id: string): string | undefined {
   return undefined;
 }
 
+/** The stack worth least of what a player can spare: no tools, weapons, seeds or things the hall asks for. */
+export function leastStack(g: GameState): Lost | undefined {
+  return g.inventory
+    .save()
+    .flatMap((s) =>
+      s && !isSafeFromDefeat(s.id) ? [{ id: s.id, count: s.count }] : [],
+    )
+    .sort((a, b) => recoveryFee(a) - recoveryFee(b))[0];
+}
+
 /** Hand the trainer the stack worth least, to keep for nothing. False when the pack holds only what is never left. */
 function leaveCheapest(g: GameState): boolean {
-  const [least] = g.inventory
-    .save()
-    .filter((s) => s !== null && !isSafeFromDefeat(s.id))
-    .map((s) => ({ id: s!.id, count: s!.count }))
-    .sort((a, b) => recoveryFee(a) - recoveryFee(b));
+  const least = leastStack(g);
   if (!least || !g.inventory.remove(least.id, least.count)) return false;
   g.combat.kept.push(least);
   return true;

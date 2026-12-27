@@ -110,8 +110,13 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
     };
   }
   const counter = (x: number, y: number) => farm.map.serviceAt(x, y);
+  // Behind the counter, beside its keeper, the prompt says "Talk to": there a tap means the person (player m14).
+  const beside = (v: Vec) => Math.abs(v.x - me.x) + Math.abs(v.y - me.y) <= 1;
   for (const dy of [0, 1])
-    if (presentAt(farm.villagers, tile.x, tile.y + dy))
+    if (
+      presentAt(farm.villagers, tile.x, tile.y + dy) &&
+      !beside({ x: tile.x, y: tile.y + dy })
+    )
       for (const down of [1, 2])
         for (const dx of [0, -1, 1]) {
           const at = { x: tile.x + dx, y: tile.y + dy + down };

@@ -7,6 +7,7 @@ import {
   minutesLeft,
   nextBarIn,
 } from "../core/furnace";
+import { leastStack, recoveryFee } from "../core/combat";
 import { itemById } from "../core/items";
 import { BARS, COAL, coalFor, orePerBatch } from "../core/ore";
 import { reasonText } from "../core/tools";
@@ -96,7 +97,9 @@ export class FurnaceScene extends Phaser.Scene {
             done > 0 ? `Ready: ${barWords(job.bar, done)}.` : "",
             // Said before Take is pressed: a player closed the screen on the refusal and never knew (note 148).
             done > 0 && g.inventory.room(job.bar) < done
-              ? reasonText("backpack full")
+              ? this.spare()
+                ? "Your backpack is full: the last row makes room."
+                : reasonText("backpack full")
               : "",
             next === undefined
               ? ""
@@ -175,7 +178,41 @@ export class FurnaceScene extends Phaser.Scene {
           },
         ],
       });
+    // A player threw a thing away for want of a slot (note 148, player m15). Last, so no row moves under the finger.
+    const least = this.spare();
+    if (done > 0 && g.inventory.room(job!.bar) < done && least) {
+      const what = `${least.count} ${itemById(least.id)?.name ?? least.id}`;
+      rows.push({
+        label: `Make room: ${what}`,
+        detail: `Into the shipping bin, for ${recoveryFee(least)}g or more tonight.`,
+        dim: false,
+        buttons: [
+          {
+            text: "Ship",
+            run: () => {
+              const why = dispatch(g, {
+                kind: "ship",
+                id: least.id,
+                n: least.count,
+              });
+              if (why === "sent") return;
+              this.say(
+                why
+                  ? reasonText(why)
+                  : `${what} went into the shipping bin. Now there is room.`,
+              );
+            },
+          },
+        ],
+      });
+    }
     this.menu.setRows(rows);
+  }
+
+  /** What can go into the shipping bin to make room: the stack worth least that sells at all. */
+  private spare() {
+    const least = leastStack(this.state);
+    return least && recoveryFee(least) > 0 ? least : undefined;
   }
 
   private close(): void {

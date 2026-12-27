@@ -175,6 +175,8 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | 11, the hall again (day 60) | 20 (1), 4.5 of 5 | **Nothing: the first mission to pass.** At 2: "fall" beside "Autumn", the smithy not known by its look, the goal box over the Larder's name | Season words: a question for the owner |
 | 12, fish and gift again (day 29) | 34 (6), 4 of 5 | Casting: five casts at 7:10 am with "Nothing is biting", bait spent each time, and a ring that seemed to lie on the bank | No fish are out in the pond before 8: the panel says so before the cast and from what hour they bite; the ring lies on the water; the clock box follows the fishing |
 | 13, weapon, fight and smelt again (day 60) | 49 (6), 4 of 5 | The free weapon was refused for a full backpack, so something had to be thrown away | Maren takes the stack worth least and keeps it, free to take back; the map's button no longer covers the way home |
+| 14, fish and gift again (day 29) | 41 (10), 4 of 5 | Beside the store keeper the hint said "Talk to", yet a tap opened the shop; "bite from 8:00" while the clock stands under the open panel | Beside a keeper a tap means the person, and a shop opened with a present in hand says how to give it; "Wait for the fish" passes the time, up to three hours |
+| 15, weapon, fight and smelt again (day 60) | 53 (8), 4 of 5 | The farmer lost behind see-through trees; a full backpack kept the bar in the furnace and a thing was thrown away | See-through trees are drawn behind the farmer; the furnace offers to ship the stack worth least |
 
 - **#1207 is merged.** Everything since is on `fix/nothing-above-two`, not pushed.
 - **Fresh players under the stricter rule** (nothing rated 3 or more): 17 (touch), 19 and 22 (keys) passed. 27 and 28 played the

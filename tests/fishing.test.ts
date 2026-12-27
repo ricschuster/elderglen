@@ -13,6 +13,7 @@ import {
   catchXp,
   distanceShare,
   emptyWaterLine,
+  nextBites,
   fishAvailable,
   fishById,
   fishLength,
@@ -136,6 +137,8 @@ describe("water with no fish out", () => {
       .find((m) => fishAvailable("farm-pond", at(m)).length > 0)!;
     expect(early).toContain(`They bite from ${clockText(hour)}.`);
     expect(emptyWaterLine("farm-pond", at(hour))).toBeUndefined();
+    expect(nextBites("farm-pond", at(7 * 60 + 10))).toBe(hour);
+    expect(nextBites("farm-pond", at(hour))).toBeUndefined();
   });
 });
 

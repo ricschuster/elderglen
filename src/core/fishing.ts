@@ -219,11 +219,22 @@ export function emptyWaterLine(
   c: Conditions,
 ): string | undefined {
   if (fishAvailable(water, c).length > 0) return undefined;
-  for (let m = (Math.floor(c.minutes / 10) + 1) * 10; m < DAY_END; m += 10)
-    if (fishAvailable(water, { ...c, minutes: m }).length > 0)
-      return `No fish are out here at this hour. They bite from ${clockText(m)}.`;
-  return "No fish bite here any more today. Try another water.";
+  const m = nextBites(water, c);
+  return m === undefined
+    ? "No fish bite here any more today. Try another water."
+    : `No fish are out here at this hour. They bite from ${clockText(m)}.`;
 }
+
+/** The minute today from which fish are out in a water that is empty now, if they come at all. */
+export function nextBites(water: Water, c: Conditions): number | undefined {
+  if (fishAvailable(water, c).length > 0) return undefined;
+  for (let m = (Math.floor(c.minutes / 10) + 1) * 10; m < DAY_END; m += 10)
+    if (fishAvailable(water, { ...c, minutes: m }).length > 0) return m;
+  return undefined;
+}
+
+/** The longest a player may wait at the water for the fish, in game minutes: a morning's start, not half a day. */
+export const WAIT_FOR_FISH = 180;
 
 /** Odds multipliers from lures, among the fish the conditions allow (`tackle.ts`). */
 export interface Odds {

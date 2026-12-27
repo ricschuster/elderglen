@@ -17,6 +17,8 @@ import {
   bite,
   distanceShare,
   emptyWaterLine,
+  nextBites,
+  WAIT_FOR_FISH,
   landFish,
   landing,
   rodById,
@@ -208,6 +210,9 @@ export class FishingScene extends Phaser.Scene {
       wordWrap: { width: SIDE.text },
     });
     this.buttons = [];
+    this.waiter = button(this, x, 340, 200, 44, "Wait for the fish", () =>
+      this.waitForFish(),
+    );
     this.tackleButton(x, 448, "Bait (B)", () => this.cycleBait());
     this.tackleButton(x, 400, "Lure (L)", () => this.addLure());
     this.tackleButton(x + 104, 400, "No lure (X)", () => this.dropLure());
@@ -379,6 +384,7 @@ export class FishingScene extends Phaser.Scene {
       }
     }
     this.rigText.setText(lines.join("\n"));
+    this.waiter.setVisible(this.phase === "aim" && this.toWait() !== undefined);
     // The first is for bait, the others for lures: none for what the rod cannot take.
     this.buttons.forEach((b, i) =>
       b.setVisible(
@@ -389,6 +395,9 @@ export class FishingScene extends Phaser.Scene {
       ),
     );
   }
+
+  /** The way to pass the time, while it is of use. */
+  private waiter!: ReturnType<typeof button>;
 
   private fit(refusal: string | undefined, done: string): void {
     this.info.setText(refusal ?? done);
@@ -454,15 +463,42 @@ export class FishingScene extends Phaser.Scene {
 
   /** Said before the cast costs bait: that nothing swims here now, and from when something does. */
   private emptyWater(): string | undefined {
-    const { ice, pier, guest, kind } = this.cfg;
+    const c = this.conditions();
+    return c && emptyWaterLine(this.cfg.kind ?? "river", c);
+  }
+
+  /** What the fish go by now, where the panel can know it. */
+  private conditions() {
+    const { ice, pier, guest } = this.cfg;
     if (ice || pier || guest) return undefined;
     const g = this.state;
-    return emptyWaterLine(kind ?? "river", {
+    return {
       season: dateOf(g.day.clock.day).season,
       minutes: g.day.clock.minutes,
       raining: isRaining(g.weather),
       ...legendGates(g, this.rod.id),
-    });
+    };
+  }
+
+  /**
+   * The minutes until the fish come, when they do soon. The clock stands while the panel is open, so a player told
+   * "from 8:00" stood there and nothing changed (note 148, player m14). Not with others: their clock runs on.
+   */
+  private toWait(): number | undefined {
+    const c = this.conditions();
+    if (!c || currentSession()) return undefined;
+    const from = nextBites(this.cfg.kind ?? "river", c);
+    const n = from === undefined ? undefined : from - c.minutes;
+    return n !== undefined && n <= WAIT_FOR_FISH ? n : undefined;
+  }
+
+  private waitForFish(): void {
+    const n = this.phase === "aim" ? this.toWait() : undefined;
+    if (n === undefined) return;
+    this.state.day.act(0, n);
+    (this.scene.get("farm") as FarmScene).drawHud();
+    this.showAim();
+    this.info.setText("You wait by the water. Now the fish are out.");
   }
 
   /** Where a cast let go now would land. */
