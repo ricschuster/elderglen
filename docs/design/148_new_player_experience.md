@@ -455,7 +455,7 @@ by the ninth command from the Journal, and finished two bundles in two days. Thr
 | --- | --- | --- |
 | Holding a finger on the fishing panel did nothing: a true fault, the panel took every press on it, so only the keys or a press outside it cast a line | 3 | Presses on the panel count (`cast.mjs`) |
 | "No way there from here" and the farmer stands still while the clock runs | 3 | The farmer goes to the nearest tile that can be reached (`nearestReach`); a tap on the middle of a pond with the rod fishes from its bank |
-| The hall in the evening is deep purple, tags and all; the farm at ten is too dark to find the farmer, the door or the furnace | 3 | Night a step lighter in the same colours, rooms less purple, and a little light round the farmer (`OWN_LIGHT`). Lighter than notes 129 and 131 first ruled; **the owner approved the lighter nights on 2026-12-27** |
+| The hall in the evening is deep purple, tags and all; the farm at ten is too dark to find the farmer, the door or the furnace | 3 | Night a step lighter in the same colours, and rooms less purple. Lighter than notes 129 and 131 first ruled; **the owner approved the lighter nights on 2026-12-27** |
 | The goal box covers the north; one bar at a time in the furnace; long walks | 2 | Open |
 | "7 h 26 min left" on an iron bar; a hen named as the cat | 2 | From the simulated save: it set the job later than its clock, and named the hen |
 
