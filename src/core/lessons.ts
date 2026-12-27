@@ -125,7 +125,7 @@ export function controlLines(d: HelpDevice): string[] {
   const k = (a: string) => keys(d.bindings, a)[0]!;
   return [
     `Move: ${keys(d.bindings, ...MOVE).join(" ")} or the arrows`,
-    `Use the held tool: ${k("use")} or left click`,
+    `Use the held tool: ${k("use")}, Space or left click`,
     `Action: ${k("action")} or right click`,
     `Eat: ${k("eat")}    Turn furniture: ${k("rotate")}`,
     `Tools: ${k("slot1")} to ${k("slot9")}    Next row: ${k("nextRow")} (Shift: back)`,

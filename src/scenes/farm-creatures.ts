@@ -1,3 +1,4 @@
+import { isFarmMap } from "../core/farmtypes";
 import { CreaturePush, boxOverlaps, type Aside } from "../core/creature-block";
 import {
   facingTile,
@@ -68,7 +69,7 @@ function tellStuck(farm: FarmScene, dtMs: number, stuck: boolean): void {
   const { x, y } = facingTile(farm.pos, PLAYER, farm.facing, farm.map.tileSize);
   if (farm.rocks()?.at(x, y))
     farm.message = "A rock is in the way. The pickaxe breaks it.";
-  else if (farm.state.twigs.at(x, y) && farm.tileBlocked(x, y))
+  else if (isFarmMap(farm.mapId) && farm.state.twigs.at(x, y))
     farm.message = "A branch is in the way. The axe clears it.";
 }
 

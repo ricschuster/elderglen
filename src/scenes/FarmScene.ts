@@ -104,6 +104,8 @@ import {
   toolbarSize,
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
+import { keyLabel } from "../core/bindings";
+import { tapUse } from "../core/tapuse";
 import { HALL_ART_MAP } from "../core/hall-art";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
 import { doorStops, exitLanding, isWalkThrough } from "../core/doorstep";
@@ -850,6 +852,10 @@ export class FarmScene extends Phaser.Scene {
   mouseAim = false;
   /** True while the left button is held in the world, for the axe repeat. */
   private mouseHeld = false;
+  /** A row was worked by holding, beds worked one press at a time, and whether this hold was told of its reach. */
+  private rowWorked = false;
+  private singleBeds = 0;
+  private farDragTold = false;
   /** Wheel movement not yet turned into a slot step, so a trackpad is not too fast. */
   private wheelDelta = 0;
   /** Tap-to-move (note 27): the route still to walk, and what to do at the end. */
@@ -2927,7 +2933,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** True when the held thing is the hoe, the watering can or a seed packet. */
-  private heldSoilTool(): boolean {
+  heldSoilTool(): boolean {
     const held = heldAt(this.state, this.selected);
     if (held.kind === "item")
       return !!cropOfSeed(held.id) || held.id === MIXED_SEED;
@@ -2935,19 +2941,54 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /**
-   * Holding the mouse with the hoe, can or seeds drags the work along: each new tile
-   * the cursor reaches is dug, watered or planted at once.
+   * Holding Use or the mouse with the hoe, can or seeds drags the work along: each new tile the farmer walks up to or
+   * the cursor reaches is dug, watered or planted at once, where it needs it. By keys this was only promised by the
+   * controls card (note 148, player m21).
    */
   private dragSoilWork(): void {
-    if (!this.mouseHeld || !this.mouseAim || !this.heldSoilTool()) {
+    const mouse = this.mouseHeld && this.mouseAim;
+    if (
+      !(this.mouseHeld || this.controls.useHeld()) ||
+      !this.heldSoilTool() ||
+      this.controls.profile !== "desktop"
+    ) {
       this.dragTile = undefined;
+      this.farDragTold = false;
       return;
     }
+    const held = heldAt(this.state, this.selected);
+    const needs = (v: Vec): boolean =>
+      tapUse(this.state, this.map, held, v.x, v.y) === "use";
     const t = this.aimTile();
+    if (mouse && !this.farDragTold) {
+      const c = tileAtPointer(this, this.input.activePointer);
+      if ((c.x !== t.x || c.y !== t.y) && needs(c)) {
+        this.farDragTold = true;
+        this.message = "Too far to reach. Walk along the row as you hold.";
+        this.render();
+      }
+    }
     const last = this.dragTile;
     if (last && last.x === t.x && last.y === t.y) return;
     this.dragTile = t;
-    if (last) this.use();
+    if (!last || !needs(t)) return;
+    this.rowWorked = true;
+    learn(this.state, "row");
+    this.use();
+  }
+
+  /** The third bed worked with a press of its own: say that a row can be done in one go. */
+  private rowTip(): void {
+    if (
+      this.rowWorked ||
+      this.controls.profile !== "desktop" ||
+      !this.heldSoilTool() ||
+      ++this.singleBeds !== 3
+    )
+      return;
+    const key = keyLabel(loadDeviceSettings().bindings.use ?? "KeyC");
+    this.message = `Hold ${key} or the mouse button and walk along a row to do it in one go.`;
+    this.render();
   }
 
   /**
@@ -4191,6 +4232,7 @@ export class FarmScene extends Phaser.Scene {
         if (intent.cue === "tool.hoe" && intent.result.ok)
           this.wearOf()?.hoe(aim.x, aim.y, this.time.now);
         this.report(intent.result, true);
+        if (intent.result.ok) this.rowTip();
         // A chop hit shakes the tree (note 119 step 11.7a); a felled one is no longer drawn.
         const held = heldAt(this.state, this.selected);
         if (held.kind === "tool" && held.tool === "axe") {
