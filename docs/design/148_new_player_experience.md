@@ -399,6 +399,17 @@ control, shop and hall on day 1, two goods handed in. One thing cost 3, so it di
 
 Check: `scripts/playtest/hall-way.mjs`, `tests/hall-room-words.test.ts`.
 
+**Player 19** (keys, Woodland farm, 130 commands, days 1 to 4, on 79b66267): frustration 2 of 5, would play on, planted 7 commands after
+control, hall and shop on day 1, a wild leek handed in. **Nothing cost more than 2: passed.** "The trail of little lights to the right
+scroll in the hall worked at once." It had read commit messages, so its use of the drag and the lights is not quite a newcomer's.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Watering by mouse as the view shifts; one blind walk to the river | 2 | Mostly from still pictures |
+| Snagging on posts, a flower box and bridge ends; the walk to the hall is long; tags overlap | 2 | Open |
+| The Female look reads as a boy | 2 | Open |
+| The gilded letter; Lane points at smoke that is not in the picture; Cordelia says "come in" to a player inside; "No" looks chosen in the sleep box | 1 | Open |
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight
