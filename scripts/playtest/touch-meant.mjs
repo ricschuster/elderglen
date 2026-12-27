@@ -107,6 +107,18 @@ try {
     await p.keyboard.press("Escape");
     await sleepMs(500);
   }
+  // The scroll hangs over the floor tile in front of the shelf, and the farmer who stands there hides it.
+  for (const [by, y] of [
+    ["scroll", 5],
+    ["scroll, standing at it", 1],
+  ]) {
+    await bot.walkTo(shelf.x, shelf.y + y);
+    await sleepMs(900);
+    await tap({ x: shelf.x, y: shelf.y + 1 }, `the shelf's ${by}`);
+    await until(open, `the shelf by its ${by}`);
+    await p.keyboard.press("Escape");
+    await sleepMs(500);
+  }
   await go("general-store", 7, 36);
   await bot.walkTo(7, 34);
   const who = await p.evaluate(() => {

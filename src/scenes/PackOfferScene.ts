@@ -39,9 +39,7 @@ export class PackOfferScene extends Phaser.Scene {
       } else note.setText("Not enough money.");
     };
     button(this, 230, 380, 220, 60, "Buy", buy);
-    button(this, 510, 380, 220, 60, "Close", () => this.close(), {
-      danger: true,
-    });
+    button(this, 510, 380, 220, 60, "Close", () => this.close());
     line(484, footWords("Enter: buy   Esc: close"), INK.inkSoft);
     this.input.keyboard?.on("keydown-ENTER", buy);
     this.input.keyboard?.on("keydown-ESC", () => this.close());

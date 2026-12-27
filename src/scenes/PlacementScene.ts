@@ -144,9 +144,7 @@ export class PlacementScene extends Phaser.Scene {
     this.confirmBox = button(this, x, 392, 150, 40, "Confirm", () =>
       this.confirm(),
     );
-    button(this, x, 444, 150, 40, "Cancel", () => this.finish(""), {
-      danger: true,
-    });
+    button(this, x, 444, 150, 40, "Cancel", () => this.finish(""));
 
     // Start where the building stands, or in the middle of the farm.
     const cabin = this.state.cabins?.cabins.find((c) => c.id === this.cabinId);
