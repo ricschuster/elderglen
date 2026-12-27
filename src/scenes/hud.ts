@@ -157,6 +157,12 @@ export class Hud {
   private covered = false;
   /** Touch column: the first slot position shown, and how many fit. */
   private scrollTop = 0;
+  private rowWas = 0;
+  private lastShown: [selected: number, health: boolean, note: string] = [
+    0,
+    false,
+    "",
+  ];
   private visibleCount = 1;
   private lastAt = -1;
   /** Desktop bar slot size in HUD units (note 102): 64, or 44 in a small window. */
@@ -310,7 +316,9 @@ export class Hud {
     const rowX = this.touch ? COL_W_BIG + 8 : left;
     const rowY = this.touch ? BASE_H - 48 : BAR_Y - 46;
     this.rowButton = kitButton(scene, rowX, rowY, ROW_W, 40, "Row 1", () => {});
-    this.rowButton.hit.on("pointerdown", onRow);
+    this.rowButton.hit.on("pointerdown", () => {
+      if (!this.pageDown()) onRow();
+    });
     this.objects.push(...parts(this.rowButton));
 
     // Use and Action are kit buttons, square at the circles' diameter (the touch targets of
@@ -675,6 +683,18 @@ export class Hud {
     return this.usePressed;
   }
 
+  /**
+   * By touch the column is often shorter than a row, and a player never found its last three slots (note 148, player
+   * m20): the first press of Row brings them up, the next one turns to the next row. True when it scrolled.
+   */
+  private pageDown(): boolean {
+    const most = this.touch ? SLOT_COUNT - this.visibleCount : 0;
+    if (most <= 0 || this.scrollTop >= most) return false;
+    this.scrollTop = most;
+    if (this.lastState) this.update(this.lastState, ...this.lastShown);
+    return true;
+  }
+
   /** The toolbar index that bar slot i stands for, given the row shown. */
   private indexOf(i: number): number {
     return i + this.row * SLOT_COUNT;
@@ -781,6 +801,7 @@ export class Hud {
 
   update(g: GameState, selected: number, showHealth = false, note = ""): void {
     this.lastState = g;
+    this.lastShown = [selected, showHealth, note];
     this.panel.update(g, showHealth);
     this.status.setText(note);
     const now = heldAt(g, selected);
@@ -794,6 +815,8 @@ export class Hud {
     this.rowButton.label?.setText(
       `Row ${this.row + 1}/${Math.ceil(g.inventory.size / SLOT_COUNT)}`,
     );
+    if (this.rowWas !== this.row) this.scrollTop = 0;
+    this.rowWas = this.row;
     // Tools are ordinary pack stacks, so every row shows the same twelve slots.
     const order: number[] = [];
     for (let i = 0; i < this.slots.length; i++) order.push(i);
@@ -810,6 +833,12 @@ export class Hud {
       this.lastAt = at;
       const most = Math.max(0, order.length - this.visibleCount);
       this.scrollTop = Math.min(most, Math.max(0, this.scrollTop));
+      if (most > 0) {
+        const first = this.row * SLOT_COUNT + this.scrollTop;
+        this.rowButton.label?.setText(
+          `${first + 1}-${first + this.visibleCount} / ${g.inventory.size}`,
+        );
+      }
     }
     if (this.touch) {
       const n = Math.min(this.visibleCount, order.length);

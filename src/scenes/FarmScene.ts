@@ -2506,6 +2506,14 @@ export class FarmScene extends Phaser.Scene {
     }
     const area = VALLEY_AREAS.find((a) => a.id === id);
     const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    // To the farm means to the house: the lead ended at the wood's edge, at night (note 148, player m20).
+    if (id === "farm" && day === this.state.day.clock.day && this.openAir) {
+      const home = this.fieldTo("house", () =>
+        this.exitTo((map) => map === "house"),
+      );
+      const way = this.stretch(home, !isFarmMap(this.mapId));
+      if (way) return `To your house (go ${way})`;
+    }
     if (
       !area ||
       day !== this.state.day.clock.day ||

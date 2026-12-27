@@ -255,7 +255,7 @@ export class MapScene extends Phaser.Scene {
       .text(
         SIDE_X + 40,
         424,
-        way.length ? `Home: ${legWords(way)}` : "You are here",
+        way.length ? `Home: ${legWords(way.slice(0, 2))}` : "You are here",
         { ...TEXT.body, wordWrap: { width: SIDE_W - 40 } },
       )
       .setOrigin(0, 0.5);
@@ -297,8 +297,11 @@ export class MapScene extends Phaser.Scene {
   /** Whether the farm can lead the farmer there: somewhere else, open, and not in a guest's game. */
   private canLead(id: string): boolean {
     if (id === "hearthwell" && this.farmMap() === HALL_ART_MAP) return false;
+    const home =
+      id === "farm" &&
+      (this.scene.get("farm") as FarmScene).wayHome().length > 0;
     return (
-      (id !== this.here || id === "hearthwell") &&
+      (id !== this.here || id === "hearthwell" || home) &&
       this.sights[id] === "open" &&
       !isGuest()
     );
@@ -333,7 +336,9 @@ export class MapScene extends Phaser.Scene {
         ? "Stop leading"
         : id === "hearthwell"
           ? "Lead me to the hall"
-          : "Lead me there",
+          : id === "farm"
+            ? "Lead me home"
+            : "Lead me there",
     );
     this.lead.setVisible(this.canLead(id));
     if (led)
@@ -352,11 +357,8 @@ export class MapScene extends Phaser.Scene {
         break;
     this.lead.move(
       SIDE_X,
-      Phaser.Math.Clamp(
-        this.goalText.y + this.goalText.height + 12,
-        300,
-        LEAD_LOW,
-      ),
+      // Always in one place, so that a finger finds it again for the next one.
+      LEAD_LOW,
     );
     // A broken gold ring round the chosen mark.
     const { x, y } = at(a);

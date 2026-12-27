@@ -107,7 +107,7 @@ export class CoopScene extends Phaser.Scene {
         label: "Feed the animals",
         detail: a.silo
           ? `One hay each, from the hopper (${a.hay} in the silo), then your pack (${carried})`
-          : `One hay each, from your pack (${carried}). A silo would feed the bench for you`,
+          : `One hay each, from your pack (${carried}). A silo would fill the feeding bench by itself.`,
         buttons: [{ text: "Feed", run: () => this.feed() }],
       },
     ];

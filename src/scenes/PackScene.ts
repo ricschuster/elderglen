@@ -1,3 +1,5 @@
+import { reasonText } from "../core/tools";
+import { dispatch } from "./guestlive";
 import Phaser from "phaser";
 import { isDrag } from "../core/dragscroll";
 import { dateText } from "../core/calendar";
@@ -74,6 +76,7 @@ export class PackScene extends Phaser.Scene {
   private flash: string | undefined;
   private splitBtn!: UiButton;
   private trashBtn!: UiButton;
+  private homeBtn!: UiButton;
   private dragIcon!: Phaser.GameObjects.Image;
   /** A mouse press on a stack, not yet a drag until the pointer moves a few pixels. */
   private press: { slot: number; x: number; y: number } | undefined;
@@ -144,6 +147,10 @@ export class PackScene extends Phaser.Scene {
     this.button(492, LOW, "Sort", () => this.sort());
     this.splitBtn = this.button(596, LOW, "Split", () => this.toggleSplit());
     this.trashBtn = this.button(700, LOW, "Trash", () => this.trash(), true);
+    // A full backpack far from home left only Trash (note 148, player m20): the stack goes to the shipping bin.
+    this.homeBtn = this.button(700, LOW + 52, "Send home", () =>
+      this.sendHome(),
+    );
     this.button(804, LOW, "Wear", () => this.wear());
     this.button(804, LOW + 52, "Projects", () => this.leaveFor("journal"));
     this.worn = new WornPanel(this, this.state, LEFT, LOW, {
@@ -394,6 +401,33 @@ export class PackScene extends Phaser.Scene {
     this.refresh();
   }
 
+  /** True when a new kind of thing would find no slot. */
+  private full(): boolean {
+    const inv = this.state.inventory;
+    for (let i = 0; i < inv.size; i++) if (!inv.slot(i)) return false;
+    return true;
+  }
+
+  /** Ship the chosen stack from wherever the farmer is. Only while the backpack is full, so the bin keeps its use. */
+  private sendHome(): void {
+    const stack =
+      this.selected === undefined
+        ? undefined
+        : this.state.inventory.slot(this.selected);
+    if (!stack) this.flash = "Tap a stack first, then Send home.";
+    else {
+      const name = itemById(splitQuality(stack.id).base)?.name ?? stack.id;
+      const { id, count } = stack;
+      const why = dispatch(this.state, { kind: "ship", id, n: count });
+      if (why === "sent") return;
+      this.flash = why
+        ? reasonText(why)
+        : `${count} ${name} went to your shipping bin, to be sold tonight. Take it back there until then.`;
+      if (!why) this.selected = undefined;
+    }
+    this.refresh();
+  }
+
   private trash(): void {
     if (this.selected === undefined) {
       this.flash = footWords("Tap a stack first, then Trash.");
@@ -429,6 +463,7 @@ export class PackScene extends Phaser.Scene {
 
   private refresh(): void {
     const inv = this.state.inventory;
+    this.homeBtn.setVisible(this.full());
     this.cells.forEach((c, i) => {
       const stack = inv.slot(i);
       const picked = i === this.selected;

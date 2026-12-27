@@ -85,12 +85,22 @@ export function petArrivesNow(g: GameState): boolean {
   );
 }
 
+/** The name a pet gets when the player gives none: another where an animal on the farm has it (note 148). */
+export function petNameOffer(g: GameState): string {
+  const taken = g.animals.animals.map((a) => a.name);
+  const own = DEFAULT_PET_NAMES[g.look.pet.kind];
+  return (
+    [own, ...Object.values(DEFAULT_PET_NAMES), "Pip"].find(
+      (n) => !taken.includes(n),
+    ) ?? own
+  );
+}
+
 /** The player names the pet. Blank gets the kind's default; the name is trimmed to 12 characters. */
 export function adoptPet(g: GameState, name: string): void {
   if (g.pet.arrived) return;
   g.pet.arrived = true;
-  g.pet.name =
-    cleanName(name, PET_NAME_MAX) || DEFAULT_PET_NAMES[g.look.pet.kind];
+  g.pet.name = cleanName(name, PET_NAME_MAX) || petNameOffer(g);
   noteFarmCall(g);
 }
 
