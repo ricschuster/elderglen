@@ -6,6 +6,7 @@ import { itemById } from "../core/items";
 import { castFishById } from "../core/roomplay";
 import { currentSession, GuestSession, HostSession } from "../net/session";
 import Phaser from "phaser";
+import { MAKE_ROOM } from "../core/creature-defeat";
 import { dateOf } from "../core/calendar";
 import {
   CAST_MINUTES,
@@ -72,6 +73,8 @@ import {
   fontPx,
   type UiButton,
 } from "./ui-kit";
+
+const AT_FEET = `Your backpack is full, so it lies at your feet. ${MAKE_ROOM}`;
 
 /** What the farm hands over when a rod is used facing water. */
 export interface FishingData {
@@ -678,7 +681,7 @@ export class FishingScene extends Phaser.Scene {
     audio.sfx("item.pickup");
     const r = landTrash(this.state, this.cfg.at, item);
     this.text.setText(
-      `You haul in ${itemById(item)?.name ?? item}. Trash.${r.dropped ? " Your pack is full, so it lies at your feet." : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
+      `You haul in ${itemById(item)?.name ?? item}. Trash.${r.dropped ? ` ${AT_FEET}` : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
     this.info.setText(
       `The recycler turns trash into useful things. ${this.castAgain}`,
@@ -691,7 +694,7 @@ export class FishingScene extends Phaser.Scene {
     audio.sfx("item.pickup");
     const r = landFind(this.state, this.cfg.at, item);
     this.text.setText(
-      `You lift ${itemById(item)?.name ?? item} from the water.${r.dropped ? " Your pack is full, so it lies at your feet." : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
+      `You lift ${itemById(item)?.name ?? item} from the water.${r.dropped ? ` ${AT_FEET}` : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
     this.info.setText(this.castAgain);
     this.rest();
@@ -702,7 +705,7 @@ export class FishingScene extends Phaser.Scene {
     audio.sfx("fish.catch");
     const r = landLobster(this.state, this.cfg.at, this.distance, Math.random);
     this.text.setText(
-      `A Pearl Lobster! A rare catch.${r.quality === "normal" ? "" : ` ${QUALITY_LABEL[r.quality]} quality.`}${r.dropped ? " Your pack is full, so it lies at your feet." : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
+      `A Pearl Lobster! A rare catch.${r.quality === "normal" ? "" : ` ${QUALITY_LABEL[r.quality]} quality.`}${r.dropped ? ` ${AT_FEET}` : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
     this.info.setText(this.castAgain);
     this.rest();
@@ -777,12 +780,15 @@ export class FishingScene extends Phaser.Scene {
       r.first ? "First catch!" : r.record ? "New record!" : "",
       `+${r.xp} fishing XP.`,
       r.levelUp ? `Fishing is now level ${r.levelUp}.` : "",
-      r.dropped ? "Your backpack is full, so it lies at your feet." : "",
+      r.dropped ? AT_FEET : "",
     ];
     return lines.filter((l) => l).join("\n");
   }
 
   update(_time: number, delta: number): void {
+    // A long catch report ran into the line below it (note 148, player m22).
+    this.info.y = Math.max(190, this.text.y + this.text.height + 6);
+    this.rigText.y = Math.max(270, this.info.y + this.info.height + 12);
     const dt = Math.min(delta / 1000, 0.05);
     this.late = Math.max(0, this.late - dt);
     if (this.phase === "aim" && this.held && this.assist === 0)

@@ -516,6 +516,11 @@ export class PackScene extends Phaser.Scene {
       this.note.setText(
         `${name}${quality === "normal" ? "" : ` (${quality})`} x${stack.count}`,
       );
-    } else this.note.setText("");
+    } else
+      this.note.setText(
+        this.full()
+          ? "Your backpack is full. Tap a stack, then Send home: it goes to your shipping bin."
+          : "",
+      );
   }
 }

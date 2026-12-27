@@ -46,6 +46,13 @@ try {
         for (const v of f.villagers) {
           const s = f.villagerSprites.get(v.id);
           if (!v.ahead || seen.includes(v.id) || !s?.box.visible) continue;
+          // Two walkers side by side: the tap may rightly go to the other one.
+          if (
+            f.villagers.some(
+              (o) => o.id !== v.id && Math.hypot(o.x - v.x, o.y - v.y) < 3,
+            )
+          )
+            continue;
           const r = s.box.getBounds();
           const x = ((r.centerX - c.worldView.x) * c.zoom + c.x) / k.x;
           const y = ((r.centerY - c.worldView.y) * c.zoom + c.y) / k.y;

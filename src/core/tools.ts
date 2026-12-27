@@ -321,6 +321,15 @@ const picking = (words: string | undefined, run: () => Outcome): Picking => ({
 
 const lower = itemWords;
 
+/** What an empty machine wants: the prompt only offered to pick the jar up (note 148, player m22). */
+const FEED: Record<string, string> = {
+  "preserves-jar": "fruit or a vegetable",
+  keg: "fruit or a vegetable",
+  "mayonnaise-machine": "an egg",
+  "cheese-press": "milk",
+  loom: "wool",
+};
+
 /** A ripe crop on this soil, else a plain harvest that finds nothing. */
 const cropPicking = (g: GameState, x: number, y: number, soil: Farm): Picking =>
   picking(
@@ -363,7 +372,7 @@ function pick(g: GameState, x: number, y: number): Picking {
     return picking(
       machine.job && jobDone(g, machine)
         ? `Take ${lower(machine.job.output)}`
-        : `Pick up the ${lower(machine.id)}`,
+        : `Pick up the ${lower(machine.id)}${!machine.job && FEED[machine.id] ? ` (to fill it, hold ${FEED[machine.id]})` : ""}`,
       () => handOnMachine(g, x, y),
     );
   const wild = g.forage.itemAt(x, y);

@@ -100,12 +100,17 @@ export function defeatCreature(
   };
 }
 
+/** What to do about a full backpack, said wherever goods stay on the ground (note 148, player m22). */
+export const MAKE_ROOM = "Send a stack home from the Pack in the Menu.";
+
 /**
  * The line shown after a creature is beaten. With a full backpack the goods stay where they fell, and a player took
  * them for lost (note 148, player m17).
  */
 export function defeatMessage(r: Defeat): string {
-  const lies = r.noRoom ? " Your backpack is full: it lies on the ground." : "";
+  const lies = r.noRoom
+    ? ` Your backpack is full: it lies on the ground. ${MAKE_ROOM}`
+    : "";
   return `${r.name} beaten.${r.levelUp ? ` Combat is now level ${r.levelUp}.` : ""}${r.got.length ? ` Dropped ${r.got.join(", ")}.${lies}` : ""}${r.ladder ? " A ladder is revealed!" : ""}`;
 }
 
