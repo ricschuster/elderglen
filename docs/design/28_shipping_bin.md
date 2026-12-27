@@ -95,5 +95,5 @@ the split for the summary. Single player is unchanged. The bin panel and the Shi
 (`settlementSplitText`, placeholder labels Host and Player N) only when two or more players have proceeds.
 
 Note 146 G17: the bin screen shows the pack and the bin as icon cells, with the goods last put in on
-their own line. A tap moves a stack; a right click, or "Tap: part", moves a part. The summary and the
+their own line. A tap moves a stack; a right click, or "Move: part", moves a part. The summary and the
 morning report show icons and turn pages when long.
