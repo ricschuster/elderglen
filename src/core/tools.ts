@@ -462,7 +462,8 @@ const REASONS: Record<string, string> = {
   "already planted": "Something grows there already.",
   "wrong season": "That does not grow in this season.",
   "nothing ripe": "Nothing to pick here.",
-  "backpack full": "Your backpack is full.",
+  "backpack full":
+    "Your backpack is full. Sell something, or put it in a chest.",
   "cannot dig here": "The ground is too hard here.",
   "nothing to do here": "Nothing to do here.",
   "nothing held": "Select a tool or item.",

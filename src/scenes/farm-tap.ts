@@ -228,7 +228,14 @@ export function planAt(farm: FarmScene, tap: Vec): TapPlan | undefined {
     );
   // Round resting creatures when it can; else straight through (pushing moves them aside).
   const around = creatureTileTest(farm);
-  const plan = (around && route(around)) || route();
+  // Nor over a bed on the way to something else: stepping on it asks to end the day (note 148).
+  const inWay = farm.bedTile(tap)
+    ? undefined
+    : (x: number, y: number) => farm.bedTile({ x, y });
+  const plan =
+    route((x, y) => !!around?.(x, y) || !!inWay?.(x, y)) ||
+    (around && route(around)) ||
+    route();
   if (plan && !plan.act && farm.map.exitAt(tap.x, tap.y)) plan.act = tap;
   return plan;
 }

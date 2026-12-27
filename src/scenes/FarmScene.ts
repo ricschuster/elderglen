@@ -22,7 +22,7 @@ import {
   type UseContext,
 } from "../core/interact";
 import { LOCAL_PLAYER } from "../core/players";
-import { VALLEY_AREAS } from "../core/valleymap";
+import { areaOf as valleyAreaOf, VALLEY_AREAS } from "../core/valleymap";
 import { currentGoal, type GoalView, servedBy, tickGoals } from "../core/goals";
 import type { JournalSection } from "../core/journal";
 
@@ -2427,9 +2427,26 @@ export class FarmScene extends Phaser.Scene {
   wayToArea(id: string): string[] {
     const area = VALLEY_AREAS.find((a) => a.id === id);
     if (!area || !this.openAir || area.maps.includes(this.mapId)) return [];
-    if (area.within === this.mapId) return [];
+    if (area.within === this.mapId) {
+      // The beach is a part of the delta's map: its direction must not end at the delta's edge (note 148).
+      const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+      if (valleyAreaOf(this.mapId, here.x) === id) return [];
+      return this.legsTo(id, () => this.partSpot(area.fromTileX ?? 0));
+    }
     const to = area.within ? [area.within] : area.maps;
     return this.legsTo(id, () => this.exitTo((map) => to.includes(map)));
+  }
+
+  /** The open tile beside the sea, west to east, in the part of the map from column `from` on. */
+  private partSpot(
+    from: number,
+  ): { x: number; y: number; w: number; h: number } | undefined {
+    const { map } = this;
+    for (let x = from; x < map.width; x++)
+      for (let y = map.height - 2; y > 0; y--)
+        if (!this.tileBlocked(x, y) && map.waterKindAt(x, y + 1) === "sea")
+          return { x, y, w: 1, h: 1 };
+    return undefined;
   }
 
   /**
@@ -4490,7 +4507,7 @@ export class FarmScene extends Phaser.Scene {
       this.saveResume();
     } else if (r.reason === "taken")
       this.tell("The ledge is bare. Something may turn up next season.");
-    else this.message = "Your backpack is full.";
+    else this.message = reasonText("backpack full");
     this.render();
   }
 
@@ -4739,9 +4756,14 @@ export class FarmScene extends Phaser.Scene {
   private onBed: boolean | undefined;
 
   private onBedHere(): boolean {
-    if (!isHouseMap(this.mapId)) return false;
-    const t = tileOf(this.pos, PLAYER, this.map.tileSize);
-    return bedPromptAt(this.state, this.mapId, t.x, t.y);
+    return this.bedTile(tileOf(this.pos, PLAYER, this.map.tileSize));
+  }
+
+  /** A tile of a bed that asks "Go to sleep?" when stepped on. */
+  bedTile(t: Vec): boolean {
+    return (
+      isHouseMap(this.mapId) && bedPromptAt(this.state, this.mapId, t.x, t.y)
+    );
   }
 
   /** Stepping onto a bed asks "Go to bed?" once; stepping off and on asks again (note 134 ruling 2). */

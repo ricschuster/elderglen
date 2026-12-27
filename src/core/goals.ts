@@ -499,6 +499,7 @@ function hallHow(
   def: BundleDef,
   missing: readonly MissingGood[],
   need: number,
+  today: number,
 ): string[] {
   const names = (list: readonly MissingGood[]): string =>
     list.map((m) => `${m.name}${m.want > 1 ? ` x${m.want}` : ""}`).join(", ");
@@ -508,7 +509,9 @@ function hallHow(
     rest.filter((m) => m.prospect.state === state);
   const waits = new Map<string, MissingGood[]>();
   for (const m of by("wait")) {
-    const s = dateOf(m.prospect.from!).season;
+    const { season, year } = dateOf(m.prospect.from!);
+    // "Waits for fall" in the fall itself reads as a mistake: it is the next one (note 148).
+    const s = `${season}${year > dateOf(today).year ? " of next year" : ""}`;
     waits.set(s, [...(waits.get(s) ?? []), m]);
   }
   const row = (label: string, list: readonly MissingGood[]): string[] =>
@@ -565,7 +568,12 @@ export function hallGoals(g: GameState): GoalView[] {
           : {}),
         how: [
           ...(plan.atHall ? [HALL_WAY, shelfOf(b)] : []),
-          ...hallHow(b, missing, b.required - g.hall.handedIn(b.id).length),
+          ...hallHow(
+            b,
+            missing,
+            b.required - g.hall.handedIn(b.id).length,
+            g.day.clock.day,
+          ),
         ],
         where: plan.where,
         ...(plan.atHall ? { spot: HALL_SPOT } : {}),

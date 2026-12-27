@@ -17,7 +17,8 @@ const OPENED = "oriel-trunk-opened";
 /** The words on opening it, and with no room for the seeds. */
 export const TRUNK_LINE =
   "Paper packets, right up to the lid. Hardly any of them say what is inside. You take ten.";
-export const TRUNK_FULL = "There is no room in your pack for the seeds.";
+export const TRUNK_FULL =
+  "Oriel's old trunk, full of seed packets. Make room in your backpack to take ten of them.";
 
 export const trunkClosed = (g: Pick<GameState, "flags">): boolean =>
   !hasFlag(g, OPENED);

@@ -79,7 +79,9 @@ export function nextBarIn(g: GameState): number | undefined {
   const job = g.furnace.job;
   const left = minutesLeft(g);
   if (!job || !left) return undefined;
-  return left % minutesOf(job) || minutesOf(job);
+  // One bar's wait at most hides behind each bar still to come, so the time never jumps back up (note 148).
+  const waiting = Math.min(job.count, Math.ceil(left / minutesOf(job)));
+  return left - (waiting - 1) * minutesOf(job);
 }
 
 /** Game minutes left until every bar is done, or undefined with none. 0 when done. */
