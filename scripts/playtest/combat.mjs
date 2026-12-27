@@ -156,9 +156,11 @@ await farm((g, f, s) => {
 });
 d = await bot.dbg();
 const other = d.creatures[0];
-if (other) {
+{
+  // With every creature beaten the last blow is given here, so the check always runs.
   await farm((g, f, s, a) => {
-    f.pos = { x: a.x - 10, y: a.y };
+    if (a) f.pos = { x: a.x - 10, y: a.y };
+    else s.combat.health.current = 0;
   }, other);
   await sleepMs(2200);
   const scenes = await p.evaluate(() =>
@@ -181,7 +183,8 @@ if (other) {
   await p.keyboard.press("Enter");
   await sleepMs(900);
   d = await bot.dbg();
-  if (d.map !== "farm") finding(`woke on ${d.map}, not at home`);
+  if (!/^house/.test(d.map))
+    finding(`woke on ${d.map}, not at home by the bed`);
   // Waking restores full health, and the maximum rises with the combat level.
   const max = await farm((g, f, s) => s.combat.health.max);
   if (d.health !== max)
