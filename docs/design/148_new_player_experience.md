@@ -436,6 +436,18 @@ control, shop and hall on day 1. One thing cost 3, so it did not pass.
 
 Check: `scripts/playtest/round.mjs`, `tests/movement.test.ts`.
 
+**Player 22** (keys, Standard farm, 131 commands, days 1 to 4, on bccc06ce): frustration 2 of 5, would play on, planted 4 commands after
+control, shop and hall on day 1, and the Spring Foraging bundle finished on day 1 ("the high point"). **Nothing cost more than 2: passed.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The Water room opened in place of the Foragers' Shelf: an empty panel | 2 | Its prompt names it and the lights lead past it; open: the empty lists |
+| The crop card covers the tiles beside it; a dandelion among trees took three tries; the shop was not open yet | 2 | Open |
+| The gilded letter; "No" looks chosen in the sleep box; one parsnip told under two bundles | 1 | Open |
+
+With players 17 (touch, Standard) and 19 (keys, Woodland) that is three new games passed, each on the build of its day: what changed after
+player 17 is the hall's words and lights, handing in, walking round things and seven pieces of litter.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight
