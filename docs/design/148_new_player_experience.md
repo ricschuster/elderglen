@@ -324,6 +324,19 @@ yet, which is fixed. The woods of player 7: the tracks are plain and trees fade;
 
 Checks: `scripts/playtest/people.mjs`, `answers.mjs`.
 
+**Player 13** (touch only, 155 commands, days 1 to 4, on 693bf04b): frustration 2 of 5, would play on, planted 3 commands after control,
+found the shop and the hall on day 1. One moment cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Lost in the trees of its own farm at bedtime; the goal and the map did not say where the house is | 3 | "Go to bed for the night (home: south-east)", and the Map says it under "You are here" every day (`core/homeway.ts`) |
+| Taps on the river did nothing and said nothing | 2 | "No way there from here." |
+| Holding a finger on a plant showed no days left | 2 | The harness's fault: its hold was a mouse press, not a finger. It is a real touch now, with a picture while it is held |
+| Many taps for a long walk; taps near the top hit the buttons; blue flowers look pickable; wet and dry soil alike | 2 | Open |
+| The cart picture does not show what Lane points at; Alder says who he is again on day 2; the mailbox takes no tap when empty | 1 | Open |
+
+Check: `scripts/playtest/way.mjs`, `tests/homeway.test.ts`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight
