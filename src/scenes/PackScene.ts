@@ -48,6 +48,11 @@ const TOOL_NAMES: Record<string, string> = {
   scythe: "Scythe",
 };
 
+const HINT =
+  "Tap or drag a stack to a slot. Tap a worn thing to take it off.   Esc or E: close";
+const HINT_FULL =
+  "The backpack is full. Tap a stack, then Send home: it goes to your shipping bin.   Esc or E: close";
+
 /**
  * The Pack tab (note 49): the whole backpack. The tools are stacks in it (note 102).
  * Tap a stack, then tap a slot to move or swap it. Split puts half of the
@@ -76,6 +81,7 @@ export class PackScene extends Phaser.Scene {
   private flash: string | undefined;
   private splitBtn!: UiButton;
   private trashBtn!: UiButton;
+  private hint!: Phaser.GameObjects.Text;
   private homeBtn!: UiButton;
   private dragIcon!: Phaser.GameObjects.Image;
   /** A mouse press on a stack, not yet a drag until the pointer moves a few pixels. */
@@ -165,10 +171,7 @@ export class PackScene extends Phaser.Scene {
       .setVisible(false);
     this.input.on("pointermove", (p: Phaser.Input.Pointer) => this.move(p));
     this.input.on("pointerup", (p: Phaser.Input.Pointer) => this.up(p));
-    hintLine(
-      this,
-      "Tap or drag a stack to a slot. Tap a worn thing to take it off.   Esc or E: close",
-    );
+    this.hint = hintLine(this, HINT);
 
     this.lockedSlots();
 
@@ -463,7 +466,9 @@ export class PackScene extends Phaser.Scene {
 
   private refresh(): void {
     const inv = this.state.inventory;
-    this.homeBtn.setVisible(this.full());
+    const full = this.full();
+    this.homeBtn.setVisible(full);
+    this.hint.setText(footWords(full ? HINT_FULL : HINT));
     this.cells.forEach((c, i) => {
       const stack = inv.slot(i);
       const picked = i === this.selected;
@@ -516,11 +521,6 @@ export class PackScene extends Phaser.Scene {
       this.note.setText(
         `${name}${quality === "normal" ? "" : ` (${quality})`} x${stack.count}`,
       );
-    } else
-      this.note.setText(
-        this.full()
-          ? "Your backpack is full. Tap a stack, then Send home: it goes to your shipping bin."
-          : "",
-      );
+    } else this.note.setText("");
   }
 }

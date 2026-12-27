@@ -166,7 +166,7 @@ try {
       .some((o) => o.type === "Text" && o.text.includes("Home: south-east")),
   );
   check("the map says the way home", home);
-  // The fourteenth asked by the hermit's tower and was told "east", into the trees: the way follows the road.
+  // The way follows the road from the tower (a few steps east, then north), not the straight line through the trees.
   await p.evaluate(() => void window.__game.scene.stop("map"));
   await p.evaluate(() => {
     window.__game.scene
@@ -187,7 +187,7 @@ try {
   );
   check(
     "from the hermit's tower the way goes by the road",
-    /north, east, then south/.test(forest),
+    /Home: east, then north/.test(forest),
     forest,
   );
   // A tapped picture of the clock says what it is, and the next touch anywhere puts the words away.
