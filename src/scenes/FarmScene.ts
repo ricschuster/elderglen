@@ -22,7 +22,14 @@ import {
   type UseContext,
 } from "../core/interact";
 import { LOCAL_PLAYER } from "../core/players";
-import { currentGoal, tickGoals } from "../core/goals";
+import { areaOf as valleyAreaOf, VALLEY_AREAS } from "../core/valleymap";
+import {
+  currentGoal,
+  type GoalView,
+  HALL_PIN,
+  servedBy,
+  tickGoals,
+} from "../core/goals";
 import type { JournalSection } from "../core/journal";
 
 import Phaser from "phaser";
@@ -76,8 +83,16 @@ import {
   type IceFishing,
 } from "../core/icefishing";
 
+import { unmetCount } from "../core/menupages";
 import { villagerById, shownNameOf } from "../core/villagers";
-import { meet, presentAt, talkTarget, type Present } from "../core/townfolk";
+import {
+  giftable,
+  meet,
+  presentAt,
+  quietVillage,
+  talkTarget,
+  type Present,
+} from "../core/townfolk";
 
 import type { GameState } from "../core/save";
 import {
@@ -89,9 +104,11 @@ import {
   toolbarSize,
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
+import { keyLabel } from "../core/bindings";
+import { tapUse } from "../core/tapuse";
 import { HALL_ART_MAP } from "../core/hall-art";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
-import { doorStops, isWalkThrough } from "../core/doorstep";
+import { doorStops, exitLanding, isWalkThrough } from "../core/doorstep";
 import { dateOf } from "../core/calendar";
 import {
   darknessIndoors,
@@ -122,7 +139,16 @@ import { nicheLine } from "../core/maze";
 
 import { festivalHolds } from "../core/festivalroutes";
 import { marketHolds, stallOf } from "../core/nightmarket";
-import { holdsOf } from "../core/worldflags";
+import { drawHallWay } from "./hall-way";
+import { drawGlints } from "./forage-glint";
+import { holdsOf, setFlag } from "../core/worldflags";
+import {
+  exitToward,
+  homeLegs,
+  nextStretch,
+  wayField,
+  type WayField,
+} from "../core/homeway";
 import { gateShutLine, parseGate } from "../core/gates";
 import { mendTideBridge } from "../core/tidebridge";
 import { HERMIT_LINE } from "../core/forestfolk";
@@ -231,6 +257,7 @@ import {
   ownWakeStand,
 } from "../core/homes";
 import { farmMapOf, isFarmMap, resolveMapId } from "../core/farmtypes";
+import { noteFarmCall } from "../core/guides";
 import { pondCovering, pondStep } from "../core/pond";
 import {
   dismountSafely,
@@ -266,6 +293,7 @@ import {
   doorShutLine,
   doorLook,
   shopDoorStates,
+  shopDoor,
 } from "../core/shophours";
 import { FURN_STAND_STOCK } from "../core/furniturecorners";
 
@@ -334,7 +362,7 @@ import { ResumeGate } from "../core/records";
 import { serialize, type ResumeSpot } from "../core/save";
 import { spawnTableOf } from "../core/spawns";
 import { hallRestored } from "../core/bundles";
-import { isWeapon, weaponById, asksForWeapon } from "../core/combat";
+import { isWeapon, weaponById, asksForWeapon, unarmed } from "../core/combat";
 import { itemTip } from "../core/itemtip";
 import { serviceThere } from "../core/presence";
 import { keeperBehind, talksAcross } from "../core/counters";
@@ -348,7 +376,7 @@ import {
   type HelpDevice,
   type LessonId,
 } from "../core/lessons";
-import {} from "../core/creatures";
+import { creatureById } from "../core/creatures";
 
 import { jobDone, statusText } from "../core/machines";
 import { caskStatus } from "../core/cask";
@@ -381,6 +409,7 @@ import {
 } from "../core/cave";
 import {
   BUILT_FLOORS,
+  pillarsOf,
   floorLayout,
   floorMapJson,
   mineFloorOf,
@@ -431,7 +460,7 @@ import {
   syncAnimals,
   type AnimalHerd,
 } from "./farm-animals";
-import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
+import { clears, creatureWaiting, walkAmongCreatures } from "./farm-creatures";
 import { GroundDrops } from "./drops";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
@@ -493,7 +522,6 @@ import {
   syncFarmInside,
   drawRooms,
   drawBuild,
-  drawFurnace,
   drawPackStand,
   drawShrine,
   shrineStands,
@@ -521,6 +549,8 @@ import {
   tapMeant,
   planAt,
   cancelTap,
+  dropWork,
+  nextWork,
   initTapInput,
   tapVector,
   initTapDuration,
@@ -575,6 +605,8 @@ import { COLOR, INK, TEXT } from "./ui-kit";
 
 /** How near a village door its name shows, in tiles. */
 const DOOR_NEAR = 4;
+/** How near a door has to be for the goal's box to make room for it, in tiles. */
+const DOOR_SEEN = 9;
 
 /** How far the rider is drawn above the ground, so the horse shows under them. */
 const RIDER_LIFT = 6;
@@ -639,6 +671,8 @@ export class FarmScene extends Phaser.Scene {
   /** The mine floor this map is, if it is one. */
   floor: number | undefined;
   floorState: Floor | undefined;
+  /** The pit props of the mine floor shown. */
+  pillars: { x: number; y: number }[] = [];
   /** False right after arriving on a ladder, until the player steps off it. */
   private ladderArmed = true;
   /** True once the player has stood off every exit tile, so a walk onto one counts. */
@@ -695,7 +729,7 @@ export class FarmScene extends Phaser.Scene {
     yields?: boolean;
   }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
-  sprites: Phaser.GameObjects.Image[] = [];
+  sprites: (Phaser.GameObjects.Image | Phaser.GameObjects.Text)[] = [];
   /** Working machines playing their loops, rebuilt by `drawGround` (note 115, IR16w-B). */
   loopers: Looper[] = [];
   /** The placed chests on the scene, and the one whose lid is moving (ID7g). */
@@ -784,7 +818,10 @@ export class FarmScene extends Phaser.Scene {
   playerShadow?: FollowShadow;
   /** The swing flash, drawn in the world. */
   swingFx!: Phaser.GameObjects.Graphics;
+  private glints!: Phaser.GameObjects.Graphics;
   toolSwing!: ToolSwing;
+  /** The squares on beds waiting for the tool (`farm-tap.ts`). */
+  workMarks!: Phaser.GameObjects.Graphics;
   /** The scene time before which the next weapon swing is refused. */
   swingReady = 0;
   /** The weapon last swung, for auto-attack's equip pick (note 27). */
@@ -815,6 +852,10 @@ export class FarmScene extends Phaser.Scene {
   mouseAim = false;
   /** True while the left button is held in the world, for the axe repeat. */
   private mouseHeld = false;
+  /** A row was worked by holding, beds worked one press at a time, and whether this hold was told of its reach. */
+  private rowWorked = false;
+  private singleBeds = 0;
+  private farDragTold = false;
   /** Wheel movement not yet turned into a slot step, so a trackpad is not too fast. */
   private wheelDelta = 0;
   /** Tap-to-move (note 27): the route still to walk, and what to do at the end. */
@@ -868,9 +909,12 @@ export class FarmScene extends Phaser.Scene {
 
   /** The frame that last opened a screen over the farm. The farm pauses a frame later. */
   private openedFrame = -1;
+  /** What a shop opened just now says first, taken by its screen. */
+  shopWord = "";
 
   init(data: Partial<SceneData>): void {
     this.reloading = false;
+    this.wakeSpot = undefined;
     this.driftUntil = 0;
     this.state = this.registry.get(STATE_KEY) as GameState;
     // The code painters first: they paint the default player, so the look must come after
@@ -939,8 +983,10 @@ export class FarmScene extends Phaser.Scene {
     this.mouseAim = false;
     this.mouseHeld = false;
     this.wheelDelta = 0;
+    dropWork();
     this.tapPath = [];
     this.tapAct = undefined;
+    this.tapActUses = false;
     this.tapMark = undefined;
     this.tapDown = false;
     this.tapSwinging = false;
@@ -949,14 +995,18 @@ export class FarmScene extends Phaser.Scene {
   }
 
   create(): void {
-    // The content check is the same on every create: once per game start (note 128, MC1).
-    // The tests check every map.
-    if (!mapsChecked) {
+    // The content check is the same on every create: once per game start (note 128, MC1), in development only.
+    // The tests check every map, and on a tablet it held the first screen up for three seconds (note 148).
+    if (import.meta.env.DEV && !mapsChecked) {
       mapsChecked = true;
       const problems = maps.problems();
       if (problems.length > 0)
         console.warn("Map problems:", problems.join("; "));
     }
+    // First of all: the mill wheel and the wood light are kept off this camera as they are made, and a game that
+    // goes on in the village or the woods had none yet, which stopped it for good (note 148).
+    const { width, height } = this.scale.gameSize;
+    this.uiCamera = this.cameras.add(0, 0, width, height);
     const id = this.mapId;
     // The audio director reads the world through this (note 107).
     setFarmProbe(() => ({
@@ -976,6 +1026,7 @@ export class FarmScene extends Phaser.Scene {
     // cached under a key that holds the day.
     const mineLayout =
       this.floor === undefined ? undefined : floorLayout(this.floor, day);
+    this.pillars = mineLayout ? pillarsOf(mineLayout.walls) : [];
     const json = mineLayout
       ? floorMapJson(mineLayout)
       : mapFiles[baseMapId(id)]!;
@@ -1144,6 +1195,7 @@ export class FarmScene extends Phaser.Scene {
       .setOrigin(0)
       .setStrokeStyle(1, 0xffffff, 0.6)
       .setDepth(DEPTH.decal + 2);
+    this.workMarks = this.add.graphics().setDepth(DEPTH.decal + 2);
     this.preview = this.add
       .rectangle(0, 0, ts, ts, 0x40ff60, 0.3)
       .setOrigin(0)
@@ -1160,6 +1212,7 @@ export class FarmScene extends Phaser.Scene {
       this.player,
       this.hat,
       this.target,
+      this.workMarks,
       this.preview,
       this.previewPic,
     );
@@ -1210,6 +1263,8 @@ export class FarmScene extends Phaser.Scene {
     }
     this.swingFx = this.add.graphics().setDepth(900);
     world.push(this.swingFx);
+    this.glints = this.add.graphics().setDepth(900);
+    world.push(this.glints);
     this.litBombs = [];
     this.bombFx = this.add.graphics().setDepth(901);
     world.push(this.bombFx);
@@ -1249,6 +1304,10 @@ export class FarmScene extends Phaser.Scene {
     this.walkers = new WalkState();
     this.villagerStamp = -1;
     this.syncVillagers(world);
+    if (this.mapId === "hearthwell" && unmetCount(this.state) > 0) {
+      const { day, minutes } = this.state.day.clock;
+      this.message = quietVillage(this.state, day, minutes) ?? this.message;
+    }
     // The light map (note 129): a camera-sized multiply layer, refilled at night when what it shows changes.
     this.night = this.add
       .renderTexture(0, 0, 16, 16)
@@ -1350,10 +1409,7 @@ export class FarmScene extends Phaser.Scene {
       dim,
     ];
 
-    const { width, height } = this.scale.gameSize;
-    const uiCamera = this.cameras.add(0, 0, width, height);
-    this.uiCamera = uiCamera;
-    uiCamera.ignore(world);
+    this.uiCamera.ignore(world);
     this.cameras.main.startFollow(this.player, true).ignore(ui);
     // The canvas is the window: zoom, bounds and the HUD follow its size and
     // the zoom and UI size settings (note 64).
@@ -1407,6 +1463,9 @@ export class FarmScene extends Phaser.Scene {
         if (p.rightButtonDown()) this.action(meant);
         // No tool works a door, a shelf or a sign, so a left click there is Action too (note 148).
         else if (p.leftButtonDown() && meant && this.isFixture(meant))
+          this.action(meant);
+        // Nor does a tool work a person: the rod was cast at a villager on the bridge (note 148, player m19).
+        else if (p.leftButtonDown() && meant && this.toolInHand())
           this.action(meant);
         else if (p.leftButtonDown()) {
           this.mouseHeld = true;
@@ -1467,8 +1526,13 @@ export class FarmScene extends Phaser.Scene {
       this.time.delayedCall(400, () => this.open("greencoat"));
     } else if (isFarmMap(this.mapId) && this.state.cave.due(today)) {
       this.state.cave.shownDay = today;
+      noteFarmCall(this.state);
       this.time.delayedCall(400, () => this.open("cave-choice"));
-    } else if (isFarmMap(this.mapId) && this.state.orders.introDue(today)) {
+    } else if (
+      isFarmMap(this.mapId) &&
+      this.state.orders.introDue(today) &&
+      this.state.cave.shownDay !== today
+    ) {
       this.time.delayedCall(400, () => this.showOrdersIntro());
     }
     this.tickAt = this.time.now;
@@ -1530,8 +1594,12 @@ export class FarmScene extends Phaser.Scene {
       if (data?.mend) return this.mendBridge();
       if (data?.goto)
         return this.travel(data.goto.map, data.goto.entry, data.goto.at);
-      // Slept or passed out away from the farm: the night put the farm's world
-      // back, so wake at home.
+      // Passed out anywhere but at home: the morning is in the own bed's room (note 134 ruling 3, note 148).
+      if (this.wakeSpot) {
+        const { map, x, y } = this.wakeSpot;
+        return this.travel(map, "door", { x, y });
+      }
+      // The night put the farm's world back under an area map: go home.
       if (isAreaMap(this.mapId) && areaOf(this.state) === undefined)
         return this.travel("farm", "from_house");
       if (this.petNaming) return this.petNaming.finish();
@@ -1572,7 +1640,8 @@ export class FarmScene extends Phaser.Scene {
       // Fall 2 of year one: the orders board goes up, in any weather.
       if (
         isFarmMap(this.mapId) &&
-        this.state.orders.introDue(this.state.day.clock.day)
+        this.state.orders.introDue(this.state.day.clock.day) &&
+        this.state.cave.shownDay !== this.state.day.clock.day
       ) {
         this.showOrdersIntro();
         return;
@@ -1777,6 +1846,7 @@ export class FarmScene extends Phaser.Scene {
       )
       .setDepth(depth);
     this.hat.setDepth(depth);
+    this.fadeLayer.under(depth);
     this.playerShadow?.place(
       this.pos.x,
       this.pos.y - lift,
@@ -1796,6 +1866,18 @@ export class FarmScene extends Phaser.Scene {
       updateCombat(this, dt);
     } else guestCombatView(this);
 
+    nextWork(this);
+    if (this.outdoorWorld)
+      drawGlints(
+        this.glints,
+        this.state.forage.each(),
+        this.cameras.main.worldView,
+        ts,
+        this.time.now,
+      );
+    else if (this.mapId === HALL_ART_MAP) drawHallWay(this, this.glints);
+    else this.glints.clear();
+    this.drawThirst(ts);
     const mark = this.tapMark;
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
     const front = this.tapMark ?? this.aimTile();
@@ -1976,6 +2058,14 @@ export class FarmScene extends Phaser.Scene {
     );
   }
 
+  /** True where stepping on the tile leads off this map: the ladder down, or a way out that is walked through. */
+  wayAt(x: number, y: number): boolean {
+    const down = this.floorState?.ladder;
+    if (down && down.x === x && down.y === y) return true;
+    const e = this.map.exitUnder(x, y);
+    return !!e && this.isWalkThrough(e);
+  }
+
   private isWalkThrough(e: Exit): boolean {
     return isWalkThrough(this.state, this.map, this.mapId, e);
   }
@@ -2120,8 +2210,13 @@ export class FarmScene extends Phaser.Scene {
   /** The villager Action last talked to, to settle a tie between two people beside the faced tile. */
   lastTalkedId: string | undefined;
 
+  /** The villager a tap was for, while its talk begins: of two people close together it is this one (note 148). */
+  wantedId: string | undefined;
+
   /** The villager on, or beside, the faced tile. Changes nothing. */
   private villagerFaced(tile: Vec) {
+    const wanted = this.villagers.find((v) => v.id === this.wantedId);
+    if (wanted) return wanted;
     return talkTarget(
       this.villagers,
       tile,
@@ -2214,7 +2309,16 @@ export class FarmScene extends Phaser.Scene {
       this.playPiece(piece);
       return true;
     }
+    const stranger = !this.state.friendship.met(who.id);
     const r = meet(this.state, who.id, heldItem);
+    // The goal sends a newcomer to Maren for a weapon: once she has said who she is, she shows them (player m9).
+    if (stranger && asksForWeapon(this.state, this.mapId, who.id))
+      this.events.once("resume", () =>
+        this.time.delayedCall(0, () => {
+          if (asksForWeapon(this.state, this.mapId, who.id))
+            this.open("trainer");
+        }),
+      );
     // A guest's talk or gift counts on the host too, against their own friendship (note 53).
     if (this.net instanceof GuestSession)
       this.net.sendIntent({
@@ -2301,6 +2405,7 @@ export class FarmScene extends Phaser.Scene {
   /** Until the goals are looked at again, and the words of the current one (note 148). */
   private goalWait = 0;
   private goalWords = "";
+  private goalItem: string | undefined;
   private goalLineOn = true;
 
   /** Twice a second: tick off the goals that are met, and find the next one for the goal line. */
@@ -2309,10 +2414,19 @@ export class FarmScene extends Phaser.Scene {
     this.goalWait -= delta;
     if (this.goalWait <= 0) {
       this.goalWait = GOAL_EVERY_MS;
+      this.goalHides = this.doorUnderGoal();
       this.goalLineOn = loadDeviceSettings().goalLine;
       const met = tickGoals(this.state);
       if (this.goalLineOn) for (const d of met) this.hud.goalMet(d.title);
-      this.goalWords = currentGoal(this.state)?.line ?? "";
+      const goal = currentGoal(this.state);
+      this.goalItem = goal?.item;
+      const line = (this.mapId === HALL_ART_MAP && goal?.inHall) || goal?.line;
+      this.goalWords = `${line ?? ""}${goal ? this.goalWay(goal) : ""}`;
+      const sought = this.pinWords();
+      if (sought) [this.goalWords, this.goalItem] = [sought, undefined];
+      // Down in the mine the hall can wait: which floor, and how to go on (note 148, player m2).
+      const deep = this.floorWords();
+      if (deep) [this.goalWords, this.goalItem] = [deep, undefined];
     }
     const busy =
       this.leaving ||
@@ -2323,9 +2437,238 @@ export class FarmScene extends Phaser.Scene {
       this.ice;
     this.hud.showGoal(
       this.goalWords,
-      this.goalLineOn && !busy && !isFestivalMap(this.mapId),
+      this.goalLineOn && !busy && !this.goalHides && !isFestivalMap(this.mapId),
       delta,
+      this.goalItem,
     );
+  }
+
+  /** True while a door close by lies under the goal's box: the box makes room for it (note 148, player m2). */
+  private goalHides = false;
+
+  private doorUnderGoal(): boolean {
+    if (!this.openAir) return false;
+    const cam = this.cameras.main;
+    const view = cam.worldView;
+    const ts = this.map.tileSize;
+    const here = tileOf(this.pos, PLAYER, ts);
+    return this.map.exits.some(
+      (e) =>
+        !isEdgeExit(e, this.map.width, this.map.height) &&
+        Math.abs(e.x - here.x) <= DOOR_SEEN &&
+        Math.abs(e.y - here.y) <= DOOR_SEEN &&
+        [e.y - 0.5, e.y + 0.5].some((y) =>
+          this.hud.goalOver(
+            cam.x + ((e.x + e.w / 2) * ts - view.x) * cam.zoom,
+            cam.y + (y * ts - view.y) * cam.zoom,
+          ),
+        ),
+    );
+  }
+
+  /** "Mine, floor 2. Take the ladder down...", or nothing above ground. */
+  private floorWords(): string {
+    // At the top, before the first fight: player m7 of note 148 went down with a pickaxe and no word of a weapon.
+    if (this.mapId === "mine" && unarmed(this.state))
+      return "Before you go down: ask Maren for a weapon, or take one from the rack.";
+    if (this.floor === undefined) return "";
+    const at = `The mine, floor ${this.floor}.`;
+    if (this.floor >= BUILT_FLOORS) return at;
+    return this.floorState?.ladder
+      ? `${at} The ladder marked Down leads on.`
+      : `${at} Break rocks to find the ladder down.`;
+  }
+
+  /** The place picked on the map to be led to, until it is reached or the day ends (note 148, player 30). */
+  private pin: { id: string; day: number } | undefined;
+
+  get pinned(): string | undefined {
+    return this.pin?.id;
+  }
+
+  /** Lead the farmer to a place of the map in the goal's box, or stop. */
+  pinArea(id: string | undefined): void {
+    this.pin = id ? { id, day: this.state.day.clock.day } : undefined;
+    this.goalWait = 0;
+  }
+
+  /** "To the mines (go north about 60 steps, then east)", or nothing when no place is sought. */
+  private pinWords(): string {
+    if (!this.pin) return "";
+    const { id, day } = this.pin;
+    if (id === HALL_PIN) {
+      if (day !== this.state.day.clock.day || this.mapId === HALL_ART_MAP) {
+        this.pin = undefined;
+        return "";
+      }
+      const way = this.stretch(this.hallField(), this.mapId !== "hearthwell");
+      return `To the village hall${way ? ` (go ${way})` : ""}`;
+    }
+    const area = VALLEY_AREAS.find((a) => a.id === id);
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    // To the farm means to the house: the lead ended at the wood's edge, at night (note 148, player m20).
+    if (id === "farm" && day === this.state.day.clock.day && this.openAir) {
+      const home = this.fieldTo("house", () =>
+        this.exitTo((map) => map === "house"),
+      );
+      const way = this.stretch(home, !isFarmMap(this.mapId));
+      if (way) return `To your house (go ${way})`;
+    }
+    if (
+      !area ||
+      day !== this.state.day.clock.day ||
+      valleyAreaOf(this.mapId, here.x) === id
+    ) {
+      this.pin = undefined;
+      return "";
+    }
+    const go = this.wayToArea(id);
+    return `To ${area.name.replace(/^The /, "the ")}${go ? ` (go ${go})` : ""}`;
+  }
+
+  /** The way to each place asked for, from everywhere on this map, made once a visit: trees that fall since hardly change it. */
+  private ways: { of: FarmMap; fields: Map<string, WayField | undefined> } = {
+    of: undefined as unknown as FarmMap,
+    fields: new Map(),
+  };
+
+  /** The way on foot from everywhere here to what `find` names, kept under `key` (note 148). */
+  private fieldTo(
+    key: string,
+    find: () => { x: number; y: number; w: number; h: number } | undefined,
+  ): WayField | undefined {
+    if (this.ways.of !== this.map)
+      this.ways = { of: this.map, fields: new Map() };
+    const { fields } = this.ways;
+    if (!fields.has(key)) {
+      const to = find();
+      const { width, height } = this.map;
+      const ground = {
+        width,
+        height,
+        blocked: (x: number, y: number) => this.tileBlocked(x, y),
+        isPath: (x: number, y: number) => this.map.isPath(x, y),
+      };
+      fields.set(key, to && wayField(ground, to));
+    }
+    return fields.get(key);
+  }
+
+  /** ["north", "east"]: the stretches of a way from where the farmer stands. */
+  private legsOf(field: WayField | undefined): string[] {
+    return field
+      ? homeLegs(field, tileOf(this.pos, PLAYER, this.map.tileSize))
+      : [];
+  }
+
+  private exitTo(there: (mapId: string) => boolean): Exit | undefined {
+    const holds = holdsOf(this.state);
+    return exitToward(
+      this.mapId,
+      (id) => maps.getWith(id, holds).exits.filter((e) => exitOpen(e, holds)),
+      there,
+    );
+  }
+
+  /** The way home on foot from here, outdoors and out of sight of the house. */
+  wayHome(): string[] {
+    if (!this.openAir) return [];
+    return this.legsOf(
+      this.fieldTo("house", () => this.exitTo((map) => map === "house")),
+    );
+  }
+
+  /** The way to the hall's door, from anywhere outdoors. */
+  private hallField(): WayField | undefined {
+    if (!this.openAir) return undefined;
+    return this.fieldTo("hall", () =>
+      this.exitTo((map) => map === HALL_ART_MAP),
+    );
+  }
+
+  /** "north about 60 steps, then east": from here to a place of the map page, outdoors. Empty in it, close by, or where none is open. */
+  wayToArea(id: string): string {
+    const within = VALLEY_AREAS.find((a) => a.id === id)?.within;
+    return this.stretch(this.areaField(id), within !== this.mapId);
+  }
+
+  /** The next two stretches of a way. One that only leads off this map says that it goes on: "east a few steps" was read as arriving. */
+  private stretch(field: WayField | undefined, leaves: boolean): string {
+    const go =
+      field && nextStretch(field, tileOf(this.pos, PLAYER, this.map.tileSize));
+    if (!go) return "";
+    return leaves && !go.includes(",") ? `${go}, then along the road` : go;
+  }
+
+  /** "the mountain": the place the way to another one leads by, or empty where it leads straight there. */
+  viaArea(id: string): string {
+    const area = VALLEY_AREAS.find((a) => a.id === id);
+    if (!area || area.within === this.mapId) return "";
+    const to = area.within ? [area.within] : area.maps;
+    const next = this.exitTo((map) => to.includes(map))?.map;
+    if (!next || to.includes(next)) return "";
+    const by = VALLEY_AREAS.find((a) => a.maps.includes(next));
+    return by && by.id !== id ? by.name.replace(/^The /, "the ") : "";
+  }
+
+  private areaField(id: string): WayField | undefined {
+    const area = VALLEY_AREAS.find((a) => a.id === id);
+    if (!area || !this.openAir || area.maps.includes(this.mapId))
+      return undefined;
+    if (area.within === this.mapId) {
+      // The beach is a part of the delta's map: its direction must not end at the delta's edge (note 148).
+      const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+      if (valleyAreaOf(this.mapId, here.x) === id) return undefined;
+      return this.fieldTo(id, () => this.partSpot(area.fromTileX ?? 0));
+    }
+    const to = area.within ? [area.within] : area.maps;
+    return this.fieldTo(id, () => this.exitTo((map) => to.includes(map)));
+  }
+
+  /** The open tile beside the sea, west to east, in the part of the map from column `from` on. */
+  private partSpot(
+    from: number,
+  ): { x: number; y: number; w: number; h: number } | undefined {
+    const { map } = this;
+    for (let x = from; x < map.width; x++)
+      for (let y = map.height - 2; y > 0; y--)
+        if (!this.tileBlocked(x, y) && map.waterKindAt(x, y + 1) === "sea")
+          return { x, y, w: 1, h: 1 };
+    return undefined;
+  }
+
+  /**
+   * "(go east about 30 steps, then north)" after a goal that is somewhere else: the next two stretches of the way. One word
+   * alone turned about with every crossroads passed, and a player stopped believing it (note 148, player 25).
+   */
+  private goalWay(goal: GoalView): string {
+    if (goal.id === "sleep") {
+      const home = this.wayHome()[0];
+      return home ? ` (home: ${home})` : "";
+    }
+    // Its own words say east, along the road: the first stretch may bend another way.
+    if (goal.id === "village") return "";
+    let field: WayField | undefined;
+    let leaves = false;
+    const door = goal.shop ? shopDoor(goal.shop) : undefined;
+    if (door?.map === this.mapId)
+      field = this.fieldTo(`shop:${goal.shop}`, () =>
+        this.map.exits.find((e) => e.id === door.exit),
+      );
+    else if (goal.room && this.mapId === HALL_ART_MAP)
+      field = this.fieldTo(goal.room, () => {
+        const s = this.map.services.find((s) => s.id === goal.room);
+        return s && { x: s.x, y: s.y + 1, w: 1, h: 1 };
+      });
+    else if ((goal.spot || goal.id === "hall") && this.openAir) {
+      leaves = this.mapId !== "hearthwell";
+      field = this.hallField();
+    } else if (goal.where) {
+      const go = this.wayToArea(goal.where);
+      return go ? ` (go ${go})` : "";
+    }
+    const go = this.stretch(field, leaves);
+    return go ? ` (go ${go})` : "";
   }
 
   /** The lesson on screen, how long since the last one was learned, and how far the farmer has walked. */
@@ -2385,6 +2728,7 @@ export class FarmScene extends Phaser.Scene {
             tool: held.kind === "tool",
             thing:
               !g.lessons.includes("act") && this.actionPrompt() !== undefined,
+            row: !g.lessons.includes("row") && this.rowToWater(),
           });
     this.hud.showLesson(
       this.lessonShown
@@ -2397,6 +2741,39 @@ export class FarmScene extends Phaser.Scene {
           )
         : "",
     );
+  }
+
+  /** With the can in hand a small drop stands over each plant that is still dry: wet soil is only a shade darker (note 148, player m6). */
+  private drawThirst(ts: number): void {
+    const held = heldAt(this.state, this.selected);
+    if (!this.growsHere || held.kind !== "tool" || held.tool !== "can") return;
+    const g = this.glints;
+    const view = this.cameras.main.worldView;
+    const bob = Math.floor(this.time.now / 400) % 2;
+    for (const { x, y, plot } of this.store.soil.each()) {
+      if (!plot.crop || plot.wateredToday || !view.contains(x * ts, y * ts))
+        continue;
+      const px = x * ts + ts / 2;
+      const py = y * ts - 3 + bob;
+      g.fillStyle(0x1a1430, 0.9);
+      g.fillRect(px - 1, py - 1, 2, 9).fillRect(px - 2, py, 4, 7);
+      g.fillRect(px - 3, py + 2, 6, 5);
+      g.fillStyle(0x6cc4f0, 1);
+      g.fillRect(px - 1, py, 2, 2).fillRect(px - 2, py + 2, 4, 4);
+      g.fillStyle(0xe8f8ff, 1).fillRect(px - 1, py + 3, 1, 2);
+    }
+  }
+
+  /** Tapping, with the can in hand and enough dry plants that a drawn finger saves work (note 148). */
+  private rowToWater(): boolean {
+    const held = heldAt(this.state, this.selected);
+    const device = this.helpDevice();
+    if (!device.touch || !device.parts.tap || !this.growsHere) return false;
+    if (held.kind !== "tool" || held.tool !== "can") return false;
+    let dry = 0;
+    for (const { plot } of this.store.soil.each())
+      if (plot.crop && !plot.wateredToday && ++dry >= 3) return true;
+    return false;
   }
 
   /** Open the dialogue box with any speaker: a name, and a portrait where one exists (the pet has none). */
@@ -2434,7 +2811,8 @@ export class FarmScene extends Phaser.Scene {
 
   /**
    * A click on a plant too far away says so (note 148). Without this the tool worked the faced tile instead, and a
-   * new player who watered a bed from one spot left its far row dry without knowing.
+   * new player who watered a bed from one spot left its far row dry without knowing. The same for a rock, a tree or
+   * litter that the tool in hand clears: "Nothing to break here" made a player leave a floor's last rock standing.
    */
   private outOfReach(p: Phaser.Input.Pointer): boolean {
     const at = tileAtPointer(this, p);
@@ -2443,9 +2821,14 @@ export class FarmScene extends Phaser.Scene {
     const meant = this.meantAt(p);
     if (
       meant &&
-      (p.rightButtonDown() || this.isFixture(meant)) &&
+      (p.rightButtonDown() || this.isFixture(meant) || this.toolInHand()) &&
       !this.meantBeside(p)
     ) {
+      this.message = "Too far to reach. Step closer.";
+      this.render();
+      return true;
+    }
+    if (p.leftButtonDown() && clears(this, at) && !clears(this, aim)) {
       this.message = "Too far to reach. Step closer.";
       this.render();
       return true;
@@ -2475,6 +2858,12 @@ export class FarmScene extends Phaser.Scene {
   /** True for a door, a shelf, a sign or a counter: a thing that stands there, not a person. */
   private isFixture(at: Vec): boolean {
     return !!(this.map.serviceAt(at.x, at.y) ?? this.map.exitAt(at.x, at.y));
+  }
+
+  /** A tool or the rod in hand, or nothing: a click with it on a person can only mean to talk. */
+  private toolInHand(): boolean {
+    const held = heldAt(this.state, this.selected);
+    return held.kind !== "item" || !!rodById(held.id);
   }
 
   /** True when the player is near enough to a tile to work what stands on it. */
@@ -2552,7 +2941,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** True when the held thing is the hoe, the watering can or a seed packet. */
-  private heldSoilTool(): boolean {
+  heldSoilTool(): boolean {
     const held = heldAt(this.state, this.selected);
     if (held.kind === "item")
       return !!cropOfSeed(held.id) || held.id === MIXED_SEED;
@@ -2560,19 +2949,54 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /**
-   * Holding the mouse with the hoe, can or seeds drags the work along: each new tile
-   * the cursor reaches is dug, watered or planted at once.
+   * Holding Use or the mouse with the hoe, can or seeds drags the work along: each new tile the farmer walks up to or
+   * the cursor reaches is dug, watered or planted at once, where it needs it. By keys this was only promised by the
+   * controls card (note 148, player m21).
    */
   private dragSoilWork(): void {
-    if (!this.mouseHeld || !this.mouseAim || !this.heldSoilTool()) {
+    const mouse = this.mouseHeld && this.mouseAim;
+    if (
+      !(this.mouseHeld || this.controls.useHeld()) ||
+      !this.heldSoilTool() ||
+      this.controls.profile !== "desktop"
+    ) {
       this.dragTile = undefined;
+      this.farDragTold = false;
       return;
     }
+    const held = heldAt(this.state, this.selected);
+    const needs = (v: Vec): boolean =>
+      tapUse(this.state, this.map, held, v.x, v.y) === "use";
     const t = this.aimTile();
+    if (mouse && !this.farDragTold) {
+      const c = tileAtPointer(this, this.input.activePointer);
+      if ((c.x !== t.x || c.y !== t.y) && needs(c)) {
+        this.farDragTold = true;
+        this.message = "Too far to reach. Walk along the row as you hold.";
+        this.render();
+      }
+    }
     const last = this.dragTile;
     if (last && last.x === t.x && last.y === t.y) return;
     this.dragTile = t;
-    if (last) this.use();
+    if (!last || !needs(t)) return;
+    this.rowWorked = true;
+    learn(this.state, "row");
+    this.use();
+  }
+
+  /** The third bed worked with a press of its own: say that a row can be done in one go. */
+  private rowTip(): void {
+    if (
+      this.rowWorked ||
+      this.controls.profile !== "desktop" ||
+      !this.heldSoilTool() ||
+      ++this.singleBeds !== 3
+    )
+      return;
+    const key = keyLabel(loadDeviceSettings().bindings.use ?? "KeyC");
+    this.message = `Hold ${key} or the mouse button and walk along a row to do it in one go.`;
+    this.render();
   }
 
   /**
@@ -2714,8 +3138,7 @@ export class FarmScene extends Phaser.Scene {
    * The hall's restored state is derived from the bundles (`hallRestored`).
    */
   private exitShutForFestival(exit: Exit): boolean {
-    const target = maps.get(resolveMapId(exit.map, this.state.farmType));
-    const at = target?.entry(exit.entry);
+    const at = exitLanding(exit, this.state.farmType);
     if (!at) return false;
     const clock = this.state.day.clock;
     return festivalStepShut(
@@ -3064,6 +3487,12 @@ export class FarmScene extends Phaser.Scene {
     this.render();
   }
 
+  /** Take a thing in the pack in hand, wherever it sits. */
+  holdItem(id: string): void {
+    const at = this.state.inventory.save().findIndex((s) => s?.id === id);
+    if (at >= 0) this.select(at);
+  }
+
   /** The worn hat, as a placeholder block on top of the player sprite. */
   private drawHat(): void {
     const worn = this.state.wardrobe.worn;
@@ -3097,6 +3526,7 @@ export class FarmScene extends Phaser.Scene {
   /** The short scene that opens the Special Orders board (note 65). Shown once. */
   private showOrdersIntro(): void {
     this.state.orders.opened = true;
+    noteFarmCall(this.state);
     this.saveResume();
     this.open("orders", { intro: true });
   }
@@ -3723,6 +4153,51 @@ export class FarmScene extends Phaser.Scene {
     );
   }
 
+  private castLine: Phaser.GameObjects.Graphics | undefined;
+
+  /**
+   * The fishing line in the water, `tiles` out from the farmer, or while the cast charges a ring where it would land
+   * (note 148): the panel used to hide all of it. `bites`: the float is pulled under.
+   */
+  drawCast(
+    what: "aim" | "out" | undefined,
+    tiles: number,
+    bites = false,
+  ): void {
+    if (!this.castLine?.scene) {
+      this.castLine = this.add.graphics().setDepth(DEPTH.glow);
+      this.uiCamera.ignore(this.castLine);
+    }
+    const g = this.castLine.clear();
+    if (!what || tiles <= 0) return;
+    const ts = this.map.tileSize;
+    const here = tileOf(this.pos, PLAYER, ts);
+    const by = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[
+      this.facing
+    ] as [number, number];
+    // The last tile of water is half bank to the eye: the ring lay on dry land there (note 148, player m12).
+    const wet = (d: number) =>
+      this.map.isWater(here.x + by[0] * d, here.y + by[1] * d);
+    const at = tiles + (wet(tiles + 1) ? 0 : -0.4) + (wet(tiles - 1) ? 0 : 0.4);
+    const x = (here.x + by[0] * at + 0.5) * ts;
+    const y = (here.y + by[1] * at + 0.5) * ts;
+    if (what === "aim") {
+      g.lineStyle(3, 0x2e0217, 0.6).strokeEllipse(x, y, 14, 9);
+      g.lineStyle(1, 0xf7f2e1, 1).strokeEllipse(x, y, 14, 9);
+      return;
+    }
+    const down = bites ? 2 : 0;
+    g.lineStyle(1, 0xf7f2e1, 0.8).lineBetween(
+      this.pos.x + by[0] * 14,
+      this.pos.y - 20 + by[1] * 6,
+      x,
+      y - 2 + down,
+    );
+    g.fillStyle(0xf7f2e1, 0.35).fillEllipse(x, y + 1, bites ? 14 : 8, 4);
+    g.fillStyle(0xc23b2e, 1).fillRect(x - 1, y - 3 + down, 3, 3);
+    g.fillStyle(0xf7f2e1, 1).fillRect(x - 1, y + down, 3, bites ? 1 : 2);
+  }
+
   /** Use the held tool on the tile the player faces. Services are Action's. */
   use(): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
@@ -3765,6 +4240,7 @@ export class FarmScene extends Phaser.Scene {
         if (intent.cue === "tool.hoe" && intent.result.ok)
           this.wearOf()?.hoe(aim.x, aim.y, this.time.now);
         this.report(intent.result, true);
+        if (intent.result.ok) this.rowTip();
         // A chop hit shakes the tree (note 119 step 11.7a); a felled one is no longer drawn.
         const held = heldAt(this.state, this.selected);
         if (held.kind === "tool" && held.tool === "axe") {
@@ -4145,7 +4621,22 @@ export class FarmScene extends Phaser.Scene {
           held,
           front,
         );
+        const server =
+          counter && keeperBehind(this.villagers, front, this.facing);
         this.applyAction(intent, front);
+        if (server && this.openedFrame === this.game.loop.frame) {
+          setFlag(this.state, servedBy(server.id));
+          // A present held out over the counter only opened the shop, with no word on how to give it (player m14).
+          this.shopWord =
+            held.kind === "item" &&
+            giftable(held.id) &&
+            !this.state.friendship.giftLimit(
+              server.id,
+              this.state.day.clock.day,
+            )
+              ? `${shownNameOf(server.id) ?? "The keeper"} is serving. For a present, step round behind the counter, or meet them after work.`
+              : "";
+        }
         if ((this.state.flags?.length ?? 0) > flags) this.wakeWaiting();
       },
     );
@@ -4157,6 +4648,7 @@ export class FarmScene extends Phaser.Scene {
     const held = heldAt(this.state, this.selected);
     const gives =
       held.kind === "item" &&
+      giftable(held.id) &&
       this.state.friendship.met(id) &&
       this.state.friendship.canGift(id, this.state.day.clock.day);
     return gives ? `Give ${itemWords(held.id)} to ${name}` : `Talk to ${name}`;
@@ -4186,7 +4678,11 @@ export class FarmScene extends Phaser.Scene {
       // The door's name tag hangs over it, so the prompt goes above that, as over a person.
       return this.isWalkThrough(exit)
         ? undefined
-        : { words: "Go in", tile, person: true };
+        : {
+            words: this.floor && exit.id === "up" ? "Climb up" : "Go in",
+            tile,
+            person: true,
+          };
     }
     if (this.inBed && this.net) return { words: "Get up", tile };
     if (this.onBedHere()) return { words: "Go to bed", tile: this.hereTile() };
@@ -4330,7 +4826,7 @@ export class FarmScene extends Phaser.Scene {
       this.saveResume();
     } else if (r.reason === "taken")
       this.tell("The ledge is bare. Something may turn up next season.");
-    else this.message = "Your backpack is full.";
+    else this.tell(reasonText("backpack full"));
     this.render();
   }
 
@@ -4356,12 +4852,24 @@ export class FarmScene extends Phaser.Scene {
         return nothing("The dehydrator is still drying its batch.");
       const held = heldAt(g, this.selected);
       if (held.kind !== "item")
-        return nothing("Hold 5 fruit or mushrooms and press Action.");
+        return nothing("Hold 5 fruit or mushrooms, then use it.");
       return this.report(loadCaveDehydrator(g, held.id));
     }
     if (g.cave.fruitAt(front.x, front.y))
       return this.report(pickBatFruit(g, front.x, front.y));
     nothing("");
+  }
+
+  /** What to say to a pickaxe swung at a creature: some look like a rock until they wake (note 148, player 25). */
+  private foeAt(at: Vec): string | undefined {
+    const ts = this.map.tileSize;
+    const foe = fightState(this)?.creatures.find(
+      (c) =>
+        Math.abs(c.x - (at.x + 0.5) * ts) < ts &&
+        Math.abs(c.y - (at.y + 0.75) * ts) < ts,
+    );
+    const def = foe && creatureById(foe.kind);
+    return def && `That is alive! Fight the ${def.name} with a weapon.`;
   }
 
   /** Show what an action did, then settle the day, a level choice and the screen. */
@@ -4387,7 +4895,8 @@ export class FarmScene extends Phaser.Scene {
               ? tapStatus(this.state, front.x, front.y)
               : result.reason === "cannot place here" && isHouseMap(this.mapId)
                 ? "It does not fit there."
-                : reasonText(result.reason);
+                : (result.reason === "nothing to mine" && this.foeAt(front)) ||
+                  reasonText(result.reason);
       if (messageKind({ refusal: result.reason }) === "box") this.tell(why);
       else this.message = why;
     } else if (result.note) {
@@ -4436,11 +4945,15 @@ export class FarmScene extends Phaser.Scene {
     else this.render();
   }
 
+  /** Where the farmer wakes after passing out on another map, until the way home begins. */
+  private wakeSpot: ResumeSpot | undefined;
+
   /**
    * Where the player stands, for the resume record. Not in the mines or on a
    * map with a creature table: a tile inside a fight is not safe to restore.
    */
   private resumeSpot(): ResumeSpot | undefined {
+    if (this.wakeSpot) return this.wakeSpot;
     if (this.floor !== undefined || spawnTableOf(this.mapId)) return undefined;
     const ts = this.map.tileSize;
     return {
@@ -4562,9 +5075,14 @@ export class FarmScene extends Phaser.Scene {
   private onBed: boolean | undefined;
 
   private onBedHere(): boolean {
-    if (!isHouseMap(this.mapId)) return false;
-    const t = tileOf(this.pos, PLAYER, this.map.tileSize);
-    return bedPromptAt(this.state, this.mapId, t.x, t.y);
+    return this.bedTile(tileOf(this.pos, PLAYER, this.map.tileSize));
+  }
+
+  /** A tile of a bed that asks "Go to sleep?" when stepped on. */
+  bedTile(t: Vec): boolean {
+    return (
+      isHouseMap(this.mapId) && bedPromptAt(this.state, this.mapId, t.x, t.y)
+    );
   }
 
   /** Stepping onto a bed asks "Go to bed?" once; stepping off and on asks again (note 134 ruling 2). */
@@ -4726,6 +5244,11 @@ export class FarmScene extends Phaser.Scene {
       this.facing = "down";
       this.placeAt(wake.x, wake.y);
     }
+    // Passed out elsewhere: the app closed on the morning's report must not carry on out here (note 148).
+    this.wakeSpot =
+      wake && wake.map !== this.mapId
+        ? { map: wake.map, x: wake.x, y: wake.y }
+        : undefined;
     nightSave(g, sleptAt);
     this.noteSaveFailure();
     this.render();
@@ -4773,6 +5296,8 @@ export class FarmScene extends Phaser.Scene {
     const tags: (LabelTag & {
       rect: TileRect;
       exit: boolean;
+      /** A hall room that is not open yet. */
+      shut?: boolean;
       /** An exit at the map's edge, or a service whose tag shows only near it. */
       edge?: boolean;
       /** How near its tag shows, when not as near as an exit's. */
@@ -4797,7 +5322,8 @@ export class FarmScene extends Phaser.Scene {
       const at =
         nearEdges && edge
           ? edgeTagAnchor(rect, TAG_H / ts)
-          : { x: e.x + e.w / 2, y: e.y };
+          : // Over the top of a street door, which is two tiles tall, and clear of the name of what hangs beside it.
+            { x: e.x + e.w / 2, y: nearAll ? e.y - 1 : e.y };
       tags.push({
         x: at.x * ts,
         y: at.y * ts,
@@ -4827,12 +5353,19 @@ export class FarmScene extends Phaser.Scene {
       tags.push({
         x: (s.x + 0.5) * ts,
         // The party arrives just above the signpost home, so its tag hangs below it (note 147 R6).
-        y: s.kind === "festival-leave" ? (s.y + 1) * ts + LOW_TAG : s.y * ts,
+        // The way down in the mine hangs a tile higher, clear of the name of whoever trains beside it (note 148).
+        // So does the furnace's, clear of its top and the mark over it when a bar is done.
+        y:
+          s.kind === "festival-leave"
+            ? (s.y + 1) * ts + LOW_TAG
+            : (s.kind === "stairs" || s.kind === "furnace" ? s.y - 1 : s.y) *
+              ts,
         text,
         rect,
         exit: isWayService(s.kind),
         near: SERVICE_NEAR,
         there: () => serviceThere(this.state, s.kind, s.id),
+        shut: s.kind === "hall" && !this.state.hall.roomOpen(s.id),
         // A cabin's mailbox keeps its tag: it tells whose cabin it is (note 137 F6e).
         drawn:
           drawnHere("service", s.kind) && cabinOwnerOfId(s.id) === undefined,
@@ -4866,14 +5399,16 @@ export class FarmScene extends Phaser.Scene {
       );
       const label = this.add
         .text(t.x, t.y + offsets[i]!, t.text, {
-          ...TEXT.small,
+          ...TEXT.world,
           // Ink on vellum (the kit's tooltip face) so it reads on any ground.
-          color: INK.ink,
-          backgroundColor: "#d9caad",
-          padding: { x: 4, y: 2 },
+          // A hall room that is not open yet stands back behind the ones that are (note 148).
+          color: group.every((g) => g.shut) ? "#5e5244" : INK.ink,
+          backgroundColor: group.every((g) => g.shut) ? "#a89c86" : "#d9caad",
+          padding: { x: 2, y: 1 },
         })
         .setOrigin(0.5, 1)
-        .setDepth(900)
+        // Over the dusk wash: a sign has to be readable in a dark hall and on an evening road too.
+        .setDepth(DEPTH.glow + 1)
         .setAlpha(
           mode === "always" && group.some((g) => g.there?.() ?? true) ? 1 : 0,
         )
@@ -5443,13 +5978,17 @@ export class FarmScene extends Phaser.Scene {
     drawRooms(this);
     drawCoop(this);
     drawGreenhouse(this);
-    drawFurnace(this);
     drawPackStand(this);
     drawMailbox(this);
     drawCabins(this);
     drawShrine(this);
     drawRequestMark(this);
     drawBuild(this);
+    this.drawHud();
+  }
+
+  /** The clock box, the bars and the toolbar as they are now: also from a screen beside which they still show. */
+  drawHud(): void {
     this.hud.update(
       this.state,
       this.selected,

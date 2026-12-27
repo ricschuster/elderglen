@@ -27,6 +27,8 @@ export interface SocialRow {
   relationship: Relationship;
   /** 0 until met. */
   hearts: number;
+  /** How far the next heart has filled, 0 to 1, so one gift can be seen (note 148). */
+  part: number;
   /** The heart cap now; 0 until met. */
   maxHearts: number;
   talkedToday: boolean;
@@ -48,7 +50,7 @@ export interface ChildRow {
 /** Hearts in a child's row, out of ten. */
 export const CHILD_MAX_HEARTS = 10;
 
-/** Everyone in the roster, the spouse first and then roster order; people not yet met are "???" rows. */
+/** Everyone in the roster, the spouse first, then those met, then the "???" rows of people not yet met, each in roster order. */
 export function socialRows(g: GameState): SocialRow[] {
   const day = g.day.clock.day;
   const m = g.marriage;
@@ -68,6 +70,7 @@ export function socialRows(g: GameState): SocialRow[] {
       met,
       relationship,
       hearts: met ? g.friendship.hearts(v.id) : 0,
+      part: met ? (g.friendship.points(v.id) % HEART) / HEART : 0,
       maxHearts: met ? g.friendship.capHearts(v.id) : 0,
       talkedToday: met && g.friendship.talkedOn(v.id, day),
       weekGifts: met ? g.friendship.weekGifts(v.id, day) : 0,
@@ -76,8 +79,10 @@ export function socialRows(g: GameState): SocialRow[] {
       spouse,
     };
   });
-  // Stardew lists the spouse first (owner, 2026-11-20, SC-186); the rest keep roster order.
-  return [...rows.filter((r) => r.spouse), ...rows.filter((r) => !r.spouse)];
+  // Stardew lists the spouse first (owner, 2026-11-20, SC-186). Those met come before the strangers: a friend stood
+  // several screens down among the "???" (note 148, player m4).
+  const place = (r: SocialRow): number => (r.spouse ? 0 : r.met ? 1 : 2);
+  return rows.sort((a, b) => place(a) - place(b));
 }
 
 /** Another player in the session, for the top of the Social tab (note 53, 2026-11-20). */

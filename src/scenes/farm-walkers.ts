@@ -1,3 +1,4 @@
+import { DEPTH } from "./depth";
 import { deckLift } from "../core/decklift";
 import Phaser from "phaser";
 import walkerData from "../content/walkers.json";
@@ -102,9 +103,9 @@ export class WalkState {
    */
   busy = new Set<string>();
 
-  /** Pause a person for a moment because the player talked to them. */
-  hold(id: string, now: number): void {
-    this.heldUntil.set(id, now + walkerData.talkHoldSeconds * 1000);
+  /** Pause a person for a moment because the player talked to them, or for `ms` while the player walks up. */
+  hold(id: string, now: number, ms = walkerData.talkHoldSeconds * 1000): void {
+    this.heldUntil.set(id, now + ms);
   }
 }
 
@@ -209,13 +210,13 @@ export function syncVillagers(
         .setOrigin(0.5, PLAYER_ORIGIN_Y);
       const tag = farm.add
         .text(0, 0, v.name, {
-          ...TEXT.small,
+          ...TEXT.world,
           color: "#ffffff",
           backgroundColor: "#000000aa",
           padding: { x: 2, y: 1 },
         })
         .setOrigin(0.5, 1)
-        .setDepth(900);
+        .setDepth(DEPTH.glow + 1);
       const shadow = new FollowShadow(farm, 10);
       const colour = paradeHatColour(v.id, clock.day);
       const hat = colour

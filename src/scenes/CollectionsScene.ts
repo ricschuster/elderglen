@@ -100,9 +100,7 @@ export class CollectionsScene extends Phaser.Scene {
       // Once the bridge scene has played, the tracker says so (note 63). Not in the percent.
       scenePlayed(this.state, BRIDGE_SCENE)
         ? "The road to Evenglade is open."
-        : footWords(
-            "Arrows: move   Enter: open   Esc: close   The valley total drops when a new ring ships.",
-          ),
+        : footWords("Arrows: move   Enter: open   Esc: close"),
     );
     if (this.open?.entries) return this.showGrid(this.open);
     this.grid?.destroy();

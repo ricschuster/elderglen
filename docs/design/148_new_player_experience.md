@@ -50,8 +50,9 @@ Claude's criteria. The goal is met when every row is met by the evidence named, 
 **Fresh players.** The proof for rows 2, 3 and 8 is a player who knows nothing: an agent that sees only the screen and sends
 key presses and clicks (`scripts/playtest/fresh.mjs`), and may not read the code or the notes. The game stands still while it
 thinks. One plays before any change (the baseline). On the final build three play the first days, one of them by touch, and
-others start from later saves and are asked what they would do next. Passing means: nothing rated 4 or 5 of 5 for
-frustration, an overall rating of 2 or less from each, and the right answer to "what is your next goal". It is not a real
+others start from later saves and are asked what they would do next. Passing means: nothing rated 3 or more of 5 for
+frustration (the owner, 2026-12-26: "No way 95% is possible with a 3"; until then it was 4), an overall rating of 2 or less from
+each, and the right answer to "what is your next goal". AI players are fine as proof (same day). It is not a real
 person, so the owner's own look stays the last word.
 
 ## Design
@@ -150,10 +151,45 @@ Filled in as packages land.
   control in `.claude/worktrees/lore`; the owner says when to stop it.
 - **Seen once, not explained:** the page reloaded by itself on entering the store in three early runs of `reading.mjs`.
 
-### Coordinator's state (2026-12-26, evening)
+### Coordinator's state (2026-12-27)
 
-- **Fresh players done:** 4, 5 and 6 (first days, 4 by touch) and 7 and 9 (later farms, 9 by touch) passed. Rows 2, 3 and 8 are met.
-- **Left:** the full playtest round, `npm run check`, the pull request, both tablets. Handoff: `docs/handoffs/2026-12-26b.md`.
+**Way of testing since 2026-12-27 (owner's choice):** long players were slow, so (1) `scripts/playtest/tap-sweep.mjs` taps every person,
+counter, sign and way out on every map of a saved farm and checks the way words, the goals and the goal box; (2) test players get one short
+mission each from a saved farm (buy seeds, reach the mine, catch a fish, cook or smelt, give a gift, hand in at the hall), about 30
+commands; (3) only then the long runs, by touch on day 60 and by keys on day 29, as the final exam. Player 31 was stopped for this.
+The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 572 taps after the fixes, all of them the script's own
+(a heart event on arrival, the debug button) or trifles.
+
+| Mission | Commands (wasted) | Rated 3 or more | Answer |
+| --- | --- | --- | --- |
+| 1, buy, plant and water (touch, day 60) | 44 (20) | Store door opened the Request Board; a tap on the shopfront did nothing; huge names; map words behind a button | All fixed; to be replayed |
+| 2, reach the mine | 33 (2) | Pillars looked like blocks to break; no floor number; the goal box over the mine door; the gilded letter; three callers at one door | Pit props, "The mine, floor N", the box makes room, letter gone, one caller a morning; to be replayed |
+| 3, catch a fish (touch, day 29) | 19 (2) | The panel hid the whole pond; a full cast fell on dry ground | Panel at one side, line, float and landing ring drawn, a long cast drops in the nearest water; to be replayed |
+| 4, make a friend, give a gift (touch, day 29) | 33 (11) | Nobody in sight at 7:30 and no word why; friends far down among the "???"; no sign whether the gift helped | "The village is still at breakfast. People come out from about 9:00 am."; those met lead the list; a heart fills bit by bit and the box says how the gift went down |
+| 5, hand in at the hall (touch, day 60) | 23 (1) | The bundle just given to fell far down the journal; "You learn to build one" about a jar the farm has | It stays second in the journal, the hall says how many more finish it, and the words know what the farm has |
+| 6, buy, plant and water again (day 60) | 40 (6) | Dry and wet beds look alike; a list of 19 with no sign that it moves; an hour and a half before a shut store; the road's edge did not lead off | A drop over each dry plant while the can is held; arrows on every long list; the shut door says what is open; a road leads off over its whole width (11 roads were wider than their exit) |
+| 7, the mine again (day 60) | 30 (1) | A walk to a rock crossed the ladder down; hit by creatures and no word of a weapon | A walk goes round ladders and exits unless one is tapped; signs Up, Down and Out; the box and the first hit say that Maren gives a weapon |
+| 8, fish and gift again (day 29) | 43 (12), 3 of 5 | A finger held on the pond opened the panel and cast nothing, so the player shut it, for ever; how much a gift helped cannot be seen | The held finger charges the cast; "Stop fishing" in place of "Close"; the words say how to move the bar; "The next heart is 26% full." in the box and on the person's page |
+| 9, weapon, fight and smelt (day 60) | 51 (3), 4 of 5 | A full pack is told only when the bar is done; other bars grey with no word why; the weapon lands in the hidden row; Maren only says her name; a walking tap on the goal box opens the journal; the map sends one north-west for mines drawn north-east | All fixed: both reasons are said at once; the weapon comes to hand when taken, and when a creature is tapped; Maren shows the weapons after her first words; by touch the box lets a finger through; "The way leads by the Forest." |
+| 10, buy, plant and water, third time (day 60) | 38 (8), 4 of 5 | **Nothing: passed.** At 2: an hour before a shut store; "Lead me there" gives way to the goal at the next border; browns of soil and road alike in fall | None needed |
+| 11, the hall again (day 60) | 20 (1), 4.5 of 5 | **Nothing: the first mission to pass.** At 2: "fall" beside "Autumn", the smithy not known by its look, the goal box over the Larder's name | Season words: a question for the owner |
+| 12, fish and gift again (day 29) | 34 (6), 4 of 5 | Casting: five casts at 7:10 am with "Nothing is biting", bait spent each time, and a ring that seemed to lie on the bank | No fish are out in the pond before 8: the panel says so before the cast and from what hour they bite; the ring lies on the water; the clock box follows the fishing |
+| 13, weapon, fight and smelt again (day 60) | 49 (6), 4 of 5 | The free weapon was refused for a full backpack, so something had to be thrown away | Maren takes the stack worth least and keeps it, free to take back; the map's button no longer covers the way home |
+| 14, fish and gift again (day 29) | 41 (10), 4 of 5 | Beside the store keeper the hint said "Talk to", yet a tap opened the shop; "bite from 8:00" while the clock stands under the open panel | Beside a keeper a tap means the person, and a shop opened with a present in hand says how to give it; "Wait for the fish" passes the time, up to three hours |
+| 15, weapon, fight and smelt again (day 60) | 53 (8), 4 of 5 | The farmer lost behind see-through trees; a full backpack kept the bar in the furnace and a thing was thrown away | See-through trees are drawn behind the farmer; the furnace offers to ship the stack worth least |
+| 16, fish and gift again (day 29) | 28 (7), 4 of 5 | **Nothing: passed.** At 2: a visitor's scene swallowed a tap; the store was still shut | |
+| 17, weapon, fight and smelt again (day 60) | 46 (6), 4 of 5 | "Dropped 1 gloop jelly", but with a full backpack it stayed on the ground unsaid and was taken for lost | The line says that it lies on the ground, and why. Played again inside the long run on day 60 |
+| 18, long run by touch (day 60) | about 120, 4 of 5, would play again | Forty plants watered one tap each: the drawn row was not noticed; Craft and Hats stood where a finger walks north | A tip after the third single bed, "11 beds watered." after a drawn row; by touch both buttons are gone, the Menu has them |
+| 19, long run by keys (day 29) | about 122 (30), 4 of 5, would play again | The village hall took 12 commands to find; a rock closed the way north and nothing said so | The map's Hearthwell button leads to the hall; pushing at a rock or a branch names it and its tool; a click with a tool or the rod on a person talks to them |
+| 20, long run by touch again (day 60) | about 150 (20), 4 of 5, would play again | A full backpack away from home left only Trash; three slots of each toolbar row never found; the lead to the farm ended at the wood's edge at night | Pack: "Send home" ships a stack while the backpack is full; Row pages through every slot ("1-9 / 24"); "Lead me home" goes to the house door |
+| 21, long run by keys again (day 29) | about 118 (15), 4 of 5, would play again | Watering by keys: Space did nothing and holding C while walking did not work, though the card promised it; the crop box covered the farmer | Both work now, with a tip after the third single bed; no crop box beside a farmer with the can, the hoe or seeds in hand |
+| 22, long run by touch again (day 60) | about 116 (12), 4 of 5, would play again | A full backpack: loot and a fish stayed on the ground, and nothing said how to make room | Every such message names "Send a stack home from the Pack in the Menu"; the Pack says it too; an empty jar says what it takes; fishing lines no longer overlap |
+| 24, long run by keys again (day 29) | about 112 (12), 4 of 5, would play again | Nothing above 2 | **Passed** |
+| 25, long run by touch again (day 60) | 130 (9), 4 of 5, would play again; two days, not three | Nothing above 2 | **Passed**; the coop now also says how to make room |
+
+- **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
+- **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.
+- **Reports to the owner** as summary tables with a clear verdict.
 
 #### What the fresh players met on the new build
 
@@ -298,6 +334,275 @@ hall and handed in six kinds of goods. **A pass.** So the later saves have playe
 | The furnace says 6 h 26 min for an iron bar that takes 2 h | 2 | The test's own save: its clock was set back from the evening |
 
 Check: `scripts/playtest/way.mjs`.
+
+**Players 10, 11 and 12** (new games on the build of #1207: touch on the Standard farm, keys on the Woodland farm, keys on the
+Standard farm): frustration 2, 2 and 1.5, all found shop and hall on day 1, all right about the next goal and the long one.
+11 and 12 met nothing above 2. **10 met a 3, so it does not pass by the owner's rule.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| A tapped villager had walked on when the player got there (10; 12 chased people too) | 3 | They stop and wait, the farmer goes to where they are, and a tap on their head, their name or just beside a walker counts |
+| A keeper behind a shop counter cannot be greeted for the five hellos (10, 12) | 2 | Being served counts as the hello; the counter still opens the shop only |
+| Taps meant for the ground hit Hats, the goal line, the bin (10) | 2 | Open |
+| X beside the shop counter does nothing one step to the left (11) | 2 | Open |
+| Wet and dry soil are close in colour (11); road and field too (12) | 2 | Open |
+| The Water Room is an empty window until it opens (12) | 2 | Open |
+| Name tags and signs on top of each other (all) | 1 to 2 | Open |
+
+**The open threes of earlier players, settled the same day:** the mine floors are lighter (all bands but the bright Cold Deeps,
+`mine-bands.json`; the colours of note 129 ruling 11 stay, floors 31 to 39 stay the darkest). Every counter, board and shelf in
+every building answers (`scripts/playtest/answers.mjs`); only the farm cave offered a box and a dehydrator that were not there
+yet, which is fixed. The woods of player 7: the tracks are plain and trees fade; it walked by timed key presses.
+
+Checks: `scripts/playtest/people.mjs`, `answers.mjs`.
+
+**Player 13** (touch only, 155 commands, days 1 to 4, on 693bf04b): frustration 2 of 5, would play on, planted 3 commands after control,
+found the shop and the hall on day 1. One moment cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Lost in the trees of its own farm at bedtime; the goal and the map did not say where the house is | 3 | "Go to bed for the night (home: south-east)", and the Map says it under "You are here" every day (`core/homeway.ts`) |
+| Taps on the river did nothing and said nothing | 2 | "No way there from here." |
+| Holding a finger on a plant showed no days left | 2 | The harness's fault: its hold was a mouse press, not a finger. It is a real touch now, with a picture while it is held |
+| Many taps for a long walk; taps near the top hit the buttons; blue flowers look pickable; wet and dry soil alike | 2 | Open |
+| The cart picture does not show what Lane points at; Alder says who he is again on day 2; the mailbox takes no tap when empty | 1 | Open |
+
+Check: `scripts/playtest/way.mjs`, `tests/homeway.test.ts`.
+
+**Player 14** (touch only, 150 commands, days 1 to 4, on 93b7a8be): frustration 2 of 5, would play on, planted 3 commands after control,
+shop and hall on day 1. One moment cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Half a day in the Forest's trees on the way home: the Map said "Home: east", the road goes north first | 3 | The way home is the way on foot, by the roads: "east, north, east, then south" |
+| "Clear sky" stood over the goal line for hours (player 13 too) | 2 | The next touch puts it away |
+| Alder beside Odette behind the counter: a tap on either is the counter | 2 | Open: a counter is the shop (owner's ruling); Alder comes to the farm the next morning |
+| Decorative flowers look like forage; taps near the top hit the buttons; wet and dry soil alike | 2 | Open |
+| Tags cut off by the buttons; the gilded letter; the journal's "how to get a good"; "since spring" on the first day of spring | 1 | The last two reworded, the rest open |
+
+**Player 15** (touch only, 163 commands, days 1 to 4, on 4d441651): frustration 2 of 5, would play on, planted 5 commands after control,
+shop and hall on day 1, first good handed in on day 2. "Home: south" and "home: north-east" brought it back. One moment cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Watering, 5 to 7 commands each morning; a second tap dropped the plant being walked to, a drawn finger walked to the pond | 3 | Taps on beds line up; a finger drawn along a row does the row once it is lifted (can, hoe, seeds, fertilizer); a tip and the goal say so |
+| The hall's doorway took a tap only on its middle tile | 2 | The jamb and the rubble beside a door mean the door |
+| Taps where nobody can walk said nothing | 2 | They did; the line was gone before the picture. The harness now reports short news |
+| The debug button opened by mistake | 2 | Not in a real build, and no longer in the harness |
+| Buttons catch walking taps; wet and dry soil alike; the gilded letter; hard to see under trees; the west lane ends at the library | 2 | Open |
+| A villager walked off; the empty mailbox says nothing; tags cut off by the buttons; the 8 by 8 block of spring onions looks like a field | 1 | Open |
+
+Check: `scripts/playtest/watering.mjs`.
+
+**Player 16** (touch only, 145 commands, days 1 to 4, on f5edc5ca): frustration 2 of 5, would play on, planted 5 commands after control,
+shop and hall on day 1. Three things cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Half a day looking for a daffodil among flowers that are only scenery | 3 | The goal asks for a wild good that lies out today, sends the player where it lies and shows its picture; what can be picked glints now and then (`forage-glint.ts`) |
+| A finger drawn from a wet plant, or from beside the row, led the farmer off to the house | 3 | It works the row wherever it begins, and the farmer waits for it to lift |
+| Beds it thought it had watered lagged behind; wet and dry soil look alike (every touch player said so) | 3 | Wet soil is a clear step darker and cooler (`soil-layer.ts`) |
+| People walking past caught the taps on the store's door; "the smithy" is not known; lost off the forest path until the Map's "Home:" | 2 | Open; the Map did its work |
+| Tags cut off by the buttons; the gilded letter; no portrait for Dilly; "Will you keep them?" has no yes or no | 1 | Open |
+
+Check: `scripts/playtest/watering.mjs`, `tests/forage-goal.test.ts`.
+
+**Player 17** (touch only, 128 commands, days 1 to 4, on de9fc9cb): frustration 2 of 5, would play on, planted 4 commands after control,
+shop and hall on day 1. **Nothing cost more than 2: passed.** "Dragging a finger to hoe, plant and water a row is excellent. It was the
+best thing in the game."
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Queued drags and taps on people went astray as the view moved | 2 | Mostly from still pictures |
+| A tap to walk chopped a tree; the house door lay under the Menu button; grown crops hide wet soil | 2 | Open |
+| "No way there from here" toward a person | 2 | Its taps were on the river |
+| The gilded letter; no portrait for Dilly; "Will you keep them?" has no choice; tags cut off by the buttons | 1 to 2 | Open, the letter for the owner |
+
+**Player 18** (keys, Woodland farm, 172 commands, days 1 to 4, on de9fc9cb): frustration 2 of 5, would play on, planted 5 commands after
+control, shop and hall on day 1, two goods handed in. One thing cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| A dandelion for the hall: the closed Water room stands in the way and offered the same "Look at the shelf"; the way round it was not seen | 3 | A scroll's prompt names its room and says "not ready yet"; the goal names the room inside the hall; closed rooms' tags stand back; an arrow bobs under the scroll that takes what you carry, and small lights lead there until its first gift (`hall-way.ts`) |
+| "Any 3 of the goods below finish it" beside "any 4 of 6" | 2 | "Any 3 more" |
+| Watering by mouse as the view shifts; snagging on posts and the bridge | 2 | Mostly from still pictures |
+| Tags stack over people and buildings; crowns hide crops | 2 | Open |
+| The mailbox shows no key; "the smithy" is not known | 1 | Open |
+
+Check: `scripts/playtest/hall-way.mjs`, `tests/hall-room-words.test.ts`.
+
+**Player 19** (keys, Woodland farm, 130 commands, days 1 to 4, on 79b66267): frustration 2 of 5, would play on, planted 7 commands after
+control, hall and shop on day 1, a wild leek handed in. **Nothing cost more than 2: passed.** "The trail of little lights to the right
+scroll in the hall worked at once." It had read commit messages, so its use of the drag and the lights is not quite a newcomer's.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Watering by mouse as the view shifts; one blind walk to the river | 2 | Mostly from still pictures |
+| Snagging on posts, a flower box and bridge ends; the walk to the hall is long; tags overlap | 2 | Open |
+| The Female look reads as a boy | 2 | Open |
+| The gilded letter; Lane points at smoke that is not in the picture; Cordelia says "come in" to a player inside; "No" looks chosen in the sleep box | 1 | Open |
+
+**Player 20** (keys, Standard farm, 170 commands, days 1 to 4, on 79b66267): frustration 2 of 5, would play on, planted 5 commands after
+control, shop and hall on day 1. One thing cost 4 and two cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The hall took one log a press for a bundle that wants 50 | 4 | One press hands in all of the stack the bundle still wants, and says how many are to go |
+| Twigs, stones and bushes stop the farmer dead | 3 | A farmer who keeps pushing at one small thing steps round it (`laneRound`), unless it can be used or the tool in hand clears it |
+| Caught behind the side wall of the village bridge | 3 | The same: the farmer steps up onto the deck |
+| At 50 wood the goal turned from the chest to the hall | 2 | The first wood stays with the chest goal |
+| A painted daisy taken for a glint; the reach of clicks; the Water room's scroll in the way | 2 | Open; the floor lights did lead it to the right shelf |
+| Large name tags stack; the toolbar at the top covers them in the hall; the washes over closed rooms look like a fault | 1 | Open |
+
+Check: `scripts/playtest/round.mjs`, `tests/movement.test.ts`.
+
+**Player 21** (keys, Standard farm, 150 commands, days 1 to 4, on ba7e3824): frustration 2 of 5, would play on, planted 4 commands after
+control, shop and hall on day 1. One thing cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Stones and sticks under the cliff and by the house stopped it dead on the way home, as they did player 20 | 3 | Seven pieces that shut the short way from the Forest road are gone from the Standard farm; the farmer steps round two in a row, and with any tool: only before what that tool clears do they stand a second longer |
+| No wild good met | 2 | Open; one is named with its place and picture |
+| The reach of clicks; tags stack; crowns hide the trunk | 2 | Open |
+| The gilded letter; the toolbar at the top; the road's straight edge through the cliff | 1 | Open |
+
+Check: `scripts/playtest/round.mjs`, `tests/movement.test.ts`.
+
+**Player 22** (keys, Standard farm, 131 commands, days 1 to 4, on bccc06ce): frustration 2 of 5, would play on, planted 4 commands after
+control, shop and hall on day 1, and the Spring Foraging bundle finished on day 1 ("the high point"). **Nothing cost more than 2: passed.**
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The Water room opened in place of the Foragers' Shelf: an empty panel | 2 | Its prompt names it and the lights lead past it; open: the empty lists |
+| The crop card covers the tiles beside it; a dandelion among trees took three tries; the shop was not open yet | 2 | Open |
+| The gilded letter; "No" looks chosen in the sleep box; one parsnip told under two bundles | 1 | Open |
+
+With players 17 (touch, Standard) and 19 (keys, Woodland) that is three new games passed, each on the build of its day: what changed after
+player 17 is the hall's words and lights, handing in, walking round things and seven pieces of litter.
+
+**Player 23** (touch only, a farm on day 60, 160 commands, three days, on bccc06ce): frustration 2 of 5, would play on, knew what to do
+by the ninth command from the Journal, and finished two bundles in two days. Three things cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Holding a finger on the fishing panel did nothing: a true fault, the panel took every press on it, so only the keys or a press outside it cast a line | 3 | Presses on the panel count (`cast.mjs`) |
+| "No way there from here" and the farmer stands still while the clock runs | 3 | The farmer goes to the nearest tile that can be reached (`nearestReach`); a tap on the middle of a pond with the rod fishes from its bank |
+| The hall in the evening is deep purple, tags and all; the farm at ten is too dark to find the farmer, the door or the furnace | 3 | Night a step lighter in the same colours, and rooms less purple. Lighter than notes 129 and 131 first ruled; **the owner approved the lighter nights on 2026-12-27** |
+| The goal box covers the north; one bar at a time in the furnace; long walks | 2 | Open |
+| "7 h 26 min left" on an iron bar; a hen named as the cat | 2 | From the simulated save: it set the job later than its clock, and named the hen |
+
+Check: `scripts/playtest/cast.mjs`, `scripts/playtest/dark.mjs`, `tests/nearest-reach.test.ts`.
+
+**Player 24** (touch only, a farm on day 60, on dfcf8a40): frustration 2 of 5, would play on. Five things cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The rows of the backpack that are not bought yet read as free space | 3 | Fainter, with "Your backpack ends here. A bigger one is sold at the general store." |
+| The furnace's rows moved up under the finger when a bar was taken | 3 | The Take row keeps its place |
+| Five copper bars took five visits | 3 | The furnace holds five batches of one bar (`FURNACE_HOLDS`), each in its own time. Stardew's holds one |
+| "Take it to the Hearth": which way? | 3 | The goal line ends with the first stretch of the way on foot, "(go west)", outdoors and in the hall |
+| Lost on the way to the delta | 3 | A place picked on the Map says its way: "From here: south, west, then south." |
+
+Check: `scripts/playtest/ways.mjs`, `tests/furnace.test.ts`, `tests/homeway.test.ts`.
+
+**Player 25** (keys, the farm of day 29, into the mine; not a pass): frustration 4 of 5, "nearly all from the mine; without
+it about 2". Would play on for the farm, the fishing and the hall.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| The ladder up did nothing on every floor under the first, so the way out was to be knocked out | 5 | An error since #810, met on the tablet the same day and mended (`exitLanding`) |
+| Every rock but one broken and no ladder down; "Nothing to break here" at the last one | 4 | It was a geode two tiles off, and the pickaxe swung at the empty tile in front. A click on a rock, tree or litter the tool clears, out of reach, now says "Too far to reach. Step closer." A struck rock shows cracks (`rock-cracks.ts`) |
+| The goal's direction turned about with every crossroads passed | 3 | It names two stretches: "(go east, then north)" |
+| A Rock Crab taken for an odd rock | 2 | The pickaxe on a creature says "That is alive! Fight the Rock Crab with a weapon." |
+| "have 0" in the furnace, bright Smelt buttons with no ore | 1 | "you have 0", and the row is dim |
+
+`scripts/playtest/mine-dig.mjs` keeps the first two.
+
+**Player 26** (new farm) was cut off on its first day by the harness, not by the game; nothing it met was above 2.
+
+**Player 27** (touch, on a tablet, the farm of day 60; not a pass): frustration 2 of 5, would play on.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| The furnace's time left went backwards | 3 | The next bar is counted from the whole batch (`nextBarIn`) |
+| Oriel's trunk: "no room for the seeds" | 3 | "Make room in your backpack to take ten of them." |
+| "Go to sleep?" on the way to the trunk | 3 | A tap's way goes round the bed unless the bed is tapped |
+| A full backpack and no word what to do | 3 | "Sell something, or put it in a chest.", in the message box |
+| No direction to the Beach from the delta | 3 | The goal and the Map point to the beach itself |
+| A bite was over before it could answer | 3 | Kept: the harness shows still pictures, and a person has 1.4 s and a sound |
+| "You need more of that." at the dehydrator | 2 | "It takes 5 of those at once." |
+
+**Player 28** (touch, on a tablet, the farm of day 29; not a pass): frustration 2 of 5, would play on.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| A sweet pea would not be picked, no reason seen | 4 | The full backpack opens the message box |
+| The dark arch in the mine: every tap talked to Maren or hit the dummy | 4 | A sign "Way down"; a tap on a place wins from a mere name over it; Maren trains in front of the dummy, clear of the arch |
+| Take in the furnace with a full backpack | 3 | The furnace says it before Take is pressed |
+| The spice berry looks like grapes | 3 | New picture: one red berry in an open husk |
+| "No way there from here." with the rod by the water | 2 | The farmer walks to the bank and casts |
+| "No ore to ship." runs into the panel below | 1 | It stands in the middle of the empty slots |
+
+**Player 29** (touch, in the browser, the farm of day 60; not a pass): frustration 2 of 5, would play on. Two bundles done.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| A late press at the bite began a new cast unseen, bait after bait | 3 | A bite waits 2 s (was 1.4); for 0.8 s after a miss a press does nothing; "Tap when the ! shows." |
+| The farmer cannot be seen at night in the delta | 3 | Nights a step lighter (0.36, 0.29, 0.56), rain and the Secret Woods with them; still no light about the farmer |
+| Walked past the turn, and the way words turned about | 3 | The first stretch has its length: "(go south about 20 steps, then east)" |
+| Six hours to the sea | 3 | The harness: 9 s of waiting after each tap. The way is 185 tiles, 55 minutes. Test players now have `arrive` and `bite` |
+| The end of the shop counter led round behind it | 2 | A counter serves along its whole length |
+| Taps on water with the can did nothing, without a word | 2 | The can is filled from the nearest bank; a refusal is said |
+| "Build a preserves jar" with one at home | 2 | Away from the farm the goals saw no machines, crops or fruit trees; they read the home farm now |
+| Lure buttons on a rod without a lure slot | 1 | Gone there |
+
+**Player 30** (touch, in the browser, the farm of day 60, with the answers to player 29; not a pass): frustration 3 of 5, would play
+on. One bundle done, and goods handed in to three more.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| A tap on the shopkeeper with the rod in hand gave the rod away | 5 | Tools, rods, weapons, rings and boots are never a gift |
+| Could not find how to buy: her head and name only chatted | 3 | Once she has had her talk, and no gift is in hand, a tap on her or her name opens the shop. The backpack page says where the bigger one stands |
+| Never reached the mine: the map's words gave no lengths and were gone with the map | 3 | The map says how far, and "Lead me there" keeps the way in the box under the clock until the place is reached or the day ends |
+| The goal box cut its own way off | 2 | Up to eight lines |
+| "Go east a few steps" for a hall far away | 2 | A way that only leads off this map ends in "and on" |
+| No word of the catch: a finger still down cast again | 2 | A press does nothing for 0.8 s after a catch |
+| "You are not tired" to a tap with an egg in hand | 2 | "You are not tired enough to eat." |
+
+Found along the way: menus opened and closed without their sound when the drawing was slow, for the sound watch ran on a timer the
+browser holds back. It runs on the game's own frames now. Checks: `scripts/playtest/new-player-3s.mjs`, `way-parts.mjs`, `audio.mjs`.
+
+#### The tablet tour (2026-12-27)
+
+The owner connected both tablets and asked Claude to play them. The game was played by touch over the cable, as a new farm and as
+the farm of day 60, with a freeze recorder running. What a browser on the computer had not shown:
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Continue on a farm saved in the village stopped the game for good | 5 | `uiCamera` is made first in `create()`; `scripts/playtest/resume.mjs` continues on every kind of map |
+| Every tap froze the game for up to a second on the farm | 4 | Whether a map has soil is worked out once (`src/core/map.ts`), and the map check runs only in development |
+| New game, then Back, and Continue opened the first farm of the list, not the last one played | 4 | The slot is taken when the farm is made, not when the page opens |
+| Opening the Map froze; Continue gave no sign for seconds; a scroll that ended on a row pressed it | 3 | One upload of the art; "Loading"; a scroll is no tap |
+| Standing by the river with the rod out, a tap on the water said "No way there from here" | 3 | The nearest bank that touches water is walked to, and the cast starts at once there (`nearestBank`) |
+| The device keyboard covered the name on the New game page | 3 | Letter keys of the game's own |
+| "See what the general store sells" led to the hatter | 2 | A goal at a shop says the way to its door (`shopDoor`) |
+| A long goal lost its way words | 2 | The goal line has five lines |
+
+Played and good: the title, a new farm, the walk by lamplight, sleep, the shop, goods handed in at three shelves of the hall, mining,
+the ladder, crafting, Continue in the village, the Forest and after a time in the mine.
+
+Second round, the same day, on both tablets:
+
+| What was met | Severity | Answer |
+| --- | --- | --- |
+| The ladder up in the mine threw an error | 4 | Mended, see player 25 |
+| Android's Back button left the game at once | 3 | Back closes a panel, opens the menu in play, and leaves only from the title (`backbutton.ts`, `MainActivity.java`) |
+| Passed out in the village: awake at 6:00 on the same river bank | 2 | Every pass-out ends in the own bed (note 134 ruling 3), also when the app is closed on the morning's report |
+| A tap on the coop walked out by a faded Door tag | 2 | Faded tags catch no taps |
+| A big box after each beaten creature | 2 | A small line at the side |
+| A chest could not be set down from a few tiles off | 2 | The farmer walks over and sets it down |
+| "Ask Maren" with Maren out | 2 | The goal names the weapon rack |
+| "Go in" on the ladder up, "The inn and kitchen opens" | 1 | "Climb up", "The inn opens" |
 
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 

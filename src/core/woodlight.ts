@@ -22,10 +22,10 @@ const DIM: Readonly<Record<string, Readonly<Record<Season, Rgb>>>> = {
  * The dark the wood keeps at full night: lighter and greener than elsewhere. Its ground and
  * its crowns are the darkest in the valley, and a player must see themselves and a creature (R6).
  */
-export const WOOD_NIGHT: Rgb = [0.27, 0.3, 0.42];
+export const WOOD_NIGHT: Rgb = [0.4, 0.42, 0.57];
 
 /** The same in rain, whose own cast darkens it once more. */
-export const WOOD_NIGHT_RAIN: Rgb = [0.46, 0.48, 0.5];
+export const WOOD_NIGHT_RAIN: Rgb = [0.52, 0.54, 0.57];
 
 /** Whether a map lies under the old wood's crowns, with a light of its own. */
 const isDeepWood = (mapId: string): boolean => DIM[mapId] !== undefined;

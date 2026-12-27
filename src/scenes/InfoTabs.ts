@@ -35,11 +35,11 @@ const hearts = (n: number, max: number): string =>
   "♥".repeat(n) + "♡".repeat(Math.max(0, max - n));
 
 const TASTE_WORD: Record<Taste, string> = {
-  love: "loves",
-  like: "likes",
-  neutral: "is fine with",
-  dislike: "dislikes",
-  hate: "hates",
+  love: "loves it",
+  like: "likes it",
+  neutral: "finds it all right",
+  dislike: "does not like it",
+  hate: "hates it",
 };
 
 const DIGITS = [
@@ -316,11 +316,19 @@ export class SocialScene extends Phaser.Scene {
     y: number,
     add: <T extends Phaser.GameObjects.GameObject>(o: T) => T,
     unit = 3,
+    part = 0,
   ): void {
     for (let h = 0; h < 10; h++) {
       const key =
         h < n ? "ui-heart-full" : h < cap ? "ui-heart-empty" : "ui-heart-grey";
-      add(icon(this, x + h * (7 * unit + unit), y, key, unit));
+      const at = x + h * (7 * unit + unit);
+      add(icon(this, at, y, key, unit));
+      // The next heart fills from the left, past its outline at once, so a first talk or gift shows.
+      if (h === n && h < cap && part > 0) {
+        const next = icon(this, at, y, "ui-heart-full", unit);
+        const w = 1 + Math.ceil((next.frame.width - 2) * part);
+        add(next.setCrop(0, 0, w, next.frame.height));
+      }
     }
   }
 
@@ -378,7 +386,7 @@ export class SocialScene extends Phaser.Scene {
         },
       ),
     );
-    this.drawHearts(r.hearts, r.maxHearts, 270, y + 12, add);
+    this.drawHearts(r.hearts, r.maxHearts, 270, y + 12, add, 3, r.part);
     // Two gift boxes (none for a spouse) and one talk box.
     if (!r.spouse)
       for (let n = 0; n < r.weekGiftLimit; n++)
@@ -421,7 +429,27 @@ export class SocialScene extends Phaser.Scene {
       LIST_TOP + 116,
       add,
       4,
+      r.part,
     );
+    const next = g.friendship.nextHeart(r.id);
+    if (next !== undefined)
+      add(
+        this.add.text(
+          LIST_X + 160,
+          LIST_TOP + 162,
+          `Next heart: ${next}% full`,
+          TEXT.small,
+        ),
+      );
+    if (r.maxHearts < 10)
+      add(
+        this.add.text(
+          LIST_X + 160,
+          LIST_TOP + 146,
+          "The grey hearts open when you court.",
+          TEXT.small,
+        ),
+      );
     const entries = giftLogRows(g, r.id);
     add(
       this.add.text(
@@ -430,7 +458,9 @@ export class SocialScene extends Phaser.Scene {
         entries.length === 0
           ? "No gift tastes learned yet."
           : "Gift log\n" +
-              entries.map((e) => `${TASTE_WORD[e.taste]} ${e.item}`).join("\n"),
+              entries
+                .map((e) => `${e.item}: ${TASTE_WORD[e.taste]}`)
+                .join("\n"),
         { ...BODY, wordWrap: { width: 440 } },
       ),
     );

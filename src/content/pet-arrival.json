@@ -1,8 +1,8 @@
 {
   "keeper": "dilly",
   "lines": [
-    "Morning! I had a little one at the farmstead who needs a home.",
-    "They took to your look right away. Will you keep them?",
+    "Morning! There is a little one at the farmstead who needs a home.",
+    "It followed me all the way here, so I think it has chosen you.",
     "Give them a name."
   ],
   "named": "{name}! That suits them. Look after each other.",

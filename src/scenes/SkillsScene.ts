@@ -3,7 +3,7 @@ import type { GameState } from "../core/save";
 import { professionById } from "../core/professions";
 import { skillExtras } from "../core/menupages";
 import { MAX_LEVEL, skillRows, skillTitle, totalLevels } from "../core/skills";
-import { closeWindow, frame } from "./panel";
+import { closeWindow, footWords, frame } from "./panel";
 import { STATE_KEY } from "./state";
 import { COLOR, inset, INK, TEXT } from "./ui-kit";
 
@@ -61,7 +61,9 @@ export class SkillsScene extends Phaser.Scene {
     this.add.text(
       56,
       418,
-      "Better farming means better crop quality and cheaper tool swings. Better foraging means better forage quality. Better mining means cheaper pickaxe swings and more ore. Better fishing means bigger, better fish. Better combat means more health.   Esc: close",
+      footWords(
+        "Better farming means better crop quality and cheaper tool swings. Better foraging means better forage quality. Better mining means cheaper pickaxe swings and more ore. Better fishing means bigger, better fish. Better combat means more health.   Esc: close",
+      ),
       { ...TEXT.small, wordWrap: { width: 848 }, lineSpacing: 0 },
     );
   }

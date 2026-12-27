@@ -39,9 +39,11 @@ try {
     await p.keyboard.press("Enter");
     await sleepMs(500);
   }
-  const second = await talk();
+  // Her list opens by itself once she has said who she is.
+  await sleepMs(700);
+  const second = await scenes();
   check(
-    "asking again shows the weapons",
+    "after the greeting she shows the weapons",
     second.includes("trainer"),
     second.join(),
   );

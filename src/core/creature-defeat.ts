@@ -8,7 +8,7 @@ import {
   type CreatureDef,
 } from "./creatures";
 import { DIAMOND, monsterDiamond } from "./gems";
-import { itemLabel } from "./items";
+import { itemLabel, MAKE_ROOM } from "./items";
 import { dropGoods } from "./ground";
 import { mapDrops } from "./mapcreatures";
 import type { GameState } from "./save";
@@ -20,6 +20,8 @@ export interface Defeat {
   levelUp: number | undefined;
   /** Goods that went into the pack, as "2 slime". */
   got: string[];
+  /** True when some of the goods stay on the ground for want of a slot. */
+  noRoom?: boolean;
   /** True when the kill revealed a mine ladder. */
   ladder: boolean;
 }
@@ -73,6 +75,7 @@ export function defeatCreature(
       : []),
   ];
   const tile = creatureTile(c, tileSize);
+  const noRoom = rolls.some((d) => state.inventory.room(d.id) < d.count);
   // Drops lie on the ground where the creature fell.
   for (const d of rolls) {
     dropGoods(state, floor, tile.x, tile.y, d.id, d.count);
@@ -88,12 +91,24 @@ export function defeatCreature(
           rng,
         )
       : false;
-  return { name: def.name, levelUp, got, ladder };
+  return {
+    name: def.name,
+    levelUp,
+    got,
+    ladder,
+    ...(noRoom ? { noRoom } : {}),
+  };
 }
 
-/** The line shown after a creature is beaten. */
+/**
+ * The line shown after a creature is beaten. With a full backpack the goods stay where they fell, and a player took
+ * them for lost (note 148, player m17).
+ */
 export function defeatMessage(r: Defeat): string {
-  return `${r.name} beaten.${r.levelUp ? ` Combat is now level ${r.levelUp}.` : ""}${r.got.length ? ` Dropped ${r.got.join(", ")}.` : ""}${r.ladder ? " A ladder is revealed!" : ""}`;
+  const lies = r.noRoom
+    ? ` Your backpack is full: it lies on the ground. ${MAKE_ROOM}`
+    : "";
+  return `${r.name} beaten.${r.levelUp ? ` Combat is now level ${r.levelUp}.` : ""}${r.got.length ? ` Dropped ${r.got.join(", ")}.${lies}` : ""}${r.ladder ? " A ladder is revealed!" : ""}`;
 }
 
 /** Take a beaten creature off its floor. A missing floor (a stale or corrupt save) is a no-op. */

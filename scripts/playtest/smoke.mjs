@@ -187,7 +187,7 @@ await step("smithy-ore", async () => {
       0,
     ),
   }));
-  const m = await pickRow("smithy", /^Bought 1 /);
+  const m = await pickRow("smithy", /^Bought /);
   log("smithy ore:", m);
   const after = await farm((g, f, s) => ({
     money: s.money,

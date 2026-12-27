@@ -111,13 +111,20 @@ export function initReading(farm: FarmScene): (now: number) => void {
       worldTip(farm.state, farm.map, farm.mapId, t.x, t.y);
 
     let tile: Spot | undefined = pointed(now);
+    // The box over a bed beside a farmer at work hides both.
+    if (tile && !touch && farm.heldSoilTool()) {
+      const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+      if (Math.max(Math.abs(tile.x - me.x), Math.abs(tile.y - me.y)) <= 2)
+        tile = undefined;
+    }
     let tip = tile && tipAt(tile);
     if (!tip) {
-      // Desktop, no mouse: the faced tile, once the player has stood a while.
+      // Desktop, no mouse: the faced tile, once the player has stood a while. Not with the can, the hoe or seeds in hand:
+      // the box covered the farmer and the row being worked (note 148, player m21).
       const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
       const at = farm.aimTile();
       const key =
-        touch || hovering || offer
+        touch || hovering || offer || farm.heldSoilTool()
           ? ""
           : `${farm.mapId}:${here.x},${here.y}>${at.x},${at.y}`;
       if (settled(faced, key, now, FACED_MS)) {

@@ -19,6 +19,7 @@ import {
   removeSave,
   restoreBackup,
   saveFileName,
+  slotToContinue,
 } from "../src/core/savemanager";
 import { exportSlot, parseImport } from "../src/core/saveexport";
 import {
@@ -263,5 +264,17 @@ describe("time played", () => {
     const raw = JSON.parse(serialize(newGame())) as Record<string, unknown>;
     expect("playedSeconds" in raw).toBe(false);
     expect(deserialize(JSON.stringify(raw))!.playedMs).toBeUndefined();
+  });
+});
+
+describe("Continue", () => {
+  it("goes on with the slot played last, else the farm saved last", () => {
+    const kv = memory();
+    kv.set(slotKey(1), JSON.stringify({ savedAt: 100 }));
+    kv.set(slotKey(4), JSON.stringify({ savedAt: 200 }));
+    kv.set(resumeKey(6), JSON.stringify({ savedAt: 300 }));
+    expect(slotToContinue(kv, 4, [1, 4, 6])).toBe(4);
+    expect(slotToContinue(kv, 2, [1, 4, 6])).toBe(6);
+    expect(slotToContinue(kv, 2, [])).toBeUndefined();
   });
 });

@@ -141,14 +141,22 @@ function tick(game: Phaser.Game): void {
   prevOverlays = overlays;
 }
 
-/** Start the director for a game. Returns a function that stops it. */
+/**
+ * Start the director for a game. Returns a function that stops it. It runs on the game's own frames: the browser holds
+ * timers back behind slow drawing, and then a menu opened and closed without its sounds (note 148).
+ */
 export function startDirector(game: Phaser.Game, everyMs = 250): () => void {
-  const id = window.setInterval(() => {
+  let last = -Infinity;
+  const step = (): void => {
+    const now = performance.now();
+    if (now - last < everyMs) return;
+    last = now;
     try {
       tick(game);
     } catch (e) {
       audio.errors.push(`director: ${String(e)}`);
     }
-  }, everyMs);
-  return () => window.clearInterval(id);
+  };
+  game.events.on("poststep", step);
+  return () => void game.events.off("poststep", step);
 }

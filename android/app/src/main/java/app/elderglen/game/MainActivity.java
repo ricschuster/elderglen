@@ -3,6 +3,7 @@ package app.elderglen.game;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
+import androidx.activity.OnBackPressedCallback;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -23,6 +24,23 @@ public class MainActivity extends BridgeActivity {
           WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
     }
     hideSystemBars();
+    // Back closes the open panel, as Escape does. The page answers false on the title
+    // screen (or before it has loaded), and only then does the game step aside.
+    getOnBackPressedDispatcher()
+        .addCallback(
+            this,
+            new OnBackPressedCallback(true) {
+              @Override
+              public void handleOnBackPressed() {
+                getBridge()
+                    .getWebView()
+                    .evaluateJavascript(
+                        "!!(window.elderBack && window.elderBack())",
+                        used -> {
+                          if (!"true".equals(used)) moveTaskToBack(true);
+                        });
+              }
+            });
   }
 
   @Override

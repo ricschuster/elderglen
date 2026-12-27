@@ -54,6 +54,7 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    our farm at 3x beside the Stardew shots. **Owner picked F, dark with a wine lean:** at full night
    red, green and blue fall to about 0.13, 0.09 and 0.30 of day (multiply), so the shade bends plum
    and brown and the warm pools sit in it. D, E and F look close in a still; tune in game.
+   **Lighter since 2026-12-27** (note 148): 0.24, 0.18 and 0.44, and rain 0.27, 0.32 and 0.44: a player could not find the door at ten in the evening. One step more the same day, to 0.36, 0.29 and 0.56, and rain 0.38, 0.42 and 0.55: in the delta a player could not see the farmer. **Owner, 2026-12-27: the lighter nights are okay to use.** The farmer has no light of their own: only a ring or the like gives one (owner, same day).
 4. **Darkness curve: Stardew's times, then flat (Stardew; changed 2026-12-12).** The fade
    starts at 18:00 in spring and summer, 17:00 in fall and 15:00 in winter, rises over about
    4 hours 45 minutes (full dark about 22:45, 22:45, 21:45 and 19:45), then holds flat to
@@ -98,6 +99,8 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
     wiki's Mines page: 31 to 39 shadow floors (near black, about 23, 23, 26), 71 to 79 castle (not
     measured), 111 to 119 darker crimson (about 48, 14, 28). Considered: random dark floors (the
     first reading, wrong); one light for all floors (ours until now, `MINE_DEPTH` 0.55 grey purple).
+    **Lighter since 2026-12-26** (note 148): a fresh player rated the first floors a 3 for darkness, and the owner wants no 3.
+    Same colours, numbers in `mine-bands.json`.
     Built (see Built, N5).
 12. **Light pools warm yellow (Stardew)** (owner, 2026-12-12). Lamps and torches read warm yellow at
     the centre, about 250, 190, 116, not salmon pink. Every pool (outdoors, indoors, mines) moves

@@ -174,10 +174,11 @@ describe("the default farm's litter sits at edges (note 125 K3a)", () => {
     ...map.rocks.filter((r) => !r.boulder),
   ];
 
+  // 300, 450 and 339, less the seven pieces that shut the short way to the house (note 148).
   it("keeps the counts of weeds, twigs and small stones", () => {
-    expect(map.litter.weeds).toHaveLength(300);
-    expect(map.litter.twigs).toHaveLength(450);
-    expect(map.rocks.filter((r) => !r.boulder)).toHaveLength(339);
+    expect(map.litter.weeds).toHaveLength(299);
+    expect(map.litter.twigs).toHaveLength(447);
+    expect(map.rocks.filter((r) => !r.boulder)).toHaveLength(336);
   });
 
   it("puts over 90 percent of it within 2 tiles of an edge, and most touching one", () => {

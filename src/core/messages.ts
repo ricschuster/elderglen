@@ -6,7 +6,7 @@
 export type MessageKind = "box" | "news";
 
 /** Refused actions that need explaining, by reason. */
-const BOXED_REASONS = /^needs a better /;
+const BOXED_REASONS = /^(needs a better |backpack full$)/;
 
 /** The kind of a message: the one given, else by a refusal's reason, else small news. */
 export function messageKind(of: {

@@ -31,6 +31,7 @@ import {
   healthShown,
   hitDamageFor,
   isWeapon,
+  unarmed,
   swingTargets,
   weaponById,
   type WeaponDef,
@@ -418,6 +419,9 @@ export function updateCombat(farm: FarmScene, dt: number): void {
       if (lost > 0) {
         audio.sfx("player.hurt");
         farm.message = `${creatureById(c.kind)?.name ?? "It"} hits you for ${lost}.`;
+        if (unarmed(farm.state))
+          farm.message +=
+            " You have nothing to fight with: Maren, at the top of the mine, gives you a weapon.";
         const inflicts = creatureById(c.kind)?.inflicts;
         if (inflicts && Math.random() < inflicts.chance) {
           const eq = farm.state.equipment;
@@ -796,7 +800,8 @@ export function beaten(farm: FarmScene, c: Creature): void {
     Math.random,
   );
   if (!r) return;
-  farm.tell(defeatMessage(r));
+  // A small line at the side: a box after every fight stops play and hides the floor (note 148).
+  farm.message = defeatMessage(r);
   farm.render();
   if (r.levelUp && pendingChoice(farm.state.skills)) farm.open("profession");
 }

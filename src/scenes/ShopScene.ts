@@ -1,3 +1,4 @@
+import type { FarmScene } from "./FarmScene";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import type { Intent } from "../core/protocol";
@@ -152,6 +153,9 @@ export class ShopScene extends Phaser.Scene {
     kb?.on("keydown-ENTER", () => this.active.press(0));
     kb?.on("keydown-SPACE", () => this.active.press(1));
     this.focus(0);
+    const farm = this.scene.get("farm") as FarmScene;
+    if (farm.shopWord) this.message.setText(farm.shopWord);
+    farm.shopWord = "";
   }
 
   private get active(): Menu {
@@ -221,7 +225,7 @@ export class ShopScene extends Phaser.Scene {
           this.say(
             this.hermit
               ? `Bought an elderfruit for ${price}g and ate it.`
-              : `Bought ${n} ${def.name} for ${price * n}g.`,
+              : `Bought ${def.name}${n > 1 ? ` x${n}` : ""} for ${price * n}g.`,
           );
         } else {
           audio.sfx("ui.error");

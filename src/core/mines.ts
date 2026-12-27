@@ -282,12 +282,28 @@ export function floorLayout(floor: number, day: number): FloorLayout {
 }
 
 /** The same floor as a Tiled map, so the farm scene can walk it. */
+/** Whether an index of a floor's walls is in the rock round it. */
+const isEdge = (i: number): boolean => {
+  const x = i % FLOOR_WIDTH;
+  const y = Math.floor(i / FLOOR_WIDTH);
+  return x === 0 || y === 0 || x === FLOOR_WIDTH - 1 || y === FLOOR_HEIGHT - 1;
+};
+
+/** The pillars that hold up a floor's roof: every wall that is not the rock round it. */
+export const pillarsOf = (walls: readonly boolean[]): Spot[] =>
+  walls.flatMap((w, i) =>
+    w && !isEdge(i)
+      ? [{ x: i % FLOOR_WIDTH, y: Math.floor(i / FLOOR_WIDTH) }]
+      : [],
+  );
+
 export function floorMapJson(layout: FloorLayout): TiledMapJson & {
   tilesets: unknown[];
 } {
   const { walls, floor } = layout;
   // Tile 7 is wall, tile 3 is path and tile 4 is water in the placeholder tileset.
-  const ground: number[] = walls.map((w) => (w ? 7 : 3));
+  // A pillar stands on the floor as a picture of its own (`pillarsOf`): as a block of wall it looked breakable (note 148).
+  const ground: number[] = walls.map((w, i) => (w && isEdge(i) ? 7 : 3));
   const collision = walls.map((w) => (w ? 1 : 0));
   for (const p of layout.pool) {
     ground[p.y * FLOOR_WIDTH + p.x] = WATER_TILE;

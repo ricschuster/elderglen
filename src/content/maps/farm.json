@@ -8603,17 +8603,6 @@
           "visible": true
         },
         {
-          "id": 3201,
-          "name": "weed",
-          "type": "weed",
-          "x": 896,
-          "y": 224,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
           "id": 3202,
           "name": "weed",
           "type": "weed",
@@ -11463,17 +11452,6 @@
           "visible": true
         },
         {
-          "id": 3461,
-          "name": "twig",
-          "type": "twig",
-          "x": 912,
-          "y": 224,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
           "id": 3462,
           "name": "twig",
           "type": "twig",
@@ -13432,17 +13410,6 @@
           "visible": true
         },
         {
-          "id": 3640,
-          "name": "twig",
-          "type": "twig",
-          "x": 784,
-          "y": 80,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
           "id": 3641,
           "name": "twig",
           "type": "twig",
@@ -13899,17 +13866,6 @@
           "type": "twig",
           "x": 528,
           "y": 624,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 3683,
-          "name": "twig",
-          "type": "twig",
-          "x": 800,
-          "y": 64,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -19958,33 +19914,11 @@
           "visible": true
         },
         {
-          "id": 4127,
-          "name": "rock",
-          "type": "rock",
-          "x": 768,
-          "y": 80,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
           "id": 4128,
           "name": "rock",
           "type": "rock",
           "x": 1184,
           "y": 560,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 4129,
-          "name": "rock",
-          "type": "rock",
-          "x": 880,
-          "y": 224,
           "width": 0,
           "height": 0,
           "rotation": 0,
@@ -20238,17 +20172,6 @@
           "type": "rock",
           "x": 1232,
           "y": 560,
-          "width": 0,
-          "height": 0,
-          "rotation": 0,
-          "visible": true
-        },
-        {
-          "id": 4153,
-          "name": "rock",
-          "type": "rock",
-          "x": 784,
-          "y": 64,
           "width": 0,
           "height": 0,
           "rotation": 0,

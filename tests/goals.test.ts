@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BUNDLES, HALL_ROOMS, type BundleItem } from "../src/core/bundles";
+import { enterArea } from "../src/core/areas";
 import { DAYS_PER_SEASON } from "../src/core/calendar";
 import {
   goodWord,
@@ -18,6 +19,7 @@ import {
   openGoals,
   pinGoal,
   recentGoals,
+  servedBy,
   storyGoals,
   tickGoals,
 } from "../src/core/goals";
@@ -27,6 +29,7 @@ import { VISIT_SCENE, scenePlayed } from "../src/core/storyscenes";
 import { buildStage, stageList } from "../src/core/stages";
 import { VALLEY_AREAS } from "../src/core/valleymap";
 import { SHOPS } from "../src/core/villagers";
+import { setFlag } from "../src/core/worldflags";
 
 const AREAS = new Set(VALLEY_AREAS.map((a) => a.id));
 /** Names a player must find alone (note 148). */
@@ -248,5 +251,37 @@ describe("a shut shop", () => {
     expect(shut(2)).toBe(0);
     expect(shut(3)).toBeGreaterThan(0);
     expect(shut(4)).toBe(0);
+  });
+});
+
+describe("say hello to five people (note 148)", () => {
+  it("counts a keeper who served the player once, talked to later or not", () => {
+    const g = newGame();
+    const met = (n: number) => GOAL_TESTS.met!(g, n);
+    setFlag(g, servedBy("alder"));
+    expect(met(1)).toBe(true);
+    g.friendship.talk("alder", 1);
+    expect(met(2)).toBe(false);
+    g.friendship.talk("dorrie", 1);
+    expect(met(2)).toBe(true);
+    expect(met(3)).toBe(false);
+  });
+});
+
+describe("goals away from the farm (note 148, player 29)", () => {
+  it("say the same as at home: the jar stands and the seeds are in", () => {
+    const g = newGame();
+    g.machines.add({ x: 5, y: 5, id: "preserves-jar" });
+    g.farm.till(6, 6);
+    g.farm.plant(6, 6, "parsnip", "spring");
+    const told = () => [
+      prospect(g, "pickles").todo,
+      GOAL_TESTS.planted!(g, undefined),
+    ];
+    const home = told();
+    expect(home).toEqual(["make pickles", true]);
+    enterArea(g, "delta");
+    expect(g.away?.mapId).toBe("delta");
+    expect(told()).toEqual(home);
   });
 });

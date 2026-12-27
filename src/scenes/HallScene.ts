@@ -1,7 +1,15 @@
+import { currentGoal } from "../core/goals";
+import { itemWords } from "../core/itemwords";
 import { audio } from "../audio/engine";
 import { isToolId } from "../core/toolitems";
 import Phaser from "phaser";
-import { rewardText, HALL_ROOMS, type BundleDef } from "../core/bundles";
+import {
+  rewardText,
+  HALL_ROOMS,
+  slotFor,
+  type BundleDef,
+} from "../core/bundles";
+import { splitQuality } from "../core/quality";
 import { hatById } from "../core/hats";
 import { itemById } from "../core/items";
 import { CATEGORY_NAMES, type ArtisanCategory } from "../core/artisan";
@@ -69,7 +77,8 @@ export class HallScene extends Phaser.Scene {
       y: 64,
       w: 400,
       title: "Bundles",
-      visible: 5,
+      // The Larder has six.
+      visible: 6,
       rowH: TOUCH_ROW_H,
       onCursor: () => this.refresh(),
     });
@@ -114,7 +123,9 @@ export class HallScene extends Phaser.Scene {
     const list = hall.bundlesIn(this.room);
     const wants = (b: BundleDef) =>
       held.some((id) => !hall.problem(inventory, b.id, id));
-    const first = list.findIndex(wants);
+    const goal = currentGoal(this.state)?.bundle;
+    const meant = list.findIndex((b) => b.id === goal && wants(b));
+    const first = meant >= 0 ? meant : list.findIndex(wants);
     const open =
       first >= 0 ? first : list.findIndex((b) => !hall.complete(b.id));
     if (hall.roomStatus(this.room) === "ready" && open > 0)
@@ -165,7 +176,7 @@ export class HallScene extends Phaser.Scene {
 
     const given = hall.handedIn(bundle.id);
     this.detail.setText([
-      `${bundle.name}: ${hall.complete(bundle.id) ? "done" : `any ${bundle.required} of ${bundle.items.length}`}`,
+      `${bundle.name}: ${hall.complete(bundle.id) ? "done" : bundle.required < bundle.items.length ? `any ${bundle.required} of ${bundle.items.length}` : `all ${bundle.required}`}`,
       bundle.hint,
     ]);
     this.layGoods(
@@ -248,6 +259,9 @@ export class HallScene extends Phaser.Scene {
       return this.say(why);
     }
     const was = g.hall.complete(bundleId);
+    const def = g.hall.bundles.find((b) => b.id === bundleId)!;
+    const slot = slotFor(def, splitQuality(itemId).base)!;
+    const before = g.hall.have(bundleId, slot.id);
     const paid = hasFlag(g, GUESTS_PAID);
     const refused = dispatch(g, {
       kind: "bundle-give",
@@ -263,10 +277,17 @@ export class HallScene extends Phaser.Scene {
       audio.sfx("ui.error");
       return this.say(refused);
     }
+    g.goals.gave = bundleId;
     if (g.hall.complete(bundleId) && !was) this.finished(bundleId, paid);
     else {
       audio.sfx("bundle.item");
-      this.say(`Handed in ${name(itemId)}.`);
+      const now = g.hall.have(bundleId, slot.id);
+      const many = slot.count > 1 ? ` (${now - before})` : "";
+      const more = slot.count - now;
+      const left = def.required - g.hall.handedIn(bundleId).length;
+      this.say(
+        `Handed in: ${itemWords(itemId)}${many}. ${more > 0 ? `${more} more to go.` : `${left} more to finish ${def.name}.`}`,
+      );
     }
   }
 

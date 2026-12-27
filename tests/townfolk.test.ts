@@ -3,6 +3,7 @@ import { newGame, serialize, deserialize } from "../src/core/save";
 import { sleep } from "../src/core/sleep";
 import {
   birthdaysOn,
+  giftable,
   meet,
   presentAt,
   spreadPresent,
@@ -106,6 +107,19 @@ describe("meet", () => {
     meet(g, "tilda", undefined);
     const r = meet(g, "tilda", "copper-bar");
     expect(r.consumed).toBeUndefined();
+  });
+
+  it("says how full the next heart is after a gift that pleased", () => {
+    const g = newGame();
+    meet(g, "tilda", undefined);
+    g.inventory.add("copper-bar");
+    const r = meet(g, "tilda", "copper-bar");
+    expect(r.consumed).toBe("copper-bar");
+    const next = g.friendship.nextHeart("tilda")!;
+    expect(next).toBeGreaterThan(0);
+    expect(r.notes[0]).toContain(`The next heart is ${next}% full.`);
+    g.friendship.load({ tilda: { points: 99 * HEART, met: true } });
+    expect(g.friendship.nextHeart("tilda")).toBeUndefined();
   });
 
   it("mentions a birthday", () => {
@@ -260,5 +274,19 @@ describe("spreadPresent", () => {
       spreadPresent(list, () => true),
     );
     expect(spreadPresent(list, () => true)[2]).toMatchObject({ x: 2, y: 2 });
+  });
+});
+
+describe("what is handed over (note 148, player 30)", () => {
+  it("never takes a rod, a tool or a weapon out of the hand", () => {
+    for (const id of ["hazel-rod", "reed-pole", "tool:hoe", "rolling-pin"])
+      expect(giftable(id), id).toBe(false);
+    expect(giftable("parsnip")).toBe(true);
+    const g = newGame();
+    g.inventory.add("hazel-rod", 1);
+    meet(g, "odette", "hazel-rod");
+    const r = meet(g, "odette", "hazel-rod");
+    expect(r.consumed).toBeUndefined();
+    expect(g.inventory.count("hazel-rod")).toBe(1);
   });
 });

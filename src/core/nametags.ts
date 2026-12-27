@@ -45,7 +45,13 @@ export function isEdgeExit(r: TileRect, mapW: number, mapH: number): boolean {
 }
 
 /** Services that are a way somewhere rather than an object: exit tags, not object tags. */
-const WAY_SERVICES = new Set(["festival", "festival-leave", "hedge-cart"]);
+const WAY_SERVICES = new Set([
+  "festival",
+  "festival-leave",
+  "hedge-cart",
+  // The dark arch behind the trainer was not read as the way down (note 148, player 28).
+  "stairs",
+]);
 
 export const isWayService = (kind: string): boolean => WAY_SERVICES.has(kind);
 

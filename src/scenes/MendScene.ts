@@ -35,7 +35,7 @@ export class MendScene extends Phaser.Scene {
     const yes = () => enough && this.close(true);
     const no = () => this.close(false);
     button(this, 230, 310, 220, 60, "Yes", yes).setDisabled(!enough);
-    button(this, 510, 310, 220, 60, "No", no, { danger: true });
+    button(this, 510, 310, 220, 60, "No", no);
     this.add
       .text(480, 484, footWords(enough ? "Enter: yes   Esc: no" : "Esc: no"), {
         ...TEXT.body,

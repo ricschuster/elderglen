@@ -14,7 +14,7 @@ import {
 import { makeNativePipe } from "../net/nativepipe";
 import { setSession, startHostSession } from "../net/session";
 import { fullPanel } from "./panel";
-import { browserKv, useSlot } from "./storage";
+import { browserKv } from "./storage";
 import { playSlot, titleBackdrop } from "./title-flow";
 import { TEXT, INK, button, inset, type UiButton } from "./ui-kit";
 
@@ -128,8 +128,7 @@ export class SlotsScene extends Phaser.Scene {
         y,
         "New game",
         () => {
-          useSlot(info.slot);
-          this.scene.start("creator");
+          this.scene.start("creator", { slot: info.slot });
         },
         130,
       );

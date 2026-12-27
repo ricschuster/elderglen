@@ -18,7 +18,10 @@ import {
   maxHealth,
   recoveryFee,
   swingTargets,
+  leastStack,
+  takeKept,
   takeStarter,
+  unarmed,
   weaponById,
 } from "../src/core/combat";
 import {
@@ -190,6 +193,36 @@ describe("weapons", () => {
     expect(takeStarter(g, "hazel-switch")).toBe("You already carry one.");
     expect(takeStarter(g, "copper-switch")).toBe("She has no such thing.");
     expect(g.money).toBe(500);
+  });
+
+  it("a player is unarmed until they carry a weapon or have met the trainer", () => {
+    const g = newGame();
+    expect(unarmed(g)).toBe(true);
+    g.inventory.add("copper-switch");
+    expect(unarmed(g)).toBe(false);
+    const met = newGame();
+    met.combat.trainerMet = true;
+    expect(unarmed(met)).toBe(false);
+  });
+
+  it("with a full pack the trainer minds the stack worth least, for nothing", () => {
+    const g = newGame();
+    // Fill every slot: the moss is worth least.
+    g.inventory.add("moss");
+    for (let i = 0; g.inventory.room("hazel-switch") > 0; i++)
+      g.inventory.add("copper-bar", 999);
+    expect(leastStack(g)).toEqual({ id: "moss", count: 1 });
+    expect(takeStarter(g, "hazel-switch")).toBeUndefined();
+    expect(g.inventory.count("hazel-switch")).toBe(1);
+    expect(g.combat.kept).toEqual([{ id: "moss", count: 1 }]);
+    const back = newGame();
+    back.combat.load(JSON.parse(JSON.stringify(g.combat.save())));
+    expect(back.combat.kept).toEqual([{ id: "moss", count: 1 }]);
+    expect(takeKept(g, 0)).toBe("Your backpack is full.");
+    g.inventory.remove("copper-bar", 999);
+    expect(takeKept(g, 0)).toBeUndefined();
+    expect(g.inventory.count("moss")).toBe(1);
+    expect(g.combat.kept).toEqual([]);
   });
 
   it("the dwarf sells each forged tier for coin, from the old bar costs", () => {

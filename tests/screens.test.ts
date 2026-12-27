@@ -8,7 +8,7 @@ import {
   marketStock,
   stallOf,
 } from "../src/core/nightmarket";
-import { ELDERFRUIT } from "../src/core/items";
+import { ELDERFRUIT, MAKE_ROOM } from "../src/core/items";
 import { GameRoomWorld } from "../src/core/roomworld";
 import { Room } from "../src/core/room";
 import { ensureTools, isToolId } from "../src/core/toolitems";
@@ -848,7 +848,7 @@ describe("animals and ponds (note 108, group 3)", () => {
     const full = t.g.players.get(t.ann).inventory;
     while (full.add("stone"));
     expect(t.send(t.ann, { kind: "animal-take", ...at })).toBe(
-      "Your pack is full.",
+      `Your pack is full. ${MAKE_ROOM}`,
     );
     expect(an.product).toBe("normal");
     // No such animal, one from the other building, and the name.

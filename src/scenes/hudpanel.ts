@@ -164,6 +164,8 @@ export class HudPanel {
     ] as const) {
       // The panel redraws only as the minutes pass, so the tip draws itself.
       h.on("pointerover", () => {
+        // A finger over it is a tap, which pointerdown answers.
+        if (this.touch) return;
         this.hover = which;
         this.drawTip();
       });
@@ -174,11 +176,22 @@ export class HudPanel {
       // A tap shows the words or the exact number on touch and stays until the next tap.
       h.on("pointerdown", () => {
         if (!this.touch) return;
-        this.pinnedTip = !(this.pinnedTip && this.hover === which);
-        this.hover = this.pinnedTip ? which : undefined;
-        this.drawTip();
+        const shown = this.pinnedTip && this.hover === which;
+        // After the scene's own answer to this same touch, which puts any open tip away.
+        scene.time.delayedCall(0, () => {
+          this.pinnedTip = !shown;
+          this.hover = shown ? undefined : which;
+          this.drawTip();
+        });
       });
     }
+    // Any next touch puts it away: left open, it covered the goal line for hours (note 148).
+    scene.input.on("pointerdown", () => {
+      if (!this.pinnedTip) return;
+      this.pinnedTip = false;
+      this.hover = undefined;
+      this.drawTip();
+    });
     this.objects.push(
       this.clockBg,
       this.coin,

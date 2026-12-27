@@ -77,7 +77,7 @@ const EAT_R = 36;
 /** The goal line under the clock panel, or left of it on touch, where the buttons are (note 148). */
 const GOAL_GAP = 6;
 const GOAL_W_TOUCH = 188;
-const GOAL_Y_TOUCH = 62;
+const GOAL_Y_TOUCH = 16;
 
 /** The pieces of a kit button, for lists of objects. */
 function parts(
@@ -157,6 +157,12 @@ export class Hud {
   private covered = false;
   /** Touch column: the first slot position shown, and how many fit. */
   private scrollTop = 0;
+  private rowWas = 0;
+  private lastShown: [selected: number, health: boolean, note: string] = [
+    0,
+    false,
+    "",
+  ];
   private visibleCount = 1;
   private lastAt = -1;
   /** Desktop bar slot size in HUD units (note 102): 64, or 44 in a small window. */
@@ -229,6 +235,7 @@ export class Hud {
       scene,
       this.touch ? GOAL_W_TOUCH : PANEL_W,
       onGoal,
+      this.touch,
     );
     this.objects.push(...this.goal.objects);
     this.tooltip = new Tooltip(scene);
@@ -309,7 +316,9 @@ export class Hud {
     const rowX = this.touch ? COL_W_BIG + 8 : left;
     const rowY = this.touch ? BASE_H - 48 : BAR_Y - 46;
     this.rowButton = kitButton(scene, rowX, rowY, ROW_W, 40, "Row 1", () => {});
-    this.rowButton.hit.on("pointerdown", onRow);
+    this.rowButton.hit.on("pointerdown", () => {
+      if (!this.pageDown()) onRow();
+    });
     this.objects.push(...parts(this.rowButton));
 
     // Use and Action are kit buttons, square at the circles' diameter (the touch targets of
@@ -365,12 +374,11 @@ export class Hud {
       onJournal,
     );
     if (this.touch) {
-      // Menu and Journal stack under the clock panel; Craft and Hats sit beside it.
+      // Menu and Journal stack under the clock panel. Craft and Hats stood beside it, where a finger taps to walk
+      // north, and six players opened them by mistake (note 148): by touch they are in the Menu, as a tab and the hat slot.
       const colX = PANEL_LEFT_BASE + (PANEL_W - 92) / 2;
       skills.move(colX, PANEL_BOTTOM + 52);
       journal.move(colX, PANEL_BOTTOM + 8);
-      craft.move(PANEL_LEFT_BASE - 96, 16);
-      hats.move(PANEL_LEFT_BASE - 192, 16);
     }
     const topRight = [skills, craft, hats, journal].flatMap(parts);
     this.objects.push(...parts(use), ...parts(eat), ...topRight);
@@ -386,6 +394,9 @@ export class Hud {
     // Which buttons show depends on the scheme and, for the weapon schemes, on
     // the held item (note 27). Tap-to-move has none: a tap uses the held tool
     // and every Action job has a tap target.
+    if (this.touch)
+      for (const o of [...parts(craft), ...parts(hats)])
+        o.setVisible(false).disableInteractive();
     this.useParts = parts(use);
     this.actionParts = parts(eat);
     this.useLabel = use.label;
@@ -582,8 +593,13 @@ export class Hud {
   }
 
   /** The goal line (note 148): the current goal's words, and whether this is a moment to show them. */
-  showGoal(words: string, shown: boolean, delta: number): void {
-    this.goal.tick(words, shown && !this.covered, delta);
+  showGoal(words: string, shown: boolean, delta: number, item?: string): void {
+    this.goal.tick(words, shown && !this.covered, delta, item);
+  }
+
+  /** Whether the goal's box lies, or would lie, over this spot of the screen. */
+  goalOver(x: number, y: number): boolean {
+    return this.goal.over(x / this.scale, y / this.scale);
   }
 
   /** A goal was met: tick it, with the news' chime. */
@@ -665,6 +681,18 @@ export class Hud {
   /** True while a finger or the mouse holds the Use button. */
   get useHeld(): boolean {
     return this.usePressed;
+  }
+
+  /**
+   * By touch the column is often shorter than a row, and a player never found its last three slots (note 148, player
+   * m20): the first press of Row brings them up, the next one turns to the next row. True when it scrolled.
+   */
+  private pageDown(): boolean {
+    const most = this.touch ? SLOT_COUNT - this.visibleCount : 0;
+    if (most <= 0 || this.scrollTop >= most) return false;
+    this.scrollTop = most;
+    if (this.lastState) this.update(this.lastState, ...this.lastShown);
+    return true;
   }
 
   /** The toolbar index that bar slot i stands for, given the row shown. */
@@ -773,6 +801,7 @@ export class Hud {
 
   update(g: GameState, selected: number, showHealth = false, note = ""): void {
     this.lastState = g;
+    this.lastShown = [selected, showHealth, note];
     this.panel.update(g, showHealth);
     this.status.setText(note);
     const now = heldAt(g, selected);
@@ -783,7 +812,11 @@ export class Hud {
     const multiRow = g.inventory.size > SLOT_COUNT;
     this.rowButton.setVisible(multiRow);
     this.rowButton.hit.input!.enabled = multiRow;
-    this.rowButton.label?.setText(`Row ${this.row + 1}`);
+    this.rowButton.label?.setText(
+      `Row ${this.row + 1}/${Math.ceil(g.inventory.size / SLOT_COUNT)}`,
+    );
+    if (this.rowWas !== this.row) this.scrollTop = 0;
+    this.rowWas = this.row;
     // Tools are ordinary pack stacks, so every row shows the same twelve slots.
     const order: number[] = [];
     for (let i = 0; i < this.slots.length; i++) order.push(i);
@@ -800,6 +833,12 @@ export class Hud {
       this.lastAt = at;
       const most = Math.max(0, order.length - this.visibleCount);
       this.scrollTop = Math.min(most, Math.max(0, this.scrollTop));
+      if (most > 0) {
+        const first = this.row * SLOT_COUNT + this.scrollTop;
+        this.rowButton.label?.setText(
+          `${first + 1}-${first + this.visibleCount} / ${g.inventory.size}`,
+        );
+      }
     }
     if (this.touch) {
       const n = Math.min(this.visibleCount, order.length);

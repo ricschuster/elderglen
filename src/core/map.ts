@@ -435,6 +435,9 @@ export function layerScenery(
     }));
 }
 
+/** How many tiles beside a way off the map still lead off it. */
+const EDGE_REACH = 6;
+
 /** What the rules need to know about a map, in tile units. */
 export class FarmMap {
   private constructor(
@@ -1073,12 +1076,31 @@ export class FarmMap {
   exitUnder(x: number, y: number): Exit | undefined {
     const on = this.exitAt(x, y);
     if (on || this.isBlocked(x, y)) return on;
+    const edge = this.edgeExit(x, y);
+    if (edge) return edge;
     const door = this.exits.find((e) => e.id === "door" && e.y === y);
     if (!door) return undefined;
     const step = Math.sign(door.x - x);
     for (let i = x; i !== door.x; i += step)
       if (this.isBlocked(i, y)) return undefined;
     return door;
+  }
+
+  /**
+   * The way off the map beside a walker on its edge row or column, over open ground: the road is drawn wider than its
+   * exit, and a step beside it stopped at nothing (note 148, player m6).
+   */
+  private edgeExit(x: number, y: number): Exit | undefined {
+    const side = x === 0 || x === this.width - 1;
+    if (!side && y !== 0 && y !== this.height - 1) return undefined;
+    for (const step of [-1, 1])
+      for (let n = 1; n <= EDGE_REACH; n++) {
+        const [tx, ty] = side ? [x, y + step * n] : [x + step * n, y];
+        if (this.isBlocked(tx, ty)) break;
+        const e = this.exitAt(tx, ty);
+        if (e) return e;
+      }
+    return undefined;
   }
 
   /** The service on this tile, if any. */
@@ -1277,9 +1299,11 @@ export class FarmMap {
     return false;
   }
 
-  /** Whether any tile can be tilled. */
+  private soilAnywhere: boolean | undefined;
+
+  /** Whether any tile can be tilled. Asked for every tile of a path, and the soil never changes, so read once. */
   get hasSoil(): boolean {
-    return this.soil.some(Boolean);
+    return (this.soilAnywhere ??= this.soil.some(Boolean));
   }
 
   private inside(x: number, y: number): boolean {

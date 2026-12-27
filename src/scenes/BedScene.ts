@@ -28,9 +28,7 @@ export class BedScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
     button(this, 230, 310, 220, 60, "Yes", () => this.close(true));
-    button(this, 510, 310, 220, 60, "No", () => this.close(false), {
-      danger: true,
-    });
+    button(this, 510, 310, 220, 60, "No", () => this.close(false));
     this.add
       .text(480, 484, footWords("Enter: yes   Esc: no"), {
         ...TEXT.body,

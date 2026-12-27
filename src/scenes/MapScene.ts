@@ -1,6 +1,15 @@
+import { audio } from "../audio/engine";
+import { isGuest } from "../net/session";
 import Phaser from "phaser";
+import { HALL_ART_MAP } from "../core/hall-art";
 import { headTop } from "../core/portrait";
-import { currentGoal, openGoals, type GoalView, HALL_WAY } from "../core/goals";
+import {
+  currentGoal,
+  openGoals,
+  type GoalView,
+  HALL_PIN,
+  HALL_WAY,
+} from "../core/goals";
 import type { GameState } from "../core/save";
 import {
   areaOf,
@@ -10,6 +19,7 @@ import {
   type Sight,
   type ValleyArea,
 } from "../core/valleymap";
+import { legWords } from "../core/homeway";
 import { holdsOf } from "../core/worldflags";
 import { dressedLook } from "../core/look";
 import { personLookOf } from "./art";
@@ -17,7 +27,7 @@ import { BODY_H, BODY_W, paintBody } from "./art-body";
 import type { FarmScene } from "./FarmScene";
 import { footWords, frame } from "./panel";
 import { STATE_KEY } from "./state";
-import { INK, TEXT } from "./ui-kit";
+import { button, INK, TEXT, type UiButton } from "./ui-kit";
 import { COMPASS_AT, paintValleyMap } from "./valley-map-draw";
 
 /** Where the drawing stands in the menu box, and its units per art pixel. */
@@ -25,6 +35,8 @@ const MAP_X = 48;
 const MAP_Y = 56;
 const S = 2;
 const SIDE_X = 720;
+/** The lowest the button under the words may stand: above the farmer's own line. */
+const LEAD_LOW = 366;
 const SIDE_W = 188;
 /** Vellum, behind the lettering so it reads over the drawing. */
 const HALO = "#f8dcac";
@@ -66,6 +78,7 @@ export class MapScene extends Phaser.Scene {
   private noteText!: Phaser.GameObjects.Text;
   private lineText!: Phaser.GameObjects.Text;
   private goalText!: Phaser.GameObjects.Text;
+  private lead!: UiButton;
   private goals: GoalView[] = [];
   private current: GoalView | undefined;
 
@@ -158,13 +171,16 @@ export class MapScene extends Phaser.Scene {
   }
 
   /** What to do at a place: its most pressing goals, the current one first. */
-  private goalsAt(id: string): string {
+  /** What there is to do at a place, the fullest words first and shorter ones for when they do not fit. */
+  private goalsAt(id: string): string[] {
     const here = this.goals.filter((o) => o.where === id);
     const first = here.find((o) => o.id === this.current?.id) ?? here[0];
-    if (!first) return "";
+    if (!first) return [];
     const more = here.length - 1;
     const way = first.spot ? `\n${first.spot}. ${HALL_WAY}` : "";
-    return `${first.line}${way}${more > 0 ? `\n(and ${more} more in the journal)` : ""}`;
+    const line = `Goal: ${first.line}`;
+    const rest = more > 0 ? `\n(and ${more} more in the journal)` : "";
+    return [line + way + rest, line + rest, line];
   }
 
   /** The farmer's face on a pin above the area he stands in. */
@@ -228,9 +244,20 @@ export class MapScene extends Phaser.Scene {
       color: INK.gold,
       ...wrap,
     });
+    this.lead = button(this, SIDE_X, 340, SIDE_W, 40, "Lead me there", () =>
+      this.leadOn(),
+    );
+    this.input.keyboard?.on("keydown-ENTER", () => this.leadOn());
+    // The map shows each place as one mark, so it cannot show where on the farm the player stands (note 148).
+    const way = (this.scene.get("farm") as FarmScene).wayHome();
     this.face(g, SIDE_X + 16, 424, 2);
     this.add
-      .text(SIDE_X + 40, 424, "You are here", TEXT.body)
+      .text(
+        SIDE_X + 40,
+        424,
+        way.length ? `Home: ${legWords(way.slice(0, 2))}` : "You are here",
+        { ...TEXT.body, wordWrap: { width: SIDE_W - 40 } },
+      )
       .setOrigin(0, 0.5);
     this.add.text(
       SIDE_X,
@@ -242,23 +269,97 @@ export class MapScene extends Phaser.Scene {
     );
   }
 
+  /** "From here: south, then west.": a player looked for the way to the delta half a day long (note 148, player 24). */
+  private wayTo(id: string): string {
+    const farm = this.scene.get("farm") as FarmScene;
+    if (id === this.here || this.sights[id] !== "open") return "";
+    const go = farm.wayToArea(id);
+    if (!go) return "";
+    // The mines are drawn north-east, and the way there begins north-west: say what it leads by (player m9).
+    const via = farm.viaArea(id);
+    return via
+      ? `The way leads by ${via}. First go ${go}.`
+      : `From here: ${go}.`;
+  }
+
+  /**
+   * What the button leads to. The village is one mark on the map, and the hall stands far north of it out of sight: a
+   * player searched it for two hours (note 148, player m19). The way to it leads through the village anyway.
+   */
+  private leadsTo(id: string): string {
+    return id === "hearthwell" ? HALL_PIN : id;
+  }
+
+  private farmMap(): string {
+    return (this.scene.get("farm") as FarmScene).mapId;
+  }
+
+  /** Whether the farm can lead the farmer there: somewhere else, open, and not in a guest's game. */
+  private canLead(id: string): boolean {
+    if (id === "hearthwell" && this.farmMap() === HALL_ART_MAP) return false;
+    const home =
+      id === "farm" &&
+      (this.scene.get("farm") as FarmScene).wayHome().length > 0;
+    return (
+      (id !== this.here || id === "hearthwell" || home) &&
+      this.sights[id] === "open" &&
+      !isGuest()
+    );
+  }
+
+  /** Lead to the chosen place in the box under the clock, or stop (note 148, player 30). */
+  private leadOn(): void {
+    if (!this.canLead(this.selected)) return;
+    const farm = this.scene.get("farm") as FarmScene;
+    const to = this.leadsTo(this.selected);
+    farm.pinArea(farm.pinned === to ? undefined : to);
+    audio.sfx("ui.confirm");
+    this.select(this.selected);
+  }
+
   private select(id: string): void {
     const a = this.shown.find((s) => s.id === id);
     if (!a) return;
     this.selected = id;
     this.nameText.setText(a.name);
+    const way = this.wayTo(id);
     this.lineText
-      .setText(a.line)
+      .setText(way ? `${a.line}\n${way}` : a.line)
       .setY(this.nameText.y + this.nameText.height + 12);
     this.noteText
       .setText(this.sights[id] === "faint" ? "No way there yet." : "")
       .setY(this.lineText.y + this.lineText.height + 16);
-    const goal = this.goalsAt(id);
+    const farm = this.scene.get("farm") as FarmScene;
+    const led = farm.pinned === this.leadsTo(id);
+    this.lead.setLabel(
+      led
+        ? "Stop leading"
+        : id === "hearthwell"
+          ? "Lead me to the hall"
+          : id === "farm"
+            ? "Lead me home"
+            : "Lead me there",
+    );
+    this.lead.setVisible(this.canLead(id));
+    if (led)
+      this.noteText.setText("The box under the clock leads you there today.");
     this.goalText
-      .setText(goal && `Goal: ${goal}`)
+      .setText("")
       .setY(
         this.noteText.y + (this.noteText.text ? this.noteText.height + 12 : 0),
       );
+    // The words used to run on behind the button (player m1).
+    for (const words of this.goalsAt(id))
+      if (
+        this.goalText.setText(words).y + this.goalText.height + 12 <=
+        LEAD_LOW
+      )
+        break;
+    this.lead.move(
+      SIDE_X,
+      // Always in one place, so that a finger finds it again for the next one.
+      LEAD_LOW,
+    );
     // A broken gold ring round the chosen mark.
     const { x, y } = at(a);
     this.ring.clear().lineStyle(4, 0x946221);

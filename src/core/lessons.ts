@@ -12,6 +12,7 @@ export const LESSONS = [
   "choose",
   "use",
   "act",
+  "row",
   "journal",
   "menu",
 ] as const;
@@ -42,6 +43,8 @@ export interface Useful {
   tool: boolean;
   /** Something here has an Action. */
   thing: boolean;
+  /** A finger could water a row: tapping, can in hand, a few dry plants. */
+  row?: boolean;
 }
 
 /** The lesson to show: the first one not learned that is useful now. */
@@ -54,7 +57,8 @@ export function nextLesson(
     (id) =>
       !learned.includes(id) &&
       (id !== "use" || useful.tool) &&
-      (id !== "act" || useful.thing),
+      (id !== "act" || useful.thing) &&
+      (id !== "row" || !!useful.row),
   );
 }
 
@@ -76,6 +80,7 @@ export function lessonLine(id: LessonId, d: HelpDevice, tool = "tool"): string {
       choose: `Pick a tool: ${k("slot1")} to ${k("slot9")}, or click it.`,
       use: `Press ${k("use")} or click to use the ${tool}.`,
       act: `Press ${k("action")} or right click to act.`,
+      row: `Hold ${k("use")} or the button and move along a row.`,
       journal: `Press ${k("journal")} to open the journal.`,
       menu: `Press ${k("menu")} for the menu, ${k("map")} for the map.`,
     }[id];
@@ -101,6 +106,7 @@ export function lessonLine(id: LessonId, d: HelpDevice, tool = "tool"): string {
       tap: "Tap a thing to act on it.",
       key: "",
     }[touchMode(p)],
+    row: "Draw a finger along a row to water it.",
     journal: "Tap Journal to see what to do.",
     menu: "Tap Menu for your pack and map.",
   }[id];
@@ -110,14 +116,16 @@ export function lessonLine(id: LessonId, d: HelpDevice, tool = "tool"): string {
 export function controlLines(d: HelpDevice): string[] {
   if (d.touch)
     return [
-      ...LESSONS.map((id) => lessonLine(id, d)),
-      "Craft and Hats have their own buttons.",
+      ...LESSONS.filter((id) => id !== "row" || d.parts.tap).map((id) =>
+        lessonLine(id, d),
+      ),
+      "To craft: the hammer in the Menu. To wear a hat: the Pack there.",
       "Sleep in your bed to end the day.",
     ];
   const k = (a: string) => keys(d.bindings, a)[0]!;
   return [
     `Move: ${keys(d.bindings, ...MOVE).join(" ")} or the arrows`,
-    `Use the held tool: ${k("use")} or left click`,
+    `Use the held tool: ${k("use")}, Space or left click`,
     `Action: ${k("action")} or right click`,
     `Eat: ${k("eat")}    Turn furniture: ${k("rotate")}`,
     `Tools: ${k("slot1")} to ${k("slot9")}    Next row: ${k("nextRow")} (Shift: back)`,

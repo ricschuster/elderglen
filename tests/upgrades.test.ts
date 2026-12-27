@@ -207,7 +207,8 @@ describe("the smith's tool upgrades", () => {
 
 describe("the Hearthsilver grade", () => {
   it("smelts 5 ore and 2 coal into a bar in 8 hours", async () => {
-    const { smelt, ready, minutesLeft } = await import("../src/core/furnace");
+    const { smelt, barsReady, minutesLeft } =
+      await import("../src/core/furnace");
     const g = newGame();
     g.furnace.gifted = true;
     g.inventory.add("hearthsilver-ore", 5);
@@ -218,7 +219,7 @@ describe("the Hearthsilver grade", () => {
     expect(g.inventory.count("hearthsilver-ore")).toBe(0);
     expect(g.inventory.count("coal")).toBe(0);
     expect(minutesLeft(g)).toBe(480);
-    expect(ready(g)).toBe(false);
+    expect(barsReady(g)).toBe(0);
   });
 
   it("costs five bars and no gold, after the gold grade", () => {

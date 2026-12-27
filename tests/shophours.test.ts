@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { GOALS } from "../src/core/goals";
 import { newGame } from "../src/core/save";
 import { maps } from "../src/content/maps";
 import {
   counterShutLine,
   doorShutLine,
+  shopDoor,
   shopDoorOpen,
 } from "../src/core/shophours";
 
@@ -134,5 +136,18 @@ describe("shop doors", () => {
       const e = m.exits.find((x) => x.id === exit)!;
       expect(m.isBlocked(e.x, e.y), `${map}:${exit}`).toBe(false);
     }
+  });
+});
+
+describe("the way to a shop (note 148)", () => {
+  it("knows the front door of every shop a goal sends the player to", () => {
+    const shops = GOALS.flatMap((g) => g.shop ?? []);
+    expect(shops.length).toBeGreaterThan(0);
+    for (const shop of shops) {
+      const door = shopDoor(shop)!;
+      const ids = maps.get(door.map).exits.map((e) => e.id);
+      expect(ids, shop).toContain(door.exit);
+    }
+    expect(shopDoor("no-such-shop")).toBeUndefined();
   });
 });

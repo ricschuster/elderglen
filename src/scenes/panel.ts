@@ -178,6 +178,9 @@ export interface MenuOptions {
   buttonsOnly?: boolean;
 }
 
+/** Width of a list's page arrows. */
+const PAGE_W = 40;
+
 /**
  * A titled list of rows, each with buttons. Works by touch (tap a row for its
  * first button, or tap any button) and by keyboard (move the cursor, press a
@@ -473,16 +476,59 @@ export class Menu {
     });
     if (this.rows.length > this.visible) {
       // On the title's line, so it never meets what stands under the list.
+      // With arrows to turn the page: "1-5 of 19" alone did not say that the list moves (note 148, player m6).
+      const arrows = w >= 240;
       const more = this.scene.add
         .text(
-          x + w,
+          x + w - (arrows ? 2 * PAGE_W + 12 : 0),
           y,
           `${this.first + 1}-${this.first + shown.length} of ${this.rows.length}`,
           TEXT.small,
         )
         .setOrigin(1, 0);
       this.objects.push(more);
+      if (arrows) {
+        this.pageButton(x + w - 2 * PAGE_W - 4, y - 4, -1);
+        this.pageButton(x + w - PAGE_W, y - 4, 1);
+      }
     }
+  }
+
+  /** An arrow that turns the list by a page; dull at the end of the list. */
+  private pageButton(x: number, y: number, way: 1 | -1): void {
+    const last = this.rows.length - this.visible;
+    const usable = way < 0 ? this.first > 0 : this.first < last;
+    const made = button(
+      this.scene,
+      x,
+      y,
+      PAGE_W,
+      32,
+      "",
+      () => {
+        this.first = Phaser.Math.Clamp(
+          this.first + way * this.visible,
+          0,
+          last,
+        );
+        this.draw();
+      },
+      { disabled: !usable },
+    );
+    const cx = x + PAGE_W / 2;
+    const cy = y + 16;
+    const arrow = this.scene.add
+      .graphics()
+      .fillStyle(COLOR.ink, usable ? 1 : 0.35)
+      .fillTriangle(
+        cx - 8,
+        cy - 4 * way,
+        cx + 8,
+        cy - 4 * way,
+        cx,
+        cy + 5 * way,
+      );
+    this.objects.push(made, arrow);
   }
 }
 
@@ -516,6 +562,8 @@ export function frame(
   message: Phaser.GameObjects.Text;
   /** The Close button; a menu tab has none of its own. */
   close?: UiButton;
+  /** The panel itself, which takes every press that no button takes. */
+  back: Phaser.GameObjects.GameObject;
 } {
   // The panel covers the whole box; it is also the interactive backdrop that
   // blocks clicks to the scene behind.
@@ -523,16 +571,23 @@ export function frame(
   // Hosted, the menu's tab strip stands above the panel.
   const top = hosted ? STRIP_H - HOST_SHIFT : 0;
   const h = hosted ? MENU_H - STRIP_H : MENU_H;
-  coverWorld(
-    panel(scene, 0, top, MENU_W, h, "panel", !hosted).setInteractive(),
-  );
+  const back = panel(
+    scene,
+    0,
+    top,
+    MENU_W,
+    h,
+    "panel",
+    !hosted,
+  ).setInteractive();
+  coverWorld(back);
   if (!hosted) scene.add.text(48, 44, title, TEXT.title);
   const money = scene.add
     .text(720, hosted ? 54 : 48, "", TEXT.body)
     .setOrigin(0, 0);
   const message = scene.add.text(48, MESSAGE_Y, "", TEXT.body);
-  if (hosted) return { money, message };
+  if (hosted) return { money, message, back };
   const close = button(scene, 808, 448, 96, 44, "Close", onClose);
   scene.input.keyboard?.on("keydown-ESC", onClose);
-  return { money, message, close };
+  return { money, message, close, back };
 }

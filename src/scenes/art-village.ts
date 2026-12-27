@@ -182,7 +182,12 @@ const PICTURE_LOTS = new Map<string, Box[]>();
  * named by its picture, so its placeholder name tag hides (owner, 2026-12-21).
  */
 export function pictureLotAt(mapId: string, x: number, y: number): boolean {
-  return (PICTURE_LOTS.get(mapId) ?? []).some(
+  return !!lotAt(mapId, x, y);
+}
+
+/** The lot of the building picture that tile `x`, `y` lies on. */
+export function lotAt(mapId: string, x: number, y: number): Box | undefined {
+  return (PICTURE_LOTS.get(mapId) ?? []).find(
     (l) => x >= l.x && x < l.x + l.w && y >= l.y && y < l.y + l.h,
   );
 }

@@ -148,7 +148,7 @@ describe("machines on the farm", () => {
     g.inventory.add("wood", 9);
     expect(loadMachine(g, 3, 3, "wood")).toEqual({
       ok: false,
-      reason: "not enough input",
+      reason: "takes 10 at once",
     });
     g.inventory.add("wood", 1);
     expect(loadMachine(g, 3, 3, "wood").ok).toBe(true);

@@ -56,6 +56,17 @@ const DOORS: Record<string, string> = {
   "mountain:forge": "forge",
 };
 
+/** Where a shop's front door is: the map it stands on and the id of its exit there. */
+export function shopDoor(
+  shopId: string,
+): { map: string; exit: string } | undefined {
+  const [map, exit] =
+    Object.entries(DOORS)
+      .find(([, shop]) => shop === shopId)?.[0]
+      .split(":") ?? [];
+  return map && exit ? { map, exit } : undefined;
+}
+
 /** The shop whose hours a counter keeps, if any. */
 export const counterShopId = (
   mapId: string,
@@ -202,7 +213,12 @@ export function doorShutLine(
   const id = DOORS[`${mapId}:${exitId}`];
   if (!id) return "";
   const state = stateOf(g, id);
-  return !state || state !== "closed" ? "" : shutLine(g, id, state);
+  if (!state || state !== "closed") return "";
+  const line = shutLine(g, id, state);
+  // Something to do for whoever is early (note 148, player m6 stood at the door for an hour and a half).
+  return mapId === "hearthwell" && / opens at /.test(line)
+    ? `${line} The village hall is open already, and there is wild food to pick beside the roads.`
+    : line;
 }
 
 /** The shop a door belongs to, if it is a shop door. */

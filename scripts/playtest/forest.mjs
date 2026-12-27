@@ -142,7 +142,7 @@ d = await bot.dbg();
 const s1 = await bot.snap();
 log(`after the night: map ${d.map}, day ${s1.day}`);
 if (s1.day !== day0 + 1) finding(`the night moved day ${day0} to ${s1.day}`);
-if (d.map !== "farm") finding(`woke on ${d.map}, not the farm`);
+if (!/^house/.test(d.map)) finding(`woke on ${d.map}, not at home by the bed`);
 const after = await state((s) => ({
   farm: s.trees.count,
   away: s.away?.mapId ?? null,
@@ -156,6 +156,12 @@ if (after.forageOut === 0)
 await bot.shot("farm-morning");
 
 // ---- back into the Forest by the north exit, and out by the south road.
+// The morning starts in the farm house, so go out of the door first.
+await p.evaluate(() =>
+  window.__game.scene.getScene("farm").travel("farm", "door", { x: 46, y: 6 }),
+);
+await sleepMs(2500);
+await bot.dismissModals();
 await bot.walkTo(46, 1);
 await bot.face("up");
 await bot.key("KeyX", 200);

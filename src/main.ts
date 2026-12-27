@@ -77,6 +77,7 @@ import { GuideScene } from "./scenes/GuideScene";
 import { MailScene } from "./scenes/MailScene";
 import { centreMenus, UI_SIZE_KEY, WORLD_ZOOM_KEY } from "./scenes/panel";
 import { loadDeviceSettings } from "./scenes/storage";
+import { installBackButton } from "./scenes/backbutton";
 import { installTabGuard } from "./scenes/tabguard";
 import { loadUiFont } from "./scenes/ui-kit";
 import { bootFailed, bootProgress } from "./boot-screen";
@@ -201,6 +202,7 @@ loadUiFont()
     if (DEBUG_TOOLS)
       (window as unknown as Record<string, unknown>).farmAudio = audio;
     installTabGuard(game);
+    installBackButton(game);
   })
   .catch((e: unknown) => {
     console.error(e);

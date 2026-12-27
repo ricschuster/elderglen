@@ -275,9 +275,13 @@ function applyHallIntent(
         if (def && def.room !== intent.room) return "not in this room";
         const why = g.hall.problem(g.inventory, id, item);
         if (why) return why;
-        const r = g.hall.handIn(g.inventory, g, id, item, (gold) =>
-          g.cave.addEarnings(gold, day + 1),
-        );
+        // All of the stack that the bundle still wants: 50 wood is one press, not fifty (note 148).
+        let r: ReturnType<typeof g.hall.handIn>;
+        do {
+          r = g.hall.handIn(g.inventory, g, id, item, (gold) =>
+            g.cave.addEarnings(gold, day + 1),
+          );
+        } while (r === "accepted" && !g.hall.problem(g.inventory, id, item));
         if (r === "completed") payGuestsBoard(g);
         return undefined;
       }

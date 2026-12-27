@@ -6,6 +6,7 @@ import marketPier from "../content/market-pier.json";
 import { dateOf, type Season } from "./calendar";
 import { QUALITIES, withQuality, type Quality } from "./quality";
 import { harvestXp } from "./skills";
+import { DAY_END, clockText } from "./clock";
 import type { WaterKind } from "./map";
 import type { GameState } from "./save";
 import { hasFlag, setFlag } from "./worldflags";
@@ -209,6 +210,32 @@ export function fishAvailable(water: Water, c: Conditions): FishDef[] {
   );
 }
 
+/**
+ * What to say at a water with no fish out at this hour, or undefined when some are. A player cast five times into an
+ * empty pond before breakfast and blamed their aim (note 148, player m12).
+ */
+export function emptyWaterLine(
+  water: Water,
+  c: Conditions,
+): string | undefined {
+  if (fishAvailable(water, c).length > 0) return undefined;
+  const m = nextBites(water, c);
+  return m === undefined
+    ? "No fish bite here any more today. Try another water."
+    : `No fish are out here at this hour. They bite from ${clockText(m)}.`;
+}
+
+/** The minute today from which fish are out in a water that is empty now, if they come at all. */
+export function nextBites(water: Water, c: Conditions): number | undefined {
+  if (fishAvailable(water, c).length > 0) return undefined;
+  for (let m = (Math.floor(c.minutes / 10) + 1) * 10; m < DAY_END; m += 10)
+    if (fishAvailable(water, { ...c, minutes: m }).length > 0) return m;
+  return undefined;
+}
+
+/** The longest a player may wait at the water for the fish, in game minutes: a morning's start, not half a day. */
+export const WAIT_FOR_FISH = 180;
+
 /** Odds multipliers from lures, among the fish the conditions allow (`tackle.ts`). */
 export interface Odds {
   rare?: number;
@@ -346,7 +373,7 @@ export function castDistance(power: number, range: number): number {
 }
 
 /**
- * The tile a cast lands on, or undefined if the line falls on dry ground. With
+ * The tile a cast lands on, or undefined where there is no water in range. With
  * assist on, the cast is fixed to the middle of the water in range (note 21). At an ice
  * hole every cast lands in the nearest hole, however long the charge (note 82).
  */
@@ -361,7 +388,10 @@ export function landing(
   if (hole) return water[0];
   if (assist === 0) {
     const d = castDistance(power, range);
-    return water.includes(d) ? d : undefined;
+    // Past the far bank the line drops in the nearest water: on a small pond every long throw fell on dry ground (note 148).
+    return water.reduce((best, w) =>
+      Math.abs(w - d) < Math.abs(best - d) ? w : best,
+    );
   }
   const mid = ((water[0] as number) + (water[water.length - 1] as number)) / 2;
   return water.reduce((best, d) =>

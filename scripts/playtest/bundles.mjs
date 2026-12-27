@@ -178,8 +178,22 @@ async function fillBundle(def, bi) {
   let snapBefore = before;
   for (let n = 0; n < plan.units.length; n++) {
     const u = plan.units[n];
+    const want = plan.units
+      .slice(0, n + 1)
+      .filter((x) => x.slot === u.slot).length;
+    // One press hands in the whole stack: the units it took are done.
+    const given = await p.evaluate(
+      ([i, s]) => window.__game.registry.get("state").hall.have(i, s),
+      [def.id, u.slot],
+    );
+    if (given >= want) continue;
     const ids = await packIds();
-    const row = ids.indexOf(u.stack);
+    // Of a pool, a stack that went in whole leaves the other members for the units still open.
+    const open = [
+      u.stack,
+      ...plan.units.filter((x) => x.slot === u.slot).map((x) => x.stack),
+    ].find((id) => ids.includes(id));
+    const row = ids.indexOf(open);
     if (row < 0) {
       finding(`${tag}: ${u.stack} is not in the backpack list`);
       return false;
@@ -192,17 +206,14 @@ async function fillBundle(def, bi) {
       return false;
     }
     await menuTo("hall", "packMenu", row);
-    if (n === plan.units.length - 1) snapBefore = await bot.snap();
+    snapBefore = await bot.snap();
     await bot.key("Enter", 40);
     const have = await p.evaluate(
       ([i, s]) => window.__game.registry.get("state").hall.have(i, s),
       [def.id, u.slot],
     );
     const sl = def.items.find((i) => i.id === u.slot);
-    const sofar = plan.units
-      .slice(0, n + 1)
-      .filter((x) => x.slot === u.slot).length;
-    if (have !== Math.min(sofar, sl.count)) {
+    if (have < Math.min(want, sl.count) || have > sl.count) {
       const msg = await hallText("message");
       finding(
         `${tag}: after handing in ${u.stack}, ${u.slot} is ${have}/${sl.count}; the hall said "${msg}"`,

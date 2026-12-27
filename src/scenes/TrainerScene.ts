@@ -6,20 +6,21 @@ import {
   buyRing,
   recoveryFee,
   ringLocked,
+  takeKept,
   takeStarter,
 } from "../core/combat";
 import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import type { FarmScene } from "./FarmScene";
 import { TEXT, INK } from "./ui-kit";
 
 /** What each family feels like, in the trainer's placeholder words (note 22). */
 const FAMILY_TALK = {
   blade: "A quick short arc. Good for everything.",
   club: "Slow and wide. It hits several at once.",
-  sling:
-    "A soft shot with pebbles. Face them and let fly, or aim with the pointer.",
+  sling: "Pebbles, soft and from afar.",
 } as const;
 
 /**
@@ -76,9 +77,18 @@ export class TrainerScene extends Phaser.Scene {
         {
           text: "Take",
           run: () => {
+            const minded = g.combat.kept.length;
             const problem = takeStarter(g, w.id);
+            const left = g.combat.kept[minded];
+            // It went to the second row unseen, with the hoe still in hand (note 148, player m9).
+            if (!problem) (this.scene.get("farm") as FarmScene).holdItem(w.id);
             this.message.setText(
-              problem ?? `She hands you the ${w.name.toLowerCase()}.`,
+              problem ??
+                `You hold the ${w.name.toLowerCase()} in your hand.${
+                  left
+                    ? ` Your backpack was full: Maren keeps your ${itemById(left.id)?.name ?? left.id} for you.`
+                    : ""
+                }`,
             );
             this.refresh();
           },
@@ -105,6 +115,20 @@ export class TrainerScene extends Phaser.Scene {
         ],
       };
     });
+    const kept: Row[] = g.combat.kept.map((l, i) => ({
+      label: `${l.count} ${itemById(l.id)?.name ?? l.id}`,
+      detail: "Yours. She keeps it for you.",
+      dim: g.inventory.room(l.id) < l.count,
+      buttons: [
+        {
+          text: "Take",
+          run: () => {
+            this.message.setText(takeKept(g, i) ?? "You have it back.");
+            this.refresh();
+          },
+        },
+      ],
+    }));
     const rings: Row[] = SHOP_RINGS.map((r) => {
       const locked = ringLocked(g, r);
       return {
@@ -116,8 +140,7 @@ export class TrainerScene extends Phaser.Scene {
             text: "Buy",
             run: () => {
               this.message.setText(
-                buyRing(g, r.id) ??
-                  `She hands you the ${r.name.toLowerCase()}.`,
+                buyRing(g, r.id) ?? `You take the ${r.name.toLowerCase()}.`,
               );
               this.refresh();
             },
@@ -125,7 +148,7 @@ export class TrainerScene extends Phaser.Scene {
         ],
       };
     });
-    this.menu.setRows([...rows, ...rings, ...found]);
+    this.menu.setRows([...rows, ...kept, ...rings, ...found]);
   }
 
   private close(): void {

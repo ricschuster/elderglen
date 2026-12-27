@@ -1,4 +1,5 @@
 import { itemWords } from "./itemwords";
+import { roomWords } from "./hallwants";
 import { openTrunk, trunkClosed, TRUNK_FULL, TRUNK_LINE } from "./orieltrunk";
 import type { MessageKind } from "./messages";
 import type { Outcome } from "./actions";
@@ -105,7 +106,7 @@ import { inscriptionAt, inscriptionLine, isPageShelf } from "./lore";
 import { DOORSTOP, doorstopAt } from "./storyscenes";
 import { packWaiting, takePack } from "./lightning";
 import { NOTHING_TO_ACT_ON, act, actWords } from "./tools";
-import { caveDehydratorDone } from "./cave";
+import { caveDehydratorDone, hasCaveDehydrator } from "./cave";
 
 /**
  * Rules for what the Use button does, free of Phaser (note 106). Each function
@@ -562,6 +563,13 @@ function serviceWords(
   y: number,
 ): string {
   const { kind } = service;
+  // Neither is there before the cave is for mushrooms: no words, so nothing is offered.
+  if (
+    (kind === "mushroom-box" && g.cave.choice !== "mushrooms") ||
+    (kind === "cave-dehydrator" && !hasCaveDehydrator(g))
+  )
+    return "";
+  if (kind === "hall") return roomWords(g, service.id);
   if (kind === "mushroom-box") {
     const box = g.cave.boxes[Number(service.id.split("-")[1]) - 1];
     return box?.ready ? "Pick mushrooms" : "Look at the box";
@@ -603,7 +611,6 @@ const SERVICE_WORDS: Record<string, string> = {
   bin: "Open the shipping bin",
   "ore-bin": "Ship ore",
   mailbox: "Read the mail",
-  hall: "Look at the shelf",
   trainer: "Look at the weapons",
   smith: "See the smith",
   smithy: "Use the smithy",

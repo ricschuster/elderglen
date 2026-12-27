@@ -506,8 +506,8 @@ and are in `07_tuning_numbers.md`.
   slots). Use it facing water. All four rods are in data and sold at the general
   store until the delta fisher exists.
 - **The cast.** Hold to charge (1.2 s to full) and release. The distance runs
-  from 1 tile to the rod's range. A cast that lands on dry ground costs nothing
-  and can be repeated. Assist fixes the cast to the middle of the water in range
+  from 1 tile to the rod's range. A cast past the far bank drops in the nearest water, and a ring
+  shows the spot while it charges (note 148; before, it fell on dry ground). Assist fixes the cast to the middle of the water in range
   and needs only a press.
 - **A cast costs game time, and (owner, 2026-11-08, Stardew) energy:** 20 minutes, whether or not a fish
   bites, plus an energy cost that falls with fishing level (see "Decisions 2026-11-08m"; built). The clock stands still on the fishing screen, so this is the only cost.
@@ -551,8 +551,7 @@ Bait, lures and the fishing achievements. Numbers are placeholders and are in
   one from the backpack and lasts 20 casts. Taking off an unused lure gives it
   back, a worn one is thrown away.
 - **Spent per cast, win or lose.** A cast that lands in water spends one bait and
-  one cast of every lure, even when nothing bites. A cast on dry ground costs
-  nothing.
+  one cast of every lure, even when nothing bites.
 - **Effects** are as drafted: bait and the Whirligig shorten the bite wait (they
   multiply), Glint, Moth and Storm weight the draw among fish the conditions
   already allow, the Wide Float adds 15 percent to the bar and adds to the assist

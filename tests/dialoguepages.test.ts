@@ -39,22 +39,18 @@ describe("typed", () => {
 
 describe("layout with notes", () => {
   it("puts notes under the words when they fit", () => {
-    const { initial, list } = layout("Hello there", 20, 30, ["One.", "Two."]);
-    expect(initial).toBe("H");
-    expect(list).toEqual([
-      { head: "ello there", body: "", note: "One.\nTwo.", noteAt: 2 },
+    expect(layout("Hello there", 30, ["One.", "Two."])).toEqual([
+      { body: "Hello there", note: "One.\nTwo.", noteAt: 1 },
     ]);
   });
   it("gives them their own page when they do not", () => {
     const text = "Aaaa bbbb cccc dddd eeee ffff gggg";
-    const { list } = layout(text, 10, 10, ["A note of three lines"]);
-    expect(list.at(-1)).toMatchObject({ head: "", body: "", noteAt: 0 });
+    const list = layout(text, 10, ["A note of three lines"]);
+    expect(list.at(-1)).toMatchObject({ body: "", noteAt: 0 });
     expect(list.at(-1)!.note.replace(/\n/g, " ")).toBe("A note of three lines");
     expect(list.slice(0, -1).every((p) => p.note === "")).toBe(true);
   });
-  it("is the plain pages with no notes", () => {
-    expect(layout("Hi", 20, 30).list).toEqual([
-      { head: "i", body: "", note: "", noteAt: 0 },
-    ]);
+  it("keeps the first letter with its word", () => {
+    expect(layout("They took to you", 30)[0]!.body).toBe("They took to you");
   });
 });

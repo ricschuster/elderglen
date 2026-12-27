@@ -93,6 +93,9 @@ export function pickMushroom(roll: number): string {
   return MUSHROOM_WEIGHTS[0]!.id;
 }
 
+/** Days until the neighbour asks again when the answer was "not yet". */
+export const CAVE_AGAIN = 7;
+
 /** The farm cave's state: the offer, the choice and what is growing. */
 export class FarmCave {
   /** All gold received over the whole game: sales and bundle rewards (SC-54). */
@@ -113,6 +116,11 @@ export class FarmCave {
   /** True while the offer is waiting for an answer. */
   get pending(): boolean {
     return this.asked && this.choice === undefined;
+  }
+
+  /** Not now: she comes back in a week, not every morning (note 148). */
+  putOff(day: number): void {
+    if (this.pending) this.arrivalDay = day + CAVE_AGAIN;
   }
 
   /** True when the choice screen should come up on this day: once a morning, from the arrival day. */
@@ -294,7 +302,7 @@ export function loadCaveDehydrator(g: GameState, item: string): Outcome {
   if (g.cave.dehydrator) return fail("machine busy");
   const p = processFor("dehydrator", item);
   if (!p) return fail("machine will not take that");
-  if (g.inventory.count(item) < p.use) return fail("not enough input");
+  if (g.inventory.count(item) < p.use) return fail(`takes ${p.use} at once`);
   g.inventory.remove(item, p.use);
   g.cave.dehydrator = {
     output: p.output,

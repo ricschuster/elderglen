@@ -321,6 +321,15 @@ const picking = (words: string | undefined, run: () => Outcome): Picking => ({
 
 const lower = itemWords;
 
+/** What an empty machine wants: the prompt only offered to pick the jar up (note 148, player m22). */
+const FEED: Record<string, string> = {
+  "preserves-jar": "fruit or a vegetable",
+  keg: "fruit or a vegetable",
+  "mayonnaise-machine": "an egg",
+  "cheese-press": "milk",
+  loom: "wool",
+};
+
 /** A ripe crop on this soil, else a plain harvest that finds nothing. */
 const cropPicking = (g: GameState, x: number, y: number, soil: Farm): Picking =>
   picking(
@@ -363,7 +372,7 @@ function pick(g: GameState, x: number, y: number): Picking {
     return picking(
       machine.job && jobDone(g, machine)
         ? `Take ${lower(machine.job.output)}`
-        : `Pick up the ${lower(machine.id)}`,
+        : `Pick up the ${lower(machine.id)}${!machine.job && FEED[machine.id] ? ` (to fill it, hold ${FEED[machine.id]})` : ""}`,
       () => handOnMachine(g, x, y),
     );
   const wild = g.forage.itemAt(x, y);
@@ -462,7 +471,8 @@ const REASONS: Record<string, string> = {
   "already planted": "Something grows there already.",
   "wrong season": "That does not grow in this season.",
   "nothing ripe": "Nothing to pick here.",
-  "backpack full": "Your backpack is full.",
+  "backpack full":
+    "Your backpack is full. Open the Menu, tap a stack in the Pack, then Send home: it goes to your shipping bin.",
   "cannot dig here": "The ground is too hard here.",
   "nothing to do here": "Nothing to do here.",
   "nothing held": "Select a tool or item.",
@@ -532,9 +542,10 @@ const REASONS: Record<string, string> = {
   "recipe not known": "You do not know that recipe yet.",
   "missing ingredients": "You are missing ingredients.",
   "a tree is in the way": "A tree is in the way.",
-  "nothing to mine": "Nothing to break here.",
+  "nothing to mine": "Nothing to break here. The loose rocks break.",
   "no furnace": "There is no furnace yet.",
-  "furnace busy": "The furnace is busy.",
+  "furnace busy": "The furnace is busy with another bar. Take those out first.",
+  "furnace full": "The furnace holds five at a time.",
   "not enough ore": "You need 5 ore.",
   "not enough coal": "You need 1 coal.",
   "nothing smelting": "Nothing is smelting.",
@@ -549,11 +560,15 @@ const REASONS: Record<string, string> = {
   "no kitchen": "You need a kitchen to cook.",
   "not food": "That cannot be eaten.",
   "nothing to eat": "Select food to eat.",
-  "not hungry": "You are not tired.",
+  "not hungry": "You are not tired enough to eat.",
   [NOTHING_TO_ACT_ON]: "",
 };
 
 /** Words for a refused action, for the player. */
 export function reasonText(reason: string): string {
+  // Reasons that carry a number: "takes 5 at once", "needs 1 coal".
+  const takes = /^takes (\d+) at once$/.exec(reason);
+  if (takes) return `It takes ${takes[1]} of those at once.`;
+  if (/^needs \d/.test(reason)) return `It also ${reason}.`;
   return REASONS[reason] ?? reason;
 }

@@ -77,7 +77,22 @@ export function petArrivesNow(g: GameState): boolean {
   return (
     !g.pet.arrived &&
     g.day.clock.day >= PET_ARRIVAL_DAY &&
+    // One caller a morning: the cave's question and the Orders Board go first (note 148, player m2).
+    !g.cave.due(g.day.clock.day) &&
+    !g.orders.introDue(g.day.clock.day) &&
+    g.story.guides?.farmDay !== g.day.clock.day &&
     !isRaining(g.weather)
+  );
+}
+
+/** The name a pet gets when the player gives none: another where an animal on the farm has it (note 148). */
+export function petNameOffer(g: GameState): string {
+  const taken = g.animals.animals.map((a) => a.name);
+  const own = DEFAULT_PET_NAMES[g.look.pet.kind];
+  return (
+    [own, ...Object.values(DEFAULT_PET_NAMES), "Pip"].find(
+      (n) => !taken.includes(n),
+    ) ?? own
   );
 }
 
@@ -85,8 +100,7 @@ export function petArrivesNow(g: GameState): boolean {
 export function adoptPet(g: GameState, name: string): void {
   if (g.pet.arrived) return;
   g.pet.arrived = true;
-  g.pet.name =
-    cleanName(name, PET_NAME_MAX) || DEFAULT_PET_NAMES[g.look.pet.kind];
+  g.pet.name = cleanName(name, PET_NAME_MAX) || petNameOffer(g);
   noteFarmCall(g);
 }
 

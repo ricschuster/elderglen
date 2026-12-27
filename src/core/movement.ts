@@ -219,3 +219,46 @@ export function roundCorner(
     blocked,
   );
 }
+
+/** How many lanes to the side the farmer looks for a way round. */
+const LANES = 2;
+
+/**
+ * Which way round a small thing in the way (note 148): a stone, a post, the side wall of a bridge. The farmer pushes
+ * straight at a blocked tile; -1 is the way to the left or above, 1 the one to the right or below, 0 when no lane within
+ * `LANES` can be reached and is open ahead. The nearer lane wins.
+ */
+export function laneRound(
+  pos: Vec,
+  delta: Vec,
+  body: Body,
+  tileSize: number,
+  blocked: (x: number, y: number) => boolean,
+): -1 | 0 | 1 {
+  const alongY = delta.x === 0 && delta.y !== 0;
+  if (!alongY && !(delta.y === 0 && delta.x !== 0)) return 0;
+  const step = Math.sign(alongY ? delta.y : delta.x);
+  const here = tileOf(pos, body, tileSize);
+  // `side` lanes over and `on` tiles ahead of the farmer.
+  const shut = (side: number, on: number) =>
+    alongY
+      ? blocked(here.x + side, here.y + on)
+      : blocked(here.x + on, here.y + side);
+  if (!shut(0, step)) return 0;
+  /** Lanes to the first open one on this side, or Infinity. */
+  const reach = (way: -1 | 1): number => {
+    for (let n = 1; n <= LANES; n++) {
+      if (shut(way * n, 0)) return Infinity;
+      if (!shut(way * n, step)) return n;
+    }
+    return Infinity;
+  };
+  const middle = alongY
+    ? pos.x - here.x * tileSize
+    : pos.y - body.h / 2 - here.y * tileSize;
+  const near = middle < tileSize / 2 ? -1 : 1;
+  const far = near === -1 ? 1 : -1;
+  const [a, b] = [reach(near), reach(far)];
+  if (a === Infinity && b === Infinity) return 0;
+  return a <= b ? near : far;
+}

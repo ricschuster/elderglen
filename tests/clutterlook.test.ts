@@ -159,7 +159,7 @@ describe("the Standard farm's stone field", () => {
     ((x - 64) / 10) ** 2 + ((y - 50) / 7) ** 2 < 1.35;
 
   it("keeps the farm's stones and thins the field (162 to 100)", () => {
-    expect(map.rocks).toHaveLength(350);
+    expect(map.rocks).toHaveLength(347);
     expect(map.rocks.filter((r) => inField(r.x, r.y))).toHaveLength(100);
   });
 
@@ -178,7 +178,7 @@ describe("the Standard farm's stone field", () => {
 
   it("gives a boulder the rules of a plain stone on one tile", () => {
     const g = newGame();
-    expect(g.rocks.count).toBe(350);
+    expect(g.rocks.count).toBe(347);
     const b = map.rocks.find((r) => r.boulder)!;
     expect(g.rocks.at(b.x, b.y)).toEqual({
       x: b.x,

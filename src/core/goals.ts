@@ -1,3 +1,5 @@
+import { homeWorld } from "./areas";
+import { hasFlag } from "./worldflags";
 import goalData from "../content/goals.json";
 import { shippedOf } from "./achievements";
 import {
@@ -15,7 +17,7 @@ import {
   countWord,
   listWords,
   prospect,
-  whereFromSlot,
+  howFromSlot,
   type Prospect,
 } from "./goods";
 import { isNum, isObject } from "./guards";
@@ -35,6 +37,8 @@ import { SHOPS, VILLAGERS, dayContext } from "./villagers";
 
 /** Saved with the game (`goals`). */
 export interface GoalsState {
+  /** The bundle that was last given to in the hall this session: the journal keeps it near the top. */
+  gave?: string;
   /** The goal the player chose to keep on screen. */
   pinned?: string;
   /** Goals met, with the day. 0 for one that was met before goals were kept, which is never news. */
@@ -85,7 +89,7 @@ const goalById = (id: string): GoalDef | undefined =>
 // ---- the tests ---------------------------------------------------------------
 
 const crops = (g: GameState) =>
-  [g.farm, g.greenhouse].flatMap((soil) =>
+  [homeWorld(g).farm, g.greenhouse].flatMap((soil) =>
     [...soil.each()].map((p) => ({ ...p, soil })),
   );
 const grownBefore = (g: GameState): boolean =>
@@ -116,8 +120,7 @@ export const GOAL_TESTS: Record<string, (g: GameState, arg: Arg) => boolean> = {
     g.hall.bundles.some((b) =>
       b.items.some((i) => g.hall.have(b.id, i.id) > 0),
     ),
-  met: (g, n) =>
-    VILLAGERS.filter((v) => g.friendship.met(v.id)).length >= Number(n),
+  met: (g, n) => greeted(g) >= Number(n),
   gifted: (g) =>
     VILLAGERS.some((v) => Object.keys(g.friendship.giftLog(v.id)).length > 0),
   hearts: (g, n) =>
@@ -257,6 +260,14 @@ export interface GoalView {
   spot?: string;
   /** The hall bundle it is made from. */
   bundle?: string;
+  /** The goal line inside the hall, where "the hall" says nothing: it names the room. */
+  inHall?: string;
+  /** The id of that shelf's room, while the goal is to hand goods in there. */
+  room?: string;
+  /** The shop it sends the player to. */
+  shop?: string;
+  /** The good to get, whose picture stands beside the goal line: a name alone does not show what to look for. */
+  item?: string;
   /** How pressing it is, higher first. */
   score: number;
   /** A chance that ends soon, in words. */
@@ -268,14 +279,24 @@ export interface GoalView {
  * back to an old farm searched it for a day and never found the hall (note 148, player 8).
  */
 export const HALL_SPOT = "The village hall, north of Hearthwell";
+/** The hall, sought by name from the map page: it is no place of its own there. */
+export const HALL_PIN = "the-hall";
 export const HALL_WAY =
   "Cross the stone bridge beside the smithy and follow the road north.";
+
+/** Raised when a keeper served the player over their counter: the counter opens the shop only, so this is their hello. */
+export const servedBy = (id: string): string => `served:${id}`;
+
+/** How many people the player has greeted: talked to, or bought from (note 148). */
+const greeted = (g: GameState): number =>
+  VILLAGERS.filter((v) => g.friendship.met(v.id) || hasFlag(g, servedBy(v.id)))
+    .length;
 
 /** " (2 of 5)" after a goal that counts people met, so the player sees each hello land. */
 function countOf(g: GameState, d: GoalDef): string {
   const met = d.done.find(([name]) => name === "met");
   if (!met) return "";
-  const n = VILLAGERS.filter((v) => g.friendship.met(v.id)).length;
+  const n = greeted(g);
   return ` (${Math.min(n, Number(met[1]))} of ${met[1]})`;
 }
 
@@ -290,6 +311,7 @@ function viewOf(g: GameState, d: GoalDef, c?: GuideControls): GoalView {
       ...(shop ? [`${shopHoursLines(shop).join(". ")}.`] : []),
     ],
     ...(d.where ? { where: d.where } : {}),
+    ...(d.shop ? { shop: d.shop } : {}),
     score: weightNow(g, d),
   };
 }
@@ -377,6 +399,8 @@ interface HallPlan {
   where: string;
   score: number;
   warning?: string;
+  /** The good it is about, whose picture stands beside the words. */
+  item?: string;
   /** True when it is done in the hall itself. */
   atHall?: true;
 }
@@ -392,10 +416,14 @@ function planOf(
   const filled = g.hall.handedIn(def.id).length;
   const need = def.required - filled;
   const share = filled / def.required;
-  const ready = missing.filter((m) => m.inPack);
+  // The first 50 wood are for the chest: the goal does not call them away to the hall as they come in (note 148).
+  const chest = GOALS.some((d) => d.id === "chest" && isOpen(g, d));
+  const ready = missing.filter(
+    (m) => m.inPack && !(chest && m.slot.id === "wood"),
+  );
   if (ready.length > 0) {
     const names = ready.map((m) =>
-      m.slot.anyOf ? m.name.toLowerCase() : goodWord(m.slot.id),
+      m.slot.anyOf ? m.name.toLowerCase() : countWord(m.slot.id, m.want),
     );
     return {
       todo: `take ${names.length > 2 ? "what you carry" : listWords(names)} to the hall`,
@@ -406,7 +434,11 @@ function planOf(
   }
   const now = missing
     .filter((m) => m.prospect.state === "now")
-    .sort((a, b) => dayOrLate(a) - dayOrLate(b));
+    .sort(
+      (a, b) =>
+        dayOrLate(a) - dayOrLate(b) ||
+        Number(!!b.prospect.outToday) - Number(!!a.prospect.outToday),
+    );
   // Goods that can still be had once the first chance is gone, this year.
   const yearEnd = today + 4 * DAYS_PER_SEASON - 1;
   const first = now[0];
@@ -430,6 +462,7 @@ function planOf(
     return {
       todo: `${todo}${by}`,
       where: place,
+      item: first.slot.id,
       score: pressing ? 900 - left : 500 + 60 * share + Math.max(0, 40 - left),
       ...(pressing
         ? {
@@ -468,19 +501,28 @@ function planOf(
 
 /** The bundle's lines: what is near, what waits, and how to get the first of them. */
 function hallHow(
+  g: GameState,
   def: BundleDef,
   missing: readonly MissingGood[],
   need: number,
+  today: number,
 ): string[] {
   const names = (list: readonly MissingGood[]): string =>
-    list.map((m) => `${m.name}${m.want > 1 ? ` x${m.want}` : ""}`).join(", ");
+    list
+      .map(
+        (m) =>
+          `${m.name.charAt(0).toUpperCase()}${m.name.slice(1)}${m.want > 1 ? ` x${m.want}` : ""}`,
+      )
+      .join(", ");
   const pack = missing.filter((m) => m.inPack);
   const rest = missing.filter((m) => !m.inPack);
   const by = (state: Prospect["state"]): MissingGood[] =>
     rest.filter((m) => m.prospect.state === state);
   const waits = new Map<string, MissingGood[]>();
   for (const m of by("wait")) {
-    const s = dateOf(m.prospect.from!).season;
+    const { season, year } = dateOf(m.prospect.from!);
+    // "Waits for fall" in the fall itself reads as a mistake: it is the next one (note 148).
+    const s = `${season}${year > dateOf(today).year ? " of next year" : ""}`;
     waits.set(s, [...(waits.get(s) ?? []), m]);
   }
   const row = (label: string, list: readonly MissingGood[]): string[] =>
@@ -490,14 +532,18 @@ function hallHow(
   return [
     need >= missing.length
       ? "Everything below is needed."
-      : `Any ${need} of the goods below ${need === 1 ? "finishes" : "finish"} it.`,
+      : `Any ${need}${need < def.required ? " more" : ""} of the goods below ${need === 1 ? "finishes" : "finish"} it.`,
     ...row("You carry", pack),
     ...row("You can get now", near),
     ...row("Growing", by("growing")),
-    ...row("Needs something first", by("work")),
+    ...by("work").map(
+      (m) => `Needs something first: ${names([m])} (${m.prospect.todo})`,
+    ),
     ...[...waits].flatMap(([s, list]) => row(`Waits for ${s}`, list)),
     ...(lead && !pack.length
-      ? [`${lead.name}: ${whereFromSlot(lead.slot)}`]
+      ? [
+          `${lead.name.charAt(0).toUpperCase()}${lead.name.slice(1)}: ${howFromSlot(g, lead.slot)}`,
+        ]
       : []),
   ];
 }
@@ -511,10 +557,10 @@ const bundleWord = (b: BundleDef): string =>
   b.name.endsWith("'s") ? `${b.name} bundle` : b.name;
 
 /** Which shelf of the hall takes a bundle: there are six, and walking round them all is no fun (note 148). */
-const shelfOf = (b: BundleDef): string => {
-  const room = HALL_ROOMS.find((r) => r.id === b.room);
-  return `In the hall, look at this shelf: ${room?.name ?? b.room}.`;
-};
+const roomName = (b: BundleDef): string =>
+  HALL_ROOMS.find((r) => r.id === b.room)?.name ?? b.room;
+const shelfOf = (b: BundleDef): string =>
+  `In the hall, look at this shelf: ${roomName(b)}.`;
 
 /** The goals of the bundles in the rooms that have opened, most pressing first. */
 export function hallGoals(g: GameState): GoalView[] {
@@ -529,14 +575,27 @@ export function hallGoals(g: GameState): GoalView[] {
         id: `hall:${b.id}`,
         title: words,
         line: words,
+        ...(plan.atHall
+          ? {
+              inHall: words.replace(/to the hall$/, `to the ${roomName(b)}`),
+              room: b.room,
+            }
+          : {}),
         how: [
           ...(plan.atHall ? [HALL_WAY, shelfOf(b)] : []),
-          ...hallHow(b, missing, b.required - g.hall.handedIn(b.id).length),
+          ...hallHow(
+            g,
+            b,
+            missing,
+            b.required - g.hall.handedIn(b.id).length,
+            g.day.clock.day,
+          ),
         ],
         where: plan.where,
         ...(plan.atHall ? { spot: HALL_SPOT } : {}),
         bundle: b.id,
         score: plan.score,
+        ...(plan.item ? { item: plan.item } : {}),
         ...(plan.warning ? { warning: plan.warning } : {}),
       };
     })

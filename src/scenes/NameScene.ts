@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { DEFAULT_HORSE_NAME, nameHorse, typeOver } from "../core/horse";
 import { NAME_MAX } from "../core/guards";
 import type { GameState } from "../core/save";
-import { DEFAULT_PET_NAMES, PET_NAME_MAX, adoptPet } from "../core/pet";
+import { PET_NAME_MAX, adoptPet, petNameOffer } from "../core/pet";
 import { STATE_KEY } from "./state";
 import { fullPanel } from "./panel";
 import { TEXT, INK, button, inset } from "./ui-kit";
@@ -100,9 +100,7 @@ export class NameScene extends Phaser.Scene {
         hint: `Up to ${NAME_MAX} letters. Typing replaces the name.`,
       };
     const g = this.registry.get(STATE_KEY) as GameState;
-    const fallback = this.pet
-      ? DEFAULT_PET_NAMES[g.look.pet.kind]
-      : DEFAULT_HORSE_NAME;
+    const fallback = this.pet ? petNameOffer(g) : DEFAULT_HORSE_NAME;
     return {
       title: this.pet ? "Name your pet" : "Name your horse",
       hint: `Up to ${this.pet ? PET_NAME_MAX : NAME_MAX} letters. Leave it empty for ${fallback}.`,

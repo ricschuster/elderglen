@@ -39,7 +39,7 @@
     "how": [
       {
         "desktop": "Hold the watering can and press {use} on each bed, once a day. Rain does it for you.",
-        "touch": "Hold the watering can and tap each bed, once a day. Rain does it for you."
+        "touch": "Hold the watering can and tap each bed, or draw a finger along a row, once a day. Rain does it for you."
       },
       "Fill the can at any water when it runs dry."
     ],
@@ -199,9 +199,10 @@
     "id": "weapon",
     "chain": "mines",
     "weight": 624,
-    "title": "Ask Maren for a weapon",
+    "title": "Get a weapon from Maren",
     "how": [
-      "Maren trains people in the hall at the top of the mines. She gives you a first weapon for nothing."
+      "Maren trains people in the hall at the top of the mines. She gives you a first weapon for nothing.",
+      "If she is out, help yourself from the weapon rack on the wall."
     ],
     "where": "mines",
     "start": [["visited", "mine"]],
@@ -286,7 +287,6 @@
       },
       "Trees and branches on your farm give the wood. Keep things for the hall in it."
     ],
-    "where": "farm",
     "start": [
       ["day", 3],
       ["held", "wood"]

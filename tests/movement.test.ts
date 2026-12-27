@@ -4,6 +4,7 @@ import {
   facingTile,
   keyVector,
   move,
+  laneRound,
   roundCorner,
   stickVector,
   tileOf,
@@ -146,5 +147,38 @@ describe("roundCorner", () => {
     expect(
       roundCorner({ x: 70, y: 61 }, to, { x: 0, y: -1 }, feet, T, wall),
     ).toBe(to);
+  });
+});
+
+describe("laneRound", () => {
+  const feet: Body = { hw: 5, h: 6 };
+  const post = (x: number, y: number) => x === 5 && y === 5;
+  const at = (x: number, y: number) => ({ x: x * T, y: y * T });
+
+  it("takes the nearer lane past a post", () => {
+    const right = { x: 1, y: 0 };
+    expect(laneRound(at(4.6, 5.4), right, feet, T, post)).toBe(-1);
+    expect(laneRound(at(4.6, 5.95), right, feet, T, post)).toBe(1);
+    const down = { x: 0, y: 1 };
+    expect(laneRound(at(5.2, 4.9), down, feet, T, post)).toBe(-1);
+  });
+  it("takes the one lane that is open, as at the end of a bridge", () => {
+    const wall = (x: number, y: number) => x >= 5 && y >= 5;
+    expect(laneRound(at(4.6, 5.95), { x: 1, y: 0 }, feet, T, wall)).toBe(-1);
+  });
+  it("goes round two in a row, but not three", () => {
+    const row = (n: number) => (x: number, y: number) =>
+      x === 5 && y >= 5 && y < 5 + n;
+    const right = { x: 1, y: 0 };
+    expect(laneRound(at(4.6, 6.9), right, feet, T, row(2))).toBe(1);
+    const shut = (x: number, y: number) => x === 5 && y > 2 && y < 8;
+    expect(laneRound(at(4.6, 5.5), right, feet, T, shut)).toBe(0);
+  });
+  it("stays before a long wall, on a diagonal and on open ground", () => {
+    const wall = (x: number) => x === 5;
+    const to = at(4.6, 5.5);
+    expect(laneRound(to, { x: 1, y: 0 }, feet, T, wall)).toBe(0);
+    expect(laneRound(to, { x: 1, y: 1 }, feet, T, post)).toBe(0);
+    expect(laneRound(to, { x: -1, y: 0 }, feet, T, post)).toBe(0);
   });
 });

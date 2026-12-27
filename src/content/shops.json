@@ -69,7 +69,7 @@
     },
     {
       "id": "inn",
-      "name": "Inn and kitchen",
+      "name": "Inn",
       "keeper": "hattie",
       "open": "12:00",
       "close": "24:00",

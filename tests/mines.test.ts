@@ -5,6 +5,8 @@ import { FarmMap } from "../src/core/map";
 import {
   BANDS,
   BUILT_FLOORS,
+  FLOOR_HEIGHT,
+  FLOOR_WIDTH,
   LADDER_CAP,
   bandOf,
   rockKindAt,
@@ -17,6 +19,7 @@ import {
   campItem,
   mineMapId,
   minesOpen,
+  pillarsOf,
 } from "../src/core/mines";
 import {
   crackGeode,
@@ -29,7 +32,14 @@ import {
 import geodeData from "../src/content/geodes.json";
 import { greencoatDue, hearGreencoat, takeCampGift } from "../src/core/camp";
 import { drops, mine } from "../src/core/mining";
-import { collect, minutesLeft, ready, smelt } from "../src/core/furnace";
+import {
+  barsReady,
+  collect,
+  FURNACE_HOLDS,
+  minutesLeft,
+  nextBarIn,
+  smelt,
+} from "../src/core/furnace";
 import { deliverFurnace, handOverCopper, SMITH_STOCK } from "../src/core/smith";
 import { buy } from "../src/core/shop";
 import { deserialize, newGame, serialize } from "../src/core/save";
@@ -319,13 +329,14 @@ describe("the smith and the furnace", () => {
     expect(smelt(g, "copper-bar")).toBeUndefined();
     expect(g.inventory.count("copper-ore")).toBe(0);
     expect(g.inventory.count("coal")).toBe(0);
-    expect(smelt(g, "copper-bar")).toBe("furnace busy");
-    expect(ready(g)).toBe(false);
+    expect(smelt(g, "iron-bar")).toBe("furnace busy");
+    expect(smelt(g, "copper-bar")).toBe("not enough ore");
+    expect(barsReady(g)).toBe(0);
     expect(minutesLeft(g)).toBe(30);
     expect(collect(g)).toEqual({ ok: false, reason: "not done" });
     g.day.act(0, 30);
-    expect(ready(g)).toBe(true);
-    expect(collect(g)).toEqual({ ok: true, bar: "copper-bar" });
+    expect(barsReady(g)).toBe(1);
+    expect(collect(g)).toEqual({ ok: true, bar: "copper-bar", count: 1 });
     expect(g.inventory.count("copper-bar")).toBe(1);
     expect(g.furnace.job).toBeUndefined();
   });
@@ -338,7 +349,28 @@ describe("the smith and the furnace", () => {
     g.day.act(0, 18 * 60);
     smelt(g, "gold-bar");
     sleep(g, noSpots, () => 0.5);
-    expect(ready(g)).toBe(true);
+    expect(barsReady(g)).toBe(1);
+  });
+
+  it("holds five batches of one bar and smelts them one after another", () => {
+    const g = startGame();
+    g.furnace.gifted = true;
+    g.inventory.add("copper-ore", 50);
+    g.inventory.add("coal", 10);
+    for (let i = 0; i < FURNACE_HOLDS; i++)
+      expect(smelt(g, "copper-bar")).toBeUndefined();
+    expect(smelt(g, "copper-bar")).toBe("furnace full");
+    expect(minutesLeft(g)).toBe(150);
+    g.day.act(0, 70);
+    expect(barsReady(g)).toBe(2);
+    expect(nextBarIn(g)).toBe(20);
+    expect(collect(g)).toEqual({ ok: true, bar: "copper-bar", count: 2 });
+    expect(barsReady(g)).toBe(0);
+    const back = deserialize(serialize(g))!;
+    expect(back.furnace.job).toEqual(g.furnace.job);
+    g.day.act(0, 80);
+    expect(collect(g)).toEqual({ ok: true, bar: "copper-bar", count: 3 });
+    expect(g.furnace.job).toBeUndefined();
   });
 });
 
@@ -817,5 +849,17 @@ describe("the deeper mine (floors 11 to 120)", () => {
         (r) => r.kind === "hearthsilver",
       ),
     ).toBe(true);
+  });
+});
+
+describe("pit props (note 148)", () => {
+  it("stand for every wall inside the floor, and none in the rock round it", () => {
+    const walls = Array.from(
+      { length: FLOOR_WIDTH * FLOOR_HEIGHT },
+      () => false,
+    );
+    walls[0] = true;
+    walls[3 * FLOOR_WIDTH + 4] = true;
+    expect(pillarsOf(walls)).toEqual([{ x: 4, y: 3 }]);
   });
 });

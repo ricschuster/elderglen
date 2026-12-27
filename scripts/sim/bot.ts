@@ -45,7 +45,7 @@ import {
 import { chop, eat } from "../../src/core/actions";
 import { orderSilo, siloCapacity, SILO_COST } from "../../src/core/animals";
 import { cutGrass } from "../../src/core/grass";
-import { smelt, collect, ready as furnaceReady } from "../../src/core/furnace";
+import { smelt, collect, barsReady } from "../../src/core/furnace";
 import { mine } from "../../src/core/mining";
 import { minesOpen } from "../../src/core/mines";
 import { handOverCopper } from "../../src/core/smith";
@@ -969,7 +969,7 @@ class Bot {
       return;
     }
     if (!g.furnace.gifted) return;
-    if (g.furnace.job && !furnaceReady(g)) return;
+    if (g.furnace.job && !barsReady(g)) return;
     // A queued sprinkler's bars go first, and alone: it pays for itself, and the hall's whole bar bill would hold the furnace and the gold back.
     const sprinklerNeed = new Map<string, number>();
     for (const id of this.sprinklerQueue)

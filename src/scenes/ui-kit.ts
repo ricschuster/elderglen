@@ -59,6 +59,8 @@ export const TEXT = {
   body: { ...fontPx(2), color: INK.ink },
   small: { ...fontPx(2), color: INK.inkSoft },
   number: { ...fontPx(2), color: INK.ink },
+  // Names in the world: the camera enlarges these two or three times, so a bigger one hides the door it names (note 148).
+  world: { ...fontPx(1), color: INK.ink },
 } as const satisfies Record<string, Style>;
 
 // ---- the pieces (note 124 U3a). Sizes are in menu units: 4 units per art pixel.

@@ -64,7 +64,8 @@ Owner chose option A:
   only walks there. The tile beside the farmer is the same rule with no walk.
 - **What fits:** the hoe on a diggable tile, the can on tilled soil or a crop,
   seeds on tilled soil, fertilizer on a crop or soil, a sprinkler or machine on
-  an open tile. Trees and rocks keep the auto-picked axe or pickaxe.
+  an open tile, and a chest, garden pot, decoration or lightning rod on open
+  ground (note 148; a torch or a bomb is carried, so a far tap only walks). Trees and rocks keep the auto-picked axe or pickaxe.
   The scythe stays a manual pick. Anything else only walks.
 - **Drag works the tiles.** With the hoe, can or seeds held, a finger dragged
   over tiles works each new reachable tile, as the mouse drag does on desktop

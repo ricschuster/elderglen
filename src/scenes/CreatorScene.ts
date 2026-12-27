@@ -30,7 +30,8 @@ import { paintLook } from "./art";
 import { PLAYER_BODY_KEY } from "./art-body";
 import { paintPet, PET_SHEET_KEY } from "./art-pet";
 import { PLAYER_KEY } from "./placeholder-textures";
-import { nightSave } from "./storage";
+import type { NameAsk } from "./NameScene";
+import { nightSave, useSlot } from "./storage";
 import { STATE_KEY } from "./state";
 import { footWords, fullPanel } from "./panel";
 import { titleBackdrop } from "./title-flow";
@@ -83,7 +84,11 @@ export class CreatorScene extends Phaser.Scene {
     super("creator");
   }
 
-  init(): void {
+  /** The empty slot the new farm goes into. It is taken with OK: until then Continue keeps its farm. */
+  private slot?: number;
+
+  init(data: { slot?: number }): void {
+    this.slot = data.slot;
     this.look = { ...DEFAULT_LOOK, pet: { ...DEFAULT_LOOK.pet } };
     this.farm = 0;
     this.rows = [];
@@ -307,10 +312,7 @@ export class CreatorScene extends Phaser.Scene {
     const text = this.add.text(X1, y - 9, "", TEXT.body);
     const index = this.rows.length;
     frame.on("pointerdown", (p: Phaser.Input.Pointer) => {
-      // Touch: the browser's own prompt raises the on-screen keyboard.
-      if (!p.wasTouch || typeof window.prompt !== "function") return;
-      const v = window.prompt(label, this.look[field]);
-      if (v !== null) this.set({ ...this.look, [field]: cleanName(v) });
+      if (p.wasTouch) this.askFor(label, field);
     });
     this.rows.push({
       y,
@@ -337,6 +339,23 @@ export class CreatorScene extends Phaser.Scene {
           .setColor(v ? INK.ink : INK.inkSoft);
       },
     });
+  }
+
+  /** Touch: the game's own letter keys, as for a pet (the tablet's plain box took two taps to raise its keyboard). */
+  private askFor(
+    label: string,
+    field: "name" | "farmName" | "favourite",
+  ): void {
+    const ask: NameAsk = {
+      title: label,
+      value: this.look[field],
+      back: this.scene.key,
+      done: (next) => {
+        if (next !== null) this.set({ ...this.look, [field]: cleanName(next) });
+      },
+    };
+    this.scene.launch("name-horse", { ask });
+    this.scene.pause();
   }
 
   private strip(
@@ -554,6 +573,7 @@ export class CreatorScene extends Phaser.Scene {
     state.lessons = [];
     // And only a farm begun here is called on by the guides.
     state.story.guides = newGuides();
+    if (this.slot !== undefined) useSlot(this.slot);
     nightSave(state);
     this.registry.set(STATE_KEY, state);
     this.scene.start("intro");

@@ -12,6 +12,8 @@ import {
   catchQuality,
   catchXp,
   distanceShare,
+  emptyWaterLine,
+  nextBites,
   fishAvailable,
   fishById,
   fishLength,
@@ -25,6 +27,7 @@ import {
 import { deserialize, serialize } from "../src/core/save";
 import { SHELLFISH } from "../src/core/pots";
 import { startGame } from "../src/core/toolbar";
+import { clockText } from "../src/core/clock";
 import { itemById } from "../src/core/items";
 import { FarmMap } from "../src/core/map";
 import { maps } from "../src/content/maps";
@@ -121,6 +124,24 @@ describe("the roster by season, time and weather", () => {
   });
 });
 
+describe("water with no fish out", () => {
+  it("says from when they bite, and nothing while some do", () => {
+    const at = (minutes: number) => ({
+      season: "summer" as const,
+      minutes,
+      raining: false,
+    });
+    const early = emptyWaterLine("farm-pond", at(7 * 60 + 10));
+    const hour = [...Array(120).keys()]
+      .map((i) => 7 * 60 + 10 + i * 10)
+      .find((m) => fishAvailable("farm-pond", at(m)).length > 0)!;
+    expect(early).toContain(`They bite from ${clockText(hour)}.`);
+    expect(emptyWaterLine("farm-pond", at(hour))).toBeUndefined();
+    expect(nextBites("farm-pond", at(7 * 60 + 10))).toBe(hour);
+    expect(nextBites("farm-pond", at(hour))).toBeUndefined();
+  });
+});
+
 describe("what bites", () => {
   const fall = { season: "fall", minutes: 12 * 60, raining: false } as const;
 
@@ -198,10 +219,10 @@ describe("the cast", () => {
     expect(castDistance(0.5, 5)).toBe(3);
   });
 
-  it("lands on water, misses dry ground and fixes the middle with assist", () => {
+  it("lands on water, in the nearest of it when thrown past, and fixes the middle with assist", () => {
     const water = [3, 4, 5, 6];
     expect(landing(water, 6, 0.4, 0)).toBe(3);
-    expect(landing(water, 6, 0, 0)).toBeUndefined();
+    expect(landing(water, 6, 0, 0)).toBe(3);
     expect(landing(water, 6, 0, 1)).toBe(4);
     expect(landing([], 6, 1, 1)).toBeUndefined();
     // An ice hole takes every cast (note 82).

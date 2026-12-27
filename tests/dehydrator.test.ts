@@ -78,7 +78,7 @@ describe("the dehydrator", () => {
     g.inventory.add("apple", 4);
     expect(loadMachine(g, 1, 1, "apple")).toEqual({
       ok: false,
-      reason: "not enough input",
+      reason: "takes 5 at once",
     });
   });
 });

@@ -101,7 +101,9 @@ class DesktopControls implements Controls {
     };
     const onDown = (e: KeyboardEvent): void => {
       this.down.add(e.code);
-      const action = actionFor(this.bindings, e.code);
+      const action =
+        actionFor(this.bindings, e.code) ??
+        (e.code === this.spareUse() ? "use" : undefined);
       if (action === undefined) return;
       // A bound key is ours: stop Tab moving focus and Space scrolling.
       e.preventDefault();
@@ -131,6 +133,11 @@ class DesktopControls implements Controls {
     });
   }
 
+  /** Space uses the held tool too, unless the player gave it another job: most try it first (note 148, player m21). */
+  private spareUse(): string {
+    return actionFor(this.bindings, "Space") ? "" : "Space";
+  }
+
   private held(action: string, ...extra: string[]): boolean {
     return [this.bindings[action]!, ...extra].some((c) => this.down.has(c));
   }
@@ -145,7 +152,7 @@ class DesktopControls implements Controls {
   }
 
   useHeld(): boolean {
-    return this.held("use");
+    return this.held("use", this.spareUse());
   }
 
   setUiScale(): void {}

@@ -1,3 +1,5 @@
+import { INK, TEXT } from "./ui-kit";
+import { rockCrackKey } from "./rock-cracks";
 import { pileNudge } from "./drops";
 import type { Pile } from "../core/ground";
 import { hasGlimpseArt } from "../core/artseason";
@@ -63,6 +65,7 @@ import { potLook, potsOf } from "../core/gardenpot";
 import { festivalDayToday, isFestivalMap } from "../core/festivals";
 import { cropById } from "../core/crops";
 import { DEPTH, sortDepth, tileDepth } from "./depth";
+import { pitPropKey } from "./pit-prop";
 import {
   HALL_ART_MAP,
   HALL_REGIONS,
@@ -128,7 +131,7 @@ import { CAMP_CHEST, chestLidKey, drawChest } from "./chest-lids";
 import { clearLoops, playLoop, startLoop } from "./machine-loops";
 import { caskWorking, machineWorking } from "../core/machineloop";
 import { soilLayerOf } from "./soil-layer";
-import { absoluteMinutes } from "../core/furnace";
+import { barsReady } from "../core/furnace";
 import { jobDone } from "../core/machines";
 import { CASK, caskDone } from "../core/cask";
 import { CHEST_COLOURS } from "../core/chestdefs";
@@ -681,6 +684,8 @@ export function drawGround(farm: FarmScene): void {
     if (c.block) standing(farm, image, image.width - 3);
   }
   for (const r of farm.rocks()?.each() ?? []) {
+    const crack = rockCrackKey(farm, r.hits);
+    if (crack) put(r.x, r.y, crack).setDepth(tileDepth(r.y, ts) + 0.01);
     if (!looks || r.kind !== "stone") {
       put(r.x, r.y, ROCK_KEYS[r.kind]);
       continue;
@@ -702,9 +707,34 @@ export function drawGround(farm: FarmScene): void {
   }
   if (farm.floor !== undefined) {
     const up = farm.map.exits.find((e) => e.id === "up");
-    if (up) put(up.x, up.y, LADDER_KEY).setAlpha(0.6).setDepth(DEPTH.decal);
+    // The two look alike, and the farmer hides the one beside them (note 148, player m7): each says which it is.
+    const mark = (x: number, y: number, words: string) => {
+      const tag = farm.add
+        .text((x + 0.5) * ts, y * ts - 1, words, {
+          ...TEXT.world,
+          color: INK.ink,
+          backgroundColor: "#d9caad",
+          padding: { x: 2, y: 1 },
+        })
+        .setOrigin(0.5, 1)
+        .setDepth(DEPTH.glow + 1);
+      farm.uiCamera.ignore(tag);
+      farm.sprites.push(tag);
+    };
+    if (up) {
+      put(up.x, up.y, LADDER_KEY).setAlpha(0.6).setDepth(DEPTH.decal);
+      mark(up.x, up.y, up.map === "mine" ? "Out" : "Up");
+    }
     const down = farm.floorState?.ladder;
-    if (down) put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
+    if (down) {
+      put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
+      mark(down.x, down.y, "Down");
+    }
+    for (const p of farm.pillars)
+      put(p.x, p.y, pitPropKey(farm))
+        .setOrigin(0.5, 1)
+        .setPosition((p.x + 0.5) * ts, (p.y + 1) * ts)
+        .setDepth(sortDepth((p.y + 1) * ts));
   }
   if (isHouseMap(farm.mapId)) farm.drawDecor();
   drawRoomLight(farm, ts);
@@ -1291,6 +1321,7 @@ export function drawWorld(
     if (machineWorking(farm.state, m)) startLoop(farm, img, m.id, m.x, m.y);
     if (jobDone(farm.state, m)) readyMark(put, m.x, m.y);
   }
+  drawFurnace(farm, put);
   const ts = farm.map.tileSize;
   const shadows = glimpseShadows(farm);
   const shadow = (
@@ -1585,25 +1616,19 @@ export function drawBuild(farm: FarmScene): void {
   );
 }
 
-/** The smith's furnace by the house, once given: dark iron, glowing while it smelts. */
-export function drawFurnace(farm: FarmScene): void {
-  const f = farm.state.furnace;
+/** The smith's furnace by the house, once given: it stands like any other machine and works while it smelts. */
+function drawFurnace(
+  farm: FarmScene,
+  put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
+): void {
+  const { gifted, job } = farm.state.furnace;
   const spot = farm.map.services.find((s) => s.kind === "furnace");
-  if (!f.gifted || !spot) return;
-  const ts = farm.map.tileSize;
-  const x = spot.x * ts;
-  const y = spot.y * ts;
-  const busy = f.job !== undefined;
-  const done = busy && absoluteMinutes(farm.state) >= f.job!.doneAt;
-  const g = farm.wash;
-  g.fillStyle(0x3a3a42, 1).fillRect(x + 1, y + 2, ts - 2, ts - 2);
-  g.fillStyle(0x23232a, 1).fillRect(x + 1, y + 2, ts - 2, 3);
-  g.fillStyle(done ? 0x8fd18a : busy ? 0xf08a30 : 0x15151a, 1).fillRect(
-    x + 4,
-    y + 8,
-    ts - 8,
-    5,
-  );
+  if (!gifted || !spot) return;
+  const img = standing(farm, put(spot.x, spot.y, machineKey("furnace")));
+  const waiting = barsReady(farm.state);
+  if (job && waiting < job.count)
+    startLoop(farm, img, "furnace", spot.x, spot.y);
+  if (waiting > 0) readyMark(put, spot.x, spot.y);
 }
 
 /** The pack on the store's display while there is a bigger one to buy (note 146 G10). */

@@ -16,7 +16,9 @@ import { known, recipeById, type Recipe, type RecipeSource } from "./crafting";
 import { cropById, type CropDef } from "./crops";
 import { dishById, type Dish } from "./dishes";
 import { RODS, fishById, type FishDef, type Time, type Water } from "./fishing";
-import { forageById, type ForageDef } from "./forage";
+import { forageById, type ForageDef, type ForageField } from "./forage";
+import { homeWorld } from "./areas";
+import { areaOf } from "./valleymap";
 import { FORAGE_AREAS } from "./forageareas";
 import { MATURE_DAYS, fruitTreeById, type FruitTreeDef } from "./fruittrees";
 import { furnitureById } from "./furniture";
@@ -185,6 +187,26 @@ function foragePlaces(f: ForageDef): { words: string[]; area: string } {
   return out;
 }
 
+/** Where a wild good lies today, the farm first: nobody is sent to look for a flower that is not there (note 148). */
+function lyingOut(
+  g: GameState,
+  id: string,
+): { place: string; outToday: true } | undefined {
+  const here = (field: ForageField, map: string): string | undefined => {
+    for (const s of field.each())
+      if (s.id === id) return areaOf(map, s.x) ?? map;
+    return undefined;
+  };
+  const home = here(homeWorld(g).forage, "farm");
+  if (home) return { place: home, outToday: true };
+  for (const [map, w] of Object.entries(g.areas)) {
+    if (!AREA_WORDS[map] && map !== "delta") continue;
+    const place = here(w.forage, map);
+    if (place) return { place, outToday: true };
+  }
+  return undefined;
+}
+
 function forageText(f: ForageDef): string {
   const { words } = foragePlaces(f);
   const when =
@@ -193,7 +215,7 @@ function forageText(f: ForageDef): string {
       : `in ${seasonWords(f.seasons)}`;
   return f.rare
     ? `It is a rare find ${when}. Look ${listWords(words)}, and keep looking.`
-    : `It grows wild ${when}. Look ${listWords(words, "or")}.`;
+    : `It grows wild ${when}. Look ${listWords(words, "or")}: what you can pick glints.`;
 }
 
 const WATER_WORDS: Partial<Record<Water, string>> = {
@@ -404,6 +426,23 @@ export function whereFromSlot(slot: BundleItem): string {
   }.`;
 }
 
+/**
+ * The same for this player: a made good whose machine stands on the farm, or can be built, says so. "You learn to
+ * build one at farming level 4" to somebody who has one read as if it was still out of reach (note 148, player m5).
+ */
+export function howFromSlot(g: GameState, slot: BundleItem): string {
+  const kind = MADE[slot.id] ? slot.id : categoryOf(slot.id);
+  const m = slot.anyOf || !kind ? undefined : MADE[kind];
+  if (!m) return whereFromSlot(slot);
+  const word = goodWord(m.machine);
+  if (machineStands(g, m.machine))
+    return `${m.text} You have ${countWord(m.machine)}.`;
+  const r = machineRecipe(m.machine);
+  return r && known(g, r)
+    ? `${m.text} You know how to build the ${word}: look under Craft.`
+    : whereFromSlot(slot);
+}
+
 // ---- what can be done about it today ----------------------------------------
 
 /** `now`: go and get it. `growing`: it stands in the soil. `work`: something else comes first. `wait`: not in season. */
@@ -419,6 +458,8 @@ export interface Prospect {
   until?: number;
   /** For `wait`: the first day of the season it comes in. */
   from?: number;
+  /** A wild good that lies out today, at `place`. */
+  outToday?: true;
 }
 
 const seasonStart = (day: number): number =>
@@ -455,7 +496,8 @@ function inSeason(
 
 function machineStands(g: GameState, id: string): boolean {
   if (g.inventory.count(id) > 0) return true;
-  for (const m of g.machines.each()) if (m.id === id) return true;
+  // The farm's own, wherever the player is: an area swaps in empty ones (note 148, player 29).
+  for (const m of homeWorld(g).machines.each()) if (m.id === id) return true;
   for (const m of g.indoorMachines.each()) if (m.id === id) return true;
   return false;
 }
@@ -465,7 +507,7 @@ function cropProspect(g: GameState, c: CropDef, n: number): Prospect {
   const day = g.day.clock.day;
   const what = countWord(c.id, n);
   let growing = 0;
-  for (const soil of [g.farm, g.greenhouse])
+  for (const soil of [homeWorld(g).farm, g.greenhouse])
     for (const { plot } of soil.each()) if (plot.crop?.id === c.id) growing++;
   if (growing >= n)
     return {
@@ -543,6 +585,7 @@ export function prospect(g: GameState, id: string, n = 1): Prospect {
       todo: `${forage.rare ? "look out for" : "find"} ${what}`,
       place: foragePlaces(forage).area,
       ...when,
+      ...lyingOut(g, id),
     };
   }
   const fish = fishById(id);
@@ -596,7 +639,7 @@ export function prospect(g: GameState, id: string, n = 1): Prospect {
     };
   const tree = fruitTreeById(id);
   if (tree) {
-    for (const trees of [g.fruitTrees, g.greenhouseFruitTrees])
+    for (const trees of [homeWorld(g).fruitTrees, g.greenhouseFruitTrees])
       for (const t of trees.each())
         if (t.id === id) {
           const when = inSeason(day, [tree.season as Season]);

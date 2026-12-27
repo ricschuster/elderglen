@@ -140,6 +140,22 @@ export class FadeLayer {
   private rt?: Phaser.GameObjects.RenderTexture;
   private bySource = new Map<object, Canopy[]>();
   private shown: Canopy[] = [];
+  /** Where the front tree of the faded ones sorts, and where the farmer does. */
+  private front = 0;
+  private farmer = Infinity;
+
+  /**
+   * Keep the see-through trees behind the farmer, who sorts at `depth`: seen through the leaves only half of the
+   * farmer was left, and a player lost them in the autumn wood (note 148, player m15).
+   */
+  under(depth: number): void {
+    this.farmer = depth;
+    if (this.rt?.active && this.rt.visible) this.rt.setDepth(this.depth());
+  }
+
+  private depth(): number {
+    return Math.min(this.front, this.farmer - 0.01);
+  }
 
   /**
    * `make` builds the render texture in the scene the trees are in (and keeps it off
@@ -242,8 +258,9 @@ export class FadeLayer {
       }
     }
     rt.render();
+    this.front = sorted[sorted.length - 1]!.image.depth;
     rt.setPosition(left, top)
-      .setDepth(sorted[sorted.length - 1]!.image.depth)
+      .setDepth(this.depth())
       .setAlpha(CANOPY_FADE_ALPHA)
       .setVisible(true);
     for (const c of all) {

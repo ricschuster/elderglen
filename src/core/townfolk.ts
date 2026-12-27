@@ -1,6 +1,7 @@
 import { mapFiles, maps } from "../content/maps";
 import { childById, childrenOn, talkToChild } from "./children";
 import { dateOf } from "./calendar";
+import { clockText } from "./clock";
 import { shopNote } from "./shophours";
 import { courtGift } from "./courtship";
 import {
@@ -25,6 +26,10 @@ import {
   whereAt,
 } from "./villagers";
 import { tileKey } from "./tilekey";
+import { isWeapon } from "./combat";
+import { bootsById, ringById } from "./equipment";
+import { RODS } from "./fishing";
+import { isToolId } from "./toolitems";
 
 /**
  * Villagers in the scenes (#599 slice 3, notes 79 and 80). Pure: who stands on
@@ -280,6 +285,47 @@ export interface MeetResult {
 }
 
 /**
+ * Whether a thing in hand is handed over as a gift. What the farmer works, fights or dresses with never is: a tap on
+ * the shopkeeper with the rod in hand gave the rod away for good (note 148, player 30).
+ */
+export const giftable = (id: string): boolean =>
+  !isToolId(id) &&
+  !isWeapon(id) &&
+  !RODS.some((r) => r.id === id) &&
+  !ringById(id) &&
+  !bootsById(id);
+
+/** How a gift went down, after the person's name. */
+const GIFT_NOTE: Record<Taste, string> = {
+  love: "loves it. You are a good deal closer.",
+  like: "likes it. You are closer.",
+  neutral: "finds it all right. You are a little closer.",
+  dislike: "does not like it.",
+  hate: "hates it.",
+};
+
+/** People out in the village from which it counts as awake. */
+const AWAKE = 3;
+
+/**
+ * In the early morning, when nobody is out yet: when they will be. Player m4 of note 148 walked the whole village at
+ * half past seven and met no one. Undefined once people are about, or when the day has nobody out before noon.
+ */
+export function quietVillage(
+  g: Parameters<typeof villagersOn>[0],
+  day: number,
+  minutes: number,
+): string | undefined {
+  const out = (m: number): number =>
+    villagersOn(g, "hearthwell", day, m).length;
+  if (minutes >= 10 * 60 || out(minutes) >= AWAKE) return undefined;
+  for (let m = Math.ceil((minutes + 1) / 30) * 30; m <= 12 * 60; m += 30)
+    if (out(m) >= AWAKE)
+      return `The village is still at breakfast. Shops open and people come out from about ${clockText(m)}. The village hall is open now.`;
+  return undefined;
+}
+
+/**
  * What happens when the player uses Action or taps a villager. First meeting is
  * a talk. With an item held and a gift allowed, the item is given; otherwise it
  * is the daily talk (+20 once a day). Returns their line, and
@@ -325,13 +371,30 @@ export function meet(
       ...say(court.message),
       ...(court.consumed ? { consumed: held } : {}),
     };
-  if (held && f.canGift(id, day) && g.inventory.count(held) > 0) {
+  if (
+    held &&
+    giftable(held) &&
+    f.canGift(id, day) &&
+    g.inventory.count(held) > 0
+  ) {
     const r = f.gift(id, held, day);
     if (r.ok) {
       g.inventory.remove(held, 1);
       const jealous = jealousyLine(g, id, r.taste);
+      const said = say(
+        talkMoment(id, r.taste) + (jealous ? ` ${jealous}` : ""),
+      );
+      // Their thanks alone did not say whether it was a good gift (note 148, player m4).
+      // Nor was a sliver of a heart seen to grow (player m8), so it says how far the next one is.
+      const next = f.nextHeart(id);
+      const far =
+        r.taste === "dislike" || r.taste === "hate" || next === undefined
+          ? ""
+          : ` The next heart is ${next}% full.`;
+      const how = GIFT_NOTE[r.taste] + far;
       return {
-        ...say(talkMoment(id, r.taste) + (jealous ? ` ${jealous}` : "")),
+        ...said,
+        notes: [`${shownName(v)} ${how}`, ...said.notes],
         consumed: held,
         taste: r.taste,
       };
@@ -348,7 +411,9 @@ export function meet(
   }
   // An offered gift that is not taken says why.
   const block =
-    held && g.inventory.count(held) > 0 ? f.giftLimit(id, day) : undefined;
+    held && giftable(held) && g.inventory.count(held) > 0
+      ? f.giftLimit(id, day)
+      : undefined;
   const notice = block ? giftNotice(id, block) : undefined;
   const r = say(t.ok ? talkLine(g, id, day) : talkMoment(id, "already"));
   return notice ? { ...r, notes: [notice, ...r.notes] } : r;
