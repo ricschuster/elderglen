@@ -1,3 +1,5 @@
+import { audio } from "../audio/engine";
+import { isGuest } from "../net/session";
 import Phaser from "phaser";
 import { headTop } from "../core/portrait";
 import { currentGoal, openGoals, type GoalView, HALL_WAY } from "../core/goals";
@@ -18,7 +20,7 @@ import { BODY_H, BODY_W, paintBody } from "./art-body";
 import type { FarmScene } from "./FarmScene";
 import { footWords, frame } from "./panel";
 import { STATE_KEY } from "./state";
-import { INK, TEXT } from "./ui-kit";
+import { button, INK, TEXT, type UiButton } from "./ui-kit";
 import { COMPASS_AT, paintValleyMap } from "./valley-map-draw";
 
 /** Where the drawing stands in the menu box, and its units per art pixel. */
@@ -67,6 +69,7 @@ export class MapScene extends Phaser.Scene {
   private noteText!: Phaser.GameObjects.Text;
   private lineText!: Phaser.GameObjects.Text;
   private goalText!: Phaser.GameObjects.Text;
+  private lead!: UiButton;
   private goals: GoalView[] = [];
   private current: GoalView | undefined;
 
@@ -229,6 +232,10 @@ export class MapScene extends Phaser.Scene {
       color: INK.gold,
       ...wrap,
     });
+    this.lead = button(this, SIDE_X, 340, SIDE_W, 40, "Lead me there", () =>
+      this.leadOn(),
+    );
+    this.input.keyboard?.on("keydown-ENTER", () => this.leadOn());
     // The map shows each place as one mark, so it cannot show where on the farm the player stands (note 148).
     const way = (this.scene.get("farm") as FarmScene).wayHome();
     this.face(g, SIDE_X + 16, 424, 2);
@@ -255,8 +262,22 @@ export class MapScene extends Phaser.Scene {
   private wayTo(id: string): string {
     const farm = this.scene.get("farm") as FarmScene;
     if (id === this.here || this.sights[id] !== "open") return "";
-    const legs = farm.wayToArea(id);
-    return legs.length ? `From here: ${legWords(legs)}.` : "";
+    const go = farm.wayToArea(id);
+    return go ? `From here: ${go}.` : "";
+  }
+
+  /** Whether the farm can lead the farmer there: somewhere else, open, and not in a guest's game. */
+  private canLead(id: string): boolean {
+    return id !== this.here && this.sights[id] === "open" && !isGuest();
+  }
+
+  /** Lead to the chosen place in the box under the clock, or stop (note 148, player 30). */
+  private leadOn(): void {
+    if (!this.canLead(this.selected)) return;
+    const farm = this.scene.get("farm") as FarmScene;
+    farm.pinArea(farm.pinned === this.selected ? undefined : this.selected);
+    audio.sfx("ui.confirm");
+    this.select(this.selected);
   }
 
   private select(id: string): void {
@@ -277,6 +298,19 @@ export class MapScene extends Phaser.Scene {
       .setY(
         this.noteText.y + (this.noteText.text ? this.noteText.height + 12 : 0),
       );
+    const farm = this.scene.get("farm") as FarmScene;
+    const led = farm.pinned === id;
+    this.lead.setLabel(led ? "Stop leading" : "Lead me there");
+    this.lead.setVisible(this.canLead(id));
+    if (led)
+      this.noteText.setText("The box under the clock leads you there today.");
+    this.goalText.setY(
+      this.noteText.y + (this.noteText.text ? this.noteText.height + 12 : 0),
+    );
+    this.lead.move(
+      SIDE_X,
+      Phaser.Math.Clamp(this.goalText.y + this.goalText.height + 12, 300, 366),
+    );
     // A broken gold ring round the chosen mark.
     const { x, y } = at(a);
     this.ring.clear().lineStyle(4, 0x946221);

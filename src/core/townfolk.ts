@@ -25,6 +25,10 @@ import {
   whereAt,
 } from "./villagers";
 import { tileKey } from "./tilekey";
+import { isWeapon } from "./combat";
+import { bootsById, ringById } from "./equipment";
+import { RODS } from "./fishing";
+import { isToolId } from "./toolitems";
 
 /**
  * Villagers in the scenes (#599 slice 3, notes 79 and 80). Pure: who stands on
@@ -280,6 +284,17 @@ export interface MeetResult {
 }
 
 /**
+ * Whether a thing in hand is handed over as a gift. What the farmer works, fights or dresses with never is: a tap on
+ * the shopkeeper with the rod in hand gave the rod away for good (note 148, player 30).
+ */
+export const giftable = (id: string): boolean =>
+  !isToolId(id) &&
+  !isWeapon(id) &&
+  !RODS.some((r) => r.id === id) &&
+  !ringById(id) &&
+  !bootsById(id);
+
+/**
  * What happens when the player uses Action or taps a villager. First meeting is
  * a talk. With an item held and a gift allowed, the item is given; otherwise it
  * is the daily talk (+20 once a day). Returns their line, and
@@ -325,7 +340,12 @@ export function meet(
       ...say(court.message),
       ...(court.consumed ? { consumed: held } : {}),
     };
-  if (held && f.canGift(id, day) && g.inventory.count(held) > 0) {
+  if (
+    held &&
+    giftable(held) &&
+    f.canGift(id, day) &&
+    g.inventory.count(held) > 0
+  ) {
     const r = f.gift(id, held, day);
     if (r.ok) {
       g.inventory.remove(held, 1);
@@ -348,7 +368,9 @@ export function meet(
   }
   // An offered gift that is not taken says why.
   const block =
-    held && g.inventory.count(held) > 0 ? f.giftLimit(id, day) : undefined;
+    held && giftable(held) && g.inventory.count(held) > 0
+      ? f.giftLimit(id, day)
+      : undefined;
   const notice = block ? giftNotice(id, block) : undefined;
   const r = say(t.ok ? talkLine(g, id, day) : talkMoment(id, "already"));
   return notice ? { ...r, notes: [notice, ...r.notes] } : r;

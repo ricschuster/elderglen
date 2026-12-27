@@ -551,7 +551,7 @@ const REASONS: Record<string, string> = {
   "no kitchen": "You need a kitchen to cook.",
   "not food": "That cannot be eaten.",
   "nothing to eat": "Select food to eat.",
-  "not hungry": "You are not tired.",
+  "not hungry": "You are not tired enough to eat.",
   [NOTHING_TO_ACT_ON]: "",
 };
 

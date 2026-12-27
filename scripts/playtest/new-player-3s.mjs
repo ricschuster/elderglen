@@ -179,6 +179,62 @@ try {
     });
     await sleepMs(500);
   }
+  // The rod stays in the hand of whoever taps the shopkeeper, and their name opens the shop once they have talked.
+  await p.evaluate(() => {
+    const g = window.__game.registry.get("state");
+    g.day.clock.minutes = 14 * 60;
+    g.friendship.meet("odette");
+    if (g.inventory.count("hazel-rod") < 1) g.inventory.add("hazel-rod", 1);
+  });
+  await travel("general-store", { x: 6, y: 35 });
+  await farm((f) => {
+    f.selected = f.state.inventory
+      .save()
+      .findIndex((s) => s && s.id === "hazel-rod");
+  });
+  for (const want of ["dialogue", "shop"]) {
+    const o = await farm((f) => {
+      const v = f.villagers.find((v) => v.id === "odette");
+      return { x: v.x, y: v.y };
+    });
+    await tap(o.x + 0.5, o.y - 1.4);
+    await sleepMs(4500);
+    const open = await scenes();
+    check(
+      `the keeper's head tapped opens the ${want}`,
+      open.includes(want),
+      open,
+    );
+    for (let i = 0; i < 4 && (await scenes()) !== "farm"; i++) {
+      await p.keyboard.press("Escape");
+      await sleepMs(400);
+    }
+  }
+  check(
+    "the rod is still there",
+    await farm((f) => f.state.inventory.count("hazel-rod") > 0),
+  );
+  // A place picked on the map leads the way in the box under the clock, and stops on arrival.
+  await travel("forest", { x: 40, y: 40 });
+  await farm((f) => void f.scene.launch("map"));
+  await sleepMs(1500);
+  await p.evaluate(
+    () => void window.__game.scene.getScene("map").select("delta"),
+  );
+  await sleepMs(300);
+  await p.screenshot({ path: `${OUT}/shots/3s-map.png` });
+  await p.evaluate(() => void window.__game.scene.getScene("map").leadOn());
+  await sleepMs(300);
+  await p.screenshot({ path: `${OUT}/shots/3s-map-led.png` });
+  await p.evaluate(() => void window.__game.scene.stop("map"));
+  await farm((f) => void f.scene.resume());
+  await sleepMs(1500);
+  const led = await farm((f) => f.goalWords);
+  check("the box leads to the delta", /^To the delta \(go /.test(led), led);
+  await p.screenshot({ path: `${OUT}/shots/3s-led.png` });
+  await travel("delta", { x: 20, y: 12 });
+  await sleepMs(1200);
+  check("and stops there", !(await farm((f) => f.pinned)), "still led");
 } catch (e) {
   finding(`crashed: ${e.message}`);
 } finally {

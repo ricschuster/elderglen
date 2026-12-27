@@ -493,6 +493,8 @@ export class FishingScene extends Phaser.Scene {
   /** Back to the cast after a miss. A short pause so the message can be read. */
   private rest(): void {
     this.phase = "result";
+    // The finger still on the bar cast again before the catch was read (note 148, player 30).
+    this.late = LATE;
     this.bang.setVisible(false);
     this.showRig();
     this.draw();

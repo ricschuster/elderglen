@@ -78,7 +78,13 @@ import {
 } from "../core/icefishing";
 
 import { villagerById, shownNameOf } from "../core/villagers";
-import { meet, presentAt, talkTarget, type Present } from "../core/townfolk";
+import {
+  giftable,
+  meet,
+  presentAt,
+  talkTarget,
+  type Present,
+} from "../core/townfolk";
 
 import type { GameState } from "../core/save";
 import {
@@ -2361,6 +2367,8 @@ export class FarmScene extends Phaser.Scene {
       this.goalItem = goal?.item;
       const line = (this.mapId === HALL_ART_MAP && goal?.inHall) || goal?.line;
       this.goalWords = `${line ?? ""}${goal ? this.goalWay(goal) : ""}`;
+      const sought = this.pinWords();
+      if (sought) [this.goalWords, this.goalItem] = [sought, undefined];
     }
     const busy =
       this.leaving ||
@@ -2375,6 +2383,37 @@ export class FarmScene extends Phaser.Scene {
       delta,
       this.goalItem,
     );
+  }
+
+  /** The place picked on the map to be led to, until it is reached or the day ends (note 148, player 30). */
+  private pin: { id: string; day: number } | undefined;
+
+  get pinned(): string | undefined {
+    return this.pin?.id;
+  }
+
+  /** Lead the farmer to a place of the map in the goal's box, or stop. */
+  pinArea(id: string | undefined): void {
+    this.pin = id ? { id, day: this.state.day.clock.day } : undefined;
+    this.goalWait = 0;
+  }
+
+  /** "To the mines (go north about 60 steps, then east)", or nothing when no place is sought. */
+  private pinWords(): string {
+    if (!this.pin) return "";
+    const { id, day } = this.pin;
+    const area = VALLEY_AREAS.find((a) => a.id === id);
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    if (
+      !area ||
+      day !== this.state.day.clock.day ||
+      valleyAreaOf(this.mapId, here.x) === id
+    ) {
+      this.pin = undefined;
+      return "";
+    }
+    const go = this.wayToArea(id);
+    return `To ${area.name.replace(/^The /, "the ")}${go ? ` (go ${go})` : ""}`;
   }
 
   /** The way to each place asked for, from everywhere on this map, made once a visit: trees that fall since hardly change it. */
@@ -2429,9 +2468,18 @@ export class FarmScene extends Phaser.Scene {
     );
   }
 
-  /** The way from here to a place of the map page, outdoors. Empty in it, close by, or where none is open. */
-  wayToArea(id: string): string[] {
-    return this.legsOf(this.areaField(id));
+  /** "north about 60 steps, then east": from here to a place of the map page, outdoors. Empty in it, close by, or where none is open. */
+  wayToArea(id: string): string {
+    const within = VALLEY_AREAS.find((a) => a.id === id)?.within;
+    return this.stretch(this.areaField(id), within !== this.mapId);
+  }
+
+  /** The next two stretches of a way. One that only leads off this map says that it goes on: "east a few steps" was read as arriving. */
+  private stretch(field: WayField | undefined, leaves: boolean): string {
+    const go =
+      field && nextStretch(field, tileOf(this.pos, PLAYER, this.map.tileSize));
+    if (!go) return "";
+    return leaves && !go.includes(",") ? `${go}, and on` : go;
   }
 
   private areaField(id: string): WayField | undefined {
@@ -2472,6 +2520,7 @@ export class FarmScene extends Phaser.Scene {
     // Its own words say east, along the road: the first stretch may bend another way.
     if (goal.id === "village") return "";
     let field: WayField | undefined;
+    let leaves = false;
     const door = goal.shop ? shopDoor(goal.shop) : undefined;
     if (door?.map === this.mapId)
       field = this.fieldTo(`shop:${goal.shop}`, () =>
@@ -2482,13 +2531,16 @@ export class FarmScene extends Phaser.Scene {
         const s = this.map.services.find((s) => s.id === goal.room);
         return s && { x: s.x, y: s.y + 1, w: 1, h: 1 };
       });
-    else if ((goal.spot || goal.id === "hall") && this.openAir)
+    else if ((goal.spot || goal.id === "hall") && this.openAir) {
+      leaves = this.mapId !== "hearthwell";
       field = this.fieldTo("hall", () =>
         this.exitTo((map) => map === HALL_ART_MAP),
       );
-    else if (goal.where) field = this.areaField(goal.where);
-    const go =
-      field && nextStretch(field, tileOf(this.pos, PLAYER, this.map.tileSize));
+    } else if (goal.where) {
+      const go = this.wayToArea(goal.where);
+      return go ? ` (go ${go})` : "";
+    }
+    const go = this.stretch(field, leaves);
     return go ? ` (go ${go})` : "";
   }
 
@@ -4343,6 +4395,7 @@ export class FarmScene extends Phaser.Scene {
     const held = heldAt(this.state, this.selected);
     const gives =
       held.kind === "item" &&
+      giftable(held.id) &&
       this.state.friendship.met(id) &&
       this.state.friendship.canGift(id, this.state.day.clock.day);
     return gives ? `Give ${itemWords(held.id)} to ${name}` : `Talk to ${name}`;

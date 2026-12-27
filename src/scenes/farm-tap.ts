@@ -2,7 +2,7 @@ import { talksAcross } from "../core/counters";
 import { barnBlocks, coopBlocks } from "../core/animals";
 import { deckGroundY } from "../core/decklift";
 import Phaser from "phaser";
-import { presentAt } from "../core/townfolk";
+import { giftable, presentAt } from "../core/townfolk";
 import { findTool, heldAt } from "../core/toolbar";
 import { learn } from "../core/lessons";
 import { loreAt } from "../core/lore";
@@ -105,6 +105,9 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   // A name may hang over the way down or a door behind them: the place under the finger wins from a mere name.
   const place = farm.map.exitAt(tile.x, tile.y) || counter(tile.x, tile.y);
   if (person && !(place && !onFigure(farm, person.id, w.x, w.y))) {
+    // A keeper who has had their talk today, and is offered nothing, is there to sell (player 30).
+    const desk = saidAll(farm, person.id) && deskOf(farm, person);
+    if (desk) return desk;
     meantId = person.id;
     return { x: person.x, y: person.y };
   }
@@ -162,6 +165,31 @@ function personMeant(farm: FarmScene, tile: Vec): string | undefined {
   const meant = farm.villagers.find((v) => v.id === meantId);
   if (meant && meant.x === tile.x && meant.y === tile.y) return meant.id;
   return presentAt(farm.villagers, tile.x, tile.y)?.id;
+}
+
+/** The counter a person stands behind. */
+function deskOf(farm: FarmScene, who: Vec): Vec | undefined {
+  for (const down of [1, 2])
+    for (const dx of [0, -1, 1]) {
+      const at = { x: who.x + dx, y: who.y + down };
+      if (farm.map.serviceAt(at.x, at.y) && farm.walkBlocked(at.x, at.y))
+        return at;
+    }
+  return undefined;
+}
+
+/** Whether a tap on this person would get neither a new word nor a gift out of the hand. */
+function saidAll(farm: FarmScene, id: string): boolean {
+  const { friendship, day } = farm.state;
+  const held = heldAt(farm.state, farm.selected);
+  return (
+    friendship.talkedOn(id, day.clock.day) &&
+    !(
+      held.kind === "item" &&
+      giftable(held.id) &&
+      friendship.canGift(id, day.clock.day)
+    )
+  );
 }
 
 /** Whether a world point is on a person's own figure, not only on their name. */

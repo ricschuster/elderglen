@@ -203,7 +203,7 @@ export class PackScene extends Phaser.Scene {
       .text(
         480,
         top + (locked * (CELL + GAP) - GAP) / 2,
-        "Your backpack ends here. A bigger one is sold at the general store.",
+        "Your backpack ends here. The general store sells a bigger one, east of its counter.",
         TEXT.body,
       )
       .setOrigin(0.5);

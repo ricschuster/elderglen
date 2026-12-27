@@ -525,6 +525,19 @@ it about 2". Would play on for the farm, the fishing and the hall.
 | "Build a preserves jar" with one at home | 2 | Away from the farm the goals saw no machines, crops or fruit trees; they read the home farm now |
 | Lure buttons on a rod without a lure slot | 1 | Gone there |
 
+**Player 30** (touch, in the browser, the farm of day 60, with the answers to player 29; not a pass): frustration 3 of 5, would play
+on. One bundle done, and goods handed in to three more.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| A tap on the shopkeeper with the rod in hand gave the rod away | 5 | Tools, rods, weapons, rings and boots are never a gift |
+| Could not find how to buy: her head and name only chatted | 3 | Once she has had her talk, and no gift is in hand, a tap on her or her name opens the shop. The backpack page says where the bigger one stands |
+| Never reached the mine: the map's words gave no lengths and were gone with the map | 3 | The map says how far, and "Lead me there" keeps the way in the box under the clock until the place is reached or the day ends |
+| The goal box cut its own way off | 2 | Up to eight lines |
+| "Go east a few steps" for a hall far away | 2 | A way that only leads off this map ends in "and on" |
+| No word of the catch: a finger still down cast again | 2 | A press does nothing for 0.8 s after a catch |
+| "You are not tired" to a tap with an egg in hand | 2 | "You are not tired enough to eat." |
+
 Found along the way: menus opened and closed without their sound when the drawing was slow, for the sound watch ran on a timer the
 browser holds back. It runs on the game's own frames now. Checks: `scripts/playtest/new-player-3s.mjs`, `way-parts.mjs`, `audio.mjs`.
 

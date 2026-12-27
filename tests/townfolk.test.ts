@@ -3,6 +3,7 @@ import { newGame, serialize, deserialize } from "../src/core/save";
 import { sleep } from "../src/core/sleep";
 import {
   birthdaysOn,
+  giftable,
   meet,
   presentAt,
   spreadPresent,
@@ -260,5 +261,19 @@ describe("spreadPresent", () => {
       spreadPresent(list, () => true),
     );
     expect(spreadPresent(list, () => true)[2]).toMatchObject({ x: 2, y: 2 });
+  });
+});
+
+describe("what is handed over (note 148, player 30)", () => {
+  it("never takes a rod, a tool or a weapon out of the hand", () => {
+    for (const id of ["hazel-rod", "reed-pole", "tool:hoe", "rolling-pin"])
+      expect(giftable(id), id).toBe(false);
+    expect(giftable("parsnip")).toBe(true);
+    const g = newGame();
+    g.inventory.add("hazel-rod", 1);
+    meet(g, "odette", "hazel-rod");
+    const r = meet(g, "odette", "hazel-rod");
+    expect(r.consumed).toBeUndefined();
+    expect(g.inventory.count("hazel-rod")).toBe(1);
   });
 });
