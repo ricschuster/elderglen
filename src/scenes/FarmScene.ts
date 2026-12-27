@@ -514,7 +514,6 @@ import {
   syncFarmInside,
   drawRooms,
   drawBuild,
-  drawFurnace,
   drawPackStand,
   drawShrine,
   shrineStands,
@@ -5854,7 +5853,6 @@ export class FarmScene extends Phaser.Scene {
     drawRooms(this);
     drawCoop(this);
     drawGreenhouse(this);
-    drawFurnace(this);
     drawPackStand(this);
     drawMailbox(this);
     drawCabins(this);

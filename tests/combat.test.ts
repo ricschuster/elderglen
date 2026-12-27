@@ -19,6 +19,7 @@ import {
   recoveryFee,
   swingTargets,
   takeStarter,
+  unarmed,
   weaponById,
 } from "../src/core/combat";
 import {
@@ -190,6 +191,16 @@ describe("weapons", () => {
     expect(takeStarter(g, "hazel-switch")).toBe("You already carry one.");
     expect(takeStarter(g, "copper-switch")).toBe("She has no such thing.");
     expect(g.money).toBe(500);
+  });
+
+  it("a player is unarmed until they carry a weapon or have met the trainer", () => {
+    const g = newGame();
+    expect(unarmed(g)).toBe(true);
+    g.inventory.add("copper-switch");
+    expect(unarmed(g)).toBe(false);
+    const met = newGame();
+    met.combat.trainerMet = true;
+    expect(unarmed(met)).toBe(false);
   });
 
   it("the dwarf sells each forged tier for coin, from the old bar costs", () => {

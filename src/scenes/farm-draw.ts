@@ -1321,6 +1321,7 @@ export function drawWorld(
     if (machineWorking(farm.state, m)) startLoop(farm, img, m.id, m.x, m.y);
     if (jobDone(farm.state, m)) readyMark(put, m.x, m.y);
   }
+  drawFurnace(farm, put);
   const ts = farm.map.tileSize;
   const shadows = glimpseShadows(farm);
   const shadow = (
@@ -1615,25 +1616,19 @@ export function drawBuild(farm: FarmScene): void {
   );
 }
 
-/** The smith's furnace by the house, once given: dark iron, glowing while it smelts. */
-export function drawFurnace(farm: FarmScene): void {
-  const f = farm.state.furnace;
+/** The smith's furnace by the house, once given: it stands like any other machine and works while it smelts. */
+function drawFurnace(
+  farm: FarmScene,
+  put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
+): void {
+  const { gifted, job } = farm.state.furnace;
   const spot = farm.map.services.find((s) => s.kind === "furnace");
-  if (!f.gifted || !spot) return;
-  const ts = farm.map.tileSize;
-  const x = spot.x * ts;
-  const y = spot.y * ts;
-  const busy = f.job !== undefined;
-  const done = barsReady(farm.state) > 0;
-  const g = farm.wash;
-  g.fillStyle(0x3a3a42, 1).fillRect(x + 1, y + 2, ts - 2, ts - 2);
-  g.fillStyle(0x23232a, 1).fillRect(x + 1, y + 2, ts - 2, 3);
-  g.fillStyle(done ? 0x8fd18a : busy ? 0xf08a30 : 0x15151a, 1).fillRect(
-    x + 4,
-    y + 8,
-    ts - 8,
-    5,
-  );
+  if (!gifted || !spot) return;
+  const img = standing(farm, put(spot.x, spot.y, machineKey("furnace")));
+  const waiting = barsReady(farm.state);
+  if (job && waiting < job.count)
+    startLoop(farm, img, "furnace", spot.x, spot.y);
+  if (waiting > 0) readyMark(put, spot.x, spot.y);
 }
 
 /** The pack on the store's display while there is a bigger one to buy (note 146 G10). */
