@@ -473,6 +473,19 @@ Check: `scripts/playtest/cast.mjs`, `scripts/playtest/dark.mjs`, `tests/nearest-
 
 Check: `scripts/playtest/ways.mjs`, `tests/furnace.test.ts`, `tests/homeway.test.ts`.
 
+**Player 25** (keys, the farm of day 29, into the mine; not a pass): frustration 4 of 5, "nearly all from the mine; without
+it about 2". Would play on for the farm, the fishing and the hall.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| The ladder up did nothing on every floor under the first, so the way out was to be knocked out | 5 | An error since #810, met on the tablet the same day and mended (`exitLanding`) |
+| Every rock but one broken and no ladder down; "Nothing to break here" at the last one | 4 | It was a geode two tiles off, and the pickaxe swung at the empty tile in front. A click on a rock, tree or litter the tool clears, out of reach, now says "Too far to reach. Step closer." A struck rock shows cracks (`rock-cracks.ts`) |
+| The goal's direction turned about with every crossroads passed | 3 | It names two stretches: "(go east, then north)" |
+| A Rock Crab taken for an odd rock | 2 | The pickaxe on a creature says "That is alive! Fight the Rock Crab with a weapon." |
+| "have 0" in the furnace, bright Smelt buttons with no ore | 1 | "you have 0", and the row is dim |
+
+`scripts/playtest/mine-dig.mjs` keeps the first two.
+
 #### The tablet tour (2026-12-27)
 
 The owner connected both tablets and asked Claude to play them. The game was played by touch over the cable, as a new farm and as
@@ -491,6 +504,19 @@ the farm of day 60, with a freeze recorder running. What a browser on the comput
 
 Played and good: the title, a new farm, the walk by lamplight, sleep, the shop, goods handed in at three shelves of the hall, mining,
 the ladder, crafting, Continue in the village, the Forest and after a time in the mine.
+
+Second round, the same day, on both tablets:
+
+| What was met | Severity | Answer |
+| --- | --- | --- |
+| The ladder up in the mine threw an error | 4 | Mended, see player 25 |
+| Android's Back button left the game at once | 3 | Back closes a panel, opens the menu in play, and leaves only from the title (`backbutton.ts`, `MainActivity.java`) |
+| Passed out in the village: awake at 6:00 on the same river bank | 2 | Every pass-out ends in the own bed (note 134 ruling 3), also when the app is closed on the morning's report |
+| A tap on the coop walked out by a faded Door tag | 2 | Faded tags catch no taps |
+| A big box after each beaten creature | 2 | A small line at the side |
+| A chest could not be set down from a few tiles off | 2 | The farmer walks over and sets it down |
+| "Ask Maren" with Maren out | 2 | The goal names the weapon rack |
+| "Go in" on the ladder up, "The inn and kitchen opens" | 1 | "Climb up", "The inn opens" |
 
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
