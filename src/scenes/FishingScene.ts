@@ -159,7 +159,7 @@ export class FishingScene extends Phaser.Scene {
     this.held = false;
     this.charge = 0;
     this.fight = undefined;
-    frame(this, "Fishing", () => this.close());
+    const { back } = frame(this, "Fishing", () => this.close());
     this.meter = this.add.graphics();
     this.text = this.add.text(48, 70, "", {
       ...TEXT.body,
@@ -188,11 +188,12 @@ export class FishingScene extends Phaser.Scene {
       this,
       "Space or press and hold: charge and lift   B, L, X: bait and lures   Esc: stop fishing",
     );
-    // A tap anywhere is the one input, held or released.
+    // A press anywhere but on a button is the one input, held or released. The panel takes presses too, so it has to
+    // be let through: until note 148 no finger on it ever cast a line.
     this.input.on(
       "pointerdown",
       (_p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
-        if (over.length === 0) this.press();
+        if (over.every((o) => o === back)) this.press();
       },
     );
     this.input.on("pointerup", () => this.release());

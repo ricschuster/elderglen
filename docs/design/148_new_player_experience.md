@@ -448,6 +448,19 @@ control, shop and hall on day 1, and the Spring Foraging bundle finished on day 
 With players 17 (touch, Standard) and 19 (keys, Woodland) that is three new games passed, each on the build of its day: what changed after
 player 17 is the hall's words and lights, handing in, walking round things and seven pieces of litter.
 
+**Player 23** (touch only, a farm on day 60, 160 commands, three days, on bccc06ce): frustration 2 of 5, would play on, knew what to do
+by the ninth command from the Journal, and finished two bundles in two days. Three things cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Holding a finger on the fishing panel did nothing: a true fault, the panel took every press on it, so only the keys or a press outside it cast a line | 3 | Presses on the panel count (`cast.mjs`) |
+| "No way there from here" and the farmer stands still while the clock runs | 3 | The farmer goes to the nearest tile that can be reached (`nearestReach`); a tap on the middle of a pond with the rod fishes from its bank |
+| The hall in the evening is deep purple, tags and all; the farm at ten is too dark to find the farmer, the door or the furnace | 3 | Night a step lighter in the same colours, rooms less purple, and a little light round the farmer (`OWN_LIGHT`). **Lighter than the owner's rulings in notes 129 and 131: for the owner's look** |
+| The goal box covers the north; one bar at a time in the furnace; long walks | 2 | Open |
+| "7 h 26 min left" on an iron bar; a hen named as the cat | 2 | From the simulated save: it set the job later than its clock, and named the hen |
+
+Check: `scripts/playtest/cast.mjs`, `scripts/playtest/dark.mjs`, `tests/nearest-reach.test.ts`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight

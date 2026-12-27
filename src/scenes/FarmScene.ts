@@ -365,6 +365,7 @@ import {
   isHandLit,
   fireLine,
   lightLayer,
+  OWN_LIGHT,
 } from "../core/lights";
 import { LightRedraw } from "../core/lightredraw";
 import { drink, isDrink } from "../core/elixirs";
@@ -5364,6 +5365,8 @@ export class FarmScene extends Phaser.Scene {
     const at = { x: this.pos.x / ts, y: (this.pos.y - ts / 2) / ts };
     const lights = [
       ...lightLayer(this.state, this.mapId, at, on),
+      // A little light round the farmer, so that they are never lost in the dark (note 148).
+      ...(this.floor === undefined ? [{ ...OWN_LIGHT, ...at }] : []),
       ...(on ? sceneryGlows(this.sceneryMarks) : []),
       ...(on
         ? houseGlows(

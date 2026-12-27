@@ -516,6 +516,8 @@ export function frame(
   message: Phaser.GameObjects.Text;
   /** The Close button; a menu tab has none of its own. */
   close?: UiButton;
+  /** The panel itself, which takes every press that no button takes. */
+  back: Phaser.GameObjects.GameObject;
 } {
   // The panel covers the whole box; it is also the interactive backdrop that
   // blocks clicks to the scene behind.
@@ -523,16 +525,23 @@ export function frame(
   // Hosted, the menu's tab strip stands above the panel.
   const top = hosted ? STRIP_H - HOST_SHIFT : 0;
   const h = hosted ? MENU_H - STRIP_H : MENU_H;
-  coverWorld(
-    panel(scene, 0, top, MENU_W, h, "panel", !hosted).setInteractive(),
-  );
+  const back = panel(
+    scene,
+    0,
+    top,
+    MENU_W,
+    h,
+    "panel",
+    !hosted,
+  ).setInteractive();
+  coverWorld(back);
   if (!hosted) scene.add.text(48, 44, title, TEXT.title);
   const money = scene.add
     .text(720, hosted ? 54 : 48, "", TEXT.body)
     .setOrigin(0, 0);
   const message = scene.add.text(48, MESSAGE_Y, "", TEXT.body);
-  if (hosted) return { money, message };
+  if (hosted) return { money, message, back };
   const close = button(scene, 808, 448, 96, 44, "Close", onClose);
   scene.input.keyboard?.on("keydown-ESC", onClose);
-  return { money, message, close };
+  return { money, message, close, back };
 }

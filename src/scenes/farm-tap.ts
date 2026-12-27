@@ -12,7 +12,8 @@ import { MIXED_SEED } from "../core/weeds";
 import { facingFrom, tileOf, type Vec } from "../core/movement";
 import { isLongPress } from "../core/tipanchor";
 import { tapIsAction } from "../core/controlschemes";
-import { planTap, planUse, type TapPlan } from "../core/pathing";
+import { nearestReach, planTap, planUse, type TapPlan } from "../core/pathing";
+import { rodById } from "../core/fishing";
 import { isWalkThrough } from "../core/doorstep";
 import { tapPick, tapUse } from "../core/tapuse";
 import { isTapperItem } from "../core/tapper";
@@ -483,6 +484,30 @@ export function initTapInput(farm: FarmScene): void {
         tap,
       );
       plan = beside && { ...beside, use: false };
+    }
+    if (!plan && fresh) {
+      // No way there: go as near as one can, and with the rod to the water's edge (note 148).
+      const near = nearestReach(
+        {
+          width: farm.map.width,
+          height: farm.map.height,
+          blocked: (x, y) => farm.walkBlocked(x, y),
+        },
+        here,
+        tap,
+      );
+      const edge = near ?? here;
+      const water =
+        farm.map.isWater(tap.x, tap.y) &&
+        held.kind === "item" &&
+        rodById(held.id)
+          ? [
+              { x: edge.x + Math.sign(tap.x - edge.x), y: edge.y },
+              { x: edge.x, y: edge.y + Math.sign(tap.y - edge.y) },
+            ].find((t) => farm.map.isWater(t.x, t.y))
+          : undefined;
+      plan = (water && planAt(farm, water)) ?? (near && planAt(farm, near));
+      if (plan) return void startRoute(farm, plan, water ?? near!, !water);
     }
     if (!plan) {
       cancelTap(farm);

@@ -54,6 +54,8 @@ black box, colour ratios night against 15:20 in the same spots (SC-239 to SC-242
    our farm at 3x beside the Stardew shots. **Owner picked F, dark with a wine lean:** at full night
    red, green and blue fall to about 0.13, 0.09 and 0.30 of day (multiply), so the shade bends plum
    and brown and the warm pools sit in it. D, E and F look close in a still; tune in game.
+   **Lighter since 2026-12-27** (note 148): 0.24, 0.18 and 0.44, and rain 0.27, 0.32 and 0.44, with a little light round the
+   farmer: a player could not find the door at ten in the evening. For the owner's look.
 4. **Darkness curve: Stardew's times, then flat (Stardew; changed 2026-12-12).** The fade
    starts at 18:00 in spring and summer, 17:00 in fall and 15:00 in winter, rises over about
    4 hours 45 minutes (full dark about 22:45, 22:45, 21:45 and 19:45), then holds flat to

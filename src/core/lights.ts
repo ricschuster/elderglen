@@ -165,6 +165,15 @@ export interface Glow {
   worn?: boolean;
 }
 
+/** The light the farmer always has about them at night, outdoors and in rooms (note 148): enough to see where they stand. */
+export const OWN_LIGHT = {
+  radius: 5,
+  onlyAtNight: false,
+  soft: true,
+  strength: 0.55,
+  worn: true,
+} as const;
+
 /** The hall's lamp is the kingdom set's `lamp` (`interior-rooms.json` lamps), 16 by 24. */
 const HALL_LAMP_FURNITURE = "dwarf-wall-lamp";
 const HALL_LAMP_RADIUS = 2;
