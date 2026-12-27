@@ -1,3 +1,4 @@
+import { itemWords } from "../core/itemwords";
 import { audio } from "../audio/engine";
 import { isToolId } from "../core/toolitems";
 import Phaser from "phaser";
@@ -276,10 +277,10 @@ export class HallScene extends Phaser.Scene {
     else {
       audio.sfx("bundle.item");
       const now = g.hall.have(bundleId, slot.id);
-      const many = slot.count > 1 ? `${now - before} ` : "";
+      const many = slot.count > 1 ? ` (${now - before})` : "";
       const more = slot.count - now;
       this.say(
-        `Handed in ${many}${name(itemId)}.${more > 0 ? ` ${more} more to go.` : ""}`,
+        `Handed in: ${itemWords(itemId)}${many}.${more > 0 ? ` ${more} more to go.` : ""}`,
       );
     }
   }
