@@ -55,6 +55,23 @@ export function creatureWaiting(farm: FarmScene): boolean {
 const ROUND_AFTER_MS = 300;
 const round: { ms: number; side: -1 | 0 | 1 } = { ms: 0, side: 0 };
 
+/** How long a farmer pushes at litter with no way round before being told what it is (note 148, player m19). */
+const STUCK_AFTER_MS = 600;
+let stuckMs = 0;
+
+/** Say once what stands in the way, and what clears it. */
+function tellStuck(farm: FarmScene, dtMs: number, stuck: boolean): void {
+  if (!stuck) return void (stuckMs = 0);
+  const before = stuckMs;
+  stuckMs += dtMs;
+  if (before >= STUCK_AFTER_MS || stuckMs < STUCK_AFTER_MS) return;
+  const { x, y } = facingTile(farm.pos, PLAYER, farm.facing, farm.map.tileSize);
+  if (farm.rocks()?.at(x, y))
+    farm.message = "A rock is in the way. The pickaxe breaks it.";
+  else if (farm.state.twigs.at(x, y) && farm.tileBlocked(x, y))
+    farm.message = "A branch is in the way. The axe clears it.";
+}
+
 /** In front of what the tool in hand clears, the farmer stands longer: most likely they mean to use it. */
 const WORK_AFTER_MS = 1200;
 
@@ -81,7 +98,9 @@ function stepRound(
   const push = Math.abs(delta.x) + Math.abs(delta.y);
   const gone = Math.hypot(to.x - from.x, to.y - from.y);
   const side = laneRound(to, delta, PLAYER, ts, blocked);
-  if (push === 0 || gone > push / 2 || side === 0 || farm.tapPath.length > 0) {
+  const still = push > 0 && gone <= push / 2 && farm.tapPath.length === 0;
+  tellStuck(farm, dtMs, still);
+  if (!still || side === 0) {
     round.ms = 0;
     return to;
   }

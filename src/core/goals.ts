@@ -279,6 +279,8 @@ export interface GoalView {
  * back to an old farm searched it for a day and never found the hall (note 148, player 8).
  */
 export const HALL_SPOT = "The village hall, north of Hearthwell";
+/** The hall, sought by name from the map page: it is no place of its own there. */
+export const HALL_PIN = "the-hall";
 export const HALL_WAY =
   "Cross the stone bridge beside the smithy and follow the road north.";
 

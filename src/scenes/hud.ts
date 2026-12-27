@@ -77,7 +77,7 @@ const EAT_R = 36;
 /** The goal line under the clock panel, or left of it on touch, where the buttons are (note 148). */
 const GOAL_GAP = 6;
 const GOAL_W_TOUCH = 188;
-const GOAL_Y_TOUCH = 62;
+const GOAL_Y_TOUCH = 16;
 
 /** The pieces of a kit button, for lists of objects. */
 function parts(
@@ -366,12 +366,11 @@ export class Hud {
       onJournal,
     );
     if (this.touch) {
-      // Menu and Journal stack under the clock panel; Craft and Hats sit beside it.
+      // Menu and Journal stack under the clock panel. Craft and Hats stood beside it, where a finger taps to walk
+      // north, and six players opened them by mistake (note 148): by touch they are in the Menu, as a tab and the hat slot.
       const colX = PANEL_LEFT_BASE + (PANEL_W - 92) / 2;
       skills.move(colX, PANEL_BOTTOM + 52);
       journal.move(colX, PANEL_BOTTOM + 8);
-      craft.move(PANEL_LEFT_BASE - 96, 16);
-      hats.move(PANEL_LEFT_BASE - 192, 16);
     }
     const topRight = [skills, craft, hats, journal].flatMap(parts);
     this.objects.push(...parts(use), ...parts(eat), ...topRight);
@@ -387,6 +386,9 @@ export class Hud {
     // Which buttons show depends on the scheme and, for the weapon schemes, on
     // the held item (note 27). Tap-to-move has none: a tap uses the held tool
     // and every Action job has a tap target.
+    if (this.touch)
+      for (const o of [...parts(craft), ...parts(hats)])
+        o.setVisible(false).disableInteractive();
     this.useParts = parts(use);
     this.actionParts = parts(eat);
     this.useLabel = use.label;

@@ -358,7 +358,24 @@ const FOLLOW = 4;
  * Beds waiting for the held can, hoe, seeds or fertilizer (note 148): taps on the next plants while the farmer still
  * walks to the first line up, and a finger drawn along a row lines up the whole row. `slot` is what they were tapped with.
  */
-let work: { slot: number; tiles: Vec[]; last?: Vec } | undefined;
+let work:
+  | { slot: number; tiles: Vec[]; last?: Vec; done: number; drawn?: boolean }
+  | undefined;
+/** Beds tapped one at a time since the game began, until a finger is drawn along a row or the tip was given. */
+let singles = 0;
+let tipped = false;
+/** So many single beds, then the tip that a row can be drawn (note 148, player m18: forty taps for forty plants). */
+const TIP_AFTER = 2;
+/** From so many beds drawn in one go the farmer says how many are done. */
+const COUNT_FROM = 3;
+
+/** What became of the beds worked with this in hand. */
+function workedWord(held: ReturnType<typeof heldAt>): string {
+  if (held.kind === "tool") return held.tool === "can" ? "watered" : "hoed";
+  return held.kind === "item" && fertilizerById(held.id)
+    ? "fertilized"
+    : "sown";
+}
 /** The finger that is down began on a bed, so drawing it on is work and not a walk. */
 let drawing = false;
 
@@ -387,7 +404,9 @@ const working = (farm: FarmScene): boolean =>
   farm.tapActUses || !!work?.tiles.length;
 
 function lineUp(farm: FarmScene, tile: Vec): void {
-  if (work?.slot !== farm.selected) work = { slot: farm.selected, tiles: [] };
+  if (work?.slot !== farm.selected) {
+    work = { slot: farm.selected, tiles: [], done: 0 };
+  }
   if (farm.tapActUses && sameTile(farm.tapAct, tile)) return;
   if (!work.tiles.some((t) => sameTile(t, tile))) work.tiles.push(tile);
 }
@@ -410,8 +429,15 @@ export function nextWork(farm: FarmScene): void {
     !!last &&
     !farm.map.isWater(last.x, last.y) &&
     fits(last);
+  if (last && !failed && !farm.map.isWater(last.x, last.y)) work.done++;
+  work.last = undefined;
   const tile = failed ? undefined : work.tiles.shift();
-  if (!tile) return void (work = undefined);
+  if (!tile) {
+    // A drawn row was watered, and the player had not seen that it was.
+    if (work.drawn && !failed && work.done >= COUNT_FROM)
+      farm.message = `${work.done} beds ${workedWord(held)}.`;
+    return void (work = undefined);
+  }
   if (!fits(tile)) return;
   const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
   const plan = planUse(
@@ -573,8 +599,13 @@ export function initTapInput(farm: FarmScene): void {
         // One bed after the other, in the order they were touched (`nextWork`): a new one no longer drops the one being
         // walked to. A finger drawn on over the pond is not asking for water.
         // Water farther out than the bank is filled from the bank nearest to it (player 29).
-        if (!farm.map.isWater(tap.x, tap.y)) lineUp(farm, tap);
-        else if (fresh)
+        if (!farm.map.isWater(tap.x, tap.y)) {
+          lineUp(farm, tap);
+          if (fresh && !tipped && ++singles > TIP_AFTER) {
+            tipped = true;
+            farm.message = "Draw a finger along a row to do it in one go.";
+          }
+        } else if (fresh)
           lineUp(
             farm,
             nearestBank(
@@ -590,6 +621,8 @@ export function initTapInput(farm: FarmScene): void {
           );
         if (!fresh) {
           learn(farm.state, "row");
+          tipped = true;
+          if (work) work.drawn = true;
           // It came from open ground, where it was still a walk.
           if (!drawing && !farm.tapActUses) {
             farm.tapPath = [];

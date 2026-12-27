@@ -23,7 +23,13 @@ import {
 } from "../core/interact";
 import { LOCAL_PLAYER } from "../core/players";
 import { areaOf as valleyAreaOf, VALLEY_AREAS } from "../core/valleymap";
-import { currentGoal, type GoalView, servedBy, tickGoals } from "../core/goals";
+import {
+  currentGoal,
+  type GoalView,
+  HALL_PIN,
+  servedBy,
+  tickGoals,
+} from "../core/goals";
 import type { JournalSection } from "../core/journal";
 
 import Phaser from "phaser";
@@ -1452,6 +1458,9 @@ export class FarmScene extends Phaser.Scene {
         // No tool works a door, a shelf or a sign, so a left click there is Action too (note 148).
         else if (p.leftButtonDown() && meant && this.isFixture(meant))
           this.action(meant);
+        // Nor does a tool work a person: the rod was cast at a villager on the bridge (note 148, player m19).
+        else if (p.leftButtonDown() && meant && this.toolInHand())
+          this.action(meant);
         else if (p.leftButtonDown()) {
           this.mouseHeld = true;
           this.dragTile = this.aimTile();
@@ -2481,6 +2490,14 @@ export class FarmScene extends Phaser.Scene {
   private pinWords(): string {
     if (!this.pin) return "";
     const { id, day } = this.pin;
+    if (id === HALL_PIN) {
+      if (day !== this.state.day.clock.day || this.mapId === HALL_ART_MAP) {
+        this.pin = undefined;
+        return "";
+      }
+      const way = this.stretch(this.hallField(), this.mapId !== "hearthwell");
+      return `To the village hall${way ? ` (go ${way})` : ""}`;
+    }
     const area = VALLEY_AREAS.find((a) => a.id === id);
     const here = tileOf(this.pos, PLAYER, this.map.tileSize);
     if (
@@ -2544,6 +2561,14 @@ export class FarmScene extends Phaser.Scene {
     if (!this.openAir) return [];
     return this.legsOf(
       this.fieldTo("house", () => this.exitTo((map) => map === "house")),
+    );
+  }
+
+  /** The way to the hall's door, from anywhere outdoors. */
+  private hallField(): WayField | undefined {
+    if (!this.openAir) return undefined;
+    return this.fieldTo("hall", () =>
+      this.exitTo((map) => map === HALL_ART_MAP),
     );
   }
 
@@ -2623,9 +2648,7 @@ export class FarmScene extends Phaser.Scene {
       });
     else if ((goal.spot || goal.id === "hall") && this.openAir) {
       leaves = this.mapId !== "hearthwell";
-      field = this.fieldTo("hall", () =>
-        this.exitTo((map) => map === HALL_ART_MAP),
-      );
+      field = this.hallField();
     } else if (goal.where) {
       const go = this.wayToArea(goal.where);
       return go ? ` (go ${go})` : "";
@@ -2784,7 +2807,7 @@ export class FarmScene extends Phaser.Scene {
     const meant = this.meantAt(p);
     if (
       meant &&
-      (p.rightButtonDown() || this.isFixture(meant)) &&
+      (p.rightButtonDown() || this.isFixture(meant) || this.toolInHand()) &&
       !this.meantBeside(p)
     ) {
       this.message = "Too far to reach. Step closer.";
@@ -2821,6 +2844,12 @@ export class FarmScene extends Phaser.Scene {
   /** True for a door, a shelf, a sign or a counter: a thing that stands there, not a person. */
   private isFixture(at: Vec): boolean {
     return !!(this.map.serviceAt(at.x, at.y) ?? this.map.exitAt(at.x, at.y));
+  }
+
+  /** A tool or the rod in hand, or nothing: a click with it on a person can only mean to talk. */
+  private toolInHand(): boolean {
+    const held = heldAt(this.state, this.selected);
+    return held.kind !== "item" || !!rodById(held.id);
   }
 
   /** True when the player is near enough to a tile to work what stands on it. */

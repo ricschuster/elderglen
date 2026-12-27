@@ -85,13 +85,18 @@ export class ReportScene extends Phaser.Scene {
     const day = this.day ?? this.state.day.clock.day;
     const { season, dayOfSeason, year } = dateOf(day);
     this.add
-      .text(480, 76, `Day ${day}`, {
-        ...TEXT.title,
-        color: INK.ink,
-      })
+      .text(
+        480,
+        76,
+        `${season[0]!.toUpperCase()}${season.slice(1)} ${dayOfSeason}`,
+        {
+          ...TEXT.title,
+          color: INK.ink,
+        },
+      )
       .setOrigin(0.5);
     this.add
-      .text(480, 122, `Year ${year}, ${season} ${dayOfSeason}`, {
+      .text(480, 122, `Year ${year}, day ${day} on the farm`, {
         ...TEXT.body,
         color: INK.gold,
       })

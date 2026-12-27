@@ -119,7 +119,7 @@ export function controlLines(d: HelpDevice): string[] {
       ...LESSONS.filter((id) => id !== "row" || d.parts.tap).map((id) =>
         lessonLine(id, d),
       ),
-      "Craft and Hats have their own buttons.",
+      "To craft: the hammer in the Menu. To wear a hat: the Pack there.",
       "Sleep in your bed to end the day.",
     ];
   const k = (a: string) => keys(d.bindings, a)[0]!;

@@ -1,8 +1,15 @@
 import { audio } from "../audio/engine";
 import { isGuest } from "../net/session";
 import Phaser from "phaser";
+import { HALL_ART_MAP } from "../core/hall-art";
 import { headTop } from "../core/portrait";
-import { currentGoal, openGoals, type GoalView, HALL_WAY } from "../core/goals";
+import {
+  currentGoal,
+  openGoals,
+  type GoalView,
+  HALL_PIN,
+  HALL_WAY,
+} from "../core/goals";
 import type { GameState } from "../core/save";
 import {
   areaOf,
@@ -275,16 +282,34 @@ export class MapScene extends Phaser.Scene {
       : `From here: ${go}.`;
   }
 
+  /**
+   * What the button leads to. The village is one mark on the map, and the hall stands far north of it out of sight: a
+   * player searched it for two hours (note 148, player m19). The way to it leads through the village anyway.
+   */
+  private leadsTo(id: string): string {
+    return id === "hearthwell" ? HALL_PIN : id;
+  }
+
+  private farmMap(): string {
+    return (this.scene.get("farm") as FarmScene).mapId;
+  }
+
   /** Whether the farm can lead the farmer there: somewhere else, open, and not in a guest's game. */
   private canLead(id: string): boolean {
-    return id !== this.here && this.sights[id] === "open" && !isGuest();
+    if (id === "hearthwell" && this.farmMap() === HALL_ART_MAP) return false;
+    return (
+      (id !== this.here || id === "hearthwell") &&
+      this.sights[id] === "open" &&
+      !isGuest()
+    );
   }
 
   /** Lead to the chosen place in the box under the clock, or stop (note 148, player 30). */
   private leadOn(): void {
     if (!this.canLead(this.selected)) return;
     const farm = this.scene.get("farm") as FarmScene;
-    farm.pinArea(farm.pinned === this.selected ? undefined : this.selected);
+    const to = this.leadsTo(this.selected);
+    farm.pinArea(farm.pinned === to ? undefined : to);
     audio.sfx("ui.confirm");
     this.select(this.selected);
   }
@@ -302,8 +327,14 @@ export class MapScene extends Phaser.Scene {
       .setText(this.sights[id] === "faint" ? "No way there yet." : "")
       .setY(this.lineText.y + this.lineText.height + 16);
     const farm = this.scene.get("farm") as FarmScene;
-    const led = farm.pinned === id;
-    this.lead.setLabel(led ? "Stop leading" : "Lead me there");
+    const led = farm.pinned === this.leadsTo(id);
+    this.lead.setLabel(
+      led
+        ? "Stop leading"
+        : id === "hearthwell"
+          ? "Lead me to the hall"
+          : "Lead me there",
+    );
     this.lead.setVisible(this.canLead(id));
     if (led)
       this.noteText.setText("The box under the clock leads you there today.");

@@ -23,7 +23,7 @@ const EXITS: Record<string, string> = {
   to_secret_woods: "Secret Woods",
   to_forest: "Forest",
   to_mountain: "Mountain",
-  to_mountain_hall: "Mountain, hall road",
+  to_mountain_hall: "Mountain by the hall road",
   to_quarry: "Quarry",
   to_delta: "River delta",
   to_green: "Festival green",

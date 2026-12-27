@@ -196,6 +196,8 @@ export class FurnaceScene extends Phaser.Scene {
                 n: least.count,
               });
               if (why === "sent") return;
+              // Back to the bar that waits: the row under the cursor is gone.
+              if (!why) this.menu.cursor = 0;
               this.say(
                 why
                   ? reasonText(why)
