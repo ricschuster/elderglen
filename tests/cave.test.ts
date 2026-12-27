@@ -228,7 +228,7 @@ describe("the free dehydrator", () => {
     m.cave.choose("mushrooms");
     m.inventory.add("morel", 4);
     expect(loadCaveDehydrator(m, "morel")).toMatchObject({
-      reason: "not enough input",
+      reason: "takes 5 at once",
     });
     m.inventory.add("morel", 1);
     expect(loadCaveDehydrator(m, "morel").ok).toBe(true);

@@ -389,10 +389,15 @@ export class BinScene extends Phaser.Scene {
     if (list.length === 0)
       this.drawn.push(
         this.add
-          .text(x0 + (COLS * STEP - 4) / 2, GRID_Y + ROWS * STEP + 14, empty, {
-            ...TEXT.body,
-            color: INK.inkSoft,
-          })
+          .text(
+            x0 + (COLS * STEP - 4) / 2,
+            GRID_Y + (ROWS * STEP - 4) / 2,
+            empty,
+            {
+              ...TEXT.body,
+              color: INK.inkSoft,
+            },
+          )
           .setOrigin(0.5),
       );
     if (rows <= ROWS) return;

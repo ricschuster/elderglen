@@ -98,7 +98,9 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
         }
   // A person is taller than their tile and has a name over them: both mean the person (note 148).
   const person = personAtPoint(farm, w.x, w.y);
-  if (person) {
+  // A name may hang over the way down or a door behind them: the place under the finger wins from a mere name.
+  const place = farm.map.exitAt(tile.x, tile.y) || counter(tile.x, tile.y);
+  if (person && !(place && !onFigure(farm, person.id, w.x, w.y))) {
     meantId = person.id;
     return { x: person.x, y: person.y };
   }
@@ -142,6 +144,12 @@ function personMeant(farm: FarmScene, tile: Vec): string | undefined {
   const meant = farm.villagers.find((v) => v.id === meantId);
   if (meant && meant.x === tile.x && meant.y === tile.y) return meant.id;
   return presentAt(farm.villagers, tile.x, tile.y)?.id;
+}
+
+/** Whether a world point is on a person's own figure, not only on their name. */
+function onFigure(farm: FarmScene, id: string, x: number, y: number): boolean {
+  const body = farm.villagerSprites.get(id)?.box.getBounds();
+  return !!body && Math.abs(x - body.centerX) <= 8 && y >= body.top;
 }
 
 /** The person whose figure or name tag is under a world point, the one drawn in front first. */
@@ -542,7 +550,8 @@ export function initTapInput(farm: FarmScene): void {
         return;
       }
       const near = bank ? bank.water : nearestReach(grid, here, tap);
-      plan = near && planAt(farm, near);
+      // Open water is no thing to act on, so the way to it is planned as a use of the rod: walk there and cast.
+      plan = near && (bank ? planUse(grid, here, near) : planAt(farm, near));
       if (plan) return void startRoute(farm, plan, near!, !bank);
     }
     if (!plan) {

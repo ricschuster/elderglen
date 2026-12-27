@@ -4507,7 +4507,7 @@ export class FarmScene extends Phaser.Scene {
       this.saveResume();
     } else if (r.reason === "taken")
       this.tell("The ledge is bare. Something may turn up next season.");
-    else this.message = reasonText("backpack full");
+    else this.tell(reasonText("backpack full"));
     this.render();
   }
 
@@ -5033,7 +5033,11 @@ export class FarmScene extends Phaser.Scene {
       tags.push({
         x: (s.x + 0.5) * ts,
         // The party arrives just above the signpost home, so its tag hangs below it (note 147 R6).
-        y: s.kind === "festival-leave" ? (s.y + 1) * ts + LOW_TAG : s.y * ts,
+        // The way down in the mine hangs a tile higher, clear of the name of whoever trains beside it (note 148).
+        y:
+          s.kind === "festival-leave"
+            ? (s.y + 1) * ts + LOW_TAG
+            : (s.kind === "stairs" ? s.y - 1 : s.y) * ts,
         text,
         rect,
         exit: isWayService(s.kind),

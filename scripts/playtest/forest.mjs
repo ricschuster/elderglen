@@ -156,6 +156,12 @@ if (after.forageOut === 0)
 await bot.shot("farm-morning");
 
 // ---- back into the Forest by the north exit, and out by the south road.
+// The morning starts in the farm house, so go out of the door first.
+await p.evaluate(() =>
+  window.__game.scene.getScene("farm").travel("farm", "door", { x: 46, y: 6 }),
+);
+await sleepMs(2500);
+await bot.dismissModals();
 await bot.walkTo(46, 1);
 await bot.face("up");
 await bot.key("KeyX", 200);

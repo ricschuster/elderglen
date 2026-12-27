@@ -294,7 +294,7 @@ export function loadCaveDehydrator(g: GameState, item: string): Outcome {
   if (g.cave.dehydrator) return fail("machine busy");
   const p = processFor("dehydrator", item);
   if (!p) return fail("machine will not take that");
-  if (g.inventory.count(item) < p.use) return fail("not enough input");
+  if (g.inventory.count(item) < p.use) return fail(`takes ${p.use} at once`);
   g.inventory.remove(item, p.use);
   g.cave.dehydrator = {
     output: p.output,

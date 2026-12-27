@@ -70,7 +70,7 @@ const SERVICES: Record<string, string> = {
   "lost-found": "Lost and Found",
   dummy: "Dummy",
   lift: "Lift",
-  stairs: "Stairs",
+  stairs: "Way down",
   "cave-dehydrator": "Dehydrator",
   "mushroom-box": "Mushroom Box",
   "camp-chest": "Camp Chest",

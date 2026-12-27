@@ -557,5 +557,9 @@ const REASONS: Record<string, string> = {
 
 /** Words for a refused action, for the player. */
 export function reasonText(reason: string): string {
+  // Reasons that carry a number: "takes 5 at once", "needs 1 coal".
+  const takes = /^takes (\d+) at once$/.exec(reason);
+  if (takes) return `It takes ${takes[1]} of those at once.`;
+  if (/^needs \d/.test(reason)) return `It also ${reason}.`;
   return REASONS[reason] ?? reason;
 }

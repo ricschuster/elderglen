@@ -151,12 +151,13 @@ Filled in as packages land.
   control in `.claude/worktrees/lore`; the owner says when to stop it.
 - **Seen once, not explained:** the page reloaded by itself on entering the store in three early runs of `reading.mjs`.
 
-### Coordinator's state (2026-12-26, evening)
+### Coordinator's state (2026-12-27)
 
-- **Fresh players done:** 4, 5 and 6 (first days, 4 by touch) and 7 and 9 (later farms, 9 by touch) passed by the old rule. Rows 2, 3 and 8 wait on players of the final build.
-- **#1207 is merged.** The fixes after players 10 to 12 are on `fix/nothing-above-two` (worktree `.claude/worktrees/np-three`, not pushed).
-- **Left:** three new game players on this build (one by touch), then later farms (touch, and one in the mine), nothing rated 3 or more;
-  the full playtest round and `npm run check`; a second pull request; both tablets by USB; handoff `docs/handoffs/2026-12-26b.md` brought up to date.
+- **#1207 is merged.** Everything since is on `fix/nothing-above-two`, not pushed.
+- **Fresh players under the stricter rule** (nothing rated 3 or more): 17 (touch), 19 and 22 (keys) passed. 27 and 28 played the
+  later farms on the tablets and did not; their points are answered below.
+- **Left:** the later farms once more (day 60 by touch, day 29 by keys); the full playtest round and `npm run check`; the pull request;
+  the last build on both tablets.
 - **Reports to the owner** as summary tables with a clear verdict.
 
 #### What the fresh players met on the new build
@@ -485,6 +486,34 @@ it about 2". Would play on for the farm, the fishing and the hall.
 | "have 0" in the furnace, bright Smelt buttons with no ore | 1 | "you have 0", and the row is dim |
 
 `scripts/playtest/mine-dig.mjs` keeps the first two.
+
+**Player 26** (new farm) was cut off on its first day by the harness, not by the game; nothing it met was above 2.
+
+**Player 27** (touch, on a tablet, the farm of day 60; not a pass): frustration 2 of 5, would play on.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| The furnace's time left went backwards | 3 | The next bar is counted from the whole batch (`nextBarIn`) |
+| Oriel's trunk: "no room for the seeds" | 3 | "Make room in your backpack to take ten of them." |
+| "Go to sleep?" on the way to the trunk | 3 | A tap's way goes round the bed unless the bed is tapped |
+| A full backpack and no word what to do | 3 | "Sell something, or put it in a chest.", in the message box |
+| No direction to the Beach from the delta | 3 | The goal and the Map point to the beach itself |
+| A bite was over before it could answer | 3 | Kept: the harness shows still pictures, and a person has 1.4 s and a sound |
+| "You need more of that." at the dehydrator | 2 | "It takes 5 of those at once." |
+
+**Player 28** (touch, on a tablet, the farm of day 29; not a pass): frustration 2 of 5, would play on.
+
+| What it met | Severity | Answer |
+| --- | --- | --- |
+| A sweet pea would not be picked, no reason seen | 4 | The full backpack opens the message box |
+| The dark arch in the mine: every tap talked to Maren or hit the dummy | 4 | A sign "Way down"; a tap on a place wins from a mere name over it; Maren trains in front of the dummy, clear of the arch |
+| Take in the furnace with a full backpack | 3 | The furnace says it before Take is pressed |
+| The spice berry looks like grapes | 3 | New picture: one red berry in an open husk |
+| "No way there from here." with the rod by the water | 2 | The farmer walks to the bank and casts |
+| "No ore to ship." runs into the panel below | 1 | It stands in the middle of the empty slots |
+
+Found along the way: menus opened and closed without their sound when the drawing was slow, for the sound watch ran on a timer the
+browser holds back. It runs on the game's own frames now. Checks: `scripts/playtest/new-player-3s.mjs`, `way-parts.mjs`, `audio.mjs`.
 
 #### The tablet tour (2026-12-27)
 

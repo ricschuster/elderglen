@@ -87,6 +87,10 @@ export class FurnaceScene extends Phaser.Scene {
         ? `The furnace is empty. It holds ${FURNACE_HOLDS} of one bar.`
         : [
             done > 0 ? `Ready: ${barWords(job.bar, done)}.` : "",
+            // Said before Take is pressed: a player closed the screen on the refusal and never knew (note 148).
+            done > 0 && g.inventory.room(job.bar) < done
+              ? reasonText("backpack full")
+              : "",
             next === undefined
               ? ""
               : `Smelting ${barWords(job.bar, job.count - done)}: ${

@@ -260,7 +260,7 @@ export function loadMachine(
   if (m.job) return fail("machine busy");
   const p = processFor(m.id, item, random, g.mines.deepest);
   if (!p) return fail("machine will not take that");
-  if (g.inventory.count(item) < p.use) return fail("not enough input");
+  if (g.inventory.count(item) < p.use) return fail(`takes ${p.use} at once`);
   if (p.also && g.inventory.count(p.also.item) < p.also.use)
     return fail(`needs ${p.also.use} ${nameOf(p.also.item).toLowerCase()}`);
   g.inventory.remove(item, p.use);
