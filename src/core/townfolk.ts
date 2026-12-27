@@ -321,7 +321,7 @@ export function quietVillage(
   if (minutes >= 10 * 60 || out(minutes) >= AWAKE) return undefined;
   for (let m = Math.ceil((minutes + 1) / 30) * 30; m <= 12 * 60; m += 30)
     if (out(m) >= AWAKE)
-      return `The village is still at breakfast. People come out from about ${clockText(m)}.`;
+      return `The village is still at breakfast. Shops open and people come out from about ${clockText(m)}. The village hall is open now.`;
   return undefined;
 }
 

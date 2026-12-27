@@ -31,6 +31,7 @@ import {
   healthShown,
   hitDamageFor,
   isWeapon,
+  unarmed,
   swingTargets,
   weaponById,
   type WeaponDef,
@@ -418,6 +419,9 @@ export function updateCombat(farm: FarmScene, dt: number): void {
       if (lost > 0) {
         audio.sfx("player.hurt");
         farm.message = `${creatureById(c.kind)?.name ?? "It"} hits you for ${lost}.`;
+        if (unarmed(farm.state))
+          farm.message +=
+            " You have nothing to fight with: Maren, at the top of the mine, gives you a weapon.";
         const inflicts = creatureById(c.kind)?.inflicts;
         if (inflicts && Math.random() < inflicts.chance) {
           const eq = farm.state.equipment;

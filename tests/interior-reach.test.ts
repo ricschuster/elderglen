@@ -97,3 +97,13 @@ describe("every interior door is one tile, like the door outside", () => {
     }
   });
 });
+
+describe("a road off the map (note 148)", () => {
+  it("leads off over its whole width, and not far beside it", () => {
+    const town = maps.get("hearthwell");
+    const e = town.exits.find((d) => d.id === "to_farm")!;
+    for (const y of [e.y - 2, e.y, e.y + e.h + 1])
+      expect(town.exitUnder(0, y), `y ${y}`).toBe(e);
+    expect(town.exitUnder(1, e.y - 2)).toBeUndefined();
+  });
+});

@@ -373,6 +373,11 @@ export function takeStarter(g: GameState, id: string): string | undefined {
   return undefined;
 }
 
+/** True for a player with nothing to fight with who has not been to Maren yet: she gives the first one (note 148). */
+export const unarmed = (g: GameState): boolean =>
+  !g.combat.trainerMet &&
+  !g.inventory.save().some((s) => s !== null && isWeapon(s.id));
+
 /**
  * True when talking to the trainer should show the free weapons: they have met, and none was taken yet. The goal says
  * "Ask Maren for a weapon", so asking has to do it, not only the rack on the wall (note 148).

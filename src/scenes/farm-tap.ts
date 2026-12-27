@@ -323,11 +323,12 @@ export function planAt(farm: FarmScene, tap: Vec): TapPlan | undefined {
   // Round resting creatures when it can; else straight through (pushing moves them aside).
   const around = creatureTileTest(farm);
   // Nor over a bed on the way to something else: stepping on it asks to end the day (note 148).
-  const inWay = farm.bedTile(tap)
-    ? undefined
-    : (x: number, y: number) => farm.bedTile({ x, y });
+  // The same for a mine's ladders and other ways off the map: only a tap on one takes it (note 148, player m7).
+  const inWay = (x: number, y: number): boolean =>
+    (x !== tap.x || y !== tap.y) &&
+    ((!farm.bedTile(tap) && farm.bedTile({ x, y })) || farm.wayAt(x, y));
   const plan =
-    route((x, y) => !!around?.(x, y) || !!inWay?.(x, y)) ||
+    route((x, y) => !!around?.(x, y) || inWay(x, y)) ||
     (around && route(around)) ||
     route();
   if (plan && !plan.act && farm.map.exitAt(tap.x, tap.y)) plan.act = tap;

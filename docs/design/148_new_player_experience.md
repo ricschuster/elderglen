@@ -167,6 +167,8 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | 3, catch a fish (touch, day 29) | 19 (2) | The panel hid the whole pond; a full cast fell on dry ground | Panel at one side, line, float and landing ring drawn, a long cast drops in the nearest water; to be replayed |
 | 4, make a friend, give a gift (touch, day 29) | 33 (11) | Nobody in sight at 7:30 and no word why; friends far down among the "???"; no sign whether the gift helped | "The village is still at breakfast. People come out from about 9:00 am."; those met lead the list; a heart fills bit by bit and the box says how the gift went down |
 | 5, hand in at the hall (touch, day 60) | 23 (1) | The bundle just given to fell far down the journal; "You learn to build one" about a jar the farm has | It stays second in the journal, the hall says how many more finish it, and the words know what the farm has |
+| 6, buy, plant and water again (day 60) | 40 (6) | Dry and wet beds look alike; a list of 19 with no sign that it moves; an hour and a half before a shut store; the road's edge did not lead off | A drop over each dry plant while the can is held; arrows on every long list; the shut door says what is open; a road leads off over its whole width (11 roads were wider than their exit) |
+| 7, the mine again (day 60) | 30 (1) | A walk to a rock crossed the ladder down; hit by creatures and no word of a weapon | A walk goes round ladders and exits unless one is tapped; signs Up, Down and Out; the box and the first hit say that Maren gives a weapon |
 
 - **#1207 is merged.** Everything since is on `fix/nothing-above-two`, not pushed.
 - **Fresh players under the stricter rule** (nothing rated 3 or more): 17 (touch), 19 and 22 (keys) passed. 27 and 28 played the

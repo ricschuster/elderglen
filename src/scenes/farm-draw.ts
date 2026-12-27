@@ -1,3 +1,4 @@
+import { INK, TEXT } from "./ui-kit";
 import { rockCrackKey } from "./rock-cracks";
 import { pileNudge } from "./drops";
 import type { Pile } from "../core/ground";
@@ -706,9 +707,29 @@ export function drawGround(farm: FarmScene): void {
   }
   if (farm.floor !== undefined) {
     const up = farm.map.exits.find((e) => e.id === "up");
-    if (up) put(up.x, up.y, LADDER_KEY).setAlpha(0.6).setDepth(DEPTH.decal);
+    // The two look alike, and the farmer hides the one beside them (note 148, player m7): each says which it is.
+    const mark = (x: number, y: number, words: string) => {
+      const tag = farm.add
+        .text((x + 0.5) * ts, y * ts - 1, words, {
+          ...TEXT.world,
+          color: INK.ink,
+          backgroundColor: "#d9caad",
+          padding: { x: 2, y: 1 },
+        })
+        .setOrigin(0.5, 1)
+        .setDepth(DEPTH.glow + 1);
+      farm.uiCamera.ignore(tag);
+      farm.sprites.push(tag);
+    };
+    if (up) {
+      put(up.x, up.y, LADDER_KEY).setAlpha(0.6).setDepth(DEPTH.decal);
+      mark(up.x, up.y, up.map === "mine" ? "Out" : "Up");
+    }
     const down = farm.floorState?.ladder;
-    if (down) put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
+    if (down) {
+      put(down.x, down.y, LADDER_KEY).setDepth(DEPTH.decal);
+      mark(down.x, down.y, "Down");
+    }
     for (const p of farm.pillars)
       put(p.x, p.y, pitPropKey(farm))
         .setOrigin(0.5, 1)

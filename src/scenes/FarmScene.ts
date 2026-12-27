@@ -354,7 +354,7 @@ import { ResumeGate } from "../core/records";
 import { serialize, type ResumeSpot } from "../core/save";
 import { spawnTableOf } from "../core/spawns";
 import { hallRestored } from "../core/bundles";
-import { isWeapon, weaponById, asksForWeapon } from "../core/combat";
+import { isWeapon, weaponById, asksForWeapon, unarmed } from "../core/combat";
 import { itemTip } from "../core/itemtip";
 import { serviceThere } from "../core/presence";
 import { keeperBehind, talksAcross } from "../core/counters";
@@ -722,7 +722,7 @@ export class FarmScene extends Phaser.Scene {
     yields?: boolean;
   }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
-  sprites: Phaser.GameObjects.Image[] = [];
+  sprites: (Phaser.GameObjects.Image | Phaser.GameObjects.Text)[] = [];
   /** Working machines playing their loops, rebuilt by `drawGround` (note 115, IR16w-B). */
   loopers: Looper[] = [];
   /** The placed chests on the scene, and the one whose lid is moving (ID7g). */
@@ -1860,6 +1860,7 @@ export class FarmScene extends Phaser.Scene {
       );
     else if (this.mapId === HALL_ART_MAP) drawHallWay(this, this.glints);
     else this.glints.clear();
+    this.drawThirst(ts);
     const mark = this.tapMark;
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
     const front = this.tapMark ?? this.aimTile();
@@ -2038,6 +2039,14 @@ export class FarmScene extends Phaser.Scene {
         tilled: isFarmMap(this.mapId) && !!this.state.farm.plotAt(t.x, t.y),
       }),
     );
+  }
+
+  /** True where stepping on the tile leads off this map: the ladder down, or a way out that is walked through. */
+  wayAt(x: number, y: number): boolean {
+    const down = this.floorState?.ladder;
+    if (down && down.x === x && down.y === y) return true;
+    const e = this.map.exitUnder(x, y);
+    return !!e && this.isWalkThrough(e);
   }
 
   private isWalkThrough(e: Exit): boolean {
@@ -2433,11 +2442,14 @@ export class FarmScene extends Phaser.Scene {
 
   /** "Mine, floor 2. Take the ladder down...", or nothing above ground. */
   private floorWords(): string {
+    // At the top, before the first fight: player m7 of note 148 went down with a pickaxe and no word of a weapon.
+    if (this.mapId === "mine" && unarmed(this.state))
+      return "Before you go down: ask Maren for a weapon, or take one from the rack.";
     if (this.floor === undefined) return "";
     const at = `The mine, floor ${this.floor}.`;
     if (this.floor >= BUILT_FLOORS) return at;
     return this.floorState?.ladder
-      ? `${at} A dark ladder leads on down.`
+      ? `${at} The ladder marked Down leads on.`
       : `${at} Break rocks to find the ladder down.`;
   }
 
@@ -2670,6 +2682,27 @@ export class FarmScene extends Phaser.Scene {
           )
         : "",
     );
+  }
+
+  /** With the can in hand a small drop stands over each plant that is still dry: wet soil is only a shade darker (note 148, player m6). */
+  private drawThirst(ts: number): void {
+    const held = heldAt(this.state, this.selected);
+    if (!this.growsHere || held.kind !== "tool" || held.tool !== "can") return;
+    const g = this.glints;
+    const view = this.cameras.main.worldView;
+    const bob = Math.floor(this.time.now / 400) % 2;
+    for (const { x, y, plot } of this.store.soil.each()) {
+      if (!plot.crop || plot.wateredToday || !view.contains(x * ts, y * ts))
+        continue;
+      const px = x * ts + ts / 2;
+      const py = y * ts - 3 + bob;
+      g.fillStyle(0x1a1430, 0.9);
+      g.fillRect(px - 1, py - 1, 2, 9).fillRect(px - 2, py, 4, 7);
+      g.fillRect(px - 3, py + 2, 6, 5);
+      g.fillStyle(0x6cc4f0, 1);
+      g.fillRect(px - 1, py, 2, 2).fillRect(px - 2, py + 2, 4, 4);
+      g.fillStyle(0xe8f8ff, 1).fillRect(px - 1, py + 3, 1, 2);
+    }
   }
 
   /** Tapping, with the can in hand and enough dry plants that a drawn finger saves work (note 148). */
