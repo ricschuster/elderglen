@@ -172,7 +172,7 @@ export class HallScene extends Phaser.Scene {
 
     const given = hall.handedIn(bundle.id);
     this.detail.setText([
-      `${bundle.name}: ${hall.complete(bundle.id) ? "done" : `any ${bundle.required} of ${bundle.items.length}`}`,
+      `${bundle.name}: ${hall.complete(bundle.id) ? "done" : bundle.required < bundle.items.length ? `any ${bundle.required} of ${bundle.items.length}` : `all ${bundle.required}`}`,
       bundle.hint,
     ]);
     this.layGoods(

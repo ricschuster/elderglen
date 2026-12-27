@@ -344,7 +344,7 @@ export class FishingScene extends Phaser.Scene {
       lines.push(
         b
           ? `Bait: ${baitById(b.id)?.name} x${b.count}`
-          : "Bait: none (B to fit some from your backpack)",
+          : `Bait: none (${this.touch ? "the Bait button fits" : "B fits"} some from your backpack)`,
       );
       if (this.rod.lures === 0) lines.push("Lures: no lure slot on this rod.");
       else {
@@ -352,7 +352,7 @@ export class FishingScene extends Phaser.Scene {
           (x) => `${lureById(x.id)?.name} (${x.left} casts)`,
         );
         lines.push(
-          `Lures ${rig.lures.length}/${this.rod.lures}: ${l.join(", ") || "none (L to fit one)"}`,
+          `Lures ${rig.lures.length}/${this.rod.lures}: ${l.join(", ") || (this.touch ? "none" : "none (L fits one)")}`,
         );
       }
     }

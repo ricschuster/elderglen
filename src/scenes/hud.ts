@@ -788,7 +788,9 @@ export class Hud {
     const multiRow = g.inventory.size > SLOT_COUNT;
     this.rowButton.setVisible(multiRow);
     this.rowButton.hit.input!.enabled = multiRow;
-    this.rowButton.label?.setText(`Row ${this.row + 1}`);
+    this.rowButton.label?.setText(
+      `Row ${this.row + 1}/${Math.ceil(g.inventory.size / SLOT_COUNT)}`,
+    );
     // Tools are ordinary pack stacks, so every row shows the same twelve slots.
     const order: number[] = [];
     for (let i = 0; i < this.slots.length; i++) order.push(i);
