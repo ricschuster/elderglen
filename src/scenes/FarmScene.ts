@@ -77,11 +77,13 @@ import {
   type IceFishing,
 } from "../core/icefishing";
 
+import { unmetCount } from "../core/menupages";
 import { villagerById, shownNameOf } from "../core/villagers";
 import {
   giftable,
   meet,
   presentAt,
+  quietVillage,
   talkTarget,
   type Present,
 } from "../core/townfolk";
@@ -1289,6 +1291,10 @@ export class FarmScene extends Phaser.Scene {
     this.walkers = new WalkState();
     this.villagerStamp = -1;
     this.syncVillagers(world);
+    if (this.mapId === "hearthwell" && unmetCount(this.state) > 0) {
+      const { day, minutes } = this.state.day.clock;
+      this.message = quietVillage(this.state, day, minutes) ?? this.message;
+    }
     // The light map (note 129): a camera-sized multiply layer, refilled at night when what it shows changes.
     this.night = this.add
       .renderTexture(0, 0, 16, 16)

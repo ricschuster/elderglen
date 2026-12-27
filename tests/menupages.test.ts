@@ -45,6 +45,16 @@ describe("socialRows", () => {
     expect(rows.every((r) => r.hearts === 0 && r.maxHearts === 0)).toBe(true);
     expect(unmetCount(g)).toBe(VILLAGERS.length);
   });
+  it("puts the people met before the strangers, and shows a part of the next heart", () => {
+    const g = newGame();
+    const last = VILLAGERS[VILLAGERS.length - 1]!.id;
+    g.friendship.talk(last, 1);
+    const rows = socialRows(g);
+    expect(rows[0]!.id).toBe(last);
+    expect(rows[0]!.hearts).toBe(0);
+    expect(rows[0]!.part).toBeGreaterThan(0);
+    expect(rows[1]!.met).toBe(false);
+  });
   it("fills in a person once met, with today's doings", () => {
     const g = newGame();
     const day = g.day.clock.day;
