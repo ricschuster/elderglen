@@ -78,6 +78,17 @@ export function lastSaved(stores: SlotStores): number | undefined {
   return Math.max(...times) || undefined;
 }
 
+/** The slot Continue goes on with: the one played last, or if that is empty the farm saved last. */
+export function slotToContinue(
+  kv: KeyValue,
+  active: number,
+  used: readonly number[],
+): number | undefined {
+  if (used.includes(active)) return active;
+  const at = (n: number) => lastSaved(slotStores(kv, n)) ?? 0;
+  return [...used].sort((a, b) => at(b) - at(a))[0];
+}
+
 export function isEmptySlot(kv: KeyValue, slot: number): boolean {
   return kv.get(slotKey(slot)) === null && kv.get(resumeKey(slot)) === null;
 }

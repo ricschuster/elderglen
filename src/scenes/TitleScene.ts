@@ -1,12 +1,12 @@
 import Phaser from "phaser";
-import { describeSave } from "../core/savemanager";
+import { describeSave, slotToContinue } from "../core/savemanager";
 import { activeSlot, allSlots } from "../core/slots";
 import { startGame } from "../core/toolbar";
 import { setSession, takeLostNotice } from "../net/session";
 import { audio } from "../audio/engine";
 import { warmUp } from "./art-options";
 import type { BakeAhead } from "./bake-ahead";
-import { browserKv, useSlot } from "./storage";
+import { browserKv } from "./storage";
 import {
   beginGame,
   playSlot,
@@ -56,8 +56,12 @@ export class TitleScene extends Phaser.Scene {
 
     const slots = allSlots(browserKv);
     const used = slots.filter((i) => i.status === "used");
-    const last = activeSlot(browserKv);
-    const first = used.find((i) => i.slot === last) ?? used[0];
+    const last = slotToContinue(
+      browserKv,
+      activeSlot(browserKv),
+      used.map((i) => i.slot),
+    );
+    const first = used.find((i) => i.slot === last);
     const free = slots.find((i) => i.status === "empty");
     const anySave = slots.some((i) => i.status !== "empty");
 
@@ -79,8 +83,7 @@ export class TitleScene extends Phaser.Scene {
     this.choice(340, y, 280, 48, "New game", () => {
       // Every slot taken: the Load page shows them, with the way to clear one.
       if (!free) return void this.scene.start("slots");
-      useSlot(free.slot);
-      this.scene.start("creator");
+      this.scene.start("creator", { slot: free.slot });
     });
     y += 56;
     if (anySave) {

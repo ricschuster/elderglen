@@ -31,7 +31,7 @@ import { PLAYER_BODY_KEY } from "./art-body";
 import { paintPet, PET_SHEET_KEY } from "./art-pet";
 import { PLAYER_KEY } from "./placeholder-textures";
 import type { NameAsk } from "./NameScene";
-import { nightSave } from "./storage";
+import { nightSave, useSlot } from "./storage";
 import { STATE_KEY } from "./state";
 import { footWords, fullPanel } from "./panel";
 import { titleBackdrop } from "./title-flow";
@@ -84,7 +84,11 @@ export class CreatorScene extends Phaser.Scene {
     super("creator");
   }
 
-  init(): void {
+  /** The empty slot the new farm goes into. It is taken with OK: until then Continue keeps its farm. */
+  private slot?: number;
+
+  init(data: { slot?: number }): void {
+    this.slot = data.slot;
     this.look = { ...DEFAULT_LOOK, pet: { ...DEFAULT_LOOK.pet } };
     this.farm = 0;
     this.rows = [];
@@ -569,6 +573,7 @@ export class CreatorScene extends Phaser.Scene {
     state.lessons = [];
     // And only a farm begun here is called on by the guides.
     state.story.guides = newGuides();
+    if (this.slot !== undefined) useSlot(this.slot);
     nightSave(state);
     this.registry.set(STATE_KEY, state);
     this.scene.start("intro");
