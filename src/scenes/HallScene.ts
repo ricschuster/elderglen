@@ -1,7 +1,13 @@
 import { audio } from "../audio/engine";
 import { isToolId } from "../core/toolitems";
 import Phaser from "phaser";
-import { rewardText, HALL_ROOMS, type BundleDef } from "../core/bundles";
+import {
+  rewardText,
+  HALL_ROOMS,
+  slotFor,
+  type BundleDef,
+} from "../core/bundles";
+import { splitQuality } from "../core/quality";
 import { hatById } from "../core/hats";
 import { itemById } from "../core/items";
 import { CATEGORY_NAMES, type ArtisanCategory } from "../core/artisan";
@@ -248,6 +254,9 @@ export class HallScene extends Phaser.Scene {
       return this.say(why);
     }
     const was = g.hall.complete(bundleId);
+    const def = g.hall.bundles.find((b) => b.id === bundleId)!;
+    const slot = slotFor(def, splitQuality(itemId).base)!;
+    const before = g.hall.have(bundleId, slot.id);
     const paid = hasFlag(g, GUESTS_PAID);
     const refused = dispatch(g, {
       kind: "bundle-give",
@@ -266,7 +275,12 @@ export class HallScene extends Phaser.Scene {
     if (g.hall.complete(bundleId) && !was) this.finished(bundleId, paid);
     else {
       audio.sfx("bundle.item");
-      this.say(`Handed in ${name(itemId)}.`);
+      const now = g.hall.have(bundleId, slot.id);
+      const many = slot.count > 1 ? `${now - before} ` : "";
+      const more = slot.count - now;
+      this.say(
+        `Handed in ${many}${name(itemId)}.${more > 0 ? ` ${more} more to go.` : ""}`,
+      );
     }
   }
 

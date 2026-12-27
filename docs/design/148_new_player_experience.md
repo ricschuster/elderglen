@@ -410,6 +410,20 @@ scroll in the hall worked at once." It had read commit messages, so its use of t
 | The Female look reads as a boy | 2 | Open |
 | The gilded letter; Lane points at smoke that is not in the picture; Cordelia says "come in" to a player inside; "No" looks chosen in the sleep box | 1 | Open |
 
+**Player 20** (keys, Standard farm, 170 commands, days 1 to 4, on 79b66267): frustration 2 of 5, would play on, planted 5 commands after
+control, shop and hall on day 1. One thing cost 4 and two cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The hall took one log a press for a bundle that wants 50 | 4 | One press hands in all of the stack the bundle still wants, and says how many are to go |
+| Twigs, stones and bushes stop the farmer dead | 3 | A farmer who keeps pushing at one small thing steps round it (`laneRound`), unless it can be used or the tool in hand clears it |
+| Caught behind the side wall of the village bridge | 3 | The same: the farmer steps up onto the deck |
+| At 50 wood the goal turned from the chest to the hall | 2 | The first wood stays with the chest goal |
+| A painted daisy taken for a glint; the reach of clicks; the Water room's scroll in the way | 2 | Open; the floor lights did lead it to the right shelf |
+| Large name tags stack; the toolbar at the top covers them in the hall; the washes over closed rooms look like a fault | 1 | Open |
+
+Check: `scripts/playtest/round.mjs`, `tests/movement.test.ts`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight

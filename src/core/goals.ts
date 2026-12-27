@@ -406,7 +406,11 @@ function planOf(
   const filled = g.hall.handedIn(def.id).length;
   const need = def.required - filled;
   const share = filled / def.required;
-  const ready = missing.filter((m) => m.inPack);
+  // The first 50 wood are for the chest: the goal does not call them away to the hall as they come in (note 148).
+  const chest = GOALS.some((d) => d.id === "chest" && isOpen(g, d));
+  const ready = missing.filter(
+    (m) => m.inPack && !(chest && m.slot.id === "wood"),
+  );
   if (ready.length > 0) {
     const names = ready.map((m) =>
       m.slot.anyOf ? m.name.toLowerCase() : goodWord(m.slot.id),

@@ -219,3 +219,34 @@ export function roundCorner(
     blocked,
   );
 }
+
+/**
+ * Which way round a single thing in the way (note 148): a stone, a post, the side wall of a bridge. The farmer pushes
+ * straight at a blocked tile; -1 is the lane to the left or above, 1 the one to the right or below, 0 when neither
+ * lane is open beside the farmer and ahead. The nearer lane wins.
+ */
+export function laneRound(
+  pos: Vec,
+  delta: Vec,
+  body: Body,
+  tileSize: number,
+  blocked: (x: number, y: number) => boolean,
+): -1 | 0 | 1 {
+  const alongY = delta.x === 0 && delta.y !== 0;
+  if (!alongY && !(delta.y === 0 && delta.x !== 0)) return 0;
+  const step = Math.sign(alongY ? delta.y : delta.x);
+  const here = tileOf(pos, body, tileSize);
+  // `side` lanes over and `on` tiles ahead of the farmer.
+  const shut = (side: number, on: number) =>
+    alongY
+      ? blocked(here.x + side, here.y + on)
+      : blocked(here.x + on, here.y + side);
+  if (!shut(0, step)) return 0;
+  const open = (side: number) => !shut(side, 0) && !shut(side, step);
+  const middle = alongY
+    ? pos.x - here.x * tileSize
+    : pos.y - body.h / 2 - here.y * tileSize;
+  const near = middle < tileSize / 2 ? -1 : 1;
+  if (open(near)) return near;
+  return open(-near) ? (-near as -1 | 1) : 0;
+}

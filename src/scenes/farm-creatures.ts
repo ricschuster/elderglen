@@ -1,5 +1,13 @@
 import { CreaturePush, boxOverlaps, type Aside } from "../core/creature-block";
-import { move, roundCorner, tileOf, type Vec } from "../core/movement";
+import {
+  facingTile,
+  laneRound,
+  move,
+  roundCorner,
+  tileOf,
+  type Vec,
+} from "../core/movement";
+import { heldAt } from "../core/toolbar";
 import { DEV_SPEED, PLAYER } from "./farm-consts";
 import { animalTiles, moveAnimalAside } from "./farm-animals";
 import { movePetAside, petTiles } from "./farm-pet";
@@ -43,6 +51,55 @@ export function creatureWaiting(farm: FarmScene): boolean {
   return pushOf(farm).waiting;
 }
 
+/** How long a farmer pushes at a thing before stepping round it, so that walking up to it to use it still stops there. */
+const ROUND_AFTER_MS = 300;
+const round: { ms: number; side: -1 | 0 | 1 } = { ms: 0, side: 0 };
+
+/** The tools that work on what stands in the way: with one in hand the farmer stays in front of it. */
+const CLEARS = ["axe", "pickaxe", "scythe"];
+
+/** A farmer who keeps pushing at one stone, post or wall end by the keys or the stick walks round it (note 148). */
+function stepRound(
+  farm: FarmScene,
+  dtMs: number,
+  from: Vec,
+  to: Vec,
+  delta: Vec,
+  blocked: (x: number, y: number) => boolean,
+): Vec {
+  const ts = farm.map.tileSize;
+  const push = Math.abs(delta.x) + Math.abs(delta.y);
+  const gone = Math.hypot(to.x - from.x, to.y - from.y);
+  const side = laneRound(to, delta, PLAYER, ts, blocked);
+  if (push === 0 || gone > push / 2 || side === 0 || farm.tapPath.length > 0) {
+    round.ms = 0;
+    return to;
+  }
+  if (round.ms === 0) {
+    const held = heldAt(farm.state, farm.selected);
+    const ahead = facingTile(to, PLAYER, farm.facing, ts);
+    // Something to use, or to clear with the tool in hand: the player means to stand here.
+    if (
+      farm.actionPrompt() ||
+      (held.kind === "tool" &&
+        CLEARS.includes(held.tool) &&
+        !farm.map.isBlocked(ahead.x, ahead.y))
+    )
+      return to;
+    round.side = side;
+  }
+  round.ms += dtMs;
+  if (round.ms < ROUND_AFTER_MS) return to;
+  const slide = round.side * push;
+  return move(
+    to,
+    delta.x === 0 ? { x: slide, y: 0 } : { x: 0, y: slide },
+    PLAYER,
+    ts,
+    blocked,
+  );
+}
+
 /**
  * The player's walk for one frame, with creatures in the way. `delta` is the move (pixels), `v` the
  * wanted direction. A tile the feet box already overlaps never blocks, so nobody is stuck when a
@@ -80,6 +137,9 @@ export function walkAmongCreatures(
     const to = move(pos, delta, PLAYER, ts, blocked);
     pos = roundCorner(pos, to, delta, PLAYER, ts, blocked);
   }
+  if (inWay === undefined)
+    pos = stepRound(farm, dtMs, start, pos, delta, blocked);
+  else round.ms = 0;
   const overlapping = new Set<number>();
   for (const [k, id] of held)
     if (boxOverlaps(pos, PLAYER, ts, k % 4096, Math.floor(k / 4096)))
