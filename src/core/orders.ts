@@ -8,6 +8,7 @@ import { cropById } from "./crops";
 import { GALLERY_LIST } from "./gallery";
 import { GEM_ITEMS } from "./gems";
 import { fishById } from "./fishing";
+import { countWord } from "./goods";
 import { itemLabel } from "./items";
 import type { BinLine } from "./shipping";
 import { splitQuality, type Quality } from "./quality";
@@ -385,7 +386,7 @@ export function askText(def: OrderDef): string {
         ? `Leave ${a.count} kinds of ${what}, one of each, in the chest at ${a.place.name}`
         : g.mode === "one-kind"
           ? `Leave ${a.count} of one kind of ${what} in the chest at ${a.place.name}`
-          : `Leave ${a.count} ${what} in the chest at ${a.place.name}`;
+          : `Leave ${g.items?.length === 1 ? countWord(g.items[0]!, a.count) : `${a.count} ${what}`} in the chest at ${a.place.name}`;
     }
   }
 }

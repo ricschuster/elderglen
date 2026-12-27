@@ -16,11 +16,19 @@ const HOUSE = "house";
 const NEAR = 6;
 
 /** The exit that begins the shortest way from a map to the one the house stands on: the house door itself there. */
-export function exitHome(mapId: string, exitsOf: ExitsOf): Exit | undefined {
+export const exitHome = (mapId: string, exitsOf: ExitsOf): Exit | undefined =>
+  exitToward(mapId, exitsOf, (map) => map === HOUSE);
+
+/** The exit that begins the way through the fewest maps to one of those that `there` names. */
+export function exitToward(
+  mapId: string,
+  exitsOf: ExitsOf,
+  there: (mapId: string) => boolean,
+): Exit | undefined {
   const seen = new Set([mapId]);
   let row = exitsOf(mapId).map((e) => ({ first: e, to: e.map }));
   while (row.length > 0) {
-    const home = row.find((r) => r.to === HOUSE);
+    const home = row.find((r) => there(r.to));
     if (home) return home.first;
     const next: typeof row = [];
     for (const r of row) {
@@ -54,7 +62,10 @@ export interface WayField {
 }
 
 /** The best way to an exit from everywhere on its map, so asking from each step is cheap. */
-export function wayField(g: WayGround, exit: Exit): WayField {
+export function wayField(
+  g: WayGround,
+  exit: Pick<Exit, "x" | "y" | "w" | "h">,
+): WayField {
   const { width, height } = g;
   const next = new Int32Array(width * height).fill(-1);
   const cost = new Float64Array(width * height).fill(Infinity);

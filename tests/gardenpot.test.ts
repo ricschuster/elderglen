@@ -61,7 +61,11 @@ describe("refined crystal", () => {
     expect(smelt(g, REFINED_CRYSTAL)).toBeUndefined();
     expect(g.inventory.count("quartz-crystal")).toBe(0);
     g.day.act(0, 90);
-    expect(collect(g)).toEqual({ ok: true, bar: REFINED_CRYSTAL });
+    expect(collect(g)).toEqual({
+      ok: true,
+      bar: REFINED_CRYSTAL,
+      count: 1,
+    });
     expect(itemById(REFINED_CRYSTAL)?.name).toBe("Refined crystal");
   });
 });

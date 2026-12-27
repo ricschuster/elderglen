@@ -343,7 +343,7 @@ export const PRODUCT_MOOD = 70;
 /** Placeholder names offered when the player gives none. */
 export const DEFAULT_NAMES = [
   "Clementine",
-  "Biscuit",
+  "Clover",
   "Pip",
   "Marigold",
   "Dot",

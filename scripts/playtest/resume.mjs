@@ -18,7 +18,6 @@ const MAPS = [
   "secret-woods",
   "mountain",
   "delta",
-  "beach",
   "hall",
   "house",
 ];

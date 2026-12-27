@@ -1,7 +1,12 @@
 import { withArticle } from "../core/itemwords";
 import Phaser from "phaser";
 import { clockText } from "../core/clock";
-import { minutesLeft, ready } from "../core/furnace";
+import {
+  barsReady,
+  FURNACE_HOLDS,
+  minutesLeft,
+  nextBarIn,
+} from "../core/furnace";
 import { itemById } from "../core/items";
 import { BARS, coalFor, orePerBatch, QUARTZ } from "../core/ore";
 import { reasonText } from "../core/tools";
@@ -18,9 +23,17 @@ function span(minutes: number): string {
   return h > 0 ? `${h} h${m > 0 ? ` ${m} min` : ""}` : `${m} min`;
 }
 
+/** "a copper bar", or "3 copper bars". */
+function barWords(id: string, n: number): string {
+  const name = itemById(id)?.name.toLowerCase() ?? "bar";
+  return n === 1
+    ? withArticle(name)
+    : `${n} ${name}${name.endsWith("s") ? "" : "s"}`;
+}
+
 /**
  * The furnace the smith gave (note 22): put in 5 ore and 1 coal, wait in game
- * time, take the bar. One batch at a time. The farm is paused behind it.
+ * time, take the bar. Up to five batches of one bar go in together. The farm is paused behind it.
  */
 export class FurnaceScene extends Phaser.Scene {
   private state!: GameState;
@@ -66,42 +79,59 @@ export class FurnaceScene extends Phaser.Scene {
 
   private refresh(): void {
     const g = this.state;
-    const left = minutesLeft(g);
     const job = g.furnace.job;
+    const done = barsReady(g);
+    const next = nextBarIn(g);
     this.status.setText(
       job === undefined
-        ? "The furnace is empty."
-        : ready(g)
-          ? `Ready: ${withArticle(itemById(job.bar)?.name.toLowerCase() ?? "bar")}.`
-          : `Smelting ${withArticle(itemById(job.bar)?.name.toLowerCase() ?? "bar")}: ${span(left ?? 0)} left (it is ${clockText(g.day.clock.minutes)}).`,
+        ? `The furnace is empty. It holds ${FURNACE_HOLDS} of one bar.`
+        : [
+            done > 0 ? `Ready: ${barWords(job.bar, done)}.` : "",
+            next === undefined
+              ? ""
+              : `Smelting ${barWords(job.bar, job.count - done)}: ${
+                  job.count - done > 1
+                    ? `the next in ${span(next)}, all in ${span(minutesLeft(g) ?? 0)}`
+                    : `${span(next)} left`
+                } (it is ${clockText(g.day.clock.minutes)}).`,
+          ]
+            .filter(Boolean)
+            .join(" "),
     );
-    const rows: Row[] = [];
-    if (job)
-      rows.push({
-        label: ready(g) ? "Take the bar" : "Still smelting",
-        dim: !ready(g),
+    // This row always stands here: when it came and went, the rows moved under the finger (note 148, player 24).
+    const rows: Row[] = [
+      {
+        label:
+          done > 0
+            ? `Take ${barWords(job!.bar, done)}`
+            : job
+              ? "Still smelting"
+              : "Nothing in the furnace",
+        dim: done === 0,
         buttons: [
           {
             text: "Take",
             run: () => {
               const bar = g.furnace.job?.bar;
+              const n = barsReady(g);
               const why = dispatch(g, { kind: "furnace-take" });
               // A guest's request is on its way: the screen redraws when the host answers.
               if (why === "sent") return;
               this.say(
-                why
-                  ? reasonText(why)
-                  : `You take ${withArticle(itemById(bar ?? "")?.name.toLowerCase() ?? "bar")}.`,
+                why ? reasonText(why) : `You take ${barWords(bar ?? "", n)}.`,
               );
             },
           },
         ],
-      });
+      },
+    ];
     for (const bar of BARS)
       rows.push({
         label: bar.name,
         detail: `${orePerBatch(bar)} ${bar.ore === QUARTZ ? "quartz" : "ore"}, ${coalFor(bar)} coal, ${span(bar.minutes)}   have ${g.inventory.count(bar.ore)}`,
-        dim: job !== undefined,
+        dim:
+          job !== undefined &&
+          (job.bar !== bar.id || job.count >= FURNACE_HOLDS),
         buttons: [
           {
             text: "Smelt",
@@ -111,7 +141,9 @@ export class FurnaceScene extends Phaser.Scene {
               this.say(
                 why
                   ? reasonText(why)
-                  : `The furnace is lit. ${bar.name} in ${span(bar.minutes)}.`,
+                  : (g.furnace.job?.count ?? 1) > 1
+                    ? `One more goes in: ${g.furnace.job!.count} of ${FURNACE_HOLDS}.`
+                    : `The furnace is lit. ${bar.name} in ${span(bar.minutes)}.`,
               );
             },
           },

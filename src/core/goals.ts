@@ -259,6 +259,8 @@ export interface GoalView {
   bundle?: string;
   /** The goal line inside the hall, where "the hall" says nothing: it names the room. */
   inHall?: string;
+  /** The id of that shelf's room, while the goal is to hand goods in there. */
+  room?: string;
   /** The good to get, whose picture stands beside the goal line: a name alone does not show what to look for. */
   item?: string;
   /** How pressing it is, higher first. */
@@ -553,7 +555,10 @@ export function hallGoals(g: GameState): GoalView[] {
         title: words,
         line: words,
         ...(plan.atHall
-          ? { inHall: words.replace(/to the hall$/, `to the ${roomName(b)}`) }
+          ? {
+              inHall: words.replace(/to the hall$/, `to the ${roomName(b)}`),
+              room: b.room,
+            }
           : {}),
         how: [
           ...(plan.atHall ? [HALL_WAY, shelfOf(b)] : []),

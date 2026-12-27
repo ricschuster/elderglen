@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { maps } from "../src/content/maps";
-import { exitHome, homeLegs, legWords, wayField } from "../src/core/homeway";
+import {
+  exitHome,
+  exitToward,
+  homeLegs,
+  legWords,
+  wayField,
+} from "../src/core/homeway";
 
 const open = (id: string) =>
   maps.get(id).exits.filter((e) => e.requires === undefined);
@@ -28,6 +34,14 @@ describe("the way home", () => {
     expect(exitHome("delta", open)?.map).toBe("farm");
     expect(exitHome("x", () => [])).toBeUndefined();
   });
+  it("finds the way to any other place, and none to the map one stands on", () => {
+    const to = (from: string, map: string) =>
+      exitToward(from, open, (m) => m === map)?.map;
+    expect(to("farm", "delta")).toBe("delta");
+    expect(to("farm", "hall")).toBe("hearthwell");
+    expect(to("forest", "hall")).toBe(to("forest", "hearthwell"));
+    expect(to("farm", "nowhere")).toBeUndefined();
+  });
   it("goes round by the road from the hermit's tower, not east through the trees", () => {
     expect(legs("forest", 24, 95)).toEqual(["east", "north", "east", "south"]);
     expect(legWords(legs("forest", 35, 100))).toBe("north, east, then south");
@@ -45,7 +59,7 @@ describe("the way home", () => {
         blocked: () => false,
         isPath: (x, y) => y === 0 || x === 29,
       },
-      { id: "out", x: 29, y: 29, w: 1, h: 1, map: "farm", entry: "a" },
+      { x: 29, y: 29, w: 1, h: 1 },
     );
     expect(homeLegs(f, { x: 0, y: 0 })).toEqual(["east", "south"]);
   });
@@ -57,7 +71,7 @@ describe("the way home", () => {
         blocked: (x) => x === 10,
         isPath: () => false,
       },
-      { id: "out", x: 19, y: 1, w: 1, h: 1, map: "farm", entry: "a" },
+      { x: 19, y: 1, w: 1, h: 1 },
     );
     expect(homeLegs(f, { x: 0, y: 1 })).toEqual([]);
   });

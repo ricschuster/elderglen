@@ -287,8 +287,18 @@ export class FishingScene extends Phaser.Scene {
     this.draw();
   }
 
+  private get touch(): boolean {
+    return loadDeviceSettings().profile === "touch";
+  }
+
+  private get castAgain(): string {
+    return this.touch ? "Tap to cast again." : "Cast again with Space.";
+  }
+
   private tackleButton(x: number, label: string, run: () => void): void {
-    this.buttons.push(button(this, x, 432, 150, 40, label, run));
+    // A tablet has no keys to name.
+    const words = this.touch ? label.replace(/ \(.\)$/, "") : label;
+    this.buttons.push(button(this, x, 432, 150, 40, words, run));
   }
 
   /** Bait and lures change between casts only. */
@@ -544,7 +554,7 @@ export class FishingScene extends Phaser.Scene {
       `You haul in ${itemById(item)?.name ?? item}. Trash.${r.dropped ? " Your pack is full, so it lies at your feet." : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
     this.info.setText(
-      "The recycler turns trash into useful things. Cast again with Space.",
+      `The recycler turns trash into useful things. ${this.castAgain}`,
     );
     this.rest();
   }
@@ -556,7 +566,7 @@ export class FishingScene extends Phaser.Scene {
     this.text.setText(
       `You lift ${itemById(item)?.name ?? item} from the water.${r.dropped ? " Your pack is full, so it lies at your feet." : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
-    this.info.setText("Cast again with Space.");
+    this.info.setText(this.castAgain);
     this.rest();
   }
 
@@ -567,7 +577,7 @@ export class FishingScene extends Phaser.Scene {
     this.text.setText(
       `A Pearl Lobster! A rare catch.${r.quality === "normal" ? "" : ` ${QUALITY_LABEL[r.quality]} quality.`}${r.dropped ? " Your pack is full, so it lies at your feet." : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
-    this.info.setText("Cast again with Space.");
+    this.info.setText(this.castAgain);
     this.rest();
   }
 
@@ -617,8 +627,8 @@ export class FishingScene extends Phaser.Scene {
     );
     this.info.setText(
       this.state.fishing.total === 1 && r.first
-        ? "The first catch is always an easy one. Cast again with Space."
-        : "Cast again with Space.",
+        ? `The first catch is always an easy one. ${this.castAgain}`
+        : this.castAgain,
     );
     this.rest();
   }

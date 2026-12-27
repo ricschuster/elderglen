@@ -10,8 +10,8 @@ const DONE_MS = 2600;
 const FADE_MS = 260;
 /** The side of the picture of the good a goal is about. */
 const ICON = 32;
-/** The longest a goal reads in: a third line is cut. */
-const MAX_LINES = 3;
+/** The longest a goal reads in: a fifth line is cut. */
+const MAX_LINES = 4;
 
 /**
  * The goal line (note 148): the current goal, small, in a box of its own. A goal that

@@ -22,7 +22,8 @@ import {
   type UseContext,
 } from "../core/interact";
 import { LOCAL_PLAYER } from "../core/players";
-import { currentGoal, servedBy, tickGoals } from "../core/goals";
+import { VALLEY_AREAS } from "../core/valleymap";
+import { currentGoal, type GoalView, servedBy, tickGoals } from "../core/goals";
 import type { JournalSection } from "../core/journal";
 
 import Phaser from "phaser";
@@ -125,7 +126,7 @@ import { marketHolds, stallOf } from "../core/nightmarket";
 import { drawHallWay } from "./hall-way";
 import { drawGlints } from "./forage-glint";
 import { holdsOf, setFlag } from "../core/worldflags";
-import { exitHome, homeLegs, wayField, type WayField } from "../core/homeway";
+import { exitToward, homeLegs, wayField, type WayField } from "../core/homeway";
 import { gateShutLine, parseGate } from "../core/gates";
 import { mendTideBridge } from "../core/tidebridge";
 import { HERMIT_LINE } from "../core/forestfolk";
@@ -2346,9 +2347,8 @@ export class FarmScene extends Phaser.Scene {
       if (this.goalLineOn) for (const d of met) this.hud.goalMet(d.title);
       const goal = currentGoal(this.state);
       this.goalItem = goal?.item;
-      const way = goal?.id === "sleep" && this.wayHome()[0];
       const line = (this.mapId === HALL_ART_MAP && goal?.inHall) || goal?.line;
-      this.goalWords = `${line ?? ""}${way ? ` (home: ${way})` : ""}`;
+      this.goalWords = `${line ?? ""}${goal ? this.goalWay(goal) : ""}`;
     }
     const busy =
       this.leaving ||
@@ -2365,37 +2365,79 @@ export class FarmScene extends Phaser.Scene {
     );
   }
 
-  /** The way home from everywhere on this map, made once a visit: trees that fall since hardly change it. */
-  private homeField: { of: FarmMap; field: WayField | undefined } | undefined;
+  /** The way to each place asked for, from everywhere on this map, made once a visit: trees that fall since hardly change it. */
+  private ways: { of: FarmMap; fields: Map<string, WayField | undefined> } = {
+    of: undefined as unknown as FarmMap,
+    fields: new Map(),
+  };
 
-  /** ["north", "east"]: the way home on foot from here, outdoors and out of sight of the house (note 148). */
-  wayHome(): string[] {
-    if (!this.openAir) return [];
-    if (this.homeField?.of !== this.map) {
-      const holds = holdsOf(this.state);
-      const exit = exitHome(this.mapId, (id) =>
-        maps.getWith(id, holds).exits.filter((e) => exitOpen(e, holds)),
-      );
+  /** ["north", "east"]: the way on foot from here to what `find` names, kept under `key` (note 148). */
+  private legsTo(
+    key: string,
+    find: () => { x: number; y: number; w: number; h: number } | undefined,
+  ): string[] {
+    if (this.ways.of !== this.map)
+      this.ways = { of: this.map, fields: new Map() };
+    const { fields } = this.ways;
+    if (!fields.has(key)) {
+      const to = find();
       const { width, height } = this.map;
-      this.homeField = {
-        of: this.map,
-        field:
-          exit &&
-          wayField(
-            {
-              width,
-              height,
-              blocked: (x, y) => this.tileBlocked(x, y),
-              isPath: (x, y) => this.map.isPath(x, y),
-            },
-            exit,
-          ),
+      const ground = {
+        width,
+        height,
+        blocked: (x: number, y: number) => this.tileBlocked(x, y),
+        isPath: (x: number, y: number) => this.map.isPath(x, y),
       };
+      fields.set(key, to && wayField(ground, to));
     }
-    const { field } = this.homeField;
+    const field = fields.get(key);
     return field
       ? homeLegs(field, tileOf(this.pos, PLAYER, this.map.tileSize))
       : [];
+  }
+
+  private exitTo(there: (mapId: string) => boolean): Exit | undefined {
+    const holds = holdsOf(this.state);
+    return exitToward(
+      this.mapId,
+      (id) => maps.getWith(id, holds).exits.filter((e) => exitOpen(e, holds)),
+      there,
+    );
+  }
+
+  /** The way home on foot from here, outdoors and out of sight of the house. */
+  wayHome(): string[] {
+    if (!this.openAir) return [];
+    return this.legsTo("house", () => this.exitTo((map) => map === "house"));
+  }
+
+  /** The way from here to a place of the map page, outdoors. Empty in it, close by, or where none is open. */
+  wayToArea(id: string): string[] {
+    const area = VALLEY_AREAS.find((a) => a.id === id);
+    if (!area || !this.openAir || area.maps.includes(this.mapId)) return [];
+    if (area.within === this.mapId) return [];
+    const to = area.within ? [area.within] : area.maps;
+    return this.legsTo(id, () => this.exitTo((map) => to.includes(map)));
+  }
+
+  /** "(go west)" after a goal that is somewhere else: the first stretch of the way there. */
+  private goalWay(goal: GoalView): string {
+    if (goal.id === "sleep") {
+      const home = this.wayHome()[0];
+      return home ? ` (home: ${home})` : "";
+    }
+    let go: string | undefined;
+    if (goal.room && this.mapId === HALL_ART_MAP)
+      go = this.legsTo(goal.room, () => {
+        const s = this.map.services.find((s) => s.id === goal.room);
+        return s && { x: s.x, y: s.y + 1, w: 1, h: 1 };
+      })[0];
+    else if (goal.spot && this.openAir)
+      go = this.legsTo("hall", () =>
+        this.exitTo((map) => map === HALL_ART_MAP),
+      )[0];
+    else if (goal.where) go = this.wayToArea(goal.where)[0];
+    return go ? ` (go ${go})` : "";
   }
 
   /** The lesson on screen, how long since the last one was learned, and how far the farmer has walked. */

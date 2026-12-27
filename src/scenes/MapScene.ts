@@ -251,13 +251,22 @@ export class MapScene extends Phaser.Scene {
     );
   }
 
+  /** "From here: south, then west.": a player looked for the way to the delta half a day long (note 148, player 24). */
+  private wayTo(id: string): string {
+    const farm = this.scene.get("farm") as FarmScene;
+    if (id === this.here || this.sights[id] !== "open") return "";
+    const legs = farm.wayToArea(id);
+    return legs.length ? `From here: ${legWords(legs)}.` : "";
+  }
+
   private select(id: string): void {
     const a = this.shown.find((s) => s.id === id);
     if (!a) return;
     this.selected = id;
     this.nameText.setText(a.name);
+    const way = this.wayTo(id);
     this.lineText
-      .setText(a.line)
+      .setText(way ? `${a.line}\n${way}` : a.line)
       .setY(this.nameText.y + this.nameText.height + 12);
     this.noteText
       .setText(this.sights[id] === "faint" ? "No way there yet." : "")

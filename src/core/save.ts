@@ -1361,7 +1361,11 @@ export function deserialize(text: string): GameState | undefined {
       gifted: furnace.gifted === true,
       job:
         isObject(job) && typeof job.bar === "string" && isCount(job.doneAt)
-          ? { bar: job.bar, doneAt: job.doneAt }
+          ? {
+              bar: job.bar,
+              doneAt: job.doneAt,
+              count: isCount(job.count) ? Math.max(1, job.count) : 1,
+            }
           : undefined,
     });
   }

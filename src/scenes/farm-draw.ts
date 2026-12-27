@@ -128,7 +128,7 @@ import { CAMP_CHEST, chestLidKey, drawChest } from "./chest-lids";
 import { clearLoops, playLoop, startLoop } from "./machine-loops";
 import { caskWorking, machineWorking } from "../core/machineloop";
 import { soilLayerOf } from "./soil-layer";
-import { absoluteMinutes } from "../core/furnace";
+import { barsReady } from "../core/furnace";
 import { jobDone } from "../core/machines";
 import { CASK, caskDone } from "../core/cask";
 import { CHEST_COLOURS } from "../core/chestdefs";
@@ -1594,7 +1594,7 @@ export function drawFurnace(farm: FarmScene): void {
   const x = spot.x * ts;
   const y = spot.y * ts;
   const busy = f.job !== undefined;
-  const done = busy && absoluteMinutes(farm.state) >= f.job!.doneAt;
+  const done = barsReady(farm.state) > 0;
   const g = farm.wash;
   g.fillStyle(0x3a3a42, 1).fillRect(x + 1, y + 2, ts - 2, ts - 2);
   g.fillStyle(0x23232a, 1).fillRect(x + 1, y + 2, ts - 2, 3);
