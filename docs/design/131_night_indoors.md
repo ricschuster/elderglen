@@ -82,7 +82,8 @@ winter), a rainy day.
 
 ## Built (N1, 2026-12-12)
 
-Items 1 to 3. `darknessIndoors()` and `NIGHT_MULT_INDOORS` (0.37, 0.10, 1.0) are in `clock.ts`.
+Items 1 to 3. `darknessIndoors()` and `NIGHT_MULT_INDOORS` are in `clock.ts`: first (0.37, 0.10, 1.0), since 2026-12-27
+(0.52, 0.34, 0.88), lighter and less purple (note 148; the owner approved the lighter nights).
 `drawGlow` draws the light map on interior maps (not mines, which keep `MINE_DEPTH` and the
 outdoor colour) with the indoor depth and colour. `lampsOn()` stays true indoors: lamps always
 burn and the dark map, which is hidden at depth 0, fades their pools in. Item 4 (window shafts)
