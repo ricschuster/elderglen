@@ -78,7 +78,7 @@ export class TrainerScene extends Phaser.Scene {
           run: () => {
             const problem = takeStarter(g, w.id);
             this.message.setText(
-              problem ?? `She hands you the ${w.name.toLowerCase()}.`,
+              problem ?? `You take the ${w.name.toLowerCase()}.`,
             );
             this.refresh();
           },
@@ -116,8 +116,7 @@ export class TrainerScene extends Phaser.Scene {
             text: "Buy",
             run: () => {
               this.message.setText(
-                buyRing(g, r.id) ??
-                  `She hands you the ${r.name.toLowerCase()}.`,
+                buyRing(g, r.id) ?? `You take the ${r.name.toLowerCase()}.`,
               );
               this.refresh();
             },

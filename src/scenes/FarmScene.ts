@@ -4322,7 +4322,11 @@ export class FarmScene extends Phaser.Scene {
       // The door's name tag hangs over it, so the prompt goes above that, as over a person.
       return this.isWalkThrough(exit)
         ? undefined
-        : { words: "Go in", tile, person: true };
+        : {
+            words: this.floor && exit.id === "up" ? "Climb up" : "Go in",
+            tile,
+            person: true,
+          };
     }
     if (this.inBed && this.net) return { words: "Get up", tile };
     if (this.onBedHere()) return { words: "Go to bed", tile: this.hereTile() };
