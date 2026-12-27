@@ -107,6 +107,13 @@ try {
           talkedTo: f.lastTalkedId,
         };
       }, who.id);
+      if (now.scenes.includes("heart-event")) {
+        // A story scene began on the way: try this one again after it.
+        log(`${who.id}: a scene came between`);
+        tried.delete(who.id);
+        await bot.dismissModals();
+        continue;
+      }
       finding(
         `${who.id}: tapped at ${who.from} while walking, never talked ${JSON.stringify(now)}`,
       );
