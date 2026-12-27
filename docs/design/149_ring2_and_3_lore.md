@@ -203,6 +203,23 @@ unchecked).
 4. Who wrote the warning in the guest book. An idea, not settled: Dickon Carter, who has two mules before the gap and one after.
 5. The four Keepings: their heads and their looks.
 
+## Where the talk stopped (2026-12-26)
+
+Next question: **what is centre 2, the heart of Evenglade?** Asked, not answered. Decided before (note 01): it is a regional
+project that needs expedition goods, lasts about as long as centre 1, and should differ from it in play. Options put to the
+owner:
+
+- **The wells of the road (recommended).** The Water has sailed, so the wells go untended. The player brings them back region by
+  region. The three centres would then be a hall, the wells and the lamps: food, water, light. Wells and lamps would need to
+  play differently.
+- Oriel's supper grows (a table again, which the owner did not want for ring 3).
+- The unpacking: help each Keeping until it decides to stay (can feel like persuading people).
+- One building with bundles (Stardew).
+
+After that: the open list above, in any order the owner likes.
+
+The list below was announced to the other session on 2026-12-26. Mark anything added later as new.
+
 ## Changes to pass on
 
 For the session that owns notes 09, 144 and 148 and the game text.
