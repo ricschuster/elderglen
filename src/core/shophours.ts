@@ -56,6 +56,17 @@ const DOORS: Record<string, string> = {
   "mountain:forge": "forge",
 };
 
+/** Where a shop's front door is: the map it stands on and the id of its exit there. */
+export function shopDoor(
+  shopId: string,
+): { map: string; exit: string } | undefined {
+  const [map, exit] =
+    Object.entries(DOORS)
+      .find(([, shop]) => shop === shopId)?.[0]
+      .split(":") ?? [];
+  return map && exit ? { map, exit } : undefined;
+}
+
 /** The shop whose hours a counter keeps, if any. */
 export const counterShopId = (
   mapId: string,

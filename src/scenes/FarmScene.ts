@@ -270,6 +270,7 @@ import {
   doorShutLine,
   doorLook,
   shopDoorStates,
+  shopDoor,
 } from "../core/shophours";
 import { FURN_STAND_STOCK } from "../core/furniturecorners";
 
@@ -2427,12 +2428,17 @@ export class FarmScene extends Phaser.Scene {
       return home ? ` (home: ${home})` : "";
     }
     let go: string | undefined;
-    if (goal.room && this.mapId === HALL_ART_MAP)
+    const door = goal.shop ? shopDoor(goal.shop) : undefined;
+    if (door?.map === this.mapId)
+      go = this.legsTo(`shop:${goal.shop}`, () =>
+        this.map.exits.find((e) => e.id === door.exit),
+      )[0];
+    else if (goal.room && this.mapId === HALL_ART_MAP)
       go = this.legsTo(goal.room, () => {
         const s = this.map.services.find((s) => s.id === goal.room);
         return s && { x: s.x, y: s.y + 1, w: 1, h: 1 };
       })[0];
-    else if (goal.spot && this.openAir)
+    else if ((goal.spot || goal.id === "hall") && this.openAir)
       go = this.legsTo("hall", () =>
         this.exitTo((map) => map === HALL_ART_MAP),
       )[0];

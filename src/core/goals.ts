@@ -261,6 +261,8 @@ export interface GoalView {
   inHall?: string;
   /** The id of that shelf's room, while the goal is to hand goods in there. */
   room?: string;
+  /** The shop it sends the player to. */
+  shop?: string;
   /** The good to get, whose picture stands beside the goal line: a name alone does not show what to look for. */
   item?: string;
   /** How pressing it is, higher first. */
@@ -304,6 +306,7 @@ function viewOf(g: GameState, d: GoalDef, c?: GuideControls): GoalView {
       ...(shop ? [`${shopHoursLines(shop).join(". ")}.`] : []),
     ],
     ...(d.where ? { where: d.where } : {}),
+    ...(d.shop ? { shop: d.shop } : {}),
     score: weightNow(g, d),
   };
 }
