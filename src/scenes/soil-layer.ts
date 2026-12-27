@@ -17,6 +17,9 @@ export const SOIL_SHEETS = {
   wetLip: "ground-wet-lip-spring-",
 } as const;
 
+/** Laid over the wet sheet. */
+const WET = "rgba(22, 14, 30, 0.3)";
+
 /** The grass the ground painter drew, so the soil layer can lay the same fringe over its beds. */
 export interface GrassOver {
   has: HasGround;
@@ -123,7 +126,14 @@ export class SoilLayer {
       if (!d) continue; // no soil at this spot: the painted ground shows
       const w = damp.get(k);
       this.draw(ctx, d, this.sheets.tilled, left, top);
-      if (w) this.draw(ctx, w, this.sheets.wet, left, top);
+      if (w) {
+        const wetOne = this.scratch;
+        wetOne.globalCompositeOperation = "source-over";
+        wetOne.clearRect(0, 0, ts, ts);
+        this.draw(wetOne, w, this.sheets.wet, 0, 0);
+        this.soak(wetOne);
+        ctx.drawImage(wetOne.canvas, left, top);
+      }
       const g = grass.get(k);
       if (!g) continue;
       // The lip: the soil one step down, kept only under the grass shade pieces.
@@ -134,6 +144,7 @@ export class SoilLayer {
       mk.clearRect(0, 0, ts, ts);
       this.draw(sc, d, this.sheets.tilledLip, 0, 0, pieces.tilledLip);
       if (w) this.draw(sc, w, this.sheets.wetLip, 0, 0, pieces.wetLip);
+      if (w) this.soak(sc);
       this.draw(mk, g, this.grass.shadePrefix, 0, 0, this.grass.shade);
       sc.globalCompositeOperation = "destination-in";
       sc.drawImage(mk.canvas, 0, 0);
@@ -142,6 +153,14 @@ export class SoilLayer {
       this.draw(ctx, g, this.grass.grassPrefix, left, top);
       this.grass.tones?.(ctx, left, top, ts, ts);
     }
+  }
+
+  /** Wet soil a step darker and cooler than its sheet: seven new players could not tell it from dry (note 148). */
+  private soak(ctx: CanvasRenderingContext2D): void {
+    ctx.globalCompositeOperation = "source-atop";
+    ctx.fillStyle = WET;
+    ctx.fillRect(0, 0, this.ts, this.ts);
+    ctx.globalCompositeOperation = "source-over";
   }
 
   private draw(

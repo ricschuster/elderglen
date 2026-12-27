@@ -122,6 +122,7 @@ import { nicheLine } from "../core/maze";
 
 import { festivalHolds } from "../core/festivalroutes";
 import { marketHolds, stallOf } from "../core/nightmarket";
+import { drawGlints } from "./forage-glint";
 import { holdsOf, setFlag } from "../core/worldflags";
 import { exitHome, homeLegs, wayField, type WayField } from "../core/homeway";
 import { gateShutLine, parseGate } from "../core/gates";
@@ -787,6 +788,7 @@ export class FarmScene extends Phaser.Scene {
   playerShadow?: FollowShadow;
   /** The swing flash, drawn in the world. */
   swingFx!: Phaser.GameObjects.Graphics;
+  private glints!: Phaser.GameObjects.Graphics;
   toolSwing!: ToolSwing;
   /** The squares on beds waiting for the tool (`farm-tap.ts`). */
   workMarks!: Phaser.GameObjects.Graphics;
@@ -1219,6 +1221,8 @@ export class FarmScene extends Phaser.Scene {
     }
     this.swingFx = this.add.graphics().setDepth(900);
     world.push(this.swingFx);
+    this.glints = this.add.graphics().setDepth(900);
+    world.push(this.glints);
     this.litBombs = [];
     this.bombFx = this.add.graphics().setDepth(901);
     world.push(this.bombFx);
@@ -1806,6 +1810,14 @@ export class FarmScene extends Phaser.Scene {
     } else guestCombatView(this);
 
     nextWork(this);
+    if (this.outdoorWorld)
+      drawGlints(
+        this.glints,
+        this.state.forage.each(),
+        this.cameras.main.worldView,
+        ts,
+        this.time.now,
+      );
     const mark = this.tapMark;
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
     const front = this.tapMark ?? this.aimTile();
@@ -2316,6 +2328,7 @@ export class FarmScene extends Phaser.Scene {
   /** Until the goals are looked at again, and the words of the current one (note 148). */
   private goalWait = 0;
   private goalWords = "";
+  private goalItem: string | undefined;
   private goalLineOn = true;
 
   /** Twice a second: tick off the goals that are met, and find the next one for the goal line. */
@@ -2328,6 +2341,7 @@ export class FarmScene extends Phaser.Scene {
       const met = tickGoals(this.state);
       if (this.goalLineOn) for (const d of met) this.hud.goalMet(d.title);
       const goal = currentGoal(this.state);
+      this.goalItem = goal?.item;
       const way = goal?.id === "sleep" && this.wayHome()[0];
       this.goalWords = `${goal?.line ?? ""}${way ? ` (home: ${way})` : ""}`;
     }
@@ -2342,6 +2356,7 @@ export class FarmScene extends Phaser.Scene {
       this.goalWords,
       this.goalLineOn && !busy && !isFestivalMap(this.mapId),
       delta,
+      this.goalItem,
     );
   }
 

@@ -362,6 +362,19 @@ shop and hall on day 1, first good handed in on day 2. "Home: south" and "home: 
 
 Check: `scripts/playtest/watering.mjs`.
 
+**Player 16** (touch only, 145 commands, days 1 to 4, on f5edc5ca): frustration 2 of 5, would play on, planted 5 commands after control,
+shop and hall on day 1. Three things cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Half a day looking for a daffodil among flowers that are only scenery | 3 | The goal asks for a wild good that lies out today, sends the player where it lies and shows its picture; what can be picked glints now and then (`forage-glint.ts`) |
+| A finger drawn from a wet plant, or from beside the row, led the farmer off to the house | 3 | It works the row wherever it begins, and the farmer waits for it to lift |
+| Beds it thought it had watered lagged behind; wet and dry soil look alike (every touch player said so) | 3 | Wet soil is a clear step darker and cooler (`soil-layer.ts`) |
+| People walking past caught the taps on the store's door; "the smithy" is not known; lost off the forest path until the Map's "Home:" | 2 | Open; the Map did its work |
+| Tags cut off by the buttons; the gilded letter; no portrait for Dilly; "Will you keep them?" has no yes or no | 1 | Open |
+
+Check: `scripts/playtest/watering.mjs`, `tests/forage-goal.test.ts`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight

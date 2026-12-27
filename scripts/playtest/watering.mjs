@@ -119,6 +119,53 @@ try {
   const drawn = await wet(rows[1]);
   check("a drawn finger waters the row", !drawn.includes(0), drawn.join(""));
 
+  // A finger that begins on a bed that is wet already does the rest of the row, and the farmer stays by it.
+  await p.evaluate((ts) => {
+    const g = window.__game.registry.get("state");
+    for (const { x, y } of ts.slice(1))
+      g.farm.plotAt(x, y).wateredToday = false;
+  }, rows[1]);
+  const from = await screen(rows[1][0]);
+  const to = await screen(rows[1][4]);
+  await finger("touchStart", from);
+  for (let i = 1; i <= 12; i++)
+    await finger("touchMove", {
+      x: from.x + ((to.x - from.x) * i) / 12,
+      y: from.y,
+    });
+  await finger("touchEnd");
+  await settled();
+  const again = await wet(rows[1]);
+  check("drawn from a wet plant too", !again.includes(0), again.join(""));
+
+  // One wild flower beside the beds: it glints, and the goal line shows the picture of what it asks for.
+  await p.evaluate(
+    ({ row, x, y }) => {
+      const g = window.__game.registry.get("state");
+      const s = window.__game.scene.getScene("farm");
+      for (const t of row.slice(2))
+        g.farm.plotAt(t.x, t.y).wateredToday = false;
+      g.goals.beginner = false;
+      g.forage.load([
+        { x, y, id: "daffodil" },
+        { x: x + 2, y, id: "dandelion" },
+      ]);
+      s.render();
+    },
+    { row: rows[1], x: rows[1][0].x, y: rows[1][0].y + 1 },
+  );
+  for (let i = 0; i < 4; i++) {
+    await sleepMs(600);
+    await p.screenshot({ path: `${OUT}/shots/watering-look${i}.png` });
+  }
+  const shown = await p.evaluate(
+    () => window.__game.scene.getScene("farm").goalItem,
+  );
+  check("the goal has a picture", !!shown, shown);
+  await p.evaluate(() => {
+    window.__game.registry.get("state").goals.beginner = true;
+  });
+
   // A tap on open ground in the middle of it leaves the rest alone.
   await p.evaluate((ts) => {
     const g = window.__game.registry.get("state");

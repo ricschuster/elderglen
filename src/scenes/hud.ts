@@ -582,8 +582,8 @@ export class Hud {
   }
 
   /** The goal line (note 148): the current goal's words, and whether this is a moment to show them. */
-  showGoal(words: string, shown: boolean, delta: number): void {
-    this.goal.tick(words, shown && !this.covered, delta);
+  showGoal(words: string, shown: boolean, delta: number, item?: string): void {
+    this.goal.tick(words, shown && !this.covered, delta, item);
   }
 
   /** A goal was met: tick it, with the news' chime. */

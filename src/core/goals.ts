@@ -257,6 +257,8 @@ export interface GoalView {
   spot?: string;
   /** The hall bundle it is made from. */
   bundle?: string;
+  /** The good to get, whose picture stands beside the goal line: a name alone does not show what to look for. */
+  item?: string;
   /** How pressing it is, higher first. */
   score: number;
   /** A chance that ends soon, in words. */
@@ -385,6 +387,8 @@ interface HallPlan {
   where: string;
   score: number;
   warning?: string;
+  /** The good it is about, whose picture stands beside the words. */
+  item?: string;
   /** True when it is done in the hall itself. */
   atHall?: true;
 }
@@ -414,7 +418,11 @@ function planOf(
   }
   const now = missing
     .filter((m) => m.prospect.state === "now")
-    .sort((a, b) => dayOrLate(a) - dayOrLate(b));
+    .sort(
+      (a, b) =>
+        dayOrLate(a) - dayOrLate(b) ||
+        Number(!!b.prospect.outToday) - Number(!!a.prospect.outToday),
+    );
   // Goods that can still be had once the first chance is gone, this year.
   const yearEnd = today + 4 * DAYS_PER_SEASON - 1;
   const first = now[0];
@@ -438,6 +446,7 @@ function planOf(
     return {
       todo: `${todo}${by}`,
       where: place,
+      item: first.slot.id,
       score: pressing ? 900 - left : 500 + 60 * share + Math.max(0, 40 - left),
       ...(pressing
         ? {
@@ -545,6 +554,7 @@ export function hallGoals(g: GameState): GoalView[] {
         ...(plan.atHall ? { spot: HALL_SPOT } : {}),
         bundle: b.id,
         score: plan.score,
+        ...(plan.item ? { item: plan.item } : {}),
         ...(plan.warning ? { warning: plan.warning } : {}),
       };
     })

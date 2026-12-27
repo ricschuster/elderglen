@@ -187,7 +187,7 @@ function wayOutNear(farm: FarmScene, tile: Vec): Vec | undefined {
 }
 
 /** The can on a plant that is wet already only walks there, which reads as a miss: say why. */
-function sayWatered(farm: FarmScene, p: Phaser.Input.Pointer): void {
+function sayWatered(farm: FarmScene, p: ScreenSpot): void {
   const held = heldAt(farm.state, farm.selected);
   if (held.kind !== "tool" || held.tool !== "can" || !farm.growsHere) return;
   const t = tileAtPointer(farm, p);
@@ -345,7 +345,7 @@ export function initTapInput(farm: FarmScene): void {
     !farm.hud.onPrompt(p.x, p.y) &&
     !farm.leaving &&
     !farm.marching;
-  const aimAtTap = (p: ScreenSpot, fresh: boolean): void => {
+  const aimAtTap = (p: ScreenSpot, fresh: boolean, drawn = false): void => {
     if (fresh) drawing = false;
     // With a sling held on a mine floor a tap shoots at the spot, no walking.
     if (fresh && farm.floorState && farm.slingHeld()) {
@@ -408,7 +408,16 @@ export function initTapInput(farm: FarmScene): void {
         // One bed after the other, in the order they were touched (`nextWork`): a new one no longer drops the one being
         // walked to. A finger drawn on over the pond is not asking for water.
         if (fresh || !farm.map.isWater(tap.x, tap.y)) lineUp(farm, tap);
-        if (!fresh) learn(farm.state, "row");
+        if (!fresh) {
+          learn(farm.state, "row");
+          // It came from open ground, where it was still a walk.
+          if (!drawing && !farm.tapActUses) {
+            farm.tapPath = [];
+            farm.tapAct = undefined;
+            farm.tapMark = undefined;
+          }
+          drawing = true;
+        }
         return;
       }
       // A drag uses each new tile beside the farmer at once.
@@ -437,7 +446,11 @@ export function initTapInput(farm: FarmScene): void {
       startRoute(farm, plan, tap, false);
       return;
     }
+    const bed = bedWork(held) && farm.store.soil.plotAt(tap.x, tap.y);
+    // A finger that begins on a bed, wet or dry, or comes to one, works beds: it does not lead the farmer off.
+    if (!fresh && bed) drawing = true;
     if (!fresh && drawing) return;
+    if (fresh && drawn && bed) return void (drawing = true);
     if (fresh) {
       // A second tap on a bed that is done already is a slip, not a wish to leave the rest.
       const done = fit === "walk" && farm.store.soil.plotAt(tap.x, tap.y);
@@ -490,24 +503,25 @@ export function initTapInput(farm: FarmScene): void {
   ): void => {
     if (!mine(p, over)) return;
     farm.tapDown = true;
-    if (heldAt(farm.state, farm.selected).kind === "tool") sayWatered(farm, p);
     const t = tileAtPointer(farm, p);
     if (p.wasTouch && worldTip(farm.state, farm.map, farm.mapId, t.x, t.y)) {
       // Wait: a held finger shows the tile's tip, a quick tap acts on it.
       pending = { at: farm.time.now, x: p.x, y: p.y };
       return;
     }
+    if (heldAt(farm.state, farm.selected).kind === "tool") sayWatered(farm, p);
     // A finger that wobbles on the same tile is not a drag.
     last = `${t.x},${t.y}`;
     aimAtTap(p, true);
     drawnTo = { x: p.x, y: p.y };
   };
-  const settle = (act: boolean): void => {
+  const settle = (act: boolean, drawn = false): void => {
     const w = pending;
     pending = undefined;
     // Where the finger came down, not where a quick one has got to by now.
     if (w && act) {
-      aimAtTap(w, true);
+      if (!drawn) sayWatered(farm, w);
+      aimAtTap(w, true, drawn);
       drawnTo = { x: w.x, y: w.y };
     }
   };
@@ -517,7 +531,7 @@ export function initTapInput(farm: FarmScene): void {
   const onMove = (p: Phaser.Input.Pointer): void => {
     if (pending) {
       // A drag off the tile is a move, not a press.
-      if (Math.hypot(p.x - pending.x, p.y - pending.y) > 12) settle(true);
+      if (Math.hypot(p.x - pending.x, p.y - pending.y) > 12) settle(true, true);
       else return;
     }
     if (!farm.tapDown || !p.isDown || farm.hud.covers(p.x, p.y)) return;

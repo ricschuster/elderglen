@@ -16,7 +16,9 @@ import { known, recipeById, type Recipe, type RecipeSource } from "./crafting";
 import { cropById, type CropDef } from "./crops";
 import { dishById, type Dish } from "./dishes";
 import { RODS, fishById, type FishDef, type Time, type Water } from "./fishing";
-import { forageById, type ForageDef } from "./forage";
+import { forageById, type ForageDef, type ForageField } from "./forage";
+import { homeWorld } from "./areas";
+import { areaOf } from "./valleymap";
 import { FORAGE_AREAS } from "./forageareas";
 import { MATURE_DAYS, fruitTreeById, type FruitTreeDef } from "./fruittrees";
 import { furnitureById } from "./furniture";
@@ -185,6 +187,26 @@ function foragePlaces(f: ForageDef): { words: string[]; area: string } {
   return out;
 }
 
+/** Where a wild good lies today, the farm first: nobody is sent to look for a flower that is not there (note 148). */
+function lyingOut(
+  g: GameState,
+  id: string,
+): { place: string; outToday: true } | undefined {
+  const here = (field: ForageField, map: string): string | undefined => {
+    for (const s of field.each())
+      if (s.id === id) return areaOf(map, s.x) ?? map;
+    return undefined;
+  };
+  const home = here(homeWorld(g).forage, "farm");
+  if (home) return { place: home, outToday: true };
+  for (const [map, w] of Object.entries(g.areas)) {
+    if (!AREA_WORDS[map] && map !== "delta") continue;
+    const place = here(w.forage, map);
+    if (place) return { place, outToday: true };
+  }
+  return undefined;
+}
+
 function forageText(f: ForageDef): string {
   const { words } = foragePlaces(f);
   const when =
@@ -193,7 +215,7 @@ function forageText(f: ForageDef): string {
       : `in ${seasonWords(f.seasons)}`;
   return f.rare
     ? `It is a rare find ${when}. Look ${listWords(words)}, and keep looking.`
-    : `It grows wild ${when}. Look ${listWords(words, "or")}.`;
+    : `It grows wild ${when}. Look ${listWords(words, "or")}: what you can pick glints.`;
 }
 
 const WATER_WORDS: Partial<Record<Water, string>> = {
@@ -419,6 +441,8 @@ export interface Prospect {
   until?: number;
   /** For `wait`: the first day of the season it comes in. */
   from?: number;
+  /** A wild good that lies out today, at `place`. */
+  outToday?: true;
 }
 
 const seasonStart = (day: number): number =>
@@ -543,6 +567,7 @@ export function prospect(g: GameState, id: string, n = 1): Prospect {
       todo: `${forage.rare ? "look out for" : "find"} ${what}`,
       place: foragePlaces(forage).area,
       ...when,
+      ...lyingOut(g, id),
     };
   }
   const fish = fishById(id);
