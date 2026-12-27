@@ -286,7 +286,6 @@
       },
       "Trees and branches on your farm give the wood. Keep things for the hall in it."
     ],
-    "where": "farm",
     "start": [
       ["day", 3],
       ["held", "wood"]

@@ -163,3 +163,44 @@ export function nearestReach(g: Grid, from: Vec, tap: Vec): Vec | undefined {
   }
   return best === from ? undefined : best;
 }
+
+/**
+ * Where to stand to fish the water that was tapped (note 148), and the water beside that spot: the nearest bank to the
+ * tap that can be walked to, the walker's own tile among them. The tile nearest to a tap far out is not always a bank:
+ * the shore runs aslant, and a player beside the river heard "No way there from here".
+ */
+export function nearestBank(
+  g: Grid,
+  from: Vec,
+  tap: Vec,
+  isWater: (x: number, y: number) => boolean,
+): { at: Vec; water: Vec } | undefined {
+  const off = (v: Vec) => Math.hypot(v.x - tap.x, v.y - tap.y);
+  const steps = new Map<number, number>([[key(g, from), 0]]);
+  const queue: Vec[] = [from];
+  let best: { at: Vec; water: Vec } | undefined;
+  let score = Infinity;
+  for (let i = 0; i < queue.length; i++) {
+    const at = queue[i]!;
+    const n = steps.get(key(g, at))!;
+    if (n * STEP_COST >= score) break;
+    const beside = DIRS.map((d) => ({ x: at.x + d.x, y: at.y + d.y }));
+    if (off(at) + n * STEP_COST < score) {
+      const water = beside
+        .filter((v) => isWater(v.x, v.y))
+        .sort((a, b) => off(a) - off(b))[0];
+      if (water) {
+        score = off(at) + n * STEP_COST;
+        best = { at, water };
+      }
+    }
+    for (const next of beside) {
+      if (!inside(g, next.x, next.y) || g.blocked(next.x, next.y)) continue;
+      const k = key(g, next);
+      if (steps.has(k)) continue;
+      steps.set(k, n + 1);
+      queue.push(next);
+    }
+  }
+  return best;
+}

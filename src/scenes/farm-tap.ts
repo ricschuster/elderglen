@@ -12,7 +12,13 @@ import { MIXED_SEED } from "../core/weeds";
 import { facingFrom, tileOf, type Vec } from "../core/movement";
 import { isLongPress } from "../core/tipanchor";
 import { tapIsAction } from "../core/controlschemes";
-import { nearestReach, planTap, planUse, type TapPlan } from "../core/pathing";
+import {
+  nearestBank,
+  nearestReach,
+  planTap,
+  planUse,
+  type TapPlan,
+} from "../core/pathing";
 import { rodById } from "../core/fishing";
 import { isWalkThrough } from "../core/doorstep";
 import { tapPick, tapUse } from "../core/tapuse";
@@ -506,27 +512,31 @@ export function initTapInput(farm: FarmScene): void {
     }
     if (!plan && fresh) {
       // No way there: go as near as one can, and with the rod to the water's edge (note 148).
-      const near = nearestReach(
-        {
-          width: farm.map.width,
-          height: farm.map.height,
-          blocked: (x, y) => farm.walkBlocked(x, y),
-        },
-        here,
-        tap,
-      );
-      const edge = near ?? here;
-      const water =
-        farm.map.isWater(tap.x, tap.y) &&
-        held.kind === "item" &&
-        rodById(held.id)
-          ? [
-              { x: edge.x + Math.sign(tap.x - edge.x), y: edge.y },
-              { x: edge.x, y: edge.y + Math.sign(tap.y - edge.y) },
-            ].find((t) => farm.map.isWater(t.x, t.y))
+      const grid = {
+        width: farm.map.width,
+        height: farm.map.height,
+        blocked: (x: number, y: number) => farm.walkBlocked(x, y),
+      };
+      const isWater = (x: number, y: number) => farm.map.isWater(x, y);
+      const bank =
+        isWater(tap.x, tap.y) && held.kind === "item" && rodById(held.id)
+          ? nearestBank(grid, here, tap, isWater)
           : undefined;
-      plan = (water && planAt(farm, water)) ?? (near && planAt(farm, near));
-      if (plan) return void startRoute(farm, plan, water ?? near!, !water);
+      if (bank && bank.at.x === here.x && bank.at.y === here.y) {
+        // On the bank already: turn to the water and cast.
+        cancelTap(farm);
+        farm.keyAim();
+        farm.facing = facingFrom(
+          { x: bank.water.x - here.x, y: bank.water.y - here.y },
+          farm.facing,
+        );
+        farm.tapMark = { ...tap, bad: false, until: farm.time.now + 300 };
+        farm.use();
+        return;
+      }
+      const near = bank ? bank.water : nearestReach(grid, here, tap);
+      plan = near && planAt(farm, near);
+      if (plan) return void startRoute(farm, plan, near!, !bank);
     }
     if (!plan) {
       cancelTap(farm);
