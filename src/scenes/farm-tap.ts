@@ -96,6 +96,13 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
     meantId = person.id;
     return { x: person.x, y: person.y };
   }
+  // A hall shelf is on the wall, but its scroll hangs down over the floor tile in front of it.
+  if (
+    counter(tile.x, tile.y - 1)?.kind === "hall" &&
+    !counter(tile.x, tile.y) &&
+    !farm.walkBlocked(tile.x, tile.y)
+  )
+    return { x: tile.x, y: tile.y - 1 };
   // The coop and the barn are not in the map's own walls, but their doors stand as tall as any.
   const wall =
     coopBlocks(farm.state, farm.mapId, tile.x, tile.y) ||
@@ -398,6 +405,18 @@ export function initTapInput(farm: FarmScene): void {
     const exit = !!farm.map.exitAt(tap.x, tap.y);
     // A tapper goes on a tree, whose tile is blocked (note 92).
     const tapper = held.kind === "item" && isTapperItem(held.id);
+    // The prompt says "Tap", and the farmer stands in front of what it names: a tap on them does it (note 148).
+    if (
+      fresh &&
+      dx === 0 &&
+      dy === 0 &&
+      fit !== "use" &&
+      !hand &&
+      farm.actionPrompt()
+    ) {
+      cancelTap(farm);
+      return farm.action();
+    }
     if (
       fit === "use" &&
       (tapper ||
