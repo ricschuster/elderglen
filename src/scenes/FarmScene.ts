@@ -2291,7 +2291,16 @@ export class FarmScene extends Phaser.Scene {
       this.playPiece(piece);
       return true;
     }
+    const stranger = !this.state.friendship.met(who.id);
     const r = meet(this.state, who.id, heldItem);
+    // The goal sends a newcomer to Maren for a weapon: once she has said who she is, she shows them (player m9).
+    if (stranger && asksForWeapon(this.state, this.mapId, who.id))
+      this.events.once("resume", () =>
+        this.time.delayedCall(0, () => {
+          if (asksForWeapon(this.state, this.mapId, who.id))
+            this.open("trainer");
+        }),
+      );
     // A guest's talk or gift counts on the host too, against their own friendship (note 53).
     if (this.net instanceof GuestSession)
       this.net.sendIntent({
@@ -2546,7 +2555,18 @@ export class FarmScene extends Phaser.Scene {
     const go =
       field && nextStretch(field, tileOf(this.pos, PLAYER, this.map.tileSize));
     if (!go) return "";
-    return leaves && !go.includes(",") ? `${go}, then onward` : go;
+    return leaves && !go.includes(",") ? `${go}, then along the road` : go;
+  }
+
+  /** "the mountain": the place the way to another one leads by, or empty where it leads straight there. */
+  viaArea(id: string): string {
+    const area = VALLEY_AREAS.find((a) => a.id === id);
+    if (!area || area.within === this.mapId) return "";
+    const to = area.within ? [area.within] : area.maps;
+    const next = this.exitTo((map) => to.includes(map))?.map;
+    if (!next || to.includes(next)) return "";
+    const by = VALLEY_AREAS.find((a) => a.maps.includes(next));
+    return by && by.id !== id ? by.name.replace(/^The /, "the ") : "";
   }
 
   private areaField(id: string): WayField | undefined {
@@ -3384,6 +3404,12 @@ export class FarmScene extends Phaser.Scene {
     this.registry.set(SELECTED_KEY, index);
     this.message = "";
     this.render();
+  }
+
+  /** Take a thing in the pack in hand, wherever it sits. */
+  holdItem(id: string): void {
+    const at = this.state.inventory.save().findIndex((s) => s?.id === id);
+    if (at >= 0) this.select(at);
   }
 
   /** The worn hat, as a placeholder block on top of the player sprite. */
@@ -5231,10 +5257,12 @@ export class FarmScene extends Phaser.Scene {
         x: (s.x + 0.5) * ts,
         // The party arrives just above the signpost home, so its tag hangs below it (note 147 R6).
         // The way down in the mine hangs a tile higher, clear of the name of whoever trains beside it (note 148).
+        // So does the furnace's, clear of its top and the mark over it when a bar is done.
         y:
           s.kind === "festival-leave"
             ? (s.y + 1) * ts + LOW_TAG
-            : (s.kind === "stairs" ? s.y - 1 : s.y) * ts,
+            : (s.kind === "stairs" || s.kind === "furnace" ? s.y - 1 : s.y) *
+              ts,
         text,
         rect,
         exit: isWayService(s.kind),

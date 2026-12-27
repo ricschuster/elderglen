@@ -104,6 +104,8 @@ const PLAIN_RIG: Effects = {
 
 type Phase = "aim" | "wait" | "hook" | "fight" | "result";
 
+/** A press that opened the panel and let go before this much charge was a tap, not a cast. */
+const TAP_CHARGE = 0.25;
 /** Seconds the charge takes to reach full power. */
 const CHARGE_SECONDS = 1.2;
 /** The wait for a bite, in seconds, before bait and lures shorten it. */
@@ -141,6 +143,8 @@ export class FishingScene extends Phaser.Scene {
   private held = false;
   private late = 0;
   private charge = 0;
+  /** The press began on the farm, before the panel was there: a short one is only the tap that opened it. */
+  private carried = false;
   private timer = 0;
   private pending: Bite = { kind: "none" };
   private distance = 0;
@@ -173,6 +177,7 @@ export class FishingScene extends Phaser.Scene {
     this.assist = loadDeviceSettings().fishingAssist;
     this.phase = "aim";
     this.held = false;
+    this.carried = false;
     this.late = 0;
     this.charge = 0;
     this.fight = undefined;
@@ -181,7 +186,9 @@ export class FishingScene extends Phaser.Scene {
     const x = this.left + 40;
     const back = panel(this, this.left, 0, SIDE.w, MENU_H).setInteractive();
     this.add.text(x, 44, "Fishing", TEXT.title);
-    button(this, this.left + 252, 448, 108, 44, "Close", () => this.close());
+    button(this, this.left + 226, 448, 134, 44, "Stop fishing", () =>
+      this.close(),
+    );
     this.input.keyboard?.on("keydown-ESC", () => this.close());
     this.meter = this.add.graphics();
     this.text = this.add.text(x, 84, "", {
@@ -226,6 +233,10 @@ export class FishingScene extends Phaser.Scene {
     kb?.on("keydown-L", () => this.addLure());
     kb?.on("keydown-X", () => this.dropLure());
     this.showAim();
+    // The finger that opened the panel may still be down on the water: it charges the cast. Held there it did nothing,
+    // and the player shut the panel to try again, for ever (note 148, player m8).
+    if (!this.cfg.guest && this.assist === 0 && this.input.activePointer.isDown)
+      this.held = this.carried = true;
     if (this.cfg.guest) this.startRemote(this.cfg.guest);
   }
 
@@ -280,6 +291,12 @@ export class FishingScene extends Phaser.Scene {
   private release(): void {
     if (!this.held) return;
     this.held = false;
+    const tap = this.carried && this.charge < TAP_CHARGE;
+    this.carried = false;
+    if (tap) {
+      this.charge = 0;
+      return this.draw();
+    }
     if (this.phase === "aim" && this.assist === 0 && this.charge > 0)
       this.cast();
   }
@@ -300,7 +317,7 @@ export class FishingScene extends Phaser.Scene {
     this.text.setText(
       this.assist > 0
         ? "Press to cast."
-        : `${this.touch ? "Hold a finger down" : "Hold Space"} to charge the cast, let go to throw. The ring shows where it lands. Far out the fish are bigger.`,
+        : `${this.touch ? "Hold a finger on the water" : "Hold Space"} to charge the cast, let go to throw. The ring shows where it lands. Far out the fish are bigger.`,
     );
     this.info.setText(
       first
@@ -313,6 +330,10 @@ export class FishingScene extends Phaser.Scene {
 
   private get touch(): boolean {
     return loadDeviceSettings().profile === "touch";
+  }
+
+  private get barWords(): string {
+    return `${this.touch ? "Hold a finger down" : "Hold Space"} to raise it, let go to let it sink.`;
   }
 
   private get castAgain(): string {
@@ -593,8 +614,8 @@ export class FishingScene extends Phaser.Scene {
     );
     this.text.setText(
       this.chestPrize
-        ? "Keep the bar on the fish! A chest may show in the bar: fetch it too."
-        : "Keep the bar on the fish!",
+        ? `Keep the bar on the fish! ${this.barWords} A chest may show in the bar: fetch it too.`
+        : `Keep the bar on the fish! ${this.barWords}`,
     );
   }
 
@@ -755,7 +776,7 @@ export class FishingScene extends Phaser.Scene {
   private draw(): void {
     const m = this.meter;
     m.clear();
-    if (this.phase === "aim" && this.assist === 0) {
+    if (this.phase === "aim" && this.charge > 0) {
       const { x, y, w, h } = this.track;
       m.fillStyle(COLOR.ink, 0.35).fillRect(x, y, w, h);
       const up = h * this.charge;

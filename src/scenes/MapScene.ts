@@ -268,7 +268,12 @@ export class MapScene extends Phaser.Scene {
     const farm = this.scene.get("farm") as FarmScene;
     if (id === this.here || this.sights[id] !== "open") return "";
     const go = farm.wayToArea(id);
-    return go ? `From here: ${go}.` : "";
+    if (!go) return "";
+    // The mines are drawn north-east, and the way there begins north-west: say what it leads by (player m9).
+    const via = farm.viaArea(id);
+    return via
+      ? `The way leads by ${via}. First go ${go}.`
+      : `From here: ${go}.`;
   }
 
   /** Whether the farm can lead the farmer there: somewhere else, open, and not in a guest's game. */

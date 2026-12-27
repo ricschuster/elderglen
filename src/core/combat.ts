@@ -380,7 +380,7 @@ export const unarmed = (g: GameState): boolean =>
 
 /**
  * True when talking to the trainer should show the free weapons: they have met, and none was taken yet. The goal says
- * "Ask Maren for a weapon", so asking has to do it, not only the rack on the wall (note 148).
+ * "Get a weapon from Maren", so asking has to do it, not only the rack on the wall (note 148).
  */
 export const asksForWeapon = (
   g: GameState,

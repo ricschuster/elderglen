@@ -22,6 +22,7 @@ import {
   type TapPlan,
 } from "../core/pathing";
 import { rodById } from "../core/fishing";
+import { isWeapon } from "../core/combat";
 import { isFarmMap } from "../core/farmtypes";
 import { isWalkThrough } from "../core/doorstep";
 import { tapPick, tapUse } from "../core/tapuse";
@@ -29,6 +30,7 @@ import { isTapperItem } from "../core/tapper";
 import { swapsOnTap } from "../core/chests";
 import { DEV_SPEED, PLAYER, SPEED } from "./farm-consts";
 import { creatureTileTest } from "./farm-creatures";
+import { fightState } from "./farm-combat";
 import { petAtTile } from "./farm-pet";
 import {
   animalAction,
@@ -443,6 +445,30 @@ export function cancelTap(farm: FarmScene): void {
   farm.tapStuckMs = 0;
 }
 
+/** Half the size, in world pixels, of the spot round a creature that a finger means it by. */
+const CREATURE_TAP = 14;
+
+/**
+ * A tap on a creature takes the weapon in hand, as one on a rock takes the pickaxe: a tap on a stone had put it away
+ * unseen, and the hoe met the next Gloop (note 148, player m9).
+ */
+function drawWeapon(farm: FarmScene, p: ScreenSpot): void {
+  const foes = fightState(farm)?.creatures;
+  if (!foes?.length || farm.state.combat.noCreatures) return;
+  const held = heldAt(farm.state, farm.selected);
+  if (held.kind === "item" && isWeapon(held.id)) return;
+  const w = farm.cameras.main.getWorldPoint(p.x, p.y);
+  const meant = foes.some(
+    (c) =>
+      Math.abs(c.x - w.x) <= CREATURE_TAP &&
+      Math.abs(c.y - CREATURE_TAP / 2 - w.y) <= CREATURE_TAP,
+  );
+  const at = farm.state.inventory
+    .save()
+    .findIndex((s) => s !== null && isWeapon(s.id));
+  if (meant && at >= 0) farm.select(at);
+}
+
 /**
  * Tap-to-move (note 27): tap a spot and the farmer walks there by the
  * shortest route; tap an object and the farmer walks beside it and acts,
@@ -463,6 +489,7 @@ export function initTapInput(farm: FarmScene): void {
     !farm.marching;
   const aimAtTap = (p: ScreenSpot, fresh: boolean, drawn = false): void => {
     if (fresh) drawing = false;
+    if (fresh) drawWeapon(farm, p);
     // With a sling held on a mine floor a tap shoots at the spot, no walking.
     if (fresh && farm.floorState && farm.slingHeld()) {
       const w = farm.cameras.main.getWorldPoint(p.x, p.y);

@@ -109,6 +109,19 @@ describe("meet", () => {
     expect(r.consumed).toBeUndefined();
   });
 
+  it("says how full the next heart is after a gift that pleased", () => {
+    const g = newGame();
+    meet(g, "tilda", undefined);
+    g.inventory.add("copper-bar");
+    const r = meet(g, "tilda", "copper-bar");
+    expect(r.consumed).toBe("copper-bar");
+    const next = g.friendship.nextHeart("tilda")!;
+    expect(next).toBeGreaterThan(0);
+    expect(r.notes[0]).toContain(`The next heart is ${next}% full.`);
+    g.friendship.load({ tilda: { points: 99 * HEART, met: true } });
+    expect(g.friendship.nextHeart("tilda")).toBeUndefined();
+  });
+
   it("mentions a birthday", () => {
     const g = newGame();
     g.day.clock.day = 2 * 28 + 4; // fall 4, Tilda

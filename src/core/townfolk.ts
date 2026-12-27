@@ -385,7 +385,13 @@ export function meet(
         talkMoment(id, r.taste) + (jealous ? ` ${jealous}` : ""),
       );
       // Their thanks alone did not say whether it was a good gift (note 148, player m4).
-      const how = GIFT_NOTE[r.taste];
+      // Nor was a sliver of a heart seen to grow (player m8), so it says how far the next one is.
+      const next = f.nextHeart(id);
+      const far =
+        r.taste === "dislike" || r.taste === "hate" || next === undefined
+          ? ""
+          : ` The next heart is ${next}% full.`;
+      const how = GIFT_NOTE[r.taste] + far;
       return {
         ...said,
         notes: [`${shownName(v)} ${how}`, ...said.notes],

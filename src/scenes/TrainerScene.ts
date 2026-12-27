@@ -12,14 +12,14 @@ import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
 import { frame, Menu, type Row } from "./panel";
 import { STATE_KEY } from "./state";
+import type { FarmScene } from "./FarmScene";
 import { TEXT, INK } from "./ui-kit";
 
 /** What each family feels like, in the trainer's placeholder words (note 22). */
 const FAMILY_TALK = {
   blade: "A quick short arc. Good for everything.",
   club: "Slow and wide. It hits several at once.",
-  sling:
-    "A soft shot with pebbles. Face them and let fly, or aim with the pointer.",
+  sling: "Pebbles, soft and from afar.",
 } as const;
 
 /**
@@ -77,8 +77,10 @@ export class TrainerScene extends Phaser.Scene {
           text: "Take",
           run: () => {
             const problem = takeStarter(g, w.id);
+            // It went to the second row unseen, with the hoe still in hand (note 148, player m9).
+            if (!problem) (this.scene.get("farm") as FarmScene).holdItem(w.id);
             this.message.setText(
-              problem ?? `You take the ${w.name.toLowerCase()}.`,
+              problem ?? `You hold the ${w.name.toLowerCase()} in your hand.`,
             );
             this.refresh();
           },

@@ -199,7 +199,7 @@
     "id": "weapon",
     "chain": "mines",
     "weight": 624,
-    "title": "Ask Maren for a weapon",
+    "title": "Get a weapon from Maren",
     "how": [
       "Maren trains people in the hall at the top of the mines. She gives you a first weapon for nothing.",
       "If she is out, help yourself from the weapon rack on the wall."

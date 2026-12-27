@@ -296,6 +296,13 @@ export class Friendship {
     return Math.floor(this.points(id) / HEART);
   }
 
+  /** How full the next heart is, in whole percent; undefined at the cap, where no more can come. */
+  nextHeart(id: string): number | undefined {
+    const points = this.points(id);
+    if (points >= this.capHearts(id) * HEART) return undefined;
+    return Math.floor(((points % HEART) / HEART) * 100);
+  }
+
   met(id: string): boolean {
     return this.rows.get(id)?.met ?? false;
   }

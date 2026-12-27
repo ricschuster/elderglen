@@ -229,6 +229,7 @@ export class Hud {
       scene,
       this.touch ? GOAL_W_TOUCH : PANEL_W,
       onGoal,
+      this.touch,
     );
     this.objects.push(...this.goal.objects);
     this.tooltip = new Tooltip(scene);

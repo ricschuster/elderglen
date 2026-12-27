@@ -8,7 +8,7 @@ import {
   nextBarIn,
 } from "../core/furnace";
 import { itemById } from "../core/items";
-import { BARS, COAL, coalFor, orePerBatch, QUARTZ } from "../core/ore";
+import { BARS, COAL, coalFor, orePerBatch } from "../core/ore";
 import { reasonText } from "../core/tools";
 import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
@@ -30,6 +30,13 @@ function barWords(id: string, n: number): string {
     ? withArticle(name)
     : `${n} ${name}${name.endsWith("s") ? "" : "s"}`;
 }
+
+/** "copper ore", "quartz crystal": the ore by its own name. */
+const oreName = (id: string): string =>
+  (itemById(id)?.name ?? id).toLowerCase();
+
+/** Bars in the furnace, done or not. */
+const barsWaiting = (g: GameState): number => g.furnace.job?.count ?? 0;
 
 /**
  * The furnace the smith gave (note 22): put in 5 ore and 1 coal, wait in game
@@ -122,7 +129,12 @@ export class FurnaceScene extends Phaser.Scene {
               // A guest's request is on its way: the screen redraws when the host answers.
               if (why === "sent") return;
               this.say(
-                why ? reasonText(why) : `You take ${barWords(bar ?? "", n)}.`,
+                // The line below says what to do about a full backpack already.
+                why === "backpack full"
+                  ? "They do not fit yet."
+                  : why
+                    ? reasonText(why)
+                    : `You take ${barWords(bar ?? "", n)}.`,
               );
             },
           },
@@ -132,7 +144,11 @@ export class FurnaceScene extends Phaser.Scene {
     for (const bar of BARS)
       rows.push({
         label: bar.name,
-        detail: `${orePerBatch(bar)} ${bar.ore === QUARTZ ? "quartz" : "ore"}, ${coalFor(bar)} coal, ${span(bar.minutes)}   you have ${g.inventory.count(bar.ore)}`,
+        // Greyed with no word why, while bars of another kind lay in it (note 148, player m9).
+        detail:
+          job !== undefined && job.bar !== bar.id
+            ? "Take the other bars out first: it holds one kind."
+            : `${orePerBatch(bar)} ${oreName(bar.ore)}, ${coalFor(bar)} coal, ${span(bar.minutes)}   (you have ${g.inventory.count(bar.ore)})`,
         dim:
           g.inventory.count(bar.ore) < orePerBatch(bar) ||
           g.inventory.count(COAL) < coalFor(bar) ||
@@ -144,13 +160,17 @@ export class FurnaceScene extends Phaser.Scene {
             run: () => {
               const why = dispatch(g, { kind: "smelt", bar: bar.id });
               if (why === "sent") return;
-              this.say(
-                why
-                  ? reasonText(why)
-                  : (g.furnace.job?.count ?? 1) > 1
-                    ? `One more goes in: ${g.furnace.job!.count} of ${FURNACE_HOLDS}.`
-                    : `The furnace is lit. ${bar.name} in ${span(bar.minutes)}.`,
-              );
+              // Said now, not when the bar is done and nothing can be carried (note 148, player m9).
+              const full =
+                g.inventory.room(bar.id) < barsWaiting(g)
+                  ? " Your backpack has no room for it yet."
+                  : "";
+              const said = why
+                ? reasonText(why)
+                : (g.furnace.job?.count ?? 1) > 1
+                  ? `One more goes in: ${g.furnace.job!.count} of ${FURNACE_HOLDS}.`
+                  : `The furnace is lit. ${bar.name} in ${span(bar.minutes)}.`;
+              this.say(why ? said : said + full);
             },
           },
         ],

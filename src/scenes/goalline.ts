@@ -38,6 +38,8 @@ export class GoalLine {
     scene: Phaser.Scene,
     private readonly width: number,
     onOpen: () => void,
+    /** By touch the box lets a finger through to the world: walking taps opened the journal (note 148, player m9). */
+    private readonly through: boolean,
   ) {
     this.box = tipBox(scene, 0, 0, width, 40);
     this.text = scene.add.text(0, 0, "", {
@@ -101,7 +103,7 @@ export class GoalLine {
 
   /** True on the box, which owns its clicks and touches. In HUD units. */
   covers(x: number, y: number): boolean {
-    return this.on && this.hit.getBounds().contains(x, y);
+    return !this.through && this.on && this.hit.getBounds().contains(x, y);
   }
 
   /** Whether the box lies, or would lie, over this spot of the HUD. */
@@ -138,6 +140,6 @@ export class GoalLine {
     this.on = on;
     for (const o of [this.box, this.text, this.hit]) o.setVisible(on);
     this.icon.setVisible(on && this.iconOn);
-    if (this.hit.input) this.hit.input.enabled = on;
+    if (this.hit.input) this.hit.input.enabled = on && !this.through;
   }
 }

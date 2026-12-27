@@ -431,6 +431,16 @@ export class SocialScene extends Phaser.Scene {
       4,
       r.part,
     );
+    const next = g.friendship.nextHeart(r.id);
+    if (next !== undefined)
+      add(
+        this.add.text(
+          LIST_X + 160,
+          LIST_TOP + 162,
+          `Next heart: ${next}% full`,
+          TEXT.small,
+        ),
+      );
     if (r.maxHearts < 10)
       add(
         this.add.text(
