@@ -2535,7 +2535,7 @@ export class FarmScene extends Phaser.Scene {
     const go =
       field && nextStretch(field, tileOf(this.pos, PLAYER, this.map.tileSize));
     if (!go) return "";
-    return leaves && !go.includes(",") ? `${go}, and on` : go;
+    return leaves && !go.includes(",") ? `${go}, then onward` : go;
   }
 
   private areaField(id: string): WayField | undefined {

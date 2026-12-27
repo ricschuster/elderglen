@@ -421,11 +421,7 @@ function planOf(
   );
   if (ready.length > 0) {
     const names = ready.map((m) =>
-      m.slot.anyOf
-        ? m.name.toLowerCase()
-        : m.want > 1
-          ? goodWord(m.slot.id)
-          : countWord(m.slot.id),
+      m.slot.anyOf ? m.name.toLowerCase() : countWord(m.slot.id, m.want),
     );
     return {
       todo: `take ${names.length > 2 ? "what you carry" : listWords(names)} to the hall`,
