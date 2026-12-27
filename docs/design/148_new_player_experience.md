@@ -132,7 +132,7 @@ Filled in as packages land.
 - **Order after that:** a separate shape pass and an independent reviewer for the title and cart art; V1 the guide visits; H1 the hint box replaced and
   what the baseline finds; then balance, the three fresh players and later stages, all playtests, both tablets, the handoff.
 
-### Coordinator's state (2026-12-26, afternoon, after a power cut)
+### Coordinator's state (2026-12-26, afternoon, now history)
 
 - **Everything built is merged on `wp/np-front`** (worktree `.claude/worktrees/np-front`): G1, R1, F1, I1, the title and cart
   art with its shape pass and review, V1, H1 and the balance fixes. No package branch is ahead of it. Nothing is pushed yet.
@@ -149,6 +149,11 @@ Filled in as packages land.
 - **Lore:** `docs/lore-talk` is merged up to 3c740bb8 and its texts are in the game. A second session, "Elderglen lore", runs by remote
   control in `.claude/worktrees/lore`; the owner says when to stop it. 
 - **Seen once, not explained:** the page reloaded by itself on entering the store in three early runs of `reading.mjs`.
+
+### Coordinator's state (2026-12-26, evening)
+
+- **Fresh players done:** 4, 5 and 6 (first days, 4 by touch) and 7 and 9 (later farms, 9 by touch) passed. Rows 2, 3 and 8 are met.
+- **Left:** the full playtest round, `npm run check`, the pull request, both tablets. Handoff: `docs/handoffs/2026-12-26b.md`.
 
 #### What the fresh players met on the new build
 

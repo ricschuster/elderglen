@@ -726,7 +726,7 @@ else {
   await tapCell(sap);
   if ((await binCount()) !== count)
     finding(`tapping a stack shipped ${await binCount()}, wanted all ${count}`);
-  await tapLabel("bin", "Tap: all");
+  await tapLabel("bin", "Move: all");
   await tapCell((await packCells()).parsnip);
   await tapLabel("bin", "+");
   await tapLabel("bin", "+");
