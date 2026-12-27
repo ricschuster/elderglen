@@ -43,6 +43,17 @@ describe("defeating a creature", () => {
     expect(defeatMessage(r!)).toContain("beaten.");
   });
 
+  it("says that goods stay on the ground when the pack is full", () => {
+    const g = newGame();
+    for (let i = 0; g.inventory.room("gloop-jelly") > 0 && i < 60; i++)
+      g.inventory.add("copper-bar", 999);
+    expect(g.inventory.room("gloop-jelly")).toBe(0);
+    const r = defeatCreature(g, creature("gloop"), "mine-1", 1, 16, () => 0)!;
+    expect(r.got.length).toBeGreaterThan(0);
+    expect(r.noRoom).toBe(true);
+    expect(defeatMessage(r)).toContain("it lies on the ground");
+  });
+
   it("builds the message from level, goods and a ladder", () => {
     expect(
       defeatMessage({
