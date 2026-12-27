@@ -361,6 +361,11 @@ export function initTapInput(farm: FarmScene): void {
     if (!plan) {
       cancelTap(farm);
       farm.tapMark = { ...tap, bad: true, until: farm.time.now + 700 };
+      // The red square is gone in a moment: a player tapped the river four times while an hour went by (note 148).
+      if (fresh) {
+        farm.message = "No way there from here.";
+        farm.render();
+      }
       return;
     }
     startRoute(farm, plan, tap, fit === "walk");

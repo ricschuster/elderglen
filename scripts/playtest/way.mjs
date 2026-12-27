@@ -130,6 +130,42 @@ try {
       .map((o) => ({ text: o.text, bottom: o.y + o.height })),
   );
   check("the map says the way", side.length > 0, JSON.stringify(side[0]));
+
+  await p.evaluate(() => void window.__game.scene.stop("map"));
+  // The thirteenth player stood lost in the trees of their own farm at bedtime: goal line and map say which way home is.
+  await p.evaluate(() => {
+    window.__game.scene
+      .getScene("farm")
+      .scene.restart({ map: "farm", entry: "from_forest" });
+  });
+  await sleepMs(2500);
+  await p.evaluate(() => {
+    const g = window.__game.registry.get("state");
+    g.goals.beginner = true;
+    delete g.goals.done.sleep;
+    g.goals.done.water = 1;
+    window.farmState({ day: 1, minutes: 1140 });
+  });
+  await sleepMs(1500);
+  const line = await p.evaluate(
+    () => window.__game.scene.getScene("farm").goalWords,
+  );
+  check(
+    "the goal says the way home",
+    line === "Go to bed for the night (home: south-east)",
+    line,
+  );
+  await p.screenshot({ path: `${OUT}/shots/way-home.png` });
+  await p.evaluate(() => window.__game.scene.getScene("farm").open("map"));
+  await sleepMs(1200);
+  await p.screenshot({ path: `${OUT}/shots/way-home-map.png` });
+  const home = await p.evaluate(() =>
+    window.__game.scene
+      .getScenes(true)
+      .flatMap((s) => s.children.list)
+      .some((o) => o.type === "Text" && o.text.includes("Home: south-east")),
+  );
+  check("the map says the way home", home);
   if (errs.length) finding(`page errors: ${errs.join("; ")}`);
 } finally {
   await b.close();

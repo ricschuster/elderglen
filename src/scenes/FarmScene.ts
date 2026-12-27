@@ -123,6 +123,7 @@ import { nicheLine } from "../core/maze";
 import { festivalHolds } from "../core/festivalroutes";
 import { marketHolds, stallOf } from "../core/nightmarket";
 import { holdsOf, setFlag } from "../core/worldflags";
+import { homeWay } from "../core/homeway";
 import { gateShutLine, parseGate } from "../core/gates";
 import { mendTideBridge } from "../core/tidebridge";
 import { HERMIT_LINE } from "../core/forestfolk";
@@ -2317,7 +2318,9 @@ export class FarmScene extends Phaser.Scene {
       this.goalLineOn = loadDeviceSettings().goalLine;
       const met = tickGoals(this.state);
       if (this.goalLineOn) for (const d of met) this.hud.goalMet(d.title);
-      this.goalWords = currentGoal(this.state)?.line ?? "";
+      const goal = currentGoal(this.state);
+      const way = goal?.id === "sleep" && this.wayHome();
+      this.goalWords = `${goal?.line ?? ""}${way ? ` (home: ${way})` : ""}`;
     }
     const busy =
       this.leaving ||
@@ -2330,6 +2333,17 @@ export class FarmScene extends Phaser.Scene {
       this.goalWords,
       this.goalLineOn && !busy && !isFestivalMap(this.mapId),
       delta,
+    );
+  }
+
+  /** "south-east": which way home is from here, outdoors and out of sight of the house (note 148). */
+  wayHome(): string | undefined {
+    if (!this.openAir) return undefined;
+    const holds = holdsOf(this.state);
+    return homeWay(
+      this.mapId,
+      tileOf(this.pos, PLAYER, this.map.tileSize),
+      (id) => maps.getWith(id, holds).exits.filter((e) => exitOpen(e, holds)),
     );
   }
 

@@ -228,9 +228,16 @@ export class MapScene extends Phaser.Scene {
       color: INK.gold,
       ...wrap,
     });
+    // The map shows each place as one mark, so it cannot show where on the farm the player stands (note 148).
+    const way = (this.scene.get("farm") as FarmScene).wayHome();
     this.face(g, SIDE_X + 16, 424, 2);
     this.add
-      .text(SIDE_X + 40, 424, "You are here", TEXT.body)
+      .text(
+        SIDE_X + 40,
+        424,
+        way ? `You are here.\nHome: ${way}` : "You are here",
+        TEXT.body,
+      )
       .setOrigin(0, 0.5);
     this.add.text(
       SIDE_X,

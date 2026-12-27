@@ -71,6 +71,15 @@ async function serve(name) {
       return file;
     };
     const at = (s) => s.split(",").map(Number);
+    // A held or dragged finger has to be a real touch: the game shows tips to a finger, not to a pressed mouse.
+    const cdp = touch ? await p.context().newCDPSession(p) : undefined;
+    const finger = (type, x, y) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+      });
+    /** The picture taken while a finger or button was held: what the player sees then is gone once it is up. */
+    let heldShot;
     const run = async (input) => {
       const [kind, a = "", b = ""] = input.split(/:(.*?)(?::(.*))?$/s);
       if (kind === "key") {
@@ -83,7 +92,23 @@ async function serve(name) {
         await p.waitForTimeout(Math.min(60000, Number(a)));
       else if (kind === "move") await p.mouse.move(...at(a));
       else if (kind === "click" && touch) await p.touchscreen.tap(...at(a));
-      else if (kind === "click" || kind === "rclick" || kind === "hold") {
+      else if (kind === "hold" && touch) {
+        await finger("touchStart", ...at(a));
+        await p.waitForTimeout(Number(b) || 600);
+        heldShot = await shot();
+        await finger("touchEnd");
+      } else if (kind === "drag" && touch) {
+        const [x1, y1] = at(a);
+        const [x2, y2] = at(b);
+        await finger("touchStart", x1, y1);
+        for (let i = 1; i <= 12; i++)
+          await finger(
+            "touchMove",
+            x1 + ((x2 - x1) * i) / 12,
+            y1 + ((y2 - y1) * i) / 12,
+          );
+        await finger("touchEnd");
+      } else if (kind === "click" || kind === "rclick" || kind === "hold") {
         await p.mouse.move(...at(a));
         await p.waitForTimeout(80);
         await p.mouse.down({ button: kind === "rclick" ? "right" : "left" });
@@ -118,6 +143,8 @@ async function serve(name) {
           await p.waitForTimeout(250);
           const file = await shot();
           await freeze(true);
+          if (heldShot) notes.unshift(`while held: ${heldShot}`);
+          heldShot = undefined;
           res.end([file, ...notes].join("\n"));
         } catch (e) {
           res.end(`failed: ${e.message}`);
