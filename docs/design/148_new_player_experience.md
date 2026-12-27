@@ -375,6 +375,17 @@ shop and hall on day 1. Three things cost 3, so it did not pass.
 
 Check: `scripts/playtest/watering.mjs`, `tests/forage-goal.test.ts`.
 
+**Player 17** (touch only, 128 commands, days 1 to 4, on de9fc9cb): frustration 2 of 5, would play on, planted 4 commands after control,
+shop and hall on day 1. **Nothing cost more than 2: passed.** "Dragging a finger to hoe, plant and water a row is excellent. It was the
+best thing in the game."
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Queued drags and taps on people went astray as the view moved | 2 | Mostly from still pictures |
+| A tap to walk chopped a tree; the house door lay under the Menu button; grown crops hide wet soil | 2 | Open |
+| "No way there from here" toward a person | 2 | Its taps were on the river |
+| The gilded letter; no portrait for Dilly; "Will you keep them?" has no choice; tags cut off by the buttons | 1 to 2 | Open, the letter for the owner |
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight
