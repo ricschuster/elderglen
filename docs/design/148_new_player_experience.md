@@ -186,6 +186,8 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | 22, long run by touch again (day 60) | about 116 (12), 4 of 5, would play again | A full backpack: loot and a fish stayed on the ground, and nothing said how to make room | Every such message names "Send a stack home from the Pack in the Menu"; the Pack says it too; an empty jar says what it takes; fishing lines no longer overlap |
 | 24, long run by keys again (day 29) | about 112 (12), 4 of 5, would play again | Nothing above 2 | **Passed** |
 | 25, long run by touch again (day 60) | 130 (9), 4 of 5, would play again; two days, not three | Nothing above 2 | **Passed**; the coop now also says how to make room |
+| N1, brand new, first days by touch | 125 (18), 4 of 5, would play again, knew the goals | The shop: a second tap on Odette gave a chat line, a tap beside her walked behind the counter; the way in the Forest turned about every few steps and led into thickets | Any tap on the keeper, the counter or the floor behind it opens the shop; a trail of lights on the ground shows the way to the goal in the first spring, and to a place picked on the map at any time; Alder gives their name once |
+| N2, brand new, first days by keys | 125 (20), 4 of 5, would play again, knew the goals | Holding the key while walking watered a row only from one exact height | The held can or seeds work the row walked along, or else the row beside it |
 
 - **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
 - **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.
