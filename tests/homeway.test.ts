@@ -1,36 +1,64 @@
 import { describe, expect, it } from "vitest";
 import { maps } from "../src/content/maps";
-import { homeWay } from "../src/core/homeway";
+import { exitHome, homeLegs, legWords, wayField } from "../src/core/homeway";
 
 const open = (id: string) =>
   maps.get(id).exits.filter((e) => e.requires === undefined);
 
+const legs = (id: string, x: number, y: number): string[] => {
+  const m = maps.get(id);
+  const f = wayField(
+    {
+      width: m.width,
+      height: m.height,
+      blocked: (tx, ty) => m.isBlocked(tx, ty),
+      isPath: (tx, ty) => m.isPath(tx, ty),
+    },
+    exitHome(id, open)!,
+  );
+  return homeLegs(f, { x, y });
+};
+
 describe("the way home", () => {
-  it("points to the house door on both farms", () => {
-    expect(homeWay("farm", { x: 44, y: 2 }, open)).toBe("south-east");
-    expect(homeWay("farm", { x: 62, y: 50 }, open)).toBe("north");
-    expect(homeWay("farm-woodland", { x: 30, y: 25 }, open)).toBe("north-west");
+  it("takes the first way out toward the house", () => {
+    expect(exitHome("farm", open)?.map).toBe("house");
+    expect(exitHome("farm-woodland", open)?.map).toBe("house");
+    expect(exitHome("forest", open)?.map).toBe("farm");
+    expect(exitHome("hearthwell", open)?.map).toBe("farm");
+    expect(exitHome("delta", open)?.map).toBe("farm");
+    expect(exitHome("x", () => [])).toBeUndefined();
   });
-  it("says nothing beside the house", () => {
-    expect(homeWay("farm", { x: 62, y: 14 }, open)).toBeUndefined();
+  it("goes round by the road from the hermit's tower, not east through the trees", () => {
+    expect(legs("forest", 24, 95)).toEqual(["east", "north", "east", "south"]);
+    expect(legWords(legs("forest", 35, 100))).toBe("north, east, then south");
   });
-  it("points to the way out toward the farm on every other map", () => {
-    const at = (id: string, entry: string) => {
-      const e = maps.get(id).entry(entry)!;
-      return { x: e.x, y: e.y };
-    };
-    for (const id of ["forest", "hearthwell", "delta"]) {
-      const e = at(id, "from_farm");
-      // The way out is right beside the way in, so look from the middle of the map.
-      const m = maps.get(id);
-      const mid = { x: m.width / 2, y: m.height / 2 };
-      const out = homeWay(id, mid, open);
-      expect(out, id).toBeDefined();
-      if (e.x < 5) expect(out, id).toContain("west");
-      if (e.y > m.height - 6) expect(out, id).toContain("south");
-    }
+  it("names the house's side on the farm, and nothing beside the door", () => {
+    expect(legs("farm", 46, 2).join()).toMatch(/south|east/);
+    expect(legs("farm", 62, 14)).toEqual([]);
   });
-  it("is silent where no way leads home", () => {
-    expect(homeWay("x", { x: 0, y: 0 }, () => [])).toBeUndefined();
+  it("follows a road round a wood that could be crossed", () => {
+    // A road along the top and down the right side; open ground in between.
+    const f = wayField(
+      {
+        width: 30,
+        height: 30,
+        blocked: () => false,
+        isPath: (x, y) => y === 0 || x === 29,
+      },
+      { id: "out", x: 29, y: 29, w: 1, h: 1, map: "farm", entry: "a" },
+    );
+    expect(homeLegs(f, { x: 0, y: 0 })).toEqual(["east", "south"]);
+  });
+  it("is silent where the way is shut", () => {
+    const f = wayField(
+      {
+        width: 20,
+        height: 3,
+        blocked: (x) => x === 10,
+        isPath: () => false,
+      },
+      { id: "out", x: 19, y: 1, w: 1, h: 1, map: "farm", entry: "a" },
+    );
+    expect(homeLegs(f, { x: 0, y: 1 })).toEqual([]);
   });
 });

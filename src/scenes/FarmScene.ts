@@ -123,7 +123,7 @@ import { nicheLine } from "../core/maze";
 import { festivalHolds } from "../core/festivalroutes";
 import { marketHolds, stallOf } from "../core/nightmarket";
 import { holdsOf, setFlag } from "../core/worldflags";
-import { homeWay } from "../core/homeway";
+import { exitHome, homeLegs, wayField, type WayField } from "../core/homeway";
 import { gateShutLine, parseGate } from "../core/gates";
 import { mendTideBridge } from "../core/tidebridge";
 import { HERMIT_LINE } from "../core/forestfolk";
@@ -2319,7 +2319,7 @@ export class FarmScene extends Phaser.Scene {
       const met = tickGoals(this.state);
       if (this.goalLineOn) for (const d of met) this.hud.goalMet(d.title);
       const goal = currentGoal(this.state);
-      const way = goal?.id === "sleep" && this.wayHome();
+      const way = goal?.id === "sleep" && this.wayHome()[0];
       this.goalWords = `${goal?.line ?? ""}${way ? ` (home: ${way})` : ""}`;
     }
     const busy =
@@ -2336,15 +2336,37 @@ export class FarmScene extends Phaser.Scene {
     );
   }
 
-  /** "south-east": which way home is from here, outdoors and out of sight of the house (note 148). */
-  wayHome(): string | undefined {
-    if (!this.openAir) return undefined;
-    const holds = holdsOf(this.state);
-    return homeWay(
-      this.mapId,
-      tileOf(this.pos, PLAYER, this.map.tileSize),
-      (id) => maps.getWith(id, holds).exits.filter((e) => exitOpen(e, holds)),
-    );
+  /** The way home from everywhere on this map, made once a visit: trees that fall since hardly change it. */
+  private homeField: { of: FarmMap; field: WayField | undefined } | undefined;
+
+  /** ["north", "east"]: the way home on foot from here, outdoors and out of sight of the house (note 148). */
+  wayHome(): string[] {
+    if (!this.openAir) return [];
+    if (this.homeField?.of !== this.map) {
+      const holds = holdsOf(this.state);
+      const exit = exitHome(this.mapId, (id) =>
+        maps.getWith(id, holds).exits.filter((e) => exitOpen(e, holds)),
+      );
+      const { width, height } = this.map;
+      this.homeField = {
+        of: this.map,
+        field:
+          exit &&
+          wayField(
+            {
+              width,
+              height,
+              blocked: (x, y) => this.tileBlocked(x, y),
+              isPath: (x, y) => this.map.isPath(x, y),
+            },
+            exit,
+          ),
+      };
+    }
+    const { field } = this.homeField;
+    return field
+      ? homeLegs(field, tileOf(this.pos, PLAYER, this.map.tileSize))
+      : [];
   }
 
   /** The lesson on screen, how long since the last one was learned, and how far the farmer has walked. */

@@ -163,9 +163,57 @@ try {
     window.__game.scene
       .getScenes(true)
       .flatMap((s) => s.children.list)
-      .some((o) => o.type === "Text" && o.text.includes("Home: south-east")),
+      .some(
+        (o) => o.type === "Text" && o.text.includes("Home: south-east"),
+      ),
   );
   check("the map says the way home", home);
+  // The fourteenth asked by the hermit's tower and was told "east", into the trees: the way follows the road.
+  await p.evaluate(() => void window.__game.scene.stop("map"));
+  await p.evaluate(() => {
+    window.__game.scene
+      .getScene("farm")
+      .scene.restart({ map: "forest", entry: "from_hermit" });
+  });
+  await sleepMs(2500);
+  await p.evaluate(() => window.__game.scene.getScene("farm").open("map"));
+  await sleepMs(1200);
+  await p.screenshot({ path: `${OUT}/shots/way-forest.png` });
+  const forest = await p.evaluate(() =>
+    window.__game.scene
+      .getScenes(true)
+      .flatMap((s) => s.children.list)
+      .filter((o) => o.type === "Text" && o.text.includes("Home:"))
+      .map((o) => o.text)
+      .join(),
+  );
+  check(
+    "from the hermit's tower the way goes by the road",
+    /north, east, then south/.test(forest),
+    forest,
+  );
+  // A tapped picture of the clock says what it is, and the next touch anywhere puts the words away.
+  await p.evaluate(() => {
+    window.__game.scene.stop("map");
+    window.__game.scene.getScene("farm").scene.restart({
+      map: "farm",
+      entry: "from_forest",
+    });
+  });
+  await sleepMs(2500);
+  const bubble = () =>
+    p.evaluate(() =>
+      window.__game.scene
+        .getScenes(true)
+        .flatMap((s) => s.children.list)
+        .some((o) => o.type === "Text" && o.visible && o.text === "Clear sky"),
+    );
+  await p.touchscreen.tap(908, 102);
+  await sleepMs(500);
+  check("a tap on the weather says it", await bubble());
+  await p.touchscreen.tap(600, 250);
+  await sleepMs(500);
+  check("the next touch puts it away", !(await bubble()));
   if (errs.length) finding(`page errors: ${errs.join("; ")}`);
 } finally {
   await b.close();

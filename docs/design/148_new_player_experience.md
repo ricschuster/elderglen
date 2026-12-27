@@ -337,6 +337,17 @@ found the shop and the hall on day 1. One moment cost 3, so it did not pass.
 
 Check: `scripts/playtest/way.mjs`, `tests/homeway.test.ts`.
 
+**Player 14** (touch only, 150 commands, days 1 to 4, on 93b7a8be): frustration 2 of 5, would play on, planted 3 commands after control,
+shop and hall on day 1. One moment cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Half a day in the Forest's trees on the way home: the Map said "Home: east", the road goes north first | 3 | The way home is the way on foot, by the roads: "east, north, east, then south" |
+| "Clear sky" stood over the goal line for hours (player 13 too) | 2 | The next touch puts it away |
+| Alder beside Odette behind the counter: a tap on either is the counter | 2 | Open: a counter is the shop (owner's ruling); Alder comes to the farm the next morning |
+| Decorative flowers look like forage; taps near the top hit the buttons; wet and dry soil alike | 2 | Open |
+| Tags cut off by the buttons; the gilded letter; the journal's "how to get a good"; "since spring" on the first day of spring | 1 | The last two reworded, the rest open |
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight

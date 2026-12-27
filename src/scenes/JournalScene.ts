@@ -282,7 +282,7 @@ export class JournalScene extends Phaser.Scene {
         ? "   Tap or Enter: open   K: keep on screen"
         : this.section === "quests"
           ? "   Tap or Enter: open   X: cancel (Y or N to confirm)"
-          : "   Tap or Enter: open, and how to get a good";
+          : "   Tap or Enter: open a bundle, then a good to see how to get it";
     for (const r of this.rows) r.obj.destroy();
     this.rows = [];
     let y = BODY_TOP;

@@ -10,6 +10,7 @@ import {
   type Sight,
   type ValleyArea,
 } from "../core/valleymap";
+import { legWords } from "../core/homeway";
 import { holdsOf } from "../core/worldflags";
 import { dressedLook } from "../core/look";
 import { personLookOf } from "./art";
@@ -235,10 +236,11 @@ export class MapScene extends Phaser.Scene {
       .text(
         SIDE_X + 40,
         424,
-        way ? `You are here.\nHome: ${way}` : "You are here",
-        TEXT.body,
+        way.length ? `You are here.\nHome: ${legWords(way)}` : "You are here",
+        { ...TEXT.body, wordWrap: { width: SIDE_W - 40 } },
       )
-      .setOrigin(0, 0.5);
+      .setOrigin(0, way.length ? 1 : 0.5)
+      .setY(way.length ? 442 : 424);
     this.add.text(
       SIDE_X,
       448,
