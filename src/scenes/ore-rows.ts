@@ -21,7 +21,7 @@ export function oreRows(
     const tryBuy = (n: number) => () =>
       act(
         { kind: "smith-buy", what: "ore", id, n },
-        `Bought ${n} ${def.name.toLowerCase()} for ${price * n}g.`,
+        `Bought ${def.name}${n > 1 ? ` x${n}` : ""} for ${price * n}g.`,
       );
     return {
       label: def.name,
