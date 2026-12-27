@@ -804,7 +804,9 @@ Source: `22_mines.md`. Code: `mines.ts`, `mining.ts`, `rocks.ts`, `ore.ts`.
 - The farm has 16 stone rocks. Some return on day 1 of spring, summer and fall (`debris.ts`, see "Special Orders and seasonal debris").
 - Prices: stone sells 2g, coal 15g (smith 50g), copper ore 5g (25g), iron ore 10g
   (50g), gold ore 25g (100g), bars 60g, 120g and 250g. Smelt: 5 ore and 1 coal,
-  30 minutes, 2 hours and 5 hours of game time, one batch at a time.
+  30 minutes, 2 hours and 5 hours of game time. The furnace takes up to 5
+  batches of one bar and works through them one by one (`FURNACE_HOLDS`, note 148;
+  Stardew's holds one).
 - The furnace gift needs 1 copper ore handed over once, and comes the next
   morning.
 

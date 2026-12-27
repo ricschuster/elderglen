@@ -461,6 +461,37 @@ by the ninth command from the Journal, and finished two bundles in two days. Thr
 
 Check: `scripts/playtest/cast.mjs`, `scripts/playtest/dark.mjs`, `tests/nearest-reach.test.ts`.
 
+**Player 24** (touch only, a farm on day 60, on dfcf8a40): frustration 2 of 5, would play on. Five things cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| The rows of the backpack that are not bought yet read as free space | 3 | Fainter, with "Your backpack ends here. A bigger one is sold at the general store." |
+| The furnace's rows moved up under the finger when a bar was taken | 3 | The Take row keeps its place |
+| Five copper bars took five visits | 3 | The furnace holds five batches of one bar (`FURNACE_HOLDS`), each in its own time. Stardew's holds one |
+| "Take it to the Hearth": which way? | 3 | The goal line ends with the first stretch of the way on foot, "(go west)", outdoors and in the hall |
+| Lost on the way to the delta | 3 | A place picked on the Map says its way: "From here: south, west, then south." |
+
+Check: `scripts/playtest/ways.mjs`, `tests/furnace.test.ts`, `tests/homeway.test.ts`.
+
+#### The tablet tour (2026-12-27)
+
+The owner connected both tablets and asked Claude to play them. The game was played by touch over the cable, as a new farm and as
+the farm of day 60, with a freeze recorder running. What a browser on the computer had not shown:
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Continue on a farm saved in the village stopped the game for good | 5 | `uiCamera` is made first in `create()`; `scripts/playtest/resume.mjs` continues on every kind of map |
+| Every tap froze the game for up to a second on the farm | 4 | Whether a map has soil is worked out once (`src/core/map.ts`), and the map check runs only in development |
+| New game, then Back, and Continue opened the first farm of the list, not the last one played | 4 | The slot is taken when the farm is made, not when the page opens |
+| Opening the Map froze; Continue gave no sign for seconds; a scroll that ended on a row pressed it | 3 | One upload of the art; "Loading"; a scroll is no tap |
+| Standing by the river with the rod out, a tap on the water said "No way there from here" | 3 | The nearest bank that touches water is walked to, and the cast starts at once there (`nearestBank`) |
+| The device keyboard covered the name on the New game page | 3 | Letter keys of the game's own |
+| "See what the general store sells" led to the hatter | 2 | A goal at a shop says the way to its door (`shopDoor`) |
+| A long goal lost its way words | 2 | The goal line has five lines |
+
+Played and good: the title, a new farm, the walk by lamplight, sleep, the shop, goods handed in at three shelves of the hall, mining,
+the ladder, crafting, Continue in the village, the Forest and after a time in the mine.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight

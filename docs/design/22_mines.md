@@ -263,6 +263,8 @@ stretch but within reach late in the first two seasons.
   ore from her and hands it over, so the gift is open to everyone.
 - **More furnaces can be crafted** at mining level 4 (placeholder, decided), so a
   player can run several batches at once. The gift is the first furnace.
+- **It holds up to five batches of one bar** (note 148, 2026-12-27) and smelts them one after the other: a test player
+  walked to it five times for five bars. The big furnace below still smelts more at the same time.
 - **The Smith's bundle needs bars, so the furnace comes first,** which breaks the
   old circle where the bundle gave the furnace.
 - **The big furnace is a ring 2 reward** (smelts more at once). It is too early

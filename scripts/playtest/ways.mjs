@@ -143,6 +143,46 @@ try {
     await goal(),
   );
   await shot("village");
+  // Inside the village the store's own door is the way (the tablet tour, 2026-12-27).
+  const store = await p.evaluate(() => {
+    const f = window.__game.scene.getScene("farm");
+    return f.goalWay({ id: "store", shop: "store", where: "hearthwell" });
+  });
+  check(
+    "the store's goal says the way to its door",
+    /\(go /.test(store),
+    store,
+  );
+  // The rod out and a tap far over the river, from a bank whose nearest tile touches no water.
+  await go("hearthwell", 105, 28);
+  await bot.dismissModals();
+  const cast = await p.evaluate(async () => {
+    const f = window.__game.scene.getScene("farm");
+    const g = window.__game.registry.get("state");
+    g.inventory.add("hazel-rod");
+    f.select?.(g.inventory.slots.findIndex((s) => s?.id === "hazel-rod"));
+    return { selected: f.selected, at: window.farmDebug().tile };
+  });
+  await sleepMs(300);
+  const spot = await p.evaluate(() => {
+    const f = window.__game.scene.getScene("farm");
+    const c = f.cameras.main;
+    const z = c.zoom;
+    const k = document.querySelector("canvas").getBoundingClientRect();
+    const s = k.width / f.scale.width;
+    return {
+      x: k.x + (111.5 * 16 - c.worldView.x) * z * s,
+      y: k.y + (28.5 * 16 - c.worldView.y) * z * s,
+    };
+  });
+  await p.touchscreen.tap(spot.x, spot.y);
+  await sleepMs(3000);
+  check(
+    "a tap far over the river casts",
+    await p.evaluate(() => window.__game.scene.isActive("fishing")),
+    JSON.stringify({ cast, spot }),
+  );
+  await shot("river");
   if (errs.length) finding(`errors: ${errs.join(" | ").slice(0, 300)}`);
 } finally {
   await b.close();
