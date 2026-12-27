@@ -887,6 +887,7 @@ export class FarmScene extends Phaser.Scene {
 
   init(data: Partial<SceneData>): void {
     this.reloading = false;
+    this.wakeSpot = undefined;
     this.driftUntil = 0;
     this.state = this.registry.get(STATE_KEY) as GameState;
     // The code painters first: they paint the default player, so the look must come after
@@ -1553,8 +1554,12 @@ export class FarmScene extends Phaser.Scene {
       if (data?.mend) return this.mendBridge();
       if (data?.goto)
         return this.travel(data.goto.map, data.goto.entry, data.goto.at);
-      // Slept or passed out away from the farm: the night put the farm's world
-      // back, so wake at home.
+      // Passed out anywhere but at home: the morning is in the own bed's room (note 134 ruling 3, note 148).
+      if (this.wakeSpot) {
+        const { map, x, y } = this.wakeSpot;
+        return this.travel(map, "door", { x, y });
+      }
+      // The night put the farm's world back under an area map: go home.
       if (isAreaMap(this.mapId) && areaOf(this.state) === undefined)
         return this.travel("farm", "from_house");
       if (this.petNaming) return this.petNaming.finish();
@@ -4604,11 +4609,15 @@ export class FarmScene extends Phaser.Scene {
     else this.render();
   }
 
+  /** Where the farmer wakes after passing out on another map, until the way home begins. */
+  private wakeSpot: ResumeSpot | undefined;
+
   /**
    * Where the player stands, for the resume record. Not in the mines or on a
    * map with a creature table: a tile inside a fight is not safe to restore.
    */
   private resumeSpot(): ResumeSpot | undefined {
+    if (this.wakeSpot) return this.wakeSpot;
     if (this.floor !== undefined || spawnTableOf(this.mapId)) return undefined;
     const ts = this.map.tileSize;
     return {
@@ -4894,6 +4903,11 @@ export class FarmScene extends Phaser.Scene {
       this.facing = "down";
       this.placeAt(wake.x, wake.y);
     }
+    // Passed out elsewhere: the app closed on the morning's report must not carry on out here (note 148).
+    this.wakeSpot =
+      wake && wake.map !== this.mapId
+        ? { map: wake.map, x: wake.x, y: wake.y }
+        : undefined;
     nightSave(g, sleptAt);
     this.noteSaveFailure();
     this.render();

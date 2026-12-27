@@ -65,6 +65,25 @@ try {
       );
     else log(`${map}: goes on`);
   }
+  // Passed out in the village, and the app closed on the morning's report: the day begins at home (note 148).
+  await p.evaluate(
+    () =>
+      void window.__game.scene
+        .getScene("farm")
+        .scene.restart({ map: "hearthwell" }),
+  );
+  await sleepMs(2200);
+  await bot.dismissModals();
+  await p.evaluate(() => void window.__game.scene.getScene("farm").endDay());
+  await sleepMs(1500);
+  await p.reload();
+  await waitTitle(p);
+  await clickText(p, "Continue");
+  await sleepMs(4000);
+  await bot.dismissModals();
+  const woke = await bot.dbg().catch(() => undefined);
+  if (woke?.map !== "house") finding(`after passing out: woke in ${woke?.map}`);
+  else log("after passing out: wakes at home");
 } finally {
   await b.close();
 }

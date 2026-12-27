@@ -8,7 +8,7 @@ import {
   nextBarIn,
 } from "../core/furnace";
 import { itemById } from "../core/items";
-import { BARS, coalFor, orePerBatch, QUARTZ } from "../core/ore";
+import { BARS, COAL, coalFor, orePerBatch, QUARTZ } from "../core/ore";
 import { reasonText } from "../core/tools";
 import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
@@ -130,8 +130,10 @@ export class FurnaceScene extends Phaser.Scene {
         label: bar.name,
         detail: `${orePerBatch(bar)} ${bar.ore === QUARTZ ? "quartz" : "ore"}, ${coalFor(bar)} coal, ${span(bar.minutes)}   you have ${g.inventory.count(bar.ore)}`,
         dim:
-          job !== undefined &&
-          (job.bar !== bar.id || job.count >= FURNACE_HOLDS),
+          g.inventory.count(bar.ore) < orePerBatch(bar) ||
+          g.inventory.count(COAL) < coalFor(bar) ||
+          (job !== undefined &&
+            (job.bar !== bar.id || job.count >= FURNACE_HOLDS)),
         buttons: [
           {
             text: "Smelt",
