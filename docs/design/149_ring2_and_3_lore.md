@@ -109,6 +109,23 @@ armour.
 _Considered:_ the alliance returns and drives the army off; a midwinter truce; Surt beaten for good; a war that stays in the
 distance and is never resolved (Stardew, from memory, unchecked), which is partly what was chosen.
 
+### Centre 3: the flame goes home, then the gates open (owner, 2026-12-26)
+
+- **Centre 3 is the road's lamps, not another hall.** The road had twelve houses, each with a lamp. Eleven went dark. The
+  twelfth, the valley's own, never went out (`page-13`, and the hall scene "The Twelfth Lamp"). Its flame lights the others.
+- **It need not go in a straight line.** The lamp of each house comes on as that house is ready, in whatever order the player
+  gets there. How that fits the maps is for the ring 3 design.
+- **A lamp stands for the shares being kept again:** the elves' well, the dwarves' lamp, a human to walk the stretch, a lit
+  kitchen for whoever comes. What each lamp asks for in play is open.
+- **The last lamp is the first one ever hung,** on the doorsill in Highsill. They ask where the fire came from, since every
+  flame on the road died long ago. Aldreth says: "House twelve. It never went out." So Highsill learns that the valley still
+  lives, and her secret is out.
+- **Then the gates open.** The peoples come up the road together, seen from the walls: dwarves, elves, carriers and hats.
+- **With all the lamps lit, the alliance is back and stands a chance.** The war goes on.
+
+_Considered:_ the Four Shares agreed again at a table in Highsill (too much a copy of ring 1); the Roll opened for a new page
+(small for a big moment); no single moment; a ceremony at a finished centre (Stardew, from memory, unchecked).
+
 ### Aldreth and the old line (owner, 2026-12-26)
 
 - **The line never ended, it went back on the road.** Queen Edony's family stayed in Highsill and kept the kitchens lit. In
@@ -182,7 +199,7 @@ unchecked).
 
 1. Vesperine: her look and nature. Her Keeping wants to stay; whether she does herself is not said yet.
 2. The war: which monsters besides orcs, and whether anyone we know is lost.
-3. The big moment of ring 3, when the alliance is back, and what Aldreth telling Highsill about the valley does for it.
+3. Centre 3 in play: what each lamp asks for, where the eleven houses stand in rings 2 and 3, and what centre 2 is beside it.
 4. Who wrote the warning in the guest book. An idea, not settled: Dickon Carter, who has two mules before the gap and one after.
 5. The four Keepings: their heads and their looks.
 
@@ -201,5 +218,6 @@ For the session that owns notes 09, 144 and 148 and the game text.
 - Note 09, "Elves" and "Open questions": the elf "houses" are now four Keepings, settled here. Say Keeping, not house, for the elves.
 - Note 09, "The dark lord", off limits list: remove "orcs" (owner, 2026-12-26).
 - Note 09, "Open questions" and issue #5: ring 3 is about the alliance coming back, and the war does not end.
+- Notes 00, 01 and 03 and issue #5: centre 3 is the lamps of the road's houses, settled in outline here.
 - Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
 - Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
