@@ -420,6 +420,14 @@ export class Bot {
     // A level 5 skill opens the profession scene after the action that earned
     // it, and the farm stays paused until one is chosen.
     if (k === "KeyC" || k === "KeyX") await this.pickProfession();
+    // Z asks before it ends the day (note 148): the answer here is Yes.
+    if (
+      k === "z" &&
+      (await this.p.evaluate(() => window.__game.scene.isActive("bed")))
+    ) {
+      await this.p.keyboard.press("Enter");
+      await sleepMs(wait);
+    }
   }
   /** Answer the profession scene if it is open: key 1, or 2 with PROFESSION=2. */
   async pickProfession() {

@@ -361,8 +361,7 @@ await step("catalogue-place-and-copy", async () => {
 await step("morning-report", async () => {
   const day = await farm((g, f, s) => s.day.clock.day);
   await goMap("house", "door");
-  await p.keyboard.press("z");
-  await sleepMs(600);
+  await bot.key("z", 600);
   if ((await active()).includes("shipping")) {
     await p.keyboard.press("Enter");
     await sleepMs(500);
