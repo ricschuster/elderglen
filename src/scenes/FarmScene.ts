@@ -126,7 +126,13 @@ import { marketHolds, stallOf } from "../core/nightmarket";
 import { drawHallWay } from "./hall-way";
 import { drawGlints } from "./forage-glint";
 import { holdsOf, setFlag } from "../core/worldflags";
-import { exitToward, homeLegs, wayField, type WayField } from "../core/homeway";
+import {
+  exitToward,
+  homeLegs,
+  legWords,
+  wayField,
+  type WayField,
+} from "../core/homeway";
 import { gateShutLine, parseGate } from "../core/gates";
 import { mendTideBridge } from "../core/tidebridge";
 import { HERMIT_LINE } from "../core/forestfolk";
@@ -353,7 +359,7 @@ import {
   type HelpDevice,
   type LessonId,
 } from "../core/lessons";
-import {} from "../core/creatures";
+import { creatureById } from "../core/creatures";
 
 import { jobDone, statusText } from "../core/machines";
 import { caskStatus } from "../core/cask";
@@ -436,7 +442,7 @@ import {
   syncAnimals,
   type AnimalHerd,
 } from "./farm-animals";
-import { creatureWaiting, walkAmongCreatures } from "./farm-creatures";
+import { clears, creatureWaiting, walkAmongCreatures } from "./farm-creatures";
 import { GroundDrops } from "./drops";
 import { Hud } from "./hud";
 import { PANEL_BOTTOM, PANEL_LEFT_BASE } from "./hudpanel";
@@ -2421,7 +2427,10 @@ export class FarmScene extends Phaser.Scene {
     return this.legsTo(id, () => this.exitTo((map) => to.includes(map)));
   }
 
-  /** "(go west)" after a goal that is somewhere else: the first stretch of the way there. */
+  /**
+   * "(go east, then north)" after a goal that is somewhere else: the first two stretches of the way there. One word
+   * alone turned about with every crossroads passed, and a player stopped believing it (note 148, player 25).
+   */
   private goalWay(goal: GoalView): string {
     if (goal.id === "sleep") {
       const home = this.wayHome()[0];
@@ -2429,23 +2438,23 @@ export class FarmScene extends Phaser.Scene {
     }
     // Its own words say east, along the road: the first stretch may bend another way.
     if (goal.id === "village") return "";
-    let go: string | undefined;
+    let go: string[] = [];
     const door = goal.shop ? shopDoor(goal.shop) : undefined;
     if (door?.map === this.mapId)
       go = this.legsTo(`shop:${goal.shop}`, () =>
         this.map.exits.find((e) => e.id === door.exit),
-      )[0];
+      );
     else if (goal.room && this.mapId === HALL_ART_MAP)
       go = this.legsTo(goal.room, () => {
         const s = this.map.services.find((s) => s.id === goal.room);
         return s && { x: s.x, y: s.y + 1, w: 1, h: 1 };
-      })[0];
+      });
     else if ((goal.spot || goal.id === "hall") && this.openAir)
       go = this.legsTo("hall", () =>
         this.exitTo((map) => map === HALL_ART_MAP),
-      )[0];
-    else if (goal.where) go = this.wayToArea(goal.where)[0];
-    return go ? ` (go ${go})` : "";
+      );
+    else if (goal.where) go = this.wayToArea(goal.where);
+    return go.length > 0 ? ` (go ${legWords(go.slice(0, 2))})` : "";
   }
 
   /** The lesson on screen, how long since the last one was learned, and how far the farmer has walked. */
@@ -2567,7 +2576,8 @@ export class FarmScene extends Phaser.Scene {
 
   /**
    * A click on a plant too far away says so (note 148). Without this the tool worked the faced tile instead, and a
-   * new player who watered a bed from one spot left its far row dry without knowing.
+   * new player who watered a bed from one spot left its far row dry without knowing. The same for a rock, a tree or
+   * litter that the tool in hand clears: "Nothing to break here" made a player leave a floor's last rock standing.
    */
   private outOfReach(p: Phaser.Input.Pointer): boolean {
     const at = tileAtPointer(this, p);
@@ -2579,6 +2589,11 @@ export class FarmScene extends Phaser.Scene {
       (p.rightButtonDown() || this.isFixture(meant)) &&
       !this.meantBeside(p)
     ) {
+      this.message = "Too far to reach. Step closer.";
+      this.render();
+      return true;
+    }
+    if (p.leftButtonDown() && clears(this, at) && !clears(this, aim)) {
       this.message = "Too far to reach. Step closer.";
       this.render();
       return true;
@@ -4504,6 +4519,18 @@ export class FarmScene extends Phaser.Scene {
     nothing("");
   }
 
+  /** What to say to a pickaxe swung at a creature: some look like a rock until they wake (note 148, player 25). */
+  private foeAt(at: Vec): string | undefined {
+    const ts = this.map.tileSize;
+    const foe = fightState(this)?.creatures.find(
+      (c) =>
+        Math.abs(c.x - (at.x + 0.5) * ts) < ts &&
+        Math.abs(c.y - (at.y + 0.75) * ts) < ts,
+    );
+    const def = foe && creatureById(foe.kind);
+    return def && `That is alive! Fight the ${def.name} with a weapon.`;
+  }
+
   /** Show what an action did, then settle the day, a level choice and the screen. */
   private report(result: Outcome, silent = false): void {
     if (!silent)
@@ -4527,7 +4554,8 @@ export class FarmScene extends Phaser.Scene {
               ? tapStatus(this.state, front.x, front.y)
               : result.reason === "cannot place here" && isHouseMap(this.mapId)
                 ? "It does not fit there."
-                : reasonText(result.reason);
+                : (result.reason === "nothing to mine" && this.foeAt(front)) ||
+                  reasonText(result.reason);
       if (messageKind({ refusal: result.reason }) === "box") this.tell(why);
       else this.message = why;
     } else if (result.note) {

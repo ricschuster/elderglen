@@ -59,7 +59,7 @@ const round: { ms: number; side: -1 | 0 | 1 } = { ms: 0, side: 0 };
 const WORK_AFTER_MS = 1200;
 
 /** Whether the tool in hand clears what lies on this tile. */
-function clears(farm: FarmScene, { x, y }: Vec): boolean {
+export function clears(farm: FarmScene, { x, y }: Vec): boolean {
   const held = heldAt(farm.state, farm.selected);
   if (held.kind !== "tool") return false;
   const g = farm.state;

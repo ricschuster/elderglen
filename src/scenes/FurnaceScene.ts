@@ -128,7 +128,7 @@ export class FurnaceScene extends Phaser.Scene {
     for (const bar of BARS)
       rows.push({
         label: bar.name,
-        detail: `${orePerBatch(bar)} ${bar.ore === QUARTZ ? "quartz" : "ore"}, ${coalFor(bar)} coal, ${span(bar.minutes)}   have ${g.inventory.count(bar.ore)}`,
+        detail: `${orePerBatch(bar)} ${bar.ore === QUARTZ ? "quartz" : "ore"}, ${coalFor(bar)} coal, ${span(bar.minutes)}   you have ${g.inventory.count(bar.ore)}`,
         dim:
           job !== undefined &&
           (job.bar !== bar.id || job.count >= FURNACE_HOLDS),

@@ -23,9 +23,16 @@ const shot = (name) => p.screenshot({ path: `${OUT}/shots/ways-${name}.png` });
 const go = async (map, x, y) => {
   await p.evaluate(
     ([map, x, y]) => {
-      window.__game.scene
-        .getScene("farm")
-        .scene.restart({ map, ...(x === undefined ? {} : { at: { x, y } }) });
+      window.__game.scene.getScene("farm").scene.restart({ map });
+    },
+    [map, x, y],
+  );
+  await sleepMs(2800);
+  // A chosen tile is reached as the debug menu does it.
+  if (x === undefined) return;
+  await p.evaluate(
+    ([map, x, y]) => {
+      window.__game.scene.getScene("farm").travel(map, "door", { x, y });
     },
     [map, x, y],
   );

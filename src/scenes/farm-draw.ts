@@ -1,3 +1,4 @@
+import { rockCrackKey } from "./rock-cracks";
 import { pileNudge } from "./drops";
 import type { Pile } from "../core/ground";
 import { hasGlimpseArt } from "../core/artseason";
@@ -681,6 +682,8 @@ export function drawGround(farm: FarmScene): void {
     if (c.block) standing(farm, image, image.width - 3);
   }
   for (const r of farm.rocks()?.each() ?? []) {
+    const crack = rockCrackKey(farm, r.hits);
+    if (crack) put(r.x, r.y, crack).setDepth(tileDepth(r.y, ts) + 0.01);
     if (!looks || r.kind !== "stone") {
       put(r.x, r.y, ROCK_KEYS[r.kind]);
       continue;
