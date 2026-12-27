@@ -4,7 +4,7 @@
 //   node scripts/playtest/fresh.mjs serve <name>     start (run it in the background; BASE_URL, TOUCH=1, STAGE=<id>, SAVE=<file>)
 //   node scripts/playtest/fresh.mjs <name> <input>.. play, then print the path of a new picture
 //
-// Inputs, any number in a row:  key:w  key:w:800 (hold ms)  click:x,y  rclick:x,y  move:x,y  hold:x,y:ms
+// Inputs, any number in a row:  key:w  key:w:800 (hold ms)  key:c+d:800 (both held)  click:x,y  rclick:x,y  move:x,y  hold:x,y:ms
 //   drag:x1,y1:x2,y2  type:words  wait:ms  quit       (x and y are pixels of the last picture)
 //   arrive (wait until the farmer has stopped walking)   bite:x,y (watch the line, press there when a fish bites)
 import fs from "node:fs";
@@ -108,9 +108,10 @@ async function serve(name) {
     const run = async (input) => {
       const [kind, a = "", b = ""] = input.split(/:(.*?)(?::(.*))?$/s);
       if (kind === "key") {
-        await p.keyboard.down(a);
+        const keys = a.split("+");
+        for (const k of keys) await p.keyboard.down(k);
         await p.waitForTimeout(Number(b) || 90);
-        await p.keyboard.up(a);
+        for (const k of keys.reverse()) await p.keyboard.up(k);
       } else if (kind === "type")
         await p.keyboard.type(input.slice(5), { delay: 40 });
       else if (kind === "arrive") {
