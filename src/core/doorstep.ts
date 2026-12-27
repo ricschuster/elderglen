@@ -1,5 +1,6 @@
 import { unbuiltDoor } from "./actions";
 import { isOutdoorMap, outdoorWorld } from "./blocking";
+import { resolveMapId } from "./farmtypes";
 import type { Exit, FarmMap } from "./map";
 import type { GameState } from "./save";
 import { shopDoorOpen } from "./shophours";
@@ -57,4 +58,13 @@ export function doorStops(
     !isTrail(map, e) &&
     !isWalkThrough(g, map, mapId, e)
   );
+}
+
+/**
+ * Where an exit comes out on its built map. Undefined for a mine floor, which is made from the
+ * day and the floor and is not in the map list (the ladder up from floor 2 and deeper).
+ */
+export function exitLanding(e: Exit, farmType: string) {
+  const id = resolveMapId(e.map, farmType);
+  return maps.ids.includes(id) ? maps.get(id).entry(e.entry) : undefined;
 }

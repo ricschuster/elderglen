@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { doorStops, isWalkThrough } from "../src/core/doorstep";
+import { doorStops, exitLanding, isWalkThrough } from "../src/core/doorstep";
 import { isOutdoorMap, outdoorWorld } from "../src/core/blocking";
 import { exitOpen } from "../src/core/map";
 import { maps } from "../src/content/maps";
 import { farmMapOf } from "../src/core/farmtypes";
 import { newGame } from "../src/core/save";
+import { FarmMap } from "../src/core/map";
+import { BUILT_FLOORS, floorLayout, floorMapJson } from "../src/core/mines";
 
 describe("doors under the player's feet (note 146 G24)", () => {
   const g = newGame();
@@ -102,6 +104,25 @@ describe("doors under the player's feet (note 146 G24)", () => {
       expect(
         across.some((x) => forest.logAt(x, y) || forest.isBlocked(x, y)),
       ).toBe(true);
+    }
+  });
+});
+
+describe("where an exit comes out (note 148)", () => {
+  it("finds the tile past a door, and the hall above the mine's first floor", () => {
+    const g = newGame();
+    const house = farmMapOf(g).exits.find((x) => x.id === "house")!;
+    expect(exitLanding(house, g.farmType)).toBeDefined();
+    const up = FarmMap.fromTiled(floorMapJson(floorLayout(1, 5))).exits[0]!;
+    expect(exitLanding(up, g.farmType)).toBeDefined();
+  });
+
+  it("lets the ladder up be used on every floor", () => {
+    for (let f = 2; f <= BUILT_FLOORS; f++) {
+      const map = FarmMap.fromTiled(floorMapJson(floorLayout(f, 5)));
+      expect(map.exits.map((e) => e.map)).toContain(`mine-${f - 1}`);
+      for (const e of map.exits)
+        expect(() => exitLanding(e, "standard"), `floor ${f}`).not.toThrow();
     }
   });
 });

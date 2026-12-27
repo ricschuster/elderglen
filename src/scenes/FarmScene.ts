@@ -92,7 +92,7 @@ import {
 import { pendingChoice } from "../core/professions";
 import { HALL_ART_MAP } from "../core/hall-art";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
-import { doorStops, isWalkThrough } from "../core/doorstep";
+import { doorStops, exitLanding, isWalkThrough } from "../core/doorstep";
 import { dateOf } from "../core/calendar";
 import {
   darknessIndoors,
@@ -2847,8 +2847,7 @@ export class FarmScene extends Phaser.Scene {
    * The hall's restored state is derived from the bundles (`hallRestored`).
    */
   private exitShutForFestival(exit: Exit): boolean {
-    const target = maps.get(resolveMapId(exit.map, this.state.farmType));
-    const at = target?.entry(exit.entry);
+    const at = exitLanding(exit, this.state.farmType);
     if (!at) return false;
     const clock = this.state.day.clock;
     return festivalStepShut(
