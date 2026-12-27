@@ -163,9 +163,7 @@ try {
     window.__game.scene
       .getScenes(true)
       .flatMap((s) => s.children.list)
-      .some(
-        (o) => o.type === "Text" && o.text.includes("Home: south-east"),
-      ),
+      .some((o) => o.type === "Text" && o.text.includes("Home: south-east")),
   );
   check("the map says the way home", home);
   // The fourteenth asked by the hermit's tower and was told "east", into the trees: the way follows the road.
