@@ -54,6 +54,22 @@ describe("tapUse", () => {
     expect(tapUse(g, m, can, 0, 0)).toBe("walk");
   });
 
+  it("a chest is set down from afar on open ground, path or soil; a torch is not", () => {
+    const g = startGame();
+    const m = map();
+    const chest: Held = { kind: "item", id: "chest", count: 1 };
+    expect(tapUse(g, m, chest, 1, 0)).toBe("use");
+    expect(tapUse(g, m, chest, 2, 0)).toBe("use");
+    // Taken: the old rule, so a tap beside it still opens or explains.
+    g.chests.add("farm", 1, 0, "chest");
+    expect(tapUse(g, m, chest, 1, 0, "farm")).toBe("other");
+    // In the village a tap with a chest in hand is a walk.
+    expect(tapUse(g, m, chest, 2, 0, "hearthwell")).toBe("other");
+    expect(tapUse(g, m, { kind: "item", id: "torch", count: 1 }, 2, 0)).toBe(
+      "other",
+    );
+  });
+
   it("seeds fit empty tilled soil only", () => {
     const g = startGame();
     const m = map();

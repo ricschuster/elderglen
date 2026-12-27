@@ -1,10 +1,13 @@
-import { isClear } from "./actions";
+import { isClear, isOpenGround } from "./actions";
 import { dateOf } from "./calendar";
+import { chestById } from "./chests";
 import { cropById } from "./crops";
 import { fertilizerById } from "./fertilizer";
+import { canStand } from "./furniture";
 import { cropOfSeed } from "./items";
 import type { FarmMap } from "./map";
 import { storeOf } from "./mapstore";
+import { mayPlaceOn, placeTag, placeableById } from "./placeables";
 import { machineById } from "./processing";
 import type { GameState } from "./save";
 import { sprinklerById } from "./sprinklers";
@@ -19,7 +22,7 @@ import { MIXED_SEED } from "./weeds";
  * - `use`: the item has a use on this tile, so the farmer walks beside it and
  *   uses the item once.
  * - `walk`: a soil-work item that has no use here, so the tap only walks.
- * - `other`: not a soil-work item (weapon, rod, chest, furniture and so on).
+ * - `other`: not a soil-work item (weapon, fishing rod, torch, furniture and so on).
  *   The scene keeps its old rule for these: a tap beside the farmer uses the
  *   item, a tap further away walks.
  */
@@ -39,6 +42,12 @@ export function isSoilWork(held: Held): boolean {
   );
 }
 
+const SET_DOWN = new Set(["chest", "pot", "decor", "rod"]);
+
+/** A chest, pot, decoration or lightning rod. Not a torch or a bomb: those are carried about in the hand. */
+const isSetDown = (id: string): boolean =>
+  SET_DOWN.has(placeableById(id)?.kind ?? "");
+
 /** Whether the held item has a use on tile (x, y), judged without using it. */
 export function tapUse(
   g: GameState,
@@ -46,7 +55,17 @@ export function tapUse(
   held: Held,
   x: number,
   y: number,
+  mapId?: string,
 ): TapUse {
+  // Set down from afar like a machine (note 148). Where it does not fit the old rule stays, so a tap beside says why.
+  if (held.kind === "item" && isSetDown(held.id)) {
+    const tag = placeTag(map, mapId);
+    if (g.day.over || !mayPlaceOn(held.id, tag)) return "other";
+    if (tag === "house")
+      return canStand(g, map, mapId!, x, y) ? "use" : "other";
+    const open = chestById(held.id) ? isOpenGround : isClear;
+    return open(g, map, x, y) ? "use" : "other";
+  }
   if (!isSoilWork(held)) return "other";
   return fits(g, map, held, x, y) ? "use" : "walk";
 }

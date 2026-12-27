@@ -405,7 +405,7 @@ export function initTapInput(farm: FarmScene): void {
     // only walks where it does not. Other items keep the old rule.
     const fit = hand
       ? "other"
-      : tapUse(farm.state, farm.map, held, tap.x, tap.y);
+      : tapUse(farm.state, farm.map, held, tap.x, tap.y, farm.mapId);
     const thing =
       hand || (tapObject(farm, tap.x, tap.y) && farm.walkBlocked(tap.x, tap.y));
     const exit = !!farm.map.exitAt(tap.x, tap.y);
@@ -657,7 +657,7 @@ export function tapActs(farm: FarmScene, tile: Vec): boolean {
     return false;
   const tapper = held.kind === "item" && isTapperItem(held.id);
   return !(
-    tapUse(farm.state, farm.map, held, tile.x, tile.y) === "use" &&
+    tapUse(farm.state, farm.map, held, tile.x, tile.y, farm.mapId) === "use" &&
     (tapper || farm.map.isWater(tile.x, tile.y))
   );
 }
