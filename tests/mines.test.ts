@@ -5,6 +5,8 @@ import { FarmMap } from "../src/core/map";
 import {
   BANDS,
   BUILT_FLOORS,
+  FLOOR_HEIGHT,
+  FLOOR_WIDTH,
   LADDER_CAP,
   bandOf,
   rockKindAt,
@@ -17,6 +19,7 @@ import {
   campItem,
   mineMapId,
   minesOpen,
+  pillarsOf,
 } from "../src/core/mines";
 import {
   crackGeode,
@@ -846,5 +849,17 @@ describe("the deeper mine (floors 11 to 120)", () => {
         (r) => r.kind === "hearthsilver",
       ),
     ).toBe(true);
+  });
+});
+
+describe("pit props (note 148)", () => {
+  it("stand for every wall inside the floor, and none in the rock round it", () => {
+    const walls = Array.from(
+      { length: FLOOR_WIDTH * FLOOR_HEIGHT },
+      () => false,
+    );
+    walls[0] = true;
+    walls[3 * FLOOR_WIDTH + 4] = true;
+    expect(pillarsOf(walls)).toEqual([{ x: 4, y: 3 }]);
   });
 });

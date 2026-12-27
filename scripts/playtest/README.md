@@ -68,6 +68,9 @@ the screens with that in their name.
 What the fresh players of note 148 stumbled on is kept by short scripts, each under a minute or so: `new-player-3s.mjs` (the way
 down in the mine, a full backpack, the rod from a few tiles off), `mine-dig.mjs`, `way-parts.mjs`, `ways.mjs`, `cast.mjs`, `dark.mjs`
 and `resume.mjs`.
+`SAVE_FILE=<file> node scripts/playtest/tap-sweep.mjs` loads a saved farm by touch and taps every person, counter, sign and way out
+on every map, and checks the way words and the goal box (about 6 minutes). `MAPS=farm,store` and `THINGS=<regex>` cut it down.
+A few findings are the script's own: a scene that starts on arrival, or a tap that hits the debug button.
 `SAVE_FILE=<file> node scripts/playtest/finish.mjs` loads a save that `npm run sim:finish` wrote on the day its Last Seat
 was done (`SIM_SAVE=<file>`) and plays the ending from it (note 143 F1). It needs that file, so `all.mjs` leaves it out.
 `node scripts/playtest/all.mjs [name ...]` runs every playtest that can pass or fail, one after the other, and prints a

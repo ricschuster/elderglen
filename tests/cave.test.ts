@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   BAT_FRUIT,
   BAT_ODDS,
+  CAVE_AGAIN,
   CAVE_MAP,
   CAVE_MARK,
   FarmCave,
@@ -242,5 +243,19 @@ describe("the free dehydrator", () => {
     });
     expect(m.inventory.count("morel-dried")).toBe(1);
     expect(m.cave.dehydrator).toBeUndefined();
+  });
+});
+
+describe("putting the cave off (note 148)", () => {
+  it("asks again after a week, not every morning, and keeps the offer", () => {
+    const c = new FarmCave();
+    c.addEarnings(CAVE_MARK, 5);
+    const day = c.arrivalDay!;
+    expect(c.due(day)).toBe(true);
+    c.putOff(day);
+    expect(c.pending).toBe(true);
+    expect(c.due(day + 1)).toBe(false);
+    expect(c.due(day + CAVE_AGAIN - 1)).toBe(false);
+    expect(c.due(day + CAVE_AGAIN)).toBe(true);
   });
 });

@@ -157,8 +157,15 @@ Filled in as packages land.
 counter, sign and way out on every map of a saved farm and checks the way words, the goals and the goal box; (2) test players get one short
 mission each from a saved farm (buy seeds, reach the mine, catch a fish, cook or smelt, give a gift, hand in at the hall), about 30
 commands; (3) only then the long runs, by touch on day 60 and by keys on day 29, as the final exam. Player 31 was stopped for this.
-The first try of the sweep, farm and general store of day 60: 64 taps in 80 s, 17 findings, not yet sorted into real ones and the
-script's own. To look at first: the mailbox by its foot, the barn's door, Alder and Dorrie behind the counter, the furnace where the house door is.
+The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 572 taps after the fixes, all of them the script's own
+(a heart event on arrival, the debug button) or trifles.
+
+| Mission | Commands (wasted) | Rated 3 or more | Answer |
+| --- | --- | --- | --- |
+| 1, buy, plant and water (touch, day 60) | 44 (20) | Store door opened the Request Board; a tap on the shopfront did nothing; huge names; map words behind a button | All fixed; to be replayed |
+| 2, reach the mine | 33 (2) | Pillars looked like blocks to break; no floor number; the goal box over the mine door; the gilded letter; three callers at one door | Pit props, "The mine, floor N", the box makes room, letter gone, one caller a morning; to be replayed |
+| 3, catch a fish (touch, day 29) | 19 (2) | The panel hid the whole pond; a full cast fell on dry ground | Panel at one side, line, float and landing ring drawn, a long cast drops in the nearest water; to be replayed |
+| 4, give a gift; 5, hand in at the hall | running | | |
 
 - **#1207 is merged.** Everything since is on `fix/nothing-above-two`, not pushed.
 - **Fresh players under the stricter rule** (nothing rated 3 or more): 17 (touch), 19 and 22 (keys) passed. 27 and 28 played the
