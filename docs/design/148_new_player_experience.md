@@ -179,6 +179,8 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | 15, weapon, fight and smelt again (day 60) | 53 (8), 4 of 5 | The farmer lost behind see-through trees; a full backpack kept the bar in the furnace and a thing was thrown away | See-through trees are drawn behind the farmer; the furnace offers to ship the stack worth least |
 | 16, fish and gift again (day 29) | 28 (7), 4 of 5 | **Nothing: passed.** At 2: a visitor's scene swallowed a tap; the store was still shut | |
 | 17, weapon, fight and smelt again (day 60) | 46 (6), 4 of 5 | "Dropped 1 gloop jelly", but with a full backpack it stayed on the ground unsaid and was taken for lost | The line says that it lies on the ground, and why. Played again inside the long run on day 60 |
+| 18, long run by touch (day 60) | about 120, 4 of 5, would play again | Forty plants watered one tap each: the drawn row was not noticed; Craft and Hats stood where a finger walks north | A tip after the third single bed, "11 beds watered." after a drawn row; by touch both buttons are gone, the Menu has them |
+| 19, long run by keys (day 29) | about 122 (30), 4 of 5, would play again | The village hall took 12 commands to find; a rock closed the way north and nothing said so | The map's Hearthwell button leads to the hall; pushing at a rock or a branch names it and its tool; a click with a tool or the rod on a person talks to them |
 
 - **#1207 is merged.** Everything since is on `fix/nothing-above-two`, not pushed.
 - **Fresh players under the stricter rule** (nothing rated 3 or more): 17 (touch), 19 and 22 (keys) passed. 27 and 28 played the
