@@ -115,13 +115,6 @@ Filled in as packages land.
 
 ### Coordinator's state (2026-12-26, morning, now history)
 
-**Way of testing since 2026-12-27 (owner's choice):** long players were slow, so (1) `scripts/playtest/tap-sweep.mjs` taps every person,
-counter, sign and way out on every map of a saved farm and checks the way words, the goals and the goal box; (2) test players get one short
-mission each from a saved farm (buy seeds, reach the mine, catch a fish, cook or smelt, give a gift, hand in at the hall), about 30
-commands; (3) only then the long runs, by touch on day 60 and by keys on day 29, as the final exam. Player 31 was stopped for this.
-The first try of the sweep, farm and general store of day 60: 64 taps in 80 s, 17 findings, not yet sorted into real ones and the
-script's own. To look at first: the mailbox by its foot, the barn's door, Alder and Dorrie behind the counter, the furnace where the house door is.
-
 - **Branches:** `feat/new-player-experience` in the main folder is the branch the packages are merged into; it goes to `main`
   by pull request. Packages are built in worktrees under `.claude/worktrees/` (`node_modules` is a symlink there, never
   committed): `np-goals` (`wp/np-goals`, G1), `np-reading` (`wp/np-reading`, R1), `np-front` (`wp/np-front`, F1, built by Claude).
@@ -159,6 +152,13 @@ script's own. To look at first: the mailbox by its foot, the barn's door, Alder 
 - **Seen once, not explained:** the page reloaded by itself on entering the store in three early runs of `reading.mjs`.
 
 ### Coordinator's state (2026-12-27)
+
+**Way of testing since 2026-12-27 (owner's choice):** long players were slow, so (1) `scripts/playtest/tap-sweep.mjs` taps every person,
+counter, sign and way out on every map of a saved farm and checks the way words, the goals and the goal box; (2) test players get one short
+mission each from a saved farm (buy seeds, reach the mine, catch a fish, cook or smelt, give a gift, hand in at the hall), about 30
+commands; (3) only then the long runs, by touch on day 60 and by keys on day 29, as the final exam. Player 31 was stopped for this.
+The first try of the sweep, farm and general store of day 60: 64 taps in 80 s, 17 findings, not yet sorted into real ones and the
+script's own. To look at first: the mailbox by its foot, the barn's door, Alder and Dorrie behind the counter, the furnace where the house door is.
 
 - **#1207 is merged.** Everything since is on `fix/nothing-above-two`, not pushed.
 - **Fresh players under the stricter rule** (nothing rated 3 or more): 17 (touch), 19 and 22 (keys) passed. 27 and 28 played the
