@@ -183,12 +183,12 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | 19, long run by keys (day 29) | about 122 (30), 4 of 5, would play again | The village hall took 12 commands to find; a rock closed the way north and nothing said so | The map's Hearthwell button leads to the hall; pushing at a rock or a branch names it and its tool; a click with a tool or the rod on a person talks to them |
 | 20, long run by touch again (day 60) | about 150 (20), 4 of 5, would play again | A full backpack away from home left only Trash; three slots of each toolbar row never found; the lead to the farm ended at the wood's edge at night | Pack: "Send home" ships a stack while the backpack is full; Row pages through every slot ("1-9 / 24"); "Lead me home" goes to the house door |
 | 21, long run by keys again (day 29) | about 118 (15), 4 of 5, would play again | Watering by keys: Space did nothing and holding C while walking did not work, though the card promised it; the crop box covered the farmer | Both work now, with a tip after the third single bed; no crop box beside a farmer with the can, the hoe or seeds in hand |
+| 22, long run by touch again (day 60) | about 116 (12), 4 of 5, would play again | A full backpack: loot and a fish stayed on the ground, and nothing said how to make room | Every such message names "Send a stack home from the Pack in the Menu"; the Pack says it too; an empty jar says what it takes; fishing lines no longer overlap |
+| 24, long run by keys again (day 29) | about 112 (12), 4 of 5, would play again | Nothing above 2 | **Passed** |
+| 25, long run by touch again (day 60) | 130 (9), 4 of 5, would play again; two days, not three | Nothing above 2 | **Passed**; the coop now also says how to make room |
 
-- **#1207 is merged.** Everything since is on `fix/nothing-above-two`, not pushed.
-- **Fresh players under the stricter rule** (nothing rated 3 or more): 17 (touch), 19 and 22 (keys) passed. 27 and 28 played the
-  later farms on the tablets and did not; their points are answered below.
-- **Left:** the later farms once more on this build (day 60 by touch, day 29 by keys); the full playtest round and `npm run check`; the pull request;
-  the last build on both tablets.
+- **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
+- **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.
 - **Reports to the owner** as summary tables with a clear verdict.
 
 #### What the fresh players met on the new build
