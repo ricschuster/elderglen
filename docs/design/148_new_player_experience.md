@@ -424,6 +424,18 @@ control, shop and hall on day 1. One thing cost 4 and two cost 3, so it did not 
 
 Check: `scripts/playtest/round.mjs`, `tests/movement.test.ts`.
 
+**Player 21** (keys, Standard farm, 150 commands, days 1 to 4, on ba7e3824): frustration 2 of 5, would play on, planted 4 commands after
+control, shop and hall on day 1. One thing cost 3, so it did not pass.
+
+| Met | Cost | Answer |
+| --- | --- | --- |
+| Stones and sticks under the cliff and by the house stopped it dead on the way home, as they did player 20 | 3 | Seven pieces that shut the short way from the Forest road are gone from the Standard farm; the farmer steps round two in a row, and with any tool: only before what that tool clears do they stand a second longer |
+| No wild good met | 2 | Open; one is named with its place and picture |
+| The reach of clicks; tags stack; crowns hide the trunk | 2 | Open |
+| The gilded letter; the toolbar at the top; the road's straight edge through the cliff | 1 | Open |
+
+Check: `scripts/playtest/round.mjs`, `tests/movement.test.ts`.
+
 #### Oriel's trunk (owner, 2026-12-26: "Player be able to find it")
 
 The trunk of odd seeds the letter names (note 09, "Legacy") stands in the farmhouse from the first day, by the back wall in sight

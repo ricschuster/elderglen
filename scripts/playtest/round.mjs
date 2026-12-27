@@ -68,13 +68,18 @@ try {
     check("walks round a stone", past.x > clear.x, JSON.stringify(past));
     await bot.select(3);
     await put(clear.x - 2, clear.y);
-    const front = await hold("KeyD", 3500);
+    const front = await hold("KeyD", 700);
     check(
       "stands before it with the pick",
       front.x === clear.x - 1,
       JSON.stringify(front),
     );
   }
+  // The short way from the Forest road to the house, under the cliff: players 20 and 21 both stuck fast there.
+  await bot.select(2);
+  await put(46, 5);
+  const home = await hold("KeyD", 5000);
+  check("under the cliff to the house", home.x > 58, JSON.stringify(home));
   await go("hearthwell", "from_hall");
   await bot.select(1);
   for (const [from, key, ok] of [

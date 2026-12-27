@@ -55,8 +55,18 @@ export function creatureWaiting(farm: FarmScene): boolean {
 const ROUND_AFTER_MS = 300;
 const round: { ms: number; side: -1 | 0 | 1 } = { ms: 0, side: 0 };
 
-/** The tools that work on what stands in the way: with one in hand the farmer stays in front of it. */
-const CLEARS = ["axe", "pickaxe", "scythe"];
+/** In front of what the tool in hand clears, the farmer stands longer: most likely they mean to use it. */
+const WORK_AFTER_MS = 1200;
+
+/** Whether the tool in hand clears what lies on this tile. */
+function clears(farm: FarmScene, { x, y }: Vec): boolean {
+  const held = heldAt(farm.state, farm.selected);
+  if (held.kind !== "tool") return false;
+  const g = farm.state;
+  if (held.tool === "axe") return g.twigs.at(x, y) || !!g.trees.at(x, y);
+  if (held.tool === "pickaxe") return !!farm.rocks()?.at(x, y);
+  return held.tool === "scythe" && g.weeds.at(x, y);
+}
 
 /** A farmer who keeps pushing at one stone, post or wall end by the keys or the stick walks round it (note 148). */
 function stepRound(
@@ -76,20 +86,14 @@ function stepRound(
     return to;
   }
   if (round.ms === 0) {
-    const held = heldAt(farm.state, farm.selected);
-    const ahead = facingTile(to, PLAYER, farm.facing, ts);
-    // Something to use, or to clear with the tool in hand: the player means to stand here.
-    if (
-      farm.actionPrompt() ||
-      (held.kind === "tool" &&
-        CLEARS.includes(held.tool) &&
-        !farm.map.isBlocked(ahead.x, ahead.y))
-    )
-      return to;
+    // Something to use: the player means to stand here.
+    if (farm.actionPrompt()) return to;
     round.side = side;
   }
   round.ms += dtMs;
-  if (round.ms < ROUND_AFTER_MS) return to;
+  const ahead = facingTile(to, PLAYER, farm.facing, ts);
+  if (round.ms < (clears(farm, ahead) ? WORK_AFTER_MS : ROUND_AFTER_MS))
+    return to;
   const slide = round.side * push;
   return move(
     to,

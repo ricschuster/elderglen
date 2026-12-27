@@ -166,6 +166,14 @@ describe("laneRound", () => {
     const wall = (x: number, y: number) => x >= 5 && y >= 5;
     expect(laneRound(at(4.6, 5.95), { x: 1, y: 0 }, feet, T, wall)).toBe(-1);
   });
+  it("goes round two in a row, but not three", () => {
+    const row = (n: number) => (x: number, y: number) =>
+      x === 5 && y >= 5 && y < 5 + n;
+    const right = { x: 1, y: 0 };
+    expect(laneRound(at(4.6, 6.9), right, feet, T, row(2))).toBe(1);
+    const shut = (x: number, y: number) => x === 5 && y > 2 && y < 8;
+    expect(laneRound(at(4.6, 5.5), right, feet, T, shut)).toBe(0);
+  });
   it("stays before a long wall, on a diagonal and on open ground", () => {
     const wall = (x: number) => x === 5;
     const to = at(4.6, 5.5);

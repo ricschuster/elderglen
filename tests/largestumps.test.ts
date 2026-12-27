@@ -113,9 +113,9 @@ describe("the large stumps on the maps", () => {
     expect(counts("farm")).toEqual({
       large: 42,
       trees: 228,
-      rocks: 350,
-      weeds: 300,
-      twigs: 450,
+      rocks: 347,
+      weeds: 299,
+      twigs: 447,
       logs: 24,
     });
     expect(counts("farm-woodland")).toMatchObject({ large: 6, trees: 46 });
