@@ -24,7 +24,8 @@ treasure. The player finds out who the plate is for.
 
 **Kestrey** began with a lamp. Aldith, a carter's daughter, hung one on her doorsill at **Highsill** and woke to find nine
 strangers in her kitchen. She fed them, then walked west building a house and hanging a lamp at each day's end. The road
-was the **Candleway**; country people called it the **Long Lane**. Its twelfth and last house stood at Hearthwell, where
+was the **Folkway**, its old name; in common speech it became the **Queensroad**, after Queen Edony (owner, 2026-12-26,
+`149_ring2_and_3_lore.md`, replaces "Candleway" and "Long Lane"). Ring 1 uses neither: in the valley it is only "the road". Its twelfth and last house stood at Hearthwell, where
 the black soil was, and where short, hatted people fed her until she could not stand. That house is the hall. Its table
 was made long because nobody was to be told to wait.
 
@@ -129,7 +130,7 @@ used, so a proper search before release is still worth doing.
 | Name | What | Considered against |
 | --- | --- | --- |
 | Kestrey | The kingdom | None known in either |
-| Candleway, Long Lane | The road, its formal and country names | None known. "Lane" is also Aldreth's alias, on purpose |
+| Folkway, Queensroad | The road, its old and its common name; not used in ring 1 | None known, from memory only. Search both before release |
 | Highsill | The first lamp, the queen's house | None known |
 | The twelfth house | The hall, in old texts | None known |
 | Serving Night | The old Midwinter | None known |
@@ -143,7 +144,7 @@ used, so a proper search before release is still worth doing.
 | Wilmot Crumb, Nettie Crumb | Table-warden and his daughter | None known. "Table-warden" is a kitchen office here; Tolkien has a Warden of the Houses of Healing, so never write "house-warden" |
 | Quoin | Stonekeeper dwarf (a corner stone) | Not a Norse dwarf name. None known |
 | Ferrow | Lampwright dwarf | Not a Norse dwarf name. None known |
-| Vesperine | Elf of the orchards | None known |
+| Vesperine | Elf of the orchards. Thalwen's sister, and she lives in Evenglade (`149_ring2_and_3_lore.md`); ring 1 must not hint at it further | None known |
 | Sewal, Anselm, Perkin | Clerks and a page | Medieval names. None known |
 | Jessamy Reed | Miller | None known |
 | Dickon Carter, Sister Avice, Davy of the post | Guests | Common names. None known |

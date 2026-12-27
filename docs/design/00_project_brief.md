@@ -86,7 +86,9 @@ Layers share one core: the day cycle, farming, and community bundles.
 2. **Layer 2, the regions (ring 2).** About 4 or 5 biomes gated by tool or
    bridge upgrades. Centre 2 sits at a crossroads and draws on several regions.
 3. **Layer 3, the dark edge (ring 3).** Optional, late, high risk, entered in
-   runs. Centre 3 may sit here. Not settled.
+   runs. Centre 3 is the lamps of the old road's houses, the last of them in
+   Highsill (settled in outline 2026-12-26, `149_ring2_and_3_lore.md`). The war there does
+   not end; ring 3 is about the old alliance coming back.
 
 Pacing target for an experienced player: about 1.5 years in game for centre 1,
 about the same for centre 2, about 1 year for centre 3.
@@ -133,6 +135,7 @@ these is ruled out forever.
   Direction: build the name from the lore names (Brimmers, Thimblemoss,
   Hearthwell, The Long Table), which the reader liked.
 - Engine and language (needs an ADR).
-- What centre 3 is (issue #5).
+- How centre 3 plays (issue #5). What it is, the lamps of the road's houses, is
+  settled in outline in `149_ring2_and_3_lore.md`.
 - Whether ring 3 has combat, and how much.
 - The repo licence: decided, see `docs/decisions/0006-project-licence.md`.

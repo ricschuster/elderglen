@@ -56,13 +56,14 @@ Agreed so far:
 - **Pacing target.** If centre 1 takes about 1.5 years for an experienced
   player, centre 2 takes about the same, and centre 3 about 1 year. Three may
   be enough in total, depending on the architecture.
-- **Centre 3 exists.** Decided. What it is remains open.
+- **Centre 3 exists.** Decided. It is the lamps of the old road's twelve houses,
+  not another hall (settled in outline 2026-12-26, `149_ring2_and_3_lore.md`). What
+  each lamp asks for in play is open.
 
 Open (see issue #5):
 
-- What is centre 3, and how does it differ from centres 1 and 2 in mechanics
-  rather than just scale? A frontier project that pushes back the ambient
-  threat is one idea but is not a settled fit.
+- How does centre 3 differ from centres 1 and 2 in mechanics rather than just
+  scale? What it is, is settled above.
 - Does each centre change the bundle format (gather-and-hand-in checklist,
   multi-step build and stock, long-running supply chain), or keep one format at
   a bigger scale?
@@ -92,8 +93,9 @@ must be original.
   2 or 3 neighbours, not only the hub, and unlocked waystations give fast
   travel late.
 - **Ring 3, the dark edge.** The source of the ambient threat, with visible
-  corruption that creeps toward unrestored ring 2 regions. Centre 3 would sit
-  here, but what centre 3 is remains open (issue #5).
+  corruption that creeps toward unrestored ring 2 regions. Centre 3 is
+  the lamps of the road's houses, and the last lamp is in Highsill, here
+  (`149_ring2_and_3_lore.md`, issue #5).
 
 Leaning for ring 3 (not settled): something like the original's late-game
 volcano. Optional, late, entered in runs, high risk and high reward, with rare

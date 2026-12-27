@@ -90,8 +90,10 @@ remains of an old waystation, and finishing the hall bundles restores it.
 
 - Wants what a dark lord wants: rule from the darkness. This is a general
   fantasy trope.
-- Off limits: a ring, an eye, a tower, orcs, "one thing that must be
-  destroyed", and any name close to a Tolkien name.
+- Off limits: a ring, an eye, a tower, "one thing that must be
+  destroyed", and any name close to a Tolkien name. Orcs were on this list until
+  2026-12-26: they are general fantasy and allowed, with a look, names and ways of
+  our own (`149_ring2_and_3_lore.md`).
 - Direction: the Hollow Crown, an empty crown and robes that rule without a
   body, with shadow and a great voice mixed in. Working title only.
 - Seen or unseen (decided 2026-10-27, after a reader could not tell): he is
@@ -275,7 +277,7 @@ the same kind are not alike.
   the price is high, a little under Stardew's, so that year 1 is unlikely.
   Exact numbers come at tuning (`07_tuning_numbers.md`).
   Seller (decided 2026-10-28): an odd one-off elf, a woman, who is not one of
-  the elf house heads. She sells the pin once the player reaches a friendship
+  the heads of the elves' Keepings. She sells the pin once the player reaches a friendship
   level with her, in the way of Krobus's shop. She lives by the sea in ring 1,
   so she is the first elf the player meets and the pin is available in ring 1.
   The owner likened her harbour to the one in the west in The Lord of the
@@ -345,15 +347,16 @@ the same kind are not alike.
   lamp-makers, who make tools and the lamps the Smoulderer's ash dims (and so
   tie to tool upgrades).
 - Elves (decided 2026-10-27): kept broad on purpose. An ancient people who like
-  many things and act as stewards of land and creatures. Gardens and seeds are
-  one hook, and the arts are another: music, weaving and decoration, which fit
+  many things and act as stewards of land and creatures. Stewardship is one hook
+  (not gardening, owner 2026-12-26), and the arts are another: music, weaving and decoration, which fit
   tailoring and furnishing (`10_customisation.md`). Not tied to Tolkien's
   elves; the traits are our own and get fixed when ring 1 and ring 2 are
   designed (M5). Elves live in the ring 2 haven.
-  One people, several houses (decided 2026-10-27): the elves are one people
-  split into houses, in the way of Tolkien's elves. The number of houses is
-  not fixed. It is settled when rings 2 and 3 are designed. Each house needs
-  its own traits and names, so two houses are not alike.
+  One people, four Keepings (decided 2026-12-26, replaces the "houses" of
+  2026-10-27): Water, Trees, Living Things and Memory. An elf is not born into
+  one; each chooses, once grown, what to be a steward of. Say Keeping, never
+  house, for the elves: the twelve houses are the ones along the road. See
+  `149_ring2_and_3_lore.md`.
 - Tall road-folk, stout craftspeople, fey wanderers and odd one-offs also pass
   through the crossroads town.
 - The valley village is mostly the hatted folk.
@@ -425,8 +428,8 @@ nothing and she never mentions it (see Neglect).
   Until stage 4 every player-facing place reads "Lane" (debug menu: "Lane (Aldreth)"; note 146 G15).
 - **Her old line (decided, 2026-11-09, ADR 0013).** She descends from the old
   ruling line of the kingdom the dark lord broke, and it matters to the ending
-  (ring 3, centre 3 #5, M6). How is not designed, and it waits for ring 2 (#20)
-  and then ring 3, not for ring 1. The limits stay: no hidden crown, no
+  (ring 3, centre 3 #5, M6). How she descends, and her part in ring 3, are settled in
+  outline in `149_ring2_and_3_lore.md` (2026-12-26). It is not for ring 1. The limits stay: no hidden crown, no
   reforged sword, no claim to a throne, no heir who must take a seat. The empty
   crown is the dark lord's emblem and does not become hers. This amends the
   2026-10-28 no hidden crown line above, which now reads as no crown she uses.
@@ -519,16 +522,17 @@ nothing and she never mentions it (see Neglect).
   woman on the beach asks the player to find a keepsake of her husband's (checked
   on the saved Special Orders page). Ours: she gives the player a small token from
   her old home to take to the haven elf, and the player brings back a keepsake
-  that answers it, ending in a quiet scene. Whether she then sails, stays, or has
-  a part in ring 2 or ring 3 is open.
+  that answers it, ending in a quiet scene. Settled 2026-12-26
+  (`149_ring2_and_3_lore.md`): the haven elf is her sister Vesperine, Thalwen stays, and
+  Vesperine comes to visit her. Ring 1 does not hint at it further.
 - **Voice (decided).** Dreamy and courteous, with plans that slip: soft,
   old-fashioned politeness, a little drifting, and "before I go" or "tomorrow,
   perhaps" that never lands. Distinct from the warden head (dry, brief) and the
   hermit (scatty).
 - **The pin (decided).** At 3 hearts she opens the half-packed trunk and sells
   the pin she had packed for the voyage, since she is not using it yet.
-  Open: the haven elf's slot in ring 2, the keepsake and token, whether she
-  leaves or stays, and the pin's exact price (tuning note 07).
+  Open: the keepsake and token, and the pin's exact price (tuning note 07). Who
+  the haven elf is, and that Thalwen stays, are settled in `149_ring2_and_3_lore.md`.
 
 ### The hermit witch, owner answers (2026-11-09, partial, #178)
 
@@ -635,8 +639,8 @@ ordinary, neighbourly reasons. That fills the table, which brings back the bridg
   can guess it was Edony, saying goodbye to one small place among many. The extra plate, the scattered song, the last
   page and Lane's first errand lead to it.
 - **Dropped from note 144:** the valley feeding the whole road and the crowds of refugees. The
-  child sent west is dropped too (decided): the visit is only a goodbye. How Aldreth descends from the old line needs
-  another explanation, for ring 2 or 3. Built pages, hall scenes and Lane's note trail still tell the old version. They
+  child sent west is dropped too (decided): the visit is only a goodbye. How Aldreth descends from the old line is settled in
+  `149_ring2_and_3_lore.md`: Edony's family stayed in Highsill, and in each generation one of them walks the road. Built pages, hall scenes and Lane's note trail still tell the old version. They
   are listed under "To rewrite" in note 144.
 - **The long history (decided, owner's telling).** This replaces "a dark lord broke the kingdom" in "The lore so far".
   1. An age ago the evil rose to huge power and was at last pushed back.
@@ -657,9 +661,9 @@ ordinary, neighbourly reasons. That fills the table, which brings back the bridg
   so they cut the name out wherever they found it, the same thinking that hid the valley. It backfired: with no name
   left, people forgot there was anything to watch for. The player learns this in ring 2 or 3. Ring 1 shows only the
   gap (note 144). _Considered:_ no gap; someone else's name; nothing like it (Stardew, from memory, unchecked).
-- Open: why his name stood in the hall's guest book at all; how a war in ring 3 fits the tone rules (no scares) and "Highsill now" above; how the elves' leaving is made
-  our own (ADR 0003) and what it means for Oriel and Thalwen; and the road's name (Candleway in note 144; the owner
-  said "queensroad").
+- **Settled since (2026-12-26, `149_ring2_and_3_lore.md`):** why his name stood in the hall's guest book (a guest wrote it as a warning);
+  how the war in ring 3 fits the tone rules; why the elves leave, and what it means for Oriel and Thalwen; and the road's
+  name: the Folkway of old, the Queensroad in common speech. Ring 1 uses neither name.
 
 ## Cast balance
 
@@ -744,6 +748,8 @@ Open: how big the town is and how many homes it needs (see the cast list, #136).
 - No lose state. Passing out means starting a new day at home with a small
   cost, as in Stardew Valley. Nothing ends the game or deletes progress.
 - The dark lord is never seen (see above).
+- The war in ring 3 is real and near, but the player never fights in it and sees only
+  what it leaves behind (settled in outline 2026-12-26, `149_ring2_and_3_lore.md`).
 
 ## Neglect
 
@@ -778,12 +784,12 @@ Rule for this game, in the same spirit:
 - The exact mapping of the five bundles to unlocks (#21).
 - How to phase the cast toward the long-term size.
 - Marriage: the open questions in `12_marriage.md`.
-- The number of elf houses, and what sets each apart (settled with rings 2 and
-  3). The dwarf groups are decided above.
+- The four Keepings of the elves: their heads and looks. The Keepings themselves
+  are settled in `149_ring2_and_3_lore.md`. The dwarf groups are decided above.
 - The Wanderer's true name, what he gives at each road, and how he differs
   from Tolkien's Gandalf.
 - The hermit witch's dish (Remembrance stew) exact spice and flower items, and exact ring prices (note 07).
-- The warden head: how her old line matters to the ending (parked for ring 3, #5, M6, after ring 2), exact
+- The warden head (her old line and her part in ring 3 are settled in outline in `149_ring2_and_3_lore.md`): exact
   items, counts and gift values of the stage 1 trail, the shop list and token
   prices, the board's order list, the exact stops and milestones for the stage 5 errands, and whether she should be
   a woman (stays a woman for now). Her tie to Oriel, the note trail, the mark,
@@ -791,5 +797,7 @@ Rule for this game, in the same spirit:
   the stage 5 errand plan are decided above.
 - Who fills the open named slots in the cast balance table.
 - The crossroads town's full building list.
-- The shadow in ring 3 (issue #5). Its place is Highsill, decided above.
+- Ring 3 in play (issue #5): what each lamp asks for, and which monsters there are
+  besides orcs. In outline it is settled in `149_ring2_and_3_lore.md`: the war does not
+  end, and the main thrust is the alliance coming back.
 - Whether any of this needs an ADR once settled.
