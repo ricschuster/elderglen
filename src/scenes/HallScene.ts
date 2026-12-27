@@ -1,3 +1,4 @@
+import { currentGoal } from "../core/goals";
 import { itemWords } from "../core/itemwords";
 import { audio } from "../audio/engine";
 import { isToolId } from "../core/toolitems";
@@ -76,7 +77,8 @@ export class HallScene extends Phaser.Scene {
       y: 64,
       w: 400,
       title: "Bundles",
-      visible: 5,
+      // The Larder has six.
+      visible: 6,
       rowH: TOUCH_ROW_H,
       onCursor: () => this.refresh(),
     });
@@ -121,7 +123,9 @@ export class HallScene extends Phaser.Scene {
     const list = hall.bundlesIn(this.room);
     const wants = (b: BundleDef) =>
       held.some((id) => !hall.problem(inventory, b.id, id));
-    const first = list.findIndex(wants);
+    const goal = currentGoal(this.state)?.bundle;
+    const meant = list.findIndex((b) => b.id === goal && wants(b));
+    const first = meant >= 0 ? meant : list.findIndex(wants);
     const open =
       first >= 0 ? first : list.findIndex((b) => !hall.complete(b.id));
     if (hall.roomStatus(this.room) === "ready" && open > 0)
@@ -273,14 +277,16 @@ export class HallScene extends Phaser.Scene {
       audio.sfx("ui.error");
       return this.say(refused);
     }
+    g.goals.gave = bundleId;
     if (g.hall.complete(bundleId) && !was) this.finished(bundleId, paid);
     else {
       audio.sfx("bundle.item");
       const now = g.hall.have(bundleId, slot.id);
       const many = slot.count > 1 ? ` (${now - before})` : "";
       const more = slot.count - now;
+      const left = def.required - g.hall.handedIn(bundleId).length;
       this.say(
-        `Handed in: ${itemWords(itemId)}${many}.${more > 0 ? ` ${more} more to go.` : ""}`,
+        `Handed in: ${itemWords(itemId)}${many}. ${more > 0 ? `${more} more to go.` : `${left} more to finish ${def.name}.`}`,
       );
     }
   }

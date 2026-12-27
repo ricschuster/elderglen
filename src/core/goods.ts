@@ -426,6 +426,23 @@ export function whereFromSlot(slot: BundleItem): string {
   }.`;
 }
 
+/**
+ * The same for this player: a made good whose machine stands on the farm, or can be built, says so. "You learn to
+ * build one at farming level 4" to somebody who has one read as if it was still out of reach (note 148, player m5).
+ */
+export function howFromSlot(g: GameState, slot: BundleItem): string {
+  const kind = MADE[slot.id] ? slot.id : categoryOf(slot.id);
+  const m = slot.anyOf || !kind ? undefined : MADE[kind];
+  if (!m) return whereFromSlot(slot);
+  const word = goodWord(m.machine);
+  if (machineStands(g, m.machine))
+    return `${m.text} You have ${countWord(m.machine)}.`;
+  const r = machineRecipe(m.machine);
+  return r && known(g, r)
+    ? `${m.text} You know how to build the ${word}: look under Craft.`
+    : whereFromSlot(slot);
+}
+
 // ---- what can be done about it today ----------------------------------------
 
 /** `now`: go and get it. `growing`: it stands in the soil. `work`: something else comes first. `wait`: not in season. */

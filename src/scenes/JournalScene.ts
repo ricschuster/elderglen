@@ -161,10 +161,13 @@ export class JournalScene extends Phaser.Scene {
     if (this.section === "goals") {
       const goals = openGoals(g, loadDeviceSettings());
       const shown = currentGoal(g)?.id;
+      const lead = (id: string): number =>
+        id === shown ? 2 : id === `hall:${g.goals.gave}` ? 1 : 0;
       this.lines = goalView(
         g,
-        // The one on screen leads, also when it was pinned from further down.
-        [...goals].sort((a, b) => +(b.id === shown) - +(a.id === shown)),
+        // The one on screen leads, also when it was pinned from further down. Next the bundle just given to: it fell
+        // far down the list, as if it was gone (note 148, player m5).
+        [...goals].sort((a, b) => lead(b.id) - lead(a.id)),
         this.expanded,
         shown,
         this.selected,

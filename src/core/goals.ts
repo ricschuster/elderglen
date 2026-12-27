@@ -17,7 +17,7 @@ import {
   countWord,
   listWords,
   prospect,
-  whereFromSlot,
+  howFromSlot,
   type Prospect,
 } from "./goods";
 import { isNum, isObject } from "./guards";
@@ -37,6 +37,8 @@ import { SHOPS, VILLAGERS, dayContext } from "./villagers";
 
 /** Saved with the game (`goals`). */
 export interface GoalsState {
+  /** The bundle that was last given to in the hall this session: the journal keeps it near the top. */
+  gave?: string;
   /** The goal the player chose to keep on screen. */
   pinned?: string;
   /** Goals met, with the day. 0 for one that was met before goals were kept, which is never news. */
@@ -501,6 +503,7 @@ function planOf(
 
 /** The bundle's lines: what is near, what waits, and how to get the first of them. */
 function hallHow(
+  g: GameState,
   def: BundleDef,
   missing: readonly MissingGood[],
   need: number,
@@ -535,10 +538,14 @@ function hallHow(
     ...row("You carry", pack),
     ...row("You can get now", near),
     ...row("Growing", by("growing")),
-    ...row("Needs something first", by("work")),
+    ...by("work").map(
+      (m) => `Needs something first: ${names([m])} (${m.prospect.todo})`,
+    ),
     ...[...waits].flatMap(([s, list]) => row(`Waits for ${s}`, list)),
     ...(lead && !pack.length
-      ? [`${lead.name}: ${whereFromSlot(lead.slot)}`]
+      ? [
+          `${lead.name.charAt(0).toUpperCase()}${lead.name.slice(1)}: ${howFromSlot(g, lead.slot)}`,
+        ]
       : []),
   ];
 }
@@ -579,6 +586,7 @@ export function hallGoals(g: GameState): GoalView[] {
         how: [
           ...(plan.atHall ? [HALL_WAY, shelfOf(b)] : []),
           ...hallHow(
+            g,
             b,
             missing,
             b.required - g.hall.handedIn(b.id).length,
