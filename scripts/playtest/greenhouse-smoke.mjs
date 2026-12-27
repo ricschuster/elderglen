@@ -105,6 +105,12 @@ const night = async () => {
     if (g.scene.isActive("report")) g.scene.getScene("report").close();
   });
   await sleepMs(300);
+  await closeBox();
+  // The night ends in the own bed: go back to the greenhouse.
+  await farm((g, f) => {
+    f.travel("greenhouse", "door", { x: 9, y: 14 });
+  });
+  await sleepMs(1500);
 };
 await night();
 const grown = await farm(

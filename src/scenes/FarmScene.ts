@@ -5059,7 +5059,8 @@ export class FarmScene extends Phaser.Scene {
           padding: { x: 4, y: 2 },
         })
         .setOrigin(0.5, 1)
-        .setDepth(900)
+        // Over the dusk wash: a sign has to be readable in a dark hall and on an evening road too.
+        .setDepth(DEPTH.glow + 1)
         .setAlpha(
           mode === "always" && group.some((g) => g.there?.() ?? true) ? 1 : 0,
         )

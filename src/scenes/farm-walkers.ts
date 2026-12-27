@@ -1,3 +1,4 @@
+import { DEPTH } from "./depth";
 import { deckLift } from "../core/decklift";
 import Phaser from "phaser";
 import walkerData from "../content/walkers.json";
@@ -215,7 +216,7 @@ export function syncVillagers(
           padding: { x: 2, y: 1 },
         })
         .setOrigin(0.5, 1)
-        .setDepth(900);
+        .setDepth(DEPTH.glow + 1);
       const shadow = new FollowShadow(farm, 10);
       const colour = paradeHatColour(v.id, clock.day);
       const hat = colour
