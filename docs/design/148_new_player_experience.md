@@ -147,7 +147,7 @@ Filled in as packages land.
 - **Then:** `npm run check`; merge into `feat/new-player-experience`; pull request with auto-merge; both tablets; the handoff and
   priorities (they go in that pull request).
 - **Lore:** `docs/lore-talk` is merged up to 3c740bb8 and its texts are in the game. A second session, "Elderglen lore", runs by remote
-  control in `.claude/worktrees/lore`; the owner says when to stop it. 
+  control in `.claude/worktrees/lore`; the owner says when to stop it.
 - **Seen once, not explained:** the page reloaded by itself on entering the store in three early runs of `reading.mjs`.
 
 ### Coordinator's state (2026-12-26, evening)
