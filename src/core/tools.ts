@@ -173,6 +173,15 @@ export function useHeld(
     !g.mines.visit(floor, g.day.clock.day).rocks.at(x, y)
   )
     return digMineDirt(g, floor, x, y);
+  // The village's trees and many of the woods' only stand there: say where wood is (note 148, player n3).
+  if (
+    held.kind === "tool" &&
+    held.tool === "axe" &&
+    map.isBlocked(x, y) &&
+    !g.trees.at(x, y) &&
+    !g.twigs.at(x, y)
+  )
+    return fail("not for wood");
   if (!map.hasSoil && !map.wild) return fail("nothing to do here");
   const weedTool =
     held.kind === "tool" &&
@@ -477,6 +486,8 @@ const REASONS: Record<string, string> = {
   "nothing to do here": "Nothing to do here.",
   "nothing held": "Select a tool or item.",
   "nothing to chop": "Nothing to chop here.",
+  "not for wood":
+    "Nothing to chop here. Your farm and the Forest have trees for wood.",
   "needs a better axe": "That needs a better axe.",
   "a weed is in the way": "Clear the weed first.",
   "no weed": "No weed here.",

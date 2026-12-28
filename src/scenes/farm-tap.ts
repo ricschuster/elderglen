@@ -1,3 +1,4 @@
+import { reasonText } from "../core/tools";
 import { lotAt } from "./art-village";
 import { talksAcross } from "../core/counters";
 import { barnBlocks, coopBlocks } from "../core/animals";
@@ -373,7 +374,14 @@ const FOLLOW = 4;
  * walks to the first line up, and a finger drawn along a row lines up the whole row. `slot` is what they were tapped with.
  */
 let work:
-  | { slot: number; tiles: Vec[]; last?: Vec; done: number; drawn?: boolean }
+  | {
+      slot: number;
+      tiles: Vec[];
+      last?: Vec;
+      lastPick?: boolean;
+      done: number;
+      drawn?: boolean;
+    }
   | undefined;
 /** Beds tapped one at a time since the game began, until a finger is drawn along a row or the tip was given. */
 let singles = 0;
@@ -392,6 +400,16 @@ function workedWord(held: ReturnType<typeof heldAt>): string {
 }
 /** The finger that is down began on a bed, so drawing it on is work and not a walk. */
 let drawing = false;
+/** It began on something ripe or wild, so it only picks (note 148, player n3: a finger along ripe parsnips picked one). */
+let picking = false;
+
+/** True where a drawn finger picks: a ripe crop or a wild plant, with nobody standing on it. */
+const picksAt = (farm: FarmScene, t: Vec): boolean =>
+  farm.growsHere &&
+  tapPick(farm.state, farm.map, t.x, t.y) &&
+  !presentAt(farm.villagers, t.x, t.y) &&
+  !petAtTile(farm, t) &&
+  animalIdAtTile(farm, t) === undefined;
 
 const sameTile = (a: Vec | undefined, b: Vec): boolean =>
   !!a && a.x === b.x && a.y === b.y;
@@ -410,7 +428,7 @@ function bedWork(held: ReturnType<typeof heldAt>): boolean {
 /** Forget the beds in line: another map, or the player wants something else. */
 export function dropWork(): void {
   work = undefined;
-  drawing = false;
+  drawing = picking = false;
 }
 
 /** True while a bed is being walked to or others wait their turn. */
@@ -421,7 +439,7 @@ function lineUp(farm: FarmScene, tile: Vec): void {
   if (work?.slot !== farm.selected) {
     work = { slot: farm.selected, tiles: [], done: 0 };
   }
-  if (farm.tapActUses && sameTile(farm.tapAct, tile)) return;
+  if (sameTile(farm.tapAct, tile)) return;
   if (!work.tiles.some((t) => sameTile(t, tile))) work.tiles.push(tile);
 }
 
@@ -438,12 +456,16 @@ export function nextWork(farm: FarmScene): void {
     tapUse(farm.state, farm.map, held, t.x, t.y) === "use";
   // An empty can or no strength left: the farmer says so once, not at every bed.
   const { last } = work;
+  // The same for a full backpack at the next thing to pick.
   const failed =
-    held.kind === "tool" &&
     !!last &&
-    !farm.map.isWater(last.x, last.y) &&
-    fits(last);
-  if (last && !failed && !farm.map.isWater(last.x, last.y)) work.done++;
+    (work.lastPick
+      ? picksAt(farm, last)
+      : held.kind === "tool" &&
+        !farm.map.isWater(last.x, last.y) &&
+        fits(last));
+  if (last && !failed && !work.lastPick && !farm.map.isWater(last.x, last.y))
+    work.done++;
   work.last = undefined;
   const tile = failed ? undefined : work.tiles.shift();
   if (!tile) {
@@ -452,7 +474,8 @@ export function nextWork(farm: FarmScene): void {
       farm.message = `${work.done} beds ${workedWord(held)}.`;
     return void (work = undefined);
   }
-  if (!fits(tile)) return;
+  const pick = picksAt(farm, tile);
+  if (!pick && !fits(tile)) return;
   const here = tileOf(farm.pos, PLAYER, farm.map.tileSize);
   const plan = planUse(
     {
@@ -465,7 +488,8 @@ export function nextWork(farm: FarmScene): void {
   );
   if (!plan) return;
   work.last = tile;
-  startRoute(farm, plan, tile, false);
+  work.lastPick = pick;
+  startRoute(farm, pick ? { ...plan, use: false } : plan, tile, false);
 }
 
 /** A faint square on each bed in line. */
@@ -533,7 +557,7 @@ export function initTapInput(farm: FarmScene): void {
     !farm.leaving &&
     !farm.marching;
   const aimAtTap = (p: ScreenSpot, fresh: boolean, drawn = false): void => {
-    if (fresh) drawing = false;
+    if (fresh) drawing = picking = false;
     if (fresh) drawWeapon(farm, p);
     // With a sling held on a mine floor a tap shoots at the spot, no walking.
     if (fresh && farm.floorState && farm.slingHeld()) {
@@ -573,6 +597,19 @@ export function initTapInput(farm: FarmScene): void {
         return farm.eatHeld();
       }
     }
+    // Ripe crops and wild plants are picked one after the other, by taps or by a finger drawn over them. From open ground
+    // only a ripe crop begins it: a walk past a flower stays a walk.
+    if (
+      picksAt(farm, tap) &&
+      (fresh || drawing || farm.store.soil.isRipe(tap.x, tap.y))
+    ) {
+      if (fresh ? !work : !drawing) cancelTap(farm);
+      if (!drawing) picking = drawing = true;
+      lineUp(farm, tap);
+      if (!fresh && work) work.drawn = true;
+      return;
+    }
+    if (!fresh && picking) return;
     // A ripe crop, forage or fruit, or the horse, is picked by hand first.
     const hand = tapHand(farm, tap);
     // One rule (note 27): a soil-work item is used where it fits and the tap
@@ -736,6 +773,14 @@ export function initTapInput(farm: FarmScene): void {
       const near = bank ? bank.water : nearestReach(grid, here, tap);
       // Open water is no thing to act on, so the way to it is planned as a use of the rod: walk there and cast.
       plan = near && (bank ? planUse(grid, here, near) : planAt(farm, near));
+      if (
+        farm.openAir &&
+        held.kind === "tool" &&
+        held.tool === "axe" &&
+        farm.map.isBlocked(tap.x, tap.y) &&
+        !isWater(tap.x, tap.y)
+      )
+        farm.message = reasonText("not for wood");
       if (plan) return void startRoute(farm, plan, near!, !bank);
     }
     if (!plan) {
@@ -874,9 +919,11 @@ export function actOn(farm: FarmScene, tile: Vec): void {
   if (tapHand(farm, tile)) return farm.action();
   const tree = farm.treeAt(tile.x, tile.y);
   const rock = farm.rocks()?.at(tile.x, tile.y);
-  if (tree || rock) {
+  // A branch lies in the way like a tree: a tap on one did nothing at all, axe in hand (note 148, player n3).
+  const twig = farm.growsHere && !!farm.state.twigs.at(tile.x, tile.y);
+  if (tree || rock || twig) {
     // Find the tool by what it is: the first one in the pack, wherever it sits.
-    const at = findTool(farm.state.inventory, tree ? "axe" : "pickaxe");
+    const at = findTool(farm.state.inventory, rock ? "pickaxe" : "axe");
     if (at < 0) return farm.action();
     farm.select(at);
     farm.tapSwinging = true;
