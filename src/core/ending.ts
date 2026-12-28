@@ -41,7 +41,7 @@ export const ELF_LETTER_PAGE: LetterDef = {
   id: "letter-to-the-elves",
   sender: "Old Greencoat",
   title: "Letter to the elves",
-  body: "To the keepers of Evenglade,\n\nThe road is open. The bearer is the one who mended the bridge. Be kind to them, and feed them, and do not make them answer riddles before supper.\n\nOld Greencoat",
+  body: "To the keepers of Evenglade,\n\nThe road is open. This is the one who fixed the bridge. Be kind and feed them, and no riddles before supper.\n\nOld Greencoat",
   trigger: { kind: "year", year: 0 },
 };
 

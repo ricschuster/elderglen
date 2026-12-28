@@ -1,25 +1,25 @@
 {
   "_note": "Placeholder lines (note 39, summit build decisions). Lines from note 144; `id` is who says each in the hall. Hats are ids from hats.json: each person's usual hat, never a gift.",
-  "callLine": "The steward has walked over from the Outpost and is waiting at your gate. The hall is open, everyone is there, and somebody has laid a place too many.",
+  "callLine": "The steward walked over from the Outpost and is waiting at your gate. The hall is open, everyone's there, and somebody has set one plate too many.",
   "callTitle": "The steward is calling",
   "sceneTitle": "The Long Table",
   "steward": { "id": "cuthbert", "name": "Hall steward", "hat": "peaked-cap" },
   "toast": [
-    "Friends, neighbours, hold your cups. The hall is mended, and the valley is tended from the hills to the shore.",
-    "Not one corner of it is wanting. We drink to the one who did it."
+    "Friends, neighbours, wait before you drink. The hall is fixed, and the valley is cared for from hills to shore.",
+    "Not one corner is left out. Let's drink to the one who did it!"
   ],
   "greencoat": {
     "id": "rundahl",
     "name": "Old Greencoat",
     "hat": "tall-brim",
-    "line": "A fine valley. A kingdom was once glad of it, and it was never better kept than this. There is more road over the bridge, mind, when you are ready."
+    "line": "A fine valley. A whole kingdom was once proud of it, and it never looked better than this. When you're ready, there's more road over the bridge."
   },
   "guests": [
     {
       "id": "bramwell",
       "name": "The smith",
       "hat": "slate-cap",
-      "line": "Every tool I sold you came home hard used. Good."
+      "line": "You've worked every tool I sold you really hard. Good."
     },
     {
       "id": "hattie",
@@ -31,43 +31,43 @@
       "id": "odette",
       "name": "The store keeper",
       "hat": "plaid-brim",
-      "line": "You paid in full and in good seed. I will miss the haggling."
+      "line": "You paid every bit, and in good seeds too. I'll miss arguing over prices."
     },
     {
       "id": "aurelle",
       "name": "The healer",
       "hat": "buttercup-wreath",
-      "line": "May you need me less than I hope you do."
+      "line": "Stay well. I hope you won't need me much."
     },
     {
       "id": "dunmar",
       "name": "The librarian",
       "hat": "wool-beret",
-      "line": "I shall write this down. I have forty blank pages in a history that needs them."
+      "line": "I'll write this down. I have forty empty pages in a history book waiting for it."
     },
     {
       "id": "tilda",
       "name": "The carpenter",
       "hat": "craftsmans-cap",
-      "line": "Sound beams, sound hall, sound neighbour."
+      "line": "Good beams, good hall, good neighbor."
     },
     {
       "id": "cordelia",
       "name": "The hat-maker",
       "hat": "gilded-derby",
-      "line": "It is called a crown. It is a hat. You may keep it on at the table."
+      "line": "They call it a crown. It's a hat. You can keep it on at the table."
     },
     {
       "id": "linnet",
       "name": "The young adults",
       "hat": "spotted-bow",
-      "line": "We carried the cups ourselves. Do not tell the inn keeper."
+      "line": "We carried the cups ourselves. Don't tell the inn keeper!"
     },
     {
       "id": "hester",
       "name": "The retired couple",
       "hat": "thatch-pin",
-      "line": "We watched that roof come down. We never thought to dance under a new one."
+      "line": "We watched that roof fall in. We never thought we'd dance under a new one."
     },
     {
       "id": "alder",
@@ -79,25 +79,25 @@
       "id": "dilly",
       "name": "The keeper of the farmstead",
       "hat": "hen-mask",
-      "line": "The hens send their regards, loudly."
+      "line": "The hens say hello. Loudly."
     },
     {
       "id": "korvi",
       "name": "The smith dwarf",
       "hat": "clay-cap",
-      "line": "The mountain ran quiet today. It approves."
+      "line": "The mountain was quiet today. That means it likes this."
     },
     {
       "id": "marl",
       "name": "The stonekeeper",
       "hat": "fur-lined-hood",
-      "line": "Bridges hold because each stone leans on the next. So."
+      "line": "Bridges stay up because each stone leans on the next one. So."
     },
     {
       "id": "maren",
       "name": "The trainer",
       "hat": "peaked-cap",
-      "line": "You hit harder than you did in spring. Sit down, eat."
+      "line": "You hit harder than you did in spring. Sit down and eat."
     },
     {
       "id": "rushie",
@@ -115,19 +115,19 @@
       "id": "rosmarin",
       "name": "The hermit",
       "hat": "lantern-hood",
-      "line": "I came down for this. Do not make it a habit of mine."
+      "line": "I came down just for this. Don't expect me to make a habit of it."
     }
   ],
   "choices": [
     {
       "id": "humble",
-      "label": "Wave it off: everyone helped.",
-      "reply": "Hush now. Take the praise and pass the bread."
+      "label": "Say that everyone helped.",
+      "reply": "Oh, hush. Enjoy the thank you and pass the bread."
     },
     {
       "id": "glad",
       "label": "Raise a cup and thank them all.",
-      "reply": "There. A proper answer. Cups up, everyone."
+      "reply": "There, that's a good answer. Cups up, everyone!"
     },
     {
       "id": "quiet",
@@ -135,5 +135,5 @@
       "reply": "Ha. The quiet ones have always run this valley."
     }
   ],
-  "closing": "Eat, rest, and tend your farm. Leave the lamp lit. The valley will keep."
+  "closing": "Eat, rest, and look after your farm. Leave the lamp lit. The valley will be just fine."
 }

@@ -673,26 +673,27 @@ uses it once.
 _Cuthbert sweeps in the entry hall. Old Greencoat comes in behind a crate stacked up to his beard, catches his
 foot on the doorstop, hops three tiles north with the jars swaying, and saves every one._
 
-1. Old Greencoat: "Good morning, doorstop. Still here. So am I."
-2. Cuthbert: "It has always been there. One steps over it."
+1. Old Greencoat: "Good morning, doorstop. You're still here. So am I."
+2. Cuthbert: "That stone has always been there. I just step over it."
 
 _He pushes it back with his foot. Old Greencoat walks into the Foragers' Shelf and sets out the jars. A jar
 appears on the shelf at each step._
 
-1. Old Greencoat: "Garlic on the left, for coughs. Mint by the door, for feet. That is how the road had it. You
-   came in wet, somebody gave you something green, and you felt better before they asked your name."
+1. Old Greencoat: "Garlic on the left, for coughs. Mint by the door, for sore feet. That's how it was done on
+   the road. You came in wet, someone gave you something green, and you felt better before they asked your
+   name."
 2. Cuthbert: "What road?"
 3. Old Greencoat: "The one outside. It used to go somewhere."
 
 _Toby runs in, stops, looks straight up and walks backwards into Cuthbert's broom._
 
-1. Toby: "There's words over the door! Come in, sit down, hats stay on."
-2. Cuthbert: "Well, of course they stay on. Who would trouble to carve that?"
-3. Old Greencoat: "Somebody who had seen one come off."
+1. Toby: "There are words over the door! 'Come in, sit down, hats stay on.'"
+2. Cuthbert: "Well, of course hats stay on. Why would anyone bother to carve that?"
+3. Old Greencoat: "Somebody who once saw a hat come off."
 
 _He crosses to the player and holds out the last jar._
 
-1. Old Greencoat: "The first is yours. No, do not pay me. Pay the next one."
+1. Old Greencoat: "The first one is for you. No, don't pay me. Do something nice for the next person."
 
 ### `hall-scene-larder`: Sixty Hooks
 
@@ -701,26 +702,26 @@ _He crosses to the player and holds out the last jar._
 _The Larder is bright. Hattie walks along the beam counting with a finger. Alder opens the shutter and a bar of
 light falls across the floor. Podge rolls a cheese in through the passage, and it gets away from him._
 
-1. Podge: "Mind your feet! It has escaped."
-2. Hattie: "Podge, it is a cheese."
-3. Podge: "It was a cheese. Now it is a traveller."
+1. Podge: "Watch your feet! It got away!"
+2. Hattie: "Podge, it's a cheese."
+3. Podge: "It was a cheese. Now it's a traveler."
 
 _The cheese rolls out, down the entry hall, and stops against the doorstop. Podge trots after it and carries it
 back._
 
-1. Hattie: "Sixty hooks. I have nine, and I thought I was grand."
+1. Hattie: "Sixty hooks! I only have nine, and I thought that was a lot."
 
 _Alder kneels in the bar of light and rubs the floor with his sleeve._
 
-1. Alder: "There's a tally in the flags. Fives, all the way to the wall. Suppers, it says."
+1. Alder: "There are marks scratched in the floor stones, in fives, right to the wall. It says 'Suppers.'"
 2. Hattie: "Whose suppers?"
-3. Alder: "'Whoever came.' There's notes by some of them. 'Wet.' 'Very wet.' 'Sang.'"
-4. Hattie: "They never even took the names?"
-5. Alder: "I think they fed them first. One small house at the end of a road, and nobody went past it hungry."
+3. Alder: "'Whoever came.' Some have notes. 'Wet.' 'Very wet.' 'Sang.'"
+4. Hattie: "They didn't even write down their names?"
+5. Alder: "I think they fed people first. Just one small house at a road's end, and nobody left it hungry."
 
 _Hattie takes off her apron and hangs it on the first hook._
 
-1. Hattie: "Well. That's one hook used. Fifty-nine to go."
+1. Hattie: "Well. That's one hook used. Only fifty-nine to go!"
 
 ### `hall-scene-water-room`: River Marks
 
@@ -729,24 +730,23 @@ _Hattie takes off her apron and hangs it on the first hook._
 _Rushie hauls on a chain by the tank. Water runs in and climbs the glass. She tips a bucket and three fish go
 round. Toby drags the doorstop over, one tug at a time, and stands on it to see._
 
-1. Rushie: "Stand back! Or don't. You'll dry."
-2. Walter: "I had one twice that size, off the old pier. Same river that took the bridge, that is. Came up in a
+1. Rushie: "Stand back! Or don't. You'll dry off."
+2. Walter: "I once had a fish twice that big, off the old pier. That river took the bridge. It rose in one
    night."
-3. Rushie: "Did it, though? Look by your elbow. River marks. Somebody cut a line for every high water, with a
-   number."
+3. Rushie: "Did it really? Look by your elbow. River marks! There's a line and a number for every big flood."
 
 _Walter puts on his spectacles and bends. Toby jumps down and stands against the wall._
 
-1. Toby: "This one's 288. It's up to my chin."
-2. Rushie: "That's the worst of them. Then 301. Then a bit of a one at 377. Then no more."
-3. Walter: "None for the bridge?"
-4. Rushie: "None. My gran marks a flood that gets her socks. You'd mark one that ate a bridge."
+1. Toby: "This one says 288. It comes up to my chin!"
+2. Rushie: "That's the biggest one. Then 301. Then a small one marked 377. Then there are no more."
+3. Walter: "There's no mark for the bridge?"
+4. Rushie: "None. My gran marks a flood that only wets her socks. You'd surely mark one that ate a bridge!"
 
 _Walter sits down on the doorstop._
 
-1. Walter: "My father told me about that flood. His father told him."
-2. Rushie: "Mine too. Everybody was told. Nobody was wet."
-3. Toby: "Maybe the bridge just went to have a rest."
+1. Walter: "My dad told me about that flood. His dad told him."
+2. Rushie: "Mine too. Everybody was told about it. Nobody actually got wet."
+3. Toby: "Maybe the bridge just went off to have a rest."
 
 ### `hall-scene-hearth`: The Twelfth Lamp
 
@@ -755,24 +755,24 @@ _Walter sits down on the doorstop._
 _The great hearth is laid and cold. Bramwell works the bellows. A puff of soot, and he sits back. Korvi stands
 with her arms folded, then steps right into the fireplace and wipes the iron at the back._
 
-1. Bramwell: "Dry wood, good coal, sound draught. It will not take. That is twice."
-2. Korvi: "There's a mark on the plate. Ferrow. One of ours. 'Light from the twelfth.'"
+1. Bramwell: "Dry wood, good coal, plenty of air. It still won't light. That's twice now!"
+2. Korvi: "There's a mark on the metal. Ferrow, one of our dwarves. It says 'Light from the twelfth.'"
 3. Bramwell: "The twelfth what?"
-4. Korvi: "No idea. But dwarves don't put poems in fireplaces. It's an instruction."
+4. Korvi: "No idea. But dwarves don't put poems in fireplaces. It's telling us what to do."
 
 _The door opens. Cuthbert steps over the doorstop with great care, both hands round the lamp from the Outpost, and
 walks the length of the entry hall without looking up._
 
-1. Cuthbert: "Bramwell was asking for a light. I am sorry to be slow. One does not run with it."
+1. Cuthbert: "Bramwell asked for a light. Sorry I'm slow. I can't run while I carry it."
 2. Korvi: "When did you light that?"
-3. Cuthbert: "I did not. One fills it, at dusk and at dawn. The reeve before me told me never to let it go out. The
-   reeve before told her."
+3. Cuthbert: "I didn't. I just fill it, at dusk and dawn. The last reeve told me never to let it go out. She
+   was told too."
 
 _Korvi tips the lamp a finger's width and reads the base. She lets go of it very gently._
 
-1. Korvi: "Ferrow. Same hand. Number twelve."
+1. Korvi: "Ferrow made this too. Same writing. And it's number twelve!"
 2. Bramwell: "How long has it been burning?"
-3. Cuthbert: "Do you know, I have never thought to ask."
+3. Cuthbert: "You know, I never thought to ask."
 
 _He kneels and touches the flame to the wood. It takes at once. The hearth lights, then the wall lamps, one after
 another round the great hall. All three turn to follow them. Korvi rubs her eye with her glove._
@@ -786,30 +786,31 @@ another round the great hall. All three turn to follow them. Korvi rubs her eye 
 _Dunmar is up a ladder pinning old leaves to the board. Barnaby holds the ladder with one hand and sketches with
 the other. The doorstop is wedged under the ladder's foot._
 
-1. Dunmar: "These are from the old guest book. I found them lining a drawer. I have not been well since."
-2. Odette: "Names, and what they owed. One supper. One supper. Twelve suppers and a song. It's a ledger! It's just
-   like mine."
-3. Dunmar: "Yours is just like it. See the last column. Nobody is ever marked 'paid'. They are marked 'passed on'."
+1. Dunmar: "These are pages from the old guest book. Someone lined a drawer with them! I still feel ill."
+2. Odette: "Names, and what they owed. 'One supper.' 'One supper.' 'Twelve suppers and a song.' It's just like
+   my ledger!"
+3. Dunmar: "Yours is just like it. But look at the last column. Nobody is marked 'paid'. It says 'passed on'."
 
 _Cordelia walks along the hat pegs, hanging a hat on each, and stops at the end._
 
-1. Cordelia: "Eleven pegs and a bent nail. It says 'crowns' over the nail. Who hangs a crown with the coats?"
+1. Cordelia: "Eleven pegs and a bent nail, with 'crowns' written over the nail. Who hangs a crown with the
+   coats?"
 2. Barnaby: "Somebody who wanted both hands for the soup."
 
 _He lets go of the ladder to draw it. The ladder slips. Dunmar slides down with dignity, leaves drift everywhere,
 and all four chase them. One settles at the player's feet, and the player picks it up._
 
-1. Dunmar: "Ah. That one. A name was scraped off it, with a knife. I have other books with the same hole."
+1. Dunmar: "Ah, that page. Someone scraped a name off it with a knife. Other books of mine have the same gap."
 2. Odette: "Whose name?"
-3. Dunmar: "I do not know. I have asked everyone. They were all sorry they could not help."
+3. Dunmar: "I don't know. I've asked everyone. They were all sorry they couldn't help."
 
 _He pins it back with the rest. Odette runs her pencil down another leaf and stops._
 
-1. Odette: "Here's one I can settle. 'One spade, lent to H. Thimblemoss. To be paid in turnips.' That's your lot!"
+1. Odette: "Here's one I can fix. 'One spade, lent to H. Thimblemoss. Pay in turnips.' That's your family!"
 
 _She looks round at the mended walls, licks the pencil, and writes._
 
-1. Odette: "There. Passed on."
+1. Odette: "There. Now it's passed on."
 
 ### `hall-scene-last-seat`: One Over
 
@@ -819,39 +820,39 @@ keystone, and what the empty place is for. Always the last of the six.
 _The Long Table is laid from end to end. Hattie walks along it, touching each plate. Lane stands by the passage to
 The Last Seat. She sets one spoon straight at the end seat (40,12), and steps back._
 
-1. Hattie: "Twenty-six, twenty-seven, twenty-eight. And I have a plate over."
-2. Cuthbert: "You always have a plate over."
-3. Hattie: "So did my mother. We count them right in the kitchen and they come out wrong at the table."
+1. Hattie: "Twenty-six, twenty-seven, twenty-eight. And I've got one plate too many."
+2. Cuthbert: "You always have one plate too many."
+3. Hattie: "So did my mom. We count them right in the kitchen, and they come out wrong at the table."
 
 _Toby crawls under the table at the far end. The cloth moves along seat by seat. He comes out by the end seat._
 
-1. Toby: "There's writing under this chair! Somebody did it with a knife."
+1. Toby: "There's writing under this chair! Somebody carved it with a knife."
 
 _He lies on his back and reads. The tune of `song-place` plays under him: verse 5, whole._
 
-1. Walter: "That's my tune. The one I fish to. I thought I had all of it."
-2. Hattie: "So did I. It was never a plate over, then. Somebody was late, that's all."
+1. Walter: "That's my fishing tune! I thought I knew all of it."
+2. Hattie: "So did I. So it was never one plate too many. Somebody was just late, that's all."
 
 _From the entry hall, a slam. Nobody has ever heard that door shut. Everyone turns. Marl walks up the hall
 with the doorstop in his arms._
 
-1. Marl: "Your doorstop. Ever turn it over? It's numbered. Sixty-one."
-2. Marl: "My family has a job on the books. Hearthwell bridge. Sixty stones in the quarry and one with the house,
-   to go back up when the table is full. I took it for a saying."
+1. Marl: "Your doorstop. Did you ever turn it over? It has a number on it. Sixty-one."
+2. Marl: "My family has an old job written down: Hearthwell bridge. Sixty stones in the quarry and one at the
+   house, to be put back up when the table is full. I thought it was just a saying."
 
 _He looks along the table, all twenty-eight places, slowly._
 
-1. Marl: "Table's full."
+1. Marl: "The table's full."
 
 _He goes out with the stone. The door bangs again. When the camera comes back Lane has gone. Cuthbert pulls out the
 end seat for the player._
 
-1. Cuthbert: "Sit down, do. It is for whoever is still on the road, and you came a fair way."
+1. Cuthbert: "Please, sit down. This place is for whoever is still on the road, and you came a long way."
 
 _The player sits. Hattie looks at the plate, looks at the player, and hurries off. She comes back with one more,
 and Toby drags up a stool._
 
-1. Hattie: "There. One over. That's right."
+1. Hattie: "There. One extra plate. That's just right."
 
 ## 6. The bridge scene and the letter
 
@@ -861,30 +862,32 @@ stands mended with one gap at the crown of the arch, one tile, on the north side
 _The square is empty, a door left open. The camera goes east along the road, past everybody in their hats, and
 holds on the bridge._
 
-1. Cuthbert: "Friends, neighbours, hat wearers. The Long Table is whole, and so, very nearly, is the bridge. I am told I
-   should say something clever. I will let Old Greencoat do it."
+1. Cuthbert: "Friends, neighbors, hat wearers! The Long Table is whole, and the bridge very nearly is. I'm
+   told I should say something clever. I'll let Old Greencoat do it."
 2. Fitch: "Is mine a crown or a hat?"
-3. Cordelia: "I made every one of these, and that one is paper. It is a hat. Keep it on."
+3. Cordelia: "I made every one of these, and that one is paper. It's a hat. Keep it on."
 
 _Wheels. Marl and Bramwell push a handcart up the clear middle of the road with the doorstop on it. Marl kneels, sets
 the stone in the gap, taps it twice, and puts his ear to it._
 
-1. Marl: "Sixty-one. Job closed."
-2. Marl: "It could be improved."
+1. Marl: "Sixty-one stones. The job is done."
+2. Marl: "It could be better."
 
 _Old Greencoat steps forward._
 
-1. Old Greencoat: "I have crossed a good many bridges, and mended very few. {name} mended this one, with a good deal of
-   help and a great deal of wood."
-2. Old Greencoat: "The road goes on, as roads do. Across it there are people who have waited a long time for a visitor."
+1. Old Greencoat: "I've crossed a lot of bridges and fixed very few. {name} fixed this one, with lots of help
+   and lots of wood."
+2. Old Greencoat: "The road goes on, as roads do. Over the bridge, people have waited a long time for a
+   visitor."
 
 **The player chooses:**
 
-- "I will go soon." Old Greencoat: "Good. Pack something warm."
-- "The valley comes first." Old Greencoat: "Spoken like a farmer. The road will wait. It has had practice."
+- "I'll go soon." Old Greencoat: "Good. Pack something warm."
+- "The valley comes first." Old Greencoat: "Spoken like a farmer. The road can wait. It's had lots of
+  practice."
 
-1. Old Greencoat: "Either way, I have written them a letter. It says you are to be trusted, which saves you the trouble
-   of saying so."
+1. Old Greencoat: "Either way, I wrote them a letter. It says they can trust you, so you don't have to say it
+   yourself."
 
 _He unfolds it and reads it out, then folds it and puts it in the player's hands._
 
@@ -893,12 +896,12 @@ _He unfolds it and reads it out, then folds it and puts it in the player's hands
 _Behind him Toby has noticed Lane, down by the water, the only bare head in the valley. He walks over and holds up his
 acorn cap._
 
-1. Toby: "You can have a lend of mine."
+1. Toby: "You can borrow mine."
 
 _She bends down and he puts it on her. It is far too small. She stays bent a moment longer than she needs to. She says
 nothing._
 
-1. Walter: "Well, who goes first? It ought to be a king."
+1. Walter: "Well, who crosses first? It should be a king."
 2. Podge: "He'll be late."
 
 _Pim runs. Straight over, hat flying, to the far bank, and turns round with both arms up._
@@ -919,8 +922,7 @@ Then the tracker line shows: "The road to Evenglade is open."
 
 > To the keepers of Evenglade,
 >
-> The road is open. The bearer is the one who mended the bridge. Be kind to them, and feed them, and do not make
-> them answer riddles before supper.
+> The road is open. This is the one who fixed the bridge. Be kind and feed them, and no riddles before supper.
 >
 > Old Greencoat
 
@@ -982,18 +984,18 @@ Facing it: "A candle, in chalk. Somebody has drawn it many times, and is quick a
 **`stage-3-visit`**, the farm, the morning after the bridge scene. She is sitting on the fence with a new green patch on
 her elbow and the acorn cap on her knee.
 
-1. Lane: "Good morning. People call me Lane. It was the nearest word to hand."
-2. Lane: "I have gone round by the ford for years. My boots would like to thank you for the bridge."
-3. Lane: "I knew Oriel. We worked the same road for a time. I came to see who got the field."
+1. Lane: "Good morning. People call me Lane. It was the closest word they could find."
+2. Lane: "I've gone the long way round by the ford for years. My boots thank you for the bridge."
+3. Lane: "I knew Oriel. We worked the same road for a while. I came to see who got the field."
 
 _She gets down, picks up a little earth, looks at it, and puts it back where it was._
 
-1. Lane: "It is in good hands. Dirty ones."
+1. Lane: "It's in good hands. Dirty ones!"
 2. Lane: "Take this. My name is on one side. The other side is for later."
 
 _She gives the carrier's mark, puts the acorn cap in her pocket, buttons the pocket, and goes to the gate._
 
-1. Lane: "Nothing to be done today. Your beans want picking."
+1. Lane: "You don't need to do anything about it today. Your beans need picking."
 
 ## 8. The Remembrance stew
 
@@ -1017,16 +1019,16 @@ door. "There. Now, where was I? You wanted to learn about toadstools."
 
 Replacement lines for `src/content/summit.json`. The rest stays.
 
-- `callLine`: "The steward has walked over from the Outpost and is waiting at your gate. The hall is open, everyone is
-  there, and somebody has laid a place too many."
-- `greencoat.line`: "A fine valley. A kingdom was once glad of it, and it was never better kept than this. There is more
-  road over the bridge, mind, when you are ready."
-- The librarian: "I shall write this down. I have forty blank pages in a history that needs them."
-- The hat-maker: "It is called a crown. It is a hat. You may keep it on at the table."
-- The retired couple: "We watched that roof come down. We never thought to dance under a new one."
-- The stonekeeper: "Bridges hold because each stone leans on the next. So."
+- `callLine`: "The steward walked over from the Outpost and is waiting at your gate. The hall is open,
+  everyone's there, and somebody has set one plate too many."
+- `greencoat.line`: "A fine valley. A whole kingdom was once proud of it, and it never looked better than
+  this. When you're ready, there's more road over the bridge."
+- The librarian: "I'll write this down. I have forty empty pages in a history book waiting for it."
+- The hat-maker: "They call it a crown. It's a hat. You can keep it on at the table."
+- The retired couple: "We watched that roof fall in. We never thought we'd dance under a new one."
+- The stonekeeper: "Bridges stay up because each stone leans on the next one. So."
 - The inn keeper: "The kitchen is yours, any evening. Use the back door. The best people do."
-- `closing`: "Eat, rest, and tend your farm. Leave the lamp lit. The valley will keep."
+- `closing`: "Eat, rest, and look after your farm. Leave the lamp lit. The valley will be just fine."
 
 Also the summit letter's body (`src/content/letters.json`): "a flame that holds steady through ash and wind" becomes "a
 flame that holds steady in any wind".
