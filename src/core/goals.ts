@@ -387,10 +387,13 @@ const qualityTodo = (slot: BundleItem, want: number, p: Prospect): Prospect =>
     ? p
     : {
         ...p,
-        todo: p.todo.replace(
-          countWord(slot.id, want),
-          countWord(slot.id, want, `${slot.minQuality} `),
-        ),
+        // "Plant 5 silver parsnips" sent a player looking for silver ones to plant (note 148, player n9).
+        todo: p.todo
+          .replace(/^plant /, "grow ")
+          .replace(
+            countWord(slot.id, want),
+            `${countWord(slot.id, want)} of ${slot.minQuality} quality`,
+          ),
       };
 
 /** A bundle that is worth an hour today, with the words for it. */

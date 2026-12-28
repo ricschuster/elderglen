@@ -109,8 +109,8 @@ const numbered = (id: string, n: number): string =>
   n > 1 ? countWord(id, n) : `1 ${goodWord(id)}`;
 
 /** "a cauliflower", "an egg", "milk", "5 parsnips". */
-export function countWord(id: string, n = 1, before = ""): string {
-  const word = `${before}${goodWord(id)}`;
+export function countWord(id: string, n = 1): string {
+  const word = goodWord(id);
   if (n > 1) return `${n} ${MASS.has(id) ? word : plural(word)}`;
   if (MASS.has(id)) return word;
   return `${/^[aeiou]/i.test(word) ? "an" : "a"} ${word}`;

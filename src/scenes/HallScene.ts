@@ -297,8 +297,15 @@ export class HallScene extends Phaser.Scene {
     audio.sfx("bundle.complete");
     const bundle = g.hall.bundles.find((b) => b.id === bundleId)!;
     const paid = !paidBefore && hasFlag(g, GUESTS_PAID);
+    // How far the room has come: a finished bundle alone changes nothing to be seen, and felt flat (note 148).
+    const here = g.hall.bundles.filter((b) => b.room === bundle.room);
+    const left = here.filter((b) => !g.hall.complete(b.id)).length;
+    const room =
+      left > 0
+        ? ` ${left} more ${left === 1 ? "bundle mends" : "bundles mend"} this room.`
+        : "";
     this.say(
-      `${bundle.name} is complete! You receive ${rewardText(bundle)}.${paid ? " The people you have met think the better of you." : ""}`,
+      `${bundle.name} is complete! You receive ${rewardText(bundle)}.${room}${paid ? " The people you have met think the better of you." : ""}`,
     );
   }
 
