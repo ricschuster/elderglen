@@ -85,6 +85,10 @@ function useScythe(g: GameState, map: FarmMap, x: number, y: number): Outcome {
   return fail("nothing to cut");
 }
 
+/** True for an answer that only says the hand has no use there: nothing held, or nothing it works on. */
+export const isIdleUse = (reason: string): boolean =>
+  reason === "nothing held" || reason === "nothing to do here";
+
 /**
  * Use what the player holds on one tile. The hoe digs soil, the can waters,
  * seeds plant, and the hand tool picks forage or harvests. Any other item does

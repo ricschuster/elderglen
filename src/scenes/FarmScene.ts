@@ -179,7 +179,7 @@ import { isBomb } from "../core/bombs";
 import { cropOfSeed, itemById } from "../core/items";
 import { distanceShare, rodById, waterAhead } from "../core/fishing";
 import { MIXED_SEED } from "../core/weeds";
-import { reasonText } from "../core/tools";
+import { isIdleUse, reasonText } from "../core/tools";
 
 import { mapFiles, maps } from "../content/maps";
 import { START, baseMapId, safeSpawn } from "../core/maps";
@@ -1509,7 +1509,7 @@ export class FarmScene extends Phaser.Scene {
         else if (p.leftButtonDown()) {
           this.mouseHeld = true;
           this.dragTile = this.aimTile();
-          this.use();
+          this.use(tileAtPointer(this, p));
         }
       };
       const onUp = (p: Phaser.Input.Pointer): void => {
@@ -4495,7 +4495,8 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** Use the held tool on the tile the player faces. Services are Action's. */
-  use(): void {
+  /** Use what is held; `click` is the tile a mouse click was on. */
+  use(click?: Vec): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
     if (heldAt(this.state, this.selected).kind === "tool")
       learn(this.state, "use");
@@ -4512,6 +4513,19 @@ export class FarmScene extends Phaser.Scene {
       heldAt(this.state, this.selected),
       this.aimTile(),
     );
+    // A click on ground some way off, where the hand has nothing to do, walks there (note 148, player n17).
+    if (
+      click &&
+      !this.inReach(click) &&
+      "result" in intent &&
+      !intent.result.ok &&
+      isIdleUse(intent.result.reason) &&
+      walkUp(this, click)
+    ) {
+      this.mouseHeld = false;
+      this.message = "";
+      return this.render();
+    }
     if (intent.kind !== "swing" && intent.kind !== "cast")
       this.swingTool("result" in intent && intent.result.ok);
     switch (intent.kind) {
