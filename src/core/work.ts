@@ -42,7 +42,7 @@ export function spend(
   now: () => number = () => performance.now(),
 ): "done" | "more" | typeof WAIT {
   let at = now();
-  let took = 0;
+  let took: number;
   do {
     const step = work.next(false);
     if (step.done) return "done";
