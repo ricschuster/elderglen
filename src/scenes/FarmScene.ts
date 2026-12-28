@@ -2481,7 +2481,7 @@ export class FarmScene extends Phaser.Scene {
   private goalWait = 0;
   private goalWords = "";
   private goalItem: string | undefined;
-  private goalLineOn = true;
+  private hintsOn = false;
 
   /** Twice a second: tick off the goals that are met, and find the next one for the goal line. */
   private tickGoal(delta: number): void {
@@ -2490,10 +2490,11 @@ export class FarmScene extends Phaser.Scene {
     if (this.goalWait <= 0) {
       this.goalWait = GOAL_EVERY_MS;
       this.goalHides = this.doorUnderGoal();
-      this.goalLineOn = loadDeviceSettings().goalLine;
+      this.hintsOn = loadDeviceSettings().hints;
       const met = tickGoals(this.state);
-      if (this.goalLineOn) for (const d of met) this.hud.goalMet(d.title);
-      const goal = currentGoal(this.state);
+      if (this.hintsOn) for (const d of met) this.hud.goalMet(d.title);
+      // With hints off nothing is told unasked: only a place the player picked on the map leads there (note 150).
+      const goal = this.hintsOn ? currentGoal(this.state) : undefined;
       this.goalItem = goal?.item;
       const line = (this.mapId === HALL_ART_MAP && goal?.inHall) || goal?.line;
       this.led = undefined;
@@ -2507,9 +2508,9 @@ export class FarmScene extends Phaser.Scene {
           ? goalLed
           : undefined;
       if (sought) [this.goalWords, this.goalItem] = [sought, undefined];
-      else if (goal?.id !== "sleep") this.lateWords();
+      else if (this.hintsOn && goal?.id !== "sleep") this.lateWords();
       // Down in the mine the hall can wait: which floor, and how to go on (note 148, player m2).
-      const deep = this.floorWords();
+      const deep = this.hintsOn ? this.floorWords() : "";
       if (deep) [this.goalWords, this.goalItem] = [deep, undefined];
       this.endTrail(goal?.id, !!sought);
     }
@@ -2522,7 +2523,10 @@ export class FarmScene extends Phaser.Scene {
       this.ice;
     this.hud.showGoal(
       this.goalWords,
-      this.goalLineOn && !busy && !this.goalHides && !isFestivalMap(this.mapId),
+      !!this.goalWords &&
+        !busy &&
+        !this.goalHides &&
+        !isFestivalMap(this.mapId),
       delta,
       this.goalItem,
     );
@@ -2608,7 +2612,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** The tiles of the way ahead, the one the lights lie on. */
   trailTiles(): Vec[] {
-    if (!this.leadField || !this.goalLineOn || !this.openAir) return [];
+    if (!this.leadField || !this.openAir) return [];
     const at = tileOf(this.pos, PLAYER, this.map.tileSize);
     return wayAhead(this.leadField, at, LEAD_TILES);
   }
