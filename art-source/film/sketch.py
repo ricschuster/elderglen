@@ -820,7 +820,9 @@ def gates(c, t, s):
 
 def road_lit(c, t, s):
     # up over the city from its gate, then a slow fade to the whole land; no picture is ever enlarged
-    c.lay(picture("highsill"), 0, -round(180 * (1 - step(t, 0.0, 0.5))))
+    up = -round(180 * (1 - step(t, 0.0, 0.5)))
+    c.lay(picture("highsill"), 0, up)
+    c.lay(cell("highsill-smoke", int(s * 3) % 3, 560, 310), 80, 42 + up)
     k = step(t, 0.42, 0.62)
     if k > 0:
         land = Canvas()

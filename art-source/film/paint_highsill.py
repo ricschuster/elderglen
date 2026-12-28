@@ -1,7 +1,7 @@
 """Paint Highsill at night for the last shot of the story film (note 151).
 
 Writes art/film/highsill.png (everything lit), highsill-dark.png (the same pixels with
-every light out) and highsill.json. Refuses to overwrite them unless given --force.
+every light out), highsill-smoke.png (3 cells of chimney smoke) and highsill.json. Refuses to overwrite them unless given --force.
 
 The method is the doorstep's (paint_doorsill.py): every pixel is first a material and a
 step on that material's ramp. The dark picture looks the step up in the night ramp; the
@@ -56,6 +56,8 @@ celly = YY.astype(float)
 hazy = np.zeros((H, W))
 shade = np.zeros((H, W))  # light a pixel loses: under eaves, behind things
 lights = []
+tread = np.zeros((H, W))  # light on stairs, step by step
+flights = []
 windows = []
 smokes = []
 state = {"own": 0, "haze": 0.0}
@@ -230,7 +232,7 @@ def tex_plaster(u, v, high, seed, tone=2.9):
     return np.clip(s, 1, 4.4)
 
 
-def wall_paint(f, wall, high, seed, near, tone=0.0, bare=True):
+def wall_paint(f, wall, high, seed, near, tone=0.0, bare=True, eave=True):
     """Dress a wall face: plaster over stone, or stone, or boards."""
     ys, xs, u, v = f
     if len(ys) == 0:
@@ -248,6 +250,8 @@ def wall_paint(f, wall, high, seed, near, tone=0.0, bare=True):
         if bare and near > 0.4:
             gone = vn(u, v, 13, 8, seed + 9) + 1.5 * np.clip((v - high * 0.74) / (high * 0.26), 0, 1) > 1.02
             lay(ys[gone], xs[gone], STONE, st[gone], cx[gone], cy[gone])
+    if not eave:
+        return
     # Shade under the eave.
     under = v < 2.5 + near * 2
     lvl[ys[under], xs[under]] = np.maximum(0, lvl[ys[under], xs[under]] - 1)
@@ -259,7 +263,7 @@ def wall_paint(f, wall, high, seed, near, tone=0.0, bare=True):
 # ---------------------------------------------------------------- openings
 
 
-def window(x, y, w, h, lit=True, near=1.0, shutters=0, slant=0.0, style=0, box=False, weak=0.0):
+def window(x, y, w, h, lit=True, near=1.0, shutters=0, slant=0.0, style=0, box=False, weak=0.0, curtain=0):
     """Frame, bars, sill, sometimes shutters. (x, y) is the upper left of the glass."""
     x, y, w, h = int(round(x)), int(round(y)), int(round(w)), int(round(h))
     m = GLASS if lit else PANE
@@ -281,6 +285,8 @@ def window(x, y, w, h, lit=True, near=1.0, shutters=0, slant=0.0, style=0, box=F
             v = 5.3 - 4.6 * e - weak if lit else 1.6 + (i - j > w - h) * 1 + (i + j < 2) * 1.2
             if lit and drawn and (i < 1 + w // 6 or i >= w - 1 - w // 6) and w > 5:
                 v = 1.3  # a curtain drawn aside
+            if lit and curtain and (i if curtain == 1 else w - 1 - i) < w * (0.52 - 0.16 * (j > h * 0.6)):
+                v = 2.2 - (i % 2)  # half drawn, the light comes through the cloth
             put(x + i, sy(x + i) + j, m, max(0.3, v) if lit else v)
     # Bars.
     dark = 0.2 if lit else 0
@@ -484,7 +490,7 @@ def openings(x0, x1, ey, base, floors, near, seed, box=0):
     """Windows and doors by a plan: one string for each floor, one letter for each bay.
 
     W lit, w dark, S and s the same with shutters, B lit with a flower box, L lit and
-    low, D door, E door with a light over it, A lit passage, a dark passage, . nothing.
+    low, C and K lit with a curtain half drawn, D door, E door with a light over it, A lit passage, a dark passage, . nothing.
     """
     for f, plan in enumerate(floors):
         fh = (base - ey) / len(floors)
@@ -496,12 +502,12 @@ def openings(x0, x1, ey, base, floors, near, seed, box=0):
             w = max(3, round((4.4 + 5.0 * near) * size))
             h = max(4, round(min(fh * 0.52, (4.6 + 6.2 * near) * (0.9 + 0.2 * hash2(f, k, seed)))))
             top = fy + (fh - h) * 0.46 + (f == 0) * near * 1.4
-            if c in "WwSsBL":
-                lit = c in "WSBL"
+            if c in "WwSsBLCK":
+                lit = c in "WSBLCK"
                 if c == "L":
                     w, h = round(w * 1.5), max(4, round(h * 0.75))
                 sh = 0 if c not in "Ss" else 1 + int(hash2(k, f, seed + 6) * 2.99)
-                window(cx - w / 2, top, w, h, lit, near, sh, style=seed % 3 == 0, box=c == "B" and near > 0.5, weak=1.2 * hash2(k, f, seed + 8))
+                window(cx - w / 2, top, w, h, lit, near, sh, style=seed % 3 == 0, box=c == "B" and near > 0.5, weak=1.2 * hash2(k, f, seed + 8), curtain=" CK".find(c) if c in "CK" else 0)
             elif c in "DE":
                 dw, dh = round(5 + 7 * near), round(min(fh * 0.8, 9 + 14 * near))
                 doorway(cx - dw / 2, base - 1, dw, dh, seed + k, near, c == "E", round_top=seed % 4 == 1)
@@ -509,7 +515,7 @@ def openings(x0, x1, ey, base, floors, near, seed, box=0):
                 archway(cx, base, round(7 + 11 * near), round(min(fh * 0.86, 10 + 15 * near)), near, seed, c == "A")
 
 
-def house(kind, x, base, w, wh, rh, roof, wall, near, side=0, floors=(), gab="", chim=(), frame=0, hip=0.0, sag=1.0, seed=1, jet=0, dorm=(), haze=0.0, flank="", tone=0.0):
+def house(kind, x, base, w, wh, rh, roof, wall, near, side=0, floors=(), gab="", chim=(), frame=0, hip=0.0, sag=1.0, seed=1, jet=0, dorm=(), haze=0.0, flank="", tone=0.0, ftone=0.0):
     """One house. kind E has its eaves to us, G its gable; side is how much flank shows,
     to the right if above nought and to the left if below."""
     me = new(haze)
@@ -520,7 +526,7 @@ def house(kind, x, base, w, wh, rh, roof, wall, near, side=0, floors=(), gab="",
     ey = base - wh
     ov = 2 + round(1.6 * near)
     X = (lambda u: x + u) if d > 0 else (lambda u: x + w - u)
-    lit_side = 0.25 if d < 0 else -0.75  # the sky lights what looks left
+    lit_side = ftone + 0.25 if d < 0 else ftone - 0.75  # the sky lights what looks left
     if s:
         f = face((X(w), ey), (d, -lean), (0, 1), (0, s, 0, wh))
         wall_paint(f, wall, wh, seed + 3, near, lit_side)
@@ -531,6 +537,12 @@ def house(kind, x, base, w, wh, rh, roof, wall, near, side=0, floors=(), gab="",
             sy = ey - (at - d * ww / 2) * lean + wh * 0.3
             if c in "Ww":
                 window(sx, sy, ww, hh, c == "W", near, slant=-lean * d)
+    def flank_timber():
+        if s and (ftone or near > 0.8) and wall == COB:
+            th = 2 if near > 0.55 else 1
+            stroke(X(w), ey, X(w) + d * s, ey - s * lean, th, WOOD, 1)
+            stroke(X(w) + d * (s - 1), ey - s * lean, X(w) + d * (s - 1), base - s * lean - 1, th if d < 0 else 1, WOOD, 1)
+
     if kind == "E":
         half = s / 2
         rise = rh + half * lean
@@ -540,7 +552,8 @@ def house(kind, x, base, w, wh, rh, roof, wall, near, side=0, floors=(), gab="",
                 (X(w), ey), (d, -lean), (0, 1), (0, s, -peak - 2, 0.6),
                 lambda u, v: v >= -rh * (1 - np.abs(u - half) / half) + 0.5,
             )
-            wall_paint(f, wall if wall != STONE else STONE, wh, seed + 5, near, lit_side, False)
+            wall_paint(f, wall if wall != STONE else STONE, wh, seed + 5, near, lit_side - 0.8, False, False)
+            flank_timber()
         f = face((X(0), ey), (d, 0), (0, 1), (0, w, 0, wh))
         wall_paint(f, wall, wh, seed, near, tone)
         frame_wall(X, ey, w, wh, near, frame, seed)
@@ -600,6 +613,7 @@ def house(kind, x, base, w, wh, rh, roof, wall, near, side=0, floors=(), gab="",
             ys, xs, u, v = f
             lip = v >= length + over - 1.2
             lvl[ys[lip], xs[lip]] = np.where(v[lip] < length + over - 0.2, 3, 1)
+        flank_timber()
         slope = 2 * rh / w
         f = face((X(0), ey), (d, 0), (0, 1), (0, w, -rh, wh), lambda u, v: v >= -rh + np.abs(u - w / 2) * slope)
         wall_paint((f[0], f[1], f[2], f[3] + rh), wall, wh + rh, seed, near, tone)
@@ -710,9 +724,9 @@ def terrace(base, x0, x1, near, haze, seed, wall=22, lane=6, low=60):
     lay(ys, xs, STONE, 0.6 + 0.8 * vn(xs, ys, 11, 5, seed + 2))
 
 
-def stairs(x0, y0, x1, y1, w0, w1, near, haze, seed, side=True):
+def stairs(x0, y0, x1, y1, w0, w1, near, haze, seed, side=True, glow=0.3):
     """Worn steps from (x0, y0) at the foot to (x1, y1) at the head; x is the middle."""
-    new(haze)
+    flights.append(new(haze))
     n = max(3, round((y0 - y1) / (2.6 + 1.6 * near)))
     wall = 2 + round(2 * near)
     for k in range(n - 1, -1, -1):
@@ -731,6 +745,10 @@ def stairs(x0, y0, x1, y1, w0, w1, near, haze, seed, side=True):
                 else:
                     v = 2 + worn - (hash2(x // 9, k, seed + 1) < 0.18)
                 put(x, y, STONE, v)
+                if 0 <= x < W:
+                    reach = w * (0.5 - 0.3 * k / n) + 2 * hash2(k, x // 5, seed + 3)
+                    rim = np.clip((reach - abs(x - cx)) / (w * 0.16) + 0.35, 0.35, 1)
+                    tread[y, x] = glow * (1 - 0.62 * k / n) * rim * (1 if y == top else 0.58)
         if side:
             for q, xx in ((0, a - wall), (1, b)):
                 for i in range(wall):
@@ -741,6 +759,7 @@ def stairs(x0, y0, x1, y1, w0, w1, near, haze, seed, side=True):
                         if (y * 7 // 3 + q) % 5 == 0:
                             v = max(0, v - 1)
                         put(xx + i, y, STONE, v)
+                        tread[y, min(W - 1, xx + i)] = glow * (1 - 0.62 * k / n) * (0.55 if i == q * 0 else 0.3)
 
 
 def crown(cx, cy, rx, ry, haze, seed, trunk=0):
@@ -847,9 +866,6 @@ def draw_sky():
                 img[y + dy, x + dx] = door.SKY[5]
 
 
-FAR_LAMPS = [(17, 383), (47, 366)]
-
-
 def draw_land():
     """What shows beyond the wall on the left: fells, dark fields, groves."""
 
@@ -936,8 +952,8 @@ def draw_row4():
     n = 0.54
     stairs(372, 210, 366, 176, 13, 9, 0.4, hz + 0.05, 45)
     lights.append(dict(x=368, y=198, r=30, p=0.4, own=None, rise=170))
-    house("E", 134, 262, 44, 24, 21, THATCH, COB, n, -14, ["WS"], chim=[(0.75, 6, 12, False, 1, 26)], seed=411, haze=hz, frame=1)
-    house("G", 176, 246, 34, 24, 26, TILE, COB, n, -12, ["WW"], "W", [(0.5, 5, 11, True)], seed=412, haze=hz, frame=7)
+    house("E", 134, 262, 44, 24, 21, THATCH, COB, n, -14, ["WS"], chim=[(0.75, 6, 12, False, 1, 26)], seed=411, haze=hz, frame=1, flank="w", ftone=-1.7)
+    house("G", 176, 246, 34, 24, 26, TILE, COB, n, -12, ["WW"], "W", [(0.5, 5, 11, True)], seed=412, haze=hz, frame=7, ftone=-1.7)
     house("E", 212, 227, 38, 20, 18, SLATE, STONE, n, 0, ["wWD"], chim=[(0.16, 5, 13, False, 1, 24)], hip=0.18, seed=413, haze=hz)
     house("E", 254, 222, 50, 26, 21, TILE, COB, n, 10, ["WWw", "WEs"], chim=[(0.36, 6, 11), (0.88, 5, 15, True, 1, 30)], seed=414, haze=hz, jet=1, frame=1)
     house("G", 318, 214, 30, 19, 23, THATCH, STONE, n, 13, ["wW"], "O", [(0.6, 6, 10, False, 1, 22)], seed=415, haze=hz)
@@ -962,7 +978,7 @@ def draw_row3():
     house("G", 200, 280, 36, 34, 24, TILE, COB, n, 14, ["WW", "wD"], "o", [(0.4, 6, 12)], seed=313, haze=hz, frame=5, jet=1)
     house("E", 248, 270, 42, 22, 20, SLATE, STONE, n, 0, ["WAw"], chim=[(0.2, 7, 14, False, 1, 26)], hip=0.14, seed=314, haze=hz)
     house("E", 326, 266, 60, 30, 26, TILE, COB, n, 13, ["WwWW", "SWE."], chim=[(0.22, 6, 16, True, 1, 34), (0.8, 7, 12)], seed=315, haze=hz, frame=1, jet=1, dorm=[(0.5, 12, "W")])
-    house("G", 402, 266, 40, 25, 31, THATCH, COB, n, 17, ["WW"], "W", [(0.7, 7, 13, False, 2, 28)], seed=316, haze=hz, frame=7)
+    house("G", 402, 266, 40, 25, 31, THATCH, COB, n, 17, ["WW"], "W", [(0.7, 7, 13, False, 2, 28)], seed=316, haze=hz, frame=7, ftone=-0.7, flank="w")
     house("E", 466, 270, 44, 28, 19, SLATE, COB, n, 11, ["Wsw", "LW"], chim=[(0.55, 6, 17, True, 1, 24)], seed=317, haze=hz)
     house("G", 522, 280, 36, 26, 26, TILE, STONE, n, -14, ["WW"], "H", [(0.5, 6, 12)], seed=318, haze=hz)
     house("E", 562, 290, 56, 26, 27, THATCH, COB, n, 0, ["WWBw"], chim=[(0.3, 8, 13, False, 2, 32)], hip=0.2, seed=319, haze=hz, frame=1, dorm=[(0.6, 12, "w")])
@@ -977,7 +993,7 @@ def draw_row2():
     hz = 0.06
     terrace(R2, 60, 640, 0.8, hz, 210, 30, 8, 90)
     n = 0.86
-    stairs(456, 330, 448, 270, 24, 16, 0.75, hz + 0.03, 25)
+    stairs(456, 330, 448, 270, 24, 16, 0.75, hz + 0.03, 25, glow=0.44)
     lights.append(dict(x=452, y=302, r=50, p=0.5, own=None, rise=262))
     house("E", 72, 380, 60, 36, 30, TILE, COB, n, -16, ["Ww", "SW"], chim=[(0.7, 8, 18, False, 2, 36)], seed=211, haze=hz, frame=1, flank="W")
     house("G", 130, 354, 50, 36, 36, THATCH, COB, n, -18, ["WW"], "S", [(0.5, 8, 15, True, 1, 32)], seed=212, haze=hz, frame=7, flank="w")
@@ -989,33 +1005,77 @@ def draw_row2():
     house("G", 548, 346, 46, 34, 37, SLATE, STONE, n, 17, ["wW"], "W", [(0.4, 8, 14, False, 2, 30)], seed=218, haze=hz)
     house("E", 606, 356, 64, 34, 29, THATCH, COB, n, -14, ["WWw"], chim=[(0.6, 8, 14, True)], seed=219, haze=hz, frame=1)
     washing(236, 292, 258, 296, 22, 0.85, hz, 4)
+    left_foot()
     washing(431, 292, 475, 303, 24, 0.9, hz, 4)
 
 
+def weeds(ys, xs):
+    """Grass between the ruts, where neither wheel nor hoof goes."""
+    near = np.clip((ys - 385) / 110, 0, 1.3)
+    k = (np.abs(xs - 301 - 5 * vn(ys, 0 * ys, 11, 1, 70)) < 7 * near) & (ys > 438) & (vn(xs, ys, 5, 5, 71) + 0.5 * vn(xs, ys, 2, 1.5, 73) > 0.62)
+    lay(ys[k], xs[k], GRASS, 2.2 + 1.1 * vn(xs[k], ys[k], 2, 1.6, 72))
+
+
+def left_foot():
+    """Rock and an old terrace wall under the last house on the left, and what grows there."""
+    new(0.05)
+    for y in range(368, 420):
+        edge = 57 - (y - 368) * 0.42 + 2.2 * vn(y, 0, 5, 1, 61) + (y % 5 == 0)
+        xs = np.arange(int(edge), 84)
+        xs = xs[(own[y, xs] == 0) | (mat[y, xs] == STONE) | (y > 380)]
+        if len(xs):
+            ys = np.full(len(xs), y)
+            lay(ys, xs, STONE, 1 + 0 * xs)
+    ys, xs = np.nonzero(own == state["own"])
+    s, cu, cv = tex_stone(xs + 0.0, ys + 0.0, 62, 5, 9, 2.3, 0.2)
+    s = s - 0.6 * (xs > 66) + 0.5 * (vn(xs, ys, 9, 7, 63) > 0.4)
+    lay(ys, xs, STONE, s, cu, cv)
+    # Ivy climbs the corner and breaks its line; bushes hold the slope.
+    for x, y, rx, ry, k in ((57, 366, 4, 9, 64), (55, 350, 2.6, 6, 65), (60, 376, 7, 5, 66), (50, 384, 8, 7, 67), (43, 393, 8, 7, 68), (68, 383, 6, 5, 69)):
+        crown(x, y, rx, ry, 0.05, k)
+
+
 def paving(ys, xs, seed):
-    """Flat worn setts seen low: thin courses at the back, deeper to the front, the
-    courses bowed a little and dished toward the middle where the feet go."""
+    """Worn setts seen low: 2 px courses by the inn, 6 px at the gate, each course bowed
+    up in the middle, with the two ruts of every cart that ever came in."""
     r = np.random.default_rng(seed)
-    y = ys + 1.6 * vn(xs, ys, 46, 16, seed) + 0.5 * vn(xs, ys, 9, 5, seed + 1)
+    near = np.clip((ys - 385) / 110, 0, 1.3)
+    y = ys + (0.6 + 2.6 * near) * np.clip(((xs - 300) / 42) ** 2, 0, 1.6) + 0.5 * vn(xs, ys, 9, 6, seed + 1)
+    y = y + 1.4 * vn(xs, ys, 46, 16, seed) * (1 - 0.6 * np.minimum(1, near))
     out, mid = np.zeros(len(ys)), xs.astype(float)
     line = 374.0
-    while line < 512:
-        h = 1.9 + (line - 374) * 0.021
+    while line < 530:
+        deep = max(0.0, (line - 385) / 110)
+        h = 1.9 + 4.0 * deep
         k = (y >= line) & (y < line + h)
         x = 140.0 - r.uniform(0, 12)
         while x < 530:
-            w = r.uniform(5.5, 13) * (0.75 + (line - 374) * 0.005)
+            w = r.uniform(5.5, 11.5) * (0.75 + 0.95 * deep)
+            tone = 2.7 + 0.35 * min(1, deep) + r.choice([-0.7, 0, 0, 0, 0.35, 0.7]) * (1 - 0.5 * min(1, deep))
+            gap = 1.25 - 0.35 * min(1, deep)
+            low, side, bite = r.random() < 0.75, r.random() < 0.85, r.uniform(0.6, 1.8)
             q = k & (xs >= x) & (xs < x + w)
             if q.any():
                 j, i = y[q] - line, xs[q] - x
-                tone = 2.7 + r.choice([-0.7, 0, 0, 0, 0.35, 0.7])
-                v = tone + 0.5 * vn(xs[q], ys[q], 4, 1.5, seed + 2) + 0.5 * (j < 1)
-                v = np.where((j > h - 1) & (r.random() < 0.7), tone - 1.1, v)
-                v = np.where((i < 1) & (r.random() < 0.8), tone - 1.2, v)
+                v = tone + 0.5 * vn(xs[q], ys[q], 4, 1.5, seed + 2) + 0.6 * (j < 1)
+                v = np.where((j > h - 1) & low, tone - gap, v)
+                v = np.where((i < 1) & side, tone - gap, v)
+                if h > 4.2:  # nearer setts are round shouldered
+                    a, b, d = i - 1, w - 1 - i, h - 1 - j
+                    v = np.where((a + j < bite) | (b + j < bite) | (a + d < 1.2) | (b + d < 1.2), tone - gap, v)
                 out[q], mid[q] = v, x + w / 2
             x += w
         line += h
-    return np.clip(out, 1, 4.6), mid
+    # The ruts draw together toward the square and are gone before the inn.
+    half = 4.5 + 15 * near
+    # They swing with the road at the foot, and their edges follow the setts.
+    across = xs - 300 + 3 * vn(ys, 0 * ys, 23, 1, seed + 5) + 0.035 * np.maximum(0, ys - 476) ** 2
+    off = np.abs(np.abs(across) - half) + 0.9 * vn(xs, ys, 5, 3, seed + 8) * (0.4 + near)
+    wide = 0.7 + 2.0 * near
+    rut = (off < wide) & (ys > 420 + 12 * vn(xs, ys, 7, 5, seed + 6))
+    out = np.where(rut, 1.75 + 0.7 * vn(xs, ys, 3, 6, seed + 7) + 0.45 * (out - 2.7), out)
+    out = out + 0.7 * ((off >= wide) & (off < wide + 1.4) & (np.abs(xs - 300) > half)) * (ys > 420)
+    return np.clip(out, 0.6, 4.6), mid
 
 
 def draw_square():
@@ -1025,6 +1085,7 @@ def draw_square():
     ys, xs = np.nonzero(m)
     s, cx = paving(ys, xs, 901)
     lay(ys, xs, PATH, s, cx, ys)
+    weeds(ys, xs)
     # The wall under the street above, with steps down on the left.
     new(0.02)
     ys, xs, u, v = face((150, 352), (1, 0), (0, 1), (0, 370, 0, 28))
@@ -1032,11 +1093,11 @@ def draw_square():
     lay(ys, xs, STONE, s, xs + cu - u, ys + cv - v)
     bar(150, 351, 370, 1, STONE, 4)
     bar(150, 352, 370, 1, STONE, 3)
-    stairs(258, 384, 240, 344, 28, 22, 0.95, 0.02, 903)
-    stairs(462, 386, 470, 340, 30, 24, 0.95, 0.02, 904)
+    stairs(258, 384, 240, 344, 28, 22, 0.95, 0.02, 903, glow=0.66)
+    stairs(462, 386, 470, 340, 30, 24, 0.95, 0.02, 904, glow=0.62)
     lights.append(dict(x=470, y=352, r=40, p=0.4, own=None, rise=335))
     # The oldest house: low walls, a great soft roof, one end sunk a little.
-    me = house("E", 296, 382, 126, 33, 42, THATCH, COB, 1.0, 20, [], chim=[(0.72, 13, 20, False, 2, 46)], hip=0.0, sag=3.4, seed=905, frame=0, flank="W", tone=0.15)
+    me = house("E", 296, 382, 126, 33, 42, THATCH, COB, 1.0, 20, [], chim=[(0.72, 13, 20, False, 2, 46)], hip=0.0, sag=3.4, seed=905, frame=0, flank="W", tone=0.15, ftone=-0.6)
     state["own"] = me
     stone = face((296, 368), (1, 0), (0, 1), (0, 126, 0, 14), lambda u, v: v > 1.5 + 1.8 * vn(u, 0 * u, 9, 1, 8))
     ys, xs, u, v = stone
@@ -1122,10 +1183,10 @@ WALL_HIGH = 38
 
 def draw_front_row():
     n = 1.0
-    house("E", 78, 436, 66, 44, 36, SLATE, COB, n, -14, ["WW", "Sw"], chim=[(0.4, 9, 20, False, 2, 40)], seed=111, frame=1, flank="w", jet=1)
-    house("G", 146, 446, 56, 46, 41, TILE, COB, n, 17, ["WW", "wE"], "S", [(0.65, 9, 17, True, 1, 36)], seed=112, frame=7, jet=1)
-    house("G", 494, 446, 54, 44, 44, THATCH, COB, n, -20, ["WW", "Ew"], "W", [(0.6, 10, 18, False, 2, 38)], seed=113, frame=5, jet=1, flank="W")
-    house("E", 550, 448, 102, 46, 36, TILE, STONE, n, 0, ["WWsW", "wLEW"], chim=[(0.2, 9, 19, False, 1, 34), (0.62, 10, 23, True, 2, 40)], seed=114, dorm=[(0.42, 17, "W"), (0.82, 15, "w")], sag=2)
+    house("E", 78, 436, 66, 44, 36, SLATE, COB, n, -14, ["CW", "Sw"], chim=[(0.4, 9, 20, False, 2, 40)], seed=111, frame=1, flank="w", jet=1)
+    house("G", 146, 446, 56, 46, 41, TILE, COB, n, 17, ["WK", "wE"], "S", [(0.65, 9, 17, True, 1, 36)], seed=112, frame=7, jet=1)
+    house("G", 494, 446, 54, 44, 44, THATCH, COB, n, -20, ["SK", "Ew"], "W", [(0.6, 10, 18, False, 2, 38)], seed=113, frame=5, jet=1, flank="W")
+    house("E", 550, 448, 102, 46, 36, TILE, STONE, n, 0, ["CWsK", "wLEW"], chim=[(0.2, 9, 19, False, 1, 34), (0.62, 10, 23, True, 2, 40)], seed=114, dorm=[(0.42, 17, "W"), (0.82, 15, "w")], sag=2)
     # A lean-to against the thatched house and wood stacked under it.
     new(0.0)
     f = face((456, 418), (1, 0), (-0.12, 1), (0, 36, 0, 13), None)
@@ -1188,15 +1249,26 @@ def draw_square_things():
                 put(x + 14 + xx, y - 1 + yy, WOOD, 1)
             elif e <= 5.2 and (abs(xx) < 0.6 or abs(yy) < 0.6 or abs(abs(xx) - abs(yy)) < 0.6):
                 put(x + 14 + xx, y - 1 + yy, WOOD, 3)
-    for k, (dx, h) in enumerate(((2, 6), (9, 7), (16, 5))):
-        for j in range(h):
-            for i in range(7):
-                if (j == 0 and i in (0, 1, 6)) or (j == 1 and i == 6):
-                    continue
-                put(x + dx + i, y - 9 - h + j, CLOTH, 2 + (i < 3) - (j > h - 2) - (i == 6))
+    # Flour sacks, tied at the neck, one slumped on its side.
+    for sx, sy, rx, ry, neck in ((x + 12.5, y - 15, 5, 5.6, 1), (x + 4.5, y - 13, 4.6, 4.4, 1), (x + 20, y - 12.6, 4.4, 4.0, 1)):
+        for yy in range(int(sy - ry) - 4, y - 9):
+            for xx in range(int(sx - rx) - 2, int(sx + rx) + 3):
+                u, v = (xx - sx) / rx, (yy - sy) / ry
+                flat = v * (0.8 if v > 0 else 1)
+                e = abs(u) ** 2.4 + abs(flat) ** 2.4
+                if 1 <= e < 1.75 and own[yy, xx] == state["own"] and mat[yy, xx] == CLOTH:
+                    put(xx, yy, CLOTH, 0)
+                if e < 1:
+                    s = 3.3 - 1.5 * u - 0.7 * v - (e > 0.72 and (u > 0.2 or v > 0.4)) * 1.4
+                    s -= 1.2 * (abs(u - 0.25 * v) < 0.16 and v < 0)
+                    put(xx, yy, CLOTH, max(0, min(3, s - 0.4)))
+        top = int(sy - ry)
+        bar(round(sx) - 1, top - 1, 2, 1, WOOD, 1)
+        bar(round(sx) - 1, top - 3, 3, 2, CLOTH, 2)
+        put(round(sx) + 1, top - 2, CLOTH, 1)
 
 
-def round_tower(cx, base, half, high, roof_high, seed, tone=0.0, lit=True):
+def round_tower(cx, base, half, high, roof_high, seed, tone=0.0, lit=True, bell=1.18):
     """A squat round gate tower with a tiled cap."""
     new(0.0)
     f = face((cx, base - high), (1, 0), (0, 1), (-half, half, 0, high + 5), lambda u, v: v < high + 4 * np.sqrt(np.maximum(0, 1 - (u / half) ** 2)))
@@ -1211,12 +1283,12 @@ def round_tower(cx, base, half, high, roof_high, seed, tone=0.0, lit=True):
     out = half + 5
 
     def on(u, v):
-        wide = 2 + (out - 2) * np.clip(v / roof_high, 0, 1) ** 1.18
+        wide = 2 + (out - 2) * np.clip(v / roof_high, 0, 1) ** bell
         return (np.abs(u) <= wide) & (v < roof_high + 5 * np.sqrt(np.maximum(0, 1 - (u / out) ** 2)))
 
     f = face((cx, base - high - roof_high + 3), (1, 0), (0, 1), (-out - 1, out + 1, 0, roof_high + 6), on)
     ys, xs, u, v = f
-    wide = 2 + (out - 2) * np.clip(v / roof_high, 0, 1) ** 1.18
+    wide = 2 + (out - 2) * np.clip(v / roof_high, 0, 1) ** bell
     q = np.clip(u / wide, -0.999, 0.999)
     bow = 5 * np.sqrt(1 - q * q) * np.clip(v / roof_high, 0, 1)
     s = tex_courses(np.arcsin(q) * wide, v - bow, seed + 1, TILE, 4, 5, 2.6 + tone)
@@ -1228,7 +1300,10 @@ def round_tower(cx, base, half, high, roof_high, seed, tone=0.0, lit=True):
     bar(cx - 1, top - 4, 3, 5, IRON, 3)
     put(cx + 1, top - 3, IRON, 1)
     if lit:
-        window(cx - 3, base - high + 12, 5, 9, True, 1.0)
+        if bell < 1:
+            window(cx - 6, base - high + 13, 8, 8, True, 1.0, 2, style=1, curtain=1)
+        else:
+            window(cx - 3, base - high + 12, 5, 9, True, 1.0)
 
 
 def draw_wall():
@@ -1284,7 +1359,14 @@ def draw_gate():
             for q in (0.2, 0.8):
                 put(x, top + q * (low - top), IRON, 3)
     round_tower(a - 25, 487, 25, 52, 36, 160, 0.0)
-    round_tower(b + 24, 488, 24, 47, 33, 170, 0.1)
+    round_tower(b + 24, 488, 24, 47, 31, 170, 0.1, bell=0.72)
+    new(0.0)
+    # The beam's own shade on the setts.
+    for x in range(a + 13, b - 13):
+        for y in range(444, 451 + int(round(1.4 * vn(x, 0, 5, 1, 14)))):
+            if own[y, x] == OWN["paving"]:
+                lvl[y, x] = max(0, lvl[y, x] - 1 - (y < 448))
+                shade[y, x] = 0.32 if y < 448 else 0.2
     # One crossbeam on two posts holds the towers apart.
     new(0.0)
     stroke(a - 1, 440, a - 1, 487, 4, WOOD, 2)
@@ -1328,8 +1410,9 @@ def draw_front():
     lay(ys, xs, PATH, np.clip(v, 1, 4))
     # Cobbles run out of the gate a little way, then thin into the earth.
     run = (ys < 503 + 6 * vn(xs, 0 * xs, 9, 1, 187)) & (n < 0.98)
-    s, cx = paving(ys[run], xs[run], 188)
+    s, cx = paving(ys[run], xs[run], 901)
     lay(ys[run], xs[run], PATH, s, cx, ys[run])
+    weeds(ys[run], xs[run])
     middle = (n < 0.2) & (ys > 512) & (vn(xs, ys, 7, 2.2, 189) > 0.0)
     lay(ys[middle], xs[middle], GRASS, 1.7 + 0.8 * vn(xs[middle], ys[middle], 6, 2, 190))
     spots = []
@@ -1419,6 +1502,9 @@ def lamp_light():
     wall = np.hypot(bx - lx, (by - ly) * 1.1) * (1 + 0.07 * rough)
     fall = 1.2 * np.exp(-wall / 70)
     L = np.where(old & (mat != THATCH) & (XX < 423), fall, L)
+    # Its end wall looks away: only what the paving throws back, least at the top.
+    back = 0.17 + 0.12 * np.clip((YY - 352) / 24, 0, 1) - 0.05 * (XX - 423) / 18
+    L = np.where(old & (mat != THATCH) & (XX >= 423), back + 0.05 * noise2(H, W, 4, 6, 804), L)
     # Under the eave the thatch is lit from below, only its cut edge.
     lip = old & (mat == THATCH) & (YY > 345)
     L = np.where(lip, 0.75 * np.exp(-wall / 55), L)
@@ -1451,8 +1537,9 @@ def lamp_light():
         along, across = px * dx + py * dy, np.abs(-px * dy + py * dx)
         width = w * (1 + np.maximum(0, along) / n)
         cut = np.clip((width - across) / 2.5, 0, 1) * (along > 0) * np.clip(1.15 - along / high, 0, 1)
-        L = np.where(flat, L * (1 - 0.8 * cut), L)
-        sink[flat & (cut > 0.45)] = 1
+        L = np.where(flat, L * (1 - 0.52 * cut), L)
+        L = np.where(flat & (cut > 0.4), np.maximum(L, 0.17), L)
+        sink[flat & (cut > 0.4)] = 2
     # The lamp's own foot, and the step's front edge.
     L = np.where(old & (YY >= 385) & (YY < 387), L * 0.6, L)
     return L
@@ -1466,11 +1553,13 @@ sink = np.zeros((H, W), int)
 def all_light():
     L = lamp_light()
     rough = noise2(H, W, 6, 8, 811)
+    steps = np.isin(own, flights)
+    L = np.where(steps, tread, L)
     for q in lights:
         d = np.hypot(0.5 * XX + 0.5 * cellx - q["x"], (YY - q["y"]) * 1.05) / q["r"] * (1 + 0.12 * rough)
         add = q["p"] * np.clip(1 - d, 0, 1) ** 1.25
         if q["own"] is None:
-            add = add * (~np.isin(mat, ROOFS)) * (YY > q["rise"])
+            add = add * ~np.isin(mat, ROOFS) * ~steps * (YY > q["rise"])
         else:
             add = add * (own == q["own"]) * np.where(np.isin(mat, ROOFS), 0.45, 1)
         L = 1 - (1 - np.clip(L, 0, 1)) * (1 - add)
@@ -1506,12 +1595,6 @@ def colour_tables():
 def render(lit):
     out = img.astype(float)
     if lit:
-        for x, y in FAR_LAMPS:
-            for dx, dy, c in ((0, 0, "ffd68a"), (1, 0, "e09a45"), (-1, 0, "a8662f"), (0, 1, "a8662f"), (0, -1, "a8662f")):
-                out[y + dy, x + dx] = rgb(c)
-            for i in range(-4, 5):
-                if abs(i) > 1:
-                    out[y + 2, x + i] = out[y + 2, x + i] * 0.6 + np.array(rgb("704e3b")) * 0.4
         L = all_light()
         band = L * 10 + 0.45 * noise2(H, W, 3, 6, 812)
         band = np.where(L < 0.05, 0, band)
@@ -1523,33 +1606,34 @@ def render(lit):
     for m, table in colour_tables().items():
         k = mat == m
         out[k] = table[b[k], step[k]]
-    hues(out)
+    hues(out, lit)
     k = mat == GLASS
     out[k] = np.array(FIRE if lit else NIGHT[GLASS], float)[lvl[k]]
     # Far houses sink into the night air; their lights less than their walls.
     h = np.round(hazy * 12) / 12 * np.where(mat == GLASS, 0.45 if lit else 1, 1 - b * 0.05)
     h = np.where(mat > 0, h, 0)[:, :, None]
     out = out * (1 - h) + HAZE * h
-    return smoke(np.round(out).astype(np.uint8))
+    return np.round(out).astype(np.uint8)
 
 
-def smoke(out):
-    """Thin threads from the chimneys, all leaning the same way, breaking as they climb."""
-    veil = np.zeros((H, W))
+def smoke(frame):
+    """Thin threads from the chimneys, all leaning the same way: one of three frames that loop."""
+    turn = frame * 2 * math.pi / 3
+    out = np.zeros((H, W, 4), np.uint8)
+    out[:, :, :3] = rgb("7c80a8")
     for x, y, tall, near, seed in smokes:
         for i in range(tall):
             t = i / tall
-            cx = x + 9 * near * t * t + (0.8 + 3.4 * t) * near * math.sin(i / 5.0 + seed)
+            cx = x + 9 * near * t * t + (0.8 + 3.4 * t) * near * math.sin(i / 5.0 + seed - turn)
             half = (0.5 + 1.7 * near * t) * (1 if t < 0.8 else (1 - t) * 5)
-            if t > 0.55 and vn(i, 0, 5, 1, seed) < -1.1 + 0.8 * t:
+            if t > 0.55 and math.sin(i / 2.4 + seed * 1.7 - turn) < -1.1 + 0.8 * t:
                 continue
             for xx in range(int(cx - half), int(cx + half) + 1):
                 yy = int(y - i)
                 if 0 <= yy < H and 0 <= xx < W:
                     k = (0.32 if t < 0.35 else 0.22 if t < 0.7 else 0.12) * (0.55 if mat[yy, xx] else 1)
-                    veil[yy, xx] = max(veil[yy, xx], k)
-    v = veil[:, :, None]
-    return np.round(out * (1 - v) + np.array(rgb("7c80a8")) * v).astype(np.uint8)
+                    out[yy, xx, 3] = max(out[yy, xx, 3], round(255 * k))
+    return out
 
 
 def shut_slivers():
@@ -1572,7 +1656,8 @@ WASH = [(1, 1, 1), (1.07, 0.97, 0.9), (0.94, 1.02, 0.98), (1.1, 1.05, 0.93), (1.
 AGED = [(1, 1, 1), (1.1, 1.02, 0.9), (0.92, 0.98, 1.02), (1.06, 0.94, 0.94), (0.9, 1.0, 0.96)]
 
 
-def hues(out):
+def hues(out, lit):
+    out[mat == PATH] *= (1.04, 0.99, 0.9) if lit else (1.1, 0.98, 0.84)  # earth and worn setts, warmer than the walls
     for m, tints in ((COB, WASH), (THATCH, AGED), (TILE, AGED), (SLATE, AGED)):
         k = mat == m
         pick = (hash2(own[k], m, 77) * (len(tints) - 0.01)).astype(int)
@@ -1609,17 +1694,22 @@ def paint():
 
 
 def main():
-    files = [OUT / f for f in ("highsill.png", "highsill-dark.png", "highsill.json")]
+    files = [OUT / f for f in ("highsill.png", "highsill-dark.png", "highsill.json", "highsill-smoke.png")]
     if any(f.exists() for f in files) and "--force" not in sys.argv:
         sys.exit("The pictures exist and may have hand work in them. Use --force to paint over them.")
     paint()
     OUT.mkdir(parents=True, exist_ok=True)
     Image.fromarray(render(True)).save(files[0])
     Image.fromarray(render(False)).save(files[1])
+    frames = [smoke(k) for k in range(3)]
+    ys, xs = np.nonzero(sum(f[:, :, 3].astype(int) for f in frames))
+    x0, y0, x1, y1 = (int(v) for v in (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    Image.fromarray(np.concatenate([f[y0:y1, x0:x1] for f in frames], 1)).save(files[3])
     data = {
         "size": [W, H],
         "gate": {"x": (GATE[0] + GATE[1]) // 2, "y": 488, "left": GATE[0], "right": GATE[1], "top": 440},
         "lamp": {"flame": list(LAMP), "foot": [LAMP[0], FLOOR]},
+        "smoke": {"file": files[3].name, "x": x0, "y": y0, "cell": [x1 - x0, y1 - y0], "frames": 3},
         "views": {"bottom": [0, 180, 640, 360], "top": [0, 0, 640, 360]},
     }
     files[2].write_text(json.dumps(data, indent=2) + "\n")
