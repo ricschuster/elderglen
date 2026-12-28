@@ -2564,10 +2564,22 @@ export class FarmScene extends Phaser.Scene {
     this.leadGfx.clear();
     const trail = this.trailTiles();
     if (trail.length > 0)
-      drawTrail(this.leadGfx, trail, ts, this.time.now, LEAD_SIZE);
+      drawTrail(
+        this.leadGfx,
+        this.shownLights(trail),
+        ts,
+        this.time.now,
+        LEAD_SIZE,
+      );
   }
 
-  /** The tiles the lights lie on now. */
+  /** The lights as drawn: none on a wild good, where a click means to pick it (note 148, player n22). */
+  shownLights(trail = this.trailTiles()): Vec[] {
+    if (!this.openAir) return trail;
+    return trail.filter((t) => !this.state.forage.itemAt(t.x, t.y));
+  }
+
+  /** The tiles of the way ahead, the one the lights lie on. */
   trailTiles(): Vec[] {
     if (!this.leadField || !this.goalLineOn || !this.openAir) return [];
     const at = tileOf(this.pos, PLAYER, this.map.tileSize);
@@ -3052,7 +3064,7 @@ export class FarmScene extends Phaser.Scene {
     if (p.leftButtonDown() && !this.heldSoilTool()) return false;
     if (!this.map.indoors && !this.map.hasSoil) return false;
     if (!this.store.soil.plotAt(at.x, at.y)?.crop) return false;
-    if (p.leftButtonDown() && this.goWork(at)) return true;
+    if (p.leftButtonDown() && goUse(this, at)) return true;
     this.message = "Too far to reach. Step closer.";
     this.render();
     return true;
@@ -4520,15 +4532,6 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** Use the held tool on the tile the player faces. Services are Action's. */
-  /** Go and water or sow a far bed that wants it. */
-  private goWork(at: Vec): boolean {
-    const held = heldAt(this.state, this.selected);
-    return (
-      tapUse(this.state, this.map, held, at.x, at.y) === "use" &&
-      goUse(this, at)
-    );
-  }
-
   /** A branch, stone or weed for the tool in hand, right beside the farmer and next to the tile aimed at. */
   private litterBeside(): Vec | undefined {
     const here = tileOf(this.pos, PLAYER, this.map.tileSize);

@@ -121,6 +121,19 @@ describe("first days", () => {
     expect(recentGoals(g)).toHaveLength(2);
   });
 
+  it("ticks the watering off only when every bed has had some", () => {
+    const g = newGame();
+    for (const x of [5, 6]) {
+      g.farm.till(x, 5);
+      g.farm.plant(x, 5, "parsnip", "spring");
+    }
+    tickGoals(g);
+    g.farm.water(5, 5);
+    expect(tickGoals(g)).toEqual([]);
+    g.farm.water(6, 5);
+    expect(tickGoals(g).map((d) => d.id)).toEqual(["water"]);
+  });
+
   it("does not call to bed at six with something in hand for the hall", () => {
     const g = newGame();
     g.farm.till(5, 5);

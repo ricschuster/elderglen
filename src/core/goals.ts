@@ -113,10 +113,15 @@ export const GOAL_TESTS: Record<string, (g: GameState, arg: Arg) => boolean> = {
     g.day.energy.current <= g.day.energy.max / 4,
   done: (g, id) => String(id) in g.goals.done,
   planted: (g) => crops(g).some((p) => p.plot.crop) || grownBefore(g),
-  watered: (g) =>
-    crops(g).some(
-      (p) => p.plot.crop && (p.plot.wateredToday || p.plot.crop.daysGrown > 0),
-    ) || grownBefore(g),
+  /** Every bed sown has had its water: one can on one bed ticked it off with the rest still dry (players n19, n22). */
+  watered: (g) => {
+    const sown = crops(g).filter((p) => p.plot.crop);
+    return (
+      (sown.length > 0 && sown.every((p) => p.plot.wateredToday)) ||
+      sown.some((p) => (p.plot.crop?.daysGrown ?? 0) > 0) ||
+      grownBefore(g)
+    );
+  },
   ripe: (g) => crops(g).some((p) => p.soil.isRipe(p.x, p.y)),
   harvested: grownBefore,
   shipped: (g) =>

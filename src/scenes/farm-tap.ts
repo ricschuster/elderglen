@@ -149,7 +149,13 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   if (person && (onThem || !onPlace)) {
     // A keeper who has had their talk today, and is offered nothing, is there to sell (player 30).
     const said = saidAll(farm, person.id);
-    const desk = said && deskOf(farm, person);
+    // Nor is one behind their counter walked round to: the farmer stood hidden behind them, with only a chat on offer
+    // (player n21). A present in the hand still goes round.
+    const sells =
+      SHOPS.some((s) => s.keeper === person.id) &&
+      !beside(person) &&
+      !presentFor(farm, person.id);
+    const desk = (said || sells) && deskOf(farm, person);
     if (desk) return desk;
     // Nor does one who stands in the way out keep the farmer in, their talk done (player n15).
     const out = said && wayOutAt(farm, person);
@@ -280,18 +286,21 @@ function deskOf(farm: FarmScene, who: Vec): Vec | undefined {
   return undefined;
 }
 
-/** Whether a tap on this person would get neither a new word nor a gift out of the hand. */
-function saidAll(farm: FarmScene, id: string): boolean {
+/** Whether the thing in the hand could be given to this person today. */
+function presentFor(farm: FarmScene, id: string): boolean {
   const { friendship, day } = farm.state;
   const held = heldAt(farm.state, farm.selected);
   return (
-    friendship.talkedOn(id, day.clock.day) &&
-    !(
-      held.kind === "item" &&
-      giftable(held.id) &&
-      friendship.canGift(id, day.clock.day)
-    )
+    held.kind === "item" &&
+    giftable(held.id) &&
+    friendship.canGift(id, day.clock.day)
   );
+}
+
+/** Whether a tap on this person would get neither a new word nor a gift out of the hand. */
+function saidAll(farm: FarmScene, id: string): boolean {
+  const { friendship, day } = farm.state;
+  return friendship.talkedOn(id, day.clock.day) && !presentFor(farm, id);
 }
 
 /** Whether a world point is on a person's own figure, not only on their name. */
@@ -466,7 +475,7 @@ export const lightTip = (farm: FarmScene): string =>
 
 /** A finger or the mouse on one of the lights: the farmer sets off along them (`FarmScene.trailOn`). */
 export function followLight(farm: FarmScene, tile: Vec): boolean {
-  if (!farm.trailTiles().some((t) => sameTile(t, tile))) return false;
+  if (!farm.shownLights().some((t) => sameTile(t, tile))) return false;
   cancelTap(farm);
   farm.trailOn = true;
   farm.trailWait = 0;
