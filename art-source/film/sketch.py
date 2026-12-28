@@ -440,27 +440,49 @@ def painted_bridge(c, light, n, s, people=None):
         c.lay(picture(f"bridge-front-{light}"))
 
 
+CROWD = json.loads((ART / "bridge-people.json").read_text())
+
+
+def someone(c, shot, who, frame, at=None):
+    x, y, w, h = who["cell"]
+    c.lay(picture(CROWD[shot]["file"][:-4]).crop((x + frame * (w + 1), y, x + frame * (w + 1) + w, y + h)), *(at or who["paste"]))
+
+
+def bank(c, shot, s, skip=()):
+    for who in CROWD[shot]["people"]:
+        if who["layer"] == "bank" and who["name"] not in skip:
+            order = who["order"]
+            someone(c, shot, who, order[(int(s * who["fps"]) + who.get("start", 0)) % len(order)])
+
+
 def goodbye(c, t, s):
-    valley_river(c, ((30, 34, 64), (120, 104, 124)), (146, 156, 178), (54, 66, 96), s)
-    bridge(c, 214)
-    x = 150 + 330 * t
-    person(c, x, 218, 84, (96, 86, 70), hair=(150, 140, 130), back=True, hat=(148, 66, 58), sway=math.sin(s * 5))
-    folk(c, 3, 60, 236, 90, back=True, hat=None)
-    snow(c, s, 70)
+    queen = CROWD["goodbye"]["people"][0]
+    lane = BRIDGE["deck"]["far_lane"]
+
+    def walk(c):
+        pace = int(s * queen["fps"])
+        x = 178 + pace * queen["step"]
+        y = np.interp(x, [q[0] for q in lane], [q[1] for q in lane])
+        someone(c, "goodbye", queen, pace % 6, (round(x) - queen["feet"][0], round(y) - queen["feet"][1]))
+
+    painted_bridge(c, "dawn", 34, s, walk)
+    bank(c, "goodbye", s)
+    snow(c, s, 60, colour=(150, 160, 196))
 
 
 def bridge_down(c, t, s):
-    valley_river(c, ((120, 142, 176), (206, 210, 218)), (176, 186, 202), (104, 128, 158), s)
-    left = 1 - 0.75 * step(t, 0.05, 0.95)
-    bridge(c, 214, left, numbers=0.9)
-    for i in range(int((1 - left) * 24)):
-        c.rect(22 + (i % 4) * 22, 326 - (i // 4) * 14, 20, 12, (128 + i % 3 * 8, 126 + i % 3 * 8, 136))
-        c.text(32 + (i % 4) * 22, 332 - (i // 4) * 14, str(i + 1), 10, (246, 246, 240))
-    for i, x in enumerate((60, 120, 532, 580, 612)):
-        folk(c, (1, 3, 7, 5, 1)[i], x, 250 - i % 2 * 8, 100, sway=2 * math.sin(s * 3 + i))
-    y = 210 + 40 * (s * 0.4 % 1)
-    c.line([(540, 200), (440, 190), (440, y)], (92, 74, 56), 2)
-    c.rect(428, y, 24, 14, (134, 132, 140))
+    painted_bridge(c, "frost", 34 - 27 * step(t, 0.08, 0.95), s)
+    who = {q["name"]: q for q in CROWD["down"]["people"]}
+    bank(c, "down", s, ("carrier", "breath-carrier", "chalker"))
+    someone(c, "down", who["chalker"], who["chalker"]["order"][min(9, int(s * 2))])
+    # one stone after another is carried down to the pile
+    man = who["carrier"]
+    k = s % 5.5 / 5.5
+    if k < 0.94:
+        (x0, y0), (x1, y1) = man["path"]
+        go = min(1, k / 0.7)
+        x, y = x0 + (x1 - x0) * go, y0 + (y1 - y0) * go
+        someone(c, "down", man, int(s * 5) % 4 if go < 1 else 1, (round(x) - man["feet"][0], round(y) - man["feet"][1]))
 
 
 def forgotten(c, t, s):
@@ -588,13 +610,11 @@ def hall_mended(c, t, s):
 
 
 def bridge_back(c, t, s):
-    valley_river(c, ((128, 186, 220), (232, 224, 190)), (112, 160, 86), (84, 146, 176), s)
-    bridge(c, 214, 0.1 + 0.9 * step(t, 0.05, 0.8), (158, 150, 140), numbers=1)
-    for i in range(9):
-        folk(c, (3, 5, 2, 3, 5, 1, 3, 6, 5)[i], 24 + i * 24 + (i > 4) * 330, 330 - i % 2 * 14, 96, back=True,
-             hat=((150, 60, 56), (70, 96, 130), (190, 150, 70))[i % 3], sway=2 * math.sin(s * 3 + i))
-    if t > 0.85:
-        farmer(c, 170 + 100 * step(t, 0.85, 1), 218, 66)
+    done = 0.72
+    painted_bridge(c, "spring", 34 * min(1, step(t, 0.04, done) + (t >= done)), s)
+    landed = s - done * s / max(t, 0.001)  # seconds since the last stone
+    for who in CROWD["back"]["people"]:
+        someone(c, "back", who, 1 if t >= done and landed > who["glad_after"] else 0)
 
 
 # ---------------------------------------------------------------- part 4

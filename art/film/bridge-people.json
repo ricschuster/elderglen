@@ -1,0 +1,792 @@
+{
+ "note": "cell is x, y, width, height of the first cell on the sheet; the others follow to its right. paste is the top left corner for people who stay; for walkers it is the walker's x, y less feet. Draw in the listed order. layer deck goes through people(c) of painted_bridge; layer bank goes over the finished picture.",
+ "goodbye": {
+  "file": "bridge-people-goodbye.png",
+  "light": "dawn",
+  "people": [
+   {
+    "name": "queen",
+    "cell": [
+     0,
+     0,
+     46,
+     84
+    ],
+    "cells": 6,
+    "feet": [
+     26,
+     79
+    ],
+    "at": [
+     150,
+     200
+    ],
+    "paste": [
+     124,
+     121
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fps": 6,
+    "layer": "deck",
+    "path": [
+     [
+      128,
+      203
+     ],
+     [
+      498,
+      199
+     ]
+    ],
+    "step": 4.1,
+    "note": "walks right; x moves 4.1 px a cell (24.6 px a second) and y is deck.far_lane at that x, so the boots do not slide; pass it as people(c), under the near parapet; a shot of 6 to 7 seconds covers about 160 px, for example x 190 to 350"
+   },
+   {
+    "name": "cook",
+    "cell": [
+     277,
+     0,
+     29,
+     45
+    ],
+    "cells": 2,
+    "feet": [
+     16,
+     42
+    ],
+    "at": [
+     62,
+     231
+    ],
+    "paste": [
+     46,
+     189
+    ],
+    "order": [
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0
+    ],
+    "fps": 2,
+    "layer": "bank",
+    "note": "stands still; the hand moves a very little"
+   }
+  ]
+ },
+ "down": {
+  "file": "bridge-people-down.png",
+  "light": "frost",
+  "people": [
+   {
+    "name": "watcher",
+    "cell": [
+     0,
+     0,
+     28,
+     45
+    ],
+    "cells": 2,
+    "feet": [
+     11,
+     42
+    ],
+    "at": [
+     62,
+     230
+    ],
+    "paste": [
+     51,
+     188
+    ],
+    "order": [
+     0,
+     0,
+     0,
+     1,
+     1,
+     0
+    ],
+    "fps": 1.5,
+    "layer": "bank",
+    "note": "stands on the road and looks east the whole time"
+   },
+   {
+    "name": "haulers",
+    "cell": [
+     57,
+     0,
+     118,
+     100
+    ],
+    "cells": 4,
+    "feet": [
+     30,
+     90
+    ],
+    "at": [
+     558,
+     318
+    ],
+    "paste": [
+     528,
+     228
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     2,
+     1,
+     0,
+     0
+    ],
+    "fps": 3,
+    "layer": "bank",
+    "note": "tripod, stone, rope and both dwarves in one cell"
+   },
+   {
+    "name": "carrier",
+    "cell": [
+     530,
+     0,
+     35,
+     48
+    ],
+    "cells": 4,
+    "feet": [
+     19,
+     45
+    ],
+    "at": [
+     126,
+     312
+    ],
+    "paste": [
+     107,
+     267
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fps": 5,
+    "layer": "bank",
+    "path": [
+     [
+      132,
+      252
+     ],
+     [
+      124,
+      312
+     ]
+    ],
+    "note": "walks from the bridge down to the pile; about 2.4 px a cell; stop on cell 1 at the end of the path"
+   },
+   {
+    "name": "chalker",
+    "cell": [
+     0,
+     101,
+     47,
+     44
+    ],
+    "cells": 4,
+    "feet": [
+     16,
+     41
+    ],
+    "at": [
+     44,
+     343
+    ],
+    "paste": [
+     28,
+     302
+    ],
+    "order": [
+     0,
+     0,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "fps": 2,
+    "layer": "bank",
+    "note": "play once and stay on cell 3, or start with cell 3: the number grows as he writes"
+   },
+   {
+    "name": "breath-watcher",
+    "cell": [
+     189,
+     101,
+     15,
+     10
+    ],
+    "cells": 4,
+    "feet": [
+     0,
+     0
+    ],
+    "at": [
+     71,
+     192
+    ],
+    "paste": [
+     71,
+     192
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "fps": 4,
+    "start": 0,
+    "layer": "bank",
+    "note": "top left corner; start is the cell of order to begin with"
+   },
+   {
+    "name": "breath-hauler-1",
+    "cell": [
+     250,
+     101,
+     15,
+     10
+    ],
+    "cells": 4,
+    "feet": [
+     0,
+     0
+    ],
+    "at": [
+     581,
+     281
+    ],
+    "paste": [
+     581,
+     281
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "fps": 4,
+    "start": 2,
+    "layer": "bank",
+    "note": "top left corner; start is the cell of order to begin with"
+   },
+   {
+    "name": "breath-hauler-2",
+    "cell": [
+     250,
+     101,
+     15,
+     10
+    ],
+    "cells": 4,
+    "feet": [
+     0,
+     0
+    ],
+    "at": [
+     602,
+     274
+    ],
+    "paste": [
+     602,
+     274
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "fps": 4,
+    "start": 5,
+    "layer": "bank",
+    "note": "top left corner; start is the cell of order to begin with"
+   },
+   {
+    "name": "breath-carrier",
+    "cell": [
+     250,
+     101,
+     15,
+     10
+    ],
+    "cells": 4,
+    "feet": [
+     0,
+     0
+    ],
+    "at": [
+     110,
+     275
+    ],
+    "paste": [
+     110,
+     275
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "fps": 4,
+    "start": 3,
+    "layer": "bank",
+    "note": "top left corner; start is the cell of order to begin with; moves with the carrier"
+   },
+   {
+    "name": "breath-chalker",
+    "cell": [
+     189,
+     101,
+     15,
+     10
+    ],
+    "cells": 4,
+    "feet": [
+     0,
+     0
+    ],
+    "at": [
+     58,
+     309
+    ],
+    "paste": [
+     58,
+     309
+    ],
+    "order": [
+     0,
+     1,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "fps": 4,
+    "start": 6,
+    "layer": "bank",
+    "note": "top left corner; start is the cell of order to begin with"
+   }
+  ]
+ },
+ "back": {
+  "file": "bridge-people-back.png",
+  "light": "spring",
+  "people": [
+   {
+    "name": "kerchief",
+    "cell": [
+     0,
+     0,
+     36,
+     84
+    ],
+    "cells": 2,
+    "feet": [
+     9,
+     79
+    ],
+    "at": [
+     20,
+     226
+    ],
+    "paste": [
+     11,
+     147
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.15
+   },
+   {
+    "name": "old-stick",
+    "cell": [
+     73,
+     0,
+     25,
+     56
+    ],
+    "cells": 2,
+    "feet": [
+     7,
+     53
+    ],
+    "at": [
+     48,
+     231
+    ],
+    "paste": [
+     41,
+     178
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.5
+   },
+   {
+    "name": "clapper",
+    "cell": [
+     124,
+     0,
+     24,
+     45
+    ],
+    "cells": 2,
+    "feet": [
+     9,
+     42
+    ],
+    "at": [
+     73,
+     235
+    ],
+    "paste": [
+     64,
+     193
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.1
+   },
+   {
+    "name": "farmer",
+    "cell": [
+     173,
+     0,
+     46,
+     87
+    ],
+    "cells": 2,
+    "feet": [
+     16,
+     82
+    ],
+    "at": [
+     120,
+     262
+    ],
+    "paste": [
+     104,
+     180
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.7
+   },
+   {
+    "name": "dwarf",
+    "cell": [
+     266,
+     0,
+     40,
+     70
+    ],
+    "cells": 2,
+    "feet": [
+     19,
+     66
+    ],
+    "at": [
+     127,
+     318
+    ],
+    "paste": [
+     108,
+     252
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.0
+   },
+   {
+    "name": "shoulders",
+    "cell": [
+     347,
+     0,
+     43,
+     96
+    ],
+    "cells": 2,
+    "feet": [
+     13,
+     91
+    ],
+    "at": [
+     24,
+     342
+    ],
+    "paste": [
+     11,
+     251
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.2
+   },
+   {
+    "name": "tall-hat",
+    "cell": [
+     434,
+     0,
+     32,
+     67
+    ],
+    "cells": 2,
+    "feet": [
+     13,
+     64
+    ],
+    "at": [
+     50,
+     336
+    ],
+    "paste": [
+     37,
+     272
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.3
+   },
+   {
+    "name": "plait",
+    "cell": [
+     499,
+     0,
+     28,
+     52
+    ],
+    "cells": 2,
+    "feet": [
+     12,
+     49
+    ],
+    "at": [
+     67,
+     345
+    ],
+    "paste": [
+     55,
+     296
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.25
+   },
+   {
+    "name": "small-one",
+    "cell": [
+     556,
+     0,
+     20,
+     37
+    ],
+    "cells": 2,
+    "feet": [
+     8,
+     35
+    ],
+    "at": [
+     103,
+     334
+    ],
+    "paste": [
+     95,
+     299
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.05
+   },
+   {
+    "name": "carter",
+    "cell": [
+     597,
+     0,
+     46,
+     84
+    ],
+    "cells": 2,
+    "feet": [
+     20,
+     79
+    ],
+    "at": [
+     622,
+     232
+    ],
+    "paste": [
+     602,
+     153
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.55
+   },
+   {
+    "name": "aproned",
+    "cell": [
+     0,
+     97,
+     28,
+     49
+    ],
+    "cells": 2,
+    "feet": [
+     13,
+     46
+    ],
+    "at": [
+     592,
+     259
+    ],
+    "paste": [
+     579,
+     213
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.35
+   },
+   {
+    "name": "waver",
+    "cell": [
+     57,
+     97,
+     35,
+     58
+    ],
+    "cells": 2,
+    "feet": [
+     19,
+     55
+    ],
+    "at": [
+     614,
+     306
+    ],
+    "paste": [
+     595,
+     251
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.4
+   },
+   {
+    "name": "little-girl",
+    "cell": [
+     128,
+     97,
+     19,
+     35
+    ],
+    "cells": 2,
+    "feet": [
+     8,
+     33
+    ],
+    "at": [
+     596,
+     316
+    ],
+    "paste": [
+     588,
+     283
+    ],
+    "order": [
+     0,
+     1
+    ],
+    "layer": "bank",
+    "glad_after": 0.6
+   }
+  ]
+ }
+}

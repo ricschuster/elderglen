@@ -45,14 +45,15 @@ class Light:
 
     def __init__(self, name, ink, sun, way, deep, reach, veil=(0, 0, 0), k=0.0, wash=0.0, rim=None, cast=(0, 0, 0), dark=90):
         self.name, self.ink, self.sun, self.way = name, np.array(ink, float), np.array(sun, float), way
+        self.rim = rim
         self.deep, self.reach, self.veil, self.k, self.wash = deep, reach, np.array(veil, float), k, wash
-        self.rim, self.cast, self.dark = rim, cast, dark
+        self.cast, self.dark = cast, dark
 
     def ramp(self, dye):
         c = rgb(DYES[dye])
         lum = c @ np.array([0.3, 0.59, 0.11])
         c = c * (1 - self.wash) + lum * self.wash
-        c = c * (1 - self.k) + self.veil * self.k * (0.35 + lum / 180) if self.k else c
+        c = c * (1 - self.k) + self.veil * self.k * (0.42 + lum / 290 if self.rim is not None else 0.35 + lum / 180) if self.k else c
         c = np.clip(c, 0, 255)
         out = [self.ink * (1 - t) + c * t for t in self.deep]
         out += [c * (1 - t) + self.sun * t for t in self.reach]
@@ -336,7 +337,7 @@ def head(f, x, y, k, view, skin, hair, style="short", beard=None, bow=0.0, headg
             f.poly([(x - rx * 0.7, y + 0.6), (x, y + 2.6), (x + rx * 0.5, y + 2.5), (x + rx * 1.0, y + 1), (x + rx * 0.95, y + ry * 1.0), (x + rx * 0.3, y + ry * 1.2 + bow), (x - rx * 0.4, y + ry * 1.05)], beard, 0.2)
     if headgear == "scarf":
         if view in ("side", "q"):
-            f.poly([(x + rx * 0.66, y - ry * 1.0), (x + rx * 0.4, y - ry * 0.3), (x + rx * 0.1, y + ry * 0.4), (x + rx * 0.3, y + ry * 1.0), (x - rx * 0.5, y + ry * 1.2), (x - rx * 1.3, y + ry * 0.8), (x - rx * 1.25, y - ry * 0.5), (x - rx * 0.4, y - ry * 1.24)], gear_dye, 0.2)
+            f.poly([(x + rx * 0.4, y - ry * 1.05), (x + rx * 0.05, y - ry * 0.3), (x - rx * 0.15, y + ry * 0.4), (x + rx * 0.2, y + ry * 1.05), (x - rx * 0.5, y + ry * 1.2), (x - rx * 1.3, y + ry * 0.8), (x - rx * 1.25, y - ry * 0.5), (x - rx * 0.4, y - ry * 1.24)], gear_dye, 0.2)
         else:
             f.poly([(x - rx * 1.15, y - ry * 0.3), (x - rx * 0.9, y + ry * 0.8), (x, y + ry * 1.5), (x + rx * 0.9, y + ry * 0.8), (x + rx * 1.1, y - ry * 0.3), (x + rx * 0.5, y - ry * 1.2), (x - rx * 0.5, y - ry * 1.2)], gear_dye, 0.2)
     elif headgear == "cap":  # a dwarf's close leather cap with a rolled edge
@@ -349,7 +350,7 @@ def head(f, x, y, k, view, skin, hair, style="short", beard=None, bow=0.0, headg
 def person(f, kind, view="side", skin="fair", hair="chestnut", style="short", beard=None, top="linen", low="umber", shoes="leather",
            skirt=None, hem=None, vest=None, apron=None, belt=None, coat=False, scarf=None, near=None, far=None, far_front=False, hands=None,
            lean=0.0, bow=0.0, look=0.0, step=(1.6, -1.6), lift=(0, 0), gear="none", gear_dye="straw", band=None, tilt=0, r=None, kneel=0,
-           pack=None, bend=(1, 1), drop=0.0, mouth=False, held=None, beardlong=0.0, shadow=True, sleeves=None, headview=None):
+           pack=None, short=1.0, bend=(1, 1), drop=0.0, mouth=False, held=None, beardlong=0.0, shadow=True, sleeves=None, headview=None):
     """One standing person. near and far are where the hands are; None lets the arm hang."""
     k = dict(KIN[kind])
     hip, sh, hy = -k["hip"] + drop, -k["sh"] + drop + bow * 0.4, -k["head"] + drop + bow
@@ -373,7 +374,7 @@ def person(f, kind, view="side", skin="fair", hair="chestnut", style="short", be
                 f.limb([(fx, fy - 3.6, k["lr"] * 0.6), (fx, fy - 1.6, 1.5)], shoes, tone)
         f.limb([(fx - 0.7, fy - 1.5, 1.55), (fx + k["foot"] * toe, fy - 1.15, 1.35)], shoes, tone + (0.2 if bare else 0))
     # The far arm
-    au, al, ar = k["au"], k["al"], k["ar"]
+    au, al, ar = k["au"] * short, k["al"] * short, k["ar"]
     cloth = sleeves or top
 
     def arm(hand, shx, tone, turn_, by, on_top=True):
@@ -441,22 +442,22 @@ def person(f, kind, view="side", skin="fair", hair="chestnut", style="short", be
 # ---------------------------------------------------------------- what they carry
 
 
-def digits(f, x, y, text, colour):
-    """Chalk numerals, three by five pixels each, with x, y as their top left corner in the frame."""
-    shapes = {"0": "757575", "1": "262227", "2": "717470", "3": "717171"}
-    grid = {
-        "0": "111101101101111", "1": "010110010010111", "2": "111001111100111", "3": "111001111001111", "4": "101101111001001",
-        "5": "111100111001111", "6": "111100111101111", "7": "111001010010010", "8": "111101111101111", "9": "111101111001111",
-    }
-    del shapes
-    px, py = (math.floor(v) for v in f.to(x, y))
-    for i, c in enumerate(text):
-        for q, on in enumerate(grid[c]):
-            if on == "1":
-                f.fix[px + i * 4 + q % 3, py + q // 3] = colour
+GLYPH = {  # the same hand as on the bridge
+    "0": "111101101101111", "1": "010110010010111", "2": "110001010100111", "3": "110001010001110", "4": "101101111001001",
+    "5": "111100110001110", "6": "011100111101111", "7": "111001010010010", "8": "111101111101111", "9": "111101111001110",
+}
 
 
-def block(f, x, y, w, h, number="", dye="stone", snow=False, chalk="f2f0e6"):
+def digits(f, x, y, text, colour, upto=99):
+    """Chalk numerals, three by five pixels each, with x, y as the middle of their top."""
+    px, py = f.to(x, y)
+    px, py = math.floor(px - (len(text) * 4 - 1) / 2 + 0.5), math.floor(py)
+    spots = [(px + i * 4 + q % 3, py + q // 3) for i, c in enumerate(text) for q in range(15) if GLYPH[c][q] == "1"]
+    for spot in spots[:upto]:
+        f.fix[spot] = colour
+
+
+def block(f, x, y, w, h, number="", dye="stone", snow=False, chalk="f2f0e6", upto=99, aside=0):
     """A squared bridge stone with x, y as the middle of its lower front edge."""
     d = 4
     f.poly([(x - w / 2, y - h), (x + w / 2, y - h), (x + w / 2, y), (x - w / 2, y)], dye, -0.7, smooth=False, soft=1.0, force=0.45)
@@ -465,4 +466,465 @@ def block(f, x, y, w, h, number="", dye="stone", snow=False, chalk="f2f0e6"):
     f.line([(x - w / 2 + 1, y - 2), (x - w / 2 + 4, y - 2)], -0.6)
     f.line([(x + w / 2 - 5, y - h + 2), (x + w / 2 - 2, y - h + 2)], 0.6)
     if number:
-        digits(f, x - (len(number) * 4 - 1) / 2, y - h + (h - 5) / 2, number, chalk)
+        digits(f, x + aside, y - h + (h - 5) / 2, number, chalk, upto)
+
+
+def staff(f, x0, y0, x1, y1):
+    f.limb([(x0, y0, 0.8), (x1, y1, 0.8)], "wood", 0.2)
+
+
+def in_hand(kind, dye, band=None, tilt=0, r=8.5, up=0):
+    """A hat held by its brim."""
+    return lambda f, x, y: hat(f, x + 1, y - 1 - up, kind, dye, band, tilt, r)
+
+
+# ---------------------------------------------------------------- shot goodbye
+
+
+def queen(i):
+    """Edony from behind, walking right. One of six cells; two steps in a round."""
+    f = Fig(60, 96, 30, 88, DAWN)
+    a = 2 * math.pi * i / 6
+    bob = -0.9 * abs(math.sin(a))
+    sway = math.sin(a - 0.7)
+    f.cast(1, 0.4, 9, 2.6, 22)
+    for s, tone in ((-1, -0.8), (1, 0.0)):
+        x = 6.2 * math.cos(a) * s + (1.4 if s > 0 else -1.0)
+        up = max(0, math.sin(a) * -s) * 2.6
+        f.limb([(x * 0.6, -16, 3), (x, -4 - up, 2.7)], "crow", tone)
+        f.limb([(x - 1, -1.8 - up, 2), (x + 3.2, -1.3 - up, 1.6)], "leather", tone)
+    f.dy = bob
+    # The arm on the far side swings a little behind her.
+    f.limb([(-8, -55, 4), (-10.6 - sway * 1.2, -43, 4), (-10.4 - sway * 2.4, -31, 3.9)], "post", -0.5)
+    f.limb([(-10.4 - sway * 2.4, -28.6, 2.0), (-10.2 - sway * 2.5, -27, 1.7)], "fair", -0.4)
+    f.limb([(-13.4 - sway * 2.4, -30.6, 1.2), (-7.4 - sway * 2.4, -30, 1.2)], "post", 0.6)
+    w = sway * 1.5
+    coat = [(-4, -61), (5, -61.4), (10.4, -57), (10.2, -44), (9.4, -36), (12, -20), (13.6 - w * 0.4, -8.6), (8, -7), (2 - w, -8.4), (-4, -6.8), (-11.4 - w, -8.4), (-10.6, -20), (-8.6, -36), (-9.4, -46), (-9, -57)]
+    m = f.poly(coat, "post", 0, soft=3.0, force=1.0)
+    for x0, x1, by in ((-5.4, -8.4 - w, -1.0), (-2.6, -4.2 - w, 0.7), (-0.8, -1 - w, -1.3), (1.0, 1.6 - w, -0.6), (4.6, 6.4, 0.8), (6.6, 9.6, -1.0)):
+        f.line([(x0, -35), ((x0 + x1) / 2 - 0.3, -22), (x1, -9.6)], by, m)
+    f.line([(-6, -52), (-4.6, -42), (-6.4, -38)], -0.9, m)
+    f.line([(6.8, -52), (5.4, -44), (6.6, -39)], -0.9, m)
+    f.ink([(-8.6, -36.4), (0, -35.2), (9, -36.4)], "leather", -1.0)  # the half belt behind, and its slack
+    f.ink([(-8.6, -35.4), (0, -34.2), (9, -35.4)], "post", -1.4)
+    f.dot(-3, -36, "straw")
+    f.dot(3, -36, "straw")
+    # The post carriers' short shoulder cape, wide enough for somebody else.
+    cape = f.poly([(-4, -62), (5, -62.4), (11.4, -57.4), (12.2, -50), (7, -47.4), (0, -46.4), (-7, -47.6), (-11.4, -50.4), (-10.4, -57.6)], "post", 0.5, soft=2.6)
+    for x0, x1 in ((-5, -7), (0.4, 0.4), (6, 8)):
+        f.line([(x0, -57), (x1, -48.6)], -0.9, cape)
+    f.line([(-10, -50.4), (0, -47.4), (11, -50.4)], 0.7, cape)
+    # Her near arm and the bundle she takes home.
+    bx, by = 12.6 + sway * 1.1, -31
+    f.limb([(9.6, -54, 4), (12.6, -44, 4), (bx, by - 1.6, 3.9)], "post", 0.2)
+    f.line([(10.4, -46), (13.4, -43)], -1.0)
+    f.limb([(bx - 3, by - 0.6, 1.2), (bx + 3, by - 0.6, 1.2)], "post", 0.9)
+    f.limb([(bx, by + 1.4, 1.9), (bx + 0.2, by + 2.6, 1.7)], "fair", 0.2)
+    sack = f.poly([(bx - 1, by + 4), (bx + 1.4, by + 4), (bx + 5, by + 8), (bx + 5.4, by + 13), (bx + 0.4, by + 15.4), (bx - 4.8, by + 13), (bx - 4.4, by + 8)], "linen", 0.2, soft=2)
+    f.line([(bx, by + 5), (bx - 2.4, by + 9)], -1, sack)
+    f.line([(bx + 1, by + 5), (bx + 2.6, by + 10)], -1, sack)
+    f.limb([(bx - 2.4, by + 2.6, 0.9), (bx + 0.2, by + 4, 1.1), (bx + 3, by + 2.4, 0.9)], "linen", 0.8)
+    # Head: bowed a little toward the road, only hair under the hat.
+    f.limb([(1.2, -61, 3), (2.4, -65, 2.9)], "silver", -0.8)
+    f.oval(2.4, -68.6, 4.9, 6, "silver", -0.2)
+    f.line([(0, -68), (1.8, -63)], -0.9)
+    f.line([(4, -68), (3, -63)], -0.7)
+    y = -62.6
+    for q in range(8):  # the loose braid, a strand or two out of it
+        z = 2.0 - q * 0.36 - sway * 0.05 * q * q * 0.5
+        f.oval(z + (0.9 if q % 2 else -0.7), y, 2.5 - q * 0.13, 2.0, "silver", 0.7 - (q % 2) * 0.9, 25 if q % 2 else -25)
+        y += 2.9
+    z = -0.7 - sway * 1.3
+    f.ink([(z - 1, y - 1), (z + 1, y - 1)], "wine", 0.4)
+    f.limb([(z, y + 0.4, 1.7), (z - 0.6 - sway * 0.5, y + 4, 0.7)], "silver", 0.2)
+    f.ink([(5.4, -64), (6.8, -59 + sway)], "silver", 0.2)
+    hat(f, 2.6, -70.6, "round", "straw", "wine", 5, 14, -0.2)
+    return f
+
+
+def cook(i):
+    """The cook of the twelfth house, bareheaded, on the road's edge."""
+    f = Fig(44, 58, 24, 53, DAWN)
+    up = (0, 1.2)[i]
+    person(f, "brim", "q", "tan", "ginger", "bun", top="linen", skirt="moss", vest="umber", apron="cream", shoes="tan", scarf="wine",
+           near=(-3.6, -15.6), far=(10.4, -27.6 - up), bend=(-1, 1), far_front=True, look=0.6, bow=-0.2 + i * 0.4)
+    return f
+
+
+def shot_goodbye():
+    return [
+        dict(name="queen", cells=[queen(i) for i in range(6)], at=[150, 200], order=[0, 1, 2, 3, 4, 5], fps=6, layer="deck",
+             path=[[128, 203], [498, 199]], step=4.1,
+             note="walks right; x moves 4.1 px a cell (24.6 px a second) and y is deck.far_lane at that x, so the boots do not slide; pass it as people(c), under the near parapet; a shot of 6 to 7 seconds covers about 160 px, for example x 190 to 350"),
+        dict(name="cook", cells=[cook(i) for i in range(2)], at=[62, 231], order=[0, 0, 0, 0, 1, 1, 0, 0], fps=2, layer="bank",
+             note="stands still; the hand moves a very little"),
+    ]
+
+
+# ---------------------------------------------------------------- shot bridge-down
+
+
+def chalker(i):
+    """A Brimmer on one knee beside a stone, writing its number."""
+    f = Fig(62, 54, 24, 48, FROST)
+    f.cast(-3, 0, 8, 2.2, 10)
+    f.cast(17, 0, 11, 2.2, 6)
+    block(f, 17, 0, 21, 12, "34", snow=True, upto=(5, 9, 14, 99)[i])
+    hand = [(9.4, -8.6), (11.6, -5.4), (17, -8.2), (6, -14)][i]
+    lean, look = [(4.4, 1.4), (4.8, 1.4), (5.4, 1.6), (2.6, 0.6)][i]
+    # Kneeling: the back leg lies along the ground, the front foot stands.
+    f.limb([(-3, -9, 3.6), (-5.6, -3, 3.2), (-11, -2.4, 2.4)], "slate", -0.7)
+    f.limb([(-10.8, -2.4, 1.7), (-14, -1.4, 1.4)], "leather", -0.3)
+    f.limb([(-2, -9, 3.7), (4.4, -9.4, 3.3), (4, -3.4, 2.4)], "slate", 0)
+    f.limb([(3.4, -1.7, 1.7), (7.4, -1.3, 1.4)], "leather", 0)
+    m = f.poly([(-7, -6), (-7.2, -13), (lean - 7, -23.5), (lean - 3.4, -25.8), (lean + 2.6, -25), (lean + 4.4, -21), (3.4, -12), (2.6, -7)], "moss", 0, soft=2.2)
+    f.line([(-3, -9), (lean - 3, -18)], -0.9, m)
+    f.line([(0.4, -9), (lean + 0.6, -16)], -0.7, m)
+    k = KIN["brim"]
+    hx, hy = lean + look + 1.4, -31.4 + (0 if i == 3 else 1.4)
+    f.limb([(lean, -25, 2.1), (hx - 0.4, hy + 3, 2)], "fair", -0.8)
+    head(f, hx, hy, k, "side", "fair", "chestnut", "short", None, 0, "felt", "umber", "rust", 6 if i < 3 else -4, 9.6)
+    f.limb([(lean - 3.6, -24.4, 1.7), (lean, -23.4, 1.9), (lean + 3, -24.4, 1.6)], "ochre", 0.4)
+    f.limb([(lean - 3.4, -23, 1.6), (lean - 6.8, -17 + (i % 2), 1.4)], "ochre", 0)
+    a = (lean - 1, -21.5)
+    e = elbow(a, hand, 8, 7.4, -1)
+    f.limb([(*a, 2.7), (*e, 2.4), (hand[0] - 1.8, hand[1] - 0.8, 2)], "moss", 0.4)
+    f.limb([(hand[0] - 0.8, hand[1] - 0.3, 1.5), (*hand, 1.4)], "fair", 0.5)
+    f.dot(hand[0] + 1.6, hand[1] + 0.6, "f6f6f0")
+    return f
+
+
+def haulers(i):
+    """The tripod, the stone in its sling and the two dwarves on the rope, all in one cell."""
+    f = Fig(140, 124, 48, 104, FROST)
+    rise = (0, 2, 4, 7)[i]
+    pull = (0, 1.4, 2.6, 4.2)[i]
+    ax, ay = 0, -84
+    for x, y in ((-27, -2), (13, -18), (28, 4)):
+        f.cast(x, y, 3.4, 1.4, 4)
+    f.cast(1, -3, 12, 2.4, 6)
+    f.limb([(ax + 1, ay - 5, 1.3), (13, -18, 1.8)], "wood", -1.0)
+    # Block and tackle
+    f.limb([(0, ay + 4, 0.8), (0, ay + 9, 0.8)], "rope", 0)
+    sy = -12 - rise
+    # The rope from the sheave to the stone, and from the sheave to the hands
+    f.ink([(0, ay + 11), (0, sy - 24)], "rope", 0.6)
+    f.ink([(1, ay + 11), (1, sy - 24)], "rope", -1.4)
+    f.ink([(0, sy - 24), (-9, sy - 12)], "rope", 0.4)
+    f.ink([(1, sy - 24), (11, sy - 12)], "rope", -0.4)
+    block(f, 0, sy, 22, 13, "30", snow=False)
+    f.ink([(-9, sy - 15), (-9, sy), (-8, sy)], "rope", 0.6)
+    f.ink([(9, sy - 14), (9, sy), (8, sy)], "rope", 0.2)
+    f.limb([(ax - 2, ay - 4, 1.4), (-27, -3, 2)], "wood", 0.3)
+    f.limb([(ax + 1, ay - 5, 1.4), (28, 3, 2.1)], "wood", 0.1)
+    f.oval(0.5, ay + 10, 2.6, 2.8, "leather", 0.3)
+    f.dot(0.5, ay + 10, "straw")
+    for q in range(4):
+        f.ink([(-3, ay + 1 - q), (4, ay - q)], "rope", 0.6 - (q % 2) * 1.6)
+    h1 = (34 + pull, -33 + pull * 0.6)
+    h2 = (54 + pull, -25 + pull * 0.4)
+    f.ink([(3, ay + 9), h1], "rope", 0.5)
+    for n, (x, y, hnd, dyes) in enumerate(((47, 6, h1, ("rust", "umber", "ginger", "leather", "wool")), (67, 0, h2, ("teal", "slate", "silver", "umber", "ochre")))):
+        if n == 0:
+            continue
+        hauler(f, x, y, hnd, dyes, pull, n)
+    f.at()
+    f.ink([h1, h2], "rope", 0.5)
+    hauler(f, 47, 6, h1, ("rust", "umber", "ginger", "leather", "wool"), pull, 0)
+    f.at()
+    f.ink([(h2[0], h2[1]), (h2[0] + 5, h2[1] + 6), (h2[0] + 7, -8), (h2[0] + 6, -1), (76, 3)], "rope", 0.2)
+    return f
+
+
+def hauler(f, x, y, hand, dyes, pull, n):
+    """A dwarf leaning back on a rope, facing left."""
+    top, low, hair, boots, trim = dyes
+    f.at(x, y, -1)
+    hx, hy = -(hand[0] - x), hand[1] - y  # the rope in his own frame
+    b = -3.4 - pull * 0.8  # how far he leans back
+    f.cast(-1, 0, 11, 2.4, 14)
+    f.limb([(-3, -14, 4.6), (-7.6, -8, 4), (-8.4 + n, -3.6, 3.2)], low, -0.8)
+    f.limb([(-9.6 + n, -1.7, 1.9), (-4.4 + n, -1.3, 1.7)], boots, -0.7)
+    f.limb([(-1, -14, 4.8), (5.6, -10, 4.2), (8.4, -4, 3.3)], low, 0)
+    f.limb([(7.4, -1.8, 2.1), (13, -1.4, 1.8)], boots, 0.1)
+    f.limb([(6.4, -5, 2.9), (9.4, -5.6, 2.7)], trim, 0.4)
+    far = (hx + 3.4, hy - 2.4)
+    e = elbow((b + 3, -30), far, 10, 9.5, 1)
+    f.limb([(b + 3, -30, 3.4), (*e, 3.3), (far[0] - 2, far[1], 2.6)], top, -0.9)
+    f.oval(*far, 2.4, 2.1, "ruddy", -0.2)
+    m = f.poly([(b - 5, -36), (b + 4, -36.4), (b + 8.4, -31), (7.4, -18), (7, -11), (0, -9.4), (-8, -11), (-9, -18), (b - 8.4, -30)], top, 0, soft=2.8)
+    f.line([(-5, -13), (b - 3, -25)], -0.9, m)
+    f.line([(0, -12), (b + 2, -21)], 0.6, m)
+    f.line([(3, -12), (b + 4, -23)], -0.8, m)
+    f.limb([(-8, -14.6, 1.3), (0, -13, 1.3), (7, -14.6, 1.3)], "leather", -0.8)
+    f.dot(3.4, -13.6, "straw")
+    f.limb([(b - 4, -35.6, 2), (b + 1, -34.4, 2.4), (b + 5, -35.6, 2)], trim, 0.4)
+    k = KIN["dwarf"]
+    head(f, b + 1.6, -43 + pull * 0.3, k, "side", "ruddy", hair, "short", hair, 4, "cap", "leather" if n == 0 else "umber", trim)
+    e = elbow((b - 1.4, -30), (hx, hy), 10.4, 10, 1)
+    f.limb([(b - 1.4, -30, 4), (*e, 3.6), (hx - 2.6, hy + 0.6, 2.8)], top, 0.3)
+    f.line([(e[0] - 1.6, e[1] - 2), (e[0] + 1, e[1] + 1)], -1)
+    f.limb([(hx - 3.6, hy + 0.8, 3), (hx - 2.4, hy + 0.4, 2.9)], trim, 0.5)
+    f.oval(hx, hy, 2.6, 2.2, "ruddy", 0.4)
+
+
+def carrier(i):
+    """A Brimmer with a stone in both arms, leaning back under it, walking left toward us."""
+    f = Fig(48, 58, 24, 53, FROST)
+    f.at(0, 0, -1)
+    a = math.pi * i / 2
+    s = 3.6 * math.cos(a)
+    bob = -0.8 * abs(math.sin(a))
+    lift = (max(0, math.sin(a)) * 2.4, max(0, -math.sin(a)) * 2.4)
+    f.cast(1, 0, 9, 2.1, 12)
+    def hold(g, x, y):
+        block(g, 8, -14.2 + bob, 15, 10, "32", aside=2.6)
+
+    person(f, "brim", "q", "tan", "dark", "short", "dark", top="wool", low="umber", vest="wine", shoes="leather", lean=-1.6, bow=0.6 + bob, look=-0.4,
+           step=(s, -s), lift=lift, gear="round", gear_dye="moss", band="straw", tilt=-6, r=9.6, near=(2.4, -13 + bob), far=(13, -13.4 + bob),
+           bend=(1, -1), held=(None, hold), far_front=True, shadow=False)
+    # Both hands show under the stone's edge.
+    f.limb([(1.4, -13.2 + bob, 1.5), (4, -13.2 + bob, 1.3)], "tan", 0.4)
+    f.limb([(12, -13.4 + bob, 1.4), (14, -13.8 + bob, 1.4)], "tan", 0)
+    return f
+
+
+def watcher(i):
+    """An old Brimmer who has stopped work. He has taken his hat off, and looks east."""
+    f = Fig(40, 54, 18, 49, FROST)
+    person(f, "brim", "r", "tan", "silver", "short", top="plum", coat=True, hem=-7, low="umber", shoes="leather", scarf="moss",
+           near=(8.6, -16), far=(-4.6, -13), bend=(1, 1), look=0.7, bow=i * 0.6, held=(in_hand("felt", "ochre", "wine", 62 + i * 4, 7.6), None))
+    return f
+
+
+def puff(i):
+    """A breath in the frost. Four cells: small, larger, thin, gone."""
+    im = Image.new("RGBA", (15, 10))
+    px = im.load()
+    blobs = [[(3.4, 6.4, 2.3)], [(5, 6, 2.9), (8.6, 4.8, 2.4)], [(7, 5, 2.8), (11, 3.6, 2.3)], []][i]
+    for y in range(10):
+        for x in range(15):
+            q = max((1 - math.hypot(x + 0.5 - a, (y + 0.5 - b) * 1.2) / r for a, b, r in blobs), default=-1)
+            if q > 0:
+                px[x, y] = (246, 249, 253, (170, 150, 90, 0)[i]) if q > 0.35 else (158, 178, 212, (150, 120, 70, 0)[i])
+    return im
+
+
+def shot_down():
+    breath = [puff(i) for i in range(4)]
+    left = [p.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for p in breath]
+    people = [
+        dict(name="watcher", cells=[watcher(i) for i in range(2)], at=[62, 230], order=[0, 0, 0, 1, 1, 0], fps=1.5, layer="bank", note="stands on the road and looks east the whole time"),
+        dict(name="haulers", cells=[haulers(i) for i in range(4)], at=[558, 318], order=[0, 1, 2, 3, 3, 3, 2, 1, 0, 0], fps=3, layer="bank", note="tripod, stone, rope and both dwarves in one cell"),
+        dict(name="carrier", cells=[carrier(i) for i in range(4)], at=[126, 312], order=[0, 1, 2, 3], fps=5, layer="bank", path=[[132, 252], [124, 312]],
+             note="walks from the bridge down to the pile; about 2.4 px a cell; stop on cell 1 at the end of the path"),
+        dict(name="chalker", cells=[chalker(i) for i in range(4)], at=[44, 343], order=[0, 0, 1, 1, 2, 2, 3, 3, 3, 3], fps=2, layer="bank", note="play once and stay on cell 3, or start with cell 3: the number grows as he writes"),
+    ]
+    order = [0, 1, 2, 3, 3, 3, 3, 3]
+    for name, x, y, cells, start in (("watcher", 71, 192, breath, 0), ("hauler-1", 581, 281, left, 2), ("hauler-2", 602, 274, left, 5), ("carrier", 110, 275, left, 3), ("chalker", 58, 309, breath, 6)):
+        people.append(dict(name=f"breath-{name}", cells=cells, at=[x, y], order=order, fps=4, start=start, layer="bank", anchor="corner",
+                           note="top left corner; start is the cell of order to begin with" + ("; moves with the carrier" if name == "carrier" else "")))
+    return people
+
+
+# ---------------------------------------------------------------- shot bridge-back
+
+
+def back_cast():
+    """Everyone on the banks: name, frame, feet, and the two moments (waiting, then the last stone lands)."""
+
+    def one(name, at, kind, still, glad, size=(56, 66, 28, 58), way=1, scale=1.0, extra=None, **both):
+        cells = []
+        for i, own in enumerate((still, glad)):
+            f = Fig(*size, SPRING).at(0, 0, way, scale)
+            if extra:
+                extra(f, i, "under")
+            person(f, kind, **{**both, **own})
+            if extra:
+                extra(f, i, "over")
+            cells.append(f)
+        return dict(name=name, cells=cells, at=list(at), order=[0, 1], layer="bank")
+
+    tall = (72, 112, 36, 104)
+
+    def rider(f, i, when):
+        """A child on the man's shoulders, behind his head, its shins over his chest."""
+        y = -60
+        if when == "under":
+            f.limb([(0.6, y - 1, 2.2), (6, y - 0.5, 2), (6.6, y + 7, 1.6)], "pine", -0.8)
+            f.limb([(-1, y - 13, 1.9), (6, y - 20, 1.7), (8.4, y - 26, 1.4)] if i else [(-1, y - 13, 1.9), (2.4, y - 14, 1.6)], "ochre", -0.6)
+            if i:
+                f.oval(8.8, y - 27.6, 1.5, 1.6, "fair", 0)
+            m = f.poly([(-6, y - 16), (0.4, y - 16), (2, y - 12), (1.6, y - 2), (-2, y + 1), (-6.4, y - 1), (-7, y - 10)], "ochre", 0.1, soft=2)
+            f.line([(-4, y - 3), (-2, y - 9)], -0.9, m)
+            head(f, -2.2, y - 22.6, dict(KIN["brim"], rx=4.5, ry=4.9), "side", "brown", "crow", "short", None, 0, "flat", "straw", "wine", -4, 8, mouth=i > 0)
+            return
+        f.limb([(-2, y - 1.4, 2.4), (4.2, y - 0.4, 2.1), (4.6, y + 7, 1.7)], "pine", 0.2)
+        f.limb([(4.4, y + 9, 1.4), (6.6, y + 10, 1.4)], "brown", 0.2)
+        f.oval(4.6, y + 6, 1.9, 1.7, "brown", 0.4)
+        if i:
+            f.limb([(-4, y - 13.4, 2), (-8.6, y - 20, 1.8), (-10.4, y - 26, 1.4)], "ochre", 0.3)
+            f.oval(-10.8, y - 27.6, 1.6, 1.6, "brown", 0.5)
+        else:
+            f.limb([(-3.4, y - 13.4, 2), (-1.4, y - 10, 1.8), (1.4, y - 13.4, 1.4)], "ochre", 0.3)
+            f.oval(2, y - 14, 1.5, 1.4, "brown", 0.5)
+
+    def paper(f, i, when):
+        if when != "over":
+            return
+        if i == 0:
+            f.poly([(6.4, -30), (14, -28), (12.6, -17.6), (5, -19.8)], "paper", 0.2, smooth=False, soft=1, force=0.4)
+            for q in range(3):
+                f.line([(7.6, -27.2 + q * 2.4), (11.6, -26.2 + q * 2.4)], -1.1)
+            f.oval(5.6, -21, 2, 1.8, "ruddy", 0.4)
+
+    def flag(f, x, y):
+        f.poly([(x, y - 1), (x + 5, y - 5), (x + 10, y - 3), (x + 14, y - 6), (x + 13, y + 1), (x + 8, y + 3), (x + 3, y + 1.4)], "cream", 0.3)
+
+    out = [
+        # On the road behind, smaller.
+        one("kerchief", (20, 226), "human", dict(near=(5, -39), far=(8, -39)), dict(far=(13, -82), near=(3, -38), bow=-0.6, held=(None, flag), far_front=False), tall, scale=0.9,
+            view="side", skin="tan", hair="dark", gear="scarf", gear_dye="wine", top="linen", skirt="slate", vest="plum", shoes="leather", far_front=True),
+        one("old-stick", (48, 231), "brim", dict(near=(9, -23), far=(8, -22)), dict(near=(9, -23), far=(9.6, -47), held=(None, in_hand("felt", "umber", "ochre", 14)), gear="none", bow=-0.5),
+            scale=0.95, view="side", skin="fair", hair="silver", beard="silver", top="moss", low="umber", shoes="fair", coat=True, hem=-7, gear="felt", gear_dye="umber", band="ochre",
+            extra=lambda f, i, when: staff(f, 9, -24, 10, 0) if when == "under" else None),
+        one("clapper", (73, 235), "brim", dict(near=(5, -17), far=(7, -17)), dict(near=(7, -22.6), far=(9.4, -24), bow=-0.6, mouth=True), scale=0.96, view="q", bend=(-1, -1), far_front=True,
+            skin="ruddy", hair="ginger", style="long", top="cream", skirt="rust", vest="teal", shoes="ruddy", gear="flat", gear_dye="straw", band="teal", r=10.4),
+        # By the bridge end.
+        one("farmer", (120, 262), "human", dict(), dict(near=(13, -80), far=(-9, -34), bow=-0.5), tall, view="r", skin="fair", hair="chestnut", top="blue", low="umber", shoes="leather", belt="leather",
+            gear="round", gear_dye="straw", band="umber", r=11.6),
+        # In front, larger.
+        one("dwarf", (127, 318), "dwarf", dict(near=(5, -20), far=(9, -19), look=1.2, bow=1.8, tilt=0), dict(near=(-13, -54), far=(9, -53), bow=-0.4, mouth=True, held=(None, lambda f, x, y: f.poly([(x - 1, y - 1), (x + 6, y - 4), (x + 8, y - 13), (x + 1, y - 11)], "paper", 0.3, smooth=False, soft=1, force=0.4))),
+            (72, 80, 36, 70), way=-1, view="q", skin="ruddy", hair="dark", beard="dark", beardlong=5, top="wine", low="slate", shoes="leather", belt="leather", vest="leather", gear="cap", gear_dye="umber", band="ochre",
+            extra=paper, far_front=True, bend=(-1, -1)),
+        one("shoulders", (24, 342), "human", dict(near=(4, -52), far=(7, -51)), dict(near=(4, -52), far=(7, -51), look=0.4, bow=-0.5, mouth=True), (72, 122, 36, 114), view="side", skin="brown", hair="crow", beard="crow", top="linen", low="slate",
+            shoes="leather", vest="moss", belt="leather", bend=(1, 1), short=0.72, step=(3.6, -3.4), extra=rider),
+        one("tall-hat", (50, 336), "brim", dict(near=(7.4, -14), lean=0.8), dict(near=(9.6, -49), far=(-7, -14), gear="none", held=(in_hand("tall", "wine", "straw", 16, 9), None)), (56, 84, 28, 76), view="r", skin="fair", hair="chestnut",
+            top="ochre", low="pine", shoes="fair", vest="umber", gear="tall", gear_dye="wine", band="straw", r=9.2),
+        one("plait", (67, 345), "brim", dict(near=(6, -17), far=(-4, -16)), dict(near=(10.4, -45), far=(-9.4, -47), bow=-0.4, lean=-0.6), view="r", skin="tan", hair="dark", style="plait", top="rose", skirt="plum", apron="cream", shoes="tan",
+            gear="flat", gear_dye="cream", band="wine", r=11),
+        one("small-one", (103, 334), "brim", dict(near=(4, -16)), dict(near=(9, -45), far=(-8.6, -44), lift=(3.4, 4.4), drop=-4), scale=0.72, view="r", skin="fair", hair="ginger", style="short", top="teal", low="leather", shoes="fair",
+            gear="round", gear_dye="straw", band="rust", r=9.8),
+        # Across the river.
+        one("carter", (622, 232), "human", dict(near=(6, -40), far=(9, -52), bend=(-1, 1)), dict(near=(5, -38), far=(12, -82), held=(None, in_hand("felt", "slate", "wine", 12, 10)), gear="none", bow=-0.5), tall, way=-1, scale=0.88, view="side",
+            skin="tan", hair="silver", beard="silver", top="slate", low="umber", shoes="leather", coat=True, hem=-20, step=(3, -3), gear="felt", gear_dye="slate", band="wine", r=10.6),
+        one("aproned", (592, 259), "brim", dict(near=(5, -17), far=(7, -17)), dict(near=(-8.4, -45), far=(10, -46), bow=-0.4, mouth=True), scale=0.95, way=-1, view="q", bend=(-1, -1), skin="brown", hair="crow", style="bun", top="ochre", skirt="pine", apron="cream",
+            shoes="brown", gear="flat", gear_dye="wool", band="rust", r=10),
+        one("waver", (614, 306), "brim", dict(near=(-4, -15), far=(5, -15)), dict(near=(-3, -15), far=(9.6, -47), held=(None, in_hand("round", "pine", "ochre", 18, 9)), gear="none", bow=-0.5), way=-1, view="side", skin="fair", hair="blond",
+            top="linen", low="rust", vest="slate", shoes="fair", gear="round", gear_dye="pine", band="ochre", size=(56, 76, 28, 68)),
+        one("little-girl", (596, 316), "brim", dict(near=(4, -16)), dict(near=(9, -45), far=(-8.6, -43), lift=(2.4, 1.4), drop=-2.4), scale=0.7, way=-1, view="r", skin="tan", hair="chestnut", style="plait", top="cream", skirt="wine", shoes="tan",
+            gear="flat", gear_dye="straw", band="wine", r=10),
+    ]
+    beats = {"kerchief": 0.15, "old-stick": 0.5, "clapper": 0.1, "farmer": 0.7, "dwarf": 0.0, "shoulders": 0.2, "tall-hat": 0.3, "plait": 0.25, "little-girl": 0.6, "small-one": 0.05, "carter": 0.55, "aproned": 0.35, "waver": 0.4}
+    for a in out:
+        a["glad_after"] = beats[a["name"]]
+    return out
+
+
+# ---------------------------------------------------------------- sheets, positions and checks
+
+
+def pack(shot, actors):
+    """Crop each person's cells to one shared box and set them in rows on the shot's sheet."""
+    rows, x, y, tall, wide, listed = [], 0, 0, 0, 720, []
+    for a in actors:
+        pics = [c.picture() if isinstance(c, Fig) else c for c in a["cells"]]
+        if a.get("anchor") == "corner":
+            box, ox, oy = (0, 0, *pics[0].size), 0, 0
+        else:
+            boxes = [p.getbbox() for p in pics]
+            box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+            ox, oy = a["cells"][0].ox, a["cells"][0].oy
+            for p, b in zip(pics, boxes):
+                if b[0] == 0 or b[1] == 0 or b[2] == p.width or b[3] == p.height:
+                    print("  touches its frame:", shot, a["name"], b, p.size)
+        w, h = box[2] - box[0], box[3] - box[1]
+        same = next((q for q in listed if q[1] is a["cells"]), None)
+        if same:
+            spot = same[0]
+        else:
+            if x + w * len(pics) > wide:
+                x, y, tall = 0, y + tall + 1, 0
+            spot = [x, y, w, h]
+            for i, p in enumerate(pics):
+                rows.append((p.crop(box), (x + i * w, y)))
+            listed.append((spot, a["cells"]))
+            x, tall = x + w * len(pics) + 1, max(tall, h)
+        entry = dict(name=a["name"], cell=spot, cells=len(pics), feet=[ox - box[0], oy - box[1]], at=a["at"], paste=[a["at"][0] - ox + box[0], a["at"][1] - oy + box[1]])
+        entry.update({q: a[q] for q in ("order", "fps", "start", "layer", "path", "step", "glad_after", "note") if q in a})
+        a["entry"] = entry
+    sheet = Image.new("RGBA", (max(q[1][0] + q[0].width for q in rows), max(q[1][1] + q[0].height for q in rows)))
+    for p, at in rows:
+        sheet.paste(p, at)
+    return sheet, [a["entry"] for a in actors]
+
+
+def cell_of(sheet, e, i):
+    x, y, w, h = e["cell"]
+    return sheet.crop((x + i * w, y, x + i * w + w, y + h))
+
+
+def review(sheets, book):
+    import sketch as sk
+
+    REVIEW.mkdir(parents=True, exist_ok=True)
+    deck = np.array(sk.BRIDGE["deck"]["far_lane"], float)
+
+    def scene(light, n, shot, t, pick):
+        c = sk.Canvas()
+        ents = book[shot]["people"]
+
+        def lay(e, i, x=None, y=None):
+            px, py = e["paste"] if x is None else (round(x) - e["feet"][0], round(y) - e["feet"][1])
+            c.lay(cell_of(sheets[shot], e, i), px, py)
+
+        def people(_):
+            for e in ents:
+                if e["layer"] == "deck":
+                    x = 128 + 370 * t
+                    lay(e, pick(e), x, np.interp(x, deck[:, 0], deck[:, 1]))
+
+        sk.painted_bridge(c, light, n, t * 6, people)
+        for e in ents:
+            if e["layer"] != "deck":
+                lay(e, pick(e))
+        return c.im
+
+    shots = {
+        "goodbye": [scene("dawn", 34, "goodbye", t, lambda e, q=q: e["order"][q % len(e["order"])]) for q, t in enumerate((0.12, 0.42, 0.78))],
+        "down": [scene("frost", n, "down", t, lambda e, q=q: min(q, e["cells"] - 1)) for q, (t, n) in enumerate(((0, 34), (0.3, 24), (0.6, 14), (0.9, 6)))],
+        "back": [scene("spring", n, "back", 0, lambda e, g=g: g) for n, g in ((4, 0), (22, 0), (34, 0), (34, 1))],
+    }
+    for name, pics in shots.items():
+        for i, p in enumerate(pics):
+            p.resize((1280, 720), 0).save(REVIEW / f"bridge-people-{name}-{i}.png")
+    for name, sheet in sheets.items():
+        bg = Image.new("RGBA", sheet.size, {"goodbye": (62, 80, 120, 255), "down": (200, 212, 226, 255), "back": (100, 158, 68, 255)}[name])
+        bg.alpha_composite(sheet)
+        bg.convert("RGB").resize((sheet.width * 3, sheet.height * 3), 0).save(REVIEW / f"bridge-people-cells-{name}.png")
+    return shots
+
+
+def main():
+    force = "--force" in sys.argv
+    paths = {n: OUT / f"bridge-people-{n}.png" for n in ("goodbye", "down", "back")}
+    listing = OUT / "bridge-people.json"
+    if not force and any(p.exists() for p in (*paths.values(), listing)):
+        sys.exit("The files exist. Use --force to paint them again.")
+    book, sheets = {}, {}
+    for name, light, actors in (("goodbye", "dawn", shot_goodbye()), ("down", "frost", shot_down()), ("back", "spring", back_cast())):
+        sheets[name], entries = pack(name, actors)
+        sheets[name].save(paths[name])
+        book[name] = dict(file=paths[name].name, light=light, people=entries)
+    book = dict(
+        note="cell is x, y, width, height of the first cell on the sheet; the others follow to its right. paste is the top left corner for people who stay; for walkers it is the walker's x, y less feet. "
+        "Draw in the listed order. layer deck goes through people(c) of painted_bridge; layer bank goes over the finished picture.",
+        **book,
+    )
+    listing.write_text(json.dumps(book, indent=1) + "\n")
+    if "--sheet" in sys.argv:
+        review(sheets, book)
+
+
+if __name__ == "__main__":
+    main()

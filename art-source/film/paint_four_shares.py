@@ -314,8 +314,6 @@ def borrow(s, mask, names, z=0.0, up=(0.0, 0.0, 1.0)):
 HOUSE = {door.STONE: "stone", door.COB: "cob", door.WOOD: "wood", door.IRON: "iron", door.VOID: "void"}
 
 
-
-#PEOPLE#
 class Frame:
     """Places a head drawn in its own measure: crown at y 0, chin at y 1, facing left."""
 
@@ -364,3 +362,966 @@ def toward(pos, spot, reach, wrap, nrm):
     return turn / (1 + (far / reach) ** 2)
 
 
+# ---------------------------------------------------------------- the hall
+
+CRACKS = [
+    [(284, 48), (280, 58), (286, 66), (282, 78), (288, 88)],
+    [(282, 78), (274, 84), (272, 92)],
+    [(516, 60), (520, 72), (514, 83), (518, 96)],
+    [(196, 40), (192, 52), (198, 60)],
+]
+EVERY = np.ones((H, W), bool)
+
+
+def timber(s, pts, seed, z, tone=2, along="y", up=(0.0, 0.0, 1.0), cast=None):
+    """One hewn beam of the hall, standing z out from the back wall."""
+    if cast:
+        s.shadow(shape(pts, False), *cast)
+    door.beam(pts, seed, tone, along)
+    borrow(s, EVERY, HOUSE, z, up)
+
+
+def draw_wall(s):
+    door.mat[:] = 0
+    v = 2.7 + 0.5 * noise2(H, W, 13, 24, 501) + 0.4 * noise2(H, W, 5, 8, 502)
+    door.fill(YY < BACK, door.COB, v)
+    for path in CRACKS:
+        for x, y in trace(path):
+            door.lvl[y, x] = 0
+            door.lvl[y, x + 1] = min(5, door.lvl[y, x + 1] + 1)
+    low = (YY >= 156) & (YY < BACK)
+    door.fill(low, door.STONE, np.zeros((H, W)))
+    door.rubble(0, 660, [157, 15, 13, 17, 14, 16, 13], 503)
+    borrow(s, EVERY, HOUSE)
+    timber(s, [(0, 148), (W, 147), (W, 157), (0, 158)], 504, 4, 2, "x", cast=(2, 6, 1.0))
+    draw_night(s, 334, 390, 62, 116)
+    draw_door(s)
+    for i, (x, w) in enumerate(((38, 14), (228, 15), (440, 14), (544, 12))):
+        timber(s, [(x, 20), (x + w, 20), (x + w + 1, BACK), (x - 1, BACK)], 505 + i, 8, 2, cast=(3, 3, 1.1))
+    for i, (x, d) in enumerate(((228, -1), (243, 1), (440, -1), (454, 1), (52, 1))):
+        n = 44 if d > 0 else 38
+        timber(s, [(x, 74), (x, 62), (x + d * n, 24), (x + d * (n + 13), 24)], 512 + i, 9, 2, "x", cast=(3, 5, 1.0))
+    # The tie beam, and joists that come out of it toward us.
+    timber(s, [(0, 14), (W, 12), (W, 31), (0, 33)], 520, 12, 2, "x", cast=(0, 8, 1.3))
+    for i, x in enumerate((-8, 74, 160, 262, 352, 470, 566)):
+        t = (x + 13 - 320) * 0.15
+        timber(s, [(x + t, 0), (x + 27 + t, 0), (x + 22, 18), (x + 4, 18)], 530 + i, 26, 2, up=(0, -0.4, 0.8), cast=(4, 5, 0.9))
+    draw_hanging(s)
+
+
+def draw_night(s, x0, x1, y0, y1):
+    """A small deep window with the night in it."""
+    s.ground = BACK
+    reveal = (XX >= x0 - 7) & (XX < x1 + 7) & (YY >= y0 - 6) & (YY < y1 + 7)
+    s.lay(reveal, "cob", -0.4 + 0.5 * (noise2(H, W, 5, 6, 540) > 0.3), (0, 0, 1))
+    s.tone[reveal & (YY < y0)] -= 1.2
+    s.tone[reveal & (XX < x0)] -= 0.8
+    s.tone[reveal & (YY >= y1)] += 1.0
+    pane = (XX >= x0) & (XX < x1) & (YY >= y0) & (YY < y1)
+    sky = (YY - y0) / 15 + 0.5 * noise2(H, W, 5, 24, 541)
+    tones = np.array([rgb(c) for c in "10142f 171c3f 20264e 2b325c".split()], float)
+    idx = clean(np.clip(np.floor(sky), 0, 3).astype(int), pane, 2)
+    s.fix[pane] = tones[idx[pane]]
+    hill = y1 - 9 + 3 * noise1(W, 13, 542)
+    s.fix[pane & (YY >= hill[None, :])] = rgb("0f1428")
+    for x, y, c in ((341, 70, "8d97c4"), (352, 79, "c9d0ee"), (373, 68, "a9b2da"), (383, 86, "6f79a8"), (346, 95, "6f79a8"), (377, 97, "8d97c4")):
+        s.fix[y, x] = rgb(c)
+    mid = (x0 + x1) // 2
+    for i, p in enumerate([
+        [(x0 - 3, y0 - 5), (x1 + 3, y0 - 5), (x1 + 3, y0 + 1), (x0 - 3, y0 + 1)],
+        [(x0 - 3, y0), (x0 + 2, y0), (x0 + 2, y1), (x0 - 3, y1)],
+        [(x1 - 2, y0), (x1 + 3, y0), (x1 + 3, y1), (x1 - 2, y1)],
+        [(mid - 2, y0), (mid + 3, y0), (mid + 3, y1), (mid - 2, y1)],
+        [(x0, y0 + 24), (x1, y0 + 24), (x1, y0 + 28), (x0, y0 + 28)],
+        [(x0 - 9, y1), (x1 + 9, y1), (x1 + 11, y1 + 7), (x0 - 11, y1 + 7)],
+    ]):
+        timber(s, p, 545 + i, 3, 2, "x" if i in (0, 4, 5) else "y")
+
+
+DOOR = (570, 630, 88)  # left, right, top
+
+
+def draw_door(s):
+    """The plank door at the hall's end, shut, with its pegs beside it."""
+    x0, x1, y0 = DOOR
+    s.ground = BACK
+    m = (XX >= x0) & (XX < x1) & (YY >= y0) & (YY < BACK)
+    s.lay(m, "void", 0, (0, 0, 1))
+    x = x0
+    for i, w in enumerate((13, 11, 14, 10, 12)):
+        timber(s, [(x, y0), (x + w - 1, y0), (x + w - 1, BACK), (x, BACK)], 560 + i, 2, 2)
+        x += w
+    s.tone[m] -= 0.7
+    for y in (106, 196):
+        s.limb([(x0 + 1, y, 1.8), (x1 - 16, y, 1.3)], "iron", 0.6, cast=(0, 2, 0.8))
+    for i, p in enumerate([
+        [(x0 - 9, y0 - 2), (x0, y0 - 2), (x0, BACK), (x0 - 9, BACK)],
+        [(x1, y0 - 2), (x1 + 9, y0 - 2), (x1 + 9, BACK), (x1, BACK)],
+        [(x0 - 13, y0 - 12), (x1 + 13, y0 - 13), (x1 + 13, y0 - 1), (x0 - 13, y0)],
+    ]):
+        timber(s, p, 566 + i, 5, 2, "x" if i == 2 else "y", cast=(2, 3, 1.0))
+
+
+def draw_hanging(s):
+    """Herbs, onions and a ham on their strings; a shelf of the hall's pewter."""
+    s.ground = BACK
+    timber(s, [(462, 92), (536, 91), (537, 96), (461, 97)], 570, 9, 3, "x", cast=(3, 9, 1.3))
+    for x, r0, tone in ((474, 10, 0.4), (494, 8, 0.1), (511, 9, 0.6)):
+        q = np.hypot((XX - x) / r0, (YY - (92 - r0)) / r0)
+        m = q <= 1
+        s.shadow(m, 3, 2, 0.8)
+        s.lay(m, "pewter", tone - 0.6, np.dstack([(XX - x) / r0 * 0.6, (92 - r0 - YY) / r0 * 0.6, 0 * XX + 0.8]))
+        s.tone[m & (np.abs(q - 0.7) < 0.08)] -= 0.9
+        s.tone[m & (q > 0.88) & (XX - YY > x - 92 + r0)] -= 0.9
+    jug = [(524, 76), (531, 76), (531, 79), (534, 83), (533, 91), (522, 91), (521, 83), (524, 79)]
+    s.part(jug, "clay", 0.2, 6, cast=(3, 2, 0.8))
+    s.lift, s.ground = 0, BACK + 10
+    for x, y in ((276, 33), (281, 33), (286, 33)):  # herbs
+        s.ink([(x, y), (281, y + 8)], "straw", -0.6)
+    for k in range(9):
+        a = -0.9 + k * 0.23
+        s.limb([(281, 41, 1.3), (281 + a * 9, 55 + (k * 5) % 7, 1.5)], "moss", -0.4 + (k % 3) * 0.5, rim=0.6)
+    s.ink([(420, 33), (420, 42)], "straw", -0.6)
+    for k in range(7):  # onions
+        x, y = 420 + (3.4 if k % 2 else -3.2), 43 + k * 4.6
+        s.part([(x - 3.6, y + 1), (x, y - 3), (x + 3.6, y + 1), (x + 2, y + 4.4), (x - 2, y + 4.4)], "crust", 0.2 + (k % 3) * 0.3, 3.4, cast=(2, 2, 0.6))
+    s.ink([(136, 33), (136, 45)], "straw", -0.6)
+    s.part([(134, 44), (139, 44), (141, 52), (147, 60), (146, 70), (138, 75), (130, 71), (127, 62), (132, 52)], "rust", -0.3, 9, [([(138, 50), (143, 66)], 2, 1.6)], cast=(5, 4, 1.0))
+    s.ink([(133, 47), (140, 47)], "linen", -0.2)
+
+
+def draw_floor(s):
+    rows = [236, 242, 251, 263, 279, 299, 324, 354, 390]
+    r = np.random.default_rng(580)
+    tone, joint = np.zeros((H, W)), np.zeros((H, W), bool)
+    wob = 0.8 * noise2(H, W, 3, 17, 581)
+    for k, (a, b) in enumerate(zip(rows, rows[1:])):
+        row = (YY + wob >= a) & (YY + wob < b)
+        px = 170 / np.maximum(1, YY - 66)
+        u = (XX - 320) * px + 0.8 * noise2(H, W, 9, 40, 582 + k)
+        edge = -420.0 + r.uniform(0, 40)
+        while edge < 420:
+            wide = r.uniform(34, 74)
+            m = row & (u >= edge) & (u < edge + wide)
+            tone[m] = r.choice([-0.6, -0.3, 0, 0.2, 0.5])
+            side = m & ((u < edge + px) | (YY + wob < a + 1))
+            joint |= side
+            tone[m & ~side & (YY + wob < a + 2.1)] += 0.5
+            tone[m & ~side & (YY + wob > b - 1.1)] -= 0.5
+            edge += wide
+    wear = 0.7 * noise2(H, W, 5, 23, 590) + 0.45 * noise2(H, W, 2.2, 8, 591)
+    tone += np.where(np.abs(wear) > 0.42, np.sign(wear) * 0.5, 0)
+    tone[joint] = -1.7
+    s.lay(YY >= BACK, "flag", tone, (0, 1, 0.12), np.dstack([XX, 0 * XX, YY - BACK]).astype(float))
+
+
+# ---------------------------------------------------------------- heads
+
+
+def ear(s, f, skin, elf=False, x=0.3):
+    if elf:
+        pts = [(x - 0.05, 0.62), (x - 0.03, 0.42), (x + 0.1, 0.36), (x + 0.36, 0.16), (x + 0.24, 0.48), (x + 0.07, 0.65)]
+        s.part(f(pts), skin, 0.5, 2, smooth=False)
+        s.stroke(f([(x + 0.05, 0.52), (x + 0.2, 0.36)]), -1.3)
+    else:
+        pts = [(x - 0.03, 0.44), (x + 0.08, 0.41), (x + 0.12, 0.5), (x + 0.06, 0.64), (x - 0.02, 0.64)]
+        s.part(f(pts), skin, 0.3, 2)
+        s.stroke(f([(x + 0.04, 0.5), (x + 0.03, 0.57)]), -1.3)
+
+
+def blush(s, f, m, x, y):
+    cx, cy = f([(x, y)])[0]
+    k = m & (np.hypot((XX - cx) / 1.25, YY - cy) < f.size * 0.08)
+    s.mat[k & np.isin(s.mat, [NAMES["fair"], NAMES["pale"], NAMES["tan"]])] = NAMES["ruddy"]
+
+
+def dot(s, x, y, name, tone):
+    x, y = round(x), round(y)
+    if 0 <= x < W and 0 <= y < H:
+        s.mat[y, x], s.tone[y, x] = NAMES[name], tone
+
+
+def eye(s, x, y, way, mood, wide=3):
+    """One eye in single pixels: way is -1 looking left, 1 right."""
+    x, y = round(x), round(y)
+    if mood == "glad":  # shut with laughing
+        for dx in range(wide):
+            dot(s, x + dx - wide // 2, y + (0 if 0 < dx < wide - 1 else 1), "dark", -2.6)
+        return
+    if mood == "down":
+        for dx in range(wide):
+            dot(s, x + dx - wide // 2, y + (1 if 0 < dx < wide - 1 else 0), "dark", -2.2)
+        return
+    for dx in range(wide):
+        dot(s, x + dx - wide // 2, y, "dark", -2.4)
+        dot(s, x + dx - wide // 2, y + 1, "linen", -0.4)
+    for dy in (1, 2) if wide > 2 else (1,):
+        dot(s, x + (way if wide > 2 else 0), y + dy, "dark", -3)
+    if wide > 2:
+        dot(s, x, y + 1, "dark", -2.6)
+
+
+def face(s, f, skin, yaw=0.5, eyes="open", mouth="smile", brow="dark", nose=0.0, old=False, broad=1.0):
+    """A head turned from us by yaw (0 to 1) toward the frame's left, in its few telling pixels."""
+    way = 1 if f.flip else -1
+    if yaw >= 0.9:
+        pts = [(x - (nose if 0.5 < y < 0.65 and x < -0.4 else 0), y) for x, y in PROFILE]
+        m = s.part(f(pts), skin, 0.5, f.size * 0.42, smooth=False, rim=0.3, flat=0.5)
+        blush(s, f, m, -0.2, 0.66)
+        eye(s, *f([(-0.27, 0.45)])[0], way, eyes, 2)
+        s.ink(f([(-0.36, 0.33), (-0.17, 0.32)]), brow, -0.9)
+        s.stroke(f([(-0.42, 0.65), (-0.35, 0.6)]), -1.4, m)
+        lips(s, f, m, -0.36, 0.77, mouth, True)
+        return m
+    pts = []
+    for x, y in FRONT:
+        x = x * broad - yaw * 0.13 * max(0, y - 0.25)
+        if x < 0 and 0.35 < y < 0.6:
+            x += yaw * 0.05  # the brow bone's hollow on the far side
+        pts.append((x, y))
+    m = s.part(f(pts), skin, 0.5, f.size * 0.42, rim=0.3, flat=0.5)
+    c = -0.24 * yaw
+    blush(s, f, m, c - 0.2 * (1 - 0.3 * yaw), 0.66)
+    blush(s, f, m, c + 0.24, 0.66)
+    far, near = c - 0.18 * (1 - 0.3 * yaw), c + 0.19
+    eye(s, *f([(far, 0.46)])[0], way, eyes, 3 if yaw < 0.45 else 2)
+    eye(s, *f([(near, 0.46)])[0], way, eyes, 3)
+    s.ink(f([(far - 0.07, 0.35), (far + 0.07, 0.33)]), brow, -0.9)
+    s.ink(f([(near - 0.08, 0.33), (near + 0.1, 0.35)]), brow, -0.9)
+    # The nose: a lit ridge, its shaded side, and the wing.
+    n = c - 0.05 * yaw
+    s.part(f([(n - 0.02, 0.44), (n + 0.05, 0.46), (n + 0.08, 0.62), (n - 0.02, 0.68), (n - 0.09 - nose, 0.63)]), skin, 0.9, 2, rim=0)
+    s.stroke(f([(n + 0.09, 0.52), (n + 0.1, 0.63)]), -1.1, m)
+    s.stroke(f([(n - 0.06 - nose, 0.68), (n + 0.07, 0.68)]), -1.9, m)
+    lips(s, f, m, c * 1.05, 0.8, mouth)
+    if old:
+        s.stroke(f([(near - 0.03, 0.62), (near + 0.0, 0.76)]), -0.9, m)
+        s.stroke(f([(-0.18 + c, 0.22), (0.16 + c, 0.22)]), -0.7, m)
+    return m
+
+
+def lips(s, f, m, x, y, mood, side=False):
+    a, b = (-0.06, 0.1) if side else (-0.1, 0.11)
+    if mood == "laugh":
+        s.part(f([(x + a, y - 0.03), (x + b, y - 0.04), (x + b * 0.6, y + 0.08), (x + a * 0.5, y + 0.08)]), "wine", -2.6, 1, smooth=False, rim=0)
+        s.ink(f([(x + a * 0.8, y - 0.03), (x + b * 0.7, y - 0.035)]), "linen", 0.6)
+    elif mood == "talk":
+        s.ink(f([(x + a * 0.5, y), (x + b * 0.6, y)]), "wine", -2.6)
+        s.ink(f([(x, y + 0.05), (x + 0.03, y + 0.05)]), "wine", -1.8)
+    else:
+        up = 0.045 if mood == "smile" else 0.0
+        s.stroke(f([(x + a, y - up), (x + a * 0.5, y), (x + b * 0.5, y), (x + b, y - up)]), -2.0, m)
+        s.stroke(f([(x + a * 0.4, y + 0.06), (x + b * 0.4, y + 0.06)]), 0.5, m)
+
+
+def straw_hat(s, x, y, size, turn=0, tone=0.0, seen="front"):
+    """The Brimmers' hat: a broad straw brim, a low crown and a wine red band."""
+    f = Frame(x, y, size, turn)
+    dip = 0.12 if seen == "front" else 0.06
+    brim = [(-1.0, 0.5), (-0.72, 0.36), (-0.3, 0.3), (0.3, 0.3), (0.72, 0.36), (1.0, 0.5), (0.74, 0.62 + dip), (0.3, 0.68 + dip), (-0.3, 0.68 + dip), (-0.74, 0.62 + dip)]
+    m = s.part(f(brim), "straw", tone + 0.3, size * 0.2, [(f([(-0.9, 0.5), (0, 0.62), (0.9, 0.5)]), 1.2, -1.0)], cast=(1, 4, 1.2))
+    for k in range(5):  # rounds of plaited straw
+        s.stroke(f([(-0.8 + k * 0.4, 0.62 + dip * 0.6), (-0.68 + k * 0.4, 0.63 + dip * 0.6)]), -0.7, m)
+    crown = [(-0.42, 0.5), (-0.4, 0.14), (-0.26, -0.02), (0, -0.06), (0.26, -0.02), (0.4, 0.14), (0.42, 0.5), (0, 0.58)]
+    k = s.part(f(crown), "straw", tone, size * 0.36, [(f([(-0.16, 0), (-0.18, 0.3)]), 1.2, -1.2)])
+    for a in (0.36, 0.43, 0.5):
+        s.ink(f([(-0.41, a - 0.05), (-0.2, a + 0.03), (0.2, a + 0.03), (0.41, a - 0.05)]), "wine", 0.4 - (a > 0.45) * 1.2)
+    s.stroke(f([(-0.3, 0.16), (0.0, 0.2), (0.3, 0.16)]), -0.6, k)
+    return m
+
+
+def plait(s, x, y, dx, dy, n, name, w=3.4, tone=0.3, ring="wine"):
+    for k in range(n):
+        px, py, a = x + dx * k + (0.9 if k % 2 else -0.9), y + dy * k, w - k * 0.22
+        s.part([(px - a, py), (px, py - a * 0.8), (px + a, py), (px + a * 0.4, py + a), (px - a * 0.4, py + a)], name, tone - (k % 2) * 0.6, 3, cast=(1, 2, 0.6))
+    s.limb([(px - 1.6, py + a, 1.2), (px + 1.6, py + a, 1.2)], ring, 0.8)
+    s.limb([(px, py + a + 2, 1.7), (px, py + a + 5, 0.8)], name, tone)
+
+
+# ---------------------------------------------------------------- the four peoples
+
+ELF, DWARF, HUMAN, BRIMMER = 1, 2, 3, 4
+FAR = (0, -12, 1.1, 5)  # candles below throw their shapes up the wall
+
+
+def far(s, who, ground=270):
+    s.who, s.lift, s.ground = who, 0, ground
+
+
+def on_table(s, who, y):
+    s.who, s.lift, s.ground = who, TABLE, y
+
+
+def elf_water(s):
+    """She has come in from the well: a pail in one hand, and she pours with the other."""
+    far(s, ELF, 262)
+    f = Frame(101, 66, 25, 8, True)
+    # Hair down her back, seen past both shoulders.
+    s.part([(88, 60), (98, 52), (112, 56), (116, 72), (116, 96), (112, 118), (104, 112), (90, 116), (84, 98), (86, 76)], "blond", -0.6, 8, [([(90, 70), (88, 110)], 1.4, 2), ([(112, 70), (112, 108)], 1.4, 2)], cast=(-6, -4, 1.0, 5))
+    s.limb([(101, 76, 5), (100, 92, 6)], "pale", -0.6)
+    gown = [(90, 90), (101, 93), (112, 90), (120, 97), (120, 116), (115, 138), (117, 170), (122, 214), (84, 214), (86, 170), (87, 138), (81, 114), (82, 97)]
+    folds = [([(100, 142), (97, 176), (94, 212)], 2.6, 3.6), ([(108, 142), (110, 176), (114, 212)], 2.4, -3.2), ([(90, 142), (89, 210)], 2, -2.4), ([(92, 100), (98, 128)], 2, -1.6), ([(114, 104), (108, 130)], 2, 1.6)]
+    s.part(gown, "teal", 0.1, 13, folds, cast=(-6, -4, 1.0, 5))
+    s.part([(92, 89), (101, 97), (111, 89), (114, 92), (101, 103), (89, 92)], "linen", 0.2, 2.5, smooth=False)
+    s.limb([(87, 139, 1.7), (101, 142, 1.7), (115, 139, 1.7)], "leather", 0.6)
+    face(s, f, "pale", 0.55, "down", "smile", "chestnut")
+    s.part(f([(-0.36, 0.34), (-0.34, 0.1), (-0.1, -0.07), (0.2, -0.06), (0.42, 0.14), (0.46, 0.5), (0.42, 0.95), (0.34, 1.1), (0.28, 0.72), (0.26, 0.4), (0.1, 0.22), (-0.14, 0.18)]), "blond", 0.4, 5, [(f([(-0.2, 0.06), (0.16, 0.12), (0.36, 0.6)]), 1.2, -2)])
+    ear(s, f, "pale", True, 0.22)
+    s.part([(113, 78), (118, 84), (117, 104), (112, 122), (108, 116), (111, 100)], "blond", 0.3, 4, [([(114, 84), (112, 116)], 1.1, -1.8)])
+    # The pail, on a rope handle; well water stands bright in it.
+    for x0, x1 in ((63, 71), (84, 73)):
+        s.ink([(x0, 184), (x1, 168)], "iron", 0.8)
+    s.part([(61, 184), (86, 184), (83, 212), (64, 212)], "wood", 0.3, 9, smooth=False, cast=(-4, -2, 0.9))
+    for x in (66, 71, 76, 81):
+        s.stroke([(x, 186), (x + (74 - x) * 0.12, 211)], -1.0)
+    for y in (191, 206):
+        s.limb([(62.5, y, 1), (73, y + 1.4, 1), (84.5, y, 1)], "iron", 0.7)
+    q = np.hypot((XX - 73.5) / 12.6, (YY - 184) / 3.4)
+    s.lay(q <= 1, "wood", 0.9, (0, 0.6, 0.8))
+    s.lay(q <= 0.8, "slate", 0.8, (0, 1, 0.1))
+    s.ink([(67, 184), (72, 185)], "pewter", 2.0)
+    s.limb([(86, 99, 6), (76, 124, 5.4), (72, 146, 4.8)], "teal", 0.3, [([(70, 120), (82, 126)], 1.4, -2)], cast=(-4, 2, 1.0))
+    s.limb([(72, 148, 5), (72, 153, 5.4)], "linen", 0.3)
+    s.limb([(72, 154, 2.7), (72, 164, 2.4)], "pale", 0.2)
+    hand(s, 72, 163, "pale", 96, 0.85, 0.1)
+    s.limb([(67, 170, 1.4), (77, 170, 1.4)], "wood", 1.2)
+    # The jug tips; the other cup is held up to it.
+    s.limb([(115, 98, 6), (130, 118, 5.4), (139, 132, 4.8)], "teal", 0.4, [([(122, 100), (118, 114)], 1.4, -2), ([(134, 116), (126, 126)], 1.4, -2)], cast=(-3, 5, 1.1))
+    s.limb([(139, 132, 4.9), (142, 136, 5.2)], "linen", 0.5)
+    s.limb([(142, 137, 2.7), (147, 145, 2.4)], "pale", 0.4)
+    jug = Frame(160, 154, 26, 52)
+    s.part(jug([(-0.2, 0), (0.2, 0), (0.22, 0.12), (0.38, 0.4), (0.36, 0.74), (0.22, 1), (-0.22, 1), (-0.36, 0.74), (-0.38, 0.4), (-0.22, 0.12)]), "blue", 0.6, 9, cast=(-3, 5, 1.0))
+    s.stroke(jug([(-0.34, 0.5), (0, 0.56), (0.36, 0.5)]), 1.3)
+    s.stroke(jug([(-0.33, 0.6), (0, 0.66), (0.35, 0.6)]), 1.3)
+    s.limb([(*p, 1.4) for p in jug([(-0.2, 0.1), (-0.52, 0.2), (-0.54, 0.56), (-0.34, 0.7)])], "blue", 0.8)
+    hand(s, 147, 146, "pale", 28, 0.85, 0.1, 0.5)
+
+
+def elf_seated(s):
+    """He holds his cup up to her and tells her the end of the joke."""
+    far(s, ELF)
+    f = Frame(178, 124, 25, -8)
+    s.part([(168, 116), (178, 108), (190, 114), (194, 130), (193, 150), (186, 162), (172, 156), (170, 134)], "chestnut", -0.5, 7, [([(188, 122), (188, 156)], 1.3, 2)], cast=(4, -8, 1.0, 5))
+    s.limb([(179, 134, 5.4), (180, 146, 7)], "fair", -0.6)
+    body = [(164, 151), (180, 149), (194, 151), (203, 159), (206, 182), (206, 224), (156, 224), (157, 184), (158, 160)]
+    s.part(body, "moss", 0.1, 14, [([(180, 156), (182, 210)], 2.4, -2.6), ([(192, 160), (194, 210)], 2.6, 3), ([(168, 160), (168, 206)], 2.2, 2.4)], cast=(5, -9, 1.1, 5))
+    s.part([(166, 149), (180, 158), (193, 149), (197, 153), (180, 166), (162, 154)], "linen", 0.1, 3, smooth=False)
+    face(s, f, "fair", 0.5, "open", "talk", "dark")
+    s.part(f([(-0.4, 0.3), (-0.34, 0.06), (-0.06, -0.08), (0.26, -0.04), (0.46, 0.18), (0.46, 0.5), (0.3, 0.34), (0.1, 0.2), (-0.16, 0.24)]), "chestnut", 0.3, 5, [(f([(-0.2, 0.06), (0.2, 0.14), (0.4, 0.4)]), 1.2, -2)])
+    ear(s, f, "fair", True, 0.27)
+    s.part([(192, 134), (195, 146), (194, 160), (189, 170), (187, 158), (189, 144)], "chestnut", 0.2, 3)
+
+
+def elf_cup(s):
+    on_table(s, ELF, 226)
+    s.limb([(162, 162, 6.4), (150, 186, 5.8), (156, 203, 5)], "moss", 0.4, [([(146, 180), (158, 186)], 1.6, -2.2)], cast=(2, 5, 1.1))
+    s.limb([(157, 200, 5.2), (160, 197, 5)], "linen", 0.4)
+    s.limb([(160, 196, 2.6), (165, 190, 2.4)], "fair", 0.3)
+    s.part([(163, 176), (174, 176), (173, 190), (165, 190)], "pewter", 0.4, 5, smooth=False)
+    s.lay(np.hypot((XX - 168.5) / 5.6, (YY - 176) / 1.9) <= 1, "slate", 0.6, (0, 1, 0.2))
+    hand(s, 164, 188, "fair", -28, 0.85, 0.1, 0.5)
+    s.limb([(202, 168, 6.4), (210, 192, 5.8), (200, 210, 5)], "moss", 0.2, [([(203, 188), (217, 190)], 1.6, -2.2)], cast=(2, 5, 1.1))
+    s.limb([(200, 211, 4.8), (197, 213, 4.6)], "linen", 0.3)
+    hand(s, 194, 215, "fair", 176, 0.9, 0.5)
+
+
+def dwarf_laughing(s):
+    """The loudest at the table, mug in the air."""
+    far(s, DWARF, 268)
+    f = Frame(250, 138, 28, -6, True)
+    s.part(f([(-0.5, 0.5), (-0.46, 0.1), (-0.16, -0.12), (0.2, -0.12), (0.5, 0.12), (0.56, 0.6), (0.44, 0.9), (-0.4, 0.9)]), "ginger", -0.4, 7, tex=1.2, seed=9, cast=(4, -8, 1.0, 5))
+    body = [(226, 158), (238, 152), (264, 152), (276, 159), (283, 176), (284, 226), (216, 226), (217, 176)]
+    s.part(body, "wine", 0, 20, [([(270, 164), (274, 210)], 3, 3.4), ([(230, 164), (226, 210)], 3, -3)], cast=(4, -10, 1.1, 5))
+    face(s, f, "ruddy", 0.3, "glad", "laugh", "ginger", 0.06, broad=1.16)
+    s.part(f([(-0.46, 0.34), (-0.4, 0.04), (-0.1, -0.1), (0.2, -0.08), (0.44, 0.1), (0.48, 0.42), (0.3, 0.2), (0, 0.17), (-0.26, 0.22)]), "ginger", 0.4, 4, [(f([(0, 0), (0.3, 0.16)]), 1.2, -1.6)], tex=0.8, seed=11)
+    ear(s, f, "ruddy", False, 0.38)
+    # A beard like a hearth rug, plaited at the end.
+    beard = f([(-0.45, 0.62), (-0.32, 0.74), (-0.1, 0.9), (0.06, 0.9), (0.3, 0.74), (0.44, 0.56), (0.52, 0.9), (0.44, 1.3), (0.24, 1.6), (0.0, 1.7), (-0.26, 1.56), (-0.46, 1.24), (-0.5, 0.9)])
+    s.part(beard, "ginger", 0.4, 9, [(f([(x, 0.9), (x * 1.1, 1.2), (x * 0.6, 1.6)]), 1.1, 2.4 if i % 2 else -2.4) for i, x in enumerate((-0.36, -0.2, -0.05, 0.12, 0.28))], cast=(1, 4, 1.2))
+    s.part(f([(-0.3, 0.74), (-0.12, 0.68), (-0.02, 0.71), (0.12, 0.68), (0.32, 0.76), (0.4, 0.9), (0.2, 0.8), (-0.02, 0.77), (-0.24, 0.8), (-0.38, 0.88)]), "ginger", 1.0, 2)
+    plait(s, 244, 188, 0, 4.4, 4, "ginger", 3.6, 0.6, "ochre")
+    plait(s, 258, 187, 0.4, 4.4, 4, "ginger", 3.6, 0.6, "ochre")
+    s.limb([(223, 166, 8), (207, 158, 7), (206, 136, 5.8)], "wine", 0.4, [([(214, 154), (208, 168)], 1.8, -2.6), ([(200, 148), (214, 150)], 1.5, -2)], cast=(4, -4, 1.0, 4))
+    s.limb([(200, 134, 2), (212, 134, 2)], "hide", 0.8)
+    s.limb([(206, 132, 3.4), (206, 126, 3.2)], "ruddy", 0.2)
+    mug = [(200, 104), (216, 104), (215, 124), (201, 124)]
+    s.part(mug, "wood", 0.6, 7, smooth=False, cast=(3, -4, 0.9, 4))
+    for y in (108, 119):
+        s.limb([(200.6, y, 0.9), (215.4, y, 0.9)], "iron", 1.0)
+    s.part([(199, 104), (203, 100), (208, 101), (213, 99), (217, 104), (214, 107), (203, 106)], "linen", 0.5, 2.5)
+    s.limb([(216, 108, 1.3), (221, 111, 1.3), (220, 119, 1.3), (216, 121, 1.3)], "wood", 0.9)
+    hand(s, 203, 121, "ruddy", -14, 1.0, 0.1, 0.4)
+    # The other fist rests on the board.
+
+
+def dwarf_fist(s):
+    on_table(s, DWARF, 222)
+    s.limb([(278, 168, 8), (286, 192, 7.4), (274, 211, 6.2)], "wine", 0.2, [([(277, 188), (294, 190)], 1.8, -2.6)], cast=(2, 5, 1.1))
+    s.limb([(272, 213, 6), (269, 215, 5.8)], "hide", 0.6)
+    s.part([(255, 212), (260, 208), (267, 209), (269, 216), (264, 221), (257, 220), (254, 216)], "ruddy", 0.4, 4)
+    for k in range(3):
+        s.stroke([(256 + k * 1.6, 213 + k * 2.4), (260 + k * 1.6, 213 + k * 2)], -1.4)
+
+
+def dwarf_lamplighter(s):
+    """His pole stands on the wall behind him and the lamp is never far from his hand."""
+    far(s, DWARF, 250)
+    s.shadow((np.abs(XX - 327) < 2) & (YY > 34) & (YY < 210), 6, 0, 0.9, 2)
+    s.limb([(330, 210, 1.7), (325, 42, 1.5)], "wood", 0.9)
+    s.limb([(325, 42, 1.6), (325, 32, 1.0)], "iron", 1.0)
+    s.limb([(325, 44, 1.1), (331, 42, 1.1), (334, 36, 1.0), (331, 32, 0.8)], "iron", 1.0)
+    s.limb([(322, 46, 1.4), (328, 46, 1.4)], "ochre", 0.8)
+    far(s, DWARF, 268)
+    f = Frame(303, 150, 27, 7)
+    body = [(280, 170), (290, 164), (314, 164), (326, 171), (333, 190), (334, 226), (272, 226), (273, 190)]
+    s.part(body, "slate", 0.1, 19, [([(318, 176), (322, 212)], 3, 3), ([(284, 178), (280, 214)], 3, -3)], cast=(3, -10, 1.1, 5))
+    s.part([(286, 166), (302, 176), (318, 166), (324, 172), (302, 186), (280, 172)], "wool", 0.1, 5, [([(290, 172), (302, 181), (316, 172)], 1.4, -1.8)], tex=0.7, seed=22)
+    face(s, f, "tan", 0.5, "open", "smile", "dark", 0.05, broad=1.12)
+    ear(s, f, "tan", False, 0.36)
+    beard = f([(-0.52, 0.6), (-0.36, 0.72), (-0.14, 0.9), (0.02, 0.88), (0.24, 0.72), (0.4, 0.5), (0.5, 0.86), (0.4, 1.24), (0.16, 1.52), (-0.12, 1.6), (-0.36, 1.4), (-0.52, 1.0)])
+    s.part(beard, "dark", 0.3, 8, [(f([(x, 0.9), (x * 0.8 - 0.05, 1.45)]), 1.1, 2.2 if i % 2 else -2.2) for i, x in enumerate((-0.4, -0.24, -0.08, 0.1, 0.28))], cast=(1, 4, 1.2))
+    s.part(f([(-0.4, 0.74), (-0.2, 0.69), (-0.12, 0.71), (0.02, 0.69), (0.18, 0.77), (0.24, 0.9), (0.06, 0.8), (-0.12, 0.77), (-0.3, 0.8), (-0.42, 0.88)]), "dark", 0.9, 2)
+    cap = f([(-0.5, 0.3), (-0.46, -0.0), (-0.2, -0.24), (0.14, -0.26), (0.44, -0.04), (0.5, 0.32), (0.1, 0.24), (-0.2, 0.22)])
+    s.part(cap, "leather", 0.3, 8, [(f([(0, -0.22), (0.06, 0.2)]), 1.1, -1.8)], cast=(0, 2, 0.8))
+    s.limb([(*p, 1.8) for p in f([(-0.5, 0.29), (-0.2, 0.23), (0.14, 0.24), (0.5, 0.32)])], "hide", 0.5)
+
+
+def dwarf_lamp(s):
+    on_table(s, DWARF, 224)
+    s.limb([(328, 180, 7.6), (338, 200, 7), (330, 212, 6)], "slate", 0.3, [([(330, 194), (345, 198)], 1.7, -2.4)], cast=(2, 5, 1.1))
+    s.limb([(329, 212, 5.4), (326, 213, 5.2)], "hide", 0.6)
+    s.limb([(278, 180, 7.6), (270, 201, 7), (282, 213, 6)], "slate", 0.0, [([(263, 198), (279, 196)], 1.7, -2.4)], cast=(2, 5, 1.1))
+    s.limb([(283, 213, 5.4), (286, 214, 5.2)], "hide", 0.6)
+    # The lamp: a brass cap and foot, horn panes and a ring.
+    s.limb([(302, 193, 1), (305, 188, 1), (309, 188, 1), (312, 193, 1)], "ochre", 0.6)
+    s.part([(300, 196), (307, 191), (314, 196), (315, 199), (299, 199)], "ochre", 0.9, 3, smooth=False)
+    s.lay((XX >= 301) & (XX <= 313) & (YY >= 199) & (YY <= 216), "wax", 0.6, (0, 0, 1))
+    for x in (301, 313):
+        s.ink([(x, 199), (x, 216)], "ochre", 0.2)
+    s.part([(299, 216), (315, 216), (316, 221), (298, 221)], "ochre", 0.6, 3, smooth=False, cast=(1, 2, 1.2))
+    hand(s, 322, 212, "tan", 190, 0.95, 0.2, 0.4)
+    hand(s, 290, 215, "tan", -8, 0.95, 0.4, 0.4)
+
+
+def human_bread(s):
+    """She has the loaf and he has none, which is soon mended."""
+    far(s, HUMAN)
+    f = Frame(379, 126, 25, -10)
+    s.part(f([(0.12, 0.1), (0.4, -0.12), (0.7, 0.0), (0.74, 0.32), (0.5, 0.5), (0.2, 0.5)]), "dark", 0.1, 5, [(f([(0.3, 0), (0.6, 0.3)]), 1.2, -1.8)], cast=(4, -8, 0.9, 5))
+    s.limb([(382, 136, 5), (384, 148, 6.6)], "tan", -0.5)
+    body = [(364, 152), (376, 148), (396, 148), (407, 156), (412, 178), (413, 226), (360, 226), (358, 178)]
+    s.part(body, "rust", 0, 15, [([(400, 160), (403, 212)], 2.8, 3.2), ([(372, 164), (372, 212)], 2.4, -2.8)], cast=(5, -9, 1.1, 5))
+    # A travel cloak thrown back, its hood in folds at her neck.
+    cloak = [(392, 147), (404, 150), (414, 160), (421, 184), (424, 226), (406, 226), (406, 190), (400, 166)]
+    s.part(cloak, "plum", 0.1, 9, [([(406, 158), (413, 190), (415, 224)], 2.4, 3.4), ([(402, 160), (408, 200)], 1.8, -2.4)])
+    s.part([(364, 150), (374, 146), (384, 153), (396, 144), (405, 149), (400, 160), (384, 165), (369, 160)], "plum", 0.4, 6, [([(370, 154), (384, 160), (398, 152)], 1.6, -2.4)])
+    face(s, f, "tan", 0.6, "open", "smile", "dark")
+    s.part(f([(-0.38, 0.32), (-0.34, 0.08), (-0.1, -0.08), (0.24, -0.06), (0.45, 0.16), (0.44, 0.48), (0.3, 0.56), (0.24, 0.34), (0.06, 0.2), (-0.16, 0.2)]), "dark", 0.3, 5, [(f([(-0.2, 0.08), (0.12, 0.1), (0.36, 0.4)]), 1.2, -1.8)])
+    ear(s, f, "tan", False, 0.24)
+    dot(s, *f([(0.3, 0.7)])[0], "ochre", 2)
+
+
+def human_bread_arm(s):
+    on_table(s, HUMAN, 224)
+    s.limb([(366, 162, 7), (353, 182, 6.2), (347, 193, 5)], "rust", 0.4, [([(350, 172), (364, 180)], 1.7, -2.6)], cast=(2, 6, 1.2))
+    s.limb([(347, 194, 5), (345, 196, 5)], "linen", 0.4)
+    s.limb([(344, 196, 2.7), (340, 199, 2.5)], "tan", 0.3)
+    loaf = [(316, 190), (322, 184), (332, 183), (341, 187), (343, 195), (337, 201), (324, 202), (316, 198)]
+    s.part(loaf, "crust", 0.4, 7, cast=(1, 5, 1.1))
+    for x in (322, 328, 334):
+        s.stroke([(x, 187), (x + 3, 193)], 1.5)
+        s.stroke([(x + 1, 187), (x + 4, 193)], -1.0)
+    hand(s, 342, 197, "tan", 172, 0.9, 0.3, 0.6)
+    s.limb([(410, 172, 6.6), (410, 196, 6), (396, 211, 5)], "rust", 0.1, [([(402, 190), (418, 194)], 1.6, -2.4)], cast=(2, 5, 1.1))
+    s.limb([(395, 212, 4.8), (392, 213, 4.8)], "linen", 0.2)
+    hand(s, 389, 214, "tan", 182, 0.9, 0.4)
+
+
+def human_post(s):
+    """The postman; his satchel stays on even at supper."""
+    far(s, HUMAN)
+    f = Frame(446, 119, 26, 7, True)
+    s.limb([(444, 130, 5.6), (442, 144, 7.4)], "brown", -0.5)
+    body = [(424, 148), (436, 143), (454, 143), (466, 149), (473, 168), (474, 226), (416, 226), (417, 170)]
+    s.part(body, "ochre", 0, 16, [([(432, 158), (430, 212)], 2.8, -3), ([(462, 160), (465, 210)], 2.8, 3), ([(446, 160), (447, 214)], 2, -2.2)], cast=(5, -9, 1.1, 5))
+    s.part([(428, 144), (443, 152), (458, 143), (463, 150), (443, 161), (424, 151)], "blue", 0.2, 4, [([(432, 150), (443, 156), (456, 149)], 1.3, -1.8)])
+    strap = s.part([(460, 150), (467, 153), (430, 214), (422, 210)], "leather", 0.3, 3, smooth=False, cast=(1, 2, 0.8))
+    s.part([(443, 175), (450, 178), (446, 185), (439, 181)], "ochre", 1.6, 2, smooth=False)
+    s.stroke([(463, 154), (427, 212)], -0.8, strap)
+    face(s, f, "brown", 0.5, "glad", "laugh", "crow", 0.02)
+    s.part(f([(-0.44, 0.62), (-0.32, 0.76), (-0.2, 0.92), (0.04, 0.92), (0.2, 0.74), (0.32, 0.5), (0.36, 0.8), (0.18, 1.06), (-0.1, 1.12), (-0.34, 1.0)]), "crow", 0.1, 4, tex=1.2, seed=31)
+    s.part(f([(-0.32, 0.74), (-0.13, 0.69), (0.08, 0.74), (0.08, 0.78), (-0.13, 0.74), (-0.32, 0.79)]), "crow", 0.3, 2, smooth=False)
+    s.part(f([(-0.42, 0.34), (-0.42, 0.06), (-0.16, -0.12), (0.2, -0.11), (0.45, 0.1), (0.46, 0.46), (0.32, 0.5), (0.24, 0.28), (-0.02, 0.18), (-0.24, 0.2)]), "crow", 0.1, 5, tex=1.6, seed=32)
+    ear(s, f, "brown", False, 0.26)
+
+
+def human_post_arms(s):
+    on_table(s, HUMAN, 226)
+    s.limb([(421, 158, 7), (411, 184, 6.2), (420, 206, 5.2)], "ochre", 0.2, [([(405, 180), (419, 182)], 1.6, -2.4)], cast=(2, 5, 1.1))
+    s.limb([(421, 208, 4.8), (423, 210, 4.8)], "linen", 0.3)
+    hand(s, 426, 212, "brown", 14, 0.95, 0.5, 0.5)
+    # A letter, sealed, half out of the bag.
+    s.part([(418, 192), (436, 196), (434, 213), (414, 212)], "leather", 0, 5, [([(418, 200), (434, 203)], 1.2, -1.6)], smooth=False) if False else None
+    s.limb([(470, 160, 7), (480, 180, 6.2), (478, 197, 5.2)], "ochre", 0.4, [([(473, 176), (488, 176)], 1.6, -2.4)], cast=(2, 5, 1.1))
+    s.limb([(478, 198, 5), (479, 201, 5)], "linen", 0.4)
+    s.limb([(479, 201, 2.8), (482, 206, 2.6)], "brown", 0.4)
+
+
+def brimmer_girl(s):
+    """She stands on a stool to reach, and hands him the cheese."""
+    far(s, BRIMMER, 270)
+    f = Frame(521, 151, 23, -6)
+    s.limb([(521, 160, 4.4), (522, 170, 5.6)], "fair", -0.5)
+    body = [(508, 172), (516, 168), (528, 168), (537, 173), (541, 190), (542, 226), (502, 226), (503, 190)]
+    s.part(body, "teal", 0.1, 13, [([(532, 178), (534, 212)], 2.4, 3), ([(512, 180), (510, 212)], 2.2, -2.6)], cast=(4, -8, 1.1, 5))
+    s.part([(511, 170), (522, 176), (533, 169), (537, 174), (522, 184), (507, 175)], "linen", 0.3, 3.5, smooth=False)
+    face(s, f, "fair", 0.45, "glad", "laugh", "chestnut", 0.02, broad=1.08)
+    s.part(f([(-0.42, 0.5), (-0.44, 0.2), (-0.1, 0.04), (0.3, 0.06), (0.48, 0.3), (0.46, 0.66), (0.36, 0.6), (0.3, 0.38), (0.1, 0.27), (-0.12, 0.3), (-0.32, 0.36)]), "chestnut", 0.3, 4)
+    plait(s, 511, 168, -0.6, 4.2, 6, "chestnut", 3.3)
+    plait(s, 532, 167, 0.8, 4.2, 6, "chestnut", 3.3)
+    straw_hat(s, 522, 141, 24, -7)
+
+
+def brimmer_girl_arms(s):
+    on_table(s, BRIMMER, 228)
+    s.limb([(538, 180, 5.6), (545, 197, 5), (536, 209, 4.2)], "teal", 0.1, [([(538, 194), (551, 195)], 1.4, -2)], cast=(2, 4, 1.1))
+    hand(s, 533, 211, "fair", 170, 0.8, 0.4, 0.4)
+    s.limb([(506, 180, 5.6), (500, 195, 5), (499, 203, 4.4)], "teal", 0.4, [([(494, 192), (506, 194)], 1.4, -2)], cast=(2, 4, 1.1))
+    s.limb([(499, 204, 4.4), (498, 206, 4.4)], "linen", 0.5)
+    platter = np.hypot((XX - 491) / 14, (YY - 211) / 4) <= 1
+    s.shadow(platter, 0, 5, 1.2)
+    s.lay(platter, "wood", 1.2, (0, 0.9, 0.4))
+    s.lay(platter & ~move(platter, -1, 0), "wood", -0.4, (0, 0, 1))
+    s.part([(483, 201), (494, 199), (499, 204), (498, 210), (484, 210)], "ochre", 0.7, 3, smooth=False)
+    s.lay(shape([(483, 201), (494, 199), (499, 204), (488, 205)], False), "wax", 0.6, (0, 1, 0.2))
+    hand(s, 501, 208, "fair", 160, 0.8, 0.2, 0.6)
+    s.who = HUMAN
+    hand(s, 482, 208, "brown", 60, 0.9, 0.3, 0.5)
+
+
+# ---------------------------------------------------------------- the board
+
+FAR_EDGE, NEAR_EDGE = 210, 251
+ENDS = (28, 556)
+
+
+def board(s, x0, x1, y0, y1, slant, seed, thick=9, planks=4, cap=True):
+    """The table top: long planks, a cap at the end pinned with pegs, and its worn front edge."""
+    k = np.clip((YY - y0) / (y1 - y0), 0, 1)
+    a, b = x0 - slant * k, x1 + slant * k
+    top = (YY >= y0) & (YY < y1) & (XX >= a) & (XX <= b)
+    front = (YY >= y1) & (YY < y1 + thick) & (XX >= x0 - slant) & (XX <= x1 + slant)
+    s.shadow(front, 0, 9, 1.6, 3)
+    z = (y1 - y0) / planks
+    pos = np.dstack([XX, 0 * XX + TABLE, YY - BACK + TABLE]).astype(float)
+    grain = noise2(H, W, 1.3 + z / 14, 46, seed) + 0.5 * noise2(H, W, 1.2, 17, seed + 1)
+    tone = np.zeros((H, W))
+    row = np.clip(((YY - y0) / z).astype(int), 0, planks - 1)
+    tone += np.array([0.1, -0.35, 0.3, -0.1, 0.25, -0.2])[row]
+    tone += 0.8 * (grain > 0.42) - 0.8 * (grain < -0.45)
+    seam = (YY - y0) - row * z
+    tone[(seam < 1) & (row > 0)] = -2.4
+    tone[(seam >= 1) & (seam < 2) & (row > 0)] += 0.8
+    s.lay(top, "wood", tone, (0, 1, 0.1), pos)
+    edge = 1.0 * (YY == y1) - 0.6 + 0.6 * (grain > 0.4) - 0.6 * (grain < -0.4) - 1.0 * (YY >= y1 + thick - 2)
+    s.lay(front, "wood", edge, (0, 0.25, 0.97), pos)
+    s.tone[top & (YY == y1 - 1)] += 1.2
+    if cap:
+        w = 13 + slant * 0.4
+        for left in (True, False):
+            band = top & ((XX < a + w) if left else (XX > b - w))
+            up = noise2(H, W, 14, 2.4, seed + 5)
+            s.tone[band] = (0.2 + 0.7 * (up > 0.4) - 0.7 * (up < -0.4))[band]
+            line = top & (np.abs(XX - ((a + w) if left else (b - w))) < 0.7)
+            s.tone[line] = -2.2
+            s.tone[move(line, 0, 1) & top] += 0.7
+            for i in range(3):
+                y = y0 + (y1 - y0) * (0.2 + 0.3 * i)
+                x = (x0 - slant * (0.2 + 0.3 * i) + w * 0.5) if left else (x1 + slant * (0.2 + 0.3 * i) - w * 0.5)
+                peg = np.hypot(XX - x, (YY - y) * 1.4) < 1 + w / 16
+                s.tone[peg] = 1.3
+                s.tone[move(peg, 1, 0) & ~peg & top] = -1.6
+    return top, front
+
+
+def plate_at(s, x, y, r0=11, name="clay", food=None, seed=1):
+    s.lift, s.ground = TABLE, y
+    q = np.hypot((XX - x) / r0, (YY - y) / (r0 * 0.4))
+    m = q <= 1
+    s.shadow(m, 1, 2, 1.4, 1)
+    s.lay(m, name, 0.3, (0, 0.95, 0.3))
+    s.tone[(q > 0.8) & m & (YY < y)] += 0.6
+    s.tone[(q > 0.86) & m & (YY > y)] += 1.0
+    s.tone[(q > 0.62) & (q < 0.76)] -= 0.8
+    if food == "stew":
+        s.lay(q < 0.62, "umber", 0.6 + 0.8 * (noise2(H, W, 2, 3, seed) > 0.2), (0, 1, 0.1))
+        s.tone[(q < 0.62) & (noise2(H, W, 2, 3, seed + 1) > 0.5)] += 1.2
+    elif food == "bones":
+        s.ink([(x - 4, y), (x + 3, y + 1)], "linen", 0.6)
+        s.ink([(x - 2, y - 1), (x + 4, y - 1)], "linen", 0.2)
+
+
+def mug_at(s, x, y, name="wood", size=1.0):
+    s.lift, s.ground = TABLE, y
+    w, h = 4.6 * size, 11 * size
+    s.limb([(x + w, y - h + 2.5, 1), (x + w + 3.4 * size, y - h + 4, 1), (x + w + 3 * size, y - 4, 1), (x + w, y - 3, 1)], name, 0.4)
+    s.part([(x - w, y - h), (x + w, y - h), (x + w, y - 1), (x + w * 0.6, y + 0.6), (x - w * 0.6, y + 0.6), (x - w, y - 1)], name, 0.3, 4 * size, smooth=False, cast=(2, 2, 1.3))
+    s.lay(np.hypot((XX - x) / (w + 0.3), (YY - y + h) / 1.7) <= 1, name, 1.3, (0, 0.6, 0.8))
+    s.lay(np.hypot((XX - x) / (w - 1), (YY - y + h) / 1) <= 1, "void", 1, (0, 1, 0))
+    if name == "wood":
+        s.ink([(x - w, y - h * 0.3), (x, y - h * 0.3 + 1), (x + w, y - h * 0.3)], "iron", 0.8)
+
+
+# x, foot on the table, height of the wax
+CANDLES = [(126, 229, 17), (232, 236, 11), (359, 221, 20), (466, 235, 13)]
+LAMP = (307, 215)  # the foot of the flame in the lamplighter's lamp
+
+
+def candle(s, x, y, tall, seed, size=1.0):
+    """A dip in a saucer with a ring to hold it by; the wax has run."""
+    s.lift, s.ground = TABLE, y
+    q = np.hypot((XX - x) / (8 * size), (YY - y) / (3.2 * size))
+    s.shadow(q <= 1, 0, 2, 1.0, 1)
+    s.limb([(x + 7 * size, y, size), (x + 11 * size, y - size, size), (x + 10 * size, y + 2 * size, size), (x + 7 * size, y + size, size)], "iron", 1.0)
+    s.lay(q <= 1, "iron", 0.8, (0, 1, 0.2))
+    s.tone[(q <= 1) & (q > 0.75) & (YY > y)] += 1.2
+    w = 2.2 * size
+    m = s.part([(x - w, y - tall), (x + w, y - tall), (x + w, y), (x - w, y)], "wax", 0.8, 3 * size, smooth=False)
+    r = np.random.default_rng(seed)
+    for side in (-1, 1):  # runs of wax
+        n = tall * r.uniform(0.4, 0.8)
+        s.limb([(x + side * w, y - tall + 1, 0.9 * size), (x + side * w * 1.1, y - tall + n, 1.2 * size)], "wax", 1.0 - (side > 0) * 0.8)
+    s.fix[m & (YY <= y - tall + 2)] = rgb("ffe9b0")
+    s.fix[m & (YY == round(y - tall + 3))] = rgb("f7c877")
+
+
+def goods(s):
+    """What twelve hungry people leave between them."""
+    s.who = 0
+    plate_at(s, 150, 236, 11, "clay", "stew", 3)
+    plate_at(s, 206, 226, 11, "pewter", "bones")
+    plate_at(s, 286, 236, 12, "clay", "stew", 5)
+    plate_at(s, 390, 228, 11, "pewter", "stew", 7)
+    plate_at(s, 440, 226, 10, "clay", "bones")
+    plate_at(s, 532, 240, 12, "pewter")  # the one too many
+    mug_at(s, 88, 230, "pewter")
+    mug_at(s, 262, 240, "wood")
+    mug_at(s, 415, 240, "wood")
+    mug_at(s, 510, 236, "clay", 0.9)
+    # A cut loaf, a cheese, three apples.
+    s.ground = 244
+    s.part([(320, 236), (326, 229), (342, 228), (352, 233), (353, 241), (346, 245), (324, 245)], "crust", 0.3, 8, cast=(1, 3, 1.4))
+    s.lay(np.hypot((XX - 324) / 5, (YY - 238) / 6.4) <= 1, "wax", 0.4, (-0.5, 0.3, 0.8))
+    for x in (334, 341):
+        s.stroke([(x, 230), (x + 3, 236)], 1.4)
+        s.stroke([(x + 1, 230), (x + 4, 236)], -0.9)
+    s.ground = 243
+    for x, y, n in ((174, 238, "wine"), (182, 241, "moss"), (178, 233, "wine")):
+        s.part([(x - 4, y - 1), (x - 2, y - 4), (x, y - 3), (x + 2, y - 4), (x + 4, y - 1), (x + 3, y + 3), (x - 3, y + 3)], n, 0.8, 4, cast=(1, 2, 1.2))
+        dot(s, x, y - 4, "wood", -1)
+    for x, y in ((398, 238), (303, 243), (222, 246), (426, 233)):  # crumbs
+        for dx, dy in ((0, 0), (3, 1), (5, -1)):
+            dot(s, x + dx, y + dy, "crust", 1.6)
+
+
+# ---------------------------------------------------------------- those with their backs to us
+
+
+def bench(s):
+    s.who, s.lift, s.ground = 0, 0, 350
+    for x in (34, 236):
+        timber(s, [(x, 306), (x + 9, 306), (x + 12, 354), (x + 1, 354)], 600 + x, 112, 1)
+    timber(s, [(18, 299), (258, 299), (262, 306), (14, 306)], 601, 108, 3, "x", (0, 0.8, 0.3))
+    timber(s, [(14, 306), (262, 306), (262, 313), (14, 313)], 602, 114, 2, "x")
+    for x, y0, wide in ((398, 302, 24), (508, 286, 17)):
+        for dx, lean in ((-wide + 5, -5), (wide - 5, 5), (0, 0)):
+            s.limb([(x + dx, y0 + 4, 2.6), (x + dx + lean, 352, 2.4)], "wood", -0.3 + 0.3 * (lean > 0), cast=(5, 2, 1.0))
+        s.part([(x - wide, y0 - 1), (x, y0 - 4), (x + wide, y0 - 1), (x + wide, y0 + 4), (x, y0 + 7), (x - wide, y0 + 4)], "wood", 0.6, 4)
+
+
+def near(s, who, ground=348):
+    s.who, s.lift, s.ground = who, 0, ground
+
+
+def elf_back(s):
+    """Silver plait down a long straight back; she has turned to listen."""
+    near(s, ELF)
+    for x, k in ((58, -1), (80, 1)):
+        s.limb([(x, 300, 8), (x + k * 3, 334, 5.4), (x + k * 3, 350, 4.6)], "grey", -0.4)
+    f = Frame(72, 195, 28, 5, True)
+    s.limb([(70, 206, 6), (69, 220, 8)], "pale", -0.4)
+    body = [(56, 222), (70, 217), (86, 222), (94, 232), (94, 256), (90, 280), (94, 306), (88, 312), (52, 312), (45, 306), (50, 280), (46, 256), (47, 232)]
+    folds = [([(60, 228), (62, 262), (56, 306)], 3, 3.4), ([(82, 230), (80, 262), (86, 306)], 3, 3.4), ([(70, 270), (68, 308)], 2.6, -3.4), ([(76, 268), (78, 306)], 2, -2.4)]
+    s.part(body, "blue", 0.2, 16, folds, cast=(4, 6, 1.3))
+    s.limb([(49, 274, 1.6), (70, 278, 1.6), (92, 274, 1.6)], "pewter", 0.4)
+    s.limb([(90, 232, 7.4), (103, 254, 6.6), (112, 247, 5.4)], "blue", 0.4, [([(97, 236), (92, 252)], 1.8, -2.6), ([(107, 246), (100, 258)], 1.5, -2)], cast=(3, 4, 1.2))
+    s.limb([(113, 246, 3), (118, 242, 2.6)], "pale", 0.3)
+    hand(s, 118, 241, "pale", -22, 0.95, 0.4, 0.4)
+    s.limb([(50, 232, 7.2), (38, 256, 6.4), (42, 264, 5.6)], "blue", 0.0, [([(33, 250), (46, 254)], 1.7, -2.4)], cast=(2, 4, 1.1))
+    face(s, f, "pale", 0.95, "open", "smile", "grey")
+    s.part(f([(-0.36, 0.26), (-0.3, 0.04), (-0.04, -0.08), (0.28, -0.04), (0.5, 0.16), (0.5, 0.5), (0.38, 0.82), (0.2, 0.92), (0.1, 0.78), (0.1, 0.5), (0.0, 0.32), (-0.18, 0.2)]), "silver", 0, 8, [(f([(-0.2, 0.06), (0.1, 0.16), (0.3, 0.6)]), 1.3, -2.4), (f([(0.1, 0), (0.36, 0.2), (0.36, 0.6)]), 1.3, 2)])
+    ear(s, f, "pale", True, 0.08)
+    plait(s, 65, 218, 0.4, 5.2, 9, "silver", 4.2, 0.1, "blue")
+
+
+def dwarf_back(s):
+    """As wide as the two beside him."""
+    near(s, DWARF)
+    for x in (178, 210):
+        s.limb([(x, 304, 10), (x, 330, 8.4)], "umber", -0.4)
+        s.part([(x - 9, 326), (x + 9, 326), (x + 11, 346), (x + 8, 352), (x - 9, 352), (x - 11, 344)], "leather", 0, 7, [([(x - 8, 334), (x + 8, 334)], 1.4, -2)], cast=(5, 3, 1.4))
+    body = [(168, 236), (182, 228), (208, 228), (222, 236), (231, 254), (231, 284), (225, 312), (164, 312), (158, 284), (158, 254)]
+    s.part(body, "umber", 0.2, 24, [([(195, 240), (195, 308)], 2.6, -2.6), ([(176, 244), (172, 300)], 3, 2.4), ([(214, 244), (218, 300)], 3, 2.4)], cast=(5, 6, 1.4))
+    s.limb([(159, 286, 3), (195, 292, 3), (230, 286, 3)], "leather", 0.2)
+    s.limb([(222, 244, 9), (240, 262, 8), (246, 250, 6.6)], "umber", 0.4, [([(230, 246), (226, 260)], 2, -2.8), ([(248, 254), (238, 264)], 1.6, -2)], cast=(3, 4, 1.2))
+    s.limb([(247, 249, 6), (248, 246, 6)], "hide", 0.6)
+    hand(s, 249, 243, "ruddy", -58, 1.05, 0.2, 0.3)
+    s.limb([(168, 244, 9), (150, 262, 8), (147, 256, 7)], "umber", 0, [([(144, 252), (162, 254)], 2, -2.6)], cast=(2, 4, 1.1))
+    # A sheepskin over the shoulders.
+    s.part([(166, 236), (180, 225), (196, 222), (212, 225), (226, 236), (228, 248), (214, 256), (196, 258), (178, 256), (163, 248)], "wool", 0, 9, [([(180, 230), (174, 250)], 2, -2.2), ([(212, 230), (216, 250)], 2, -2.2)], tex=1.4, seed=41, cast=(1, 4, 1.2))
+    f = Frame(199, 205, 29, 4, True)
+    s.limb([(198, 216, 9), (197, 226, 11)], "ruddy", -0.6)
+    face(s, f, "ruddy", 0.95, "glad", "smile", "silver", 0.08)
+    beard = f([(-0.42, 0.7), (-0.26, 0.7), (-0.04, 0.6), (0.06, 0.44), (0.16, 0.6), (0.16, 0.94), (0.0, 1.2), (-0.26, 1.34), (-0.46, 1.2), (-0.56, 0.96)])
+    s.part(beard, "silver", 0.1, 6, [(f([(-0.1, 0.74), (-0.3, 1.28)]), 1.3, 2.2), (f([(0.02, 0.7), (-0.1, 1.2)]), 1.2, -2.4)], cast=(1, 3, 1.0))
+    s.part(f([(0.06, 0.44), (0.12, 0.26), (0.32, 0.16), (0.48, 0.3), (0.46, 0.6), (0.3, 0.86), (0.14, 0.84)]), "silver", -0.2, 6, [(f([(0.2, 0.3), (0.3, 0.7)]), 1.2, -2)], tex=0.8, seed=42)
+    ear(s, f, "ruddy", False, 0.02)
+
+
+def human_back(s):
+    """Road coat, road boots, and the bag he sleeps on."""
+    near(s, HUMAN)
+    for x, k in ((388, -1), (412, 1)):
+        s.limb([(x, 304, 9), (x + k * 6, 330, 6.6), (x + k * 6, 340, 6)], "umber", -0.5)
+        s.part([(x + k * 6 - 7, 324), (x + k * 6 + 7, 324), (x + k * 6 + 8, 346), (x + k * 6 + 6, 352), (x + k * 6 - 6, 352), (x + k * 6 - 8, 346)], "leather", 0, 6, [([(x + k * 6 - 7, 336), (x + k * 6 + 7, 336)], 1.3, -2)], cast=(5, 3, 1.4))
+    body = [(380, 224), (396, 218), (414, 222), (427, 232), (431, 256), (426, 282), (430, 314), (414, 320), (398, 316), (382, 320), (368, 314), (372, 282), (366, 256), (369, 234)]
+    folds = [([(386, 232), (388, 270), (380, 316)], 3, 3.4), ([(413, 232), (410, 270), (418, 316)], 3, 3.4), ([(399, 284), (398, 316)], 2.6, -4.4), ([(405, 232), (404, 276)], 2.4, -2.4)]
+    s.part(body, "slate", 0.2, 18, folds, cast=(5, 6, 1.4))
+    s.limb([(373, 280, 2.2), (399, 284, 2.2), (426, 280, 2.2)], "leather", 0.3)
+    s.limb([(372, 236, 8), (354, 256, 7), (346, 248, 5.8)], "slate", 0.3, [([(364, 232), (370, 250)], 2, -2.8), ([(350, 246), (360, 258)], 1.5, -2)], cast=(2, 4, 1.2))
+    s.limb([(345, 247, 3.2), (341, 243, 2.8)], "fair", 0.3)
+    hand(s, 341, 242, "fair", 204, 0.95, 0.5, 0.4)
+    s.limb([(425, 238, 8), (438, 260, 7), (434, 252, 6)], "slate", 0.1, [([(430, 252), (446, 256)], 1.8, -2.6)], cast=(2, 4, 1.2))
+    s.part([(378, 226), (390, 217), (402, 216), (416, 222), (420, 232), (400, 238), (382, 236)], "wine", 0.1, 6, [([(384, 230), (400, 232), (416, 228)], 1.6, -2.4)], cast=(0, 3, 0.9))
+    s.part([(376, 230), (383, 226), (426, 280), (420, 285)], "leather", 0.5, 3, smooth=False, cast=(1, 2, 0.9))
+    f = Frame(397, 200, 28, -6)
+    s.limb([(399, 211, 6.6), (400, 220, 8)], "fair", -0.5)
+    face(s, f, "fair", 0.95, "open", "talk", "chestnut")
+    s.part(f([(-0.36, 0.28), (-0.32, 0.04), (-0.06, -0.1), (0.28, -0.06), (0.5, 0.16), (0.5, 0.52), (0.36, 0.82), (0.22, 0.86), (0.14, 0.66), (0.12, 0.42), (-0.02, 0.36), (-0.14, 0.2)]), "chestnut", 0.2, 8, [(f([(-0.2, 0.06), (0.14, 0.12), (0.38, 0.5)]), 1.3, -2.4), (f([(0.04, 0), (0.34, 0.12), (0.44, 0.44)]), 1.3, 2)])
+    ear(s, f, "fair", False, 0.08)
+    # The satchel, with a letter's corner out of it.
+    s.part([(424, 278), (440, 280), (440, 286), (424, 284)], "linen", 0.6, 1, smooth=False)
+    s.part([(414, 282), (444, 284), (447, 312), (440, 318), (416, 316), (411, 308)], "leather", 0.1, 8, cast=(5, 5, 1.5))
+    s.part([(413, 281), (445, 283), (446, 298), (430, 304), (412, 297)], "leather", 0.7, 5, cast=(0, 3, 1.2))
+    s.part([(426, 298), (433, 299), (432, 308), (426, 307)], "ochre", 1.0, 2, smooth=False)
+
+
+def brimmer_back(s):
+    """His feet do not reach the floor and have never missed it."""
+    near(s, BRIMMER)
+    for x, k in ((500, -1), (515, 1)):
+        s.limb([(x, 288, 6.6), (x + k, 306, 5.4)], "umber", 0, cast=(3, 3, 1.0))
+        s.limb([(x + k, 306, 3.4), (x + k * 2, 316, 3)], "tan", 0.3)
+        s.part([(x + k * 2 - 4, 313), (x + k * 2 + 4, 313), (x + k * 3 + 5, 322), (x + k * 3, 326), (x + k * 3 - 5, 322)], "tan", 0.5, 4, cast=(3, 3, 1.0))
+    s.limb([(503, 221, 5), (505, 230, 7)], "tan", -0.6)
+    body = [(492, 232), (505, 227), (519, 232), (527, 244), (528, 266), (524, 286), (508, 291), (490, 287), (486, 266), (485, 244)]
+    s.part(body, "moss", 0.3, 16, [([(507, 236), (507, 286)], 2.4, -2.8), ([(495, 240), (493, 280)], 2.4, 2.4), ([(518, 240), (521, 280)], 2.4, 2.4)], cast=(5, 6, 1.4))
+    for x in (497, 516):  # braces
+        s.limb([(x, 230, 1.4), (507 + (x - 507) * 0.7, 284, 1.4)], "wine", 0.4)
+    s.limb([(489, 242, 6.4), (478, 256, 5.6), (480, 246, 4.8)], "moss", 0.5, [([(474, 250), (486, 252)], 1.5, -2.2)], cast=(2, 4, 1.1))
+    s.limb([(480, 245, 2.6), (481, 241, 2.4)], "tan", 0.4)
+    hand(s, 481, 240, "tan", -70, 0.85, 0.3, 0.5)
+    s.limb([(523, 242, 6.4), (536, 256, 5.6), (538, 248, 4.8)], "moss", 0.2, [([(530, 252), (542, 252)], 1.5, -2.2)], cast=(3, 4, 1.1))
+    f = Frame(503, 212, 25, -4)
+    s.part(f([(-0.44, 0.4), (0.44, 0.4), (0.44, 0.74), (0.26, 0.96), (0, 1.0), (-0.26, 0.96), (-0.44, 0.74)]), "dark", 0, 8, tex=1.4, seed=51)
+    s.part(f([(-0.42, 0.5), (-0.54, 0.5), (-0.52, 0.7), (-0.4, 0.72)]), "tan", 0.4, 2)
+    s.part(f([(0.42, 0.5), (0.54, 0.5), (0.52, 0.7), (0.4, 0.72)]), "tan", 0.2, 2)
+    straw_hat(s, 503, 202, 27, -4, 0.2, "back")
+
+
+def brimmer_dish(s):
+    """The house's own: she comes in with the pie, and it is heavy."""
+    s.who, s.lift, s.ground = BRIMMER, 0, 338
+    for x, y, k in ((602, 330, 0), (586, 336, 1)):
+        s.limb([(x, 316, 4), (x - 2, y - 2, 3)], "fair", 0.1)
+        s.part([(x - 12, y - 1), (x - 7, y - 5), (x + 1, y - 6), (x + 3, y), (x, y + 3), (x - 10, y + 3)], "fair", 0.4, 3.5, cast=(5, 2, 1.4))
+        s.stroke([(x - 11, y + 1), (x - 8, y - 1)], -1.2)
+    skirt = [(586, 268), (604, 266), (612, 274), (616, 298), (620, 322), (606, 328), (590, 326), (576, 328), (572, 320), (578, 296), (581, 276)]
+    folds = [([(592, 272), (586, 300), (580, 324)], 2.6, 3.6), ([(604, 272), (610, 300), (613, 324)], 2.6, 3.4), ([(598, 276), (597, 324)], 2.4, -4), ([(586, 280), (578, 314)], 2, -2)]
+    s.part(skirt, "rust", 0.1, 14, folds, cast=(7, 3, 1.3))
+    body = [(584, 228), (597, 223), (609, 228), (616, 242), (613, 262), (607, 272), (588, 272), (581, 260), (580, 240)]
+    s.part(body, "linen", -0.1, 12, [([(602, 232), (604, 266)], 2.2, 2.4)], cast=(6, 2, 1.1))
+    s.part([(586, 230), (592, 226), (596, 240), (606, 227), (612, 232), (612, 260), (606, 271), (589, 271), (584, 258)], "umber", 0.2, 10, [([(596, 242), (596, 268)], 1.6, -2.4)])
+    apron = [(582, 268), (594, 270), (597, 290), (594, 316), (578, 314), (578, 290)]
+    s.part(apron, "linen", 0.3, 7, [([(586, 272), (583, 312)], 2, -2.6), ([(592, 274), (590, 312)], 1.8, 2)])
+    f = Frame(596, 209, 24, -5)
+    s.limb([(598, 218, 4.6), (599, 227, 6)], "fair", -0.4)
+    s.part(f([(0.1, 0.3), (0.4, 0.24), (0.56, 0.5), (0.5, 0.86), (0.24, 0.94), (0.1, 0.7)]), "ginger", 0, 5, tex=0.8, seed=61)
+    face(s, f, "fair", 0.6, "open", "smile", "chestnut", 0.02, broad=1.08)
+    s.part(f([(-0.4, 0.44), (-0.4, 0.2), (0, 0.06), (0.4, 0.2), (0.48, 0.6), (0.34, 0.7), (0.28, 0.44), (0.08, 0.28), (-0.14, 0.3)]), "ginger", 0.4, 4, [(f([(0.2, 0.2), (0.38, 0.6)]), 1.1, -1.6)])
+    straw_hat(s, 597, 198, 27, -5, 0.2)
+    # Two cloths, two hands, one pie with steam at the vents.
+    s.limb([(610, 236, 6), (606, 254, 5.6), (588, 256, 4.8)], "linen", 0.3, [([(600, 250), (613, 254)], 1.5, -2.2), ([(596, 250), (598, 262)], 1.3, -1.8)], cast=(1, 4, 1.2))
+    dish = [(546, 246), (586, 246), (580, 258), (552, 258)]
+    s.part(dish, "clay", 0.2, 6, smooth=False, cast=(3, 6, 1.2))
+    s.stroke([(550, 252), (582, 252)], 1.0)
+    pie = [(545, 247), (549, 240), (558, 236), (568, 235), (578, 238), (586, 243), (587, 248), (576, 250), (556, 250)]
+    s.part(pie, "crust", 0.9, 8)
+    for x in range(547, 587, 4):  # the crimped rim
+        dot(s, x, 247, "crust", 2.2)
+        dot(s, x + 1, 248, "crust", -0.8)
+    for x, y in ((560, 241), (567, 239), (574, 241)):
+        s.ink([(x, y), (x + 2, y + 2)], "umber", -1.4)
+    hand(s, 586, 256, "fair", 186, 0.85, 0.2, 0.5)
+    s.limb([(585, 236, 5.6), (570, 250, 5)], "linen", 0.5) if False else None
+
+
+# ---------------------------------------------------------------- light
+
+REACH = 74
+
+
+def shade(s, step=0.0, only=None):
+    """Light the hall by its candles; step lifts the people numbered `only`."""
+    n, p = s.nrm, s.pos
+    flames = [(x, TABLE + tall + 6, y - BACK + TABLE) for x, y, tall in CANDLES] + [(LAMP[0], TABLE + 14, 224 - BACK + TABLE)]
+    glow = np.zeros((H, W))
+    for spot in flames:
+        lit = toward(p, spot, REACH, 0.38, n)
+        glow += lit * (0.95 if spot[0] != LAMP[0] else 0.6)
+    glow = glow / (1 + 0.18 * glow)
+    under = smoothstep(TABLE - 2, TABLE - 26, p[:, :, 1]) * smoothstep(600, 540, XX)
+    glow = glow * (1 - 0.85 * under) * (1 - 0.75 * s.sunless)
+    # A hearth out of the picture, behind our right shoulder, keeps the near backs from black.
+    hearth = 0.52 * toward(p, (560, 90, 330), 260, 0.3, n) * (1 - 0.5 * s.sunless)
+    room = 0.1 + 0.05 * n[:, :, 1] + 0.04 * n[:, :, 2]
+    room = room * np.interp(YY, [0, 60, 200, 300, 360], [0.7, 1.0, 1.0, 0.9, 0.6])
+    total = (glow + hearth + room) * (1 - 0.2 * s.dull)
+    level = 7.6 * np.power(np.maximum(total, 0), 0.62) - 0.3 + s.tone + 0.12 * noise2(H, W, 7, 11, 640)
+    hue = (glow * 1.3 + hearth * 0.9) / (total + 0.02) * 3.4 + 0.3 + 0.2 * noise2(H, W, 6, 9, 641)
+    if only is not None:
+        level, hue = level + step * (s.own == only), hue + 0.8 * (s.own == only)
+    idx = np.clip(np.floor(level), 0, STEPS - 1).astype(int)
+    idx = clean(idx, s.own == 0, 2)
+    out = np.array(RAMPS)[s.mat, np.clip(np.floor(hue), 0, 4).astype(int), idx]
+    own = s.fix[:, :, 0] >= 0
+    out[own] = s.fix[own]
+    return np.clip(np.round(out), 0, 255).astype(np.uint8)
+
+
+# ---------------------------------------------------------------- flames
+
+# Half width, height, lean and curl of the three shapes one flame takes.
+TONGUES = [(2.1, 11, 0.4, 0.3), (1.9, 12.6, -0.9, 0.5), (2.3, 9.6, 1.0, -0.4)]
+
+
+def flame(x, y, k, size=1.0):
+    """Colours of one flame standing on (x, y); clear where there is none."""
+    wide, tall, lean, curl = TONGUES[k]
+    wide, tall, lean = wide * size, tall * size, lean * size
+    t = np.clip((y - YY) / tall, 0, 1)
+    mid = x + lean * t**1.4 + curl * size * np.sin(t * 5)
+    w = wide * np.sin(np.pi * np.clip(t * 0.86 + 0.14, 0, 1)) ** 0.8 * (1.12 - 0.42 * t)
+    body = np.where((YY <= y) & (YY > y - tall), 1 - np.abs(XX - mid) / np.maximum(0.42, w + 0.45), -1)
+    out = np.zeros((H, W, 4), np.uint8)
+    heat = body * (1.1 - 0.5 * np.abs(t - 0.35))
+    for edge, c in ((0.0, "e0701f"), (0.24, "f7a02f"), (0.44, "ffcb5c"), (0.68, "fff0b8")):
+        out[heat > edge] = (*rgb(c), 255)
+    wick = (np.abs(XX - x) <= 0.5 * size) & (YY <= y) & (YY > y - 2.4 * size)
+    out[wick] = (*rgb("5a2f2a"), 255)
+    return out
+
+
+def flames(pic, k, places):
+    out = pic.copy()
+    for x, y, size in places:
+        f = flame(x, y, k, size)
+        out[f[:, :, 3] > 0] = f[f[:, :, 3] > 0][:, :3]
+    return out
+
+
+def flame_strip(pic, places, path, pad=1):
+    """Rows are flames, columns are frames. Only pixels that change in some frame are solid."""
+    w = 2 * max(math.ceil(5 * size) for *_, size in places) + 1
+    h = max(math.ceil(14 * size) for *_, size in places) + 2
+    sheet = np.zeros((h * len(places), w * 3, 4), np.uint8)
+    spots = []
+    for i, (x, y, size) in enumerate(places):
+        x0, y0 = round(x) - w // 2, round(y) - h + 2
+        every = np.any([flame(x, y, k, size)[:, :, 3] > 0 for k in range(3)], 0)
+        inside = every[y0 : y0 + h, x0 : x0 + w]
+        assert inside.sum() == every.sum(), "a flame reaches past its cell"
+        for k in range(3):
+            cell = np.zeros((h, w, 4), np.uint8)
+            cell[inside, :3] = flames(pic, k, [(x, y, size)])[y0 : y0 + h, x0 : x0 + w][inside]
+            cell[inside, 3] = 255
+            sheet[i * h : (i + 1) * h, k * w : (k + 1) * w] = cell
+        spots.append({"row": i, "x": int(x0), "y": int(y0), "flame": [round(x), round(y)]})
+    Image.fromarray(sheet).save(path)
+    return {"file": path.name, "cell": [int(w), int(h)], "frames": 3, "places": spots}
+
+
+PLACES = [(x, y - tall, 1.0) for x, y, tall in CANDLES] + [(*LAMP, 0.85)]
+
+# ---------------------------------------------------------------- the whole picture
+
+
+def paint():
+    s = Scene()
+    draw_wall(s)
+    draw_floor(s)
+    for who in (elf_water, elf_seated, dwarf_laughing, dwarf_lamplighter, human_bread, human_post, brimmer_girl):
+        who(s)
+    s.who = 0
+    legs(s)
+    board(s, *ENDS, FAR_EDGE, NEAR_EDGE, 10, 620)
+    goods(s)
+    for i, (x, y, tall) in enumerate(CANDLES):
+        s.who = 0
+        candle(s, x, y, tall, 630 + i)
+    for who in (elf_cup, dwarf_fist, dwarf_lamp, human_bread_arm, human_post_arms, brimmer_girl_arms):
+        who(s)
+    bench(s)
+    for who in (elf_back, dwarf_back, human_back, brimmer_back, brimmer_dish):
+        who(s)
+    return s
+
+
+def legs(s):
+    s.lift, s.ground = 0, 330
+    for x in (62, 520):
+        timber(s, [(x, 256), (x + 15, 256), (x + 13, 332), (x + 2, 332)], 610 + x, 90, 2)
+    timber(s, [(74, 296), (522, 296), (522, 306), (74, 306)], 611, 80, 1, "x")
+
+
+GROUPS = {"elves": ELF, "dwarves": DWARF, "humans": HUMAN, "brimmers": BRIMMER}
+
+
+def main():
+    names = ["four-shares.png", "four-shares-candles.png", "four-shares.json"] + [f"four-shares-{g}.png" for g in GROUPS]
+    draft = "--draft" in sys.argv
+    if not draft and any((OUT / f).exists() for f in names) and "--force" not in sys.argv:
+        sys.exit("The pictures exist and may have hand work in them. Use --force to paint over them.")
+    s = paint()
+    bare = shade(s)
+    pic = flames(bare, 0, PLACES)
+    if draft:
+        Image.fromarray(pic).save(sys.argv[sys.argv.index("--draft") + 1])
+        return
+    Image.fromarray(pic).save(OUT / "four-shares.png")
+    info = {"picture": "four-shares.png", "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is. Lay a group's picture on first, then the flames."}
+    info["groups"] = {}
+    for g, k in GROUPS.items():
+        lit = shade(s, 1.3, k)
+        m = s.own == k
+        flat = np.dstack([lit, np.where(m, 255, 0).astype(np.uint8)])
+        flat[~m] = 0
+        Image.fromarray(flat).save(OUT / f"four-shares-{g}.png")
+        ys, xs = np.nonzero(m)
+        info["groups"][g] = {"file": f"four-shares-{g}.png", "x": 0, "y": 0, "box": [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1]}
+    info["candles"] = flame_strip(bare, PLACES, OUT / "four-shares-candles.png")
+    (OUT / "four-shares.json").write_text(json.dumps(info, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()
