@@ -1,16 +1,21 @@
-"""Rough sketches for every shot of The Twelfth Lamp (note 151): placeholders, not final art.
+"""Draws every shot of The Twelfth Lamp (note 151). Painted so far: the doorstep, the road lamp and the
+wide land (art/film/). Everything else is still a rough sketch.
 
 Each shot is a function of (canvas, t, s): t runs 0 to 1 over the shot, s is seconds into it.
 """
 
+import json
 import math
 import random
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 640, 360
+ART = Path(__file__).resolve().parents[2] / "art" / "film"
+LAND = json.loads((ART / "land.json").read_text())
 WARM = (255, 178, 84)
 FONT = "/usr/share/fonts/truetype/ebgaramond/EBGaramond12-Regular.ttf"
 SKIN = [(236, 190, 150), (196, 140, 100), (140, 92, 64), (224, 172, 130), (108, 70, 50)]
@@ -32,6 +37,25 @@ def halo(r):
     y, x = np.mgrid[-r : r + 1, -r : r + 1]
     k = np.clip(1 - np.hypot(x, y) / r, 0, 1) ** 2
     return (np.round(k * 10) / 10)[..., None]
+
+
+@lru_cache(32)
+def picture(name):
+    return Image.open(ART / f"{name}.png").convert("RGBA")
+
+
+@lru_cache(64)
+def cell(name, i, w, h):
+    return picture(name).crop((i * w, 0, i * w + w, h))
+
+
+def see_through(im, k):
+    """The picture with its alpha at k, 0 to 1."""
+    if k >= 0.995:
+        return im
+    out = im.copy()
+    out.putalpha(im.getchannel("A").point(lambda a: int(a * k)))
+    return out
 
 
 class Canvas:
@@ -75,6 +99,11 @@ class Canvas:
         h = halo(r)[y0 - y + r : y1 - y + r, x0 - x + r : x1 - x + r]
         part = np.clip(part + h * k * 0.75 * np.array(c), 0, 255)
         self.im.paste(Image.fromarray(part.astype(np.uint8)), (x0, y0))
+
+    def lay(self, im, x=0, y=0, k=1.0):
+        if k > 0:
+            im = see_through(im, k)
+            self.im.paste(im, (int(x), int(y)), im)
 
     def fade(self, k, c=(0, 0, 0)):
         if k > 0:
@@ -217,78 +246,30 @@ def room(c, wall=(92, 70, 54), floor=(74, 54, 42), line=250):
 
 # House 1, Highsill, is in the far east (right); house 12, the valley, in the west (left). The other ten lie
 # spread over the land between them, on roads that branch and meet (owner, 2026-12-28): never in a row.
-ROAD = [(588, 200), (520, 262), (566, 330), (430, 322), (462, 212), (384, 166), (312, 208), (346, 270), (244, 324),
-        (206, 164), (156, 238), (48, 282)]
-WAYS = [(0, 1), (0, 4), (1, 2), (1, 3), (3, 7), (4, 5), (4, 7), (5, 6), (6, 7), (6, 9), (6, 10), (7, 8), (8, 10), (10, 11)]
-RIVER = [(128, 146), (112, 190), (88, 224), (104, 262), (92, 300), (116, 360)]
+# art/film/land.json holds where everything stands.
 
 
-def way(a, b):
-    """The winding road between houses a and b."""
-    (x0, y0), (x1, y1) = ROAD[a], ROAD[b]
-    far = math.hypot(x1 - x0, y1 - y0)
-    bend = (1 if (a + b) % 2 else -1) * far * 0.09
-    pts = []
-    for n in range(17):
-        k = n / 16
-        off = bend * math.sin(k * math.pi) + far * 0.035 * math.sin(k * 3 * math.pi)
-        pts.append((x0 + (x1 - x0) * k - (y1 - y0) / far * off, y0 + (y1 - y0) * k + (x1 - x0) / far * off))
-    return pts
-
-
-def road(c, burn, s, white=0.0, city=0.0):
-    snowy = (150, 164, 188)
-    c.sky((16, 20, 44), (52, 54, 86), 130)
-    stars(c, low=90)
-    c.hill(106, 14, 60, 1.0, mix((38, 42, 66), snowy, white * 0.5))
-    c.hill(128, 8, 90, 2.4, mix((34, 46, 58), snowy, white * 0.6))
-    c.rect(0, 142, W, H, mix((32, 50, 48), snowy, white * 0.7))
-    c.line(RIVER, mix((46, 66, 98), (170, 184, 210), white * 0.6), 7)
-    ways = [way(a, b) for a, b in WAYS]
-    busy = [q for pts in ways for q in pts[::2]] + RIVER
-    r = random.Random(5)
-    for _ in range(130):
-        x, y = r.randrange(W), r.randrange(150, 356)
-        if min(math.hypot(x - a, y - b) for a, b in busy) > 17:
-            z = 6 + (y - 140) / 24
-            c.poly([(x - z * 0.5, y), (x, y - z * 1.6), (x + z * 0.5, y)], mix((24, 40, 40), snowy, white * 0.3))
-    for pts in ways:
-        c.line(pts, mix((92, 82, 74), (176, 186, 204), white), 3)
+def road(c, burn, s, white=0.0, city=None):
+    """The painted land. burn: how strong each lamp is; city: None or an overlay's name."""
+    c.lay(picture("land"))
+    c.lay(picture("land-snow"), k=white)
     if city:
-        x, y = ROAD[0]
-        for dx, w, h in ((-30, 16, 26), (-12, 20, 44), (10, 18, 34), (26, 12, 22)):
-            c.rect(x + dx, y - h - 10, w, h + 10, (78, 78, 98))
-            if city > 0.5:
-                c.rect(x + dx + 5, y - h, 3, 4, (255, 204, 116))
-    for i in sorted(range(12), key=lambda n: ROAD[n][1]):
-        (x, y), k = ROAD[i], burn[i]
-        z = 8 + (y - 160) / 32
-        house(c, x, y, z, k, white=white)
-        c.rect(x + z + 4, y - 12, 2, 12, (50, 42, 40))
-        if k > 0:
-            c.rect(x + z + 3, y - 16, 4, 5, mix((60, 60, 70), (255, 226, 150), k))
-            c.glow(x + z + 5, y - 13, 32 + z + 2 * math.sin(s * 6 + i), k)
+        c.lay(picture(city))
+    for i, house_ in enumerate(LAND["houses"]):
+        x, y = house_["lamp"]
+        light = picture("land-light-city") if city and i == 0 else cell("land-lights", i, 96, 96)
+        c.lay(light, x - 48, y - 48, burn[i] * (0.95 + 0.05 * math.sin(s * 6 + i * 2)))
 
 
 # ---------------------------------------------------------------- part 1
 
 
 def doorsill(c, t, s, burn=None):
-    k = step(s, 1.6, 2.6) if burn is None else burn
-    c.sky((12, 16, 38), (34, 38, 70), 250)
-    stars(c)
-    c.hill(262, 14, 110, 0.6, (22, 30, 42))
-    c.rect(330, 60, 310, 300, (70, 60, 56))
-    c.poly([(300, 70), (330, 0), (640, 0), (640, 70)], (46, 38, 42))
-    c.rect(420, 110, 110, 200, (50, 36, 30))
-    c.rect(408, 300, 140, 12, (104, 92, 82))
-    c.rect(0, 312, W, 48, (26, 32, 38))
-    lantern(c, 392, 312, k, s, 2.0, 210)
-    if burn is None:
-        reach = step(s, 0.2, 1.4) - step(s, 3.0, 4.4)
-        x = 500 - 98 * reach
-        c.line([(560, 190), (x + 6, 248)], (134, 74, 60), 20)
-        c.oval(x, 246, 10, 8, SKIN[0])
+    k = step(s, 1.4, 2.4) if burn is None else burn
+    c.lay(picture("doorsill"))
+    c.lay(picture("doorsill-lit"), k=k * (0.95 + 0.05 * math.sin(s * 9)))
+    c.lay(cell("road-lamp", 0, 48, 80), 368, 233)
+    c.lay(cell("road-lamp", 1 + (0, 1, 2, 1, 0, 2)[int(s * 6) % 6], 48, 80), 368, 233, min(1, k * 1.4))
 
 
 def kitchen(c, t, s):
@@ -363,7 +344,7 @@ def first_out(c, t, s):
         doorsill(c, t, s, k * (0.85 + 0.15 * math.sin(s * 17)))
         for i in range(5):
             if s > 2.2:
-                c.oval(392 + 5 * math.sin(s * 2 + i), 270 - (s - 2.2) * 30 - i * 7, 4, 4, (74, 78, 98))
+                c.rect(int(391 + 4 * math.sin(s * 2 + i)), int(238 - (s - 2.2) * 18 - i * 6), 2, 2, (74, 78, 108))
         return
     c.sky((24, 28, 50), (48, 52, 76))
     person(c, 320, 420, 380, (92, 82, 74), "dwarf", hair=(120, 70, 44))
@@ -374,7 +355,7 @@ def first_out(c, t, s):
 
 def lamps_fail(c, t, s):
     burn = [1 - step(t, 0.08 + i * 0.07, 0.13 + i * 0.07) for i in range(11)] + [1]
-    road(c, burn, s, white=0.5 * t)
+    road(c, burn, s, white=step(t, 0.1, 0.9))
 
 
 def empty_road(c, t, s):
@@ -474,14 +455,14 @@ def forgotten(c, t, s):
     def on_map(pts):
         return [(x * 0.78 + 72, y * 0.92 - 28) for x, y in pts]
 
-    for a, b in WAYS:
-        c.line(on_map(way(a, b)), ink, 2)
-    for i, (x, y) in enumerate(on_map(ROAD)):
+    for way in LAND["roads"]:
+        c.line(on_map(way["points"]), ink, 2)
+    for i, (x, y) in enumerate(on_map([(q["x"], q["y"]) for q in LAND["houses"]])):
         shade = soft if i == 11 else ink
         c.poly([(x - 6, y), (x - 6, y - 7), (x, y - 13), (x + 6, y - 7), (x + 6, y)], shade)
     for x, y in ((286, 78), (314, 68), (342, 80), (452, 84), (480, 72), (508, 86)):
         c.line([(x - 14, y + 16), (x, y - 8), (x + 14, y + 16)], mix((92, 62, 44), paper, last * 0.7), 2)
-    c.line(on_map(RIVER), soft, 4)
+    c.line(on_map([(150, 134), (118, 168), (92, 215), (100, 262), (106, 300), (118, 360)]), soft, 4)
 
 
 # ---------------------------------------------------------------- part 3
@@ -741,7 +722,7 @@ def lamps_return(c, t, s):
     burn = [0.0] * 11 + [1.0]
     for n, i in enumerate(ORDER):
         burn[i] = step(t, 0.08 + n * 0.08, 0.13 + n * 0.08)
-    road(c, burn, s, white=0.4 * (1 - t), city=0.4)
+    road(c, burn, s, city="land-city")
 
 
 def last_lamp(c, t, s, lit=None):
@@ -811,10 +792,10 @@ def gates(c, t, s):
 
 def road_lit(c, t, s):
     big = Canvas()
-    road(big, [1.0] * 12, s, city=1.0)
+    road(big, [1.0] * 12, s, city="land-city-lit")
     z = 3.2 - 2.2 * step(t, 0.05, 0.75)
     w, h = W / z, H / z
-    x, y = min(W - w, max(0, ROAD[0][0] - w / 2)), min(H - h, max(0, ROAD[0][1] - h / 2 - 10))
+    x, y = min(W - w, max(0, LAND["gate"][0] - w / 2)), min(H - h, max(0, LAND["gate"][1] - h / 2 - 16))
     c.im.paste(big.im.resize((W, H), Image.NEAREST, (x, y, x + w, y + h)))
 
 
