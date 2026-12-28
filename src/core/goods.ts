@@ -534,9 +534,7 @@ function cropProspect(g: GameState, c: CropDef, n: number): Prospect {
   const go = {
     todo,
     sow: true as const,
-    ...(bare
-      ? { place: "hearthwell", shop: "store" }
-      : { place: "farm" }),
+    ...(bare ? { place: "hearthwell", shop: "store" } : { place: "farm" }),
   };
   if (open && greenhouseRepaired(g)) return { state: "now", ...go };
   const { from, until } = inSeason(day, c.seasons);
