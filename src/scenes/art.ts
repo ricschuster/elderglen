@@ -646,9 +646,17 @@ export function paintLook(
   scene: Phaser.Scene,
   playerKey: string,
   look: PlayerLook,
+  hatted = false,
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
-  paintPlayerBody(scene, playerKey, body, personLookOf(look), look.hairStyle);
+  paintPlayerBody(
+    scene,
+    playerKey,
+    body,
+    personLookOf(look),
+    look.hairStyle,
+    hatted,
+  );
 }
 
 /** Paint the player of a running game, worn clothes included. Cheap when nothing changed. */
@@ -656,7 +664,12 @@ export function paintPlayer(
   scene: Phaser.Scene,
   state: { look: PlayerLook; wardrobe: Wardrobe },
 ): void {
-  paintLook(scene, PLAYER_KEY, dressedLook(state.look, state.wardrobe));
+  paintLook(
+    scene,
+    PLAYER_KEY,
+    dressedLook(state.look, state.wardrobe),
+    state.wardrobe.worn !== undefined,
+  );
 }
 
 /**

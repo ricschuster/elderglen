@@ -22,7 +22,7 @@ import { buildRuleLabel, buildRuleOf, nextBuildRule } from "../core/buildrule";
 import { escTaken, takeEsc } from "./escape";
 import { frame } from "./panel";
 import { addPortrait } from "./portrait";
-import { PLAYER_KEY } from "./placeholder-textures";
+import { PLAYER_BARE_KEY } from "./art-body";
 import { tintForSlot } from "./remoteplayers";
 import { STATE_KEY } from "./state";
 import { Tooltip } from "./tooltip";
@@ -348,7 +348,7 @@ export class SocialScene extends Phaser.Scene {
   ): void {
     add(inset(this, LIST_X, y + 2, LIST_W - 10, ROW_H - 6));
     const fig = this.add
-      .image(LIST_X + 28, y + ROW_H - 8, PLAYER_KEY)
+      .image(LIST_X + 28, y + ROW_H - 8, PLAYER_BARE_KEY, "down-0")
       .setOrigin(0.5, 1)
       .setTint(tintForSlot(r.slot));
     fig.setScale(Math.min(1, 44 / fig.height));

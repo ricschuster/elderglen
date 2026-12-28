@@ -4,6 +4,7 @@ import {
   lookTones,
   recolourPixels,
   sheetCell,
+  hairUnderHat,
   bodyFrame,
   type BodyId,
   DEFAULT_BODY,
@@ -17,6 +18,8 @@ import { hairSheets, registerSheets, sheetTextureKey } from "./art-sheets";
 
 /** The composited player: 16 frames of 16 by 36, named `<dir>-<frame>`. */
 export const PLAYER_BODY_KEY = "player-body";
+/** The same farmer with the hair as it is without a hat, for pictures that draw no hat (note 150). */
+export const PLAYER_BARE_KEY = "player-bare";
 /**
  * Feet stay where they stood in the old 16 by 32 cell (origin 30 of 32, the middle row of
  * the boots). The 36 row cell has the same drawing 4 rows down, so the same pixel is 34.
@@ -44,7 +47,7 @@ export function playerLook(): BodyColours {
 }
 
 let activeHair = "short";
-/** The hairstyle the player is painted with now (the swing cells follow it). */
+/** The hair the player is painted with now, and whether a hat is on it (the swing cells follow it). */
 export function playerHair(): string {
   return activeHair;
 }
@@ -139,7 +142,7 @@ function layerColour(layer: string, look: BodyColours): string {
  * Composite the layered sheets for one person into a 4 by 4 canvas texture `key` (16 frames
  * of 16 by 36, named `<dir>-<frame>`), recoloured to `look`. When `singleKey` is given the
  * down idle frame is also drawn into that 16 by 36 texture. Cached: redrawn in place only
- * when the look changes.
+ * when the look changes. `hatted`: a hat is drawn over it, so hair above the brim is left out.
  */
 export function paintBody(
   scene: Phaser.Scene,
@@ -148,18 +151,21 @@ export function paintBody(
   look: BodyColours,
   hairStyle: string = DEFAULT_HAIR_STYLE,
   singleKey?: string,
+  hatted = false,
 ): void {
   const textures = scene.textures;
-  wanted.set(key, `${bodyId}/${hairStyle}`);
+  const asked = `${bodyId}/${hairStyle}/${hatted}`;
+  wanted.set(key, asked);
   if (!hairReady(scene, bodyId, hairStyle)) {
+    const style = hairStyle;
     // Short hair for the moment the sheets take, then the same picture again in the style asked for.
     void loadHair(scene, bodyId, hairStyle).then((ok) => {
-      if (ok && wanted.get(key) === `${bodyId}/${hairStyle}`)
-        paintBody(scene, key, bodyId, look, hairStyle, singleKey);
+      if (ok && wanted.get(key) === asked)
+        paintBody(scene, key, bodyId, look, style, singleKey, hatted);
     });
     hairStyle = DEFAULT_HAIR_STYLE;
   }
-  if (key === PLAYER_BODY_KEY) activeHair = hairStyle;
+  if (key === PLAYER_BODY_KEY) activeHair = `${hairStyle}/${hatted}`;
   const sig = JSON.stringify([
     bodyId,
     hairStyle,
@@ -169,6 +175,7 @@ export function paintBody(
     look.pants,
     look.boots,
     look.eyes,
+    hatted,
   ]);
   let cache = drawn.get(textures);
   if (!cache) drawn.set(textures, (cache = new Map()));
@@ -205,6 +212,15 @@ export function paintBody(
       ctx.save();
       ctx.translate(x + (dir === "left" ? BODY_W : 0), y);
       if (dir === "left") ctx.scale(-1, 1);
+      const hatImg = hatted
+        ? cellImage(scene, sheetCell(f, "hat", bodyId).key)
+        : undefined;
+      let hat: Uint8ClampedArray | undefined;
+      if (hatImg) {
+        sc.clearRect(0, 0, BODY_W, BODY_H);
+        sc.drawImage(hatImg, 0, 0);
+        hat = sc.getImageData(0, 0, BODY_W, BODY_H).data;
+      }
       for (const layer of layers) {
         const cell = sheetCell(f, layer, bodyId);
         const img = cellImage(scene, cell.key);
@@ -212,13 +228,16 @@ export function paintBody(
         sc.clearRect(0, 0, BODY_W, BODY_H);
         sc.drawImage(img, 0, 0);
         const m = LAYER_META[layer];
-        if (m) {
+        const under = layer.startsWith("hair-") ? hat : undefined;
+        if (m || under) {
           const data = sc.getImageData(0, 0, BODY_W, BODY_H);
-          recolourPixels(
-            data.data,
-            m.tones,
-            lookTones(layerColour(layer, look), m.ramp),
-          );
+          if (under) hairUnderHat(data.data, under, BODY_W);
+          if (m)
+            recolourPixels(
+              data.data,
+              m.tones,
+              lookTones(layerColour(layer, look), m.ramp),
+            );
           sc.putImageData(data, 0, 0);
         }
         ctx.drawImage(scratch, 0, 0);
@@ -295,17 +314,24 @@ function loadHair(
   return job;
 }
 
-/** Composite the player into `player-body` (and the down idle frame into `player`). */
+/**
+ * Composite the player into `player-body` (and the down idle frame into `player`), and the
+ * bareheaded one into `player-bare`.
+ */
 export function paintPlayerBody(
   scene: Phaser.Scene,
   playerKey: string,
   bodyId: BodyId = DEFAULT_BODY,
   look: BodyColours = PLAYER_LOOK,
   hairStyle: string = DEFAULT_HAIR_STYLE,
+  hatted = false,
 ): void {
   activeBody = bodyId;
   activeLook = look;
-  paintBody(scene, PLAYER_BODY_KEY, bodyId, look, hairStyle, playerKey);
+  const paint = (key: string, single?: string, hat = false) =>
+    paintBody(scene, key, bodyId, look, hairStyle, single, hat);
+  paint(PLAYER_BODY_KEY, playerKey, hatted);
+  paint(PLAYER_BARE_KEY);
 }
 
 /** The bare body's standing picture: the head without its hair, for measuring how tall a people stands. */
