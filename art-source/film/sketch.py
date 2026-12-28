@@ -445,7 +445,7 @@ CROWD = json.loads((ART / "bridge-people.json").read_text())
 
 def someone(c, shot, who, frame, at=None):
     x, y, w, h = who["cell"]
-    c.lay(picture(CROWD[shot]["file"][:-4]).crop((x + frame * (w + 1), y, x + frame * (w + 1) + w, y + h)), *(at or who["paste"]))
+    c.lay(picture(CROWD[shot]["file"][:-4]).crop((x + frame * w, y, x + frame * w + w, y + h)), *(at or who["paste"]))
 
 
 def bank(c, shot, s, skip=()):
@@ -461,7 +461,7 @@ def goodbye(c, t, s):
 
     def walk(c):
         pace = int(s * queen["fps"])
-        x = 178 + pace * queen["step"]
+        x = 215 + pace * queen["step"]
         y = np.interp(x, [q[0] for q in lane], [q[1] for q in lane])
         someone(c, "goodbye", queen, pace % 6, (round(x) - queen["feet"][0], round(y) - queen["feet"][1]))
 

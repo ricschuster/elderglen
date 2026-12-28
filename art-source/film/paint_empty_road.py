@@ -253,6 +253,9 @@ def draw_ground(g):
     v = v + 0.7 * np.exp(-(((g["road"] - half * 1.4) / (0.3 + 0.006 * z)) ** 2))
     v = v - 0.9 * np.clip((YY - 322) / 42, 0, 1)
     v = v - house_shadow(g)
+    # Near us the sunk road is only a step below the snow beside it, never a dark pool.
+    lane = (1 - ease(1.3, 2.3, g["road"])) * (1 - ease(26, 40, z))
+    v = np.where(lane > 0, np.maximum(v + 0.9 * lane, 1.15 * lane + v * (1 - lane)), v)
     v = np.clip(np.floor(v), 0, 4).astype(int)
     v = clean(v, m, 3)
     kit.state["haze"] = 0
@@ -267,11 +270,39 @@ def draw_ground(g):
     hazy[m] = (0.36 * ease(70, 520, z))[m]
 
 
+def draw_ruts(g):
+    """Two old wheel ruts down the middle of the road, broken wherever the snow has filled them."""
+    step = np.gradient(ROAD, axis=0)
+    step /= np.hypot(step[:, 0], step[:, 1])[:, None]
+    for side in (-1, 1):
+        last = None
+        for i, (x, z) in enumerate(ROAD):
+            if z > 156:
+                break
+            off = side * (0.62 + 0.011 * max(0, z - 24))
+            px, pz = x - step[i, 1] * off, z + step[i, 0] * off
+            sx, sy, k = spot(px, pz)
+            here = (sx, sy)
+            ix, iy = int(round(sx)), int(round(sy))
+            seen = 0 <= ix < W and 0 <= iy < H and abs(g["z"][iy, ix] - pz) < 0.14 * pz + 0.5
+            if last and seen and kit.vn(i * 0.5, side * 7, 9, 1, 47) < 0.42 + 0.2 * (z > 60):
+                n = int(max(abs(here[0] - last[0]), abs(here[1] - last[1]))) + 1
+                wide = max(1, round(0.075 * k))
+                for t in np.linspace(0, 1, n + 1):
+                    a, b = last[0] + (here[0] - last[0]) * t, last[1] + (here[1] - last[1]) * t
+                    for j in range(wide):
+                        put(a + j, b, SNOW, 0 if z < 60 else 1)
+                    if z < 30:
+                        put(a - 1, b, SNOW, 3)
+            last = here
+
+
 def house_shadow(g):
     """The house keeps the pale sky off the ground before it and to its right."""
     x, z = g["x"], g["z"]
     s = ease(1.0, 3.0, x + 0.3 * (z - 9) + 0.35 * kit.vn(x, z, 1.1, 0.8, 45)) * ease(7.4, 9.6, z)
-    return 1.25 * s * (z < 14)
+    fade = 1 - ease(10.5, 17, z + 0.5 * x + 2.2 * kit.vn(x, z, 1.7, 1.3, 46))
+    return 1.25 * s * fade
 
 
 def wood_at(cx, cz, n, wide, deep, seed, tall=9.0):
@@ -873,6 +904,7 @@ def paint():
     draw_far()
     g = cast_land()
     draw_ground(g)
+    draw_ruts(g)
     for args in ((70, 520, 40, 60, 40, 91), (-150, 420, 34, 60, 26, 92), (-60, 300, 16, 14, 12, 93), (30, 250, 26, 18, 14, 94), (-176, 290, 12, 7, 8, 95), (45, 160, 15, 9, 8, 96), (-14, 150, 9, 6, 6, 97), (2, 112, 7, 4, 6, 98)):
         wood_at(*args)
     draw_far_house()
