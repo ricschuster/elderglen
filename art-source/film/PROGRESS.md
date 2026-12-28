@@ -10,19 +10,18 @@ that. How to paint: `PAINTING.md`. Story and rules: `docs/design/151_story_film.
 | goodbye, bridge-down, bridge-back | Painted, reviewed, fixed, in the film |
 | road-lit (Highsill, then the land) | Painted, reviewed, fixed, in the film |
 | four-shares, extra-plate | In the film, reviewed. The painter is on the fix round; new strips must be wired in |
-| back-door (with plates), notches | Painted and committed. Not wired into `sketch.py`, not reviewed. Positions in the json files |
-| evenglade, supper | Being painted |
+| back-door (with plates), notches, evenglade, supper | Painted, in the film, not reviewed |
 | arrival, farm-year, hall-mended | Being painted |
 | first-out | Doorstep part done. The dwarf's hands with the cold lamp are still a sketch |
-| forgotten (map) | Sketch |
-| three-shares (3 panels), crossroads | Sketch |
+| forgotten (map), title and credits | Painted, in the film, not reviewed |
+| three-shares (3 panels) | Being painted |
+| crossroads | Sketch |
 | the-war, house-twelve | Sketch |
-| gates, title | Sketch |
+| gates | Sketch |
 
 ## Left for the end
 
-- Bridge scenery, all three lights: straight vertical edge on the right bank at x 571, y 312-345.
-- Wide land: straight edge in the heath below house 3, about x 590, y 346-358.
-- Final cut at 24 frames a second (now 12), full HD, sound effects (knock, plates, stones, fire), music, credits.
+- The straight edges in the bridge bank and the heath were looked at again: ragged enough, not visible at normal size. Left.
+- `cut.py draft` renders at 12 frames a second in about 20 s; `cut.py` is the final cut at 24. Sound plan and credits are in.
 - Fresh viewer test, honest rating, session handoff, pull request with auto-merge.
 - At most three agents at a time. Commit named files only, never `git commit -a`: agents' half done work gets swept in.
