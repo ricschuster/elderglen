@@ -27,7 +27,7 @@ export function reportLines(r: SleepReport): string[] {
   } else if (r.passedOut) {
     const why =
       r.reason === "energy"
-        ? "You ran out of energy and passed out."
+        ? "You kept working with no energy left, and passed out. When the energy bar is empty, eat something or go to bed."
         : "You stayed up too late and passed out.";
     lines.push(why);
     lines.push(

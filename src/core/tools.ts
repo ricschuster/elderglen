@@ -30,7 +30,8 @@ import { areaOf } from "./areas";
 import { chopLog, logCleared } from "./logs";
 import type { FarmMap } from "./map";
 import type { GameState } from "./save";
-import { HARDWOOD, MAKE_ROOM, cropOfSeed } from "./items";
+import { GRASS_STARTER, HARDWOOD, MAKE_ROOM, cropOfSeed } from "./items";
+import { grassFree } from "./sleep";
 import { MIXED_SEED } from "./weeds";
 import { fertilizerById } from "./fertilizer";
 import { treeOfSapling } from "./fruittrees";
@@ -185,7 +186,14 @@ export function useHeld(
     };
   }
   if (held.kind === "tool" && held.tool === "pickaxe")
-    return mine(g, x, y, floor);
+    return mine(
+      g,
+      x,
+      y,
+      floor,
+      rngOf(g),
+      floor === undefined && map.isBoulder(x, y),
+    );
   // The hoe on open mine ground can turn up an old thing (note 69).
   if (
     held.kind === "tool" &&
@@ -243,6 +251,8 @@ export function useHeld(
     return fertilize(g, x, y, held.id);
   if (held.kind === "item" && sprinklerById(held.id))
     return placeSprinkler(g, map, x, y, held.id);
+  if (held.kind === "item" && held.id === GRASS_STARTER)
+    return plantGrass(g, map, x, y);
   if (held.kind === "item" && TREE_SEED_IDS.includes(held.id))
     return plantTree(g, map, x, y, held.id);
   if (held.kind === "item" && treeOfSapling(held.id))
@@ -488,6 +498,30 @@ export function act(g: GameState, map: FarmMap, x: number, y: number): Outcome {
 /** Misses that mean "nothing here" rather than "you could not". */
 const QUIET = new Set(["nothing ripe", "nothing to shake", "nothing here"]);
 
+/** Whether a grass starter fits on this tile: a free one of the farm's own ground. */
+export function mayPlantGrass(
+  g: GameState,
+  map: FarmMap,
+  x: number,
+  y: number,
+): boolean {
+  return (
+    areaOf(g) === undefined &&
+    !map.indoors &&
+    !g.grass.at(x, y) &&
+    grassFree(g, map, x, y)
+  );
+}
+
+/** Plant a grass starter (note 150): one tile of grass, which spreads by itself. The farm only, as in Stardew. */
+function plantGrass(g: GameState, map: FarmMap, x: number, y: number): Outcome {
+  if (g.inventory.count(GRASS_STARTER) < 1) return fail("no seeds");
+  if (!mayPlantGrass(g, map, x, y)) return fail("cannot plant grass here");
+  g.inventory.remove(GRASS_STARTER);
+  g.grass.add(x, y);
+  return { ok: true };
+}
+
 const REASONS: Record<string, string> = {
   exhausted: "You are too tired.",
   "all eaten": "You have eaten every elderfruit there is.",
@@ -510,6 +544,9 @@ const REASONS: Record<string, string> = {
   "not for wood":
     "Nothing to chop here. Your farm and the Forest have trees for wood.",
   "needs a better axe": "That needs a better axe.",
+  "needs a better pickaxe":
+    "This boulder is too hard. You need a Steel pickaxe to break it.",
+  "cannot plant grass here": "Grass needs a free patch of your farm's ground.",
   "a weed is in the way": "Clear the weed first.",
   "no weed": "No weed here.",
   "nothing to cut": "Nothing to cut here.",

@@ -1926,6 +1926,12 @@
     "sellPrice": 240
   },
   {
+    "id": "grass-starter",
+    "name": "Grass starter",
+    "sellPrice": 50,
+    "buyPrice": 100
+  },
+  {
     "id": "gravestone",
     "name": "Gravestone",
     "sellPrice": 0,

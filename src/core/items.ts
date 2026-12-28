@@ -201,6 +201,16 @@ items.set(HARDWOOD, { id: HARDWOOD, name: "Hardwood", sellPrice: 15 });
 items.set("fiber", { id: "fiber", name: "Fiber", sellPrice: 1 });
 /** Clay turns up when soil is tilled (note 23). Stardew's clay sells for 20g. */
 items.set("clay", { id: "clay", name: "Clay", sellPrice: 20 });
+/** Grass starter (note 150, as Stardew): the general store sells it for 100g, and it makes one tile of grass. */
+export const GRASS_STARTER = "grass-starter";
+items.set(GRASS_STARTER, {
+  id: GRASS_STARTER,
+  name: "Grass starter",
+  sellPrice: 50,
+  buyPrice: 100,
+  description:
+    "Use it on a free patch of your farm. The grass spreads, and cut grass becomes hay in a silo.",
+});
 /** Hay feeds animals and cannot be sold back (note 23). */
 items.set("hay", { id: "hay", name: "Hay", sellPrice: 0, keep: true });
 /** Eggs from the coop (note 23). Sell price and energy are from memory, placeholders. */
@@ -563,6 +573,7 @@ const GROUPS: [string, string[]][] = [
       ...FRUIT_TREES.map((t) => saplingId(t.id)),
       TEA_SAPLING,
       "mixed-seed",
+      GRASS_STARTER,
       "tree-seed",
       "maple-seed",
       "pine-cone",

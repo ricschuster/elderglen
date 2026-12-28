@@ -282,10 +282,14 @@ export class Ambient {
   private lit: Phaser.GameObjects.Image[] = [];
   private spill: Phaser.GameObjects.Image[] = [];
   private glowState = -1;
+  /** The smoke thins in and out with the fire: 0 none to 1 all of it. */
+  private smoking = 0;
   /** The scene to make the butterflies and birds in, until they are made. */
   private pending?: Phaser.Scene;
   /** For look scripts: when set, the clock the motion reads, in place of the scene's. */
   frozenAt?: number;
+  /** Whether a fire burns in the farmhouse: no fire, no smoke (note 150). Read once in a while, by `FarmScene`. */
+  fire = false;
 
   /** `adopt` is called with each sprite made (to keep it off the interface camera). */
   constructor(
@@ -380,6 +384,8 @@ export class Ambient {
     const at = cottageDetails.get(scene);
     if (!at || !scene.textures.exists(this.litKey())) return;
     this.smokeAts = at.smokes;
+    // Lit before the farmer came out, it smokes already.
+    this.smoking = this.fire ? 1 : 0;
     for (let i = 0; i < SMOKE.puffs * at.smokes.length; i++) {
       const image = scene.add
         .image(0, 0, this.smokeKey(0))
@@ -413,7 +419,8 @@ export class Ambient {
   /** Move the smoke to `t`: a few puffs, thinned by the hour, leaning with a gust. */
   private stepSmoke(t: number, minutes: number, seed: number): void {
     if (this.smokeAts.length === 0) return;
-    const amount = smokeAmount(minutes);
+    this.smoking += ((this.fire ? 1 : 0) - this.smoking) * 0.02;
+    const amount = smokeAmount(minutes) * this.smoking;
     this.smoke.forEach((image, n) => {
       // Each chimney has its own run of puffs, a little out of step with the others.
       const chimney = Math.floor(n / SMOKE.puffs);

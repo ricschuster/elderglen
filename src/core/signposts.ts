@@ -24,7 +24,7 @@ function edgeSide(
   return e.x <= 0 ? "West" : "East";
 }
 
-/** The words of the signpost on this tile, side by side; undefined where none stands. */
+/** The words of the signpost on this tile, a line for each way; undefined where none stands. */
 export function signpostText(
   map: FarmMap,
   x: number,
@@ -50,5 +50,5 @@ export function signpostText(
     lines.push(
       "Village hall: over the stone bridge by the smithy, then north.",
     );
-  return lines.length > 0 ? lines.join("  ") : "The paint has worn away.";
+  return lines.length > 0 ? lines.join("\n") : "The paint has worn away.";
 }

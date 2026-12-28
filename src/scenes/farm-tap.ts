@@ -7,6 +7,7 @@ import { barnBlocks, coopBlocks } from "../core/animals";
 import { deckGroundY } from "../core/decklift";
 import Phaser from "phaser";
 import { giftable, presentAt } from "../core/townfolk";
+import { headTop } from "./farm-walkers";
 import { SHOPS } from "../core/villagers";
 import { findTool, heldAt } from "../core/toolbar";
 import { learn } from "../core/lessons";
@@ -313,22 +314,33 @@ function saidAll(farm: FarmScene, id: string): boolean {
 
 /** Whether a world point is on a person's own figure, not only on their name. */
 function onFigure(farm: FarmScene, id: string, x: number, y: number): boolean {
-  const body = farm.villagerSprites.get(id)?.box.getBounds();
+  const s = farm.villagerSprites.get(id);
+  const body = s?.box.getBounds();
   // Someone walking has gone on a step by the time the finger is up.
   const give = farm.villagers.find((v) => v.id === id)?.ahead ? 14 : 8;
   return (
     !!body &&
     Math.abs(x - body.centerX) <= give &&
-    y >= body.top &&
+    y >= body.bottom - headTop(s!.box) - HEAD_ROOM &&
     y <= body.bottom + 4
   );
 }
 
-/** The person whose figure or name tag is under a world point, the one drawn in front first. */
+/** How far over a head, in pixels, a tap still means the person. */
+const HEAD_ROOM = 3;
+
+/**
+ * The person whose figure is under a world point. Of two within reach the one nearer the pointer, side to side; where
+ * that is near enough even, the one the prompt names, and then the one drawn in front (note 150: Tilda was named, and
+ * the click went to Fitch beside her).
+ */
 function personAtPoint(farm: FarmScene, x: number, y: number) {
-  // Of two people within reach of the finger the nearer one, in half tiles.
   const far = (v: { id: string }) =>
-    Math.floor(Math.abs(x - (farm.villagerSprites.get(v.id)?.box.x ?? x)) / 8);
+    Math.floor(Math.abs(x - (farm.villagerSprites.get(v.id)?.box.x ?? x)) / 6);
+  const prompt = farm.actionPrompt();
+  const named = prompt?.person
+    ? presentAt(farm.villagers, prompt.tile.x, prompt.tile.y)?.id
+    : undefined;
   return farm.villagers
     .filter((v) => {
       const s = farm.villagerSprites.get(v.id);
@@ -336,16 +348,20 @@ function personAtPoint(farm: FarmScene, x: number, y: number) {
       const body = s.box.getBounds();
       // The cell is wider than the figure in it. Someone walking has gone on a step by the time the finger is up.
       const give = v.ahead ? 20 : 8;
-      const onBody =
-        Math.abs(x - body.centerX) <= give &&
-        y >= body.top - (v.ahead ? 6 : 0) &&
-        y <= body.bottom + (v.ahead ? 12 : 0);
+      // The cell is taller than most people too: the air over a head belongs to whoever stands behind.
+      const top = body.bottom - headTop(s.box) - HEAD_ROOM;
       return (
-        onBody ||
-        (s.tag.visible && s.tag.alpha > 0.2 && s.tag.getBounds().contains(x, y))
+        Math.abs(x - body.centerX) <= give &&
+        y >= top - (v.ahead ? 6 : 0) &&
+        y <= body.bottom + (v.ahead ? 12 : 0)
       );
     })
-    .sort((a, b) => far(a) - far(b) || b.y - a.y)[0];
+    .sort(
+      (a, b) =>
+        far(a) - far(b) ||
+        Number(b.id === named) - Number(a.id === named) ||
+        b.y - a.y,
+    )[0];
 }
 
 /** How far from a way out a tap on the trees, the wall or the dark beside it still means leaving. */
@@ -1155,11 +1171,7 @@ export function startRoute(
   const person = personMeant(farm, tap);
   tapPerson = person ? { id: person, again: 0, over: across } : undefined;
   if (person)
-    farm.walkers.hold(
-      person,
-      farm.time.now,
-      Math.min(10000, 2000 + plan.path.length * 300),
-    );
+    farm.walkers.hold(person, Math.min(10000, 2000 + plan.path.length * 300));
   farm.tapPath = plan.path;
   farm.tapAct = plan.act;
   farm.tapActUses = !!plan.use;

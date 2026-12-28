@@ -900,7 +900,10 @@ class Bot {
     const rocksOf = () =>
       floor === undefined ? g.rocks : g.mines.visit(floor, this.day).rocks;
     while (this.shortOf("stone") > 0) {
-      const rocks = [...rocksOf().each()];
+      // Boulders want the Steel pickaxe; the bot leaves them all lie.
+      const rocks = [...rocksOf().each()].filter(
+        (r) => floor !== undefined || !this.walker.map.isBoulder(r.x, r.y),
+      );
       if (rocks.length === 0 || !(g.day.energy.current > 30)) return;
       const costs = this.walker.costsNextTo(rocks);
       const at = costs.indexOf(Math.min(...costs));

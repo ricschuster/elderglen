@@ -487,6 +487,11 @@ export class FarmMap {
     return this.traits.rideable;
   }
 
+  /** Whether the rock on this tile is a boulder. */
+  isBoulder(x: number, y: number): boolean {
+    return this.rocks.some((r) => r.boulder && r.x === x && r.y === y);
+  }
+
   /** Whether this map keeps its own trees, rocks, weeds, twigs and forage (the map property `wild`). */
   get wild(): boolean {
     return this.traits.wild;

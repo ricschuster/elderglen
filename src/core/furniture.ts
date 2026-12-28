@@ -319,6 +319,11 @@ export class Furniture {
       );
   }
 
+  /** Whether a hearth burns in any room of the house. */
+  fireLit(): boolean {
+    return this.list.some((p) => p.lit === true && isHearth(p.id));
+  }
+
   *each(map: string): Generator<PlacedFurniture> {
     for (const p of this.list) if (p.map === map) yield p;
   }

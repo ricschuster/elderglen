@@ -94,7 +94,7 @@ The rules every rewritten line follows. They go before the older voice rules (no
 7. **Useful when it can be.** A tip names the thing, the place and the number.
 8. **Facts stay.** Names, places, days, prices, goods, story clues, who is related to whom. Lane is never called Aldreth before
    the ending. Nothing new is invented about the lore. No modern things (phones, cars), no slang that dates.
-9. No dash longer than a hyphen. "Fall", not "autumn".
+9. No dash longer than a hyphen. "Fall", not "autumn", and the rest in US spelling too (color, gray, Mom, neighbor).
 
 | Before | After |
 | --- | --- |

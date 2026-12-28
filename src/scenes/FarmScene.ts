@@ -755,7 +755,7 @@ export class FarmScene extends Phaser.Scene {
     near?: number;
     /** A counter's or board's tag, not a way out. */
     service: boolean;
-    /** Someone stands where the tag would cover them: it makes way (`placeVillagerTags`). */
+    /** Someone stands where the tag would cover them: it makes way (`clearCounterTags`). */
     yields?: boolean;
   }[] = [];
   /** The pictures of things on the map, redrawn by `drawGround`. */
@@ -906,7 +906,7 @@ export class FarmScene extends Phaser.Scene {
   private eventTile = "";
   villagerStamp = -1;
   /** When the game clock last ticked (scene time), to walk the parade between ticks. */
-  tickAt = 0;
+  tickMs = 0;
   /** The clock minute the animals have walked up to (host and single player only). */
   private animalMark: number | undefined;
   /** The running Seedswap hunt (placeholder markers and countdown). */
@@ -1156,6 +1156,7 @@ export class FarmScene extends Phaser.Scene {
       }
     // The ambient movement and the wind (step 11.7b): only where the ground painter left
     // its sources (a farm map in spring with the glimpse art on).
+    this.ambient.fire = this.state.furniture.fireLit();
     this.ambient.load(this, ambientSourcesOf(this));
     this.touch.setWind(this.ambient.windField());
     this.fireflies.load(
@@ -1581,7 +1582,7 @@ export class FarmScene extends Phaser.Scene {
     ) {
       this.time.delayedCall(400, () => this.showOrdersIntro());
     }
-    this.tickAt = this.time.now;
+    this.tickMs = 0;
     this.time.addEvent({
       delay: TICK_MS / DEV_SPEED,
       loop: true,
@@ -1603,7 +1604,7 @@ export class FarmScene extends Phaser.Scene {
           return;
         // A guest's clock follows the host's day message, so it does not tick (note 53).
         if (this.net instanceof GuestSession) return;
-        this.tickAt = this.time.now;
+        this.tickMs = 0;
         const before = this.state.day.clock.minutes;
         this.state.day.act(0, TICK_MINUTES);
         // Animals walk out and in on the host's clock (note 140). Minutes spent on actions are caught up here too.
@@ -1751,6 +1752,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   update(time: number, delta: number): void {
+    this.tickMs += delta;
     paintPlayer(this, this.state); // worn clothes may change under any screen
     updateLoops(this, time);
     const pace = this.leaving ? "dark" : this.walkMs > 0 ? "moving" : "resting";
@@ -2284,7 +2286,7 @@ export class FarmScene extends Phaser.Scene {
     const who = this.villagerFaced(tile);
     if (!who) return false;
     this.lastTalkedId = who.id;
-    this.walkers.hold(who.id, this.time.now);
+    this.walkers.hold(who.id);
     // In a hedge niche a villager says their one Hollow Eve line (note 82).
     if (festivalOfMap(this.mapId)?.activity === "maze") {
       const line = nicheLine(who.id);
@@ -3433,6 +3435,7 @@ export class FarmScene extends Phaser.Scene {
       ? nightDepth(dateOf(this.state.day.clock.day).season, light)
       : 0;
     this.fireflies.update(now, night);
+    this.ambient.fire = this.state.furniture.fireLit();
     this.ambient.update(now, light, this.pos.x, this.pos.y, night);
   }
 
@@ -5395,7 +5398,12 @@ export class FarmScene extends Phaser.Scene {
     const energy = this.state.day.energy.current;
     const warning = tiredWarning(this.lastEnergy, energy);
     this.lastEnergy = energy;
-    if (warning && !this.state.day.over) this.message = warning;
+    if (warning && !this.state.day.over) {
+      audio.sfx("ui.error");
+      // The last one stops the work: a line at the edge went unseen, and the day ended (note 150).
+      if (energy <= 0) this.tell(warning);
+      else this.message = warning;
+    }
     if (this.state.day.over) this.endDay();
     else if (pendingChoice(this.state.skills)) this.open("profession");
     else this.render();

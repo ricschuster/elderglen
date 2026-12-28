@@ -18,7 +18,7 @@ export const LATE_SLEEP_LOSS = [
 export const HALF_MORNING = 0.5;
 
 /** Energy at which the "getting tired" warnings show, once each as it falls past them. */
-export const TIRED_WARNINGS = [20, 15] as const;
+export const TIRED_WARNINGS = [20, 10] as const;
 
 /** Speed multiplier while exhausted (placeholder). */
 export const EXHAUSTED_SPEED = 0.6;
@@ -35,18 +35,18 @@ export function exhaustedSpeed(energy: number): number {
   return energy <= 0 ? EXHAUSTED_SPEED : 1;
 }
 
-/** The warning line for energy that just fell from `before` to `after`, if it crossed 20, 15 or 0. */
+/** The warning line for energy that just fell from `before` to `after`, if it crossed 20, 10 or 0. */
 export function tiredWarning(
   before: number,
   after: number,
 ): string | undefined {
   if (before > 0 && after <= 0)
-    return "You are exhausted. You move slowly, and may pass out.";
+    return "You are out of energy! You walk slowly now. If you keep working you will pass out. Eat something, or go home to bed.";
   for (const w of [...TIRED_WARNINGS].reverse())
     if (before > w && after <= w)
       return w === TIRED_WARNINGS[0]
-        ? "You are getting tired."
-        : "You are very tired. Better head home.";
+        ? "You are getting tired. Food gives you energy."
+        : "You are very tired. Eat something, or stop working soon.";
   return undefined;
 }
 
