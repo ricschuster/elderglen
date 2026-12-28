@@ -738,6 +738,8 @@ async function tillPlantWater(forgetWater = false) {
 
 // ---------- the night
 async function sleepNight(prev) {
+  // A story page opens by itself (the Greencoat on day 5) and would take the Z.
+  await bot.dismissModals();
   const before = await bot.snap();
   await bot.key("z", 500);
   let s = await bot.snap();
@@ -911,6 +913,7 @@ async function main() {
   for (;;) {
     let s = await bot.snap();
     if (s.day > MAX_DAY) break;
+    await leaveHouse();
     const t = Date.now();
     if (s.day > 2 && s.day !== PROFILE.overdoDay && !chance(PROFILE.play)) {
       log(
@@ -1019,15 +1022,20 @@ async function main() {
   await l.b.close();
 }
 
+// Out by the door at the bottom of the house map: the door passage is 3 rows since house layout 6
+// (note 133 ruling 5); stand above the exit tile (33,40). A night ends in the house.
+async function leaveHouse() {
+  if ((await bot.dbg()).map !== "house") return;
+  await bot.walkTo(33, 39);
+  await walkThrough("down", 0, "farm");
+}
+
 async function visitHouse() {
   log("visiting the house");
   await bot.walkTo(62, 12);
   await walkThrough("up", 0, "house");
   await bot.shot("house-inside");
-  // Out again by the door at the bottom of the house map: the door passage is 3 rows since
-  // house layout 6 (note 133 ruling 5); stand above the exit tile (33,40).
-  await bot.walkTo(33, 39);
-  await walkThrough("down", 0, "farm");
+  await leaveHouse();
   const d = await bot.dbg();
   log("after leaving the house: map", d.map, JSON.stringify(d.tile));
 }
