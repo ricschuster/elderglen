@@ -79,7 +79,8 @@ SHOTS = [
      "Seen from the walls: the gates open. Dwarves, elves, riders, carriers and hats come up the road."),
     ("road-lit", 5, 9.0, 0.0, "",
      "No words. The picture pulls back from the gates over the whole land at night: twelve lamps, Highsill to the valley."),
-    ("title", 5, 7.0, 0.0, "", "The Twelfth Lamp. Credits for music and voice."),
+    ("title", 5, 13.0, 0.0, "",
+     "The doorsill of shot 1 once more, the name in its sky. Credits for music and voice."),
 ]
 
 # (first shot, file in public/audio/music, level). Each runs until the next one starts.

@@ -1,7 +1,8 @@
-"""Cut The Twelfth Lamp together: sketches, voice, music and effects (note 151).
+"""Cut The Twelfth Lamp together: pictures, voice, music and effects (note 151).
 
 python3 art-source/film/cut.py stills    a sheet with three moments of every shot
-python3 art-source/film/cut.py           the film, art-source/build/film/twelfth-lamp-rough.mp4
+python3 art-source/film/cut.py draft     the film at half the frame rate, for checks (twelfth-lamp-draft.mp4)
+python3 art-source/film/cut.py           the film, art-source/build/film/twelfth-lamp.mp4
 
 Four workers at most: this machine freezes under heavy load.
 """
@@ -20,17 +21,43 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "art-source" / "build" / "film"
 AUDIO = ROOT / "public" / "audio"
 VOICE = OUT / "voice" / "bm_george"
-FPS, RATE, WORKERS = 12, 48000, 4
-# (shot, seconds in, file, level)
+RATE, WORKERS = 48000, 4
+DRAFT = "draft" in sys.argv[1:]
+FPS = 12 if DRAFT else 24
+# (shot, seconds in, file, level). The times follow what the picture does in sketch.py.
 EFFECTS = [
-    ("back-door", 0.7, "sfx/craft.tap_1", 0.8),
-    ("back-door", 1.1, "sfx/craft.tap_2", 0.8),
-    ("back-door", 4.2, "sfx/door.open_1", 0.7),
-    ("gates", 0.2, "sfx/door.open_2", 0.7),
-    ("gates", 1.0, "sfx/wedding.bells", 0.35),
+    ("doorsill", 1.4, "sfx/world.place_1", 0.35),
+    ("extra-plate", 2.2, "sfx/world.place_2", 0.4),
+    *(("back-door", at, f"sfx/craft.tap_{1 + i % 2}", 0.7) for i, at in enumerate((0.64, 0.93, 1.21, 1.94, 2.23, 2.51))),
+    ("back-door", 4.2, "sfx/door.open_1", 0.6),
+    ("back-door", 7.0, "sfx/tool.water_1", 0.2),
+    *(("back-door", 6.5 + 0.9 * i, f"sfx/world.place_{1 + i % 3}", 0.25) for i in range(1, 4)),
+    *(("bridge-down", 0.9 + 1.3 * i, f"sfx/mine.rock_{1 + i % 3}", 0.3) for i in range(4)),
+    ("notches", 9.2, "sfx/tool.axe_1", 0.12),
+    ("arrival", 0.4, "sfx/animal.horse_1", 0.25),
+    *(("hall-mended", 0.7 + 0.45 * i, f"sfx/craft.tap_{1 + i % 3}", 0.35) for i in range(6)),
+    *(("bridge-back", 0.6 + 0.8 * i, f"sfx/mine.rock_{1 + i % 3}", 0.3) for i in range(8)),
+    ("bridge-back", 6.7, "sfx/festival.cheer_1", 0.3),
+    *(("evenglade", at, f"sfx/door.close_{1 + i % 2}", 0.3 - 0.05 * i) for i, at in enumerate((2.6, 5.0, 7.2))),
+    ("supper", 1.1, "sfx/world.place_2", 0.35),
+    ("three-shares", 0.6, "sfx/tool.fill", 0.3),
+    ("three-shares", 8.6, "sfx/animal.horse_2", 0.25),
+    ("crossroads", 2.8, "sfx/festival.cheer_1", 0.25),
+    ("gates", 0.2, "sfx/door.open_2", 0.6),
+    ("gates", 1.0, "sfx/wedding.bells", 0.3),
 ]
-AMBIENT = [("first-out", "notches", "ambient/wind", 0.35), ("doorsill", "kitchen", "ambient/crickets", 0.3),
-           ("the-war", "lamps-return", "ambient/wind", 0.3)]
+# (first shot, the shot that ends it, file, level)
+AMBIENT = [
+    ("doorsill", "kitchen", "ambient/crickets", 0.3),
+    ("kitchen", "lamps-west", "ambient/hearth", 0.35),
+    ("four-shares", "first-out", "ambient/hearth", 0.3),
+    ("first-out", "notches", "ambient/wind", 0.35),
+    ("notches", "hall-mended", "ambient/birds", 0.3),
+    ("supper", "three-shares", "ambient/hearth", 0.4),
+    ("three-shares", "crossroads", "ambient/birds", 0.2),
+    ("the-war", "lamps-return", "ambient/wind", 0.3),
+    ("road-lit", "title", "ambient/crickets", 0.2),
+]
 
 
 def load(path):
@@ -58,8 +85,8 @@ def shot_video(job):
     path = OUT / "shots" / f"{name}.mp4"
     pipe = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-         "-i", "-", "-vf", "scale=1920:1080:flags=neighbor", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast",
-         "-crf", "20", "-pix_fmt", "yuv420p", str(path)],
+         "-i", "-", "-vf", "scale=1920:1080:flags=neighbor", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast" if DRAFT else "slow",
+         "-crf", "20" if DRAFT else "15", "-pix_fmt", "yuv420p", str(path)],
         stdin=subprocess.PIPE,
     )
     count = round(length * FPS)
@@ -142,7 +169,7 @@ def film():
     (OUT / "twelfth-lamp.srt").write_text(
         "".join(f"{i}\n{clock(a)} --> {clock(b)}\n{w}\n\n" for i, (a, b, w) in enumerate(lines, 1))
     )
-    target = OUT / "twelfth-lamp-rough.mp4"
+    target = OUT / ("twelfth-lamp-draft.mp4" if DRAFT else "twelfth-lamp.mp4")
     subprocess.run(
         ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(OUT / "list.txt"),
          "-f", "f32le", "-ar", str(RATE), "-ac", "2", "-i", str(OUT / "sound.f32"), "-i", str(OUT / "twelfth-lamp.srt"),

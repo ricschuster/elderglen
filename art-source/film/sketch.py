@@ -867,17 +867,37 @@ def road_lit(c, t, s):
         c.lay(land.im.convert("RGBA"), k=k)
 
 
+CREDITS = (
+    ("Told by", "George, a voice of Kokoro 82M"),
+    ("Music", "Kistol, cynicmusic and Kevin MacLeod (incompetech.com)"),
+    ("", "\"Enchanted Valley\", \"Midnight Tale\" and"),
+    ("", "\"Canon in D for Two Renaissance Harps\""),
+    ("", "by Kevin MacLeod, licensed under CC BY 4.0"),
+    ("Sounds", "from freesound.org, listed in the game's credits"),
+)
+PIXEL = str(ART.parents[1] / "public" / "fonts" / "Jersey10-Regular.ttf")
+
+
 def title(c, t, s):
-    c.rect(0, 0, W, H, (14, 14, 26))
-    lantern(c, 320, 150, 1, s, 2.4, 230)
-    k = step(s, 0.6, 1.8)
-    c.text(320, 206, "The Twelfth Lamp", 40, mix((14, 14, 26), (244, 222, 176), k))
-    k = step(s, 2, 3)
-    dim = mix((14, 14, 26), (172, 160, 146), k)
-    c.text(320, 262, "Music: Kistol, cynicmusic, and Kevin MacLeod (incompetech.com),", 14, dim)
-    c.text(320, 282, "\"Enchanted Valley\", \"Midnight Tale\", \"Canon in D for Two Renaissance Harps\",", 14, dim)
-    c.text(320, 302, "licensed under CC BY 4.0. Voice: Kokoro.", 14, dim)
-    c.text(320, 336, "ROUGH CUT", 13, mix((14, 14, 26), (196, 120, 80), k))
+    """The first picture again, its lamp lit, with the name in its sky; then the credits over the dark."""
+    doorsill(c, t, s, 1.0)
+    out = step(s, 5.4, 6.6)
+    c.lay(picture("title-card"), k=step(s, 0.9, 2.2) * (1 - out))
+    if out > 0:
+        c.fade(0.82 * out, (10, 9, 22))
+        # the lamp itself stays bright over the dimmed picture
+        c.lay(cell("road-lamp", 1 + (0, 1, 2, 1, 0, 2)[int(s * 6) % 6], 48, 80), 368, 233)
+        c.glow(391, 262, 54, 0.35 * out)
+        words = Image.new("RGBA", (W, H))
+        d = ImageDraw.Draw(words)
+        d.fontmode = "1"
+        font = ImageFont.truetype(PIXEL, 20)
+        y = 66
+        for head, line in CREDITS:
+            y += 26 if head else 17
+            d.text((104, y), head, font=font, fill=(226, 172, 92), anchor="rs")
+            d.text((116, y), line, font=font, fill=(226, 214, 192), anchor="ls")
+        c.lay(words, k=step(s, 6.2, 7.2))
 
 
 def draw(name, t, s):
