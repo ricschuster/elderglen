@@ -758,4 +758,4 @@ export function cropOfSeed(id: string): string | undefined {
 }
 
 /** What to do about a full backpack, said wherever goods stay on the ground (note 148, player m22). */
-export const MAKE_ROOM = "Send a stack home from the Pack in the Menu.";
+export const MAKE_ROOM = "Send home, on the Pack page of the Menu, makes room.";
