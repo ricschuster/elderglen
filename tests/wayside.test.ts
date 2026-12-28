@@ -10,7 +10,7 @@ const near = (g: ReturnType<typeof startGame>, id: string) => {
   const map = maps.get(id);
   const gate = map.exits.find((e) => e.id === "hearthwell")!;
   return [...g.forage.each()].filter(
-    (s) => Math.max(Math.abs(s.x - gate.x), Math.abs(s.y - gate.y)) <= 13,
+    (s) => Math.max(Math.abs(s.x - gate.x), Math.abs(s.y - gate.y)) <= 14,
   );
 };
 

@@ -190,6 +190,8 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | N2, brand new, first days by keys | 125 (20), 4 of 5, would play again, knew the goals | Holding the key while walking watered a row only from one exact height | The held can or seeds work the row walked along, or else the row beside it |
 | N3, brand new, first days by touch | 131 (20), 4 of 5, would play again, never lost, knew the goals | The axe did nothing on branches and on trees that only stand there, and said nothing; a finger drawn along ripe parsnips picked one | A tap on a branch cuts it with any tool in hand; the axe says where wood is; a drawn finger picks the ripe crops in its way |
 | N4, brand new, first days by keys | 135 (15), 4 of 5, would play again, never lost, knew the goals | Holding a key along a ripe row picked one plant | Action held, or Use held with the hoe, can or seeds, picks the ripe row walked along |
+| N5, brand new, first days by touch | 129 (13), 4 of 5, would play again, rarely lost, knew the goals | Five days without one wild thing to pick, with the hall asking for four; painted flowers did nothing when tapped | Three wild goods lie by the gate each morning of the first ten days, until the spring shelf is full; a painted flower says that it grows for looks |
+| N6, brand new, first days by keys | 130 (15), 4 of 5, would play again, never lost, knew the goals | The gift goal sent them for a wild flower and only painted ones were near | As N5; the gift goal waits for the first harvest |
 
 - **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
 - **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.

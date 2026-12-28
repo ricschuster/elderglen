@@ -13,7 +13,8 @@ import type { Spot } from "./forage";
 export const WAYSIDE_DAYS = 10;
 /** How near the gate they lie: inside the picture of a player who comes by. */
 const NEAR = 3;
-const FAR = 13;
+const FAR = 14;
+const DEEP = 7;
 const OTHERS = ["leek", "dandelion", "horseradish"] as const;
 
 /** The day's goods: a daffodil for the hall or a friend, and two of the rest in turn. */
@@ -51,8 +52,11 @@ export function layWayside(g: GameState, map: FarmMap): void {
   const spots = map
     .tillableTiles()
     .filter((s) => {
-      const away = Math.max(Math.abs(s.x - gate.x), Math.abs(s.y - gate.y));
-      return away >= NEAR && away <= FAR && isFree(g, map, s);
+      const dx = Math.abs(s.x - gate.x);
+      const dy = Math.abs(s.y - gate.y);
+      return (
+        Math.max(dx, dy) >= NEAR && dx <= FAR && dy <= DEEP && isFree(g, map, s)
+      );
     })
     .sort((a, b) => order(a) - order(b));
   const laid: Spot[] = [];
