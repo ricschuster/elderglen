@@ -12,6 +12,7 @@ import {
   gateLine,
   passAnimalTime,
 } from "../core/animals";
+import { pierRunning } from "../core/marketpier";
 import { DEBUG_TOOLS } from "../core/debugtools";
 import {
   actionWords,
@@ -498,6 +499,7 @@ import { exhaustedSpeed, tiredWarning } from "../core/energyrules";
 import { audio } from "../audio/engine";
 import { setFarmProbe } from "../audio/director";
 import { doorSoundFor, footstepFor } from "../core/audio";
+import { surfaceAt, type Surface } from "../core/surface";
 import type { BedStatus } from "../core/room";
 import { weddingWaiting } from "../core/marriagecard";
 import { proposalFor } from "../core/playermarriage";
@@ -1983,6 +1985,7 @@ export class FarmScene extends Phaser.Scene {
     this.sitting = { seat: { x: seat.x, y: seat.y }, from };
     this.pos = { x: (seat.x + 0.5) * ts, y: (seat.y + 1) * ts - 2 };
     this.facing = seat.facing;
+    audio.sfx("world.place");
   }
 
   /** While sitting any move input stands up: one tile that way if free, else back where they sat down from. */
@@ -2109,12 +2112,42 @@ export class FarmScene extends Phaser.Scene {
     if (this.stride < STEP_PX) return;
     this.stride = 0;
     const t = tileOf(this.pos, PLAYER, this.map.tileSize);
-    audio.sfx(
-      footstepFor(this.mapId, this.floor, {
-        water: this.map.isWater(t.x, t.y),
-        tilled: isFarmMap(this.mapId) && !!this.state.farm.plotAt(t.x, t.y),
-      }),
+    audio.sfx(footstepFor(this.surfaceUnder(t.x, t.y)));
+  }
+
+  /** What the player walks on at a tile (note 150, comment 13). */
+  surfaceUnder(x: number, y: number): Surface {
+    return surfaceAt({
+      mapId: this.mapId,
+      floor: this.floor,
+      season: dateOf(this.state.day.clock.day).season,
+      x,
+      y,
+      map: this.map,
+      tilled: isFarmMap(this.mapId) && !!this.state.farm.plotAt(x, y),
+      covering: this.coveringUnder(x, y),
+      marketPier: pierRunning(
+        this.state.day.clock.day,
+        this.state.day.clock.minutes,
+      ),
+    });
+  }
+
+  /** The flooring the player has laid on this cell, if any. */
+  private coveringUnder(x: number, y: number): string | undefined {
+    const laid = DECOR_ROOMS.filter(
+      (r) => this.state.decor.get(decorKey(this.mapId, r.id)).floor,
     );
+    if (!laid.length) return undefined;
+    const json = mapFiles[baseMapId(this.mapId)];
+    if (!json) return undefined;
+    const holds = new Set(houseHoldsHere(this.state, this.mapId));
+    const room = laid.find((r) =>
+      roomTiles(json, this.tier, r, holds).floor.some(
+        (c) => c.x === x && c.y === y,
+      ),
+    );
+    return room && this.state.decor.get(decorKey(this.mapId, room.id)).floor;
   }
 
   /** True where stepping on the tile leads off this map: the ladder down, or a way out that is walked through. */
@@ -3827,6 +3860,7 @@ export class FarmScene extends Phaser.Scene {
       here,
       this.aimTile(),
     );
+    audio.sfx("animal.horse");
     this.message = spot
       ? `${horseName(this.state)} waits here.`
       : `${horseName(this.state)} trots back to the stable.`;
@@ -5316,6 +5350,7 @@ export class FarmScene extends Phaser.Scene {
     const r = takeTreasure(this.state);
     if (r.ok) {
       const name = itemById(r.id)?.name ?? r.id;
+      audio.sfx("chest.open");
       this.message = `A chest under the ledge. Inside: ${r.count} ${name}.`;
       this.saveResume();
     } else if (r.reason === "taken")

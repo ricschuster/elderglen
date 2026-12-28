@@ -475,11 +475,18 @@ export class FarmMap {
     private readonly wallRow: boolean[] = [],
     /** Fixed scenery pictures (the object class `scenery`, note 147): look only. */
     readonly scenery: readonly SceneryMark[] = [],
+    /** The ground layer's tile ids by cell index, for the footsteps (`core/surface.ts`). */
+    private readonly ground: readonly number[] = [],
   ) {}
 
   /** True for a back wall tile, where a wall piece may hang. */
   isBackWall(x: number, y: number): boolean {
     return this.inside(x, y) && this.wallRow[y * this.width + x] === true;
+  }
+
+  /** The ground layer's tile id at a cell; 0 off the map or where nothing is built. */
+  groundAt(x: number, y: number): number {
+    return this.inside(x, y) ? (this.ground[y * this.width + x] ?? 0) : 0;
   }
 
   /** Whether the horse can be ridden on this map (the map property `rideable`). */
@@ -785,6 +792,7 @@ export class FarmMap {
       gates,
       wallRow,
       layers.flatMap((l) => layerScenery(l, at, size)),
+      ground,
     );
   }
 
@@ -831,6 +839,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 
@@ -872,6 +881,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 
@@ -909,6 +919,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 
@@ -956,6 +967,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 
@@ -1010,6 +1022,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 

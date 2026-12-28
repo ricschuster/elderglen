@@ -1,3 +1,4 @@
+import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { mapFiles, maps } from "../content/maps";
 import {
@@ -221,6 +222,7 @@ export class PlacementScene extends Phaser.Scene {
     // The host judges every order and move (note 108 group 5); a guest's answer comes later.
     const send = (intent: Intent, done: string): void => {
       const why = dispatch(this.state, intent);
+      audio.sfx(why && why !== "sent" ? "ui.error" : "world.place");
       this.finish(why === "sent" ? "Sent to the host." : (why ?? done));
     };
     if (b === "cabin")

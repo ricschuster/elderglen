@@ -114,7 +114,7 @@ The rules every rewritten line follows. They go before the older voice rules (no
 | 7, 9, 21, 22, 23 | Built and unit tested, not yet looked at in the game |
 | 8 | Done: villager talk, letters, orders, Hollow Eve, children, pet arrival, heart events of aldreth to cordelia. Left: the list below |
 | 12 | Being built (`swingpose`, `toolswing`) |
-| 13 | Left. `footstepFor` in `src/core/audio.ts` picks one surface for a whole map |
+| 13 | Built and unit tested: steps follow the tile (`src/core/surface.ts`; snow uses the sand recording), fertilizer, sitting, getting off the horse, placing a building and the ledge chest have sounds. Not yet heard by the owner |
 | 14 | Built: bar shakes, words at 20, 10 and 0, a box at 0. Not yet looked at in the game |
 | 16 | Built: starter in the store for 100g, name tips for grass and weeds. Left: grass art that differs clearly, an icon for `grass-starter` |
 | 17 | Built and tested: Steel pickaxe, 10 stone |
