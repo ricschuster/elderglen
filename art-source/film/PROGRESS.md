@@ -12,12 +12,11 @@ that. How to paint: `PAINTING.md`. Story and rules: `docs/design/151_story_film.
 | four-shares, extra-plate | Painted, reviewed, fixed, in the film; the fixes not reviewed again |
 | back-door (with plates), notches, evenglade, supper | Painted, in the film, not reviewed |
 | arrival, farm-year, hall-mended | Painted, in the film, not reviewed |
-| first-out | Doorstep part done. The dwarf's hands with the cold lamp are still a sketch |
+| first-out | Doorstep part done. The hands with the cold lamp are being painted |
 | forgotten (map), title and credits | Painted, in the film, not reviewed |
-| three-shares (3 panels) | Being painted |
-| crossroads | Sketch |
-| the-war, house-twelve | Sketch |
-| gates | Sketch |
+| three-shares (3 panels) | Painted, in the film, not reviewed |
+| crossroads, gates | Being painted |
+| the-war, house-twelve | Being painted |
 
 ## Left for the end
 

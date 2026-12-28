@@ -706,39 +706,57 @@ def supper(c, t, s):
     part_of(c, "supper-people", 2 * dish + int(1.9 < s < 3.4), 2, *k["cell"], cup["x"], cup["y"])
 
 
+WELL, LAMPS, HORSE = (json.loads((ART / f"three-shares-{n}.json").read_text()) for n in ("well", "lamps", "horse"))
+PANELS = (3.55, 7.6)  # seconds in, when the lamp crew and then the horse take over
+
+
+def well(c, s):
+    c.lay(picture("three-shares-well"))
+    for name in ("haul", "scrub", "water", "drops"):
+        k = WELL[name]
+        n = int((s - k.get("start", 0)) * k["fps"])
+        if n >= 0:
+            n = min(n, k["cells"] - 1) if name == "haul" else n % k["cells"]
+            c.lay(cell(f"three-shares-well-{name}", n, *k["cell"]), k["x"], k["y"])
+
+
+def lamp_crew(c, s):
+    c.lay(picture("three-shares-lamps"))
+    k = LAMPS["light"]
+    burn = [step(s, at, at + k["fade"]) for at in k["starts"]]
+    for i, on in enumerate(burn):
+        c.lay(cell("three-shares-lamps-light", i, W, H), k=on)
+    lit = sum(on > 0.5 for on in burn)
+    k = LAMPS["hands"]
+    for i, who in enumerate(k["places"]):
+        order = k["order"][i]
+        part_of(c, "three-shares-lamps-hands", lit * 3 + order[int(s * k["fps"][i]) % len(order)], i, *k["cell"], who["x"], who["y"])
+    k = LAMPS["flame"]
+    for i, place in enumerate(k["places"]):
+        c.lay(cell("three-shares-lamps-flame", k["order"][(int(s * k["fps"]) + i * 2) % 6], *k["cell"]), place["x"], place["y"], burn[i])
+
+
+def saddled(c, s):
+    c.lay(picture("three-shares-horse"))
+    k = HORSE["fire"]
+    c.lay(cell("three-shares-horse-fire", k["order"][int(s * k["fps"]) % 4], *k["cell"]), k["x"], k["y"])
+    k = HORSE["walk"]
+    pace = int(s * 8)
+    c.lay(cell("three-shares-horse-walk", pace % k["cells"], *k["cell"]), -96 + pace * k["step"], k["y"])
+    k = HORSE["grass"]
+    c.lay(cell("three-shares-horse-grass", int(s * k["fps"]) % 4, *k["cell"]), k["x"], k["y"])
+
+
 def three_shares(c, t, s):
-    if t < 0.28:
-        c.sky((120, 160, 160), (214, 220, 190), 200)
-        c.rect(0, 200, W, H, (104, 138, 92))
-        c.rect(260, 240, 120, 66, (150, 146, 140))
-        c.oval(320, 240, 60, 16, mix((70, 64, 58), (110, 180, 210), step(t, 0.05, 0.22)))
-        folk(c, 0, 210, 330, 170, arm=(272, 236 + 5 * math.sin(s * 4)))
-        folk(c, 4, 430, 330, 170, arm=(368, 238))
-    elif t < 0.58:
-        room(c, (72, 70, 82), (58, 54, 62), 280)
-        for i in range(4):
-            on = step(t, 0.36 + i * 0.05, 0.40 + i * 0.05)
-            lantern(c, 130 + i * 130, 160, on, s, 1.5, 90)
-        for i in range(4):
-            folk(c, 1 + 6 * (i % 2), 90 + i * 140, 340, 200, sway=2 * math.sin(s * 3 + i), arm=(120 + i * 135, 206))
+    first, second = PANELS
+    if s < first:
+        well(c, s)
+    elif s < second:
+        lamp_crew(c, s - first)
     else:
-        c.sky((40, 48, 92), (228, 158, 110), 240)
-        c.hill(236, 5, 150, 1, (150, 132, 84))
-        for x in (110, 210, 560):
-            c.rect(x - 38, 226, 76, 34, (206, 192, 166))
-            c.poly([(x - 44, 228), (x, 194), (x + 44, 228)], (180, 160, 132))
-        for x in (300, 350, 480):
-            c.oval(x, 244, 18, 11, (76, 56, 48))
-            c.oval(x + 17, 248, 8, 8, (54, 42, 40))
-        x = 330 + 60 * step(t, 0.65, 1)
-        horse = (128, 84, 56)
-        c.oval(x, 278, 50, 21, horse)
-        for dx in (-38, -26, 24, 36):
-            c.rect(x + dx, 288, 8, 48, mix(horse, (0, 0, 0), 0.2))
-        c.poly([(x + 32, 272), (x + 60, 222), (x + 86, 236), (x + 80, 246), (x + 64, 246), (x + 48, 288)], horse)
-        c.rect(x - 18, 254, 34, 10, (170, 60, 52))
-        c.line([(x + 78, 244), (x + 112, 268)], (60, 40, 34), 2)
-        person(c, x + 128, 340, 140, (60, 88, 112), skin=1, hair=(30, 24, 26), arm=(x + 110, 268))
+        saddled(c, s - second)
+    for cut in PANELS:
+        c.fade(1 - min(1, abs(s - cut) / 0.25))
 
 
 def crossroads(c, t, s):

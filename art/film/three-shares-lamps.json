@@ -1,0 +1,137 @@
+{
+  "picture": "three-shares-lamps.png",
+  "note": "The picture has every lamp out. Order: light, then hands, then flame. Paste each cell at its x and y; clear pixels leave what is under them. Cells abut: cell n starts at n * cell width.",
+  "light": {
+    "file": "three-shares-lamps-light.png",
+    "cell": [
+      640,
+      360
+    ],
+    "x": 0,
+    "y": 0,
+    "cells": 4,
+    "starts": [
+      0.5,
+      1.2,
+      1.8,
+      2.3
+    ],
+    "fade": 0.25,
+    "lamps": [
+      {
+        "lamp": 1,
+        "at": [
+          148,
+          247
+        ]
+      },
+      {
+        "lamp": 2,
+        "at": [
+          346,
+          252
+        ]
+      },
+      {
+        "lamp": 3,
+        "at": [
+          408,
+          113
+        ]
+      },
+      {
+        "lamp": 4,
+        "at": [
+          52,
+          172
+        ]
+      }
+    ],
+    "note": "Cell n is the whole picture with lamps 1 to n+1 burning. Fade each cell in over the one before it (0.25 s from its start); when it is full the one below no longer matters. Together the fades are the hall coming alight lamp by lamp."
+  },
+  "hands": {
+    "file": "three-shares-lamps-hands.png",
+    "cell": [
+      138,
+      152
+    ],
+    "frames": 3,
+    "states": 5,
+    "places": [
+      {
+        "row": 0,
+        "who": "the old dwarf and his rag",
+        "x": 191,
+        "y": 133
+      },
+      {
+        "row": 1,
+        "who": "the young dwarf and the sheet",
+        "x": 441,
+        "y": 120
+      }
+    ],
+    "fps": [
+      4,
+      2.5
+    ],
+    "order": [
+      [
+        0,
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        1,
+        2,
+        2,
+        2,
+        1
+      ]
+    ],
+    "note": "Column = lamps burning (0 to 4) * 3 + frame, so the hands are lit as the hall is. Change state when a light cell has faded in, or lay the new state over the old with the same fade. fps and order are given a row each. Frame 0 is the picture itself."
+  },
+  "flame": {
+    "file": "three-shares-lamps-flame.png",
+    "cell": [
+      23,
+      27
+    ],
+    "cells": 3,
+    "rest": 0,
+    "fps": 6,
+    "order": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      2
+    ],
+    "places": [
+      {
+        "lamp": 1,
+        "x": 137,
+        "y": 214
+      },
+      {
+        "lamp": 2,
+        "x": 335,
+        "y": 219
+      },
+      {
+        "lamp": 3,
+        "x": 397,
+        "y": 80
+      },
+      {
+        "lamp": 4,
+        "x": 41,
+        "y": 139
+      }
+    ],
+    "note": "Only on a lamp that burns. Start each lamp at a different place in the order. Cell 0 is the lit picture itself."
+  }
+}
