@@ -114,8 +114,6 @@ const STAGE_MAPS = stages.places as Record<string, { map: string }>;
 
 interface Actor {
   box: Phaser.GameObjects.Image;
-  /** The name tag, on the placeholder room only. */
-  tag?: Phaser.GameObjects.Text;
   /** Feet height at rest, so a pose can be undone. */
   baseY: number;
   /** Hidden by a `hide` (a `place` does not show it). */
@@ -147,7 +145,7 @@ interface Prop {
  * The heart event runner (note 62, #600 slice 2). An overlay over the paused
  * farm, like the summit scene: the stage is a placeholder room (stage marks per
  * map are not built, so each new mark name takes the next free slot), people
- * are the in-world sprites (the farm scene's textures) with a name tag. Control is taken for the whole scene. Enter,
+ * are the in-world sprites (the farm scene's textures). Control is taken for the whole scene. Enter,
  * Space or a tap goes on; Escape or the Skip button ends it early (a first run
  * still counts as seen and gives its rewards, a PLACEHOLDER rule). A first run
  * records the event only when it ends.
@@ -1073,16 +1071,6 @@ export class HeartEventScene extends Phaser.Scene {
       fresh: true,
       lift: 0,
     };
-    if (!this.cam)
-      a.tag = this.add
-        .text(-100, -100, actorName(who), {
-          ...TEXT.small,
-          color: INK.light,
-          stroke: INK.outline,
-          strokeThickness: 4,
-        })
-        .setOrigin(0.5, 1)
-        .setVisible(false);
     const worn = who === "player" ? this.state.wardrobe.worn : undefined;
     const color = worn
       ? wornColour(this.state.wardrobe, "hat")
@@ -1120,7 +1108,6 @@ export class HeartEventScene extends Phaser.Scene {
 
   private setShown(a: Actor, shown: boolean): void {
     a.box.setVisible(shown);
-    a.tag?.setVisible(shown);
     a.hat?.setVisible(shown);
   }
 
@@ -1137,11 +1124,9 @@ export class HeartEventScene extends Phaser.Scene {
     this.follow(who);
   }
 
-  /** Keep the tag, the hat and the draw order with the person. */
+  /** Keep the hat and the draw order with the person. */
   private follow(who: string): void {
     const a = this.actor(who);
-    const unit = this.unit();
-    a.tag?.setPosition(a.box.x, a.box.y - 34 * unit);
     // The player's hat is a full 16 by 32 cell on the same origin as the body.
     a.hat?.setPosition(a.box.x, a.box.y);
     if (a.hat && this.turns()) {
