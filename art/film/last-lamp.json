@@ -1,0 +1,55 @@
+{
+  "size": [
+    640,
+    360
+  ],
+  "lamp": {
+    "file": "road-lamp.png",
+    "at": [
+      368,
+      233
+    ],
+    "foot": [
+      392,
+      312
+    ],
+    "flame": [
+      392,
+      292
+    ]
+  },
+  "windows": {
+    "file": "last-lamp-windows.png",
+    "cell": [
+      640,
+      360
+    ],
+    "at": [
+      0,
+      0
+    ],
+    "frames": 3,
+    "note": "each cell holds the ones before it; lay over last-lamp-lit.png, not over the dark picture"
+  },
+  "hand": {
+    "file": "last-lamp-hand.png",
+    "cell": [
+      206,
+      124
+    ],
+    "frames": 2,
+    "end": [
+      196,
+      280
+    ],
+    "flame": [
+      386,
+      293
+    ],
+    "slide_from": [
+      46,
+      364
+    ],
+    "note": "over the lamp; move along the line from slide_from to end, the arm always leaves by the lower edge"
+  }
+}

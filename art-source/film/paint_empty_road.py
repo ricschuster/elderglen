@@ -35,7 +35,7 @@ STONE, COB, WOOD, THATCH, GRASS, PATH, VOID, IRON = range(1, 9)
 SNOW, ICE, FIR, SKY = 20, 21, 22, 23
 NIGHT = dict(kit.NIGHT)
 NIGHT[SNOW] = ramp("19254a 253357 314268 41527b 53658d 7081a6")
-NIGHT[ICE] = ramp("0f1836 14203f 1a294a 233457 304368 415579")
+NIGHT[ICE] = ramp("080f26 0b142d 0f1b38 172747 4a5c84 6b7ca3")
 NIGHT[FIR] = ramp("0d1530 131f3b 1a2945 253755 3b4d70 52658b")
 NIGHT[SKY] = ramp("121936 18213f 202a4b 2a3558 354165 414e73")
 NIGHT[GRASS] = ramp("10152a 1c2036 2d2d42 41394a 584a55 6f5d62")  # dead stalks
@@ -90,7 +90,7 @@ def spline(points, n=60):
 # ---------------------------------------------------------------- the lie of the land, in metres
 
 #: Middle of the road: across, away. From the house, over the brow, down to the river, up to the light.
-ROAD = spline([(5.5, 7.0), (2.4, 9.0), (-0.9, 11.6), (-3.2, 16), (-2.6, 23), (-6.5, 31), (-15, 42), (-31, 66), (-34, 92), (-52, 122), (-88, 160), (-104, 196), (-112, 238)])
+ROAD = spline([(3.6, 6.4), (1.0, 8.4), (-1.0, 11.0), (-0.9, 15), (-2.2, 20), (-6.4, 26), (-14, 36), (-24, 50), (-30, 66), (-27, 86), (-22, 106), (-40, 130), (-78, 152), (-99, 184), (-112, 238)])
 RIVER = spline([(230, 760), (90, 560), (128, 430), (-10, 330), (-6, 270), (-78, 214), (-96, 172), (-150, 150), (-260, 146)])
 
 
@@ -112,9 +112,9 @@ def ease(a, b, t):
 
 
 def height(x, z, road, river):
-    h = -3.4 * ease(16, 48, z) - 7.5 * ease(40, 92, z) - 8.3 * ease(80, 190, z) + 7 * ease(260, 700, z)
+    h = -1.2 * ease(13, 26, z) - 13 * ease(22, 84, z) - 4.8 * ease(84, 200, z) + 7 * ease(260, 700, z)
     h = h + 0.030 * np.clip(z - 14, 0, 40) * swell(x, z, 9, 14, 3)
-    h = h + ease(60, 160, z) * (1.5 * swell(x, z, 60, 34, 4) + 0.5 * swell(x, z, 23, 15, 5))
+    h = h + (ease(60, 160, z) * 0.55 + ease(200, 330, z)) * (swell(x, z, 60, 34, 4) + 0.35 * swell(x, z, 23, 15, 5))
     h = h + ease(230, 420, z) * 6 * swell(x, z, 170, 90, 6)
     # Wind-laid drifts, long and leaning, sharp on one side.
     near = 1 - ease(26, 70, z)
@@ -124,13 +124,13 @@ def height(x, z, road, river):
     h = h + near * (0.17 * d + 0.12 * np.maximum(0, kit.vn(a, b, 5.5, 2.4, 8)) ** 0.7)
     # The road: sunk, a bank thrown up on each side, filled where the drifts cross it.
     fill = np.clip(0.5 + 1.1 * kit.vn(x, z, 5, 3.1, 9), 0.12, 1)
-    half = 1.45 + 0.004 * z
+    half = 1.45 + 0.02 * np.maximum(0, z - 40)
     cut = 1 - ease(half * 0.55, half * 1.1, road)
     bank = np.exp(-(((road - half * 1.35) / 0.5) ** 2))
-    k = 1 - 0.55 * ease(40, 120, z)
-    h = h - k * 0.42 * cut * fill + k * 0.26 * bank * (0.6 + 0.6 * kit.vn(x, z, 2.7, 2.7, 10))
+    k = 1 + 0.9 * ease(50, 110, z)
+    h = h - k * 0.55 * cut * fill + k * 0.36 * bank * (0.6 + 0.6 * kit.vn(x, z, 2.7, 2.7, 10))
     # The river lies in its own bed.
-    h = h - 1.6 * (1 - ease(5, 12, river))
+    h = h - 0.9 * (1 - ease(8, 13, river))
     return h
 
 
@@ -189,11 +189,19 @@ def draw_far():
     xs, ys = zip(*PEAKS)
     top = np.interp(np.arange(W), xs, ys) + 1.3 * noise1(W, 9, 31) + 0.8 * noise1(W, 4, 32)
     deep = YY - top[None, :]
-    slope = np.gradient(np.interp(np.arange(W), xs, ys))
-    # Faces: light on what looks left, broken by gullies that run down and away from the tops.
-    lean = np.round(XX - 0.5 * deep * np.sign(slope[None, :] + 0.01)).astype(int)
-    rib = noise2(H, W * 2, 26, 9, 33)[YY, np.clip(lean + 40, 0, 2 * W - 1)]
-    v = 2.5 + np.where(slope[None, :] < 0, 0.9, -0.6) + 1.1 * rib - 0.018 * deep
+    # Each summit throws a ribbed edge down its middle: pale to the left of it, dark to the right.
+    v = np.full((H, W), 2.4)
+    summits = [(34, 120), (120, 98), (158, 104), (296, 88), (338, 96), (420, 122)]
+    for k, (px, py) in enumerate(summits):
+        a = 0 if k == 0 else (summits[k - 1][0] + px) // 2
+        b = W if k == len(summits) - 1 else (summits[k + 1][0] + px) // 2
+        fall = YY - py
+        edge = px + (0.28 if k % 2 else -0.22) * fall + 7 * kit.vn(YY, 0 * YY + k, 11, 1, 37) * np.clip(fall / 14, 0, 1)
+        far = XX - edge
+        rib = kit.vn(far - 0.75 * fall * np.sign(far), fall * 0.6, 8, 21, 33 + k)
+        tone = np.where(far < 0, 3.1, 1.75) + 1.0 * rib - 0.012 * fall
+        here = (XX >= a + 9 * kit.vn(YY, 0 * YY, 9, 1, 50 + k)) & (XX < b + 12)
+        v = np.where(here, tone, v)
     kit.state["haze"] = 0.42
     m = (deep >= 0) & (YY < 200)
     v = clean(np.clip(np.floor(v), 1, 4).astype(int), m, 3)
@@ -238,8 +246,11 @@ def draw_ground(g):
     z = g["z"]
     gain = 4.2 + 2.2 * ease(40, 160, z)
     v = 2.75 + gain * (lit - 0.6)
-    v = v + 0.25 * kit.vn(XX, YY * 3.0, 26, 9, 41) + 0.28 * (1 - ease(20, 60, z)) * kit.vn(g["x"] + 0.5 * z, z * 3, 0.9, 1.1, 42)
-    v = v - 0.55 * ease(0.2, 1, 1 - np.abs(g["road"]) / 1.6) * (1 - 0.3 * ease(30, 90, z))
+    v = v + 0.22 * kit.vn(XX, YY * 3.0, 34, 16, 41) + 0.2 * (1 - ease(20, 60, z)) * kit.vn(g["x"] + 0.5 * z, z * 3, 1.6, 2.6, 42)
+    # The sunk road lies in its own shade; the bank on the sky's side of it is pale.
+    half = 1.45 + 0.02 * np.maximum(0, z - 40)
+    v = v - (1.15 + 0.75 * ease(45, 80, z)) * (1 - ease(half * 0.72, half * 1.12, g["road"])) * (1 - 0.35 * np.maximum(0, kit.vn(g["x"], z, 5, 3.1, 9)))
+    v = v + 0.7 * np.exp(-(((g["road"] - half * 1.4) / (0.3 + 0.006 * z)) ** 2))
     v = v - 0.9 * np.clip((YY - 322) / 42, 0, 1)
     v = v - house_shadow(g)
     v = np.clip(np.floor(v), 0, 4).astype(int)
@@ -247,8 +258,8 @@ def draw_ground(g):
     kit.state["haze"] = 0
     lay(m, SNOW, v)
     # Black water between shelves of ice.
-    river = m & (g["river"] < 9 + 2.5 * kit.vn(g["x"], z, 14, 14, 43))
-    lay(river, ICE, 1.6 + 1.3 * kit.vn(XX, YY * 5, 17, 8, 44))
+    river = m & (g["river"] < 10.5 + 2 * kit.vn(g["x"], z, 14, 14, 43))
+    lay(river, ICE, 1.4 + 1.2 * kit.vn(XX, YY * 5, 17, 8, 44))
     edge = river & ~np.roll(river, 1, 0)
     lay(edge, SNOW, 1)
     edge = m & ~river & np.roll(river, 1, 0)
@@ -332,9 +343,9 @@ def mound(cx, by, half, high, tone=0):
     """Snow heaped against the foot of a thing, melting into the ground on its lower side."""
     for i in range(-int(half), int(half) + 1):
         u = i / half
-        top = by - high * (1 - u * u) ** 1.3 * (1 + 0.12 * math.sin(i * 0.9 + cx))
+        top = by - high * (1 - u * u) ** 0.9
         for y in range(int(round(top)), int(round(by)) + 1):
-            v = 4 if y - top < 1.2 and u < 0.55 else 3 if u < 0.15 else 2
+            v = 4 if y - top < 1.2 and u < 0.55 else 3 if u + 0.9 * (y - top) / high < 0.45 + 0.1 * math.sin(y * 2.0) else 2
             put(cx + i, y, SNOW, v + tone)
 
 
@@ -375,9 +386,10 @@ def wheel(cx, cy, rx, ry, turn, gone=(), cut=None, seed=0):
 
 def draw_cart():
     """A carrier's cart, left where its wheel broke."""
-    x0, y0 = 176, 266
+    x0, y0 = 58, 296
     # Its shade on the snow.
-    lay(poly([(x0 - 8, y0 + 10), (x0 + 50, y0 + 6), (x0 + 92, y0 + 10), (x0 + 84, y0 + 17), (x0 + 20, y0 + 19)]) & (mat == SNOW), SNOW, 1)
+    e = np.hypot((XX - x0 - 50) / 58, (YY - y0 - 14) / 8) + 0.12 * noise2(H, W, 2, 11, 55)
+    lay((e < 1) & (mat == SNOW), SNOW, np.where(e < 0.8, 1, 2))
     # The far shaft and far wheel, dim behind the bed.
     wheel(x0 + 60, y0 - 9, 15, 17, 20, seed=1)
     # Two shafts stuck up into the air, the bed fallen forward onto its broken side.
@@ -446,7 +458,7 @@ def draw_walls():
 
 def wall(f, wh, seed, tone):
     ys, xs, u, v = f
-    s = 2.7 + tone + 0.5 * kit.vn(u, v, 26, 17, seed) + 0.4 * kit.vn(u, v, 9, 7, seed + 1)
+    s = 2.7 + tone + 0.5 * kit.vn(u, v, 26, 17, seed) + 0.3 * kit.vn(u + 0.6 * v, v, 19, 5, seed + 1)
     s = s - 0.9 * np.clip((v - wh * 0.45) / (wh * 0.3), 0, 1) * (0.7 + kit.vn(u, v, 9, 12, seed + 2))
     s = np.where((v > 0) & (v < 9 + 2 * kit.vn(u, 0 * u, 9, 1, seed + 3)), s - 1, s)
     kit.lay(ys, xs, COB, np.clip(s, 0, 4))
@@ -560,6 +572,7 @@ def roof_uv():
 
 
 def draw_roof():
+    before = mat.copy(), lvl.copy(), hazy.copy()
     u, v = roof_uv()
     sag = 5.5 * np.exp(-(((u - 150) / 60) ** 2)) * (1 - v / 130)
     v = v - sag
@@ -570,7 +583,7 @@ def draw_roof():
     s = s + 0.6 * kit.vn(u, v, 3, 22, 404)
     lay(roof, THATCH, np.clip(s, 0, 4))
     lip = roof & (v > out - 7)
-    lay(lip, THATCH, np.where(v < out - 5.5, 3, 1 + (kit.vn(u, v, 1.6, 2, 405) > 0.2)))
+    lay(lip, THATCH, np.where(v < out - 5.5 + 1.5 * kit.vn(u, 0 * u, 4, 1, 408), 1 + 1.4 * kit.hash2(u // 3, 0 * u, 409), 1 + (kit.vn(u, v, 1.6, 2, 405) > 0.2)))
     # Back verge of the gable, thick thatch seen from its end.
     a, b = PEAK, (LEFT - FLANK - 8, EAVE - LEAN * FLANK + 13)
     band = poly([(a[0], a[1] - 1), (b[0], b[1]), (b[0] + 8, b[1] + 3), (a[0] + 2, a[1] + 13)])
@@ -585,6 +598,11 @@ def draw_roof():
     lvl[under] = np.maximum(0, lvl[under] - 1)
     hole(u, v)
     blanket(u, v, sag)
+    # Nothing of the front slope may stand out beyond the line of the back verge.
+    ax, ay, bx, by = PEAK[0] + 2, PEAK[1] - 8, LEFT - FLANK - 11, EAVE - LEAN * FLANK + 8
+    beyond = (XX < ax + (bx - ax) * (YY - ay) / (by - ay) - 0.5) & (YY < by)
+    for now, old in zip((mat, lvl, hazy), before):
+        now[beyond] = old[beyond]
 
 
 def hole(u, v):
@@ -610,7 +628,7 @@ def blanket(u, v, sag):
     slid = slid + 3 * kit.vn(u, v, 7, 5, 423)
     low = RISE + 11 + 3.2 * kit.vn(u, 0 * u, 21, 1, 424) + 1.2 * kit.vn(u, 0 * u, 6, 1, 425)
     high = -7.5 - 1.8 * kit.vn(u, 0 * u, 26, 1, 426)
-    m = (v > high) & (v < low) & (u > -10 - 1.5 * kit.vn(v, 0 * v, 9, 1, 427)) & (slid > 0)
+    m = (v > high) & (v < low) & (u > np.where(v < 3, 1.5, -10) - 1.5 * kit.vn(v, 0 * v, 9, 1, 427)) & (slid > 0)
     fold = 0.75 * kit.vn(u + 0.4 * v, v, 38, 15, 428) + 0.35 * kit.vn(u, v, 13, 6, 429)
     s = 3.35 + fold - 0.9 * np.clip((u - 60) / 170, 0, 1)
     s = np.where(v < 2, s + 1.1, s)
@@ -678,7 +696,7 @@ def draw_house():
     timber([(LEFT, 260), (W, 260), (W, 267), (LEFT, 267)], 223, 1, "x")
     timber([(LEFT - 5, EAVE), (LEFT + 5, EAVE), (LEFT + 5, BASE - 34), (LEFT - 5, BASE - 34)], 224, 3)
     timber([(LEFT + 6, 214), (LEFT + 6, 223), (LEFT + 22, 260), (LEFT + 28, 260)], 225, 2)
-    timber([(LEFT - 34, 120), (LEFT - 30, 122), (LEFT - 30, 250), (LEFT - 34, 248)], 226, 2)
+    timber([(LEFT - 34, 88), (LEFT - 30, 88), (LEFT - 30, 250), (LEFT - 34, 248)], 226, 2)
     lathed([(596, 176), (612, 174), (618, 180), (630, 181), (632, 192), (624, 199), (627, 208), (612, 213), (604, 205), (595, 203), (599, 190)], 4)
     lathed([(LEFT + 7, 224), (LEFT + 12, 236), (LEFT + 18, 251), (LEFT + 21, 259), (LEFT + 6, 259)], 7)
     for path in (((500, 173), (503, 181), (499, 188), (504, 196)), ((388, 176), (384, 188), (389, 197), (386, 209)), ((636, 220), (631, 229), (635, 240))):
@@ -710,14 +728,16 @@ def drift(points, seed, tone=0.0, m_only=None):
     v = 2.6 + tone - 1.5 * np.clip(slope, -0.8, 0.8)[None, :] + 1.5 * np.exp(-deep / 2.5) - 0.028 * deep
     v = v + 0.55 * kit.vn(XX + 1.6 * deep, deep, 27, 8, seed + 1) + 0.25 * kit.vn(XX + deep, deep, 9, 4, seed + 2)
     s = clean(np.clip(np.floor(v), 0, 5).astype(int), m, 3)
-    lay(m & (keep[None, :]), SNOW, s)
+    # Its left end runs out into the ground.
+    end = np.arange(W) - xs[0] - 0.8 * (YY - ys[0]) + 7 * noise2(H, W, 5, 14, seed + 3)
+    lay(m & keep[None, :] & (end > 0), SNOW, s)
 
 
 def draw_drifts():
     # Against the gable, against the front wall, and the one that has pushed the door in.
-    drift([(352, 291), (366, 276), (380, 266), (396, 268), (414, 280), (432, 290), (450, 289), (474, 279), (494, 274), (510, 276), (524, 268), (536, 250), (547, 240), (558, 246), (572, 262), (590, 271), (612, 262), (640, 250)], 501, -0.35)
+    drift([(352, 291), (366, 276), (380, 266), (396, 268), (414, 280), (432, 290), (450, 289), (474, 279), (494, 274), (504, 270), (518, 261), (532, 251), (546, 244), (560, 243), (576, 250), (594, 259), (614, 260), (640, 250)], 501, -0.35)
     # Snow that has blown through the gap lies inside, dim.
-    drift([(300, 330), (340, 318), (392, 309), (440, 306), (486, 311), (530, 303), (566, 297), (600, 303), (640, 296)], 511, -0.75)
+    drift([(296, 334), (340, 321), (392, 311), (440, 306), (486, 311), (530, 303), (566, 297), (600, 303), (640, 296)], 511, -0.75)
 
 
 def draw_lamp_post():
@@ -817,8 +837,7 @@ def far_light(base, frame):
                 add(px, py, "e8a04e" if d < 0.55 else "b06a3c", k)
     for i in range(3):
         for j in range(3):
-            if i != 1 or j != 1:
-                add(x - 4 + i, y - 4 + j, ("ffcd68", "f2ab45", "d9852f")[(i + j + frame) % 3], 1)
+            add(x - 4 + i, y - 4 + j, ("ffcd68", "f2ab45", "d9852f")[j if i != 1 else 2], 1)
     for dx, dy, c, k in ((0, 0, "fff3c8", 1), (1, 0, "ffd982", 1), (0, -1, "ffd982", 1), (1, -1, "fff3c8", 1), (-1, 0, "f2ab45", 0.9), (2, -1, "f2ab45", 0.9), (0, 1, "f2ab45", 0.9), (1, 1, "c9762f", 0.9), (0, -2, "e09a45", 0.8), (1, -2, "e09a45", 0.8)):
         add(lamp[0] + dx, lamp[1] + dy, c, k)
     for dx, dy, k in ((-2, 0, 0.5), (3, -1, 0.5), (0, -3, 0.45), (0, 2, 0.5), (-3, 0, 0.25), (4, -1, 0.25), (0, -4, 0.2)):
@@ -854,12 +873,12 @@ def paint():
     draw_far()
     g = cast_land()
     draw_ground(g)
-    for args in ((70, 520, 40, 60, 40, 91), (-150, 420, 34, 60, 26, 92), (-60, 300, 16, 14, 12, 93), (30, 250, 26, 18, 14, 94), (-170, 262, 12, 9, 8, 95), (45, 160, 15, 9, 8, 96), (-14, 150, 9, 6, 6, 97), (-66, 118, 7, 4, 5, 98)):
+    for args in ((70, 520, 40, 60, 40, 91), (-150, 420, 34, 60, 26, 92), (-60, 300, 16, 14, 12, 93), (30, 250, 26, 18, 14, 94), (-176, 290, 12, 7, 8, 95), (45, 160, 15, 9, 8, 96), (-14, 150, 9, 6, 6, 97), (2, 112, 7, 4, 6, 98)):
         wood_at(*args)
     draw_far_house()
     draw_bridge()
     # Way-posts, on one side and then the other, at uneven steps.
-    for k, (x, z, high, lean) in enumerate(((-10.0, 33, 1.5, 0.1), (-1.0, 27.5, 1.4, -0.2), (-6.6, 21.5, 1.6, 0.16), (-0.6, 17.5, 1.5, -0.1))):
+    for k, (x, z, high, lean) in enumerate(((-8.4, 24.5, 1.4, 0.12), (0.4, 19.5, 1.5, -0.12), (-34, 92, 2.6, -0.1), (-17, 100, 2.6, 0.1), (-52, 126, 3, 0.1))):
         stake(x, z, high, lean, 700 + k)
     draw_cart()
     draw_house()
@@ -870,11 +889,37 @@ def paint():
     return g
 
 
-STALKS = [(22, 322, 15), (46, 334, 19), (72, 313, 11), (118, 341, 17), (12, 346, 22), (274, 338, 16), (296, 316, 10), (404, 344, 15), (424, 336, 11), (520, 345, 14), (612, 338, 18), (628, 344, 22), (590, 348, 13), (148, 296, 8), (92, 286, 7)]
+STALKS = [(22, 322, 15), (46, 334, 19), (72, 313, 11), (118, 341, 17), (12, 346, 22), (274, 338, 16), (296, 316, 10), (404, 344, 15), (424, 336, 11), (520, 345, 14), (612, 338, 18), (628, 344, 22), (590, 348, 13), (196, 318, 9), (232, 300, 8)]
 
 
 def draw_bridge():
-    """A low bridge where the road meets the river."""
+    """The road's flat stretch toward the river, half drifted over, and the low bridge."""
+    done = set()
+    for x, z in ROAD:
+        if not 119 < z < 156:
+            continue
+        sx, sy, k = spot(x, z)
+        if kit.vn(z, 0, 5, 1, 61) > 0.45:
+            continue
+        for i in range(-3, 4):
+            px = int(sx) + i
+            if px in done or not 0 <= px < W:
+                continue
+            done.add(px)
+            thick = 2 + (kit.vn(px, 0, 9, 1, 62) > 0)
+            put(px, sy - 1, SNOW, 4)
+            for j in range(thick):
+                put(px, sy + j, SNOW, 1)
+            put(px, sy + thick, SNOW, 3)
+    cx, cy = 58, 213
+    for i in range(-12, 13):
+        rise = 4.4 * math.cos(i / 12 * math.pi / 2)
+        top = round(cy - rise)
+        put(cx + i, top - 1, SNOW, 5 if i < 4 else 4)
+        put(cx + i, top, STONE, 3)
+        for y in range(top + 1, round(cy) + 3):
+            arch = abs(i) < 7 and y > cy - 2.2 * math.cos(i / 7 * math.pi / 2)
+            put(cx + i, y, ICE if arch else STONE, 0 if arch else 2 - (y > cy))
 
 
 def main():

@@ -1,0 +1,29 @@
+{
+  "size": [
+    640,
+    360
+  ],
+  "light": {
+    "file": "empty-road-light.png",
+    "cell": [
+      72,
+      48
+    ],
+    "frames": 2,
+    "at": [
+      40,
+      172
+    ],
+    "flame": [
+      85,
+      188
+    ]
+  },
+  "lamp": {
+    "foot": [
+      324,
+      276
+    ],
+    "note": "the house's own road lamp, cold; it is part of the picture"
+  }
+}

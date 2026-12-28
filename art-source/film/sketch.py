@@ -355,16 +355,10 @@ def lamps_fail(c, t, s):
 
 
 def empty_road(c, t, s):
-    c.sky((38, 46, 72), (96, 108, 136), 230)
-    c.hill(210, 16, 80, 0.5, (92, 104, 130))
-    c.hill(246, 8, 130, 2, (150, 162, 184))
-    c.poly([(560, 360), (380, 360), (180, 262), (120, 246), (140, 246), (236, 262)], (128, 140, 164))
-    house(c, 460, 290, 74, 0, (76, 74, 86), white=0.8)
-    c.rect(566, 236, 5, 60, (54, 50, 58))
-    lantern(c, 568, 240, 0, s, 1.0, 10)
-    house(c, 122, 246, 8, 1, white=0.8)
-    c.glow(122, 240, 34 + 2 * math.sin(s * 5), 1)
-    snow(c, s, 220)
+    c.lay(picture("empty-road"))
+    snow(c, s, 110, colour=(150, 164, 200))
+    # the far light burns on top of the snow: it must never get lost
+    c.lay(cell("empty-road-light", int(s * 3) % 2, 72, 48), 40, 172)
 
 
 def back_door(c, t, s):
@@ -750,25 +744,19 @@ def lamps_return(c, t, s):
 
 
 def last_lamp(c, t, s, lit=None):
-    c.sky((22, 24, 48), (52, 52, 80))
-    for x, h in ((0, 330), (90, 270), (170, 310), (520, 320), (590, 280)):
-        c.rect(x, 340 - h, 84, h, mix((66, 66, 86), (90, 88, 108), (x % 3) / 3))
-        for y in range(360 - h, 230, 44):
-            c.rect(x + 20, y, 8, 14, (40, 40, 58))
-    c.rect(250, 70, 240, 250, (84, 72, 68))
-    c.poly([(230, 78), (370, 6), (510, 78)], (54, 46, 52))
-    c.rect(330, 130, 90, 170, (52, 38, 34))
-    c.rect(0, 312, W, 48, (66, 64, 76))
-    c.rect(316, 300, 118, 12, (112, 100, 92))
-    k = step(t, 0.42, 0.54) if lit is None else lit
-    lantern(c, 300, 312, k, s, 1.9, 220)
+    k = step(t, 0.42, 0.52) if lit is None else lit
+    c.lay(picture("last-lamp"))
+    c.lay(picture("last-lamp-lit"), k=k * (0.95 + 0.05 * math.sin(s * 9)))
+    for i in range(3):
+        c.lay(cell("last-lamp-windows", i, W, H), k=step(t, 0.6 + 0.1 * i, 0.68 + 0.1 * i) if lit is None else lit)
+    c.lay(cell("road-lamp", 0, 48, 80), 368, 233)
+    c.lay(cell("road-lamp", 1 + (0, 1, 2, 1, 0, 2)[int(s * 6) % 6], 48, 80), 368, 233, min(1, k * 1.4))
     if lit is None:
-        reach = step(t, 0.08, 0.42)
-        hx = 120 + 166 * reach
-        c.line([(60, 330), (hx - 8, 292)], (72, 104, 136), 18)
-        c.oval(hx, 290, 10, 9, SKIN[0])
-        flame(c, hx + 4, 282, 0.8, s, 1.2)
-        c.glow(hx + 4, 276, 90, 0.8)
+        # the hand comes in, waits at the wick, and draws back once the lamp has taken
+        reach = step(t, 0.06, 0.36) * (1 - step(t, 0.52, 0.72))
+        x, y = 46 + 150 * reach, 364 - 84 * reach
+        c.glow(x + 190, y + 13, 46, 0.35 * reach * (1 - k))
+        c.lay(cell("last-lamp-hand", int(s * 5) % 2, 206, 124), round(x), round(y))
 
 
 def house_twelve(c, t, s):
