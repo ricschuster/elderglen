@@ -1,0 +1,65 @@
+{
+  "picture": "extra-plate.png",
+  "note": "The picture has no plate and no hand. Move the shade and hand cell 0 from start to end, then show set cell 0 (hand and plate at rest), then set cell 1 (the plate alone) with hand cell 1 drawn back to start.",
+  "hand": {
+    "file": "extra-plate-hand.png",
+    "cell": [
+      293,
+      118
+    ],
+    "cells": 2,
+    "start": [
+      -46,
+      216
+    ],
+    "end": [
+      0,
+      236
+    ]
+  },
+  "set": {
+    "file": "extra-plate-set.png",
+    "cell": [
+      293,
+      118
+    ],
+    "cells": 2,
+    "x": 0,
+    "y": 236
+  },
+  "shade": {
+    "file": "extra-plate-shade.png",
+    "cell": [
+      293,
+      118
+    ],
+    "cells": 1,
+    "start": [
+      -46,
+      240
+    ],
+    "end": [
+      0,
+      236
+    ]
+  },
+  "candle": {
+    "file": "extra-plate-candle.png",
+    "cell": [
+      25,
+      35
+    ],
+    "frames": 3,
+    "places": [
+      {
+        "row": 0,
+        "x": 360,
+        "y": 157,
+        "flame": [
+          372,
+          190
+        ]
+      }
+    ]
+  }
+}

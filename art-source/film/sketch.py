@@ -309,26 +309,42 @@ def hall(c, s, people=True, dim=0.0, empty=(), count=9, y=250):
         c.glow(x, y - 26, 130, 0.45 * (1 - dim))
 
 
+SHARES = json.loads((ART / "four-shares.json").read_text())
+PLATE = json.loads((ART / "extra-plate.json").read_text())
+NAMED = (("elves", 3.9), ("dwarves", 6.6), ("humans", 9.2), ("brimmers", 12.0))  # when the narrator names each
+
+
 def four_shares(c, t, s):
-    hall(c, s)
+    c.lay(picture("four-shares"))
+    for i, (who, at) in enumerate(NAMED):
+        until = NAMED[i + 1][1] if i < 3 else 99
+        c.lay(picture(f"four-shares-{who}"), k=step(s, at - 0.3, at + 0.4) * (1 - step(s, until - 0.3, until + 0.4)))
+    w, h = SHARES["candles"]["cell"]
+    for place in SHARES["candles"]["places"]:
+        row = place["row"]
+        x = (int(s * 6) + row) % 3 * w
+        c.lay(picture("four-shares-candles").crop((x, row * h, x + w, row * h + h)), place["x"], place["y"])
 
 
-def extra_plate(c, t, s, wall=(98, 74, 54)):
-    room(c, wall, line=290)
-    c.rect(420, 140, 12, 130, (74, 50, 38))
-    c.rect(500, 140, 12, 130, (74, 50, 38))
-    for y in (150, 180):
-        c.rect(420, y, 92, 12, (92, 62, 46))
-    folk(c, 3, 110, 300, 300, sit=True, sway=2 * math.sin(s * 1.2))
-    folk(c, 2, 262, 300, 220, sit=True, sway=2 * math.sin(s * 1.5))
-    table(c, 0, 640, 262)
-    plate(c, 120, 262, 2.4)
-    plate(c, 262, 262, 2.4)
-    plate(c, 466, 262, 2.4)
-    c.rect(504, 256, 26, 3, (190, 190, 196))
-    c.rect(368, 224, 10, 40, (232, 222, 196))
-    flame(c, 373, 224, 1.2, s, 1.4)
-    c.glow(400, 220, 230, 0.55)
+def extra_plate(c, t, s):
+    def between(k, a, b):
+        return round(a[0] + (b[0] - a[0]) * k), round(a[1] + (b[1] - a[1]) * k)
+
+    c.lay(picture("extra-plate"))
+    hand, shade = PLATE["hand"], PLATE["shade"]
+    down, away = step(s, 0.7, 2.3), step(s, 3.0, 4.3)
+    size = hand["cell"]
+    if down < 1:
+        c.lay(cell("extra-plate-shade", 0, *size), *between(down, shade["start"], shade["end"]), k=down)
+        # from beyond the edge of the picture to the table
+        c.lay(cell("extra-plate-hand", 0, *size), *between(down, (-300, 150), hand["end"]))
+    elif away == 0:
+        c.lay(cell("extra-plate-set", 0, *size), PLATE["set"]["x"], PLATE["set"]["y"])
+    else:
+        c.lay(cell("extra-plate-set", 1, *size), PLATE["set"]["x"], PLATE["set"]["y"])
+        c.lay(cell("extra-plate-hand", 1, *size), *between(away, hand["end"], (-300, 170)))
+    k = PLATE["candle"]
+    c.lay(cell("extra-plate-candle", int(s * 6) % 3, *k["cell"]), k["places"][0]["x"], k["places"][0]["y"])
 
 
 # ---------------------------------------------------------------- part 2

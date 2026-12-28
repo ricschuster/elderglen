@@ -1,0 +1,105 @@
+{
+  "picture": "four-shares.png",
+  "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is. Lay a group's picture on first, then the flames.",
+  "groups": {
+    "elves": {
+      "file": "four-shares-elves.png",
+      "x": 0,
+      "y": 0,
+      "box": [
+        10,
+        52,
+        213,
+        352
+      ]
+    },
+    "dwarves": {
+      "file": "four-shares-dwarves.png",
+      "x": 0,
+      "y": 0,
+      "box": [
+        146,
+        37,
+        337,
+        355
+      ]
+    },
+    "humans": {
+      "file": "four-shares-humans.png",
+      "x": 0,
+      "y": 0,
+      "box": [
+        315,
+        108,
+        489,
+        355
+      ]
+    },
+    "brimmers": {
+      "file": "four-shares-brimmers.png",
+      "x": 0,
+      "y": 0,
+      "box": [
+        473,
+        130,
+        625,
+        340
+      ]
+    }
+  },
+  "candles": {
+    "file": "four-shares-candles.png",
+    "cell": [
+      11,
+      16
+    ],
+    "frames": 3,
+    "places": [
+      {
+        "row": 0,
+        "x": 121,
+        "y": 198,
+        "flame": [
+          126,
+          212
+        ]
+      },
+      {
+        "row": 1,
+        "x": 227,
+        "y": 211,
+        "flame": [
+          232,
+          225
+        ]
+      },
+      {
+        "row": 2,
+        "x": 354,
+        "y": 187,
+        "flame": [
+          359,
+          201
+        ]
+      },
+      {
+        "row": 3,
+        "x": 461,
+        "y": 208,
+        "flame": [
+          466,
+          222
+        ]
+      },
+      {
+        "row": 4,
+        "x": 302,
+        "y": 201,
+        "flame": [
+          307,
+          215
+        ]
+      }
+    ]
+  }
+}
