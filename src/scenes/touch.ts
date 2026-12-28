@@ -51,7 +51,7 @@ function paintedRows(
     const c = document.createElement("canvas");
     c.width = frame.cutWidth;
     c.height = frame.cutHeight;
-    const ctx = c.getContext("2d");
+    const ctx = c.getContext("2d", { willReadFrequently: true });
     if (ctx) {
       ctx.drawImage(src, -frame.cutX, -frame.cutY);
       const px = ctx.getImageData(0, 0, c.width, c.height).data;

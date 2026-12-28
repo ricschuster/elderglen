@@ -83,6 +83,16 @@ try {
           const m = machines().at(-1);
           if (m) m.job = { output: "wine", readyDay: 99, readyAt: 9e9 };
         },
+        // A job that ends on a clock tick (note 150): the tick itself must see it.
+        jobEnds: () => {
+          const m = machines().at(-1);
+          if (!m?.job) return;
+          f.render();
+          m.job.doneAt = 0;
+          m.job.readyAt = 0;
+        },
+        shopsOpen: () => (g.day.clock.minutes = 540),
+        shopsShut: () => (g.day.clock.minutes = 1080),
         dusk: () => (g.day.clock.minutes = 1200),
         morning: () => ((g.day.clock.day += 1), (g.day.clock.minutes = 360)),
         season: () => (g.day.clock.day += 28),
@@ -90,6 +100,16 @@ try {
       function map() {
         return f.mapId;
       }
+      const ticks = new Set([
+        "nothing",
+        "tick",
+        "jobEnds",
+        "shopsOpen",
+        "shopsShut",
+        "dusk",
+        "morning",
+        "season",
+      ]);
       const full = () => {
         for (let i = f.sprites.length - 1; i >= 0; i--) f.sprites[i].destroy();
         f.sprites = [];
@@ -100,7 +120,11 @@ try {
       for (const [name, step] of Object.entries(steps)) {
         const before = new Set(f.sprites);
         step();
-        f.render();
+        // The clock's own way first, which skips the redraw when nothing it knows of changed.
+        if (ticks.has(name)) {
+          f.updateGateDoors(16);
+          f.afterAction(true);
+        } else f.render();
         const kept = f.sprites.filter((s) => before.has(s)).length;
         const one = snap();
         full();

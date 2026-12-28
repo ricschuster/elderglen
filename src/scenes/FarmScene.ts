@@ -615,6 +615,7 @@ import {
 import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
 import { COLOR, INK, TEXT } from "./ui-kit";
+import { tickKey } from "./tick-key";
 import { redrawKeeping } from "./sprite-keep";
 
 /** How near a village door its name shows, in tiles. */
@@ -1621,8 +1622,10 @@ export class FarmScene extends Phaser.Scene {
           now,
         );
         this.animalMark = now;
-        strikeFlash(this, rollStrikes(this.state, TICK_MINUTES, Math.random));
-        this.afterAction();
+        const bolts = rollStrikes(this.state, TICK_MINUTES, Math.random);
+        strikeFlash(this, bolts);
+        // At rest a redraw is not felt, so there it is always done.
+        this.afterAction(!bolts.strikes && this.walkMs > 0);
       },
     });
     // Restarting the scene keeps its event listeners, so drop this one on
@@ -5465,7 +5468,8 @@ export class FarmScene extends Phaser.Scene {
     this.afterAction();
   }
 
-  private afterAction(): void {
+  /** `tick`: only the clock went on, so the map is drawn again only when that shows. */
+  private afterAction(tick = false): void {
     const energy = this.state.day.energy.current;
     const warning = tiredWarning(this.lastEnergy, energy);
     this.lastEnergy = energy;
@@ -5477,6 +5481,8 @@ export class FarmScene extends Phaser.Scene {
     }
     if (this.state.day.over) this.endDay();
     else if (pendingChoice(this.state.skills)) this.open("profession");
+    else if (tick && !this.net && this.drawnKey === this.spriteKey())
+      this.drawHud();
     else this.render();
   }
 
@@ -6507,7 +6513,14 @@ export class FarmScene extends Phaser.Scene {
     });
   }
 
+  /** What the clock can change in the map's pictures, as they were last drawn. */
+  private drawnKey = "";
+  private spriteKey(): string {
+    return tickKey(this.state, this.mapId, this.lampsOn());
+  }
+
   render(): void {
+    this.drawnKey = this.spriteKey();
     redrawKeeping(
       this,
       this.sprites,

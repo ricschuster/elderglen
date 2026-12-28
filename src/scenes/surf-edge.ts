@@ -1,6 +1,7 @@
 import type Phaser from "phaser";
 import { stringSalt, variantHash } from "../core/dualgrid";
 import { type Work } from "../core/work";
+import { dropCanvas, flushed } from "./canvas-work";
 import { scatter, SWELL_STAMPS } from "../core/grounddetail";
 import {
   SHORE_LAND_ROWS,
@@ -80,10 +81,12 @@ export function* paintShoreWork(
     over?: (c: CanvasRenderingContext2D) => void,
   ): Work<Uint8ClampedArray> {
     const c = blank(w, h);
-    yield* draw(c, x0, y0);
+    yield* flushed(c, draw(c, x0, y0));
     yield;
     over?.(c);
-    return c.getImageData(0, 0, w, h).data;
+    const { data } = c.getImageData(0, 0, w, h);
+    dropCanvas(c.canvas);
+    return data;
   };
   const deep = yield* layer(sheets.deep, (c) => {
     const size = (n: string) => sheets.swell(n);

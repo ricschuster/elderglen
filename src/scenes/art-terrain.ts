@@ -1,3 +1,4 @@
+import { dropCanvas, flush } from "./canvas-work";
 import { tileKey } from "../core/tilekey";
 import meadowSpring from "../../art/ground/ground-meadow-spring.json";
 import {
@@ -8,7 +9,7 @@ import {
   snowCoversGround,
 } from "../core/artseason";
 import { askBytes, cellBytes, type AwayJobs } from "../core/awayjobs";
-import { WAIT, finish, type Work } from "../core/work";
+import { WAIT, drop, finish, type Work } from "../core/work";
 import { askAway, away, dropAway } from "./away";
 import { DRIFT_HSV, hsvToRgb } from "../core/drifts";
 import { FLOOR_ALPHA, WOODS_FLOOR, type FloorTree } from "../core/woodsfloor";
@@ -286,14 +287,6 @@ function* askAhead(env: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
     );
   yield;
   yield* floorPartsWork(env, true);
-}
-
-/**
- * Makes a canvas do the draws it has put off, so the time of a slice of work is counted in
- * that slice and they do not all land on one later frame (note 150).
- */
-function flush(ctx: CanvasRenderingContext2D): void {
-  ctx.getImageData(0, 0, 1, 1);
 }
 
 /** A blank canvas that is read back often. */
@@ -975,7 +968,9 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
     cut.globalCompositeOperation = "destination-in";
     cut.drawImage(mctx.canvas, 0, y, w, h, 0, 0, w, h);
     env.ctx.drawImage(cut.canvas, 0, 0, w, h, 0, y, w, h);
+    flush(env.ctx);
   }
+  for (const c of [lctx, mctx, cut]) dropCanvas(c.canvas);
 
   yield* draw(env.ctx, grass, sheets.grass);
   // Note 125 step 2: the field earth's wandering outline where it meets grass (not in
@@ -2016,6 +2011,7 @@ function* grassTonerWork(
           d[i + 2] = col & 255;
         }
       c.putImageData(img, x0, y0);
+      drop(d);
     };
   }
   return toner;

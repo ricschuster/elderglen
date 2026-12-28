@@ -8,7 +8,7 @@
  * the bank, ink line, foam and shelf by distance. Pure: no Phaser, no DOM.
  */
 import { cellsKey, copyBytes, mapMemo } from "./mapcache";
-import { atOnce, type Work } from "./work";
+import { atOnce, drop, type Work } from "./work";
 
 /** Is the map cell (x, y) water. Asked about map cells only. */
 export type IsWater = (x: number, y: number) => boolean;
@@ -107,12 +107,13 @@ export function* boxBlurWork(
   for (let y = 0; y < h; y++) {
     if ((y & 15) === 0) yield;
     const add = Math.min(h - 1, y + r + 1) * w;
-    const drop = Math.max(0, y - r) * w;
+    const gone = Math.max(0, y - r) * w;
     for (let x = 0; x < w; x++) {
       out[y * w + x] = sums[x]! / k;
-      sums[x]! += tmp[add + x]! - tmp[drop + x]!;
+      sums[x]! += tmp[add + x]! - tmp[gone + x]!;
     }
   }
+  drop(tmp);
   return out;
 }
 
@@ -233,11 +234,15 @@ function* computePondShapes(
           (y - y0) * w + tx * ts - x0,
           (y - y0) * w + (tx + 1) * ts - x0,
         );
-    for (let i = 0; i < BLUR_PASSES; i++)
-      field = yield* boxBlurWork(field, w, h, BLUR_RADIUS);
+    for (let i = 0; i < BLUR_PASSES; i++) {
+      const last = field;
+      field = yield* boxBlurWork(last, w, h, BLUR_RADIUS);
+      drop(last);
+    }
     const inside = new Uint8Array(w * h);
     yield;
     for (let i = 0; i < w * h; i++) inside[i] = field[i]! >= LEVEL ? 1 : 0;
+    drop(field);
     yield;
     out.push({
       x0,

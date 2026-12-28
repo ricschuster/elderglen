@@ -9,8 +9,10 @@ import type { MapArtOptions } from "./mapart";
  * moves, at rest, and while the screen goes dark. Between the two it takes what the frame
  * before left over.
  */
-const SHARE = { moving: [4, 9], resting: [8, 13], dark: [24, 24] } as const;
+const SHARE = { moving: [3, 5], resting: [8, 13], dark: [24, 24] } as const;
 export type Pace = keyof typeof SHARE;
+/** A map has shown this long before painting starts under a walking player. */
+const SETTLE_MS = 1000;
 /** What a frame may take in all, of the 16.7 ms there are at 60 a second. */
 const FRAME_MS = 14;
 
@@ -59,6 +61,7 @@ export class BakeAhead {
   private works = new Map<string, Work<void> | undefined>();
   private last: { x: number; y: number } | undefined;
   private heading = { x: 0, y: 0 };
+  private shown = 0;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -71,12 +74,15 @@ export class BakeAhead {
   reset(map: string): void {
     this.works = new Map([[map, undefined]]);
     this.last = undefined;
+    this.shown = 0;
     this.heading = { x: 0, y: 0 };
   }
 
   /** One frame's painting. `at` is where the player is, `to` the map being gone to. */
   step(pace: Pace, at?: { x: number; y: number }, to?: string): void {
     this.steer(at);
+    this.shown ||= performance.now();
+    if (pace === "moving" && performance.now() - this.shown < SETTLE_MS) return;
     const [least, most] = SHARE[pace];
     const { busy, gap } = frameOf(this.scene.game);
     const left = gap > LATE_MS ? 0 : FRAME_MS - busy;
