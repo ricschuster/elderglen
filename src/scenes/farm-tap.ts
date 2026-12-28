@@ -1106,6 +1106,20 @@ export function goUse(farm: FarmScene, tap: Vec): boolean {
   return true;
 }
 
+/** A click on a tree or a rock some way off: as near to it as the farmer can get (note 148, player n26). */
+export function walkNear(farm: FarmScene, tap: Vec): boolean {
+  const near = nearestReach(
+    {
+      width: farm.map.width,
+      height: farm.map.height,
+      blocked: (x, y) => farm.walkBlocked(x, y),
+    },
+    tileOf(farm.pos, PLAYER, farm.map.tileSize),
+    tap,
+  );
+  return !!near && walkUp(farm, near);
+}
+
 /** Follow a planned route and draw its target: white to use, grey to only walk. */
 export function startRoute(
   farm: FarmScene,

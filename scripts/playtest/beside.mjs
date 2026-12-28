@@ -29,6 +29,41 @@ try {
     );
     await sleepMs(2000);
   };
+  // The Action key does what the prompt under the mouse says, not what the faced tile holds, and a click with the can
+  // picks too (player n26).
+  for (const how of ["key", "click"]) {
+    await go("farm", 60, 16);
+    await bot.dismissModals();
+    const spot = await p.evaluate(() => {
+      const f = window.__game.scene.getScene("farm");
+      const t = {
+        x: window.farmDebug().tile.x - 1,
+        y: window.farmDebug().tile.y,
+      };
+      f.state.forage.lay(t.x, t.y, "daffodil");
+      f.select(1);
+      f.facing = "up";
+      f.render();
+      const c = f.cameras.main;
+      const k = window.__game.scale.displayScale;
+      return {
+        ...t,
+        px: ((t.x * 16 + 8 - c.worldView.x) * c.zoom + c.x) / k.x,
+        py: ((t.y * 16 + 8 - c.worldView.y) * c.zoom + c.y) / k.y,
+      };
+    });
+    await p.mouse.move(spot.px, spot.py);
+    await sleepMs(400);
+    if (how === "key") await p.keyboard.press("KeyX");
+    else await p.mouse.click(spot.px, spot.py);
+    await sleepMs(700);
+    const left = await p.evaluate(
+      ({ x, y }) =>
+        window.__game.registry.get("state").forage.itemAt(x, y) ?? "",
+      spot,
+    );
+    check(`a wild flower beside the farmer is picked by ${how}`, !left, left);
+  }
   const face = (facing) =>
     p.evaluate((d) => {
       const f = window.__game.scene.getScene("farm");

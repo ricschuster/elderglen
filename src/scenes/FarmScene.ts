@@ -105,7 +105,7 @@ import {
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
 import { keyLabel } from "../core/bindings";
-import { tapUse } from "../core/tapuse";
+import { tapPick, tapUse } from "../core/tapuse";
 import { HALL_ART_MAP } from "../core/hall-art";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
 import { doorStops, exitLanding, isWalkThrough } from "../core/doorstep";
@@ -558,6 +558,7 @@ import {
   followLight,
   meantAcross,
   goUse,
+  walkNear,
   walkUp,
   initTapInput,
   tapVector,
@@ -1417,7 +1418,7 @@ export class FarmScene extends Phaser.Scene {
       settings,
       {
         use: () => (this.keyAim(), this.use()),
-        action: () => (this.keyAim(), this.action()),
+        action: () => this.actionKey(),
         eat: () => this.eatHeld(),
         rotate: () => this.rotateHeld(),
         openSkills: () => this.openMenu("skills"),
@@ -4534,7 +4535,29 @@ export class FarmScene extends Phaser.Scene {
     g.fillStyle(0xf7f2e1, 1).fillRect(x - 1, y + down, 3, bites ? 1 : 2);
   }
 
-  /** Use the held tool on the tile the player faces. Services are Action's. */
+  /**
+   * The Action key does what the prompt says: with the mouse the prompt is for the tile under the cursor, and the key
+   * worked the faced one (note 148, player n26). With nothing there it takes a wild good right beside the farmer.
+   */
+  private actionKey(): void {
+    if (!(this.mouseAim && this.actionPrompt())) this.keyAim();
+    const wild = this.actionPrompt() ? undefined : this.wildBeside();
+    this.rowAim = wild;
+    this.action();
+    this.rowAim = undefined;
+  }
+
+  private wildBeside(): Vec | undefined {
+    if (!this.openAir) return undefined;
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    for (const dy of [0, -1, 1])
+      for (const dx of [0, -1, 1]) {
+        const t = { x: here.x + dx, y: here.y + dy };
+        if (this.state.forage.itemAt(t.x, t.y)) return t;
+      }
+    return undefined;
+  }
+
   /** A branch, stone or weed for the tool in hand, right beside the farmer and next to the tile aimed at. */
   private litterBeside(): Vec | undefined {
     const here = tileOf(this.pos, PLAYER, this.map.tileSize);
@@ -4549,7 +4572,7 @@ export class FarmScene extends Phaser.Scene {
     return all.sort((a, b) => off(a) - off(b))[0];
   }
 
-  /** Use what is held; `click` is the tile a mouse click was on. */
+  /** Use the held thing on the tile the player faces; `click` is the tile a mouse click was on. Services are Action's. */
   use(click?: Vec): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
     if (heldAt(this.state, this.selected).kind === "tool")
@@ -4573,10 +4596,28 @@ export class FarmScene extends Phaser.Scene {
       isIdleUse(intent.result.reason);
     // A click some way off, where the hand has nothing to do beside the farmer, goes there (note 148, player n17), and
     // sows or digs there if it can (player n20).
-    if (idle && click && !this.inReach(click) && goUse(this, click)) {
+    if (
+      idle &&
+      click &&
+      !this.inReach(click) &&
+      (goUse(this, click) || walkNear(this, click))
+    ) {
       this.mouseHeld = false;
       this.message = "";
       return this.render();
+    }
+    // Beside something wild or ripe a click picks it, as one from afar does (player n26).
+    if (
+      idle &&
+      click &&
+      this.inReach(click) &&
+      tapPick(this.state, this.map, click.x, click.y)
+    ) {
+      this.mouseHeld = false;
+      this.rowAim = click;
+      this.action(click);
+      this.rowAim = undefined;
+      return;
     }
     // The axe or the pickaxe beside a branch or a stone means it, a tile off or not (player n20).
     const near = idle && !this.rowAim ? this.litterBeside() : undefined;
