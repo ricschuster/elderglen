@@ -497,8 +497,13 @@ export function lightTipByKeys(farm: FarmScene, dt: number): void {
 }
 
 /** A finger or the mouse on one of the lights: the farmer sets off along them (`FarmScene.trailOn`). */
-export function followLight(farm: FarmScene, tile: Vec): boolean {
-  if (!farm.shownLights().some((t) => sameTile(t, tile))) return false;
+export function followLight(farm: FarmScene, tile: Vec, near = 0): boolean {
+  const lit = farm
+    .shownLights()
+    .some(
+      (t) => Math.max(Math.abs(t.x - tile.x), Math.abs(t.y - tile.y)) <= near,
+    );
+  if (!lit) return false;
   cancelTap(farm);
   farm.trailOn = true;
   farm.trailWait = 0;

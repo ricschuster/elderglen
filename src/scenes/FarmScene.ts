@@ -1494,9 +1494,10 @@ export class FarmScene extends Phaser.Scene {
         over: Phaser.GameObjects.GameObject[],
       ): void => {
         if (!mine(p, over)) return;
-        // On the way along the lights a click only stops the farmer; one on a light means to go on (player n24).
+        // On the way along the lights a click only stops the farmer; one on a light means to go on (player n24),
+        // and one just beside it too: the view moves on under the mouse (player n30).
         if (this.trailOn) {
-          if (!followLight(this, tileAtPointer(this, p))) cancelTap(this);
+          if (!followLight(this, tileAtPointer(this, p), 2)) cancelTap(this);
           return;
         }
         if (this.tapPath.length > 0 || this.tapSwinging) cancelTap(this);
