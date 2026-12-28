@@ -208,6 +208,7 @@ import { MillWheel } from "./mill-wheel";
 import { SoilWear } from "./soilwear";
 import { soilLayerOf } from "./soil-layer";
 import { tileKey } from "../core/tilekey";
+import { PAINTED_FLOWER } from "../core/goods";
 import { SOUTH_VIEW_ROWS } from "../core/edgewoods";
 import {
   FADE_ALONE_DATA,
@@ -215,6 +216,7 @@ import {
   WOOD_CANOPY_DATA,
   WOOD_SHADOW_DATA,
   woodMarginOf,
+  paintedFlowerAt,
 } from "./art-terrain";
 import { SHOP_DOOR_DATA, pictureLotAt } from "./art-village";
 import {
@@ -3033,7 +3035,12 @@ export class FarmScene extends Phaser.Scene {
     const needs = (v: Vec): boolean =>
       tapUse(this.state, this.map, held, v.x, v.y) === "use";
     const t = this.aimTile();
-    if (mouse && !this.farDragTold) {
+    // Not at the press itself: a click that dug the bed beside the farmer said so as well (note 148, player n6).
+    if (
+      mouse &&
+      !this.farDragTold &&
+      this.input.activePointer.getDuration() > 500
+    ) {
       const c = tileAtPointer(this, this.input.activePointer);
       if ((c.x !== t.x || c.y !== t.y) && needs(c)) {
         this.farDragTold = true;
@@ -4663,7 +4670,15 @@ export class FarmScene extends Phaser.Scene {
     if (choice.words) return choice.run();
     const door = this.sideDoor();
     if (door && this.useDoor(door)) return;
-    (this.sideChoice() ?? choice).run();
+    const side = this.sideChoice();
+    if (!side && this.openAir) {
+      const at = this.aimTile();
+      if (paintedFlowerAt(at.x, at.y)) {
+        this.message = PAINTED_FLOWER;
+        return this.render();
+      }
+    }
+    (side ?? choice).run();
   }
 
   /** What a service beside the faced tile offers. */

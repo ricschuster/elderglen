@@ -187,6 +187,10 @@ function foragePlaces(f: ForageDef): { words: string[]; area: string } {
   return out;
 }
 
+/** A meadow flower is painted ground (note 148, player n6). */
+export const PAINTED_FLOWER =
+  "These only grow for looks. The wild things you can pick glint.";
+
 /** Where a wild good lies today, the farm first: nobody is sent to look for a flower that is not there (note 148). */
 function lyingOut(
   g: GameState,

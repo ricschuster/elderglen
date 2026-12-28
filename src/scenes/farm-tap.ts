@@ -1,4 +1,6 @@
 import { reasonText } from "../core/tools";
+import { PAINTED_FLOWER } from "../core/goods";
+import { paintedFlowerAt } from "./art-terrain";
 import { lotAt } from "./art-village";
 import { talksAcross } from "../core/counters";
 import { barnBlocks, coopBlocks } from "../core/animals";
@@ -398,6 +400,8 @@ function workedWord(held: ReturnType<typeof heldAt>): string {
     ? "fertilized"
     : "sown";
 }
+/** A tap on a painted flower is mostly a walk, so it is answered once in a sitting. */
+let flowerTold = false;
 /** The finger that is down began on a bed, so drawing it on is work and not a walk. */
 let drawing = false;
 /** It began on something ripe or wild, so it only picks (note 148, player n3: a finger along ripe parsnips picked one). */
@@ -794,6 +798,19 @@ export function initTapInput(farm: FarmScene): void {
       return;
     }
     startRoute(farm, plan, tap, fit === "walk");
+    if (
+      fresh &&
+      fit !== "use" &&
+      !hand &&
+      !thing &&
+      !flowerTold &&
+      farm.openAir &&
+      paintedFlowerAt(tap.x, tap.y)
+    ) {
+      flowerTold = true;
+      farm.message = PAINTED_FLOWER;
+      farm.render();
+    }
   };
   let last = "";
   const onDown = (
