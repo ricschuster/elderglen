@@ -353,7 +353,8 @@ export class BinScene extends Phaser.Scene {
     const rows = Math.ceil(list.length / COLS);
     this.first[side] = Math.max(0, Math.min(this.first[side], rows - ROWS));
     const from = this.first[side] * COLS;
-    for (let i = 0; i < COLS * ROWS; i++) {
+    // An empty side shows its line alone: over the cells it could not be read (note 148, players n3 and n4).
+    for (let i = 0; list.length > 0 && i < COLS * ROWS; i++) {
       const at = from + i;
       const entry = list[at];
       const x = x0 + (i % COLS) * STEP;

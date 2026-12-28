@@ -692,6 +692,9 @@ export class FarmScene extends Phaser.Scene {
   private rowLine: number | undefined;
   /** What the press of a held key had to say. It is said when the key comes up, if no bed was worked till then. */
   private rowMiss: Outcome | undefined;
+  /** The faced tile and the row while a held key picks ripe crops (`dragPicks`). */
+  private pickTile: Vec | undefined;
+  private pickLine: number | undefined;
   /** Conditions that currently hold, for gated exits: "mines-open" from spring 5. */
   private holds = new Set<string>();
   /** Every line said goes through here (note 146 G7): setting it is small news, `tell` opens the box. */
@@ -1879,6 +1882,7 @@ export class FarmScene extends Phaser.Scene {
     if (!isGuest()) {
       this.repeatUse(delta * DEV_SPEED);
       this.dragSoilWork();
+      this.dragPicks();
       this.drops.update(delta);
       updateCombat(this, dt);
     } else guestCombatView(this);
@@ -3044,8 +3048,49 @@ export class FarmScene extends Phaser.Scene {
       if (last && needs(t)) this.workRow(t);
       return;
     }
-    for (const at of this.rowTiles(t, needs))
+    const row = this.rowTiles(t, needs, this.rowLine);
+    this.rowLine = row.line;
+    for (const at of row.tiles)
       if ((last || at.x !== t.x || at.y !== t.y) && needs(at)) this.workRow(at);
+  }
+
+  /**
+   * Holding Action, or Use with the hoe, can or seeds, picks each ripe crop of the row the farmer walks along. A row
+   * could be dug, planted and watered so and then had to be picked plant by plant (note 148, player n4).
+   */
+  private dragPicks(): void {
+    const p = this.input.activePointer;
+    const act =
+      this.controls.actHeld() ||
+      (this.mouseAim && !p.wasTouch && p.rightButtonDown());
+    const use =
+      (this.mouseHeld || this.controls.useHeld()) && this.heldSoilTool();
+    if (
+      !(act || use) ||
+      !this.growsHere ||
+      this.controls.profile !== "desktop"
+    ) {
+      this.pickTile = this.pickLine = undefined;
+      return;
+    }
+    const t = this.aimTile();
+    const last = this.pickTile;
+    if (last && last.x === t.x && last.y === t.y) return;
+    this.pickTile = t;
+    // The press itself did its own work: the row begins with the first step.
+    if (!last) return;
+    const { soil } = this.store;
+    const row = this.rowTiles(t, (v) => soil.isRipe(v.x, v.y), this.pickLine);
+    this.pickLine = row.line;
+    for (const at of row.tiles) {
+      if (!soil.isRipe(at.x, at.y)) continue;
+      this.rowAim = at;
+      try {
+        this.action(at);
+      } finally {
+        this.rowAim = undefined;
+      }
+    }
   }
 
   /** One bed of a row, worked without a press of its own. */
@@ -3066,7 +3111,11 @@ export class FarmScene extends Phaser.Scene {
    * walked along, else in the row beside it. The row once begun is kept till the key comes up. A step too high or too
    * low watered nothing at all (note 148, player n2). Not for the hoe, which would dig up the ground beside.
    */
-  private rowTiles(ahead: Vec, needs: (v: Vec) => boolean): Vec[] {
+  private rowTiles(
+    ahead: Vec,
+    needs: (v: Vec) => boolean,
+    kept: number | undefined,
+  ): { tiles: Vec[]; line?: number } {
     const ts = this.map.tileSize;
     const here = tileOf(this.pos, PLAYER, ts);
     const flat = this.facing === "left" || this.facing === "right";
@@ -3084,13 +3133,11 @@ export class FarmScene extends Phaser.Scene {
     const foot = (flat ? this.pos.y - PLAYER.h / 2 : this.pos.x) / ts - own;
     const near = foot < 0.5 ? -1 : 1;
     const lines =
-      this.rowLine === undefined
-        ? [own, own + near, own - near]
-        : [own, this.rowLine];
+      kept === undefined ? [own, own + near, own - near] : [own, kept];
     const line = lines.find((l) => both(l).some(needs));
-    if (line === undefined) return [];
-    this.rowLine = line;
-    return both(line);
+    if (line === undefined)
+      return { tiles: [], ...(kept === undefined ? {} : { line: kept }) };
+    return { tiles: both(line), line };
   }
 
   /** The third bed worked with a press of its own: say that a row can be done in one go. */

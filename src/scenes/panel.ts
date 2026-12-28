@@ -488,8 +488,8 @@ export class Menu {
         .setOrigin(1, 0);
       this.objects.push(more);
       if (arrows) {
-        this.pageButton(x + w - 2 * PAGE_W - 4, y - 4, -1);
-        this.pageButton(x + w - PAGE_W, y - 4, 1);
+        this.pageButton(x + w - 2 * PAGE_W - 4, y - 8, -1);
+        this.pageButton(x + w - PAGE_W, y - 8, 1);
       }
     }
   }
@@ -503,7 +503,7 @@ export class Menu {
       x,
       y,
       PAGE_W,
-      32,
+      PAGE_W,
       "",
       () => {
         this.first = Phaser.Math.Clamp(
@@ -516,7 +516,7 @@ export class Menu {
       { disabled: !usable },
     );
     const cx = x + PAGE_W / 2;
-    const cy = y + 16;
+    const cy = y + PAGE_W / 2 - 1;
     const arrow = this.scene.add
       .graphics()
       .fillStyle(COLOR.ink, usable ? 1 : 0.35)
