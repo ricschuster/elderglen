@@ -791,12 +791,13 @@ def gates(c, t, s):
 
 
 def road_lit(c, t, s):
-    big = Canvas()
-    road(big, [1.0] * 12, s, city="land-city-lit")
-    z = 3.2 - 2.2 * step(t, 0.05, 0.75)
-    w, h = W / z, H / z
-    x, y = min(W - w, max(0, LAND["gate"][0] - w / 2)), min(H - h, max(0, LAND["gate"][1] - h / 2 - 16))
-    c.im.paste(big.im.resize((W, H), Image.NEAREST, (x, y, x + w, y + h)))
+    # up over the city from its gate, then a slow fade to the whole land; no picture is ever enlarged
+    c.lay(picture("highsill"), 0, -round(180 * (1 - step(t, 0.0, 0.5))))
+    k = step(t, 0.42, 0.62)
+    if k > 0:
+        land = Canvas()
+        road(land, [1.0] * 12, s, city="land-city-lit")
+        c.lay(land.im.convert("RGBA"), k=k)
 
 
 def title(c, t, s):
