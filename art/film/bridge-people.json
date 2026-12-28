@@ -9,12 +9,12 @@
     "cell": [
      0,
      0,
-     46,
+     45,
      84
     ],
-    "cells": 6,
+    "cells": 8,
     "feet": [
-     26,
+     27,
      79
     ],
     "at": [
@@ -22,7 +22,7 @@
      200
     ],
     "paste": [
-     124,
+     123,
      121
     ],
     "order": [
@@ -31,9 +31,11 @@
      2,
      3,
      4,
-     5
+     5,
+     6,
+     7
     ],
-    "fps": 6,
+    "fps": 8,
     "layer": "deck",
     "path": [
      [
@@ -45,13 +47,13 @@
       199
      ]
     ],
-    "step": 4.1,
-    "note": "walks right; x moves 4.1 px a cell (24.6 px a second) and y is deck.far_lane at that x, so the boots do not slide; pass it as people(c), under the near parapet; a shot of 6 to 7 seconds covers about 160 px, for example x 190 to 350"
+    "step": 3,
+    "note": "walks right; x moves 3 px a cell (24 px a second), whole numbers only, and y is deck.far_lane at that x, so the boots do not slide; pass it as people(c), under the near parapet; a shot of 6 to 7 seconds covers about 150 px, for example x 215 to 365"
    },
    {
     "name": "cook",
     "cell": [
-     277,
+     361,
      0,
      29,
      45
@@ -127,7 +129,7 @@
     "cell": [
      57,
      0,
-     118,
+     114,
      100
     ],
     "cells": 4,
@@ -136,11 +138,11 @@
      90
     ],
     "at": [
-     558,
+     553,
      318
     ],
     "paste": [
-     528,
+     523,
      228
     ],
     "order": [
@@ -162,23 +164,23 @@
    {
     "name": "carrier",
     "cell": [
-     530,
      0,
-     35,
-     48
+     101,
+     40,
+     49
     ],
-    "cells": 4,
+    "cells": 6,
     "feet": [
-     19,
+     24,
      45
     ],
     "at": [
-     126,
-     312
+     114,
+     320
     ],
     "paste": [
-     107,
-     267
+     90,
+     275
     ],
     "order": [
      0,
@@ -186,24 +188,39 @@
      2,
      3
     ],
-    "fps": 5,
+    "fps": 6,
     "layer": "bank",
     "path": [
      [
-      132,
-      252
+      136,
+      254
      ],
      [
-      124,
-      312
+      114,
+      320
      ]
     ],
-    "note": "walks from the bridge down to the pile; about 2.4 px a cell; stop on cell 1 at the end of the path"
+    "step": [
+     -1,
+     3
+    ],
+    "walk": 22,
+    "then": [
+     [
+      4,
+      0.6
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "note": "plays once: 22 cells of walk (3.67 seconds), feet at the path start plus step times the cell; then at the path end cell 4 for 0.6 seconds and cell 5 until the cut"
    },
    {
     "name": "chalker",
     "cell": [
-     0,
+     241,
      101,
      47,
      44
@@ -240,7 +257,7 @@
    {
     "name": "breath-watcher",
     "cell": [
-     189,
+     430,
      101,
      15,
      10
@@ -276,7 +293,7 @@
    {
     "name": "breath-hauler-1",
     "cell": [
-     250,
+     491,
      101,
      15,
      10
@@ -287,12 +304,12 @@
      0
     ],
     "at": [
-     581,
-     281
+     580,
+     272
     ],
     "paste": [
-     581,
-     281
+     580,
+     272
     ],
     "order": [
      0,
@@ -312,7 +329,7 @@
    {
     "name": "breath-hauler-2",
     "cell": [
-     250,
+     491,
      101,
      15,
      10
@@ -323,11 +340,11 @@
      0
     ],
     "at": [
-     602,
+     593,
      274
     ],
     "paste": [
-     602,
+     593,
      274
     ],
     "order": [
@@ -348,7 +365,7 @@
    {
     "name": "breath-carrier",
     "cell": [
-     250,
+     491,
      101,
      15,
      10
@@ -384,7 +401,7 @@
    {
     "name": "breath-chalker",
     "cell": [
-     189,
+     430,
      101,
      15,
      10
@@ -429,12 +446,12 @@
      0,
      0,
      36,
-     84
+     77
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
      9,
-     79
+     72
     ],
     "at": [
      20,
@@ -442,11 +459,12 @@
     ],
     "paste": [
      11,
-     147
+     154
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.15
@@ -454,15 +472,15 @@
    {
     "name": "old-stick",
     "cell": [
-     73,
+     109,
      0,
-     25,
-     56
+     29,
+     52
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
      7,
-     53
+     49
     ],
     "at": [
      48,
@@ -470,11 +488,12 @@
     ],
     "paste": [
      41,
-     178
+     182
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.5
@@ -482,14 +501,14 @@
    {
     "name": "clapper",
     "cell": [
-     124,
+     197,
      0,
-     24,
+     25,
      45
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
-     9,
+     10,
      42
     ],
     "at": [
@@ -497,12 +516,13 @@
      235
     ],
     "paste": [
-     64,
+     63,
      193
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.1
@@ -510,12 +530,12 @@
    {
     "name": "farmer",
     "cell": [
-     173,
+     273,
      0,
      46,
      87
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
      16,
      82
@@ -530,7 +550,8 @@
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.7
@@ -538,14 +559,14 @@
    {
     "name": "dwarf",
     "cell": [
-     266,
+     412,
      0,
-     40,
+     41,
      70
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
-     19,
+     20,
      66
     ],
     "at": [
@@ -553,12 +574,13 @@
      318
     ],
     "paste": [
-     108,
+     107,
      252
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.0
@@ -566,14 +588,14 @@
    {
     "name": "shoulders",
     "cell": [
-     347,
+     536,
      0,
-     43,
+     44,
      96
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
-     13,
+     14,
      91
     ],
     "at": [
@@ -581,12 +603,13 @@
      342
     ],
     "paste": [
-     11,
+     10,
      251
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.2
@@ -594,27 +617,28 @@
    {
     "name": "tall-hat",
     "cell": [
-     434,
      0,
-     32,
-     67
+     97,
+     35,
+     62
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
      13,
-     64
+     59
     ],
     "at": [
-     50,
-     336
+     45,
+     335
     ],
     "paste": [
-     37,
-     272
+     32,
+     276
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.3
@@ -622,27 +646,28 @@
    {
     "name": "plait",
     "cell": [
-     499,
-     0,
-     28,
-     52
-    ],
-    "cells": 2,
-    "feet": [
-     12,
+     106,
+     97,
+     30,
      49
     ],
+    "cells": 3,
+    "feet": [
+     14,
+     46
+    ],
     "at": [
-     67,
+     73,
      345
     ],
     "paste": [
-     55,
-     296
+     59,
+     299
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.25
@@ -650,27 +675,28 @@
    {
     "name": "small-one",
     "cell": [
-     556,
-     0,
-     20,
-     37
+     197,
+     97,
+     22,
+     39
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
-     8,
-     35
+     10,
+     37
     ],
     "at": [
      103,
      334
     ],
     "paste": [
-     95,
-     299
+     93,
+     297
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.05
@@ -678,27 +704,28 @@
    {
     "name": "carter",
     "cell": [
-     597,
-     0,
-     46,
-     84
+     264,
+     97,
+     52,
+     78
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
-     20,
-     79
+     26,
+     73
     ],
     "at": [
      622,
      232
     ],
     "paste": [
-     602,
-     153
+     596,
+     159
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.55
@@ -706,27 +733,28 @@
    {
     "name": "aproned",
     "cell": [
-     0,
+     421,
      97,
-     28,
-     49
-    ],
-    "cells": 2,
-    "feet": [
-     13,
+     29,
      46
+    ],
+    "cells": 3,
+    "feet": [
+     14,
+     43
     ],
     "at": [
      592,
      259
     ],
     "paste": [
-     579,
-     213
+     578,
+     216
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.35
@@ -734,27 +762,28 @@
    {
     "name": "waver",
     "cell": [
-     57,
+     509,
      97,
-     35,
-     58
-    ],
-    "cells": 2,
-    "feet": [
-     19,
+     40,
      55
+    ],
+    "cells": 3,
+    "feet": [
+     24,
+     52
     ],
     "at": [
      614,
      306
     ],
     "paste": [
-     595,
-     251
+     590,
+     254
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.4
@@ -762,27 +791,28 @@
    {
     "name": "little-girl",
     "cell": [
-     128,
+     630,
      97,
-     19,
-     35
-    ],
-    "cells": 2,
-    "feet": [
-     8,
+     21,
      33
+    ],
+    "cells": 3,
+    "feet": [
+     10,
+     31
     ],
     "at": [
      596,
      316
     ],
     "paste": [
-     588,
-     283
+     586,
+     285
     ],
     "order": [
      0,
-     1
+     1,
+     2
     ],
     "layer": "bank",
     "glad_after": 0.6

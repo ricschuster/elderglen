@@ -481,11 +481,11 @@ def goodbye(c, t, s):
         pace = int(s * queen["fps"])
         x = 215 + pace * queen["step"]
         y = np.interp(x, [q[0] for q in lane], [q[1] for q in lane])
-        someone(c, "goodbye", queen, pace % 6, (round(x) - queen["feet"][0], round(y) - queen["feet"][1]))
+        someone(c, "goodbye", queen, pace % queen["cells"], (round(x) - queen["feet"][0], round(y) - queen["feet"][1]))
 
     painted_bridge(c, "dawn", 34, s, walk)
     bank(c, "goodbye", s)
-    snow(c, s, 60, colour=(150, 160, 196))
+    snow(c, s, 26, colour=(120, 130, 172))
 
 
 def bridge_down(c, t, s):
@@ -493,14 +493,12 @@ def bridge_down(c, t, s):
     who = {q["name"]: q for q in CROWD["down"]["people"]}
     bank(c, "down", s, ("carrier", "breath-carrier", "chalker"))
     someone(c, "down", who["chalker"], who["chalker"]["order"][min(9, int(s * 2))])
-    # one stone after another is carried down to the pile
-    man = who["carrier"]
-    k = s % 5.5 / 5.5
-    if k < 0.94:
-        (x0, y0), (x1, y1) = man["path"]
-        go = min(1, k / 0.7)
-        x, y = x0 + (x1 - x0) * go, y0 + (y1 - y0) * go
-        someone(c, "down", man, int(s * 5) % 4 if go < 1 else 1, (round(x) - man["feet"][0], round(y) - man["feet"][1]))
+    # he carries his stone down once, sets it by the pile and stays
+    man, pace = who["carrier"], int(s * 6)
+    n = min(pace, 21)
+    frame = n % 4 if pace < 22 else 4 if pace < 26 else 5
+    x, y = (136 - n, 254 + 3 * n) if pace < 22 else (114, 320)
+    someone(c, "down", man, frame, (x - man["feet"][0], y - man["feet"][1]))
 
 
 def forgotten(c, t, s):
@@ -632,7 +630,9 @@ def bridge_back(c, t, s):
     painted_bridge(c, "spring", 34 * min(1, step(t, 0.04, done) + (t >= done)), s)
     landed = s - done * s / max(t, 0.001)  # seconds since the last stone
     for who in CROWD["back"]["people"]:
-        someone(c, "back", who, 1 if t >= done and landed > who["glad_after"] else 0)
+        glad = landed - who["glad_after"] if t >= done else -1
+        beat = glad * (2.6 + who["glad_after"])
+        someone(c, "back", who, 0 if glad < 0 else 1 if beat < 0.4 else 2 - int(beat - 0.4) % 2)
 
 
 # ---------------------------------------------------------------- part 4
