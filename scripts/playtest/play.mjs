@@ -268,6 +268,43 @@ function reserve() {
 }
 
 // ---------- menus
+/** Put the hall's cursor in the bundle list (0) or the backpack (1) with Tab. */
+async function hallColumn(want) {
+  for (let i = 0; i < 3; i++) {
+    const c = await page.evaluate(
+      () => window.__game.scene.getScene("hall").column,
+    );
+    if (c === want) return;
+    await bot.key("Tab", 40);
+  }
+  throw new Error(`hall column would not reach ${want}`);
+}
+/** Walk a page's backpack cursor to the slot that holds `id`. False if none does. */
+async function toSlot(scene, id) {
+  const [at, to] = await page.evaluate(
+    ([sc, i]) => [
+      window.__game.scene.getScene(sc).slotAt,
+      window.__game.registry
+        .get("state")
+        .inventory.save()
+        .findIndex((s) => s?.id === i),
+    ],
+    [scene, id],
+  );
+  if (to < 0) return false;
+  for (let i = at; i !== to; i += Math.sign(to - at))
+    await bot.key(to > at ? "ArrowRight" : "ArrowLeft", 30);
+  return true;
+}
+/** A finished bundle's celebration takes the next press. */
+async function skipParty() {
+  const on = await page.evaluate(
+    () => !!window.__game.scene.getScene("hall").party,
+  );
+  if (!on) return;
+  await sleepMs(350);
+  await bot.key("KeyQ", 200);
+}
 async function menuCursor(scene, field) {
   return page.evaluate(
     ([sc, f]) => window.__game.scene.getScene(sc)[f].cursor,
@@ -392,20 +429,16 @@ async function visitHall() {
       if (list.length === 0) break;
       const [bi, bid, id] = list[0];
       const before = await bot.snap();
+      await hallColumn(0);
       await menuTo("hall", "bundleMenu", bi);
-      await bot.key("ArrowRight", 40);
-      // Find the good's row by its label: the hall lists the backpack without
-      // tools, so an index counted over the whole backpack is off by the tools.
-      const label = `${await itemName(id)}  x`;
-      const row = (await menuLabels("hall", "packMenu")).findIndex((l) =>
-        l.startsWith(label),
-      );
-      if (row < 0) throw new Error(`no row for ${id} in hall.packMenu`);
-      await menuTo("hall", "packMenu", row);
+      await hallColumn(1);
+      if (!(await toSlot("hall", id)))
+        throw new Error(`no slot for ${id} in the hall's backpack`);
       if (first) await bot.shot(`hall-d${before.day}`);
       first = false;
       await bot.key("Enter", 120);
-      await bot.key("ArrowLeft", 40);
+      await skipParty();
+      await hallColumn(0);
       const after = await bot.snap();
       const msg = await sceneMsg("hall");
       const gave = bot.count(before, id) - bot.count(after, id);
@@ -506,17 +539,17 @@ async function visitShop(day) {
   await bot.shot(`shop-d${day}`);
   // Sell first so the money funds the seeds.
   if (sells.length > 0) {
-    await bot.key("ArrowRight", 40);
+    await bot.key("Tab", 40);
     for (const [id, n] of sells) {
       const cur = await bot.snap();
       const have = bot.count(cur, id);
-      await menuTo(
-        "shop",
-        "sellMenu",
-        await rowOf("shop", "sellMenu", await itemName(id), `  x${have}`),
-      );
-      if (n === have) await bot.key("Space", 120);
-      else for (let i = 0; i < n; i++) await bot.key("Enter", 80);
+      if (!(await toSlot("shop", id)))
+        throw new Error(`no slot for ${id} in the shop's backpack`);
+      // Space sells the stack; one the hall wants gives 1 first, and the rest on the next press.
+      if (n === have) {
+        await bot.key("Space", 120);
+        if (await toSlot("shop", id)) await bot.key("Space", 120);
+      } else for (let i = 0; i < n; i++) await bot.key("Enter", 80);
       const after = await bot.snap();
       const sold = have - bot.count(after, id);
       const price = cropDef[id]?.sellPrice;
@@ -529,7 +562,7 @@ async function visitShop(day) {
           `selling ${id}: money changed by ${after.money - cur.money}, expected ${price * sold}`,
         );
     }
-    await bot.key("ArrowLeft", 40);
+    await bot.key("Tab", 40);
   }
   // Buy by priority within the money we have.
   const stock = crops

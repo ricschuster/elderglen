@@ -13,7 +13,10 @@ import guideText from "../content/guide-text.json";
 import { iconKey } from "./art";
 import type { GameState } from "../core/save";
 import { sellMultiplier } from "../core/professions";
-import { byName, sell, sellAll } from "../core/shop";
+import { sell } from "../core/shop";
+import { packStep, sellCount } from "../core/packview";
+import { BackpackGrid, PACK_COLS, PACK_W } from "./backpack-grid";
+import { Purse } from "./purse";
 import { SELLER_NAME } from "../core/courtship";
 import {
   furnStyle,
@@ -22,15 +25,20 @@ import {
   shopBuy,
   type ShopStock,
 } from "../core/shopoffers";
-import { frame, Menu, TOUCH_ROW_H, type Row, hintLine } from "./panel";
+import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
-import { INK, TEXT } from "./ui-kit";
+import { button, INK, TEXT, type UiButton } from "./ui-kit";
 
 /**
- * The shop screen, drawn over the farm. Buy seeds on the left, sell what the
- * backpack holds on the right. The farm is paused while it is open, so the
- * day clock stands still.
+ * The shop screen, drawn over the farm (note 150): the goods on sale in a list on top, the whole
+ * backpack as a grid below with the purse beside it. A click on a good buys it; a click on a
+ * slot sells the stack. The farm is paused while it is open, so the day clock stands still.
  */
+
+const PACK_X = 44;
+const PACK_Y = 326;
+const SIDE_X = PACK_X + PACK_W + 18;
+const SIDE_W = 916 - SIDE_X;
 /** The guide's line about an item says what it does; the item tip is the fallback. */
 const ABOUT: Record<string, string> = guideText.items;
 
@@ -45,14 +53,23 @@ const FURN_TITLES: Record<string, string> = {
 export class ShopScene extends Phaser.Scene {
   private state!: GameState;
   private buyMenu!: Menu;
-  private sellMenu!: Menu;
-  private money!: Phaser.GameObjects.Text;
+  private pack!: BackpackGrid;
+  private purse!: Purse;
   private message!: Phaser.GameObjects.Text;
+  /** 0 is the list of goods, 1 the backpack. */
   private column: 0 | 1 = 0;
-  /** The line under the lists that says what the picked thing is. */
+  /** The keyboard's or finger's slot in the backpack. */
+  private slotAt = 0;
+  /** The slot under the mouse. */
+  private hover: number | undefined;
+  /** A tapped slot shows its two sell buttons. */
+  private tapped = false;
+  private sellButtons: UiButton[] = [];
+  /** A good the hall wants, of which one was just sold: the next "all" sells the rest. */
+  private warned: string | undefined;
+  /** The line between the list and the backpack that says what the picked thing is. */
   private about!: Phaser.GameObjects.Text;
   private buyIds: string[] = [];
-  private sellIds: string[] = [];
   /** The fisher's counter sells rods, bait and lures; the general store the rest (note 75). */
   private fisher = false;
   /** Thalwen's pin stall sells the Homeward pin only (note 09). */
@@ -81,6 +98,11 @@ export class ShopScene extends Phaser.Scene {
     this.pin = data?.stock === "pin";
     this.state = this.registry.get(STATE_KEY) as GameState;
     this.column = 0;
+    this.slotAt = 0;
+    this.hover = undefined;
+    this.tapped = false;
+    this.sellButtons = [];
+    this.warned = undefined;
   }
 
   create(): void {
@@ -90,7 +112,7 @@ export class ShopScene extends Phaser.Scene {
       (t) => this.say(t),
     );
     closeWhenDone(this);
-    const { money, message } = frame(
+    const { message } = frame(
       this,
       furnStyle(this.stockName)
         ? (FURN_TITLES[this.stockName ?? ""] ?? "Furniture")
@@ -109,64 +131,114 @@ export class ShopScene extends Phaser.Scene {
                     : "Shop",
       () => this.close(),
     );
-    this.money = money;
-    this.message = message;
+    this.message = message.setY(475);
     hintLine(
       this,
-      "Arrows: move   Enter: buy 1 / sell 1   Space: buy 5 / sell all   Esc: close",
-    );
-    this.about = this.add.text(48, 386, "", {
+      "Enter: 1   Space: 5 or all   Tab: list or backpack   Esc: close",
+    ).setY(496);
+    this.about = this.add.text(48, 282, "", {
       ...TEXT.body,
       color: INK.inkSoft,
       wordWrap: { width: 864 },
-      maxLines: 3,
+      lineSpacing: -2,
+      maxLines: 2,
     });
     this.buyIds = [];
-    this.sellIds = [];
     this.buyMenu = new Menu(this, {
-      x: 24,
-      y: 64,
-      w: 450,
-      title: "Buy",
-      buttonsOnly: true,
-      rowH: TOUCH_ROW_H,
-      visible: 5,
-      onCursor: () => this.describe(0),
-      onHover: (row) => this.describe(0, row),
+      x: 44,
+      y: 46,
+      w: 872,
+      title: "",
+      highTitle: true,
+      rowH: 50,
+      visible: 4,
+      onCursor: () => {
+        this.column = 0;
+        this.tapped = false;
+        this.redraw();
+      },
+      onHover: (row) => this.describeBuy(row),
+      onRowClick: (row, p) =>
+        this.buy(row, (p.event as MouseEvent).shiftKey ? 5 : 1),
     });
-    this.sellMenu = new Menu(this, {
-      x: 490,
-      y: 64,
-      w: 446,
-      title: "Sell",
-      buttonsOnly: true,
-      rowH: TOUCH_ROW_H,
-      visible: 5,
-      onCursor: () => this.describe(1),
-      onHover: (row) => this.describe(1, row),
+    this.input.mouse?.disableContextMenu();
+    this.purse = new Purse(this, SIDE_X, PACK_Y + 4, SIDE_W);
+    this.pack = new BackpackGrid(this, this.state, {
+      x: PACK_X,
+      y: PACK_Y,
+      look: (id) => ({
+        dim: !this.sellable(id),
+        wanted: hallWants(this.state, id),
+      }),
+      onClick: (i, p) => this.clickSlot(i, p),
+      onHover: (i) => {
+        this.hover = i;
+        this.describe();
+      },
     });
     const kb = this.input.keyboard;
-    kb?.on("keydown-UP", () => this.active.move(-1));
-    kb?.on("keydown-DOWN", () => this.active.move(1));
-    kb?.on("keydown-LEFT", () => this.focus(0));
-    kb?.on("keydown-RIGHT", () => this.focus(1));
-    kb?.on("keydown-ENTER", () => this.active.press(0));
-    kb?.on("keydown-SPACE", () => this.active.press(1));
+    kb?.addCapture("TAB");
+    kb?.on("keydown-UP", () => this.step(0, -1));
+    kb?.on("keydown-DOWN", () => this.step(0, 1));
+    kb?.on("keydown-LEFT", () => this.step(-1, 0));
+    kb?.on("keydown-RIGHT", () => this.step(1, 0));
+    kb?.on("keydown-TAB", () => this.focus(this.column === 0 ? 1 : 0));
+    kb?.on("keydown-ENTER", () => this.key(false));
+    kb?.on("keydown-SPACE", () => this.key(true));
+    this.refresh();
     this.focus(0);
     const farm = this.scene.get("farm") as FarmScene;
     if (farm.shopWord) this.message.setText(farm.shopWord);
     farm.shopWord = "";
   }
 
-  private get active(): Menu {
-    return this.column === 0 ? this.buyMenu : this.sellMenu;
-  }
-
   private focus(column: 0 | 1): void {
     this.column = column;
+    this.tapped = false;
     this.buyMenu.setFocus(column === 0);
-    this.sellMenu.setFocus(column === 1);
-    this.refresh();
+    this.redraw();
+  }
+
+  private step(dx: number, dy: number): void {
+    if (this.column === 0) {
+      if (dy !== 0) this.buyMenu.move(dy);
+      else this.focus(1);
+      return;
+    }
+    const next = packStep(this.slotAt, dx, dy, PACK_COLS, this.pack.size);
+    if (next === "out") return this.focus(0);
+    if (next !== this.slotAt) audio.sfx("ui.move");
+    this.slotAt = next;
+    this.tapped = false;
+    this.redraw();
+  }
+
+  /** Enter (one) or Space (five, or all). */
+  private key(many: boolean): void {
+    if (this.column === 1) return this.sellSlot(this.slotAt, many);
+    if (many && furnStyle(this.stockName)) return;
+    this.buy(this.buyMenu.cursor, many ? 5 : 1);
+  }
+
+  private sellable(id: string): boolean {
+    const def = itemById(id);
+    return !!def && !def.keep;
+  }
+
+  private clickSlot(i: number, p: Phaser.Input.Pointer): void {
+    this.slotAt = i;
+    this.column = 1;
+    this.buyMenu.setFocus(false);
+    const stack = this.state.inventory.slot(i);
+    if (p.wasTouch) {
+      // A finger picks first; the two buttons sell.
+      this.tapped = !!stack;
+      audio.sfx("ui.move");
+      return this.redraw();
+    }
+    this.tapped = false;
+    const one = p.rightButtonDown() || (p.event as MouseEvent).shiftKey;
+    this.sellSlot(i, !one);
   }
 
   /**
@@ -187,11 +259,62 @@ export class ShopScene extends Phaser.Scene {
     this.refresh();
   }
 
-  /** Say what a row is: the one hovered, else the one under the column's cursor. */
-  private describe(column: 0 | 1, row?: number): void {
-    const menu = column === 0 ? this.buyMenu : this.sellMenu;
-    const at = row ?? menu.cursor;
-    const id = column === 0 ? this.buyIds[at] : this.sellIds[at];
+  private buy(row: number, n: number): void {
+    const g = this.state;
+    const id = this.buyIds[row];
+    if (id === undefined) return;
+    this.warned = undefined;
+    const def = itemById(id)!;
+    const price = offerPrice(g, this.stockName, id);
+    const many = furnStyle(this.stockName) ? 1 : n;
+    if (this.guestAsks({ kind: "buy", id, n: many, stock: this.stockName }))
+      return;
+    const refused = shopBuy(g, this.stockName, id, many);
+    if (refused !== undefined) {
+      audio.sfx("ui.error");
+      return this.say(refused);
+    }
+    audio.sfx("money.buy");
+    this.say(
+      this.hermit
+        ? `Bought an elderfruit for ${price}g and ate it.`
+        : `Bought ${def.name}${many > 1 ? ` x${many}` : ""} for ${price * many}g.`,
+    );
+  }
+
+  private sellSlot(i: number, all: boolean): void {
+    const g = this.state;
+    const stack = g.inventory.slot(i);
+    if (!stack) return;
+    const { id, count } = stack;
+    const def = itemById(id);
+    if (!def || def.keep) {
+      audio.sfx("ui.error");
+      return this.say("The shop does not buy that.");
+    }
+    const wanted = hallWants(g, id);
+    const warned = this.warned === id;
+    const n = sellCount(count, all, wanted, warned);
+    const held = all && wanted && !warned && count > 1;
+    this.warned = held ? id : undefined;
+    if (this.guestAsks({ kind: "sell", id, n })) {
+      if (held) this.say(`The village hall wants ${def.name}. Selling just 1.`);
+      return;
+    }
+    const mult = sellMultiplier(g.skills, id);
+    const earned = sell(g.inventory, g, id, n, mult);
+    g.cave.addEarnings(earned, g.day.clock.day + 1);
+    audio.sfx("money.sell");
+    this.say(
+      held
+        ? `Sold just 1: the village hall wants ${def.name}. Sell again for the rest.`
+        : `Sold ${n} ${def.name} for ${earned}g.`,
+    );
+  }
+
+  /** Say what a thing on sale is. */
+  private describeBuy(row: number): void {
+    const id = this.buyIds[row];
     if (id === undefined) return void this.about.setText("");
     const def = itemById(id);
     const tip = itemTip(id);
@@ -200,106 +323,91 @@ export class ShopScene extends Phaser.Scene {
       ? seedFacts(id, this.state.day.clock.day)
       : undefined;
     // Something to buy with no words of its own: its sell price would mislead.
-    const words =
+    const text =
       facts?.lines.join(" ") ??
       ABOUT[id] ??
-      (column === 1 || def?.description || tip.kind !== "Item" ? tip.text : "");
-    const wanted = column === 1 ? hallLine(this.state, id) : undefined;
-    const text = [words, wanted].filter(Boolean).join(" ");
+      (def?.description || tip.kind !== "Item" ? tip.text : "");
     this.about.setText(text ? `${tip.name}: ${text}` : tip.name);
+  }
+
+  /** Say what the slot under the mouse or cursor holds, else what the list points at. */
+  private describe(): void {
+    const at = this.hover ?? (this.column === 1 ? this.slotAt : undefined);
+    if (at === undefined) return this.describeBuy(this.buyMenu.cursor);
+    const g = this.state;
+    const stack = g.inventory.slot(at);
+    if (!stack) return void this.about.setText("");
+    const { id, count } = stack;
+    const tiers = g.toolTiers as Record<string, number>;
+    const tip = itemTip(id, tiers[id.replace("tool:", "")] ?? 0);
+    const def = itemById(id);
+    const unit = Math.floor(
+      (def?.sellPrice ?? 0) * sellMultiplier(g.skills, id),
+    );
+    const price = !this.sellable(id)
+      ? "The shop does not buy this."
+      : count > 1
+        ? `Sells for ${unit}g each, ${unit * count}g for all ${count}.`
+        : `Sells for ${unit}g.`;
+    // The price line comes first, so a long description cannot push it off.
+    const words = ABOUT[id] ?? (tip.kind === "Item" ? "" : tip.text);
+    this.about.setText(
+      `${tip.name}: ${[price, hallLine(g, id)].filter(Boolean).join(" ")}\n${words.replace(/\n/g, " ")}`,
+    );
   }
 
   private refresh(): void {
     const g = this.state;
-    this.money.setText(`Money ${g.money}g`);
     const stock = offerIds(g, this.stockName);
-    const buyRows: Row[] = stock.map((id) => {
-      const def = itemById(id)!;
+    const rows: Row[] = stock.map((id, row) => {
       const price = offerPrice(g, this.stockName, id);
-      const tryBuy = (n: number) => () => {
-        if (this.guestAsks({ kind: "buy", id, n, stock: this.stockName }))
-          return;
-        const refused = shopBuy(g, this.stockName, id, n);
-        if (refused === undefined) {
-          audio.sfx("money.buy");
-          this.say(
-            this.hermit
-              ? `Bought an elderfruit for ${price}g and ate it.`
-              : `Bought ${def.name}${n > 1 ? ` x${n}` : ""} for ${price * n}g.`,
-          );
-        } else {
-          audio.sfx("ui.error");
-          this.say(refused);
-        }
-      };
       // Said in words, not by colour.
       const short = price - g.money;
       return {
-        label: def.name,
+        label: itemById(id)!.name,
         icon: iconKey(id) ?? "",
         detail:
           short > 0
-            ? `${price}g\n${short}g short`
-            : `${price}g  have ${g.inventory.count(id)}`,
+            ? `${short}g short     ${price}g`
+            : `have ${g.inventory.count(id)}     ${price}g`,
+        coin: true,
+        faded: short > 0,
         buttons: furnStyle(this.stockName)
-          ? [{ text: "Buy", run: tryBuy(1) }]
-          : [
-              { text: "Buy 1", run: tryBuy(1) },
-              { text: "Buy 5", run: tryBuy(5) },
-            ],
+          ? []
+          : [{ text: "5", run: () => this.buy(row, 5) }],
       };
     });
     this.buyIds = stock;
-    this.buyMenu.setRows(buyRows);
+    this.buyMenu.setRows(rows);
+    this.redraw();
+  }
 
-    const ids: string[] = [];
-    for (let i = 0; i < g.inventory.size; i++) {
-      const slot = g.inventory.slot(i);
-      // Only what the shop can buy: tools and kept items have no sell price (`sell` refuses them).
-      const def = slot && itemById(slot.id);
-      if (slot && def && !def.keep && !ids.includes(slot.id)) ids.push(slot.id);
+  /** The purse, the backpack, its buttons and the line about the picked thing. */
+  private redraw(): void {
+    if (!this.pack) return;
+    this.purse.set(this.state.money);
+    this.pack.draw(this.column === 1 ? this.slotAt : undefined);
+    for (const b of this.sellButtons.splice(0)) b.destroy();
+    const stack = this.tapped
+      ? this.state.inventory.slot(this.slotAt)
+      : undefined;
+    if (stack && this.sellable(stack.id)) {
+      const w = (SIDE_W - 8) / 2;
+      const sellIt = (all: boolean) => () => this.sellSlot(this.slotAt, all);
+      this.sellButtons = [
+        button(this, SIDE_X, PACK_Y + 68, w, 48, "Sell 1", sellIt(false)),
+        button(
+          this,
+          SIDE_X + w + 8,
+          PACK_Y + 68,
+          w,
+          48,
+          "Sell all",
+          sellIt(true),
+        ),
+      ];
     }
-    this.sellIds = byName(ids);
-    const sellRows: Row[] = this.sellIds.map((id) => {
-      const def = itemById(id);
-      const count = g.inventory.count(id);
-      const mult = sellMultiplier(g.skills, id);
-      return {
-        label: `${def?.name ?? id}  x${count}`,
-        icon: iconKey(id) ?? "",
-        wanted: hallWants(g, id),
-        detail: `${Math.floor((def?.sellPrice ?? 0) * mult)}g`,
-        dim: !def,
-        buttons: [
-          {
-            text: "Sell 1",
-            run: () => {
-              if (this.guestAsks({ kind: "sell", id, n: 1 })) return;
-              const earned = sell(g.inventory, g, id, 1, mult);
-              g.cave.addEarnings(earned, g.day.clock.day + 1);
-              audio.sfx("money.sell");
-              this.say(`Sold 1 ${def?.name} for ${earned}g.`);
-            },
-          },
-          {
-            text: "Sell all",
-            run: () => {
-              if (this.guestAsks({ kind: "sell", id, n: count })) return;
-              const earned = sellAll(g.inventory, g, id, mult);
-              g.cave.addEarnings(earned, g.day.clock.day + 1);
-              audio.sfx("money.sell");
-              this.say(`Sold ${count} ${def?.name} for ${earned}g.`);
-            },
-          },
-        ],
-      };
-    });
-    this.sellMenu.setRows(sellRows);
-    if (sellRows.length === 0)
-      this.sellMenu.setRows([
-        { label: "Nothing to sell.", dim: true, buttons: [] },
-      ]);
-    this.describe(this.column);
+    this.describe();
   }
 
   private close(): void {

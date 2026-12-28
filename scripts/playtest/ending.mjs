@@ -132,6 +132,8 @@ await state(() => {
     for (let i = 0; i < n && inv.count(id) > 0; i++) hall.give("long-road", id);
 });
 await shot("handed-in");
+// The celebration takes the first press.
+await state(() => window.__game.scene.getScene("hall").party?.());
 await press("Escape");
 check(await up("heart-event"), "the last hand-in starts the Last Seat scene");
 await watch("seat", ["ls.8"]);
