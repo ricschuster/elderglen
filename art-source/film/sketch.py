@@ -422,6 +422,34 @@ def valley_river(c, sky, land, water, s):
         c.rect(x + 6 * math.sin(s + i), 270 + i * 7, 26, 2, mix(water, (255, 255, 255), 0.25))
 
 
+BRIDGE = json.loads((ART / "bridge.json").read_text())
+
+
+def painted_bridge(c, light, n, s, people=None):
+    """The painted river with the first n stones of the bridge; dawn is always whole. people(c) draws on the deck."""
+    c.lay(picture(f"bridge-{light}"))
+    row = BRIDGE["water"]["rows"].index(light)
+    water = picture("bridge-water").crop((int(s * 2.5) % 3 * W, row * H, int(s * 2.5) % 3 * W + W, row * H + H))
+    if light != "dawn":
+        stack = max(i for i, k in enumerate(BRIDGE["stack"]["from_pieces"]) if int(n) >= k)
+        c.lay(cell(f"bridge-stack-{light}", stack, *BRIDGE["stack"]["cell"]), *BRIDGE["stack"]["at"])
+        # each shade fades in over two stones so the water never jumps
+        shades = BRIDGE["shade"]["from_pieces"]
+        for i, k in enumerate(shades):
+            if n >= k and (i + 1 == len(shades) or n < shades[i + 1] + 2):
+                c.lay(cell(f"bridge-shade-{light}", i, W, H), k=1.0 if i == 0 or n >= k + 2 else (n - k) / 2)
+    c.lay(water)
+    if light != "dawn":
+        stones = picture(f"bridge-stones-{light}")
+        for piece in BRIDGE["pieces"]["list"][: int(n)]:
+            x, y, w, h = piece["cell"]
+            c.lay(stones.crop((x, y, x + w, y + h)), *piece["at"])
+    if people:
+        people(c)
+    if light == "dawn" or n >= len(BRIDGE["pieces"]["list"]):
+        c.lay(picture(f"bridge-front-{light}"))
+
+
 def goodbye(c, t, s):
     valley_river(c, ((30, 34, 64), (120, 104, 124)), (146, 156, 178), (54, 66, 96), s)
     bridge(c, 214)

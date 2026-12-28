@@ -305,11 +305,11 @@
         "cell": [
           1458,
           0,
-          97,
-          56
+          103,
+          63
         ],
         "at": [
-          88,
+          82,
           188
         ]
       },
@@ -317,10 +317,10 @@
         "n": 22,
         "part": "deck 4",
         "cell": [
-          1556,
+          1562,
           0,
-          105,
-          54
+          111,
+          61
         ],
         "at": [
           483,
@@ -331,7 +331,7 @@
         "n": 23,
         "part": "deck 1",
         "cell": [
-          1662,
+          1674,
           0,
           120,
           52
@@ -345,7 +345,7 @@
         "n": 24,
         "part": "deck 3",
         "cell": [
-          1783,
+          1795,
           0,
           127,
           50
@@ -359,7 +359,7 @@
         "n": 25,
         "part": "deck 2",
         "cell": [
-          1911,
+          1923,
           0,
           130,
           47
@@ -373,7 +373,7 @@
         "n": 26,
         "part": "back 0",
         "cell": [
-          2042,
+          2054,
           0,
           117,
           25
@@ -387,7 +387,7 @@
         "n": 27,
         "part": "back 3",
         "cell": [
-          2160,
+          2172,
           0,
           108,
           28
@@ -401,7 +401,7 @@
         "n": 28,
         "part": "back 1",
         "cell": [
-          2269,
+          2281,
           0,
           111,
           21
@@ -415,7 +415,7 @@
         "n": 29,
         "part": "back 2",
         "cell": [
-          2381,
+          2393,
           0,
           143,
           26
@@ -429,13 +429,13 @@
         "n": 30,
         "part": "near 0",
         "cell": [
-          2525,
+          2537,
           0,
-          104,
-          36
+          108,
+          48
         ],
         "at": [
-          86,
+          82,
           203
         ]
       },
@@ -443,10 +443,10 @@
         "n": 31,
         "part": "near 4",
         "cell": [
-          2630,
+          2646,
           0,
-          104,
-          34
+          107,
+          46
         ],
         "at": [
           487,
@@ -457,7 +457,7 @@
         "n": 32,
         "part": "near 1",
         "cell": [
-          2735,
+          2754,
           0,
           119,
           31
@@ -471,7 +471,7 @@
         "n": 33,
         "part": "near 3",
         "cell": [
-          2855,
+          2874,
           0,
           121,
           29
@@ -485,7 +485,7 @@
         "n": 34,
         "part": "near 2",
         "cell": [
-          2977,
+          2996,
           0,
           124,
           31
@@ -531,6 +531,13 @@
       8,
       236
     ],
+    "from_pieces": [
+      0,
+      1,
+      7,
+      15,
+      25
+    ],
     "cells": [
       "full",
       "three quarters",
@@ -538,7 +545,7 @@
       "one quarter",
       "gone"
     ],
-    "note": "opaque with its ground; the first cell is what the pictures already show"
+    "note": "use the last cell whose from_pieces is at most n, in both lights; opaque with its ground; the first cell is what the pictures already show"
   },
   "water": {
     "file": "bridge-water.png",

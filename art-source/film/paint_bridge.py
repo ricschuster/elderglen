@@ -326,9 +326,9 @@ def draw_ground(s):
     s.paint(land, v, c["land"])
     # The banks, falling to the water: broken by ledges that follow the river.
     ledge = noise2(H, W, 9, 9, 61) + 0.5 * noise2(H, W, 3.5, 4, 62)
-    slope = land & (DROP > 0) & ~WATER
+    slope = land & (DROP > np.maximum(0.015, 0.07 + 0.09 * ledge)) & ~WATER
     facing = np.where(XX < 380, -0.5, 0.5)  # the light comes from the west and falls on the east bank
-    bank = 3.9 + facing - 2.6 * DROP + 0.95 * ledge + 0.7 * (DROP < 0.12)
+    bank = 3.9 + facing - 2.6 * DROP + 0.95 * ledge + 0.6 * ((DROP < 0.2) & (noise2(H, W, 11, 16, 63) > 0.15))
     s.paint(slope, bank, c["slope"])
     # Roads.
     for near, inner in ((ROAD_W, 1), (ROAD_E, 1), (ROAD_UP, 0)):
@@ -427,7 +427,7 @@ def draw_shore(s):
                     s.put(px + lean * high, py - int(high) - i, c["wood"][2 if not (s.cold and i == 2) else 4])
 
 
-def rock(s, x, y, w, h):
+def rock(s, x, y, w, h, under=None):
     r = np.random.default_rng(x * 7 + y)
     c = s.c["stone"]
     top = np.convolve(r.uniform(-0.6, 0.6, w + 4), np.ones(3) / 3, "valid")
@@ -444,7 +444,7 @@ def rock(s, x, y, w, h):
             else:
                 s.put(x + i, y - j, c[max(0, q)])
     for i in range(-1, w + 2):
-        s.put(x + i, y + 1, s.c["water"][0])
+        s.put(x + i, y + 1, s.c["water"][0] if under is None else under)
 
 
 # ---------------------------------------------------------------- trees
@@ -715,7 +715,7 @@ def parapet_layer(near):
     return s
 
 
-def shape(s):
+def shape(s, least=0.0):
     """Steps for every stone: a dark joint, a lit upper left edge, a shaded lower right one."""
     lab = s.label
     on = lab >= 0
@@ -726,7 +726,7 @@ def shape(s):
     # Knock off some corners so that no stone is a plain box.
     corner = on & ~joint & ((~left & ~up) | (~left & np.roll(joint, -1, 0)) | (~up & np.roll(joint, -1, 1)))
     chip = corner & (noise2(H, W, 2, 2, 208) > -0.35)
-    v = np.where(on, TONES[lab + 1], 0) + s.shade
+    v = np.maximum(TONES[lab + 1] + s.shade, least)
     v = v + (GRAIN > 0.62) - (GRAIN < -0.66)
     top = on & ~up
     side = on & ~left & up
@@ -822,7 +822,8 @@ def extrude(mask):
     return back, src
 
 
-def extruded_steps(mask):
+def extruded_steps(mask, flat=False):
+    """Steps for a piece's depth: is it a top, and is it a mossy spot of a side."""
     back, src = extrude(mask)
     sy, sx = src[..., 0], src[..., 1]
     first = np.where(mask.any(0), np.argmax(mask, 0), 999)
@@ -831,15 +832,20 @@ def extruded_steps(mask):
         near = [first[q] for q in range(max(0, x - 3), min(W, x + 4)) if first[q] < 999]
         steep[x] = (max(near) - min(near)) / max(1, len(near) - 1)
     is_top = (steep[sx] < 2.2) & (sy - first[sx] <= np.ceil(steep[sx]))
-    along = back + (sy // 13) * 7
-    v = np.where(is_top, 4.0, 2.2) + 0.7 * (GRAIN > 0.4) - 0.8 * (GRAIN < -0.5)
-    rows = np.where(is_top, back % 10 == 0, np.isin(sy, (264, 276, 290, 303)))
-    v = np.where(rows | (along % 15 == 0), 1 - (~is_top), v)
-    v = np.where(~is_top, v - np.clip((back - 10) / 14, 0, 1), v)
-    return back > 0, np.clip(np.floor(v), 0, 6).astype(int), is_top
+    if flat:  # the upper stones show no dark side towards their neighbours
+        is_top |= True
+    course = np.searchsorted((264, 276, 290, 303), sy, side="right")
+    along = back + course * 7
+    side = ~is_top
+    block = np.array([2.0, 2.9, 2.3, 3.1, 1.9, 2.6])[(course * 5 + along // 14 * 3) % 6]
+    v = np.where(is_top, 4.0, block - 0.8 * (back > 20)) + 0.7 * (GRAIN > 0.5) - 0.8 * (GRAIN < -0.65)
+    joint = np.where(is_top, (back % 10 == 0) & (steep[sx] < 0.7), np.isin(sy, (264, 276, 290, 303)) | (along % 14 == 0))
+    v = np.where(joint, np.where(is_top, 1, 0), v)
+    moss = side & ((joint & (MOSS > 0.15)) | (sy >= 310 - 3 * MOSS))
+    return back > 0, np.clip(np.floor(v), 0, 6).astype(int), is_top, moss
 
 
-STEPS = {id(layer): shape(layer) for layer in (FACE, FLAGS, NEAR, BACK)}
+STEPS = {id(layer): shape(layer, 2.5 if layer is BACK else 0) for layer in (FACE, FLAGS, NEAR, BACK)}
 
 
 def snow_and_moss(s, layer, mask, v, joint):
@@ -848,9 +854,11 @@ def snow_and_moss(s, layer, mask, v, joint):
     out = c["stone"][v]
     lab = layer.label
     if layer is FLAGS:
+        # Pale worn slabs with quiet joints, so that the deck does not read as one more wall.
         floor = mask & (OFF < 33)
-        q = 2.5 + 0.7 * GRAIN + 0.8 * noise2(H, W, 4, 22, 214) - 1.0 * joint - 1.3 * (OFF < -5) + 0.5 * (np.abs(OFF - 6) < 6)
-        out[floor] = c["path"][np.clip(np.floor(q), 0, 4).astype(int)][floor]
+        slab = np.array([4.1, 4.6, 5.0, 4.4, 5.2])[(lab * 7) % 5]
+        q = slab + 0.35 * (GRAIN > 0.5) - 0.7 * (GRAIN < -0.75) - 1.6 * joint - 1.2 * (OFF < -6)
+        out[floor] = c["stone"][np.clip(np.floor(q), 0, 5).astype(int)][floor]
     if s.cold:
         top_edge = mask & (np.roll(lab, 1, 0) != lab)
         if layer in (NEAR, BACK):
@@ -863,13 +871,14 @@ def snow_and_moss(s, layer, mask, v, joint):
             out[lay & (YY == first)] = c["cap"][4]
             out[lay & (YY - first == thick - 1)] = c["cap"][1]
         elif layer is FLAGS:
-            swept = np.isin(lab, [lab[y, x] for name, (_, x, y) in NUMBER_AT.items() if name[0] == "deck"])
-            swept &= s.light == "frost"  # the numbered flags have been brushed clean
-            out[mask & swept & (OFF < 33)] = c["stone"][np.clip(v - 1, 1, 3)][mask & swept & (OFF < 33)]
-            drift = mask & ~swept & (OFF < 33) & ((noise2(H, W, 4, 18, 212) > -0.05) | (OFF < -4))
+            # Long drifts lie against both parapets; feet have worn a line along the middle.
+            # What the near parapet hides later is only dusted.
+            away = np.where(OFF < 9, np.abs(OFF - 0.5) / 7, 0.38)
+            heap = away + 0.55 * noise2(H, W, 7, 46, 212) + 0.2 * noise2(H, W, 2.5, 15, 215)
+            drift = mask & (OFF < 33) & (heap > 0.42)
             out[drift] = c["cap"][2]
-            out[drift & (GRAIN > 0.25)] = c["cap"][3]
-            out[drift & (GRAIN < -0.5)] = c["cap"][1]
+            out[drift & (heap > 0.85)] = c["cap"][3]
+            out[drift & (heap < 0.52)] = c["cap"][1]
             out[mask & (OFF == 33) & (noise1(W, 9, 213)[None, :] > -0.3)] = c["cap"][3]
         else:
             caps = np.isin(lab, [i for i, n in enumerate(layer.names) if n[0] == "nose" and n[2] == 262])
@@ -932,6 +941,38 @@ def number_spot(name):
 NUMBER_AT = {name: number_spot(name) for name in ORDER}
 
 
+def rooted_ends(s, west):
+    """What grows, lies and drifts over the foot of the bridge where it meets the bank, on clear ground."""
+    t = Scene(s.light)
+    t.img[:] = (1, 2, 3)
+    r = np.random.default_rng(71 if west else 72)
+    x0, x1 = (85, 128) if west else (549, 592)
+    foot = np.round(deck(XS)).astype(int) + 38
+    rag = noise1(W, 5, 216)
+    for x in range(x0, x1):
+        end = min(x - x0, x1 - 1 - x)
+        low = foot[x] + (0 if end > 3 else -2)
+        for y in range(low, low + 2 + int(rag[x] > 0) + int(rag[x] > 0.5)):
+            t.put(x, y, s.c["land"][1 if y < low + 2 else 2])
+    stones = ((92, 6, 11, 7), (112, 5, 8, 5)) if west else ((575, 6, 12, 7), (559, 4, 7, 5))
+    for x, down, w, h in stones:
+        rock(t, x, int(foot[x]) + down, w, h, s.c["land"][1])
+    if s.cold:  # snow blown up against the foot, highest at the end post
+        for x in range(x0 - 3, x1):
+            u = (x - x0) / (x1 - x0) if west else (x1 - x) / (x1 - x0)
+            up = 5.5 * (1 - u) + 3.2 * rag[x] - 1.5
+            for j in range(int(round(up))):
+                t.put(x, foot[x] + 1 - j, s.c["cap"][3 if j >= up - 1.6 else 2])
+    spots = (86, 91, 99, 106, 110) if west else (561, 566, 570, 579, 588, 591)
+    ramp = s.c["land"]
+    for k, x in enumerate(spots):
+        if s.cold and k % 3 != 1:
+            continue
+        tones = [ramp[1], s.c["reed"][1], s.c["reed"][2]] if s.cold else ramp[(1, 2)[k % 2] : 6]
+        blades(t, x, int(foot[x]) + 3 + k % 3, int(r.integers(6, 11)), r, tones)
+    return t.img, (t.img != (1, 2, 3)).any(-1)
+
+
 def paint_pieces(s, numbers=True):
     """Each piece as an RGBA picture, in building order."""
     out = []
@@ -942,19 +983,23 @@ def paint_pieces(s, numbers=True):
         cell = np.zeros((H, W, 4), np.uint8)
         if layer is FACE:
             # One row of overlap with the footings, so that their snowy top leaves no line.
-            deep, dv, is_top = extruded_steps(mask | (np.roll(mask, 1, 0) & FOOTINGS))
+            deep, dv, is_top, moss = extruded_steps(mask | (np.roll(mask, 1, 0) & FOOTINGS), name[0] == "middle" or not name[-1].endswith("low"))
             deep &= ~built
             rgbs = s.c["stone"][dv]
             if s.cold:
                 rgbs[is_top & (MOSS > 0.1)] = s.c["cap"][2]
             else:
-                rgbs[~is_top & (MOSS + 0.5 * (YY > 280) > 0.7)] = s.c["cap"][0]
+                rgbs[moss] = s.c["cap"][0]
             cell[deep, :3] = rgbs[deep]
             cell[deep, 3] = 255
         own = snow_and_moss(s, layer, mask, v, joint)
         cell[mask, :3] = own[mask]
         cell[mask, 3] = 255
-        if numbers:
+        if name in (("deck", 0), ("deck", 4), ("near", 0), ("near", 4)):
+            grown, m = rooted_ends(s, name[1] == 0)
+            cell[m, :3] = grown[m]
+            cell[m, 3] = 255
+        if numbers and name[0] != "deck":
             _, x, y = NUMBER_AT[name]
 
             def chalk(px, py, cell=cell):
@@ -973,14 +1018,15 @@ def over(img, cell):
 
 
 def draw_footings(s):
-    deep, dv, is_top = extruded_steps(FOOTINGS)
-    rgbs = s.c["stone"][np.where(is_top, dv, np.maximum(0, dv - 1))]
+    deep, dv, is_top, moss = extruded_steps(FOOTINGS)
+    rgbs = s.c["stone"][dv]
     if s.cold:
         rgbs[is_top & (MOSS > -0.25)] = s.c["cap"][2]
         rgbs[is_top & (MOSS > 0.4)] = s.c["cap"][3]
     else:
-        rgbs[MOSS > 0.25] = s.c["cap"][1]
-        rgbs[(MOSS > 0.25) & (GRAIN > 0.2)] = s.c["cap"][2]
+        rgbs[is_top & (MOSS > 0.35)] = s.c["cap"][1]
+        rgbs[is_top & (MOSS > 0.35) & (GRAIN > 0.2)] = s.c["cap"][2]
+        rgbs[moss] = s.c["cap"][0]
     s.img[deep] = rgbs[deep]
     v, joint = STEPS[id(FACE)]
     own = snow_and_moss(s, FACE, FOOTINGS, v, joint)
@@ -1033,7 +1079,6 @@ COURSES = [  # stones of the front row, from the ground up: width of each
 
 def draw_stack(s, left):
     """A neat pile in four courses and three rows deep; left is how many courses still lie there."""
-    c = s.c["stone"]
     # The last stones built came down first and lie lowest; the even numbers are in the rows behind.
     number = 1
     high = 11
@@ -1228,8 +1273,9 @@ def main():
             "files": {"frost": "bridge-stack-frost.png", "spring": "bridge-stack-spring.png"},
             "cell": [STACK[2], STACK[3]],
             "at": [STACK[0], STACK[1]],
+            "from_pieces": [0, 1, 7, 15, 25],
             "cells": ["full", "three quarters", "half", "one quarter", "gone"],
-            "note": "opaque with its ground; the first cell is what the pictures already show",
+            "note": "use the last cell whose from_pieces is at most n, in both lights; opaque with its ground; the first cell is what the pictures already show",
         },
         "water": {"file": "bridge-water.png", "cell": [W, H], "frames": 3, "rows": ["dawn", "frost", "spring"], "note": "draw under the pieces"},
         "front": {
