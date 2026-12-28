@@ -22,6 +22,8 @@ copy on `docs/lore-talk`).
 - **After the first two paintings:** the quality and resolution of `art/film/doorsill.png` are right and set the bar for every
   shot. The close-up of Highsill, cut out of the wide land and enlarged about three times, was "much too pixely". So every
   picture is painted at 640x360 or larger and shown at the same pixel size; none is ever enlarged. Highsill gets its own picture.
+- **Then:** draft the whole film without further stops, keep the review steps, and show it when it is at least 80% polished, 90% if
+  that can be reached with confidence.
 - **After the rough cut:** the story and scenes are good. **The lamps are never in a row.** The valley is the west end and Highsill
   the east end; the other ten are spread over the land between, on roads that branch and meet. Not one spoke for each lamp either.
 - **The narrator is George** (`bm_george`), unblended and calm: each sentence spoken whole at a normal pace, with silence between
