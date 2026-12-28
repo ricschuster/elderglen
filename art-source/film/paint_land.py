@@ -19,16 +19,18 @@ sys.path.insert(0, str(HERE.parent / "title"))
 from title_common import bayer, clean, noise1, noise2, rgb, smooth  # noqa: E402
 
 OUT = HERE.parents[1] / "art" / "film"
-NAMES = ("land.png", "land-snow.png", "land-city.png", "land-lights.png", "land.json")
+NAMES = ("land.png", "land-snow.png", "land-city.png", "land-city-lit.png", "land-lights.png")
+NAMES += ("land-light-city.png", "land.json")
 
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 BAY = bayer(H, W)
 CELL = 96
 
-# The approved layout, as in sketch.py. House 1 (Highsill) first, house 12 (the valley) last.
-ROAD = [(588, 200), (520, 262), (566, 330), (430, 322), (462, 212), (384, 166), (312, 208)]
-ROAD += [(346, 270), (244, 324), (206, 164), (156, 238), (48, 282)]
+# Where the houses stand (their feet), house 1 (Highsill) first and house 12 (the valley) last. The lamps are
+# never in a row (owner, 2026-12-28); land.json hands these places on to the film.
+ROAD = [(588, 200), (520, 262), (566, 340), (436, 296), (460, 216), (384, 166), (312, 196)]
+ROAD += [(346, 274), (244, 342), (206, 178), (156, 238), (48, 282)]
 WAYS = [(0, 1), (0, 4), (1, 2), (1, 3), (3, 7), (4, 5), (4, 7), (5, 6), (6, 7), (6, 9), (6, 10)]
 WAYS += [(7, 8), (8, 10), (10, 11)]
 RIVER = [(150, 132), (128, 146), (112, 190), (88, 224), (104, 262), (92, 300), (116, 360), (122, 380)]
@@ -57,19 +59,19 @@ GREEN = {
     "thatch": cols("1a1526 2b2234 40333f 5b484a 796254 988063"),
     "slate": cols("161b30 232a42 343d56 4a546b 667084 858c96"),
 }
-SNOW = {
-    "meadow": cols("2b3a5e 3d4e74 52658c 6a7ea3 8496b8 a0b0cb bfcbdd"),
-    "plain": cols("33405f 465576 5c6c8f 7585a5 8f9dba abb7ce c8d1df"),
-    "heath": cols("303a5b 434e70 596587 717e9d 8a96b2 a6b0c7 c4ccda"),
-    "marsh": cols("28385b 394b70 4d6087 65799e 7e92b3 9bacc7 bac8da"),
-    "fir": cols("0a1528 13233a 22374f 4d6386 8094b5 b3c1d6"),
-    "leaf": cols("171a30 262941 3a3c55 565a75 7f8eae a5b4ce c6d1e0"),
-    "path": cols("33354f 484a62 5b5d74 787a8e"),
-    "water": cols("17254a 243860 3b5179 5b7096 8695b3 b3b2c4"),
-    "soil": cols("333650 4a5270 7484a6"),
-    "reed": cols("2d3043 4d4d58 7c7a77 aab4c8"),
-    "thatch": cols("1f1c30 33304a 5a6a90 8194b6 a3b3cd c5d0df"),
-    "slate": cols("1b2038 2c3550 5a6a90 8194b6 a3b3cd c5d0df"),
+SNOW = {  # a deep blue night: every snow surface steps through the same few blues
+    "meadow": cols("172240 202d50 2a3a60 36476e 44557d 53648b 66779c"),
+    "plain": cols("1b2643 263253 313f63 3d4d71 4a5b80 596a8e 6a7a9c"),
+    "heath": cols("1b2341 272f50 333d5f 3f4a6c 4b587b 596788 6a7698"),
+    "marsh": cols("162240 1e2c4e 28395e 34466c 42547b 516289 627498"),
+    "fir": cols("08111f 0e1a2d 172740 263858 3b4c74 53648b"),
+    "leaf": cols("0f142a 1a1f36 262b45 333d5c 44557d 53648b 66779c"),
+    "path": cols("171b31 23263d 30324a 3d4058"),
+    "water": cols("0c1430 142145 1c2d52 2b3f62 3c4f76 55618a"),
+    "soil": cols("26355a 2a3a60 31426a"),
+    "reed": cols("181d31 2c3045 4b4f62 66779c"),
+    "thatch": cols("13132a 201f38 2f3d62 44557d 53648b 66779c"),
+    "slate": cols("111730 1c2540 2f3d62 44557d 53648b 66779c"),
 }
 LIME = cols("23233c 393a54 53536b 6f6d7e 8d8890")
 STONE = cols("1a1e34 2b3049 40465d 5a5f72 7a7c88")
@@ -150,6 +152,11 @@ def band(points, half, flat=0.6):
 
 
 ROADS = [way(a, b) for a, b in WAYS]
+# The two eastern roads join just outside Highsill's gate and go up to the first house as one.
+GATE = (556, 217)
+UP = [(552, 221), (556, 214), (566, 208), (578, 204), (587, 201)]
+ROADS[0] = spline([*UP[::-1], (546, 229), (537, 238), (532, 249), (521, 261)])
+ROADS[1] = spline([*UP[::-1], (541, 225), (522, 224), (503, 229), (482, 225), (461, 217)])
 # The last road meets the river square on, so that its bridge can lie level.
 ROADS[-1] = spline([(156, 238), (140, 239), (127, 247), (114, 253), (86, 254), (70, 259), (57, 268), (49, 282)])
 road_d, road_s = band(np.concatenate(ROADS), lambda y: 1.25 + max(0, y - 160) / 130)
@@ -235,9 +242,10 @@ def relief():
 def zones():
     """Which kind of ground lies where: 0 meadow, 1 plain, 2 heath, 3 marsh."""
     n = 9 * rows_noise(9, 51, 9) + 9 * rows_noise(3, 52, 14)
+    bite = 0.24 * noise2(H, W, 2.6, 8, 84) + 0.16 * noise2(H, W, 1.3, 4, 85)
     z = np.zeros((H, W), int)
     z[((XX - 492) / 112) ** 2 + ((YY - 244) / 42) ** 2 < 1 + n * 0.045] = 1
-    z[((XX - 640) / 122) ** 2 + ((YY - 340) / 66) ** 2 < 1 + n * 0.04] = 2
+    z[((XX - 640) / 122) ** 2 + ((YY - 340) / 66) ** 2 < 1 + n * 0.035 + bite] = 2
     z[((XX - 372) / 116) ** 2 + ((YY - 334) / 44) ** 2 < 1 + n * 0.035] = 3
     return z
 
@@ -250,7 +258,7 @@ def pools():
     p = (n + 1.1 * mid - 0.75 > 0) & (far >= 0.35) & (YY > 288)
     for i in (3, 7, 8):
         x, y = ROAD[i]
-        p &= ~((np.abs(XX - x) < 24) & (YY > y - 24) & (YY < y + 6))
+        p &= ((XX - x) / (52 if i == 8 else 34)) ** 2 + ((YY - y + 4) / 21) ** 2 > 1.25 + 0.6 * n
     grown = sum(np.roll(p, s, a) for a in (0, 1) for s in (1, -1)) >= 2
     return grown & p & (YY > 280)
 
@@ -259,8 +267,8 @@ LIGHT, ZONE, POOL = relief(), zones(), pools()
 keep |= POOL
 
 BIG = [  # big old trees of the middle west: foot, width, height
-    (186, 226, 25, 26), (131, 219, 21, 23), (214, 250, 27, 28), (252, 232, 22, 23), (187, 283, 30, 30),
-    (142, 279, 24, 26), (232, 288, 25, 26), (270, 263, 23, 24), (137, 322, 29, 31), (283, 229, 17, 18),
+    (186, 226, 25, 26), (131, 219, 29, 20), (214, 250, 27, 28), (252, 232, 22, 23), (187, 283, 30, 30),
+    (142, 279, 24, 26), (232, 288, 25, 34), (270, 263, 23, 24), (137, 322, 29, 31), (283, 229, 17, 18),
     (178, 336, 28, 29), (152, 200, 18, 19),
 ]
 FIELDS = [  # tidy fields by the valley's house: corners, row spacing, crop or soil
@@ -321,12 +329,14 @@ def plant():
             out.append(("fir" if fir else "tree", px, py, w, h, seed))
         y += 3.5 * z
     # Lone trees that mark places: plains, heath and the river bank.
-    for x, y, w, h in ((494, 232, 13, 13), (424, 246, 12, 12), (560, 246, 12, 13), (28, 246, 14, 15), (70, 246, 11, 12)):
-        out.append(("tree", x, y, w, h, x * 31 + y))
+    for x, y, w, h in ((508, 212, 12, 12), (420, 250, 12, 12), (508, 292, 13, 13), (560, 246, 12, 13), (28, 246, 14, 15), (70, 246, 11, 12)):
+        if not keep[y - h : y + 1, max(0, x - w // 2) : x + w // 2].any():
+            out.append(("tree", x, y, w, h, x * 31 + y))
     return out
 
 
 TREES = plant()
+MASS = noise2(H, W, 7, 21, 83)
 PATCH = noise2(H, W, 15, 40, 77) + 0.35 * noise2(H, W, 7, 19, 78)
 
 
@@ -391,7 +401,7 @@ def draw_mountains(p):
     v += 0.7 * np.exp(-(((XX - 40) / 170) ** 2))
     crest = (depth < 12 + 6 * noise1(W, 9, 25)[None, :]) & (slope[None, :] > 0.1)
     v = np.where(crest & (top[None, :] < 92), v + 0.9, np.minimum(v, 3.2))
-    tone = MTN if not p.snow else cols("26325a 36446e 4d5c86 6b79a0 8d98b8 b0b4c9")
+    tone = MTN if not p.snow else cols("161e40 1f294e 2a365f 38456f 4b5882 66709a")
     p.paint(mask, v + (0.35 if p.snow else 0), tone, 0.0, 3)
     edge = mask & (depth < 1) & (slope[None, :] > 0.05)
     p.img[edge] = tone[5]
@@ -406,10 +416,10 @@ def draw_mountains(p):
     n = noise1(W + 400, 19, 33)
     pos = np.clip(XX + 200 - depth * 0.9, 1, W + 397).astype(int)
     v = 1.1 + 2.0 * np.clip(n[pos] - n[pos + 2], -0.3, 0.2) + np.clip(depth / 20, 0, 1.3)
-    tone = RANGE if not p.snow else cols("223152 30426a 465a82 60759b")
+    tone = RANGE if not p.snow else cols("121c38 1a2745 243455 304265")
     p.paint(depth >= 0, v, tone, 0.0, 3)
     # Evening mist at the mountains' feet, in flat streaks.
-    pale = cols("3d5273 56678a") if not p.snow else cols("6f83aa 8d9cbd")
+    pale = cols("3d5273 56678a") if not p.snow else cols("324468 42537a")
     for cx, cy, w in ((62, 126, 96), (196, 128, 70), (262, 125, 60), (356, 127, 110), (470, 126, 84), (560, 128, 100), (420, 123, 44)):
         n = noise1(W, 11, cx)
         for x in range(max(0, cx - w // 2), min(W, cx + w // 2)):
@@ -445,10 +455,12 @@ def draw_ground(p):
         row = np.floor(u + 0.5).astype(int) % gap
         soil, leaf = p.r["soil"], p.r["leaf"]
         p.img[m] = soil[1]
-        p.img[m & (row == 0)] = soil[0] if not p.snow else soil[2]
+        p.img[m & (row == 0)] = soil[2 if p.snow else 0]
+        if p.snow:
+            continue  # two close tones only: the lamp beside these fields must win
         if kind == "crop":
-            p.img[m & (row == 1)] = leaf[3] if not p.snow else p.r["meadow"][4]
-            p.img[m & (row == 1) & (YY % 3 == 0)] = leaf[4] if not p.snow else p.r["meadow"][3]
+            p.img[m & (row == 1)] = leaf[3]
+            p.img[m & (row == 1) & (YY % 3 == 0)] = leaf[4]
         else:
             p.img[m & (row == 1)] = soil[2]
 
@@ -511,8 +523,8 @@ def draw_grass(p, v):
 
 def draw_marks(p):
     """What people left on the land: ricks on the plains, dry stone walls on the downs."""
-    straw = cols("2a2632 4a4344 6d614f 8f8058") if not p.snow else cols("2a2c42 4c5068 93a3c2 c5d0df")
-    for x, y in ((470, 244), (482, 247), (476, 253), (452, 262), (424, 262)):
+    straw = cols("2a2632 4a4344 6d614f 8f8058") if not p.snow else cols("181b30 2b3350 4a5b80 66779c")
+    for x, y in ((438, 268), (470, 246), (478, 250), (452, 262), (424, 262)):
         for j in range(6):
             half = (1, 2, 3, 3, 3, 2)[j]
             for i in range(-half, half + 1):
@@ -532,7 +544,7 @@ def draw_marks(p):
 
 def draw_rocks(p):
     """Grey rock breaking through beside the mountain road and on the heath."""
-    tone = STONE if not p.snow else cols("1d233b 333a55 6b7ca2 9aabc8 bcc8da")
+    tone = STONE if not p.snow else cols("12172c 20273f 36476e 53648b 66779c")
     for x, y, w, h in (
         (352, 170, 13, 8), (440, 178, 15, 9), (452, 181, 9, 6), (258, 178, 13, 8), (268, 180, 8, 5), (176, 174, 11, 7), (298, 172, 9, 6),
         (606, 296, 13, 8), (622, 302, 9, 5), (538, 308, 9, 5), (598, 340, 14, 8), (628, 246, 13, 8), (548, 226, 9, 5),
@@ -553,7 +565,13 @@ def draw_rocks(p):
 # ---------------------------------------------------------------- trees and reeds
 
 
-def crown(p, cx, by, w, h, c, seed):
+# Two old trees with outlines of their own: one low and spreading, one tall with a dropped bough.
+SPREAD = [(-0.45, -0.5, 0.5, 0.42), (0.35, -0.62, 0.45, 0.36), (0.7, -0.35, 0.32, 0.25), (-0.76, -0.3, 0.26, 0.22), (0, -0.34, 0.6, 0.28)]
+TALL = [(-0.12, -0.74, 0.46, 0.26), (0.42, -0.52, 0.46, 0.22), (-0.5, -0.42, 0.44, 0.2), (0.12, -0.26, 0.5, 0.18), (-0.74, -0.16, 0.26, 0.13)]
+OWN = {(131, 219): SPREAD, (232, 288): TALL}
+
+
+def crown(p, cx, by, w, h, c, seed, own=None):
     """A leafy crown of round lobes, lit from the upper left (from the title picture)."""
     r = np.random.default_rng(seed)
     n = len(c)
@@ -563,6 +581,7 @@ def crown(p, cx, by, w, h, c, seed):
         a = math.pi * (k + 0.5) / count + r.uniform(-0.2, 0.2)
         lobes.append((math.cos(a) * 0.58, -0.38 - math.sin(a) * 0.3, 0.42, r.uniform(0.27, 0.34)))
     lobes += [(-0.5, -0.2, 0.45, 0.2), (0.5, -0.2, 0.45, 0.2)]
+    lobes = own or lobes
     clump = r.uniform(-1, 1, (64, 64))
     for y in range(max(0, int(by - h - 2)), min(H, int(by + 2))):
         for x in range(max(0, int(cx - w / 2 - 2)), min(W, int(cx + w / 2 + 3))):
@@ -586,6 +605,15 @@ def crown(p, cx, by, w, h, c, seed):
 def fir(p, cx, by, h, w, c):
     """A spruce in tiers, lit on its left."""
     h, cx = max(4, int(round(h))), int(cx)
+    if by < 151:
+        # The rear rows melt into soft masses: one tone a tree, taken from a broad patch.
+        j = int(np.clip(by, 0, H - 1))
+        mass = max(1.0, 2.5 + 1.6 * MASS[j, int(np.clip(cx, 0, W - 1))])
+        for i in range(h):
+            half = 0.4 + (w / 2 - 0.4) * i / h
+            for x in range(int(round(cx - half)), int(round(cx + half)) + 1):
+                p.put(x, int(by) - h + i, c[int(np.clip(mass - (i > h - 3), 0, len(c) - 1))])
+        return
     step = 3 if h < 9 else 4
     for i in range(h):
         half = 0.3 + (w / 2 - 0.6) * i / h + (i % step) / step * (0.5 + w * 0.1)
@@ -602,6 +630,9 @@ def draw_tree(p, kind, x, y, w, h, seed):
     tone = PATCH[j, i] * (0.8 if y < 172 else 1) + 0.22 * (LIGHT[j, i] - 3)
     if kind == "fir":
         c = p.r["fir"]
+        if y < 151:
+            fir(p, x, y, h, w, c[:-1])
+            return
         c = (c[1:] if p.snow else c[:-1]) if y > 178 else c[2:] if tone > 0.3 else c[1:-1] if tone > -0.25 else c[:-1]
         fir(p, x, y, h, w, c)
         return
@@ -611,7 +642,7 @@ def draw_tree(p, kind, x, y, w, h, seed):
         p.rect(x - 2, y - 7, 1, 7, WOOD[3])
         p.rect(x - 3, y - 1, 6, 1, WOOD[1])
         p.put(x - 4, y - 1, WOOD[2])
-        crown(p, x, y - 4, w, h - 4, c[1:] if tone > 0.2 else c, seed)
+        crown(p, x, y - 4, w, h - 4, c[1:] if tone > 0.2 else c, seed, OWN.get((x, y)))
         return
     trunk = 1 if h < 8 else 2
     p.rect(int(x), int(y) - trunk, 1 if w < 9 else 2, trunk, WOOD[1])
@@ -808,11 +839,12 @@ def paint_land(snow):
 # ---------------------------------------------------------------- lights
 
 
-def paint_lights(p):
+def paint_lights(p, houses=range(12), ground=None):
     """Twelve cells: the light each lamp lays over the picture, as clear steps of warm colour."""
-    sheet = np.zeros((CELL, CELL * 12, 4), np.uint8)
+    sheet = np.zeros((CELL, CELL * len(houses), 4), np.uint8)
     wob = noise2(H, W, 3, 7, 81)
-    for i, (x, y) in enumerate(ROAD):
+    for n, i in enumerate(houses):
+        x, y = ROAD[i]
         full = np.zeros((H + 2 * CELL, W + 2 * CELL, 4), np.uint8)
         lit = full[CELL : CELL + H, CELL : CELL + W]
         lx, ly = lamp_at(i)
@@ -827,8 +859,10 @@ def paint_lights(p):
         for size, colour, alpha in ((1.0, "cc6c34", 60), (0.7, "e6843a", 96), (0.4, "fba64c", 136)):
             lit[(d < size) & (part == 0)] = (*rgb(colour), alpha)
         lit[(part == 0) & (air < 8.5 * z) & (d >= 0.7)] = (*rgb("d98440"), 78)
+        if ground is not None:  # in the city the pool keeps to the paved square
+            lit[~ground] = 0
         wall = part == 1
-        lit[wall & (np.abs(XX - lx) < 24)] = (*rgb("e8974a"), 96)
+        lit[wall] = (*rgb("e8974a"), 96)
         lit[wall & (np.abs(XX - lx) < 13)] = (*rgb("f7b25c"), 138)
         roof = part == 2
         edge = air + (YY // 2 % 2) * 1.5
@@ -848,7 +882,7 @@ def paint_lights(p):
         lit[ly - 2, lx - 1 : lx + 2] = (*FLAME[1], 255)
         lit[ly + 2, lx - 1 : lx + 2] = (*FLAME[1], 255)
         cy, cx = ly + CELL - CELL // 2, lx + CELL - CELL // 2
-        sheet[:, i * CELL : (i + 1) * CELL] = full[cy : cy + CELL, cx : cx + CELL]
+        sheet[:, n * CELL : (n + 1) * CELL] = full[cy : cy + CELL, cx : cx + CELL]
     return sheet
 
 
@@ -863,6 +897,7 @@ CITY_STRAW = cols("1c1728 2e2637 453a45 60504f 7d6a5b 978367")
 CITY_WALL = cols("20223a 33344e 4a4962 625e72 7d7682")
 CITY_LIME = cols("29273e 454156 635d6e 827a82 a0968f")
 CLEAR = (255, 0, 255)
+WINDOWS = []  # every window of the city, so that more of them can be lit for the last shot
 EMBER = cols("9a5a34 d08a44 e8ab58")
 
 
@@ -912,6 +947,7 @@ def town_house(p, x, y, w, wall, high, roof, face, seed, front=False, stacks=1, 
     glow = lit
     for n in range(count):
         a = int(round(x + gap * (n + 1) + 2 * n))
+        WINDOWS.append((a, y - wall + 2, 2, 3 if wall > 6 else 2))
         on = glow > 0 and (n == seed % count or glow > 1)
         p.rect(a, y - wall + 2, 2, 3 if wall > 6 else 2, EMBER[1] if on else DARK)
         if on:
@@ -926,19 +962,23 @@ def town_house(p, x, y, w, wall, high, roof, face, seed, front=False, stacks=1, 
 
 def paint_city():
     """Highsill, grown up its hill around the first house. An old household town: stacks, bakehouses, washing."""
+    WINDOWS.clear()
     p = Land()
     p.img[:] = CLEAR
     # The hill under the town: old stone, steps and dark lanes.
-    top = np.interp(np.arange(W), [540, 548, 560, 574, 590, 604, 622, 639], [196, 186, 172, 160, 150, 147, 150, 158])
-    low = np.interp(np.arange(W), [540, 552, 562, 580, 610, 639], [204, 212, 230, 238, 243, 245])
-    body = (XX >= 541) & (YY >= top[None, :]) & (YY <= low[None, :])
+    top = np.interp(np.arange(W), [538, 541, 548, 560, 574, 590, 604, 622, 639], [200, 188, 183, 172, 160, 150, 147, 150, 158])
+    low = np.interp(np.arange(W), [538, 541, 549, 565, 569, 577, 590, 610, 639], [204, 210, 216, 219, 229, 236, 240, 243, 245])
+    body = (XX >= 539) & (YY >= top[None, :]) & (YY <= low[None, :])
     n = noise2(H, W, 3, 9, 91)
     p.paint(body, 1.2 + 0.8 * n - 0.6 * ((XX + YY // 3 * 3) % 6 == 0), CITY_WALL, 0.0, 2)
-    # The court before the first house stays open, and the two old roads still run out of it.
-    court = (((XX - 584) / 25) ** 2 + ((YY - 203) / 9.5) ** 2 < 1) & body
-    tone = cols("2c2e44 3d3e54 504f62 66616e")
-    p.paint(court, 1.5 + 0.8 * noise2(H, W, 1.6, 5, 92) - 0.02 * (XX - 584), tone, 0.0, 1)
-    p.img[court & ((XX + (YY // 2 % 2) * 2) % 5 == 0) & (YY % 2 == 0)] = tone[1]
+    # The paved square before the first house stays open.
+    court = (((XX - 583) / 27) ** 2 + ((YY - 203) / 10.5) ** 2 < 1) & body
+    rim = court & ~(np.roll(court, 1, 0) & np.roll(court, -1, 0) & np.roll(court, 1, 1) & np.roll(court, -1, 1))
+    tone = cols("383a50 4a4b60 5a596b 6a6675")
+    p.paint(court, 1.7 + 0.9 * noise2(H, W, 1.6, 5, 92) - 0.02 * (XX - 583), tone, 0.0, 1)
+    p.img[court & (YY % 3 == 0) & ((XX + YY // 3 * 3) % 7 > 0)] = tone[1]
+    p.img[rim] = tone[3]
+    laid = p.img.copy()
 
     S, T, Y, L, C = CITY_SLATE, CITY_TILE, CITY_STRAW, CITY_LIME, CITY_WALL
     # Left wall, foot, width, wall, roof, roof kind, wall kind, gable to the street, stacks, lit windows.
@@ -962,13 +1002,13 @@ def paint_city():
         town_house(p, x, y, w, wall, high, roof, face, 400 + n * 7, front, stacks, lit)
 
     # Two bakehouse ovens, a washing line, and stairs between the rows.
-    for x, y in ((602, 212), (562, 200)):
+    for x, y in ((602, 212), (559, 201)):
         for j in range(5):
             half = (1, 2, 3, 3, 3)[j]
             for i in range(-half, half + 1):
                 p.put(x + i, y - 5 + j, CITY_LIME[3 - (i > 0) - (i > 1)])
         p.rect(x - 1, y - 2, 2, 2, DARK)
-    for x0, x1, y in ((604, 612, 199), (561, 569, 221)):
+    for x0, x1, y in ((604, 612, 199), (584, 592, 217)):
         for x in range(x0, x1):
             p.put(x, y + (1 if x0 + 2 < x < x1 - 2 else 0), WOOD[3])
         for i, c in enumerate(cols("6a6f8c 7a5560 8d8890")):
@@ -978,18 +1018,13 @@ def paint_city():
             p.rect(x, y + j * 2, 4, 1, CITY_WALL[4 if j % 2 else 3])
             p.rect(x, y + j * 2 + 1, 4, 1, CITY_WALL[1])
 
-    # The low town wall, open where the old roads come in.
-    for x in range(541, W):
-        y = int(round(low[x]))
-        if road_d[y, x] < 1.9:
-            continue
-        for j in range(5):
-            c = CITY_WALL[3 if j == 0 else 2 - ((x + j // 2 * 2) % 5 == 0) - (j == 4)]
-            p.put(x, y - 3 + j, c)
-    # The roads keep their place through the town.
-    lane = (road_d < 1.0) & (body | (YY > low[None, :] - 4)) & (XX > 541) & (XX < 588) & (YY > 199) & (p.img[:, :, 1] > 0)
-    p.img[lane & ((XX + YY) % 7 > 0)] = GREEN["path"][2]
-    p.img[lane & ((XX + YY) % 7 == 0)] = GREEN["path"][1]
+    # The one lane from the gate up to the square.
+    lane = (road_d < 1.05) & (XX > 553) & (XX < 588) & (YY > 199) & (YY < 218)
+    stone = GREEN["path"]
+    p.img[lane & ((XX + YY) % 7 > 0)] = stone[2]
+    p.img[lane & ((XX + YY) % 7 == 0)] = stone[1]
+    draw_town_wall(p, low)
+    square = (court & (p.img == laid).all(2)) | (lane & ((p.img == stone[2]) | (p.img == stone[1])).all(2))
     # The first house itself is left open: the city lies around it.
     x, y = ROAD[0]
     gap = np.zeros((H, W), bool)
@@ -999,7 +1034,69 @@ def paint_city():
     out[:, :, :3] = p.img
     out[:, :, 3] = np.where((p.img == CLEAR).all(2), 0, 255)
     out[gap & house] = 0
-    return out
+    # For the last shot more windows are lit; every other pixel stays the same.
+    more = out.copy()
+    whole = [q for q in WINDOWS if window_state(p, q) == "dark"]
+    lit = sum(window_state(p, q) == "lit" for q in WINDOWS)
+    np.random.default_rng(3).shuffle(whole)
+    for n, (a, b, c, h) in enumerate(whole[: 31 - lit]):
+        more[b : b + h, a : a + c, :3] = EMBER[1 if n % 4 else 0]
+        more[b, a, :3] = EMBER[2 if n % 4 else 1]
+    return out, more, square
+
+
+def window_state(p, q):
+    """Whether a window is whole and dark, whole and lit, or partly behind something."""
+    a, b, c, h = q
+    if a + c > W:
+        return "hidden"
+    px = {tuple(int(v) for v in k) for k in p.img[b : b + h, a : a + c].reshape(-1, 3)}
+    if DARK in px and px <= {DARK, PANE}:
+        return "dark"
+    return "lit" if EMBER[1] in px and px <= set(EMBER) else "hidden"
+
+
+def draw_town_wall(p, low):
+    """A low wall all round the foot of the town, and the small open gate where the roads arrive."""
+    # Round the west side, from behind the upper houses down to the gate.
+    west = spline([(551, 180), (543, 184), (539, 192), (538, 201), (541, 209), (549, 215)], 24)
+    for x, y in sorted(((int(round(a)), int(round(b))) for a, b in west), key=lambda q: q[1]):
+        for j in range(5):
+            c = CITY_WALL[4 if j == 0 else 2 - ((x + (y + j) // 2 * 2) % 4 == 0) - (j == 4)]
+            p.rect(x, y - 4 + j, 2, 1, c)
+    for x in range(564, W):
+        y = int(round(low[x]))
+        for j in range(5):
+            c = CITY_WALL[3 if j == 0 else 2 - ((x + j // 2 * 2) % 5 == 0) - (j == 4)]
+            p.put(x, y - 3 + j, c)
+    # The gateway: a timber beam, the lane through it, and two leaves standing open.
+    gx, gy = GATE
+    path = GREEN["path"]
+    # Two squat towers under small tiled caps.
+    for x0 in (gx - 10, gx + 4):
+        for j in range(10):
+            for q in range(7):
+                v = 3.4 - 0.36 * q - 0.8 * ((q + j // 2 * 3) % 5 == 0) - (j == 9)
+                p.put(x0 + q, gy + 1 - 9 + j, CITY_LIME[int(np.clip(v, 0, 4))])
+        for j in range(4):
+            for q in range(-1 + (3 - j), 8 - (3 - j)):
+                p.put(x0 + q, gy - 12 + j, CITY_TILE[int(np.clip(4.4 - 0.4 * q - (j == 3), 1, 5))])
+        p.rect(x0 + 3, gy - 5, 1, 3, DARK)
+        p.rect(x0 - 1, gy + 2, 8, 1, GREEN["meadow"][0])
+    p.rect(gx - 3, gy - 10, 7, 1, CITY_TILE[4])
+    p.rect(gx - 3, gy - 9, 7, 1, CITY_TILE[2])
+    p.rect(gx - 3, gy - 8, 7, 1, WOOD[3])
+    p.rect(gx - 3, gy - 7, 7, 2, CITY_WALL[0])
+    p.rect(gx - 3, gy - 5, 7, 9, path[2])
+    p.rect(gx - 3, gy - 5, 7, 1, path[1])
+    for x, y in ((gx - 1, gy - 2), (gx + 2, gy), (gx, gy + 2)):
+        p.put(x, y, path[1])
+    for k in range(4):
+        for side, tone in ((-1, WOOD[4]), (1, WOOD[3])):
+            x = gx + side * (3 + k)
+            p.rect(x, gy - 6 + k, 1, 8, tone if k % 2 == 0 else WOOD[2 if side > 0 else 3])
+            p.put(x, gy - 4 + k, WOOD[1])
+            p.put(x, gy + k, WOOD[1])
 
 
 def paint_first_house():
@@ -1024,14 +1121,23 @@ def main():
     green = paint_land(False)
     Image.fromarray(green.img).save(OUT / "land.png")
     Image.fromarray(paint_land(True).img).save(OUT / "land-snow.png")
-    Image.fromarray(paint_city(), "RGBA").save(OUT / "land-city.png")
+    city, city_lit, square = paint_city()
+    Image.fromarray(city, "RGBA").save(OUT / "land-city.png")
+    Image.fromarray(city_lit, "RGBA").save(OUT / "land-city-lit.png")
+    Image.fromarray(paint_lights(green, [0], square), "RGBA").save(OUT / "land-light-city.png")
     Image.fromarray(paint_lights(green), "RGBA").save(OUT / "land-lights.png")
     data = {
         "size": [W, H],
         "cell": CELL,
+        "city_light": {"file": "land-light-city.png", "house": 1, "note": "use in place of cell 1 whenever a city overlay is on"},
+        "gate": list(GATE),
         "houses": [
             {"house": i + 1, "x": x, "y": y, "lamp": list(lamp_at(i)), "cell": [i * CELL, 0]}
             for i, (x, y) in enumerate(ROAD)
+        ],
+        "roads": [
+            {"from": a + 1, "to": b + 1, "points": [[round(float(x)), round(float(y))] for x, y in [*pts[::12], pts[-1]]]}
+            for (a, b), pts in zip(WAYS, ROADS)
         ],
     }
     (OUT / "land.json").write_text(json.dumps(data, indent=2) + "\n")
