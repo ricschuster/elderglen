@@ -775,8 +775,11 @@ def last_lamp(c, t, s, lit=None):
         # the hand comes in, waits at the wick, and draws back once the lamp has taken
         reach = step(t, 0.06, 0.36) * (1 - step(t, 0.52, 0.72))
         x, y = 46 + 150 * reach, 364 - 84 * reach
-        c.glow(x + 190, y + 13, 46, 0.35 * reach * (1 - k))
+        c.glow(x + 190, y + 20, 58, 0.5 * reach * (1 - k))
         c.lay(cell("last-lamp-hand", int(s * 5) % 2, 206, 124), round(x), round(y))
+        # the lamp's near post stands before the taper, so the flame reaches in at the open side
+        post = cell("road-lamp", 1 if k > 0.5 else 0, 48, 80).crop((11, 44, 15, 68))
+        c.lay(post, 379, 277)
 
 
 def house_twelve(c, t, s):

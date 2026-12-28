@@ -270,31 +270,48 @@ def draw_ground(g):
     hazy[m] = (0.36 * ease(70, 520, z))[m]
 
 
-def draw_ruts(g):
-    """Two old wheel ruts down the middle of the road, broken wherever the snow has filled them."""
-    step = np.gradient(ROAD, axis=0)
-    step /= np.hypot(step[:, 0], step[:, 1])[:, None]
+#: Middle of the road as it is seen, with half the gap between its ruts: x, y, gap.
+SEEN = [(352, 366, 27), (300, 344, 24), (258, 318, 19), (238, 292, 14), (236, 268, 10), (238, 252, 7), (228, 240, 4.6), (208, 230, 3), (180, 228, 2), (150, 227, 1.8), (120, 224, 1.6), (92, 220, 1.4), (68, 214, 1.2)]
+
+
+def draw_ruts():
+    """The road's far stretch, and two old wheel ruts all the way, broken where snow has filled them."""
+    line = spline(SEEN, 90)
+    step = np.gradient(line, axis=0)
+    for x, y, gap in line:
+        if x < 224 and y < 237:
+            for j in range(-3, 4):
+                broken = kit.vn(x, 0, 11, 1, 62) > 0.35
+                if j == -3 and not broken:
+                    put(x, y + j, SNOW, 4)
+                elif abs(j) < 3:
+                    put(x, y + j, SNOW, 2)
     for side in (-1, 1):
-        last = None
-        for i, (x, z) in enumerate(ROAD):
-            if z > 156:
-                break
-            off = side * (0.62 + 0.011 * max(0, z - 24))
-            px, pz = x - step[i, 1] * off, z + step[i, 0] * off
-            sx, sy, k = spot(px, pz)
-            here = (sx, sy)
-            ix, iy = int(round(sx)), int(round(sy))
-            seen = 0 <= ix < W and 0 <= iy < H and abs(g["z"][iy, ix] - pz) < 0.14 * pz + 0.5
-            if last and seen and kit.vn(i * 0.5, side * 7, 9, 1, 47) < 0.42 + 0.2 * (z > 60):
-                n = int(max(abs(here[0] - last[0]), abs(here[1] - last[1]))) + 1
-                wide = max(1, round(0.075 * k))
-                for t in np.linspace(0, 1, n + 1):
-                    a, b = last[0] + (here[0] - last[0]) * t, last[1] + (here[1] - last[1]) * t
-                    for j in range(wide):
-                        put(a + j, b, SNOW, 0 if z < 60 else 1)
-                    if z < 30:
-                        put(a - 1, b, SNOW, 3)
-            last = here
+        for i, (x, y, gap) in enumerate(line):
+            if kit.vn(i, side * 5, 26, 1, 47) > 0.5:
+                continue
+            n = math.hypot(step[i, 0], step[i, 1]) or 1
+            # Seen from standing height the gap is wide across and shallow away from us.
+            px = x - step[i, 1] / n * gap * side
+            py = y + step[i, 0] / n * min(gap, 1.4 + gap * 0.3) * side
+            wide = 3 if gap > 17 else 2 if gap > 6 else 1
+            for j in range(wide):
+                put(px + j, py, SNOW, 0 if gap > 2.5 else 1)
+            if gap > 6:
+                put(px + wide, py, SNOW, 3)
+
+
+def loosen():
+    """Two shelves of snow ended in ruler-straight lines: let their edges wander."""
+    old = lvl.copy()
+    for x0, x1, y0, y1, seed in ((256, 330, 246, 266, 48), (232, 314, 306, 320, 49)):
+        for x in range(x0, x1):
+            fade = min(1, (x - x0) / 8, (x1 - x) / 8)
+            d = int(round(fade * (3.4 * float(kit.vn(x, 0, 24, 1, seed)) + 0.7 * float(kit.vn(x, 0, 9, 1, seed + 5)))))
+            for y in range(y0, y1):
+                yy = y + round(d * min(1, (y - y0) / 5, (y1 - y) / 5))
+                if mat[y, x] == SNOW and mat[yy, x] == SNOW:
+                    lvl[y, x] = old[yy, x]
 
 
 def house_shadow(g):
@@ -722,7 +739,10 @@ def draw_house():
     draw_walls()
     # Frame: corner posts, sill beam, a brace.
     f = lambda i: LEFT - i  # noqa: E731
-    timber([(f(FLANK), 262 - LEAN * FLANK), (f(0), 260), (f(0), 266), (f(FLANK), 268 - LEAN * FLANK)], 221, 2, "x")
+    for i in range(FLANK + 1):
+        y = round(260 - LEAN * i)
+        for j, v in enumerate((3, 2, 2, 1, 1, 0)):
+            put(LEFT - i, y + j, WOOD, v)
     timber([(f(FLANK), 142), (f(FLANK - 7), 142), (f(FLANK - 7), 240), (f(FLANK), 238)], 222, 2)
     timber([(LEFT, 260), (W, 260), (W, 267), (LEFT, 267)], 223, 1, "x")
     timber([(LEFT - 5, EAVE), (LEFT + 5, EAVE), (LEFT + 5, BASE - 34), (LEFT - 5, BASE - 34)], 224, 3)
@@ -806,6 +826,12 @@ def draw_lamp_post():
         for i in range(n):
             put(x, oy + 45 + i, ICE, 5 if i < n - 2 else 4)
     mound(353, 341, 22, 14)
+    # Its foot runs out into the drift in uneven tongues.
+    for x0, x1, deep, tone in ((327, 345, 4, 3), (343, 363, 7, 2), (360, 381, 5, 2)):
+        for x in range(x0, x1):
+            u = (x - x0 + 0.5) / (x1 - x0) * 2 - 1
+            for y in range(340, 341 + round(deep * (1 - u * u) + 0.8 * float(kit.vn(x, x0, 3, 1, 63)))):
+                put(x + (y - 340) // 2, y, SNOW, tone)
 
 
 # ---------------------------------------------------------------- the far house and its light
@@ -873,16 +899,14 @@ def far_light(base, frame):
         add(lamp[0] + dx, lamp[1] + dy, c, k)
     for dx, dy, k in ((-2, 0, 0.5), (3, -1, 0.5), (0, -3, 0.45), (0, 2, 0.5), (-3, 0, 0.25), (4, -1, 0.25), (0, -4, 0.2)):
         add(lamp[0] + dx, lamp[1] + dy, "e8a04e", k * big)
-    # Broken strokes of it on the black water, straight below the lamp.
-    r = np.random.default_rng(81)
-    for py in range(y + 2, oy + h):
-        for px in range(lamp[0] - 5, lamp[0] + 7):
-            if mat[py, px] != ICE:
-                continue
-            c = abs(px - lamp[0] - 0.5 - (r.integers(-1, 2) if py % 2 else frame))
-            k = 0.75 if c < 1.2 else 0.38 if c < 3 and (py + frame) % 2 else 0
-            if k:
-                add(px, py, "f0a648", k)
+    # A few short dashes of it on the black water, dimmer toward us.
+    c = lamp[0] + frame
+    rows = [py for py in range(y + 2, oy + h) if mat[py, c] == ICE and mat[py, c - 1] == ICE]
+    for k, py in enumerate(rows[::2][:4]):
+        half, off, strong = ((3, 0, 0.62), (2, 1, 0.46), (1, -1, 0.34), (1, 1, 0.24))[k]
+        for i in range(-half, half + 1):
+            if mat[py, c + off + i] == ICE:
+                add(c + off + i, py, "e8a04e", strong * (0.6 if abs(i) == half else 1))
     return Image.fromarray(out), (ox, oy)
 
 
@@ -904,13 +928,14 @@ def paint():
     draw_far()
     g = cast_land()
     draw_ground(g)
-    draw_ruts(g)
+    loosen()
+    draw_ruts()
     for args in ((70, 520, 40, 60, 40, 91), (-150, 420, 34, 60, 26, 92), (-60, 300, 16, 14, 12, 93), (30, 250, 26, 18, 14, 94), (-176, 290, 12, 7, 8, 95), (45, 160, 15, 9, 8, 96), (-14, 150, 9, 6, 6, 97), (2, 112, 7, 4, 6, 98)):
         wood_at(*args)
     draw_far_house()
     draw_bridge()
     # Way-posts, on one side and then the other, at uneven steps.
-    for k, (x, z, high, lean) in enumerate(((-8.4, 24.5, 1.4, 0.12), (0.4, 19.5, 1.5, -0.12), (-34, 92, 2.6, -0.1), (-17, 100, 2.6, 0.1), (-52, 126, 3, 0.1))):
+    for k, (x, z, high, lean) in enumerate(((-8.4, 24.5, 1.4, 0.12), (-34, 92, 2.6, -0.1), (-17, 100, 2.6, 0.1), (-52, 126, 3, 0.1))):
         stake(x, z, high, lean, 700 + k)
     draw_cart()
     draw_house()
@@ -925,24 +950,7 @@ STALKS = [(22, 322, 15), (46, 334, 19), (72, 313, 11), (118, 341, 17), (12, 346,
 
 
 def draw_bridge():
-    """The road's flat stretch toward the river, half drifted over, and the low bridge."""
-    done = set()
-    for x, z in ROAD:
-        if not 119 < z < 156:
-            continue
-        sx, sy, k = spot(x, z)
-        if kit.vn(z, 0, 5, 1, 61) > 0.45:
-            continue
-        for i in range(-3, 4):
-            px = int(sx) + i
-            if px in done or not 0 <= px < W:
-                continue
-            done.add(px)
-            thick = 2 + (kit.vn(px, 0, 9, 1, 62) > 0)
-            put(px, sy - 1, SNOW, 4)
-            for j in range(thick):
-                put(px, sy + j, SNOW, 1)
-            put(px, sy + thick, SNOW, 3)
+    """The low bridge where the road meets the river."""
     cx, cy = 58, 213
     for i in range(-12, 13):
         rise = 4.4 * math.cos(i / 12 * math.pi / 2)
