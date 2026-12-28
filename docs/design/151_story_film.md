@@ -27,6 +27,11 @@ copy on `docs/lore-talk`).
 - Evenglade and Highsill looks are concept art, not decisions.
 - Video and voice files stay out of git (`art-source/build/film/`). Scripts and pictures are committed.
 
+## State
+
+- 2026-12-28: rough cut made, 3 min 39 s, narrated, with music, effects and switchable subtitles. **Waits on the owner's look.**
+  Make it again with `voice.py`, then `cut.py`, in `art-source/film/`.
+
 ## Steps
 
 1. This note and the shot list.

@@ -1,0 +1,815 @@
+"""Rough sketches for every shot of The Twelfth Lamp (note 151): placeholders, not final art.
+
+Each shot is a function of (canvas, t, s): t runs 0 to 1 over the shot, s is seconds into it.
+"""
+
+import math
+import random
+from functools import lru_cache
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+W, H = 640, 360
+WARM = (255, 178, 84)
+FONT = "/usr/share/fonts/truetype/ebgaramond/EBGaramond12-Regular.ttf"
+SKIN = [(236, 190, 150), (196, 140, 100), (140, 92, 64), (224, 172, 130), (108, 70, 50)]
+
+
+def mix(a, b, k):
+    k = min(1, max(0, k))
+    return tuple(int(p + (q - p) * k) for p, q in zip(a, b))
+
+
+def step(t, a, b):
+    """0 before a, 1 after b, smooth between."""
+    k = min(1, max(0, (t - a) / (b - a)))
+    return k * k * (3 - 2 * k)
+
+
+@lru_cache(64)
+def halo(r):
+    y, x = np.mgrid[-r : r + 1, -r : r + 1]
+    k = np.clip(1 - np.hypot(x, y) / r, 0, 1) ** 2
+    return (np.round(k * 10) / 10)[..., None]
+
+
+class Canvas:
+    def __init__(self):
+        self.im = Image.new("RGB", (W, H))
+        self.d = ImageDraw.Draw(self.im)
+
+    def sky(self, top, low, to=H):
+        self.d.rectangle((0, 0, W, H), fill=low)
+        for y in range(0, to, 4):
+            self.d.rectangle((0, y, W, y + 3), fill=mix(top, low, y / to))
+
+    def rect(self, x, y, w, h, c):
+        if w > 0 and h > 0:
+            self.d.rectangle((x, y, x + w - 1, y + h - 1), fill=c)
+
+    def poly(self, pts, c):
+        self.d.polygon(pts, fill=c)
+
+    def oval(self, x, y, rx, ry, c):
+        self.d.ellipse((x - rx, y - ry, x + rx, y + ry), fill=c)
+
+    def line(self, pts, c, w=1):
+        self.d.line(pts, fill=c, width=w, joint="curve")
+
+    def hill(self, base, amp, wave, phase, c):
+        top = [
+            (x, base + amp * math.sin(x / wave + phase) + amp * 0.4 * math.sin(x / wave * 2.3 + phase * 3))
+            for x in range(0, W + 8, 8)
+        ]
+        self.poly([(0, H), *top, (W, H)], c)
+
+    def glow(self, x, y, r, k=1.0, c=WARM):
+        if k <= 0:
+            return
+        r, x, y = int(r), int(x), int(y)
+        x0, y0, x1, y1 = max(0, x - r), max(0, y - r), min(W, x + r + 1), min(H, y + r + 1)
+        if x0 >= x1 or y0 >= y1:
+            return
+        part = np.asarray(self.im.crop((x0, y0, x1, y1)), float)
+        h = halo(r)[y0 - y + r : y1 - y + r, x0 - x + r : x1 - x + r]
+        part = np.clip(part + h * k * 0.75 * np.array(c), 0, 255)
+        self.im.paste(Image.fromarray(part.astype(np.uint8)), (x0, y0))
+
+    def fade(self, k, c=(0, 0, 0)):
+        if k > 0:
+            self.im.paste(Image.blend(self.im, Image.new("RGB", (W, H), c), min(1, k)))
+
+    def text(self, x, y, words, size, c, anchor="mm"):
+        self.d.text((x, y), words, font=ImageFont.truetype(FONT, size), fill=c, anchor=anchor)
+
+
+# ---------------------------------------------------------------- pieces
+
+
+def stars(c, n=90, seed=1, low=200):
+    r = random.Random(seed)
+    for _ in range(n):
+        c.d.point((r.randrange(W), r.randrange(low)), fill=(150, 160, 190))
+
+
+def snow(c, s, n=140, seed=2, colour=(214, 224, 236)):
+    r = random.Random(seed)
+    for _ in range(n):
+        x, y, v = r.randrange(W), r.randrange(H), r.uniform(14, 40)
+        px = (x + 10 * math.sin(s + x) - s * 9) % W
+        c.rect(int(px), int((y + s * v) % H), 2, 2, colour)
+
+
+def flame(c, x, y, k, s, size=1.0):
+    """A flame with its foot at x, y. k is how strong it burns."""
+    if k <= 0.02:
+        return
+    f = 1 + 0.1 * math.sin(s * 11) + 0.06 * math.sin(s * 23)
+    h, w = 16 * k * f * size, 5 * math.sqrt(k) * size
+    c.poly([(x - w, y - 2), (x + math.sin(s * 7) * size, y - h), (x + w, y - 2), (x, y + 1)], (255, 150, 60))
+    c.poly([(x - w / 2, y - 1), (x, y - h * 0.6), (x + w / 2, y - 1)], (255, 232, 160))
+
+
+def lantern(c, x, y, k, s, size=1.0, reach=90):
+    """A road lamp, foot of the glass at x, y."""
+    z = size
+    c.rect(x - 9 * z, y, 18 * z, 4 * z, (70, 56, 44))
+    c.rect(x - 7 * z, y - 24 * z, 14 * z, 24 * z, mix((44, 50, 62), (150, 96, 50), k))
+    flame(c, x, y - 3 * z, k, s, z)
+    for dx in (-8, 6):
+        c.rect(x + dx * z, y - 26 * z, 2 * z, 26 * z, (60, 48, 40))
+    c.poly([(x - 11 * z, y - 25 * z), (x, y - 35 * z), (x + 11 * z, y - 25 * z)], (78, 62, 48))
+    c.glow(x, y - 10 * z, reach * (0.97 + 0.03 * math.sin(s * 9)), k)
+
+
+def person(c, x, y, h, coat, kind="human", skin=0, hat=None, back=False, sit=False, sway=0.0, hair=(74, 50, 36), arm=None):
+    """A plain figure with its feet at x, y. kind: human, elf, dwarf, brim."""
+    wide = {"human": 0.30, "elf": 0.25, "dwarf": 0.48, "brim": 0.44}[kind]
+    head = {"human": 0.12, "elf": 0.105, "dwarf": 0.17, "brim": 0.19}[kind] * h
+    x += sway
+    w, dark = wide * h, mix(coat, (0, 0, 0), 0.3)
+    tone = SKIN[skin % 5]
+    if not sit:
+        c.rect(x - w * 0.32, y - h * 0.14, w * 0.24, h * 0.14, (50, 40, 36))
+        c.rect(x + w * 0.08, y - h * 0.14, w * 0.24, h * 0.14, (50, 40, 36))
+    top, foot = y - h + head * 1.7, y - (0 if sit else h * 0.1)
+    c.poly([(x - w * 0.36, top), (x + w * 0.36, top), (x + w * 0.5, foot), (x - w * 0.5, foot)], coat)
+    c.poly([(x + w * 0.1, top), (x + w * 0.36, top), (x + w * 0.5, foot), (x + w * 0.2, foot)], dark)
+    if arm:
+        c.line([(x + w * 0.3 * (1 if arm[0] > x else -1), top + h * 0.08), arm], dark, max(2, int(h * 0.07)))
+        c.oval(*arm, h * 0.04, h * 0.04, tone)
+    hy = y - h + head
+    if kind in ("elf", "brim"):
+        e = head * (1.9 if kind == "brim" else 1.5)
+        for side in (-1, 1):
+            c.poly([(x, hy + head * 0.3), (x + side * e, hy - head * 0.4), (x, hy - head * 0.3)], tone)
+    c.oval(x, hy, head, head, hair if back else tone)
+    if not back:
+        c.d.pieslice((x - head, hy - head, x + head, hy + head), 180, 360, fill=hair)
+        if h > 60:
+            for side in (-0.4, 0.4):
+                c.rect(x + side * head - 1, hy + head * 0.15, 2, 2, (40, 28, 26))
+    if kind == "dwarf" and not back:
+        c.poly([(x - head * 0.9, hy + head * 0.3), (x + head * 0.9, hy + head * 0.3), (x, hy + head * 2.4)], (170, 96, 52))
+    if hat:
+        c.rect(x - head * 1.5, hy - head * 0.7, head * 3, max(2, head * 0.3), mix(hat, (0, 0, 0), 0.25))
+        c.rect(x - head * 0.8, hy - head * 1.6, head * 1.6, head, hat)
+
+
+FOLK = [
+    dict(coat=(80, 110, 84), kind="elf", skin=2, hair=(40, 32, 34)),
+    dict(coat=(150, 84, 56), kind="dwarf", skin=0),
+    dict(coat=(84, 96, 140), kind="human", skin=1),
+    dict(coat=(176, 128, 62), kind="brim", skin=0, hat=(140, 60, 56)),
+    dict(coat=(120, 88, 132), kind="elf", skin=0, hair=(206, 188, 140)),
+    dict(coat=(110, 116, 70), kind="brim", skin=3, hat=(70, 96, 120)),
+    dict(coat=(132, 72, 72), kind="human", skin=4, hair=(30, 24, 26)),
+    dict(coat=(92, 82, 74), kind="dwarf", skin=3),
+]
+TALL = {"human": 1.0, "elf": 1.1, "dwarf": 0.7, "brim": 0.62}
+
+
+def folk(c, i, x, y, h, **more):
+    look = {**FOLK[i % len(FOLK)], **more}
+    person(c, x, y, h * TALL[look["kind"]], **look)
+
+
+def house(c, x, y, z, lit=0.0, wall=(112, 92, 76), roof=(74, 54, 48), white=0.0):
+    """A small road house, middle of its foot at x, y; z is half its width."""
+    c.rect(x - z, y - z, 2 * z, z, wall)
+    c.poly([(x - z * 1.2, y - z), (x, y - z * 1.9), (x + z * 1.2, y - z)], mix(roof, (220, 228, 238), white))
+    pane = mix((34, 36, 48), (255, 204, 116), lit)
+    for dx in (-0.68, 0.38):
+        c.rect(x + dx * z, y - z * 0.7, z * 0.3, z * 0.3, pane)
+    c.rect(x - z * 0.16, y - z * 0.6, z * 0.34, z * 0.6, (52, 38, 32))
+
+
+def tree(c, x, y, z, leaf, trunk=(66, 48, 40)):
+    c.rect(x - z * 0.1, y - z * 0.6, z * 0.2, z * 0.6, trunk)
+    for dx, dy, r in ((-0.3, 0.8, 0.36), (0.3, 0.82, 0.34), (0, 1.12, 0.42)):
+        c.oval(x + dx * z, y - dy * z, r * z, r * z, mix(leaf, (255, 255, 255), 0.06 * dy))
+
+
+def table(c, x0, x1, y, cloth=(150, 104, 66)):
+    c.rect(x0, y, x1 - x0, 12, cloth)
+    c.rect(x0, y + 12, x1 - x0, 5, mix(cloth, (0, 0, 0), 0.35))
+    for x in range(x0 + 14, x1, 110):
+        c.rect(x, y + 17, 8, 60, mix(cloth, (0, 0, 0), 0.45))
+
+
+def plate(c, x, y, z=1.0):
+    c.oval(x, y, 13 * z, 4 * z, (222, 214, 198))
+    c.oval(x, y - 1, 8 * z, 2 * z, (190, 178, 160))
+
+
+def room(c, wall=(92, 70, 54), floor=(74, 54, 42), line=250):
+    c.rect(0, 0, W, line, wall)
+    for x in range(40, W, 140):
+        c.rect(x, 0, 12, line, mix(wall, (0, 0, 0), 0.3))
+    c.rect(0, 26, W, 12, mix(wall, (0, 0, 0), 0.35))
+    c.rect(0, line, W, H - line, floor)
+    for y in range(line + 16, H, 24):
+        c.rect(0, y, W, 2, mix(floor, (0, 0, 0), 0.25))
+
+
+# ---------------------------------------------------------------- the road from above
+
+# House 1, Highsill, is far in the east (right); house 12, the valley, is in the west (left).
+ROAD = [(596 - 49 * i, 196 + 46 * math.sin(i * 0.95 + 0.4) + i * 4) for i in range(12)]
+
+
+def road(c, burn, s, white=0.0, city=0.0):
+    snowy = (150, 164, 188)
+    c.sky((16, 20, 44), (52, 54, 86), 170)
+    stars(c, low=110)
+    c.hill(128, 14, 60, 1.0, mix((38, 42, 66), snowy, white * 0.5))
+    c.hill(158, 10, 90, 2.4, mix((34, 46, 58), snowy, white * 0.6))
+    c.rect(0, 176, W, H, mix((32, 50, 48), snowy, white * 0.7))
+    r = random.Random(5)
+    for _ in range(70):
+        x, y = r.randrange(W), r.randrange(180, 350)
+        if min(math.hypot(x - a, y - b) for a, b in ROAD) > 24:
+            z = 6 + (y - 170) / 24
+            c.poly([(x - z * 0.5, y), (x, y - z * 1.6), (x + z * 0.5, y)], mix((24, 40, 40), snowy, white * 0.3))
+    pts = []
+    for (x0, y0), (x1, y1) in zip(ROAD, ROAD[1:]):
+        pts += [(x0 + (x1 - x0) * k / 6, y0 + (y1 - y0) * step(k / 6, 0, 1)) for k in range(6)]
+    pts.append(ROAD[-1])
+    c.line(pts, mix((92, 82, 74), (176, 186, 204), white), 5)
+    if city:
+        x, y = ROAD[0]
+        for dx, w, h in ((-30, 16, 26), (-12, 20, 44), (10, 18, 34), (26, 12, 22)):
+            c.rect(x + dx, y - h - 10, w, h + 10, (78, 78, 98))
+            if city > 0.5:
+                c.rect(x + dx + 5, y - h, 3, 4, (255, 204, 116))
+    for i, (x, y) in enumerate(ROAD):
+        k = burn[i]
+        house(c, x, y, 11, k, white=white)
+        c.rect(x + 15, y - 12, 2, 12, (50, 42, 40))
+        if k > 0:
+            c.rect(x + 14, y - 16, 4, 5, mix((60, 60, 70), (255, 226, 150), k))
+            c.glow(x + 16, y - 13, 46 + 2 * math.sin(s * 6 + i), k)
+
+
+# ---------------------------------------------------------------- part 1
+
+
+def doorsill(c, t, s, burn=None):
+    k = step(s, 1.6, 2.6) if burn is None else burn
+    c.sky((12, 16, 38), (34, 38, 70), 250)
+    stars(c)
+    c.hill(262, 14, 110, 0.6, (22, 30, 42))
+    c.rect(330, 60, 310, 300, (70, 60, 56))
+    c.poly([(300, 70), (330, 0), (640, 0), (640, 70)], (46, 38, 42))
+    c.rect(420, 110, 110, 200, (50, 36, 30))
+    c.rect(408, 300, 140, 12, (104, 92, 82))
+    c.rect(0, 312, W, 48, (26, 32, 38))
+    lantern(c, 392, 312, k, s, 2.0, 210)
+    if burn is None:
+        reach = step(s, 0.2, 1.4) - step(s, 3.0, 4.4)
+        x = 500 - 98 * reach
+        c.line([(560, 190), (x + 6, 248)], (134, 74, 60), 20)
+        c.oval(x, 246, 10, 8, SKIN[0])
+
+
+def kitchen(c, t, s):
+    room(c)
+    c.rect(270, 60, 90, 70, (176, 206, 222))
+    c.rect(312, 60, 5, 70, (70, 52, 42))
+    c.poly([(270, 130), (360, 130), (470, 360), (230, 360)], (112, 84, 62))
+    c.rect(500, 120, 110, 140, (66, 58, 58))
+    c.rect(520, 180, 70, 80, (30, 24, 26))
+    flame(c, 555, 258, 1.4, s, 1.6)
+    c.oval(555, 214, 24, 16, (46, 44, 50))
+    person(c, 470, 306, 150, (150, 74, 62), skin=0, hair=(112, 66, 40), arm=(530, 200 + 3 * math.sin(s * 3)))
+    for i in range(9):
+        x, y = 40 + (i % 5) * 84 + (i // 5) * 36, 284 + (i // 5) * 40
+        breath = 1.5 * math.sin(s * 1.6 + i)
+        coat = FOLK[i % 8]["coat"]
+        c.oval(x + 26, y - 6 - breath / 2, 34, 13 + breath, mix(coat, (120, 100, 84), 0.3))
+        c.oval(x - 10, y - 4, 9, 9, SKIN[i % 5])
+        c.d.pieslice((x - 19, y - 13, x - 1, y + 5), 120, 300, fill=(60, 42, 34))
+    c.glow(555, 240, 170, 0.6)
+
+
+def lamps_west(c, t, s):
+    road(c, [step(t, 0.06 + i * 0.07, 0.1 + i * 0.07) for i in range(12)], s)
+
+
+def hall(c, s, people=True, dim=0.0, empty=(), count=9, y=250):
+    room(c, (104, 78, 56), (80, 58, 44), 270)
+    for x in (150, 460):
+        c.rect(x, 70, 50, 60, (44, 56, 88))
+    if people:
+        for i in range(count):
+            if i not in empty:
+                folk(c, i, 60 + i * 520 / (count - 1), y + 30, 150, sit=True, sway=2 * math.sin(s * 1.3 + i * 1.7))
+    table(c, 20, 620, y)
+    for i in range(count):
+        plate(c, 60 + i * 520 / (count - 1), y - 1)
+    for x in (120, 320, 520):
+        c.rect(x - 2, y - 18, 5, 16, (232, 222, 196))
+        flame(c, x, y - 18, 0.7, s + x, 0.8)
+        c.glow(x, y - 26, 130, 0.45 * (1 - dim))
+
+
+def four_shares(c, t, s):
+    hall(c, s)
+
+
+def extra_plate(c, t, s, wall=(98, 74, 54)):
+    room(c, wall, line=290)
+    c.rect(420, 140, 12, 130, (74, 50, 38))
+    c.rect(500, 140, 12, 130, (74, 50, 38))
+    for y in (150, 180):
+        c.rect(420, y, 92, 12, (92, 62, 46))
+    folk(c, 3, 110, 300, 300, sit=True, sway=2 * math.sin(s * 1.2))
+    folk(c, 2, 262, 300, 220, sit=True, sway=2 * math.sin(s * 1.5))
+    table(c, 0, 640, 262)
+    plate(c, 120, 262, 2.4)
+    plate(c, 262, 262, 2.4)
+    plate(c, 466, 262, 2.4)
+    c.rect(504, 256, 26, 3, (190, 190, 196))
+    c.rect(368, 224, 10, 40, (232, 222, 196))
+    flame(c, 373, 224, 1.2, s, 1.4)
+    c.glow(400, 220, 230, 0.55)
+
+
+# ---------------------------------------------------------------- part 2
+
+
+def first_out(c, t, s):
+    k = 1 - step(s, 0.8, 2.4)
+    if s < 3.4:
+        doorsill(c, t, s, k * (0.85 + 0.15 * math.sin(s * 17)))
+        for i in range(5):
+            if s > 2.2:
+                c.oval(392 + 5 * math.sin(s * 2 + i), 270 - (s - 2.2) * 30 - i * 7, 4, 4, (74, 78, 98))
+        return
+    c.sky((24, 28, 50), (48, 52, 76))
+    person(c, 320, 420, 380, (92, 82, 74), "dwarf", hair=(120, 70, 44))
+    lantern(c, 320, 330 - 6 * step(s, 3.4, 5), 0, s, 3.4, 10)
+    for x in (258, 382):
+        c.oval(x, 300, 20, 17, SKIN[0])
+
+
+def lamps_fail(c, t, s):
+    burn = [1 - step(t, 0.08 + i * 0.07, 0.13 + i * 0.07) for i in range(11)] + [1]
+    road(c, burn, s, white=0.5 * t)
+
+
+def empty_road(c, t, s):
+    c.sky((38, 46, 72), (96, 108, 136), 230)
+    c.hill(210, 16, 80, 0.5, (92, 104, 130))
+    c.hill(246, 8, 130, 2, (150, 162, 184))
+    c.poly([(560, 360), (380, 360), (180, 262), (120, 246), (140, 246), (236, 262)], (128, 140, 164))
+    house(c, 460, 290, 74, 0, (76, 74, 86), white=0.8)
+    c.rect(566, 236, 5, 60, (54, 50, 58))
+    lantern(c, 568, 240, 0, s, 1.0, 10)
+    house(c, 122, 246, 8, 1, white=0.8)
+    c.glow(122, 240, 34 + 2 * math.sin(s * 5), 1)
+    snow(c, s, 220)
+
+
+def back_door(c, t, s):
+    if s < 4.6:
+        c.sky((18, 22, 44), (40, 46, 74))
+        c.rect(250, 30, 390, 290, (78, 74, 82))
+        opened = step(s, 2.6, 3.6)
+        c.rect(400, 130, 100, 180, mix((62, 44, 36), (255, 196, 110), opened))
+        c.rect(400, 130, 100 * (1 - opened * 0.8), 180, (62, 44, 36))
+        c.rect(0, 306, W, 54, (178, 190, 210))
+        person(c, 330, 330, 180, (96, 86, 70), hair=(150, 140, 130), back=True, arm=(398, 220 + 6 * math.sin(s * 14) * (s < 2.4)))
+        c.glow(450, 220, 200, opened * 0.9)
+        snow(c, s, 200)
+        return
+    room(c)
+    person(c, 250, 330, 200, (96, 86, 70), hair=(150, 140, 130), arm=(330 + 6 * math.sin(s * 5), 232))
+    person(c, 520, 330, 130, (168, 122, 70), "brim", arm=(460, 250), hair=(170, 160, 150))
+    c.rect(290, 240, 130, 20, (96, 104, 116))
+    c.rect(276, 258, 290, 14, (122, 86, 58))
+    for i in range(14):
+        c.oval(500, 254 - i * 6, 26, 5, (222 - i % 2 * 24, 214 - i % 2 * 24, 198 - i % 2 * 20))
+    c.glow(380, 150, 240, 0.4)
+
+
+def bridge(c, y, upto=1.0, stone=(128, 126, 134), numbers=0.0):
+    """The three-arched bridge, x 90 to 550, road at y. upto: share of its stones in place."""
+    r = random.Random(9)
+    cells = []
+    for row in range(6):
+        for col in range(23):
+            x = 90 + col * 20 + (row % 2) * 10
+            arch = min(abs(x + 10 - a) for a in (170, 320, 470))
+            if (arch / 58) ** 2 + ((5.5 - row) / 4.4) ** 2 < 1:
+                continue
+            cells.append((x, y + row * 13, r.uniform(-14, 14)))
+    cells.sort(key=lambda q: -q[1] * 10 + abs(q[0] - 320) * -0.6)
+    for n, (x, yy, shade) in enumerate(cells):
+        if n < upto * len(cells):
+            c.rect(x, yy, 19, 12, tuple(int(v + shade) for v in stone))
+            if numbers and n % 3 == 0:
+                c.text(x + 10, yy + 6, str(n + 1), 10, mix(stone, (250, 250, 240), numbers))
+
+
+def valley_river(c, sky, land, water, s):
+    c.sky(*sky, 170)
+    c.hill(150, 16, 70, 1, mix(land, sky[1], 0.5))
+    c.rect(0, 176, W, H, land)
+    c.poly([(150, 360), (110, 262), (200, 176), (440, 176), (530, 262), (490, 360)], water)
+    for i in range(12):
+        x = 170 + (i * 67) % 290
+        c.rect(x + 6 * math.sin(s + i), 270 + i * 7, 26, 2, mix(water, (255, 255, 255), 0.25))
+
+
+def goodbye(c, t, s):
+    valley_river(c, ((30, 34, 64), (120, 104, 124)), (146, 156, 178), (54, 66, 96), s)
+    bridge(c, 214)
+    x = 150 + 330 * t
+    person(c, x, 218, 84, (96, 86, 70), hair=(150, 140, 130), back=True, hat=(148, 66, 58), sway=math.sin(s * 5))
+    folk(c, 3, 60, 236, 90, back=True, hat=None)
+    snow(c, s, 70)
+
+
+def bridge_down(c, t, s):
+    valley_river(c, ((120, 142, 176), (206, 210, 218)), (176, 186, 202), (104, 128, 158), s)
+    left = 1 - 0.75 * step(t, 0.05, 0.95)
+    bridge(c, 214, left, numbers=0.9)
+    for i in range(int((1 - left) * 24)):
+        c.rect(22 + (i % 4) * 22, 326 - (i // 4) * 14, 20, 12, (128 + i % 3 * 8, 126 + i % 3 * 8, 136))
+        c.text(32 + (i % 4) * 22, 332 - (i // 4) * 14, str(i + 1), 10, (246, 246, 240))
+    for i, x in enumerate((60, 120, 532, 580, 612)):
+        folk(c, (1, 3, 7, 5, 1)[i], x, 250 - i % 2 * 8, 100, sway=2 * math.sin(s * 3 + i))
+    y = 210 + 40 * (s * 0.4 % 1)
+    c.line([(540, 200), (440, 190), (440, y)], (92, 74, 56), 2)
+    c.rect(428, y, 24, 14, (134, 132, 140))
+
+
+def forgotten(c, t, s):
+    c.rect(0, 0, W, H, (44, 34, 32))
+    paper = (222, 204, 166)
+    c.poly([(60, 30), (584, 38), (576, 330), (66, 322)], paper)
+    gone, last = step(t, 0.25, 0.6), step(t, 0.55, 0.9)
+    ink, soft = mix((92, 62, 44), paper, gone), mix((92, 62, 44), paper, last)
+    pts = [(x * 0.74 + 86, y * 0.62 + 40) for x, y in ROAD]
+    c.line(pts, ink, 3)
+    for i, (x, y) in enumerate(pts):
+        shade = soft if i == 11 else ink
+        c.poly([(x - 6, y), (x - 6, y - 7), (x, y - 13), (x + 6, y - 7), (x + 6, y)], shade)
+    for x, y in ((180, 90), (210, 82), (240, 92), (420, 90), (450, 78), (484, 90)):
+        c.line([(x - 14, y + 16), (x, y - 8), (x + 14, y + 16)], mix((92, 62, 44), paper, last * 0.7), 2)
+    c.line([(150, 316), (170, 270), (140, 220), (166, 176)], soft, 4)
+
+
+# ---------------------------------------------------------------- part 3
+
+SEASONS = [
+    ((150, 196, 220), (206, 226, 214), (110, 160, 84), (132, 184, 96)),
+    ((120, 184, 226), (222, 230, 200), (84, 142, 70), (70, 128, 66)),
+    ((196, 176, 170), (240, 210, 160), (150, 128, 70), (204, 116, 52)),
+    ((150, 168, 198), (214, 220, 230), (208, 218, 230), (150, 160, 176)),
+]
+
+
+def notches(c, t, s):
+    k = t * 11
+    sky, low, land, _ = SEASONS[int(k) % 4]
+    c.sky(sky, low, 240)
+    c.rect(0, 236, W, H, land)
+    if int(k) % 4 == 3:
+        snow(c, s, 60, colour=(246, 248, 252))
+    c.rect(300, 0, 340, H, (126, 98, 72))
+    c.rect(400, 40, 170, H, (70, 48, 38))
+    c.rect(320, 0, 76, H, (150, 112, 76))
+    c.rect(320, 0, 8, H, (176, 136, 94))
+    n = int(4 + 100 * t)
+    for i in range(n):
+        x, y = 334 + (i % 2) * 28, 346 - (i // 2) * 6.6
+        c.rect(x, y, 22, 3, (84, 56, 40))
+    if s > 1:
+        y = 346 - (n // 2) * 6.6
+        c.line([(200, 380), (322, max(40, y) + 6)], (120, 88, 60), 18)
+        c.oval(326, max(40, y) + 4, 12, 10, SKIN[0])
+
+
+def farmhouse(c, x, y, fixed=1.0):
+    house(c, x, y, 62, fixed, (196, 172, 132), mix((92, 80, 66), (170, 134, 74), fixed))
+
+
+def farmer(c, x, y, h, **more):
+    person(c, x, y, h, (72, 104, 136), hair=(96, 60, 40), back=True, hat=(196, 160, 92), **more)
+
+
+def arrival(c, t, s):
+    sky, low, land, leaf = SEASONS[0]
+    c.sky(sky, low, 190)
+    c.hill(170, 18, 80, 1, (124, 166, 128))
+    c.rect(0, 206, W, H, land)
+    farmhouse(c, 440, 226, 0.0)
+    c.poly([(230, 360), (380, 360), (452, 226), (430, 226)], (172, 138, 96))
+    for i in range(40):
+        x, y = (i * 97) % 640, 240 + (i * 41) % 110
+        if not 230 < x < 460:
+            c.line([(x - 5, y - 12), (x, y), (x + 5, y - 14)], (78, 120, 62), 2)
+    tree(c, 580, 250, 70, leaf)
+    x = 90 - 260 * step(t, 0.4, 1)
+    c.rect(x - 60, 254, 110, 34, (134, 88, 56))
+    for dx in (-36, 26):
+        c.oval(x + dx, 294, 18, 18, (72, 50, 40))
+        c.oval(x + dx, 294, 6, 6, (134, 88, 56))
+    farmer(c, 300, 350, 170)
+    c.rect(338, 322, 34, 24, (126, 80, 50))
+
+
+def farm_year(c, t, s):
+    i = min(3, int(t * 4))
+    k = t * 4 - i
+    sky, low, land, leaf = SEASONS[i]
+    c.sky(sky, low, 150)
+    c.hill(140, 14, 80, 1, mix(land, sky, 0.4))
+    c.rect(0, 166, W, H, land)
+    farmhouse(c, 500, 200)
+    if i == 3:
+        c.poly([(426, 138), (500, 82), (574, 138)], (232, 238, 244))
+    tree(c, 60, 226, 90, leaf)
+    c.rect(130, 220, 300, 110, (116, 82, 58) if i < 3 else (196, 204, 216))
+    for r in range(4):
+        for q in range(9):
+            x, y, z = 150 + q * 32, 246 + r * 26, 4 + 12 * k + i * 2
+            if i < 3:
+                c.line([(x, y), (x, y - z)], (74, 130, 60), 3)
+                c.oval(x, y - z, 3 + 4 * k, 3 + 4 * k, ((236, 214, 110), (208, 66, 56), (226, 130, 46))[i])
+    farmer(c, 140 + 270 * k, 344, 100, sway=1.5 * math.sin(s * 8), arm=(168 + 270 * k, 300))
+    if i == 3:
+        snow(c, s, 120, colour=(248, 250, 254))
+    c.text(320, 24, "(real game scenes may go here)", 13, (70, 70, 80))
+
+
+def hall_mended(c, t, s):
+    k = step(t, 0.15, 0.7)
+    c.sky((60, 56, 96), (226, 150, 110), 230)
+    c.rect(0, 226, W, H, (74, 96, 70))
+    c.rect(170, 130, 300, 130, mix((104, 92, 82), (164, 134, 98), k))
+    c.poly([(140, 134), (210, 60), (430, 60), (500, 134)], mix((72, 62, 60), (156, 104, 64), k))
+    for x, y in ((230, 84), (330, 100), (390, 74)):
+        z = 24 * (1 - k)
+        c.poly([(x, y), (x + z, y + z * 0.3), (x + z * 0.4, y + z)], (32, 28, 40))
+    lit = step(t, 0.6, 0.85)
+    for x in (200, 250, 360, 410):
+        c.rect(x, 170, 30, 34, mix((36, 34, 46), (255, 208, 120), lit))
+        c.glow(x + 15, 188, 60, lit * 0.6)
+    c.rect(304, 184, 36, 76, mix((40, 30, 30), (112, 70, 46), k))
+    farmer(c, 280, 330, 120)
+    folk(c, 3, 200, 322, 120, back=True, sway=math.sin(s * 3))
+    folk(c, 5, 390, 326, 120, back=True)
+    folk(c, 6, 450, 326, 120, back=True)
+
+
+def bridge_back(c, t, s):
+    valley_river(c, ((128, 186, 220), (232, 224, 190)), (112, 160, 86), (84, 146, 176), s)
+    bridge(c, 214, 0.1 + 0.9 * step(t, 0.05, 0.8), (158, 150, 140), numbers=1)
+    for i in range(9):
+        folk(c, (3, 5, 2, 3, 5, 1, 3, 6, 5)[i], 24 + i * 24 + (i > 4) * 330, 330 - i % 2 * 14, 96, back=True,
+             hat=((150, 60, 56), (70, 96, 130), (190, 150, 70))[i % 3], sway=2 * math.sin(s * 3 + i))
+    if t > 0.85:
+        farmer(c, 170 + 100 * step(t, 0.85, 1), 218, 66)
+
+
+# ---------------------------------------------------------------- part 4
+
+
+def evenglade(c, t, s):
+    c.sky((44, 66, 84), (132, 158, 140))
+    for i in range(9):
+        x = i * 84 - 20 - 14 * t
+        c.rect(x, 0, 26, 270, (70, 92, 92))
+    c.rect(0, 262, W, H, (62, 88, 70))
+    for x, w in ((70, 74), (300, 96), (540, 82)):
+        x -= 30 * t
+        c.poly([(x, 0), (x + w, 0), (x + w + 22, 300), (x - 22, 300)], (74, 66, 60))
+        c.oval(x + w / 2, 232, 17, 24, (255, 208, 128))
+        c.rect(x + w / 2 - 17, 232, 35, 60, (255, 208, 128))
+        c.oval(x + w / 2, 120, 9, 12, (255, 208, 128))
+        c.glow(x + w / 2, 240, 90, 0.5)
+    for i, x in enumerate((190, 470)):
+        c.rect(x, 306, 74, 30, (126, 84, 58))
+        c.poly([(x, 306), (x - 8, 280), (x + 66, 280), (x + 74, 306)], (150, 104, 70))
+        c.rect(x + 12, 298, 46, 10, ((132, 112, 160), (92, 132, 140))[i])
+        folk(c, i * 4, x + 100, 340, 130, arm=(x + 60, 298 + 4 * math.sin(s * 2 + i)))
+    c.glow(320, 60, 200, 0.12, (160, 220, 200))
+
+
+def supper(c, t, s):
+    room(c, (70, 84, 72), (72, 58, 46), 270)
+    c.oval(320, 100, 60, 60, (110, 146, 130))
+    looks = [0, 1, 4, 2, 0]
+    for i, k in enumerate(looks):
+        folk(c, k, 70 + i * 96, 280, 150, sit=True, sway=2 * math.sin(s * 1.4 + i))
+    person(c, 540, 330, 140, (150, 110, 64), skin=0, hair=(214, 210, 200), arm=(490, 236))
+    table(c, 20, 500, 250)
+    for i in range(6):
+        plate(c, 56 + i * 80, 249, 1.1)
+    c.oval(480, 238, 16, 9, (120, 80, 56))
+    for x in (110, 280, 420):
+        c.rect(x - 2, 230, 5, 18, (232, 222, 196))
+        flame(c, x, 230, 0.8, s + x)
+        c.glow(x, 224, 140, 0.45)
+    c.glow(456, 240, 60, 0.6 * step(t, 0.3, 0.7))
+
+
+def three_shares(c, t, s):
+    if t < 0.30:
+        c.sky((120, 160, 160), (214, 220, 190), 200)
+        c.rect(0, 200, W, H, (104, 138, 92))
+        c.rect(260, 240, 120, 66, (150, 146, 140))
+        c.oval(320, 240, 60, 16, mix((70, 64, 58), (110, 180, 210), step(t, 0.05, 0.22)))
+        folk(c, 0, 210, 330, 170, arm=(272, 236 + 5 * math.sin(s * 4)))
+        folk(c, 4, 430, 330, 170, arm=(368, 238))
+    elif t < 0.60:
+        room(c, (72, 70, 82), (58, 54, 62), 280)
+        for i in range(4):
+            on = step(t, 0.36 + i * 0.05, 0.40 + i * 0.05)
+            lantern(c, 130 + i * 130, 160, on, s, 1.5, 90)
+        for i in range(4):
+            folk(c, 1 + 6 * (i % 2), 90 + i * 140, 340, 200, sway=2 * math.sin(s * 3 + i), arm=(120 + i * 135, 206))
+    else:
+        c.sky((40, 48, 92), (228, 158, 110), 240)
+        c.hill(236, 5, 150, 1, (150, 132, 84))
+        for x in (110, 210, 560):
+            c.rect(x - 38, 226, 76, 34, (206, 192, 166))
+            c.poly([(x - 44, 228), (x, 194), (x + 44, 228)], (180, 160, 132))
+        for x in (300, 350, 480):
+            c.oval(x, 244, 18, 11, (76, 56, 48))
+            c.oval(x + 17, 248, 8, 8, (54, 42, 40))
+        x = 330 + 60 * step(t, 0.65, 1)
+        horse = (128, 84, 56)
+        c.oval(x, 278, 50, 21, horse)
+        for dx in (-38, -26, 24, 36):
+            c.rect(x + dx, 288, 8, 48, mix(horse, (0, 0, 0), 0.2))
+        c.poly([(x + 32, 272), (x + 60, 222), (x + 86, 236), (x + 80, 246), (x + 64, 246), (x + 48, 288)], horse)
+        c.rect(x - 18, 254, 34, 10, (170, 60, 52))
+        c.line([(x + 78, 244), (x + 112, 268)], (60, 40, 34), 2)
+        person(c, x + 128, 340, 140, (60, 88, 112), skin=1, hair=(30, 24, 26), arm=(x + 110, 268))
+
+
+def crossroads(c, t, s):
+    c.sky((46, 50, 92), (190, 140, 130), 200)
+    c.rect(0, 196, W, H, (96, 104, 74))
+    c.poly([(0, 270), (640, 246), (640, 290), (0, 320)], (156, 128, 96))
+    c.poly([(290, 196), (340, 196), (420, 360), (240, 360)], (156, 128, 96))
+    k = step(t, 0.1, 0.75)
+    house(c, 480, 236, 52, step(t, 0.55, 0.7))
+    for i, (x, colour) in enumerate(((70, (170, 74, 62)), (160, (84, 120, 140)), (250, (206, 192, 166)), (590, (120, 140, 80)))):
+        if k > i * 0.2:
+            c.rect(x - 34, 208, 68, 34, mix(colour, (0, 0, 0), 0.3))
+            c.poly([(x - 42, 210), (x, 178), (x + 42, 210)], colour)
+    for i in range(14):
+        if k > i / 14:
+            folk(c, i, 40 + (i * 131) % 570, 280 + (i * 37) % 70, 84, sway=2 * math.sin(s * 3 + i))
+    on = step(t, 0.55, 0.65)
+    c.rect(398, 206, 5, 50, (60, 46, 40))
+    lantern(c, 400, 208, on, s, 1.1, 130)
+    farmer(c, 372, 276, 100, arm=(392, 204 + 30 * (1 - step(t, 0.3, 0.5))))
+    c.glow(392, 204 + 30 * (1 - step(t, 0.3, 0.5)), 22, 1 - on)
+
+
+# ---------------------------------------------------------------- part 5
+
+
+def the_war(c, t, s):
+    if t < 0.56:
+        c.sky((70, 74, 88), (160, 140, 132), 230)
+        for i in range(4):
+            for j in range(9):
+                c.oval(90 + i * 150 + j * 5 + 4 * math.sin(s + j), 170 - j * 14, 6 + j * 1.6, 6 + j, (104, 100, 106))
+        c.hill(196, 12, 70, 2, (92, 90, 94))
+        c.rect(0, 220, W, 90, (112, 108, 112))
+        for x in range(0, W, 40):
+            c.rect(x, 208, 24, 14, (112, 108, 112))
+        c.rect(0, 306, W, 54, (92, 86, 80))
+        for i in range(6):
+            x = 60 + i * 104
+            folk(c, (2, 6, 2, 6, 6, 2)[i], x, 330, 110, coat=(96 + i % 2 * 14, 92, 98), sit=True, sway=1.5 * math.sin(s + i))
+            c.line([(x + 30, 330), (x + 38, 214)], (74, 60, 50), 4)
+            c.rect(x - 14, 290, 28, 5, (204, 196, 184))
+        return
+    room(c, (74, 72, 82), (58, 54, 62), 270)
+    c.rect(270, 60, 90, 90, (128, 132, 150))
+    for i in range(7):
+        x = 66 + i * 84
+        if i in (1, 5):
+            folk(c, 2 + 4 * (i == 5), x, 280, 150, sit=True, coat=(96, 92, 104))
+        else:
+            for dx in (-22, 16):
+                c.rect(x + dx, 172, 7, 90, (82, 62, 52))
+            c.rect(x - 22, 180, 44, 8, (96, 72, 58))
+    table(c, 20, 620, 250, (112, 88, 72))
+    for i in range(7):
+        plate(c, 66 + i * 84, 249)
+    c.rect(318, 232, 5, 16, (232, 222, 196))
+    flame(c, 320, 232, 0.6, s)
+    c.glow(320, 226, 110, 0.35)
+
+
+ORDER = [10, 7, 8, 5, 9, 3, 6, 2, 4, 1]
+
+
+def lamps_return(c, t, s):
+    burn = [0.0] * 11 + [1.0]
+    for n, i in enumerate(ORDER):
+        burn[i] = step(t, 0.08 + n * 0.08, 0.13 + n * 0.08)
+    road(c, burn, s, white=0.4 * (1 - t), city=0.4)
+
+
+def last_lamp(c, t, s, lit=None):
+    c.sky((22, 24, 48), (52, 52, 80))
+    for x, h in ((0, 330), (90, 270), (170, 310), (520, 320), (590, 280)):
+        c.rect(x, 340 - h, 84, h, mix((66, 66, 86), (90, 88, 108), (x % 3) / 3))
+        for y in range(360 - h, 230, 44):
+            c.rect(x + 20, y, 8, 14, (40, 40, 58))
+    c.rect(250, 70, 240, 250, (84, 72, 68))
+    c.poly([(230, 78), (370, 6), (510, 78)], (54, 46, 52))
+    c.rect(330, 130, 90, 170, (52, 38, 34))
+    c.rect(0, 312, W, 48, (66, 64, 76))
+    c.rect(316, 300, 118, 12, (112, 100, 92))
+    k = step(t, 0.75, 0.95) if lit is None else lit
+    lantern(c, 300, 312, k, s, 1.9, 220)
+    if lit is None:
+        reach = step(t, 0.2, 0.7)
+        hx = 120 + 166 * reach
+        c.line([(60, 330), (hx - 8, 292)], (72, 104, 136), 18)
+        c.oval(hx, 290, 10, 9, SKIN[0])
+        flame(c, hx + 4, 282, 0.8, s, 1.2)
+        c.glow(hx + 4, 276, 90, 0.8)
+
+
+def house_twelve(c, t, s):
+    c.sky((30, 30, 54), (74, 62, 76))
+    c.rect(0, 0, W, 250, (66, 62, 78))
+    for i, x in enumerate((60, 160, 470, 570)):
+        folk(c, (2, 6, 2, 6)[i], x, 380, 250, sway=2 * math.sin(s + i), coat=(92, 90, 112), hair=((60, 48, 44), (190, 186, 180))[i % 2])
+    person(c, 320, 420, 340, (128, 98, 66), skin=1, hair=(84, 52, 38))
+    for x, y, col in ((286, 250, (104, 116, 84)), (346, 300, (140, 80, 62)), (300, 326, (92, 88, 120))):
+        c.rect(x, y, 22, 18, col)
+    k = step(s, 0, 1)
+    lantern(c, 420, 350, 1, s, 2.2, 260)
+    c.glow(330, 200, 220, 0.35 * k)
+
+
+def gates(c, t, s):
+    c.sky((60, 70, 116), (240, 176, 120), 170)
+    c.hill(160, 14, 90, 1, (96, 98, 110))
+    c.rect(0, 180, W, H, (108, 116, 88))
+    c.poly([(300, 176), (340, 176), (450, 330), (190, 330)], (170, 142, 108))
+    back = 24 * (1 - t)
+    for row in range(9, -1, -1):
+        near = (9 - row) / 9 + t * 0.25
+        y = 186 + 120 * near - back * 0.2
+        for q in range(5):
+            size = 18 + 54 * near
+            x = 320 + (q - 2) * (9 + 38 * near) + 5 * math.sin(row * 2.1 + q)
+            folk(c, row * 5 + q * 3, x, y, size, sway=1.2 * math.sin(s * 5 + row + q))
+            if (row + q) % 4 == 0:
+                c.glow(x + 6, y - size * 0.6, 8 + 16 * near, 0.7)
+    wall = (92, 88, 104)
+    for x0, w in ((0, 170), (470, 170)):
+        c.rect(x0, 20, w, 340, wall)
+        for x in range(x0, x0 + w, 34):
+            c.rect(x, 6, 20, 16, wall)
+    c.rect(170, 20, 300, 36, wall)
+    w = 150 * (1 - step(t, 0.02, 0.4) * 0.86)
+    for x in (170, 470 - w):
+        c.rect(x, 56, w, 304, (88, 60, 46))
+        for y in (90, 200, 310):
+            c.rect(x, y, w, 8, (56, 50, 56))
+    for x in (120, 520):
+        lantern(c, x, 200, 1, s, 1.4, 120)
+
+
+def road_lit(c, t, s):
+    big = Canvas()
+    road(big, [1.0] * 12, s, city=1.0)
+    z = 3.2 - 2.2 * step(t, 0.05, 0.75)
+    w, h = W / z, H / z
+    x, y = min(W - w, max(0, ROAD[0][0] - w / 2)), min(H - h, max(0, ROAD[0][1] - h / 2 - 10))
+    c.im.paste(big.im.resize((W, H), Image.NEAREST, (x, y, x + w, y + h)))
+
+
+def title(c, t, s):
+    c.rect(0, 0, W, H, (14, 14, 26))
+    lantern(c, 320, 150, 1, s, 2.4, 230)
+    k = step(s, 0.6, 1.8)
+    c.text(320, 206, "The Twelfth Lamp", 40, mix((14, 14, 26), (244, 222, 176), k))
+    k = step(s, 2, 3)
+    dim = mix((14, 14, 26), (172, 160, 146), k)
+    c.text(320, 262, "Music: Kistol, cynicmusic, and Kevin MacLeod (incompetech.com),", 14, dim)
+    c.text(320, 282, "\"Enchanted Valley\", \"Midnight Tale\", \"Canon in D for Two Renaissance Harps\",", 14, dim)
+    c.text(320, 302, "licensed under CC BY 4.0. Voice: Kokoro.", 14, dim)
+    c.text(320, 336, "ROUGH CUT", 13, mix((14, 14, 26), (196, 120, 80), k))
+
+
+def draw(name, t, s):
+    c = Canvas()
+    globals()[name.replace("-", "_")](c, t, s)
+    return c
