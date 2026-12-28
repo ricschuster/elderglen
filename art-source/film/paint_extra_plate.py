@@ -102,7 +102,7 @@ def draw_floor(s):
 
 # ---------------------------------------------------------------- the chair
 
-SEAT = [(452, 292), (536, 316), (576, 278), (492, 254)]  # front left, front right, back right, back left
+SEAT = [(448, 284), (512, 316), (574, 284), (510, 252)]  # front left, front right, back right, back left
 
 
 def on_seat():
@@ -121,11 +121,8 @@ def spindle(s, a, b, r, tone=0.0, bulge=1.2, cast=None):
 
 def slat(s, y0, y1, high, tone):
     """One bent slat of the back between its two posts."""
-    def post(y, k):
-        t = (260 - y) / 150
-        return (494 + 3 * t, y) if k == 0 else (573 + 7 * t, y + 14 - 3 * t)
-
-    (ax, ay), (bx, by) = post(y0, 0), post(y0, 1)
+    t = (260 - y0) / 150
+    (ax, ay), (bx, by) = (511 + 5 * t, y0), (571 + 8 * t, y0 + 25 - 5 * t)
     top = [(ax + (bx - ax) * t, ay + (by - ay) * t - high * np.sin(np.pi * t)) for t in np.linspace(0, 1, 12)]
     low = [(ax + (bx - ax) * t, ay + (by - ay) * t + (y1 - y0) - high * 0.35 * np.sin(np.pi * t)) for t in np.linspace(1, 0, 12)]
     m = s.part(top + low, "wood", tone, 6, smooth=False, flat=0.6, cast=(12, -2, 1.1, 2))
@@ -134,30 +131,30 @@ def slat(s, y0, y1, high, tone):
 
 
 def chair(s):
-    """Pulled out a little and turned to us, as if whoever it is for had just come in."""
+    """Pulled out and turned to the table, as if whoever it is for had just come in."""
     s.who, s.lift, s.ground = 0, 0, 356
-    under = shape([(456, 356), (536, 372), (590, 336), (500, 322)], False) & (YY > BACK)
+    under = shape([(452, 346), (514, 372), (586, 340), (522, 318)], False) & (YY > BACK)
     s.shadow(under, 18, 6, 1.6, 5)
     s.dull[under] = 1.8
     s.sunless[under] = 1
-    s.ground = 334
-    s.limb([(494, 262, 4.6), (491, 334, 4.2)], "wood", -0.7)  # far back leg
-    spindle(s, (460, 334), (492, 312), 2.4, -0.8)
-    s.ground = 344
-    spindle(s, (493, 306), (571, 326), 2.4, -0.7)
-    s.limb([(574, 284, 5), (579, 352, 4.4)], "wood", -0.2, cast=(10, 3, 1.3))
-    spindle(s, (539, 352), (574, 322), 2.6, -0.3)
+    s.ground = 330
+    s.limb([(511, 262, 4.6), (510, 330, 4.2)], "wood", -0.7)  # far back leg
+    spindle(s, (454, 326), (510, 306), 2.4, -0.8)
+    s.ground = 342
+    spindle(s, (510, 300), (572, 326), 2.4, -0.7)
+    s.limb([(572, 290, 5), (577, 350, 4.4)], "wood", -0.2, cast=(10, 3, 1.3))
+    spindle(s, (514, 352), (573, 324), 2.6, -0.3)
     # Back posts, raked a little, with a knob on each.
     s.ground = 340
-    for x0, y0, x1, y1 in ((493, 262, 497, 106), (574, 282, 581, 118)):
+    for x0, y0, x1, y1 in ((511, 260, 516, 104), (572, 288, 580, 126)):
         s.limb([(x0, y0, 5), ((x0 + x1) / 2, (y0 + y1) / 2, 4.6), (x1, y1, 4.2)], "wood", 0.3, cast=(13, -2, 1.1, 2))
         s.limb([(x1, y1 + 1, 3), (x1 + 0.2, y1 - 3, 2.8)], "wood", 0.0)
         s.limb([(x1 + 0.4, y1 - 8, 4.6), (x1 + 0.4, y1 - 9, 4.4)], "wood", 0.6)
         for y in (y1 + 8, y1 + 11):
             s.stroke([(x1 - 4, y), (x1 + 4, y)], -1.3)
-    slat(s, 124, 141, 9, 0.5)
-    slat(s, 164, 179, 7, 0.3)
-    slat(s, 204, 218, 5, 0.1)
+    slat(s, 122, 139, 7, 0.5)
+    slat(s, 162, 177, 5, 0.3)
+    slat(s, 202, 216, 4, 0.1)
     # The rush seat: four triangles of twisted strands that meet at the middle.
     s.ground = 352
     m = shape(SEAT, False)
@@ -172,15 +169,15 @@ def chair(s):
     pos = np.dstack([XX, 0 * XX + 88, YY - BACK + 88]).astype(float)
     dip = np.dstack([-(u - 0.5) * 0.3, 0 * XX + 0.95, 0.2 + (v - 0.5) * 0.3])
     s.lay(m, "straw", tone, dip, pos)
-    front = shape([(450, 291), (536, 315), (577, 277), (579, 284), (538, 325), (450, 300)], False) & ~m
+    front = shape([(446, 283), (512, 315), (576, 283), (577, 291), (512, 325), (446, 292)], False) & ~m
     s.lay(front, "straw", -0.3 - 0.9 * ((XX + YY // 3) % 4 == 0), (-0.45, 0.2, 0.85), pos)
     # Front legs come up through the corners.
-    for x, y, foot in ((455, 292, 366), (537, 317, 372)):
+    for x, y, foot in ((451, 284, 352), (512, 317, 372)):
         s.limb([(x, y - 2, 5.2), (x, y + 20, 5.4), (x + 1, foot, 4.4)], "wood", 0.4, cast=(8, 3, 1.2))
         s.lay(np.hypot((XX - x) / 5, (YY - y + 4) / 3) <= 1, "wood", 1.4, (0, 0.9, 0.4))
         for yy in (y + 16, y + 19):
             s.stroke([(x - 5, yy), (x + 5, yy)], -1.2)
-    spindle(s, (459, 333), (534, 352), 3, 0.3, cast=(3, 5, 1.0))
+    spindle(s, (455, 326), (509, 352), 3, 0.3, cast=(3, 5, 1.0))
 
 
 # ---------------------------------------------------------------- the laid place
@@ -192,6 +189,7 @@ def dish(s, x, y, r0):
     ry = r0 * 0.36
     q = np.hypot((XX - x) / r0, (YY - y) / ry)
     foot = np.hypot((XX - x) / (r0 * 0.98), (YY - y - 5) / (ry * 0.98)) <= 1
+    k = r0 / PLATE[2]
     s.shadow(foot | (q <= 1), -5, 5, 2.0, 2, 1)
     nx, nz = (XX - x) / r0, (YY - y) / ry
     s.lay(foot & (YY > y), "glaze", -1.5, np.dstack([nx * 0.6, 0 * XX - 0.1, 0 * XX + 0.7]))
@@ -208,7 +206,7 @@ def dish(s, x, y, r0):
     s.tone[(q <= 0.52) & (q > 0.49) & (YY > y)] += 0.7
     # Shine: the flame twice, once in the well and once along the rim.
     for wide, high, more in ((17, 4.2, 0.7), (9, 1.9, 1.1)):
-        s.tone[np.hypot((XX - x - r0 * 0.2) / wide, (YY - y) / high) < 1] += more
+        s.tone[np.hypot((XX - x - r0 * 0.2) / (wide * k), (YY - y) / (high * k)) < 1] += more
     turn = np.degrees(np.arctan2(nz, nx))
     s.tone[(q > 0.9) & (q < 0.96) & (np.abs(turn + 24) < 15)] += 2.4
     s.tone[(q > 0.9) & (q < 0.96) & (np.abs(turn - 158) < 9)] += 1.4
@@ -216,17 +214,34 @@ def dish(s, x, y, r0):
     s.tone[np.hypot((XX - x - r0 * 0.52) / 3, (YY - y - ry * 0.84) / 1.6) < 1] -= 1.6
 
 
+def eaten(s, x, y):
+    """Somebody has eaten already: smears, a crust and a spoon left in a plate of the same set."""
+    dish(s, x, y, 33)
+    s.own[s.own == PLATE_WHO] = 0
+    s.who = 0
+    well = np.hypot((XX - x) / 19, (YY - y) / 6.4)
+    smear = (well < 1) & (noise2(H, W, 2, 7, 790) + 0.5 * (well - 0.6) > 0.05)
+    s.mat[smear] = NAMES["crust"]
+    s.tone[smear] = 0.2
+    s.limb([(x + 5, y - 1, 2.0), (x + 18, y - 6, 1.5), (x + 38, y - 14, 1.7)], "pewter", 0.5, cast=(-2, 4, 1.4, 1))
+    s.part(curve([(x - 7, y + 2), (x - 4, y - 3), (x + 4, y - 4), (x + 8, y - 1), (x + 4, y + 3), (x - 3, y + 5)]), "pewter", 0.6, 4, smooth=False, cast=(-2, 2, 1.2, 1))
+    s.part([(x - 13, y + 1), (x - 11, y - 8), (x - 3, y - 10), (x - 1, y - 4), (x - 6, y - 3), (x - 8, y + 2)], "crust", 0.5, 4, tex=0.8, seed=791, cast=(-3, 3, 1.4, 1))
+    s.stroke([(x - 8, y + 1), (x - 6, y - 3), (x - 2, y - 4)], 2.2)
+    for dx, dy in ((14, 3), (18, 0), (37, 5), (41, 2)):
+        dot(s, x + dx, y + dy, "crust", 1.2)
+
+
 def cup(s, x, y):
     s.who, s.ground, s.lift = 0, y, HIGH
     s.limb([(x + 12, y - 30, 2.6), (x + 22, y - 29, 2.6), (x + 23, y - 16, 2.4), (x + 14, y - 9, 2.2)], "glaze", 0.0, cast=(-3, 4, 1.2))
-    body = [(x - 14, y - 38), (x + 14, y - 38), (x + 15, y - 24), (x + 13, y - 8), (x + 8, y + 2), (x, y + 4), (x - 8, y + 2), (x - 13, y - 8), (x - 15, y - 24)]
+    body = [(x - 14, y - 38), (x + 14, y - 38), (x + 15, y - 24), (x + 13.5, y - 8), (x + 10, y - 2), (x + 10, y + 1), (x + 5, y + 3), (x - 5, y + 3), (x - 10, y + 1), (x - 10, y - 2), (x - 13.5, y - 8), (x - 15, y - 24)]
     m = s.part(body, "glaze", 0, 14, smooth=False, cast=(-9, 5, 1.8, 2))
     for y0, c in ((30, "blue"), (27, "blue")):
         ring = m & (np.abs(YY - (y - y0 + 3.2 * np.sqrt(np.clip(1 - ((XX - x) / 15.5) ** 2, 0, 1)))) < 0.9)
         s.mat[ring] = NAMES[c]
-    # Glaze that ran and stopped short of the foot leaves the clay bare.
-    bare = m & (YY > y - 5 + 1.3 * np.sin(XX * 0.45) + 1.2 * np.sin(XX * 0.21))
-    s.mat[bare] = NAMES["clay"]
+    # A turned foot, glazed like the rest, with a thin warm line where the board shines back.
+    s.stroke([(x - 10, y - 3), (x, y - 0.5), (x + 10, y - 3)], -1.2, m)
+    s.stroke([(x - 5, y + 2), (x + 5, y + 2)], 0.9, m)
     s.stroke([(x + 9, y - 22), (x + 9, y - 12)], 2.0, m)
     s.stroke([(x + 10, y - 21), (x + 10, y - 15)], 1.4, m)
     lip = np.hypot((XX - x) / 14.5, (YY - y + 38) / 4.8)
@@ -306,17 +321,21 @@ def fingers(s, loose=False):
     """What goes under the plate, so painted before it."""
     s.who, s.ground, s.lift = HAND_WHO, 276, HIGH
     drop = 5 if loose else 0
-    for k, (x0, y0, x1, y1, x2, y2) in enumerate(((154, 262, 170, 262, 180, 266), (154, 268, 170, 271, 182, 274), (152, 273, 167, 279, 178, 281), (149, 278, 161, 285, 170, 287))):
-        s.limb([(x0, y0, 5.4), (x1, y1 + drop * 0.5, 4.8), (x2, y2 + drop, 3.8)], "fair", 0.2 - 0.25 * (k % 2), cast=(0, 2, 0.8, 1))
+    for k, pts in enumerate((((152, 270), (166, 276), (180, 280)), ((148, 274), (160, 281), (175, 282)), ((141, 278), (153, 289), (169, 289)))):
+        (x0, y0), (x1, y1), (x2, y2) = pts
+        m = s.limb([(x0, y0, 5.2), (x1, y1 + drop * 0.6, 4.7), (x2 - 3, y2 + drop, 4.3), (x2, y2 + drop, 2.8)], "fair", 0.1, cast=(0, 2, 0.8, 1))
+        s.stroke([(x1 - 3, y1 + 5 + drop * 0.6), (x2 - 1, y2 + 4 + drop)], -1.4, m)  # its underside
+        s.stroke([(x1 - 2, y1 - 2 + drop * 0.6), (x1 + 5, y1 - 2 + drop * 0.8)], 0.9, m)
+        if k:  # the dark between it and the finger behind
+            s.ink([(x0 + 8, y0 + 1), (x1 + 1, y1 - 5 + drop * 0.6), (x2 - 2, y2 - 5 + drop)], "wood", -1.6)
 
 
 def hand_and_sleeve(s, loose=False):
     """A small square hand, a turned linen cuff and a mended wool sleeve."""
     s.who, s.ground, s.lift = HAND_WHO, 282, HIGH
-    s.limb([(112, 278, 9), (128, 274, 9.4), (146, 270, 11.4), (152, 270, 10)], "fair", 0.2, [([(150, 262), (138, 266)], 2, -1.2), ([(150, 271), (138, 273)], 2, -1.2)], cast=(-3, 8, 1.6, 3))
-    for x, y in ((153, 263), (154, 269), (152, 275)):  # knuckles
-        s.stroke([(x, y), (x + 1, y)], 0.7)
-        s.stroke([(x + 3, y - 1), (x + 3, y + 1)], -0.8)
+    s.limb([(112, 278, 9), (128, 274, 9.4), (146, 270, 11.4), (151, 270, 9.6), (156, 271, 6.4)], "fair", 0.2, [([(150, 262), (138, 266)], 2, -1.2)], cast=(-3, 8, 1.6, 3))
+    for x, y in ((152, 266), (149, 272), (143, 277)):  # knuckles
+        s.stroke([(x - 1, y + 1), (x + 1, y)], 0.8)
     up = -4 if loose else 0
     s.limb([(136, 262, 6.4), (150, 255 + up, 5.2), (162, 252 + up, 4.9), (172, 254 + up, 4.0)], "fair", 0.5, cast=(1, 4, 1.4, 1))
     s.stroke([(160, 249 + up), (161, 252 + up), (160, 255 + up)], -0.6)
@@ -375,6 +394,7 @@ def paint(plate=True, hand=True):
     s.who, s.lift, s.ground = 0, 0, 360
     timber(s, [(372, 318), (400, 318), (398, 362), (376, 362)], 740, 150, 1)
     board(s, -80, 408, 214, 306, 26, 741, 17, 4)
+    eaten(s, 15, 235)
     bread(s, 122, 236)
     wax(s)
     cup(s, 314, 240)

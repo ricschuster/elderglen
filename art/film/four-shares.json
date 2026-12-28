@@ -1,6 +1,6 @@
 {
   "picture": "four-shares.png",
-  "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is. Lay a group's picture on first, then the flames.",
+  "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is. Order: the picture, row 0 of every movement, the darkening, the named group's picture, row 1 of that group's movements at the same strength, the flames.",
   "groups": {
     "elves": {
       "file": "four-shares-elves.png",
@@ -31,7 +31,7 @@
       "box": [
         315,
         108,
-        489,
+        493,
         355
       ]
     },
@@ -45,6 +45,92 @@
         625,
         340
       ]
+    }
+  },
+  "moves": {
+    "stream": {
+      "file": "four-shares-stream.png",
+      "group": "elves",
+      "cell": [
+        8,
+        25
+      ],
+      "cells": 3,
+      "rows": 2,
+      "x": 153,
+      "y": 154
+    },
+    "blink": {
+      "file": "four-shares-blink.png",
+      "group": "elves",
+      "cell": [
+        11,
+        4
+      ],
+      "cells": 2,
+      "rows": 2,
+      "x": 162,
+      "y": 127
+    },
+    "mug": {
+      "file": "four-shares-mug.png",
+      "group": "dwarves",
+      "cell": [
+        35,
+        92
+      ],
+      "cells": 2,
+      "rows": 2,
+      "x": 204,
+      "y": 87
+    },
+    "nod": {
+      "file": "four-shares-nod.png",
+      "group": "dwarves",
+      "cell": [
+        34,
+        61
+      ],
+      "cells": 3,
+      "rows": 2,
+      "x": 278,
+      "y": 127
+    },
+    "turn": {
+      "file": "four-shares-turn.png",
+      "group": "humans",
+      "cell": [
+        21,
+        20
+      ],
+      "cells": 3,
+      "rows": 2,
+      "x": 357,
+      "y": 125
+    },
+    "tear": {
+      "file": "four-shares-tear.png",
+      "group": "humans",
+      "cell": [
+        34,
+        33
+      ],
+      "cells": 3,
+      "rows": 2,
+      "x": 315,
+      "y": 239
+    },
+    "weight": {
+      "file": "four-shares-weight.png",
+      "group": "brimmers",
+      "cell": [
+        87,
+        161
+      ],
+      "cells": 3,
+      "rows": 2,
+      "x": 545,
+      "y": 183
     }
   },
   "candles": {

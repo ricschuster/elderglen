@@ -314,13 +314,41 @@ PLATE = json.loads((ART / "extra-plate.json").read_text())
 NAMED = (("elves", 3.9), ("dwarves", 6.6), ("humans", 9.2), ("brimmers", 12.0))  # when the narrator names each
 
 
+def table_move(name, s):
+    """Which cell each small movement at the long table shows at s seconds."""
+    if name == "stream":
+        return int(s * 8) % 3
+    if name == "mug":
+        return int(s % 5 > 3.2)
+    if name == "blink":
+        return int(s % 3.7 > 3.55)
+    if name == "tear":
+        return min(2, int(max(0, s - 9.4) * 3))
+    start = {"nod": 6.9, "turn": 2.2, "weight": 11.6}[name]
+    beat = int(((s - start) % 5.5) * 3)
+    return (0, 1, 2, 1, 0)[beat] if s >= start and beat < 5 else 0
+
+
 def four_shares(c, t, s):
+    moves = SHARES["moves"]
+    moves = moves.items() if isinstance(moves, dict) else [(m["file"][:-4].split("-")[-1], m) for m in moves]
+
+    def small(row, group=None, k=1.0):
+        for _, m in moves:
+            if group in (None, m["group"]):
+                w, h = m["cell"]
+                x = table_move(m["file"][:-4].split("-")[-1], s) * w
+                c.lay(picture(m["file"][:-4]).crop((x, row * h, x + w, row * h + h)), m["x"], m["y"], k)
+
     c.lay(picture("four-shares"))
+    small(0)
     for i, (who, at) in enumerate(NAMED):
         until = NAMED[i + 1][1] if i < 3 else 14.6
         k = step(s, at - 0.3, at + 0.4) * (1 - step(s, until - 0.3, until + 0.4))
-        c.fade(0.22 * k, (14, 10, 22))
-        c.lay(picture(f"four-shares-{who}"), k=k)
+        if k > 0:
+            c.fade(0.22 * k, (14, 10, 22))
+            c.lay(picture(f"four-shares-{who}"), k=k)
+            small(1, who, k)
     w, h = SHARES["candles"]["cell"]
     for place in SHARES["candles"]["places"]:
         row = place["row"]
