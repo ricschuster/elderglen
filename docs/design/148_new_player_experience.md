@@ -194,6 +194,8 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | N6, brand new, first days by keys | 130 (15), 4 of 5, would play again, never lost, knew the goals | The gift goal sent them for a wild flower and only painted ones were near | As N5; the gift goal waits for the first harvest |
 | N7, brand new, first days by touch | 131 (7), 4 of 5, would play again, never lost, knew the goals | The buy list went back to its start after a sale, so a tap bought the wrong seeds; "plant a cauliflower" led home while there was no seed for it | A list stays on the page it was turned to; the goal says to buy the seed and leads to the store first; ripe crops glint as wild goods do |
 | N8, brand new, first days by keys | 4 of 5, would play again, spring shelf full on day 2, knew the goals | "Backpack is full" at the first harvest, without a word before | A word when one place is left; the last few stacks can be sent home |
+| N9, brand new, first days by touch | 128 (12), 4 of 5, would play again, never lost for long, knew the goals | Nothing above 2 | "5 silver parsnips" reads "5 parsnips of silver quality"; a finished bundle says how many more mend the room; the driver no longer points at smoke and a roof that are not in the picture |
+| N10, brand new, first days by keys | 124 (15), 4 of 5, would play again, never stuck, knew the goals | Nothing above 2 | A rare find ("look out for a morel") no longer leads the goals while anything can be planned |
 
 - **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
 - **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.

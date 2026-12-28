@@ -468,6 +468,8 @@ export interface Prospect {
   sow?: true;
   /** The shop to go to for it first. */
   shop?: string;
+  /** A rare find that is not known to lie out today: luck, not a plan for the day. */
+  luck?: true;
 }
 
 const seasonStart = (day: number): number =>
@@ -602,6 +604,7 @@ export function prospect(g: GameState, id: string, n = 1): Prospect {
       todo: `${forage.rare ? "look out for" : "find"} ${what}`,
       place: foragePlaces(forage).area,
       ...when,
+      ...(forage.rare ? { luck: true as const } : {}),
       ...lyingOut(g, id),
     };
   }

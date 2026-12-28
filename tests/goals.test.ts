@@ -314,4 +314,15 @@ describe("a crop the hall wants (note 148, player n7)", () => {
     expect(sown.shop).toBeUndefined();
     expect(sown.where).toBe("farm");
   });
+
+  it("never puts a rare find before a thing that can be planned (player n10)", () => {
+    for (let day = 2; day <= DAYS_PER_SEASON; day++) {
+      const g = newGame();
+      g.day.clock.day = day;
+      g.guide.visit("hall");
+      tickGoals(g);
+      const rare = hallGoals(g).find((x) => x.line.includes("look out for"));
+      if (rare) expect(rare.score, `day ${day}`).toBeLessThan(300);
+    }
+  });
 });

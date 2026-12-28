@@ -410,6 +410,9 @@ interface HallPlan {
   atHall?: true;
 }
 
+const lucky = (m: MissingGood): boolean =>
+  !!m.prospect.luck && !m.prospect.outToday;
+
 const dayOrLate = (m: MissingGood): number => m.prospect.until ?? Infinity;
 
 function planOf(
@@ -441,6 +444,7 @@ function planOf(
     .filter((m) => m.prospect.state === "now")
     .sort(
       (a, b) =>
+        Number(lucky(a)) - Number(lucky(b)) ||
         dayOrLate(a) - dayOrLate(b) ||
         Number(!!b.prospect.outToday) - Number(!!a.prospect.outToday),
     );
@@ -469,7 +473,12 @@ function planOf(
       where: place,
       ...(shop ? { shop } : {}),
       item: first.slot.id,
-      score: pressing ? 900 - left : 500 + 60 * share + Math.max(0, 40 - left),
+      // A rare find is no beginner's plan: "look out for a morel" led the list on day 2 (note 148, player n10).
+      score: lucky(first)
+        ? 200 + 60 * share
+        : pressing
+          ? 900 - left
+          : 500 + 60 * share + Math.max(0, 40 - left),
       ...(pressing
         ? {
             warning:
