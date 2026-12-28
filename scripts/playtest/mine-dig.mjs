@@ -1,4 +1,4 @@
-// Digging and climbing by mouse and keys (note 148, player 25): a rock two tiles off says it is too far, a struck
+// Digging and climbing by mouse and keys (note 148, player 25): a click on a rock two tiles off walks up and breaks it, a struck
 // rock shows its cracks, a creature is no rock, and the ladder up works on every floor under the first.
 // About 40 seconds. Needs `npm run dev`.   node scripts/playtest/mine-dig.mjs
 import { launch, Bot, log, sleepMs, finding, findings } from "./lib.mjs";
@@ -32,8 +32,6 @@ const click = async (t) => {
   await p.mouse.click(at.x, at.y);
   await sleepMs(900);
 };
-const message = () =>
-  p.evaluate(() => window.__game.scene.getScene("farm").message);
 const bot = new Bot(p, errs);
 bot.skipScenes = true;
 try {
@@ -69,13 +67,6 @@ try {
       ({ x, y }) => window.__game.scene.getScene("farm").rocks().at(x, y)?.hits,
       rock,
     );
-  await travel("mine-2", { x: rock.x + 2 * rock.d, y: rock.y });
-  await click(rock);
-  check(
-    "two tiles off is too far",
-    /Too far/.test(await message()),
-    await message(),
-  );
   await travel("mine-2", { x: rock.x + rock.d, y: rock.y });
   await click(rock);
   const cracked = await p.evaluate(() =>
@@ -95,6 +86,21 @@ try {
     "three swings break it",
     (await hits()) === undefined,
     `${await hits()}`,
+  );
+  // A click some way off walks there and breaks it (note 148, player n20).
+  await p.evaluate(
+    ({ x, y }) =>
+      window.__game.scene.getScene("farm").rocks().add(x, y, "stone"),
+    rock,
+  );
+  await travel("mine-2", { x: rock.x + 2 * rock.d, y: rock.y });
+  await click(rock);
+  await sleepMs(1500);
+  const by = (await bot.dbg()).tile;
+  check(
+    "a click two tiles off walks up and breaks it",
+    (await hits()) === undefined && Math.abs(by.x - rock.x) === 1,
+    `${await hits()} at ${JSON.stringify(by)}`,
   );
   for (const from of [3, 2]) {
     const map = `mine-${from}`;
