@@ -207,10 +207,10 @@ export class TouchMotion {
     this.entries.set(key, { image, kind, opts, bands: [], layout: [] });
   }
 
-  /** Forget the sprites that were destroyed (a redraw or a new map). */
-  prune(): void {
+  /** Forget the sprites that were destroyed or are `gone` (a redraw or a new map). */
+  prune(gone?: ReadonlySet<unknown>): void {
     for (const [key, e] of this.entries)
-      if (!e.image.active) {
+      if (!e.image.active || gone?.has(e.image)) {
         this.rest(e);
         this.entries.delete(key);
       }

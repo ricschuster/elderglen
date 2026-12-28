@@ -638,14 +638,11 @@ const woodedByMap = new WeakMap<object, Map<string, boolean>>();
 
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
-  // Last first: each then leaves the end of the display list, and nothing shifts up.
-  for (let i = farm.sprites.length - 1; i >= 0; i--) farm.sprites[i]!.destroy();
   farm.sprites = [];
   farm.windowPatches = [];
   farm.windowNights = [];
   clearLoops(farm);
   farm.chestDraws = [];
-  farm.touch.prune();
   farm.canopies.clear();
   const ts = farm.map.tileSize;
   // A picture stands on its tile: a taller or wider one rises and spreads from the

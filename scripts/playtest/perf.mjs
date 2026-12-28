@@ -104,6 +104,8 @@ try {
       const R = window.__R;
       R.on = false;
       const F = R.frames;
+      let t = 0;
+      const late = F.filter((f) => (t += f.gap) > 3000);
       const stats = (v) => {
         const s = [...v].sort((a, b) => a - b);
         const q = (n) => +s[Math.floor((s.length - 1) * n)].toFixed(1);
@@ -138,6 +140,7 @@ try {
         "script p50/p95/p99/max": stats(F.map((f) => f.script)),
         "delta p50/p95/p99/max": stats(F.map((f) => f.delta)),
         missed: F.filter((f) => f.gap > 25).length,
+        missedAfter3s: late.filter((f) => f.gap > 25).length,
         heapDrops: drops,
         zoom: F.at(-1).zoom,
         playerOnScreen: stats(F.map((f) => f.px)),

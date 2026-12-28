@@ -615,6 +615,7 @@ import {
 import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
 import { COLOR, INK, TEXT } from "./ui-kit";
+import { redrawKeeping } from "./sprite-keep";
 
 /** How near a village door its name shows, in tiles. */
 const DOOR_NEAR = 4;
@@ -6507,6 +6508,18 @@ export class FarmScene extends Phaser.Scene {
   }
 
   render(): void {
+    redrawKeeping(
+      this,
+      this.sprites,
+      (gone) => this.touch.prune(gone),
+      () => this.drawMapSprites(),
+      () => this.sprites,
+    );
+    this.drawHud();
+  }
+
+  /** Every picture of the map that a redraw makes anew or keeps (`sprite-keep.ts`). */
+  private drawMapSprites(): void {
     drawGround(this);
     // drawRooms clears the wash layer, so everything else draws after it.
     drawRooms(this);
@@ -6518,7 +6531,6 @@ export class FarmScene extends Phaser.Scene {
     drawShrine(this);
     drawRequestMark(this);
     drawBuild(this);
-    this.drawHud();
   }
 
   /** The clock box, the bars and the toolbar as they are now: also from a screen beside which they still show. */
