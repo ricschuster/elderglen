@@ -12,7 +12,7 @@ that. How to paint: `PAINTING.md`. Story and rules: `docs/design/151_story_film.
 | four-shares, extra-plate | Painted, reviewed, fixed, in the film; the fixes not reviewed again |
 | back-door (with plates), notches, evenglade, supper | Painted, in the film, not reviewed |
 | arrival, farm-year, hall-mended | Painted, in the film, not reviewed |
-| first-out | Doorstep part done. The hands with the cold lamp are being painted |
+| first-out | Painted, in the film; the hands with the cold lamp not reviewed |
 | forgotten (map), title and credits | Painted, in the film, not reviewed |
 | three-shares (3 panels) | Painted, in the film, not reviewed |
 | crossroads, gates | Being painted |

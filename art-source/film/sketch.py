@@ -380,6 +380,9 @@ def extra_plate(c, t, s):
 # ---------------------------------------------------------------- part 2
 
 
+COLD = json.loads((ART / "first-out-hands.json").read_text())
+
+
 def first_out(c, t, s):
     k = 1 - step(s, 0.8, 2.4)
     if s < 4.2:
@@ -387,12 +390,21 @@ def first_out(c, t, s):
         for i in range(5):
             if s > 2.2:
                 c.rect(int(391 + 4 * math.sin(s * 2 + i)), int(238 - (s - 2.2) * 18 - i * 6), 2, 2, (74, 78, 108))
+        c.fade(step(s, 3.95, 4.2))
         return
-    c.sky((24, 28, 50), (48, 52, 76))
-    person(c, 320, 420, 380, (92, 82, 74), "dwarf", hair=(120, 70, 44))
-    lantern(c, 320, 330 - 6 * step(s, 4.2, 5.8), 0, s, 3.4, 10)
-    for x in (258, 382):
-        c.oval(x, 300, 20, 17, SKIN[0])
+    s -= 4.2
+    c.lay(picture("first-out-hands"))
+    tilt = COLD["tilt"]
+    n = int(s * tilt["fps"])
+    pose = tilt["order"][n] if n < len(tilt["order"]) else tilt["order"][-1]
+    c.lay(cell("first-out-hands-tilt", pose, *tilt["cell"]), tilt["x"], tilt["y"])
+    # into the lamp, a blink, and after a second blink out to the road
+    face = 1 if 1.7 <= s < 1.85 or 4.1 <= s < 4.25 else 2 if s >= 4.25 else 0
+    k = COLD["face"]
+    c.lay(cell("first-out-hands-face", face, *k["cell"]), k["x"], k["y"])
+    k = COLD["smoke"]
+    part_of(c, "first-out-hands-smoke", int(s * k["fps"]) % 4, pose, *k["cell"], k["x"], k["y"])
+    c.fade(1 - step(s, 0, 0.3))
 
 
 def lamps_fail(c, t, s):

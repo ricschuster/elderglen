@@ -1,0 +1,110 @@
+{
+  "picture": "first-out-hands.png",
+  "size": [
+    640,
+    360
+  ],
+  "layers": [
+    "tilt",
+    "face",
+    "smoke"
+  ],
+  "note": "Paste each cell at its x and y, in the order of layers; clear pixels leave what is under them. Cells abut: cell n starts at n * cell width, row r at r * cell height. All strips at 0 are the still itself.",
+  "tilt": {
+    "file": "first-out-hands-tilt.png",
+    "cell": [
+      288,
+      268
+    ],
+    "x": 168,
+    "y": 92,
+    "cells": 3,
+    "rest": 0,
+    "degrees": [
+      6.5,
+      4.0,
+      1.5
+    ],
+    "fps": 5,
+    "order": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "note": "Lamp, hands and sleeves. The lamp is righted and leaned back; the oil stays level. The smoke's row must be the cell shown here."
+  },
+  "face": {
+    "file": "first-out-hands-face.png",
+    "cell": [
+      72,
+      34
+    ],
+    "x": 349,
+    "y": 102,
+    "cells": 3,
+    "rest": 0,
+    "names": [
+      "into the lamp",
+      "shut",
+      "to the road"
+    ],
+    "keys": [
+      [
+        0.0,
+        0
+      ],
+      [
+        1.7,
+        1
+      ],
+      [
+        1.83,
+        0
+      ],
+      [
+        4.1,
+        1
+      ],
+      [
+        4.23,
+        2
+      ]
+    ],
+    "note": "keys are [second, cell], each held until the next. He blinks once, and on the second blink looks up, past the lamp, to the road, and stays there."
+  },
+  "smoke": {
+    "file": "first-out-hands-smoke.png",
+    "cell": [
+      27,
+      112
+    ],
+    "x": 231,
+    "y": 58,
+    "cells": 4,
+    "rows": 3,
+    "rest": 0,
+    "fps": 5,
+    "order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "note": "Row = the tilt cell shown, column = frame. The still has frame 0 in it. The frames loop."
+  }
+}
