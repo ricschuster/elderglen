@@ -77,7 +77,7 @@ describe("exhaustion", () => {
     expect(tiredWarning(21, 19)).toMatch(/tired/);
     expect(tiredWarning(19, 18)).toBeUndefined();
     expect(tiredWarning(11, 9)).toMatch(/very tired/);
-    expect(tiredWarning(2, -1)).toMatch(/exhausted/);
+    expect(tiredWarning(2, -1)).toMatch(/pass out/);
     expect(tiredWarning(-1, -5)).toBeUndefined();
     expect(tiredWarning(10, 40)).toBeUndefined();
   });
