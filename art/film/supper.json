@@ -1,0 +1,67 @@
+{
+  "picture": "supper.png",
+  "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is. No flame shares a pixel with anybody, so the fires may keep their own time.",
+  "fire": {
+    "file": "supper-fire.png",
+    "cell": [
+      122,
+      100
+    ],
+    "frames": 3,
+    "places": [
+      {
+        "row": 0,
+        "who": "the hearth",
+        "x": 0,
+        "y": 150
+      },
+      {
+        "row": 1,
+        "who": "candle 1",
+        "x": 222,
+        "y": 204
+      },
+      {
+        "row": 2,
+        "who": "candle 2",
+        "x": 369,
+        "y": 215
+      },
+      {
+        "row": 3,
+        "who": "candle 3",
+        "x": 432,
+        "y": 203
+      }
+    ]
+  },
+  "people": {
+    "file": "supper-people.png",
+    "cell": [
+      107,
+      163
+    ],
+    "frames": 2,
+    "places": [
+      {
+        "row": 0,
+        "who": "Oriel's arms and the dish",
+        "x": 281,
+        "y": 66
+      },
+      {
+        "row": 1,
+        "who": "the elf who laughs",
+        "x": 380,
+        "y": 94
+      },
+      {
+        "row": 2,
+        "who": "the dwarf's cup",
+        "x": 207,
+        "y": 101
+      }
+    ],
+    "note": "Row 0: Oriel's dish comes down once and stays (frame 0, then 1); paste it first. Rows 1 and 2: column = 2 * Oriel's frame + own frame. The elf goes 0 1 0 1 at about half a second. The cup goes up, holds, and comes back."
+  }
+}
