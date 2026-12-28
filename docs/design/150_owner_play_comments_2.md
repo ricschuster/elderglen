@@ -108,17 +108,17 @@ The rules every rewritten line follows. They go before the older voice rules (no
 | Comment | State |
 | --- | --- |
 | 1 | Built. `art-source/title/title-river.py` |
-| 2, 3 | Built. 29 hairstyles, female and male bodies apart. Left: hats over tall hair, looks sent to other players |
-| 4, 10, 11, 19, 20 | Built (`ShopScene`, `HallScene`, `backpack-grid`, `hall-party`), being tested in the game |
+| 2, 3 | Built. 29 hairstyles, female and male bodies apart. Hats hide tall hair. Left: looks sent to other players |
+| 4, 10, 11, 19, 20 | Built (`ShopScene`, `HallScene`, `backpack-grid`, `hall-party`) and tested in the game (bundles and ending playtests) |
 | 5, 6 | Built. Setting `hints`, off by default |
 | 7, 9, 21, 22, 23 | Built and unit tested, not yet looked at in the game |
 | 8 | Rewritten everywhere: talk, letters, heart events, story scenes, spouses, festivals, lore, songs, goals, code lines; US spelling. Not yet read in the game |
 | 12 | Built (`swingpose`, `toolswing`): effects land at the impact, tested on real digging, watering, chopping and stone |
 | 13 | Built and unit tested: steps follow the tile (`src/core/surface.ts`; snow uses the sand recording), fertilizer, sitting, getting off the horse, placing a building and the ledge chest have sounds. Not yet heard by the owner |
 | 14 | Built: bar shakes, words at 20, 10 and 0, a box at 0. Not yet looked at in the game |
-| 16 | Built: starter in the store for 100g, name tips for grass and weeds. Left: grass art that differs clearly, an icon for `grass-starter` |
+| 16 | Built: starter in the store for 100g, name tips, tall grass redrawn, the spiky weed is now a broad-leaved dock, icon |
 | 17 | Built and tested: Steel pickaxe, 10 stone |
-| 18 | Measured (`scripts/playtest/perf.mjs`): steps are even; frames were missed by the painting ahead and by the redraw on each clock tick. Both are shorter now. Left: the tick still redraws the whole map (about one missed frame in 7 seconds on the farm) |
+| 18 | Measured (`scripts/playtest/perf.mjs`): baking ahead and a full redraw every 10 minutes drop frames. Baking slices are shorter; the redraw is being made to touch only what changed |
 | 24 | Done: the Skills page says what earns farming XP |
 | 25 | Left: check in the game that no gilded letter remains (dialogue, heart events, letters) |
 

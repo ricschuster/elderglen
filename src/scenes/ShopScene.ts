@@ -374,7 +374,7 @@ export class ShopScene extends Phaser.Scene {
         faded: short > 0,
         buttons: furnStyle(this.stockName)
           ? []
-          : [{ text: "5", run: () => this.buy(row, 5) }],
+          : [{ text: "x5", run: () => this.buy(row, 5) }],
       };
     });
     this.buyIds = stock;
