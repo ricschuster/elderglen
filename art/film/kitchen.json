@@ -1,0 +1,88 @@
+{
+  "picture": "kitchen.png",
+  "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is.",
+  "fire": {
+    "file": "kitchen-fire.png",
+    "cell": [
+      136,
+      84
+    ],
+    "x": 424,
+    "y": 166,
+    "cells": 3
+  },
+  "arm": {
+    "file": "kitchen-arm.png",
+    "cell": [
+      71,
+      39
+    ],
+    "x": 417,
+    "y": 121,
+    "cells": 2
+  },
+  "breath": {
+    "file": "kitchen-breath.png",
+    "cell": [
+      65,
+      30
+    ],
+    "cells": 9,
+    "places": [
+      {
+        "cell": 0,
+        "who": "elf on the bench",
+        "x": 52,
+        "y": 171
+      },
+      {
+        "cell": 1,
+        "who": "man under his hat",
+        "x": 214,
+        "y": 175
+      },
+      {
+        "cell": 2,
+        "who": "old woman",
+        "x": 260,
+        "y": 180
+      },
+      {
+        "cell": 3,
+        "who": "mother",
+        "x": 228,
+        "y": 250
+      },
+      {
+        "cell": 4,
+        "who": "child",
+        "x": 230,
+        "y": 281
+      },
+      {
+        "cell": 5,
+        "who": "dwarf",
+        "x": 81,
+        "y": 257
+      },
+      {
+        "cell": 6,
+        "who": "pedlar",
+        "x": 232,
+        "y": 306
+      },
+      {
+        "cell": 7,
+        "who": "carter",
+        "x": 430,
+        "y": 269
+      },
+      {
+        "cell": 8,
+        "who": "grandfather",
+        "x": 575,
+        "y": 163
+      }
+    ]
+  }
+}
