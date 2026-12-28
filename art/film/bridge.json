@@ -1,0 +1,666 @@
+{
+  "size": [
+    640,
+    360
+  ],
+  "draw_order": [
+    "bridge-<light>.png",
+    "stack cell",
+    "shade cell",
+    "water cell",
+    "pieces 1 to n in order",
+    "people on the bridge",
+    "front"
+  ],
+  "pieces": {
+    "files": {
+      "frost": "bridge-stones-frost.png",
+      "spring": "bridge-stones-spring.png"
+    },
+    "note": "draw the first n, always in this order; for frost take them away from the end",
+    "list": [
+      {
+        "n": 1,
+        "part": "pier low",
+        "cell": [
+          0,
+          0,
+          31,
+          49
+        ],
+        "at": [
+          323,
+          254
+        ]
+      },
+      {
+        "n": 2,
+        "part": "end w low",
+        "cell": [
+          32,
+          0,
+          60,
+          56
+        ],
+        "at": [
+          140,
+          234
+        ]
+      },
+      {
+        "n": 3,
+        "part": "end e low",
+        "cell": [
+          93,
+          0,
+          60,
+          56
+        ],
+        "at": [
+          477,
+          234
+        ]
+      },
+      {
+        "n": 4,
+        "part": "pier high",
+        "cell": [
+          154,
+          0,
+          31,
+          52
+        ],
+        "at": [
+          323,
+          232
+        ]
+      },
+      {
+        "n": 5,
+        "part": "ring 0 w-low",
+        "cell": [
+          186,
+          0,
+          53,
+          61
+        ],
+        "at": [
+          161,
+          229
+        ]
+      },
+      {
+        "n": 6,
+        "part": "ring 1 e-low",
+        "cell": [
+          240,
+          0,
+          54,
+          63
+        ],
+        "at": [
+          462,
+          227
+        ]
+      },
+      {
+        "n": 7,
+        "part": "ring 0 e-low",
+        "cell": [
+          295,
+          0,
+          24,
+          80
+        ],
+        "at": [
+          302,
+          229
+        ]
+      },
+      {
+        "n": 8,
+        "part": "ring 1 w-low",
+        "cell": [
+          320,
+          0,
+          24,
+          80
+        ],
+        "at": [
+          351,
+          229
+        ]
+      },
+      {
+        "n": 9,
+        "part": "end w mid",
+        "cell": [
+          345,
+          0,
+          82,
+          45
+        ],
+        "at": [
+          131,
+          220
+        ]
+      },
+      {
+        "n": 10,
+        "part": "end e mid",
+        "cell": [
+          428,
+          0,
+          81,
+          44
+        ],
+        "at": [
+          464,
+          220
+        ]
+      },
+      {
+        "n": 11,
+        "part": "middle low",
+        "cell": [
+          510,
+          0,
+          69,
+          51
+        ],
+        "at": [
+          304,
+          219
+        ]
+      },
+      {
+        "n": 12,
+        "part": "ring 0 w-high",
+        "cell": [
+          580,
+          0,
+          73,
+          64
+        ],
+        "at": [
+          180,
+          202
+        ]
+      },
+      {
+        "n": 13,
+        "part": "ring 0 e-high",
+        "cell": [
+          654,
+          0,
+          62,
+          64
+        ],
+        "at": [
+          255,
+          202
+        ]
+      },
+      {
+        "n": 14,
+        "part": "ring 0 key",
+        "cell": [
+          717,
+          0,
+          38,
+          47
+        ],
+        "at": [
+          233,
+          199
+        ]
+      },
+      {
+        "n": 15,
+        "part": "ring 1 e-high",
+        "cell": [
+          756,
+          0,
+          73,
+          63
+        ],
+        "at": [
+          423,
+          202
+        ]
+      },
+      {
+        "n": 16,
+        "part": "ring 1 w-high",
+        "cell": [
+          830,
+          0,
+          63,
+          64
+        ],
+        "at": [
+          360,
+          202
+        ]
+      },
+      {
+        "n": 17,
+        "part": "ring 1 key",
+        "cell": [
+          894,
+          0,
+          34,
+          47
+        ],
+        "at": [
+          407,
+          199
+        ]
+      },
+      {
+        "n": 18,
+        "part": "middle high",
+        "cell": [
+          929,
+          0,
+          184,
+          57
+        ],
+        "at": [
+          246,
+          194
+        ]
+      },
+      {
+        "n": 19,
+        "part": "end w high",
+        "cell": [
+          1114,
+          0,
+          171,
+          55
+        ],
+        "at": [
+          90,
+          196
+        ]
+      },
+      {
+        "n": 20,
+        "part": "end e high",
+        "cell": [
+          1286,
+          0,
+          171,
+          56
+        ],
+        "at": [
+          416,
+          195
+        ]
+      },
+      {
+        "n": 21,
+        "part": "deck 0",
+        "cell": [
+          1458,
+          0,
+          97,
+          56
+        ],
+        "at": [
+          88,
+          188
+        ]
+      },
+      {
+        "n": 22,
+        "part": "deck 4",
+        "cell": [
+          1556,
+          0,
+          105,
+          54
+        ],
+        "at": [
+          483,
+          189
+        ]
+      },
+      {
+        "n": 23,
+        "part": "deck 1",
+        "cell": [
+          1662,
+          0,
+          120,
+          52
+        ],
+        "at": [
+          173,
+          183
+        ]
+      },
+      {
+        "n": 24,
+        "part": "deck 3",
+        "cell": [
+          1783,
+          0,
+          127,
+          50
+        ],
+        "at": [
+          382,
+          183
+        ]
+      },
+      {
+        "n": 25,
+        "part": "deck 2",
+        "cell": [
+          1911,
+          0,
+          130,
+          47
+        ],
+        "at": [
+          272,
+          182
+        ]
+      },
+      {
+        "n": 26,
+        "part": "back 0",
+        "cell": [
+          2042,
+          0,
+          117,
+          25
+        ],
+        "at": [
+          112,
+          169
+        ]
+      },
+      {
+        "n": 27,
+        "part": "back 3",
+        "cell": [
+          2160,
+          0,
+          108,
+          28
+        ],
+        "at": [
+          457,
+          168
+        ]
+      },
+      {
+        "n": 28,
+        "part": "back 1",
+        "cell": [
+          2269,
+          0,
+          111,
+          21
+        ],
+        "at": [
+          215,
+          164
+        ]
+      },
+      {
+        "n": 29,
+        "part": "back 2",
+        "cell": [
+          2381,
+          0,
+          143,
+          26
+        ],
+        "at": [
+          325,
+          160
+        ]
+      },
+      {
+        "n": 30,
+        "part": "near 0",
+        "cell": [
+          2525,
+          0,
+          104,
+          36
+        ],
+        "at": [
+          86,
+          203
+        ]
+      },
+      {
+        "n": 31,
+        "part": "near 4",
+        "cell": [
+          2630,
+          0,
+          104,
+          34
+        ],
+        "at": [
+          487,
+          204
+        ]
+      },
+      {
+        "n": 32,
+        "part": "near 1",
+        "cell": [
+          2735,
+          0,
+          119,
+          31
+        ],
+        "at": [
+          168,
+          199
+        ]
+      },
+      {
+        "n": 33,
+        "part": "near 3",
+        "cell": [
+          2855,
+          0,
+          121,
+          29
+        ],
+        "at": [
+          385,
+          199
+        ]
+      },
+      {
+        "n": 34,
+        "part": "near 2",
+        "cell": [
+          2977,
+          0,
+          124,
+          31
+        ],
+        "at": [
+          279,
+          193
+        ]
+      }
+    ]
+  },
+  "shade": {
+    "files": {
+      "frost": "bridge-shade-frost.png",
+      "spring": "bridge-shade-spring.png"
+    },
+    "cell": [
+      640,
+      360
+    ],
+    "at": [
+      0,
+      0
+    ],
+    "from_pieces": [
+      4,
+      11,
+      17,
+      34
+    ],
+    "note": "reflection and shade on the water; use the last cell whose from_pieces is at most n, none before that"
+  },
+  "stack": {
+    "files": {
+      "frost": "bridge-stack-frost.png",
+      "spring": "bridge-stack-spring.png"
+    },
+    "cell": [
+      100,
+      74
+    ],
+    "at": [
+      8,
+      236
+    ],
+    "cells": [
+      "full",
+      "three quarters",
+      "half",
+      "one quarter",
+      "gone"
+    ],
+    "note": "opaque with its ground; the first cell is what the pictures already show"
+  },
+  "water": {
+    "file": "bridge-water.png",
+    "cell": [
+      640,
+      360
+    ],
+    "frames": 3,
+    "rows": [
+      "dawn",
+      "frost",
+      "spring"
+    ],
+    "note": "draw under the pieces"
+  },
+  "front": {
+    "files": {
+      "dawn": "bridge-front-dawn.png",
+      "frost": "bridge-front-frost.png",
+      "spring": "bridge-front-spring.png"
+    },
+    "at": [
+      0,
+      0
+    ],
+    "note": "the near parapet; draw over people on the finished bridge"
+  },
+  "deck": {
+    "note": "y of feet by x on the far lane; the near lane is 14 lower, its shins hidden by the front",
+    "far_lane": [
+      [
+        96,
+        207
+      ],
+      [
+        118,
+        204
+      ],
+      [
+        140,
+        202
+      ],
+      [
+        162,
+        200
+      ],
+      [
+        184,
+        198
+      ],
+      [
+        206,
+        196
+      ],
+      [
+        228,
+        195
+      ],
+      [
+        250,
+        194
+      ],
+      [
+        272,
+        193
+      ],
+      [
+        294,
+        192
+      ],
+      [
+        316,
+        192
+      ],
+      [
+        338,
+        192
+      ],
+      [
+        360,
+        192
+      ],
+      [
+        382,
+        192
+      ],
+      [
+        404,
+        193
+      ],
+      [
+        426,
+        194
+      ],
+      [
+        448,
+        195
+      ],
+      [
+        470,
+        196
+      ],
+      [
+        492,
+        198
+      ],
+      [
+        514,
+        200
+      ],
+      [
+        536,
+        202
+      ],
+      [
+        558,
+        204
+      ],
+      [
+        580,
+        207
+      ]
+    ]
+  }
+}
