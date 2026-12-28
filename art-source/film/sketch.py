@@ -272,24 +272,20 @@ def doorsill(c, t, s, burn=None):
     c.lay(cell("road-lamp", 1 + (0, 1, 2, 1, 0, 2)[int(s * 6) % 6], 48, 80), 368, 233, min(1, k * 1.4))
 
 
+KITCHEN = json.loads((ART / "kitchen.json").read_text())
+
+
 def kitchen(c, t, s):
-    room(c)
-    c.rect(270, 60, 90, 70, (176, 206, 222))
-    c.rect(312, 60, 5, 70, (70, 52, 42))
-    c.poly([(270, 130), (360, 130), (470, 360), (230, 360)], (112, 84, 62))
-    c.rect(500, 120, 110, 140, (66, 58, 58))
-    c.rect(520, 180, 70, 80, (30, 24, 26))
-    flame(c, 555, 258, 1.4, s, 1.6)
-    c.oval(555, 214, 24, 16, (46, 44, 50))
-    person(c, 470, 306, 150, (150, 74, 62), skin=0, hair=(112, 66, 40), arm=(530, 200 + 3 * math.sin(s * 3)))
-    for i in range(9):
-        x, y = 40 + (i % 5) * 84 + (i // 5) * 36, 284 + (i // 5) * 40
-        breath = 1.5 * math.sin(s * 1.6 + i)
-        coat = FOLK[i % 8]["coat"]
-        c.oval(x + 26, y - 6 - breath / 2, 34, 13 + breath, mix(coat, (120, 100, 84), 0.3))
-        c.oval(x - 10, y - 4, 9, 9, SKIN[i % 5])
-        c.d.pieslice((x - 19, y - 13, x - 1, y + 5), 120, 300, fill=(60, 42, 34))
-    c.glow(555, 240, 170, 0.6)
+    c.lay(picture("kitchen"))
+    k = KITCHEN["fire"]
+    c.lay(cell("kitchen-fire", (0, 1, 2, 1)[int(s * 6) % 4], *k["cell"]), k["x"], k["y"])
+    k = KITCHEN["arm"]
+    c.lay(cell("kitchen-arm", int(s * 1.4) % 2, *k["cell"]), k["x"], k["y"])
+    # every sleeper breathes at a pace of their own
+    k = KITCHEN["breath"]
+    for i, place in enumerate(k["places"]):
+        if math.sin(s * (1.5 + 0.13 * (i * 5 % 4)) + i * 2.3) > 0:
+            c.lay(cell("kitchen-breath", place["cell"], *k["cell"]), place["x"], place["y"])
 
 
 def lamps_west(c, t, s):
