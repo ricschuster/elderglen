@@ -2410,17 +2410,28 @@ export class FarmScene extends Phaser.Scene {
     }
   }
 
+  /** Free slots in the backpack at the last look. */
+  private packFree = 0;
+
   /** Item gains become news, and the news ages (note 146 G7). */
   private tickNews(delta: number): void {
     const counts = new Map<string, number>();
     const inv = this.state.inventory;
+    let free = 0;
     for (let i = 0; i < inv.size; i++) {
       const s = inv.slot(i);
-      if (s) counts.set(s.id, (counts.get(s.id) ?? 0) + s.count);
+      if (!s) free++;
+      else counts.set(s.id, (counts.get(s.id) ?? 0) + s.count);
     }
     if (this.packSeen.state === this.state)
       for (const [id, n] of gains(this.packSeen.counts, counts))
         this.news.gain(id, itemById(id)?.name ?? id, n);
+    // In good time, not in the middle of the first harvest (note 148, player n8).
+    if (this.packSeen.state === this.state && free < 2 && this.packFree >= 2) {
+      this.message = `${free ? "One place is left in" : "That was the last place in"} your backpack. The shipping bin by your house sells what you do not need.`;
+      this.render();
+    }
+    this.packFree = free;
     this.packSeen = { state: this.state, counts };
     this.news.tick(delta);
     this.hud.showNews(this.news);
@@ -2880,6 +2891,15 @@ export class FarmScene extends Phaser.Scene {
     const at = tileAtPointer(this, p);
     const aim = this.aimTile();
     if (at.x === aim.x && at.y === aim.y) return false;
+    const right = p.rightButtonDown();
+    if (right && this.openAir) {
+      const wild = this.state.forage.itemAt(at.x, at.y);
+      if (wild || paintedFlowerAt(at.x, at.y)) {
+        this.message = wild ? "Too far to reach. Step closer." : PAINTED_FLOWER;
+        this.render();
+        return true;
+      }
+    }
     const meant = this.meantAt(p);
     if (
       meant &&

@@ -481,7 +481,7 @@ const REASONS: Record<string, string> = {
   "wrong season": "That does not grow in this season.",
   "nothing ripe": "Nothing to pick here.",
   "backpack full":
-    "Your backpack is full. Open the Menu, tap a stack in the Pack, then Send home: it goes to your shipping bin.",
+    "Your backpack is full. Open the Menu, choose a stack in the Pack, then Send home: it goes to your shipping bin.",
   "cannot dig here": "The ground is too hard here.",
   "nothing to do here": "Nothing to do here.",
   "nothing held": "Select a tool or item.",
