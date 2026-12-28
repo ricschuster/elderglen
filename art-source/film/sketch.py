@@ -314,6 +314,9 @@ PLATE = json.loads((ART / "extra-plate.json").read_text())
 NAMED = (("elves", 3.9), ("dwarves", 6.6), ("humans", 9.2), ("brimmers", 12.0))  # when the narrator names each
 
 
+GLEAM = 0.55  # how far a named people is lifted toward its lit look; at 1 skin and cloth change color
+
+
 def table_move(name, s):
     """Which cell each small movement at the long table shows at s seconds."""
     if name == "stream":
@@ -343,12 +346,12 @@ def four_shares(c, t, s):
     c.lay(picture("four-shares"))
     small(0)
     for i, (who, at) in enumerate(NAMED):
-        until = NAMED[i + 1][1] if i < 3 else 14.6
+        until = NAMED[i + 1][1] if i < 3 else 16.4
         k = step(s, at - 0.3, at + 0.4) * (1 - step(s, until - 0.3, until + 0.4))
         if k > 0:
             c.fade(0.22 * k, (14, 10, 22))
-            c.lay(picture(f"four-shares-{who}"), k=k)
-            small(1, who, k)
+            c.lay(picture(f"four-shares-{who}"), k=GLEAM * k)
+            small(1, who, GLEAM * k)
     w, h = SHARES["candles"]["cell"]
     for place in SHARES["candles"]["places"]:
         row = place["row"]
@@ -365,9 +368,12 @@ def extra_plate(c, t, s):
     down, away = step(s, 0.7, 2.3), step(s, 3.0, 4.3)
     size = hand["cell"]
     if down < 1:
-        c.lay(cell("extra-plate-shade", 0, *size), *between(down, shade["start"], shade["end"]), k=down)
-        # from beyond the edge of the picture to the table
-        c.lay(cell("extra-plate-hand", 0, *size), *between(down, (-300, 226), hand["end"]))
+        # from beyond the edge of the picture to the table; the shade keeps under the plate and closes up as it lands
+        x, y = between(down, (-300, 226), hand["end"])
+        high = 1 - down
+        dx, dy = shade["end"][0] - hand["end"][0], shade["end"][1] - hand["end"][1]
+        c.lay(cell("extra-plate-shade", 0, *size), x + dx + round(10 * high), y + dy + round(9 * high), k=0.45 + 0.55 * down)
+        c.lay(cell("extra-plate-hand", 0, *size), x, y)
     elif away == 0:
         c.lay(cell("extra-plate-set", 0, *size), PLATE["set"]["x"], PLATE["set"]["y"])
     else:
@@ -925,16 +931,28 @@ CREDITS = (
 PIXEL = str(ART.parents[1] / "public" / "fonts" / "Jersey10-Regular.ttf")
 
 
+@lru_cache(1)
+def lamp_pool():
+    """What the lamp lights at the doorsill, as strong as the painted light is there."""
+    lit = picture("doorsill").copy()
+    lit.alpha_composite(picture("doorsill-lit"))
+    more = np.asarray(lit, float)[..., :3].sum(2) - np.asarray(picture("doorsill"), float)[..., :3].sum(2)
+    y, x = np.mgrid[0:H, 0:W]
+    near = np.clip(1.15 - np.hypot(x - 391, (y - 290) * 1.3) / 120, 0, 1)
+    lit.putalpha(Image.fromarray((np.clip(more / 200, 0, 1) * near * 255).astype(np.uint8)))
+    return lit
+
+
 def title(c, t, s):
     """The first picture again, its lamp lit, with the name in its sky; then the credits over the dark."""
     doorsill(c, t, s, 1.0)
     out = step(s, 5.4, 6.6)
-    c.lay(picture("title-card"), k=step(s, 0.9, 2.2) * (1 - out))
+    c.lay(picture("title-card"), -7, 0, k=step(s, 0.9, 2.2) * (1 - out))
     if out > 0:
         c.fade(0.82 * out, (10, 9, 22))
         # the lamp itself stays bright over the dimmed picture
+        c.lay(lamp_pool(), k=0.75 * out)
         c.lay(cell("road-lamp", 1 + (0, 1, 2, 1, 0, 2)[int(s * 6) % 6], 48, 80), 368, 233)
-        c.glow(391, 262, 54, 0.35 * out)
         words = Image.new("RGBA", (W, H))
         d = ImageDraw.Draw(words)
         d.fontmode = "1"
@@ -944,7 +962,7 @@ def title(c, t, s):
             y += 26 if head else 17
             d.text((104, y), head, font=font, fill=(226, 172, 92), anchor="rs")
             d.text((116, y), line, font=font, fill=(226, 214, 192), anchor="ls")
-        c.lay(words, k=step(s, 6.2, 7.2))
+        c.lay(words, k=step(s, 6.7, 7.6))
 
 
 def draw(name, t, s):
