@@ -89,7 +89,7 @@ const TALL = 3;
  */
 export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   meantId = undefined;
-  across = undefined;
+  across = through = undefined;
   const w = farm.cameras.main.getWorldPoint(p.x, p.y);
   const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
   const tag = farm.labelTags.find(
@@ -148,8 +148,12 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   const onPlace = farm.map.exitAt(tile.x, tile.y) || counter(tile.x, tile.y);
   if (person && (onThem || !onPlace)) {
     // A keeper who has had their talk today, and is offered nothing, is there to sell (player 30).
-    const desk = saidAll(farm, person.id) && deskOf(farm, person);
+    const said = saidAll(farm, person.id);
+    const desk = said && deskOf(farm, person);
     if (desk) return desk;
+    // Nor does one who stands in the way out keep the farmer in, their talk done (player n15).
+    const out = said && wayOutAt(farm, person);
+    if (out) return (through = out);
     meantId = person.id;
     return { x: person.x, y: person.y };
   }
@@ -236,6 +240,19 @@ function shopFront(farm: FarmScene, tile: Vec): Vec | undefined {
 let meantId: string | undefined;
 /** The person the last tap was on, over the counter on this tile. */
 let across: ({ id: string } & Vec) | undefined;
+/** The way out the last tap was on, past whoever stands in it. */
+let through: Vec | undefined;
+
+/** The way out of a building that someone stands in, or right in front of. */
+function wayOutAt(farm: FarmScene, { x, y }: Vec): Vec | undefined {
+  if (farm.openAir) return undefined;
+  for (const down of [0, 1]) {
+    const e = farm.map.exitAt(x, y + down);
+    if (e && isWalkThrough(farm.state, farm.map, farm.mapId, e))
+      return { x, y: y + down };
+  }
+  return undefined;
+}
 
 /** True when the last click or tap was on someone to speak to over a counter: its own tile would open the shop. */
 export const meantAcross = (): boolean => !!across;
@@ -243,6 +260,7 @@ export const meantAcross = (): boolean => !!across;
 /** The person a tap on this tile means. */
 function personMeant(farm: FarmScene, tile: Vec): string | undefined {
   if (across && sameTile(across, tile)) return across.id;
+  if (through && sameTile(through, tile)) return undefined;
   const meant = farm.villagers.find((v) => v.id === meantId);
   if (meant && meant.x === tile.x && meant.y === tile.y) return meant.id;
   return presentAt(farm.villagers, tile.x, tile.y)?.id;
@@ -635,6 +653,11 @@ export function initTapInput(farm: FarmScene): void {
     }
     let tap = tileAtPointer(farm, p);
     if (fresh) tap = tapMeant(farm, p, tap);
+    if (fresh && through) {
+      const plan = planAt(farm, tap);
+      cancelTap(farm);
+      if (plan) return startRoute(farm, plan, tap, true);
+    }
     // A finger on an animal's body means the animal, unless a person, a pick or a service is on the tile.
     // The pet wins even when an animal shares its tile.
     const w = farm.cameras.main.getWorldPoint(p.x, p.y);

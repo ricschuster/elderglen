@@ -22,7 +22,7 @@ import { CanBar } from "./can-bar";
 import { canFraction, canWaterLine } from "../core/canwater";
 import { Tooltip } from "./tooltip";
 import { hallMark } from "./hall-mark";
-import { hallLine, hallWants } from "../core/hallwants";
+import { hallLine, hallWants, spareGoods } from "../core/hallwants";
 import { toolOfId } from "../core/toolitems";
 import type { GameState } from "../core/save";
 import { fitIcon } from "./icon-fit";
@@ -53,7 +53,7 @@ const HINT =
 /** Send home shows while no more than this many slots are free. */
 const HOME_FREE = 3;
 const HINT_FULL =
-  "The backpack is full. Choose a stack, then Send home: it goes to your shipping bin.   Esc or E: close";
+  "The backpack is full. Send home takes what you can spare to your shipping bin, or a stack you choose.   Esc or E: close";
 
 /**
  * The Pack tab (note 49): the whole backpack. The tools are stacks in it (note 102).
@@ -69,6 +69,7 @@ export class PackScene extends Phaser.Scene {
   private wornKey: WornKey | undefined;
   private splitting = false;
   private trashAsked = false;
+  private homeAsked = false;
   private cells: {
     slot: UiSlot;
     icon: Phaser.GameObjects.Image;
@@ -101,7 +102,7 @@ export class PackScene extends Phaser.Scene {
     this.cursor = 0;
     this.wornKey = undefined;
     this.splitting = false;
-    this.trashAsked = false;
+    this.trashAsked = this.homeAsked = false;
     this.flash = undefined;
     this.press = undefined;
     this.dragging = undefined;
@@ -420,8 +421,10 @@ export class PackScene extends Phaser.Scene {
       this.selected === undefined
         ? undefined
         : this.state.inventory.slot(this.selected);
-    if (!stack) this.flash = "Choose a stack first, then Send home.";
-    else {
+    if (!stack) {
+      if (this.sendSpares()) return;
+    } else {
+      this.homeAsked = false;
       const name = itemById(splitQuality(stack.id).base)?.name ?? stack.id;
       const { id, count } = stack;
       const why = dispatch(this.state, { kind: "ship", id, n: count });
@@ -432,6 +435,31 @@ export class PackScene extends Phaser.Scene {
       if (!why) this.selected = undefined;
     }
     this.refresh();
+  }
+
+  /** With no stack chosen, all that can be spared goes at one press, and a second to be sure. True when a host answers. */
+  private sendSpares(): boolean {
+    const spares = spareGoods(this.state);
+    const names = spares.map(
+      (s) => itemById(splitQuality(s.id).base)?.name.toLowerCase() ?? s.id,
+    );
+    const list = [...new Set(names)];
+    if (list.length === 0) {
+      this.flash = "Nothing here to spare. Choose a stack, then Send home.";
+      return false;
+    }
+    const words = `${list.slice(0, 4).join(", ")}${list.length > 4 ? ` and ${list.length - 4} more` : ""}`;
+    this.homeAsked = !this.homeAsked;
+    if (this.homeAsked) {
+      this.flash = `To be sold tonight: ${words}. Press Send home again to send them.`;
+      return false;
+    }
+    let sent = false;
+    for (const { id, count } of spares)
+      if (dispatch(this.state, { kind: "ship", id, n: count }) === "sent")
+        sent = true;
+    this.flash = `Gone to your shipping bin: ${words}. Take them back there until night.`;
+    return sent;
   }
 
   private trash(): void {
