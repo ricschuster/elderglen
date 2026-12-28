@@ -118,7 +118,7 @@ The rules every rewritten line follows. They go before the older voice rules (no
 | 14 | Built: bar shakes, words at 20, 10 and 0, a box at 0. Not yet looked at in the game |
 | 16 | Built: starter in the store for 100g, name tips for grass and weeds. Left: grass art that differs clearly, an icon for `grass-starter` |
 | 17 | Built and tested: Steel pickaxe, 10 stone |
-| 18 | Left: measure in Hearthwell, day 2 afternoon, then fix. First suspects: `bakeAhead.step`, `syncVillagers` |
+| 18 | Measured (`scripts/playtest/perf.mjs`): steps are even; frames were missed by the painting ahead and by the redraw on each clock tick. Both are shorter now. Left: the tick still redraws the whole map (about one missed frame in 7 seconds on the farm) |
 | 24 | Done: the Skills page says what earns farming XP |
 | 25 | Left: check in the game that no gilded letter remains (dialogue, heart events, letters) |
 

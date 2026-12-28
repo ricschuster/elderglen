@@ -288,6 +288,14 @@ function* askAhead(env: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
   yield* floorPartsWork(env, true);
 }
 
+/**
+ * Makes a canvas do the draws it has put off, so the time of a slice of work is counted in
+ * that slice and they do not all land on one later frame (note 150).
+ */
+function flush(ctx: CanvasRenderingContext2D): void {
+  ctx.getImageData(0, 0, 1, 1);
+}
+
 /** A blank canvas that is read back often. */
 function blank(w: number, h: number): CanvasRenderingContext2D {
   const c = document.createElement("canvas");
@@ -506,7 +514,7 @@ function pieceSource(env: MapArtEnv, key: string): CanvasImageSource {
   const c = document.createElement("canvas");
   c.width = src.width;
   c.height = src.height;
-  const cx = c.getContext("2d")!;
+  const cx = c.getContext("2d", { willReadFrequently: true })!;
   cx.drawImage(source, 0, 0);
   const img = cx.getImageData(0, 0, c.width, c.height);
   for (let y = 0; y < c.height; y++)
@@ -913,7 +921,10 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
   ): Work<void> {
     let n = 0;
     for (const p of placed) {
-      if ((++n & 511) === 0) yield;
+      if ((++n & 63) === 0) {
+        flush(ctx);
+        yield;
+      }
       if (has && !has.has(p.name)) continue;
       const source = pieceSource(env, prefix + p.name);
       ctx.drawImage(source, p.x * ts - ts / 2, p.y * ts - ts / 2);
@@ -951,19 +962,19 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
     );
   const mctx = blank(lip.width, lip.height);
   yield* draw(mctx, grass.filter(shows), sheets.shade, pieces.shade);
-  lctx.globalCompositeOperation = "destination-in";
+  // Cut a band at a time on a canvas of the band's size: `destination-in` on the whole
+  // canvas costs the whole canvas each time (note 150).
   const BAND = 8 * ts;
+  const cut = blank(lip.width, BAND);
   for (let y = 0; y < lip.height; y += BAND) {
     yield;
-    // Cut to the band, for this way of drawing clears all it does not cover.
-    lctx.save();
-    lctx.beginPath();
-    lctx.rect(0, y, lip.width, BAND);
-    lctx.clip();
-    lctx.drawImage(mctx.canvas, 0, 0);
-    lctx.restore();
+    const w = lip.width;
     const h = Math.min(BAND, lip.height - y);
-    env.ctx.drawImage(lip, 0, y, lip.width, h, 0, y, lip.width, h);
+    cut.globalCompositeOperation = "copy";
+    cut.drawImage(lip, 0, y, w, h, 0, 0, w, h);
+    cut.globalCompositeOperation = "destination-in";
+    cut.drawImage(mctx.canvas, 0, y, w, h, 0, 0, w, h);
+    env.ctx.drawImage(cut.canvas, 0, 0, w, h, 0, y, w, h);
   }
 
   yield* draw(env.ctx, grass, sheets.grass);
@@ -1049,7 +1060,10 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
       ): Work<void> {
         let n = 0;
         for (const p of placed) {
-          if ((++n & 511) === 0) yield;
+          if ((++n & 63) === 0) {
+            flush(c);
+            yield;
+          }
           if (!coversSeen(p, seen)) continue;
           const source = pieceSource(env, prefix + p.name);
           c.drawImage(source, p.x * ts - ts / 2 - x0, p.y * ts - ts / 2 - y0);
@@ -1146,6 +1160,7 @@ function* banded(
       y1: Math.min(env.height, y + ROWS) - 1,
     };
     layer(ctx, 0, 0, seen, box);
+    flush(ctx);
   }
 }
 
@@ -1873,7 +1888,7 @@ function texturePixels(env: MapArtEnv, key: string): ImageData {
   const c = document.createElement("canvas");
   c.width = source.width;
   c.height = source.height;
-  const cx = c.getContext("2d")!;
+  const cx = c.getContext("2d", { willReadFrequently: true })!;
   cx.drawImage(source, 0, 0);
   return cx.getImageData(0, 0, c.width, c.height);
 }
