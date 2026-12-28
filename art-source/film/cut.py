@@ -25,7 +25,7 @@ FPS, RATE, WORKERS = 12, 48000, 4
 EFFECTS = [
     ("back-door", 0.7, "sfx/craft.tap_1", 0.8),
     ("back-door", 1.1, "sfx/craft.tap_2", 0.8),
-    ("back-door", 2.7, "sfx/door.open_1", 0.7),
+    ("back-door", 4.2, "sfx/door.open_1", 0.7),
     ("gates", 0.2, "sfx/door.open_2", 0.7),
     ("gates", 1.0, "sfx/wedding.bells", 0.35),
 ]

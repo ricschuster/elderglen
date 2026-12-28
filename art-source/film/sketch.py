@@ -312,7 +312,7 @@ def kitchen(c, t, s):
 
 
 def lamps_west(c, t, s):
-    road(c, [step(t, 0.06 + i * 0.07, 0.1 + i * 0.07) for i in range(12)], s)
+    road(c, [step(t, 0.18 + i * 0.063, 0.22 + i * 0.063) for i in range(12)], s)
 
 
 def hall(c, s, people=True, dim=0.0, empty=(), count=9, y=250):
@@ -359,7 +359,7 @@ def extra_plate(c, t, s, wall=(98, 74, 54)):
 
 def first_out(c, t, s):
     k = 1 - step(s, 0.8, 2.4)
-    if s < 3.4:
+    if s < 4.2:
         doorsill(c, t, s, k * (0.85 + 0.15 * math.sin(s * 17)))
         for i in range(5):
             if s > 2.2:
@@ -367,7 +367,7 @@ def first_out(c, t, s):
         return
     c.sky((24, 28, 50), (48, 52, 76))
     person(c, 320, 420, 380, (92, 82, 74), "dwarf", hair=(120, 70, 44))
-    lantern(c, 320, 330 - 6 * step(s, 3.4, 5), 0, s, 3.4, 10)
+    lantern(c, 320, 330 - 6 * step(s, 4.2, 5.8), 0, s, 3.4, 10)
     for x in (258, 382):
         c.oval(x, 300, 20, 17, SKIN[0])
 
@@ -391,10 +391,10 @@ def empty_road(c, t, s):
 
 
 def back_door(c, t, s):
-    if s < 4.6:
+    if s < 5.8:
         c.sky((18, 22, 44), (40, 46, 74))
         c.rect(250, 30, 390, 290, (78, 74, 82))
-        opened = step(s, 2.6, 3.6)
+        opened = step(s, 4.2, 5.0)
         c.rect(400, 130, 100, 180, mix((62, 44, 36), (255, 196, 110), opened))
         c.rect(400, 130, 100 * (1 - opened * 0.8), 180, (62, 44, 36))
         c.rect(0, 306, W, 54, (178, 190, 210))
@@ -641,14 +641,14 @@ def supper(c, t, s):
 
 
 def three_shares(c, t, s):
-    if t < 0.30:
+    if t < 0.28:
         c.sky((120, 160, 160), (214, 220, 190), 200)
         c.rect(0, 200, W, H, (104, 138, 92))
         c.rect(260, 240, 120, 66, (150, 146, 140))
         c.oval(320, 240, 60, 16, mix((70, 64, 58), (110, 180, 210), step(t, 0.05, 0.22)))
         folk(c, 0, 210, 330, 170, arm=(272, 236 + 5 * math.sin(s * 4)))
         folk(c, 4, 430, 330, 170, arm=(368, 238))
-    elif t < 0.60:
+    elif t < 0.58:
         room(c, (72, 70, 82), (58, 54, 62), 280)
         for i in range(4):
             on = step(t, 0.36 + i * 0.05, 0.40 + i * 0.05)
@@ -700,7 +700,7 @@ def crossroads(c, t, s):
 
 
 def the_war(c, t, s):
-    if t < 0.56:
+    if t < 0.70:
         c.sky((70, 74, 88), (160, 140, 132), 230)
         for i in range(4):
             for j in range(9):
@@ -755,10 +755,10 @@ def last_lamp(c, t, s, lit=None):
     c.rect(330, 130, 90, 170, (52, 38, 34))
     c.rect(0, 312, W, 48, (66, 64, 76))
     c.rect(316, 300, 118, 12, (112, 100, 92))
-    k = step(t, 0.75, 0.95) if lit is None else lit
+    k = step(t, 0.42, 0.54) if lit is None else lit
     lantern(c, 300, 312, k, s, 1.9, 220)
     if lit is None:
-        reach = step(t, 0.2, 0.7)
+        reach = step(t, 0.08, 0.42)
         hx = 120 + 166 * reach
         c.line([(60, 330), (hx - 8, 292)], (72, 104, 136), 18)
         c.oval(hx, 290, 10, 9, SKIN[0])

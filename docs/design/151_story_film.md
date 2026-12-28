@@ -21,7 +21,8 @@ copy on `docs/lore-talk`).
 
 - **After the rough cut:** the story and scenes are good. **The lamps are never in a row.** The valley is the west end and Highsill
   the east end; the other ten are spread over the land between, on roads that branch and meet. Not one spoke for each lamp either.
-- **The narrator's voice** is the owner's to choose from eight samples.
+- **The narrator is George** (`bm_george`), unblended and calm: each sentence spoken whole at a normal pace, with silence between
+  sentences. Never stretched or shifted in pitch, which sounded artificial. Style only: no real person's voice is copied.
 
 ## Rules
 
@@ -33,7 +34,7 @@ copy on `docs/lore-talk`).
 
 ## State
 
-- 2026-12-28: rough cut made, 3 min 39 s, narrated, with music, effects and switchable subtitles. The owner likes the story and scenes.
+- 2026-12-28: rough cut made, 3 min 59 s, narrated, with music, effects and switchable subtitles. The owner likes the story and scenes.
   Make it again with `voice.py`, then `cut.py`, in `art-source/film/`.
 
 ## Steps
@@ -91,5 +92,5 @@ Printed from `art-source/film/shots.py`, which is the source for words and timin
 
 ## Voice, music and credits
 
-- Voice: Kokoro 82M, run on this machine (Apache 2.0), voice `bm_george` as the first try.
+- Voice: Kokoro 82M, run on this machine (Apache 2.0), voice `bm_george`.
 - Music: the game's own tracks (`docs/audio/LICENCES.md`). Those by Kevin MacLeod are CC-BY 4.0 and are named in the credits.
