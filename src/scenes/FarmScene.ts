@@ -556,6 +556,8 @@ import {
   dropWork,
   nextWork,
   followLight,
+  meantAcross,
+  walkUp,
   initTapInput,
   tapVector,
   initTapDuration,
@@ -663,6 +665,9 @@ let mapsChecked = false;
 /** How many tiles ahead the lights of a lead go, and till which day they show for a plain goal. */
 const LEAD_TILES = 10;
 const LEAD_DAYS = 28;
+const LATE = 22 * 60;
+const sameSpot = (a: Vec, b: Vec | undefined): boolean =>
+  a.x === b?.x && a.y === b.y;
 /** So long a walk along the lights waits for the next map's way. */
 const TRAIL_WAIT_MS = 1500;
 /** One light's width, in the map's pixels. */
@@ -1488,6 +1493,7 @@ export class FarmScene extends Phaser.Scene {
         if (!mine(p, over)) return;
         // On the way along the lights a click only stops the farmer.
         if (this.trailOn) return cancelTap(this);
+        if (this.tapPath.length > 0) cancelTap(this);
         if (!this.meantAt(p) && followLight(this, tileAtPointer(this, p)))
           return;
         this.turnToAim();
@@ -2491,6 +2497,7 @@ export class FarmScene extends Phaser.Scene {
           ? goalLed
           : undefined;
       if (sought) [this.goalWords, this.goalItem] = [sought, undefined];
+      else if (goal?.id !== "sleep") this.lateWords();
       // Down in the mine the hall can wait: which floor, and how to go on (note 148, player m2).
       const deep = this.floorWords();
       if (deep) [this.goalWords, this.goalItem] = [deep, undefined];
@@ -2508,6 +2515,16 @@ export class FarmScene extends Phaser.Scene {
       delta,
       this.goalItem,
     );
+  }
+
+  /** From ten at night the way to bed stands in the box: at midnight it still sent a player up to the mines (player n14). */
+  private lateWords(): void {
+    if (this.state.day.clock.minutes < LATE) return;
+    const home = this.wayHome()[0];
+    if (!home && (!this.openAir || isFarmMap(this.mapId))) return;
+    this.goalWords = `It is late. Go home to bed${home ? ` (${home})` : ""}`;
+    this.goalItem = undefined;
+    this.leadField = this.homeField();
   }
 
   /** The way the last words of `stretch` told. */
@@ -2551,7 +2568,12 @@ export class FarmScene extends Phaser.Scene {
     const at = tileOf(this.pos, PLAYER, this.map.tileSize);
     const way = wayOn(this.leadField, at);
     // A door at the end is not walked into: its prompt says what the next tap does.
-    const wall = way.findIndex((t) => this.walkBlocked(t.x, t.y));
+    // A wild plant at the end is walked up to, and the next tap picks it.
+    const wall = way.findIndex(
+      (t) =>
+        this.walkBlocked(t.x, t.y) ||
+        (sameSpot(t, this.wildSpot) && this.wildSpot?.map === this.mapId),
+    );
     this.tapPath = wall < 0 ? way : way.slice(0, wall);
     if (this.tapPath.length === 0) this.trailOn = false;
     else this.trailWait = 0;
@@ -2769,6 +2791,9 @@ export class FarmScene extends Phaser.Scene {
       this.led = this.hallField();
       return "";
     }
+    // Up to the plant itself: in the Forest the lights went out and a player gave up its search (note 148, player n13).
+    const wild = goal.item && this.wildWay(goal.item);
+    if (wild) return wild;
     let field: WayField | undefined;
     let leaves = false;
     const door = goal.shop ? shopDoor(goal.shop) : undefined;
@@ -2790,6 +2815,41 @@ export class FarmScene extends Phaser.Scene {
     }
     const go = this.stretch(field, leaves);
     return go ? ` (go ${go})` : "";
+  }
+
+  /** The wild plant the goal leads to: the same one until it is picked, so the way does not turn about. */
+  private wildSpot:
+    { map: string; id: string; x: number; y: number } | undefined;
+
+  /** The way to a wild good of this kind that lies on this map today, the nearest first. */
+  private wildWay(id: string): string {
+    if (!this.openAir || !this.outdoorWorld) return "";
+    const { forage } = this.state;
+    const at = tileOf(this.pos, PLAYER, this.map.tileSize);
+    const was = this.wildSpot;
+    if (
+      was?.map !== this.mapId ||
+      was.id !== id ||
+      forage.itemAt(was.x, was.y) !== id
+    ) {
+      const far = (s: Vec) => Math.abs(s.x - at.x) + Math.abs(s.y - at.y);
+      const near = [...forage.each()]
+        .filter((s) => s.id === id)
+        .sort((a, b) => far(a) - far(b))
+        .find((s) => {
+          const field = this.wildField(s);
+          return !!field && wayOn(field, at).length > 0;
+        });
+      this.wildSpot = near && { map: this.mapId, id, x: near.x, y: near.y };
+    }
+    const field = this.wildSpot && this.wildField(this.wildSpot);
+    if (!field) return "";
+    const go = this.stretch(field, false);
+    return go ? ` (go ${go})` : " (close by: it glints)";
+  }
+
+  private wildField({ x, y }: Vec): WayField | undefined {
+    return this.fieldTo(`wild:${x},${y}`, () => ({ x, y, w: 1, h: 1 }));
   }
 
   /** The lesson on screen, how long since the last one was learned, and how far the farmer has walked. */
@@ -2942,6 +3002,7 @@ export class FarmScene extends Phaser.Scene {
     const right = p.rightButtonDown();
     if (right && this.openAir) {
       const wild = this.state.forage.itemAt(at.x, at.y);
+      if (wild && walkUp(this, at)) return true;
       if (wild || paintedFlowerAt(at.x, at.y)) {
         this.message = wild ? "Too far to reach. Step closer." : PAINTED_FLOWER;
         this.render();
@@ -2952,8 +3013,9 @@ export class FarmScene extends Phaser.Scene {
     if (
       meant &&
       (p.rightButtonDown() || this.isFixture(meant) || this.toolInHand()) &&
-      !this.meantBeside(p)
+      (!this.meantBeside(p) || meantAcross())
     ) {
+      if (walkUp(this, meant)) return true;
       this.message = "Too far to reach. Step closer.";
       this.render();
       return true;
@@ -2980,14 +3042,18 @@ export class FarmScene extends Phaser.Scene {
     const exit = this.map.exitAt(at.x, at.y);
     return this.map.serviceAt(at.x, at.y) ||
       presentAt(this.villagers, at.x, at.y) ||
+      this.bedFaced(at) ||
       (exit && !this.isWalkThrough(exit) && !unbuiltDoor(this.state, exit))
       ? at
       : undefined;
   }
 
-  /** True for a door, a shelf, a sign or a counter: a thing that stands there, not a person. */
+  /** True for a door, a shelf, a sign, a counter or the bed: a thing that stands there, not a person. */
   private isFixture(at: Vec): boolean {
-    return !!(this.map.serviceAt(at.x, at.y) ?? this.map.exitAt(at.x, at.y));
+    return (
+      !!(this.map.serviceAt(at.x, at.y) ?? this.map.exitAt(at.x, at.y)) ||
+      this.bedFaced(at)
+    );
   }
 
   /** A tool or the rod in hand, or nothing: a click with it on a person can only mean to talk. */

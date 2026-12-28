@@ -7,6 +7,7 @@ import { barnBlocks, coopBlocks } from "../core/animals";
 import { deckGroundY } from "../core/decklift";
 import Phaser from "phaser";
 import { giftable, presentAt } from "../core/townfolk";
+import { SHOPS } from "../core/villagers";
 import { findTool, heldAt } from "../core/toolbar";
 import { learn } from "../core/lessons";
 import { loreAt } from "../core/lore";
@@ -88,6 +89,7 @@ const TALL = 3;
  */
 export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   meantId = undefined;
+  across = undefined;
   const w = farm.cameras.main.getWorldPoint(p.x, p.y);
   const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
   const tag = farm.labelTags.find(
@@ -121,16 +123,26 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   const counter = (x: number, y: number) => farm.map.serviceAt(x, y);
   // Behind the counter, beside its keeper, the prompt says "Talk to": there a tap means the person (player m14).
   const beside = (v: Vec) => Math.abs(v.x - me.x) + Math.abs(v.y - me.y) <= 1;
-  for (const dy of [0, 1])
-    if (
-      presentAt(farm.villagers, tile.x, tile.y + dy) &&
-      !beside({ x: tile.x, y: tile.y + dy })
-    )
+  for (const dy of [0, 1]) {
+    const there = presentAt(farm.villagers, tile.x, tile.y + dy);
+    if (there && !beside({ x: tile.x, y: tile.y + dy })) {
+      const who = person ?? there;
+      // A friend of the keeper who stands there too sells nothing: a tap on them is a word with them, over the counter
+      // (note 148, player n13: five people to greet, and two of them only opened the shop).
+      const visits =
+        !SHOPS.some((s) => s.keeper === who.id) && !saidAll(farm, who.id);
+      const over = visits ? deskOf(farm, who) : undefined;
+      if (over) {
+        across = { id: who.id, ...over };
+        return over;
+      }
       for (const down of [1, 2])
         for (const dx of [0, -1, 1]) {
           const at = { x: tile.x + dx, y: tile.y + dy + down };
           if (counter(at.x, at.y) && farm.walkBlocked(at.x, at.y)) return at;
         }
+    }
+  }
   // A person is taller than their tile and has a name over them: both mean the person (note 148).
   // A name may hang over the way down or a door behind them: the place under the finger wins from a mere name.
   const onPlace = farm.map.exitAt(tile.x, tile.y) || counter(tile.x, tile.y);
@@ -222,9 +234,15 @@ function shopFront(farm: FarmScene, tile: Vec): Vec | undefined {
 
 /** The person the last tap was on, for two who share a tile. */
 let meantId: string | undefined;
+/** The person the last tap was on, over the counter on this tile. */
+let across: ({ id: string } & Vec) | undefined;
+
+/** True when the last click or tap was on someone to speak to over a counter: its own tile would open the shop. */
+export const meantAcross = (): boolean => !!across;
 
 /** The person a tap on this tile means. */
 function personMeant(farm: FarmScene, tile: Vec): string | undefined {
+  if (across && sameTile(across, tile)) return across.id;
   const meant = farm.villagers.find((v) => v.id === meantId);
   if (meant && meant.x === tile.x && meant.y === tile.y) return meant.id;
   return presentAt(farm.villagers, tile.x, tile.y)?.id;
@@ -377,7 +395,13 @@ function tapCreature(farm: FarmScene, tile: Vec): number | undefined {
 }
 
 /** The person the walking tap is for, and how often the way to them was planned again (note 148). */
-let tapPerson: { id: string; again: number } | undefined;
+interface TapPerson {
+  id: string;
+  again: number;
+  /** The counter they are spoken to over. */
+  over?: Vec | undefined;
+}
+let tapPerson: TapPerson | undefined;
 const FOLLOW = 4;
 
 /**
@@ -767,7 +791,7 @@ export function initTapInput(farm: FarmScene): void {
       farm.facing = facingFrom({ x: dx, y: dy }, farm.facing);
       farm.tapMark = { ...tap, bad: false, until: farm.time.now + 300 };
       const person = personMeant(farm, tap);
-      if (person) meetTapped(farm, { id: person, again: 0 });
+      if (person) meetTapped(farm, { id: person, again: 0, over: across });
       else if (thing) actOn(farm, tap);
       else if (exit) farm.action();
       else farm.use();
@@ -997,6 +1021,31 @@ export function actOn(farm: FarmScene, tile: Vec): void {
   } else farm.action();
 }
 
+/**
+ * The mouse on a person, a door, a sign or a wild plant some way off: the farmer goes there and does it, as for a finger.
+ * "Too far to reach" was all a click got, a step away from someone (note 148, player n14). False where no way leads.
+ */
+export function walkUp(farm: FarmScene, tap: Vec): boolean {
+  const open = !farm.walkBlocked(tap.x, tap.y);
+  const beside =
+    open && (!!farm.map.serviceAt(tap.x, tap.y) || tapHand(farm, tap))
+      ? planUse(
+          {
+            width: farm.map.width,
+            height: farm.map.height,
+            blocked: (x, y) => farm.walkBlocked(x, y),
+          },
+          tileOf(farm.pos, PLAYER, farm.map.tileSize),
+          tap,
+        )
+      : undefined;
+  const plan = beside ? { ...beside, use: false } : planAt(farm, tap);
+  if (!plan) return false;
+  cancelTap(farm);
+  startRoute(farm, plan, tap, false);
+  return true;
+}
+
 /** Follow a planned route and draw its target: white to use, grey to only walk. */
 export function startRoute(
   farm: FarmScene,
@@ -1010,7 +1059,7 @@ export function startRoute(
     settleAnimal(farm, tapAnimal, 2000 + plan.path.length * 300);
   // A person stops and waits too: walking on, they were gone before the player got there.
   const person = personMeant(farm, tap);
-  tapPerson = person ? { id: person, again: 0 } : undefined;
+  tapPerson = person ? { id: person, again: 0, over: across } : undefined;
   if (person)
     farm.walkers.hold(
       person,
@@ -1070,14 +1119,12 @@ export function arrive(farm: FarmScene, walked = false): void {
 }
 
 /** Talk to the tapped person where they are now, or walk on to them. False when they have left the map. */
-function meetTapped(
-  farm: FarmScene,
-  who: { id: string; again: number },
-): boolean {
+function meetTapped(farm: FarmScene, who: TapPerson): boolean {
   const at = farm.villagers.find((v) => v.id === who.id);
   if (!at) return false;
   const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
-  const d = { x: at.x - me.x, y: at.y - me.y };
+  const to = who.over ?? at;
+  const d = { x: to.x - me.x, y: to.y - me.y };
   if (Math.abs(d.x) + Math.abs(d.y) <= 1) {
     farm.keyAim();
     if (d.x !== 0 || d.y !== 0) farm.facing = facingFrom(d, farm.facing);
@@ -1086,7 +1133,7 @@ function meetTapped(
     farm.wantedId = undefined;
     return true;
   }
-  if (who.again >= FOLLOW) return true;
+  if (who.over || who.again >= FOLLOW) return true;
   const plan = planUse(
     {
       width: farm.map.width,

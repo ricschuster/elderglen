@@ -468,7 +468,7 @@ export interface Prospect {
   sow?: true;
   /** The shop to go to for it first. */
   shop?: string;
-  /** A rare find that is not known to lie out today: luck, not a plan for the day. */
+  /** A wild good that lies nowhere in the valley today, or a rare one: luck, not a plan for the day. */
   luck?: true;
 }
 
@@ -599,13 +599,14 @@ export function prospect(g: GameState, id: string, n = 1): Prospect {
   const forage = forageById(id);
   if (forage) {
     const when = inSeason(day, forage.seasons);
+    const lies = lyingOut(g, id);
     return {
       state: when.from === undefined ? "now" : "wait",
       todo: `${forage.rare ? "look out for" : "find"} ${what}`,
       place: foragePlaces(forage).area,
       ...when,
-      ...(forage.rare ? { luck: true as const } : {}),
-      ...lyingOut(g, id),
+      ...(forage.rare || !lies ? { luck: true as const } : {}),
+      ...lies,
     };
   }
   const fish = fishById(id);
