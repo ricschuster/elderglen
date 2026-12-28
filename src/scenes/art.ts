@@ -642,7 +642,7 @@ export function paintLook(
   look: PlayerLook,
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
-  paintPlayerBody(scene, playerKey, body, personLookOf(look));
+  paintPlayerBody(scene, playerKey, body, personLookOf(look), look.hairStyle);
 }
 
 /** Paint the player of a running game, worn clothes included. Cheap when nothing changed. */

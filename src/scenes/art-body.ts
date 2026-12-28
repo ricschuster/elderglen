@@ -13,6 +13,7 @@ import {
 } from "../core/body";
 import { type BodyColours, villagerLooks } from "../core/villager-look";
 import { PLAYER_LOOK, villagerKey } from "./art-people";
+import { hairSheets, registerSheets, sheetTextureKey } from "./art-sheets";
 
 /** The composited player: 16 frames of 16 by 36, named `<dir>-<frame>`. */
 export const PLAYER_BODY_KEY = "player-body";
@@ -42,6 +43,12 @@ export function playerLook(): BodyColours {
   return activeLook;
 }
 
+let activeHair = "short";
+/** The hairstyle the player is painted with now (the swing cells follow it). */
+export function playerHair(): string {
+  return activeHair;
+}
+
 const drawn = new WeakMap<
   Phaser.Textures.TextureManager,
   Map<string, string>
@@ -55,7 +62,7 @@ function cellImage(
   return scene.textures.get(key).getSourceImage() as CanvasImageSource;
 }
 
-/** The default hairstyle of the player until the picker package. */
+/** The hairstyle a body wears when none is given, and while another one loads. */
 export const DEFAULT_HAIR_STYLE = "short";
 
 /** The eye colour when a look has none (the default look's). */
@@ -143,6 +150,16 @@ export function paintBody(
   singleKey?: string,
 ): void {
   const textures = scene.textures;
+  wanted.set(key, `${bodyId}/${hairStyle}`);
+  if (!hairReady(scene, bodyId, hairStyle)) {
+    // Short hair for the moment the sheets take, then the same picture again in the style asked for.
+    void loadHair(scene, bodyId, hairStyle).then((ok) => {
+      if (ok && wanted.get(key) === `${bodyId}/${hairStyle}`)
+        paintBody(scene, key, bodyId, look, hairStyle, singleKey);
+    });
+    hairStyle = DEFAULT_HAIR_STYLE;
+  }
+  if (key === PLAYER_BODY_KEY) activeHair = hairStyle;
   const sig = JSON.stringify([
     bodyId,
     hairStyle,
@@ -229,23 +246,66 @@ export function paintBody(
   }
 }
 
+/** The body and style each texture was last asked for, so a late load never paints over a newer choice. */
+const wanted = new Map<string, string>();
+const loading = new Map<string, Promise<boolean>>();
+
+function hairReady(
+  scene: Phaser.Scene,
+  body: DrawnBodyId,
+  style: string,
+): boolean {
+  return (
+    style === DEFAULT_HAIR_STYLE ||
+    scene.textures.exists(`people-${body}-hair-${style}-front-down-0`)
+  );
+}
+
+/**
+ * Load one hairstyle's two sheets for one body (note 150). It does not use the scene's own loader,
+ * so it goes on when the player leaves the screen. False when a sheet did not come.
+ */
+function loadHair(
+  scene: Phaser.Scene,
+  body: DrawnBodyId,
+  style: string,
+): Promise<boolean> {
+  const id = `${body}/${style}`;
+  const now = loading.get(id);
+  if (now) return now;
+  const job = hairSheets([{ body, style }])
+    .then(async (sheets) => {
+      for (const s of sheets) {
+        const img = new Image();
+        img.src = s.url;
+        await img.decode();
+        const key = sheetTextureKey(s);
+        if (!scene.textures.exists(key)) scene.textures.addImage(key, img);
+        noteLayerMeta(
+          s.name.slice(`people-${body}-`.length),
+          s.file as { ramp?: string; tones?: string[] },
+        );
+      }
+      registerSheets(scene, sheets);
+      return hairReady(scene, body, style);
+    })
+    .catch(() => false)
+    .finally(() => loading.delete(id));
+  loading.set(id, job);
+  return job;
+}
+
 /** Composite the player into `player-body` (and the down idle frame into `player`). */
 export function paintPlayerBody(
   scene: Phaser.Scene,
   playerKey: string,
   bodyId: BodyId = DEFAULT_BODY,
   look: BodyColours = PLAYER_LOOK,
+  hairStyle: string = DEFAULT_HAIR_STYLE,
 ): void {
   activeBody = bodyId;
   activeLook = look;
-  paintBody(
-    scene,
-    PLAYER_BODY_KEY,
-    bodyId,
-    look,
-    DEFAULT_HAIR_STYLE,
-    playerKey,
-  );
+  paintBody(scene, PLAYER_BODY_KEY, bodyId, look, hairStyle, playerKey);
 }
 
 /** The bare body's standing picture: the head without its hair, for measuring how tall a people stands. */

@@ -19,6 +19,7 @@ import {
   PLAYER_BODY_KEY,
   PLAYER_ORIGIN_Y,
   playerBody,
+  playerHair,
   playerLook,
 } from "./art-body";
 import { liftFigure } from "./depth";
@@ -123,7 +124,7 @@ export class ToolSwing {
     const s = this.now!;
     const look = playerLook();
     const who = [playerBody(), look.skin, look.shirt, look.hair, look.pants];
-    who.push(look.boots, look.eyes ?? "");
+    who.push(look.boots, look.eyes ?? "", playerHair());
     const top = this.shoulderRow(s.facing);
     const hx = p.hand[0];
     const hy = top + p.hand[1] + (p.dip ? 1 : 0);
