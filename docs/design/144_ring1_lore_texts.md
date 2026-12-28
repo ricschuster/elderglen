@@ -934,47 +934,46 @@ She signs L. in ring 1. Drops and gifts are note 113's.
 
 > Oriel,
 >
-> You will have left by now. That is like you, and so is not saying so.
+> You have probably left by now. That is like you. So is not telling me.
 >
-> The inn's kitchen once let somebody in by the back door on a bad night and asked no questions. I would like that
-> paid. Any fish. Second shelf, left of the door. Do not sign it.
+> One bad night, the inn's kitchen let somebody in by the back door and asked no questions. I want to pay them back. Any
+> fish. Second shelf, left of the door. Do not sign it.
 >
 > L.
 >
-> If you are not Oriel, the fish still stands.
+> If you are not Oriel, please bring the fish anyway.
 
 **`trail-note-2`**, the inn kitchen, under a covered dish.
 
-> Not Oriel, then. Good fish.
+> So you are not Oriel. Good fish.
 >
-> Eat this while it is hot. You have the look of someone who has been meaning to have lunch.
+> Eat this while it is hot. You look like someone who forgot to have lunch.
 >
-> The library leaves a lamp on after closing, for anyone who cannot sleep. Nobody has thanked it. One jar, jam or
-> pickles, behind the tall atlas. He will blame mice.
+> The library leaves a lamp on at night, for anyone who cannot sleep. Nobody has said thank you. Leave one jar of jam or
+> pickles behind the tall atlas. He will think mice did it.
 >
 > L.
 
 **`trail-note-3`**, the library, in the atlas, at a page marked "bog".
 
-> He blamed mice.
+> He did think it was mice.
 >
-> These seeds were given to me on a road. I was to plant them when I stopped. I have not stopped, and you have a
-> field.
+> Somebody on the road gave me these seeds, to plant when I settled down. I have not settled down, and you have a field.
 >
-> One more. Every wet boot in this valley has been scraped on the Outpost step, and it has never had so much as a good
-> morning. Ten of one crop. Pick something you are proud of.
+> One more. Everyone wipes their wet boots on the Outpost step, and nobody ever says thank you to it. Leave ten of one
+> crop. Pick one you are proud of.
 >
 > L.
 
 **`trail-note-4`**, the Outpost step, wrapped round the ore.
 
-> A kitchen, a lamp and a doorstep. That is all I owed here.
+> A kitchen, a lamp and a doorstep. Those were all the debts here.
 >
-> You did not ask whose debt it was. Most people do.
+> You did not ask whose debts they were. Most people would.
 >
-> The ore is from the bottom of the mountain. It keeps warm. You will find a use for it.
+> The ore is from deep inside the mountain. It stays warm. You will find a use for it.
 >
-> There is no fifth note. Look at the board as you go by. You need not do anything about it.
+> There is no fifth note. Look at the board when you walk by. You do not have to do anything.
 >
 > L.
 
