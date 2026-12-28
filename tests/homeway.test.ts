@@ -7,6 +7,7 @@ import {
   legWords,
   nextStretch,
   wayAhead,
+  wayOn,
   wayField,
 } from "../src/core/homeway";
 
@@ -94,6 +95,22 @@ describe("the way home", () => {
     const ahead = wayAhead(f, { x: 2, y: 1 }, 5);
     expect(ahead).toEqual([4, 5, 6, 7, 8].map((x) => ({ x, y: 1 })));
     expect(wayAhead(f, { x: 16, y: 1 }, 5)).toEqual([]);
+  });
+
+  it("goes round litter and not between it, where there is room (player n12)", () => {
+    // Stones on both sides of the straight line, open ground above.
+    const f = wayField(
+      {
+        width: 20,
+        height: 9,
+        blocked: (x, y) => x > 3 && x < 16 && (y === 6 || y === 8),
+        isPath: () => false,
+      },
+      { x: 19, y: 7, w: 1, h: 1 },
+    );
+    const way = wayOn(f, { x: 0, y: 7 });
+    expect(way.at(-1)).toEqual({ x: 19, y: 7 });
+    expect(way.some((t) => t.y < 6)).toBe(true);
   });
 
   it("is silent where the way is shut", () => {

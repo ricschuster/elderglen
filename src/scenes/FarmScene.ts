@@ -147,6 +147,7 @@ import {
   homeLegs,
   nextStretch,
   wayAhead,
+  wayOn,
   wayField,
   type WayField,
 } from "../core/homeway";
@@ -554,6 +555,7 @@ import {
   cancelTap,
   dropWork,
   nextWork,
+  followLight,
   initTapInput,
   tapVector,
   initTapDuration,
@@ -661,6 +663,8 @@ let mapsChecked = false;
 /** How many tiles ahead the lights of a lead go, and till which day they show for a plain goal. */
 const LEAD_TILES = 10;
 const LEAD_DAYS = 28;
+/** So long a walk along the lights waits for the next map's way. */
+const TRAIL_WAIT_MS = 1500;
 /** One light's width, in the map's pixels. */
 const LEAD_SIZE = 3;
 
@@ -1004,6 +1008,9 @@ export class FarmScene extends Phaser.Scene {
     this.mouseHeld = false;
     this.wheelDelta = 0;
     dropWork();
+    this.leadField = undefined;
+    this.goalWait = 0;
+    this.trailWait = 0;
     this.tapPath = [];
     this.tapAct = undefined;
     this.tapActUses = false;
@@ -1479,6 +1486,10 @@ export class FarmScene extends Phaser.Scene {
         over: Phaser.GameObjects.GameObject[],
       ): void => {
         if (!mine(p, over)) return;
+        // On the way along the lights a click only stops the farmer.
+        if (this.trailOn) return cancelTap(this);
+        if (!this.meantAt(p) && followLight(this, tileAtPointer(this, p)))
+          return;
         this.turnToAim();
         if (this.outOfReach(p)) return;
         const meant = this.meantBeside(p);
@@ -1780,6 +1791,7 @@ export class FarmScene extends Phaser.Scene {
     const stick = marching ? { x: 0, y: 0 } : this.controls.vector();
     // A push on the stick overrides a tap route (tap and stick schemes).
     if (stick.x !== 0 || stick.y !== 0) cancelTap(this);
+    if (!marching) this.stepTrail(dt);
     const walking = !marching && this.tapPath.length > 0;
     let v = marching ? { x: 0, y: 0 } : walking ? tapVector(this, dt) : stick;
     if (this.sitting) v = this.sitStep(v);
@@ -2510,15 +2522,39 @@ export class FarmScene extends Phaser.Scene {
    */
   private drawLead(ts: number): void {
     this.leadGfx.clear();
-    if (!this.leadField || !this.goalLineOn || !this.openAir) return;
-    const at = tileOf(this.pos, PLAYER, ts);
-    drawTrail(
-      this.leadGfx,
-      wayAhead(this.leadField, at, LEAD_TILES),
-      ts,
-      this.time.now,
-      LEAD_SIZE,
-    );
+    const trail = this.trailTiles();
+    if (trail.length > 0)
+      drawTrail(this.leadGfx, trail, ts, this.time.now, LEAD_SIZE);
+  }
+
+  /** The tiles the lights lie on now. */
+  trailTiles(): Vec[] {
+    if (!this.leadField || !this.goalLineOn || !this.openAir) return [];
+    const at = tileOf(this.pos, PLAYER, this.map.tileSize);
+    return wayAhead(this.leadField, at, LEAD_TILES);
+  }
+
+  /**
+   * A light was tapped: the farmer walks the whole trail, over the edge of the map too, until another tap or the end of
+   * it. By touch each errand to the village was a string of ten taps, one screen at a time (note 148, player n11).
+   */
+  trailOn = false;
+  /** How long the walk has waited for the way on a map just come to. */
+  trailWait = 0;
+
+  private stepTrail(dt: number): void {
+    if (!this.trailOn || this.leaving || this.tapPath.length > 0) return;
+    this.trailWait += dt * 1000;
+    if (!this.openAir || this.trailWait > TRAIL_WAIT_MS)
+      return void (this.trailOn = false);
+    if (!this.leadField) return;
+    const at = tileOf(this.pos, PLAYER, this.map.tileSize);
+    const way = wayOn(this.leadField, at);
+    // A door at the end is not walked into: its prompt says what the next tap does.
+    const wall = way.findIndex((t) => this.walkBlocked(t.x, t.y));
+    this.tapPath = wall < 0 ? way : way.slice(0, wall);
+    if (this.tapPath.length === 0) this.trailOn = false;
+    else this.trailWait = 0;
   }
 
   /** True while a door close by lies under the goal's box: the box makes room for it (note 148, player m2). */

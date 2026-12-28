@@ -106,7 +106,10 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
   const under =
     place(tile.x, tile.y) ??
     (farm.walkBlocked(tile.x, tile.y) ? place(tile.x, tile.y + 1) : undefined);
-  if (tag && (inTag || !under)) {
+  // A person in front of their own door: a finger on them means them, not the name of the house (note 148).
+  const person = personAtPoint(farm, w.x, w.y);
+  const onThem = !!person && onFigure(farm, person.id, w.x, w.y);
+  if (tag && !onThem && (inTag || !under)) {
     // The nearest tile of the place, so an exit at the map's edge is walked out of.
     const near = (v: number, from: number, size: number) =>
       Math.max(from, Math.min(from + size - 1, v));
@@ -129,10 +132,9 @@ export function tapMeant(farm: FarmScene, p: ScreenSpot, tile: Vec): Vec {
           if (counter(at.x, at.y) && farm.walkBlocked(at.x, at.y)) return at;
         }
   // A person is taller than their tile and has a name over them: both mean the person (note 148).
-  const person = personAtPoint(farm, w.x, w.y);
   // A name may hang over the way down or a door behind them: the place under the finger wins from a mere name.
   const onPlace = farm.map.exitAt(tile.x, tile.y) || counter(tile.x, tile.y);
-  if (person && !(onPlace && !onFigure(farm, person.id, w.x, w.y))) {
+  if (person && (onThem || !onPlace)) {
     // A keeper who has had their talk today, and is offered nothing, is there to sell (player 30).
     const desk = saidAll(farm, person.id) && deskOf(farm, person);
     if (desk) return desk;
@@ -259,7 +261,14 @@ function saidAll(farm: FarmScene, id: string): boolean {
 /** Whether a world point is on a person's own figure, not only on their name. */
 function onFigure(farm: FarmScene, id: string, x: number, y: number): boolean {
   const body = farm.villagerSprites.get(id)?.box.getBounds();
-  return !!body && Math.abs(x - body.centerX) <= 8 && y >= body.top;
+  // Someone walking has gone on a step by the time the finger is up.
+  const give = farm.villagers.find((v) => v.id === id)?.ahead ? 14 : 8;
+  return (
+    !!body &&
+    Math.abs(x - body.centerX) <= give &&
+    y >= body.top &&
+    y <= body.bottom + 4
+  );
 }
 
 /** The person whose figure or name tag is under a world point, the one drawn in front first. */
@@ -402,6 +411,30 @@ function workedWord(held: ReturnType<typeof heldAt>): string {
 }
 /** A tap on a painted flower is mostly a walk, so it is answered once in a sitting. */
 let flowerTold = false;
+/** Walks by tap with the lights in view, and whether they have been followed: a tip after a few (note 148, player n11). */
+let walks = 0;
+let trailTold = false;
+let trailAt = 0;
+const TRAIL_TIP = 2;
+/** "Tap" or "Click". */
+const tapWord = (farm: FarmScene): string =>
+  farm.controls.profile === "touch" ? "Tap" : "Click";
+export const lightTip = (farm: FarmScene): string =>
+  `${tapWord(farm)} one of the lights on the ground to walk the whole way.`;
+
+/** A finger or the mouse on one of the lights: the farmer sets off along them (`FarmScene.trailOn`). */
+export function followLight(farm: FarmScene, tile: Vec): boolean {
+  if (!farm.trailTiles().some((t) => sameTile(t, tile))) return false;
+  cancelTap(farm);
+  farm.trailOn = true;
+  farm.trailWait = 0;
+  trailAt = farm.time.now;
+  farm.tapMark = { ...tile, bad: false, walk: true, until: trailAt + 700 };
+  if (!trailTold)
+    farm.message = `You follow the lights. ${tapWord(farm)} anywhere to stop.`;
+  trailTold = true;
+  return true;
+}
 /** The finger that is down began on a bed, so drawing it on is work and not a walk. */
 let drawing = false;
 /** It began on something ripe or wild, so it only picks (note 148, player n3: a finger along ripe parsnips picked one). */
@@ -509,6 +542,7 @@ function drawWork(farm: FarmScene): void {
 /** Stop walking by route and forget what the last tap wanted. */
 export function cancelTap(farm: FarmScene): void {
   dropWork();
+  farm.trailOn = false;
   tapAnimal = undefined;
   tapPerson = undefined;
   farm.tapPath = [];
@@ -562,6 +596,9 @@ export function initTapInput(farm: FarmScene): void {
     !farm.marching;
   const aimAtTap = (p: ScreenSpot, fresh: boolean, drawn = false): void => {
     if (fresh) drawing = picking = false;
+    // The view moves off under a finger that is not up yet: that is still the tap.
+    if (!fresh && farm.trailOn && farm.time.now - trailAt < 500) return;
+    farm.trailOn = false;
     if (fresh) drawWeapon(farm, p);
     // With a sling held on a mine floor a tap shoots at the spot, no walking.
     if (fresh && farm.floorState && farm.slingHeld()) {
@@ -735,6 +772,17 @@ export function initTapInput(farm: FarmScene): void {
       else if (exit) farm.action();
       else farm.use();
       return;
+    }
+    if (
+      fresh &&
+      !thing &&
+      !exit &&
+      creature === undefined &&
+      !personMeant(farm, tap)
+    ) {
+      if (followLight(farm, tap)) return;
+      if (farm.trailTiles().length > 0 && !trailTold && ++walks === TRAIL_TIP)
+        farm.message = lightTip(farm);
     }
     let plan = planAt(farm, tap);
     if (stand || (hand && !farm.walkBlocked(tap.x, tap.y))) {

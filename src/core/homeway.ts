@@ -43,6 +43,8 @@ export function exitToward(
 
 /** A step off the road counts as this many on it: a road is found and followed, a gap between trees is not. */
 const OFF_ROAD = 4;
+/** And so many more for each thing beside it: between two stones the trail was a snag at every step (note 148, player n12). */
+const TIGHT = 2;
 /** A bend that strays less than this from a straight line is not worth a word. */
 const BEND = 7;
 const MAX_LEGS = 4;
@@ -83,13 +85,19 @@ export function wayField(
       if (cost[k] !== c) continue;
       const x = k % width;
       const y = (k - x) / width;
-      const step = c + (g.isPath(x, y) ? 1 : OFF_ROAD);
-      for (const [nx, ny] of [
+      const beside = [
         [x + 1, y],
         [x - 1, y],
         [x, y + 1],
         [x, y - 1],
-      ] as const) {
+      ] as const;
+      const step =
+        c +
+        (g.isPath(x, y)
+          ? 1
+          : OFF_ROAD +
+            TIGHT * beside.filter(([nx, ny]) => g.blocked(nx, ny)).length);
+      for (const [nx, ny] of beside) {
         if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
         const nk = ny * width + nx;
         if (step >= cost[nk]! || g.blocked(nx, ny)) continue;
@@ -118,6 +126,9 @@ export function wayAhead(f: WayField, at: Vec, n: number): Vec[] {
   const route = routeOf(f, at);
   return route.length <= NEAR ? [] : route.slice(2, n + 2);
 }
+
+/** All the tiles still to walk to the exit, without the one stood on. */
+export const wayOn = (f: WayField, at: Vec): Vec[] => routeOf(f, at).slice(1);
 
 /** The corners of a route, without the small bends. */
 function corners(route: readonly Vec[]): Vec[] {

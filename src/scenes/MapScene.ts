@@ -1,3 +1,4 @@
+import { lightTip } from "./farm-tap";
 import { audio } from "../audio/engine";
 import { isGuest } from "../net/session";
 import Phaser from "phaser";
@@ -342,7 +343,9 @@ export class MapScene extends Phaser.Scene {
     );
     this.lead.setVisible(this.canLead(id));
     if (led)
-      this.noteText.setText("The box under the clock leads you there today.");
+      this.noteText.setText(
+        `The box under the clock leads you there today. ${lightTip(farm)}`,
+      );
     this.goalText
       .setText("")
       .setY(

@@ -196,6 +196,8 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | N8, brand new, first days by keys | 4 of 5, would play again, spring shelf full on day 2, knew the goals | "Backpack is full" at the first harvest, without a word before | A word when one place is left; the last few stacks can be sent home |
 | N9, brand new, first days by touch | 128 (12), 4 of 5, would play again, never lost for long, knew the goals | Nothing above 2 | "5 silver parsnips" reads "5 parsnips of silver quality"; a finished bundle says how many more mend the room; the driver no longer points at smoke and a roof that are not in the picture |
 | N10, brand new, first days by keys | 124 (15), 4 of 5, would play again, never stuck, knew the goals | Nothing above 2 | A rare find ("look out for a morel") no longer leads the goals while anything can be planned |
+| N11, brand new, first days by touch | 129 (10), 4 of 5, would play again, never lost for long, knew the goals | Each walk between farm and village was a string of taps, one screen at a time | A tap or a click on one of the lights walks the whole trail, over the edge of the map too, until the next tap; a line says so after two walks and beside "Lead me there" |
+| N12, from day 29 by keys | 130 (20), 4 of 5, would play again, almost always knew what to do | The trail to the Forest led between stones and branches, a snag at every step | The way keeps clear of things beside it where there is room; the lights can be walked with one click |
 
 - **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
 - **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.
