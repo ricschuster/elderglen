@@ -88,7 +88,9 @@ def loop(sound, seconds):
 
 
 def level(sound, rms):
-    return sound * rms / max(1e-6, float(np.sqrt(np.mean(sound**2))))
+    """Set the loudness of the sounding parts; the silence between sentences does not count."""
+    heard = sound[np.abs(sound) > 0.005]
+    return sound * rms / max(1e-6, float(np.sqrt(np.mean(heard**2))))
 
 
 def soundtrack(plan, total):
