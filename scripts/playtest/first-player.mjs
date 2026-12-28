@@ -13,7 +13,7 @@ try {
   await bot.dismissModals();
   const shot = (n) =>
     p.screenshot({ path: `${OUT}/shots/first-player-${n}.png` });
-  // A far plant: a click on it must say so and leave the near ground alone.
+  // A far plant: a click on it with the can walks up and waters it.
   const at = await p.evaluate(() => {
     const s = window.__game.registry.get("state");
     const { x, y } = window.farmDebug().tile;
@@ -29,14 +29,20 @@ try {
     return {
       x: ((x * 16 + 8 - c.worldView.x) * c.zoom + c.x) / k.x,
       y: (((y + 3) * 16 + 8 - c.worldView.y) * c.zoom + c.y) / k.y,
+      key: `${x},${y + 3}`,
     };
   });
   await p.mouse.move(at.x, at.y);
   await p.mouse.down();
-  const said = (await bot.dbg()).message;
   await p.mouse.up();
-  log("a click out of reach says:", said);
-  if (!/Too far/.test(said)) finding("a far click says nothing");
+  await sleepMs(2500);
+  const wet = await p.evaluate(
+    (key) =>
+      window.__game.registry.get("state").farm.plots.get(key)?.wateredToday,
+    at.key,
+  );
+  log("a click on a far plant waters it:", wet);
+  if (!wet) finding("a click on a far plant did not water it");
   await shot("far");
   // The key that ends the day asks first.
   const day = () =>
