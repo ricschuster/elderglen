@@ -1,3 +1,4 @@
+import { tileKey } from "../core/tilekey";
 import meadowSpring from "../../art/ground/ground-meadow-spring.json";
 import {
   glimpseKey,
@@ -750,6 +751,7 @@ function paintGround(env: MapArtEnv): boolean {
     );
   }
   flowerHeads = [];
+  blooms.clear();
   paintMeadowDecor(env, isGrass);
   const farm = isFarmMap(env.mapId);
 
@@ -2012,6 +2014,8 @@ function* grassTonerWork(
 interface MeadowStamp {
   p: PlacedDecor;
   st: HTMLCanvasElement;
+  /** A flower, not a tuft of grass. */
+  bloom?: true;
 }
 
 /** Where a map's tufts and flowers stand, in the order they are drawn; kept with its bake. */
@@ -2059,6 +2063,7 @@ function* meadowStampsWork(
           (p) => ({
             p,
             st: flowers[p.stamp]!,
+            bloom: true as const,
           }),
         )),
   ].sort((a, b) => a.p.y + a.st.height - (b.p.y + b.st.height));
@@ -2072,6 +2077,12 @@ function paintMeadowDecor(
 ): void {
   const stamps = finish(meadowStampsWork(env, isGrass));
   if (stamps.length === 0) return;
+  for (const { p, st, bloom } of stamps) {
+    if (!bloom) continue;
+    for (let y = p.y >> 4; y <= (p.y + st.height - 1) >> 4; y++)
+      for (let x = p.x >> 4; x <= (p.x + st.width - 1) >> 4; x++)
+        blooms.add(tileKey(x, y));
+  }
   // Step 12.23: not baked into the ground but drawn into chunks, each split into the
   // feet that stay and the heads that sway in a gust (`Ambient`, `MEADOW_SWAY`).
   const { size, pad } = MEADOW_SWAY;
@@ -2126,6 +2137,11 @@ function paintMeadowDecor(
   }
   flowerHeads = heads;
 }
+
+/** The tiles of the last painted map with a meadow flower on them: painted ground, nothing to pick. */
+const blooms = new Set<string>();
+export const paintedFlowerAt = (x: number, y: number): boolean =>
+  blooms.has(tileKey(x, y));
 
 /** The last painted map's meadow flower heads (step 12.23), for the ambient sources. */
 let flowerHeads: AmbientSources["flowers"] = [];

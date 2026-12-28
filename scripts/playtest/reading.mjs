@@ -76,6 +76,8 @@ for (const device of only ? [only] : ["desktop", "tablet", "stick"]) {
     });
     await sleepMs(2500);
     await bot.dismissModals();
+    // The box keeps away from a farmer at work with the hoe, the can or seeds: hold the axe.
+    if (!touch) await p.keyboard.press("3");
     for (const [i, [x, y]] of spots.entries()) {
       const at = await p.evaluate(
         ([x, y]) => {

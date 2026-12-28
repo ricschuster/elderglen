@@ -1,3 +1,4 @@
+import { fillBundle } from "./hall-helpers";
 import { describe, expect, it } from "vitest";
 import { BUNDLES, HALL_ROOMS, type BundleItem } from "../src/core/bundles";
 import { enterArea } from "../src/core/areas";
@@ -118,6 +119,33 @@ describe("first days", () => {
     g.day.clock.minutes = 20 * 60;
     expect(currentGoal(g)?.id).toBe("sleep");
     expect(recentGoals(g)).toHaveLength(2);
+  });
+
+  it("ticks the watering off only when every bed has had some", () => {
+    const g = newGame();
+    for (const x of [5, 6]) {
+      g.farm.till(x, 5);
+      g.farm.plant(x, 5, "parsnip", "spring");
+    }
+    tickGoals(g);
+    g.farm.water(5, 5);
+    expect(tickGoals(g)).toEqual([]);
+    g.farm.water(6, 5);
+    expect(tickGoals(g).map((d) => d.id)).toEqual(["water"]);
+  });
+
+  it("does not call to bed at six with something in hand for the hall", () => {
+    const g = newGame();
+    g.farm.till(5, 5);
+    g.farm.plant(5, 5, "parsnip", "spring");
+    g.farm.water(5, 5);
+    tickGoals(g);
+    g.guide.visit("hall");
+    g.inventory.add("dandelion", 1);
+    g.day.clock.minutes = 20 * 60;
+    expect(currentGoal(g)?.id).not.toBe("sleep");
+    g.day.clock.minutes = 21 * 60;
+    expect(currentGoal(g)?.id).toBe("sleep");
   });
 
   it("never opens more than a few at once, and hides the hall until it is seen", () => {
@@ -283,5 +311,45 @@ describe("goals away from the farm (note 148, player 29)", () => {
     enterArea(g, "delta");
     expect(g.away?.mapId).toBe("delta");
     expect(told()).toEqual(home);
+  });
+});
+
+describe("a crop the hall wants (note 148, player n7)", () => {
+  const crops = (g: ReturnType<typeof newGame>) =>
+    hallGoals(g).find((x) => x.bundle === "spring-crops")!;
+
+  it("sends to the store while there is no seed, and to the farm with one", () => {
+    const g = newGame();
+    g.day.clock.day = 2;
+    fillBundle(
+      g.hall,
+      g.inventory,
+      g,
+      g.hall.bundles.find((b) => b.id === "spring-foraging")!,
+    );
+    // Its reward is seed: the hall's thanks are not in the pack here.
+    g.inventory.remove("parsnip-seed", g.inventory.count("parsnip-seed"));
+    g.guide.visit("hall");
+    tickGoals(g);
+    const { line, shop } = crops(g);
+    expect(line).toMatch(/^Spring Crops: buy .+ seeds?( by the .+)?$/);
+    expect(shop).toBe("store");
+    for (const id of ["parsnip", "cauliflower", "potato", "green-bean"])
+      g.inventory.add(`${id}-seed`, 9);
+    const sown = crops(g);
+    expect(sown.line).toMatch(/^Spring Crops: plant /);
+    expect(sown.shop).toBeUndefined();
+    expect(sown.where).toBe("farm");
+  });
+
+  it("never puts a rare find before a thing that can be planned (player n10)", () => {
+    for (let day = 2; day <= DAYS_PER_SEASON; day++) {
+      const g = newGame();
+      g.day.clock.day = day;
+      g.guide.visit("hall");
+      tickGoals(g);
+      const rare = hallGoals(g).find((x) => x.line.includes("look out for"));
+      if (rare) expect(rare.score, `day ${day}`).toBeLessThan(300);
+    }
   });
 });

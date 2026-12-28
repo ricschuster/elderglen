@@ -1,3 +1,4 @@
+import { lightTip } from "./farm-tap";
 import { audio } from "../audio/engine";
 import { isGuest } from "../net/session";
 import Phaser from "phaser";
@@ -140,6 +141,12 @@ export class MapScene extends Phaser.Scene {
       .setStroke(HALO, 6)
       .setAlpha(this.sights[a.id] === "faint" ? 0.6 : 1);
     const pick = () => this.select(a.id);
+    // The hall is no place of its own on the map, and players look for it there (note 148, player n14).
+    if (a.id === "hearthwell")
+      this.add
+        .text(x, label.y + 20, "and the village hall", TEXT.small)
+        .setOrigin(0.5)
+        .setStroke(HALO, 6);
     for (const zone of [
       this.add.zone(x, y, 88, 64),
       this.add.zone(label.x, label.y, Math.max(88, label.width + 8), 28),
@@ -342,19 +349,21 @@ export class MapScene extends Phaser.Scene {
     );
     this.lead.setVisible(this.canLead(id));
     if (led)
-      this.noteText.setText("The box under the clock leads you there today.");
+      this.noteText.setText(
+        `The box under the clock leads you there today. ${lightTip(farm)}`,
+      );
     this.goalText
       .setText("")
       .setY(
         this.noteText.y + (this.noteText.text ? this.noteText.height + 12 : 0),
       );
     // The words used to run on behind the button (player m1).
-    for (const words of this.goalsAt(id))
-      if (
-        this.goalText.setText(words).y + this.goalText.height + 12 <=
-        LEAD_LOW
-      )
-        break;
+    for (const words of this.goalsAt(id)) {
+      const { y, height } = this.goalText.setText(words);
+      if (y + height + 12 <= LEAD_LOW) break;
+      // Where even the shortest has no room there is none (player n13).
+      this.goalText.setText("");
+    }
     this.lead.move(
       SIDE_X,
       // Always in one place, so that a finger finds it again for the next one.

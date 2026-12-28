@@ -1,5 +1,5 @@
 // What the third fresh player stumbled on (note 148): Action beside a bed sleeps in it, a door and a shelf answer from
-// half a step to the side, a right click out of reach says so, a room's name does not hide the player, and a visitor
+// half a step to the side, a right click out of reach walks up and does it, a room's name does not hide the player, and a visitor
 // on the farm talks beside the player's own crops.
 //   BASE_URL=http://localhost:5173/ node scripts/playtest/beside.mjs
 import { Bot, OUT, finding, findings, launch, log, sleepMs } from "./lib.mjs";
@@ -29,6 +29,41 @@ try {
     );
     await sleepMs(2000);
   };
+  // The Action key does what the prompt under the mouse says, not what the faced tile holds, and a click with the can
+  // picks too (player n26).
+  for (const how of ["key", "click"]) {
+    await go("farm", 60, 16);
+    await bot.dismissModals();
+    const spot = await p.evaluate(() => {
+      const f = window.__game.scene.getScene("farm");
+      const t = {
+        x: window.farmDebug().tile.x - 1,
+        y: window.farmDebug().tile.y,
+      };
+      f.state.forage.lay(t.x, t.y, "daffodil");
+      f.select(1);
+      f.facing = "up";
+      f.render();
+      const c = f.cameras.main;
+      const k = window.__game.scale.displayScale;
+      return {
+        ...t,
+        px: ((t.x * 16 + 8 - c.worldView.x) * c.zoom + c.x) / k.x,
+        py: ((t.y * 16 + 8 - c.worldView.y) * c.zoom + c.y) / k.y,
+      };
+    });
+    await p.mouse.move(spot.px, spot.py);
+    await sleepMs(400);
+    if (how === "key") await p.keyboard.press("KeyX");
+    else await p.mouse.click(spot.px, spot.py);
+    await sleepMs(700);
+    const left = await p.evaluate(
+      ({ x, y }) =>
+        window.__game.registry.get("state").forage.itemAt(x, y) ?? "",
+      spot,
+    );
+    check(`a wild flower beside the farmer is picked by ${how}`, !left, left);
+  }
   const face = (facing) =>
     p.evaluate((d) => {
       const f = window.__game.scene.getScene("farm");
@@ -140,8 +175,14 @@ try {
   check("the doorstop does not bar the way out", out === "hearthwell", out);
   await go("hall", 27, 22);
   await click(32, 21, "right");
-  const far = (await bot.dbg()).message;
-  check("a right click out of reach says so", /Too far/.test(far), far);
+  await sleepMs(2500);
+  check(
+    "a right click out of reach walks up and opens it",
+    (await scenes()).includes("hall"),
+    (await bot.dbg()).message,
+  );
+  await p.keyboard.press("Escape");
+  await sleepMs(500);
   await go("hall", 24, 20);
   await sleepMs(800);
   const hidden = await p.evaluate(() => {

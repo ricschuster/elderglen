@@ -40,18 +40,25 @@ const st = () =>
 const scenes = () =>
   p.evaluate(() => window.__game.scene.getScenes(true).map((x) => x.scene.key));
 
-// 1. A night record and a resume record after the first sleep.
+// 1. A night record after the first sleep. The day's own record follows with the first change: until then it would say
+// the same, and the Continue check below reads it.
 await bot.key("z", 600);
 await bot.key("Enter", 400);
 await bot.key("Enter", 400);
 let k = await keys();
-for (const want of ["elderglen-save-slot-1", "elderglen-resume-slot-1"])
-  if (!k.includes(want)) finding(`no ${want} after the first night: ${k}`);
+if (!k.includes("elderglen-save-slot-1"))
+  finding(`no night record after the first night: ${k}`);
 const morning = await st();
 log("morning", JSON.stringify(morning));
 
 // 2. Play on, then reload as a player closing the tab would.
 await p.evaluate(() => window.farmGive("parsnip", 7));
+// The farmer wakes in the house since the bed is a piece of furniture (note 134).
+await p.evaluate(() =>
+  window.__game.scene.getScene("farm").travel("farm", "from_house"),
+);
+await sleepMs(2500);
+await bot.dismissModals();
 await bot.walkTo(66, 16);
 await sleepMs(3000);
 const mid = await st();
@@ -67,6 +74,9 @@ if (!sc.includes("title")) finding(`reload did not reach the title: ${sc}`);
 await clickText(p, "Continue");
 await sleepMs(1500);
 const cont = await st();
+k = await keys();
+if (!k.includes("elderglen-resume-slot-1"))
+  finding(`no record of the day in progress: ${k}`);
 log("continue", JSON.stringify(cont), "mid", JSON.stringify(mid));
 if (cont.parsnip !== mid.parsnip)
   finding(

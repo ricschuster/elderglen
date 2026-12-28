@@ -1,6 +1,12 @@
 import { CATEGORY_NAMES, type ArtisanCategory } from "./artisan";
 import { rewardText, HALL_ROOMS } from "./bundles";
-import { missingGoods, recentGoals, type GoalView } from "./goals";
+import {
+  HALL_SPOT,
+  HALL_WAY,
+  missingGoods,
+  recentGoals,
+  type GoalView,
+} from "./goals";
 import { whereFromSlot } from "./goods";
 import { dateOf } from "./calendar";
 import { weddingMark } from "./courtship";
@@ -216,7 +222,11 @@ export function projectView(
   selected?: string,
 ): JournalLine[] {
   const { hall } = g;
-  const out: JournalLine[] = [];
+  // Which house it is and where: a player looked for it half a morning (note 148, player n14).
+  const out: JournalLine[] = [
+    { text: `${HALL_SPOT}.` },
+    { text: `    ${HALL_WAY}` },
+  ];
   for (const room of HALL_ROOMS) {
     const status = hall.roomStatus(room.id);
     if (status !== "ready" && status !== "done") continue;

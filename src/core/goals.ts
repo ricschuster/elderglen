@@ -21,6 +21,7 @@ import {
   type Prospect,
 } from "./goods";
 import { isNum, isObject } from "./guards";
+import { hallWants } from "./hallwants";
 import { deviceWords, shopHoursLines, type GuideControls } from "./guide";
 import { itemById } from "./items";
 import type { GameState } from "./save";
@@ -95,21 +96,32 @@ const crops = (g: GameState) =>
 const grownBefore = (g: GameState): boolean =>
   ALL_CROPS.some((c) => g.guide.has(c.id) || shippedOf(g, c.id) > 0);
 
+const carriesForHall = (g: GameState): boolean =>
+  g.inventory.save().some((s) => s !== null && hallWants(g, s.id));
+
 type Arg = string | number | undefined;
 
 /** The named tests the data may use. Each reads the state as it is now. */
 export const GOAL_TESTS: Record<string, (g: GameState, arg: Arg) => boolean> = {
   day: (g, n) => g.day.clock.day >= Number(n),
-  /** Time for bed: six in the evening, or a quarter of the energy left. */
+  /**
+   * Time for bed: six in the evening, or a quarter of the energy left. With something in hand for the hall not before
+   * nine: at six the way there turned round under a player who was nearly at its door (note 148, player n16).
+   */
   evening: (g) =>
-    g.day.clock.minutes >= 18 * 60 ||
+    g.day.clock.minutes >= (carriesForHall(g) ? 21 : 18) * 60 ||
     g.day.energy.current <= g.day.energy.max / 4,
   done: (g, id) => String(id) in g.goals.done,
   planted: (g) => crops(g).some((p) => p.plot.crop) || grownBefore(g),
-  watered: (g) =>
-    crops(g).some(
-      (p) => p.plot.crop && (p.plot.wateredToday || p.plot.crop.daysGrown > 0),
-    ) || grownBefore(g),
+  /** Every bed sown has had its water: one can on one bed ticked it off with the rest still dry (players n19, n22). */
+  watered: (g) => {
+    const sown = crops(g).filter((p) => p.plot.crop);
+    return (
+      (sown.length > 0 && sown.every((p) => p.plot.wateredToday)) ||
+      sown.some((p) => (p.plot.crop?.daysGrown ?? 0) > 0) ||
+      grownBefore(g)
+    );
+  },
   ripe: (g) => crops(g).some((p) => p.soil.isRipe(p.x, p.y)),
   harvested: grownBefore,
   shipped: (g) =>
@@ -387,10 +399,13 @@ const qualityTodo = (slot: BundleItem, want: number, p: Prospect): Prospect =>
     ? p
     : {
         ...p,
-        todo: p.todo.replace(
-          countWord(slot.id, want),
-          countWord(slot.id, want, `${slot.minQuality} `),
-        ),
+        // "Plant 5 silver parsnips" sent a player looking for silver ones to plant (note 148, player n9).
+        todo: p.todo
+          .replace(/^plant /, "grow ")
+          .replace(
+            countWord(slot.id, want),
+            `${countWord(slot.id, want)} of ${slot.minQuality} quality`,
+          ),
       };
 
 /** A bundle that is worth an hour today, with the words for it. */
@@ -401,9 +416,14 @@ interface HallPlan {
   warning?: string;
   /** The good it is about, whose picture stands beside the words. */
   item?: string;
+  /** The shop to go to for it. */
+  shop?: string;
   /** True when it is done in the hall itself. */
   atHall?: true;
 }
+
+const lucky = (m: MissingGood): boolean =>
+  !!m.prospect.luck && !m.prospect.outToday;
 
 const dayOrLate = (m: MissingGood): number => m.prospect.until ?? Infinity;
 
@@ -436,6 +456,7 @@ function planOf(
     .filter((m) => m.prospect.state === "now")
     .sort(
       (a, b) =>
+        Number(lucky(a)) - Number(lucky(b)) ||
         dayOrLate(a) - dayOrLate(b) ||
         Number(!!b.prospect.outToday) - Number(!!a.prospect.outToday),
     );
@@ -443,8 +464,8 @@ function planOf(
   const yearEnd = today + 4 * DAYS_PER_SEASON - 1;
   const first = now[0];
   if (first) {
-    const { until, todo, place } = first.prospect;
-    const sown = todo.startsWith("plant");
+    const { until, todo, place, shop } = first.prospect;
+    const sown = first.prospect.sow === true;
     const left = until === undefined ? Infinity : until - today;
     const later = missing.filter(
       (m) =>
@@ -462,8 +483,14 @@ function planOf(
     return {
       todo: `${todo}${by}`,
       where: place,
+      ...(shop ? { shop } : {}),
       item: first.slot.id,
-      score: pressing ? 900 - left : 500 + 60 * share + Math.max(0, 40 - left),
+      // A rare find is no beginner's plan: "look out for a morel" led the list on day 2 (note 148, player n10).
+      score: lucky(first)
+        ? 200 + 60 * share
+        : pressing
+          ? 900 - left
+          : 500 + 60 * share + Math.max(0, 40 - left),
       ...(pressing
         ? {
             warning:
@@ -571,6 +598,7 @@ export function hallGoals(g: GameState): GoalView[] {
       const missing = missingGoods(g, b);
       const plan = planOf(g, b, missing);
       const words = `${bundleWord(b)}: ${plan.todo}`;
+      const shop = SHOPS.find((x) => x.id === plan.shop);
       return {
         id: `hall:${b.id}`,
         title: words,
@@ -583,6 +611,7 @@ export function hallGoals(g: GameState): GoalView[] {
           : {}),
         how: [
           ...(plan.atHall ? [HALL_WAY, shelfOf(b)] : []),
+          ...(shop ? [`${shopHoursLines(shop).join(". ")}.`] : []),
           ...hallHow(
             g,
             b,
@@ -592,6 +621,7 @@ export function hallGoals(g: GameState): GoalView[] {
           ),
         ],
         where: plan.where,
+        ...(plan.shop ? { shop: plan.shop } : {}),
         ...(plan.atHall ? { spot: HALL_SPOT } : {}),
         bundle: b.id,
         score: plan.score,

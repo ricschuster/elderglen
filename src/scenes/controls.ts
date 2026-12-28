@@ -42,6 +42,8 @@ export interface Controls {
   vector(): Vec;
   /** True while the use control is held. */
   useHeld(): boolean;
+  /** True while the action key is held. */
+  actHeld(): boolean;
   /** Which parts show now (weapon-only parts come and go). */
   setParts?(parts: Parts): void;
   /** True while this finger holds a stick, so a tap handler leaves it alone. */
@@ -153,6 +155,10 @@ class DesktopControls implements Controls {
 
   useHeld(): boolean {
     return this.held("use", this.spareUse());
+  }
+
+  actHeld(): boolean {
+    return this.held("action");
   }
 
   setUiScale(): void {}
@@ -287,6 +293,9 @@ class TouchControls implements Controls {
   useHeld(): boolean {
     return false;
   }
+  actHeld(): boolean {
+    return false;
+  }
 
   setUiScale(scale: number): void {
     // The sticks are drawn in screen pixels on a zoomed UI camera.
@@ -307,6 +316,9 @@ class TapControls implements Controls {
     return { x: 0, y: 0 };
   }
   useHeld(): boolean {
+    return false;
+  }
+  actHeld(): boolean {
     return false;
   }
   setUiScale(): void {}

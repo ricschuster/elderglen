@@ -104,7 +104,10 @@ export class HallScene extends Phaser.Scene {
     kb?.on("keydown-DOWN", () => this.active.move(1));
     kb?.on("keydown-LEFT", () => this.focus(0));
     kb?.on("keydown-RIGHT", () => this.focus(1));
-    kb?.on("keydown-ENTER", () => this.active.press(0));
+    // Enter on a bundle goes over to the backpack: it did nothing, and a player left thinking the good was given.
+    kb?.on("keydown-ENTER", () =>
+      this.column === 0 ? this.focus(1) : this.active.press(0),
+    );
     // A guest's hand-ins go to the host; the panel redraws when its answer arrives (note 108 group 4).
     followGuest(
       this,
@@ -130,6 +133,8 @@ export class HallScene extends Phaser.Scene {
       first >= 0 ? first : list.findIndex((b) => !hall.complete(b.id));
     if (hall.roomStatus(this.room) === "ready" && open > 0)
       this.bundleMenu.move(open);
+    // With something to give, Enter gives it at once (note 148, player n17).
+    if (hall.roomStatus(this.room) === "ready" && first >= 0) this.focus(1);
   }
 
   private get active(): Menu {
@@ -297,8 +302,15 @@ export class HallScene extends Phaser.Scene {
     audio.sfx("bundle.complete");
     const bundle = g.hall.bundles.find((b) => b.id === bundleId)!;
     const paid = !paidBefore && hasFlag(g, GUESTS_PAID);
+    // How far the room has come: a finished bundle alone changes nothing to be seen, and felt flat (note 148).
+    const here = g.hall.bundles.filter((b) => b.room === bundle.room);
+    const left = here.filter((b) => !g.hall.complete(b.id)).length;
+    const room =
+      left > 0
+        ? ` ${left} more ${left === 1 ? "bundle mends" : "bundles mend"} this room.`
+        : "";
     this.say(
-      `${bundle.name} is complete! You receive ${rewardText(bundle)}.${paid ? " The people you have met think the better of you." : ""}`,
+      `${bundle.name} is complete! You receive ${rewardText(bundle)}.${room}${paid ? " The people you have met think the better of you." : ""}`,
     );
   }
 

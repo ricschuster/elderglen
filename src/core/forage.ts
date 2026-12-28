@@ -164,6 +164,11 @@ export class ForageField {
     fill(shared, forageCap(area, season));
   }
 
+  /** Put one good on the ground. */
+  lay(x: number, y: number, id: string): void {
+    this.found.set(tileKey(x, y), id);
+  }
+
   /** Pick up whatever lies at a spot. Returns the item id, if any. */
   collect(x: number, y: number): string | undefined {
     const id = this.itemAt(x, y);

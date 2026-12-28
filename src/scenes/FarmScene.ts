@@ -105,7 +105,7 @@ import {
 } from "../core/toolbar";
 import { pendingChoice } from "../core/professions";
 import { keyLabel } from "../core/bindings";
-import { tapUse } from "../core/tapuse";
+import { tapPick, tapUse } from "../core/tapuse";
 import { HALL_ART_MAP } from "../core/hall-art";
 import { eat, unbuiltDoor, type Outcome } from "../core/actions";
 import { doorStops, exitLanding, isWalkThrough } from "../core/doorstep";
@@ -139,13 +139,15 @@ import { nicheLine } from "../core/maze";
 
 import { festivalHolds } from "../core/festivalroutes";
 import { marketHolds, stallOf } from "../core/nightmarket";
-import { drawHallWay } from "./hall-way";
+import { drawHallWay, drawTrail } from "./hall-way";
 import { drawGlints } from "./forage-glint";
 import { holdsOf, setFlag } from "../core/worldflags";
 import {
   exitToward,
   homeLegs,
   nextStretch,
+  wayAhead,
+  wayOn,
   wayField,
   type WayField,
 } from "../core/homeway";
@@ -177,7 +179,7 @@ import { isBomb } from "../core/bombs";
 import { cropOfSeed, itemById } from "../core/items";
 import { distanceShare, rodById, waterAhead } from "../core/fishing";
 import { MIXED_SEED } from "../core/weeds";
-import { reasonText } from "../core/tools";
+import { isIdleUse, reasonText } from "../core/tools";
 
 import { mapFiles, maps } from "../content/maps";
 import { START, baseMapId, safeSpawn } from "../core/maps";
@@ -207,6 +209,7 @@ import { MillWheel } from "./mill-wheel";
 import { SoilWear } from "./soilwear";
 import { soilLayerOf } from "./soil-layer";
 import { tileKey } from "../core/tilekey";
+import { PAINTED_FLOWER } from "../core/goods";
 import { SOUTH_VIEW_ROWS } from "../core/edgewoods";
 import {
   FADE_ALONE_DATA,
@@ -214,6 +217,7 @@ import {
   WOOD_CANOPY_DATA,
   WOOD_SHADOW_DATA,
   woodMarginOf,
+  paintedFlowerAt,
 } from "./art-terrain";
 import { SHOP_DOOR_DATA, pictureLotAt } from "./art-village";
 import {
@@ -551,6 +555,12 @@ import {
   cancelTap,
   dropWork,
   nextWork,
+  followLight,
+  meantAcross,
+  goUse,
+  lightTipByKeys,
+  walkNear,
+  walkUp,
   initTapInput,
   tapVector,
   initTapDuration,
@@ -655,6 +665,17 @@ interface SceneData {
 /** Whether the map content check has run this game start (note 128, MC1). */
 let mapsChecked = false;
 
+/** How many tiles ahead the lights of a lead go, and till which day they show for a plain goal. */
+const LEAD_TILES = 10;
+const LEAD_DAYS = 28;
+const LATE = 22 * 60;
+const sameSpot = (a: Vec, b: Vec | undefined): boolean =>
+  a.x === b?.x && a.y === b.y;
+/** So long a walk along the lights waits for the next map's way. */
+const TRAIL_WAIT_MS = 1500;
+/** One light's width, in the map's pixels. */
+const LEAD_SIZE = 3;
+
 /**
  * A walkable map, a player and one `GameState`. The use key uses the held
  * tool, the end-day key sleeps (both rebindable, see `core/bindings.ts`). Walking through an exit restarts the scene on the next map; the
@@ -679,6 +700,15 @@ export class FarmScene extends Phaser.Scene {
   private exitArmed = false;
   /** The last tile a held hoe or can worked by mouse drag. */
   private dragTile: { x: number; y: number } | undefined;
+  /** The tile the held key works just now, when it is not the faced one (`dragSoilWork`). */
+  private rowAim: Vec | undefined;
+  /** The row a held key works: a y for a walk to the side, an x for one up or down. */
+  private rowLine: number | undefined;
+  /** What the press of a held key had to say. It is said when the key comes up, if no bed was worked till then. */
+  private rowMiss: Outcome | undefined;
+  /** The faced tile and the row while a held key picks ripe crops (`dragPicks`). */
+  private pickTile: Vec | undefined;
+  private pickLine: number | undefined;
   /** Conditions that currently hold, for gated exits: "mines-open" from spring 5. */
   private holds = new Set<string>();
   /** Every line said goes through here (note 146 G7): setting it is small news, `tell` opens the box. */
@@ -819,6 +849,8 @@ export class FarmScene extends Phaser.Scene {
   /** The swing flash, drawn in the world. */
   swingFx!: Phaser.GameObjects.Graphics;
   private glints!: Phaser.GameObjects.Graphics;
+  /** The lights of a lead, over the night. */
+  private leadGfx!: Phaser.GameObjects.Graphics;
   toolSwing!: ToolSwing;
   /** The squares on beds waiting for the tool (`farm-tap.ts`). */
   workMarks!: Phaser.GameObjects.Graphics;
@@ -984,6 +1016,9 @@ export class FarmScene extends Phaser.Scene {
     this.mouseHeld = false;
     this.wheelDelta = 0;
     dropWork();
+    this.leadField = undefined;
+    this.goalWait = 0;
+    this.trailWait = 0;
     this.tapPath = [];
     this.tapAct = undefined;
     this.tapActUses = false;
@@ -1317,6 +1352,8 @@ export class FarmScene extends Phaser.Scene {
       .setVisible(false)
       .setDepth(DEPTH.night);
     world.push(this.night);
+    this.leadGfx = this.add.graphics().setDepth(DEPTH.night + 1);
+    world.push(this.leadGfx);
     this.lightRedraw.invalidate();
     // A restored WebGL context has an empty light map texture.
     const redraw = () => this.lightRedraw.invalidate();
@@ -1382,7 +1419,7 @@ export class FarmScene extends Phaser.Scene {
       settings,
       {
         use: () => (this.keyAim(), this.use()),
-        action: () => (this.keyAim(), this.action()),
+        action: () => this.actionKey(),
         eat: () => this.eatHeld(),
         rotate: () => this.rotateHeld(),
         openSkills: () => this.openMenu("skills"),
@@ -1457,6 +1494,15 @@ export class FarmScene extends Phaser.Scene {
         over: Phaser.GameObjects.GameObject[],
       ): void => {
         if (!mine(p, over)) return;
+        // On the way along the lights a click only stops the farmer; one on a light means to go on (player n24),
+        // and one just beside it too: the view moves on under the mouse (player n30).
+        if (this.trailOn) {
+          if (!followLight(this, tileAtPointer(this, p), 2)) cancelTap(this);
+          return;
+        }
+        if (this.tapPath.length > 0 || this.tapSwinging) cancelTap(this);
+        if (!this.meantAt(p) && followLight(this, tileAtPointer(this, p)))
+          return;
         this.turnToAim();
         if (this.outOfReach(p)) return;
         const meant = this.meantBeside(p);
@@ -1470,7 +1516,7 @@ export class FarmScene extends Phaser.Scene {
         else if (p.leftButtonDown()) {
           this.mouseHeld = true;
           this.dragTile = this.aimTile();
-          this.use();
+          this.use(tileAtPointer(this, p));
         }
       };
       const onUp = (p: Phaser.Input.Pointer): void => {
@@ -1758,11 +1804,15 @@ export class FarmScene extends Phaser.Scene {
     const stick = marching ? { x: 0, y: 0 } : this.controls.vector();
     // A push on the stick overrides a tap route (tap and stick schemes).
     if (stick.x !== 0 || stick.y !== 0) cancelTap(this);
+    if (!marching) this.stepTrail(dt);
     const walking = !marching && this.tapPath.length > 0;
     let v = marching ? { x: 0, y: 0 } : walking ? tapVector(this, dt) : stick;
     if (this.sitting) v = this.sitStep(v);
     updateAttack(this, parts);
-    if (!walking && (v.x !== 0 || v.y !== 0)) cancelTap(this);
+    if (!walking && (v.x !== 0 || v.y !== 0)) {
+      cancelTap(this);
+      lightTipByKeys(this, dt);
+    }
     // A diagonal walk shows the side view (owner, 2026-12-04).
     this.facing = facingFrom(v, this.facing, "side");
     if (v.x !== 0 || v.y !== 0) this.keyAim();
@@ -1862,21 +1912,23 @@ export class FarmScene extends Phaser.Scene {
     if (!isGuest()) {
       this.repeatUse(delta * DEV_SPEED);
       this.dragSoilWork();
+      this.dragPicks();
       this.drops.update(delta);
       updateCombat(this, dt);
     } else guestCombatView(this);
 
     nextWork(this);
-    if (this.outdoorWorld)
+    if (this.outdoorWorld) {
       drawGlints(
         this.glints,
-        this.state.forage.each(),
+        [...this.state.forage.each(), ...this.ripeNear()],
         this.cameras.main.worldView,
         ts,
         this.time.now,
       );
-    else if (this.mapId === HALL_ART_MAP) drawHallWay(this, this.glints);
+    } else if (this.mapId === HALL_ART_MAP) drawHallWay(this, this.glints);
     else this.glints.clear();
+    this.drawLead(ts);
     this.drawThirst(ts);
     const mark = this.tapMark;
     if (mark && this.time.now > mark.until) this.tapMark = undefined;
@@ -2386,17 +2438,40 @@ export class FarmScene extends Phaser.Scene {
     }
   }
 
+  /** The ripe crops in the picture: they glint as wild goods do (note 148, player n7 could not tell which were ripe). */
+  private ripeNear(): Vec[] {
+    const { soil } = this.store;
+    const ts = this.map.tileSize;
+    const v = this.cameras.main.worldView;
+    const out: Vec[] = [];
+    for (const { x, y } of soil.each())
+      if (v.contains(x * ts + 8, y * ts + 8) && soil.isRipe(x, y))
+        out.push({ x, y });
+    return out;
+  }
+
+  /** Free slots in the backpack at the last look. */
+  private packFree = 0;
+
   /** Item gains become news, and the news ages (note 146 G7). */
   private tickNews(delta: number): void {
     const counts = new Map<string, number>();
     const inv = this.state.inventory;
+    let free = 0;
     for (let i = 0; i < inv.size; i++) {
       const s = inv.slot(i);
-      if (s) counts.set(s.id, (counts.get(s.id) ?? 0) + s.count);
+      if (!s) free++;
+      else counts.set(s.id, (counts.get(s.id) ?? 0) + s.count);
     }
     if (this.packSeen.state === this.state)
       for (const [id, n] of gains(this.packSeen.counts, counts))
         this.news.gain(id, itemById(id)?.name ?? id, n);
+    // In good time, not in the middle of the first harvest (note 148, player n8).
+    if (this.packSeen.state === this.state && free < 2 && this.packFree >= 2) {
+      this.message = `${free ? "One place is left in" : "That was the last place in"} your backpack. The shipping bin by your house sells what you do not need.`;
+      this.render();
+    }
+    this.packFree = free;
     this.packSeen = { state: this.state, counts };
     this.news.tick(delta);
     this.hud.showNews(this.news);
@@ -2421,12 +2496,22 @@ export class FarmScene extends Phaser.Scene {
       const goal = currentGoal(this.state);
       this.goalItem = goal?.item;
       const line = (this.mapId === HALL_ART_MAP && goal?.inHall) || goal?.line;
+      this.led = undefined;
       this.goalWords = `${line ?? ""}${goal ? this.goalWay(goal) : ""}`;
+      const goalLed = this.led;
+      this.led = undefined;
       const sought = this.pinWords();
+      this.leadField = sought
+        ? this.led
+        : this.state.day.clock.day <= LEAD_DAYS
+          ? goalLed
+          : undefined;
       if (sought) [this.goalWords, this.goalItem] = [sought, undefined];
+      else if (goal?.id !== "sleep") this.lateWords();
       // Down in the mine the hall can wait: which floor, and how to go on (note 148, player m2).
       const deep = this.floorWords();
       if (deep) [this.goalWords, this.goalItem] = [deep, undefined];
+      this.endTrail(goal?.id, !!sought);
     }
     const busy =
       this.leaving ||
@@ -2441,6 +2526,115 @@ export class FarmScene extends Phaser.Scene {
       delta,
       this.goalItem,
     );
+  }
+
+  /** Where the lights led at the last look, and on which map. */
+  private ledTo = { map: "", key: "", pin: false };
+
+  /**
+   * A walk along the lights ends with them: when they turn to another place the farmer stops. One who had walked home
+   * went on at once along the next goal's lights, off the farm and out of a row being sown (note 148, player n16).
+   */
+  private endTrail(goal: string | undefined, pin: boolean): void {
+    if (!this.leadField) return;
+    const known = [...this.ways.fields].find(([, f]) => f === this.leadField);
+    const was = this.ledTo;
+    this.ledTo = { map: this.mapId, key: known?.[0] ?? goal ?? "", pin };
+    if (!this.trailOn || was.map !== this.mapId || was.key === this.ledTo.key)
+      return;
+    cancelTap(this);
+    // A place picked on the map and come to needs no word.
+    if (was.pin) return;
+    this.message = "The lights lead somewhere new now. See the goal box.";
+    this.render();
+  }
+
+  /** From ten at night the way to bed stands in the box: at midnight it still sent a player up to the mines (player n14). */
+  private lateWords(): void {
+    if (this.state.day.clock.minutes < LATE) return;
+    const home = this.wayHome()[0];
+    if (!home && (!this.openAir || isFarmMap(this.mapId))) return;
+    this.goalWords = `It is late. Go home to bed${home ? ` (${home})` : ""}`;
+    this.goalItem = undefined;
+    this.leadField = this.homeField();
+  }
+
+  /** The way the last words of `stretch` told. */
+  private led: WayField | undefined;
+  /** The way the lights on the ground follow: the one in the goal's box. */
+  private leadField: WayField | undefined;
+
+  /**
+   * A few lights on the ground along the way in the goal's box. Its words turn about as soon as another way is as short:
+   * a player in the Forest followed them into the thickets and gave up (note 148, player n1). For a goal in the first
+   * spring, for a place picked on the map at any time.
+   */
+  private drawLead(ts: number): void {
+    this.leadGfx.clear();
+    const trail = this.trailTiles();
+    if (trail.length > 0)
+      drawTrail(
+        this.leadGfx,
+        this.shownLights(trail),
+        ts,
+        this.time.now,
+        LEAD_SIZE,
+      );
+  }
+
+  /**
+   * The lights as drawn: none where a click can mean work, a bed, a wild good or litter, nor where a plant below
+   * reaches up to (note 148, players n22 and n28: a click on a ripe parsnip led off to the village).
+   */
+  shownLights(trail = this.trailTiles()): Vec[] {
+    if (!this.openAir) return trail;
+    const { forage, weeds, twigs } = this.state;
+    const plot = (x: number, y: number) =>
+      this.map.hasSoil ? this.store.soil.plotAt(x, y) : undefined;
+    return trail.filter(
+      ({ x, y }) =>
+        !plot(x, y) &&
+        !plot(x, y + 1)?.crop &&
+        !forage.itemAt(x, y) &&
+        !forage.itemAt(x, y + 1) &&
+        !(this.map.hasSoil && (weeds.at(x, y) || twigs.at(x, y))) &&
+        !this.rocks()?.at(x, y),
+    );
+  }
+
+  /** The tiles of the way ahead, the one the lights lie on. */
+  trailTiles(): Vec[] {
+    if (!this.leadField || !this.goalLineOn || !this.openAir) return [];
+    const at = tileOf(this.pos, PLAYER, this.map.tileSize);
+    return wayAhead(this.leadField, at, LEAD_TILES);
+  }
+
+  /**
+   * A light was tapped: the farmer walks the whole trail, over the edge of the map too, until another tap or the end of
+   * it. By touch each errand to the village was a string of ten taps, one screen at a time (note 148, player n11).
+   */
+  trailOn = false;
+  /** How long the walk has waited for the way on a map just come to. */
+  trailWait = 0;
+
+  private stepTrail(dt: number): void {
+    if (!this.trailOn || this.leaving || this.tapPath.length > 0) return;
+    this.trailWait += dt * 1000;
+    if (!this.openAir || this.trailWait > TRAIL_WAIT_MS)
+      return void (this.trailOn = false);
+    if (!this.leadField) return;
+    const at = tileOf(this.pos, PLAYER, this.map.tileSize);
+    const way = wayOn(this.leadField, at);
+    // A door at the end is not walked into: its prompt says what the next tap does.
+    // A wild plant at the end is walked up to, and the next tap picks it.
+    const wall = way.findIndex(
+      (t) =>
+        this.walkBlocked(t.x, t.y) ||
+        (sameSpot(t, this.wildSpot) && this.wildSpot?.map === this.mapId),
+    );
+    this.tapPath = wall < 0 ? way : way.slice(0, wall);
+    if (this.tapPath.length === 0) this.trailOn = false;
+    else this.trailWait = 0;
   }
 
   /** True while a door close by lies under the goal's box: the box makes room for it (note 148, player m2). */
@@ -2572,10 +2766,12 @@ export class FarmScene extends Phaser.Scene {
 
   /** The way home on foot from here, outdoors and out of sight of the house. */
   wayHome(): string[] {
-    if (!this.openAir) return [];
-    return this.legsOf(
-      this.fieldTo("house", () => this.exitTo((map) => map === "house")),
-    );
+    return this.legsOf(this.homeField());
+  }
+
+  private homeField(): WayField | undefined {
+    if (!this.openAir) return undefined;
+    return this.fieldTo("house", () => this.exitTo((map) => map === "house"));
   }
 
   /** The way to the hall's door, from anywhere outdoors. */
@@ -2597,6 +2793,7 @@ export class FarmScene extends Phaser.Scene {
     const go =
       field && nextStretch(field, tileOf(this.pos, PLAYER, this.map.tileSize));
     if (!go) return "";
+    this.led = field;
     return leaves && !go.includes(",") ? `${go}, then along the road` : go;
   }
 
@@ -2644,10 +2841,17 @@ export class FarmScene extends Phaser.Scene {
   private goalWay(goal: GoalView): string {
     if (goal.id === "sleep") {
       const home = this.wayHome()[0];
+      this.led = this.homeField();
       return home ? ` (home: ${home})` : "";
     }
     // Its own words say east, along the road: the first stretch may bend another way.
-    if (goal.id === "village") return "";
+    if (goal.id === "village") {
+      this.led = this.hallField();
+      return "";
+    }
+    // Up to the plant itself: in the Forest the lights went out and a player gave up its search (note 148, player n13).
+    const wild = goal.item && this.wildWay(goal.item);
+    if (wild) return wild;
     let field: WayField | undefined;
     let leaves = false;
     const door = goal.shop ? shopDoor(goal.shop) : undefined;
@@ -2669,6 +2873,41 @@ export class FarmScene extends Phaser.Scene {
     }
     const go = this.stretch(field, leaves);
     return go ? ` (go ${go})` : "";
+  }
+
+  /** The wild plant the goal leads to: the same one until it is picked, so the way does not turn about. */
+  private wildSpot:
+    { map: string; id: string; x: number; y: number } | undefined;
+
+  /** The way to a wild good of this kind that lies on this map today, the nearest first. */
+  private wildWay(id: string): string {
+    if (!this.openAir || !this.outdoorWorld) return "";
+    const { forage } = this.state;
+    const at = tileOf(this.pos, PLAYER, this.map.tileSize);
+    const was = this.wildSpot;
+    if (
+      was?.map !== this.mapId ||
+      was.id !== id ||
+      forage.itemAt(was.x, was.y) !== id
+    ) {
+      const far = (s: Vec) => Math.abs(s.x - at.x) + Math.abs(s.y - at.y);
+      const near = [...forage.each()]
+        .filter((s) => s.id === id)
+        .sort((a, b) => far(a) - far(b))
+        .find((s) => {
+          const field = this.wildField(s);
+          return !!field && wayOn(field, at).length > 0;
+        });
+      this.wildSpot = near && { map: this.mapId, id, x: near.x, y: near.y };
+    }
+    const field = this.wildSpot && this.wildField(this.wildSpot);
+    if (!field) return "";
+    const go = this.stretch(field, false);
+    return go ? ` (go ${go})` : " (close by: it glints)";
+  }
+
+  private wildField({ x, y }: Vec): WayField | undefined {
+    return this.fieldTo(`wild:${x},${y}`, () => ({ x, y, w: 1, h: 1 }));
   }
 
   /** The lesson on screen, how long since the last one was learned, and how far the farmer has walked. */
@@ -2818,17 +3057,29 @@ export class FarmScene extends Phaser.Scene {
     const at = tileAtPointer(this, p);
     const aim = this.aimTile();
     if (at.x === aim.x && at.y === aim.y) return false;
+    const right = p.rightButtonDown();
+    if (right && this.openAir) {
+      const wild = this.state.forage.itemAt(at.x, at.y);
+      if (wild && walkUp(this, at)) return true;
+      if (wild || paintedFlowerAt(at.x, at.y)) {
+        this.message = wild ? "Too far to reach. Step closer." : PAINTED_FLOWER;
+        this.render();
+        return true;
+      }
+    }
     const meant = this.meantAt(p);
     if (
       meant &&
       (p.rightButtonDown() || this.isFixture(meant) || this.toolInHand()) &&
-      !this.meantBeside(p)
+      (!this.meantBeside(p) || meantAcross())
     ) {
+      if (walkUp(this, meant)) return true;
       this.message = "Too far to reach. Step closer.";
       this.render();
       return true;
     }
     if (p.leftButtonDown() && clears(this, at) && !clears(this, aim)) {
+      if (goUse(this, at)) return true;
       this.message = "Too far to reach. Step closer.";
       this.render();
       return true;
@@ -2836,6 +3087,7 @@ export class FarmScene extends Phaser.Scene {
     if (p.leftButtonDown() && !this.heldSoilTool()) return false;
     if (!this.map.indoors && !this.map.hasSoil) return false;
     if (!this.store.soil.plotAt(at.x, at.y)?.crop) return false;
+    if (p.leftButtonDown() && goUse(this, at)) return true;
     this.message = "Too far to reach. Step closer.";
     this.render();
     return true;
@@ -2850,14 +3102,18 @@ export class FarmScene extends Phaser.Scene {
     const exit = this.map.exitAt(at.x, at.y);
     return this.map.serviceAt(at.x, at.y) ||
       presentAt(this.villagers, at.x, at.y) ||
+      this.bedFaced(at) ||
       (exit && !this.isWalkThrough(exit) && !unbuiltDoor(this.state, exit))
       ? at
       : undefined;
   }
 
-  /** True for a door, a shelf, a sign or a counter: a thing that stands there, not a person. */
+  /** True for a door, a shelf, a sign, a counter or the bed: a thing that stands there, not a person. */
   private isFixture(at: Vec): boolean {
-    return !!(this.map.serviceAt(at.x, at.y) ?? this.map.exitAt(at.x, at.y));
+    return (
+      !!(this.map.serviceAt(at.x, at.y) ?? this.map.exitAt(at.x, at.y)) ||
+      this.bedFaced(at)
+    );
   }
 
   /** A tool or the rod in hand, or nothing: a click with it on a person can only mean to talk. */
@@ -2929,6 +3185,7 @@ export class FarmScene extends Phaser.Scene {
    * call, so the aim follows the camera as the farmer walks.
    */
   aimTile(): { x: number; y: number } {
+    if (this.rowAim) return this.rowAim;
     const ts = this.map.tileSize;
     if (!this.mouseAim) return facingTile(this.pos, PLAYER, this.facing, ts);
     const p = this.input.activePointer;
@@ -2962,13 +3219,22 @@ export class FarmScene extends Phaser.Scene {
     ) {
       this.dragTile = undefined;
       this.farDragTold = false;
+      this.rowLine = undefined;
+      const miss = this.rowMiss;
+      this.rowMiss = undefined;
+      if (miss) this.report(miss, true);
       return;
     }
     const held = heldAt(this.state, this.selected);
     const needs = (v: Vec): boolean =>
       tapUse(this.state, this.map, held, v.x, v.y) === "use";
     const t = this.aimTile();
-    if (mouse && !this.farDragTold) {
+    // Not at the press itself: a click that dug the bed beside the farmer said so as well (note 148, player n6).
+    if (
+      mouse &&
+      !this.farDragTold &&
+      this.input.activePointer.getDuration() > 500
+    ) {
       const c = tileAtPointer(this, this.input.activePointer);
       if ((c.x !== t.x || c.y !== t.y) && needs(c)) {
         this.farDragTold = true;
@@ -2979,10 +3245,100 @@ export class FarmScene extends Phaser.Scene {
     const last = this.dragTile;
     if (last && last.x === t.x && last.y === t.y) return;
     this.dragTile = t;
-    if (!last || !needs(t)) return;
+    if (mouse || (held.kind === "tool" && held.tool === "hoe")) {
+      if (last && needs(t)) this.workRow(t);
+      return;
+    }
+    const row = this.rowTiles(t, needs, this.rowLine);
+    this.rowLine = row.line;
+    for (const at of row.tiles)
+      if ((last || at.x !== t.x || at.y !== t.y) && needs(at)) this.workRow(at);
+  }
+
+  /**
+   * Holding Action, or Use with the hoe, can or seeds, picks each ripe crop of the row the farmer walks along. A row
+   * could be dug, planted and watered so and then had to be picked plant by plant (note 148, player n4).
+   */
+  private dragPicks(): void {
+    const p = this.input.activePointer;
+    const act =
+      this.controls.actHeld() ||
+      (this.mouseAim && !p.wasTouch && p.rightButtonDown());
+    const use =
+      (this.mouseHeld || this.controls.useHeld()) && this.heldSoilTool();
+    if (
+      !(act || use) ||
+      !this.growsHere ||
+      this.controls.profile !== "desktop"
+    ) {
+      this.pickTile = this.pickLine = undefined;
+      return;
+    }
+    const t = this.aimTile();
+    const last = this.pickTile;
+    if (last && last.x === t.x && last.y === t.y) return;
+    this.pickTile = t;
+    // The press itself did its own work: the row begins with the first step.
+    if (!last) return;
+    const { soil } = this.store;
+    const row = this.rowTiles(t, (v) => soil.isRipe(v.x, v.y), this.pickLine);
+    this.pickLine = row.line;
+    for (const at of row.tiles) {
+      if (!soil.isRipe(at.x, at.y)) continue;
+      this.rowAim = at;
+      try {
+        this.action(at);
+      } finally {
+        this.rowAim = undefined;
+      }
+    }
+  }
+
+  /** One bed of a row, worked without a press of its own. */
+  private workRow(at: Vec): void {
     this.rowWorked = true;
+    this.rowMiss = undefined;
     learn(this.state, "row");
-    this.use();
+    this.rowAim = at;
+    try {
+      this.use();
+    } finally {
+      this.rowAim = undefined;
+    }
+  }
+
+  /**
+   * The beds a held can or seed packet reaches while the farmer walks: the one underfoot and the one ahead, in the row
+   * walked along, else in the row beside it. The row once begun is kept till the key comes up. A step too high or too
+   * low watered nothing at all (note 148, player n2). Not for the hoe, which would dig up the ground beside.
+   */
+  private rowTiles(
+    ahead: Vec,
+    needs: (v: Vec) => boolean,
+    kept: number | undefined,
+  ): { tiles: Vec[]; line?: number } {
+    const ts = this.map.tileSize;
+    const here = tileOf(this.pos, PLAYER, ts);
+    const flat = this.facing === "left" || this.facing === "right";
+    const own = flat ? here.y : here.x;
+    const both = (line: number): Vec[] =>
+      flat
+        ? [
+            { x: here.x, y: line },
+            { x: ahead.x, y: line },
+          ]
+        : [
+            { x: line, y: here.y },
+            { x: line, y: ahead.y },
+          ];
+    const foot = (flat ? this.pos.y - PLAYER.h / 2 : this.pos.x) / ts - own;
+    const near = foot < 0.5 ? -1 : 1;
+    const lines =
+      kept === undefined ? [own, own + near, own - near] : [own, kept];
+    const line = lines.find((l) => both(l).some(needs));
+    if (line === undefined)
+      return { tiles: [], ...(kept === undefined ? {} : { line: kept }) };
+    return { tiles: both(line), line };
   }
 
   /** The third bed worked with a press of its own: say that a row can be done in one go. */
@@ -4198,8 +4554,45 @@ export class FarmScene extends Phaser.Scene {
     g.fillStyle(0xf7f2e1, 1).fillRect(x - 1, y + down, 3, bites ? 1 : 2);
   }
 
-  /** Use the held tool on the tile the player faces. Services are Action's. */
-  use(): void {
+  /**
+   * The Action key does what the prompt says: with the mouse the prompt is for the tile under the cursor, and the key
+   * worked the faced one (note 148, player n26). With nothing there it takes a wild good right beside the farmer.
+   */
+  private actionKey(): void {
+    if (!(this.mouseAim && this.actionPrompt())) this.keyAim();
+    const wild = this.actionPrompt() ? undefined : this.wildBeside();
+    this.rowAim = wild;
+    this.action();
+    this.rowAim = undefined;
+  }
+
+  private wildBeside(): Vec | undefined {
+    if (!this.openAir) return undefined;
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    for (const dy of [0, -1, 1])
+      for (const dx of [0, -1, 1]) {
+        const t = { x: here.x + dx, y: here.y + dy };
+        if (this.state.forage.itemAt(t.x, t.y)) return t;
+      }
+    return undefined;
+  }
+
+  /** A branch, stone or weed for the tool in hand, right beside the farmer and next to the tile aimed at. */
+  private litterBeside(): Vec | undefined {
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    const aim = this.aimTile();
+    const off = (t: Vec) => Math.abs(t.x - aim.x) + Math.abs(t.y - aim.y);
+    const all: Vec[] = [];
+    for (let y = here.y - 1; y <= here.y + 1; y++)
+      for (let x = here.x - 1; x <= here.x + 1; x++) {
+        const t = { x, y };
+        if (off(t) <= 2 && clears(this, t) && !this.treeAt(x, y)) all.push(t);
+      }
+    return all.sort((a, b) => off(a) - off(b))[0];
+  }
+
+  /** Use the held thing on the tile the player faces; `click` is the tile a mouse click was on. Services are Action's. */
+  use(click?: Vec): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
     if (heldAt(this.state, this.selected).kind === "tool")
       learn(this.state, "use");
@@ -4216,6 +4609,43 @@ export class FarmScene extends Phaser.Scene {
       heldAt(this.state, this.selected),
       this.aimTile(),
     );
+    const idle =
+      "result" in intent &&
+      !intent.result.ok &&
+      isIdleUse(intent.result.reason);
+    // A click some way off, where the hand has nothing to do beside the farmer, goes there (note 148, player n17), and
+    // sows or digs there if it can (player n20).
+    if (
+      idle &&
+      click &&
+      !this.inReach(click) &&
+      (goUse(this, click) || walkNear(this, click))
+    ) {
+      this.mouseHeld = false;
+      this.message = "";
+      return this.render();
+    }
+    // Beside something wild or ripe a click picks it, as one from afar does (player n26).
+    if (
+      idle &&
+      click &&
+      this.inReach(click) &&
+      tapPick(this.state, this.map, click.x, click.y)
+    ) {
+      this.mouseHeld = false;
+      this.rowAim = click;
+      this.action(click);
+      this.rowAim = undefined;
+      return;
+    }
+    // The axe or the pickaxe beside a branch or a stone means it, a tile off or not (player n20).
+    const near = idle && !this.rowAim ? this.litterBeside() : undefined;
+    if (near) {
+      this.rowAim = near;
+      this.use();
+      this.rowAim = undefined;
+      return;
+    }
     if (intent.kind !== "swing" && intent.kind !== "cast")
       this.swingTool("result" in intent && intent.result.ok);
     switch (intent.kind) {
@@ -4239,7 +4669,17 @@ export class FarmScene extends Phaser.Scene {
         const aim = this.aimTile();
         if (intent.cue === "tool.hoe" && intent.result.ok)
           this.wearOf()?.hoe(aim.x, aim.y, this.time.now);
-        this.report(intent.result, true);
+        const at = heldAt(this.state, this.selected);
+        // The key goes down a step before the row begins: "Dig the soil first." was said at every sweep.
+        if (
+          !intent.result.ok &&
+          this.heldSoilTool() &&
+          !(at.kind === "tool" && at.tool === "hoe") &&
+          this.controls.profile === "desktop" &&
+          this.controls.useHeld()
+        )
+          this.rowMiss = intent.result;
+        else this.report(intent.result, true);
         if (intent.result.ok) this.rowTip();
         // A chop hit shakes the tree (note 119 step 11.7a); a felled one is no longer drawn.
         const held = heldAt(this.state, this.selected);
@@ -4498,7 +4938,15 @@ export class FarmScene extends Phaser.Scene {
     if (choice.words) return choice.run();
     const door = this.sideDoor();
     if (door && this.useDoor(door)) return;
-    (this.sideChoice() ?? choice).run();
+    const side = this.sideChoice();
+    if (!side && this.openAir) {
+      const at = this.aimTile();
+      if (paintedFlowerAt(at.x, at.y)) {
+        this.message = PAINTED_FLOWER;
+        return this.render();
+      }
+    }
+    (side ?? choice).run();
   }
 
   /** What a service beside the faced tile offers. */

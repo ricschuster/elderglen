@@ -38,7 +38,8 @@ describe("journal", () => {
     const g = newGame();
     const open = defaultProjects(g);
     const lines = projectView(g, open);
-    expect(lines[0]!.text).toBe(HALL_ROOMS[0]!.name);
+    expect(lines[0]!.text).toContain("north of Hearthwell");
+    expect(lines[2]!.text).toBe(HALL_ROOMS[0]!.name);
     expect(lines.some((l) => l.text.includes("Still needs:"))).toBe(true);
     const good = lines.find((l) => l.row?.includes("/"))!;
     const how = projectView(g, new Set([...open, good.row!]));

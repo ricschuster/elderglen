@@ -321,9 +321,18 @@ export class Menu {
   }
 
   setRows(rows: Row[]): void {
+    // A list turned by hand, with the arrows or a finger, stays where it is: a sale put the other list back to its
+    // start, and the next tap bought the wrong seeds (note 148, player n7).
+    const seen =
+      this.cursor >= this.first && this.cursor < this.first + this.visible;
     this.rows = rows;
     this.cursor = Math.min(this.cursor, Math.max(rows.length - 1, 0));
-    this.follow();
+    if (seen) this.follow();
+    this.first = Phaser.Math.Clamp(
+      this.first,
+      0,
+      Math.max(0, rows.length - this.visible),
+    );
     this.draw();
   }
 
@@ -488,8 +497,8 @@ export class Menu {
         .setOrigin(1, 0);
       this.objects.push(more);
       if (arrows) {
-        this.pageButton(x + w - 2 * PAGE_W - 4, y - 4, -1);
-        this.pageButton(x + w - PAGE_W, y - 4, 1);
+        this.pageButton(x + w - 2 * PAGE_W - 4, y - 8, -1);
+        this.pageButton(x + w - PAGE_W, y - 8, 1);
       }
     }
   }
@@ -503,7 +512,7 @@ export class Menu {
       x,
       y,
       PAGE_W,
-      32,
+      PAGE_W,
       "",
       () => {
         this.first = Phaser.Math.Clamp(
@@ -516,7 +525,7 @@ export class Menu {
       { disabled: !usable },
     );
     const cx = x + PAGE_W / 2;
-    const cy = y + 16;
+    const cy = y + PAGE_W / 2 - 1;
     const arrow = this.scene.add
       .graphics()
       .fillStyle(COLOR.ink, usable ? 1 : 0.35)

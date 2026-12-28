@@ -109,8 +109,8 @@ const numbered = (id: string, n: number): string =>
   n > 1 ? countWord(id, n) : `1 ${goodWord(id)}`;
 
 /** "a cauliflower", "an egg", "milk", "5 parsnips". */
-export function countWord(id: string, n = 1, before = ""): string {
-  const word = `${before}${goodWord(id)}`;
+export function countWord(id: string, n = 1): string {
+  const word = goodWord(id);
   if (n > 1) return `${n} ${MASS.has(id) ? word : plural(word)}`;
   if (MASS.has(id)) return word;
   return `${/^[aeiou]/i.test(word) ? "an" : "a"} ${word}`;
@@ -186,6 +186,10 @@ function foragePlaces(f: ForageDef): { words: string[]; area: string } {
   placesOf.set(f.id, out);
   return out;
 }
+
+/** A meadow flower is painted ground (note 148, player n6). */
+export const PAINTED_FLOWER =
+  "These only grow for looks. The wild things you can pick glint.";
 
 /** Where a wild good lies today, the farm first: nobody is sent to look for a flower that is not there (note 148). */
 function lyingOut(
@@ -460,6 +464,12 @@ export interface Prospect {
   from?: number;
   /** A wild good that lies out today, at `place`. */
   outToday?: true;
+  /** A crop to put in the ground, so `until` is its last day for that. */
+  sow?: true;
+  /** The shop to go to for it first. */
+  shop?: string;
+  /** A wild good that lies nowhere in the valley today, or a rare one: luck, not a plan for the day. */
+  luck?: true;
 }
 
 const seasonStart = (day: number): number =>
@@ -517,19 +527,28 @@ function cropProspect(g: GameState, c: CropDef, n: number): Prospect {
     };
   const open =
     rowOpen(seedId(c.id), day) || g.inventory.count(seedId(c.id)) > 0;
-  const todo = `plant ${what}`;
-  if (open && greenhouseRepaired(g))
-    return { state: "now", todo, place: "farm" };
+  // No seed yet: the way is to the store. "Plant a cauliflower" led home from its door (note 148, player n7).
+  const seed = seedId(c.id);
+  const bare = g.inventory.count(seed) + growing < n;
+  const todo = bare
+    ? `buy ${itemById(seed)!.name.toLowerCase()}`
+    : `plant ${what}`;
+  const go = {
+    todo,
+    sow: true as const,
+    ...(bare ? { place: "hearthwell", shop: "store" } : { place: "farm" }),
+  };
+  if (open && greenhouseRepaired(g)) return { state: "now", ...go };
   const { from, until } = inSeason(day, c.seasons);
   if (open && from === undefined) {
-    if (until === undefined) return { state: "now", todo, place: "farm" };
+    if (until === undefined) return { state: "now", ...go };
     const last = until - c.growDays;
-    if (day <= last) return { state: "now", todo, place: "farm", until: last };
+    if (day <= last) return { state: "now", ...go, until: last };
   }
   // Out of time or out of the shop: its next season, and the first one the shop has it in.
   let at = nextStart(day, c.seasons);
   while (!rowOpen(seedId(c.id), at)) at = nextStart(at, c.seasons);
-  return { state: "wait", todo, place: "farm", from: at };
+  return { state: "wait", todo: `plant ${what}`, place: "farm", from: at };
 }
 
 const hasRod = (g: GameState): boolean =>
@@ -580,12 +599,14 @@ export function prospect(g: GameState, id: string, n = 1): Prospect {
   const forage = forageById(id);
   if (forage) {
     const when = inSeason(day, forage.seasons);
+    const lies = lyingOut(g, id);
     return {
       state: when.from === undefined ? "now" : "wait",
       todo: `${forage.rare ? "look out for" : "find"} ${what}`,
       place: foragePlaces(forage).area,
       ...when,
-      ...lyingOut(g, id),
+      ...(forage.rare || !lies ? { luck: true as const } : {}),
+      ...lies,
     };
   }
   const fish = fishById(id);

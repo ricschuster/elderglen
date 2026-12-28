@@ -28,6 +28,13 @@ describe("the wild good a goal asks for", () => {
     const g = farm([{ area: "forest", id: "dandelion" }, { id: "dandelion" }]);
     expect(prospect(g, "dandelion").place).toBe("farm");
   });
+  it("comes after other plans when it lies nowhere today", () => {
+    const out = farm([{ area: "forest", id: "horseradish" }]);
+    expect(prospect(out, "horseradish").outToday).toBe(true);
+    expect(line(out).line).toContain("horseradish");
+    expect(line(out).score).toBeGreaterThan(line(farm([])).score);
+    expect(prospect(farm([]), "horseradish").luck).toBe(true);
+  });
   it("still names one when nothing lies out", () => {
     expect(line(farm([])).line).toContain("find ");
   });

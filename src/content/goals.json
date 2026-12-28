@@ -54,8 +54,8 @@
     "title": "Pick your ripe crop",
     "how": [
       {
-        "desktop": "Something in your field is ripe. Stand by it and press {action}.",
-        "touch": "Something in your field is ripe. Tap it."
+        "desktop": "Something in your field is ripe. Stand by it and press {action}, or hold {action} and walk along the row.",
+        "touch": "Something in your field is ripe. Tap it, or draw a finger along the row."
       }
     ],
     "where": "farm",
@@ -356,10 +356,14 @@
         "desktop": "Hold the gift, stand by them and press {action}.",
         "touch": "Hold the gift and tap them."
       },
-      "Most people like flowers and good food. One gift a day each, two a week."
+      "Something from your own field will do. Most people like flowers and good food best.",
+      "One gift a day each, two a week."
     ],
     "where": "hearthwell",
-    "start": [["met", 5]],
+    "start": [
+      ["met", 5],
+      ["done", "harvest"]
+    ],
     "done": [["gifted"]]
   },
   {

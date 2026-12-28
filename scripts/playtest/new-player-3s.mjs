@@ -192,7 +192,8 @@ try {
       .save()
       .findIndex((s) => s && s.id === "hazel-rod");
   });
-  for (const want of ["dialogue", "shop"]) {
+  // The first tap opens the shop too since player n21.
+  for (const want of ["shop", "shop"]) {
     const o = await farm((f) => {
       const v = f.villagers.find((v) => v.id === "odette");
       return { x: v.x, y: v.y };

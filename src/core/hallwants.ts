@@ -1,4 +1,9 @@
 import { slotFor } from "./bundles";
+import { cropById } from "./crops";
+import { fishById } from "./fishing";
+import { forageById } from "./forage";
+import { itemById } from "./items";
+import { shellfishById } from "./pots";
 import { serviceLabel } from "./labels";
 import { QUALITIES, splitQuality } from "./quality";
 import type { GameState } from "./save";
@@ -30,6 +35,28 @@ export function hallNeed(g: GameState, itemId: string): number {
 
 export const hallWants = (g: GameState, itemId: string): boolean =>
   hallNeed(g, itemId) > 0;
+
+/**
+ * What a full backpack can spare in one go (note 148, player n15): crops, wild goods and fish that no open bundle asks
+ * for. Seeds, tools, ore, wood and made things stay.
+ */
+export function spareGoods(g: GameState): { id: string; count: number }[] {
+  const out = new Map<string, number>();
+  for (const s of g.inventory.save()) {
+    if (!s) continue;
+    const { base } = splitQuality(s.id);
+    const item = itemById(base);
+    const raw =
+      cropById(base) ??
+      forageById(base) ??
+      fishById(base) ??
+      shellfishById(base);
+    if (!raw || !item || item.keep || item.sellPrice <= 0) continue;
+    if (hallWants(g, s.id)) continue;
+    out.set(s.id, (out.get(s.id) ?? 0) + s.count);
+  }
+  return [...out].map(([id, count]) => ({ id, count }));
+}
 
 /** The tip's line about it, or undefined when the hall does not want it. */
 export function hallLine(g: GameState, itemId: string): string | undefined {

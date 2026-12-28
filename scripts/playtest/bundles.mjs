@@ -173,6 +173,8 @@ async function fillBundle(def, bi) {
     finding(`${tag}: already complete before any hand-in`);
     return false;
   }
+  // The panel opens on the backpack list when it holds something to give.
+  await bot.key("ArrowLeft", 30);
   await menuTo("hall", "bundleMenu", bi);
   await bot.key("ArrowRight", 30);
   let snapBefore = before;
@@ -274,6 +276,8 @@ async function takeHats(def) {
         .findIndex((x) => x.id === id),
     def.id,
   );
+  // The panel opens on the backpack list when it holds something to give.
+  await bot.key("ArrowLeft", 30);
   await menuTo("hall", "bundleMenu", bi);
   await bot.key("ArrowRight", 30);
   const owned = () =>

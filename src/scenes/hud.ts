@@ -157,7 +157,6 @@ export class Hud {
   private covered = false;
   /** Touch column: the first slot position shown, and how many fit. */
   private scrollTop = 0;
-  private rowWas = 0;
   private lastShown: [selected: number, health: boolean, note: string] = [
     0,
     false,
@@ -474,9 +473,9 @@ export class Hud {
     const panelX = PANEL_LEFT_BASE + dx;
     if (this.touch) this.goal.place(panelX - GOAL_W_TOUCH - 4, GOAL_Y_TOUCH);
     else this.goal.place(panelX, PANEL_BOTTOM + GOAL_GAP);
-    this.visibleCount = Math.max(
-      1,
-      Math.floor((uh - 2 * COL_TOP + GAP) / this.step()),
+    this.visibleCount = Math.min(
+      TOOLBAR_SIZE,
+      Math.max(1, Math.floor((uh - 2 * COL_TOP + GAP) / this.step())),
     );
     for (const p of this.pinned) {
       const edge =
@@ -684,20 +683,24 @@ export class Hud {
   }
 
   /**
-   * By touch the column is often shorter than a row, and a player never found its last three slots (note 148, player
-   * m20): the first press of Row brings them up, the next one turns to the next row. True when it scrolled.
+   * By touch the column is a window on the whole backpack, and its button turns a page: 1-9, 10-18, 16-24, and round
+   * again. In rows of twelve it went 1-9, 4-12, 13-21, and a player lost the rod (note 148, players m20 and n15). What
+   * is held stays in hand. True by touch.
    */
   private pageDown(): boolean {
-    const most = this.touch ? SLOT_COUNT - this.visibleCount : 0;
-    if (most <= 0 || this.scrollTop >= most) return false;
-    this.scrollTop = most;
+    if (!this.touch) return false;
+    const most = this.lastState
+      ? this.lastState.inventory.size - this.visibleCount
+      : 0;
+    this.scrollTop =
+      this.scrollTop >= most ? 0 : this.scrollTop + this.visibleCount;
     if (this.lastState) this.update(this.lastState, ...this.lastShown);
     return true;
   }
 
   /** The toolbar index that bar slot i stands for, given the row shown. */
   private indexOf(i: number): number {
-    return i + this.row * SLOT_COUNT;
+    return i + (this.touch ? this.scrollTop : this.row * SLOT_COUNT);
   }
 
   /** Show the world's tip above a screen box (for example a tile), kept on screen. */
@@ -809,39 +812,26 @@ export class Hud {
       now.kind === "item" ? (itemById(now.id)?.name ?? now.id) : "",
     );
     this.row = rowOf(selected);
-    const multiRow = g.inventory.size > SLOT_COUNT;
+    const multiRow =
+      g.inventory.size > (this.touch ? this.visibleCount : SLOT_COUNT);
     this.rowButton.setVisible(multiRow);
     this.rowButton.hit.input!.enabled = multiRow;
     this.rowButton.label?.setText(
       `Row ${this.row + 1}/${Math.ceil(g.inventory.size / SLOT_COUNT)}`,
     );
-    if (this.rowWas !== this.row) this.scrollTop = 0;
-    this.rowWas = this.row;
-    // Tools are ordinary pack stacks, so every row shows the same twelve slots.
-    const order: number[] = [];
-    for (let i = 0; i < this.slots.length; i++) order.push(i);
     if (this.touch) {
-      // Keep the held slot in view, then clamp the scroll to the column.
-      const at = order.indexOf(
-        this.slots.findIndex((_, i) => this.indexOf(i) === selected),
-      );
-      if (at >= 0 && at !== this.lastAt) {
-        if (at < this.scrollTop) this.scrollTop = at;
-        if (at >= this.scrollTop + this.visibleCount)
-          this.scrollTop = at - this.visibleCount + 1;
-      }
-      this.lastAt = at;
-      const most = Math.max(0, order.length - this.visibleCount);
+      // Bring a newly held slot into view by its page, then keep the window inside the backpack.
+      const n = this.visibleCount;
+      const seen = selected >= this.scrollTop && selected < this.scrollTop + n;
+      if (selected !== this.lastAt && !seen)
+        this.scrollTop = Math.floor(selected / n) * n;
+      this.lastAt = selected;
+      const most = Math.max(0, g.inventory.size - n);
       this.scrollTop = Math.min(most, Math.max(0, this.scrollTop));
-      if (most > 0) {
-        const first = this.row * SLOT_COUNT + this.scrollTop;
-        this.rowButton.label?.setText(
-          `${first + 1}-${first + this.visibleCount} / ${g.inventory.size}`,
-        );
-      }
-    }
-    if (this.touch) {
-      const n = Math.min(this.visibleCount, order.length);
+      const first = this.scrollTop;
+      this.rowButton.label?.setText(
+        `${first + 1}-${first + n} / ${g.inventory.size}`,
+      );
       this.strip.setPosition(COL_X - RIM, COL_TOP - RIM);
       resizeBox(
         this.strip,
@@ -854,9 +844,8 @@ export class Hud {
       const index = this.indexOf(i);
       let shown = true;
       if (this.touch) {
-        const k = order.indexOf(i) - this.scrollTop;
-        shown = shown && k >= 0 && k < this.visibleCount;
-        const y = COL_TOP + k * this.step();
+        shown = i < this.visibleCount;
+        const y = COL_TOP + i * this.step();
         const sl = this.slot;
         ui.move(COL_X, y, sl / 16);
         this.icons[i]!.setPosition(COL_X + sl / 2, y + sl / 2);

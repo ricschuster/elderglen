@@ -13,24 +13,25 @@ import {
 
 const moved = (a, b) => Math.hypot(a.pos.x - b.pos.x, a.pos.y - b.pos.y) > 1;
 
-// ---- desktop: the mouse does not move the player --------------------------
+// ---- desktop: the mouse does not start the stick (a click far off walks to it) --
 {
   const { b, p, errs } = await launch({ fresh: true });
   const bot = new Bot(p, errs);
-  const before = await bot.dbg();
   // Press in the left half, where the touch stick would start, and drag.
   await p.mouse.move(200, 300);
   await p.mouse.down();
   await p.mouse.move(320, 300, { steps: 6 });
   await sleepMs(500);
+  const push = await p.evaluate(() => {
+    const v = window.__game.scene.getScene("farm").controls.vector();
+    return Math.hypot(v.x, v.y);
+  });
   await p.mouse.up();
+  if (push > 0) finding(`desktop: a mouse drag pushed the stick ${push}`);
+  else log("desktop: a mouse drag starts no stick");
+  // The keyboard still works, once the walk to the clicked spot is over.
+  await sleepMs(3000);
   const after = await bot.dbg();
-  if (moved(before, after))
-    finding(
-      `desktop: a mouse drag moved the player ${JSON.stringify(after.pos)}`,
-    );
-  else log("desktop: a mouse drag leaves the player where it is");
-  // The keyboard still works.
   await p.keyboard.down("KeyD");
   await sleepMs(400);
   await p.keyboard.up("KeyD");
