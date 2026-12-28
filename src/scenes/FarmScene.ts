@@ -96,6 +96,7 @@ import {
 
 import type { GameState } from "../core/save";
 import {
+  type Held,
   heldAt,
   isLiftTool,
   slotInRow,
@@ -852,6 +853,8 @@ export class FarmScene extends Phaser.Scene {
   /** The lights of a lead, over the night. */
   private leadGfx!: Phaser.GameObjects.Graphics;
   toolSwing!: ToolSwing;
+  /** The blow still on its way down: what it sounds like and changes shows when the tool lands. */
+  private blow: (() => void) | undefined;
   /** The squares on beds waiting for the tool (`farm-tap.ts`). */
   workMarks!: Phaser.GameObjects.Graphics;
   /** The scene time before which the next weapon swing is refused. */
@@ -1753,6 +1756,7 @@ export class FarmScene extends Phaser.Scene {
 
   update(time: number, delta: number): void {
     this.tickMs += delta;
+    if (this.blow && (this.leaving || this.toolSwing.landed)) this.landBlow();
     paintPlayer(this, this.state); // worn clothes may change under any screen
     updateLoops(this, time);
     const pace = this.leaving ? "dark" : this.walkMs > 0 ? "moving" : "resting";
@@ -1915,7 +1919,8 @@ export class FarmScene extends Phaser.Scene {
       this.repeatUse(delta * DEV_SPEED);
       this.dragSoilWork();
       this.dragPicks();
-      this.drops.update(delta);
+      // What the blow knocks loose flies when it lands.
+      if (!this.blow) this.drops.update(delta);
       updateCombat(this, dt);
     } else guestCombatView(this);
 
@@ -4493,6 +4498,13 @@ export class FarmScene extends Phaser.Scene {
     });
   }
 
+  /** The tool lands: the sound, the message and the changed ground of the last blow. */
+  private landBlow(): void {
+    const land = this.blow;
+    this.blow = undefined;
+    land?.();
+  }
+
   /** The farmer swings the held tool; `worked` is false when it did nothing (an empty can pours no drops). */
   private swingTool(worked: boolean): void {
     const held = heldAt(this.state, this.selected);
@@ -4605,6 +4617,7 @@ export class FarmScene extends Phaser.Scene {
   /** Use the held thing on the tile the player faces; `click` is the tile a mouse click was on. Services are Action's. */
   use(click?: Vec): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
+    this.landBlow();
     if (heldAt(this.state, this.selected).kind === "tool")
       learn(this.state, "use");
     if (this.useDoor()) return;
@@ -4676,34 +4689,56 @@ export class FarmScene extends Phaser.Scene {
         }
         return this.report(intent.result);
       case "tool": {
-        if (intent.cue) audio.sfx(intent.cue);
+        const tool = heldAt(this.state, this.selected);
         const aim = this.aimTile();
-        if (intent.cue === "tool.hoe" && intent.result.ok)
-          this.wearOf()?.hoe(aim.x, aim.y, this.time.now);
-        const at = heldAt(this.state, this.selected);
-        // The key goes down a step before the row begins: "Dig the soil first." was said at every sweep.
-        if (
-          !intent.result.ok &&
-          this.heldSoilTool() &&
-          !(at.kind === "tool" && at.tool === "hoe") &&
-          this.controls.profile === "desktop" &&
-          this.controls.useHeld()
-        )
-          this.rowMiss = intent.result;
-        else this.report(intent.result, true);
-        if (intent.result.ok) this.rowTip();
-        // A chop hit shakes the tree (note 119 step 11.7a); a felled one is no longer drawn.
-        const held = heldAt(this.state, this.selected);
-        if (held.kind === "tool" && held.tool === "axe") {
-          const k = tileKey(aim.x, aim.y);
-          const dir = this.facing === "left" ? -1 : 1;
-          this.touch.poke(`t:${k}`, this.time.now, dir);
-          this.touch.poke(`b:${k}`, this.time.now, dir);
-        }
-        // Chopping the massive log raises a world flag: open its exit, drop its art.
-        this.refreshHolds();
+        const land = () => this.landTool(intent, tool, aim);
+        // The hoe, axe and pickaxe come down first; the end of the day does not wait for them.
+        const chops =
+          tool.kind === "tool" &&
+          (tool.tool === "hoe" ||
+            tool.tool === "axe" ||
+            tool.tool === "pickaxe");
+        if (chops && !this.state.day.over) this.blow = land;
+        else land();
       }
     }
+  }
+
+  /** What the player hears and sees of a tool's work on the tile `aim`. */
+  private landTool(
+    intent: { result: Outcome; cue?: string },
+    at: Held,
+    aim: Vec,
+  ): void {
+    if (intent.cue) audio.sfx(intent.cue);
+    if (intent.cue === "tool.hoe" && intent.result.ok)
+      this.wearOf()?.hoe(aim.x, aim.y, this.time.now);
+    // The key goes down a step before the row begins: "Dig the soil first." was said at every sweep.
+    if (
+      !intent.result.ok &&
+      this.heldSoilTool() &&
+      !(at.kind === "tool" && at.tool === "hoe") &&
+      this.controls.profile === "desktop" &&
+      this.controls.useHeld()
+    )
+      this.rowMiss = intent.result;
+    else {
+      // The words of a refusal are about the tile that was worked, wherever the farmer looks now.
+      const row = this.rowAim;
+      this.rowAim = aim;
+      this.report(intent.result, true);
+      this.rowAim = row;
+    }
+    if (intent.result.ok) this.rowTip();
+    // A chop hit shakes the tree (note 119 step 11.7a); a felled one is no longer drawn.
+    if (at.kind === "tool" && at.tool === "axe") {
+      const k = tileKey(aim.x, aim.y);
+      const dir = this.facing === "left" ? -1 : 1;
+      this.touch.poke(`t:${k}`, this.time.now, dir);
+      this.touch.poke(`b:${k}`, this.time.now, dir);
+    }
+    // Chopping the massive log raises a world flag: open its exit, drop its art.
+    this.refreshHolds();
   }
 
   /** What the Use and Action rules need to know about this place (`core/interact.ts`). */
