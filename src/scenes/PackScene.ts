@@ -448,7 +448,7 @@ export class PackScene extends Phaser.Scene {
       this.flash = "Nothing here to spare. Choose a stack, then Send home.";
       return false;
     }
-    const words = `${list.slice(0, 4).join(", ")}${list.length > 4 ? ` and ${list.length - 4} more` : ""}`;
+    const words = `${list.slice(0, 8).join(", ")}${list.length > 8 ? ` and ${list.length - 8} more` : ""}`;
     this.homeAsked = !this.homeAsked;
     if (this.homeAsked) {
       this.flash = `To be sold tonight: ${words}. Press Send home again to send them.`;

@@ -30,7 +30,7 @@ import { areaOf } from "./areas";
 import { chopLog, logCleared } from "./logs";
 import type { FarmMap } from "./map";
 import type { GameState } from "./save";
-import { HARDWOOD, cropOfSeed } from "./items";
+import { HARDWOOD, MAKE_ROOM, cropOfSeed } from "./items";
 import { MIXED_SEED } from "./weeds";
 import { fertilizerById } from "./fertilizer";
 import { treeOfSapling } from "./fruittrees";
@@ -85,9 +85,27 @@ function useScythe(g: GameState, map: FarmMap, x: number, y: number): Outcome {
   return fail("nothing to cut");
 }
 
-/** True for an answer that only says the hand has no use there: nothing held, or nothing it works on. */
-export const isIdleUse = (reason: string): boolean =>
-  reason === "nothing held" || reason === "nothing to do here";
+const IDLE = new Set([
+  "nothing held",
+  "nothing to do here",
+  "nothing to water",
+  "already watered",
+  "not dug",
+  "already tilled",
+  "already planted",
+  "cannot dig here",
+  "cannot plant here",
+  "nothing to fertilize",
+  "nothing to chop",
+  "not for wood",
+  "nothing to mine",
+  "nothing to cut",
+  "no grass",
+  "no weed",
+]);
+
+/** True for an answer about the ground only: what is held has no use there, and might have one elsewhere. */
+export const isIdleUse = (reason: string): boolean => IDLE.has(reason);
 
 /**
  * Use what the player holds on one tile. The hoe digs soil, the can waters,
@@ -484,8 +502,7 @@ const REASONS: Record<string, string> = {
   "already planted": "Something grows there already.",
   "wrong season": "That does not grow in this season.",
   "nothing ripe": "Nothing to pick here.",
-  "backpack full":
-    "Your backpack is full. Open the Menu: in the Pack, Send home takes what you can spare to your shipping bin, or one stack you choose.",
+  "backpack full": `Your backpack is full. ${MAKE_ROOM}`,
   "cannot dig here": "The ground is too hard here.",
   "nothing to do here": "Nothing to do here.",
   "nothing held": "Select a tool or item.",

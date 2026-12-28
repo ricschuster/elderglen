@@ -1069,6 +1069,26 @@ export function walkUp(farm: FarmScene, tap: Vec): boolean {
   return true;
 }
 
+/** Walk up to a tile and do there what the hand is for: a click some steps off with seeds, a tool or an axe. */
+export function goUse(farm: FarmScene, tap: Vec): boolean {
+  const held = heldAt(farm.state, farm.selected);
+  if (tapUse(farm.state, farm.map, held, tap.x, tap.y, farm.mapId) !== "use")
+    return walkUp(farm, tap);
+  const plan = planUse(
+    {
+      width: farm.map.width,
+      height: farm.map.height,
+      blocked: (x, y) => farm.walkBlocked(x, y),
+    },
+    tileOf(farm.pos, PLAYER, farm.map.tileSize),
+    tap,
+  );
+  if (!plan) return walkUp(farm, tap);
+  cancelTap(farm);
+  startRoute(farm, plan, tap, false);
+  return true;
+}
+
 /** Follow a planned route and draw its target: white to use, grey to only walk. */
 export function startRoute(
   farm: FarmScene,

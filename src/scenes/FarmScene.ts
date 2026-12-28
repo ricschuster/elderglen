@@ -557,6 +557,7 @@ import {
   nextWork,
   followLight,
   meantAcross,
+  goUse,
   walkUp,
   initTapInput,
   tapVector,
@@ -3043,6 +3044,7 @@ export class FarmScene extends Phaser.Scene {
       return true;
     }
     if (p.leftButtonDown() && clears(this, at) && !clears(this, aim)) {
+      if (goUse(this, at)) return true;
       this.message = "Too far to reach. Step closer.";
       this.render();
       return true;
@@ -3050,6 +3052,7 @@ export class FarmScene extends Phaser.Scene {
     if (p.leftButtonDown() && !this.heldSoilTool()) return false;
     if (!this.map.indoors && !this.map.hasSoil) return false;
     if (!this.store.soil.plotAt(at.x, at.y)?.crop) return false;
+    if (p.leftButtonDown() && this.goWork(at)) return true;
     this.message = "Too far to reach. Step closer.";
     this.render();
     return true;
@@ -4517,6 +4520,29 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** Use the held tool on the tile the player faces. Services are Action's. */
+  /** Go and water or sow a far bed that wants it. */
+  private goWork(at: Vec): boolean {
+    const held = heldAt(this.state, this.selected);
+    return (
+      tapUse(this.state, this.map, held, at.x, at.y) === "use" &&
+      goUse(this, at)
+    );
+  }
+
+  /** A branch, stone or weed for the tool in hand, right beside the farmer and next to the tile aimed at. */
+  private litterBeside(): Vec | undefined {
+    const here = tileOf(this.pos, PLAYER, this.map.tileSize);
+    const aim = this.aimTile();
+    const off = (t: Vec) => Math.abs(t.x - aim.x) + Math.abs(t.y - aim.y);
+    const all: Vec[] = [];
+    for (let y = here.y - 1; y <= here.y + 1; y++)
+      for (let x = here.x - 1; x <= here.x + 1; x++) {
+        const t = { x, y };
+        if (off(t) <= 2 && clears(this, t) && !this.treeAt(x, y)) all.push(t);
+      }
+    return all.sort((a, b) => off(a) - off(b))[0];
+  }
+
   /** Use what is held; `click` is the tile a mouse click was on. */
   use(click?: Vec): void {
     if (this.leaving || this.marching || this.lying || this.petScene) return;
@@ -4535,18 +4561,24 @@ export class FarmScene extends Phaser.Scene {
       heldAt(this.state, this.selected),
       this.aimTile(),
     );
-    // A click on ground some way off, where the hand has nothing to do, walks there (note 148, player n17).
-    if (
-      click &&
-      !this.inReach(click) &&
+    const idle =
       "result" in intent &&
       !intent.result.ok &&
-      isIdleUse(intent.result.reason) &&
-      walkUp(this, click)
-    ) {
+      isIdleUse(intent.result.reason);
+    // A click some way off, where the hand has nothing to do beside the farmer, goes there (note 148, player n17), and
+    // sows or digs there if it can (player n20).
+    if (idle && click && !this.inReach(click) && goUse(this, click)) {
       this.mouseHeld = false;
       this.message = "";
       return this.render();
+    }
+    // The axe or the pickaxe beside a branch or a stone means it, a tile off or not (player n20).
+    const near = idle && !this.rowAim ? this.litterBeside() : undefined;
+    if (near) {
+      this.rowAim = near;
+      this.use();
+      this.rowAim = undefined;
+      return;
     }
     if (intent.kind !== "swing" && intent.kind !== "cast")
       this.swingTool("result" in intent && intent.result.ok);
