@@ -237,6 +237,9 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | N31, brand new, first days by keys | 126 (25), 4 of 5, would play again, knew the next and the long goal, **passed** (nothing above 2); came to day 3 only | Clicks in a row while the view moves; bends and trees on the way by keys; a right click does not walk to a person far off | Nothing yet |
 | N32, brand new, first days by touch | 136 (15), 4 of 5, would play again, knew the next and the long goal, **passed** (nothing above 2); came to day 4 | The walk along the lights stops at the edges of areas; spring onions in a neat block look like a garden; "buy cauliflower seeds" gives no reason | Nothing yet |
 
+After #1209, seen on a tablet: "It is late. Go home to bed" gave way to the mines at the house door. From ten at night the box now sends
+the farmer to bed until they are in it, with words for the door and for indoors (`hall-way.mjs` checks it).
+
 - **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
 - **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.
 - **Reports to the owner** as summary tables with a clear verdict.

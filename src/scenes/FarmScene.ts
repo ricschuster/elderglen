@@ -2553,8 +2553,12 @@ export class FarmScene extends Phaser.Scene {
   private lateWords(): void {
     if (this.state.day.clock.minutes < LATE) return;
     const home = this.wayHome()[0];
-    if (!home && (!this.openAir || isFarmMap(this.mapId))) return;
-    this.goalWords = `It is late. Go home to bed${home ? ` (${home})` : ""}`;
+    // At the door and in the house no way is left to tell, and the box went back to the mines at midnight.
+    this.goalWords = isHouseMap(this.mapId)
+      ? "It is late. Time for bed"
+      : !home && isFarmMap(this.mapId)
+        ? "It is late. Go in to bed"
+        : `It is late. Go home to bed${home ? ` (${home})` : ""}`;
     this.goalItem = undefined;
     this.leadField = this.homeField();
   }
