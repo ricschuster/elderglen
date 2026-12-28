@@ -117,7 +117,7 @@ still load.
 
 | Sheet | Cell | Keys | Key families |
 | --- | --- | --- | --- |
-| `items/items-seeds` | 16 by 16 | 39 | seed packets, saplings, pine cone |
+| `items/items-seeds` | 16 by 16 | 40 | seed packets, saplings, pine cone, grass starter |
 | `items/items-tools` | 16 by 16 | 51 | tool tiers, tappers, rods, baits, lures, slings |
 | `items/items-fish` | 16 by 16 | 194 | fish, roe, shells, jellies |
 | `items/items-forage` | 16 by 16 | 7 | `icon-good-*` forage goods |
