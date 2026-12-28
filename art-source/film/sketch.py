@@ -379,26 +379,33 @@ def empty_road(c, t, s):
     c.lay(cell("empty-road-light", int(s * 3) % 2, 72, 48), 40, 172)
 
 
+DOOR = json.loads((ART / "back-door.json").read_text())
+PLATES = json.loads((ART / "plates.json").read_text())
+INSIDE = 6.5  # seconds in, when the picture goes from the yard to the washing up
+
+
 def back_door(c, t, s):
-    if s < 5.8:
-        c.sky((18, 22, 44), (40, 46, 74))
-        c.rect(250, 30, 390, 290, (78, 74, 82))
-        opened = step(s, 4.2, 5.0)
-        c.rect(400, 130, 100, 180, mix((62, 44, 36), (255, 196, 110), opened))
-        c.rect(400, 130, 100 * (1 - opened * 0.8), 180, (62, 44, 36))
-        c.rect(0, 306, W, 54, (178, 190, 210))
-        person(c, 330, 330, 180, (96, 86, 70), hair=(150, 140, 130), back=True, arm=(398, 220 + 6 * math.sin(s * 14) * (s < 2.4)))
-        c.glow(450, 220, 200, opened * 0.9)
-        snow(c, s, 200)
+    if s < INSIDE:
+        c.lay(picture("back-door"))
+        k = DOOR["knock"]
+        # two knocks of three raps
+        n = min(int((s - 0.5) * k["fps"]), 6) if 0.5 <= s < 1.7 else min(int((s - 1.8) * k["fps"]), 6) if s >= 1.8 else 0
+        c.lay(cell("back-door-knock", k["order"][max(0, n)], *k["cell"]), k["x"], k["y"])
+        c.lay(picture("back-door-open"), k=step(s, 4.2, 4.7))
+        snow(c, s, 130, colour=(176, 188, 216))
+        c.fade(step(s, INSIDE - 0.3, INSIDE))
         return
-    room(c)
-    person(c, 250, 330, 200, (96, 86, 70), hair=(150, 140, 130), arm=(330 + 6 * math.sin(s * 5), 232))
-    person(c, 520, 330, 130, (168, 122, 70), "brim", arm=(460, 250), hair=(170, 160, 150))
-    c.rect(290, 240, 130, 20, (96, 104, 116))
-    c.rect(276, 258, 290, 14, (122, 86, 58))
-    for i in range(14):
-        c.oval(500, 254 - i * 6, 26, 5, (222 - i % 2 * 24, 214 - i % 2 * 24, 198 - i % 2 * 20))
-    c.glow(380, 150, 240, 0.4)
+    c.lay(picture("plates"))
+    k = PLATES["people"]
+    w, h = k["cell"]
+    for i, who in enumerate(k["places"]):
+        n = k["order"][int(s * k["fps"] + i * 2) % 4] * w
+        c.lay(picture("plates-people").crop((n, who["row"] * h, n + who["w"], who["row"] * h + who["h"])), who["x"], who["y"])
+    k = PLATES["stack"]
+    c.lay(cell("plates-stack", min(3, int((s - INSIDE) / 0.9)), *k["cell"]), k["x"], k["y"])
+    k = PLATES["steam"]
+    c.lay(cell("plates-steam", int(s * k["fps"]) % 3, *k["cell"]), k["x"], k["y"])
+    c.fade(1 - step(s, INSIDE, INSIDE + 0.3))
 
 
 def bridge(c, y, upto=1.0, stone=(128, 126, 134), numbers=0.0):
@@ -501,24 +508,19 @@ def bridge_down(c, t, s):
     someone(c, "down", man, frame, (x - man["feet"][0], y - man["feet"][1]))
 
 
+@lru_cache(2)
+def map_ink():
+    return np.asarray(picture("forgotten-ink")), np.asarray(picture("forgotten-when").convert("L")) / 255
+
+
 def forgotten(c, t, s):
-    c.rect(0, 0, W, H, (44, 34, 32))
-    paper = (222, 204, 166)
-    c.poly([(60, 30), (584, 38), (576, 330), (66, 322)], paper)
-    gone, last = step(t, 0.25, 0.6), step(t, 0.55, 0.9)
-    ink, soft = mix((92, 62, 44), paper, gone), mix((92, 62, 44), paper, last)
-
-    def on_map(pts):
-        return [(x * 0.78 + 72, y * 0.92 - 28) for x, y in pts]
-
-    for way in LAND["roads"]:
-        c.line(on_map(way["points"]), ink, 2)
-    for i, (x, y) in enumerate(on_map([(q["x"], q["y"]) for q in LAND["houses"]])):
-        shade = soft if i == 11 else ink
-        c.poly([(x - 6, y), (x - 6, y - 7), (x, y - 13), (x + 6, y - 7), (x + 6, y)], shade)
-    for x, y in ((286, 78), (314, 68), (342, 80), (452, 84), (480, 72), (508, 86)):
-        c.line([(x - 14, y + 16), (x, y - 8), (x + 14, y + 16)], mix((92, 62, 44), paper, last * 0.7), 2)
-    c.line(on_map([(150, 134), (118, 168), (92, 215), (100, 262), (106, 300), (118, 360)]), soft, 4)
+    c.lay(picture("forgotten"))
+    ink, when = map_ink()
+    # the ink goes pixel by pixel; each leaves a pale mark for a moment
+    left = (when - step(t, 0.1, 0.98) * 0.5 - 0.5 * min(1, max(0, (t - 0.1) / 0.75))) / 0.07
+    px = ink.copy()
+    px[..., 3] = np.where(left > 0, 255, np.clip(1 + left, 0, 1) * 90) * (ink[..., 3] > 0)
+    c.lay(Image.fromarray(px))
 
 
 # ---------------------------------------------------------------- part 3
@@ -531,25 +533,30 @@ SEASONS = [
 ]
 
 
+NOTCHES = json.loads((ART / "notches.json").read_text())
+
+
 def notches(c, t, s):
-    k = t * 11
-    sky, low, land, _ = SEASONS[int(k) % 4]
-    c.sky(sky, low, 240)
-    c.rect(0, 236, W, H, land)
-    if int(k) % 4 == 3:
-        snow(c, s, 60, colour=(246, 248, 252))
-    c.rect(300, 0, 340, H, (126, 98, 72))
-    c.rect(400, 40, 170, H, (70, 48, 38))
-    c.rect(320, 0, 76, H, (150, 112, 76))
-    c.rect(320, 0, 8, H, (176, 136, 94))
-    n = int(4 + 100 * t)
-    for i in range(n):
-        x, y = 334 + (i % 2) * 28, 346 - (i // 2) * 6.6
-        c.rect(x, y, 22, 3, (84, 56, 40))
-    if s > 1:
-        y = 346 - (n // 2) * 6.6
-        c.line([(200, 380), (322, max(40, y) + 6)], (120, 88, 60), 18)
-        c.oval(326, max(40, y) + 4, 12, 10, SKIN[0])
+    # the seasons go round twice, each fading into the next, and end on spring
+    k = min(8, t * 10)
+    i, part = int(k), k - int(k)
+    names = ("spring", "summer", "fall", "winter")
+    c.lay(picture(f"notches-{names[i % 4]}"))
+    c.lay(picture(f"notches-{names[(i + 1) % 4]}"), k=step(part, 0.55, 1.0) if i < 8 else 0)
+    cuts, hand = NOTCHES["cuts"], NOTCHES["hand"]
+    w, h = cuts["cell"]
+    # a line climbs the post, and the newer cuts show only below it
+    line = np.interp(t, (0, 0.8), (cuts["tops"][0], cuts["tops"][-1])) - cuts["y"]
+    n = min(4, sum(line + cuts["y"] < top for top in cuts["tops"]))
+    c.lay(cell("notches-cuts", max(0, n - 1), w, h), cuts["x"], cuts["y"])
+    if n:
+        low = int(line)
+        c.lay(cell("notches-cuts", n, w, h).crop((0, low, w, h)), cuts["x"], cuts["y"] + low)
+    come = step(t, 0.78, 0.88)
+    if come > 0:
+        w, h = hand["cell"]
+        at = hand["order"][int(s * hand["fps"]) % 4] if come == 1 else 0
+        c.lay(cell("notches-hand", at, w, h), hand["x"] - 260 * (1 - come), hand["y"] + 60 * (1 - come))
 
 
 def farmhouse(c, x, y, fixed=1.0):
@@ -638,43 +645,48 @@ def bridge_back(c, t, s):
 # ---------------------------------------------------------------- part 4
 
 
+GLADE = json.loads((ART / "evenglade.json").read_text())
+SUPPER = json.loads((ART / "supper.json").read_text())
+
+
+def part_of(c, name, col, row, w, h, x, y):
+    """One cell of a strip that has several rows."""
+    c.lay(picture(name).crop((col * w, row * h, col * w + w, row * h + h)), x, y)
+
+
 def evenglade(c, t, s):
-    c.sky((44, 66, 84), (132, 158, 140))
-    for i in range(9):
-        x = i * 84 - 20 - 14 * t
-        c.rect(x, 0, 26, 270, (70, 92, 92))
-    c.rect(0, 262, W, H, (62, 88, 70))
-    for x, w in ((70, 74), (300, 96), (540, 82)):
-        x -= 30 * t
-        c.poly([(x, 0), (x + w, 0), (x + w + 22, 300), (x - 22, 300)], (74, 66, 60))
-        c.oval(x + w / 2, 232, 17, 24, (255, 208, 128))
-        c.rect(x + w / 2 - 17, 232, 35, 60, (255, 208, 128))
-        c.oval(x + w / 2, 120, 9, 12, (255, 208, 128))
-        c.glow(x + w / 2, 240, 90, 0.5)
-    for i, x in enumerate((190, 470)):
-        c.rect(x, 306, 74, 30, (126, 84, 58))
-        c.poly([(x, 306), (x - 8, 280), (x + 66, 280), (x + 74, 306)], (150, 104, 70))
-        c.rect(x + 12, 298, 46, 10, ((132, 112, 160), (92, 132, 140))[i])
-        folk(c, i * 4, x + 100, 340, 130, arm=(x + 60, 298 + 4 * math.sin(s * 2 + i)))
-    c.glow(320, 60, 200, 0.12, (160, 220, 200))
+    c.lay(picture("evenglade"))
+    # one after another the doors go dark
+    out = [step(s, at, at + 0.7) for at in (2.6, 5.0, 7.2)]
+    for i, k in enumerate(out):
+        c.lay(cell("evenglade-doors", i, W, H), k=k)
+    k = GLADE["people"]
+    for i, who in enumerate(k["places"]):
+        dark = sum(q > 0.5 for q in out)
+        part_of(c, "evenglade-people", dark * 3 + (0, 1, 2, 1)[int(s / 1.1 + i * 0.7) % 4], who["row"], *k["cell"], who["x"], who["y"])
+    k = GLADE["lantern"]
+    c.lay(cell("evenglade-lantern", (0, 1, 2, 1)[int(s * 1.6) % 4], *k["cell"]), k["x"], k["y"])
+    k = GLADE["leaves"]
+    w, h = k["cell"]
+    for i, fall in enumerate(k["falls"]):
+        q = (s + 3 - fall["start"]) / fall["seconds"]
+        if 0 < q < 1:
+            (x0, y0), (x1, y1) = fall["from"], fall["to"]
+            x = x0 + (x1 - x0) * q + fall["sway"] * math.sin(q * 14 + i)
+            part_of(c, "evenglade-leaves", int(s * 3 + i) % 4, i % k["rows"], w, h, round(x), round(y0 + (y1 - y0) * q))
 
 
 def supper(c, t, s):
-    room(c, (70, 84, 72), (72, 58, 46), 270)
-    c.oval(320, 100, 60, 60, (110, 146, 130))
-    looks = [0, 1, 4, 2, 0]
-    for i, k in enumerate(looks):
-        folk(c, k, 70 + i * 96, 280, 150, sit=True, sway=2 * math.sin(s * 1.4 + i))
-    person(c, 540, 330, 140, (150, 110, 64), skin=0, hair=(214, 210, 200), arm=(490, 236))
-    table(c, 20, 500, 250)
-    for i in range(6):
-        plate(c, 56 + i * 80, 249, 1.1)
-    c.oval(480, 238, 16, 9, (120, 80, 56))
-    for x in (110, 280, 420):
-        c.rect(x - 2, 230, 5, 18, (232, 222, 196))
-        flame(c, x, 230, 0.8, s + x)
-        c.glow(x, 224, 140, 0.45)
-    c.glow(456, 240, 60, 0.6 * step(t, 0.3, 0.7))
+    c.lay(picture("supper"))
+    k = SUPPER["fire"]
+    for i, place in enumerate(k["places"]):
+        part_of(c, "supper-fire", int(s * 6 + i * 1.7) % 3, place["row"], *k["cell"], place["x"], place["y"])
+    k = SUPPER["people"]
+    oriel, elf, cup = k["places"]
+    dish = int(s > 1.1)
+    part_of(c, "supper-people", dish, 0, *k["cell"], oriel["x"], oriel["y"])
+    part_of(c, "supper-people", 2 * dish + int(s * 2.2) % 2, 1, *k["cell"], elf["x"], elf["y"])
+    part_of(c, "supper-people", 2 * dish + int(1.9 < s < 3.4), 2, *k["cell"], cup["x"], cup["y"])
 
 
 def three_shares(c, t, s):
