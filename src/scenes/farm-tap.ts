@@ -312,6 +312,23 @@ function saidAll(farm: FarmScene, id: string): boolean {
   return friendship.talkedOn(id, day.clock.day) && !presentFor(farm, id);
 }
 
+/**
+ * The person within reach whose figure the mouse rests on. The prompt and the Use key mean them, as a click does
+ * (note 150: the prompt named the neighbor of the person under the pointer).
+ */
+export function personPointed(farm: FarmScene): string | undefined {
+  const p = farm.input.activePointer;
+  if (!farm.mouseAim || p.wasTouch) return undefined;
+  farm.wantedId = undefined;
+  const w = farm.cameras.main.getWorldPoint(p.x, p.y);
+  const who = personAtPoint(farm, w.x, w.y);
+  if (!who || !onFigure(farm, who.id, w.x, w.y)) return undefined;
+  const me = tileOf(farm.pos, PLAYER, farm.map.tileSize);
+  return Math.max(Math.abs(who.x - me.x), Math.abs(who.y - me.y)) <= 1
+    ? who.id
+    : undefined;
+}
+
 /** Whether a world point is on a person's own figure, not only on their name. */
 function onFigure(farm: FarmScene, id: string, x: number, y: number): boolean {
   const s = farm.villagerSprites.get(id);

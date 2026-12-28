@@ -20,6 +20,13 @@ describe("signposts", () => {
   });
 });
 
+describe("signposts with two roads to one place", () => {
+  it("name the place once", () => {
+    const village = maps.get("hearthwell")!;
+    expect(signpostText(village, 27, 66)).toContain("North: Mountain.\n");
+  });
+});
+
 describe("places with nothing drawn", () => {
   it("are there only while they can be used", () => {
     const g = newGame();

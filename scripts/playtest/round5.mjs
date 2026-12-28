@@ -1,7 +1,7 @@
 // The second round of play comments (note 150), checked in the running game. One PASS or FAIL line a check.
 //   BASE_URL=http://localhost:5184/ node scripts/playtest/round5.mjs
-// ONLY=14,16 runs some checks. Not yet reliable: 5-6 (the click in Options), 16-sway (the rustle may draw
-// split sprites), 21 (pinning `villagers` does not move their pictures, so the clicks miss). Pictures: art-source/build/review/r5-<item>.png.
+// ONLY=14,21 runs some checks (ids: 1 2 3 people 4-10 5-6 7 8 9 14 16 17 21 22 23 24 hats).
+// Pictures: art-source/build/review/r5-<item>.png.
 import fs from "node:fs";
 import {
   clickText,
@@ -267,6 +267,51 @@ try {
       `${styles.size} styles in 4 steps; female and male drawn apart (r5-03-female, r5-03-male)`,
     );
   });
+  await run("people", async () => {
+    const got = [];
+    for (const body of ["Female", "Male"]) {
+      await clickText(p, body);
+      await sleepMs(400);
+      got.push(
+        await ev((body) => {
+          const s = window.__game.scene.getScene("creator");
+          const all = s.children.list;
+          const words = ["Human", "Elf", "Wizard", "Brimmer", "Dwarf"];
+          const faceOf = (t) =>
+            all
+              .filter((o) => o.texture?.key?.startsWith("ui-button"))
+              .find((o) => {
+                const r = o.getBounds();
+                return r.contains(t.x, t.y);
+              });
+          const word = (w) =>
+            all.find((o) => o.type === "Text" && o.text === w);
+          const spare = words.map((w) => {
+            const t = word(w);
+            return Math.floor(faceOf(t).getBounds().width - t.width);
+          });
+          const right = faceOf(word("Dwarf")).getBounds().right;
+          const gold = ["Female", "Male"].filter(
+            (w) => faceOf(word(w)).tint !== 0xffffff,
+          );
+          return { body, spare, right, gold: gold.join() };
+        }, body),
+      );
+      await shot(`people-${body.toLowerCase()}`, {
+        x: 455,
+        y: 95,
+        width: 450,
+        height: 80,
+      });
+    }
+    report(
+      "people",
+      got.every(
+        (g) => g.gold === g.body && g.right <= 900 && Math.min(...g.spare) >= 8,
+      ),
+      JSON.stringify(got),
+    );
+  });
   const hintsAtStart = (await creator()).hints;
   const hasRow = (await texts("creator")).some((t) => /^Hints/.test(t.t));
   await clickText(p, "OK");
@@ -278,10 +323,10 @@ try {
   await sleepMs(2500);
   await closeAll();
 
-  await run("5-6", async () => {
-    const before = await goalOn();
-    await shot("06-farm-hints-off");
-    await ev(() => window.__game.scene.getScene("farm").open("options"));
+  const setHints = async (word) => {
+    await ev(() =>
+      window.__game.scene.getScene("farm").open("menu", { tab: "options" }),
+    );
     await until("options");
     await sleepMs(500);
     let all, row;
@@ -291,23 +336,125 @@ try {
       if (!row) await press("ArrowDown", 120);
     }
     const on = all
-      .filter((t) => /\bOn\b/.test(t.t) && Math.abs(t.y - row.y) < 40)
+      .filter((t) => t.t.replace(/[[\]]/g, "") === word)
       .sort((a, b) => Math.abs(a.y - row.y) - Math.abs(b.y - row.y))[0];
     await p.mouse.click(on.x + on.w / 2, on.y + on.h / 2);
     await sleepMs(400);
-    const set = () =>
-      ev(() => JSON.parse(localStorage.getItem("elderglen-settings")).hints);
-    const byClick = await set();
-    await shot("06-options");
     await closeAll();
     await sleepMs(2500);
     await closeAll();
-    const after = await goalOn();
+    const saved = await ev(
+      () => JSON.parse(localStorage.getItem("elderglen-settings")).hints,
+    );
+    const why = await ev(() => {
+      const f = window.__game.scene.getScene("farm");
+      return {
+        on: f.hintsOn,
+        words: f.goalWords,
+        underDoor: f.goalHides,
+        covered: f.hud.covered,
+        map: f.mapId,
+        up: window.__game.scene.getScenes(true).map((s) => s.scene.key),
+      };
+    });
+    console.log(word, JSON.stringify(why));
+    return { saved, box: await goalOn() };
+  };
+  await run("5-6", async () => {
+    const up = () =>
+      ev(() => window.__game.scene.getScenes(true).map((s) => s.scene.key));
+    console.log("before", (await up()).join());
+    const before = await goalOn();
+    const on = await setHints("On");
+    await shot("06-hints-on");
+    const off = await setHints("Off");
+    await setHints("On");
+    // The harness rewrites the settings on every load of `p`, so a second page stands for the reload.
+    const other = await b.newContext({
+      storageState: await p.context().storageState(),
+    });
+    const q = await other.newPage();
+    await q.goto(GAME_URL);
+    await waitTitle(q);
+    // What a fresh load reads: the game's own loader.
+    const kept = await q.evaluate(
+      async () =>
+        (await import("/src/scenes/storage.ts")).loadDeviceSettings().hints,
+    );
+    await other.close();
+    await sleepMs(2500);
+    const reloaded = await goalOn();
     report(
       "5-6",
-      hasRow && hintsAtStart === false && !before && after,
-      `row on the new game screen ${hasRow}, default ${hintsAtStart}, goal box off ${before}, after Options On ${after} (setting ${byClick})`,
+      hasRow &&
+        hintsAtStart === false &&
+        !before &&
+        on.saved &&
+        on.box &&
+        !off.saved &&
+        !off.box &&
+        kept &&
+        reloaded,
+      `row ${hasRow}, default ${hintsAtStart}, box before ${before}, On ${JSON.stringify(on)}, Off ${JSON.stringify(off)}, a fresh load reads ${kept}, box still ${reloaded}`,
     );
+  });
+
+  // ---- 4 and 10: selling what the hall wants.
+  await run("4-10", async () => {
+    await state({ map: "farm", minutes: 600 });
+    let got;
+    // Ask the game's own rule which goods the hall still wants.
+    const wanted = await ev(async () => {
+      const { hallWants } = await import("/src/core/hallwants.ts");
+      const g = window.__game.scene.getScene("farm").state;
+      // The mark shows once the hall's list has been seen (note 148).
+      g.guide.visit("hall");
+      return [
+        "dandelion",
+        "parsnip",
+        "daffodil",
+        "leek",
+        "wild-onion",
+        "spring-onion",
+        "potato",
+        "cauliflower",
+        "wood",
+        "stone",
+      ].filter((id) => hallWants(g, id));
+    });
+    for (const id of wanted.slice(0, 2)) {
+      await ev((id) => window.farmGive(id, 5), id);
+      await ev(() => window.__game.scene.getScene("farm").open("shop"));
+      await until("shop");
+      await sleepMs(600);
+      got = await ev((id) => {
+        const f = window.__game.scene.getScene("farm");
+        const inv = f.state.inventory;
+        const s = window.__game.scene.getScene("shop");
+        let i = 0;
+        while (i < 36 && inv.slot(i)?.id !== id) i++;
+        if (i === 36) return;
+        const had = inv.count(id);
+        s.sellSlot(i, true);
+        return { id, had, left: inv.count(id) };
+      }, id);
+      await sleepMs(300);
+      const line = (await texts("shop")).find((t) =>
+        /village\s+hall/i.test(t.t),
+      );
+      if (got && line) {
+        got.line = line.t;
+        await shot("04-sell-warning");
+        break;
+      }
+      await closeAll();
+    }
+    report(
+      "4-10",
+      !!got?.line && got.left === got.had - 1,
+      JSON.stringify({ wanted, ...got }),
+    );
+    await closeAll();
   });
 
   // ---- 7: no jump after a talk.
@@ -561,7 +708,9 @@ try {
       const r = await hoe();
       await sleepMs(500);
       const box = await active("dialogue");
-      const msg = box ? await dialogueBody() : r.msg;
+      const msg = box
+        ? await dialogueBody()
+        : await ev(() => window.__game.scene.getScene("farm").message);
       if (mark === 10) await shot("14-energy-10");
       if (mark === 0) await shot("14-energy-0");
       got.push({ mark, e: r.e, shake: r.shake, msg, box });
@@ -573,6 +722,32 @@ try {
         g.e <= g.mark && g.shake && !!g.msg && g.box === (g.mark === 0),
         `energy ${g.e}, shake ${g.shake}, box ${g.box}, "${g.msg}"`,
       );
+    // Slow walking at 0: the same hold of the arrow key with energy and without.
+    const speed = async (e) => {
+      await ev(
+        (e) =>
+          (window.__game.scene.getScene("farm").state.day.energy.current = e),
+        e,
+      );
+      await stand(at.x, at.y, "right");
+      const x = () => ev(() => window.__game.scene.getScene("farm").pos.x);
+      const x0 = await x();
+      await p.keyboard.down("ArrowRight");
+      await sleepMs(900);
+      await p.keyboard.up("ArrowRight");
+      return (await x()) - x0;
+    };
+    const fast = await speed(50);
+    const slow = await speed(0);
+    report(
+      "14-slow",
+      slow < fast * 0.8,
+      `walked ${fast.toFixed(0)}px, at 0 ${slow.toFixed(0)}px`,
+    );
+    await ev(
+      () =>
+        (window.__game.scene.getScene("farm").state.day.energy.current = -1),
+    );
     let last = (await energy()).e;
     let end;
     for (let i = 0; i < 20; i++) {
@@ -691,47 +866,65 @@ try {
     );
     await p.mouse.move(5, 5);
 
-    // Walk through the patch: the grass moves by small steps and settles.
+    // Walk through the patch: each clump keeps its foot, its top leans, and all comes to rest as it was.
+    await state({});
+    const tiles = [
+      [1, 2],
+      [2, 2],
+      [3, 2],
+    ].map(([dx, dy]) => [(at.x + dx) * 16 + 8, (at.y + dy) * 16 + 8]);
     const look = () =>
-      ev(
-        ([x, y]) => {
-          const f = window.__game.scene.getScene("farm");
-          const near = f.children.list.filter(
-            (o) =>
-              /grass/.test(o.texture?.key ?? "") &&
-              o.visible &&
-              Math.abs(o.x - (x * 16 + 8)) < 9 &&
-              Math.abs(o.y - (y * 16 + 8)) < 14,
-          );
-          return near.map((o) => [
-            o.x,
-            o.y,
-            o.angle,
-            o.frame.name,
-            o.texture.key,
-          ]);
-        },
-        [at.x + 2, at.y + 2],
-      );
-    await stand(at.x - 0, at.y + 2, "right");
-    const seq = [await look()];
+      ev((tiles) => {
+        const f = window.__game.scene.getScene("farm");
+        return tiles.map(([cx, cy]) =>
+          f.children.list
+            .filter(
+              (o) =>
+                /^grass(-(spring|summer|fall|winter)-\w+)?$/.test(
+                  o.texture?.key ?? "",
+                ) &&
+                o.visible &&
+                Math.abs(o.x - cx) < 6 &&
+                o.y > cy &&
+                o.y <= cy + 9,
+            )
+            .map((o) => ({
+              x: o.x,
+              y: o.y,
+              crop: o.isCropped ? [o._crop.y, o._crop.height].join() : "",
+            })),
+        );
+      }, tiles);
+    await stand(at.x, at.y + 2, "right");
+    await sleepMs(1500);
+    const rest = await look();
+    const seq = [];
     await ev(([x, y]) => window.farmWalk(x, y), [at.x + 4, at.y + 2]);
     for (let i = 0; i < 40; i++) {
-      await sleepMs(50);
       seq.push(await look());
+      await sleepMs(40);
     }
-    const flat = seq.filter((s) => s.length).map((s) => s[0]);
-    let jump = 0;
-    let moved = false;
-    for (let i = 1; i < flat.length; i++) {
-      const [a, c] = [flat[i - 1], flat[i]];
-      jump = Math.max(jump, Math.abs(a[0] - c[0]), Math.abs(a[1] - c[1]));
-      if (a.join() !== c.join()) moved = true;
-    }
+    await sleepMs(2000);
+    const end = await look();
+    let lean = 0;
+    let lift = 0;
+    for (const s of seq)
+      s.forEach((objs, t) => {
+        const home = rest[t][0];
+        for (const o of objs) {
+          lean = Math.max(lean, Math.abs(o.x - home.x));
+          lift = Math.max(lift, Math.abs(o.y - home.y));
+        }
+      });
+    const same = JSON.stringify(end) === JSON.stringify(rest);
     report(
       "16-sway",
-      moved && jump <= 1,
-      `grass object changed ${moved}, largest move ${jump}px between samples (${flat.length} samples, ${flat[0]?.[4]})`,
+      rest.every((t) => t.length === 1) &&
+        lean > 0 &&
+        lean <= 3 &&
+        lift === 0 &&
+        same,
+      `clumps at rest ${rest.map((t) => t.length).join()}, largest lean ${lean}px, up or down ${lift}px, rest as before ${same}${same ? "" : ` ${JSON.stringify([rest, end])}`}`,
     );
   });
 
@@ -811,8 +1004,15 @@ try {
     }
     await shot("22-sign");
     const lines = String(text).split("\n").filter(Boolean);
+    const once = (l) => {
+      const places = l.replace(/^[^:]*: |\.$/g, "").split(", ");
+      return places.every(
+        (a, i) => !places.some((b, j) => i !== j && b.startsWith(a)),
+      );
+    };
     const ok =
       lines.length > 1 &&
+      lines.filter((l) => !l.startsWith("Village hall")).every(once) &&
       lines.every(
         (l) => (l.match(/\b(North|East|South|West)\b/g) ?? []).length <= 1,
       );
@@ -894,7 +1094,7 @@ try {
     await closeAll();
   });
 
-  // ---- 21: two people side by side.
+  // ---- 21: two people side by side, and one a step in front of the other.
   await run("21", async () => {
     await state({
       minutes: 600,
@@ -904,93 +1104,140 @@ try {
       weather: "sunny",
       meetAll: true,
     });
-    const pair = await ev(() => {
-      const f = window.__game.scene.getScene("farm");
-      const seen = f.villagers.filter((v) => !v.lying).slice(0, 2);
-      const t = { x: Math.floor(f.pos.x / 16), y: Math.floor(f.pos.y / 16) };
-      let spot;
-      for (let r = 2; r < 12 && !spot; r++)
-        for (let x = t.x - r; x <= t.x + r && !spot; x++)
-          for (let y = t.y - r; y <= t.y + r && !spot; y++)
-            if (
-              [0, 1].every((i) =>
-                [0, 1, 2].every((j) => !f.tileBlocked(x + i, y + j)),
-              )
-            )
-              spot = { x, y };
-      const fixed = seen.map((v, i) => ({
-        ...v,
-        x: spot.x + i,
-        y: spot.y,
-        fx: spot.x + i,
-        fy: spot.y,
-        walking: false,
-        ahead: undefined,
-      }));
-      Object.defineProperty(f, "villagers", {
-        configurable: true,
-        get: () => fixed,
-        set: () => {},
-      });
-      return { spot, ids: fixed.map((v) => v.id) };
-    });
     const nameOf = (id) => id[0].toUpperCase() + id.slice(1);
     const got = [];
-    for (let i = 0; i < 2; i++)
-      for (const part of ["body", "head"]) {
-        await closeAll();
-        await stand(pair.spot.x + i, pair.spot.y + 1, "up");
-        const box = await ev((id) => {
-          const f = window.__game.scene.getScene("farm");
-          const r = f.villagerSprites.get(id).box.getBounds();
-          return { x: r.centerX, bottom: r.bottom };
-        }, pair.ids[i]);
-        const c = await onScreen(
-          box.x,
-          box.bottom - (part === "body" ? 9 : 24),
-        );
-        await p.mouse.move(c.x, c.y);
-        await sleepMs(300);
-        const prompt = await ev(
-          () => window.__game.scene.getScene("farm").actionPrompt()?.words,
-        );
-        await p.mouse.click(c.x, c.y);
-        await sleepMs(1500);
-        const who = (await active("dialogue"))
-          ? (await texts("dialogue")).find((t) => PEOPLE.includes(t.t))?.t
-          : undefined;
-        if (!who)
-          console.log(
-            "click",
-            JSON.stringify({
-              c,
-              up: await ev(() =>
-                window.__game.scene.getScenes(true).map((s) => s.scene.key),
-              ),
-              msg: await ev(() => window.__game.scene.getScene("farm").message),
-              names:
-                (await active("dialogue")) &&
-                (await texts("dialogue")).map((t) => t.t.slice(0, 20)),
-            }),
+    const cases = [
+      ["side", [0, 0], [1, 0], 0, ["body", "head"], ["body", "head"]],
+      ["side", [0, 0], [1, 0], 1, ["body", "head"], ["body", "head"]],
+      // The back one's body is behind the front one's head, so only the back head is theirs to click.
+      ["front", [0, 0], [0, 1], 0, ["head"], ["body", "head"]],
+    ];
+    for (const [shape, a, c2, from, partsA, partsB] of cases)
+      for (const [who, parts] of [
+        [0, partsA],
+        [1, partsB],
+      ])
+        for (const part of parts) {
+          await closeAll();
+          // Their walk hands the pictures over (`busy`), and each is placed as the walker places one.
+          const set = await ev(
+            ([a, b]) => {
+              const f = window.__game.scene.getScene("farm");
+              // People who stay on this map a while: standing ones first.
+              const seen = f.villagers
+                .filter((v) => !v.lying && f.villagerSprites.has(v.id))
+                .sort((a, b) => !!a.ahead - !!b.ahead)
+                .slice(0, 2);
+              if (seen.length < 2)
+                throw new Error(`only ${seen.length} people on the map`);
+              const t = {
+                x: Math.floor(f.pos.x / 16),
+                y: Math.floor(f.pos.y / 16),
+              };
+              // Clear of the west edge, and the same spot for every case.
+              let spot = window.__spot21;
+              for (let r = 2; r < 14 && !spot; r++)
+                for (
+                  let x = Math.max(6, t.x - r);
+                  x <= t.x + r + 6 && !spot;
+                  x++
+                )
+                  for (let y = t.y - r; y <= t.y + r && !spot; y++)
+                    if (
+                      [0, 1].every((i) =>
+                        [0, 1, 2, 3].every((j) => !f.tileBlocked(x + i, y + j)),
+                      )
+                    )
+                      spot = { x, y };
+              window.__spot21 = spot;
+              const fixed = seen.map((v, i) => {
+                const [dx, dy] = [a, b][i];
+                const x = spot.x + dx;
+                const y = spot.y + dy;
+                return {
+                  ...v,
+                  x,
+                  y,
+                  fx: x,
+                  fy: y,
+                  walking: false,
+                  marching: false,
+                  lying: false,
+                  ahead: undefined,
+                };
+              });
+              for (const v of fixed) {
+                f.walkers.busy.add(v.id);
+                const s = f.villagerSprites.get(v.id);
+                const py = (v.y + 1) * 16 - 1;
+                // The walker's own depth rule (`sortDepth`).
+                s.box.setPosition((v.x + 0.5) * 16, py).setDepth(10 + py / 8);
+              }
+              Object.defineProperty(f, "villagers", {
+                configurable: true,
+                get: () => fixed,
+                set: () => {},
+              });
+              return { spot, ids: fixed.map((v) => v.id), fixed };
+            },
+            [a, c2],
           );
-        got.push({ want: pair.ids[i], part, who, prompt });
-      }
-    await closeAll();
-    await ev(() => {
-      const f = window.__game.scene.getScene("farm");
-      delete f.villagers;
-      f.villagers = [];
-    });
-    const wrong = got.filter((g) => !g.who || g.who.toLowerCase() !== g.want);
-    const named = got.filter(
-      (g) => g.prompt && !g.prompt.includes(nameOf(g.want)),
+          const tile = [a, c2][from];
+          const under = shape === "front" ? 2 : 1;
+          await stand(
+            set.spot.x + (shape === "front" ? 0 : tile[0]),
+            set.spot.y + under,
+            "up",
+          );
+          const id = set.ids[who];
+          const box = await ev((id) => {
+            const f = window.__game.scene.getScene("farm");
+            const r = f.villagerSprites.get(id).box.getBounds();
+            return { x: r.centerX, bottom: r.bottom };
+          }, id);
+          const c = await onScreen(
+            box.x,
+            box.bottom - (part === "body" ? 9 : 24),
+          );
+          await p.mouse.move(c.x, c.y);
+          await sleepMs(300);
+          const prompt = await ev(
+            () => window.__game.scene.getScene("farm").actionPrompt()?.words,
+          );
+          if (shape === "front" && who === 1 && part === "head")
+            await shot(
+              "21-front",
+              await around(box.x, box.bottom - 16, 200, 160),
+            );
+          await p.mouse.click(c.x, c.y);
+          await sleepMs(1500);
+          const talk = (await active("dialogue"))
+            ? (await texts("dialogue")).find((t) => PEOPLE.includes(t.t))?.t
+            : undefined;
+          got.push({ want: id, at: `${shape}${from} ${part}`, talk, prompt });
+          await closeAll();
+          await ev(() => {
+            const f = window.__game.scene.getScene("farm");
+            f.walkers.busy.clear();
+            // Hand the list back to the game, which fills it again next frame.
+            delete f.villagers;
+            f.villagers = [];
+          });
+          await sleepMs(300);
+        }
+    const wrong = got.filter(
+      (g) =>
+        g.talk?.toLowerCase() !== g.want ||
+        // The back one stands two tiles off: out of reach, so the Use prompt stays with the front one.
+        (g.prompt &&
+          g.at !== "front0 head" &&
+          !g.prompt.includes(nameOf(g.want))),
     );
+    const named = got.filter((g) => g.prompt?.includes(nameOf(g.want))).length;
     report(
       "21",
-      !wrong.length && !named.length,
-      got
-        .map((g) => `${g.want} ${g.part}: talk ${g.who}, prompt "${g.prompt}"`)
-        .join("; "),
+      !wrong.length && named > 0,
+      `${got.length} clicks, ${named} prompts name the person, wrong: ${JSON.stringify(wrong)}`,
     );
     await state({});
   });
@@ -998,28 +1245,22 @@ try {
   // ---- hats over tall hair.
   await run("hats", async () => {
     const out = [];
-    for (const [style, hat] of [
-      ["buns", "straw-boater"],
-      ["wild", "straw-boater"],
-      ["buns", "wool-beret"],
-      ["wild", "feathered-cap"],
-    ]) {
+    for (const style of ["buns", "wild"]) {
       await state({ map: "farm", entry: "door", minutes: 600 });
-      await ev(
-        ([style, hat]) => {
-          const f = window.__game.scene.getScene("farm");
-          f.state.look.hairStyle = style;
-          f.state.wardrobe.add(hat);
-          f.state.wardrobe.wear(hat);
-        },
-        [style, hat],
-      );
+      await ev((style) => {
+        const f = window.__game.scene.getScene("farm");
+        f.state.look.hairStyle = style;
+        f.state.wardrobe.add("straw-boater");
+        f.state.wardrobe.wear("straw-boater");
+      }, style);
       await state({});
-      await ev(() => window.farmFace("down"));
-      await sleepMs(600);
-      const pos = await ev(() => window.__game.scene.getScene("farm").pos);
-      const clip = await around(pos.x, pos.y - 12, 120, 140);
-      out.push((await p.screenshot({ clip })).toString("base64"));
+      for (const dir of ["down", "right", "up"]) {
+        await ev((dir) => window.farmFace(dir), dir);
+        await sleepMs(600);
+        const pos = await ev(() => window.__game.scene.getScene("farm").pos);
+        const clip = await around(pos.x, pos.y - 12, 120, 140);
+        out.push((await p.screenshot({ clip })).toString("base64"));
+      }
     }
     const sheet = await ev(async (pics) => {
       const c = document.createElement("canvas");
@@ -1042,7 +1283,7 @@ try {
     report(
       "hats",
       true,
-      "buns and wild under three hats, judged by eye (r5-hats)",
+      "buns and wild, down, right and up, judged by eye (r5-hats)",
     );
   });
 } catch (e) {

@@ -52,6 +52,8 @@ const X1 = 566; // right half: controls
 const ROW_H = 27;
 const TOP = 55;
 const CHIP_H = 27;
+const CHIP_PAD = 14;
+const CHOSEN_TINT = 0xffc94a;
 /** Where a row's label and controls stand; the Hints row is under the preview, not in the column. */
 interface Place {
   x: number;
@@ -176,7 +178,7 @@ export class CreatorScene extends Phaser.Scene {
         this.set(
           withBody(this.look, bodyOf(PEOPLES[i]!, isFemale(this.look.body))),
         ),
-      60,
+      0,
     );
     this.strip(
       "Body",
@@ -424,8 +426,12 @@ export class CreatorScene extends Phaser.Scene {
     at = COLUMN,
   ): void {
     const frame = this.rowFrame(y, label, at);
+    let next = at.controls;
     const cells = items.map((it, i) => {
-      const x = at.controls + i * (w + 4);
+      // A width of 0 sizes each button to its own word.
+      const cw = w || this.wordWidth(it.label!) + CHIP_PAD;
+      const x = next;
+      next += cw + 4;
       const choose = () => {
         this.focus = this.rows.indexOf(row);
         pick(i);
@@ -434,22 +440,24 @@ export class CreatorScene extends Phaser.Scene {
       const swatch = it.label
         ? undefined
         : this.add
-            .rectangle(x, y - 10, w, CHIP_H - 4, 0)
+            .rectangle(x, y - 10, cw, CHIP_H - 4, 0)
             .setOrigin(0, 0)
             .setStrokeStyle(2, COLOR.ink, 1)
             .setInteractive({ useHandCursor: true })
             .on("pointerdown", choose);
-      if (it.label) button(this, x, y - 12, w, CHIP_H, it.label, choose);
+      const face = it.label
+        ? button(this, x, y - 12, cw, CHIP_H, it.label, choose).face
+        : undefined;
       const ring = this.add
         .rectangle(
           x,
           it.label ? y - 12 : y - 10,
-          w,
+          cw,
           it.label ? CHIP_H : CHIP_H - 4,
         )
         .setOrigin(0, 0)
         .setStrokeStyle(3, COLOR.gold, 0);
-      return { swatch, ring, i };
+      return { swatch, ring, face, i };
     });
     const row: Row = {
       y,
@@ -468,11 +476,20 @@ export class CreatorScene extends Phaser.Scene {
             c.swatch.setFillStyle(
               Phaser.Display.Color.HexStringToColor(hex).color,
             );
+          // The chosen word button is gold all over: the thin ring alone was easy to miss.
+          c.face?.setTint(c.i === sel ? CHOSEN_TINT : 0xffffff);
           c.ring.setStrokeStyle(3, COLOR.gold, c.i === sel ? 1 : 0);
         }
       },
     };
     this.rows.push(row);
+  }
+
+  private wordWidth(word: string): number {
+    const t = this.add.text(0, 0, word, TEXT.body);
+    const w = Math.ceil(t.width);
+    t.destroy();
+    return w;
   }
 
   /** One hairstyle at a time, by name: a step back, the name and its number, a step on. */
