@@ -60,7 +60,15 @@ export function tileAtPointer(farm: FarmScene, p: ScreenSpot): Vec {
   const ts = farm.map.tileSize;
   const w = farm.cameras.main.getWorldPoint(p.x, p.y);
   const y = deckGroundY(farm.map, w.x, w.y);
-  return { x: Math.floor(w.x / ts), y: Math.floor(y / ts) };
+  return onStep(farm, { x: Math.floor(w.x / ts), y: Math.floor(y / ts) });
+}
+
+/** The step of a way out indoors is drawn a tile under it, in the wall: a click on it means the way out (player n24). */
+function onStep(farm: FarmScene, tile: Vec): Vec {
+  if (farm.openAir || farm.floorState || !farm.map.isBlocked(tile.x, tile.y))
+    return tile;
+  const dx = [0, -1, 1].find((d) => farm.map.exitAt(tile.x + d, tile.y - 1));
+  return dx === undefined ? tile : { x: tile.x + dx, y: tile.y - 1 };
 }
 
 /** Something a tap can act on: a thing that blocks the way, or a door. */

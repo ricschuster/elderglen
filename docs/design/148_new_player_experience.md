@@ -209,6 +209,7 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | N21, from day 29 by keys | 119 (18), 4 of 5, would play again | At the counter only "Talk to Odette": a click while the view still slid led the farmer in behind the counter, hidden | A click on a keeper or their name leads to the front of the counter and opens the shop; the can walks to a far bed that is wet already |
 | N22, brand new, first days by keys | 122 (10), 4 of 5, would play again, knew the next and the long goal | A click on a dandelion under a guide light led off to the village | No light lies on a wild good, and a click there picks it; "Water what you planted" waits for every bed |
 | N23, from day 29 by keys | 116 (14), 4 of 5, would play again, all five tasks done, **passed** (nothing above 2) | A click to walk with seeds in hand tries to sow; the mines stay pinned and their way keeps turning; whose birthday it is says nothing to a newcomer | Nothing yet |
+| N24, brand new, first days by keys | 121 (18), 4 of 5, would play again, knew the next and the long goal | A click on the step of the hall's way out did nothing: it is drawn a tile under the way out; a click on a light while already following them stopped the walk | The step means the way out; a click on a light goes on, anywhere else stops |
 
 - **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
 - **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.
