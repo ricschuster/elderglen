@@ -14,7 +14,7 @@ describe("what a full backpack can spare", () => {
       ["tool:axe", 1],
       ["parsnip", 3],
       ["salmon", 1],
-      ["parsnip-seeds", 5],
+      ["parsnip-seed", 5],
       ["wood", 40],
       ["copper-ore", 9],
     );

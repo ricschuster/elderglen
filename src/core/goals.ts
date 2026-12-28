@@ -21,6 +21,7 @@ import {
   type Prospect,
 } from "./goods";
 import { isNum, isObject } from "./guards";
+import { hallWants } from "./hallwants";
 import { deviceWords, shopHoursLines, type GuideControls } from "./guide";
 import { itemById } from "./items";
 import type { GameState } from "./save";
@@ -95,14 +96,20 @@ const crops = (g: GameState) =>
 const grownBefore = (g: GameState): boolean =>
   ALL_CROPS.some((c) => g.guide.has(c.id) || shippedOf(g, c.id) > 0);
 
+const carriesForHall = (g: GameState): boolean =>
+  g.inventory.save().some((s) => s !== null && hallWants(g, s.id));
+
 type Arg = string | number | undefined;
 
 /** The named tests the data may use. Each reads the state as it is now. */
 export const GOAL_TESTS: Record<string, (g: GameState, arg: Arg) => boolean> = {
   day: (g, n) => g.day.clock.day >= Number(n),
-  /** Time for bed: six in the evening, or a quarter of the energy left. */
+  /**
+   * Time for bed: six in the evening, or a quarter of the energy left. With something in hand for the hall not before
+   * nine: at six the way there turned round under a player who was nearly at its door (note 148, player n16).
+   */
   evening: (g) =>
-    g.day.clock.minutes >= 18 * 60 ||
+    g.day.clock.minutes >= (carriesForHall(g) ? 21 : 18) * 60 ||
     g.day.energy.current <= g.day.energy.max / 4,
   done: (g, id) => String(id) in g.goals.done,
   planted: (g) => crops(g).some((p) => p.plot.crop) || grownBefore(g),

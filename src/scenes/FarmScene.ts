@@ -2501,6 +2501,7 @@ export class FarmScene extends Phaser.Scene {
       // Down in the mine the hall can wait: which floor, and how to go on (note 148, player m2).
       const deep = this.floorWords();
       if (deep) [this.goalWords, this.goalItem] = [deep, undefined];
+      this.endTrail(goal?.id, !!sought);
     }
     const busy =
       this.leaving ||
@@ -2515,6 +2516,27 @@ export class FarmScene extends Phaser.Scene {
       delta,
       this.goalItem,
     );
+  }
+
+  /** Where the lights led at the last look, and on which map. */
+  private ledTo = { map: "", key: "", pin: false };
+
+  /**
+   * A walk along the lights ends with them: when they turn to another place the farmer stops. One who had walked home
+   * went on at once along the next goal's lights, off the farm and out of a row being sown (note 148, player n16).
+   */
+  private endTrail(goal: string | undefined, pin: boolean): void {
+    if (!this.leadField) return;
+    const known = [...this.ways.fields].find(([, f]) => f === this.leadField);
+    const was = this.ledTo;
+    this.ledTo = { map: this.mapId, key: known?.[0] ?? goal ?? "", pin };
+    if (!this.trailOn || was.map !== this.mapId || was.key === this.ledTo.key)
+      return;
+    cancelTap(this);
+    // A place picked on the map and come to needs no word.
+    if (was.pin) return;
+    this.message = "The lights lead somewhere new now. See the goal box.";
+    this.render();
   }
 
   /** From ten at night the way to bed stands in the box: at midnight it still sent a player up to the mines (player n14). */

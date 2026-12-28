@@ -121,6 +121,20 @@ describe("first days", () => {
     expect(recentGoals(g)).toHaveLength(2);
   });
 
+  it("does not call to bed at six with something in hand for the hall", () => {
+    const g = newGame();
+    g.farm.till(5, 5);
+    g.farm.plant(5, 5, "parsnip", "spring");
+    g.farm.water(5, 5);
+    tickGoals(g);
+    g.guide.visit("hall");
+    g.inventory.add("dandelion", 1);
+    g.day.clock.minutes = 20 * 60;
+    expect(currentGoal(g)?.id).not.toBe("sleep");
+    g.day.clock.minutes = 21 * 60;
+    expect(currentGoal(g)?.id).toBe("sleep");
+  });
+
   it("never opens more than a few at once, and hides the hall until it is seen", () => {
     const g = newGame();
     tickGoals(g);
