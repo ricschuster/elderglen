@@ -35,6 +35,7 @@ Read this first, then the shot's row and the rules in `docs/design/151_story_fil
 
 ## Working
 
+- Helper scripts and scratch files go in a scratch folder named after your shot, never loose in a shared one.
 - Touch only your shot's files. Others paint at the same time. No commits, no browsers, small single-process runs.
 - Review sheets go to `art-source/build/film/review/<shot>-*.png`: the picture at 2x, the hard parts at 5x, and a 320x180 crop
   beside the doorstep at 3x.
