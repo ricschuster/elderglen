@@ -1245,34 +1245,48 @@ try {
   // ---- hats over tall hair.
   await run("hats", async () => {
     const out = [];
+    await state({ map: "farm", entry: "door", minutes: 600 });
     for (const style of ["buns", "wild"]) {
-      await state({ map: "farm", entry: "door", minutes: 600 });
       await ev((style) => {
         const f = window.__game.scene.getScene("farm");
         f.state.look.hairStyle = style;
         f.state.wardrobe.add("straw-boater");
         f.state.wardrobe.wear("straw-boater");
       }, style);
-      await state({});
+      // Worn things are painted again when a screen closes.
+      await ev(() =>
+        window.__game.scene.getScene("farm").open("menu", { tab: "skills" }),
+      );
+      await sleepMs(800);
+      await closeAll();
       for (const dir of ["down", "right", "up"]) {
         await ev((dir) => window.farmFace(dir), dir);
         await sleepMs(600);
-        const pos = await ev(() => window.__game.scene.getScene("farm").pos);
-        const clip = await around(pos.x, pos.y - 12, 120, 140);
+        const at = await ev(() => {
+          const f = window.__game.scene.getScene("farm");
+          return {
+            pos: f.pos,
+            frame: f.player.frame.name,
+            facing: f.facing,
+            hat: f.state.wardrobe.worn,
+          };
+        });
+        console.log("hat", style, dir, at.facing, at.frame, at.hat);
+        const clip = await around(at.pos.x, at.pos.y - 14, 80, 100);
         out.push((await p.screenshot({ clip })).toString("base64"));
       }
     }
     const sheet = await ev(async (pics) => {
       const c = document.createElement("canvas");
-      c.width = pics.length * 360;
-      c.height = 420;
+      c.width = pics.length * 240;
+      c.height = 300;
       const x = c.getContext("2d");
       x.imageSmoothingEnabled = false;
       for (const [i, d] of pics.entries()) {
         const img = new Image();
         img.src = `data:image/png;base64,${d}`;
         await img.decode();
-        x.drawImage(img, i * 360, 0, 360, 420);
+        x.drawImage(img, i * 240, 0, 240, 300);
       }
       return c.toDataURL();
     }, out);
