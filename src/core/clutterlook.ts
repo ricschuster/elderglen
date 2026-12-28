@@ -13,6 +13,8 @@ export const BOULDER_LOOKS = ["a", "b"] as const;
 export const WEED_LOOKS = ["a", "b", "c", "d"] as const;
 /** Tall grass pictures (note 120 W2). */
 export const GRASS_LOOKS = ["a", "b", "c"] as const;
+/** How many ways each of them stands (note 150): 1 or 2 pixels to a side, up to 2 up, some mirrored. */
+export const GRASS_STANCES = 8;
 /** Twig pictures (note 119 step 11.8a), in place of the one painted placeholder. */
 export const TWIG_LOOKS = ["a", "b", "c", "d"] as const;
 
@@ -31,6 +33,7 @@ const SALT_PICK = 0x51c7;
 const SALT_X = 0x0ff5;
 const SALT_Y = 0x7e11;
 const SALT_MIX = 0x3a9d;
+const SALT_GRASS = 0x62b5;
 
 /** The furthest a picture moves across (either way) and up from its tile's bottom centre, in pixels. */
 export const OFFSET_ACROSS = 2;
@@ -68,9 +71,13 @@ export function weedLookKey(x: number, y: number, season: string): string {
   return `weed-${season}-${pick(WEED_LOOKS, x, y, 3)}`;
 }
 
-/** The sheet key of the tall grass on a tile (same pick as the weed, over three looks). */
+/**
+ * The sheet key of the tall grass on a tile: the drawing (same pick as the weed, over three
+ * looks) and its stance, which the sheet has baked in, so a patch does not read as a grid.
+ */
 export function grassLookKey(x: number, y: number, season: string): string {
-  return `grass-${season}-${pick(GRASS_LOOKS, x, y, 3)}`;
+  const stance = (variantHash(x, y, SALT_GRASS) % GRASS_STANCES) + 1;
+  return `grass-${season}-${pick(GRASS_LOOKS, x, y, 3)}${stance}`;
 }
 
 /**

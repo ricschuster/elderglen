@@ -407,10 +407,6 @@ CLUTTER = [
     ("weed-spring-b", "objects/weed-b.png"),
     ("weed-spring-c", "objects/weed-c.png"),
     ("weed-spring-d", "objects/weed-d.png"),
-    # Note 120 W2: tall grass pictures (tallgrass-seed.py), winter siblings by source().
-    ("grass-spring-a", "objects/tallgrass-a.png"),
-    ("grass-spring-b", "objects/tallgrass-b.png"),
-    ("grass-spring-c", "objects/tallgrass-c.png"),
     # Wood clutter (step 10.7): the stump a felled tree leaves (1 tile), and the large
     # stump and the hollow log, each one picture over its 2 by 2 block.
     ("stump-felled-spring", "objects/stump-felled.png"),
@@ -436,6 +432,29 @@ CLUTTER = [
     ("stump-felled-pine-spring", "objects/stump-felled-pine.png"),
     ("stump-felled-yew-spring", "objects/stump-felled-yew.png"),
 ]
+# Tall grass (note 120 W2, tallgrass-seed.py): each drawing in eight stances (note 150), so a patch
+# does not read as a grid: (pixels across, pixels up, mirrored). Keys `grass-<season>-<a..c><1..8>`.
+GRASS_STANCES = [(-2, 1, 0), (2, 1, 1), (-1, 0, 1), (1, 2, 0),
+                 (-1, 2, 0), (1, 0, 1), (-2, 0, 1), (2, 2, 0)]
+
+
+def tallgrass(pal):
+    """The tall grass sheet of one season: the stances are baked into the 20 by 20 cells."""
+    names, pics = [], []
+    for n in "abc":
+        idx = px.read_indexed(source(f"objects/tallgrass-{n}.png"))
+        h, w = idx.shape
+        for k, (dx, up, flip) in enumerate(GRASS_STANCES, 1):
+            cell = np.zeros((20, 20), np.uint8)
+            x, y = (20 - w) // 2 + dx, 20 - h - up
+            cell[y:y + h, x:x + w] = idx[:, ::-1] if flip else idx
+            names.append(f"grass-spring-{n}{k}")
+            pics.append(cell)
+    packed, _ = pack(pics, (20, 20))
+    write("objects", "tallgrass-spring", px.to_rgba(packed, pal), (20, 20), names,
+          {n: [10, 19] for n in names})
+
+
 # The north edge (step 11.2): the rock face pieces along the band, the ends by the
 # Forest gap, the foot above the side woods and the cave's mouth.
 CLIFF = [
@@ -1565,6 +1584,7 @@ def export(pal):
         h, w = px.read_indexed(source(src)).shape
         clutter.append((key, src, (w // 2, h - 1)))
     objects("objects", "objects-spring", clutter, pal)
+    tallgrass(pal)
     cliff = []
     for key, src in CLIFF:
         h, w = px.read_indexed(source(src)).shape
