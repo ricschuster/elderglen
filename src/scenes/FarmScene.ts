@@ -558,6 +558,7 @@ import {
   followLight,
   meantAcross,
   goUse,
+  lightTipByKeys,
   walkNear,
   walkUp,
   initTapInput,
@@ -1807,7 +1808,10 @@ export class FarmScene extends Phaser.Scene {
     let v = marching ? { x: 0, y: 0 } : walking ? tapVector(this, dt) : stick;
     if (this.sitting) v = this.sitStep(v);
     updateAttack(this, parts);
-    if (!walking && (v.x !== 0 || v.y !== 0)) cancelTap(this);
+    if (!walking && (v.x !== 0 || v.y !== 0)) {
+      cancelTap(this);
+      lightTipByKeys(this, dt);
+    }
     // A diagonal walk shows the side view (owner, 2026-12-04).
     this.facing = facingFrom(v, this.facing, "side");
     if (v.x !== 0 || v.y !== 0) this.keyAim();
@@ -2577,10 +2581,24 @@ export class FarmScene extends Phaser.Scene {
       );
   }
 
-  /** The lights as drawn: none on a wild good, where a click means to pick it (note 148, player n22). */
+  /**
+   * The lights as drawn: none where a click can mean work, a bed, a wild good or litter, nor where a plant below
+   * reaches up to (note 148, players n22 and n28: a click on a ripe parsnip led off to the village).
+   */
   shownLights(trail = this.trailTiles()): Vec[] {
     if (!this.openAir) return trail;
-    return trail.filter((t) => !this.state.forage.itemAt(t.x, t.y));
+    const { forage, weeds, twigs } = this.state;
+    const plot = (x: number, y: number) =>
+      this.map.hasSoil ? this.store.soil.plotAt(x, y) : undefined;
+    return trail.filter(
+      ({ x, y }) =>
+        !plot(x, y) &&
+        !plot(x, y + 1)?.crop &&
+        !forage.itemAt(x, y) &&
+        !forage.itemAt(x, y + 1) &&
+        !(this.map.hasSoil && (weeds.at(x, y) || twigs.at(x, y))) &&
+        !this.rocks()?.at(x, y),
+    );
   }
 
   /** The tiles of the way ahead, the one the lights lie on. */

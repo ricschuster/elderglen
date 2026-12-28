@@ -481,6 +481,21 @@ const tapWord = (farm: FarmScene): string =>
 export const lightTip = (farm: FarmScene): string =>
   `${tapWord(farm)} one of the lights on the ground to walk the whole way.`;
 
+/** Seconds walked by keys with nobody having said what a light is for. */
+let keyWalk = 0;
+const KEY_TIP_S = 8;
+/** By keys the lights were followed on foot for days before a click on one was found (note 148, player n28). */
+export function lightTipByKeys(farm: FarmScene, dt: number): void {
+  if (trailTold || keyWalk > KEY_TIP_S || farm.controls.profile === "touch")
+    return;
+  if (keyWalk + dt > KEY_TIP_S) {
+    if (farm.message || farm.shownLights().length === 0) return;
+    farm.message = lightTip(farm);
+    farm.render();
+  }
+  keyWalk += dt;
+}
+
 /** A finger or the mouse on one of the lights: the farmer sets off along them (`FarmScene.trailOn`). */
 export function followLight(farm: FarmScene, tile: Vec): boolean {
   if (!farm.shownLights().some((t) => sameTile(t, tile))) return false;
