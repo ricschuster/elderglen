@@ -12,9 +12,10 @@ SHOTS = [
      "A carter's daughter hung it on her doorsill. By morning, nine strangers were asleep in her kitchen.",
      "Morning light. Nine sleepers in a small kitchen. Aldith stands at the pot, spoon in hand."),
     ("lamps-west", 1, 0.8, 1.6,
-     "She fed them. Then she went west, a day's walk at a time. At every day's end, she built a house and hung a lamp. "
+     "She fed them. Then she set out across the land. At every day's end, she built a house and hung a lamp. "
      "Twelve houses.",
-     "The road from high up at dusk. Lamps come on one by one, east to west, right to left."),
+     "The land from high up at dusk. Lamps come on one by one, spread wide between Highsill in the east and the "
+     "valley in the west, on roads that branch and meet."),
     ("four-shares", 1, 0.8, 1.0,
      "Four peoples kept that road. Elves tended the wells. Dwarves lit the lamps. Humans carried the post. "
      "And the smallest folk, in the smallest house, fed whoever came.",

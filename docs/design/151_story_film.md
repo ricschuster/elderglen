@@ -19,6 +19,10 @@ copy on `docs/lore-talk`).
 - **The ending combines two pictures:** the gates of Highsill open, then the whole road is seen lit, twelve lamps from Highsill to
   the valley.
 
+- **After the rough cut:** the story and scenes are good. **The lamps are never in a row.** The valley is the west end and Highsill
+  the east end; the other ten are spread over the land between, on roads that branch and meet. Not one spoke for each lamp either.
+- **The narrator's voice** is the owner's to choose from eight samples.
+
 ## Rules
 
 - Surt is never shown or named. Only lamps going out.
@@ -29,7 +33,7 @@ copy on `docs/lore-talk`).
 
 ## State
 
-- 2026-12-28: rough cut made, 3 min 39 s, narrated, with music, effects and switchable subtitles. **Waits on the owner's look.**
+- 2026-12-28: rough cut made, 3 min 39 s, narrated, with music, effects and switchable subtitles. The owner likes the story and scenes.
   Make it again with `voice.py`, then `cut.py`, in `art-source/film/`.
 
 ## Steps
@@ -50,7 +54,7 @@ Printed from `art-source/film/shots.py`, which is the source for words and timin
 | --- | --- | --- | --- | --- |
 | 1 | 1 | `doorsill` | Night. A small house on a hill. A hand hangs a lamp on the doorsill, the only light in the land. | It began with a lamp. |
 | 2 | 1 | `kitchen` | Morning light. Nine sleepers in a small kitchen. Aldith stands at the pot, spoon in hand. | A carter's daughter hung it on her doorsill. By morning, nine strangers were asleep in her kitchen. |
-| 3 | 1 | `lamps-west` | The road from high up at dusk. Lamps come on one by one, east to west, right to left. | She fed them. Then she went west, a day's walk at a time. At every day's end, she built a house and hung a lamp. Twelve houses. |
+| 3 | 1 | `lamps-west` | The land from high up at dusk. Lamps come on one by one, spread wide between Highsill in the east and the valley in the west, on roads that branch and meet. | She fed them. Then she set out across the land. At every day's end, she built a house and hung a lamp. Twelve houses. |
 | 4 | 1 | `four-shares` | The long table in the hall, full. Elves, dwarves, humans and hatted Brimmers side by side. | Four peoples kept that road. Elves tended the wells. Dwarves lit the lamps. Humans carried the post. And the smallest folk, in the smallest house, fed whoever came. |
 | 5 | 1 | `extra-plate` | Close on the end of the table: one laid place, an empty seat, a candle. | They always laid one plate too many, for whoever was still on the road. |
 | 6 | 2 | `first-out` | The doorsill lamp of shot 1. The flame shrinks and is gone. A dwarf's hands hold it up to look. | Then the first lamp went out. The oil was full. The wick was sound. |

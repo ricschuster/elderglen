@@ -215,41 +215,59 @@ def room(c, wall=(92, 70, 54), floor=(74, 54, 42), line=250):
 
 # ---------------------------------------------------------------- the road from above
 
-# House 1, Highsill, is far in the east (right); house 12, the valley, is in the west (left).
-ROAD = [(596 - 49 * i, 196 + 46 * math.sin(i * 0.95 + 0.4) + i * 4) for i in range(12)]
+# House 1, Highsill, is in the far east (right); house 12, the valley, in the west (left). The other ten lie
+# spread over the land between them, on roads that branch and meet (owner, 2026-12-28): never in a row.
+ROAD = [(588, 200), (520, 262), (566, 330), (430, 322), (462, 212), (384, 166), (312, 208), (346, 270), (244, 324),
+        (206, 164), (156, 238), (48, 282)]
+WAYS = [(0, 1), (0, 4), (1, 2), (1, 3), (3, 7), (4, 5), (4, 7), (5, 6), (6, 7), (6, 9), (6, 10), (7, 8), (8, 10), (10, 11)]
+RIVER = [(128, 146), (112, 190), (88, 224), (104, 262), (92, 300), (116, 360)]
+
+
+def way(a, b):
+    """The winding road between houses a and b."""
+    (x0, y0), (x1, y1) = ROAD[a], ROAD[b]
+    far = math.hypot(x1 - x0, y1 - y0)
+    bend = (1 if (a + b) % 2 else -1) * far * 0.09
+    pts = []
+    for n in range(17):
+        k = n / 16
+        off = bend * math.sin(k * math.pi) + far * 0.035 * math.sin(k * 3 * math.pi)
+        pts.append((x0 + (x1 - x0) * k - (y1 - y0) / far * off, y0 + (y1 - y0) * k + (x1 - x0) / far * off))
+    return pts
 
 
 def road(c, burn, s, white=0.0, city=0.0):
     snowy = (150, 164, 188)
-    c.sky((16, 20, 44), (52, 54, 86), 170)
-    stars(c, low=110)
-    c.hill(128, 14, 60, 1.0, mix((38, 42, 66), snowy, white * 0.5))
-    c.hill(158, 10, 90, 2.4, mix((34, 46, 58), snowy, white * 0.6))
-    c.rect(0, 176, W, H, mix((32, 50, 48), snowy, white * 0.7))
+    c.sky((16, 20, 44), (52, 54, 86), 130)
+    stars(c, low=90)
+    c.hill(106, 14, 60, 1.0, mix((38, 42, 66), snowy, white * 0.5))
+    c.hill(128, 8, 90, 2.4, mix((34, 46, 58), snowy, white * 0.6))
+    c.rect(0, 142, W, H, mix((32, 50, 48), snowy, white * 0.7))
+    c.line(RIVER, mix((46, 66, 98), (170, 184, 210), white * 0.6), 7)
+    ways = [way(a, b) for a, b in WAYS]
+    busy = [q for pts in ways for q in pts[::2]] + RIVER
     r = random.Random(5)
-    for _ in range(70):
-        x, y = r.randrange(W), r.randrange(180, 350)
-        if min(math.hypot(x - a, y - b) for a, b in ROAD) > 24:
-            z = 6 + (y - 170) / 24
+    for _ in range(130):
+        x, y = r.randrange(W), r.randrange(150, 356)
+        if min(math.hypot(x - a, y - b) for a, b in busy) > 17:
+            z = 6 + (y - 140) / 24
             c.poly([(x - z * 0.5, y), (x, y - z * 1.6), (x + z * 0.5, y)], mix((24, 40, 40), snowy, white * 0.3))
-    pts = []
-    for (x0, y0), (x1, y1) in zip(ROAD, ROAD[1:]):
-        pts += [(x0 + (x1 - x0) * k / 6, y0 + (y1 - y0) * step(k / 6, 0, 1)) for k in range(6)]
-    pts.append(ROAD[-1])
-    c.line(pts, mix((92, 82, 74), (176, 186, 204), white), 5)
+    for pts in ways:
+        c.line(pts, mix((92, 82, 74), (176, 186, 204), white), 3)
     if city:
         x, y = ROAD[0]
         for dx, w, h in ((-30, 16, 26), (-12, 20, 44), (10, 18, 34), (26, 12, 22)):
             c.rect(x + dx, y - h - 10, w, h + 10, (78, 78, 98))
             if city > 0.5:
                 c.rect(x + dx + 5, y - h, 3, 4, (255, 204, 116))
-    for i, (x, y) in enumerate(ROAD):
-        k = burn[i]
-        house(c, x, y, 11, k, white=white)
-        c.rect(x + 15, y - 12, 2, 12, (50, 42, 40))
+    for i in sorted(range(12), key=lambda n: ROAD[n][1]):
+        (x, y), k = ROAD[i], burn[i]
+        z = 8 + (y - 160) / 32
+        house(c, x, y, z, k, white=white)
+        c.rect(x + z + 4, y - 12, 2, 12, (50, 42, 40))
         if k > 0:
-            c.rect(x + 14, y - 16, 4, 5, mix((60, 60, 70), (255, 226, 150), k))
-            c.glow(x + 16, y - 13, 46 + 2 * math.sin(s * 6 + i), k)
+            c.rect(x + z + 3, y - 16, 4, 5, mix((60, 60, 70), (255, 226, 150), k))
+            c.glow(x + z + 5, y - 13, 32 + z + 2 * math.sin(s * 6 + i), k)
 
 
 # ---------------------------------------------------------------- part 1
@@ -452,14 +470,18 @@ def forgotten(c, t, s):
     c.poly([(60, 30), (584, 38), (576, 330), (66, 322)], paper)
     gone, last = step(t, 0.25, 0.6), step(t, 0.55, 0.9)
     ink, soft = mix((92, 62, 44), paper, gone), mix((92, 62, 44), paper, last)
-    pts = [(x * 0.74 + 86, y * 0.62 + 40) for x, y in ROAD]
-    c.line(pts, ink, 3)
-    for i, (x, y) in enumerate(pts):
+
+    def on_map(pts):
+        return [(x * 0.78 + 72, y * 0.92 - 28) for x, y in pts]
+
+    for a, b in WAYS:
+        c.line(on_map(way(a, b)), ink, 2)
+    for i, (x, y) in enumerate(on_map(ROAD)):
         shade = soft if i == 11 else ink
         c.poly([(x - 6, y), (x - 6, y - 7), (x, y - 13), (x + 6, y - 7), (x + 6, y)], shade)
-    for x, y in ((180, 90), (210, 82), (240, 92), (420, 90), (450, 78), (484, 90)):
+    for x, y in ((286, 78), (314, 68), (342, 80), (452, 84), (480, 72), (508, 86)):
         c.line([(x - 14, y + 16), (x, y - 8), (x + 14, y + 16)], mix((92, 62, 44), paper, last * 0.7), 2)
-    c.line([(150, 316), (170, 270), (140, 220), (166, 176)], soft, 4)
+    c.line(on_map(RIVER), soft, 4)
 
 
 # ---------------------------------------------------------------- part 3
