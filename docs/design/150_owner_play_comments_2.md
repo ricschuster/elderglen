@@ -62,6 +62,7 @@ away, the lighter nights. Not tried yet: holding a key to work a row, the mine's
 - **4, 19, 20:** the hall page shows each good as an icon in a slot, and the backpack as the backpack grid. A click on a good
   the bundle wants hands it in. A finished bundle gets a short celebration in the middle of the page.
 - **5, 6:** "Hints" covers the goal box and the lights on the ground. The journal's Goals page and the villagers' visits stay.
+  So do the first control tips ("Walk with W A S D"): each goes once it is learned.
 - **7:** the farm stands still under the talk box, but the clock that moves people between two ticks ran on. Its start moves
   on by the length of the pause. Whoever is talked to also stands a moment longer.
 - **9:** no name tags over villagers. The prompt ("Talk to Tilda") names the person in front. Other players keep theirs.
@@ -110,17 +111,16 @@ The rules every rewritten line follows. They go before the older voice rules (no
 | 1 | Built. `art-source/title/title-river.py` |
 | 2, 3 | Built. 29 hairstyles, female and male bodies apart. Hats hide tall hair. Left: looks sent to other players |
 | 4, 10, 11, 19, 20 | Built (`ShopScene`, `HallScene`, `backpack-grid`, `hall-party`) and tested in the game (bundles and ending playtests) |
-| 5, 6 | Built. Setting `hints`, off by default |
-| 7, 9, 21, 22, 23 | Built and unit tested, not yet looked at in the game |
-| 8 | Rewritten everywhere: talk, letters, heart events, story scenes, spouses, festivals, lore, songs, goals, code lines; US spelling. Not yet read in the game |
+| 5, 6 | Built and checked in the game. Setting `hints`, off by default |
+| 7, 9, 21, 22, 23 | Built and checked in the game (`scripts/playtest/round5.mjs`). 21: the prompt now also names the person pointed at |
+| 8 | Rewritten everywhere: talk, letters, heart events, story scenes, spouses, festivals, lore, songs, goals, code lines; US spelling. Five talks opened in the game: text fits |
 | 12 | Built (`swingpose`, `toolswing`): effects land at the impact, tested on real digging, watering, chopping and stone |
 | 13 | Built and unit tested: steps follow the tile (`src/core/surface.ts`; snow uses the sand recording), fertilizer, sitting, getting off the horse, placing a building and the ledge chest have sounds. Not yet heard by the owner |
-| 14 | Built: bar shakes, words at 20, 10 and 0, a box at 0. Not yet looked at in the game |
+| 14 | Built and seen in the game: bar shakes, words below 20 and 10, a box at 0, pass-out at -15 |
 | 16 | Built: starter in the store for 100g, name tips, tall grass redrawn, the spiky weed is now a broad-leaved dock, icon |
 | 17 | Built and tested: Steel pickaxe, 10 stone |
-| 18 | Measured (`scripts/playtest/perf.mjs`): baking ahead and a full redraw every 10 minutes drop frames. Baking slices are shorter; the redraw is being made to touch only what changed |
+| 18 | Built and measured (`scripts/playtest/perf.mjs`, 40 s walks): dropped frames in Hearthwell 15 to 3, on the farm to 3. Neighbor maps are painted in workers (`paint-away.ts`), a clock tick redraws only what changed. Left: one 44 ms frame just after the farm loads, most likely the music being decoded |
 | 24 | Done: the Skills page says what earns farming XP |
-| 25 | Left: check in the game that no gilded letter remains (dialogue, heart events, letters) |
+| 25 | Checked in the game: plain first letters in dialogue, heart events and letters |
 
-Then: full checks, playtests, a look at every item in the game, the handoff and priorities, and one pull request for the
-round. The owner does not want to be asked about it (2026-12-28).
+The pull request for the round goes up once the full checks pass. The owner does not want to be asked about it (2026-12-28).
