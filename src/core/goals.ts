@@ -401,6 +401,8 @@ interface HallPlan {
   warning?: string;
   /** The good it is about, whose picture stands beside the words. */
   item?: string;
+  /** The shop to go to for it. */
+  shop?: string;
   /** True when it is done in the hall itself. */
   atHall?: true;
 }
@@ -443,8 +445,8 @@ function planOf(
   const yearEnd = today + 4 * DAYS_PER_SEASON - 1;
   const first = now[0];
   if (first) {
-    const { until, todo, place } = first.prospect;
-    const sown = todo.startsWith("plant");
+    const { until, todo, place, shop } = first.prospect;
+    const sown = first.prospect.sow === true;
     const left = until === undefined ? Infinity : until - today;
     const later = missing.filter(
       (m) =>
@@ -462,6 +464,7 @@ function planOf(
     return {
       todo: `${todo}${by}`,
       where: place,
+      ...(shop ? { shop } : {}),
       item: first.slot.id,
       score: pressing ? 900 - left : 500 + 60 * share + Math.max(0, 40 - left),
       ...(pressing
@@ -571,6 +574,7 @@ export function hallGoals(g: GameState): GoalView[] {
       const missing = missingGoods(g, b);
       const plan = planOf(g, b, missing);
       const words = `${bundleWord(b)}: ${plan.todo}`;
+      const shop = SHOPS.find((x) => x.id === plan.shop);
       return {
         id: `hall:${b.id}`,
         title: words,
@@ -583,6 +587,7 @@ export function hallGoals(g: GameState): GoalView[] {
           : {}),
         how: [
           ...(plan.atHall ? [HALL_WAY, shelfOf(b)] : []),
+          ...(shop ? [`${shopHoursLines(shop).join(". ")}.`] : []),
           ...hallHow(
             g,
             b,
@@ -592,6 +597,7 @@ export function hallGoals(g: GameState): GoalView[] {
           ),
         ],
         where: plan.where,
+        ...(plan.shop ? { shop: plan.shop } : {}),
         ...(plan.atHall ? { spot: HALL_SPOT } : {}),
         bundle: b.id,
         score: plan.score,

@@ -321,9 +321,18 @@ export class Menu {
   }
 
   setRows(rows: Row[]): void {
+    // A list turned by hand, with the arrows or a finger, stays where it is: a sale put the other list back to its
+    // start, and the next tap bought the wrong seeds (note 148, player n7).
+    const seen =
+      this.cursor >= this.first && this.cursor < this.first + this.visible;
     this.rows = rows;
     this.cursor = Math.min(this.cursor, Math.max(rows.length - 1, 0));
-    this.follow();
+    if (seen) this.follow();
+    this.first = Phaser.Math.Clamp(
+      this.first,
+      0,
+      Math.max(0, rows.length - this.visible),
+    );
     this.draw();
   }
 

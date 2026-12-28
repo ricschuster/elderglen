@@ -1893,7 +1893,7 @@ export class FarmScene extends Phaser.Scene {
     if (this.outdoorWorld) {
       drawGlints(
         this.glints,
-        this.state.forage.each(),
+        [...this.state.forage.each(), ...this.ripeNear()],
         this.cameras.main.worldView,
         ts,
         this.time.now,
@@ -2408,6 +2408,18 @@ export class FarmScene extends Phaser.Scene {
       this.speakLine("", text);
       this.lastLine = text;
     }
+  }
+
+  /** The ripe crops in the picture: they glint as wild goods do (note 148, player n7 could not tell which were ripe). */
+  private ripeNear(): Vec[] {
+    const { soil } = this.store;
+    const ts = this.map.tileSize;
+    const v = this.cameras.main.worldView;
+    const out: Vec[] = [];
+    for (const { x, y } of soil.each())
+      if (v.contains(x * ts + 8, y * ts + 8) && soil.isRipe(x, y))
+        out.push({ x, y });
+    return out;
   }
 
   /** Free slots in the backpack at the last look. */

@@ -18,7 +18,7 @@ window.WIKI_INDEX = [
     kw: "Larder",
   },
   {
-    name: "Autumn Foraging",
+    name: "Fall Foraging",
     cat: "Bundle",
     path: "bundles/autumn-foraging.html",
     kw: "Foragers' Shelf",

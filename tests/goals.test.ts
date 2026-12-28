@@ -1,3 +1,4 @@
+import { fillBundle } from "./hall-helpers";
 import { describe, expect, it } from "vitest";
 import { BUNDLES, HALL_ROOMS, type BundleItem } from "../src/core/bundles";
 import { enterArea } from "../src/core/areas";
@@ -283,5 +284,34 @@ describe("goals away from the farm (note 148, player 29)", () => {
     enterArea(g, "delta");
     expect(g.away?.mapId).toBe("delta");
     expect(told()).toEqual(home);
+  });
+});
+
+describe("a crop the hall wants (note 148, player n7)", () => {
+  const crops = (g: ReturnType<typeof newGame>) =>
+    hallGoals(g).find((x) => x.bundle === "spring-crops")!;
+
+  it("sends to the store while there is no seed, and to the farm with one", () => {
+    const g = newGame();
+    g.day.clock.day = 2;
+    fillBundle(
+      g.hall,
+      g.inventory,
+      g,
+      g.hall.bundles.find((b) => b.id === "spring-foraging")!,
+    );
+    // Its reward is seed: the hall's thanks are not in the pack here.
+    g.inventory.remove("parsnip-seed", g.inventory.count("parsnip-seed"));
+    g.guide.visit("hall");
+    tickGoals(g);
+    const { line, shop } = crops(g);
+    expect(line).toMatch(/^Spring Crops: buy .+ seeds?( by the .+)?$/);
+    expect(shop).toBe("store");
+    for (const id of ["parsnip", "cauliflower", "potato", "green-bean"])
+      g.inventory.add(`${id}-seed`, 9);
+    const sown = crops(g);
+    expect(sown.line).toMatch(/^Spring Crops: plant /);
+    expect(sown.shop).toBeUndefined();
+    expect(sown.where).toBe("farm");
   });
 });

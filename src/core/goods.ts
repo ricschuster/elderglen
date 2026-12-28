@@ -464,6 +464,10 @@ export interface Prospect {
   from?: number;
   /** A wild good that lies out today, at `place`. */
   outToday?: true;
+  /** A crop to put in the ground, so `until` is its last day for that. */
+  sow?: true;
+  /** The shop to go to for it first. */
+  shop?: string;
 }
 
 const seasonStart = (day: number): number =>
@@ -521,19 +525,30 @@ function cropProspect(g: GameState, c: CropDef, n: number): Prospect {
     };
   const open =
     rowOpen(seedId(c.id), day) || g.inventory.count(seedId(c.id)) > 0;
-  const todo = `plant ${what}`;
-  if (open && greenhouseRepaired(g))
-    return { state: "now", todo, place: "farm" };
+  // No seed yet: the way is to the store. "Plant a cauliflower" led home from its door (note 148, player n7).
+  const seed = seedId(c.id);
+  const bare = g.inventory.count(seed) + growing < n;
+  const todo = bare
+    ? `buy ${itemById(seed)!.name.toLowerCase()}`
+    : `plant ${what}`;
+  const go = {
+    todo,
+    sow: true as const,
+    ...(bare
+      ? { place: "hearthwell", shop: "store" }
+      : { place: "farm" }),
+  };
+  if (open && greenhouseRepaired(g)) return { state: "now", ...go };
   const { from, until } = inSeason(day, c.seasons);
   if (open && from === undefined) {
-    if (until === undefined) return { state: "now", todo, place: "farm" };
+    if (until === undefined) return { state: "now", ...go };
     const last = until - c.growDays;
-    if (day <= last) return { state: "now", todo, place: "farm", until: last };
+    if (day <= last) return { state: "now", ...go, until: last };
   }
   // Out of time or out of the shop: its next season, and the first one the shop has it in.
   let at = nextStart(day, c.seasons);
   while (!rowOpen(seedId(c.id), at)) at = nextStart(at, c.seasons);
-  return { state: "wait", todo, place: "farm", from: at };
+  return { state: "wait", todo: `plant ${what}`, place: "farm", from: at };
 }
 
 const hasRod = (g: GameState): boolean =>

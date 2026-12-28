@@ -192,6 +192,8 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | N4, brand new, first days by keys | 135 (15), 4 of 5, would play again, never lost, knew the goals | Holding a key along a ripe row picked one plant | Action held, or Use held with the hoe, can or seeds, picks the ripe row walked along |
 | N5, brand new, first days by touch | 129 (13), 4 of 5, would play again, rarely lost, knew the goals | Five days without one wild thing to pick, with the hall asking for four; painted flowers did nothing when tapped | Three wild goods lie by the gate each morning of the first ten days, until the spring shelf is full; a painted flower says that it grows for looks |
 | N6, brand new, first days by keys | 130 (15), 4 of 5, would play again, never lost, knew the goals | The gift goal sent them for a wild flower and only painted ones were near | As N5; the gift goal waits for the first harvest |
+| N7, brand new, first days by touch | 131 (7), 4 of 5, would play again, never lost, knew the goals | The buy list went back to its start after a sale, so a tap bought the wrong seeds; "plant a cauliflower" led home while there was no seed for it | A list stays on the page it was turned to; the goal says to buy the seed and leads to the store first; ripe crops glint as wild goods do |
+| N8, brand new, first days by keys | 4 of 5, would play again, spring shelf full on day 2, knew the goals | "Backpack is full" at the first harvest, without a word before | A word when one place is left; the last few stacks can be sent home |
 
 - **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
 - **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.
