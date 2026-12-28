@@ -109,22 +109,18 @@ The rules every rewritten line follows. They go before the older voice rules (no
 | --- | --- |
 | 1 | Built. `art-source/title/title-river.py` |
 | 2, 3 | Built. 29 hairstyles, female and male bodies apart. Left: hats over tall hair, looks sent to other players |
-| 4, 10, 11, 19, 20 | Being built (`ShopScene`, `HallScene`, `backpack-grid`, `hall-party`) |
+| 4, 10, 11, 19, 20 | Built (`ShopScene`, `HallScene`, `backpack-grid`, `hall-party`), being tested in the game |
 | 5, 6 | Built. Setting `hints`, off by default |
 | 7, 9, 21, 22, 23 | Built and unit tested, not yet looked at in the game |
-| 8 | Done: villager talk, letters, orders, Hollow Eve, children, pet arrival, heart events of aldreth to cordelia. Left: the list below |
-| 12 | Being built (`swingpose`, `toolswing`) |
+| 8 | Rewritten everywhere: talk, letters, heart events, story scenes, spouses, festivals, lore, songs, goals, code lines; US spelling. Not yet read in the game |
+| 12 | Built (`swingpose`, `toolswing`): effects land at the impact, tested on real digging, watering, chopping and stone |
 | 13 | Built and unit tested: steps follow the tile (`src/core/surface.ts`; snow uses the sand recording), fertilizer, sitting, getting off the horse, placing a building and the ledge chest have sounds. Not yet heard by the owner |
 | 14 | Built: bar shakes, words at 20, 10 and 0, a box at 0. Not yet looked at in the game |
 | 16 | Built: starter in the store for 100g, name tips for grass and weeds. Left: grass art that differs clearly, an icon for `grass-starter` |
 | 17 | Built and tested: Steel pickaxe, 10 stone |
 | 18 | Left: measure in Hearthwell, day 2 afternoon, then fix. First suspects: `bakeAhead.step`, `syncVillagers` |
-| 24 | Checked. Left: a line on the Skills page |
+| 24 | Done: the Skills page says what earns farming XP |
 | 25 | Left: check in the game that no gilded letter remains (dialogue, heart events, letters) |
 
-Text left for comment 8, in packages of about six people or 12,000 words: heart events cuthbert to hattie (being done),
-hester to podge, rosmarin to toby, walter and wren; the story scenes; then spouse voices, lore pages, songs, glass, festivals,
-road news, trail, shrine, spouse, goals, guide texts, and lines spoken from `src/core`.
-
-Then: full checks, playtests, a look at every item in the game, the handoff and priorities. No pull request before the owner
-says so.
+Then: full checks, playtests, a look at every item in the game, the handoff and priorities, and one pull request for the
+round. The owner does not want to be asked about it (2026-12-28).
