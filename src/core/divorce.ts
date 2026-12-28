@@ -48,7 +48,8 @@ export const weddingGuests = (
 export function divorceProblem(
   g: Pick<GameState, "marriage" | "money">,
 ): string {
-  if (!g.marriage.married) return "There is nothing to file. You are not wed.";
+  if (!g.marriage.married)
+    return "There is nothing to file. You are not married.";
   if (g.marriage.divorcing) return "The divorce is already filed.";
   if (g.money < DIVORCE_FEE)
     return `The fee is ${DIVORCE_FEE}g. You need ${DIVORCE_FEE - g.money}g more.`;

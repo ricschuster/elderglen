@@ -7,7 +7,7 @@ import { tileScreenRect } from "../core/tipanchor";
 import { isWeapon } from "../core/combat";
 import { heldAt } from "../core/toolbar";
 import { PLAYER } from "./farm-consts";
-import { tapActs, tileAtPointer } from "./farm-tap";
+import { personPointed, tapActs, tileAtPointer } from "./farm-tap";
 import { loadDeviceSettings } from "./storage";
 import type { FarmScene } from "./FarmScene";
 
@@ -106,6 +106,7 @@ export function initReading(farm: FarmScene): (now: number) => void {
   return (now: number): void => {
     if (farm.leaving || farm.scene.isPaused()) return hide();
     const touch = farm.controls.profile === "touch";
+    farm.wantedId = personPointed(farm);
     const offer = farm.actionPrompt();
     const tipAt = (t: Spot) =>
       worldTip(farm.state, farm.map, farm.mapId, t.x, t.y);

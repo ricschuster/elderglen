@@ -51,7 +51,7 @@ function paintedRows(
     const c = document.createElement("canvas");
     c.width = frame.cutWidth;
     c.height = frame.cutHeight;
-    const ctx = c.getContext("2d");
+    const ctx = c.getContext("2d", { willReadFrequently: true });
     if (ctx) {
       ctx.drawImage(src, -frame.cutX, -frame.cutY);
       const px = ctx.getImageData(0, 0, c.width, c.height).data;
@@ -207,10 +207,10 @@ export class TouchMotion {
     this.entries.set(key, { image, kind, opts, bands: [], layout: [] });
   }
 
-  /** Forget the sprites that were destroyed (a redraw or a new map). */
-  prune(): void {
+  /** Forget the sprites that were destroyed or are `gone` (a redraw or a new map). */
+  prune(gone?: ReadonlySet<unknown>): void {
     for (const [key, e] of this.entries)
-      if (!e.image.active) {
+      if (!e.image.active || gone?.has(e.image)) {
         this.rest(e);
         this.entries.delete(key);
       }

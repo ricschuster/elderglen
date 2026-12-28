@@ -222,7 +222,7 @@ function lateSowing(
   if (days <= growingNights(def, day, soil.indoors)) return undefined;
   if (lateSaid.get(g) === day) return undefined;
   lateSaid.set(g, day);
-  return `Sown too late: ${def.name.toLowerCase()} will not ripen before ${endingSeason(def, day)}.`;
+  return `Planted too late: ${def.name.toLowerCase()} will not ripen before ${endingSeason(def, day)}.`;
 }
 
 /** Mix a fertilizer from the backpack into tilled soil. Free, like planting. */

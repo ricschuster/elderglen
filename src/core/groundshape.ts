@@ -10,7 +10,7 @@
  */
 
 import { cellsKey, copyBytes, mapMemo } from "./mapcache";
-import { atOnce, type Work } from "./work";
+import { atOnce, drop, type Work } from "./work";
 import { boxBlurWork, distanceWork } from "./pondshape";
 
 /** What a map cell is to the outline. */
@@ -134,7 +134,11 @@ function* computeGroundShape(
         for (let y = ty * ts; y < (ty + 1) * ts; y++)
           field.fill(1, y * w + tx * ts, y * w + (tx + 1) * ts);
   }
-  field = yield* boxBlurWork(yield* boxBlurWork(field, w, h, BLUR), w, h, BLUR);
+  for (let i = 0; i < 2; i++) {
+    const last = field;
+    field = yield* boxBlurWork(last, w, h, BLUR);
+    drop(last);
+  }
   const inside = new Uint8Array(w * h);
   for (let ty = 0; ty < height; ty++) {
     yield;
@@ -155,6 +159,7 @@ function* computeGroundShape(
         }
     }
   }
+  drop(field);
   const depth = yield* distanceWork(inside, w, h, 1, EDGE_DEPTH);
   return { w, h, band, inside, depth };
 }

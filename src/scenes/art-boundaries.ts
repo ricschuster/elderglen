@@ -2,7 +2,7 @@ import { hasGlimpseArt } from "../core/artseason";
 import { BOUNDARY_ART, boundaryKey, farmBoundaries } from "../core/boundaries";
 import { houseOf } from "../core/cottage";
 import { addPerchPicture } from "./ambient";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import { tileDepth } from "./depth";
 import { TILE, type MapArtEnv } from "./mapart";
 

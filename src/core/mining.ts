@@ -96,6 +96,10 @@ export function drops(
   };
 }
 
+/** The pickaxe grade that breaks a boulder: Steel, and the stone it gives. Both as Stardew. */
+export const BOULDER_TIER = 2;
+export const BOULDER_STONE = 10;
+
 const fail = (reason: string): Outcome => ({ ok: false, reason });
 
 /**
@@ -105,6 +109,8 @@ const fail = (reason: string): Outcome => ({ ok: false, reason });
  * reveal the ladder. The drop lies on the ground
  * where the rock stood and walking over it pulls it in (note 22, settled
  * 2026-11-20): a full pack never stops a swing and nothing is lost.
+ *
+ * A `boulder` on the farm wants the Steel pickaxe, as in Stardew, and gives more stone (note 150).
  */
 export function mine(
   g: GameState,
@@ -112,6 +118,7 @@ export function mine(
   y: number,
   floor: number | undefined,
   random: () => number = rngOf(g),
+  boulder = false,
 ): Outcome {
   if (g.day.over) return fail("exhausted");
   const day = g.day.clock.day;
@@ -119,17 +126,21 @@ export function mine(
     floor === undefined ? g.rocks : g.mines.visit(floor, day).rocks;
   const rock = rocks.at(x, y);
   if (!rock) return fail("nothing to mine");
+  if (boulder && g.toolTiers.pickaxe < BOULDER_TIER)
+    return fail("needs a better pickaxe");
   const breaks = rock.hits + 1 >= swingsToBreak(rock.kind, g.toolTiers.pickaxe);
-  const dug = breaks
-    ? drops(
-        rock.kind,
-        g.skills.level("mining"),
-        g.skills.has("prospector"),
-        random,
-        floor,
-        coalFactor(g.skills),
-      )
-    : undefined;
+  const dug = !breaks
+    ? undefined
+    : boulder
+      ? { id: STONE, count: BOULDER_STONE }
+      : drops(
+          rock.kind,
+          g.skills.level("mining"),
+          g.skills.has("prospector"),
+          random,
+          floor,
+          coalFactor(g.skills),
+        );
   // A node on a dangerous floor gives one more ore (note 22).
   const dangerous =
     floor !== undefined && g.mines.today(floor, day)?.dangerous === true;

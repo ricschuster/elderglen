@@ -2,9 +2,10 @@
  * The farmer's tool use poses (note 146 G2): one table of hand spots, tool angles and times, and
  * the pure function that picks the pose. Free of Phaser; `src/scenes/toolswing.ts` draws it.
  *
- * The rule acts on the press. A sweep, a pour and a cast show at once; a chop first shows the tool
- * up and on its way down for `CHOP_MS.wind`, too short to feel late, so one press reads as a blow and
- * not a poke. After a short rest the tool goes back up only while Use is held.
+ * The rule acts on the press. A sweep, a pour and a cast show at once. The hoe, axe and pickaxe share
+ * one overhead swing (note 150): the tool waits up over the head, comes over in one quick frame and
+ * lands on the ground ahead at `CHOP_MS.over`; the scene holds the sound and the changed ground back
+ * until then. After a short hold the tool goes back up only while Use is held.
  *
  * Spots are in the 16 by 36 body cell: x from its left edge, y from the shirt's top row, so every
  * body fits. Angles are degrees on screen, clockwise, 0 pointing right. The left side is the right
@@ -22,8 +23,19 @@ export interface SwingPose {
   hand: readonly [number, number];
   /** Where the tool points. */
   angle: number;
-  /** The upper body sinks one pixel (the hit). */
-  dip: boolean;
+  /** The upper body sinks this many pixels (the hit). */
+  dip: number;
+  /** The head leans this far forward of the feet, the chest half as far; below 0 is back. */
+  lean: number;
+  /** The head sinks this much more than the chest. */
+  nod: number;
+  /** Both hands hold the tool; `elbows` are where the arms bend (the near or left one first). */
+  two: boolean;
+  elbows: readonly (readonly [number, number])[];
+  /** The tool's drawn length, under 1 when it points towards or away from the viewer. */
+  length: number;
+  /** The hand's y counts from a grown human's shirt, so the tool meets the ground on every body. */
+  planted: boolean;
   /** Drawn mirrored (the left side). */
   flip: boolean;
   /** The tool is behind the body (facing away). */
@@ -32,29 +44,88 @@ export interface SwingPose {
 
 type Key = readonly [x: number, y: number, angle: number];
 
-/** Hoe, axe and pickaxe. `rest` follows the strike; `mid` and `up` lead to the next one. */
-export const CHOP: Record<Side, Record<"hit" | "rest" | "mid" | "up", Key>> = {
+type ChopPhase = "up" | "over" | "hit" | "rest";
+type ChopKey = Partial<Omit<SwingPose, "flip" | "hand" | "angle">> & {
+  at: Key;
+};
+
+/** Hoe, axe and pickaxe, one swing for all three. `over` also leads back up to the next blow. */
+export const CHOP: Record<Side, Record<ChopPhase, ChopKey>> = {
   right: {
-    hit: [13, 4, 30],
-    rest: [13, 5, 30],
-    mid: [14, -1, -45],
-    up: [13, -6, -105],
+    up: { at: [5, -11, -150], lean: -1 },
+    over: { at: [15, -5, -50], lean: 1 },
+    hit: { at: [13, 6, 45], lean: 2, dip: 2, planted: true },
+    rest: { at: [13, 6, 45], lean: 1, dip: 1, planted: true },
   },
   down: {
-    hit: [5, 5, 90],
-    rest: [5, 6, 90],
-    mid: [2, -1, -105],
-    up: [1, -7, -90],
+    up: {
+      at: [7, -11, -90],
+      elbows: [
+        [-1, -5],
+        [15, -5],
+      ],
+    },
+    over: {
+      at: [7, -7, -90],
+      length: 0.6,
+      dip: 1,
+      elbows: [
+        [-1, -2],
+        [15, -2],
+      ],
+    },
+    hit: { at: [7, 8, 90], dip: 2, nod: 1, planted: true },
+    rest: { at: [7, 8, 90], dip: 1, planted: true },
   },
   up: {
-    hit: [14, 2, -35],
-    rest: [14, 3, -35],
-    mid: [14, -3, -65],
-    up: [14, -7, -90],
+    up: {
+      at: [7, -11, -90],
+      behind: false,
+      elbows: [
+        [-1, -5],
+        [15, -5],
+      ],
+    },
+    over: {
+      at: [7, -8, -90],
+      length: 0.7,
+      elbows: [
+        [0, -3],
+        [14, -3],
+      ],
+    },
+    hit: {
+      at: [8, 0, -70],
+      length: 0.8,
+      dip: 2,
+      nod: 1,
+      elbows: [
+        [0, 3],
+        [14, 3],
+      ],
+    },
+    rest: {
+      at: [8, 0, -70],
+      length: 0.8,
+      dip: 1,
+      elbows: [
+        [0, 3],
+        [14, 3],
+      ],
+    },
   },
 };
-/** End of each chop phase in ms. Raise and hit show even while walking. */
-export const CHOP_MS = { up: 35, wind: 70, hit: 200, rest: 320, mid: 380 };
+/**
+ * End of each chop phase in ms; the blow lands when `over` ends. `lift` ends the way back
+ * over while Use is held. Everything up to the hit shows even while walking.
+ */
+export const CHOP_MS = {
+  up: 80,
+  over: 110,
+  hit: 215,
+  rest: 320,
+  lift: 355,
+};
 
 /** A pour or cast still shows this long when the farmer walks off. */
 const WALK_MS = 120;
@@ -93,7 +164,13 @@ export const SWEEP_HAND = { x: 7.5, y: 3, r: 6 };
 const pose = (k: Key, facing: BodyDir, dip = false): SwingPose => ({
   hand: [k[0], k[1]],
   angle: k[2],
-  dip,
+  dip: dip ? 1 : 0,
+  lean: 0,
+  nod: 0,
+  two: false,
+  elbows: [],
+  length: 1,
+  planted: false,
   flip: facing === "left",
   behind: facing === "up",
 });
@@ -124,13 +201,16 @@ export function swingPose(
 ): SwingPose | undefined {
   const side = sideOf(facing);
   if (kind === "chop") {
-    const k = CHOP[side];
-    if (ms < CHOP_MS.wind) return pose(ms < CHOP_MS.up ? k.up : k.mid, facing);
-    if (ms < CHOP_MS.hit) return pose(k.hit, facing, true);
+    const show = (phase: ChopPhase): SwingPose => {
+      const { at, ...rest } = CHOP[side][phase];
+      return { ...pose(at, facing), two: true, ...rest };
+    };
+    if (ms < CHOP_MS.over) return show(ms < CHOP_MS.up ? "up" : "over");
+    if (ms < CHOP_MS.hit) return show("hit");
     if (moving) return undefined;
-    if (ms < CHOP_MS.rest) return pose(k.rest, facing);
+    if (ms < CHOP_MS.rest) return show("rest");
     if (!again) return undefined;
-    return pose(ms < CHOP_MS.mid ? k.mid : k.up, facing);
+    return show(ms < CHOP_MS.lift ? "over" : "up");
   }
   if (kind === "pour") {
     const k = POUR[side];

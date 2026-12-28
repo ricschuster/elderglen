@@ -594,6 +594,7 @@ export class Hud {
   /** The goal line (note 148): the current goal's words, and whether this is a moment to show them. */
   showGoal(words: string, shown: boolean, delta: number, item?: string): void {
     this.goal.tick(words, shown && !this.covered, delta, item);
+    this.panel.tick(this.scene.time.now);
   }
 
   /** Whether the goal's box lies, or would lie, over this spot of the screen. */

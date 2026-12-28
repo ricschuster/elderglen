@@ -124,7 +124,7 @@ export class KeeperScene extends Phaser.Scene {
       });
     if (rowOpen(ANIMAL_CATALOGUE, g.day.clock.day))
       rows.push({
-        label: "Animal Catalogue",
+        label: "Animal Catalog",
         detail: `${ANIMAL_CATALOGUE_PRICE}g, bought once (${g.inventory.count(ANIMAL_CATALOGUE)} carried)`,
         dim: catalogueProblem(g) !== undefined,
         buttons: [{ text: "Buy", run: () => this.buyCatalogue() }],
@@ -156,7 +156,7 @@ export class KeeperScene extends Phaser.Scene {
   private buyCatalogue(): void {
     this.buy(
       { what: "catalogue" },
-      "He hands you the catalogue. It is in your pack.",
+      "He hands you the catalog. It is in your pack.",
     );
   }
 

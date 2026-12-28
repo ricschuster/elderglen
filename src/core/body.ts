@@ -121,6 +121,29 @@ const rgb = (hex: string): [number, number, number] => {
 };
 
 /**
+ * Take off the hair a hat would cover or let through (note 150): every hair pixel from the top of
+ * the cell down to the hat's brim, its lowest row at full width. Hair below the brim stays. Both
+ * are RGBA pixel data of one cell, `width` pixels wide.
+ */
+export function hairUnderHat(
+  hair: Uint8ClampedArray,
+  hat: Uint8ClampedArray,
+  width: number,
+): void {
+  let brim = -1;
+  let widest = 1;
+  for (let y = 0; y * width * 4 < hat.length; y++) {
+    let n = 0;
+    for (let x = 0; x < width; x++) if (hat[(y * width + x) * 4 + 3]) n++;
+    if (n >= widest) {
+      widest = n;
+      brim = y;
+    }
+  }
+  hair.fill(0, 0, (brim + 1) * width * 4);
+}
+
+/**
  * Swap each `from` colour for the same step of `to`, in RGBA pixel data.
  * Other pixels (eye whites, pupils) and alpha are left as drawn.
  */

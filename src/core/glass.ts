@@ -53,7 +53,7 @@ export function airingFor(day: number): Airing | undefined {
   const entry = GLASS_RECIPES[week % GLASS_RECIPES.length]!;
   const dish = dishById(entry.dish);
   if (!dish) return undefined;
-  return { dish, teller: shownNameOf(entry.villager) ?? "A neighbour", repeat };
+  return { dish, teller: shownNameOf(entry.villager) ?? "A neighbor", repeat };
 }
 
 /** True when reading the glass today would teach something new. */

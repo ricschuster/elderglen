@@ -90,7 +90,11 @@ function fadedKey(scene: Phaser.Scene, key: string): string {
     return key;
   const canvas = scene.textures.createCanvas(out, src.width, src.height);
   if (!canvas) return key;
-  const ctx = canvas.getContext();
+  // Read from a canvas kept in memory: one on the graphics card holds the frame up (note 150).
+  const copy = document.createElement("canvas");
+  copy.width = src.width;
+  copy.height = src.height;
+  const ctx = copy.getContext("2d", { willReadFrequently: true })!;
   ctx.drawImage(src, 0, 0);
   const data = ctx.getImageData(0, 0, src.width, src.height);
   const px = data.data;
@@ -101,7 +105,7 @@ function fadedKey(scene: Phaser.Scene, key: string): string {
     px[i + 1] = g;
     px[i + 2] = b;
   }
-  ctx.putImageData(data, 0, 0);
+  canvas.getContext().putImageData(data, 0, 0);
   canvas.refresh();
   return out;
 }

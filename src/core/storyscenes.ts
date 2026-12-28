@@ -313,7 +313,7 @@ export const DOORSTOP = {
   x: 26,
   y: 32,
   name: "Doorstop",
-  text: "A wedge of grey stone. It holds the door.",
+  text: "A wedge of gray stone. It holds the door.",
 } as const;
 
 export const doorstopThere = (g: GameState): boolean =>

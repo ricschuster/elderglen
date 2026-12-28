@@ -225,14 +225,14 @@
   },
   {
     "id": "harbour-hand",
-    "name": "Harbour Hand",
+    "name": "Harbor Hand",
     "goal": "Catch 24 different fish",
     "kind": "fishKinds",
     "threshold": 24,
     "secret": false,
     "hat": {
       "id": "harbour-cap",
-      "name": "Harbour Cap",
+      "name": "Harbor Cap",
       "color": "#2f5f8a",
       "price": 2000
     }

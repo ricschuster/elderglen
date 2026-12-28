@@ -92,7 +92,7 @@ export function queueFeastLetter(g: GameState, day: number): boolean {
     id,
     sender: shownNameOf(data.host) ?? "The steward",
     title: "The Midwinter Feast",
-    body: `One has drawn the names for the Midwinter Feast, from a hat, twice, because of the draught. Yours is ${who}. On Winter 25, kindly hold your gift and speak to ${who} at the table. Tell nobody. Somebody has drawn you, too, and one has told them the same.`,
+    body: `I drew the names for the Midwinter Feast from a hat. I did it twice, because of the wind. Yours is ${who}. On Winter 25, hold your gift and talk to ${who} at the table. Keep it a secret. Somebody has drawn you, too, and I told them the same.`,
     trigger: { kind: "first-achievement" },
   };
   return g.mail.queue(id, day, letter);

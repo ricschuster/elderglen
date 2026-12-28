@@ -15,8 +15,15 @@ describe("signposts", () => {
     const farm = maps.get("farm")!;
     const post = farm.scenery.find((m) => m.art === "signpost")!;
     const text = signpostText(farm, post.x, post.y)!;
-    expect(text).toBe("North: Forest.  East: Hearthwell.  South: River delta.");
+    expect(text).toBe("North: Forest.\nEast: Hearthwell.\nSouth: River delta.");
     expect(signpostText(farm, post.x + 3, post.y)).toBeUndefined();
+  });
+});
+
+describe("signposts with two roads to one place", () => {
+  it("name the place once", () => {
+    const village = maps.get("hearthwell")!;
+    expect(signpostText(village, 27, 66)).toContain("North: Mountain.\n");
   });
 });
 

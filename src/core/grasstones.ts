@@ -13,7 +13,7 @@ import {
   decor as DECOR,
   zones as ZONES,
 } from "../../art-source/terrain/dualgrid-rules.json";
-import { atOnce, type Work } from "./work";
+import { atOnce, drop, type Work } from "./work";
 import { stringSalt, variantHash } from "./dualgrid";
 import { cellsKey, copyBytes, hashBytes, mapMemo } from "./mapcache";
 
@@ -279,6 +279,7 @@ function* computeGrassZones(
       else if (n[i]! < under[x & 3]! && mix[i]) out[i] = ZONE_SHADE;
     }
   }
+  drop(n, mix);
   return out;
 }
 
@@ -314,6 +315,7 @@ export function* mixMaskWork(
     if ((i & 0xfffff) === 0) yield;
     out[i] = p[i]! < q! ? 1 : 0;
   }
+  drop(p);
   return out;
 }
 

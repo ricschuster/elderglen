@@ -270,7 +270,7 @@ world flag once (ADR 0020 leaves how guests see it to M4).
 | `tale-diggers` | Talk to Korvi, 3 hearts, floor 81 reached | `forge` | Player |
 | `tale-bowl` | Talk to Old Greencoat after 19:00, 3 hearts | `forest`, camp (80,40) | Player |
 | `carve-*` (14) | Action on the stone | As in the texts note | Player: read (optional) |
-| `hall-doorstop` | Prop beside the door from day 1. Action: "A wedge of grey stone. It holds the door." | `hall` (26,32) | Gone after `hall-scene-last-seat` |
+| `hall-doorstop` | Prop beside the door from day 1. Action: "A wedge of gray stone. It holds the door." | `hall` (26,32) | Gone after `hall-scene-last-seat` |
 | `hall-scene-*` (6) | Next hall visit after the room's day, 9:00 to 20:00. The Last Seat: at once after its last hand-in | `hall` | World: played |
 | `bridge-scene` | Next sunny day after the last Last Seat hand-in, on entering the village | `hearthwell`, hold on (108,62) | World: played. Player: which reply |
 | `letter-to-the-elves` | Handed over in `bridge-scene` | `hearthwell` | Player: kept item, one each |

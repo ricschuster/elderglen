@@ -2,7 +2,12 @@ import { POT_ITEM } from "../core/pots";
 import { toolOfId } from "../core/toolitems";
 import { isBomb } from "../core/bombs";
 import { BOOTS, comboParts, ringById, tailoredParts } from "../core/equipment";
-import { LIFE_ELIXIR, MINERS_TREAT, OIL_OF_GARLIC } from "../core/items";
+import {
+  GRASS_STARTER,
+  LIFE_ELIXIR,
+  MINERS_TREAT,
+  OIL_OF_GARLIC,
+} from "../core/items";
 import { isFarmDecor } from "../core/farmdecor";
 import { isLight } from "../core/lights";
 import { LIGHTNING_ROD } from "../core/lightning";
@@ -600,7 +605,8 @@ export function iconKey(itemId: string): string | undefined {
     base === "fiber"
   )
     return `icon-${base}`;
-  if (base.endsWith("-seed") || base === "pine-cone") return `icon-${base}`;
+  if (base.endsWith("-seed") || base === "pine-cone" || base === GRASS_STARTER)
+    return `icon-${base}`;
   if (ALL_CROPS.some((c) => c.id === base)) return `icon-${base}`;
   if (FORAGE.some((f) => f.id === base)) return forageKey(base);
   if (FISH_IDS.has(base)) return fishKey(base);
@@ -640,9 +646,17 @@ export function paintLook(
   scene: Phaser.Scene,
   playerKey: string,
   look: PlayerLook,
+  hatted = false,
 ): void {
   const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
-  paintPlayerBody(scene, playerKey, body, personLookOf(look));
+  paintPlayerBody(
+    scene,
+    playerKey,
+    body,
+    personLookOf(look),
+    look.hairStyle,
+    hatted,
+  );
 }
 
 /** Paint the player of a running game, worn clothes included. Cheap when nothing changed. */
@@ -650,7 +664,12 @@ export function paintPlayer(
   scene: Phaser.Scene,
   state: { look: PlayerLook; wardrobe: Wardrobe },
 ): void {
-  paintLook(scene, PLAYER_KEY, dressedLook(state.look, state.wardrobe));
+  paintLook(
+    scene,
+    PLAYER_KEY,
+    dressedLook(state.look, state.wardrobe),
+    state.wardrobe.worn !== undefined,
+  );
 }
 
 /**

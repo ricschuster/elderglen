@@ -191,8 +191,11 @@ export interface Settings {
   worldZoom: number;
   /** UI size in percent, 75 to 150 (note 64). */
   uiSize: number;
-  /** Whether the next goal shows under the clock panel (note 148). */
-  goalLine: boolean;
+  /**
+   * Whether the next goal shows under the clock and lights lead the way to it (note 148). Off until asked for
+   * (note 150); the older `goalLine` of a saved record is not read, as nobody chose it.
+   */
+  hints: boolean;
   /** Whether the line naming what Action does shows by the thing (note 148). */
   prompts: boolean;
   /** Fishing assist: 0 off, 1 bigger bar and calmer fish, 2 skip the fight (note 21). */
@@ -219,7 +222,7 @@ export function defaultSettings(coarsePointer = false): Settings {
     bindings: defaultBindings(),
     worldZoom: DEFAULT_PERCENT,
     uiSize: DEFAULT_PERCENT,
-    goalLine: true,
+    hints: false,
     prompts: true,
     fishingAssist: 0,
     combatAssist: false,
@@ -297,7 +300,7 @@ export function deserializeSettings(
       ZOOM_MAX,
     ),
     uiSize: clampPercent(raw.uiSize ?? base.uiSize, UI_MIN, UI_MAX),
-    goalLine: typeof raw.goalLine === "boolean" ? raw.goalLine : base.goalLine,
+    hints: typeof raw.hints === "boolean" ? raw.hints : base.hints,
     prompts: typeof raw.prompts === "boolean" ? raw.prompts : base.prompts,
     fishingAssist:
       raw.fishingAssist === 1 || raw.fishingAssist === 2

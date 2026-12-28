@@ -27,6 +27,44 @@ export const PET_COATS = petCoats as unknown as Record<
 /** The four fixed boot colours (note 121 look parts). */
 export const BOOT_COLOURS = ["#4a3a2a", "#2e2a28", "#7a4a2a", "#5a5a66"];
 
+/** The hairstyles the player may wear (note 150), in the order the new game screen steps through. */
+export const HAIR_STYLES: readonly { id: string; name: string }[] = [
+  { id: "short", name: "Short" },
+  { id: "crop", name: "Cropped" },
+  { id: "side-part", name: "Side parting" },
+  { id: "undercut", name: "Undercut" },
+  { id: "quiff", name: "Quiff" },
+  { id: "messy", name: "Messy" },
+  { id: "tufts", name: "Tufts" },
+  { id: "mohawk", name: "Mohawk" },
+  { id: "bowl", name: "Bowl cut" },
+  { id: "shaggy", name: "Shaggy" },
+  { id: "curls-short", name: "Short curls" },
+  { id: "curls-mop", name: "Mop of curls" },
+  { id: "wild", name: "Wild" },
+  { id: "bob", name: "Bob" },
+  { id: "bob-fringe", name: "Bob with fringe" },
+  { id: "swept", name: "Swept out" },
+  { id: "shoulder", name: "Shoulder length" },
+  { id: "long", name: "Long" },
+  { id: "long-wavy", name: "Long waves" },
+  { id: "low-tail", name: "Low ponytail" },
+  { id: "ponytail", name: "High ponytail" },
+  { id: "pigtails", name: "Pigtails" },
+  { id: "braid", name: "One braid" },
+  { id: "braids-two", name: "Two braids" },
+  { id: "crown-braid", name: "Crown braid" },
+  { id: "bun", name: "Bun" },
+  { id: "buns", name: "Two buns" },
+  { id: "bald-ring", name: "Balding" },
+  { id: "bald", name: "Bald" },
+];
+
+/** The style a new farmer starts with, until the player picks one. */
+export function startingHair(body: DrawnBodyId): string {
+  return isFemale(body) ? "shoulder" : "short";
+}
+
 export interface PlayerLook {
   name: string;
   farmName: string;
@@ -34,6 +72,8 @@ export interface PlayerLook {
   body: BodyId;
   skin: string;
   hair: string;
+  /** An id from `HAIR_STYLES`. */
+  hairStyle: string;
   eyes: string;
   shirt: string;
   pants: string;
@@ -51,6 +91,7 @@ export const DEFAULT_LOOK: PlayerLook = {
   body: DEFAULT_BODY,
   skin: "#f0c8a0",
   hair: "#6a4426",
+  hairStyle: "short",
   eyes: "#3a5a8a",
   shirt: "#3f6fb8",
   pants: "#5a4a3a",
@@ -123,6 +164,7 @@ export function parseLook(raw: unknown): PlayerLook {
     body,
     skin: tones.includes(skin) ? skin : (tones[0] ?? d.skin),
     hair: hexOr(r.hair, d.hair),
+    hairStyle: HAIR_STYLES.find((s) => s.id === r.hairStyle)?.id ?? d.hairStyle,
     eyes: hexOr(r.eyes, d.eyes),
     shirt: hexOr(r.shirt, d.shirt),
     pants: hexOr(r.pants, d.pants),
@@ -198,6 +240,7 @@ export function randomLook(look: PlayerLook, rand: () => number): PlayerLook {
     body,
     skin: pick(skinTonesFor(body)),
     hair: colour(0.2, 0.85, 0.2, 0.9),
+    hairStyle: pick(HAIR_STYLES).id,
     eyes: colour(0.3, 0.8, 0.35, 0.8),
     shirt: colour(0.35, 0.8, 0.4, 0.9),
     pants: colour(0.2, 0.6, 0.25, 0.7),

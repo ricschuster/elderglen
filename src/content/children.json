@@ -6,7 +6,7 @@
     "gapDays": 7,
     "arrivalDays": 3
   },
-  "arrival": "There is somebody new in the nursery. {child} has come to stay, and is looking at the ceiling as if it were very good.",
+  "arrival": "There's somebody new in the nursery! {child} has come to stay, and is staring at the ceiling like it's amazing.",
   "names": ["Teasel", "Pip"],
   "heartCap": 10,
   "stages": [
@@ -46,38 +46,38 @@
   },
   "lines": {
     "baby": [
-      "{name} takes hold of your finger and will not give it back.",
+      "{name} grabs your finger and won't let go.",
       "{name} looks at you for a long time, and then sneezes.",
-      "{name} has kicked one sock off. It is always the same sock.",
-      "{name} says something long and serious. None of it is words.",
-      "{name} is asleep, with both fists up, like somebody who has won.",
-      "{name} laughs at your knees. You had not done anything yet."
+      "{name} has kicked off one sock. It's always the same sock!",
+      "{name} makes a long, serious speech. None of it is real words.",
+      "{name} is asleep with both fists up, like a winner.",
+      "{name} laughs at your knees. You didn't even do anything!"
     ],
     "toddler": [
       "{name} gives you a wooden spoon. Then {name} wants it back.",
-      "{name} is hiding behind the bed. You can see all of {name} but the face.",
-      "{name} says \"No!\" You had not asked anything.",
-      "{name} says a word that might be your name. It might also be \"cheese\".",
-      "{name} has put a turnip to bed, and it must not be woken.",
-      "{name} walks to you with no hands held, sits down hard, and is very proud.",
-      "{name} has your other boot on. It comes up to the middle.",
-      "{name} shows you a stone. It is a good stone. You may look, but not hold."
+      "{name} is hiding behind the bed. You can see everything but {name}'s face.",
+      "{name} shouts \"No!\" You didn't even ask anything.",
+      "{name} says a word that might be your name. Or it might be \"cheese.\"",
+      "{name} has put a turnip to bed. Don't wake it!",
+      "{name} walks to you all alone, plops down, and looks very proud.",
+      "{name} is wearing your other boot. It comes up to {name}'s tummy.",
+      "{name} shows you a really good rock. You can look, but you can't hold it."
     ],
     "child": [
-      "I drew the farm. That's you. That's the house. You're bigger, because you were nearer.",
-      "I counted all the worms. There were lots, and then one more.",
-      "Why do people keep their hats on? I asked everybody, and they all said something different.",
-      "I'm not in bed because I'm not tired. I'm only lying on the floor.",
-      "When I'm big I'm going to have a farm. It'll be this one. You can stay.",
+      "I drew the farm! You're bigger than the house, because you were closer.",
+      "I counted all the worms. There were lots, and then one more!",
+      "Why do people wear hats? Everybody gave me a different answer.",
+      "I'm not tired, so I'm not in bed. I'm just lying on the floor.",
+      "When I grow up I'm going to have a farm. This one! You can stay.",
       "I planted a button. Don't dig there.",
-      "I know a secret, and I'm not to tell you it's cake.",
+      "I have a secret. I'm not allowed to tell you it's cake.",
       "Can I carry something? Something heavy. Not that heavy.",
-      "I made you a soup. It's mostly outside.",
-      "I saw a snail go all the way along the wall. It took so long I had to have lunch.",
-      "I can whistle! Listen. It's in there, it just isn't coming out.",
-      "You smell of outside. I like it."
+      "I made you a mud soup. Most of it is still outside.",
+      "I watched a snail go along the whole wall. It took so long I had to eat lunch.",
+      "I can whistle! Listen. It's in there, it just won't come out.",
+      "You smell like outside. I like it."
     ]
   },
-  "already": "{name} is very busy, and will see you tomorrow.",
-  "divorce": "Your children stay with you on the farm. {name} will come and see them on Sundays, if it is dry."
+  "already": "{name} is very busy now. Come back tomorrow!",
+  "divorce": "Your children stay with you on the farm. {name} will visit them on Sundays when it isn't raining."
 }

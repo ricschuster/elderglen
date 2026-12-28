@@ -1,6 +1,7 @@
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
 import { DAY_START } from "../core/clock";
+import { TIRED_WARNINGS } from "../core/energyrules";
 import { dateOf } from "../core/calendar";
 import {
   barFraction,
@@ -56,6 +57,9 @@ const TIME_TEXT = { ...fontPx(3), color: INK.ink };
 const DATE_TEXT = { ...fontPx(2), color: INK.ink };
 const MONEY_TEXT = { ...fontPx(2), color: INK.danger };
 const BAR_W = 36;
+/** How long the energy bar shakes after a swing, and how fast its E blinks, while energy is low. */
+const SHAKE_MS = 400;
+const BLINK_MS = 450;
 const BAR_H = 132;
 const BAR_GAP = 6;
 /** The bar's well in art pixels: its walls, its top, and the letter's plate under its floor. */
@@ -113,6 +117,9 @@ export class HudPanel {
   private hover: "energy" | "health" | PanelIcon | undefined;
   private pinnedTip = false;
   private state: GameState | undefined;
+  /** Low energy shakes the bar until this scene time, and starts again with each swing (note 150). */
+  private shakeUntil = 0;
+  private lastEnergy = Infinity;
 
   constructor(
     scene: Phaser.Scene,
@@ -308,6 +315,9 @@ export class HudPanel {
 
     const top = this.barTop();
     this.bar(this.energyBar, energy.current, energy.max, top, true);
+    if (energy.current < this.lastEnergy && energy.current <= TIRED_WARNINGS[0])
+      this.shakeUntil = this.energyTag.scene.time.now + SHAKE_MS;
+    this.lastEnergy = energy.current;
     this.bar(this.healthBar, health.current, health.max, top, showHealth);
 
     this.state = g;
@@ -388,6 +398,23 @@ export class HudPanel {
     for (const [px, py] of cells)
       g.fillRect(dx + px * PX, dy + py * PX, PX, PX);
   }
+
+  /** Each frame: a tired farmer's bar shakes with every swing, and its E blinks red until they eat or sleep (note 150). */
+  tick(now: number): void {
+    const low = this.lastEnergy <= TIRED_WARNINGS[0];
+    const lit = low && Math.floor(now / BLINK_MS) % 2 === 0;
+    this.energyTag.setColor(lit ? INK.danger : INK.ink);
+    const step = now < this.shakeUntil ? Math.floor(now / 50) % 4 : 0;
+    const dx = [0, -PX, 0, PX][step]!;
+    if (dx === this.shake) return;
+    this.shake = dx;
+    const x = this.energyX() + dx;
+    this.energyBar.frame.x = x;
+    this.energyBar.fill.x = x + WELL_X * PX;
+    this.energyTag.x = x + BAR_W / 2;
+  }
+
+  private shake = 0;
 
   /** The fill is whole art pixels tall, from the well's floor up; low energy swaps the fill. */
   private bar(

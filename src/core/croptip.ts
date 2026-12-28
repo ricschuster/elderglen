@@ -94,6 +94,29 @@ function bushTip(bush: { age: number; leaves: number }): ItemTip {
 
 const nameOf = (id: string) => itemById(id)?.name ?? id;
 
+/** What lies about on the farm and what clears it, so weeds and grass can be told apart (note 150). */
+function groundTip(
+  g: GameState,
+  map: FarmMap,
+  x: number,
+  y: number,
+): ItemTip | undefined {
+  const tip = (name: string, text: string) => ({ name, kind: "Farm", text });
+  if (g.weeds.at(x, y))
+    return tip("Weeds", "Cut them with any tool. They often give fiber.");
+  if (g.twigs.at(x, y)) return tip("Twig", "Chop it with the axe for wood.");
+  if (g.rocks.at(x, y))
+    return map.isBoulder(x, y)
+      ? tip("Boulder", "Only a Steel pickaxe can break it.")
+      : tip("Stone", "Break it with the pickaxe.");
+  if (g.grass.at(x, y))
+    return tip(
+      "Grass",
+      "Grows and spreads by itself. Cut it with the scythe: with a silo it becomes hay for animals.",
+    );
+  return undefined;
+}
+
 /**
  * The tip for what stands on a tile: a chest, a crop (in soil or a pot), a fruit
  * tree or tea bush, a machine, a cask or a tapped tree. Undefined for anything else.
@@ -150,5 +173,5 @@ export function worldTip(
     };
   if (g.trees.at(x, y)?.tap)
     return { name: "Tapped tree", kind: "Machine", text: tapStatus(g, x, y) };
-  return undefined;
+  return groundTip(g, map, x, y);
 }

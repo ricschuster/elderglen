@@ -8,7 +8,7 @@ import {
   type PlacedCliff,
 } from "../core/northcliff";
 import { grownArtKey } from "../core/treeart";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import { DEPTH } from "./depth";
 import { floorShade } from "../core/floorshade";
 import { FLOOR_KEYS } from "./art-terrain";

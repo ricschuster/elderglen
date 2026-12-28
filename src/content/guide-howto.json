@@ -87,7 +87,7 @@
         "desktop": "Open the menu with {menu} and look at the Pack page.",
         "touch": "Open the menu and look at the Pack page."
       },
-      "Your farmer stands in the middle, with places round them for a hat, shirt, trousers, boots and two rings."
+      "Your farmer stands in the middle, with spaces around them for a hat, shirt, pants, boots and two rings."
     ]
   },
   {
@@ -95,7 +95,7 @@
     "name": "A bigger pack",
     "icon": "fiber",
     "lines": [
-      "A backpack is on show in the general store, on a spot of its own.",
+      "A bigger backpack is on display in the general store, in its own spot.",
       "Use it to see the next size and its price."
     ]
   },
@@ -106,7 +106,7 @@
     "lines": [
       "The glass in your house tells tomorrow's weather and the day's luck.",
       "Some days it has a tip.",
-      "On Sundays a neighbour shares a recipe. It comes round again on Wednesday.",
+      "On Sundays a neighbor shares a recipe. It comes back on Wednesday.",
       "Read the recipe and you have learned it."
     ]
   },

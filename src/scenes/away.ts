@@ -5,7 +5,6 @@ import {
   type AwayKind,
 } from "../core/awayjobs";
 import { WAIT, type Work } from "../core/work";
-import AwayWorker from "./away-worker?worker&inline";
 
 /**
  * Work done away from the game's own thread (note 147 W3): the painter's slow sums go to a
@@ -31,16 +30,23 @@ const idle: Worker[] = [];
 /** How many workers there are, idle or not. */
 let alive = 0;
 let started = false;
+let makeWorker: (() => Worker) | undefined;
+
+/** Where the workers come from. A worker is not told, so it does every job itself. */
+export function setWorkers(make: () => Worker): void {
+  makeWorker = make;
+}
 
 function start(): void {
   if (started) return;
   started = true;
+  if (!makeWorker) return;
   // Leave a core to the game.
   const cores = navigator.hardwareConcurrency || 2;
   const n = Math.max(1, Math.min(3, cores - 2));
   try {
     for (; alive < n; alive++) {
-      const worker = new AwayWorker();
+      const worker = makeWorker();
       // One that never starts (a shell that forbids workers) tells so later, without a job.
       worker.onerror = () => {
         const at = idle.indexOf(worker);

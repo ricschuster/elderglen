@@ -380,8 +380,9 @@ export class SavesScene extends Phaser.Scene {
       `save-body-${id}`,
       look.body,
       personLookOf(look),
-      undefined,
+      look.hairStyle,
       key,
+      g.wardrobe.worn !== undefined,
     );
     this.add
       .image(x, footY, key)

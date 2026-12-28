@@ -5,48 +5,48 @@
       {
         "from": 0,
         "lines": [
-          "I did a few of the chores. The rest looked at me, so I came in.",
+          "I did some of the chores. The rest looked too hard, so I came in.",
           "Your boots were by the door. I put mine next to them.",
-          "Have you eaten? There's bread. There was more bread."
+          "Have you eaten? There's some bread. There used to be more."
         ]
       },
       {
         "from": 10,
         "lines": [
           "I saved you the warm end of the loaf.",
-          "You're back. I'd just been looking at the gate.",
-          "It's a good house, this. Something in it's always creaking hello.",
+          "You're back! I was just looking at the gate for you.",
+          "This is a good house. Something is always creaking hello.",
           "Sit down a minute. The farm will still be there."
         ]
       },
       {
         "from": 12,
         "lines": [
-          "I know your step on the path now. I put the kettle on by it.",
-          "Two cups, two chairs, one fire. I can't think what else there was.",
-          "I came home the short way. I used to like the long one.",
-          "Somebody asked where I live, and I said it without thinking."
+          "I know your footsteps now. When I hear them, I put the kettle on.",
+          "Two cups, two chairs, one fire. I can't think what else we need.",
+          "I took the short way home. I used to like the long one better.",
+          "Somebody asked where I live, and I said \"here\" without thinking."
         ]
       }
     ],
     "rain": [
-      "Let it rain. We've a roof, and I like who's under it.",
-      "I'm stopping in today. The road can manage."
+      "Let it rain. We have a roof, and I like who's under it with me.",
+      "I'm staying in today. The road can get along without me."
     ],
     "winter": [
       "Come by the fire. Your nose is blue.",
       "I warmed your gloves. One of them's a bit too warm."
     ],
     "kiss": "{name} kisses you.",
-    "jealousy": "{name} hears of it by supper, and is a little quiet over the soup.",
+    "jealousy": "{name} hears about it by supper, and is a little quiet over the soup.",
     "perk": "{name} has left an elderfruit on the table. It is for you.",
-    "bouquet": "For me? Then I'd better find a jug. And you'd better stay to tea.",
-    "token": "Yes. You can breathe out now.",
-    "vow": "They've read out your book and mine, and it's all one book now. I'm glad of who I'm in it with.",
-    "after": "That's done, and I'd do it again. Come home when you're ready.",
-    "ask": "I've been thinking about that little room. Would you like us to have a child? There's no hurry.",
-    "yes": "Then I'll air the blankets.",
-    "notNow": "That's all right. It'll keep."
+    "bouquet": "For me? Then I'd better find a jug. And you'd better stay for tea.",
+    "token": "Yes! You can stop holding your breath now.",
+    "vow": "They read our two books, and now it's all one book. I'm glad you're in it with me.",
+    "after": "We did it, and I'd do it again. Come home when you're ready.",
+    "ask": "I've been thinking about that little room. Would you like us to have a child? No hurry.",
+    "yes": "Then I'll get some blankets ready.",
+    "notNow": "That's all right. We can talk about it later."
   },
   "people": {
     "alder": {
@@ -55,47 +55,47 @@
           "from": 0,
           "lines": [
             "I've moved your boots. There was a seedling coming up beside them.",
-            "I had a word with the ground for you. It'd not much to say, but it was listening.",
-            "There's a slug by the step. We've met."
+            "I talked to the dirt for you. It didn't say much, but it was listening.",
+            "There's a slug by the step. We've said hello."
           ]
         },
         {
           "from": 10,
           "lines": [
-            "There's good earth on this farm. I've got most of it on my knees.",
-            "I'd a seedling in my hat all morning, and nobody told me.",
-            "I stopped to look at your gate. That was an hour back.",
-            "I only came in for string. Then you were here."
+            "This farm has good dirt. Most of it is on my knees right now.",
+            "I had a seedling in my hat all morning, and nobody told me.",
+            "I stopped to look at your gate. That was an hour ago.",
+            "I only came in to get some string. Then I saw you were here."
           ]
         },
         {
           "from": 12,
           "lines": [
-            "I used to put in what's done by the frost. I've been looking at trees, lately.",
-            "There's a bit of ground by the door I'm saving. I like having something to save it for.",
-            "I still take the long way home. You can see the window from further off.",
-            "Stand there a minute. No, nothing. You were in a good bit of light, that's all."
+            "I used to plant only quick crops. Lately I've been thinking about trees.",
+            "I'm saving a bit of ground by the door. I like having someone to plant it for.",
+            "I still walk home the long way. You can see our window from farther off.",
+            "Stand there a minute. It's nothing. You just look nice in that light."
           ]
         }
       ],
       "rain": [
-        "Let it come. That's half my work done, and I'm in here with you.",
-        "Listen to that. Every root on the place is having its dinner."
+        "Let it rain! It does half my work, and I get to be in here with you.",
+        "Listen to that. Every plant on the farm is having a drink."
       ],
       "winter": [
-        "There's nothing to see out there. It's all going on underneath.",
-        "I got the seed tins out. I only wanted to hear them rattle."
+        "There's nothing to see out there. The roots are busy underground.",
+        "I got the seed tins out. I just wanted to hear them rattle."
       ],
       "kiss": "{name} kisses you, slowly, and leaves a little earth on your nose.",
-      "jealousy": "{name} hears of it by supper. He waters the same pot three times and says it looked dry.",
-      "perk": "{name} has left an elderfruit on the table, with earth still on the stalk. \"It was ready,\" he says.",
-      "bouquet": "For me? They want to be in water. Hold on. I've only the hat.",
-      "token": "Yes. I'd a longer answer coming up, but that's the root of it.",
-      "vow": "They've read out both our books. Mine's mostly beans. I'd like us to put in something that takes years.",
-      "after": "That's us planted, then. Come home when you're ready. I'll go the long way, and meet you there.",
-      "ask": "I've been walking round this all week. There's that room, and it gets good light. Would you like a child in it?",
-      "yes": "Well, now. I'd best see to that draught by the window.",
-      "notNow": "Right you are. It'll keep. Good ground does."
+      "jealousy": "{name} hears about it by supper. He waters one pot three times and says it looked dry.",
+      "perk": "{name} has left an elderfruit on the table, with dirt on the stalk. \"It was ready,\" he says.",
+      "bouquet": "For me? They need water. Hold on. All I have is my hat.",
+      "token": "Yes. I had a longer answer growing, but that's the main part.",
+      "vow": "They read both our books. Mine is mostly beans. Let's add something that takes years to grow.",
+      "after": "Now we're planted! I'll walk home the long way, and meet you there when you're ready.",
+      "ask": "I've been thinking all week. That room gets good sun. Would you like a child in it?",
+      "yes": "Well, now! I'd better fix that cold gap by the window.",
+      "notNow": "That's fine. It can wait. Good ground waits, too."
     },
     "bramwell": {
       "lines": [
@@ -110,152 +110,152 @@
         {
           "from": 10,
           "lines": [
-            "Aye. There you are. Good.",
-            "Sit down a minute. The farm won't run off.",
-            "I know your step from the road. Nobody else kicks that stone.",
-            "Soup's on. There's no iron in it. Not much."
+            "Yes. There you are. Good.",
+            "Sit down a minute. The farm won't run away.",
+            "I can tell it's you from the road. Nobody else kicks that stone.",
+            "Soup's ready. There's no iron in it. Not much."
           ]
         },
         {
           "from": 12,
           "lines": [
             "I don't say a lot. I've noticed you don't mind.",
-            "I shut early now. I told them it was the light.",
-            "Four thousand hinges I've made. None of them ever let in anybody I liked so well.",
+            "I close the shop early now. I tell people it's too dark to work.",
+            "I've made four thousand door hinges. No door ever let in someone I liked this much.",
             "Hold still. No reason. I'm looking."
           ]
         }
       ],
       "rain": [
-        "Bad light for work. Good light for sitting.",
-        "Roof's sound. I went up and hit it."
+        "Too dark for work. Just right for sitting.",
+        "The roof is fine. I went up and hit it to check."
       ],
       "winter": [
-        "Forge is warm. You're not in it, though.",
+        "My forge is warm. But you're not there.",
         "Your gloves are by the fire. I've turned them twice."
       ],
       "kiss": "{name} kisses you on the forehead, grunts, and looks pleased with the wall behind you.",
-      "jealousy": "{name} hears of it by supper. He hits one nail for rather a long time.",
+      "jealousy": "{name} hears about it by supper. He hammers one nail for a very long time.",
       "perk": "{name} has left an elderfruit on the table, in a clean rag. \"Found it,\" he says, to the kettle.",
-      "bouquet": "Flowers. For me. Hm. They'll want something to stand in. I'll make something.",
-      "token": "Aye. I'd have asked you, only I was still working out the words.",
-      "vow": "They've read the books. Yours is longer. I'm no hand at this. What breaks, I'll mend. And I'll be there.",
-      "after": "That's joined, and it'll hold. Go on, see your friends. I'll have the fire lit.",
-      "ask": "Been thinking. That room. I could make a small chair. Would you want somebody to sit in it?",
-      "yes": "Aye? Right. Aye. I'll start on the chair.",
-      "notNow": "Fair enough. The wood's not going anywhere."
+      "bouquet": "Flowers. For me. Hm. They need something to stand in. I'll make it.",
+      "token": "Yes. I wanted to ask you, but I was still working out the words.",
+      "vow": "I'm no good at speeches. But if something breaks, I'll fix it. And I'll be there.",
+      "after": "We're joined now, and it'll hold. Go see your friends. I'll have the fire lit.",
+      "ask": "Been thinking about that room. I could make a small chair. Want a child to sit in it?",
+      "yes": "Yes? Right. Yes. I'll start on the chair.",
+      "notNow": "That's fine. The wood can wait."
     },
     "aurelle": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "Show me your hands. Two blisters. They will be gone in three days.",
-            "I have put the salve by the door, where you will walk into it.",
-            "You slept six hours. I would have prescribed eight."
+            "Show me your hands. Two blisters. They will be gone in three days, I promise.",
+            "I put the healing cream by the door, so you cannot miss it.",
+            "You slept six hours. Your healer says eight."
           ]
         },
         {
           "from": 10,
           "lines": [
-            "I listen for the gate now. It is not a thing I was taught.",
+            "I listen for the gate now. Nobody taught me to do that.",
             "Your hands are warm. I looked at them first. I always do.",
-            "I have moved one jar on your shelf. The house is now in order.",
-            "Sit. It is not advice. I only want the company."
+            "I moved one jar on your shelf. Now the whole house is tidy.",
+            "Sit. This is not healer's orders. I just want you near me."
           ]
         },
         {
           "from": 12,
           "lines": [
-            "I used to say 'in a while'. Now I say 'today'. It is a better word.",
-            "I have stopped counting years. I count mornings. There are a great many more of them.",
-            "I threw away the card I kept on you. I know it by heart.",
-            "Nothing is the matter with you. I looked twice, because I like to."
+            "I used to say \"later\". Now I say \"today\". It is a better word.",
+            "I stopped counting years. Now I count mornings. There are so many more of them.",
+            "I threw away my health notes about you. I know them all by heart.",
+            "You are perfectly healthy. I checked twice, because I like looking at you."
           ]
         }
       ],
       "rain": [
-        "It will rain until night. I have prescribed us the chairs by the fire.",
-        "Everybody with a cough will stay in bed. So I have the day, and you."
+        "It will rain all day. Healer's orders: we both sit by the fire.",
+        "Everyone with a cough will stay in bed. So I have a free day with you."
       ],
       "winter": [
-        "Gloves. I have seen what frost does to people who are only going out for a minute.",
+        "Wear gloves. I have seen frozen fingers on people who \"only went out for a minute\".",
         "The herbs are asleep until spring. I find I do not mind the quiet."
       ],
       "kiss": "{name} looks at your hands, then at you, and kisses you.",
-      "jealousy": "{name} hears of it by supper. She labels four bottles, and they all say the same thing.",
+      "jealousy": "{name} hears about it by supper. She labels four bottles, and writes the same thing on all.",
       "perk": "{name} has left an elderfruit on the table, with a label. It says, \"One. Today.\"",
-      "bouquet": "Nobody has brought me flowers that were not for a chest cold. I shall not dry these.",
-      "token": "Yes. I did not need a while. Please note that.",
-      "vow": "My book is long, and nearly all of it is other people. From today I should like it to be about two.",
-      "after": "It is done, and I was not late. Come home when you are ready. I shall know your step.",
-      "ask": "I have a question, and I gave it one day, so that it should not be put off. Would you like us to have a child?",
-      "yes": "Then I know which morning. I have written it down.",
-      "notNow": "That is a good answer. I will ask again, and I will tell you which day."
+      "bouquet": "Before this, people only brought me flowers to make cough medicine. These I will just enjoy.",
+      "token": "Yes. I did not need time to think. Please remember that.",
+      "vow": "My book is long, and mostly about other people. From today I want it to be about us two.",
+      "after": "It is done, and I was not late. Come home when you are ready. I will hear you coming.",
+      "ask": "I gave myself one day to ask this, so I would not put it off. Would you like us to have a child?",
+      "yes": "Then this is a very special morning. I have written it down.",
+      "notNow": "That is a good answer. I will ask again, and I will tell you which day first."
     },
     "dunmar": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "I have catalogued the kitchen. The spoons were under M. I have not established why.",
-            "I read aloud while I do the chores. Nobody out there has complained so far.",
+            "I made a list of the kitchen. The spoons were under M. I do not know why.",
+            "I read out loud while I do chores. So far, nothing out there has complained.",
             "You left a mug on a book. I have forgiven the mug."
           ]
         },
         {
           "from": 10,
           "lines": [
-            "I was asked at the desk whether I was humming. I had not established that I was.",
-            "There are six ways to arrange a shelf. You have found a seventh. I have left it.",
-            "I have begun to leave work on time. It has been remarked upon.",
-            "I kept your place in the book. You had used a leaf. It was a good leaf."
+            "Someone at the library asked if I was humming. I had not noticed that I was.",
+            "There are six ways to sort a shelf. You found a seventh one. I left it that way.",
+            "I have started leaving work on time. People have noticed.",
+            "I saved your place in the book. You marked it with a leaf. It was a nice leaf."
           ]
         },
         {
           "from": 12,
           "lines": [
             "I read the good lines twice now, so that I can look up and see whether you liked them.",
-            "I should like to extend this loan. Indefinitely, if there is no waiting list.",
-            "For the record, I am happy. I have checked it against several sources.",
-            "You are the only thing in this house without a number on it. I know where you belong."
+            "May I borrow your company forever? Unless there is a waiting list.",
+            "For the record, I am happy. I checked in several books to be sure.",
+            "You are the only thing here without a library number. I know where you belong: with me."
           ]
         }
       ],
       "rain": [
-        "The library roof may look after itself today. I have brought the good chapter home.",
-        "I have counted our buckets. We own more than we need. It is very restful."
+        "The library can look after itself today. I brought the best book home.",
+        "I counted our buckets in case the roof leaks. We have plenty. That is very calming."
       ],
       "winter": [
-        "It is the season for long books. I have chosen three, and a short one for emergencies.",
-        "The path is under the snow. I have established where it was, by falling over it."
+        "Winter is for long books. I picked three, and a short one for emergencies.",
+        "The path is under the snow. I found out where it was by tripping on it."
       ],
-      "kiss": "{name} shuts his book on one finger and kisses you. He does not lose the page.",
-      "jealousy": "{name} hears of it by supper. He reads one page for an hour, and it is upside down.",
-      "perk": "{name} has left an elderfruit on the table, with a slip in it. \"Not for loan. To be kept.\"",
-      "bouquet": "These are for me? I must look up what one says. I believe that one says yes.",
-      "token": "Yes. I had prepared a footnote, but I find that it is not needed.",
-      "vow": "Two books have been read, and joined. I have looked at the binding. It will last, if it is opened every day.",
-      "after": "That is entered, in ink. Come home when you are ready. I shall be the one who is not reading.",
-      "ask": "I have a question which is not in any of the books. Would you care for a child in the house?",
-      "yes": "Then I shall clear the bottom shelf. That is where they start.",
-      "notNow": "Quite so. I shall mark the page. It will still be here."
+      "kiss": "{name} shuts his book on one finger and kisses you. He does not even lose his page.",
+      "jealousy": "{name} hears about it by supper. He stares at one page for an hour, and it is upside down.",
+      "perk": "{name} has left an elderfruit on the table, with a note. \"Not to borrow. Yours to keep.\"",
+      "bouquet": "These are for me? I must look up what to say. I think the answer is yes.",
+      "token": "Yes. I had a long explanation ready, but I do not need it.",
+      "vow": "Our two books are one now. It will last, if we take care of it every day.",
+      "after": "It is written down in ink. Come home when you are ready. I will be waiting, not even reading.",
+      "ask": "I have a question no book can answer. Would you like to have a child in the house?",
+      "yes": "Then I will clear the bottom shelf. Small people start there.",
+      "notNow": "I understand. I will save our place. We can come back to it."
     },
     "cordelia": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "That coat is waiting. Not for anything. It is simply waiting.",
-            "Chin up. There. Now the whole kitchen looks better.",
+            "That coat is waiting for something. I don't know what. It's just waiting.",
+            "Chin up. There! Now the whole kitchen looks better.",
             "I found a glorious button in your pocket. I have also kept it."
           ]
         },
         {
           "from": 10,
           "lines": [
-            "Turn round. Slowly. Yes. I still wouldn't change a stitch.",
-            "Your brim says good news by supper. If you've no hat on, that is the news.",
+            "Turn around. Slowly. Yes. I still wouldn't change one little thing about you.",
+            "Your hat brim says good news is coming by supper. No hat? Then the news is: get a hat.",
             "I told three customers all about you. They only came in for ribbon.",
             "Blue or green? Quickly! No, I knew it. I only wanted you to look."
           ]
@@ -263,31 +263,31 @@
         {
           "from": 12,
           "lines": [
-            "I hardly look in the glass now. You tell me if I've pins in.",
-            "All day I make people splendid. Then I come home, and you've mud on your ear, and you win.",
-            "I had a dreadful, crooked, perfect dream. We were both hats.",
-            "You may stop looking at me in about an hour. I shall say when."
+            "I hardly look in the mirror now. You tell me if I have pins stuck on me.",
+            "All day I make people look fancy. Then I come home, you have mud on your ear, and you still win.",
+            "I had a silly, crooked, perfect dream. We were both hats.",
+            "You may stop looking at me in about an hour. I'll tell you when."
           ]
         }
       ],
       "rain": [
-        "Rain! The ruin of good felt and the making of a fire. Come and sit.",
-        "Not one hat in this valley will go out in that. So neither shall I."
+        "Rain! It ruins good hats, but it's perfect for a fire. Come and sit.",
+        "Not one hat in this valley should go out in that. So I won't either."
       ],
       "winter": [
         "Wool! Thick, ridiculous, glorious wool. I wait all year to put you in it.",
-        "Look at the frost on that window. All that lace, and nobody to send the bill."
+        "Look at the frost on that window. It's like free lace! Nobody even sends a bill."
       ],
       "kiss": "{name} takes the pins out of her mouth, tips up your chin and kisses you.",
-      "jealousy": "{name} hears of it by supper. She puts far too many feathers on a hat, and feels better.",
-      "perk": "{name} has left an elderfruit on the table, with a ribbon round it in your colour.",
+      "jealousy": "{name} hears about it by supper. She puts far too many feathers on a hat, and feels better.",
+      "perk": "{name} has left an elderfruit on the table, with a ribbon around it in your color.",
       "bouquet": "For me? Not for the shop window? Oh, look at them. Now look at me. Which is redder?",
-      "token": "Yes! Yes, and don't move. I want to remember what you had on.",
-      "vow": "I've dressed half this green, and today they can all look at each other. I've got you looking at me.",
-      "after": "Was I splendid? Tell me again at home. Come when you're ready, and don't sit on your hat.",
-      "ask": "I made something tiny, and it isn't for a doll. A very small hat. Would you like there to be a head for it?",
-      "yes": "Oh! Then it wants a ribbon. It wants two. Don't look at me, I've pins in.",
-      "notNow": "Then it shall wait on the shelf. It's a very patient little hat."
+      "token": "Yes! Yes, and don't move. I want to remember what you're wearing.",
+      "vow": "I've made clothes for half this village. Today I don't care about them. You're looking at me!",
+      "after": "Did I look lovely? Tell me again at home. Come when you're ready, and don't sit on your hat.",
+      "ask": "I made a very small hat, and it isn't for a doll. Would you like a child to wear it?",
+      "yes": "Oh! Then it needs a ribbon. It needs two! Don't look at me, I'm covered in pins.",
+      "notNow": "Then it can wait on the shelf. It's a very patient little hat."
     },
     "barnaby": {
       "lines": [
@@ -295,8 +295,8 @@
           "from": 0,
           "lines": [
             "Good news. I've fixed the chair you liked. It wobbles both ways now.",
-            "I did the chores. Well, I stood near them. They looked encouraged.",
-            "I've drawn the kitchen. I left out the washing up, out of respect."
+            "I did the chores. Well, I stood near them. I think that cheered them up.",
+            "I drew a picture of the kitchen. I left out the dirty dishes, to be polite."
           ]
         },
         {
@@ -304,198 +304,198 @@
           "lines": [
             "I agree completely. What were we talking about?",
             "I drew you, and you came out as a teapot. It's a very good teapot.",
-            "Cordelia says I've grown sensible. I've written to complain.",
-            "I came straight home. I know. I'm as worried as you are."
+            "Cordelia says I've become sensible. I wrote her a letter to complain.",
+            "I came straight home, no detours. I know! I'm as worried as you are."
           ]
         },
         {
           "from": 12,
           "lines": [
-            "I'd a joke ready, and then you came in, and it's gone. That's the third this week.",
-            "If anybody asks, I'm a fool. If you ask, I'm home.",
-            "Stay like that. No, it isn't for a drawing. I've put the pencil down.",
-            "I've stopped hiding the good drawings. You'll see why. They've all got your nose."
+            "I had a joke ready, then you came in and I forgot it. That's the third one this week.",
+            "If anybody else asks, I'm a silly clown. If you ask, I'm just happy to be home.",
+            "Stay like that. No, I'm not drawing you. I put my pencil down. I just want to look.",
+            "I've stopped hiding my best drawings. Now you'll see: they all have your nose."
           ]
         }
       ],
       "rain": [
-        "Lovely dry day. I thought we might sit and watch it run down the window.",
-        "I did offer to go out in that. You'll notice I offered very quietly."
+        "What a lovely dry day! That's a joke. Let's sit and watch the rain run down the window.",
+        "I did offer to go out in that rain. You'll notice I offered very quietly."
       ],
       "winter": [
-        "I made a snowman. He looks like the reeve. It was an accident, and it took all morning.",
-        "My pencil's frozen. That's why the nose is like that. It isn't, but it's a good reason."
+        "I made a snowman that looks like the reeve. It was an accident that took all morning.",
+        "My pencil froze, so the nose in my drawing looks funny. It didn't, but it's a good excuse."
       ],
       "kiss": "{name} says there is something on your face, and kisses it. There was nothing there.",
-      "jealousy": "{name} hears of it by supper. He says he hadn't noticed, four times.",
+      "jealousy": "{name} hears about it by supper. He says four times that he hadn't even noticed.",
       "perk": "{name} has left an elderfruit on the table. The note says it is a turnip. It is not a turnip.",
-      "bouquet": "You've got the wrong one of us, surely? No? Then I've nothing clever to say. Make a note of the date.",
-      "token": "No. I mean yes. I've said the wrong thing on purpose all my life, and it picks today to stick.",
-      "vow": "I'd a very funny speech. It's in my hat. I'm leaving it there. I mean this one, that's all it said.",
-      "after": "Married, and I kept a straight face! Come home when you're ready. There is nothing at all in the bed.",
-      "ask": "This one's serious, so I've taken my hat off. Would you like a child? One of us could set an example. I thought you.",
-      "yes": "Right. Good. I'm going to go and be calm in the other room.",
-      "notNow": "Then that's that, and no harm done. I'll put my hat back on."
+      "bouquet": "Are these really for me? Then I have nothing clever to say. Write down the date!",
+      "token": "No. I mean yes! I've said silly wrong things all my life, and one slipped out today.",
+      "vow": "I had a very funny speech in my hat. I'm leaving it there. I just mean it, that's all.",
+      "after": "We're married, and I didn't giggle once! Come home when you're ready. No tricks in the bed.",
+      "ask": "I'm serious, so my hat is off. Would you like a child? One of us can be sensible. You.",
+      "yes": "Right. Good. I'm going to go be very calm in the other room.",
+      "notNow": "That's all right, no harm done. I'll put my hat back on."
     },
     "linnet": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "Can't stop, I've been round the field twice, your gate's open, I opened it, bye!",
-            "I did the chores, and then I did them again because I was going past.",
-            "I left half a cup of tea somewhere, if you find it, it's mine, don't finish it, I won't either."
+            "Can't stop! I've run around the field twice. Your gate's open. I opened it. Bye!",
+            "I did the chores. Then I ran past them again, so I did them twice!",
+            "I left half a cup of tea somewhere. It's mine! Don't drink it. I won't either."
           ]
         },
         {
           "from": 10,
           "lines": [
-            "I ran home, I wasn't late, I just wanted to get to this bit.",
-            "Race you to the gate, no, your hands are full, I'll carry that, now race you!",
-            "I heard about a hill made all of glass, and I thought, you'd want your lunch first.",
-            "I was going somewhere, and then I was here, and I'd forgotten where."
+            "I ran home! I wasn't late. I just wanted to get to the part with you.",
+            "Race you to the gate! No, your hands are full. I'll carry that. Now race you!",
+            "I heard about a hill made of glass! I wanted to go, but first I thought of your lunch.",
+            "I was going somewhere. Then I saw you, and I forgot where!"
           ]
         },
         {
           "from": 12,
           "lines": [
-            "I finished a cup of tea, the whole cup, sitting down, and it's your fault.",
-            "I still want to see everything, only now I look round to check you're seeing it too.",
-            "Walk with me a bit, slowly, I'm getting good at slowly, I can nearly do a minute.",
-            "I packed a bag once, just in case, and I went to look, and I'd been wearing the socks."
+            "I finished a whole cup of tea, sitting down! That's your fault.",
+            "I still want to see everything. Now I look around to check you're seeing it too.",
+            "Walk with me, slowly. I'm getting good at slow. I can almost do a whole minute!",
+            "I packed a travel bag once, just in case. Then I wore all the socks. I'm not leaving!"
           ]
         }
       ],
       "rain": [
-        "It's only water, I could go between the drops, all right, I'm stopping, is that toast?",
-        "I've been round the table forty times and it's still raining, what do people do in here?"
+        "It's only water, I could run between the drops! Okay, I'll stay. Is that toast?",
+        "I've run around the table forty times. Still raining! What do people do indoors?"
       ],
       "winter": [
-        "Look, mine go right round the house, the footprints, that wasn't even on purpose.",
-        "The river path's all ice, I went the length of it on my back, it's much the fastest way."
+        "Look! My footprints go all around the house. I didn't even do it on purpose!",
+        "The river path is all ice! I slid down it on my back. It's much the fastest way."
       ],
       "kiss": "{name} kisses you on her way past, stops, and comes back to do it properly.",
-      "jealousy": "{name} hears of it by supper. She goes for a run, a long one, and comes back with cake for you both.",
-      "perk": "{name} has left an elderfruit on the table. The note says, \"For you, I didn't even run with it.\"",
-      "bouquet": "Me? Are you sure, because I'll run all round the square with these and then everybody'll know!",
-      "token": "Yes! Yes, I said it before you'd finished, does it still count, ask me again and I'll say it again!",
-      "vow": "I've never stood still this long, and I haven't looked at the road once, you can ask anybody.",
-      "after": "We did it, that's us, I'm going to run home, and then I'll run back and walk you there!",
-      "ask": "I've been trying to say this and I keep running past it, would you like a child, here, with us, one who can't catch me yet?",
-      "yes": "You said yes! I'm going round the house, just once, don't go anywhere!",
-      "notNow": "That's fine, that's good, I'm not in a hurry, listen to me, I'm not in a hurry!"
+      "jealousy": "{name} hears about it by supper. She goes for a long run, and comes back with cake for two.",
+      "perk": "{name} has left an elderfruit on the table. The note says, \"I didn't even run with it!\"",
+      "bouquet": "For me? Are you sure? I'll run all around the square with these, and everyone will know!",
+      "token": "Yes! I said it before you finished. Does it count? Ask again and I'll say it again!",
+      "vow": "I've never stood still this long! I haven't looked at the road once. Ask anybody!",
+      "after": "We did it! I'm going to run home, then run back and walk you there!",
+      "ask": "I keep trying to ask and rushing past it. Would you like a child, with us? A little slow one?",
+      "yes": "You said yes! I'm going to run around the house, just once. Don't go anywhere!",
+      "notNow": "That's fine! I'm not in a hurry. Listen to me, saying I'm not in a hurry!"
     },
     "thistle": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "Oh. Tea, please. You asked me that a while ago.",
-            "I burnt the toast a little. There was a chapter.",
-            "Did you say something? I was two pages away. I'm back."
+            "Oh. Tea, please. You asked me a while ago, didn't you?",
+            "I burned the toast a little. I was reading a good chapter.",
+            "Did you say something? I was deep in my book. I'm back now."
           ]
         },
         {
           "from": 10,
           "lines": [
-            "Yes, I did sleep well. Sorry. You'd moved on.",
-            "I went on reading aloud after you'd dropped off. You smiled at the shipwreck.",
+            "Yes, I slept well. Sorry, you asked that ages ago.",
+            "I kept reading out loud after you fell asleep. You smiled at the shipwreck.",
             "I keep losing my place. You come in, and I look up.",
-            "I've put a ribbon in at the good part, for when you've a minute."
+            "I put a ribbon at the good part, for when you have a minute."
           ]
         },
         {
           "from": 12,
           "lines": [
-            "I wrote a page. You're not in it. You're only how the light comes in.",
-            "I used to read to be somewhere else. Now I get to the end of the chapter and come back.",
-            "Blue. You asked me which I liked. I think it was Tuesday.",
-            "I whispered it. You weren't meant to hear. No. I'll say it again."
+            "I wrote a page. You're not in the story, but the sunshine in it feels like you.",
+            "I used to read to get away. Now I finish the chapter and come back to you.",
+            "Blue. You asked which color I liked. I think that was Tuesday.",
+            "I whispered something. You weren't meant to hear. No, wait. I'll say it again."
           ]
         }
       ],
       "rain": [
-        "Listen. It's like pages. Somebody turning a great many, and not in a hurry.",
-        "I hoped it would rain. I didn't tell anybody why."
+        "Listen. The rain sounds like someone slowly turning lots of pages.",
+        "I hoped it would rain. Then we have to stay in together."
       ],
       "winter": [
-        "It's gone quiet out there. It's only reading to itself.",
-        "My ink froze. I told the rest of it to the kettle instead."
+        "It's so quiet out there. Like the world is reading to itself.",
+        "My ink froze. So I told the rest of the story to the kettle."
       ],
       "kiss": "{name} keeps one finger in her book and kisses you. Then she forgets the finger.",
-      "jealousy": "{name} hears of it by supper. She says it's nothing, so softly that you have to ask twice.",
-      "perk": "{name} has left an elderfruit on the table, on the open page where everybody gets home.",
-      "bouquet": "I'll press one. Not the rest. The rest I want to look at now.",
-      "token": "Yes. I'd said it already, while you were still finding your pocket. Very quietly.",
-      "vow": "I like it when two stories turn out to be one. I never see it coming. I did this time.",
-      "after": "I'll remember all of it wrong, and write it down, and you can tell me. Come home when you're ready.",
-      "ask": "I've been reading to that empty room. I thought it might like it. Would you want a child in there, listening?",
-      "yes": "Oh. I'd better find something with rabbits in it.",
-      "notNow": "No, that's all right. It's a long book. We've hardly started."
+      "jealousy": "{name} hears about it by supper. She says it's nothing, so softly that you ask twice.",
+      "perk": "{name} has left an elderfruit on the table, on the happy page where everyone gets home.",
+      "bouquet": "I'll press one flat in a book. The rest I want to look at right now.",
+      "token": "Yes. I already said it, very quietly, while you were still reaching into your pocket.",
+      "vow": "I like it when two stories turn into one. I never see it coming. This time I did.",
+      "after": "I'll write today down and get it all mixed up. You can fix it. Come home when you're ready.",
+      "ask": "I've been reading to that empty room. Would you like a child in there, listening?",
+      "yes": "Oh! I'd better find a story with rabbits in it.",
+      "notNow": "No, that's all right. Our story is long, and we've only just started."
     },
     "dilly": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "I've fed. Everybody's. Well. They're all fed.",
-            "The goats think you should wear a scarf. I only said I'd say.",
-            "There's a hen in the. It's all right. I'll get her."
+            "I've fed. All the. Well. They're all fed now.",
+            "The goats think you should wear a scarf. I told them I'd tell you.",
+            "There's a hen in the. Well. It's fine. I'll get her out."
           ]
         },
         {
           "from": 10,
           "lines": [
             "The goats think you work too hard. So do the hens. That's everybody.",
-            "I was telling the hens about my day. Then I thought, I could tell. Well. You.",
-            "You've straw on your. No. Leave it. It's nice.",
+            "I was telling the hens about my day. Then I thought I could tell. Well. You.",
+            "You've got straw on your. No. Leave it. It looks nice.",
             "I said good night to you first. Before the goats. They noticed."
           ]
         },
         {
           "from": 12,
           "lines": [
-            "I've a whole sentence. I like it here with you. That was it.",
-            "I don't practise now. Not much. The gatepost misses it.",
+            "I have a whole sentence. I like it here with you. That was it!",
+            "I don't practice talking on the gatepost now. Not much. The gatepost misses me.",
             "The goats think they were here first. The goats can think what they like.",
-            "You looked round, at the gate. I'd already. So we both did."
+            "You looked back at the gate. I was already looking. So we both did."
           ]
         }
       ],
       "rain": [
-        "They're all in. They're all steaming. It smells like. Well. I like it.",
-        "Goats hate rain. They think somebody's doing it to them."
+        "The animals are all inside and steaming. It smells like. Well. I like it.",
+        "Goats hate rain. They think somebody's doing it to them on purpose."
       ],
       "winter": [
-        "If your hands are cold, put them in a sheep. The wool, I mean.",
-        "I knitted this for a goat. It'd fit you, if you've. No. It's yours. She'll manage."
+        "If your hands are cold, put them in a sheep. In the wool, I mean.",
+        "I knitted this for a goat. It would fit you. No, it's yours now. She'll be fine."
       ],
       "kiss": "{name} looks at the floor, the door and the ceiling, and then kisses you very quickly.",
-      "jealousy": "{name} hears of it by supper. She tells the goats all about it. They take her side.",
+      "jealousy": "{name} hears about it by supper. She tells the goats everything. They take her side.",
       "perk": "{name} has left an elderfruit on the table. It has a small bite out of it. \"That was a goat,\" she says.",
-      "bouquet": "For me? I'll have to hold them up high. The goats think flowers are. Yes. Thank you. Yes.",
-      "token": "Yes. That's the whole sentence. I've been keeping it.",
-      "vow": "There's a lot of people. I'll look at you, then. I'd like to be where you are. There. That was out loud.",
-      "after": "I did it. In front of everybody. I've to see to the goats, and then I'm coming home. Ours.",
-      "ask": "The goats think. No. I think. There's that room, and I'm good with small things. Would you like one? A child. Not a goat.",
-      "yes": "Oh. Good. That's. I have to go and tell everybody. They're asleep. I'll wake them.",
-      "notNow": "No, that's. That's fine. I only wanted to have said it."
+      "bouquet": "For me? I'll hold them up high, or the goats will eat them. Thank you. Yes.",
+      "token": "Yes. That's the whole sentence. I've been saving it up.",
+      "vow": "So many people. I'll just look at you. I want to be where you are. I said it out loud!",
+      "after": "I did it, in front of everybody! I'll check on the goats, then I'm coming home. Our home.",
+      "ask": "The goats think. No, I think. I'm good with little ones. Would you like one? A child. Not a goat.",
+      "yes": "Oh. Good. I have to go tell all the animals. They're asleep. I'll wake them up.",
+      "notNow": "No, that's. That's fine. I'm just happy I said it."
     },
     "korvi": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "Your axe head was loose. It isn't.",
-            "Eat. You've gone four heats without.",
-            "This house has a draught. I've had a word with it."
+            "Your axe head was loose. I fixed it.",
+            "Eat. You haven't had a bite in four hours.",
+            "This house had a cold gap. I've dealt with it."
           ]
         },
         {
           "from": 10,
           "lines": [
-            "You're back. Good. Stew's been ready one heat.",
-            "That will do. The wall. And you.",
+            "You're back. Good. The stew's been ready for an hour.",
+            "The wall is good work. So are you.",
             "I made a spoon. Nobody ordered it. Use it.",
             "Sit there. I work better with something to look at."
           ]
@@ -504,222 +504,222 @@
           "from": 12,
           "lines": [
             "I've made a great many things. I didn't make this. It's good work, though.",
-            "I used to like it empty in here. I was wrong. That's all.",
-            "You're half a heat late. I wasn't counting. I was counting.",
-            "Don't move that stool. It's where it goes. So are you."
+            "I used to like the house empty. I was wrong. That's all.",
+            "You're a bit late. I wasn't watching the time. Yes, I was.",
+            "Don't move that stool. It's right where it belongs. So are you."
           ]
         }
       ],
       "rain": [
-        "Wet coal. Wet road. I'm staying. Move over.",
-        "The gutter was singing. I've seen to it. It hums now."
+        "Wet coal. Wet road. I'm staying home. Move over.",
+        "The roof gutter was whistling. I fixed it. Now it just hums."
       ],
       "winter": [
-        "Cold iron breaks. So do fingers. Gloves.",
-        "That fire will last till morning. I banked it for two."
+        "Cold iron breaks. So can cold fingers. Wear gloves.",
+        "That fire will last all night. I built it for two."
       ],
-      "kiss": "{name} kisses you once, firmly, like a rivet. \"That will do,\" she says.",
-      "jealousy": "{name} hears of it by supper. She says nothing, and hammers a perfectly good shovel flat.",
-      "perk": "{name} has left an elderfruit on the table, dead level, on a small iron stand. Nobody ordered it.",
-      "bouquet": "Cut flowers. They'll last a week. I'll make a pot. That'll last.",
-      "token": "Yes. Don't make a speech. I've something in the fire.",
-      "vow": "Two bars. One weld. It's stronger there than anywhere else. That isn't talk. That's iron.",
-      "after": "That will do. It'll more than do. Go and talk to people. I'll get the fire up.",
-      "ask": "That room's empty. It's dry, it's sound, and it's a waste. We could put a child in it. Say if you want to.",
+      "kiss": "{name} gives you one firm kiss. \"Good work,\" she says.",
+      "jealousy": "{name} hears about it by supper. She says nothing, and hammers a good shovel flat.",
+      "perk": "{name} has left an elderfruit on the table, on a small iron stand she made just for it.",
+      "bouquet": "Cut flowers only last a week. I'll make you an iron pot. That will last.",
+      "token": "Yes. Don't make a speech. I've got metal heating in the fire.",
+      "vow": "Join two iron bars well, and the joint is the strongest part. That's true. That's us.",
+      "after": "That went well. Very well. Go talk to people. I'll get the fire going.",
+      "ask": "That spare room is dry and solid, and it's empty. We could have a child. Want to?",
       "yes": "Right. Small hammer. I'll start tonight.",
-      "notNow": "Then not. It won't rust."
+      "notNow": "Then not yet. The idea won't rust."
     },
     "marl": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "Wall's good. I asked it.",
-            "So. You're about.",
-            "Moved a stone by the door. It wasn't happy."
+            "The wall is fine. I asked it.",
+            "So. You're here.",
+            "I moved a stone by the door. It wasn't happy."
           ]
         },
         {
           "from": 10,
           "lines": [
-            "I was going to say something. It'll come.",
-            "So. You, and a chair, and supper. That's the right way up.",
-            "The house settles, nights. That creak's an old one. It's harmless.",
-            "Stand here a bit. No. Nothing. Just here."
+            "I was going to say something. It'll come back to me.",
+            "So. You, a chair, and supper. That's just how things should be.",
+            "The house creaks at night. That one is just old. It won't hurt you.",
+            "Stand here a bit. No reason. I just like you here."
           ]
         },
         {
           "from": 12,
           "lines": [
-            "You lean. I lean. Still up. So.",
-            "I tap the wall twice, last thing. It's only to say we're in.",
+            "Two stones lean on each other and stay up. Like us. So.",
+            "Every night I tap the wall twice. It's to say we're both home.",
             "I remember now. What I was going to say. It was your name.",
-            "Stones take an age to get used to a person. I was quicker."
+            "Stones take years to get used to a person. I was quicker."
           ]
         }
       ],
       "rain": [
-        "Good rain. Shows you where the water wants to go.",
-        "So. We stop in. Stones do it for years."
+        "Good rain. It shows you where the water wants to go.",
+        "So. We stay in. Stones stay put for years."
       ],
       "winter": [
-        "Frost gets in the joints. Mine as well.",
+        "Frost gets into the cracks. My knees, too.",
         "Snow on the wall. Every stone's got a hat."
       ],
-      "kiss": "{name} thinks about it, and then he kisses you. It was worth the wait.",
-      "jealousy": "{name} hears of it by supper. He goes out and talks to the wall. The wall takes your side.",
+      "kiss": "{name} thinks about it for a while, and then kisses you. It was worth the wait.",
+      "jealousy": "{name} hears about it by supper. He goes out to tell the wall. The wall takes your side.",
       "perk": "{name} has left an elderfruit on the table, with three small stones to stop it rolling.",
-      "bouquet": "Flowers. Nobody ever. I'll put them where they won't fall. So. Yes.",
-      "token": "Yes. I'd have got there. You're quicker.",
-      "vow": "A bridge is two sides that go on leaning. That's all it is. I'd like to go on leaning.",
-      "after": "So. That's up. Come home when you like. I'll be at the door.",
-      "ask": "So. That room. It's got good corners. I thought, a child. If you'd like. I can wait.",
-      "yes": "So. Well. I'll go round and take the sharp edges off.",
-      "notNow": "That's all right. I'm good at later."
+      "bouquet": "Flowers. Nobody ever gave me any. I'll put them somewhere safe. So. Yes.",
+      "token": "Yes. I would have asked you. You were quicker.",
+      "vow": "An arch bridge is two sides leaning on each other. I'd like to lean on you for good.",
+      "after": "So. That's built. Come home when you like. I'll be at the door.",
+      "ask": "So. That spare room is a good one. I thought, a child? If you'd like. I can wait.",
+      "yes": "So. Well. I'll go around and smooth all the sharp corners.",
+      "notNow": "That's all right. I'm good at waiting."
     },
     "maren": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "Twelve laps of the farm! You've one loose post, two molehills and a very rude crow.",
-            "Eating is the first drill! You're behind. Sit!",
-            "Shoulders back! You carry that can like it owes you money."
+            "Twelve laps of the farm! I found one loose post, two molehills and a very rude crow.",
+            "Lesson one is eating! You're behind. Sit!",
+            "Shoulders back! You're carrying that can like it's full of rocks."
           ]
         },
         {
           "from": 10,
           "lines": [
             "Two boots by the door. Two more boots. That's a count I like.",
-            "Down, up, home. That's three, and home's the good one.",
-            "I gave the dummy your regards. It says you drop your left.",
+            "Down, up, home. That's three moves, and home is the best one.",
+            "I said hi to the practice dummy for you. It says keep your left hand up.",
             "Arms up! Higher! No, it isn't a drill. I wanted a hug."
           ]
         },
         {
           "from": 12,
           "lines": [
-            "I count everybody twice. You I just look at. It comes out right.",
-            "One of you. One of me. Best sum I know.",
-            "I lost count on the road home. I was thinking. Don't tell the dummy.",
-            "My boots are off before dark, these days. Have you any idea how long that took me?"
+            "I count everyone twice to be sure. With you, I just look. Then I know.",
+            "One of you plus one of me. Best math I know.",
+            "I lost count of my steps home. I was thinking of you. Don't tell the dummy.",
+            "I take my boots off before dark now. Do you know how long it took me to do that?"
           ]
         }
       ],
       "rain": [
-        "Sixty drops on the window! Sixty-one! All right, I give in. Where's the tea?",
+        "Sixty drops on the window! Sixty-one! Okay, I give up. Where's the tea?",
         "Indoor drill! Ten minutes of sitting down. Ready? Begin!"
       ],
       "winter": [
         "Stamp your feet! Twenty! There, now you've toes again.",
-        "Four blankets, two people, one fire. We hold this ground till spring."
+        "Four blankets, two people, one fire. We're not moving until spring!"
       ],
       "kiss": "{name} counts to three and kisses you on two.",
-      "jealousy": "{name} hears of it by supper. The practice dummy has a very hard evening, and wins.",
-      "perk": "{name} has left an elderfruit on the table. The practice dummy has had the first slice.",
-      "bouquet": "Seventeen flowers! I counted them, so I'd have something to do with my face.",
-      "token": "Yes! One word. I've shouted longer ones across a quarry, and that's the best of them.",
-      "vow": "Two came out here this morning. Two are going home. That's the count, and I'm keeping it.",
-      "after": "All present! Go on, enjoy yourself. When you're in at that door, I'm taking my boots off.",
-      "ask": "Two at this table. I've counted it every way I know. Would you like a child? That'd be three.",
+      "jealousy": "{name} hears about it by supper. She fights the practice dummy all evening. It wins.",
+      "perk": "{name} has left an elderfruit on the table, with one slice saved for the practice dummy.",
+      "bouquet": "Seventeen flowers! I counted them, so you wouldn't see me blush.",
+      "token": "Yes! It's a tiny word. I've shouted longer ones across a quarry, but that's my best.",
+      "vow": "Two of us came here today, and two go home together. I'm keeping it that way.",
+      "after": "Everyone's here! Go have fun. When you come in the door, I'll take my boots off.",
+      "ask": "There are two of us at this table. Would you like a child? Then we'd be three.",
       "yes": "Three! Right! Small boots, small spoon, small everything! I'll make a list!",
-      "notNow": "Two's a good number. I'm fond of two. We'll count again another day."
+      "notNow": "Two's a good number. I like two. We'll count again another day."
     },
     "rushie": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "Ha! You walk like the floor's moving. That's my job.",
-            "There's a gull on your roof. He's with me. Sorry.",
-            "I put a fish in your boot. For later. No, it's a good fish!"
+            "Ha! You wobble like you're on a boat. That's my job!",
+            "There's a seagull on your roof. He's with me. Sorry.",
+            "I put a fish in your boot, for a snack later. No, it's a good fish!"
           ]
         },
         {
           "from": 10,
           "lines": [
-            "This house doesn't rock at all. First week, I kept falling out of bed. Ha!",
-            "I told the gulls I'd a home to go to. They were very rude about it.",
-            "I've had days I caught nothing at all, and came home, and look. There's you.",
-            "Half of what I say's a joke. You've the knack of which half."
+            "This house doesn't rock at all! The first week, I kept falling out of bed. Ha!",
+            "I told the gulls I have a home now. They were very rude about it.",
+            "Some days I catch no fish at all. Then I come home, and look, there's you!",
+            "Half of what I say is a joke. You always know which half."
           ]
         },
         {
           "from": 12,
           "lines": [
-            "I used to say there were plenty of gulls. There were, too.",
-            "I laughed all the way up from the delta, and nobody'd said anything.",
-            "You can be quiet with me, if you like. I'm good at it now. Listen. Ha! Nearly.",
-            "I've put our chairs closer. It was the draught, I said. There's no draught."
+            "I used to say the gulls were company enough. You're much better.",
+            "I laughed all the way home from the delta, just from being happy.",
+            "We can sit quietly. I'm good at quiet now. Listen. Ha! Nearly made it.",
+            "I moved our chairs closer. I said it was because of the cold. It isn't cold."
           ]
         }
       ],
       "rain": [
-        "Call that wet? I've had drier dinners. Shift up, though.",
-        "The fish'll be having a lovely day. Let them. I'm stopping in."
+        "You call that wet? I've been much wetter. Still, scoot over.",
+        "The fish are having a lovely day. Let them. I'm staying in."
       ],
       "winter": [
-        "My line froze like a stick. I'd to knock on the water to be let in. Ha!",
-        "Salt in the bread and salt on the step. That's what you get for marrying the sea."
+        "My fishing line froze stiff. I had to knock on the ice to get in. Ha!",
+        "Salt in the bread, salt on the step. That's what you get for marrying a sailor."
       ],
       "kiss": "{name} starts to laugh, kisses you in the middle of it, and tastes of salt.",
-      "jealousy": "{name} hears of it by supper. She laughs, a little late, and gives the best fish to a gull.",
+      "jealousy": "{name} hears about it by supper. She forces a laugh, and gives her best fish to a gull.",
       "perk": "{name} has left an elderfruit on the table, in a bait tin. \"I washed it,\" she says. \"Mostly.\"",
-      "bouquet": "For me? You daft landlubber. I've nothing to put them in but a bucket. It's a good bucket.",
-      "token": "Yes! Ha! I'd a joke for this. I've had it for weeks. It's gone clean over the side.",
-      "vow": "I've had a boat to myself a good long while. There's always been room in it. I'd like it to be you.",
-      "after": "That's us tied up, both ends. You stop a while. You'll hear me laughing from the gate.",
-      "ask": "Don't laugh. I know, it's me that laughs. I'd like a child about the place, with a very small rod. Would you?",
-      "yes": "Ha! No, I'm not crying. It's spray. It is. It's spray.",
-      "notNow": "Right you are. Tide goes out, tide comes in. I'll ask it again."
+      "bouquet": "For me? You silly thing! All I have to put them in is a bucket. It's a good bucket.",
+      "token": "Yes! Ha! I had a joke ready for this for weeks, and I completely forgot it!",
+      "vow": "I've had my boat to myself for a long time. There's room for one more. I'd like it to be you.",
+      "after": "We're tied together now! Stay and have fun. You'll hear me laughing from the gate.",
+      "ask": "Don't laugh. I'm the one who laughs. I'd like a child, with a tiny fishing rod. Would you?",
+      "yes": "Ha! No, I'm not crying. It's sea water. It is! It's sea water.",
+      "notNow": "Okay. The tide goes out and comes back. I'll ask again."
     },
     "thalwen": {
       "lines": [
         {
           "from": 0,
           "lines": [
-            "Before I go, may I ask what it is that hangs behind the door? A coat. How patient of it.",
-            "I have made tea in the manner of the land. I believe the leaves should be wet.",
-            "Your house stays so still. One hardly knows which way it is facing."
+            "Before I go, what is that hanging behind the door? A coat! How nicely it waits.",
+            "I made tea the way land people do. I think the leaves are meant to be wet?",
+            "Your house stays so very still. Under the sea, everything sways."
           ]
         },
         {
           "from": 10,
           "lines": [
-            "I had thought of leaving today. But the kettle was on, and it seemed discourteous.",
-            "I packed a cup, and then I needed it. It is always so.",
+            "I thought of leaving today. But the kettle was on, and leaving seemed rude.",
+            "I packed my cup, and then I needed it. That always happens.",
             "The tide asked after you. I said that you were well, and muddy.",
-            "Tomorrow, perhaps, I shall finish packing. Is there more of the bread?"
+            "Maybe I will finish packing tomorrow. Is there any more bread?"
           ]
         },
         {
           "from": 12,
           "lines": [
-            "I have quite lost the lid of my trunk. I find that I have not looked for it.",
-            "Before I go, I should like to see what comes up in your field. And then what comes up after.",
-            "There was something that I had to do. It has not come back to me. You do, every evening.",
-            "You say 'home', and I look round to see whose. Then I remember. It is very pleasant."
+            "I lost the lid of my travel trunk. I have not even looked for it.",
+            "Before I go, I want to see what grows in your field. And what grows after that.",
+            "I forget what I had to go and do. It never comes back to me. But you do, every evening.",
+            "You say \"home\", and I wonder whose. Then I remember it is mine too. That is very nice."
           ]
         }
       ],
       "rain": [
-        "How kind. The sea has sent a little of itself, so that I should not have to go down.",
-        "It is all falling the one way. Where I come from, water is allowed to choose."
+        "How kind. The sea sent some water up to me, so I do not have to go down to it.",
+        "The rain all falls one way. Where I come from, water can go any way it likes."
       ],
       "winter": [
-        "The water has gone hard. I knocked, and nobody came. I shall call again in spring.",
-        "Your trees take everything off just as it gets cold. I did not like to remark on it."
+        "The water has gone hard. I knocked, and nobody answered. I will try again in spring.",
+        "Your trees take off all their leaves just when it gets cold. How very odd of them."
       ],
-      "kiss": "{name} asks, very politely, if she may, and kisses you as if there were no tide to catch.",
-      "jealousy": "{name} hears of it by supper. She puts one spoon in her trunk. A little later, she takes it out.",
-      "perk": "{name} has left an elderfruit on the table, in a shell. \"Before I go,\" says the note. She has not gone.",
-      "bouquet": "These are cut, and still they open? How very hopeful of them. I had better stay and watch.",
-      "token": "Yes. I was to leave tomorrow, you know. I shall say that I am prevented.",
-      "vow": "I came up out of the sea to do one small thing, and I stayed to tea. I should like to go on staying to tea.",
-      "after": "Is that all? At home it takes a hundred tides. Come when you are ready. I am not leaving tomorrow.",
-      "ask": "Before I go, there is a thing I have wondered. That little room looks so ready. Might we have a child in it, do you think?",
-      "yes": "How lovely. Then I certainly cannot leave tomorrow.",
-      "notNow": "Of course. Tomorrow, perhaps. I have a great many of those."
+      "kiss": "{name} asks very politely if she may, then kisses you as if she is in no hurry at all.",
+      "jealousy": "{name} hears about it by supper. She packs one spoon in her trunk. Later, she takes it out.",
+      "perk": "{name} has left an elderfruit on the table, in a shell, marked \"Before I go\". She stayed.",
+      "bouquet": "Picked flowers still open up? How hopeful of them. I had better stay and watch.",
+      "token": "Yes. I was going to leave tomorrow, you know. Now I simply cannot.",
+      "vow": "I came out of the sea to do one small thing, and stayed for tea. I want to stay for always.",
+      "after": "Is that all? At home a wedding takes a hundred tides. Come when you are ready. I am staying.",
+      "ask": "Before I go, I have wondered something. That little room looks so ready. Might we have a child?",
+      "yes": "How lovely! Then I certainly cannot leave tomorrow.",
+      "notNow": "Of course. Another tomorrow, maybe. I have lots of those."
     }
   }
 }
