@@ -33,7 +33,7 @@ def ramp(text):
 
 
 SKY = ramp("0c0f27 11153a 181d49 212757 2d3266 323869")
-FELLS = ramp("20264f 283060 333b6e")
+FELLS = ramp("20264f 283060 3a4377")
 LAND = [
     ramp("1b2549 223056 2c3d62"),
     ramp("151f3f 1b2b4b 253a57"),
@@ -175,29 +175,49 @@ BRIGHT += [(24, 118, 0), (127, 112, 0), (214, 139, 0), (291, 34, 0), (66, 158, 0
 
 
 def draw_fells():
+    """One true peak, a broad shoulder beside it, and long low ridges, faces set by hand."""
     top = line(
-        [(0, 193), (30, 184), (62, 194), (98, 169), (122, 183), (146, 174), (184, 196)]
-        + [(222, 200), (258, 188), (286, 197), (322, 182), (360, 192), (640, 192)],
-        1.6,
+        [(0, 199), (14, 194), (44, 192), (58, 197), (72, 190), (97, 166), (113, 181), (124, 187)]
+        + [(142, 181), (166, 184), (186, 194), (208, 201), (232, 196), (262, 193), (284, 195), (300, 200)]
+        + [(318, 194), (340, 186), (640, 186)],
+        1.3,
         11,
     )
     mask = YY >= top[None, :]
     deep = YY - top[None, :]
     v = np.full((H, W), 1.4)
-    # Each peak has one crooked spur: pale on its left, in shade on its right.
-    peaks = [(30, 0, 62), (98, 62, 124), (146, 124, 214), (258, 214, 288), (322, 288, 640)]
-    bend = 2.5 * noise1(H, 8, 23) + 1.5 * noise1(H, 3, 24)
-    small = noise2(H, W, 7, 6, 25)
-    for px, x0, x1 in peaks:
-        here = (XX >= x0) & (XX < x1)
-        for shift, near, pale in ((0, 0, 2.5), (-15, 9, 1.6), (17, 9, 1.4)):
-            spur = px + shift + 0.45 * shift / 15 * deep + bend[:, None]
-            off = XX - spur
-            v = np.where(here & (deep > near) & (off < 0) & (off > -2 - deep * 0.42), pale, v)
-            v = np.where(here & (deep > near) & (off >= 0) & (off < 4 + deep * 0.42), 0.4, v)
-    v = np.where((small > 0.5) & (v < 2), v - 0.8, v)
-    v = np.where(deep > 24, 1.4, v)
+    # Faces are rock: their edges wander a little.
+    wy = np.clip(YY + np.round(1.6 * noise2(H, W, 4, 6, 26)), 0, H - 1).astype(int)
+    wx = np.clip(XX + np.round(3.2 * noise2(H, W, 3.5, 7, 27)), 0, W - 1).astype(int)
+    for shapes, tone in ((FELL_SHADE, 0.4), (FELL_LIGHT, 2.5)):
+        for pts in shapes:
+            v[polymask(pts)[wy, wx]] = tone
+    v = np.where(noise2(H, W, 6, 11, 25) > 0.62, v - 1, v)
+    v = np.where(deep > 34, 1.4, v)
     sky_paint(mask, np.clip(v, 0, 2.9), FELLS, 0, 3)
+
+
+FELL_LIGHT = [
+    # The peak: a broad face to the left, broken by one gully.
+    [(97, 160), (99, 174), (96, 181), (99, 188), (94, 198), (87, 204), (89, 194), (84, 196), (76, 206), (72, 206), (82, 186), (86, 176)],
+    [(68, 194), (74, 190), (70, 197), (60, 206), (56, 206)],
+    # The shoulder: slanted slips of a wide slope.
+    [(138, 179), (150, 180), (143, 186), (131, 190)],
+    [(130, 193), (145, 189), (139, 196), (124, 202)],
+    [(152, 185), (163, 184), (156, 190), (148, 192)],
+    # Low ridges: only their upper edge is pale.
+    [(12, 192), (42, 190), (50, 194), (33, 196), (22, 195)],
+    [(240, 193), (272, 191), (280, 194), (262, 196), (252, 195)],
+    [(322, 191), (334, 186), (334, 193), (326, 196)],
+]
+FELL_SHADE = [
+    [(97, 160), (114, 180), (124, 190), (121, 206), (112, 200), (108, 206), (94, 206), (99, 188), (96, 181), (99, 174)],
+    [(164, 184), (188, 194), (204, 202), (180, 204), (168, 198), (158, 203), (156, 193)],
+    [(44, 194), (60, 198), (54, 204), (38, 201)],
+    [(12, 199), (30, 200), (20, 205), (2, 205)],
+    [(272, 196), (298, 200), (290, 205), (264, 203)],
+    [(214, 201), (238, 199), (226, 205), (206, 206)],
+]
 
 
 def grove(cx, by, n, spread, size, colours, seed):
@@ -582,6 +602,8 @@ def draw_door():
             put(x + 1, y + 1, IRON, 0)
     for dx, dy, v in RING:
         put(471 + dx, 203 + dy, IRON, v, -1 if dx < 3 else 1, -1 if dy < 3 else 1)
+    for x in range(473, 477):
+        put(x, 211, WOOD, 0)
     # Posts, a bowed lintel.
     beam([(406, 104), (419, 104), (420, 304), (405, 304)], 601, 3)
     beam([(531, 104), (544, 104), (545, 304), (531, 304)], 602, 2)
@@ -790,6 +812,83 @@ def draw_house():
 # ---------------------------------------------------------------- lamplight
 
 
+REACH = (226, 172, 124, 80, 42)
+
+
+def streaks(n, low, high, seed):
+    """How far the light runs along each grain line: lines 1 to 3 wide, never two alike."""
+    r = np.random.default_rng(seed)
+    out, last = [], 0.0
+    while len(out) < n:
+        far = r.uniform(low, high)
+        if abs(far - last) < (high - low) * 0.3:
+            continue
+        out += [far] * int(r.choice([1, 2, 2, 3]))
+        last = far
+    return np.array(out[:n])
+
+
+def follow(b, d, flat):
+    """Let the edges of the pool follow what they fall on: grain, boards, slabs and ruts."""
+    half = np.zeros((H, W), bool)
+
+    def step_down(where, starts, jag, soft=6):
+        """Band k + 1 begins below starts[k], broken by the grain; a mixed tone above it."""
+        band = np.zeros((H, W), int)
+        near = np.zeros((H, W), bool)
+        for start in starts:
+            edge = start + jag[None, :]
+            band += YY >= edge
+            near |= (YY < edge) & (YY >= edge - soft - (XX * 7 % 5)[:, :])
+        b[where] = band[where]
+        half[where] = near[where]
+
+    up = streaks(W, -7, 7, 820)
+    wood = mat == WOOD
+    step_down(wood & (XX >= 332) & (XX <= 345) & (YY < 197), (94, 140, 184), up)
+    jamb = (XX >= 405) & (XX <= 420) & (YY > 105) & (YY < 304)
+    step_down(wood & jamb, (60, 126, 180, 222, 262), up)
+    step_down(wood & (XX >= 531) & (XX <= 545) & (YY > 108) & (YY < 304), (128, 204), up)
+    # The door: each plank keeps the light a little lower than the one before it.
+    planks = [(465, 479), (479, 491), (491, 503), (503, 516), (516, 531)]
+    falls = [(60, 134, 206, 268), (90, 152, 226), (112, 170, 250), (124, 190), (142, 212)]
+    leaf = (wood | (mat == IRON)) & (YY > 106) & (YY < 303)
+    for (x0, x1), starts in zip(planks, falls):
+        slope = up + (XX[0] - x0) * 1.2
+        step_down(leaf & (XX >= x0) & (XX < x1), starts, slope)
+    # The lintel's light runs out in a few long streaks.
+    ends = np.full(H, 482)
+    for y0, y1, x in ((92, 95, 476), (95, 97, 503), (97, 100, 484), (100, 102, 516), (102, 105, 490), (105, 107, 505)):
+        ends[y0:y1] = x
+    lintel = wood & (YY >= 91) & (YY < 112) & (XX >= 398) & (XX < 553)
+    b[lintel] = (XX < ends[:, None])[lintel]
+    # The shutter only catches light on edges that look toward the lamp, and on its sill.
+    shutter = (XX >= 563) & (XX < 618) & (YY >= 123) & (YY < 188)
+    sill = (YY >= 181) & (XX < 588 + (YY * 5 % 7) * 2)
+    b[shutter] = ((face[:, :, 0] < 0) & (YY > 138) & (XX < 595) | sill)[shutter]
+    # Plaster is smooth: one plain arc.
+    cob = mat == COB
+    arc = np.repeat(np.repeat((d * 1.075)[::2, ::2], 2, 0), 2, 1) * (1 + 0.02 * noise2(H, W, 14, 22, 822))
+    b[cob] = sum((arc < reach).astype(int) for reach in REACH)[cob]
+    # Slabs and ruts: every row or two the edge shifts along.
+    row = np.zeros((H, W))
+    for seed, low in ((823, 0), (824, 330), (825, 470)):
+        row[:, low:] = streaks(H, -9, 9, seed)[:, None]
+    row += 5 * noise2(H, W, 1.6, 14, 826)
+    slab = (mat == STONE) & (YY >= 299) & (YY < 317) & (XX >= 366) & (XX < 566)
+    slab |= (mat == VOID) & (lvl > 0) | (mat == PATH)
+    away = d + row * np.where(mat == PATH, 1.5, 1)
+    b[slab] = sum((away < reach).astype(int) for reach in REACH)[slab]
+    # Grass breaks the edge up into tufts.
+    tufts = 1.1 * d + 24 * noise2(H, W, 1.8, 7, 827) + 30 * noise2(H, W, 4, 21, 828) + np.where(flat, (YY - 312) * 0.9, 0)
+    grass = mat == GRASS
+    tufts -= 26 * (cell[:, :, 1] != YY)  # standing blades catch it farther out than the turf
+    rag = sum((tufts < reach).astype(int) for reach in REACH)
+    b[grass] = clean(rag, grass, 3)[grass]
+    b[(mat == PATH) & (XX < 176) & (YY < 304)] = 0  # the far bend stays in the dark
+    return b, half
+
+
 def settle(b):
     """Swallow small islands: each pixel takes the commonest band around it."""
     votes = []
@@ -830,25 +929,28 @@ def bands():
     floor = np.hypot(bx - lx, (by - 310) * 3.1)
     d = np.where(flat, floor, wall)
     rough = np.repeat(np.repeat(noise2(H // 2 + 1, W // 3 + 1, 5, 5, 801), 2, 0), 3, 1)[:H, :W]
+    plain = np.where(flat, np.hypot(XX - lx, (YY - 310) * 3.1), np.hypot(XX - lx, (YY - ly) * 1.04))
     d = d * (1 + np.where(flat, 0.24, 0.09) * rough) + np.where(flat, (YY - 312) * 0.9, 0)
     b = np.zeros((H, W), int)
-    for reach in (226, 172, 124, 80, 42):
+    for reach in REACH:
         b += d < reach
     b = settle(b)
+    b, half = follow(b, plain, flat)
     # The lamp's own roof holds the light off the wall straight above it.
     lean = np.abs(XX - lx) / np.maximum(1, ly - 30 - YY)
-    b -= (YY < ly - 34) & (lean < 0.3 + 0.03 * rough) & (b > 1)
+    b -= (YY < ly - 34) & (lean < 0.3 + 0.03 * rough) & (b > 1) & (mat == STONE)
     # Its foot stands in its own shade.
     b -= 2 * (np.hypot((XX - lx) / 15, (YY - 312) / 3.2) < 1)
-    return b
+    return b, half
 
 
 def cast(b):
-    """Shadows thrown away from the lamp."""
+    """Shadows thrown away from the lamp: bands lost, and ramp steps lost inside a band."""
+    sink = np.zeros((H, W), int)
     lx, ly = LAMP
     # The door post stands proud: a slip of shade behind it, wider away from the flame.
     for y in range(112, 300):
-        w = 5 + abs(y - ly) * 0.05
+        w = 6 + abs(y - ly) * 0.05 + (0, 5, 2, 8, 4, 9, 1)[y // 2 % 7] * (y > 284)
         b[y, 420 : int(420 + w)] -= 2
     b[108:113, 420:531] -= 1
     # Pebbles and the bigger tufts beside the track throw long thin shades outward.
@@ -862,23 +964,36 @@ def cast(b):
         wide = max(1.2, w * 0.36)
         side = polymask([(mx - dy * w * 0.6, my - wide), (mx + dx * far, my + dy * far), (mx + dy * w * 0.6, my + 1)])
         drop |= side & ((mat == PATH) | (mat == GRASS)) & (face[:, :, 1] == 0)
-    b = np.where(drop & (b > 0), np.maximum(0, b - 2), b)
+    sink[drop] = 1
+    b = np.where(drop & (b > 0), np.maximum(1, b - 1), b)
     # The wheel's rim throws a second, wider rim on the wall.
     e = np.hypot((XX - 594 - 12) / 34, (YY - 276 + 1) / 40)
     ring = (e < 1.0) & (e > 0.86) & (YY < 312) & ((mat == STONE) | (mat == COB))
-    b = np.where(ring & (b > 0), b - 1, b)
-    return b
+    b = np.where(ring & (b > 0), np.maximum(1, b - 1), b)
+    sink[ring] = 2
+    # The stones behind the hood, where the lamp shades its own wall.
+    hood = np.hypot((XX - lx) / 21, (YY - 266) / 15) + 0.12 * noise2(H, W, 4, 5, 829) < 1
+    sink[hood & (mat == STONE)] = 1
+    return b, sink
+
+
+def lit_step(m, v, band):
+    if band == 1:
+        return DUSK[m][int(np.clip(v, 0, 5))]
+    span, start = SPAN[band]
+    return GLOW[m][int(np.clip(round(max(0, v) * span + start), 0, 8))]
 
 
 def light():
-    b = bands()
-    b = cast(b) - np.minimum(np.minimum(dim, 2), np.maximum(0, b - 1))
+    b, half = bands()
+    b, sink = cast(b)
+    b = b - np.minimum(np.minimum(dim, 2), np.maximum(0, b - 1))
     b[(mat == 0) | ((mat == VOID) & (lvl == 0))] = 0
     b[(YY < 312) & (XX < 330) & (mat != GRASS) & (mat != PATH) & (mat != STONE) & (mat != THATCH)] = 0
     b[mat == THATCH] = 0  # the roof hangs clear of the pool
     b = np.clip(b, 0, 5)
     # No lone pixels along the edge of a band.
-    b = clean(b, mat > 0, 2)
+    b = clean(b, (mat > 0) & (mat != WOOD) & (mat != IRON), 2)
     out = night()
     lx, ly = LAMP
     for y, x in zip(*np.nonzero(b)):
@@ -891,11 +1006,18 @@ def light():
         if fx or fy:
             v = v - (1 if fy < 0 and dy > 0 and turn < 0 else 0)
             v = v + (1 if turn > 0.45 else -1 if turn < -0.45 else 0)
-        if b[y, x] == 1:
-            out[y, x] = DUSK[m][int(np.clip(v, 0, 5))]
-            continue
-        span, start = SPAN[b[y, x]]
-        out[y, x] = GLOW[m][int(np.clip(round(max(0, v) * span + start), 0, 8))]
+        v = max(0, v - sink[y, x])
+        c = lit_step(m, v, b[y, x])
+        if half[y, x] and b[y, x] < 5:
+            up = lit_step(m, v, b[y, x] + 1)
+            c = tuple((p + q) // 2 for p, q in zip(c, up))
+        if m == GRASS and 1 < b[y, x] < 5:
+            # Away from the step the green is dull, still half in the night.
+            c = tuple(round(p * 0.66 + q * 0.34) for p, q in zip(c, NIGHT[PATH][min(5, v)]))
+        out[y, x] = c
+    # The dark line where the lamp stands, and one glint on the door's ring.
+    out[313, 379:406] = GLOW[STONE][1]
+    out[208, 471] = GLOW[IRON][8]
     # A single bright pixel on a stone is a speck: give it its brightest neighbour.
     sums = out.astype(int).sum(2)
     for y, x in zip(*np.nonzero((b > 1) & (mat == STONE))):
@@ -1037,6 +1159,7 @@ def road_lamp(kind):
     bar(31, 74, 8, 2, d)
     bar(10, 76, 29, 1, d)
     bar(11, 77, 27, 1, k)
+    bar(11, 78, 27, 2, k)
     bar(12, 78, 4, 2, d)
     bar(22, 78, 5, 2, d)
     bar(33, 78, 4, 2, k)
