@@ -287,7 +287,7 @@ export function loadCask(
   const { base, quality } = splitQuality(item);
   g.inventory.remove(item);
   c.job = { item: base, quality, since: g.day.clock.day };
-  return { ok: true, note: `${nameOf(base)} is laid down to age.` };
+  return { ok: true, note: `${nameOf(base)} is put away to age.` };
 }
 
 /** Take the good out at the quality it has reached. */

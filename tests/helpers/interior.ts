@@ -420,7 +420,7 @@ const RAW_AISLE_EXCEPTIONS: Record<
       "12,3",
     ],
     reason:
-      "P1 plan (note 136, 2026-12-14), drawn 1 wide on purpose: the kitchen and pantry corners (x 8 to 22, y 3 to 8), the couple's gated door nook (4 and 7,13), and the round parlour's rim beside the central stove (x 14 and 17, y 15 to 18). None is the only way through a room.",
+      "P1 plan (note 136, 2026-12-14), drawn 1 wide on purpose: the kitchen and pantry corners (x 8 to 22, y 3 to 8), the couple's gated door nook (4 and 7,13), and the round parlor's rim beside the central stove (x 14 and 17, y 15 to 18). None is the only way through a room.",
   },
   "burrow-young": {
     tiles: [

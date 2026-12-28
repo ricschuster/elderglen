@@ -749,7 +749,7 @@ export function swing(farm: FarmScene, weapon: WeaponDef): void {
       farm,
       c.x,
       c.y - 12,
-      (damage < boosted ? `${damage} (armour)` : `${damage}`) +
+      (damage < boosted ? `${damage} (armor)` : `${damage}`) +
         (hit.lucky ? " x2" : ""),
       hit.lucky ? "#ffd84a" : "#ffffff",
     );

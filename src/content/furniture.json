@@ -224,7 +224,7 @@
   },
   {
     "id": "furniture-catalogue",
-    "name": "Brimmer Catalogue",
+    "name": "Brimmer Catalog",
     "price": 200000,
     "color": "#c8a24a",
     "catalogueBook": true,
@@ -233,7 +233,7 @@
   },
   {
     "id": "human-catalogue",
-    "name": "Human Country Catalogue",
+    "name": "Human Country Catalog",
     "price": 100000,
     "color": "#b8935a",
     "catalogueBook": true,
@@ -242,7 +242,7 @@
   },
   {
     "id": "elf-catalogue",
-    "name": "Elf Catalogue",
+    "name": "Elf Catalog",
     "price": 150000,
     "color": "#8fb8a0",
     "catalogueBook": true,
@@ -251,7 +251,7 @@
   },
   {
     "id": "dwarf-catalogue",
-    "name": "Dwarf Catalogue",
+    "name": "Dwarf Catalog",
     "price": 180000,
     "color": "#8a8f98",
     "catalogueBook": true,
@@ -260,7 +260,7 @@
   },
   {
     "id": "wizard-catalogue",
-    "name": "Wizard Catalogue",
+    "name": "Wizard Catalog",
     "price": 250000,
     "color": "#6a5aa8",
     "catalogueBook": true,
@@ -851,7 +851,7 @@
   },
   {
     "id": "favour-shelf",
-    "name": "Favour shelf",
+    "name": "Favor shelf",
     "price": 320,
     "color": "#8a5a3a",
     "catalogue": true,

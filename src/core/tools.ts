@@ -593,7 +593,7 @@ const REASONS: Record<string, string> = {
   "machine busy": "It is still working.",
   "machine empty": "It is empty.",
   "cask outside cellar": "Casks only age goods in the cellar.",
-  "cask busy": "The cask is already ageing something.",
+  "cask busy": "The cask is already aging something.",
   "cask empty": "The cask is empty.",
   "cask not empty": "Take the good out of the cask first.",
   "cask will not take that": "A cask takes wine, mead, beer and cheese.",

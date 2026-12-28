@@ -175,7 +175,7 @@
     "map": "green",
     "sights": [
       {
-        "name": "A neighbour",
+        "name": "A neighbor",
         "line": "My giant squash didn't win last year. This year I brought two, just in case."
       },
       {
@@ -338,7 +338,7 @@
     "opens": 720,
     "closes": 1080,
     "ends": 1320,
-    "blurb": "A long table in the hall, a fire in the grate, and a gift for the neighbour whose name you drew.",
+    "blurb": "A long table in the hall, a fire in the grate, and a gift for the neighbor whose name you drew.",
     "counter": [
       {
         "item": "fireside-chair",

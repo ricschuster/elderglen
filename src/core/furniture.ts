@@ -679,7 +679,7 @@ export function takeCatalogueCopy(
   style: FurnitureStyle = "brimmer",
 ): Outcome {
   if (!catalogueStock(style).some((f) => f.id === id))
-    return fail("not in the catalogue");
+    return fail("not in the catalog");
   if (g.inventory.room(id) < 1) return fail("backpack full");
   g.inventory.add(id);
   return { ok: true, item: id };
@@ -694,7 +694,7 @@ export function catalogueProblem(
     style === "brimmer"
       ? g.catalogue
       : hasCatalogueItem(g, catalogueItemOf(style));
-  if (owned) return "You already own that catalogue.";
+  if (owned) return "You already own that catalog.";
   if (g.houseTier < CATALOGUE_MIN_TIER)
     return "The carpenter offers it after your first house upgrade.";
   const price = cataloguePrice(style);

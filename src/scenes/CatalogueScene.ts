@@ -31,7 +31,7 @@ export class CatalogueScene extends Phaser.Scene {
   create(): void {
     const { message } = frame(
       this,
-      `${STYLE_NAMES[this.style]} Furniture Catalogue`,
+      `${STYLE_NAMES[this.style]} Furniture Catalog`,
       () => this.close(),
     );
     this.message = message;

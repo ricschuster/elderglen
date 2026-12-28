@@ -84,7 +84,7 @@ room and the Last Seat (locked until the last other bundle). A bundle that canno
 FINDING. One screenshot per room.
 
 `node scripts/playtest/smoke.mjs` (about 75 seconds) opens the newer scenes once each, including the
-hat box Collections row, buying and placing the Furniture Catalogue, taking a copy, and the
+hat box Collections row, buying and placing the Furniture Catalog, taking a copy, and the
 morning report, and fails on any console error.
 
 `npm run playtest:sweep` opens every festival and every heart event in the real game, in parallel browser

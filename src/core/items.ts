@@ -530,7 +530,7 @@ export const ANIMAL_CATALOGUE = "animal-catalogue";
 export const ANIMAL_CATALOGUE_PRICE = 5000;
 items.set(ANIMAL_CATALOGUE, {
   id: ANIMAL_CATALOGUE,
-  name: "Animal Catalogue",
+  name: "Animal Catalog",
   sellPrice: 0,
   keep: true,
 });
@@ -691,7 +691,7 @@ const GROUPS: [string, string[]][] = [
   ["Rings", RINGS.map((r) => r.id)],
   ["Boots", BOOTS.map((b) => b.id)],
   [
-    "Wood and fibre",
+    "Wood and fiber",
     [
       "wood",
       "hardwood",

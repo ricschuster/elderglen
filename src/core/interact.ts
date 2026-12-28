@@ -752,7 +752,7 @@ function actionTarget(
         open("crafting", { bench: { mapId, x, y } }),
       );
     if (furnitureById(piece)?.catalogueBook)
-      return target("Read the catalogue", () =>
+      return target("Read the catalog", () =>
         open("catalogue", { style: catalogueStyleOf(piece) ?? "brimmer" }),
       );
     if (piece === ORIEL_TRUNK && trunkClosed(g))

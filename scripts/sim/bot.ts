@@ -234,7 +234,7 @@ const BED_TIME = 24 * 60;
 /**
  * Bundles the bot does not play for: none now. Artisan Goods is played by
  * crafting a preserves jar and a bee house, running them for jam, pickles and
- * honey, and planting a fruit tree a month ahead (`tendArtisan`). Winter Foraging, Autumn Crops and Quality Crops
+ * honey, and planting a fruit tree a month ahead (`tendArtisan`). Winter Foraging, Fall Crops and Quality Crops
  * are played now that the bot farms through fall and winter (it clears weeds
  * to find soil). Woodland is played by chopping trees, cutting weeds and
  * breaking rocks on the farm and on mine floor 1. The Smith's is played by

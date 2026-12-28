@@ -38,7 +38,7 @@ const EMPTY_NAMES: Record<string, string> = {
   boots: "Boots",
   hat: "Hat",
   shirt: "Shirt",
-  pants: "Trousers",
+  pants: "Pants",
 };
 
 /**

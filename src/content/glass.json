@@ -5,7 +5,7 @@
       "seasons": ["spring", "summer", "fall"]
     },
     {
-      "text": "Rain waters your tilled soil for you. A wet morning is a free one.",
+      "text": "Rain waters your hoed ground for you. A rainy morning saves you the work.",
       "seasons": ["spring", "summer", "fall"]
     },
     {
@@ -17,7 +17,7 @@
       "seasons": ["spring", "summer", "fall", "winter"]
     },
     {
-      "text": "When a season turns, field crops that do not belong to the new one wither overnight.",
+      "text": "When a season turns, crops in the fields that do not belong to the new one die overnight.",
       "seasons": ["spring", "summer", "fall"]
     },
     {
@@ -33,7 +33,7 @@
       "seasons": ["spring", "summer", "fall", "winter"]
     },
     {
-      "text": "A neighbour takes one gift a day, and two a week count.",
+      "text": "A neighbor takes one gift a day, and two a week count.",
       "seasons": ["spring", "summer", "fall", "winter"]
     },
     {
@@ -45,7 +45,7 @@
       "seasons": ["spring", "summer", "fall", "winter"]
     },
     {
-      "text": "A word with a neighbour once a day brings you a little closer.",
+      "text": "A word with a neighbor once a day brings you a little closer.",
       "seasons": ["spring", "summer", "fall", "winter"]
     },
     {
@@ -65,7 +65,7 @@
       "seasons": ["spring", "summer", "fall", "winter"]
     },
     {
-      "text": "Where a mine floor crawls with creatures and shows no ladder, beat them all to find it.",
+      "text": "If a mine floor is full of creatures and has no ladder, beat them all to find it.",
       "seasons": ["spring", "summer", "fall", "winter"]
     },
     {
@@ -93,7 +93,7 @@
       "seasons": ["spring", "summer", "fall", "winter"]
     },
     {
-      "text": "There is no grazing in winter, so lay in hay while the grass is up.",
+      "text": "There is no grazing in winter, so save up hay while the grass is growing.",
       "seasons": ["spring", "summer", "fall"]
     },
     {
@@ -105,7 +105,7 @@
       "seasons": ["winter"]
     },
     {
-      "text": "Still be out at two in the morning and you will drop where you stand, and wake poorer.",
+      "text": "If you are still out at 2:00, you will pass out and wake up with less money.",
       "seasons": ["spring", "summer", "fall", "winter"]
     }
   ],
@@ -154,10 +154,10 @@
   "voice": {
     "weather": "Clouds gather in the old glass, and a far voice reads the sky.",
     "luck": "The silver needle stirs and settles.",
-    "tip": "An old voice murmurs behind the glass.",
+    "tip": "An old voice whispers behind the glass.",
     "recipe": "{teller} steps close in the glass, sleeves rolled.",
-    "repeat": "{teller} again, going over Sunday's dish.",
-    "noRecipe": "The glass is quiet. Neighbours share their cooking on Sunday, and once more on Wednesday.",
+    "repeat": "{teller} again, showing Sunday's dish once more.",
+    "noRecipe": "The glass is quiet. Neighbors share their cooking on Sunday, and once more on Wednesday.",
     "learned": "You write it down. It is yours for good.",
     "known": "You know this one already.",
     "lantern": "Your lantern adds to it until morning."
@@ -165,23 +165,23 @@
   "luck": [
     {
       "word": "Very poor",
-      "line": "Fish keep low and the rock keeps its secrets. A fine day for chores."
+      "line": "Fish stay deep and rocks give very little. A good day for chores."
     },
     {
       "word": "Poor",
-      "line": "The day drags its feet a little."
+      "line": "The day is a bit slow."
     },
     {
       "word": "Ordinary",
-      "line": "Neither here nor there. An honest day."
+      "line": "Not good, not bad. Just a normal day."
     },
     {
       "word": "Good",
-      "line": "The day leans your way, on the water and under the hill."
+      "line": "The day is on your side, fishing and in the mines."
     },
     {
       "word": "Very good",
-      "line": "Rare fish are about, and the mine feels generous."
+      "line": "Rare fish are swimming, and the mine is giving more."
     }
   ]
 }

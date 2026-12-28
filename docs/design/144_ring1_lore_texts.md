@@ -19,16 +19,14 @@ By Master Eustace Plum, schoolmaster.
 > The ruin called the Long Table is a barn. It is long because the barn was long. The stone in its
 > doorway is a doorstop.
 >
-> The bridge was carried off by a flood, or a giant, or, as my grandfather maintained, a mule of unusual
-> resolve.
+> The bridge was carried off by a flood, or a giant, or, as my grandfather always said, a very stubborn mule.
 >
-> Our habit of laying a plate too many at Midwinter comes of poor counting. I have tried to correct it
-> in the young, without result.
+> Our habit of laying a plate too many at Midwinter comes from bad counting. I have tried to fix it in the children, but it has not worked.
 >
-> Some hold that there was once a king. I have asked my oldest neighbour, who is ninety, and she never
+> Some say there was once a king. I have asked my oldest neighbor, who is ninety, and she never
 > met him.
 >
-> This concludes the history. The remaining forty pages of this book are blank, and may be used for sums.
+> That is the end of the history. The remaining forty pages of this book are blank, and may be used for doing math.
 
 ### `page-02` Road Pudding, for Sixty
 
@@ -37,7 +35,7 @@ By Old Nan Ladle, cook.
 > Take six loaves gone hard. If yours have not gone hard you are baking too few or eating too many.
 > Soak them in milk. Add eggs, honey, and raisins, one hatful. Use a clean hat.
 >
-> Bake until the top is the colour of a good saddle. Cut it into as many pieces as there are people, and
+> Bake until the top is the color of a good saddle. Cut it into as many pieces as there are people, and
 > then once more.
 >
 > Do not ask me whose the last piece is. It belongs to whoever comes in while you are asking.
@@ -49,16 +47,15 @@ By Old Nan Ladle, cook.
 
 From _A Gentleman's Guide to the West_, by Lorimer Spratt.
 
-> West of the river the maps show a bog, and I am content to believe them. The bridge is gone, and one
-> seldom takes away a bridge to somewhere nice.
+> West of the river the maps show a bog, and I am happy to believe them. The bridge is gone, and people do not often take away a bridge to somewhere nice.
 >
-> Smoke rises from the bog each morning, in some forty neat columns. This is marsh gas. A smell of baking
-> is reported. This also is marsh gas.
+> Smoke rises from the bog each morning, in some forty neat lines. This is swamp gas. A smell of baking
+> is reported. This is also swamp gas.
 >
 > On the second evening a very short person rowed over and gave me a pie. I asked her what lay on the
 > other side. "Nothing much," she said, and asked if I was warm enough.
 >
-> I commend the pie. I cannot commend the bog. Distance: not worth measuring. Inns: none, naturally.
+> I can praise the pie. I cannot praise the bog. Distance: not worth measuring. Inns: none, of course.
 
 ### `page-04` Kitchen Ledger, Harvest Week, Lamp 388
 
@@ -66,7 +63,7 @@ By Marjory Ladle, head cook at the twelfth house.
 
 > Sent up the road to House 11, who had run out: loaves, 14. Loaves sent back: none.
 > Cheeses, 1, and one the mule had.
-> Onions, too many. Have apologised to House 11.
+> Onions, too many. Have said sorry to House 11.
 > Pears, 2 baskets, packed in moss by the elves, who will not be hurried.
 >
 > Seated here: 31. Asked to pay: none. Offered to: 30. Told them the usual. Write it in the book, and pay the
@@ -80,7 +77,7 @@ By Marjory Ladle, head cook at the twelfth house.
 
 By Sewal, clerk to the Queen of Kestrey.
 
-> _Lamp 1._ Aldith, who was a carter's daughter before she was a queen, hung a lamp on the sill of her
+> _Lamp 1._ Aldith, who was a cart driver's daughter before she was a queen, hung a lamp on the sill of her
 > own door at Highsill, so that her people could find it in the dark. In the morning nine strangers were
 > asleep in her kitchen. She fed them, and asked how far they had walked without a light. They told her.
 >
@@ -115,7 +112,7 @@ By Perkin, aged eleven, Lamp 139.
 
 By the Queen's usher, Lamp 71.
 
-> In every court the head is bared before a queen. At the twelfth house it is not, for this reason.
+> In every other court, people take off their hats for a queen. At the twelfth house it is not, for this reason.
 >
 > Serving Night goes round the houses, one each winter. When it first came to the twelfth, Queen Ysmay came
 > with it, to carry the soup. A stable boy saw who it was, snatched off his hat, and dropped it in. The Queen fished it out. Then she took off her crown, hung it on the
@@ -123,16 +120,15 @@ By the Queen's usher, Lamp 71.
 >
 > "Now," she said, "we are all dressed for the same work."
 >
-> Since that night hats stay on at this table, and crowns go on the nail. The usher wishes it recorded
-> that the nail is not a strong one.
+> Since that night hats stay on at this table, and crowns go on the nail. The usher wants it written down that the nail is not very strong.
 
 ### `page-08` The Four Shares, the Twelfth House's Copy
 
 Agreed at Highsill, Lamp 64.
 
-> The parties having eaten, it is agreed:
+> Now that everyone has eaten, we agree:
 >
-> That the elves shall plant the road and keep its wells sweet, since they will be here to see the trees grown.
+> That the elves shall plant the road and keep its wells clean, since they will be here to see the trees grown.
 >
 > That the dwarves shall bridge it and light it, and shall call no bridge finished while they can think of an
 > improvement.
@@ -176,7 +172,7 @@ By many hands.
 
 By Maud Applegarth, reeve.
 
-> I have been through the inn's books as I promised. They are honest and nearly legible.
+> I have been through the inn's books as I promised. They are honest, and I can almost read them.
 >
 > One line I cannot explain. It is in every year, back to the oldest: "Road's bed, one, no charge." It is
 > the small room upstairs. It is kept made up. Whoever carries the post sleeps there, has breakfast, and
@@ -185,10 +181,10 @@ By Maud Applegarth, reeve.
 > I asked the inn keeper who began it. Her mother, she said. I walked up the hill and asked her mother.
 > Hers.
 >
-> So I asked the carrier, a civil woman, mud to the knee. She said, "It is a good bed," and looked across
+> So I asked the carrier, a polite woman, mud to the knee. She said, "It is a good bed," and looked across
 > at the lamp in the Outpost window until she was satisfied with it.
 >
-> I have not struck out the line. I find I do not wish to be the reeve who did.
+> I have not crossed out the line. I find I do not wish to be the reeve who did.
 
 ### `page-11` To the Reeve, About the Spade
 
@@ -214,7 +210,7 @@ By Vesperine, of the elves who kept the road's trees.
 
 > _Blossom:_ late, and thin on the eastern side.
 >
-> _Bees:_ content.
+> _Bees:_ happy.
 >
 > _Travellers under the pears, first day of summer:_ eleven. Last year I counted forty.
 > Last year feels to me like this morning.
@@ -228,11 +224,11 @@ By Vesperine, of the elves who kept the road's trees.
 >
 > _Last leaf:_ I did not see it. We were called east, under our own trees.
 
-### `page-13` Lampwright's Tally
+### `page-13` The Lamp Keeper's Count
 
 By Ferrow, dwarf.
 
-> House 1. Lamp out. Oil full. Wick sound. Glass clean. Relit.
+> House 1. Lamp out. Oil full. Wick good. Glass clean. Relit.
 >
 > House 1. Out again.
 >
@@ -297,7 +293,7 @@ By Jessamy Reed, miller.
 
 By Anselm, clerk.
 
-> _Lamp 412._ I set down the houses in the order they went dark: the first, the second, the third, and so on to the
+> _Lamp 412._ I wrote down the houses in the order they went dark: the first, the second, the third, and so on to the
 > eleventh. It took more years than it should have for anyone to call it a list. In these years also **[scraped away]**.
 >
 > On the nineteenth night of winter Queen Edony set out from Highsill to keep Serving Night at the twelfth house, whose
@@ -335,12 +331,12 @@ By Edony, Winter 18, Lamp 412.
 > Anselm,
 >
 > Take the small places out. The ferry, the two mills, the valley at the end of the road, all of them. Take them off the
-> map and the tax roll and the list of good inns, that last one first. Where each one was, write something dull. For the
+> map and the tax list and the list of good inns, that last one first. Where each one was, write something dull. For the
 > valley put "bog". Nobody looks twice at a bog.
 >
 > Write that the river took their bridge. Rivers do not mind what is said about them.
 >
-> You will tell me I am fussing. Everybody has. I hope they are right, and then it can all be put back.
+> You will tell me I am worrying too much. Everybody has. I hope they are right, and then it can all be put back.
 >
 > It is a hard thing to forget people who never did anything but give us supper. It is also the only coat I have left to
 > put round them.
@@ -357,7 +353,7 @@ By Quoin, stonekeeper.
 
 > Hearthwell bridge. One arch, 61 stones. King Hamond's. My grandmother's grandmother cut it. Good work.
 >
-> Winter 26 and 27. Took it down. Not broken. Down. Propped the arch, crown stone out first, then a stone
+> Winter 26 and 27. Took it down. Not broken. Down. Held up the arch, crown stone out first, then a stone
 > each side by turns. River frozen, which helped.
 >
 > Every stone numbered on its underside. 1 to 60 carted to the quarry, stacked, covered.
@@ -368,7 +364,7 @@ By Quoin, stonekeeper.
 > No charge. Terms, spoken, hands on the table: when that table is full again, send for us and it goes
 > back up.
 >
-> Never took down a sound bridge before. Will not again.
+> Never took down a good bridge before. Will not again.
 >
 > Job open.
 
@@ -424,7 +420,7 @@ Verse 3, Rushie, on the dock at dusk:
 Verse 4, Thistle, reading aloud to the river:
 
 > They say the river took the bridge,
-> They say she went astray.
+> They say she lost her way.
 > We say whatever people say,
 > And lay the place each day.
 
@@ -435,7 +431,7 @@ Verse 5, under the end seat (`hall-scene-last-seat`):
 > And washed up every plate but one.
 > It's on the table yet.
 
-What each singer says after, once: Hattie, "That is all there is of it. Mind the cutlery." Walter, "That is
+What each singer says after, once: Hattie, "That is all there is of it. Watch out for the spoons." Walter, "That is
 the whole song. Short, but so are fish." Rushie, "Gran's. No idea who was late. Somebody!" Thistle, "It was
 in the back of a cookery book. I think it is the end."
 
@@ -506,7 +502,7 @@ words when asked. He takes the last verse for a proverb.
 >
 > One leans left and one leans right, now,
 > Lean them so they cannot fall.
-> Every one holds up its neighbour.
+> Every one holds up its neighbor.
 > That's the trick, and that is all.
 >
 > Leave the last one by the doorway,
@@ -540,14 +536,14 @@ draws back on the last word and returns.
 A skipping rhyme. Pim, Wren, Fitch and Toby on the green, dry mornings, and at the Hat Parade.
 
 > Hat on the farmer and hat on the cook,
-> Hat on the fellow who's stealing a look,
+> Hat on the lad who is sneaking a look,
 > Hat on the queen when she carries the stew,
 > Crown on the nail, and a hat on you!
 >
 > How many sitting? One, two, three.
 > How many places? More than we.
 > Who is it for, then? Nobody knows.
-> Skip right out and mind your toes!
+> Skip right out and watch your toes!
 
 ## 3. Fireside tales
 
@@ -555,10 +551,9 @@ A skipping rhyme. Pim, Wren, Fitch and Toby on the green, dry mornings, and at t
 
 Walter, the inn, 19:30 to 21:00.
 
-> Flood? That's what they tell children. It was a mule. My grandfather had it from his grandfather, who had it
-> from the mule's side.
+> Flood? That's what they tell children. It was a mule. My grandfather heard it from his grandfather, who heard it from the mule's side.
 >
-> Button, he was called. Big as a hayrick. One winter Button walks to the middle of the old bridge and stops.
+> Button, he was called. Big as a haystack. One winter Button walks to the middle of the old bridge and stops.
 > Won't go on, won't go back. They tried carrots. They tried a drum. Eleven days he stood there.
 >
 > Now, that was a polite sort of bridge. It had never had anybody stay. By the twelfth morning it was so
@@ -591,14 +586,14 @@ Hester, the square bench, or the inn in winter.
 
 Rosmarin, in the tower, at 3 hearts.
 
-> Sit down, mind the hedgehog. No, that's a brush. Mind the brush.
+> Sit down, watch the hedgehog. No, that's a brush. Watch the brush.
 >
 > Hats. You come in out of the cold and pull off your hat, and what have you said? You've said, "I'm smaller
 > than you." Nobody should have to say that with soup on the way. So, hats on. First it was a rule, then it
 > was manners, and now it's Cordelia.
 >
-> And the books! People think you write down a favour so you'll get it back. Goose feathers. If I pay you back
-> we're quits, good day, shut the gate. But if I owe you, I have to come by again, haven't I? You write it down
+> And the books! People think you write down a favor so you'll get it back. Nonsense. If I pay you back
+> we're even, goodbye, shut the gate. But if I owe you, I have to come by again, haven't I? You write it down
 > so it's never quite finished. That's what holds a valley up. That and badgers.
 >
 > I did know who began it. It's in the stew somewhere.
@@ -614,7 +609,7 @@ Korvi, the forge, after floor 81 has been reached.
 > An order came down once. Metal for twelve lamps, the warm kind, from the bottom. Best crew we had. They dug
 > enough for twelve and sent it up. Then they waited to be told to stop.
 >
-> Nobody came. So they thought, perhaps it's thirteen. You don't down tools on a guess.
+> Nobody came. So they thought, perhaps it's thirteen. You don't stop work just on a guess.
 >
 > Once a year my mother went to the top of the deep stair and shouted, "That will do, thank you." I do it now.
 > Some of them heard, I think. It's quieter on the left.
@@ -652,7 +647,7 @@ Read with Action. Capitals on stone. Every one is short enough for a sign box.
 | `carve-deep` | mine floor 120, the last hall | Wall slab | HERE THE WARM METAL ENDS. WE LEFT SOME. LEAVE SOME. |
 | `carve-oak` | `secret-woods`, a flat stone under the biggest border oak | Moss covered stone, not the spirit's statue | PLANTED FOR NO ONE YOU WILL MEET. SIT IN THE SHADE ANYWAY. |
 | `carve-milestone` | `forest`, by the camp road (72,46) | Leaning milestone. Below the words, a candle in fresh chalk | HIGHSILL, TWELVE LAMPS. SUPPER, NOT FAR. |
-| `carve-tower` | `forest`, the tower's doorstep | Worn step | TALLIES KEPT HERE. IF NOBODY ANSWERS WE HAVE FORGOTTEN YOU. KNOCK AGAIN. |
+| `carve-tower` | `forest`, the tower's doorstep | Worn step | WE KEEP COUNT HERE. IF NOBODY ANSWERS WE HAVE FORGOTTEN YOU. KNOCK AGAIN. |
 | `carve-stack` | `quarry`, a covered stack beside (46,26) | Neat old stack, each stone numbered | HEARTHWELL, 1 TO 60. KEEP DRY. 61 IS WITH THE WARDEN. |
 | `carve-footbridge` | `mountain`, the stone footbridge (50,37) | Parapet stone | QUOIN AND DAUGHTERS. NOT FINISHED. |
 | `carve-cove` | `cove`, a low rock on the shore near (12,30) | Shore rock | FORTY-ONE OF US CAME ASHORE HERE IN THE DARK. SOMEONE HAD LEFT BREAD. |

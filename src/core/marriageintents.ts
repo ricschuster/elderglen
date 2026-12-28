@@ -44,8 +44,8 @@ export function applyMarriageIntent(
       const to = intent.to;
       if (typeof to !== "string" || !players.has(to)) return "unknown player";
       // One spouse in all: a player promised or wed to a villager is spoken for (note 12).
-      if (villagerBound(g, by)) return "You are already promised or wed.";
-      if (villagerBound(g, to)) return "They are already promised or wed.";
+      if (villagerBound(g, by)) return "You are already engaged or married.";
+      if (villagerBound(g, to)) return "They are already engaged or married.";
       if (players.get(by).inventory.count(TOKEN) < 1)
         return "You need a promise token.";
       const r = pm.propose(b, by, to);
@@ -57,7 +57,7 @@ export function applyMarriageIntent(
       const accept = intent.kind === "accept-proposal";
       const open = pm.proposalFor(b, by);
       if (accept && villagerBound(g, by))
-        return "You are already promised or wed.";
+        return "You are already engaged or married.";
       const r = pm.respond(b, by, accept, g.day.clock.day);
       if (r.ok && open && !accept) refundToken(g, open.proposer);
       return reason(r);

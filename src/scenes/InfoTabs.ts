@@ -446,7 +446,7 @@ export class SocialScene extends Phaser.Scene {
         this.add.text(
           LIST_X + 160,
           LIST_TOP + 146,
-          "The grey hearts open when you court.",
+          "The gray hearts open when you court.",
           TEXT.small,
         ),
       );

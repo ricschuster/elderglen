@@ -10,7 +10,7 @@
   },
   {
     "id": "errand-letter-10",
-    "sender": "The neighbours",
+    "sender": "The neighbors",
     "title": "Thanks for your help",
     "body": "You've finished ten jobs from the job board, and you didn't miss a single one. The whole valley has noticed. Here is a little thank-you gift.",
     "trigger": {
@@ -23,7 +23,7 @@
   },
   {
     "id": "errand-letter-40",
-    "sender": "The neighbours",
+    "sender": "The neighbors",
     "title": "Forty errands and counting",
     "body": "Forty jobs done! We don't know how the valley got by before you came. Please take this gift. You've earned it.",
     "trigger": {
@@ -131,7 +131,7 @@
   },
   {
     "id": "fish-seed-letter",
-    "sender": "The harbour fishers",
+    "sender": "The harbor fishers",
     "title": "Every fish caught",
     "body": "We heard you've caught every ordinary fish in the valley! We saved a prize for the first person who did it: an elderfruit. Eat it, and you'll always have a bit more energy. The first one of us who tried it rowed home twice!",
     "trigger": {

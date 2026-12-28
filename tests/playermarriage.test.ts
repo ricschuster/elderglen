@@ -216,7 +216,7 @@ describe("token, expiry and calling off (owner, 2026-11-19)", () => {
     w.apply("p2", { kind: "propose", to: "p3" });
     w.apply("p3", { kind: "accept-proposal" });
     w.g.players.wallet("p3").money = 7;
-    expect(w.apply("p3", { kind: "file-divorce" })).toMatch(/not wed/);
+    expect(w.apply("p3", { kind: "file-divorce" })).toMatch(/not married/);
     expect(w.apply("p3", { kind: "call-off" })).toBeUndefined();
     expect(w.g.players.wallet("p3").money).toBe(7);
     expect(tokens(w, "p2")).toBe(0);

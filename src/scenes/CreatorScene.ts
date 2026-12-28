@@ -164,11 +164,13 @@ export class CreatorScene extends Phaser.Scene {
     const y = () => TOP + n++ * ROW_H;
     this.textRow("Name", y(), "name", "Your name");
     this.textRow("Farm name", y(), "farmName", "Your farm");
-    this.textRow("Favourite", y(), "favourite", "A favourite thing");
+    this.textRow("Favorite", y(), "favourite", "A favorite thing");
     this.strip(
       "People",
       y(),
-      PEOPLES.map((p) => ({ label: p[0]!.toUpperCase() + p.slice(1) })),
+      PEOPLES.map((p) => ({
+        label: p === "halfling" ? "Brimmer" : p[0]!.toUpperCase() + p.slice(1),
+      })),
       () => PEOPLES.indexOf(peopleOf(this.look.body)),
       (i) =>
         this.set(
@@ -197,7 +199,7 @@ export class CreatorScene extends Phaser.Scene {
     this.hairRow("Hairstyle", y());
     this.colourRow("Eyes", y(), "eyes");
     this.colourRow("Shirt", y(), "shirt");
-    this.colourRow("Trousers", y(), "pants");
+    this.colourRow("Pants", y(), "pants");
     this.strip(
       "Boots",
       y(),
