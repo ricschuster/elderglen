@@ -109,6 +109,24 @@ missed one waits. What is true already is skipped.
 - **The key box** is replaced by a line for what is needed now, and How to in the Guide for the rest.
 - **Hall mark:** ruling 6.
 
+### Verdict (2026-12-28): met
+
+Claude's judgement. Five players in a row had nothing rated 3 or more, each with frustration 2 of 5 and 4 of 5 overall: N27, N29, N30,
+N31 and N32.
+
+| Rows | Proof |
+| --- | --- |
+| 1 | `first-second.mjs` on the production build: first picture after 0.05 s; the title after 4.4 s, 9.3 s at 25 Mbit |
+| 2, 3, 8 | N30 and N31 by keys, N32 by touch, brand new; `opening`, `front-door`, `touch` and `controls` clean |
+| 4, 10 | `sim:goals` (no evening without a goal) and `sim:finish` (all 30 bundles) |
+| 5 | `guides.mjs` and the core tests |
+| 6, 7, 9, 11 | The unit tests, all 5,341, and `reading`, `resume` and `save` |
+| Later saves | N23 and N29 from day 29 by keys, N25 from day 60 by touch |
+
+What it does not prove: the players are AI and saw stills. N25 (and N29) played a few fixes before the last version, and the change
+after N30 (a click beside a light) was met by N31 and N32 only. N31 came to day 3 and N32 to day 4. Before N27, most brand new
+players by keys had met one 3 each, so a person may still find one. The owner's own play stays the last word.
+
 ## State of the run
 
 Filled in as packages land.
@@ -216,6 +234,8 @@ The sweep now covers all 37 maps in about 6 minutes: 84 findings at first, 5 of 
 | N28, brand new, first days by keys | 134 (15), 4 of 5, would play again, knew the next and the long goal | A click on a ripe parsnip at the edge of the field hit one of the lights and led off to the village; that a light can be clicked was found on day 5 | No light lies on a bed, litter, a rock or a wild good, nor on the tile above a plant; after some walking by keys the game says once that a light can be clicked |
 | N29, from day 29 by keys | about 118 (25), 4 of 5, all tasks done, would play again, **passed** (nothing above 2) | With the rod in hand a click to walk says "Face the water to fish"; the furnace hides the farmer; fiber looks like a bag of seeds; clicks in a row while the view moves | Nothing yet |
 | N30, brand new, first days by keys | 127 (12), 4 of 5, would play again, knew the next and the long goal, **passed** (nothing above 2) | The walk along the lights stopped twice; people and name tags overlap; clicks in a row while the view moves; people walk off as one arrives | While walking, a click within two tiles of a light goes on: the view had moved under the mouse |
+| N31, brand new, first days by keys | 126 (25), 4 of 5, would play again, knew the next and the long goal, **passed** (nothing above 2); came to day 3 only | Clicks in a row while the view moves; bends and trees on the way by keys; a right click does not walk to a person far off | Nothing yet |
+| N32, brand new, first days by touch | 136 (15), 4 of 5, would play again, knew the next and the long goal, **passed** (nothing above 2); came to day 4 | The walk along the lights stops at the edges of areas; spring onions in a neat block look like a garden; "buy cauliflower seeds" gives no reason | Nothing yet |
 
 - **#1207 is merged.** Everything since went into the next pull request, from `fix/tablet-freezes`.
 - **Final exam passed** (24 by keys, 25 by touch): two long runs in a row with nothing rated 3 or more.
