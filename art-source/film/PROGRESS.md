@@ -9,9 +9,9 @@ that. How to paint: `PAINTING.md`. Story and rules: `docs/design/151_story_film.
 | kitchen, empty-road, last-lamp | Painted, reviewed, fixed, in the film |
 | goodbye, bridge-down, bridge-back | Painted, reviewed, fixed, in the film |
 | road-lit (Highsill, then the land) | Painted, reviewed, fixed, in the film |
-| four-shares, extra-plate | In the film, reviewed. The painter is on the fix round; new strips must be wired in |
+| four-shares, extra-plate | Painted, reviewed, fixed, in the film; the fixes not reviewed again |
 | back-door (with plates), notches, evenglade, supper | Painted, in the film, not reviewed |
-| arrival, farm-year, hall-mended | Being painted |
+| arrival, farm-year, hall-mended | Painted, in the film, not reviewed |
 | first-out | Doorstep part done. The dwarf's hands with the cold lamp are still a sketch |
 | forgotten (map), title and credits | Painted, in the film, not reviewed |
 | three-shares (3 panels) | Being painted |

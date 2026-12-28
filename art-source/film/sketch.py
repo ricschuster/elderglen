@@ -587,77 +587,66 @@ def notches(c, t, s):
         c.lay(cell("notches-hand", at, w, h), hand["x"] - 260 * (1 - come), hand["y"] + 60 * (1 - come))
 
 
-def farmhouse(c, x, y, fixed=1.0):
-    house(c, x, y, 62, fixed, (196, 172, 132), mix((92, 80, 66), (170, 134, 74), fixed))
-
-
 def farmer(c, x, y, h, **more):
     person(c, x, y, h, (72, 104, 136), hair=(96, 60, 40), back=True, hat=(196, 160, 92), **more)
 
 
+FIRST = json.loads((ART / "arrival.json").read_text())
+YEAR = json.loads((ART / "farm-year.json").read_text())
+HALL = json.loads((ART / "hall-mended.json").read_text())
+
+
 def arrival(c, t, s):
-    sky, low, land, leaf = SEASONS[0]
-    c.sky(sky, low, 190)
-    c.hill(170, 18, 80, 1, (124, 166, 128))
-    c.rect(0, 206, W, H, land)
-    farmhouse(c, 440, 226, 0.0)
-    c.poly([(230, 360), (380, 360), (452, 226), (430, 226)], (172, 138, 96))
-    for i in range(40):
-        x, y = (i * 97) % 640, 240 + (i * 41) % 110
-        if not 230 < x < 460:
-            c.line([(x - 5, y - 12), (x, y), (x + 5, y - 14)], (78, 120, 62), 2)
-    tree(c, 580, 250, 70, leaf)
-    x = 90 - 260 * step(t, 0.4, 1)
-    c.rect(x - 60, 254, 110, 34, (134, 88, 56))
-    for dx in (-36, 26):
-        c.oval(x + dx, 294, 18, 18, (72, 50, 40))
-        c.oval(x + dx, 294, 6, 6, (134, 88, 56))
-    farmer(c, 300, 350, 170)
-    c.rect(338, 322, 34, 24, (126, 80, 50))
+    c.lay(picture("arrival"))
+    k = FIRST["cart"]
+    pace = max(0, int((s - 0.8) * k["fps"]))
+    c.lay(cell("arrival-cart", pace % k["frames"], *k["cell"]), max(k["end"][0], k["at"][0] - pace * k["step"]), k["at"][1])
+    k = FIRST["farmer"]
+    c.lay(cell("arrival-farmer", k["order"][int(s * k["fps"]) % len(k["order"])], *k["cell"]), *k["at"])
 
 
 def farm_year(c, t, s):
-    i = min(3, int(t * 4))
-    k = t * 4 - i
-    sky, low, land, leaf = SEASONS[i]
-    c.sky(sky, low, 150)
-    c.hill(140, 14, 80, 1, mix(land, sky, 0.4))
-    c.rect(0, 166, W, H, land)
-    farmhouse(c, 500, 200)
-    if i == 3:
-        c.poly([(426, 138), (500, 82), (574, 138)], (232, 238, 244))
-    tree(c, 60, 226, 90, leaf)
-    c.rect(130, 220, 300, 110, (116, 82, 58) if i < 3 else (196, 204, 216))
-    for r in range(4):
-        for q in range(9):
-            x, y, z = 150 + q * 32, 246 + r * 26, 4 + 12 * k + i * 2
-            if i < 3:
-                c.line([(x, y), (x, y - z)], (74, 130, 60), 3)
-                c.oval(x, y - z, 3 + 4 * k, 3 + 4 * k, ((236, 214, 110), (208, 66, 56), (226, 130, 46))[i])
-    farmer(c, 140 + 270 * k, 344, 100, sway=1.5 * math.sin(s * 8), arm=(168 + 270 * k, 300))
-    if i == 3:
-        snow(c, s, 120, colour=(248, 250, 254))
-    c.text(320, 24, "(real game scenes may go here)", 13, (70, 70, 80))
+    seasons = ("spring", "summer", "fall", "winter")
+    each = 9.6 / 4
+    for i, name in enumerate(seasons):
+        k = 1.0 if i == 0 else step(s, i * each - 0.35, i * each + 0.35)
+        if k == 0 or s > (i + 1) * each + 0.36:
+            continue
+        c.lay(picture(f"farm-year-{name}"), k=k)
+        for bit in YEAR["bits"]["list"]:
+            if bit["season"] == name:
+                x, y, w, h = bit["box"]
+                x += int(s * bit["fps"]) % bit["frames"] * w
+                c.lay(picture("farm-year-bits").crop((x, y, x + w, y + h)), *bit["at"], k)
+        who = YEAR["farmer"]["rows"][i]
+        pace = max(0, int((s - i * each) * who["fps"]))
+        x, y = who["paste"]
+        if "path" in who:
+            (x0, y0), (x1, y1) = who["path"]
+            q = min(1, pace * who["step"] / max(abs(x1 - x0), 1))
+            x, y = x + round((x1 - x0) * q), y + round((y1 - y0) * q)
+        w, h = YEAR["farmer"]["cell"]
+        n = who["order"][pace % len(who["order"])] * w
+        c.lay(picture("farm-year-farmer").crop((n, i * h, n + w, i * h + h)), x, y, k)
+        if name == "winter":
+            fall = Canvas()
+            fall.im.paste(c.im)
+            snow(fall, s, 110, colour=(236, 242, 250))
+            c.im.paste(Image.blend(c.im, fall.im, k))
 
 
 def hall_mended(c, t, s):
-    k = step(t, 0.15, 0.7)
-    c.sky((60, 56, 96), (226, 150, 110), 230)
-    c.rect(0, 226, W, H, (74, 96, 70))
-    c.rect(170, 130, 300, 130, mix((104, 92, 82), (164, 134, 98), k))
-    c.poly([(140, 134), (210, 60), (430, 60), (500, 134)], mix((72, 62, 60), (156, 104, 64), k))
-    for x, y in ((230, 84), (330, 100), (390, 74)):
-        z = 24 * (1 - k)
-        c.poly([(x, y), (x + z, y + z * 0.3), (x + z * 0.4, y + z)], (32, 28, 40))
-    lit = step(t, 0.6, 0.85)
-    for x in (200, 250, 360, 410):
-        c.rect(x, 170, 30, 34, mix((36, 34, 46), (255, 208, 120), lit))
-        c.glow(x + 15, 188, 60, lit * 0.6)
-    c.rect(304, 184, 36, 76, mix((40, 30, 30), (112, 70, 46), k))
-    farmer(c, 280, 330, 120)
-    folk(c, 3, 200, 322, 120, back=True, sway=math.sin(s * 3))
-    folk(c, 5, 390, 326, 120, back=True)
-    folk(c, 6, 450, 326, 120, back=True)
+    c.lay(picture("hall-mended-old"))
+    at = {"roof": 1.3, "windows": 2.5, "door": 3.6}
+    for name, start in at.items():
+        c.lay(picture(f"hall-mended-{name}"), k=step(s, start, start + 0.6))
+    k = HALL["smoke"]
+    c.lay(cell("hall-mended-smoke", int(s * k["fps"]) % k["frames"], *k["cell"]), *k["at"], step(s, 3.6, 4.4))
+    for who in HALL["people"]["list"]:
+        gone = step(s, at[who["until"]] + 0.4, at[who["until"]] + 0.8) if "until" in who else 0
+        x, y, w, h = who["cell"]
+        x += who["order"][int(s * who["fps"]) % len(who["order"])] * w
+        c.lay(picture("hall-mended-people").crop((x, y, x + w, y + h)), *who["paste"], 1 - gone)
 
 
 def bridge_back(c, t, s):
