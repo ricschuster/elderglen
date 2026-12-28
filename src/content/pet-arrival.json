@@ -1,11 +1,11 @@
 {
   "keeper": "dilly",
   "lines": [
-    "Morning! There is a little one at the farmstead who needs a home.",
+    "Good morning! There's a little animal at the farmstead who needs a home.",
     "It followed me all the way here, so I think it has chosen you.",
-    "Give them a name."
+    "What will you name your new friend?"
   ],
   "named": "{name}! That suits them. Look after each other.",
-  "petFirst": "{name} leans into your hand.",
-  "petAgain": "{name} has had plenty of fuss for one day."
+  "petFirst": "{name} snuggles against your hand.",
+  "petAgain": "{name} has had lots of cuddles today."
 }
