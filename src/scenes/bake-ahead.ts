@@ -2,7 +2,13 @@ import type Phaser from "phaser";
 import { rankWays, type WayOut } from "../core/ways";
 import { WAIT, spend, type Work } from "../core/work";
 import { bakeAheadWork } from "./art-terrain";
+import { setWorkers } from "./away";
+import AwayWorker from "./away-worker?worker&inline";
 import type { MapArtOptions } from "./mapart";
+import { setPainters } from "./paint-away";
+
+setWorkers(() => new AwayWorker());
+setPainters(() => new AwayWorker());
 
 /**
  * Milliseconds of a frame given to the painting, the least and the most: while the player

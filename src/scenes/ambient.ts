@@ -21,7 +21,7 @@ import {
 import { smokeAmount, smokePuff, SMOKE, windowGlow } from "../core/cottagelook";
 import type { Season } from "../core/calendar";
 import { glimpseKey } from "../core/artseason";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import { DEPTH, sortDepth } from "./depth";
 
 /**

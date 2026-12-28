@@ -1,7 +1,7 @@
 import type { PondShape } from "../core/pondshape";
 import { DEPTH_CAP } from "../core/pondshape";
 import { drop, type Work } from "../core/work";
-import { dropCanvas, flushed } from "./canvas-work";
+import { dropCanvas, flushed, newCanvas } from "./canvas-work";
 import { variantHash } from "../core/dualgrid";
 
 /** Draws a ground layer's pieces onto a scratch canvas whose top left is map pixel (x0, y0). */
@@ -121,9 +121,7 @@ export function* paintPondEdgesWork(
     part: BoxPart,
     draw: DrawLayer,
   ): Work<Uint8ClampedArray> {
-    const c = document.createElement("canvas");
-    c.width = part.out.width;
-    c.height = part.out.height;
+    const c = newCanvas(part.out.width, part.out.height);
     const cx = c.getContext("2d", { willReadFrequently: true })!;
     cx.imageSmoothingEnabled = false;
     yield* flushed(cx, draw(cx, shape.x0 + part.x, shape.y0 + part.y));

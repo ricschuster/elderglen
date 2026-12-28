@@ -126,7 +126,7 @@ import {
   trunkBase,
   type ShadowSize,
 } from "./footshadow";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import { CAMP_CHEST, chestLidKey, drawChest } from "./chest-lids";
 import { clearLoops, playLoop, startLoop } from "./machine-loops";
 import { caskWorking, machineWorking } from "../core/machineloop";

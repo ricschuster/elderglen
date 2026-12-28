@@ -1,4 +1,5 @@
 import type Phaser from "phaser";
+import { setAnchor } from "./art-anchors";
 import {
   ArtSources,
   cellRect,
@@ -99,19 +100,12 @@ export interface Sheet {
 /** Which source gave each texture key: a sheet's name, or `painter`. */
 export const artSources = new ArtSources();
 
-/** Foot points from the name files' `anchors`, by texture key, in the cell's pixels. */
-const anchors = new Map<string, [number, number]>();
 /** Nine slice borders [left, right, top, bottom] from the name files' `slices`, by texture key. */
 const slices = new Map<string, [number, number, number, number]>();
 
 /** A UI picture's nine slice borders, in its pixels. */
 export function artSlice(key: string): [number, number, number, number] {
   return slices.get(key) ?? [0, 0, 0, 0];
-}
-
-/** A sheet key's anchor (a trunk base, a wall's foot centre), if its name file gives one. */
-export function artAnchor(key: string): [number, number] | undefined {
-  return anchors.get(key);
 }
 
 /** Debug toggle (note 119): skip the sheets so the placeholders show. Read at boot. */
@@ -206,7 +200,7 @@ export function registerSheets(scene: Phaser.Scene, sheets: Sheet[]): void {
       textures.addCanvas(key, cell);
       artSources.record(key, s.name);
       const a = s.file.anchors?.[key];
-      if (a) anchors.set(key, a);
+      if (a) setAnchor(key, a);
       const sl = s.file.slices?.[key];
       if (sl) slices.set(key, sl);
     });

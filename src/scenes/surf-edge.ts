@@ -1,7 +1,7 @@
 import type Phaser from "phaser";
 import { stringSalt, variantHash } from "../core/dualgrid";
 import { type Work } from "../core/work";
-import { dropCanvas, flushed } from "./canvas-work";
+import { dropCanvas, flushed, newCanvas } from "./canvas-work";
 import { scatter, SWELL_STAMPS } from "../core/grounddetail";
 import {
   SHORE_LAND_ROWS,
@@ -25,7 +25,7 @@ const RIM = [9, 9] as const;
 export interface SurfChunk {
   x: number;
   y: number;
-  frames: HTMLCanvasElement;
+  frames: HTMLCanvasElement | ImageBitmap;
 }
 
 /** The finished sea of one shore: the picture under the surf, and the surf. */
@@ -195,9 +195,7 @@ export function* paintShoreWork(
 }
 
 function blank(w: number, h: number): CanvasRenderingContext2D {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
+  const c = newCanvas(w, h);
   const cx = c.getContext("2d", { willReadFrequently: true })!;
   cx.imageSmoothingEnabled = false;
   return cx;

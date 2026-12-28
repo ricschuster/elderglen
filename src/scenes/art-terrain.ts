@@ -1,4 +1,4 @@
-import { dropCanvas, flush } from "./canvas-work";
+import { dropCanvas, flush, newCanvas } from "./canvas-work";
 import { tileKey } from "../core/tilekey";
 import meadowSpring from "../../art/ground/ground-meadow-spring.json";
 import {
@@ -11,6 +11,8 @@ import {
 import { askBytes, cellBytes, type AwayJobs } from "../core/awayjobs";
 import { WAIT, drop, finish, type Work } from "../core/work";
 import { askAway, away, dropAway } from "./away";
+import { paintAway } from "./paint-away";
+import type { ArtStore } from "../core/paintart";
 import { DRIFT_HSV, hsvToRgb } from "../core/drifts";
 import { FLOOR_ALPHA, WOODS_FLOOR, type FloorTree } from "../core/woodsfloor";
 import { pickVariant, placeGround, type PlacedPiece } from "../core/dualgrid";
@@ -130,7 +132,7 @@ import {
   addPerchPicture,
   resetPerchPictures,
 } from "./ambient";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import { DEPTH, sortDepth } from "./depth";
 import { footShadowKey, SHADOW_DROP, trunkBase } from "./footshadow";
 import { setShadowGround } from "./shadows";
@@ -143,10 +145,10 @@ import {
   stampPlaceholder,
   type MapArtEnv,
   type MapArtPass,
+  TILES_KEY,
 } from "./mapart";
 import { paintHedges } from "./art-hedge";
 import { paintRockMargin } from "./rock-margin";
-import { TILES_KEY } from "./placeholder-textures";
 import {
   setSoilLayer,
   SOIL_SHEETS,
@@ -232,6 +234,10 @@ export function* bakeAheadWork(
 
 /** Goes on with a map's bake, begun here or by an earlier call, until it is whole. */
 function* bakeWork(env: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
+  if (!bake.done && !bake.work) {
+    const { textures } = env.scene;
+    take(bake, yield* paintAway(bake, textures, plainOptions(env)), textures);
+  }
   bake.work ??= paintBake(env, plan, bake);
   let now: boolean | void = false;
   while (!bake.done) {
@@ -245,6 +251,91 @@ function* bakeWork(env: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
     }
     now = yield step?.done ? undefined : (step?.value ?? undefined);
   }
+}
+
+type Picture = HTMLCanvasElement | ImageBitmap;
+
+/** The options an env was made from, fit to be sent to a worker. */
+const plainOptions = (env: MapArtEnv): MapArtOptions => ({
+  mapId: env.mapId,
+  json: env.json,
+  layers: env.layers,
+  outdoors: env.outdoors,
+  floor: env.floor,
+  season: env.season,
+  houseTier: env.houseTier,
+  hallRestored: env.hallRestored,
+  bridge: env.bridge,
+  shopStates: env.shopStates,
+});
+
+/** A bake as a worker sends it: its pictures by name, and nothing with functions in it. */
+export interface Painted {
+  ground: ImageBitmap;
+  strips: [at: string, picture: ImageBitmap][];
+  surf?: { x: number; y: number; frames: ImageBitmap }[];
+  floor?: FloorField;
+  meadows?: Omit<Meadows, "meadow">;
+  stamps?: { p: PlacedDecor; key: string; bloom?: true }[];
+  zones?: Uint8Array;
+}
+
+/** Puts a worker's painting in a map's bake. */
+function take(
+  bake: Bake,
+  painted: Painted | undefined,
+  textures: Phaser.Textures.TextureManager,
+): void {
+  if (!painted) return;
+  bake.ground = painted.ground;
+  bake.strips = new Map(painted.strips);
+  bake.surf = painted.surf;
+  bake.floor = painted.floor;
+  bake.meadows = painted.meadows;
+  bake.zones = painted.zones;
+  bake.stamps = painted.stamps?.map(({ p, key, bloom }) => ({
+    p,
+    st: textures.get(key).getSourceImage() as HTMLCanvasElement,
+    bloom,
+  }));
+  bake.done = true;
+  trimBakes();
+}
+
+/** In a worker: paints a map's whole bake at once, from the pictures in `store`. */
+export function paintWhole(
+  store: ArtStore<ImageBitmap>,
+  options: MapArtOptions,
+): Painted | undefined {
+  const scene = { textures: store } as unknown as Phaser.Scene;
+  const index = options.layers.findIndex((l) => l.name === "ground");
+  const env = layerEnv(scene, options, index, blank(1, 1));
+  const plan = groundPlan(env);
+  if (!plan) return undefined;
+  const bake: Bake = { done: false, strips: new Map() };
+  finish(paintBake(env, plan, bake));
+  const picture = (c: Picture) =>
+    (c as unknown as OffscreenCanvas).transferToImageBitmap();
+  return {
+    ground: picture(bake.ground!),
+    strips: [...bake.strips].map(([at, c]) => [at, picture(c)]),
+    surf: bake.surf?.map(({ x, y, frames }) => ({
+      x,
+      y,
+      frames: picture(frames),
+    })),
+    floor: bake.floor,
+    meadows: bake.meadows && {
+      patches: bake.meadows.patches,
+      density: bake.meadows.density,
+    },
+    stamps: bake.stamps?.map(({ p, st, bloom }) => ({
+      p,
+      key: store.keyOf(st as unknown as ImageBitmap)!,
+      bloom,
+    })),
+    zones: bake.zones,
+  };
 }
 
 /** All of a map's ground that stays the same from visit to visit, onto canvases of its own. */
@@ -275,7 +366,7 @@ function* askAhead(env: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
   const wild = isWildGround(env.mapId);
   const wet = wild ? wildWet(env) : undefined;
   if (env.season === "winter")
-    askAway(bake, "drifts", driftJob(env, plan.isGrass));
+    askAway(bake, "drifts", driftJob(env, openGrass(env, plan.isGrass)));
   yield;
   askAway(bake, "ponds", wet ? wet.job : pondJob(env, plan.isWater));
   yield;
@@ -291,9 +382,7 @@ function* askAhead(env: MapArtEnv, plan: GroundPlan, bake: Bake): Work<void> {
 
 /** A blank canvas that is read back often. */
 function blank(w: number, h: number): CanvasRenderingContext2D {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
+  const c = newCanvas(w, h);
   const cx = c.getContext("2d", { willReadFrequently: true })!;
   cx.imageSmoothingEnabled = false;
   return cx;
@@ -332,12 +421,12 @@ interface Bake {
   /** The painting still to do, once it was begun, and whether all of it is done. */
   work?: Work<void>;
   done: boolean;
-  ground?: HTMLCanvasElement;
-  strips: Map<string, HTMLCanvasElement>;
+  ground?: Picture;
+  strips: Map<string, Picture>;
   floor?: FloorField;
   surf?: readonly SurfChunk[];
   /** The meadows, and their tufts and flowers. */
-  meadows?: Meadows;
+  meadows?: Omit<Meadows, "meadow"> & { meadow?: MeadowMap };
   stamps?: readonly MeadowStamp[];
   /** The grass tones of a farm, which the live soil layer asks for. */
   zones?: Uint8Array;
@@ -386,18 +475,13 @@ function trimBakes(): void {
 }
 
 function copyCanvas(from: HTMLCanvasElement): HTMLCanvasElement {
-  const c = document.createElement("canvas");
-  c.width = from.width;
-  c.height = from.height;
+  const c = newCanvas(from.width, from.height);
   c.getContext("2d", { willReadFrequently: true })!.drawImage(from, 0, 0);
   return c;
 }
 
 /** Draws a kept canvas over the whole of a blank one, whatever its transform. */
-function drawWhole(
-  ctx: CanvasRenderingContext2D,
-  from: HTMLCanvasElement,
-): void {
+function drawWhole(ctx: CanvasRenderingContext2D, from: Picture): void {
   ctx.save();
   ctx.resetTransform();
   ctx.drawImage(from, 0, 0);
@@ -504,9 +588,7 @@ function pieceSource(env: MapArtEnv, key: string): CanvasImageSource {
   const hit = TRACK_PIECES.get(key);
   if (hit) return hit;
   const src = source as HTMLCanvasElement;
-  const c = document.createElement("canvas");
-  c.width = src.width;
-  c.height = src.height;
+  const c = newCanvas(src.width, src.height);
   const cx = c.getContext("2d", { willReadFrequently: true })!;
   cx.drawImage(source, 0, 0);
   const img = cx.getImageData(0, 0, c.width, c.height);
@@ -1090,7 +1172,7 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
     yield* rimTrackWork(env, env.ctx, width * ts, height * ts);
   yield;
   const blocked = detailBlocked(env);
-  const open = (x: number, y: number) => isGrass(x, y) && !blocked(x, y);
+  const open = openGrass(env, isGrass);
   const stamps = (family: string) => (name: string) => {
     const key = glimpseKey(`ground-${family}-spring-`, env.season) + name;
     const { textures } = env.scene;
@@ -1380,9 +1462,7 @@ function* wildEarthWork(
     lip,
     edges,
     strip: function* (ctx, ox, oy) {
-      const c = document.createElement("canvas");
-      c.width = ctx.canvas.width;
-      c.height = ctx.canvas.height;
+      const c = newCanvas(ctx.canvas.width, ctx.canvas.height);
       const cx = c.getContext("2d", { willReadFrequently: true })!;
       // The strip's own cells, a few rows at a time.
       const x0 = Math.floor(-ox / ts);
@@ -1484,9 +1564,7 @@ function* roadPictureWork(
         img.data[i + 3] = 255;
       }
   }
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = img.height;
+  const canvas = newCanvas(w, img.height);
   canvas
     .getContext("2d", { willReadFrequently: true })!
     .putImageData(img, 0, 0);
@@ -1880,9 +1958,7 @@ const MEADOW_TUFT_KEYS = MEADOW_TUFTS.map(
 function texturePixels(env: MapArtEnv, key: string): ImageData {
   const source = env.scene.textures.get(key).getSourceImage() as
     HTMLCanvasElement | HTMLImageElement;
-  const c = document.createElement("canvas");
-  c.width = source.width;
-  c.height = source.height;
+  const c = newCanvas(source.width, source.height);
   const cx = c.getContext("2d", { willReadFrequently: true })!;
   cx.drawImage(source, 0, 0);
   return cx.getImageData(0, 0, c.width, c.height);
@@ -2321,6 +2397,15 @@ function paintLitter(
   }
 }
 
+/** The grass with no detail blocked on it. */
+function openGrass(
+  env: MapArtEnv,
+  isGrass: (x: number, y: number) => boolean,
+): (x: number, y: number) => boolean {
+  const blocked = detailBlocked(env);
+  return (x, y) => isGrass(x, y) && !blocked(x, y);
+}
+
 /** Where snow lies, and where a drift may be drawn. */
 const driftJob =
   (env: MapArtEnv, isGrass: (x: number, y: number) => boolean) => () => {
@@ -2394,7 +2479,11 @@ function* meadowsOfWork(
   isGrass: (x: number, y: number) => boolean,
 ): Work<Meadows> {
   const bake = bakes.get(env.scene);
-  let made = bake?.meadows ?? meadowsMade.get(env);
+  const kept = bake?.meadows;
+  // One from a worker comes without its map, which cannot be sent.
+  if (kept)
+    return { ...kept, meadow: (kept.meadow ??= meadowMapOf(env, isGrass)) };
+  let made = meadowsMade.get(env);
   if (!made) {
     const meadow = meadowMapOf(env, isGrass);
     const patches = hasMeadows(env.mapId)
