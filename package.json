@@ -67,12 +67,12 @@
     "android:install": "node scripts/android/install.mjs"
   },
   "dependencies": {
-    "@capacitor/core": "^8.7.1",
+    "@capacitor/core": "^8.7.2",
     "phaser": "^4.3.0"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.7.1",
-    "@capacitor/cli": "^8.7.1",
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/cli": "^8.7.2",
     "@eslint/js": "^10.0.1",
     "eslint": "^10.17.0",
     "knip": "^6.56.2",
