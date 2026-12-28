@@ -1,3 +1,4 @@
+import { layWayside } from "../core/wayside";
 import Phaser from "phaser";
 import { respawnAreaForage } from "../core/areas";
 import { dateOf } from "../core/calendar";
@@ -566,6 +567,7 @@ export class CreatorScene extends Phaser.Scene {
       maps.get(type.map).forageSpots,
       Math.random,
     );
+    layWayside(state, maps.get(type.map));
     respawnAreaForage(state, Math.random);
     // Cuthbert's welcome is owed until it has been seen or skipped (note 148).
     state.story.arrival = true;

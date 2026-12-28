@@ -75,3 +75,6 @@ items stop on design gaps.
   (24 GB) and 220 GB RAM; Ollama holds `qwen3.6:27b` (fits on the GPU) and `qwen2.5-coder:7b`. Not as
   sub-agents (the Agent tool takes Claude models only) but as a script for bulk text drafts the owner
   reviews anyway: villager lines, wiki draft text from the voice sheets. Not for the art passes.
+- Berry bushes (owner, 2026-12-27: "great in Stardew"). Today salmonberries and bramble berries only lie on the ground
+  as single wild goods. Wanted: bushes that fill with berries for a few days, spring and fall, and are shaken. Needs a
+  design note first (days, yield, which maps, saved or rolled) and bush art for each season.

@@ -1,3 +1,4 @@
+import { layWayside } from "./wayside";
 import { DAY_END } from "./clock";
 import { litterEdge } from "./litterbunch";
 import { dateOf, type Season } from "./calendar";
@@ -368,6 +369,7 @@ export function sleep(
     ),
     random,
   );
+  if (map) layWayside(g, map);
   // The Forest and the other area maps have their own night.
   areasEndDay(g, random);
   g.cave.endDay(maps.get(CAVE_MAP).forageSpots, random);
