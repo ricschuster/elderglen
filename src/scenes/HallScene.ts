@@ -22,7 +22,7 @@ import { howFromSlot } from "../core/goods";
 import { packStep } from "../core/packview";
 import { QUALITY_TINT } from "../core/quality";
 import { iconKey } from "./art";
-import { BackpackGrid, PACK_COLS } from "./backpack-grid";
+import { BackpackGrid, PACK_COLS, PACK_PITCH } from "./backpack-grid";
 import { hallParty } from "./hall-party";
 import { fitIcon } from "./icon-fit";
 import { picture } from "./pixel-marks";
@@ -301,7 +301,7 @@ export class HallScene extends Phaser.Scene {
     const w = Math.ceil((words.width + 28) / 4) * 4;
     const h = Math.ceil((words.height + 20) / 4) * 4;
     const bx = Phaser.Math.Clamp(x - w / 2, 24, 936 - w);
-    const by = above ? y - h : y;
+    const by = Math.min(above ? y - h : y, 540 - h);
     const box = tipBox(this, bx, by, w, h).setDepth(50);
     words.setPosition(bx + 14, by + 9);
     this.tip = [box, words];
@@ -313,11 +313,12 @@ export class HallScene extends Phaser.Scene {
     const { x, y } = this.pack.at(i);
     const { base, quality } = splitQuality(stack.id);
     const tool = base.startsWith("tool:") ? base.slice(5) : undefined;
+    // Under the slot: above it the box would cover the reward line.
     this.showTip(
       `${tool ? tool.replace(/^./, (c) => c.toUpperCase()) : name(base)}${quality === "normal" ? "" : ` (${quality})`}${this.takes(stack.id) ? ": click to hand in" : ""}`,
       x + 24,
-      y - 2,
-      true,
+      y + PACK_PITCH,
+      false,
     );
   }
 
@@ -325,11 +326,12 @@ export class HallScene extends Phaser.Scene {
     const item = bundle.items[i]!;
     const quality =
       item.minQuality === "normal" ? "" : ` (${item.minQuality} or better)`;
+    // Over the good: under it the box would cover the reward line.
     this.showTip(
       `${item.name ?? name(item.id)}${quality}\n${howFromSlot(this.state, item)}`,
       RIGHT_X + (i % GOODS_PER_ROW) * GOOD_PITCH + 32,
-      GOODS_Y + Math.floor(i / GOODS_PER_ROW) * GOOD_PITCH + 68,
-      false,
+      GOODS_Y + Math.floor(i / GOODS_PER_ROW) * GOOD_PITCH - 2,
+      true,
     );
   }
 
