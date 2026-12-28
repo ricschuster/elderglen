@@ -56,6 +56,39 @@ try {
   await p.keyboard.press("KeyX");
   await sleepMs(800);
   check("it opens", (await now()).room);
+  // From ten at night the box sends the farmer to bed until they are in it: at the house door it went back to the mines.
+  await p.keyboard.press("Escape");
+  await sleepMs(500);
+  await bot.dismissModals();
+  await p.evaluate(() => {
+    window.__game.registry.get("state").day.clock.minutes = 21 * 60 + 50;
+  });
+  await sleepMs(600);
+  check("not yet at ten to ten", !/late/.test((await now()).goal));
+  // The clock comes to ten by itself.
+  await p.waitForFunction(
+    () => window.__game.registry.get("state").day.clock.minutes >= 22 * 60,
+    null,
+    { timeout: 20000 },
+  );
+  await sleepMs(400);
+  for (const [map, x, y, want] of [
+    ["", 0, 0, "It is late. Go home to bed"],
+    ["hearthwell", 30, 58, "It is late. Go home to bed ("],
+    ["farm", 62, 12, "It is late. Go in to bed"],
+    ["house", 40, 37, "It is late. Time for bed"],
+  ]) {
+    if (map) {
+      await p.evaluate(
+        ([map, x, y]) =>
+          window.__game.scene.getScene("farm").travel(map, "door", { x, y }),
+        [map, x, y],
+      );
+      await sleepMs(2500);
+    }
+    const { goal } = await now();
+    check(`late, ${map || "in the hall"}`, goal.startsWith(want), goal);
+  }
 } catch (e) {
   finding(`crashed: ${e.message}`);
 } finally {
