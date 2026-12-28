@@ -317,8 +317,10 @@ NAMED = (("elves", 3.9), ("dwarves", 6.6), ("humans", 9.2), ("brimmers", 12.0)) 
 def four_shares(c, t, s):
     c.lay(picture("four-shares"))
     for i, (who, at) in enumerate(NAMED):
-        until = NAMED[i + 1][1] if i < 3 else 99
-        c.lay(picture(f"four-shares-{who}"), k=step(s, at - 0.3, at + 0.4) * (1 - step(s, until - 0.3, until + 0.4)))
+        until = NAMED[i + 1][1] if i < 3 else 14.6
+        k = step(s, at - 0.3, at + 0.4) * (1 - step(s, until - 0.3, until + 0.4))
+        c.fade(0.22 * k, (14, 10, 22))
+        c.lay(picture(f"four-shares-{who}"), k=k)
     w, h = SHARES["candles"]["cell"]
     for place in SHARES["candles"]["places"]:
         row = place["row"]
@@ -337,12 +339,12 @@ def extra_plate(c, t, s):
     if down < 1:
         c.lay(cell("extra-plate-shade", 0, *size), *between(down, shade["start"], shade["end"]), k=down)
         # from beyond the edge of the picture to the table
-        c.lay(cell("extra-plate-hand", 0, *size), *between(down, (-300, 150), hand["end"]))
+        c.lay(cell("extra-plate-hand", 0, *size), *between(down, (-300, 226), hand["end"]))
     elif away == 0:
         c.lay(cell("extra-plate-set", 0, *size), PLATE["set"]["x"], PLATE["set"]["y"])
     else:
         c.lay(cell("extra-plate-set", 1, *size), PLATE["set"]["x"], PLATE["set"]["y"])
-        c.lay(cell("extra-plate-hand", 1, *size), *between(away, hand["end"], (-300, 170)))
+        c.lay(cell("extra-plate-hand", 1, *size), *between(away, hand["end"], (-300, 232)))
     k = PLATE["candle"]
     c.lay(cell("extra-plate-candle", int(s * 6) % 3, *k["cell"]), k["places"][0]["x"], k["places"][0]["y"])
 
@@ -487,7 +489,7 @@ def goodbye(c, t, s):
 
 
 def bridge_down(c, t, s):
-    painted_bridge(c, "frost", 34 - 27 * step(t, 0.08, 0.95), s)
+    painted_bridge(c, "frost", 29 - 20 * step(t, 0.08, 0.95), s)
     who = {q["name"]: q for q in CROWD["down"]["people"]}
     bank(c, "down", s, ("carrier", "breath-carrier", "chalker"))
     someone(c, "down", who["chalker"], who["chalker"]["order"][min(9, int(s * 2))])
