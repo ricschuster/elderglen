@@ -51,5 +51,14 @@
       364
     ],
     "note": "over the lamp; move along the line from slide_from to end, the arm always leaves by the lower edge"
+  },
+  "hand_lit": {
+    "file": "last-lamp-hand-lit.png",
+    "cell": [
+      206,
+      124
+    ],
+    "frames": 2,
+    "note": "the same cells and places as hand; lay over it with the strength of the lit lamp"
   }
 }

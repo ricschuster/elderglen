@@ -106,5 +106,25 @@
       3
     ],
     "note": "Row = the tilt cell shown, column = frame. The still has frame 0 in it. The frames loop."
+  },
+  "wide_smoke": {
+    "file": "first-out-smoke.png",
+    "cell": [
+      16,
+      59
+    ],
+    "at": [
+      384,
+      200
+    ],
+    "cells": 4,
+    "fps": 4,
+    "order": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "note": "For the wide view before the hands: over doorsill.png and road-lamp.png once the flame is gone. Soft: blend, do not cut. The cells loop."
   }
 }

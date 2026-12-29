@@ -641,6 +641,26 @@ def draw_smoke(pic, k, turn):
     return np.round(out * (1 - veil[:, :, None]) + np.array(rgb("aebcd6")) * veil[:, :, None]).astype(np.uint8)
 
 
+WIDE = (384, 200, 16, 59)  # place and size of a cell over the wide picture, doorsill.png with road-lamp.png
+
+
+def wide_smoke(k):
+    """The same thread seen from the road: one pixel wide, from the lamp's cap, thinning to nothing."""
+    x0, y0, w, h = WIDE
+    out = np.zeros((h, w, 4), np.uint8)
+    last = None
+    for j in range(h):  # j rows above the cap
+        t = j / (h - 1)
+        ease = min(1, t / 0.5)
+        x = 392.5 - x0 - 2.6 * t * t + 2.1 * ease * ease * (3 - 2 * ease) * math.sin(2 * math.pi * 0.9 * t - k * math.pi / 2)
+        x = math.floor(x)
+        strong = math.ceil(6 * (1 - t) ** 0.8) / 6 * 0.62
+        for q in {x} if last is None or abs(x - last) < 2 else {x, x - (1 if x > last else -1)}:
+            out[h - 1 - j, q] = (*rgb("aebcd6"), round(255 * strong))
+        last = x
+    return Image.fromarray(out)
+
+
 # ---------------------------------------------------------------- light
 
 DAWN = np.array([-0.80, 0.22, 0.52])
@@ -748,12 +768,20 @@ def build(room):
             "note": "Row = the tilt cell shown, column = frame. The still has frame 0 in it. The frames loop.",
         },
     }
+    strip = Image.new("RGBA", (WIDE[2] * 4, WIDE[3]))
+    for k in range(4):
+        strip.paste(wide_smoke(k), (k * WIDE[2], 0))
+    strip.save(OUT / "first-out-smoke.png")
+    info["wide_smoke"] = {
+        "file": "first-out-smoke.png", "cell": list(WIDE[2:]), "at": list(WIDE[:2]), "cells": 4, "fps": 4, "order": [0, 1, 2, 3],
+        "note": "For the wide view before the hands: over doorsill.png and road-lamp.png once the flame is gone. Soft: blend, do not cut. The cells loop.",
+    }
     K.save_json(f"{ART}.json", info)
     check(info)
 
 
 def main():
-    names = [f"{ART}{q}" for q in (".png", "-tilt.png", "-face.png", "-smoke.png", ".json")]
+    names = [f"{ART}{q}" for q in (".png", "-tilt.png", "-face.png", "-smoke.png", ".json")] + ["first-out-smoke.png"]
     draft = "--draft" in sys.argv
     if not draft and any((OUT / f).exists() for f in names) and "--force" not in sys.argv:
         sys.exit("The pictures exist and may have hand work in them. Use --force to paint over them.")

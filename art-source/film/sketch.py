@@ -256,9 +256,8 @@ def first_out(c, t, s):
     k = 1 - step(s, 0.8, 2.4)
     if s < 4.2:
         doorsill(c, t, s, k * (0.85 + 0.15 * math.sin(s * 17)))
-        for i in range(5):
-            if s > 2.2:
-                c.rect(int(391 + 4 * math.sin(s * 2 + i)), int(238 - (s - 2.2) * 18 - i * 6), 2, 2, (74, 78, 108))
+        smoke = COLD["wide_smoke"]
+        c.lay(cell("first-out-smoke", int(s * smoke["fps"]) % 4, *smoke["cell"]), *smoke["at"], step(s, 2.2, 2.7))
         c.fade(step(s, 3.95, 4.2))
         return
     s -= 4.2
@@ -681,6 +680,7 @@ def last_lamp(c, t, s, lit=None):
     c.lay(cell("road-lamp", 1 + (0, 1, 2, 1, 0, 2)[int(s * 6) % 6], 48, 80), 368, 233, min(1, k * 1.4))
     if lit is None:
         c.lay(cell("last-lamp-hand", int(s * 5) % 2, 206, 124), round(x), round(y))
+        c.lay(cell("last-lamp-hand-lit", int(s * 5) % 2, 206, 124), round(x), round(y), k)
         # the lamp's near post stands before the taper, so the flame reaches in at the open side
         post = cell("road-lamp", 1 if k > 0.5 else 0, 48, 80).crop((11, 44, 15, 68))
         c.lay(post, 379, 277)

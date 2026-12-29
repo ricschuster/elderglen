@@ -4,7 +4,7 @@ The house is the one from paint_doorsill.py, built from the same calls and then 
 city round it is built with the houses of paint_highsill.py at a nearer scale. Writes in
 art/film: last-lamp.png (all dark), last-lamp-lit.png (the same pixels in the lamp's
 light), last-lamp-windows.png (3 cells: more and more windows lit, to lay over the lit
-picture), last-lamp-hand.png (a hand with a taper, 2 flames) and last-lamp.json. Refuses
+picture), last-lamp-hand.png (a hand with a taper, 2 flames), last-lamp-hand-lit.png (the same by the lit lamp) and last-lamp.json. Refuses
 to overwrite them unless given --force.
 """
 
@@ -428,14 +428,15 @@ SIZE = 1.32  # the arm is nearer to us than the lamp
 TIP = (386, 299)  # the taper's end in the picture; the flame stands on it
 SKIN = ramp("1a1226 33203a 55334a 7f4a4a ab6b4c d08f5a ecb878 fbdca2")
 # The sleeve of Aldreth's mended coat (paint_house_twelve.py), seen by night.
-COAT = ramp("170f1c 2b1b24 45292b 633b30 82502f 9f6a44 c08a58 e6bd84")
+COAT = ramp("17121c 2b2128 4a362e 6b4b34 8c6239 ab7b48 cb9a60 ebc88c")
 PATCH = ramp("12131f 1f2234 313650 48506a 626c80 838a92 aca99c d6cba4")
 OLIVE = ramp("14160f 24271c 383a26 505230 6b6b3a 8a8648 aea35e d8c888")
 LINING = ramp("17131f 2a2434 453a4a 675660 8d7a72 b59d80 d9c193 f3e2b4")
 
 
-def draw_hand(frame):
-    """Arm, coat and hand as rounded shapes, lit by the taper from the upper right."""
+def draw_hand(frame, lit=False):
+    """Arm, coat and hand as rounded shapes, lit by the taper from the upper right. lit: the lamp
+    has taken too, and warms all of it from the same side."""
     w, h = CELL
     yy, xx = np.mgrid[0:h, 0:w].astype(float)
     xx, yy = xx + AT[0], yy + AT[1]
@@ -488,6 +489,11 @@ def draw_hand(frame):
     near = 1 / (1 + (far / 74) ** 2.6)
     sky = np.maximum(0, -0.35 * px - 0.75 * py + 0.45 * nz)
     val = 0.7 + 1.7 * sky + 7.4 * near * glow
+    val += 0.55 * (part >= 20)  # the ochre cloth is paler than the night round it
+    if lit:
+        lx, ly, lz = AT[0] + 236 - xx, AT[1] - 34 - yy, 46 - np.where(part > 0, top, 0)
+        off = np.sqrt(lx**2 + ly**2 + lz**2)
+        val += 3.4 * np.maximum(0, (px * lx + py * ly + nz * lz) / off + 0.12) / (1 + (off / 190) ** 2.4)
     # Lines where one part passes before another, and round the dark side.
     line_ = np.zeros((h, w), bool)
     for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0)):
@@ -624,7 +630,7 @@ def lamplight():
 
 
 def main():
-    names = ("last-lamp.png", "last-lamp-lit.png", "last-lamp-windows.png", "last-lamp-hand.png", "last-lamp.json")
+    names = ("last-lamp.png", "last-lamp-lit.png", "last-lamp-windows.png", "last-lamp-hand.png", "last-lamp.json", "last-lamp-hand-lit.png")
     files = [OUT / f for f in names]
     if any(f.exists() for f in files) and "--force" not in sys.argv:
         sys.exit("The pictures exist and may have hand work in them. Use --force to paint over them.")
@@ -644,6 +650,10 @@ def main():
     for k in range(2):
         hand.paste(draw_hand(k), (k * CELL[0], 0))
     hand.save(files[3])
+    warm = Image.new("RGBA", hand.size)
+    for k in range(2):
+        warm.paste(draw_hand(k, True), (k * CELL[0], 0))
+    warm.save(files[5])
     data = {
         "size": [W, H],
         "lamp": {"file": "road-lamp.png", "at": [368, 233], "foot": [392, 312], "flame": list(door.LAMP)},
@@ -663,6 +673,7 @@ def main():
             "slide_from": [AT[0] - 150, AT[1] + 84],
             "note": "over the lamp; move along the line from slide_from to end, the arm always leaves by the lower edge",
         },
+        "hand_lit": {"file": names[5], "cell": list(CELL), "frames": 2, "note": "the same cells and places as hand; lay over it with the strength of the lit lamp"},
     }
     files[4].write_text(json.dumps(data, indent=2) + "\n")
 

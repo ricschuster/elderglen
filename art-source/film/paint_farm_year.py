@@ -43,7 +43,7 @@ STRANDS = (-1.3, -0.2, 0.9, 0.2, -1.0, 0.7, 1.1, -0.6, 0.4, -1.2, 0.3, -0.9)
 RAGGED = (-2, 0, 1, -1, 1, 0, 2, 0, 1, -1, 0, -2)
 
 
-def nape(f, x, y, ears=(1,), down=5.2, half=5.0, hat_dye="straw", hair="chestnut", skin="fair"):
+def nape(f, x, y, ears=(1,), down=5.2, half=5.0, hat_dye="straw", hair="chestnut", skin="fair", strands=STRANDS, taper=0.34):
     """The back of a head whose middle is at x, y, drawn pixel by pixel under a hat that is already
     there: strands that run together to the nape, a ragged hairline, a strip of neck, the edge of an ear."""
     cx, cy = f.to(x, y)
@@ -67,15 +67,20 @@ def nape(f, x, y, ears=(1,), down=5.2, half=5.0, hat_dye="straw", hair="chestnut
                 break
             f.fix.pop((c, r), None)
             t = np.clip((r - cy) / (low - cy), 0, 1)
-            if r < end and abs(u) <= 1.06 - 0.34 * t * t:
-                q = int(np.clip((u / (1 - 0.3 * t) + 1) / 2, 0, 0.999) * len(STRANDS))
+            if r < end and abs(u) <= 1.06 - taper * t * t:
+                q = int(np.clip((u / (1 - 0.3 * t) + 1) / 2, 0, 0.999) * len(strands))
                 f.dye[r, c] = hair_
-                f.lev[r, c] = 3.0 + STRANDS[q] - 0.5 * u - (1.3 if r == brims[c] + 1 else 0) - (0.5 if r + 1 >= end else 0)
+                f.lev[r, c] = 3.0 + strands[q] - 0.5 * u - (1.3 if r == brims[c] + 1 else 0) - (0.5 if r + 1 >= end else 0)
             elif abs(u) < 0.56:
                 f.dye[r, c] = skin_
                 f.lev[r, c] = 2.5 - 0.9 * u - (1.0 if r < end + 1 else 0)
             elif r <= low:  # lower down the neck may lean
                 f.dye[r, c] = -1
+    for side in {-1, 1} - set(ears):  # the ear on the far side does not show
+        for c in (lo - 1, lo - 2) if side < 0 else (hi + 1, hi + 2):
+            for r in range(brims[c] + 1, int(low)):
+                if int(f.dye[r, c]) in (hair_, skin_):
+                    f.dye[r, c] = -1
     for side in ears:
         c = hi + 1 if side > 0 else lo - 1
         for j in range(max(2, round(3 * f.size))):
@@ -165,14 +170,21 @@ def stamping(i):
     lift = ((0, 0), (0, 7), (7, 0))[i]
     sway = (0, -0.8, 0.8)[i]
     pbp.person(f, "human", view="back", near=(12, -66), far=(-10, -35 + (i == 2) * 2), lean=sway, look=sway * 0.6, step=(3, -3), lift=lift, coat=True, hem=-26,
-               **{**LOOK, "tilt": -3, "top": "blue"})
+               **{**LOOK, "tilt": -3, "top": "blue", "belt": None})
     hx = sway * 1.6
-    nape(f, hx, -69, ears=(-1, 1), down=5.0)
-    # The scarf goes round and is knotted at the back; the two ends hang from the knot.
-    f.limb([(hx - 5.4, -61.6, 1.7), (hx - 2, -60.2, 2.0), (hx + 2, -60.2, 2.0), (hx + 5.4, -61.6, 1.7)], "wine", 0.3, soft=1.1)
-    f.limb([(hx - 0.8, -58, 1.5), (hx - 3.6 - sway, -50.4, 2.0)], "wine", 0.1, soft=1.1)
-    f.limb([(hx + 0.8, -58, 1.5), (hx + 2.6 - sway, -47, 2.0)], "wine", 0.5, soft=1.1)
-    f.oval(hx, -59.4, 2.5, 2.3, "wine", 0.9, soft=1.1)
+    nape(f, hx, -69, down=5.4, strands=(-0.2, 0.8, 0.1, 1.0, 0.2, 0.9, 0.0, 0.5, -0.4), taper=0.2)
+    # The back of the coat: a yoke, one seam down the middle, and the slit below it.
+    blue = f.dye == f.dyes.index("blue")
+    f.line([(sway - 7.4, -53.6), (sway, -52.4), (sway + 5.6, -53.2)], -1.0, blue)
+    f.line([(sway - 7, -52.4), (sway, -51.2), (sway + 5.6, -52)], 0.6, blue)
+    f.line([(sway, -51), (sway * 0.6, -38), (0, -27)], -1.5, blue)
+    f.line([(sway + 1.2, -51), (sway * 0.6 + 1.2, -38), (1.2, -33)], 0.7, blue)
+    f.line([(1.2, -33), (1.6, -26.6)], -1.2, blue)
+    # The scarf goes plainly round the neck; one short end is thrown back over the left shoulder.
+    m = f.limb([(hx - 5, -60.8, 1.8), (hx - 1.6, -59.6, 2.1), (hx + 1.8, -59.6, 2.1), (hx + 5, -60.8, 1.8)], "wine", 0.3, soft=1.1)
+    f.line([(hx - 4.6, -60), (hx - 1, -58.8), (hx + 4.4, -60)], -0.9, m)
+    e = f.poly([(hx - 7.2, -60.6), (hx - 3.6, -60.4), (hx - 4.2 - sway, -52.6), (hx - 8.2 - sway, -53.2)], "wine", 0.5, smooth=False, soft=1.1)
+    f.line([(hx - 7.8 - sway, -54.4), (hx - 4.4 - sway, -53.8)], -1.1, e)
     # Snow knocked up by the boots.
     if i:
         s = -1 if i == 1 else 1
