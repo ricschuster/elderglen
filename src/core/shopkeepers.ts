@@ -72,3 +72,41 @@ export function shortWords(
   if (coin > g.money) parts.push(`${coin - g.money}g`);
   return parts.length > 0 ? `${parts.join(", ")} short` : undefined;
 }
+
+/** A refusal that only says the price cannot be met. */
+const SHORTAGE = /^You need .*\bmore\b|do not have all/;
+
+/** A refusal in the few words a row has room for; undefined leaves it to the price. */
+export function briefWhy(problem: string | undefined): string | undefined {
+  if (problem === undefined || SHORTAGE.test(problem)) return undefined;
+  if (/busy|already (building|working|at work)/.test(problem))
+    return "Busy now";
+  if (/already (have|own|know)/.test(problem)) return "You have it";
+  if (/Sold out/.test(problem)) return "Sold out";
+  if (/pack is full/.test(problem)) return "Pack full";
+  if (/first house upgrade/.test(problem)) return "After an upgrade";
+  if (/closed|opens at|packed up|stands empty/.test(problem)) return "Closed";
+  if (/Go to the festival/.test(problem)) return "Join first";
+  return problem.length <= 24 ? problem.replace(/\.$/, "") : "Not now";
+}
+
+/**
+ * What a row shows for a refusal: the few words beside the price, and the line under the goods.
+ * What does not fit beside the price (a long shortage, a long reason) goes to the line.
+ */
+export function rowWhy(
+  g: Pick<GameState, "money" | "inventory">,
+  problem: string | undefined,
+  about: string,
+  coin = 0,
+  goods: readonly GoodsPrice[] = [],
+): { why?: string; about: string } {
+  const short = shortWords(g, coin, goods);
+  if (short && (problem === undefined || SHORTAGE.test(problem)))
+    return short.length > 26
+      ? { why: "Cannot pay yet", about: `${about} ${short}.` }
+      : { about };
+  const why = briefWhy(problem);
+  if (why === undefined) return { about };
+  return { why, about: why === "Not now" ? problem! : about };
+}

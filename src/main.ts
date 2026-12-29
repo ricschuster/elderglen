@@ -11,6 +11,7 @@ import { SummitScene } from "./scenes/SummitScene";
 import { ShrineScene } from "./scenes/ShrineScene";
 import { FarmScene } from "./scenes/FarmScene";
 import { FestivalScene } from "./scenes/FestivalScene";
+import { FairScene } from "./scenes/FairScene";
 import { MarketScene } from "./scenes/MarketScene";
 import { HallScene } from "./scenes/HallScene";
 import { ProfessionScene } from "./scenes/ProfessionScene";
@@ -155,6 +156,7 @@ loadUiFont()
         FishingScene,
         HallScene,
         FestivalScene,
+        FairScene,
         MarketScene,
         EndScene,
         SummitScene,

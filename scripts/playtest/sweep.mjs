@@ -508,6 +508,8 @@ async function runFestival(w, run) {
     for (const kind of ["showing", "festival-counter"]) {
       const s = sv.find((x) => x.kind === kind);
       if (!s) continue;
+      // A counter has the shop screen of its own (note 153).
+      const screen = kind === "showing" ? "festival" : "fair";
       if (!(await actOn(w, s.x, s.y))) {
         run.fail(`cannot reach the ${kind} service (${s.x},${s.y})`);
         continue;
@@ -515,7 +517,7 @@ async function runFestival(w, run) {
       if (
         !(await waitFor(
           w,
-          async () => (await scenes(w)).includes("festival"),
+          async () => (await scenes(w)).includes(screen),
           3000,
         ))
       ) {
@@ -527,7 +529,7 @@ async function runFestival(w, run) {
       if (
         !(await waitFor(
           w,
-          async () => !(await scenes(w)).includes("festival"),
+          async () => !(await scenes(w)).includes(screen),
           3000,
         ))
       )
@@ -617,7 +619,7 @@ async function runFestival(w, run) {
       if (
         !(await waitFor(
           w,
-          async () => (await scenes(w)).includes("festival"),
+          async () => (await scenes(w)).includes("fair"),
           3000,
         ))
       ) {
@@ -629,7 +631,7 @@ async function runFestival(w, run) {
       if (
         !(await waitFor(
           w,
-          async () => !(await scenes(w)).includes("festival"),
+          async () => !(await scenes(w)).includes("fair"),
           3000,
         ))
       )
