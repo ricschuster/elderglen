@@ -27,6 +27,10 @@ character does not scale.
    - **Claude's version first** (owner, 2026-12-29): Claude draws every portrait first, 64 by 64, and the owner's pencil
      drawings replace them one by one as they come. Both work from a written sheet for each person in
      `docs/portrait-sheets/`, which never shows Claude's drawings, so that they do not steer the owner's.
+   - **Replacing one:** put the new 64 by 64 picture, on the shared palette, in place of
+     `art-source/portraits/<id>.png` and run `npm run art:export`. That is all; if the face sits elsewhere in the
+     picture, move its point in `src/content/portraits.json`, which the small boxes crop to. People without a picture
+     still show their sprite's head.
    - **Expressions vary per person** (owner, Stardew; SC-228): every person has a neutral
      portrait, and others (happy, sad, surprised, angry and so on) as their lines and
      heart events need. Claude makes the extra expressions by redrawing the eyes, brows and
