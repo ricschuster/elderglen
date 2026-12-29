@@ -427,8 +427,10 @@ AT = (196, 280)
 SIZE = 1.32  # the arm is nearer to us than the lamp
 TIP = (386, 299)  # the taper's end in the picture; the flame stands on it
 SKIN = ramp("1a1226 33203a 55334a 7f4a4a ab6b4c d08f5a ecb878 fbdca2")
-COAT = ramp("0a1220 101f31 173445 214d58 34686a 5a8577 94a37e cdbf88")
-PATCH = ramp("15101f 251c33 3a2c45 543f52 755a5a 9a7a62 c2a072 e6c98e")
+# The sleeve of Aldreth's mended coat (paint_house_twelve.py), seen by night.
+COAT = ramp("170f1c 2b1b24 45292b 633b30 82502f 9f6a44 c08a58 e6bd84")
+PATCH = ramp("12131f 1f2234 313650 48506a 626c80 838a92 aca99c d6cba4")
+OLIVE = ramp("14160f 24271c 383a26 505230 6b6b3a 8a8648 aea35e d8c888")
 LINING = ramp("17131f 2a2434 453a4a 675660 8d7a72 b59d80 d9c193 f3e2b4")
 
 
@@ -503,7 +505,7 @@ def draw_hand(frame):
     for u0, u1, v0, v1, lean in ((-33, -19, -7.5, 4.5, 0.12), (-72, -54, -3, 11, -0.1)):
         a, b = u + lean * v, v - lean * u - (lean * -(u0 + u1) / 2)
         inside = sleeve & (a > u0) & (a < u1) & (b > v0) & (b < v1)
-        kind[inside] = 3
+        kind[inside] = 3 if u0 > -40 else 5
         edge = inside & ((a < u0 + 1.1) | (a > u1 - 1.1) | (b < v0 + 1.1) | (b > v1 - 1.1))
         val = np.where(edge, val - 0.9, val)
         outside = sleeve & ~inside & (a > u0 - 2.2) & (a < u1 + 2.2) & (b > v0 - 2.2) & (b < v1 + 2.2)
@@ -520,7 +522,7 @@ def draw_hand(frame):
     step = np.clip(np.floor(val + 0.0), 0, 7).astype(int)
     step = clean(step, part > 0, 2)
     out = np.zeros((h, w, 4), np.uint8)
-    for k, colours in ((1, SKIN), (2, COAT), (3, PATCH), (4, LINING)):
+    for k, colours in ((1, SKIN), (2, COAT), (3, PATCH), (4, LINING), (5, OLIVE)):
         m = kind == k
         out[m, :3] = np.array(colours, np.uint8)[step[m]]
         out[m, 3] = 255

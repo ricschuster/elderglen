@@ -786,39 +786,31 @@ def crossroads(c, t, s):
 # ---------------------------------------------------------------- part 5
 
 
+WALL, TABLE, ANSWER = (json.loads((ART / f"{n}.json").read_text()) for n in ("the-war-wall", "the-war-table", "house-twelve"))
+INDOORS = 6.8  # seconds in, when the picture goes from the wall to the hall
+
+
 def the_war(c, t, s):
-    if t < 0.70:
-        c.sky((70, 74, 88), (160, 140, 132), 230)
-        for i in range(4):
-            for j in range(9):
-                c.oval(90 + i * 150 + j * 5 + 4 * math.sin(s + j), 170 - j * 14, 6 + j * 1.6, 6 + j, (104, 100, 106))
-        c.hill(196, 12, 70, 2, (92, 90, 94))
-        c.rect(0, 220, W, 90, (112, 108, 112))
-        for x in range(0, W, 40):
-            c.rect(x, 208, 24, 14, (112, 108, 112))
-        c.rect(0, 306, W, 54, (92, 86, 80))
-        for i in range(6):
-            x = 60 + i * 104
-            folk(c, (2, 6, 2, 6, 6, 2)[i], x, 330, 110, coat=(96 + i % 2 * 14, 92, 98), sit=True, sway=1.5 * math.sin(s + i))
-            c.line([(x + 30, 330), (x + 38, 214)], (74, 60, 50), 4)
-            c.rect(x - 14, 290, 28, 5, (204, 196, 184))
+    if s < INDOORS:
+        c.lay(picture("the-war-wall"))
+        for name in ("smoke", "cloak", "steam"):
+            k = WALL[name]
+            c.lay(cell(f"the-war-wall-{name}", k["order"][int(s * k["fps"]) % len(k["order"])], *k["cell"]), *k["at"])
+        k = WALL["breath"]
+        stitch = (0, 1, 2, 2, 2, 1, 0)[min(6, max(0, int((s - 1.5) * 5)))]
+        for who, n in zip(k["places"], (int(s / 1.6) % 2, int((s + 0.9) / 1.4) % 2, stitch)):
+            part_of(c, "the-war-wall-breath", n, who["row"], *k["cell"], who["x"], who["y"])
+        c.fade(step(s, INDOORS - 0.3, INDOORS))
         return
-    room(c, (74, 72, 82), (58, 54, 62), 270)
-    c.rect(270, 60, 90, 90, (128, 132, 150))
-    for i in range(7):
-        x = 66 + i * 84
-        if i in (1, 5):
-            folk(c, 2 + 4 * (i == 5), x, 280, 150, sit=True, coat=(96, 92, 104))
-        else:
-            for dx in (-22, 16):
-                c.rect(x + dx, 172, 7, 90, (82, 62, 52))
-            c.rect(x - 22, 180, 44, 8, (96, 72, 58))
-    table(c, 20, 620, 250, (112, 88, 72))
-    for i in range(7):
-        plate(c, 66 + i * 84, 249)
-    c.rect(318, 232, 5, 16, (232, 222, 196))
-    flame(c, 320, 232, 0.6, s)
-    c.glow(320, 226, 110, 0.35)
+    s -= INDOORS
+    c.lay(picture("the-war-table"))
+    k = TABLE["cup"]
+    c.lay(cell("the-war-table-cup", max(0, int(s * k["fps"]) % 7 - 3), *k["cell"]), *k["at"])
+    k = TABLE["head"]
+    c.lay(cell("the-war-table-head", min(k["frames"] - 1, max(0, int((s - 1.8) * 6))), *k["cell"]), *k["at"])
+    k = TABLE["candle"]
+    c.lay(cell("the-war-table-candle", k["order"][int(s * k["fps"]) % 8], *k["cell"]), *k["at"])
+    c.fade(1 - step(s, 0, 0.3))
 
 
 ORDER = [10, 7, 8, 5, 9, 3, 6, 2, 4, 1]
@@ -843,24 +835,47 @@ def last_lamp(c, t, s, lit=None):
         # the hand comes in, waits at the wick, and draws back once the lamp has taken
         reach = step(t, 0.06, 0.36) * (1 - step(t, 0.52, 0.72))
         x, y = 46 + 150 * reach, 364 - 84 * reach
-        c.glow(x + 190, y + 20, 58, 0.5 * reach * (1 - k))
+        c.lay(lamp_pool("last-lamp", round(x) + 190, round(y) + 20, 74), k=0.8 * reach * (1 - k))
         c.lay(cell("last-lamp-hand", int(s * 5) % 2, 206, 124), round(x), round(y))
         # the lamp's near post stands before the taper, so the flame reaches in at the open side
         post = cell("road-lamp", 1 if k > 0.5 else 0, 48, 80).crop((11, 44, 15, 68))
         c.lay(post, 379, 277)
 
 
+# her mouth, one shape each tenth of a second: "House twelve." from 1.0 s, "It never went out." from 3.1 s
+MOUTHS = ((1.0, (1, 4, 3, 1, 1, 2, 3, 3, 1, 2, 1, 0)), (3.1, (2, 1, 2, 3, 1, 2, 1, 4, 3, 1, 1, 4, 3, 2, 1, 0)))
+
+
 def house_twelve(c, t, s):
-    c.sky((30, 30, 54), (74, 62, 76))
-    c.rect(0, 0, W, 250, (66, 62, 78))
-    for i, x in enumerate((60, 160, 470, 570)):
-        folk(c, (2, 6, 2, 6)[i], x, 380, 250, sway=2 * math.sin(s + i), coat=(92, 90, 112), hair=((60, 48, 44), (190, 186, 180))[i % 2])
-    person(c, 320, 420, 340, (128, 98, 66), skin=1, hair=(84, 52, 38))
-    for x, y, col in ((286, 250, (104, 116, 84)), (346, 300, (140, 80, 62)), (300, 326, (92, 88, 120))):
-        c.rect(x, y, 22, 18, col)
-    k = step(s, 0, 1)
-    lantern(c, 420, 350, 1, s, 2.2, 260)
-    c.glow(330, 200, 220, 0.35 * k)
+    def frame(name):
+        if name == "flame":
+            k = ANSWER["flame"]
+            return k["order"][int(s * k["fps"]) % 8]
+        if name == "speak":
+            for at, shapes in MOUTHS:
+                if at <= s < at + len(shapes) / 10:
+                    return shapes[int((s - at) * 10)]
+            return 0
+        if name == "blink":
+            for at in (0.5, 2.6, 5.4):
+                if at <= s < at + 5 / 12:
+                    return (1, 2, 2, 1, 0)[int((s - at) * 12)]
+            return 0
+        if name == "child":
+            return int(s > 4.9)
+        if name == "old":
+            return int(s > 4.0)
+        return 1 if 4.4 <= s < 4.9 or 5.25 <= s < 5.7 else 2 if 4.9 <= s < 5.25 else 0  # the woman
+
+    rows = []
+    for row, still in enumerate(("house-twelve", "house-twelve-dim")):
+        side = Canvas()
+        side.lay(picture(still))
+        for name in ANSWER["layers"]:
+            part_of(side, f"house-twelve-{name}", frame(name), 0 if name == "flame" else row, *ANSWER[name]["cell"], *ANSWER[name]["at"])
+        rows.append(side.im)
+    # the light grows over all of them while she speaks
+    c.im.paste(Image.blend(rows[1], rows[0], 0.25 + 0.75 * step(s, 0.6, 4.2)))
 
 
 def gates(c, t, s):
@@ -871,10 +886,10 @@ def gates(c, t, s):
 
 def road_lit(c, t, s):
     # up over the city from its gate, then a slow fade to the whole land; no picture is ever enlarged
-    up = -round(180 * (1 - step(t, 0.0, 0.5)))
+    up = -round(180 * (1 - step(t, 0.0, 0.52)))
     c.lay(picture("highsill"), 0, up)
     c.lay(cell("highsill-smoke", int(s * 3) % 3, 560, 310), 80, 42 + up)
-    k = step(t, 0.42, 0.62)
+    k = step(t, 0.5, 0.59)
     if k > 0:
         land = Canvas()
         road(land, [1.0] * 12, s, city="land-city-lit")
@@ -892,14 +907,14 @@ CREDITS = (
 PIXEL = str(ART.parents[1] / "public" / "fonts" / "Jersey10-Regular.ttf")
 
 
-@lru_cache(1)
-def lamp_pool():
-    """What the lamp lights at the doorsill, as strong as the painted light is there."""
-    lit = picture("doorsill").copy()
-    lit.alpha_composite(picture("doorsill-lit"))
-    more = np.asarray(lit, float)[..., :3].sum(2) - np.asarray(picture("doorsill"), float)[..., :3].sum(2)
+@lru_cache(4)
+def lamp_pool(name="doorsill", at_x=391, at_y=290, reach=120):
+    """What a flame at that place lights, as strong as the painted light of the lit picture is there."""
+    lit = picture(name).copy()
+    lit.alpha_composite(picture(f"{name}-lit"))
+    more = np.asarray(lit, float)[..., :3].sum(2) - np.asarray(picture(name), float)[..., :3].sum(2)
     y, x = np.mgrid[0:H, 0:W]
-    near = np.clip(1.15 - np.hypot(x - 391, (y - 290) * 1.3) / 120, 0, 1)
+    near = np.clip(1.15 - np.hypot(x - at_x, (y - at_y) * 1.3) / reach, 0, 1)
     lit.putalpha(Image.fromarray((np.clip(more / 200, 0, 1) * near * 255).astype(np.uint8)))
     return lit
 

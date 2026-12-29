@@ -1,0 +1,120 @@
+{
+  "picture": "the-war-wall.png",
+  "size": [
+    640,
+    360
+  ],
+  "note": "Paste each cell at its place; column 0 is the picture at rest. No strip shares a pixel with another, so each keeps its own time.",
+  "layers": [
+    "smoke",
+    "cloak",
+    "breath",
+    "steam"
+  ],
+  "smoke": {
+    "file": "the-war-wall-smoke.png",
+    "cell": [
+      348,
+      121
+    ],
+    "at": [
+      233,
+      0
+    ],
+    "frames": 8,
+    "fps": 4,
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "note": "loops"
+  },
+  "cloak": {
+    "file": "the-war-wall-cloak.png",
+    "cell": [
+      54,
+      150
+    ],
+    "at": [
+      301,
+      113
+    ],
+    "frames": 6,
+    "fps": 6,
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "note": "loops; a pause of half a second at 0 now and then"
+  },
+  "breath": {
+    "file": "the-war-wall-breath.png",
+    "cell": [
+      138,
+      97
+    ],
+    "places": [
+      {
+        "row": 0,
+        "who": "pair",
+        "x": 322,
+        "y": 155,
+        "frames": 2,
+        "fps": 0,
+        "note": "slow breath: 0 for 1.6 s, 1 for 1.6 s"
+      },
+      {
+        "row": 1,
+        "who": "young",
+        "x": 180,
+        "y": 183,
+        "frames": 2,
+        "fps": 0,
+        "note": "slow breath: 0 for 1.4 s, 1 for 1.4 s, begun half a second later"
+      },
+      {
+        "row": 2,
+        "who": "mender",
+        "x": 128,
+        "y": 213,
+        "frames": 3,
+        "fps": 5,
+        "note": "draws the thread once: 0, then 1 2 2 2 1 0, at about 1.5 s"
+      }
+    ]
+  },
+  "steam": {
+    "file": "the-war-wall-steam.png",
+    "cell": [
+      27,
+      46
+    ],
+    "at": [
+      487,
+      186
+    ],
+    "frames": 8,
+    "fps": 6,
+    "order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "note": "loops"
+  }
+}

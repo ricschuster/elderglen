@@ -64,7 +64,7 @@ SHOTS = [
      "Three panels, one after another: the well, the dwarves' lamp crew, the plains camp with one saddled horse."),
     ("crossroads", 4, 1.2, 4.4, "And the crossroads filled up.",
      "House eleven. An empty meeting place gains tents, stalls and people. Its lamp takes fire from a carried flame."),
-    ("the-war", 5, 1.6, 1.4,
+    ("the-war", 5, 1.6, 2.6,
      "But the road ran on, toward a war. There were tired soldiers there, and empty chairs.",
      "Gray evening. Soldiers rest along a wall. A long table inside with empty chairs. Smoke far off. No fighting."),
     ("lamps-return", 5, 0.8, 1.8,
