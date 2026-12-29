@@ -57,4 +57,13 @@ Every picture is `<id>-0`, with more turns and a `-lit` picture where the table 
 
 - **Sizes and uses in the rules** (2026-12-29): the 13 festival pieces and the two keepsake lamps have their sizes,
   turns, kinds and glows; the wreath, garland and lantern string hang on the back wall. An older save's resized piece
-  that no longer fits goes to the stash. No new pictures yet.
+  that no longer fits goes to the stash.
+- **All 26 pieces drawn** (2026-12-29), 40 pictures with turns and lit ones: sources in `art-source/furniture/` (the people's
+  folders, `festival/`, `ornaments/`), first draws `hand_f154a.py` to `hand_f154c.py` (they never overwrite). Each set had a
+  shape pass and an independent reviewer; all are approved after four small fixes.
+- **Seen in the farm house** by day and at night: `scripts/playtest/furniture-154-look.mjs`.
+- **For later reviews:** the game shows furniture in each picture's own embedded palette (`export.py`), not in the `home`
+  palette. Judged in `home`, the wood looks grey.
+
+Waits on the owner's look: `furniture-154-game-day.png`, `furniture-154-game-night.png` and `furniture-154-a.png` in
+`art-source/build/review/`.

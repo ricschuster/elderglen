@@ -827,3 +827,5 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **One shop screen** (note 153): the store's layout, a portrait and a greeting at every counter.
 - **Portraits** (note 15, #1220): all 30 people, seen and approved by the owner on 2026-12-29. The owner's pencil drawings
   replace them as they come (sheets: `art-source/build/portrait-sheets/`).
+- **The last furniture art** (note 154): the workbench, five catalogs, 13 festival pieces and 7 ornaments have pictures, sizes
+  and uses. The list had said 56 pieces; 30 of them, the villager tokens, already had pictures (#1188).
