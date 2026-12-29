@@ -15,9 +15,7 @@ Top to bottom; the first open item is the next task.
 
 2. **The full playtest run** (note 143, F3), overnight. Never done yet. Script: `playtest-out/overnight/run.sh` (local only).
 
-3. **Android app: Save to file** probably does nothing (#1192).
-
-4. **Winter nights and drifts** (note 147, R7): the track almost vanishes between lamps; the blue outline of the drifts is loud.
+3. **One shop screen** for every counter (note 153): the store and the smithy first, then the other counters.
 
 ## With the owner: looks and play
 
@@ -25,6 +23,7 @@ In this order. Nothing here blocks the build work above.
 
 1. **Berry bushes** (note 152) and the **tool pictures** (#1194), both built 2026-12-29. Debug stages `berries-hearthwell` and
    `berries-forest`; pictures `berry-bushes.png`, `berry-ingame-*.png` and `tool-grades-*.png` in `art-source/build/review/`.
+   Also the **winter track and drifts** (note 147, R7): `winter-night-track.png` and `winter-drifts.png`, before and after.
 2. **Play comments, round two** (note 150): all 25 built or answered. List in handoff `2026-12-28b.md`.
 3. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
    hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.

@@ -820,3 +820,6 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Tool pictures per grade** (#1194): the smithy, forge, debug menu and dragged icons show a tool at its grade, as the toolbar
   already did.
 - **Berry bushes** (note 152): the bushes of the village and the wild maps fill with berries, spring 15 to 18 and fall 8 to 11.
+- **Android app: Save to file** (#1192): opens Android's save sheet; saving, overwriting and loading back checked on an emulated
+  tablet, Android 16. Google Drive was not tried.
+- **Winter nights and drifts** (note 147, R7): the track can be followed at night, and the drifts lost their blue outline.
