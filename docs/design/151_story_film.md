@@ -2,7 +2,7 @@
 
 Status: goal agreed with the owner on 2026-12-28. The plan was written twice: the first copy was lost in a freeze that day.
 
-A film of about three minutes that shows the whole arc of Elderglen, ending included. **It is for the owner only:** it gives
+A film of a little over four minutes that shows the whole arc of Elderglen, ending included. **It is for the owner only:** it gives
 away everything. It changes nothing in the game.
 
 ## The idea
@@ -39,8 +39,12 @@ copy on `docs/lore-talk`).
 
 ## State
 
-- 2026-12-28: rough cut made, 3 min 59 s, narrated, with music, effects and switchable subtitles. The owner likes the story and scenes.
-  Make it again with `voice.py`, then `cut.py`, in `art-source/film/`.
+- 2026-12-28: rough cut made, 3 min 59 s. The owner likes the story and scenes.
+- 2026-12-28, later: all 28 shots painted, each reviewed by somebody who did not paint it, and fixed. The film is about 4 min 20 s.
+- **Fresh viewer test:** an agent that saw only stills of the film and the narrator's words retold the whole story correctly. Some
+  project notes reached it by itself, so it was not fully fresh. It asked where the queen came from, why the bridge came down and who
+  carried the flame; four lines were made clearer for that. Why the lamps died and who the enemy is stay unanswered on purpose.
+- Make it again with `voice.py`, then `cut.py`, in `art-source/film/`. `cut.py draft` is a quick look at 12 frames a second.
 
 ## Steps
 
@@ -58,7 +62,7 @@ Printed from `art-source/film/shots.py`, which is the source for words and timin
 
 | # | Part | Shot | Picture | Narrator |
 | --- | --- | --- | --- | --- |
-| 1 | 1 | `doorsill` | Night. A small house on a hill. A hand hangs a lamp on the doorsill, the only light in the land. | It began with a lamp. |
+| 1 | 1 | `doorsill` | Night. A small house on a hill. A lamp takes light on the doorsill, the only one in the land. | It began with a lamp. |
 | 2 | 1 | `kitchen` | Morning light. Nine sleepers in a small kitchen. Aldith stands at the pot, spoon in hand. | A carter's daughter hung it on her doorsill. By morning, nine strangers were asleep in her kitchen. |
 | 3 | 1 | `lamps-west` | The land from high up at dusk. Lamps come on one by one, spread wide between Highsill in the east and the valley in the west, on roads that branch and meet. | She fed them. Then she set out across the land. At every day's end, she built a house and hung a lamp. Twelve houses. |
 | 4 | 1 | `four-shares` | The long table in the hall, full. Elves, dwarves, humans and hatted Brimmers side by side. | Four peoples kept that road. Elves tended the wells. Dwarves lit the lamps. Humans carried the post. And the smallest folk, in the smallest house, fed whoever came. |
@@ -67,8 +71,8 @@ Printed from `art-source/film/shots.py`, which is the source for words and timin
 | 7 | 2 | `lamps-fail` | The road of shot 3. The lamps go out from the far end, until only the last is left. | Then the next. And the next. |
 | 8 | 2 | `empty-road` | Snow. A dark house by a drifted road, and far off one warm point of light. | The road grew dangerous, and people stopped coming. Eleven houses stood dark. The twelfth kept its lamp lit. |
 | 9 | 2 | `back-door` | The hall's back door in snow. A woman in a post coat too big for her. Then the stack of plates. | One midwinter night, a stranger knocked at the back door. She came in, and did the washing up. |
-| 10 | 2 | `goodbye` | Before dawn she walks east over the stone bridge, in the cook's hat, seen from behind. | She was the queen. She had come to say goodbye. |
-| 11 | 2 | `bridge-down` | Frost. Dwarves and Brimmers lower stones with ropes. A chalk number on each. | In the morning, friends took down the bridge, and numbered every stone. |
+| 10 | 2 | `goodbye` | Before dawn she walks east over the stone bridge, in the cook's hat, seen from behind. | She was the queen, from the city where the first lamp hung. She had come to say goodbye. |
+| 11 | 2 | `bridge-down` | Frost. Dwarves and Brimmers lower stones with ropes. A chalk number on each. | In the morning, to keep the valley safe, friends took down the bridge, and numbered every stone. |
 | 12 | 2 | `forgotten` | A map. The road fades from it, then the valley, until the paper is bare. | They hid the valley by letting it be forgotten. It worked too well. |
 | 13 | 3 | `notches` | The hall's doorpost. Notches climb it while the light goes through the seasons. | Five hundred years went by. The valley kept its hats, and its extra plate, and forgot why. |
 | 14 | 3 | `arrival` | Spring. The post cart on the road. The farmer from behind, looking at the weeds and the farmhouse. | Then somebody came to mend a farm. |
@@ -76,16 +80,16 @@ Printed from `art-source/film/shots.py`, which is the source for words and timin
 | 16 | 3 | `hall-mended` | The hall at evening. Roof, windows and door come good, and the windows light. | They mended the hall too, because the neighbors asked. |
 | 17 | 3 | `bridge-back` | The bridge rises stone by stone. The village stands on the bank with hats on. | When the table was full again, the bridge went back up. Every stone still had its number. |
 | 18 | 4 | `evenglade` | Evenglade (concept). Tall trees with lit doors, half-packed trunks, a ship's lantern. | Over the bridge, the elves were packing to leave. They believed that everyone had let go of the road. |
-| 19 | 4 | `supper` | Oriel's table at supper: elves, a dwarf, a carrier. One plate too many, as in shot 5. | One house never had. |
+| 19 | 4 | `supper` | Oriel's table at supper: elves, a dwarf, a carrier. One plate too many, as in shot 5. | One house among them never had. |
 | 20 | 4 | `three-shares` | Three panels, one after another: the well, the dwarves' lamp crew, the plains camp with one saddled horse. | So the elves cleaned out one well. The dwarves found a job they had never finished. And the riders led out a horse they had kept saddled every night. |
 | 21 | 4 | `crossroads` | House eleven. An empty meeting place gains tents, stalls and people. Its lamp takes fire from a carried flame. | And the crossroads filled up. |
 | 22 | 5 | `the-war` | Gray evening. Soldiers rest along a wall. A long table inside with empty chairs. Smoke far off. No fighting. | But the road ran on, toward a war. There were tired soldiers there, and empty chairs. |
-| 23 | 5 | `lamps-return` | The road of shots 3 and 7. The lamps come back out of order, from the valley's flame. | So the flame went east, from house to house. Wherever somebody came home, a lamp came on. |
+| 23 | 5 | `lamps-return` | The road of shots 3 and 7. The lamps come back out of order, from the valley's flame. | So a carter took the flame east, from house to house. Wherever somebody came home, a lamp came on. |
 | 24 | 5 | `last-lamp` | The doorsill of shot 1, now deep in the great city of Highsill (concept). The flame is held up to it. | The last lamp was the first one ever hung. Where, they asked, did you find the fire? |
 | 25 | 5 | `house-twelve` | Aldreth in her mended coat, lit by the lamp. Faces of Highsill around her. | House twelve. It never went out. |
 | 26 | 5 | `gates` | Seen from the walls: the gates open. Dwarves, elves, riders, carriers and hats come up the road. | The war is not over. But nobody stands alone now. |
 | 27 | 5 | `road-lit` | No words. The picture pulls back from the gates over the whole land at night: twelve lamps, Highsill to the valley. | (none) |
-| 28 | 5 | `title` | The Twelfth Lamp. Credits for music and voice. | (none) |
+| 28 | 5 | `title` | The doorsill of shot 1 once more, the name in its sky. Credits for music and voice. | (none) |
 
 ## Invented for the film
 
@@ -94,6 +98,10 @@ Printed from `art-source/film/shots.py`, which is the source for words and timin
 - Oriel's extra plate (19) is new. Note 149 gives Oriel the table, not the plate.
 - Aldreth speaks her line at the doorsill (25). Note 149 has the line, not the place where she stands.
 - The words of the people of Highsill (24) are ours. Note 149 only says that they ask.
+
+- A carter carries the flame east (23) and lights the last lamp (24): it is Aldreth, and an echo of the carter's daughter. Note 149
+  has the flame going from house to house, not who carries it.
+- The people, stalls and rider of the crossroads (21), and the people of Highsill around Aldreth (25), are made up for the film.
 
 ## Voice, music and credits
 
