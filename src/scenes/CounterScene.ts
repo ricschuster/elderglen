@@ -156,7 +156,7 @@ export abstract class CounterScene extends Phaser.Scene {
       (t) => this.say(t),
     );
     const { message } = frame(this, "", () => this.close());
-    this.message = message.setY(475);
+    this.message = message.setY(468);
     const five = view.rows().some((r) => r.five);
     const space = [five ? "5" : "", view.buys ? "all" : ""].filter(Boolean);
     hintLine(
@@ -167,7 +167,7 @@ export abstract class CounterScene extends Phaser.Scene {
         "Tab: list or backpack",
         "Esc: close",
       ].join("   "),
-    ).setY(496);
+    ).setY(488);
     this.drawKeeper();
     this.add.text(LIST_X, TOP_Y, view.title, TEXT.title);
     this.about = this.add.text(LIST_X, 285, "", {
