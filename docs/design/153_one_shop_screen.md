@@ -1,0 +1,44 @@
+# 153 One shop screen
+
+Status: settled 2026-12-29 (owner rulings below); see "Built" at the end for how far it is.
+
+The owner, 2026-12-29: "for places that have a shop component to them, lets make the UI very similar and use the store as a
+reference, which is modelled after Stardew", with a picture of the Stardew store.
+
+## Owner rulings (2026-12-29)
+
+1. **One layout (Stardew):** every place that sells something has the general store's screen (`ShopScene`, note 150).
+2. **The keeper (Stardew):** every shop, the store included, shows the keeper's portrait and a short greeting at the left of
+   the goods.
+3. **Counters that do more than sell (Stardew, from memory):** they ask first what the player wants, and then open a screen
+   with only that. The smithy asks Shop, Upgrade tools or Crack geodes; the carpenter asks goods or building work.
+
+## The screen
+
+| Part | Rule |
+| --- | --- |
+| Left | The keeper's portrait in its frame, the name under it, and the greeting in a box below |
+| Top right | The goods, four rows in view: picture, name, how many the player has, price with the coin. A click on a row buys one, the x5 button five. What cannot be afforded is faded and says how much is short |
+| Middle | One or two lines on what the picked thing is or does |
+| Bottom | The whole backpack as a grid, faded where this shop does not buy the thing, and the purse beside it. A click on a slot sells, as in the store |
+| Keys and touch | As in the store today |
+
+- **A price that is more than coin** (bars, wood, goods) shows each part as a small picture with its number, before the coin.
+- **A row that is a service** (an upgrade, a geode, a building) is worked like a good: a click on the row does it. What cannot
+  be done now is faded and says why.
+- **What each shop buys** does not change. A shop that buys nothing still shows the backpack, all faded, so that the player
+  sees what they carry.
+- **A stall without a named keeper** shows its own picture or sign in the portrait frame, never an empty box.
+- **Greetings:** one or two lines a keeper, in their voice (note 09 and the cast notes), a few to choose from by day.
+  Written by us; nothing of Stardew's text.
+- **No rule changes:** stock, prices, opening hours and what a guest may do stay as they are.
+
+## Where it goes
+
+| Package | Screens |
+| --- | --- |
+| S1 | The shared screen; the general store with all its special counters (`ShopScene`); the smithy (`SmithyScene`) with its question |
+| S2 | The forge hut (`SmithScene`), the trainer, the animal keeper (`KeeperScene`), the backpack offer |
+| S3 | The carpenter's goods and building work (`CarpenterScene`), the Night Market and festival counters, the ring shop |
+
+Not shops, so not changed: the shipping bin, crafting, cooking, the hall, the gallery, the tailor and the free catalogue.
