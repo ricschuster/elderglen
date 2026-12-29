@@ -81,7 +81,10 @@ export const portraitKey = (id: string) => `portrait-${id}`;
  * well: the largest scale that keeps `DRAWN_LEAST` pixels in view, centred on the face.
  */
 export function drawnCrop(id: string, inner: number): CropRect {
-  const scale = Math.max(1, Math.floor(inner / DRAWN_LEAST));
+  // The whole picture wherever it fits at twice its size or more.
+  const whole = Math.floor(inner / DRAWN_SIZE);
+  const scale =
+    whole >= 2 ? whole : Math.max(1, Math.floor(inner / DRAWN_LEAST));
   const size = Math.min(DRAWN_SIZE, Math.floor(inner / scale));
   const faces: Partial<Record<string, number[]>> = portraits.face;
   const [cx = 0, cy = 0] = faces[id] ?? portraits.default;

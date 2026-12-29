@@ -52,6 +52,7 @@ describe("drawn portraits", () => {
   // The wells of the 144, 120, 112, 80, 64 and 40 unit boxes, inside their frames.
   const wells = [
     { inner: 112, size: 56, scale: 2 },
+    { inner: 128, size: 64, scale: 2 },
     { inner: 88, size: 44, scale: 2 },
     { inner: 80, size: 40, scale: 2 },
     { inner: 48, size: 48, scale: 1 },
