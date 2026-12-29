@@ -123,7 +123,7 @@ describe("the smith's tool upgrades", () => {
     expect(orderUpgrade(r, "can")).toBe("Already the best.");
     r.toolTiers.pickaxe = 1;
     expect(orderUpgrade(r, "pickaxe")).toBe(
-      "She is still working on another tool.",
+      "The smith is still working on another tool.",
     );
   });
 

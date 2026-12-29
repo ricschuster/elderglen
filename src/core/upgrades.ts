@@ -114,7 +114,7 @@ export function orderProblem(
 }
 
 /**
- * Hand a tool to the smith for its next grade: she takes the gold and five
+ * Hand a tool to the smith for its next grade: the smith takes the gold and five
  * bars and keeps it for two days. Returns the reason it was refused, if so.
  */
 export function orderUpgrade(
