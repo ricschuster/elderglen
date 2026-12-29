@@ -910,29 +910,6 @@ export function syncAnimals(
   if (h.role === "runner") sendHerd(farm, h, false);
 }
 
-/** The animal standing on a tile of this map, if any (for A4c blocking and A4d petting). */
-export function animalAtTile(
-  farm: FarmScene,
-  x: number,
-  y: number,
-): Animal | undefined {
-  const h = farm.animalHerd;
-  if (!h) return undefined;
-  for (const a of h.actors.values()) {
-    if (a.fade < 0 || isYardCow(a.id)) continue;
-    const t = actorTile(farm, a);
-    if (t.x === x && t.y === y)
-      return farm.state.animals.animals.find((an) => an.id === a.id);
-  }
-  return undefined;
-}
-
-/** The tile an animal's actor is on now, if it is in sight. */
-export function animalTileOf(farm: FarmScene, id: number): Tile | undefined {
-  const a = farm.animalHerd?.actors.get(id);
-  return a ? actorTile(farm, a) : undefined;
-}
-
 /** What an animal holds for the player: its tile, and the next one while it walks there (A4c). */
 export function animalTiles(
   farm: FarmScene,

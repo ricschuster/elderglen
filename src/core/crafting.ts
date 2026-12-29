@@ -1,7 +1,7 @@
 import recipeData from "../content/recipes.json";
 import { BUNDLES } from "./bundles";
 import { houseHasCellar } from "./house";
-import { itemById, itemLabel } from "./items";
+import { itemById } from "./items";
 import { orderById } from "./orders";
 import type { Skill } from "./skills";
 import type { PlacedChest } from "./chests";
@@ -172,9 +172,4 @@ export function craft(
   }
   g.achievements.noteCrafted(r.id);
   return undefined;
-}
-
-/** Words for an ingredient list, such as "1 copper bar, 1 iron bar". */
-export function ingredientText(r: Recipe): string {
-  return r.ingredients.map((i) => `${i.count} ${itemLabel(i.item)}`).join(", ");
 }

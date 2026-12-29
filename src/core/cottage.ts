@@ -70,9 +70,6 @@ export const COTTAGE_TIER_SPOTS = {
   plinth: { x: 4, y: 134, w: 152, h: 7, tier: 3 },
 } as const;
 
-/** The house tiers that change the cottage's drawing (note 41 and note 125 step 6). */
-export const COTTAGE_TIERS = [0, 1, 2, 3] as const;
-
 /** Clamp a house tier to 0 to 3 (undefined is tier 0). */
 const tierOf = (tier: number | undefined): number =>
   Math.min(Math.max(Math.trunc(tier ?? 0), 0), 3);

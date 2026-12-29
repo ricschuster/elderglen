@@ -117,8 +117,6 @@ export function* trackMaskWork(
   return m;
 }
 
-export const trackMask = atOnce(trackMaskWork);
-
 /**
  * Treads the track in place: its edge against the snow (2 px, 8 neighbours) is broken up and
  * snow lies on it in patches (`trodden`). The image border counts as track.

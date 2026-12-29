@@ -132,8 +132,6 @@ export function* quantilesOnWork(
   });
 }
 
-export const quantilesOn = atOnce(quantilesOnWork);
-
 /** What a full ascending sort of `vals` where `on` is set (somewhere) puts at `ranks`. */
 function* valuesAtWork(
   vals: Float64Array,
@@ -318,8 +316,6 @@ export function* mixMaskWork(
   drop(p);
   return out;
 }
-
-export const mixMask = atOnce(mixMaskWork);
 
 /**
  * The pixels at least `min` steps inside a mask (px `_depth(m) >= min`): octagonal, the 4

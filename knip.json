@@ -17,9 +17,8 @@
     "tests/**/*.ts"
   ],
   "ignoreExportsUsedInFile": true,
-  "ignoreUnresolved": ["^/src/"],
   "ignoreDependencies": ["electron"],
-  "ignoreBinaries": ["electron", "ffmpeg"],
+  "ignoreBinaries": ["electron", "ffmpeg", "systemd-run"],
   "ignore": ["src/scenes/interior-plans.ts"],
   "ignoreIssues": {
     "src/layout/devserver.ts": ["exports"],

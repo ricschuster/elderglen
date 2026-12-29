@@ -14,7 +14,7 @@ export const STEW_ASKED = "stew-asked";
 /** The flag the dish's recipe is known by (`dishes.json`). */
 export const STEW_RECIPE = "stew-recipe";
 export const STEW_DONE = "stew-done";
-export { BEACH_RING, ringAt, ringKeeps, ringTile } from "./ringspot";
+export { BEACH_RING, ringAt, ringTile } from "./ringspot";
 
 /** What each holder remembers. Hester and Walter hold one share between them. */
 const SHARES: Record<string, { share: string; line: string }> = {
