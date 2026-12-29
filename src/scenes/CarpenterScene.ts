@@ -33,6 +33,7 @@ import {
   isBuilt,
   nextBuildingUpgrade,
   upgradeProblem,
+  IRON_BAR,
 } from "../core/animals";
 import {
   moveProblem,
@@ -61,10 +62,12 @@ import { LOCAL_PLAYER } from "../core/players";
  * nothing. The sawmill is paused behind it.
  */
 
-/** The goods of a price, as the screen shows them; the coin apart. */
+/** The goods of a price, as the screen shows them; the coin apart. A building's cost says "iron" for bars. */
 const goodsOf = (cost: object): GoodsPrice[] =>
   Object.entries(cost).flatMap(([id, n]) =>
-    id !== "coin" && typeof n === "number" && n > 0 ? [{ id, n }] : [],
+    id !== "coin" && typeof n === "number" && n > 0
+      ? [{ id: id === "iron" ? IRON_BAR : id, n }]
+      : [],
   );
 
 const OUT_LINE = "The carpenter is out at your farm, working.";

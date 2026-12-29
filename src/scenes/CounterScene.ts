@@ -198,9 +198,9 @@ export abstract class CounterScene extends Phaser.Scene {
     this.purse = new Purse(this, SIDE_X, PACK_Y + 4, SIDE_W);
     this.note = undefined;
     if (view.purseNote) {
-      inset(this, SIDE_X, PACK_Y + 68, SIDE_W, 56);
+      inset(this, SIDE_X, PACK_Y + 66, SIDE_W, 44);
       this.note = this.add
-        .text(SIDE_X + SIDE_W / 2, PACK_Y + 95, "", TEXT.body)
+        .text(SIDE_X + SIDE_W / 2, PACK_Y + 88, "", TEXT.body)
         .setOrigin(0.5);
     }
     this.pack = new BackpackGrid(this, this.state, {

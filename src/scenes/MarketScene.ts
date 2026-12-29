@@ -68,6 +68,7 @@ export class MarketScene extends CounterScene {
       drink.push({
         name: "Hot drink",
         item: "herb-tea",
+        note: "free",
         ...(why ? { why } : {}),
         about: problem ?? "Free, once an evening.",
         run: () => this.drink(),
