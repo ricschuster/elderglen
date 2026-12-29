@@ -4,9 +4,9 @@ Nine pictures into `ornaments/`. Every letter is one pixel; `#` is the shared wa
 each piece names its other letters as palette tokens (`tools/px.py`). The lit lamps are the
 same rows as the unlit ones: only the letters of flame, glass and near glow change colour.
 `export.py` packs the pictures. The PNGs are the source once the shape pass has edited them,
-so a picture that exists is left alone unless `--force` is given.
+so a picture that exists is always left alone.
 
-    python3 art-source/furniture/hand_f154c.py [--force]
+    python3 art-source/furniture/hand_f154c.py
 """
 import os
 import sys
@@ -254,7 +254,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for name, idx in pictures():
         path = os.path.join(OUT, name + ".png")
-        if os.path.exists(path) and "--force" not in sys.argv:
+        if os.path.exists(path):
             print(name, "exists, left alone (the PNG is the source)")
             continue
         px.write_indexed(idx, path)
