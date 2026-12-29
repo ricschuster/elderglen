@@ -50,13 +50,13 @@ p.part(beard, "stone3", [
 p.dots("stone1", (47, 32), (16, 32))
 # Moustache: two sweeps, the near one laid over the other.
 p.part(shape((31, 40, 1), (38, 39), (44, 42), (47, 48, 1), (39, 47), (32, 45, 1)), "stone3", [], "stone2")
-p.part(shape((34, 39, 1), (26, 39), (20, 42), (15, 50, 1), (25, 47.5), (31, 45, 1), (35, 42, 1)), "stone4",
-       [(stroke((18, 47), (25, 45), (32, 42), width=1), "stone3")], "stone2")
+p.part(shape((34, 39, 1), (26, 39), (20, 42), (15, 50, 1), (25, 47.5), (31, 45, 1), (35, 42, 1)), "stone4", [], "stone2")
+p.dots("stone3", (14, 48), (15, 48), (16, 48), (17, 48), (18, 47), (19, 47), (17, 46), (16, 47), (17, 47))
 
 FACE = {"K": "bark0", "k": "stone1", "g": "stone2", "G": "stone3", "H": "stone4", "B": "trim3", "O": "bark3", "W": "linen4", "w": "linen3",
         "1": "skin1", "2": "skin2", "3": "skin3", "4": "skin4", "5": "skin5"}
 # The brow ridge and its shade; the left brow raised, its inner end level.
-p.rows(17, 25, FACE, "..3333333333", ".33333333332", "..222222222.")
+p.rows(17, 25, FACE, "..3333333333", ".33333333332", "..333333333.")
 p.rows(35, 26, FACE, "2333333333..", ".222222222..")
 p.rows(17, 20, FACE, "...HHHHHH....", ".HHHGGGGGGGG.", "HHGGGGGGGGGGg", "GGggkkkkkkkkk", "kk...........")
 p.rows(35, 23, FACE, "..HHHHHHH...", "HHGGGGGGGGG.", "GGGGGGGGGGGg", "kkkkkkkkkggg", ".........kk.")

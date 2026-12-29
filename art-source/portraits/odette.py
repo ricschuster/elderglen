@@ -62,14 +62,14 @@ FACE = {"K": "hair0", "k": "hair1", "b": "soil2", "B": "soil3", "O": "soil4", "W
         "1": "skin1", "2": "skin2", "3": "skin3", "4": "skin4", "5": "skin5", "R": "fruit3", "p": "cloth5", "m": "cream4"}
 # Brows: one up, one flat.
 p.rows(22, 24, FACE, "..kbbbb.", ".kbbbbbb", "kbb.....")
-p.rows(39, 29, FACE, "bbbbbbk.", ".bbbbbkk")
+p.rows(39, 28, FACE, "bbbbbbk.", ".bbbbbkk")
 # Eyes: lids half a thought lower than wide awake.
 p.rows(21, 29, FACE, "..33333..", ".KKKKKKK.", "KKWBKKBWK", "K.WBKKBW.", "..wOBBOw.", "...3333..", ".33......")
-p.rows(38, 32, FACE, ".33333...", ".KKKKKKK.", "KWBKKBWKK", ".WBKKBW.K", ".wOBBOv..", "..3333...", "......33.")
-p.dots("linen4", (24, 31), (40, 34))
+p.rows(38, 31, FACE, ".33333...", ".KKKKKKK.", "KWBKKBWKK", ".WBKKBW.K", ".wOBBOv..", "..3333...", "......33.")
+p.dots("linen4", (24, 31), (40, 33))
 # Nose, freckles, cheeks, ear studs.
 p.rows(31, 35, FACE, "..4.", "..4.", "..4.", "m..4", "m..34", "3..23", ".323.")
-p.dots("skin3", (25, 38), (27, 37), (28, 39), (39, 40), (41, 39), (43, 41))
+p.dots("skin3", (25, 38), (27, 37), (28, 39), (39, 39), (41, 38), (43, 40))
 p.rows(20, 39, FACE, ".444.", "44444", ".444.")
 p.rows(40, 41, FACE, ".4444", "44444", ".4444")
 # Mouth: level, then up at one corner.

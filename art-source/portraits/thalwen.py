@@ -50,13 +50,18 @@ p.part(shape((27, 5, 1), (38, 5), (47, 11), (51.5, 22), (52, 34), (50, 42), (45,
 # One broken light across the crown.
 p.fill(stroke((19, 14), (22, 9.5), width=1.4), "linen4")
 p.fill(stroke((36, 9), (41, 12), width=1.4), "linen4")
-p.dots("linen4", (18, 17), (43, 15))
 
 # The near ear: a long blade through the hair, up and out.
 p.part(shape((46, 35, 1), (53, 30), (58, 21), (61, 9, 1), (52.5, 17), (46, 26, 1)), "glass3", [
     (shape((48, 32), (53, 26), (58, 14), (52, 20), (48, 28)), "glass2"),
     (stroke((49, 30), (54, 22), (58, 15), width=1), "glass1"),
 ], "glass0")
+
+# Behind the ear the hair runs on without a second line.
+for y in range(24, 35):
+    p.dots("silver5", (44, y))
+    if y > 24:
+        p.dots("glass1", (43, y))
 
 FACE = {"K": "azure0", "D": "azure1", "A": "azure2", "a": "azure3", "W": "linen4", "w": "linen3", "0": "glass0", "1": "glass1", "2": "glass2",
         "3": "glass3", "h": "linen3", "l": "linen1", "L": "linen2", "k": "linen0"}
@@ -69,7 +74,6 @@ p.rows(32, 24, FACE, "..KKKKK..", ".KwwwwwKK", ".WDDDWWWK", ".WDKDAWW.", ".WDKDA
 p.dots("linen4", (21, 26), (34, 26))
 # Nose: long and fine, its form in the shade beside it.
 p.rows(26, 24, FACE, "....2", "....2", "...22", "...2.", "...2.", "...2.", "...2.", "...22", "...22", "h..12", "h..1.", ".12..")
-p.dots("linen3", (27, 28), (27, 29), (27, 30))
 # Mouth: just open.
 p.rows(25, 38, FACE, "..l.ll..", ".llllll.", "..kkkk..", "..LLL...", "...22...")
 p.save("thalwen")
