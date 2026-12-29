@@ -805,10 +805,15 @@ def toaster(f, i):
 
 
 def greeter(f, i):
-    """A rider beside the grey horse, one arm up to a friend."""
+    """A rider beside the grey horse; the arm goes up to a friend when the farmer is past."""
     f.at(392, 306, -1, size(302))
     hand = ((11, -33), (16, -62), (12, -82))[i]
-    folk(f, "human", "q", skin="brown", hair="crow", top="bluecloth", low="umber", vest="leather", scarf="red", belt="leather", near=(-9, -34), far=hand, far_front=True, bend=(1, 1), look=0.4, bow=-0.4 * i, mouth=i > 0)
+    folk(f, "human", "q", skin="brown", hair="crow", top="ochre", low="umber", vest="leather", scarf="red", belt="leather", near=(-9, -34), far=hand, far_front=True, bend=(1, 1), look=0.4, bow=-0.4 * i, mouth=i > 0)
+    if i:  # the open hand: palm, fingers, thumb, a step lighter than the face
+        x, y = hand
+        f.limb([(x, y, 1.6), (x + 0.2, y - 2.2, 2.0)], "brown", 1.0)
+        for u, v in ((-3.4, -3.6), (-1.6, -7), (0.4, -7.6), (2.4, -6.6)):
+            f.limb([(x + u * 0.5, y - 2, 0.5), (x + u, y + v, 0.5)], "brown", 1.2)
 
 
 def hopper(f, i):
@@ -855,8 +860,9 @@ def farmer(f, i):
     patch(f)
 
 
-WALK = 14  # cells from behind the carter to the post
-WALK_BOX = (300, 186, 184, 160)
+WALK = 18  # cells from behind the hand cart to the post
+WALK_COLUMNS = 6
+WALK_BOX = (300, 186, 240, 160)
 
 
 def on_ground(y):
@@ -866,7 +872,7 @@ def on_ground(y):
 
 def walk_place(c):
     """The spot in cell c: a straight line over the ground, x and row, and the way as a vector in metres."""
-    (xa, ya), (xb, yb) = (441, 336), STAND
+    (xa, ya), (xb, yb) = (508, 335), STAND
     za, zb = on_ground(ya), on_ground(yb)
     ua, ub = (xa - 320) * za / 391, (xb - 320) * zb / 391
     q = min(1.0, c / (WALK - 1))
@@ -888,7 +894,7 @@ def walks(f, c):
     pace = float(np.hypot(*way)) / (WALK - 1)
     along = way / np.hypot(*way)
     beat, steps, lifts = 6, [], []
-    for q in (c % beat, (c + 3) % beat):
+    for q in ((c + 2) % beat, (c + 5) % beat):
         if q < 3:
             off, up = (1 - q) * pace, 0.0
         else:
@@ -897,7 +903,7 @@ def walks(f, c):
         fx, fy = seen(u + along[0] * off, z + along[1] * off)
         steps.append(-(fx - x) / s)
         lifts.append(up - (fy - y) / s)
-    swing = math.cos(2 * math.pi * c / beat)
+    swing = math.cos(2 * math.pi * (c + 2) / beat)
     bob = -0.8 * (abs(swing) < 0.6)
     dressed(f, (13, -50 + 0.6 * swing), (19, -66 + 0.6 * swing), True, far=(-9 - 3 * swing, -34), bow=0.6 + bob, step=tuple(steps), lift=tuple(lifts))
 
@@ -922,8 +928,8 @@ ADDED = [
     ("dwarf-on-log", 2, 311, sitter),
     ("pot", 1, 300, pot),
     ("grey-horse", 4, 304, grey_horse),
-    ("handcart", 4, 338, handcart),
-    ("carter", 4, 342, carter),
+    ("handcart", 3, 338, handcart),
+    ("carter", 3, 342, carter),
     ("trader", 5, 344, trader),
     ("bale", 6, 352, bench_family),
 ]
@@ -986,6 +992,14 @@ def lit(parts, moving, farm, b):
         tapers.append(Lamp(320 + u * 391 / z - 19 * size(y), y - 66 * size(y), y - 4, 13, 0.9, 1))
     done = [(c.picture(DUSK, [*LAMPS, q] if q else LAMPS, 1), c.picture(DUSK, LAMPS, 2, dark=70)) for c, q in zip(farm, tapers)]
     out["farmer"], out["walk"] = done[:5], done[5:]
+    # The first cells straighten up behind the load of the hand cart, so that nobody appears out of the air.
+    for c, down in enumerate((42, 24, 9)):
+        pair = []
+        for p in out["walk"][c]:
+            q = np.zeros_like(p)
+            q[down : 300 - WALK_BOX[1]] = p[: 300 - WALK_BOX[1] - down]
+            pair.append(q)
+        out["walk"][c] = tuple(pair)
     x, y = LAMP
     out["lamp"] = []
     for k in range(4):
@@ -1048,7 +1062,7 @@ def pack(parts, wide=640):
 
 
 STEPS = {"1": 0.7, "2": 1.3, "3": 1.9, "4": 2.45, "5": 3.0, "6": 3.5}  # seconds
-SHOT = dict(length=7.46, steps=STEPS, step_fade=0.3, walk_from=2.8, farmer_cells=[[4.55, 0], [4.8, 1], [4.95, 2], [6.0, 3], [6.35, 4]], wick=5.2, light=[5.6, 6.6], light_steps=10)
+SHOT = dict(length=7.46, steps=STEPS, step_fade=0.3, walk_from=2.3, wave_from=4.0, farmer_cells=[[4.55, 0], [4.8, 1], [4.95, 2], [6.0, 3], [6.35, 4]], wick=5.2, light=[5.6, 6.6], light_steps=10)
 
 
 def write(o):
@@ -1067,7 +1081,7 @@ def write(o):
         save(f"crossroads-{name}.png", np.vstack([np.hstack([c[q] for c in cells]) for q in (0, 1)]))
         people.append(dict(name=name, file=f"crossroads-{name}.png", cell=[box[2], box[3]], cells=len(cells), rows=["dusk", "lit"], at=[box[0], box[1]], step=step, order=order, frames=seq, fps=fps))
     save("crossroads-farmer.png", np.vstack([np.hstack([c[q] for c in o["farmer"]]) for q in (0, 1)]))
-    save("crossroads-farmer-walk.png", np.vstack([np.hstack([c[q] for c in o["walk"][a : a + 7]]) for q in (0, 1) for a in (0, 7)]))
+    save("crossroads-farmer-walk.png", np.vstack([np.hstack([c[q] for c in o["walk"][a : a + WALK_COLUMNS]]) for q in (0, 1) for a in range(0, WALK, WALK_COLUMNS)]))
     save("crossroads-lamp.png", np.hstack(o["lamp"]))
     save("crossroads-fire.png", np.hstack(o["flames"]))
     save("crossroads-smoke.png", np.hstack(o["smoke"]))
@@ -1082,7 +1096,7 @@ def write(o):
         parts=dict(file="crossroads-parts.png", lit="crossroads-parts-lit.png", list=info),
         people=people,
         farmer=dict(file="crossroads-farmer.png", cell=[FARMER[2], FARMER[3]], cells=5, rows=["dusk", "lit"], names=["brings the flame", "lifts it", "holds it to the wick", "the arm comes down, the taper burns", "it is out, looks up"], at=[FARMER[0], FARMER[1]], order=294),
-        farmer_walk=dict(file="crossroads-farmer-walk.png", cell=[WALK_BOX[2], WALK_BOX[3]], cells=WALK, columns=7, at=[WALK_BOX[0], WALK_BOX[1]], fps=8, order=[round(HORIZON + 3.91 * 391 / walk_place(c)[1], 1) for c in range(WALK)], note="cells 0 to 13 dusk, then the same lit; cell 0 fades in with step 4, behind the carter, and stands; plays once from shot.walk_from; order changes from cell to cell"),
+        farmer_walk=dict(file="crossroads-farmer-walk.png", cell=[WALK_BOX[2], WALK_BOX[3]], cells=WALK, columns=WALK_COLUMNS, at=[WALK_BOX[0], WALK_BOX[1]], fps=8, order=[round(HORIZON + 3.91 * 391 / walk_place(c)[1], 1) for c in range(WALK)], note="cells 0 to 17 dusk, then the same lit; never fades: from shot.walk_from the farmer straightens up (cells 0 to 2) and comes out from behind the hand cart, which stands there since step 3; order changes from cell to cell"),
         lamp=dict(file="crossroads-lamp.png", cell=[20, 32], cells=6, at=[LAMP[0] - 10, LAMP[1] - 21], flame=list(LAMP), order=274, names=["cold", "lit", "lit, left", "lit, right", "wick", "wick, taller"], wick=[4, 5], frames=[1, 2, 1, 3], fps=6, note="cell 0 is already in crossroads.png and needs no pasting; cells 1 to 3 only in LIT, 4 and 5 only in DUSK from shot.wick on"),
         fire=dict(file="crossroads-fire.png", cell=[32, 30], cells=4, at=[FIRE[0] - 16, FIRE[1] - 26], order=298, step=1, fps=8),
         smoke=dict(file="crossroads-smoke.png", cell=[34, 96], cells=4, at=[FIRE[0] - 12, FIRE[1] - 128], order=299.5, step=1, fps=5, note="half clear; loops without a jump"),
@@ -1147,7 +1161,8 @@ def compose(t):
             w, h = p["cell"]
             return _file(p["file"])[row * h : row * h + h, i * w : i * w + w]
 
-        moves = [(p["order"], cell(p, p["frames"][int(t * p["fps"]) % len(p["frames"])], lit_), p["at"], come[p["step"]]) for p in j["people"]]
+        since = {"rider": shot["wave_from"]}  # the others move all the time
+        moves = [(p["order"], cell(p, p["frames"][int(max(0, t - since.get(p["name"], 0)) * p["fps"]) % len(p["frames"])], lit_), p["at"], come[p["step"]]) for p in j["people"]]
         for q in ("fire", "smoke"):
             moves.append((j[q]["order"], cell(j[q], int(t * j[q]["fps"]) % 4), j[q]["at"], come[1]))
         lamp = j["lamp"]
@@ -1155,14 +1170,14 @@ def compose(t):
             moves.append((lamp["order"], cell(lamp, lamp["frames"][int(t * 6) % 4]), lamp["at"], 1))
         elif t >= shot["wick"]:
             moves.append((lamp["order"], cell(lamp, lamp["wick"][int(t * 6) % 2]), lamp["at"], 1))
-        c = int((t - shot["walk_from"]) * j["farmer_walk"]["fps"] + 1e-6)
+        c = math.floor((t - shot["walk_from"]) * j["farmer_walk"]["fps"] + 1e-6)
         if t >= shot["farmer_cells"][0][0]:
             i = max(c for at, c in shot["farmer_cells"] if t >= at)
             moves.append((j["farmer"]["order"], cell(j["farmer"], i, lit_), j["farmer"]["at"], 1))
-        else:  # until the walk begins, cell 0 stands behind the carter and comes in with step 4
+        elif c >= 0:
             p = j["farmer_walk"]
-            c = min(max(c, 0), p["cells"] - 1)
-            moves.append((p["order"][c], cell(p, c % 7, c // 7 + 2 * lit_), p["at"], come[4]))
+            c, n = min(c, p["cells"] - 1), p["columns"]
+            moves.append((p["order"][c], cell(p, c % n, c // n + p["cells"] // n * lit_), p["at"], 1))
         moves = sorted((m for m in moves if m[3] > 0), key=lambda m: m[0])
         if not lit_ and come[1] > 0:
             moves.insert(0, (0, _file("crossroads-fireglow.png"), j["fireglow"]["at"], come[1]))

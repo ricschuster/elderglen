@@ -1395,6 +1395,21 @@ def draw_gate():
     """The great gate from outside, the arch, towers and leaves of paint_gates.py at a third of their size."""
     a, b = GATE
     mid = (a + b) // 2
+    # The street seen through it: it climbs away, narrower and darker, between two rows of house walls.
+    inside = in_arch(XX, YY) & (YY < 489)
+    mat[inside & (mat != PATH)] = PATH
+    half = np.interp(YY, [436, 450, 470, 489], [6, 10, 19, 34])
+    lvl[inside] = np.clip(lvl[inside] - (YY[inside] < 466) - (YY[inside] < 446), 0, 5)
+    new(0.0)
+    OWN["lane"] = state["own"]
+    for side in (-1, 1):
+        ys, xs = np.nonzero(inside & (side * (XX + 0.5 - mid) > half))
+        far = side * (xs + 0.5 - mid)  # house by house, their corners upright
+        house = (far > 10).astype(int) + (far > 17)
+        v = 2 + (house + (side < 0)) % 2 - (far % 7 < 1) + (vn(xs, ys, 3, 2, 171) > 0.5) - 1.6 * np.clip((472 - ys) / 36, 0, 1)
+        lay(ys, xs, COB, v)
+    ys, xs = np.nonzero(inside & (YY < 437))
+    lay(ys, xs, STONE, 1.0 + (vn(xs, ys, 3, 2, 172) > 0.3))
     # The leaves, swung in: hinged behind the jambs, their free edges farther off and up to the crown.
     new(0.0)
     for d, x0 in ((1, a + 6), (-1, b - 7)):
@@ -1636,9 +1651,9 @@ def draw_people():
     person("hat", 324, 403, (TILE, 2), (GRASS, 2), (WOOD, 2))
     person("child", 388, 404, (CLOTH, 3), (WOOD, 2))
     person("carrier", 338, 406, (GRASS, 2), (WOOD, 3), skin=2)
-    person("dwarf", 292, 451, (TILE, 2), (WOOD, 1), (WOOD, 3))
-    person("carrier", 306, 462, (IRON, 3), (WOOD, 3))
-    person("hat", 317, 474, (GRASS, 3), (IRON, 2), (WOOD, 4), flip=True)
+    person("dwarf", 297, 450, (TILE, 2), (WOOD, 1), (WOOD, 3))
+    person("carrier", 305, 462, (IRON, 3), (WOOD, 3))
+    person("hat", 313, 474, (GRASS, 3), (IRON, 2), (WOOD, 4), flip=True)
     person("elf", 287, 488, (IRON, 3), (CLOTH, 3), flip=True)
     person("woman", 304, 497, (GRASS, 3), (WOOD, 2), skin=2)
     person("dwarf", 272, 507, (WOOD, 3), (IRON, 2), (IRON, 2), flip=True)
@@ -1782,6 +1797,9 @@ def lamp_light():
     inner = np.isin(own, OWN["gate"])
     a, b = GATE
     L = np.where(own == OWN["reveal"], 0.42 + 0.16 * np.clip((YY - CROWN) / 60, 0, 1), L)
+    depth = np.clip((YY - 432) / 52, 0, 1)
+    L = np.where(own == OWN["lane"], 0.1 + 0.26 * depth, L)
+    L = np.where((own == OWN["paving"]) & in_arch(XX, YY) & (YY > 420), 0.0, L)
     L = np.where(inner & (mat == WOOD), 0.34 + 0.2 * (lvl > 3), L)
     L = np.where(np.isin(own, OWN["people"]), np.clip(0.95 * np.exp(-floor / 150), 0.14, 0.8) + 0.12 * (lvl > 3), L)
     # Outside, a widening slip of light on the road; the towers shut off the rest.
@@ -1794,6 +1812,8 @@ def lamp_light():
     beam = 0.98 * np.exp(-np.maximum(0, YY - FLOOR) / 100) * (1 + 0.1 * rough)
     L = np.where(out, beam * slip, L)
     L = np.where((own == OWN["paving"]) & (YY > 400), np.maximum(L, beam * slip * np.clip((YY - 400) / 40, 0, 1)), L)
+    street = (own == OWN["paving"]) & in_arch(XX, YY) & (YY > 420)
+    L = np.where(street, L * (0.4 + 0.6 * depth), L)
     # Shadows on the paving, long and soft-ended, away from the flame.
     for sx, sy, w, high in SHADOWS:
         dx, dy = sx - lx, (sy - FLOOR) * 2.5

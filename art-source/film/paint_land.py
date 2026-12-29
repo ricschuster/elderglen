@@ -1069,23 +1069,27 @@ def draw_town_wall(p, low):
         for j in range(5):
             c = CITY_WALL[3 if j == 0 else 2 - ((x + j // 2 * 2) % 5 == 0) - (j == 4)]
             p.put(x, y - 3 + j, c)
-    # The gateway: a timber beam, the lane through it, and two leaves standing open.
+    # The gateway: a stone lintel, the lane through it, and two leaves standing open.
     gx, gy = GATE
     path = GREEN["path"]
-    # Two squat towers under small tiled caps.
+    # Two square towers with battlements, as in the great gate.
     for x0 in (gx - 10, gx + 4):
         for j in range(10):
             for q in range(7):
                 v = 3.4 - 0.36 * q - 0.8 * ((q + j // 2 * 3) % 5 == 0) - (j == 9)
                 p.put(x0 + q, gy + 1 - 9 + j, CITY_LIME[int(np.clip(v, 0, 4))])
-        for j in range(4):
-            for q in range(-1 + (3 - j), 8 - (3 - j)):
-                p.put(x0 + q, gy - 12 + j, CITY_TILE[int(np.clip(4.4 - 0.4 * q - (j == 3), 1, 5))])
+        for q in range(-1, 8):  # the platform, its shade, three merlons
+            p.put(x0 + q, gy - 9, CITY_LIME[4 if q < 3 else 3])
+            p.put(x0 + q, gy - 8, CITY_LIME[0])
+            if q % 3 != 1:
+                p.put(x0 + q, gy - 10, CITY_LIME[3 if q < 5 else 2])
+                p.put(x0 + q, gy - 11, CITY_LIME[4 if q < 5 else 3])
         p.rect(x0 + 3, gy - 5, 1, 3, DARK)
         p.rect(x0 - 1, gy + 2, 8, 1, GREEN["meadow"][0])
-    p.rect(gx - 3, gy - 10, 7, 1, CITY_TILE[4])
-    p.rect(gx - 3, gy - 9, 7, 1, CITY_TILE[2])
-    p.rect(gx - 3, gy - 8, 7, 1, WOOD[3])
+    p.rect(gx - 3, gy - 9, 7, 1, CITY_LIME[3])
+    p.rect(gx - 3, gy - 8, 7, 1, CITY_LIME[1])
+    for x in (gx - 2, gx + 1):
+        p.rect(x, gy - 10, 2, 1, CITY_LIME[3])
     p.rect(gx - 3, gy - 7, 7, 2, CITY_WALL[0])
     p.rect(gx - 3, gy - 5, 7, 9, path[2])
     p.rect(gx - 3, gy - 5, 7, 1, path[1])

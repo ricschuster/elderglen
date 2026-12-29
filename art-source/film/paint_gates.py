@@ -297,8 +297,8 @@ def far_stream(c):
     coats = hexes("6a4c58 7a5a58 5a6078 86604e 5f6a52 85525a 565272 8a6f4e")
     skins, hats = hexes("d8a27c a8724e e4b48c 7c5240"), hexes("d9b468 5c4438 c9a05c 6e4a44 3e3444")
     folks = []
-    for n in range(74):
-        back = n / 73  # 0 is the first of them, 1 comes last
+    for n in range(48):
+        back = n / 47  # 0 is the first of them, 1 comes last
         folks.append((back, r.uniform(-0.8, 0.8), r.integers(8), r.integers(4), r.integers(5), r.random() < 0.5, r.integers(4), r.random() < 0.3))
     for back, side, coat, skin, hat, lamp, beat, small in folks[::-1]:
         q = 1.02 - back * 1.35 + 0.35 * c / (FAR_CELLS - 1)  # 0 on the rise, 1 where the middle people begin
@@ -577,7 +577,10 @@ def cast_list():
         thing = [None, "lamp", "satchel", "lamp", "basket", "banner", None, "polelamp", "crate", "lamp"][n % 10]
         if back > 16 and thing in ("banner", "polelamp"):  # so far off a pole is a spear
             thing = "lamp"
-        if kind == "horse":
+        gap = back > 14 and n % 5 in (1, 3)  # far off the road shows between them
+        if kind == "horse" and gap:
+            r.random(2)  # the dice the horse would have used
+        elif kind == "horse":
             one(x, back, kind, way, 4, n, None, dye=str(r.choice(["bay", "umber", "horsegrey", "wool"])), mane="mane", cloth=str(r.choice(["moss", "bluecloth", "ochre"])))
         else:
             k = dict(skin=str(r.choice(["fair", "tan", "brown", "ruddy", "olive", "deep"])), hair=str(r.choice(["dark", "chestnut", "silver", "blond", "ginger", "crow"])), top=str(r.choice(tops)), low=str(r.choice(["umber", "slate", "moss", "crow"])))
@@ -593,7 +596,9 @@ def cast_list():
                 k.update(near=(-9, -KIN[kind]["hip"] - 9))
             elif thing in ("basket", "crate"):
                 k.update(near=(-6, -KIN[kind]["hip"] - 7), far=(9, -KIN[kind]["hip"] - 7), far_front=True)
-            one(x, back, kind, way, 6 if kind in ("human", "elf") else 4, n, thing, float(r.uniform(0.93, 1.05)), **k)
+            tall = float(r.uniform(0.93, 1.05))
+            if not gap:
+                one(x, back, kind, way, 6 if kind in ("human", "elf") else 4, n, thing, tall, **k)
         back += float(r.uniform(0.3, 0.75)) * (1 + back / 34)
         n += 1
     return c

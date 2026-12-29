@@ -290,7 +290,7 @@
    },
    {
     "name": "handcart",
-    "step": 4,
+    "step": 3,
     "order": 338,
     "rect": [
      126,
@@ -305,7 +305,7 @@
    },
    {
     "name": "carter",
-    "step": 4,
+    "step": 3,
     "order": 342,
     "rect": [
      281,
@@ -507,33 +507,37 @@
  "farmer_walk": {
   "file": "crossroads-farmer-walk.png",
   "cell": [
-   184,
+   240,
    160
   ],
-  "cells": 14,
-  "columns": 7,
+  "cells": 18,
+  "columns": 6,
   "at": [
    300,
    186
   ],
   "fps": 8,
   "order": [
-   336.0,
+   335.0,
    332.0,
-   328.2,
-   324.5,
+   329.2,
+   326.4,
+   323.6,
    321.0,
-   317.6,
-   314.3,
+   318.4,
+   315.9,
+   313.4,
    311.1,
-   308.0,
-   305.0,
+   308.7,
+   306.5,
+   304.3,
    302.1,
-   299.3,
-   296.6,
+   300.0,
+   298.0,
+   296.0,
    294.0
   ],
-  "note": "cells 0 to 13 dusk, then the same lit; cell 0 fades in with step 4, behind the carter, and stands; plays once from shot.walk_from; order changes from cell to cell"
+  "note": "cells 0 to 17 dusk, then the same lit; never fades: from shot.walk_from the farmer straightens up (cells 0 to 2) and comes out from behind the hand cart, which stands there since step 3; order changes from cell to cell"
  },
  "lamp": {
   "file": "crossroads-lamp.png",
@@ -614,7 +618,8 @@
    "6": 3.5
   },
   "step_fade": 0.3,
-  "walk_from": 2.8,
+  "walk_from": 2.3,
+  "wave_from": 4.0,
   "farmer_cells": [
    [
     4.55,

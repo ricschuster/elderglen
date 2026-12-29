@@ -721,6 +721,11 @@ def shade(s, flicker=0.0):
     out = np.array(T.RAMPS)[s.mat, hue, idx]
     own = s.fix[:, :, 0] >= 0
     out[own] = s.fix[own]
+    # A gray fleck where two folds of Oriel's apron cross: it takes the linen on its left.
+    for y in range(144, 151):
+        for x in range(333, 345):
+            if s.mat[y, x] == NAMES["linen"] and out[y, x, 0] - out[y, x, 2] < 65:
+                out[y, x] = out[y, x - 1]
     return np.clip(np.round(out), 0, 255).astype(np.uint8)
 
 
