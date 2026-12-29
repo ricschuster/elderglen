@@ -61,7 +61,7 @@ export interface Page {
   noteAt: number;
 }
 
-/** Lines a page holds. */
+/** Lines a page holds, unless the box says otherwise. */
 const PAGE_LINES = 4;
 
 const count = (s: string): number => (s ? s.split("\n").length : 0);
@@ -75,17 +75,18 @@ export function layout(
   text: string,
   width: number,
   notes: readonly string[] = [],
+  perPage = PAGE_LINES,
 ): Page[] {
-  const list: Page[] = pages(text, width, PAGE_LINES).map((body) => ({
+  const list: Page[] = pages(text, width, perPage).map((body) => ({
     body,
     note: "",
     noteAt: 0,
   }));
   if (notes.length > 0) {
-    const all = pages(notes.join("\n"), width, PAGE_LINES);
+    const all = pages(notes.join("\n"), width, perPage);
     const last = list.at(-1)!;
     const used = count(last.body);
-    if (all.length === 1 && used + count(all[0]!) <= PAGE_LINES) {
+    if (all.length === 1 && used + count(all[0]!) <= perPage) {
       last.note = all[0]!;
       last.noteAt = used;
     } else for (const p of all) list.push({ body: "", note: p, noteAt: 0 });

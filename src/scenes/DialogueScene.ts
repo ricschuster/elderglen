@@ -17,13 +17,19 @@ export interface DialogueData {
 
 /** The box across the bottom (note 124 call 10), in menu units. */
 const BOX = { x: 40, y: 340, w: 880, h: 184 };
+/** Taller when someone with a portrait speaks: the whole portrait at twice its size (note 15). */
+const TALL = { ...BOX, y: 268, h: 256 };
 const TEXT_X = 80;
-const TEXT_Y = 384;
+/** From the top of the box to the text. */
+const TEXT_DOWN = 44;
 const TEXT_W = 700;
+const TALL_TEXT_W = 610;
+const LINES = 4;
+const TALL_LINES = 7;
 const LINE_H = 24;
 /** Characters a second. */
 const CPS = 40;
-const WELL = 80;
+const WELL = 160;
 const PLATE_W = 96;
 const PLATE_H = 32;
 
@@ -38,7 +44,10 @@ function fit(avg: number, width: number): number {
  * `track` marks each object it makes (the heart event's stage camera ignores them).
  */
 export class DialogueBox {
+  /** The small box, and the taller one for a speaker with a portrait. */
   private bg: Phaser.GameObjects.Image;
+  private tallBg: Phaser.GameObjects.Image;
+  private shape = BOX;
   private extras: Phaser.GameObjects.GameObject[] = [];
   private body: Phaser.GameObjects.Text;
   private note: Phaser.GameObjects.Text;
@@ -60,9 +69,12 @@ export class DialogueBox {
     this.avg = probe.width / 26;
     probe.destroy();
     this.bg = track(panel(scene, BOX.x, BOX.y, BOX.w, BOX.h, "dialogue"));
-    this.body = track(scene.add.text(TEXT_X, TEXT_Y, "", style));
+    this.tallBg = track(
+      panel(scene, TALL.x, TALL.y, TALL.w, TALL.h, "dialogue"),
+    );
+    this.body = track(scene.add.text(TEXT_X, 0, "", style));
     this.note = track(
-      scene.add.text(TEXT_X, TEXT_Y, "", { ...style, color: INK.inkSoft }),
+      scene.add.text(TEXT_X, 0, "", { ...style, color: INK.inkSoft }),
     );
     this.hide();
   }
@@ -74,6 +86,7 @@ export class DialogueBox {
   hide(): void {
     this.open = false;
     this.bg.setVisible(false);
+    this.tallBg.setVisible(false);
     this.body.setVisible(false);
     this.note.setVisible(false);
     this.clear();
@@ -107,11 +120,18 @@ export class DialogueBox {
   ) {
     this.clear();
     this.done = done;
-    this.list = layout(text, fit(this.avg, TEXT_W), notes);
+    this.shape = portrait ? TALL : BOX;
+    this.list = layout(
+      text,
+      fit(this.avg, portrait ? TALL_TEXT_W : TEXT_W),
+      notes,
+      portrait ? TALL_LINES : LINES,
+    );
     this.at = 0;
     this.restart();
     this.open = true;
-    this.bg.setVisible(true);
+    this.bg.setVisible(!portrait);
+    this.tallBg.setVisible(!!portrait);
     this.body.setVisible(true);
     this.note.setVisible(true);
     this.setPage();
@@ -121,7 +141,7 @@ export class DialogueBox {
     };
     if (portrait) {
       const wx = BOX.x + BOX.w - 40 - WELL - 8;
-      const wy = BOX.y + 36;
+      const wy = TALL.y + 36;
       for (const o of addPortrait(this.scene, portrait, wx, wy, WELL, true))
         add(o);
       const label = this.scene.add.text(0, 0, name, {
@@ -164,8 +184,9 @@ export class DialogueBox {
 
   private setPage(): void {
     const p = this.list[this.at]!;
-    this.body.setPosition(TEXT_X, TEXT_Y);
-    this.note.setPosition(TEXT_X, TEXT_Y + p.noteAt * LINE_H);
+    const y = this.shape.y + TEXT_DOWN;
+    this.body.setPosition(TEXT_X, y);
+    this.note.setPosition(TEXT_X, y + p.noteAt * LINE_H);
     this.render();
   }
 

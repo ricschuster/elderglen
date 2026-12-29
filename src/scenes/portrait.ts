@@ -1,5 +1,10 @@
 import Phaser from "phaser";
-import { headCrop, headTop, portraitOrigin } from "../core/portrait";
+import {
+  headTop,
+  portraitKey,
+  portraitOrigin,
+  portraitPicture,
+} from "../core/portrait";
 import { bareBody, BODY_H, BODY_W, paintVillagers } from "./art-body";
 import { villagerLook } from "../core/villager-look";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
@@ -21,8 +26,9 @@ export function skullTop(scene: Phaser.Scene, id: string): number {
 }
 
 /**
- * A crude villager portrait (note 102): the head and shoulders of the
- * villager's sprite, scaled up with nearest-neighbour filtering, in a frame.
+ * A villager's portrait in a frame: their drawn 64x64 picture (note 15), or, for
+ * those who have none yet, the head and shoulders of their sprite (note 102),
+ * scaled up with nearest-neighbour filtering.
  * Unmet people get a flat dark silhouette. Returns every object it made so
  * the caller can track and destroy them.
  */
@@ -34,19 +40,20 @@ export function addPortrait(
   boxPx: number,
   met: boolean,
 ): Phaser.GameObjects.GameObject[] {
-  const key = villagerKey(id);
+  const drawn = scene.textures.exists(portraitKey(id));
+  const key = drawn ? portraitKey(id) : villagerKey(id);
   // Textures are global, but the farm scene may not have painted them yet.
   if (!scene.textures.exists(key)) paintVillagers(scene);
   scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
-  // The well's frame is drawn at 2 units per art pixel in small boxes (list rows) and 4 in big ones,
-  // and the sprite crop fits the inside, so the frame never covers the face.
-  const unit = boxPx >= 80 ? 4 : 2;
+  // The well's frame is drawn at 1 unit per art pixel in small boxes (list rows), to leave room for the head,
+  // and 4 in big ones. The crop fits the inside, so the frame never covers the face.
+  const unit = boxPx >= 80 ? 4 : 1;
   const { well: bg, inner } = portraitWell(scene, x, y, boxPx, unit);
   const edge = (boxPx - inner) / 2;
-  const crop = headCrop(skullTop(scene, id), inner);
+  const { crop } = portraitPicture(id, inner, drawn, () => skullTop(scene, id));
   const o = portraitOrigin(x + edge, y + edge, inner, crop);
   const img = scene.add
-    .image(o.x, o.y, key, VILLAGER_IDLE_FRAME)
+    .image(o.x, o.y, key, drawn ? undefined : VILLAGER_IDLE_FRAME)
     .setOrigin(0)
     .setScale(o.scale)
     .setCrop(crop.x, crop.y, crop.w, crop.h);

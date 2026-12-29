@@ -53,4 +53,9 @@ describe("layout with notes", () => {
   it("keeps the first letter with its word", () => {
     expect(layout("They took to you", 30)[0]!.body).toBe("They took to you");
   });
+  it("holds as many lines a page as the box has room for", () => {
+    const text = "one two three four five six seven";
+    expect(layout(text, 5)).toHaveLength(2);
+    expect(layout(text, 5, [], 7)).toHaveLength(1);
+  });
 });

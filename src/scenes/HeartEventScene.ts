@@ -1039,7 +1039,7 @@ export class HeartEventScene extends Phaser.Scene {
 
   /** The camera aims this far below its target, so the talk box does not cover the people. */
   private low(): number {
-    return this.story ? 20 : 40;
+    return this.story ? 38 : 58;
   }
 
   private actor(who: string): Actor {

@@ -141,6 +141,7 @@ still load.
 | `nature/nature-rocks` | 16 by 16 | 11 | rock and stone looks |
 | `nature/nature-plants` | 16 by 16 | 23 | `fruit-tree-*`, `weed`, `grass`, `twig`, `stump-*`, `log-*` that no version 10 sheet gives |
 | `creatures/creatures` | 16 by 16 | 16 | `creature-*` |
+| `portraits/portraits` | 64 by 64 | one a person drawn so far | `portrait-<id>`, from `art-source/portraits/<id>.png` (note 15) |
 
 Left on the painters: people, animals, the UI frame, soil, the placeholder tile
 strip, text labels, ground shadow strips, small ambient bits and the map

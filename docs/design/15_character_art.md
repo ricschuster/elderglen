@@ -20,13 +20,23 @@ character does not scale.
 
 1. **Portraits are pixel art from the owner's pencil** (owner, 2026-11-29, replacing
    "hand drawn, pencil kept"). The owner draws each person in pencil; Claude turns the
-   drawing into a 64 by 64 pixel portrait shown at 4x (256 pixels on the 960 by 540
-   screen), as the witch test did (`art-source/witch-pixel-portrait-test/`, note 99):
+   drawing into a 64 by 64 pixel portrait shown at 2x in conversation (128 pixels on the
+   960 by 540 screen; 4x until the ruling of 2026-12-29 below), as the witch test did (`art-source/witch-pixel-portrait-test/`, note 99):
    material ramps from the shared palette, a tinted outline, then a hand pass on the face.
    One style with the pixel world. Stardew portraits are 64 by 64 too (SC-22).
+   - **Size in conversation: Medium** (owner, 2026-12-29, from four mock-ups in the game). The whole portrait at 2x
+     stands in a well of 160, and the box grows to 256 high when someone with a portrait speaks. Lines without a speaker
+     keep the small box (184 high). Heart scenes aim their camera lower, so people stand clear of the taller box.
+   - **Social list** (owner, 2026-12-29, "portraits in 'social' need adjustment"): each row shows 48 of the 64 pixels at
+     1x, hair to collar, in a well of 56 with a thin frame. Rows are 64 high, six to a page. The guide's small wells have
+     the thin frame too.
    - **Claude's version first** (owner, 2026-12-29): Claude draws every portrait first, 64 by 64, and the owner's pencil
      drawings replace them one by one as they come. Both work from a written sheet for each person in
      `docs/portrait-sheets/`, which never shows Claude's drawings, so that they do not steer the owner's.
+   - **Replacing one:** put the new 64 by 64 picture, on the shared palette, in place of
+     `art-source/portraits/<id>.png` and run `npm run art:export`. That is all; if the face sits elsewhere in the
+     picture, move its point in `src/content/portraits.json`, which the small boxes crop to. People without a picture
+     still show their sprite's head.
    - **Expressions vary per person** (owner, Stardew; SC-228): every person has a neutral
      portrait, and others (happy, sad, surprised, angry and so on) as their lines and
      heart events need. Claude makes the extra expressions by redrawing the eyes, brows and

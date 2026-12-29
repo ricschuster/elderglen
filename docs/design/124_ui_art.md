@@ -324,7 +324,7 @@ column only in its "cannot host" form; the no-camera Heart backdrop rectangle is
 U5 built 2026-12-05: the dialogue box. `src/core/dialoguepages.ts` has `pages(text, charsPerLine,
 linesPerPage)` (word wrap, long words cut, `\n` kept, empty text one empty page) and `typed(page,
 elapsedMs, cps)`, tested in `tests/dialoguepages.test.ts`. `DialogueScene.ts` exports `DialogueBox`
-(the shared box: `panel(..., "dialogue")` at x 40, y 340, 880 by 184, text in `TEXT.body` ink, the
+(the shared box: `panel(..., "dialogue")` at x 40, y 340, 880 by 184, or y 268, 880 by 256 for a speaker with a portrait, note 15, text in `TEXT.body` ink, the
 `ui-initial` with the first letter in gold and two indented lines beside it on page 1, typing at
 40 characters a second by the wall clock, the portrait well on the right with the `ui-nameplate`
 under it holding the name in light ink) and the `dialogue` scene (launched over the paused farm with

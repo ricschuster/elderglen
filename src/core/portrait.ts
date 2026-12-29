@@ -1,7 +1,10 @@
 /**
- * Portrait crop and scale maths (note 102), free of Phaser. A portrait is the
- * head and shoulders of a 16x36 villager frame scaled up by a whole number.
+ * Which picture a portrait box shows, its crop and its scale (notes 15 and 102), free of Phaser. A person
+ * with a drawn 64x64 portrait shows that; anyone else shows the head and shoulders of their 16x36 villager
+ * frame. Both are scaled up by a whole number.
  */
+
+import portraits from "../content/portraits.json";
 
 export interface CropRect {
   x: number;
@@ -63,4 +66,42 @@ export function portraitOrigin(
   const x = bx + (boxPx - crop.w * scale) / 2 - crop.x * scale;
   const y = by + (boxPx - crop.h * scale) / 2 - crop.y * scale;
   return { x, y, scale };
+}
+
+/** The side of a drawn portrait (note 15, decision 1). */
+export const DRAWN_SIZE = 64;
+/** Twice size is worth it only while this much of the portrait still shows: hair to collar. */
+const DRAWN_LEAST = 40;
+
+/** The texture key of a person's drawn portrait, whether they have one or not. */
+export const portraitKey = (id: string) => `portrait-${id}`;
+
+/**
+ * The part of a drawn portrait a well `inner` units wide shows, sized so that a whole-number scale fills the
+ * well: the largest scale that keeps `DRAWN_LEAST` pixels in view, centred on the face.
+ */
+export function drawnCrop(id: string, inner: number): CropRect {
+  // The whole picture wherever it fits at twice its size or more.
+  const whole = Math.floor(inner / DRAWN_SIZE);
+  const scale =
+    whole >= 2 ? whole : Math.max(1, Math.floor(inner / DRAWN_LEAST));
+  const size = Math.min(DRAWN_SIZE, Math.floor(inner / scale));
+  const faces: Partial<Record<string, number[]>> = portraits.face;
+  const [cx = 0, cy = 0] = faces[id] ?? portraits.default;
+  const from = (middle: number) =>
+    Math.max(0, Math.min(middle - Math.floor(size / 2), DRAWN_SIZE - size));
+  return { x: from(cx), y: from(cy), w: size, h: size };
+}
+
+/** What a well shows of a person: the drawn portrait when there is one, else the sprite's head. */
+export function portraitPicture(
+  id: string,
+  inner: number,
+  drawn: boolean,
+  skullTop: () => number,
+): { drawn: boolean; crop: CropRect } {
+  return {
+    drawn,
+    crop: drawn ? drawnCrop(id, inner) : headCrop(skullTop(), inner),
+  };
 }
