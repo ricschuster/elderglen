@@ -184,11 +184,16 @@ def back_row(s):
     plain = (30, 0, 1.0, 1.0, 0.0)
     # The last five: turn, tilt, jaw, brow, years.
     for x, y, n, flip, skin, hair, cloth, seed, eyes, (yaw, roll, jaw, brow, age) in (
-        (22, 150, 32, True, "tan", "dark", "umber", 1, 1.0, plain), (214, 134, 31, True, "fair", "ginger", "slate", 2, 1.0, (46, -9, 0.88, 0.7, 0.0)),
+        (22, 150, 32, True, "tan", "dark", "umber", 1, 1.0, plain), (214, 134, 31, True, "fair", "ginger", "slate", 2, 1.0, (56, -9, 0.88, 0.7, 0.0)),
         (118, 118, 30, True, "deep", "crow", "wine", 3, 1.0, plain), (606, 86, 31, False, "pale", "silver", "slate", 4, 0.8, (42, -8, 0.92, 1.7, 1.0)),
         (538, 84, 30, False, "olive", "dark", "umber", 5, 1.0, (20, 10, 1.14, 1.7, 0.3)),
     ):
         f = person(s, x, y, n, yaw, flip, skin, cloth, -8 if x > 300 else 4, roll, {"jaw": jaw})
+        if yaw > 50:  # nearly a profile: the edge of the face is brow, nose, lips and chin
+            near = f.outline()[8:]
+            edge = [(-0.16, 0.01), (-0.31, 0.12), (-0.36, 0.28), (-0.365, 0.38), (-0.335, 0.45), (-0.37, 0.53), (-0.415, 0.62), (-0.41, 0.66), (-0.335, 0.70), (-0.34, 0.76), (-0.325, 0.80), (-0.29, 0.86), (-0.29, 0.92), (-0.2, 0.985)]
+            f.outline = lambda edge=edge, near=near: edge + near
+            f.profile = True
         bust(s, f, cloth, skin, 1.0, seed=60 + seed)
         front = short_hair(s, f, hair, 0, seed=70 + seed)
         big_face(s, f, skin, eyes, -0.5, -0.4, "small" if seed % 2 else "calm", "umber", hair, brow, 0.0, age)

@@ -243,11 +243,21 @@ def pair(s, k):
     s.part(g([(-0.1, -0.08), (0.3, -0.06), (0.56, 0.2), (0.6, 0.7), (0.5, 1.12), (0.3, 1.1), (0.2, 0.6)]), "chestnut", -0.5, 7, cast=(4, 4, 1.2))
     SKIN[0] = "fair"
     big_face(s, g, "fair", 0.0, 0, 0, "calm", "umber", "chestnut", 1.0, 0.004, 0.7)
-    for pts in ([(0.10, 0.545), (0.18, 0.56), (0.26, 0.54)], [(0.10, 0.67), (0.14, 0.72), (0.155, 0.79)]):  # not a girl: a woman who has done this for years
-        s.stroke(T.spline(g.on(pts, 0.27), 5), -0.7)
+    # Plainly grown at any size: the fold from nose to mouth, the hollow under the cheekbone, the tired line below the eye.
+    skin = s.mat == NAMES["fair"]
+    hollow = shape(g.on([(0.24, 0.70), (0.33, 0.62), (0.44, 0.54), (0.44, 0.74), (0.34, 0.88), (0.25, 0.84)], 0.22), True) & skin
+    s.tone[hollow] -= 0.75
+    line = np.zeros((H, W))
+    for pts, by in (([(0.075, 0.655), (0.125, 0.70), (0.15, 0.76), (0.15, 0.82)], -1.7), ([(0.10, 0.55), (0.18, 0.565), (0.26, 0.545)], -1.2)):
+        for x, y in {(round(a), round(b)) for a, b in T.trace(T.spline(g.on(pts, 0.27), 5))}:
+            for d in (0, 1):  # two pixels wide, or the cleaning of the light takes it away again
+                line[y, x + d] = by
+    s.tone += np.where(skin | (s.mat == NAMES["ruddy"]), line, 0)
     m = s.part(g([(-0.38, 0.3), (-0.42, 0.1), (-0.24, -0.08), (0.08, -0.13), (0.4, -0.02), (0.57, 0.26), (0.6, 0.66), (0.52, 1.02), (0.42, 0.96), (0.42, 0.6), (0.34, 0.36), (0.2, 0.2), (0.0, 0.11), (-0.2, 0.13), (-0.32, 0.22)]), "chestnut", 0.4, 6, cast=(0, 2, 0.7))
     K.strands(s, m, [g([(-0.1, -0.03), (0.2 + d, 0.06 - d * 0.4), (0.4 + d, 0.4), (0.46 + d, 0.9)]) for d in (0, 0.06, 0.12)], (-1.0, 0.8), 66)
     s.limb([(*p, r) for p, r in zip(g([(-0.1, 0.05), (-0.24, 0.24), (-0.27, 0.42)]), (1.4, 1.5, 0.6))], "chestnut", 0.7)
+    for q in ([(0.33, 0.30), (0.40, 0.46), (0.43, 0.70)], [(0.40, 0.28), (0.47, 0.50), (0.49, 0.86)], [(0.38, 0.62), (0.44, 0.82), (0.45, 0.98)]):
+        s.ink(T.spline(g(q), 5), "silver", -2.1)
     # The cloak they share, and what sticks out of it.
     s.z = 36
     boots(s, 322, 322, -1, tone=0.1)

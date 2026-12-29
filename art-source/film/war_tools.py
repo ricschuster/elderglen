@@ -106,7 +106,7 @@ def big_face(s, f, skin, eyes=1.0, gaze=0.0, look=0.0, mouth="smile", iris="umbe
     s.tone[m & warm] -= 0.15
 
     P = lambda pts, name, tone, deep=0.25: _flat(s, shape(f.on(pts, deep), len(pts) > 3), m, name, tone)  # noqa: E731
-    for q in (-1, 1):
+    for q in (1,) if getattr(f, "profile", False) else (-1, 1):
         far = q < 0
         deep = 0.25 if far else 0.24
         e0, ev, ew, eh = 0.18 * q, 0.478, 0.078 if not far else 0.074, 0.036 * eyes
