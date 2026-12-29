@@ -298,3 +298,23 @@ the fish as small copies of the species' own item picture (the population up to 
 tint for sea water, and the ready mark when a product waits. `pondLook` in `pond.ts` says what to draw; tests in
 `tests/pondlook.test.ts`. All placeholder colour art, not looked at in a browser. Still left: art for the cave
 pools, and real art for the pond.
+
+## The pond's real art (2026-12-29)
+
+The owner gave the references: an ordinary pond, the water colours of the legends, and two full ponds with a farmer beside
+them (git-ignored, `docs/reference/stardew/screenshots/fish-pond/`; for shape and size only, ADR 0002).
+
+| Part | What we take from Stardew | What is ours |
+| --- | --- | --- |
+| Rim | A stone rim about one tile deep round still water, on the 5 by 5 tiles; you walk round it | Our own stones, laid like the farm's dry stone, with moss and a few plants at the foot |
+| Water | Shaded under the far rim and the sides, light ripples | The colours of our ponds on the maps |
+| Fish | Dark shadows under the water, one for each fish, drifting slowly | No small item pictures any more |
+| Which fish | A sign at the rim with the fish and the number | Our own sign |
+| Goods | A bucket in the near corner, full when something waits, with the good in a bubble over it | Our own bucket and bubble |
+| A wish | A mark over the middle of the water when the fish ask for something | Our own mark |
+| Water colour | The legends and a few strange fish colour the water | Which fish and which colours are ours |
+| Being dug | | The pit with stakes and a plank, redrawn to match |
+| Winter | | Snow on the rim, a thin edge of ice, the fish still seen |
+
+Order: a shape round first (three rims, in the game's light beside the farmer), the owner picks, then the full art.
+Changing the decorations of a pond, as Stardew lets you, is not planned; the owner decides after the art.
