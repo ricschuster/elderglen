@@ -5,6 +5,9 @@ empty and each piece names its other letters as palette tokens (`tools/px.py`). 
 pieces are put together from planks, grids and a few hand set shapes on a `Canvas`. A lit
 picture is the same drawing with only its flame, glass and near glow letters changed.
 
+The first draw is done and the shape pass edited the PNGs by hand, so they are the source: this
+only draws a picture that is missing and never writes over one that exists.
+
     python3 art-source/furniture/hand_f154b.py
 """
 import os
@@ -953,7 +956,11 @@ def pictures():
 def main():
     os.makedirs(OUT, exist_ok=True)
     for name, canvas in pictures():
-        px.write_indexed(canvas.a, os.path.join(OUT, name + ".png"))
+        path = os.path.join(OUT, name + ".png")
+        if os.path.exists(path):
+            print(name, "exists, left alone (the PNG is the source)")
+            continue
+        px.write_indexed(canvas.a, path)
         print(name, canvas.a.shape[1], canvas.a.shape[0])
 
 
