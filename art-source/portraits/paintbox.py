@@ -5,6 +5,8 @@ silhouette, planes of light and shade cut to that silhouette, a tinted outline, 
 placed rows of pixels for the face. Points are pixel corners, so (32, 32) is the middle.
 A tone is a palette name, `skin4`. Nothing is blended: each plane is one palette step.
 """
+import contextlib
+import math
 import os
 import re
 import sys
@@ -25,10 +27,29 @@ def tone(name):
     return px.INDEX_OF[(ramp, int(step))]
 
 
+TILT = (1.0, 0.0, 0.0, 0.0)
+
+
+@contextlib.contextmanager
+def tilt(degrees, x, y):
+    """Shapes placed inside lean clockwise about (x, y). Rows and dots stay where they are put."""
+    global TILT
+    before, a = TILT, math.radians(degrees)
+    TILT = (math.cos(a), math.sin(a), x, y)
+    yield
+    TILT = before
+
+
+def leaned(x, y, back=False):
+    c, s, cx, cy = TILT
+    s = -s if back else s
+    return cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c
+
+
 def curve(points, closed=True, steps=12):
     """A smooth line through the points (Catmull-Rom). A third value, (x, y, 1), makes a sharp corner."""
     n = len(points)
-    pts = [np.array(p[:2], float) for p in points]
+    pts = [np.array(leaned(*p[:2]), float) for p in points]
     sharp = [len(p) > 2 for p in points]
     out = []
     for i in range(n if closed else n - 1):
@@ -61,6 +82,7 @@ def shape(*points):
 
 def oval(cx, cy, rx, ry):
     ys, xs = np.mgrid[0:SIZE, 0:SIZE] + 0.5
+    xs, ys = leaned(xs, ys, back=True)
     return ((xs - cx) / rx) ** 2 + ((ys - cy) / ry) ** 2 <= 1
 
 

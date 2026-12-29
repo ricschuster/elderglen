@@ -35,41 +35,42 @@ p.part(hair, "stone3", [
 ], "stone1")
 p.fill(stroke((23, 10), (24, 6), width=1), "stone1")
 
-# Beard: short, broad and squared off, combed.
+# Beard: short and broad, full at the cheek, combed to blunt points.
 beard = shape((13, 30, 1), (17, 31, 1), (19, 38), (25, 40), (32, 39), (39, 40), (45, 38), (47, 31, 1), (51, 30, 1),
-              (52, 42), (49, 53), (43, 55, 1), (32, 57), (21, 55, 1), (15, 52), (12, 42))
+              (53.5, 38), (53, 45), (49, 51), (44, 55.5, 1), (42, 54, 1), (37, 59, 1), (34, 57, 1), (29, 59.5, 1), (26, 55.5, 1), (21, 57, 1), (15, 50), (11, 44), (11, 37))
 p.part(beard, "stone3", [
-    (shape((45, 34, 1), (54, 30, 1), (52, 50, 1), (42, 60, 1), (30, 60, 1), (40, 53), (45, 44)), "stone2"),
-    (stroke((15, 38), (17, 46), (21, 53), width=2), "stone4"),
-    (stroke((21, 43), (23, 50), (26, 56), width=1), "stone2"),
-    (stroke((27, 49), (28, 53), (29, 57), width=1.4), "stone4"),
-    (stroke((36, 49), (35, 53), (34, 57), width=1), "stone2"),
-    (stroke((43, 46), (41, 51), (39, 56), width=1), "stone2"),
+    (shape((46, 34, 1), (55, 30, 1), (55, 48, 1), (44, 60, 1), (35, 60, 1), (41, 52), (46, 44)), "stone2"),
+    (stroke((14, 37), (15, 45), (20, 53), width=2), "stone4"),
+    (stroke((20, 42), (22, 49), (26, 55), width=1), "stone2"),
+    (stroke((28, 49), (28, 53), (29, 57), width=1.4), "stone4"),
+    (stroke((35, 49), (35, 53), (34, 57), width=1), "stone2"),
+    (stroke((44, 47), (43, 51), (41, 55), width=1), "stone1"),
+    (stroke((49, 36), (50, 43), (47, 50), width=1), "stone3"),
 ], "stone1")
 p.dots("stone1", (47, 32), (16, 32))
-# Moustache.
-p.part(shape((32, 39, 1), (38, 39), (43, 42), (47, 49, 1), (39, 47), (32, 44, 1), (25, 47), (16, 49, 1), (20, 42), (26, 39)), "stone4", [
-    (shape((33, 38, 1), (48, 40, 1), (47, 48, 1), (39, 47), (33, 44, 1)), "stone3"),
-], "stone2")
+# Moustache: two sweeps, the near one laid over the other.
+p.part(shape((31, 40, 1), (38, 39), (44, 42), (47, 48, 1), (39, 47), (32, 45, 1)), "stone3", [], "stone2")
+p.part(shape((34, 39, 1), (26, 39), (20, 42), (15, 50, 1), (25, 47.5), (31, 45, 1), (35, 42, 1)), "stone4",
+       [(stroke((18, 47), (25, 45), (32, 42), width=1), "stone3")], "stone2")
 
 FACE = {"K": "bark0", "k": "stone1", "g": "stone2", "G": "stone3", "H": "stone4", "B": "trim3", "O": "bark3", "W": "linen4", "w": "linen3",
         "1": "skin1", "2": "skin2", "3": "skin3", "4": "skin4", "5": "skin5"}
-# The brow ridge and its shade; the left brow raised a fraction.
-p.rows(17, 26, FACE, "..3333333333", ".32222222222", "322222222223")
-p.rows(35, 27, FACE, "333333333...", "2222222222..", "3222222222..")
-p.rows(17, 22, FACE, "...HHHHHH..", ".HHHGGGGGG.", "HGGGGGGGGGg", "Ggg....gggg")
-p.rows(35, 24, FACE, "...HHHHHG..", ".HHGGGGGGGg", "GGGGGGGGGgg", "gggg.....gg")
-p.rows(18, 28, FACE, ".KKKKKKK.", "KwWBKKBWK", ".3WBKKOW3", "..wOBOw3.", "...3333..")
-p.rows(36, 28, FACE, ".KKKKKKK.", "KWBKKBWwK", "3WBKKOW3.", ".wwOBOw..".replace("ww", "3w"), "..3333...")
-p.dots("linen4", (21, 29), (38, 29))
+# The brow ridge and its shade; the left brow raised, its inner end level.
+p.rows(17, 25, FACE, "..3333333333", ".33333333332", "..222222222.")
+p.rows(35, 26, FACE, "2333333333..", ".222222222..")
+p.rows(17, 20, FACE, "...HHHHHH....", ".HHHGGGGGGGG.", "HHGGGGGGGGGGg", "GGggkkkkkkkkk", "kk...........")
+p.rows(35, 23, FACE, "..HHHHHHH...", "HHGGGGGGGGG.", "GGGGGGGGGGGg", "kkkkkkkkkggg", ".........kk.")
+# Eyes: small and round, deep under the ridge.
+p.rows(18, 28, FACE, "..KKKKKK.", ".KwBKKBWK", "..WBKKBW3", "...wBOw3.", "...333...", ".333.....")
+p.rows(36, 28, FACE, ".KKKKKK..", "KWBKKBwK.", "3WBKKBW..", ".3wBOw...", "...333...", ".....333.")
+p.dots("linen4", (21, 29), (39, 29))
 # One line of thought over the raised brow.
-p.rows(20, 19, FACE, "..44444...", "33.....33.")
+p.rows(20, 17, FACE, "..44444...", "33.....33.")
 # Nose: broad, with heavy wings.
-p.rows(25, 28, FACE, "....4442....", "....5443....", "....5543....", "...35543....", "...455433...", "..34554432..", ".3445544332.", "2344555443321",
+p.rows(25, 28, FACE, "....4443....", "....5443....", "....5543....", "...35543....", "...455433...", "..34554432..", ".3445544332.", "2344555443321",
        "2344555443321", "12344444333.1".replace(".", "2"), ".112333221 1.".replace(" ", "1"), "...11..11...")
 # Mouth: level, a slip of lip in the beard.
 p.rows(27, 45, FACE, ".11111111.", "..222222..")
-p.dots("stone2", (42, 49))
 p.dots("stone4", (33, 6))
 # A dwarf sits lower in the frame than tall people do.
 p.idx = moved(p.idx, 0, 2)

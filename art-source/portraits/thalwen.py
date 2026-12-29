@@ -3,73 +3,73 @@ from paintbox import Portrait, shape, stroke
 
 p = Portrait()
 
-# Back of the hair, and the inside of the coat's standing collar behind the neck.
-p.part(shape((18, 24, 1), (17, 36), (19, 44, 1), (46, 44, 1), (49, 36), (47, 24, 1)), "glass1", [], "silver1")
-p.part(shape((14, 42, 1), (24, 44), (42, 44), (51, 42, 1), (47, 60, 1), (18, 60, 1)), "siding2", [], "siding1")
+# Turned a little to her right. Back of the hair, and the inside of the coat's standing collar.
+p.part(shape((18, 24, 1), (17, 36), (18, 43, 1), (47, 44, 1), (50, 36), (47, 24, 1)), "silver2", [], "silver1")
+p.part(shape((15, 43, 1), (22, 42, 1), (42, 43), (52, 41, 1), (48, 60, 1), (17, 60, 1)), "siding2", [], "siding1")
 # Long neck, teal shirt.
-p.part(shape((27, 40, 1), (38, 40, 1), (38, 54), (41, 60, 1), (24, 60, 1), (27, 54)), "glass3", [
-    (shape((26, 40, 1), (40, 40, 1), (40, 60, 1), (35, 60, 1), (35, 52), (27, 49, 1)), "glass2"),
+p.part(shape((26, 40, 1), (38, 38, 1), (38.5, 52), (42, 60, 1), (23, 60, 1), (26.5, 53)), "glass3", [
+    (shape((25, 40, 1), (40, 38, 1), (42, 60, 1), (35, 60, 1), (34, 52), (26, 48, 1)), "glass2"),
 ], "glass0")
-p.part(shape((23, 55, 1), (28, 54), (33, 56), (38, 54), (43, 55, 1), (43, 65, 1), (22, 65, 1)), "water3",
-       [(shape((35, 53, 1), (44, 53, 1), (44, 65, 1), (36, 65, 1)), "water2"), (stroke((25, 57), (31, 57.5), width=1), "water5")], "water1")
-# The coat: slim sloping shoulders, then a tall standing collar with its corners turned out.
-p.part(shape((8, 64, 1), (10, 59), (17, 55, 1), (30, 64, 1)), "siding4", [(stroke((11, 61), (14, 58), (18, 57), width=1.6), "siding5")], "siding2")
-p.part(shape((36, 64, 1), (48, 55, 1), (55, 59), (57, 64, 1)), "siding3", [], "siding1")
-p.part(shape((12, 40, 1), (20, 46, 1), (25, 56), (32, 64, 1), (21, 64, 1), (16, 58), (14, 51)), "siding4", [
-    (stroke((14.5, 44), (17, 53), (24, 63), width=1.6), "siding5"),
-    (stroke((20, 49), (24, 57), (30, 64), width=1), "siding6"),
+p.part(shape((21, 56, 1), (26, 54.5), (31, 57), (38, 54), (43, 54, 1), (43, 65, 1), (20, 65, 1)), "water3",
+       [(shape((34, 53, 1), (44, 53, 1), (44, 65, 1), (35, 65, 1)), "water2"), (stroke((23, 58), (29, 58), width=1), "water5")], "water1")
+# The coat: slim sloping shoulders, then a tall standing collar, the near side higher and wider.
+p.part(shape((9, 64, 1), (11, 60), (17, 56, 1), (28, 64, 1)), "siding4", [(stroke((12, 61.5), (15, 59), (18, 58), width=1.6), "siding5")], "siding2")
+p.part(shape((36, 64, 1), (49, 54, 1), (57, 58), (60, 64, 1)), "siding3", [], "siding1")
+p.part(shape((13, 43, 1), (19, 48, 1), (23, 56), (30, 64, 1), (20, 64, 1), (15, 58), (13.5, 51)), "siding4", [
+    (stroke((14.5, 46), (16.5, 54), (23, 63), width=1.6), "siding5"),
+    (stroke((19, 50), (22, 57), (28, 64), width=1), "siding6"),
 ], "siding2")
-p.part(shape((53, 40, 1), (46, 46, 1), (41, 56), (34, 64, 1), (45, 64, 1), (50, 58), (52, 51)), "siding3", [
-    (stroke((46, 49), (42, 57), (36, 64), width=1), "siding5"),
-    (shape((52, 44, 1), (53, 58, 1), (46, 65, 1), (43, 65, 1), (48, 57)), "siding2"),
+p.part(shape((55, 39, 1), (46, 46, 1), (41, 55), (31, 64, 1), (46, 64, 1), (52, 58), (55, 50)), "siding3", [
+    (stroke((47, 47), (42, 56), (34, 64), width=1), "siding5"),
+    (shape((55, 40, 1), (57, 56, 1), (47, 66, 1), (43, 66, 1), (50, 57)), "siding2"),
 ], "siding1")
+# A bit of sea glass holds the collar.
+p.rows(24, 59, {"o": "siding1", "g": "water6", "G": "water7", "d": "water4"}, ".oo.", "oGgo", "ogdo", ".oo.")
 
-# Head: a long oval, narrow at the chin, turned a little to her right.
-face = shape((31, 8), (39, 11), (44, 19), (44, 29), (41, 37), (35, 45), (31, 47), (27, 45), (22, 39), (19, 30), (20, 18), (25, 11))
+# The far ear, half behind the hair.
+p.part(shape((19, 33, 1), (13, 28), (9, 21), (7.5, 12, 1), (13, 18), (19, 25, 1)), "glass3",
+       [(shape((17, 30), (13, 25), (10, 18), (14, 21), (18, 27)), "glass2")], "glass0", "glass1")
+
+# Head: a long oval, narrow at the chin; the far cheek shows its bone.
+face = shape((31, 8), (39, 11), (44, 19), (44, 29), (41, 37), (34, 44.5), (29, 47), (25, 45), (20.5, 38), (18.5, 32), (19, 26), (19.5, 18), (24, 11))
 p.part(face, "glass3", [
-    (shape((30, 8, 1), (23, 17), (20, 28), (22, 38, 1), (18, 36, 1), (18, 14, 1)), "glass2"),
-    (stroke((28, 15), (30, 14), width=2), "linen4"),
-    (shape((39, 10, 1), (46, 14, 1), (46, 34, 1), (36, 48, 1), (30, 48, 1), (37, 40), (41, 33), (41, 24)), "glass2"),
+    (shape((29, 8, 1), (23, 17), (20.5, 26, 1), (18, 26, 1), (18, 12, 1)), "glass2"),
+    (shape((38, 9, 1), (46, 14, 1), (46, 34, 1), (33, 48, 1), (28, 48, 1), (34, 41), (37, 36), (41, 31), (41, 22)), "glass2"),
 ], "glass0", "glass1")
 
-# Hair: a bob to the chin, parted left of the middle, its ends turned in.
-left = shape((30, 5, 1), (22, 6), (16, 13), (14, 24), (14, 35), (17, 44), (23, 45, 1), (24, 42), (21, 36), (20, 27), (23, 17), (30, 9, 1))
-right = shape((29, 5, 1), (39, 5.5), (48, 12), (51, 24), (51, 35), (48, 44), (42, 45, 1), (41, 42), (44, 36), (44, 26), (39, 16), (29, 9, 1))
-p.part(left, "silver5", [
-    (stroke((29, 6), (21, 11), (17, 22), (17, 34), width=3), "linen4"),
-    (stroke((29, 8), (22, 17), (19, 28), (22, 41), width=1), "silver4"),
-    (stroke((16, 34), (18, 41), (22, 44), width=1.4), "silver4"),
-], "silver2")
-p.part(right, "silver5", [
-    (stroke((34, 6), (41, 9), (45, 16), width=2.4), "linen4"),
-    (shape((47, 9, 1), (53, 20, 1), (53, 46, 1), (43, 46, 1), (48, 36), (48, 22)), "silver4"),
-    (stroke((31, 8), (41, 15), (46, 28), (45, 38), (42, 44), width=1), "silver4"),
-    (stroke((49, 26), (49, 36), (45, 43), width=1), "glass2"),
-], "silver1")
+# Hair: a bob to the chin, parted over the far eye, falling in tapered locks.
+p.part(shape((28, 5, 1), (21, 6.5), (16, 13), (14.5, 24), (14.5, 34), (16, 41), (21, 46, 1), (21.5, 41), (19.5, 35), (19, 27), (22, 17), (28, 9, 1)), "silver5", [
+    (stroke((27, 8), (21, 17), (18, 28), (19, 40), width=1.6), "silver4"),
+    (stroke((17, 32), (17.5, 38), (20, 44), width=1), "glass2"),
+], "silver1", "silver2")
+p.part(shape((27, 5, 1), (38, 5), (47, 11), (51.5, 22), (52, 34), (50, 42), (45, 47, 1), (45.5, 43), (42, 45, 1), (43, 38), (44, 30), (42.5, 21), (37, 13), (27, 9, 1)), "silver5", [
+    (shape((46, 8, 1), (54, 20, 1), (54, 48, 1), (46, 48, 1), (49, 38), (48, 22)), "silver4"),
+    (stroke((30, 8), (39, 13), (45, 24), (46, 34), (43.5, 44), width=1.6), "silver4"),
+    (stroke((35, 7), (43, 13), (48, 24), (48, 36), (46, 45), width=1), "glass1"),
+], "silver1", "silver2")
+# One broken light across the crown.
+p.fill(stroke((19, 14), (22, 9.5), width=1.4), "linen4")
+p.fill(stroke((36, 9), (41, 12), width=1.4), "linen4")
+p.dots("linen4", (18, 17), (43, 15))
 
-# Ears: long blades through the hair, up and out; the far one shorter.
-for ear, inner, base in [
-    (shape((19, 34, 1), (13, 30), (7, 22), (4, 12, 1), (11, 18), (19, 26, 1)), shape((17, 31), (12, 27), (7, 17), (12, 21), (17, 28)), "glass3"),
-    (shape((46, 34, 1), (52, 29), (57, 21), (59, 12, 1), (52, 18), (46, 26, 1)), shape((48, 31), (53, 25), (56, 18), (51, 21), (48, 27)), "glass3"),
-]:
-    p.part(ear, base, [(inner, "glass2")], "glass0", "glass1")
+# The near ear: a long blade through the hair, up and out.
+p.part(shape((46, 35, 1), (53, 30), (58, 21), (61, 9, 1), (52.5, 17), (46, 26, 1)), "glass3", [
+    (shape((48, 32), (53, 26), (58, 14), (52, 20), (48, 28)), "glass2"),
+    (stroke((49, 30), (54, 22), (58, 15), width=1), "glass1"),
+], "glass0")
 
-# A bit of sea glass holds the collar.
-p.rows(25, 59, {"o": "siding1", "g": "water6", "G": "water7", "d": "water4"}, ".oo.", "oGgo", "ogdo", ".oo.")
-
-FACE = {"K": "azure0", "D": "azure1", "A": "azure2", "a": "azure3", "W": "linen4", "w": "linen3", "1": "glass0", "2": "glass1", "3": "glass2",
-        "4": "glass3", "5": "linen4", "c": "linen3", "l": "linen1", "L": "linen2", "k": "linen0", "s": "glass0", "S": "glass1"}
+FACE = {"K": "azure0", "D": "azure1", "A": "azure2", "a": "azure3", "W": "linen4", "w": "linen3", "0": "glass0", "1": "glass1", "2": "glass2",
+        "3": "glass3", "h": "linen3", "l": "linen1", "L": "linen2", "k": "linen0"}
 # Brows: high, thin arches.
-p.rows(20, 20, FACE, "...SSS..", ".sS...S.", "s.......")
-p.rows(33, 20, FACE, "..SSSS..", ".S....Ss", "........")
-# Eyes: wide open, looking past you.
-p.rows(20, 24, FACE, "...KKKK..", ".KKwwwwK.", "KKWDDDWWK", ".WWDKDAWW", ".WWDKDAWW", ".3WAAaAW.", "..3wwww..", "...333...")
-p.rows(33, 24, FACE, "..KKKKK..", ".KwwwwwKK", ".WWDDDWWK", ".WWDKDAW.", ".WWDKDAW.", ".wWAAaAw.", "..3www3..", "...333...")
-p.dots("linen4", (23, 26), (36, 26))
-# A breath of colour high on the cheeks.
-p.rows(21, 33, FACE, ".cc.", "cccc")
-p.rows(37, 33, FACE, "cccc", ".cc.")
-# Nose: long and fine. Mouth: just open.
-p.rows(28, 27, FACE, "...3", "...3", "..53", "..53", "..53", "..553", ".5532", "33.22")
-p.rows(27, 38, FACE, "..l.ll..", ".lllllll", "..kkkk..", "..LLLL..", "...33...")
+p.rows(20, 20, FACE, "..111..", ".1...1.")
+p.rows(32, 20, FACE, "..11111..", ".1.....1.")
+# Eyes: wide open, looking past you; the far one narrower.
+p.rows(19, 24, FACE, "..KKKK..", ".KwwwwK.", "KWDDDWWK", ".WDKDAW.", ".WDKDAW.", ".wAAaAW.", "..www2..", "...22...")
+p.rows(32, 24, FACE, "..KKKKK..", ".KwwwwwKK", ".WDDDWWWK", ".WDKDAWW.", ".WDKDAWW.", ".wAAaAww.", "..wwww2..", "...222...")
+p.dots("linen4", (21, 26), (34, 26))
+# Nose: long and fine, its form in the shade beside it.
+p.rows(26, 24, FACE, "....2", "....2", "...22", "...2.", "...2.", "...2.", "...2.", "...22", "...22", "h..12", "h..1.", ".12..")
+p.dots("linen3", (27, 28), (27, 29), (27, 30))
+# Mouth: just open.
+p.rows(25, 38, FACE, "..l.ll..", ".llllll.", "..kkkk..", "..LLL...", "...22...")
 p.save("thalwen")
