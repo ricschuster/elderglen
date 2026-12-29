@@ -6,6 +6,9 @@ the emblem on the cover and the stand's foot differ. Every letter is one pixel; 
 shared outline and each piece names its other letters as palette tokens (`tools/px.py`).
 `export.py` packs the pictures.
 
+Frozen: the shape pass has edited the PNGs by hand and they are the source now, so this script
+only draws a picture that is missing and never writes over one that exists.
+
     python3 art-source/furniture/hand_f154a.py
 """
 import os
@@ -254,7 +257,11 @@ def main():
     for name, (colours, emblem, stand) in CATALOGS.items():
         pictures[name] = (colours, catalog(emblem, stand))
     for name, (colours, rows) in pictures.items():
-        px.write_indexed(to_indices(rows, colours), os.path.join(HERE, name + ".png"))
+        path = os.path.join(HERE, name + ".png")
+        if os.path.exists(path):
+            print(name, "exists, left alone (the PNG is the source)")
+            continue
+        px.write_indexed(to_indices(rows, colours), path)
         print(name, len(rows))
 
 
