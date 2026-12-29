@@ -11,6 +11,18 @@ import { Bot, launch, sleepMs, waitHooks } from "./lib.mjs";
 const OUT = "art-source/build/review/portraits-in-game.png";
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const IDS = ["odette", "bramwell", "dunmar", "thalwen"];
+// The shop keepers, each with a line of talk of their own.
+const KEEPERS = {
+  aurelle: "May I see your hands? Good.",
+  dilly: "The goats think you got taller.",
+  korvi: "If it's not on the shelf, it's not ready!",
+  maren: "Count the steps you go down.",
+  rosmarin: "My friend Badger says he's an owl.",
+  rundahl: "A stranger is just a friend who hasn't had tea yet.",
+  rushie: "Dry boots again? Ha!",
+  tilda: "Measure twice, cut once.",
+};
+IDS.push(...Object.keys(KEEPERS));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "portraits-"));
 let bad = 0;
 const check = (ok, what) => {
@@ -55,7 +67,7 @@ try {
   // Everyone here is met but Thalwen, whose row shows the dark shape.
   await ev((ids) => {
     const g = window.__game.registry.get("state");
-    for (const id of ids.slice(0, 3)) g.friendship.meet?.(id);
+    for (const id of ids) if (id !== "thalwen") g.friendship.meet?.(id);
   }, IDS);
   for (const key of ["shop", "smithy"]) {
     await ev((k) => void window.__game.scene.getScene("farm").open(k), key);
@@ -67,6 +79,11 @@ try {
   for (const [id, name, text] of [
     ["dunmar", "Dunmar", "Quiet, please. Well, you were already quiet."],
     ["thalwen", "Thalwen", "Before I go, may I ask about cows?"],
+    ...Object.entries(KEEPERS).map(([id, text]) => [
+      id,
+      id[0].toUpperCase() + id.slice(1),
+      text,
+    ]),
   ]) {
     await ev(
       (d) => {
@@ -74,7 +91,7 @@ try {
       },
       { name, text, portrait: id, notes: [] },
     );
-    await sleepMs(2000);
+    await sleepMs(1500);
     await shot(`talk-${id}`);
     await shut("dialogue");
   }
