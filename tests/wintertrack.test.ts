@@ -46,6 +46,12 @@ describe("winter track", () => {
     }
   });
 
+  it("stands out from the snow in blue, the one colour the night leaves", () => {
+    // The snow's blue is 245 and the night keeps under a third of it (note 129).
+    for (const c of [TRACK_FILL[0]!, ...TRACK_RIM])
+      expect(245 - c[2]).toBeGreaterThanOrEqual(20);
+  });
+
   it("breaks the edge into shade, snow and a little bare earth, no line", () => {
     const seen = new Map<string, number>();
     for (let x = 0; x < 3000; x++) {
