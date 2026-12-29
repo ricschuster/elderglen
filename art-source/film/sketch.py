@@ -1,5 +1,4 @@
-"""Draws every shot of The Twelfth Lamp (note 151). Painted so far: the doorstep, the road lamp and the
-wide land (art/film/). Everything else is still a rough sketch.
+"""Draws every shot of The Twelfth Lamp (note 151) from the paintings in art/film/, and moves them.
 
 Each shot is a function of (canvas, t, s): t runs 0 to 1 over the shot, s is seconds into it.
 """
@@ -18,7 +17,6 @@ ART = Path(__file__).resolve().parents[2] / "art" / "film"
 LAND = json.loads((ART / "land.json").read_text())
 WARM = (255, 178, 84)
 FONT = "/usr/share/fonts/truetype/ebgaramond/EBGaramond12-Regular.ttf"
-SKIN = [(236, 190, 150), (196, 140, 100), (140, 92, 64), (224, 172, 130), (108, 70, 50)]
 
 
 def mix(a, b, k):
@@ -116,130 +114,12 @@ class Canvas:
 # ---------------------------------------------------------------- pieces
 
 
-def stars(c, n=90, seed=1, low=200):
-    r = random.Random(seed)
-    for _ in range(n):
-        c.d.point((r.randrange(W), r.randrange(low)), fill=(150, 160, 190))
-
-
 def snow(c, s, n=140, seed=2, colour=(214, 224, 236)):
     r = random.Random(seed)
     for _ in range(n):
         x, y, v = r.randrange(W), r.randrange(H), r.uniform(14, 40)
         px = (x + 10 * math.sin(s + x) - s * 9) % W
         c.rect(int(px), int((y + s * v) % H), 2, 2, colour)
-
-
-def flame(c, x, y, k, s, size=1.0):
-    """A flame with its foot at x, y. k is how strong it burns."""
-    if k <= 0.02:
-        return
-    f = 1 + 0.1 * math.sin(s * 11) + 0.06 * math.sin(s * 23)
-    h, w = 16 * k * f * size, 5 * math.sqrt(k) * size
-    c.poly([(x - w, y - 2), (x + math.sin(s * 7) * size, y - h), (x + w, y - 2), (x, y + 1)], (255, 150, 60))
-    c.poly([(x - w / 2, y - 1), (x, y - h * 0.6), (x + w / 2, y - 1)], (255, 232, 160))
-
-
-def lantern(c, x, y, k, s, size=1.0, reach=90):
-    """A road lamp, foot of the glass at x, y."""
-    z = size
-    c.rect(x - 9 * z, y, 18 * z, 4 * z, (70, 56, 44))
-    c.rect(x - 7 * z, y - 24 * z, 14 * z, 24 * z, mix((44, 50, 62), (150, 96, 50), k))
-    flame(c, x, y - 3 * z, k, s, z)
-    for dx in (-8, 6):
-        c.rect(x + dx * z, y - 26 * z, 2 * z, 26 * z, (60, 48, 40))
-    c.poly([(x - 11 * z, y - 25 * z), (x, y - 35 * z), (x + 11 * z, y - 25 * z)], (78, 62, 48))
-    c.glow(x, y - 10 * z, reach * (0.97 + 0.03 * math.sin(s * 9)), k)
-
-
-def person(c, x, y, h, coat, kind="human", skin=0, hat=None, back=False, sit=False, sway=0.0, hair=(74, 50, 36), arm=None):
-    """A plain figure with its feet at x, y. kind: human, elf, dwarf, brim."""
-    wide = {"human": 0.30, "elf": 0.25, "dwarf": 0.48, "brim": 0.44}[kind]
-    head = {"human": 0.12, "elf": 0.105, "dwarf": 0.17, "brim": 0.19}[kind] * h
-    x += sway
-    w, dark = wide * h, mix(coat, (0, 0, 0), 0.3)
-    tone = SKIN[skin % 5]
-    if not sit:
-        c.rect(x - w * 0.32, y - h * 0.14, w * 0.24, h * 0.14, (50, 40, 36))
-        c.rect(x + w * 0.08, y - h * 0.14, w * 0.24, h * 0.14, (50, 40, 36))
-    top, foot = y - h + head * 1.7, y - (0 if sit else h * 0.1)
-    c.poly([(x - w * 0.36, top), (x + w * 0.36, top), (x + w * 0.5, foot), (x - w * 0.5, foot)], coat)
-    c.poly([(x + w * 0.1, top), (x + w * 0.36, top), (x + w * 0.5, foot), (x + w * 0.2, foot)], dark)
-    if arm:
-        c.line([(x + w * 0.3 * (1 if arm[0] > x else -1), top + h * 0.08), arm], dark, max(2, int(h * 0.07)))
-        c.oval(*arm, h * 0.04, h * 0.04, tone)
-    hy = y - h + head
-    if kind in ("elf", "brim"):
-        e = head * (1.9 if kind == "brim" else 1.5)
-        for side in (-1, 1):
-            c.poly([(x, hy + head * 0.3), (x + side * e, hy - head * 0.4), (x, hy - head * 0.3)], tone)
-    c.oval(x, hy, head, head, hair if back else tone)
-    if not back:
-        c.d.pieslice((x - head, hy - head, x + head, hy + head), 180, 360, fill=hair)
-        if h > 60:
-            for side in (-0.4, 0.4):
-                c.rect(x + side * head - 1, hy + head * 0.15, 2, 2, (40, 28, 26))
-    if kind == "dwarf" and not back:
-        c.poly([(x - head * 0.9, hy + head * 0.3), (x + head * 0.9, hy + head * 0.3), (x, hy + head * 2.4)], (170, 96, 52))
-    if hat:
-        c.rect(x - head * 1.5, hy - head * 0.7, head * 3, max(2, head * 0.3), mix(hat, (0, 0, 0), 0.25))
-        c.rect(x - head * 0.8, hy - head * 1.6, head * 1.6, head, hat)
-
-
-FOLK = [
-    dict(coat=(80, 110, 84), kind="elf", skin=2, hair=(40, 32, 34)),
-    dict(coat=(150, 84, 56), kind="dwarf", skin=0),
-    dict(coat=(84, 96, 140), kind="human", skin=1),
-    dict(coat=(176, 128, 62), kind="brim", skin=0, hat=(140, 60, 56)),
-    dict(coat=(120, 88, 132), kind="elf", skin=0, hair=(206, 188, 140)),
-    dict(coat=(110, 116, 70), kind="brim", skin=3, hat=(70, 96, 120)),
-    dict(coat=(132, 72, 72), kind="human", skin=4, hair=(30, 24, 26)),
-    dict(coat=(92, 82, 74), kind="dwarf", skin=3),
-]
-TALL = {"human": 1.0, "elf": 1.1, "dwarf": 0.7, "brim": 0.62}
-
-
-def folk(c, i, x, y, h, **more):
-    look = {**FOLK[i % len(FOLK)], **more}
-    person(c, x, y, h * TALL[look["kind"]], **look)
-
-
-def house(c, x, y, z, lit=0.0, wall=(112, 92, 76), roof=(74, 54, 48), white=0.0):
-    """A small road house, middle of its foot at x, y; z is half its width."""
-    c.rect(x - z, y - z, 2 * z, z, wall)
-    c.poly([(x - z * 1.2, y - z), (x, y - z * 1.9), (x + z * 1.2, y - z)], mix(roof, (220, 228, 238), white))
-    pane = mix((34, 36, 48), (255, 204, 116), lit)
-    for dx in (-0.68, 0.38):
-        c.rect(x + dx * z, y - z * 0.7, z * 0.3, z * 0.3, pane)
-    c.rect(x - z * 0.16, y - z * 0.6, z * 0.34, z * 0.6, (52, 38, 32))
-
-
-def tree(c, x, y, z, leaf, trunk=(66, 48, 40)):
-    c.rect(x - z * 0.1, y - z * 0.6, z * 0.2, z * 0.6, trunk)
-    for dx, dy, r in ((-0.3, 0.8, 0.36), (0.3, 0.82, 0.34), (0, 1.12, 0.42)):
-        c.oval(x + dx * z, y - dy * z, r * z, r * z, mix(leaf, (255, 255, 255), 0.06 * dy))
-
-
-def table(c, x0, x1, y, cloth=(150, 104, 66)):
-    c.rect(x0, y, x1 - x0, 12, cloth)
-    c.rect(x0, y + 12, x1 - x0, 5, mix(cloth, (0, 0, 0), 0.35))
-    for x in range(x0 + 14, x1, 110):
-        c.rect(x, y + 17, 8, 60, mix(cloth, (0, 0, 0), 0.45))
-
-
-def plate(c, x, y, z=1.0):
-    c.oval(x, y, 13 * z, 4 * z, (222, 214, 198))
-    c.oval(x, y - 1, 8 * z, 2 * z, (190, 178, 160))
-
-
-def room(c, wall=(92, 70, 54), floor=(74, 54, 42), line=250):
-    c.rect(0, 0, W, line, wall)
-    for x in range(40, W, 140):
-        c.rect(x, 0, 12, line, mix(wall, (0, 0, 0), 0.3))
-    c.rect(0, 26, W, 12, mix(wall, (0, 0, 0), 0.35))
-    c.rect(0, line, W, H - line, floor)
-    for y in range(line + 16, H, 24):
-        c.rect(0, y, W, 2, mix(floor, (0, 0, 0), 0.25))
 
 
 # ---------------------------------------------------------------- the road from above
@@ -290,23 +170,6 @@ def kitchen(c, t, s):
 
 def lamps_west(c, t, s):
     road(c, [step(t, 0.18 + i * 0.063, 0.22 + i * 0.063) for i in range(12)], s)
-
-
-def hall(c, s, people=True, dim=0.0, empty=(), count=9, y=250):
-    room(c, (104, 78, 56), (80, 58, 44), 270)
-    for x in (150, 460):
-        c.rect(x, 70, 50, 60, (44, 56, 88))
-    if people:
-        for i in range(count):
-            if i not in empty:
-                folk(c, i, 60 + i * 520 / (count - 1), y + 30, 150, sit=True, sway=2 * math.sin(s * 1.3 + i * 1.7))
-    table(c, 20, 620, y)
-    for i in range(count):
-        plate(c, 60 + i * 520 / (count - 1), y - 1)
-    for x in (120, 320, 520):
-        c.rect(x - 2, y - 18, 5, 16, (232, 222, 196))
-        flame(c, x, y - 18, 0.7, s + x, 0.8)
-        c.glow(x, y - 26, 130, 0.45 * (1 - dim))
 
 
 SHARES = json.loads((ART / "four-shares.json").read_text())
@@ -454,35 +317,6 @@ def back_door(c, t, s):
     c.fade(1 - step(s, INSIDE, INSIDE + 0.3))
 
 
-def bridge(c, y, upto=1.0, stone=(128, 126, 134), numbers=0.0):
-    """The three-arched bridge, x 90 to 550, road at y. upto: share of its stones in place."""
-    r = random.Random(9)
-    cells = []
-    for row in range(6):
-        for col in range(23):
-            x = 90 + col * 20 + (row % 2) * 10
-            arch = min(abs(x + 10 - a) for a in (170, 320, 470))
-            if (arch / 58) ** 2 + ((5.5 - row) / 4.4) ** 2 < 1:
-                continue
-            cells.append((x, y + row * 13, r.uniform(-14, 14)))
-    cells.sort(key=lambda q: -q[1] * 10 + abs(q[0] - 320) * -0.6)
-    for n, (x, yy, shade) in enumerate(cells):
-        if n < upto * len(cells):
-            c.rect(x, yy, 19, 12, tuple(int(v + shade) for v in stone))
-            if numbers and n % 3 == 0:
-                c.text(x + 10, yy + 6, str(n + 1), 10, mix(stone, (250, 250, 240), numbers))
-
-
-def valley_river(c, sky, land, water, s):
-    c.sky(*sky, 170)
-    c.hill(150, 16, 70, 1, mix(land, sky[1], 0.5))
-    c.rect(0, 176, W, H, land)
-    c.poly([(150, 360), (110, 262), (200, 176), (440, 176), (530, 262), (490, 360)], water)
-    for i in range(12):
-        x = 170 + (i * 67) % 290
-        c.rect(x + 6 * math.sin(s + i), 270 + i * 7, 26, 2, mix(water, (255, 255, 255), 0.25))
-
-
 BRIDGE = json.loads((ART / "bridge.json").read_text())
 
 
@@ -571,13 +405,6 @@ def forgotten(c, t, s):
 
 # ---------------------------------------------------------------- part 3
 
-SEASONS = [
-    ((150, 196, 220), (206, 226, 214), (110, 160, 84), (132, 184, 96)),
-    ((120, 184, 226), (222, 230, 200), (84, 142, 70), (70, 128, 66)),
-    ((196, 176, 170), (240, 210, 160), (150, 128, 70), (204, 116, 52)),
-    ((150, 168, 198), (214, 220, 230), (208, 218, 230), (150, 160, 176)),
-]
-
 
 NOTCHES = json.loads((ART / "notches.json").read_text())
 
@@ -603,10 +430,6 @@ def notches(c, t, s):
         w, h = hand["cell"]
         at = hand["order"][int(s * hand["fps"]) % 4] if come == 1 else 0
         c.lay(cell("notches-hand", at, w, h), hand["x"] - 260 * (1 - come), hand["y"] + 60 * (1 - come))
-
-
-def farmer(c, x, y, h, **more):
-    person(c, x, y, h, (72, 104, 136), hair=(96, 60, 40), back=True, hat=(196, 160, 92), **more)
 
 
 FIRST = json.loads((ART / "arrival.json").read_text())
