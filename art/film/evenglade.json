@@ -3,10 +3,7 @@
   "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is. Order: doors, people, lantern, leaves.",
   "doors": {
     "file": "evenglade-doors.png",
-    "cell": [
-      640,
-      360
-    ],
+    "cell": [640, 360],
     "x": 0,
     "y": 0,
     "cells": 3,
@@ -14,10 +11,7 @@
   },
   "people": {
     "file": "evenglade-people.png",
-    "cell": [
-      89,
-      120
-    ],
+    "cell": [89, 120],
     "frames": 3,
     "states": 4,
     "places": [
@@ -44,89 +38,50 @@
   },
   "lantern": {
     "file": "evenglade-lantern.png",
-    "cell": [
-      25,
-      30
-    ],
+    "cell": [25, 30],
     "x": 420,
     "y": 196,
     "cells": 3,
-    "hook": [
-      432,
-      196
-    ],
+    "hook": [432, 196],
     "note": "Left, hanging straight, right. Play 0 1 2 1; cell 1 is the picture itself."
   },
   "leaves": {
     "file": "evenglade-leaves.png",
-    "cell": [
-      5,
-      3
-    ],
+    "cell": [5, 3],
     "frames": 4,
     "rows": 2,
     "falls": [
       {
-        "from": [
-          352,
-          40
-        ],
-        "to": [
-          318,
-          330
-        ],
+        "from": [352, 40],
+        "to": [318, 330],
         "start": 0.0,
         "seconds": 11,
         "sway": 12
       },
       {
-        "from": [
-          214,
-          66
-        ],
-        "to": [
-          196,
-          300
-        ],
+        "from": [214, 66],
+        "to": [196, 300],
         "start": 2.5,
         "seconds": 10,
         "sway": 9
       },
       {
-        "from": [
-          458,
-          48
-        ],
-        "to": [
-          416,
-          352
-        ],
+        "from": [458, 48],
+        "to": [416, 352],
         "start": 4.2,
         "seconds": 12,
         "sway": 14
       },
       {
-        "from": [
-          120,
-          30
-        ],
-        "to": [
-          138,
-          338
-        ],
+        "from": [120, 30],
+        "to": [138, 338],
         "start": 5.6,
         "seconds": 11,
         "sway": 10
       },
       {
-        "from": [
-          392,
-          44
-        ],
-        "to": [
-          366,
-          300
-        ],
+        "from": [392, 44],
+        "to": [366, 300],
         "start": 7.4,
         "seconds": 11,
         "sway": 11

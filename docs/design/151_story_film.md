@@ -40,7 +40,7 @@ copy on `docs/lore-talk`).
 ## State
 
 - 2026-12-28: rough cut made, 3 min 59 s. The owner likes the story and scenes.
-- 2026-12-28, later: all 28 shots painted, each reviewed by somebody who did not paint it, and fixed. The film is about 4 min 20 s.
+- 2026-12-28, later: all 28 shots painted, each reviewed by somebody who did not paint it, and fixed. The film is 4 min 21 s.
 - **Fresh viewer test:** an agent that saw only stills of the film and the narrator's words retold the whole story correctly. Some
   project notes reached it by itself, so it was not fully fresh. It asked where the queen came from, why the bridge came down and who
   carried the flame; four lines were made clearer for that. Why the lamps died and who the enemy is stay unanswered on purpose.

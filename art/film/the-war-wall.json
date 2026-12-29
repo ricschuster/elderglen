@@ -1,68 +1,29 @@
 {
   "picture": "the-war-wall.png",
-  "size": [
-    640,
-    360
-  ],
+  "size": [640, 360],
   "note": "Paste each cell at its place; column 0 is the picture at rest. No strip shares a pixel with another, so each keeps its own time.",
-  "layers": [
-    "smoke",
-    "cloak",
-    "breath",
-    "steam"
-  ],
+  "layers": ["smoke", "cloak", "breath", "steam"],
   "smoke": {
     "file": "the-war-wall-smoke.png",
-    "cell": [
-      348,
-      121
-    ],
-    "at": [
-      233,
-      0
-    ],
+    "cell": [348, 121],
+    "at": [233, 0],
     "frames": 8,
     "fps": 4,
-    "order": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
+    "order": [0, 1, 2, 3, 4, 5, 6, 7],
     "note": "loops"
   },
   "cloak": {
     "file": "the-war-wall-cloak.png",
-    "cell": [
-      55,
-      152
-    ],
-    "at": [
-      300,
-      111
-    ],
+    "cell": [55, 152],
+    "at": [300, 111],
     "frames": 6,
     "fps": 6,
-    "order": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5
-    ],
+    "order": [0, 1, 2, 3, 4, 5],
     "note": "loops; a pause of half a second at 0 now and then"
   },
   "breath": {
     "file": "the-war-wall-breath.png",
-    "cell": [
-      140,
-      130
-    ],
+    "cell": [140, 130],
     "places": [
       {
         "row": 0,
@@ -95,26 +56,11 @@
   },
   "steam": {
     "file": "the-war-wall-steam.png",
-    "cell": [
-      27,
-      46
-    ],
-    "at": [
-      487,
-      186
-    ],
+    "cell": [27, 46],
+    "at": [487, 186],
     "frames": 8,
     "fps": 6,
-    "order": [
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7
-    ],
+    "order": [0, 1, 2, 3, 4, 5, 6, 7],
     "note": "loops"
   }
 }

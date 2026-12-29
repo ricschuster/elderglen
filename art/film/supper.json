@@ -3,10 +3,7 @@
   "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is. No flame shares a pixel with anybody, so the fires may keep their own time.",
   "fire": {
     "file": "supper-fire.png",
-    "cell": [
-      122,
-      100
-    ],
+    "cell": [122, 100],
     "frames": 3,
     "places": [
       {
@@ -37,20 +34,12 @@
   },
   "people": {
     "file": "supper-people.png",
-    "cell": [
-      111,
-      165
-    ],
+    "cell": [111, 165],
     "frames": 2,
     "dish": {
       "cells": 4,
       "fps": 10,
-      "higher": [
-        8,
-        4.5,
-        1.5,
-        0
-      ]
+      "higher": [8, 4.5, 1.5, 0]
     },
     "places": [
       {

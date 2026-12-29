@@ -1,76 +1,33 @@
 {
   "picture": "the-war-table.png",
-  "size": [
-    640,
-    360
-  ],
+  "size": [640, 360],
   "note": "Paste each cell at its place; column 0 is the picture at rest. No strip shares a pixel with another.",
-  "layers": [
-    "cup",
-    "head",
-    "candle"
-  ],
+  "layers": ["cup", "head", "candle"],
   "candle": {
     "file": "the-war-table-candle.png",
-    "cell": [
-      8,
-      19
-    ],
-    "at": [
-      349,
-      138
-    ],
+    "cell": [8, 19],
+    "at": [349, 138],
     "frames": 4,
     "fps": 8,
-    "order": [
-      0,
-      1,
-      0,
-      2,
-      3,
-      0,
-      2,
-      1
-    ],
+    "order": [0, 1, 0, 2, 3, 0, 2, 1],
     "note": "loops"
   },
   "cup": {
     "file": "the-war-table-cup.png",
-    "cell": [
-      31,
-      15
-    ],
-    "at": [
-      354,
-      157
-    ],
+    "cell": [31, 15],
+    "at": [354, 157],
     "frames": 4,
     "fps": 3,
-    "order": [
-      0,
-      1,
-      2,
-      3
-    ],
+    "order": [0, 1, 2, 3],
     "note": "the old woman turns her cup; loops, slowly, with a rest of a second at 0"
   },
   "head": {
     "file": "the-war-table-head.png",
-    "cell": [
-      37,
-      40
-    ],
-    "at": [
-      278,
-      135
-    ],
+    "cell": [37, 40],
+    "at": [278, 135],
     "frames": 3,
     "fps": 6,
-    "order": [
-      0,
-      1,
-      2
-    ],
+    "order": [0, 1, 2],
     "note": "once: 0, at about 2 s 1 for two ticks (a third of a second), then 2 and stay: the young man lifts his head"
   }
 }

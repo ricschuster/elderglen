@@ -3,30 +3,21 @@
   "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is.",
   "fire": {
     "file": "kitchen-fire.png",
-    "cell": [
-      136,
-      84
-    ],
+    "cell": [136, 84],
     "x": 424,
     "y": 166,
     "cells": 3
   },
   "arm": {
     "file": "kitchen-arm.png",
-    "cell": [
-      71,
-      36
-    ],
+    "cell": [71, 36],
     "x": 417,
     "y": 124,
     "cells": 2
   },
   "breath": {
     "file": "kitchen-breath.png",
-    "cell": [
-      65,
-      30
-    ],
+    "cell": [65, 30],
     "cells": 9,
     "places": [
       {

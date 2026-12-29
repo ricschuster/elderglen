@@ -6,55 +6,32 @@
       "file": "four-shares-elves.png",
       "x": 0,
       "y": 0,
-      "box": [
-        10,
-        52,
-        213,
-        352
-      ]
+      "box": [10, 52, 213, 352]
     },
     "dwarves": {
       "file": "four-shares-dwarves.png",
       "x": 0,
       "y": 0,
-      "box": [
-        146,
-        37,
-        337,
-        355
-      ]
+      "box": [146, 37, 337, 355]
     },
     "humans": {
       "file": "four-shares-humans.png",
       "x": 0,
       "y": 0,
-      "box": [
-        315,
-        108,
-        493,
-        355
-      ]
+      "box": [315, 108, 493, 355]
     },
     "brimmers": {
       "file": "four-shares-brimmers.png",
       "x": 0,
       "y": 0,
-      "box": [
-        473,
-        130,
-        625,
-        340
-      ]
+      "box": [473, 130, 625, 340]
     }
   },
   "moves": {
     "stream": {
       "file": "four-shares-stream.png",
       "group": "elves",
-      "cell": [
-        8,
-        25
-      ],
+      "cell": [8, 25],
       "cells": 3,
       "rows": 2,
       "x": 153,
@@ -63,10 +40,7 @@
     "blink": {
       "file": "four-shares-blink.png",
       "group": "elves",
-      "cell": [
-        11,
-        4
-      ],
+      "cell": [11, 4],
       "cells": 2,
       "rows": 2,
       "x": 162,
@@ -75,10 +49,7 @@
     "mug": {
       "file": "four-shares-mug.png",
       "group": "dwarves",
-      "cell": [
-        35,
-        92
-      ],
+      "cell": [35, 92],
       "cells": 2,
       "rows": 2,
       "x": 204,
@@ -87,10 +58,7 @@
     "nod": {
       "file": "four-shares-nod.png",
       "group": "dwarves",
-      "cell": [
-        34,
-        61
-      ],
+      "cell": [34, 61],
       "cells": 3,
       "rows": 2,
       "x": 278,
@@ -99,10 +67,7 @@
     "turn": {
       "file": "four-shares-turn.png",
       "group": "humans",
-      "cell": [
-        21,
-        20
-      ],
+      "cell": [21, 20],
       "cells": 3,
       "rows": 2,
       "x": 357,
@@ -111,10 +76,7 @@
     "tear": {
       "file": "four-shares-tear.png",
       "group": "humans",
-      "cell": [
-        34,
-        33
-      ],
+      "cell": [34, 33],
       "cells": 3,
       "rows": 2,
       "x": 315,
@@ -123,10 +85,7 @@
     "weight": {
       "file": "four-shares-weight.png",
       "group": "brimmers",
-      "cell": [
-        87,
-        161
-      ],
+      "cell": [87, 161],
       "cells": 3,
       "rows": 2,
       "x": 545,
@@ -135,56 +94,38 @@
   },
   "candles": {
     "file": "four-shares-candles.png",
-    "cell": [
-      11,
-      16
-    ],
+    "cell": [11, 16],
     "frames": 3,
     "places": [
       {
         "row": 0,
         "x": 121,
         "y": 198,
-        "flame": [
-          126,
-          212
-        ]
+        "flame": [126, 212]
       },
       {
         "row": 1,
         "x": 227,
         "y": 211,
-        "flame": [
-          232,
-          225
-        ]
+        "flame": [232, 225]
       },
       {
         "row": 2,
         "x": 354,
         "y": 187,
-        "flame": [
-          359,
-          201
-        ]
+        "flame": [359, 201]
       },
       {
         "row": 3,
         "x": 461,
         "y": 208,
-        "flame": [
-          466,
-          222
-        ]
+        "flame": [466, 222]
       },
       {
         "row": 4,
         "x": 302,
         "y": 201,
-        "flame": [
-          307,
-          215
-        ]
+        "flame": [307, 215]
       }
     ]
   }
