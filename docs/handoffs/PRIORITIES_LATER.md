@@ -19,6 +19,10 @@ show it when the build list is done. Checked against the code and the notes on 2
 8. **Tablet follow-ups** (#523) and the wiki's hosting and licence line (#910).
 9. **Rings 2 and 3** (note 149, #5, #20, #176, #177). Settled in outline; left is that note's open list, starting with the
    stories of the road's houses. Building waits for M5.
+10. **Real portraits** (note 15, decision 1; asked for again by the owner, 2026-12-29, for the shops): today every portrait is the
+   head of the person's sprite, scaled up. The plan stands: the owner's pencil drawing becomes a 64 by 64 pixel portrait, as in
+   the witch test. The shop keepers first (names in `src/content/shop-keepers.json`), then everyone else; the shops, dialogue,
+   Social page and guide all draw from `src/scenes/portrait.ts`, so one change there reaches them all.
 
 ## Layout track leftovers (note 81)
 
