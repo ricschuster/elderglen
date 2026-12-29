@@ -4,6 +4,7 @@ import { isOutdoorMap, outdoorWorld } from "../src/core/blocking";
 import { exitOpen } from "../src/core/map";
 import { maps } from "../src/content/maps";
 import { farmMapOf } from "../src/core/farmtypes";
+import { festivalGate, festivalGateHolds } from "../src/core/festivals";
 import { newGame } from "../src/core/save";
 import { FarmMap } from "../src/core/map";
 import { BUILT_FLOORS, floorLayout, floorMapJson } from "../src/core/mines";
@@ -91,6 +92,23 @@ describe("doors under the player's feet (note 146 G24)", () => {
       }
     }
     expect(narrow).toEqual(["forest:to_secret_woods"]);
+  });
+
+  it("walks through a festival's gate on its day only (note 82 decision 11)", () => {
+    const map = maps.get("hearthwell");
+    for (const id of ["green", "hedge"]) {
+      const gate = map.exits.find((e) => e.requires === festivalGate(id))!;
+      const g = newGame();
+      let open = 0;
+      for (let day = 1; day <= 112; day++) {
+        g.day.clock.day = day;
+        const today = festivalGateHolds(day).includes(festivalGate(id));
+        if (today) open++;
+        expect(isWalkThrough(g, map, "hearthwell", gate)).toBe(today);
+        expect(doorStops(g, map, "hearthwell", gate.x, gate.y)).toBe(!today);
+      }
+      expect(open).toBeGreaterThan(0);
+    }
   });
 
   it("keeps the way to the Secret Woods shut behind its log", () => {

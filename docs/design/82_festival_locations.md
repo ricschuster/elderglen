@@ -72,7 +72,8 @@ Hearthwell has two exits, `to_green` (tile 70,88) and `to_hedge` (tile 104,88), 
 `festival-gate-green` and `festival-gate-hedge` holds that `festivalGateHolds` raises only on
 the day of that festival (the even-year hedge uses the hedge gate too). Walking through one
 joins the festival (`walkIntoFestival`: `enterProblem` first, then `enterFestival`). The way
-home still asks first. Left: the Seedswap Fair, Lamplight, Frostday, Hat Parade, Cake Day
+home still asks first. From 2026-12-25 the door rule of note 146 G24 stopped the farmer at both gates by
+accident; since 2026-12-29 they are walked through again on their day (owner). Left: the Seedswap Fair, Lamplight, Frostday, Hat Parade, Cake Day
 and Feast are held in place (next paragraph), so they have no exit tiles to place (closed
 2026-11-18: the "Feast exit tiles" item was stale).
 

@@ -477,20 +477,12 @@ async function runFestival(w, run) {
     );
     const gate = exits.find((e) => e.map === built);
     if (!gate) return run.fail(`no exit to ${built} on the square`);
-    // The gate is a door: the farmer stops on its step, faces it and opens it with Action (note 146 G24).
+    // The gate is walked through on its day (note 82 decision 11): no key is pressed.
     await walkNear(w, gate.x, gate.y, 0);
-    const at = await w.bot.dbg();
-    if (at.map !== built) {
-      const dx = gate.x - at.tile.x;
-      const dy = gate.y - at.tile.y;
-      if (Math.abs(dx) + Math.abs(dy) > 1)
-        return run.fail(`cannot walk to the ${built} gate`);
-      await w.bot.face(
-        dx > 0 ? "right" : dx < 0 ? "left" : dy > 0 ? "down" : "up",
-      );
-      await sleepMs(300);
-      await w.bot.key("KeyX", 200);
-    }
+    if (
+      !(await waitFor(w, async () => (await w.bot.dbg()).map === built, 5000))
+    )
+      return run.fail(`walking into the ${built} gate did not lead there`);
   } else {
     // In place: stand in the festival's zone on its map and take a step.
     const z = place.zone;
