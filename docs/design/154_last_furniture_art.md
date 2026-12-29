@@ -65,5 +65,4 @@ Every picture is `<id>-0`, with more turns and a `-lit` picture where the table 
 - **For later reviews:** the game shows furniture in each picture's own embedded palette (`export.py`), not in the `home`
   palette. Judged in `home`, the wood looks grey.
 
-Waits on the owner's look: `furniture-154-game-day.png`, `furniture-154-game-night.png` and `furniture-154-a.png` in
-`art-source/build/review/`.
+Approved by the owner, 2026-12-29: "Furniture looks good".
