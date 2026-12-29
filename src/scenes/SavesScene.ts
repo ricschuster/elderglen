@@ -27,6 +27,7 @@ import {
   parseImport,
   type ImportParse,
 } from "../core/saveexport";
+import { saveOut } from "../core/savefile";
 import {
   activeSlot,
   allSlots,
@@ -42,6 +43,7 @@ import { takeEsc } from "./escape";
 import { fullPanel } from "./panel";
 import { playSlot } from "./title-flow";
 import { STATE_KEY } from "./state";
+import { appSave } from "./savefile-app";
 import { browserKv, rawKv, tabGuard } from "./storage";
 import { button, COLOR, INK, inset, TEXT, type UiButton } from "./ui-kit";
 
@@ -106,6 +108,18 @@ const BACKUP_NAMES: Record<BackupEntry["kind"], string> = {
   restore: "Before restore",
   manual: "Kept by you",
 };
+
+/** The browser's way to keep a file: a click on a link to it. */
+function download(filename: string, text: string): void {
+  const url = URL.createObjectURL(
+    new Blob([text], { type: "application/json" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 /**
  * The Saves screen (note 52): a card per save, with copy, file, backups and
@@ -434,15 +448,12 @@ export class SavesScene extends Phaser.Scene {
   private toFile(slot: number): void {
     const r = exportSlot(slotStores(browserKv, slot), Date.now());
     if (!r.ok) return this.show(this.view, r.message);
-    const url = URL.createObjectURL(
-      new Blob([r.text], { type: "application/json" }),
+    const view = this.view;
+    void saveOut({ app: appSave, download }, r.filename, r.text).then(
+      (line) => {
+        if (this.scene.isActive() && this.view === view) this.show(view, line);
+      },
     );
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = r.filename;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    this.show(this.view, `Saved to the file ${r.filename}`);
   }
 
   /** What a slot holds, in words, for a check before it is changed. */

@@ -14,6 +14,7 @@ public class MainActivity extends BridgeActivity {
   public void onCreate(Bundle savedInstanceState) {
     // Plugins register before the bridge starts.
     registerPlugin(ElderHostPlugin.class);
+    registerPlugin(ElderFilePlugin.class);
     super.onCreate(savedInstanceState);
     // Keep the screen on and undimmed while the game is in front.
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
