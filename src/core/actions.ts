@@ -84,6 +84,8 @@ export type Outcome =
       ladder?: boolean;
       /** A library page was found (note 144): the scene shows it. */
       page?: string;
+      /** A bush was shaken: where it stands and how many berries came down (note 152). */
+      shaken?: { x: number; y: number; count: number };
     };
 
 const fail = (reason: string): Outcome => ({ ok: false, reason });
@@ -320,7 +322,9 @@ export function shakeBush(
   g.berries.empty(mapId, bush.x, bush.y);
   g.inventory.add(item, count);
   noteGathered(g, item, count);
-  return award(g, "foraging", BERRY_XP * count, item);
+  const given = award(g, "foraging", BERRY_XP * count, item);
+  const shaken = { x: bush.x, y: bush.y, count };
+  return given.ok ? { ...given, shaken } : given;
 }
 
 /** Chance a forage pickup also turns up a flower seed packet (note 91, placeholder). */

@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { shakeBush } from "../src/core/actions";
+import { LEVEL_XP } from "../src/core/skills";
 import {
   BERRY_FILL_CHANCE,
   bearers,
   berryBushAt,
+  BERRY_XP,
   berryCount,
   berryMaps,
   berryOn,
@@ -108,6 +110,25 @@ describe("berry bushes (note 152)", () => {
 
   it("brings down more with a higher foraging level", () => {
     expect([0, 3, 4, 7, 8, 10].map(berryCount)).toEqual([1, 1, 2, 2, 3, 3]);
+  });
+
+  it.each([
+    [0, 1],
+    [4, 2],
+    [8, 3],
+    [10, 3],
+  ])("a shake at foraging level %i gives %i", (level, count) => {
+    const g = full();
+    if (level) g.skills.gain("foraging", LEVEL_XP[level - 1]!);
+    expect(g.skills.level("foraging")).toBe(level);
+    const xp = g.skills.xpOf("foraging");
+    const b = bearers("hearthwell")[0]!;
+    expect(shakeBush(g, "hearthwell", b.x, b.y)).toMatchObject({
+      ok: true,
+      shaken: { x: b.x, y: b.y, count },
+    });
+    expect(g.inventory.count("salmonberry")).toBe(count);
+    expect(g.skills.xpOf("foraging")).toBe(xp + count * BERRY_XP);
   });
 
   it("keeps the berries on the bush when the pack is full", () => {

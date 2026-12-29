@@ -105,7 +105,7 @@ import {
   wheelSlot,
   toolbarSize,
 } from "../core/toolbar";
-import { pendingChoice } from "../core/professions";
+import { forageFloor, pendingChoice } from "../core/professions";
 import { keyLabel } from "../core/bindings";
 import { tapPick, tapUse } from "../core/tapuse";
 import { HALL_ART_MAP } from "../core/hall-art";
@@ -243,7 +243,8 @@ import {
   WAKE_MS,
   type BerryPicture,
 } from "./art-scenery";
-import { berryBushAt } from "../core/berrybushes";
+import { withQuality } from "../core/quality";
+import { berryCount, berryBushAt } from "../core/berrybushes";
 import { sceneryAt, sceneryGlows, type SceneryMark } from "../core/scenerymark";
 import { houseGlows } from "../core/villagelights";
 import { HEDGE_NIGHT, isHedgeMap } from "../core/hedgemaze";
@@ -1159,7 +1160,7 @@ export class FarmScene extends Phaser.Scene {
         const bush = o.getData(BERRY_DATA) as BerryPicture | undefined;
         if (!bush || !(o instanceof Phaser.GameObjects.Image)) continue;
         this.touch.register(`b:${tileKey(bush.x, bush.y)}`, o, "bush");
-        this.berryArt.push({ bush, full: false });
+        this.berryArt.push({ bush, image: o, full: false });
       }
     this.checkBerries(true);
     for (const drawn of painted)
@@ -1946,6 +1947,7 @@ export class FarmScene extends Phaser.Scene {
       if (!this.blow) this.drops.update(delta);
       updateCombat(this, dt);
     } else guestCombatView(this);
+    this.drops.updateBerries(delta);
 
     nextWork(this);
     if (this.outdoorWorld) {
@@ -2525,8 +2527,11 @@ export class FarmScene extends Phaser.Scene {
       else counts.set(s.id, (counts.get(s.id) ?? 0) + s.count);
     }
     if (this.packSeen.state === this.state)
-      for (const [id, n] of gains(this.packSeen.counts, counts))
-        this.news.gain(id, itemById(id)?.name ?? id, n);
+      for (const [id, n] of gains(this.packSeen.counts, counts)) {
+        // Shaken berries are told when they arrive (note 152).
+        const now = n - this.drops.holdNews(id, n);
+        if (now) this.news.gain(id, itemById(id)?.name ?? id, now);
+      }
     // In good time, not in the middle of the first harvest (note 148, player n8).
     if (this.packSeen.state === this.state && free < 2 && this.packFree >= 2) {
       this.message = `${free ? "One place is left in" : "That was the last place in"} your backpack. The shipping bin by your house sells what you do not need.`;
@@ -3804,6 +3809,7 @@ export class FarmScene extends Phaser.Scene {
   travel(map: string, entry: string, at?: { x: number; y: number }): void {
     if (this.leaving) return;
     this.leaving = true;
+    this.drops.landBerries();
     // Doors and the Mines dismount: the horse waits outside (note 59).
     if (
       this.state.animals.mounted &&
@@ -4165,6 +4171,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   open(kind: string, data?: object): void {
+    this.drops.landBerries();
     // A guest sees read-only screens only; the rest would edit a local copy (note 53).
     if (isGuest() && !guestMayOpen(kind)) {
       this.message = "Only the host can do that for now.";
@@ -4964,16 +4971,18 @@ export class FarmScene extends Phaser.Scene {
         return;
       }
       // A full berry bush is shaken by the host for them (note 152), whoever gets there first.
-      if (
-        !kind &&
-        this.net instanceof GuestSession &&
-        berryBushAt(this.state, this.mapId, at.x, at.y)
-      ) {
-        this.net.sendIntent({
-          kind: "bush-shake",
-          map: this.mapId,
-          x: at.x,
-          y: at.y,
+      const bush = kind
+        ? undefined
+        : berryBushAt(this.state, this.mapId, at.x, at.y);
+      if (bush && this.net instanceof GuestSession) {
+        const map = this.mapId;
+        const skills = this.state.skills;
+        const id = withQuality(bush.berry, forageFloor(skills, "normal"));
+        const count = berryCount(skills.level("foraging"));
+        this.net.ask({ kind: "bush-shake", map, x: at.x, y: at.y }, (why) => {
+          if (why) this.message = `The host said no: ${why}.`;
+          else if (map === this.mapId) this.dropBerries(bush, id, count);
+          this.render();
         });
         return;
       }
@@ -5438,11 +5447,14 @@ export class FarmScene extends Phaser.Scene {
 
   /** Show what an action did, then settle the day, a level choice and the screen. */
   private report(result: Outcome, silent = false): void {
+    const shaken = result.ok ? result.shaken : undefined;
+    if (shaken && result.ok && result.item)
+      this.dropBerries(shaken, result.item, shaken.count);
     if (!silent)
       audio.sfx(
-        // goods on their way out of a tree or rock sound when they reach the farmer
+        // goods on their way out of a tree, rock or bush sound when they reach the farmer
         result.ok
-          ? result.item && !this.drops.pending()
+          ? result.item && !shaken && !this.drops.pending()
             ? "item.pickup"
             : "world.place"
           : "ui.error",
@@ -5774,6 +5786,7 @@ export class FarmScene extends Phaser.Scene {
       this.getInBed(this.net);
       return false;
     }
+    this.drops.landBerries();
     detonateAll(this, true);
     if (this.net instanceof HostSession) {
       this.getInBed(this.net);
@@ -6507,7 +6520,26 @@ export class FarmScene extends Phaser.Scene {
       if (!full && !fresh) this.touch.poke(key, this.time.now);
     }
   }
-  private berryArt: { bush: BerryPicture; full: boolean }[] = [];
+  private berryArt: {
+    bush: BerryPicture;
+    image: Phaser.GameObjects.Image;
+    full: boolean;
+  }[] = [];
+
+  /** The berries shaken off the bush at `at` tumble down and fly to the farmer (note 152). */
+  private dropBerries(
+    at: { x: number; y: number },
+    id: string,
+    count: number,
+  ): void {
+    const drawn = this.berryArt.find(
+      (b) => b.bush.x === at.x && b.bush.y === at.y,
+    );
+    if (!drawn) return;
+    this.drops.shaken(drawn.image, id, count, (held) => {
+      if (held) this.news.gain(id, itemById(id)?.name ?? id, held);
+    });
+  }
 
   /** With other players, a light one of them places, lifts, lights or puts out changes here too (note 129). */
   private checkLights(): void {
