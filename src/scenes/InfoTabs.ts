@@ -57,7 +57,7 @@ const DIGITS = [
 // Inside the panel's 40 unit border (x 40 to 920, bottom at 500).
 const LIST_TOP = 92;
 const LIST_H = 404;
-const ROW_H = 56;
+const ROW_H = 64;
 const LIST_X = 44;
 const LIST_W = 872;
 const BAR_X = 910;
@@ -353,9 +353,9 @@ export class SocialScene extends Phaser.Scene {
       .setTint(tintForSlot(r.slot));
     fig.setScale(Math.min(1, 44 / fig.height));
     add(fig);
-    add(this.add.text(LIST_X + 64, y + 6, r.name, TEXT.body));
+    add(this.add.text(LIST_X + 72, y + 8, r.name, TEXT.body));
     add(
-      this.add.text(LIST_X + 64, y + 30, r.tag ?? "Player", {
+      this.add.text(LIST_X + 72, y + 31, r.tag ?? "Player", {
         ...TEXT.body,
         color: INK.gold,
       }),
@@ -369,16 +369,16 @@ export class SocialScene extends Phaser.Scene {
   ): void {
     const well = add(inset(this, LIST_X, y + 2, LIST_W - 10, ROW_H - 6));
     if (!r.met) well.setAlpha(0.6);
-    for (const o of addPortrait(this, r.id, LIST_X + 6, y + 6, 40, r.met))
+    for (const o of addPortrait(this, r.id, LIST_X + 4, y + 3, 56, r.met))
       add(o);
     add(
-      this.add.text(LIST_X + 56, y + 6, r.name, r.met ? TEXT.body : TEXT.small),
+      this.add.text(LIST_X + 72, y + 8, r.name, r.met ? TEXT.body : TEXT.small),
     );
     if (!r.met) return;
     add(
       this.add.text(
-        LIST_X + 56,
-        y + 30,
+        LIST_X + 72,
+        y + 31,
         relationWord(r.relationship, r.hearts),
         {
           ...TEXT.body,
@@ -386,14 +386,14 @@ export class SocialScene extends Phaser.Scene {
         },
       ),
     );
-    this.drawHearts(r.hearts, r.maxHearts, 270, y + 12, add, 3, r.part);
+    this.drawHearts(r.hearts, r.maxHearts, 270, y + 16, add, 3, r.part);
     // Two gift boxes (none for a spouse) and one talk box.
     if (!r.spouse)
       for (let n = 0; n < r.weekGiftLimit; n++)
-        this.box(560 + n * 28, y + 8, n < r.weekGifts, add);
-    add(this.add.text(560, y + 28, r.spouse ? "" : "gifts", TEXT.small));
-    this.box(700, y + 8, r.talkedToday, add);
-    add(this.add.text(700, y + 28, "talk", TEXT.small));
+        this.box(560 + n * 28, y + 11, n < r.weekGifts, add);
+    add(this.add.text(560, y + 32, r.spouse ? "" : "gifts", TEXT.small));
+    this.box(700, y + 11, r.talkedToday, add);
+    add(this.add.text(700, y + 32, "talk", TEXT.small));
   }
 
   private openDetail(g: GameState, r: SocialRow): void {

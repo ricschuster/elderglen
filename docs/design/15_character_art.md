@@ -27,6 +27,9 @@ character does not scale.
    - **Size in conversation: Medium** (owner, 2026-12-29, from four mock-ups in the game). The whole portrait at 2x
      stands in a well of 160, and the box grows to 256 high when someone with a portrait speaks. Lines without a speaker
      keep the small box (184 high). Heart scenes aim their camera lower, so people stand clear of the taller box.
+   - **Social list** (owner, 2026-12-29, "portraits in 'social' need adjustment"): each row shows 48 of the 64 pixels at
+     1x, hair to collar, in a well of 56 with a thin frame. Rows are 64 high, six to a page. The guide's small wells have
+     the thin frame too.
    - **Claude's version first** (owner, 2026-12-29): Claude draws every portrait first, 64 by 64, and the owner's pencil
      drawings replace them one by one as they come. Both work from a written sheet for each person in
      `docs/portrait-sheets/`, which never shows Claude's drawings, so that they do not steer the owner's.

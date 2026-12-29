@@ -45,9 +45,9 @@ export function addPortrait(
   // Textures are global, but the farm scene may not have painted them yet.
   if (!scene.textures.exists(key)) paintVillagers(scene);
   scene.textures.get(key).setFilter(Phaser.Textures.FilterMode.NEAREST);
-  // The well's frame is drawn at 2 units per art pixel in small boxes (list rows) and 4 in big ones,
-  // and the crop fits the inside, so the frame never covers the face.
-  const unit = boxPx >= 80 ? 4 : 2;
+  // The well's frame is drawn at 1 unit per art pixel in small boxes (list rows), to leave room for the head,
+  // and 4 in big ones. The crop fits the inside, so the frame never covers the face.
+  const unit = boxPx >= 80 ? 4 : 1;
   const { well: bg, inner } = portraitWell(scene, x, y, boxPx, unit);
   const edge = (boxPx - inner) / 2;
   const { crop } = portraitPicture(id, inner, drawn, () => skullTop(scene, id));

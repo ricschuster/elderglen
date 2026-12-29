@@ -56,7 +56,8 @@ describe("drawn portraits", () => {
     { inner: 88, size: 44, scale: 2 },
     { inner: 80, size: 40, scale: 2 },
     { inner: 48, size: 48, scale: 1 },
-    { inner: 24, size: 24, scale: 1 },
+    { inner: 56, size: 56, scale: 1 },
+    { inner: 32, size: 32, scale: 1 },
   ];
   it("fills every well at a whole-number scale, inside the picture", () => {
     for (const id of [...Object.keys(data.face), "nobody"])
