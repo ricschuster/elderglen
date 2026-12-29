@@ -382,6 +382,11 @@ export class Furniture {
     this.reindex();
   }
 
+  /** Every standing piece with this id. */
+  all(id: string): PlacedFurniture[] {
+    return this.list.filter((p) => p.id === id);
+  }
+
   /** Every piece standing on a map other than `map`, with its tile. */
   elsewhere(map: string): PlacedFurniture[] {
     return this.list.filter((p) => p.map !== map);

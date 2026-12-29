@@ -778,7 +778,7 @@ export function drawGround(farm: FarmScene): void {
         houseWindowAt(farm.mapId, farm.state.houseTier, p.x, p.y)?.dx ?? 0;
       const image = farm.add
         .image(
-          dx + (pic ? p.x * ts + pic.width / 2 : (p.x + 0.5) * ts),
+          dx + p.x * ts + (pic ? pic.width : footprintSize(def, 0)[0] * ts) / 2,
           (p.y + 1) * ts,
           frame?.key ?? ensureFurnitureBox(farm, def, 0),
         )

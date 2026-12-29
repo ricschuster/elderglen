@@ -54,3 +54,7 @@ Every picture is `<id>-0`, with more turns and a `-lit` picture where the table 
   and 63 for the two lamps).
 
 ## Built
+
+- **Sizes and uses in the rules** (2026-12-29): the 13 festival pieces and the two keepsake lamps have their sizes,
+  turns, kinds and glows; the wreath, garland and lantern string hang on the back wall. An older save's resized piece
+  that no longer fits goes to the stash. No new pictures yet.

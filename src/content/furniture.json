@@ -96,28 +96,36 @@
     "name": "Carved gourd lamp",
     "price": 200,
     "color": "#e8802a",
-    "festival": true
+    "festival": true,
+    "kind": "lamp",
+    "light": 3
   },
   {
     "id": "harvest-bench",
     "name": "Harvest bench",
     "price": 260,
     "color": "#9a6a3a",
-    "festival": true
+    "festival": true,
+    "kind": "seat",
+    "size": [2, 1],
+    "turns": 4
   },
   {
     "id": "hay-bale-seat",
     "name": "Hay bale seat",
     "price": 140,
     "color": "#d8b858",
-    "festival": true
+    "festival": true,
+    "kind": "seat"
   },
   {
     "id": "snow-lamp",
     "name": "Snow lamp",
     "price": 220,
     "color": "#bfe0f0",
-    "festival": true
+    "festival": true,
+    "kind": "lamp",
+    "light": 4
   },
   {
     "id": "warm-rug",
@@ -125,28 +133,37 @@
     "price": 180,
     "color": "#b04a3a",
     "festival": true,
-    "rug": true
+    "rug": true,
+    "kind": "rug",
+    "size": [3, 2],
+    "turns": 2
   },
   {
     "id": "winter-wreath",
     "name": "Winter wreath",
     "price": 120,
     "color": "#2f6f3f",
-    "festival": true
+    "festival": true,
+    "kind": "deco",
+    "wall": true
   },
   {
     "id": "fireside-chair",
     "name": "Fireside chair",
     "price": 420,
     "color": "#7a3a2a",
-    "festival": true
+    "festival": true,
+    "kind": "chair",
+    "turns": 4
   },
   {
     "id": "frost-shelf",
     "name": "Frost shelf",
     "price": 380,
     "color": "#9ab0c0",
-    "festival": true
+    "festival": true,
+    "kind": "shelf",
+    "size": [2, 1]
   },
   {
     "id": "pine-wardrobe",
@@ -273,7 +290,8 @@
     "price": 0,
     "color": "#e0a830",
     "keepsake": true,
-    "kind": "keepsake"
+    "kind": "keepsake",
+    "light": 3
   },
   {
     "id": "oriel-keepsake",
@@ -298,7 +316,8 @@
     "price": 0,
     "color": "#5fa87a",
     "keepsake": true,
-    "kind": "keepsake"
+    "kind": "keepsake",
+    "light": 3
   },
   {
     "id": "spinning-top",
@@ -610,35 +629,50 @@
     "name": "Lantern string",
     "price": 500,
     "color": "#f0c050",
-    "festival": true
+    "festival": true,
+    "kind": "lamp",
+    "wall": true,
+    "size": [2, 1],
+    "light": 3
   },
   {
     "id": "frost-glass-candle",
     "name": "Frost-glass candle",
     "price": 600,
     "color": "#c8e4f0",
-    "festival": true
+    "festival": true,
+    "kind": "lamp",
+    "light": 3
   },
   {
     "id": "pine-garland",
     "name": "Pine garland",
     "price": 700,
     "color": "#2a6a3a",
-    "festival": true
+    "festival": true,
+    "kind": "deco",
+    "wall": true,
+    "size": [2, 1]
   },
   {
     "id": "sleigh-bench",
     "name": "Sleigh bench",
     "price": 1000,
     "color": "#8a3a2a",
-    "festival": true
+    "festival": true,
+    "kind": "seat",
+    "size": [2, 1],
+    "turns": 4
   },
   {
     "id": "market-fireplace",
     "name": "Market fireplace",
     "price": 15000,
     "color": "#c8602a",
-    "festival": true
+    "festival": true,
+    "kind": "hearth",
+    "size": [2, 1],
+    "light": 4
   },
   {
     "id": "rush-chair",
