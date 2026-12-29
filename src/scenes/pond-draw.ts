@@ -18,7 +18,7 @@ import { propShadow } from "./shadows";
 const PX = 5 * 16;
 /** The body pictures' rows over the pond's top tile row. */
 const RISE = 20;
-const FLAT = { water: 0.1, fish: 0.2, rim: 0.3 } as const;
+const FLAT = { water: 0.1, deep: 0.15, fish: 0.2, rim: 0.3 } as const;
 /** Each standing part: its top left in pond pixels, and its foot row. */
 const REEDS = { x: 0, y: -24, foot: 22 };
 const SIGN = { x: 58, y: -18, foot: 11 };
@@ -26,9 +26,12 @@ const BUCKET = { x: 0, y: 58, foot: 77 };
 const BUBBLE = { x: 0, y: 31, foot: 77.2 };
 const WISH = { x: 33, y: 22, foot: 45 };
 /** The item pictures: on the sign's board, and in the bubble; the count's right end and top. */
-const SIGN_ICON = { x: 61, y: -12, foot: 11.2 };
+const SIGN_ICON = { x: 61, y: -11, foot: 11.2 };
 const SIGN_COUNT = { x: 79, y: 0, foot: 11.4 };
 const BUBBLE_ICON = { x: 3, y: 34, foot: 77.4 };
+
+/** The pit's heap of stones: the middle of its foot, its foot row and its width. */
+const HEAP_SHADOW = [66, 77, 25] as const;
 
 const SHADOWS = shadowData.shadows as Record<string, string[]>;
 
@@ -78,7 +81,9 @@ export function drawPonds(farm: FarmScene): void {
       add(0, -RISE, key, DEPTH.decal + over);
     const stand = (at: { x: number; y: number; foot: number }, key: string) =>
       add(at.x, at.y, key, sortDepth(top + at.foot));
-    const shadow = propShadow(farm, left + PX / 2, top + PX - 1, PX);
+    // A hole casts no shadow; while it is dug only the heap of stones at its near right does.
+    const [cx, foot, wide] = look.building ? HEAP_SHADOW : [PX / 2, PX - 1, PX];
+    const shadow = propShadow(farm, left + cx, top + foot, wide);
     shadow.setDepth(DEPTH.decal);
     farm.uiCamera.ignore(shadow);
     farm.sprites.push(shadow);
@@ -94,7 +99,12 @@ export function drawPonds(farm: FarmScene): void {
     const tones = SHADOWS[water]!.map((c) => parseInt(c.slice(1), 16));
     for (let i = 0; i < look.fish; i++) {
       const f = pondFishAt(i, left, top, farm.tickMs);
-      const image = add(f.x, f.y, fishKey(f), DEPTH.decal + FLAT.fish)
+      const image = add(
+        f.x,
+        f.y,
+        fishKey(f),
+        DEPTH.decal + (f.deep ? FLAT.deep : FLAT.fish),
+      )
         .setOrigin(0.5, 0.5)
         .setTint(tones[f.deep ? 1 : 0]!);
       pose(image, view, f);

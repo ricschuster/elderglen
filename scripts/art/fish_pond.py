@@ -109,12 +109,17 @@ RIPPLES = [(34, 25, "4554"), (37, 26, "44"), (55, 24, "455"), (22, 31, "44"), (4
            (62, 30, "45"), (39, 33, "4"), (62, 59, "44")]
 
 
+# Three waters are flat in their middle tone: a few ripples a little darker, (x, y, length).
+DIM = {"amber": ("timber", 2), "ember": ("siding", 3), "moonlight": ("shoal", 2)}
+DIM_RIPPLES = [(30, 37, 4), (50, 45, 5), (51, 46, 2), (22, 50, 3), (37, 55, 4), (58, 34, 3), (43, 31, 3), (54, 60, 4), (27, 62, 3), (36, 42, 2)]
+# The Deepglow's lights, down in the water.
+GLOWS = [(24, 34), (37, 45), (50, 29), (58, 50), (44, 60), (29, 57)]
 # Where the light line on the near and the right edge breaks.
 NEAR_GAPS = {23, 24, 31, 40, 41, 42, 53, 60, 61}
 RIGHT_GAPS = {34, 41, 42, 43, 52, 58, 59}
 
 
-def water(mask, tones=None):
+def water(mask, tones=None, name=""):
     """`tones`: eight (ramp, step) in place of the steps of the river's own ramp."""
     c = Pic()
     pts = {(x, y) for y in range(H - TOP) for x in range(W) if mask(x, y)}
@@ -139,14 +144,18 @@ def water(mask, tones=None):
         if all((x + k, y) in pts for k in range(-2, len(steps) + 2)):
             c.marks([(x, y, "water", steps)])
     # The light line along the near stones, where the water shows.
-    c.marks([(17, 66, "water", "55"), (21, 66, "water", "555"), (27, 66, "water", "5555"), (33, 66, "water", "55"),
-             (39, 66, "water", "555"), (47, 66, "water", "55555"), (54, 66, "water", "5"), (57, 66, "water", "555"),
-             (64, 66, "water", "44")])
+    c.marks([(17, 66, "water", "555555"), (29, 65, "water", "44"), (36, 66, "water", "555"), (43, 66, "water", "5555555"),
+             (56, 65, "water", "444"), (63, 66, "water", "44")])
     if tones:
         lut = np.arange(256, dtype=c.a.dtype)
         for step, (ramp, to) in enumerate(tones):
             lut[px.INDEX_OF[("water", step)]] = px.INDEX_OF[(ramp, to)]
         c.a = lut[c.a]
+    if name in DIM:
+        c.marks([(x, y, DIM[name][0], str(DIM[name][1]) * n) for x, y, n in DIM_RIPPLES])
+    if name == "glow":
+        for x, y in GLOWS:
+            c.marks([(x, y - 1, "crop", "22"), (x - 1, y, "crop", "2432"), (x, y + 1, "crop", "22")])
     return c
 
 
@@ -164,12 +173,12 @@ FIELD = [
     (60, 2, 66, 6, 2, (2, 3, 2, 2)), (62, 8, 67, 11, 2, (2, 2, 2, 2)), (68, 3, 76, 13, 3, (3, 5, 4, 3)),
     # left side
     (1, 14, 9, 21, 2, (4, 3, 3, 3)), (1, 23, 5, 29, 3, (2, 2, 2, 2)), (7, 23, 11, 28, 2, (2, 2, 2, 2)),
-    (0, 31, 10, 41, 3, (4, 4, 5, 4)), (1, 43, 6, 48, 2, (3, 2, 2, 2)), (8, 43, 11, 49, 3, (2, 2, 2, 2)),
-    (1, 50, 10, 57, 3, (3, 3, 4, 3)), (0, 59, 9, 66, 2, (3, 3, 3, 3)),
+    (1, 31, 10, 41, 3, (4, 4, 5, 4)), (1, 43, 6, 48, 2, (3, 2, 2, 2)), (8, 43, 11, 49, 3, (2, 2, 2, 2)),
+    (1, 50, 10, 57, 3, (3, 3, 4, 3)), (1, 59, 9, 66, 2, (3, 3, 3, 3)),
     # right side
     (70, 15, 78, 23, 2, (3, 4, 3, 4)), (69, 25, 78, 32, 3, (3, 3, 3, 3)), (69, 34, 72, 40, 2, (2, 2, 2, 2)),
-    (74, 34, 79, 41, 3, (2, 3, 2, 2)), (69, 43, 79, 53, 2, (5, 4, 4, 4)), (70, 55, 74, 60, 3, (2, 2, 2, 2)),
-    (76, 55, 79, 61, 2, (2, 2, 2, 2)), (70, 62, 78, 67, 3, (3, 3, 3, 3)),
+    (74, 34, 78, 41, 3, (2, 3, 2, 2)), (69, 43, 78, 53, 2, (5, 4, 4, 4)), (70, 55, 74, 60, 3, (2, 2, 2, 2)),
+    (76, 55, 78, 61, 2, (2, 2, 2, 2)), (70, 62, 78, 67, 3, (3, 3, 3, 3)),
     # near side
     (2, 68, 13, 77, 3, (4, 4, 3, 6)), (15, 69, 22, 73, 2, (2, 3, 2, 2)), (15, 75, 24, 78, 3, (2, 2, 2, 2)),
     (24, 68, 35, 73, 3, (3, 3, 2, 2)), (26, 75, 33, 78, 2, (2, 2, 2, 2)), (37, 69, 46, 78, 2, (4, 4, 3, 3)),
@@ -312,7 +321,7 @@ PIT_EDGE_FAR = runs("4x4 5x2 6x1 4x2 7x0 5x1 6x2 4x1 7x0 5x2 5x1 6x3 9x4")
 PIT_EDGE_NEAR = runs("5x3 6x1 4x2 7x1 6x0 5x2 6x1 7x0 5x1 6x2 9x3")
 PIT_EDGE_SIDE = runs("6x3 5x1 7x0 4x2 6x1 5x0 7x1 5x2 6x0 9x3")
 HEAP = [(56, 63, 63, 69, 2, (3, 3, 2, 2)), (72, 62, 78, 68, 3, (3, 3, 2, 2)), (63, 60, 72, 67, 3, (4, 3, 2, 2)),
-        (53, 69, 61, 76, 3, (4, 3, 2, 3)), (62, 68, 71, 77, 2, (3, 4, 3, 3)), (72, 69, 79, 76, 2, (3, 3, 3, 2))]
+        (53, 69, 61, 76, 3, (4, 3, 2, 3)), (62, 68, 71, 77, 2, (3, 4, 3, 3)), (72, 69, 78, 76, 2, (3, 3, 3, 2))]
 STAKES = [(5, 3), (73, 3), (73, 58), (5, 71)]
 
 
@@ -370,14 +379,6 @@ def pit(season):
             c.put(x + 8, y, "soil", 0)
     c.rect(26, 45, 34, 45, "timber", 0)
     c.rect(21, 73, 29, 73, "timber", 0)
-    # The heap of field stones, the same as in the rim.
-    for x0, y0, x1, y1, t, r in HEAP:
-        stone(c, x0, y0, x1, y1, t, r, face=2)
-    c.marks([(65, 62, "stone", "44"), (55, 71, "stone", "44"), (66, 73, "stone", "33")])
-    if season == "winter":
-        for x0, y0, x1, y1, _, r in HEAP:
-            snow_on(c, (x0, y0, x1, y1), r, 3)
-        c.marks([(24, 66, "meadow", "441"), (25, 60, "meadow", "4441"), (27, 53, "meadow", "441"), (28, 48, "meadow", "44"), (22, 71, "meadow", "4441")])
     # The string sags a little between the stakes; on the right it ends behind the heap.
     (ax, ay), (bx, by), (rx, ry), (lx, ly) = STAKES
     for x in range(ax + 3, bx):
@@ -392,6 +393,14 @@ def pit(season):
         c.marks([(x, y + 1, "cream", "342")])
         if season == "winter":
             c.marks([(x, y - 6, "meadow", "444"), (x, y - 5, "meadow", "441")])
+    # The heap of field stones, the same as in the rim, in front of the last stake.
+    for x0, y0, x1, y1, t, r in HEAP:
+        stone(c, x0, y0, x1, y1, t, r, face=2)
+    c.marks([(65, 62, "stone", "44"), (55, 71, "stone", "44"), (66, 73, "stone", "33")])
+    if season == "winter":
+        for x0, y0, x1, y1, _, r in HEAP:
+            snow_on(c, (x0, y0, x1, y1), r, 3)
+        c.marks([(24, 66, "meadow", "441"), (25, 60, "meadow", "4441"), (27, 53, "meadow", "441"), (28, 48, "meadow", "44"), (22, 71, "meadow", "4441")])
     return c
 
 
@@ -399,8 +408,10 @@ def pit(season):
 FISH = {
     "e-0": ["#....###...", "##.#######.", ".##########", "##.#######.", "#....##...."],
     "e-1": ["#...###....", "##########.", ".##########", "#..#######.", "....###...."],
-    "d-0": [".........#", "......###.", "....#####.", "....#####.", "....####..", "#...####..", "##.#......", "###.......", "..##......", "..###....."],
-    "d-1": [".........#", "......###.", "....#####.", "....#####.", "....####..", "....####..", "#..#......", "####......", ".###......", "..##......"],
+    "d-0": [".........##", ".......####", ".....#####.", ".....#####.", ".....####..", "....#####..", ".#.###.....", ".####......",
+            "..##.......", "...##......"],
+    "d-1": [".........##", ".......####", ".....#####.", ".....#####.", ".....####..", "....#####..", "...###.....", "#####......",
+            ".###.......", "..#........"],
     "n-0": ["..#..", ".###.", ".###.", "#####", "#####", ".###.", ".###.", "..#..", "..#..", ".###.", "##.##"],
     "n-1": ["..#..", ".###.", ".###.", "#####", "#####", ".###.", ".###.", "..##.", "..##.", ".####", ".#..#"],
 }
@@ -422,18 +433,19 @@ def sign(winter=False):
     c.box(9, 22, 12, 28, ("bark", 3), ("bark", 1))
     c.rect(10, 22, 10, 28, "bark", 4)
     c.rect(8, 29, 13, 29, "stone", 0)
-    c.box(1, 5, 20, 23, ("limewash", 5), ("bark", 1))
+    c.box(1, 5, 20, 24, ("limewash", 5), ("bark", 1))
     c.rect(2, 6, 19, 6, "bark", 2)
-    c.rect(2, 22, 19, 22, "bark", 3)
-    c.rect(2, 7, 2, 21, "bark", 4)
-    c.rect(19, 7, 19, 21, "bark", 2)
+    c.rect(2, 23, 19, 23, "bark", 3)
+    c.rect(2, 7, 2, 22, "bark", 4)
+    c.rect(19, 7, 19, 22, "bark", 2)
     c.rect(3, 7, 18, 7, "limewash", 4)
     roof = [".........oooo.........", "......oooollmooo......", "...ooollllmmmmmdooo...", "ooollllmmmmmmmmmmddooo",
             "ollmmmmmmmmmmmmmmmmddo", ".oooooooooooooooooooo."]
     stencil(c, 0, 0, roof, {"o": ("bark", 0), "l": ("bark", 5), "m": ("bark", 4), "d": ("bark", 3)})
     if winter:
-        lie = [".........tttt.........", "......tttsssstttt.....", "...tttsssssssssssttt..", ".ttsssssstsssstssssst.", ".sst.st...tst..tst.t.."]
-        stencil(c, 0, 0, lie, {"s": ("meadow", 4), "t": ("meadow", 0)})
+        # One unbroken line along the top, so that the cap stands off the snowy ground; the roof shows under it.
+        lie = [".........oooo.........", "......ooossssooo......", "...ooossssssssssooo...", "ooosst.sstt.sst.tssooo", "...t.......s....t....."]
+        stencil(c, 0, 0, lie, {"o": ("water", 5), "s": ("meadow", 4), "t": ("meadow", 0)})
     return c
 
 
@@ -500,10 +512,14 @@ def waters():
         return {name: [tuple(t) for t in tones] for name, tones in json.load(f).items()}
 
 
+# The river's water in winter is a step lighter than the palette's, so that the fish are seen in it.
+WINTER_RIVER = [("water", k) for k in (0, 2, 3, 4, 5, 6, 6, 7)]
+
+
 def parts():
-    out = {"water-river": water(mask_a)}
+    out = {"water-river": water(mask_a), "water-river-winter": water(mask_a, WINTER_RIVER)}
     for name, tones in waters().items():
-        out[f"water-{name}"] = water(mask_a, tones)
+        out[f"water-{name}"] = water(mask_a, tones, name)
     for s in SEASONS:
         out[f"rim-{s}"], out[f"pit-{s}"], out[f"reeds-{s}"] = rim_a(s), pit(s), reeds(s)
     for n in FISH:
@@ -534,9 +550,9 @@ def pond(p, season, tint="river", n=10, full=True):
     tail = "-winter" if season == "winter" else ""
     im = Image.new("RGBA", (80, 104))
     own = pal if tint == "river" else home
-    im.alpha_composite(rgba(p[f"water-{tint}"], own), (0, 4))
+    im.alpha_composite(rgba(p[f"water-{tint}" + (tail if tint == "river" else "")], own), (0, 4))
     tones = [("water", k) for k in range(8)] if tint == "river" else waters()[tint]
-    for x, y, name, fx, fy, deep in SWIM[:n]:
+    for x, y, name, fx, fy, deep in sorted(SWIM[:n], key=lambda f: -f[5]):
         f = p[f"fish-{name}"]
         c = Pic(f.w, f.h, 0)
         c.a[f.a > 0] = px.INDEX_OF[tones[2 if deep else 1]]

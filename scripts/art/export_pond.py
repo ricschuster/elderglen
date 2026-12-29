@@ -32,7 +32,7 @@ def main():
 
     # A coloured water keeps its colour all year, as the sea does; the river's water turns with the season.
     body = [(f"fish-pond-{p}-{s}", read(f"{p}-{s}")) for p in ("rim", "pit") for s in palettes]
-    body += [(f"fish-pond-water-river-{s}", read("water-river")) for s in palettes]
+    body += [(f"fish-pond-water-river-{s}", read("water-river" + ("-winter" if s == "winter" else ""))) for s in palettes]
     body += [(f"fish-pond-water-{w}", read(f"water-{w}")) for w in waters]
     sheet("pond-body", body, pal_of, "placed")
 

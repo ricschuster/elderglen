@@ -635,7 +635,7 @@ function pondWords(pond: PlacedItem, held: string | undefined): string {
   const step = pondStep(pond, held);
   if (step === "quest") return `Give ${lower(held!)} to the pond`;
   if (step === "fish") return `Put ${lower(held!)} in the pond`;
-  return step === "product" ? "Empty the pond" : "Look at the pond";
+  return step === "product" ? "Take the goods" : "Look at the pond";
 }
 
 function actionTarget(

@@ -72,11 +72,11 @@
   "glow": [
     ["water", 0],
     ["water", 0],
-    ["water", 1],
-    ["water", 2],
+    ["crop", 0],
+    ["crop", 1],
+    ["crop", 2],
     ["crop", 3],
     ["crop", 4],
-    ["crop", 5],
     ["crop", 5]
   ]
 }

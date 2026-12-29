@@ -673,8 +673,9 @@ export function emptyPond(g: GameState, x: number, y: number): Outcome {
 
 /**
  * How each fish drifts, in sixteenths of a tile from the pond's top left (5 by 5 tiles, so 0 to
- * 80): the middle of its round, and the seconds one swing across and one swing down take. The first
- * fish spread over the water; `deep` ones lie lower and show fainter.
+ * 80): the middle of its round, and where in its swing across and down it starts, 0 to 1. `deep`
+ * ones lie lower and show fainter. Fish of one depth share their pace (`PACE`), and the numbers are
+ * chosen so that two of them never cross: shadows of one tone would melt into a blob.
  */
 const DRIFT: readonly {
   x: number;
@@ -683,17 +684,22 @@ const DRIFT: readonly {
   down: number;
   deep?: true;
 }[] = [
-  { x: 40, y: 40, across: 19, down: 27 },
-  { x: 26, y: 26, across: 23, down: 17 },
-  { x: 54, y: 54, across: 21, down: 29, deep: true },
-  { x: 54, y: 26, across: 25, down: 19 },
-  { x: 26, y: 54, across: 18, down: 25 },
-  { x: 40, y: 25, across: 27, down: 21, deep: true },
-  { x: 55, y: 40, across: 22, down: 16 },
-  { x: 25, y: 40, across: 26, down: 23, deep: true },
-  { x: 40, y: 55, across: 20, down: 31, deep: true },
-  { x: 47, y: 33, across: 29, down: 18 },
+  { x: 55, y: 40, across: 0.36, down: 0.13 },
+  { x: 25, y: 24, across: 0.47, down: 0.84 },
+  { x: 25, y: 56, across: 0.21, down: 0.69, deep: true },
+  { x: 55, y: 56, across: 0.81, down: 0.12 },
+  { x: 28, y: 56, across: 0.6, down: 0.82 },
+  { x: 55, y: 24, across: 0.96, down: 0.97, deep: true },
+  { x: 52, y: 24, across: 0.59, down: 0.13 },
+  { x: 55, y: 56, across: 0.21, down: 0.97, deep: true },
+  { x: 25, y: 24, across: 0.95, down: 0.72, deep: true },
+  { x: 25, y: 40, across: 0.35, down: 0.83 },
 ];
+/** The seconds one swing across and one swing down take, near the top and deep down. */
+const PACE = {
+  near: { across: 23, down: 29 },
+  deep: { across: 27, down: 35 },
+} as const;
 /** How far a fish swings to each side of the middle of its round. */
 const SWING = { x: 8, y: 6 };
 /** One beat of the tail, in ms. */
@@ -723,11 +729,12 @@ export function pondFishAt(
   timeMs: number,
 ): PondFish {
   const d = DRIFT[i % DRIFT.length]!;
-  const t = timeMs / 1000 + (tileHash(px, py) % 600) + i * 7.3;
-  const a = (2 * Math.PI * t) / d.across;
-  const b = (2 * Math.PI * t) / d.down;
-  const vx = (Math.cos(a) * SWING.x) / d.across;
-  const vy = (Math.cos(b) * SWING.y) / d.down;
+  const pace = d.deep ? PACE.deep : PACE.near;
+  const t = timeMs / 1000 + (tileHash(px, py) % 600);
+  const a = 2 * Math.PI * (t / pace.across + d.across);
+  const b = 2 * Math.PI * (t / pace.down + d.down);
+  const vx = (Math.cos(a) * SWING.x) / pace.across;
+  const vy = (Math.cos(b) * SWING.y) / pace.down;
   // An eighth of the compass: a side counts when it is more than tan(22.5) of the other.
   const side = (v: number, other: number): -1 | 0 | 1 =>
     Math.abs(v) <= Math.abs(other) * 0.414 ? 0 : v < 0 ? -1 : 1;
@@ -737,7 +744,8 @@ export function pondFishAt(
     y: Math.round(d.y + Math.sin(b) * SWING.y),
     dx,
     dy: dx === 0 && vy === 0 ? 1 : side(vy, vx),
-    tail: Math.floor(t / (TAIL_MS / 1000)) % 2 === 0 ? 0 : 1,
+    // Each beats its tail at its own moment.
+    tail: Math.floor((t * 1000) / TAIL_MS + i * 0.37) % 2 === 0 ? 0 : 1,
     deep: d.deep === true,
   };
 }

@@ -11,8 +11,8 @@
   "sizes": {
     "fish-pond-fish-e-0": [11, 5],
     "fish-pond-fish-e-1": [11, 5],
-    "fish-pond-fish-d-0": [10, 10],
-    "fish-pond-fish-d-1": [10, 10],
+    "fish-pond-fish-d-0": [11, 10],
+    "fish-pond-fish-d-1": [11, 10],
     "fish-pond-fish-n-0": [5, 11],
     "fish-pond-fish-n-1": [5, 11]
   },
@@ -28,6 +28,6 @@
     "dusk": ["#191334", "#44355d"],
     "moonlight": ["#24364c", "#4d6670"],
     "marsh": ["#1a4c44", "#296b55"],
-    "glow": ["#101929", "#1b2c3d"]
+    "glow": ["#101929", "#0e2e2e"]
   }
 }

@@ -326,7 +326,7 @@ corner. The sign stays far right and the bucket near left.
 
 A legend or a strange fish colours the water, all year; the table is `waters` in `src/content/pond.json`, and the palette
 steps of each water are in `art-source/objects/fish-pond/waters.json`. Any other river or lake fish has the water of the
-season. A sea fish has a greener water (`sea`).
+season, in winter a step lighter than the farm's own ponds, so that the fish are seen. A sea fish has a greener water (`sea`).
 
 | Fish | Water | Why |
 | --- | --- | --- |
@@ -336,7 +336,7 @@ season. A sea fish has a greener water (`sea`).
 | Moonlit Mother | `moonlight`, a pale silver | A clear winter night |
 | Great Hearthfin | `ember`, a clay red | Its name, and summer |
 | Marshlight | `marsh`, a light green | The delta marsh |
-| Deepglow | `glow`, dark with green lights | It glows in the deep |
+| Deepglow | `glow`, a dark blue green with small lights in it | It glows in the deep |
 
 ### Built (2026-12-29)
 
@@ -345,7 +345,8 @@ season. A sea fish has a greener water (`sea`).
 - **Seasons:** marigolds in spring only, straw brown reeds in fall, and in winter snow on the rim, sign and bucket, dry
   reeds and a broken edge of ice. The pit has the four seasons too.
 - **Fish:** one shadow a fish, up to ten. The time alone sets where each is (`pondFishAt`), so a redraw moves none and
-  none leaves the water. A pond out of view costs nothing.
+  none leaves the water. Two fish of one depth never cross, and deep ones pass under near ones, so ten stay ten fish. A
+  pond out of view costs nothing.
 - **Sign, bucket, wish:** the sign stands only while the pond has a fish, and shows its icon and the number. The bucket is
   full while goods wait, with the good in the bubble. The wish mark shows while the fish ask for something.
 - **Drawing:** water, fish and rim lie flat; the reeds, sign, bucket and wish mark sort by their own foot

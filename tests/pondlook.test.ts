@@ -129,6 +129,21 @@ describe("what a pond looks like (note 93, art)", () => {
     expect(wrong).toEqual([]);
   });
 
+  it("never lets two fish of one depth cross, so no two shadows melt together", () => {
+    let nearest = Infinity;
+    for (let t = 0; t < 1_000_000; t += 500) {
+      const all = Array.from({ length: POND_FISH_DRAWN }, (_, i) =>
+        pondFishAt(i, 1168, 416, t),
+      );
+      all.forEach((f, i) => {
+        for (const g of all.slice(0, i))
+          if (g.deep === f.deep)
+            nearest = Math.min(nearest, Math.hypot(f.x - g.x, f.y - g.y));
+      });
+    }
+    expect(nearest).toBeGreaterThan(13);
+  });
+
   it("is no light to the farm's drawing, and neither is the lightning rod", () => {
     expect(standsAs(FISH_POND)).toBeUndefined();
     expect(standsAs("lightning-rod")).toBe("rod");

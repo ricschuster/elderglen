@@ -2,10 +2,12 @@
 // waiting, with a wish, a sea pond, every water colour, the four seasons and night, with the farmer in front,
 // behind and beside; the goods taken by hand and the panel opened.
 //   STILL=1 node scripts/playtest/fish-pond.mjs
-// Pictures: art-source/build/review/fish-pond-game-*.png and the sheet fish-pond-game.png (python3 with PIL).
+// Pictures: art-source/build/review/fish-pond-game-*.png, fish-pond-fish-moving.gif and the sheet fish-pond-game.png (python3 with PIL).
 // Exits 1 on a failed check, a missing texture or a page error.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { Bot, launch, sleepMs, waitHooks } from "./lib.mjs";
 
 const REVIEW = "art-source/build/review";
@@ -32,6 +34,7 @@ const { b, p, errs } = await launch({
   context: { viewport: { width: 1280, height: 800 } },
 });
 const shots = [];
+const frames = fs.mkdtempSync(path.join(os.tmpdir(), "fish-pond-"));
 const bot = new Bot(p, errs);
 bot.skipScenes = true;
 /** The game opens letters and offers on the days we jump to: close them all, so that nothing covers the ponds. */
@@ -255,6 +258,10 @@ try {
       };
     });
   check((await full()).full, "the bucket is full");
+  const words = await p.evaluate(
+    () => window.__game.scene.getScene("farm").actionPrompt()?.words,
+  );
+  check(words === "Take the goods", `the prompt: ${words}`);
   await p.keyboard.press("KeyX", { delay: 90 });
   await sleepMs(700);
   let now = await full();
@@ -267,6 +274,41 @@ try {
   now = await full();
   check(now.panel, "the pond's panel opens");
   await p.screenshot({ path: `${REVIEW}/fish-pond-game-panel.png` });
+  await p.keyboard.press("Escape");
+  await sleepMs(500);
+
+  // Six seconds of ten carp, the game stepped by hand at ten frames a second.
+  const clip = await p.evaluate(
+    ([x, y]) => {
+      const f = window.__game.scene.getScene("farm");
+      f.state.placed.get("farm", x, y).state = {
+        building: 0,
+        species: "carp",
+        count: 10,
+        capLevel: 3,
+      };
+      f.pos = { x: (x - 0.5) * 16, y: y * 16 + 100 };
+      f.render();
+      window.__game.loop.sleep();
+      window.__t = performance.now();
+      for (let i = 0; i < 5; i++) window.__game.step((window.__t += 100), 100);
+      const cam = f.cameras.main;
+      return {
+        x: Math.round((x * 16 - 8 - cam.worldView.x) * cam.zoom),
+        y: Math.round((y * 16 - 24 - cam.worldView.y) * cam.zoom),
+        width: 96 * cam.zoom,
+        height: 112 * cam.zoom,
+      };
+    },
+    [XS[1], Y],
+  );
+  for (let i = 0; i < 60; i++) {
+    await p.evaluate(() => window.__game.step((window.__t += 100), 100));
+    await p.screenshot({
+      path: `${frames}/${String(i).padStart(2, "0")}.png`,
+      clip,
+    });
+  }
   check(errs.length === 0, `no page error ${errs.slice(0, 3).join(" | ")}`);
 } finally {
   await b.close();
@@ -276,7 +318,7 @@ try {
 execFileSync("python3", [
   "-c",
   `
-import json, sys
+import glob, json, sys
 from PIL import Image, ImageDraw
 folder, shots = sys.argv[1], json.loads(sys.argv[2])
 crops = []
@@ -291,9 +333,14 @@ for i, (label, im) in enumerate(crops):
     d.text((x + 6, y + 5), label, fill="white", font_size=16)
     out.paste(im, (x, y + 26))
 out.save(f"{folder}/fish-pond-game.png")
+gif = [Image.open(f).convert("RGB").resize((96, 112), Image.NEAREST).resize((288, 336), Image.NEAREST)
+       for f in sorted(glob.glob(sys.argv[3] + "/*.png"))]
+gif[0].save(f"{folder}/fish-pond-fish-moving.gif", save_all=True, append_images=gif[1:], duration=100, loop=0)
 `,
   REVIEW,
   JSON.stringify(shots),
+  frames,
 ]);
+fs.rmSync(frames, { recursive: true });
 console.log(`${REVIEW}/fish-pond-game.png`);
 process.exit(bad ? 1 : 0);
