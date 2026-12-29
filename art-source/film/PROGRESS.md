@@ -25,3 +25,15 @@ that. How to paint: `PAINTING.md`. Story and rules: `docs/design/151_story_film.
 - `cut.py draft` renders at 12 frames a second in about 20 s; `cut.py` is the final cut at 24. Sound plan and credits are in.
 - Fresh viewer test, honest rating, session handoff, pull request with auto-merge.
 - At most three agents at a time. Commit named files only, never `git commit -a`: agents' half done work gets swept in.
+
+## In work when this was written (three painters)
+
+1. The war and house twelve: young soldier made a clear adult, lookout's elbows, Aldreth in her middle forties, coats varied, one more head cell.
+2. After the first review: arrival arm (timed cells), farm year (winter head, hoe, fence overlay `farm-year-fence.png`), hall (old window, farmer's head and arm,
+   sky lines), back door (`back-door-opening.png`, 3 hard cuts of about 0.12 s; wall lamp; plate stack in steps of 2 plates), notches (`notches-newest.png`),
+   first-out (smoke, thumbs, lids). The new strips and timed key lists must then be wired into `sketch.py`.
+3. After the second review: gates (no bare poles, smoother leaves), Highsill's city gate to match the gates shot, crossroads (farmer walks in), supper (Oriel's hands,
+   dish cells), then the boulder in the horse panel and the elves' necks in Evenglade.
+
+Then: wire in, check sheets, commit; review the war and house twelve and every fix; `cut.py` at 24 frames in the background; look through frames of the film file;
+fresh viewer test; honest rating; send the film; handoff and pull request. Whole draft last rendered at 4 min 20 s, without errors.
