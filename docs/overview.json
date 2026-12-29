@@ -79,7 +79,7 @@
         {
           "s": "decided",
           "t": "First playable has two seasons",
-          "ref": "03_milestones.md#First playable scope"
+          "ref": "03b_first_playable_history.md#First playable scope"
         }
       ],
       "deps": ["day-farming"],

@@ -153,7 +153,7 @@
     },
     "134": {
       "t": "WP15: First minigame (festival game)",
-      "state": "open",
+      "state": "closed",
       "labels": ["work-package"]
     },
     "135": {
@@ -278,7 +278,7 @@
     },
     "335": {
       "t": "Art: fruit bats and mushrooms in the farm cave",
-      "state": "open",
+      "state": "closed",
       "labels": ["enhancement"]
     },
     "336": {
@@ -730,12 +730,12 @@
     "950": {
       "t": "Polish: fish pond art, and pond and Secret Woods numbers",
       "state": "open",
-      "labels": ["enhancement"]
+      "labels": ["enhancement", "next-payoff"]
     },
     "951": {
       "t": "Play M3b end to end: a checklist, and a stage jumper to reach each check fast",
       "state": "open",
-      "labels": ["enhancement"]
+      "labels": ["enhancement", "next-payoff"]
     },
     "964": {
       "t": "M4 step 1: split GameState into world and players",
@@ -905,7 +905,7 @@
     "1192": {
       "t": "Android app: Save to file on the Saves page probably does nothing",
       "state": "open",
-      "labels": ["bug"]
+      "labels": ["bug", "next-payoff"]
     },
     "1193": {
       "t": "Two players: clothes, tool swings, drops and time played are not shared",
@@ -915,7 +915,7 @@
     "1194": {
       "t": "Tools show one picture for every grade",
       "state": "open",
-      "labels": ["enhancement"]
+      "labels": ["enhancement", "next-payoff"]
     },
     "1215": {
       "t": "Story film: polish The Twelfth Lamp after the owner's look (note 151)",
