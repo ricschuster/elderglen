@@ -260,6 +260,28 @@ async function patch(w, run, p) {
 }
 
 /**
+ * Let a started walk run to its end on game steps without drawing (simStep in lib.mjs): headless Chromium
+ * draws the big maps so slowly that walking was two thirds of a run. "event" when a heart event opened on
+ * the way, "still" when the walk ended, "late" after two minutes of play.
+ */
+async function walkOut(w) {
+  for (let i = 0; i < 60; i++) {
+    const r = await w.p.evaluate(() => {
+      const g = window.__game;
+      for (let k = 0; k < 60; k++) {
+        if (g.scene.isActive("heart-event")) return "event";
+        if (!window.farmDebug().walking) return "still";
+        window.simStep(g, g.loop.time + 33 * (k + 1), 33);
+      }
+      return null;
+    });
+    if (r) return r;
+    await dismiss(w);
+  }
+  return "late";
+}
+
+/**
  * Walk to a tile or the nearest one within `radius` (a square, as the game's
  * PLACE_RADIUS is) that has a route. True on arrival, "noroute" when no tile in
  * reach has a route at all, false when a walk started but did not arrive.
@@ -275,16 +297,9 @@ async function walkNear(w, x, y, radius = 0) {
     if (here.tile.x === cx && here.tile.y === cy) return true;
     const ok = await w.p.evaluate(([a, b]) => window.farmWalk(a, b), [cx, cy]);
     if (!ok) continue;
-    // Time based: a long walk across Hearthwell is slow with many pages open.
-    const until = Date.now() + 90000;
-    for (let i = 0; Date.now() < until; i++) {
-      await sleepMs(30);
-      if (i % 10 === 9) await dismiss(w);
-      const d = await w.bot.dbg();
-      if (!d.walking) return d.tile.x === cx && d.tile.y === cy;
-      if ((await scenes(w)).includes("heart-event")) return true;
-    }
-    return false;
+    if ((await walkOut(w)) === "event") return true;
+    const d = await w.bot.dbg();
+    return d.tile.x === cx && d.tile.y === cy;
   }
   return "noroute";
 }
@@ -304,11 +319,7 @@ async function actOn(w, x, y) {
       [x + dx, y + dy],
     );
     if (!ok) continue;
-    for (let i = 0; i < 600; i++) {
-      await sleepMs(30);
-      if (i % 10 === 9) await dismiss(w);
-      if (!(await w.bot.dbg()).walking) break;
-    }
+    await walkOut(w);
     await w.bot.face(dir);
     const d = await w.bot.dbg();
     if (d.target.x !== x || d.target.y !== y) continue;
@@ -333,6 +344,17 @@ async function waitFor(w, fn, ms = 6000) {
     await sleepMs(100);
   }
   return false;
+}
+
+/** Read a line of talk to its end, so the farm runs again. False when none opened or it did not close. */
+async function closeTalk(w) {
+  const open = async () => (await scenes(w)).includes("dialogue");
+  if (!(await waitFor(w, open, 2000))) return false;
+  for (let i = 0; i < 12 && (await open()); i++) {
+    await w.p.keyboard.press("Enter");
+    await sleepMs(250);
+  }
+  return !(await open());
 }
 
 async function shot(w, name) {
@@ -455,10 +477,20 @@ async function runFestival(w, run) {
     );
     const gate = exits.find((e) => e.map === built);
     if (!gate) return run.fail(`no exit to ${built} on the square`);
-    const got = await walkNear(w, gate.x, gate.y, 0);
-    if (!got) return run.fail(`cannot walk to the ${built} gate`);
-    await sleepMs(300);
-    await w.bot.key("KeyX", 200);
+    // The gate is a door: the farmer stops on its step, faces it and opens it with Action (note 146 G24).
+    await walkNear(w, gate.x, gate.y, 0);
+    const at = await w.bot.dbg();
+    if (at.map !== built) {
+      const dx = gate.x - at.tile.x;
+      const dy = gate.y - at.tile.y;
+      if (Math.abs(dx) + Math.abs(dy) > 1)
+        return run.fail(`cannot walk to the ${built} gate`);
+      await w.bot.face(
+        dx > 0 ? "right" : dx < 0 ? "left" : dy > 0 ? "down" : "up",
+      );
+      await sleepMs(300);
+      await w.bot.key("KeyX", 200);
+    }
   } else {
     // In place: stand in the festival's zone on its map and take a step.
     const z = place.zone;
@@ -541,7 +573,7 @@ async function runFestival(w, run) {
     const sight = sv.find((x) => x.kind === "sight");
     if (sight) {
       await actOn(w, sight.x, sight.y);
-      await sleepMs(200);
+      await closeTalk(w);
     }
     // Leave: the leave service, or the maze's own way out.
     const leave = sv.find((x) => x.kind === "festival-leave");
@@ -614,6 +646,12 @@ async function runFestival(w, run) {
       }
       if (!(await actOn(w, s.x, s.y))) {
         run.note(`could not reach the counter ${s.id} (${s.x},${s.y})`);
+        continue;
+      }
+      // A stall with nothing for sale yet speaks its line instead (note 82).
+      if (!f.counter?.length && f.stallLine) {
+        if (!(await closeTalk(w)))
+          run.fail(`the counter ${s.id} did not say its line`);
         continue;
       }
       if (
