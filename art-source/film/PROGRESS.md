@@ -36,4 +36,4 @@ that. How to paint: `PAINTING.md`. Story and rules: `docs/design/151_story_film.
    dish cells), then the boulder in the horse panel and the elves' necks in Evenglade.
 
 Then: wire in, check sheets, commit; review the war and house twelve and every fix; `cut.py` at 24 frames in the background; look through frames of the film file;
-fresh viewer test; honest rating; send the film; handoff and pull request. Whole draft last rendered at 4 min 20 s, without errors.
+fresh viewer test; honest rating; send the film; handoff and pull request. Whole draft last rendered at 4 min 16 s (checked with ffprobe; an earlier note of 4 min 20 s was wrong, that render had crashed in house twelve).
