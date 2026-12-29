@@ -43,7 +43,7 @@ import { takeEsc } from "./escape";
 import { fullPanel } from "./panel";
 import { playSlot } from "./title-flow";
 import { STATE_KEY } from "./state";
-import { appSave } from "./savefile-app";
+import { appSave, inApp } from "./savefile-app";
 import { browserKv, rawKv, tabGuard } from "./storage";
 import { button, COLOR, INK, inset, TEXT, type UiButton } from "./ui-kit";
 
@@ -606,7 +606,9 @@ export class SavesScene extends Phaser.Scene {
     const input = document.createElement("input");
     this.picker = input;
     input.type = "file";
-    input.accept = ".json,application/json";
+    // Android greys out a save whose folder or mail app does not call it JSON, so the
+    // app offers every file and leaves the check to parseImport.
+    if (!inApp) input.accept = ".json,application/json";
     input.style.display = "none";
     document.body.append(input);
     input.onchange = () => {
