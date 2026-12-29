@@ -12,6 +12,8 @@ import { button, COLOR, nameplate, panel, TEXT, type UiButton } from "./ui-kit";
 
 export interface Answer {
   text: string;
+  /** Cannot be done now: the words are faded and say why. `run` still runs, to say so. */
+  faded?: boolean;
   run: () => void;
 }
 
@@ -27,7 +29,11 @@ export function ask(
   question: string,
   answers: readonly Answer[],
 ): void {
-  const h = 84 + answers.length * LINE + 36;
+  // Never lower than the portrait and its plate, which one answer alone would be.
+  const h = Math.max(
+    84 + answers.length * LINE + 36,
+    who.portrait ? 40 + WELL + 72 : 0,
+  );
   const y = BOTTOM - h;
   const objs: { destroy(): void }[] = [
     scene.add.rectangle(480, 270, 960, 540, 0x000000, 0).setInteractive(),
@@ -65,6 +71,7 @@ export function ask(
     ),
   );
   objs.push(...buttons);
+  answers.forEach((a, i) => a.faded && buttons[i]!.label.setAlpha(0.45));
   const ring = scene.add
     .rectangle(X + 44, top(0), 600, 48, 0, 0)
     .setOrigin(0)

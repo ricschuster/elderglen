@@ -56,6 +56,12 @@ export interface CounterRow {
   have?: number;
   /** The price in coin. */
   coin?: number;
+  /** The price in show tokens (a festival's prize table), in place of coin. */
+  tokens?: number;
+  /** A picture drawn by the counter itself, where no texture key will do (a hat). */
+  art?: Row["art"];
+  /** Words where a price would stand, for what costs nothing: "free". */
+  note?: string;
   /** The goods in the price: each shown with its picture, before the coin. */
   goods?: readonly GoodsPrice[];
   /** Why it cannot be done now, beside what the price lacks (which is worked out here). */
@@ -87,6 +93,8 @@ export interface CounterView {
   rows: () => CounterRow[];
   /** What the counter buys. A counter that buys nothing shows the backpack faded. */
   buys?: CounterBuys;
+  /** A second purse under the coin, for a counter that also takes something else. */
+  purseNote?: () => string;
 }
 
 const LEFT_X = 44;
@@ -110,6 +118,7 @@ export abstract class CounterScene extends Phaser.Scene {
   private rows: CounterRow[] = [];
   private pack: BackpackGrid | undefined;
   private purse!: Purse;
+  private note: Phaser.GameObjects.Text | undefined;
   private message!: Phaser.GameObjects.Text;
   /** 0 is the list of goods, 1 the backpack. */
   private column: 0 | 1 = 0;
@@ -187,6 +196,13 @@ export abstract class CounterScene extends Phaser.Scene {
     });
     this.input.mouse?.disableContextMenu();
     this.purse = new Purse(this, SIDE_X, PACK_Y + 4, SIDE_W);
+    this.note = undefined;
+    if (view.purseNote) {
+      inset(this, SIDE_X, PACK_Y + 68, SIDE_W, 56);
+      this.note = this.add
+        .text(SIDE_X + SIDE_W / 2, PACK_Y + 95, "", TEXT.body)
+        .setOrigin(0.5);
+    }
     this.pack = new BackpackGrid(this, this.state, {
       x: PACK_X,
       y: PACK_Y,
@@ -256,6 +272,11 @@ export abstract class CounterScene extends Phaser.Scene {
     }
     const key = iconKey(k.item);
     if (key) fitIcon(this.add.image(cx, cy, key), key, 96);
+  }
+
+  /** Put the cursor on the first good, for a list that has just become another one. */
+  protected firstRow(): void {
+    this.buyMenu.cursor = 0;
   }
 
   private focus(column: 0 | 1): void {
@@ -430,9 +451,14 @@ export abstract class CounterScene extends Phaser.Scene {
     }));
     if (row.coin !== undefined && row.coin > 0)
       price.push({ text: `${row.coin}g`, icon: picture(this, "mark-coin") });
+    if (row.note) price.push({ text: row.note, icon: "" });
+    if (row.tokens !== undefined)
+      price.push({ text: `${row.tokens} tokens`, icon: "" });
     return {
       label: row.name,
-      icon: row.icon ?? iconKey(row.item ?? "") ?? "",
+      ...(row.art
+        ? { art: row.art }
+        : { icon: row.icon ?? iconKey(row.item ?? "") ?? "" }),
       detail: why ?? (row.have === undefined ? "" : `have ${row.have}`),
       price,
       faded: why !== undefined,
@@ -444,6 +470,7 @@ export abstract class CounterScene extends Phaser.Scene {
   private redraw(): void {
     if (!this.pack) return;
     this.purse.set(this.state.money);
+    this.note?.setText(this.view.purseNote!());
     this.pack.draw(this.column === 1 ? this.slotAt : undefined);
     for (const b of this.sellButtons.splice(0)) b.destroy();
     const stack = this.tapped

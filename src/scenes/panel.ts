@@ -454,9 +454,13 @@ export class Menu {
         let end = x + w - row.buttons.length * (bw + 4) - 12;
         for (const part of [...(row.price ?? [])].reverse()) {
           // The coin at twice its 11 pixels, an item at twice its 16.
-          const size = part.icon === "mark-coin" ? 22 : 32;
-          const image = this.scene.add.image(end - size / 2, mid, part.icon);
-          this.objects.push(fitIcon(image, part.icon, size).setAlpha(alpha));
+          // No picture: the words say what it is (show tokens).
+          const size =
+            part.icon === "" ? 0 : part.icon === "mark-coin" ? 22 : 32;
+          if (size > 0) {
+            const image = this.scene.add.image(end - size / 2, mid, part.icon);
+            this.objects.push(fitIcon(image, part.icon, size).setAlpha(alpha));
+          }
           const words = this.scene.add
             .text(end - size - 6, mid, part.text, TEXT.body)
             .setOrigin(1, 0.5)

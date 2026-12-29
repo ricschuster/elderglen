@@ -1,6 +1,5 @@
-import Phaser from "phaser";
-import type { GameState } from "../core/save";
 import {
+  type Animal,
   BUILDINGS,
   BUILDING_ORDER,
   HAY_PRICE,
@@ -27,22 +26,22 @@ import {
 } from "../core/items";
 import { catalogueProblem, rowOpen } from "../core/yeartwo";
 import { placeableById } from "../core/placeables";
+import type { Intent } from "../core/protocol";
 import { keeperAdvice } from "../core/forestfolk";
-import { closeWhenDone, dispatch, followGuest } from "./guestlive";
+import { keeperShown } from "../core/shopkeepers";
+import { animalTexture } from "./art-animal";
+import { ask } from "./ask";
+import { CounterScene, type CounterRow } from "./CounterScene";
+import { closeWhenDone } from "./guestlive";
 import type { NameAsk } from "./NameScene";
-import { frame, Menu, type Row, hintLine } from "./panel";
-import { STATE_KEY } from "./state";
 
 /**
- * The animal keeper's counter in the Forest farmstead (note 72, note 23): young
- * animals for the coop and barn the player has built, and hay. The carpenter
- * builds and upgrades the buildings. Opens from the keeper's house.
+ * The animal keeper's counter in the Forest farmstead (notes 72, 23 and 153): young
+ * animals for the coop and barn the player has built, and hay and other goods. The
+ * carpenter builds and upgrades the buildings. She asks first which of the two; each
+ * opens the shared shop screen. Opens from the keeper's house.
  */
-export class KeeperScene extends Phaser.Scene {
-  private state!: GameState;
-  private menu!: Menu;
-  private money!: Phaser.GameObjects.Text;
-  private message!: Phaser.GameObjects.Text;
+export class KeeperScene extends CounterScene {
   /** The animal offered but not yet paid for: its coat is rolled and named first (note 140 ruling 9). */
   private offer?: { species: Species; coat: number; name: string };
 
@@ -51,136 +50,194 @@ export class KeeperScene extends Phaser.Scene {
   }
 
   init(): void {
-    this.state = this.registry.get(STATE_KEY) as GameState;
+    super.init();
     this.offer = undefined;
   }
 
   create(): void {
-    const { money, message } = frame(this, "Keeper", () => this.close());
-    this.money = money;
-    this.message = message;
-    this.message.setText(keeperAdvice(this.state.day.clock.day));
-    hintLine(this, "Arrows: move   Enter: buy   Esc: close");
-    this.menu = new Menu(this, {
-      x: 24,
-      y: 64,
-      w: 912,
-      title: "Young animals and hay",
-      buttonsOnly: true,
-    });
-    this.menu.setFocus(true);
-    const kb = this.input.keyboard;
-    kb?.on("keydown-UP", () => this.menu.move(-1));
-    kb?.on("keydown-DOWN", () => this.menu.move(1));
-    kb?.on("keydown-ENTER", () => this.menu.press(0));
-    kb?.on("keydown-SPACE", () => this.menu.press(1));
-    kb?.on("keydown-THREE", () => this.menu.press(2));
-    kb?.on("keydown-ESC", () => (this.offer ? this.back() : this.close()));
-    // A guest's buys are sent to the host; the counter redraws when its answer arrives (note 108 group 3).
-    followGuest(
-      this,
-      () => this.refresh(),
-      (text) => this.message.setText(text),
-    );
     closeWhenDone(this);
-    this.refresh();
+    ask(
+      this,
+      keeperShown(this.state, "farm-supplies"),
+      "Animals, or things for them?",
+      [
+        { text: "Hay and goods", run: () => this.supplies() },
+        { text: "Young animals", run: () => this.youngAnimals() },
+        { text: "Leave", run: () => super.close() },
+      ],
+    );
   }
 
-  private refresh(): void {
+  private supplies(): void {
+    this.counter("Hay and goods", "farm-supplies", () => this.supplyRows());
+  }
+
+  private youngAnimals(): void {
+    this.counter("Young animals", "farm-animals", () =>
+      this.offer ? this.offerRows(this.offer) : this.animalRows(),
+    );
+  }
+
+  private counter(
+    title: string,
+    keeper: "farm-supplies" | "farm-animals",
+    rows: () => CounterRow[],
+  ): void {
+    this.openCounter({ title, keeper, rows });
+    this.say(keeperAdvice(this.state.day.clock.day));
+  }
+
+  /** The rules' own reason, unless the price is short too: the screen says that. */
+  private why(problem: string | undefined, price: number): { why?: string } {
+    return problem && this.state.money >= price
+      ? { why: problem.replace(/\.$/, "") }
+      : {};
+  }
+
+  private animalRows(): CounterRow[] {
     const g = this.state;
-    this.money.setText(`Money ${g.money}g`);
-    if (this.offer) return this.menu.setRows([this.offerRow(this.offer)]);
-    const rows: Row[] = [];
+    const rows: CounterRow[] = [];
     for (const id of BUILDING_ORDER) {
       if (!isBuilt(g.animals, id)) continue;
       const info = BUILDINGS[id];
-      for (const sp of speciesOf(id))
+      for (const sp of speciesOf(id)) {
+        const { price, name } = SPECIES[sp];
         rows.push({
-          label: `Young ${SPECIES[sp].name.toLowerCase()}`,
-          detail: `${SPECIES[sp].price}g, grows up in a few days (${animalsIn(g, id).length}/${capacityOf(id, tierOf(g.animals, id))} in the ${info.noun})`,
-          dim: animalProblem(g, sp) !== undefined,
-          buttons: [{ text: "Buy", run: () => this.buyAnimal(sp) }],
+          name: `Young ${name.toLowerCase()}`,
+          icon: this.youngPicture(sp, 0),
+          coin: price,
+          ...this.why(animalProblem(g, sp), price),
+          about: `It grows up in a few days. ${animalsIn(g, id).length} of ${capacityOf(id, tierOf(g.animals, id))} places in the ${info.noun} are taken.`,
+          run: () => this.buyAnimal(sp),
         });
+      }
     }
-    if (rows.length === 0)
+    if (rows.length > 0) return rows;
+    const why = "The carpenter builds them";
+    return [
+      {
+        name: "No coop or barn yet",
+        why,
+        about: "Come back with a coop or a barn standing.",
+        run: () => this.refuse(`${why}.`),
+      },
+    ];
+  }
+
+  private supplyRows(): CounterRow[] {
+    const g = this.state;
+    const rows: CounterRow[] = [];
+    if (g.animals.coopBuilt || g.animals.barnBuilt) {
       rows.push({
-        label: "No coop or barn yet",
-        detail: "The carpenter builds them. Come back with one standing",
-        dim: true,
-        buttons: [],
+        name: "Hay, 10 bales",
+        item: "hay",
+        have: g.inventory.count("hay"),
+        coin: HAY_PRICE * 10,
+        about: "Ten bales of hay, into your pack.",
+        run: () => this.buyHay(),
       });
-    if (g.animals.coopBuilt || g.animals.barnBuilt)
       rows.push({
-        label: "Hay, 10 bales",
-        detail: `${HAY_PRICE * 10}g, into your pack (${g.inventory.count("hay")} carried)`,
-        buttons: [{ text: "Buy", run: () => this.buyHay() }],
+        name: "Heater",
+        item: COOP_HEATER,
+        have: g.inventory.count(COOP_HEATER),
+        coin: HEATER_PRICE,
+        about: "One for the coop or the barn, placed from the building's menu.",
+        run: () => this.buyHeater(),
       });
-    if (g.animals.coopBuilt || g.animals.barnBuilt)
-      rows.push({
-        label: "Heater",
-        detail: `${HEATER_PRICE}g, one for the coop or the barn, placed from the building's menu (${g.inventory.count(COOP_HEATER)} carried)`,
-        dim: g.money < HEATER_PRICE,
-        buttons: [{ text: "Buy", run: () => this.buyHeater() }],
-      });
+    }
     if (rowOpen(ANIMAL_CATALOGUE, g.day.clock.day))
       rows.push({
-        label: "Animal Catalog",
-        detail: `${ANIMAL_CATALOGUE_PRICE}g, bought once (${g.inventory.count(ANIMAL_CATALOGUE)} carried)`,
-        dim: catalogueProblem(g) !== undefined,
-        buttons: [{ text: "Buy", run: () => this.buyCatalogue() }],
+        name: "Animal Catalog",
+        item: ANIMAL_CATALOGUE,
+        have: g.inventory.count(ANIMAL_CATALOGUE),
+        coin: ANIMAL_CATALOGUE_PRICE,
+        ...this.why(catalogueProblem(g), ANIMAL_CATALOGUE_PRICE),
+        about: "Animal Catalog: bought once.",
+        run: () => this.buyCatalogue(),
       });
     for (const id of farmDecorForSale()) {
-      const def = placeableById(id)!;
+      const price = placeableById(id)!.price ?? 0;
+      const name = itemById(id)?.name ?? id;
       rows.push({
-        label: itemById(id)?.name ?? id,
-        detail: `${def.price}g, a farm decoration (${g.inventory.count(id)} carried)`,
-        dim: farmDecorProblem(g, id) !== undefined,
-        buttons: [{ text: "Buy", run: () => this.buyDecor(id) }],
+        name,
+        item: id,
+        have: g.inventory.count(id),
+        coin: price,
+        ...this.why(farmDecorProblem(g, id), price),
+        about: `${name}: a farm decoration.`,
+        run: () => this.buyDecor(id),
       });
     }
-    this.menu.setRows(rows);
+    return rows;
+  }
+
+  /** A young animal's own picture, cut from its sheet for the list. */
+  private youngPicture(species: Species, coat: number): string {
+    const key = `shop-young-${species}-${coat}`;
+    if (this.textures.exists(key)) return key;
+    const sheet = animalTexture(this, { species, coat, age: 0 } as Animal);
+    const f = this.textures.getFrame(sheet, "down-0");
+    const w = f.cutWidth;
+    const h = f.cutHeight;
+    const cell = document.createElement("canvas");
+    cell.width = w;
+    cell.height = h;
+    const ctx = cell.getContext("2d")!;
+    const source = f.source.image as CanvasImageSource;
+    ctx.drawImage(source, f.cutX, f.cutY, w, h, 0, 0, w, h);
+    // Cut to the animal itself: its cell has empty room round it, and it would look tiny.
+    const { data } = ctx.getImageData(0, 0, w, h);
+    let [left, top, right, bottom] = [w, h, 0, 0];
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++)
+        if (data[(y * w + x) * 4 + 3]! > 0) {
+          left = Math.min(left, x);
+          top = Math.min(top, y);
+          right = Math.max(right, x + 1);
+          bottom = Math.max(bottom, y + 1);
+        }
+    const cw = Math.max(1, right - left);
+    const ch = Math.max(1, bottom - top);
+    const tex = this.textures.createCanvas(key, cw, ch)!;
+    tex.getContext().drawImage(cell, left, top, cw, ch, 0, 0, cw, ch);
+    tex.refresh();
+    return key;
   }
 
   /** Send a buy through the dispatcher. `done` is the line for a bought item; a guest's answer comes later. */
-  private buy(intent: Record<string, unknown>, done: string): void {
-    const why = dispatch(this.state, { kind: "keeper-buy", ...intent });
-    if (why === "sent") return;
-    this.message.setText(why ?? done);
-    this.refresh();
+  private sendBuy(intent: Record<string, unknown>, done: string): void {
+    this.act({ kind: "keeper-buy", ...intent } as Intent, done);
   }
 
   private buyDecor(id: string): void {
-    this.buy({ what: "decor", id }, "He wraps it up. It is in your pack.");
+    this.sendBuy({ what: "decor", id }, "She wraps it up. It is in your pack.");
   }
 
   private buyCatalogue(): void {
-    this.buy(
+    this.sendBuy(
       { what: "catalogue" },
-      "He hands you the catalog. It is in your pack.",
+      "She hands you the catalog. It is in your pack.",
     );
   }
 
   private buyHeater(): void {
-    this.buy(
+    this.sendBuy(
       { what: "heater" },
-      "He wraps a heater for you. It is in your pack.",
+      "She wraps a heater for you. It is in your pack.",
     );
   }
 
   private buyAnimal(species: Species): void {
     const problem = animalProblem(this.state, species);
-    if (problem !== undefined) {
-      this.message.setText(problem);
-      return this.refresh();
-    }
+    if (problem !== undefined) return this.refuse(problem);
     // The coat is rolled now and shown before paying; going back and pressing Buy again rolls anew.
     this.offer = {
       species,
       coat: rollCoat(species, Math.random),
       name: defaultName(this.state),
     };
-    this.message.setText(`He leads out a young ${this.offerNoun(this.offer)}.`);
-    this.refresh();
+    this.firstRow();
+    this.say(`She leads out a young ${this.offerNoun(this.offer)}.`);
   }
 
   private offerNoun(o: { species: Species; coat: number }): string {
@@ -189,16 +246,24 @@ export class KeeperScene extends Phaser.Scene {
   }
 
   /** The offered animal: buy it, name it, or go back without paying. */
-  private offerRow(o: { species: Species; coat: number; name: string }): Row {
-    return {
-      label: `Young ${this.offerNoun(o)}`,
-      detail: `${SPECIES[o.species].price}g, called ${o.name}`,
-      buttons: [
-        { text: "Buy it", run: () => this.takeOffer() },
-        { text: "Name", run: () => this.nameOffer() },
-        { text: "Back", run: () => this.back() },
-      ],
-    };
+  private offerRows(o: {
+    species: Species;
+    coat: number;
+    name: string;
+  }): CounterRow[] {
+    const icon = this.youngPicture(o.species, o.coat);
+    const about = `Young ${this.offerNoun(o)}, called ${o.name}.`;
+    return [
+      {
+        name: "Buy it",
+        icon,
+        coin: SPECIES[o.species].price,
+        about,
+        run: () => this.takeOffer(),
+      },
+      { name: `Name it (${o.name})`, icon, about, run: () => this.nameOffer() },
+      { name: "Back", about, run: () => this.back() },
+    ];
   }
 
   /** Ask on the game's naming screen. Cancel or an empty name keeps the name as it is. */
@@ -212,7 +277,7 @@ export class KeeperScene extends Phaser.Scene {
       done: (asked) => {
         const name = cleanName(asked ?? "");
         if (name) o.name = name;
-        this.refresh();
+        this.say(`She leads out a young ${this.offerNoun(o)}.`);
       },
     };
     this.scene.launch("name-horse", { ask });
@@ -223,26 +288,26 @@ export class KeeperScene extends Phaser.Scene {
     const o = this.offer;
     if (!o) return;
     this.offer = undefined;
-    this.buy(
+    this.firstRow();
+    this.sendBuy(
       { what: "animal", species: o.species, name: o.name, coat: o.coat },
       `${o.name} is in the ${BUILDINGS[SPECIES[o.species].building].noun}. It needs no hay on the first day.`,
     );
-    // A guest's answer comes later; the list is back meanwhile.
-    this.refresh();
   }
 
   private back(): void {
     this.offer = undefined;
-    this.message.setText("Another time, then.");
-    this.refresh();
+    this.firstRow();
+    this.say("Another time, then.");
   }
 
   private buyHay(): void {
-    this.buy({ what: "hay", n: 10 }, "Bought 10 hay. It is in your pack.");
+    this.sendBuy({ what: "hay", n: 10 }, "Bought 10 hay. It is in your pack.");
   }
 
-  private close(): void {
-    this.scene.stop();
-    this.scene.resume("farm");
+  /** Esc and Close leave the offer first, as Back does. */
+  protected close(): void {
+    if (this.offer) this.back();
+    else super.close();
   }
 }

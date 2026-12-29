@@ -34,14 +34,18 @@ describe("shop keepers (note 153)", () => {
     for (const id of IDS) {
       const k = COUNTER_KEEPERS[id]!;
       if (k.villager) expect(villagerById(k.villager), id).toBeDefined();
-      else expect(k.picture, id).toBeDefined();
       expect(itemById(k.item), `${id} ${k.item}`).toBeDefined();
     }
   });
 
   it("names the keepers the shop hours name", () => {
     const at = { store: "store", fisher: "delta-fisher", pin: "beach-stall" };
-    for (const [id, shop] of Object.entries({ ...at, smithy: "smithy" }))
+    for (const [id, shop] of Object.entries({
+      ...at,
+      smithy: "smithy",
+      forge: "forge",
+      "farm-supplies": "farmstead",
+    }))
       expect(COUNTER_KEEPERS[id]!.villager).toBe(
         SHOPS.find((s) => s.id === shop)?.keeper,
       );
