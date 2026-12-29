@@ -41,6 +41,7 @@ for y in range(14, 30):
         if p.idx[y, x] in hair and (p.idx[y + 1, x] in skin or p.idx[y, x + 1] in skin or p.idx[y, x - 1] in skin):
             p.idx[y, x] = tone("hair2" if (x * 7 + y * 3) % 5 else "hair3")
 p.dots("hair2", (17, 27), (17, 28), (18, 26), (48, 27), (48, 28), (47, 26))
+p.fill(stroke((17, 26), (15.5, 30), (16.5, 34), width=1), "hair3")
 p.idx[21, 11] = p.idx[0, 0]
 p.dots("hair1", (12, 21))
 

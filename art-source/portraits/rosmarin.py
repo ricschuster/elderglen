@@ -35,7 +35,7 @@ with tilt(5, 32, 52):  # the head tips, following a thought
     ], "water0", "needle0")
 
 FACE = {"K": "bark0", "b": "wool2", "g": "wool3", "P": "moss0", "I": "moss1", "i": "moss3", "W": "linen4", "w": "linen3",
-        "1": "skin1", "2": "skin2", "3": "skin3", "4": "skin4", "5": "skin5", "F": "fruit2", "f": "cloth4"}
+        "1": "skin1", "2": "skin2", "3": "skin3", "4": "skin4", "5": "skin5", "F": "cloth4", "f": "cloth4"}
 # Brows: one drifting up.
 p.rows(22, 23, FACE, "...bbbb.", ".bbbbbbb", "ggb.....")
 p.rows(38, 26, FACE, ".bbbbbb.", "bbbbbbbg")

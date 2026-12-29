@@ -59,7 +59,7 @@ p.rows(20, 27, FACE, "bbbb....", "bbbbbbbb", "....bbbb")
 p.rows(36, 24, FACE, "..bbbbb.", "bbbbbbbb", "bb......")
 # Eyes: one narrowed along the plank, the other round.
 p.rows(19, 31, FACE, "..33333..", ".KKKKKKKK", "KKWIPPIWK", "..WIPPIW.", "..3333333", "...333...")
-p.rows(36, 28, FACE, "..3333...", "..KKKKK..", ".KWWWWWK.", "KWIPPIWWK", ".WIPPIWWK", "..wiiww..", "...222...")
+p.rows(36, 28, FACE, "..3333...", "..33333..", ".KKKKKKK.", "KWIPPIWWK", ".WIPPIWWK", "..wiiww..", "...222...")
 p.dots("linen4", (23, 33), (39, 31))
 # Nose: narrow, with a square end.
 p.rows(29, 32, FACE, "..42..", "..42..", "..42..", "..42..", "..442.", ".4552.", ".45532", "344332", "212212")

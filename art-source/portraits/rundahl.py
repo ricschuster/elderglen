@@ -38,7 +38,7 @@ p.rows(19, 30, FACE, "..KKKKKK..", ".KWIPPIWK.", "KKwIPPIWw.", "..3wiiw3..", "..
 p.rows(36, 30, FACE, "..KKKKKK..", ".KWIPPIWK.", ".wWIPPIwKK", "..2wiiw2..", "...2222...")
 p.dots("linen4", (22, 31), (39, 31))
 p.dots("skin3", (18, 34), (19, 33))
-p.dots("skin2", (46, 33), (45, 34))
+p.dots("skin2", (18, 32), (46, 33), (45, 34), (46, 32))
 # Nose: big and round, shaded down one side.
 p.rows(28, 30, FACE, "...43...", "...43...", "...442..", "..4443..", "..44432.", ".344432.", "34454322", "34444322", "23443321", ".122211.")
 # Moustache, swept to both sides, and the mouth under it.
