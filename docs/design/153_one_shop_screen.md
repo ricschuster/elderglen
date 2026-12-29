@@ -65,9 +65,21 @@ Not shops, so not changed: the shipping bin, crafting, cooking, the hall, the ga
 - **The check:** `node scripts/playtest/shop-one.mjs` (mouse and touch). `STILL=1` before any playtest keeps an edit
   elsewhere from reloading the page.
 
+**S2 (2026-12-29):** the forge hut, the trainer, the animal keeper and the backpack offer.
+
+- **The forge hut** (`SmithScene`) asks first: Show her a copper ore (only until it is handed over, first in the list,
+  faded without one), Ore and coal, Weapons, boots and bombs, Work on rings (only with rings to work) and Leave. Raw ore is
+  sold from the backpack on each of its screens. The old `oreRows` is gone, and with it the unused elixir rows.
+- **The trainer** (`TrainerScene`) sells and does nothing apart from that, so one screen with no question: the free
+  weapons, what she keeps, the rings and the lost things are rows. Her opening words are said on the first visit.
+- **The animal keeper** (`KeeperScene`) asks Hay and goods, Young animals or Leave. A picked animal turns the list into
+  Buy it, Name it and Back; Esc and Close leave that offer before they leave the screen.
+- **The backpack offer** (`PackOfferScene`) is one offer, so it is the question box with the store keeper, not the screen.
+- **Small additions:** `CounterRow.note` (words in place of a price), `CounterScene.firstRow`, and `faded` on an answer.
+- **The check:** `STILL=1 node scripts/playtest/shop-two.mjs`.
+
 **For S2 and S3:** add an entry to `shop-keepers.json`, extend `CounterScene`, send deals with `this.act(intent, line)`, and use
-`ask` where the counter does more than sell (the carpenter). `oreGoods` and `oreBuying` in `ore-rows.ts` are ready for the
-forge hut; when `SmithScene` uses them, the old `oreRows` can go. A screen that opens another one (building placement)
+`ask` where the counter does more than sell (the carpenter). A screen that opens another one (building placement)
 does that from its row's `run`.
 
-**Left:** S2 and S3 as in the table, and the owner's look at S1.
+**Left:** S3 as in the table, and the owner's look at S1 and S2.

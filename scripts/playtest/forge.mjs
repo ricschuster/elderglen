@@ -59,20 +59,31 @@ else {
   const open = await p.evaluate(() => window.__game.scene.isActive("smith"));
   if (!open) finding("the smith's counter did not open");
   else {
-    await bot.shot("forge-counter");
-    const rows = await p.evaluate(
-      () =>
-        window.__game.scene
-          .getScene("smith")
-          .menu.rows?.map?.((r) => r.label) ?? null,
-    );
-    log(`counter rows: ${JSON.stringify(rows)}`);
-    if (rows && !rows.some((r) => /copper ore/i.test(r) && /Sell/.test(r)))
-      finding("the dwarf does not buy ore");
-    if (rows && !rows.some((r) => /Copper Switch/.test(r)))
+    await bot.shot("forge-ask");
+    const names = () =>
+      p.evaluate(() =>
+        window.__game.scene.getScene("smith").rows.map((r) => r.name),
+      );
+    // She asks first (note 153): 1 is the copper gift, 2 ore and coal, 3 arms.
+    await p.keyboard.press("Digit3");
+    await sleepMs(500);
+    const arms = await names();
+    log(`arms rows: ${JSON.stringify(arms)}`);
+    if (!arms.some((r) => /Copper Switch/.test(r)))
       finding("the dwarf does not sell weapons");
-    if (rows && rows.some((r) => /Forge:|Crack|\(Basic\)/.test(r)))
+    if (arms.some((r) => /Forge:|Crack|\(Basic\)/.test(r)))
       finding("the dwarf still forges, cracks or upgrades");
+    await p.keyboard.press("Escape");
+    await sleepMs(500);
+    await p.keyboard.press("KeyX");
+    await sleepMs(700);
+    await p.keyboard.press("Digit2");
+    await sleepMs(500);
+    await bot.shot("forge-counter");
+    const takes = await p.evaluate(() =>
+      window.__game.scene.getScene("smith").view.buys.takes("copper-ore"),
+    );
+    if (!takes) finding("the dwarf does not buy ore");
     await p.keyboard.press("Enter"); // buy 1 of the first row, copper ore
     await sleepMs(400);
     const money1 = await state((s) => s.money);
