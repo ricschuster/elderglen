@@ -625,6 +625,7 @@ import { RemotePlayerLayer } from "./remoteplayers";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
 import { COLOR, INK, TEXT } from "./ui-kit";
 import { tickKey } from "./tick-key";
+import { updatePonds } from "./pond-draw";
 import { redrawKeeping } from "./sprite-keep";
 
 /** How near a village door its name shows, in tiles. */
@@ -1783,6 +1784,7 @@ export class FarmScene extends Phaser.Scene {
     if (this.blow && (this.leaving || this.toolSwing.landed)) this.landBlow();
     paintPlayer(this, this.state); // worn clothes may change under any screen
     updateLoops(this, time);
+    updatePonds(this);
     const pace = this.leaving ? "dark" : this.walkMs > 0 ? "moving" : "resting";
     this.bakeAhead.step(pace, this.pos, this.goingTo?.map);
     // The screen is dark: nothing moves until the next map is painted.

@@ -1,18 +1,23 @@
 import { describe, expect, it } from "vitest";
+import body from "../art/placed/pond-body.json";
+import shadows from "../art/placed/pond-fish.json";
+import pondData from "../src/content/pond.json";
 import { maps } from "../src/content/maps";
 import { isClear } from "../src/core/actions";
 import { START } from "../src/core/maps";
 import {
+  FISH_POND,
   POND_BUILD_DAYS,
-  POND_FISH_SPOTS,
+  POND_FISH_DRAWN,
   advancePonds,
   orderPond,
   pondAt,
+  pondFishAt,
   pondLook,
   pondProblem,
-  putFish,
 } from "../src/core/pond";
-import { FISH } from "../src/core/fishing";
+import { PLACEABLES, standsAs } from "../src/core/placeables";
+import { POND_SPECIES, speciesById } from "../src/core/pondspecies";
 import { newGame } from "../src/core/save";
 import type { GameState } from "../src/core/save";
 
@@ -62,32 +67,76 @@ describe("what a pond looks like (note 93, art)", () => {
       fish: 0,
     });
     for (let i = 0; i < POND_BUILD_DAYS; i++) advancePonds(g);
-    expect(pondLook(pondAt(g, at.x, at.y)!)).toMatchObject({
-      building: false,
-      fish: 0,
-      ready: false,
-    });
-  });
-
-  it("draws the fish it holds, and sea water for a sea fish", () => {
-    const { g, at } = built();
-    const fresh = FISH.find((f) => f.water !== "sea")!;
-    g.inventory.add(fresh.id, 3);
-    for (let i = 0; i < 3; i++) putFish(g, at.x, at.y, fresh.id);
     const look = pondLook(pondAt(g, at.x, at.y)!);
-    expect(look.species).toBe(fresh.id);
-    expect(look.sea).toBe(false);
-    expect(look.fish).toBeGreaterThan(0);
-    expect(look.fish).toBeLessThanOrEqual(POND_FISH_SPOTS.length);
+    expect(look).toMatchObject({ building: false, fish: 0, water: "river" });
+    expect(look.species).toBeUndefined();
+    expect(look.out).toBeUndefined();
   });
 
-  it("has ten distinct swim spots inside the 80 pixel pond", () => {
-    expect(new Set(POND_FISH_SPOTS.map(String)).size).toBe(10);
-    for (const [x, y] of POND_FISH_SPOTS) {
-      expect(x).toBeGreaterThan(8);
-      expect(x).toBeLessThan(72);
-      expect(y).toBeGreaterThan(8);
-      expect(y).toBeLessThan(72);
+  it("shows the fish it holds, their number, the good that waits and the wish", () => {
+    const { g, at } = built();
+    const p = pondAt(g, at.x, at.y)!;
+    const look = (state: Record<string, unknown>) =>
+      pondLook({ ...p, state: { ...p.state, ...state } });
+    expect(look({ species: "carp", count: 3 })).toMatchObject({
+      species: "carp",
+      count: 3,
+      fish: 3,
+      water: "river",
+      asks: false,
+    });
+    expect(look({ species: "carp", count: 10 }).fish).toBe(POND_FISH_DRAWN);
+    expect(
+      look({
+        species: "carp",
+        count: 3,
+        out: { item: "carp-roe", count: 1 },
+        quest: { item: "leek", need: 3, given: 0 },
+      }),
+    ).toMatchObject({ out: "carp-roe", asks: true });
+    expect(look({ species: "sardine", count: 1 }).water).toBe("sea");
+    expect(look({ species: "valley-king", count: 1 }).water).toBe("olive");
+  });
+
+  it("colours the water for at most eight fish, each a water the art has", () => {
+    const waters = Object.entries(pondData.waters);
+    expect(waters.length).toBeLessThanOrEqual(8);
+    expect(new Set(waters.map(([, w]) => w)).size).toBe(waters.length);
+    for (const [id, water] of waters) {
+      expect(speciesById(id), id).toBeDefined();
+      expect(body.names).toContain(`fish-pond-water-${water}`);
+      expect(shadows.shadows).toHaveProperty(water);
     }
+    for (const f of POND_SPECIES.filter((s) => s.legend))
+      expect(pondData.waters).toHaveProperty(f.id);
+  });
+
+  it("keeps every fish inside the water, moving a pixel at a time", () => {
+    // The water is 10 to 70 across and 11 to 69 down; a shadow reaches 6 pixels from its middle.
+    const wrong: string[] = [];
+    for (let i = 0; i < POND_FISH_DRAWN; i++) {
+      let last = pondFishAt(i, 1168, 416, 0);
+      for (let t = 0; t < 600_000; t += 100) {
+        const f = pondFishAt(i, 1168, 416, t);
+        const inside = f.x >= 17 && f.x <= 63 && f.y >= 18 && f.y <= 62;
+        const calm = Math.abs(f.x - last.x) <= 1 && Math.abs(f.y - last.y) <= 1;
+        const heads = f.dx !== 0 || f.dy !== 0;
+        if (!inside || !calm || !heads)
+          wrong.push(`${i} at ${t}: ${JSON.stringify(f)}`);
+        last = f;
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
+  it("is no light to the farm's drawing, and neither is the lightning rod", () => {
+    expect(standsAs(FISH_POND)).toBeUndefined();
+    expect(standsAs("lightning-rod")).toBe("rod");
+    expect(standsAs("campfire")).toBe("light");
+    expect(standsAs("doghouse")).toBe("decor");
+    // Whatever else gets into the farm's store draws nothing there.
+    for (const p of PLACEABLES)
+      if (!["light", "decor", "rod"].includes(p.kind))
+        expect(standsAs(p.id), p.id).toBeUndefined();
   });
 });

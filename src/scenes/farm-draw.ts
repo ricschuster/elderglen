@@ -38,7 +38,6 @@ import {
   troughRun,
   FARM_PREFIX,
 } from "../core/farm-interior";
-import { FISH_POND, POND_FISH_SPOTS, pondLook } from "../core/pond";
 import { fertilizerById } from "../core/fertilizer";
 import Phaser from "phaser";
 import {
@@ -89,7 +88,7 @@ import {
 import { propTexture } from "./story-props";
 import { propShadow } from "./shadows";
 import { objectShadowWidth } from "../core/shadow";
-import { FARM_STORE } from "../core/mapstore";
+import { standsAs } from "../core/placeables";
 import { isFarmMap, isWildGround } from "../core/farmtypes";
 import { LOCAL_PLAYER } from "../core/players";
 import {
@@ -137,7 +136,7 @@ import { CASK, caskDone } from "../core/cask";
 import { CHEST_COLOURS } from "../core/chestdefs";
 import { isLitNow, lightMapKey } from "../core/lights";
 import { LIGHTNING_ROD } from "../core/lightning";
-import { decorTiles, isFarmDecor } from "../core/farmdecor";
+import { decorTiles } from "../core/farmdecor";
 import { footprintSize, furnitureById, isHearth } from "../core/furniture";
 import { furnitureFrame } from "../core/furnitureart";
 import { houseWindowAt, shownHouseWindows } from "../core/house-windows";
@@ -162,10 +161,9 @@ import {
   chestOpenKey,
   farmDecorKey,
   lightStillKey,
+  lightKey,
   lightUnlitKey,
   GARDEN_POT_KEY,
-  POND_KEY,
-  POND_PIT_KEY,
   POT_KEY,
   POT_READY_KEY,
   machineKey,
@@ -187,6 +185,7 @@ import { growthPicture } from "../core/cropstage";
 import { drawFeastLantern, drawFestivalProps } from "./farm-festival";
 import { LEVER_KIND } from "../core/danger";
 import { afterLastSeat } from "../core/yeartwo";
+import { drawPonds } from "./pond-draw";
 import type { FarmScene } from "./FarmScene";
 import type { TouchMotion } from "./touch";
 
@@ -879,7 +878,8 @@ export function drawGround(farm: FarmScene): void {
     );
   }
   for (const l of farm.state.placed.each(lightMapKey(farm.mapId))) {
-    if (isFarmDecor(l.id)) {
+    const as = standsAs(l.id);
+    if (as === "decor") {
       // One picture per piece, from the footprint's bottom centre, sorted by its bottom row
       // (a 2 by 2 doghouse or cat tree is a 32 by 32 picture, not four tiles).
       const tiles = decorTiles(l.id, l.x, l.y);
@@ -888,7 +888,9 @@ export function drawGround(farm: FarmScene): void {
       const img = put(l.x, bottom, farmDecorKey(l.id));
       img.x = (l.x + w / 2) * ts;
       standing(farm, img);
-    } else {
+    } else if (as === "rod") {
+      standing(farm, put(l.x, l.y, lightKey(l.id)));
+    } else if (as === "light") {
       // An unlit lamp or fire draws its unlit still and does not flicker (note 129, rulings 5 and 6).
       const lit = isLitNow(farm.state, l, farm.mapId, farm.lampsOn());
       const img = standing(
@@ -922,7 +924,7 @@ export function drawGround(farm: FarmScene): void {
   if (isFestivalMap(farm.mapId)) drawFestivalProps(farm);
   if (farm.map.hasSoil) drawSoil(farm, put);
   drawWorld(farm, put);
-  drawPonds(farm, put);
+  drawPonds(farm);
   const house = greenhouseLook(farm);
   if (house) {
     // One picture over the 6 by 4 footprint, sorted by its bottom row like a large stump,
@@ -1106,33 +1108,6 @@ function glimpseShadows(farm: FarmScene): boolean {
     hasGlimpseArt(season) &&
     farm.textures.exists(grownTreeKey(undefined, season))
   );
-}
-
-/** Fish ponds (note 93): the pit while dug, then the water with its fish swimming in it. Placeholder art. */
-export function drawPonds(
-  farm: FarmScene,
-  put: (x: number, y: number, key: string) => Phaser.GameObjects.Image,
-): void {
-  if (!isFarmMap(farm.mapId)) return;
-  const ts = farm.map.tileSize;
-  for (const p of farm.state.placed.each(FARM_STORE)) {
-    if (p.id !== FISH_POND) continue;
-    const look = pondLook(p);
-    const body = put(p.x + 2, p.y + 4, look.building ? POND_PIT_KEY : POND_KEY);
-    body.setDepth(DEPTH.decal);
-    if (look.sea) body.setTint(0x9fb8ff);
-    const icon = look.species && iconKey(look.species);
-    if (icon)
-      for (const [fx, fy] of POND_FISH_SPOTS.slice(0, look.fish)) {
-        const fish = farm.add
-          .image(p.x * ts + fx, p.y * ts + fy, icon)
-          .setScale(0.6)
-          .setDepth(DEPTH.decal + 1);
-        farm.uiCamera.ignore(fish);
-        farm.sprites.push(fish);
-      }
-    if (look.ready) put(p.x + 4, p.y + 1, MACHINE_READY_KEY);
-  }
 }
 
 /** The dug soil, crops, fertilizer, sprinklers and fruit trees of the map. */

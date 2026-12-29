@@ -60,6 +60,19 @@ export function placeableById(
 }
 
 /**
+ * What the farm's one tile drawing makes of a placed thing: a light, a decoration or the lightning
+ * rod. Undefined for the rest: a fish pond draws itself, and the other kinds have their own stores.
+ */
+export function standsAs(
+  id: string | undefined,
+): "light" | "decor" | "rod" | undefined {
+  const kind = placeableById(id)?.kind;
+  return kind === "light" || kind === "decor" || kind === "rod"
+    ? kind
+    : undefined;
+}
+
+/**
  * True for a shed interior map. There is no shed map yet; the id `shed`, `shed-...` or `shed@...` is reserved
  * so a shed floor takes machines the moment one is built (owner 2026-11-25).
  */

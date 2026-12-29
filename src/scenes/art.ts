@@ -553,10 +553,6 @@ export const POT_READY_KEY = "shellfish-pot-ready";
 /** The garden pot standing on the ground (note 97). Placeholder art. */
 export const GARDEN_POT_KEY = "garden-pot-placed";
 
-/** The fish pond, 5 by 5 tiles drawn as one picture (note 93), and its dug pit. Placeholder art. */
-export const POND_KEY = "fish-pond";
-export const POND_PIT_KEY = "fish-pond-pit";
-
 /** The texture key of a ring, a pair of boots or a Forge good. */
 export const forgeKey = (id: string) => `icon-forge-${id}`;
 const FORGE_GOODS = [LIFE_ELIXIR, MINERS_TREAT, OIL_OF_GARLIC];

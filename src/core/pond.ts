@@ -13,6 +13,7 @@ import type { PlacedItem } from "./placedstore";
 import { QUALITIES, splitQuality, withQuality } from "./quality";
 import type { GameState } from "./save";
 import { itemById, itemLabel } from "./items";
+import { tileHash } from "./machineloop";
 import { roeOf, speciesById, type PondSpecies } from "./pondspecies";
 import { isWaterFind } from "./waterfinds";
 
@@ -671,48 +672,109 @@ export function emptyPond(g: GameState, x: number, y: number): Outcome {
 }
 
 /**
- * Where a pond's fish swim, in sixteenths of a tile from the pond's top left
- * (the pond is 5 by 5 tiles, so 0 to 80). Ten fixed spots inside the water,
- * so the picture is the same every frame and the first spots fill first.
+ * How each fish drifts, in sixteenths of a tile from the pond's top left (5 by 5 tiles, so 0 to
+ * 80): the middle of its round, and the seconds one swing across and one swing down take. The first
+ * fish spread over the water; `deep` ones lie lower and show fainter.
  */
-export const POND_FISH_SPOTS: readonly (readonly [number, number])[] = [
-  [28, 26],
-  [50, 34],
-  [36, 48],
-  [20, 40],
-  [56, 52],
-  [42, 22],
-  [24, 56],
-  [60, 24],
-  [48, 62],
-  [34, 36],
+const DRIFT: readonly {
+  x: number;
+  y: number;
+  across: number;
+  down: number;
+  deep?: true;
+}[] = [
+  { x: 40, y: 40, across: 19, down: 27 },
+  { x: 26, y: 26, across: 23, down: 17 },
+  { x: 54, y: 54, across: 21, down: 29, deep: true },
+  { x: 54, y: 26, across: 25, down: 19 },
+  { x: 26, y: 54, across: 18, down: 25 },
+  { x: 40, y: 25, across: 27, down: 21, deep: true },
+  { x: 55, y: 40, across: 22, down: 16 },
+  { x: 25, y: 40, across: 26, down: 23, deep: true },
+  { x: 40, y: 55, across: 20, down: 31, deep: true },
+  { x: 47, y: 33, across: 29, down: 18 },
 ];
+/** How far a fish swings to each side of the middle of its round. */
+const SWING = { x: 8, y: 6 };
+/** One beat of the tail, in ms. */
+const TAIL_MS = 520;
+/** Every fish there is room to draw: the largest population. */
+export const POND_FISH_DRAWN = DRIFT.length;
 
-/** What the picture of a pond shows (note 93, placeholder art). */
+export interface PondFish {
+  /** The shadow's middle, whole sixteenths of a tile from the pond's top left. */
+  x: number;
+  y: number;
+  /** Which way it swims, one of eight. */
+  dx: -1 | 0 | 1;
+  dy: -1 | 0 | 1;
+  tail: 0 | 1;
+  deep: boolean;
+}
+
+/**
+ * Fish `i` of the pond at (px, py) at a time. The time alone sets it, so a redraw of the map moves
+ * nothing, and it stays inside the water (tested over a long run).
+ */
+export function pondFishAt(
+  i: number,
+  px: number,
+  py: number,
+  timeMs: number,
+): PondFish {
+  const d = DRIFT[i % DRIFT.length]!;
+  const t = timeMs / 1000 + (tileHash(px, py) % 600) + i * 7.3;
+  const a = (2 * Math.PI * t) / d.across;
+  const b = (2 * Math.PI * t) / d.down;
+  const vx = (Math.cos(a) * SWING.x) / d.across;
+  const vy = (Math.cos(b) * SWING.y) / d.down;
+  // An eighth of the compass: a side counts when it is more than tan(22.5) of the other.
+  const side = (v: number, other: number): -1 | 0 | 1 =>
+    Math.abs(v) <= Math.abs(other) * 0.414 ? 0 : v < 0 ? -1 : 1;
+  const dx = side(vx, vy);
+  return {
+    x: Math.round(d.x + Math.sin(a) * SWING.x),
+    y: Math.round(d.y + Math.sin(b) * SWING.y),
+    dx,
+    dy: dx === 0 && vy === 0 ? 1 : side(vy, vx),
+    tail: Math.floor(t / (TAIL_MS / 1000)) % 2 === 0 ? 0 : 1,
+    deep: d.deep === true,
+  };
+}
+
+/** The water of a pond with nothing special in it, and of one with a sea fish. */
+const RIVER_WATER = "river";
+const SEA_WATER = "sea";
+
+/** What the picture of a pond shows (note 93). */
 export interface PondLook {
   /** The carpenter is still digging: draw the dug pit. */
   building: boolean;
-  /** The species swimming in it and its water, if any. */
+  /** The species swimming in it, if any: the sign shows it with the population. */
   species?: string;
-  sea: boolean;
-  /** How many fish to draw: the population, up to the ten spots. */
+  count: number;
+  /** Which water: `river`, `sea`, or the colour a legend or a strange fish gives it (`pond.json`). */
+  water: string;
+  /** How many fish to draw: the population, up to ten. */
   fish: number;
-  /** A product waits to be taken. */
-  ready: boolean;
+  /** The good that waits in the bucket. */
+  out?: string;
   /** The fish ask for something. */
   asks: boolean;
 }
 
 export function pondLook(p: PlacedItem): PondLook {
   const s = stateOf(p);
-  const sp = speciesById(s.species);
+  const sp =
+    s.building === 0 && s.count > 0 ? speciesById(s.species) : undefined;
+  const coloured = sp && (pondData.waters as Record<string, string>)[sp.id];
   return {
     building: s.building > 0,
-    ...(sp && s.building === 0 ? { species: sp.id } : {}),
-    sea: sp ? sp.group === "sea" : false,
-    fish:
-      sp && s.building === 0 ? Math.min(s.count, POND_FISH_SPOTS.length) : 0,
-    ready: s.out !== undefined,
+    ...(sp ? { species: sp.id } : {}),
+    count: sp ? s.count : 0,
+    water: coloured ?? (sp?.group === "sea" ? SEA_WATER : RIVER_WATER),
+    fish: sp ? Math.min(s.count, POND_FISH_DRAWN) : 0,
+    ...(s.out ? { out: s.out.item } : {}),
     asks: s.quest !== undefined,
   };
 }
