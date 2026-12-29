@@ -65,15 +65,15 @@ for y in range(24, 35):
 
 FACE = {"K": "azure0", "D": "azure1", "A": "azure2", "a": "azure3", "W": "linen4", "w": "linen3", "0": "glass0", "1": "glass1", "2": "glass2",
         "3": "glass3", "h": "linen3", "l": "linen1", "L": "linen2", "k": "linen0"}
-# Brows: high, thin arches.
-p.rows(20, 20, FACE, "..111..", ".1...1.")
-p.rows(32, 20, FACE, "..11111..", ".1.....1.")
-# Eyes: wide open, looking past you; the far one narrower.
-p.rows(19, 24, FACE, "..KKKK..", ".KwwwwK.", "KWDDDWWK", ".WDKDAW.", ".WDKDAW.", ".wAAaAW.", "..www2..", "...22...")
-p.rows(32, 24, FACE, "..KKKKK..", ".KwwwwwKK", ".WDDDWWWK", ".WDKDAWW.", ".WDKDAWW.", ".wAAaAww.", "..wwww2..", "...222...")
+# Brows: low and level, at rest.
+p.rows(20, 21, FACE, "111111.", "......1")
+p.rows(32, 21, FACE, ".1111111", "1......1")
+# Eyes: large and calm, the lid resting on the iris; the far one narrower.
+p.rows(19, 25, FACE, ".KKKKKKK", "KWDKDAWW", ".WDKDAW.", ".WDKDAW.", ".wAaaAw.", "..2222..")
+p.rows(32, 25, FACE, "KKKKKKKK.", ".WDKDAWWK", ".WDKDAWW.", ".WDKDAWW.", ".wAaaAww.", "..22222..")
 p.dots("linen4", (21, 26), (34, 26))
 # Nose: long and fine, its form in the shade beside it.
 p.rows(26, 24, FACE, "....2", "....2", "...22", "...2.", "...2.", "...2.", "...2.", "...22", "...22", "h..12", "h..1.", ".12..")
-# Mouth: just open.
-p.rows(25, 38, FACE, "..l.ll..", ".llllll.", "..kkkk..", "..LLL...", "...22...")
+# Mouth: closed, level, a trace of warmth.
+p.rows(25, 38, FACE, "2.......2", ".kkkkkkk.", "..lLLLl..", "...222...")
 p.save("thalwen")
