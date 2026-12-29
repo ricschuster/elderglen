@@ -7,7 +7,7 @@
 | What       | How                                                   |
 | ---------- | ----------------------------------------------------- |
 | People     | Brimmer (halfling): small and compact, with long ears |
-| Woman, age | A grown woman with a six-year-old son                   |
+| Woman, age | A grown woman with a six-year-old son                 |
 | Hair       | Black, in short curls                                 |
 | Eyes       | Dark brown                                            |
 | Skin       | Deep brown                                            |
