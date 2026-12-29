@@ -692,7 +692,7 @@ ${prose("items", id)}${
     add(
       "left.html",
       "What is left",
-      `<h1>What is left (M3b)</h1><p><em>Internal view. Copied from the priority list when this page was built.</em></p>${html}
+      `<h1>What is left</h1><p><em>Internal view. Copied from the priority list when this page was built.</em></p>${html}
 <h2>Planned things</h2><p>${d.planned.length} decided things are not built yet. See <a href="@planned.html">Planned</a>.</p>
 <h2>The wiki itself</h2>${wikiLeft()}`,
       null,
@@ -766,7 +766,7 @@ ${shot("places/delta", "The river delta", "hero", 640, 200)}
 <a class="tile" href="@howto.html"><strong>How to play</strong><span>Tools, the pack, the weather glass, saves and controls</span></a>
 <a class="tile" href="@fish/index.html"><strong>Fish</strong><span>${d.fish.length} fish, by water, season and time</span></a>
 <a class="tile" href="@bundles/index.html"><strong>Bundles</strong><span>${d.bundles.length} hall bundles in ${d.rooms.length} rooms</span></a>
-${internal ? '<a class="tile" href="@left.html"><strong>What is left</strong><span>The M3b list (internal)</span></a>' : ""}
+${internal ? '<a class="tile" href="@left.html"><strong>What is left</strong><span>The build list (internal)</span></a>' : ""}
 <a class="tile" href="@crops/index.html">${ico("parsnip")}${ico("pumpkin")}${ico("melon")}<strong>Crops</strong><span>${d.crops.length} crops, by season and growing time</span></a>
 <a class="tile" href="@forage/index.html">${ico("bramble-berry")}<strong>Forage</strong><span>${d.forage.length} things to gather</span></a>
 <a class="tile" href="@recipes/index.html"><strong>Recipes</strong><span>${d.recipes.length + d.dishes.length} dishes and craftable things</span></a>

@@ -1,50 +1,37 @@
 # Priorities: later items
 
-Not read at session start. Items for after M3b (other open items, the layout and tiles
-track, leftovers). Moved out of `PRIORITIES.md` on 2026-11-21 to keep that file short.
-The owner can ask for any of it; show it when the NOW list is done.
+Not read at session start. Open items that are not on the build list in `PRIORITIES.md`. The owner can ask for any of it;
+show it when the build list is done. Checked against the code and the notes on 2026-12-29.
 
-## Other open items (after M3b)
+## Not built yet
 
-1. **Completion tracker.** Built, #196 closed 2026-12-29. Left: the owner's look (#951).
-2. **Rings 2 and 3 (note 149).** Settled in outline 2026-12-26 and 27: Evenglade, the five lands, the three
-   peoples, centre 2 (the crossroads) and centre 3 (the lamps, #5). Left: note 149's open list, starting with the
-   stories of the road's houses.
-2b. **Ancestors' shrine (note 83).** Built to shell level 2026-11-18 (core, scene, farm hook, tests). Owner to confirm the
-   placeholders listed in note 83 "Built status" (tiles, candle minimum, point total, trigger, redo). Left: art,
-   real lines, the Diamond's name, fishing-chest source, camp chest items (note 22).
-3. **Map areas (notes 71 to 78).** All built to shell level (#636 to #646, #649, #661).
-   Left items are in each note's "Built status". Build detail is in the archive.
-4. **Art direction and audio plan.** Character art (note 15), hall rooms (#335),
-   audio (note 107; #527 closed).
-5. **Ring 2 shape and travel (#20, M5).** Outline in note 149; the build waits for M5.
+1. **Villagers' own garments** (note 121, ruling 20): dress, apron, vest and overalls. The data holds each villager's
+   `outfit`; all still wear the shirt and trousers.
+2. **A mirror in the house** (note 121, ruling 10) that reopens the look part of the creator, free.
+3. **The library gallery** (note 104): the reward at 60 donations, a key to a new hidden area, says "not built yet". It needs
+   its own note. The librarian's lines are open too.
+4. **The mine cart ride** and other minigames (note 11). The first festival games are built (ice fishing, seed hunt, hedge maze).
+5. **The ancestors' shrine** (note 83): the old tree is not drawn on the farm. The owner still has to confirm the placeholders
+   listed there under "Built status".
+6. **Mine light on floors 71 to 79** (note 129): the colour is a placeholder, never compared with Stardew.
+7. **Small art:** the cart is not drawn at Hearthwell's inn and on both farms, where a label shows; the Woodland farm's road
+   and field look the same in spring and summer (note 147, R7).
+8. **Tablet follow-ups** (#523) and the wiki's hosting and licence line (#910).
+9. **Rings 2 and 3** (note 149, #5, #20, #176, #177). Settled in outline; left is that note's open list, starting with the
+   stories of the road's houses. Building waits for M5.
 
-## Layout and tiles track (note 81)
+## Layout track leftovers (note 81)
 
-Rules: `docs/design/81_layout_shared_rules.md`. Art waits for M3d.
-
-Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival spots
-(note 82), step 3 heart events and spouses (note 84, #600), step 4 interior plans
-(note 86), step 11 farmhouse and cabin drafts (note 85, build issues next).
-
-- Step 5: Layout page design note (note 87), slices 1 to 5 built (#970, #971, #984 to #986). Next: your look at `/layout.html` (`npm run dev`).
-- Step 6 (owner): Hands-on play of the built areas to check placeholder metrics (paths
-  2 wide, doors 1, 60 s on foot and 30 s on the horse to cross).
-- Step 7: Layout page built (see step 5); one pair gap listed in `KNOWN_PAIR_GAPS` (`secret-woods` exit `to_forest`).
-- Step 8: M4 spike desktop part done 2026-11-18 (note 53): the 120 by 120 cap stays (host holds all 38 maps in about 69 MB). Tablet runs done 2026-11-19; left: the jam rule with people walking, battery drain.
-- Step 9: Valley maps, area by area (note 71 order), after step 6.
-- Step 10: Festival layouts, from step 2.
-- Step 12: Mines (the combat leftovers, #598, are closed).
-- Steps 13 to 16 (M3d): `above` layer and seasonal tilesets, reference images and
-  style sheet, licence ADR for generated art, the art swap.
-- The other interiors are built (note 86, #853 to #860) from the checked drafts (doors 1 tile, 2026-11-12), with the
-  shared test `tests/interior-reach.test.ts` and the converter
-  `scripts/interiors/tmj-to-map.mjs`. Left: the owner's call on the `AISLE_EXCEPTIONS` lists, game code that reads
-  `gate` (friendship doors), spouse route code (note 84), the cabin (M4).
+- The layout page (`/layout.html`, note 87) waits for the owner's look. One known gap between maps is listed in
+  `KNOWN_PAIR_GAPS` (`secret-woods`, exit `to_forest`).
+- The owner's call on the `AISLE_EXCEPTIONS` lists (narrow aisles inside).
+- Crossing times and path widths, judged by hand while playing.
+- Tablets as hosts: the jam rule with people walking, and battery drain (note 53, M4).
 
 ## Parked art polish (owner, 2026-12-04)
 
-Parked behind the biggest payoff art list (`PRIORITIES.md`). From note 120 and handoff
+Parked behind the biggest payoff art list (archive, 2026-12-29). Older than the wild areas' art (note 147), so check each
+against the game before taking it. From note 120 and handoff
 2026-12-04b: young oak and birch winter redraw in the bold style plus shape pass; 36 conifer
 snow; 37 footprints; 38 small details; bracken; summer and spring flowers; spring leaf tips;
 shadow strength on grass (alpha 0.38) and square strip ends; hedge and chest shadows; winter
@@ -63,17 +50,7 @@ items stop on design gaps.
 
 ## Leftovers and housekeeping
 
-- Slice 1 leftovers: #522 closed 2026-11-12 (art item moved to #335). Bundles: #181 and #201 closed.
-- #904 item 4 (note 106, decided 2026-11-24): content tables to JSON (M3d), bundle code splitting,
-  linting `scripts/`, unused exports. Items 1 to 3 built 2026-11-24. Repo hygiene pass done 2026-11-13.
-- Art polish pass done 2026-11-12 ahead of M3d (handoff 2026-11-12q); look with
-  `node scripts/playtest/artsheet.mjs`.
-- Tablet follow-ups (#523; #336 closed), notes 45 and 60 open items, barn stall wing, note 54 answer
-  sheet.
-- Local LLM trial (owner, 2026-11-29: parked, revisit when appropriate). The machine has an RTX 3090
-  (24 GB) and 220 GB RAM; Ollama holds `qwen3.6:27b` (fits on the GPU) and `qwen2.5-coder:7b`. Not as
-  sub-agents (the Agent tool takes Claude models only) but as a script for bulk text drafts the owner
-  reviews anyway: villager lines, wiki draft text from the voice sheets. Not for the art passes.
-- Berry bushes (owner, 2026-12-27: "great in Stardew"). Today salmonberries and bramble berries only lie on the ground
-  as single wild goods. Wanted: bushes that fill with berries for a few days, spring and fall, and are shaken. Needs a
-  design note first (days, yield, which maps, saved or rolled) and bush art for each season.
+- Note 106, item 4: content tables to JSON (M3d), bundle code splitting, linting `scripts/`.
+- Notes 45 and 60 open items, barn stall wing, note 54 answer sheet.
+- Local LLM trial (owner, 2026-11-29: parked, revisit when appropriate). A script for bulk text drafts that the owner reviews
+  anyway, not a sub-agent and not for art. The machine has an RTX 3090 (24 GB); Ollama holds `qwen3.6:27b`.
