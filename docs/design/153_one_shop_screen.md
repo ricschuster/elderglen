@@ -78,8 +78,23 @@ Not shops, so not changed: the shipping bin, crafting, cooking, the hall, the ga
 - **Small additions:** `CounterRow.note` (words in place of a price), `CounterScene.firstRow`, and `faded` on an answer.
 - **The check:** `STILL=1 node scripts/playtest/shop-two.mjs`.
 
+**S3 (2026-12-29):** the carpenter, the four Night Market stalls, the six festival counters and the ring shop.
+
+- **The carpenter** asks Buy goods, Building work, Renovations or Leave. A price in wood, stone or bars shows in parts, work
+  under way says in how many days it is ready, and while the house is being worked on the goods are faded.
+- **The stalls** show their own picture and a nameless seller; the road trader has the hot drink as the first row. A shut
+  stall shows its goods faded.
+- **A festival counter** is `FairScene` (`fair`), opened by `FestivalScene`. None has a named keeper, so each shows its
+  stall. The Harvest Showing prices some lines in show tokens (`CounterRow.tokens`) and counts them under the purse
+  (`CounterView.purseNote`).
+- **The ring shop** has the full screen, not the question box: it sells a thing for coin and three goods, so the price in
+  parts and the backpack beside it are of use.
+- **A refusal** is cut to a few words beside the price, and the whole of it goes to the line under the goods
+  (`rowWhy` in `shopkeepers.ts`).
+- **The check:** `STILL=1 node scripts/playtest/shop-three.mjs` (mouse, then touch).
+
 **For S2 and S3:** add an entry to `shop-keepers.json`, extend `CounterScene`, send deals with `this.act(intent, line)`, and use
 `ask` where the counter does more than sell (the carpenter). A screen that opens another one (building placement)
 does that from its row's `run`.
 
-**Left:** S3 as in the table, and the owner's look at S1 and S2.
+**Left:** the owner's look at S1, S2 and S3.
