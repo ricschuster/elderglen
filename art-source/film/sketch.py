@@ -767,7 +767,7 @@ def title(c, t, s):
     """The first picture again, its lamp lit, with the name in its sky; then the credits over the dark."""
     doorsill(c, t, s, 1.0)
     out = step(s, 5.4, 6.6)
-    c.lay(picture("title-card"), -7, 0, k=step(s, 0.9, 2.2) * (1 - out))
+    c.lay(picture("title-card"), -12, 0, k=step(s, 0.9, 2.2) * (1 - out))
     if out > 0:
         c.fade(0.82 * out, (10, 9, 22))
         # the lamp itself stays bright over the dimmed picture

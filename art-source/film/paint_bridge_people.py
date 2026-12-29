@@ -948,6 +948,16 @@ def review(sheets, book):
     return shots
 
 
+def child_neck(sheet, book):
+    """The child on the shoulders: a neck between chin and collar, where the grass showed through."""
+    x, y, w, _ = next(q for q in book["back"]["people"] if q["name"] == "shoulders")["cell"]
+    rows = {13: (8, "533435 533435 72483a 72483a 533435"), 14: (9, "533435 533435 533435")}
+    for n in range(3):
+        for down, (right, colours) in rows.items():
+            for i, c in enumerate(colours.split()):
+                sheet.putpixel((x + n * w + right + i, y + down), (*bytes.fromhex(c), 255))
+
+
 def main():
     force = "--force" in sys.argv
     paths = {n: OUT / f"bridge-people-{n}.png" for n in ("goodbye", "down", "back")}
@@ -959,6 +969,8 @@ def main():
         sheets[name], entries = pack(name, actors)
         sheets[name].save(paths[name])
         book[name] = dict(file=paths[name].name, light=light, people=entries)
+    child_neck(sheets["back"], book)
+    sheets["back"].save(paths["back"])
     book = dict(
         note="cell is x, y, width, height of the first cell on the sheet; the others follow to its right. paste is the top left corner for people who stay; for walkers it is the walker's x, y less feet. "
         "Draw in the listed order. layer deck goes through people(c) of painted_bridge; layer bank goes over the finished picture.",
