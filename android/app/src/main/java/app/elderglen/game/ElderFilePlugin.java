@@ -61,6 +61,12 @@ public class ElderFilePlugin extends Plugin {
       call.resolve(new JSObject().put("saved", false));
       return;
     }
+    if (text == null) {
+      // The app was closed behind the sheet and the text went with it. The chosen file may be an
+      // older save, which nothing has touched yet, so it is left alone.
+      call.reject("The text was lost");
+      return;
+    }
     // Off the main thread: a cloud folder can be slow.
     execute(() -> write(call, uri, text));
   }
@@ -68,8 +74,6 @@ public class ElderFilePlugin extends Plugin {
   private void write(PluginCall call, Uri uri, String text) {
     ContentResolver resolver = getContext().getContentResolver();
     try {
-      // The app was closed behind the sheet and the text went with it.
-      if (text == null) throw new IllegalStateException("The text was lost");
       try (OutputStream out = resolver.openOutputStream(uri, "wt")) {
         out.write(text.getBytes(StandardCharsets.UTF_8));
       }
