@@ -1,0 +1,15 @@
+{
+  "cell": [64, 64],
+  "names": [
+    "portrait-bramwell",
+    "portrait-dunmar",
+    "portrait-odette",
+    "portrait-thalwen"
+  ],
+  "sizes": {
+    "portrait-bramwell": [64, 64],
+    "portrait-dunmar": [64, 64],
+    "portrait-odette": [64, 64],
+    "portrait-thalwen": [64, 64]
+  }
+}
