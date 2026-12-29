@@ -2,7 +2,7 @@
   "fetched": "2026-12-29",
   "issues": {
     "5": {
-      "t": "Design: what is the third community project?",
+      "t": "Design: the lamps of the road's houses (centre 3)",
       "state": "open",
       "labels": ["design-question"]
     },
@@ -208,7 +208,7 @@
     },
     "181": {
       "t": "Design: bundle item pools, Last Seat numbers and pacing",
-      "state": "open",
+      "state": "closed",
       "labels": ["design-question"]
     },
     "194": {
@@ -218,7 +218,7 @@
     },
     "196": {
       "t": "Completion tracker leftovers: real lines, art, browser look at the summit scene",
-      "state": "open",
+      "state": "closed",
       "labels": []
     },
     "201": {
@@ -277,7 +277,7 @@
       "labels": ["enhancement"]
     },
     "335": {
-      "t": "Art: ruined and restored hall rooms and the room reward objects",
+      "t": "Art: fruit bats and mushrooms in the farm cave",
       "state": "open",
       "labels": ["enhancement"]
     },
@@ -399,7 +399,7 @@
     },
     "603": {
       "t": "WP: The Last Seat ending, the bridge scene and the letter",
-      "state": "open",
+      "state": "closed",
       "labels": ["work-package"]
     },
     "604": {
@@ -414,7 +414,7 @@
     },
     "618": {
       "t": "Coop and barn leftovers (door tiles, art, heater, professions, incubator tile)",
-      "state": "open",
+      "state": "closed",
       "labels": ["enhancement"]
     },
     "634": {
@@ -659,7 +659,7 @@
     },
     "876": {
       "t": "WP: Festival route layer and the other seven festival maps",
-      "state": "open",
+      "state": "closed",
       "labels": ["work-package"]
     },
     "877": {
@@ -688,7 +688,7 @@
       "labels": ["enhancement"]
     },
     "910": {
-      "t": "Design an in-house wiki (Stardew-wiki style) showing what exists and its build status",
+      "t": "Wiki: hosting and the licence line",
       "state": "open",
       "labels": []
     },
@@ -724,11 +724,11 @@
     },
     "948": {
       "t": "M4 hosting spike: prove a host and guests on a real router, size the tablet host and the farm state",
-      "state": "open",
+      "state": "closed",
       "labels": []
     },
     "950": {
-      "t": "Polish: real heart event text and rewards (4, 8, 10 hearts) and pond art",
+      "t": "Polish: fish pond art, and pond and Secret Woods numbers",
       "state": "open",
       "labels": ["enhancement"]
     },
@@ -864,7 +864,7 @@
     },
     "1024": {
       "t": "WP: Ring 1 story pieces (note 113)",
-      "state": "open",
+      "state": "closed",
       "labels": ["work-package"]
     },
     "1055": {

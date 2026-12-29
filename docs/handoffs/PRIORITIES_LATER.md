@@ -6,8 +6,7 @@ The owner can ask for any of it; show it when the NOW list is done.
 
 ## Other open items (after M3b)
 
-1. **Completion tracker (#196).** Built (PR #573), its summit lines written 2026-12-22 (note 143). Left:
-   the owner's look at the summit scene and the tracker layout.
+1. **Completion tracker.** Built, #196 closed 2026-12-29. Left: the owner's look (#951).
 2. **Rings 2 and 3 (note 149).** Settled in outline 2026-12-26 and 27: Evenglade, the five lands, the three
    peoples, centre 2 (the crossroads) and centre 3 (the lamps, #5). Left: note 149's open list, starting with the
    stories of the road's houses, and its "Changes to pass on" to notes 00, 01, 03, 09, 113 and 114.
@@ -64,7 +63,7 @@ items stop on design gaps.
 
 ## Leftovers and housekeeping
 
-- Slice 1 leftovers: #522 closed 2026-11-12 (art item moved to #335). Bundles: #181 (note 63; #201 closed).
+- Slice 1 leftovers: #522 closed 2026-11-12 (art item moved to #335). Bundles: #181 and #201 closed.
 - #904 item 4 (note 106, decided 2026-11-24): content tables to JSON (M3d), bundle code splitting,
   linting `scripts/`, unused exports. Items 1 to 3 built 2026-11-24. Repo hygiene pass done 2026-11-13.
 - Art polish pass done 2026-11-12 ahead of M3d (handoff 2026-11-12q); look with
