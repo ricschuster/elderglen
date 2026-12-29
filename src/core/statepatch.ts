@@ -1,3 +1,4 @@
+import { berryOn } from "./berrybushes";
 import { TRAIL_DONE } from "./ending";
 import { giveBedroomBeds } from "./bedroombed";
 import { DAYS_PER_SEASON, SEASONS, type Season } from "./calendar";
@@ -125,6 +126,8 @@ export interface StatePatch {
   lights?: { id: string; x: number; y: number; lit?: boolean }[];
   /** A tea bush on the farm, planted through the game's own rule (the spot must be clear), `age` days grown. */
   teaBush?: { x: number; y: number; age: number };
+  /** Fill every berry bush of the valley (note 152); the day must be one of the berry days. */
+  berries?: boolean;
   /** Meet everyone in the roster, so the Social tab shows names instead of "???". */
   meetAll?: boolean;
   /** Take the first option of every pending profession choice, so no prompt queues up on load. */
@@ -356,6 +359,11 @@ export function applyStatePatch(g: GameState, p: StatePatch): PatchResult {
   for (const l of p.lights ?? []) applyLight(g, l, problems);
 
   if (p.teaBush) applyTeaBush(g, p.teaBush, problems);
+
+  if (p.berries) {
+    if (berryOn(g.day.clock.day)) g.berries.endDay(g.day.clock.day, () => 0);
+    else problems.push("berries: not one of the berry days");
+  }
 
   for (const [id, n] of Object.entries(p.items ?? {})) {
     const r = giveItem(g, id, n);

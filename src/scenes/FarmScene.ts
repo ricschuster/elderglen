@@ -235,7 +235,15 @@ import {
   outsideColour,
 } from "./art-interiors";
 import { drawMapArt, type MapLayerArt } from "./mapart";
-import { drawScenery, lightScenery, wakeScenery, WAKE_MS } from "./art-scenery";
+import {
+  BERRY_DATA,
+  drawScenery,
+  lightScenery,
+  wakeScenery,
+  WAKE_MS,
+  type BerryPicture,
+} from "./art-scenery";
+import { berryBushAt } from "../core/berrybushes";
 import { sceneryAt, sceneryGlows, type SceneryMark } from "../core/scenerymark";
 import { houseGlows } from "../core/villagelights";
 import { HEDGE_NIGHT, isHedgeMap } from "../core/hedgemaze";
@@ -1145,6 +1153,15 @@ export class FarmScene extends Phaser.Scene {
     this.canopies.clear();
     this.woodCanopies.clear();
     this.touch.prune();
+    this.berryArt = [];
+    for (const { objects } of this.scenery)
+      for (const o of objects) {
+        const bush = o.getData(BERRY_DATA) as BerryPicture | undefined;
+        if (!bush || !(o instanceof Phaser.GameObjects.Image)) continue;
+        this.touch.register(`b:${tileKey(bush.x, bush.y)}`, o, "bush");
+        this.berryArt.push({ bush, full: false });
+      }
+    this.checkBerries(true);
     for (const drawn of painted)
       for (const o of drawn.objects) {
         const anchorY = o.data?.get(WOOD_CANOPY_DATA) as number | undefined;
@@ -4946,6 +4963,20 @@ export class FarmScene extends Phaser.Scene {
         );
         return;
       }
+      // A full berry bush is shaken by the host for them (note 152), whoever gets there first.
+      if (
+        !kind &&
+        this.net instanceof GuestSession &&
+        berryBushAt(this.state, this.mapId, at.x, at.y)
+      ) {
+        this.net.sendIntent({
+          kind: "bush-shake",
+          map: this.mapId,
+          x: at.x,
+          y: at.y,
+        });
+        return;
+      }
       // A plain piece of furniture is lifted into the guest's own pack by the host (note 110).
       const piece = isHouseMap(this.mapId)
         ? this.state.furniture.at(this.mapId, at.x, at.y)
@@ -6296,6 +6327,7 @@ export class FarmScene extends Phaser.Scene {
     if (this.lampsWereOn !== on) lightScenery(this.lampArt, on);
     this.lampsWereOn = on;
     this.checkLights();
+    this.checkBerries();
     this.checkShopDoors();
     const season = dateOf(clock.day).season;
     const minutes = this.lightMinutes();
@@ -6458,6 +6490,24 @@ export class FarmScene extends Phaser.Scene {
     // What stood there goes once the new picture has faded in over it.
     this.time.delayedCall(WAKE_MS, () => this.refreshHolds());
   }
+
+  /**
+   * Show the bushes full or bare as they are now (note 152): after a shake, by whoever shook it,
+   * and on a new morning. One that has just been shaken rustles.
+   */
+  private checkBerries(fresh = false): void {
+    for (const b of this.berryArt) {
+      const { x, y, show } = b.bush;
+      const full = this.state.berries.has(this.mapId, x, y);
+      if (full === b.full) continue;
+      b.full = full;
+      const key = `b:${tileKey(x, y)}`;
+      this.touch.settle(key);
+      show(full);
+      if (!full && !fresh) this.touch.poke(key, this.time.now);
+    }
+  }
+  private berryArt: { bush: BerryPicture; full: boolean }[] = [];
 
   /** With other players, a light one of them places, lifts, lights or puts out changes here too (note 129). */
   private checkLights(): void {

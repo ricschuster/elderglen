@@ -1,0 +1,11 @@
+{
+  "bushes": ["bush-a", "bush-b", "bush-small-a", "bush-small-b"],
+  "towns": ["hearthwell"],
+  "fillChance": 0.2,
+  "levelsPerBerry": 4,
+  "xpPerBerry": 1,
+  "seasons": [
+    { "season": "spring", "from": 15, "to": 18, "berry": "salmonberry" },
+    { "season": "fall", "from": 8, "to": 11, "berry": "bramble-berry" }
+  ]
+}

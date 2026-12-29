@@ -1105,6 +1105,32 @@
           "mega-bomb": 2
         }
       }
+    },
+    {
+      "id": "berries-hearthwell",
+      "group": "Places",
+      "label": "Hearthwell, spring 16: every bush full of salmonberries",
+      "patch": {
+        "season": "spring",
+        "dayOfSeason": 16,
+        "weather": "sunny",
+        "minutes": 600,
+        "map": "hearthwell",
+        "berries": true
+      }
+    },
+    {
+      "id": "berries-forest",
+      "group": "Places",
+      "label": "Forest, fall 9: every bush full of bramble berries",
+      "patch": {
+        "season": "fall",
+        "dayOfSeason": 9,
+        "weather": "sunny",
+        "minutes": 600,
+        "map": "forest",
+        "berries": true
+      }
     }
   ]
 }

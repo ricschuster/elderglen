@@ -107,7 +107,7 @@ need 3a).
 
 | Season | Weights |
 | --- | --- |
-| Spring | dandelion 40, daffodil 30, salmonberry 30 |
+| Spring | dandelion 40, daffodil 30 (salmonberry 30 until 2026-12-29; now on bushes only, note 152) |
 | Summer | sweet pea 60, spice berry 40 |
 | Fall | bramble berry 60, crab apple 40 |
 | Winter | winter cress 60, snowdrop 40 |

@@ -2,7 +2,8 @@ import { itemWords } from "./itemwords";
 import { roomWords } from "./hallwants";
 import { openTrunk, trunkClosed, TRUNK_FULL, TRUNK_LINE } from "./orieltrunk";
 import type { MessageKind } from "./messages";
-import type { Outcome } from "./actions";
+import { shakeBush, type Outcome } from "./actions";
+import { berryBushAt } from "./berrybushes";
 import { ringAt, ringOffered } from "./stew";
 import { asPlayer } from "./asplayer";
 import {
@@ -827,6 +828,12 @@ function actionTarget(
         : reported(r);
     });
   }
+  // Berries hang in the village too, which has no ground of its own to pick from (note 152).
+  if (berryBushAt(g, mapId, x, y))
+    return target("Shake the bush", () => ({
+      kind: "act",
+      result: shakeBush(g, mapId, x, y),
+    }));
   const words = actWords(g, map, x, y);
   return target(
     words ??

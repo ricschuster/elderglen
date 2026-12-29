@@ -814,3 +814,9 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
   shared test `tests/interior-reach.test.ts` and the converter
   `scripts/interiors/tmj-to-map.mjs`. Left: the owner's call on the `AISLE_EXCEPTIONS` lists, game code that reads
   `gate` (friendship doors), spouse route code (note 84), the cabin (M4).
+
+## Finished 2026-12-29
+
+- **Tool pictures per grade** (#1194): the smithy, forge, debug menu and dragged icons show a tool at its grade, as the toolbar
+  already did.
+- **Berry bushes** (note 152): the bushes of the village and the wild maps fill with berries, spring 15 to 18 and fall 8 to 11.

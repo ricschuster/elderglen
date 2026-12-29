@@ -494,7 +494,7 @@ SCENERY = {
         # package W2: Hearthwell's gardens
         "garden-fence-left", "garden-fence-mid", "garden-fence-right", "garden-fence-post",
         "garden-wall-a", "garden-wall-b", "garden-wall-left", "garden-wall-right",
-        "bush-small-a", "bush-small-b", "bramble", "fern-small", "fern-medium", "grass-tuft",
+        "bush-small-a", "bush-small-b", "bush-small-a-berries", "bush-small-b-berries", "bramble", "fern-small", "fern-medium", "grass-tuft",
         "bluebells", "dock-leaves", "mushroom-log", "old-stump", "boulder-small", "camp-fire-out",
         "camp-fire-0", "camp-fire-1", "camp-fire-2", "camp-fire-3", "camp-bench", "camp-pack",
         "stepping-stone-a", "stepping-stone-b", "stepping-stone-c", "jetty-shore", "jetty-middle",
@@ -523,7 +523,7 @@ SCENERY = {
         "wedding-arch", "wedding-candles",
         "garden-hedge-a", "garden-hedge-b", "garden-hedge-left", "garden-hedge-right",
         "veg-bed-a", "veg-bed-b", "flower-bed-a", "flower-bed-b", "herb-bed",
-        "bush-a", "bush-b", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
+        "bush-a", "bush-b", "bush-a-berries", "bush-b-berries", "bush-c", "thicket", "fern-large", "foxglove", "log-side", "log-away",
         "dead-trunk", "roots", "boulder-large", "boulder-medium", "toadstools-back",
         "toadstools-front", "camp-tent", "camp-kettle", "signpost", "footbridge", "reeds-a",
         "reeds-b", "bulrushes", "sunk-log",
@@ -627,6 +627,8 @@ SCENERY_ONLY |= {n: ["spring"] for n in PARADE} | {n: ["summer"] for n in CAKES}
 SCENERY_ONLY |= {n: ["summer", "fall", "winter"] for n in BOTH} | {"flower-tub": ["spring", "summer", "fall", "winter"]}
 SCENERY_ONLY |= {"hay-seat": ["spring", "summer", "fall"], "wedding-candles": ["winter"]}
 SCENERY_ONLY |= {n: ["summer", "winter"] for n in LAMPLIGHT if n.startswith(("lantern-basket", "float-"))}
+
+SCENERY_ONLY |= {f"bush-{k}-berries": ["spring", "fall"] for k in ("a", "b", "small-a", "small-b")}
 
 
 def scenery(pal):

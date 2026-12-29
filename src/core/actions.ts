@@ -15,6 +15,7 @@ import {
   forageFloor,
   woodYield,
 } from "./professions";
+import { BERRY_XP, berryBushAt, berryCount } from "./berrybushes";
 import { cropQuality, forageQuality, withQuality } from "./quality";
 import { daysToRipe, endingSeason, growingNights } from "./seedfacts";
 import { FORAGE_XP, harvestXp, type Skill } from "./skills";
@@ -301,6 +302,25 @@ export function forage(
     g.inventory.add(seedId(pick.id));
   }
   return award(g, "foraging", FORAGE_XP, item);
+}
+
+/** Shake the berries off a full bush (note 152): straight into the pack, one kind and quality, no energy. */
+export function shakeBush(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): Outcome {
+  if (g.day.over) return fail("exhausted");
+  const bush = berryBushAt(g, mapId, x, y);
+  if (!bush) return fail("nothing here");
+  const item = withQuality(bush.berry, forageFloor(g.skills, "normal"));
+  const count = berryCount(g.skills.level("foraging"));
+  if (g.inventory.room(item) < count) return fail("backpack full");
+  g.berries.empty(mapId, bush.x, bush.y);
+  g.inventory.add(item, count);
+  noteGathered(g, item, count);
+  return award(g, "foraging", BERRY_XP * count, item);
 }
 
 /** Chance a forage pickup also turns up a flower seed packet (note 91, placeholder). */

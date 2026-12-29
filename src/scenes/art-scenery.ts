@@ -102,6 +102,14 @@ export function lightScenery(
     }
 }
 
+/** On a bush that can bear berries (note 152): its marker's tile, and how to show it full or bare. */
+export const BERRY_DATA = "sceneryBerries";
+export interface BerryPicture {
+  x: number;
+  y: number;
+  show: (full: boolean) => void;
+}
+
 /** One piece of scenery at a tile, moving if it has frames: its shadow, then its picture. */
 export function drawPiece(
   scene: Phaser.Scene,
@@ -153,6 +161,16 @@ export function drawPiece(
     image
       .setData(WOOD_CANOPY_DATA, image.originY * image.height)
       .setData(FADE_ALONE_DATA, piece.texture === undefined);
+  const berries = `${name}-berries`;
+  if (isSceneryName(berries)) {
+    const fullKey = sceneryKey(berries, from);
+    if (scene.textures.exists(fullKey))
+      image.setData(BERRY_DATA, {
+        x: mark.x,
+        y: mark.y,
+        show: (full) => image.setTexture(full ? fullKey : key),
+      } satisfies BerryPicture);
+  }
   const lit = litScenery(name);
   const hasLit = lit && scene.textures.exists(sceneryKey(lit, from));
   // The piece shown now, itself or its lit picture, and its own frames: any piece may move.

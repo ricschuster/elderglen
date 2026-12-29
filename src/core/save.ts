@@ -1,3 +1,4 @@
+import { BerryBushes, type BerrySave } from "./berrybushes";
 import { cropById } from "./crops";
 import { giveBedroomBeds } from "./bedroombed";
 import { giveTrunk, markTrunkGiven } from "./orieltrunk";
@@ -164,6 +165,8 @@ export interface WorldState {
   /** Tea bushes of the farm and the greenhouse (note 97). Not kept in areas. */
   teaBushes: TeaBushes;
   greenhouseTeaBushes: TeaBushes;
+  /** Which bushes of the valley hang full of berries (note 152). */
+  berries: BerryBushes;
   /** Where the repaired greenhouse stands, once moved at the carpenter. Unset: its ruin site. */
   greenhouseSite?: { x: number; y: number };
   /** World flags that are up, such as `secret-log-cleared` (`core/worldflags.ts`). Absent until one is. */
@@ -374,6 +377,7 @@ export function newGame(
     greenhouseSprinklers: new Sprinklers(),
     greenhouseFruitTrees: new FruitTrees(),
     teaBushes: new TeaBushes(),
+    berries: new BerryBushes(),
     greenhouseTeaBushes: new TeaBushes(),
     placed: new PlacedStore(),
     machines: new Machines(),
@@ -586,6 +590,8 @@ interface SaveData {
   at?: ResumeSpot;
   /** The farm field's wild goods, stored so a load does not roll them again. */
   forage?: ForageSave;
+  /** The full berry bushes by map. Absent when there are none, and in older saves. */
+  berries?: BerrySave;
   /** Absent when no upgrade is being built, and in older saves. */
   houseBuild?: HouseBuild;
   /** Absent when no renovation is built, and in older saves. */
@@ -921,6 +927,7 @@ export function serialize(
         }
       : {}),
     forage: home.forage.save(),
+    ...(g.berries.save().length > 0 ? { berries: g.berries.save() } : {}),
     houseBuild: g.houseBuild ? { ...g.houseBuild } : undefined,
     houseRenos: [...g.houseRenos],
     animals: saveAnimals(g.animals),
@@ -1184,6 +1191,7 @@ export function deserialize(text: string): GameState | undefined {
   g.weeds.load(Array.isArray(raw.weeds) ? validWeeds(raw.weeds) : []);
   if (Array.isArray(raw.grass)) g.grass.load(validWeeds(raw.grass));
   g.twigs.load(Array.isArray(raw.twigs) ? validTwigs(raw.twigs) : []);
+  g.berries.load(raw.berries);
   // An area missing from the save keeps its starting world.
   if (isObject(raw.areas))
     for (const [id, a] of Object.entries(raw.areas)) {

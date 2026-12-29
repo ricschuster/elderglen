@@ -372,6 +372,7 @@ export function sleep(
   if (map) layWayside(g, map);
   // The Forest and the other area maps have their own night.
   areasEndDay(g, random);
+  g.berries.endDay(g.day.clock.day, random);
   g.cave.endDay(maps.get(CAVE_MAP).forageSpots, random);
   // Baited pots hold a catch by morning.
   g.pots.endDay(random, {

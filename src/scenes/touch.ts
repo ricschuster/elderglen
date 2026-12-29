@@ -232,6 +232,12 @@ export class TouchMotion {
     if (e) this.wobbles.start(key, e.kind, this.frozenAt ?? now, dir);
   }
 
+  /** Draw `key` whole again now, before its picture is changed. */
+  settle(key: string): void {
+    this.wobbles.drop(key);
+    this.restKey(key);
+  }
+
   /** The keys the player touches this frame: each one just entered starts its wobble. */
   touch(keys: Iterable<string>, now: number, dir: 1 | -1): void {
     for (const key of this.tracker.enter(keys)) this.poke(key, now, dir);
