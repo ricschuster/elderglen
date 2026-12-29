@@ -106,7 +106,7 @@ export function orderProblem(
   const bar = upgradeBar(tier);
   if (gold === undefined || bar === undefined) return "Already the best.";
   // One tool at a time is a placeholder: the Stardew pages do not say (note 44).
-  if (orderOf(g)) return "She is still working on another tool.";
+  if (orderOf(g)) return "The smith is still working on another tool.";
   if (g.money < gold) return "Not enough money.";
   if (g.inventory.count(bar) < UPGRADE_BARS)
     return `You need ${UPGRADE_BARS} ${itemLabel(bar)}s.`;

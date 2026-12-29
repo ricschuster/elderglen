@@ -1,0 +1,143 @@
+{
+  "_note": "Who stands at each counter and how they greet (note 153). `villager` is a cast id; a counter without one has a stall picture. `label` and `item` (or `picture` with a square `crop` of x, y, size) stand in the portrait frame while the keeper is nameless or not yet met. A greeting is 80 letters at most, in the keeper's voice (note 145), one a day in turn.",
+  "counters": {
+    "store": {
+      "villager": "odette",
+      "label": "Store keeper",
+      "item": "parsnip-seed",
+      "greetings": [
+        "Buy six, water six, sell six. I do like an easy sum.",
+        "Prices are on the shelf. My pencil is... somewhere.",
+        "Count your coins, then count your days. Then buy."
+      ]
+    },
+    "fisher": {
+      "villager": "rushie",
+      "label": "Fisher",
+      "item": "plain-bait",
+      "greetings": [
+        "Dry boots again? Ha! Rods on the wall, bait in the smelly tub.",
+        "Plenty of gulls today, and not one of them pays.",
+        "A good rod won't make you a fisher. But it helps! Ha!"
+      ]
+    },
+    "pin": {
+      "villager": "thalwen",
+      "label": "Beach elf",
+      "item": "homeward-pin",
+      "greetings": [
+        "Do look around before I go. I leave today. Tomorrow, perhaps.",
+        "Good day. This pin finds your home. I have not needed mine yet.",
+        "You came over the dry part, on foot? How clever."
+      ]
+    },
+    "trader": {
+      "label": "Road trader",
+      "picture": "scenery-winter-market-trader",
+      "crop": [15, 15, 37],
+      "item": "geode",
+      "greetings": [
+        "Fresh off the road, all of it. Don't ask which road.",
+        "Here today, gone by night. The goods too, I hope.",
+        "Have a look. The cart is lighter every time you do."
+      ]
+    },
+    "rain": {
+      "label": "Rain peddler",
+      "picture": "stall-spring",
+      "crop": [125, 182, 37],
+      "item": "promise-token",
+      "greetings": [
+        "Wet day, good trade. One thing to sell, and it's no umbrella.",
+        "Come in under the awning. Mind the drip.",
+        "Nobody makes a promise in the sun. Not one they'd pay for."
+      ]
+    },
+    "hermit": {
+      "villager": "rosmarin",
+      "label": "Hermit",
+      "item": "elderfruit",
+      "greetings": [
+        "One fruit, one price. Badger says it's too much. He's an owl.",
+        "Goose feathers, a customer! It's this one. There's only the one.",
+        "You came about the fruit. Or was I going to ask you something?"
+      ]
+    },
+    "herb": {
+      "villager": "rundahl",
+      "label": "Herb seller",
+      "item": "fiddlehead-fern",
+      "greetings": [
+        "Picked on a slow walk, with two stops for tea.",
+        "Smell before you buy. It costs nothing, and it's the best part.",
+        "No hurry at all. The herbs took their time too."
+      ]
+    },
+    "furn-human": {
+      "villager": "odette",
+      "label": "Store keeper",
+      "item": "parsnip-seed",
+      "greetings": [
+        "Sit on it before you buy it. A sore back costs more.",
+        "Chairs here, tables there. Four legs each. I counted."
+      ]
+    },
+    "furn-elf": {
+      "villager": "aurelle",
+      "label": "Healer",
+      "item": "honey",
+      "greetings": [
+        "Show me how you sit. I see. The higher chair.",
+        "This wood dried for sixty years. It will not creak."
+      ]
+    },
+    "furn-dwarf": {
+      "villager": "dunmar",
+      "label": "Librarian",
+      "item": "wood",
+      "greetings": [
+        "Each piece has been sat on once, for testing. I kept a record.",
+        "The shelves hold forty books a board. I have counted twice."
+      ]
+    },
+    "furn-wizard": {
+      "villager": "rosmarin",
+      "label": "Hermit",
+      "item": "elderfruit",
+      "greetings": [
+        "That was a... it's in the stew somewhere. It's a chair now.",
+        "Don't count the stars on it. They won't come out right."
+      ]
+    },
+    "smithy": {
+      "villager": "bramwell",
+      "label": "Smith",
+      "item": "coal",
+      "greetings": [
+        "Ore. Coal. Good stuff. Pick.",
+        "Hm. Bad light in here. The ore's fine.",
+        "Coal's dusty. So am I."
+      ]
+    },
+    "smithy-upgrade": {
+      "villager": "bramwell",
+      "label": "Smith",
+      "item": "copper-bar",
+      "greetings": [
+        "Leave it with me. Two days.",
+        "Five bars, and the coin. Then it's better.",
+        "Hm. Seen worse. Hand it over."
+      ]
+    },
+    "smithy-geodes": {
+      "villager": "bramwell",
+      "label": "Smith",
+      "item": "geode",
+      "greetings": [
+        "Put it there. Mind your eyes.",
+        "Plain outside. Could be anything inside.",
+        "One knock. That's all it takes."
+      ]
+    }
+  }
+}

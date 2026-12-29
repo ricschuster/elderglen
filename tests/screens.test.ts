@@ -1646,7 +1646,7 @@ describe("the rest: carpenter, tailor, smiths, gallery, shrine (note 108, group 
     }
     expect(t.send(t.ann, { kind: "smithy-tool", tool: "hoe" })).toBeUndefined();
     expect(t.send(t.ann, { kind: "smithy-tool", tool: "axe" })).toBe(
-      "She is still working on another tool.",
+      "The smith is still working on another tool.",
     );
     expect(t.send(t.bo, { kind: "smithy-tool", tool: "axe" })).toBeUndefined();
     expect(g.toolOrder).toBeUndefined();

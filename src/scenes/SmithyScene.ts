@@ -1,191 +1,210 @@
-import { withArticle } from "../core/itemwords";
-import Phaser from "phaser";
-import { itemById } from "../core/items";
-import type { GameState } from "../core/save";
 import { CRACK_FEE, GEODE_KINDS } from "../core/geodes";
+import { itemById } from "../core/items";
+import { itemWords, withArticle } from "../core/itemwords";
+import { keeperShown } from "../core/shopkeepers";
 import {
-  orderProblem,
   orderOf,
   orderReady,
   TIER_NAMES,
   UPGRADABLE,
   UPGRADE_BARS,
+  UPGRADE_DAYS,
   upgradeBar,
   upgradeCost,
+  type Upgradable,
 } from "../core/upgrades";
-import { iconKey, TOOL_ICONS, toolTierKey } from "./art";
-import { oreRows } from "./ore-rows";
-import { frame, Menu, type Row, hintLine } from "./panel";
-import { STATE_KEY } from "./state";
-import type { Intent } from "../core/protocol";
-import { closeWhenDone, dispatch, followGuest } from "./guestlive";
+import { TOOL_ICONS, toolTierKey } from "./art";
+import { ask } from "./ask";
+import { CounterScene, type CounterRow } from "./CounterScene";
+import { closeWhenDone, dispatch } from "./guestlive";
+import { oreBuying, oreGoods } from "./ore-rows";
 
 /**
- * The Hearthwell smithy counter (notes 44, 69 and 77): tool upgrades, geode
- * cracking, and ore and coal at the dwarf's prices (owner, 2026-11-10, as
- * Stardew's blacksmith). Nobody here buys a geode uncracked (owner answer 7).
- * Weapons and the furnace gift are the dwarf's (`SmithScene`). The farm is
- * paused behind this screen.
+ * The Hearthwell smithy counter (notes 44, 69, 77 and 153). It asks first: ore and coal at the
+ * dwarf's prices (owner, 2026-11-10, as Stardew's blacksmith), tool upgrades, or geode cracking,
+ * each on the shared shop screen. Nobody here buys a geode uncracked (owner answer 7). Weapons
+ * and the furnace gift are the dwarf's (`SmithScene`).
  */
-export class SmithyScene extends Phaser.Scene {
-  private state!: GameState;
-  private menu!: Menu;
-  private money!: Phaser.GameObjects.Text;
-  private message!: Phaser.GameObjects.Text;
 
+const TOOL_NAMES: Record<Upgradable, string> = {
+  hoe: "hoe",
+  can: "watering can",
+  pickaxe: "pickaxe",
+  axe: "axe",
+};
+
+/** "Steel watering can" */
+const graded = (tool: Upgradable, tier: number): string =>
+  `${TIER_NAMES[tier]} ${TOOL_NAMES[tool]}`;
+
+export class SmithyScene extends CounterScene {
   constructor() {
     super("smithy");
   }
 
-  init(): void {
-    this.state = this.registry.get(STATE_KEY) as GameState;
-  }
-
   create(): void {
-    const { money, message } = frame(this, "The smithy", () => this.close());
-    this.money = money;
-    this.message = message;
-    hintLine(
-      this,
-      "Arrows: move   Enter: first button   Space: second   Esc: close",
-    );
-    this.menu = new Menu(this, {
-      x: 24,
-      y: 64,
-      w: 600,
-      title: "Tools, geodes and ore",
-      buttonsOnly: true,
-    });
-    const kb = this.input.keyboard;
-    kb?.on("keydown-UP", () => this.menu.move(-1));
-    kb?.on("keydown-DOWN", () => this.menu.move(1));
-    kb?.on("keydown-ENTER", () => this.menu.press(0));
-    kb?.on("keydown-SPACE", () => this.menu.press(1));
-    this.menu.setFocus(true);
-    followGuest(
-      this,
-      () => this.refresh(),
-      (text) => this.message.setText(text),
-    );
     closeWhenDone(this);
-    this.refresh();
-  }
-
-  private say(text: string): void {
-    this.message.setText(text);
-    this.refresh();
-  }
-
-  /** Send an action through the dispatcher (note 108 group 5). `done` is the line when it worked; a guest's answer comes later. */
-  private act(intent: Intent, done: string): void {
-    const why = dispatch(this.state, intent);
-    if (why === "sent") return;
-    this.say(why ?? done);
-  }
-
-  private refresh(): void {
     const g = this.state;
-    this.money.setText(`Money ${g.money}g`);
-    const rows: Row[] = [];
-    for (const kind of GEODE_KINDS) {
-      const have = g.inventory.count(kind);
-      if (have < 1) continue;
-      const def = itemById(kind)!;
+    const order = orderOf(g);
+    const ready = order && orderReady(g) ? order : undefined;
+    const tool = ready && TOOL_NAMES[ready.tool];
+    ask(
+      this,
+      keeperShown(g, "smithy"),
+      tool ? `Your ${tool} is done. Good as new. Better.` : "Hm. What is it?",
+      [
+        ...(tool
+          ? [
+              {
+                text: `Collect your ${tool}`,
+                run: () => {
+                  this.upgrades();
+                  this.collect();
+                },
+              },
+            ]
+          : []),
+        { text: "Shop", run: () => this.shop() },
+        { text: "Upgrade tools", run: () => this.upgrades() },
+        { text: "Crack geodes", run: () => this.geodes() },
+        { text: "Leave", run: () => this.close() },
+      ],
+    );
+  }
+
+  private shop(): void {
+    const g = this.state;
+    this.openCounter({
+      title: "The smithy: ore and coal",
+      keeper: "smithy",
+      rows: () => oreGoods(g, (i, done) => this.act(i, done)),
+      buys: oreBuying(g, (i) => dispatch(g, i)),
+    });
+  }
+
+  private geodes(): void {
+    this.openCounter({
+      title: "The smithy: geodes",
+      keeper: "smithy-geodes",
+      rows: () => this.geodeRows(),
+    });
+  }
+
+  private upgrades(): void {
+    this.openCounter({
+      title: "The smithy: tools",
+      keeper: "smithy-upgrade",
+      rows: () => this.toolRows(),
+    });
+  }
+
+  private geodeRows(): CounterRow[] {
+    const g = this.state;
+    const rows = GEODE_KINDS.filter((k) => g.inventory.count(k) > 0).map(
+      (kind): CounterRow => ({
+        name: `Crack ${withArticle(itemWords(kind))}`,
+        item: kind,
+        have: g.inventory.count(kind),
+        coin: CRACK_FEE,
+        about: `${itemById(kind)!.name}: the smith splits it open, and what is inside is yours.`,
+        run: () => this.crack(kind),
+      }),
+    );
+    if (rows.length > 0) return rows;
+    return [
+      {
+        name: "Crack a geode",
+        item: GEODE_KINDS[0]!,
+        why: "You have none",
+        about: "Geodes turn up in the rocks of the Mines.",
+        run: () => this.refuse("You have no geode to crack."),
+      },
+    ];
+  }
+
+  private crack(kind: string): void {
+    const counts = () => {
+      const all = new Map<string, number>();
+      for (const s of this.state.inventory.save())
+        if (s) all.set(s.id, (all.get(s.id) ?? 0) + s.count);
+      return all;
+    };
+    const before = counts();
+    this.act(
+      { kind: "smithy-crack", geode: kind },
+      () => {
+        const got = [...counts()].find(([id, n]) => n > (before.get(id) ?? 0));
+        if (!got) return `It splits open: ${itemWords(kind)} cracked.`;
+        const n = got[1] - (before.get(got[0]) ?? 0);
+        return `It splits open: ${itemWords(got[0])}${n > 1 ? ` x${n}` : ""}.`;
+      },
+      "mine.geode",
+    );
+  }
+
+  private collect(): void {
+    const order = orderOf(this.state);
+    if (!order) return;
+    this.act(
+      { kind: "smithy-collect" },
+      `Your ${TOOL_NAMES[order.tool]} is now ${TIER_NAMES[order.tier]?.toLowerCase()}.`,
+      "ui.confirm",
+    );
+  }
+
+  /** Hand a tool over for its next grade, or collect it (note 44). */
+  private toolRows(): CounterRow[] {
+    const g = this.state;
+    const order = orderOf(g);
+    const rows: CounterRow[] = [];
+    if (order) {
+      const ready = orderReady(g);
+      const name = graded(order.tool, order.tier);
       rows.push({
-        label: `Crack ${withArticle(def.name.toLowerCase())}`,
-        icon: iconKey(kind),
-        detail: `${CRACK_FEE}g  have ${have}`,
-        buttons: [
-          {
-            text: "Crack",
-            run: () =>
-              this.act(
-                { kind: "smithy-crack", geode: kind },
-                `It splits open: ${def.name.toLowerCase()} cracked.`,
-              ),
-          },
-        ],
+        name: ready ? `Collect: ${name.toLowerCase()}` : name,
+        icon: toolTierKey(TOOL_ICONS[order.tool], order.tier),
+        ...(ready ? {} : { why: `Ready on day ${order.readyDay}` }),
+        about: ready
+          ? "It is done. Take it back."
+          : "The smith has it on the anvil. One tool at a time.",
+        run: () =>
+          ready
+            ? this.collect()
+            : this.refuse(`It will be ready on day ${order.readyDay}.`),
       });
     }
-    if (GEODE_KINDS.every((k) => g.inventory.count(k) < 1))
-      rows.push({
-        label: "Crack a geode",
-        detail: "You have none",
-        dim: true,
-        buttons: [],
-      });
-    rows.push(...this.toolRows());
-    rows.push(...oreRows(g, (i, done) => this.act(i, done)));
-    this.menu.setRows(rows);
-  }
-
-  /** The tool upgrade rows: hand a tool over, or collect it (note 44). */
-  private toolRows(): Row[] {
-    const g = this.state;
-    const names = {
-      hoe: "Hoe",
-      can: "Watering can",
-      pickaxe: "Pickaxe",
-      axe: "Axe",
-    };
-    const order = orderOf(g);
-    const rows: Row[] = [];
-    if (order && orderReady(g))
-      rows.push({
-        label: `Your ${names[order.tool].toLowerCase()} is ready`,
-        icon: toolTierKey(TOOL_ICONS[order.tool], order.tier),
-        detail: TIER_NAMES[order.tier] ?? "",
-        buttons: [
-          {
-            text: "Collect",
-            run: () =>
-              this.act(
-                { kind: "smithy-collect" },
-                `Your ${names[order.tool].toLowerCase()} is now ${TIER_NAMES[order.tier]?.toLowerCase()}.`,
-              ),
-          },
-        ],
-      });
-    else if (order)
-      rows.push({
-        label: `${names[order.tool]} at the smithy`,
-        icon: toolTierKey(TOOL_ICONS[order.tool], order.tier),
-        detail: `Ready on day ${order.readyDay}`,
-        dim: true,
-        buttons: [],
-      });
     for (const tool of UPGRADABLE) {
+      if (order?.tool === tool) continue;
       const tier = g.toolTiers[tool];
-      const cost = upgradeCost(tier);
+      const coin = upgradeCost(tier);
       const bar = upgradeBar(tier);
-      const label = `${names[tool]} (${TIER_NAMES[tier]})`;
-      const icon = toolTierKey(TOOL_ICONS[tool], tier);
-      if (cost === undefined || bar === undefined) {
-        rows.push({ label, icon, detail: "Best", dim: true, buttons: [] });
-        continue;
-      }
-      rows.push({
-        label,
-        icon,
-        detail: `${TIER_NAMES[tier + 1]}: ${cost > 0 ? `${cost}g and ` : ""}${UPGRADE_BARS} ${itemById(bar)?.name.toLowerCase()}s`,
-        dim: orderProblem(g, tool) !== undefined,
-        buttons: [
-          {
-            text: "Hand over",
-            run: () =>
-              this.act(
-                { kind: "smithy-tool", tool },
-                "It will be ready in two days.",
-              ),
-          },
-        ],
-      });
+      const best = coin === undefined || bar === undefined;
+      const next = best ? tier : tier + 1;
+      const run = () =>
+        this.act(
+          { kind: "smithy-tool", tool },
+          "It will be ready in two days.",
+        );
+      const icon = toolTierKey(TOOL_ICONS[tool], next);
+      if (best)
+        rows.push({
+          name: graded(tool, tier),
+          icon,
+          why: "The best there is",
+          about: `Your ${TOOL_NAMES[tool]} cannot be made any better.`,
+          run,
+        });
+      else
+        rows.push({
+          name: graded(tool, next),
+          icon,
+          coin,
+          goods: [{ id: bar, n: UPGRADE_BARS }],
+          ...(order ? { why: "Smith is busy" } : {}),
+          about: `Hand over your ${graded(tool, tier).toLowerCase()} and get it back better in ${UPGRADE_DAYS} days.`,
+          run,
+        });
     }
     return rows;
-  }
-
-  private close(): void {
-    this.scene.stop();
-    this.scene.resume("farm");
   }
 }

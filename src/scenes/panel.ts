@@ -1,7 +1,6 @@
 import { deviceWords } from "../core/keywords";
 import { loadDeviceSettings } from "./storage";
 import { hallMark } from "./hall-mark";
-import { picture } from "./pixel-marks";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { fitIcon } from "./icon-fit";
@@ -127,8 +126,8 @@ export interface Row {
   dim?: boolean;
   /** Greyed, though it still takes a press (to say why not). */
   faded?: boolean;
-  /** A coin stands after `detail`, which is then a price. */
-  coin?: boolean;
+  /** What it costs (note 153): each part a number and its picture, after `detail`, the coin last. */
+  price?: readonly { text: string; icon: string }[];
   buttons: RowButton[];
 }
 
@@ -450,22 +449,24 @@ export class Menu {
         .setOrigin(0, 0.5)
         .setAlpha(alpha);
       this.objects.push(label);
-      if (row.detail) {
-        const end = x + w - row.buttons.length * (bw + 4) - 12;
-        const detailX = row.coin ? end - 28 : end;
-        if (row.coin)
-          this.objects.push(
-            this.scene.add
-              .image(
-                end - 11,
-                ry + this.rowH / 2 - 2,
-                picture(this.scene, "mark-coin"),
-              )
-              .setScale(2)
-              .setAlpha(alpha),
-          );
+      if (row.detail || row.price) {
+        const mid = ry + this.rowH / 2 - 2;
+        let end = x + w - row.buttons.length * (bw + 4) - 12;
+        for (const part of [...(row.price ?? [])].reverse()) {
+          // The coin at twice its 11 pixels, an item at twice its 16.
+          const size = part.icon === "mark-coin" ? 22 : 32;
+          const image = this.scene.add.image(end - size / 2, mid, part.icon);
+          this.objects.push(fitIcon(image, part.icon, size).setAlpha(alpha));
+          const words = this.scene.add
+            .text(end - size - 6, mid, part.text, TEXT.body)
+            .setOrigin(1, 0.5)
+            .setAlpha(alpha);
+          this.objects.push(words);
+          end -= size + 6 + words.width + 16;
+        }
+        const detailX = end;
         const detail = this.scene.add
-          .text(detailX, ry + this.rowH / 2 - 2, row.detail, {
+          .text(detailX, mid, row.detail ?? "", {
             ...TEXT.small,
             align: "right",
             // Wrap into the room between the label and the buttons, not over the label.

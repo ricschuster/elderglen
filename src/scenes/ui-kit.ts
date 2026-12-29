@@ -498,19 +498,24 @@ export function tab(
   return { hit: area, parts: [face, pic, area, join] };
 }
 
-/** A name plate that ends at `right`, centred on y, as wide as its name: light words on dark oak. */
+/**
+ * A name plate that ends at `right` (or has its middle there), centred on y, as wide as its name:
+ * light words on dark oak.
+ */
 export function nameplate(
   scene: Phaser.Scene,
   right: number,
   y: number,
   name: string,
+  middle = false,
 ): { destroy(): void }[] {
   const text = scene.add
     .text(0, y - 1, name, { ...TEXT.body, color: INK.light })
     .setOrigin(0.5);
   const w = Math.ceil((text.width + 32) / UNIT) * UNIT;
-  const plate = nine(scene, "ui-nameplate", right - w, y - 20, w, 40);
-  text.setX(right - w / 2);
+  const left = middle ? Math.round(right - w / 2) : right - w;
+  const plate = nine(scene, "ui-nameplate", left, y - 20, w, 40);
+  text.setX(left + w / 2);
   scene.children.moveBelow(plate, text);
   return [plate, text];
 }
