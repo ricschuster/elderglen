@@ -7,3 +7,5 @@ Claude draws the first version from the same sheet.
   that the pencil drawing starts fresh.
 - **Fixed** is what the game already shows or the story says; the portrait must agree with it. **Open** is the artist's.
 - When a pencil drawing comes in, it takes the place of Claude's version.
+- **To draw from, use the PDF:** `node scripts/portraits/sheets.mjs` prints every sheet as one Letter page with a blank square
+  to `art-source/build/portrait-sheets/` (git-ignored). The text here is its source.
