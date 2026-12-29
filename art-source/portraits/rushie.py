@@ -24,7 +24,7 @@ with tilt(-5, 32, 52):
     p.part(shape((47, 43, 1), (54, 41), (59, 36), (62, 29, 1), (54, 29), (47, 32, 1)), "dirt1",
            [(shape((48, 40), (54, 37.5), (59, 32), (53, 32.5), (48, 35)), "bark3")], "bark1")
     # Head: wide and low, all cheek.
-    face = shape((32, 15), (42, 17), (48.5, 24), (49.5, 33), (47.5, 41), (42, 48), (36, 52), (29, 52), (22.5, 48.5), (17, 42), (14.8, 34), (16, 25), (22, 17))
+    face = shape((32, 15), (42, 17), (48.5, 24), (49.5, 33), (48, 41), (44.5, 48), (37, 52), (28, 52), (20.5, 49), (16.3, 42), (14.8, 34), (16, 25), (22, 17))
     p.part(face, "dirt1", [
         (shape((13, 18, 1), (36, 18, 1), (39, 27), (36, 36), (27, 44), (15, 42, 1)), "roof3"),
         (shape((44, 20, 1), (52, 27, 1), (52, 44, 1), (40, 53, 1), (29, 53, 1), (39, 48), (46, 41), (47.5, 32)), "bark3"),
@@ -37,18 +37,18 @@ with tilt(-5, 32, 52):
         (shape((17, 21, 1), (20, 16, 1), (25, 13, 1), (23, 17, 1), (19, 23, 1)), "siding3"),
     ], "bark0")
 FACE = {"K": "bark0", "b": "timber0", "P": "water0", "I": "water3", "i": "water5", "W": "linen4", "w": "linen3",
-        "1": "bark1", "3": "bark3", "4": "skin2", "F": "fruit2"}
+        "1": "bark1", "3": "bark3", "4": "skin2", "F": "skin2", "T": "siding7", "L": "roof4", "R": "roof3", "D": "dirt1"}
 # Brows: one easy, one up.
-p.rows(20, 29, FACE, "..bbbbb.", "bbbbbbbb", "bb......")
-p.rows(36, 25, FACE, "..bbbbb.", "bbbbbbbb")
-# Eyes: one half shut against the glare, one wide.
-p.rows(19, 34, FACE, "..33333..", "KKKKKKKKK", ".KWIPPIWK", "..WIPPIw.", "..wIiiw..", "...333...")
-p.rows(36, 30, FACE, "..33333...", ".KKKKKKKKK", "KWIPPIWWK.", ".WIPPIWW.", ".WIPPIWw.", "..IiiIw..", "...3333..")
-p.dots("linen4", (23, 36), (39, 32))
-# Nose: short and round.
-p.rows(30, 36, FACE, ".44.", ".44.", ".44.", "34443", ".333.")
-# Mouth: closed, and all to one side.
-p.rows(26, 43, FACE, "............1", "..........11.", "1..FF.1111...", ".111111FF....", "..FFFFFF.....", "....33.......")
-# A gold ring in the low ear.
-p.rows(5, 40, {"g": "gold2", "G": "gold3", "d": "gold0"}, ".g.", "G.d", "g.d", ".d.")
+p.rows(20, 28, FACE, "..bbbbb.", "bbbbbbbb", "bb......")
+p.rows(36, 26, FACE, "..bbbbb.", "bbbbbbbb")
+# Eyes: one lid half down against the glare.
+p.rows(19, 32, FACE, "..33333..", ".DDDDDDD.", "KKKKKKKKK", ".KWIPPIWK", "..wwiiw..", "..33333..")
+p.rows(36, 31, FACE, "..33333...", ".KKKKKKKK.", "KWIPPIWWKK", ".WIPPIWW..", "..wiiww...", "...3333...")
+p.dots("linen4", (22, 35), (39, 33))
+# Nose: a round button with wide wings.
+p.rows(28, 33, FACE, "...R3...", "...R3...", "...R3...", "..RR33..", ".RRLL33.", "RRRLRD33", "31D33113", "..3333..")
+# One line beside the smile.
+p.dots("bark3", (24, 42), (23, 43), (23, 44))
+# The grin, all to one side.
+p.rows(26, 42, FACE, "............1.", "...........11.", "1........1111.", ".11111111TT1..", "..TTTTTTT11...", "...111111.....", "....FFFF......")
 p.save("rushie")

@@ -9,11 +9,11 @@ p.part(shape((18, 20, 1), (15, 40), (13, 64, 1), (52, 64, 1), (50, 40), (46, 20,
 p.part(shape((26, 40, 1), (38, 40, 1), (38.5, 52), (41, 60, 1), (24, 60, 1), (26.5, 53)), "skin5", [
     (shape((25, 40, 1), (40, 39, 1), (41, 60, 1), (35, 60, 1), (34, 52), (26, 47.5, 1)), "skin4"),
 ], "skin2")
-p.part(shape((9, 64, 1), (12, 60), (19, 57), (26, 54, 1), (32, 57), (38.5, 54, 1), (46, 57), (53, 60), (56, 64, 1)), "limewash5", [
-    (shape((38, 53, 1), (57, 56, 1), (57, 65, 1), (43, 65, 1), (41, 59)), "limewash4"),
+p.part(shape((9, 64, 1), (12, 60), (19, 57), (26, 54, 1), (32, 57), (38.5, 54, 1), (46, 57), (53, 60), (56, 64, 1)), "limewash6", [
+    (shape((38, 53, 1), (57, 56, 1), (57, 65, 1), (43, 65, 1), (41, 59)), "glass3"),
 ], "limewash1", "limewash2")
-p.fill(stroke((26, 57), (32, 60), (39, 57), width=1), "limewash3")
-p.fill(stroke((32, 60), (32, 64), width=1), "limewash3")
+p.fill(stroke((26, 57), (32, 60), (39, 57), width=1), "glass2")
+p.fill(stroke((32, 60), (32, 64), width=1), "glass2")
 
 # The far ear, half behind the hair.
 p.part(shape((18, 33, 1), (12, 29), (8, 23), (5.5, 14, 1), (12, 19), (18, 25, 1)), "skin5",
@@ -50,12 +50,14 @@ p.rows(32, 20, FACE, ".bbbbb...", "bb...bbb.")
 p.rows(19, 23, FACE, "..3333..", ".444444.", ".KKKKKKK", "KWIPPIWK", ".WIPPIW.", ".wIiiIw.", "..333...")
 p.rows(31, 23, FACE, "..33333..", ".4444444.", "KKKKKKKK.", ".WIPPIWWK", ".WIPPIWW.", ".wIiiIww.", "...3333..")
 p.dots("linen4", (21, 26), (34, 26))
-# Nose: small and straight.
-p.rows(27, 29, FACE, "...4", "...4", "...4", "..44", "3..3", ".23.")
+# Nose: small and straight, shaded down to the tip.
+p.rows(27, 28, FACE, "...43", "...43", "...43", "...43", "..443", "..443", "3..33", ".233.")
 # Mouth: closed, kind.
 p.rows(25, 38, FACE, "2......2", ".222222.", "..FFFF..", "...44...")
 # The hair edge runs clean behind the neck.
 p.dots("thatch4", (45, 39), (45, 49))
 p.dots("thatch5", (18, 49))
 p.dots("thatch3", (19, 49))
+p.dots("thatch4", (44, 39), (20, 49))
+p.idx[63, [9, 55]] = p.idx[0, 0]
 p.save("aurelle")

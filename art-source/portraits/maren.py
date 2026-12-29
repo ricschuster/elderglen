@@ -24,24 +24,28 @@ p.part(face, "dirt1", [
 # Hair flying loose from a side part.
 p.part(shape((25, 4.5, 1), (17.5, 9), (15, 18), (12, 27), (14.5, 34), (12, 41, 1), (16.5, 38), (18, 32, 1), (17.5, 25), (20, 15), (26, 10, 1)), "timber1", [
     (stroke((23, 9), (18, 18), (16, 30), width=1.2), "timber0"),
+    (stroke((20, 12), (16, 20), (14.5, 28), width=1), "timber2"),
 ], "bark0")
 p.part(shape((23, 4.5, 1), (34, 1.5), (45, 5), (52, 14), (54, 25), (52.5, 33), (56, 41), (53, 46, 1), (48.5, 42), (46, 47, 1), (46, 38), (47.5, 30), (45.5, 20), (38, 13), (24, 11, 1)), "timber1", [
     (stroke((28, 9), (40, 11), (48, 21), (49, 34), (51, 42), width=1.6), "timber0"),
     (shape((50, 10, 1), (57, 24, 1), (58, 46, 1), (53, 44, 1), (51, 32), (52, 22)), "timber0"),
-    (shape((31, 4, 1), (40, 4.5, 1), (46, 9, 1), (47, 12, 1), (39, 7.5, 1)), "timber2"),
+    (shape((25, 7.5, 1), (30, 4), (37, 3.5), (39, 5), (32, 6.5), (27, 9.5, 1)), "timber2"),
+    (stroke((33, 9), (43, 12), (49, 20), (51, 30), width=1), "timber2"),
+    (stroke((47, 34), (49, 40), (51, 44), width=1), "timber2"),
 ], "bark0")
 
 FACE = {"K": "bark0", "b": "timber0", "P": "trim0", "I": "bark2", "i": "bark4", "W": "linen4", "w": "linen3",
-        "0": "bark0", "1": "bark1", "3": "bark3", "4": "skin2", "D": "dirt1", "F": "fruit2", "T": "siding7"}
+        "0": "bark0", "1": "bark1", "3": "bark3", "4": "skin2", "D": "dirt1", "F": "fruit2", "T": "siding7", "L": "roof4", "R": "roof3"}
 # Brows: up, ready for you.
 p.rows(20, 19, FACE, "..bbbbb.", "bbbbbbbb", "bb......")
 p.rows(35, 19, FACE, ".bbbbb...", "bbbbbbbb.", "......bbb")
-# Eyes: large and bright.
-p.rows(19, 24, FACE, "...3333..", "..KKKKKK.", ".KWIPPIWK", "KKWIPPIW.", "..WIPPIW.", "..wIiiI..", "...3333..")
-p.rows(35, 24, FACE, "..33333..", ".KKKKKKK.", "KWIPPIWWK", ".WIPPIWWK", ".WIPPIWw.", "..IiiIw..", "...3333..")
-p.dots("linen4", (22, 26), (37, 26))
-# Nose: short and round.
-p.rows(28, 32, FACE, ".44.", ".44.", "34443", ".333.")
-# The grin: one clean band of light.
-p.rows(24, 38, FACE, "1...........1", ".11111111111.", "..TTTTTTTTT..", "...1111111...", "....FFFFF....")
+# Eyes: almond, the grin pushing the lower lids up.
+p.rows(19, 25, FACE, "..KKKKK..", ".KWIPPIKK", "KKWIPPIWK", "..wIiiW..", "...3333..")
+p.rows(35, 25, FACE, "..KKKKKK..", ".KWIPPIWK.", "KWWIPPIWKK", "..WIiiWw..", "..33333...")
+p.dots("linen4", (22, 26), (38, 26))
+# Nose: full and round, lit down the bridge.
+p.rows(27, 25, FACE, "...RD3...", "...RD3...", "...RD3...", "...RD3...", "...RR33..", "..RLR33..", ".RRLLR33.", "DRRRRR331", "311D33113", "..33333..")
+# The grin: one clean band of light, the cheeks lifted over it.
+p.rows(38, 34, FACE, ".RRR.", "RRRR.")
+p.rows(23, 37, FACE, "1.............1", ".1...........1.", ".1111111111111.", "..TTTTTTTTTTT..", "...TTTTTTTTT...", "....1111111....", ".....FFFFF.....")
 p.save("maren")

@@ -21,7 +21,7 @@ p.part(shape((46, 40, 1), (52, 41), (57, 39), (61, 34.5, 1), (56, 31.5), (51, 30
 # Head: a heart, wide across the brow, small in the chin.
 face = shape((32, 14), (41, 16), (47, 23), (48, 33), (46, 41), (40.5, 48), (34, 52), (29.5, 52), (23.5, 48), (18, 41.5), (16, 33), (17, 23), (23, 16))
 p.part(face, "skin3", [
-    (shape((16, 14, 1), (38, 14, 1), (40, 24), (38, 34), (30, 42), (17, 40, 1)), "skin4"),
+    (shape((16, 14, 1), (38, 14, 1), (40, 23), (37.5, 32), (33, 38), (29, 44), (24, 50, 1), (14, 46, 1)), "skin4"),
     (shape((43, 18, 1), (50, 24, 1), (50, 40, 1), (35, 54, 1), (29, 54, 1), (38, 48), (43.5, 41), (45, 32)), "skin2"),
 ], "skin1")
 
@@ -43,19 +43,20 @@ p.part(shape((28, 11, 1), (38, 10.5), (46, 15), (50, 24), (50, 35), (47.5, 40, 1
 ], "bark2")
 braid([(14.5, 41.5, 3.5, 3.5), (13, 47, 4.5, 4), (11, 52.5, 4.5, 4), (13, 58, 4.5, 4)], "gold1", "gold0", "amber3", "bark2")
 braid([(49.5, 40.5, 3.5, 3.5), (51, 46, 4, 4), (53, 51.5, 4.5, 4), (51, 57, 4.5, 4)], "gold1", "gold0", "gold1", "bark2")
-FACE = {"K": "bark1", "b": "bark3", "P": "leaf1", "I": "leaf3", "i": "leaf5", "W": "linen4", "w": "linen3",
-        "1": "skin1", "2": "skin2", "3": "skin3", "4": "skin4", "F": "fruit3"}
+FACE = {"K": "bark1", "b": "bark3", "P": "leaf1", "I": "needle3", "i": "needle4", "W": "linen4", "w": "linen3",
+        "1": "skin1", "2": "skin2", "3": "skin3", "4": "skin4", "F": "fruit3", "0": "skin0", "5": "skin5"}
 # Brows: both up, one more than the other.
 p.rows(21, 24, FACE, "...bbbb.", ".bbbbbbb", "bb......")
 p.rows(36, 25, FACE, ".bbbb...", "bbbbbbb.", "......bb")
-# Eyes: large, sliding off to the side.
-p.rows(19, 29, FACE, "...3333...", "..KKKKKKK.", ".KWWIPPIWK", "KKWWIPPIW.", "..WWIPPIW.", "..wwIiiI..", "...3333...")
-p.rows(35, 29, FACE, "..2222....", ".KKKKKKK..", "KWWIPPIWK.", ".WWIPPIWKK", ".WWIPPIW..", "..wIiiI...", "...2222...")
-p.dots("linen4", (24, 31), (39, 31))
+# Eyes: round, slid off to the side.
+p.rows(19, 29, FACE, "...3333...", "..KKKKKK..", "KKWWIPPIWK", "..WWIPPIW.", "..wwwiiw..", "...3333...")
+p.rows(35, 29, FACE, "..2222....", ".KKKKKKK..", "KWWWIPPIK.", ".WWWIPPIWK", "..wwwiiw..", "...2222...")
+p.dots("linen4", (23, 31), (39, 31))
 # A short nose, turned up.
-p.rows(30, 37, FACE, ".44.", ".44.", "2443", ".222")
-# Mouth: open on a word that has not come.
-p.rows(27, 43, FACE, ".........", ".1111111.", "..22222..", "...FFF...", "...222...")
+p.rows(29, 33, FACE, "..43..", "..43..", "..433.", ".5533.", ".55332", "244332", ".12212")
+# Mouth: parted on a word that has not come.
+p.rows(28, 43, FACE, "........", "1111111.", ".00000..", "..FFF...", "..222...")
+p.idx[30, 51] = p.idx[0, 0]
 # Straw.
 p.fill(stroke((10, 51), (15, 54), width=1), "gold3")
 p.save("dilly")
