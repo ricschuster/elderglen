@@ -204,6 +204,9 @@ await farm((g, f) => {
   f.scene.launch("carpenter");
 });
 await sleepMs(500);
+// The carpenter asks first (note 153): building work.
+await p.keyboard.press("Digit2");
+await sleepMs(500);
 await farm((g) => g.scene.getScene("carpenter").place("greenhouse", "move"));
 await sleepMs(500);
 const row = await farm((g, f) => f.scene.isActive("placement"));

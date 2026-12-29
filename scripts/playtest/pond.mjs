@@ -178,14 +178,19 @@ if (s.out) {
 await toStage(p, "farm-pond-to-order");
 await bot.dismissModals();
 // Through the carpenter's menu: the Fish pond row's Place button, then the placement screen.
+// The carpenter asks first (note 153): building work is the second answer.
+await p.evaluate(() => {
+  window.__game.scene.getScenes(true)[0].scene.launch("carpenter");
+});
+await sleepMs(600);
+await p.keyboard.press("Digit2");
+await sleepMs(600);
 const ord = await p.evaluate(async () => {
   const m = await import("/src/core/pond.ts");
   const g = window.__game;
   const s = g.registry.get("state");
   const prob = m.pondOrderProblem(s);
   const before = s.money;
-  g.scene.getScenes(true)[0].scene.launch("carpenter");
-  await new Promise((r) => setTimeout(r, 600));
   const c = g.scene.getScene("carpenter");
   c.placePond();
   await new Promise((r) => setTimeout(r, 600));
