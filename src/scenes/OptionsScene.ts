@@ -273,13 +273,13 @@ export class OptionsScene extends Phaser.Scene {
         })),
       },
       {
-        label: "Goal line",
-        detail: "what to try next, under the clock",
+        label: "Hints",
+        detail: "your next goal, and lights to it",
         buttons: [true, false].map((on) => ({
           toggle: true,
-          text: this.mark(s.goalLine === on, on ? "On" : "Off"),
+          text: this.mark(s.hints === on, on ? "On" : "Off"),
           run: () => {
-            s.goalLine = on;
+            s.hints = on;
             this.refresh();
           },
         })),

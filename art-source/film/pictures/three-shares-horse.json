@@ -1,0 +1,42 @@
+{
+  "picture": "three-shares-horse.png",
+  "still": "three-shares-horse-still.png",
+  "note": "The picture is the plains without the walkers; the still is everything at rest. Order: picture, fire, walk, grass. Cells abut: cell n starts at n * cell width.",
+  "walk": {
+    "file": "three-shares-horse-walk.png",
+    "cell": [285, 165],
+    "y": 164,
+    "cells": 12,
+    "order": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "fps": 9,
+    "step": 8,
+    "x": 72,
+    "rest": {
+      "cell": 3,
+      "x": 184
+    },
+    "note": "The horse and its leader walk right together. For cell count c from 0: draw cell c % 12 with its left edge at x + 8 * c. The step must be 8 whole pixels a cell or the feet slide; change only fps to change the pace (9 is 72 pixels a second, so 3.5 seconds go 252 pixels). Start later in the count, or shift x, to place them. Half clear pixels under them are their shade."
+  },
+  "fire": {
+    "file": "three-shares-horse-fire.png",
+    "cell": [19, 29],
+    "x": 159,
+    "y": 223,
+    "cells": 4,
+    "rest": 0,
+    "fps": 7,
+    "order": [0, 2, 1, 3],
+    "note": "Cell 0 is the picture itself."
+  },
+  "grass": {
+    "file": "three-shares-horse-grass.png",
+    "cell": [640, 30],
+    "x": 0,
+    "y": 330,
+    "cells": 4,
+    "rest": 0,
+    "fps": 3,
+    "order": [0, 1, 2, 3],
+    "note": "The near grass, over the walkers; not in the picture itself. The wind goes from left to right."
+  }
+}

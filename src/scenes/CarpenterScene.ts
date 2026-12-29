@@ -299,9 +299,9 @@ export class CarpenterScene extends Phaser.Scene {
     });
     if (!h.build && h.tier >= 1) {
       // Brimmer is the carpenter's own; the other peoples' catalogues are sold at their sellers (note 132).
-      if (catalogueProblem(g, "brimmer") !== "You already own that catalogue.")
+      if (catalogueProblem(g, "brimmer") !== "You already own that catalog.")
         rows.push({
-          label: `${STYLE_NAMES.brimmer} Catalogue`,
+          label: `${STYLE_NAMES.brimmer} Catalog`,
           detail: `${cataloguePrice("brimmer")}g, every ${STYLE_NAMES.brimmer} piece, free to copy once placed`,
           dim: catalogueProblem(g, "brimmer") !== undefined,
           buttons: [{ text: "Buy", run: () => this.buyCat("brimmer") }],

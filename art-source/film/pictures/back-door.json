@@ -1,0 +1,35 @@
+{
+  "picture": "back-door.png",
+  "open": "back-door-open.png",
+  "note": "Once the knocking stops cut hard through the cells of opening, then to the open picture. No fade: it makes ghosts. Falling snow is the film's own.",
+  "opening": {
+    "file": "back-door-opening.png",
+    "cell": [640, 360],
+    "x": 0,
+    "y": 0,
+    "cells": 3,
+    "names": ["arm lowered, door shut", "ajar", "half open"],
+    "keys": [
+      [0.0, 0],
+      [0.12, 1],
+      [0.24, 2]
+    ],
+    "then": 0.36,
+    "note": "[second, cell] from the start of the opening, each held until the next; back-door-open.png from second 0.36. Whole pictures: leave the knocking arm out."
+  },
+  "knock": {
+    "file": "back-door-knock.png",
+    "cell": [25, 42],
+    "x": 393,
+    "y": 194,
+    "cells": 2,
+    "order": [0, 1, 0, 1, 0, 1, 0],
+    "fps": 7,
+    "with": "back-door.png"
+  },
+  "light": {
+    "x": 426,
+    "y": 210,
+    "note": "middle of the open doorway"
+  }
+}

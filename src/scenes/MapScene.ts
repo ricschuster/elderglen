@@ -220,7 +220,14 @@ export class MapScene extends Phaser.Scene {
   ): Phaser.GameObjects.Image {
     const look = dressedLook(g.look, g.wardrobe);
     const key = "map-face";
-    paintBody(this, "map-body", look.body, personLookOf(look), undefined, key);
+    paintBody(
+      this,
+      "map-body",
+      look.body,
+      personLookOf(look),
+      look.hairStyle,
+      key,
+    );
     const source = this.textures.get(key).getSourceImage() as CanvasImageSource;
     const probe = document.createElement("canvas");
     probe.width = BODY_W;

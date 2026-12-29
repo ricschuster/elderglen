@@ -234,7 +234,7 @@ const BED_TIME = 24 * 60;
 /**
  * Bundles the bot does not play for: none now. Artisan Goods is played by
  * crafting a preserves jar and a bee house, running them for jam, pickles and
- * honey, and planting a fruit tree a month ahead (`tendArtisan`). Winter Foraging, Autumn Crops and Quality Crops
+ * honey, and planting a fruit tree a month ahead (`tendArtisan`). Winter Foraging, Fall Crops and Quality Crops
  * are played now that the bot farms through fall and winter (it clears weeds
  * to find soil). Woodland is played by chopping trees, cutting weeds and
  * breaking rocks on the farm and on mine floor 1. The Smith's is played by
@@ -900,7 +900,10 @@ class Bot {
     const rocksOf = () =>
       floor === undefined ? g.rocks : g.mines.visit(floor, this.day).rocks;
     while (this.shortOf("stone") > 0) {
-      const rocks = [...rocksOf().each()];
+      // Boulders want the Steel pickaxe; the bot leaves them all lie.
+      const rocks = [...rocksOf().each()].filter(
+        (r) => floor !== undefined || !this.walker.map.isBoulder(r.x, r.y),
+      );
       if (rocks.length === 0 || !(g.day.energy.current > 30)) return;
       const costs = this.walker.costsNextTo(rocks);
       const at = costs.indexOf(Math.min(...costs));

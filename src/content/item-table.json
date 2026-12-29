@@ -41,7 +41,7 @@
   },
   {
     "id": "animal-catalogue",
-    "name": "Animal Catalogue",
+    "name": "Animal Catalog",
     "sellPrice": 0,
     "keep": true
   },
@@ -1220,7 +1220,7 @@
   },
   {
     "id": "dwarf-catalogue",
-    "name": "Dwarf Catalogue",
+    "name": "Dwarf Catalog",
     "sellPrice": 0,
     "keep": true
   },
@@ -1291,7 +1291,7 @@
   },
   {
     "id": "elf-catalogue",
-    "name": "Elf Catalogue",
+    "name": "Elf Catalog",
     "sellPrice": 0,
     "keep": true
   },
@@ -1374,7 +1374,7 @@
   },
   {
     "id": "favour-shelf",
-    "name": "Favour shelf",
+    "name": "Favor shelf",
     "sellPrice": 0,
     "keep": true
   },
@@ -1529,7 +1529,7 @@
   },
   {
     "id": "floor-leaf",
-    "name": "Leaf mould flooring",
+    "name": "Leaf mold flooring",
     "sellPrice": 0,
     "keep": true
   },
@@ -1658,7 +1658,7 @@
   },
   {
     "id": "furniture-catalogue",
-    "name": "Brimmer Catalogue",
+    "name": "Brimmer Catalog",
     "sellPrice": 0,
     "keep": true
   },
@@ -1926,6 +1926,12 @@
     "sellPrice": 240
   },
   {
+    "id": "grass-starter",
+    "name": "Grass starter",
+    "sellPrice": 50,
+    "buyPrice": 100
+  },
+  {
     "id": "gravestone",
     "name": "Gravestone",
     "sellPrice": 0,
@@ -2010,17 +2016,17 @@
   },
   {
     "id": "harbour-ray",
-    "name": "Harbour Ray",
+    "name": "Harbor Ray",
     "sellPrice": 160
   },
   {
     "id": "harbour-ray-aged-roe",
-    "name": "Aged harbour ray roe",
+    "name": "Aged harbor ray roe",
     "sellPrice": 160
   },
   {
     "id": "harbour-ray-roe",
-    "name": "Harbour Ray roe",
+    "name": "Harbor Ray roe",
     "sellPrice": 80
   },
   {
@@ -2348,7 +2354,7 @@
   },
   {
     "id": "human-catalogue",
-    "name": "Human Country Catalogue",
+    "name": "Human Country Catalog",
     "sellPrice": 0,
     "keep": true
   },
@@ -4081,7 +4087,7 @@
   },
   {
     "id": "smoulder-kyanite",
-    "name": "Smoulder kyanite",
+    "name": "Smolder kyanite",
     "sellPrice": 175
   },
   {
@@ -4774,7 +4780,7 @@
   },
   {
     "id": "wizard-catalogue",
-    "name": "Wizard Catalogue",
+    "name": "Wizard Catalog",
     "sellPrice": 0,
     "keep": true
   },

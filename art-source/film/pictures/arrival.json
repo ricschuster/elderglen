@@ -1,0 +1,40 @@
+{
+  "size": [640, 360],
+  "farmer": {
+    "file": "arrival-farmer.png",
+    "cell": [110, 176],
+    "frames": 5,
+    "at": [170, 186],
+    "feet": [216, 352],
+    "names": [
+      "stands",
+      "hand to the hat",
+      "breath",
+      "hand leaves the hip",
+      "forearm up"
+    ],
+    "keys": [
+      [0.0, 0],
+      [0.8, 2],
+      [1.6, 0],
+      [2.4, 2],
+      [3.0, 0],
+      [3.2, 3],
+      [3.3, 4],
+      [3.4, 1]
+    ],
+    "order": [0, 2, 0, 2, 0, 1, 1, 1],
+    "fps": 1.5,
+    "note": "keys are [second, cell], each held until the next; the shot is 5.75 s. order and fps are the older, coarse way. Case and shadow are in the cell; it does not move"
+  },
+  "cart": {
+    "file": "arrival-cart.png",
+    "cell": [128, 66],
+    "frames": 4,
+    "at": [52, 184],
+    "end": [-132, 184],
+    "step": 2,
+    "fps": 8,
+    "note": "rolls out to the left; x falls 2 px a cell, whole numbers only; lay it before the farmer"
+  }
+}

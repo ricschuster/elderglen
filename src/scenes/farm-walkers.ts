@@ -1,11 +1,8 @@
-import { DEPTH } from "./depth";
 import { deckLift } from "../core/decklift";
 import Phaser from "phaser";
 import walkerData from "../content/walkers.json";
 import { hallRestored } from "../core/bundles";
 import { isFestivalMap, festivalToday } from "../core/festivals";
-import { lanternOn } from "../core/feastexchange";
-import { CROWD_NEAR, stackOffsets, taggedIds } from "../core/labels";
 import { tileOf } from "../core/movement";
 import { paradeHatColour, paradeJoinedAt } from "../core/parade";
 import { spreadPresent, villagersOn, type Present } from "../core/townfolk";
@@ -19,7 +16,6 @@ import { lyingDepth } from "./room-pieces-draw";
 import { FollowShadow } from "./shadows";
 import { DEV_SPEED, PLAYER, TICK_MINUTES, TICK_MS } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
-import { TEXT } from "./ui-kit";
 
 // The villager sprites and their walking (note 79 decisions 1, 9, 10, 11).
 // The schedule (`src/core/walkers.ts`) says where a person is at a game minute;
@@ -29,7 +25,6 @@ import { TEXT } from "./ui-kit";
 
 export interface VillagerSprite {
   box: Phaser.GameObjects.Image;
-  tag: Phaser.GameObjects.Text;
   /** The soft ground shadow under the feet (note 125 step 3). */
   shadow?: FollowShadow;
   /** The hat worn at the Hat Parade, drawn over the figure as the player's is. */
@@ -94,8 +89,8 @@ export class WalkState {
   lag: Record<string, number> = {};
   /** Real seconds a person has waited on a blocked tile. */
   waited: Record<string, number> = {};
-  /** Scene time (ms) until which a person is paused for a talk. */
-  heldUntil = new Map<string, number>();
+  /** Milliseconds a person still stands for a talk. They run only while the farm does, not under the talk box. */
+  held = new Map<string, number>();
   /**
    * People whose sprite a scripted animation moves (the feast reveal): the
    * walker does not place or pause them. Add an id to take a sprite over,
@@ -104,8 +99,8 @@ export class WalkState {
   busy = new Set<string>();
 
   /** Pause a person for a moment because the player talked to them, or for `ms` while the player walks up. */
-  hold(id: string, now: number, ms = walkerData.talkHoldSeconds * 1000): void {
-    this.heldUntil.set(id, now + ms);
+  hold(id: string, ms = walkerData.talkHoldSeconds * 1000): void {
+    this.held.set(id, ms);
   }
 }
 
@@ -115,8 +110,7 @@ function frameMinutes(farm: FarmScene, smooth: boolean): number {
   if (!smooth || isFestivalMap(farm.mapId)) return clock.minutes;
   return (
     clock.minutes +
-    Math.min(1, (farm.time.now - farm.tickAt) / (TICK_MS / DEV_SPEED)) *
-      TICK_MINUTES
+    Math.min(1, farm.tickMs / (TICK_MS / DEV_SPEED)) * TICK_MINUTES
   );
 }
 
@@ -130,6 +124,9 @@ function updateLags(farm: FarmScene, dt: number): void {
   const me = tileOf(farm.pos, PLAYER, ts);
   const maxWait = walkerData.waitSeconds;
   const lagStep = dt * MIN_PER_SEC;
+  for (const [id, ms] of ws.held)
+    if (ms > dt * 1000) ws.held.set(id, ms - dt * 1000);
+    else ws.held.delete(id);
   for (const p of farm.villagers) {
     if (ws.busy.has(p.id)) continue;
     if (!p.ahead) {
@@ -139,7 +136,7 @@ function updateLags(farm: FarmScene, dt: number): void {
       continue;
     }
     let lag = ws.lag[p.id] ?? 0;
-    const held = (ws.heldUntil.get(p.id) ?? 0) > farm.time.now;
+    const held = ws.held.has(p.id);
     const a = p.ahead;
     const blocked =
       (a.x === me.x && a.y === me.y) ||
@@ -159,7 +156,8 @@ function updateLags(farm: FarmScene, dt: number): void {
       ws.waited[p.id] = 0;
       lag = Math.max(0, lag - lagStep * walkerData.catchUp);
     }
-    if (lag > walkerData.maxLagMinutes) lag = 0;
+    // Far behind, they walk on from where they are: back at the schedule at once was a jump across the map (note 150).
+    lag = Math.min(lag, walkerData.maxLagMinutes);
     if (lag > 0) ws.lag[p.id] = lag;
     else delete ws.lag[p.id];
   }
@@ -195,7 +193,6 @@ export function syncVillagers(
   for (const [id, s] of farm.villagerSprites)
     if (!here.has(id)) {
       s.box.destroy();
-      s.tag.destroy();
       s.shadow?.destroy();
       s.hat?.destroy();
       farm.villagerSprites.delete(id);
@@ -208,15 +205,6 @@ export function syncVillagers(
       const box = farm.add
         .image(0, 0, villagerKey(v.id), VILLAGER_IDLE_FRAME)
         .setOrigin(0.5, PLAYER_ORIGIN_Y);
-      const tag = farm.add
-        .text(0, 0, v.name, {
-          ...TEXT.world,
-          color: "#ffffff",
-          backgroundColor: "#000000aa",
-          padding: { x: 2, y: 1 },
-        })
-        .setOrigin(0.5, 1)
-        .setDepth(DEPTH.glow + 1);
       const shadow = new FollowShadow(farm, 10);
       const colour = paradeHatColour(v.id, clock.day);
       const hat = colour
@@ -224,10 +212,10 @@ export function syncVillagers(
             .image(0, 0, hatCell("down", 0, BODIES.get(v.id)!).key)
             .setTint(Phaser.Display.Color.HexStringToColor(colour).color)
         : undefined;
-      const drawn = [box, tag, shadow.image, ...(hat ? [hat] : [])];
+      const drawn = [box, shadow.image, ...(hat ? [hat] : [])];
       if (world) world.push(...drawn);
       else farm.uiCamera.ignore(drawn);
-      s = { box, tag, shadow, ...(hat ? { hat } : {}) };
+      s = { box, shadow, ...(hat ? { hat } : {}) };
       farm.villagerSprites.set(v.id, s);
     }
     if (ws.busy.has(v.id)) continue;
@@ -245,7 +233,6 @@ export function syncVillagers(
     if (lying) {
       s.box.setFrame(VILLAGER_IDLE_FRAME);
       s.box.setPosition(px, py - s.box.width / 2);
-      s.tag.setPosition(px, py - LYING_TAG);
       liftFigure(s.box, 0.5, 0);
       continue;
     }
@@ -256,14 +243,13 @@ export function syncVillagers(
       const x = s.box.x + (px - s.box.x) * k;
       const y = s.box.y + (py - s.box.y) * k;
       s.box.setPosition(x, y).setDepth(sortDepth(y));
-      s.tag.setPosition(x, y - headTop(s.box));
     } else if (v.marching && s.box.x !== 0 && s.box.x !== px) {
       // A guest's clock steps, so a marcher glides to the next tile instead of jumping.
       const goal = `${px},${py}`;
       if (s.goal === goal) continue;
       const sprite = s;
       sprite.goal = goal;
-      farm.tweens.killTweensOf([sprite.box, sprite.tag]);
+      farm.tweens.killTweensOf(sprite.box);
       farm.tweens.add({
         targets: sprite.box,
         x: px,
@@ -271,15 +257,10 @@ export function syncVillagers(
         duration: 600,
         onUpdate: () => {
           sprite.box.setDepth(sortDepth(sprite.box.y));
-          sprite.tag.setPosition(
-            sprite.box.x,
-            sprite.box.y - headTop(sprite.box) - lifted(sprite),
-          );
         },
       });
     } else {
       s.box.setPosition(px, py).setDepth(sortDepth(py));
-      s.tag.setPosition(px, py - headTop(s.box) - deckLift(farm.map, px, py));
     }
   }
   // The shadows follow the figures, whether they were placed, tweened or lying down.
@@ -291,11 +272,11 @@ export function syncVillagers(
     s.shadow?.place(s.box.x, s.box.y - lift, standing && s.box.visible);
     followHat(id, s);
   }
-  placeVillagerTags(farm);
+  clearCounterTags(farm);
 }
 
-/** How far above the bed a sleeper's name tag hangs. */
-const LYING_TAG = 13;
+/** The least a head can stand above the feet, for a picture that reads as empty. */
+const LEAST_HEAD = 13;
 const headTops = new Map<string, number>();
 
 /** How far the top of a villager's head stands above the feet: a Brimmer is shorter than a human. */
@@ -324,44 +305,15 @@ export function headTop(box: Phaser.GameObjects.Image): number {
   while (top < data.length / 4 && data[top * 4 + 3] === 0) top++;
   const row = Math.floor(top / f.cutWidth);
   const height = Math.max(
-    LYING_TAG,
+    LEAST_HEAD,
     Math.round(PLAYER_ORIGIN_Y * f.cutHeight) - row,
   );
   headTops.set(key, height);
   return height;
 }
 
-/** How far a villager's picture is drawn above its feet. */
-function lifted(s: { box: Phaser.GameObjects.Image }): number {
-  return (s.box.originY - PLAYER_ORIGIN_Y) * s.box.height;
-}
-
-/**
- * Place the villager name tags (note 82, "Name tags"): a crowd names only the
- * nearest few people, the gift recipient and the last person talked to;
- * tags that still overlap, or sit on a door or counter label, stack upward.
- * Runs each frame, so tags follow walking sprites and the nearest are re-picked
- * as the player changes tile.
- */
-export function placeVillagerTags(farm: FarmScene): void {
-  const hall = hallRestored(farm.state.hall);
-  const me = farm.hereTile();
-  const always = new Set<string>(
-    farm.villagers
-      .filter((v) => lanternOn(farm.state, farm.mapId, hall, v.id))
-      .map((v) => v.id),
-  );
-  // The last one talked to keeps the name while the player stands by, not across the ground.
-  const last = farm.villagers.find((v) => v.id === farm.lastTalkedId);
-  if (last && Math.hypot(last.x - me.x, last.y - me.y) <= CROWD_NEAR)
-    always.add(last.id);
-  const shown = taggedIds(farm.villagers, me, always);
-  for (const [id, s] of farm.villagerSprites) s.tag.setVisible(shown.has(id));
-  // Two villagers standing close would draw their names on top of each other.
-  const settled = [...farm.villagerSprites.entries()].filter(
-    ([id, s]) => shown.has(id) && !farm.tweens.isTweening(s.box),
-  );
-  // Whoever stands behind a counter is seen, and named; the counter's own tag makes way.
+/** A counter's or board's own tag makes way for whoever stands behind it, so they are seen. */
+function clearCounterTags(farm: FarmScene): void {
   for (const t of farm.labelTags)
     t.yields =
       t.service &&
@@ -372,24 +324,4 @@ export function placeVillagerTags(farm: FarmScene): void {
           v.y >= t.rect.y - 2 &&
           v.y < t.rect.y,
       );
-  const fixed = farm.labelTags
-    .filter((t) => t.o.alpha > 0)
-    .map((t) => ({
-      x: t.x,
-      y: t.y,
-      text: t.o.text,
-      w: t.o.displayWidth,
-      h: t.o.displayHeight,
-    }));
-  const base = settled.map(([, s]) => ({
-    x: s.box.x,
-    y: s.box.y - (s.box.angle ? LYING_TAG : headTop(s.box)) - lifted(s),
-    text: s.tag.text,
-    w: s.tag.displayWidth,
-    h: s.tag.displayHeight,
-  }));
-  const off = stackOffsets([...fixed, ...base]).slice(fixed.length);
-  settled.forEach(([, s], i) =>
-    s.tag.setPosition(base[i]!.x, base[i]!.y + off[i]!),
-  );
 }

@@ -1,0 +1,111 @@
+{
+  "size": [640, 360],
+  "old": "hall-mended-old.png",
+  "new": "hall-mended-new.png",
+  "overlays": [
+    "hall-mended-roof.png",
+    "hall-mended-windows.png",
+    "hall-mended-door.png"
+  ],
+  "note": "lay the overlays at 0, 0 over old, in this order: after the third the picture is new, to the pixel. Each may be faded in over about 0.6 s.",
+  "lamp": {
+    "at": [376, 212],
+    "note": "burns in every stage"
+  },
+  "smoke": {
+    "file": "hall-mended-smoke.png",
+    "cell": [96, 50],
+    "frames": 4,
+    "at": [452, 0],
+    "fps": 4,
+    "note": "from the third overlay on"
+  },
+  "people": {
+    "file": "hall-mended-people.png",
+    "list": [
+      {
+        "name": "thatcher",
+        "cell": [0, 0, 33, 122],
+        "cells": 2,
+        "feet": [11, 121],
+        "at": [196, 274],
+        "paste": [185, 153],
+        "order": [0, 1, 0, 0, 1],
+        "fps": 4,
+        "layer": "wall",
+        "note": "the ladder is in the cell; leaves when the roof is whole",
+        "until": "roof"
+      },
+      {
+        "name": "hammerer",
+        "cell": [67, 0, 38, 71],
+        "cells": 2,
+        "feet": [18, 68],
+        "at": [470, 278],
+        "paste": [452, 210],
+        "order": [0, 1, 0, 1, 0, 0],
+        "fps": 5,
+        "layer": "wall",
+        "note": "stands on a box; leaves when the windows are whole",
+        "until": "windows"
+      },
+      {
+        "name": "farmer",
+        "cell": [144, 0, 64, 108],
+        "cells": 3,
+        "feet": [37, 101],
+        "at": [238, 346],
+        "paste": [201, 245],
+        "order": [0, 0, 0, 2, 1, 1, 1, 1, 2, 0],
+        "fps": 3,
+        "layer": "front",
+        "note": "points at the roof",
+        "keys": [
+          [0.0, 0],
+          [1.6, 2],
+          [1.72, 1],
+          [4.0, 2],
+          [4.12, 0]
+        ],
+        "keys_note": "[second, cell], each held until the next; use these instead of order and fps"
+      },
+      {
+        "name": "pie",
+        "cell": [337, 0, 41, 57],
+        "cells": 2,
+        "feet": [20, 53],
+        "at": [188, 340],
+        "paste": [168, 287],
+        "order": [0, 0, 1, 1],
+        "fps": 1.2,
+        "layer": "front",
+        "note": "has brought a pie, just in case"
+      },
+      {
+        "name": "overseer",
+        "cell": [420, 0, 46, 63],
+        "cells": 2,
+        "feet": [31, 59],
+        "at": [400, 348],
+        "paste": [369, 289],
+        "order": [0, 1, 1, 0, 0],
+        "fps": 1.4,
+        "layer": "front",
+        "note": "shows with the stick what everyone should do"
+      },
+      {
+        "name": "neighbor",
+        "cell": [513, 0, 51, 93],
+        "cells": 2,
+        "feet": [34, 87],
+        "at": [444, 344],
+        "paste": [410, 257],
+        "order": [0, 0, 1, 1, 1],
+        "fps": 1.0,
+        "layer": "front",
+        "note": "a hand to her heart when the windows light"
+      }
+    ],
+    "note": "cell is x, y, width, height of the first cell, the second follows to its right; paste is the top left corner; draw in the listed order; until names the overlay after which someone is gone"
+  }
+}

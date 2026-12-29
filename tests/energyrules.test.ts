@@ -72,12 +72,12 @@ describe("exhaustion", () => {
     expect(exhaustedSpeed(-10)).toBe(EXHAUSTED_SPEED);
   });
 
-  it("warns once as energy falls past 20, 15 and 0", () => {
+  it("warns once as energy falls past 20, 10 and 0", () => {
     expect(tiredWarning(25, 21)).toBeUndefined();
     expect(tiredWarning(21, 19)).toMatch(/tired/);
     expect(tiredWarning(19, 18)).toBeUndefined();
-    expect(tiredWarning(16, 14)).toMatch(/very tired/);
-    expect(tiredWarning(2, -1)).toMatch(/exhausted/);
+    expect(tiredWarning(11, 9)).toMatch(/very tired/);
+    expect(tiredWarning(2, -1)).toMatch(/pass out/);
     expect(tiredWarning(-1, -5)).toBeUndefined();
     expect(tiredWarning(10, 40)).toBeUndefined();
   });

@@ -56,7 +56,7 @@ export const YARD_EMPTY_LINE =
 
 /** Lines for the stonekeeper at his Quarry camp, one a day (note 78: a hermit with no trade). */
 export const CAMP_LINES: readonly string[] = [
-  "The stonekeeper does not look up. 'Mind the loose ones. They come back every night.'",
+  "The stonekeeper does not look up. 'Watch the loose ones. They come back every night.'",
   "The stonekeeper warms his hands at the fire. 'Good stone here. Better than a quiet life.'",
   "The stonekeeper grunts. 'Leave the flat ground clear. Set your machines there.'",
   "The stonekeeper taps the wall of his tent. 'A bridge wants stone. Someday I will build a bigger one.'",

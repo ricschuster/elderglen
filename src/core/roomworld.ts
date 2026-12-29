@@ -666,7 +666,7 @@ export class GameRoomWorld implements RoomWorld {
       !out
         ? "You slept well."
         : lost > 0
-          ? `You stayed up too late and passed out. Someone helped you home and kept ${lost}g for the trouble.`
+          ? `You stayed up too late and passed out. Someone helped you home and kept ${lost}g for their help.`
           : "You stayed up too late and passed out. Someone helped you home. It cost you nothing.",
       ...(built ? [built] : []),
       ...(this.lastVillagerNews[id] ?? []),

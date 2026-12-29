@@ -14,27 +14,39 @@ import {
 const DIRS = ["down", "right", "up", "left"] as const;
 
 describe("swingPose", () => {
-  it("raises the tool for a blink, then strikes with the dip, on every side", () => {
+  it("waits with the tool up, comes over and lands with the body bent, on every side", () => {
     for (const d of DIRS) {
       const up = swingPose("chop", d, 0)!;
-      expect(up.dip).toBe(false);
-      const p = swingPose("chop", d, CHOP_MS.wind)!;
+      expect(up).toEqual(swingPose("chop", d, CHOP_MS.up - 1));
+      expect(up.dip).toBe(0);
+      const p = swingPose("chop", d, CHOP_MS.over)!;
       expect(up.hand[1]).toBeLessThan(p.hand[1]);
-      expect(p.dip).toBe(true);
+      expect(p.dip).toBe(2);
       expect(p.flip).toBe(d === "left");
       expect(p.behind).toBe(d === "up");
-      expect(swingPose("chop", d, CHOP_MS.hit)!.dip).toBe(false);
+      expect(up.behind).toBe(false);
+      expect(swingPose("chop", d, CHOP_MS.hit)!.dip).toBe(1);
+    }
+  });
+
+  it("keeps both hands on the hoe, axe and pickaxe, and one on the rest", () => {
+    for (const d of DIRS) {
+      for (let t = 0; t < 400; t += 5)
+        expect(swingPose("chop", d, t, true)!.two).toBe(true);
+      expect(swingPose("sweep", d, 0)!.two).toBe(false);
+      expect(swingPose("pour", d, 0)!.two).toBe(false);
     }
   });
 
   it("raises the tool again only while Use is held, and waits up for the next hit", () => {
     expect(swingPose("chop", "right", CHOP_MS.rest)).toBeUndefined();
-    const mid = swingPose("chop", "right", CHOP_MS.rest, true)!;
-    const up = swingPose("chop", "right", 400, true)!;
-    const hit = swingPose("chop", "right", CHOP_MS.wind)!;
-    expect(up.angle).toBeLessThan(mid.angle);
-    expect(mid.angle).toBeLessThan(hit.angle);
-    expect(swingPose("chop", "right", 450, true)).toEqual(up);
+    const back = swingPose("chop", "right", CHOP_MS.rest, true)!;
+    const up = swingPose("chop", "right", 399, true)!;
+    const hit = swingPose("chop", "right", CHOP_MS.over)!;
+    expect(up.angle).toBeLessThan(back.angle);
+    expect(back.angle).toBeLessThan(hit.angle);
+    // The next blow starts from the same pose.
+    expect(swingPose("chop", "right", 0)).toEqual(up);
   });
 
   it("ends after the hit when the farmer walks off", () => {

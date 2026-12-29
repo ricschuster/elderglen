@@ -1,0 +1,61 @@
+{
+  "picture": "house-twelve.png",
+  "dim": "house-twelve-dim.png",
+  "size": [640, 360],
+  "note": "house-twelve.png is the full light, -dim.png the start. Strips have two rows: 0 for the full light, 1 for the dim picture. Build both pictures with their own row, then fade dim into full as one: out = dim * (1 - a) + full * a. Column 0 is the picture at rest.",
+  "layers": ["child", "old", "woman", "speak", "blink", "flame"],
+  "flame": {
+    "file": "house-twelve-flame.png",
+    "cell": [45, 49],
+    "at": [236, 239],
+    "frames": 4,
+    "fps": 8,
+    "order": [0, 1, 0, 2, 0, 3, 2, 1],
+    "note": "one row, the same over both pictures"
+  },
+  "speak": {
+    "file": "house-twelve-speak.png",
+    "cell": [15, 10],
+    "at": [323, 112],
+    "frames": 5,
+    "rows": ["full", "dim"],
+    "fps": 10,
+    "note": "Columns: 0 smile (rest), 1 lips part, 2 small, 3 open, 4 round. House 1 4 3, twelve 2 3 1, 0; It 2, never 3 1, went 4, out 3 2, 0."
+  },
+  "blink": {
+    "file": "house-twelve-blink.png",
+    "cell": [37, 9],
+    "at": [313, 85],
+    "frames": 3,
+    "rows": ["full", "dim"],
+    "fps": 12,
+    "note": "0, then 1 2 2 1 0 for one blink; twice in the shot, not while a word opens her mouth wide."
+  },
+  "child": {
+    "file": "house-twelve-child.png",
+    "cell": [94, 85],
+    "at": [43, 28],
+    "frames": 2,
+    "rows": ["full", "dim"],
+    "fps": 0,
+    "note": "0 until she has spoken, then 1 and stay: the child laughs and reaches."
+  },
+  "woman": {
+    "file": "house-twelve-woman.png",
+    "cell": [60, 80],
+    "at": [83, 227],
+    "frames": 3,
+    "rows": ["full", "dim"],
+    "fps": 6,
+    "note": "0, once 1 for half a second (her hand presses), then 2 (eyes shut) for a third of a second, then 1, 0."
+  },
+  "old": {
+    "file": "house-twelve-old.png",
+    "cell": [26, 26],
+    "at": [571, 175],
+    "frames": 2,
+    "rows": ["full", "dim"],
+    "fps": 0,
+    "note": "0, then 1 at about 4 s and stay: he smiles."
+  }
+}

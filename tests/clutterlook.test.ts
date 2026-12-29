@@ -13,10 +13,12 @@ import {
   twigLookKey,
   WEED_LOOKS,
   GRASS_LOOKS,
+  GRASS_STANCES,
   grassLookKey,
   weedLookKey,
 } from "../src/core/clutterlook";
 import objectSheet from "../art/objects/objects-spring.json";
+import tallGrassSheet from "../art/objects/tallgrass-spring.json";
 import { maps } from "../src/content/maps";
 import { newGame } from "../src/core/save";
 
@@ -63,7 +65,14 @@ describe("clutter looks", () => {
     const grass = tiles.map(([x, y]) => grassLookKey(x, y, "winter"));
     expect(grass).toEqual(tiles.map(([x, y]) => grassLookKey(x, y, "winter")));
     expect([...new Set(grass)].sort()).toEqual(
-      GRASS_LOOKS.map((l) => `grass-winter-${l}`),
+      GRASS_LOOKS.flatMap((l) =>
+        [...Array(GRASS_STANCES).keys()].map(
+          (k) => `grass-winter-${l}${k + 1}`,
+        ),
+      ),
+    );
+    expect(tallGrassSheet.names).toEqual(
+      [...new Set(grass)].sort().map((n) => n.replace("winter", "spring")),
     );
   });
 

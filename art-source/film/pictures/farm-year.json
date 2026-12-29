@@ -1,0 +1,110 @@
+{
+  "size": [640, 360],
+  "pictures": [
+    "farm-year-spring.png",
+    "farm-year-summer.png",
+    "farm-year-fall.png",
+    "farm-year-winter.png"
+  ],
+  "note": "the four lie on each other exactly and may be cross-faded; arrival.png is the step before them",
+  "farmer": {
+    "file": "farm-year-farmer.png",
+    "cell": [108, 114],
+    "frames": 3,
+    "feet": [52, 104],
+    "rows": [
+      {
+        "season": "spring",
+        "job": "hoeing",
+        "at": [374, 326],
+        "order": [0, 0, 3, 1, 1, 2],
+        "fps": 5,
+        "frames": 4,
+        "row": 0,
+        "paste": [322, 222]
+      },
+      {
+        "season": "summer",
+        "job": "watering",
+        "at": [372, 334],
+        "order": [0, 1, 2],
+        "fps": 6,
+        "row": 1,
+        "paste": [320, 230]
+      },
+      {
+        "season": "fall",
+        "job": "carrying a pumpkin",
+        "at": [376, 341],
+        "order": [0, 1, 2, 1],
+        "fps": 4,
+        "path": [
+          [376, 341],
+          [312, 341]
+        ],
+        "step": 5,
+        "row": 2,
+        "paste": [324, 237]
+      },
+      {
+        "season": "winter",
+        "job": "stamping home",
+        "at": [340, 268],
+        "order": [0, 1, 0, 2],
+        "fps": 3,
+        "path": [
+          [340, 268],
+          [366, 254]
+        ],
+        "step": 2,
+        "row": 3,
+        "paste": [288, 164]
+      }
+    ],
+    "note": "one row a season, frames cells in it (3 where not given); paste is the top left corner at the first place; on a path move the paste by whole pixels"
+  },
+  "fence": {
+    "file": "farm-year-fence.png",
+    "season": "winter",
+    "at": [282, 196],
+    "size": [150, 104],
+    "note": "lay over the winter farmer, with the same fade as the picture; it equals the picture under it"
+  },
+  "bits": {
+    "file": "farm-year-bits.png",
+    "list": [
+      {
+        "name": "smoke",
+        "season": "fall",
+        "box": [0, 0, 96, 84],
+        "frames": 4,
+        "at": [518, 7],
+        "fps": 4
+      },
+      {
+        "name": "smoke",
+        "season": "winter",
+        "box": [0, 84, 96, 84],
+        "frames": 4,
+        "at": [518, 4],
+        "fps": 4
+      },
+      {
+        "name": "hens",
+        "season": "summer",
+        "box": [0, 168, 58, 24],
+        "frames": 3,
+        "at": [252, 268],
+        "fps": 2
+      },
+      {
+        "name": "hens",
+        "season": "fall",
+        "box": [0, 168, 58, 24],
+        "frames": 3,
+        "at": [316, 226],
+        "fps": 2
+      }
+    ]
+  }
+}

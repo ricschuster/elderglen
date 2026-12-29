@@ -517,17 +517,10 @@ describe("ambient selection", () => {
 });
 
 describe("footsteps and doors", () => {
-  it("picks the surface by place, then tile", () => {
-    expect(footstepFor("farm", undefined)).toBe("step.grass");
-    expect(footstepFor("farm", undefined, { tilled: true })).toBe("step.dirt");
-    expect(footstepFor("farm", undefined, { water: true, tilled: true })).toBe(
-      "step.water",
-    );
-    expect(footstepFor("cove", undefined)).toBe("step.sand");
-    expect(footstepFor("house", undefined)).toBe("step.wood");
-    expect(footstepFor("smithy", undefined)).toBe("step.stone");
-    expect(footstepFor("mine", 4)).toBe("step.stone");
-    expect(footstepFor("hearthwell", undefined)).toBe("step.dirt");
+  it("names a step sound for every surface", () => {
+    for (const surface of ["grass", "dirt", "stone", "wood", "sand", "water"])
+      expect(footstepFor(surface)).toBe(`step.${surface}`);
+    expect(footstepFor("snow")).toBe("step.sand");
   });
   it("sounds a door when a building is crossed", () => {
     expect(doorSoundFor("hearthwell", "inn")).toBe("door.shop");

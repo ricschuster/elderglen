@@ -1,3 +1,4 @@
+import { newCanvas } from "./canvas-work";
 import { variantHash } from "../core/dualgrid";
 import { type GroundShape } from "../core/groundshape";
 import { type Work } from "../core/work";
@@ -91,9 +92,7 @@ function paintBox(
     y <= box.y1 &&
     shape.band[y * width + x] === 1;
   const pixels = (draw: DrawFull) => {
-    const c = document.createElement("canvas");
-    c.width = bw;
-    c.height = bh;
+    const c = newCanvas(bw, bh);
     const cx = c.getContext("2d", { willReadFrequently: true })!;
     cx.imageSmoothingEnabled = false;
     cx.translate(-left, -top);

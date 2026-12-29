@@ -22,16 +22,34 @@ export const atOnce =
   (...args: A): T =>
     finish(work(...args));
 
-/** Goes on with a piece of work until it is done, has to wait, or `end` is past ("more"). */
+/**
+ * Gives the memory of big scratch arrays back now (note 150). Left to the collector, the
+ * hundreds of megabytes of one map's sums made it stop the game for 50 ms. The arrays are
+ * empty afterwards. A browser that cannot do it leaves them to the collector.
+ */
+export function drop(...arrays: ArrayBufferView[]): void {
+  for (const { buffer } of arrays)
+    (buffer as { transfer?: (size: number) => unknown }).transfer?.(0);
+}
+
+/**
+ * Goes on with a piece of work until it is done, has to wait, or `end` is past ("more"). It
+ * stops early when another step as long as the last one would run past the end.
+ */
 export function spend(
   work: Work<unknown>,
   end: number,
   now: () => number = () => performance.now(),
 ): "done" | "more" | typeof WAIT {
+  let at = now();
+  let took: number;
   do {
     const step = work.next(false);
     if (step.done) return "done";
     if (step.value === WAIT) return WAIT;
-  } while (now() < end);
+    const then = at;
+    at = now();
+    took = at - then;
+  } while (at + took < end);
   return "more";
 }

@@ -19,7 +19,7 @@ import {
   type FurnitureStyle,
 } from "./furniture";
 import { buyDecor, decorById, decorProblem, decorSoldBy } from "./decor";
-import { itemById } from "./items";
+import { GRASS_STARTER, itemById } from "./items";
 import { potPrice } from "./professions";
 import { POT_ITEM } from "./pots";
 import { buyFromHerbStall, herbPrice, herbStock } from "./roomrewards";
@@ -112,6 +112,7 @@ export function offerIds(g: GameState, stock?: ShopStock): string[] {
         ...seedStock(dateOf(day).season, day),
         ...saplingStock(),
         ...fertilizerStock(day),
+        GRASS_STARTER,
         BOUQUET,
       ];
   }

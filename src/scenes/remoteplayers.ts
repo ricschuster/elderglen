@@ -6,7 +6,7 @@ import Phaser from "phaser";
 import { RemoteInterpolator } from "../net/interp";
 import type { NetSession } from "../net/session";
 import { sortDepth, liftFigure } from "./depth";
-import { PLAYER_BODY_KEY, PLAYER_ORIGIN_Y } from "./art-body";
+import { PLAYER_BARE_KEY, PLAYER_ORIGIN_Y } from "./art-body";
 import { bodyFrame, dirFromIndex } from "../core/body";
 import { TEXT } from "./ui-kit";
 
@@ -51,7 +51,7 @@ export class RemotePlayerLayer {
       if (!f) {
         const n = Number(r.id.slice(1)) || 0;
         const body = this.scene.add
-          .image(r.x, r.y, PLAYER_BODY_KEY, "down-0")
+          .image(r.x, r.y, PLAYER_BARE_KEY, "down-0")
           .setOrigin(0.5, PLAYER_ORIGIN_Y)
           .setTint(tintForSlot(n));
         const label = this.scene.add

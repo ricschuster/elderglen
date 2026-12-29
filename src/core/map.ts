@@ -475,6 +475,8 @@ export class FarmMap {
     private readonly wallRow: boolean[] = [],
     /** Fixed scenery pictures (the object class `scenery`, note 147): look only. */
     readonly scenery: readonly SceneryMark[] = [],
+    /** The ground layer's tile ids by cell index, for the footsteps (`core/surface.ts`). */
+    private readonly ground: readonly number[] = [],
   ) {}
 
   /** True for a back wall tile, where a wall piece may hang. */
@@ -482,9 +484,19 @@ export class FarmMap {
     return this.inside(x, y) && this.wallRow[y * this.width + x] === true;
   }
 
+  /** The ground layer's tile id at a cell; 0 off the map or where nothing is built. */
+  groundAt(x: number, y: number): number {
+    return this.inside(x, y) ? (this.ground[y * this.width + x] ?? 0) : 0;
+  }
+
   /** Whether the horse can be ridden on this map (the map property `rideable`). */
   get rideable(): boolean {
     return this.traits.rideable;
+  }
+
+  /** Whether the rock on this tile is a boulder. */
+  isBoulder(x: number, y: number): boolean {
+    return this.rocks.some((r) => r.boulder && r.x === x && r.y === y);
   }
 
   /** Whether this map keeps its own trees, rocks, weeds, twigs and forage (the map property `wild`). */
@@ -780,6 +792,7 @@ export class FarmMap {
       gates,
       wallRow,
       layers.flatMap((l) => layerScenery(l, at, size)),
+      ground,
     );
   }
 
@@ -826,6 +839,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 
@@ -867,6 +881,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 
@@ -904,6 +919,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 
@@ -951,6 +967,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 
@@ -1005,6 +1022,7 @@ export class FarmMap {
       this.gates,
       this.wallRow,
       this.scenery,
+      this.ground,
     );
   }
 

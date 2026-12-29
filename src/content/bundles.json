@@ -53,7 +53,7 @@
         "count": 15
       }
     },
-    "hint": "Autumn hedges are heavy with fruit and nuts. Fill a basket before the frost."
+    "hint": "Fall hedges are heavy with fruit and nuts. Fill a basket before the frost."
   },
   {
     "id": "winter-foraging",
@@ -136,7 +136,7 @@
   },
   {
     "id": "autumn-crops",
-    "name": "Autumn Crops",
+    "name": "Fall Crops",
     "room": "larder",
     "items": [
       "pumpkin",
@@ -153,7 +153,7 @@
         "count": 1
       }
     },
-    "hint": "The autumn harvest for the larder shelves. The shop sells the seeds in fall."
+    "hint": "The fall harvest for the larder shelves. The shop sells the seeds in fall."
   },
   {
     "id": "quality-crops",
@@ -264,7 +264,7 @@
         "count": 1
       }
     },
-    "hint": "Wool from the sheep or rabbit, and plant fibre from the weeds."
+    "hint": "Wool from the sheep or rabbit, and plant fiber from the weeds."
   },
   {
     "id": "lamplighters",
@@ -318,7 +318,7 @@
         "count": 1
       }
     },
-    "hint": "Flowers and berries that colour cloth: spring daffodils, summer sweet peas, autumn cranberries and winter crocuses."
+    "hint": "Flowers and berries that color cloth: spring daffodils, summer sweet peas, fall cranberries and winter crocuses."
   },
   {
     "id": "cooks",
@@ -644,7 +644,7 @@
         "count": 1
       }
     },
-    "hint": "Metal, light, cloth and colour to warm a hall for the long road. Oil stands in for lamps for now."
+    "hint": "Metal, light, cloth and color to warm a hall for the long road. Oil stands in for lamps for now."
   },
   {
     "id": "long-road",

@@ -21,7 +21,7 @@
       ],
       "after": {
         "who": "hattie",
-        "text": "That is all there is of it. Mind the cutlery."
+        "text": "That is all there is of it. Watch out for the spoons."
       },
       "verse": 1
     },
@@ -84,7 +84,7 @@
       "parts": [
         {
           "who": "thistle",
-          "text": "They say the river took the bridge,\nThey say she went astray.\nWe say whatever people say,\nAnd lay the place each day."
+          "text": "They say the river took the bridge,\nThey say she lost her way.\nWe say whatever people say,\nAnd lay the place each day."
         }
       ],
       "verse": 4
@@ -202,7 +202,7 @@
         },
         {
           "who": "marl",
-          "text": "One leans left and one leans right, now,\nLean them so they cannot fall.\nEvery one holds up its neighbour.\nThat's the trick, and that is all."
+          "text": "One leans left and one leans right, now,\nLean them so they cannot fall.\nEvery one holds up its neighbor.\nThat's the trick, and that is all."
         },
         {
           "who": "marl",
@@ -254,11 +254,11 @@
       "parts": [
         {
           "who": "pim",
-          "text": "Hat on the farmer and hat on the cook,\nHat on the fellow who's stealing a look,\nHat on the queen when she carries the stew,\nCrown on the nail, and a hat on you!"
+          "text": "Hat on the farmer and hat on the cook,\nHat on the lad who is sneaking a look,\nHat on the queen when she carries the stew,\nCrown on the nail, and a hat on you!"
         },
         {
           "who": "wren",
-          "text": "How many sitting? One, two, three.\nHow many places? More than we.\nWho is it for, then? Nobody knows.\nSkip right out and mind your toes!"
+          "text": "How many sitting? One, two, three.\nHow many places? More than we.\nWho is it for, then? Nobody knows.\nSkip right out and watch your toes!"
         }
       ],
       "cast": ["pim", "wren", "fitch", "toby"]
@@ -279,11 +279,11 @@
       "parts": [
         {
           "who": "walter",
-          "text": "Flood? That's what they tell children. It was a mule. My grandfather had it from his grandfather, who had it from the mule's side."
+          "text": "Flood? That's what they tell children. It was a mule. My grandfather heard it from his grandfather, who heard it from the mule's side."
         },
         {
           "who": "walter",
-          "text": "Button, he was called. Big as a hayrick. One winter Button walks to the middle of the old bridge and stops. Won't go on, won't go back. They tried carrots. They tried a drum. Eleven days he stood there."
+          "text": "Button, he was called. Big as a haystack. One winter Button walks to the middle of the old bridge and stops. Won't go on, won't go back. They tried carrots. They tried a drum. Eleven days he stood there."
         },
         {
           "who": "walter",
@@ -344,7 +344,7 @@
       "parts": [
         {
           "who": "rosmarin",
-          "text": "Sit down, mind the hedgehog. No, that's a brush. Mind the brush."
+          "text": "Sit down, watch the hedgehog. No, that's a brush. Watch the brush."
         },
         {
           "who": "rosmarin",
@@ -352,7 +352,7 @@
         },
         {
           "who": "rosmarin",
-          "text": "And the books! People think you write down a favour so you'll get it back. Goose feathers. If I pay you back we're quits, good day, shut the gate. But if I owe you, I have to come by again, haven't I? You write it down so it's never quite finished. That's what holds a valley up. That and badgers."
+          "text": "And the books! People think you write down a favor so you'll get it back. Nonsense. If I pay you back we're even, goodbye, shut the gate. But if I owe you, I have to come by again, haven't I? You write it down so it's never quite finished. That's what holds a valley up. That and badgers."
         },
         {
           "who": "rosmarin",
@@ -387,7 +387,7 @@
         },
         {
           "who": "korvi",
-          "text": "Nobody came. So they thought, perhaps it's thirteen. You don't down tools on a guess."
+          "text": "Nobody came. So they thought, perhaps it's thirteen. You don't stop work just on a guess."
         },
         {
           "who": "korvi",

@@ -6,7 +6,7 @@ import {
   fencePieces,
   inFenceBox,
 } from "../core/fenceart";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import { tileDepth } from "./depth";
 import { TILE, type MapArtEnv } from "./mapart";
 

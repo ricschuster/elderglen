@@ -3,12 +3,14 @@ import {
   BOOT_COLOURS,
   canStart,
   DEFAULT_LOOK,
+  HAIR_STYLES,
   hexToHsv,
   hsvToHex,
   parseLook,
   peopleOf,
   randomLook,
   skinTonesFor,
+  startingHair,
   withBody,
 } from "../src/core/look";
 
@@ -24,6 +26,21 @@ describe("the player look", () => {
     expect(l.body).toBe("human-m");
     expect(l.hair).toBe(DEFAULT_LOOK.hair);
     expect(l.pet).toEqual({ kind: "cat", coat: 0 });
+  });
+
+  it("keeps a known hairstyle and gives an old save the short one", () => {
+    expect(parseLook({ body: "elf-f" }).hairStyle).toBe("short");
+    expect(parseLook({ hairStyle: "braids-two" }).hairStyle).toBe("braids-two");
+    for (const bad of ["hooded", "", 7, null, {}, "../short"])
+      expect(parseLook({ hairStyle: bad }).hairStyle).toBe("short");
+  });
+
+  it("starts the two bodies on different hairstyles from the list", () => {
+    const ids = HAIR_STYLES.map((s) => s.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(startingHair("dwarf-f")).not.toBe(startingHair("dwarf-m"));
+    for (const b of ["elf-f", "elf-m"] as const)
+      expect(ids).toContain(startingHair(b));
   });
 
   it("trims names to 12 characters and gates OK on name and farm name", () => {
@@ -66,6 +83,7 @@ describe("the player look", () => {
     expect(skinTonesFor(r.body)).toContain(r.skin);
     expect(peopleOf(r.body)).toBeTruthy();
     expect(BOOT_COLOURS).toContain(r.boots);
+    expect(HAIR_STYLES.map((s) => s.id)).toContain(r.hairStyle);
     expect(r.hair).toMatch(/^#[0-9a-f]{6}$/);
   });
 

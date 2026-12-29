@@ -71,7 +71,7 @@
   "pants": [
     {
       "id": "work-trousers",
-      "name": "Work Trousers",
+      "name": "Work Pants",
       "color": "#7a6040"
     },
     {
@@ -81,22 +81,22 @@
     },
     {
       "id": "meadow-trousers",
-      "name": "Meadow Trousers",
+      "name": "Meadow Pants",
       "color": "#7a9050"
     },
     {
       "id": "rust-trousers",
-      "name": "Rust Trousers",
+      "name": "Rust Pants",
       "color": "#a05a30"
     },
     {
       "id": "slate-trousers",
-      "name": "Slate Trousers",
+      "name": "Slate Pants",
       "color": "#58606a"
     },
     {
       "id": "plum-trousers",
-      "name": "Plum Trousers",
+      "name": "Plum Pants",
       "color": "#684070"
     },
     {
@@ -106,7 +106,7 @@
     },
     {
       "id": "night-trousers",
-      "name": "Night Trousers",
+      "name": "Night Pants",
       "color": "#282c40"
     }
   ],

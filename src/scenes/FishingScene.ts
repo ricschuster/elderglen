@@ -639,7 +639,7 @@ export class FishingScene extends Phaser.Scene {
           ? "A Pearl Lobster! A rare catch."
           : b.kind === "none"
             ? "Nothing is on the line."
-            : `You haul in ${itemById(b.item)?.name ?? b.item}.`,
+            : `You pull in ${itemById(b.item)?.name ?? b.item}.`,
     );
     this.info.setText("Press to go back to the bank.");
     this.rest();
@@ -680,7 +680,7 @@ export class FishingScene extends Phaser.Scene {
     audio.sfx("item.pickup");
     const r = landTrash(this.state, this.cfg.at, item);
     this.text.setText(
-      `You haul in ${itemById(item)?.name ?? item}. Trash.${r.dropped ? ` ${AT_FEET}` : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
+      `You pull in ${itemById(item)?.name ?? item}. Trash.${r.dropped ? ` ${AT_FEET}` : ""}${r.levelUp ? ` Fishing is now level ${r.levelUp}.` : ""}`,
     );
     this.info.setText(
       `The recycler turns trash into useful things. ${this.castAgain}`,

@@ -89,7 +89,7 @@
       "x": 23,
       "y": 92,
       "holder": "Worn step",
-      "words": "TALLIES KEPT HERE. IF NOBODY ANSWERS WE HAVE FORGOTTEN YOU. KNOCK AGAIN."
+      "words": "WE KEEP COUNT HERE. IF NOBODY ANSWERS WE HAVE FORGOTTEN YOU. KNOCK AGAIN."
     },
     {
       "id": "carve-stack",
@@ -106,7 +106,7 @@
       "map": "mountain",
       "x": 50,
       "y": 38,
-      "holder": "Parapet stone",
+      "holder": "Stone on the bridge wall",
       "words": "QUOIN AND DAUGHTERS. NOT FINISHED.",
       "picture": "footbridge"
     },
@@ -123,7 +123,7 @@
       "map": "delta",
       "x": 38,
       "y": 42,
-      "holder": "Mooring stone",
+      "holder": "Stone for tying boats",
       "words": "TIE UP. THE TIDE WILL WAIT. THE SOUP WILL NOT.",
       "picture": "delta"
     }

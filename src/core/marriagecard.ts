@@ -98,7 +98,7 @@ export function weddingLines(
   return [
     "The wedding",
     `The whole village is on the green, hats and all. ${a} and ${o} stand together.`,
-    `The two ledgers are read out, the good pages twice, and joined. ${a} and ${o} are wed.`,
+    `The two ledgers are read out, the good pages twice, and joined. ${a} and ${o} are married.`,
     `They will share ${a}'s cabin from tonight.`,
   ];
 }

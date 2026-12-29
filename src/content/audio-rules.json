@@ -133,7 +133,11 @@
     "smithy": "stone",
     "forge": "stone",
     "hermit-tower": "stone",
-    "sawmill": "wood"
+    "sawmill": "wood",
+    "house": "stone",
+    "hall": "stone",
+    "barn": "stone",
+    "coop": "stone"
   },
   "ambientLevels": {
     "birds": 1,

@@ -30,11 +30,11 @@
   "firstScene": [
     {
       "speaker": "hester",
-      "text": "I cleared this ground with a borrowed spade and a stubborn back. You have done more with it, {name}."
+      "text": "I cleared this ground with a borrowed spade and a strong back. You have done more with it, {name}."
     },
     {
       "speaker": "fenwick",
-      "text": "Seeds are a promise kept slowly. I see yours growing."
+      "text": "A seed is a promise that takes a long time. I can see yours growing."
     },
     {
       "speaker": "bram",
@@ -43,25 +43,25 @@
   ],
   "lastFull": {
     "speaker": "hester",
-    "text": "Tend it, and let it tend you."
+    "text": "Take care of it, and let it take care of you."
   },
   "lastShort": {
     "speaker": "fenwick",
-    "text": "There is room on the stand yet. No hurry. The ground is patient."
+    "text": "There is still room on the stand. No hurry. The ground can wait."
   },
   "redoFull": "The light holds, {name}.",
   "redoShort": "There is more light to come.",
   "statueLine": "A gift, from the old ground.",
   "statueUsed": "The stone is quiet. Come back tomorrow.",
   "notes": {
-    "before": "A note pinned to the stone: \"The ancestors look in at the start of year three. Set a Diamond here to ask again, any time.\"",
-    "waiting": "The candles are dark and the ground is still. The ancestors will look in soon.",
+    "before": "A note pinned to the stone: \"The ancestors will visit at the start of year three. Set a Diamond here to ask again, any time.\"",
+    "waiting": "The candles are dark and the ground is still. The ancestors will visit soon.",
     "after": "The candles burn. Set a Diamond here to ask again."
   },
   "letter": {
     "id": "oriel-evaluation",
     "sender": "Oriel",
     "title": "From Evenglade",
-    "body": "Dear {name},\n\nThe valley tells me you have been busy, which is the polite way of saying it talks about you. I hear the candles are lit. Good. Hester would have pretended not to be pleased, and then told everyone.\n\nI am well and as comfortable as a person can be among people who live forever and are terribly patient about it. The seeds here keep odd hours and the tea is better than you would believe. You would be welcome at Evenglade, when the road suits you. Not before.\n\nWith affection, and a little dust,\nOriel"
+    "body": "Dear {name},\n\nThe valley tells me you have been busy, which is the polite way of saying it talks about you. I hear the candles are lit. Good. Hester would have pretended not to be pleased, and then told everyone.\n\nI am well and as comfortable as a person can be among people who live forever and are very, very patient about it. The seeds here keep odd hours and the tea is better than you would believe. You would be welcome at Evenglade, whenever you feel like the trip. Not before.\n\nWith love, and a little dust,\nOriel"
   }
 }

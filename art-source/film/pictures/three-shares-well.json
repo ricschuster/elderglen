@@ -1,0 +1,48 @@
+{
+  "picture": "three-shares-well.png",
+  "note": "Paste each cell at its x and y. Clear pixels leave the picture as it is. Cells abut: cell n starts at n * cell width. The strips never overlap, so their order does not matter; drops go last.",
+  "haul": {
+    "file": "three-shares-well-haul.png",
+    "cell": [112, 114],
+    "x": 346,
+    "y": 149,
+    "cells": 6,
+    "rest": 5,
+    "fps": 3,
+    "order": [0, 1, 2, 3, 4, 5],
+    "note": "Play once, then hold cell 5, which is the picture itself: the bucket comes up hand over hand."
+  },
+  "scrub": {
+    "file": "three-shares-well-scrub.png",
+    "cell": [89, 108],
+    "x": 225,
+    "y": 220,
+    "cells": 2,
+    "rest": 0,
+    "fps": 3,
+    "order": [0, 1],
+    "note": "Back and forth while the shot lasts."
+  },
+  "water": {
+    "file": "three-shares-well-water.png",
+    "cell": [85, 16],
+    "x": 400,
+    "y": 304,
+    "cells": 4,
+    "rest": 0,
+    "fps": 6,
+    "order": [0, 1, 2, 3],
+    "note": "Rings and glints on the trough. Loop."
+  },
+  "drops": {
+    "file": "three-shares-well-drops.png",
+    "cell": [24, 14],
+    "x": 346,
+    "y": 231,
+    "cells": 4,
+    "fps": 8,
+    "order": [0, 1, 2, 3],
+    "start": 2.0,
+    "note": "Not in the picture itself. Show from the moment the bucket is up (haul cell 5)."
+  }
+}

@@ -8,8 +8,7 @@ import {
 } from "../core/marriagecard";
 import { VILLAGERS } from "../core/villagers";
 import { VILLAGER_IDLE_FRAME, villagerKey } from "./art-people";
-import { PLAYER_ORIGIN_Y } from "./art-body";
-import { PLAYER_KEY } from "./placeholder-textures";
+import { PLAYER_BARE_KEY, PLAYER_ORIGIN_Y } from "./art-body";
 import type { GameState } from "../core/save";
 import { currentSession, playerNameOf, sendWorldIntent } from "../net/session";
 import { footWords, fullPanel } from "./panel";
@@ -69,19 +68,14 @@ export class WeddingScene extends Phaser.Scene {
   private stage(): void {
     const sprite = (key: string, x: number): Phaser.GameObjects.Image =>
       this.add
-        .image(
-          x,
-          330,
-          key,
-          key === PLAYER_KEY ? undefined : VILLAGER_IDLE_FRAME,
-        )
+        .image(x, 330, key, VILLAGER_IDLE_FRAME)
         .setOrigin(0.5, PLAYER_ORIGIN_Y)
         .setScale(3);
     this.guests = WEDDING_GUEST_SLOTS.map((x, i) =>
       sprite(villagerKey(VILLAGERS[i % VILLAGERS.length]!.id), x),
     );
-    this.a = sprite(PLAYER_KEY, WEDDING_START.a);
-    this.o = sprite(PLAYER_KEY, WEDDING_START.o)
+    this.a = sprite(PLAYER_BARE_KEY, WEDDING_START.a);
+    this.o = sprite(PLAYER_BARE_KEY, WEDDING_START.o)
       .setFlipX(true)
       .setTint(0xffd0e0);
   }

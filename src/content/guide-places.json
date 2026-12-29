@@ -62,7 +62,7 @@
   {
     "id": "outpost",
     "name": "The outpost",
-    "line": "The carriers' post, at the edge of the village.",
+    "line": "Where the mail carriers work, at the edge of the village.",
     "icon": "cloth"
   },
   {
@@ -86,7 +86,7 @@
   {
     "id": "general-store",
     "name": "The general store",
-    "line": "Seeds and everyday goods, and a bigger backpack on show.",
+    "line": "Seeds and everyday goods, and a bigger backpack on display.",
     "icon": "parsnip-seed"
   },
   {

@@ -126,7 +126,7 @@ import {
   trunkBase,
   type ShadowSize,
 } from "./footshadow";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import { CAMP_CHEST, chestLidKey, drawChest } from "./chest-lids";
 import { clearLoops, playLoop, startLoop } from "./machine-loops";
 import { caskWorking, machineWorking } from "../core/machineloop";
@@ -631,15 +631,18 @@ function drawHall(farm: FarmScene): void {
   }
 }
 
+/** Whether each tile's stones stand close, by map. */
+const crowdedByMap = new WeakMap<object, Map<string, boolean>>();
+/** Whether a tree stands near each tile, by map. */
+const woodedByMap = new WeakMap<object, Map<string, boolean>>();
+
 export function drawGround(farm: FarmScene): void {
   farm.ground.clear();
-  for (const image of farm.sprites) image.destroy();
   farm.sprites = [];
   farm.windowPatches = [];
   farm.windowNights = [];
   clearLoops(farm);
   farm.chestDraws = [];
-  farm.touch.prune();
   farm.canopies.clear();
   const ts = farm.map.tileSize;
   // A picture stands on its tile: a taller or wider one rises and spreads from the
@@ -657,8 +660,18 @@ export function drawGround(farm: FarmScene): void {
   // Where the map's stones stand close, small stones draw pebble clusters more often
   // (step 12.13); read from the map's own list, so clearing a stone changes no neighbour.
   const stoneTiles = new Set(farm.map.rocks.map((r) => tileKey(r.x, r.y)));
-  const crowded = (x: number, y: number) =>
-    countNear(stoneTiles, x, y, STONE_CROWD_RADIUS) >= STONE_CROWD;
+  // A map's own list does not change, so neither does the answer: kept from draw to draw.
+  let known = crowdedByMap.get(farm.map);
+  if (!known) crowdedByMap.set(farm.map, (known = new Map()));
+  const crowded = (x: number, y: number) => {
+    const at = tileKey(x, y);
+    let is = known.get(at);
+    if (is === undefined) {
+      is = countNear(stoneTiles, x, y, STONE_CROWD_RADIUS) >= STONE_CROWD;
+      known.set(at, is);
+    }
+    return is;
+  };
   const boulders = looks
     ? new Set(
         farm.map.rocks.filter((r) => r.boulder).map((r) => tileKey(r.x, r.y)),
@@ -1307,8 +1320,16 @@ export function drawWorld(
     ? new Set(farm.map.trees.map((t) => tileKey(t.x, t.y)))
     : undefined;
   for (const t of farm.state.twigs.each()) {
-    const wooded =
-      !!treeTiles && countNear(treeTiles, t.x, t.y, TREE_NEAR_RADIUS) > 0;
+    // Without the looks there are no trees to ask after, and nothing is kept.
+    let wooded = treeTiles
+      ? woodedByMap.get(farm.map)?.get(tileKey(t.x, t.y))
+      : false;
+    if (wooded === undefined) {
+      wooded = countNear(treeTiles!, t.x, t.y, TREE_NEAR_RADIUS) > 0;
+      let known = woodedByMap.get(farm.map);
+      if (!known) woodedByMap.set(farm.map, (known = new Map()));
+      known.set(tileKey(t.x, t.y), wooded);
+    }
     const image = put(
       t.x,
       t.y,

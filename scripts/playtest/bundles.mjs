@@ -28,6 +28,43 @@ async function menuTo(scene, field, idx) {
   }
   throw new Error(`menu ${scene}.${field} would not reach ${idx}`);
 }
+/** Put the hall's cursor in the bundle list (0) or the backpack (1) with Tab. */
+async function hallColumn(want) {
+  for (let i = 0; i < 3; i++) {
+    const c = await p.evaluate(
+      () => window.__game.scene.getScene("hall").column,
+    );
+    if (c === want) return;
+    await bot.key("Tab", 40);
+  }
+  throw new Error(`hall column would not reach ${want}`);
+}
+/** Walk a page's backpack cursor to the slot that holds `id`. False if none does. */
+async function toSlot(scene, id) {
+  const [at, to] = await p.evaluate(
+    ([sc, i]) => [
+      window.__game.scene.getScene(sc).slotAt,
+      window.__game.registry
+        .get("state")
+        .inventory.save()
+        .findIndex((s) => s?.id === i),
+    ],
+    [scene, id],
+  );
+  if (to < 0) return false;
+  for (let i = at; i !== to; i += Math.sign(to - at))
+    await bot.key(to > at ? "ArrowRight" : "ArrowLeft", 30);
+  return true;
+}
+/** A finished bundle's celebration takes the next press. */
+async function skipParty() {
+  const on = await p.evaluate(
+    () => !!window.__game.scene.getScene("hall").party,
+  );
+  if (!on) return;
+  await sleepMs(350);
+  await bot.key("KeyQ", 200);
+}
 const hallText = (field) =>
   p.evaluate((f) => window.__game.scene.getScene("hall")[f].text, field);
 async function walkThrough(dir, want) {
@@ -173,10 +210,10 @@ async function fillBundle(def, bi) {
     finding(`${tag}: already complete before any hand-in`);
     return false;
   }
-  // The panel opens on the backpack list when it holds something to give.
-  await bot.key("ArrowLeft", 30);
+  // The page opens on the backpack when it holds something to give.
+  await hallColumn(0);
   await menuTo("hall", "bundleMenu", bi);
-  await bot.key("ArrowRight", 30);
+  await hallColumn(1);
   let snapBefore = before;
   for (let n = 0; n < plan.units.length; n++) {
     const u = plan.units[n];
@@ -195,19 +232,10 @@ async function fillBundle(def, bi) {
       u.stack,
       ...plan.units.filter((x) => x.slot === u.slot).map((x) => x.stack),
     ].find((id) => ids.includes(id));
-    const row = ids.indexOf(open);
-    if (row < 0) {
-      finding(`${tag}: ${u.stack} is not in the backpack list`);
+    if (!open || !(await toSlot("hall", open))) {
+      finding(`${tag}: ${u.stack} is not in the backpack`);
       return false;
     }
-    const labels = await p.evaluate(() =>
-      window.__game.scene.getScene("hall").packMenu.rows.map((r) => r.label),
-    );
-    if (!labels[row]) {
-      finding(`${tag}: no hand-in row for ${u.stack}`);
-      return false;
-    }
-    await menuTo("hall", "packMenu", row);
     snapBefore = await bot.snap();
     await bot.key("Enter", 40);
     const have = await p.evaluate(
@@ -223,7 +251,8 @@ async function fillBundle(def, bi) {
       return false;
     }
   }
-  await bot.key("ArrowLeft", 30);
+  await skipParty();
+  await hallColumn(0);
   const after = await bot.snap();
   const msg = await hallText("message");
   if (!(await complete(def.id))) {
@@ -267,7 +296,7 @@ async function fillBundle(def, bi) {
 /** Choose `choose` hats of the set through the hall screen, then check a further pick is refused. */
 async function takeHats(def) {
   const { choose, from } = def.reward.hats;
-  await menuTo("hall", "bundleMenu", 0).catch(() => {});
+  await skipParty();
   const bi = await p.evaluate(
     (id) =>
       window.__game.registry
@@ -276,10 +305,9 @@ async function takeHats(def) {
         .findIndex((x) => x.id === id),
     def.id,
   );
-  // The panel opens on the backpack list when it holds something to give.
-  await bot.key("ArrowLeft", 30);
+  await hallColumn(0);
   await menuTo("hall", "bundleMenu", bi);
-  await bot.key("ArrowRight", 30);
+  await hallColumn(1);
   const owned = () =>
     p.evaluate((h) => {
       const w = window.__game.registry.get("state").wardrobe;
@@ -287,7 +315,7 @@ async function takeHats(def) {
     }, from);
   const start = await owned();
   for (let i = 0; i < from.length; i++) {
-    await menuTo("hall", "packMenu", i);
+    await menuTo("hall", "hatMenu", i);
     await bot.key("Enter", 60);
   }
   const got = (await owned()) - start;
@@ -295,7 +323,7 @@ async function takeHats(def) {
     finding(
       `${def.id}: took ${got} hats from the set, expected exactly ${choose}`,
     );
-  await bot.key("ArrowLeft", 30);
+  await hallColumn(0);
 }
 
 // ---------- the run

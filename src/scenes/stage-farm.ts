@@ -1,7 +1,7 @@
 import type Phaser from "phaser";
 import { isFarmMap } from "../core/farmtypes";
 import { WOOD_CANOPY_DATA } from "./art-terrain";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import type { FarmScene } from "./FarmScene";
 import { soilLayerOf } from "./soil-layer";
 

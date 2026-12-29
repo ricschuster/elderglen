@@ -189,7 +189,7 @@ function foragePlaces(f: ForageDef): { words: string[]; area: string } {
 
 /** A meadow flower is painted ground (note 148, player n6). */
 export const PAINTED_FLOWER =
-  "These only grow for looks. The wild things you can pick glint.";
+  "These only grow for looks. The wild things you can pick sparkle.";
 
 /** Where a wild good lies today, the farm first: nobody is sent to look for a flower that is not there (note 148). */
 function lyingOut(
@@ -219,7 +219,7 @@ function forageText(f: ForageDef): string {
       : `in ${seasonWords(f.seasons)}`;
   return f.rare
     ? `It is a rare find ${when}. Look ${listWords(words)}, and keep looking.`
-    : `It grows wild ${when}. Look ${listWords(words, "or")}: what you can pick glints.`;
+    : `It grows wild ${when}. Look ${listWords(words, "or")}: what you can pick sparkles.`;
 }
 
 const WATER_WORDS: Partial<Record<Water, string>> = {
@@ -333,7 +333,7 @@ const MADE: Record<string, { machine: string; text: string }> = {
   oil: { machine: "oil-maker", text: "Put corn in an oil maker." },
   dye: {
     machine: "dye-vat",
-    text: "Put a flower, a berry or another colourful good in a dye vat.",
+    text: "Put a flower, a berry or another colorful good in a dye vat.",
   },
   tea: { machine: "keg", text: "Put a leaf of your own tea bush in a keg." },
 };
@@ -347,7 +347,7 @@ function madeText(m: { machine: string; text: string }): string {
 
 /** The few goods whose source is in no data file, or needs saying another way. */
 const BY_HAND: Record<string, string> = {
-  wood: "Fell trees with the axe, on your farm or in the Forest. Branches on the ground give some too.",
+  wood: "Chop down trees with the axe, on your farm or in the Forest. Branches on the ground give some too.",
   stone:
     "Break rocks with the pickaxe, on your farm, on the mountain or in the mines.",
   fiber:

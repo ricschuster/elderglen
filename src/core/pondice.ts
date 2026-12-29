@@ -6,7 +6,7 @@
  * middle freezes over. Pure: no Phaser, no DOM.
  */
 import { variantHash } from "./dualgrid";
-import { atOnce, type Work } from "./work";
+import { atOnce, drop, type Work } from "./work";
 import { distanceWork } from "./pondshape";
 
 /** What an ice map holds per pixel. */
@@ -101,6 +101,7 @@ export function* pondIceWork(
       out[y * w + x] = kind;
     }
   }
+  drop(dist);
   return out;
 }
 

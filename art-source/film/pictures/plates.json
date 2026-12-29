@@ -1,0 +1,50 @@
+{
+  "picture": "plates.png",
+  "note": "Paste in this order: people, stack, steam. Clear pixels leave the picture as it is.",
+  "people": {
+    "file": "plates-people.png",
+    "cell": [86, 51],
+    "cells": 3,
+    "rows": 2,
+    "places": [
+      {
+        "who": "queen",
+        "row": 0,
+        "x": 223,
+        "y": 169,
+        "w": 86,
+        "h": 37
+      },
+      {
+        "who": "cook",
+        "row": 1,
+        "x": 489,
+        "y": 211,
+        "w": 69,
+        "h": 51
+      }
+    ],
+    "order": [0, 1, 0, 2],
+    "fps": 5
+  },
+  "stack": {
+    "file": "plates-stack.png",
+    "cell": [43, 121],
+    "x": 390,
+    "y": 103,
+    "cells": 13,
+    "plates": [4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28],
+    "rest": 0,
+    "fps": 3.6,
+    "note": "cell k holds plates[k]; the first is the still. Go up one cell at a time and stay on the last."
+  },
+  "steam": {
+    "file": "plates-steam.png",
+    "cell": [134, 112],
+    "x": 132,
+    "y": 92,
+    "cells": 3,
+    "fps": 3,
+    "alpha": "soft: blend, do not cut"
+  }
+}

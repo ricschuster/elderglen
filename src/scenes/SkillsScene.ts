@@ -62,7 +62,7 @@ export class SkillsScene extends Phaser.Scene {
       56,
       418,
       footWords(
-        "Better farming means better crop quality and cheaper tool swings. Better foraging means better forage quality. Better mining means cheaper pickaxe swings and more ore. Better fishing means bigger, better fish. Better combat means more health.   Esc: close",
+        "Farming grows when you harvest crops and care for animals. Hoeing, planting and watering give no XP. Better farming means better crops, better foraging better forage. Better mining means more ore, better fishing bigger fish, better combat more health. Tools cost less energy as you improve.   Esc: close",
       ),
       { ...TEXT.small, wordWrap: { width: 848 }, lineSpacing: 0 },
     );

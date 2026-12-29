@@ -94,7 +94,7 @@ describe("sowing too late", () => {
     for (const x of [4, 5, 6]) g.farm.till(x, 5);
     expect(plant(g, 4, 5, "parsnip-seed")).toEqual({
       ok: true,
-      note: "Sown too late: parsnip will not ripen before summer.",
+      note: "Planted too late: parsnip will not ripen before summer.",
     });
     expect(plant(g, 5, 5, "parsnip-seed")).toEqual({ ok: true });
     expect(g.farm.plotAt(4, 5)?.crop?.id).toBe("parsnip");
