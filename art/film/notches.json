@@ -31,6 +31,21 @@
     ],
     "between": "to let the cuts climb smoothly, show the next cell only below a line that rises from one top to the next"
   },
+  "newest": {
+    "file": "notches-newest.png",
+    "cell": [
+      17,
+      5
+    ],
+    "x": 360,
+    "y": 96,
+    "cells": 2,
+    "names": [
+      "half cut",
+      "whole cut"
+    ],
+    "note": "Over the last cell of the cuts and under the hand. Nothing until the hand is there; half with its first stroke (hand cell 1), whole with its second; then it stays."
+  },
   "hand": {
     "file": "notches-hand.png",
     "cell": [

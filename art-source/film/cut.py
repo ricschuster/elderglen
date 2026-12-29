@@ -31,7 +31,7 @@ EFFECTS = [
     *(("back-door", at, f"sfx/craft.tap_{1 + i % 2}", 0.7) for i, at in enumerate((0.64, 0.93, 1.21, 1.94, 2.23, 2.51))),
     ("back-door", 4.2, "sfx/door.open_1", 0.6),
     ("back-door", 7.0, "sfx/tool.fill", 0.2),
-    *(("back-door", 6.5 + 0.9 * i, f"sfx/world.place_{1 + i % 3}", 0.25) for i in range(1, 4)),
+    *(("back-door", 6.5 + 0.556 * i, f"sfx/world.place_{1 + i % 3}", 0.2) for i in range(1, 7)),
     *(("bridge-down", 0.9 + 1.3 * i, f"sfx/mine.rock_{1 + i % 3}", 0.3) for i in range(4)),
     ("notches", 9.2, "sfx/tool.axe_1", 0.12),
     ("arrival", 0.4, "sfx/animal.horse_1", 0.25),

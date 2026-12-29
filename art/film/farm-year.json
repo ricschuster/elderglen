@@ -32,10 +32,13 @@
     "order": [
      0,
      0,
+     3,
+     1,
      1,
      2
     ],
-    "fps": 3,
+    "fps": 5,
+    "frames": 4,
     "row": 0,
     "paste": [
      322,
@@ -124,7 +127,20 @@
     ]
    }
   ],
-  "note": "one row a season; paste is the top left corner at the first place; on a path move the paste by whole pixels"
+  "note": "one row a season, frames cells in it (3 where not given); paste is the top left corner at the first place; on a path move the paste by whole pixels"
+ },
+ "fence": {
+  "file": "farm-year-fence.png",
+  "season": "winter",
+  "at": [
+   282,
+   196
+  ],
+  "size": [
+   150,
+   104
+  ],
+  "note": "lay over the winter farmer, with the same fade as the picture; it equals the picture under it"
  },
  "bits": {
   "file": "farm-year-bits.png",

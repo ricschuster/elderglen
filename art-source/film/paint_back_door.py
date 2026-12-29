@@ -1,7 +1,8 @@
 """Paint shot `back-door` of the story film (note 151): a stranger knocks, and the cook opens.
 
 Writes art/film/back-door.png (640x360, the door shut), back-door-open.png (the same place with
-the door open), back-door-knock.png (2 cells of the knocking arm) and back-door.json. Refuses
+the door open), back-door-opening.png (3 whole pictures side by side: her arm lowered, the door
+ajar, the door half open), back-door-knock.png (2 cells of the knocking arm) and back-door.json. Refuses
 to overwrite them unless given --force. With --draft PATH it only saves one picture there
 (--open for the second). The falling snow is left to the film.
 
@@ -33,6 +34,21 @@ YY, XX = np.mgrid[0:H, 0:W]
 BACK = 300  # the wall's foot
 DEEP = 2.0  # each row of snow toward us is this far
 DOORWAY = (382, 470, 122, 299)
+SHUT, AJAR, HALF, OPEN = 0, 1, 2, 3
+SWING = {AJAR: 40, HALF: 68}  # how far the leaf has turned inward, in degrees
+
+
+def leaf_at(turned, part=1.0):
+    """x, top and foot of the leaf at a part of its width from the hinge. The vanishing point is the
+    one that the leaf of the open picture, seen nearly edge on, already has."""
+    x0, x1, y0, y1 = DOORWAY
+    a = math.radians(turned)
+    k = 1 / (1 + (x1 - x0) * part * math.sin(a) / 1207)
+    return 264 + (x1 - (x1 - x0) * part * math.cos(a) - 264) * k, 196 + (y0 - 196) * k, 196 + (y1 - 196) * k
+
+
+def gap_end(opened):
+    return leaf_at(SWING[opened])[0] if opened in SWING else DOORWAY[1]
 
 if "snow" not in NAMES:
     kit.material("snow", kit.cloth_ramp("dfe5ec"), 0.3)
@@ -194,7 +210,12 @@ def draw_wall(s, opened):
     timber(s, [(625, 128), (631, 128), (631, 181), (625, 181)], 946, 4, 2)
     s.part([(576, 180), (584, 177), (600, 178), (616, 176), (630, 178), (634, 181), (620, 183), (600, 182), (584, 183)], "snow", 0, 3)
     if opened:
-        draw_inside(s)
+        draw_inside(s, opened)
+        if opened == HALF:  # she is still behind it, coming round with it
+            cook(s, 421, 297)
+            s.who, s.ground = 0, BACK
+        if opened in SWING:
+            draw_turned(s, opened)
     else:
         draw_leaf(s)
     timber(s, [(370, 118), (383, 118), (384, 302), (369, 302)], 947, 6, 3, cast=(-3, 2, 0.8))
@@ -241,7 +262,36 @@ def draw_leaf(s):
         s.fix[295:298, x] = rgb("8a4524")
 
 
-def draw_inside(s):
+def draw_turned(s, opened):
+    """The leaf on its way inward: the same five boards and straps, drawn together by the turn."""
+    turned = SWING[opened]
+    a = math.radians(turned)
+    x0, x1, _, _ = DOORWAY
+    edges = [(x1 - x) / (x1 - x0) for x in (x0, 400, 417, 436, 452, x1)]
+    face = (-math.sin(a), 0, math.cos(a))
+    ends = [leaf_at(turned, e) for e in edges]
+    whole = shape([(ends[0][0], ends[0][1]), (ends[-1][0], ends[-1][1] - 2), (ends[-1][0], ends[-1][2]), (ends[0][0], ends[0][2])], False)
+    s.hot &= ~whole
+    for k, (p, q) in enumerate(zip(ends, ends[1:])):
+        timber(s, [(p[0], p[1]), (q[0], q[1]), (q[0], q[2]), (p[0], p[2])], 960 + k, -2, (2, 3, 2, 2, 3)[k], "y", face, cast=(0, 0, 0))
+        if k:
+            s.stroke([(p[0], p[1] + 1), (p[0], p[2] - 1)], -1.4, whole)
+    for y in (152, 262):
+        far, near = leaf_at(turned, 0.84), leaf_at(turned, 0.01)
+        ya, yb = (196 + (y - 196) * (e[2] - e[1]) / 177 for e in (far, near))
+        for d, tone in ((-1, 1.6), (0, 0.6), (1, 0.2), (2, -1.2)):
+            s.ink([(far[0], ya + d), (near[0], yb + d)], "iron", tone)
+    latch = leaf_at(turned, 0.89)
+    s.ink([(latch[0], 209), (latch[0], 225)], "iron", 1.2)
+    s.dull[whole] = 0.5 if opened == AJAR else 0.0
+    s.dull[whole & (YY < 129)] = 1.6
+    # The light behind it catches the arris of the free edge.
+    x, y0, y1 = ends[0]
+    for y in range(round(y0) + 1, round(y1)):
+        s.fix[y, round(x)] = rgb("f0a044" if 134 < y < 268 else "b8622a")
+
+
+def draw_inside(s, opened=OPEN):
     """What shows past the cook: a warm passage, flags, a shelf and a lantern."""
     x0, x1, y0, y1 = DOORWAY
     hole = (XX >= x0) & (XX < x1) & (YY >= y0 - 2) & (YY < y1)
@@ -262,13 +312,14 @@ def draw_inside(s):
         s.lay((q <= 1) & hole, name, 0.6, (0, 0.2, 0.9))
         s.tone[(np.abs(q - 0.66) < 0.1) & hole] -= 0.9
     # The leaf stands inward on its hinges at the right; we see it nearly edge on.
-    leaf = [(456, 127), (470, 122), (470, 299), (456, 292)]
-    timber(s, leaf, 977, -14, 2, "y", (-0.8, 0, 0.4), cast=(-3, 2, 1.0))
-    s.stroke([(463, 126), (463, 294)], -1.6)
-    for y in (152, 262):
-        s.ink([(457, y + 1), (469, y)], "iron", 0.4)
-        s.ink([(457, y + 2), (469, y + 1)], "iron", -0.6)
-    s.stroke([(456, 128), (456, 291)], 1.6)
+    if opened == OPEN:
+        leaf = [(456, 127), (470, 122), (470, 299), (456, 292)]
+        timber(s, leaf, 977, -14, 2, "y", (-0.8, 0, 0.4), cast=(-3, 2, 1.0))
+        s.stroke([(463, 126), (463, 294)], -1.6)
+        for y in (152, 262):
+            s.ink([(457, y + 1), (469, y)], "iron", 0.4)
+            s.ink([(457, y + 2), (469, y + 1)], "iron", -0.6)
+        s.stroke([(456, 128), (456, 291)], 1.6)
     # The lantern on its hook under the beam.
     s.limb([(410, 138, 0.9), (410, 146, 0.9)], "iron", -0.6)
     s.part([(404, 151), (410, 145), (416, 151)], "iron", -1.6, 3, smooth=False)
@@ -502,13 +553,12 @@ def draw_arm(s, pose):
     s.limb([(c[0] - 2, c[1] - 1.4, 1.4), (c[0] + 1.6, c[1] - 2.4, 1.3)], "fair", 1.2, rim=0.4)
 
 
-def cook(s):
+def cook(s, kit_x=437, foot=302):
     """In the doorway, head back to see who it is, a dish cloth still in one hand."""
-    s.who, s.ground = 2, 302
-    kit_x = 437
+    s.who, s.ground = 2, foot
 
     def p(pts):
-        return [(kit_x + x, 302 + y) for x, y in pts]
+        return [(kit_x + x, foot + y) for x, y in pts]
 
     s.shadow(shape(p([(-16, -2), (16, -2), (14, 3), (-14, 3)])), 0, 3, 1.4, 2)
     for x, t in ((-7, 0.0), (6, -0.3)):
@@ -549,9 +599,10 @@ def cook(s):
 SOURCES = [(398, 116, -90), (426, 122, -90), (452, 108, -90)]
 
 
-def through(pos):
+def through(pos, end):
     """How much lamplight reaches each place past the door posts, sill and lintel."""
-    x0, x1, y0, _ = DOORWAY
+    x0, _, y0, _ = DOORWAY
+    x1 = end
     x, up, z = pos[:, :, 0], pos[:, :, 1], pos[:, :, 2]
     out = np.zeros((H, W))
     for lx, ly, lz in SOURCES:
@@ -563,11 +614,13 @@ def through(pos):
     return out * (z > 0.5)
 
 
-def ground_shade(s):
+def ground_shade(s, opened=OPEN):
     """The shapes they throw on the snow, away from the door."""
     m = shape([(338, 322), (380, 322), (352, 340), (306, 362), (236, 362), (286, 340)])
     c = shape([(424, 303), (450, 303), (462, 326), (482, 362), (410, 362), (418, 326)])
     soft = kit.blur(m.astype(float), 2.2)
+    if opened != OPEN:  # the cook is behind the leaf, or not there yet
+        return np.clip(soft, 0, 1) * (s.own == 0)
     return np.clip(soft + 0.8 * kit.blur(c.astype(float), 2.6), 0, 1) * (s.own == 0)
 
 
@@ -581,7 +634,8 @@ def shade(s, opened, shadows=None):
     moon = moon * (1 + 0.55 * snow) * np.interp(XX, [0, 60, 560, 640], [0.86, 1, 1, 0.84]) * np.interp(YY, [300, 360], [1, 0.84])
     warm = np.zeros((H, W))
     if opened:
-        gate = through(p)
+        gate = through(p, gap_end(opened))
+        wide = {AJAR: 0.2, HALF: 0.7}.get(opened, 1)  # how much of the light gets out
         for spot in SOURCES:
             warm += toward(p, spot, 170, 0.3, n) * 0.62
         flat = (n[:, :, 1] > 0.55) & (s.own == 0) & snow
@@ -592,8 +646,8 @@ def shade(s, opened, shadows=None):
         far = np.hypot(XX - 410, (YY - 158) * 0.8)
         warm = np.where(inner, 0.72 * np.exp(-far / 70) + 0.13, warm)
         # What the lit snow and walls throw back on faces and fronts.
-        warm += 0.4 * toward(p, (414, 26, 74), 62, 0.35, n) * (~inner) * np.where(s.own == 0, 0.6, 1) * (1 + 0.5 * (s.own == 2))
-        warm += 0.5 * toward(p, (398, 118, 40), 46, 0.25, n) * (s.own == 2)
+        warm += 0.4 * wide * toward(p, (414, 26, 74), 62, 0.35, n) * (~inner) * np.where(s.own == 0, 0.6, 1) * (1 + 0.5 * (s.own == 2))
+        warm += 0.5 * wide * toward(p, (398, 118, 40), 46, 0.25, n) * (s.own == 2)
     else:
         low = np.exp(-np.maximum(0, YY - 298) / (3.4 + 1.4 * noise2(H, W, 40, 7, 993))) * smoothstep(376, 392, XX) * smoothstep(476, 460, XX)
         warm += 0.34 * low * (YY >= 298) * (s.own == 0)
@@ -609,7 +663,7 @@ def shade(s, opened, shadows=None):
     return np.clip(np.round(out), 0, 255).astype(np.uint8)
 
 
-def paint(opened=False, pose="back"):
+def paint(opened=SHUT, pose="back"):
     kit.BACK = BACK
     s = kit.Scene()
     draw_night(s)
@@ -624,10 +678,10 @@ def paint(opened=False, pose="back"):
     draw_wood(s)
     draw_butt(s)
     draw_block(s)
-    if opened:
+    if opened == OPEN:
         cook(s)
     s.who = 0
-    shadows = ground_shade(s) if opened else None
+    shadows = ground_shade(s, opened) if opened else None
     queen(s, pose)
     if opened:
         shadows = shadows * (s.own == 0)
@@ -635,14 +689,15 @@ def paint(opened=False, pose="back"):
 
 
 def main():
-    names = ("back-door.png", "back-door-open.png", "back-door-knock.png", "back-door.json")
+    names = ("back-door.png", "back-door-open.png", "back-door-knock.png", "back-door-opening.png", "back-door.json")
     if "--draft" in sys.argv:
         o = "--open" in sys.argv
-        Image.fromarray(paint(o, "down" if o else "back")).save(sys.argv[sys.argv.index("--draft") + 1])
+        Image.fromarray(paint(OPEN if o else SHUT, "down" if o else "back")).save(sys.argv[sys.argv.index("--draft") + 1])
         return
     if any((OUT / f).exists() for f in names) and "--force" not in sys.argv:
         sys.exit("The pictures exist and may have hand work in them. Use --force to paint over them.")
-    shut, hit, wide = paint(), paint(pose="hit"), paint(True, "down")
+    shut, hit, wide = paint(), paint(pose="hit"), paint(OPEN, "down")
+    kit.strip([Image.fromarray(paint(k, "down")) for k in (SHUT, AJAR, HALF)], OUT / "back-door-opening.png")
     Image.fromarray(shut).save(OUT / "back-door.png")
     Image.fromarray(wide).save(OUT / "back-door-open.png")
     x0, y0, x1, y1 = inside.box_of([shut, hit])
@@ -650,7 +705,9 @@ def main():
     info = {
         "picture": "back-door.png",
         "open": "back-door-open.png",
-        "note": "Fade from the shut picture to the open one in a few frames once the knocking stops. Falling snow is the film's own.",
+        "note": "Once the knocking stops cut hard through the cells of opening, then to the open picture. No fade: it makes ghosts. Falling snow is the film's own.",
+        "opening": {"file": "back-door-opening.png", "cell": [W, H], "x": 0, "y": 0, "cells": 3, "names": ["arm lowered, door shut", "ajar", "half open"],
+                    "keys": [[0.0, 0], [0.12, 1], [0.24, 2]], "then": 0.36, "note": "[second, cell] from the start of the opening, each held until the next; back-door-open.png from second 0.36. Whole pictures: leave the knocking arm out."},
         "knock": {"file": "back-door-knock.png", "cell": [x1 - x0, y1 - y0], "x": x0, "y": y0, "cells": 2, "order": [0, 1, 0, 1, 0, 1, 0], "fps": 7, "with": "back-door.png"},
         "light": {"x": 426, "y": 210, "note": "middle of the open doorway"},
     }

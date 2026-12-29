@@ -253,11 +253,20 @@ def draw_head(s, look):
     pose = {"eyes": 1.0, "gaze": -0.7, "look": 0.6, "lift": 0.0, "pinch": 1.0, **look}
     face = big_face(s, f, "ruddy", pose["eyes"], pose["gaze"], pose["look"], "wonder", "slate", "ruddy", 0.4, -0.02, 1.0, 0.8, 1.3)
     s.fix[face & (s.fix[:, :, 0] >= 0)] = rgb("dfe8f4")  # the glint in his eye is the sky's
-    if pose["eyes"] < 0.1:  # shut lids: a line two thick, so that it stays whole
+    if pose["eyes"] < 0.1:  # shut: the lid is a smooth paler skin, and ends in one whole dark line
         for q, w, deep in ((-1, 0.074, 0.25), (1, 0.078, 0.24)):
-            for x, y in T.trace(T.spline(f.on([(0.18 * q + d * w, 0.478 + v) for d, v in ((-1.1, 0.008), (-0.4, 0.022), (0.4, 0.022), (1.1, 0.006))], deep), 5)):
-                T.dot(s, x, y, "dark", -3.2, True)
-                T.dot(s, x, y + 1, "dark", -3.2, True)
+            on = lambda pts, q=q, w=w, deep=deep: f.on([(0.18 * q + d * w, 0.478 + v) for d, v in pts], deep)  # noqa: E731
+            arc = [(-1.15, 0.0), (-0.45, 0.022), (0.4, 0.024), (1.15, 0.002)]
+            lid = shape(on([(-1.1, -0.012), (-0.45, -0.034), (0.4, -0.036), (1.1, -0.012), *arc[::-1]]), True) & face
+            s.mat[lid], s.tone[lid], s.fix[lid] = NAMES["ruddy"], 0.7, -1
+            s.stroke(T.spline(on([(-1.1, -0.014), (-0.45, -0.036), (0.4, -0.038), (1.1, -0.014)]), 5), -1.0, face)
+            px, py = np.array(sorted((float(x), float(y)) for x, y in T.spline(on(arc), 9))).T
+            a, b = round(px[0]), round(px[-1])
+            for x in range(a, b + 1):  # column by column, so that it has no gaps
+                y = round(float(np.interp(x, px, py)))
+                s.fix[y, x] = rgb("1b1426")
+                if 0.2 < (x - a) / (b - a) < 0.8:
+                    s.fix[y + 1, x] = rgb("2e2136")
     up, inner = pose["lift"], 0.024 * pose["pinch"]
     for k in range(3):  # his brow is drawn up in the middle
         v = 0.235 + 0.028 * k - up * 0.6
@@ -372,20 +381,16 @@ FINGERS = {  # knuckle, middle joint, last joint, tip with radii; from the first
     -1: [[(-45, -9, 6.0), (-30, -11.5, 5.9), (-18, -8.5, 5.4), (-11, -4.5, 4.7)], [(-48, 1.5, 6.4), (-31, 0, 6.2), (-17, 2.5, 5.6), (-9, 5.5, 4.8)], [(-47, 12, 6.2), (-35, 11, 5.9), (-25, 12, 5.4), (-19, 13, 4.9)], [(-44, 22, 5.4), (-37, 21, 5.2), (-31, 21, 4.8), (-27, 20.5, 4.4)]],
     1: [[(46, -8, 6.0), (32, -10.5, 5.9), (21, -7, 5.4), (14.5, -2.5, 4.7)], [(49, 3, 6.4), (33, 1.5, 6.2), (20, 4, 5.6), (13, 7.5, 4.8)], [(47, 14, 6.2), (36, 13, 5.9), (27, 14, 5.4), (22, 14.5, 4.9)], [(43, 24, 5.4), (37, 23.5, 5.2), (32, 23, 4.8), (29, 22, 4.4)]],
 }
-THUMB = {-1: [(-46, 8, 8), (-41.5, -10, 6.6), (-35, -25, 5.6), (-31.5, -37, 4.5)], 1: [(47, 9, 8), (43, -8, 6.6), (36.5, -22, 5.6), (32, -34, 4.5)]}
+# Up from the heel, out at the joint, and the tip bent in to lie on the post of the frame.
+THUMB = {-1: [(-46, 8, 8), (-43.5, -7, 6.8), (-39, -19, 5.9), (-31.5, -27.5, 5.3), (-25.5, -31.5, 4.4)], 1: [(47, 9, 8), (44.5, -5, 6.8), (40, -16.5, 5.9), (32.5, -24.5, 5.3), (26, -28, 4.4)]}
 
 
 def draw_palms(s, turn):
-    """What of the hands lies behind the lamp: the heel, the back and the thumb up the post."""
+    """What of the hands lies behind the lamp: the heel and the back."""
     s.who, s.z = 10, 100
     for q in (-1, 1):
         s.limb(held(turn, [(q * 57, 38, 12), (q * 51, 22, 14)]), "ruddy", 0.0, cast=(2, 3, 1.0))
         s.part(held(turn, [(q * 40, -13), (q * 50, -10), (q * 60, 6), (q * 64, 24), (q * 60, 36), (q * 46, 34), (q * 34, 26), (q * 32, 4)]), "ruddy", 0.1, 11, [(held(turn, [(q * 56, 8), (q * 46, 24)]), 2.4, -2)], cast=(2, 3, 1.0))
-        thumb = held(turn, THUMB[q])
-        m = s.limb(thumb, "ruddy", 0.5, [(held(turn, [(q * 45, -13), (q * 36, -16)]), 1.6, -1.8)], rim=1.4, cast=(2, 2, 1.0))
-        nail(s, turn, (q * 33.2, -33), (q * -0.25, -1), m, 2.2, 3.4)
-        for d in (0, 2.6):
-            s.stroke(held(turn, [(q * 43, -13 - d), (q * 38, -15 - d)]), -0.8, m)
 
 
 def nail(s, turn, tip, way, m, wide=1.9, long=3.0):
@@ -404,6 +409,13 @@ def draw_fingers(h, turn):
     """What of the hands lies before it: four fingers of each, the last two under the foot."""
     h.who, h.z = 99, 118
     for q in (-1, 1):
+        # The thumb first, its tip on the post.
+        m = h.limb(held(turn, THUMB[q]), "ruddy", 0.35, [(held(turn, [(q * 47, -10), (q * 38, -14)]), 1.6, -1.8)], rim=1.4, cast=(2, 2, 1.0))
+        (ax, ay, _), (bx, by, _) = THUMB[q][-2:]
+        nail(h, turn, (bx + q * 2.6, by + 0.6), (bx - ax, by - ay), m, 2.2, 3.4)
+        for d in (0, 2.4):
+            h.stroke(held(turn, [(q * 44.5, -13 - d), (q * 38.5, -12 - d * 1.5)]), -0.8, m)
+        h.stroke(held(turn, [(q * 36, -28), (q * 32.6, -22.6)]), -0.6, m)
         for i in (3, 2, 1, 0):
             pts = FINGERS[q][i]
             m = h.limb(held(turn, pts), "ruddy", (0.5, 0.25, -0.15, -0.6)[i], rim=1.6, cast=(0, 2, 1.1))
@@ -604,13 +616,14 @@ def smoke_line(k, turn):
     n = 14
     for i in range(n + 1):
         t = i / n
-        pts.append((x0 + (x1 - x0) * t + 1.7 * t * math.sin(6.0 * t + k * math.pi / 2), y0 + (y1 - y0) * t, 0.62 - 0.12 * t))
+        pts.append((x0 + (x1 - x0) * t + 0.9 * t * math.sin(5.0 * t - k * math.pi / 2), y0 + (y1 - y0) * t, 0.62 - 0.12 * t))
     a, b = at(-3.5, 24 - 124, turn)
     up = []
-    for i in range(53):
+    for i in range(53):  # one bend that starts at the vents, climbs a quarter of its length a cell, and is lost
         t = i / 52
-        sway = (1.2 + 7.5 * t) * math.sin(5.4 * t - k * math.pi / 2 + 0.8) - 1.2 * math.sin(-k * math.pi / 2 + 0.8)
-        up.append((a - 7 * t + sway * min(1, t * 3), b - 62 * t, 0.8 * (1 - t) ** 0.8 * (0.75 + 0.25 * math.sin(9 * t - k * math.pi / 2))))
+        ease = min(1, t / 0.45)
+        sway = 2.7 * ease * ease * (3 - 2 * ease) * math.sin(2 * math.pi * 0.85 * t - k * math.pi / 2)
+        up.append((a - 8 * t * t + sway, b - 62 * t, 0.8 * (1 - t) ** 0.8))
     return pts, up
 
 
@@ -731,7 +744,7 @@ def build(room):
             "note": "keys are [second, cell], each held until the next. He blinks once, and on the second blink looks up, past the lamp, to the road, and stays there.",
         },
         "smoke": {
-            "file": f"{ART}-smoke.png", "cell": T.sheet(smoke, OUT / f"{ART}-smoke.png"), "x": int(xs.min()), "y": int(ys.min()), "cells": 4, "rows": 3, "rest": 0, "fps": 5, "order": [0, 1, 2, 3],
+            "file": f"{ART}-smoke.png", "cell": T.sheet(smoke, OUT / f"{ART}-smoke.png"), "x": int(xs.min()), "y": int(ys.min()), "cells": 4, "rows": 3, "rest": 0, "fps": 4, "order": [0, 1, 2, 3],
             "note": "Row = the tilt cell shown, column = frame. The still has frame 0 in it. The frames loop.",
         },
     }

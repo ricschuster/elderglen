@@ -1,6 +1,6 @@
 """Paint shot `plates` of the story film (note 151): the stranger does the washing up.
 
-Writes art/film/plates.png (640x360), plates-stack.png (4 cells, the clean stack growing),
+Writes art/film/plates.png (640x360), plates-stack.png (13 cells, the clean stack growing),
 plates-people.png (3 cells: her washing arms and the cook's drying), plates-steam.png (3 clear
 cells) and plates.json, which says where each cell goes. Refuses to overwrite them unless
 given --force. With --draft PATH it only saves the picture there.
@@ -313,15 +313,23 @@ def draw_floor(s):
 def lamp(s):
     """An oil lamp on an iron bracket by the window."""
     s.ground = BACK + 14
-    s.limb([(256, 88, 1.3), (241, 88, 1.3)], "iron", 0.4)
-    s.limb([(256, 82, 1.5), (256, 116, 1.5)], "iron", 0.6)
+    s.limb([(256, 74, 1.5), (256, 116, 1.5)], "iron", 0.6)
     s.limb([(256, 112, 1.1), (247, 108, 1.1), (241, 103, 1.1)], "iron", 0.4)
+    # The arm at the top carries the cap, and two rods go down from the cap to the bowl.
+    s.limb([(256, 78, 1.4), (246, 77.4, 1.4)], "iron", 0.2)
+    s.limb([(256, 85, 0.9), (250, 79, 0.9)], "iron", 0.0)
+    for x in (234, 248):
+        s.ink([(x, 81), (x, 100)], "iron", -3.0)
     s.part([(233, 100), (249, 100), (247, 107), (235, 107)], "iron", 0.2, 5, cast=(3, 3, 0.8))
     s.ink([(233, 99), (249, 99)], "iron", 2.4)
-    s.ink([(241, 88), (241, 76)], "iron", 0.6)
-    for y, w, c in ((98, 1, "e0701f"), (97, 2, "f7a02f"), (96, 2, "ffcb5c"), (95, 2, "fff0b8"), (94, 2, "fff0b8"), (93, 1, "fff0b8"), (92, 1, "ffcb5c"), (91, 1, "ffcb5c"), (90, 0, "f7a02f"), (89, 0, "e0701f")):
-        s.glow((YY == y) & (np.abs(XX - 241) <= w), c)
-    s.part([(234, 78), (241, 74), (248, 78), (250, 81), (232, 81)], "iron", -0.4, 3, smooth=False)
+    # The flame: a leaf shape with a dark amber edge, so that it stands out from the bright wall.
+    edge, amber, gold, white, blue = "9c4a1c", "e0801f", "ffc24a", "fffbe0", "7a5a6a"
+    for y, row in enumerate(("....e....", "....e....", "...eae...", "...eae...", "..eaga...", "..eagae..", "..eagge..", ".eaggwae.", ".eagwwge.", ".eagwwge.", ".eagwwae.", "..eawae..", "..ebbbe..", "...ebe...")):
+        for x, c in enumerate(row):
+            if c != ".":
+                s.glow((YY == 85 + y) & (XX == 237 + x), {"e": edge, "a": amber, "g": gold, "w": white, "b": blue}[c])
+    s.part([(234, 78), (241, 73), (248, 78), (250, 82), (232, 82)], "iron", -0.4, 3, smooth=False)
+    s.ink([(241, 73), (241, 71)], "iron", 0.6)
     s.tone[(np.abs(XX - 241) < 11) & (YY > 99) & (YY < 109) & (s.mat == NAMES["iron"])] -= 2.6
 
 
@@ -703,7 +711,7 @@ def shade(s):
 # ---------------------------------------------------------------- the whole picture
 
 STACK = (412, 217)
-GROW = (4, 10, 16, 22, 28)  # plates in the picture, then in each cell
+GROW = tuple(range(4, 29, 2))  # plates in each cell; the first is the picture itself
 
 
 def paint(people=0, plates=GROW[0]):
@@ -761,7 +769,7 @@ def main():
     names = ("plates.png", "plates-stack.png", "plates-people.png", "plates-steam.png", "plates.json")
     if "--draft" in sys.argv:
         k = int(sys.argv[sys.argv.index("--cell") + 1]) if "--cell" in sys.argv else 0
-        Image.fromarray(shade(paint(k % 3, GROW[min(4, k)]))).save(sys.argv[sys.argv.index("--draft") + 1])
+        Image.fromarray(shade(paint(k % 3, GROW[min(len(GROW) - 1, k)]))).save(sys.argv[sys.argv.index("--draft") + 1])
         return
     if any((OUT / f).exists() for f in names) and "--force" not in sys.argv:
         sys.exit("The pictures exist and may have hand work in them. Use --force to paint over them.")
@@ -782,7 +790,7 @@ def main():
     sheet.save(OUT / "plates-people.png")
     info["people"] = {"file": "plates-people.png", "cell": [w, h], "cells": 3, "rows": 2, "places": places, "order": [0, 1, 0, 2], "fps": 5}
     stacks = []
-    for n in GROW[1:]:
+    for n in GROW:
         s = paint(0, n)
         q = shade(s)
         a = np.where(((q != pic).any(2) | (s.own == 3)) & (XX > 360) & (XX < 484), 255, 0)
@@ -791,7 +799,7 @@ def main():
     ys, xs = np.nonzero(cover)
     x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
     kit.strip([Image.fromarray(c[y0:y1, x0:x1]) for c in stacks], OUT / "plates-stack.png")
-    info["stack"] = {"file": "plates-stack.png", "cell": [x1 - x0, y1 - y0], "x": x0, "y": y0, "cells": 4, "plates": list(GROW)}
+    info["stack"] = {"file": "plates-stack.png", "cell": [x1 - x0, y1 - y0], "x": x0, "y": y0, "cells": len(GROW), "plates": list(GROW), "rest": 0, "fps": 3.6, "note": "cell k holds plates[k]; the first is the still. Go up one cell at a time and stay on the last."}
     kit.strip([steam(k) for k in range(3)], OUT / "plates-steam.png")
     x, y, w, h = STEAM_BOX
     info["steam"] = {"file": "plates-steam.png", "cell": [w, h], "x": x, "y": y, "cells": 3, "fps": 3, "alpha": "soft: blend, do not cut"}

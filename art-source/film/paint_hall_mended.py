@@ -133,12 +133,19 @@ def draw_sky(s):
     idx = clean(np.clip(np.floor(v), 0, 8).astype(int), np.ones((H, W), bool), 3)
     s.fix[:] = SKY[idx]
     for cx, cy, wide, high, tone in ((120, 46, 190, 5, 0), (330, 30, 150, 4, 0), (560, 96, 170, 6, 1), (40, 104, 150, 5, 1), (610, 132, 120, 4, 2)):
-        up, low = noise1(W, 15, cx), noise1(W, 22, cx + 1)
+        # Banks of different thickness that sag and rise along one drift, thin out and break off.
+        up, low, way, gap = noise1(W, 13, cx), noise1(W, 21, cx + 1), noise1(W, 46, cx + 2), noise1(W, 8, cx + 5)
         for x in range(max(0, cx - wide // 2), min(W, cx + wide // 2)):
             t = 1 - ((x - cx) / (wide / 2)) ** 2
-            a, b = int(high * t * (0.6 + 0.6 * up[x])), int(high * 0.4 * t * (0.6 + 0.9 * low[x]))
-            for y in range(cy - a, cy + b + 1):
-                s.dot(x, y, cols("332f62 5b4878 8a5a7c")[tone] if y < cy + b else cols("7d567c c37a74 f0ac76")[tone])
+            thick = high * 2.3 * t * (0.42 + 0.75 * low[x]) + 0.8 * up[x] * t
+            if thick < 0.9:
+                continue
+            base = cy + 3.0 * way[x] - (x - cx) * 0.018
+            a, b = round(base - thick * 0.72), round(base + thick * 0.28)
+            for y in range(a, b + 1):
+                deep = (thick > 3.4) + (thick > 6) + (gap[x] > 0.45)  # the last light catches the full parts from below
+                lit = y > b - deep and thick > 3.4 and gap[x] > -0.3
+                s.dot(x, y, cols("7d567c c37a74 f0ac76")[tone] if lit else cols("332f62 5b4878 8a5a7c")[tone])
     r = np.random.default_rng(23)
     seen = []
     for _ in range(90):
@@ -313,9 +320,7 @@ def draw_window(s, x, scene, st, boarded, dim):
         v = np.clip(1 + ((XX - x - (YY - y) * 0.7) % 19 < 6) * 1.0 + 0.5 * noise2(H, W, 4, 4, x), 0, 3).astype(int)
         s.flat(inside, cols("181830 24284a 34406a 4a5a86")[v])
         if dim:  # somebody is in, with one candle
-            e = np.hypot((XX - x - 9) / 9, (YY - y - 20) / 10) + 0.12 * noise2(H, W, 3, 3, 9)
-            for k, c in ((1.5, 0), (1.0, 1), (0.6, 2), (0.3, 4)):
-                s.flat(inside & (e < k), FIRE[c])
+            candle_window(s, x, y, w, h, inside)
     for a in (14,) if st["windows"] else (9, 19):
         for j in range(h):
             s.put(x + a, y + j, "wood", 1.4)
@@ -337,6 +342,41 @@ def draw_window(s, x, scene, st, boarded, dim):
             for j in range(3):  # a hole cut like a leaf
                 for i in range(-1 + (j != 1), 2 - (j != 1)):
                     s.dot(x0 + 5 + i, y + 11 + j, rgb("2a2038"))
+
+
+CANDLE = (14, 17)  # where its flame stands in the old window
+
+
+def candle_window(s, x, y, w, h, inside):
+    """One candle on a table by the window. Its light is caught pane by pane, and on the table."""
+    i, j = XX - x, YY - y
+    fx, fy = CANDLE
+    pane = np.select([i < 9, i < 19], [0, 1], 2) + 3 * (j > 11)
+    seen = np.array([-0.75, 0.1, -1.1, 0.0, 0.7, -0.35])[np.clip(pane, 0, 5)]  # old glass: no pane is like the next
+    v = 2.5 + seen - np.hypot((i - fx) / 7.5, (j - fy) / 8.5) * 1.35
+    v = v + 0.7 * noise2(H, W, 7, 2.6, 91) + 0.5 * (((i + j * 0.6) % 11) < 2.4)
+    tone = cols("241c36 3c2234 5e2c2c 8a4526 b4682c")
+    m = inside & (v > 0.2)
+    s.flat(m, tone[clean(np.clip(np.floor(v), 0, 4).astype(int), m, 2)])
+    table = inside & (j >= h - 4)
+    reach = 4.3 - np.abs(i - fx) * 0.30 + 0.5 * noise2(H, W, 1.5, 4, 92) - 1.6 * (j > h - 4)
+    s.flat(table, tone[np.clip(np.floor(reach), 0, 4).astype(int)])
+    # A jug and the back of a chair, dark against it.
+    for a, b, ww, hh in ((22, h - 10, 5, 7), (23, h - 12, 3, 2), (27, h - 9, 1, 4), (2, h - 15, 1, 12), (6, h - 15, 1, 12), (2, h - 14, 5, 2), (2, h - 9, 5, 1)):
+        s.flat(inside & (i >= a) & (i < a + ww) & (j >= b) & (j < b + hh), rgb("2a1a2c"))
+    for q in range(5):
+        s.dot(x + 22, y + h - 9 + q, rgb("8a4526"))
+        s.dot(x + 6, y + h - 12 + q, rgb("6b2a1c"))
+    # Dish, stump and flame.
+    for a in range(-3, 5):
+        s.dot(x + fx + a, y + h - 5, FIRE[2 if a in (-3, 4) else 3])
+    for q in range(fy + 4, h - 5):
+        s.dot(x + fx, y + q, rgb("fff0c0") if q < fy + 8 else FIRE[4])
+        s.dot(x + fx + 1, y + q, FIRE[4] if q < fy + 8 else FIRE[3])
+    for q, row in enumerate((".a..", ".ba.", ".bb.", "acba", "accb", ".cb.", ".w..")):
+        for a, c in enumerate(row):
+            if c != ".":
+                s.dot(x + fx - 1 + a, y + fy - 3 + q, {"a": FIRE[3], "b": FIRE[4], "c": FIRE[6], "w": rgb("5a2a24")}[c])
 
 
 def supper(s, x, y, w, h, scene):
@@ -623,6 +663,13 @@ def add_light(s, st):
         beam = np.clip((half - np.abs(XX - mid)) / (6 + 16 * t) + 1.5 * streak, 0, 1) * (1.0 - 0.72 * t + streak) * floor
         g = np.maximum(g, beam * 1.05)
         g = np.maximum(g, on_wall(x, 232, 34, 0.6))
+    if not st["windows"]:  # a breath of the candle on the sill and the frame
+        x = WINDOWS[2][0]
+        c = x + CANDLE[0]
+        sill = (YY >= WIN_Y + WIN_H) & (YY < WIN_Y + WIN_H + 4)
+        g = np.maximum(g, sill * 0.62 * np.clip(1 - np.abs(XX - c) / 17 + 1.4 * course, 0, 1) * (YY < WIN_Y + WIN_H + 2))
+        bars = box(x, WIN_Y, WIN_W, WIN_H)
+        g = np.maximum(g, bars * 0.7 * np.clip(1 - np.hypot(XX - c, YY - WIN_Y - CANDLE[1]) / 13, 0, 1))
     s.glow = g
 
 
@@ -659,13 +706,15 @@ EVENING = pbp.Light("spring", (24, 20, 46), (214, 176, 170), (0.7, -0.7), (0.12,
 def cast_people():
     out = []
 
-    def one(name, at, kind, poses, scale, size, order, fps, extra=None, note="", **both):
+    def one(name, at, kind, poses, scale, size, order, fps, extra=None, note="", back=None, **both):
         cells = []
         for i, own in enumerate(poses):
             f = pbp.Fig(*size, EVENING).at(0, 0, both.get("way", 1), scale)
             if extra:
                 extra(f, i, "under")
             pbp.person(f, kind, **{**{k: v for k, v in both.items() if k != "way"}, **own})
+            if back:
+                back(f, i)
             if extra:
                 extra(f, i, "over")
             cells.append(f)
@@ -715,7 +764,8 @@ def cast_people():
             return
         f.limb([(-26, -50 - i, 2.0), (30, -58 - i, 2.0)], "ochre", 0.2, soft=1)
 
-    one("farmer", (238, 346), "human", [dict(near=(13, -42)), dict(near=(14, -79), bow=-0.5, look=0.8)], 1.24, (110, 140, 50, 126), [0, 0, 0, 1, 1, 0], 1.5,
+    one("farmer", (238, 346), "human", [dict(near=(13, -42)), dict(near=(14, -79), bow=-0.5, look=0.8), dict(near=(19.5, -61), bow=-0.2, look=0.4)], 1.24, (110, 140, 50, 126), [0, 0, 0, 2, 1, 1, 1, 1, 2, 0], 3,
+        back=lambda f, i: farm_year.nape(f, (0, 0.8, 0.4)[i], -69 + (0, -0.5, -0.2)[i]),
         view="r", far=(-10, -34), skin="fair", hair="chestnut", top="blue", low="umber", shoes="leather", belt="leather", gear="round", gear_dye="straw", band="umber", r=11.6, note="points at the roof")
 
     def pie(f, i, when):
@@ -768,6 +818,9 @@ def main():
     sheet, entries = pbp.pack("hall", actors)
     sheet.save(paths["people"])
     for e, a in zip(entries, actors):
+        if e["name"] == "farmer":  # cell 2 is the arm on its way up; the shot is 4.8 s long or more
+            e["keys"] = [[0.0, 0], [1.6, 2], [1.72, 1], [4.0, 2], [4.12, 0]]
+            e["keys_note"] = "[second, cell], each held until the next; use these instead of order and fps"
         if "until" in a:
             e["until"] = a["until"]
     book = dict(

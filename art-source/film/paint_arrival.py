@@ -1339,7 +1339,7 @@ def fold(f, m, pts, by):
 
 
 def farmer_cell(i):
-    """0 stands, 1 has a hand at the hat, 2 is 0 with a breath in it."""
+    """0 stands, 1 has a hand at the hat, 2 is 0 with a breath in it. 3 and 4 are the hand on its way up."""
     f = pbp.Fig(110, 176, 46, 166, pbp.SPRING)
     f.done = set()
     up = -1 if i == 2 else 0
@@ -1418,7 +1418,7 @@ def farmer_cell(i):
     h = f.poly([(-7.6, -141 + hy), (-8.2, -132 + hy), (-6, -127.4 + hy), (-3, -125.4 + hy), (0, -126.8 + hy), (3, -125 + hy), (6, -127.2 + hy), (8.6, -132 + hy), (8.6, -141 + hy)], "chestnut", 0.1, soft=2.4)
     for x in (-5, -1.6, 2, 5.4):
         fold(f, h, [(x, -139 + hy), (x + 0.6, -132 + hy), (x * 0.8, -126.5 + hy)], -0.9 if x > -4 else 0.8)
-    big_hat(f, 0.6 + (0.8 if i == 1 else 0), -139.6 + hy - (0.8 if i == 1 else 0), -4 if i == 1 else 2)
+    big_hat(f, 0.6 + (0.8 if i == 1 else 0), -139.6 + hy - (0.8 if i == 1 else 0), {1: -4, 4: 0}.get(i, 2))
     # Right arm.
     if i == 1:  # it goes up to the brim: this will take a while
         a = f.limb([(15.4, -117, 6.4), (24, -118, 5.5), (29.6, -121.6, 5.0)], "blue", -0.2, soft=2.8)
@@ -1428,6 +1428,23 @@ def farmer_cell(i):
         f.poly([(24.8, -137), (20.4, -136.4), (17, -139.4), (16.6, -142.6), (20, -144.4), (24, -142.4)], "fair", 0.2, soft=1.6)
         f.line([(17, -141), (20.5, -140.4)], -1.0)
         f.line([(18, -139), (21, -138.4)], -0.9)
+    elif i == 3:  # the hand leaves the hip
+        f.limb([(30, -99, 3.9), (31.6, -91, 3.4), (31, -84.6, 2.9)], "fair", -0.3, soft=2)
+        f.poly([(27.8, -86), (33.6, -86.6), (34.4, -81), (31.6, -77.4), (28, -78.6), (26.8, -82)], "fair", 0.0, soft=1.6)
+        f.line([(28.4, -80), (31.4, -79)], -1.0)
+        a = f.limb([(15.4, -117, 6.4), (24.4, -109, 5.6), (30, -101.6, 5.2)], "blue", -0.4, soft=2.8)
+        f.limb([(25.6, -96.8, 1.5), (34, -97.8, 1.5)], "blue", 0.4, soft=1)
+        fold(f, a, [(18, -107), (24, -106), (29, -109)], -0.9)
+        fold(f, a, [(17, -115), (21, -111), (26, -105)], 0.6)
+    elif i == 4:  # the forearm is up beside the chest
+        a = f.limb([(15.4, -117, 6.4), (24, -112, 5.6), (30.6, -109.4, 5.2)], "blue", -0.3, soft=2.8)
+        fold(f, a, [(19, -121), (22, -115), (21, -109)], -0.9)
+        fold(f, a, [(18, -116), (24, -112), (28, -110)], 0.6)
+        f.limb([(33, -115.4, 3.7), (34, -121, 3.4), (33, -126.6, 2.9)], "fair", 0.0, soft=2)
+        f.limb([(28.4, -112.6, 1.6), (36.8, -113, 1.6)], "blue", 0.6, soft=1)
+        f.poly([(36, -126), (30.4, -125.4), (28.8, -129.4), (29.8, -133), (33.4, -134.2), (36.4, -131)], "fair", 0.2, soft=1.6)
+        f.line([(29.6, -131), (32.6, -130.4)], -1.0)
+        f.line([(30, -128.6), (32.6, -128)], -0.9)
     else:  # it rests on the hip
         hx = 0.6 if i == 2 else 0
         f.limb([(28.6 + hx, -98, 3.9), (22, -89, 3.4), (16.6, -82.4, 2.9)], "fair", -0.4, soft=2)
@@ -1516,14 +1533,16 @@ def main():
     if "--force" not in sys.argv and any((OUT / n).exists() for n in names):
         sys.exit("The files exist. Use --force to paint them again.")
     Image.fromarray(view("spring", "ruin").img).save(OUT / names[0])
-    farmer = [farmer_cell(i) for i in range(3)]
+    farmer = [farmer_cell(i) for i in range(5)]
     strip([f.picture() for f in farmer]).save(OUT / names[1])
     carts = cart_cells()
     strip(carts).save(OUT / names[2])
     book = dict(
         size=[W, H],
-        farmer=dict(file=names[1], cell=[110, 176], frames=3, at=[216 - 46, 352 - 166], feet=[216, 352], names=["stands", "hand to the hat", "breath"],
-                    order=[0, 2, 0, 2, 0, 1, 1, 1], fps=1.5, note="case and shadow are in the cell; it does not move"),
+        farmer=dict(file=names[1], cell=[110, 176], frames=5, at=[216 - 46, 352 - 166], feet=[216, 352],
+                    names=["stands", "hand to the hat", "breath", "hand leaves the hip", "forearm up"],
+                    keys=[[0.0, 0], [0.8, 2], [1.6, 0], [2.4, 2], [3.0, 0], [3.2, 3], [3.3, 4], [3.4, 1]],
+                    order=[0, 2, 0, 2, 0, 1, 1, 1], fps=1.5, note="keys are [second, cell], each held until the next; the shot is 5.75 s. order and fps are the older, coarse way. Case and shadow are in the cell; it does not move"),
         cart=dict(file=names[2], cell=list(carts[0].size), frames=4, at=[52, 184], end=[-132, 184], step=2, fps=8,
                   note="rolls out to the left; x falls 2 px a cell, whole numbers only; lay it before the farmer"),
     )

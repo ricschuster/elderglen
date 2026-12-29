@@ -9,7 +9,7 @@
    110,
    176
   ],
-  "frames": 3,
+  "frames": 5,
   "at": [
    170,
    186
@@ -21,7 +21,43 @@
   "names": [
    "stands",
    "hand to the hat",
-   "breath"
+   "breath",
+   "hand leaves the hip",
+   "forearm up"
+  ],
+  "keys": [
+   [
+    0.0,
+    0
+   ],
+   [
+    0.8,
+    2
+   ],
+   [
+    1.6,
+    0
+   ],
+   [
+    2.4,
+    2
+   ],
+   [
+    3.0,
+    0
+   ],
+   [
+    3.2,
+    3
+   ],
+   [
+    3.3,
+    4
+   ],
+   [
+    3.4,
+    1
+   ]
   ],
   "order": [
    0,
@@ -34,7 +70,7 @@
    1
   ],
   "fps": 1.5,
-  "note": "case and shadow are in the cell; it does not move"
+  "note": "keys are [second, cell], each held until the next; the shot is 5.75 s. order and fps are the older, coarse way. Case and shadow are in the cell; it does not move"
  },
  "cart": {
   "file": "arrival-cart.png",

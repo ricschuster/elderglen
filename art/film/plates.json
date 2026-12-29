@@ -43,14 +43,25 @@
     ],
     "x": 390,
     "y": 103,
-    "cells": 4,
+    "cells": 13,
     "plates": [
       4,
+      6,
+      8,
       10,
+      12,
+      14,
       16,
+      18,
+      20,
       22,
+      24,
+      26,
       28
-    ]
+    ],
+    "rest": 0,
+    "fps": 3.6,
+    "note": "cell k holds plates[k]; the first is the still. Go up one cell at a time and stay on the last."
   },
   "steam": {
     "file": "plates-steam.png",

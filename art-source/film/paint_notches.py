@@ -587,9 +587,17 @@ def cut_cell(cuts, upto):
     """All cuts up to a height. The lowest are worn shallow and dark, the last few are fresh."""
     px = np.zeros((H, W, 4))
     show = [c for c in cuts if c[1] > upto]
-    if upto <= CUT_TOP + 1:
-        show = [*show, NEWEST]
-    n = len(show)
+    n = len(show) + (upto <= CUT_TOP + 1)  # the newest one is made by the hand, see newest_cell
+    return cut_pixels(px, show, n)
+
+
+def newest_cell(part):
+    """The one cut under the knife: half of its length, then the whole."""
+    x, y, far, steep = NEWEST
+    return cut_pixels(np.zeros((H, W, 4)), [(x, y, far * part, steep)], 1)
+
+
+def cut_pixels(px, show, n):
     for i, (x, y, far, steep) in enumerate(show):
         fresh = max(0.0, 1 - (n - 1 - i) / 16)
         old = min(1.0, (n - 1 - i) / 230)
@@ -664,7 +672,7 @@ def hand_cell(k):
 
 
 def main():
-    names = [f"notches-{k}.png" for k in (*SEASONS, "cuts", "hand")] + ["notches.json"]
+    names = [f"notches-{k}.png" for k in (*SEASONS, "cuts", "newest", "hand")] + ["notches.json"]
     draft = "--draft" in sys.argv
     if not draft and any((OUT / f).exists() for f in names) and "--force" not in sys.argv:
         sys.exit("The pictures exist and may have hand work in them. Use --force to paint over them.")
@@ -673,6 +681,7 @@ def main():
     cuts = cut_places()
     tops = [CUT_LOW - (CUT_LOW - CUT_TOP) * (i + 1) / CELLS for i in range(CELLS)]
     cells = [cut_cell(cuts, t) for t in tops]
+    newest = [newest_cell(k) for k in (0.5, 1.0)]
     hands = [hand_cell(k) for k in range(2)]
     if draft:
         sheet = Image.new("RGB", (W * 2, H * 2))
@@ -680,6 +689,7 @@ def main():
             im = Image.fromarray(p).convert("RGBA")
             im.alpha_composite(Image.fromarray(cells[(1, 2, 4, 4)[i]]))
             if i >= 2:
+                im.alpha_composite(Image.fromarray(newest[i - 2]))
                 im.alpha_composite(Image.fromarray(hands[i - 2]))
             sheet.paste(im.convert("RGB"), (i % 2 * W, i // 2 * H))
         sheet.save(sys.argv[sys.argv.index("--draft") + 1])
@@ -689,9 +699,10 @@ def main():
     info = {"pictures": [f"notches-{k}.png" for k in SEASONS], "note": "Fade through the four pictures twice. Lay the cuts over them, then the hand. The cuts are soft: blend, do not cut."}
     for name, sheet, more in (
         ("cuts", cells, {"tops": [round(t) for t in tops], "many": [sum(c[1] > t for c in cuts) for t in tops], "between": "to let the cuts climb smoothly, show the next cell only below a line that rises from one top to the next"}),
+        ("newest", newest, {"names": ["half cut", "whole cut"], "note": "Over the last cell of the cuts and under the hand. Nothing until the hand is there; half with its first stroke (hand cell 1), whole with its second; then it stays."}),
         ("hand", hands, {"order": [0, 1, 0, 1], "fps": 3, "with": "the last cell of the cuts", "newest": [int(NEWEST[0]), int(NEWEST[1])]}),
     ):
-        some = np.max([c[:, :, 3] for c in sheet], 0) > 0
+        some = np.max([c[:, :, 3] for c in (*sheet, *(newest if name == "cuts" else ()))], 0) > 0
         ys, xs = np.nonzero(some)
         x0, y0, x1, y1 = int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
         kit.strip([Image.fromarray(c[y0:y1, x0:x1]) for c in sheet], OUT / f"notches-{name}.png")

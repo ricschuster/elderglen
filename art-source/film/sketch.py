@@ -290,6 +290,7 @@ def empty_road(c, t, s):
 
 DOOR = json.loads((ART / "back-door.json").read_text())
 PLATES = json.loads((ART / "plates.json").read_text())
+OPENS = 4.2  # seconds in, when the back door starts to open
 INSIDE = 6.5  # seconds in, when the picture goes from the yard to the washing up
 
 
@@ -299,8 +300,13 @@ def back_door(c, t, s):
         k = DOOR["knock"]
         # two knocks of three raps
         n = min(int((s - 0.5) * k["fps"]), 6) if 0.5 <= s < 1.7 else min(int((s - 1.8) * k["fps"]), 6) if s >= 1.8 else 0
-        c.lay(cell("back-door-knock", k["order"][max(0, n)], *k["cell"]), k["x"], k["y"])
-        c.lay(picture("back-door-open"), k=step(s, 4.2, 4.7))
+        opening = DOOR["opening"]
+        if s < OPENS:
+            c.lay(cell("back-door-knock", k["order"][max(0, n)], *k["cell"]), k["x"], k["y"])
+        elif s < OPENS + opening["then"]:
+            c.lay(cell("back-door-opening", held(opening["keys"], s - OPENS), *opening["cell"]))
+        else:
+            c.lay(picture("back-door-open"))
         snow(c, s, 130, colour=(176, 188, 216))
         c.fade(step(s, INSIDE - 0.3, INSIDE))
         return
@@ -311,7 +317,7 @@ def back_door(c, t, s):
         n = k["order"][int(s * k["fps"] + i * 2) % 4] * w
         c.lay(picture("plates-people").crop((n, who["row"] * h, n + who["w"], who["row"] * h + who["h"])), who["x"], who["y"])
     k = PLATES["stack"]
-    c.lay(cell("plates-stack", min(3, int((s - INSIDE) / 0.9)), *k["cell"]), k["x"], k["y"])
+    c.lay(cell("plates-stack", min(k["cells"] - 1, int((s - INSIDE) * k["fps"])), *k["cell"]), k["x"], k["y"])
     k = PLATES["steam"]
     c.lay(cell("plates-steam", int(s * k["fps"]) % 3, *k["cell"]), k["x"], k["y"])
     c.fade(1 - step(s, INSIDE, INSIDE + 0.3))
@@ -428,7 +434,11 @@ def notches(c, t, s):
     come = step(t, 0.78, 0.88)
     if come > 0:
         w, h = hand["cell"]
-        at = hand["order"][int(s * hand["fps"]) % 4] if come == 1 else 0
+        strokes = int((s - s / t * 0.88) * hand["fps"]) if come == 1 else 0
+        at = strokes % 2
+        if strokes:
+            k = NOTCHES["newest"]
+            c.lay(cell("notches-newest", min(1, (strokes - 1) // 2), *k["cell"]), k["x"], k["y"])
         c.lay(cell("notches-hand", at, w, h), hand["x"] - 260 * (1 - come), hand["y"] + 60 * (1 - come))
 
 
@@ -443,7 +453,7 @@ def arrival(c, t, s):
     pace = max(0, int((s - 0.8) * k["fps"]))
     c.lay(cell("arrival-cart", pace % k["frames"], *k["cell"]), max(k["end"][0], k["at"][0] - pace * k["step"]), k["at"][1])
     k = FIRST["farmer"]
-    c.lay(cell("arrival-farmer", k["order"][int(s * k["fps"]) % len(k["order"])], *k["cell"]), *k["at"])
+    c.lay(cell("arrival-farmer", held(k["keys"], s), *k["cell"]), *k["at"])
 
 
 def farm_year(c, t, s):
@@ -470,6 +480,7 @@ def farm_year(c, t, s):
         n = who["order"][pace % len(who["order"])] * w
         c.lay(picture("farm-year-farmer").crop((n, i * h, n + w, i * h + h)), x, y, k)
         if name == "winter":
+            c.lay(picture("farm-year-fence"), *YEAR["fence"]["at"], k)
             fall = Canvas()
             fall.im.paste(c.im)
             snow(fall, s, 110, colour=(236, 242, 250))
@@ -486,7 +497,8 @@ def hall_mended(c, t, s):
     for who in HALL["people"]["list"]:
         gone = step(s, at[who["until"]] + 0.4, at[who["until"]] + 0.8) if "until" in who else 0
         x, y, w, h = who["cell"]
-        x += who["order"][int(s * who["fps"]) % len(who["order"])] * w
+        n = held(who["keys"], s) if "keys" in who else who["order"][int(s * who["fps"]) % len(who["order"])]
+        x += n * w
         c.lay(picture("hall-mended-people").crop((x, y, x + w, y + h)), *who["paste"], 1 - gone)
 
 
@@ -505,6 +517,11 @@ def bridge_back(c, t, s):
 
 GLADE = json.loads((ART / "evenglade.json").read_text())
 SUPPER = json.loads((ART / "supper.json").read_text())
+
+
+def held(keys, s):
+    """The cell that shows at second s; keys are [second, cell], each held until the next."""
+    return [n for at, n in keys if at <= max(s, keys[0][0])][-1]
 
 
 def part_of(c, name, col, row, w, h, x, y):

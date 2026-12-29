@@ -90,15 +90,15 @@
   "smoke": {
     "file": "first-out-hands-smoke.png",
     "cell": [
-      27,
+      21,
       112
     ],
-    "x": 231,
+    "x": 235,
     "y": 58,
     "cells": 4,
     "rows": 3,
     "rest": 0,
-    "fps": 5,
+    "fps": 4,
     "order": [
       0,
       1,

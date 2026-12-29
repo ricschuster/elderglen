@@ -107,10 +107,10 @@
     "cell": [
      144,
      0,
-     59,
+     64,
      108
     ],
-    "cells": 2,
+    "cells": 3,
     "feet": [
      37,
      101
@@ -127,18 +127,45 @@
      0,
      0,
      0,
+     2,
      1,
      1,
+     1,
+     1,
+     2,
      0
     ],
-    "fps": 1.5,
+    "fps": 3,
     "layer": "front",
-    "note": "points at the roof"
+    "note": "points at the roof",
+    "keys": [
+     [
+      0.0,
+      0
+     ],
+     [
+      1.6,
+      2
+     ],
+     [
+      1.72,
+      1
+     ],
+     [
+      4.0,
+      2
+     ],
+     [
+      4.12,
+      0
+     ]
+    ],
+    "keys_note": "[second, cell], each held until the next; use these instead of order and fps"
    },
    {
     "name": "pie",
     "cell": [
-     263,
+     337,
      0,
      41,
      57
@@ -169,7 +196,7 @@
    {
     "name": "overseer",
     "cell": [
-     346,
+     420,
      0,
      46,
      63
@@ -201,7 +228,7 @@
    {
     "name": "neighbor",
     "cell": [
-     439,
+     513,
      0,
      51,
      93
