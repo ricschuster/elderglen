@@ -170,12 +170,9 @@ def draw_camp(s):
     tent(s, 214, 211, 22, 25, 633, haze=0.2, door=1)
     tent(s, 494, 214, 20, 22, 634, haze=0.16, name="hide", door=-1)
     tent(s, 62, 246, 62, 68, 635, door=1)
-    # Poles for airing saddle cloths, empty now; a pile of packs.
     s.who, s.ground = 0, 262
     x, y = FIRE
     E.foot_shade(s, x, y + 2, 14, 3, 0.8)
-    s.part([(x - 48 + 146, 258), (x + 104, 250), (x + 114, 249), (x + 120, 258), (x + 112, 262), (x + 100, 262)], "hide", 0.2, 6, cast=(3, 1, 1.0))
-    s.limb([(x + 100, 255, 0.9), (x + 119, 254, 0.9)], "leather", 0.8)
     sitter(s)
     s.who = 0
     for a in np.linspace(0.2, 6.1, 9):  # stones round the fire

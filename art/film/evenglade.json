@@ -31,13 +31,13 @@
         "row": 1,
         "who": "the elf at the trunk",
         "x": 189,
-        "y": 239
+        "y": 242
       },
       {
         "row": 2,
         "who": "the elf at the cart",
         "x": 363,
-        "y": 198
+        "y": 202
       }
     ],
     "note": "Column = doors out (0 to 3) * 3 + frame, so the ground they uncover is lit as the doors are. Play frames 0 1 2 1, about a second and a half each."

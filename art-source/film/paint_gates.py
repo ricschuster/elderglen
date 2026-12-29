@@ -229,6 +229,7 @@ def heaven(dark):
 
 # ---------------------------------------------------------------- the land outside
 
+FAR_CELLS = 48
 ROAD = [(362, 333, 78), (250, 332, 58), (238, 333, 47), (226, 332, 36), (214, 322, 24), (205, 305, 15), (198, 294, 10.5), (192, 300, 8), (187, 322, 6.4), (182.5, 350, 5), (178.5, 368, 3.9), (175, 366, 3.1), (171.5, 346, 2.4), (168.5, 324, 1.9), (166, 314, 1.5), (163.6, 324, 1.1), (161.4, 340, 0.8)]
 
 
@@ -288,49 +289,57 @@ def outside():
     return img
 
 
-def far_stream(k):
-    """The far part of the stream: people a few pixels tall, lamps that flicker, four cells."""
+def far_stream(c):
+    """The far end of the stream in cell c. Every one of them comes nearer all the time and grows; others come over
+    the last rise. Round shoulders, a head or a hat, and lamps: no upright line in it, which would be a spear."""
     out = np.zeros((H, W, 4), np.uint8)
-    r = np.random.default_rng(81)
-    coats = hexes("5a4452 64505a 4e5266 6e5650 54584e 73505a 4a4660")
-    y = 161.6
-    spots = []
-    while y < 173:
+    r = np.random.default_rng(83)
+    coats = hexes("6a4c58 7a5a58 5a6078 86604e 5f6a52 85525a 565272 8a6f4e")
+    skins, hats = hexes("d8a27c a8724e e4b48c 7c5240"), hexes("d9b468 5c4438 c9a05c 6e4a44 3e3444")
+    folks = []
+    for n in range(74):
+        back = n / 73  # 0 is the first of them, 1 comes last
+        folks.append((back, r.uniform(-0.8, 0.8), r.integers(8), r.integers(4), r.integers(5), r.random() < 0.5, r.integers(4), r.random() < 0.3))
+    for back, side, coat, skin, hat, lamp, beat, small in folks[::-1]:
+        q = 1.02 - back * 1.35 + 0.35 * c / (FAR_CELLS - 1)  # 0 on the rise, 1 where the middle people begin
+        if q < 0:
+            continue
+        y = 161.2 + 11.6 * q**1.7
         c0, half = road_at(y)
-        for _ in range(1 if y < 164 else 2):
-            if r.random() < 0.82:
-                spots.append((y + r.uniform(-0.3, 0.3), c0 + half * r.uniform(-0.75, 0.75)))
-        y += 0.55 + (y - 160) * 0.05
-    for n, (y, x) in enumerate(sorted(spots)):
-        tall = 0.56 * (y - HOR) * r.choice([1.0, 1.0, 0.95, 0.62, 0.7])
-        c, lamp, beat = coats[r.integers(7)], r.random() < 0.42, r.integers(4)
-        wide = max(1, round(tall * 0.3))
-        px, py = int(x), int(y)
-        bob = (k + n) % 4 < 2 and tall > 6
-        for j in range(max(1, round(tall))):
-            for i in range(wide):
-                if j == 0 and wide > 2 and i == (n + k // 2) % wide:
-                    continue
-                yy, xx = py - j - bob * (j > 1), px + i
-                col = c * 0.8 if j < tall * 0.45 else c
-                if i == 0 or j >= tall - 1:
-                    col = c * 0.45 + pbp.rgb("ffd59a") * 0.55
-                if j == round(tall) - 1 and wide > 1 and i != (n % 2):
-                    continue
-                out[yy, xx] = (*col, 255)
+        x = c0 + side * (half + 0.8)
+        tall = 0.52 * (y - HOR) * (0.72 if small else 1.0)
+        px, py = int(round(x)), int(round(y))
+        coat, skin, hat = coats[coat], skins[skin], hats[hat]
+        glow = pbp.rgb("ffd59a")
+        dots = []
+        if tall < 2.6:  # a dot with a bright shoulder
+            dots = [(0, 0, coat), (1, 0, coat * 0.8), (0, 1, coat * 0.4 + glow * 0.6)]
+        elif tall < 4.6:
+            dots = [(0, 0, coat * 0.7), (1, 0, coat * 0.7), (0, 1, coat * 0.6 + glow * 0.4), (1, 1, coat), (0, 2, hat)]
+        else:
+            step = (c // 2 + beat) % 2
+            dots = [(step, 0, coat * 0.55), (1, 1, coat * 0.7), (0, 1, coat * 0.7)]
+            top = 4 if tall > 6 else 3
+            for v in range(2, top + 1):
+                dots += [(-1, v, coat * 0.5 + glow * 0.5), (0, v, coat), (1, v, coat * 0.85)]
+            dots = [d for d in dots if not (d[1] == top and d[0] == -1)]
+            dots += [(0, top + 1, skin), (1, top + 1, skin * 0.8), (0, top + 2, hat), (1, top + 2, hat * 0.85)]
+            if beat % 2:
+                dots += [(-1, top + 1.0, hat * 0.5 + glow * 0.5), (2, top + 1, hat)]
+        for u, v, col in dots:
+            out[py - int(v), px + u] = (*np.clip(col, 0, 255), 255)
         if lamp:
-            a = ("ffe9a8", "ffc45c", "fff6d2", "ffb347")[(k + beat) % 4]
-            yy, xx = py - round(tall * 0.45), px + wide
-            out[yy, xx] = (*pbp.rgb(a), 255)
-            if tall > 5:
-                out[yy + 1, xx] = (*pbp.rgb("f0983c"), 255)
-                out[yy - 1, xx] = (*pbp.rgb("5a4038"), 255)
+            a = ("ffe9a8", "ffc45c", "fff6d2", "ffb347")[(c // 2 + beat) % 4]
+            u, v = (2 if side > 0 else -2, 2) if tall >= 4.6 else (1, 1)
+            out[py - v, px + u] = (*pbp.rgb(a), 255)
+            if tall >= 4.6:
+                out[py - v + 1, px + u] = (*pbp.rgb("f0983c"), 255)
     return out
 
 
 # ---------------------------------------------------------------- the leaves of the gate
 
-ANGLES = [0, 3, 8, 15, 24, 34, 45, 56, 67, 78, 88, 96, 102]
+ANGLES = [round(float(v), 1) for v in np.interp(np.linspace(0, 12, 24), range(13), [0, 3, 8, 15, 24, 34, 45, 56, 67, 78, 88, 96, 102])]
 LAST = len(ANGLES) - 1
 
 
@@ -566,6 +575,8 @@ def cast_list():
         way = int(r.choice([-1, 1]))
         x = float(r.uniform(-2.1, 2.1))
         thing = [None, "lamp", "satchel", "lamp", "basket", "banner", None, "polelamp", "crate", "lamp"][n % 10]
+        if back > 16 and thing in ("banner", "polelamp"):  # so far off a pole is a spear
+            thing = "lamp"
         if kind == "horse":
             one(x, back, kind, way, 4, n, None, dye=str(r.choice(["bay", "umber", "horsegrey", "wool"])), mane="mane", cloth=str(r.choice(["moss", "bluecloth", "ochre"])))
         else:
@@ -824,7 +835,7 @@ def front(state):
 
 def build(quick=False):
     f = city()
-    o = dict(city=city_pictures(f), view=outside(), far=[far_stream(k) for k in range(4)], leaves=[leaves_cell(i) for i in range(len(ANGLES))])
+    o = dict(city=city_pictures(f), view=outside(), far=[far_stream(k) for k in range(FAR_CELLS)], leaves=[leaves_cell(i) for i in range(len(ANGLES))])
     people = cast_list()
     o["near"] = [p for p in people if p["back"] < 6.5]
     o["middle"] = [p for p in people if p["back"] >= 6.5]
@@ -838,7 +849,7 @@ NEAR_BOX, MID_BOX = (150, 116, 360, 244), (240, 130, 180, 120)
 def moment(o, i, cell, state, k=None):
     """A still for a look: leaves at step i, the crowd in this cell."""
     pic = o["view"].copy()
-    over(pic, o["far"][0])
+    over(pic, o["far"][cell or 0])
     if cell is not None:
         over(pic, crowd_cell(o["middle"], cell, MID_BOX), *MID_BOX[:2])
     over(pic, o["city"][i])
@@ -872,13 +883,13 @@ def write_still(o):
     x, y, w, h = LEAF_BOX
     view = o["view"][46:256, 236:426]
     save("gates-view.png", view)
-    save("gates-far.png", np.hstack([p[150:182, 280:400] for p in o["far"]]))
+    save("gates-far.png", grid([p[150:182, 280:400] for p in o["far"]], 8))
     shut, opened = o["city"][0].copy(), o["city"][LAST].copy()
     shut[STREET:], opened[STREET:] = 0, 0
     save("gates-wall-shut.png", shut)
     save("gates-wall-open.png", opened)
     save("gates-street.png", np.vstack([p[STREET:] for p in o["city"]]))
-    save("gates-leaves.png", grid([p[y : y + h, x : x + w] for p in o["leaves"]], 5))
+    save("gates-leaves.png", grid([p[y : y + h, x : x + w] for p in o["leaves"]], 6))
     # The people who wait: three cells for each of those who move, everybody at rest in one picture.
     both = [front({}), *[front({n: i}) for n in ACTS for i in (1, 2)]]
     save("gates-front.png", np.vstack([p[200:] for p in both[0]]))
@@ -901,12 +912,12 @@ def write_still(o):
         angles=ANGLES,
         openness=[openness(i) for i in range(LAST + 1)],
         view=dict(file="gates-view.png", at=[236, 46]),
-        far=dict(file="gates-far.png", cell=[120, 32], cells=4, at=[280, 150], fps=3, note="lamps flicker, people step"),
+        far=dict(file="gates-far.png", cell=[120, 32], cells=FAR_CELLS, columns=8, at=[280, 150], fps=6, note="plays once from t = 0; they come nearer in every cell"),
         middle=dict(file="gates-middle.png", cell=[MID_BOX[2], MID_BOX[3]], cells=CELLS, columns=11, at=list(MID_BOX[:2]), fps=FPS_WALK, note="plays once with near, the same cell number"),
         near=dict(file="gates-near.png", cell=[NEAR_BOX[2], NEAR_BOX[3]], cells=CELLS, columns=6, at=list(NEAR_BOX[:2]), fps=FPS_WALK, note="plays once; every person has a step of 4 or 6 cells, each begins at another moment; the walk goes on to the last cell, so cut or fade before it stops"),
         wall=dict(shut="gates-wall-shut.png", open="gates-wall-open.png", at=[0, 0]),
         street=dict(file="gates-street.png", cell=[W, H - STREET], cells=LAST + 1, columns=1, at=[0, STREET]),
-        leaves=dict(file="gates-leaves.png", cell=[w, h], cells=LAST + 1, columns=5, at=[x, y]),
+        leaves=dict(file="gates-leaves.png", cell=[w, h], cells=LAST + 1, columns=6, at=[x, y]),
         front=dict(file="gates-front.png", cell=[W, H - 200], rows=["dark", "lit"], at=[0, 200], note="everybody who waits, at rest"),
         acts=acts,
         acts_note="paste a cell over front as whole pixels: first clear front in that box, since an arm may leave a place",
@@ -952,7 +963,7 @@ def compose(t):
     c = int(np.clip((t - shot["walk_from"]) * j["near"]["fps"], 0, j["near"]["cells"] - 1))
     pic = np.zeros((H, W, 3), np.uint8)
     over(pic, np.dstack([_file("gates-view.png"), np.full(_file("gates-view.png").shape[:2], 255)]), *j["view"]["at"])
-    over(pic, cell(j["far"], int(t * j["far"]["fps"]) % 4), *j["far"]["at"])
+    over(pic, cell(j["far"], int(np.clip(t * j["far"]["fps"], 0, j["far"]["cells"] - 1))), *j["far"]["at"])
     over(pic, cell(j["middle"], c), *j["middle"]["at"])
     wall = _file(j["wall"]["shut"]).astype(float) * (1 - k) + _file(j["wall"]["open"]).astype(float) * k
     over(pic, wall)
@@ -980,7 +991,7 @@ def main():
         where = sys.argv[sys.argv.index("--draft") + 1]
         o = build()
         Image.fromarray(moment(o, 0, None, {})).save(where + "-shut.png")
-        Image.fromarray(moment(o, 6, 6, {})).save(where + "-half.png")
+        Image.fromarray(moment(o, ANGLES.index(min(ANGLES, key=lambda a: abs(a - 45))), 6, {})).save(where + "-half.png")
         Image.fromarray(moment(o, LAST, 38, {"shawl": 2, "hat": 2, "father": 2, "small": 2})).save(where + "-open.png")
         return
     if (OUT / "gates.png").exists() and "--force" not in sys.argv:

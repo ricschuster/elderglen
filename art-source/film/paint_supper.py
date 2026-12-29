@@ -557,7 +557,7 @@ def dwarf_hand(s):
 def oriel(s, k):
     """An old carrier who cannot see an empty plate without filling it."""
     sit(s, ORIEL, 334, 0, 266)
-    T.LEAN[0] = (334, 226, -3 - k, 0)
+    T.LEAN[0] = (334, 226, -3 - (0, 0.4, 0.8, 1)[k], 0)
     f = Frame(328, 90, 29, -5)
     coat = [(302, 119), (318, 111), (348, 111), (364, 119), (371, 140), (369, 170), (370, 228), (300, 228), (303, 170), (301, 140)]
     s.part(coat, "ochre", 0, 19, [([(357, 124), (358, 210)], 3, 3.2), ([(311, 126), (310, 206)], 3, -2.8)], cast=FAR)
@@ -583,15 +583,22 @@ def oriel(s, k):
         s.stroke(f([(x, y + 0.03), (x + a * 0.05, y + 0.08)]), -0.8)
 
 
+#: How high the dish still is in each of Oriel's cells.
+DOWN = (8, 4.5, 1.5, 0)
+
+
 def oriel_dish(s, k):
     """The big dish comes down in the middle of everything."""
-    dy = 2.5 * k
+    dy = 2.5 - DOWN[k]
     reach(s, ORIEL, 334, 222, 0)
     T.LEAN[0] = None
     x, y = 326, 208 + dy
     q = np.hypot((XX - x) / 33, (YY - y) / 7.6)
     base = np.hypot((XX - x) / 28, (YY - 221) / 7) < 1
     s.shadow(base & s.top, 2, 3, 1.5, 2)
+    if DOWN[k]:  # the dish is still in the air: its shade lies under it too
+        s.dull[base & s.top] = np.maximum(s.dull[base & s.top], 0.9 + 0.35 * (np.hypot((XX - x) / 24, (YY - 220) / 5)[base & s.top] < 1))
+        s.sunless[base & s.top] = 1
     s.part([(x - 33, y), (x + 33, y), (x + 29, y + 9), (x + 20, y + 14), (x - 20, y + 14), (x - 29, y + 9)], "copper", 0.5, 11, smooth=False)
     s.lay(q <= 1, "copper", 1.5, (0, 0.7, 0.6))
     n1, n2 = noise2(H, W, 2.6, 4, 41), noise2(H, W, 2, 3, 42)
@@ -609,9 +616,15 @@ def oriel_dish(s, k):
         s.limb([(sx, sy, 7.6), (ex, ey + dy * 0.5, 6.6), (ex + d * -1, ey + 8 + dy * 0.6, 6)], "ochre", 0.3, [([(ex - 7, ey - 6), (ex + 7, ey - 3)], 1.7, -2.6), ([(sx - 5, sy + 14), (sx + 6, sy + 16)], 1.5, -1.8)], cast=(2, 4, 1.1))
         s.limb([(ex - 5, ey + 8 + dy * 0.6, 2.6), (ex + 5, ey + 8 + dy * 0.6, 2.6)], "linen", 0.8)
         s.limb([(ex - d, ey + 11 + dy * 0.7, 4.4), (hx, hy - 8, 3)], "fair", 0.3)
-        s.part([(hx - 6, hy - 5), (hx + 5, hy - 6), (hx + 7, hy + 2), (hx + 3, hy + 9), (hx - 4, hy + 8), (hx - 7, hy + 1)], "blue", -0.9, 4, [([(hx - 3, hy - 4), (hx, hy + 7)], 1.2, -2)], cast=(1, 2, 1.0))
-        for j in range(4):
-            s.limb([(hx + d * (3.4 - j * 2.3), hy - 7, 1.45), (hx + d * (1.4 - j * 2.0), hy + 0.5, 1.15)], "fair", 0.8 - 0.8 * (j % 2), rim=0.5)
+        # A folded cloth over the rim, one corner hanging; the hand holds dish and cloth from the outside.
+        cloth = [(-10, -5), (-3, -7), (4, -6), (6, 0), (6, 6), (7, 13), (1, 10), (-4, 11), (-8, 7), (-9, 0)]
+        s.part([(hx + d * a, hy + b) for a, b in cloth], "blue", 0.5, 4, [([(hx - d * 6, hy - 5), (hx - d * 5, hy + 8)], 1.0, -2), ([(hx + d * 4, hy + 3), (hx + d * 4, hy + 11)], 1.0, 2)], smooth=False, cast=(1, 2, 0.9))
+        s.stroke([(hx - d * 8, hy + 5), (hx - d * 4, hy + 9), (hx + d * 1, hy + 8), (hx + d * 6, hy + 11)], 1.2)
+        s.limb([(hx, hy - 8, 3), (hx + d * 1.6, hy - 4, 3.7), (hx + d * 2.6, hy + 0.5, 3.2)], "fair", 0.4, cast=(1, 1, 0.6))
+        for j in range(4):  # fingers, one under the other, round the side
+            yy = hy - 2 + j * 2.4
+            s.limb([(hx + d * (4.4 - 0.5 * j), yy, 1.35), (hx - d * 0.5, yy + 1.2, 1.35), (hx - d * (3.6 - 0.6 * j), yy + 1.0, 1.0)], "fair", 0.7 - 0.9 * (j % 2), rim=0.4)
+        s.limb([(hx - d * 0.5, hy - 6.4, 1.6), (hx - d * 4.4, hy - 5, 1.35), (hx - d * 7.4, hy - 3.6, 1.1)], "fair", 1.0, rim=0.5)  # the thumb on top
 
 
 def elf_b(s, k):
@@ -760,7 +773,7 @@ def flames(pic, k):
 
 
 def paint(pose=(0, 0, 0)):
-    """pose: Oriel's arms, the laughing elf, the dwarf's cup; each 0 or 1."""
+    """pose: Oriel's arms, the laughing elf, the dwarf's cup; the first 0 to 3, the others 0 or 1."""
     s = Scene(BACK)
     T.LEAN[0] = None
     draw_wall(s)
@@ -826,13 +839,13 @@ def main():
     size = sheet([[c.astype(np.uint8) for c in r] for r in rows], OUT / "supper-fire.png")
     info["fire"] = {"file": "supper-fire.png", "cell": size, "frames": 3, "places": places}
 
-    # Oriel's arm crosses the laughing elf, so the other two are painted for the dish up and the dish down.
-    look = {pose: flames(shade(paint(pose)), 0) for pose in ((0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1))}
-    x, y, px, cells = T.cells_of([look[0, 0, 0], look[1, 0, 0]])
+    # Oriel's arm crosses the laughing elf, so the other two are painted for every cell of the dish.
+    look = {pose: flames(shade(paint(pose)), 0) for pose in [(k, *a) for k in range(len(DOWN)) for a in ((0, 0), (1, 0), (0, 1))]}
+    x, y, px, cells = T.cells_of([look[k, 0, 0] for k in range(len(DOWN))])
     assert not (px & fire_px).any(), "the dish meets a flame"
     rows, places, moved = [cells], [{"row": 0, "who": WHO[0], "x": x, "y": y}], []
     for i, a in ((1, (1, 0)), (2, (0, 1))):
-        px = np.any([(look[(k, *a)] != look[k, 0, 0]).any(2) for k in (0, 1)], 0)
+        px = np.any([(look[(k, *a)] != look[k, 0, 0]).any(2) for k in range(len(DOWN))], 0)
         # A sleeve that passes behind a flame gives way to it; that may cost a few pixels, no more.
         print(WHO[i], "gives way to a flame in", int((px & fire_px).sum()), "pixels")
         assert (px & fire_px).sum() < 16 and not any((px & m).any() for m in moved), f"{WHO[i]}: the cell meets another"
@@ -840,14 +853,14 @@ def main():
         moved.append(px)
         ys, xs = np.nonzero(px)
         row = []
-        for q in (look[0, 0, 0], look[(0, *a)], look[1, 0, 0], look[(1, *a)]):
+        for q in [look[(k, *b)] for k in range(len(DOWN)) for b in ((0, 0), a)]:
             c = np.dstack([q, np.where(px, 255, 0).astype(np.uint8)])
             c[~px] = 0
             row.append(c[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1])
         rows.append(row)
         places.append({"row": i, "who": WHO[i], "x": int(xs.min()), "y": int(ys.min())})
     size = sheet(rows, OUT / "supper-people.png")
-    info["people"] = {"file": "supper-people.png", "cell": size, "frames": 2, "places": places, "note": "Row 0: Oriel's dish comes down once and stays (frame 0, then 1); paste it first. Rows 1 and 2: column = 2 * Oriel's frame + own frame. The elf goes 0 1 0 1 at about half a second. The cup goes up, holds, and comes back."}
+    info["people"] = {"file": "supper-people.png", "cell": size, "frames": 2, "dish": {"cells": len(DOWN), "fps": 10, "higher": list(DOWN)}, "places": places, "note": "Row 0: Oriel's dish comes down once and stays (frames 0 1 2 3, then 3); paste it first. Rows 1 and 2: column = 2 * Oriel's frame + own frame. The elf goes 0 1 0 1 at about half a second. The cup goes up, holds, and comes back."}
     (OUT / "supper.json").write_text(json.dumps(info, indent=2) + "\n")
 
 

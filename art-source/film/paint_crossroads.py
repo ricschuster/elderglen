@@ -310,7 +310,16 @@ def base():
 # ---------------------------------------------------------------- what they bring
 
 
-def wheel(f, x, y, r, dye="wood", spokes=10):
+def wheel(f, x, y, r, dye="wood", spokes=10, through=False, tone=0.0):
+    """A wheel; with through=True what lies behind it shows between the spokes."""
+    if through:
+        ring = [(x + (r - 1.3) * math.cos(a), y + (r - 1.3) * math.sin(a), 1.4) for a in np.linspace(0, 2 * math.pi, 40)]
+        f.limb(ring, dye, 0.2 + tone, soft=1.2, contact=0)
+        for i in range(spokes):
+            a = math.pi * 2 * i / spokes + 0.2
+            f.limb([(x, y, 0.8), (x + (r - 1.6) * math.cos(a), y + (r - 1.6) * math.sin(a), 0.6)], dye, -0.2 + tone, contact=0)
+        f.oval(x, y, 2.4, 2.4, dye, 0.8 + tone, soft=1)
+        return
     f.oval(x, y, r, r, dye, 0.2, soft=1.2)
     f.oval(x, y, r - 2.6, r - 2.6, "crow", -2.0, soft=1, contact=0, force=0.2)
     for i in range(spokes):
@@ -661,7 +670,7 @@ def handcart(f):
     """In front on the right: a two wheeled cart with sacks, a lantern and rolled rugs."""
     f.at(520, 338, 1, 1.08)
     f.cast(0, 0, 50, 6)
-    wheel(f, 6, -20, 19)
+    wheel(f, 13, -23, 18, through=True, tone=-1.4)  # the far one
     f.limb([(-34, -22, 1.8), (-72, -26, 1.7)], "wood", -0.6)
     f.poly([(-40, -44), (46, -44), (42, -20), (-36, -20)], "wood", 0, smooth=False, soft=3)
     for q in (-36, -28):
@@ -676,7 +685,7 @@ def handcart(f):
     for q in (-22, -9, 4):
         f.line([(q, -54), (q + 1, -45)], 1.1)
     f.poly([(-42, -47), (48, -47), (48, -43), (-42, -43)], "wood", 0.9, smooth=False, soft=1)
-    wheel(f, 6, -20, 19)
+    wheel(f, 6, -20, 19, through=True)
     f.limb([(-40, -44, 1.2), (-40, -62, 1.1), (-46, -62, 0.9)], "wood", 0.3)
     lantern(f, -46, -61, 1.6)
 
@@ -814,38 +823,96 @@ def grey_horse(f):
     horse(f, "horsegrey", "mane", 0.25, "wine")
 
 
-def farmer(f, i):
-    """The farmer of `arrival`, from behind: straw hat, brown hair, blue shirt, brown trousers.
-
-    Cell 0 brings the small flame, cell 1 holds it to the lamp, cell 2 lowers the taper and looks up."""
-    s = size(290)
-    x, y = 326, 294
-    f.at(x, y, 1, s)
-    tip = (LAMP[0] - x) / s, (LAMP[1] + 9 - y) / s
-    near = ((14, -50), (13.4, -80), (16, -60))[i]
-    end = ((21, -66), tip, (23, -76))[i]
-    folk(f, "human", "r", skin="fair", hair="chestnut", top="blue", low="umber", shoes="leather", belt="leather", gear="round", gear_dye="straw", band="umber", r=11.8, near=near, far=(-9, -35), look=0.5, bow=(0.3, -0.5, -0.6)[i], tilt=(0, -6, -5)[i], step=(2.2, -2.2))
+def dressed(f, near, end, flame, **k):
+    """The farmer of `arrival`, from behind: straw hat, brown hair, blue shirt, brown trousers, a taper in the hand."""
+    folk(f, "human", "r", skin="fair", hair="chestnut", top="blue", low="umber", shoes="leather", belt="leather", gear="round", gear_dye="straw", band="umber", r=11.8, near=near, look=0.5, **k)
     f.line([(3, -53), (2, -40)], -0.8)
-    f.poly([(1.6, -18), (5.4, -18), (5.4, -13), (1.6, -13)], "slate", 0.6, smooth=False, soft=0.8)  # the patch
     f.limb([(near[0] - 1, near[1] + 6, 0.6), end + (0.6,)], "bread", 0.6, contact=0)
     f.limb([(near[0], near[1] + 1, 1.8), (near[0] + 0.6, near[1] - 1.6, 1.6)], "fair", 0.5)
     ex, ey = end
-    if i != 2:
+    if flame:
         f.shine([(ex, ey - 6), (ex + 1.8, ey - 1.6), (ex, ey + 1), (ex - 1.8, ey - 1.6)], "ffb84e")
         f.shine([(ex, ey - 3.6), (ex + 1, ey - 1.4), (ex, ey + 0.2), (ex - 1, ey - 1.4)], "fff4c4")
+
+
+def patch(f):
+    f.poly([(1.6, -18), (5.4, -18), (5.4, -13), (1.6, -13)], "slate", 0.6, smooth=False, soft=0.8)
+
+
+STAND = (326, 294)
+
+
+def farmer(f, i):
+    """At the post. 0 arrives with the flame, 1 lifts it, 2 holds it to the wick, 3 the arm comes down and the taper
+    still burns, 4 it is out, the farmer looks up."""
+    s = size(290)
+    x, y = STAND
+    f.at(x, y, 1, s)
+    tip = (LAMP[0] - x) / s, (LAMP[1] + 9 - y) / s
+    near = ((14, -50), (14.6, -66), (13.4, -80), (15.6, -68), (16, -58))[i]
+    end = ((21, -66), (20.4, -83), tip, (22, -85), (22.6, -74))[i]
+    dressed(f, near, end, i != 4, far=(-9, -35), bow=(0.3, 0, -0.5, -0.5, -0.6)[i], tilt=(0, -3, -6, -5, -5)[i], step=(2.2, -2.2))
+    patch(f)
+
+
+WALK = 14  # cells from behind the carter to the post
+WALK_BOX = (300, 186, 184, 160)
+
+
+def on_ground(y):
+    """How far off, in metres, somebody with the feet on this row is."""
+    return 3.91 * 391 / (y - HORIZON)
+
+
+def walk_place(c):
+    """The spot in cell c: a straight line over the ground, x and row, and the way as a vector in metres."""
+    (xa, ya), (xb, yb) = (441, 336), STAND
+    za, zb = on_ground(ya), on_ground(yb)
+    ua, ub = (xa - 320) * za / 391, (xb - 320) * zb / 391
+    q = min(1.0, c / (WALK - 1))
+    u, z = ua + (ub - ua) * q, za + (zb - za) * q
+    way = np.array([ub - ua, zb - za])
+    return u, z, way
+
+
+def walks(f, c):
+    """Going away from us, over the crossing: the foot on the ground stays where it is."""
+    u, z, way = walk_place(c)
+
+    def seen(u, z):
+        return 320 + u * 391 / z, HORIZON + 3.91 * 391 / z
+
+    x, y = seen(u, z)
+    s = size(y)
+    f.at(x, y, -1, s)
+    pace = float(np.hypot(*way)) / (WALK - 1)
+    along = way / np.hypot(*way)
+    beat, steps, lifts = 6, [], []
+    for q in (c % beat, (c + 3) % beat):
+        if q < 3:
+            off, up = (1 - q) * pace, 0.0
+        else:
+            t = (q - 2) / 4
+            off, up = (t * 4 - 2) * pace * 0.75, 3.6 * math.sin(math.pi * t)
+        fx, fy = seen(u + along[0] * off, z + along[1] * off)
+        steps.append(-(fx - x) / s)
+        lifts.append(up - (fy - y) / s)
+    swing = math.cos(2 * math.pi * c / beat)
+    bob = -0.8 * (abs(swing) < 0.6)
+    dressed(f, (13, -50 + 0.6 * swing), (19, -66 + 0.6 * swing), True, far=(-9 - 3 * swing, -34), bow=0.6 + bob, step=tuple(steps), lift=tuple(lifts))
 
 
 # name, step, ground row that orders it, painter
 ADDED = [
     ("fire", 1, 297, cooks),
     ("far-camp", 2, 190, far_camp),
-    ("ochre-tent", 4, 240, ochre_tent),
+    ("ochre-tent", 5, 240, ochre_tent),
     ("wagon", 1, 219, wagon),
     ("wagoner", 1, 225.5, wagoner),
     ("blue-tent", 3, 224, blue_tent),
     ("far-people", 6, 193, far_people),
     ("road-people", 5, 227, lambda f: far_people(f, True)),
-    ("carrier", 4, 250, carrier),
+    ("carrier", 5, 250, carrier),
     ("by-the-house", 5, 253, three_right),
     ("green-stall", 3, 262, green_stall),
     ("bread-stall", 2, 268, bread_stall),
@@ -855,9 +922,9 @@ ADDED = [
     ("dwarf-on-log", 2, 311, sitter),
     ("pot", 1, 300, pot),
     ("grey-horse", 4, 304, grey_horse),
-    ("handcart", 5, 338, handcart),
-    ("carter", 5, 342, carter),
-    ("trader", 6, 344, trader),
+    ("handcart", 4, 338, handcart),
+    ("carter", 4, 342, carter),
+    ("trader", 5, 344, trader),
     ("bale", 6, 352, bench_family),
 ]
 MOVING = [  # name, step, ground row, painter, window, cells, order, frames a second
@@ -885,9 +952,13 @@ def build():
             cells.append(f)
         moving.append((name, step, order, cells, box, seq, fps))
     farm = []
-    for i in range(3):
+    for i in range(5):
         f = Art(*FARMER)
         farmer(f, i)
+        farm.append(f)
+    for c in range(WALK):
+        f = Art(*WALK_BOX)
+        walks(f, c)
         farm.append(f)
     return base(), parts, moving, farm
 
@@ -908,8 +979,13 @@ def lit(parts, moving, farm, b):
     out["base2"] = b.render(DUSK, LAMPS, 2, [c for c in casters if abs(c[0] - POST[0]) > 4 and c[2] < 60 and (abs(c[0] - FIRE[0]) > 16 or c[2] < 12)])[..., :3]
     out["parts"] = [(n, s, o, f.picture(DUSK, LAMPS, 1), f.picture(DUSK, LAMPS, 2, dark=70)) for n, s, o, f in parts]
     out["moving"] = [(n, s, o, [(c.picture(DUSK, LAMPS, 1), c.picture(DUSK, LAMPS, 2, dark=70)) for c in cells], box, seq, fps) for n, s, o, cells, box, seq, fps in moving]
-    taper = Lamp(LAMP[0] - 1, LAMP[1] + 5, 288, 15, 0.9, 1)
-    out["farmer"] = [(c.picture(DUSK, [*LAMPS, taper] if i == 1 else [*LAMPS, Lamp(342, 238, 288, 13, 0.9, 1)] if i == 0 else LAMPS, 1), c.picture(DUSK, LAMPS, 2, dark=70)) for i, c in enumerate(farm)]
+    tapers = [Lamp(342, 238, 288, 13, 0.9, 1), Lamp(342, 222, 288, 14, 0.9, 1), Lamp(LAMP[0] - 1, LAMP[1] + 5, 288, 15, 0.9, 1), Lamp(343, 220, 288, 14, 0.9, 1), None]
+    for c in range(WALK):
+        u, z, _ = walk_place(c)
+        y = HORIZON + 3.91 * 391 / z
+        tapers.append(Lamp(320 + u * 391 / z - 19 * size(y), y - 66 * size(y), y - 4, 13, 0.9, 1))
+    done = [(c.picture(DUSK, [*LAMPS, q] if q else LAMPS, 1), c.picture(DUSK, LAMPS, 2, dark=70)) for c, q in zip(farm, tapers)]
+    out["farmer"], out["walk"] = done[:5], done[5:]
     x, y = LAMP
     out["lamp"] = []
     for k in range(4):
@@ -917,6 +993,15 @@ def lit(parts, moving, farm, b):
         f.at(0, 0, 1, 1, POST[1])
         road_lamp(f, x, y, k)
         out["lamp"].append(f.render(DUSK, LAMPS, 2 if k else 1))
+    for k in range(2):  # only the wick has caught: a small flame behind dark glass
+        f = Art(x - 10, y - 21, 20, 32)
+        f.at(0, 0, 1, 1, POST[1])
+        road_lamp(f, x, y, 0)
+        f.shine([(-2.4, -1 - k), (2.4, -1 - k), (3.4, 4.6), (-3.4, 4.6)], "7a4a34", 1, False)
+        f.shine([(0, -1.6 - k), (1.6, 2.4), (0.8, 4.4), (-0.8, 4.4), (-1.6, 2.4)], "f6a83e", 1, False)
+        f.shine([(0, 1 - k), (0.8, 3.2), (0, 4.2), (-0.8, 3.2)], "fff0b8", 1, False)
+        f.ink([(-4, -1.4), (3.4, -1.4)], "iron", -0.8)
+        out["lamp"].append(f.render(DUSK, [*LAMPS, Lamp(x, y + 2, POST[1], 9, 0.7, 1)], 1))
     out["flames"] = [flames(k).render(DUSK) for k in range(4)]
     out["smoke"] = [smoke(k) for k in range(4)]
     return out
@@ -963,7 +1048,7 @@ def pack(parts, wide=640):
 
 
 STEPS = {"1": 0.7, "2": 1.3, "3": 1.9, "4": 2.45, "5": 3.0, "6": 3.5}  # seconds
-SHOT = dict(length=6.8, steps=STEPS, step_fade=0.3, farmer_in=3.9, farmer_cells=[[3.9, 0], [4.5, 1], [5.4, 2]], light=[4.8, 5.8], light_steps=6)
+SHOT = dict(length=7.46, steps=STEPS, step_fade=0.3, walk_from=2.8, farmer_cells=[[4.55, 0], [4.8, 1], [4.95, 2], [6.0, 3], [6.35, 4]], wick=5.2, light=[5.6, 6.6], light_steps=10)
 
 
 def write(o):
@@ -982,6 +1067,7 @@ def write(o):
         save(f"crossroads-{name}.png", np.vstack([np.hstack([c[q] for c in cells]) for q in (0, 1)]))
         people.append(dict(name=name, file=f"crossroads-{name}.png", cell=[box[2], box[3]], cells=len(cells), rows=["dusk", "lit"], at=[box[0], box[1]], step=step, order=order, frames=seq, fps=fps))
     save("crossroads-farmer.png", np.vstack([np.hstack([c[q] for c in o["farmer"]]) for q in (0, 1)]))
+    save("crossroads-farmer-walk.png", np.vstack([np.hstack([c[q] for c in o["walk"][a : a + 7]]) for q in (0, 1) for a in (0, 7)]))
     save("crossroads-lamp.png", np.hstack(o["lamp"]))
     save("crossroads-fire.png", np.hstack(o["flames"]))
     save("crossroads-smoke.png", np.hstack(o["smoke"]))
@@ -995,8 +1081,9 @@ def write(o):
         fireglow=dict(file="crossroads-fireglow.png", at=[x0, y0], step=1, order=0),
         parts=dict(file="crossroads-parts.png", lit="crossroads-parts-lit.png", list=info),
         people=people,
-        farmer=dict(file="crossroads-farmer.png", cell=[FARMER[2], FARMER[3]], cells=3, rows=["dusk", "lit"], names=["brings the flame", "holds it to the lamp", "lowers the taper, looks up"], at=[FARMER[0], FARMER[1]], order=294),
-        lamp=dict(file="crossroads-lamp.png", cell=[20, 32], cells=4, at=[LAMP[0] - 10, LAMP[1] - 21], flame=list(LAMP), order=274, names=["cold", "lit", "lit, left", "lit, right"], frames=[1, 2, 1, 3], fps=6, note="cell 0 is already in crossroads.png and needs no pasting; cells 1 to 3 only in LIT"),
+        farmer=dict(file="crossroads-farmer.png", cell=[FARMER[2], FARMER[3]], cells=5, rows=["dusk", "lit"], names=["brings the flame", "lifts it", "holds it to the wick", "the arm comes down, the taper burns", "it is out, looks up"], at=[FARMER[0], FARMER[1]], order=294),
+        farmer_walk=dict(file="crossroads-farmer-walk.png", cell=[WALK_BOX[2], WALK_BOX[3]], cells=WALK, columns=7, at=[WALK_BOX[0], WALK_BOX[1]], fps=8, order=[round(HORIZON + 3.91 * 391 / walk_place(c)[1], 1) for c in range(WALK)], note="cells 0 to 13 dusk, then the same lit; cell 0 fades in with step 4, behind the carter, and stands; plays once from shot.walk_from; order changes from cell to cell"),
+        lamp=dict(file="crossroads-lamp.png", cell=[20, 32], cells=6, at=[LAMP[0] - 10, LAMP[1] - 21], flame=list(LAMP), order=274, names=["cold", "lit", "lit, left", "lit, right", "wick", "wick, taller"], wick=[4, 5], frames=[1, 2, 1, 3], fps=6, note="cell 0 is already in crossroads.png and needs no pasting; cells 1 to 3 only in LIT, 4 and 5 only in DUSK from shot.wick on"),
         fire=dict(file="crossroads-fire.png", cell=[32, 30], cells=4, at=[FIRE[0] - 16, FIRE[1] - 26], order=298, step=1, fps=8),
         smoke=dict(file="crossroads-smoke.png", cell=[34, 96], cells=4, at=[FIRE[0] - 12, FIRE[1] - 128], order=299.5, step=1, fps=5, note="half clear; loops without a jump"),
         shot=SHOT,
@@ -1014,41 +1101,99 @@ def _file(name):
     return _FILES[name]
 
 
+_MERGED = {}
+
+
+def _still(lit_, info, names):
+    """Parts that stand fully there and follow each other in depth, as one trimmed layer; kept for the next frame."""
+    key = (lit_, names)
+    if key not in _MERGED:
+        sheet = _file(info["parts"]["lit" if lit_ else "file"])
+        rgb, clear = np.zeros((H, W, 3)), np.ones((H, W, 1))
+        for p in info["parts"]["list"]:  # by rising order
+            if p["name"] in names:
+                (x, y, w, h), (ax, ay) = p["rect"], p["at"]
+                q = sheet[y : y + h, x : x + w]
+                a = q[..., 3:] / 255
+                box = np.s_[ay : ay + h, ax : ax + w]
+                rgb[box] = rgb[box] * (1 - a) + q[..., :3] * a
+                clear[box] *= 1 - a
+        a = 1 - clear
+        out = np.dstack([np.divide(rgb, a, out=np.zeros_like(rgb), where=a > 0), a * 255])
+        out = np.round(out).astype(np.uint8)
+        x0, y0, x1, y1 = crop_of(out)
+        _MERGED[key] = (out[y0:y1, x0:x1], (x0, y0))
+    return _MERGED[key]
+
+
 def compose(t):
     """The picture at t seconds, put together from the saved files."""
-    j = json.loads((OUT / "crossroads.json").read_text())
+    if "json" not in _FILES:
+        _FILES["json"] = json.loads((OUT / "crossroads.json").read_text())
+        _FILES["json"]["parts"]["list"].sort(key=lambda p: p["order"])
+    j = _FILES["json"]
     shot = j["shot"]
     k = np.clip((t - shot["light"][0]) / (shot["light"][1] - shot["light"][0]), 0, 1)
     k = math.floor(k * shot["light_steps"] + 1e-6) / shot["light_steps"]
     come = {int(s): float(np.clip((t - at) / shot["step_fade"], 0, 1)) for s, at in shot["steps"].items()}
     pics = []
     for lit_ in (0, 1):
+        if k == 1 - lit_:  # nothing of this one is seen
+            pics.append(0.0)
+            continue
         pic = _file("crossroads-lit.png" if lit_ else "crossroads.png").copy()
-        things = []
-        if not lit_:
-            things.append((0, _file("crossroads-fireglow.png"), j["fireglow"]["at"], come[1]))
-        sheet = _file(j["parts"]["lit" if lit_ else "file"])
-        for p in j["parts"]["list"]:
-            x, y, w, h = p["rect"]
-            things.append((p["order"], sheet[y : y + h, x : x + w], p["at"], come[p["step"]]))
 
         def cell(p, i, row=0):
             w, h = p["cell"]
             return _file(p["file"])[row * h : row * h + h, i * w : i * w + w]
 
-        for p in j["people"]:
-            things.append((p["order"], cell(p, p["frames"][int(t * p["fps"]) % len(p["frames"])], lit_), p["at"], come[p["step"]]))
+        moves = [(p["order"], cell(p, p["frames"][int(t * p["fps"]) % len(p["frames"])], lit_), p["at"], come[p["step"]]) for p in j["people"]]
         for q in ("fire", "smoke"):
-            things.append((j[q]["order"], cell(j[q], int(t * j[q]["fps"]) % 4), j[q]["at"], come[1]))
+            moves.append((j[q]["order"], cell(j[q], int(t * j[q]["fps"]) % 4), j[q]["at"], come[1]))
+        lamp = j["lamp"]
         if lit_:
-            things.append((j["lamp"]["order"], cell(j["lamp"], j["lamp"]["frames"][int(t * 6) % 4]), j["lamp"]["at"], 1))
-        i = max((c for at, c in shot["farmer_cells"] if t >= at), default=0)
-        things.append((j["farmer"]["order"], cell(j["farmer"], i, lit_), j["farmer"]["at"], float(np.clip((t - shot["farmer_in"]) / shot["step_fade"], 0, 1))))
-        for _, p, (x, y), a in sorted(things, key=lambda q: q[0]):
-            if a > 0:
+            moves.append((lamp["order"], cell(lamp, lamp["frames"][int(t * 6) % 4]), lamp["at"], 1))
+        elif t >= shot["wick"]:
+            moves.append((lamp["order"], cell(lamp, lamp["wick"][int(t * 6) % 2]), lamp["at"], 1))
+        c = int((t - shot["walk_from"]) * j["farmer_walk"]["fps"] + 1e-6)
+        if t >= shot["farmer_cells"][0][0]:
+            i = max(c for at, c in shot["farmer_cells"] if t >= at)
+            moves.append((j["farmer"]["order"], cell(j["farmer"], i, lit_), j["farmer"]["at"], 1))
+        else:  # until the walk begins, cell 0 stands behind the carter and comes in with step 4
+            p = j["farmer_walk"]
+            c = min(max(c, 0), p["cells"] - 1)
+            moves.append((p["order"][c], cell(p, c % 7, c // 7 + 2 * lit_), p["at"], come[4]))
+        moves = sorted((m for m in moves if m[3] > 0), key=lambda m: m[0])
+        if not lit_ and come[1] > 0:
+            moves.insert(0, (0, _file("crossroads-fireglow.png"), j["fireglow"]["at"], come[1]))
+        things, run = [], []
+        sheet = _file(j["parts"]["lit" if lit_ else "file"])
+
+        def close():
+            if run:
+                things.append((*_still(lit_, j, tuple(run)), 1))
+                run.clear()
+
+        for p in j["parts"]["list"]:
+            a = come[p["step"]]
+            if a == 0:
+                continue
+            while moves and moves[0][0] <= p["order"]:
+                close()
+                things.append(moves.pop(0)[1:])
+            if a < 1:
+                close()
+                x, y, w, h = p["rect"]
+                things.append((sheet[y : y + h, x : x + w], p["at"], a))
+            else:
+                run.append(p["name"])
+        close()
+        things += [m[1:] for m in moves]
+        for p, (x, y), a in things:
+            if a < 1:
                 p = p.copy()
                 p[..., 3] = np.round(p[..., 3] * a)
-                over(pic, p, x, y)
+            over(pic, p, x, y)
         pics.append(pic.astype(float))
     return np.round(pics[0] * (1 - k) + pics[1] * k).astype(np.uint8)
 

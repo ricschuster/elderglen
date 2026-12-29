@@ -1103,8 +1103,14 @@ def draw_square():
     ys, xs, u, v = stone
     s, cu, cv = tex_stone(u, v, 906, 4.6, 9, 2.8, 0.4)
     lay(ys, xs, STONE, s, xs + cu - u, ys + cv - v)
-    for x in (296, 334, 372, 419):
+    for x in (296, 419):  # the corners of the frame, no porch
         stroke(x, 349, x, 381, 3, WOOD, 2)
+    thatch = (own == me) & (mat == THATCH)
+    for x0, x1, y0, y1, seed in ((322, 353, 310, 322, 908), (381, 415, 325, 339, 909)):  # mended with slate
+        rows = (YY - y0) // 4
+        ragged = (XX >= x0 + 5 * hash2(rows, seed, 3)) & (XX < x1 - 6 * hash2(rows, seed, 4))
+        ys, xs = np.nonzero(thatch & (YY >= y0) & (YY < y1) & ragged)
+        lay(ys, xs, SLATE, tex_courses(xs + 0.0, ys - y0 + 0.0, seed, SLATE, 4, 6, 2.5))
     stroke(296, 349, 421, 349, 2, WOOD, 2)
     window(306, 355, 13, 10, True, 1.0, 0, box=True)
     window(381, 356, 11, 10, True, 1.0, 2, weak=0.4)
@@ -1335,49 +1341,309 @@ def draw_wall():
     round_tower(56, 446, 17, 40, 24, 150, 0.0, True)
 
 
+SPRING, CROWN = 463, 427  # the arch of the gate: where it leaves the jambs, and its top
+
+
+def in_arch(x, y, grow=0.0):
+    """Inside the opening of the gate, or of the same arch grown by some pixels."""
+    half, mid = (GATE[1] - GATE[0]) / 2 + grow, (GATE[0] + GATE[1]) / 2
+    dx, dy = x + 0.5 - mid, np.minimum(0, y + 0.5 - SPRING)
+    return (np.abs(dx) < half) & ((dx / half) ** 2 + (dy / (SPRING - CROWN + grow)) ** 2 < 1)
+
+
+def merlons(x0, x1, y, seed, tone=0.0):
+    """Battlements that stand on row y."""
+    x, r = x0, np.random.default_rng(seed)
+    while x < x1 - 3:
+        w, split = min(8, x1 - x), r.random() < 0.5
+        for i in range(w):
+            for j in range(8):
+                v = 4 if j == 0 else 1 if j == 4 else 3 - (i > w - 3) - split * (j > 4)
+                put(x + i, y - 8 + j, STONE, max(0, v + (tone if j else 0)))
+        x += 13
+
+
+def square_tower(x0, x1, base, top, seed):
+    """A square tower of the great gate: worn blocks, a string course, battlements."""
+    new(0.0)
+    f = face((x0, top), (1, 0), (0, 1), (0, x1 - x0, 0, base - top))
+    ys, xs, u, v = f
+    s, cu, cv = tex_stone(u, v, seed, 6.0, 11, 2.75, 0.25)
+    s = s - (xs >= x1 - 5) * 0.9 + (xs < x0 + 2) * 0.5 - 0.7 * np.clip((v - (base - top) + 9) / 9, 0, 1)
+    lay(ys, xs, STONE, s, xs + cu - u, ys + cv - v)
+    bar(x0 - 2, top, x1 - x0 + 4, 1, STONE, 4)
+    bar(x0 - 2, top + 1, x1 - x0 + 4, 2, STONE, 2)
+    bar(x0 - 1, top + 3, x1 - x0 + 2, 1, STONE, 0)
+    bar(x0 - 1, base - 6, x1 - x0 + 2, 1, STONE, 4)
+    bar(x0 - 1, base - 5, x1 - x0 + 2, 5, STONE, 2)
+    for x in range(x0 + 4, x1, 9):
+        bar(x, base - 5, 1, 5, STONE, 1)
+    merlons(x0 - 2, x1 + 2, top, seed + 1)
+
+
+def slit_window(x, y):
+    """A narrow window in the thickness of a tower wall, somebody at home behind it."""
+    bar(x - 1, y - 1, 5, 12, STONE, 4)
+    bar(x + 3, y, 1, 11, STONE, 1)
+    for j in range(10):
+        bar(x, y + j, 3, 1, WOOD if j == 4 else GLASS, 1 if j == 4 else 5 if 4 < j < 8 else 3)
+    lights.append(dict(x=x + 1, y=y + 5, r=15, p=0.36, own=state["own"]))
+    windows.append([x, y, 3, 10, state["own"]])
+
+
 def draw_gate():
+    """The great gate from outside, the arch, towers and leaves of paint_gates.py at a third of their size."""
     a, b = GATE
+    mid = (a + b) // 2
+    # The leaves, swung in: hinged behind the jambs, their free edges farther off and up to the crown.
     new(0.0)
-    # The two leaves, swung in and hooked back: their free edges are farther off.
-    for d, x0 in ((1, a), (-1, b)):
-        for i in range(15):
-            t = i / 14
-            x = x0 + d * i - (d < 0)
-            top, low = round(446 + 5 * t), round(489 - 9 * t)
+    for d, x0 in ((1, a + 6), (-1, b - 7)):
+        for i in range(12):
+            t = i / 11
+            x = x0 + d * i
+            low = round(488 - 6 * t)
+            top = round(SPRING - 4 - 24 * math.sqrt(1 - (1 - t) ** 2))
             for y in range(top, low):
-                v = 2 + (hash2(i // 4, d, 5) > 0.5) - (vn(i, y, 1.2, 8, 6 + d) < -0.4)
-                if i % 4 == 3:
-                    v = 0
-                if i == 14:
-                    v = 4
-                if y == top:
-                    v = 4
-                q = (y - top) / (low - top)
-                if abs(q - 0.2) < 0.035 or abs(q - 0.8) < 0.035:
-                    v = 3
-                put(x, y, WOOD, v)
-            for q in (0.2, 0.8):
-                put(x, top + q * (low - top), IRON, 3)
-    round_tower(a - 25, 487, 25, 52, 36, 160, 0.0)
-    round_tower(b + 24, 488, 24, 47, 31, 170, 0.1, bell=0.72)
+                if not in_arch(x, y):
+                    continue
+                v = 0 if i % 4 == 3 else 2 + (hash2(i // 4, d, 5) > 0.5) - (vn(i, y, 1.2, 8, 6 + d) < -0.4)
+                v = 4 if i == 11 or y == top else v
+                put(x, y, IRON if y in (457 + i // 3, 477 - i // 4) else WOOD, 3 if y in (457 + i // 3, 477 - i // 4) else v)
+    # The inner side of the arch: its thickness, in the light of the square.
     new(0.0)
-    # The beam's own shade on the setts.
-    for x in range(a + 13, b - 13):
-        for y in range(444, 451 + int(round(1.4 * vn(x, 0, 5, 1, 14)))):
+    OWN["reveal"] = state["own"]
+    ys, xs = np.nonzero(in_arch(XX, YY) & (YY < 489) & ~(in_arch(XX, YY - 2, -6) & (YY >= CROWN)))
+    turn = np.where(ys < SPRING, np.arctan2(ys - SPRING, xs - mid) * 34, ys + 0.0)
+    lay(ys, xs, STONE, np.where(np.floor(turn) % 7 == 0, 1, 2.6 + (hash2(np.floor(turn) // 7, xs > mid, 9) > 0.5)))
+    # The wall over it, the ring of cut stones, battlements.
+    new(0.0)
+    top = 416
+    ys, xs = np.nonzero((XX >= a - 6) & (XX < b + 6) & (YY >= top) & (YY < 488) & ~in_arch(XX, YY))
+    s, cu, cv = tex_stone(xs + 0.0, ys - top + 0.0, 161, 5.4, 10, 2.6, 0.25)
+    lay(ys, xs, STONE, s, cu, top + cv)
+    ys, xs = np.nonzero(in_arch(XX, YY, 6) & ~in_arch(XX, YY) & (YY < 488))
+    turn = np.where(ys < SPRING, np.degrees(np.arctan2(ys + 0.5 - SPRING, xs + 0.5 - mid)) / 12, (ys - SPRING) / 6 + 40)
+    k = np.floor(turn)
+    lay(ys, xs, STONE, np.where(turn - k < 0.16, 1, 3.2 + 0.9 * (hash2(k, xs > mid, 12) > 0.5)))
+    bar(a - 6, top, b - a + 12, 1, STONE, 4)
+    bar(a - 6, top + 1, b - a + 12, 1, STONE, 2)
+    bar(a - 6, top + 2, b - a + 12, 1, STONE, 0)
+    merlons(a - 1, b + 2, top, 162)
+    square_tower(a - 48, a - 5, 489, 406, 163)
+    slit_window(a - 30, 430)
+    square_tower(b + 5, b + 48, 490, 404, 165)
+    slit_window(b + 29, 446)
+    # The lantern of the watch, on the left of the arch.
+    x, y = a - 11, 452
+    bar(x - 1, y - 3, 5, 1, IRON, 3)
+    bar(x, y - 2, 3, 1, IRON, 2)
+    bar(x, y - 1, 3, 4, GLASS, 5)
+    put(x + 1, y + 1, GLASS, 4)
+    bar(x - 1, y + 3, 5, 1, IRON, 1)
+    new(0.0)
+    for who in (state["own"] - 1, state["own"] - 2, state["own"] - 3):
+        lights.append(dict(x=x + 1, y=y + 1, r=30, p=0.62, own=who))
+    # The thickness of the wall keeps the light off the first setts under it.
+    for x in range(a + 6, b - 6):
+        for y in range(430, 440 + int(round(1.4 * vn(x, 0, 5, 1, 14)))):
             if own[y, x] == OWN["paving"]:
-                lvl[y, x] = max(0, lvl[y, x] - 1 - (y < 448))
-                shade[y, x] = 0.32 if y < 448 else 0.2
-    # One crossbeam on two posts holds the towers apart.
+                shade[y, x] = 0.14
+
+
+#: The people who just came in. h hat, k hair, s skin, c coat (C lit side, d dark side), t second cloth (T lit),
+#: l legs, b boots, w pale cloth, i iron, G flame.
+FOLK = {
+    "carrier": """
+...kkk...
+..kkkkk..
+..kkkkk..
+..skkks..
+...sss...
+..CCccd..
+.CCttccd.
+.CttTtcd.
+.CttTtcdd
+.CttTtc.d
+.CtttttCd
+.s.cccd.s
+...cccd..
+..Ccccdd.
+..Ccccdd.
+...ll.l..
+...ll.ll.
+..ll..ll.
+..ll...l.
+..bb...bb
+""",
+    "elf": """
+....kk...
+...kkkk..
+...kkkk..
+...kkkks.
+...kkkk..
+...Ckkd..
+..CCkkcd.
+..CckccdC
+..Cccccdc
+..Cccccds
+..Cttttdi
+...CcccdGG
+...CcccdGG
+...Cccd.i.
+..CCcccd.
+..CCcccd.
+..Ccccdd.
+..Ccccdd.
+..Ccccdd.
+.CCccccdd
+.CCccccdd
+.CcccccdC
+...bb.b..
+""",
+    "hat": """
+...hhh...
+..hhhhh..
+.hhhhhhh.
+hhhhhhhhh
+..skkks..
+..CCccd..
+.CCcccdd.
+.CcTTTcd.
+.CwTTTwd.
+.s.ccc.s.
+..tttttt.
+..tttttt.
+..ss.ss..
+..ss..s..
+""",
+    "dwarf": """
+....hhhh...
+...hhhhhh..
+...skkkks..
+...kkkkk...
+..CCkkkcd..
+.CCcckccdd.
+.CCcccccdd.
+.CcccccccdC
+.Cttttttd.s
+.s.ccccd..i
+...ccccdd.GG
+...lll.ll.GG
+...lll.ll.i.
+..bbb..bbb.
+""",
+    "woman": """
+...kkk...
+..kkkkk..
+..kkkks..
+..skkks..
+...ss....
+..CCccd..
+.CCcccdd.
+.Cccccwww
+.CcccwwTww
+.sCcc.ww.
+..ttttt..
+..Tttttt.
+..Tttttt.
+.TTttttt.
+.TTtttttt
+.TTtttttt
+.TTtttttt
+.TttttttT
+...bb.bb.
+""",
+    "child": """
+..kkk..
+.kkkkk.
+.kkkks.
+..sss..
+.CCccd.
+.CcccdC
+.Ccccd.s
+.s.ccd..
+..lll..
+..l.ll.
+..l..l.
+..b..b.
+""",
+    "coat": """
+..hhhh...
+.hhhhhhh.
+..skkks..
+..kkkks..
+...sss...
+..CCccdd.
+.CCccccd.
+.Ccccccdd
+.Cccccc.d
+.Ccctcc.d
+.Cccccc.s
+.sCcccd..
+..Ccccd..
+..Ccccdd.
+..Cccccd.
+..Ccccdd.
+..Cll.ld.
+...ll.ll.
+...ll.ll.
+...bb.bb.
+""",
+}
+
+
+def person(kind, x, y, coat, second, hat=(WOOD, 2), flip=False, skin=3):
+    """One of FOLK with the middle of the feet at (x, y), and a soft shadow away from the lamp."""
     new(0.0)
-    stroke(a - 1, 440, a - 1, 487, 4, WOOD, 2)
-    stroke(b - 3, 440, b - 3, 487, 4, WOOD, 2)
-    stroke(a + 3, 455, a + 13, 445, 3, WOOD, 2)
-    stroke(b - 4, 455, b - 14, 445, 3, WOOD, 2)
-    for x in range(a - 4, b + 5):
-        t = (x - a) / (b - a)
-        y = 440 - round(2.4 * math.sin(math.pi * min(1, max(0, t))))
-        for j, v in enumerate((4, 3, 2, 2, 1, 0)):
-            put(x, y + j, WOOD, v - (vn(x, j, 9, 1, 12) > 0.4 and 0 < j < 4))
+    OWN.setdefault("people", []).append(state["own"])
+    rows = FOLK[kind].split()
+    if flip:
+        rows = [q.ljust(12, ".")[::-1] for q in rows]
+    wide = max(len(q) for q in rows)
+    foot = [i for i, c in enumerate(rows[-1]) if c != "."]
+    x0, y0 = x - (foot[0] + foot[-1]) // 2, y - len(rows) + 1
+    for i in range(-5, 6):  # on the ground
+        for j in (0, 1):
+            xx, yy = x + i + 1, y + j
+            if abs(i) + 2 * j < 6 and mat[yy, xx] == PATH:
+                lvl[yy, xx] = max(0, lvl[yy, xx] - 2)
+                shade[yy, xx] = 0.3
+    keys = dict(h=hat, k=(WOOD, 1), s=(COB, skin), c=(coat[0], coat[1]), C=(coat[0], coat[1] + 1), d=(coat[0], max(0, coat[1] - 2)), t=(second[0], second[1]), T=(second[0], second[1] + 1), l=(IRON, 1), b=(WOOD, 0), w=(CLOTH, 4), i=(IRON, 2), G=(GLASS, 5))
+    if hat[0] != WOOD:
+        keys["h"] = hat
+    lit = []
+    for j, row in enumerate(rows):
+        for i, c in enumerate(row):
+            if c != ".":
+                m, v = keys[c]
+                if y < 415 and own[y0 + j, x0 + i] in OWN["wall"]:  # on the square, behind the battlements
+                    continue
+                put(x0 + i, y0 + j, m, v)
+                if c == "G":
+                    lit.append((x0 + i, y0 + j))
+    if lit:
+        gx, gy = np.mean(lit, 0)
+        lights.append(dict(x=gx, y=gy, r=32, p=0.62, own=None, rise=gy - 14))
+    return wide
+
+
+def draw_people():
+    """Those who came in last, on the square and in the gate, going up to the lamp."""
+    OWN["wall"] = set(OWN["gate"])
+    person("coat", 366, 397, (IRON, 3), (WOOD, 2), (WOOD, 1))
+    person("woman", 378, 398, (TILE, 3), (CLOTH, 2), flip=True)
+    person("elf", 312, 401, (GRASS, 3), (CLOTH, 3))
+    person("hat", 324, 403, (TILE, 2), (GRASS, 2), (WOOD, 2))
+    person("child", 388, 404, (CLOTH, 3), (WOOD, 2))
+    person("carrier", 338, 406, (GRASS, 2), (WOOD, 3), skin=2)
+    person("dwarf", 292, 451, (TILE, 2), (WOOD, 1), (WOOD, 3))
+    person("carrier", 306, 462, (IRON, 3), (WOOD, 3))
+    person("hat", 317, 474, (GRASS, 3), (IRON, 2), (WOOD, 4), flip=True)
+    person("elf", 287, 488, (IRON, 3), (CLOTH, 3), flip=True)
+    person("woman", 304, 497, (GRASS, 3), (WOOD, 2), skin=2)
+    person("dwarf", 272, 507, (WOOD, 3), (IRON, 2), (IRON, 2), flip=True)
+    person("coat", 247, 514, (WOOD, 2), (PATH, 3), (WOOD, 2))
+    person("child", 261, 516, (TILE, 3), (WOOD, 2), flip=True)
 
 
 ROAD = [(300, 474, 30), (299, 492, 36), (284, 508, 48), (232, 520, 60), (150, 531, 70), (52, 541, 84), (-40, 549, 95)]
@@ -1501,7 +1767,7 @@ def lamp_light():
     L = np.where(flat, 1.3 * np.exp(-floor / 112), L)
     wall = np.hypot(bx - lx, (by - ly) * 1.1) * (1 + 0.07 * rough)
     fall = 1.2 * np.exp(-wall / 70)
-    L = np.where(old & (mat != THATCH) & (XX < 423), fall, L)
+    L = np.where(old & ~np.isin(mat, (THATCH, SLATE)) & (XX < 423), fall, L)
     # Its end wall looks away: only what the paving throws back, least at the top.
     back = 0.17 + 0.12 * np.clip((YY - 352) / 24, 0, 1) - 0.05 * (XX - 423) / 18
     L = np.where(old & (mat != THATCH) & (XX >= 423), back + 0.05 * noise2(H, W, 4, 6, 804), L)
@@ -1515,11 +1781,11 @@ def lamp_light():
     # Towers and gate are seen from the dark side; their inner cheeks catch it.
     inner = np.isin(own, OWN["gate"])
     a, b = GATE
-    cheek = np.clip(1 - np.minimum(np.abs(XX - a), np.abs(XX - b)) / 9, 0, 1)
-    L = np.where(inner & (YY > 440), 0.55 * cheek, L)
+    L = np.where(own == OWN["reveal"], 0.42 + 0.16 * np.clip((YY - CROWN) / 60, 0, 1), L)
     L = np.where(inner & (mat == WOOD), 0.34 + 0.2 * (lvl > 3), L)
+    L = np.where(np.isin(own, OWN["people"]), np.clip(0.95 * np.exp(-floor / 150), 0.14, 0.8) + 0.12 * (lvl > 3), L)
     # Outside, a widening slip of light on the road; the towers shut off the rest.
-    out = (own == OWN["front"]) | ((own > OWN["front"]) & (YY > 488))
+    out = (own == OWN["front"]) | ((own > OWN["front"]) & (YY > 488) & ~np.isin(own, OWN["people"]))
     k = np.maximum(0.1, (YY - FLOOR) / (490 - FLOOR))
     wob = 5 * noise2(H, W, 2, 16, 803)
     soft = 12 + np.maximum(0, YY - 488) * 0.6
@@ -1690,6 +1956,7 @@ def paint():
     OWN["gate"] = list(range(first + 1, state["own"] + 1))
     OWN["front"] = state["own"] + 1
     draw_front()
+    draw_people()
     shut_slivers()
 
 
@@ -1707,7 +1974,7 @@ def main():
     Image.fromarray(np.concatenate([f[y0:y1, x0:x1] for f in frames], 1)).save(files[3])
     data = {
         "size": [W, H],
-        "gate": {"x": (GATE[0] + GATE[1]) // 2, "y": 488, "left": GATE[0], "right": GATE[1], "top": 440},
+        "gate": {"x": (GATE[0] + GATE[1]) // 2, "y": 488, "left": GATE[0], "right": GATE[1], "top": CROWN},
         "lamp": {"flame": list(LAMP), "foot": [LAMP[0], FLOOR]},
         "smoke": {"file": files[3].name, "x": x0, "y": y0, "cell": [x1 - x0, y1 - y0], "frames": 3},
         "views": {"bottom": [0, 180, 640, 360], "top": [0, 0, 640, 360]},

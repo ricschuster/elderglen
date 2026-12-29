@@ -38,15 +38,25 @@
   "people": {
     "file": "supper-people.png",
     "cell": [
-      107,
-      163
+      111,
+      165
     ],
     "frames": 2,
+    "dish": {
+      "cells": 4,
+      "fps": 10,
+      "higher": [
+        8,
+        4.5,
+        1.5,
+        0
+      ]
+    },
     "places": [
       {
         "row": 0,
         "who": "Oriel's arms and the dish",
-        "x": 281,
+        "x": 279,
         "y": 66
       },
       {
@@ -62,6 +72,6 @@
         "y": 101
       }
     ],
-    "note": "Row 0: Oriel's dish comes down once and stays (frame 0, then 1); paste it first. Rows 1 and 2: column = 2 * Oriel's frame + own frame. The elf goes 0 1 0 1 at about half a second. The cup goes up, holds, and comes back."
+    "note": "Row 0: Oriel's dish comes down once and stays (frames 0 1 2 3, then 3); paste it first. Rows 1 and 2: column = 2 * Oriel's frame + own frame. The elf goes 0 1 0 1 at about half a second. The cup goes up, holds, and comes back."
   }
 }

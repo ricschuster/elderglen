@@ -50,7 +50,7 @@
    },
    {
     "name": "ochre-tent",
-    "step": 4,
+    "step": 5,
     "order": 240,
     "rect": [
      108,
@@ -140,7 +140,7 @@
    },
    {
     "name": "carrier",
-    "step": 4,
+    "step": 5,
     "order": 250,
     "rect": [
      105,
@@ -290,7 +290,7 @@
    },
    {
     "name": "handcart",
-    "step": 5,
+    "step": 4,
     "order": 338,
     "rect": [
      126,
@@ -305,7 +305,7 @@
    },
    {
     "name": "carter",
-    "step": 5,
+    "step": 4,
     "order": 342,
     "rect": [
      281,
@@ -320,7 +320,7 @@
    },
    {
     "name": "trader",
-    "step": 6,
+    "step": 5,
     "order": 344,
     "rect": [
      320,
@@ -486,15 +486,17 @@
    70,
    104
   ],
-  "cells": 3,
+  "cells": 5,
   "rows": [
    "dusk",
    "lit"
   ],
   "names": [
    "brings the flame",
-   "holds it to the lamp",
-   "lowers the taper, looks up"
+   "lifts it",
+   "holds it to the wick",
+   "the arm comes down, the taper burns",
+   "it is out, looks up"
   ],
   "at": [
    296,
@@ -502,13 +504,44 @@
   ],
   "order": 294
  },
+ "farmer_walk": {
+  "file": "crossroads-farmer-walk.png",
+  "cell": [
+   184,
+   160
+  ],
+  "cells": 14,
+  "columns": 7,
+  "at": [
+   300,
+   186
+  ],
+  "fps": 8,
+  "order": [
+   336.0,
+   332.0,
+   328.2,
+   324.5,
+   321.0,
+   317.6,
+   314.3,
+   311.1,
+   308.0,
+   305.0,
+   302.1,
+   299.3,
+   296.6,
+   294.0
+  ],
+  "note": "cells 0 to 13 dusk, then the same lit; cell 0 fades in with step 4, behind the carter, and stands; plays once from shot.walk_from; order changes from cell to cell"
+ },
  "lamp": {
   "file": "crossroads-lamp.png",
   "cell": [
    20,
    32
   ],
-  "cells": 4,
+  "cells": 6,
   "at": [
    335,
    176
@@ -522,7 +555,13 @@
    "cold",
    "lit",
    "lit, left",
-   "lit, right"
+   "lit, right",
+   "wick",
+   "wick, taller"
+  ],
+  "wick": [
+   4,
+   5
   ],
   "frames": [
    1,
@@ -531,7 +570,7 @@
    3
   ],
   "fps": 6,
-  "note": "cell 0 is already in crossroads.png and needs no pasting; cells 1 to 3 only in LIT"
+  "note": "cell 0 is already in crossroads.png and needs no pasting; cells 1 to 3 only in LIT, 4 and 5 only in DUSK from shot.wick on"
  },
  "fire": {
   "file": "crossroads-fire.png",
@@ -565,7 +604,7 @@
   "note": "half clear; loops without a jump"
  },
  "shot": {
-  "length": 6.8,
+  "length": 7.46,
   "steps": {
    "1": 0.7,
    "2": 1.3,
@@ -575,25 +614,34 @@
    "6": 3.5
   },
   "step_fade": 0.3,
-  "farmer_in": 3.9,
+  "walk_from": 2.8,
   "farmer_cells": [
    [
-    3.9,
+    4.55,
     0
    ],
    [
-    4.5,
+    4.8,
     1
    ],
    [
-    5.4,
+    4.95,
     2
+   ],
+   [
+    6.0,
+    3
+   ],
+   [
+    6.35,
+    4
    ]
   ],
+  "wick": 5.2,
   "light": [
-   4.8,
-   5.8
+   5.6,
+   6.6
   ],
-  "light_steps": 6
+  "light_steps": 10
  }
 }

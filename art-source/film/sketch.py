@@ -560,7 +560,7 @@ def supper(c, t, s):
         part_of(c, "supper-fire", int(s * 6 + i * 1.7) % 3, place["row"], *k["cell"], place["x"], place["y"])
     k = SUPPER["people"]
     oriel, elf, cup = k["places"]
-    dish = int(s > 1.1)
+    dish = min(3, max(0, int((s - 0.8) * 10)))
     part_of(c, "supper-people", dish, 0, *k["cell"], oriel["x"], oriel["y"])
     part_of(c, "supper-people", 2 * dish + int(s * 2.2) % 2, 1, *k["cell"], elf["x"], elf["y"])
     part_of(c, "supper-people", 2 * dish + int(1.9 < s < 3.4), 2, *k["cell"], cup["x"], cup["y"])
