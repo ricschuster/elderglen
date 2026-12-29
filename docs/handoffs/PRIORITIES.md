@@ -13,8 +13,8 @@ Top to bottom; the first open item is the next task.
 
 1. **The full playtest run** (note 143, F3), overnight. Never done yet. Script: `playtest-out/overnight/run.sh` (local only).
 
-2. **56 pieces of furniture without art** show as plain coloured squares: the workbench, five catalogs, festival and market
-   pieces, keepsakes and 30 villager tokens. Place in the order: the owner's call.
+2. **26 pieces of furniture without art** (note 154), under way: the workbench and five catalogs, then 13 festival pieces,
+   then 7 ornaments and keepsakes. The 30 villager tokens already have pictures (#1188).
 
 ## With the owner: looks and play
 
