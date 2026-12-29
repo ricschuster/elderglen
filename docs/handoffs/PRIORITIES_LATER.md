@@ -9,7 +9,7 @@ The owner can ask for any of it; show it when the NOW list is done.
 1. **Completion tracker.** Built, #196 closed 2026-12-29. Left: the owner's look (#951).
 2. **Rings 2 and 3 (note 149).** Settled in outline 2026-12-26 and 27: Evenglade, the five lands, the three
    peoples, centre 2 (the crossroads) and centre 3 (the lamps, #5). Left: note 149's open list, starting with the
-   stories of the road's houses, and its "Changes to pass on" to notes 00, 01, 03, 09, 113 and 114.
+   stories of the road's houses.
 2b. **Ancestors' shrine (note 83).** Built to shell level 2026-11-18 (core, scene, farm hook, tests). Owner to confirm the
    placeholders listed in note 83 "Built status" (tiles, candle minimum, point total, trigger, redo). Left: art,
    real lines, the Diamond's name, fishing-chest source, camp chest items (note 22).

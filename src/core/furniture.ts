@@ -210,15 +210,6 @@ export const catalogueStyleOf = (
   id: string | undefined,
 ): FurnitureStyle | undefined => furnitureById(id)?.catalogueStyle;
 
-/** The people whose catalogue the carpenter sells for now (placeholder until each seller has a shop, note 130 F6b). */
-export const FURNITURE_STYLES: readonly FurnitureStyle[] = [
-  "brimmer",
-  "human",
-  "elf",
-  "dwarf",
-  "wizard",
-];
-
 /** A people's name for display. */
 export const STYLE_NAMES: Record<FurnitureStyle, string> = {
   brimmer: "Brimmer",
@@ -227,9 +218,6 @@ export const STYLE_NAMES: Record<FurnitureStyle, string> = {
   dwarf: "Dwarf",
   wizard: "Wizard",
 };
-
-export const isFurnitureStyle = (v: unknown): v is FurnitureStyle =>
-  typeof v === "string" && (FURNITURE_STYLES as readonly string[]).includes(v);
 
 /** What a catalogue costs (placeholders, note 07). */
 export const cataloguePrice = (style: FurnitureStyle): number =>

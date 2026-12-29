@@ -16,7 +16,7 @@ import {
 } from "./cakeday";
 import { feastGive } from "./feastexchange";
 import { FestivalGate } from "./festivalgate";
-import { endsAfterMainEvent, festivalLayout, RIVALS } from "./festivalroutes";
+import { endsAfterMainEvent, festivalLayout } from "./festivalroutes";
 import {
   buyAtCounter,
   counterOf,
@@ -751,6 +751,3 @@ export class RoomFestival {
 const huntDone = (c: HuntContest): boolean => c.status === "done";
 
 const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
-
-/** The rival's name, for tests. */
-export const rivalOf = (f: Festival): string | undefined => RIVALS[f.id];

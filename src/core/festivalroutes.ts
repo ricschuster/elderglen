@@ -347,12 +347,6 @@ export function alongExact(
   return last.p;
 }
 
-/** The tile on a timed path at a minute, or undefined outside it. */
-export function along(steps: readonly Step[], t: number): Tile | undefined {
-  const at = alongExact(steps, t);
-  return at && [Math.round(at[0]), Math.round(at[1])];
-}
-
 /** Where a villager is during a festival, or undefined when their normal day applies. */
 export interface FestivalWhere {
   map: string;

@@ -48,8 +48,10 @@ Agreed so far:
 
 - **Centre 1, village hall.** Local and cozy. Gather from the farm, foraging and
   the seasons.
-- **Centre 2, regional project.** Bundles need expedition goods, which is what
-  gives the larger world a purpose.
+- **Centre 2, the crossroads.** The empty old meeting place outside Evenglade
+  fills up again because of what the player does out in the lands. No bundles and
+  no list to fill in, unlike the hall (settled in outline 2026-12-26,
+  `149_ring2_and_3_lore.md`; replaces the regional project with bundles).
 - **Order and unlocking.** Finishing one is required before the next. The next
   does not open automatically; it needs a trigger (for example meeting a
   character or reaching a region).
@@ -64,9 +66,7 @@ Open (see issue #5):
 
 - How does centre 3 differ from centres 1 and 2 in mechanics rather than just
   scale? What it is, is settled above.
-- Does each centre change the bundle format (gather-and-hand-in checklist,
-  multi-step build and stock, long-running supply chain), or keep one format at
-  a bigger scale?
+- Does centre 3 use any hand-in format? Centre 1 uses bundles and centre 2 does not.
 - How a centre relates to the ambient threat without adding a timer.
 
 Draft leanings for the larger world, not confirmed: a ring of distinct regions
@@ -86,10 +86,11 @@ must be original.
 
 - **Ring 1, home valley.** Farm, village, village hall (centre 1), basic
   foraging, fishing and animals. Open from the start. Safe, cozy, funny.
-- **Ring 2, the regions.** Roughly 4 or 5 distinct biomes, each gated by a tool
-  or bridge upgrade. Each has its own identity, gathering and crafting
-  specialties and characters. Centre 2 sits at a crossroads or waystation where
-  ring 1 meets ring 2, and its bundles draw on several regions. Regions link to
+- **Ring 2, the regions.** Evenglade and five lands: the mountain road and the
+  city of the dwarves, the river marsh and the coast, and the plains
+  (`149_ring2_and_3_lore.md`). Each has its own identity, gathering and crafting
+  specialties and characters. Centre 2 is the crossroads just outside Evenglade,
+  and it grows with each land the player opens. Regions link to
   2 or 3 neighbours, not only the hub, and unlocked waystations give fast
   travel late.
 - **Ring 3, the dark edge.** The source of the ambient threat, with visible
@@ -124,7 +125,8 @@ Ring 1 is designed first. Nothing below blocks it.
 
 Leanings so far:
 
-- **Ring 2 shape.** Leaning hybrid: a haven (waystation) at the crossroads plus
+- **Ring 2 shape.** Outline settled since (2026-12-26, `149_ring2_and_3_lore.md`);
+  the river marsh opens first. Older leaning: a haven (waystation) at the crossroads plus
   about 2 regions at first, structured so more regions can be added later. The
   final region count waits until the first ones have been played.
 - **Ring 3 bastion.** Logistics only. The player keeps a frontier outpost

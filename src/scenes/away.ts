@@ -23,8 +23,6 @@ interface Ticket {
 const tickets = new WeakMap<object, Map<AwayKind, Ticket>>();
 /** Asked, and not yet with a worker. */
 let queue: Ticket[] = [];
-/** Whose jobs go first. */
-let first: object | undefined;
 
 const idle: Worker[] = [];
 /** How many workers there are, idle or not. */
@@ -63,9 +61,7 @@ function start(): void {
 
 function deal(): void {
   while (idle.length > 0 && queue.length > 0) {
-    const mine = queue.findIndex((t) => t.owner === first);
-    const [ticket] = queue.splice(Math.max(0, mine), 1);
-    if (!ticket) return;
+    const ticket = queue.shift()!;
     const worker = idle.pop()!;
     worker.onmessage = (e: MessageEvent<AwayAnswers[AwayKind]>) => {
       ticket.answer ??= e.data;
@@ -121,11 +117,6 @@ export function* away<K extends AwayKind>(
     ticket.answer = runAway(ticket.kind, ticket.job);
   }
   return ticket.answer as AwayAnswers[K];
-}
-
-/** The jobs of `owner` go before the others'. */
-export function firstAway(owner: object): void {
-  first = owner;
 }
 
 /** `owner` is done with its answers. */

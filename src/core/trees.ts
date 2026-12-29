@@ -43,9 +43,7 @@ export const swingsToFell = (tier: number) => Math.max(10 - 2 * tier, 2);
 /** Swings to remove a stump at an axe tier: 5, 4, 3, 2, 1. As Stardew's Axe page. */
 export const swingsToUproot = (tier: number) => Math.max(5 - tier, 1);
 
-/** A large stump's block is this many tiles a side, its own tile the top left. As Stardew. */
-export const LARGE_STUMP_SIZE = 2;
-/** The offsets of a large stump's other three tiles from its own. */
+/** A large stump covers 2 by 2 tiles, its own the top left (as Stardew): the offsets of the other three. */
 const LARGE_STUMP_SPARE: readonly (readonly [number, number])[] = [
   [1, 0],
   [0, 1],

@@ -17,7 +17,8 @@ unfinished business, the haven elf, token and keepsake wait for ring 2 (M5).
 - **Stew numbers (ours, placeholders):** energy 200, sells 300g, kept as a ring 1 recipe after the quest. Sits
   just above Innkeeper's roast (180, 260g) as a reward dish.
 - **What M3c builds (owner):** the quest, the recipe and Rosmarin's ring shop with the **beach ring only**.
-  The mountain, island and ring 3 rings join her shop with M5.
+  The mountain, island and ring 3 rings join her shop with M5. Every ring costs gold and rare goods from the
+  place it leads to, with no part from her requests (owner, 2026-12-26, `149_ring2_and_3_lore.md`).
 - **Beach ring price (owner, placeholder):** 400,000g, 5 Hearthsilver bars, 10 cockleshells and 10 spiral
   shells (Stardew's Water Obelisk is 500,000g, 5 iridium bars, 10 clams and 10 coral, saved Wizard's Tower
   page). No odd-request part: ring 1 rings cost gold and items only (note 114, owner 2026-11-25).

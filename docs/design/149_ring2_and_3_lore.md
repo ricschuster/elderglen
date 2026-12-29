@@ -471,31 +471,7 @@ likes. Suggested next: the stories of the road's houses, starting with house 11 
 Proposed by Claude and **not agreed**: nothing in Evenglade needs the player every day, and work there stays done. The bed could be
 a room at Oriel's.
 
-Items below without a mark were passed on to the other session on 2026-12-26 and are in main (#1207). Items marked new are not.
+## Changes passed on
 
-## Changes to pass on
-
-For the session that owns notes 09, 144 and 148 and the game text.
-
-- Note 09, "Kestrey and the rings", last bullet: the elves' leaving is settled here, so drop it from the open list.
-- Note 09, "The sea elf, owner answers": who the haven elf is, and whether she sails or stays, are settled here.
-- Note 09, last bullet of "Kestrey and the rings", and note 144 sections 1 and 2: the road is the Folkway (old name) and the
-  Queensroad (common name), not the Candleway. Ring 1 uses neither.
-- Note 144: Vesperine (`page-12`) is now Thalwen's sister and lives in Evenglade. No ring 1 text changes, and ring 1 must
-  not hint at it further.
-- Note 09, "Kestrey and the rings" ("Dropped from note 144") and "The warden head": how Aldreth descends is settled here.
-- Note 09, "Kestrey and the rings", last bullet: why the name stood in the guest book is settled here.
-- Note 09, "Elves" and "Open questions": the elf "houses" are now four Keepings, settled here. Say Keeping, not house, for the elves.
-- Note 09, "The dark lord", off limits list: remove "orcs" (owner, 2026-12-26).
-- Note 09, "Open questions" and issue #5: ring 3 is about the alliance coming back, and the war does not end.
-- Notes 00, 01 and 03 and issue #5: centre 3 is the lamps of the road's houses, settled in outline here.
-- Note 09, "Tone rules" and "Open questions": the war in ring 3 is settled in outline here.
-- Note 09, "Elves" under "Other peoples": "Gardens and seeds are one hook" should become stewardship, not gardening.
-- **New, not announced yet.** Notes 114, 113 and 09 (Rosmarin, "Ring cost"): her weekly board and the odd marks are dropped for
-  Aldreth's board and carrier tokens. Every ring costs gold and rare goods from the place it leads to, with no part from her
-  requests. Settled here under "One board and one currency".
-- **New, not announced yet.** Note 09, "When rings 2 and 3 open" (ring 2 regions): five lands besides Evenglade. North is
-  the dwarves' (mountain road, and a city that is also the mines), south the elves' (marsh, coast), and the plains are the humans'. The
-  marsh opens first, and ring 3 opens when all three branches are solved.
-- **New, not announced yet.** Notes 00, 01 and 03 and issue #20: centre 2 is the crossroads outside Evenglade that fills up again,
-  not bundles, settled in outline here.
+Done 2026-12-29: notes 00, 01, 03, 09, 113, 114 and 144 say what is settled here. When something new is settled above, change the
+older notes in the same pull request.

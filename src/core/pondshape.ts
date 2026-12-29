@@ -117,8 +117,6 @@ export function* boxBlurWork(
   return out;
 }
 
-export const boxBlur = atOnce(boxBlurWork);
-
 /**
  * Chamfer (3, 4) distance, in pixels, of each `want` pixel to the nearest pixel that is
  * not `want`, capped at `cap` when `want` is 1 (0 past it when `want` is 0); 0 for the others. Box edges count as `want`'s far side.
@@ -177,8 +175,6 @@ export function* distanceWork(
   }
   return out;
 }
-
-export const distance = atOnce(distanceWork);
 
 /**
  * The smoothed outline of each pond (each 4-connected group of water cells) on a map of

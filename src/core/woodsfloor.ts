@@ -52,30 +52,10 @@ function lattice(x: number, y: number, seed: number): number {
   return h / 0xffffffff;
 }
 
-/** Smooth value noise from 0 to 1 at pixel (x, y) on a `cell` pixel lattice. */
-export function floorNoise(
-  x: number,
-  y: number,
-  cell: number,
-  seed: number,
-): number {
-  const gx = x / cell;
-  const gy = y / cell;
-  const x0 = Math.floor(gx);
-  const y0 = Math.floor(gy);
-  const s = (t: number) => t * t * (3 - 2 * t);
-  const fx = s(gx - x0);
-  const fy = s(gy - y0);
-  const top = lattice(x0, y0, seed) * (1 - fx) + lattice(x0 + 1, y0, seed) * fx;
-  const bot =
-    lattice(x0, y0 + 1, seed) * (1 - fx) + lattice(x0 + 1, y0 + 1, seed) * fx;
-  return top * (1 - fy) + bot * fy;
-}
-
 /**
- * `floorNoise` a pixel row at a time, `w` wide, for a whole field: `row(y)` readies `top`,
- * `bot` and `fy`, and the noise at x is `top[x] * (1 - fy) + bot[x] * fy`, the very same
- * number. The hashes are made once for each lattice row, not four times a pixel.
+ * Smooth value noise from 0 to 1 on a `cell` pixel lattice, a pixel row at a time, `w` wide:
+ * `row(y)` readies `top`, `bot` and `fy`, and the noise at x is `top[x] * (1 - fy) + bot[x] * fy`.
+ * The hashes are made once for each lattice row, not four times a pixel.
  */
 class NoiseRows {
   top: Float64Array;
