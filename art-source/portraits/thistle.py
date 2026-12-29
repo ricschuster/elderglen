@@ -29,7 +29,11 @@ p.rows(37, 32, FACE, "..mmmmm..", ".mmmmmmm.", "KKKKKKKKK", "KWIPPIWK.", ".WIPPI
 p.dots("linen4", (22, 35), (40, 35))
 p.rows(29, 35, FACE, "..lm..", "..lm..", ".llmm.", "lhlmms", "llhmms", "smmsms", ".ssss.")
 p.rows(27, 45, FACE, "d.........", ".ddddddddd", "..FFFFFF..", "...FFF....")
-# The top edge of the book.
-p.part(shape((16, 65, 1), (15, 61, 1), (23, 59), (31, 61.5, 1), (32, 65, 1)), "cream3", [(stroke((17, 62), (23, 60.5), (30, 63), width=1.2), "cream4")], "gold0")
-p.part(shape((32, 65, 1), (33, 61.5, 1), (41, 59), (49, 61, 1), (48, 65, 1)), "cream3", [(stroke((35, 64), (41, 62), (47, 63), width=1), "cream2")], "gold0")
+# The book, held up open: page edges above, the cover towards us, a thumb over the side.
+p.part(shape((20, 65, 1), (19, 58, 1), (26, 56.5), (32, 58, 1), (38, 56.5), (45, 58, 1), (44, 65, 1)), "water3", [
+    (shape((32, 57, 1), (46, 55, 1), (46, 66, 1), (32, 66, 1)), "water2"),
+    (stroke((20, 58.5), (26, 57.5), (32, 59), (38, 57.5), (44, 58.5), width=1.8), "cream4"),
+    (stroke((32, 59), (32, 65), width=1), "water0"),
+    (stroke((22, 62), (22, 65), width=1), "water5")], "water0")
+p.rows(41, 59, FACE, ".ddd.", "dhbbd", "dbbbd", ".ddbd")
 p.save("thistle")

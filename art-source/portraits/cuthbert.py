@@ -1,6 +1,6 @@
 """Cuthbert, the reeve (docs/portrait-sheets/cuthbert.md)."""
 from folk import collar, ear, head, key, neck, shirt, vest
-from paintbox import Portrait, oval, shape, stroke
+from paintbox import Portrait, oval, shape, stroke, tone
 
 p = Portrait()
 NAVY = ("azure0", "azure0", "azure1", "azure2")
@@ -13,14 +13,18 @@ ear(p, "fair", [(45, 40, 1), (54, 39), (61, 32, 1), (55, 29.5), (45, 30.5, 1)], 
 head(p, "fair", [(32, 12), (41, 14), (46.5, 22), (47.3, 32), (45.5, 41), (41, 48), (36, 51.5), (29, 51.5), (24, 48), (19, 41), (17, 32), (18, 22), (23, 14)],
      ((14, 8, 1), (38, 8, 1), (40, 22), (37, 33), (32, 40), (28, 46), (23, 52, 1), (12, 50, 1)))
 # Hair swept straight back, not a strand out of office.
-p.part(shape((17.5, 33, 1), (14.5, 26), (15, 17), (20, 10), (28, 6.5), (37, 6), (45, 9), (50, 16), (50.5, 26), (47.5, 33, 1), (47, 25), (43.5, 18), (38, 15.5), (30, 15.5), (23, 17.5), (19, 24)), "silver5", [
+p.part(shape((17.5, 33, 1), (14.5, 26), (15, 17), (20, 10), (28, 6.5), (37, 6), (45, 9), (50, 16), (50.5, 26), (47.5, 33, 1), (47, 27), (45, 21.5), (40, 18.5), (33, 18), (28, 20.5), (23.5, 25, 1), (22, 23), (19, 28)), "silver5", [
     (shape((45, 5, 1), (54, 14, 1), (52, 35, 1), (46.5, 34, 1), (47.5, 22)), "silver4"),
-    (stroke((25, 16), (27, 11), (33, 8), width=1), "silver4"),
-    (stroke((34, 15), (36, 11), (42, 9.5), width=1), "silver4"),
+    (stroke((28, 19), (29, 13), (34, 9), width=1), "silver4"),
+    (stroke((36, 17), (37, 12), (43, 10), width=1), "silver4"),
     (stroke((20, 20), (21, 15), (25, 10), width=1), "silver4"),
     (stroke((17, 22), (18, 16), (22, 11.5), width=1.6), "linen4"),
     (stroke((29, 13), (32, 10.5), width=1.4), "linen4"),
 ], "silver2")
+# Side whiskers, brushed forward and level with each other.
+skin = (p.idx == tone("skin5")) | (p.idx == tone("skin4"))
+p.fill(shape((16, 30, 1), (20.5, 31, 1), (21, 36), (24, 41), (25, 45, 1), (18, 45, 1)), "silver5", skin)
+p.fill(shape((49, 30, 1), (44.5, 31, 1), (44, 36), (41.5, 41), (40, 45, 1), (47, 45, 1)), "silver4", skin)
 FACE = key("fair", "azure0", "azure0", "azure2", "azure3", "wool3", s="skin3", m="skin4", l="skin5", h="linen4")
 p.rows(20, 25, FACE, "..BBBBB.", "BBBBBBBB")
 p.rows(36, 25, FACE, ".BBBBB..", "BBBBBBBB")
