@@ -2,7 +2,8 @@ import { itemWords } from "./itemwords";
 import { roomWords } from "./hallwants";
 import { openTrunk, trunkClosed, TRUNK_FULL, TRUNK_LINE } from "./orieltrunk";
 import type { MessageKind } from "./messages";
-import type { Outcome } from "./actions";
+import { shakeBush, type Outcome } from "./actions";
+import { berryBushAt } from "./berrybushes";
 import { ringAt, ringOffered } from "./stew";
 import { asPlayer } from "./asplayer";
 import {
@@ -634,7 +635,7 @@ function pondWords(pond: PlacedItem, held: string | undefined): string {
   const step = pondStep(pond, held);
   if (step === "quest") return `Give ${lower(held!)} to the pond`;
   if (step === "fish") return `Put ${lower(held!)} in the pond`;
-  return step === "product" ? "Empty the pond" : "Look at the pond";
+  return step === "product" ? "Take the goods" : "Look at the pond";
 }
 
 function actionTarget(
@@ -827,6 +828,12 @@ function actionTarget(
         : reported(r);
     });
   }
+  // Berries hang in the village too, which has no ground of its own to pick from (note 152).
+  if (berryBushAt(g, mapId, x, y))
+    return target("Shake the bush", () => ({
+      kind: "act",
+      result: shakeBush(g, mapId, x, y),
+    }));
   const words = actWords(g, map, x, y);
   return target(
     words ??

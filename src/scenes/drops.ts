@@ -19,6 +19,18 @@ const PULL_MS = 180;
 const ARC_PX = 14;
 /** At most this many icons are seen for one pile. */
 const PIECES = 3;
+/** Shaken berries (note 152): at most this many icons, each a little after the one before. */
+const BERRIES = 4;
+const STAGGER_MS = 45;
+/** A moment longer on the ground than a pile's hop, so the eye finds them. */
+const BERRY_REST_MS = REST_MS * 2;
+/** Where each berry lands, in px from the middle of the bush's foot: fanned out past the farmer below it. */
+const BERRY_SPOTS = [
+  { x: -17, y: 4 },
+  { x: 17, y: 5 },
+  { x: -10, y: 10 },
+  { x: 11, y: 11 },
+];
 
 interface Flight {
   pile: Pile;
@@ -27,6 +39,18 @@ interface Flight {
   /** Where the current phase starts, in world px (an icon's foot). */
   from: { x: number; y: number };
   images: Phaser.GameObjects.Image[];
+}
+
+interface Fall {
+  id: string;
+  count: number;
+  t: number;
+  crown: { x: number; y: number };
+  foot: { x: number; y: number };
+  images: Phaser.GameObjects.Image[];
+  /** Of these, how many the news line is still waiting to tell. */
+  held: number;
+  done: (held: number) => void;
 }
 
 const same = (a: Pile, b: Pile) => a.x === b.x && a.y === b.y && a.id === b.id;
@@ -51,19 +75,137 @@ export function pileNudge(
  * 146, G19). The goods are in their ground pile the whole time and move to the
  * backpack only when the icon arrives, so leaving, sleeping or saving in between
  * leaves them lying, counted once.
+ *
+ * Berries shaken off a bush (note 152) fly the same way, but as pictures only:
+ * they are in the backpack from the shake on, and there is no pile.
  */
 export class GroundDrops {
   private flights: Flight[] = [];
   private ground: GroundItems | undefined;
   private mapId = "";
+  private falls: Fall[] = [];
 
   constructor(private farm: FarmScene) {}
 
   /** Forget all pictures; the piles stay where they are. */
   reset(): void {
+    this.landBerries();
     for (const f of this.flights) for (const i of f.images) i.destroy();
     this.flights = [];
     this.ground = undefined;
+  }
+
+  /**
+   * Berries tumble from a bush to the ground, rest, and fly to the farmer. `done` gets the number the
+   * news line held back (`holdNews`), on arrival or when the pictures are cut short.
+   */
+  shaken(
+    bush: Phaser.GameObjects.Image,
+    id: string,
+    count: number,
+    done: (held: number) => void,
+  ): void {
+    const b = bush.getBounds();
+    const crown = { x: b.centerX, y: b.bottom - b.height * 0.15 };
+    const key = iconKey(id);
+    const images = Array.from(
+      { length: key ? Math.min(BERRIES, count) : 0 },
+      (_, i) => {
+        const image = this.farm.add
+          .image(crown.x + (i % 2 ? 5 : -5), crown.y - 2 * i, key!)
+          .setOrigin(0.5, 1)
+          .setDepth(900);
+        this.farm.uiCamera.ignore(image);
+        return image;
+      },
+    );
+    const foot = { x: b.centerX, y: b.bottom };
+    this.falls.push({
+      id,
+      count,
+      t: 0,
+      crown,
+      foot,
+      images,
+      held: 0,
+      done,
+    });
+  }
+
+  /** Of `n` new items in the backpack, how many are berries still in the air: told when they arrive. */
+  holdNews(id: string, n: number): number {
+    let left = n;
+    for (const f of this.falls) {
+      if (f.id !== id) continue;
+      const take = Math.min(left, f.count - f.held);
+      f.held += take;
+      left -= take;
+    }
+    return n - left;
+  }
+
+  /** End the berry pictures at once: the map is left or a screen opens. The berries are in the backpack. */
+  landBerries(): void {
+    for (const f of this.falls) {
+      for (const i of f.images) i.destroy();
+      f.done(f.held);
+    }
+    this.falls = [];
+  }
+
+  /** The berry pictures fly on every map, for a guest too, so apart from the piles' `update`. */
+  updateBerries(delta: number): void {
+    for (const f of [...this.falls]) {
+      f.t += delta;
+      let arrived = true;
+      f.images.forEach((image, i) => {
+        const t = Math.max(0, f.t - i * STAGGER_MS);
+        const spot = BERRY_SPOTS[i]!;
+        const ground = { x: f.foot.x + spot.x, y: f.foot.y + spot.y };
+        const from = { x: f.crown.x + (i % 2 ? 5 : -5), y: f.crown.y - 2 * i };
+        const pull = t - BURST_MS - BERRY_REST_MS;
+        let k: number, a: { x: number; y: number }, to: typeof a, arc: number;
+        if (t < BURST_MS) {
+          // falls: slow off the branch, faster to the ground
+          k = t / BURST_MS;
+          [a, to, arc] = [from, ground, 2];
+        } else if (pull < 0) {
+          k = Math.min(1, (t - BURST_MS) / REST_MS);
+          [a, to, arc] = [ground, ground, 3];
+        } else {
+          k = Math.min(1, pull / PULL_MS) ** 2;
+          [a, to, arc] = [
+            ground,
+            { x: this.farm.pos.x, y: this.farm.pos.y - 4 },
+            6,
+          ];
+        }
+        if (pull < PULL_MS) arrived = false;
+        image.setVisible(pull < PULL_MS);
+        const down = t < BURST_MS ? k * k : k;
+        image.setPosition(
+          a.x + (to.x - a.x) * k,
+          a.y + (to.y - a.y) * down - 4 * arc * k * (1 - k),
+        );
+      });
+      if (!arrived) continue;
+      this.falls = this.falls.filter((other) => other !== f);
+      for (const i of f.images) i.destroy();
+      this.sayPicked(f.id, f.count, 0);
+      f.done(f.held);
+    }
+  }
+
+  private sayPicked(id: string, n: number, row: number): void {
+    const farm = this.farm;
+    audio.sfx("item.pickup");
+    floatText(
+      farm,
+      farm.pos.x,
+      farm.pos.y - 28 - 10 * row,
+      `+${n} ${itemById(id)?.name.toLowerCase() ?? id}`,
+      "#ffffff",
+    );
   }
 
   airborne(pile: Pile): boolean {
@@ -134,14 +276,7 @@ export class GroundDrops {
         this.end(f.pile);
         redraw = true;
         if (n === 0) continue;
-        audio.sfx("item.pickup");
-        floatText(
-          farm,
-          farm.pos.x,
-          farm.pos.y - 28 - 10 * arrived++,
-          `+${n} ${itemById(id)?.name.toLowerCase() ?? id}`,
-          "#ffffff",
-        );
+        this.sayPicked(id, n, arrived++);
       }
     }
     if (redraw) farm.render();

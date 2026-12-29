@@ -1,4 +1,3 @@
-import Phaser from "phaser";
 import {
   SHOP_RINGS,
   STARTERS,
@@ -10,11 +9,8 @@ import {
   takeStarter,
 } from "../core/combat";
 import { itemById } from "../core/items";
-import type { GameState } from "../core/save";
-import { frame, Menu, type Row } from "./panel";
-import { STATE_KEY } from "./state";
+import { CounterScene, type CounterRow } from "./CounterScene";
 import type { FarmScene } from "./FarmScene";
-import { TEXT, INK } from "./ui-kit";
 
 /** What each family feels like, in the trainer's placeholder words (note 22). */
 const FAMILY_TALK = {
@@ -24,135 +20,90 @@ const FAMILY_TALK = {
 } as const;
 
 /**
- * The trainer at the mine entrance (note 22): a human woman who hands over the
- * first weapon free and teaches the three families on request. Her name and
- * voice wait for the cast and dialogue notes. The farm is paused behind it.
+ * The trainer at the mine entrance (notes 22 and 153): she hands over the first
+ * weapon free and teaches the three families on request, keeps what did not fit,
+ * sells rings and sells lost things back. All of it is rows of the shared shop
+ * screen. The farm is paused behind it.
  */
-export class TrainerScene extends Phaser.Scene {
-  private state!: GameState;
-  private menu!: Menu;
-  private message!: Phaser.GameObjects.Text;
-
+export class TrainerScene extends CounterScene {
   constructor() {
     super("trainer");
   }
 
-  init(): void {
-    this.state = this.registry.get(STATE_KEY) as GameState;
-  }
-
   create(): void {
-    const { message } = frame(this, "The trainer", () => this.close());
-    this.message = message;
-    this.add
-      .text(
-        48,
-        80,
-        "Fighting is a choice here. Nobody has to. If you want a weapon, ask.\nThe dummy by the wall never hits back.",
-        { ...TEXT.body, color: INK.ink, wordWrap: { width: 760 } },
-      )
-      .setOrigin(0);
-    this.menu = new Menu(this, {
-      x: 24,
-      y: 134,
-      w: 600,
-      title: "A weapon to start with, free, and lost things",
-      buttonsOnly: true,
+    this.openCounter({
+      title: "The trainer",
+      keeper: "trainer",
+      rows: () => this.trainerRows(),
     });
-    const kb = this.input.keyboard;
-    kb?.on("keydown-UP", () => this.menu.move(-1));
-    kb?.on("keydown-DOWN", () => this.menu.move(1));
-    kb?.on("keydown-ENTER", () => this.menu.press(0));
-    this.menu.setFocus(true);
-    this.refresh();
+    if (!this.state.combat.trainerMet)
+      this.say(
+        "Fighting is a choice here. Nobody has to. The dummy never hits back.",
+      );
   }
 
-  private refresh(): void {
+  /** Say what happened, or why not. */
+  private told(problem: string | undefined, done: string): void {
+    if (problem) this.refuse(problem);
+    else this.say(done);
+  }
+
+  private trainerRows(): CounterRow[] {
     const g = this.state;
-    const rows: Row[] = STARTERS.map((w) => ({
-      label: w.name,
-      detail: `${FAMILY_TALK[w.family]}  damage ${w.damage}`,
-      dim: g.inventory.count(w.id) > 0,
-      buttons: [
-        {
-          text: "Take",
-          run: () => {
-            const minded = g.combat.kept.length;
-            const problem = takeStarter(g, w.id);
-            const left = g.combat.kept[minded];
-            // It went to the second row unseen, with the hoe still in hand (note 148, player m9).
-            if (!problem) (this.scene.get("farm") as FarmScene).holdItem(w.id);
-            this.message.setText(
-              problem ??
-                `You hold the ${w.name.toLowerCase()} in your hand.${
-                  left
-                    ? ` Your backpack was full: Maren keeps your ${itemById(left.id)?.name ?? left.id} for you.`
-                    : ""
-                }`,
-            );
-            this.refresh();
-          },
-        },
-      ],
+    const named = (l: { id: string; count: number }) =>
+      `${l.count} ${itemById(l.id)?.name ?? l.id}`;
+    const starters = STARTERS.map((w): CounterRow => ({
+      name: w.name,
+      item: w.id,
+      note: "free",
+      ...(g.inventory.count(w.id) > 0 ? { why: "You have one" } : {}),
+      about: `${w.name}: ${FAMILY_TALK[w.family]} Damage ${w.damage}.`,
+      run: () => this.take(w.id, w.name),
     }));
-    const found: Row[] = g.combat.counter.map((l, i) => {
-      const fee = recoveryFee(l);
-      return {
-        label: `${l.count} ${itemById(l.id)?.name ?? l.id}`,
-        detail: `${fee}g. Buy one back and the rest stay lost.`,
-        dim: g.money < fee,
-        buttons: [
-          {
-            text: "Buy back",
-            run: () => {
-              const problem = buyBack(g, i);
-              this.message.setText(
-                problem ?? "She slides it across the counter.",
-              );
-              this.refresh();
-            },
-          },
-        ],
-      };
-    });
-    const kept: Row[] = g.combat.kept.map((l, i) => ({
-      label: `${l.count} ${itemById(l.id)?.name ?? l.id}`,
-      detail: "Yours. She keeps it for you.",
-      dim: g.inventory.room(l.id) < l.count,
-      buttons: [
-        {
-          text: "Take",
-          run: () => {
-            this.message.setText(takeKept(g, i) ?? "You have it back.");
-            this.refresh();
-          },
-        },
-      ],
+    const kept = g.combat.kept.map((l, i): CounterRow => ({
+      name: named(l),
+      item: l.id,
+      note: "yours",
+      ...(g.inventory.room(l.id) < l.count ? { why: "No room" } : {}),
+      about: "Yours. She keeps it for you.",
+      run: () => this.told(takeKept(g, i), "You have it back."),
     }));
-    const rings: Row[] = SHOP_RINGS.map((r) => {
+    const rings = SHOP_RINGS.map((r): CounterRow => {
       const locked = ringLocked(g, r);
       return {
-        label: r.name,
-        detail: locked ?? `${r.shop?.price}g, defense ${r.defense ?? 0}`,
-        dim: !!locked || g.money < (r.shop?.price ?? 0),
-        buttons: [
-          {
-            text: "Buy",
-            run: () => {
-              this.message.setText(
-                buyRing(g, r.id) ?? `You take the ${r.name.toLowerCase()}.`,
-              );
-              this.refresh();
-            },
-          },
-        ],
+        name: r.name,
+        item: r.id,
+        coin: r.shop?.price ?? 0,
+        ...(locked ? { why: locked.replace(/\.$/, "") } : {}),
+        about: `${r.name}: defense ${r.defense ?? 0}.`,
+        run: () =>
+          this.told(buyRing(g, r.id), `You take the ${r.name.toLowerCase()}.`),
       };
     });
-    this.menu.setRows([...rows, ...kept, ...rings, ...found]);
+    const found = g.combat.counter.map((l, i): CounterRow => ({
+      name: named(l),
+      item: l.id,
+      coin: recoveryFee(l),
+      about: "Lost in the mine. Buy one back and the rest stay lost.",
+      run: () => this.told(buyBack(g, i), "She slides it across the counter."),
+    }));
+    return [...starters, ...kept, ...rings, ...found];
   }
 
-  private close(): void {
-    this.scene.stop();
-    this.scene.resume("farm");
+  private take(id: string, name: string): void {
+    const g = this.state;
+    const minded = g.combat.kept.length;
+    const problem = takeStarter(g, id);
+    const left = g.combat.kept[minded];
+    // It went to the second row unseen, with the hoe still in hand (note 148, player m9).
+    if (!problem) (this.scene.get("farm") as FarmScene).holdItem(id);
+    this.told(
+      problem,
+      `You hold the ${name.toLowerCase()} in your hand.${
+        left
+          ? ` Your backpack was full: Maren keeps your ${itemById(left.id)?.name ?? left.id} for you.`
+          : ""
+      }`,
+    );
   }
 }

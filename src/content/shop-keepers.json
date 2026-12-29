@@ -1,0 +1,341 @@
+{
+  "_note": "Who stands at each counter and how they greet (note 153). `villager` is a cast id; a counter without one has a stall picture. `label` and `item` (or `picture` with a square `crop` of x, y, size) stand in the portrait frame while the keeper is nameless or not yet met. A greeting is 80 letters at most, in the keeper's voice (note 145), one a day in turn.",
+  "counters": {
+    "store": {
+      "villager": "odette",
+      "label": "Store keeper",
+      "item": "parsnip-seed",
+      "greetings": [
+        "Buy six, water six, sell six. I do like an easy sum.",
+        "Prices are on the shelf. My pencil is... somewhere.",
+        "Count your coins, then count your days. Then buy."
+      ]
+    },
+    "fisher": {
+      "villager": "rushie",
+      "label": "Fisher",
+      "item": "plain-bait",
+      "greetings": [
+        "Dry boots again? Ha! Rods on the wall, bait in the smelly tub.",
+        "Plenty of gulls today, and not one of them pays.",
+        "A good rod won't make you a fisher. But it helps! Ha!"
+      ]
+    },
+    "pin": {
+      "villager": "thalwen",
+      "label": "Beach elf",
+      "item": "homeward-pin",
+      "greetings": [
+        "Do look around before I go. I leave today. Tomorrow, perhaps.",
+        "Good day. This pin finds your home. I have not needed mine yet.",
+        "You came over the dry part, on foot? How clever."
+      ]
+    },
+    "trader": {
+      "label": "Road trader",
+      "picture": "scenery-winter-market-trader",
+      "crop": [15, 15, 37],
+      "item": "geode",
+      "greetings": [
+        "Fresh off the road, all of it. Don't ask which road.",
+        "Here today, gone by night. The goods too, I hope.",
+        "Have a look. The cart is lighter every time you do."
+      ]
+    },
+    "rain": {
+      "label": "Rain peddler",
+      "picture": "stall-spring",
+      "crop": [125, 182, 37],
+      "item": "promise-token",
+      "greetings": [
+        "Wet day, good trade. One thing to sell, and it's no umbrella.",
+        "Come in under the awning. Mind the drip.",
+        "Nobody makes a promise in the sun. Not one they'd pay for."
+      ]
+    },
+    "hermit": {
+      "villager": "rosmarin",
+      "label": "Hermit",
+      "item": "elderfruit",
+      "greetings": [
+        "One fruit, one price. Badger says it's too much. He's an owl.",
+        "Goose feathers, a customer! It's this one. There's only the one.",
+        "You came about the fruit. Or was I going to ask you something?"
+      ]
+    },
+    "herb": {
+      "villager": "rundahl",
+      "label": "Herb seller",
+      "item": "fiddlehead-fern",
+      "greetings": [
+        "Picked on a slow walk, with two stops for tea.",
+        "Smell before you buy. It costs nothing, and it's the best part.",
+        "No hurry at all. The herbs took their time too."
+      ]
+    },
+    "furn-human": {
+      "villager": "odette",
+      "label": "Store keeper",
+      "item": "parsnip-seed",
+      "greetings": [
+        "Sit on it before you buy it. A sore back costs more.",
+        "Chairs here, tables there. Four legs each. I counted."
+      ]
+    },
+    "furn-elf": {
+      "villager": "aurelle",
+      "label": "Healer",
+      "item": "honey",
+      "greetings": [
+        "Show me how you sit. I see. The higher chair.",
+        "This wood dried for sixty years. It will not creak."
+      ]
+    },
+    "furn-dwarf": {
+      "villager": "dunmar",
+      "label": "Librarian",
+      "item": "wood",
+      "greetings": [
+        "Each piece has been sat on once, for testing. I kept a record.",
+        "The shelves hold forty books a board. I have counted twice."
+      ]
+    },
+    "furn-wizard": {
+      "villager": "rosmarin",
+      "label": "Hermit",
+      "item": "elderfruit",
+      "greetings": [
+        "That was a... it's in the stew somewhere. It's a chair now.",
+        "Don't count the stars on it. They won't come out right."
+      ]
+    },
+    "smithy": {
+      "villager": "bramwell",
+      "label": "Smith",
+      "item": "coal",
+      "greetings": [
+        "Ore. Coal. Good stuff. Pick.",
+        "Hm. Bad light in here. The ore's fine.",
+        "Coal's dusty. So am I."
+      ]
+    },
+    "smithy-upgrade": {
+      "villager": "bramwell",
+      "label": "Smith",
+      "item": "copper-bar",
+      "greetings": [
+        "Leave it with me. Two days.",
+        "Five bars, and the coin. Then it's better.",
+        "Hm. Seen worse. Hand it over."
+      ]
+    },
+    "smithy-geodes": {
+      "villager": "bramwell",
+      "label": "Smith",
+      "item": "geode",
+      "greetings": [
+        "Put it there. Mind your eyes.",
+        "Plain outside. Could be anything inside.",
+        "One knock. That's all it takes."
+      ]
+    },
+    "forge": {
+      "villager": "korvi",
+      "label": "Smith",
+      "item": "coal",
+      "greetings": [
+        "Ore by the door. Coal by the ore. Pick.",
+        "Second heat of the day. Be quick.",
+        "That coal is sound. I checked it."
+      ]
+    },
+    "forge-arms": {
+      "villager": "korvi",
+      "label": "Smith",
+      "item": "copper-switch",
+      "greetings": [
+        "Hold it. Lower. There.",
+        "Made right. Swing it outside.",
+        "An edge either holds or it doesn't. Mine do."
+      ]
+    },
+    "forge-rings": {
+      "villager": "korvi",
+      "label": "Smith",
+      "item": "hearthsilver-ore",
+      "greetings": [
+        "Two rings. One band. Stand back.",
+        "One heat to join them. Give them here."
+      ]
+    },
+    "trainer": {
+      "villager": "maren",
+      "label": "Trainer",
+      "item": "hazel-switch",
+      "greetings": [
+        "Three to choose from! Feet apart. Pick one!",
+        "Seven stairs down, seven back up. That's the rule!",
+        "The dummy has lost nought times. Take a stick!"
+      ]
+    },
+    "farm-supplies": {
+      "villager": "dilly",
+      "label": "Animal keeper",
+      "item": "hay",
+      "greetings": [
+        "The goats think you should... look first.",
+        "Hello. I had a whole sentence. It was about hay...",
+        "It's all here. The hay, and the, um. The rest."
+      ]
+    },
+    "farm-animals": {
+      "villager": "dilly",
+      "label": "Animal keeper",
+      "item": "egg",
+      "greetings": [
+        "Not you, Thursday. Out! Oh. Sorry, you were...",
+        "Hold them low. They like... that. Low.",
+        "The goats think they'll like you. Probably."
+      ]
+    },
+    "carpenter": {
+      "villager": "tilda",
+      "label": "Carpenter",
+      "item": "wood",
+      "greetings": [
+        "It's square. All of it. I checked twice.",
+        "Chairs hold one. Benches hold two. Measure your room.",
+        "Wood's dry. So is the sawdust. So am I."
+      ]
+    },
+    "carpenter-work": {
+      "villager": "tilda",
+      "label": "Carpenter",
+      "item": "wood",
+      "greetings": [
+        "Show me where. Then stand out of the way.",
+        "Three days for a house. Less if nobody helps.",
+        "Measure twice. Rufus measures once, and whistles."
+      ]
+    },
+    "carpenter-reno": {
+      "villager": "tilda",
+      "label": "Carpenter",
+      "item": "wood",
+      "greetings": [
+        "A wall out, a wall in. The roof minds neither.",
+        "I drew it. It stands up on paper.",
+        "Done before you're home. Don't ask how."
+      ]
+    },
+    "ring": {
+      "villager": "rosmarin",
+      "label": "Hermit",
+      "item": "cockleshell",
+      "greetings": [
+        "One ring. It goes in the ground, not on your... hand. Yes.",
+        "Shells for the sea, silver for the hearth. That was it.",
+        "Goose feathers, you brought them? Count the shells with me."
+      ]
+    },
+    "market-lantern": {
+      "label": "Lantern seller",
+      "picture": "scenery-winter-market-lanterns",
+      "crop": [15, 15, 37],
+      "item": "lantern-string",
+      "greetings": [
+        "Lamps, wreaths, things that glow. Take a long look.",
+        "Every one is lit. That is how you know it works.",
+        "A dark corner at home? I have just the thing."
+      ]
+    },
+    "market-curio": {
+      "label": "Curio seller",
+      "picture": "scenery-winter-market-curios",
+      "crop": [15, 15, 37],
+      "item": "market-fireplace",
+      "greetings": [
+        "Something new each evening. Tomorrow it is gone.",
+        "Odd things, fairly priced. Mostly odd.",
+        "A spring seed in winter? Keep it dry."
+      ]
+    },
+    "market-hats": {
+      "label": "Hat seller",
+      "picture": "scenery-winter-market-hats",
+      "crop": [15, 15, 37],
+      "item": "warm-rug",
+      "greetings": [
+        "One hat a night. I carry no spares.",
+        "Each one is from a road I have walked.",
+        "Try it on. The looking glass is cold but kind."
+      ]
+    },
+    "fair-hat-parade": {
+      "label": "Hat stall",
+      "picture": "scenery-winter-market-hats",
+      "crop": [15, 15, 37],
+      "item": "warm-rug",
+      "greetings": [
+        "A bare head on parade day? We can mend that.",
+        "Pick the one you can still see out of.",
+        "Brims wide, feathers up. Off you march."
+      ]
+    },
+    "fair-seedswap-fair": {
+      "label": "Seed table",
+      "picture": "scenery-spring-seed-stall",
+      "crop": [24, 64, 64],
+      "item": "mixed-seed",
+      "greetings": [
+        "A pinch of this, a pinch of that. Who knows what.",
+        "Every packet came from someone's shed.",
+        "Sow them and find out. That is the whole joy."
+      ]
+    },
+    "fair-harvest-showing": {
+      "label": "Prize table",
+      "picture": "scenery-fall-show-table",
+      "crop": [15, 20, 37],
+      "item": "pumpkin-seed",
+      "greetings": [
+        "Tokens on the table, prizes in the hand.",
+        "Show well, spend well. No pushing.",
+        "The crown has waited all year for a head."
+      ]
+    },
+    "fair-hollow-eve": {
+      "label": "Eve booth",
+      "picture": "scenery-fall-eve-booth",
+      "crop": [34, 82, 46],
+      "item": "gourd-lantern",
+      "greetings": [
+        "Something for the doorstep, to keep the dark polite.",
+        "Lamps for sale. Screams are free.",
+        "Carry it high. The hedge is taller than you."
+      ]
+    },
+    "fair-frostday": {
+      "label": "Frost stall",
+      "picture": "scenery-winter-prize-table",
+      "crop": [15, 20, 37],
+      "item": "snow-lamp",
+      "greetings": [
+        "Warm things for a cold day. Stamp your feet.",
+        "Snow on the awning, none on the goods.",
+        "Buy quick, my fingers are going blue."
+      ]
+    },
+    "fair-midwinter-feast": {
+      "label": "Feast stall",
+      "picture": "scenery-winter-prize-table",
+      "crop": [15, 20, 37],
+      "item": "winter-wreath",
+      "greetings": [
+        "The longest night wants a little green indoors.",
+        "Sit, eat, then take something home.",
+        "Small gifts for a long evening."
+      ]
+    }
+  }
+}

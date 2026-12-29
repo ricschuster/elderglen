@@ -23,6 +23,8 @@ export interface ForageDef {
   rare?: boolean;
   /** An edible mushroom: the dehydrator takes it, and the mushroom cave grows it. */
   mushroom?: boolean;
+  /** Hangs on bushes in its berry days only (note 152), so it never lies on the ground. */
+  bush?: boolean;
   /** Turned up by tilling farm soil, not found on forage spots. */
   soil?: boolean;
 }
@@ -89,7 +91,9 @@ export class ForageField {
   /** Clear yesterday's leftovers and scatter new goods for the season. */
   respawn(season: Season, spots: Spot[], random: () => number): void {
     this.found.clear();
-    const inSeason = FORAGE.filter((f) => f.seasons.includes(season));
+    const inSeason = FORAGE.filter(
+      (f) => f.seasons.includes(season) && !f.bush,
+    );
     const options = inSeason.filter((f) => !f.rare);
     const rares = inSeason.filter((f) => f.rare);
     if (options.length === 0) return;

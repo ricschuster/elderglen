@@ -210,11 +210,7 @@ describe("delta forage", () => {
   it("holds the right goods per table and season, with the rare shells", () => {
     const ids = (t: string, s: "spring" | "summer" | "fall" | "winter") =>
       area.tables[t]![s]!.map((w) => w.id);
-    expect(ids("marsh", "spring")).toEqual([
-      "dandelion",
-      "daffodil",
-      "salmonberry",
-    ]);
+    expect(ids("marsh", "spring")).toEqual(["dandelion", "daffodil"]);
     expect(ids("default", "summer")).toContain("pearly-shell");
     expect(ids("default", "winter")).toContain("spiral-shell");
     expect(ids("default", "spring")).not.toContain("pearly-shell");

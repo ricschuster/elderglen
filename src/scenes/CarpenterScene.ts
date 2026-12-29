@@ -1,5 +1,3 @@
-import Phaser from "phaser";
-import type { GameState } from "../core/save";
 import { homeViewOf } from "../core/cabinhome";
 import {
   CABIN_STYLES,
@@ -12,6 +10,7 @@ import {
   STYLE_NAMES,
   catalogueProblem,
   cataloguePrice,
+  catalogueItemOf,
   carpenterStock,
   type FurnitureStyle,
   furnitureProblem,
@@ -26,7 +25,6 @@ import {
 import {
   BUILDINGS,
   BUILDING_ORDER,
-  IRON_BAR,
   type Building,
   buildingProblem,
   siloProblem,
@@ -35,6 +33,7 @@ import {
   isBuilt,
   nextBuildingUpgrade,
   upgradeProblem,
+  IRON_BAR,
 } from "../core/animals";
 import {
   moveProblem,
@@ -42,143 +41,235 @@ import {
   removeProblem,
   type Placeable,
 } from "../core/placement";
-import { pondCostLine, pondOrderProblem } from "../core/pond";
-import { frame, Menu, type Row, hintLine } from "./panel";
-import { STATE_KEY } from "./state";
-import type { Intent } from "../core/protocol";
-import { closeWhenDone, dispatch, followGuest } from "./guestlive";
+import { POND_BUILD_DAYS, POND_COST, pondOrderProblem } from "../core/pond";
+import {
+  keeperShown,
+  rowWhy,
+  type CounterId,
+  type GoodsPrice,
+} from "../core/shopkeepers";
+import { iconKey } from "./art";
+import { ask } from "./ask";
+import { CounterScene, type CounterRow } from "./CounterScene";
+import { closeWhenDone } from "./guestlive";
 import { currentSession, playerNameOf } from "../net/session";
 import { demolishLine } from "../core/cabinmove";
 import { LOCAL_PLAYER } from "../core/players";
 
 /**
- * The carpenter's counter, drawn over the sawmill. Orders the next house
- * upgrade and sells today's furniture. While the work is under way the counter is closed: the carpenter
- * is out at the farm. The sawmill is paused behind it.
+ * The carpenter's counter at the sawmill, on the shared shop screen (note 153). It asks first:
+ * goods, building work on the farm, or renovations (note 85), and shows only that. It buys
+ * nothing. The sawmill is paused behind it.
  */
-export class CarpenterScene extends Phaser.Scene {
-  private state!: GameState;
-  private menu!: Menu;
-  private money!: Phaser.GameObjects.Text;
-  private message!: Phaser.GameObjects.Text;
+
+/** The goods of a price, as the screen shows them; the coin apart. A building's cost says "iron" for bars. */
+const goodsOf = (cost: object): GoodsPrice[] =>
+  Object.entries(cost).flatMap(([id, n]) =>
+    id !== "coin" && typeof n === "number" && n > 0
+      ? [{ id: id === "iron" ? IRON_BAR : id, n }]
+      : [],
+  );
+
+const OUT_LINE = "The carpenter is out at your farm, working.";
+
+export class CarpenterScene extends CounterScene {
   /** The building the player pressed Remove on once, waiting for the second press. */
   private removing: Building | undefined;
   /** The cabin the host pressed Demolish on once, waiting for the second press. */
   private demolishing: number | undefined;
-  /** Which tab shows: the house and furniture, or the renovations (note 85). */
-  private tab: "main" | "renovations" = "main";
 
   constructor() {
     super("carpenter");
   }
 
-  init(): void {
-    this.state = this.registry.get(STATE_KEY) as GameState;
-  }
-
   create(): void {
-    const { money, message } = frame(this, "Carpenter", () => this.close());
-    this.money = money;
-    this.message = message;
-    hintLine(this, "Arrows: move   Enter: order or buy   Esc: close");
-    this.menu = new Menu(this, {
-      x: 24,
-      y: 64,
-      w: 912,
-      title: "House and furniture",
-      buttonsOnly: true,
-    });
-    this.menu.setFocus(true);
-    const kb = this.input.keyboard;
-    kb?.on("keydown-UP", () => this.menu.move(-1));
-    kb?.on("keydown-DOWN", () => this.menu.move(1));
-    kb?.on("keydown-ENTER", () => this.menu.press(0));
-    kb?.on("keydown-ESC", () => this.close());
-    // The placement screen reports back here, then the counter shows the result.
-    this.events.on("placed", (text: string) => {
-      if (text) this.message.setText(text);
-      this.refresh();
-    });
-    // A guest's orders go to the host; the counter redraws when its answer arrives (note 108 group 5).
-    followGuest(
-      this,
-      () => this.refresh(),
-      (text) => this.message.setText(text),
-    );
     closeWhenDone(this);
-    this.refresh();
+    this.removing = undefined;
+    this.demolishing = undefined;
+    ask(
+      this,
+      keeperShown(this.state, "carpenter"),
+      homeViewOf(this.state).build
+        ? "I'm on your house. What else?"
+        : "What'll it be?",
+      [
+        { text: "Buy goods", run: () => this.goods() },
+        { text: "Building work", run: () => this.work() },
+        { text: "Renovations", run: () => this.renovations() },
+        { text: "Leave", run: () => this.close() },
+      ],
+    );
   }
 
-  /** Send an action through the dispatcher. `done` is the line when it worked; a guest's answer comes later. */
-  private act(intent: Intent, done: string): void {
-    const why = dispatch(this.state, intent);
-    if (why !== "sent") this.message.setText(why ?? done);
-    this.refresh();
+  private counter(
+    title: string,
+    keeper: CounterId,
+    rows: () => CounterRow[],
+  ): void {
+    this.openCounter({ title, keeper, rows });
+    // The placement screen reports back here, then the counter shows the result.
+    this.events.off("placed");
+    this.events.on("placed", (text: string) => this.say(text));
   }
 
-  private refresh(): void {
+  private goods(): void {
+    this.counter("Furniture and goods", "carpenter", () => this.goodsRows());
+  }
+
+  private work(): void {
+    this.counter("Building work", "carpenter-work", () => this.workRows());
+    if (homeViewOf(this.state).build) this.say(OUT_LINE);
+  }
+
+  private renovations(): void {
+    this.counter("Renovations", "carpenter-reno", () => this.renovationRows());
+  }
+
+  /** One row: a price in coin and goods, and why it cannot be done now. */
+  private row(
+    name: string,
+    run: () => void,
+    o: {
+      about: string;
+      item?: string;
+      icon?: string;
+      have?: number;
+      coin?: number;
+      goods?: readonly GoodsPrice[];
+      problem?: string | undefined;
+    },
+  ): CounterRow {
+    const { about, problem, icon, ...rest } = o;
+    return {
+      name,
+      run,
+      ...rest,
+      ...(rest.item ? {} : { icon: iconKey(icon ?? "wood") ?? "" }),
+      ...rowWhy(this.state, problem, about, o.coin, o.goods),
+    };
+  }
+
+  private goodsRows(): CounterRow[] {
     const g = this.state;
-    this.money.setText(`Money ${g.money}g`);
+    const h = homeViewOf(g);
+    const rows: CounterRow[] = [];
+    const have = (id: string) => g.inventory.count(id);
+    // Brimmer is the carpenter's own; the other peoples' catalogues are sold at their sellers (note 132).
+    if (
+      !h.build &&
+      h.tier >= 1 &&
+      catalogueProblem(g, "brimmer") !== "You already own that catalog."
+    )
+      rows.push(
+        this.row(
+          `${STYLE_NAMES.brimmer} Catalog`,
+          () => this.buyCat("brimmer"),
+          {
+            about: `Every ${STYLE_NAMES.brimmer} piece, free to copy once placed.`,
+            item: catalogueItemOf("brimmer"),
+            coin: cataloguePrice("brimmer"),
+            problem: catalogueProblem(g, "brimmer"),
+          },
+        ),
+      );
+    // While the house is being worked on the counter sells no goods.
+    const out = h.build ? "The carpenter is busy with your house." : undefined;
+    const sell = (
+      name: string,
+      id: string,
+      price: number,
+      about: string,
+      problem: string | undefined,
+      buy: () => void,
+    ) =>
+      rows.push(
+        this.row(name, out ? () => this.refuse(out) : buy, {
+          about,
+          item: id,
+          have: have(id),
+          coin: price,
+          problem: out ?? problem,
+        }),
+      );
+    // Stations, the Brimmer core set, then today's random pick.
+    for (const f of carpenterStock(g.day.clock.day))
+      sell(
+        f.name,
+        f.id,
+        f.price,
+        f.rug ? "A rug, for the floor of your house." : "For your house.",
+        furnitureProblem(g, f.id),
+        () => this.buyPiece(f.id),
+      );
+    for (const d of decorSoldBy("carpenter"))
+      sell(
+        d.name,
+        d.id,
+        d.price,
+        d.kind === "floor"
+          ? "Covers a room's floor."
+          : "Covers a room's walls.",
+        decorProblem(g, d.id),
+        () => this.buyCovering(d.id),
+      );
+    return rows;
+  }
+
+  private workRows(): CounterRow[] {
+    const g = this.state;
     const h = homeViewOf(g);
     const cost = nextUpgrade(h.tier);
-    const rows: Row[] = [];
-    // The tab switch is the first row. Renovations have a tab of their own.
-    rows.push({
-      label: this.tab === "main" ? "Renovations" : "House and furniture",
-      detail:
-        this.tab === "main"
-          ? "new rooms and open floor plans, from the upper floor"
-          : "back to the house, the farm buildings and furniture",
-      buttons: [
-        {
-          text: "Open",
-          run: () => {
-            this.tab = this.tab === "main" ? "renovations" : "main";
-            this.refresh();
-          },
-        },
-      ],
-    });
-    if (this.tab === "renovations") {
-      this.renovationRows(rows);
-      this.menu.setRows(rows);
-      return;
-    }
+    const rows: CounterRow[] = [];
     if (h.build) {
-      this.message.setText("The carpenter is out at your farm, working.");
+      const days = `Ready in ${h.build.daysLeft} day${h.build.daysLeft === 1 ? "" : "s"}`;
       rows.push({
-        label: "Work on your house is under way",
-        detail: `${h.build.daysLeft} days left`,
-        dim: true,
-        buttons: [],
+        name: "Work on your house",
+        icon: iconKey("wood") ?? "",
+        why: days,
+        about: OUT_LINE,
+        run: () => this.refuse(`${days}.`),
       });
     } else if (!cost) {
       rows.push({
-        label: "No more house upgrades yet",
-        dim: true,
-        buttons: [],
+        name: "No more house upgrades yet",
+        icon: iconKey("wood") ?? "",
+        why: "All done",
+        about: "Your house is as big as it gets.",
+        run: () => this.refuse("Your house is as big as it gets."),
       });
     } else {
-      rows.push({
-        label: HOUSE_UPGRADE_NAMES[h.tier] ?? "House upgrade",
-        detail:
-          cost.hardwood > 0
-            ? `${cost.coin}g and ${cost.hardwood} hardwood (have ${g.inventory.count(HARDWOOD)})`
-            : cost.wood > 0
-              ? `${cost.coin}g and ${cost.wood} wood (have ${g.inventory.count(WOOD)})`
-              : `${cost.coin}g`,
-        buttons: [{ text: "Order", run: () => this.order() }],
-      });
+      const goods = goodsOf({ [HARDWOOD]: cost.hardwood, [WOOD]: cost.wood });
+      rows.push(
+        this.row(
+          HOUSE_UPGRADE_NAMES[h.tier] ?? "House upgrade",
+          () => this.order(),
+          {
+            about: "The carpenter starts tomorrow and takes three days.",
+            icon: goods[0]?.id ?? "wood",
+            coin: cost.coin,
+            goods,
+            problem: h.upgradeProblem(),
+          },
+        ),
+      );
     }
     // A guest's cabin has an outside look of its own, changed here (note 110 rule 2).
     if (h.cabin)
-      for (const style of CABIN_STYLES)
-        rows.push({
-          label: `Cabin outside: ${CABIN_STYLE_NAMES[style]}`,
-          detail: h.cabin.style === style ? "how it looks now" : "free",
-          dim: h.cabin.style === style,
-          buttons: [{ text: "Choose", run: () => this.restyle(style) }],
-        });
+      for (const style of CABIN_STYLES) {
+        const worn = h.cabin.style === style;
+        rows.push(
+          this.row(
+            `Cabin outside: ${CABIN_STYLE_NAMES[style]}`,
+            () => this.restyle(style),
+            {
+              about: worn
+                ? "How your cabin looks now."
+                : "Free, changed at once.",
+              problem: worn ? "Yours now" : undefined,
+            },
+          ),
+        );
+      }
     // Any cabin is moved here by anyone, free; only the host demolishes one (note 110).
     for (const c of g.cabins?.cabins ?? []) {
       const who =
@@ -186,169 +277,148 @@ export class CarpenterScene extends Phaser.Scene {
           ? undefined
           : playerNameOf(currentSession(), c.ownerKey);
       const noun = who === undefined ? "empty cabin" : `${who}'s cabin`;
-      rows.push({
-        label: `Move the ${noun}`,
-        detail: "free, and everything in it comes along",
-        buttons: [{ text: "Move", run: () => this.placeCabin(c.id) }],
-      });
+      rows.push(
+        this.row(`Move the ${noun}`, () => this.placeCabin(c.id), {
+          about: "Free, and everything in it comes along.",
+        }),
+      );
       if (g.players.localId === LOCAL_PLAYER)
-        rows.push({
-          label: `Demolish the ${noun}`,
-          detail:
-            who === undefined
-              ? "free to take down"
-              : `${who} loses it, and their things except tools go to the lost and found`,
-          buttons: [
+        rows.push(
+          this.row(
+            `${this.demolishing === c.id ? "Sure? " : ""}Demolish the ${noun}`,
+            () => this.demolish(c.id, who),
             {
-              text: this.demolishing === c.id ? "Sure?" : "Demolish",
-              run: () => this.demolish(c.id, who),
+              about:
+                who === undefined
+                  ? "Free to take down."
+                  : `${who} loses it, and their things except tools go to the lost and found.`,
             },
-          ],
-        });
+          ),
+        );
     }
     // The coop and barn stand at the carpenter's. Young animals and hay are
     // the Forest farmstead keeper's (note 72).
-    const have = `have ${g.inventory.count("wood")} wood and ${g.inventory.count("stone")} stone`;
     if (g.animals.build) {
       const b = g.animals.build;
+      const days = `Ready in ${b.daysLeft} day${b.daysLeft === 1 ? "" : "s"}`;
       rows.push({
-        label: `${BUILDINGS[b.building].name} work under way`,
-        detail: `${b.daysLeft} days left`,
-        dim: true,
-        buttons: [],
+        name: `${BUILDINGS[b.building].name} work under way`,
+        icon: iconKey("wood") ?? "",
+        why: days,
+        about: "The carpenter is at work on it.",
+        run: () => this.refuse(`${days}.`),
       });
     }
     for (const id of [...BUILDING_ORDER, "stable" as const]) {
       const info = BUILDINGS[id];
       if (!isBuilt(g.animals, id)) {
         if (g.animals.build?.building === id) continue;
-        rows.push({
-          label: info.name,
-          detail:
-            id === "stable"
-              ? `${info.cost.coin}g, ${info.cost.hardwood} hardwood and ${info.cost.iron} iron bars (have ${g.inventory.count(HARDWOOD)} hardwood and ${g.inventory.count(IRON_BAR)} iron), comes with a horse`
-              : `${info.cost.coin}g, ${info.cost.wood} wood and ${info.cost.stone} stone (${have})`,
-          dim: buildingProblem(g, id) !== undefined,
-          buttons: [{ text: "Place", run: () => this.orderBuilding(id) }],
-        });
+        const goods = goodsOf(info.cost);
+        rows.push(
+          this.row(info.name, () => this.orderBuilding(id), {
+            about:
+              id === "stable"
+                ? "Comes with a horse. You choose where it stands."
+                : "You choose where it stands.",
+            icon: goods[0]?.id ?? "wood",
+            coin: info.cost.coin,
+            goods,
+            problem: buildingProblem(g, id),
+          }),
+        );
         continue;
       }
       const gone = removeProblem(g, id);
       const back = refundOf(g, id);
-      rows.push({
-        label: `Move the ${info.noun}`,
-        detail: "free, and everything in it comes along",
-        dim: moveProblem(g, id) !== undefined,
-        buttons: [{ text: "Move", run: () => this.place(id, "move") }],
-      });
-      rows.push({
-        label: `Take down the ${info.noun}`,
-        detail:
-          (gone ?? id === "stable")
-            ? `you get back ${back.coin}g, ${back.hardwood} hardwood and ${back.iron} iron bars, and the horse leaves`
-            : `you get back ${back.coin}g, ${back.wood} wood and ${back.stone} stone`,
-        dim: gone !== undefined,
-        buttons: [
+      rows.push(
+        this.row(`Move the ${info.noun}`, () => this.place(id, "move"), {
+          about: "Free, and everything in it comes along.",
+          problem: moveProblem(g, id),
+        }),
+      );
+      rows.push(
+        this.row(
+          `${this.removing === id ? "Sure? " : ""}Take down the ${info.noun}`,
+          () => this.remove(id),
           {
-            text: this.removing === id ? "Sure?" : "Remove",
-            run: () => this.remove(id),
+            about:
+              id === "stable"
+                ? `You get back ${back.coin}g, ${back.hardwood} hardwood and ${back.iron} iron bars, and the horse leaves.`
+                : `You get back ${back.coin}g, ${back.wood} wood and ${back.stone} stone.`,
+            problem: gone,
           },
-        ],
-      });
+        ),
+      );
       const up = nextBuildingUpgrade(g, id);
       if (up && g.animals.build?.building !== id)
-        rows.push({
-          label: up.name,
-          detail: `${up.coin}g, ${up.wood} wood and ${up.stone} stone (${have}), more room and more animals`,
-          dim: upgradeProblem(g, id) !== undefined,
-          buttons: [{ text: "Order", run: () => this.orderUpgrade(id) }],
-        });
+        rows.push(
+          this.row(up.name, () => this.orderUpgrade(id), {
+            about: "More room and more animals.",
+            coin: up.coin,
+            goods: goodsOf({ wood: up.wood, stone: up.stone }),
+            problem: upgradeProblem(g, id),
+          }),
+        );
     }
     // The repaired greenhouse can be moved too, never removed (note 31).
     if (moveProblem(g, "greenhouse") === undefined)
+      rows.push(
+        this.row(
+          "Move the greenhouse",
+          () => this.place("greenhouse", "move"),
+          {
+            about:
+              "Free, and its soil, crops, sprinklers and trees come along.",
+          },
+        ),
+      );
+    if (g.animals.siloDays > 0) {
+      const days = `Ready in ${g.animals.siloDays} day${g.animals.siloDays === 1 ? "" : "s"}`;
       rows.push({
-        label: "Move the greenhouse",
-        detail: "free, and its soil, crops, sprinklers and trees come along",
-        buttons: [
-          { text: "Move", run: () => this.place("greenhouse", "move") },
-        ],
+        name: "Silo work under way",
+        icon: iconKey("stone") ?? "",
+        why: days,
+        about: "The carpenter is at work on it.",
+        run: () => this.refuse(`${days}.`),
       });
-    if (g.animals.siloDays > 0)
-      rows.push({
-        label: "Silo work under way",
-        detail: `${g.animals.siloDays} days left`,
-        dim: true,
-        buttons: [],
-      });
-    else if (!g.animals.silo)
-      rows.push({
-        label: "Silo",
-        // The reason it cannot be ordered, else the price. A dim row's button is off.
-        detail:
-          siloProblem(g) ??
-          `${SILO_COST.coin}g, ${SILO_COST.stone} stone, ${SILO_COST.clay} clay, ${SILO_COST["copper-bar"]} copper bars`,
-        dim: siloProblem(g) !== undefined,
-        buttons: [{ text: "Order", run: () => this.orderSilo() }],
-      });
+    } else if (!g.animals.silo)
+      rows.push(
+        this.row("Silo", () => this.orderSilo(), {
+          about: "Keeps hay for the animals.",
+          icon: "stone",
+          coin: SILO_COST.coin,
+          goods: goodsOf(SILO_COST),
+          problem: siloProblem(g),
+        }),
+      );
     // The fish pond (note 93): any number, each placed on the farm.
-    rows.push({
-      label: "Fish pond",
-      detail: pondOrderProblem(g) ?? pondCostLine(),
-      dim: pondOrderProblem(g) !== undefined,
-      buttons: [{ text: "Place", run: () => this.placePond() }],
-    });
-    if (!h.build && h.tier >= 1) {
-      // Brimmer is the carpenter's own; the other peoples' catalogues are sold at their sellers (note 132).
-      if (catalogueProblem(g, "brimmer") !== "You already own that catalog.")
-        rows.push({
-          label: `${STYLE_NAMES.brimmer} Catalog`,
-          detail: `${cataloguePrice("brimmer")}g, every ${STYLE_NAMES.brimmer} piece, free to copy once placed`,
-          dim: catalogueProblem(g, "brimmer") !== undefined,
-          buttons: [{ text: "Buy", run: () => this.buyCat("brimmer") }],
-        });
-    }
-    if (!h.build) {
-      // Stations, the Brimmer core set, then today's random pick.
-      for (const f of carpenterStock(g.day.clock.day)) {
-        rows.push({
-          label: f.name,
-          detail: `${f.price}g${f.rug ? "  (rug)" : ""}`,
-          dim: furnitureProblem(g, f.id) !== undefined,
-          buttons: [{ text: "Buy", run: () => this.buy(f.id) }],
-        });
-      }
-    }
-    if (!h.build)
-      for (const d of decorSoldBy("carpenter"))
-        rows.push({
-          label: d.name,
-          detail: `${d.price}g  (${d.kind === "floor" ? "covers a room's floor" : "covers a room's walls"})`,
-          dim: decorProblem(g, d.id) !== undefined,
-          buttons: [{ text: "Buy", run: () => this.buyCovering(d.id) }],
-        });
-    this.menu.setRows(rows);
+    rows.push(
+      this.row("Fish pond", () => this.placePond(), {
+        about: `Dug in ${POND_BUILD_DAYS} days, where you choose.`,
+        icon: "stone",
+        coin: POND_COST.coin,
+        goods: goodsOf(POND_COST),
+        problem: pondOrderProblem(g),
+      }),
+    );
+    return rows;
   }
 
-  /** The renovations tab: the eight renovations, each ordered or taken back (note 85, "Renovations"). */
-  private renovationRows(rows: Row[]): void {
+  /** The eight renovations, each ordered or taken back (note 85, "Renovations"). */
+  private renovationRows(): CounterRow[] {
     const h = homeViewOf(this.state);
-    for (const r of RENOVATIONS) {
-      if (h.renos.includes(r.id)) {
-        rows.push({
-          label: `${r.name}, built`,
-          detail: `take it back for ${r.price}g, the area must be empty`,
-          dim: h.renoProblem(r.id, true) !== undefined,
-          buttons: [{ text: "Take back", run: () => this.refundReno(r.id) }],
-        });
-        continue;
-      }
-      rows.push({
-        label: r.name,
-        detail: h.renoProblem(r.id, false) ?? `${r.price}g, done at once`,
-        dim: h.renoProblem(r.id, false) !== undefined,
-        buttons: [{ text: "Order", run: () => this.orderReno(r.id) }],
-      });
-    }
+    return RENOVATIONS.map((r) =>
+      h.renos.includes(r.id)
+        ? this.row(`Take back: ${r.name}`, () => this.refundReno(r.id), {
+            about: `Built. Taken back for ${r.price}g, and the area must be empty.`,
+            problem: h.renoProblem(r.id, true),
+          })
+        : this.row(r.name, () => this.orderReno(r.id), {
+            about: "Done at once.",
+            coin: r.price,
+            problem: h.renoProblem(r.id, false),
+          }),
+    );
   }
 
   private restyle(style: CabinStyle): void {
@@ -379,8 +449,7 @@ export class CarpenterScene extends Phaser.Scene {
     if (mode === "move") {
       const problem = moveProblem(this.state, id);
       if (problem !== undefined) {
-        this.message.setText(problem);
-        return this.refresh();
+        return this.refuse(problem);
       }
     }
     this.scene.launch("placement", { building: id, mode });
@@ -403,8 +472,7 @@ export class CarpenterScene extends Phaser.Scene {
     if (this.demolishing !== id) {
       this.demolishing = id;
       this.removing = undefined;
-      this.message.setText(demolishLine(who));
-      return this.refresh();
+      return this.say(demolishLine(who));
     }
     this.demolishing = undefined;
     this.act(
@@ -419,8 +487,7 @@ export class CarpenterScene extends Phaser.Scene {
     this.removing = undefined;
     const problem = pondOrderProblem(this.state);
     if (problem !== undefined) {
-      this.message.setText(problem);
-      return this.refresh();
+      return this.refuse(problem);
     }
     this.scene.launch("placement", { building: "pond", mode: "order" });
     this.scene.pause();
@@ -429,8 +496,7 @@ export class CarpenterScene extends Phaser.Scene {
   private orderBuilding(id: Building): void {
     const problem = buildingProblem(this.state, id);
     if (problem !== undefined) {
-      this.message.setText(problem);
-      return this.refresh();
+      return this.refuse(problem);
     }
     this.place(id, "order");
   }
@@ -438,20 +504,16 @@ export class CarpenterScene extends Phaser.Scene {
   /** Two presses: the first asks, the second takes the building down and pays the refund. */
   private remove(id: Building): void {
     const problem = removeProblem(this.state, id);
-    if (problem !== undefined) this.message.setText(problem);
-    else if (this.removing !== id) {
+    if (problem !== undefined) return this.refuse(problem);
+    if (this.removing !== id) {
       this.removing = id;
-      this.message.setText(
-        `Press Remove again to take down your ${BUILDINGS[id].noun}.`,
-      );
-    } else {
-      this.removing = undefined;
-      return this.act(
-        { kind: "carp-remove", building: id },
-        `The ${BUILDINGS[id].noun} is down. The carpenter paid you back.`,
-      );
+      return this.say(`Click again to take down your ${BUILDINGS[id].noun}.`);
     }
-    this.refresh();
+    this.removing = undefined;
+    this.act(
+      { kind: "carp-remove", building: id },
+      `The ${BUILDINGS[id].noun} is down. The carpenter paid you back.`,
+    );
   }
 
   private orderUpgrade(id: Building): void {
@@ -482,7 +544,7 @@ export class CarpenterScene extends Phaser.Scene {
     );
   }
 
-  private buy(id: string): void {
+  private buyPiece(id: string): void {
     this.act(
       { kind: "carp-furniture", id },
       "Bought. Hold it in the house and press Use to place it.",
@@ -492,12 +554,9 @@ export class CarpenterScene extends Phaser.Scene {
   private order(): void {
     this.act(
       { kind: "carp-house" },
-      `Ordered. The carpenter starts tomorrow and takes three days.${homeViewOf(this.state).tier === 1 ? ` ${WAITING_ROOMS_LINE}` : ""}`,
+      homeViewOf(this.state).tier === 1
+        ? `Ordered. ${WAITING_ROOMS_LINE}`
+        : "Ordered. The carpenter starts tomorrow and takes three days.",
     );
-  }
-
-  private close(): void {
-    this.scene.stop();
-    this.scene.resume("farm");
   }
 }

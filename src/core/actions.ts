@@ -15,6 +15,7 @@ import {
   forageFloor,
   woodYield,
 } from "./professions";
+import { BERRY_XP, berryBushAt, berryCount } from "./berrybushes";
 import { cropQuality, forageQuality, withQuality } from "./quality";
 import { daysToRipe, endingSeason, growingNights } from "./seedfacts";
 import { FORAGE_XP, harvestXp, type Skill } from "./skills";
@@ -83,6 +84,8 @@ export type Outcome =
       ladder?: boolean;
       /** A library page was found (note 144): the scene shows it. */
       page?: string;
+      /** A bush was shaken: where it stands and how many berries came down (note 152). */
+      shaken?: { x: number; y: number; count: number };
     };
 
 const fail = (reason: string): Outcome => ({ ok: false, reason });
@@ -301,6 +304,27 @@ export function forage(
     g.inventory.add(seedId(pick.id));
   }
   return award(g, "foraging", FORAGE_XP, item);
+}
+
+/** Shake the berries off a full bush (note 152): straight into the pack, one kind and quality, no energy. */
+export function shakeBush(
+  g: GameState,
+  mapId: string,
+  x: number,
+  y: number,
+): Outcome {
+  if (g.day.over) return fail("exhausted");
+  const bush = berryBushAt(g, mapId, x, y);
+  if (!bush) return fail("nothing here");
+  const item = withQuality(bush.berry, forageFloor(g.skills, "normal"));
+  const count = berryCount(g.skills.level("foraging"));
+  if (g.inventory.room(item) < count) return fail("backpack full");
+  g.berries.empty(mapId, bush.x, bush.y);
+  g.inventory.add(item, count);
+  noteGathered(g, item, count);
+  const given = award(g, "foraging", BERRY_XP * count, item);
+  const shaken = { x: bush.x, y: bush.y, count };
+  return given.ok ? { ...given, shaken } : given;
 }
 
 /** Chance a forage pickup also turns up a flower seed packet (note 91, placeholder). */

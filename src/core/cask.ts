@@ -73,7 +73,9 @@ const CASK_ITEM_DAYS: Record<string, { silver: number; gold: number }> = {
 };
 
 /** The days a good needs in the cask, by item first, then by category. */
-function caskDays(item: string): { silver: number; gold: number } | undefined {
+export function caskDays(
+  item: string,
+): { silver: number; gold: number } | undefined {
   return CASK_ITEM_DAYS[item] ?? CASK_DAYS[categoryOf(item) as ArtisanCategory];
 }
 

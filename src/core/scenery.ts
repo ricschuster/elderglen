@@ -142,10 +142,22 @@ const PIECES = {
     footprint: [2, 1],
     shadow: 28,
   },
+  "bush-a-berries": {
+    size: [32, 28],
+    footprint: [2, 1],
+    shadow: 28,
+    seasons: ["spring", "fall"],
+  },
   "bush-b": {
     size: [32, 26],
     footprint: [2, 1],
     shadow: 28,
+  },
+  "bush-b-berries": {
+    size: [32, 26],
+    footprint: [2, 1],
+    shadow: 28,
+    seasons: ["spring", "fall"],
   },
   "bush-c": {
     size: [32, 28],
@@ -157,10 +169,22 @@ const PIECES = {
     footprint: [1, 1],
     shadow: 17,
   },
+  "bush-small-a-berries": {
+    size: [20, 18],
+    footprint: [1, 1],
+    shadow: 17,
+    seasons: ["spring", "fall"],
+  },
   "bush-small-b": {
     size: [16, 16],
     footprint: [1, 1],
     shadow: 13,
+  },
+  "bush-small-b-berries": {
+    size: [16, 16],
+    footprint: [1, 1],
+    shadow: 13,
+    seasons: ["spring", "fall"],
   },
   bramble: {
     size: [32, 24],

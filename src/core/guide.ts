@@ -26,6 +26,7 @@ import {
 } from "./crafting";
 import { ALL_CROPS, type CropDef } from "./crops";
 import { FISH, type FishDef } from "./fishing";
+import { berryDaysOf } from "./berrybushes";
 import { FORAGE } from "./forage";
 import { shippedOf } from "./achievements";
 import { seedFacts } from "./seedfacts";
@@ -218,8 +219,12 @@ function forageEntries(g: GameState): GuideEntry[] {
   const out: GuideEntry[] = [];
   for (const f of FORAGE) {
     if (!g.guide.has(f.id)) continue;
+    const berries = berryDaysOf(f.id);
     const lines = [
-      `Found in: ${seasons(f.seasons)}`,
+      ...(f.bush ? [] : [`Found in: ${seasons(f.seasons)}`]),
+      ...(berries
+        ? [`On bushes: ${berries.season} ${berries.from} to ${berries.to}`]
+        : []),
       `Sells for ${f.sellPrice} g`,
     ];
     if (f.energy) lines.push(`Eating it gives ${f.energy} energy`);

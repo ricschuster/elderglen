@@ -371,6 +371,8 @@ export class GameRoomWorld implements RoomWorld {
       this.syncWorlds([typeof intent.map === "string" ? intent.map : "farm"]);
     // A lit or unlit fire goes out at once, for guest copies that were out of step (note 129).
     if (intent.kind === "fire-set") this.syncWorlds(["farm"]);
+    // So does a shaken bush (note 152).
+    if (intent.kind === "bush-shake") this.syncWorlds(["farm"]);
     // A tool's result is not run again on the guests' copies, so the record goes out before the `applied`. The
     // other intents are run again there, so their record follows on the next tick, after it.
     if (MAPPED_KINDS.has(intent.kind)) this.syncPlayers();
@@ -545,9 +547,10 @@ export class GameRoomWorld implements RoomWorld {
     return reachProblem(this.g, at, v, x, y, REACH_TILES);
   }
 
-  /** A fire is lit or put out only by someone on the map it stands on, within reach of it (note 129). */
+  /** A fire (note 129) or a berry bush (note 152) is worked only by someone on its map, within reach of it. */
   private fireGate(by: PlayerId, intent: Intent): string | undefined {
-    if (intent.kind !== "fire-set") return undefined;
+    if (intent.kind !== "fire-set" && intent.kind !== "bush-shake")
+      return undefined;
     const { x, y, map } = intent;
     if (
       typeof x !== "number" ||

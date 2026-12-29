@@ -57,6 +57,7 @@
   },
   {
     "id": "salmonberry",
+    "bush": true,
     "name": "Salmonberry",
     "seasons": ["spring"],
     "sellPrice": 5,

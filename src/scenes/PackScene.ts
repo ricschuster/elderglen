@@ -26,7 +26,7 @@ import { hallLine, hallWants, spareGoods } from "../core/hallwants";
 import { toolOfId } from "../core/toolitems";
 import type { GameState } from "../core/save";
 import { fitIcon } from "./icon-fit";
-import { iconKey, toolTierKey } from "./art";
+import { gradedIconKey } from "./art";
 import { footWords, frame, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
 import { WornPanel } from "./pack-worn";
@@ -331,7 +331,10 @@ export class PackScene extends Phaser.Scene {
     if (this.dragging === undefined) {
       if (!isDrag(p.worldX - this.press.x, p.worldY - this.press.y)) return;
       this.dragging = this.press.slot;
-      const key = iconKey(this.state.inventory.slot(this.dragging)!.id);
+      const key = gradedIconKey(
+        this.state.inventory.slot(this.dragging)!.id,
+        this.state.toolTiers,
+      );
       if (key) fitIcon(this.dragIcon, key, 54);
       this.dragIcon.setVisible(key !== undefined);
     }
@@ -507,12 +510,9 @@ export class PackScene extends Phaser.Scene {
       const picked = i === this.selected;
       const here = i === this.cursor && this.wornKey === undefined;
       c.slot.set(picked ? "selected" : here ? "hover" : "empty");
-      const toolId = stack ? toolOfId(splitQuality(stack.id).base) : undefined;
-      const tier = toolId
-        ? ((this.state.toolTiers as Record<string, number>)[toolId] ?? 0)
-        : 0;
-      const plain = stack ? iconKey(stack.id) : undefined;
-      const key = plain && toolId ? toolTierKey(plain, tier) : plain;
+      const key = stack
+        ? gradedIconKey(stack.id, this.state.toolTiers)
+        : undefined;
       c.icon.setVisible(key !== undefined);
       if (key) {
         fitIcon(c.icon, key, 54);

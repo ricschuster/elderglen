@@ -88,6 +88,22 @@ async function pickRow(scene, text, tries = 25) {
   );
 }
 
+/** The smithy asks first (note 153): 1 is the shop, 2 the tool upgrades, 3 the geodes. */
+async function smithy(answer) {
+  await overlay("smithy");
+  await sleepMs(300);
+  await p.keyboard.press(`Digit${answer}`);
+  await sleepMs(300);
+}
+
+/** The forge and the keeper ask first (note 153): pick an answer by its number. */
+async function asked(name, answer) {
+  await overlay(name);
+  await sleepMs(300);
+  await p.keyboard.press(`Digit${answer}`);
+  await sleepMs(300);
+}
+
 /** Buy a young animal by species: the keeper shows it first, then Buy it pays (note 140). */
 async function buyYoung(species, text) {
   await farm((g, f, s, a) => g.scene.getScene("keeper").buyAnimal(a), species);
@@ -146,7 +162,7 @@ await step("collections", async () => {
 });
 
 await step("smithy-geodes", async () => {
-  await overlay("smithy");
+  await smithy(3);
   const before = await farm((g, f, s) => s.inventory.count("geode"));
   const m = await pickRow("smithy", /splits open|Not enough|full/);
   log("smithy crack:", m);
@@ -160,7 +176,7 @@ await step("smithy-upgrade", async () => {
   await farm((g, f, s) => {
     s.inventory.add("copper-bar", 5);
   });
-  await overlay("smithy");
+  await smithy(2);
   const m = await pickRow("smithy", /in two days/);
   log("smithy upgrade:", m);
   const order = await farm((g, f, s) => s.toolOrder ?? null);
@@ -179,7 +195,7 @@ await step("smithy-ore", async () => {
     for (const id of ["geode", "frozen-geode", "magma-geode", "omni-geode"])
       s.inventory.remove(id, s.inventory.count(id));
   });
-  await overlay("smithy");
+  await smithy(1);
   const before = await farm((g, f, s) => ({
     money: s.money,
     ore: ["copper-ore", "iron-ore", "gold-ore", "coal"].reduce(
@@ -203,7 +219,8 @@ await step("smithy-ore", async () => {
 });
 
 await step("smith-weapons", async () => {
-  await overlay("smith");
+  // The copper is not handed over yet, so arms are the third answer.
+  await asked("smith", 3);
   const before = await farm((g, f, s) => s.money);
   const m = await pickRow("smith", /hands you a/);
   log("smith weapon:", m);
@@ -219,7 +236,7 @@ await step("smith-weapons", async () => {
 });
 
 await step("carpenter", async () => {
-  await overlay("carpenter");
+  await asked("carpenter", 1);
   await sleepMs(200);
   for (let i = 0; i < 4; i++) {
     await p.keyboard.press("ArrowDown");
@@ -296,10 +313,10 @@ await step("catalogue-buy", async () => {
     s.houseTier = 1;
     s.money = Math.max(s.money, 300000);
   });
-  await overlay("carpenter");
+  await asked("carpenter", 1);
   // The carpenter's rows (ponds, silo, buildings) come first and some open the placement
   // screen, so press this row's Buy by name rather than walking the list.
-  await farm((g) => g.scene.getScene("carpenter").buyCat());
+  await farm((g) => g.scene.getScene("carpenter").buyCat("brimmer"));
   await sleepMs(200);
   const owned = await farm(
     (g, f, s) => s.catalogue && s.inventory.count("furniture-catalogue"),
@@ -413,7 +430,7 @@ await step("coop", async () => {
     s.money = 20000;
     s.houseBuild = undefined;
   });
-  await overlay("carpenter");
+  await asked("carpenter", 2);
   await orderBuilding("coop");
   await close();
   // Three sleeps stand in for the three build days.
@@ -423,9 +440,10 @@ await step("coop", async () => {
     // The deluxe interior (22 wide) loads and can be walked in.
     s.animals.tier = 3;
   });
-  await overlay("keeper");
+  await asked("keeper", 2);
   await buyYoung("chicken", /is in the coop/);
-  // By name: walking the list would stop at the animal rows and buy more of them.
+  await close();
+  await asked("keeper", 1);
   await farm((g) => g.scene.getScene("keeper").buyHay());
   await close();
   await farm((g, f, s) => {
@@ -455,7 +473,7 @@ await step("barn", async () => {
     s.houseBuild = undefined;
     s.animals.build = undefined;
   });
-  await overlay("carpenter");
+  await asked("carpenter", 2);
   await orderBuilding("barn");
   await close();
   await farm((g, f, s) => {
@@ -466,7 +484,7 @@ await step("barn", async () => {
     s.money = 30000;
     s.animals.hay = 60;
   });
-  await overlay("keeper");
+  await asked("keeper", 2);
   await buyYoung("cow", /is in the barn/);
   await close();
   await goMap("barn", "door");

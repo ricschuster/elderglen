@@ -78,7 +78,7 @@ function candidates(
       ? CROPS.filter((c) => c.seasons.includes(season)).map((c) => c.id)
       : s.from === "forage"
         ? FORAGE.filter(
-            (f) => f.seasons.includes(season) && !f.rare && !f.soil,
+            (f) => f.seasons.includes(season) && !f.rare && !f.soil && !f.bush,
           ).map((f) => f.id)
         : (s.ids ?? []);
   return ids.map((item) => ({ item, min: s.min, max: s.max }));

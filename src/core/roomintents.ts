@@ -240,6 +240,20 @@ function applyOn(
       const id = resolveMapId(map, g.farmType);
       return outcome(setFire(g, id, x, y, lit));
     }
+    case "bush-shake": {
+      // The Action press on a full berry bush (note 152), for whoever is there first. The village has bushes but
+      // no world of its own, so this is not a mapped kind: the gate checks the sender's map and reach.
+      const { x, y, map } = intent;
+      if (
+        !isTile(x) ||
+        !isTile(y) ||
+        typeof map !== "string" ||
+        map.length > 80
+      )
+        return "bad bush-shake";
+      const id = resolveMapId(map, g.farmType);
+      return asPlayer(g, by, () => outcome(actions.shakeBush(g, id, x, y)));
+    }
     case "animal-stroke": {
       // Petting an animal where it stands (note 140 A4d): the same once-a-day pet as the bench. The
       // intent names the map the sender is on; an animal that is out is stroked on the farm, one at

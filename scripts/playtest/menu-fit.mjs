@@ -18,7 +18,11 @@ const TABS =
 const SCREENS = [
   ["achievements"],
   ["bin"],
+  // A fourth value is the answer to give first, for a shop that asks (note 153).
   ["carpenter"],
+  ["carpenter", undefined, undefined, "1"],
+  ["carpenter", undefined, undefined, "2"],
+  ["carpenter", undefined, undefined, "3"],
   ["cart", { from: "farm" }],
   ["catalogue"],
   ["collections"],
@@ -47,6 +51,8 @@ const SCREENS = [
   ["hats"],
   ["journal"],
   ["keeper"],
+  ["keeper", undefined, undefined, "1"],
+  ["keeper", undefined, undefined, "2"],
   ["ledger"],
   ["lift"],
   ["lore"],
@@ -60,7 +66,12 @@ const SCREENS = [
   ["requests", { list: true }],
   ["shop"],
   ["smith"],
+  ["smith", undefined, undefined, "2"],
+  ["smith", undefined, undefined, "3"],
   ["smithy"],
+  ["smithy", undefined, undefined, "1"],
+  ["smithy", undefined, undefined, "2"],
+  ["smithy", undefined, undefined, "3"],
   ["tailor", { mode: "sew" }],
   ["tailor", { mode: "dye" }],
   ["trainer"],
@@ -70,16 +81,13 @@ const SCREENS = [
   ["cave-choice"],
   // A third value is the state that the screen needs.
   ["cake", undefined, { stage: "cake-day-eve", days: 1 }],
-  [
-    "festival",
-    { mode: "panel", panel: "counter" },
-    { stage: "hat-parade-eve", days: 1 },
-  ],
+  ["fair", undefined, { stage: "hat-parade-eve", days: 1 }],
   [
     "festival",
     { mode: "panel", panel: "showing" },
     { stage: "harvest-showing-eve", days: 1 },
   ],
+  ["fair", undefined, { stage: "harvest-showing-eve", days: 1 }],
   ["festival", { mode: "leave" }, { stage: "harvest-showing-eve", days: 1 }],
   ["market", { stall: "lantern" }, { stage: "night-market-evening-1" }],
   ["pond", { x: 50, y: 18 }, { stage: "farm-pond-quest" }],
@@ -269,8 +277,10 @@ for (const [size, width, height, touch] of SIZES) {
     await sleepMs(60);
   }
   let stage = "late-game-100";
-  for (const [key, data, need] of SCREENS) {
-    const name = data ? `${key} ${Object.values(data).join(" ")}` : key;
+  for (const [key, data, need, answer] of SCREENS) {
+    const name =
+      (data ? `${key} ${Object.values(data).join(" ")}` : key) +
+      (answer ? ` answer ${answer}` : "");
     if (!wanted(name)) continue;
     const known = await p.evaluate(
       (k) => !!window.__game.scene.getScene(k),
@@ -293,6 +303,10 @@ for (const [size, width, height, touch] of SIZES) {
     }
     await farmOpen(key, data);
     await sleepMs(350);
+    if (answer) {
+      await p.keyboard.press(answer);
+      await sleepMs(350);
+    }
     const on = await p.evaluate((k) => window.__game.scene.isActive(k), key);
     if (on) await check(name, key);
     else faults.push(`${size} ${name}: did not stay open`);

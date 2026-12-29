@@ -1,17 +1,12 @@
 import Phaser from "phaser";
 import { dateOf } from "../core/calendar";
 import {
-  buyAtCounter,
-  counterName,
-  counterProblem,
-  type CounterEntry,
   enterFestival,
   festivalMapFor,
   type Festival,
   enterProblem,
   festivalDayToday,
   leaveFestival,
-  counterOf,
 } from "../core/festivals";
 import { itemById } from "../core/items";
 import type { GameState } from "../core/save";
@@ -24,7 +19,6 @@ import {
   judgeProblem,
   judgedThisYear,
   scoreTable,
-  showTokens,
 } from "../core/showing";
 import { clockText } from "../core/clock";
 import { footWords, frame, fullPanel, Menu } from "./panel";
@@ -78,6 +72,9 @@ export class FestivalScene extends Phaser.Scene {
     const f = festivalDayToday(this.state.day.clock.day);
     if (!f || (this.mode === "ask" && enterProblem(this.state)))
       return this.close(false);
+    // A counter has the shop screen of its own (note 153).
+    if (this.mode === "panel" && this.only === "counter")
+      return void this.scene.start("fair");
     const { message } = frame(this, f.name, () =>
       this.close(this.inside && this.mode === "ask"),
     );
@@ -190,7 +187,7 @@ export class FestivalScene extends Phaser.Scene {
     if (f.activity === "sights")
       tabs.push({ text: "Look around", show: () => this.sightsPanel(f) });
     if (f.counter.length > 0 && want("counter"))
-      tabs.push({ text: "Counter", show: () => this.counterPanel(f) });
+      tabs.push({ text: "Counter", show: () => this.openCounter() });
     tabs.forEach((t, i) =>
       this.button(
         140 + i * 190,
@@ -236,69 +233,11 @@ export class FestivalScene extends Phaser.Scene {
     show();
   }
 
-  private counterPanel(f: Festival): void {
-    const unit = (e: CounterEntry) => (e.tokens ? " tokens" : "g");
-    const menu = new Menu(this, {
-      x: 48,
-      y: 196,
-      w: 640,
-      title: "Counter",
-      visible: 4,
-      buttonsOnly: true,
-    });
-    this.menu = menu;
-    menu.setFocus(true);
-    const rows = () =>
-      counterOf(f, dateOf(this.state.day.clock.day).year).map((e) => ({
-        label: counterName(e),
-        detail: `${e.price}${unit(e)}`,
-        dim: counterProblem(this.state, f, e) !== undefined,
-        buttons: [
-          {
-            text: "Buy",
-            run: () => {
-              const net = currentSession();
-              if (net) {
-                const entry = counterOf(
-                  f,
-                  dateOf(this.state.day.clock.day).year,
-                ).indexOf(e);
-                return festivalAsk(
-                  net,
-                  { kind: "festival-buy", entry },
-                  (why) => {
-                    this.message.setText(
-                      why ?? `You buy the ${counterName(e)}.`,
-                    );
-                    this.time.delayedCall(200, () => {
-                      menu.setRows(rows());
-                      this.tokensText?.setText(this.tokensLine());
-                    });
-                  },
-                );
-              }
-              const why = counterProblem(this.state, f, e);
-              if (why === undefined && buyAtCounter(this.state, f, e))
-                this.message.setText(`You buy the ${counterName(e)}.`);
-              else this.message.setText(why ?? "");
-              menu.setRows(rows());
-              this.tokensText?.setText(this.tokensLine());
-            },
-          },
-        ],
-      }));
-    menu.setRows(rows());
-    if (f.activity === "showing") {
-      this.tokensText = this.add.text(704, 200, this.tokensLine(), {
-        ...TEXT.body,
-        color: INK.gold,
-      });
-      this.panel.push(this.tokensText);
-    }
+  /** The counter's screen, over this one, which waits. */
+  private openCounter(): void {
+    this.scene.launch("fair", { back: true });
+    this.scene.pause();
   }
-
-  private tokensText?: Phaser.GameObjects.Text;
-  private tokensLine = () => `Show tokens: ${showTokens(this.state)}`;
 
   private showingPanel(): void {
     const net = currentSession();

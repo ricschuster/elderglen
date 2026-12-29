@@ -58,6 +58,15 @@
     "fallback": "stone"
   },
   "extraSpecies": ["pin-urchin", "sea-fan"],
+  "waters": {
+    "hearthwell-carp": "amber",
+    "grandmother-hush": "dusk",
+    "valley-king": "olive",
+    "moonlit-mother": "moonlight",
+    "great-hearthfin": "ember",
+    "marshlight": "marsh",
+    "deepglow": "glow"
+  },
   "species": {
     "ferrywhisker": {
       "goods": [

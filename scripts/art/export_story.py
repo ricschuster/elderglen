@@ -23,7 +23,7 @@ SRC = os.path.join(glimpse.SRC, "objects")
 STATES = ("broken", "mended", "whole")
 
 
-def sheet(name, pics, pal_of):
+def sheet(name, pics, pal_of, family="story", extra=None):
     """Pictures of any sizes, each at the top left of a common cell, with its own size."""
     cell = (max(a.shape[1] for _, a in pics), max(a.shape[0] for _, a in pics))
     cols = min(glimpse.COLUMNS, len(pics))
@@ -36,7 +36,7 @@ def sheet(name, pics, pal_of):
         out[y:y + h, x:x + w] = px.to_rgba(a, pal_of(key))
         sizes[key] = [w, h]
     glimpse.SEASON = "spring"  # keys below are whole already: write them as they are
-    glimpse.write("story", name, out, cell, [k for k, _ in pics], sizes=sizes)
+    glimpse.write(family, name, out, cell, [k for k, _ in pics], sizes=sizes, extra=extra)
 
 
 def main():

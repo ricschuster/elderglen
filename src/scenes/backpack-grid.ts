@@ -1,8 +1,7 @@
 import type Phaser from "phaser";
 import { QUALITY_TINT, splitQuality } from "../core/quality";
 import type { GameState } from "../core/save";
-import { toolOfId } from "../core/toolitems";
-import { iconKey, toolTierKey } from "./art";
+import { gradedIconKey } from "./art";
 import { CanBar } from "./can-bar";
 import { canFraction } from "../core/canwater";
 import { hallMark } from "./hall-mark";
@@ -102,10 +101,9 @@ export class BackpackGrid {
       c.box.set(selected === i ? "selected" : "empty");
       const look = stack ? this.opts.look(stack.id) : {};
       const { base, quality } = splitQuality(stack?.id ?? "");
-      const tool = stack ? toolOfId(base) : undefined;
-      const tiers = this.state.toolTiers as Record<string, number>;
-      const plain = stack ? iconKey(stack.id) : undefined;
-      const key = plain && tool ? toolTierKey(plain, tiers[tool] ?? 0) : plain;
+      const key = stack
+        ? gradedIconKey(stack.id, this.state.toolTiers)
+        : undefined;
       const alpha = look.dim ? 0.3 : 1;
       c.icon.setVisible(key !== undefined);
       if (key)

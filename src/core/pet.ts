@@ -136,7 +136,9 @@ export function pickGift(
     }
   }
   if (chosen.item !== "@season-forage") return chosen.item;
-  const pool = FORAGE.filter((f) => f.seasons.includes(season as never));
+  const pool = FORAGE.filter(
+    (f) => f.seasons.includes(season as never) && !f.bush,
+  );
   if (pool.length === 0) return undefined;
   return pool[Math.min(pool.length - 1, Math.floor(random() * pool.length))]!
     .id;

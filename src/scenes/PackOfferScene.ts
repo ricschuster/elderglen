@@ -1,13 +1,15 @@
 import Phaser from "phaser";
+import { audio } from "../audio/engine";
 import type { GameState } from "../core/save";
+import { keeperShown, shortWords } from "../core/shopkeepers";
 import { nextBackpack, upgradeBackpack } from "../core/upgrades";
-import { footWords, fullPanel } from "./panel";
+import { ask } from "./ask";
 import { STATE_KEY } from "./state";
-import { button, TEXT, INK } from "./ui-kit";
 
 /**
- * The offer at the store's pack display (note 146 G10): the next backpack size, its price,
- * Buy and Close. The farm is paused behind it.
+ * The offer at the store's pack display (note 146 G10): the next backpack size and its
+ * price. One offer, so it is the question box with the store keeper (note 153), not the
+ * shop screen. The farm is paused behind it.
  */
 export class PackOfferScene extends Phaser.Scene {
   constructor() {
@@ -18,31 +20,29 @@ export class PackOfferScene extends Phaser.Scene {
     const g = this.registry.get(STATE_KEY) as GameState;
     const pack = nextBackpack(g.inventory);
     if (!pack) return this.close();
-    fullPanel(this);
-    const line = (y: number, text: string, color: string = INK.ink) =>
-      this.add
-        .text(480, y, text, { ...TEXT.body, color, align: "center" })
-        .setOrigin(0.5);
-    this.add
-      .text(480, 130, "A bigger backpack", { ...TEXT.title, color: INK.gold })
-      .setOrigin(0.5);
-    line(200, `It holds ${pack.size} things. Yours holds ${g.inventory.size}.`);
-    line(240, `${pack.cost}g (you have ${g.money}g)`);
-    const note = line(320, "", INK.inkSoft);
-    let bought = false;
-    const buy = () => {
-      if (bought) return;
-      if (upgradeBackpack(g.inventory, g)) {
-        bought = true;
-        note.setText(`Your backpack now holds ${pack.size} things.`);
-        this.time.delayedCall(900, () => this.close());
-      } else note.setText("Not enough money.");
-    };
-    button(this, 230, 380, 220, 60, "Buy", buy);
-    button(this, 510, 380, 220, 60, "Close", () => this.close());
-    line(484, footWords("Enter: buy   Esc: close"), INK.inkSoft);
-    this.input.keyboard?.on("keydown-ENTER", buy);
-    this.input.keyboard?.on("keydown-ESC", () => this.close());
+    const short = shortWords(g, pack.cost);
+    const who = keeperShown(g, "store");
+    const leave = { text: "Close", run: () => this.close() };
+    const offer = `${pack.size} things instead of ${g.inventory.size}. You have ${g.money}g.`;
+    ask(this, who, offer, [
+      {
+        text: `A bigger backpack: ${pack.cost}g${short ? ` (${short})` : ""}`,
+        faded: !!short,
+        run: () => {
+          const bought = upgradeBackpack(g.inventory, g);
+          audio.sfx(bought ? "money.buy" : "ui.error");
+          ask(
+            this,
+            who,
+            bought
+              ? `Your backpack now holds ${pack.size} things.`
+              : "Not enough money.",
+            [leave],
+          );
+        },
+      },
+      leave,
+    ]);
   }
 
   private close(): void {

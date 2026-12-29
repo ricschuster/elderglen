@@ -603,6 +603,7 @@ details (38).
   - Package 32b: the straight edges came from the tile shaped dilation. Fields now stay 2 px off any
     non drawn cell (objects included) and the noise is pulled down softly by a 16 px box blur of those
     cells, so the edge near walls and water is a noise contour with its rim. Review: `snow-drifts.png`.
+  - Since 2026-12-29 (note 147 R7) the blue rim is gone: a pale broken shade at the foot instead, and rounder sides. Numbers: `DRIFTS`.
 - Package 33, winter shadows (2026-12-04): ruling 3 of the snow redo.
   - Colour: opaque lilac grey rgb 158 158 194 (`WINTER_SHADOW`, `src/core/shadow.ts`), a 2 px checker band
     at the rim. Spring to fall keep the old near black shadows; only winter takes the new path.

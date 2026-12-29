@@ -130,6 +130,10 @@ Source: `src/core/forage.ts`, `src/content/forage.json`.
   50g. Summer goods: wild grape 80g, spice berry 80g, sweet pea 50g. Later additions: spring onion 8g, salmonberry 5g (spring) and
   fiddlehead fern 90g (summer). The prices
   are ours and unchecked.
+- Berry bushes (note 152, `src/content/berry-bushes.json`): salmonberries hang on bushes only, spring 15 to 18, and
+  bramble berries on bushes fall 8 to 11 besides the ground (Stardew days). An empty bush fills on a 20 percent chance a
+  morning, one berry a shake and one more per 4 foraging levels, 1 foraging XP a berry. The chance and the berry steps
+  are placeholders.
 - Fall goods (decided 2026-10-31, from the saved Stardew Fall page where our
   good has an equivalent, otherwise ours): bramble berry 20g (energy 25),
   hazelnut 90g (30), wild plum 80g (25), field mushroom 40g (38), crab apple

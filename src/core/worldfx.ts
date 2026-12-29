@@ -96,6 +96,11 @@ const GLOBAL_SECTIONS: GlobalSection[] = [
     write: (g, v) => g.teaBushes.load(v),
   },
   {
+    name: "g:berries",
+    read: (g) => g.berries.save(),
+    write: (g, v) => g.berries.load(v),
+  },
+  {
     name: "g:pots",
     read: (g) => g.pots.save(),
     write: (g, v) => g.pots.load(v),

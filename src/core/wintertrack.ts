@@ -2,7 +2,9 @@
  * The winter track (note 127 G9): in winter the earth roads, the village square and the
  * farm's paths draw as a pale blue trodden snow track. So that it does not read as a frozen
  * stream (note 147 W3b) it is only a little bluer and darker than the snow, with no line of
- * blue at its rim: the edge is broken snow with bare earth here and there. Pure palette and rim rules; the painter in
+ * blue at its rim: the edge is broken snow with bare earth here and there. The night
+ * multiplies red and green almost away, so the track must be darker than the snow in blue
+ * too, or it is lost between the lamps (note 147 R7). Pure palette and rim rules; the painter in
  * `art-terrain.ts` recolours the earth and path pieces with `trackPixel` and rims the
  * finished ground with `trackRim`. The colours are used by nothing else in the ground,
  * so the track can be found again by colour.
@@ -12,15 +14,15 @@ import { atOnce, type Work } from "./work";
 
 /** Track fill: the body, then two rare tints for a few specks. RGB. */
 export const TRACK_FILL: readonly (readonly [number, number, number])[] = [
-  [203, 222, 235],
-  [214, 230, 240],
-  [193, 214, 229],
+  [193, 210, 223],
+  [205, 221, 232],
+  [182, 201, 215],
 ];
 
 /** The edge's shade against the snow, and its softer step inside. RGB. */
 export const TRACK_RIM: readonly (readonly [number, number, number])[] = [
-  [177, 199, 215],
-  [190, 210, 224],
+  [156, 177, 196],
+  [175, 194, 210],
 ];
 
 /** Snow left lying on the track and broken off its edge, and earth trodden bare. RGB. */
@@ -168,7 +170,7 @@ export const trackRim = atOnce(trackRimWork);
 
 /** A boot's print, and the crumb of snow thrown up beside it. RGB. */
 export const TRACK_MARK = {
-  pressed: [161, 185, 204],
+  pressed: [150, 172, 192],
   crumb: [233, 244, 248],
 } as const;
 

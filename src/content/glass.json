@@ -81,6 +81,14 @@
       "seasons": ["spring", "summer", "fall"]
     },
     {
+      "text": "In the middle of spring the bushes hang full of salmonberries for a few days. Give a full one a shake.",
+      "seasons": ["spring"]
+    },
+    {
+      "text": "Early in the second week of fall the bushes hang full of bramble berries. Give a full one a shake.",
+      "seasons": ["fall"]
+    },
+    {
       "text": "The smith cracks geodes for a small fee.",
       "seasons": ["spring", "summer", "fall", "winter"]
     },

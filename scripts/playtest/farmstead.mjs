@@ -67,12 +67,12 @@ else {
   const open = await p.evaluate(() => window.__game.scene.isActive("keeper"));
   if (!open) finding("the keeper's counter did not open");
   else {
+    await bot.shot("keeper-ask");
+    await p.keyboard.press("Digit2"); // she asks first (note 153): young animals
+    await sleepMs(500);
     await bot.shot("keeper-counter");
-    const rows = await p.evaluate(
-      () =>
-        window.__game.scene
-          .getScene("keeper")
-          .menu.rows?.map?.((r) => r.label) ?? null,
+    const rows = await p.evaluate(() =>
+      window.__game.scene.getScene("keeper").rows.map((r) => r.name),
     );
     log(`counter rows: ${JSON.stringify(rows)}`);
     if (rows && !rows.some((r) => /chicken/i.test(r)))
