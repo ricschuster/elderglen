@@ -1,7 +1,8 @@
 // Print the portrait sheets (docs/portrait-sheets/<id>.md) as one page PDFs to draw from (note 15).
 //   node scripts/portraits/sheets.mjs [id ...]
 // Output: art-source/build/portrait-sheets/<id>.pdf (git-ignored). Letter size.
-// The colours are swatches of the game's own values; no drawing or figure is ever put on a sheet.
+// Made for a black and white printer: a colour is named in words, and its swatch is the grey it should be shaded at.
+// No drawing or figure is ever put on a sheet.
 import { mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 
@@ -48,6 +49,28 @@ function blocks(md = "") {
     .join("");
 }
 
+/** How light a colour looks, as a grey. */
+function grey(hex) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const v = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+  return `rgb(${v},${v},${v})`;
+}
+
+/** Small marks outside the drawing square, every eighth, longer at the middle. Nothing is printed inside it. */
+const marks = ["top", "bottom", "left", "right"]
+  .flatMap((side) =>
+    [1, 2, 3, 4, 5, 6, 7].map((n) => {
+      const across = side === "top" || side === "bottom";
+      const long = n === 4 ? 10 : n % 2 ? 3 : 6;
+      const at = `${across ? "left" : "top"}:${n * 12.5}%;${side}:-${long + 2}pt`;
+      const size = across
+        ? `width:.6pt;height:${long}pt`
+        : `height:.6pt;width:${long}pt`;
+      return `<u style="${at};${size}"></u>`;
+    }),
+  )
+  .join("");
+
 function fixed(md, look) {
   const skin = look && tones[look.body.split("-")[0]]?.[look.skin];
   const swatch = {
@@ -69,7 +92,7 @@ function fixed(md, look) {
     .map(
       ([what, how]) =>
         `<tr><th>${esc(what)}</th><td class="sw">${
-          swatch[what] ? `<i style="background:${swatch[what]}"></i>` : ""
+          swatch[what] ? `<i style="background:${grey(swatch[what])}"></i>` : ""
         }</td><td>${inline(how)}</td></tr>`,
     )
     .join("");
@@ -94,8 +117,9 @@ function page(id) {
   table { border-collapse: collapse; width: 100% }
   th { text-align: left; font-weight: 600; width: 62pt } th, td { vertical-align: top; padding: 2.5pt 0 }
   .sw { width: 20pt } .sw i { display: block; width: 13pt; height: 13pt; border: .6pt solid #2b2320 }
-  .draw { flex: 1; min-height: 0; display: flex; gap: 20pt; margin-top: 12pt; align-items: stretch }
-  .box { height: 100%; aspect-ratio: 1; border: 1.2pt solid #2b2320 }
+  .draw { flex: 1; min-height: 0; display: flex; gap: 26pt; margin: 22pt 0 8pt 8pt; align-items: stretch }
+  .box u { position: absolute; background: #2b2320 }
+  .box { position: relative; height: 100%; aspect-ratio: 1; border: 1.2pt solid #2b2320 }
   .tips { flex: 1 }
   </style><header><h1>${esc(name)}<span>${esc(role.join(", "))}</span></h1><p>${inline(line[0].toUpperCase() + line.slice(1))}</p></header>
   <div class="cols">
@@ -104,7 +128,9 @@ function page(id) {
     <section><h2>The face to look for</h2>${blocks(s["The face to look for"])}</section>
     <section><h2>Open <small>yours to decide</small></h2>${blocks(s.Open)}</section>
   </div>
-  <div class="draw"><div class="box"></div><div class="tips"><h2>For the drawing</h2>${blocks(s["For the drawing"])}</div></div>`;
+  <div class="draw"><div class="box">${marks}</div><div class="tips"><h2>For the drawing</h2>${blocks(s["For the drawing"])}
+  <p>The marks round the square are for placing the face; the long ones are the middle. The grey patches above show how
+  dark each part should be.</p></div></div>`;
 }
 
 const ids = process.argv.slice(2).length

@@ -9,3 +9,4 @@ Claude draws the first version from the same sheet.
 - When a pencil drawing comes in, it takes the place of Claude's version.
 - **To draw from, use the PDF:** `node scripts/portraits/sheets.mjs` prints every sheet as one Letter page with a blank square
   to `art-source/build/portrait-sheets/` (git-ignored). The text here is its source.
+  It is made for a black and white printer: name every colour in words; the script prints each swatch as the grey to shade at.
