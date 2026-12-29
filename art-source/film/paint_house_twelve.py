@@ -1,7 +1,7 @@
 """Paint shot `house-twelve` of the story film (note 151): "House twelve. It never went out."
 
 Aldreth at the old doorsill in Highsill, in her mended post coat, the lit road lamp in her
-hand, and the people of the city turned to her. Writes art/film/house-twelve.png (640x360,
+hand, and the people of the city turned to her. Writes art-source/film/pictures/house-twelve.png (640x360,
 the light full on the faces), house-twelve-dim.png (the same moment before the light has
 grown), the strips house-twelve-flame/-speak/-blink/-child/-woman/-old.png and
 house-twelve.json with their places. Refuses to overwrite them unless given --force;

@@ -22,7 +22,7 @@ from title_common import clean, rgb, smooth  # noqa: E402
 from title_common import noise2 as raw_noise2  # noqa: E402
 
 noise2 = lru_cache(400)(raw_noise2)
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 EVERY = np.ones((H, W), bool)

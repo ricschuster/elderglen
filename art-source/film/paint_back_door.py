@@ -1,6 +1,6 @@
 """Paint shot `back-door` of the story film (note 151): a stranger knocks, and the cook opens.
 
-Writes art/film/back-door.png (640x360, the door shut), back-door-open.png (the same place with
+Writes art-source/film/pictures/back-door.png (640x360, the door shut), back-door-open.png (the same place with
 the door open), back-door-opening.png (3 whole pictures side by side: her arm lowered, the door
 ajar, the door half open), back-door-knock.png (2 cells of the knocking arm) and back-door.json. Refuses
 to overwrite them unless given --force. With --draft PATH it only saves one picture there
@@ -28,7 +28,7 @@ from paint_kitchen import HOUSE, NAMES, Frame, shape, smoothstep, toward, trace 
 from paint_plates import EVERY, braid, dot, front_face, straw_hat, timber  # noqa: E402
 from title_common import clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 BACK = 300  # the wall's foot

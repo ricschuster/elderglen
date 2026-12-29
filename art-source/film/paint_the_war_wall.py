@@ -1,7 +1,7 @@
 """Paint shot `the-war`, first picture (story film, note 151): "But the road ran on, toward a war."
 
 Gray evening on the wall walk of Highsill. Seven tired soldiers rest where they happen to be.
-No enemy, no wounds; only smoke, far off. Writes art/film/the-war-wall.png (640x360), the
+No enemy, no wounds; only smoke, far off. Writes art-source/film/pictures/the-war-wall.png (640x360), the
 strips the-war-wall-smoke/-cloak/-breath/-steam.png and the-war-wall.json with their places.
 Refuses to overwrite them unless given --force; `--draft PATH` paints the picture alone.
 """

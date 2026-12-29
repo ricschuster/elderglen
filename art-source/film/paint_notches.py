@@ -1,6 +1,6 @@
 """Paint shot `notches` of the story film (note 151): five hundred years on the hall's doorpost.
 
-Writes art/film/notches-spring.png, -summer, -fall and -winter (640x360, one picture in four
+Writes art-source/film/pictures/notches-spring.png, -summer, -fall and -winter (640x360, one picture in four
 lights), notches-cuts.png (5 clear cells, each with all the cuts so far), notches-hand.png (2
 clear cells of a hand with a knife at the newest cut) and notches.json. Refuses to overwrite
 them unless given --force. With --draft PATH it only saves a sheet of the four there.
@@ -27,7 +27,7 @@ from paint_kitchen import HOUSE, NAMES, shape, toward, trace  # noqa: E402
 from paint_plates import EVERY, timber  # noqa: E402
 from title_common import clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 SEASONS = ("spring", "summer", "fall", "winter")

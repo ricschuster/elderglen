@@ -1,4 +1,4 @@
-"""Draws every shot of The Twelfth Lamp (note 151) from the paintings in art/film/, and moves them.
+"""Draws every shot of The Twelfth Lamp (note 151) from the paintings in art-source/film/pictures/, and moves them.
 
 Each shot is a function of (canvas, t, s): t runs 0 to 1 over the shot, s is seconds into it.
 """
@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 640, 360
-ART = Path(__file__).resolve().parents[2] / "art" / "film"
+ART = Path(__file__).resolve().parents[2] / "art-source" / "film" / "pictures"
 LAND = json.loads((ART / "land.json").read_text())
 WARM = (255, 178, 84)
 FONT = "/usr/share/fonts/truetype/ebgaramond/EBGaramond12-Regular.ttf"
@@ -126,7 +126,7 @@ def snow(c, s, n=140, seed=2, colour=(214, 224, 236)):
 
 # House 1, Highsill, is in the far east (right); house 12, the valley, in the west (left). The other ten lie
 # spread over the land between them, on roads that branch and meet (owner, 2026-12-28): never in a row.
-# art/film/land.json holds where everything stands.
+# art-source/film/pictures/land.json holds where everything stands.
 
 
 def road(c, burn, s, white=0.0, city=None):

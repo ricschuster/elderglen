@@ -1,6 +1,6 @@
 """Paint shot `empty-road` of the story film (note 151): a dark house, a drifted road, one far light.
 
-Writes art/film/empty-road.png (the light out), empty-road-light.png (2 cells of the far
+Writes art-source/film/pictures/empty-road.png (the light out), empty-road-light.png (2 cells of the far
 light with its shine on snow and ice) and empty-road.json. Refuses to overwrite them
 unless given --force.
 
@@ -24,7 +24,7 @@ import paint_highsill as kit  # noqa: E402  (its textures and slanted faces, not
 from paint_doorsill import ramp, road_lamp  # noqa: E402
 from title_common import clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 kit.H = H
 for name in ("img", "mat", "lvl", "own", "cellx", "celly", "hazy", "shade"):

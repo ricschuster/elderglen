@@ -1,6 +1,6 @@
 """Paint shot `doorsill` of the story film (note 151), in the title picture's style.
 
-Writes art/film/doorsill.png (unlit), doorsill-lit.png (the same pixels in the lamp's
+Writes art-source/film/pictures/doorsill.png (unlit), doorsill-lit.png (the same pixels in the lamp's
 light) and road-lamp.png (4 cells of 48x80: unlit, then three flames). Refuses to
 overwrite them unless given --force.
 
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "art-source" / "title"))
 from title_common import bayer, clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 LAMP = (392, 292)  # the flame; the lamp's foot stands at (392, 312)
 YY, XX = np.mgrid[0:H, 0:W]

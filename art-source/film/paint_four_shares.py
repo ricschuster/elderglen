@@ -1,6 +1,6 @@
 """Paint shot `four-shares` of the story film (note 151): the hall's long table, full.
 
-Writes art/film/four-shares.png (640x360), one overlay for each of the four peoples
+Writes art-source/film/pictures/four-shares.png (640x360), one overlay for each of the four peoples
 (the same pixels, a step brighter and warmer), four-shares-candles.png with three
 frames for each flame, and four-shares.json with their places. Refuses to overwrite
 them unless given --force. `--draft PATH` paints the picture alone, to look at.
@@ -28,7 +28,7 @@ from title_common import noise1 as raw_noise1  # noqa: E402
 from title_common import noise2 as raw_noise2  # noqa: E402
 
 noise1, noise2 = lru_cache(400)(raw_noise1), lru_cache(400)(raw_noise2)
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 BACK = 236  # the row where the floor meets the back wall

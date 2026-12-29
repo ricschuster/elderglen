@@ -1,6 +1,6 @@
 """Paint shot `evenglade` of the story film (note 151): the elves are packing to leave.
 
-Writes art/film/evenglade.png (640x360), evenglade-doors.png, evenglade-people.png,
+Writes art-source/film/pictures/evenglade.png (640x360), evenglade-doors.png, evenglade-people.png,
 evenglade-lantern.png, evenglade-leaves.png and evenglade.json, which says where each cell
 goes. Refuses to overwrite them unless given --force; --draft PATH paints the picture alone.
 

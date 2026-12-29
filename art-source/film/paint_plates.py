@@ -1,6 +1,6 @@
 """Paint shot `plates` of the story film (note 151): the stranger does the washing up.
 
-Writes art/film/plates.png (640x360), plates-stack.png (13 cells, the clean stack growing),
+Writes art-source/film/pictures/plates.png (640x360), plates-stack.png (13 cells, the clean stack growing),
 plates-people.png (3 cells: her washing arms and the cook's drying), plates-steam.png (3 clear
 cells) and plates.json, which says where each cell goes. Refuses to overwrite them unless
 given --force. With --draft PATH it only saves the picture there.
@@ -26,7 +26,7 @@ import paint_kitchen as kit  # noqa: E402
 from paint_kitchen import CLOTHS, FRONT, HOUSE, NAMES, PROFILE, SKINS, Frame, hand, shape, smoothstep, toward, trace  # noqa: E402
 from title_common import clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 EVERY = np.ones((H, W), bool)

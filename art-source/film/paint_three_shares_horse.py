@@ -1,6 +1,6 @@
 """Paint the third picture of shot `three-shares` (note 151): the horse kept saddled every night.
 
-Writes art/film/three-shares-horse.png (640x360, the plains without the walkers),
+Writes art-source/film/pictures/three-shares-horse.png (640x360, the plains without the walkers),
 three-shares-horse-walk.png (twelve cells of the horse and the one who leads it), -fire.png,
 -grass.png, -still.png (all of it at rest, for looking at) and three-shares-horse.json, which
 says where each cell goes. Refuses to overwrite them unless given --force; --draft PATH paints

@@ -1,6 +1,6 @@
 """Paint shot `supper` of the story film (note 151): Oriel's table in Evenglade.
 
-Writes art/film/supper.png (640x360), supper-fire.png, supper-people.png and supper.json,
+Writes art-source/film/pictures/supper.png (640x360), supper-fire.png, supper-people.png and supper.json,
 which says where each cell goes. Refuses to overwrite them unless given --force; --draft
 PATH paints the picture alone.
 

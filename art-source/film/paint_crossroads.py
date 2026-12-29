@@ -1,6 +1,6 @@
 """Paint shot `crossroads` of the story film (note 151): the empty meeting place at house eleven fills up.
 
-Writes art/film/crossroads*.png and crossroads.json; refuses to overwrite them without --force.
+Writes art-source/film/pictures/crossroads*.png and crossroads.json; refuses to overwrite them without --force.
 Every part is painted once and lit three times: dusk (stage 0), with the cooking fire and the
 stalls' lanterns (stage 1), and with the great lamp and the windows of the house (stage 2).
 `compose(t)` in this file puts a moment of the shot together and is the reference for the cut.
@@ -266,7 +266,7 @@ def lamp_post(f):
 
 
 def road_lamp(f, x, y, lit=0):
-    """art/film/road-lamp.png, drawn again at under half its size; x, y is the flame."""
+    """art-source/film/pictures/road-lamp.png, drawn again at under half its size; x, y is the flame."""
     f.at(f.dx + f.x0 + x, f.dy + f.y0 + y, 1, 1.25, POST[1])
     x = y = 0
     f.oval(x, y - 13.6, 2.4, 2.2, "iron", 0.4, soft=0.7)
@@ -1223,7 +1223,7 @@ def main():
         Image.fromarray(stack(o, 2, range(1, 7), 0, 2)).save(where + "-lit.png")
         return
     if (OUT / "crossroads.png").exists() and "--force" not in sys.argv:
-        sys.exit("art/film/crossroads.png is there already; use --force to paint it again")
+        sys.exit("art-source/film/pictures/crossroads.png is there already; use --force to paint it again")
     b, p, m, f = build()
     write(lit(p, m, f, b))
 

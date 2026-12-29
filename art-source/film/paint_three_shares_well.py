@@ -1,6 +1,6 @@
 """Paint the first picture of shot `three-shares` (note 151): the elves clean out one well.
 
-Writes art/film/three-shares-well.png (640x360), its strips three-shares-well-haul.png,
+Writes art-source/film/pictures/three-shares-well.png (640x360), its strips three-shares-well-haul.png,
 -scrub.png, -water.png and -drops.png, and three-shares-well.json, which says where each cell
 goes. Refuses to overwrite them unless given --force; --draft PATH paints the picture alone.
 

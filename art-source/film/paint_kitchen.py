@@ -1,6 +1,6 @@
 """Paint shot `kitchen` of the story film (note 151): nine sleepers and Aldith at the pot.
 
-Writes art/film/kitchen.png (640x360), kitchen-fire.png, kitchen-breath.png,
+Writes art-source/film/pictures/kitchen.png (640x360), kitchen-fire.png, kitchen-breath.png,
 kitchen-arm.png and kitchen.json, which says where each strip's cells go. Refuses to
 overwrite them unless given --force.
 
@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "art-source" / "film"))
 import paint_doorsill as door  # noqa: E402
 from title_common import clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 BACK = 205  # the row where the floor meets the back wall

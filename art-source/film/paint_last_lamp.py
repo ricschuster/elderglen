@@ -2,7 +2,7 @@
 
 The house is the one from paint_doorsill.py, built from the same calls and then aged; the
 city round it is built with the houses of paint_highsill.py at a nearer scale. Writes in
-art/film: last-lamp.png (all dark), last-lamp-lit.png (the same pixels in the lamp's
+art-source/film/pictures: last-lamp.png (all dark), last-lamp-lit.png (the same pixels in the lamp's
 light), last-lamp-windows.png (3 cells: more and more windows lit, to lay over the lit
 picture), last-lamp-hand.png (a hand with a taper, 2 flames), last-lamp-hand-lit.png (the same by the lit lamp) and last-lamp.json. Refuses
 to overwrite them unless given --force.
@@ -26,7 +26,7 @@ from paint_doorsill import (  # noqa: E402
 )
 from title_common import clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 SLATE, TILE = city.SLATE, city.TILE
 mat, lvl, dim, cell = door.mat, door.lvl, door.dim, door.cell
 for m_ in (SLATE, TILE):

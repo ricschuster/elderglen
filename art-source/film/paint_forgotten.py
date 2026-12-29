@@ -1,6 +1,6 @@
 """Paint shot `forgotten` of the story film (note 151): the map that forgets the road.
 
-Writes art/film/forgotten.png (the table and the bare paper), forgotten-ink.png (all that was ever
+Writes art-source/film/pictures/forgotten.png (the table and the bare paper), forgotten-ink.png (all that was ever
 drawn on it) and forgotten-when.png (gray: how late each inked pixel goes, 0 first, 255 last). The
 road goes from the far east to the west, then the valley. Refuses to overwrite without --force.
 """
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "art-source" / "title"))
 from title_common import clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 LAND = json.loads((OUT / "land.json").read_text())
@@ -359,7 +359,7 @@ def props(px):
 def main():
     names = ("forgotten.png", "forgotten-ink.png", "forgotten-when.png")
     if any((OUT / n).exists() for n in names) and "--force" not in sys.argv:
-        sys.exit("art/film/forgotten*.png exist; pass --force to paint them again")
+        sys.exit("art-source/film/pictures/forgotten*.png exist; pass --force to paint them again")
     mask = paper_mask()
     wood = table()
     # the paper's shadow lies down and to the right, away from the light

@@ -4,7 +4,7 @@ Read this first, then the shot's row and the rules in `docs/design/151_story_fil
 
 ## The bar
 
-- `art/film/doorsill.png` and `doorsill-lit.png` set the quality and resolution (owner, 2026-12-28). View both before drawing.
+- `art-source/film/pictures/doorsill.png` and `doorsill-lit.png` set the quality and resolution (owner, 2026-12-28). View both before drawing.
 - One picture pixel is three screen pixels. Paint at 640x360, or larger if the camera drifts. Nothing is ever enlarged, and no
   close-up is cut out of a wide picture.
 - Placeholders in `art-source/film/sketch.py` show the rough layout only. Improve on them.
@@ -13,7 +13,7 @@ Read this first, then the shot's row and the rules in `docs/design/151_story_fil
 
 - One script per shot, `art-source/film/paint_<shot>.py`, with every pixel in the script. Method as in `paint_doorsill.py`: a
   material and a step on its ramp first, then light. Reuse the helpers in `art-source/title/title_common.py`.
-- Outputs go to `art/film/<shot>*.png`, with positions in `art/film/<shot>.json`. The script refuses to overwrite without `--force`.
+- Outputs go to `art-source/film/pictures/<shot>*.png`, with positions in `art-source/film/pictures/<shot>.json`. The script refuses to overwrite without `--force`.
 - Moving parts are separate strips of equal cells with a paste position. Pasted in place they match without a seam.
 - Order: big shapes, light, detail, then a shape pass in crops at 4x to 6x.
 
@@ -26,7 +26,7 @@ Read this first, then the shot's row and the rules in `docs/design/151_story_fil
 
 ## People
 
-- Natural proportions, simple faces, clear outlines, folds in clusters. `art/film/kitchen.png` sets the look.
+- Natural proportions, simple faces, clear outlines, folds in clusters. `art-source/film/pictures/kitchen.png` sets the look.
 - Brimmers are the small folk of the valley: about waist to chest height on a human, broad brimmed hats, bare or simply shod feet.
   Look at `art/people/halfling-*` for the game's own look. Dwarves are broad and bearded, elves tall and slim.
 - The farmer's face is never seen. The villain is never shown, named or hinted at. No fighting. Nobody dies.

@@ -1,6 +1,6 @@
 """Paint Highsill at night for the last shot of the story film (note 151).
 
-Writes art/film/highsill.png (everything lit), highsill-dark.png (the same pixels with
+Writes art-source/film/pictures/highsill.png (everything lit), highsill-dark.png (the same pixels with
 every light out), highsill-smoke.png (3 cells of chimney smoke) and highsill.json. Refuses to overwrite them unless given --force.
 
 The method is the doorstep's (paint_doorsill.py): every pixel is first a material and a
@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT / "art-source" / "film"))
 import paint_doorsill as door  # noqa: E402
 from title_common import bayer, clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 540
 YY, XX = np.mgrid[0:H, 0:W]
 LAMP = (331, 374)  # the flame of the road lamp on the oldest doorsill

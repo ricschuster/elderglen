@@ -1,7 +1,7 @@
 """Paint shot `extra-plate` of the story film (note 151): one plate too many.
 
 The end of the table in `four-shares`, close: a laid place, a candle, and a chair pulled
-out and turned toward us before the shut door. Writes art/film/extra-plate.png (640x360,
+out and turned toward us before the shut door. Writes art-source/film/pictures/extra-plate.png (640x360,
 without the plate and the hand that brings it), extra-plate-hand.png, extra-plate-set.png,
 extra-plate-shade.png, extra-plate-candle.png and extra-plate.json with their places.
 Refuses to overwrite them unless given --force. `--draft PATH` paints one picture with

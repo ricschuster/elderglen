@@ -19,7 +19,7 @@ copy on `docs/lore-talk`).
 - **The ending combines two pictures:** the gates of Highsill open, then the whole road is seen lit, twelve lamps from Highsill to
   the valley.
 
-- **After the first two paintings:** the quality and resolution of `art/film/doorsill.png` are right and set the bar for every
+- **After the first two paintings:** the quality and resolution of `art-source/film/pictures/doorsill.png` are right and set the bar for every
   shot. The close-up of Highsill, cut out of the wide land and enlarged about three times, was "much too pixely". So every
   picture is painted at 640x360 or larger and shown at the same pixel size; none is ever enlarged. Highsill gets its own picture.
 - **Then:** draft the whole film without further stops, keep the review steps, and show it when it is at least 80% polished, 90% if

@@ -5,7 +5,7 @@ The bridge is one set of stones. Every stone is a label first, then a step on a 
 bridge has the same shape in every light. It is cut into pieces in building order; each piece
 also carries its depth (the top or side that shows until a later piece covers it).
 
-Writes art/film/bridge-*.png and bridge.json. Refuses to overwrite them without --force.
+Writes art-source/film/pictures/bridge-*.png and bridge.json. Refuses to overwrite them without --force.
 """
 
 import json
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "art-source" / "title"))
 from title_common import clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 XS = np.arange(W)
@@ -1197,7 +1197,7 @@ def paint(light):
 def main():
     names = ["bridge-dawn.png", "bridge-frost.png", "bridge-spring.png", "bridge.json"]
     if "--force" not in sys.argv and any((OUT / n).exists() for n in names):
-        sys.exit("art/film/bridge* exist and may hold hand work: use --force to paint them again")
+        sys.exit("art-source/film/pictures/bridge* exist and may hold hand work: use --force to paint them again")
     OUT.mkdir(parents=True, exist_ok=True)
     save = lambda a, name: Image.fromarray(a).save(OUT / name, optimize=True)  # noqa: E731
     water = []

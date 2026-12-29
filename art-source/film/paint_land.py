@@ -1,6 +1,6 @@
 """Draw the wide land picture of the story film (note 151): the whole land at late dusk, from high up.
 
-Writes to art/film/: land.png, land-snow.png, land-city.png, land-lights.png and land.json.
+Writes to art-source/film/pictures/: land.png, land-snow.png, land-city.png, land-lights.png and land.json.
 The PNGs are the source once they have been touched by hand, so this refuses to overwrite
 them without --force. The last light comes from the west (left): crowns and roofs are lit on
 their left side. The same code paints the snow picture with other ramps, so nothing moves.
@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "title"))
 from title_common import bayer, clean, noise1, noise2, rgb, smooth  # noqa: E402
 
-OUT = HERE.parents[1] / "art" / "film"
+OUT = HERE.parents[1] / "art-source" / "film" / "pictures"
 NAMES = ("land.png", "land-snow.png", "land-city.png", "land-city-lit.png", "land-lights.png")
 NAMES += ("land-light-city.png", "land.json")
 
@@ -1120,7 +1120,7 @@ def paint_first_house():
 
 def main():
     if "--force" not in sys.argv and any((OUT / n).exists() for n in NAMES):
-        sys.exit("art/film/land*.png exist and may hold hand work: use --force to paint them again")
+        sys.exit("art-source/film/pictures/land*.png exist and may hold hand work: use --force to paint them again")
     OUT.mkdir(parents=True, exist_ok=True)
     green = paint_land(False)
     Image.fromarray(green.img).save(OUT / "land.png")

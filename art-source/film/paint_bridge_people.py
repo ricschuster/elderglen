@@ -1,6 +1,6 @@
 """Paint the people of the three bridge shots of the story film (note 151).
 
-Writes art/film/bridge-people-goodbye.png, -down.png and -back.png (transparent cells) and
+Writes art-source/film/pictures/bridge-people-goodbye.png, -down.png and -back.png (transparent cells) and
 bridge-people.json, which says where each cell goes and in what order. Refuses to overwrite
 them unless given --force. With --sheet it also makes the review pictures.
 
@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "art-source" / "film"))
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 REVIEW = ROOT / "art-source" / "build" / "film" / "review"
 BIG = 4  # shapes are drawn this much larger, then taken where half a pixel is covered
 

@@ -1,7 +1,7 @@
 """Paint the second half of shot `first-out` (note 151): "The oil was full. The wick was sound."
 
 Ferrow, who has kept these lamps for eleven winters, kneels at the doorsill and holds the
-first lamp up to the last of the night. Writes art/film/first-out-hands.png (640x360), the
+first lamp up to the last of the night. Writes art-source/film/pictures/first-out-hands.png (640x360), the
 strips first-out-hands-tilt/-face/-smoke.png and first-out-hands.json with their places.
 Refuses to overwrite them unless given --force; `--draft PATH [tilt face smoke]` paints one
 picture alone.

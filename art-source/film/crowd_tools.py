@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "art-source" / "film"))
 import paint_bridge_people as pbp  # noqa: E402
 from title_common import noise1, noise2  # noqa: E402, F401
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 REVIEW = ROOT / "art-source" / "build" / "film" / "review"
 W, H = 640, 360
 BIG = 4

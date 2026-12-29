@@ -4,7 +4,7 @@ One view: a thatched cob farmhouse on a gentle slope, its field, a fence, a big 
 barn and the lane. view(year, state) paints it for a season and a step of the mending; the shapes
 come from the same seeds every time, so the pictures lie on each other without a shift.
 
-Writes art/film/arrival*.png and arrival.json. Refuses to overwrite them without --force.
+Writes art-source/film/pictures/arrival*.png and arrival.json. Refuses to overwrite them without --force.
 """
 
 import importlib.util
@@ -23,7 +23,7 @@ import paint_bridge as pb  # noqa: E402
 import paint_bridge_people as pbp  # noqa: E402
 from title_common import clean, noise1, noise2, rgb  # noqa: E402
 
-OUT = ROOT / "art" / "film"
+OUT = ROOT / "art-source" / "film" / "pictures"
 W, H = 640, 360
 YY, XX = np.mgrid[0:H, 0:W]
 XS = np.arange(W)

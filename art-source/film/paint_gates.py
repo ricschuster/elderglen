@@ -1,6 +1,6 @@
 """Paint shot `gates` of the story film (note 151): the gates of Highsill open, and everybody comes.
 
-Writes art/film/gates*.png and gates.json; refuses to overwrite them without --force. We stand inside,
+Writes art-source/film/pictures/gates*.png and gates.json; refuses to overwrite them without --force. We stand inside,
 some steps up, behind a few people of the city. The ground is measured in metres: a person who walks
 is drawn anew in every cell at the size of that spot, so nothing is ever enlarged and no boot slides.
 `compose(t)` in this file puts a moment of the shot together and is the reference for the cut.
@@ -1000,7 +1000,7 @@ def main():
         Image.fromarray(moment(o, LAST, 38, {"shawl": 2, "hat": 2, "father": 2, "small": 2})).save(where + "-open.png")
         return
     if (OUT / "gates.png").exists() and "--force" not in sys.argv:
-        sys.exit("art/film/gates.png is there already; use --force to paint it again")
+        sys.exit("art-source/film/pictures/gates.png is there already; use --force to paint it again")
     o = build()
     if "--crowd" not in sys.argv:
         write_still(o)

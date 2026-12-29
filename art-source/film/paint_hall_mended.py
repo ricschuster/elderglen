@@ -6,7 +6,7 @@ the windows and the door comes after, and falls along the courses, the reed and 
 The overlays are what changed between one stage and the next, so laid on in order they end in the
 new picture to the pixel.
 
-Writes art/film/hall-mended*.png and hall-mended.json. Refuses to overwrite them without --force.
+Writes art-source/film/pictures/hall-mended*.png and hall-mended.json. Refuses to overwrite them without --force.
 """
 
 import json

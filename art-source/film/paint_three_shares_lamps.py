@@ -1,6 +1,6 @@
 """Paint the second picture of shot `three-shares` (note 151): the dwarves' unfinished job.
 
-Writes art/film/three-shares-lamps.png (640x360, all lamps out), three-shares-lamps-light.png
+Writes art-source/film/pictures/three-shares-lamps.png (640x360, all lamps out), three-shares-lamps-light.png
 (the picture again with one, two, three and four lamps burning), -hands.png and -flame.png, and
 three-shares-lamps.json, which says where each cell goes. Refuses to overwrite them unless
 given --force; --draft PATH [n] paints the picture alone with n lamps burning.

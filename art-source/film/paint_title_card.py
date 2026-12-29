@@ -1,4 +1,4 @@
-"""Letter the last card of the story film (note 151): art/film/title-card.png, 640x360, clear round the words.
+"""Letter the last card of the story film (note 151): art-source/film/pictures/title-card.png, 640x360, clear round the words.
 
 The words are gilded like the game's own title (art-source/title/title-name.py): hard pixels, light from
 above, a dark oak outline. Refuses to overwrite without --force.
@@ -16,7 +16,7 @@ from title_common import noise2, rgb  # noqa: E402
 
 FONT = "/usr/share/fonts/truetype/ebgaramond/EBGaramondSC12-Regular.ttf"
 SPARE = "/usr/share/fonts/truetype/ebgaramond/EBGaramond12-Regular.ttf"
-OUT = ROOT / "art" / "film" / "title-card.png"
+OUT = ROOT / "art-source" / "film" / "pictures" / "title-card.png"
 W, H, S = 640, 360, 6
 GOLD = np.array([rgb(c) for c in "8a5426 b87a32 dca04a f2c76a fbe49a fff6d0".split()])
 DARK = rgb("1a0f1c")
@@ -32,7 +32,7 @@ def letters(words, x, y, size):
 
 def main():
     if OUT.exists() and "--force" not in sys.argv:
-        sys.exit("art/film/title-card.png exists; pass --force to letter it again")
+        sys.exit("art-source/film/pictures/title-card.png exists; pass --force to letter it again")
     out = np.zeros((H, W, 4), np.uint8)
     for words, x, y, size in (("The Twelfth", 165, 58, 45), ("Lamp", 165, 104, 58)):
         m = letters(words, x, y, size)

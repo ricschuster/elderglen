@@ -1,7 +1,7 @@
 """Paint shot `the-war`, second picture (story film, note 151): "and empty chairs."
 
 A long hall in Highsill, its table laid for many, seen from a corner. Three have come.
-Writes art/film/the-war-table.png (640x360), the strips the-war-table-candle/-cup/-head.png
+Writes art-source/film/pictures/the-war-table.png (640x360), the strips the-war-table-candle/-cup/-head.png
 and the-war-table.json with their places. Refuses to overwrite them unless given --force;
 `--draft PATH` paints the picture alone.
 

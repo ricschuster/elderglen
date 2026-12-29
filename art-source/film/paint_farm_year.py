@@ -1,7 +1,7 @@
 """Paint the farm through its year (note 151): shot farm-year, on the view of paint_arrival.py.
 
 Four pictures that lie on each other exactly, the farmer at a job in each, and small moving parts.
-Writes art/film/farm-year*.png and farm-year.json. Refuses to overwrite them without --force.
+Writes art-source/film/pictures/farm-year*.png and farm-year.json. Refuses to overwrite them without --force.
 """
 
 import json
