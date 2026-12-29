@@ -12,7 +12,9 @@ import { machineById } from "./processing";
 import { applyDecor, decorById } from "./decor";
 import {
   anchorFromFaced,
+  canStand,
   footprintSize,
+  footprintTiles,
   furnitureById,
   pickUpFurniture,
   placeFurniture,
@@ -46,6 +48,44 @@ export function homeMapOf(g: GameState, mapId: string): FarmMap | undefined {
     houseHolds(d.tier, d.owner === LOCAL_PLAYER && houseSpouse(g), d.renos),
   );
   return maps.getWith(HOUSE_MAP, holds, houseVisibleTier(d.tier));
+}
+
+/** The pieces note 154 made bigger or hung on the wall: an older save's may no longer fit where it stands. */
+const RESIZED_154: ReadonlySet<string> = new Set([
+  "harvest-bench",
+  "sleigh-bench",
+  "warm-rug",
+  "frost-shelf",
+  "market-fireplace",
+  "winter-wreath",
+  "pine-garland",
+  "lantern-string",
+]);
+
+/**
+ * After a load: a resized piece that no longer fits where it stands (a wall, a door, a chest or a light under
+ * its new footprint, or a wall piece on the floor) goes to the stash (note 130, F1). Overlaps between pieces
+ * are the store's own check.
+ */
+export function stashMisfits(g: GameState): void {
+  for (const id of RESIZED_154)
+    for (const p of g.furniture.all(id)) {
+      const map = homeMapOf(g, p.map);
+      if (!map) continue;
+      const def = furnitureById(p.id);
+      const rot = p.rot ?? 0;
+      g.furniture.removeRecord(p);
+      const covered =
+        !def?.wall &&
+        !def?.rug &&
+        footprintTiles(p.x, p.y, def, rot).some(
+          (t) => g.chests.at(p.map, t.x, t.y) || lightAt(g, p.map, t.x, t.y),
+        );
+      if (!covered && canStand(g, map, p.map, p.x, p.y, p.id, rot)) {
+        g.furniture.add(p.map, p.x, p.y, p.id, rot);
+        if (p.lit) g.furniture.recordAt(p.map, p.x, p.y)!.lit = true;
+      } else g.furniture.stash.push(p.id);
+    }
 }
 
 const outcome = (o: Outcome): string | undefined =>

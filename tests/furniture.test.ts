@@ -959,3 +959,118 @@ describe("per-people catalogues and the start set (note 130 F6b)", () => {
     expect(sell(g.inventory, g, "oriel-keepsake")).toBe(0);
   });
 });
+
+describe("festival pieces and keepsake lamps take their sizes (note 154)", () => {
+  const empty = bare();
+  const findSpot = (id: string) => {
+    for (let y = 2; y < 44; y++)
+      for (let x = 2; x < 70; x++)
+        if (canStand(empty, room, "house", x, y, id, 0)) return { x, y };
+    throw new Error(`no spot for ${id}`);
+  };
+  /** A floor tile with a wall or other blocked tile to its right. */
+  const byWall = (() => {
+    for (let y = 2; y < 44; y++)
+      for (let x = 2; x < 70; x++)
+        if (
+          canStand(empty, room, "house", x, y, "wooden-stool") &&
+          room.isBlocked(x + 1, y)
+        )
+          return { x, y };
+    throw new Error("no spot by a wall");
+  })();
+  const wallRun = (() => {
+    for (let y = 0; y < room.height; y++)
+      for (let x = 0; x < room.width; x++)
+        if (canStand(empty, room, "house", x, y, "pine-garland"))
+          return { x, y };
+    throw new Error("no 2 wide wall");
+  })();
+
+  it("hangs a 2 wide wall piece and takes it up from either tile", () => {
+    for (const id of ["pine-garland", "lantern-string"]) {
+      const g = bare();
+      g.inventory.add(id);
+      expect(
+        placeFurniture(g, room, "house", wallRun.x, wallRun.y, id).ok,
+      ).toBe(true);
+      expect(g.furniture.wallAt("house", wallRun.x + 1, wallRun.y)?.id).toBe(
+        id,
+      );
+      expect(g.furniture.blocks("house", wallRun.x, wallRun.y)).toBe(false);
+      const back = deserialize(serialize(g))!;
+      expect(back.furniture.wallAt("house", wallRun.x, wallRun.y)?.id).toBe(id);
+      expect(pickUpFurniture(g, "house", wallRun.x + 1, wallRun.y).ok).toBe(
+        true,
+      );
+      expect(g.inventory.count(id)).toBe(1);
+    }
+  });
+
+  it("sends an old save's misfits to the stash and loses none", () => {
+    const g = bare();
+    const pair = findSpot("harvest-bench");
+    // As saved before note 154: every piece 1x1 and on the floor.
+    const placed = [
+      { map: "house", ...findSpot("wooden-stool"), id: "winter-wreath" },
+      { map: "house", ...byWall, id: "harvest-bench" },
+    ];
+    const raw = JSON.parse(serialize(g));
+    raw.furniture = { placed, stash: [] };
+    const back = deserialize(JSON.stringify(raw))!;
+    expect(back.furniture.count).toBe(0);
+    expect(back.furniture.stash.sort()).toEqual([
+      "harvest-bench",
+      "winter-wreath",
+    ]);
+    // Two old 1x1 benches side by side now overlap: one stays, one waits.
+    raw.furniture.placed = [
+      { map: "house", ...pair, id: "harvest-bench" },
+      { map: "house", x: pair.x + 1, y: pair.y, id: "sleigh-bench" },
+    ];
+    const two = deserialize(JSON.stringify(raw))!;
+    expect(two.furniture.pieceAt("house", pair.x + 1, pair.y)?.id).toBe(
+      "harvest-bench",
+    );
+    expect(two.furniture.count).toBe(1);
+    expect(two.furniture.stash).toEqual(["sleigh-bench"]);
+  });
+
+  it("seats the benches, hay bale and fireside chair", () => {
+    for (const id of [
+      "harvest-bench",
+      "sleigh-bench",
+      "hay-bale-seat",
+      "fireside-chair",
+    ]) {
+      const g = bare();
+      const at = findSpot(id);
+      g.furniture.add("house", at.x, at.y, id);
+      expect(seatAt(g, "house", at.x, at.y)?.facing, id).toBe("down");
+    }
+  });
+
+  it("lights the market fireplace by hand and the lamps at night", () => {
+    const g = bare();
+    const at = findSpot("market-fireplace");
+    g.furniture.add("house", at.x, at.y, "market-fireplace");
+    expect(lightLayer(g, "house", undefined, true)).toEqual([]);
+    expect(toggleHearth(g, "house", at.x + 1, at.y).ok).toBe(true);
+    expect(lightLayer(g, "house", undefined, false)[0]?.radius).toBe(4);
+    for (const [id, radius] of [
+      ["gourd-lamp", 3],
+      ["snow-lamp", 4],
+      ["frost-glass-candle", 3],
+      ["lantern-string", 3],
+      ["steadfast-lamp", 3],
+      ["green-glass-lantern", 3],
+    ] as const) {
+      const h = bare();
+      h.furniture.add("house", at.x, at.y, id);
+      expect(lightLayer(h, "house", undefined, true)[0]?.radius, id).toBe(
+        radius,
+      );
+      expect(lightLayer(h, "house", undefined, false), id).toEqual([]);
+    }
+  });
+});

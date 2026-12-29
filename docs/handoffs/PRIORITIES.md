@@ -13,9 +13,6 @@ Top to bottom; the first open item is the next task.
 
 1. **The full playtest run** (note 143, F3), overnight. Never done yet. Script: `playtest-out/overnight/run.sh` (local only).
 
-2. **56 pieces of furniture without art** show as plain coloured squares: the workbench, five catalogs, festival and market
-   pieces, keepsakes and 30 villager tokens. Place in the order: the owner's call.
-
 ## With the owner: looks and play
 
 In this order. Nothing here blocks the build work above.
@@ -25,8 +22,7 @@ In this order. Nothing here blocks the build work above.
    Also the **winter track and drifts** (note 147, R7): `winter-night-track.png` and `winter-drifts.png`, before and after.
    And the **fish pond** (#950, note 93): `fish-pond-game.png`, `fish-pond-fish-moving.gif`; and **one shop screen** for every
    counter (note 153): `shop-one-*.png`, `shop-two-*.png`, `shop-three-*.png`; the greetings are in `shop-keepers.json`.
-   And the **portraits** of all 30 people (note 15): `portraits-all.png`. The first twelve are seen and mostly okay as
-   placeholders. The owner's pencil drawings replace them as they come (sheets: `art-source/build/portrait-sheets/`).
+   And the **last 26 pieces of furniture** (note 154): `furniture-154-game-day.png` and `furniture-154-game-night.png`.
 2. **Play comments, round two** (note 150): all 25 built or answered. List in handoff `2026-12-28b.md`.
 3. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
    hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.

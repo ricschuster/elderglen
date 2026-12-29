@@ -81,6 +81,7 @@ import {
   type FurnitureSave,
 } from "./furniture";
 import type { Mailbox, MailEntry } from "./mail";
+import { stashMisfits } from "./homeplace";
 import { loadCabinBook, type CabinBook } from "./cabins";
 import { loadLostFound, saveLostFound, type LostFound } from "./lostfound";
 import type { Friendship } from "./friendship";
@@ -1557,6 +1558,7 @@ export function deserialize(text: string): GameState | undefined {
   giveBedroomBeds(g);
   // A farm from before the trunk gets it here, once (note 148).
   giveTrunk(g);
+  stashMisfits(g);
   return g;
 }
 
