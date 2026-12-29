@@ -96,6 +96,8 @@ jobs:
       - run: npm run build
       - run: npm run overview:check
       - run: npm run valley-map:check
+      - run: npm run wiki:check
+      - run: npm run guide:text:check
 
   checks:
     needs: [changes, repo-hygiene, build]

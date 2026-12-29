@@ -217,7 +217,6 @@
     "furnace": "Smelts ore into bars.",
     "geode-crusher": "Cracks open geodes.",
     "gold-bar": "Smelted from gold ore in a furnace.",
-    "grass-starter": "Use it on free farm ground to grow a patch of grass. It spreads by itself.",
     "hardwood": "Dense wood from a tree that needs a good axe.",
     "hay": "Feed for animals.",
     "honey": "Made by bees in a bee house.",
@@ -296,6 +295,7 @@
     "spiny-shrimp": "A shellfish caught in traps. Sells for 100 coins.",
     "stone-chest": "A chest for storing things. It cannot be sold.",
     "warp-totem-beach": "A totem that carries you to the beach. It cannot be sold.",
-    "wax": "Beeswax from the apiary. Sells for 40 coins."
+    "wax": "Beeswax from the apiary. Sells for 40 coins.",
+    "grass-starter": "Use it on free farm ground to grow a patch of grass. It spreads by itself."
   }
 }

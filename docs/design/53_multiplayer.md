@@ -190,7 +190,7 @@ not built in M4. The pros and cons, so the idea is not lost:
    **Built (2026-11-18, issue 965).** `src/core/room.ts`: `Room` (`join(name, rejoinId?)`, `disconnect`,
    `receive`, `hostIntent`, `tick`, `drain`, `position`, `ids`, `connectedIds`) over a `RoomWorld` adapter
    (`day`, `snapshot`, `apply`, optional `step`, `addPlayer`). `src/core/protocol.ts` (re-exported by
-   `src/net/protocol.ts`): `ClientMsg`, `ServerMsg`, `Intent`, `encode`, `decodeClient`. Delta format: a `snap`
+   `src/core/protocol.ts`): `ClientMsg`, `ServerMsg`, `Intent`, `encode`, `decodeClient`. Delta format: a `snap`
    of positions every tick (with the jam `pass` ids), world changes as `applied` intents sent to everyone,
    `rejected` to the sender only, the full `farm` text only on join or rejoin and on a day change for a guest
    marked `away`; other guests get a small `day` message. Tests: `tests/room.test.ts`. Left: a `RoomWorld`

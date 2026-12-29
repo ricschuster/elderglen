@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-29",
   "about": "Hand-kept map of the design. Edit this file, then run npm run overview. Issue titles and states come from docs/overview-issues.json, refreshed with npm run overview:refresh (needs gh). npm run overview:check fails if a note, heading, area or issue reference is wrong, or if overview.html is stale.",
   "groups": {
     "core": "Core loop",
@@ -80,11 +80,6 @@
           "s": "decided",
           "t": "First playable has two seasons",
           "ref": "03_milestones.md#First playable scope"
-        },
-        {
-          "s": "open",
-          "t": "Autumn and winter crops and forage",
-          "issue": 61
         }
       ],
       "deps": ["day-farming"],
@@ -129,8 +124,8 @@
       "name": "Village hall and bundles",
       "group": "core",
       "pos": [260, 330],
-      "built": "partial",
-      "builtNote": "Bundles 1 to 26 can be filled in code (2026-11-12), with room rewards, the hand-in, the Crystalarium and Guests' Board +500 friendship. The Last Seat opens after all the other bundles. The exit test for M3b is the owner's play, not yet done.",
+      "built": "done",
+      "builtNote": "Bundles 1 to 26 can be filled, with room rewards and the hand-in; the Last Seat opens after all of them and its numbers are settled (note 16, 2026-12-22). All six rooms are drawn ruined and restored. Left: the owner's play (#951).",
       "summary": "Six rooms, 30 bundles, ending at The Last Seat, the one gate to ring 2.",
       "items": [
         {
@@ -162,22 +157,6 @@
           "s": "proposed",
           "t": "Every item, count and reward is a placeholder",
           "ref": "16_bundles.md#Rooms and bundles"
-        },
-        {
-          "s": "open",
-          "t": "Item pools, Last Seat numbers and pacing",
-          "issue": 181
-        },
-        {
-          "s": "open",
-          "t": "Does the Last Seat need a bundle from every room?",
-          "ref": "16_bundles.md#Open questions",
-          "issue": 181
-        },
-        {
-          "s": "open",
-          "t": "Bundle data model (the next-payoff item)",
-          "issue": 179
         },
         {
           "s": "open",
@@ -290,8 +269,8 @@
       "name": "Valley and town map",
       "group": "world",
       "pos": [260, 60],
-      "built": "partial",
-      "builtNote": "Every home valley map is built to shell level, and the interiors are built from the checked plans (2026-11-12). Villagers stand at festival spots and march in the Hat Parade; the Secret Woods now has its pond fish and creatures (2026-11-14), and committed map JSON is the source (ADR 0014). The owner has not played them.",
+      "built": "done",
+      "builtNote": "Every home valley map and interior is built. The village, the wild areas and the interiors are in the new art (notes 126, 136, 142, 147). The committed map JSON is the source (ADR 0014). Left: the owner's looks.",
       "summary": "Separate areas joined by exits, buildings as interiors. Nine valley areas on eight maps (the Beach shares the River delta map), one river line, ring 2 across the bridge.",
       "items": [
         {
@@ -466,8 +445,8 @@
       "name": "Story, lore and ending",
       "group": "world",
       "pos": [500, 60],
-      "built": "none",
-      "builtNote": "",
+      "built": "partial",
+      "builtNote": "Ring 1's story is built (note 143, 2026-12-23): the story pieces of note 113, the found pages, songs and inscriptions of note 144, the hall room scenes, the bridge scene, the letter and the ending. Rings 2 and 3 are settled in outline only (note 149).",
       "summary": "A cozy valley, a missing relative, the Dawn Carriers and a dark lord who is never seen in ring 1.",
       "items": [
         {
@@ -506,7 +485,7 @@
       "group": "world",
       "pos": [500, 330],
       "built": "none",
-      "builtNote": "",
+      "builtNote": "Rings 2 and 3 are settled in outline with the owner (note 149, 2026-12-27). Nothing is built.",
       "summary": "Ring 1 is the home valley and Hearthwell. Ring 2 is a haven; ring 3 is late and optional.",
       "items": [
         {
@@ -530,9 +509,9 @@
           "issue": 20
         },
         {
-          "s": "open",
-          "t": "What is community centre 3?",
-          "issue": 5
+          "s": "decided",
+          "t": "Centre 3 is the lamps of the old road's houses, and ring 3 brings the alliance back (outline)",
+          "ref": "149_ring2_and_3_lore.md"
         }
       ],
       "deps": ["hall-bundles", "story"],
@@ -543,8 +522,8 @@
       "name": "Cast and villagers",
       "group": "people",
       "pos": [740, 330],
-      "built": "none",
-      "builtNote": "The 30 people have data (villagers.json), friendship, gifts and Hearthwell gates. Heart events are written for all 30 (2 and 6 hearts; 62 events with real rewards, 2026-11-14), split into one file per person. Dialogue lines and voice sheets are not written.",
+      "built": "done",
+      "builtNote": "All 30 people have schedules, friendship, gifts, a voice sheet (note 145), everyday lines in their own voice and five written heart events each (150 in all, 2026-12-23).",
       "summary": "About 30 named villagers in ring 1. Almost none are named.",
       "items": [
         {
@@ -619,10 +598,6 @@
           "s": "decided",
           "t": "Heart events: 62 events with real rewards (seven taught dishes, decor keepsakes, hats, bait, lures), four rain events at 4 hearts, one file per person; the owner still edits seeds and windows",
           "ref": "62_heart_events.md#Decided (2026-11-06)"
-        },
-        {
-          "s": "open",
-          "t": "Heart events at 4, 8 and 10 hearts wait for the voice sheets (M3d)"
         }
       ],
       "deps": ["valley-map", "dialogue"],
@@ -633,8 +608,8 @@
       "name": "Dialogue and voice",
       "group": "people",
       "pos": [740, 190],
-      "built": "none",
-      "builtNote": "",
+      "built": "partial",
+      "builtNote": "Every villager's everyday talk, gift lines and heart events are written (note 145) and were put into plain words on 2026-12-28 (note 150).",
       "summary": "Authored lines in priority tiers, capped branching talks, and a voice sheet per character.",
       "items": [
         {
@@ -666,8 +641,8 @@
       "name": "Friendship and marriage",
       "group": "people",
       "pos": [740, 520],
-      "built": "partial",
-      "builtNote": "Marriage is built to shell level with placeholder text and art (2026-11-14, #934 to #939): bouquet at 8 hearts, promise token (5,000g, rain peddler stall in Hearthwell) at 10, the wedding three days later, the spouse room, daily kiss and chores, the 12.5 heart elderfruit, divorce at the hall ledger (tile 30,5, 50,000g, cancel before day end, divorce chest), and up to two children from the house tier 2 nursery. Real lines, events and art wait for M3d.",
+      "built": "done",
+      "builtNote": "Courtship, wedding, spouse life, divorce and children are built (note 12), with written text since 2026-12-23. Left: the owner's play.",
       "summary": "Friendship rides on the cast; marriage follows Stardew's shape in our own content.",
       "items": [
         {
@@ -730,7 +705,7 @@
       "group": "systems",
       "pos": [260, 520],
       "built": "partial",
-      "builtNote": "Built 2026-11-08: 120 floors in bands, health, three weapon families in five tiers, the trainer, creatures, the Combat skill and defeat. Since then: camps and special floors, lightning rod and storm strikes, placeable lights, rings from the trainer and the slayer goals, the Crabshell ring, bombs, gem nodes and artifact spots (2026-11-12). Woods creatures arrived 2026-11-14. The Diamond gem was built 2026-11-17 (node, monster drop, Crystalarium copy); the shrine and evaluation scene are not built.",
+      "builtNote": "Built 2026-11-08: 120 floors in bands, health, three weapon families in five tiers, the trainer, creatures, the Combat skill and defeat. Since then: camps and special floors, lightning rod and storm strikes, placeable lights, rings from the trainer and the slayer goals, the Crabshell ring, bombs, gem nodes and artifact spots (2026-11-12). Woods creatures arrived 2026-11-14. The Diamond gem was built 2026-11-17 (node, monster drop, Crystalarium copy); the ancestors' shrine is built (note 83).",
       "summary": "Opens Spring day 5, 120 floors in three bands. Combat is real-time, gentle and optional, and mining works without it.",
       "items": [
         {
@@ -993,7 +968,7 @@
       "group": "systems",
       "pos": [500, 520],
       "built": "partial",
-      "builtNote": "Built 2026-11-08: coop and barn with tiers, animals, incubator, hay silo, animal-goods machines and cooking. Since then: the heater (2,000g as the keeper's list), the Crystalarium, the tapper (Foraging 4), a tea bush, the garden pot, the herb stall and many recipes (2026-11-12 to 2026-11-14). Animal professions are not built.",
+      "builtNote": "Built 2026-11-08: coop and barn with tiers, animals, incubator, hay silo, animal-goods machines and cooking. Since then: the heater (2,000g as the keeper's list), the Crystalarium, the tapper (Foraging 4), a tea bush, the garden pot, the herb stall and many recipes (2026-11-12 to 2026-11-14). Animal professions are built.",
       "summary": "Machines, cooking, coops and bees. Needed by many bundles. Animals are designed in 23_animals.md; processing and cooking are not.",
       "items": [
         {
@@ -1155,8 +1130,8 @@
       "name": "Festivals and minigames",
       "group": "systems",
       "pos": [500, 680],
-      "built": "partial",
-      "builtNote": "All eight festivals are built as screens and now on their maps (2026-11-12 to 2026-11-14): villagers stand at spots, the Hat Parade march (the player joins), Harvest Showing judging with eight groups, rotating token counter, odd and even-year hedge mazes with chests, hunt, cake table, lantern floating and ice fishing. Multiplayer counts wait for M4 and the owner's play.",
+      "built": "done",
+      "builtNote": "All festivals are built on their maps, the Night Market included, with joining and the Feast gift exchange (notes 82 and 105). Left: multiplayer counts (M4), a first minigame (#134) and the owner's play.",
       "summary": "Two festivals a season; the Hat Parade comes first.",
       "items": [
         {
@@ -1238,7 +1213,7 @@
       "group": "craft",
       "pos": [740, 60],
       "built": "partial",
-      "builtNote": "Placeholder art drawn in code, with a polish pass on people, animals, creatures, crops, forage and tiles, fish art for all 52 fish, pond art and a painted map pipeline (2026-11-13). A move to PNG sprite sheets is designed (note 115, 2026-11-29), not built. A witch pixel portrait test exists. Audio first pass built (note 107).",
+      "builtNote": "The new art (ADRs 0018 and 0019) is in for the farm, village, wild areas, interiors, people, animals, creatures, crops, icons and the interface. Left: the fish pond and the owner's looks. Audio first pass built (note 107).",
       "summary": "PNG sprite sheets seeded from the code art, drawn by Claude; autotile land; 16x32 walking people.",
       "items": [
         {
@@ -1280,7 +1255,7 @@
       "group": "craft",
       "pos": [20, 740],
       "built": "partial",
-      "builtNote": "Runs in the browser and as an Android app (Capacitor, ADR 0008), installed on three tablets. The real-tablet play check is not done (#523). An in-house wiki (note 100) is built for every category, with a picture for every item.",
+      "builtNote": "Runs as a desktop app (Electron, ADR 0016), as an Android app (Capacitor, ADR 0008) and in the browser. The full day of play on a tablet is not done (#523). The wiki (note 100) is built for every category.",
       "summary": "Browser and tablet; installed wrapper later.",
       "items": [
         {

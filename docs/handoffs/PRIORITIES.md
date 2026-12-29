@@ -86,10 +86,10 @@ hosting spike (#948).
 Decisions from 2026-11-18 (shrine, Diamonds, Feast caps, two-player wedding) are in notes
 12, 53 and the archive. The parked M4 and spouse build list is in `PRIORITIES_LATER.md`.
 
-## Milestone order (ADR 0012)
+## Milestone order (ADR 0020)
 
-M3 (close out: the owner's play), M3b ring 1 systems, M4 multiplayer, M3c story and
-ending, M3d polish, then M5 and M6. Map areas (notes 71 to 78) are M3b.
+M3 and M3b (close out: the owner's play), M3c story and ending (built, note 143), M4
+multiplayer, M3d polish, then M5 and M6. Map areas (notes 71 to 78) are M3b.
 
 ## After M3b
 

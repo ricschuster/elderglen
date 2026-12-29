@@ -171,7 +171,7 @@
     "text": "An egg fried in the pan, simple and quick."
   },
   "fiber": {
-    "text": "Pulled from weeds and long grass."
+    "text": "Cut weeds to get it. Grass gives none."
   },
   "furnace": {
     "text": "Smelts ore into bars."
@@ -297,7 +297,7 @@
     "text": "A ring that gives off a little light."
   },
   "magnet-ring": {
-    "text": "A ring that draws things towards you."
+    "text": "A ring that draws things toward you."
   },
   "sturdy-band": {
     "text": "A plain ring for fighters."
@@ -306,7 +306,7 @@
     "text": "A flower dried flat between pages."
   },
   "faded-ribbon": {
-    "text": "A ribbon with its colour worn away."
+    "text": "A ribbon with its color worn away."
   },
   "plain-bait": {
     "text": "Bait for the fishing rod."
@@ -518,5 +518,8 @@
   "hearthsilver-ore": {
     "text": "A pale ore that glows faintly warm. Ember Lanterns, rare fiery cousins of the Lanternmoth, carry a lump each.",
     "draft": true
+  },
+  "grass-starter": {
+    "text": "Use it on free farm ground to grow a patch of grass. It spreads by itself."
   }
 }

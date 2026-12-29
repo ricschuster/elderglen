@@ -556,7 +556,7 @@ Check: `scripts/playtest/cast.mjs`, `scripts/playtest/dark.mjs`, `tests/nearest-
 | "Take it to the Hearth": which way? | 3 | The goal line ends with the first stretch of the way on foot, "(go west)", outdoors and in the hall |
 | Lost on the way to the delta | 3 | A place picked on the Map says its way: "From here: south, west, then south." |
 
-Check: `scripts/playtest/ways.mjs`, `tests/furnace.test.ts`, `tests/homeway.test.ts`.
+Check: `scripts/playtest/ways.mjs`, `tests/homeway.test.ts`.
 
 **Player 25** (keys, the farm of day 29, into the mine; not a pass): frustration 4 of 5, "nearly all from the mine; without
 it about 2". Would play on for the farm, the fishing and the hall.

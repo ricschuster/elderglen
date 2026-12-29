@@ -1,6 +1,6 @@
 # 143 Ring 1 completion run
 
-Status: running from 2026-12-22. This note carries the state of the run, so a fresh session or a
+Status: blocks A to E built by 2026-12-23. Left: F3 (`all.mjs` on the final code) and the owner's looks. Running from 2026-12-22. This note carries the state of the run, so a fresh session or a
 shortened context can go on from it. Tick the list as packages land.
 
 ## Owner rulings (2026-12-22)

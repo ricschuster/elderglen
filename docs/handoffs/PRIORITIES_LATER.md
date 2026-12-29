@@ -6,19 +6,19 @@ The owner can ask for any of it; show it when the NOW list is done.
 
 ## Other open items (after M3b)
 
-1. **Completion tracker (#196).** Built (PR #573). Left: real lines and art with the
-   voice sheets, a browser look at the summit scene and layout.
-2. **Story spine.** Warden head (#177), sea elf (#176) and Rosmarin (#178) settled bar
-   small items. The third community project (#5) waits for ring 2 (M5). Needed before
-   slice 5 (note 33).
+1. **Completion tracker (#196).** Built (PR #573), its summit lines written 2026-12-22 (note 143). Left:
+   the owner's look at the summit scene and the tracker layout.
+2. **Rings 2 and 3 (note 149).** Settled in outline 2026-12-26 and 27: Evenglade, the five lands, the three
+   peoples, centre 2 (the crossroads) and centre 3 (the lamps, #5). Left: note 149's open list, starting with the
+   stories of the road's houses, and its "Changes to pass on" to notes 00, 01, 03, 09, 113 and 114.
 2b. **Ancestors' shrine (note 83).** Built to shell level 2026-11-18 (core, scene, farm hook, tests). Owner to confirm the
    placeholders listed in note 83 "Built status" (tiles, candle minimum, point total, trigger, redo). Left: art,
    real lines, the Diamond's name, fishing-chest source, camp chest items (note 22).
 3. **Map areas (notes 71 to 78).** All built to shell level (#636 to #646, #649, #661).
    Left items are in each note's "Built status". Build detail is in the archive.
 4. **Art direction and audio plan.** Character art (note 15), hall rooms (#335),
-   placeholder swap, audio (#527).
-5. **Ring 2 shape and travel (#20, M5).** Parked until slice 3 is played.
+   audio (note 107; #527 closed).
+5. **Ring 2 shape and travel (#20, M5).** Outline in note 149; the build waits for M5.
 
 ## Layout and tiles track (note 81)
 
