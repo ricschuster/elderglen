@@ -173,11 +173,13 @@ the quiet counter to the shadow's small wrongs.
   that room mends the bridge, with one gate and no second room behind it. It is
   the hardest and latest thing in ring 1. Individual regions are then gated by
   their own tool or bridge upgrade. See `16_bundles.md`.
-- Ring 2 regions (decided 2026-10-27): all four kinds are wanted, with about
-  two reachable first. An elven woodland haven (where the relative retired), a
-  mountain pass (dwarves, ore, mushrooms), a river marsh and a coast or lake.
-  Which two come first, and how each is gated, is for the ring 2 design (#20).
-- Ring 3 stays behind centre 2, optional and late.
+- Ring 2 regions (decided 2026-12-26, `149_ring2_and_3_lore.md`, replaces the four
+  kinds of 2026-10-27): Evenglade, where the relative retired, and five lands around
+  it. North are the dwarves' (a mountain road, then their city, which is also the
+  mines), south the elves' (the river marsh, then the coast), and the plains are the
+  humans'. The marsh opens first. How each is gated is for the ring 2 design (#20).
+- Ring 3 stays behind centre 2, optional and late. It opens when all three branches
+  (dwarves, elves, humans) are solved, because the road east needs all three peoples.
 - The last room opens the road by mending the old bridge. This ties to the
   bridge-upgrade gating and is easy to read on the map. Its last bundle, The
   Long Road, gives a letter to the elves from Old Greencoat.
@@ -252,7 +254,7 @@ the same kind are not alike.
   Wizard's Tower in Stardew Valley, then changed so the idea is our own). She
   teaches the player to grow rings of toadstools on the farm. Each ring
   carries the player to a matching ring far away. The player pays for them
-  with rare items, many of them the ones her odd requests bring in, and each
+  with gold and rare goods from the place the ring leads to (2026-12-26), and each
   is built from something local: mountain stone, beach shells, elf-garden
   moss.
   There are four, set on the farm (decided 2026-10-28): mountain (the
@@ -437,7 +439,8 @@ nothing and she never mentions it (see Neglect).
   when she gives the carrier's mark (for example a new mend on the coat). The
   rest of the coat's change begins at stage 4. Stardew's Qi look is unchanged
   (from memory, unchecked, SC-96).
-- **Her board (decided, 2026-11-09).** It stands in a room of her base in the
+- **Her board (decided, 2026-11-09).** Since 2026-12-26 it is the only board in ring 2, and its
+  tokens the only new currency (`149_ring2_and_3_lore.md`). It stands in a room of her base in the
   ring 2 haven, opened by the carrier's mark, as Stardew's board is in Qi's room
   behind the walnut gate (checked on the saved Special Orders page). Two odd
   orders to pick from, refreshed weekly. They pay in carrier tokens, her own
@@ -551,8 +554,9 @@ nothing and she never mentions it (see Neglect).
   dark lord's name note).
 - **Ring cost (decided 2026-11-09).** Gold plus rare items, as Stardew's
   obelisks do (saved Wizard's Tower page: gold plus items such as Iridium Bar,
-  Clam and Coral). Each ring takes gold, a few rare goods local to its
-  destination, and one item from Rosmarin's odd requests. Exact gold and counts
+  Clam and Coral). Each ring takes gold and a few rare goods local to its
+  destination. The item from Rosmarin's odd requests is dropped (owner, 2026-12-26,
+  `149_ring2_and_3_lore.md`, "One board and one currency"). Exact gold and counts
   come at tuning (note 07); the gold should sit below Stardew's, as the pin's
   price does.
 - **Ring look (decided 2026-11-09).** All four are the same toadstool ring on
@@ -693,7 +697,7 @@ mixed groups.
 | Librarian | Hearthwell | Male |
 | Smith dwarf (tools and lamps) | Mountains | Female |
 | Stonekeeper dwarf (bridges and stonework) | Mountains | Male |
-| Elf house heads (the number is not fixed) | Ring 2 | Mixed |
+| Heads of the elves' four Keepings | Ring 2 | Mixed |
 | Odd one-off elf, sells the Homeward pin | The beach, ring 1 | Female (decided) |
 | Valley Brimmers (the hatted folk) | Valley | Mixed, no list yet |
 | Other couriers (the Dawn Carriers) | The road | Mixed |

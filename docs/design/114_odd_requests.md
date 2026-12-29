@@ -1,5 +1,11 @@
 # 114. Rosmarin's odd requests (note 113 open item)
 
+**Superseded in part (owner, 2026-12-26, `149_ring2_and_3_lore.md`, "One board and one currency").** Rosmarin's weekly board, her
+odd marks and the ring parts on her shelf are dropped. Ring 2 has one board and one currency: Aldreth's board, which pays
+carrier tokens. Every ring costs gold and rare goods from the place it leads to. Still open: whether Rosmarin's requests appear on
+that board, whether her challenge shrine stays, and whether Aldreth's shop takes over the useful goods listed below. The rest of
+this note is kept as the record and as material for that shop.
+
 Drafted and settled with the owner on 2026-11-25. Feeds the fairy ring prices (notes 09 and 113).
 Stardew claims are from the saved Special Orders and Qi's Walnut Room pages (read 2026-11-25).
 

@@ -83,8 +83,10 @@ Layers share one core: the day cycle, farming, and community bundles.
 
 1. **Layer 1, home valley (ring 1).** Farm, village, village hall (centre 1),
    basic foraging, fishing and animals. Open from the start.
-2. **Layer 2, the regions (ring 2).** About 4 or 5 biomes gated by tool or
-   bridge upgrades. Centre 2 sits at a crossroads and draws on several regions.
+2. **Layer 2, the regions (ring 2).** Evenglade, the elves' stronghold, as the
+   player's base, and five lands around it. Centre 2 is the crossroads outside
+   Evenglade, which fills up again as the player opens the lost ways (settled in
+   outline 2026-12-26, `149_ring2_and_3_lore.md`).
 3. **Layer 3, the dark edge (ring 3).** Optional, late, high risk, entered in
    runs. Centre 3 is the lamps of the old road's houses, the last of them in
    Highsill (settled in outline 2026-12-26, `149_ring2_and_3_lore.md`). The war there does
