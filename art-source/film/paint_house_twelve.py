@@ -181,15 +181,17 @@ def person(s, x, y, size, yaw, flip, skin, cloth, z, roll=0, face=None, **kw):
 
 def back_row(s):
     """Those who could not get nearer: small, dark, only a brow or a cheek caught."""
-    for x, y, n, flip, skin, hair, cloth, seed, eyes in (
-        (22, 150, 32, True, "tan", "dark", "umber", 1, 1.0), (214, 134, 31, True, "fair", "ginger", "slate", 2, 1.0),
-        (118, 118, 30, True, "deep", "crow", "wine", 3, 1.0), (606, 86, 31, False, "pale", "silver", "slate", 4, 1.0),
-        (538, 84, 30, False, "olive", "dark", "umber", 5, 1.0),
+    plain = (30, 0, 1.0, 1.0, 0.0)
+    # The last five: turn, tilt, jaw, brow, years.
+    for x, y, n, flip, skin, hair, cloth, seed, eyes, (yaw, roll, jaw, brow, age) in (
+        (22, 150, 32, True, "tan", "dark", "umber", 1, 1.0, plain), (214, 134, 31, True, "fair", "ginger", "slate", 2, 1.0, (46, -9, 0.88, 0.7, 0.0)),
+        (118, 118, 30, True, "deep", "crow", "wine", 3, 1.0, plain), (606, 86, 31, False, "pale", "silver", "slate", 4, 0.8, (42, -8, 0.92, 1.7, 1.0)),
+        (538, 84, 30, False, "olive", "dark", "umber", 5, 1.0, (20, 10, 1.14, 1.7, 0.3)),
     ):
-        f = person(s, x, y, n, 30, flip, skin, cloth, -8 if x > 300 else 4)
+        f = person(s, x, y, n, yaw, flip, skin, cloth, -8 if x > 300 else 4, roll, {"jaw": jaw})
         bust(s, f, cloth, skin, 1.0, seed=60 + seed)
         front = short_hair(s, f, hair, 0, seed=70 + seed)
-        big_face(s, f, skin, eyes, -0.5, -0.4, "small" if seed % 2 else "calm", "umber", hair)
+        big_face(s, f, skin, eyes, -0.5, -0.4, "small" if seed % 2 else "calm", "umber", hair, brow, 0.0, age)
         front()
 
 
@@ -206,10 +208,15 @@ def father_and_child(s, k):
     for a, b in ((38, 34), (92, 98)):
         s.limb([(a + (6 if a < 60 else -6), 118, 8), (a, 138, 8), (b, 172, 6.5)], "umber", 0.2, [([(a - 7, 136), (a + 7, 138)], 1.8, -2.4)], cast=(2, 3, 1.0))
     for x, q in ((34, 1), (98, -1)):  # small shoes, and his hands holding them safe
-        s.part([(x - 7, 166), (x + 6, 165), (x + 7, 176), (x + 5, 184), (x - 6, 184), (x - 8, 176)], "leather", 0.3, 5, cast=(1, 3, 1.1))
         s.limb([(x - q * 20, 214, 11), (x - q * 14, 188, 8), (x - q * 8, 164, 6)], "teal", 0.2, [([(x - q * 26, 194), (x - q * 4, 190)], 2, -3)], cast=(2, 4, 1.1))
         for i in range(4):
             s.limb([(x - q * 7, 152 + i * 4, 2.6), (x + q * 1, 150.5 + i * 4, 2.4), (x + q * 6, 152 + i * 4, 1.9)], "brown", 0.5 - 0.3 * (i % 2), rim=1.0, cast=(0, 1, 0.8))
+        p = lambda pts, x=x, q=q: [(x - q * a, b, *r) for a, b, *r in pts]  # noqa: E731
+        s.limb(p([(0, 170, 5.4), (1, 176, 5.0)]), "wool", 0.5, rim=1.2, cast=(1, 2, 0.8))
+        shoe = s.part(p([(-7, 177), (4, 174), (8, 179), (15, 183), (18, 188), (15, 192), (2, 192), (-7, 189)]), "rust", 0.5, 5, cast=(1, 4, 1.3))
+        s.stroke(p([(-7, 190), (3, 192), (16, 191)]), -2.2, shoe)
+        s.stroke(p([(-5, 179), (4, 177), (8, 181)]), 0.9, shoe)
+        s.ink(p([(3, 181), (7, 184)]), "linen", 0.3)
     c = Head(68, 58 - k, 39, 30, 5, True, jaw=0.9)
     s.limb([(63, 68, 6.5), (64, 82, 9)], "deep", -0.5)
     s.part(c([(-0.3, 0.0), (0.1, -0.12), (0.46, 0.02), (0.6, 0.36), (0.5, 0.66), (0.28, 0.72), (0.1, 0.4)]), "crow", -0.2, 7, tex=1.4, seed=43)
@@ -223,7 +230,7 @@ def father_and_child(s, k):
 
 
 def young_man(s):
-    f = person(s, 172, 146, 44, 34, True, "fair", "wine", 34, -3)
+    f = person(s, 172, 146, 44, 24, True, "fair", "wine", 34, 8, {"jaw": 1.12, "wide": 0.95})
     bust(s, f, "wine", "fair", 1.05, seed=44)
     # He ran out with his coat open: a waistcoat, a shirt, two long lapels.
     s.part([(158, 172), (184, 172), (192, 230), (198, 362), (158, 362), (152, 230)], "moss", -0.4, 12, [([(172, 200), (174, 340)], 2, -3), ([(162, 220), (164, 340)], 3, 3)], smooth=False)
@@ -233,7 +240,7 @@ def young_man(s):
     s.part([(158, 162), (146, 172), (140, 192), (150, 212), (156, 250), (156, 362), (147, 362), (146, 240), (140, 208), (130, 190), (138, 170)], "wine", 0.5, 5, cast=(3, 3, 1.1))
     s.part([(182, 162), (194, 172), (202, 194), (196, 214), (198, 250), (202, 362), (193, 362), (190, 250), (184, 214), (177, 200), (186, 184)], "wine", 0.7, 5, cast=(-3, 3, 1.1))
     front = short_hair(s, f, "blond", 0.2, seed=45)
-    big_face(s, f, "fair", 1.0, -0.7, -0.4, "wonder", "slate", "ochre", 1.1, 0.02)
+    big_face(s, f, "fair", 1.0, -0.7, -0.4, "half", "slate", "ochre", 1.6, 0.008, 0.3)
     front()
 
 
@@ -431,6 +438,10 @@ def aldreth(s, mouth="smile", eyes=1.0):
     s.limb([(284, 184, 17), (268, 220, 14.5), (258, 204, 11.5), (258, 197, 11)], "post", 0.3, [([(256, 216), (282, 224)], 3, -4.4), ([(270, 194), (290, 206)], 3, -3.6), ([(262, 226), (276, 208)], 2.4, 3)], cast=(3, 7, 1.4, 2))
     arm = (XX < 300) & (YY > 170) & (YY < 240) & (s.mat == NAMES["post"]) & (s.pos[:, :, 2] == 86)
     patch(s, [(266, 212), (282, 206), (286, 224), (270, 232)], "dusk", 0.1, arm, 87)
+    # The forearm comes up from behind the ring: sleeve, cuff and wrist, into the fist that lamp_hand paints.
+    s.limb([(287, 202, 13), (279, 189, 11.5), (273, 181, 10)], "post", 0.4, [([(268, 192), (288, 184)], 2.4, -3.4)], cast=(3, 5, 1.2, 2))
+    s.limb([(272, 180, 8.4), (268, 175, 7.6)], "linen", 0.3, cast=(1, 2, 0.8))
+    s.limb([(267, 174, 5.8), (262, 169, 6)], "fair", 0.2)
 
 
 def grip(s, x, y, q):

@@ -407,7 +407,10 @@ def widow(s, k):
     hx, hy = g([(-8, -106)])[0]
     f = Head(hx, hy, 37 * c, 26, -9)
     s.part(f([(0.0, -0.04), (0.36, 0.0), (0.56, 0.28), (0.54, 0.66), (0.36, 0.76), (0.2, 0.4)]), "silver", -0.6, 6, cast=(4, 3, 1.1, 2))
-    big_face(s, f, "fair", 0.4, -0.3, 0.9, "calm", "slate", "ash", 1.0, 0.004, 1.0, 0.8, pinch=0.6)
+    big_face(s, f, "fair", 0.4, -0.3, 0.9, None, "slate", "ash", 1.0, 0.004, 1.0, 0.8, pinch=0.6)
+    mx, my = f.on([(0.0, 0.79)], 0.3)[0]
+    for d in range(-2, 3):  # so small, a mouth is one level line
+        T.dot(s, round(mx) + d, round(my), "lipred", -0.4 if abs(d) < 2 else 0.4, True)
     top = s.part(f([(-0.37, 0.28), (-0.41, 0.08), (-0.22, -0.09), (0.1, -0.13), (0.42, -0.02), (0.57, 0.26), (0.55, 0.62), (0.44, 0.68), (0.36, 0.4), (0.2, 0.2), (0.0, 0.1), (-0.2, 0.13), (-0.31, 0.21)]), "silver", 0.2, 6, cast=(0, 2, 0.7))
     K.strands(s, top, [f([(-0.1, -0.02), (0.14 + d, 0.03 - d * 0.5), (0.38 + d * 0.6, 0.26), (0.48 + d * 0.5, 0.58)]) for d in (0, 0.07, 0.14)], (-1.0, 0.7), 75)
     T.ear(s, f, "fair", False, 0.31)
@@ -507,6 +510,8 @@ def shade(s):
     x, z = CANDLE
     glow = 1.5 * toward(p, (x, TABLE[4] + 32, z), 112, 0.4, n)
     glow = glow * (1 - 0.6 * s.sunless) * np.where(s.mat == NAMES["stone"], 0.55, 1)
+    # The board keeps the candle off the flags before its near end.
+    glow = np.where(s.mat == NAMES["flag"], glow * np.interp(YY, [284, 306], [1, 0.35]), glow)
     glow = glow / (1 + 0.25 * glow)
     day = 1.15 * toward(p, (0, 235, Z1 + 40), 420, 0.42, n)
     slit = 0.3 * toward(p, (X0 - 20, 240, 560), 300, 0.3, n)

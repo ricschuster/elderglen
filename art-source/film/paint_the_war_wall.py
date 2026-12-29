@@ -242,7 +242,9 @@ def pair(s, k):
     g = Head(404, 192 + b, 33, 30, -27, jaw=0.95)
     s.part(g([(-0.1, -0.08), (0.3, -0.06), (0.56, 0.2), (0.6, 0.7), (0.5, 1.12), (0.3, 1.1), (0.2, 0.6)]), "chestnut", -0.5, 7, cast=(4, 4, 1.2))
     SKIN[0] = "fair"
-    big_face(s, g, "fair", 0.0, 0, 0, "calm", "umber", "chestnut", 0.9, 0.01, 0.2)
+    big_face(s, g, "fair", 0.0, 0, 0, "calm", "umber", "chestnut", 1.0, 0.004, 0.7)
+    for pts in ([(0.10, 0.545), (0.18, 0.56), (0.26, 0.54)], [(0.10, 0.67), (0.14, 0.72), (0.155, 0.79)]):  # not a girl: a woman who has done this for years
+        s.stroke(T.spline(g.on(pts, 0.27), 5), -0.7)
     m = s.part(g([(-0.38, 0.3), (-0.42, 0.1), (-0.24, -0.08), (0.08, -0.13), (0.4, -0.02), (0.57, 0.26), (0.6, 0.66), (0.52, 1.02), (0.42, 0.96), (0.42, 0.6), (0.34, 0.36), (0.2, 0.2), (0.0, 0.11), (-0.2, 0.13), (-0.32, 0.22)]), "chestnut", 0.4, 6, cast=(0, 2, 0.7))
     K.strands(s, m, [g([(-0.1, -0.03), (0.2 + d, 0.06 - d * 0.4), (0.4 + d, 0.4), (0.46 + d, 0.9)]) for d in (0, 0.06, 0.12)], (-1.0, 0.8), 66)
     s.limb([(*p, r) for p, r in zip(g([(-0.1, 0.05), (-0.24, 0.24), (-0.27, 0.42)]), (1.4, 1.5, 0.6))], "chestnut", 0.7)
@@ -505,12 +507,14 @@ def main():
     assert not (m & taken).any(), "cloak meets smoke"
     taken |= m
     rows, places = [], []
+    # Her hand passes before the man who breathes: those pixels are hers, or his would show as holes in it.
+    hers = K.cells([pic] + [shade(scene({"mender": k}), far(0)) for k in (1, 2)], only=~taken)[2]
     for who, poses, fps, note in (
         ("pair", [1], 0, "slow breath: 0 for 1.6 s, 1 for 1.6 s"),
         ("young", [1], 0, "slow breath: 0 for 1.4 s, 1 for 1.4 s, begun half a second later"),
         ("mender", [1, 2], 5, "draws the thread once: 0, then 1 2 2 2 1 0, at about 1.5 s"),
     ):
-        x, y, m, row = K.cells([pic] + [shade(scene({who: k}), far(0)) for k in poses], only=~taken)
+        x, y, m, row = K.cells([pic] + [shade(scene({who: k}), far(0)) for k in poses], only=~taken & ~hers if who != "mender" else ~taken)
         taken |= m
         rows.append(row)
         places.append({"row": len(rows) - 1, "who": who, "x": x, "y": y, "frames": len(row), "fps": fps, "note": note})

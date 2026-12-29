@@ -154,7 +154,8 @@ def big_face(s, f, skin, eyes=1.0, gaze=0.0, look=0.0, mouth="smile", iris="umbe
         if n > 58:
             T.dot(s, a + (1 if q > 0 else -1), b, "dark", -1.0, True)
     s.stroke(f.on([(0.068, 0.635), (0.072, 0.662)], 0.3), -0.8, m)
-    big_mouth(s, f, m, mouth, lip)
+    if mouth:
+        big_mouth(s, f, m, mouth, lip)
     if n > 60:  # near to, the nose has its own light: the ball, the far edge of the bridge, the wing
         s.stroke(T.spline(f.on([(0.0, 0.47), (0.0, 0.56), (0.002, 0.60)], 0.35), 4), 0.7, m)
         for q in ((-0.006, 0.628), (0.008, 0.628), (0.0, 0.642)):
