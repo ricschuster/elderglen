@@ -1,6 +1,7 @@
 // The drawn portraits in their boxes (note 15, decision 1): the shop and the smithy (144 units), a line of talk (80),
 // a question (112), the Social list (40, met and unmet) and a person's page (120).
-//   STILL=1 node scripts/playtest/portraits.mjs
+//   [TALK=pim,toby] STILL=1 node scripts/playtest/portraits.mjs
+// Ten people talk in one run, others each day (TALK picks them), so it stays under a minute.
 // Picture: art-source/build/review/portraits-in-game.png (python3 with PIL). Exits 1 on a missing portrait or a page error.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -11,7 +12,7 @@ import { Bot, launch, sleepMs, waitHooks } from "./lib.mjs";
 const OUT = "art-source/build/review/portraits-in-game.png";
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const IDS = ["odette", "bramwell", "dunmar", "thalwen"];
-// The shop keepers, each with a line of talk of their own.
+// Everyone else, each with a line of talk to show.
 const KEEPERS = {
   aurelle: "May I see your hands? Good.",
   dilly: "The goats think you got taller.",
@@ -21,8 +22,31 @@ const KEEPERS = {
   rundahl: "A stranger is just a friend who hasn't had tea yet.",
   rushie: "Dry boots again? Ha!",
   tilda: "Measure twice, cut once.",
+  dorrie: "Mind the flour.",
+  fitch: "I shall have to think about it.",
+  alder: "Give it a week. Plants do.",
+  hattie: "In you come, sit, sit!",
+  podge: "Too much salt?",
+  pim: "Bet you can't catch me.",
+  rufus: "So there I was, up the ladder!",
+  wren: "There's a beetle on your boot.",
+  cuthbert: "It is all in the letter.",
+  cordelia: "That sleeve wants taking in.",
+  barnaby: "Has anyone seen my pencil?",
+  linnet: "Can't stop, sorry!",
+  thistle: "Hm? Oh. One more page.",
+  hester: "I know what you did, dear.",
+  walter: "I was not asleep.",
+  toby: "Is it safe?",
+  marl: "Rain later.",
+  aldreth: "Parcel for you.",
 };
 IDS.push(...Object.keys(KEEPERS));
+const NAMES = { aldreth: "Lane" };
+const others = Object.keys(KEEPERS);
+const turn = (Math.floor(Date.now() / 864e5) * 10) % others.length;
+const talkers =
+  process.env.TALK?.split(",") ?? [...others, ...others].slice(turn, turn + 10);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "portraits-"));
 let bad = 0;
 const check = (ok, what) => {
@@ -77,12 +101,11 @@ try {
     await shut(key);
   }
   for (const [id, name, text] of [
-    ["dunmar", "Dunmar", "Quiet, please. Well, you were already quiet."],
     ["thalwen", "Thalwen", "Before I go, may I ask about cows?"],
-    ...Object.entries(KEEPERS).map(([id, text]) => [
+    ...talkers.map((id) => [
       id,
-      id[0].toUpperCase() + id.slice(1),
-      text,
+      NAMES[id] ?? id[0].toUpperCase() + id.slice(1),
+      KEEPERS[id],
     ]),
   ]) {
     await ev(
