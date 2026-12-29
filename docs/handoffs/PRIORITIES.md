@@ -1,95 +1,52 @@
-# Design priority list
+# Priority list
 
-The single live copy. Read it at the start of each session, show the owner the open
-items and the layout track, and ask which to take. Update it in the handoff pull request.
+The single live copy. Read it at the start of each session, show the owner both lists, and
+ask what to take. Update it in the session's last pull request.
 
-Keep this file under about 8 KB. One or two lines per item, with a pointer to the note
-or issue for detail. Move finished items and built-status detail to
-`PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
-handoffs hold that. Full history to 2026-11-11 is in the archive.
+Keep this file under about 8 KB. One or two lines per item, with a pointer to the note or
+issue for detail. Move finished items to `PRIORITIES_ARCHIVE.md` in the same pull request. No
+session log here; the handoffs hold that.
 
-## NOW WITH THE OWNER: play comments, round two (note 150, 2026-12-28)
+## NOW: build work (order set by the owner, 2026-12-29)
 
-All 25 comments built or answered. Left: the owner's play (handoff 2026-12-28b), then note 148's open rows.
+Top to bottom; the first open item is the next task.
 
-## NOW WITH THE OWNER: the wild areas' art (note 147, 2026-12-26)
+1. **Tool pictures per grade** (#1194). One icon per grade for the hoe, watering can, axe, pickaxe and any other tool with
+   grades, so an upgrade can be seen. Approved icon style, shape pass, independent review.
 
-Every outdoor map is finished (#1196 to #1206). Left: the owner's look (`archive/2026-12-26.md`), then R7's leftovers.
+2. **Berry bushes** (owner, 2026-12-27: "great in Stardew"). Today salmonberries and bramble berries only lie on the ground
+   as single wild goods. Wanted: bushes that fill with berries for a few days, spring and fall, and are shaken. A design note
+   first (days, yield, which maps, saved or rolled), then the bush art for each season.
 
-## NOW WITH THE OWNER: play comments (note 146, 2026-12-25)
+3. **Fish pond art** (#950). Needs the owner's Stardew screenshots of a fish pond: empty, stocked, and beside the farmer.
 
-All 38 comments from sections 1 and 2 of `docs/play-checklist.md` are answered or built (#1189 to #1191 and round four).
-Left: the owner's look (tree sway, sounds, shrine, map, tablet), then sections 3 on. The full playtest run (note 143, F3) waits.
+4. **The full playtest run** (note 143, F3), overnight. Never done yet. Script: `playtest-out/overnight/run.sh` (local only).
 
-## FOCUS NOW: biggest payoff art (owner, 2026-12-04)
+5. **Android app: Save to file** probably does nothing (#1192).
 
-The owner, 2026-12-04: the season polish went too far into the weeds. Next sessions are
-**builds only, biggest payoff first**, top to bottom.
+6. **Winter nights and drifts** (note 147, R7): the track almost vanishes between lamps; the blue outline of the drifts is loud.
 
-0. **Screen polish (note 125):** steps 1 to 6, cottage tiers, key frame 1 and the farm wood
-   margin built and approved 2026-12-05 to 07. Every place's build starts from an approved key frame.
-1. **Sheet pipeline: built 2026-12-04** (#1055). Next step: the land (note 115 step 3) with the map art.
-2. **Player and villagers on the note 15 bodies: built 2026-12-04 and 05b** (#1056). Left the
-   owner's look and edits to `src/content/villager-looks.json`.
-2b. **New game screen** (notes 121, 122): built 2026-12-04 to 05m (detail in the archive). Left:
-    garments, creator pickers, mirror and guest variant, lines package, the owner's look.
-3. **Crops: built 2026-12-05d** (note 123). Left the owner's look.
-4. **UI: built 2026-12-05f to m** (note 124). Left the owner's look.
-5. **The village map in the new art.** Pictures in game, ground, roads as the mock, winter
-   track and meandering rivers built and approved 2026-12-07 (notes 127, 128; handoff
-   2026-12-07). **RV6 bank wiggle, walkers' nearer Mountain exit (W1) and the hall wing fade
-   (F1) built 2026-12-07b.** **Farm home settled 2026-12-12:** the cottage as Oriel's house,
-   two floors on one map (note 85), inside follows the outside (note 41 rulings); its
-   interior art waits for the furniture talk.
-5b. **Interiors (owner, 2026-12-13c):** the farm house (notes 133 to 135) and all twelve Hearthwell
-    interiors plus the hall (note 136, V0 to V6) built and approved; house windows built in and
-    approved 2026-12-17c. Left the owner's looks in game (Brimmer houses, healer, library, Outpost,
-    steward). Detail in `PRIORITIES_ARCHIVE.md`.
-5c. **The other buildings (owner, 2026-12-17d), outsides first, interiors later.** (1) farm
-    buildings (note 137, F6 built); (2) the other seven outsides (note 138, O2 to O6 approved); (3)
-    **the interiors (note 142): all drawn and reviewed 2026-12-22; left the owner's looks (list in note 143).**
-6. **Item icons by the new drawing rules (note 115).** Icons, machines, decor, fruit trees,
-   young stages and all five furniture sets done and approved by 2026-12-13 (detail in
-   `PRIORITIES_ARCHIVE.md`). Tree sway redone 2026-12-25 (#1183, owner to judge). Left: the owner's look at the in-game young trees;
-   **creatures in game 2026-12-21** (note 141 C5: sheets, poses, shadows; look and motion approved by the owner); ferns done and approved. **Next: ponds (2)**, which need the owner's Stardew fish pond screenshots (empty, stocked, beside the farmer). **Sellers (note 132):** S1, S2 and
-   S1b built (corners sell their own core set, ruling 5); the stands (S3) are drawn in item 5b.
-6b. **Farm animal pass (note 140):** A1 to A5 built 2026-12-19f to 20d (coop, barn and cows approved); random walk check fixed 2026-12-20e. Left the owner's look at the farm herd in game.
-7. **Map change speed (note 128):** built 2026-12-07; garbage collection measured 2026-12-21, 4 percent at
-   most, nothing to do.
-8. **Night lights built 2026-12-12 and 12h** (notes 129 and 131).  Farm at night approved 2026-12-21. Left: indoor look with the cottage art, window and lamp night pictures, castle sub-band light.
-Owner's looks waiting: night indoors, rain, mines. Season polish parked in `PRIORITIES_LATER.md`.
+## With the owner: looks and play
 
-## NOW: finish M3b (agreed 2026-11-12)
+In this order. Nothing here blocks the build work above.
 
-The exit test is "bundles 1 to 26 can be filled". Work this list top to bottom; the first
-open item is the next task. Issues are in the M3b GitHub milestone. Update this list in
-every handoff pull request. Do not start items from the sections below until it is done,
-unless the owner says so.
-
-Decided 2026-11-12: the Last Seat opens after ALL other bundles (built). #876 and #879 are closed. Guests' Board +500 friendship (built), up to five heart events a person.
-
-Open, top to bottom:
-
-1. **Festivals** (notes 82, 105): all built, #876 closed 2026-12-29. Left: the owner's play (#951); multiplayer counts are M4.
-2. **Save split** (note 52, built 2026-11-16; desktop browser check 2026-11-18 passed, `playtest/save.mjs`, takeover race fixed): emulator check 2026-11-18 (handoff 2026-11-18e): debug menu and Pack tab worn slots work by touch; `persist()` returns false on the emulator WebView (real tablet unknown). Tablets 2026-11-19: `persist()` false on both. Left: the owner's look.
-3. **Gallery** (note 104, 94 items after High gem B was removed 2026-11-18; the museum order is built): left the owner's look, display case, librarian lines (M3d). The 60-donation key opens a new hidden area, its own note, M3d or later.
-4. **Built to shell level 2026-11-16, left the owner's look:** control schemes (note 27; 1, 4 and 9 are real, SC-188), marriage (note 12; SC-201 to 203), chests and tools (notes 34, 49, 101 to 103), sim (55 of 100 finished by day 112, no drift).
-5. **#951: play M3b end to end** (live checklist `docs/handoffs/PLAYCHECKS.md`, run with `/playcheck <area>`; stage jumper, note 42). Done headless 2026-11-21: Marriage, Festivals, Mines and combat, Fishing, Bundles (30 of 30), Places and other systems (handoff 2026-11-21f), Heart events (150 of 150 on the real-map build, 2026-11-22, under the sweep cap; step 5 journal replay built, #1003 closed 2026-12-04; #1002 proof moves built 2026-11-23). Saves and device passed on the SM-T500 and the spouse-at-night probe passed (handoff 2026-11-21i). Farm ponds by hand passed 2026-11-22 (patch keys and stages `farm-pond-product`, `farm-pond-quest`). Tablet checks are text first (`scripts/playtest/probe.mjs`).
-
-**Built, waiting on the owner's play or look** (detail moved to `PRIORITIES_ARCHIVE.md`
-2026-12-04): M4 two-player play (notes 53, 108 to 112), marriage and the wedding (#991 built, #992
-beds), audio (note 107: listen at `/audio.html`, swap tracks), the 2026-11-23 build
-(energy, level 10 professions, Hearthsilver, beds, slayer shop, gilded creatures), the
-layout page (slices 1 to 5). Open alongside: the wiki text (#910, note 100), SC-188.
-Decisions from 2026-11-18 (shrine, Diamonds, Feast caps, two-player wedding) are in notes
-12, 53 and the archive. The parked M4 and spouse build list is in `PRIORITIES_LATER.md`.
+1. **Play comments, round two** (note 150): all 25 built or answered. List in handoff `2026-12-28b.md`.
+2. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
+   hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.
+   What scripts have already checked is in `PLAYCHECKS.md`.
+3. **The wild areas' art** (note 147, list in `archive/2026-12-26.md`) and the **tree sway** (#1183, redone 2026-12-25).
+4. **The story film**, The Twelfth Lamp (note 151, #1215): the look and the sound.
+5. **Rooms not yet seen in game:** Brimmer houses, healer, library, Outpost, steward (note 136) and the other
+   interiors (note 142, list in note 143). Also the farm herd (note 140), young fruit trees, and nights in rain and in the mines (note 129).
+6. **By ear:** the sounds and music (note 107, `/audio.html`; steps and new sounds of note 150, comment 13).
+7. **On the tablet:** the control schemes (note 27, SC-188) and touch.
+8. **With two players:** a first hands-on game (notes 53, 108 to 112), when M4 resumes.
 
 ## Milestone order (ADR 0020)
 
-M3 and M3b (close out: the owner's play), M3c story and ending (built, note 143), M4
-multiplayer, M3d polish, then M5 and M6. Map areas (notes 71 to 78) are M3b.
+M3, M3b and M3c are built and wait on the owner's play (list above, item 2). Then M4 multiplayer (paused until
+then: #973, #1161, #1193), M3d polish (started early), M5 and M6. Table: `docs/design/03_milestones.md`.
 
-## After M3b
+## Later
 
-Other open items, the layout and tiles track (note 81) and leftovers are in
-`PRIORITIES_LATER.md` (not read at start).
+Other open items, parked work and leftovers are in `PRIORITIES_LATER.md` (not read at start).

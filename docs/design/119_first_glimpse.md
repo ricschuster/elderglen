@@ -1,6 +1,6 @@
 # 119. First glimpse: the new art in the running game
 
-Status: owner decisions 2026-12-01. The current focus (PRIORITIES.md, "FOCUS NOW"). Building.
+Status: owner decisions 2026-12-01. Built; the focus moved on 2026-12-04 (`PRIORITIES_ARCHIVE.md`).
 
 ## Goal
 
