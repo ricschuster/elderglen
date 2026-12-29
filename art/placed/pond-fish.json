@@ -1,0 +1,33 @@
+{
+  "cell": [11, 11],
+  "names": [
+    "fish-pond-fish-e-0",
+    "fish-pond-fish-e-1",
+    "fish-pond-fish-d-0",
+    "fish-pond-fish-d-1",
+    "fish-pond-fish-n-0",
+    "fish-pond-fish-n-1"
+  ],
+  "sizes": {
+    "fish-pond-fish-e-0": [11, 5],
+    "fish-pond-fish-e-1": [11, 5],
+    "fish-pond-fish-d-0": [10, 10],
+    "fish-pond-fish-d-1": [10, 10],
+    "fish-pond-fish-n-0": [5, 11],
+    "fish-pond-fish-n-1": [5, 11]
+  },
+  "shadows": {
+    "river-spring": ["#1b2c3d", "#2a4857"],
+    "river-summer": ["#1c3340", "#2b5059"],
+    "river-fall": ["#212c3d", "#324657"],
+    "river-winter": ["#121a2e", "#1c2840"],
+    "sea": ["#0d2e2c", "#1c4745"],
+    "amber": ["#43130e", "#673a20"],
+    "ember": ["#490510", "#71261f"],
+    "olive": ["#313313", "#555726"],
+    "dusk": ["#191334", "#44355d"],
+    "moonlight": ["#24364c", "#4d6670"],
+    "marsh": ["#1a4c44", "#296b55"],
+    "glow": ["#101929", "#1b2c3d"]
+  }
+}

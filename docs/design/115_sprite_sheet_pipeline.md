@@ -174,7 +174,7 @@ placeholder tile strip, which get no sheet).
   | Folder | Sheets | Keys today |
   | --- | --- | --- |
   | `art/crops/` | `crops-stages`, one row per crop | `crop-<id>-<stage>` (108) |
-  | `art/placed/` | `placed-machines` (machines, tappers, sprinklers, crab pots, garden pot), `placed-furniture`, `placed-decor` (farm decor, wallpaper and floors, lights, chests), `placed-ponds` (80 by 80 cells) | `machine-*`, `furniture-*`, `farmdecor-*`, `decor-*`, `light-*`, `chest-*`, `fish-pond*` |
+  | `art/placed/` | `placed-machines` (machines, tappers, sprinklers, crab pots, garden pot), `placed-furniture`, `placed-decor` (farm decor, wallpaper and floors, lights, chests), `pond-body`, `pond-parts` and `pond-fish` (the fish pond, note 93) | `machine-*`, `furniture-*`, `farmdecor-*`, `decor-*`, `light-*`, `chest-*`, `fish-pond*` |
   | `art/nature/` | `nature-<season>` (trees, fruit trees, stumps, weeds, grass, twig), `nature-rocks` (no season), `nature-forage` | `tree-*`, `fruit-*`, `stump-*`, `weed`, `grass`, `twig`, `rock-*`, `forage-*` |
   | `art/creatures/` | `creatures` | `creature-*` (16) |
   | `art/animals/` | `animals` (32 by 32 cells, the horse included) | `animal-*`, `steed` |
