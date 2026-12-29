@@ -11,12 +11,12 @@ that. How to paint: `PAINTING.md`. Story and rules: `docs/design/151_story_film.
 | road-lit (Highsill, then the land) | Painted, reviewed, fixed, in the film |
 | four-shares, extra-plate | Reviewed twice; highlight and shadow fixed in the film code |
 | back-door (with plates), notches | Reviewed: FIX (84), SHIP (90). Door, plate stack, wall lamp, last notch being fixed |
-| evenglade, supper | Painted, in the film, not reviewed |
+| evenglade, supper | Painted, in the film, in review |
 | arrival, farm-year, hall-mended | Reviewed: FIX (86, 82, 78). Farmer's head and arm, winter fence, old window, sky lines being fixed |
 | first-out | Reviewed: SHIP (87); smoke, thumbs and lids being fixed |
 | forgotten (map), title and credits | Reviewed: SHIP (92, 90); small niceties done |
-| three-shares (3 panels) | Painted, in the film, not reviewed |
-| crossroads, gates | Being painted |
+| three-shares (3 panels) | Painted, in the film, in review |
+| crossroads, gates | Painted, in the film, in review |
 | the-war, house-twelve | Being painted |
 
 ## Left for the end

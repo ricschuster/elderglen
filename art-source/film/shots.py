@@ -62,7 +62,7 @@ SHOTS = [
      "So the elves cleaned out one well. The dwarves found a job they had never finished. "
      "And the riders led out a horse they had kept saddled every night.",
      "Three panels, one after another: the well, the dwarves' lamp crew, the plains camp with one saddled horse."),
-    ("crossroads", 4, 1.2, 3.2, "And the crossroads filled up.",
+    ("crossroads", 4, 1.2, 4.4, "And the crossroads filled up.",
      "House eleven. An empty meeting place gains tents, stalls and people. Its lamp takes fire from a carried flame."),
     ("the-war", 5, 1.6, 1.4,
      "But the road ran on, toward a war. There were tired soldiers there, and empty chairs.",

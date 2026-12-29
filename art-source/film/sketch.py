@@ -778,24 +778,9 @@ def three_shares(c, t, s):
 
 
 def crossroads(c, t, s):
-    c.sky((46, 50, 92), (190, 140, 130), 200)
-    c.rect(0, 196, W, H, (96, 104, 74))
-    c.poly([(0, 270), (640, 246), (640, 290), (0, 320)], (156, 128, 96))
-    c.poly([(290, 196), (340, 196), (420, 360), (240, 360)], (156, 128, 96))
-    k = step(t, 0.1, 0.75)
-    house(c, 480, 236, 52, step(t, 0.55, 0.7))
-    for i, (x, colour) in enumerate(((70, (170, 74, 62)), (160, (84, 120, 140)), (250, (206, 192, 166)), (590, (120, 140, 80)))):
-        if k > i * 0.2:
-            c.rect(x - 34, 208, 68, 34, mix(colour, (0, 0, 0), 0.3))
-            c.poly([(x - 42, 210), (x, 178), (x + 42, 210)], colour)
-    for i in range(14):
-        if k > i / 14:
-            folk(c, i, 40 + (i * 131) % 570, 280 + (i * 37) % 70, 84, sway=2 * math.sin(s * 3 + i))
-    on = step(t, 0.55, 0.65)
-    c.rect(398, 206, 5, 50, (60, 46, 40))
-    lantern(c, 400, 208, on, s, 1.1, 130)
-    farmer(c, 372, 276, 100, arm=(392, 204 + 30 * (1 - step(t, 0.3, 0.5))))
-    c.glow(392, 204 + 30 * (1 - step(t, 0.3, 0.5)), 22, 1 - on)
+    import paint_crossroads
+
+    c.im.paste(Image.fromarray(np.asarray(paint_crossroads.compose(s))[..., :3].astype(np.uint8)))
 
 
 # ---------------------------------------------------------------- part 5
@@ -879,33 +864,9 @@ def house_twelve(c, t, s):
 
 
 def gates(c, t, s):
-    c.sky((60, 70, 116), (240, 176, 120), 170)
-    c.hill(160, 14, 90, 1, (96, 98, 110))
-    c.rect(0, 180, W, H, (108, 116, 88))
-    c.poly([(300, 176), (340, 176), (450, 330), (190, 330)], (170, 142, 108))
-    back = 24 * (1 - t)
-    for row in range(9, -1, -1):
-        near = (9 - row) / 9 + t * 0.25
-        y = 186 + 120 * near - back * 0.2
-        for q in range(5):
-            size = 18 + 54 * near
-            x = 320 + (q - 2) * (9 + 38 * near) + 5 * math.sin(row * 2.1 + q)
-            folk(c, row * 5 + q * 3, x, y, size, sway=1.2 * math.sin(s * 5 + row + q))
-            if (row + q) % 4 == 0:
-                c.glow(x + 6, y - size * 0.6, 8 + 16 * near, 0.7)
-    wall = (92, 88, 104)
-    for x0, w in ((0, 170), (470, 170)):
-        c.rect(x0, 20, w, 340, wall)
-        for x in range(x0, x0 + w, 34):
-            c.rect(x, 6, 20, 16, wall)
-    c.rect(170, 20, 300, 36, wall)
-    w = 150 * (1 - step(t, 0.02, 0.4) * 0.86)
-    for x in (170, 470 - w):
-        c.rect(x, 56, w, 304, (88, 60, 46))
-        for y in (90, 200, 310):
-            c.rect(x, y, w, 8, (56, 50, 56))
-    for x in (120, 520):
-        lantern(c, x, 200, 1, s, 1.4, 120)
+    import paint_gates
+
+    c.im.paste(Image.fromarray(np.asarray(paint_gates.compose(s))[..., :3].astype(np.uint8)))
 
 
 def road_lit(c, t, s):

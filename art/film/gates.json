@@ -1,0 +1,284 @@
+{
+ "size": [
+  640,
+  360
+ ],
+ "order": [
+  "view",
+  "far",
+  "middle",
+  "wall",
+  "street",
+  "near while the leaves stand at less than 70 degrees",
+  "leaves",
+  "near from then on",
+  "front"
+ ],
+ "note": "k is how much morning is in the street at this step of the leaves (list openness). wall and front are blended from shut to open by k, the front row by row: dark * (1 - k) + lit * k. street and leaves have a cell for each step. compose(t) in art-source/film/paint_gates.py does all of this from the files.",
+ "angles": [
+  0,
+  3,
+  8,
+  15,
+  24,
+  34,
+  45,
+  56,
+  67,
+  78,
+  88,
+  96,
+  102
+ ],
+ "openness": [
+  0.0,
+  0.029,
+  0.09,
+  0.184,
+  0.31,
+  0.451,
+  0.597,
+  0.729,
+  0.839,
+  0.923,
+  0.973,
+  0.995,
+  1.0
+ ],
+ "view": {
+  "file": "gates-view.png",
+  "at": [
+   236,
+   46
+  ]
+ },
+ "far": {
+  "file": "gates-far.png",
+  "cell": [
+   120,
+   32
+  ],
+  "cells": 4,
+  "at": [
+   280,
+   150
+  ],
+  "fps": 3,
+  "note": "lamps flicker, people step"
+ },
+ "middle": {
+  "file": "gates-middle.png",
+  "cell": [
+   180,
+   120
+  ],
+  "cells": 44,
+  "columns": 11,
+  "at": [
+   240,
+   130
+  ],
+  "fps": 6,
+  "note": "plays once with near, the same cell number"
+ },
+ "near": {
+  "file": "gates-near.png",
+  "cell": [
+   360,
+   244
+  ],
+  "cells": 44,
+  "columns": 6,
+  "at": [
+   150,
+   116
+  ],
+  "fps": 6,
+  "note": "plays once; every person has a step of 4 or 6 cells, each begins at another moment; the walk goes on to the last cell, so cut or fade before it stops"
+ },
+ "wall": {
+  "shut": "gates-wall-shut.png",
+  "open": "gates-wall-open.png",
+  "at": [
+   0,
+   0
+  ]
+ },
+ "street": {
+  "file": "gates-street.png",
+  "cell": [
+   640,
+   119
+  ],
+  "cells": 13,
+  "columns": 1,
+  "at": [
+   0,
+   241
+  ]
+ },
+ "leaves": {
+  "file": "gates-leaves.png",
+  "cell": [
+   360,
+   310
+  ],
+  "cells": 13,
+  "columns": 5,
+  "at": [
+   150,
+   0
+  ]
+ },
+ "front": {
+  "file": "gates-front.png",
+  "cell": [
+   640,
+   160
+  ],
+  "rows": [
+   "dark",
+   "lit"
+  ],
+  "at": [
+   0,
+   200
+  ],
+  "note": "everybody who waits, at rest"
+ },
+ "acts": [
+  {
+   "name": "shawl",
+   "file": "gates-front-shawl.png",
+   "cell": [
+    45,
+    67
+   ],
+   "cells": 3,
+   "rows": [
+    "dark",
+    "lit"
+   ],
+   "at": [
+    143,
+    293
+   ],
+   "when": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.6,
+     1
+    ],
+    [
+     3.1,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "hat",
+   "file": "gates-front-hat.png",
+   "cell": [
+    72,
+    109
+   ],
+   "cells": 3,
+   "rows": [
+    "dark",
+    "lit"
+   ],
+   "at": [
+    476,
+    235
+   ],
+   "when": [
+    [
+     0.0,
+     0
+    ],
+    [
+     4.6,
+     1
+    ],
+    [
+     5.1,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "father",
+   "file": "gates-front-father.png",
+   "cell": [
+    44,
+    51
+   ],
+   "cells": 3,
+   "rows": [
+    "dark",
+    "lit"
+   ],
+   "at": [
+    81,
+    215
+   ],
+   "when": [
+    [
+     0.0,
+     0
+    ],
+    [
+     3.7,
+     1
+    ],
+    [
+     4.0,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "small",
+   "file": "gates-front-small.png",
+   "cell": [
+    32,
+    72
+   ],
+   "cells": 3,
+   "rows": [
+    "dark",
+    "lit"
+   ],
+   "at": [
+    218,
+    286
+   ],
+   "when": [
+    [
+     0.0,
+     0
+    ],
+    [
+     2.2,
+     1
+    ],
+    [
+     2.6,
+     2
+    ]
+   ]
+  }
+ ],
+ "acts_note": "paste a cell over front as whole pixels: first clear front in that box, since an arm may leave a place",
+ "shot": {
+  "length": 8.0,
+  "leaves": [
+   0.35,
+   3.0
+  ],
+  "walk_from": 0.7
+ }
+}
