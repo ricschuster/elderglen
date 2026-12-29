@@ -350,7 +350,8 @@ export const forageKey = (id: string) => `forage-${id}`;
 
 // ---- item and tool icons for the toolbar
 
-export { toolTierKey } from "./art-tools";
+import { toolTierKey } from "./art-tools";
+export { toolTierKey };
 export const TOOL_ICONS = {
   hoe: "icon-hoe",
   can: "icon-can",
@@ -559,6 +560,16 @@ export const POND_PIT_KEY = "fish-pond-pit";
 /** The texture key of a ring, a pair of boots or a Forge good. */
 export const forgeKey = (id: string) => `icon-forge-${id}`;
 const FORGE_GOODS = [LIFE_ELIXIR, MINERS_TREAT, OIL_OF_GARLIC];
+
+/** `iconKey`, with a tool shown at its grade: the one way to picture what a player holds. */
+export function gradedIconKey(
+  itemId: string,
+  toolTiers: Readonly<Record<string, number>>,
+): string | undefined {
+  const key = iconKey(itemId);
+  const tool = toolOfId(splitQuality(itemId).base);
+  return key && tool ? toolTierKey(key, toolTiers[tool] ?? 0) : key;
+}
 
 /** The texture key for a backpack item, or undefined if it has no picture. */
 export function iconKey(itemId: string): string | undefined {

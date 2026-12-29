@@ -12,9 +12,9 @@ import {
 } from "../core/items";
 import { BOMBS } from "../core/bombs";
 import { buy } from "../core/shop";
-import { BOOTS } from "../core/equipment";
+import { BOOTS, comboId, ringById } from "../core/equipment";
 import { COMBINE_COST, packRings, UNFORGE_RETURN } from "../core/forge";
-import { ringById } from "../core/equipment";
+import { iconKey } from "./art";
 import { oreRows } from "./ore-rows";
 import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
@@ -89,6 +89,7 @@ export class SmithScene extends Phaser.Scene {
     if (!g.mines.copperHandedIn)
       rows.push({
         label: "Show her a copper ore",
+        icon: iconKey(COPPER_ORE),
         detail: "She will bring a furnace",
         dim: g.inventory.count(COPPER_ORE) < 1,
         buttons: [
@@ -118,6 +119,7 @@ export class SmithScene extends Phaser.Scene {
       const price = weaponPrice(w);
       return {
         label: w.name,
+        icon: iconKey(w.id),
         detail: `${price}g, damage ${w.damage}`,
         dim: g.money < price || g.inventory.count(w.id) > 0,
         buttons: [
@@ -145,6 +147,7 @@ export class SmithScene extends Phaser.Scene {
         const b = base[j]!;
         rows.push({
           label: `Combine ${ringById(a)!.name.toLowerCase()} and ${ringById(b)!.name.toLowerCase()}`,
+          icon: iconKey(comboId(a, b)),
           detail: `${COMBINE_COST} hearthsilver ore, both effects in one ring`,
           dim: g.inventory.count("hearthsilver-ore") < COMBINE_COST,
           buttons: [
@@ -162,6 +165,7 @@ export class SmithScene extends Phaser.Scene {
     for (const id of combos)
       rows.push({
         label: `Unforge ${ringById(id)!.name.toLowerCase()}`,
+        icon: iconKey(id),
         detail: `Free, you get ${UNFORGE_RETURN} ore back`,
         buttons: [
           {
@@ -182,6 +186,7 @@ export class SmithScene extends Phaser.Scene {
     const g = this.state;
     return BOOTS.map((b) => ({
       label: b.name,
+      icon: iconKey(b.id),
       detail: `${b.price}g, defense ${b.defense}, immunity ${b.immunity}`,
       dim:
         g.money < b.price ||
@@ -205,6 +210,7 @@ export class SmithScene extends Phaser.Scene {
     const g = this.state;
     return BOMBS.map((b) => ({
       label: b.name,
+      icon: iconKey(b.id),
       detail: `${b.price}g, blast ${b.radius} tile${b.radius === 1 ? "" : "s"}, you carry ${g.inventory.count(b.id)}`,
       dim: g.money < b.price,
       buttons: [
@@ -232,6 +238,7 @@ export class SmithScene extends Phaser.Scene {
       const def = itemById(id)!;
       return {
         label: def.name,
+        icon: iconKey(id),
         detail: `${def.buyPrice}g, ${what[id]}, you carry ${g.inventory.count(id)}`,
         dim: g.money < (def.buyPrice ?? 0),
         buttons: [

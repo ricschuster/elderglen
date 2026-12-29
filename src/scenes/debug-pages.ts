@@ -49,7 +49,7 @@ import { toolItemId, TOOLS } from "../core/toolitems";
 import { MAX_TIER, TIER_NAMES, toolAway, UPGRADABLE } from "../core/upgrades";
 import { shownName, VILLAGERS } from "../core/villagers";
 import { maps } from "../content/maps";
-import { iconKey } from "./art";
+import { gradedIconKey, iconKey } from "./art";
 import { artSources, glimpseArtOff, setGlimpseArtOff } from "./art-sheets";
 import type { Row, RowButton } from "./panel";
 import { addPortrait } from "./portrait";
@@ -128,7 +128,7 @@ export function here(h: DebugHost): {
 function toolRows(h: DebugHost): Row[] {
   const g = h.state;
   const tools: Row[] = TOOLS.map((tool) => {
-    const icon = iconKey(toolItemId(tool)) ?? "";
+    const icon = gradedIconKey(toolItemId(tool), g.toolTiers) ?? "";
     const up = UPGRADABLE.find((t) => t === tool);
     if (!up)
       return {
@@ -169,7 +169,7 @@ function toolRows(h: DebugHost): Row[] {
     {
       label: "Water in the can",
       detail: canWaterLine(g),
-      icon: iconKey(toolItemId("can")) ?? "",
+      icon: gradedIconKey(toolItemId("can"), g.toolTiers) ?? "",
       buttons: [edit(h, "Fill", () => fillCan(g))],
     },
     {

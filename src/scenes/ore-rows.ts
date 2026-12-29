@@ -4,6 +4,7 @@ import type { GameState } from "../core/save";
 import type { Intent } from "../core/protocol";
 import { SMITH_STOCK } from "../core/smith";
 import { buyPriceOn } from "../core/yeartwo";
+import { iconKey } from "./art";
 import type { Row } from "./panel";
 
 /**
@@ -25,6 +26,7 @@ export function oreRows(
       );
     return {
       label: def.name,
+      icon: iconKey(id),
       detail: `${price}g  have ${g.inventory.count(id)}`,
       buttons: [
         { text: "Buy 1", run: tryBuy(1) },
@@ -37,6 +39,7 @@ export function oreRows(
     if (have < 1) continue;
     rows.push({
       label: `Sell ${o.name.toLowerCase()}`,
+      icon: iconKey(o.id),
       detail: `${o.sellPrice}g  have ${have}`,
       buttons: [
         {

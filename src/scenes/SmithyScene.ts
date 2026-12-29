@@ -13,6 +13,7 @@ import {
   upgradeBar,
   upgradeCost,
 } from "../core/upgrades";
+import { iconKey, TOOL_ICONS, toolTierKey } from "./art";
 import { oreRows } from "./ore-rows";
 import { frame, Menu, type Row, hintLine } from "./panel";
 import { STATE_KEY } from "./state";
@@ -92,6 +93,7 @@ export class SmithyScene extends Phaser.Scene {
       const def = itemById(kind)!;
       rows.push({
         label: `Crack ${withArticle(def.name.toLowerCase())}`,
+        icon: iconKey(kind),
         detail: `${CRACK_FEE}g  have ${have}`,
         buttons: [
           {
@@ -131,6 +133,7 @@ export class SmithyScene extends Phaser.Scene {
     if (order && orderReady(g))
       rows.push({
         label: `Your ${names[order.tool].toLowerCase()} is ready`,
+        icon: toolTierKey(TOOL_ICONS[order.tool], order.tier),
         detail: TIER_NAMES[order.tier] ?? "",
         buttons: [
           {
@@ -146,6 +149,7 @@ export class SmithyScene extends Phaser.Scene {
     else if (order)
       rows.push({
         label: `${names[order.tool]} at the smithy`,
+        icon: toolTierKey(TOOL_ICONS[order.tool], order.tier),
         detail: `Ready on day ${order.readyDay}`,
         dim: true,
         buttons: [],
@@ -155,12 +159,14 @@ export class SmithyScene extends Phaser.Scene {
       const cost = upgradeCost(tier);
       const bar = upgradeBar(tier);
       const label = `${names[tool]} (${TIER_NAMES[tier]})`;
+      const icon = toolTierKey(TOOL_ICONS[tool], tier);
       if (cost === undefined || bar === undefined) {
-        rows.push({ label, detail: "Best", dim: true, buttons: [] });
+        rows.push({ label, icon, detail: "Best", dim: true, buttons: [] });
         continue;
       }
       rows.push({
         label,
+        icon,
         detail: `${TIER_NAMES[tier + 1]}: ${cost > 0 ? `${cost}g and ` : ""}${UPGRADE_BARS} ${itemById(bar)?.name.toLowerCase()}s`,
         dim: orderProblem(g, tool) !== undefined,
         buttons: [
