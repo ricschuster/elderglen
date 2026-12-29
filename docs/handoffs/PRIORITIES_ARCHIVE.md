@@ -829,3 +829,5 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
   replace them as they come (sheets: `art-source/build/portrait-sheets/`).
 - **The last furniture art** (note 154): the workbench, five catalogs, 13 festival pieces and 7 ornaments have pictures, sizes
   and uses. The list had said 56 pieces; 30 of them, the villager tokens, already had pictures (#1188).
+- **The playtest run** (note 143, F3): the smaller version, chosen by the owner. All 311 festival and heart event runs and 20
+  system checks; one small fault in the hall page, fixed. The festival gates are walked through on their day.

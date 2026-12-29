@@ -1,6 +1,6 @@
 # 143 Ring 1 completion run
 
-Status: blocks A to E built by 2026-12-23. Left: F3 (`all.mjs` on the final code) and the owner's looks. Running from 2026-12-22. This note carries the state of the run, so a fresh session or a
+Status: blocks A to E built by 2026-12-23. F, the proof, closed 2026-12-29. Left: the owner's looks. Running from 2026-12-22. This note carries the state of the run, so a fresh session or a
 shortened context can go on from it. Tick the list as packages land.
 
 ## Owner rulings (2026-12-22)
@@ -62,12 +62,15 @@ shortened context can go on from it. Tick the list as packages land.
       tide strip, barge and gifts were seen in the game. The owner has not looked yet. Matters of taste the reviewer
       left for the owner: the climbing tree's limbs are nearly mirrored, its sitters look more like standing, and
       Thistle's blotter looks a little like a boat.
-- [ ] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
+- [x] **F, proof:** every playtest script, the bundle and event sweeps, the long expert run, and a run
       from day 1 to the ending.
   - [x] F1 the simulation finishes the Last Seat and reaches the ending from day 1; `finish.mjs` plays the last days in the
         game from its save.
   - [x] F2 `sweep.mjs`: all nine festivals with both variants, 11 of 11, and the 150 heart events (2026-12-23).
-  - [ ] F3 `all.mjs`, every pass or fail playtest, on the final code.
+  - [x] F3 (2026-12-29) a smaller run than `all.mjs`, chosen by the owner: `sweep.mjs` (311 of 311) and the 20 system checks
+        nearest to what changed since 2026-12-23. 18 of the 20 passed at once. `menu-fit` found the hall page's hint on the
+        frame (fixed); `touch` looked for a button the hall page no longer has (script fixed). The other scripts of
+        `all.mjs` were not run.
 
 ## Decisions made in the run
 
