@@ -651,16 +651,27 @@ if (!(await sceneNow()).includes("hall"))
   finding("Action facing the hall door did not open the hall");
 else {
   await checkSizes("hall");
-  const rows = (await targets("hall")).filter((t) => t.label === "Hand in");
-  // The first backpack row is the one just given, or seeds; try each row.
-  let done = false;
-  for (let i = 0; i < rows.length && !done; i++) {
-    await tap(rows[i].cx, rows[i].cy, 200);
-    done = await p.evaluate(
-      ([b, i]) => window.__game.registry.get("state").hall.have(b, i) >= 1,
-      [bundle.id, bundle.item],
-    );
-  }
+  // A tap on a backpack slot hands the good in. The slot is found by its place on the page.
+  const at = await p.evaluate((id) => {
+    const sc = window.__game.scene.getScene("hall");
+    const slot = sc.state.inventory.save().findIndex((x) => x?.id === id);
+    const { x, y } = sc.pack.at(slot);
+    const cam = sc.cameras.cameras[sc.cameras.cameras.length - 1];
+    const css =
+      document.querySelector("canvas").getBoundingClientRect().width /
+      window.__game.scale.width;
+    const page = (v, start, size, scroll) =>
+      (start + size / 2 + (v + 24 - scroll - size / 2) * cam.zoom) * css;
+    return {
+      x: page(x, cam.x, cam.width, cam.scrollX),
+      y: page(y, cam.y, cam.height, cam.scrollY),
+    };
+  }, bundle.item);
+  await tap(at.x, at.y, 200);
+  const done = await p.evaluate(
+    ([b, i]) => window.__game.registry.get("state").hall.have(b, i) >= 1,
+    [bundle.id, bundle.item],
+  );
   if (!done) {
     const why = await p.evaluate(
       ([b, i]) => {
@@ -670,7 +681,7 @@ else {
       },
       [bundle.id, bundle.item],
     );
-    finding(`tapping Hand in did not hand the item in (${why})`);
+    finding(`tapping the item did not hand it in (${why})`);
   } else log("hall by touch: hand-in done");
   await tapLabel("hall", "Close");
   await sleepMs(300);

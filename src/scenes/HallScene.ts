@@ -112,13 +112,13 @@ export class HallScene extends Phaser.Scene {
       HALL_ROOMS.find((r) => r.id === this.room)?.name ?? "Village hall",
       () => this.close(),
     );
-    this.message = message.setY(475);
+    this.message = message.setY(470);
     // The backpack takes the foot of the page, so Close stands at the top.
-    close?.move(820, 30);
+    close?.move(820, 34);
     hintLine(
       this,
       "Arrows: move   Enter: hand in   Tab: switch   Esc: close",
-    ).setY(496);
+    ).setY(489);
     this.bundleMenu = new Menu(this, {
       x: 44,
       y: 82,

@@ -9,9 +9,8 @@ session log here; the handoffs hold that.
 
 ## NOW: build work (order set by the owner, 2026-12-29)
 
-Top to bottom; the first open item is the next task.
-
-1. **The full playtest run** (note 143, F3), overnight. Never done yet. Script: `playtest-out/overnight/run.sh` (local only).
+Nothing open: the playtest run (note 143, F3) was the last item, done 2026-12-29. Ask the owner what comes next; what is not
+built yet is in `PRIORITIES_LATER.md`.
 
 ## With the owner: looks and play
 
