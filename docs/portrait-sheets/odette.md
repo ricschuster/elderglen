@@ -6,8 +6,8 @@
 
 | What | How |
 | --- | --- |
-| People | Brimmer (halfling): short, round in the face and sturdy |
-| Woman, age | A grown woman with a school-age son |
+| People | Brimmer (halfling): short, round in the face and sturdy, with long ears |
+| Woman, age | A grown woman with a six-year-old son |
 | Hair | Warm chestnut brown, pinned up in a bun |
 | Eyes | Brown |
 | Skin | Fair, with a warm tone |

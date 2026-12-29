@@ -31,8 +31,8 @@
 
 ## Open
 
-Age in the face, the coat's collar and mends, a post bag strap. No cloak or weapon, and nothing that looks royal. The
-festival notes speak of a dusty courier hood.
+Age in the face, the coat's collar and mends, a post bag strap. No hood, cloak or weapon, and nothing that
+looks royal.
 
 ## For the drawing
 
