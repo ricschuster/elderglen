@@ -24,6 +24,9 @@ character does not scale.
    screen), as the witch test did (`art-source/witch-pixel-portrait-test/`, note 99):
    material ramps from the shared palette, a tinted outline, then a hand pass on the face.
    One style with the pixel world. Stardew portraits are 64 by 64 too (SC-22).
+   - **Claude's version first** (owner, 2026-12-29): Claude draws every portrait first, 64 by 64, and the owner's pencil
+     drawings replace them one by one as they come. Both work from a written sheet for each person in
+     `docs/portrait-sheets/`, which never shows Claude's drawings, so that they do not steer the owner's.
    - **Expressions vary per person** (owner, Stardew; SC-228): every person has a neutral
      portrait, and others (happy, sad, surprised, angry and so on) as their lines and
      heart events need. Claude makes the extra expressions by redrawing the eyes, brows and
