@@ -12,7 +12,7 @@ content licence in `LICENSE-CONTENT.md` (CC BY-NC 4.0). The one exception is the
 | Player and villager sprites                | `src/scenes/art-people.ts`    | CC BY-NC 4.0 |
 | Farm animals and the horse                 | `src/scenes/art-animals.ts`   | CC BY-NC 4.0 |
 | Mine creatures                             | `src/scenes/art-creatures.ts` | CC BY-NC 4.0 |
-| Crop growth stages and seed packets        | `src/scenes/art-crops.ts`     | CC BY-NC 4.0 |
+| Crop growth stages and seed packets        | `art/` (drawn sheets)         | CC BY-NC 4.0 |
 | Forage pictures                            | `src/scenes/art.ts`           | CC BY-NC 4.0 |
 | Tool icons                                 | `src/scenes/art.ts`           | CC BY-NC 4.0 |
 | Tilled and watered soil                    | `src/scenes/art.ts`           | CC BY-NC 4.0 |

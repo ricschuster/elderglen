@@ -11,11 +11,11 @@ developer, inspired by Stardew Valley but not copied from it (see
 
 ## Status
 
-The first playable (milestone M2) is done. Most of the home valley's systems and
-map areas (M3 and M3b) are built, and multiplayer (M4) is built to a first
-working level; both wait for hands-on play. The art is mid-change: the farm
-shows the new art in all four seasons (ADRs 0018 and 0019), and the rest is
-still placeholder. The roadmap is `docs/design/03_milestones.md`, the current
+The first playable (milestone M2) is done. The home valley's systems, map areas,
+story and ending (M3, M3b and M3c) are built, and multiplayer (M4) is built to a
+first working level; all wait for hands-on play. The new art (ADRs 0018 and 0019)
+is in for the farm, the village, the wild areas, the interiors and the creatures;
+a few pieces, such as the fish pond, are still to come. The roadmap is `docs/design/03_milestones.md`, the current
 focus is `docs/handoffs/PRIORITIES.md`, and GitHub issues are the live tracker.
 
 ## Running it

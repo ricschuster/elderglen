@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted (owner, 2026-11-08). Amends ADR 0007: the milestone order changes, the
+Accepted (owner, 2026-11-08). Amended by ADR 0020 (M3c now comes before M4). Amends ADR 0007: the milestone order changes, the
 M4 to M6 names do not.
 
 ## Context

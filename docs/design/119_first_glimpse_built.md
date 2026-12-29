@@ -1,5 +1,7 @@
 # 119b. First glimpse: built log
 
+Some files named below have since been removed or merged (`croplook.ts`, `art-cropstages.ts`, `pathedge.ts`, `southexit.ts`). This note is a build record and is not updated for that.
+
 What each step of note 119 (`119_first_glimpse.md`) built: code, numbers, tests, review
 images and weak spots. Split from note 119 on 2026-12-02 so build agents read the rulings
 without the whole log. Add a new entry at the end for each step that lands. Each entry has the

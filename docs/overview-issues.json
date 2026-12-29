@@ -1,8 +1,8 @@
 {
-  "fetched": "2026-11-17",
+  "fetched": "2026-12-29",
   "issues": {
     "5": {
-      "t": "Design: what is the third community project?",
+      "t": "Design: the lamps of the road's houses (centre 3)",
       "state": "open",
       "labels": ["design-question"]
     },
@@ -123,7 +123,7 @@
     },
     "67": {
       "t": "Design: the home valley layout, minimum visible tiles and transition look",
-      "state": "open",
+      "state": "closed",
       "labels": ["design-question"]
     },
     "69": {
@@ -182,18 +182,18 @@
       "labels": ["bug"]
     },
     "176": {
-      "t": "Design: the sea elf and the Homeward pin",
+      "t": "Design: Thalwen's ring 2 thread (haven elf, token and keepsake, sail or stay)",
       "state": "open",
       "labels": ["design-question"]
     },
     "177": {
-      "t": "Design: the warden head and her staged reveal",
+      "t": "Design: Aldreth's ring 2 parts (board, tokens, shop, stage 5 errands)",
       "state": "open",
       "labels": ["design-question"]
     },
     "178": {
       "t": "Design: the hermit witch, her name and tower",
-      "state": "open",
+      "state": "closed",
       "labels": ["design-question"]
     },
     "179": {
@@ -208,7 +208,7 @@
     },
     "181": {
       "t": "Design: bundle item pools, Last Seat numbers and pacing",
-      "state": "open",
+      "state": "closed",
       "labels": ["design-question"]
     },
     "194": {
@@ -218,7 +218,7 @@
     },
     "196": {
       "t": "Completion tracker leftovers: real lines, art, browser look at the summit scene",
-      "state": "open",
+      "state": "closed",
       "labels": []
     },
     "201": {
@@ -277,7 +277,7 @@
       "labels": ["enhancement"]
     },
     "335": {
-      "t": "Art: ruined and restored hall rooms and the room reward objects",
+      "t": "Art: fruit bats and mushrooms in the farm cave",
       "state": "open",
       "labels": ["enhancement"]
     },
@@ -338,7 +338,7 @@
     },
     "527": {
       "t": "Design: audio plan",
-      "state": "open",
+      "state": "closed",
       "labels": ["design-question"]
     },
     "531": {
@@ -399,12 +399,12 @@
     },
     "603": {
       "t": "WP: The Last Seat ending, the bridge scene and the letter",
-      "state": "open",
+      "state": "closed",
       "labels": ["work-package"]
     },
     "604": {
       "t": "WP: Year two rules and the ring 1 ending",
-      "state": "open",
+      "state": "closed",
       "labels": ["work-package"]
     },
     "611": {
@@ -414,7 +414,7 @@
     },
     "618": {
       "t": "Coop and barn leftovers (door tiles, art, heater, professions, incubator tile)",
-      "state": "open",
+      "state": "closed",
       "labels": ["enhancement"]
     },
     "634": {
@@ -659,8 +659,8 @@
     },
     "876": {
       "t": "WP: Festival route layer and the other seven festival maps",
-      "state": "open",
-      "labels": ["next-payoff", "work-package"]
+      "state": "closed",
+      "labels": ["work-package"]
     },
     "877": {
       "t": "Design: one placement system for lightning rod, lamps and lamp-posts",
@@ -684,11 +684,11 @@
     },
     "904": {
       "t": "Refactor: split FarmScene, move scene rules into core, shared helpers",
-      "state": "open",
+      "state": "closed",
       "labels": ["enhancement"]
     },
     "910": {
-      "t": "Design an in-house wiki (Stardew-wiki style) showing what exists and its build status",
+      "t": "Wiki: hosting and the licence line",
       "state": "open",
       "labels": []
     },
@@ -724,18 +724,203 @@
     },
     "948": {
       "t": "M4 hosting spike: prove a host and guests on a real router, size the tablet host and the farm state",
-      "state": "open",
+      "state": "closed",
       "labels": []
     },
     "950": {
-      "t": "Polish: real heart event text and rewards (4, 8, 10 hearts) and pond art",
+      "t": "Polish: fish pond art, and pond and Secret Woods numbers",
       "state": "open",
       "labels": ["enhancement"]
     },
     "951": {
       "t": "Play M3b end to end: a checklist, and a stage jumper to reach each check fast",
       "state": "open",
-      "labels": ["enhancement", "next-payoff"]
+      "labels": ["enhancement"]
+    },
+    "964": {
+      "t": "M4 step 1: split GameState into world and players",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "965": {
+      "t": "M4 step 2: Room and protocol, with delta format",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "966": {
+      "t": "M4 step 3: socket, Node test host and a walking guest",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "967": {
+      "t": "M4 step 4: Host and Join screens, game list, typed address",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "968": {
+      "t": "M4 step 5: shared day end and a dropped guest",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "969": {
+      "t": "M4 step 6: cabins and the join-needs-a-cabin rule",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "970": {
+      "t": "WP: Layout page slice 1, read-only viewer (note 87)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "971": {
+      "t": "WP: Layout page slice 2, object edit and save (note 87)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "972": {
+      "t": "M4 step 7: money mode and per-player shipping proceeds",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "973": {
+      "t": "M4 step 8: native hosting in the wrapper, then the tablet plugin",
+      "state": "open",
+      "labels": ["work-package"]
+    },
+    "976": {
+      "t": "M4: real host starter and the remaining RoomWorld intents",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "977": {
+      "t": "Thread an injectable RNG through GameState (tools.ts uses Math.random)",
+      "state": "closed",
+      "labels": ["enhancement"]
+    },
+    "984": {
+      "t": "WP: Layout page slice 3, block-out brushes (note 87)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "985": {
+      "t": "WP: Layout page slice 4, layout warnings and walk time (note 87)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "986": {
+      "t": "WP: Layout page slice 5, pair view and draft viewer (note 87)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "991": {
+      "t": "Wedding scene has no sprite movement (text only)",
+      "state": "closed",
+      "labels": ["bug"]
+    },
+    "992": {
+      "t": "Interior villager placement: per-person beds and missing bed markers",
+      "state": "closed",
+      "labels": ["enhancement"]
+    },
+    "996": {
+      "t": "smoke.mjs reports 6 findings on main (backpack full, catalogue, coop, barn)",
+      "state": "closed",
+      "labels": []
+    },
+    "1002": {
+      "t": "Heart events: no sprite moves in any of the 150 scenes (walk, face and pose unused)",
+      "state": "closed",
+      "labels": ["enhancement"]
+    },
+    "1003": {
+      "t": "Heart events: journal replay list and the warning mark with chime are not built",
+      "state": "closed",
+      "labels": ["enhancement"]
+    },
+    "1014": {
+      "t": "WP: Guests using screens (note 108)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "1015": {
+      "t": "WP: Guests off the farm (note 109)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "1016": {
+      "t": "WP: The guest's cabin (note 110)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "1017": {
+      "t": "WP: Festivals with several players (note 111)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "1018": {
+      "t": "WP: Year two rules (note 112)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "1024": {
+      "t": "WP: Ring 1 story pieces (note 113)",
+      "state": "closed",
+      "labels": ["work-package"]
+    },
+    "1055": {
+      "t": "WP: Sheet pipeline, steps 1 and 2 (note 115)",
+      "state": "closed",
+      "labels": ["next-payoff", "work-package"]
+    },
+    "1056": {
+      "t": "WP: The player on the note 15 body (16 by 32, four facings, walk)",
+      "state": "closed",
+      "labels": ["next-payoff", "work-package"]
+    },
+    "1061": {
+      "t": "playtest: bots get stuck on the new farm (touch walk, keyboard playthroughs cannot face the plots)",
+      "state": "closed",
+      "labels": ["bug"]
+    },
+    "1124": {
+      "t": "Note 134 follow-ups: tier 1 double bed, restart-day and touch playtests",
+      "state": "closed",
+      "labels": []
+    },
+    "1142": {
+      "t": "Expert playtest: bot finds no path from (23,23) to (4,2)",
+      "state": "closed",
+      "labels": []
+    },
+    "1161": {
+      "t": "A joining guest's free cabin can land on trees, crops or buildings",
+      "state": "open",
+      "labels": ["bug"]
+    },
+    "1183": {
+      "t": "Tree sway does not look natural (fruit trees and wild trees)",
+      "state": "open",
+      "labels": ["enhancement"]
+    },
+    "1192": {
+      "t": "Android app: Save to file on the Saves page probably does nothing",
+      "state": "open",
+      "labels": ["bug"]
+    },
+    "1193": {
+      "t": "Two players: clothes, tool swings, drops and time played are not shared",
+      "state": "open",
+      "labels": ["enhancement"]
+    },
+    "1194": {
+      "t": "Tools show one picture for every grade",
+      "state": "open",
+      "labels": ["enhancement"]
+    },
+    "1215": {
+      "t": "Story film: polish The Twelfth Lamp after the owner's look (note 151)",
+      "state": "open",
+      "labels": []
     }
   }
 }

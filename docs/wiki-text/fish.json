@@ -9,10 +9,10 @@
     "text": "Runs up the river in summer and likes the warm shallows near the mill."
   },
   "ferrywhisker": {
-    "text": "A whiskered bottom feeder that lurks near the old ferry landing in autumn, day or night."
+    "text": "A whiskered bottom feeder that lurks near the old ferry landing in fall, day or night."
   },
   "salmon": {
-    "text": "The big autumn run. Salmon fight hard and sell well, and the Stream Fish bundle asks for them."
+    "text": "The big fall run. Salmon fight hard and sell well, and the Stream Fish bundle asks for them."
   },
   "hearthside-dace": {
     "text": "Rises at dusk all year, when the lamps in the valley come on."
@@ -24,7 +24,7 @@
     "text": "A flash of silver at first light. Rare, and quick to slip the line."
   },
   "old-mossback": {
-    "text": "An old fish with a mossy back that stirs on rainy autumn days. It sinks and then pulls."
+    "text": "An old fish with a mossy back that stirs on rainy fall days. It sinks and then pulls."
   },
   "carp": {
     "text": "The steady fish of the forest lake. It bites in daylight in every season."
@@ -36,7 +36,7 @@
     "text": "Named for its green, frilled fins. It comes to the forest lake in summer."
   },
   "mushroom-loach": {
-    "text": "A dusk-time loach of the forest lake in autumn, found near the damp, mushroomy banks."
+    "text": "A dusk-time loach of the forest lake in fall, found near the damp, mushroomy banks."
   },
   "moonmirror": {
     "text": "Rises on any night, when the forest lake is flat and still."
@@ -72,7 +72,7 @@
     "text": "A tiny fish that gathers around the boats at the Beach every day of the year."
   },
   "mackerel": {
-    "text": "A fast, smooth swimmer of the Beach in summer and autumn."
+    "text": "A fast, smooth swimmer of the Beach in summer and fall."
   },
   "mullet": {
     "text": "Comes to the shallows at dawn in spring."
@@ -90,10 +90,10 @@
     "text": "Silver shoals come in at night all year round."
   },
   "lantern-squid": {
-    "text": "A glowing squid of autumn and winter nights. It rises, then drifts."
+    "text": "A glowing squid of fall and winter nights. It rises, then drifts."
   },
   "crowned-tunny": {
-    "text": "A rare, fast-swimming tunny that visits the sea in summer and autumn, by day."
+    "text": "A rare, fast-swimming tunny that visits the sea in summer and fall, by day."
   },
   "cold-quill": {
     "text": "A spiny little fish of the mountain lake, found by day in every season."
@@ -102,7 +102,7 @@
     "text": "Likes the cold: winter and spring in the mountain lake."
   },
   "granite-gudgeon": {
-    "text": "A grey fish of the rocky bottom, caught at any hour of the day or night."
+    "text": "A gray fish of the rocky bottom, caught at any hour of the day or night."
   },
   "echo-pike": {
     "text": "A pike that strikes when rain rings across the mountain lake."
@@ -123,7 +123,7 @@
     "text": "A long-snouted gar that waits in the still cove waters in spring and summer."
   },
   "velvet-koi": {
-    "text": "A rare, deep-coloured koi that surfaces in the cove at dusk in autumn."
+    "text": "A rare, deep-coloured koi that surfaces in the cove at dusk in fall."
   },
   "hush": {
     "text": "A rare fish of the cove that comes at dawn. It makes no splash at all."
@@ -138,13 +138,13 @@
     "text": "A rare fish of the cove that only appears when it rains."
   },
   "hearthwell-carp": {
-    "text": "A legend. An enormous carp, said to live in the lake cove. Catch it at dusk in autumn, in the rain."
+    "text": "A legend. An enormous carp, said to live in the lake cove. Catch it at dusk in fall, in the rain."
   },
   "grandmother-hush": {
     "text": "A legend. A huge old fish of the forest lake, kin to the cove's Hush. Catch it at dusk in spring, in the rain."
   },
   "valley-king": {
-    "text": "A legend. The king of the river. Catch it at dawn in autumn, in the rain."
+    "text": "A legend. The king of the river. Catch it at dawn in fall, in the rain."
   },
   "moonlit-mother": {
     "text": "A legend. A pale giant char of the mountain lake. Catch it on a clear winter night."

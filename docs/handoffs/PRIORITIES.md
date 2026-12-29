@@ -66,12 +66,11 @@ open item is the next task. Issues are in the M3b GitHub milestone. Update this 
 every handoff pull request. Do not start items from the sections below until it is done,
 unless the owner says so.
 
-Decided 2026-11-12: the Last Seat opens after ALL other bundles (built). #876 and #879
-stay in M3b (#879 closed 2026-11-12). Guests' Board +500 friendship (built), up to five heart events a person.
+Decided 2026-11-12: the Last Seat opens after ALL other bundles (built). #876 and #879 are closed. Guests' Board +500 friendship (built), up to five heart events a person.
 
 Open, top to bottom:
 
-1. **#876 festivals** (note 82, 14): walk and joining built for the green, hedge and six in-place festivals; the **Night Market built 2026-11-16** (stalls, hats, crowd, pier, market fish, float, hot drink; all placeholder art and lines). The Feast is held in place, so it has no exit tiles (closed 2026-11-18). The Feast gift exchange and lantern are built (note 105); left multiplayer counts (M4) and the owner's play.
+1. **Festivals** (notes 82, 105): all built, #876 closed 2026-12-29. Left: the owner's play (#951); multiplayer counts are M4.
 2. **Save split** (note 52, built 2026-11-16; desktop browser check 2026-11-18 passed, `playtest/save.mjs`, takeover race fixed): emulator check 2026-11-18 (handoff 2026-11-18e): debug menu and Pack tab worn slots work by touch; `persist()` returns false on the emulator WebView (real tablet unknown). Tablets 2026-11-19: `persist()` false on both. Left: the owner's look.
 3. **Gallery** (note 104, 94 items after High gem B was removed 2026-11-18; the museum order is built): left the owner's look, display case, librarian lines (M3d). The 60-donation key opens a new hidden area, its own note, M3d or later.
 4. **Built to shell level 2026-11-16, left the owner's look:** control schemes (note 27; 1, 4 and 9 are real, SC-188), marriage (note 12; SC-201 to 203), chests and tools (notes 34, 49, 101 to 103), sim (55 of 100 finished by day 112, no drift).
@@ -81,15 +80,14 @@ Open, top to bottom:
 2026-12-04): M4 two-player play (notes 53, 108 to 112), marriage and the wedding (#991 built, #992
 beds), audio (note 107: listen at `/audio.html`, swap tracks), the 2026-11-23 build
 (energy, level 10 professions, Hearthsilver, beds, slayer shop, gilded creatures), the
-layout page (slices 1 to 5). Open alongside: the wiki text (#910, note 100), SC-188, the
-hosting spike (#948).
+layout page (slices 1 to 5). Open alongside: the wiki text (#910, note 100), SC-188.
 Decisions from 2026-11-18 (shrine, Diamonds, Feast caps, two-player wedding) are in notes
 12, 53 and the archive. The parked M4 and spouse build list is in `PRIORITIES_LATER.md`.
 
-## Milestone order (ADR 0012)
+## Milestone order (ADR 0020)
 
-M3 (close out: the owner's play), M3b ring 1 systems, M4 multiplayer, M3c story and
-ending, M3d polish, then M5 and M6. Map areas (notes 71 to 78) are M3b.
+M3 and M3b (close out: the owner's play), M3c story and ending (built, note 143), M4
+multiplayer, M3d polish, then M5 and M6. Map areas (notes 71 to 78) are M3b.
 
 ## After M3b
 

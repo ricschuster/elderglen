@@ -12,7 +12,7 @@ window.WIKI_INDEX = [
     kw: "Larder",
   },
   {
-    name: "Autumn Crops",
+    name: "Fall Crops",
     cat: "Bundle",
     path: "bundles/autumn-crops.html",
     kw: "Larder",
@@ -389,7 +389,7 @@ window.WIKI_INDEX = [
     kw: "sea legend summer",
   },
   {
-    name: "Harbour Ray",
+    name: "Harbor Ray",
     cat: "Fish",
     path: "fish/harbour-ray.html",
     kw: "sea uncommon summer",
@@ -743,7 +743,7 @@ window.WIKI_INDEX = [
     name: "A bigger pack",
     cat: "How to play",
     path: "howto.html#bigger-pack",
-    kw: "A backpack is on show in the general store, on a spot of its own. Use it to see the next size and its price.",
+    kw: "A bigger backpack is on display in the general store, in its own spot. Use it to see the next size and its price.",
   },
   {
     name: "The farm cave",
@@ -791,7 +791,7 @@ window.WIKI_INDEX = [
     name: "The weather glass",
     cat: "How to play",
     path: "howto.html#glass",
-    kw: "The glass in your house tells tomorrow's weather and the day's luck. Some days it has a tip. On Sundays a neighbour shares a recipe. It comes round again on Wednesday. Read the recipe and you have learned it.",
+    kw: "The glass in your house tells tomorrow's weather and the day's luck. Some days it has a tip. On Sundays a neighbor shares a recipe. It comes back on Wednesday. Read the recipe and you have learned it.",
   },
   {
     name: "Things on the ground",
@@ -827,7 +827,7 @@ window.WIKI_INDEX = [
     name: "Clothes and rings",
     cat: "How to play",
     path: "howto.html#pack-page",
-    kw: "Open the menu with menu and look at the Pack page. Open the menu and look at the Pack page. Your farmer stands in the middle, with places round them for a hat, shirt, trousers, boots and two rings.",
+    kw: "Open the menu with menu and look at the Pack page. Open the menu and look at the Pack page. Your farmer stands in the middle, with spaces around them for a hat, shirt, pants, boots and two rings.",
   },
   {
     name: "Friends and gifts",
@@ -1730,7 +1730,7 @@ window.WIKI_INDEX = [
     kw: "",
   },
   {
-    name: "Smoulder kyanite",
+    name: "Smolder kyanite",
     cat: "Item",
     path: "items/smoulder-kyanite.html",
     kw: "",

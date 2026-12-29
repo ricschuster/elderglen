@@ -10,6 +10,7 @@ export default tseslint.config(
       "node_modules",
       "scripts",
       "art-source/build",
+      "playtest-out",
       "spikes",
       "docs/reference",
       "docs/wiki",

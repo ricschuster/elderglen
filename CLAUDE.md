@@ -12,11 +12,11 @@ solo developer. Brief: `docs/design/00_project_brief.md`.
 
 ## Project status
 
-Engine chosen (ADR 0004). M2, the first playable, is closed (2026-11-07). M3
-waits on the owner's hands-on play, and much of M3b (ring 1 systems and the map
-areas, ADR 0012) is built to shell level with placeholder art. Design is still
-ahead of the build in places: some settled notes in `docs/design/` are not yet
-built. Roadmap:
+Engine chosen (ADR 0004). M2, the first playable, is closed (2026-11-07). M3,
+M3b (ring 1 systems and the map areas, ADR 0012) and M3c (ring 1 story and ending)
+are built, with the new art in most places, and wait on the owner's hands-on play.
+Design is still ahead of the build in places: some settled notes in `docs/design/`
+are not yet built. Roadmap:
 `docs/design/03_milestones.md`; placeholder numbers:
 `docs/design/07_tuning_numbers.md`. GitHub issues are the live tracker. Start each session by reading only the latest handoff in `docs/handoffs/`, the short priority
 list `docs/handoffs/PRIORITIES.md` (keep it under about 8 KB; finished items go to
@@ -28,10 +28,10 @@ list `docs/handoffs/PRIORITIES.md` (keep it under about 8 KB; finished items go 
 
 The first playable (M2) was one farm, two seasons, selling, farming and foraging
 skills, and a few village hall bundles. The work now is ring 1, the home valley
-(M3 and M3b, `docs/design/03_milestones.md`): four seasons, fishing, the mines
+(M3, M3b and M3c, `docs/design/03_milestones.md`): four seasons, fishing, the mines
 with combat, animals, the map areas, Hearthwell and marriage (note 12, added 2026-11-14). It is deliberately NOT yet:
-regions beyond the home valley (M5), multiplayer (milestone M4, after M3b,
-ADRs 0007 and 0012), generated content, or final art. Do not expand scope without a design note in
+regions beyond the home valley (M5), multiplayer (milestone M4, after M3c,
+ADRs 0007 and 0020; a first working level exists), generated content, or final art. Do not expand scope without a design note in
 `docs/design/` or an ADR in `docs/decisions/`.
 
 This project is Stardew Valley inspired. Do not copy its name, art, audio,
