@@ -170,12 +170,14 @@ def big_face(s, f, skin, eyes=1.0, gaze=0.0, look=0.0, mouth="smile", iris="umbe
             for d in (0, 0.012):
                 s.stroke(T.spline(f.on([(e - 0.06, 0.428 + d), (e + 0.01, 0.422 + d), (e + 0.075 * q + 0.01, 0.452 + d)], 0.25), 4), -0.45, m)
             s.stroke(T.spline(f.on([(e - 0.05, 0.545), (e + 0.02, 0.556), (e + 0.075, 0.535)], 0.25), 4), -0.5, m)
-            # Drawn as one even tone, so that the lamp cannot wash them out on the bright side.
-            for pts, t in (([(0.088, 0.66), (0.125, 0.70), (0.15, 0.75), (0.158, 0.79)], -0.95), ([(0.135, 0.835), (0.142, 0.875)], -0.8), ([(0.2, 0.9), (0.27, 0.865), (0.31, 0.815)], -0.55)):
+            # Turned from the lamp, so that it cannot wash them out on the bright side.
+            for pts, t in (([(0.088, 0.66), (0.125, 0.70), (0.15, 0.75), (0.158, 0.79)], -0.8), ([(0.135, 0.835), (0.142, 0.875)], -0.8)):
                 line = {(round(x), round(y)) for x, y in T.trace(T.spline(f.on([(q * u, w) for u, w in pts], 0.29), 5))}
                 for x, y in line:
                     if m[y, x]:
                         s.tone[y, x] = 0.35 + t
+                        q3 = s.nrm[y, x] * 0.6 + np.array([0.62, 0.5, 0.6]) * 0.4
+                        s.nrm[y, x] = q3 / np.linalg.norm(q3)
     if age > 0.7:
         for k, y in enumerate((0.2, 0.25)):
             s.stroke(T.spline(f.on([(-0.17 + 0.03 * k, y + 0.012), (0, y), (0.18, y + 0.01)], 0.28), 5), -0.55, m)

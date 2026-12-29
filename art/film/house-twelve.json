@@ -41,12 +41,12 @@
   "speak": {
     "file": "house-twelve-speak.png",
     "cell": [
-      17,
-      11
+      15,
+      10
     ],
     "at": [
-      322,
-      111
+      323,
+      112
     ],
     "frames": 5,
     "rows": [

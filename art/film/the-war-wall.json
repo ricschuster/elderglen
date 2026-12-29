@@ -38,12 +38,12 @@
   "cloak": {
     "file": "the-war-wall-cloak.png",
     "cell": [
-      54,
-      150
+      55,
+      152
     ],
     "at": [
-      301,
-      113
+      300,
+      111
     ],
     "frames": 6,
     "fps": 6,
@@ -60,14 +60,14 @@
   "breath": {
     "file": "the-war-wall-breath.png",
     "cell": [
-      138,
-      97
+      140,
+      130
     ],
     "places": [
       {
         "row": 0,
         "who": "pair",
-        "x": 322,
+        "x": 320,
         "y": 155,
         "frames": 2,
         "fps": 0,
@@ -76,8 +76,8 @@
       {
         "row": 1,
         "who": "young",
-        "x": 180,
-        "y": 183,
+        "x": 168,
+        "y": 157,
         "frames": 2,
         "fps": 0,
         "note": "slow breath: 0 for 1.4 s, 1 for 1.4 s, begun half a second later"

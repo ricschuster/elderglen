@@ -64,12 +64,13 @@
       278,
       135
     ],
-    "frames": 2,
-    "fps": 0,
+    "frames": 3,
+    "fps": 6,
     "order": [
       0,
-      1
+      1,
+      2
     ],
-    "note": "0, then 1 at about 2 s and stay: the young man lifts his head"
+    "note": "once: 0, at about 2 s 1 for two ticks (a third of a second), then 2 and stay: the young man lifts his head"
   }
 }
