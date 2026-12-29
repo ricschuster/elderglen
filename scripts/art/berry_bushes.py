@@ -18,20 +18,22 @@ sys.path.insert(0, os.path.join(ROOT, "art-source", "tools"))
 import px  # noqa: E402
 
 SRC = os.path.join(ROOT, "art-source", "scenery")
-# Top left pixel of each berry, by hand: in twos and threes on the lit clumps, none on the outline.
+# Top left pixel of each berry, by hand: uneven bunches of one to three on the lit clumps, none on the outline.
 SPOTS = {
-    "bush-a": [(9, 6), (11, 8), (9, 10), (18, 7), (20, 10), (24, 11), (22, 13), (4, 13), (6, 16),
-               (13, 15), (16, 16), (14, 18), (27, 15)],
-    "bush-b": [(12, 7), (7, 9), (10, 9), (18, 5), (21, 7), (25, 11), (23, 14), (4, 13), (7, 15),
-               (14, 13), (17, 14), (15, 16), (12, 19)],
-    "bush-small-a": [(5, 7), (8, 5), (12, 6), (3, 10), (9, 9), (12, 10), (10, 12)],
-    "bush-small-b": [(4, 5), (7, 6), (9, 9), (4, 9), (10, 6)],
+    "bush-a": [(9, 7), (13, 8), (11, 12), (19, 6), (21, 11), (25, 12), (4, 13), (5, 18), (14, 16),
+               (18, 18), (24, 17), (16, 5)],
+    "bush-b": [(12, 6), (7, 10), (11, 11), (19, 6), (23, 10), (21, 14), (4, 14), (7, 18), (13, 16),
+               (17, 14), (25, 17), (15, 19)],
+    "bush-small-a": [(8, 5), (3, 10), (7, 10), (13, 11), (10, 9)],
+    "bush-small-b": [(5, 5), (9, 7), (3, 9), (9, 8)],
 }
-# Rows of a berry: a glint at the top left, the body, a dark foot. 3 by 3 px.
-SHAPE = ["hm.", "mmd", ".dd"]
+# Rows of a berry, 4 by 4 px: a glint at the top left, the body, a dark side and foot (d), and the
+# dark rim on the leaves below and to the right (o). The light is from the top left.
+SHAPE = [".hm..", "hmmdo", "mmddo", ".ddo.", ".oo.."]
+# Master palette colours. `o` is the dark rim: deep green leaf in spring, deepest plum in fall.
 COLOURS = {
-    "spring": {"h": (252, 220, 187), "m": (224, 146, 67), "d": (133, 49, 24)},
-    "fall": {"h": (204, 102, 167), "m": (75, 20, 92), "d": (42, 12, 61)},
+    "spring": {"h": (252, 220, 187), "m": (224, 146, 67), "d": (133, 49, 24), "o": (4, 46, 35)},
+    "fall": {"h": (250, 175, 195), "m": (124, 36, 128), "d": (75, 20, 92), "o": (42, 12, 61)},
 }
 PALETTE = {"spring": "home", "fall": "home-fall"}
 
@@ -43,11 +45,19 @@ def full(bush, season):
         for dy, row in enumerate(SHAPE):
             for dx, c in enumerate(row):
                 y, x = y0 + dy, x0 + dx
-                if c == "." or y >= idx.shape[0] or x >= idx.shape[1]:
+                if c == ".":
                     continue
+                inside = y < idx.shape[0] and x < idx.shape[1]
                 # Only over leaves: never the outline's outside, the trunk or the grass at the foot.
-                if px.RAMP_OF[bare[y][x]] == "leaf" and px.STEP_OF[bare[y][x]] > 0:
-                    idx[y][x] = px.PAL.index(COLOURS[season][c])
+                leaf = inside and px.RAMP_OF[bare[y][x]] == "leaf" and px.STEP_OF[bare[y][x]] > 0
+                if c == "o":
+                    # The shadow gives way to the outline and to a berry already there.
+                    if leaf and px.RAMP_OF[idx[y][x]] == "leaf":
+                        idx[y][x] = px.PAL.index(COLOURS[season][c])
+                    continue
+                if not leaf:
+                    raise SystemExit(f"{bush}: the berry at {(x0, y0)} is cut at {(x, y)}")
+                idx[y][x] = px.PAL.index(COLOURS[season][c])
     return idx
 
 

@@ -36,9 +36,22 @@ Not on the page, so ours: the chance that a bush fills, and what happens to berr
 ## How it looks and plays
 
 - A full bush shows its berries, so the player sees from afar which one to walk to: salmonberries orange, bramble berries
-  dark purple with a light glint.
+  plum purple with a pink glint. Each berry is 4 by 4 px with a dark rim, in uneven bunches.
 - The Action button beside it, or a tap, shakes it. The prompt reads "Shake the bush". An empty bush gives no prompt.
-- The bush rustles, the berries are gone from it, and the news line shows what was picked.
+- The bush rustles and the berries are gone from it. They tumble to the ground beside it, rest a moment and fly to the
+  farmer, one icon a berry (up to 4), with the timing of goods from a felled tree. The pickup sound, the "+n" line and
+  the news line come when they arrive.
+- The berries are in the backpack from the shake on, so the fall is pictures only, on every map alike (the village has
+  no ground of its own for a pile). Leaving the map, sleeping or opening a screen ends the pictures at once.
+- With two players the fall plays for the one who shook, once the host has agreed.
+
+## The owner's comments (2026-12-29)
+
+- "Making full bushes a bit more obvious would be good": larger berries, a dark rim, a brighter plum in fall.
+- "We should also make the berries fall off the bushes when we shake them (like Stardew)": built as above.
+- "Make how many berries we get dependent on Foraging skill just like Stardew": the yield in the table already does
+  this, and the saved page agrees (up to 4 at level 12). Skills here stop at level 10 and no food raises one, so the most
+  a shake gives is 3.
 
 ## What it changes elsewhere
 
@@ -54,5 +67,6 @@ Not on the page, so ours: the chance that a bush fills, and what happens to berr
 - Rules `src/core/berrybushes.ts`, numbers and days `src/content/berry-bushes.json`, the shake `shakeBush` in
   `src/core/actions.ts`. A guest's shake is the intent `bush-shake`, since the village has no world of its own.
 - Pictures `art-source/scenery/bush-*-berries[-fall].png`, made by `scripts/art/berry_bushes.py` with every berry placed by
-  hand on the approved bushes. An independent review asked for five moved berries, which are in. Waits on the owner's look.
+  hand on the approved bushes; redone bolder after the owner's comments. Waits on the owner's look.
+- The fall: `shaken` and `updateBerries` in `src/scenes/drops.ts`.
 - Debug stages `berries-hearthwell` and `berries-forest`; check in the game: `scripts/playtest/berry-bushes.mjs`.
