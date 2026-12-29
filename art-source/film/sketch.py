@@ -478,7 +478,10 @@ def farm_year(c, t, s):
             x, y = x + round((x1 - x0) * q), y + round((y1 - y0) * q)
         w, h = YEAR["farmer"]["cell"]
         n = who["order"][pace % len(who["order"])] * w
-        c.lay(picture("farm-year-farmer").crop((n, i * h, n + w, i * h + h)), x, y, k)
+        # one farmer at a time: the old season's is gone before the new one's comes
+        turn = i * each
+        there = (1 if i == 0 else step(s, turn, turn + 0.3)) * (1 if i == 3 else 1 - step(s, turn + each - 0.35, turn + each))
+        c.lay(picture("farm-year-farmer").crop((n, i * h, n + w, i * h + h)), x, y, there)
         if name == "winter":
             c.lay(picture("farm-year-fence"), *YEAR["fence"]["at"], k)
             fall = Canvas()
@@ -495,7 +498,7 @@ def hall_mended(c, t, s):
     k = HALL["smoke"]
     c.lay(cell("hall-mended-smoke", int(s * k["fps"]) % k["frames"], *k["cell"]), *k["at"], step(s, 3.6, 4.4))
     for who in HALL["people"]["list"]:
-        gone = step(s, at[who["until"]] + 0.4, at[who["until"]] + 0.8) if "until" in who else 0
+        gone = step(s, at[who["until"]], at[who["until"]] + 0.6) if "until" in who else 0
         x, y, w, h = who["cell"]
         n = held(who["keys"], s) if "keys" in who else who["order"][int(s * who["fps"]) % len(who["order"])]
         x += n * w
@@ -669,13 +672,14 @@ def last_lamp(c, t, s, lit=None):
     c.lay(picture("last-lamp-lit"), k=k * (0.95 + 0.05 * math.sin(s * 9)))
     for i in range(3):
         c.lay(cell("last-lamp-windows", i, W, H), k=step(t, 0.6 + 0.1 * i, 0.68 + 0.1 * i) if lit is None else lit)
+    # the hand comes in, waits at the wick, and draws back once the lamp has taken; its light falls behind the lamp
+    reach = step(t, 0.06, 0.36) * (1 - step(t, 0.52, 0.72))
+    x, y = 46 + 150 * reach, 364 - 84 * reach
+    if lit is None:
+        c.lay(lamp_pool("last-lamp", round(x) + 190, round(y) + 20, 74), k=0.8 * reach * (1 - k))
     c.lay(cell("road-lamp", 0, 48, 80), 368, 233)
     c.lay(cell("road-lamp", 1 + (0, 1, 2, 1, 0, 2)[int(s * 6) % 6], 48, 80), 368, 233, min(1, k * 1.4))
     if lit is None:
-        # the hand comes in, waits at the wick, and draws back once the lamp has taken
-        reach = step(t, 0.06, 0.36) * (1 - step(t, 0.52, 0.72))
-        x, y = 46 + 150 * reach, 364 - 84 * reach
-        c.lay(lamp_pool("last-lamp", round(x) + 190, round(y) + 20, 74), k=0.8 * reach * (1 - k))
         c.lay(cell("last-lamp-hand", int(s * 5) % 2, 206, 124), round(x), round(y))
         # the lamp's near post stands before the taper, so the flame reaches in at the open side
         post = cell("road-lamp", 1 if k > 0.5 else 0, 48, 80).crop((11, 44, 15, 68))
@@ -699,7 +703,7 @@ def house_twelve(c, t, s):
         if name == "blink":
             for at in (0.5, 2.6, 5.4):
                 if at <= s < at + 5 / 12:
-                    return (1, 2, 2, 1, 0)[int((s - at) * 12)]
+                    return (1, 2, 2, 1, 0)[min(4, int((s - at) * 12))]
             return 0
         if name == "child":
             return int(s > 4.9)
