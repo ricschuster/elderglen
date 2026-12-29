@@ -677,8 +677,10 @@ server under load, with a longest stop of 0.6 s.
 
 Left, can wait:
 
-- **Winter nights:** the track almost vanishes between lamps (Hearthwell's crossroads, the Forest's south road).
-- **Winter drifts:** the blue outline is loud, like a line on a chart, strongest at dusk; some sides are stepped and upright.
+- ~~**Winter nights:** the track almost vanishes between lamps.~~ Done 2026-12-29: the track and its broken edge are a step darker and
+  greyer, above all in blue, the one colour the night leaves (`wintertrack.ts`). The night light is untouched.
+- ~~**Winter drifts:** the blue outline is loud, some sides are stepped and upright.~~ Done 2026-12-29: no outline, only a pale broken
+  shade at the foot (below and right); the noise lies askew and bends away from roads and walls, so sides are round (`drifts.ts`).
 - **"Cart" label** with no cart drawn: before Hearthwell's inn and on both farms.
 - **Woodland farm:** road and field are the same earth in spring and summer.
 - **Not checked by this reviewer:** autumn, rain, a tablet, the desktop app; the cove, the Beach, the mazes and the festivals only by playtest.

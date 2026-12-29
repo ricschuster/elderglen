@@ -1,7 +1,7 @@
 /**
  * Winter snow drifts (note 120 ruling 2, package 32): raised fields of clean white snow
- * lying on the flat pale cyan base, with a wavy blue rim and a lighter inner band, like a
- * coastline of lobes and bays. Which pixels are drift comes from a seeded smooth noise
+ * lying on the flat pale cyan base, in lobes and bays, with a soft broken shade at the foot
+ * and no outline on the lit side (note 147 R7). Which pixels are drift comes from a seeded smooth noise
  * field (two octaves of value noise) thresholded at the level that covers `DRIFTS.cover`
  * of the open ground, so the shapes are big and organic and the share is steady.
  *
@@ -18,35 +18,37 @@ const CELL = 16;
 
 /** Placeholder numbers: the share of open snow under drift, and the noise scales in px. */
 export const DRIFTS = {
-  cover: 0.38,
+  cover: 0.42,
   /** Lobe size: the big octave's lattice spacing. */
   big: 64,
   /** Bay wobble on the rim: the fine octave's spacing and weight. */
-  small: 10,
-  smallWeight: 0.16,
+  small: 18,
+  smallWeight: 0.24,
+  /** Both lattices lie askew (cosine and sine), so no side runs along the rows of the map. */
+  turn: [0.8, 0.6],
   /** Pixels a field keeps from water and other non snow tiles, so it closes with a rim. */
   shrink: 2,
   /** Soft pull of the noise down near them: radius px and weight, so the edge is wavy. */
   pullRadius: 16,
-  pull: 0.5,
+  pull: 0.95,
 } as const;
 
 /** What a drift pixel is (0 none). */
 export const DRIFT_FIELD = 1;
 export const DRIFT_INNER = 2;
 export const DRIFT_RIM = 3;
-/** The rim's lighter second pixel: the field's own edge pixel. */
+/** The softer shade: the outer pixel of the foot, and here and there the lit side. */
 export const DRIFT_RIM2 = 4;
 
 /**
  * The `home-winter` lawn ramp's steps as HSV (art-source/palette/make_palette.py): the
- * field is lawn 6, the inner band lawn 7, the rim a mid blue line outside the field and a lighter blue step just inside it.
+ * field is lawn 6, the inner band lawn 7, the rim two soft shades of the snow at the drift's foot.
  */
 export const DRIFT_HSV: Record<number, readonly [number, number, number]> = {
   [DRIFT_FIELD]: [182, 2, 99],
   [DRIFT_INNER]: [180, 1, 100],
-  [DRIFT_RIM]: [198, 35, 82],
-  [DRIFT_RIM2]: [200, 18, 90],
+  [DRIFT_RIM]: [207, 18, 86],
+  [DRIFT_RIM2]: [202, 11, 92],
 };
 
 export function hsvToRgb(
@@ -108,6 +110,7 @@ export function* snowDriftsWork(
   const salt = stringSalt(`${seed}:drifts`);
   const salt2 = stringSalt(`${seed}:drifts2`);
   const norm = 1 + DRIFTS.smallWeight;
+  const [cos, sin] = DRIFTS.turn;
   const value = new Float32Array(w * h);
   const bins = new Uint32Array(1024);
   const cellAt = (x: number, y: number) =>
@@ -116,9 +119,11 @@ export function* snowDriftsWork(
   for (let y = 0; y < h; y++) {
     if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++) {
+      const u = x * cos + y * sin;
+      const t = y * cos - x * sin;
       const v =
-        (valueNoise(x, y, DRIFTS.big, salt) +
-          DRIFTS.smallWeight * valueNoise(x, y, DRIFTS.small, salt2)) /
+        (valueNoise(u, t, DRIFTS.big, salt) +
+          DRIFTS.smallWeight * valueNoise(u, t, DRIFTS.small, salt2)) /
         norm;
       value[y * w + x] = v;
       if (map.ground(...cellAt(x, y))) {
@@ -220,35 +225,28 @@ export function* snowDriftsWork(
   }
   const inF = (x: number, y: number) =>
     x >= 0 && y >= 0 && x < w && y < h && f[y * w + x] === 1;
-  const edge = (x: number, y: number) =>
-    !inF(x - 1, y) || !inF(x + 1, y) || !inF(x, y - 1) || !inF(x, y + 1);
+  // Light from the upper left, as on the rest of the art: the foot of a drift lies in soft
+  // shade below it and to its right, broken here and there, and its lit side has only crumbs.
   for (let y = 0; y < h; y++) {
     if ((y & 15) === 0) yield;
     for (let x = 0; x < w; x++) {
       if (!map.ground(...cellAt(x, y))) continue;
       const i = y * w + x;
-      if (inF(x, y)) {
-        if (edge(x, y)) out[i] = DRIFT_RIM2;
-        else if (
-          !inF(x - 1, y - 1) ||
-          !inF(x + 1, y - 1) ||
-          !inF(x - 1, y + 1) ||
-          !inF(x + 1, y + 1) ||
-          edge(x - 1, y) ||
-          edge(x + 1, y) ||
-          edge(x, y - 1) ||
-          edge(x, y + 1)
-        )
-          out[i] = DRIFT_INNER;
-        else out[i] = DRIFT_FIELD;
-      } else if (
-        inF(x - 1, y) ||
-        inF(x + 1, y) ||
-        inF(x, y - 1) ||
-        inF(x, y + 1)
-      ) {
-        out[i] = DRIFT_RIM;
+      if (f[i]) {
+        const lip = !inF(x, y - 1) || !inF(x - 1, y) || !inF(x - 1, y - 1);
+        out[i] = lip ? DRIFT_INNER : DRIFT_FIELD;
+        continue;
       }
+      const foot = inF(x, y - 1) || inF(x - 1, y);
+      if (foot || inF(x, y - 2) || inF(x - 1, y - 1)) {
+        const gap = valueNoise(x, y, 7, salt2);
+        if (gap < 0.3) continue;
+        out[i] = foot && gap > 0.42 ? DRIFT_RIM : DRIFT_RIM2;
+      } else if (
+        (inF(x, y + 1) || inF(x + 1, y)) &&
+        valueNoise(x, y, 5, salt) > 0.6
+      )
+        out[i] = DRIFT_RIM2;
     }
   }
   return out;

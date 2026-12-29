@@ -2439,7 +2439,7 @@ const driftJob =
 
 /**
  * Winter snow drifts (note 120 package 32), baked into the ground over the snow base, under
- * the trees and objects: raised white fields with a wavy blue rim (`snowDrifts`). Off the
+ * the trees and objects: raised white fields, softly shaded at the foot (`snowDrifts`). Off the
  * objects and the water (only grass, path and earth tiles). Tilled beds are live farm state, drawn over the drifts.
  */
 function* paintDriftsWork(
