@@ -59,8 +59,8 @@ export function propose(
   to: PlayerId,
 ): Result {
   if (from === to) return no("You cannot propose to yourself.");
-  if (bondOf(b, from)) return no("You are already promised or wed.");
-  if (bondOf(b, to)) return no("They are already promised or wed.");
+  if (bondOf(b, from)) return no("You are already engaged or married.");
+  if (bondOf(b, to)) return no("They are already engaged or married.");
   b.bonds.push({
     proposer: from,
     other: to,
@@ -238,7 +238,7 @@ export function divorceProblem(
 ): string {
   const x = bondOf(b, by);
   if (x?.stage !== "married")
-    return "There is nothing to file. You are not wed.";
+    return "There is nothing to file. You are not married.";
   if (x.filedBy) return "The divorce is already filed.";
   if (gold < DIVORCE_FEE)
     return `The fee is ${DIVORCE_FEE}g. You need ${DIVORCE_FEE - gold}g more.`;

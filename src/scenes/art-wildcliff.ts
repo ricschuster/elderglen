@@ -16,7 +16,7 @@ import {
 } from "../core/wildcliff";
 import { BLOCK, PixelBlocks, type Pixels } from "../core/pixelblocks";
 import type { Season } from "../core/calendar";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import { woodMarginOf } from "./art-terrain";
 import { pictureLotAt } from "./art-village";
 import { sortDepth } from "./depth";

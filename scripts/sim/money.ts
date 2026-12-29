@@ -39,7 +39,7 @@ export function incomeBucket(id: string): string {
       return "crops";
     case "Forage":
       return "forage";
-    case "Wood and fibre":
+    case "Wood and fiber":
       return "gathered";
     case "Fish and rods":
       return "fish";

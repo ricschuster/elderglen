@@ -1,11 +1,12 @@
 import Phaser from "phaser";
+import { TILES_KEY } from "./mapart";
 import { makeArt } from "./art";
 
 /**
  * Names shared with the map. The pictures themselves are drawn in `art.ts`.
  * The tile order must match the tileset in the map JSON (`src/content/maps/`).
  */
-export const TILES_KEY = "placeholder-tiles";
+export { TILES_KEY };
 /** Must match the tileset name inside the map file. */
 export const TILESET_NAME = "placeholder";
 export const PLAYER_KEY = "player";

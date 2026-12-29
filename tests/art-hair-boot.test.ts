@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { BODY_IDS } from "../src/core/body";
+import { HAIR_STYLES } from "../src/core/look";
 import { villagerHairPairs } from "../src/core/villager-look";
 import { artSheets, hairSheets } from "../src/scenes/art-sheets";
 
@@ -12,6 +14,12 @@ describe("people hair sheets at boot", () => {
       .filter((n) => n.startsWith("people-") && n.includes("-hair-"));
     expect(hair.length).toBe(24);
     expect(hair.every((n) => n.includes("-hair-short-"))).toBe(true);
+  });
+  it("finds a back and a front sheet for every style the player may pick, on every body", async () => {
+    const pairs = BODY_IDS.flatMap((body) =>
+      HAIR_STYLES.map((s) => ({ body, style: s.id })),
+    ).filter((p) => p.style !== "short");
+    expect(await hairSheets(pairs)).toHaveLength(pairs.length * 2);
   });
   it("finds a back and a front sheet for every villager style", async () => {
     const pairs = villagerHairPairs().filter((p) => p.style !== "short");

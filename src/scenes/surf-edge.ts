@@ -1,6 +1,7 @@
 import type Phaser from "phaser";
 import { stringSalt, variantHash } from "../core/dualgrid";
 import { type Work } from "../core/work";
+import { dropCanvas, flushed, newCanvas } from "./canvas-work";
 import { scatter, SWELL_STAMPS } from "../core/grounddetail";
 import {
   SHORE_LAND_ROWS,
@@ -24,7 +25,7 @@ const RIM = [9, 9] as const;
 export interface SurfChunk {
   x: number;
   y: number;
-  frames: HTMLCanvasElement;
+  frames: HTMLCanvasElement | ImageBitmap;
 }
 
 /** The finished sea of one shore: the picture under the surf, and the surf. */
@@ -80,10 +81,12 @@ export function* paintShoreWork(
     over?: (c: CanvasRenderingContext2D) => void,
   ): Work<Uint8ClampedArray> {
     const c = blank(w, h);
-    yield* draw(c, x0, y0);
+    yield* flushed(c, draw(c, x0, y0));
     yield;
     over?.(c);
-    return c.getImageData(0, 0, w, h).data;
+    const { data } = c.getImageData(0, 0, w, h);
+    dropCanvas(c.canvas);
+    return data;
   };
   const deep = yield* layer(sheets.deep, (c) => {
     const size = (n: string) => sheets.swell(n);
@@ -192,9 +195,7 @@ export function* paintShoreWork(
 }
 
 function blank(w: number, h: number): CanvasRenderingContext2D {
-  const c = document.createElement("canvas");
-  c.width = w;
-  c.height = h;
+  const c = newCanvas(w, h);
   const cx = c.getContext("2d", { willReadFrequently: true })!;
   cx.imageSmoothingEnabled = false;
   return cx;

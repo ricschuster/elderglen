@@ -9,6 +9,7 @@ import {
   canStart,
   cleanName,
   DEFAULT_LOOK,
+  HAIR_STYLES,
   hexToHsv,
   hsvToHex,
   isFemale,
@@ -21,8 +22,10 @@ import {
   peopleOf,
   randomLook,
   skinTonesFor,
+  startingHair,
   withBody,
 } from "../core/look";
+import { saveSettings, type Settings } from "../core/bindings";
 import { startGame } from "../core/toolbar";
 import { maps } from "../content/maps";
 import { warmUp } from "./art-options";
@@ -32,7 +35,12 @@ import { PLAYER_BODY_KEY } from "./art-body";
 import { paintPet, PET_SHEET_KEY } from "./art-pet";
 import { PLAYER_KEY } from "./placeholder-textures";
 import type { NameAsk } from "./NameScene";
-import { nightSave, useSlot } from "./storage";
+import {
+  browserSettingsStore,
+  loadDeviceSettings,
+  nightSave,
+  useSlot,
+} from "./storage";
 import { STATE_KEY } from "./state";
 import { footWords, fullPanel } from "./panel";
 import { titleBackdrop } from "./title-flow";
@@ -41,9 +49,19 @@ import { COLOR, INK, TEXT, button, inset, type UiButton } from "./ui-kit";
 const DIRS = ["down", "right", "up", "left"] as const;
 const X0 = 468; // right half: label column
 const X1 = 566; // right half: controls
-const ROW_H = 28;
-const TOP = 56;
-const CHIP_H = 28;
+const ROW_H = 27;
+const TOP = 55;
+const CHIP_H = 27;
+const CHIP_PAD = 14;
+const CHOSEN_TINT = 0xffc94a;
+/** Where a row's label and controls stand; the Hints row is under the preview, not in the column. */
+interface Place {
+  x: number;
+  controls: number;
+  w: number;
+}
+const COLUMN: Place = { x: X0, controls: X1, w: 436 };
+const UNDER_PREVIEW: Place = { x: 62, controls: 284, w: 380 };
 const START_HINT = "Name yourself and your farm, then press OK.";
 
 interface Row {
@@ -60,12 +78,15 @@ interface Row {
  * touch and keyboard (Up, Down or Tab move between rows; Left and Right change a row; type
  * into a text row) all reach every row. It starts a game as the old farm choice did.
  *
- * Hairstyle, accessory and garment pickers go in the look rows (after Boots) once more than one
- * of each is drawn.
+ * Accessory and garment pickers go in the look rows (after Boots) once more than one of each is
+ * drawn. The Hints row is a setting of the device, not of the farm (note 150).
  */
 export class CreatorScene extends Phaser.Scene {
   private look: PlayerLook = DEFAULT_LOOK;
   private farm = 0;
+  /** Until the player picks a hairstyle, Female and Male each bring their own. */
+  private hairPicked = false;
+  private settings!: Settings;
   private warm?: BakeAhead;
   private rows: Row[] = [];
   /** The three buttons below: a gold ring for the keyboard cursor and the action. */
@@ -92,6 +113,8 @@ export class CreatorScene extends Phaser.Scene {
     this.slot = data.slot;
     this.look = { ...DEFAULT_LOOK, pet: { ...DEFAULT_LOOK.pet } };
     this.farm = 0;
+    this.hairPicked = false;
+    this.settings = loadDeviceSettings();
     this.rows = [];
     this.buttons = [];
     this.sliders = [];
@@ -110,23 +133,23 @@ export class CreatorScene extends Phaser.Scene {
     titleBackdrop(this);
     fullPanel(this);
     this.add.text(60, 50, "New game", TEXT.title);
-    inset(this, 56, 96, 384, 320);
+    inset(this, 56, 92, 384, 256);
     // The preview ground is world art, a patch of meadow in the well.
-    this.add.rectangle(248, 256, 360, 296, 0x4e8f46, 1);
+    this.add.rectangle(248, 220, 360, 232, 0x4e8f46, 1);
     paintLook(this, PLAYER_KEY, this.look);
     this.sprite = this.add
-      .image(210, 330, PLAYER_BODY_KEY, "down-0")
+      .image(210, 292, PLAYER_BODY_KEY, "down-0")
       .setOrigin(0.5, 1)
       .setScale(4)
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", () => this.turn());
     paintPet(this, this.look.pet);
     this.pet = this.add
-      .image(330, 330, PET_SHEET_KEY, "down-0")
+      .image(330, 292, PET_SHEET_KEY, "down-0")
       .setOrigin(0.5, 1)
       .setScale(4);
     this.add
-      .text(248, 388, footWords("Tap to turn"), {
+      .text(248, 318, footWords("Tap to turn"), {
         ...TEXT.body,
         color: INK.light,
         stroke: INK.outline,
@@ -143,27 +166,26 @@ export class CreatorScene extends Phaser.Scene {
     const y = () => TOP + n++ * ROW_H;
     this.textRow("Name", y(), "name", "Your name");
     this.textRow("Farm name", y(), "farmName", "Your farm");
-    this.textRow("Favourite", y(), "favourite", "A favourite thing");
+    this.textRow("Favorite", y(), "favourite", "A favorite thing");
     this.strip(
       "People",
       y(),
-      PEOPLES.map((p) => ({ label: p[0]!.toUpperCase() + p.slice(1) })),
+      PEOPLES.map((p) => ({
+        label: p === "halfling" ? "Brimmer" : p[0]!.toUpperCase() + p.slice(1),
+      })),
       () => PEOPLES.indexOf(peopleOf(this.look.body)),
       (i) =>
         this.set(
           withBody(this.look, bodyOf(PEOPLES[i]!, isFemale(this.look.body))),
         ),
-      60,
+      0,
     );
     this.strip(
       "Body",
       y(),
       [{ label: "Female" }, { label: "Male" }],
       () => (isFemale(this.look.body) ? 0 : 1),
-      (i) =>
-        this.set(
-          withBody(this.look, bodyOf(peopleOf(this.look.body), i === 0)),
-        ),
+      (i) => this.setBody(i === 0),
       60,
     );
     this.strip(
@@ -176,9 +198,10 @@ export class CreatorScene extends Phaser.Scene {
       (i) => skinTonesFor(this.look.body)[i],
     );
     this.colourRow("Hair", y(), "hair");
+    this.hairRow("Hairstyle", y());
     this.colourRow("Eyes", y(), "eyes");
     this.colourRow("Shirt", y(), "shirt");
-    this.colourRow("Trousers", y(), "pants");
+    this.colourRow("Pants", y(), "pants");
     this.strip(
       "Boots",
       y(),
@@ -224,7 +247,27 @@ export class CreatorScene extends Phaser.Scene {
       },
       100,
     );
-    this.perk = this.add.text(60, 428, "", {
+    this.strip(
+      "Hints for new players",
+      372,
+      [{ label: "Off" }, { label: "On" }],
+      () => (this.settings.hints ? 1 : 0),
+      (i) => {
+        this.settings.hints = i === 1;
+        saveSettings(browserSettingsStore, this.settings);
+        this.refreshAll();
+      },
+      60,
+      undefined,
+      UNDER_PREVIEW,
+    );
+    this.add.text(
+      62,
+      386,
+      "Shows your next goal and lights the way.",
+      TEXT.small,
+    );
+    this.perk = this.add.text(62, 416, "", {
       ...TEXT.small,
       wordWrap: { width: 380 },
     });
@@ -262,15 +305,28 @@ export class CreatorScene extends Phaser.Scene {
       loop: true,
       callback: () => this.turn(),
     });
-    this.sprite?.setFrame(`${DIRS[this.dir]}-0`);
-    this.pet?.setFrame(`${DIRS[this.dir]}-0`);
+    this.face();
+  }
+
+  /** Turn the farmer and the pet. The pet's sheet has no left cells: left is right, mirrored. */
+  private face(): void {
+    const dir = DIRS[this.dir]!;
+    this.sprite?.setFrame(`${dir}-0`);
+    this.pet
+      ?.setFrame(`${dir === "left" ? "right" : dir}-0`)
+      .setFlipX(dir === "left");
+  }
+
+  private setBody(female: boolean): void {
+    const look = withBody(this.look, bodyOf(peopleOf(this.look.body), female));
+    if (!this.hairPicked) look.hairStyle = startingHair(look.body);
+    this.set(look);
   }
 
   private refreshAll(): void {
     paintLook(this, PLAYER_KEY, this.look);
-    this.sprite?.setFrame(`${DIRS[this.dir]}-0`);
     paintPet(this, this.look.pet);
-    this.pet?.setFrame(`${DIRS[this.dir]}-0`);
+    this.face();
     for (const r of this.rows) r.refresh();
     const ready = canStart(this.look);
     this.ok?.setDisabled(!ready);
@@ -288,12 +344,12 @@ export class CreatorScene extends Phaser.Scene {
     );
   }
 
-  private rowFrame(y: number, label: string): Row["frame"] {
-    if (this.rows.length === 0) inset(this, X0 - 12, 42, 452, 14 * ROW_H + 10);
-    this.add.text(X0, y - 9, label, TEXT.body);
+  private rowFrame(y: number, label: string, at = COLUMN): Row["frame"] {
+    if (this.rows.length === 0) inset(this, X0 - 12, 41, 452, 15 * ROW_H + 8);
+    this.add.text(at.x, y - 9, label, TEXT.body);
     const index = this.rows.length;
     return this.add
-      .rectangle(X0 - 6, y - 12, 436, ROW_H - 2, COLOR.gold, 0)
+      .rectangle(at.x - 6, y - 12, at.w, ROW_H - 2, COLOR.gold, 0)
       .setOrigin(0, 0)
       .setStrokeStyle(2, COLOR.gold, 0)
       .setInteractive()
@@ -367,10 +423,15 @@ export class CreatorScene extends Phaser.Scene {
     pick: (i: number) => void,
     w: number,
     colour?: (i: number) => string | undefined,
+    at = COLUMN,
   ): void {
-    const frame = this.rowFrame(y, label);
+    const frame = this.rowFrame(y, label, at);
+    let next = at.controls;
     const cells = items.map((it, i) => {
-      const x = X1 + i * (w + 4);
+      // A width of 0 sizes each button to its own word.
+      const cw = w || this.wordWidth(it.label!) + CHIP_PAD;
+      const x = next;
+      next += cw + 4;
       const choose = () => {
         this.focus = this.rows.indexOf(row);
         pick(i);
@@ -379,22 +440,24 @@ export class CreatorScene extends Phaser.Scene {
       const swatch = it.label
         ? undefined
         : this.add
-            .rectangle(x, y - 10, w, CHIP_H - 4, 0)
+            .rectangle(x, y - 10, cw, CHIP_H - 4, 0)
             .setOrigin(0, 0)
             .setStrokeStyle(2, COLOR.ink, 1)
             .setInteractive({ useHandCursor: true })
             .on("pointerdown", choose);
-      if (it.label) button(this, x, y - 12, w, CHIP_H, it.label, choose);
+      const face = it.label
+        ? button(this, x, y - 12, cw, CHIP_H, it.label, choose).face
+        : undefined;
       const ring = this.add
         .rectangle(
           x,
           it.label ? y - 12 : y - 10,
-          w,
+          cw,
           it.label ? CHIP_H : CHIP_H - 4,
         )
         .setOrigin(0, 0)
         .setStrokeStyle(3, COLOR.gold, 0);
-      return { swatch, ring, i };
+      return { swatch, ring, face, i };
     });
     const row: Row = {
       y,
@@ -413,8 +476,53 @@ export class CreatorScene extends Phaser.Scene {
             c.swatch.setFillStyle(
               Phaser.Display.Color.HexStringToColor(hex).color,
             );
+          // The chosen word button is gold all over: the thin ring alone was easy to miss.
+          c.face?.setTint(c.i === sel ? CHOSEN_TINT : 0xffffff);
           c.ring.setStrokeStyle(3, COLOR.gold, c.i === sel ? 1 : 0);
         }
+      },
+    };
+    this.rows.push(row);
+  }
+
+  private wordWidth(word: string): number {
+    const t = this.add.text(0, 0, word, TEXT.body);
+    const w = Math.ceil(t.width);
+    t.destroy();
+    return w;
+  }
+
+  /** One hairstyle at a time, by name: a step back, the name and its number, a step on. */
+  private hairRow(label: string, y: number): void {
+    const frame = this.rowFrame(y, label);
+    const step = (d: number) => {
+      const n = HAIR_STYLES.length;
+      const at = HAIR_STYLES.findIndex((s) => s.id === this.look.hairStyle);
+      this.hairPicked = true;
+      this.set({ ...this.look, hairStyle: HAIR_STYLES[(at + d + n) % n]!.id });
+    };
+    const press = (d: number) => () => {
+      this.focus = this.rows.indexOf(row);
+      step(d);
+    };
+    const W = 60;
+    const NAME_W = 192;
+    button(this, X1, y - 12, W, CHIP_H, "<", press(-1));
+    button(this, X1 + W + NAME_W, y - 12, W, CHIP_H, ">", press(1));
+    const name = this.add
+      .text(X1 + W + NAME_W / 2, y + 1, "", TEXT.body)
+      .setOrigin(0.5);
+    const row: Row = {
+      y,
+      frame,
+      key: (e) => {
+        const d = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+        if (d) step(d);
+        return d !== 0;
+      },
+      refresh: () => {
+        const at = HAIR_STYLES.findIndex((s) => s.id === this.look.hairStyle);
+        name.setText(`${at + 1}. ${HAIR_STYLES[at]?.name ?? ""}`);
       },
     };
     this.rows.push(row);

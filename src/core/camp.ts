@@ -19,7 +19,7 @@ export function greencoatDue(g: GameState): boolean {
 /** What Old Greencoat says at the door. He gives nothing, only the news (decided, note 22). Placeholder words, the dialogue note is unwritten. */
 export const GREENCOAT_LINES = [
   "Morning. The rockfall at the mine is cleared and the way is open.",
-  "Take a pickaxe and some patience. Mind the dark, and come up when you tire.",
+  "Take a pickaxe and some patience. Be careful in the dark, and come up when you get tired.",
 ];
 
 /** Mark the news as given. */

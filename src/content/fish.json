@@ -337,7 +337,7 @@
   },
   {
     "id": "harbour-ray",
-    "name": "Harbour Ray",
+    "name": "Harbor Ray",
     "water": "sea",
     "seasons": ["summer"],
     "time": "any",

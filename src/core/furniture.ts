@@ -319,6 +319,11 @@ export class Furniture {
       );
   }
 
+  /** Whether a hearth burns in any room of the house. */
+  fireLit(): boolean {
+    return this.list.some((p) => p.lit === true && isHearth(p.id));
+  }
+
   *each(map: string): Generator<PlacedFurniture> {
     for (const p of this.list) if (p.map === map) yield p;
   }
@@ -674,7 +679,7 @@ export function takeCatalogueCopy(
   style: FurnitureStyle = "brimmer",
 ): Outcome {
   if (!catalogueStock(style).some((f) => f.id === id))
-    return fail("not in the catalogue");
+    return fail("not in the catalog");
   if (g.inventory.room(id) < 1) return fail("backpack full");
   g.inventory.add(id);
   return { ok: true, item: id };
@@ -689,7 +694,7 @@ export function catalogueProblem(
     style === "brimmer"
       ? g.catalogue
       : hasCatalogueItem(g, catalogueItemOf(style));
-  if (owned) return "You already own that catalogue.";
+  if (owned) return "You already own that catalog.";
   if (g.houseTier < CATALOGUE_MIN_TIER)
     return "The carpenter offers it after your first house upgrade.";
   const price = cataloguePrice(style);

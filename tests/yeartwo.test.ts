@@ -123,7 +123,7 @@ describe("year two rules (note 112)", () => {
     expect(g.mail.entry("price-rise-letter")?.received).toBe(YEAR_TWO_DAY);
   });
 
-  it("the Animal Catalogue is sold once, from year two", () => {
+  it("the Animal Catalog is sold once, from year two", () => {
     const g = newGame();
     g.money = 10000;
     g.day.clock.day = YEAR_TWO_DAY - 1;

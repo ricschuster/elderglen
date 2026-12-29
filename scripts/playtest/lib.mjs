@@ -229,6 +229,8 @@ export async function launch({
   bindings,
   scheme = "stick",
   lean = false,
+  // gpu: draw on the graphics card, so frame times are real (perf.mjs).
+  gpu = false,
 }) {
   // DEVICE_CDP: drive Chrome on a real device (adb forward tcp:9222
   // localabstract:chrome_devtools_remote) instead of a headless browser.
@@ -237,6 +239,7 @@ export async function launch({
     ? await chromium.connectOverCDP(device)
     : await chromium.launch({
         executablePath: process.env.CHROMIUM_PATH || undefined,
+        channel: gpu ? "chromium" : undefined,
         // lean: fewer threads and no GPU work, for the many-worker sweep.
         args: lean
           ? [
@@ -246,7 +249,15 @@ export async function launch({
               "--disable-dev-shm-usage",
               "--disable-gpu-compositing",
             ]
-          : [],
+          : gpu
+            ? [
+                "--use-gl=angle",
+                "--use-angle=gl",
+                "--enable-gpu",
+                "--ignore-gpu-blocklist",
+                "--enable-precise-memory-info",
+              ]
+            : [],
       });
   const p = device
     ? b

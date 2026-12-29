@@ -56,7 +56,7 @@ export function catalogueProblem(g: GameState): string | undefined {
   if (!rowOpen(ANIMAL_CATALOGUE, g.day.clock.day))
     return "It is not in yet. Ask again next year.";
   if (g.inventory.count(ANIMAL_CATALOGUE) > 0)
-    return "You carry the catalogue already.";
+    return "You carry the catalog already.";
   if (g.money < ANIMAL_CATALOGUE_PRICE) return "You cannot afford it.";
   return undefined;
 }

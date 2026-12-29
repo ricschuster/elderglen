@@ -15,8 +15,8 @@ export function reportLines(r: SleepReport): string[] {
     lines.push("You were knocked out and carried out of the mine.");
     lines.push(
       r.moneyLost > 0
-        ? `The bearers kept ${r.moneyLost}g for the trouble.`
-        : "The bearers asked for nothing.",
+        ? `The people who carried you kept ${r.moneyLost}g for their help.`
+        : "The people who carried you asked for nothing.",
     );
     for (const l of r.defeat.lost)
       lines.push(`Lost for good: ${l.count} ${itemLabel(l.id)}.`);
@@ -27,12 +27,12 @@ export function reportLines(r: SleepReport): string[] {
   } else if (r.passedOut) {
     const why =
       r.reason === "energy"
-        ? "You ran out of energy and passed out."
+        ? "You kept working with no energy left, and passed out. When the energy bar is empty, eat something or go to bed."
         : "You stayed up too late and passed out.";
     lines.push(why);
     lines.push(
       r.moneyLost > 0
-        ? `Someone helped you home and kept ${r.moneyLost}g for the trouble.`
+        ? `Someone helped you home and kept ${r.moneyLost}g for their help.`
         : "Someone helped you home. It cost you nothing.",
     );
   } else {

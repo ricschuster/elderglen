@@ -8,10 +8,9 @@ or issue for detail. Move finished items and built-status detail to
 `PRIORITIES_ARCHIVE.md` in the same pull request. Do not keep a session log here; the
 handoffs hold that. Full history to 2026-11-11 is in the archive.
 
-## NOW WITH THE OWNER: the new player's way in (note 148, 2026-12-26)
+## NOW WITH THE OWNER: play comments, round two (note 150, 2026-12-28)
 
-Built, and fixed until fresh players met nothing rated 3 or more. Left: the owner's play and two questions
-(handoff 2026-12-28), then note 148's open rows.
+All 25 comments built or answered. Left: the owner's play (handoff 2026-12-28b), then note 148's open rows.
 
 ## NOW WITH THE OWNER: the wild areas' art (note 147, 2026-12-26)
 

@@ -290,7 +290,7 @@ export function specialItems(g: GameState): SpecialItem[] {
   if (g.catalogue)
     out.push({
       id: "catalogue",
-      name: "Furniture Catalogue",
+      name: "Furniture Catalog",
       text: "Lets you order furniture from the carpenter.",
     });
   return out;

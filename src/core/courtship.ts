@@ -106,13 +106,13 @@ export function courtGift(
   // One spouse in all (the player bond book): a player promised or wed to a player is spoken for too.
   const bond = bondOf(g.playerMarriage, g.players.localId);
   if (bond && bond.stage !== "proposed")
-    return no(`${name} smiles, but your heart is spoken for.`);
+    return no(`${name} smiles, but you are already with someone.`);
   const points = g.friendship.points(id);
   if (held === BOUQUET) {
     if (m.isPartner(id))
       return no(`${name} already has your bouquet. Thank you again.`);
     if (m.stage !== "none")
-      return no(`${name} smiles, but your heart is spoken for.`);
+      return no(`${name} smiles, but you are already with someone.`);
     if (points < COURT_HEARTS * HEART)
       return no(
         `${name} is touched, but you do not know each other well enough yet.`,

@@ -17,7 +17,7 @@ import { WOOD_CANOPY_DATA } from "./art-terrain";
 import { DEPTH, tileDepth } from "./depth";
 import { SHADOW_DROP, footShadowKey, trunkBase } from "./footshadow";
 import type { MapLayerArt } from "./mapart";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 
 /** How much of a tree shows while it hides one of the cast, and half a person's width in pixels. */
 const HIDES_ALPHA = 0.45;

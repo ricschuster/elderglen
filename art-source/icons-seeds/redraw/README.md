@@ -21,3 +21,5 @@
   9 by 9 (nearest, inner rows and columns 2 and 4 doubled, `PACKET_MINI_DOUBLE`) at x 2, y 5. The C6 `packet.png` and its frozen `packet-seed.py` are no longer read; never run
   the seed.
 - `items-seeds.json` is never changed; restore any formatting-only change to it.
+- `icon-grass-starter.png` (note 150 comment 16) was drawn by hand on the good tea sapling's root
+  ball, in the leaf and lawn greens of the fruit saplings. The PNG is the source; cell 40 of the sheet.

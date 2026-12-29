@@ -1,0 +1,39 @@
+{
+  "pictures": [
+    "notches-spring.png",
+    "notches-summer.png",
+    "notches-fall.png",
+    "notches-winter.png"
+  ],
+  "note": "Fade through the four pictures twice. Lay the cuts over them, then the hand. The cuts are soft: blend, do not cut.",
+  "cuts": {
+    "file": "notches-cuts.png",
+    "cell": [137, 260],
+    "x": 355,
+    "y": 96,
+    "cells": 5,
+    "tops": [301, 250, 198, 147, 96],
+    "many": [41, 87, 130, 170, 215],
+    "between": "to let the cuts climb smoothly, show the next cell only below a line that rises from one top to the next"
+  },
+  "newest": {
+    "file": "notches-newest.png",
+    "cell": [17, 5],
+    "x": 360,
+    "y": 96,
+    "cells": 2,
+    "names": ["half cut", "whole cut"],
+    "note": "Over the last cell of the cuts and under the hand. Nothing until the hand is there; half with its first stroke (hand cell 1), whole with its second; then it stays."
+  },
+  "hand": {
+    "file": "notches-hand.png",
+    "cell": [193, 266],
+    "x": 189,
+    "y": 94,
+    "cells": 2,
+    "order": [0, 1, 0, 1],
+    "fps": 3,
+    "with": "the last cell of the cuts",
+    "newest": [360, 97]
+  }
+}

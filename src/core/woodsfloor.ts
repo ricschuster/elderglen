@@ -7,7 +7,7 @@
  * Pure, no Phaser; `src/scenes/art-terrain.ts` lays the tint (`SHADOW_TINTS`) by it.
  */
 
-import { atOnce, type Work } from "./work";
+import { atOnce, drop, type Work } from "./work";
 
 export const WOODS_FLOOR = {
   /** The fringe's reach into the field, in pixels, before the dapple: 1 to 3 tiles. */
@@ -402,6 +402,7 @@ export function* woodsFloorWork(
       out[i] = Math.min(step + (up ? 1 : 0), F.steps) / F.steps;
     }
   }
+  drop(dist, pools, clump);
   return out;
 }
 

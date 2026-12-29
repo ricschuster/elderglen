@@ -1,5 +1,5 @@
 import type { BridgeState } from "../core/bridge";
-import Phaser from "phaser";
+import type Phaser from "phaser";
 import type { Season } from "../core/calendar";
 import {
   COLLISION_LAYER,
@@ -51,6 +51,9 @@ export interface MapArtOptions {
   /** The state of each shop door on this map, by exit id (note 139); empty when not given. */
   shopStates?: Readonly<Record<string, ShopState>>;
 }
+
+/** The placeholder tiles' picture. */
+export const TILES_KEY = "placeholder-tiles";
 
 /** What a pass sees while it paints one layer. */
 export interface MapArtEnv extends MapArtOptions {

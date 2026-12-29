@@ -8,6 +8,7 @@ import manifest from "../content/audio-manifest.json";
 import { cropOfSeed } from "./items";
 import { GEODE_KINDS } from "./geodes";
 import { isOre } from "./ore";
+import { fertilizerById } from "./fertilizer";
 import type { Season } from "./calendar";
 import type { Weather } from "./weather";
 import { MUSIC_NIGHT_DEPTH, nightDepth } from "./clock";
@@ -276,16 +277,9 @@ export function chooseAmbient(info: AudioInfo): AmbientLayer[] {
   return out;
 }
 
-/** The footstep effect id for a place. `water` and `tilled` come from the tile under the feet. */
-export function footstepFor(
-  mapId: string,
-  floor: number | undefined,
-  tile: { water?: boolean; tilled?: boolean } = {},
-): string {
-  if (tile.water) return "step.water";
-  if (tile.tilled) return "step.dirt";
-  const over = (rules.surfaceOverrides as Record<string, string>)[mapId];
-  return `step.${over ?? areaOf(mapId, floor).surface}`;
+/** The footstep effect id for a surface (`core/surface.ts`). Snow has the soft sand crunch. */
+export function footstepFor(surface: string): string {
+  return surface === "snow" ? "step.sand" : `step.${surface}`;
 }
 
 // ---- outcomes to effects ----------------------------------------------------------------------
@@ -352,7 +346,11 @@ export function sfxForUse(
         return "tool.swing";
     }
   }
-  if (held.id && (cropOfSeed(held.id) || held.id === MIXED_SEED))
+  // Seed and fertilizer go into the soil the same way.
+  if (
+    held.id &&
+    (cropOfSeed(held.id) || held.id === MIXED_SEED || fertilizerById(held.id))
+  )
     return "crop.plant";
   if (ctx.machineHere && out.note) return "machine.start";
   return "world.place";

@@ -123,7 +123,7 @@ export class LedgerScene extends Phaser.Scene {
     const net = currentSession();
     if (!net || !kind) return;
     const why = sendWorldIntent(net, { kind });
-    this.message.setText(why ?? "The clerk writes it in, and blots it.");
+    this.message.setText(why ?? "The clerk writes it in, and dries the ink.");
     this.refresh();
   }
 
@@ -133,7 +133,7 @@ export class LedgerScene extends Phaser.Scene {
     const net = currentSession();
     if (net instanceof GuestSession && !problem) {
       net.sendIntent({ kind: "villager-divorce" });
-      this.message.setText("The clerk writes it in, and blots it.");
+      this.message.setText("The clerk writes it in, and dries the ink.");
       return this.refresh();
     }
     this.message.setText(
@@ -149,12 +149,12 @@ export class LedgerScene extends Phaser.Scene {
     const net = currentSession();
     if (net instanceof GuestSession) {
       net.sendIntent({ kind: "villager-divorce-cancel" });
-      this.message.setText("The clerk strikes it out, with a ruler.");
+      this.message.setText("The clerk crosses it out, using a ruler.");
       return this.refresh();
     }
     this.message.setText(
       cancelDivorce(this.state)
-        ? "The clerk strikes it out, with a ruler. Your fee is handed back."
+        ? "The clerk crosses it out, using a ruler. Your fee is handed back."
         : "Nothing is filed.",
     );
     this.refresh();

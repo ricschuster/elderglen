@@ -1,6 +1,7 @@
 import type { PondShape } from "../core/pondshape";
 import { DEPTH_CAP } from "../core/pondshape";
-import { type Work } from "../core/work";
+import { drop, type Work } from "../core/work";
+import { dropCanvas, flushed, newCanvas } from "./canvas-work";
 import { variantHash } from "../core/dualgrid";
 
 /** Draws a ground layer's pieces onto a scratch canvas whose top left is map pixel (x0, y0). */
@@ -120,13 +121,13 @@ export function* paintPondEdgesWork(
     part: BoxPart,
     draw: DrawLayer,
   ): Work<Uint8ClampedArray> {
-    const c = document.createElement("canvas");
-    c.width = part.out.width;
-    c.height = part.out.height;
+    const c = newCanvas(part.out.width, part.out.height);
     const cx = c.getContext("2d", { willReadFrequently: true })!;
     cx.imageSmoothingEnabled = false;
-    yield* draw(cx, shape.x0 + part.x, shape.y0 + part.y);
-    return cx.getImageData(0, 0, c.width, c.height).data;
+    yield* flushed(cx, draw(cx, shape.x0 + part.x, shape.y0 + part.y));
+    const { data } = cx.getImageData(0, 0, c.width, c.height);
+    dropCanvas(c);
+    return data;
   };
   for (const shape of shapes) {
     const { x0, y0, w } = shape;
@@ -137,6 +138,7 @@ export function* paintPondEdgesWork(
     // touch are looked at (note 147 E4).
     yield;
     const cells = touched(shape, part, ts, isWater);
+    yield;
     const seen = (tx: number, ty: number) => cells.has(ty * CELL_ROW + tx);
     const water = yield* scratch(shape, part, (c, x, y) =>
       drawWater(c, x, y, seen),
@@ -186,5 +188,6 @@ export function* paintPondEdgesWork(
       }
     }
     ctx.putImageData(out, left, top);
+    drop(water, grass, px);
   }
 }

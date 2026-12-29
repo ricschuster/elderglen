@@ -86,7 +86,7 @@ export const PROFESSIONS: ProfessionDef[] = [
     id: "lumberjack",
     skill: "foraging",
     name: "Lumberjack",
-    text: "A felled tree sometimes holds a hardwood (15% chance).",
+    text: "A chopped tree sometimes holds a hardwood (15% chance).",
     under: "forester",
   },
   {

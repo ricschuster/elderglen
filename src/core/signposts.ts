@@ -24,7 +24,7 @@ function edgeSide(
   return e.x <= 0 ? "West" : "East";
 }
 
-/** The words of the signpost on this tile, side by side; undefined where none stands. */
+/** The words of the signpost on this tile, a line for each way; undefined where none stands. */
 export function signpostText(
   map: FarmMap,
   x: number,
@@ -37,7 +37,8 @@ export function signpostText(
     if (!list.includes(name)) ways.set(side, [...list, name]);
   };
   for (const e of map.exits) {
-    const name = exitLabel(e.id);
+    // A second road to a place (to_mountain_hall) is not a second place.
+    const name = exitLabel(e.id.replace(/_hall$/, ""));
     if (name && isEdgeExit(e, map.width, map.height))
       add(edgeSide(map, e), name);
   }
@@ -50,5 +51,5 @@ export function signpostText(
     lines.push(
       "Village hall: over the stone bridge by the smithy, then north.",
     );
-  return lines.length > 0 ? lines.join("  ") : "The paint has worn away.";
+  return lines.length > 0 ? lines.join("\n") : "The paint has worn away.";
 }

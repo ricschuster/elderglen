@@ -3,7 +3,7 @@
     "id": "bumper-harvest",
     "title": "Bumper Harvest",
     "poster": "A carrier from the east road",
-    "text": "A road crew is passing through and wants a great deal of one crop.",
+    "text": "A road crew is passing through. They want a lot of one crop.",
     "ask": {
       "kind": "ship-one-crop",
       "count": 100
@@ -24,7 +24,7 @@
     "id": "fine-vegetables",
     "title": "Fine Vegetables",
     "poster": "A buyer from the far market",
-    "text": "A buyer wants vegetables of gold quality, sent through the shipping bin.",
+    "text": "A buyer wants gold quality vegetables. Put them in the shipping bin.",
     "ask": {
       "kind": "ship-quality-vegetables",
       "count": 25,
@@ -42,7 +42,7 @@
     "id": "too-many-fish",
     "title": "Too Many Fish",
     "poster": "A cook from the coast road",
-    "text": "A kitchen on the coast road has run out of one kind of fish and wants a great many of it.",
+    "text": "A kitchen on the coast road ran out of one kind of fish. Catch plenty of it.",
     "ask": {
       "kind": "catch-one-fish",
       "count": 10
@@ -59,7 +59,7 @@
     "id": "still-waters",
     "title": "Still Waters",
     "poster": "A fish buyer from the far market",
-    "text": "A buyer wants a catch from one kind of water, and a good deal of it.",
+    "text": "A buyer wants lots of fish from one kind of water.",
     "ask": {
       "kind": "catch-water",
       "count": 20
@@ -76,7 +76,7 @@
     "id": "cave-patrol",
     "title": "Cave Patrol",
     "poster": "A carrier at the mine hall",
-    "text": "The carriers want one kind of cave creature thinned out before the next haul.",
+    "text": "The carriers want you to beat one kind of cave monster before their next trip.",
     "ask": {
       "kind": "slay-one",
       "count": 50
@@ -93,7 +93,7 @@
     "id": "spring-leeks",
     "title": "Spring Leeks",
     "poster": "A cook at the fisher hut",
-    "text": "A house wants a basket of leeks while the spring lasts. Leave them in the marked chest.",
+    "text": "A family wants a basket of leeks before spring ends. Put them in the marked chest.",
     "ask": {
       "kind": "hand-in",
       "count": 12,
@@ -120,7 +120,7 @@
     "id": "barrel-batch",
     "title": "Barrel Batch",
     "poster": "A cook at the inn",
-    "text": "The inn kitchen wants a big batch of one drink from the keg. Leave it in the marked chest.",
+    "text": "The inn kitchen wants lots of one kind of drink from the keg. Put it in the marked chest.",
     "ask": {
       "kind": "hand-in",
       "count": 12,
@@ -151,7 +151,7 @@
     "id": "pantry-stock",
     "title": "Pantry Stock",
     "poster": "The innkeeper",
-    "text": "The inn pantry is bare of eggs. Leave them in the marked chest.",
+    "text": "The inn has run out of eggs. Put them in the marked chest.",
     "ask": {
       "kind": "hand-in",
       "count": 24,
@@ -181,8 +181,8 @@
   {
     "id": "crystal-gift",
     "title": "Crystal Gift",
-    "poster": "A traveller at the smithy",
-    "text": "A traveller wants one each of five kinds of gem, as a gift. Leave them in the marked chest.",
+    "poster": "A traveler at the smithy",
+    "text": "A traveler wants five different gems, one of each, as a gift. Put them in the marked chest.",
     "ask": {
       "kind": "hand-in",
       "count": 5,
@@ -213,7 +213,7 @@
     "id": "scholars-sample",
     "title": "The Scholar's Sample",
     "poster": "A scholar passing through",
-    "text": "A scholar on the way to the library wants six different minerals to study before the gallery gets them. Leave them in the marked chest by the counter. The scholar takes them away, so keep a copy back for the gallery.",
+    "text": "A scholar wants to study six different minerals. Put them in the marked chest by the library counter. The scholar keeps them, so save extras for the gallery.",
     "ask": {
       "kind": "hand-in",
       "count": 6,
@@ -244,7 +244,7 @@
     "id": "deep-haul",
     "title": "Deep Haul",
     "poster": "The smith's supplier",
-    "text": "The smithy wants gold bars by the crate for a big job.",
+    "text": "The smithy needs a lot of gold bars for a big job.",
     "ask": {
       "kind": "hand-in",
       "count": 10,
@@ -272,7 +272,7 @@
     "id": "fine-harvest-2",
     "title": "The Finest Table",
     "poster": "A buyer from the far market",
-    "text": "A great table wants vegetables of gold quality, sent through the shipping bin.",
+    "text": "A grand feast needs gold quality vegetables. Put them in the shipping bin.",
     "ask": {
       "kind": "ship-quality-vegetables",
       "count": 50,
@@ -291,7 +291,7 @@
     "id": "long-lines",
     "title": "Long Lines",
     "poster": "A cook from the coast road",
-    "text": "A kitchen wants a great many fish from the sea, and soon.",
+    "text": "A kitchen needs lots of fish from the sea, and soon!",
     "ask": {
       "kind": "catch-water",
       "count": 40
@@ -309,7 +309,7 @@
     "id": "deep-patrol",
     "title": "Deep Patrol",
     "poster": "The mine warden",
-    "text": "The deep floors are crawling. Beat a great many of one creature in the caves.",
+    "text": "The deep floors are full of monsters! Beat lots of one kind in the caves.",
     "ask": {
       "kind": "slay-one",
       "count": 100
@@ -327,7 +327,7 @@
     "id": "jewel-case",
     "title": "The Jewel Case",
     "poster": "The librarian",
-    "text": "The library wants a case of every kind of gem it can get.",
+    "text": "The library wants a display case full of different gems.",
     "ask": {
       "kind": "hand-in",
       "count": 10,
@@ -355,7 +355,7 @@
     "id": "timber-yard",
     "title": "Timber Yard",
     "poster": "Tilda at the sawmill",
-    "text": "The carpenter's yard wants hardwood by the stack.",
+    "text": "The carpenter needs big stacks of hardwood.",
     "ask": {
       "kind": "hand-in",
       "count": 100,

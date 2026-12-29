@@ -1,6 +1,7 @@
 import { deviceWords } from "../core/keywords";
 import { loadDeviceSettings } from "./storage";
 import { hallMark } from "./hall-mark";
+import { picture } from "./pixel-marks";
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { fitIcon } from "./icon-fit";
@@ -124,6 +125,10 @@ export interface Row {
   wanted?: boolean;
   /** A dim row is shown but cannot be acted on. */
   dim?: boolean;
+  /** Greyed, though it still takes a press (to say why not). */
+  faded?: boolean;
+  /** A coin stands after `detail`, which is then a price. */
+  coin?: boolean;
   buttons: RowButton[];
 }
 
@@ -174,8 +179,12 @@ export interface MenuOptions {
   onCursor?: (row: number) => void;
   /** Called when a mouse comes over a row. The cursor stays where it is. */
   onHover?: (row: number) => void;
-  /** When true, tapping a row only selects it; only a button press acts. For shops. */
+  /** When true, tapping a row only selects it; only a button press acts. */
   buttonsOnly?: boolean;
+  /** Stands in for the first button when a row is tapped. */
+  onRowClick?: (row: number, pointer: Phaser.Input.Pointer) => void;
+  /** Keep `y` even above the frame title's line: the title stands at the left of this list. */
+  highTitle?: boolean;
 }
 
 /** Width of a list's page arrows. */
@@ -209,7 +218,8 @@ export class Menu {
     // Lists stand inside the panel's 40 unit border (note 124 U4b): shift in from the edge, then narrow to fit.
     const x = Math.max(given.x, 44);
     // A column label stands clear below the frame title (which ends near y 76), unless hosted.
-    const y = isHosted(scene) ? given.y : Math.max(given.y, 82);
+    const y =
+      isHosted(scene) || given.highTitle ? given.y : Math.max(given.y, 82);
     this.opts = {
       ...given,
       x,
@@ -402,7 +412,8 @@ export class Menu {
           this.cursor = index;
           this.opts.onCursor?.(index);
           this.draw();
-          if (!this.opts.buttonsOnly) this.press(0);
+          if (this.opts.onRowClick) this.opts.onRowClick(index, p);
+          else if (!this.opts.buttonsOnly) this.press(0);
         }),
       );
       bg.on("pointerover", (p: Phaser.Input.Pointer) => {
@@ -417,7 +428,7 @@ export class Menu {
             .setOrigin(0)
             .setStrokeStyle(4, COLOR.gold),
         );
-      const alpha = row.dim ? 0.45 : 1;
+      const alpha = row.dim || row.faded ? 0.45 : 1;
       // An icon takes a square at the left, at twice its 16 px.
       const iconW = row.icon === undefined && !row.art ? 0 : 40;
       if (row.art)
@@ -440,7 +451,19 @@ export class Menu {
         .setAlpha(alpha);
       this.objects.push(label);
       if (row.detail) {
-        const detailX = x + w - row.buttons.length * (bw + 4) - 12;
+        const end = x + w - row.buttons.length * (bw + 4) - 12;
+        const detailX = row.coin ? end - 28 : end;
+        if (row.coin)
+          this.objects.push(
+            this.scene.add
+              .image(
+                end - 11,
+                ry + this.rowH / 2 - 2,
+                picture(this.scene, "mark-coin"),
+              )
+              .setScale(2)
+              .setAlpha(alpha),
+          );
         const detail = this.scene.add
           .text(detailX, ry + this.rowH / 2 - 2, row.detail, {
             ...TEXT.small,

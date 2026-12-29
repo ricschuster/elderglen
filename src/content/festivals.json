@@ -44,7 +44,7 @@
     "opens": 720,
     "closes": 1080,
     "ends": 1320,
-    "blurb": "Neighbours swap seeds on the green, and the stalls sell packets you will not find in the shop.",
+    "blurb": "Neighbors trade seeds on the green, and the stalls sell seeds you can't get at the shop.",
     "counter": [
       {
         "item": "mixed-seed",
@@ -71,7 +71,7 @@
     "closes": 1080,
     "ends": 1320,
     "blurb": "The Brimmers bake for days, and the whole lane smells of cake.",
-    "stallLine": "Cordelia: Look all you like, but every costume here is spoken for this year.",
+    "stallLine": "Cordelia: Look all you like, but someone has already taken every costume this year.",
     "counter": [],
     "minigame": null,
     "place": {
@@ -92,7 +92,7 @@
     "opens": 1020,
     "closes": 1320,
     "ends": 1380,
-    "blurb": "A quiet lantern gathering on the Beach as the light goes.",
+    "blurb": "Everyone meets on the Beach with lanterns as it gets dark.",
     "counter": [],
     "minigame": null,
     "place": {
@@ -113,7 +113,7 @@
     "opens": 720,
     "closes": 1080,
     "ends": 1320,
-    "blurb": "The best goods of the valley are set out on the green, and the judge walks the table with a pencil behind her ear.",
+    "blurb": "People show off their best goods on the green. The judge checks them, pencil behind her ear.",
     "activity": "showing",
     "counter": [
       {
@@ -175,8 +175,8 @@
     "map": "green",
     "sights": [
       {
-        "name": "A neighbour",
-        "line": "My marrow did not place last year. This year I brought two, to be safe."
+        "name": "A neighbor",
+        "line": "My giant squash didn't win last year. This year I brought two, just in case."
       },
       {
         "name": "A child",
@@ -184,7 +184,7 @@
       },
       {
         "name": "The baker",
-        "line": "Everything on that table is better than my loaf. I will not be saying so to the judge."
+        "line": "Everything on that table is better than my bread. But I won't tell the judge!"
       }
     ],
     "place": {
@@ -205,7 +205,7 @@
     "opens": 1200,
     "closes": 1410,
     "ends": 1440,
-    "blurb": "A hedge maze hung with lanterns. The scares are quiet ones, and a chest waits at the far end.",
+    "blurb": "A hedge maze hung with lanterns. It's a little spooky, and a treasure chest is at the end.",
     "activity": "maze",
     "counter": [
       {
@@ -263,7 +263,7 @@
     "sights": [
       {
         "name": "The ice swan",
-        "line": "A swan carved from a block of river ice. Its neck has a slight lean, and the carver is pleased with it."
+        "line": "A swan carved from river ice. Its neck leans a little, but the carver is very proud of it."
       },
       {
         "name": "A row of snowmen",
@@ -271,7 +271,7 @@
       },
       {
         "name": "The ice fort",
-        "line": "Children defend the fort with great seriousness. You are told the password is 'cold'."
+        "line": "Children guard the fort very seriously. They tell you the password is \"cold\"."
       },
       {
         "name": "The warm stall",
@@ -338,7 +338,7 @@
     "opens": 720,
     "closes": 1080,
     "ends": 1320,
-    "blurb": "A long table in the hall, a fire in the grate, and a gift for the neighbour whose name you drew.",
+    "blurb": "A long table in the hall, a fire in the grate, and a gift for the neighbor whose name you drew.",
     "counter": [
       {
         "item": "fireside-chair",

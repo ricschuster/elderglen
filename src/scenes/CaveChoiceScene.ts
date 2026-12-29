@@ -30,7 +30,7 @@ export class CaveChoiceScene extends Phaser.Scene {
       .text(
         480,
         110,
-        `A neighbour comes to the door. Your farm has earned ${CAVE_MARK}g, and the empty cave in the north wall could be put to use. She asks which you would like. The choice is for good, but there is no hurry: close this, and she asks again in a week.`,
+        `A neighbor comes to the door. Your farm has earned ${CAVE_MARK}g, and the empty cave in the north wall could be put to use. She asks which you would like. The choice is for good, but there is no hurry: close this, and she asks again in a week.`,
         {
           ...TEXT.body,
           color: INK.ink,

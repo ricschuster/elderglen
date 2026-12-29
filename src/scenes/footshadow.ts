@@ -1,6 +1,6 @@
 import type Phaser from "phaser";
 import { crownShadowSize } from "../core/shadow";
-import { artAnchor } from "./art-sheets";
+import { artAnchor } from "./art-anchors";
 import { ensureShadowOval, tintAt } from "./shadows";
 
 /**

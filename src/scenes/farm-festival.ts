@@ -75,8 +75,7 @@ export function festivalMinutes(farm: FarmScene): number {
   const smooth = !!festivalToday(clock.day) && !isFestivalMap(farm.mapId);
   return smooth
     ? clock.minutes +
-        Math.min(1, (farm.time.now - farm.tickAt) / (TICK_MS / DEV_SPEED)) *
-          TICK_MINUTES
+        Math.min(1, farm.tickMs / (TICK_MS / DEV_SPEED)) * TICK_MINUTES
     : clock.minutes;
 }
 

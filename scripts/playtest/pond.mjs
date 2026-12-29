@@ -64,6 +64,16 @@ const sleepNight = async () => {
   if (d1 !== d0 + 1) finding(`a night did not pass: day ${d0} to ${d1}`);
 };
 
+// A night ends in the house: out by the door at the bottom of its map.
+const leaveHouse = async () => {
+  if ((await bot.dbg()).map !== "house") return;
+  await bot.walkTo(33, 39);
+  await bot.face("down");
+  await bot.key("KeyX", 90);
+  await sleepMs(1500);
+  await bot.dismissModals();
+};
+
 await toStage(p, "farm-pond-stocked");
 await bot.dismissModals();
 expect("start", (await pond())?.count, 2);
@@ -105,6 +115,7 @@ if (!s.out)
     "no product waiting after 8 nights (chance 0.15 + 0.08 per fish a night)",
   );
 
+await leaveHouse();
 // Take a waiting product by Action with an empty hand, if any.
 if (s.out) {
   await bot.walkTo(49, 20);
@@ -199,6 +210,7 @@ expect("paid 5000", ord.paid, 5000);
 s = await pond();
 expect("building", s?.building, ord.days);
 for (let n = 0; n < ord.days; n++) await sleepNight();
+await leaveHouse();
 s = await pond();
 expect("built after the days", s?.building, 0);
 // Stock the new pond by hand.

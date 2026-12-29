@@ -4,7 +4,7 @@ import { chestById } from "./chests";
 import { cropById } from "./crops";
 import { fertilizerById } from "./fertilizer";
 import { canStand } from "./furniture";
-import { cropOfSeed } from "./items";
+import { cropOfSeed, GRASS_STARTER } from "./items";
 import type { FarmMap } from "./map";
 import { storeOf } from "./mapstore";
 import { mayPlaceOn, placeTag, placeableById } from "./placeables";
@@ -13,6 +13,7 @@ import type { GameState } from "./save";
 import { sprinklerById } from "./sprinklers";
 import { isTapperItem, mayTap } from "./tapper";
 import type { Held } from "./toolbar";
+import { mayPlantGrass } from "./tools";
 import { MIXED_SEED } from "./weeds";
 
 /**
@@ -38,7 +39,8 @@ export function isSoilWork(held: Held): boolean {
     !!fertilizerById(held.id) ||
     !!sprinklerById(held.id) ||
     !!machineById(held.id) ||
-    isTapperItem(held.id)
+    isTapperItem(held.id) ||
+    held.id === GRASS_STARTER
   );
 }
 
@@ -96,6 +98,7 @@ function fits(
   // A tapper goes on a mature tree with none on it (note 92); the tree tile is blocked.
   if (isTapperItem(held.id)) return mayTap(g.trees.at(x, y));
   if (fertilizerById(held.id)) return !!plot && g.inventory.count(held.id) > 0;
+  if (held.id === GRASS_STARTER) return mayPlantGrass(g, map, x, y);
   // A sprinkler or a machine stands on an open tile.
   return isClear(g, map, x, y);
 }

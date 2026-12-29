@@ -1,3 +1,4 @@
+import { newCanvas } from "./canvas-work";
 import { iceEdgeRow, iceStamps } from "../core/lakeice";
 import type { PondShape } from "../core/pondshape";
 import { type Work } from "../core/work";
@@ -36,9 +37,7 @@ export function* paintLakeIceWork(
   if (!shore) return undefined;
   const { x0, y0, w, h, dist, along } = shore;
   const { fill, edge, mark } = pictures;
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
+  const canvas = newCanvas(w, h);
   const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
   const mod = (a: number, n: number) => ((a % n) + n) % n;
   const field = new ImageData(w, h);

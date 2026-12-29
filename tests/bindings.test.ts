@@ -113,6 +113,14 @@ describe("settings record", () => {
     expect(deserializeSettings(serializeSettings(s))).toEqual(s);
   });
 
+  it("hints are off until asked for, whatever an older record says (note 150)", () => {
+    expect(defaultSettings().hints).toBe(false);
+    expect(deserializeSettings('{"version":1,"goalLine":true}').hints).toBe(
+      false,
+    );
+    expect(deserializeSettings('{"version":1,"hints":true}').hints).toBe(true);
+  });
+
   it("gives defaults for a missing or bad record", () => {
     expect(deserializeSettings(null, true).profile).toBe("touch");
     expect(deserializeSettings("not json")).toEqual(defaultSettings());

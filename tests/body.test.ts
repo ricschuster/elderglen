@@ -12,6 +12,7 @@ import {
   sheetCell,
   tone,
   WALK_FRAME_MS,
+  hairUnderHat,
 } from "../src/core/body";
 
 describe("bodyFrame", () => {
@@ -79,5 +80,21 @@ describe("bodies", () => {
     expect(parseBodyId("orc-m")).toBe(DEFAULT_BODY);
     expect(parseBodyId("")).toBe(DEFAULT_BODY);
     expect(parseBodyId(null)).toBe(DEFAULT_BODY);
+  });
+});
+
+describe("hair under a hat (note 150)", () => {
+  it("goes down to the brim, the lowest row at full width, and stays below it", () => {
+    // A 4 by 5 cell: a crown, a brim of two rows, a narrower underside, and hair everywhere.
+    const rows = ["....", ".##.", "####", "####", ".##."];
+    const hat = new Uint8ClampedArray(
+      rows.flatMap((r) =>
+        [...r].flatMap((c) => [9, 9, 9, c === "#" ? 255 : 0]),
+      ),
+    );
+    const hair = new Uint8ClampedArray(4 * 5 * 4).fill(255);
+    hairUnderHat(hair, hat, 4);
+    expect([...hair].filter((v) => v).length).toBe(4 * 4);
+    expect(hair[4 * 4 * 4]).toBe(255);
   });
 });

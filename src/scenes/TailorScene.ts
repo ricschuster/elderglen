@@ -166,7 +166,7 @@ export class TailorScene extends Phaser.Scene {
   private dyeRows(): Row[] {
     const g = this.state;
     const w = g.wardrobe;
-    this.message.setText("Six items, one for each pot, then pick the colour.");
+    this.message.setText("Six items, one for each pot, then pick the color.");
     const t = this.tint;
     const adjust = (key: "h" | "s" | "v", d: number): void => {
       if (key === "h") t.h = (t.h + d + 360) % 360;
@@ -219,7 +219,7 @@ export class TailorScene extends Phaser.Scene {
               }
               this.act(
                 { kind: "tailor-dye", piece: kind, id, pots, tint: { ...t } },
-                "The colour takes.",
+                "The color takes.",
               );
             },
           },
