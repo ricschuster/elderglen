@@ -924,6 +924,8 @@ export class FarmScene extends Phaser.Scene {
   villagerStamp = -1;
   /** When the game clock last ticked (scene time), to walk the parade between ticks. */
   tickMs = 0;
+  /** How long this scene has run, never set back: the pond fish swim by it. */
+  swimMs = 0;
   /** The clock minute the animals have walked up to (host and single player only). */
   private animalMark: number | undefined;
   /** The running Seedswap hunt (placeholder markers and countdown). */
@@ -1781,6 +1783,7 @@ export class FarmScene extends Phaser.Scene {
 
   update(time: number, delta: number): void {
     this.tickMs += delta;
+    this.swimMs += delta;
     if (this.blow && (this.leaving || this.toolSwing.landed)) this.landBlow();
     paintPlayer(this, this.state); // worn clothes may change under any screen
     updateLoops(this, time);

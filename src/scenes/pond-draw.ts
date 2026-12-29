@@ -98,7 +98,7 @@ export function drawPonds(farm: FarmScene): void {
     const view: PondView = { x: left, y: top, fish: [] };
     const tones = SHADOWS[water]!.map((c) => parseInt(c.slice(1), 16));
     for (let i = 0; i < look.fish; i++) {
-      const f = pondFishAt(i, left, top, farm.tickMs);
+      const f = pondFishAt(i, left, top, farm.swimMs);
       const image = add(
         f.x,
         f.y,
@@ -136,7 +136,7 @@ export function updatePonds(farm: FarmScene): void {
     if (v.x > right || v.x + PX < left || v.y > bottom || v.y + PX < top)
       continue;
     v.fish.forEach((image, i) =>
-      pose(image, v, pondFishAt(i, v.x, v.y, farm.tickMs)),
+      pose(image, v, pondFishAt(i, v.x, v.y, farm.swimMs)),
     );
   }
 }

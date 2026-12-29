@@ -302,13 +302,31 @@ try {
     },
     [XS[1], Y],
   );
-  for (let i = 0; i < 60; i++) {
-    await p.evaluate(() => window.__game.step((window.__t += 100), 100));
+  // Longer than a clock tick (7 s), which once set every fish back to its start.
+  let leap = 0;
+  let last = [];
+  for (let i = 0; i < 90; i++) {
+    const now = await p.evaluate(() => {
+      window.__game.step((window.__t += 100), 100);
+      return window.__game.scene
+        .getScene("farm")
+        .sprites.filter((s) => /^fish-pond-fish/.test(s.texture?.key ?? ""))
+        .map((s) => [s.x, s.y]);
+    });
+    if (last.length === now.length)
+      now.forEach(([x, y], k) => {
+        leap = Math.max(leap, Math.hypot(x - last[k][0], y - last[k][1]));
+      });
+    last = now;
     await p.screenshot({
       path: `${frames}/${String(i).padStart(2, "0")}.png`,
       clip,
     });
   }
+  check(
+    last.length >= 10 && leap > 0 && leap <= 3,
+    `${last.length} fish drift for 9 s with no jump: ${leap.toFixed(1)} px at most in a step`,
+  );
   check(errs.length === 0, `no page error ${errs.slice(0, 3).join(" | ")}`);
 } finally {
   await b.close();
