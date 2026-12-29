@@ -296,6 +296,18 @@ export async function launch({
       }
     };
   }, process.env.DRAW === "1");
+  // STILL=1: the page never hears of a changed source file, so an edit elsewhere cannot reload it mid-run.
+  if (process.env.STILL)
+    await p.addInitScript(() => {
+      const Real = window.WebSocket;
+      window.WebSocket = class extends Real {
+        constructor(url, protocols) {
+          if (/^vite/.test(String(protocols)))
+            return Object.assign(new EventTarget(), { send() {} });
+          super(url, protocols);
+        }
+      };
+    });
   // SEED makes Math.random repeatable, so two builds can be compared on the
   // same weather, forage and trees.
   if (process.env.SEED)

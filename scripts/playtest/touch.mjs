@@ -575,22 +575,34 @@ async function shopByTouch() {
   else {
     await checkSizes("shop");
     const m = (await bot.snap()).money;
-    // Shop rows are buttons only (#545): a row tap selects, the buttons act.
-    await tapRowButton("shop", "Parsnip seeds", "Buy 1");
+    // One shop screen (note 153): a tap on a row buys one, x5 five; a tapped slot shows its two sell buttons.
+    const parsnips = async () => bot.countBase(await bot.snap(), "parsnip");
+    await tapLabel("shop", "Parsnip seeds");
     const m2 = (await bot.snap()).money;
-    if (m2 >= m) finding("tapping Buy 1 did not buy one");
-    await tapLabel("shop", "Buy 5");
+    if (m2 >= m) finding("tapping a row did not buy one");
+    await tapLabel("shop", "x5");
     const m3 = (await bot.snap()).money;
-    if (m3 >= m2) finding("tapping Buy 5 did not spend money");
-    const have = bot.countBase(await bot.snap(), "parsnip");
+    if (m3 >= m2) finding("tapping x5 did not spend money");
+    const have = await parsnips();
     if (have > 0) {
-      await tapRowButton("shop", "Parsnip  x", "Sell 1");
+      // The slots are the only square targets of 48 units, in the pack's own order.
+      const at = await p.evaluate(() =>
+        window.__game.registry
+          .get("state")
+          .inventory.save()
+          .findIndex((x) => x && /^parsnip(@|$)/.test(x.id)),
+      );
+      const all = (await targets("shop")).filter(
+        (t) => Math.abs(t.w - t.h) < 1 && t.w > 0,
+      );
+      const size = Math.max(...all.map((t) => t.w));
+      const slot = all.filter((t) => Math.abs(t.w - size) < 1)[at];
+      await tap(slot.cx, slot.cy, 200);
+      await tapLabel("shop", "Sell 1");
       const m4 = (await bot.snap()).money;
       if (m4 <= m3) finding("tapping Sell 1 did not sell one");
-      const rows = (await targets("shop")).filter(
-        (t) => t.label === "Sell all",
-      );
-      if (rows.length) await tap(rows[0].cx, rows[0].cy, 200);
+      if ((await targets("shop")).some((t) => t.label === "Sell all"))
+        await tapLabel("shop", "Sell all");
     }
     await tapLabel("shop", "Close");
     await sleepMs(300);

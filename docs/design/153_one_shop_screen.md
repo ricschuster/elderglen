@@ -42,3 +42,32 @@ reference, which is modelled after Stardew", with a picture of the Stardew store
 | S3 | The carpenter's goods and building work (`CarpenterScene`), the Night Market and festival counters, the ring shop |
 
 Not shops, so not changed: the shipping bin, crafting, cooking, the hall, the gallery, the tailor and the free catalogue.
+
+## Built
+
+**S1 (2026-12-29):** the shared screen, the general store with its ten special counters, and the smithy.
+
+- **The shared screen** is `CounterScene` in `src/scenes/CounterScene.ts`. A counter is a scene that extends it and calls
+  `openCounter({ title, keeper, rows, buys })` once, from `create` or after a question. It owns the layout, keys, touch,
+  the hall mark and warning, the `shopWord` line and guest following.
+- **Rows** (`CounterRow`) are data: name, item or icon, `have`, `coin`, `goods` (each with its picture), `why`, `five`, `about`
+  and `run`. What a price lacks ("5 gold bars, 7900g short") is worked out by the screen, so `why` is only for other reasons.
+  A faded row still runs, so the rules can refuse it in words.
+- **What it buys** (`CounterBuys`) is `takes`, `unit` and `sell`. Without it the whole backpack is faded.
+- **Keepers and greetings** are in `src/content/shop-keepers.json`, read by `src/core/shopkeepers.ts`. A greeting changes
+  by the day. A keeper is shown with face and name once the player has talked to them or been served by them; until then,
+  and at a stall without a named keeper, the frame shows the stall's or a good's picture and the plate says the trade.
+- **The question** is `ask` in `src/scenes/ask.ts`: the dialogue box with the keeper, a line and up to six answers. The last
+  answer is the way out, and Esc picks it. The smithy asks Shop, Upgrade tools, Crack geodes or Leave. A finished tool is
+  said in the question, and collecting it is the first answer.
+- **Raw ore** is sold at the smithy from the backpack grid, not by rows of its own. The price is as before. The hall's
+  warning now guards it too.
+- **The check:** `node scripts/playtest/shop-one.mjs` (mouse and touch). `STILL=1` before any playtest keeps an edit
+  elsewhere from reloading the page.
+
+**For S2 and S3:** add an entry to `shop-keepers.json`, extend `CounterScene`, send deals with `this.act(intent, line)`, and use
+`ask` where the counter does more than sell (the carpenter). `oreGoods` and `oreBuying` in `ore-rows.ts` are ready for the
+forge hut; when `SmithScene` uses them, the old `oreRows` can go. A screen that opens another one (building placement)
+does that from its row's `run`.
+
+**Left:** S2 and S3 as in the table, and the owner's look at S1.

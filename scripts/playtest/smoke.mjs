@@ -88,6 +88,14 @@ async function pickRow(scene, text, tries = 25) {
   );
 }
 
+/** The smithy asks first (note 153): 1 is the shop, 2 the tool upgrades, 3 the geodes. */
+async function smithy(answer) {
+  await overlay("smithy");
+  await sleepMs(300);
+  await p.keyboard.press(`Digit${answer}`);
+  await sleepMs(300);
+}
+
 /** Buy a young animal by species: the keeper shows it first, then Buy it pays (note 140). */
 async function buyYoung(species, text) {
   await farm((g, f, s, a) => g.scene.getScene("keeper").buyAnimal(a), species);
@@ -146,7 +154,7 @@ await step("collections", async () => {
 });
 
 await step("smithy-geodes", async () => {
-  await overlay("smithy");
+  await smithy(3);
   const before = await farm((g, f, s) => s.inventory.count("geode"));
   const m = await pickRow("smithy", /splits open|Not enough|full/);
   log("smithy crack:", m);
@@ -160,7 +168,7 @@ await step("smithy-upgrade", async () => {
   await farm((g, f, s) => {
     s.inventory.add("copper-bar", 5);
   });
-  await overlay("smithy");
+  await smithy(2);
   const m = await pickRow("smithy", /in two days/);
   log("smithy upgrade:", m);
   const order = await farm((g, f, s) => s.toolOrder ?? null);
@@ -179,7 +187,7 @@ await step("smithy-ore", async () => {
     for (const id of ["geode", "frozen-geode", "magma-geode", "omni-geode"])
       s.inventory.remove(id, s.inventory.count(id));
   });
-  await overlay("smithy");
+  await smithy(1);
   const before = await farm((g, f, s) => ({
     money: s.money,
     ore: ["copper-ore", "iron-ore", "gold-ore", "coal"].reduce(
