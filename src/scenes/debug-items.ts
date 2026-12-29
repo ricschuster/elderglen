@@ -2,7 +2,7 @@ import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { giveItem } from "../core/debug";
 import { debugSearch } from "../core/debugedit";
-import { fertilizerById } from "../core/fertilizer";
+import { canHaveQuality } from "../core/hasquality";
 import { STACK_SIZE } from "../core/inventory";
 import { allItems, itemById, ITEM_GROUPS, type ItemDef } from "../core/items";
 import { QUALITIES, withQuality, type Quality } from "../core/quality";
@@ -199,17 +199,8 @@ export class ItemsPage {
     this.input.focus();
   }
 
-  /** Crops and forage carry a quality; seeds, wood and sap do not. */
-  private hasQuality(id: string): boolean {
-    return (
-      !id.endsWith("-seed") &&
-      !["wood", "hardwood", "sap", "fiber"].includes(id) &&
-      !fertilizerById(id)
-    );
-  }
-
   private idOf(item: ItemDef): string {
-    return this.hasQuality(item.id)
+    return canHaveQuality(item.id)
       ? withQuality(item.id, this.memory.quality)
       : item.id;
   }
@@ -269,7 +260,7 @@ export class ItemsPage {
         ),
       );
     });
-    if (this.hasQuality(item.id))
+    if (canHaveQuality(item.id))
       this.detail.push(
         button(
           this.scene,
