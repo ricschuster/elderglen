@@ -12,7 +12,8 @@ that is used up and puts the player somewhere. The names and pictures are ours.
 | Home charm (`home-charm`) | the front door of the player's home on the farm | yes | Foraging 8: 1 hardwood, 1 honey, 10 fiber |
 | Homeward pin (`homeward-pin`) | the same door | no | Thalwen's stall (note 09) |
 
-The Beach charm was the "Beach warp totem". Its id stays, for saves.
+The Beach charm was the "Beach warp totem". Its id stays, for saves. The three are pictured as pendants on one loop of cord:
+a cockleshell, a snowy peak and a red roofed house (owner, 2026-12-30).
 
 ## Use
 

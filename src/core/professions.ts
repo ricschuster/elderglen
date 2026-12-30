@@ -141,7 +141,7 @@ export const PROFESSIONS: ProfessionDef[] = [
     id: "geodehunter",
     skill: "mining",
     name: "Geode Hunter",
-    text: "Geodes drop twice as often again, four times the usual with Rockhound. The smithy cracks them free.",
+    text: "Geodes drop four times as often as usual. The smithy cracks them free.",
     under: "rockhound",
   },
   {

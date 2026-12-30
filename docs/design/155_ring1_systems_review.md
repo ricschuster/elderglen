@@ -179,7 +179,9 @@ the gallery (94, with better rewards), 40 requests and the 100 percent total.
 
 ## Open
 
-- Lists to work through together: names, professions.
+- Hall keepsakes: settled 2026-12-30, eleven small pieces for the farm. Pictures first, then the owner's look at all
+  eleven on the farm, then built in a pull request of their own.
+- One of the evening games (inn cards or tiles) is the next design topic.
 
 ## Cooking (built 2026-12-30)
 
