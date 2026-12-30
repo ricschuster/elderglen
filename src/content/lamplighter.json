@@ -165,7 +165,7 @@
       "name": "Cracked ground"
     },
     {
-      "hint": "Hop on the moving boards.",
+      "hint": "Hop on the rafts.",
       "road": [
         "r14 m7 r12 s r9 g2",
         "r8 m7 o1 r5 s r6",
@@ -176,14 +176,13 @@
         "r6 m8 o1 r12 s r9",
         "m9 r10"
       ],
-      "name": "Moving boards"
+      "name": "Rafts"
     },
     {
       "hint": "The flag shows the wind. It carries your jump further.",
       "road": [
         "r12 w+ r12 g1.5 r12 g2.5",
-        "o2.5@-2 r12 g2 r11 s r12",
-        "w0 r12 g1.5 r12 s r12",
+        "w0 r12 g1.5 o2.5@-1 r12 s r12",
         "w+ r12 g1.5 r12 o3 r12",
         "g2.9 r12 w0 r12 u1 r12",
         "m8 r12 d1 r12 w+ r12",
@@ -210,9 +209,9 @@
       "name": "Headwind"
     },
     {
-      "hint": "Stones, boards and cracked ground.",
+      "hint": "Stones, rafts and cracked ground.",
       "road": [
-        "r12 s r4 c5.5 r4 g4",
+        "r12 s r4 s r4 c5.5 r4 g4",
         "r4 s r5 m8 r4 u1.5",
         "r4 c4 g3.3 r4 d1.5 r4",
         "s s r4 m9 r4 o3",
@@ -222,7 +221,7 @@
         "g2.7 r4 g3.3 r4 g3.6 r4",
         "m8 s r4 m7 o2 r4"
       ],
-      "name": "Stones and boards"
+      "name": "Stones and rafts"
     },
     {
       "hint": "Watch the flags.",

@@ -107,24 +107,34 @@ describe("the twelve lamps", () => {
     expect(newRun(rules, true).lives).toBe(rules.easyLives);
   });
 
-  it("refills lives after a part and rewards all its moths", () => {
+  it("gives a life the moment a part's third moth is caught, once", () => {
     const r = newRun(rules, false);
-    r.lives = 1;
     for (let i = 0; i < 2; i++) {
-      expect(takeMoth(r, 0)).toBe(true);
-      expect(takeMoth(r, 0)).toBe(false);
+      expect(takeMoth(r, rules, 0)).toEqual({ caught: true, life: false });
+      expect(takeMoth(r, rules, 0)).toEqual({ caught: false, life: false });
       expect(lightLamp(r, rules, 12)).toBeNull();
     }
-    takeMoth(r, 0);
-    expect(lightLamp(r, rules, 12)).toEqual({ part: 0, refilled: 2, bonus: 1 });
-    expect(r.lives).toBe(4);
+    expect(takeMoth(r, rules, 0)).toEqual({ caught: true, life: true });
+    expect(r.lives).toBe(rules.lives + 1);
+    // A lost life and the same moth again give nothing more.
+    flameOut(r);
+    expect(takeMoth(r, rules, 0).life).toBe(false);
+    expect(r.lives).toBe(rules.lives);
+  });
+
+  it("only refills lives at the end of a part", () => {
+    const r = newRun(rules, false);
+    r.lamps = 2;
+    r.lives = 1;
+    expect(lightLamp(r, rules, 12)).toEqual({ part: 0, refilled: 2 });
+    expect(r.lives).toBe(rules.lives);
     r.lamps = 5;
     r.lives = 7;
-    expect(lightLamp(r, rules, 12)).toEqual({ part: 1, refilled: 0, bonus: 0 });
+    expect(lightLamp(r, rules, 12)).toEqual({ part: 1, refilled: 0 });
     expect(r.lives).toBe(7);
   });
 
-  it("changes lives only for a flame out, a full flask or a part's end", () => {
+  it("changes lives only for a flame out, a flask, moths or a part's end", () => {
     for (let seed = 1; seed <= 300; seed++) {
       const rng = seeded(seed);
       const r = newRun(rules, seed % 2 === 0);
@@ -141,13 +151,13 @@ describe("the twelve lamps", () => {
           expect(r.lives).toBe(before + (full ? 1 : 0));
           if (full) expect([oil, r.oil]).toEqual([rules.oilForLife - 1, 0]);
         } else if (roll < 0.85) {
-          takeMoth(r, Math.floor(rng() * 3));
-          expect(r.lives).toBe(before);
+          const got = takeMoth(r, rules, Math.floor(rng() * 3));
+          expect(r.lives).toBe(before + (got.life ? 1 : 0));
         } else {
           const end = lightLamp(r, rules, 12);
           const refill = end && r.lamps < 12 ? Math.max(0, base - before) : 0;
           expect(end?.refilled ?? 0).toBe(refill);
-          expect(r.lives).toBe(before + refill + (end?.bonus ?? 0));
+          expect(r.lives).toBe(before + refill);
         }
       }
     }
@@ -190,6 +200,14 @@ function onFrames(jumps: Jump[], speed: number): Jump[] {
 
 describe("every stretch can be finished", () => {
   const report: Record<string, Record<string, string>> = {};
+  it("keeps every stretch short", () => {
+    for (const s of stretches)
+      expect(
+        lampX(buildStretch(s.road)) / (tuning.runSpeed * normal),
+        s.name,
+      ).toBeLessThanOrEqual(45);
+  });
+
   for (const [i, s] of stretches.entries()) {
     it(`stretch ${i + 1}`, () => {
       const level = buildStretch(s.road);

@@ -58,7 +58,7 @@ export function emptyLevel(): Level {
 
 /**
  * Adds road to a level. Words: r<n> road, g<n> gap, u<n> and d<n> step up and
- * down, s loose stone, c<n> cracked ground, m<n> gap with a moving board,
+ * down, s loose stone, c<n> cracked ground, m<n> water with a log raft,
  * w+ w- w0 wind, o<height>[@offset] lamp oil, f<height>[@offset] a moth of
  * light. A line ending in *N repeats.
  */
@@ -142,7 +142,7 @@ export function lampX(level: Level): number {
   return level.length - 24;
 }
 
-/** The left edge of a moving board. It follows the hero, so it is always fair. */
+/** The left edge of a raft. It follows the hero, so it is always fair. */
 export function moverLeft(m: Level["movers"][number], heroX: number): number {
   const room = m.x1 - m.x0 - PLATFORM_WIDTH;
   const sway = Math.max(0, Math.min(1.5, room / 2 - 1));
@@ -385,11 +385,25 @@ export function takeOil(run: Run, rules: RunRules, id: number): boolean {
   return true;
 }
 
-export function takeMoth(run: Run, id: number): boolean {
+export interface MothCatch {
+  /** False when this moth was caught before. */
+  caught: boolean;
+  /** True when it was the last of its part and gave one more life. */
+  life: boolean;
+}
+
+/**
+ * Catches a moth of the stretch being run. The last moth of a part gives one
+ * more life at once. A moth counts once per run, so each part gives it once.
+ */
+export function takeMoth(run: Run, rules: RunRules, id: number): MothCatch {
   const key = `${run.lamps}:${id}`;
-  if (run.moths.includes(key)) return false;
+  if (run.moths.includes(key)) return { caught: false, life: false };
   run.moths.push(key);
-  return true;
+  const part = Math.floor(run.lamps / rules.partSize);
+  const life = mothsInPart(run, rules, part) === rules.partMoths;
+  if (life) run.lives += 1;
+  return { caught: true, life };
 }
 
 export function mothsInPart(run: Run, rules: RunRules, part: number): number {
@@ -402,13 +416,11 @@ export interface PartEnd {
   part: number;
   /** Lives given back up to the starting number. */
   refilled: number;
-  /** A life for catching every moth of the part. */
-  bonus: number;
 }
 
 /**
  * Lights the next lamp. At the end of a part (but not of the road) lives are
- * filled up to the starting number, then a full set of moths gives one more.
+ * filled up to the starting number.
  */
 export function lightLamp(
   run: Run,
@@ -418,14 +430,10 @@ export function lightLamp(
   run.lamps += 1;
   if (run.lamps % rules.partSize !== 0) return null;
   const part = run.lamps / rules.partSize - 1;
-  const bonus =
-    mothsInPart(run, rules, part) >= rules.partMoths && run.lamps < stretches
-      ? 1
-      : 0;
   const base = run.easy ? rules.easyLives : rules.lives;
   const refilled = run.lamps < stretches ? Math.max(0, base - run.lives) : 0;
-  run.lives += refilled + bonus;
-  return { part, refilled, bonus };
+  run.lives += refilled;
+  return { part, refilled };
 }
 
 /** Returns true when no lives are left and the road starts again. */

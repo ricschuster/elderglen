@@ -406,7 +406,7 @@ function mainMenu(): void {
     `<p>Carry the flame. Tap to jump, hold to jump further.</p>
      <p>Space, Up, click, touch or a gamepad button.</p>
      <p>Oil: every ${rules.oilForLife} drops is one more life.</p>
-     <p>Moths: all 3 before lamp 3, 6 or 9 is one more life. On the endless road they are points.</p>
+     <p>Moths: catch all 3 of a part for one more life at once. On the endless road they are points.</p>
      <p>Best on the endless road: <b id="best">${bestAt(pace().speed)}</b></p>`,
     [...choices, ["Debug", debugMenu]],
   );
@@ -599,7 +599,7 @@ function lampReached(): void {
   if (end) {
     const moths = mothsInPart(run, rules, end.part);
     if (end.refilled) message += " Lives filled up.";
-    message += ` Moths ${moths} of ${rules.partMoths}${end.bonus ? ": one more life" : ""}.`;
+    message += ` Moths ${moths} of ${rules.partMoths}.`;
     if (run.lives > before) {
       lifeFx = { delta: run.lives - before, age: 0, oil: false };
       sounds.life();
@@ -658,13 +658,17 @@ function step(): void {
       endlessMoths++;
       const points = `+${rules.mothPoints}`;
       floats.push({ x: hero.x, y: hero.y + 2.4, text: points, age: 0 });
-    } else if (takeMoth(run, id) && run.moths.length === 1) {
-      const part = partOf(run.lamps);
-      message =
-        part < parts.length - 1
-          ? `A moth. Find all three before lamp ${(part + 1) * rules.partSize} for an extra life.`
-          : "A moth. The last three hide on the high road.";
-      timer = 3;
+    } else {
+      const got = takeMoth(run, rules, id);
+      if (got.life) {
+        sounds.life();
+        lifeFx = { delta: 1, age: 0, oil: false };
+        message = "+1. All three moths: one more life.";
+        timer = 2;
+      } else if (got.caught && run.moths.length === 1) {
+        message = "A moth. Catch all three of this part for an extra life.";
+        timer = 3;
+      }
     }
   }
   if (hero.out) goOut();
