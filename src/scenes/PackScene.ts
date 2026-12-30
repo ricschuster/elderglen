@@ -111,7 +111,11 @@ export class PackScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { message } = frame(this, "Pack", () => undefined);
+    // No title: in the menu its name plate says Pack, and opened on its own a title sat under the first row.
+    const { message } = frame(this, "", () => {
+      this.scene.stop();
+      this.scene.resume("farm");
+    });
     this.note = message;
     this.tooltip = new Tooltip(this);
     for (let i = 0; i < this.state.inventory.size; i++) {
