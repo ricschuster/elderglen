@@ -45,7 +45,7 @@ export const PROFESSIONS: ProfessionDef[] = [
   {
     id: "agriculturist",
     skill: "farming",
-    name: "Agriculturist",
+    name: "Quick grower",
     text: "Crops grow 10% faster.",
     under: "tiller",
   },
@@ -59,7 +59,7 @@ export const PROFESSIONS: ProfessionDef[] = [
   {
     id: "coopmaster",
     skill: "farming",
-    name: "Coopmaster",
+    name: "Hen friend",
     text: "Coop animals befriend faster and give better goods. The incubator takes half the time.",
     under: "rancher",
   },
@@ -92,7 +92,7 @@ export const PROFESSIONS: ProfessionDef[] = [
   {
     id: "tapmaster",
     skill: "foraging",
-    name: "Tapper",
+    name: "Syrup master",
     text: "Tapped goods (resin, syrup, tar) sell for 25% more.",
     under: "forester",
   },
@@ -212,21 +212,21 @@ export const PROFESSIONS: ProfessionDef[] = [
   {
     id: "pirate",
     skill: "fishing",
-    name: "Pirate",
+    name: "Treasure finder",
     text: "Twice the chance of treasure with the Magpie Hook.",
     under: "fisher",
   },
   {
     id: "mariner",
     skill: "fishing",
-    name: "Mariner",
+    name: "Shellfisher",
     text: "Pots never catch junk.",
     under: "trapper",
   },
   {
     id: "luremaster",
     skill: "fishing",
-    name: "Luremaster",
+    name: "Bait saver",
     text: "Pots need no bait.",
     under: "trapper",
   },

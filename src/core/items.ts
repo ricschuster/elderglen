@@ -474,9 +474,9 @@ export const OIL_OF_GARLIC_PRICE = 3000;
 export const MINERS_TREAT_ENERGY = 100;
 /** The Forge's small goods (note 89): bought, drunk or eaten, used up. Prices are Stardew's, placeholders. */
 for (const [id, name, buyPrice, energy] of [
-  [LIFE_ELIXIR, "Life Elixir", LIFE_ELIXIR_PRICE, undefined],
-  [MINERS_TREAT, "Miner's Treat", MINERS_TREAT_PRICE, MINERS_TREAT_ENERGY],
-  [OIL_OF_GARLIC, "Oil of Garlic", OIL_OF_GARLIC_PRICE, undefined],
+  [LIFE_ELIXIR, "Healing flask", LIFE_ELIXIR_PRICE, undefined],
+  [MINERS_TREAT, "Digger's toffee", MINERS_TREAT_PRICE, MINERS_TREAT_ENERGY],
+  [OIL_OF_GARLIC, "Garlic ward oil", OIL_OF_GARLIC_PRICE, undefined],
 ] as const)
   items.set(id, {
     id,

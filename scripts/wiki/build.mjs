@@ -530,9 +530,9 @@ ${prose("rooms", r.id)}${shot(`rooms/${r.id}`, `The ${r.name} counter in the vil
       creature: "A creature's drop",
       fishing: "Fishing",
       geode: "A Geode",
-      "frozen-geode": "A Frozen Geode",
-      "magma-geode": "A Magma Geode",
-      "omni-geode": "An Omni Geode",
+      "frozen-geode": "A Frosty Geode",
+      "magma-geode": "An Ember Geode",
+      "omni-geode": "A Rainbow Geode",
     };
     for (const a of d.artifacts.artifacts) {
       const where = [

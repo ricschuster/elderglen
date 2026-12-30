@@ -2,7 +2,7 @@
   "gems": [
     {
       "id": "gem-low-a",
-      "name": "Low gem A",
+      "name": "Rosestone",
       "sellPrice": 50,
       "minFloor": 1,
       "xp": 8,
@@ -11,7 +11,7 @@
     },
     {
       "id": "gem-low-b",
-      "name": "Low gem B",
+      "name": "Leafstone",
       "sellPrice": 75,
       "minFloor": 1,
       "xp": 8,
@@ -20,7 +20,7 @@
     },
     {
       "id": "gem-mid-a",
-      "name": "Mid gem A",
+      "name": "Lakestone",
       "sellPrice": 150,
       "minFloor": 41,
       "xp": 12,
@@ -29,7 +29,7 @@
     },
     {
       "id": "gem-mid-b",
-      "name": "Mid gem B",
+      "name": "Plumstone",
       "sellPrice": 250,
       "minFloor": 41,
       "xp": 12,
@@ -38,7 +38,7 @@
     },
     {
       "id": "gem-high-a",
-      "name": "High gem A",
+      "name": "Flamestone",
       "sellPrice": 400,
       "minFloor": 81,
       "xp": 16,

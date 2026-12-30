@@ -528,7 +528,7 @@ describe("geodes", () => {
     expect(itemById("frozen-geode")?.sellPrice).toBe(100);
     expect(itemById("magma-geode")?.sellPrice).toBe(150);
     expect(itemById("omni-geode")?.sellPrice).toBe(300);
-    expect(itemById("omni-geode")?.name).toBe("Omni Geode");
+    expect(itemById("omni-geode")?.name).toBe("Rainbow Geode");
   });
 
   it("are dug from a node in three swings and sell for 50g", () => {

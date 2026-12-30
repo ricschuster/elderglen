@@ -467,7 +467,7 @@
     {
       "id": "night-market-eve",
       "group": "Festivals",
-      "label": "Day before the Winter Night Market",
+      "label": "Day before the Winter Lantern Market",
       "patch": {
         "season": "winter",
         "dayOfSeason": 15,
@@ -480,7 +480,7 @@
     {
       "id": "night-market-evening-1",
       "group": "Festivals",
-      "label": "Winter Night Market, evening 1 (5 pm)",
+      "label": "Winter Lantern Market, evening 1 (5 pm)",
       "patch": {
         "season": "winter",
         "dayOfSeason": 16,
@@ -496,7 +496,7 @@
     {
       "id": "night-market-evening-2",
       "group": "Festivals",
-      "label": "Winter Night Market, evening 2 (5 pm)",
+      "label": "Winter Lantern Market, evening 2 (5 pm)",
       "patch": {
         "season": "winter",
         "dayOfSeason": 17,
@@ -512,7 +512,7 @@
     {
       "id": "night-market-evening-3",
       "group": "Festivals",
-      "label": "Winter Night Market, evening 3 (5 pm)",
+      "label": "Winter Lantern Market, evening 3 (5 pm)",
       "patch": {
         "season": "winter",
         "dayOfSeason": 18,

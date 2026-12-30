@@ -8,17 +8,17 @@
   "kinds": [
     {
       "id": "frozen-geode",
-      "name": "Frozen Geode",
+      "name": "Frosty Geode",
       "sellPrice": 100
     },
     {
       "id": "magma-geode",
-      "name": "Magma Geode",
+      "name": "Ember Geode",
       "sellPrice": 150
     },
     {
       "id": "omni-geode",
-      "name": "Omni Geode",
+      "name": "Rainbow Geode",
       "sellPrice": 300
     }
   ],

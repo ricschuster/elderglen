@@ -1,7 +1,7 @@
 [
   {
     "id": "cherry-bomb",
-    "name": "Cherry bomb",
+    "name": "Pop bomb",
     "radius": 1,
     "monsterDamage": 15,
     "playerPercent": 10,
@@ -17,7 +17,7 @@
   },
   {
     "id": "mega-bomb",
-    "name": "Mega bomb",
+    "name": "Big bomb",
     "radius": 3,
     "monsterDamage": 50,
     "playerPercent": 30,
