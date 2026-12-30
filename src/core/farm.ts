@@ -98,6 +98,12 @@ export class Farm {
     return !!crop && !!def && crop.daysGrown >= def.growDays - EPSILON;
   }
 
+  /** True if the plot's crop still wants water today. A ripe one does not. */
+  isThirsty(x: number, y: number): boolean {
+    const plot = this.plotAt(x, y);
+    return !!plot?.crop && !plot.wateredToday && !this.isRipe(x, y);
+  }
+
   /** Number of crops growing on the farm. */
   get cropCount(): number {
     let n = 0;

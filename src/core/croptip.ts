@@ -50,6 +50,14 @@ export function plotTip(plot: Plot, ctx: PlotContext): ItemTip | undefined {
         ? `Will not give more before ${end}.`
         : `Will not ripen before ${end}.`,
     );
+  } else if (left === 1) {
+    // The last growing picture looks nearly ripe, so say it is not.
+    lines.push(
+      plot.wateredToday
+        ? "Not ripe yet. Ready tomorrow."
+        : "Not ripe yet. Water it today to pick it tomorrow.",
+    );
+    if (again) lines.push(again);
   } else {
     lines.push(`Ready in ${plural(left, "day")}.`);
     if (again) lines.push(again);

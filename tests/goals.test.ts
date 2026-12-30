@@ -178,6 +178,44 @@ describe("first days", () => {
   });
 });
 
+describe("ripe crops", () => {
+  const sown = (n: number) => {
+    const g = newGame();
+    for (let x = 5; x < 5 + n; x++) {
+      g.farm.till(x, 5);
+      g.farm.plant(x, 5, "parsnip", "spring");
+    }
+    return g;
+  };
+  const ripen = (g: ReturnType<typeof newGame>, x: number) =>
+    (g.farm.plotAt(x, 5)!.crop!.daysGrown = 4);
+
+  it("are to be picked, never watered", () => {
+    const g = sown(5);
+    expect(prospect(g, "parsnip", 5).todo).toBe("keep the parsnip watered");
+    for (let x = 5; x < 10; x++) ripen(g, x);
+    expect(prospect(g, "parsnip", 5).todo).toBe("pick the ripe parsnip");
+    g.guide.visit("hall");
+    tickGoals(g);
+    for (const goal of openGoals(g)) expect(goal.line).not.toMatch(/water/i);
+  });
+
+  it("are to be picked when only some of them are ripe", () => {
+    const g = sown(2);
+    ripen(g, 5);
+    expect(prospect(g, "parsnip", 5).todo).toBe("pick the ripe parsnip");
+  });
+
+  it("are not thirsty", () => {
+    const g = sown(2);
+    ripen(g, 5);
+    expect(g.farm.isThirsty(5, 5)).toBe(false);
+    expect(g.farm.isThirsty(6, 5)).toBe(true);
+    g.farm.water(6, 5);
+    expect(g.farm.isThirsty(6, 5)).toBe(false);
+  });
+});
+
 describe("saves", () => {
   it("round trips the goals", () => {
     const g = newGame();

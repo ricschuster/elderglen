@@ -54,7 +54,10 @@ describe("the tip over a plant", () => {
     expect(tip.text).toBe("Ready in 3 days.\nNeeds water today.");
     expect(
       plotTip({ ...crop("parsnip", 3), wateredToday: true }, at(1))!.text,
-    ).toBe("Ready in 1 day.");
+    ).toBe("Not ripe yet. Ready tomorrow.");
+    expect(plotTip(crop("parsnip", 3), at(1))!.text).toBe(
+      "Not ripe yet. Water it today to pick it tomorrow.",
+    );
     expect(plotTip(crop("parsnip", 4), at(1))!.text).toBe("Ready to pick.");
     expect(plotTip(dry, at(1))).toBeUndefined();
   });

@@ -3084,8 +3084,8 @@ export class FarmScene extends Phaser.Scene {
     const g = this.glints;
     const view = this.cameras.main.worldView;
     const bob = Math.floor(this.time.now / 400) % 2;
-    for (const { x, y, plot } of this.store.soil.each()) {
-      if (!plot.crop || plot.wateredToday || !view.contains(x * ts, y * ts))
+    for (const { x, y } of this.store.soil.each()) {
+      if (!this.store.soil.isThirsty(x, y) || !view.contains(x * ts, y * ts))
         continue;
       const px = x * ts + ts / 2;
       const py = y * ts - 3 + bob;
@@ -3105,8 +3105,8 @@ export class FarmScene extends Phaser.Scene {
     if (!device.touch || !device.parts.tap || !this.growsHere) return false;
     if (held.kind !== "tool" || held.tool !== "can") return false;
     let dry = 0;
-    for (const { plot } of this.store.soil.each())
-      if (plot.crop && !plot.wateredToday && ++dry >= 3) return true;
+    for (const { x, y } of this.store.soil.each())
+      if (this.store.soil.isThirsty(x, y) && ++dry >= 3) return true;
     return false;
   }
 
