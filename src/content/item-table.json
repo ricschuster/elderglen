@@ -2284,6 +2284,12 @@
     "sellPrice": 80
   },
   {
+    "id": "home-charm",
+    "name": "Home charm",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "homeward-pin",
     "name": "Homeward pin",
     "sellPrice": 0,
@@ -2934,6 +2940,12 @@
     "name": "Moth Lure",
     "sellPrice": 0,
     "buyPrice": 150,
+    "keep": true
+  },
+  {
+    "id": "mountain-charm",
+    "name": "Mountain charm",
+    "sellPrice": 0,
     "keep": true
   },
   {
@@ -4676,7 +4688,7 @@
   },
   {
     "id": "warp-totem-beach",
-    "name": "Beach warp totem",
+    "name": "Beach charm",
     "sellPrice": 0,
     "keep": true
   },

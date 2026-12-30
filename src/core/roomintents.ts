@@ -2,6 +2,7 @@
 // same core function single player uses, as the sending player: their inventory, can, skills,
 // tool tiers, wallet and energy. Free of Phaser and the DOM.
 import * as actions from "./actions";
+import { useTravel } from "./travel";
 import { resolveAction, resolveUse } from "./interact";
 import {
   BARN_MAP,
@@ -253,6 +254,24 @@ function applyOn(
         return "bad bush-shake";
       const id = resolveMapId(map, g.farmType);
       return asPlayer(g, by, () => outcome(actions.shakeBush(g, id, x, y)));
+    }
+    case "travel-use": {
+      // A guest used a travel charm (note 156): the host takes it from their pack. The guest moves their own
+      // screen there, and a guest copy runs this again.
+      const { item, map, x, y } = intent;
+      if (
+        typeof item !== "string" ||
+        !isTile(x) ||
+        !isTile(y) ||
+        typeof map !== "string" ||
+        map.length > 80
+      )
+        return "bad travel-use";
+      const from = { map: resolveMapId(map, g.farmType), x, y };
+      return asPlayer(g, by, () => {
+        const plan = useTravel(g, item, from, by);
+        return "problem" in plan ? plan.problem : undefined;
+      });
     }
     case "animal-stroke": {
       // Petting an animal where it stands (note 140 A4d): the same once-a-day pet as the bench. The

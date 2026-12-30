@@ -1041,5 +1041,89 @@
         "flag": "recipe:gourd-lantern"
       }
     ]
+  },
+  {
+    "id": "warp-totem-beach",
+    "ingredients": [
+      {
+        "item": "hardwood",
+        "count": 1
+      },
+      {
+        "item": "cockleshell",
+        "count": 3
+      },
+      {
+        "item": "fiber",
+        "count": 10
+      }
+    ],
+    "result": {
+      "item": "warp-totem-beach",
+      "count": 1
+    },
+    "sources": [
+      {
+        "kind": "level",
+        "skill": "foraging",
+        "level": 6
+      }
+    ]
+  },
+  {
+    "id": "mountain-charm",
+    "ingredients": [
+      {
+        "item": "hardwood",
+        "count": 1
+      },
+      {
+        "item": "iron-bar",
+        "count": 1
+      },
+      {
+        "item": "stone",
+        "count": 20
+      }
+    ],
+    "result": {
+      "item": "mountain-charm",
+      "count": 1
+    },
+    "sources": [
+      {
+        "kind": "level",
+        "skill": "foraging",
+        "level": 7
+      }
+    ]
+  },
+  {
+    "id": "home-charm",
+    "ingredients": [
+      {
+        "item": "hardwood",
+        "count": 1
+      },
+      {
+        "item": "honey",
+        "count": 1
+      },
+      {
+        "item": "fiber",
+        "count": 10
+      }
+    ],
+    "result": {
+      "item": "home-charm",
+      "count": 1
+    },
+    "sources": [
+      {
+        "kind": "level",
+        "skill": "foraging",
+        "level": 8
+      }
+    ]
   }
 ]

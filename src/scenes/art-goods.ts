@@ -170,6 +170,8 @@ export const GOOD_IDS: ReadonlySet<string> = new Set([
   "tangled-line",
   "truffle",
   "warp-totem-beach",
+  "mountain-charm",
+  "home-charm",
   "bouquet",
   "promise-token",
   "lamp-minnow",
