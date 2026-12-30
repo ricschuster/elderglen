@@ -4,10 +4,8 @@ import {
   TRACK_RIM,
   isTrackColour,
   roadCells,
-  TRACK_MARK,
   TRACK_EARTH,
   TRACK_SNOW,
-  trackMarks,
   trackPixel,
   trackRim,
   trodden,
@@ -82,39 +80,17 @@ describe("winter track", () => {
     expect(at(0, 0)).toEqual([235, 245, 248]);
   });
 
-  it("does not rim the image border", () => {
-    const w = 8;
-    // No edge there, only what lies on the open track.
-    expect([
-      ...trackRim(
-        image(w, 8, () => true),
-        w,
-        8,
-      ),
-    ]).toEqual(Array(w * 8).fill(3));
-  });
-
-  it("lays marks well inside the rim only, the same on every run", () => {
-    const w = 400;
-    const h = 200;
-    const draw = () => {
-      const d = image(w, h, (_, y) => y >= 80 && y < 120);
-      const depth = trackRim(d, w, h);
-      const before = d.slice();
-      trackMarks(d, depth, w, h, 7);
-      return { d, depth, before };
-    };
-    const { d, depth, before } = draw();
-    let marked = 0;
-    for (let i = 0; i < w * h; i++) {
-      if (d[i * 4] === before[i * 4]) continue;
-      marked++;
-      expect(depth[i]).toBe(3);
-      expect([TRACK_MARK.pressed[0], TRACK_MARK.crumb[0]]).toContain(d[i * 4]);
-    }
-    expect(marked).toBeGreaterThan(100);
-    expect(marked).toBeLessThan(w * 40 * 0.2);
-    expect(draw().d).toEqual(d);
+  it("does not rim the image border, and lays no marks on the open track", () => {
+    const w = 64;
+    const d = image(w, w, () => true);
+    trackRim(d, w, w);
+    const want = image(w, w, () => true);
+    for (let y = 0; y < w; y++)
+      for (let x = 0; x < w; x++) {
+        const c = trodden(x, y, 3);
+        if (c) want.set(c, (y * w + x) * 4);
+      }
+    expect(d).toEqual(want);
   });
 
   it("takes a farm's paths and the earth that leads on from them as road", () => {

@@ -49,7 +49,6 @@ import {
 import {
   roadCells,
   TRACK_RIM,
-  trackMarks,
   trackPixel,
   trackRimWork,
 } from "../core/wintertrack";
@@ -605,20 +604,15 @@ function pieceSource(env: MapArtEnv, key: string): CanvasImageSource {
 }
 
 /**
- * Rims the winter track on a canvas of `w` by `h` pixels (read from its device origin), and
- * on the map's own ground lays footprints on it (note 147 W3).
+ * Rims the winter track on a canvas of `w` by `h` pixels (read from its device origin).
  */
 function* rimTrackWork(
-  env: MapArtEnv,
   ctx: CanvasRenderingContext2D,
   w: number,
   h: number,
-  marks = true,
 ): Work<void> {
   const img = ctx.getImageData(0, 0, w, h);
-  const mask = yield* trackRimWork(img.data, w, h);
-  yield;
-  if (marks) trackMarks(img.data, mask, w, h, seedOf(env.mapId + ":track"));
+  yield* trackRimWork(img.data, w, h);
   yield;
   ctx.putImageData(img, 0, 0);
 }
@@ -1169,7 +1163,7 @@ function* paintGroundPixels(env: MapArtEnv, plan: GroundPlan): Work<void> {
     tone(env.ctx, 0, y * ts, width * ts, 4 * ts);
   }
   if (env.season === "winter")
-    yield* rimTrackWork(env, env.ctx, width * ts, height * ts);
+    yield* rimTrackWork(env.ctx, width * ts, height * ts);
   yield;
   const blocked = detailBlocked(env);
   const open = openGrass(env, isGrass);
@@ -1491,7 +1485,7 @@ function* wildEarthWork(
       }
       ctx.restore();
       yield* edges(ctx, ox, oy);
-      if (winter) yield* rimTrackWork(env, ctx, c.width, c.height, false);
+      if (winter) yield* rimTrackWork(ctx, c.width, c.height);
     },
   };
 }
