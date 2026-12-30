@@ -103,6 +103,7 @@ export const WALL_FIXTURES: Record<string, string[]> = {
     "water-room",
     "guests-board",
   ],
+  inn: ["lantern-box", "lantern-box-2"],
 };
 
 /**

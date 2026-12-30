@@ -26,6 +26,22 @@ const GROUND = 160;
 const INK = "rgb(23,15,11)";
 const PAPER = "#f6e3ae";
 const WATER_ALPHA = 0.45;
+/**
+ * The size of the words, in picture pixels. They are not part of the picture: whoever shows it
+ * draws them at the screen's own resolution on top, so they stay sharp (`Word`).
+ */
+export const TEXT_SIZE = 12;
+export const TEXT_COLOUR = "rgb(23,15,11)";
+/** The words' font at `k` screen pixels to a picture pixel. */
+export const wordFont = (k: number) => `${TEXT_SIZE * k}px ${FONT}`;
+
+/** Words over the picture, in picture pixels: `y` is the line the letters stand on. */
+export interface Word {
+  text: string;
+  x: number;
+  y: number;
+  align: "left" | "center";
+}
 const { rules, tuning, parts, board } = content;
 
 /** A sheet picture and its anchor, the point that sits on the game position. */
@@ -169,7 +185,7 @@ export class LanternArt {
   }[] = [];
   private floats: { x: number; y: number; text: string; age: number }[] = [];
   private game: LanternGame | null = null;
-  private readonly letters = new Map<string, HTMLCanvasElement>();
+  private words: Word[] = [];
 
   constructor(private readonly scene: Phaser.Scene) {
     if (scene.textures.exists(SCREEN_KEY)) scene.textures.remove(SCREEN_KEY);
@@ -201,8 +217,9 @@ export class LanternArt {
       });
   }
 
-  /** Draws the picture. `dt` is 0 while the game is paused. */
-  draw(game: LanternGame | null, dt: number): void {
+  /** Draws the picture and says what words go on it. `dt` is 0 while the game is paused. */
+  draw(game: LanternGame | null, dt: number): Word[] {
+    this.words = [];
     if (game !== this.game) {
       this.game = game;
       this.puffs = [];
@@ -228,6 +245,7 @@ export class LanternArt {
       this.tufts(0, PICTURE_W, GROUND, 0);
     } else this.play(game);
     this.tex.refresh();
+    return this.words;
   }
 
   private play(game: LanternGame): void {
@@ -247,7 +265,7 @@ export class LanternArt {
     }
     this.hero(game, sx(hero.x), sy(hero.y));
     for (const f of this.floats)
-      this.text(f.text, sx(f.x), sy(f.y) - f.age * 18, "center");
+      this.text(f.text, sx(f.x), sy(f.y) - f.age * 18 + 7, "center");
     for (const p of this.puffs) {
       if (p.age < 0) continue;
       const fade = 1 - p.age / (p.water ? 0.6 : 1.1);
@@ -449,16 +467,16 @@ export class LanternArt {
     // A flame and the number of lives, always in the same place.
     this.rect(5, 19, 35, 16, PAPER);
     this.put(SPRITES.life, 8, 21);
-    this.text(`x${run.lives}`, 20, 22);
+    this.text(`x${run.lives}`, 20, 30);
     if (fx.age < 1.8 && fx.delta) {
       this.rect(9, 37, 24, 14, PAPER);
-      this.text(`${fx.delta > 0 ? "+" : ""}${fx.delta}`, 21, 39, "center");
+      this.text(`${fx.delta > 0 ? "+" : ""}${fx.delta}`, 21, 47, "center");
     }
     // The flask fills with oil, and pours into the flame when it is full.
     const pour = fx.oil && fx.age < 1.2;
     this.rect(43, 19, 48, 16, PAPER);
     this.put(SPRITES.oil, 52, 27);
-    this.text(`${run.oil}/${rules.oilForLife}`, 61, 22);
+    this.text(`${run.oil}/${rules.oilForLife}`, 61, 30);
     if (pour)
       for (let i = 0; i < 6; i++) {
         const t = (fx.age * 1.8 + i / 6) % 1;
@@ -480,32 +498,26 @@ export class LanternArt {
     const lines = [`Score ${game.score}`];
     if (next) lines.push(`Next: ${next.name} ${next.score}`);
     lines.forEach((line, i) => {
-      this.ctx.font = `10px ${FONT}`;
-      const w = Math.ceil(this.ctx.measureText(line).width) + 8;
-      this.rect(5, 5 + i * 15, w, 13, PAPER);
-      this.text(line, 9, 6 + i * 15);
+      this.rect(5, 5 + i * 15, this.widthOf(line) + 8, 13, PAPER);
+      this.text(line, 9, 15 + i * 15);
     });
   }
 
   private banner(message: string, y: number): void {
     if (!message) return;
-    this.ctx.font = `10px ${FONT}`;
     const lines = [""];
     for (const word of message.split(" ")) {
       const last = lines.length - 1;
       const next = lines[last] ? `${lines[last]} ${word}` : word;
-      if (this.ctx.measureText(next).width > 260 && lines[last])
-        lines.push(word);
+      if (this.widthOf(next) > 260 && lines[last]) lines.push(word);
       else lines[last] = next;
     }
-    const w =
-      Math.ceil(Math.max(...lines.map((l) => this.ctx.measureText(l).width))) +
-      16;
+    const w = Math.max(...lines.map((l) => this.widthOf(l))) + 16;
     const x = Math.round((PICTURE_W - w) / 2);
     this.rect(x, y, w, lines.length * 11 + 8);
     this.rect(x + 1, y + 1, w - 2, lines.length * 11 + 6, PAPER);
     lines.forEach((l, i) =>
-      this.text(l, PICTURE_W / 2, y + 4 + i * 11, "center"),
+      this.text(l, PICTURE_W / 2, y + 13 + i * 11, "center"),
     );
   }
 
@@ -581,37 +593,19 @@ export class LanternArt {
     }
   }
 
-  /** Words with hard edges, as pixel letters: a canvas smooths them, so it is drawn once and cut. */
   private text(
-    words: string,
+    text: string,
     x: number,
     y: number,
-    align: CanvasTextAlign = "left",
+    align: Word["align"] = "left",
   ): void {
-    const made = this.lettering(words);
-    const left = align === "center" ? x - made.width / 2 : x;
-    this.ctx.drawImage(made, Math.round(left), Math.round(y));
+    this.words.push({ text, x, y, align });
   }
 
-  private lettering(words: string): HTMLCanvasElement {
-    const known = this.letters.get(words);
-    if (known) return known;
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
-    ctx.font = `10px ${FONT}`;
-    canvas.width = Math.max(1, Math.ceil(ctx.measureText(words).width));
-    canvas.height = 12;
-    ctx.font = `10px ${FONT}`;
-    ctx.textBaseline = "top";
-    ctx.fillStyle = INK;
-    ctx.fillText(words, 0, 0);
-    const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    for (let i = 3; i < data.data.length; i += 4)
-      data.data[i] = data.data[i]! > 110 ? 255 : 0;
-    ctx.putImageData(data, 0, 0);
-    if (this.letters.size > 200) this.letters.clear();
-    this.letters.set(words, canvas);
-    return canvas;
+  /** How wide words will be on the picture, for the card behind them. */
+  private widthOf(text: string): number {
+    this.ctx.font = wordFont(1);
+    return Math.ceil(this.ctx.measureText(text).width);
   }
 }
 

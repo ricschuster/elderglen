@@ -42,6 +42,10 @@
       #picture {
         position: relative;
       }
+      #words {
+        position: absolute;
+        pointer-events: none;
+      }
       button {
         font: inherit;
         background: #f0dfb4;
@@ -191,6 +195,7 @@
     <div id="stage">
       <canvas id="cabinet"></canvas>
       <canvas id="picture" width="384" height="216"></canvas>
+      <canvas id="words"></canvas>
     </div>
     <div id="corner">
       <button id="pause" hidden>Pause</button><button id="mute">Sound on</button

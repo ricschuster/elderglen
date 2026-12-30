@@ -89,6 +89,8 @@ options; what moths are for was not clear.
 - **Changes to the rules above:** the moth life comes at once with the third moth of a part; the end of a part only refills.
   Moving boards are log rafts over a river. Stretch 8 is 45 seconds. The game runs at Normal and the easier setting; the
   pace choice and the prototype's debug screen do not ship.
+- The picture is 384 by 216; its words are drawn over it at the screen's own resolution, like the menu's (owner,
+  2026-12-30). The standalone page is built from the same code.
 - The clock stands still when playing alone and runs on while a guest plays. The box keeps a run when left; leaving just
   before a fall therefore keeps the life.
 - **Achievements** (note 38), named to fit a box: The Twelfth Lamp Lit, and Never Went Out (secret, standard setting). Their

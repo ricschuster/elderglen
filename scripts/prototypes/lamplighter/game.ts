@@ -34,6 +34,9 @@ import {
   LanternArt,
   PICTURE_H,
   PICTURE_W,
+  TEXT_COLOUR,
+  wordFont,
+  type Word,
 } from "../../../src/scenes/lantern-art";
 
 const { rules, stretches, parts, pieces, paces } = content;
@@ -235,6 +238,7 @@ const card = byId<HTMLDivElement>("card");
 const stage = byId<HTMLDivElement>("stage");
 const canvas = byId<HTMLCanvasElement>("picture");
 const cabinet = byId<HTMLCanvasElement>("cabinet");
+const words = byId<HTMLCanvasElement>("words");
 
 type Choice = [string, () => void];
 
@@ -665,6 +669,10 @@ function layout(): void {
   const h = PICTURE_H * k;
   canvas.style.width = `${w / dpr}px`;
   canvas.style.height = `${h / dpr}px`;
+  words.width = Math.round(w);
+  words.height = Math.round(h);
+  words.style.width = canvas.style.width;
+  words.style.height = canvas.style.height;
   cabinet.width = width;
   cabinet.height = height;
   const ctx = cabinet.getContext("2d")!;
@@ -690,6 +698,19 @@ function layout(): void {
   );
 }
 
+/** The words on the picture, at the screen's own resolution, on a canvas over it. */
+function paintWords(list: Word[]): void {
+  const ctx = words.getContext("2d")!;
+  const k = words.width / PICTURE_W;
+  ctx.clearRect(0, 0, words.width, words.height);
+  ctx.font = wordFont(k);
+  ctx.fillStyle = TEXT_COLOUR;
+  for (const word of list) {
+    ctx.textAlign = word.align;
+    ctx.fillText(word.text, word.x * k, word.y * k);
+  }
+}
+
 // ---------------------------------------------------------------- Start
 
 let lastTime = 0;
@@ -699,7 +720,7 @@ function frame(now: number): void {
   readPad();
   if (page === "game" && game) tick(game, dt);
   const still = page === "paused" || page === "debug";
-  art.draw(game, still ? 0 : dt);
+  paintWords(art.draw(game, still ? 0 : dt));
   requestAnimationFrame(frame);
 }
 

@@ -1,3 +1,4 @@
+/* global process, window, console */
 // The inn's common room as the game draws it, for `review.py` to stand the lantern box in: one world pixel
 // drawn as SCALE screen pixels, without the interface.
 //   BASE_URL=http://localhost:5199/ node art-source/lantern-box/inn-shot.mjs out.png [tileX tileY]

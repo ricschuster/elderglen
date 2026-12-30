@@ -27,11 +27,14 @@ import {
   LanternArt,
   PICTURE_H,
   PICTURE_W,
+  TEXT_COLOUR,
+  TEXT_SIZE,
+  type Word,
 } from "./lantern-art";
 import { centreView, WINDOW_FILL } from "./panel";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
-import { button, INK, panel, TEXT, type UiButton } from "./ui-kit";
+import { button, FONT, INK, panel, TEXT, type UiButton } from "./ui-kit";
 
 const { rules } = content;
 
@@ -85,6 +88,10 @@ export class LanternBoxScene extends Phaser.Scene {
   private picture!: Phaser.GameObjects.Image;
   private cabinet!: Phaser.GameObjects.Graphics;
   private marker!: Phaser.GameObjects.Graphics;
+  /** The words over the picture, one text each, reused from frame to frame. */
+  private labels: Phaser.GameObjects.Text[] = [];
+  /** Screen pixels to a picture pixel. */
+  private k = 1;
   private things: { destroy(): void }[] = [];
   private buttons: { ui: UiButton; choice: Choice }[] = [];
   private focus = 0;
@@ -105,6 +112,7 @@ export class LanternBoxScene extends Phaser.Scene {
     this.game_ = null;
     this.things = [];
     this.buttons = [];
+    this.labels = [];
     this.held.clear();
     this.pressed = false;
     this.input.addPointer(2);
@@ -114,7 +122,9 @@ export class LanternBoxScene extends Phaser.Scene {
       .setDepth(-2);
     this.cabinet = this.add.graphics().setDepth(-1);
     this.art = new LanternArt(this);
-    this.picture = this.add.image(MENU_W / 2, MENU_H / 2, this.art.key);
+    this.picture = this.add
+      .image(MENU_W / 2, MENU_H / 2, this.art.key)
+      .setDepth(-0.8);
     this.marker = this.add.graphics().setDepth(10);
     this.listen();
     this.layout();
@@ -228,7 +238,7 @@ export class LanternBoxScene extends Phaser.Scene {
       }
     }
     const still = this.page === "paused";
-    this.art.draw(this.game_, still ? 0 : dt);
+    this.letter(this.art.draw(this.game_, still ? 0 : dt));
   }
 
   // ---- input
@@ -365,6 +375,7 @@ export class LanternBoxScene extends Phaser.Scene {
     const room = Math.min((width - 16) / PICTURE_W, (height - 16) / PICTURE_H);
     const k = room >= 1 ? Math.floor(room) : room;
     const scale = k / zoom;
+    this.k = k;
     this.picture.setScale(scale);
     const w = PICTURE_W * scale;
     const h = PICTURE_H * scale;
@@ -380,6 +391,35 @@ export class LanternBoxScene extends Phaser.Scene {
       h,
       Math.min(28, Math.max(4, margin)) / zoom,
     );
+  }
+
+  /**
+   * The words on the picture, at the screen's own resolution like the menu: each is set at its
+   * size in screen pixels and shrunk by the camera's zoom. Under the cards, over the picture.
+   */
+  private letter(words: Word[]): void {
+    const zoom = this.cameras.main.zoom;
+    const scale = this.k / zoom;
+    const left = MENU_W / 2 - (PICTURE_W * scale) / 2;
+    const top = MENU_H / 2 - (PICTURE_H * scale) / 2;
+    const size = `${TEXT_SIZE * this.k}px`;
+    words.forEach((word, i) => {
+      const label = (this.labels[i] ??= this.add
+        .text(0, 0, "", { fontFamily: FONT, color: TEXT_COLOUR })
+        .setDepth(-0.5));
+      if (label.style.fontSize !== size) label.setFontSize(size);
+      if (label.text !== word.text) label.setText(word.text);
+      label
+        .setVisible(true)
+        .setScale(1 / zoom)
+        .setOrigin(word.align === "center" ? 0.5 : 0, 0)
+        .setPosition(
+          left + word.x * scale,
+          top + word.y * scale - label.getTextMetrics().ascent / zoom,
+        );
+    });
+    for (const label of this.labels.slice(words.length))
+      label.setVisible(false);
   }
 
   private show(page: Page): void {

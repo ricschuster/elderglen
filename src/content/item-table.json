@@ -2596,6 +2596,12 @@
     "sellPrice": 65
   },
   {
+    "id": "lantern-box",
+    "name": "Lantern box",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "lantern-squid",
     "name": "Lantern Squid",
     "sellPrice": 170
