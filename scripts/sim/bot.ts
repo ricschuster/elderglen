@@ -428,6 +428,15 @@ const POT_ROUND_DAYS = 3;
  */
 const FRIENDS = ["hattie"];
 
+/**
+ * The four of six crops the bot grows for an "any four" crop bundle (note 155): the three it grew before
+ * and one more. Planting all six cost seed money and days the herd needed.
+ */
+const PLANNED_CROPS: Record<string, readonly string[]> = {
+  "spring-crops": ["parsnip", "potato", "cauliflower", "kale"],
+  "summer-crops": ["radish", "tomato", "melon", "corn"],
+};
+
 /** The metal a slot that takes any bar is filled with: the cheapest. */
 const PREFERRED: Record<string, string> = { "any-bar": "copper-bar" };
 
@@ -1066,7 +1075,12 @@ class Bot {
         continue;
       if (!this.listKnown(b.room)) continue;
       const bulk = b.items.some((i) => i.count > 1);
-      const goods = bulk ? this.bulkGoods(b) : b.items;
+      const planned = PLANNED_CROPS[b.id];
+      const goods = bulk
+        ? this.bulkGoods(b)
+        : planned
+          ? b.items.filter((i) => planned.includes(i.id))
+          : b.items;
       for (const i of goods)
         for (let n = this.g.hall.have(b.id, i.id); n < i.count; n++)
           out.push({
@@ -1716,7 +1730,17 @@ class Bot {
       .map((id) => dishById(id))
       .find((d) => !!d && dishKnown(this.g, d));
     if (!dish) return 1e6;
-    return dishEaseOf(dish.ingredients, (id) => this.g.inventory.count(id));
+    // A dish wanting a good the bot seldom or never presses goes behind the ones it can cook from the farm
+    // (trace 2026-12-30, note 155: cheese melt and mayo slaw crowded the omelette out of the Cook's).
+    const pressed = dish.ingredients.some(
+      (i) =>
+        (i.item === "cheese" || i.item === "mayonnaise") &&
+        this.g.inventory.count(i.item) < i.count,
+    );
+    return (
+      (pressed ? 1000 : 0) +
+      dishEaseOf(dish.ingredients, (id) => this.g.inventory.count(id))
+    );
   }
 
   /** The dishes to cook for the unmet dish slots, as dish id and how many. */
