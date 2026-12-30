@@ -838,3 +838,7 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **The mirror** at home (note 158, #1226) and the play comment fixes in handoff `2026-12-30b.md`.
 - **The ring 1 changes** (notes 155 and 156, #1224 and #1225): travel charms, effect badges, professions, names and the hall
   keepsakes.
+- **Berry bushes** (note 152) and the **tool pictures** (#1194): approved in play.
+- **The fish pond** (#950, note 93): the art, and its screen with icons in place of text, approved. Its numbers are still to tune.
+- **Shopkeepers** (note 153): every named keeper's portrait shows from the first visit, approved.
+- **The winter road and drifts** (note 147, R7): colours and shapes approved; the marks on the road were not (live list).
