@@ -25,7 +25,17 @@ const HERO_SCREEN = 84;
 const GROUND = 160;
 const INK = "rgb(23,15,11)";
 const PAPER = "#f6e3ae";
-const WATER_ALPHA = 0.45;
+const WATER_ALPHA = 0.92;
+/** The river under the strip, the water ramp's second step. */
+const WATER_DEEP = "rgb(42,72,87)";
+/** A drop: a cool night blue, deeper the further down, unlike the warm ground and hills. */
+const DROP: readonly (readonly [number, string])[] = [
+  [0, "rgba(36,54,76,0.55)"],
+  [7, "rgba(36,54,76,0.8)"],
+  [15, "rgb(27,44,61)"],
+  [26, "rgb(16,25,41)"],
+];
+const LIP = "255,236,170";
 /**
  * The size of the words, in picture pixels. They are not part of the picture: whoever shows it
  * draws them at the screen's own resolution on top, so they stay sharp (`Word`).
@@ -85,7 +95,7 @@ export const SPRITES = {
   tuft: s("tuft-0 tuft-1 tuft-2", [0, 4]),
   slab: s("crumble-0 crumble-1 crumble-2", [0, 0]),
   raft: s("board-left board-mid board-mid board-right", [0, 0]),
-  water: s("water-0 water-1 water-2", [0, -6], 200),
+  water: s("water-0 water-1 water-2", [0, -6], 420),
   flagRight: s("flag-right-0 flag-right-1 flag-right-2", [3, 48], 130),
   flagLeft: s("flag-left-0 flag-left-1 flag-left-2", [17, 48], 130),
 };
@@ -186,6 +196,7 @@ export class LanternArt {
   private floats: { x: number; y: number; text: string; age: number }[] = [];
   private game: LanternGame | null = null;
   private words: Word[] = [];
+  private pending: { x: number; top: number }[] = [];
   /** What this device calls the jump: "Tap" on touch. */
   press = "Press";
 
@@ -310,17 +321,23 @@ export class LanternArt {
         sy(this.groundAt(level, x)),
         this.frame(SPRITES.flagRight),
       );
-      const from = Math.max(0, sx(w.x0));
-      const to = Math.min(PICTURE_W, sx(w.x1));
-      for (let i = 0; i < 16; i++) {
-        const lx =
-          ((((i * 83 + c * 150 * w.dir) % PICTURE_W) + PICTURE_W) % PICTURE_W) |
-          0;
-        const ly = 44 + ((i * 47) % 90);
-        if (lx > from && lx < to - 14)
-          this.rect(lx, ly, 14, 1, "rgba(255,250,225,0.8)");
+      // While it blows on the lamplighter, it blows over the whole picture.
+      const here = hero.x >= w.x0 && hero.x < w.x1;
+      const from = here ? 0 : Math.max(0, sx(w.x0));
+      const to = here ? PICTURE_W : Math.min(PICTURE_W, sx(w.x1));
+      for (let i = 0; i < 26; i++) {
+        const drift = i * 83 + c * (110 + (i % 3) * 30) * w.dir;
+        const lx = Math.round(((drift % PICTURE_W) + PICTURE_W) % PICTURE_W);
+        const ly = 42 + ((i * 47) % 108);
+        const len = 10 + (i % 3) * 6;
+        if (lx <= from || lx >= to - len) continue;
+        // A thin tail behind a brighter, thicker head.
+        this.rect(lx, ly, len, 1, "rgba(255,250,225,0.6)");
+        const head = w.dir > 0 ? lx + len - 5 : lx;
+        this.rect(head, ly - 1, 5, 2, "rgba(255,252,236,0.95)");
       }
     }
+    this.drops(level, sx, sy);
     for (const g of level.ground) {
       const x0 = sx(g.x0);
       const x1 = sx(g.x1);
@@ -346,6 +363,12 @@ export class LanternArt {
           this.put(SPRITES.slab, x, top + drop, frame);
       });
     }
+    for (const { x, top } of this.pending) {
+      this.rect(x, top, 2, 9, `rgba(${LIP},0.95)`);
+      this.rect(x, top + 9, 2, 8, `rgba(${LIP},0.5)`);
+      this.rect(x, top + 17, 2, 8, `rgba(${LIP},0.2)`);
+    }
+    this.pending = [];
     for (const m of level.movers) {
       const x0 = sx(m.x0);
       const w = (m.x1 - m.x0) * TILE;
@@ -357,7 +380,7 @@ export class LanternArt {
         const wave = this.frame(SPRITES.water);
         for (let x = x0; x < x0 + w; x += TILE)
           this.put(SPRITES.water, x, y, wave);
-        this.rect(x0, y + 14, w, PICTURE_H);
+        this.rect(x0, y + 14, w, PICTURE_H, WATER_DEEP);
         this.ctx.globalAlpha = 1;
       });
       const left = sx(moverLeft(m, hero.x));
@@ -386,6 +409,44 @@ export class LanternArt {
       this.disc(x, y, 9, "rgba(255,255,225,0.43)");
       this.put(SPRITES.moth, x, y, this.frame(SPRITES.moth));
     }
+  }
+
+  /**
+   * Every gap in the road as a drop: dark towards the bottom, with a lit edge at each lip.
+   * Cracked ground has a drop under it too; a river has its water instead.
+   */
+  private drops(
+    level: Level,
+    sx: (x: number) => number,
+    sy: (y: number) => number,
+  ): void {
+    const solid = level.ground
+      .filter((g) => g.crumble === undefined)
+      .sort((a, b) => a.x0 - b.x0);
+    let last: { x1: number; y: number } | undefined;
+    for (const g of solid) {
+      if (!last || g.x0 > last.x1 + 0.01) {
+        const left = last ? sx(last.x1) : 0;
+        const right = sx(g.x0);
+        const top = sy(Math.min(g.y, last?.y ?? g.y));
+        const river = level.movers.some(
+          (m) => m.x0 < g.x0 && m.x1 > (last?.x1 ?? -Infinity),
+        );
+        if (right > 0 && left < PICTURE_W && !river) {
+          for (const [down, colour] of DROP) {
+            const next = DROP.find(([d]) => d > down)?.[0] ?? PICTURE_H;
+            this.rect(left, top + down, right - left, next - down, colour);
+          }
+          if (last) this.lip(left - 2, sy(last.y));
+          this.lip(right, sy(g.y));
+        }
+      }
+      if (!last || g.x1 >= last.x1) last = g;
+    }
+  }
+
+  private lip(x: number, top: number): void {
+    this.pending.push({ x, top });
   }
 
   private lamp(x: number, foot: number, lit: boolean, since: number): void {

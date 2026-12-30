@@ -23,6 +23,8 @@ KEY = {
     # iron and dwarf stone
     "I": ("silver", 1), "J": ("silver", 2), "K": ("silver", 3), "L": ("silver", 4),
     "m": ("stone", 1), "n": ("stone", 2), "b": ("stone", 3),
+    # the river
+    "V": ("water", 2), "W": ("water", 3), "X": ("water", 5), "Y": ("water", 6),
     # red knob
     "1": ("fruit", 1), "2": ("fruit", 2), "3": ("fruit", 3), "4": ("fruit", 4),
     # the flame's light, warm to white

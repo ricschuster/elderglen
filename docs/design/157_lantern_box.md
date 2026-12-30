@@ -101,6 +101,9 @@ options; what moths are for was not clear.
   teaches the held jump; loose stones have a light rim and cracked ground light cracks (hit boxes unchanged); the
   counters are small lamps and filled moths; the body text is larger on touch; the box's screen glows in the room by
   day too.
+- **After a second fresh player** (2026-12-30): a gap is a drop, dark below with lit lips; the river is cool water;
+  wind streaks fill the screen while it blows; the win card shows the box as the prize under its lamps, with moths;
+  How to play tells the endless road's one life and points; a card too large for the frame is drawn smaller.
 
 ## Done means (goal set by the owner, 2026-12-30)
 

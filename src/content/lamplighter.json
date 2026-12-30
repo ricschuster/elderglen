@@ -76,7 +76,7 @@
   ],
   "stretches": [
     {
-      "hint": "{press} to jump. Hold to jump further.",
+      "hint": "Jump the gaps. {press}, or hold to go further.",
       "road": [
         "r16 g2 r12",
         "o1 r6 g2 o2@-1 r12",

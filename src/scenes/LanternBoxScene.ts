@@ -26,6 +26,7 @@ import { takeEsc } from "./escape";
 import {
   drawCabinetFrame,
   LanternArt,
+  cabinetKey,
   PICTURE_H,
   PICTURE_W,
   TEXT_COLOUR,
@@ -77,6 +78,7 @@ const HOW_TO = [
   `Oil: every ${rules.oilForLife} drops is one more life.`,
   `Moths: ${rules.partMoths} fly in every ${rules.partSize} lamps. Catch all ${rules.partMoths} for one more life.`,
   `Lives: lamps 3, 6 and 9 fill them up. Lose them all and you start again.`,
+  `Endless road: one life. A point a pace, ${rules.oilPoints} for oil, ${rules.mothPoints} for a moth.`,
   "Prize: light all twelve and win a lantern box for your own house.",
   "Easier setting: slower, less wind and more lives. Same prize.",
 ];
@@ -108,6 +110,10 @@ export class LanternBoxScene extends Phaser.Scene {
   private timeTag!: Phaser.GameObjects.Text;
   private timeLine: Phaser.GameObjects.Text | undefined;
   private things: { destroy(): void }[] = [];
+  private cardSize: { w: number; h: number } | undefined;
+  private zoom = 0;
+  /** What moves on the card that is up, given the milliseconds it has been up. */
+  private flourish: ((ms: number) => void) | undefined;
   private buttons: { ui: UiButton; choice: Choice }[] = [];
   private focus = 0;
   private readonly held = new Set<string>();
@@ -279,8 +285,11 @@ export class LanternBoxScene extends Phaser.Scene {
   }
 
   override update(_time: number, delta: number): void {
+    // Every menu scene is centred again after `create` and on a resize, which undoes the card's fit.
+    if (this.cameras.main.zoom !== this.zoom) this.layout();
     this.readPad();
     this.showTime();
+    this.flourish?.(this.time.now - this.since);
     const playing = this.page === "game" && this.game_;
     const dt = Math.min(delta, 50) / 1000;
     if (playing) {
@@ -434,11 +443,24 @@ export class LanternBoxScene extends Phaser.Scene {
   private layout(): void {
     centreView(this);
     const { width, height } = this.scale.gameSize;
-    const zoom = this.cameras.main.zoom;
+    let zoom = this.cameras.main.zoom;
     const room = Math.min((width - 16) / PICTURE_W, (height - 16) / PICTURE_H);
     const k = room >= 1 ? Math.floor(room) : room;
-    const scale = k / zoom;
     this.k = k;
+    // A card larger than the box's frame (a small tablet) is seen from further off. The picture
+    // is sized from the zoom, so it stays as it is on the screen.
+    const card = this.cardSize;
+    const fit = card
+      ? Math.min(
+          1,
+          (PICTURE_W * k - 8) / (card.w * zoom),
+          (PICTURE_H * k - 8) / (card.h * zoom),
+        )
+      : 1;
+    zoom *= fit;
+    this.cameras.main.setZoom(zoom);
+    this.zoom = zoom;
+    const scale = k / zoom;
     this.picture.setScale(scale);
     const w = PICTURE_W * scale;
     const h = PICTURE_H * scale;
@@ -493,15 +515,21 @@ export class LanternBoxScene extends Phaser.Scene {
     this.things = [];
     this.buttons = [];
     this.timeLine = undefined;
+    this.cardSize = undefined;
+    this.flourish = undefined;
     if (!same) this.focus = 0;
     this.marker.clear();
-    if (page === "game") return this.gameButtons();
+    if (page === "game") {
+      this.layout();
+      return this.gameButtons();
+    }
     if (page === "menu") this.menuPage();
     else if (page === "howto") this.howToPage();
     else if (page === "board") this.boardPage();
     else if (page === "paused") this.pausedCard();
     else if (page === "over") this.overCard();
     else this.wonCard();
+    this.layout();
   }
 
   /** The pause button, in the picture's corner; the rest of the screen jumps. */
@@ -523,6 +551,7 @@ export class LanternBoxScene extends Phaser.Scene {
   private card(w: number, h: number, title: string): number {
     const x = (MENU_W - w) / 2;
     const y = (MENU_H - h) / 2;
+    this.cardSize = { w, h };
     this.things.push(panel(this, x, y, w, h));
     this.words(title, y + 36, true);
     return y;
@@ -709,22 +738,65 @@ export class LanternBoxScene extends Phaser.Scene {
   }
 
   private wonCard(): void {
-    const top = this.card(600, 330, "All twelve lamps are lit");
+    const top = this.card(600, 500, "All twelve lamps are lit");
     this.words(
       this.newWin
         ? "Korvi will hear of this. Look in your mailbox tomorrow."
         : "The whole road is bright again.",
-      top + 90,
+      top + 82,
     );
+    this.flourishWin(top + 168);
     this.choices(
       [
         { label: "Back to the box", act: () => this.toMenu() },
         { label: "The endless road", act: () => this.startEndless() },
       ],
-      top + 180,
+      top + 366,
       300,
       60,
     );
+  }
+
+  /** The prize under its twelve lamps: they light one by one and glow, and moths rise past the box. */
+  private flourishWin(y: number): void {
+    const lamps = this.add.graphics();
+    const box = this.add
+      .image(MENU_W / 2, y + 16, cabinetKey(0))
+      .setOrigin(0.5, 0)
+      .setScale(3.5);
+    const moths = [-150, -100, 105, 155, -70, 70].map((x, i) => {
+      const image = this.add.image(MENU_W / 2 + x, y, "lb-moth-0").setScale(3);
+      return { image, x: MENU_W / 2 + x, phase: i / 6 };
+    });
+    this.things.push(lamps, box, ...moths.map((m) => m.image));
+    this.flourish = (ms) => {
+      box.setTexture(cabinetKey(Math.floor(ms / 180) % 6));
+      lamps.clear();
+      for (let i = 0; i < LAMPS; i++) {
+        const x = MENU_W / 2 - 198 + i * 36;
+        const lit = ms > i * 110;
+        if (lit)
+          lamps
+            .fillStyle(0xff9a14, 0.3 + 0.2 * Math.sin(ms / 260 - i / 2))
+            .fillCircle(x, y - 8, 17);
+        lamps.fillStyle(0x170f0b);
+        lamps.fillRect(x - 3, y - 26, 6, 4).fillRect(x - 9, y - 22, 18, 24);
+        lamps.fillRect(x - 3, y + 2, 6, 8);
+        lamps.fillStyle(lit ? 0xffd23c : 0x5a3a30);
+        lamps.fillRect(x - 5, y - 18, 10, 16);
+      }
+      for (const m of moths) {
+        const up = (ms / 2600 + m.phase) % 1;
+        m.image
+          .setTexture(`lb-moth-${[0, 1, 2, 1][Math.floor(ms / 90) % 4]}`)
+          .setPosition(
+            m.x + Math.sin(ms / 300 + m.phase * 9) * 8,
+            y + 165 - up * 130,
+          )
+          .setAlpha(Math.min(1, up * 6, (1 - up) * 4));
+      }
+    };
+    this.flourish(0);
   }
 
   /** Dev builds: what is on the screen, and a short cut to the lamp, for the playtest. */

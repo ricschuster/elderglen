@@ -229,20 +229,20 @@ def small():
         "..#......#..", ".#gggggggg#.", ".#gFyyyyyy#.", ".#gyyyyyyy#.", ".#yyyyyyya#.",
         "..########..",
     ]))
-    stones = (  # solid boulders about 10 high, one dim facet each so no edge breaks up
-        ["....####....", "..########..", ".###ZZ#####.", ".##Z########", "############",
+    stones = (  # boulders about 10 high with a broken top, one dim facet each
+        ["...#....#...", "..###..###..", ".###ZZ#####.", ".##Z########", "############",
          "############", "############", "############", "############", "############"],
-        ["...####.....", "..#######...", ".##ZZ#####..", ".#Z########.", ".##########.",
+        ["..#.....#...", "..##...###..", ".##ZZ##.##..", ".#Z########.", ".##########.",
          "###########.", "############", "############", "############", "############"],
-        ["......####..", ".....######.", "..#####ZZ##.", ".###########", "##ZZ########",
+        ["......#...#.", "..#..###.##.", ".###.##ZZ##.", ".###########", "##ZZ########",
          "#Z##########", "############", "############", "############", "############"],
     )
     for i, s in enumerate(stones):
         write(f"stone-{i}", grid(12, 10, rim(s)))
     # cracked road: a broken light rim, light crack lines and blunt crumbs under it, no points
     slabs = (
-        ["AAAAAAA.AAAAAA", "######A#######", "#####A########", "#####AA#######",
-         "#######A######", "######A####AA#", "###..#A###..##", "##....####....",
+        ["AAAAAAA.AAAAAA", "######AA######", "#####AA#######", "#####AAA######",
+         "#######AA#####", "######AA###AAA", "###..#AA##..##", "##....####....",
          "..............", "...##.....##..", "...##........."],
         ["AAA#AAA.AAAAAA", "###A##.A##A###", "##A##.A###.A##", "##A##.AA###A##",
          "###A###.A##A##", "##.A##.A###.A#", "##..#..A##..##", "#.....###.....",
@@ -267,10 +267,10 @@ def small():
 
 
 def water():
-    """The river the raft floats on: ink and light, drawn see through over the backdrop. The
-    ripples move 14 pixels in three frames, so the strip tiles and loops."""
-    rows = ["..###.........", "#######...####", "##############", "####FF########",
-            "##############", "##############", "##############", "##########FF##"]
+    """The river the raft floats on: cool water with short light ripples. The ripples move
+    14 pixels in three frames, so the strip tiles and loops."""
+    rows = ["..YYY.........", "XXXXXXX...XXXX", "WWWWWWWWWWWWWW", "WWWWXXWWWWWWWW",
+            "WWWWWWWWWWWWWW", "WWWWWWWWWXXXWW", "WWWWWWWWWWWWWW", "VVVVVVVVVVVVVV"]
     a = grid(14, 8, rows)
     for i, shift in enumerate((0, 5, 9)):
         write(f"water-{i}", np.roll(a, shift, axis=1))
