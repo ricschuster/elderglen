@@ -1,0 +1,51 @@
+{
+  "carved-owl": {
+    "frames": 3,
+    "order": [0, 1, 2, 1, 0, 1, 2, 1],
+    "durs": [3200, 60, 130, 60, 260, 60, 110, 60],
+    "cellWidth": 16,
+    "particles": null
+  },
+  "scarecrow": {
+    "frames": 3,
+    "order": [0, 1, 2, 1, 2, 1],
+    "durs": [2600, 130, 200, 130, 200, 160],
+    "cellWidth": 32,
+    "particles": null
+  },
+  "weathercock": {
+    "frames": 6,
+    "order": [0, 1, 0, 1, 2, 1],
+    "durs": [1600, 220, 900, 220, 340, 220],
+    "cellWidth": 16,
+    "particles": null
+  },
+  "weathercock-storm": {
+    "frames": 6,
+    "order": [0, 1, 2, 3, 4, 3, 5, 1],
+    "durs": [90, 70, 70, 70, 90, 70, 70, 70],
+    "cellWidth": 16,
+    "particles": null
+  },
+  "barrel-fountain": {
+    "frames": 4,
+    "order": [0, 1, 2, 3],
+    "durs": [140, 140, 140, 140],
+    "cellWidth": 32,
+    "particles": null
+  },
+  "bunting": {
+    "frames": 4,
+    "order": [0, 1, 2, 3],
+    "durs": [220, 180, 220, 260],
+    "cellWidth": 48,
+    "particles": null
+  },
+  "bird-table": {
+    "frames": 5,
+    "order": [0, 1, 2, 3, 2, 3, 4, 2, 1],
+    "durs": [2400, 180, 800, 350, 600, 350, 1500, 700, 180],
+    "cellWidth": 24,
+    "particles": null
+  }
+}
