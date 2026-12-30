@@ -31,7 +31,7 @@ const CELL = 8;
 /** A mark walking right and one walking down and right; the other six are turns of these. */
 const MARKS = {
   boot: [
-    ["X.XXX", "X.XXX"],
+    ["X.XXX", "X.XXX", "..XX."],
     ["XX...", "X....", "..XX.", "..XXX", "...XX"],
   ],
   paws: [
@@ -54,7 +54,8 @@ const SHAPES = Object.keys(MARKS) as (keyof typeof MARKS)[];
 /** One step darker than what it lies on: open snow, or the trodden track. */
 const TONES: Readonly<Record<PrintGround, readonly number[]>> = {
   snow: TRACK_RIM[1]!,
-  track: TRACK_RIM[0]!,
+  // The track is itself trodden and mottled: its mark is a step under the track's own rim.
+  track: [132, 153, 177],
 };
 const GROUNDS = Object.keys(TONES) as PrintGround[];
 
