@@ -1,6 +1,7 @@
 // Farm intents of the RoomWorld (note 53, issue 976): till, plant, water, harvest, axe, pickaxe, buy, sell. Each runs the
 // same core function single player uses, as the sending player: their inventory, can, skills,
 // tool tiers, wallet and energy. Free of Phaser and the DOM.
+import { keepLanternBox } from "./lanternbox";
 import * as actions from "./actions";
 import { useTravel } from "./travel";
 import { resolveAction, resolveUse } from "./interact";
@@ -114,6 +115,12 @@ function applyOn(
   v?: MapView,
 ): string | undefined | null {
   switch (intent.kind) {
+    // A guest's own lantern box: what their game left, kept in their record (note 157).
+    case "lantern-box":
+      return asPlayer(g, by, () => {
+        keepLanternBox(g, intent.box);
+        return undefined;
+      });
     case "till":
     case "water": {
       const { x, y } = intent;

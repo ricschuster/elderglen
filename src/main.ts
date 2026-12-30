@@ -66,6 +66,7 @@ import { CartScene } from "./scenes/CartScene";
 import { TailorScene } from "./scenes/TailorScene";
 import { LoreScene } from "./scenes/LoreScene";
 import { FishingScene } from "./scenes/FishingScene";
+import { LanternBoxScene } from "./scenes/LanternBoxScene";
 import { FurnaceScene } from "./scenes/FurnaceScene";
 import { ChestScene } from "./scenes/ChestScene";
 import { GalleryScene } from "./scenes/GalleryScene";
@@ -154,6 +155,7 @@ loadUiFont()
         TailorScene,
         LoreScene,
         FishingScene,
+        LanternBoxScene,
         HallScene,
         FestivalScene,
         FairScene,

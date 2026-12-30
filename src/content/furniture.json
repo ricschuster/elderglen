@@ -1333,5 +1333,16 @@
     "keepsake": true,
     "kind": "keepsake",
     "size": [3, 1]
+  },
+  {
+    "id": "lantern-box",
+    "name": "Lantern box",
+    "description": "Korvi built it. Play The Lamplighter on it.",
+    "price": 0,
+    "color": "#6a4228",
+    "keepsake": true,
+    "kind": "keepsake",
+    "size": [2, 1],
+    "light": 2
   }
 ]

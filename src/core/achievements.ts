@@ -36,7 +36,11 @@ export type AchievementKind =
   /** Every gallery item donated (note 104). */
   | "donateAll"
   /** A ring's shown percent (rounded down) reaches the threshold (note 39). */
-  | "summit";
+  | "summit"
+  /** Any player has lit all twelve lamps at the lantern box (note 157). */
+  | "lantern"
+  /** Any player has lit them on the standard setting without losing a life. */
+  | "lanternClean";
 
 export interface AchievementDef {
   id: string;
@@ -46,10 +50,18 @@ export interface AchievementDef {
   threshold: number;
   /** Hidden on the list until earned. */
   secret: boolean;
-  hat: { id: string; name: string; color: string; price: number };
+  /** The hat it puts on sale. The lantern box's two have none: the box itself is the reward (note 157). */
+  hat?: { id: string; name: string; color: string; price: number };
 }
 
 export const ACHIEVEMENTS = achievementData as AchievementDef[];
+
+export type HatAchievement = AchievementDef & {
+  hat: NonNullable<AchievementDef["hat"]>;
+};
+
+export const hasHat = (a: AchievementDef): a is HatAchievement =>
+  a.hat !== undefined;
 
 export interface AchievementsSave {
   earned: string[];
@@ -175,6 +187,10 @@ export function met(g: GameState, a: AchievementDef): boolean {
         (ringProgress(g).find((r) => r.id === "ring1")?.percent ?? 0) >=
         a.threshold
       );
+    case "lantern":
+      return g.players.each().some((p) => p.lanternBox.won);
+    case "lanternClean":
+      return g.players.each().some((p) => p.lanternBox.clean);
     case "fishAll":
       // Waits for the whole roster of note 21: a part roster never counts.
       return (
@@ -196,8 +212,8 @@ export function checkAchievements(g: GameState): AchievementDef[] {
 }
 
 /** Hats on sale at the hatter: those of earned achievements the player does not own. */
-export function hatsOnSale(g: GameState): AchievementDef[] {
-  return ACHIEVEMENTS.filter(
+export function hatsOnSale(g: GameState): HatAchievement[] {
+  return ACHIEVEMENTS.filter(hasHat).filter(
     (a) => g.achievements.has(a.id) && !g.wardrobe.has(a.hat.id),
   );
 }

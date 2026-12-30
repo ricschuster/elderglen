@@ -443,17 +443,31 @@ export function flameOut(run: Run): boolean {
   return run.lives <= 0;
 }
 
-/** Reads a saved run, or null when the text is missing or not a run. */
+/** Reads a saved run, or null when it is not a run that can be gone on with. */
+export function readRun(raw: unknown, stretches: number): Run | null {
+  if (typeof raw !== "object" || raw === null) return null;
+  const r = raw as Partial<Run>;
+  const whole = (n: unknown) => Number.isInteger(n) && (n as number) >= 0;
+  if (!whole(r.lamps) || !whole(r.lives) || !whole(r.oil)) return null;
+  if (r.lamps! >= stretches || r.lives! < 1 || !Array.isArray(r.taken))
+    return null;
+  const texts = (v: unknown): string[] =>
+    Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+  return {
+    easy: r.easy === true,
+    lamps: r.lamps!,
+    lives: r.lives!,
+    oil: r.oil!,
+    taken: texts(r.taken),
+    moths: texts(r.moths),
+    lost: Array.isArray(r.lost) ? r.lost.filter(whole) : [],
+  };
+}
+
+/** `readRun` from saved text. */
 export function parseRun(text: string | null, stretches: number): Run | null {
   try {
-    const r = JSON.parse(text ?? "") as Partial<Run>;
-    const whole = (n: unknown) => Number.isInteger(n) && (n as number) >= 0;
-    if (!whole(r.lamps) || !whole(r.lives) || !whole(r.oil)) return null;
-    if (r.lamps! >= stretches || r.lives! < 1 || !Array.isArray(r.taken))
-      return null;
-    const moths = Array.isArray(r.moths) ? r.moths : [];
-    const lost = Array.isArray(r.lost) ? r.lost : [];
-    return { ...(r as Run), moths, lost, easy: r.easy === true };
+    return readRun(JSON.parse(text ?? ""), stretches);
   } catch {
     return null;
   }

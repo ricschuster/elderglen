@@ -1,3 +1,5 @@
+import { LANTERN_BOX } from "../core/lanternbox";
+import { CABINET_LOOP, cabinetKey } from "./lantern-art";
 import { INK, TEXT } from "./ui-kit";
 import {
   keepsakeById,
@@ -855,6 +857,8 @@ export function drawGround(farm: FarmScene): void {
       farm.sprites.push(image);
       if (keepsake) standKeepsake(farm, image, keepsake, p);
       else if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
+      if (p.id === LANTERN_BOX)
+        playLoop(farm, image, p.id, CABINET_LOOP, p, cabinetKey);
       if (p.lit && def.light && !frame.lit) drawHearthFlame(farm, p, w, d);
       drawTableItem(farm, p, w, d);
       continue;
@@ -887,6 +891,13 @@ export function drawGround(farm: FarmScene): void {
       put(s.x, s.y, LADDER_KEY).setTint(
         farm.state.mines.dangerous ? 0xff5a4a : 0x9aa0a8,
       );
+  // The lantern box in the inn's common room (note 157): two tiles, drawn once from the left one.
+  const box = farm.map.services.find((s) => s.kind === LANTERN_BOX);
+  if (box && farm.textures.exists(cabinetKey(0))) {
+    const image = put(box.x, box.y, cabinetKey(0)).setX((box.x + 1) * ts);
+    standing(farm, image, 30);
+    playLoop(farm, image, LANTERN_BOX, CABINET_LOOP, box, cabinetKey);
+  }
   for (const s of farm.map.services)
     if (s.kind === "camp-chest")
       standing(

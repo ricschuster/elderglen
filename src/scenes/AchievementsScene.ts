@@ -74,7 +74,7 @@ export class AchievementsScene extends Phaser.Scene {
       if (a.secret && !earned) continue;
       rows.push({
         label: earned ? a.name : `${a.name} (not yet)`,
-        detail: earned ? a.goal : `${a.goal}  Hat: ${a.hat.name}`,
+        detail: earned || !a.hat ? a.goal : `${a.goal}  Hat: ${a.hat.name}`,
         dim: !earned,
         buttons: [],
       });

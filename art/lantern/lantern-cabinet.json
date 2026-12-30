@@ -1,0 +1,19 @@
+{
+  "cell": [32, 48],
+  "names": [
+    "lantern-box-0",
+    "lantern-box-1",
+    "lantern-box-2",
+    "lantern-box-3",
+    "lantern-box-4",
+    "lantern-box-5"
+  ],
+  "anchors": {
+    "lantern-box-0": [16, 47],
+    "lantern-box-1": [16, 47],
+    "lantern-box-2": [16, 47],
+    "lantern-box-3": [16, 47],
+    "lantern-box-4": [16, 47],
+    "lantern-box-5": [16, 47]
+  }
+}

@@ -1,0 +1,619 @@
+/**
+ * The lantern box (note 157): the menu, The Lamplighter and its cards, over the paused
+ * farm, as the fishing screen is. The rules are in `core/lanterngame.ts`, what the box
+ * remembers in `core/lanternbox.ts`, the pictures in `lantern-art.ts`.
+ */
+import Phaser from "phaser";
+import content from "../content/lamplighter.json";
+import { audio } from "../audio/engine";
+import { DEBUG_TOOLS } from "../core/debugtools";
+import { newRun, type Run } from "../core/lamplighter";
+import {
+  LAMPS,
+  LANTERN_BOX,
+  LANTERN_FIRST_LINE,
+  keepLanternBox,
+  lanternBoard,
+  loadLanternBox,
+  type LanternBox,
+} from "../core/lanternbox";
+import { LanternGame, type LanternEvent } from "../core/lanterngame";
+import type { GameState } from "../core/save";
+import { MENU_H, MENU_W } from "../core/view";
+import { currentSession, GuestSession } from "../net/session";
+import { takeEsc } from "./escape";
+import {
+  drawCabinetFrame,
+  LanternArt,
+  PICTURE_H,
+  PICTURE_W,
+} from "./lantern-art";
+import { centreView, WINDOW_FILL } from "./panel";
+import { STATE_KEY } from "./state";
+import { loadDeviceSettings } from "./storage";
+import { button, INK, panel, TEXT, type UiButton } from "./ui-kit";
+
+const { rules } = content;
+
+type Page = "menu" | "howto" | "board" | "game" | "paused" | "over" | "won";
+
+const SOUNDS: Partial<Record<LanternEvent, string>> = {
+  jump: "ui.move",
+  oil: "item.pickup",
+  moth: "ui.notify",
+  life: "heart.up",
+  splash: "fish.splash",
+  out: "fish.lost",
+  lamp: "bundle.item",
+  over: "ui.error",
+  won: "bundle.complete",
+};
+
+/** A card that comes up during play takes no press for this long, so a late jump chooses nothing. */
+const CARD_GUARD = 600;
+
+const HOW_TO = [
+  "Jump: tap, click or press. Hold to jump further.",
+  "Lamps: light all twelve. A lost life goes back to the last lamp.",
+  `Oil: every ${rules.oilForLife} drops is one more life.`,
+  `Moths: catch all ${rules.partMoths} of a part for one more life.`,
+  `Lives: lamps 3, 6 and 9 fill them up. Lose them all and you start again.`,
+  "Easier setting: slower, less wind and more lives. Same prize.",
+];
+
+interface Choice {
+  label: string;
+  act: () => void;
+}
+
+export class LanternBoxScene extends Phaser.Scene {
+  private state!: GameState;
+  private box!: LanternBox;
+  private art!: LanternArt;
+  private game_: LanternGame | null = null;
+  private page: Page = "menu";
+  /** The last change to the page, so a card is not answered by the press that was a jump. */
+  private since = 0;
+  private firstVisit = false;
+  private newWin = false;
+  private newBest = false;
+  private picture!: Phaser.GameObjects.Image;
+  private cabinet!: Phaser.GameObjects.Graphics;
+  private marker!: Phaser.GameObjects.Graphics;
+  private things: { destroy(): void }[] = [];
+  private buttons: { ui: UiButton; choice: Choice }[] = [];
+  private focus = 0;
+  private readonly held = new Set<string>();
+  private pressed = false;
+  private padWas = new Set<number>();
+
+  constructor() {
+    super(LANTERN_BOX);
+  }
+
+  create(): void {
+    this.state = this.registry.get(STATE_KEY) as GameState;
+    this.box = loadLanternBox(this.state.lanternBox);
+    this.firstVisit = !this.box.seen;
+    this.box.seen = true;
+    this.keep();
+    this.game_ = null;
+    this.things = [];
+    this.buttons = [];
+    this.held.clear();
+    this.pressed = false;
+    this.input.addPointer(2);
+    // Over everything the farm shows, and it takes no press meant for the game.
+    this.add
+      .rectangle(MENU_W / 2, MENU_H / 2, WINDOW_FILL, WINDOW_FILL, 0x170f0b)
+      .setDepth(-2);
+    this.cabinet = this.add.graphics().setDepth(-1);
+    this.art = new LanternArt(this);
+    this.picture = this.add.image(MENU_W / 2, MENU_H / 2, this.art.key);
+    this.marker = this.add.graphics().setDepth(10);
+    this.listen();
+    this.layout();
+    this.show("menu");
+    if (DEBUG_TOOLS) this.hooks();
+  }
+
+  // ---- what is kept
+
+  /** Put the box into the player's record; a guest's goes to the host, who keeps it. */
+  private keep(): void {
+    keepLanternBox(this.state, this.box);
+    const net = currentSession();
+    if (net instanceof GuestSession)
+      net.sendIntent({ kind: "lantern-box", box: this.state.lanternBox });
+  }
+
+  private get slot(): "standard" | "easier" {
+    return this.box.easy ? "easier" : "standard";
+  }
+
+  /** Keep the run being played (or the endless score) as it stands. */
+  private keepGame(): void {
+    const game = this.game_;
+    if (!game) return;
+    const run = game.run;
+    if (!run) {
+      if (game.score > this.box.best) {
+        this.box.best = game.score;
+        this.newBest = true;
+      }
+      return this.keep();
+    }
+    const slot = run.easy ? "easier" : "standard";
+    if (run.lamps >= LAMPS) {
+      // The win counts at the twelfth lamp, also if the box is left at once.
+      this.newWin ||= !this.box.won;
+      this.box.won = true;
+      this.box.clean ||= !run.easy && run.lost.length === 0;
+      this.box[slot] = null;
+    } else this.box[slot] = run.lives > 0 ? copy(run) : null;
+    this.keep();
+  }
+
+  // ---- playing
+
+  private startLamps(fresh = false): void {
+    const kept = fresh ? null : this.box[this.slot];
+    const run = kept ? copy(kept) : newRun(rules, this.box.easy);
+    this.newWin = false;
+    this.game_ = LanternGame.lamps(run);
+    this.keepGame();
+    this.show("game");
+  }
+
+  private startEndless(): void {
+    this.newBest = false;
+    this.game_ = LanternGame.endlessRoad(Math.floor(Math.random() * 1e9));
+    this.show("game");
+  }
+
+  private pause(): void {
+    if (this.page !== "game") return;
+    this.held.clear();
+    this.pressed = false;
+    this.show("paused");
+  }
+
+  private toMenu(): void {
+    this.keepGame();
+    this.game_ = null;
+    this.show("menu");
+  }
+
+  private leave(): void {
+    this.keepGame();
+    this.game_ = null;
+    this.scene.stop();
+    this.scene.resume("farm");
+  }
+
+  /** Esc and the tablet's back button: pause, go back a page, then leave. */
+  private back(): void {
+    takeEsc(this);
+    if (this.page === "game") this.pause();
+    else if (this.page === "paused") this.show("game");
+    else if (this.page === "menu") this.leave();
+    else this.toMenu();
+  }
+
+  override update(_time: number, delta: number): void {
+    this.readPad();
+    const playing = this.page === "game" && this.game_;
+    const dt = Math.min(delta, 50) / 1000;
+    if (playing) {
+      const events = playing.tick(
+        dt,
+        this.held.size > 0 || this.pressed,
+        this.pressed,
+      );
+      this.pressed = false;
+      for (const e of events) {
+        const sound = SOUNDS[e];
+        if (sound) audio.sfx(sound);
+        this.art.happened(e, playing);
+        if (e === "save" || e === "over") this.keepGame();
+        if (e === "over") this.show("over");
+        if (e === "won") this.show("won");
+      }
+    }
+    const still = this.page === "paused";
+    this.art.draw(this.game_, still ? 0 : dt);
+  }
+
+  // ---- input
+
+  private listen(): void {
+    this.input.on(
+      "pointerdown",
+      (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
+        if (this.page !== "game" || over.length > 0) return;
+        this.held.add(`pointer${p.id}`);
+        this.pressed = true;
+      },
+    );
+    const up = (p: Phaser.Input.Pointer) => this.held.delete(`pointer${p.id}`);
+    this.input.on("pointerup", up);
+    this.input.on("pointerupoutside", up);
+    const keys = loadDeviceSettings().bindings;
+    const jump = new Set([
+      "Space",
+      "ArrowUp",
+      "KeyW",
+      keys.moveUp,
+      keys.use,
+      keys.action,
+    ]);
+    const choose = new Set(["Enter", "Space", keys.use, keys.action]);
+    const prev = new Set(["ArrowUp", "ArrowLeft", keys.moveUp, keys.moveLeft]);
+    const next = new Set([
+      "ArrowDown",
+      "ArrowRight",
+      keys.moveDown,
+      keys.moveRight,
+    ]);
+    const kb = this.input.keyboard;
+    const down = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      if (e.code === "Escape") return this.back();
+      if (this.page === "game") {
+        if (e.code === "KeyP") return this.pause();
+        if (!jump.has(e.code)) return;
+        e.preventDefault();
+        this.held.add(e.code);
+        this.pressed = true;
+      } else if (prev.has(e.code)) this.moveFocus(-1);
+      else if (next.has(e.code)) this.moveFocus(1);
+      else if (choose.has(e.code)) this.choose(this.focus);
+    };
+    const release = (e: KeyboardEvent) => this.held.delete(e.code);
+    kb?.on("keydown", down);
+    kb?.on("keyup", release);
+    const lost = () => {
+      this.held.clear();
+      this.pause();
+    };
+    this.game.events.on(Phaser.Core.Events.BLUR, lost);
+    this.game.events.on(Phaser.Core.Events.HIDDEN, lost);
+    const resized = () => {
+      centreView(this);
+      this.layout();
+      this.show(this.page);
+    };
+    this.scale.on(Phaser.Scale.Events.RESIZE, resized);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      // Closed from outside (the night, the host gone): keep what there is.
+      this.keepGame();
+      this.game_ = null;
+      kb?.off("keydown", down);
+      kb?.off("keyup", release);
+      this.input.off("pointerdown");
+      this.input.off("pointerup", up);
+      this.input.off("pointerupoutside", up);
+      this.game.events.off(Phaser.Core.Events.BLUR, lost);
+      this.game.events.off(Phaser.Core.Events.HIDDEN, lost);
+      this.scale.off(Phaser.Scale.Events.RESIZE, resized);
+    });
+  }
+
+  /** One button does it all on a gamepad too; Start pauses. */
+  private readPad(): void {
+    const down = new Set<number>();
+    for (const pad of navigator.getGamepads?.() ?? [])
+      pad?.buttons.forEach((b, i) => b.pressed && down.add(i));
+    const newly = (i: number) => down.has(i) && !this.padWas.has(i);
+    if (this.page === "game") {
+      if ([0, 1, 2, 3, 12].some(newly)) this.pressed = true;
+      if ([0, 1, 2, 3, 12].some((i) => down.has(i))) this.held.add("pad");
+      else this.held.delete("pad");
+    } else {
+      if (newly(12)) this.moveFocus(-1);
+      if (newly(13)) this.moveFocus(1);
+      if (newly(0)) this.choose(this.focus);
+    }
+    if (newly(9)) this.back();
+    this.padWas = down;
+  }
+
+  private moveFocus(step: number): void {
+    const n = this.buttons.length;
+    if (n === 0) return;
+    this.focus = (this.focus + step + n) % n;
+    audio.sfx("ui.move");
+    this.drawMarker(true);
+  }
+
+  private choose(i: number): void {
+    const b = this.buttons[i];
+    if (!b) return;
+    if (
+      (this.page === "over" || this.page === "won") &&
+      this.time.now - this.since < CARD_GUARD
+    )
+      return;
+    audio.sfx("ui.click");
+    b.choice.act();
+  }
+
+  private drawMarker(keys: boolean): void {
+    this.marker.clear();
+    const b = this.buttons[this.focus];
+    if (!b || !keys) return;
+    const { x, y, width, height } = b.ui.hit;
+    this.marker
+      .lineStyle(4, 0x946221)
+      .strokeRect(x - 4, y - 4, width + 8, height + 8);
+  }
+
+  // ---- the screen
+
+  /** The picture at a whole number of screen pixels, in its cabinet. */
+  private layout(): void {
+    centreView(this);
+    const { width, height } = this.scale.gameSize;
+    const zoom = this.cameras.main.zoom;
+    const room = Math.min((width - 16) / PICTURE_W, (height - 16) / PICTURE_H);
+    const k = room >= 1 ? Math.floor(room) : room;
+    const scale = k / zoom;
+    this.picture.setScale(scale);
+    const w = PICTURE_W * scale;
+    const h = PICTURE_H * scale;
+    const margin = Math.min(
+      (width - PICTURE_W * k) / 2,
+      (height - PICTURE_H * k) / 2,
+    );
+    drawCabinetFrame(
+      this.cabinet,
+      MENU_W / 2 - w / 2,
+      MENU_H / 2 - h / 2,
+      w,
+      h,
+      Math.min(28, Math.max(4, margin)) / zoom,
+    );
+  }
+
+  private show(page: Page): void {
+    if (page !== this.page) this.since = this.time.now;
+    const same = page === this.page;
+    this.page = page;
+    for (const t of this.things) t.destroy();
+    this.things = [];
+    this.buttons = [];
+    if (!same) this.focus = 0;
+    this.marker.clear();
+    if (page === "game") return this.gameButtons();
+    if (page === "menu") this.menuPage();
+    else if (page === "howto") this.howToPage();
+    else if (page === "board") this.boardPage();
+    else if (page === "paused") this.pausedCard();
+    else if (page === "over") this.overCard();
+    else this.wonCard();
+  }
+
+  /** The pause button, in the picture's corner; the rest of the screen jumps. */
+  private gameButtons(): void {
+    const w = this.picture.displayWidth;
+    const h = this.picture.displayHeight;
+    const b = button(
+      this,
+      MENU_W / 2 + w / 2 - 112,
+      MENU_H / 2 - h / 2 + 8,
+      104,
+      52,
+      "Pause",
+      () => this.pause(),
+    );
+    this.things.push(b);
+  }
+
+  private card(w: number, h: number, title: string): number {
+    const x = (MENU_W - w) / 2;
+    const y = (MENU_H - h) / 2;
+    this.things.push(panel(this, x, y, w, h));
+    this.words(title, y + 36, true);
+    return y;
+  }
+
+  private words(text: string, y: number, title = false, wrap = 520): number {
+    const t = this.add
+      .text(MENU_W / 2, y, text, {
+        ...(title ? TEXT.title : TEXT.body),
+        color: title ? INK.ink : INK.inkSoft,
+        align: "center",
+        wordWrap: { width: wrap },
+      })
+      .setOrigin(0.5, 0);
+    this.things.push(t);
+    return y + t.height;
+  }
+
+  private choices(list: Choice[], y: number, w = 380, step = 54): void {
+    list.forEach((choice, i) => {
+      const ui = button(
+        this,
+        (MENU_W - w) / 2,
+        y + i * step,
+        w,
+        48,
+        choice.label,
+        () => {
+          this.focus = i;
+          this.choose(i);
+        },
+      );
+      this.things.push(ui);
+      this.buttons.push({ ui, choice });
+    });
+    // The marker shows where the keys are; by touch there are none to show.
+    this.drawMarker(loadDeviceSettings().profile !== "touch");
+  }
+
+  private menuPage(): void {
+    const top = this.card(600, 500, "The Lamplighter");
+    const run = this.box[this.slot];
+    const line = this.firstVisit
+      ? LANTERN_FIRST_LINE
+      : run
+        ? `Lamps lit: ${run.lamps} of ${LAMPS}. Lives: ${run.lives}.`
+        : "Carry the flame and light twelve lamps.";
+    this.words(line, top + 78);
+    this.choices(
+      [
+        {
+          label: run ? "The twelve lamps: go on" : "The twelve lamps: start",
+          act: () => this.startLamps(),
+        },
+        {
+          label: `Easier setting: ${this.box.easy ? "on" : "off"}`,
+          act: () => {
+            this.box.easy = !this.box.easy;
+            this.firstVisit = false;
+            this.keep();
+            this.show("menu");
+          },
+        },
+        { label: "The endless road", act: () => this.show("board") },
+        { label: "How to play", act: () => this.show("howto") },
+        { label: "Leave", act: () => this.leave() },
+      ],
+      top + 134,
+      380,
+      64,
+    );
+  }
+
+  private howToPage(): void {
+    const top = this.card(720, 460, "How to play");
+    let y = top + 88;
+    for (const line of HOW_TO) y = this.words(line, y, false, 640) + 14;
+    this.choices([{ label: "Back", act: () => this.toMenu() }], top + 388, 220);
+  }
+
+  private table(y: number): void {
+    const rows = lanternBoard(this.box.best);
+    const half = Math.ceil(rows.length / 2);
+    rows.forEach((r, i) => {
+      const x = i < half ? 250 : 530;
+      const at = y + (i % half) * 24;
+      const style = { ...TEXT.body, color: r.you ? INK.gold : INK.ink };
+      this.things.push(
+        this.add.text(x, at, r.name, style),
+        this.add.text(x + 180, at, String(r.score), style).setOrigin(1, 0),
+      );
+    });
+  }
+
+  private boardPage(): void {
+    const top = this.card(640, 500, "The endless road");
+    this.words("One flame. The villagers have tried it.", top + 78);
+    this.table(top + 118);
+    this.choices(
+      [
+        { label: "Start", act: () => this.startEndless() },
+        { label: "Back", act: () => this.toMenu() },
+      ],
+      top + 320,
+      300,
+      60,
+    );
+  }
+
+  private pausedCard(): void {
+    const top = this.card(440, 290, "Paused");
+    this.choices(
+      [
+        { label: "Go on", act: () => this.show("game") },
+        { label: "Back to the box", act: () => this.toMenu() },
+        { label: "Leave", act: () => this.leave() },
+      ],
+      top + 96,
+      300,
+      60,
+    );
+  }
+
+  private overCard(): void {
+    const game = this.game_!;
+    const run = game.run;
+    if (run) {
+      const top = this.card(560, 300, "The flame is out");
+      this.words(
+        `All lives are gone. You reached lamp ${Math.min(run.lamps + 1, LAMPS)} of ${LAMPS}.`,
+        top + 90,
+      );
+      this.choices(
+        [
+          {
+            label: "Start again from the first lamp",
+            act: () => this.startLamps(true),
+          },
+          { label: "Back to the box", act: () => this.toMenu() },
+        ],
+        top + 160,
+        400,
+        60,
+      );
+      return;
+    }
+    const top = this.card(640, 520, `Score ${game.score}`);
+    this.words(
+      `${game.distance} paces, ${game.endlessOil} oil, ${game.endlessMoths} moths.${this.newBest ? " Your best yet." : ""}`,
+      top + 76,
+    );
+    this.table(top + 116);
+    this.choices(
+      [
+        { label: "Again", act: () => this.startEndless() },
+        { label: "Back to the box", act: () => this.toMenu() },
+      ],
+      top + 322,
+      300,
+      60,
+    );
+  }
+
+  private wonCard(): void {
+    const top = this.card(600, 330, "All twelve lamps are lit");
+    this.words(
+      this.newWin
+        ? "Korvi will hear of this. Look in your mailbox tomorrow."
+        : "The whole road is bright again.",
+      top + 90,
+    );
+    this.choices(
+      [
+        { label: "Back to the box", act: () => this.toMenu() },
+        { label: "The endless road", act: () => this.startEndless() },
+      ],
+      top + 180,
+      300,
+      60,
+    );
+  }
+
+  /** Dev builds: what is on the screen, and a short cut to the lamp, for the playtest. */
+  private hooks(): void {
+    Object.assign(window, {
+      lanternState: () => ({
+        page: this.page,
+        phase: this.game_?.phase,
+        x: this.game_?.hero.x,
+        y: this.game_?.hero.y,
+        lamps: this.game_?.run?.lamps,
+        lives: this.game_?.run?.lives,
+        easy: this.box.easy,
+      }),
+      lanternSkip: () => this.game_?.skipToLamp(),
+    });
+  }
+}
+
+const copy = (run: Run): Run => ({
+  ...run,
+  taken: [...run.taken],
+  moths: [...run.moths],
+  lost: [...run.lost],
+});

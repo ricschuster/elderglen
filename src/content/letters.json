@@ -172,5 +172,17 @@
     "title": "Come say hello",
     "body": "Hello, new farmer! The mines are open, and so is my door. Go up through the village to the mountain, then head to the north-east corner. Bring your pickaxe and food. Everyone in the valley has said hello to me but one. That's you! Maren.",
     "trigger": { "kind": "mine-invite" }
+  },
+  {
+    "id": "lantern-box-letter",
+    "sender": "Korvi",
+    "title": "A box of your own",
+    "body": "You lit all twelve lamps! That is not easy. I built a second lantern box, and it is yours. Put it in your house and play whenever you like.",
+    "trigger": {
+      "kind": "lantern-box"
+    },
+    "attachment": {
+      "furniture": "lantern-box"
+    }
   }
 ]

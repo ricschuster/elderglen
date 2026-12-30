@@ -9,6 +9,12 @@ import { isObject } from "./guards";
 import { Mailbox, type MailEntry } from "./mail";
 import { Wardrobe, type WardrobeSave } from "./hats";
 import { LOCAL_PLAYER } from "./playerid";
+import {
+  loadLanternBox,
+  newLanternBox,
+  saveLanternBox,
+  type LanternBox,
+} from "./lanternbox";
 import { Friendship } from "./friendship";
 import { HeartEvents, type HeartEventsSave } from "./heartevents";
 import { Marriage, type MarriageSave } from "./marriage";
@@ -59,6 +65,8 @@ export interface PlayerRecord {
   festivalsJoined: string[];
   /** Harvest Showing tokens of this player for a year (note 111 rule 6: each collects their own prize). */
   showTokens: { year: number; count: number };
+  /** What the lantern box remembers for this player: lamps, lives and scores (note 157). */
+  lanternBox: LanternBox;
 }
 
 export function newPlayer(
@@ -84,6 +92,7 @@ export function newPlayer(
     mail: new Mailbox(),
     festivalsJoined: [],
     showTokens: { year: 0, count: 0 },
+    lanternBox: newLanternBox(),
   };
 }
 
@@ -196,6 +205,7 @@ export function localView(players: Players): {
   mail: Mailbox;
   festivalsJoined: string[];
   showTokens: { year: number; count: number };
+  lanternBox: LanternBox;
 } {
   return {
     get money() {
@@ -288,6 +298,12 @@ export function localView(players: Players): {
     set showTokens(v: { year: number; count: number }) {
       players.local.showTokens = v;
     },
+    get lanternBox() {
+      return players.local.lanternBox;
+    },
+    set lanternBox(v: LanternBox) {
+      players.local.lanternBox = v;
+    },
   };
 }
 
@@ -322,6 +338,8 @@ export interface PlayerSave {
   /** A guest's festival keys and show tokens (the host's are the save's flat fields). Optional: older saves lack them. */
   festivals?: string[];
   tokens?: { year: number; count: number };
+  /** The lantern box (note 157; the host's is the save's flat `lanternBox`). Optional: absent while untouched. */
+  lanternBox?: LanternBox;
 }
 
 export function savePlayer(p: PlayerRecord): PlayerSave {
@@ -344,6 +362,9 @@ export function savePlayer(p: PlayerRecord): PlayerSave {
     friendship: p.friendship.save(),
     heartEvents: p.heartEvents.save(),
     marriage: p.marriage.save(),
+    ...(saveLanternBox(p.lanternBox)
+      ? { lanternBox: saveLanternBox(p.lanternBox) }
+      : {}),
     ...(p.id !== LOCAL_PLAYER
       ? {
           mail: p.mail.save(),
@@ -413,6 +434,8 @@ function fillPlayer(p: PlayerRecord, raw: Record<string, unknown>): void {
   }
   if (raw.id !== LOCAL_PLAYER) {
     p.mail.load(raw.mail);
+    if (raw.lanternBox !== undefined)
+      p.lanternBox = loadLanternBox(raw.lanternBox);
     if (Array.isArray(raw.festivals))
       p.festivalsJoined = raw.festivals.filter(
         (k): k is string => typeof k === "string",

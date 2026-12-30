@@ -445,7 +445,12 @@ export function makeFurnitureIcons(scene: Phaser.Scene): void {
   for (const def of FURNITURE) {
     const src = furnitureFrameKey(def.id, 0);
     const key = `furniture-icon-${def.id}`;
-    if (!scene.textures.exists(src) || scene.textures.exists(key)) continue;
+    // A piece with an icon drawn for it keeps that one (the lantern box, note 157).
+    if (scene.textures.exists(key)) {
+      pictureIcons.add(def.id);
+      continue;
+    }
+    if (!scene.textures.exists(src)) continue;
     const img = scene.textures
       .get(src)
       .getSourceImage() as CanvasImageSource & {
