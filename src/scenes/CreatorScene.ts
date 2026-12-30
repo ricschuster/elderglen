@@ -336,7 +336,7 @@ export class CreatorScene extends Phaser.Scene {
 
   private openPicker(field: ColourField): void {
     // The farmer and the pet step up, clear of the picker.
-    for (const o of [this.sprite, this.pet]) o?.setY(FEET - 16);
+    for (const o of [this.sprite, this.pet]) o?.setY(FEET - 28);
     this.picker ??= colourPicker(
       this,
       field,

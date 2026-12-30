@@ -17,8 +17,8 @@ import { hasFlag, setFlag } from "./worldflags";
 /** The furniture id of the mirror. */
 export const MIRROR = "home-mirror";
 
-/** The stretch of the start room's back wall clear of the trunk, the glass and the hearth. */
-export const MIRROR_SPOT = { x: 38, y: houseTile5(38, 23).y };
+/** The start room's back wall clear of the trunk, the glass, the hearth and the wall's posts. */
+export const MIRROR_SPOT = { x: 39, y: houseTile5(39, 23).y };
 
 /** A player's look as they are drawn: the farm's, with their own hair and eyes. */
 export function playerLook(

@@ -146,7 +146,7 @@ async function run(tablet) {
       });
       await until("creator");
       await sleepMs(1500);
-      const q = await at("creator", 600, 55 + 5 * 27);
+      const q = await at("creator", 600, 55 + 6 * 27);
       await p.touchscreen.tap(q.x, q.y);
       await sleepMs(600);
       await p.screenshot({ path: `${REVIEW}mirror-creator-picker.png` });

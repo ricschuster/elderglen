@@ -9,6 +9,8 @@ import { giveMirrors, MIRROR, playerLook } from "../src/core/mirror";
 import { canTrash } from "../src/core/packmenu";
 import { LOCAL_PLAYER, savePlayer, syncPlayer } from "../src/core/players";
 import { applyScreenIntent } from "../src/core/screenintents";
+import { Room } from "../src/core/room";
+import { GameRoomWorld } from "../src/core/roomworld";
 import { deserialize, newGame, serialize } from "../src/core/save";
 import { giftable } from "../src/core/townfolk";
 import type { GameState } from "../src/core/save";
@@ -148,6 +150,26 @@ describe("a look for each player", () => {
       face: { hair: "x" },
     });
     expect(playerLook(copy, "p2")).toMatchObject(face);
+  });
+
+  it("travels through the host's room: a cabin mirror, then a guest's change", () => {
+    const g = newGame("standard", "separate");
+    const room = new Room(new GameRoomWorld(g));
+    const id = room.join("Ann")!;
+    expect(hung(g, `house@${id}`)).toHaveLength(1);
+    room.drain(id);
+    const intent = { kind: "mirror-face", ...face };
+    room.receive(id, { t: "intent", seq: 1, intent });
+    expect(room.drain(id).map((m) => m.t)).toContain("applied");
+    expect(playerLook(g, id)).toMatchObject(face);
+    expect(g.look.hair).toBe(DEFAULT_LOOK.hair);
+    room.receive(id, {
+      t: "intent",
+      seq: 2,
+      intent: { ...intent, hairStyle: "horns" },
+    });
+    expect(room.drain(id).map((m) => m.t)).toContain("rejected");
+    expect(playerLook(g, id)).toMatchObject(face);
   });
 
   it("gives a guest's cabin its own mirror, once", () => {

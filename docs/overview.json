@@ -1058,6 +1058,11 @@
       "items": [
         {
           "s": "decided",
+          "t": "A free mirror in every home changes hair colour, hairstyle and eye colour at any time (built 2026-12-30)",
+          "ref": "158_home_mirror.md"
+        },
+        {
+          "s": "decided",
           "t": "M3 shows hats in a portrait only (replaced 2026-10-31: world sprite)",
           "ref": "13_m3_scope.md#Decisions (2026-10-27)"
         },
