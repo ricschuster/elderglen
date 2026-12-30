@@ -354,3 +354,14 @@ season, in winter a step lighter than the farm's own ponds, so that the fish are
 - **Fixed:** the farm drew every placed thing that is no decoration as a light, so each pond, and each lightning rod, showed
   a missing picture. `standsAs` in `src/core/placeables.ts` now says what that drawing may draw.
 - **Check:** `scripts/playtest/fish-pond.mjs`.
+
+### Icons on the pond's screen (2026-12-30)
+
+- The screen an Action press opens shows icons, not lines of text (the owner, after play).
+- The fish's name stands on a plate over one slot for each place up to the cap: an icon for each fish, a faded one for
+  each free place, and "3 of 10 fish" beside them.
+- An ask has a box with the item's large icon and "1 of 3 given". Waiting goods have a box with their icon and count. A
+  box with nothing in it is not drawn.
+- An empty pond, and one still being dug, say what to do or how many days are left.
+- The Empty button is unchanged. `pondMenu` in `src/core/pond.ts` gives the facts as ids and numbers.
+- **Check:** `scripts/playtest/pond-screen.mjs`.
