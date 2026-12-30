@@ -23,6 +23,7 @@ import {
 import { legWords } from "../core/homeway";
 import { holdsOf } from "../core/worldflags";
 import { dressedLook } from "../core/look";
+import { playerLook } from "../core/mirror";
 import { personLookOf } from "./art";
 import { BODY_H, BODY_W, paintBody } from "./art-body";
 import type { FarmScene } from "./FarmScene";
@@ -218,7 +219,7 @@ export class MapScene extends Phaser.Scene {
     y: number,
     scale: number,
   ): Phaser.GameObjects.Image {
-    const look = dressedLook(g.look, g.wardrobe);
+    const look = dressedLook(playerLook(g, g.players.localId), g.wardrobe);
     const key = "map-face";
     paintBody(
       this,

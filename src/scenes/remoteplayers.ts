@@ -1,4 +1,4 @@
-// The other players on the farm (note 53): one placeholder sprite and a name label each, from
+// The other players on the farm (note 53): their figure and a name label each, from
 // the session's snapshots. Only players on the map this scene shows are drawn. Kept out of
 // FarmScene (note 106); the scene makes one layer in create and calls `sync` each frame.
 import { deckLift, type DeckMap } from "../core/decklift";
@@ -6,11 +6,11 @@ import Phaser from "phaser";
 import { RemoteInterpolator } from "../net/interp";
 import type { NetSession } from "../net/session";
 import { sortDepth, liftFigure } from "./depth";
-import { PLAYER_BARE_KEY, PLAYER_ORIGIN_Y } from "./art-body";
+import { PLAYER_ORIGIN_Y } from "./art-body";
 import { bodyFrame, dirFromIndex } from "../core/body";
 import { TEXT } from "./ui-kit";
 
-/** A tint per player slot, so the placeholder figures can be told apart. */
+/** A tint per player slot, on the name, so players can be told apart. */
 const TINTS = [0xffffff, 0x9ec9ff, 0xffb3b3, 0xb8f0a8, 0xffe08a, 0xd9b3ff];
 
 /** The tint for a player slot (the number in "p2"), shared with the Social tab. */
@@ -36,6 +36,8 @@ export class RemotePlayerLayer {
     /** Hide a new object from the UI camera, which does not draw the world. */
     private readonly ignoreInUi: (o: Phaser.GameObjects.GameObject) => void,
     private readonly map: () => DeckMap,
+    /** Paint a player's figure with their own face and clothes; returns the texture key. */
+    private readonly figureKey: (id: string) => string,
   ) {}
 
   /** Move, add and remove figures to match the session. */
@@ -47,16 +49,18 @@ export class RemotePlayerLayer {
     for (const r of this.interp.sample(raw, now)) {
       if (r.map !== this.mapId) continue;
       seen.add(r.id);
+      // Repainted only when their look changes.
+      const key = this.figureKey(r.id);
       let f = this.figures.get(r.id);
       if (!f) {
         const n = Number(r.id.slice(1)) || 0;
         const body = this.scene.add
-          .image(r.x, r.y, PLAYER_BARE_KEY, "down-0")
-          .setOrigin(0.5, PLAYER_ORIGIN_Y)
-          .setTint(tintForSlot(n));
+          .image(r.x, r.y, key, "down-0")
+          .setOrigin(0.5, PLAYER_ORIGIN_Y);
         const label = this.scene.add
           .text(r.x, r.y, r.name, { ...TEXT.small, color: "#ffffff" })
-          .setOrigin(0.5, 1);
+          .setOrigin(0.5, 1)
+          .setTint(tintForSlot(n));
         this.ignoreInUi(body);
         this.ignoreInUi(label);
         f = { body, label, walkMs: 0, lastAt: now };
