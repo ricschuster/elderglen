@@ -801,15 +801,15 @@ Bundles 13 to 18 are in `src/content/bundles.json`, room `water-room`, and finis
   slots, so each pool is a chosen subset. Hand-ins are kept across seasons, so no
   season blocks a bundle. Every pool keeps the waters the note names (stream, the
   three lakes, sea, night fish). No cove fish is used (a test checks it).
-- **Placeholders:** the Beach warp totem is a kept item that does nothing yet (the
-  totem has no use), like the Homeward pin. The glow ring now works: ring slots are
+- **Placeholders:** the Beach warp totem is now the Beach charm and works (note 156),
+  as does the Homeward pin. The glow ring now works: ring slots are
   built (`src/core/equipment.ts`, `src/content/rings.json`). Fisher's stew is a new dish (1 Carp, 1 Potato, 150
   energy, 220g, learned when bundle 17 is finished), since cooking exists but had
   no fish dish. All numbers are placeholders for note 07.
 - **The Pearl Lobster** is in both 17 and 18, so a player who wants both needs two.
   Bundle 18 has seven other choices, so it is never required.
 - The sim bot does not fish, so the six are in `UNPLAYED_BUNDLES`.
-- **Not built:** the warp totem's use. (Issue #596 is closed; the legends and the
+- The warp totem's use is built since (note 156). (Issue #596 is closed; the legends and the
   crown, water plants, trash and the recycler, and ring slots were built later.)
 
 ### Market-only fish: built status (Night Market pier)

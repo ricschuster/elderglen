@@ -176,7 +176,8 @@ costs, after the first from a bundle:
 
 Bombs, rings, bait, tackle, warp totems, the staircase and the other Stardew
 crafts belong to their own systems (mines, fishing, travel) and are listed in
-those notes. They use this same format and the same crafting tab.
+those notes. They use this same format and the same crafting tab. The travel charms
+(note 156) are in, at Foraging 6, 7 and 8.
 
 ## Items this list needs
 

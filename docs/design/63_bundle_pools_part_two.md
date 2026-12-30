@@ -22,6 +22,7 @@ Bundles page was read as reference only (ADR 0002). No text is copied.
    Bundles page shows a Beach warp totem as its Ocean Fish reward). The totem is
    a consumable that returns the player to the Beach. Its recipe and count are
    for the crafting note.
+   Built 2026-12-30 as the Beach charm (`156_travel_charms.md`).
 5. (Later the same day.) **Bundle 20 gives a small glow ring.** It is a plain light ring of radius 5
    (`37_equipment.md`), not the radius 10 glow ring of bundle 16. Rings of the
    same kind stack, so a player who has both gets the sum. The slot is built in
@@ -154,7 +155,7 @@ farming levels, and no bundle gives them.
 - **The found things for bundle 26.** The sources are decided (decision 7). Their
   names, spawn rates and the artifact spot design stay for the completion tracker
   note and the gathering notes.
-- **The warp totem recipe and count for bundle 15.**
+- **The warp totem recipe and count for bundle 15.** Settled in note 156: the recipe at Foraging 6, five from the bundle.
 - **Bundle counts** (8 wool, 20 fiber, 20 hay, 10 wheat) are placeholders until
   gathering and animal rates are known.
 - The Last Seat numbers and the second-year rule stay in #181.

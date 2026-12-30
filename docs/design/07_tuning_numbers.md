@@ -368,7 +368,7 @@ Source: `src/content/bundles.json`.
   Crops (4 of 6, bee house), Quality Crops (3 of 4, 5 each silver or better,
   preserves jar), Artisan Goods (4 of 5, keg) and the Smith's (5 copper, 5 iron
   and 3 gold bars, 20 coal). Contents and rewards are ours.
-- **Water room (2026-11-10).** Bundles 13 to 18 are built, nineteen in all (pools and rewards in note 21, "Built in slice 4, part two"). Placeholders: Fisher's stew (1 carp, 1 potato, 150 energy, 220g), the Beach warp totem and the glow ring (kept, no use yet).
+- **Water room (2026-11-10).** Bundles 13 to 18 are built, nineteen in all (pools and rewards in note 21, "Built in slice 4, part two"). Placeholders: Fisher's stew (1 carp, 1 potato, 150 energy, 220g), the Beach charm (used since note 156) and the glow ring (worn since note 37).
 - **Pools after build 4 (2026-11-07).** The stand-in pools are gone. Winter
   Foraging takes crocus, snowdrop, winter cress, pine nut and frost root; Autumn
   Crops the six fall crops; Quality Crops has pumpkin back; Artisan Goods takes
@@ -1023,6 +1023,7 @@ Source: `src/core/quests.ts`, `src/content/requests.json`.
 - Homeward pin (2026-11-09, #641, placeholder; lowered 2026-12-30, note 155): 1,000,000g at Thalwen's stall, one only,
   cannot be sold back. Half of Stardew's Return Scepter at 2,000,000g (saved Krobus
   page), so year 1 is unlikely (note 09). Not gated at 3 hearts until friendship exists.
+  Its use (home, never used up) and the charm recipes at Foraging 6 to 8 are in note 156.
 
 ## Placement, bombs and Forge stock (decided 2026-11-12, notes 88 and 89, placeholders, mostly built)
 
