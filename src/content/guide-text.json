@@ -294,7 +294,9 @@
     "river-mussel": "A shellfish caught in traps. Sells for 45 coins.",
     "spiny-shrimp": "A shellfish caught in traps. Sells for 100 coins.",
     "stone-chest": "A chest for storing things. It cannot be sold.",
-    "warp-totem-beach": "A totem that carries you to the beach. It cannot be sold.",
+    "warp-totem-beach": "Use it to go to the Beach. It is used up. It cannot be sold.",
+    "mountain-charm": "Use it to go to the Mountain, near the mine. It is used up. It cannot be sold.",
+    "home-charm": "Use it to go to your front door. It is used up. It cannot be sold.",
     "wax": "Beeswax from the apiary. Sells for 40 coins.",
     "grass-starter": "Use it on free farm ground to grow a patch of grass. It spreads by itself."
   }

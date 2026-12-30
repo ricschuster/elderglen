@@ -100,6 +100,7 @@ import { DYE_POTS_SERVICE, SEWING_SERVICE, tailoringLine } from "./tailoring";
 import { traderProblem } from "./trader";
 import { standInLine } from "./labels";
 import { itemById } from "./items";
+import { isTravelItem } from "./travel";
 import { serviceThere } from "./presence";
 import { signpostText } from "./signposts";
 import { atTrail, boardChalk, trailAction } from "./ending";
@@ -160,6 +161,8 @@ export type UseIntent =
   | { kind: "swing"; weapon: WeaponDef }
   /** Cast the held rod (the scene opens the fishing bar). */
   | { kind: "cast"; rod: string }
+  /** A travel charm or the pin was used (note 156): the scene plans the trip and goes. */
+  | { kind: "travel"; item: string }
   /** A placement or a pick up: play the outcome's sound and show its line. A lit bomb joins the fuse list. */
   | { kind: "report"; result: Outcome; bomb?: LitBomb }
   /** A tool or item worked the tile: `cue` is the sound, and the world's holds may have changed. */
@@ -207,6 +210,9 @@ function useOn(
   const weapon =
     held.kind === "item" && isWeapon(held.id) ? weaponById(held.id) : undefined;
   if (weapon) return { kind: "swing", weapon };
+  // A charm works wherever the farmer faces: the letterbox or a neighbour is no reason to stay (note 156).
+  if (held.kind === "item" && isTravelItem(held.id))
+    return { kind: "travel", item: held.id };
   if (map.serviceAt(x, y)) return { kind: "none" };
   if (ctx.personAt(x, y)) return { kind: "none" };
   const silo = useSiloAt(g, mapId, x, y, held);
@@ -355,6 +361,8 @@ export type ActionIntent =
   | { kind: "act"; result: Outcome; cue?: string }
   /** Nothing to act on, and the held food is eaten. */
   | { kind: "eat" }
+  /** Nothing to act on, and the held charm is used (note 156). */
+  | { kind: "travel"; item: string }
   /** Scene-owned follow-ups: they move the player, run a minigame or read the scene's own state. */
   | { kind: "ride-cart"; id: string }
   /** Sit on the seat at this tile, facing this way (the scene moves the player). */
@@ -883,6 +891,9 @@ function harvestOrEat(
   // Anything standing on the ring's tile has had its Action above: the ring takes only what is left.
   if (!result.ok && result.reason === NOTHING_TO_ACT_ON && !cropHere)
     if (ringAt(g, mapId, x, y)) return { kind: "fairy-ring" };
+  if (!result.ok && result.reason === NOTHING_TO_ACT_ON)
+    if (held.kind === "item" && isTravelItem(held.id))
+      return { kind: "travel", item: held.id };
   if (!result.ok && result.reason === NOTHING_TO_ACT_ON)
     return held.kind === "item" && itemById(held.id)?.energy !== undefined
       ? { kind: "eat" }

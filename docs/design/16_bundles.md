@@ -98,7 +98,7 @@ pool: melon, tomato, radish, hot pepper, corn, red cabbage.
 
 ### 3. Water room
 
-Built 2026-11-10 (issue #596): bundles 13 to 18 are in the hall data, with pools in `21_fishing.md` ("Built in slice 4, part two"). The glow ring and the Beach warp totem are kept placeholders until the equipment slot and the totem's use exist.
+Built 2026-11-10 (issue #596): bundles 13 to 18 are in the hall data, with pools in `21_fishing.md` ("Built in slice 4, part two"). The glow ring is worn since note 37, and the Beach warp totem is now the Beach charm, which works (`156_travel_charms.md`).
 
 Room reward: the ferry is repaired and a lake cove opens inside ring 1. No
 bundle in this room may need cove fish, since the cove opens only when the
@@ -189,7 +189,7 @@ placeholders.
 - An equipment slot for rings.
 - A minimum-quality rule on a bundle item (bundle 10), and quality on fish.
 - The greenhouse as a building.
-- Warp totems (bundle 15), a consumable that returns the player to the Beach.
+- Warp totems (bundle 15), a consumable that returns the player to the Beach. Built as the Beach charm (note 156).
 
 ## The mines
 

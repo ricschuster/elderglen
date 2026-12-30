@@ -6,7 +6,7 @@ placeholders needed to build the ring 1 parts. Numbers are placeholders for note
 
 ## Thalwen and the Homeward pin (#176)
 
-Built: the pin sells once at 1,000,000g since note 155, first 1,500,000g ("a little under Stardew's", note 09). Nothing else in ring 1; her
+Built: the pin sells once at 1,000,000g since note 155, first 1,500,000g ("a little under Stardew's", note 09). Used from the toolbar it takes the player home (note 156). Nothing else in ring 1; her
 unfinished business, the haven elf, token and keepsake wait for ring 2 (M5).
 
 ## Rosmarin's Remembrance stew and the beach ring (#178)

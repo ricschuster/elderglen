@@ -100,20 +100,23 @@ export function homeAfterContest(farm: FarmScene): void {
 export function askLeavePlace(farm: FarmScene, exit: Exit): boolean {
   const target = resolveMapId(exit.map, farm.state.farmType);
   if (target === farm.mapId || isFestivalMap(farm.mapId)) return false;
-  const hall = hallRestored(farm.state.hall);
-  const view = farm.net
-    ? festivalView(farm.net, farm.state.day.clock.day)
-    : undefined;
-  const on = farm.net
-    ? !!view &&
-      view.ahead &&
-      !view.ended &&
-      view.entered.includes(farm.net.localId) &&
-      inPlaceHere(farm.state, farm.mapId, hall)
-    : inPlaceOn(farm.state, farm.mapId, hall);
-  if (!on) return false;
+  if (!inHeldPlace(farm)) return false;
   farm.open("festival", { mode: "leave" });
   return true;
+}
+
+/** True while the farmer is inside a festival held on an ordinary map. */
+export function inHeldPlace(farm: FarmScene): boolean {
+  const hall = hallRestored(farm.state.hall);
+  if (!farm.net) return inPlaceOn(farm.state, farm.mapId, hall);
+  const view = festivalView(farm.net, farm.state.day.clock.day);
+  return (
+    !!view &&
+    view.ahead &&
+    !view.ended &&
+    view.entered.includes(farm.net.localId) &&
+    inPlaceHere(farm.state, farm.mapId, hall)
+  );
 }
 
 /**
