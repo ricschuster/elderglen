@@ -6,6 +6,7 @@ import { shakeBush, type Outcome } from "./actions";
 import { berryBushAt } from "./berrybushes";
 import { ringAt, ringOffered } from "./stew";
 import { asPlayer } from "./asplayer";
+import { MIRROR } from "./mirror";
 import {
   depositHay,
   gateAt,
@@ -769,6 +770,8 @@ function actionTarget(
       return target("Read the catalog", () =>
         open("catalogue", { style: catalogueStyleOf(piece) ?? "brimmer" }),
       );
+    if (piece === MIRROR)
+      return target("Look in the mirror", () => open("mirror"));
     if (piece === ORIEL_TRUNK && trunkClosed(g))
       return target("Open Oriel's trunk", () =>
         openTrunk(g)

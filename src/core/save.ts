@@ -3,6 +3,7 @@ import { postKeepsakes } from "./keepsakepost";
 import { cropById } from "./crops";
 import { giveBedroomBeds } from "./bedroombed";
 import { giveTrunk, markTrunkGiven } from "./orieltrunk";
+import { giveMirrors } from "./mirror";
 import { FARM_STORE, GREENHOUSE_STORE } from "./mapstore";
 import {
   PlacedStore,
@@ -450,6 +451,7 @@ export function newGame(
     HOUSE_MAP,
   );
   markTrunkGiven(world as unknown as GameState);
+  giveMirrors(world as unknown as GameState);
   return world as unknown as GameState;
 }
 
@@ -1578,6 +1580,8 @@ export function deserialize(text: string): GameState | undefined {
   // A farm from before the trunk gets it here, once (note 148).
   giveTrunk(g);
   stashMisfits(g);
+  // Every home has a mirror (note 158); an older save gets it here, once.
+  giveMirrors(g);
   return g;
 }
 

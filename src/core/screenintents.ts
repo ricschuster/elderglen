@@ -3,6 +3,7 @@
 // Applied by the host, and again on every guest's copy when the host's `applied` arrives. Whether
 // the sender may use the screen at all (open, lock, reach) is judged by the host first
 // (`GameRoomWorld`, `Screens`). Free of Phaser and the DOM.
+import { setFace } from "./mirror";
 import { readGlassRecipe } from "./glass";
 import {
   type Building,
@@ -192,6 +193,8 @@ export function applyScreenIntent(
         return r.ok ? undefined : r.reason;
       });
     }
+    case "mirror-face":
+      return setFace(g, by, intent);
     case "glass-read":
       return asPlayer(g, by, () => readGlassRecipe(g));
     case "cook": {

@@ -20,6 +20,8 @@ import {
 } from "./cabins";
 import { advanceCabinBuilds } from "./cabinhome";
 import { giveBedroomBeds } from "./bedroombed";
+import { faceOf } from "./look";
+import { giveMirrors } from "./mirror";
 import {
   bedAt,
   homeData,
@@ -291,6 +293,9 @@ export class GameRoomWorld implements RoomWorld {
     giveStartKit(rec.inventory, this.g.farmType);
     this.names.set(id, name);
     this.tracker.add(id);
+    // Their own face from the start, and a mirror in their cabin (note 158).
+    rec.face = faceOf(this.g.look);
+    giveMirrors(this.g);
   }
 
   homeOf(id: PlayerId): { x: number; y: number } | undefined {

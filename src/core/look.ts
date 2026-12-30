@@ -83,6 +83,15 @@ export interface PlayerLook {
 
 export const NAME_MAX = 12;
 
+/** What the home mirror changes (note 158). */
+export type Face = Pick<PlayerLook, "hair" | "hairStyle" | "eyes">;
+
+export const faceOf = ({ hair, hairStyle, eyes }: Face): Face => ({
+  hair,
+  hairStyle,
+  eyes,
+});
+
 /** The default look: the colours of the original player (`PLAYER_LOOK` in the art). */
 export const DEFAULT_LOOK: PlayerLook = {
   name: "",
@@ -139,6 +148,18 @@ const hexOr = (v: unknown, d: string): string =>
 export function cleanName(v: unknown, d = ""): string {
   if (typeof v !== "string") return d;
   return v.replace(/\s+/g, " ").trim().slice(0, NAME_MAX).trim();
+}
+
+/** A whole face from loaded or sent data; undefined when any part is bad. */
+export function parseFace(raw: unknown): Face | undefined {
+  const r = (typeof raw === "object" && raw !== null ? raw : {}) as Record<
+    string,
+    unknown
+  >;
+  const hair = hexOr(r.hair, "");
+  const eyes = hexOr(r.eyes, "");
+  const hairStyle = HAIR_STYLES.find((s) => s.id === r.hairStyle)?.id;
+  return hair && eyes && hairStyle ? { hair, hairStyle, eyes } : undefined;
 }
 
 /** A look from loaded data: every bad or missing field falls back to the default. */
@@ -199,6 +220,24 @@ export function hexToHsv(hex: string): Hsv {
     h = (h * 60 + 360) % 360;
   }
   return { h, s: max === 0 ? 0 : d / max, v: max };
+}
+
+/**
+ * One key step on a colour: the hue, or with Shift the value and with Alt the saturation.
+ * `d` is -1 or 1.
+ */
+export function stepColour(
+  hex: string,
+  d: number,
+  shift: boolean,
+  alt: boolean,
+): string {
+  const hsv = hexToHsv(hex);
+  const unit = (v: number) => Math.min(1, Math.max(0, v + d * 0.05));
+  if (shift) hsv.v = unit(hsv.v);
+  else if (alt) hsv.s = unit(hsv.s);
+  else hsv.h = (hsv.h + d * 10 + 360) % 360;
+  return hsvToHex(hsv);
 }
 
 export function hsvToHex({ h, s, v }: Hsv): string {
