@@ -38,16 +38,21 @@ const { rules } = content;
 type Page = "menu" | "howto" | "board" | "game" | "paused" | "over" | "won";
 
 const SOUNDS: Partial<Record<LanternEvent, string>> = {
-  jump: "ui.move",
-  oil: "item.pickup",
-  moth: "ui.notify",
-  life: "heart.up",
+  jump: "lantern.jump",
+  land: "lantern.land",
+  oil: "lantern.oil",
+  moth: "lantern.moth",
+  life: "lantern.life",
   splash: "fish.splash",
-  out: "fish.lost",
-  lamp: "bundle.item",
-  over: "ui.error",
-  won: "bundle.complete",
+  out: "lantern.flame-out",
+  lamp: "lantern.lamp",
+  over: "lantern.out-of-lives",
+  won: "lantern.all-lamps",
+  wind: "lantern.wind",
+  crack: "lantern.crack",
 };
+/** The moth's chime is a little bright, so it plays softer. */
+const SOFTER: Partial<Record<LanternEvent, number>> = { moth: 0.75 };
 
 /** A card that comes up during play takes no press for this long, so a late jump chooses nothing. */
 const CARD_GUARD = 600;
@@ -161,6 +166,7 @@ export class LanternBoxScene extends Phaser.Scene {
     const run = kept ? copy(kept) : newRun(rules, this.box.easy);
     this.newWin = false;
     this.game_ = LanternGame.lamps(run);
+    audio.sfx("lantern.lever");
     this.keepGame();
     this.show("game");
   }
@@ -168,6 +174,7 @@ export class LanternBoxScene extends Phaser.Scene {
   private startEndless(): void {
     this.newBest = false;
     this.game_ = LanternGame.endlessRoad(Math.floor(Math.random() * 1e9));
+    audio.sfx("lantern.lever");
     this.show("game");
   }
 
@@ -213,7 +220,7 @@ export class LanternBoxScene extends Phaser.Scene {
       this.pressed = false;
       for (const e of events) {
         const sound = SOUNDS[e];
-        if (sound) audio.sfx(sound);
+        if (sound) audio.sfx(sound, SOFTER[e]);
         this.art.happened(e, playing);
         if (e === "save" || e === "over") this.keepGame();
         if (e === "over") this.show("over");

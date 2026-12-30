@@ -1,3 +1,4 @@
+import lamplighter from "../content/lamplighter.json";
 import Phaser from "phaser";
 import {
   addCabin,
@@ -21,6 +22,8 @@ import {
 } from "../core/debug";
 import {
   clearFarmLitter,
+  grantLanternWin,
+  setLanternStretch,
   finishBundle,
   growPack,
   raiseSkill,
@@ -679,6 +682,32 @@ function artSummary(counts: { source: string; count: number }[]): string {
   return `${sheets.length} sheets, ${keys} sheet keys, painter ${painter}`;
 }
 
+/** The lantern box (note 157): start the twelve lamps at any stretch, or count them as lit. */
+function lanternRows(h: DebugHost): Row[] {
+  const g = h.state;
+  const stretches: Page = {
+    title: "Lantern box: start at a stretch",
+    rows: () =>
+      lamplighter.stretches.map((s, i) => ({
+        label: `${i + 1}. ${s.name}`,
+        detail: "then play at the box",
+        buttons: [edit(h, "Set", () => setLanternStretch(g, i))],
+      })),
+  };
+  return [
+    {
+      label: "Lantern box",
+      detail: g.lanternBox.won
+        ? "won: the letter comes the next morning"
+        : "not won yet",
+      buttons: [
+        opener(h, "Stretch", () => stretches),
+        edit(h, "Win", () => grantLanternWin(g), !g.lanternBox.won),
+      ],
+    },
+  ];
+}
+
 function artRows(h: DebugHost): Row[] {
   /** Every key a sheet gave; "sheet only" marks keys no painter makes. */
   const keys: Page = {
@@ -758,7 +787,7 @@ export function groupPage(h: DebugHost, id: Exclude<GroupId, "items">): Page {
     world: worldRows,
     farm: farmRows,
     people: peopleRows,
-    story: storyRows,
+    story: (host: DebugHost) => [...lanternRows(host), ...storyRows(host)],
     mine: mineRows,
     art: artRows,
   };

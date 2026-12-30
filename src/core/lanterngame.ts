@@ -40,6 +40,10 @@ export type LanternEvent =
   | "moth"
   | "life"
   | "splash"
+  /** A windy stretch begins, or the hero passes one of its flags. */
+  | "wind"
+  /** Cracked ground is stepped on. */
+  | "crack"
   | "out"
   | "lamp"
   /** The twelve lamps or the endless road is lost. */
@@ -67,6 +71,8 @@ export class LanternGame {
   private mothSeen = 0;
   private acc = 0;
   private wet = false;
+  /** How far along the road the flags have been heard. */
+  private flagX = 0;
   private events: LanternEvent[] = [];
 
   private constructor(readonly run: Run | null) {}
@@ -154,6 +160,7 @@ export class LanternGame {
     this.oilSeen = this.hero.got.length;
     this.mothSeen = this.hero.moths.length;
     this.wet = false;
+    this.flagX = 0;
     this.litFor = 0;
     this.message = stretches[run.lamps]!.hint;
     if (run.lamps % rules.partSize === 0)
@@ -195,6 +202,7 @@ export class LanternGame {
       this.phase = "play";
       this.acc = 0;
       this.timer = 1.6;
+      if (this.level.winds.length) this.events.push("wind");
     } else if (this.phase === "out") {
       if (this.run && this.run.lives > 0) return this.startStretch();
       this.phase = "over";
@@ -212,6 +220,8 @@ export class LanternGame {
       const behind = this.hero.x - 20;
       this.level.ground = this.level.ground.filter((g) => g.x1 > behind);
     }
+    const slabs = Object.keys(this.hero.cracked).length;
+    const fromX = this.hero.x;
     for (const e of stepHero(
       this.level,
       this.hero,
@@ -225,11 +235,25 @@ export class LanternGame {
         this.landed = 0;
       }
     }
+    if (Object.keys(this.hero.cracked).length > slabs)
+      this.events.push("crack");
+    this.passFlags(fromX);
     this.splash();
     this.takeOils();
     this.takeMoths();
     if (this.hero.out) this.goOut();
     else if (this.run && this.hero.x >= lampX(this.level)) this.lampReached();
+  }
+
+  /** A wind's flag stands five tiles before it. */
+  private passFlags(fromX: number): void {
+    for (const w of this.level.winds) {
+      const x = w.x0 - 5;
+      if (x > this.flagX && fromX < x && this.hero.x >= x) {
+        this.flagX = x;
+        this.events.push("wind");
+      }
+    }
   }
 
   /** The raft crossings are water: falling under its surface makes a splash, once. */

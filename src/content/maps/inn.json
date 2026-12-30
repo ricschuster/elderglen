@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 5,
-  "nextobjectid": 192,
+  "nextobjectid": 193,
   "properties": [
     {
       "name": "placeholder",
@@ -790,6 +790,19 @@
               "value": "lantern-box"
             }
           ]
+        },
+        {
+          "id": 192,
+          "rotation": 0,
+          "visible": true,
+          "name": "lantern_box",
+          "class": "entry",
+          "type": "entry",
+          "x": 336,
+          "y": 256,
+          "width": 0,
+          "height": 0,
+          "point": true
         }
       ]
     },

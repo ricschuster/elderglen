@@ -38,9 +38,9 @@ export type AchievementKind =
   /** A ring's shown percent (rounded down) reaches the threshold (note 39). */
   | "summit"
   /** Any player has lit all twelve lamps at the lantern box (note 157). */
-  | "lantern"
+  | "lampsAll"
   /** Any player has lit them on the standard setting without losing a life. */
-  | "lanternClean";
+  | "lampsClean";
 
 export interface AchievementDef {
   id: string;
@@ -187,9 +187,9 @@ export function met(g: GameState, a: AchievementDef): boolean {
         (ringProgress(g).find((r) => r.id === "ring1")?.percent ?? 0) >=
         a.threshold
       );
-    case "lantern":
+    case "lampsAll":
       return g.players.each().some((p) => p.lanternBox.won);
-    case "lanternClean":
+    case "lampsClean":
       return g.players.each().some((p) => p.lanternBox.clean);
     case "fishAll":
       // Waits for the whole roster of note 21: a part roster never counts.
