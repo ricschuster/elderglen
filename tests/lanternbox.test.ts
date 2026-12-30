@@ -1,3 +1,6 @@
+import { DAYS_PER_SEASON, SEASONS } from "../src/core/calendar";
+import { feastGive, feastRecipient } from "../src/core/feastexchange";
+import { giftable } from "../src/core/townfolk";
 import { describe, expect, it } from "vitest";
 import content from "../src/content/lamplighter.json";
 import { maps } from "../src/content/maps";
@@ -92,6 +95,48 @@ describe("a game at the box", () => {
   });
 });
 
+describe("leaving in the middle", () => {
+  const playing = () => {
+    const run = newRun(content.rules, false);
+    run.oil = content.rules.oilForLife - 1;
+    const game = LanternGame.lamps(run);
+    until(game, "play");
+    return { run, game };
+  };
+
+  it("counts as the fall in the air", () => {
+    const { run, game } = playing();
+    game.tick(STEP * 4, true, true);
+    expect(game.hero.grounded).toBe(false);
+    game.leave();
+    expect(run.lives).toBe(2);
+    expect(run.lost).toEqual([0]);
+  });
+
+  it("is free on the ground, and gives back nothing picked up on the way", () => {
+    const { run, game } = playing();
+    game.hero.got.push(0);
+    game.hero.moths.push(0);
+    game.tick(STEP, false, false);
+    expect(run).toMatchObject({ lives: 4, oil: 0 });
+    game.leave();
+    expect(run).toMatchObject({
+      lives: 3,
+      oil: content.rules.oilForLife - 1,
+      taken: [],
+      moths: [],
+      lost: [],
+    });
+  });
+
+  it("is no fall when the box is closed from outside", () => {
+    const { run, game } = playing();
+    game.tick(STEP * 4, true, true);
+    game.leave(false);
+    expect(run.lives).toBe(3);
+  });
+});
+
 describe("what the box remembers", () => {
   it("leaves an untouched save as it was, and reads an old one", () => {
     const g = newGame();
@@ -166,6 +211,19 @@ describe("the prize", () => {
       keepsake: true,
       size: [2, 1],
     });
+  });
+
+  it("cannot be given away", () => {
+    expect(giftable(LANTERN_BOX)).toBe(false);
+    const g = newGame();
+    // Lamplight's feast day, at one o'clock.
+    g.day.clock.day = SEASONS.indexOf("winter") * DAYS_PER_SEASON + 25;
+    g.day.clock.minutes = 13 * 60;
+    const who = feastRecipient(g, false);
+    g.friendship.meet(who);
+    g.inventory.add(LANTERN_BOX, 1);
+    expect(feastGive(g, "hearthwell", who, LANTERN_BOX, false)).toBeUndefined();
+    expect(g.inventory.count(LANTERN_BOX)).toBe(1);
   });
 
   it("earns both achievements, the clean one only without a lost life", () => {

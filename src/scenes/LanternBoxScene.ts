@@ -115,6 +115,10 @@ export class LanternBoxScene extends Phaser.Scene {
     this.labels = [];
     this.held.clear();
     this.pressed = false;
+    // The scene is used again: nothing of the last visit stays chosen.
+    this.page = "menu";
+    this.focus = 0;
+    this.padWas = heldOnPads();
     this.input.addPointer(2);
     // Over everything the farm shows, and it takes no press meant for the game.
     this.add
@@ -196,12 +200,14 @@ export class LanternBoxScene extends Phaser.Scene {
   }
 
   private toMenu(): void {
+    this.game_?.leave();
     this.keepGame();
     this.game_ = null;
     this.show("menu");
   }
 
   private leave(): void {
+    this.game_?.leave();
     this.keepGame();
     this.game_ = null;
     this.scene.stop();
@@ -303,6 +309,7 @@ export class LanternBoxScene extends Phaser.Scene {
     this.scale.on(Phaser.Scale.Events.RESIZE, resized);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       // Closed from outside (the night, the host gone): keep what there is.
+      this.game_?.leave(false);
       this.keepGame();
       this.game_ = null;
       kb?.off("keydown", down);
@@ -316,23 +323,21 @@ export class LanternBoxScene extends Phaser.Scene {
     });
   }
 
-  /** One button does it all on a gamepad too; Start pauses. */
+  /** A, X or Y jumps on a gamepad too; B goes back and Start pauses. */
   private readPad(): void {
-    const down = new Set<number>();
-    for (const pad of navigator.getGamepads?.() ?? [])
-      pad?.buttons.forEach((b, i) => b.pressed && down.add(i));
+    const down = heldOnPads();
     const newly = (i: number) => down.has(i) && !this.padWas.has(i);
+    this.padWas = down;
+    if (newly(1) || newly(9)) return this.back();
     if (this.page === "game") {
-      if ([0, 1, 2, 3, 12].some(newly)) this.pressed = true;
-      if ([0, 1, 2, 3, 12].some((i) => down.has(i))) this.held.add("pad");
+      if ([0, 2, 3, 12].some(newly)) this.pressed = true;
+      if ([0, 2, 3, 12].some((i) => down.has(i))) this.held.add("pad");
       else this.held.delete("pad");
     } else {
       if (newly(12)) this.moveFocus(-1);
       if (newly(13)) this.moveFocus(1);
       if (newly(0)) this.choose(this.focus);
     }
-    if (newly(9)) this.back();
-    this.padWas = down;
   }
 
   private moveFocus(step: number): void {
@@ -656,6 +661,14 @@ export class LanternBoxScene extends Phaser.Scene {
       lanternSkip: () => this.game_?.skipToLamp(),
     });
   }
+}
+
+/** The buttons down on any gamepad, by their standard numbers. */
+function heldOnPads(): Set<number> {
+  const down = new Set<number>();
+  for (const pad of navigator.getGamepads?.() ?? [])
+    pad?.buttons.forEach((b, i) => b.pressed && down.add(i));
+  return down;
 }
 
 const copy = (run: Run): Run => ({
