@@ -97,6 +97,10 @@ options; what moths are for was not clear.
   last lit lamp; oil, moths and lives won since the stretch began go back too.
 - **Achievements** (note 38), named to fit a box: The Twelfth Lamp Lit, and Never Went Out (secret, standard setting). Their
   hats have no art, so neither gives a hat; the box as furniture is the reward.
+- **After a fresh player's run** (2026-12-30): How to play names the prize and the menu marks a win; the first card
+  teaches the held jump; loose stones have a light rim and cracked ground light cracks (hit boxes unchanged); the
+  counters are small lamps and filled moths; the body text is larger on touch; the box's screen glows in the room by
+  day too.
 
 ## Done means (goal set by the owner, 2026-12-30)
 

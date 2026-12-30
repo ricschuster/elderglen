@@ -369,7 +369,7 @@ function overCard(g: LanternGame): void {
   if (debug) choices.unshift(["Same stretch again", () => jumpTo(at)]);
   open(
     "The flame is out",
-    `<p>All lives are gone. You reached lamp ${Math.min(at + 1, LAMPS)} of ${LAMPS}.</p>${summary(run)}`,
+    `<p>All lives are gone. You lit ${at} of ${LAMPS} lamps.</p>${summary(run)}`,
     choices,
   );
 }
@@ -729,13 +729,14 @@ function frame(now: number): void {
   readPad();
   if (page === "game" && game) tick(game, dt);
   const still = page === "paused" || page === "debug";
-  paintWords(art.draw(game, still ? 0 : dt));
+  paintWords(art.draw(game, still ? 0 : dt, page !== "game"));
   requestAnimationFrame(frame);
 }
 
 async function start(): Promise<void> {
   await Promise.all([loadPictures(), loadFont()]);
   art = new LanternArt(scene);
+  if (matchMedia("(pointer: coarse)").matches) art.press = "Tap";
   byId("pause").onclick = pause;
   byId("debug").onclick = () => {
     byId("debug").blur();

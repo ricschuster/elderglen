@@ -809,7 +809,7 @@ window.WIKI_INDEX = [
     name: "The lantern box",
     cat: "How to play",
     path: "howto.html#lantern-box",
-    kw: "Korvi's lantern box stands in the inn's common room. Play The Lamplighter on it whenever the inn is open. Click or press to jump. Hold to jump further. Tap to jump. Hold to jump further. Light twelve lamps with three lives. Lamps 3, 6 and 9 fill your lives up again. Ten drops of oil give a life. So do all three moths of a part. An easier setting wins the same prize. The endless road has one life and keeps your best score. Win, and Korvi sends you a box of your own for your house.",
+    kw: "Korvi's lantern box stands in the inn's common room. Play The Lamplighter on it whenever the inn is open. Click or press to jump. Hold to jump further. Tap to jump. Hold to jump further. Light twelve lamps with three lives. Lamps 3, 6 and 9 fill your lives up again. Ten drops of oil give a life. So does catching all three moths that fly in every three lamps. An easier setting wins the same prize. The endless road has one life and keeps your best score. Win, and Korvi sends you a box of your own for your house.",
   },
   {
     name: "Machines",

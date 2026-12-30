@@ -300,8 +300,8 @@ export class LanternGame {
       const got = takeMoth(this.run, rules, id);
       if (got.life) this.gainLife("+1. All three moths: one more life.", false);
       else if (got.caught && this.run.moths.length === 1) {
-        this.message =
-          "A moth. Catch all three of this part for one more life.";
+        const by = (this.part + 1) * rules.partSize;
+        this.message = `A moth. Catch all three before lamp ${by} for one more life.`;
         this.timer = 3;
       }
     }
