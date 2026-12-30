@@ -1374,6 +1374,9 @@ export function deserialize(text: string): GameState | undefined {
               bar: job.bar,
               doneAt: job.doneAt,
               count: isCount(job.count) ? Math.max(1, job.count) : 1,
+              ...(Array.isArray(job.times) && job.times.every(isCount)
+                ? { times: [...job.times] }
+                : {}),
             }
           : undefined,
     });

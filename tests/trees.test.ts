@@ -79,6 +79,20 @@ describe("chop", () => {
     expect(g.skills.xpOf("foraging")).toBe(12);
   });
 
+  it("gives a Lumberjack a hardwood one time in four", () => {
+    for (const [roll, want] of [
+      [0.24, 1],
+      [0.25, 0],
+    ] as const) {
+      const g = game([{ x: 1, y: 0, stage: 5 }]);
+      g.skills.setProfession("foraging", "forester");
+      g.skills.setTopProfession("foraging", "lumberjack");
+      for (let i = 0; i < swingsToFell(0); i++) chop(g, 1, 0, () => roll);
+      sweep(g);
+      expect(g.inventory.count("hardwood")).toBe(want);
+    }
+  });
+
   it("gives up to 4 more wood by foraging level, and seeds from level 1", () => {
     const g = game([{ x: 1, y: 0, stage: 5 }]);
     g.skills.gain("foraging", 100000);

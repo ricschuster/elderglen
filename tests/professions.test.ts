@@ -1,9 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { forage, harvest, plant, till, water } from "../src/core/actions";
 import {
+  barsReady,
+  collect,
+  minutesLeft,
+  nextBarIn,
+  smelt,
+} from "../src/core/furnace";
+import { CRACK_FEE, crackGeode, geodeFee } from "../src/core/geodes";
+import { barById } from "../src/core/ore";
+import {
   bonusGeodeChance,
   choose,
   coalFactor,
+  extraForage,
   growthRate,
   LUMBERJACK_HARDWOOD_CHANCE,
   optionsFor,
@@ -12,6 +22,7 @@ import {
   sellMultiplier,
   woodYield,
 } from "../src/core/professions";
+import { respawnAreaForage } from "../src/core/areas";
 import { drops, mine } from "../src/core/mining";
 import { sweep } from "./helpers/sweep";
 import { seedId } from "../src/core/items";
@@ -44,16 +55,16 @@ describe("professions", () => {
     expect(sell(g.inventory, g, "parsnip", 1, 1.1)).toBe(38);
   });
 
-  it("agriculturists ripen a 12 day crop a day sooner", () => {
+  it("agriculturists ripen a 12 day crop two days sooner", () => {
     const g = newGame();
     g.skills.gain("farming", LEVEL_XP[9]!);
     choose(g.skills, "farming", "tiller");
     choose(g.skills, "farming", "agriculturist");
-    expect(growthRate(g.skills)).toBeGreaterThan(1);
+    expect(growthRate(g.skills)).toBe(1.25);
     g.inventory.add(seedId("cauliflower"));
     till(g, 0, 0);
     plant(g, 0, 0, seedId("cauliflower"));
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 10; i++) {
       water(g, 0, 0);
       sleep(g, [], () => 0.99);
     }
@@ -122,7 +133,7 @@ describe("professions", () => {
     choose(g.skills, "foraging", "forester");
     choose(g.skills, "foraging", "lumberjack");
     expect(g.skills.has("lumberjack")).toBe(true);
-    expect(LUMBERJACK_HARDWOOD_CHANCE).toBeGreaterThan(0);
+    expect(LUMBERJACK_HARDWOOD_CHANCE).toBe(0.25);
   });
 
   it("an old save with a level 5 Botanist keeps it as a level 10 pick under Gatherer", () => {
@@ -149,6 +160,64 @@ describe("professions", () => {
     expect(
       deserialize(JSON.stringify(raw))!.skills.professionOf("foraging"),
     ).toBeUndefined();
+  });
+});
+
+describe("Tracker's extra forage", () => {
+  const spots = Array.from({ length: 12 }, (_, i) => ({ x: i, y: 3 }));
+  const area = {
+    cap: { spring: 2, winter: 0 },
+    tables: {
+      default: {
+        spring: [{ id: "daffodil", weight: 1 }],
+        winter: [{ id: "crocus", weight: 1 }],
+      },
+    },
+  };
+  const count = (season: "spring" | "winter", extra: number) => {
+    const g = newGame();
+    g.forage.respawnArea(
+      "test",
+      season,
+      spots,
+      () => "default",
+      () => 0.5,
+      area,
+      extra,
+    );
+    return g.forage.count;
+  };
+
+  it("lays one more over the cap, and none where nothing grows", () => {
+    const g = newGame();
+    expect(extraForage(g.skills)).toBe(0);
+    g.skills.gain("foraging", LEVEL_XP[9]!);
+    choose(g.skills, "foraging", "gatherer");
+    choose(g.skills, "foraging", "tracker");
+    expect(extraForage(g.skills)).toBe(1);
+    expect(count("spring", 0)).toBe(2);
+    expect(count("spring", 1)).toBe(3);
+    expect(count("winter", 1)).toBe(0);
+  });
+
+  it("grows it in every wild area with forage, and not on the farm", () => {
+    const counts = (tracker: boolean) => {
+      const g = newGame();
+      if (tracker) {
+        g.skills.setProfession("foraging", "gatherer");
+        g.skills.setTopProfession("foraging", "tracker");
+      }
+      respawnAreaForage(g, () => 0.5);
+      return {
+        farm: g.forage.count,
+        areas: Object.values(g.areas).map((w) => w.forage.count),
+      };
+    };
+    const plain = counts(false);
+    const more = counts(true);
+    expect(more.farm).toBe(plain.farm);
+    expect(more.areas).toEqual(plain.areas.map((n) => (n > 0 ? n + 1 : 0)));
+    expect(plain.areas.some((n) => n > 0)).toBe(true);
   });
 });
 
@@ -236,5 +305,58 @@ describe("mining level 10 professions", () => {
       sweep(g);
       expect(g.inventory.count("geode")).toBe(want);
     }
+  });
+
+  it("Geode Hunters have geodes cracked free", () => {
+    const hunter = miner("rockhound", "geodehunter");
+    expect(geodeFee(hunter.skills)).toBe(0);
+    expect(geodeFee(miner("rockhound").skills)).toBe(CRACK_FEE);
+    hunter.money = 0;
+    hunter.inventory.add("geode");
+    expect(crackGeode(hunter, () => 0.99).ok).toBe(true);
+    expect(hunter.money).toBe(0);
+    const hound = miner("rockhound");
+    hound.money = 0;
+    hound.inventory.add("geode");
+    expect(crackGeode(hound, () => 0.99).ok).toBe(false);
+  });
+
+  const stocked = (top: string) => {
+    const g = miner("prospector", top);
+    g.furnace.gifted = true;
+    g.inventory.add("copper-ore", 20);
+    g.inventory.add("coal", 10);
+    return g;
+  };
+  const usual = barById("copper-bar")!.minutes;
+
+  it("Coalseekers smelt in half the time, and others do not", () => {
+    const slow = stocked("barwright");
+    expect(smelt(slow, "copper-bar")).toBeUndefined();
+    expect(nextBarIn(slow)).toBe(usual);
+    expect(slow.furnace.job!.times).toBeUndefined();
+    const g = stocked("coalseeker");
+    smelt(g, "copper-bar");
+    smelt(g, "copper-bar");
+    expect(nextBarIn(g)).toBe(usual / 2);
+    expect(minutesLeft(g)).toBe(usual);
+    g.day.clock.minutes += usual / 2;
+    expect(barsReady(g)).toBe(1);
+    const back = deserialize(serialize(g))!;
+    expect(back.furnace.job).toEqual(g.furnace.job);
+    expect(collect(g)).toMatchObject({ ok: true, count: 1 });
+    expect(g.furnace.job!.times).toEqual([usual / 2]);
+  });
+
+  it("each bar keeps the speed it went into the furnace with", () => {
+    const g = stocked("barwright");
+    smelt(g, "copper-bar");
+    g.skills.setTopProfession("mining", "coalseeker");
+    smelt(g, "copper-bar");
+    expect(nextBarIn(g)).toBe(usual);
+    expect(minutesLeft(g)).toBe(usual * 1.5);
+    g.day.clock.minutes += usual;
+    expect(barsReady(g)).toBe(1);
+    expect(nextBarIn(g)).toBe(usual / 2);
   });
 });

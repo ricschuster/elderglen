@@ -78,12 +78,24 @@ describe("fishing professions", () => {
     expect(g.money).toBe(925);
   });
 
-  it("Pirate doubles the treasure chance", () => {
+  it("Trapper sells shellfish, at any grade, for 25% more, not junk or fish", () => {
     const g = startGame();
-    expect(treasureChance(g.skills, TREASURE_CHANCE)).toBe(0.2);
+    expect(sellMultiplier(g.skills, "crayfish")).toBe(1);
+    g.skills.setProfession("fishing", "trapper");
+    expect(sellMultiplier(g.skills, "crayfish@gold")).toBe(1.25);
+    expect(sellMultiplier(g.skills, "pearl-lobster")).toBe(1.25);
+    expect(sellMultiplier(g.skills, "cracked-jar")).toBe(1);
+    expect(sellMultiplier(g.skills, "silverthread")).toBe(1);
+  });
+
+  it("Treasure finder finds chests with or without the Magpie Hook", () => {
+    const g = startGame();
+    expect(treasureChance(g.skills, TREASURE_CHANCE, false)).toBe(0);
+    expect(treasureChance(g.skills, TREASURE_CHANCE, true)).toBe(0.2);
     g.skills.setProfession("fishing", "fisher");
     g.skills.setTopProfession("fishing", "pirate");
-    expect(treasureChance(g.skills, TREASURE_CHANCE)).toBeCloseTo(0.4);
+    expect(treasureChance(g.skills, TREASURE_CHANCE, false)).toBe(0.1);
+    expect(treasureChance(g.skills, TREASURE_CHANCE, true)).toBeCloseTo(0.4);
   });
 
   it("Mariner pots never give junk, Luremaster pots need no bait", () => {

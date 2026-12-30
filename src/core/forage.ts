@@ -7,6 +7,7 @@ import {
   pickForage,
   tableCapOf,
   type ForageArea,
+  type WeightedForage,
 } from "./forageareas";
 import { tileKey } from "./tilekey";
 
@@ -115,7 +116,8 @@ export class ForageField {
    * Scatter the day's goods on a map with its own forage area: up to the area's
    * cap of points, each given a good from the weight table of its region
    * (`tableOf`), with no rare chance on top. Without an area for the map this
-   * is the shared pool (`respawn`).
+   * is the shared pool (`respawn`). `extra` goods are laid over the caps
+   * (Tracker), only where the season grows something.
    */
   respawnArea(
     mapId: string,
@@ -124,8 +126,18 @@ export class ForageField {
     tableOf: (spot: Spot) => string,
     random: () => number,
     area: ForageArea | undefined = forageAreaOf(mapId),
+    extra = 0,
   ): void {
-    if (area === undefined) return this.respawn(season, spots, random);
+    if (area === undefined) {
+      this.respawn(season, spots, random);
+      const goods = FORAGE.filter(
+        (f) => f.seasons.includes(season) && !f.bush && !f.rare,
+      );
+      this.layExtra(extra, spots, random, () =>
+        goods.map((f) => ({ id: f.id, weight: 1 })),
+      );
+      return;
+    }
     this.found.clear();
     // A patch fills every point of its region and stays out of the cap.
     const pool: Spot[] = [];
@@ -166,6 +178,28 @@ export class ForageField {
       fill(spots, whole + (random() < cap - whole ? 1 : 0));
     }
     fill(shared, forageCap(area, season));
+    this.layExtra(extra, pool, random, (spot) => {
+      const table = tableOf(spot);
+      const cap = tableCapOf(area, table, season) ?? forageCap(area, season);
+      return cap > 0 ? forageWeights(area, table, season) : [];
+    });
+  }
+
+  /** Lay up to `n` more goods on free spots that grow something (`goodsAt`). */
+  private layExtra(
+    n: number,
+    spots: Spot[],
+    random: () => number,
+    goodsAt: (spot: Spot) => WeightedForage[],
+  ): void {
+    const open = spots.filter(
+      (s) => !this.itemAt(s.x, s.y) && goodsAt(s).length > 0,
+    );
+    for (let i = 0; i < n && open.length > 0; i++) {
+      const spot = open.splice(Math.floor(random() * open.length), 1)[0]!;
+      const id = pickForage(goodsAt(spot), random);
+      if (id !== undefined) this.lay(spot.x, spot.y, id);
+    }
   }
 
   /** Put one good on the ground. */

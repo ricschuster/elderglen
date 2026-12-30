@@ -648,10 +648,14 @@ export class FishingScene extends Phaser.Scene {
   private startFight(fish: FishDef): void {
     const b = { fish };
     this.phase = "fight";
-    // One fight in five with the Magpie Hook shows a chest in the bar.
+    // A chest may show in the bar: with the Magpie Hook, or for a Treasure finder.
+    const chance = treasureChance(
+      this.state.skills,
+      TREASURE_CHANCE,
+      this.effects.treasure,
+    );
     this.chestPrize =
-      this.effects.treasure &&
-      Math.random() < treasureChance(this.state.skills, TREASURE_CHANCE)
+      chance > 0 && Math.random() < chance
         ? pickTreasure(this.state.skills.level("fishing"), Math.random)
         : undefined;
     this.fight = new Fight(

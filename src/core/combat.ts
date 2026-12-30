@@ -40,7 +40,7 @@ export const NIMBLE_GRACE = 2.5;
 export const BULWARK_HEALTH = 25;
 export const HEAVY_HAND_BONUS = 0.15;
 export const QUICKSTEP_FACTOR = 2 / 3;
-export const LUCKY_STRIKE_CHANCE = 0.1;
+export const LUCKY_STRIKE_CHANCE = 0.25;
 
 export const maxHealth = (combatLevel = 0): number =>
   BASE_HEALTH + HEALTH_PER_LEVEL * combatLevel;
@@ -63,7 +63,7 @@ export const cooldownFor = (skills: Skills, base: number): number =>
 
 /**
  * Damage of one hit: Heavy Hand first, then Lucky Strike doubles it one time in
- * ten. `random` is injectable, as every combat roll is. Only rolls with the
+ * four. `random` is injectable, as every combat roll is. Only rolls with the
  * profession, so other farmers never spend a roll.
  */
 export function hitDamageFor(

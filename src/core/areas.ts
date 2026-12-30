@@ -14,6 +14,7 @@ import { FruitTrees } from "./fruittrees";
 import { GroundItems } from "./ground";
 import { Machines } from "./machines";
 import type { FarmMap, TreeSpot } from "./map";
+import { extraForage } from "./professions";
 import { Rocks, ROCK_KINDS, type RockKind } from "./rocks";
 import { nightlySpawns, spawnTableOf, type Spawn } from "./spawns";
 import { Sprinklers } from "./sprinklers";
@@ -295,6 +296,8 @@ export function respawnAreaForage(
         ),
         (s) => map.forageTableAt(s.x, s.y),
         random,
+        undefined,
+        extraForage(g.skills),
       );
     if (ARTIFACT_AREAS.includes(id) && !(keepLoaded && w.spots.loaded)) {
       const free = (s: Spot) => emptyAt(w, s.x, s.y);
