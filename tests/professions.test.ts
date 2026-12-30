@@ -7,7 +7,7 @@ import {
   nextBarIn,
   smelt,
 } from "../src/core/furnace";
-import { CRACK_FEE, crackGeode, geodeFee } from "../src/core/geodes";
+import { CRACK_FEE, crackGeode, geodeFee, packSeed } from "../src/core/geodes";
 import { barById } from "../src/core/ore";
 import {
   bonusGeodeChance,
@@ -319,6 +319,18 @@ describe("mining level 10 professions", () => {
     hound.money = 0;
     hound.inventory.add("geode");
     expect(crackGeode(hound, () => 0.99).ok).toBe(false);
+  });
+
+  it("a free crack changes the roll for the next geode of the day", () => {
+    const hunter = miner("rockhound", "geodehunter");
+    hunter.inventory.add("geode");
+    const before = packSeed(hunter.inventory.save());
+    expect(crackGeode(hunter, () => 0.99).ok).toBe(true);
+    hunter.inventory.add("geode");
+    expect(packSeed(hunter.inventory.save())).not.toBe(before);
+    // Where things lie in the pack does not matter.
+    const slots = hunter.inventory.save();
+    expect(packSeed([...slots].reverse())).toBe(packSeed(slots));
   });
 
   const stocked = (top: string) => {

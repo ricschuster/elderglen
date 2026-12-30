@@ -4529,7 +4529,11 @@ export class FarmScene extends Phaser.Scene {
         rod: rodId,
         water: [],
         at: here,
-        guest: { kind: b.kind, ...(b.item ? { item: b.item } : {}) },
+        guest: {
+          kind: b.kind,
+          ...(b.item ? { item: b.item } : {}),
+          ...(b.chest ? { chest: b.chest } : {}),
+        },
       });
     };
     net.sendIntent({

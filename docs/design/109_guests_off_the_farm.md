@@ -136,6 +136,8 @@ fishing), `roomworld.ts` (the gates), `src/net/guestapply.ts` (the guest's copy)
   `catch {miss}`. Trash, finds and the Pearl Lobster have no bar: the scene sends a plain catch at once. The guest's
   fishing assist is a device setting and shapes their own bar. The scene lands nothing locally; the pack changes
   when the host's `player` message arrives. The cast itself is still instant on Use (no charge on the guest).
+  A Treasure finder's chest is the host's roll at the cast: `bite` carries what it holds, the guest's bar shows
+  it, and `catch {chest}` says it was fetched, so the host pays it (2026-12-30).
 - **Ice fishing and the pier.** The host's cast applies the Frostday rules: the lake is shut until it opens
   ("The lake opens at noon."), and a cast into a hole can bring the Frostfin. A guest's
   hole catch now counts for the contest (note 111 decision 5, replacing the earlier "host only"). The pier checks

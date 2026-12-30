@@ -39,7 +39,15 @@ import {
   type Bite,
   type FishDef,
 } from "./fishing";
+import { treasureChance } from "./professions";
 import { REACH_TILES } from "./screens";
+import {
+  giveTreasure,
+  pickTreasure,
+  purseGold,
+  TREASURE_CHANCE,
+  type Treasure,
+} from "./tackle";
 import { landFind } from "./waterfinds";
 import {
   blastCreatures,
@@ -116,6 +124,8 @@ interface Pending {
   pier?: boolean;
   /** A cast into an ice hole of the Forest lake on the Frostday contest. */
   hole?: boolean;
+  /** The chest that shows in the sender's bar: paid if they fetch it. */
+  chest?: Treasure;
 }
 
 /** The creatures of a map and what holds them: a mine floor, or a map with a spawn table. */
@@ -758,6 +768,10 @@ export class RoomPlay {
       if (hole) found = iceBite(found, tutorial, this.env.random);
       if (pier) found = pierBite(found, tutorial, this.env.random, luck);
       g.day.energy.spend(cost);
+      const chest =
+        found.kind === "fish"
+          ? this.rollChest(g, v.kind === "town")
+          : undefined;
       const share = isNum(intent.distance)
         ? Math.min(Math.max(intent.distance, 0), 1)
         : 0.5;
@@ -768,10 +782,16 @@ export class RoomPlay {
         map: v.id,
         ...(pier ? { pier } : {}),
         ...(hole && kind === "forest-lake" ? { hole: true } : {}),
+        ...(chest ? { chest } : {}),
       });
       const msg =
         found.kind === "fish"
-          ? ({ t: "bite", kind: "fish", item: found.fish.id } as const)
+          ? ({
+              t: "bite",
+              kind: "fish",
+              item: found.fish.id,
+              ...(chest ? { chest } : {}),
+            } as const)
           : found.kind === "trash" || found.kind === "find"
             ? ({ t: "bite", kind: found.kind, item: found.item } as const)
             : ({ t: "bite", kind: found.kind } as const);
@@ -780,7 +800,22 @@ export class RoomPlay {
     });
   }
 
-  /** The catch: the guest's bar fight ended (`perfect`) or the fish got away (`miss`). */
+  /**
+   * The chest a Treasure finder may see in the bar (guests fish without the Magpie Hook). A town has no ground
+   * for an overflowing trinket, so with no room for it beside the fish the chest holds a purse.
+   */
+  private rollChest(g: GameState, town: boolean): Treasure | undefined {
+    const chance = treasureChance(g.skills, TREASURE_CHANCE, false);
+    if (chance <= 0 || this.env.random() >= chance) return undefined;
+    const level = g.skills.level("fishing");
+    const prize = pickTreasure(level, this.env.random);
+    const free = g.inventory.save().filter((s) => !s).length;
+    return prize?.kind === "trinket" && town && free < 2
+      ? { kind: "purse", gold: purseGold(level) }
+      : prize;
+  }
+
+  /** The catch: the guest's bar fight ended (`perfect`, and `chest` when it was fetched) or the fish got away (`miss`). */
   land(by: PlayerId, intent: Intent): string | undefined {
     const p = this.pending.get(by);
     if (!p) return "Nothing is on the line.";
@@ -803,6 +838,8 @@ export class RoomPlay {
               random: this.env.random,
               at,
             });
+          if (def && p.chest && intent.chest === true)
+            giveTreasure(g, p.chest, at);
           if (def && p.pier) rollPearl(g, at, this.env.random);
           if (def && p.hole) this.env.onHoleCatch?.(by);
         } else if (b.kind === "lobster")

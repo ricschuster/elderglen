@@ -14,17 +14,20 @@ import { floorOf } from "../src/core/roommaps";
 import { GameRoomWorld } from "../src/core/roomworld";
 import type { Standing } from "../src/core/screens";
 import { newGame } from "../src/core/save";
+import { choose } from "../src/core/professions";
+import { LEVEL_XP } from "../src/core/skills";
+import { FishLog } from "../src/core/fishing";
 import { TOO_FAR } from "../src/core/roommaps";
 import { DAYS_PER_SEASON } from "../src/core/calendar";
 
 const FARM = farmTypeById("standard").map;
 
-function mk() {
+function mk(random: () => number = () => 0.5) {
   const g = newGame("standard", "separate");
   g.day.clock.day = 30;
   const pos = new Map<string, Standing>();
   const w = new GameRoomWorld(g, {
-    random: () => 0.5,
+    random,
     where: (id) => pos.get(id),
   });
   for (const [id, name] of [
@@ -315,8 +318,8 @@ function claimAs(g: ReturnType<typeof newGame>, id: string, goalId: string) {
 }
 
 describe("fishing on the host", () => {
-  function water() {
-    const t = mk();
+  function water(random?: () => number) {
+    const t = mk(random);
     const map = maps.get("forest");
     let tile: { x: number; y: number } | undefined;
     for (let y = 1; y < map.height - 1 && !tile; y++)
@@ -360,6 +363,41 @@ describe("fishing on the host", () => {
     }
     // Nothing is on the line any more.
     expect(w.apply("p2", { kind: "catch" })).toBe("Nothing is on the line.");
+  });
+
+  it("a Treasure finder's chest is rolled by the host and paid only when it was fetched (note 155)", () => {
+    // 0.05 meets the 1 in 10 and picks a purse.
+    const { g, w, stand, sent, tile } = water(() => 0.05);
+    const cast = (id: string) => {
+      // The first cast of a farm always brings a fish.
+      g.fishing = new FishLog();
+      g.players.get(id).inventory.add("reed-pole", 1);
+      stand(id, "forest", tile.x, tile.y + 1);
+      const to = { map: "forest", x: tile.x, y: tile.y, rod: "reed-pole" };
+      expect(w.apply(id, { kind: "cast", ...to })).toBeUndefined();
+      const bite = sent(id).find((m) => m.t === "bite");
+      if (bite?.t !== "bite" || bite.kind !== "fish")
+        throw new Error("no fish");
+      return bite.chest;
+    };
+    const ann = g.players.get("p2");
+    ann.skills.gain("fishing", LEVEL_XP[9]!);
+    expect(choose(ann.skills, "fishing", "fisher")).toBe(true);
+    expect(choose(ann.skills, "fishing", "pirate")).toBe(true);
+    const money = ann.money;
+    const chest = cast("p2");
+    if (chest?.kind !== "purse") throw new Error("no purse");
+    expect(w.apply("p2", { kind: "catch", chest: true })).toBeUndefined();
+    expect(ann.money).toBe(money + chest.gold);
+    // Not fetched: the fish only.
+    expect(cast("p2")).toBeDefined();
+    expect(w.apply("p2", { kind: "catch" })).toBeUndefined();
+    expect(ann.money).toBe(money + chest.gold);
+    // Without the profession there is no chest, whatever the guest says.
+    const bo = g.players.get("p3").money;
+    expect(cast("p3")).toBeUndefined();
+    expect(w.apply("p3", { kind: "catch", chest: true })).toBeUndefined();
+    expect(g.players.get("p3").money).toBe(bo);
   });
 
   it("refuses a cast from dry ground, too far away, or without the rod", () => {

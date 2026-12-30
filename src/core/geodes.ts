@@ -146,6 +146,20 @@ export function geodeFee(skills: Skills): number {
 
 const fail = (reason: string): Outcome => ({ ok: false, reason });
 
+/** A number for what a pack holds, wherever it lies in it: it changes when a geode turns into its find. */
+export function packSeed(
+  slots: ({ id: string; count: number } | null)[],
+): number {
+  let sum = 0;
+  for (const s of slots) {
+    if (!s) continue;
+    let h = 7;
+    for (const c of s.id) h = (h * 31 + c.charCodeAt(0)) % 1_000_003;
+    sum = (sum + h * s.count) % 1_000_003;
+  }
+  return sum;
+}
+
 /** The smith cracks one geode of a kind from the backpack for the fee, free for a Geode Hunter. */
 export function crackGeode(
   g: GameState,
