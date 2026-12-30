@@ -1,7 +1,7 @@
 # 157 The lantern box
 
-Status: design settled, 2026-12-30. Only a standalone prototype of The Lamplighter is built
-(`npm run proto:lamplighter`, `scripts/prototypes/lamplighter/`). The owner chose the lantern box over a card or tile game at the inn. This note
+Status: design settled and built into the game, 2026-12-30 (see "Built in the game"); waits on the owner's play. The
+prototype stays for tuning (`npm run proto:lamplighter`). The owner chose the lantern box over a card or tile game at the inn. This note
 replaces candidates 1 and 2 of note 11 and keeps its rules: cozy, optional, short, playable by touch, and losing costs nothing.
 
 ## Settled with the owner (2026-12-30)
@@ -65,7 +65,7 @@ options; what moths are for was not clear.
 
 ## To be checked
 
-- **The clock** stands still while playing alone. With guests in the game it runs on, as it does for menus (to be checked).
+- Feel under the thumb, and the gamepad (read by the scene itself, not yet tried with one).
 
 ## Build outline
 
@@ -80,6 +80,19 @@ options; what moths are for was not clear.
 
 - Numbers (speed, jump, oil for a life, villagers' distances): tuned once the plain version can be played.
 - Sketch: `art-source/build/review/inn-game-1-lantern-box.png` (rough, not final art).
+
+## Built in the game (2026-12-30)
+
+- Rules in `src/core/lamplighter.ts`, a game in play in `lanterngame.ts`, what the box keeps in `lanternbox.ts`; the screen
+  is `src/scenes/LanternBoxScene.ts`, its pictures `lantern-art.ts`. Playtest: `scripts/playtest/lantern-box.mjs`.
+  Debug stage `lantern-box`; the Story page jumps to any stretch or counts the win.
+- **Changes to the rules above:** the moth life comes at once with the third moth of a part; the end of a part only refills.
+  Moving boards are log rafts over a river. Stretch 8 is 45 seconds. The game runs at Normal and the easier setting; the
+  pace choice and the prototype's debug screen do not ship.
+- The clock stands still when playing alone and runs on while a guest plays. The box keeps a run when left; leaving just
+  before a fall therefore keeps the life.
+- **Achievements** (note 38), named to fit a box: The Twelfth Lamp Lit, and Never Went Out (secret, standard setting). Their
+  hats have no art, so neither gives a hat; the box as furniture is the reward.
 
 ## Done means (goal set by the owner, 2026-12-30)
 

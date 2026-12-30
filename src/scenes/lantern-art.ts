@@ -169,6 +169,7 @@ export class LanternArt {
   }[] = [];
   private floats: { x: number; y: number; text: string; age: number }[] = [];
   private game: LanternGame | null = null;
+  private readonly letters = new Map<string, HTMLCanvasElement>();
 
   constructor(private readonly scene: Phaser.Scene) {
     if (scene.textures.exists(SCREEN_KEY)) scene.textures.remove(SCREEN_KEY);
@@ -580,17 +581,37 @@ export class LanternArt {
     }
   }
 
+  /** Words with hard edges, as pixel letters: a canvas smooths them, so it is drawn once and cut. */
   private text(
     words: string,
     x: number,
     y: number,
     align: CanvasTextAlign = "left",
   ): void {
-    this.ctx.font = `10px ${FONT}`;
-    this.ctx.textAlign = align;
-    this.ctx.textBaseline = "top";
-    this.ctx.fillStyle = INK;
-    this.ctx.fillText(words, Math.round(x), Math.round(y));
+    const made = this.lettering(words);
+    const left = align === "center" ? x - made.width / 2 : x;
+    this.ctx.drawImage(made, Math.round(left), Math.round(y));
+  }
+
+  private lettering(words: string): HTMLCanvasElement {
+    const known = this.letters.get(words);
+    if (known) return known;
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true })!;
+    ctx.font = `10px ${FONT}`;
+    canvas.width = Math.max(1, Math.ceil(ctx.measureText(words).width));
+    canvas.height = 12;
+    ctx.font = `10px ${FONT}`;
+    ctx.textBaseline = "top";
+    ctx.fillStyle = INK;
+    ctx.fillText(words, 0, 0);
+    const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    for (let i = 3; i < data.data.length; i += 4)
+      data.data[i] = data.data[i]! > 110 ? 255 : 0;
+    ctx.putImageData(data, 0, 0);
+    if (this.letters.size > 200) this.letters.clear();
+    this.letters.set(words, canvas);
+    return canvas;
   }
 }
 

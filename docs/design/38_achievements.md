@@ -153,8 +153,8 @@ crop data.
 | Reach the bottom in dangerous mode | Down in the Dark | Ember Helm | Slice 3 |
 | Obtain the best weapon | Ash Crown | Crown hat | Slice 3 |
 | Finish every slayer goal | Valley's Guard | Warden's Cap | Slice 3 |
-| Beat the arcade game | Cabinet Champion | An arcade cabinet as furniture, and the Token Cap hat | When the minigame exists |
-| Beat it without dying (secret) | Clean Run | Steady Hand Cap | When the minigame exists |
+| Light all twelve lamps at the lantern box | The Twelfth Lamp Lit | The lantern box as furniture (Token Cap when its art exists) | Built (note 157) |
+| Do it without losing a life (secret) | Never Went Out | None yet (Steady Hand Cap when its art exists) | Built (note 157) |
 
 Stardew's bottom-of-the-mines reward is a key that opens a later area. Ours has
 no such area, so the hat is the reward unless the mines design adds an unlock. Our arcade game is a minigame in
