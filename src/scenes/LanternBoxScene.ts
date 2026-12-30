@@ -35,7 +35,15 @@ import {
 import { centreView, WINDOW_FILL } from "./panel";
 import { STATE_KEY } from "./state";
 import { loadDeviceSettings } from "./storage";
-import { button, FONT, INK, panel, TEXT, type UiButton } from "./ui-kit";
+import {
+  button,
+  FONT,
+  fontPx,
+  INK,
+  panel,
+  TEXT,
+  type UiButton,
+} from "./ui-kit";
 
 const { rules } = content;
 /** Midnight, in the clock's minutes. */
@@ -67,8 +75,9 @@ const HOW_TO = [
   "Jump: tap, click or press. Hold to jump further.",
   "Lamps: light all twelve. A lost life goes back to the last lamp.",
   `Oil: every ${rules.oilForLife} drops is one more life.`,
-  `Moths: catch all ${rules.partMoths} of a part for one more life.`,
+  `Moths: ${rules.partMoths} fly in every ${rules.partSize} lamps. Catch all ${rules.partMoths} for one more life.`,
   `Lives: lamps 3, 6 and 9 fill them up. Lose them all and you start again.`,
+  "Prize: light all twelve and win a lantern box for your own house.",
   "Easier setting: slower, less wind and more lives. Same prize.",
 ];
 
@@ -132,6 +141,7 @@ export class LanternBoxScene extends Phaser.Scene {
       .setDepth(-2);
     this.cabinet = this.add.graphics().setDepth(-1);
     this.art = new LanternArt(this);
+    if (onTouch()) this.art.press = "Tap";
     this.picture = this.add
       .image(MENU_W / 2, MENU_H / 2, this.art.key)
       .setDepth(-0.8);
@@ -290,7 +300,8 @@ export class LanternBoxScene extends Phaser.Scene {
       }
     }
     const still = this.page === "paused";
-    this.letter(this.art.draw(this.game_, still ? 0 : dt));
+    const quiet = this.page !== "game";
+    this.letter(this.art.draw(this.game_, still ? 0 : dt, quiet));
   }
 
   // ---- input
@@ -520,8 +531,8 @@ export class LanternBoxScene extends Phaser.Scene {
   private words(text: string, y: number, title = false, wrap = 520): number {
     const t = this.add
       .text(MENU_W / 2, y, text, {
-        ...(title ? TEXT.title : TEXT.body),
-        color: title ? INK.ink : INK.inkSoft,
+        ...(title ? (onTouch() ? fontPx(4) : TEXT.title) : bodyText()),
+        color: INK.ink,
         align: "center",
         wordWrap: { width: wrap },
       })
@@ -548,21 +559,22 @@ export class LanternBoxScene extends Phaser.Scene {
       this.buttons.push({ ui, choice });
     });
     // The marker shows where the keys are; by touch there are none to show.
-    this.drawMarker(loadDeviceSettings().profile !== "touch");
+    this.drawMarker(!onTouch());
   }
 
   private menuPage(): void {
-    const top = this.card(600, 500, "The Lamplighter");
+    const top = this.card(640, 520, "The Lamplighter");
     const run = this.box[this.slot];
     const line = this.firstVisit
       ? LANTERN_FIRST_LINE
       : run
         ? `Lamps lit: ${run.lamps} of ${LAMPS}. Lives: ${run.lives}.`
         : "Carry the flame and light twelve lamps.";
-    this.words(line, top + 78);
+    let y = this.words(line, top + 72, false, 580);
+    if (this.box.won) this.wonMark(MENU_W / 2 + 230, top + 30);
     const time = this.timeWords();
     if (time) {
-      this.words(time, top + 104);
+      y = this.words(time, y);
       this.timeLine = this.things.at(-1) as Phaser.GameObjects.Text;
     }
     this.choices(
@@ -584,26 +596,42 @@ export class LanternBoxScene extends Phaser.Scene {
         { label: "How to play", act: () => this.show("howto") },
         { label: "Leave", act: () => this.leave() },
       ],
-      top + 134,
+      Math.max(top + 134, y + 10),
       380,
       64,
     );
   }
 
+  /** The mark on the menu of one who has lit all twelve. */
+  private wonMark(x: number, y: number): void {
+    this.things.push(
+      this.add
+        .text(x, y, "Won", {
+          ...TEXT.body,
+          color: INK.ink,
+          backgroundColor: "#f0d040",
+          padding: { x: 8, y: 2 },
+        })
+        .setOrigin(0.5, 0),
+    );
+  }
+
   private howToPage(): void {
-    const top = this.card(720, 460, "How to play");
-    let y = top + 88;
-    for (const line of HOW_TO) y = this.words(line, y, false, 640) + 14;
-    this.choices([{ label: "Back", act: () => this.toMenu() }], top + 388, 220);
+    const top = this.card(780, 520, "How to play");
+    let y = top + 82;
+    const gap = onTouch() ? 6 : 14;
+    for (const line of HOW_TO) y = this.words(line, y, false, 700) + gap;
+    this.choices([{ label: "Back", act: () => this.toMenu() }], top + 448, 220);
   }
 
   private table(y: number): void {
     const rows = lanternBoard(this.box.best);
     const half = Math.ceil(rows.length / 2);
+    const step = onTouch() ? 29 : 24;
     rows.forEach((r, i) => {
       const x = i < half ? 250 : 530;
-      const at = y + (i % half) * 24;
-      const style = { ...TEXT.body, color: r.you ? INK.gold : INK.ink };
+      const at = y + (i % half) * step;
+      const style = { ...bodyText(), color: r.you ? INK.gold : INK.ink };
       this.things.push(
         this.add.text(x, at, r.name, style),
         this.add.text(x + 180, at, String(r.score), style).setOrigin(1, 0),
@@ -612,7 +640,7 @@ export class LanternBoxScene extends Phaser.Scene {
   }
 
   private boardPage(): void {
-    const top = this.card(640, 500, "The endless road");
+    const top = this.card(640, 520, "The endless road");
     this.words("One flame. The villagers have tried it.", top + 78);
     this.table(top + 118);
     this.choices(
@@ -620,7 +648,7 @@ export class LanternBoxScene extends Phaser.Scene {
         { label: "Start", act: () => this.startEndless() },
         { label: "Back", act: () => this.toMenu() },
       ],
-      top + 320,
+      top + 340,
       300,
       60,
     );
@@ -646,7 +674,7 @@ export class LanternBoxScene extends Phaser.Scene {
     if (run) {
       const top = this.card(560, 300, "The flame is out");
       this.words(
-        `All lives are gone. You reached lamp ${Math.min(run.lamps + 1, LAMPS)} of ${LAMPS}.`,
+        `All lives are gone. You lit ${run.lamps} of ${LAMPS} lamps.`,
         top + 90,
       );
       this.choices(
@@ -663,7 +691,7 @@ export class LanternBoxScene extends Phaser.Scene {
       );
       return;
     }
-    const top = this.card(640, 520, `Score ${game.score}`);
+    const top = this.card(640, 530, `Score ${game.score}`);
     this.words(
       `${game.distance} paces, ${game.endlessOil} oil, ${game.endlessMoths} moths.${this.newBest ? " Your best yet." : ""}`,
       top + 76,
@@ -674,7 +702,7 @@ export class LanternBoxScene extends Phaser.Scene {
         { label: "Again", act: () => this.startEndless() },
         { label: "Back to the box", act: () => this.toMenu() },
       ],
-      top + 322,
+      top + 344,
       300,
       60,
     );
@@ -715,6 +743,11 @@ export class LanternBoxScene extends Phaser.Scene {
     });
   }
 }
+
+const onTouch = (): boolean => loadDeviceSettings().profile === "touch";
+
+/** The cards' body text: a step larger on touch, where the screen is small in the hand. */
+const bodyText = () => (onTouch() ? { ...TEXT.body, ...fontPx(3) } : TEXT.body);
 
 /** The buttons down on any gamepad, by their standard numbers. */
 function heldOnPads(): Set<number> {

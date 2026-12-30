@@ -78,7 +78,7 @@ export const SPRITES = {
   lit: s("lamp-lit", [12, 48]),
   oil: s("oil-flask", [6, 6]),
   moth: s("moth-0 moth-1 moth-2 moth-1", [8, 7], 80),
-  mothCounted: s("moth-1", [0, 0]),
+  mothCounted: s("moth-caught", [0, 0]),
   mothEmpty: s("moth-empty", [0, 0]),
   life: s("flame-icon", [0, 0]),
   stone: s("stone-0 stone-1 stone-2", [6, 10]),
@@ -186,6 +186,8 @@ export class LanternArt {
   private floats: { x: number; y: number; text: string; age: number }[] = [];
   private game: LanternGame | null = null;
   private words: Word[] = [];
+  /** What this device calls the jump: "Tap" on touch. */
+  press = "Press";
 
   constructor(private readonly scene: Phaser.Scene) {
     if (scene.textures.exists(SCREEN_KEY)) scene.textures.remove(SCREEN_KEY);
@@ -217,8 +219,11 @@ export class LanternArt {
       });
   }
 
-  /** Draws the picture and says what words go on it. `dt` is 0 while the game is paused. */
-  draw(game: LanternGame | null, dt: number): Word[] {
+  /**
+   * Draws the picture and says what words go on it. `dt` is 0 while the game is paused, and
+   * `quiet` leaves the banner off, so it does not stick out round a card.
+   */
+  draw(game: LanternGame | null, dt: number, quiet = false): Word[] {
     this.words = [];
     if (game !== this.game) {
       this.game = game;
@@ -243,12 +248,12 @@ export class LanternArt {
       this.put(SPRITES.lit, 60, GROUND);
       this.rect(0, GROUND, PICTURE_W, PICTURE_H - GROUND);
       this.tufts(0, PICTURE_W, GROUND, 0);
-    } else this.play(game);
+    } else this.play(game, quiet);
     this.tex.refresh();
     return this.words;
   }
 
-  private play(game: LanternGame): void {
+  private play(game: LanternGame, quiet: boolean): void {
     const { level, hero } = game;
     const warmth = game.isEndless
       ? Math.min(1, 0.3 + game.distance / 700)
@@ -285,7 +290,8 @@ export class LanternArt {
       game.phase === "lit" ||
       game.phase === "out" ||
       (game.phase === "play" && game.timer > 0);
-    if (show) this.banner(game.message, 60);
+    if (show && !quiet)
+      this.banner(game.message.replace("{press}", this.press), 60);
   }
 
   private world(
@@ -458,11 +464,13 @@ export class LanternArt {
 
   private hud(game: LanternGame): void {
     const run = game.run!;
-    for (let i = 0; i < LAMPS; i++) {
-      const x = 6 + i * 9 + Math.floor(i / rules.partSize) * 4;
-      this.rect(x, 6, 7, 10);
-      this.rect(x + 2, 8, 3, 6, i < run.lamps ? "#fffbe0" : "#8a5a36");
-    }
+    this.rect(3, 3, 124, 15, PAPER);
+    for (let i = 0; i < LAMPS; i++)
+      this.lampMark(
+        6 + i * 9 + Math.floor(i / rules.partSize) * 4,
+        5,
+        i < run.lamps,
+      );
     const fx = game.lifeChange;
     // A flame and the number of lives, always in the same place.
     this.rect(5, 19, 35, 16, PAPER);
@@ -489,6 +497,18 @@ export class LanternArt {
         96 + i * 17,
         19,
       );
+  }
+
+  /** A small street lamp, 7 by 11: its glass dark, or bright with a glow round it. */
+  private lampMark(x: number, y: number, lit: boolean): void {
+    if (lit) this.disc(x + 3, y + 4, 5, "rgba(255,150,20,0.6)");
+    this.rect(x + 3, y, 1, 1);
+    this.rect(x + 2, y + 1, 3, 1);
+    this.rect(x + 1, y + 2, 5, 5);
+    this.rect(x + 3, y + 7, 1, 3);
+    this.rect(x + 2, y + 10, 3, 1);
+    this.rect(x + 2, y + 3, 3, 3, lit ? "#ffd23c" : "#5a3a30");
+    if (lit) this.rect(x + 3, y + 4, 1, 2, "#fffbe0");
   }
 
   private scoreLine(game: LanternGame): void {

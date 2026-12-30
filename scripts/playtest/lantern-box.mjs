@@ -396,7 +396,112 @@ async function tablet(name, viewport) {
   }
 }
 
+// ---- a finger on the box itself, in every scheme that walks by tap
+
+async function tapping(scheme) {
+  const {
+    b,
+    p: page,
+    errs,
+  } = await launch({
+    fresh: true,
+    profile: "touch",
+    scheme,
+    context: { ...TABLET },
+  });
+  p = page;
+  // Some steps off the box, with it on the screen.
+  let home = [];
+  const stand = async (map) => {
+    const [x, y] = map === "inn" ? [21, 19] : (home ?? []);
+    await game(
+      (g, farm, a) => {
+        farm.scene.restart({ map: a[0], entry: "door", x: a[1], y: a[2] });
+      },
+      [map, x, y],
+    );
+    await sleepMs(1200);
+  };
+  const boxImage = () =>
+    game((g, farm) => {
+      const i = farm.sprites.find((o) =>
+        /^lantern-box-\d$/.test(o.texture?.key),
+      );
+      if (!i) return null;
+      const c = farm.cameras.main;
+      const at = (x, y) => ({
+        x: (x - c.worldView.x) * c.zoom + c.x,
+        y: (y - c.worldView.y) * c.zoom + c.y,
+      });
+      const tag = farm.labelTags.find(
+        (t) => t.o.visible && t.o.text === "Lantern box",
+      );
+      const t = tag?.o.getBounds();
+      return {
+        tile: { x: i.x, y: i.y },
+        cabinet: at(i.x, i.y - 16),
+        screen: at(i.x - 4, i.y - 24),
+        tag: t && at(t.centerX, t.centerY),
+      };
+    });
+  // The camera follows the farmer, so the box is looked up again for each tap.
+  const tapOpens = async (map, spot) => {
+    await stand(map);
+    const at = (await boxImage())?.[spot];
+    if (!at) return finding(`${scheme} ${map}: no ${spot} to tap`);
+    await p.touchscreen.tap(at.x, at.y);
+    if (
+      await until(
+        `${scheme} ${map}: a tap on the ${spot}`,
+        () => active("lantern-box"),
+        9000,
+      )
+    ) {
+      log("ok:", `${scheme} ${map}: a tap on the ${spot} opens the box`);
+      await press("Leave", true);
+    }
+  };
+  try {
+    await waitHooks(p);
+    await toStage(p, "lantern-box");
+    await waitHooks(p);
+    await sleepMs(1500);
+    for (const spot of ["cabinet", "screen", "tag"])
+      await tapOpens("inn", spot);
+    await stand("house");
+    // To the right of the screen: with a shown joystick, a finger on the left half is the stick's, for everything.
+    // The box two tiles wide, on open floor with room below to stand: then walk to it from there.
+    home = await game((g, farm) => {
+      const open = (x, y) =>
+        !farm.walkBlocked(x, y) && !g.furniture.at("house", x, y);
+      for (let x = 42; x >= 30; x--)
+        for (let y = 34; y >= 31; y--) {
+          const room = [0, 1, 2, 3].every((d) =>
+            [x, x + 1].every((c) => open(c, y + d)),
+          );
+          if (room && g.furniture.add("house", x, y, "lantern-box"))
+            return [x, y + 3];
+        }
+      return null;
+    });
+    expect(!!home, `${scheme}: the box stands in the farm house`);
+    for (const spot of ["cabinet", "screen"]) await tapOpens("house", spot);
+  } finally {
+    for (const e of errs) finding(`page error: ${e}`);
+    await b.close();
+  }
+}
+
 await desktop();
+for (const scheme of [
+  "tapAuto",
+  "tapAim",
+  "tapStickButtons",
+  "tapStickButtonsWeapon",
+  "tapStickWeaponButtons",
+  "tapStick",
+])
+  await tapping(scheme);
 await tablet("tablet", TABLET.viewport);
 await tablet("tablet-small", { width: 960, height: 600 });
 log(findings.length ? `${findings.length} findings` : "no findings");

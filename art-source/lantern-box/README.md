@@ -31,7 +31,7 @@ so the run reads. Sizes follow the prototype: tile 14, hero 20 high.
 | `lamp-unlit`, `lamp-catch-0` to `-2`, `lamp-lit` | 24 x 48 | catch 0 to 2 once, 150 ms each, then lit | foot (12, 48) |
 | `oil-flask` | 12 x 12 | still (bob it in code) | centre (6, 6) |
 | `moth-0` to `-2` | 16 x 14 | 0, 1, 2, 1, 80 ms each | centre (8, 7) |
-| `moth-empty` | 16 x 14 | still, the counter | top left |
+| `moth-caught`, `moth-empty` | 16 x 14 | still, the counter: filled and outline | top left |
 | `flame-icon` | 9 x 12 | still, lives | top left |
 | `stone-0` to `-2` | 12 x 10 | three shapes | base (6, 10) |
 | `tuft-0` to `-2` | 14 x 5 | pick by tile | top left, 4 above the ground line |

@@ -185,6 +185,14 @@ def heroes():
 
 
 # ---------------------------------------------------------------- pickups and road
+def rim(rows):
+    """A light edge along the top and sides of a shape, so it reads against the dark ground."""
+    def empty(x, y):
+        return y < 0 or x < 0 or x >= len(rows[0]) or rows[y][x] == "."
+    return ["".join("A" if c != "." and (empty(x, y - 1) or empty(x - 1, y) or empty(x + 1, y))
+                    else c for x, c in enumerate(row)) for y, row in enumerate(rows)]
+
+
 def moths():
     wings = (  # four round lobes held up, two feelers, a thin body
         [".....#....#.....", "......#..#......", ".###...##...###.", "#FFF#..##..#FFF#",
@@ -205,7 +213,10 @@ def moths():
     a[inner] = 0
     a[a > 0] = IDX["#"]
     a[6:11, 7:9] = IDX["#"]  # the body stays, so the empty place still reads as a moth
+    a[a == IDX["#"]] = IDX["f"]  # a thinner line than a caught one
     write("moth-empty", a)
+    caught = ["".join({"F": "z", "g": "a", "y": "a"}.get(c, c) for c in row) for row in wings[0]]
+    write("moth-caught", grid(16, 14, caught, 0, 1))
 
 
 def small():
@@ -227,15 +238,18 @@ def small():
          "#Z##########", "############", "############", "############", "############"],
     )
     for i, s in enumerate(stones):
-        write(f"stone-{i}", grid(12, 10, s))
-    slabs = (  # a thin ledge of cracked road: flat on top, broken underneath
-        ["##############", "##############", "#####.########", ".####.#######.",
-         ".#####.######.", "..###...####..", "...#.....##..."],
-        ["#####.########", "####..########", "####.#########", ".##..########.",
-         ".###..##.###..", "..##.....##...", "...#.....#....", "..........#..."],
-        [".####.........", ".#####...####.", "..##.#...#.###", "...##.....###.",
-         "......##...#..", ".....#.##.....", "......##...#..", "..#.......##..",
-         "...........#..", ".#....#......."],
+        write(f"stone-{i}", grid(12, 10, rim(s)))
+    # cracked road: a broken light rim, light crack lines and blunt crumbs under it, no points
+    slabs = (
+        ["AAAAAAA.AAAAAA", "######A#######", "#####A########", "#####AA#######",
+         "#######A######", "######A####AA#", "###..#A###..##", "##....####....",
+         "..............", "...##.....##..", "...##........."],
+        ["AAA#AAA.AAAAAA", "###A##.A##A###", "##A##.A###.A##", "##A##.AA###A##",
+         "###A###.A##A##", "##.A##.A###.A#", "##..#..A##..##", "#.....###.....",
+         "..............", "..##.....##...", "..##.....##.##", ".......##...##"],
+        ["..............", "AAA.......AAA.", "####..AAA.####", "###...####..##",
+         "......####....", ".AA...........", ".###......AA..", ".###.....####.",
+         "..........###.", "....AA........", "....##....##..", "..........##.."],
     )
     for i, s in enumerate(slabs):
         write(f"crumble-{i}", grid(14, 12, s))

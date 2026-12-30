@@ -857,8 +857,10 @@ export function drawGround(farm: FarmScene): void {
       farm.sprites.push(image);
       if (keepsake) standKeepsake(farm, image, keepsake, p);
       else if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
-      if (p.id === LANTERN_BOX)
+      if (p.id === LANTERN_BOX) {
         playLoop(farm, image, p.id, CABINET_LOOP, p, cabinetKey);
+        boxGlow(farm, image);
+      }
       if (p.lit && def.light && !frame.lit) drawHearthFlame(farm, p, w, d);
       drawTableItem(farm, p, w, d);
       continue;
@@ -897,6 +899,7 @@ export function drawGround(farm: FarmScene): void {
     const image = put(box.x, box.y, cabinetKey(0)).setX((box.x + 1) * ts);
     standing(farm, image, 30);
     playLoop(farm, image, LANTERN_BOX, CABINET_LOOP, box, cabinetKey);
+    boxGlow(farm, image);
   }
   for (const s of farm.map.services)
     if (s.kind === "camp-chest")
@@ -1735,6 +1738,40 @@ export function drawShrine(farm: FarmScene): void {
     const flame = put(x + wick.x, y + wick.y, flameKey(0), depth + 0.01);
     playLoop(farm, flame, "shrine-flame", FLAME_LOOP, s, flameKey);
   });
+}
+
+const BOX_GLOW = "lantern-box-glow";
+/** The screen's middle, above the cabinet's foot. */
+const BOX_SCREEN = 21;
+
+/** The warm light round the lantern box's screen, by day too, so it is seen past who stands at it (note 157). */
+function boxGlow(farm: FarmScene, box: Phaser.GameObjects.Image): void {
+  if (!farm.textures.exists(BOX_GLOW)) {
+    const tex = farm.textures.createCanvas(BOX_GLOW, 56, 48)!;
+    const c = tex.getContext();
+    c.fillStyle = "rgba(255,176,56,0.11)";
+    // Rings laid over one another, in whole pixels: brightest at the screen.
+    for (const r of [24, 20, 16, 12, 9])
+      for (let dy = -r; dy <= r; dy++) {
+        const w = Math.round(Math.sqrt(r * r - dy * dy) * 1.15);
+        c.fillRect(28 - w, 24 + dy, w * 2, 1);
+      }
+    tex.refresh();
+  }
+  const glow = farm.add
+    .image(box.x, box.y - BOX_SCREEN, BOX_GLOW)
+    .setBlendMode(Phaser.BlendModes.ADD)
+    .setDepth(box.depth + 0.01);
+  farm.uiCamera.ignore(glow);
+  farm.sprites.push(glow);
+  const pulse = farm.tweens.add({
+    targets: glow,
+    alpha: 0.55,
+    duration: 900,
+    yoyo: true,
+    repeat: -1,
+  });
+  glow.once("destroy", () => pulse.remove());
 }
 
 /** The four candle stands in the order they light. */
