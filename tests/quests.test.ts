@@ -210,9 +210,9 @@ describe("the errand achievements", () => {
     g.quests.completed = 9;
     expect(checkAchievements(g)).toEqual([]);
     g.quests.completed = 10;
-    expect(checkAchievements(g).map((a) => a.hat.id)).toEqual(["spotted-bow"]);
+    expect(checkAchievements(g).map((a) => a.hat?.id)).toEqual(["spotted-bow"]);
     g.quests.completed = 40;
-    expect(checkAchievements(g).map((a) => a.hat.id)).toEqual(["hen-mask"]);
+    expect(checkAchievements(g).map((a) => a.hat?.id)).toEqual(["hen-mask"]);
     expect(deliverAll(g, 5)).toBeGreaterThanOrEqual(2);
     const money = g.money;
     openLetter(g, "errand-letter-10");

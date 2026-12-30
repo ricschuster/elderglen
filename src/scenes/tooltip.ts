@@ -1,5 +1,6 @@
 import Phaser from "phaser";
 import type { ItemTip } from "../core/itemtip";
+import { placeTip } from "../core/tipanchor";
 import { isHosted } from "./panel";
 import { HOST_SHIFT, INK, resizeBox, STRIP_H, TEXT, tipBox } from "./ui-kit";
 
@@ -61,6 +62,8 @@ export class Tooltip {
     tip: ItemTip,
     anchor: { x: number; y: number; w: number; h: number },
     bounds: { w: number; h: number },
+    /** A finger is on the anchor. */
+    finger = false,
   ): void {
     this.name.setText(tip.name);
     this.kind.setText(tip.kind).setColor(KIND_INK[tip.kind] ?? INK.inkSoft);
@@ -76,15 +79,16 @@ export class Tooltip {
           4,
       ) * 4;
     resizeBox(this.bg, WIDTH, h);
-    let x = anchor.x + anchor.w / 2 - WIDTH / 2;
     // A menu page is shifted down under the tabs, which are drawn over it.
     const hosted = isHosted(this.scene);
     const top = hosted ? STRIP_H - HOST_SHIFT : 0;
     const bottom = bounds.h - (hosted ? HOST_SHIFT : 0);
-    let y = anchor.y - h - 6;
-    if (y < top + 4) y = anchor.y + anchor.h + 6;
-    x = Math.round(Math.max(4, Math.min(bounds.w - WIDTH - 4, x)));
-    y = Math.round(Math.max(top + 4, Math.min(bottom - h - 4, y)));
+    const { x, y } = placeTip(
+      anchor,
+      { w: WIDTH, h },
+      { x: 0, y: top, w: bounds.w, h: bottom - top },
+      finger,
+    );
     this.bg.setPosition(x, y);
     this.name.setPosition(x + PAD, y + PAD_Y);
     this.kind.setPosition(x + PAD, y + PAD_Y + this.name.height);

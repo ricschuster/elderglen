@@ -935,7 +935,7 @@ describe("per-people catalogues and the start set (note 130 F6b)", () => {
   });
 
   // The window is built into the house since 2026-12-17 (note 135), so eight pieces with the trunk (note 148).
-  it("starts a new game with Oriel's eight pieces placed and none sellable", () => {
+  it("starts a new game with the start pieces and the mirror placed and none sellable", () => {
     const g = newGame();
     const want = [
       "oak-bed",
@@ -946,13 +946,14 @@ describe("per-people catalogues and the start set (note 130 F6b)", () => {
       "pottery-plant",
       "oriel-keepsake",
       "oriel-trunk",
+      "home-mirror",
     ];
     for (const id of want)
       expect(g.furniture.has(id) || g.furniture.stash.includes(id), id).toBe(
         true,
       );
     expect(g.furniture.stash).toEqual([]);
-    expect(g.furniture.count).toBe(8);
+    expect(g.furniture.count).toBe(9);
     expect(g.furniture.has("cottage-window")).toBe(false);
     expect(itemById("oriel-keepsake")?.keep).toBe(true);
     g.inventory.add("oriel-keepsake");

@@ -10,6 +10,13 @@ import {
   setToolTier,
 } from "../src/core/debugedit";
 import { allItems } from "../src/core/items";
+import { HATS } from "../src/core/hats";
+import {
+  DEBUG_WEAR,
+  giveAllWear,
+  takeOffWear,
+  wearNow,
+} from "../src/core/debugedit";
 
 describe("debug search", () => {
   it("looks in every group by name or id, all words", () => {
@@ -66,5 +73,30 @@ describe("debug edits", () => {
     const open = g.hall.bundles.find((b) => b.room === g.hall.rooms[0]!.id)!;
     expect(finishBundle(g, open.id)).toBeUndefined();
     expect(g.hall.complete(open.id)).toBe(true);
+  });
+});
+
+describe("debug hats and clothes", () => {
+  it("lists every hat", () => {
+    expect(DEBUG_WEAR.filter((e) => e.kind === "hat")).toHaveLength(
+      HATS.length,
+    );
+  });
+
+  it("wears one at once, gives all, takes off and clears", () => {
+    const g = newGame();
+    const [first] = DEBUG_WEAR;
+    expect(wearNow(g, "hat", first!.id)).toBe(true);
+    expect(g.wardrobe.worn).toBe(first!.id);
+    giveAllWear(g, "hat");
+    expect(g.wardrobe.list()).toHaveLength(HATS.length);
+    expect(g.wardrobe.worn).toBe(first!.id);
+    takeOffWear(g, "hat");
+    expect(g.wardrobe.worn).toBeUndefined();
+    const shirt = DEBUG_WEAR.find((e) => e.kind === "shirt")!;
+    wearNow(g, "shirt", shirt.id);
+    g.wardrobe.clear("hat");
+    expect(g.wardrobe.list()).toEqual([]);
+    expect(g.wardrobe.shirtWorn).toBe(shirt.id);
   });
 });

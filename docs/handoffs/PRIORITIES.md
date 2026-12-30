@@ -9,7 +9,7 @@ session log here; the handoffs hold that.
 
 ## NOW: build work (order set by the owner, 2026-12-29)
 
-1. **Design with the owner:** the card or tile game at the inn (note 155, "Small games").
+1. **Design with the owner:** the next build work.
 
 What is not built yet is in `PRIORITIES_LATER.md`.
 
@@ -17,7 +17,9 @@ What is not built yet is in `PRIORITIES_LATER.md`.
 
 In this order. Nothing here blocks the build work above.
 
-0. **Ring 1 changes** (notes 155 and 156, handoff `2026-12-30.md`): charms, effect badges, professions, names and the
+0. **The lantern box** (note 157), built: play The Lamplighter at the box in the inn (debug stage `lantern-box`), feel and
+   sound; pictures `lantern-ingame-*.png`. Also the **mirror** at home (note 158) and the fixes in handoff `2026-12-30b.md`.
+   And the **Ring 1 changes** (notes 155 and 156, handoff `2026-12-30.md`): charms, effect badges, professions, names and the
    hall keepsakes (`keepsakes-ingame-*.png`), in play.
 1. **Berry bushes** (note 152) and the **tool pictures** (#1194), both built 2026-12-29. Debug stages `berries-hearthwell` and
    `berries-forest`; pictures `berry-bushes.png`, `berry-ingame-*.png` and `tool-grades-*.png` in `art-source/build/review/`.

@@ -58,6 +58,7 @@ const SERVICES: Record<string, string> = {
   furnace: "Furnace",
   mailbox: "Mailbox",
   bed: "Bed",
+  "lantern-box": "Lantern box",
   cooking: "Stove",
   "weather-glass": "Weather Glass",
   carpenter: "Carpenter",
@@ -154,6 +155,8 @@ export function serviceLabel(kind: string, id: string): string | undefined {
   // The shrine's four stands share its kind; only the stone carries the name, so
   // the label shows once (an empty label draws no tag).
   if (kind === "shrine" && id !== "shrine-stone") return "";
+  // Two tiles wide, one name.
+  if (kind === "lantern-box" && id !== "lantern-box") return "";
   return SERVICES[kind];
 }
 

@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { SFX, AMBIENT, INSTRUMENTS } from "./recorded.mjs";
+import { SOURCES as LANTERN } from "./music/lantern.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { sources } = JSON.parse(
@@ -29,6 +30,8 @@ for (const [id, d] of Object.entries(SFX))
     }
   });
 for (const [id, a] of Object.entries(AMBIENT)) add(a.src, `ambient/${id}.ogg`);
+// The lantern box tune: which samples its notes are read from.
+for (const src of LANTERN(INSTRUMENTS)) add(src, "music/lantern-box.ogg");
 
 const cell = (s) => s.replace(/\|/g, "/").replace(/([*_[\]<>])/g, "\\$1");
 const rows = [...uses]

@@ -1,3 +1,4 @@
+import { HAT_HOW } from "../core/hats";
 import { dateOf } from "../core/calendar";
 import {
   buyAtCounter,
@@ -72,7 +73,7 @@ export class FairScene extends CounterScene {
 
   private bought(e: CounterEntry): void {
     audio.sfx("money.buy");
-    this.say(`You buy the ${counterName(e)}.`);
+    this.say(`You buy the ${counterName(e)}.${e.hat ? ` ${HAT_HOW}` : ""}`);
   }
 
   private purchase(f: Festival, e: CounterEntry): void {

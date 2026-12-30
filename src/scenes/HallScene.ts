@@ -11,7 +11,7 @@ import {
   type BundleItem,
 } from "../core/bundles";
 import { splitQuality } from "../core/quality";
-import { hatById } from "../core/hats";
+import { hatById, HAT_HOW } from "../core/hats";
 import { allItems, itemById } from "../core/items";
 import {
   CATEGORY_NAMES,
@@ -627,7 +627,7 @@ export class HallScene extends Phaser.Scene {
     });
     if (r === "sent") return;
     if (r) return this.say(r);
-    this.say(`You take the ${hatById(hatId)?.name ?? hatId}.`);
+    this.say(`You take the ${hatById(hatId)?.name ?? hatId}. ${HAT_HOW}`);
   }
 
   private close(): void {

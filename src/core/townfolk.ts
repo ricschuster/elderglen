@@ -1,5 +1,5 @@
+import { giftable } from "./giftable";
 import { mapFiles, maps } from "../content/maps";
-import { isKeepsake } from "./keepsakes";
 import { childById, childrenOn, talkToChild } from "./children";
 import { dateOf } from "./calendar";
 import { clockText } from "./clock";
@@ -27,11 +27,6 @@ import {
   whereAt,
 } from "./villagers";
 import { tileKey } from "./tilekey";
-import { isWeapon } from "./combat";
-import { bootsById, ringById } from "./equipment";
-import { RODS } from "./fishing";
-import { HOMEWARD_PIN } from "./items";
-import { isToolId } from "./toolitems";
 
 /**
  * Villagers in the scenes (#599 slice 3, notes 79 and 80). Pure: who stands on
@@ -286,18 +281,7 @@ export interface MeetResult {
   kiss?: boolean;
 }
 
-/**
- * Whether a thing in hand is handed over as a gift. What the farmer works, fights or dresses with never is: a tap on
- * the shopkeeper with the rod in hand gave the rod away for good (note 148, player 30).
- */
-export const giftable = (id: string): boolean =>
-  !isToolId(id) &&
-  !isKeepsake(id) &&
-  id !== HOMEWARD_PIN &&
-  !isWeapon(id) &&
-  !RODS.some((r) => r.id === id) &&
-  !ringById(id) &&
-  !bootsById(id);
+export { giftable };
 
 /** How a gift went down, after the person's name. */
 const GIFT_NOTE: Record<Taste, string> = {

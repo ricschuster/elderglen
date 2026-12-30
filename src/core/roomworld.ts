@@ -20,6 +20,8 @@ import {
 } from "./cabins";
 import { advanceCabinBuilds } from "./cabinhome";
 import { giveBedroomBeds } from "./bedroombed";
+import { faceOf } from "./look";
+import { giveMirrors } from "./mirror";
 import {
   bedAt,
   homeData,
@@ -33,6 +35,7 @@ import { HOME_PLACE_KINDS } from "./homeplace";
 import { HOUSE_MAP, HOUSE_UPGRADE_NAMES, isHouseMap } from "./house";
 import { isFarmMap, resolveMapId } from "./farmtypes";
 import { asPlayer } from "./asplayer";
+import { LETTERS, queueMail } from "./mail";
 import { weddingBlock, weddingMorning } from "./courtship";
 import { divorceMorning, divorceReportLines } from "./divorce";
 import { spouseMorning, spouseReportLines } from "./spouse";
@@ -291,6 +294,9 @@ export class GameRoomWorld implements RoomWorld {
     giveStartKit(rec.inventory, this.g.farmType);
     this.names.set(id, name);
     this.tracker.add(id);
+    // Their own face from the start, and a mirror in their cabin (note 158).
+    rec.face = faceOf(this.g.look);
+    giveMirrors(this.g);
   }
 
   homeOf(id: PlayerId): { x: number; y: number } | undefined {
@@ -711,6 +717,12 @@ export class GameRoomWorld implements RoomWorld {
       // The Feast letter is made at run time, for each player on their own (note 111).
       asPlayer(g, id, () => {
         queueFeastLetter(g, day);
+        // Korvi's box is won by each player on their own (note 157).
+        queueMail(
+          g,
+          day,
+          LETTERS.filter((l) => l.trigger.kind === "lantern-box"),
+        );
         g.mail.deliver(day);
       });
       this.villagerMorning(id);

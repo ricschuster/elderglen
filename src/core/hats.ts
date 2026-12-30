@@ -23,6 +23,10 @@ export function hatById(id: string): HatDef | undefined {
   return HATS.find((h) => h.id === id);
 }
 
+/** Hats are not pack items, so whoever gets one is told where it is. True by mouse and by finger. */
+export const HAT_HOW =
+  "To wear it, open Menu, then Pack, and pick the hat slot.";
+
 /** The key a tint is saved under: `hat:id`, `shirt:id` or `pants:id`. */
 export const tintKey = (kind: "hat" | PieceKind, id: string): string =>
   `${kind}:${id}`;
@@ -114,6 +118,17 @@ export class Wardrobe {
       ...(this.pantsWorn ? { pantsWorn: this.pantsWorn } : {}),
       ...(this.tints.size ? { tints: Object.fromEntries(this.tints) } : {}),
     };
+  }
+
+  /** Forget every piece of a kind, its dyes and what is worn of it. Only the debug menu does this. */
+  clear(kind: "hat" | PieceKind): void {
+    if (kind === "hat") this.owned = [];
+    else if (kind === "shirt") this.shirts = [];
+    else this.pants = [];
+    for (const key of this.tints.keys())
+      if (key.startsWith(`${kind}:`)) this.tints.delete(key);
+    if (kind === "hat") this.worn = undefined;
+    else this.wearPiece(kind, undefined);
   }
 
   /** Restore from a save, dropping unknown pieces and a worn piece not owned. */

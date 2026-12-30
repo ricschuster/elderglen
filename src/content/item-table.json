@@ -2326,6 +2326,12 @@
     "keep": true
   },
   {
+    "id": "home-mirror",
+    "name": "Mirror",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "homeward-pin",
     "name": "Homeward pin",
     "sellPrice": 0,
@@ -2594,6 +2600,12 @@
     "id": "lamp-wick-tin",
     "name": "Lamp wick tin",
     "sellPrice": 65
+  },
+  {
+    "id": "lantern-box",
+    "name": "Lantern box",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "lantern-squid",

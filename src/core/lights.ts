@@ -1,3 +1,5 @@
+import { LANTERN_BOX } from "./lanternbox";
+import { maps } from "../content/maps";
 import { isFarmMap } from "./farmtypes";
 import { canStand, furnitureById, glowTile, isHearth } from "./furniture";
 import { isHouseMap } from "./house";
@@ -194,6 +196,17 @@ export function lightLayer(
       if (hearth ? p.lit === true : darkOutdoors)
         out.push({ ...glowTile(p), radius, onlyAtNight: !hearth });
     }
+  // The lantern box in the inn throws its own light after dark (note 157).
+  if (darkOutdoors && maps.ids.includes(mapId)) {
+    const box = maps.get(mapId).services.find((s) => s.kind === LANTERN_BOX);
+    if (box)
+      out.push({
+        x: box.x + 1,
+        y: box.y,
+        radius: furnitureById(LANTERN_BOX)!.light!,
+        onlyAtNight: true,
+      });
+  }
   const rooms = darkOutdoors ? roomsOf(mapId) : undefined;
   if (rooms)
     // Built-in lamps light themselves at dusk, centred where a wall piece hangs (note 136 V5).

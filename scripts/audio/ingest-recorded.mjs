@@ -5,12 +5,14 @@
 // one loudness (so `gain` in the recipe is the level in the game), encode. Per loop: cut, filter, cross
 // fade the tail into the head, set to the target LUFS. Records the slots in external.json, which
 // build.mjs reads, so a build never renders over them. Run build.mjs afterwards (it writes the manifest).
+// The lantern box tune (music/lantern.mjs) is our own notes on the sampled instruments, made here too.
 import { readFileSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { SR, LOOP_PAD, dcBlock, padLoop } from "./lib/dsp.mjs";
 import { decodeFile, encodeOgg, measureLufs } from "./lib/encode.mjs";
 import { SFX, AMBIENT, INSTRUMENTS } from "./recorded.mjs";
+import { renderLantern } from "./music/lantern.mjs";
 import { DEFS_A } from "./sfx/defs-a.mjs";
 import { DEFS_B } from "./sfx/defs-b.mjs";
 
@@ -142,7 +144,9 @@ for (const id of defs.keys())
   if (!SFX[id]) throw new Error(`no recorded recipe for ${id}`);
 for (const [id, d] of Object.entries(SFX)) {
   if (only && !only.includes(id)) continue;
-  if (!defs.has(id)) throw new Error(`unknown effect id ${id}`);
+  // An id with no synthesised fallback names its own cooldown.
+  const cooldownMs = d.cooldownMs ?? defs.get(id)?.cooldownMs;
+  if (!cooldownMs) throw new Error(`unknown effect id ${id}`);
   for (const f of [
     `${id}.ogg`,
     ...[1, 2, 3, 4, 5].map((v) => `${id}_${v}.ogg`),
@@ -164,7 +168,7 @@ for (const [id, d] of Object.entries(SFX)) {
     gain: +Math.min(1, 10 ** ((d.db - db) / 20)).toFixed(2),
     pitch: d.pitch ?? 0,
     gainJitter: d.gainJitter ?? 0,
-    cooldownMs: defs.get(id).cooldownMs,
+    cooldownMs,
   };
 }
 for (const [id, a] of Object.entries(AMBIENT)) {
@@ -193,6 +197,39 @@ for (const [id, a] of Object.entries(AMBIENT)) {
     gain: a.gain,
     loopStart: LOOP_PAD,
     loopEnd: +(LOOP_PAD + y.length / SR).toFixed(4),
+  };
+}
+if (!only || only.includes("lantern-box")) {
+  // A note is levelled to the same peak whatever its sample, cached: the tune repeats itself.
+  const notes = new Map();
+  const note = (inst, midi, d) => {
+    const key = `${inst} ${midi} ${d}`;
+    if (!notes.has(key)) notes.set(key, layer(["note", inst, midi, { d }]).x);
+    return notes.get(key);
+  };
+  const [left, right] = renderLantern({
+    note,
+    click: layer([406270, 0, 0.08, { hp: 200, lp: 2500 }]).x,
+  }).map((x) => padLoop(x));
+  const both = new Float32Array(left.length * 2);
+  for (let i = 0; i < left.length; i++) {
+    both[i * 2] = left[i];
+    both[i * 2 + 1] = right[i];
+  }
+  const { lufs } = measureLufs(both, 2);
+  // A little under the other tracks (-18), so the soft jump stays clear of the tune.
+  encodeOgg(both, join(out, "music", "lantern-box.ogg"), {
+    ch: 2,
+    q: 4,
+    gainDb: -19 - lufs,
+  });
+  ext.music["lantern-box"] = {
+    file: "music/lantern-box.ogg",
+    gain: 1,
+    loop: true,
+    loopStart: LOOP_PAD,
+    loopEnd: +(left.length / SR - LOOP_PAD).toFixed(4),
+    source: "sampled",
   };
 }
 writeFileSync(extPath, JSON.stringify(ext, null, 2) + "\n");

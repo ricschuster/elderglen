@@ -2,7 +2,7 @@ import mazeData from "../content/maze.json";
 import mazeEvenData from "../content/maze-even.json";
 import lineData from "../content/hollow-eve-lines.json";
 import { dateOf } from "./calendar";
-import { hatById } from "./hats";
+import { hatById, HAT_HOW } from "./hats";
 import { itemById, itemLabel } from "./items";
 import type { GameState } from "./save";
 
@@ -126,7 +126,7 @@ export function openChest(g: GameState): string {
     return "Your pack is too full for the sack. Make room and come back.";
   g.festivalsJoined.push(chestKey(g.day.clock.day));
   if (hatDue && g.wardrobe.add(maze.chestHat!))
-    return `The chest holds a ${hatById(maze.chestHat!)?.name ?? "hat"}.`;
+    return `The chest holds a ${hatById(maze.chestHat!)?.name ?? "hat"}. ${HAT_HOW}`;
   const parts: string[] = [];
   for (const { id, count } of maze.sack) {
     g.inventory.add(id, count);

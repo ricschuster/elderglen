@@ -527,8 +527,20 @@ function cropProspect(g: GameState, c: CropDef, n: number): Prospect {
   const day = g.day.clock.day;
   const what = countWord(c.id, n);
   let growing = 0;
+  let ripe = 0;
   for (const soil of [homeWorld(g).farm, g.greenhouse])
-    for (const { plot } of soil.each()) if (plot.crop?.id === c.id) growing++;
+    for (const { x, y, plot } of soil.each())
+      if (plot.crop?.id === c.id) {
+        growing++;
+        if (soil.isRipe(x, y)) ripe++;
+      }
+  // Ripe ones come first: "keep the parsnips watered" stood over a field ready to pick.
+  if (ripe > 0)
+    return {
+      state: "now",
+      todo: `pick the ripe ${goodWord(c.id)}`,
+      place: "farm",
+    };
   if (growing >= n)
     return {
       state: "growing",

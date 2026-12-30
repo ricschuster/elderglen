@@ -305,6 +305,7 @@ describe("save and sync", () => {
       "other",
       "bedroom-bed-p1",
       "oriel-trunk-given",
+      "mirror-p1",
     ]);
     expect(back.players.get("g2").marriage.stage).toBe("none");
     expect(host.friendship.capHearts(VIL)).toBeGreaterThanOrEqual(10);

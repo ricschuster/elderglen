@@ -777,6 +777,98 @@
       "pitch": 0,
       "gainJitter": 0,
       "cooldownMs": 800
+    },
+    "lantern.jump": {
+      "files": [
+        "sfx/lantern.jump_1.ogg",
+        "sfx/lantern.jump_2.ogg",
+        "sfx/lantern.jump_3.ogg"
+      ],
+      "gain": 0.15,
+      "pitch": 0.05,
+      "gainJitter": 0.1,
+      "cooldownMs": 60
+    },
+    "lantern.land": {
+      "files": [
+        "sfx/lantern.land_1.ogg",
+        "sfx/lantern.land_2.ogg",
+        "sfx/lantern.land_3.ogg"
+      ],
+      "gain": 0.17,
+      "pitch": 0.06,
+      "gainJitter": 0.1,
+      "cooldownMs": 60
+    },
+    "lantern.oil": {
+      "files": ["sfx/lantern.oil_1.ogg", "sfx/lantern.oil_2.ogg"],
+      "gain": 0.34,
+      "pitch": 0.03,
+      "gainJitter": 0,
+      "cooldownMs": 60
+    },
+    "lantern.moth": {
+      "files": ["sfx/lantern.moth.ogg"],
+      "gain": 0.35,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 60
+    },
+    "lantern.life": {
+      "files": ["sfx/lantern.life.ogg"],
+      "gain": 0.63,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 500
+    },
+    "lantern.lamp": {
+      "files": ["sfx/lantern.lamp.ogg"],
+      "gain": 0.79,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 500
+    },
+    "lantern.flame-out": {
+      "files": ["sfx/lantern.flame-out.ogg"],
+      "gain": 0.35,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 300
+    },
+    "lantern.out-of-lives": {
+      "files": ["sfx/lantern.out-of-lives.ogg"],
+      "gain": 0.5,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 1000
+    },
+    "lantern.all-lamps": {
+      "files": ["sfx/lantern.all-lamps.ogg"],
+      "gain": 0.89,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 2000
+    },
+    "lantern.wind": {
+      "files": ["sfx/lantern.wind_1.ogg", "sfx/lantern.wind_2.ogg"],
+      "gain": 0.4,
+      "pitch": 0.04,
+      "gainJitter": 0,
+      "cooldownMs": 800
+    },
+    "lantern.crack": {
+      "files": ["sfx/lantern.crack_1.ogg", "sfx/lantern.crack_2.ogg"],
+      "gain": 0.43,
+      "pitch": 0.05,
+      "gainJitter": 0,
+      "cooldownMs": 200
+    },
+    "lantern.lever": {
+      "files": ["sfx/lantern.lever.ogg"],
+      "gain": 0.73,
+      "pitch": 0,
+      "gainJitter": 0,
+      "cooldownMs": 300
     }
   },
   "ambient": {
@@ -965,6 +1057,14 @@
       "loopStart": 0.5,
       "loopEnd": 126.28,
       "source": "downloaded"
+    },
+    "lantern-box": {
+      "file": "music/lantern-box.ogg",
+      "gain": 1,
+      "loop": true,
+      "loopStart": 0.5,
+      "loopEnd": 80.5,
+      "source": "sampled"
     }
   }
 }

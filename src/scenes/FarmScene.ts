@@ -1,3 +1,4 @@
+import { LANTERN_BOX } from "../core/lanternbox";
 import { itemWords } from "../core/itemwords";
 import { boxTiming, gains, messageKind, NewsLog } from "../core/messages";
 import { deckLift } from "../core/decklift";
@@ -445,7 +446,7 @@ import {
   furnitureById,
   nextTurn,
 } from "../core/furniture";
-import { hatById } from "../core/hats";
+import { hatById, HAT_HOW } from "../core/hats";
 import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { greenhouseHolds } from "../core/greenhouse";
@@ -456,6 +457,7 @@ import {
   iconKey,
   lightStillKey,
   paintPlayer,
+  paintOther,
   TOOL_ICONS,
   toolTierKey,
 } from "./art";
@@ -624,6 +626,7 @@ import {
   swing,
 } from "./farm-combat";
 import { RemotePlayerLayer } from "./remoteplayers";
+import { mirrorAt } from "./farm-tap";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
 import { COLOR, INK, TEXT } from "./ui-kit";
 import { tickKey } from "./tick-key";
@@ -1300,6 +1303,7 @@ export class FarmScene extends Phaser.Scene {
           this.mapId,
           (o) => this.uiCamera.ignore(o),
           () => this.map,
+          (id) => paintOther(this, this.state, id),
         )
       : undefined;
     if (this.net instanceof GuestSession) {
@@ -1308,6 +1312,8 @@ export class FarmScene extends Phaser.Scene {
       this.net.onChange = () => this.render();
       this.net.onNight = (n) => {
         this.inBed = false;
+        // A guest at the lantern box puts it down for the night's report (note 157).
+        this.scene.stop(LANTERN_BOX);
         this.open("report", { lines: n.lines, day: n.day });
       };
       const guest = this.net;
@@ -3084,8 +3090,8 @@ export class FarmScene extends Phaser.Scene {
     const g = this.glints;
     const view = this.cameras.main.worldView;
     const bob = Math.floor(this.time.now / 400) % 2;
-    for (const { x, y, plot } of this.store.soil.each()) {
-      if (!plot.crop || plot.wateredToday || !view.contains(x * ts, y * ts))
+    for (const { x, y } of this.store.soil.each()) {
+      if (!this.store.soil.isThirsty(x, y) || !view.contains(x * ts, y * ts))
         continue;
       const px = x * ts + ts / 2;
       const py = y * ts - 3 + bob;
@@ -3105,8 +3111,8 @@ export class FarmScene extends Phaser.Scene {
     if (!device.touch || !device.parts.tap || !this.growsHere) return false;
     if (held.kind !== "tool" || held.tool !== "can") return false;
     let dry = 0;
-    for (const { plot } of this.store.soil.each())
-      if (plot.crop && !plot.wateredToday && ++dry >= 3) return true;
+    for (const { x, y } of this.store.soil.each())
+      if (this.store.soil.isThirsty(x, y) && ++dry >= 3) return true;
     return false;
   }
 
@@ -3619,6 +3625,7 @@ export class FarmScene extends Phaser.Scene {
     const key = `${this.mapId}:${here.x},${here.y}`;
     if (key === this.placeTile) return;
     this.placeTile = key;
+    const hats = this.state.wardrobe.list();
     const f = walkIntoPlace(
       this.state,
       this.mapId,
@@ -3627,7 +3634,9 @@ export class FarmScene extends Phaser.Scene {
       hallRestored(this.state.hall),
     );
     if (f) {
-      this.message = `You join the ${f.name}.`;
+      // Joining can hand over a hat (the Hat Parade's ribbon).
+      const got = this.state.wardrobe.list().find((id) => !hats.includes(id));
+      this.message = `You join the ${f.name}.${got ? ` You get the ${hatById(got)?.name ?? "hat"}. ${HAT_HOW}` : ""}`;
       this.render();
       // The host's gate counts this player in; it shows "Waiting for ..." until every player is (note 111).
       if (this.net) enterFestivalNet(this, () => undefined);
@@ -4937,7 +4946,7 @@ export class FarmScene extends Phaser.Scene {
       const won = awardIcePrize(this.state, s);
       if (won)
         text =
-          `${text} ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`.trim();
+          `${text} ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ${HAT_HOW} ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`.trim();
       if (finishIceFishing(this.state, s)) homeAfterContest(this);
       this.ice = undefined;
     }
@@ -4993,9 +5002,17 @@ export class FarmScene extends Phaser.Scene {
       const at = this.aimTile();
       const kind = this.map.serviceAt(at.x, at.y)?.kind;
       if (this.guestSharedScreen(at)) return;
+      // The box won from Korvi is played, not lifted, like the one in the inn (note 157).
+      if (
+        isHouseMap(this.mapId) &&
+        this.state.furniture.at(this.mapId, at.x, at.y) === LANTERN_BOX
+      )
+        return this.open(LANTERN_BOX);
       if (animalAction(this, at)) return;
       if (kind && guestMayOpen(kind)) return this.open(kind);
       if (this.bedFaced(at)) return this.askOnBed(at);
+      // The mirror changes only their own face (note 158).
+      if (mirrorAt(this, at)) return this.open("mirror");
       // A campfire or brazier is lit or put out by the host for them: the same Action rule (note 129).
       const fire = kind
         ? undefined

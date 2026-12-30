@@ -937,6 +937,19 @@
       }
     },
     {
+      "id": "lantern-box",
+      "group": "Story",
+      "label": "Stand before the lantern box in the inn",
+      "patch": {
+        "season": "summer",
+        "dayOfSeason": 3,
+        "weather": "sunny",
+        "minutes": 720,
+        "map": "inn",
+        "entry": "lantern_box"
+      }
+    },
+    {
       "id": "heart-event-first",
       "group": "Story",
       "label": "Heart event at 2 hearts: Cordelia, in the hat shop",

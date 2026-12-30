@@ -255,8 +255,8 @@ export class AudioEngine {
     setTimeout(next, 500);
   }
 
-  /** Play an effect by id. Unknown ids are recorded and ignored. */
-  sfx(id: string): void {
+  /** Play an effect by id. Unknown ids are recorded and ignored. `level` plays it softer. */
+  sfx(id: string, level = 1): void {
     const def = SFX[id];
     this.log("sfx", id);
     if (!def) {
@@ -281,7 +281,7 @@ export class AudioEngine {
       src.buffer = buf;
       src.playbackRate.value = j.rate;
       const g = ctx.createGain();
-      g.gain.value = def.gain * j.gain;
+      g.gain.value = def.gain * j.gain * level;
       src.connect(g).connect(this.buses.sfx);
       src.onended = () => {
         this.gate.end(id);

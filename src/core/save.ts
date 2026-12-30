@@ -1,8 +1,10 @@
+import { loadLanternBox, saveLanternBox, type LanternBox } from "./lanternbox";
 import { BerryBushes, type BerrySave } from "./berrybushes";
 import { postKeepsakes } from "./keepsakepost";
 import { cropById } from "./crops";
 import { giveBedroomBeds } from "./bedroombed";
 import { giveTrunk, markTrunkGiven } from "./orieltrunk";
+import { giveMirrors } from "./mirror";
 import { FARM_STORE, GREENHOUSE_STORE } from "./mapstore";
 import {
   PlacedStore,
@@ -256,6 +258,8 @@ export interface WorldState {
   festivalsJoined: string[];
   /** Show tokens from the Harvest Showing, good for the year they were won. */
   showTokens: { year: number; count: number };
+  /** The lantern box's lamps and scores. The local player's own (`players.local.lanternBox`, note 157). */
+  lanternBox: LanternBox;
   /** The farm cave: earnings, the offer and what grows there. */
   cave: FarmCave;
   /** Hats and clothes owned and worn. The local player's own (`players.local.wardrobe`, note 53). */
@@ -406,6 +410,7 @@ export function newGame(
     elderfruit: 0,
     festivalsJoined: [],
     showTokens: { year: 0, count: 0 },
+    lanternBox: players.get(LOCAL_PLAYER).lanternBox,
     cave: new FarmCave(),
     wardrobe: players.get(LOCAL_PLAYER).wardrobe,
     meals: players.get(LOCAL_PLAYER).meals,
@@ -450,6 +455,7 @@ export function newGame(
     HOUSE_MAP,
   );
   markTrunkGiven(world as unknown as GameState);
+  giveMirrors(world as unknown as GameState);
   return world as unknown as GameState;
 }
 
@@ -619,6 +625,8 @@ interface SaveData {
   festivalsJoined?: string[];
   /** Absent in saves made before the Harvest Showing. */
   showTokens?: { year: number; count: number };
+  /** Absent while the player has not touched a lantern box (note 157). */
+  lanternBox?: LanternBox;
   /** Absent in saves made before the farm cave. */
   cave?: CaveSave;
   /** Absent in saves made before hats. */
@@ -949,6 +957,11 @@ export function serialize(
     ...(g.elderfruit > 0 ? { elderfruit: g.elderfruit } : {}),
     festivalsJoined: [...g.festivalsJoined],
     showTokens: { ...g.showTokens },
+    ...(saveLanternBox(g.players.get(LOCAL_PLAYER).lanternBox)
+      ? {
+          lanternBox: saveLanternBox(g.players.get(LOCAL_PLAYER).lanternBox),
+        }
+      : {}),
     cave: g.cave.save(),
     wardrobe: g.players.get(LOCAL_PLAYER).wardrobe.save(),
     meals: saveMeals(g.players.get(LOCAL_PLAYER).meals),
@@ -1517,6 +1530,7 @@ export function deserialize(text: string): GameState | undefined {
   const tokens = raw.showTokens;
   if (isObject(tokens) && isCount(tokens.year) && isCount(tokens.count))
     g.showTokens = { year: tokens.year, count: tokens.count };
+  g.lanternBox = loadLanternBox(raw.lanternBox);
   g.cave.load(raw.cave as Partial<CaveSave> | undefined);
   g.players.get(LOCAL_PLAYER).wardrobe.load(raw.wardrobe);
   g.players.get(LOCAL_PLAYER).equipment.load(raw.equipment);
@@ -1578,6 +1592,8 @@ export function deserialize(text: string): GameState | undefined {
   // A farm from before the trunk gets it here, once (note 148).
   giveTrunk(g);
   stashMisfits(g);
+  // Every home has a mirror (note 158); an older save gets it here, once.
+  giveMirrors(g);
   return g;
 }
 

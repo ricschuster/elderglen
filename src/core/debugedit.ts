@@ -1,3 +1,7 @@
+import lamplighter from "../content/lamplighter.json";
+import { newRun } from "./lamplighter";
+import { PANTS, SHIRTS, type TailorKind } from "./clothes";
+import { HATS } from "./hats";
 import { fillCan } from "./canwater";
 import { cropById } from "./crops";
 import { BACKPACK_SIZES } from "./inventory";
@@ -86,4 +90,53 @@ export function raiseSkill(g: GameState, skill: Skill): void {
 /** Fill a hall bundle through the hand-in, with no reward. Returns why not, or undefined. */
 export function finishBundle(g: GameState, id: string): string | undefined {
   return applyStatePatch(g, { hallBundles: [id] }).problems[0];
+}
+
+/** The lantern box (note 157): the standard run set to start at a stretch (from 0). */
+export function setLanternStretch(g: GameState, stretch: number): void {
+  g.lanternBox.easy = false;
+  g.lanternBox.standard = {
+    ...newRun(lamplighter.rules, false),
+    lamps: stretch,
+  };
+}
+
+/** The twelve lamps count as lit: Korvi's letter comes the next morning (not a clean run). */
+export function grantLanternWin(g: GameState): void {
+  g.lanternBox.won = true;
+}
+
+/** Every hat, shirt and pair of trousers, as the debug menu lists them. */
+export const DEBUG_WEAR = (
+  [
+    ["hat", "Hats", HATS],
+    ["shirt", "Shirts", SHIRTS],
+    ["pants", "Trousers", PANTS],
+  ] as const
+).flatMap(([kind, group, list]) =>
+  list.map(({ id, name, color }) => ({ id, name, color, kind, group })),
+);
+
+/** Own a hat or piece of clothing and put it on. False for an unknown one. */
+export function wearNow(g: GameState, kind: TailorKind, id: string): boolean {
+  const w = g.wardrobe;
+  if (kind === "hat") {
+    w.add(id);
+    return w.wear(id);
+  }
+  w.addPiece(kind, id);
+  return w.wearPiece(kind, id);
+}
+
+/** Own all of one kind, wearing what was worn before. */
+export function giveAllWear(g: GameState, kind: TailorKind): void {
+  for (const e of DEBUG_WEAR)
+    if (e.kind !== kind) continue;
+    else if (kind === "hat") g.wardrobe.add(e.id);
+    else g.wardrobe.addPiece(kind, e.id);
+}
+
+export function takeOffWear(g: GameState, kind: TailorKind): void {
+  if (kind === "hat") g.wardrobe.wear(undefined);
+  else g.wardrobe.wearPiece(kind, undefined);
 }

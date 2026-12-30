@@ -320,5 +320,21 @@
       "color": "#d8c070",
       "price": 5000
     }
+  },
+  {
+    "id": "twelfth-lamp",
+    "name": "The Twelfth Lamp Lit",
+    "goal": "Light all twelve lamps at the lantern box",
+    "kind": "lampsAll",
+    "threshold": 0,
+    "secret": false
+  },
+  {
+    "id": "never-went-out",
+    "name": "Never Went Out",
+    "goal": "Light all twelve lamps without losing a life (standard setting)",
+    "kind": "lampsClean",
+    "threshold": 0,
+    "secret": true
   }
 ]

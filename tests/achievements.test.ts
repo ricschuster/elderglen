@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ACHIEVEMENTS,
+  hasHat,
   buyHat,
   checkAchievements,
   hatsOnSale,
@@ -13,14 +14,18 @@ import { deserialize, newGame, serialize } from "../src/core/save";
 import { sleep } from "../src/core/sleep";
 
 describe("achievements", () => {
-  it("each have a unique id, a real hat and a price", () => {
+  it("each have a unique id, and a real hat with a price where they have one", () => {
     expect(new Set(ACHIEVEMENTS.map((a) => a.id)).size).toBe(
       ACHIEVEMENTS.length,
     );
-    expect(new Set(ACHIEVEMENTS.map((a) => a.hat.id)).size).toBe(
-      ACHIEVEMENTS.length,
-    );
-    for (const a of ACHIEVEMENTS) {
+    const hatted = ACHIEVEMENTS.filter(hasHat);
+    // Only the lantern box's two give no hat (note 157).
+    expect(ACHIEVEMENTS.filter((a) => !hasHat(a)).map((a) => a.id)).toEqual([
+      "twelfth-lamp",
+      "never-went-out",
+    ]);
+    expect(new Set(hatted.map((a) => a.hat.id)).size).toBe(hatted.length);
+    for (const a of hatted) {
       expect(hatById(a.hat.id), a.id).toBeDefined();
       expect(a.hat.price, a.id).toBeGreaterThan(0);
     }

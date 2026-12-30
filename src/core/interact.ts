@@ -1,3 +1,4 @@
+import { LANTERN_BOX } from "./lanternbox";
 import { itemWords } from "./itemwords";
 import { roomWords } from "./hallwants";
 import { openTrunk, trunkClosed, TRUNK_FULL, TRUNK_LINE } from "./orieltrunk";
@@ -6,6 +7,7 @@ import { shakeBush, type Outcome } from "./actions";
 import { berryBushAt } from "./berrybushes";
 import { ringAt, ringOffered } from "./stew";
 import { asPlayer } from "./asplayer";
+import { MIRROR } from "./mirror";
 import {
   depositHay,
   gateAt,
@@ -584,6 +586,7 @@ function serviceWords(
   )
     return "";
   if (kind === "hall") return roomWords(g, service.id);
+  if (kind === LANTERN_BOX) return LANTERN_WORDS;
   if (kind === "mushroom-box") {
     const box = g.cave.boxes[Number(service.id.split("-")[1]) - 1];
     return box?.ready ? "Pick mushrooms" : "Look at the box";
@@ -638,6 +641,8 @@ const SERVICE_WORDS: Record<string, string> = {
   "hedge-chest": "Open the chest",
   festival: "Join the festival",
 };
+
+const LANTERN_WORDS = "Play at the lantern box";
 
 /** A cave tile with no service: only a bat fruit is worth a word. */
 const caveFloorWords = (g: GameState, x: number, y: number) =>
@@ -761,6 +766,8 @@ function actionTarget(
     );
   if (isHouseMap(mapId)) {
     const piece = g.furniture.at(mapId, x, y);
+    if (piece === LANTERN_BOX)
+      return target(LANTERN_WORDS, () => open(LANTERN_BOX));
     if (furnitureById(piece)?.station === "workbench")
       return target("Use the workbench", () =>
         open("crafting", { bench: { mapId, x, y } }),
@@ -769,6 +776,8 @@ function actionTarget(
       return target("Read the catalog", () =>
         open("catalogue", { style: catalogueStyleOf(piece) ?? "brimmer" }),
       );
+    if (piece === MIRROR)
+      return target("Look in the mirror", () => open("mirror"));
     if (piece === ORIEL_TRUNK && trunkClosed(g))
       return target("Open Oriel's trunk", () =>
         openTrunk(g)

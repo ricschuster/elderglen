@@ -1,12 +1,22 @@
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
 import { giveItem } from "../core/debug";
-import { debugSearch } from "../core/debugedit";
+import {
+  DEBUG_WEAR,
+  debugSearch,
+  giveAllWear,
+  takeOffWear,
+  wearNow,
+} from "../core/debugedit";
+import { hatById } from "../core/hats";
 import { canHaveQuality } from "../core/hasquality";
 import { STACK_SIZE } from "../core/inventory";
 import { allItems, itemById, ITEM_GROUPS, type ItemDef } from "../core/items";
 import { QUALITIES, withQuality, type Quality } from "../core/quality";
 import type { GameState } from "../core/save";
+import { hatCell, playerBody } from "./art-body";
+import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
+import { wornShape } from "./pack-worn";
 import { CellGrid, DETAIL_W, DETAIL_X, detailPanel } from "./item-grid";
 import { button, inset, INK, TEXT } from "./ui-kit";
 
@@ -15,6 +25,38 @@ const BAR_Y = 80;
 const GRID_Y = 126;
 const BOTTOM = 446;
 const COLS = 6;
+type Wear = (typeof DEBUG_WEAR)[number];
+type Entry = ItemDef | Wear;
+const isWear = (e: Entry): e is Wear => "kind" in e;
+const WEAR_GROUPS = ["Hats", "Shirts", "Trousers"];
+/** Where the hat sits in its body cell, as a share of the cell's height. */
+const HAT_AT = 0.17;
+
+/** A hat, shirt or trousers in its own colour. */
+function wearPicture(
+  scene: Phaser.Scene,
+  e: Wear,
+  x: number,
+  y: number,
+  at = HAT_AT,
+) {
+  const colour = Phaser.Display.Color.HexStringToColor(e.color).color;
+  if (e.kind !== "hat") return wornShape(scene, e.kind, x, y, colour);
+  const cell = hatCell("down", 0, playerBody());
+  const ribbon = isGiftRibbon(e.id);
+  return scene.add
+    .image(
+      x,
+      y,
+      ribbon
+        ? ribbonHatKey(scene, e.id, hatById(e.id)!.color, cell.key)
+        : cell.key,
+    )
+    .setOrigin(0.5, at)
+    .setFlipX(cell.flip)
+    .setScale(4)
+    .setTint(ribbon ? 0xffffff : colour);
+}
 
 /** What the Items page remembers while the menu is up and between openings. */
 export interface ItemsMemory {
@@ -25,11 +67,12 @@ export interface ItemsMemory {
 
 /**
  * The debug menu's Items page (note 146 G30): every item as an icon grid, a
- * search box over all groups, a group filter and give buttons.
+ * search box over all groups, a group filter and give buttons. As the Hats page
+ * it shows hats, shirts and trousers, and a tap owns one and puts it on.
  */
 export class ItemsPage {
   private readonly grid: CellGrid;
-  private items: ItemDef[] = [];
+  private items: Entry[] = [];
   private bar: { destroy(): void }[] = [];
   private detail: { destroy(): void }[] = [];
   /** A hidden text field, only to raise the keyboard on a touch screen. */
@@ -41,6 +84,7 @@ export class ItemsPage {
     private readonly memory: ItemsMemory,
     private readonly say: (text: string) => void,
     private readonly onEscape: () => void,
+    private readonly wear = false,
   ) {
     this.grid = new CellGrid(scene, {
       x: ITEMS_X,
@@ -48,12 +92,19 @@ export class ItemsPage {
       cols: COLS,
       bottom: BOTTOM,
       cells: () =>
-        this.items.map((i) => ({
-          item: i.id,
-          count: state.inventory.count(this.idOf(i)),
-          short: i.name,
-        })),
+        this.items.map((i) =>
+          isWear(i)
+            ? {
+                art: (x: number, y: number) => wearPicture(scene, i, x, y),
+              }
+            : {
+                item: i.id,
+                count: state.inventory.count(this.idOf(i)),
+                short: i.name,
+              },
+        ),
       onShow: () => this.drawDetail(),
+      ...(wear ? { onPick: () => this.give(1) } : {}),
     });
     this.filter();
   }
@@ -100,8 +151,19 @@ export class ItemsPage {
     this.filter();
   }
 
+  private owns(e: Wear): boolean {
+    const w = this.state.wardrobe;
+    return e.kind === "hat" ? w.has(e.id) : w.hasPiece(e.kind, e.id);
+  }
+
+  private all(): readonly Entry[] {
+    return this.wear ? DEBUG_WEAR : allItems();
+  }
+
   private stepGroup(step: number): void {
-    const names = [undefined, ...ITEM_GROUPS.filter((g) => this.sizeOf(g))];
+    const names = this.wear
+      ? WEAR_GROUPS
+      : [undefined, ...ITEM_GROUPS.filter((g) => this.sizeOf(g))];
     const at = names.indexOf(this.memory.group);
     this.memory.group = names[(at + step + names.length) % names.length];
     // Picking a group ends a search, which looks in all of them.
@@ -109,11 +171,11 @@ export class ItemsPage {
   }
 
   private sizeOf(group: string): number {
-    return debugSearch(allItems(), "", group).length;
+    return debugSearch(this.all(), "", group).length;
   }
 
   private filter(): void {
-    this.items = debugSearch(allItems(), this.memory.query, this.memory.group);
+    this.items = debugSearch(this.all(), this.memory.query, this.memory.group);
     this.grid.reset();
     this.drawBar();
     this.grid.draw();
@@ -134,12 +196,14 @@ export class ItemsPage {
       .text(
         ITEMS_X + 12,
         BAR_Y + 19,
-        query ? `${query}_` : "Type to search all items",
+        query
+          ? `${query}_`
+          : `Type to search all ${this.wear ? "wear" : "items"}`,
         { ...TEXT.body, color: query ? INK.ink : INK.inkSoft },
       )
       .setOrigin(0, 0.5);
     const found = this.scene.add
-      .text(ITEMS_X + 256, BAR_Y + 19, `${this.items.length} items`, TEXT.small)
+      .text(ITEMS_X + 256, BAR_Y + 19, `${this.items.length} found`, TEXT.small)
       .setOrigin(0, 0.5);
     const name = this.scene.add
       .text(
@@ -199,7 +263,7 @@ export class ItemsPage {
     this.input.focus();
   }
 
-  private idOf(item: ItemDef): string {
+  private idOf(item: Entry): string {
     return canHaveQuality(item.id)
       ? withQuality(item.id, this.memory.quality)
       : item.id;
@@ -209,6 +273,11 @@ export class ItemsPage {
   private give(n: number): void {
     const item = this.items[this.grid.shown];
     if (!item) return;
+    if (isWear(item)) {
+      wearNow(this.state, item.kind, item.id);
+      this.say(`You wear the ${item.name}.`);
+      return this.grid.draw();
+    }
     const id = this.idOf(item);
     const count = Math.min(n, this.state.inventory.room(id));
     const ok = count > 0 && giveItem(this.state, id, count) === "ok";
@@ -219,6 +288,44 @@ export class ItemsPage {
         : "No room in the backpack.",
     );
     this.grid.draw();
+  }
+
+  private drawWear(item: Wear): void {
+    const w = this.state.wardrobe;
+    const group = item.group.toLowerCase();
+    const worn = w.wornOf(item.kind) === item.id;
+    this.detail = detailPanel(this.scene, GRID_Y, BOTTOM, {
+      title: item.name,
+      about: `id: ${item.id}\n${worn ? "worn" : this.owns(item) ? "owned" : "not owned"}\nTap a picture to wear it.`,
+      art: (x, y) => [wearPicture(this.scene, item, x + 32, y + 32)],
+    });
+    const rows: [string, () => void, string][] = [
+      [
+        `Give all ${group}`,
+        () => giveAllWear(this.state, item.kind),
+        `All ${group} given.`,
+      ],
+      ["Take off", () => takeOffWear(this.state, item.kind), "Taken off."],
+      [`Clear all ${group}`, () => w.clear(item.kind), `All ${group} cleared.`],
+    ];
+    rows.forEach(([text, run, said], i) =>
+      this.detail.push(
+        button(
+          this.scene,
+          DETAIL_X + 16,
+          BOTTOM - 160 + i * 52,
+          DETAIL_W - 32,
+          44,
+          text,
+          () =>
+            this.later(() => {
+              run();
+              this.say(said);
+              this.grid.draw();
+            }),
+        ),
+      ),
+    );
   }
 
   private drawDetail(): void {
@@ -235,6 +342,7 @@ export class ItemsPage {
       ];
       return;
     }
+    if (isWear(item)) return this.drawWear(item);
     const id = this.idOf(item);
     this.detail = detailPanel(this.scene, GRID_Y, BOTTOM, {
       item: id,

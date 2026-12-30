@@ -41,7 +41,7 @@ import {
   startIceContest,
   type IceContest,
 } from "./icefishing";
-import { hatById } from "./hats";
+import { hatById, HAT_HOW } from "./hats";
 import {
   buyLantern,
   lanternBuyProblem,
@@ -122,7 +122,7 @@ export const FESTIVAL_KINDS: ReadonlySet<string> = new Set([
 ]);
 
 const itemLine = (hat?: string): string =>
-  hat ? `You get the ${hatById(hat)?.name ?? "hat"}.` : "";
+  hat ? `You get the ${hatById(hat)?.name ?? "hat"}. ${HAT_HOW}` : "";
 
 export class RoomFestival {
   private gate: FestivalGate | undefined;
@@ -572,7 +572,7 @@ export class RoomFestival {
     if (status === "won") {
       const won = asPlayer(this.g, by, () => payIcePrize(this.g));
       if (won)
-        text += ` ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`;
+        text += ` ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ${HAT_HOW} ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`;
       this.sendPlayer(by);
     }
     this.line(by, text.trim());

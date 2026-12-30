@@ -54,6 +54,7 @@ import { TrainerScene } from "./scenes/TrainerScene";
 import { WallListScene } from "./scenes/WallListScene";
 import { RingScene } from "./scenes/RingScene";
 import { GlassScene } from "./scenes/GlassScene";
+import { MirrorScene } from "./scenes/MirrorScene";
 import { PackOfferScene } from "./scenes/PackOfferScene";
 import { LostFoundScene } from "./scenes/LostFoundScene";
 import { CraftingScene } from "./scenes/CraftingScene";
@@ -66,6 +67,7 @@ import { CartScene } from "./scenes/CartScene";
 import { TailorScene } from "./scenes/TailorScene";
 import { LoreScene } from "./scenes/LoreScene";
 import { FishingScene } from "./scenes/FishingScene";
+import { LanternBoxScene } from "./scenes/LanternBoxScene";
 import { FurnaceScene } from "./scenes/FurnaceScene";
 import { ChestScene } from "./scenes/ChestScene";
 import { GalleryScene } from "./scenes/GalleryScene";
@@ -154,6 +156,7 @@ loadUiFont()
         TailorScene,
         LoreScene,
         FishingScene,
+        LanternBoxScene,
         HallScene,
         FestivalScene,
         FairScene,
@@ -170,6 +173,7 @@ loadUiFont()
         MendScene,
         RingScene,
         GlassScene,
+        MirrorScene,
         PackOfferScene,
         SkillsScene,
         MenuScene,

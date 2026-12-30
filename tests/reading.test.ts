@@ -4,6 +4,7 @@ import { actionWords, resolveAction } from "../src/core/interact";
 import { LOCAL_PLAYER } from "../src/core/players";
 import { defaultSettings, deserializeSettings } from "../src/core/bindings";
 import { plotTip, worldTip } from "../src/core/croptip";
+import { placeTip } from "../src/core/tipanchor";
 import { hallLine, hallNeed, hallWants } from "../src/core/hallwants";
 import { itemTip } from "../src/core/itemtip";
 import { maps } from "../src/content/maps";
@@ -54,7 +55,10 @@ describe("the tip over a plant", () => {
     expect(tip.text).toBe("Ready in 3 days.\nNeeds water today.");
     expect(
       plotTip({ ...crop("parsnip", 3), wateredToday: true }, at(1))!.text,
-    ).toBe("Ready in 1 day.");
+    ).toBe("Not ripe yet. Ready tomorrow.");
+    expect(plotTip(crop("parsnip", 3), at(1))!.text).toBe(
+      "Not ripe yet. Water it today to pick it tomorrow.",
+    );
     expect(plotTip(crop("parsnip", 4), at(1))!.text).toBe("Ready to pick.");
     expect(plotTip(dry, at(1))).toBeUndefined();
   });
@@ -198,5 +202,22 @@ describe("the action's words and the action", () => {
           "none",
         );
     }
+  });
+});
+
+describe("the tip under a finger", () => {
+  const bounds = { x: 0, y: 0, w: 800, h: 450 };
+  const tip = { w: 236, h: 100 };
+  const tile = (y: number) => ({ x: 400, y, w: 40, h: 40 });
+
+  it("stands clear above the finger", () => {
+    const at = placeTip(tile(300), tip, bounds, true);
+    expect(at.y + tip.h).toBeLessThanOrEqual(260);
+  });
+
+  it("goes beside the finger at the top, never under it", () => {
+    const at = placeTip(tile(20), tip, bounds, true);
+    expect(at.x).toBeGreaterThanOrEqual(440);
+    expect(placeTip(tile(20), tip, bounds).y).toBe(66);
   });
 });

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <title>The Lamplighter</title>
+    <!-- The font is Jersey 10, under the SIL Open Font License 1.1. -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #1c100c;
+        color: #3b2316;
+        overflow: hidden;
+        font-family: "Jersey 10", monospace;
+        font-size: 20px;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #stage {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      canvas {
+        image-rendering: pixelated;
+        display: block;
+      }
+      #cabinet {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #picture {
+        position: relative;
+      }
+      #words {
+        position: absolute;
+        pointer-events: none;
+      }
+      button {
+        font: inherit;
+        background: #f0dfb4;
+        color: #3b2316;
+        border: 2px solid #8f5b26;
+        border-radius: 6px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 4px solid #946221;
+      }
+      #corner {
+        position: fixed;
+        top: 6px;
+        right: 6px;
+        display: flex;
+        gap: 6px;
+        z-index: 3;
+      }
+      #corner button {
+        padding: 4px 10px;
+        font-size: 20px;
+        opacity: 0.85;
+      }
+      .card {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: #f0dfb4;
+        border: 4px solid #5f3a22;
+        border-radius: 10px;
+        padding: 18px 22px;
+        text-align: center;
+        z-index: 2;
+        width: min(440px, 86vw);
+        max-height: 88vh;
+        overflow: auto;
+        box-sizing: border-box;
+        touch-action: pan-y;
+      }
+      .card h1 {
+        margin: 0 0 6px;
+        font-size: 30px;
+        font-weight: 400;
+      }
+      .card p {
+        margin: 6px 0;
+      }
+      .card button {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+      }
+      .card table {
+        margin: 6px auto;
+        border-collapse: collapse;
+      }
+      .card td {
+        padding: 0 10px;
+        text-align: left;
+      }
+      .card td + td {
+        text-align: right;
+      }
+      .card tr.you {
+        color: #946221;
+        background: #ffe7a8;
+      }
+      .board {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        align-items: flex-start;
+      }
+      .paces {
+        display: flex;
+        gap: 4px;
+        align-items: center;
+        margin: 6px 0;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .card .paces button {
+        display: inline-block;
+        width: auto;
+        margin: 0;
+        padding: 4px 10px;
+      }
+      .paces button.on {
+        background: #ffd25a;
+        border-color: #3b2316;
+      }
+      .card.wide {
+        width: min(720px, 94vw);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      .card .grid button {
+        margin: 0;
+        padding: 6px;
+      }
+      .grid small {
+        display: block;
+        font-size: 20px;
+        line-height: 1;
+        opacity: 0.8;
+      }
+      .card.wide p {
+        margin: 6px 0 3px;
+      }
+      .summary {
+        background: #f7e9c4;
+        border-radius: 6px;
+        padding: 6px;
+      }
+      @media (max-height: 460px) {
+        body {
+          font-size: 16px;
+        }
+        .card {
+          max-height: 96vh;
+          padding: 8px 14px;
+        }
+        .card h1 {
+          margin: 0;
+          font-size: 20px;
+        }
+        .card p {
+          margin: 3px 0;
+        }
+        .card button {
+          margin-top: 4px;
+          padding: 3px 10px;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="cabinet"></canvas>
+      <canvas id="picture" width="384" height="216"></canvas>
+      <canvas id="words"></canvas>
+    </div>
+    <div id="corner">
+      <button id="pause" hidden>Pause</button><button id="mute">Sound on</button
+      ><button id="debug">Debug</button>
+    </div>
+    <div id="card" class="card" hidden></div>
+    <script>
+      /*GAME*/
+    </script>
+  </body>
+</html>

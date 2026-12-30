@@ -35,6 +35,8 @@ export interface CellGridOptions {
   cells: () => CellLook[];
   /** The shown cell changed, by key, tap, hover, scroll or `draw`. */
   onShow: () => void;
+  /** A cell was tapped or clicked, not only shown. */
+  onPick?: (index: number) => void;
 }
 
 export class CellGrid {
@@ -165,7 +167,10 @@ export class CellGrid {
           this.cursor = index;
           this.hover = undefined;
           // After this event: the redraw destroys the cell that sent it.
-          this.scene.time.delayedCall(0, () => this.draw());
+          this.scene.time.delayedCall(0, () => {
+            this.opts.onPick?.(index);
+            this.draw();
+          });
         });
         return cell;
       });

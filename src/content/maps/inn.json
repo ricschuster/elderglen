@@ -10,7 +10,7 @@
   "tilewidth": 16,
   "tileheight": 16,
   "nextlayerid": 5,
-  "nextobjectid": 190,
+  "nextobjectid": 193,
   "properties": [
     {
       "name": "placeholder",
@@ -229,7 +229,7 @@
         1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
         1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0,
         1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
-        1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1,
+        1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1,
         1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
         1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0,
@@ -747,6 +747,59 @@
           "type": "mark",
           "x": 96,
           "y": 128,
+          "width": 0,
+          "height": 0,
+          "point": true
+        },
+        {
+          "id": 190,
+          "rotation": 0,
+          "visible": true,
+          "name": "lantern-box",
+          "class": "service",
+          "type": "service",
+          "x": 336,
+          "y": 240,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "lantern-box"
+            }
+          ]
+        },
+        {
+          "id": 191,
+          "rotation": 0,
+          "visible": true,
+          "name": "lantern-box-2",
+          "class": "service",
+          "type": "service",
+          "x": 352,
+          "y": 240,
+          "width": 0,
+          "height": 0,
+          "point": true,
+          "properties": [
+            {
+              "name": "kind",
+              "type": "string",
+              "value": "lantern-box"
+            }
+          ]
+        },
+        {
+          "id": 192,
+          "rotation": 0,
+          "visible": true,
+          "name": "lantern_box",
+          "class": "entry",
+          "type": "entry",
+          "x": 336,
+          "y": 256,
           "width": 0,
           "height": 0,
           "point": true

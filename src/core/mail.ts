@@ -1,4 +1,5 @@
 import letterData from "../content/letters.json";
+import { ACHIEVEMENTS, hasHat } from "./achievements";
 import { dishById } from "./dishes";
 import { furnitureById } from "./furniture";
 import { ORDINARY_FISH } from "./fishing";
@@ -45,7 +46,9 @@ export type LetterTrigger =
   /** It is this year of play (note 112: the price notice, queued in year 2 and sent once). */
   | { kind: "year"; year: number }
   /** The trainer asks a new farmer up to the mines (note 148, `core/guides.ts`). */
-  | { kind: "mine-invite" };
+  | { kind: "mine-invite" }
+  /** This player has lit all twelve lamps: Korvi's box comes the next morning (note 157). */
+  | { kind: "lantern-box" };
 
 export interface LetterDef {
   id: string;
@@ -194,8 +197,12 @@ function triggered(g: GameState, t: LetterTrigger): boolean {
   if (t.kind === "year") return dateOf(g.day.clock.day).year === t.year;
   if (t.kind === "fish-roster")
     return ORDINARY_FISH.every((f) => g.fishing.has(f.id));
+  if (t.kind === "lantern-box") return g.lanternBox.won;
+  // The hat-makers write about an achievement that has a hat.
   return t.kind === "first-achievement"
-    ? g.achievements.list().length > 0
+    ? g.achievements
+        .list()
+        .some((id) => ACHIEVEMENTS.some((a) => a.id === id && hasHat(a)))
     : g.achievements.has(t.id);
 }
 

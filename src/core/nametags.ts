@@ -111,6 +111,7 @@ const INTERIOR_ART = new Set([
   "service:trainer",
   "service:dummy",
   "service:wall-list",
+  "service:lantern-box", // the cabinet in the inn (note 157): it glows, and the prompt names it
 ]);
 
 /** Whether a door (`exit`, by id) or counter (`service`, by kind) is drawn in a furnished interior. */

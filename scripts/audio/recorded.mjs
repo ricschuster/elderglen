@@ -146,6 +146,21 @@ export const SFX = {
   "festival.start": { db: -19, v: [[...run("recorder", [79, 83, 86], 0.17, { d: 0.24 }), n("recorder", 91, 0.51, 0, 0.7), ...run("harp", [[55, 67], [59, 71], [55, 67, 74]], 0.255, { g: -3, d: 1.8 }), ...[0, 0.17, 0.34, 0.51].map((t) => [375696, 0.01, 0.3, { g: -8, t }])]] },
   "festival.cheer": { db: -26, v: [[[138113, 0.1, 1.9, { hp: 150, lp: 5500, fi: 40, fo: 900 }]], [[160512, 0.6, 2, { hp: 150, lp: 5500, fi: 150, fo: 900 }]]] },
   "weather.thunder": { db: -21, v: [[187772, 9.4, 5], [195522, 5.3, 5], [243757, 4.4, 5]].map(([s, at, d]) => [[s, at, d, { hp: 30, lp: 1800, fi: 30, fo: 2600 }]]) },
+  // The lantern box (note 157): The Lamplighter. Its tune is D major, and so are the notes here.
+  // These ids have no synthesised fallback, so each names its own `cooldownMs`.
+  "lantern.jump": { db: -34, pitch: 0.05, gainJitter: 0.1, cooldownMs: 60, v: [[0.6, 1.15], [0.9, 1.25], [1.3, 1.05]].map(([leaf, r]) => [[389170, 0.14, 0.18, { hp: 150, lp: 3000, r, fi: 12, fo: 90 }], [411148, leaf, 0.14, { hp: 250, lp: 3500, g: -9, fi: 10, fo: 80 }]]) },
+  "lantern.land": { db: -36, pitch: 0.06, gainJitter: 0.1, cooldownMs: 60, v: [2.3, 3.22, 4.2].map((at) => [[353799, at, 0.18, { lp: 2000, r: 0.95, fo: 90 }], thud({ g: -8 })]) },
+  "lantern.oil": { db: -28, pitch: 0.03, cooldownMs: 60, v: [[1.45, 1.3], [0.43, 1.5]].map(([at, r]) => [[235496, at, 0.3, { hp: 300, lp: 6000, r, fo: 160 }], [166317, 0.2, 0.12, { lp: 4000, g: -7, t: 0.06 }]]) },
+  "lantern.moth": { db: -26, cooldownMs: 60, v: [[[120107, 0.3, 0.45, { hp: 500, lp: 5000, g: -9, fi: 60, fo: 200 }], n("glock", 86, 0.05, -3, 1.2), n("glock", 93, 0.17, -7, 1.1)]] },
+  "lantern.life": { db: -21, cooldownMs: 500, v: [[...run("harp", [62, 66, 69, 74], 0.11, { d: 1.8 }), n("harp", 78, 0.48, 0, 2), n("glock", 86, 0.5, -11, 1.6)]] },
+  // The best moment: a match, then the light opens as a rolled D chord.
+  "lantern.lamp": { db: -19, cooldownMs: 500, v: [[[189299, 0.76, 0.8, { hp: 300, lp: 5500, g: -13, fi: 10, fo: 350 }], ...run("harp", [50, 57, 62, 66, 69, 74], 0.075, { t: 0.14, d: 2.8 }), n("glock", 86, 0.62, -12, 2), n("glock", 93, 0.8, -16, 1.8)]] },
+  "lantern.flame-out": { db: -26, cooldownMs: 300, v: [[[242867, 0.24, 0.42, { hp: 90, lp: 3500, fi: 25, fo: 220 }]]] },
+  "lantern.out-of-lives": { db: -23, cooldownMs: 1000, v: [[...run("harp", [69, 66, 62], 0.38, { d: 2 }), ...run("harp", [[50, 57, 66]], 1, { t: 1.22, g: -3, d: 2.6 })]] },
+  "lantern.all-lamps": { db: -18, cooldownMs: 2000, v: [[...run("harp", [62, 66, 69, 74, 66, 69, 74, 78], 0.1, { d: 1.6 }), ...run("harp", [[55, 67, 71, 74], [57, 69, 73, 76]], 0.42, { t: 0.86, d: 2.2 }), ...run("harp", [[50, 62, 69, 74, 78]], 1, { t: 1.72, d: 3 }), ...run("glock", [91, 88, 86], 0.42, { t: 0.86, g: -12, d: 1.8 }), n("glock", 93, 1.9, -16, 1.6)]] },
+  "lantern.wind": { db: -30, pitch: 0.04, cooldownMs: 800, v: [0.9, 6.2].map((at) => [[424740, at, 1.8, { hp: 120, lp: 3000, fi: 600, fo: 900 }]]) },
+  "lantern.crack": { db: -26, pitch: 0.05, cooldownMs: 200, v: [[1, 0.9], [0.86, 1.05]].map(([r, r2]) => [[164472, 0.06, 0.24, { hp: 120, lp: 5500, r }], [164472, 0.06, 0.2, { hp: 120, lp: 4500, r: r2, g: -5, t: 0.16 }], [381156, 0.14, 0.5, { lp: 2500, r: 0.7, g: -6, t: 0.2, fo: 250 }]]) },
+  "lantern.lever": { db: -24, cooldownMs: 300, v: [[[406270, 0, 0.16, { lp: 2000, r: 0.7, g: -3 }], [162807, 0.06, 0.26, { hp: 200, lp: 3500, r: 0.8, g: -10, t: 0.12 }], [369710, 0, 0.3, { lp: 1500, r: 0.65, t: 0.42 }], [340567, 0.02, 0.24, { lp: 1200, hp: 60, g: -4, t: 0.43 }]]] },
   achievement: { db: -19, v: [[...run("harp", [67, 71, 74], 0.1, { d: 2 }), n("harp", 79, 0.36, 0, 2.2), n("harp", 67, 0.36, -4, 2.2), n("glock", 91, 0.38, -13, 1.8)]] },
 };
 

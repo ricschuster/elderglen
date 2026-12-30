@@ -353,8 +353,12 @@ export const GUEST_SCREENS = [
   "bed",
   // The hat box: wearing and storing is a `wardrobe-wear` intent against the sender's own wardrobe (note 53).
   "hats",
+  // The home mirror: a `mirror-face` intent against the sender's own hair and eyes (note 158).
+  "mirror",
   // A guest's own mailbox beside their cabin door: letters are read through the host (note 110 rule 3).
   "mailbox",
+  // The lantern box: each player's own game (note 157).
+  "lantern-box",
 ];
 
 /** True when a guest may open this screen kind. */

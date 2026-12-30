@@ -111,7 +111,11 @@ export class PackScene extends Phaser.Scene {
   }
 
   create(): void {
-    const { message } = frame(this, "Pack", () => undefined);
+    // No title: in the menu its name plate says Pack, and opened on its own a title sat under the first row.
+    const { message } = frame(this, "", () => {
+      this.scene.stop();
+      this.scene.resume("farm");
+    });
     this.note = message;
     this.tooltip = new Tooltip(this);
     for (let i = 0; i < this.state.inventory.size; i++) {
@@ -188,6 +192,9 @@ export class PackScene extends Phaser.Scene {
       if (this.wornKey === undefined) this.tap(this.cursor);
       else this.tapWorn(this.wornKey);
     });
+    // Said once on opening: the first slot's name stands on this line otherwise.
+    if (this.worn.hatWaiting)
+      this.flash = "You have a hat to wear. Pick the hat slot by your farmer.";
     this.refresh();
   }
 
