@@ -1,4 +1,5 @@
 import { POT_ITEM } from "../core/pots";
+import { isKeepsake, KEEPSAKES, keepsakeStillKey } from "../core/keepsakes";
 import { toolOfId } from "../core/toolitems";
 import { isBomb } from "../core/bombs";
 import { BOOTS, comboParts, ringById, tailoredParts } from "../core/equipment";
@@ -441,37 +442,46 @@ const pictureIcons = new Set<string>();
  * 16 by 16 icon `furniture-icon-<id>` by scaling the picture to fit (nearest, centred). `iconKey` uses it.
  */
 export function makeFurnitureIcons(scene: Phaser.Scene): void {
-  for (const def of FURNITURE) {
-    const src = furnitureFrameKey(def.id, 0);
-    const key = `furniture-icon-${def.id}`;
-    if (!scene.textures.exists(src) || scene.textures.exists(key)) continue;
-    const img = scene.textures
-      .get(src)
-      .getSourceImage() as CanvasImageSource & {
-      width: number;
-      height: number;
-    };
-    const tex = scene.textures.createCanvas(key, 16, 16);
-    if (!tex) continue;
-    const k = Math.min(16 / img.width, 16 / img.height);
-    const w = Math.max(1, Math.round(img.width * k));
-    const h = Math.max(1, Math.round(img.height * k));
-    const ctx = tex.getContext();
-    ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(
-      img,
-      0,
-      0,
-      img.width,
-      img.height,
-      (16 - w) >> 1,
-      (16 - h) >> 1,
-      w,
-      h,
-    );
-    tex.refresh();
-    pictureIcons.add(def.id);
-  }
+  for (const def of FURNITURE)
+    if (
+      makeIcon(scene, furnitureFrameKey(def.id, 0), `furniture-icon-${def.id}`)
+    )
+      pictureIcons.add(def.id);
+}
+
+/** A 16 by 16 icon for each hall keepsake, its still picture scaled to fit, made at boot. */
+export function makeKeepsakeIcons(scene: Phaser.Scene): void {
+  for (const def of KEEPSAKES)
+    makeIcon(scene, keepsakeStillKey(def, "spring"), `keepsake-icon-${def.id}`);
+}
+
+/** A 16 by 16 copy of a picture, scaled to fit (nearest, centred). False if it could not be made. */
+function makeIcon(scene: Phaser.Scene, src: string, key: string): boolean {
+  if (!scene.textures.exists(src) || scene.textures.exists(key)) return false;
+  const img = scene.textures.get(src).getSourceImage() as CanvasImageSource & {
+    width: number;
+    height: number;
+  };
+  const tex = scene.textures.createCanvas(key, 16, 16);
+  if (!tex) return false;
+  const k = Math.min(16 / img.width, 16 / img.height);
+  const w = Math.max(1, Math.round(img.width * k));
+  const h = Math.max(1, Math.round(img.height * k));
+  const ctx = tex.getContext();
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(
+    img,
+    0,
+    0,
+    img.width,
+    img.height,
+    (16 - w) >> 1,
+    (16 - h) >> 1,
+    w,
+    h,
+  );
+  tex.refresh();
+  return true;
 }
 
 /** The placeholder block of a furniture piece at a turn (note 130 F2): `furniture-box-<id>-<rot>`. */
@@ -576,6 +586,7 @@ export function iconKey(itemId: string): string | undefined {
   if (base === MAHOGANY_SEED) return "icon-mahogany-seed";
   if (sprinklerById(base)) return sprinklerKey(base);
   if (machineById(base)) return machineKey(base);
+  if (isKeepsake(base)) return `keepsake-icon-${base}`;
   if (furnitureById(base))
     return pictureIcons.has(base)
       ? `furniture-icon-${base}`
