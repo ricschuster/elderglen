@@ -279,7 +279,7 @@ export function specialItems(g: GameState): SpecialItem[] {
     out.push({
       id: HOMEWARD_PIN,
       name: "Homeward pin",
-      text: "Kept for the warp rings. It does nothing yet.",
+      text: "Select it and use it to go home. It is never used up.",
     });
   if (held(DEEPMARK_KEY))
     out.push({

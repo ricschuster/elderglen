@@ -4,6 +4,7 @@ import { cropOfSeed, itemById } from "./items";
 import { splitQuality } from "./quality";
 import { seedFacts } from "./seedfacts";
 import { TIER_NAMES } from "./upgrades";
+import { effectOf, effectText } from "./meals";
 
 /** What a hover or long-press tooltip shows (note 103, decision 4). */
 export interface ItemTip {
@@ -55,8 +56,12 @@ export function itemTip(
       facts?.lines.join("\n") ?? described ?? "Plant it in tilled soil.",
     );
   }
-  if (def?.energy !== undefined && def.energy > 0)
-    return tip("Food", described ?? `Eat it to gain ${def.energy} energy.`);
+  if (def?.energy !== undefined && def.energy > 0) {
+    const effect = effectText(base);
+    const eat = effectOf(base)?.slot === "drink" ? "Drink" : "Eat";
+    const text = described ?? `${eat} it to gain ${def.energy} energy.`;
+    return tip("Food", effect ? `${text}\n${effect}` : text);
+  }
   return tip(
     "Item",
     described ??

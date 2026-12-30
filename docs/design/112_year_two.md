@@ -61,7 +61,7 @@ Built from the order kinds that exist (`orders.json`): `ship-one-crop`, `ship-qu
 | `deep-haul` | Deep Haul | hand in 10 gold bars at the smithy | 14 | 3,500 |
 | `fine-harvest-2` | The Finest Table | ship 50 gold quality vegetables | 28 | 3,000 |
 | `long-lines` | Long Lines | catch 40 fish in the sea | 7 | 3,000 |
-| `deep-patrol` | Deep Patrol | beat 100 of one creature from floor 81 down | 7 | 6,000 |
+| `deep-patrol` | Deep Patrol | beat 70 of one creature from floor 81 down | 7 | 6,000 |
 | `jewel-case` | The Jewel Case | hand in 10 different gems at the library | 14 | 3,000 |
 | `timber-yard` | Timber Yard | hand in 100 hardwood at the carpenter's | 14 | 3,000 |
 

@@ -8,6 +8,7 @@ import { BARS } from "./ore";
 import { GEM_ITEMS } from "./gems";
 import { GEODE_POOL_MINERALS } from "./geodes";
 import { splitQuality, type Quality } from "./quality";
+import potData from "../content/pots.json";
 import tapperData from "../content/tapper.json";
 
 /** The level at which a skill offers a choice of profession, as in Stardew. */
@@ -45,8 +46,8 @@ export const PROFESSIONS: ProfessionDef[] = [
   {
     id: "agriculturist",
     skill: "farming",
-    name: "Agriculturist",
-    text: "Crops grow 10% faster.",
+    name: "Quick grower",
+    text: "Crops grow 20% faster.",
     under: "tiller",
   },
   {
@@ -59,7 +60,7 @@ export const PROFESSIONS: ProfessionDef[] = [
   {
     id: "coopmaster",
     skill: "farming",
-    name: "Coopmaster",
+    name: "Hen friend",
     text: "Coop animals befriend faster and give better goods. The incubator takes half the time.",
     under: "rancher",
   },
@@ -86,13 +87,13 @@ export const PROFESSIONS: ProfessionDef[] = [
     id: "lumberjack",
     skill: "foraging",
     name: "Lumberjack",
-    text: "A chopped tree sometimes holds a hardwood (15% chance).",
+    text: "A chopped tree sometimes holds a hardwood (25% chance).",
     under: "forester",
   },
   {
     id: "tapmaster",
     skill: "foraging",
-    name: "Tapper",
+    name: "Syrup master",
     text: "Tapped goods (resin, syrup, tar) sell for 25% more.",
     under: "forester",
   },
@@ -107,7 +108,7 @@ export const PROFESSIONS: ProfessionDef[] = [
     id: "tracker",
     skill: "foraging",
     name: "Tracker",
-    text: "Arrows at the screen edge point to forage out of sight.",
+    text: "Arrows at the screen edge point to forage out of sight. Each wild area grows one more a day.",
     under: "gatherer",
   },
   {
@@ -133,14 +134,14 @@ export const PROFESSIONS: ProfessionDef[] = [
     id: "coalseeker",
     skill: "mining",
     name: "Coalseeker",
-    text: "Coal turns up twice as often in rocks.",
+    text: "Coal turns up twice as often in rocks. Furnaces work twice as fast.",
     under: "prospector",
   },
   {
     id: "geodehunter",
     skill: "mining",
     name: "Geode Hunter",
-    text: "Geodes drop twice as often again, four times the usual with Rockhound.",
+    text: "Geodes drop four times as often as usual. The smithy cracks them free.",
     under: "rockhound",
   },
   {
@@ -187,7 +188,7 @@ export const PROFESSIONS: ProfessionDef[] = [
     id: "luckystrike",
     skill: "combat",
     name: "Lucky Strike",
-    text: "One hit in ten does double damage.",
+    text: "One hit in four does double damage.",
     under: "nimble",
   },
   {
@@ -200,7 +201,7 @@ export const PROFESSIONS: ProfessionDef[] = [
     id: "trapper",
     skill: "fishing",
     name: "Trapper",
-    text: "Shellfish pots cost half as much.",
+    text: "Shellfish pots cost half as much. Shellfish sell for 25% more.",
   },
   {
     id: "angler",
@@ -212,21 +213,21 @@ export const PROFESSIONS: ProfessionDef[] = [
   {
     id: "pirate",
     skill: "fishing",
-    name: "Pirate",
-    text: "Twice the chance of treasure with the Magpie Hook.",
+    name: "Treasure finder",
+    text: "1 catch in 10 brings up treasure. Twice the chance with the Magpie Hook.",
     under: "fisher",
   },
   {
     id: "mariner",
     skill: "fishing",
-    name: "Mariner",
+    name: "Shellfisher",
     text: "Pots never catch junk.",
     under: "trapper",
   },
   {
     id: "luremaster",
     skill: "fishing",
-    name: "Luremaster",
+    name: "Bait saver",
     text: "Pots need no bait.",
     under: "trapper",
   },
@@ -236,18 +237,23 @@ export const FISHER_BONUS = 0.25;
 export const ANGLER_BONUS = 0.5;
 /** Trapper: the share of the pot's price paid (note 21, placeholder). */
 export const TRAPPER_PRICE = 0.5;
+/** Trapper: shellfish sell for this much more (note 155). */
+export const TRAPPER_BONUS = 0.25;
+/** Treasure finder: how much likelier a chest is with the Magpie Hook. */
 export const PIRATE_TREASURE = 2;
+/** Treasure finder: the chance of a chest without the Magpie Hook (note 155). */
+export const PIRATE_BARE_TREASURE = 0.1;
 export const TILLER_BONUS = 0.1;
 /** Rancher: animal goods sell for this much more (note 23). */
 export const RANCHER_BONUS = 0.2;
 /** Artisan: artisan goods sell for this much more (note 23). */
 export const ARTISAN_BONUS = 0.4;
-export const AGRICULTURIST_SPEED = 1 / 0.9;
+export const AGRICULTURIST_SPEED = 1 / 0.8;
 export const GATHERER_CHANCE = 0.2;
 /** Forester: wood from trees and stumps (placeholder, note 07). */
 export const FORESTER_WOOD = 1.25;
 /** Lumberjack: chance a felled tree holds a hardwood (placeholder, note 07). */
-export const LUMBERJACK_HARDWOOD_CHANCE = 0.15;
+export const LUMBERJACK_HARDWOOD_CHANCE = 0.25;
 /** Tapper: tapped goods sell for this much more (placeholder, note 07). */
 export const TAPPER_BONUS = 0.25;
 
@@ -259,6 +265,10 @@ export const GEMCUTTER_BONUS = 0.3;
 export const COALSEEKER_FACTOR = 2;
 /** Geode Hunter: geodes drop this many times as often again (placeholder, note 22). */
 export const GEODE_HUNTER_FACTOR = 2;
+/** Coalseeker: a furnace takes this share of the usual time (note 155). */
+export const COALSEEKER_SMELT = 0.5;
+/** Tracker: extra forage a day in each wild area (note 155). */
+export const TRACKER_EXTRA_FORAGE = 1;
 
 /** Metal bars only: the refined crystal is not a bar. */
 const METAL_BARS = BARS.filter((b) => b.id.endsWith("-bar")).map((b) => b.id);
@@ -268,6 +278,8 @@ const GEMS_AND_MINERALS = new Set<string>([
   ...GEM_ITEMS.map((g) => g.id),
   ...GEODE_POOL_MINERALS,
 ]);
+
+const SHELLFISH_IDS = new Set(potData.catches.map((s) => s.id));
 
 /** True for anything an animal makes: Rancher raises what these sell for. */
 function isAnimalGood(base: string): boolean {
@@ -336,6 +348,8 @@ export function sellMultiplier(skills: Skills, itemId: string): number {
     return 1 + TILLER_BONUS;
   if (skills.has("rancher") && isAnimalGood(base)) return 1 + RANCHER_BONUS;
   if (skills.has("artisan") && artisanById(base)) return 1 + ARTISAN_BONUS;
+  if (skills.has("trapper") && SHELLFISH_IDS.has(base))
+    return 1 + TRAPPER_BONUS;
   // Fish only: shellfish and junk from a pot are not fish. Angler replaces Fisher.
   if (fishById(base)) {
     if (skills.has("angler")) return 1 + ANGLER_BONUS;
@@ -349,9 +363,19 @@ export function potPrice(skills: Skills, base: number): number {
   return skills.has("trapper") ? Math.floor(base * TRAPPER_PRICE) : base;
 }
 
-/** Magpie Hook treasure chance, doubled by Pirate. */
-export function treasureChance(skills: Skills, base: number): number {
-  return Math.min(1, skills.has("pirate") ? base * PIRATE_TREASURE : base);
+/**
+ * Chance a fish fight shows a treasure chest. `hooked` is true with the Magpie
+ * Hook, whose chance is `base` and twice that for a Treasure finder. Without it
+ * only a Treasure finder has a chance. The two are not added together.
+ */
+export function treasureChance(
+  skills: Skills,
+  base: number,
+  hooked: boolean,
+): number {
+  const finder = skills.has("pirate");
+  if (!hooked) return finder ? PIRATE_BARE_TREASURE : 0;
+  return Math.min(1, finder ? base * PIRATE_TREASURE : base);
 }
 
 /** Crop growth per watered day. */
@@ -388,4 +412,14 @@ export function bonusGeodeChance(skills: Skills, share: number): number {
 /** Coal is this many times as likely from a rock: twice for a Coalseeker. */
 export function coalFactor(skills: Skills): number {
   return skills.has("coalseeker") ? COALSEEKER_FACTOR : 1;
+}
+
+/** How long the furnace takes over one bar: half for a Coalseeker. */
+export function smeltMinutes(skills: Skills, minutes: number): number {
+  return skills.has("coalseeker") ? minutes * COALSEEKER_SMELT : minutes;
+}
+
+/** Extra forage each wild area grows in a day. */
+export function extraForage(skills: Skills): number {
+  return skills.has("tracker") ? TRACKER_EXTRA_FORAGE : 0;
 }

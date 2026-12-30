@@ -1,5 +1,8 @@
 # 24 Processing and cooking (draft)
 
+Renamed 2026-12-30 (note 155): Crystalarium is now Crystal grower. Older entries below may
+use the old names.
+
 Status: draft. The machine rules, the kitchen and the recipe count were decided
 with the owner on 2026-10-31 (answers to the open questions in the 2026-10-30b
 handoff). Machine numbers, dish lists and prices are our draft and are
@@ -84,7 +87,7 @@ The four added machines:
 | Seed maker | A crop or forage item | Seeds of it | Short | Bundle 4, Winter Foraging |
 | Dye vat | A flower or crop | Dye | Placeholder | Bundle 23, Dyer's |
 | Fish smoker | A fish and coal | Smoked fish, worth double, quality kept | Placeholder | Riverside starts with it. Others craft it later. |
-| Crystalarium | A gem or mineral | Another of the same | Placeholder, long | Bundle 27, Harvest Feast |
+| Crystal grower | A gem or mineral | Another of the same | Placeholder, long | Bundle 27, Harvest Feast |
 
 - Stardew's seed maker is a farming level 9 recipe (25 wood, 1 gold bar, 10
   coal). Its fish smoker recipe is bought at the fish shop for 10,000g and
@@ -141,15 +144,38 @@ Our own rule of thumb, tuned in playtests:
 
 ## Buffs and eating
 
-- One food buff is active at a time. A new food with a buff replaces the old
-  buff. A food with no buff leaves the active buff in place.
-- A drink buff is a separate slot and stacks with one food buff.
-- Buffs are only for stats we have: farming, foraging, fishing, mining,
-  maximum energy and walking speed. No luck, defence, attack or magnetism until
-  those exist.
-- Eating already exists (M3 early build). Dishes restore energy only. We have no
-  health, so there is no health value.
+Decided with the owner and built 2026-12-30. Numbers: `07_tuning_numbers.md`, "Cooking". Code:
+`src/core/meals.ts`, effects in `src/content/meal-effects.json`, each dish's effect in
+`src/content/dishes.json`.
+
+- One food effect is active at a time. A new food with an effect replaces it. A food with no effect
+  leaves the active one in place.
+- A drink effect is a separate slot and stacks with the food effect. The drinks are herb tea,
+  honeyed milk and tower tonic.
+- Each effect lasts 6 game hours, and ends with the day at the latest.
+- The item tip and the cooking screen say the effect in plain words. The HUD shows the dish's
+  picture and the time left above the energy and health bars.
+- A player who is full may still eat or drink for the effect.
+- Effects are per player and are saved. An older save has none. A guest's food is eaten on the host.
+- Dishes restore energy, and health at half that value.
 - A cooking-quality item (the equivalent of Qi Seasoning) is not planned.
+
+| Effect | Dishes and villager suppers |
+| --- | --- |
+| Tools use 25% less energy | Hearty omelette, Inn custard, Farmhouse stew, Dilly's Pot, Hattie's Supper, Rufus's Pie, Tilda's Bowl |
+| You walk 15% faster | Market pie, Runner's porridge, Fitch's Hash, Linnet's Bowl, Pim's Plate, Toby's Pie |
+| 1 crop in 5 is a grade better | Mayonnaise slaw, Pumpkin soup, Alder's Plate, Hester's Plate, Walter's Hash |
+| 1 forage in 5 gives a second one | Mushroom stew, Camp scramble, Podge's Pot, Greencoat's Hash, Wren's Supper |
+| Fish are easier to land | Fisher's stew, Rushie's Supper, Thalwen's Plate |
+| 1 ore rock in 5 gives one more ore | Harvest hotpot, Bramwell's Hash, Korvi's Pot, Marl's Hash |
+| You hit 15% harder | Innkeeper's roast, Lane's Pot, Cuthbert's Plate |
+| Defense +3 | Cheese melt, Maren's Pie |
+| 30 more health | Healing broth |
+| A bit more luck | Honey cake, Jam tart, Barnaby's Pie, Dorrie's Bowl, Remembrance stew |
+| You walk 10% faster (drink) | Herb tea |
+| Tools use 15% less energy (drink) | Honeyed milk |
+| A bit more luck (drink) | Tower tonic |
+| Energy only | Fried egg, Baked potato, Garden salad, Bread |
 
 ## Dishes
 

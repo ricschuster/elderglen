@@ -39,7 +39,15 @@ import {
   type Bite,
   type FishDef,
 } from "./fishing";
+import { treasureChance } from "./professions";
 import { REACH_TILES } from "./screens";
+import {
+  giveTreasure,
+  pickTreasure,
+  purseGold,
+  TREASURE_CHANCE,
+  type Treasure,
+} from "./tackle";
 import { landFind } from "./waterfinds";
 import {
   blastCreatures,
@@ -84,6 +92,7 @@ import {
 } from "./roommaps";
 import type { GameState } from "./save";
 import { isRaining } from "./weather";
+import { mealBonus, mealFactor, syncMealHealth, toolEnergy } from "./meals";
 
 /** Where a creature stands in the mine, as the scene's feet box (`CREATURE_BODY`). */
 const CREATURE_BODY = { hw: 5, h: 5 };
@@ -116,6 +125,8 @@ interface Pending {
   pier?: boolean;
   /** A cast into an ice hole of the Forest lake on the Frostday contest. */
   hole?: boolean;
+  /** The chest that shows in the sender's bar: paid if they fetch it. */
+  chest?: Treasure;
 }
 
 /** The creatures of a map and what holds them: a mine floor, or a map with a spawn table. */
@@ -287,7 +298,7 @@ export class RoomPlay {
   private tickVitals(id: PlayerId, dt: number): void {
     const rec = this.g.players.get(id);
     const c = rec.combat;
-    c.sync(rec.skills, rec.equipment.graceBonus());
+    syncMealHealth(rec, this.g.day.clock);
     c.health.tick(dt);
     c.tickBuffs(dt);
     const burn = c.effects.tick(dt);
@@ -518,11 +529,12 @@ export class RoomPlay {
   ): number {
     const rec = this.g.players.get(id);
     const combat = rec.combat;
-    combat.sync(rec.skills, rec.equipment.graceBonus());
+    syncMealHealth(rec, this.g.day.clock);
     const lost = combat.health.hurt(
       dangerHit(hit, fight.dangerous),
       combat.assist,
-      rec.equipment.defense(),
+      rec.equipment.defense() +
+        mealBonus(rec.meals, "defense", this.g.day.clock),
     );
     if (lost <= 0) return 0;
     const inflicts = creatureById(c.kind)?.inflicts;
@@ -672,7 +684,11 @@ export class RoomPlay {
     );
     for (const c of hits) {
       const hit = hitDamageFor(rec.skills, weapon.damage, this.env.random);
-      const boosted = Math.round(hit.damage * rec.combat.killDamageFactor());
+      const boosted = Math.round(
+        hit.damage *
+          rec.combat.killDamageFactor() *
+          mealFactor(rec.meals, "hit", this.g.day.clock),
+      );
       const damage = swingDamage(c, boosted, weapon.family, pos);
       if (hurtCreature(c, damage)) this.defeat(by, c, fight);
       else {
@@ -737,7 +753,11 @@ export class RoomPlay {
       ? asPlayer(g, by, () => isPierCast(g, feet.x, feet.y))
       : false;
     return asPlayer(g, by, () => {
-      const cost = castEnergy(g.skills.level("fishing"));
+      const cost = toolEnergy(
+        g.meals,
+        castEnergy(g.skills.level("fishing")),
+        g.day.clock,
+      );
       if (g.day.energy.current - cost <= ENERGY_FLOOR) return TOO_TIRED_TO_CAST;
       const kind = v.map.waterKindAt(x, y) ?? "river";
       const tutorial = g.fishing.total === 0;
@@ -758,6 +778,10 @@ export class RoomPlay {
       if (hole) found = iceBite(found, tutorial, this.env.random);
       if (pier) found = pierBite(found, tutorial, this.env.random, luck);
       g.day.energy.spend(cost);
+      const chest =
+        found.kind === "fish"
+          ? this.rollChest(g, v.kind === "town")
+          : undefined;
       const share = isNum(intent.distance)
         ? Math.min(Math.max(intent.distance, 0), 1)
         : 0.5;
@@ -768,10 +792,16 @@ export class RoomPlay {
         map: v.id,
         ...(pier ? { pier } : {}),
         ...(hole && kind === "forest-lake" ? { hole: true } : {}),
+        ...(chest ? { chest } : {}),
       });
       const msg =
         found.kind === "fish"
-          ? ({ t: "bite", kind: "fish", item: found.fish.id } as const)
+          ? ({
+              t: "bite",
+              kind: "fish",
+              item: found.fish.id,
+              ...(chest ? { chest } : {}),
+            } as const)
           : found.kind === "trash" || found.kind === "find"
             ? ({ t: "bite", kind: found.kind, item: found.item } as const)
             : ({ t: "bite", kind: found.kind } as const);
@@ -780,7 +810,22 @@ export class RoomPlay {
     });
   }
 
-  /** The catch: the guest's bar fight ended (`perfect`) or the fish got away (`miss`). */
+  /**
+   * The chest a Treasure finder may see in the bar (guests fish without the Magpie Hook). A town has no ground
+   * for an overflowing trinket, so with no room for it beside the fish the chest holds a purse.
+   */
+  private rollChest(g: GameState, town: boolean): Treasure | undefined {
+    const chance = treasureChance(g.skills, TREASURE_CHANCE, false);
+    if (chance <= 0 || this.env.random() >= chance) return undefined;
+    const level = g.skills.level("fishing");
+    const prize = pickTreasure(level, this.env.random);
+    const free = g.inventory.save().filter((s) => !s).length;
+    return prize?.kind === "trinket" && town && free < 2
+      ? { kind: "purse", gold: purseGold(level) }
+      : prize;
+  }
+
+  /** The catch: the guest's bar fight ended (`perfect`, and `chest` when it was fetched) or the fish got away (`miss`). */
   land(by: PlayerId, intent: Intent): string | undefined {
     const p = this.pending.get(by);
     if (!p) return "Nothing is on the line.";
@@ -803,6 +848,8 @@ export class RoomPlay {
               random: this.env.random,
               at,
             });
+          if (def && p.chest && intent.chest === true)
+            giveTreasure(g, p.chest, at);
           if (def && p.pier) rollPearl(g, at, this.env.random);
           if (def && p.hole) this.env.onHoleCatch?.(by);
         } else if (b.kind === "lobster")

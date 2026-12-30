@@ -64,7 +64,7 @@ export const MACHINES: readonly MachineDef[] = [
   { id: "dye-vat", name: "Dye vat", sellPrice: 250 },
   { id: "cask", name: "Cask", sellPrice: 200, cellar: true },
   /** Crushes geodes for free (note 92). Sell prices are ours, placeholders. */
-  { id: "geode-crusher", name: "Geode crusher", sellPrice: 300 },
+  { id: "geode-crusher", name: "Geode cracker", sellPrice: 300 },
   /** Makes plain bait each morning and cannot be sold (note 92). Sell price is ours, a placeholder. */
   {
     id: "worm-bin",
@@ -77,7 +77,7 @@ export const MACHINES: readonly MachineDef[] = [
   /** Turns the rod's and the pots' trash into useful goods (note 21). Sell price is ours, a placeholder. */
   { id: "recycler", name: "Recycler", sellPrice: 200 },
   /** Copies a gem or mineral again and again (note 24). Sell price is ours, a placeholder. */
-  { id: "crystalarium", name: "Crystalarium", sellPrice: 500, repeats: true },
+  { id: "crystalarium", name: "Crystal grower", sellPrice: 500, repeats: true },
 ];
 
 export const machineById = (id: string | undefined): MachineDef | undefined =>

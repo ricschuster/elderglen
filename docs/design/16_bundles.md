@@ -1,5 +1,8 @@
 # 16 Village hall bundles: rooms, rewards and unlocks
 
+Renamed 2026-12-30 (note 155): Magnet ring is now Gathering ring, Crystalarium is now
+Crystal grower. Older entries below may use the old names.
+
 Status: proposed 2026-10-28. The structure, unlocks, rules and the Last Seat
 were decided with the owner in conversation. Every item, count and reward below
 is a placeholder to be tuned. Bundle 25 (Fodder) and bundles 27 to 30 (the Last Seat) were added 2026-11-11 with placeholder stand-ins (oil for lamps, no 5,000g in the Long Road, kept stand-in rewards). Twelve of the 30 were built in the game (2026-11-07, `35_bundle_pools.md`: bundles 1, 2, 4, 5, 7, 8, 9, 10, 12 and 19, some with stand-in pools; and 11 and 21 on 2026-11-08, pools from `63_bundle_pools_part_two.md`, giving the cheese press and the loom); the rest are not. It answers
@@ -72,7 +75,7 @@ Room reward: Old Greencoat sets up a herb and seed stall at the hall.
 | --- | --- | --- | --- | --- |
 | 1 | Spring Foraging | 4 of 6 | 15 parsnip seeds | Exists |
 | 2 | Summer Foraging | 3 of 4 | 15 radish seeds | Exists |
-| 3 | Autumn Foraging | 4 of 6 | 15 autumn seeds | Autumn forage and crop |
+| 3 | Autumn Foraging | 3 of 6 (note 155) | 15 autumn seeds | Autumn forage and crop |
 | 4 | Winter Foraging | 3 of 5 | Seed maker | Winter forage, seed maker |
 | 5 | Woodland | All: 50 wood, 50 stone, 30 fibre | Charcoal kiln | Gathering, crafting |
 | 6 | Rare Finds | 3 of 5 rare forage | Heavy Tapper recipe (was 5 forage dishes, note 92) | New forage, eating (exists) |
@@ -95,7 +98,7 @@ pool: melon, tomato, radish, hot pepper, corn, red cabbage.
 
 ### 3. Water room
 
-Built 2026-11-10 (issue #596): bundles 13 to 18 are in the hall data, with pools in `21_fishing.md` ("Built in slice 4, part two"). The glow ring and the Beach warp totem are kept placeholders until the equipment slot and the totem's use exist.
+Built 2026-11-10 (issue #596): bundles 13 to 18 are in the hall data, with pools in `21_fishing.md` ("Built in slice 4, part two"). The glow ring is worn since note 37, and the Beach warp totem is now the Beach charm, which works (`156_travel_charms.md`).
 
 Room reward: the ferry is repaired and a lake cove opens inside ring 1. No
 bundle in this room may need cove fish, since the cove opens only when the
@@ -109,7 +112,7 @@ replaces Stardew's panning, which the owner dislikes. Ring 1 also has a coast
 | 14 | Lake Fish | 3 of 4 | Lure | Fishing, the Forest, Mountain and delta lakes |
 | 15 | Sea Fish | 4 of 6 | 5 warp totems to the Beach | Fishing, a coast, warp totem |
 | 16 | Night Fishing | 3 of 4 | Glow ring | Fishing, night, equipment slot |
-| 17 | Specialty Fish | All 4: one rare fish each from stream, lake and sea, plus one rare shellfish | 5 fish dishes | Fishing, cooking |
+| 17 | Specialty Fish | 3 of 5: a rare fish from stream, lake and sea, the Pearl Lobster, Echo Pike (note 155) | 5 fish dishes | Fishing, cooking |
 | 18 | Trap Catch | 5 of 8, fresh and salt water | 3 crab pots | Fishing, traps |
 
 ### 4. Hearth
@@ -130,7 +133,7 @@ Room reward: two hearts with every villager who is not a candidate and whom the 
 
 | # | Bundle | Rule | Reward | Needs |
 | --- | --- | --- | --- | --- |
-| 22 | Cook's | 3 of 5 dishes | 3 feast dishes | Cooking |
+| 22 | Cook's | 3 of 8 dishes (note 155) | 3 feast dishes | Cooking |
 | 23 | Dyer's | 4 of 6 raw colour goods (flowers, berries, cabbage), not dyes | Dye vat | Dyes, tailoring |
 | 24 | Host's | 3 of 4: bread, cake, tea, a festival treat (any festival stall) | Set of 3 festival hats | Cooking, hats, festivals |
 | 25 | Fodder | All: 20 hay, 10 wheat, 10 root crops | Coop heater | Animals, coop |
@@ -145,9 +148,9 @@ Room reward: the bridge is mended and the road to ring 2 opens.
 
 | # | Bundle | Asks for | Reward | Needs |
 | --- | --- | --- | --- | --- |
-| 27 | Harvest Feast | All 4: a cooked meal, a preserve, a cheese, a honey. 3 of each. | Crystalarium | Cooking, preserves, animals, bee house, gems from the mines |
-| 28 | The Catch | All 4: a stream, lake, sea and night fish, each gold quality | Magnet ring | Fishing, fish quality, equipment slot, mines |
-| 29 | The Hearth Fire | All 4: 10 bars, 5 lamps, 5 bolts of cloth, 3 dyes | Large chest | Smelting, light, cloth, dyes |
+| 27 | Harvest Feast | All 4: a cooked meal, a preserve, a cheese, a honey. 3 of each. | Crystal grower | Cooking, preserves, animals, bee house, gems from the mines |
+| 28 | The Catch | All 4: a stream, lake, sea and night fish, each gold quality | Gathering ring | Fishing, fish quality, equipment slot, mines |
+| 29 | The Hearth Fire | All 4: 10 bars, 5 oil or honey (note 155), 5 bolts of cloth, 3 dyes | Large chest | Smelting, light, cloth, dyes |
 | 30 | The Long Road | 100 wood, 100 stone, 20 bars, 10 bolts of cloth and 5,000g | A letter to the elves | A story item only |
 
 - The Long Road is a story reward on purpose: the letter is Old Greencoat's
@@ -186,7 +189,7 @@ placeholders.
 - An equipment slot for rings.
 - A minimum-quality rule on a bundle item (bundle 10), and quality on fish.
 - The greenhouse as a building.
-- Warp totems (bundle 15), a consumable that returns the player to the Beach.
+- Warp totems (bundle 15), a consumable that returns the player to the Beach. Built as the Beach charm (note 156).
 
 ## The mines
 

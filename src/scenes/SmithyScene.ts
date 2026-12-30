@@ -1,4 +1,4 @@
-import { CRACK_FEE, GEODE_KINDS } from "../core/geodes";
+import { geodeFee, GEODE_KINDS } from "../core/geodes";
 import { itemById } from "../core/items";
 import { itemWords, withArticle } from "../core/itemwords";
 import { keeperShown } from "../core/shopkeepers";
@@ -100,12 +100,13 @@ export class SmithyScene extends CounterScene {
 
   private geodeRows(): CounterRow[] {
     const g = this.state;
+    const fee = geodeFee(g.skills);
     const rows = GEODE_KINDS.filter((k) => g.inventory.count(k) > 0).map(
       (kind): CounterRow => ({
         name: `Crack ${withArticle(itemWords(kind))}`,
         item: kind,
         have: g.inventory.count(kind),
-        coin: CRACK_FEE,
+        ...(fee > 0 ? { coin: fee } : { note: "Free" }),
         about: `${itemById(kind)!.name}: the smith splits it open, and what is inside is yours.`,
         run: () => this.crack(kind),
       }),

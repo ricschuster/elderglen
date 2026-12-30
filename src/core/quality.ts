@@ -40,6 +40,11 @@ export const HEARTHSILVER_ANIMAL_SCORE = 0.95;
 
 const SEP = "@";
 
+/** One tier up; the top tier stays. */
+export function nextQuality(q: Quality): Quality {
+  return QUALITIES[Math.min(QUALITIES.indexOf(q) + 1, QUALITIES.length - 1)]!;
+}
+
 /** The item id of a good at a quality: `parsnip`, `parsnip@silver`. */
 export function withQuality(baseId: string, quality: Quality): string {
   return quality === "normal" ? baseId : `${baseId}${SEP}${quality}`;

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  slotFor,
   BUNDLES,
   Hall,
   LAST_ROOM,
@@ -20,7 +21,7 @@ import { RECIPES } from "../src/core/crafting";
 import { CATEGORY_NAMES, type ArtisanCategory } from "../src/core/artisan";
 import { FISH } from "../src/core/fishing";
 import { SHELLFISH } from "../src/core/pots";
-import { DISHES } from "../src/core/dishes";
+import { DISHES, dishById } from "../src/core/dishes";
 import { ARTIFACTS } from "../src/core/artifacts";
 import { fillHall } from "./hall-helpers";
 
@@ -103,11 +104,13 @@ describe("Hall", () => {
     const wallet = { money: 0 };
     inv.add("parsnip");
     inv.add("potato");
+    inv.add("kale");
     inv.add("cauliflower");
     expect(hall.handIn(inv, wallet, "spring-crops", "parsnip")).toBe(
       "accepted",
     );
     expect(hall.handIn(inv, wallet, "spring-crops", "potato")).toBe("accepted");
+    expect(hall.handIn(inv, wallet, "spring-crops", "kale")).toBe("accepted");
     expect(wallet.money).toBe(0);
     expect(hall.handIn(inv, wallet, "spring-crops", "cauliflower")).toBe(
       "completed",
@@ -213,7 +216,7 @@ describe("Hall.problem", () => {
 
   it("refuses everything once a bundle is done", () => {
     const { hall, inv, wallet } = setup();
-    for (const id of ["parsnip", "potato", "cauliflower"]) {
+    for (const id of ["parsnip", "potato", "kale", "cauliflower"]) {
       inv.add(id);
       hall.handIn(inv, wallet, "spring-crops", id);
     }
@@ -606,5 +609,31 @@ describe("bundle gold counts as earnings (SC-54)", () => {
     expect(last).toBe("completed");
     expect(told).toEqual([bundle.reward.money]);
     expect(wallet.money).toBe(bundle.reward.money);
+  });
+});
+
+describe("the bundles the owner opened up (note 155, part 3)", () => {
+  const def = (id: string) => BUNDLES.find((b) => b.id === id)!;
+
+  it("ask for some of a longer list", () => {
+    const rule = (id: string) => [def(id).required, def(id).items.length];
+    expect(rule("spring-crops")).toEqual([4, 6]);
+    expect(rule("summer-crops")).toEqual([4, 6]);
+    expect(rule("autumn-foraging")).toEqual([3, 6]);
+    expect(rule("specialty-fish")).toEqual([3, 5]);
+    expect(rule("cooks")).toEqual([3, 8]);
+  });
+
+  it("let three Cook's dishes be made without a potato", () => {
+    const free = def("cooks").items.filter(
+      (i) => !dishById(i.id)!.ingredients.some((n) => n.item === "potato"),
+    );
+    expect(free.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("take oil or honey in the Hearth Fire, in one slot", () => {
+    const fire = def("hearth-fire");
+    expect(slotFor(fire, "oil")?.id).toBe("oil");
+    expect(slotFor(fire, "honey")?.id).toBe("oil");
   });
 });

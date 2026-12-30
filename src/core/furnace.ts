@@ -1,4 +1,5 @@
 import { barById, COAL, coalFor, orePerBatch } from "./ore";
+import { smeltMinutes } from "./professions";
 import type { GameState } from "./save";
 
 /** What is in the furnace: batches of one bar, smelted one after another. */
@@ -8,6 +9,11 @@ export interface Job {
   doneAt: number;
   /** Bars in the furnace, done or not. */
   count: number;
+  /**
+   * Minutes each of those bars takes, first in first. Set only when one is
+   * faster than usual (Coalseeker), so each keeps the speed it went in with.
+   */
+  times?: number[];
 }
 
 /** Batches of one bar the furnace holds: a bundle's worth, so it takes one visit and not five (note 148). */
@@ -56,32 +62,50 @@ export function smelt(g: GameState, barId: string): string | undefined {
   g.inventory.remove(bar.ore, n);
   g.inventory.remove(COAL, coalFor(bar));
   const from = Math.max(job?.doneAt ?? 0, absoluteMinutes(g));
+  const minutes = smeltMinutes(g.skills, bar.minutes);
+  const times = [...(job ? timesOf(job) : []), minutes];
   g.furnace.job = {
     bar: bar.id,
-    doneAt: from + bar.minutes,
-    count: (job?.count ?? 0) + 1,
+    doneAt: from + minutes,
+    count: times.length,
+    ...(times.some((t) => t !== bar.minutes) ? { times } : {}),
   };
   return undefined;
+}
+
+/** When each bar in the furnace is done, first in first. */
+function endsOf(job: Job): number[] {
+  let end = job.doneAt;
+  return timesOf(job)
+    .reverse()
+    .map((t) => {
+      const at = end;
+      end -= t;
+      return at;
+    })
+    .reverse();
+}
+
+function timesOf(job: Job): number[] {
+  const usual = barById(job.bar)?.minutes || 1;
+  return Array.from({ length: job.count }, (_, i) => job.times?.[i] ?? usual);
 }
 
 /** Bars that are done and wait to be taken. */
 export function barsReady(g: GameState): number {
   const job = g.furnace.job;
   if (!job) return 0;
-  const waiting = Math.ceil((minutesLeft(g) ?? 0) / minutesOf(job));
-  return Math.max(0, job.count - waiting);
+  const now = absoluteMinutes(g);
+  return endsOf(job).filter((end) => end <= now).length;
 }
-
-const minutesOf = (job: Job): number => barById(job.bar)?.minutes || 1;
 
 /** Game minutes until the next bar is done, or undefined when none is being made. */
 export function nextBarIn(g: GameState): number | undefined {
   const job = g.furnace.job;
-  const left = minutesLeft(g);
-  if (!job || !left) return undefined;
-  // One bar's wait at most hides behind each bar still to come, so the time never jumps back up (note 148).
-  const waiting = Math.min(job.count, Math.ceil(left / minutesOf(job)));
-  return left - (waiting - 1) * minutesOf(job);
+  if (!job) return undefined;
+  const now = absoluteMinutes(g);
+  const next = endsOf(job).find((end) => end > now);
+  return next === undefined ? undefined : next - now;
 }
 
 /** Game minutes left until every bar is done, or undefined with none. 0 when done. */
@@ -103,6 +127,12 @@ export function collect(
   if (!g.inventory.add(job.bar, count))
     return { ok: false, reason: "backpack full" };
   g.furnace.job =
-    job.count > count ? { ...job, count: job.count - count } : undefined;
+    job.count > count
+      ? {
+          ...job,
+          count: job.count - count,
+          ...(job.times ? { times: job.times.slice(count) } : {}),
+        }
+      : undefined;
   return { ok: true, bar: job.bar, count };
 }

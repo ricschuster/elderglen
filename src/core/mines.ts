@@ -632,13 +632,14 @@ export class Mines {
     y: number,
     random: () => number,
     peaceful = false,
+    luck = 0,
   ): boolean {
     const f = this.visit(floor, day);
     if (f.ladder || floor >= BUILT_FLOORS) return false;
     // An infested floor shows no ladder until every creature is beaten.
     if (!peaceful && this.infested(floor, day) && f.creatures.length > 0)
       return false;
-    const chance = luckyChance(ladderChance(this.misses), "ladder", day);
+    const chance = luckyChance(ladderChance(this.misses), "ladder", day, luck);
     if (random() < chance || f.rocks.count === 0) {
       f.ladder = { x, y };
       this.misses = 0;
@@ -659,6 +660,7 @@ export class Mines {
     x: number,
     y: number,
     random: () => number,
+    luck = 0,
   ): boolean {
     const f = this.visit(floor, day);
     if (f.ladder || floor >= BUILT_FLOORS) return false;
@@ -669,7 +671,9 @@ export class Mines {
       this.misses = 0;
       return true;
     }
-    if (random() < luckyChance(ladderChance(this.misses), "ladder", day)) {
+    if (
+      random() < luckyChance(ladderChance(this.misses), "ladder", day, luck)
+    ) {
       f.ladder = { x, y };
       this.misses = 0;
       return true;

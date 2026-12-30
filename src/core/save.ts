@@ -126,6 +126,7 @@ import {
 } from "./upgrades";
 import { isNum, isObject } from "./guards";
 import { loadGuestFields, type BuildRule } from "./buildrule";
+import { loadMeals, savedHealthBonus, saveMeals, type Meals } from "./meals";
 
 /**
  * The world: everything that is shared in multiplayer (note 53). The per-player
@@ -258,6 +259,8 @@ export interface WorldState {
   cave: FarmCave;
   /** Hats and clothes owned and worn. The local player's own (`players.local.wardrobe`, note 53). */
   wardrobe: Wardrobe;
+  /** The food and drink effects at work. The local player's own (`players.local.meals`). */
+  meals: Meals;
   /** Rings worn (note 37). */
   equipment: Equipment;
   /** Furniture placed in the house. */
@@ -404,6 +407,7 @@ export function newGame(
     showTokens: { year: 0, count: 0 },
     cave: new FarmCave(),
     wardrobe: players.get(LOCAL_PLAYER).wardrobe,
+    meals: players.get(LOCAL_PLAYER).meals,
     equipment: players.get(LOCAL_PLAYER).equipment,
     furniture: new Furniture(),
     decor: new Decor(),
@@ -659,6 +663,8 @@ interface SaveData {
   tackle?: TackleSave;
   /** Absent in saves made before shellfish pots. */
   pots?: PotsSave;
+  /** The host's food and drink effects (note 24). Absent with none, and in older saves. */
+  meals?: Meals;
   /** Absent in saves made before combat: full health, no trainer yet. */
   combat?: CombatSave;
 }
@@ -941,6 +947,7 @@ export function serialize(
     showTokens: { ...g.showTokens },
     cave: g.cave.save(),
     wardrobe: g.players.get(LOCAL_PLAYER).wardrobe.save(),
+    meals: saveMeals(g.players.get(LOCAL_PLAYER).meals),
     equipment: g.players.get(LOCAL_PLAYER).equipment.save(),
     houseLayout: HOUSE_LAYOUT,
     furniture: g.furniture.save(),
@@ -1374,6 +1381,9 @@ export function deserialize(text: string): GameState | undefined {
               bar: job.bar,
               doneAt: job.doneAt,
               count: isCount(job.count) ? Math.max(1, job.count) : 1,
+              ...(Array.isArray(job.times) && job.times.every(isCount)
+                ? { times: [...job.times] }
+                : {}),
             }
           : undefined,
     });
@@ -1506,6 +1516,10 @@ export function deserialize(text: string): GameState | undefined {
   g.cave.load(raw.cave as Partial<CaveSave> | undefined);
   g.players.get(LOCAL_PLAYER).wardrobe.load(raw.wardrobe);
   g.players.get(LOCAL_PLAYER).equipment.load(raw.equipment);
+  // Before the combat record, whose health may stand above the usual ceiling.
+  const host = g.players.get(LOCAL_PLAYER);
+  host.meals = loadMeals(raw.meals);
+  host.combat.healthBonus = savedHealthBonus(host.meals);
   // Saves from an older house frame keep furniture and chests by that frame.
   const layout = isCount(raw.houseLayout) ? raw.houseLayout : 1;
   g.furniture.load(raw.furniture, layout);

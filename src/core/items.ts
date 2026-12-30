@@ -393,10 +393,10 @@ for (const l of LURES)
  * The Homeward pin (note 09, #641): Thalwen sells it from her trunk, one only.
  * It is kept and cannot be sold. The price is a placeholder (note 07), a little
  * under the 2,000,000g the saved Krobus page gives for Stardew's Return Scepter.
- * It does nothing yet: the warp rings it would return from are not built.
+ * Used from the toolbar it takes the player home and is never used up (`travel.ts`, note 156).
  */
 export const HOMEWARD_PIN = "homeward-pin";
-export const HOMEWARD_PIN_PRICE = 1_500_000;
+export const HOMEWARD_PIN_PRICE = 1_000_000;
 items.set(HOMEWARD_PIN, {
   id: HOMEWARD_PIN,
   name: "Homeward pin",
@@ -405,11 +405,12 @@ items.set(HOMEWARD_PIN, {
   keep: true,
 });
 /**
- * The glow ring is the Night Fishing reward and is worn since the ring slots
- * (note 37). The Beach warp totem waits for a use that returns the player to
- * the Beach. It is kept and does nothing yet, like the Homeward pin. Prices are placeholders (note 07).
+ * The travel charms (`travel.ts`, note 156): used from the toolbar, one is used up and the player is there.
+ * The Beach charm keeps its old id for saves. They are kept, so they cannot be sold.
  */
 export const WARP_TOTEM_BEACH = "warp-totem-beach";
+export const MOUNTAIN_CHARM = "mountain-charm";
+export const HOME_CHARM = "home-charm";
 /** Camp chest items (note 22): the floor 100 elderfruit (note 39) and the floor 120 key to the ring 2 deep dig. Kept, they do nothing yet. */
 export const ELDERFRUIT = "elderfruit";
 export const DEEPMARK_KEY = "deepmark-key";
@@ -474,9 +475,9 @@ export const OIL_OF_GARLIC_PRICE = 3000;
 export const MINERS_TREAT_ENERGY = 100;
 /** The Forge's small goods (note 89): bought, drunk or eaten, used up. Prices are Stardew's, placeholders. */
 for (const [id, name, buyPrice, energy] of [
-  [LIFE_ELIXIR, "Life Elixir", LIFE_ELIXIR_PRICE, undefined],
-  [MINERS_TREAT, "Miner's Treat", MINERS_TREAT_PRICE, MINERS_TREAT_ENERGY],
-  [OIL_OF_GARLIC, "Oil of Garlic", OIL_OF_GARLIC_PRICE, undefined],
+  [LIFE_ELIXIR, "Healing flask", LIFE_ELIXIR_PRICE, undefined],
+  [MINERS_TREAT, "Digger's toffee", MINERS_TREAT_PRICE, MINERS_TREAT_ENERGY],
+  [OIL_OF_GARLIC, "Garlic ward oil", OIL_OF_GARLIC_PRICE, undefined],
 ] as const)
   items.set(id, {
     id,
@@ -503,12 +504,12 @@ for (const r of RINGS)
   items.set(r.id, { id: r.id, name: r.name, sellPrice: 0, keep: true });
 for (const b of BOOTS)
   items.set(b.id, { id: b.id, name: b.name, sellPrice: 0, keep: true });
-items.set(WARP_TOTEM_BEACH, {
-  id: WARP_TOTEM_BEACH,
-  name: "Beach warp totem",
-  sellPrice: 0,
-  keep: true,
-});
+for (const [id, name] of [
+  [WARP_TOTEM_BEACH, "Beach charm"],
+  [MOUNTAIN_CHARM, "Mountain charm"],
+  [HOME_CHARM, "Home charm"],
+] as const)
+  items.set(id, { id, name, sellPrice: 0, keep: true });
 /**
  * Last Seat and Fodder rewards (note 63, issue #603): the coop heater, placed in a
  * coop or barn to stop the winter mood loss (`hasHeater` in animals.ts), and Old
@@ -679,6 +680,8 @@ const GROUPS: [string, string[]][] = [
     [
       HOMEWARD_PIN,
       WARP_TOTEM_BEACH,
+      MOUNTAIN_CHARM,
+      HOME_CHARM,
       COOP_HEATER,
       ELF_LETTER,
       "carriers-mark",

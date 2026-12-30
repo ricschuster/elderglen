@@ -53,6 +53,7 @@ import { quarryBridgeNews } from "./quarry";
 import { fillCan } from "./canwater";
 import { ferryNews } from "./cove";
 import { cartNews, payGuestsBoard } from "./roomrewards";
+import { syncMealHealth } from "./meals";
 
 /**
  * True when something stands in the 3x3 around a tile that stops a young fruit
@@ -224,7 +225,8 @@ export function sleep(
   const lost = defeated ? loseItems(g, random, g.combat.assist) : [];
   g.combat.defeatPending = false;
   // Any night's sleep restores health.
-  g.combat.sync(g.skills);
+  // Food and drink effects end with the day they began, and the health they added goes too.
+  for (const p of g.players.each()) syncMealHealth(p, g.day.clock);
   g.combat.health.fill();
   g.combat.effects.clear();
   fillCan(g);

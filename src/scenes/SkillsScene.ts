@@ -24,9 +24,10 @@ export class SkillsScene extends Phaser.Scene {
   create(): void {
     const g = this.registry.get(STATE_KEY) as GameState;
     frame(this, "Skills", () => this.close());
+    // Beside the panel's title, clear of the first row.
     this.add.text(
-      48,
-      58,
+      116,
+      51,
       `${skillTitle(totalLevels(g.skills))}  (levels ${totalLevels(g.skills)} of ${MAX_LEVEL * 5})`,
       { ...TEXT.body, color: INK.gold },
     );

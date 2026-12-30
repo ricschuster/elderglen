@@ -7,13 +7,14 @@ import { canStand } from "./furniture";
 import { dropGoods } from "./ground";
 import type { Health } from "./combat";
 import type { FarmMap } from "./map";
-import { drops } from "./mining";
+import { drops, mealOre, ORE_NODES } from "./mining";
 import { noteGathered } from "./quests";
 import { coalFactor } from "./professions";
 import type { RockKind, Rocks } from "./rocks";
 import { mayPlaceOn, placeTag } from "./placeables";
 import type { GameState } from "./save";
 import { SPAWN_TABLES } from "./spawns";
+import { mealBonus } from "./meals";
 
 /**
  * Bombs (`docs/design/89_placement_system.md`, "Bombs"). A bomb is a placeable
@@ -157,6 +158,8 @@ export function blastRocks(
       floor,
       coalFactor(g.skills),
     );
+    if (ORE_NODES.includes(rock.kind))
+      drop.count = mealOre(g, drop.count, random);
     rocks.remove(rock.x, rock.y);
     dropGoods(g, floor, rock.x, rock.y, drop.id, drop.count);
     noteGathered(g, drop.id, drop.count);
@@ -171,6 +174,7 @@ export function blastRocks(
         rock.y,
         random,
         g.combat.noCreatures,
+        mealBonus(g.meals, "luck", g.day.clock),
       )
     )
       out.ladder = true;

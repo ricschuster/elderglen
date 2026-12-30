@@ -55,6 +55,8 @@ import {
 import { isNoteStone, trailSigns } from "../core/ending";
 import { RING_TARGET, ringTile, stewTalk } from "../core/stew";
 import { drawRing } from "./fairy-ring";
+import { isTravelItem } from "../core/travel";
+import { standClear, travelBy } from "./farm-travel";
 import { NightGate } from "../core/onenight";
 import { tuckIn } from "./bed-cover";
 import { propTexture } from "./story-props";
@@ -627,6 +629,12 @@ import { COLOR, INK, TEXT } from "./ui-kit";
 import { tickKey } from "./tick-key";
 import { updatePonds } from "./pond-draw";
 import { redrawKeeping } from "./sprite-keep";
+import {
+  effectOf,
+  effectText,
+  mealFactor,
+  syncMealHealth,
+} from "../core/meals";
 
 /** How near a village door its name shows, in tiles. */
 const DOOR_NEAR = 4;
@@ -675,6 +683,8 @@ interface SceneData {
   /** A tile to stand on (a resumed day, note 52), if it is still open. */
   x?: number;
   y?: number;
+  /** Reached by a charm (note 156): step aside if something stands on the tile. */
+  land?: boolean;
 }
 
 /** Whether the map content check has run this game start (note 128, MC1). */
@@ -744,6 +754,8 @@ export class FarmScene extends Phaser.Scene {
   };
   /** True while the Hat Parade script holds the farmer in the line (input off, note 82). */
   marching = false;
+  /** This map was reached by a charm (note 156). */
+  private landing = false;
   hud!: Hud;
   uiCamera!: Phaser.Cameras.Scene2D.Camera;
   /** The placeholder map labels and the world x each is centred on. */
@@ -934,7 +946,7 @@ export class FarmScene extends Phaser.Scene {
   lanternGfx?: Phaser.GameObjects.Graphics;
   huntText?: Phaser.GameObjects.Text;
   /** The Frostday ice fishing count (placeholder, note 82). */
-  private ice?: IceFishing;
+  ice?: IceFishing;
   tapAct?: Vec;
   /** True when the route ends in using the held item on `tapAct` (note 27). */
   tapActUses = false;
@@ -997,6 +1009,7 @@ export class FarmScene extends Phaser.Scene {
       console.warn(`Unknown map "${data.map}": starting at the farm instead.`);
     this.mapId = wanted.spawn.map;
     this.entryName = wanted.spawn.entry;
+    this.landing = data.land === true;
     this.restoreTile =
       wanted.spawn.x !== undefined && wanted.spawn.y !== undefined
         ? { x: wanted.spawn.x, y: wanted.spawn.y }
@@ -1728,6 +1741,8 @@ export class FarmScene extends Phaser.Scene {
     };
     this.events.on("resume", resumed);
     this.events.once("shutdown", () => this.events.off("resume", resumed));
+    // A charm may put the farmer where something has since grown or been stood.
+    if (this.landing) standClear(this);
     // A horse left here may now stand where it should not.
     settleHorse(
       this.state,
@@ -1856,6 +1871,7 @@ export class FarmScene extends Phaser.Scene {
     const slowed =
       this.state.combat.effects.speedFactor() *
       this.state.combat.killSpeedFactor() *
+      mealFactor(this.state.meals, "walk", this.state.day.clock) *
       exhaustedSpeed(this.state.day.energy.current);
     const remotes = this.net?.remotes() ?? [];
     this.pos = walkAmongCreatures(this, dt * 1000, v, {
@@ -3801,7 +3817,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** Stand the player on a tile of this map (the host moved them: a morning in bed). */
-  private placeAt(x: number, y: number): void {
+  placeAt(x: number, y: number): void {
     const ts = this.map.tileSize;
     this.pos = { x: (x + 0.5) * ts, y: (y + 1) * ts - 2 };
     this.render();
@@ -3811,7 +3827,12 @@ export class FarmScene extends Phaser.Scene {
   /** The map being left for, and since when the screen has been dark. */
   private goingTo?: { map: string; data: SceneData; dark?: number };
 
-  travel(map: string, entry: string, at?: { x: number; y: number }): void {
+  travel(
+    map: string,
+    entry: string,
+    at?: { x: number; y: number },
+    land?: boolean,
+  ): void {
     if (this.leaving) return;
     this.leaving = true;
     this.drops.landBerries();
@@ -3830,7 +3851,7 @@ export class FarmScene extends Phaser.Scene {
       );
       this.saveResume();
     }
-    const data: SceneData = { map, entry, ...at };
+    const data: SceneData = { map, entry, ...at, ...(land ? { land } : {}) };
     this.goingTo = { map: resolveMapId(map, this.state.farmType), data };
     this.cameras.main.fadeOut(FADE_MS);
     this.cameras.main.once("camerafadeoutcomplete", () => {
@@ -4529,7 +4550,11 @@ export class FarmScene extends Phaser.Scene {
         rod: rodId,
         water: [],
         at: here,
-        guest: { kind: b.kind, ...(b.item ? { item: b.item } : {}) },
+        guest: {
+          kind: b.kind,
+          ...(b.item ? { item: b.item } : {}),
+          ...(b.chest ? { chest: b.chest } : {}),
+        },
       });
     };
     net.sendIntent({
@@ -4688,7 +4713,16 @@ export class FarmScene extends Phaser.Scene {
     if (heldAt(this.state, this.selected).kind === "tool")
       learn(this.state, "use");
     if (this.useDoor()) return;
-    if (isGuest()) return this.guestUse();
+    const inHand = heldAt(this.state, this.selected);
+    const charm =
+      inHand.kind === "item" && isTravelItem(inHand.id) ? inHand.id : undefined;
+    // A click some way off walks there: a charm is not spent on a stray click.
+    if (charm && click && !this.inReach(click)) {
+      this.mouseHeld = false;
+      walkNear(this, click);
+      return this.render();
+    }
+    if (isGuest()) return charm ? travelBy(this, charm) : this.guestUse();
     if (this.state.animals.mounted) {
       this.message = `${this.getOffHint()} to get off ${horseName(this.state)} first.`;
       return this.render();
@@ -4749,6 +4783,8 @@ export class FarmScene extends Phaser.Scene {
         return swing(this, intent.weapon);
       case "cast":
         return cast(this, intent.rod);
+      case "travel":
+        return travelBy(this, intent.item);
       case "report":
         if (intent.bomb) {
           this.litBombs.push(intent.bomb);
@@ -5058,8 +5094,13 @@ export class FarmScene extends Phaser.Scene {
         this.net instanceof GuestSession &&
         isFarmMap(this.mapId) &&
         this.state.farm.isRipe(at.x, at.y)
-      )
+      ) {
         this.net.sendIntent({ kind: "harvest", x: at.x, y: at.y });
+        return;
+      }
+      const held = heldAt(this.state, this.selected);
+      if (held.kind === "item" && isTravelItem(held.id))
+        travelBy(this, held.id);
       return;
     }
     if (on) return this.actionChoice(on).run();
@@ -5328,6 +5369,8 @@ export class FarmScene extends Phaser.Scene {
         return this.report(intent.result, true);
       case "eat":
         return this.eatHeld();
+      case "travel":
+        return travelBy(this, intent.item);
       case "fairy-ring":
         audio.sfx("door.open");
         return this.travel(RING_TARGET.map, RING_TARGET.entry);
@@ -5498,22 +5541,29 @@ export class FarmScene extends Phaser.Scene {
   eatHeld(): void {
     if (this.leaving || this.marching || this.lying) return;
     const held = heldAt(this.state, this.selected);
-    const drinking = held.kind === "item" && isDrink(held.id);
-    const result =
-      held.kind === "item"
-        ? drinking
-          ? drink(this.state, held.id)
-          : eat(this.state, held.id)
-        : { ok: false as const, reason: "not food" };
-    audio.sfx(result.ok ? (drinking ? "drink" : "eat") : "ui.error");
     const id = held.kind === "item" ? held.id : "";
-    if (result.ok)
-      this.news.post(
-        (this.lastLine = `${drinking ? "Drank" : "Ate"} ${itemWords(id)}.`),
-        id,
-      );
-    else this.message = reasonText(result.reason);
-    this.afterAction();
+    const elixir = isDrink(id);
+    const drinking = elixir || effectOf(id)?.slot === "drink";
+    const done = (why: string | undefined) => {
+      audio.sfx(why === undefined ? (drinking ? "drink" : "eat") : "ui.error");
+      if (why === undefined) {
+        const effect = effectText(id);
+        this.news.post(
+          (this.lastLine = `${drinking ? "Drank" : "Ate"} ${itemWords(id)}.${effect ? ` ${effect}` : ""}`),
+          id,
+        );
+      } else this.message = reasonText(why);
+      this.afterAction();
+    };
+    // A guest's food is eaten on the host, so its energy and effect are the ones that count.
+    if (!elixir && id && this.net instanceof GuestSession)
+      return this.net.ask({ kind: "eat", item: id }, done);
+    const result = !id
+      ? { ok: false as const, reason: "not food" }
+      : elixir
+        ? drink(this.state, id)
+        : eat(this.state, id);
+    done(result.ok ? undefined : result.reason);
   }
 
   /** `tick`: only the clock went on, so the map is drawn again only when that shows. */
@@ -5693,7 +5743,7 @@ export class FarmScene extends Phaser.Scene {
   }
 
   /** The cover over the farmer while they lie in a bed (note 134); the controls are held meanwhile. */
-  private lying: Phaser.GameObjects.Image | undefined;
+  lying: Phaser.GameObjects.Image | undefined;
   /** Lets each night run once, whoever asks. */
   private readonly nightGate = new NightGate();
   /** The bed to be seen waking in, once the night's screens are closed. */
@@ -6635,6 +6685,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** The clock box, the bars and the toolbar as they are now: also from a screen beside which they still show. */
   drawHud(): void {
+    syncMealHealth(this.state, this.state.day.clock);
     this.hud.update(
       this.state,
       this.selected,

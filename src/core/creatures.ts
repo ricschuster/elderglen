@@ -461,11 +461,14 @@ export function rollDrops(
   dangerous = false,
   /** The game day, for the day's luck on each chance. Without it the plain chances apply. */
   day?: number,
+  /** The player's own luck steps on top of the day's (`meals.ts`). */
+  luck = 0,
 ): { id: string; count: number }[] {
   const out: { id: string; count: number }[] = [];
   for (const d of def.drops) {
     const base = dangerDropChance(d.chance, dangerous);
-    const chance = day === undefined ? base : luckyChance(base, "drop", day);
+    const chance =
+      day === undefined ? base : luckyChance(base, "drop", day, luck);
     if (random() >= chance) continue;
     out.push({
       id: d.oneOf ? d.oneOf[Math.floor(random() * d.oneOf.length)]! : d.id,

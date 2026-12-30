@@ -7,6 +7,8 @@ import {
   barFraction,
   barLabel,
   barsInset,
+  effectWords,
+  timeLeftText,
   eventIcon,
   iconWords,
   type PanelIcon,
@@ -25,11 +27,22 @@ import {
   UNIT,
   fontPx,
 } from "./ui-kit";
+import { itemById } from "../core/items";
+import {
+  effectOf,
+  MEAL_SLOTS,
+  minutesLeft,
+  type MealSlot,
+} from "../core/meals";
+import { iconKey } from "./art";
+import { fitIcon } from "./icon-fit";
 
 /**
  * The clock panel (top right) and the energy and health bars (bottom right), notes 102, 124
  * and 146 (G8). Everything is drawn at two HUD units a pixel, half the menu windows' size.
  */
+type Hover = "energy" | "health" | PanelIcon | MealSlot;
+
 export const PANEL_W = 228;
 const PANEL_H = 122;
 const PANEL_TOP = 8;
@@ -73,6 +86,12 @@ export const PANEL_BOTTOM = PANEL_TOP + PANEL_H;
 /** The panel's left edge in the base 960 wide layout, for buttons placed beside it. */
 export const PANEL_LEFT_BASE = 960 - MARGIN - PANEL_W;
 
+/** The food and drink badges above the bars: the dish's picture and the time left. */
+const BADGE_W = 40;
+const BADGE_H = 64;
+const BADGE_GAP = 6;
+const BADGE_ICON = 32;
+
 /** The fine line across the panel: a shadow (cream 1) over a light (cream 4). */
 const RULE = { shadow: 0xa89070, light: COLOR.light } as const;
 /** The dial's hand turns one step an hour, 6:00 to 2:00, from the left of the dome to the right. */
@@ -83,6 +102,14 @@ const HAND_LEN = 13;
 /** The hand's edge: ink by day, deep azure (azure 0) once the hand is past dusk (8 pm). */
 const HAND_EDGE_NIGHT = 0x14144c;
 const NIGHT_STEP = 14;
+
+interface Badge {
+  slot: MealSlot;
+  bg: Phaser.GameObjects.NineSlice;
+  icon: Phaser.GameObjects.Image;
+  left: Phaser.GameObjects.Text;
+  hit: Phaser.GameObjects.Rectangle;
+}
 
 interface Bar {
   frame: Phaser.GameObjects.NineSlice;
@@ -114,7 +141,8 @@ export class HudPanel {
   private uw = 960;
   private uh = 540;
   private readonly inset: number;
-  private hover: "energy" | "health" | PanelIcon | undefined;
+  private readonly badges: Badge[];
+  private hover: Hover | undefined;
   private pinnedTip = false;
   private state: GameState | undefined;
   /** Low energy shakes the bar until this scene time, and starts again with each swing (note 150). */
@@ -162,12 +190,28 @@ export class HudPanel {
         .setName("tip")
         .setInteractive();
     this.iconHits = { weather: spot(), season: spot(), event: spot() };
+    this.badges = MEAL_SLOTS.map((slot) => ({
+      slot,
+      bg: tipBox(scene, 0, 0, BADGE_W, BADGE_H),
+      icon: scene.add.image(0, 0, "ui-coin"),
+      left: scene.add
+        .text(0, 0, "", { ...TEXT.body, color: INK.ink })
+        .setOrigin(0.5),
+      hit: scene.add
+        .rectangle(0, 0, BADGE_W, BADGE_H, 0xffffff, 0.001)
+        .setOrigin(0)
+        .setName("tip")
+        .setInteractive(),
+    }));
+    for (const b of this.badges)
+      for (const o of [b.bg, b.icon, b.left, b.hit]) o.setVisible(false);
     for (const [h, which] of [
       [this.energyHit, "energy"],
       [this.healthHit, "health"],
       [this.iconHits.weather, "weather"],
       [this.iconHits.season, "season"],
       [this.iconHits.event, "event"],
+      ...this.badges.map((b) => [b.hit, b.slot] as const),
     ] as const) {
       // The panel redraws only as the minutes pass, so the tip draws itself.
       h.on("pointerover", () => {
@@ -219,6 +263,7 @@ export class HudPanel {
       this.energyHit,
       this.healthHit,
       ...Object.values(this.iconHits),
+      ...this.badges.flatMap((b) => [b.bg, b.icon, b.left, b.hit]),
       this.tipBg,
       this.tip,
     );
@@ -255,6 +300,32 @@ export class HudPanel {
     this.healthHit.setPosition(this.healthX(), top);
     this.energyBar.frame.setPosition(this.energyX(), top);
     this.healthBar.frame.setPosition(this.healthX(), top);
+    const y = top - BADGE_GAP - BADGE_H;
+    for (const b of this.badges) {
+      const x = this.badgeX(b.slot);
+      b.bg.setPosition(x, y);
+      b.hit.setPosition(x, y);
+      b.icon.setPosition(x + BADGE_W / 2, y + 7 + BADGE_ICON / 2);
+      b.left.setPosition(x + BADGE_W / 2, y + BADGE_H - 19);
+    }
+  }
+
+  /** Food stands over the health bar, the drink over the energy bar. */
+  private badgeX = (slot: MealSlot): number =>
+    (slot === "food" ? this.healthX() : this.energyX()) + (BAR_W - BADGE_W) / 2;
+
+  private drawBadges(g: GameState): void {
+    for (const b of this.badges) {
+      const mins = minutesLeft(g.meals, b.slot, g.day.clock);
+      const on = mins > 0;
+      const key = on ? iconKey(g.meals[b.slot]!.dish) : undefined;
+      if (key) fitIcon(b.icon, key, BADGE_ICON);
+      b.icon.setVisible(key !== undefined);
+      b.left.setText(on ? timeLeftText(mins) : "").setVisible(on);
+      b.bg.setVisible(on);
+      b.hit.setVisible(on);
+      if (!on && this.hover === b.slot) this.hover = undefined;
+    }
   }
 
   private panelX = (): number => this.uw - MARGIN - PANEL_W;
@@ -321,6 +392,7 @@ export class HudPanel {
     this.bar(this.healthBar, health.current, health.max, top, showHealth);
 
     this.state = g;
+    this.drawBadges(g);
     this.drawTip();
   }
 
@@ -344,6 +416,19 @@ export class HudPanel {
         x - 6 - w,
         top + BAR_H / 2 - h / 2,
       ]);
+    } else if (shown === "food" || shown === "drink") {
+      const dish = g.meals[shown]?.dish ?? "";
+      this.showTip(
+        effectWords(
+          itemById(dish)?.name ?? dish,
+          effectOf(dish)?.text ?? "",
+          minutesLeft(g.meals, shown, clock),
+        ),
+        (w, h) => [
+          this.energyX() + BAR_W - w,
+          top - BADGE_GAP - BADGE_H - 4 - h,
+        ],
+      );
     } else if (shown)
       // Left of the panel, level with its picture.
       this.showTip(iconWords(shown, clock.day, g.weather), (w, h) => [

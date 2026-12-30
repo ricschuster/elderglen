@@ -1,5 +1,8 @@
 # 14 Festival calendar
 
+Renamed 2026-12-30 (note 155): Winter Night Market is now Winter Lantern Market. Older
+entries below may use the old names.
+
 Built: all eight festivals are in `src/content/festivals.json` (spring and
 summer 2026-11-07, fall and winter since), each with an optional free hat and a
 counter.
@@ -47,7 +50,7 @@ here.
 | Fall | 9 | Harvest Showing | Crops judged on the green, with a prize counter. The counter sells one elderfruit (`39_completion_total.md`). |
 | Fall | 21 | Hollow Eve | A spooky evening walk. Quiet scares only, no threat. |
 | Winter | 8 | Frostday | Ice fishing on the river. |
-| Winter | 16 to 18 | Winter Night Market | A three-evening market on the square. Shops keep their normal hours. Added 2026-11-10 (see "Winter Night Market"). |
+| Winter | 16 to 18 | Winter Lantern Market | A three-evening market on the square. Shops keep their normal hours. Added 2026-11-10 (see "Winter Lantern Market"). |
 | Winter | 25 | Midwinter Feast | The winter solstice: a gift exchange with one villager. The hall steward's (Cuthbert, the reeve, note 20) letter names the recipient on Winter 18, random among people met (`61_friendship_and_gifts.md`). |
 
 Names are final for now (2026-10-31). The fall and winter pair follow Stardew's

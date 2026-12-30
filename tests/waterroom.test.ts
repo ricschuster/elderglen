@@ -26,7 +26,7 @@ describe("the Water room bundles 13 to 18 (note 16, note 21)", () => {
     expect(rule("lake-fish")).toEqual([3, 4]);
     expect(rule("sea-fish")).toEqual([4, 6]);
     expect(rule("night-fishing")).toEqual([3, 4]);
-    expect(rule("specialty-fish")).toEqual([4, 4]);
+    expect(rule("specialty-fish")).toEqual([3, 5]);
     expect(rule("trap-catch")).toEqual([5, 8]);
   });
 
@@ -61,13 +61,14 @@ describe("the Water room bundles 13 to 18 (note 16, note 21)", () => {
       expect(FISH.find((f) => f.id === i.id)!.time).toBe("night");
   });
 
-  it("takes one rare fish of stream, lake and sea plus the Pearl Lobster", () => {
+  it("takes three of the rare fish, the Pearl Lobster and the all-year Echo Pike", () => {
     const ids = byId("specialty-fish").items.map((i) => i.id);
     expect(ids).toEqual([
       "silverthread",
       "hermit-trout",
       "crowned-tunny",
       "pearl-lobster",
+      "echo-pike",
     ]);
     for (const id of ids.slice(0, 3))
       expect(FISH.find((f) => f.id === id)!.rarity).toBe("rare");

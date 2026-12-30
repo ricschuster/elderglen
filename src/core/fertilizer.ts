@@ -67,7 +67,7 @@ export const FERTILIZERS: readonly FertilizerDef[] = [
   },
   {
     id: "basic-retaining-soil",
-    name: "Basic retaining soil",
+    name: "Damp mulch",
     line: "retaining",
     keepWet: 0.33,
     sellPrice: 4,
@@ -76,7 +76,7 @@ export const FERTILIZERS: readonly FertilizerDef[] = [
   },
   {
     id: "quality-retaining-soil",
-    name: "Quality retaining soil",
+    name: "Rich damp mulch",
     line: "retaining",
     keepWet: 0.66,
     sellPrice: 5,

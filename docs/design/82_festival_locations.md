@@ -1,5 +1,8 @@
 # 82. Festival locations and spots
 
+Renamed 2026-12-30 (note 155): Winter Night Market is now Winter Lantern Market. Older
+entries below may use the old names.
+
 Settled with the owner on 2026-11-11. This is step 2 of the layout track
 (`docs/handoffs/PRIORITIES.md`, note 80 item 3, note 81). It supersedes the
 note 66 addendum rule that every festival loads a decorated variant of the

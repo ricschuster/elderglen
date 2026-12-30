@@ -248,13 +248,13 @@ describe("the combat skill", () => {
       expect(cooldownFor(at10("nimble"), 0.9)).toBe(0.9);
     });
 
-    it("Lucky Strike doubles one hit in ten, using the injected roll", () => {
+    it("Lucky Strike doubles one hit in four, using the injected roll", () => {
       const s = at10("nimble", "luckystrike");
-      expect(hitDamageFor(s, 10, () => 0.05)).toEqual({
+      expect(hitDamageFor(s, 10, () => 0.24)).toEqual({
         damage: 20,
         lucky: true,
       });
-      expect(hitDamageFor(s, 10, () => 0.1)).toEqual({
+      expect(hitDamageFor(s, 10, () => 0.25)).toEqual({
         damage: 10,
         lucky: false,
       });

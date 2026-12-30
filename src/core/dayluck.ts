@@ -39,12 +39,16 @@ export function dayLuck(day: number): LuckStep {
   return bag[(day - 1) % DAYS_PER_SEASON]!;
 }
 
-/** Today's multiplier for one of the rolls luck touches. */
+/**
+ * Today's multiplier for one of the rolls luck touches. `bonus` is the player's own steps on top of
+ * the day's, from food and drink (`meals.ts`); it counts even on a very good day.
+ */
 export function luckFactor(
   kind: keyof typeof LUCK_PER_STEP,
   day: number,
+  bonus = 0,
 ): number {
-  return 1 + LUCK_PER_STEP[kind] * dayLuck(day);
+  return 1 + LUCK_PER_STEP[kind] * (dayLuck(day) + bonus);
 }
 
 /**
@@ -55,7 +59,8 @@ export function luckyChance(
   chance: number,
   kind: keyof typeof LUCK_PER_STEP,
   day: number,
+  bonus = 0,
 ): number {
   if (chance * (1 + 2 * LUCK_PER_STEP[kind]) > 1) return chance;
-  return chance * luckFactor(kind, day);
+  return chance * luckFactor(kind, day, bonus);
 }

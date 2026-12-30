@@ -28,7 +28,7 @@ import {
   furnitureProblem,
 } from "./furniture";
 import { claimRewards, donate, placeOnShelf } from "./gallery";
-import { crackGeode, GEODE_KINDS } from "./geodes";
+import { crackGeode, GEODE_KINDS, packSeed } from "./geodes";
 import {
   houseOrderProblem,
   houseOrderUpgrade,
@@ -517,9 +517,10 @@ function applySmith(
         const kind = intent.geode;
         if (typeof kind !== "string" || !GEODE_KINDS.includes(kind))
           return "bad smithy-crack";
-        // What a geode holds is drawn from the day and the pack, so every copy of the farm agrees.
+        // What a geode holds is drawn from the day, the money and the whole pack, so every copy of the farm
+        // agrees. The pack counts because a free crack (Geode Hunter) leaves the money as it was.
         const seed =
-          g.day.clock.day * 7919 + g.inventory.count(kind) * 131 + g.money;
+          g.day.clock.day * 7919 + packSeed(g.inventory.save()) * 131 + g.money;
         const r = crackGeode(g, seeded(seed), kind);
         return r.ok
           ? undefined

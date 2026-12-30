@@ -1,5 +1,10 @@
 # 37 Equipment: rings, boots and clothing slots (draft)
 
+Renamed 2026-12-30 (note 155): magnet ring is now gathering ring, Burglar ring is now
+Double find ring, Vampire ring is now Heal-up ring, Savage ring is now Chase ring, Warrior
+ring is now Fired-up ring, Thorns ring is now Prickle ring. Older entries below may use
+the old names.
+
 Status: draft. Decided with the owner on 2026-10-31. Built 2026-11-10 (#597): the two ring slots, the four light and magnet rings, the wearing screen (see "Built"). Boots, Defense and Immunity are built (note 94); the other combat rings are not.
 Reference: the saved Stardew Valley Wiki pages Rings, Boots, Footwear, Hats,
 Inventory and Forge, read only (ADR 0002). The owner chose Stardew's behaviour

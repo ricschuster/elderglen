@@ -20,6 +20,7 @@ import { COAL_SHARE } from "./mines";
 import { swingCost } from "./upgrades";
 import type { GameState } from "./save";
 import { swingsToBreak, type RockKind, type Rocks } from "./rocks";
+import { mealBonus, toolEnergy } from "./meals";
 
 /** Energy for a pickaxe swing at tier 0 (note 22). The mining level saves some, as farming does for the hoe. */
 export const PICKAXE_ENERGY = 2;
@@ -51,7 +52,7 @@ export const PROSPECTOR_CHANCE = 0.25;
 export const HARD_COAL_CHANCE = 0.3;
 
 /** The nodes that give ore, for dangerous mode's extra one. */
-const ORE_NODES: RockKind[] = ["copper", "iron", "gold", "hearthsilver"];
+export const ORE_NODES: RockKind[] = ["copper", "iron", "gold", "hearthsilver"];
 
 export interface Drop {
   id: string;
@@ -102,6 +103,16 @@ export const BOULDER_STONE = 10;
 
 const fail = (reason: string): Outcome => ({ ok: false, reason });
 
+/** Ore from a node with the food effect on it: some nodes give one more. No roll without it. */
+export function mealOre(
+  g: GameState,
+  count: number,
+  random: () => number,
+): number {
+  const chance = mealBonus(g.meals, "ore", g.day.clock);
+  return chance > 0 && random() < chance ? count + 1 : count;
+}
+
 /**
  * Swing the pickaxe at a rock. `floor` is the mine floor the player is on, or
  * undefined on the farm, where the rocks are `g.rocks`. A rock breaks after
@@ -146,10 +157,14 @@ export function mine(
     floor !== undefined && g.mines.today(floor, day)?.dangerous === true;
   const drop =
     dug && ORE_NODES.includes(rock.kind)
-      ? { ...dug, count: dangerOre(dug.count, dangerous) }
+      ? { ...dug, count: mealOre(g, dangerOre(dug.count, dangerous), random) }
       : dug;
   g.day.act(
-    swingCost(PICKAXE_ENERGY, g.toolTiers.pickaxe, g.skills.level("mining")),
+    toolEnergy(
+      g.meals,
+      swingCost(PICKAXE_ENERGY, g.toolTiers.pickaxe, g.skills.level("mining")),
+      g.day.clock,
+    ),
     0,
   );
   if (!drop) {
@@ -185,7 +200,15 @@ export function mine(
     dropGoods(g, floor, x, y, COAL, 1);
   const ladder =
     floor !== undefined &&
-    g.mines.rockBroken(floor, day, x, y, random, g.combat.noCreatures);
+    g.mines.rockBroken(
+      floor,
+      day,
+      x,
+      y,
+      random,
+      g.combat.noCreatures,
+      mealBonus(g.meals, "luck", g.day.clock),
+    );
   const level = g.skills.gain(
     "mining",
     rock.kind === "gem" ? gemXp(drop.id) : ROCK_XP[rock.kind],

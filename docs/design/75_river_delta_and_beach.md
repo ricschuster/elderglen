@@ -267,7 +267,7 @@ Drafted by `scripts/drafts/gen-beach-elf-house.mjs`; the JSON is the source from
   or named in speech (no villager sprites yet).
 - **The pin:** item `homeward-pin`, kept (cannot be sold), sold once only ("available
   until purchased", as the saved Krobus page gives for Stardew's Return Scepter).
-  Placeholder price 1,500,000g (note 07), a little under Stardew's 2,000,000g.
+  Placeholder price 1,000,000g (note 07, lowered in note 155), half of Stardew's 2,000,000g.
 - **Gaps closed by the smallest choice:** hearts and villagers did not exist then (#599); friendship is built now, so check the
   stall's 3 heart gate. The pin does
   nothing when held, since the warp rings it returns from are not built. Her ship is not

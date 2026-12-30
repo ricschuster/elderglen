@@ -1,5 +1,8 @@
 # 63 Bundle item pools, part two, and the reward rebalance (draft)
 
+Renamed 2026-12-30 (note 155): Magnet ring is now Gathering ring, Crystalarium is now
+Crystal grower. Older entries below may use the old names.
+
 Status: draft, 2026-11-06. The three forks below were decided with the owner.
 The item lists and counts are the assistant's proposal for the owner to reshape,
 and every number is a placeholder. Nothing here is built. It finishes the
@@ -22,6 +25,7 @@ Bundles page was read as reference only (ADR 0002). No text is copied.
    Bundles page shows a Beach warp totem as its Ocean Fish reward). The totem is
    a consumable that returns the player to the Beach. Its recipe and count are
    for the crafting note.
+   Built 2026-12-30 as the Beach charm (`156_travel_charms.md`).
 5. (Later the same day.) **Bundle 20 gives a small glow ring.** It is a plain light ring of radius 5
    (`37_equipment.md`), not the radius 10 glow ring of bundle 16. Rings of the
    same kind stack, so a player who has both gets the sum. The slot is built in
@@ -117,8 +121,8 @@ Each reward against the system that gives it, and the slice that builds it
 | 24 | Festival hats | Slice 4 | Fine. Hats are slice 1, so the set slots into an existing system. |
 | 25 | Coop heater | Slice 4 | Fine, but winter animals are slice 4 too. The heater only matters from the first winter after the coop. |
 | 26 | Old Greencoat's keepsake | Slice 4 | A lore item. Its form is for the story note. |
-| 27 | Crystalarium | Slice 5 | Fine. |
-| 28 | Magnet ring | Slice 5 | Needs the equipment slot, which exists by then. |
+| 27 | Crystal grower | Slice 5 | Fine. |
+| 28 | Gathering ring | Slice 5 | Needs the equipment slot, which exists by then. |
 | 29 | Large chest | Slice 5 | **Decided** (decision 6). |
 | 30 | Letter to the elves | Slice 5 | Story only. |
 
@@ -154,7 +158,7 @@ farming levels, and no bundle gives them.
 - **The found things for bundle 26.** The sources are decided (decision 7). Their
   names, spawn rates and the artifact spot design stay for the completion tracker
   note and the gathering notes.
-- **The warp totem recipe and count for bundle 15.**
+- **The warp totem recipe and count for bundle 15.** Settled in note 156: the recipe at Foraging 6, five from the bundle.
 - **Bundle counts** (8 wool, 20 fiber, 20 hay, 10 wheat) are placeholders until
   gathering and animal rates are known.
 - The Last Seat numbers and the second-year rule stay in #181.

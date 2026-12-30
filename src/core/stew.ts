@@ -82,7 +82,7 @@ export function stewTalk(
 }
 
 /** The beach ring's price (note 113, placeholders). */
-export const RING_GOLD = 400_000;
+export const RING_GOLD = 300_000;
 export const RING_GOODS: readonly { item: string; count: number }[] = [
   { item: "hearthsilver-bar", count: 5 },
   { item: "cockleshell", count: 10 },

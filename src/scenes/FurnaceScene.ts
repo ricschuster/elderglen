@@ -10,6 +10,7 @@ import {
 import { leastStack, recoveryFee } from "../core/combat";
 import { itemById } from "../core/items";
 import { BARS, COAL, coalFor, orePerBatch } from "../core/ore";
+import { smeltMinutes } from "../core/professions";
 import { reasonText } from "../core/tools";
 import type { GameState } from "../core/save";
 import { closeWhenDone, dispatch, followGuest } from "./guestlive";
@@ -151,7 +152,7 @@ export class FurnaceScene extends Phaser.Scene {
         detail:
           job !== undefined && job.bar !== bar.id
             ? "Take the other bars out first: it holds one kind."
-            : `${orePerBatch(bar)} ${oreName(bar.ore)}, ${coalFor(bar)} coal, ${span(bar.minutes)}   (you have ${g.inventory.count(bar.ore)})`,
+            : `${orePerBatch(bar)} ${oreName(bar.ore)}, ${coalFor(bar)} coal, ${span(smeltMinutes(g.skills, bar.minutes))}   (you have ${g.inventory.count(bar.ore)})`,
         dim:
           g.inventory.count(bar.ore) < orePerBatch(bar) ||
           g.inventory.count(COAL) < coalFor(bar) ||
@@ -172,7 +173,7 @@ export class FurnaceScene extends Phaser.Scene {
                 ? reasonText(why)
                 : (g.furnace.job?.count ?? 1) > 1
                   ? `One more goes in: ${g.furnace.job!.count} of ${FURNACE_HOLDS}.`
-                  : `The furnace is lit. ${bar.name} in ${span(bar.minutes)}.`;
+                  : `The furnace is lit. ${bar.name} in ${span(smeltMinutes(g.skills, bar.minutes))}.`;
               this.say(why ? said : said + full);
             },
           },

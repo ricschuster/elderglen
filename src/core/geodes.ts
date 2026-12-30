@@ -2,6 +2,7 @@ import type { Outcome } from "./actions";
 import { rngOf } from "./rng";
 import geodeData from "../content/geodes.json";
 import type { GameState } from "./save";
+import type { Skills } from "./skills";
 
 /**
  * Geodes (`docs/design/22_mines.md`, "Geodes, gems and found things"). A geode
@@ -138,16 +139,36 @@ export function crackResult(
   return crackPool(pool, deepest, random);
 }
 
+/** What the smith charges this farmer: nothing for a Geode Hunter (note 155). */
+export function geodeFee(skills: Skills): number {
+  return skills.has("geodehunter") ? 0 : CRACK_FEE;
+}
+
 const fail = (reason: string): Outcome => ({ ok: false, reason });
 
-/** The smith cracks one geode of a kind from the backpack for the fee. */
+/** A number for what a pack holds, wherever it lies in it: it changes when a geode turns into its find. */
+export function packSeed(
+  slots: ({ id: string; count: number } | null)[],
+): number {
+  let sum = 0;
+  for (const s of slots) {
+    if (!s) continue;
+    let h = 7;
+    for (const c of s.id) h = (h * 31 + c.charCodeAt(0)) % 1_000_003;
+    sum = (sum + h * s.count) % 1_000_003;
+  }
+  return sum;
+}
+
+/** The smith cracks one geode of a kind from the backpack for the fee, free for a Geode Hunter. */
 export function crackGeode(
   g: GameState,
   random: () => number = rngOf(g),
   kind: string = GEODE,
 ): Outcome & { count?: number } {
   if (g.inventory.count(kind) < 1) return fail("no geode");
-  if (g.money < CRACK_FEE) return fail("not enough money");
+  const fee = geodeFee(g.skills);
+  if (g.money < fee) return fail("not enough money");
   const before = g.inventory.save();
   g.inventory.remove(kind, 1);
   const r = crackResult(random, kind, g.mines.deepest);
@@ -155,6 +176,6 @@ export function crackGeode(
     g.inventory.load(before);
     return fail("backpack full");
   }
-  g.money -= CRACK_FEE;
+  g.money -= fee;
   return { ok: true, item: r.item, count: r.count };
 }

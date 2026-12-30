@@ -1,5 +1,9 @@
 # 89 Placement system
 
+Renamed 2026-12-30 (note 155): Cherry bomb is now Pop bomb, Mega bomb is now Big bomb,
+Life Elixir is now Healing flask, Miner's Treat is now Digger's toffee, Oil of Garlic is
+now Garlic ward oil. Older entries below may use the old names.
+
 Status: design settled with the owner's answers of 2026-11-12 (note 88), numbers are
 placeholders. Nothing here is built beyond what "Built today" lists.
 
@@ -129,9 +133,9 @@ checked (SC-150).
 
 | Bomb | Blast radius | Price at the Forge (Stardew, saved Dwarf page) |
 | --- | --- | --- |
-| Cherry bomb | 1 tile | 450g |
+| Pop bomb | 1 tile | 450g |
 | Bomb | 2 tiles | 1,000g |
-| Mega bomb | 3 tiles | 1,600g |
+| Big bomb | 3 tiles | 1,600g |
 
 - **Placing.** Held on the tile in front, as for any placeable. It lights a fuse
   (placeholder 1.5 seconds, with a visible flash and a tick) and then explodes. It

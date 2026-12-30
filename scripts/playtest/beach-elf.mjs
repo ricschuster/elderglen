@@ -77,8 +77,8 @@ else {
     n = await state((st) => st.inventory.count("homeward-pin"));
     const money = await state((st) => st.money);
     log(`bought: pins ${n}, money ${money}`);
-    if (n !== 1 || money !== 500_000)
-      finding("the pin was not sold once for 1,500,000g");
+    if (n !== 1 || money !== 1_000_000)
+      finding("the pin was not sold once for 1,000,000g");
     await p.keyboard.press("Enter");
     await sleepMs(400);
     n = await state((st) => st.inventory.count("homeward-pin"));

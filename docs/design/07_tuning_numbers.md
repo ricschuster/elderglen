@@ -1,5 +1,12 @@
 # 07 Tuning numbers (draft)
 
+Renamed 2026-12-30 (note 155): slime proof ring is now Gloop guard ring, Sturdy band is
+now Shake-off band, cherry bomb is now pop bomb, mega bomb is now big bomb, basic
+retaining soil is now damp mulch, quality retaining soil is now rich damp mulch, Life
+Elixir is now Healing flask, Miner's Treat is now Digger's toffee, Oil of Garlic is now
+Garlic ward oil, Winter Night Market is now Winter Lantern Market, Coopmaster is now Hen
+friend, Agriculturist is now Quick grower. Older entries below may use the old names.
+
 Status: draft. Every number the first playable uses, in one place, so playtests
 can say "too slow" and point at a number. Nothing here is balanced yet.
 
@@ -175,31 +182,32 @@ After Stardew's level 5 choices, but with the animal and wood options replaced
 by ones that fit our game. Ours, unchecked. Mining and combat have no level 10
 tier yet.
 
-- Farming: Tiller (crops sell for 10 percent more) or Agriculturist (crops grow
-  10 percent faster, which saves a day on a 12 day crop and nothing on a 4 day
-  one).
+- Farming: Tiller (crops sell for 10 percent more) or Quick grower (crops grow
+  20 percent faster since 2026-12-30, which saves two days on a 12 day crop and
+  nothing on a 4 day one).
 - Foraging: see the foraging tree below (Botanist moved to level 10).
 
 Built 2026-11-11 (`23_animals.md`, decided 2026-10-30): Stardew's tree for
 farming. Level 5 is Rancher (animal goods sell for 20 percent more) or Tiller.
-Level 10 is Coopmaster or Shepherd under Rancher, Artisan (artisan goods 40
-percent more) or Agriculturist under Tiller. Agriculturist moves to level 10.
+Level 10 is Hen friend or Shepherd under Rancher, Artisan (artisan goods 40
+percent more) or Quick grower under Tiller. Quick grower moves to level 10.
 
 Foraging professions, decided 2026-10-31, built 2026-11-23
 (`src/core/professions.ts`, `src/core/tracker.ts`, `src/scenes/farm-tracker.ts`).
 After Stardew's foraging tree, with our names. Level 5 is Forester or Gatherer.
 Level 10 is Lumberjack or Tapper under Forester, Botanist or Tracker under
 Gatherer. Gatherer stays as built (20 percent chance of a second good).
-Botanist moved from level 5 to level 10, as Agriculturist did: an old save with
+Botanist moved from level 5 to level 10, as Quick grower did: an old save with
 a level 5 Botanist loads as Gatherer with Botanist as its level 10 pick
-(`save.ts`, as for Agriculturist). Botanist makes forage, and the bat cave
+(`save.ts`, as for Quick grower). Botanist makes forage, and the bat cave
 fruit, always the top grade (Hearthsilver, see Quality). Tracker draws small
 arrows at the screen edge toward forage out of sight on the current map, up to
-6, nearest first (`trackerArrows`). Placeholders, ours, none of them decided:
+6, nearest first (`trackerArrows`), and since 2026-12-30 each wild area grows
+one more forage a day (`TRACKER_EXTRA_FORAGE`, note 155). Placeholders, ours, none of them decided:
 
 - Forester: trees, stumps and fruit trees give 25 percent more wood, rounded
   down (`FORESTER_WOOD`). Placeholder: nothing was decided for it.
-- Lumberjack: a felled common tree has a 15 percent chance to hold 1 hardwood
+- Lumberjack: a felled common tree has a 25 percent chance to hold 1 hardwood
   (`LUMBERJACK_HARDWOOD_CHANCE`). Placeholder.
 - Tapper (profession id `tapmaster`, since `tapper` is the item): tapped goods
   (resin, syrup, tar) sell for 25 percent more (`TAPPER_BONUS`). Placeholder.
@@ -362,13 +370,13 @@ Source: `src/content/bundles.json`.
   `16_bundles.md`): the ten below, plus Animal Goods and the Weaver's
   ("Animal-goods machines" section) and the Dyer's ("Cask and dye vat" section). First
   slice: Spring Foraging (any 4 of 6, 15 parsnip seeds), Summer Foraging (any 3
-  of 4, 15 radish seeds), Spring Crops (3 of 3, 300g) and Summer Crops (3 of 3,
+  of 4, 15 radish seeds), Spring Crops (4 of 6, 300g) and Summer Crops (4 of 6,
   400g). Added 2026-11-07 (`35_bundle_pools.md`): Winter Foraging (3 of 5,
   seed maker), Woodland (50 wood, 50 stone, 30 fiber, charcoal kiln), Autumn
   Crops (4 of 6, bee house), Quality Crops (3 of 4, 5 each silver or better,
   preserves jar), Artisan Goods (4 of 5, keg) and the Smith's (5 copper, 5 iron
   and 3 gold bars, 20 coal). Contents and rewards are ours.
-- **Water room (2026-11-10).** Bundles 13 to 18 are built, nineteen in all (pools and rewards in note 21, "Built in slice 4, part two"). Placeholders: Fisher's stew (1 carp, 1 potato, 150 energy, 220g), the Beach warp totem and the glow ring (kept, no use yet).
+- **Water room (2026-11-10).** Bundles 13 to 18 are built, nineteen in all (pools and rewards in note 21, "Built in slice 4, part two"). Placeholders: Fisher's stew (1 carp, 1 potato, 150 energy, 220g), the Beach charm (used since note 156) and the glow ring (worn since note 37).
 - **Pools after build 4 (2026-11-07).** The stand-in pools are gone. Winter
   Foraging takes crocus, snowdrop, winter cress, pine nut and frost root; Autumn
   Crops the six fall crops; Quality Crops has pumpkin back; Artisan Goods takes
@@ -432,10 +440,13 @@ are from memory and unchecked.
   weapons, seeds or bundle items. Assist mode loses no items.
 - Professions at level 5: Prospector or Rockhound (mining), Steady or Nimble
   (combat). Mining level 10 (placeholders, note 22): Barwright (bars +50%) or
-  Coalseeker (coal x2) under Prospector; Geode Hunter (geodes x2 again) or
+  Coalseeker (coal x2, furnace time x 1/2) under Prospector; Geode Hunter (geodes
+  x2 again, cracked free) or
   Gemcutter (gems and minerals +30%) under Rockhound.
   Combat level 10: Bulwark (+25 health more) or Heavy Hand (+15% damage) under
-  Steady; Quickstep (cooldown x 2/3) or Lucky Strike (10% of hits x2) under Nimble.
+  Steady; Quickstep (cooldown x 2/3) or Lucky Strike (25% of hits x2) under Nimble.
+  Fishing (note 155): Trapper pots at half price and shellfish +25%; Treasure finder
+  1 fight in 10 shows a chest with no Magpie Hook, 2 in 5 with it.
 - Fifth tool tier: 5 Hearthsilver bars per tool, no gold. Any pickaxe digs it.
   Built 2026-11-08 with placeholders: smelt time 8 hours (480 minutes, unsettled in note 22), bar sells 1000g, top pickaxe swings 1 (stone to iron), 1 (gold), 2 (Hearthsilver rock), top axe 2 per tree and 1 per stump (note 44).
 - Weapons: three families, four tiers each. The first build has the starter and
@@ -463,9 +474,9 @@ are from memory and unchecked.
   touch 7. Band 3: Cinder Pup 8, touch 10; Lanternmoth 6, touch 9, pulse reach 3.5
   tiles; Old Digger 10, touch 12; Ember Gloop 8, touch 10. Wind ups 0.6 to 0.9 s.
   XP per kill 2 to 5, 8 to 10, 14 to 18 by band. Ring sources (note 94, placeholders): Defense ring +1 1000g after meeting the trainer, crabshell ring +5 (Rock Crab 60 reward, rebuy 5000g), slime proof ring rebuy 25000g, Sturdy band craft 2 copper bars, 25 moth dust, 25 gloop jelly at Combat 1. Slayer goals: Pebbleback 30,
-  Dustmoth 500, Rock Crab 60, Mossbeetle 80, Gloop 1000 (all colours), Frostnibbler
-  100, Icicle Hopper 100, Cave Bat 200, Nabbler 60, Cinder Pup 150, Lanternmoth
-  150, Old Digger 50. Steady +25 health, Nimble 2.5 s grace. Weapon damage by
+  Dustmoth 250, Rock Crab 60, Mossbeetle 80, Gloop 500 (all colours), Frostnibbler
+  100, Icicle Hopper 100, Cave Bat 100, Nabbler 60, Cinder Pup 75, Lanternmoth
+  75, Old Digger 50. Steady +25 health, Nimble 2.5 s grace. Weapon damage by
   tier (starter, copper, iron, gold, Hearthsilver): blade 2, 3, 5, 7, 10; club 3,
   5, 8, 11, 15; sling 1, 2, 3, 5, 7. Forging: iron 4 bars and 400g, gold 4 bars
   and 800g, Hearthsilver 5 bars and 1500g. Drop sell prices 5 to 50g.
@@ -764,10 +775,17 @@ Source: `24_processing_and_cooking.md`. Code: `processing.ts`, `artisan.ts`.
 
 ## Cooking (2026-11-08, ours, placeholders)
 
-Source: `24_processing_and_cooking.md`. Code: `cooking.ts`, `src/content/dishes.json`.
+Source: `24_processing_and_cooking.md`. Code: `cooking.ts`, `meals.ts`, `src/content/dishes.json`, `src/content/meal-effects.json`.
 
-- One cook turns the ingredients in the pack into one dish, with no time. Quality is ignored. Energy only, no health.
-- Fried egg (egg) 75 energy, 35g, known at the start. Baked potato 90, 70g, farming 1. Garden salad (leek, dandelion) 110, 110g, foraging 1. Hearty omelette (2 egg, milk) 125, 100g, farming 2. Mushroom stew (2 field mushroom, potato) 150, 190g, foraging 2. Cheese melt (cheese, potato) 160, 240g, farming 3. Mayonnaise slaw (mayonnaise, kale) 140, 260g, farming 4. Pumpkin soup (pumpkin, milk) 200, 400g, farming 5.
+- One cook turns the ingredients in the pack into one dish, with no time. Quality is ignored.
+- Prices (2026-12-30): a dish sells for at least its ingredients' worth plus a quarter, rounded to 10. A dish already above keeps its price. A test holds this.
+- Fried egg (egg) 75 energy, 60g, known at the start. Baked potato 90, 100g, farming 1. Garden salad (leek, dandelion) 110, 130g, foraging 1. Hearty omelette (2 egg, milk) 125, 280g, farming 2. Mushroom stew (2 field mushroom, potato) 150, 200g, foraging 2. Cheese melt (cheese, potato) 160, 480g, farming 3. Mayonnaise slaw (mayonnaise, kale) 140, 330g, farming 4. Pumpkin soup (pumpkin, milk) 200, 560g, farming 5.
+- Supper recipes changed 2026-12-30, one of each: Bramwell's potato and wheat, Korvi's field mushroom and milk, Marl's potato and wild garlic, Hester's cheese and wheat, Tilda's field mushroom and kale, Toby's apple and wheat.
+- Effects last 6 game hours (360 minutes) of the day they start.
+- Food: tools 25% less energy; walk 15% faster; 1 crop harvest in 5 a grade better; 1 forage in 5 gives a second; fish bar 25% wider (ours, "easier to land"); 1 ore node in 5 gives one more; hit 15% harder; Defense +3; 30 more health; luck one day-luck step up.
+- Drinks: walk 10% faster; tools 15% less energy; luck one day-luck step up.
+- Food and drink stack: walk factors multiply, energy savings multiply, luck steps add (also past very good). The forage chance joins with Gatherer's into one second find, never a third.
+- Tools are the hoe, can, axe, pickaxe and rod.
 
 ## Desktop mouse (2026-11-02)
 
@@ -990,7 +1008,7 @@ Source: `src/core/orders.ts`, `src/core/debris.ts`, `src/content/orders.json`.
   First reward a big chest (stands in for a second shipping bin).
 - Fine Vegetables: ship 25 gold quality vegetables, 28 days, 1,000g, repeats.
   First reward the dehydrator recipe.
-- Too Many Fish: 10 of one in-season fish, 7 days, 800g, repeats. Still Waters: 20 fish of one water, 7 days, 1,200g, repeats. Cave Patrol: 50 of one creature kind, 7 days, 1,500g, repeats. Placeholders; first rewards are recipes (charcoal kiln, recycler, seed maker).
+- Too Many Fish: 10 of one in-season fish, 7 days, 800g, repeats. Still Waters: 20 fish of one water, 7 days, 1,200g, repeats. Cave Patrol: 35 of one creature kind, 7 days, 1,500g, repeats. Placeholders; first rewards are recipes (charcoal kiln, recycler, seed maker).
 - Debris on day 1 of spring, summer and fall: up to 8 rocks, up to 8 twigs, a
   10 percent chance of one stump, standing cap 25 rocks and 25 twigs, none in
   winter. A twig gives 1 wood. The grass spread rate is not set (no grass).
@@ -1020,9 +1038,10 @@ Source: `src/core/quests.ts`, `src/content/requests.json`.
   120g. Dyer's bundle: 4 of daffodil, sweet pea, red cabbage, cranberry, bramble
   berry, crocus, in the Guests' Board room (moved from the Hearth 2026-11-10, as
   notes 16 and 63 have it).
-- Homeward pin (2026-11-09, #641, placeholder): 1,500,000g at Thalwen's stall, one only,
-  cannot be sold back. A little under Stardew's Return Scepter at 2,000,000g (saved Krobus
+- Homeward pin (2026-11-09, #641, placeholder; lowered 2026-12-30, note 155): 1,000,000g at Thalwen's stall, one only,
+  cannot be sold back. Half of Stardew's Return Scepter at 2,000,000g (saved Krobus
   page), so year 1 is unlikely (note 09). Not gated at 3 hearts until friendship exists.
+  Its use (home, never used up) and the charm recipes at Foraging 6 to 8 are in note 156.
 
 ## Placement, bombs and Forge stock (decided 2026-11-12, notes 88 and 89, placeholders, mostly built)
 
@@ -1038,10 +1057,10 @@ Source: `src/core/quests.ts`, `src/content/requests.json`.
   Farming 7; iron lamp-post 1 iron bar and 1 battery pack at Farming 9. Radius 6, farm only.
 - Bombs built 2026-11-12 (`src/content/bombs.json`): fuse 1.5 s, ore gates reuse the spawn
   `minLevel`s (iron 2, gold 5, Hearthsilver 8), a lit bomb goes off at once on leaving the map.
-- Forge goods built 2026-11-12: Miner's Treat gives 100 energy; Oil of Garlic calms monsters that
+- Forge goods built 2026-11-12: Digger's toffee gives 100 energy; Garlic ward oil calms monsters that
   live only in bands 1 and 2 (`OIL_TIER` 3) until the next morning.
 - Heater: 2,000g at the ranch shop (`HEATER_PRICE`, `items.ts`), covers the whole building on winter nights (SC-131 and SC-149 done).
-- Forge: Life Elixir 2,000g (health to full), Miner's Treat 1,000g (100 energy), Oil of
+- Forge: Healing flask 2,000g (health to full), Digger's toffee 1,000g (100 energy), Oil of
   Garlic 3,000g (monsters below a tier ignore you for the day).
 - Lightning rod: a strike yields a battery pack, 500g.
 - Lightning rod recipe (note 34, built 2026-11-12): 1 iron bar, 1 quartz crystal, 5 bat wing at
@@ -1188,4 +1207,5 @@ Built numbers (`src/core/clock.ts`), all placeholders:
 `src/core/dayluck.ts` (note 146 G25). Steps very poor (-2) to very good (+2). Days in each season of 28
 are 3, 6, 10, 6 and 3, so the average is unchanged. Change per step: rare fish weight 10%, ladder
 chance 8%, each creature drop chance 8%. A chance that a very good day would push past 1 is left
-alone. The market lantern's rare fish lift multiplies on top.
+alone. The market lantern's rare fish lift multiplies on top. A food or drink luck effect adds one
+step for that player only, even on a very good day ("Cooking").

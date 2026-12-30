@@ -40,7 +40,7 @@ export const NIMBLE_GRACE = 2.5;
 export const BULWARK_HEALTH = 25;
 export const HEAVY_HAND_BONUS = 0.15;
 export const QUICKSTEP_FACTOR = 2 / 3;
-export const LUCKY_STRIKE_CHANCE = 0.1;
+export const LUCKY_STRIKE_CHANCE = 0.25;
 
 export const maxHealth = (combatLevel = 0): number =>
   BASE_HEALTH + HEALTH_PER_LEVEL * combatLevel;
@@ -63,7 +63,7 @@ export const cooldownFor = (skills: Skills, base: number): number =>
 
 /**
  * Damage of one hit: Heavy Hand first, then Lucky Strike doubles it one time in
- * ten. `random` is injectable, as every combat roll is. Only rolls with the
+ * four. `random` is injectable, as every combat roll is. Only rolls with the
  * profession, so other farmers never spend a roll.
  */
 export function hitDamageFor(
@@ -554,9 +554,12 @@ export class Combat {
   /** Seconds left of the speed and damage buffs a kill starts (savage and warrior rings). In memory only. */
   buffs = { speed: 0, damage: 0, speedFactor: 1, damageFactor: 1 };
 
+  /** Health a food effect adds to the ceiling (`meals.ts`). Set by `syncMealHealth`, never saved. */
+  healthBonus = 0;
+
   /** Take the health ceiling and grace from the skills and rings. Never heals. */
   sync(skills: Skills, graceBonus = 0): void {
-    this.health.max = healthFor(skills);
+    this.health.max = healthFor(skills) + this.healthBonus;
     this.health.current = Math.min(this.health.current, this.health.max);
     this.health.graceLength = graceFor(skills) + graceBonus;
   }
@@ -614,7 +617,8 @@ export class Combat {
       typeof saved === "object" && saved !== null
         ? (saved as Partial<CombatSave>)
         : undefined;
-    this.health.max = skills ? healthFor(skills) : maxHealth();
+    this.health.max =
+      (skills ? healthFor(skills) : maxHealth()) + this.healthBonus;
     this.health.graceLength = skills ? graceFor(skills) : GRACE_SECONDS;
     this.health.grace = 0;
     this.health.current =

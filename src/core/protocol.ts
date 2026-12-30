@@ -5,6 +5,7 @@ import type { WorldFx } from "./worldfx";
 import type { Pile } from "./ground";
 import type { Rock } from "./rocks";
 import type { PlayerId, PlayerSave } from "./players";
+import type { Treasure } from "./tackle";
 import type { Spot } from "./forage";
 import type { GateView } from "./festivalgate";
 import {
@@ -139,6 +140,8 @@ export type ServerMsg =
       kind: "none" | "fish" | "lobster" | "trash" | "find";
       /** The fish or item id. */
       item?: string;
+      /** A treasure chest shows in the bar, and this is what it holds (note 155). */
+      chest?: Treasure;
     }
   /** The player fainted in a fight: they wake at home, and this is what it cost (note 109 rule 6). */
   | {

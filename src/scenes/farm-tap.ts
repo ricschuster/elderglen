@@ -31,6 +31,8 @@ import { isWeapon } from "../core/combat";
 import { isFarmMap } from "../core/farmtypes";
 import { isWalkThrough } from "../core/doorstep";
 import { tapPick, tapUse } from "../core/tapuse";
+import { isTravelItem } from "../core/travel";
+import { travelBy } from "./farm-travel";
 import { isTapperItem } from "../core/tapper";
 import { swapsOnTap } from "../core/chests";
 import { DEV_SPEED, PLAYER, SPEED } from "./farm-consts";
@@ -753,6 +755,10 @@ export function initTapInput(farm: FarmScene): void {
       if (held.kind === "item" && itemById(held.id)?.energy !== undefined) {
         cancelTap(farm);
         return farm.eatHeld();
+      }
+      if (held.kind === "item" && isTravelItem(held.id)) {
+        cancelTap(farm);
+        return travelBy(farm, held.id);
       }
     }
     // Ripe crops and wild plants are picked one after the other, by taps or by a finger drawn over them. From open ground

@@ -2,7 +2,7 @@
   {
     "id": "alder-supper",
     "name": "Alder's Plate",
-    "sellPrice": 150,
+    "sellPrice": 260,
     "energy": 140
   },
   {
@@ -14,7 +14,7 @@
   {
     "id": "aldreth-supper",
     "name": "Lane's Pot",
-    "sellPrice": 150,
+    "sellPrice": 180,
     "energy": 140
   },
   {
@@ -158,7 +158,7 @@
   {
     "id": "baked-potato",
     "name": "Baked potato",
-    "sellPrice": 70,
+    "sellPrice": 100,
     "energy": 90
   },
   {
@@ -175,7 +175,7 @@
   {
     "id": "barnaby-supper",
     "name": "Barnaby's Pie",
-    "sellPrice": 150,
+    "sellPrice": 360,
     "energy": 140
   },
   {
@@ -197,7 +197,7 @@
   },
   {
     "id": "basic-retaining-soil",
-    "name": "Basic retaining soil",
+    "name": "Damp mulch",
     "sellPrice": 4,
     "buyPrice": 100
   },
@@ -454,7 +454,7 @@
   },
   {
     "id": "burglar-ring",
-    "name": "Burglar ring",
+    "name": "Double find ring",
     "sellPrice": 0,
     "keep": true
   },
@@ -485,7 +485,7 @@
   {
     "id": "camp-scramble",
     "name": "Camp scramble",
-    "sellPrice": 170,
+    "sellPrice": 260,
     "energy": 170
   },
   {
@@ -622,7 +622,7 @@
   {
     "id": "cheese-melt",
     "name": "Cheese melt",
-    "sellPrice": 240,
+    "sellPrice": 480,
     "energy": 160
   },
   {
@@ -638,7 +638,7 @@
   },
   {
     "id": "cherry-bomb",
-    "name": "Cherry bomb",
+    "name": "Pop bomb",
     "sellPrice": 0,
     "buyPrice": 450,
     "keep": true
@@ -921,7 +921,7 @@
   },
   {
     "id": "crabshell-ring",
-    "name": "Crabshell ring",
+    "name": "Hard shell ring",
     "sellPrice": 0,
     "keep": true
   },
@@ -1010,7 +1010,7 @@
   },
   {
     "id": "crystalarium",
-    "name": "Crystalarium",
+    "name": "Crystal grower",
     "sellPrice": 500
   },
   {
@@ -1034,7 +1034,7 @@
   {
     "id": "cuthbert-supper",
     "name": "Cuthbert's Plate",
-    "sellPrice": 150,
+    "sellPrice": 200,
     "energy": 140
   },
   {
@@ -1139,7 +1139,7 @@
   {
     "id": "dilly-supper",
     "name": "Dilly's Pot",
-    "sellPrice": 150,
+    "sellPrice": 190,
     "energy": 140
   },
   {
@@ -1157,7 +1157,7 @@
   {
     "id": "dorrie-supper",
     "name": "Dorrie's Bowl",
-    "sellPrice": 150,
+    "sellPrice": 300,
     "energy": 140
   },
   {
@@ -1363,7 +1363,7 @@
   {
     "id": "farmhouse-stew",
     "name": "Farmhouse stew",
-    "sellPrice": 180,
+    "sellPrice": 240,
     "energy": 150
   },
   {
@@ -1489,7 +1489,7 @@
   {
     "id": "fitch-supper",
     "name": "Fitch's Hash",
-    "sellPrice": 150,
+    "sellPrice": 260,
     "energy": 140
   },
   {
@@ -1594,7 +1594,7 @@
   {
     "id": "fried-egg",
     "name": "Fried egg",
-    "sellPrice": 35,
+    "sellPrice": 60,
     "energy": 75
   },
   {
@@ -1638,7 +1638,7 @@
   },
   {
     "id": "frozen-geode",
-    "name": "Frozen Geode",
+    "name": "Frosty Geode",
     "sellPrice": 100
   },
   {
@@ -1671,7 +1671,7 @@
   {
     "id": "garden-salad",
     "name": "Garden salad",
-    "sellPrice": 110,
+    "sellPrice": 130,
     "energy": 110
   },
   {
@@ -1698,27 +1698,27 @@
   },
   {
     "id": "gem-high-a",
-    "name": "High gem A",
+    "name": "Flamestone",
     "sellPrice": 400
   },
   {
     "id": "gem-low-a",
-    "name": "Low gem A",
+    "name": "Rosestone",
     "sellPrice": 50
   },
   {
     "id": "gem-low-b",
-    "name": "Low gem B",
+    "name": "Leafstone",
     "sellPrice": 75
   },
   {
     "id": "gem-mid-a",
-    "name": "Mid gem A",
+    "name": "Lakestone",
     "sellPrice": 150
   },
   {
     "id": "gem-mid-b",
-    "name": "Mid gem B",
+    "name": "Plumstone",
     "sellPrice": 250
   },
   {
@@ -1728,7 +1728,7 @@
   },
   {
     "id": "geode-crusher",
-    "name": "Geode crusher",
+    "name": "Geode cracker",
     "sellPrice": 300
   },
   {
@@ -2043,7 +2043,7 @@
   {
     "id": "harvest-hotpot",
     "name": "Harvest hotpot",
-    "sellPrice": 240,
+    "sellPrice": 550,
     "energy": 170
   },
   {
@@ -2103,7 +2103,7 @@
   {
     "id": "healing-broth",
     "name": "Healing broth",
-    "sellPrice": 200,
+    "sellPrice": 260,
     "energy": 180
   },
   {
@@ -2184,7 +2184,7 @@
   {
     "id": "hearty-omelette",
     "name": "Hearty omelette",
-    "sellPrice": 100,
+    "sellPrice": 280,
     "energy": 125
   },
   {
@@ -2200,7 +2200,7 @@
   {
     "id": "herb-tea",
     "name": "Herb tea",
-    "sellPrice": 80,
+    "sellPrice": 100,
     "energy": 50
   },
   {
@@ -2253,7 +2253,7 @@
   {
     "id": "hester-supper",
     "name": "Hester's Plate",
-    "sellPrice": 150,
+    "sellPrice": 410,
     "energy": 140
   },
   {
@@ -2284,10 +2284,16 @@
     "sellPrice": 80
   },
   {
+    "id": "home-charm",
+    "name": "Home charm",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "homeward-pin",
     "name": "Homeward pin",
     "sellPrice": 0,
-    "buyPrice": 1500000,
+    "buyPrice": 1000000,
     "keep": true
   },
   {
@@ -2298,13 +2304,13 @@
   {
     "id": "honey-cake",
     "name": "Honey cake",
-    "sellPrice": 160,
+    "sellPrice": 220,
     "energy": 120
   },
   {
     "id": "honeyed-milk",
     "name": "Honeyed milk",
-    "sellPrice": 140,
+    "sellPrice": 410,
     "energy": 120
   },
   {
@@ -2407,13 +2413,13 @@
   {
     "id": "inn-custard",
     "name": "Inn custard",
-    "sellPrice": 130,
+    "sellPrice": 280,
     "energy": 120
   },
   {
     "id": "innkeepers-roast",
     "name": "Innkeeper's roast",
-    "sellPrice": 260,
+    "sellPrice": 330,
     "energy": 180
   },
   {
@@ -2460,7 +2466,7 @@
   {
     "id": "jam-tart",
     "name": "Jam tart",
-    "sellPrice": 170,
+    "sellPrice": 380,
     "energy": 130
   },
   {
@@ -2519,7 +2525,7 @@
   {
     "id": "korvi-supper",
     "name": "Korvi's Pot",
-    "sellPrice": 150,
+    "sellPrice": 210,
     "energy": 140
   },
   {
@@ -2604,7 +2610,7 @@
   },
   {
     "id": "life-elixir",
-    "name": "Life Elixir",
+    "name": "Healing flask",
     "sellPrice": 0,
     "buyPrice": 2000,
     "keep": true
@@ -2618,7 +2624,7 @@
   {
     "id": "linnet-supper",
     "name": "Linnet's Bowl",
-    "sellPrice": 150,
+    "sellPrice": 250,
     "energy": 140
   },
   {
@@ -2660,12 +2666,12 @@
   },
   {
     "id": "magma-geode",
-    "name": "Magma Geode",
+    "name": "Ember Geode",
     "sellPrice": 150
   },
   {
     "id": "magnet-ring",
-    "name": "Magnet ring",
+    "name": "Gathering ring",
     "sellPrice": 0,
     "keep": true
   },
@@ -2694,7 +2700,7 @@
   {
     "id": "maren-supper",
     "name": "Maren's Pie",
-    "sellPrice": 150,
+    "sellPrice": 410,
     "energy": 140
   },
   {
@@ -2712,7 +2718,7 @@
   {
     "id": "market-pie",
     "name": "Market pie",
-    "sellPrice": 160,
+    "sellPrice": 550,
     "energy": 140
   },
   {
@@ -2760,7 +2766,7 @@
   {
     "id": "mayo-slaw",
     "name": "Mayonnaise slaw",
-    "sellPrice": 260,
+    "sellPrice": 330,
     "energy": 140
   },
   {
@@ -2780,7 +2786,7 @@
   },
   {
     "id": "mega-bomb",
-    "name": "Mega bomb",
+    "name": "Big bomb",
     "sellPrice": 0,
     "buyPrice": 1600,
     "keep": true
@@ -2845,7 +2851,7 @@
   },
   {
     "id": "miners-treat",
-    "name": "Miner's Treat",
+    "name": "Digger's toffee",
     "sellPrice": 0,
     "buyPrice": 1000,
     "energy": 100,
@@ -2937,6 +2943,12 @@
     "keep": true
   },
   {
+    "id": "mountain-charm",
+    "name": "Mountain charm",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "mudlark-trinket",
     "name": "Mudlark trinket",
     "sellPrice": 95
@@ -2974,7 +2986,7 @@
   {
     "id": "mushroom-stew",
     "name": "Mushroom stew",
-    "sellPrice": 190,
+    "sellPrice": 200,
     "energy": 150
   },
   {
@@ -3034,7 +3046,7 @@
   },
   {
     "id": "oil-of-garlic",
-    "name": "Oil of Garlic",
+    "name": "Garlic ward oil",
     "sellPrice": 0,
     "buyPrice": 3000,
     "keep": true
@@ -3076,7 +3088,7 @@
   },
   {
     "id": "omni-geode",
-    "name": "Omni Geode",
+    "name": "Rainbow Geode",
     "sellPrice": 300
   },
   {
@@ -3270,7 +3282,7 @@
   {
     "id": "pim-supper",
     "name": "Pim's Plate",
-    "sellPrice": 150,
+    "sellPrice": 260,
     "energy": 140
   },
   {
@@ -3348,7 +3360,7 @@
   {
     "id": "podge-supper",
     "name": "Podge's Pot",
-    "sellPrice": 150,
+    "sellPrice": 260,
     "energy": 140
   },
   {
@@ -3493,7 +3505,7 @@
   {
     "id": "pumpkin-soup",
     "name": "Pumpkin soup",
-    "sellPrice": 400,
+    "sellPrice": 560,
     "energy": 200
   },
   {
@@ -3514,7 +3526,7 @@
   },
   {
     "id": "quality-retaining-soil",
-    "name": "Quality retaining soil",
+    "name": "Rich damp mulch",
     "sellPrice": 5,
     "buyPrice": 150
   },
@@ -3670,7 +3682,7 @@
   {
     "id": "remembrance-stew",
     "name": "Remembrance stew",
-    "sellPrice": 300,
+    "sellPrice": 1440,
     "energy": 200
   },
   {
@@ -3774,7 +3786,7 @@
   {
     "id": "rufus-supper",
     "name": "Rufus's Pie",
-    "sellPrice": 150,
+    "sellPrice": 220,
     "energy": 140
   },
   {
@@ -3804,7 +3816,7 @@
   {
     "id": "runners-porridge",
     "name": "Runner's porridge",
-    "sellPrice": 150,
+    "sellPrice": 190,
     "energy": 160
   },
   {
@@ -3907,7 +3919,7 @@
   },
   {
     "id": "savage-ring",
-    "name": "Savage ring",
+    "name": "Chase ring",
     "sellPrice": 0,
     "keep": true
   },
@@ -4058,7 +4070,7 @@
   },
   {
     "id": "slime-proof-ring",
-    "name": "Slime proof ring",
+    "name": "Gloop guard ring",
     "sellPrice": 0,
     "keep": true
   },
@@ -4076,7 +4088,7 @@
   },
   {
     "id": "small-magnet-ring",
-    "name": "Small magnet ring",
+    "name": "Small gathering ring",
     "sellPrice": 0,
     "keep": true
   },
@@ -4284,7 +4296,7 @@
   },
   {
     "id": "sturdy-band",
-    "name": "Sturdy band",
+    "name": "Shake-off band",
     "sellPrice": 0,
     "keep": true
   },
@@ -4396,7 +4408,7 @@
   {
     "id": "thalwen-supper",
     "name": "Thalwen's Plate",
-    "sellPrice": 150,
+    "sellPrice": 180,
     "energy": 140
   },
   {
@@ -4413,7 +4425,7 @@
   },
   {
     "id": "thorns-ring",
-    "name": "Thorns ring",
+    "name": "Prickle ring",
     "sellPrice": 0,
     "keep": true
   },
@@ -4436,7 +4448,7 @@
   {
     "id": "tilda-supper",
     "name": "Tilda's Bowl",
-    "sellPrice": 150,
+    "sellPrice": 190,
     "energy": 140
   },
   {
@@ -4459,7 +4471,7 @@
   {
     "id": "toby-supper",
     "name": "Toby's Pie",
-    "sellPrice": 150,
+    "sellPrice": 160,
     "energy": 140
   },
   {
@@ -4561,7 +4573,7 @@
   },
   {
     "id": "vampire-ring",
-    "name": "Vampire ring",
+    "name": "Heal-up ring",
     "sellPrice": 0,
     "keep": true
   },
@@ -4676,13 +4688,13 @@
   },
   {
     "id": "warp-totem-beach",
-    "name": "Beach warp totem",
+    "name": "Beach charm",
     "sellPrice": 0,
     "keep": true
   },
   {
     "id": "warrior-ring",
-    "name": "Warrior ring",
+    "name": "Fired-up ring",
     "sellPrice": 0,
     "keep": true
   },
@@ -4855,7 +4867,7 @@
   {
     "id": "wren-supper",
     "name": "Wren's Supper",
-    "sellPrice": 150,
+    "sellPrice": 240,
     "energy": 140
   },
   {

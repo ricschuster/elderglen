@@ -1,5 +1,8 @@
 # 21 Fishing
 
+Renamed 2026-12-30 (note 155): Luremaster is now Bait saver, Pirate is now Treasure
+finder, Mariner is now Shellfisher. Older entries below may use the old names.
+
 Status: **decided with the owner on 2026-10-29** (catch form, skill, rods,
 what decides a bite, traps, roster size, quality; the first round of open
 questions was settled the same day). On 2026-10-31 the Stardew Fish, Fishing,
@@ -482,10 +485,11 @@ pufferfish 200g.
 Stardew's tree, checked against the Skills page.
 
 - **Level 5:** Fisher (fish sell for 25 percent more) or Trapper (pots are
-  cheaper to make).
-- **Level 10 under Fisher:** Angler (fish sell for 50 percent more) or Pirate
-  (treasure chance doubled, here the Magpie Hook's one in five).
-- **Level 10 under Trapper:** Mariner (pots give no junk) or Luremaster (pots
+  cheaper to make, and shellfish sell for 25 percent more, note 155).
+- **Level 10 under Fisher:** Angler (fish sell for 50 percent more) or Treasure finder
+  (treasure chance doubled, here the Magpie Hook's one in five; one fight in
+  ten without the hook, note 155).
+- **Level 10 under Trapper:** Shellfisher (pots give no junk) or Bait saver (pots
   need no bait). Both work as in Stardew because our pots now take bait and
   give junk (decision 9, 2026-10-31).
 - Level 10 needs the choice screen for every skill (`24_processing_and_cooking.md`).
@@ -625,7 +629,7 @@ Placeholder numbers where marked.
 
 - **Level 5 and level 10 choices.** The choice screen now serves both levels: at
   level 5 Fisher or Trapper, at level 10 the pair under the first pick (Angler
-  or Pirate under Fisher, Mariner or Luremaster under Trapper). Other skills
+  or Treasure finder under Fisher, Shellfisher or Bait saver under Trapper). Other skills
   have no level 10 options yet, so they ask nothing at 10 (the generic hook is
   `optionsFor(skill, skills)` in `professions.ts`; the level 10 pick is saved as
   `topProfessions`, and a pick that does not grow from the saved level 5 pick is
@@ -636,8 +640,9 @@ Placeholder numbers where marked.
 - **Trapper:** the pot costs half at the fisher's counter (75g). The note says
   only "cheaper to make" and pots are bought, not crafted, so the discount is a
   placeholder.
-- **Pirate** doubles the Magpie Hook's chest chance (one in five to two in five).
-- **Mariner:** pots never roll junk. **Luremaster:** a pot rolls each morning
+- **Treasure finder** doubles the Magpie Hook's chest chance (one in five to two in five).
+  Since 2026-12-30 (note 155) it also shows a chest one fight in ten without the hook.
+- **Shellfisher:** pots never roll junk. **Bait saver:** a pot rolls each morning
   with no bait (a baited pot still spends its bait, and Fine Bait still cuts
   junk).
 - **The Pearl Lobster on the rod:** 3 in 100 sea bites (`rodLobsterChance` in
@@ -801,15 +806,15 @@ Bundles 13 to 18 are in `src/content/bundles.json`, room `water-room`, and finis
   slots, so each pool is a chosen subset. Hand-ins are kept across seasons, so no
   season blocks a bundle. Every pool keeps the waters the note names (stream, the
   three lakes, sea, night fish). No cove fish is used (a test checks it).
-- **Placeholders:** the Beach warp totem is a kept item that does nothing yet (the
-  totem has no use), like the Homeward pin. The glow ring now works: ring slots are
+- **Placeholders:** the Beach warp totem is now the Beach charm and works (note 156),
+  as does the Homeward pin. The glow ring now works: ring slots are
   built (`src/core/equipment.ts`, `src/content/rings.json`). Fisher's stew is a new dish (1 Carp, 1 Potato, 150
   energy, 220g, learned when bundle 17 is finished), since cooking exists but had
   no fish dish. All numbers are placeholders for note 07.
 - **The Pearl Lobster** is in both 17 and 18, so a player who wants both needs two.
   Bundle 18 has seven other choices, so it is never required.
 - The sim bot does not fish, so the six are in `UNPLAYED_BUNDLES`.
-- **Not built:** the warp totem's use. (Issue #596 is closed; the legends and the
+- The warp totem's use is built since (note 156). (Issue #596 is closed; the legends and the
   crown, water plants, trash and the recycler, and ring slots were built later.)
 
 ### Market-only fish: built status (Night Market pier)

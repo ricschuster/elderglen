@@ -1,5 +1,8 @@
 # 92 Tapper, geode crusher, worm bin and pale ale (draft)
 
+Renamed 2026-12-30 (note 155): Geode crusher is now Geode cracker. Older entries below may
+use the old names.
+
 Status: **settled with the owner on 2026-11-12 (all Stardew options chosen for the tapper,
 pale ale and worm bin); numbers are placeholders.** Design part of #879 for these four.
 Stardew facts are from the saved Trees, Artisan Goods, Crops and Worm Bin pages (read

@@ -29,6 +29,7 @@ import { tileKey } from "./tilekey";
 import { isWeapon } from "./combat";
 import { bootsById, ringById } from "./equipment";
 import { RODS } from "./fishing";
+import { HOMEWARD_PIN } from "./items";
 import { isToolId } from "./toolitems";
 
 /**
@@ -290,6 +291,7 @@ export interface MeetResult {
  */
 export const giftable = (id: string): boolean =>
   !isToolId(id) &&
+  id !== HOMEWARD_PIN &&
   !isWeapon(id) &&
   !RODS.some((r) => r.id === id) &&
   !ringById(id) &&

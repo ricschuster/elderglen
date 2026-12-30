@@ -7,6 +7,7 @@ import artifactData from "../content/artifacts.json";
 import type { GameState } from "./save";
 import { findPage, pageRandom } from "./lore";
 import { tileKey } from "./tilekey";
+import { toolEnergy } from "./meals";
 
 /**
  * Artifact spots (`docs/design/69_geodes_and_minerals.md`, "Artifact spots and
@@ -168,7 +169,11 @@ export function rollAreaSpots(
 const HOE_ENERGY = 2;
 function swing(g: GameState): void {
   g.day.act(
-    swingCost(HOE_ENERGY, g.toolTiers.hoe, g.skills.level("farming")),
+    toolEnergy(
+      g.meals,
+      swingCost(HOE_ENERGY, g.toolTiers.hoe, g.skills.level("farming")),
+      g.day.clock,
+    ),
     0,
   );
 }

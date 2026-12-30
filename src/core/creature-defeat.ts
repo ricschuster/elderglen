@@ -12,6 +12,7 @@ import { itemLabel, MAKE_ROOM } from "./items";
 import { dropGoods } from "./ground";
 import { mapDrops } from "./mapcreatures";
 import type { GameState } from "./save";
+import { mealBonus } from "./meals";
 
 /** What came of beating a creature (note 106, step 4). */
 export interface Defeat {
@@ -63,12 +64,13 @@ export function defeatCreature(
   // A map's spawn table adds drops to every creature beaten there (note 73: Mahogany Seed).
   const extra: CreatureDef = { ...def, drops: mapDrops(mapId) };
   const day = state.day.clock.day;
+  const luck = mealBonus(state.meals, "luck", state.day.clock);
   const rolls = [
-    ...rollDrops(def, rng, dangerous, day),
-    ...rollDrops(extra, rng, dangerous, day),
-    ...(bonus.extraDrop ? rollDrops(def, rng, dangerous, day) : []),
+    ...rollDrops(def, rng, dangerous, day, luck),
+    ...rollDrops(extra, rng, dangerous, day, luck),
+    ...(bonus.extraDrop ? rollDrops(def, rng, dangerous, day, luck) : []),
     // The burglar ring rolls the creature's own drops a second time (note 37).
-    ...(eq.dropsTwice() ? rollDrops(def, rng, dangerous, day) : []),
+    ...(eq.dropsTwice() ? rollDrops(def, rng, dangerous, day, luck) : []),
     // A rare Diamond from any monster, once the bottom of the mines is reached (note 83).
     ...(monsterDiamond(state.mines.deepest, rng)
       ? [{ id: DIAMOND.id, count: 1 }]
@@ -89,6 +91,7 @@ export function defeatCreature(
           tile.x,
           tile.y,
           rng,
+          luck,
         )
       : false;
   return {

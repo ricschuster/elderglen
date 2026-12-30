@@ -72,6 +72,7 @@ import {
   fontPx,
   type UiButton,
 } from "./ui-kit";
+import { mealBonus, toolEnergy } from "../core/meals";
 
 const AT_FEET = `Your backpack is full, so it lies at your feet. ${MAKE_ROOM}`;
 
@@ -93,7 +94,12 @@ export interface FishingData {
    * wait or tackle here. The scene plays the hook and the bar for what the host sent, then tells the host the
    * result (`catch`). It lands nothing in the guest's copy: the pack changes when the host's answer arrives.
    */
-  guest?: { kind: "fish" | "lobster" | "trash" | "find"; item?: string };
+  guest?: {
+    kind: "fish" | "lobster" | "trash" | "find";
+    item?: string;
+    /** The chest the host rolled for this fight. */
+    chest?: Treasure;
+  };
 }
 
 /** A guest fishes without bait or lures (note 109). */
@@ -275,7 +281,11 @@ export class FishingScene extends Phaser.Scene {
   }
 
   /** Tell the host how the fight ended (a guest's catch screen only). */
-  private report(result: { perfect?: boolean; miss?: boolean }): void {
+  private report(result: {
+    perfect?: boolean;
+    miss?: boolean;
+    chest?: boolean;
+  }): void {
     const net = currentSession();
     if (net instanceof GuestSession)
       net.sendIntent({ kind: "catch", ...result });
@@ -519,7 +529,11 @@ export class FishingScene extends Phaser.Scene {
   }
 
   private cast(): void {
-    const cost = castEnergy(this.state.skills.level("fishing"));
+    const cost = toolEnergy(
+      this.state.meals,
+      castEnergy(this.state.skills.level("fishing")),
+      this.state.day.clock,
+    );
     if (this.state.day.energy.current - cost <= ENERGY_FLOOR) {
       this.text.setText(TOO_TIRED_TO_CAST);
       this.charge = 0;
@@ -648,17 +662,29 @@ export class FishingScene extends Phaser.Scene {
   private startFight(fish: FishDef): void {
     const b = { fish };
     this.phase = "fight";
-    // One fight in five with the Magpie Hook shows a chest in the bar.
-    this.chestPrize =
-      this.effects.treasure &&
-      Math.random() < treasureChance(this.state.skills, TREASURE_CHANCE)
-        ? pickTreasure(this.state.skills.level("fishing"), Math.random)
-        : undefined;
+    // A chest may show in the bar: with the Magpie Hook, or for a Treasure finder.
+    const chance = treasureChance(
+      this.state.skills,
+      TREASURE_CHANCE,
+      this.effects.treasure,
+    );
+    // A guest's chest is the host's roll: the host pays it.
+    if (this.cfg.guest) this.chestPrize = this.cfg.guest.chest;
+    else
+      this.chestPrize =
+        chance > 0 && Math.random() < chance
+          ? pickTreasure(this.state.skills.level("fishing"), Math.random)
+          : undefined;
     this.fight = new Fight(
       {
         behaviour: b.fish.behaviour,
         difficulty: b.fish.difficulty,
-        width: barWidth(this.rod, this.assist, this.effects.bar),
+        width: barWidth(
+          this.rod,
+          this.assist,
+          this.effects.bar +
+            mealBonus(this.state.meals, "fish", this.state.day.clock),
+        ),
         assist: this.assist,
         tutorial: this.tutorial,
         legend: b.fish.rarity === "legend",
@@ -715,10 +741,11 @@ export class FishingScene extends Phaser.Scene {
     if (b.kind !== "fish" || b.fish.id !== id) return;
     if (this.cfg.guest) {
       // The host lands it; this screen only says how the fight went.
-      this.report({ perfect });
+      const got = chest ? this.chestPrize : undefined;
+      this.report({ perfect, ...(got ? { chest: true } : {}) });
       audio.sfx("fish.catch");
       this.text.setText(
-        `You caught ${withArticle(b.fish.name)}!${perfect ? "\nA perfect catch!" : ""}`,
+        `You caught ${withArticle(b.fish.name)}!${perfect ? "\nA perfect catch!" : ""}${got ? `\n${treasureText(got)}` : ""}`,
       );
       this.info.setText("Press to go back to the bank.");
       return this.rest();

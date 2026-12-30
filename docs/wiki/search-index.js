@@ -914,7 +914,7 @@ window.WIKI_INDEX = [
     kw: "",
   },
   {
-    name: "Basic retaining soil",
+    name: "Damp mulch",
     cat: "Item",
     path: "items/basic-retaining-soil.html",
     kw: "",
@@ -1055,7 +1055,7 @@ window.WIKI_INDEX = [
     kw: "",
   },
   {
-    name: "Crystalarium",
+    name: "Crystal grower",
     cat: "Item",
     path: "items/crystalarium.html",
     kw: "",
@@ -1208,13 +1208,13 @@ window.WIKI_INDEX = [
     kw: "",
   },
   { name: "Garlic seeds", cat: "Item", path: "items/garlic-seed.html", kw: "" },
-  { name: "High gem A", cat: "Item", path: "items/gem-high-a.html", kw: "" },
-  { name: "Low gem A", cat: "Item", path: "items/gem-low-a.html", kw: "" },
-  { name: "Low gem B", cat: "Item", path: "items/gem-low-b.html", kw: "" },
-  { name: "Mid gem A", cat: "Item", path: "items/gem-mid-a.html", kw: "" },
-  { name: "Mid gem B", cat: "Item", path: "items/gem-mid-b.html", kw: "" },
+  { name: "Flamestone", cat: "Item", path: "items/gem-high-a.html", kw: "" },
+  { name: "Rosestone", cat: "Item", path: "items/gem-low-a.html", kw: "" },
+  { name: "Leafstone", cat: "Item", path: "items/gem-low-b.html", kw: "" },
+  { name: "Lakestone", cat: "Item", path: "items/gem-mid-a.html", kw: "" },
+  { name: "Plumstone", cat: "Item", path: "items/gem-mid-b.html", kw: "" },
   {
-    name: "Geode crusher",
+    name: "Geode cracker",
     cat: "Item",
     path: "items/geode-crusher.html",
     kw: "",
@@ -1362,6 +1362,7 @@ window.WIKI_INDEX = [
     path: "items/hollow-acorn-charm.html",
     kw: "",
   },
+  { name: "Home charm", cat: "Item", path: "items/home-charm.html", kw: "" },
   { name: "Honey cake", cat: "Item", path: "items/honey-cake.html", kw: "" },
   { name: "Honey", cat: "Item", path: "items/honey.html", kw: "" },
   {
@@ -1442,7 +1443,12 @@ window.WIKI_INDEX = [
     kw: "",
   },
   { name: "Loom", cat: "Item", path: "items/loom.html", kw: "" },
-  { name: "Magnet ring", cat: "Item", path: "items/magnet-ring.html", kw: "" },
+  {
+    name: "Gathering ring",
+    cat: "Item",
+    path: "items/magnet-ring.html",
+    kw: "",
+  },
   { name: "Maren's Pie", cat: "Item", path: "items/maren-supper.html", kw: "" },
   { name: "Market pie", cat: "Item", path: "items/market-pie.html", kw: "" },
   { name: "Marl's Hash", cat: "Item", path: "items/marl-supper.html", kw: "" },
@@ -1474,6 +1480,12 @@ window.WIKI_INDEX = [
     name: "Mossy compass",
     cat: "Item",
     path: "items/mossy-compass.html",
+    kw: "",
+  },
+  {
+    name: "Mountain charm",
+    cat: "Item",
+    path: "items/mountain-charm.html",
     kw: "",
   },
   {
@@ -1757,7 +1769,12 @@ window.WIKI_INDEX = [
   },
   { name: "Stone chest", cat: "Item", path: "items/stone-chest.html", kw: "" },
   { name: "Stone", cat: "Item", path: "items/stone.html", kw: "" },
-  { name: "Sturdy band", cat: "Item", path: "items/sturdy-band.html", kw: "" },
+  {
+    name: "Shake-off band",
+    cat: "Item",
+    path: "items/sturdy-band.html",
+    kw: "",
+  },
   {
     name: "Sunflower seeds",
     cat: "Item",
@@ -1815,7 +1832,7 @@ window.WIKI_INDEX = [
     kw: "",
   },
   {
-    name: "Beach warp totem",
+    name: "Beach charm",
     cat: "Item",
     path: "items/warp-totem-beach.html",
     kw: "",
@@ -2088,7 +2105,7 @@ window.WIKI_INDEX = [
     kw: "Crafting Sap",
   },
   {
-    name: "Basic retaining soil",
+    name: "Damp mulch",
     cat: "Recipe",
     path: "recipes/basic-retaining-soil.html",
     kw: "Crafting Stone",
@@ -2115,7 +2132,7 @@ window.WIKI_INDEX = [
     name: "Bramwell's Hash",
     cat: "Recipe",
     path: "recipes/bramwell-supper.html",
-    kw: "Cooking Iron bar Wheat",
+    kw: "Cooking Potato Wheat",
   },
   {
     name: "Bread",
@@ -2172,7 +2189,7 @@ window.WIKI_INDEX = [
     kw: "Crafting Wood",
   },
   {
-    name: "Crystalarium",
+    name: "Crystal grower",
     cat: "Recipe",
     path: "recipes/crystalarium.html",
     kw: "Crafting Stone Gold bar Hearthsilver bar Battery pack",
@@ -2250,7 +2267,7 @@ window.WIKI_INDEX = [
     kw: "Cooking Wild leek Dandelion",
   },
   {
-    name: "Geode crusher",
+    name: "Geode cracker",
     cat: "Recipe",
     path: "recipes/geode-crusher.html",
     kw: "Crafting Gold bar Stone Diamond",
@@ -2301,7 +2318,13 @@ window.WIKI_INDEX = [
     name: "Hester's Plate",
     cat: "Recipe",
     path: "recipes/hester-supper.html",
-    kw: "Cooking Wool Wheat",
+    kw: "Cooking Cheese Wheat",
+  },
+  {
+    name: "Home charm",
+    cat: "Recipe",
+    path: "recipes/home-charm.html",
+    kw: "Crafting Hardwood Honey Fiber",
   },
   {
     name: "Honey cake",
@@ -2349,7 +2372,7 @@ window.WIKI_INDEX = [
     name: "Korvi's Pot",
     cat: "Recipe",
     path: "recipes/korvi-supper.html",
-    kw: "Cooking Copper bar Milk",
+    kw: "Cooking Field mushroom Milk",
   },
   {
     name: "Lightning rod",
@@ -2385,7 +2408,7 @@ window.WIKI_INDEX = [
     name: "Marl's Hash",
     cat: "Recipe",
     path: "recipes/marl-supper.html",
-    kw: "Cooking Quartz crystal Honey",
+    kw: "Cooking Potato Wild garlic",
   },
   {
     name: "Mayonnaise slaw",
@@ -2398,6 +2421,12 @@ window.WIKI_INDEX = [
     cat: "Recipe",
     path: "recipes/mayonnaise-machine.html",
     kw: "Crafting Wood Stone Quartz crystal Copper bar",
+  },
+  {
+    name: "Mountain charm",
+    cat: "Recipe",
+    path: "recipes/mountain-charm.html",
+    kw: "Crafting Hardwood Iron bar Stone",
   },
   {
     name: "Mushroom stew",
@@ -2502,7 +2531,7 @@ window.WIKI_INDEX = [
     kw: "Crafting Stone",
   },
   {
-    name: "Sturdy band",
+    name: "Shake-off band",
     cat: "Recipe",
     path: "recipes/sturdy-band.html",
     kw: "Crafting Copper bar Bug meat Gloop jelly",
@@ -2529,13 +2558,13 @@ window.WIKI_INDEX = [
     name: "Tilda's Bowl",
     cat: "Recipe",
     path: "recipes/tilda-supper.html",
-    kw: "Cooking Wood Kale",
+    kw: "Cooking Field mushroom Kale",
   },
   {
     name: "Toby's Pie",
     cat: "Recipe",
     path: "recipes/toby-supper.html",
-    kw: "Cooking Cockleshell Corn",
+    kw: "Cooking Apple Wheat",
   },
   {
     name: "Torch",
@@ -2554,6 +2583,12 @@ window.WIKI_INDEX = [
     cat: "Recipe",
     path: "recipes/walter-supper.html",
     kw: "Cooking Perch Wheat",
+  },
+  {
+    name: "Beach charm",
+    cat: "Recipe",
+    path: "recipes/warp-totem-beach.html",
+    kw: "Crafting Hardwood Cockleshell Fiber",
   },
   {
     name: "Wood brazier",

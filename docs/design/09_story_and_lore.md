@@ -272,7 +272,8 @@ the same kind are not alike.
   feather. It is not a hat, because hats are a feature (hat standing), and
   changing hats to go home would be awkward. It is an inventory item that
   takes a slot, like Stardew Valley's Return Scepter, so the player can select
-  it on the toolbar and use it. It could double as a ledger stamp. The name
+  it on the toolbar and use it. Built 2026-12-30, with the travel charms
+  (`156_travel_charms.md`); the rings are not. It could double as a ledger stamp. The name
   Homeward pin is chosen. The Stardew name must not be used (see
   `docs/decisions/0002-stardew-valley-inspired.md`).
   Price and level (decided 2026-10-29): the pin opens at 3 hearts with her, and

@@ -1,5 +1,11 @@
 # 22 Mines and gentle combat
 
+Renamed 2026-12-30 (note 155): magnet ring is now gathering ring, Crabshell ring is now
+Hard shell ring, Slime proof ring is now Gloop guard ring, Burglar ring is now Double find
+ring, Vampire ring is now Heal-up ring, Savage ring is now Chase ring, Warrior ring is now
+Fired-up ring, Thorns ring is now Prickle ring, Sturdy band is now Shake-off band. Older
+entries below may use the old names.
+
 Status: **decided with the owner on 2026-10-30**, in a first round of three big
 choices and a second round of questions on the drafted parts. A few items are
 still our draft and are listed under "Open". Every number is a placeholder.
@@ -224,6 +230,8 @@ time, and the lift can bring them up afterwards.
   Rockhound's one (capped at 1); Gemcutter covers every gem, the Diamond, the
   Glimmerstone, and the minerals and crystals geodes hold (not quartz, not geodes).
   Prices apply wherever `sellMultiplier` does (bin, shop, room intents).
+  Since 2026-12-30 (note 155) Coalseeker also halves the furnace's time and Geode Hunter has
+  geodes cracked free at the smithy.
 
 ### Ore, coal and bars
 
@@ -402,22 +410,22 @@ the Adventurer's Guild sells lost rewards again (checked on the saved page).
   ring rules. The warden head sells a lost one again. The hats below are worn
   gear, not the achievement hats of `38_achievements.md`.
 - **Counts and rewards** (settled 2026-10-31, Stardew's counts by matching
-  role, from the saved Adventurer's Guild page; placeholders for tuning):
+  role, from the saved Adventurer's Guild page; the five largest cut by half on 2026-12-30, note 155):
 
 | Goal | Kills | Reward | Stardew's matching goal |
 | --- | --- | --- | --- |
-| Gloop | 1,000 | Slime proof ring | Slimes 1,000, slime charmer ring |
-| Dustmoth | 500 | Burglar ring | Dust sprites 500, burglar's ring |
-| Cave Bat | 200 | Vampire ring | Bats 200, vampire ring |
-| Cinder Pup | 150 | Savage ring | Void spirits 150, savage ring |
-| Lanternmoth | 150 | Warrior ring | Magma sprites 150 (its reward is a phone) |
+| Gloop | 500 | Gloop guard ring | Slimes 1,000, slime charmer ring |
+| Dustmoth | 250 | Double find ring | Dust sprites 500, burglar's ring |
+| Cave Bat | 100 | Heal-up ring | Bats 200, vampire ring |
+| Cinder Pup | 75 | Chase ring | Void spirits 150, savage ring |
+| Lanternmoth | 75 | Fired-up ring | Magma sprites 150 (its reward is a phone) |
 | Mossbeetle | 80 | A beetle-head hat | Cave insects 80, insect head |
-| Rock Crab | 60 | Crabshell ring (a defense ring) | Rock crabs 60, crabshell ring |
+| Rock Crab | 60 | Hard shell ring (a defense ring) | Rock crabs 60, crabshell ring |
 | Old Digger | 50 | A skull mask hat | Skeletons 50, skeleton mask |
 | Pebbleback | 30 | A hard hat | Duggies 30, hard hat |
 | Frostnibbler | 100 | Protection ring | None (ours) |
-| Icicle Hopper | 100 | 25 Bug Meat, once (feeds the Sturdy band, note 94) | None (ours) |
-| Nabbler | 60 | Thorns ring | None (ours) |
+| Icicle Hopper | 100 | 25 Bug Meat, once (feeds the Shake-off band, note 94) | None (ours) |
+| Nabbler | 60 | Prickle ring | None (ours) |
 
 - **Optional, never needed for tools or bundles.** With "no creatures" on, the
   goals cannot be met, and the achievement and the completion total's 10 points
@@ -604,7 +612,7 @@ Gaps settled with our own placeholders (numbers in `07_tuning_numbers.md`):
   Owner, 2026-11-08: armour halves blade and sling damage, never a club.
 - **Gloop splits once** on its first hit if it survives: a small one with 1
   health appears beside it. The small one touches for half and gives half the XP,
-  and does not split. Every Gloop kill counts toward the 1,000 goal.
+  and does not split. Every Gloop kill counts toward the 500 goal.
 - **Combat XP** is the creature's `xp` (2 to 5 in band 1, 8 to 10 in band 2, 14 to
   18 in band 3). The skill uses the mining table. Health is 100 plus 5 a level.
   **Steady** adds 25. **Nimble** makes the grace after a hit 2.5 seconds. A
@@ -612,7 +620,7 @@ Gaps settled with our own placeholders (numbers in `07_tuning_numbers.md`):
 - **Combat professions at level 10** (owner, 2026-11-23, ours, placeholder numbers; Stardew's
   tree needs critical hits and special moves we do not have). Under Steady: **Bulwark** (+25
   more health) or **Heavy Hand** (+15 percent damage). Under Nimble: **Quickstep** (weapon
-  cooldown cut by a third) or **Lucky Strike** (10 percent of hits deal double damage). **Built 2026-11-23** (`src/core/professions.ts`, `combat.ts`,
+  cooldown cut by a third) or **Lucky Strike** (25 percent of hits deal double damage since 2026-12-30, note 155; 10 before). **Built 2026-11-23** (`src/core/professions.ts`, `combat.ts`,
   `src/scenes/farm-combat.ts`): Bulwark stacks with Steady in `healthFor`, so the ceiling, the
   HUD and loads follow it; Heavy Hand rounds the damage and never lowers it; Quickstep scales the
   weapon cooldown by 2/3; Lucky Strike doubles after Heavy Hand on a roll from the injected
