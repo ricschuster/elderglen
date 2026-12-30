@@ -120,6 +120,17 @@ export class Wardrobe {
     };
   }
 
+  /** Forget every piece of a kind, its dyes and what is worn of it. Only the debug menu does this. */
+  clear(kind: "hat" | PieceKind): void {
+    if (kind === "hat") this.owned = [];
+    else if (kind === "shirt") this.shirts = [];
+    else this.pants = [];
+    for (const key of this.tints.keys())
+      if (key.startsWith(`${kind}:`)) this.tints.delete(key);
+    if (kind === "hat") this.worn = undefined;
+    else this.wearPiece(kind, undefined);
+  }
+
   /** Restore from a save, dropping unknown pieces and a worn piece not owned. */
   load(raw: unknown): void {
     this.owned = [];

@@ -721,6 +721,7 @@ function artRows(h: DebugHost): Row[] {
 
 export type GroupId =
   | "items"
+  | "hats"
   | "tools"
   | "farmer"
   | "world"
@@ -737,6 +738,7 @@ export const DEBUG_GROUPS: readonly {
   icon: () => string;
 }[] = [
   { id: "items", label: "Items", icon: () => "parsnip" },
+  { id: "hats", label: "Hats", icon: () => "cloth" },
   { id: "tools", label: "Tools", icon: () => toolItemId("axe") },
   { id: "farmer", label: "Farmer", icon: () => firstOf("Dishes") },
   { id: "world", label: "World", icon: () => "sunflower" },
@@ -751,7 +753,9 @@ function firstOf(group: string): string {
   return allItems().find((i) => i.group === group)?.id ?? "";
 }
 
-export function groupPage(h: DebugHost, id: Exclude<GroupId, "items">): Page {
+export type RowsGroupId = Exclude<GroupId, "items" | "hats">;
+
+export function groupPage(h: DebugHost, id: RowsGroupId): Page {
   const builders = {
     tools: toolRows,
     farmer: farmerRows,

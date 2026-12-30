@@ -41,6 +41,40 @@ const EMPTY_NAMES: Record<string, string> = {
   pants: "Pants",
 };
 
+/** A slot's shape on its own, in a colour with a dark edge, centred on (cx, cy). */
+export function wornShape(
+  scene: Phaser.Scene,
+  kind: keyof typeof SHAPES,
+  cx: number,
+  cy: number,
+  fill: number | undefined,
+): Phaser.GameObjects.Graphics {
+  const rows = SHAPES[kind].split("/");
+  const g = scene.add.graphics();
+  const left = cx - 6 * UNIT;
+  const top = cy - 6 * UNIT;
+  const paint = (colour: number, alpha: number, grow: number) => {
+    g.fillStyle(colour, alpha);
+    rows.forEach((row, j) =>
+      [...row].forEach((c, i) => {
+        if (c === "#")
+          g.fillRect(
+            left + i * UNIT - grow,
+            top + j * UNIT - grow,
+            UNIT + 2 * grow,
+            UNIT + 2 * grow,
+          );
+      }),
+    );
+  };
+  if (fill === undefined) paint(INK, 0.22, 0);
+  else {
+    paint(INK, 1, 2);
+    paint(fill, 1, 0);
+  }
+  return g;
+}
+
 /**
  * The farmer as he looks now with the worn slots on both sides (note 146 G32).
  * It only draws and reports taps; the pack scene applies the rules.
@@ -126,30 +160,8 @@ export class WornPanel {
 
   /** A slot's shape: faint when empty, else in its colour with a dark edge. */
   private shape(key: WornKey, cx: number, cy: number, fill?: number): void {
-    const rows = SHAPES[typeof key === "number" ? "ring" : key].split("/");
-    const g = this.scene.add.graphics();
-    const left = cx - 6 * UNIT;
-    const top = cy - 6 * UNIT;
-    const paint = (colour: number, alpha: number, grow: number) => {
-      g.fillStyle(colour, alpha);
-      rows.forEach((row, j) =>
-        [...row].forEach((c, i) => {
-          if (c === "#")
-            g.fillRect(
-              left + i * UNIT - grow,
-              top + j * UNIT - grow,
-              UNIT + 2 * grow,
-              UNIT + 2 * grow,
-            );
-        }),
-      );
-    };
-    if (fill === undefined) paint(INK, 0.22, 0);
-    else {
-      paint(INK, 1, 2);
-      paint(fill, 1, 0);
-    }
-    this.drawn.push(g);
+    const kind = typeof key === "number" ? "ring" : key;
+    this.drawn.push(wornShape(this.scene, kind, cx, cy, fill));
   }
 
   /** A hat is owned and none is on. */
