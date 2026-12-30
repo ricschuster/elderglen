@@ -98,6 +98,23 @@ placeholders for note 07.
   footprint is 6 by 4 with the door the third tile of the bottom row. Details
   in `31_farm_growth.md`.
 
+## Built: the whole farm on the placing screen, and building pictures (2026-12-30)
+
+- **The report.** The owner could not pick a spot. The row pressed was the first one, a house
+  upgrade, which has no spot, and nothing said so. It is now "House: ..." ("Cabin: ..." for a
+  guest), its line says it is work on your own house, which stays where it is, and the order
+  message says it too.
+- **A second fault, found with a real mouse.** The placing screen drew the farm at a fixed size
+  in the 960 by 540 box, so only the top left 40 by 30 tiles of the 80 by 65 Standard farm
+  could be reached. The whole farm now fits the window left of the panel.
+- **Price.** A building that gets a spot and is refused for its price names what is missing and
+  says the spot is chosen once you have it all.
+- **Pictures.** Each building row shows that building's in-game art (`building-icon.ts`); an
+  upgrade shows what it becomes.
+- **Check.** `scripts/playtest/carpenter-buildings.mjs`. Pictures in `art-source/build/review/`:
+  `carpenter-place-ghost.png`, `carpenter-place-done.png`, `carpenter-short.png`,
+  `carpenter-house-row.png`, `carpenter-house-ordered.png` and `carpenter-icons-1.png` to `-8`.
+
 ## Open
 
 - **Stable build time.** Two days for the stable (saved page). The coop and barn
