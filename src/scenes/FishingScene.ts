@@ -72,6 +72,7 @@ import {
   fontPx,
   type UiButton,
 } from "./ui-kit";
+import { mealBonus, toolEnergy } from "../core/meals";
 
 const AT_FEET = `Your backpack is full, so it lies at your feet. ${MAKE_ROOM}`;
 
@@ -519,7 +520,11 @@ export class FishingScene extends Phaser.Scene {
   }
 
   private cast(): void {
-    const cost = castEnergy(this.state.skills.level("fishing"));
+    const cost = toolEnergy(
+      this.state.meals,
+      castEnergy(this.state.skills.level("fishing")),
+      this.state.day.clock,
+    );
     if (this.state.day.energy.current - cost <= ENERGY_FLOOR) {
       this.text.setText(TOO_TIRED_TO_CAST);
       this.charge = 0;
@@ -662,7 +667,12 @@ export class FishingScene extends Phaser.Scene {
       {
         behaviour: b.fish.behaviour,
         difficulty: b.fish.difficulty,
-        width: barWidth(this.rod, this.assist, this.effects.bar),
+        width: barWidth(
+          this.rod,
+          this.assist,
+          this.effects.bar +
+            mealBonus(this.state.meals, "fish", this.state.day.clock),
+        ),
         assist: this.assist,
         tutorial: this.tutorial,
         legend: b.fish.rarity === "legend",

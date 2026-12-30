@@ -1,0 +1,93 @@
+[
+  {
+    "id": "tools",
+    "slot": "food",
+    "stat": "tools",
+    "value": 0.25,
+    "text": "Tools use 25% less energy."
+  },
+  {
+    "id": "walk",
+    "slot": "food",
+    "stat": "walk",
+    "value": 0.15,
+    "text": "You walk 15% faster."
+  },
+  {
+    "id": "crops",
+    "slot": "food",
+    "stat": "crops",
+    "value": 0.2,
+    "text": "1 crop in 5 is a grade better."
+  },
+  {
+    "id": "forage",
+    "slot": "food",
+    "stat": "forage",
+    "value": 0.2,
+    "text": "1 forage in 5 gives a second one."
+  },
+  {
+    "id": "fish",
+    "slot": "food",
+    "stat": "fish",
+    "value": 0.25,
+    "text": "Fish are easier to land."
+  },
+  {
+    "id": "ore",
+    "slot": "food",
+    "stat": "ore",
+    "value": 0.2,
+    "text": "1 ore rock in 5 gives one more ore."
+  },
+  {
+    "id": "hit",
+    "slot": "food",
+    "stat": "hit",
+    "value": 0.15,
+    "text": "You hit 15% harder."
+  },
+  {
+    "id": "defense",
+    "slot": "food",
+    "stat": "defense",
+    "value": 3,
+    "text": "Defense +3."
+  },
+  {
+    "id": "health",
+    "slot": "food",
+    "stat": "health",
+    "value": 30,
+    "text": "30 more health."
+  },
+  {
+    "id": "luck",
+    "slot": "food",
+    "stat": "luck",
+    "value": 1,
+    "text": "A bit more luck."
+  },
+  {
+    "id": "drink-walk",
+    "slot": "drink",
+    "stat": "walk",
+    "value": 0.1,
+    "text": "You walk 10% faster."
+  },
+  {
+    "id": "drink-tools",
+    "slot": "drink",
+    "stat": "tools",
+    "value": 0.15,
+    "text": "Tools use 15% less energy."
+  },
+  {
+    "id": "drink-luck",
+    "slot": "drink",
+    "stat": "luck",
+    "value": 1,
+    "text": "A bit more luck."
+  }
+]

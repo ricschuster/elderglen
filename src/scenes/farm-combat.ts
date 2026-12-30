@@ -71,6 +71,7 @@ import { PLAYER } from "./farm-consts";
 import { CREATURE_BODY } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
 import { TEXT } from "./ui-kit";
+import { mealBonus, mealFactor, syncMealHealth } from "../core/meals";
 
 // Combat, bombs and creature drawing of the farm scene, moved out of
 // FarmScene.ts (note 106, step 7). Each function takes the scene first.
@@ -356,7 +357,7 @@ export function updateCombat(farm: FarmScene, dt: number): void {
   );
   combat.tickBuffs(dt);
   if (!floor || combat.noCreatures) return;
-  combat.sync(farm.state.skills, farm.state.equipment.graceBonus());
+  syncMealHealth(farm.state, farm.state.day.clock);
   combat.health.tick(dt);
   const burn = combat.effects.tick(dt);
   if (burn > 0) {
@@ -414,7 +415,8 @@ export function updateCombat(farm: FarmScene, dt: number): void {
       const lost = combat.health.hurt(
         dangerHit(result.hit, !!farm.floorState?.dangerous),
         combat.assist,
-        farm.state.equipment.defense(),
+        farm.state.equipment.defense() +
+          mealBonus(farm.state.meals, "defense", farm.state.day.clock),
       );
       if (lost > 0) {
         audio.sfx("player.hurt");
@@ -741,7 +743,9 @@ export function swing(farm: FarmScene, weapon: WeaponDef): void {
     const hit = hitDamageFor(farm.state.skills, weapon.damage, Math.random);
     // The warrior ring's buff after a kill (note 37).
     const boosted = Math.round(
-      hit.damage * farm.state.combat.killDamageFactor(),
+      hit.damage *
+        farm.state.combat.killDamageFactor() *
+        mealFactor(farm.state.meals, "hit", farm.state.day.clock),
     );
     const damage = swingDamage(c, boosted, weapon.family, farm.pos);
     // Placeholder pop: Lucky Strike shows "x2" beside the number.

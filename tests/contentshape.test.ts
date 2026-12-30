@@ -75,6 +75,13 @@ const LIST_SHAPES: Record<string, Record<string, Kind>> = {
     ingredients: "array",
     sources: "array",
   },
+  "meal-effects.json": {
+    id: S,
+    slot: S,
+    stat: S,
+    value: N,
+    text: S,
+  },
   "farm-types.json": {
     id: S,
     name: S,

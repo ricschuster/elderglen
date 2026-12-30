@@ -84,6 +84,7 @@ import {
 } from "./roommaps";
 import type { GameState } from "./save";
 import { isRaining } from "./weather";
+import { mealBonus, mealFactor, syncMealHealth, toolEnergy } from "./meals";
 
 /** Where a creature stands in the mine, as the scene's feet box (`CREATURE_BODY`). */
 const CREATURE_BODY = { hw: 5, h: 5 };
@@ -287,7 +288,7 @@ export class RoomPlay {
   private tickVitals(id: PlayerId, dt: number): void {
     const rec = this.g.players.get(id);
     const c = rec.combat;
-    c.sync(rec.skills, rec.equipment.graceBonus());
+    syncMealHealth(rec, this.g.day.clock);
     c.health.tick(dt);
     c.tickBuffs(dt);
     const burn = c.effects.tick(dt);
@@ -518,11 +519,12 @@ export class RoomPlay {
   ): number {
     const rec = this.g.players.get(id);
     const combat = rec.combat;
-    combat.sync(rec.skills, rec.equipment.graceBonus());
+    syncMealHealth(rec, this.g.day.clock);
     const lost = combat.health.hurt(
       dangerHit(hit, fight.dangerous),
       combat.assist,
-      rec.equipment.defense(),
+      rec.equipment.defense() +
+        mealBonus(rec.meals, "defense", this.g.day.clock),
     );
     if (lost <= 0) return 0;
     const inflicts = creatureById(c.kind)?.inflicts;
@@ -672,7 +674,11 @@ export class RoomPlay {
     );
     for (const c of hits) {
       const hit = hitDamageFor(rec.skills, weapon.damage, this.env.random);
-      const boosted = Math.round(hit.damage * rec.combat.killDamageFactor());
+      const boosted = Math.round(
+        hit.damage *
+          rec.combat.killDamageFactor() *
+          mealFactor(rec.meals, "hit", this.g.day.clock),
+      );
       const damage = swingDamage(c, boosted, weapon.family, pos);
       if (hurtCreature(c, damage)) this.defeat(by, c, fight);
       else {
@@ -737,7 +743,11 @@ export class RoomPlay {
       ? asPlayer(g, by, () => isPierCast(g, feet.x, feet.y))
       : false;
     return asPlayer(g, by, () => {
-      const cost = castEnergy(g.skills.level("fishing"));
+      const cost = toolEnergy(
+        g.meals,
+        castEnergy(g.skills.level("fishing")),
+        g.day.clock,
+      );
       if (g.day.energy.current - cost <= ENERGY_FLOOR) return TOO_TIRED_TO_CAST;
       const kind = v.map.waterKindAt(x, y) ?? "river";
       const tutorial = g.fishing.total === 0;

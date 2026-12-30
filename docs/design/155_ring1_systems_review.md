@@ -146,7 +146,7 @@ no separate modes.
 | Missed goods | More choice in bundles only, no trader safety net |
 | Ending | No target date (Stardew). With hints on, the goals point to easy steps; with hints off, leave the player alone |
 | Bundle rewards | The machine stays, plus a keepsake only the hall gives |
-| Cooking | Useful buffs and fair prices; mend the odd recipes |
+| Cooking | Useful buffs and fair prices; mend the odd recipes. **Built 2026-12-30** (note 24, "Buffs and eating") |
 | Professions | Balance the weak ones; Claude proposes, the owner chooses |
 | Names | Soon, together; Claude proposes, the owner decides |
 | Defense and Immunity | Keep both (Stardew), explain them better |
@@ -179,7 +179,13 @@ the gallery (94, with better rewards), 40 requests and the 100 percent total.
 
 ## Open
 
-- Lists to work through together: names, professions, cooking buffs.
+- Lists to work through together: names, professions.
+
+## Cooking (built 2026-12-30)
+
+One plain effect a dish for 6 game hours, one food and one drink at a time, with a badge on the
+HUD (note 24, "Buffs and eating"). Dishes sell for at least their ingredients plus a quarter, and
+six supper recipes were changed (note 07, "Cooking").
 
 ## Renames (2026-12-30)
 

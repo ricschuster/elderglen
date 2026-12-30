@@ -80,6 +80,22 @@ export const healthBarShown = (
 export const barLabel = (name: string, current: number, max: number): string =>
   `${name} ${Math.ceil(current)}/${max}`;
 
+/** Game time left on an effect, such as "5:40". */
+export const timeLeftText = (minutes: number): string =>
+  `${Math.floor(minutes / 60)}:${String(Math.floor(minutes % 60)).padStart(2, "0")}`;
+
+/** The words of an effect's badge, on hover or a tap. */
+export function effectWords(
+  dish: string,
+  effect: string,
+  minutes: number,
+): string {
+  const h = Math.floor(minutes / 60);
+  const m = Math.floor(minutes % 60);
+  const left = [h ? `${h} h` : "", m ? `${m} min` : ""].filter(Boolean);
+  return `${dish}: ${effect}\n${left.join(" ")} left.`;
+}
+
 /**
  * Where the bars sit. Normally flush right at the bottom; with the stick
  * scheme the use and action buttons own the right end, so the bars step left
