@@ -180,3 +180,46 @@ the gallery (94, with better rewards), 40 requests and the 100 percent total.
 ## Open
 
 - Lists to work through together: names, professions, cooking buffs.
+
+## Renames (2026-12-30)
+
+Rule: rename only made-up, unclear or confusing names; plain words stay. Display names only, ids
+stay, so saved games keep working. Spice berry keeps its name (the story uses it for the stew).
+
+| Kind | Was | Now |
+| --- | --- | --- |
+| Ring | Small magnet ring | Small gathering ring |
+| Ring | Magnet ring | Gathering ring |
+| Ring | Crabshell ring | Hard shell ring |
+| Ring | Slime proof ring | Gloop guard ring |
+| Ring | Burglar ring | Double find ring |
+| Ring | Vampire ring | Heal-up ring |
+| Ring | Savage ring | Chase ring |
+| Ring | Warrior ring | Fired-up ring |
+| Ring | Thorns ring | Prickle ring |
+| Ring | Sturdy band | Shake-off band |
+| Bomb | Cherry bomb | Pop bomb |
+| Bomb | Mega bomb | Big bomb |
+| Geode | Frozen Geode | Frosty Geode |
+| Geode | Magma Geode | Ember Geode |
+| Geode | Omni Geode | Rainbow Geode |
+| Machine | Geode crusher | Geode cracker |
+| Gem | Low gem A | Rosestone |
+| Gem | Low gem B | Leafstone |
+| Gem | Mid gem A | Lakestone |
+| Gem | Mid gem B | Plumstone |
+| Gem | High gem A | Flamestone |
+| Profession | Coopmaster | Hen friend |
+| Profession | Luremaster | Bait saver |
+| Profession | Pirate | Treasure finder |
+| Profession | Tapper (the machine keeps its name) | Syrup master |
+| Profession | Agriculturist | Quick grower |
+| Profession | Mariner | Shellfisher |
+| Machine | Crystalarium | Crystal grower |
+| Soil | Basic retaining soil | Damp mulch |
+| Soil | Quality retaining soil | Rich damp mulch |
+| Food | Miner's Treat | Digger's toffee |
+| Potion | Life Elixir | Healing flask |
+| Potion | Oil of Garlic | Garlic ward oil |
+| Travel | Beach warp totem (built with the travel items) | Beach charm |
+| Festival | Winter Night Market | Winter Lantern Market |

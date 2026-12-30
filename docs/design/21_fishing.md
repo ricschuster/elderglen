@@ -1,5 +1,8 @@
 # 21 Fishing
 
+Renamed 2026-12-30 (note 155): Luremaster is now Bait saver, Pirate is now Treasure
+finder, Mariner is now Shellfisher. Older entries below may use the old names.
+
 Status: **decided with the owner on 2026-10-29** (catch form, skill, rods,
 what decides a bite, traps, roster size, quality; the first round of open
 questions was settled the same day). On 2026-10-31 the Stardew Fish, Fishing,
@@ -483,9 +486,9 @@ Stardew's tree, checked against the Skills page.
 
 - **Level 5:** Fisher (fish sell for 25 percent more) or Trapper (pots are
   cheaper to make).
-- **Level 10 under Fisher:** Angler (fish sell for 50 percent more) or Pirate
+- **Level 10 under Fisher:** Angler (fish sell for 50 percent more) or Treasure finder
   (treasure chance doubled, here the Magpie Hook's one in five).
-- **Level 10 under Trapper:** Mariner (pots give no junk) or Luremaster (pots
+- **Level 10 under Trapper:** Shellfisher (pots give no junk) or Bait saver (pots
   need no bait). Both work as in Stardew because our pots now take bait and
   give junk (decision 9, 2026-10-31).
 - Level 10 needs the choice screen for every skill (`24_processing_and_cooking.md`).
@@ -625,7 +628,7 @@ Placeholder numbers where marked.
 
 - **Level 5 and level 10 choices.** The choice screen now serves both levels: at
   level 5 Fisher or Trapper, at level 10 the pair under the first pick (Angler
-  or Pirate under Fisher, Mariner or Luremaster under Trapper). Other skills
+  or Treasure finder under Fisher, Shellfisher or Bait saver under Trapper). Other skills
   have no level 10 options yet, so they ask nothing at 10 (the generic hook is
   `optionsFor(skill, skills)` in `professions.ts`; the level 10 pick is saved as
   `topProfessions`, and a pick that does not grow from the saved level 5 pick is
@@ -636,8 +639,8 @@ Placeholder numbers where marked.
 - **Trapper:** the pot costs half at the fisher's counter (75g). The note says
   only "cheaper to make" and pots are bought, not crafted, so the discount is a
   placeholder.
-- **Pirate** doubles the Magpie Hook's chest chance (one in five to two in five).
-- **Mariner:** pots never roll junk. **Luremaster:** a pot rolls each morning
+- **Treasure finder** doubles the Magpie Hook's chest chance (one in five to two in five).
+- **Shellfisher:** pots never roll junk. **Bait saver:** a pot rolls each morning
   with no bait (a baited pot still spends its bait, and Fine Bait still cuts
   junk).
 - **The Pearl Lobster on the rod:** 3 in 100 sea bites (`rodLobsterChance` in

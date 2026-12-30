@@ -1,5 +1,9 @@
 # 94 Defense, Immunity and bad effects (draft)
 
+Renamed 2026-12-30 (note 155): Crabshell ring is now Hard shell ring, Slime proof ring is
+now Gloop guard ring, Sturdy band is now Shake-off band, Life Elixir is now Healing flask.
+Older entries below may use the old names.
+
 Status: **settled with the owner on 2026-11-12; numbers are placeholders.** Design part of
 Issue #879. Builds on `37_equipment.md` and `22_mines.md`. Stardew facts are from the saved
 Combat page (read 2026-11-12). It settles the open points of note 37: how Defense turns

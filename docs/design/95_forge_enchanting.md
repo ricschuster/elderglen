@@ -1,5 +1,9 @@
 # 95 The forge: weapon forging, enchanting and ring combining (draft)
 
+Renamed 2026-12-30 (note 155): Sturdy band is now Shake-off band, Crystalarium is now
+Crystal grower, Life Elixir is now Healing flask. Older entries below may use the old
+names.
+
 Status: **split by the owner on 2026-11-12. Ring combining is ring 1 (M3b). Gem forging and
 enchanting are deferred to ring 2 or 3 (M5 and later), paid in a Cinder Shard equivalent.**
 Lists and numbers are placeholders. Design part of #879 (enchanting). Stardew rules are from

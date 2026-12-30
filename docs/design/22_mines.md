@@ -1,5 +1,11 @@
 # 22 Mines and gentle combat
 
+Renamed 2026-12-30 (note 155): magnet ring is now gathering ring, Crabshell ring is now
+Hard shell ring, Slime proof ring is now Gloop guard ring, Burglar ring is now Double find
+ring, Vampire ring is now Heal-up ring, Savage ring is now Chase ring, Warrior ring is now
+Fired-up ring, Thorns ring is now Prickle ring, Sturdy band is now Shake-off band. Older
+entries below may use the old names.
+
 Status: **decided with the owner on 2026-10-30**, in a first round of three big
 choices and a second round of questions on the drafted parts. A few items are
 still our draft and are listed under "Open". Every number is a placeholder.
@@ -406,18 +412,18 @@ the Adventurer's Guild sells lost rewards again (checked on the saved page).
 
 | Goal | Kills | Reward | Stardew's matching goal |
 | --- | --- | --- | --- |
-| Gloop | 500 | Slime proof ring | Slimes 1,000, slime charmer ring |
-| Dustmoth | 250 | Burglar ring | Dust sprites 500, burglar's ring |
-| Cave Bat | 100 | Vampire ring | Bats 200, vampire ring |
-| Cinder Pup | 75 | Savage ring | Void spirits 150, savage ring |
-| Lanternmoth | 75 | Warrior ring | Magma sprites 150 (its reward is a phone) |
+| Gloop | 500 | Gloop guard ring | Slimes 1,000, slime charmer ring |
+| Dustmoth | 250 | Double find ring | Dust sprites 500, burglar's ring |
+| Cave Bat | 100 | Heal-up ring | Bats 200, vampire ring |
+| Cinder Pup | 75 | Chase ring | Void spirits 150, savage ring |
+| Lanternmoth | 75 | Fired-up ring | Magma sprites 150 (its reward is a phone) |
 | Mossbeetle | 80 | A beetle-head hat | Cave insects 80, insect head |
-| Rock Crab | 60 | Crabshell ring (a defense ring) | Rock crabs 60, crabshell ring |
+| Rock Crab | 60 | Hard shell ring (a defense ring) | Rock crabs 60, crabshell ring |
 | Old Digger | 50 | A skull mask hat | Skeletons 50, skeleton mask |
 | Pebbleback | 30 | A hard hat | Duggies 30, hard hat |
 | Frostnibbler | 100 | Protection ring | None (ours) |
-| Icicle Hopper | 100 | 25 Bug Meat, once (feeds the Sturdy band, note 94) | None (ours) |
-| Nabbler | 60 | Thorns ring | None (ours) |
+| Icicle Hopper | 100 | 25 Bug Meat, once (feeds the Shake-off band, note 94) | None (ours) |
+| Nabbler | 60 | Prickle ring | None (ours) |
 
 - **Optional, never needed for tools or bundles.** With "no creatures" on, the
   goals cannot be met, and the achievement and the completion total's 10 points

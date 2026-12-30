@@ -1,5 +1,9 @@
 # 88 Placement system and Forge stock: owner decisions
 
+Renamed 2026-12-30 (note 155): cherry bomb is now pop bomb, mega bomb is now big bomb,
+Life Elixir is now Healing flask, Miner's Treat is now Digger's toffee, Oil of Garlic is
+now Garlic ward oil. Older entries below may use the old names.
+
 Status: owner decisions (2026-11-12). The full placement design is note 89
 (`89_placement_system.md`), which holds the built status.
 

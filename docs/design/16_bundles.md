@@ -1,5 +1,8 @@
 # 16 Village hall bundles: rooms, rewards and unlocks
 
+Renamed 2026-12-30 (note 155): Magnet ring is now Gathering ring, Crystalarium is now
+Crystal grower. Older entries below may use the old names.
+
 Status: proposed 2026-10-28. The structure, unlocks, rules and the Last Seat
 were decided with the owner in conversation. Every item, count and reward below
 is a placeholder to be tuned. Bundle 25 (Fodder) and bundles 27 to 30 (the Last Seat) were added 2026-11-11 with placeholder stand-ins (oil for lamps, no 5,000g in the Long Road, kept stand-in rewards). Twelve of the 30 were built in the game (2026-11-07, `35_bundle_pools.md`: bundles 1, 2, 4, 5, 7, 8, 9, 10, 12 and 19, some with stand-in pools; and 11 and 21 on 2026-11-08, pools from `63_bundle_pools_part_two.md`, giving the cheese press and the loom); the rest are not. It answers
@@ -145,8 +148,8 @@ Room reward: the bridge is mended and the road to ring 2 opens.
 
 | # | Bundle | Asks for | Reward | Needs |
 | --- | --- | --- | --- | --- |
-| 27 | Harvest Feast | All 4: a cooked meal, a preserve, a cheese, a honey. 3 of each. | Crystalarium | Cooking, preserves, animals, bee house, gems from the mines |
-| 28 | The Catch | All 4: a stream, lake, sea and night fish, each gold quality | Magnet ring | Fishing, fish quality, equipment slot, mines |
+| 27 | Harvest Feast | All 4: a cooked meal, a preserve, a cheese, a honey. 3 of each. | Crystal grower | Cooking, preserves, animals, bee house, gems from the mines |
+| 28 | The Catch | All 4: a stream, lake, sea and night fish, each gold quality | Gathering ring | Fishing, fish quality, equipment slot, mines |
 | 29 | The Hearth Fire | All 4: 10 bars, 5 oil or honey (note 155), 5 bolts of cloth, 3 dyes | Large chest | Smelting, light, cloth, dyes |
 | 30 | The Long Road | 100 wood, 100 stone, 20 bars, 10 bolts of cloth and 5,000g | A letter to the elves | A story item only |
 

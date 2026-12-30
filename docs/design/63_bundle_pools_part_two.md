@@ -1,5 +1,8 @@
 # 63 Bundle item pools, part two, and the reward rebalance (draft)
 
+Renamed 2026-12-30 (note 155): Magnet ring is now Gathering ring, Crystalarium is now
+Crystal grower. Older entries below may use the old names.
+
 Status: draft, 2026-11-06. The three forks below were decided with the owner.
 The item lists and counts are the assistant's proposal for the owner to reshape,
 and every number is a placeholder. Nothing here is built. It finishes the
@@ -117,8 +120,8 @@ Each reward against the system that gives it, and the slice that builds it
 | 24 | Festival hats | Slice 4 | Fine. Hats are slice 1, so the set slots into an existing system. |
 | 25 | Coop heater | Slice 4 | Fine, but winter animals are slice 4 too. The heater only matters from the first winter after the coop. |
 | 26 | Old Greencoat's keepsake | Slice 4 | A lore item. Its form is for the story note. |
-| 27 | Crystalarium | Slice 5 | Fine. |
-| 28 | Magnet ring | Slice 5 | Needs the equipment slot, which exists by then. |
+| 27 | Crystal grower | Slice 5 | Fine. |
+| 28 | Gathering ring | Slice 5 | Needs the equipment slot, which exists by then. |
 | 29 | Large chest | Slice 5 | **Decided** (decision 6). |
 | 30 | Letter to the elves | Slice 5 | Story only. |
 

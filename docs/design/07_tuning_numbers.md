@@ -1,5 +1,12 @@
 # 07 Tuning numbers (draft)
 
+Renamed 2026-12-30 (note 155): slime proof ring is now Gloop guard ring, Sturdy band is
+now Shake-off band, cherry bomb is now pop bomb, mega bomb is now big bomb, basic
+retaining soil is now damp mulch, quality retaining soil is now rich damp mulch, Life
+Elixir is now Healing flask, Miner's Treat is now Digger's toffee, Oil of Garlic is now
+Garlic ward oil, Winter Night Market is now Winter Lantern Market, Coopmaster is now Hen
+friend, Agriculturist is now Quick grower. Older entries below may use the old names.
+
 Status: draft. Every number the first playable uses, in one place, so playtests
 can say "too slow" and point at a number. Nothing here is balanced yet.
 
@@ -175,24 +182,24 @@ After Stardew's level 5 choices, but with the animal and wood options replaced
 by ones that fit our game. Ours, unchecked. Mining and combat have no level 10
 tier yet.
 
-- Farming: Tiller (crops sell for 10 percent more) or Agriculturist (crops grow
+- Farming: Tiller (crops sell for 10 percent more) or Quick grower (crops grow
   10 percent faster, which saves a day on a 12 day crop and nothing on a 4 day
   one).
 - Foraging: see the foraging tree below (Botanist moved to level 10).
 
 Built 2026-11-11 (`23_animals.md`, decided 2026-10-30): Stardew's tree for
 farming. Level 5 is Rancher (animal goods sell for 20 percent more) or Tiller.
-Level 10 is Coopmaster or Shepherd under Rancher, Artisan (artisan goods 40
-percent more) or Agriculturist under Tiller. Agriculturist moves to level 10.
+Level 10 is Hen friend or Shepherd under Rancher, Artisan (artisan goods 40
+percent more) or Quick grower under Tiller. Quick grower moves to level 10.
 
 Foraging professions, decided 2026-10-31, built 2026-11-23
 (`src/core/professions.ts`, `src/core/tracker.ts`, `src/scenes/farm-tracker.ts`).
 After Stardew's foraging tree, with our names. Level 5 is Forester or Gatherer.
 Level 10 is Lumberjack or Tapper under Forester, Botanist or Tracker under
 Gatherer. Gatherer stays as built (20 percent chance of a second good).
-Botanist moved from level 5 to level 10, as Agriculturist did: an old save with
+Botanist moved from level 5 to level 10, as Quick grower did: an old save with
 a level 5 Botanist loads as Gatherer with Botanist as its level 10 pick
-(`save.ts`, as for Agriculturist). Botanist makes forage, and the bat cave
+(`save.ts`, as for Quick grower). Botanist makes forage, and the bat cave
 fruit, always the top grade (Hearthsilver, see Quality). Tracker draws small
 arrows at the screen edge toward forage out of sight on the current map, up to
 6, nearest first (`trackerArrows`). Placeholders, ours, none of them decided:
@@ -1038,10 +1045,10 @@ Source: `src/core/quests.ts`, `src/content/requests.json`.
   Farming 7; iron lamp-post 1 iron bar and 1 battery pack at Farming 9. Radius 6, farm only.
 - Bombs built 2026-11-12 (`src/content/bombs.json`): fuse 1.5 s, ore gates reuse the spawn
   `minLevel`s (iron 2, gold 5, Hearthsilver 8), a lit bomb goes off at once on leaving the map.
-- Forge goods built 2026-11-12: Miner's Treat gives 100 energy; Oil of Garlic calms monsters that
+- Forge goods built 2026-11-12: Digger's toffee gives 100 energy; Garlic ward oil calms monsters that
   live only in bands 1 and 2 (`OIL_TIER` 3) until the next morning.
 - Heater: 2,000g at the ranch shop (`HEATER_PRICE`, `items.ts`), covers the whole building on winter nights (SC-131 and SC-149 done).
-- Forge: Life Elixir 2,000g (health to full), Miner's Treat 1,000g (100 energy), Oil of
+- Forge: Healing flask 2,000g (health to full), Digger's toffee 1,000g (100 energy), Oil of
   Garlic 3,000g (monsters below a tier ignore you for the day).
 - Lightning rod: a strike yields a battery pack, 500g.
 - Lightning rod recipe (note 34, built 2026-11-12): 1 iron bar, 1 quartz crystal, 5 bat wing at

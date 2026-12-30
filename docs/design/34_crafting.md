@@ -1,5 +1,9 @@
 # 34 Crafting (draft)
 
+Renamed 2026-12-30 (note 155): Crystalarium is now Crystal grower, Basic retaining soil is
+now Damp mulch, Quality retaining soil is now Rich damp mulch. Older entries below may use
+the old names.
+
 Status: draft. Decided with the owner on 2026-10-31. Built 2026-11-07 (slice 1
 build 3, the smallest piece sprinklers need): recipes as data in
 `src/content/recipes.json`, `src/core/crafting.ts`, and a Craft screen (key R,
@@ -132,8 +136,8 @@ decoration and wait. Torches are what the mines need (`22_mines.md`, bundle
 | Basic fertilizer | 2 sap | Farming level 1 | 1 |
 | Quality fertilizer | 4 sap, 1 fish | Farming level 9 | 1 |
 | Speed fertilizer | 1 pine tar, 5 moss (ours: 1 sap, 5 moss) | Farming level 3 | 1 |
-| Basic retaining soil | 2 stone | Farming level 4 | 1 |
-| Quality retaining soil | 3 stone, 1 clay | Farming level 7 | 1 |
+| Damp mulch | 2 stone | Farming level 4 | 1 |
+| Rich damp mulch | 3 stone, 1 clay | Farming level 7 | 1 |
 | Tree fertilizer | 5 fiber, 5 stone | Foraging level 7 | 1 |
 | Seasonal wild seeds (stand-in for mixed seeds) | Forage items (`29_weeds.md`) | Foraging level 1 | 1 |
 | Fiber seeds | 1 wild seeds, 5 sap, 1 clay | A farm shop (ours) | Later |
@@ -161,7 +165,7 @@ costs, after the first from a bundle:
 | Dye vat | To be set with the dye list | Bundle 23 | 4 |
 | Fish smoker | 10 hardwood, 3 jellies | Riverside, or a shop (24) | 2 |
 | Recycling machine | 25 wood, 25 stone, 1 iron bar | Fishing level 4 | 2 |
-| Crystalarium | 99 stone, 5 gold bars, 2 iridium bars, 1 battery pack | Bundle 27 | 5 |
+| Crystal grower | 99 stone, 5 gold bars, 2 iridium bars, 1 battery pack | Bundle 27 | 5 |
 
 - Bundles give the first of each machine, so a recipe level below is the second
   route, not the only one. The player who levels farming first can craft the

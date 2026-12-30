@@ -1,5 +1,8 @@
 # 24 Processing and cooking (draft)
 
+Renamed 2026-12-30 (note 155): Crystalarium is now Crystal grower. Older entries below may
+use the old names.
+
 Status: draft. The machine rules, the kitchen and the recipe count were decided
 with the owner on 2026-10-31 (answers to the open questions in the 2026-10-30b
 handoff). Machine numbers, dish lists and prices are our draft and are
@@ -84,7 +87,7 @@ The four added machines:
 | Seed maker | A crop or forage item | Seeds of it | Short | Bundle 4, Winter Foraging |
 | Dye vat | A flower or crop | Dye | Placeholder | Bundle 23, Dyer's |
 | Fish smoker | A fish and coal | Smoked fish, worth double, quality kept | Placeholder | Riverside starts with it. Others craft it later. |
-| Crystalarium | A gem or mineral | Another of the same | Placeholder, long | Bundle 27, Harvest Feast |
+| Crystal grower | A gem or mineral | Another of the same | Placeholder, long | Bundle 27, Harvest Feast |
 
 - Stardew's seed maker is a farming level 9 recipe (25 wood, 1 gold bar, 10
   coal). Its fish smoker recipe is bought at the fish shop for 10,000g and

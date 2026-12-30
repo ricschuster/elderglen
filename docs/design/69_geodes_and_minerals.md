@@ -1,5 +1,8 @@
 # 69 Geodes and minerals (draft)
 
+Renamed 2026-12-30 (note 155): Frozen Geode is now Frosty Geode, Magma Geode is now Ember
+Geode, Omni Geode is now Rainbow Geode. Older entries below may use the old names.
+
 Status: draft, built in part 2026-11-08. Settles where the four geode kinds drop and what
 each cracks into, so the deeper mine floors can be built against it. Nothing
 here is built. Closes the design part of SC-73 in note 54. Mineral names are
@@ -36,9 +39,9 @@ Our mine is 120 floors, so Stardew's bands map one to one.
 | Kind | Where | Notes |
 | --- | --- | --- |
 | Geode | Floors 1 to 40 | Built (all four kinds are items, the node kind follows the floor band). |
-| Frozen Geode | Floors 41 to 80 | Iron band. |
-| Magma Geode | Floors 81 to 120 | Gold band. |
-| Omni Geode | Rocks from floor 21 on, rare in every band | Never the common find. |
+| Frosty Geode | Floors 41 to 80 | Iron band. |
+| Ember Geode | Floors 81 to 120 | Gold band. |
+| Rainbow Geode | Rocks from floor 21 on, rare in every band | Never the common find. |
 
 Treasure chests, farm quarry nodes and winter gifts wait for those systems.
 Rockhound (note 22) adds an extra geode of the band's kind.

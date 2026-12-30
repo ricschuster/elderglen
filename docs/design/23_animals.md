@@ -1,5 +1,8 @@
 # 23 Animals
 
+Renamed 2026-12-30 (note 155): Coopmaster is now Hen friend, Agriculturist is now Quick
+grower. Older entries below may use the old names.
+
 Status: **decided with the owner on 2026-10-30**, in two rounds of questions.
 The species, buildings and professions are settled. The numbers under "Placeholder
 numbers" are our draft and are listed under "Open". Every number is a
@@ -279,19 +282,19 @@ Decided with the owner: Stardew's tree. Checked against the Stardew Valley Wiki
 "Skills" page (saved by the owner on 2026-10-30).
 
 - **Level 5, farming:** Rancher (animal goods sell for 20 percent more) or Tiller
-  (crops sell for 10 percent more). Agriculturist moves to level 10.
-- **Level 10, under Rancher:** Coopmaster (befriend coop animals faster, coop
+  (crops sell for 10 percent more). Quick grower moves to level 10.
+- **Level 10, under Rancher:** Hen friend (befriend coop animals faster, coop
   goods are better quality, the incubator takes half the time) or Shepherd
   (befriend barn animals faster, barn goods are better quality, sheep regrow
   wool a day sooner).
 - **Level 10, under Tiller:** Artisan (artisan goods sell for 40 percent more) or
-  Agriculturist (crops grow 10 percent faster).
+  Quick grower (crops grow 10 percent faster).
 - **Built (2026-11-11, #618):** the whole farming tree in `professions.ts`.
   Rancher +20 percent on animal goods, Artisan +40 percent on artisan goods.
-  Coopmaster and Shepherd (placeholders, ours): petting and grazing friendship
+  Hen friend and Shepherd (placeholders, ours): petting and grazing friendship
   x1.5 for that building's animals, quality rolled as if friendship were 150
-  higher, Coopmaster incubator 3 nights, Shepherd sheep wool after 2 fed nights.
-  An old save with Agriculturist at level 5 loads as Tiller then Agriculturist.
+  higher, Hen friend incubator 3 nights, Shepherd sheep wool after 2 fed nights.
+  An old save with Quick grower at level 5 loads as Tiller then Quick grower.
 
 ## Cast
 
