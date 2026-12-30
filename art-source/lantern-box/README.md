@@ -19,7 +19,8 @@ that sits on the game position (for feet and bases: the first row below the pict
 
 ## Shadow play (`play/`)
 
-One ink (`void 0`) and the flame's light. Sizes follow the prototype: tile 14, hero 20 high.
+One ink (`void 0`) and the flame's light; the hero's far leg is one step lighter (`timber 1`)
+so the run reads. Sizes follow the prototype: tile 14, hero 20 high.
 
 | Files | Frame | Order, duration | Anchor |
 | --- | --- | --- | --- |

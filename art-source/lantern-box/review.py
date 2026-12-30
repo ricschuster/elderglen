@@ -4,15 +4,17 @@
 
 Writes `lantern-box-sheet.png`, `lantern-box-play.png` (a mocked screen for each of the four
 parts, on the prototype's backgrounds), `lantern-box-cabinet.gif` and
-`lantern-box-hero-run.gif`, and, when the game is served at BASE_URL, `lantern-box-inn.png`
+`lantern-box-hero-run.gif`, `lantern-box-before-after.png`, and, when the game is served at BASE_URL, `lantern-box-inn.png`
 (the cabinet stood in a screenshot of the inn). The default folder is `art-source/build/review/`.
 """
+import io
 import math
 import os
 import subprocess
 import sys
 import tempfile
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 from kit import HERE, ROOT, path, px
@@ -104,6 +106,42 @@ def sheet(out):
     for names in PLAY_ROWS:
         row("shadow play", [(n, pic(n)) for n in names], AMBER)
     s.crop((0, 0, 1500, y)).save(os.path.join(out, "lantern-box-sheet.png"))
+
+
+# ---------------------------------------------------------------- before and after
+BEFORE = "f209c918"  # the pictures as they were before the reviewer's fixes
+
+
+def old(name):
+    rel = os.path.relpath(path(name), ROOT)
+    data = subprocess.run(["git", "show", f"{BEFORE}:{rel}"], cwd=ROOT, check=True,
+                          capture_output=True).stdout
+    return Image.fromarray(px.to_rgba(np.array(Image.open(io.BytesIO(data)), np.uint8)), "RGBA")
+
+
+def before_after(out):
+    """Every changed piece: a row before over a row after, at 1x and 4x."""
+    groups = (CAB + ["icon-lantern-box"], RUN, PLAY_ROWS[1], PLAY_ROWS[3][1:5],
+              ["stone-0", "stone-1", "stone-2", "crumble-0", "crumble-1", "crumble-2",
+               "board-left", "board-mid", "board-right"],
+              ["far-milestone", "far-stones", "far-cairn"])
+    s = Image.new("RGBA", (1300, 3000), DARK)
+    d = ImageDraw.Draw(s)
+    y = 6
+    for names in groups:
+        for label, load in (("before", old), ("after", pic)):
+            d.text((8, y), label, fill=INK_TEXT)
+            x, h = 60, 0
+            for name in names:
+                im = load(name)
+                colour = WOOD if name.startswith(("lantern-box", "icon-")) else AMBER
+                s.alpha_composite(on(im, colour), (x, y))
+                s.alpha_composite(big(on(im, colour), 4), (x, y + im.height + 4))
+                x += im.width * 4 + 10
+                h = max(h, im.height * 5 + 4)
+            y += h + 8
+        y += 18
+    s.crop((0, 0, 1300, y)).save(os.path.join(out, "lantern-box-before-after.png"))
 
 
 # ---------------------------------------------------------------- the inn
@@ -310,6 +348,7 @@ def main():
     sheet(out)
     play(out)
     gifs(out)
+    before_after(out)
     if os.environ.get("BASE_URL"):
         inn(out)
 

@@ -13,7 +13,8 @@ import px  # noqa: E402
 
 KEY = {
     "O": ("timber", 0),  # the furniture outline
-    "#": ("void", 0),    # the one shadow colour of the play
+    "#": ("void", 0),    # the shadow colour of the play
+    "f": ("timber", 1),  # the far leg, a thinner shadow
     # cabinet wood, darkest first
     "q": ("siding", 1), "w": ("siding", 2), "e": ("siding", 3), "r": ("siding", 4),
     "t": ("siding", 5), "T": ("siding", 6),
