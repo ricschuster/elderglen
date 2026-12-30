@@ -1,5 +1,7 @@
 import { audio } from "../audio/engine";
 import Phaser from "phaser";
+import { menuZoom, MENU_H, MENU_W } from "../core/view";
+import { UI_SIZE_KEY } from "./panel";
 import { mapFiles, maps } from "../content/maps";
 import {
   BUILDINGS,
@@ -41,11 +43,11 @@ export interface PlacementData {
   cabinId?: number;
   /** Order a new building on the spot, or move the one that stands. */
   mode: "order" | "move";
+  /** Where the ghost was, when the window changed size and the screen is drawn again. */
+  at?: { x: number; y: number };
 }
 
-/** The map is drawn at this scale so it fills the 540 high menu box. */
-const SCALE = 1.125;
-const PANEL_X = 730;
+const PANEL_W = 230;
 const ROOF: Record<Thing, number> = {
   pond: 0x3f7fbf,
   cabin: 0x5a3a1c,
@@ -92,6 +94,9 @@ export class PlacementScene extends Phaser.Scene {
   private info!: Phaser.GameObjects.Text;
   private confirmBox!: UiButton;
   private free = false;
+  private data0!: PlacementData;
+  /** The farm's scale and top left, and the side panel's left edge, in menu units. */
+  private layout = { scale: 1, x: 0, y: 0, panel: 730 };
 
   constructor() {
     super("placement");
@@ -103,6 +108,30 @@ export class PlacementScene extends Phaser.Scene {
     this.mode = data.mode;
     this.cabinId = data.cabinId ?? 0;
     this.mapId = farmTypeById(this.state.farmType).map;
+    this.data0 = data;
+  }
+
+  /**
+   * The whole farm fits the window left of the panel, whatever its size: a tile is a whole number of
+   * screen pixels, and the map is centred in the room there is.
+   */
+  private fitFarm(width: number, height: number, tileSize: number) {
+    const { width: w, height: h } = this.scale.gameSize;
+    const ui = (this.registry.get(UI_SIZE_KEY) as number | undefined) ?? 100;
+    const zoom = menuZoom(ui, w, h);
+    const left = MENU_W / 2 - w / zoom / 2;
+    const top = MENU_H / 2 - h / zoom / 2;
+    const panelX = left + w / zoom - PANEL_W;
+    const room = { w: panelX - left, h: h / zoom };
+    const fit = Math.min(room.w / width, room.h / height);
+    const px = Math.max(1, Math.floor(fit * zoom * tileSize));
+    const scale = px / zoom / tileSize;
+    return {
+      scale,
+      x: left + (room.w - (width / tileSize) * (px / zoom)) / 2,
+      y: top + (room.h - (height / tileSize) * (px / zoom)) / 2,
+      panel: panelX,
+    };
   }
 
   create(): void {
@@ -118,17 +147,20 @@ export class PlacementScene extends Phaser.Scene {
       });
     const tilemap = this.make.tilemap({ key: this.mapId });
     const tileset = tilemap.addTilesetImage(TILESET_NAME, TILES_KEY)!;
+    const ts = map.tileSize;
+    this.layout = this.fitFarm(map.width * ts, map.height * ts, ts);
+    const { scale, x: ox, y: oy, panel: panelX } = this.layout;
     for (const layer of layersAtTier(json, 0)) {
       if (layer.type !== "tilelayer" || layer.visible === false) continue;
-      tilemap.createLayer(layer.name, tileset)?.setScale(SCALE);
+      tilemap.createLayer(layer.name, tileset, ox, oy)?.setScale(scale);
     }
-    this.gfx = this.add.graphics().setScale(SCALE);
+    this.gfx = this.add.graphics().setPosition(ox, oy).setScale(scale);
 
     const info = wordsOf(this.building);
     // The side panel: oak and vellum over the right of the screen, content inside its border.
-    panel(this, PANEL_X, 0, 960 - PANEL_X, 540).setInteractive();
-    const x = PANEL_X + 40;
-    const wrap = { wordWrap: { width: 960 - PANEL_X - 80 } };
+    panel(this, panelX, 0, PANEL_W, MENU_H).setInteractive();
+    const x = panelX + 40;
+    const wrap = { wordWrap: { width: PANEL_W - 80 } };
     this.add.text(x, 50, this.mode === "order" ? "Place" : "Move", TEXT.title);
     this.add.text(x, 86, info.name, { ...TEXT.body, color: INK.gold, ...wrap });
     this.add.text(
@@ -156,8 +188,9 @@ export class PlacementScene extends Phaser.Scene {
           ? cabin && cabinRect(cabin)
           : placedFootprint(this.state, this.building, this.mapId);
     const fp = footprint(this.building, 0, 0);
-    const start =
-      this.mode === "move" && at
+    const start = this.data0.at
+      ? this.data0.at
+      : this.mode === "move" && at
         ? at
         : {
             x: Math.floor((map.width - fp.w) / 2),
@@ -180,14 +213,23 @@ export class PlacementScene extends Phaser.Scene {
     kb?.on("keydown-ENTER", () => this.confirm());
     kb?.on("keydown-ESC", () => this.finish(""));
     this.redraw();
+    const again = () =>
+      this.scene.restart({
+        ...this.data0,
+        at: { x: this.gx, y: this.gy },
+      });
+    this.scale.on(Phaser.Scale.Events.RESIZE, again);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
+      this.scale.off(Phaser.Scale.Events.RESIZE, again),
+    );
   }
 
   /** Put the ghost's centre under a pointer on the map. A mouse click on a free ghost confirms. */
   private point(p: Phaser.Input.Pointer, down: boolean): void {
-    if (p.worldX >= PANEL_X) return;
-    const ts = maps.get(this.mapId).tileSize * SCALE;
-    const tx = Math.floor(p.worldX / ts);
-    const ty = Math.floor(p.worldY / ts);
+    if (p.worldX >= this.layout.panel) return;
+    const ts = maps.get(this.mapId).tileSize * this.layout.scale;
+    const tx = Math.floor((p.worldX - this.layout.x) / ts);
+    const ty = Math.floor((p.worldY - this.layout.y) / ts);
     const fp = footprint(this.building, 0, 0);
     if (
       down &&
