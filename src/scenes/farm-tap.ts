@@ -81,7 +81,8 @@ export function tapObject(farm: FarmScene, x: number, y: number): boolean {
   if (
     farm.map.isBlocked(x, y) &&
     !farm.map.serviceAt(x, y) &&
-    !loreAt(farm.mapId, x, y)
+    !loreAt(farm.mapId, x, y) &&
+    !mirrorAt(farm, { x, y })
   )
     return false;
   return true;
