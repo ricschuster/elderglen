@@ -90,6 +90,11 @@ export class RemotePlayerLayer {
       }
   }
 
+  /** Each figure drawn: its picture, and where its feet are (note 159's footprints). */
+  eachFigure(see: (key: object, x: number, y: number) => void): void {
+    for (const f of this.figures.values()) see(f.body, f.body.x, f.body.y);
+  }
+
   destroy(): void {
     for (const f of this.figures.values()) {
       f.body.destroy();

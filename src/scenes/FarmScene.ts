@@ -212,6 +212,7 @@ import { WoodLight } from "./woodlight";
 import { nightTintOn } from "../core/woodlight";
 import { MillWheel } from "./mill-wheel";
 import { SoilWear } from "./soilwear";
+import { syncFootprints, type FootprintLayer } from "./footprint-layer";
 import { soilLayerOf } from "./soil-layer";
 import { tileKey } from "../core/tilekey";
 import { PAINTED_FLOWER } from "../core/goods";
@@ -856,7 +857,7 @@ export class FarmScene extends Phaser.Scene {
   net: NetSession | undefined;
   /** Until this time (ms) no marriage card opens. */
   private cardQuiet = 0;
-  private remote: RemotePlayerLayer | undefined;
+  remote: RemotePlayerLayer | undefined;
   private target!: Phaser.GameObjects.Rectangle;
   /** The held furniture piece's whole footprint, green where it fits and red where not (note 130 F2). */
   private preview!: Phaser.GameObjects.Rectangle;
@@ -901,7 +902,7 @@ export class FarmScene extends Phaser.Scene {
   petNaming?: { finish: () => void };
   petStart?: { x: number; y: number };
   /** The horse under the rider while mounted (a placeholder block). */
-  private steed!: Phaser.GameObjects.Image;
+  steed!: Phaser.GameObjects.Image;
   /** What the barn's or coop's troughs and silo showed at the last draw (note 142 N2f). */
   farmInsideSig?: string;
   /** The animals in sight as moving actors (note 140 A4b). Never saved. */
@@ -1965,6 +1966,7 @@ export class FarmScene extends Phaser.Scene {
     this.drawHat();
     this.toolSwing.update(delta * DEV_SPEED, this.heldMs > 0, moved, lift);
     this.syncNet();
+    this.footprints = syncFootprints(this, this.footprints, dt * 1000);
     // Until intents exist a guest can only walk and look (note 53).
     if (!isGuest()) {
       this.repeatUse(delta * DEV_SPEED);
@@ -2117,6 +2119,7 @@ export class FarmScene extends Phaser.Scene {
   private stride = 0;
 
   private soilWear?: SoilWear;
+  private footprints?: FootprintLayer;
 
   /** The soil wear effects (note 119 step 12.16), only while the glimpse soil layer is up. */
   private wearOf(): SoilWear | undefined {
