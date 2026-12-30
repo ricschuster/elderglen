@@ -16,7 +16,12 @@ import {
   woodYield,
 } from "./professions";
 import { BERRY_XP, berryBushAt, berryCount } from "./berrybushes";
-import { cropQuality, forageQuality, withQuality } from "./quality";
+import {
+  cropQuality,
+  forageQuality,
+  nextQuality,
+  withQuality,
+} from "./quality";
 import { daysToRipe, endingSeason, growingNights } from "./seedfacts";
 import { FORAGE_XP, harvestXp, type Skill } from "./skills";
 import type { GameState } from "./save";
@@ -68,6 +73,13 @@ import {
   isMahogany,
   seedOfKind,
 } from "./mahogany";
+import {
+  mealBonus,
+  startMeal,
+  syncMealHealth,
+  toolEnergy,
+  wouldStart,
+} from "./meals";
 
 /** Energy per tool swing (hoe, watering can), as in Stardew. Seeds, picking and harvesting are free. */
 export const TOOL_ENERGY = 2;
@@ -97,7 +109,17 @@ export function swing(g: GameState, tool: Upgradable): void {
     g.toolTiers[tool],
     g.skills.level("farming"),
   );
-  g.day.act(cost, 0);
+  g.day.act(toolEnergy(g.meals, cost, g.day.clock), 0);
+}
+
+/** Energy of one axe swing. */
+function axeCost(g: GameState): number {
+  const cost = swingCost(
+    TOOL_ENERGY,
+    g.toolTiers.axe,
+    g.skills.level("foraging"),
+  );
+  return toolEnergy(g.meals, cost, g.day.clock);
 }
 
 function award(g: GameState, skill: Skill, xp: number, item?: string): Outcome {
@@ -255,14 +277,15 @@ export function harvest(
   if (g.day.over) return fail("exhausted");
   const cropId = soil.plotAt(x, y)?.crop?.id;
   if (!cropId || !soil.isRipe(x, y)) return fail("nothing ripe");
-  const item = withQuality(
-    cropId,
-    cropQuality(
-      g.skills.level("farming"),
-      random(),
-      qualityLevelOf(soil.plotAt(x, y)?.fertilizer),
-    ),
+  let quality = cropQuality(
+    g.skills.level("farming"),
+    random(),
+    qualityLevelOf(soil.plotAt(x, y)?.fertilizer),
   );
+  // A food effect lifts some harvests a grade. No roll without it.
+  const better = mealBonus(g.meals, "crops", g.day.clock);
+  if (better > 0 && random() < better) quality = nextQuality(quality);
+  const item = withQuality(cropId, quality);
   const count = cropById(cropId)?.yield ?? 1;
   if (g.inventory.room(item) < count) return fail("backpack full");
   soil.harvest(x, y);
@@ -289,9 +312,12 @@ export function forage(
   g.forage.collect(x, y);
   g.inventory.add(item);
   noteGathered(g, item);
-  // Gatherers sometimes find a second one, if it fits.
-  if (random() < doubleForageChance(g.skills) && g.inventory.add(item))
-    noteGathered(g, item);
+  // Gatherers, and some food, sometimes find a second one, if it fits.
+  const second =
+    1 -
+    (1 - doubleForageChance(g.skills)) *
+      (1 - mealBonus(g.meals, "forage", g.day.clock));
+  if (random() < second && g.inventory.add(item)) noteGathered(g, item);
   // A wild flower seed packet now and then (note 91), if it fits.
   const season = dateOf(g.day.clock.day).season;
   const flowers = FLOWER_CROPS.filter((c) => c.seasons.includes(season));
@@ -340,9 +366,18 @@ export function eat(g: GameState, itemId: string): Outcome {
   const gain = itemById(itemId)?.energy;
   if (gain === undefined) return fail("not food");
   if (g.inventory.count(itemId) < 1) return fail("nothing to eat");
-  if (g.day.energy.current >= g.day.energy.max && g.combat.health.full)
+  syncMealHealth(g, g.day.clock);
+  // A full player may still eat for the effect.
+  if (
+    g.day.energy.current >= g.day.energy.max &&
+    g.combat.health.full &&
+    !wouldStart(g.meals, itemId, g.day.clock)
+  )
     return fail("not hungry");
   g.inventory.remove(itemId);
+  startMeal(g.meals, itemId, g.day.clock);
+  // Before the food heals, so it can fill the higher ceiling.
+  syncMealHealth(g, g.day.clock);
   g.day.energy.restore(gain);
   // Food heals too, a share of its energy value (note 22).
   g.combat.health.heal(Math.round(gain * HEALTH_PER_ENERGY));
@@ -532,10 +567,7 @@ export function chop(
   if (t.cosmetic) return fail("cosmetic tree");
   if (t.large && g.toolTiers.axe < LARGE_STUMP_TIER)
     return fail("needs a better axe");
-  g.day.act(
-    swingCost(TOOL_ENERGY, g.toolTiers.axe, g.skills.level("foraging")),
-    0,
-  );
+  g.day.act(axeCost(g), 0);
   if (t.hits + 1 < plan.swings) {
     t.hits += 1;
     return { ok: true };
@@ -599,10 +631,7 @@ function chopFruitTree(
       g.inventory.room(saplingId(t.id)) < 1)
   )
     return fail("backpack full");
-  g.day.act(
-    swingCost(TOOL_ENERGY, g.toolTiers.axe, g.skills.level("foraging")),
-    0,
-  );
+  g.day.act(axeCost(g), 0);
   if (!falls) {
     t.hits += 1;
     return { ok: true };
@@ -693,10 +722,7 @@ function chopTeaBush(
     return fail("needs a better axe");
   const falls = !mature || b.hits + 1 >= TEA_CHOP_HITS;
   if (falls && g.inventory.room(TEA_SAPLING) < 1) return fail("backpack full");
-  g.day.act(
-    swingCost(TOOL_ENERGY, g.toolTiers.axe, g.skills.level("foraging")),
-    0,
-  );
+  g.day.act(axeCost(g), 0);
   if (!falls) {
     b.hits += 1;
     return { ok: true };
@@ -866,11 +892,7 @@ export function clearWeed(
   if (!g.weeds.at(x, y)) return fail("no weed");
   // The scythe cuts a weed free (note 103).
   if (tool === "scythe") g.weeds.remove(x, y);
-  else if (tool === "axe")
-    g.day.act(
-      swingCost(TOOL_ENERGY, g.toolTiers.axe, g.skills.level("foraging")),
-      0,
-    );
+  else if (tool === "axe") g.day.act(axeCost(g), 0);
   else swing(g, tool);
   g.weeds.remove(x, y);
   // Cut weeds give no hay: it comes from grass and the scythe (notes 23 and 103).
@@ -900,11 +922,7 @@ export function clearTwig(
 ): Outcome {
   if (g.day.over) return fail("exhausted");
   if (!g.twigs.at(x, y)) return fail("no twig");
-  if (tool === "axe")
-    g.day.act(
-      swingCost(TOOL_ENERGY, g.toolTiers.axe, g.skills.level("foraging")),
-      0,
-    );
+  if (tool === "axe") g.day.act(axeCost(g), 0);
   else swing(g, tool);
   g.twigs.remove(x, y);
   giveGoods(g, map, x, y, "wood", TWIG_WOOD);

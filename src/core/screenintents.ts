@@ -54,6 +54,7 @@ import {
   restScreenNeed,
   restTargetsScreen,
 } from "./restintents";
+import { eat } from "./actions";
 
 const isIndex = (v: unknown): v is number =>
   typeof v === "number" && Number.isInteger(v) && v >= 0 && v < 4096;
@@ -182,6 +183,14 @@ export function applyScreenIntent(
       if (intent.bench !== undefined && !b) return "bad craft";
       const chests = b ? g.chests.near(b.map, b.x, b.y) : [];
       return asPlayer(g, by, () => craft(g, id, chests));
+    }
+    case "eat": {
+      const item = intent.item;
+      if (typeof item !== "string") return "bad eat";
+      return asPlayer(g, by, () => {
+        const r = eat(g, item);
+        return r.ok ? undefined : r.reason;
+      });
     }
     case "glass-read":
       return asPlayer(g, by, () => readGlassRecipe(g));

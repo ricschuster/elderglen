@@ -775,10 +775,17 @@ Source: `24_processing_and_cooking.md`. Code: `processing.ts`, `artisan.ts`.
 
 ## Cooking (2026-11-08, ours, placeholders)
 
-Source: `24_processing_and_cooking.md`. Code: `cooking.ts`, `src/content/dishes.json`.
+Source: `24_processing_and_cooking.md`. Code: `cooking.ts`, `meals.ts`, `src/content/dishes.json`, `src/content/meal-effects.json`.
 
-- One cook turns the ingredients in the pack into one dish, with no time. Quality is ignored. Energy only, no health.
-- Fried egg (egg) 75 energy, 35g, known at the start. Baked potato 90, 70g, farming 1. Garden salad (leek, dandelion) 110, 110g, foraging 1. Hearty omelette (2 egg, milk) 125, 100g, farming 2. Mushroom stew (2 field mushroom, potato) 150, 190g, foraging 2. Cheese melt (cheese, potato) 160, 240g, farming 3. Mayonnaise slaw (mayonnaise, kale) 140, 260g, farming 4. Pumpkin soup (pumpkin, milk) 200, 400g, farming 5.
+- One cook turns the ingredients in the pack into one dish, with no time. Quality is ignored.
+- Prices (2026-12-30): a dish sells for at least its ingredients' worth plus a quarter, rounded to 10. A dish already above keeps its price. A test holds this.
+- Fried egg (egg) 75 energy, 60g, known at the start. Baked potato 90, 100g, farming 1. Garden salad (leek, dandelion) 110, 130g, foraging 1. Hearty omelette (2 egg, milk) 125, 280g, farming 2. Mushroom stew (2 field mushroom, potato) 150, 200g, foraging 2. Cheese melt (cheese, potato) 160, 480g, farming 3. Mayonnaise slaw (mayonnaise, kale) 140, 330g, farming 4. Pumpkin soup (pumpkin, milk) 200, 560g, farming 5.
+- Supper recipes changed 2026-12-30, one of each: Bramwell's potato and wheat, Korvi's field mushroom and milk, Marl's potato and wild garlic, Hester's cheese and wheat, Tilda's field mushroom and kale, Toby's apple and wheat.
+- Effects last 6 game hours (360 minutes) of the day they start.
+- Food: tools 25% less energy; walk 15% faster; 1 crop harvest in 5 a grade better; 1 forage in 5 gives a second; fish bar 25% wider (ours, "easier to land"); 1 ore node in 5 gives one more; hit 15% harder; Defense +3; 30 more health; luck one day-luck step up.
+- Drinks: walk 10% faster; tools 15% less energy; luck one day-luck step up.
+- Food and drink stack: walk factors multiply, energy savings multiply, luck steps add (also past very good). The forage chance joins with Gatherer's into one second find, never a third.
+- Tools are the hoe, can, axe, pickaxe and rod.
 
 ## Desktop mouse (2026-11-02)
 
@@ -1200,4 +1207,5 @@ Built numbers (`src/core/clock.ts`), all placeholders:
 `src/core/dayluck.ts` (note 146 G25). Steps very poor (-2) to very good (+2). Days in each season of 28
 are 3, 6, 10, 6 and 3, so the average is unchanged. Change per step: rare fish weight 10%, ladder
 chance 8%, each creature drop chance 8%. A chance that a very good day would push past 1 is left
-alone. The market lantern's rare fish lift multiplies on top.
+alone. The market lantern's rare fish lift multiplies on top. A food or drink luck effect adds one
+step for that player only, even on a very good day ("Cooking").

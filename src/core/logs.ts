@@ -4,6 +4,7 @@ import { noteGathered } from "./quests";
 import type { LogSpot } from "./map";
 import type { GameState } from "./save";
 import { hasFlag, setFlag } from "./worldflags";
+import { toolEnergy } from "./meals";
 
 /**
  * The massive log (note 71, Map contract additions; axe rules in note 44). It
@@ -36,7 +37,11 @@ export function chopLog(g: GameState, log: LogSpot): LogResult {
   if (g.toolTiers.axe < LOG_TIER)
     return { ok: false, reason: "needs a better axe" };
   g.day.act(
-    swingCost(LOG_ENERGY, g.toolTiers.axe, g.skills.level("foraging")),
+    toolEnergy(
+      g.meals,
+      swingCost(LOG_ENERGY, g.toolTiers.axe, g.skills.level("foraging")),
+      g.day.clock,
+    ),
     0,
   );
   g.ground.drop(log.x, log.y, HARDWOOD, LOG_HARDWOOD, log);

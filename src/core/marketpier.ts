@@ -4,6 +4,7 @@ import { luckFactor } from "./dayluck";
 import { FESTIVALS, festivalToday } from "./festivals";
 import { RARITY_WEIGHT, type Bite, type FishDef } from "./fishing";
 import type { GameState } from "./save";
+import { mealBonus } from "./meals";
 
 /**
  * The Winter Night Market pier (note 14, attractions 5 and 6, and note 21): a
@@ -129,7 +130,12 @@ export const hasLuck = (g: GameState): boolean =>
  * the lantern's while one is afloat.
  */
 export const luckRare = (g: GameState): number =>
-  (hasLuck(g) ? data.luckRare : 1) * luckFactor("rareFish", g.day.clock.day);
+  (hasLuck(g) ? data.luckRare : 1) *
+  luckFactor(
+    "rareFish",
+    g.day.clock.day,
+    mealBonus(g.meals, "luck", g.day.clock),
+  );
 
 /** Why a lantern cannot be floated now, or undefined if it can. */
 export function floatProblem(g: GameState): string | undefined {

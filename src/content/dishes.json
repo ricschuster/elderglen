@@ -9,7 +9,7 @@
       }
     ],
     "energy": 75,
-    "sellPrice": 35,
+    "sellPrice": 60,
     "sources": [
       {
         "kind": "start"
@@ -26,7 +26,7 @@
       }
     ],
     "energy": 90,
-    "sellPrice": 70,
+    "sellPrice": 100,
     "sources": [
       { "kind": "glass", "dish": "baked-potato" },
       {
@@ -50,7 +50,7 @@
       }
     ],
     "energy": 110,
-    "sellPrice": 110,
+    "sellPrice": 130,
     "sources": [
       { "kind": "glass", "dish": "garden-salad" },
       {
@@ -74,7 +74,8 @@
       }
     ],
     "energy": 125,
-    "sellPrice": 100,
+    "sellPrice": 280,
+    "effect": "tools",
     "sources": [
       { "kind": "glass", "dish": "hearty-omelette" },
       {
@@ -98,7 +99,8 @@
       }
     ],
     "energy": 150,
-    "sellPrice": 190,
+    "sellPrice": 200,
+    "effect": "forage",
     "sources": [
       { "kind": "glass", "dish": "mushroom-stew" },
       {
@@ -122,7 +124,8 @@
       }
     ],
     "energy": 160,
-    "sellPrice": 240,
+    "sellPrice": 480,
+    "effect": "defense",
     "sources": [
       { "kind": "glass", "dish": "cheese-melt" },
       {
@@ -146,7 +149,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 260,
+    "sellPrice": 330,
+    "effect": "crops",
     "sources": [
       { "kind": "glass", "dish": "mayo-slaw" },
       {
@@ -170,7 +174,8 @@
       }
     ],
     "energy": 200,
-    "sellPrice": 400,
+    "sellPrice": 560,
+    "effect": "crops",
     "sources": [
       { "kind": "glass", "dish": "pumpkin-soup" },
       {
@@ -195,6 +200,7 @@
     ],
     "energy": 150,
     "sellPrice": 220,
+    "effect": "fish",
     "sources": [
       {
         "kind": "bundle",
@@ -220,7 +226,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 160,
+    "sellPrice": 550,
+    "effect": "walk",
     "sources": [
       {
         "kind": "letter",
@@ -246,7 +253,8 @@
       }
     ],
     "energy": 170,
-    "sellPrice": 240,
+    "sellPrice": 550,
+    "effect": "ore",
     "sources": [
       {
         "kind": "letter",
@@ -268,7 +276,8 @@
       }
     ],
     "energy": 120,
-    "sellPrice": 130,
+    "sellPrice": 280,
+    "effect": "tools",
     "sources": [
       {
         "kind": "letter",
@@ -294,7 +303,8 @@
       }
     ],
     "energy": 180,
-    "sellPrice": 260,
+    "sellPrice": 330,
+    "effect": "hit",
     "sources": [
       {
         "kind": "letter",
@@ -332,7 +342,8 @@
       }
     ],
     "energy": 50,
-    "sellPrice": 80,
+    "sellPrice": 100,
+    "effect": "drink-walk",
     "sources": [
       { "kind": "glass", "dish": "herb-tea" },
       {
@@ -360,7 +371,8 @@
       }
     ],
     "energy": 120,
-    "sellPrice": 160,
+    "sellPrice": 220,
+    "effect": "luck",
     "sources": [
       { "kind": "glass", "dish": "honey-cake" },
       {
@@ -384,7 +396,8 @@
       }
     ],
     "energy": 130,
-    "sellPrice": 170,
+    "sellPrice": 380,
+    "effect": "luck",
     "sources": [
       {
         "kind": "event",
@@ -406,7 +419,8 @@
       }
     ],
     "energy": 150,
-    "sellPrice": 180,
+    "sellPrice": 240,
+    "effect": "tools",
     "sources": [
       {
         "kind": "event",
@@ -428,7 +442,8 @@
       }
     ],
     "energy": 180,
-    "sellPrice": 200,
+    "sellPrice": 260,
+    "effect": "health",
     "sources": [
       {
         "kind": "event",
@@ -450,7 +465,8 @@
       }
     ],
     "energy": 160,
-    "sellPrice": 150,
+    "sellPrice": 190,
+    "effect": "walk",
     "sources": [
       {
         "kind": "event",
@@ -472,7 +488,8 @@
       }
     ],
     "energy": 170,
-    "sellPrice": 170,
+    "sellPrice": 260,
+    "effect": "forage",
     "sources": [
       {
         "kind": "event",
@@ -494,7 +511,8 @@
       }
     ],
     "energy": 120,
-    "sellPrice": 140,
+    "sellPrice": 410,
+    "effect": "drink-tools",
     "sources": [
       {
         "kind": "event",
@@ -517,6 +535,7 @@
     ],
     "energy": 200,
     "sellPrice": 230,
+    "effect": "drink-luck",
     "sources": [
       {
         "kind": "event",
@@ -538,7 +557,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 260,
+    "effect": "crops",
     "sources": [
       {
         "kind": "event",
@@ -560,7 +580,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 180,
+    "effect": "hit",
     "sources": [
       {
         "kind": "event",
@@ -582,7 +603,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 360,
+    "effect": "luck",
     "sources": [
       {
         "kind": "event",
@@ -594,17 +616,12 @@
     "id": "bramwell-supper",
     "name": "Bramwell's Hash",
     "ingredients": [
-      {
-        "item": "iron-bar",
-        "count": 1
-      },
-      {
-        "item": "wheat",
-        "count": 1
-      }
+      { "item": "potato", "count": 1 },
+      { "item": "wheat", "count": 1 }
     ],
     "energy": 140,
     "sellPrice": 150,
+    "effect": "ore",
     "sources": [
       {
         "kind": "event",
@@ -626,7 +643,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 200,
+    "effect": "hit",
     "sources": [
       {
         "kind": "event",
@@ -648,7 +666,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 190,
+    "effect": "tools",
     "sources": [
       {
         "kind": "event",
@@ -670,7 +689,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 300,
+    "effect": "luck",
     "sources": [
       {
         "kind": "event",
@@ -692,7 +712,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 260,
+    "effect": "walk",
     "sources": [
       {
         "kind": "event",
@@ -715,6 +736,7 @@
     ],
     "energy": 140,
     "sellPrice": 150,
+    "effect": "tools",
     "sources": [
       {
         "kind": "event",
@@ -726,17 +748,12 @@
     "id": "hester-supper",
     "name": "Hester's Plate",
     "ingredients": [
-      {
-        "item": "wool",
-        "count": 1
-      },
-      {
-        "item": "wheat",
-        "count": 1
-      }
+      { "item": "cheese", "count": 1 },
+      { "item": "wheat", "count": 1 }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 410,
+    "effect": "crops",
     "sources": [
       {
         "kind": "event",
@@ -748,17 +765,12 @@
     "id": "korvi-supper",
     "name": "Korvi's Pot",
     "ingredients": [
-      {
-        "item": "copper-bar",
-        "count": 1
-      },
-      {
-        "item": "milk",
-        "count": 1
-      }
+      { "item": "field-mushroom", "count": 1 },
+      { "item": "milk", "count": 1 }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 210,
+    "effect": "ore",
     "sources": [
       {
         "kind": "event",
@@ -780,7 +792,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 250,
+    "effect": "walk",
     "sources": [
       {
         "kind": "event",
@@ -802,7 +815,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 410,
+    "effect": "defense",
     "sources": [
       {
         "kind": "event",
@@ -814,17 +828,12 @@
     "id": "marl-supper",
     "name": "Marl's Hash",
     "ingredients": [
-      {
-        "item": "quartz-crystal",
-        "count": 1
-      },
-      {
-        "item": "honey",
-        "count": 1
-      }
+      { "item": "potato", "count": 1 },
+      { "item": "wild-garlic", "count": 1 }
     ],
     "energy": 140,
     "sellPrice": 150,
+    "effect": "ore",
     "sources": [
       {
         "kind": "event",
@@ -846,7 +855,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 260,
+    "effect": "walk",
     "sources": [
       {
         "kind": "event",
@@ -868,7 +878,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 260,
+    "effect": "forage",
     "sources": [
       {
         "kind": "event",
@@ -890,7 +901,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 220,
+    "effect": "tools",
     "sources": [
       {
         "kind": "event",
@@ -913,6 +925,7 @@
     ],
     "energy": 140,
     "sellPrice": 150,
+    "effect": "forage",
     "sources": [
       {
         "kind": "event",
@@ -935,6 +948,7 @@
     ],
     "energy": 140,
     "sellPrice": 150,
+    "effect": "fish",
     "sources": [
       {
         "kind": "event",
@@ -956,7 +970,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 180,
+    "effect": "fish",
     "sources": [
       {
         "kind": "event",
@@ -968,17 +983,12 @@
     "id": "tilda-supper",
     "name": "Tilda's Bowl",
     "ingredients": [
-      {
-        "item": "wood",
-        "count": 1
-      },
-      {
-        "item": "kale",
-        "count": 1
-      }
+      { "item": "field-mushroom", "count": 1 },
+      { "item": "kale", "count": 1 }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 190,
+    "effect": "tools",
     "sources": [
       {
         "kind": "event",
@@ -990,17 +1000,12 @@
     "id": "toby-supper",
     "name": "Toby's Pie",
     "ingredients": [
-      {
-        "item": "cockleshell",
-        "count": 1
-      },
-      {
-        "item": "corn",
-        "count": 1
-      }
+      { "item": "apple", "count": 1 },
+      { "item": "wheat", "count": 1 }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 160,
+    "effect": "walk",
     "sources": [
       {
         "kind": "event",
@@ -1023,6 +1028,7 @@
     ],
     "energy": 140,
     "sellPrice": 150,
+    "effect": "crops",
     "sources": [
       {
         "kind": "event",
@@ -1044,7 +1050,8 @@
       }
     ],
     "energy": 140,
-    "sellPrice": 150,
+    "sellPrice": 240,
+    "effect": "forage",
     "sources": [
       {
         "kind": "event",
@@ -1063,7 +1070,8 @@
       { "item": "pressed-flower", "count": 1 }
     ],
     "energy": 200,
-    "sellPrice": 300,
+    "sellPrice": 1440,
+    "effect": "luck",
     "sources": [{ "kind": "flag", "flag": "stew-recipe" }]
   }
 ]

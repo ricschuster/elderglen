@@ -14,6 +14,8 @@ export interface Dish {
   /** Energy restored when eaten. We have no health (note 24). */
   energy: number;
   sellPrice: number;
+  /** The effect it gives, an id in `meal-effects.json` (`meals.ts`). Absent: energy only. */
+  effect?: string;
   /** Any one source is enough to know the recipe. */
   sources: RecipeSource[];
 }

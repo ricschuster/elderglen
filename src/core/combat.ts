@@ -554,9 +554,12 @@ export class Combat {
   /** Seconds left of the speed and damage buffs a kill starts (savage and warrior rings). In memory only. */
   buffs = { speed: 0, damage: 0, speedFactor: 1, damageFactor: 1 };
 
+  /** Health a food effect adds to the ceiling (`meals.ts`). Set by `syncMealHealth`, never saved. */
+  healthBonus = 0;
+
   /** Take the health ceiling and grace from the skills and rings. Never heals. */
   sync(skills: Skills, graceBonus = 0): void {
-    this.health.max = healthFor(skills);
+    this.health.max = healthFor(skills) + this.healthBonus;
     this.health.current = Math.min(this.health.current, this.health.max);
     this.health.graceLength = graceFor(skills) + graceBonus;
   }
@@ -614,7 +617,8 @@ export class Combat {
       typeof saved === "object" && saved !== null
         ? (saved as Partial<CombatSave>)
         : undefined;
-    this.health.max = skills ? healthFor(skills) : maxHealth();
+    this.health.max =
+      (skills ? healthFor(skills) : maxHealth()) + this.healthBonus;
     this.health.graceLength = skills ? graceFor(skills) : GRACE_SECONDS;
     this.health.grace = 0;
     this.health.current =

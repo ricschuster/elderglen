@@ -59,7 +59,7 @@ describe("cooking", () => {
 
   it("dishes sell and restore energy when eaten", () => {
     const g = kitchen();
-    expect(itemById("fried-egg")?.sellPrice).toBe(35);
+    expect(itemById("fried-egg")?.sellPrice).toBe(60);
     g.day.energy.current = 100;
     g.inventory.add("fried-egg");
     expect(eat(g, "fried-egg").ok).toBe(true);

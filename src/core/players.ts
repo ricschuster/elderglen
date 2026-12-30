@@ -12,6 +12,7 @@ import { LOCAL_PLAYER } from "./playerid";
 import { Friendship } from "./friendship";
 import { HeartEvents, type HeartEventsSave } from "./heartevents";
 import { Marriage, type MarriageSave } from "./marriage";
+import { loadMeals, savedHealthBonus, saveMeals, type Meals } from "./meals";
 
 /** A player's id within one world. Stable for the life of the save (note 53). */
 export type PlayerId = string;
@@ -40,6 +41,8 @@ export interface PlayerRecord {
   energy: Energy;
   /** Health, the trainer, kills and slayer claims of this player (note 109 rules 6, 7 and 10). */
   combat: Combat;
+  /** The food and drink effects at work on this player (note 24). */
+  meals: Meals;
   /** The rings this player wears (note 109 rule 7: rings stay per player). */
   equipment: Equipment;
   /** The hats, shirts and pants this player owns and wears, dyes included (note 53: look is per player). */
@@ -72,6 +75,7 @@ export function newPlayer(
     canWater: START_CAN_WATER,
     energy,
     combat: new Combat(),
+    meals: {},
     equipment: new Equipment(),
     wardrobe: new Wardrobe(),
     friendship: new Friendship(),
@@ -184,6 +188,7 @@ export function localView(players: Players): {
   canWater: number;
   combat: Combat;
   equipment: Equipment;
+  meals: Meals;
   wardrobe: Wardrobe;
   friendship: Friendship;
   heartEvents: HeartEvents;
@@ -234,6 +239,12 @@ export function localView(players: Players): {
     },
     set equipment(v: Equipment) {
       players.local.equipment = v;
+    },
+    get meals() {
+      return players.local.meals;
+    },
+    set meals(v: Meals) {
+      players.local.meals = v;
     },
     get wardrobe() {
       return players.local.wardrobe;
@@ -297,6 +308,8 @@ export interface PlayerSave {
   /** Combat record and rings (optional: older saves lack them). */
   combat?: CombatSave;
   equipment?: unknown;
+  /** Food and drink effects at work (optional: absent with none, and in older saves). */
+  meals?: Meals;
   /** Hats and clothes owned and worn (optional: older saves lack it; the host's flat `wardrobe` is the one read for p1). */
   wardrobe?: WardrobeSave;
   /** Friendship and heart events seen (optional: older saves lack them; the host's flat fields are the ones read for p1). */
@@ -326,6 +339,7 @@ export function savePlayer(p: PlayerRecord): PlayerSave {
     ...(p.skills.levelledToday ? { levelled: true } : {}),
     combat: p.combat.save(),
     equipment: p.equipment.save(),
+    ...(saveMeals(p.meals) ? { meals: saveMeals(p.meals) } : {}),
     wardrobe: p.wardrobe.save(),
     friendship: p.friendship.save(),
     heartEvents: p.heartEvents.save(),
@@ -383,6 +397,8 @@ function fillPlayer(p: PlayerRecord, raw: Record<string, unknown>): void {
     p.energy.current = Math.min(raw.energy, p.energy.max);
   p.energy.wasExhausted = raw.exhausted === true;
   p.skills.levelledToday = raw.levelled === true;
+  p.meals = loadMeals(raw.meals);
+  p.combat.healthBonus = savedHealthBonus(p.meals);
   p.combat.load(raw.combat, p.skills);
   p.equipment.load(raw.equipment);
   if (raw.wardrobe !== undefined) p.wardrobe.load(raw.wardrobe);

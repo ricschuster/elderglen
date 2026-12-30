@@ -629,6 +629,12 @@ import { COLOR, INK, TEXT } from "./ui-kit";
 import { tickKey } from "./tick-key";
 import { updatePonds } from "./pond-draw";
 import { redrawKeeping } from "./sprite-keep";
+import {
+  effectOf,
+  effectText,
+  mealFactor,
+  syncMealHealth,
+} from "../core/meals";
 
 /** How near a village door its name shows, in tiles. */
 const DOOR_NEAR = 4;
@@ -1865,6 +1871,7 @@ export class FarmScene extends Phaser.Scene {
     const slowed =
       this.state.combat.effects.speedFactor() *
       this.state.combat.killSpeedFactor() *
+      mealFactor(this.state.meals, "walk", this.state.day.clock) *
       exhaustedSpeed(this.state.day.energy.current);
     const remotes = this.net?.remotes() ?? [];
     this.pos = walkAmongCreatures(this, dt * 1000, v, {
@@ -5534,22 +5541,29 @@ export class FarmScene extends Phaser.Scene {
   eatHeld(): void {
     if (this.leaving || this.marching || this.lying) return;
     const held = heldAt(this.state, this.selected);
-    const drinking = held.kind === "item" && isDrink(held.id);
-    const result =
-      held.kind === "item"
-        ? drinking
-          ? drink(this.state, held.id)
-          : eat(this.state, held.id)
-        : { ok: false as const, reason: "not food" };
-    audio.sfx(result.ok ? (drinking ? "drink" : "eat") : "ui.error");
     const id = held.kind === "item" ? held.id : "";
-    if (result.ok)
-      this.news.post(
-        (this.lastLine = `${drinking ? "Drank" : "Ate"} ${itemWords(id)}.`),
-        id,
-      );
-    else this.message = reasonText(result.reason);
-    this.afterAction();
+    const elixir = isDrink(id);
+    const drinking = elixir || effectOf(id)?.slot === "drink";
+    const done = (why: string | undefined) => {
+      audio.sfx(why === undefined ? (drinking ? "drink" : "eat") : "ui.error");
+      if (why === undefined) {
+        const effect = effectText(id);
+        this.news.post(
+          (this.lastLine = `${drinking ? "Drank" : "Ate"} ${itemWords(id)}.${effect ? ` ${effect}` : ""}`),
+          id,
+        );
+      } else this.message = reasonText(why);
+      this.afterAction();
+    };
+    // A guest's food is eaten on the host, so its energy and effect are the ones that count.
+    if (!elixir && id && this.net instanceof GuestSession)
+      return this.net.ask({ kind: "eat", item: id }, done);
+    const result = !id
+      ? { ok: false as const, reason: "not food" }
+      : elixir
+        ? drink(this.state, id)
+        : eat(this.state, id);
+    done(result.ok ? undefined : result.reason);
   }
 
   /** `tick`: only the clock went on, so the map is drawn again only when that shows. */
@@ -6671,6 +6685,7 @@ export class FarmScene extends Phaser.Scene {
 
   /** The clock box, the bars and the toolbar as they are now: also from a screen beside which they still show. */
   drawHud(): void {
+    syncMealHealth(this.state, this.state.day.clock);
     this.hud.update(
       this.state,
       this.selected,

@@ -16,6 +16,7 @@ import { CellGrid, detailPanel } from "./item-grid";
 import { frame, hintLine, LIST_BOTTOM } from "./panel";
 import { STATE_KEY } from "./state";
 import type { CellLook } from "./ui-items";
+import { effectText } from "../core/meals";
 
 const COLS = 8;
 const TOP = 84;
@@ -102,7 +103,10 @@ export class CookingScene extends Phaser.Scene {
     const d = this.dishes[index];
     if (!d) return;
     const locked = index >= this.knownCount;
-    const about = ABOUT[d.id] ?? itemTip(d.id).text;
+    const effect = effectText(d.id);
+    const about = ABOUT[d.id]
+      ? [ABOUT[d.id], effect].filter(Boolean).join("\n")
+      : itemTip(d.id).text;
     this.detail = detailPanel(this, TOP, LIST_BOTTOM, {
       item: d.id,
       title: locked ? "???" : d.name,
