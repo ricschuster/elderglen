@@ -1,6 +1,7 @@
 // The carpenter's Building work by real mouse in a desktop window (note 60): a coop and a pond placed, a coop
 // moved, a price refused, the house ordered, then each row's picture.
 //   STILL=1 node scripts/playtest/carpenter-buildings.mjs
+//   STILL=1 ONLY=silo node scripts/playtest/carpenter-buildings.mjs  (the silo from order to take down)
 // Pictures go to art-source/build/review/carpenter-*.png.
 import fs from "node:fs";
 import { launch, sleepMs, waitHooks } from "./lib.mjs";
@@ -118,8 +119,8 @@ const reset = () =>
   });
 
 /** A spot for the ghost, found by the screen's own rules, far from where it is. */
-const freeSpot = () =>
-  ev(() => {
+const freeSpot = (avoid) =>
+  ev((avoid) => {
     const s = window.__game.scene.getScene("placement");
     const home = [s.gx, s.gy];
     let found;
@@ -127,12 +128,13 @@ const freeSpot = () =>
     for (let y = 3; y < 58 && !found; y++)
       for (let x = 3; x < 72 && !found; x++) {
         if (Math.abs(x - home[0]) + Math.abs(y - home[1]) < 8) continue;
+        if (Math.abs(x - avoid.x) + Math.abs(y - avoid.y) < 8) continue;
         s.moveTo(x, y);
         if (s.free) found = [s.gx, s.gy];
       }
     s.moveTo(...home);
     return found;
-  });
+  }, avoid);
 /** The pointer's place that puts the ghost's top left on a tile. */
 const spotAt = async ([x, y], size) => {
   const l = await ev(() => window.__game.scene.getScene("placement").layout);
@@ -160,6 +162,7 @@ async function placeByMouse(what, how, pictures) {
   check(await active("placement"), `${what}: placing screen opens`);
   if (!(await active("placement"))) return undefined;
   const size = await sizeOf();
+  const began = await ghost();
   const [px0] = await at("placement", 0, 0);
   const [px1] = await at(
     "placement",
@@ -194,7 +197,7 @@ async function placeByMouse(what, how, pictures) {
   await sleepMs(150);
   let g = await ghost();
   check(g.x === 22 && g.y === 8, `${what}: drag moves to 22,8 (${g.x},${g.y})`);
-  const spot = await freeSpot();
+  const spot = await freeSpot(began);
   check(!!spot, `${what}: there is a free spot`);
   await p.mouse.click(...(await spotAt(spot, size)));
   await sleepMs(200);
@@ -230,6 +233,94 @@ const BUILD = [
   ["pond", "Fish pond"],
 ];
 
+/** The silo from order to take down, by the mouse; the pictures show it on the farm. */
+async function siloCase() {
+  const look = async (spot, name) => {
+    await ev(([x, y]) => {
+      const f = window.__game.scene.getScene("farm");
+      for (const k of ["carpenter", "placement"]) window.__game.scene.stop(k);
+      window.__game.scene.resume("farm");
+      f.scene.restart({ map: "farm", x: x + 1, y: y + 3 });
+    }, spot);
+    await sleepMs(1500);
+    await p.screenshot({ path: `${REVIEW}/silo-${name}.png` });
+  };
+  const toSawmill = async () => {
+    await openWork();
+  };
+  const silo = () =>
+    ev(() => {
+      const a = window.__game.registry.get("state").animals;
+      return { silo: a.silo, days: a.siloDays, hay: a.hay };
+    });
+  await reset();
+  await give();
+  await toSawmill();
+  await pick("Silo");
+  const spot = await placeByMouse("silo", "button", "");
+  if (!spot) return;
+  check(
+    String(await stands("silo")) === String(spot),
+    `silo: ordered on ${spot} (${await stands("silo")})`,
+  );
+  // The placing screen again, for its picture, then the site on the farm.
+  await ev(() => (window.__game.registry.get("state").animals.siloDays = 0));
+  await openWork();
+  await pick("Silo");
+  await p.mouse.click(...(await spotAt(await freeSpot(await ghost()), [3, 3])));
+  await shot("x");
+  fs.renameSync(`${REVIEW}/carpenter-x.png`, `${REVIEW}/silo-place.png`);
+  await p.keyboard.press("Escape");
+  await sleepMs(400);
+  await ev(() => (window.__game.registry.get("state").animals.siloDays = 2));
+  await look(spot, "site");
+
+  await ev(async () => {
+    const { advanceSilo } = await import("/src/core/animals.ts");
+    const g = window.__game.registry.get("state");
+    for (let i = 0; i < 9 && !g.animals.silo; i++) {
+      g.day.clock.day++;
+      advanceSilo(g);
+    }
+    g.day.clock.day = 1;
+  });
+  check((await silo()).silo, "silo: finished");
+  const used = await ev(async ([x, y]) => {
+    const { useSiloIntent } = await import("/src/core/interact.ts");
+    const g = window.__game.registry.get("state");
+    window.farmGive("hay", 5);
+    const i = [...Array(36).keys()].find(
+      (i) => g.inventory.slot(i)?.id === "hay",
+    );
+    return useSiloIntent(g, "farm", x, y + 2, i);
+  }, spot);
+  check((await silo()).hay === 5, `silo: takes hay (${JSON.stringify(used)})`);
+
+  await openWork();
+  await pick("Take down the silo");
+  check(/holds 5 hay/.test(await said()), `silo: ${await said()}`);
+  check(
+    (await ev(
+      () => window.__game.scene.getScene("carpenter").message.getBounds().right,
+    )) <= 806,
+    "silo: the hay line clears Close",
+  );
+  await pick("Move the silo");
+  const to = await placeByMouse("move silo", "second click", "");
+  if (!to) return;
+  check(
+    String(await stands("silo")) === String(to) && (await silo()).hay === 5,
+    `silo: moved to ${to} with its hay`,
+  );
+  await look(to, "moved");
+
+  await ev(() => (window.__game.registry.get("state").animals.hay = 0));
+  await openWork();
+  await pick("Take down the silo");
+  await pick("Sure? Take down the silo");
+  check(!(await silo()).silo, `silo: taken down (${await said()})`);
+}
+
 try {
   await waitHooks(p);
   for (let i = 0; i < 40 && !(await active("farm")); i++) {
@@ -241,6 +332,17 @@ try {
     g.inventory.grow(36);
     g.houseTier = 1;
   });
+  if (process.env.ONLY === "silo") {
+    await siloCase();
+    check(errs.length === 0, `no page errors ${errs.slice(0, 3)}`);
+  } else await everything();
+} finally {
+  await b.close();
+}
+console.log(bad ? `${bad} FAILED` : "all passed");
+process.exit(bad ? 1 : 0);
+
+async function everything() {
   for (const [id, name, how] of [
     ["coop", "Chicken coop", "button"],
     ["pond", "Fish pond", "second click"],
@@ -383,8 +485,4 @@ try {
   page = await pages(page);
   console.log("pages", page - 1);
   check(errs.length === 0, `no page errors ${errs.slice(0, 3)}`);
-} finally {
-  await b.close();
 }
-console.log(bad ? `${bad} FAILED` : "all passed");
-process.exit(bad ? 1 : 0);
