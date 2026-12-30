@@ -1,6 +1,8 @@
 // "lantern-box", the tune of the lantern box (design 157). Written note by note, unlike the generated
-// slots in tracks.mjs: a music box melody over a dulcimer, a soft bass and a clockwork tick. 40 bars of
-// 4/4 at 120 beats a minute, so 80 seconds. D major. Notes are `name:length in eighths`, `r` is a rest.
+// slots in tracks.mjs, and played on the sampled harp and glockenspiel of the effects (note 107): the
+// melody and a broken chord on harp, a few glockenspiel notes on top and a soft wooden click for the
+// clockwork. 40 bars of 4/4 at 120 beats a minute, so 80 seconds. D major. Notes are
+// `name:length in eighths`, `r` is a rest.
 import {
   SR,
   rngOf,
@@ -9,9 +11,8 @@ import {
   addInto,
   reverb,
   dcBlock,
+  lp,
 } from "../lib/dsp.mjs";
-import { tine, dulcimer } from "../lib/lantern-voices.mjs";
-import { bass } from "../lib/voices.mjs";
 
 export const BPM = 120;
 
@@ -56,7 +57,7 @@ const B = [
   ["Em", "G5:2 B5:2 E6:2 G5:2"],
   ["A", "A5:4 C#6:2 E6:2"],
 ];
-// The quiet part: no tick, the dulcimer thins out.
+// The quiet part: no tick, the accompaniment thins out.
 const C = [
   ["Bm", "F#5:4 B4:4"],
   ["F#m", "A5:4 C#5:4"],
@@ -113,67 +114,99 @@ export function parseBar(text) {
   return out;
 }
 
-/** A clockwork tick: a tiny dull wood click, lower on the "tock". */
-function tick(f) {
-  const x = zeros(secs(0.04));
-  for (let i = 0; i < x.length; i++)
-    x[i] =
-      Math.min(1, i / 40) *
-      Math.exp(-i / (0.005 * SR)) *
-      Math.sin((2 * Math.PI * f * i) / SR);
-  return x;
-}
+/** How long each voice rings, in seconds, before its natural decay is faded away. */
+const RING = { melody: 2.4, chord: 1.8, bass: 2.2, glock: 1.6 };
 
-/** Render the loop as [left, right]. Tails wrap to the start and the reverb runs twice: no seam. */
-export function renderLantern() {
+/** Every note of the tune: [instrument, midi, start in seconds, gain, pan, ring]. */
+export function score() {
   const rng = rngOf(157);
   const eighth = 60 / BPM / 2;
-  const bars = SECTIONS.reduce((a, s) => a + s.bars.length, 0);
-  const len = secs(bars * 8 * eighth);
-  const bus = [zeros(len), zeros(len)];
-  /** pan: -1 left to 1 right. */
-  const put = (buf, t, g, pan = 0) => {
-    const at = secs(t);
-    addInto(bus[0], buf, at, g * Math.min(1, 1 - pan), true);
-    addInto(bus[1], buf, at, g * Math.min(1, 1 + pan), true);
-  };
+  // A hair of unevenness in time and weight, as from a wound spring.
+  const loose = () => (rng() - 0.5) * 0.012 + 0.006;
+  const weight = () => 0.88 + rng() * 0.24;
+  const out = [];
+  const clicks = [];
   let bar = 0;
+  const put = (inst, midi, t, g, pan, ring) =>
+    out.push([inst, midi, t + loose(), g * weight(), pan, ring]);
   for (const s of SECTIONS) {
     for (const [chord, melody] of s.bars) {
       const t0 = bar * 8 * eighth;
       const tones = CHORDS[chord];
-      // A hair of unevenness, as from a wound spring.
-      const loose = () => (rng() - 0.5) * 0.006 + 0.003;
-      for (const n of parseBar(melody))
+      for (const n of parseBar(melody)) {
+        const t = t0 + n.at * eighth;
+        // The harp sings an octave under the written line, so it stays warm.
         put(
-          tine(n.midi, Math.min(1.8, n.len * eighth + 0.7), rng),
-          t0 + n.at * eighth + loose(),
-          0.34 * (n.at % 4 === 0 ? 1 : 0.86),
-          0.18,
+          "harp",
+          n.midi - 12,
+          t,
+          n.at % 4 === 0 ? 0.3 : 0.25,
+          0.15,
+          RING.melody,
         );
+        // The glockenspiel only touches the first note of each half bar, far back.
+        if (s.tick && n.at % 4 === 0 && n.midi >= 81)
+          put("glock", n.midi, t, 0.035, 0.35, RING.glock);
+      }
       for (const [at, c] of COMP[s.comp])
         put(
-          dulcimer(tones[c], 0.9, rng),
-          t0 + at * eighth + loose(),
-          0.14 * (at === 0 ? 1.2 : at % 2 ? 0.75 : 1),
-          -0.25,
+          "harp",
+          tones[c],
+          t0 + at * eighth,
+          at === 0 ? 0.13 : at % 2 ? 0.08 : 0.1,
+          -0.3,
+          RING.chord,
         );
-      const low = tones[0] >= 50 ? tones[0] - 12 : tones[0];
-      put(bass(low, 0.7, rng), t0, 0.2);
+      const low = tones[0] >= 52 ? tones[0] - 12 : tones[0];
+      put("harp", low, t0, 0.16, 0, RING.bass);
       if (s.comp !== "sparse")
-        put(bass(low + 7, 0.45, rng), t0 + 4 * eighth, 0.12);
+        put("harp", low + 7, t0 + 4 * eighth, 0.09, 0, RING.bass);
       if (s.tick)
         for (let beat = 0; beat < 4; beat++)
-          put(
-            tick(beat % 2 ? 1250 : 1650),
-            t0 + beat * 2 * eighth,
-            0.05 * s.tick,
-            beat % 2 ? 0.35 : -0.35,
-          );
+          clicks.push([t0 + beat * 2 * eighth, 0.022 * s.tick, beat % 2]);
       bar++;
     }
   }
-  return bus.map((x) =>
-    dcBlock(reverb(x, { wet: 0.2, room: 0.78, damp: 0.5, loop: true })),
-  );
+  return { notes: out, clicks, seconds: bar * 8 * eighth };
+}
+
+/** The sample ids the tune is read from (nearest key to each note), for the licence ledger. */
+export function SOURCES(instruments) {
+  const used = new Set();
+  for (const [inst, midi] of score().notes) {
+    const keys = Object.keys(instruments[inst]).map(Number);
+    const near = keys.reduce((a, k) =>
+      Math.abs(k - midi) < Math.abs(a - midi) ? k : a,
+    );
+    used.add(instruments[inst][near]);
+  }
+  used.add(406270);
+  return used;
+}
+
+/**
+ * Render the loop as [left, right] from `note(inst, midi, seconds)` and a wooden `click`, both at peak 1.
+ * Tails wrap to the start and the reverb runs twice: no seam.
+ */
+export function renderLantern({ note, click }) {
+  const { notes, clicks, seconds } = score();
+  const bus = [zeros(secs(seconds)), zeros(secs(seconds))];
+  /** pan: -1 left to 1 right. */
+  const put = (buf, t, g, pan) => {
+    addInto(bus[0], buf, secs(t), g * Math.min(1, 1 - pan), true);
+    addInto(bus[1], buf, secs(t), g * Math.min(1, 1 + pan), true);
+  };
+  for (const [inst, midi, t, g, pan, ring] of notes)
+    put(note(inst, midi, ring), t, g, pan);
+  // The tick is higher than the tock only by where it sits.
+  for (const [t, g, tock] of clicks)
+    put(click, t + 0.001, tock ? g * 0.8 : g, tock ? 0.4 : -0.4);
+  return bus.map((x) => {
+    // A small room. The low pass is run over the loop twice, keeping the second pass, so it has no seam.
+    const wet = reverb(x, { wet: 0.22, room: 0.78, damp: 0.5, loop: true });
+    const twice = new Float32Array(wet.length * 2);
+    twice.set(wet, 0);
+    twice.set(wet, wet.length);
+    return dcBlock(lp(twice, 6500, 0.7).slice(wet.length));
+  });
 }

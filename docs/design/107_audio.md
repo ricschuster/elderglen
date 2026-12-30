@@ -17,7 +17,7 @@ Every recording and track is CC0 or CC-BY with a row in `docs/audio/LICENCES.md`
 | Effects and ambient loops | Real recordings, cut, filtered, mixed and levelled by `scripts/audio/ingest-recorded.mjs` from the recipes in `recorded.mjs` | The synthesised first pass sounded terrible to the owner (note 146) |
 | Short tunes (level up, bundle, hearts, morning, evening) | Our own notes played with sampled harp, marimba, glockenspiel and recorder (same recipes) | Warm, and in one family |
 | Music | Downloaded CC0 and CC-BY tracks in 18 slots | Owner preference |
-| The lantern box (note 157) | Our own synthesis: `scripts/audio/sfx/lantern.mjs` and `music/lantern.mjs`, rendered by `npm run audio:build` | No source recordings cover it, and the tune is a small machine's own |
+| The lantern box tune (note 157) | Our own notes (`scripts/audio/music/lantern.mjs`) on the sampled harp and glockenspiel, made by `ingest-recorded.mjs` | The tune is a small machine's own |
 
 The feel is short, soft, warm and natural: wood, soil, water, cloth, leaves. No beeps. Menus are quiet wood and
 paper, footsteps are the quietest of all. The old synthesised recipes stay in `scripts/audio/sfx/` and
@@ -119,7 +119,7 @@ hooked either.
 
 Slots (ids): `title`, `spring`, `summer`, `fall`, `winter` (farm by day), `night`, `rain`, `village`,
 `mines`, `beach`, `woods`, `interior`, `festival`, `night-market`, `heart-event`, `wedding`, `bundle`
-(a stinger, no loop), `fishing`, `lantern-box` (80 s, 120 bpm, -19 LUFS). Twelve slots use downloaded CC0 tracks (title, spring, summer, fall, winter, night, rain, village, woods,
+(a stinger, no loop), `fishing`, `lantern-box` (80 s, 120 bpm, -19 LUFS, sampled harp and glockenspiel). Twelve slots use downloaded CC0 tracks (title, spring, summer, fall, winter, night, rain, village, woods,
 beach, interior, and the bundle stinger); six are synthesised placeholders (mines, festival, night-market,
 heart-event, wedding, fishing). Which is which is in
 `docs/audio/LICENCES.md` and `scripts/audio/external.json`.
