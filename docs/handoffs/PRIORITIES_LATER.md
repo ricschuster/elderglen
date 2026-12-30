@@ -24,9 +24,6 @@ show it when the build list is done. Checked against the code and the notes on 2
    (`docs/portrait-sheets/`, Odette's is the pattern), then Claude's portrait at 64 by 64, then the owner's pencil drawings
    in their place as they come. The shop keepers first (names in `src/content/shop-keepers.json`), then everyone else; the shops, dialogue,
    Social page and guide all draw from `src/scenes/portrait.ts`, so one change there reaches them all.
-11. **Design: footprints that fade** (owner, 2026-12-30). Everyone who walks may leave them, the farmer and others; they must
-   fade. Note 120, "Footprints", has the start. Never built. The painted ones on the winter roads never faded, so they are
-   taken out. To settle: which ground takes them and how long they last. Item 37 in the parked art polish below.
 
 ## Layout track leftovers (note 81)
 
@@ -41,7 +38,7 @@ show it when the build list is done. Checked against the code and the notes on 2
 Parked behind the biggest payoff art list (archive, 2026-12-29). Older than the wild areas' art (note 147), so check each
 against the game before taking it. From note 120 and handoff
 2026-12-04b: young oak and birch winter redraw in the bold style plus shape pass; 36 conifer
-snow; 37 footprints; 38 small details; bracken; summer and spring flowers; spring leaf tips;
+snow; 38 small details; bracken; summer and spring flowers; spring leaf tips;
 shadow strength on grass (alpha 0.38) and square strip ends; hedge and chest shadows; winter
 stumps and logs on the grey bark ramp; frost tips on grass; one squared drift corner; drifts
 and shadows checked off the farm map. Code: `shadowShape` and `SHADOW` in `src/core/shadow.ts`
