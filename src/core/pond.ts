@@ -628,31 +628,32 @@ export function pondStep(
   return "status";
 }
 
-/** What the pond menu shows (note 93, "Interface"): the fish, count against the cap, the ask, and whether Empty works. */
+/** What the pond's screen shows (note 93, "Interface"), as ids and numbers: the scene draws it in icons. */
 export interface PondMenu {
-  title: string;
-  lines: string[];
+  /** Days of digging left; 0 once the pond is built. */
+  building: number;
+  /** The one kind in the pond, how many, and the most it holds now. */
+  fish?: { id: string; count: number; cap: number };
+  /** What the fish ask for. */
+  ask?: { item: string; need: number; given: number };
+  /** The goods waiting to be taken. */
+  waiting?: { item: string; count: number };
   canEmpty: boolean;
 }
 
 export function pondMenu(p: PlacedItem): PondMenu {
   const s = stateOf(p);
-  if (s.building > 0)
-    return { title: "Fish pond", lines: [pondStatus(p)], canEmpty: false };
-  const sp = speciesById(s.species);
-  if (!sp || s.count === 0)
-    return { title: "Fish pond", lines: [pondStatus(p)], canEmpty: false };
-  const name = itemById(sp.id)?.name ?? sp.id;
-  const lines = [`${name}: ${s.count} of ${capOf(s)}`];
-  if (s.quest)
-    lines.push(
-      `They want ${s.quest.need - s.quest.given} ${itemById(s.quest.item)?.name ?? s.quest.item} (${s.quest.given} of ${s.quest.need} given).`,
-    );
-  if (s.out)
-    lines.push(
-      `Waiting: ${s.out.count} ${itemById(s.out.item)?.name ?? s.out.item}.`,
-    );
-  return { title: "Fish pond", lines, canEmpty: true };
+  if (s.building > 0) return { building: s.building, canEmpty: false };
+  const stocked = s.species !== undefined && s.count > 0;
+  return {
+    building: 0,
+    ...(stocked
+      ? { fish: { id: s.species!, count: s.count, cap: capOf(s) } }
+      : {}),
+    ...(stocked && s.quest ? { ask: { ...s.quest } } : {}),
+    ...(s.out ? { waiting: { ...s.out } } : {}),
+    canEmpty: stocked,
+  };
 }
 
 /**

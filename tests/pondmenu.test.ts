@@ -99,13 +99,11 @@ describe("pond menu and Empty (note 93)", () => {
   it("shows the carpenter's work, then an empty pond, with no Empty button", () => {
     const { g, at } = pond();
     const m = pondMenu(pondAt(g, at.x, at.y)!);
-    expect(m.lines[0]).toMatch(/digging/);
-    expect(m.canEmpty).toBe(false);
+    expect(m).toEqual({ building: 2, canEmpty: false });
     advancePonds(g);
     advancePonds(g);
     const m2 = pondMenu(pondAt(g, at.x, at.y)!);
-    expect(m2.lines[0]).toMatch(/empty pond/i);
-    expect(m2.canEmpty).toBe(false);
+    expect(m2).toEqual({ building: 0, canEmpty: false });
   });
 
   it("shows the count against the cap, and Empty returns every fish and resets", () => {
@@ -115,8 +113,11 @@ describe("pond menu and Empty (note 93)", () => {
     g.inventory.add("carp", 3);
     for (let i = 0; i < 3; i++) putFish(g, at.x, at.y, "carp");
     const m = pondMenu(pondAt(g, at.x, at.y)!);
-    expect(m.lines[0]).toBe("Carp: 3 of 3");
-    expect(m.canEmpty).toBe(true);
+    expect(m).toEqual({
+      building: 0,
+      fish: { id: "carp", count: 3, cap: 3 },
+      canEmpty: true,
+    });
     const r = emptyPond(g, at.x, at.y);
     expect(r.ok).toBe(true);
     expect(g.inventory.count("carp")).toBe(3);
@@ -124,5 +125,23 @@ describe("pond menu and Empty (note 93)", () => {
     expect(s.count).toBe(0);
     expect(s.species).toBeUndefined();
     expect(emptyPond(g, at.x, at.y).ok).toBe(false);
+  });
+
+  it("gives the ask and the waiting goods as ids and numbers", () => {
+    const { g, at } = pond();
+    advancePonds(g);
+    advancePonds(g);
+    const p = pondAt(g, at.x, at.y)!;
+    p.state = {
+      building: 0,
+      species: "carp",
+      count: 3,
+      capLevel: 0,
+      quest: { item: "copper-ore", need: 3, given: 1 },
+      out: { item: "carp-roe", count: 2 },
+    };
+    const m = pondMenu(p);
+    expect(m.ask).toEqual({ item: "copper-ore", need: 3, given: 1 });
+    expect(m.waiting).toEqual({ item: "carp-roe", count: 2 });
   });
 });
