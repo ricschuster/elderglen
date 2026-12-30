@@ -54,8 +54,12 @@ function store(key: string, value: string | null): void {
   }
 }
 
+// The sliders are only there with ?dev in the address.
+const DEV = new URLSearchParams(location.search).has("dev");
+
 const tuning: Tuning = { ...content.tuning };
 try {
+  if (!DEV) throw new Error("built in numbers");
   const saved = JSON.parse(load("tuning") ?? "{}") as Record<string, unknown>;
   for (const k of Object.keys(tuning) as (keyof Tuning)[])
     if (typeof saved[k] === "number") tuning[k] = saved[k] as number;
@@ -69,7 +73,10 @@ type Screen = "menu" | "ready" | "play" | "out" | "lit" | "over" | "won";
 
 let screen: Screen = "menu";
 let paused = false;
-let practice = false;
+// A debug run: any stretch, nothing saved.
+let debug = false;
+let cannotLose = false;
+let endlessHead = 0;
 let level: Level = buildStretch(stretches[0]!.road);
 let hero: Hero = newHero();
 let run: Run = newRun(rules, false);
@@ -81,24 +88,36 @@ let mothSeen = 0;
 let timer = 0;
 let clock = 0;
 let message = "";
-let best = Number(load("best")) || 0;
+const PACES = content.paces;
+let paceKey = load("pace.v2") ?? "normal";
+const pace = () => PACES.find((p) => p.key === paceKey) ?? PACES[1]!;
+// An endless run keeps the pace it started with, so its best is honest.
+let endlessRunPace = pace();
+// Bests are kept by speed, so a renamed pace cannot inherit a slower score.
+const bestKey = (speed: number) => (speed === 1 ? "best" : `best.x${speed}`);
+const bestAt = (speed: number) => Number(load(bestKey(speed))) || 0;
+let lifeFx = { delta: 0, age: 9, oil: false };
+let floats: { x: number; y: number; text: string; age: number }[] = [];
 let puffs: { x: number; y: number; vx: number; vy: number; age: number }[] = [];
 let squash = 0;
 
 const slot = (easy: boolean) => (easy ? "run.easy" : "run.standard");
 const saved = (easy: boolean) => parseRun(load(slot(easy)), stretches.length);
 const save = () => {
-  if (!practice && !endless) store(slot(run.easy), JSON.stringify(run));
+  if (!debug && !endless) store(slot(run.easy), JSON.stringify(run));
 };
 const distance = () => Math.max(0, Math.floor(hero.x - 2));
 const score = () => endlessScore(hero.x - 2, endlessOil, endlessMoths, rules);
 const partOf = (stretch: number) => Math.floor(stretch / rules.partSize);
 const paceNow = () =>
   endless
-    ? endlessPace(distance(), rules.endlessTopPace, rules.endlessRampTiles)
-    : run.easy
-      ? rules.easyPace
-      : 1;
+    ? endlessRunPace.speed *
+      endlessPace(
+        distance() + endlessHead,
+        rules.endlessTopPace,
+        rules.endlessRampTiles,
+      )
+    : pace().speed * (run.easy ? rules.easyPace : 1);
 const windScale = () => (!endless && run.easy ? rules.easyWind : 1);
 
 // ---------------------------------------------------------------- Sound
@@ -181,8 +200,12 @@ const ctx = canvas.getContext("2d")!;
 
 const JUMP_KEYS = ["Space", "ArrowUp", "KeyW"];
 addEventListener("keydown", (e) => {
+  const inPlay = card.hidden && screen !== "menu" && !endless;
   if (e.code === "KeyT") togglePanel();
-  else if (e.code === "KeyM") toggleMute();
+  else if ((e.code === "KeyN" || e.code === "KeyB") && inPlay) {
+    const lit = screen === "lit" ? 1 : 0;
+    jumpTo(run.lamps - lit + (e.code === "KeyN" ? 1 : -1));
+  } else if (e.code === "KeyM") toggleMute();
   else if (e.code === "Escape" || e.code === "KeyP") openMenu();
   else if (JUMP_KEYS.includes(e.code)) {
     // On a card, Space and Enter work the button that has the focus.
@@ -232,6 +255,7 @@ type Choice = [string, () => void];
 
 function show(title: string, body: string, choices: Choice[]): void {
   card.innerHTML = `<h1>${title}</h1>${body}`;
+  card.classList.remove("wide");
   for (const [label, act] of choices) {
     const b = document.createElement("button");
     b.textContent = label;
@@ -245,6 +269,107 @@ function show(title: string, body: string, choices: Choice[]): void {
   card.hidden = false;
   card.querySelector("button")?.focus();
 }
+
+/** The one simple choice: how fast everything goes. */
+function paceRow(): HTMLDivElement {
+  const row = document.createElement("div");
+  row.className = "paces";
+  row.innerHTML = "<span>Pace</span>";
+  for (const p of PACES) {
+    const b = document.createElement("button");
+    b.textContent = p.name;
+    b.dataset.pace = p.key;
+    b.className = p.key === pace().key ? "on" : "";
+    b.onclick = () => {
+      paceKey = p.key;
+      store("pace.v2", p.key);
+      b.blur();
+      for (const other of document.querySelectorAll<HTMLElement>("[data-pace]"))
+        other.className = other.dataset.pace === p.key ? "on" : "";
+      const bestLine = document.getElementById("best");
+      if (bestLine) bestLine.textContent = String(bestAt(p.speed));
+    };
+    row.append(b);
+  }
+  return row;
+}
+
+// ---------------------------------------------------------------- Debug
+
+function button(label: string, act: () => void): HTMLButtonElement {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = () => {
+    wakeAudio();
+    b.blur();
+    act();
+  };
+  return b;
+}
+
+/** Any stretch or the endless road, from the menu, a pause or in play. */
+function debugMenu(): void {
+  const from = screen;
+  if (from !== "menu") paused = true;
+  downBy.clear();
+  show(
+    "Debug",
+    "<p>Nothing here touches your saved run or best scores.</p>",
+    [],
+  );
+  card.classList.add("wide");
+  card.append(paceRow());
+  const switches = document.createElement("div");
+  switches.className = "paces";
+  switches.innerHTML = `<label><input type="radio" name="lose" ${cannotLose ? "" : "checked"}> Lose lives as normal</label>
+    <label><input type="radio" name="lose" id="safe" ${cannotLose ? "checked" : ""}> Cannot lose</label>`;
+  switches.onchange = () => {
+    cannotLose = byId<HTMLInputElement>("safe").checked;
+  };
+  card.append(switches);
+  parts.forEach((part, p) => {
+    const title = document.createElement("p");
+    title.innerHTML = `<b>${part.name}</b>`;
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    for (let n = 0; n < rules.partSize; n++) {
+      const i = p * rules.partSize + n;
+      const b = button(`${i + 1}. ${stretches[i]!.name}`, () => jumpTo(i));
+      const idea = document.createElement("small");
+      idea.textContent = stretches[i]!.hint;
+      b.append(idea);
+      grid.append(b);
+    }
+    card.append(title, grid);
+  });
+  const road = document.createElement("div");
+  road.className = "grid";
+  road.append(
+    button("Endless road from 0", () => startEndless(true)),
+    button("Endless road at top speed", () =>
+      startEndless(true, rules.endlessRampTiles),
+    ),
+    button("Back", () => {
+      if (from === "menu" || from === "over" || from === "won") mainMenu();
+      else {
+        paused = false;
+        hide();
+      }
+    }),
+  );
+  card.append(road);
+  card.scrollTop = 0;
+}
+
+/** Starts a debug run at a stretch, with full lives. */
+function jumpTo(i: number): void {
+  const easy = !endless && run.easy;
+  endless = null;
+  debug = true;
+  run = newRun(rules, easy);
+  run.lamps = Math.max(0, Math.min(stretches.length - 1, i));
+  startStretch();
+}
 const hide = () => {
   card.hidden = true;
 };
@@ -253,6 +378,7 @@ function mainMenu(): void {
   screen = "menu";
   paused = false;
   endless = null;
+  debug = false;
   const choice = (easy: boolean): Choice => {
     const r = saved(easy);
     const name = easy ? "Twelve lamps, easier" : "Twelve lamps";
@@ -264,7 +390,7 @@ function mainMenu(): void {
   const choices: Choice[] = [
     choice(false),
     choice(true),
-    ["The endless road", startEndless],
+    ["The endless road", () => startEndless()],
   ];
   if (saved(false) || saved(true))
     choices.push([
@@ -279,13 +405,19 @@ function mainMenu(): void {
     "The Lamplighter",
     `<p>Carry the flame. Tap to jump, hold to jump further.</p>
      <p>Space, Up, click, touch or a gamepad button.</p>
-     <p>Best on the endless road: ${best}</p>`,
-    choices,
+     <p>Oil: every ${rules.oilForLife} drops is one more life.</p>
+     <p>Moths: all 3 before lamp 3, 6 or 9 is one more life. On the endless road they are points.</p>
+     <p>Best on the endless road: <b id="best">${bestAt(pace().speed)}</b></p>`,
+    [...choices, ["Debug", debugMenu]],
   );
+  card.querySelector("h1")!.after(paceRow());
 }
 
 function openMenu(): void {
-  if (screen === "menu") return;
+  if (screen === "menu") {
+    if (card.querySelector(".grid")) mainMenu();
+    return;
+  }
   if (paused) {
     paused = false;
     hide();
@@ -302,13 +434,15 @@ function openMenu(): void {
         hide();
       },
     ],
+    ["Debug", debugMenu],
     ["Leave", mainMenu],
   ]);
+  card.append(paceRow());
 }
 
 function startLamps(easy: boolean, from: Run | null): void {
   endless = null;
-  practice = false;
+  debug = false;
   run = from ?? newRun(rules, easy);
   save();
   startStretch();
@@ -333,8 +467,11 @@ function startStretch(): void {
   ready(1.4);
 }
 
-function startEndless(): void {
-  endless = newEndless(Math.floor(Math.random() * 1e9), pieces);
+function startEndless(asDebug = false, head = 0): void {
+  debug = asDebug;
+  endlessHead = head;
+  endlessRunPace = pace();
+  endless = newEndless(Math.floor(Math.random() * 1e9), pieces, head);
   extendEndless(endless, 60);
   level = endless.level;
   hero = newHero();
@@ -348,6 +485,8 @@ function ready(seconds: number): void {
   paused = false;
   timer = seconds;
   puffs = [];
+  floats = [];
+  lifeFx.age = 9;
   pressed = false;
   hide();
 }
@@ -355,6 +494,17 @@ function ready(seconds: number): void {
 function goOut(): void {
   screen = "out";
   timer = 1;
+  if (!endless && !(debug && cannotLose)) {
+    // The life goes now, so the count changes while the smoke is up.
+    flameOut(run);
+    lifeFx = { delta: -1, age: 0, oil: false };
+    message =
+      run.lives > 0
+        ? `-1. ${run.lives} ${run.lives === 1 ? "life" : "lives"} left.`
+        : "-1. No lives left.";
+    timer = 2;
+    save();
+  } else message = "";
   sounds.out();
   for (let i = 0; i < 14; i++)
     puffs.push({
@@ -367,35 +517,56 @@ function goOut(): void {
 }
 
 function afterOut(): void {
-  if (endless) return endlessOver();
-  if (practice) return startStretch();
-  if (flameOut(run)) {
-    screen = "over";
-    const easy = run.easy;
-    run = newRun(rules, easy);
-    save();
-    show(
-      "The flame is out",
-      "<p>All lives are gone. Back to the first lamp.</p>",
-      [
-        ["Start again", () => startStretch()],
-        ["Leave", mainMenu],
-      ],
-    );
-  } else {
-    save();
-    startStretch();
+  if (endless) {
+    if (debug && cannotLose) return startEndless(true, endlessHead);
+    return endlessOver();
   }
+  if ((debug && cannotLose) || run.lives > 0) return startStretch();
+  screen = "over";
+  const told = summary(run);
+  const at = run.lamps;
+  const easy = run.easy;
+  const again: Choice[] = [
+    [
+      "Start again from the first lamp",
+      () => {
+        run = newRun(rules, easy);
+        save();
+        startStretch();
+      },
+    ],
+    ["Leave", mainMenu],
+  ];
+  if (debug) again.unshift(["Same stretch again", () => jumpTo(at)]);
+  // The lost run is over at once, also if the page is closed now.
+  if (!debug) store(slot(easy), null);
+  show("The flame is out", `<p>All lives are gone.</p>${told}`, again);
+}
+
+/** What happened in a run, in a few lines the player can pass on. */
+function summary(r: Run): string {
+  const where = [...new Set(r.lost)]
+    .sort((a, b) => a - b)
+    .map((s) => {
+      const n = r.lost.filter((x) => x === s).length;
+      return `stretch ${s + 1}${n > 1 ? ` x${n}` : ""}`;
+    });
+  const reached = Math.min(r.lamps + 1, stretches.length);
+  return `<p class="summary">Reached stretch ${reached} of ${stretches.length}.<br>
+    Lives lost: ${r.lost.length}${where.length ? ` (${where.join(", ")})` : ""}.<br>
+    Moths found: ${r.moths.length} of ${parts.length * rules.partMoths}.<br>
+    Pace: ${pace().name}. ${r.easy ? "Easier" : "Standard"} setting.${debug ? " Debug run." : ""}</p>`;
 }
 
 function endlessOver(): void {
   screen = "over";
   const s = score();
-  const isBest = s > best;
-  if (isBest) {
-    best = s;
-    store("best", String(best));
-  }
+  const key = endlessRunPace.speed;
+  const isBest = !debug && s > bestAt(key);
+  if (isBest) store(bestKey(key), String(s));
+  const best = isBest ? s : bestAt(key);
+  const head = endlessHead;
+  const wasDebug = debug;
   const rows = [
     ...board.map((b) => ({ ...b })),
     { name: "You (best)", score: best },
@@ -408,9 +579,9 @@ function endlessOver(): void {
     .join("");
   show(
     `Score ${s}`,
-    `<p>${distance()} paces, ${endlessOil} oil, ${endlessMoths} moths.${isBest ? " Your best yet." : ""}</p><table>${rows}</table>`,
+    `<p>${distance()} paces, ${endlessOil} oil, ${endlessMoths} moths. Pace: ${endlessRunPace.name}.${isBest ? " Your best yet." : ""}</p><table>${rows}</table>`,
     [
-      ["Again", startEndless],
+      ["Again", () => startEndless(wasDebug, head)],
       ["Leave", mainMenu],
     ],
   );
@@ -422,20 +593,18 @@ function lampReached(): void {
   screen = "lit";
   timer = 2.2;
   sounds.lamp();
-  if (practice) {
-    run.lamps += 1;
-    message = "The lamp is lit.";
-    return;
-  }
+  const before = run.lives;
   const end = lightLamp(run, rules, stretches.length);
   message = `Lamp ${run.lamps} of ${stretches.length} is lit.`;
   if (end) {
+    const moths = mothsInPart(run, rules, end.part);
     if (end.refilled) message += " Lives filled up.";
-    if (end.bonus) {
-      message += " All moths: one more life.";
+    message += ` Moths ${moths} of ${rules.partMoths}${end.bonus ? ": one more life" : ""}.`;
+    if (run.lives > before) {
+      lifeFx = { delta: run.lives - before, age: 0, oil: false };
       sounds.life();
     }
-    timer = 3.2;
+    timer = 3.5;
   }
   if (run.lamps < stretches.length) save();
 }
@@ -443,13 +612,14 @@ function lampReached(): void {
 function afterLamp(): void {
   if (run.lamps < stretches.length) return startStretch();
   screen = "won";
-  if (!practice) {
+  const told = summary(run);
+  if (!debug) {
     store(slot(run.easy), null);
     store("won", "1");
   }
-  show("You won the lantern box", "<p>All twelve lamps are lit.</p>", [
+  show("You won the lantern box", `<p>All twelve lamps are lit.</p>${told}`, [
     ["Back to the start", mainMenu],
-    ["Try the endless road", startEndless],
+    ["Try the endless road", () => startEndless(debug)],
   ]);
 }
 
@@ -474,17 +644,28 @@ function step(): void {
     const id = hero.got[oilSeen++]!;
     sounds.oil();
     if (endless) endlessOil++;
-    else if (!practice && takeOil(run, rules, id)) {
+    else if (takeOil(run, rules, id)) {
       sounds.life();
-      message = "The flask is full: one more life.";
+      lifeFx = { delta: 1, age: 0, oil: true };
+      message = "+1. The flask is full: one more life.";
       timer = 2;
     }
   }
   while (hero.moths.length > mothSeen) {
     const id = hero.moths[mothSeen++]!;
     sounds.moth();
-    if (endless) endlessMoths++;
-    else takeMoth(run, id);
+    if (endless) {
+      endlessMoths++;
+      const points = `+${rules.mothPoints}`;
+      floats.push({ x: hero.x, y: hero.y + 2.4, text: points, age: 0 });
+    } else if (takeMoth(run, id) && run.moths.length === 1) {
+      const part = partOf(run.lamps);
+      message =
+        part < parts.length - 1
+          ? `A moth. Find all three before lamp ${(part + 1) * rules.partSize} for an extra life.`
+          : "A moth. The last three hide on the high road.";
+      timer = 3;
+    }
   }
   if (hero.out) goOut();
   else if (!endless && hero.x >= lampX(level)) lampReached();
@@ -499,6 +680,9 @@ function frame(now: number): void {
   if (!paused) {
     clock += dt;
     squash = Math.max(0, squash - dt);
+    lifeFx.age += dt;
+    for (const f of floats) f.age += dt;
+    floats = floats.filter((f) => f.age < 1.2);
     for (const p of puffs) {
       p.age += dt;
       if (p.age > 0) {
@@ -784,22 +968,65 @@ function hud(): void {
     rect(x, 6, 7, 10);
     rect(x + 2, 8, 3, 6, lit ? "#fffbe0" : "#8a5a36");
   }
-  if (practice) return text("Practice", 6, 20);
-  for (let i = 0; i < run.lives; i++) {
-    rect(8 + i * 8, 21, 3, 6);
-    rect(9 + i * 8, 19, 1, 2);
+  lifeCount();
+  oilFlask();
+  mothMarks();
+}
+
+/** A big flame and the number of lives, always in the same place. */
+function lifeCount(): void {
+  rect(5, 20, 44, 18, "#f6e3ae");
+  // A flame: a point over a round belly, bright inside.
+  disc(13, 31, 5, "#d8601c");
+  rect(10, 26, 7, 4, "#d8601c");
+  rect(11, 23, 4, 4, "#d8601c");
+  rect(12, 21, 2, 3, "#d8601c");
+  disc(13, 32, 3, "#ffc83a");
+  rect(12, 27, 3, 4, "#ffc83a");
+  text(`x${run.lives}`, 22, 23, "left", 13);
+  if (lifeFx.age < 1.8) {
+    rect(14, 40, 26, 16, "#f6e3ae");
+    text(`${lifeFx.delta > 0 ? "+" : ""}${lifeFx.delta}`, 27, 42, "center", 13);
   }
-  const x = 16 + run.lives * 8;
-  const moths = mothsInPart(
-    run,
-    rules,
-    partOf(Math.min(run.lamps, stretches.length - 1)),
-  );
-  text(
-    `Oil ${run.oil}/${rules.oilForLife}  Moths ${moths}/${rules.partMoths}`,
-    x,
-    19,
-  );
+}
+
+/** The flask fills with oil, and pours into the flame when it is full. */
+function oilFlask(): void {
+  const pour = lifeFx.oil && lifeFx.age < 1.2 ? 1 - lifeFx.age / 1.2 : 0;
+  const h = Math.round(Math.max(pour, run.oil / rules.oilForLife) * 10);
+  rect(52, 20, 50, 18, "#f6e3ae");
+  rect(56, 23, 8, 12);
+  rect(58, 21, 4, 2);
+  rect(57, 24, 6, 10, "#f6e3ae");
+  rect(57, 34 - h, 6, h, "#c9781f");
+  text(`${run.oil}/${rules.oilForLife}`, 69, 25, "left", 9);
+  if (!pour) return;
+  for (let i = 0; i < 6; i++) {
+    const t = (lifeFx.age * 1.8 + i / 6) % 1;
+    disc(60 - t * 46, 26 - Math.sin(t * Math.PI) * 10, 2, "#c9781f");
+  }
+}
+
+/** The three moths of this part: outlines that fill in as they are caught. */
+function mothMarks(): void {
+  const lit = screen === "lit" || screen === "won" ? 1 : 0;
+  const stretch = Math.min(run.lamps - lit, stretches.length - 1);
+  const have = mothsInPart(run, rules, partOf(Math.max(0, stretch)));
+  rect(105, 20, 56, 18, "#f6e3ae");
+  for (let i = 0; i < rules.partMoths; i++) {
+    const x = 115 + i * 18;
+    const wing = i < have ? "#e8901c" : "#f6e3ae";
+    // Two broad upper wings, two small lower ones, a body and feelers.
+    for (const side of [-1, 1]) {
+      disc(x + side * 4, 28, 4, INK);
+      disc(x + side * 3, 33, 3, INK);
+      disc(x + side * 4, 28, 3, wing);
+      disc(x + side * 3, 33, 2, wing);
+      rect(x + side * 2, 22, 1, 2);
+      rect(x + side * 3, 21, 1, 1);
+    }
+    rect(x - 1, 24, 2, 12);
+  }
 }
 
 function banner(s: string, y: number): void {
@@ -839,6 +1066,8 @@ function draw(): void {
     lamp(sx(lampX(level) + 1), sy(groundAt(lampX(level) + 1)), lit);
   }
   drawHero();
+  for (const f of floats)
+    text(f.text, sx(f.x), sy(f.y) - f.age * 18, "center", 11);
   for (const p of puffs) {
     if (p.age < 0) continue;
     disc(
@@ -849,8 +1078,16 @@ function draw(): void {
     );
   }
   hud();
-  if (screen === "ready" || screen === "lit") banner(message, 44);
-  else if (screen === "play" && timer > 0) banner(message, 34);
+  const shown = endless ? endlessRunPace : pace();
+  rect(4, H - 15, 76, 12, "#f6e3ae");
+  text(`Pace ${shown.name}`, 8, H - 13);
+  if (debug) {
+    rect(84, H - 15, 36, 12, "#ffd25a");
+    text("Debug", 88, H - 13);
+  }
+  if (screen === "ready" || screen === "lit") banner(message, 60);
+  else if (screen === "out") banner(message, 60);
+  else if (screen === "play" && timer > 0) banner(message, 60);
 }
 
 // ---------------------------------------------------------------- Tuning
@@ -869,17 +1106,16 @@ const SLIDERS: [keyof Tuning, string, number, number, number][] = [
 ];
 
 function buildPanel(): void {
-  panel.innerHTML = `<b>Tuning</b> (T to close). Some stretches may not be possible with far off numbers.
-    ${SLIDERS.map(
-      ([k, label, min, max, st]) =>
-        `<label>${label}: <b id="v_${k}">${tuning[k]}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${st}" value="${tuning[k]}"></label>`,
-    ).join("")}
-    <label>Try a stretch (practice: nothing is saved, no lives lost)
-      <select id="pick"><option value="">choose</option>${stretches
-        .map((s, i) => `<option value="${i}">${i + 1}. ${s.hint}</option>`)
-        .join("")}</select></label>
-    <button id="reset">Reset numbers</button><button id="copy">Copy numbers</button>
-    <textarea id="numbers" readonly></textarea>`;
+  panel.innerHTML = `<b>${DEV ? "Pace and tuning" : "Pace"}</b> (T to close).
+    ${(DEV ? SLIDERS : [])
+      .map(
+        ([k, label, min, max, st]) =>
+          `<label>${label}: <b id="v_${k}">${tuning[k]}</b><input type="range" id="s_${k}" min="${min}" max="${max}" step="${st}" value="${tuning[k]}"></label>`,
+      )
+      .join("")}
+    ${DEV ? '<button id="reset">Reset numbers</button><button id="copy">Copy numbers</button><textarea id="numbers" readonly></textarea>' : ""}`;
+  panel.querySelector("b")!.after(paceRow());
+  if (!DEV) return;
   const numbers = byId<HTMLTextAreaElement>("numbers");
   const write = () => {
     numbers.value = JSON.stringify(tuning);
@@ -896,17 +1132,6 @@ function buildPanel(): void {
     // Give the keys back to the game after a change.
     input.onchange = () => input.blur();
   }
-  byId<HTMLSelectElement>("pick").onchange = (e) => {
-    const select = e.target as HTMLSelectElement;
-    if (select.value === "") return;
-    const easy = !endless && run.easy;
-    endless = null;
-    practice = true;
-    run = newRun(rules, easy);
-    run.lamps = Number(select.value);
-    select.blur();
-    startStretch();
-  };
   byId("reset").onclick = () => {
     Object.assign(tuning, content.tuning);
     store("tuning", null);
@@ -930,6 +1155,11 @@ function toggleMute(): void {
   byId("mute").textContent = muted ? "Sound off" : "Sound on";
 }
 
+byId("debug").onclick = () => {
+  byId("debug").blur();
+  wakeAudio();
+  debugMenu();
+};
 byId("tune").onclick = () => {
   byId("tune").blur();
   togglePanel();

@@ -23,7 +23,14 @@ import {
   type Level,
   type Tuning,
 } from "../src/core/lamplighter";
-import { forgiveness, replay, solve, type World } from "./lamplighterBot";
+import { seeded } from "../src/core/rng";
+import {
+  forgiveness,
+  replay,
+  solve,
+  type Jump,
+  type World,
+} from "./lamplighterBot";
 
 const { tuning, rules, stretches, pieces } = content;
 const idle = { held: false, pressed: false };
@@ -117,6 +124,35 @@ describe("the twelve lamps", () => {
     expect(r.lives).toBe(7);
   });
 
+  it("changes lives only for a flame out, a full flask or a part's end", () => {
+    for (let seed = 1; seed <= 300; seed++) {
+      const rng = seeded(seed);
+      const r = newRun(rules, seed % 2 === 0);
+      const base = r.easy ? rules.easyLives : rules.lives;
+      for (let n = 0; n < 400 && r.lives > 0 && r.lamps < 12; n++) {
+        const before = r.lives;
+        const oil = r.oil;
+        const roll = rng();
+        if (roll < 0.1) {
+          flameOut(r);
+          expect(r.lives).toBe(before - 1);
+        } else if (roll < 0.6) {
+          const full = takeOil(r, rules, Math.floor(rng() * 9));
+          expect(r.lives).toBe(before + (full ? 1 : 0));
+          if (full) expect([oil, r.oil]).toEqual([rules.oilForLife - 1, 0]);
+        } else if (roll < 0.85) {
+          takeMoth(r, Math.floor(rng() * 3));
+          expect(r.lives).toBe(before);
+        } else {
+          const end = lightLamp(r, rules, 12);
+          const refill = end && r.lamps < 12 ? Math.max(0, base - before) : 0;
+          expect(end?.refilled ?? 0).toBe(refill);
+          expect(r.lives).toBe(before + refill + (end?.bonus ?? 0));
+        }
+      }
+    }
+  });
+
   it("has three moths in each part", () => {
     for (let part = 0; part < content.parts.length; part++)
       expect(
@@ -135,10 +171,22 @@ describe("the twelve lamps", () => {
   });
 });
 
+const { paces } = content;
+const normal = paces.find((p) => p.key === "normal")!.speed;
 const settings = [
-  { name: "standard", pace: 1, wind: 1 },
-  { name: "easier", pace: rules.easyPace, wind: rules.easyWind },
+  { name: "standard", pace: normal, wind: 1 },
+  { name: "easier", pace: normal * rules.easyPace, wind: rules.easyWind },
 ];
+
+/** Presses as the page sees them: on the frames of a 60 Hz screen. */
+function onFrames(jumps: Jump[], speed: number): Jump[] {
+  const q = speed / (60 * STEP);
+  const snap = (s: number) => Math.round(Math.ceil(s / q - 1e-9) * q);
+  return jumps.map((j) => ({
+    at: snap(j.at),
+    hold: Math.max(1, snap(j.at + j.hold) - snap(j.at)),
+  }));
+}
 
 describe("every stretch can be finished", () => {
   const report: Record<string, Record<string, string>> = {};
@@ -146,7 +194,7 @@ describe("every stretch can be finished", () => {
     it(`stretch ${i + 1}`, () => {
       const level = buildStretch(s.road);
       const row: Record<string, string> = {
-        seconds: (lampX(level) / tuning.runSpeed).toFixed(0),
+        seconds: (lampX(level) / (tuning.runSpeed * normal)).toFixed(0),
         oil: String(level.oils.length),
       };
       for (const set of settings) {
@@ -161,15 +209,20 @@ describe("every stretch can be finished", () => {
             forgiveness(w, newHero(), plan!, ms * set.pace) * 100,
           )}%`;
       }
+      // Every moth too, and with presses on screen frames at every pace.
       for (const set of settings) {
-        const w: World = {
-          level,
-          tuning,
-          wind: set.wind,
-          goal: lampX(level),
-          moths: true,
-        };
-        expect(solve(w, newHero()), `${set.name}: moth`).not.toBeNull();
+        const w: World = { level, tuning, wind: set.wind, goal: lampX(level) };
+        for (const moths of [false, true]) {
+          const plan = solve({ ...w, moths }, newHero());
+          expect(plan, `${set.name}: moth`).not.toBeNull();
+          for (const p of paces) {
+            const speed = p.speed * (set.wind < 1 ? rules.easyPace : 1);
+            expect(
+              replay({ ...w, moths }, newHero(), onFrames(plan!, speed)),
+              `${set.name} ${p.name} moths ${moths}`,
+            ).toBe(true);
+          }
+        }
       }
       report[`stretch ${i + 1}`] = row;
       if (i === stretches.length - 1) console.table(report);
@@ -209,8 +262,23 @@ describe("the endless road", () => {
       };
       const plan = solve(w, newHero());
       expect(plan, `seed ${seed}`).not.toBeNull();
+      for (const p of paces) {
+        const top = p.speed * rules.endlessTopPace;
+        expect(
+          replay(w, newHero(), onFrames(plan!, top)),
+          `seed ${seed} ${p.name}`,
+        ).toBe(true);
+      }
       // 33 ms of hand error is 50 ms of game time at top pace.
-      rates.push(forgiveness(w, newHero(), plan!, 50, 40));
+      rates.push(
+        forgiveness(
+          w,
+          newHero(),
+          plan!,
+          33 * normal * rules.endlessTopPace,
+          40,
+        ),
+      );
     }
     const mean = rates.reduce((a, b) => a + b, 0) / rates.length;
     console.log(`endless 700 paces, 33 ms error at top pace: ${mean}`);

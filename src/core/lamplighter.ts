@@ -347,6 +347,8 @@ export interface Run {
   taken: string[];
   /** Moths caught, as "stretch:id". */
   moths: string[];
+  /** The stretch (from 0) of each life lost. */
+  lost: number[];
 }
 
 export interface RunRules {
@@ -367,6 +369,7 @@ export function newRun(rules: RunRules, easy: boolean): Run {
     oil: 0,
     taken: [],
     moths: [],
+    lost: [],
   };
 }
 
@@ -428,6 +431,7 @@ export function lightLamp(
 /** Returns true when no lives are left and the road starts again. */
 export function flameOut(run: Run): boolean {
   run.lives -= 1;
+  run.lost.push(run.lamps);
   return run.lives <= 0;
 }
 
@@ -440,7 +444,8 @@ export function parseRun(text: string | null, stretches: number): Run | null {
     if (r.lamps! >= stretches || r.lives! < 1 || !Array.isArray(r.taken))
       return null;
     const moths = Array.isArray(r.moths) ? r.moths : [];
-    return { ...(r as Run), moths, easy: r.easy === true };
+    const lost = Array.isArray(r.lost) ? r.lost : [];
+    return { ...(r as Run), moths, lost, easy: r.easy === true };
   } catch {
     return null;
   }
@@ -458,17 +463,20 @@ export interface Endless {
   rng: () => number;
   pieces: Piece[];
   last: number;
+  /** Starts as far on as this, so harder pieces join at once. */
+  skip: number;
 }
 
-export function newEndless(seed: number, pieces: Piece[]): Endless {
+export function newEndless(seed: number, pieces: Piece[], skip = 0): Endless {
   const level = addRoad(emptyLevel(), "r16");
-  return { level, rng: seeded(seed), pieces, last: -1 };
+  return { level, rng: seeded(seed), pieces, last: -1, skip };
 }
 
 /** Lays road until it reaches `upTo`. Harder pieces join as it goes. */
 export function extendEndless(e: Endless, upTo: number): void {
   while (e.level.length < upTo) {
-    const tier = e.level.length < 90 ? 0 : e.level.length < 260 ? 1 : 2;
+    const at = e.level.length + e.skip;
+    const tier = at < 90 ? 0 : at < 260 ? 1 : 2;
     const pool = e.pieces
       .map((p, i) => ({ p, i }))
       .filter(({ p, i }) => p.level <= tier && i !== e.last);
