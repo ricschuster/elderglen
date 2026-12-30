@@ -16,7 +16,8 @@ Every recording and track is CC0 or CC-BY with a row in `docs/audio/LICENCES.md`
 | --- | --- | --- |
 | Effects and ambient loops | Real recordings, cut, filtered, mixed and levelled by `scripts/audio/ingest-recorded.mjs` from the recipes in `recorded.mjs` | The synthesised first pass sounded terrible to the owner (note 146) |
 | Short tunes (level up, bundle, hearts, morning, evening) | Our own notes played with sampled harp, marimba, glockenspiel and recorder (same recipes) | Warm, and in one family |
-| Music | Downloaded CC0 and CC-BY tracks in all 18 slots | Owner preference |
+| Music | Downloaded CC0 and CC-BY tracks in 18 slots | Owner preference |
+| The lantern box tune (note 157) | Our own notes (`scripts/audio/music/lantern.mjs`) on the sampled harp and glockenspiel, made by `ingest-recorded.mjs` | The tune is a small machine's own |
 
 The feel is short, soft, warm and natural: wood, soil, water, cloth, leaves. No beeps. Menus are quiet wood and
 paper, footsteps are the quietest of all. The old synthesised recipes stay in `scripts/audio/sfx/` and
@@ -81,6 +82,10 @@ Ids are the event names used in code (`audio.sfx("tool.hoe")`). Group, then ids.
 - Hall: `bundle.item` `bundle.complete`
 - People: `gift.give` `gift.loved` `heart.up` `event.start` `marriage.accept` `wedding.bells` `mail`
 - Day: `day.start` `day.end` `bed.sleep` `clock.chime`
+- Lantern box (note 157): `lantern.jump` `lantern.land` `lantern.oil` `lantern.moth` `lantern.life` (third moth
+  or a full flask) `lantern.lamp` `lantern.flame-out` `lantern.out-of-lives` `lantern.all-lamps` `lantern.wind`
+  `lantern.crack` `lantern.lever` (the box opens). Levels: land -36, jump -34, up to lamp -19 and all lamps -18.
+  Pitched sounds are in D major, the tune's key. `lamp`, `life` and `all-lamps` duck the music.
 - Festival and weather: `festival.start` `festival.cheer` `weather.thunder` `achievement`
 
 Ambient loops (`ambient.<id>`): `birds` `crickets` `rain` `wind` `waves` `drip` `hearth`.
@@ -96,7 +101,12 @@ events (the event data's `music` and `sfx` commands), the wedding, the end of th
 The mapping from a use outcome to a sound, the footstep surface and all selection rules are pure code
 in `src/core/audio.ts` with unit tests.
 
-Every defined id is now hooked. Menu tabs play `ui.tab`, switches in Options `ui.toggle`, a new HUD line
+The lantern box sounds and tune are ready but not yet hooked: its scene (key `lantern-box`) is not built.
+The director already plays the `lantern-box` music while that scene is open (also when paused under a menu),
+with no ambience and no menu open or close sound, and returns to the place's music after. The scene calls
+`audio.sfx("lantern.jump")` and so on itself. There is no separate menu variant of the tune.
+
+Every other defined id is now hooked. Menu tabs play `ui.tab`, switches in Options `ui.toggle`, a new HUD line
 `ui.notify` (skipped when an action already sounded). The director adds `clock.chime` (noon, dusk, midnight),
 `machine.done` and `item.drop` from changes in the world. The morning report plays `sprinkler.run`, the
 animals' calls, `mail` and `achievement`. Felling a tree, ore and geodes, loading a machine, crafting, closing
@@ -109,7 +119,7 @@ hooked either.
 
 Slots (ids): `title`, `spring`, `summer`, `fall`, `winter` (farm by day), `night`, `rain`, `village`,
 `mines`, `beach`, `woods`, `interior`, `festival`, `night-market`, `heart-event`, `wedding`, `bundle`
-(a stinger, no loop), `fishing`. Twelve slots use downloaded CC0 tracks (title, spring, summer, fall, winter, night, rain, village, woods,
+(a stinger, no loop), `fishing`, `lantern-box` (80 s, 120 bpm, -19 LUFS, sampled harp and glockenspiel). Twelve slots use downloaded CC0 tracks (title, spring, summer, fall, winter, night, rain, village, woods,
 beach, interior, and the bundle stinger); six are synthesised placeholders (mines, festival, night-market,
 heart-event, wedding, fishing). Which is which is in
 `docs/audio/LICENCES.md` and `scripts/audio/external.json`.
@@ -117,7 +127,7 @@ heart-event, wedding, fishing). Which is which is in
 Priority, first match wins (`chooseMusic`):
 
 1. Scene overrides: title, options, lobby and farm choice play `title`; heart event scene plays
-   `heart-event` (or the event data's `music` id, mapped through the aliases); wedding scene `wedding`;
+   `heart-event` (or the event data's `music` id, mapped through the aliases); wedding scene `wedding`; the lantern box `lantern-box`;
    the end scene and a completed hall `bundle`; the fishing scene `fishing`.
 2. Festival: on a festival map on a festival day `festival`; the Night Market after its opening time
    (and outdoors in the village) `night-market`.

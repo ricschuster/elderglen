@@ -15,6 +15,9 @@
       "gift.loved",
       "marriage.accept",
       "achievement",
+      "lantern.lamp",
+      "lantern.life",
+      "lantern.all-lamps",
       "festival.start",
       "wedding.bells"
     ]
@@ -29,7 +32,8 @@
     "heart-event": "heart-event",
     "wedding": "wedding",
     "fishing": "fishing",
-    "end": "bundle"
+    "end": "bundle",
+    "lantern-box": "lantern-box"
   },
   "classes": {
     "farm": {

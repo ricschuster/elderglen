@@ -93,6 +93,7 @@ describe("manifest and files", () => {
       "wedding",
       "bundle",
       "fishing",
+      "lantern-box",
     ];
     for (const s of slots) expect(MUSIC[s], s).toBeDefined();
   });
@@ -167,7 +168,7 @@ describe("ids used in code exist in the manifest", () => {
       .join("\n");
     for (const m of text.matchAll(/audio\.sfx\(\s*"([^"]+)"/g)) ids.add(m[1]!);
     for (const m of text.matchAll(
-      /["'`](?:ui|tool|fish|crop|forage|item|world|chest|tree|sprinkler|money|step|door|combat|enemy|player|bomb|mine|animal|cook|craft|machine|eat|drink|bundle|gift|heart|event|marriage|wedding|mail|day|bed|clock|festival|weather)(?:\.[a-z]+)?["'`]/g,
+      /["'`](?:ui|tool|fish|crop|forage|item|world|chest|tree|sprinkler|money|step|door|combat|enemy|player|bomb|mine|animal|cook|craft|machine|eat|drink|bundle|gift|heart|event|marriage|wedding|mail|day|bed|clock|festival|weather|lantern)(?:\.[a-z]+)?["'`]/g,
     ))
       ids.add(m[0].slice(1, -1));
   }
@@ -446,6 +447,38 @@ describe("music selection", () => {
       "fishing",
     );
     expect(chooseMusic(info({ scene: "end" }))).toBe("bundle");
+  });
+  it("plays the lantern box's tune while the box is open, then the inn again", () => {
+    const probe = {
+      day: 1,
+      minutes: 20 * 60,
+      weather: "rainy" as const,
+      mapId: "inn",
+    };
+    const open = situation(["lantern-box"], true, probe)!;
+    expect(open.scene).toBe("lantern-box");
+    expect(chooseMusic(open)).toBe("lantern-box");
+    expect(chooseAmbient(open)).toEqual([]);
+    expect(chooseMusic(situation(["farm"], true, probe)!)).toBe("interior");
+  });
+  it("has every lantern box sound", () => {
+    const ids = [
+      "jump",
+      "land",
+      "oil",
+      "moth",
+      "life",
+      "lamp",
+      "flame-out",
+      "out-of-lives",
+      "all-lamps",
+      "wind",
+      "crack",
+      "lever",
+    ].map((n) => `lantern.${n}`);
+    for (const id of ids) expect(isSfx(id), id).toBe(true);
+    for (const id of ["lantern.jump", "lantern.land"])
+      expect(SFX[id]!.files.length).toBeGreaterThanOrEqual(2);
   });
   it("plays festival music, and the Night Market after it opens", () => {
     expect(
