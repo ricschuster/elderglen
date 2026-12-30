@@ -6,6 +6,7 @@
 import Phaser from "phaser";
 import content from "../content/lamplighter.json";
 import { audio } from "../audio/engine";
+import { clockText } from "../core/clock";
 import { DEBUG_TOOLS } from "../core/debugtools";
 import { newRun, type Run } from "../core/lamplighter";
 import {
@@ -37,6 +38,8 @@ import { loadDeviceSettings } from "./storage";
 import { button, FONT, INK, panel, TEXT, type UiButton } from "./ui-kit";
 
 const { rules } = content;
+/** Midnight, in the clock's minutes. */
+const MIDNIGHT = 24 * 60;
 
 type Page = "menu" | "howto" | "board" | "game" | "paused" | "over" | "won";
 
@@ -92,6 +95,9 @@ export class LanternBoxScene extends Phaser.Scene {
   private labels: Phaser.GameObjects.Text[] = [];
   /** Screen pixels to a picture pixel. */
   private k = 1;
+  /** The time of day, over the picture in play and on the menu's card, while the clock runs. */
+  private timeTag!: Phaser.GameObjects.Text;
+  private timeLine: Phaser.GameObjects.Text | undefined;
   private things: { destroy(): void }[] = [];
   private buttons: { ui: UiButton; choice: Choice }[] = [];
   private focus = 0;
@@ -115,6 +121,10 @@ export class LanternBoxScene extends Phaser.Scene {
     this.labels = [];
     this.held.clear();
     this.pressed = false;
+    // The scene is used again: nothing of the last visit stays chosen.
+    this.page = "menu";
+    this.focus = 0;
+    this.padWas = heldOnPads();
     this.input.addPointer(2);
     // Over everything the farm shows, and it takes no press meant for the game.
     this.add
@@ -126,6 +136,16 @@ export class LanternBoxScene extends Phaser.Scene {
       .image(MENU_W / 2, MENU_H / 2, this.art.key)
       .setDepth(-0.8);
     this.marker = this.add.graphics().setDepth(10);
+    this.timeTag = this.add
+      .text(0, 0, "", {
+        ...TEXT.body,
+        color: INK.ink,
+        backgroundColor: "#f6e3ae",
+        padding: { x: 8, y: 4 },
+      })
+      .setOrigin(0.5, 0)
+      .setDepth(-0.4)
+      .setVisible(false);
     this.listen();
     this.layout();
     this.show("menu");
@@ -196,12 +216,14 @@ export class LanternBoxScene extends Phaser.Scene {
   }
 
   private toMenu(): void {
+    this.game_?.leave();
     this.keepGame();
     this.game_ = null;
     this.show("menu");
   }
 
   private leave(): void {
+    this.game_?.leave();
     this.keepGame();
     this.game_ = null;
     this.scene.stop();
@@ -217,8 +239,38 @@ export class LanternBoxScene extends Phaser.Scene {
     else this.toMenu();
   }
 
+  /**
+   * Alone, the clock stands still at the box. A guest's runs on with the host's (note 157), and
+   * nothing else on this screen would tell them: undefined when it stands still.
+   */
+  private timeWords(): string | undefined {
+    const net = currentSession();
+    if (!(net instanceof GuestSession)) return undefined;
+    // The farm under the box is paused, so the host's time is read from the session itself.
+    const minutes = net.client.minutes ?? this.state.day.clock.minutes;
+    const late = minutes >= MIDNIGHT ? " It is late: time for bed." : "";
+    return late ? `${clockText(minutes)}.${late}` : clockText(minutes);
+  }
+
+  private showTime(): void {
+    const words = this.timeWords();
+    const playing = this.page === "game" || this.page === "paused";
+    this.timeTag.setVisible(!!words && playing);
+    if (!words) return;
+    if (this.timeTag.text !== words) this.timeTag.setText(words);
+    if (this.timeLine && this.timeLine.text !== words)
+      this.timeLine.setText(words);
+    // Between the counters, top left, and the pause button, top right.
+    const w = this.picture.displayWidth;
+    this.timeTag.setPosition(
+      MENU_W / 2 + w * 0.12,
+      MENU_H / 2 - this.picture.displayHeight / 2 + 8,
+    );
+  }
+
   override update(_time: number, delta: number): void {
     this.readPad();
+    this.showTime();
     const playing = this.page === "game" && this.game_;
     const dt = Math.min(delta, 50) / 1000;
     if (playing) {
@@ -303,6 +355,7 @@ export class LanternBoxScene extends Phaser.Scene {
     this.scale.on(Phaser.Scale.Events.RESIZE, resized);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       // Closed from outside (the night, the host gone): keep what there is.
+      this.game_?.leave(false);
       this.keepGame();
       this.game_ = null;
       kb?.off("keydown", down);
@@ -316,23 +369,22 @@ export class LanternBoxScene extends Phaser.Scene {
     });
   }
 
-  /** One button does it all on a gamepad too; Start pauses. */
+  /** A, X or Y jumps on a gamepad too; B goes back and Start pauses. */
   private readPad(): void {
-    const down = new Set<number>();
-    for (const pad of navigator.getGamepads?.() ?? [])
-      pad?.buttons.forEach((b, i) => b.pressed && down.add(i));
-    const newly = (i: number) => down.has(i) && !this.padWas.has(i);
+    const down = heldOnPads();
+    const was = this.padWas;
+    const newly = (i: number) => down.has(i) && !was.has(i);
+    this.padWas = down;
+    if (newly(1) || newly(9)) return this.back();
     if (this.page === "game") {
-      if ([0, 1, 2, 3, 12].some(newly)) this.pressed = true;
-      if ([0, 1, 2, 3, 12].some((i) => down.has(i))) this.held.add("pad");
+      if ([0, 2, 3, 12].some(newly)) this.pressed = true;
+      if ([0, 2, 3, 12].some((i) => down.has(i))) this.held.add("pad");
       else this.held.delete("pad");
     } else {
       if (newly(12)) this.moveFocus(-1);
       if (newly(13)) this.moveFocus(1);
       if (newly(0)) this.choose(this.focus);
     }
-    if (newly(9)) this.back();
-    this.padWas = down;
   }
 
   private moveFocus(step: number): void {
@@ -429,6 +481,7 @@ export class LanternBoxScene extends Phaser.Scene {
     for (const t of this.things) t.destroy();
     this.things = [];
     this.buttons = [];
+    this.timeLine = undefined;
     if (!same) this.focus = 0;
     this.marker.clear();
     if (page === "game") return this.gameButtons();
@@ -507,6 +560,11 @@ export class LanternBoxScene extends Phaser.Scene {
         ? `Lamps lit: ${run.lamps} of ${LAMPS}. Lives: ${run.lives}.`
         : "Carry the flame and light twelve lamps.";
     this.words(line, top + 78);
+    const time = this.timeWords();
+    if (time) {
+      this.words(time, top + 104);
+      this.timeLine = this.things.at(-1) as Phaser.GameObjects.Text;
+    }
     this.choices(
       [
         {
@@ -656,6 +714,14 @@ export class LanternBoxScene extends Phaser.Scene {
       lanternSkip: () => this.game_?.skipToLamp(),
     });
   }
+}
+
+/** The buttons down on any gamepad, by their standard numbers. */
+function heldOnPads(): Set<number> {
+  const down = new Set<number>();
+  for (const pad of navigator.getGamepads?.() ?? [])
+    pad?.buttons.forEach((b, i) => b.pressed && down.add(i));
+  return down;
 }
 
 const copy = (run: Run): Run => ({

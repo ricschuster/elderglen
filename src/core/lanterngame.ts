@@ -74,6 +74,13 @@ export class LanternGame {
   /** How far along the road the flags have been heard. */
   private flagX = 0;
   private events: LanternEvent[] = [];
+  /** The run's counts when this stretch began, to go back to if it is left. */
+  private mark = {
+    lives: 0,
+    oil: 0,
+    taken: [] as string[],
+    moths: [] as string[],
+  };
 
   private constructor(readonly run: Run | null) {}
 
@@ -148,6 +155,12 @@ export class LanternGame {
 
   private startStretch(): void {
     const run = this.run!;
+    this.mark = {
+      lives: run.lives,
+      oil: run.oil,
+      taken: [...run.taken],
+      moths: [...run.moths],
+    };
     this.level = buildStretch(stretches[run.lamps]!.road);
     this.hero = newHero();
     // Oil and moths caught before stay caught.
@@ -336,6 +349,23 @@ export class LanternGame {
       this.timer = 3.5;
     }
     this.events.push("save");
+  }
+
+  /**
+   * The box is left during a stretch. In the air that is a fall (`byChoice`: not when the night
+   * or a lost host closes the box). On the ground nothing is lost, and the oil, moths and lives
+   * of this try go back to what they were, as the stretch begins again.
+   */
+  leave(byChoice = true): void {
+    const run = this.run;
+    if (!run || this.phase !== "play") return;
+    if (byChoice && !this.hero.grounded) return this.goOut();
+    Object.assign(run, {
+      lives: this.mark.lives,
+      oil: this.mark.oil,
+      taken: [...this.mark.taken],
+      moths: [...this.mark.moths],
+    });
   }
 
   /** Dev and playtests: on to the lamp of this stretch. */

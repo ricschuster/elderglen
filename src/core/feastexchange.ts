@@ -1,3 +1,4 @@
+import { giftable } from "./giftable";
 import data from "../content/feast-exchange.json";
 import { dateOf } from "./calendar";
 import { festivalLayout } from "./festivalroutes";
@@ -200,7 +201,8 @@ export function feastGive(
   held: string | undefined,
   hallRestored: boolean,
 ): FeastResult | undefined {
-  if (!held || g.inventory.count(held) <= 0) return undefined;
+  if (!held || !giftable(held) || g.inventory.count(held) <= 0)
+    return undefined;
   if (!lanternOn(g, mapId, hallRestored, id)) return undefined;
   const r = g.friendship.giftFeast(id, held, EXCHANGE_MULTIPLIER);
   if (!r.ok) return undefined;

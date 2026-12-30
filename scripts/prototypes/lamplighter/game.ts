@@ -199,6 +199,8 @@ function pause(): void {
 }
 
 function toMenu(): void {
+  // Leaving in the air is a fall, as at the box in the game.
+  game?.leave();
   keepGame();
   game = null;
   debug = false;
@@ -567,7 +569,10 @@ addEventListener("blur", lost);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) lost();
 });
-addEventListener("pagehide", keepGame);
+addEventListener("pagehide", () => {
+  game?.leave(false);
+  keepGame();
+});
 
 let padWas = new Set<number>();
 /** One button does it all on a gamepad too; Start pauses. */
@@ -687,6 +692,10 @@ function layout(): void {
       return graphics;
     },
   };
+  // The corner buttons sit inside the picture, clear of its frame.
+  const corner = byId("corner");
+  corner.style.top = `${(height - h) / 2 / dpr + 6}px`;
+  corner.style.right = `${(width - w) / 2 / dpr + 6}px`;
   const margin = Math.min((width - w) / 2, (height - h) / 2);
   drawCabinetFrame(
     graphics as unknown as Phaser.GameObjects.Graphics,

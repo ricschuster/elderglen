@@ -91,8 +91,10 @@ options; what moths are for was not clear.
   pace choice and the prototype's debug screen do not ship.
 - The picture is 384 by 216; its words are drawn over it at the screen's own resolution, like the menu's (owner,
   2026-12-30). The standalone page is built from the same code.
-- The clock stands still when playing alone and runs on while a guest plays. The box keeps a run when left; leaving just
-  before a fall therefore keeps the life.
+- The clock stands still when playing alone and runs on while a guest plays; a guest sees the time on the box, with a
+  line from midnight.
+- **Leaving** (owner's review, 2026-12-30): in the air it counts as the fall. On the ground it is free and goes back to the
+  last lit lamp; oil, moths and lives won since the stretch began go back too.
 - **Achievements** (note 38), named to fit a box: The Twelfth Lamp Lit, and Never Went Out (secret, standard setting). Their
   hats have no art, so neither gives a hat; the box as furniture is the reward.
 
