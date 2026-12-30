@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { SR, LOOP_PAD, dcBlock, padLoop } from "./lib/dsp.mjs";
 import { decodeFile, encodeOgg, measureLufs } from "./lib/encode.mjs";
+import { LEVEL_DB, PEAK_DB, biquad, level, peakAbs } from "./lib/level.mjs";
 import { SFX, AMBIENT, INSTRUMENTS } from "./recorded.mjs";
 import { DEFS_A } from "./sfx/defs-a.mjs";
 import { DEFS_B } from "./sfx/defs-b.mjs";
@@ -23,36 +24,11 @@ if (!dir) {
   console.error("usage: ingest-recorded.mjs <source folder> [--only id,id]");
   process.exit(2);
 }
-/** Loudest 100 ms of every effect file, and the peak that may cost (encodeOgg rounds off above -3.6). */
-const LEVEL_DB = -17;
-const PEAK_DB = -1;
-
 const cache = new Map();
 const source = (id) => {
   if (!cache.has(id)) cache.set(id, decodeFile(join(dir, `${id}.wav`), 1, SR));
   return cache.get(id);
 };
-const peakOf = (x) => x.reduce((a, v) => Math.max(a, Math.abs(v)), 1e-9);
-/** Second order Butterworth low or high pass (stable up to half the sample rate). */
-function biquad(x, fc, mode) {
-  const w = (2 * Math.PI * fc) / SR;
-  const c = Math.cos(w);
-  const al = Math.sin(w) / Math.SQRT2;
-  const k = mode === "lp" ? 1 - c : 1 + c;
-  const b0 = k / 2 / (1 + al);
-  const b1 = (mode === "lp" ? k : -k) / (1 + al);
-  const a1 = (-2 * c) / (1 + al);
-  const a2 = (1 - al) / (1 + al);
-  const y = new Float32Array(x.length);
-  let z1 = 0;
-  let z2 = 0;
-  for (let i = 0; i < x.length; i++) {
-    y[i] = b0 * x[i] + z1;
-    z1 = b1 * x[i] - a1 * y[i] + z2;
-    z2 = b0 * x[i] - a2 * y[i];
-  }
-  return y;
-}
 /** Two passes each, 24 dB per octave, so rumble and hiss are gone, not only lower. */
 function filter(x, { hp, lp }) {
   if (hp) x = biquad(biquad(x, hp, "hp"), hp, "hp");
@@ -91,7 +67,7 @@ function layer(l) {
       Math.abs(k - midi) < Math.abs(a - midi) ? k : a,
     );
     const src = source(INSTRUMENTS[inst][near]);
-    const thr = peakOf(src) * 0.05;
+    const thr = peakAbs(src) * 0.05;
     const on = Math.max(
       0,
       src.findIndex((v) => Math.abs(v) > thr) / SR - 0.004,
@@ -104,20 +80,8 @@ function layer(l) {
     x = cut(source(src), at, len, o.r ?? 1);
     x = fade(filter(x, o), o.fi ?? 3, o.fo ?? Math.min(80, len * 400));
   }
-  const g = 10 ** ((o.g ?? 0) / 20) / peakOf(x);
+  const g = 10 ** ((o.g ?? 0) / 20) / peakAbs(x);
   return { x: x.map((v) => v * g), at: Math.round((o.t ?? 0) * SR) };
-}
-/** Loudest 100 ms in dB, with the low end taken down roughly as the ear does (A curve). */
-function level(x) {
-  const y = biquad(x, 400, "hp");
-  const w = Math.round(0.1 * SR);
-  let s = 0;
-  let best = 0;
-  for (let i = 0; i < y.length; i++) {
-    s += y[i] ** 2 - (i >= w ? y[i - w] ** 2 : 0);
-    best = Math.max(best, s);
-  }
-  return 10 * Math.log10(best / w + 1e-12);
 }
 function mix(layers) {
   const ls = layers.map(layer);
@@ -126,7 +90,7 @@ function mix(layers) {
     for (let i = 0; i < x.length; i++) y[at + i] += x[i];
   dcBlock(y);
   // Head trim: start 4 ms before the sound first reaches a twentieth of its peak.
-  const thr = peakOf(y) * 0.05;
+  const thr = peakAbs(y) * 0.05;
   const on = y.findIndex((v) => Math.abs(v) > thr);
   let end = y.length;
   while (end > on && Math.abs(y[end - 1]) < thr * 0.04) end--;
@@ -152,7 +116,7 @@ for (const [id, d] of Object.entries(SFX)) {
   // One level for all takes of an id: the loudest every take can reach.
   const db = Math.min(
     LEVEL_DB,
-    ...takes.map((x) => level(x) + PEAK_DB - 20 * Math.log10(peakOf(x))),
+    ...takes.map((x) => level(x) + PEAK_DB - 20 * Math.log10(peakAbs(x))),
   );
   const files = takes.map((x, i) => {
     const f = `sfx/${id}${takes.length > 1 ? `_${i + 1}` : ""}.ogg`;
