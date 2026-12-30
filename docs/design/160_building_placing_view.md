@@ -39,3 +39,22 @@ and red squares, a cancel button at the bottom right, no side panel.
 
 A guest can do the same at the carpenter's. Others see that player standing at the counter all the time. The host judges the spot
 again, as today.
+
+## Built (2026-12-30)
+
+- **How.** `PlacementScene` is the farm scene under its own key. It paints the farm through the same functions as play
+  (`standingMap`, `paintMap`, `makeLight`, `render`, `drawGlow` in `FarmScene.ts`) and starts nothing else. The play
+  scene stays paused at the counter, on its own map and tile, so the save, the clock, the music and what other players see
+  still come from there. Restarting the play scene on the farm was the other way; it was dropped, because every one of
+  those would have needed a rule of its own.
+- **Pure part.** `src/core/placeview.ts`: the first spot, the squares and the sign's words, what a press means, and how the
+  view moves and stops.
+- **Squares.** A wash under the building, and over everything, the night too, a rim and the red cross. When a spot would wall
+  off a way out, all its squares are red. A cabin's mailbox tile has a square of its own, since it counts.
+- **At night** a second, fainter picture of the building lies over the dark, or a snowy roof could not be seen.
+- **Mouse.** The first click after the arrow keys only brings the spot to the pointer; the next one builds.
+- **Not shown:** the animals and the pet stand still. Villagers and other players who are on the farm are not drawn.
+- **Closing.** If the counter closes, the night's report comes or the host is lost, the view goes too.
+- **With other players** the farm is drawn and the spot judged again once a second. Not tried in a real shared game yet.
+- **Check.** `scripts/playtest/carpenter-buildings.mjs`, by case with `ONLY=`. Pictures in `art-source/build/review/`:
+  `place-view-*.png`.

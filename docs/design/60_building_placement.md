@@ -5,6 +5,9 @@ Status: draft. Decided with the owner on 2026-11-06. The coop, barn and stable a
 settles how the player places, moves and removes farm buildings: the stable
 (`59_horse.md`) first, and likely the coop and barn (`23_animals.md`).
 
+**Its placing screen (the coloured map) is replaced since 2026-12-30** by the real farm, `160_building_placing_view.md`; the
+rules here on what blocks a spot, prices, moving and taking down stand.
+
 ## Decisions (owner, 2026-11-06)
 
 - **The player places a building on any free spot** of the farm, as Stardew. The
