@@ -80,3 +80,24 @@ options; what moths are for was not clear.
 
 - Numbers (speed, jump, oil for a life, villagers' distances): tuned once the plain version can be played.
 - Sketch: `art-source/build/review/inn-game-1-lantern-box.png` (rough, not final art).
+
+## Done means (goal set by the owner, 2026-12-30)
+
+The goal: finish the game so that we can be 95 percent sure it fits Elderglen. Each line needs proof, not a feeling.
+
+| Area | Finished when |
+| --- | --- |
+| Found | The box stands in the inn's common room, blocks no route or seat, and the use hint names it |
+| Played | Keys, mouse and touch work in the game itself; Esc and the back button leave; the farm carries on where it was |
+| Understood | A fresh tester who has read nothing can say what oil, moths, lives and lamps do after one run |
+| Fair | Every stretch, moth and endless piece can be done at the shipped speed; difficulty rises without a spike |
+| Kind | The easier setting wins the same prize; nothing in the main game asks for it; losing costs nothing |
+| Remembered | Lamps, lives, oil, moths and best scores are saved for each player; old saves load |
+| Rewarded | The box comes by letter the next day, once, can be placed and played at home; both achievements work |
+| Together | A guest can play while the host carries on, and gets their own prize |
+| Looks | Own art in the game's palette, passed by a reviewer who did not draw it |
+| Sounds | Own sounds and tune, under the game's volume settings |
+| Reads | Plain, clear text in the game's style and lettering; wiki and guide pages updated |
+| Safe | All checks pass, and a playtest script covers it |
+
+What only the owner can confirm: how the finished version feels under the thumb. That is asked for at the end.
