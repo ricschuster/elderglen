@@ -61,7 +61,7 @@ import { chestKey, chestOpenKey } from "./art";
 import { footShadow } from "./shadows";
 import { tileOf } from "../core/movement";
 import { hallRestored } from "../core/bundles";
-import { hatById } from "../core/hats";
+import { hatById, HAT_HOW } from "../core/hats";
 import { DEV_SPEED, PLAYER } from "./farm-consts";
 import { TICK_MINUTES, TICK_MS } from "./farm-consts";
 import type { FarmScene } from "./FarmScene";
@@ -402,7 +402,7 @@ export function updateHunt(farm: FarmScene, dt: number): void {
   const won = awardHuntPrize(farm.state, s);
   if (won)
     line +=
-      ` ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}.` : ""}${won.packet ? " You get a rare seed packet." : ""}`.replace(
+      ` ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ${HAT_HOW}` : ""}${won.packet ? " You get a rare seed packet." : ""}`.replace(
         / +/g,
         " ",
       );

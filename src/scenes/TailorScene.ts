@@ -1,3 +1,4 @@
+import { HAT_HOW } from "../core/hats";
 import { withArticle } from "../core/itemwords";
 import Phaser from "phaser";
 import { paintPlayer } from "./art";
@@ -95,7 +96,7 @@ export class TailorScene extends Phaser.Scene {
             run: () =>
               this.act(
                 { kind: "tailor-sew", item },
-                `You sew ${withArticle(pieceName(row.kind, row.id).toLowerCase())}.`,
+                `You sew ${withArticle(pieceName(row.kind, row.id).toLowerCase())}.${row.kind === "hat" ? ` ${HAT_HOW}` : ""}`,
               ),
           },
         ],

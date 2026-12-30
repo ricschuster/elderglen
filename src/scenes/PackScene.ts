@@ -188,6 +188,9 @@ export class PackScene extends Phaser.Scene {
       if (this.wornKey === undefined) this.tap(this.cursor);
       else this.tapWorn(this.wornKey);
     });
+    // Said once on opening: the first slot's name stands on this line otherwise.
+    if (this.worn.hatWaiting)
+      this.flash = "You have a hat to wear. Pick the hat slot by your farmer.";
     this.refresh();
   }
 

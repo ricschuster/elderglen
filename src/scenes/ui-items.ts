@@ -41,6 +41,11 @@ export interface CellLook {
   wanted?: boolean;
   /** Words to show in place of an icon the item does not have. */
   short?: string;
+  /** A picture of the caller's own at the cell's middle, for what is not an item. */
+  art?: (
+    x: number,
+    y: number,
+  ) => Phaser.GameObjects.Image | Phaser.GameObjects.Graphics;
 }
 
 export interface ItemCell {
@@ -62,12 +67,14 @@ export function itemCell(
 ): ItemCell {
   const size = 16 * unit;
   const back = slot(scene, x, y, look.selected ? "selected" : "empty", unit);
-  const icon = look.item
-    ? itemIcon(scene, x + size / 2, y + size / 2, look.item, size * 0.75)
-    : undefined;
+  const icon =
+    look.art?.(x + size / 2, y + size / 2) ??
+    (look.item
+      ? itemIcon(scene, x + size / 2, y + size / 2, look.item, size * 0.75)
+      : undefined);
   if (look.dimmed) icon?.setAlpha(0.35);
-  if (look.hidden)
-    icon?.setTint(COLOR.ink).setTintMode(Phaser.TintModes.FILL).setAlpha(0.3);
+  if (look.hidden && icon instanceof Phaser.GameObjects.Image)
+    icon.setTint(COLOR.ink).setTintMode(Phaser.TintModes.FILL).setAlpha(0.3);
   const words =
     !icon && look.short
       ? scene.add

@@ -1,3 +1,4 @@
+import { HAT_HOW } from "../core/hats";
 import Phaser from "phaser";
 import { ACHIEVEMENTS, buyHat, hatsOnSale } from "../core/achievements";
 import type { GameState } from "../core/save";
@@ -50,7 +51,7 @@ export class AchievementsScene extends Phaser.Scene {
           text: "Buy",
           run: () => {
             this.message.setText(
-              buyHat(g, a.hat.id) ?? `You bought the ${a.hat.name}.`,
+              buyHat(g, a.hat.id) ?? `You bought the ${a.hat.name}. ${HAT_HOW}`,
             );
             this.refresh();
           },

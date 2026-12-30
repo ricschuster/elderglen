@@ -14,6 +14,7 @@ import {
   type FarmView,
   type GroupId,
   type Page,
+  type RowsGroupId,
 } from "./debug-pages";
 import { iconKey } from "./art";
 import { fitIcon } from "./icon-fit";
@@ -24,6 +25,7 @@ import { button, COLOR, TEXT } from "./ui-kit";
 /** The registry keys that keep the menu where it was left. */
 const GROUP_KEY = "debugGroup";
 const ITEMS_KEY = "debugItems";
+const HATS_KEY = "debugHats";
 const PAGE_X = 176;
 
 /**
@@ -105,8 +107,8 @@ export class DebugScene extends Phaser.Scene {
     this.stack = [];
     this.message.setText("");
     this.hint.setText(
-      group === "items"
-        ? "Type: search   Enter: give   Tab: next group   Esc: clear, close"
+      group === "items" || group === "hats"
+        ? `Type: search   Enter: ${group === "hats" ? "wear" : "give"}   Tab: next group   Esc: clear, close`
         : "Arrows: move   1-5: press   Tab: next group   Esc: back, close",
     );
     this.drawSide();
@@ -119,11 +121,14 @@ export class DebugScene extends Phaser.Scene {
     this.menu = undefined;
     this.itemsPage?.destroy();
     this.itemsPage = undefined;
-    if (this.group === "items") {
-      let memory = this.registry.get(ITEMS_KEY) as ItemsMemory | undefined;
+    if (this.group === "items" || this.group === "hats") {
+      const wear = this.group === "hats";
+      const key = wear ? HATS_KEY : ITEMS_KEY;
+      let memory = this.registry.get(key) as ItemsMemory | undefined;
       if (!memory) {
-        memory = { query: "", group: undefined, quality: "normal" };
-        this.registry.set(ITEMS_KEY, memory);
+        const group = wear ? "Hats" : undefined;
+        memory = { query: "", group, quality: "normal" };
+        this.registry.set(key, memory);
       }
       this.itemsPage = new ItemsPage(
         this,
@@ -131,6 +136,7 @@ export class DebugScene extends Phaser.Scene {
         memory,
         (text) => this.message.setText(text),
         () => this.back(),
+        wear,
       );
     } else {
       const page = this.page();
@@ -147,8 +153,7 @@ export class DebugScene extends Phaser.Scene {
 
   private page(): Page {
     return (
-      this.stack.at(-1) ??
-      groupPage(this.host(), this.group as Exclude<GroupId, "items">)
+      this.stack.at(-1) ?? groupPage(this.host(), this.group as RowsGroupId)
     );
   }
 
@@ -156,22 +161,22 @@ export class DebugScene extends Phaser.Scene {
     for (const o of this.side.splice(0)) o.destroy();
     DEBUG_GROUPS.forEach((g, i) => {
       const x = 44;
-      const y = 80 + i * 41;
+      const y = 80 + i * 37;
       this.side.push(
-        button(this, x, y, 124, 40, "", () =>
+        button(this, x, y, 124, 36, "", () =>
           this.time.delayedCall(0, () => this.show(g.id)),
         ),
       );
       const key = iconKey(g.icon());
       if (key)
-        this.side.push(fitIcon(this.add.image(x + 22, y + 19, key), key, 28));
+        this.side.push(fitIcon(this.add.image(x + 22, y + 17, key), key, 28));
       this.side.push(
-        this.add.text(x + 44, y + 18, g.label, TEXT.body).setOrigin(0, 0.5),
+        this.add.text(x + 44, y + 16, g.label, TEXT.body).setOrigin(0, 0.5),
       );
       if (g.id === this.group)
         this.side.push(
           this.add
-            .rectangle(x, y, 124, 40, 0, 0)
+            .rectangle(x, y, 124, 36, 0, 0)
             .setOrigin(0)
             .setStrokeStyle(4, COLOR.gold),
         );
