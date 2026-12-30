@@ -1,0 +1,363 @@
+{
+  "tuning": {
+    "runSpeed": 6,
+    "jumpHeight": 3.2,
+    "holdTime": 0.22,
+    "gravity": 45,
+    "holdGravity": 0.35,
+    "fallGravity": 1.35,
+    "coyoteTime": 0.1,
+    "bufferTime": 0.12,
+    "wind": 0.25,
+    "crumbleTiles": 2.8
+  },
+  "rules": {
+    "lives": 3,
+    "easyLives": 5,
+    "easyPace": 0.8,
+    "easyWind": 0.5,
+    "oilForLife": 10,
+    "endlessTopPace": 1.5,
+    "endlessRampTiles": 900,
+    "partSize": 3,
+    "partMoths": 3,
+    "oilPoints": 5,
+    "mothPoints": 25
+  },
+  "board": [
+    {
+      "name": "Toby",
+      "score": 60
+    },
+    {
+      "name": "Dilly",
+      "score": 110
+    },
+    {
+      "name": "Podge",
+      "score": 170
+    },
+    {
+      "name": "Pim",
+      "score": 240
+    },
+    {
+      "name": "Hattie",
+      "score": 320
+    },
+    {
+      "name": "Alder",
+      "score": 420
+    },
+    {
+      "name": "Wren",
+      "score": 540
+    },
+    {
+      "name": "Marl",
+      "score": 680
+    },
+    {
+      "name": "Cuthbert",
+      "score": 850
+    },
+    {
+      "name": "Rundahl",
+      "score": 1100
+    },
+    {
+      "name": "Korvi",
+      "score": 1500
+    },
+    {
+      "name": "Maren",
+      "score": 2200
+    }
+  ],
+  "stretches": [
+    {
+      "hint": "Tap to jump.",
+      "road": [
+        "r16 g2 r12",
+        "o1 r6 g2 o2@-1 r12",
+        "g2 r11 *2",
+        "o1 r5 o1 r5",
+        "g2.5 o2@-1 r12",
+        "g2 r10 *2",
+        "o2.8 r12",
+        "g2.5 f4.4@-1.25 r11 g2 r11",
+        "g3 o2@-1.5 r12"
+      ]
+    },
+    {
+      "hint": "Hold to jump further.",
+      "road": [
+        "r12 g2 r10",
+        "g3.5 o2.5@-2 r12",
+        "g1.5 r9 *2",
+        "o3 r8 g4 r12",
+        "g2 r8 g3.5 r10",
+        "o3 r10",
+        "g1.5 r6 g1.5 r10",
+        "g4 f4.4@-2 o3@-2 r12",
+        "g2.5 r9 *2",
+        "g4 r12 g1.5 o1 r9",
+        "g3.5 r10"
+      ]
+    },
+    {
+      "hint": "Jump up the steps. You may run off a ledge.",
+      "road": [
+        "r12 u1 r10",
+        "d1 r8 u1 r8",
+        "u1 r10",
+        "o3 r6 d2 r10",
+        "g2 u1 r9",
+        "g2.5 u0.5 r9",
+        "o2.5 r8 d1 r8",
+        "u2 o1 r12",
+        "d1 g2 r10",
+        "d1 r8 u1.5 r10",
+        "g3 f4.4@-1.5 o2@-1.5 r10",
+        "d1.5 r10 u1 r10 d1 r10",
+        "g2.5 u1 r10 g2.5 d1 r12"
+      ]
+    },
+    {
+      "hint": "Loose stones will trip you.",
+      "road": [
+        "r14 s r10",
+        "s r9 *2",
+        "o2.5 s r10",
+        "g2 r9 s r9",
+        "s r5 s r10",
+        "u1 r8 s r8 d1 r8",
+        "o3 r8 g3 f4.4@-1.5 r9",
+        "s s r10",
+        "g2.5 r8 s r8 *2",
+        "o1 r4 s o2.5 r4 s r9",
+        "s s r12"
+      ]
+    },
+    {
+      "hint": "Gaps, steps and stones.",
+      "road": [
+        "r12 g3 r8 s r8",
+        "u1 r7 g2 r8",
+        "s r6 d1 r8",
+        "o3 r6 g4 r10",
+        "u1 r6 u1 r8",
+        "s o2.5 r7 g3 d2 r10",
+        "g2 r6 g2 r6 g2 r10",
+        "s r6 u1 o1 r8",
+        "g3.5 f4.4@-1.75 d1 r10",
+        "s s r8 g3.5 o2.5@-2 r10",
+        "s r9 g2 u1 r8 d1 r10"
+      ]
+    },
+    {
+      "hint": "Cracked ground falls. Do not linger.",
+      "road": [
+        "r14 c3 r10",
+        "g2 r8 c5 r10",
+        "o2 r6 c3 g2 r10",
+        "u1 c4 r8 d1 r8",
+        "g3 c3 r9",
+        "o3 r6 c3 g2.5 c3 r10",
+        "s r8 c5.5 r10",
+        "g2 f4.4@-1 c4 g2 r10",
+        "c3 u1 r9 d1 r8",
+        "g3.5 o2@-2 r8 s r8",
+        "c3 g2 c3 g2 r12"
+      ]
+    },
+    {
+      "hint": "Hop on the moving boards.",
+      "road": [
+        "r14 m7 r12",
+        "s r9 g2 r8",
+        "m7 o1 r10",
+        "u1 r8 m8 r10",
+        "o3 r8 d1 r8",
+        "m8 r8 s r9",
+        "g3 f4.4@-1.5 r8 m9 r10",
+        "c3 r8 m7 r10",
+        "o2.5 r6 m8 o1 r12",
+        "s r9 m9 r10"
+      ]
+    },
+    {
+      "hint": "The flag shows the wind. It carries your jump further.",
+      "road": [
+        "r12 w+ r8 g3 r12",
+        "g4.5 o2.5@-2 r12",
+        "g4.6 r12 w0 r8",
+        "g2.5 r8 s r10",
+        "w+ r8 g4.6 r12",
+        "o3 r8 g4.5 r12",
+        "w0 r8 u1 r8 m8 r8 d1 r8",
+        "w+ r8 s r10 g4.6 f4.4@-2.5 r12",
+        "u1 r9 g4 r12",
+        "d1 r8 g4.6 o2@-2.5 r12 w0 r8"
+      ]
+    },
+    {
+      "hint": "A wind against you shortens the jump. Hold longer.",
+      "road": [
+        "r12 w- r8 g2 r10",
+        "g2.5 o2@-1 r10",
+        "g2.8 r10 w0 r8",
+        "g4 r8 s r8",
+        "w- r8 s r8 g2.8 r10",
+        "u1 r8 d1 r8",
+        "o2 r6 c3 r8 g2.5 r10",
+        "w0 r8 m7 r8",
+        "w- r8 g2 f4.4@-1 r8 g2 r10",
+        "g2.8 r8 w0 r8",
+        "g4 o3@-2 r8 w- r8 g2.8 r10 w0 r10"
+      ]
+    },
+    {
+      "hint": "Stones, boards and cracked ground.",
+      "road": [
+        "r12 s r7 c4 r8",
+        "g3.5 r7 s r8",
+        "m8 r7 u1.5 r8",
+        "c3 g2 r7 d1.5 r8",
+        "s s r7 m9 r8",
+        "o3 r6 g4 c3 r8",
+        "w+ r8 g4.5 f4.4@-2.25 r7 s r9 w0 r6",
+        "u1 c4.5 r8 d1 r8",
+        "g2 r5 g2 r5 g3 r9",
+        "m8 s r7 m7 o2 r10"
+      ]
+    },
+    {
+      "hint": "Watch the flags.",
+      "road": [
+        "r12 w- r8 g2.8 r8 s r8 w0 r6",
+        "w+ r8 g4.5 r8 g4.5 r10 w0 r6",
+        "c4 g2.5 r7 u2 r8",
+        "d1 s r7 d1 r8",
+        "m9 r7 g3 u1 r7 d1 r8",
+        "o3 r6 g4 r7 s r7",
+        "w- r8 c3 r7 g2.8 f4.4@-1.5 r8 w0 r6",
+        "m8 c3 r8 s r8",
+        "g2 c3 g2 c3 g2 r10",
+        "w+ r8 g5 o2@-2.5 r10 w0 r8"
+      ]
+    },
+    {
+      "hint": "The last lamp.",
+      "road": [
+        "r12 g3 r6 s r7",
+        "u1 c4 g2 r7 d1 r8",
+        "m9 r6 s s r8",
+        "w+ r8 g5 r7 c4 r8 w0 r6",
+        "g2 r4 g2 r4 g2 r8",
+        "u1.5 r7 u1.5 r7 g3 d3 r9",
+        "w- r8 s r7 g3 r8 w0 r6",
+        "c3 m8 r7",
+        "o3 r6 g4 f4.4@-2 r7 m7 r7",
+        "s r6 c5 g2.5 r8",
+        "g4 o3@-2 r12"
+      ]
+    }
+  ],
+  "pieces": [
+    {
+      "level": 0,
+      "road": "r4 g2 r4"
+    },
+    {
+      "level": 0,
+      "road": "r4 g3 o2@-1.5 r4"
+    },
+    {
+      "level": 0,
+      "road": "r4 s r4"
+    },
+    {
+      "level": 0,
+      "road": "r4 u1 r7 d1 r3"
+    },
+    {
+      "level": 0,
+      "road": "r4 o2.5 r6"
+    },
+    {
+      "level": 1,
+      "road": "r4 g4 r4"
+    },
+    {
+      "level": 1,
+      "road": "r4 s s r4"
+    },
+    {
+      "level": 1,
+      "road": "r4 c4 r4"
+    },
+    {
+      "level": 1,
+      "road": "r4 g2 u1 r7 d1 r3"
+    },
+    {
+      "level": 1,
+      "road": "r5 m7 r5"
+    },
+    {
+      "level": 1,
+      "road": "r4 w+ r8 g4.5 r7 w0 r3"
+    },
+    {
+      "level": 2,
+      "road": "r4 g2 r5 g2 r4"
+    },
+    {
+      "level": 2,
+      "road": "r4 c3 g2 c3 r4"
+    },
+    {
+      "level": 2,
+      "road": "r5 m9 r5"
+    },
+    {
+      "level": 2,
+      "road": "r4 u2 o1 r8 d2 r4"
+    },
+    {
+      "level": 2,
+      "road": "r4 w- r8 g3 r7 w0 r3"
+    },
+    {
+      "level": 2,
+      "road": "r4 g3.5 r7 s r4"
+    },
+    {
+      "level": 0,
+      "road": "r4 f4.4 r6"
+    },
+    {
+      "level": 1,
+      "road": "r4 g3 f4.5@-1.5 r5"
+    }
+  ],
+  "parts": [
+    {
+      "name": "The low road",
+      "look": "rolling"
+    },
+    {
+      "name": "The old stones",
+      "look": "crags"
+    },
+    {
+      "name": "The windy ridge",
+      "look": "peaks"
+    },
+    {
+      "name": "The high road",
+      "look": "woods"
+    }
+  ]
+}
