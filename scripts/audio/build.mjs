@@ -9,6 +9,7 @@ import { DEFS_A } from "./sfx/defs-a.mjs";
 import { DEFS_B } from "./sfx/defs-b.mjs";
 import { AMBIENT } from "./sfx/ambient.mjs";
 import { TRACKS } from "./music/tracks.mjs";
+import { LANTERN_SFX } from "./sfx/lantern.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -32,6 +33,8 @@ for (const d of AMBIENT)
   if (!external.ambient?.[d.id]) tasks.push({ kind: "ambient", id: d.id });
 for (const t of TRACKS)
   if (!external.music[t.id]) tasks.push({ kind: "music", id: t.id });
+for (const d of LANTERN_SFX) tasks.push({ kind: "lantern-sfx", id: d.id });
+tasks.push({ kind: "lantern-music", id: "lantern-box" });
 const todo = tasks.filter(
   (t) => (!only || only.includes(t.id)) && (!onlyKind || t.kind === onlyKind),
 );
@@ -93,6 +96,18 @@ for (const d of SFX) {
     cooldownMs: d.cooldownMs,
   };
 }
+for (const d of LANTERN_SFX) {
+  const r = results.get(`lantern-sfx:${d.id}`);
+  const was = old.sfx?.[d.id];
+  if (!r && !was) throw new Error(`not rendered yet: ${d.id}`);
+  manifest.sfx[d.id] = {
+    files: r?.files ?? was.files,
+    gain: r?.gain ?? was.gain,
+    pitch: d.pitch,
+    gainJitter: d.gainJitter,
+    cooldownMs: d.cooldownMs,
+  };
+}
 const loops = (kind, id) => {
   const r = results.get(`${kind}:${id}`) ?? old[kind]?.[id];
   if (!r || r.loopStart === undefined)
@@ -121,6 +136,17 @@ for (const t of TRACKS) {
     source: ext ? "downloaded" : "synth",
   };
 }
+const lantern =
+  results.get("lantern-music:lantern-box") ?? old.music?.["lantern-box"];
+if (!lantern) throw new Error("not rendered yet: lantern-box");
+manifest.music["lantern-box"] = {
+  file: "music/lantern-box.ogg",
+  gain: 1,
+  loop: true,
+  loopStart: +lantern.loopStart.toFixed(4),
+  loopEnd: +lantern.loopEnd.toFixed(4),
+  source: "synth",
+};
 writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + "\n");
 console.log(
   `rendered ${todo.length} tasks in ${((Date.now() - t0) / 1000).toFixed(1)}s, manifest written`,

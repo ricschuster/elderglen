@@ -169,3 +169,30 @@ Harp, marimba, glockenspiel, recorder and log drum are single notes that play ou
 | sfx/ui.open.ogg, sfx/ui.close.ogg, sfx/ui.tab.ogg | Underlining Stroke on Paper | zembacraftworks | CC0 | <https://freesound.org/s/428338/> |
 
 <!-- recordings end -->
+
+## Our own: the lantern box
+
+The sounds and the tune of the lantern box (design 157) are synthesised by this project from
+`scripts/audio/sfx/lantern.mjs` and `scripts/audio/music/lantern.mjs`. No third party audio, so no credit
+is due. The files:
+
+- `music/lantern-box.ogg`
+- `sfx/lantern.all-lamps.ogg`
+- `sfx/lantern.crack_1.ogg`
+- `sfx/lantern.crack_2.ogg`
+- `sfx/lantern.flame-out.ogg`
+- `sfx/lantern.jump_1.ogg`
+- `sfx/lantern.jump_2.ogg`
+- `sfx/lantern.jump_3.ogg`
+- `sfx/lantern.lamp.ogg`
+- `sfx/lantern.land_1.ogg`
+- `sfx/lantern.land_2.ogg`
+- `sfx/lantern.land_3.ogg`
+- `sfx/lantern.lever.ogg`
+- `sfx/lantern.life.ogg`
+- `sfx/lantern.moth.ogg`
+- `sfx/lantern.oil_1.ogg`
+- `sfx/lantern.oil_2.ogg`
+- `sfx/lantern.out-of-lives.ogg`
+- `sfx/lantern.wind_1.ogg`
+- `sfx/lantern.wind_2.ogg`
