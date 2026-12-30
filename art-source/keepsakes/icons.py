@@ -12,6 +12,12 @@ from kit import HERE, canvas, layer, outline, over, px
 ICONS = {}
 
 
+def drawn(name, rows):
+    """A picture placed pixel by pixel, outline and all (the shape pass)."""
+    assert len(rows) == 16 and all(len(r) == 16 for r in rows), name
+    ICONS[name] = layer(canvas(16, 16), rows, 0, 0)
+
+
 def icon(name, *parts):
     """`parts` are (rows, x, y); each gets its own outline and lies over the ones before."""
     a = canvas(16, 16)
@@ -20,15 +26,24 @@ def icon(name, *parts):
     ICONS[name] = a
 
 
-icon("snowdrop-pot",
-     (["...&&&....&.",
-       "..&...&..&..",
-       ".....&.&.&..",
-       "...&&.&&&&&."], 2, 3),
-     ([".P.", "PPP", "PPp", "P.p"], 1, 4),
-     ([".PP.", "PPPp", "PPPp", "P%%p"], 6, 1),
-     ([".P.", "PPP", "PPp", "P.p"], 12, 5),
-     (["EEEEEeeefff.", ".gggggggggg.", ".Eeeeeefff..", "..Eeeefff...", "..effffgg..."], 2, 10))
+drawn("snowdrop-pot", [
+    "......OOO.......",
+    ".....O&&&O......",
+    "..OOOO&OPPO.....",
+    ".O&&OO&OPPPOOO..",
+    "O&PPO@&OPPPpO&O.",
+    "OPPPP@&OP%P%OPPO",
+    "OPPPpO&OOOO.OPPp",
+    "OP%P%&@&OOOOP%P%",
+    ".OOOO&@=&=OOOOO.",
+    ".OEEEEEeeefffO..",
+    ".OgggggggggggO..",
+    "..OEeeeeefffO...",
+    "..OEeeeefffgO...",
+    "...OEeefffgO....",
+    "...OeffffggO....",
+    "....OOOOOOO.....",
+])
 
 icon("carved-owl",
      (["Aa........ab",
@@ -56,39 +71,49 @@ icon("finders-shelf",
        "aAAAAAAAAAAAbb",
        "aggggggggggggb",
        "aggSgggg??gggb",
-       "agSsSgg?!!:gYb",
-       "agSsTgg!!::Yyb",
-       "agsttggj::jyub",
+       "agSsSg?!!:gYgb",
+       "agSsTg!!::Yyub",
+       "agsttgj::jgugb",
        "aAAAAAAAAAAAbb",
        "bbbbbbbbbbbbbc"], 1, 1))
 
-icon("scarecrow",
-     (["mmmmmmmmmmmmmm", "MM..mmmmmm..MM"], 1, 11),
-     (["H.H........H.H", "XXX........XXX"], 1, 10),
-     ([".HHHHXXX.",
-       "HHXXXXXX+",
-       "HXOXXXOX+",
-       "H3XXXXX3+",
-       ".XOOOOO+."], 3, 5),
-     (["5443344332", "4332233221", ".....543..", ".....432.."], 3, 11),
-     (["...qqooz...",
-       "..qqooozz..",
-       "..5544332..",
-       "qqooooozzzZ"], 2, 1),
-     ([".P.", "PYP"], 9, 1))
+drawn("scarecrow", [
+    ".....OOOOO......",
+    "....OqqooOOO....",
+    "....OqqooOPO....",
+    "....O5544PYPO...",
+    "..OOOqooooOPOOO.",
+    ".OqqqqooooozzzZO",
+    "..OOOOOOOOOOOOO.",
+    "...OHHHXXXX+O...",
+    "...OHOOXXOOXO...",
+    "...OHOOXXOOXO...",
+    "OOOO3XXXXXX3OOOO",
+    "H.HOXOXXXXOXOH.H",
+    "OXXOOXggggXOOXXO",
+    "O5443344332211O.",
+    "OmmmO54OO33OmMO.",
+    "OmmmO43OPPOmMMO.",
+])
 
-icon("prize-ribbon",
-     ([".54...43.", "543...432", "54.....32", "5.3...3.1"], 3, 10),
-     (["...BBnn...",
-       ".nBnnnnnM.",
-       ".BnYYYynm.",
-       "BnYYyyyuMm",
-       "nnYyyyuUmM",
-       "BnyyyuuUMm",
-       "nnyuuuUUmM",
-       ".nmuUUUmM.",
-       ".mMmmmmMM.",
-       "...mmMM..."], 3, 1))
+drawn("prize-ribbon", [
+    ".....OOOOOO.....",
+    "...OOBBnnnnOO...",
+    "..OBBnnnnnnnMO..",
+    "..OBnYYYyynnMO..",
+    ".OBnYYyyyuunmMO.",
+    ".OnnYyyyyuuUmMO.",
+    ".OnnyyyuuuUUmMO.",
+    "..OnnuuuUUUmMO..",
+    "..OmnmmmmmmMMO..",
+    "...OOMMMMMMOO...",
+    "...O543OO332O...",
+    "..O543O..O332O..",
+    "..O543O..O332O..",
+    ".O5432O..O4321O.",
+    ".O43O2O..O3O21O.",
+    "..OO.O....O.OO..",
+])
 
 icon("weathercock",
      (["ef", "ef"], 7, 13),
@@ -103,12 +128,24 @@ icon("weathercock",
        ".....aAaaaab..",
        "......aaabb..."], 1, 1))
 
-icon("barrel-fountain",
-     (["AAabbc", "a^>><b", "lliiIx", "AAabbc", "Aaabbc", "lliiIx", "Aaabcc"], 1, 1),
-     (["KKkkjj", "jjJJJJ", "Kkkkjj", "jjJJJJ"], 1, 10),
-     (["AAAAAAAA", "a^>>))<b", "lliiiIIx", "AAaabbbc", "lliiiIIx", ".aaabbc."], 7, 8),
-     (["Yy.", ".uy"], 8, 3),
-     (["^>", ">)", "^>", ">)"], 10, 6))
+drawn("barrel-fountain", [
+    ".OOOOOO.........",
+    "OAAaabbO........",
+    "OlliiIIxOOO.....",
+    "OAAaabbOYyyO....",
+    "OAAaabbOOOuUO...",
+    "OlliiIIxO.O^)O..",
+    "OAaabbbcO.O>)O..",
+    ".OOOOOOOOOO^>OO.",
+    "OKKkkkjJOAA>^AAO",
+    "OjjJJJJJO^>^^>bO",
+    "OKkkOkkjO>))))bO",
+    "OjjJOJJJOlliiIIx",
+    "OKKkkkjJOAAaabbc",
+    "OjjJJJJJOlliiIIx",
+    "OOOOOOOOOAaaabbc",
+    ".........OOOOOO.",
+])
 
 icon("valley-tapestry",
      (["eeeeeeeeeeeeee"], 1, 1),
@@ -124,12 +161,24 @@ icon("valley-tapestry",
        "33333333333333"], 1, 3),
      (["y.y.y.y.y.y.y", "u.u.u.u.u.u.u"], 2, 14))
 
-icon("bunting",
-     (["YY", "ef", "ef", "ef", "ef", "ef", "ef", "ef", "ef", "ef", "ef", "ef", "ef"], 1, 1),
-     (["5544433", ".54443.", "..543..", "...4..."], 2, 4),
-     (["YYyyyuu", ".YyyyU.", "..yyu..", "...y..."], 7, 8),
-     (["BnnnM", ".nnm.", "..n.."], 10, 3),
-     (["OOOOO"], 2, 2))
+drawn("bunting", [
+    "................",
+    "OO............OO",
+    "OYOOOOOOOOOOOOYO",
+    "OuOOOOOOOOOOOOuO",
+    "O5444OYYyyOBBnnO",
+    "O5443OYyyuOBnnMO",
+    "O5443OYyyuOBnnMO",
+    ".O543OOyyUOOnnMO",
+    ".O43O.OyuO.OnMO.",
+    ".O43O.OyuO.OnMO.",
+    "..O4O..OuO..OMO.",
+    "..OOO..OOO..OOO.",
+    "................",
+    "................",
+    "................",
+    "................",
+])
 
 icon("bird-table",
      (["ef", "ef", "ef"], 7, 11),
