@@ -831,3 +831,10 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
   and uses. The list had said 56 pieces; 30 of them, the villager tokens, already had pictures (#1188).
 - **The playtest run** (note 143, F3): the smaller version, chosen by the owner. All 311 festival and heart event runs and 20
   system checks; one small fault in the hall page, fixed. The festival gates are walked through on their day.
+
+## Moved 2026-12-30c: seen in play by the owner
+
+- **The lantern box** (note 157, #1226): The Lamplighter at the box in the inn.
+- **The mirror** at home (note 158, #1226) and the play comment fixes in handoff `2026-12-30b.md`.
+- **The ring 1 changes** (notes 155 and 156, #1224 and #1225): travel charms, effect badges, professions, names and the hall
+  keepsakes.
