@@ -485,9 +485,10 @@ pufferfish 200g.
 Stardew's tree, checked against the Skills page.
 
 - **Level 5:** Fisher (fish sell for 25 percent more) or Trapper (pots are
-  cheaper to make).
+  cheaper to make, and shellfish sell for 25 percent more, note 155).
 - **Level 10 under Fisher:** Angler (fish sell for 50 percent more) or Treasure finder
-  (treasure chance doubled, here the Magpie Hook's one in five).
+  (treasure chance doubled, here the Magpie Hook's one in five; one fight in
+  ten without the hook, note 155).
 - **Level 10 under Trapper:** Shellfisher (pots give no junk) or Bait saver (pots
   need no bait). Both work as in Stardew because our pots now take bait and
   give junk (decision 9, 2026-10-31).
@@ -640,6 +641,7 @@ Placeholder numbers where marked.
   only "cheaper to make" and pots are bought, not crafted, so the discount is a
   placeholder.
 - **Treasure finder** doubles the Magpie Hook's chest chance (one in five to two in five).
+  Since 2026-12-30 (note 155) it also shows a chest one fight in ten without the hook.
 - **Shellfisher:** pots never roll junk. **Bait saver:** a pot rolls each morning
   with no bait (a baited pot still spends its bait, and Fine Bait still cuts
   junk).

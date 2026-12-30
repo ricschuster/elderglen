@@ -183,8 +183,8 @@ by ones that fit our game. Ours, unchecked. Mining and combat have no level 10
 tier yet.
 
 - Farming: Tiller (crops sell for 10 percent more) or Quick grower (crops grow
-  10 percent faster, which saves a day on a 12 day crop and nothing on a 4 day
-  one).
+  20 percent faster since 2026-12-30, which saves two days on a 12 day crop and
+  nothing on a 4 day one).
 - Foraging: see the foraging tree below (Botanist moved to level 10).
 
 Built 2026-11-11 (`23_animals.md`, decided 2026-10-30): Stardew's tree for
@@ -202,11 +202,12 @@ a level 5 Botanist loads as Gatherer with Botanist as its level 10 pick
 (`save.ts`, as for Quick grower). Botanist makes forage, and the bat cave
 fruit, always the top grade (Hearthsilver, see Quality). Tracker draws small
 arrows at the screen edge toward forage out of sight on the current map, up to
-6, nearest first (`trackerArrows`). Placeholders, ours, none of them decided:
+6, nearest first (`trackerArrows`), and since 2026-12-30 each wild area grows
+one more forage a day (`TRACKER_EXTRA_FORAGE`, note 155). Placeholders, ours, none of them decided:
 
 - Forester: trees, stumps and fruit trees give 25 percent more wood, rounded
   down (`FORESTER_WOOD`). Placeholder: nothing was decided for it.
-- Lumberjack: a felled common tree has a 15 percent chance to hold 1 hardwood
+- Lumberjack: a felled common tree has a 25 percent chance to hold 1 hardwood
   (`LUMBERJACK_HARDWOOD_CHANCE`). Placeholder.
 - Tapper (profession id `tapmaster`, since `tapper` is the item): tapped goods
   (resin, syrup, tar) sell for 25 percent more (`TAPPER_BONUS`). Placeholder.
@@ -439,10 +440,13 @@ are from memory and unchecked.
   weapons, seeds or bundle items. Assist mode loses no items.
 - Professions at level 5: Prospector or Rockhound (mining), Steady or Nimble
   (combat). Mining level 10 (placeholders, note 22): Barwright (bars +50%) or
-  Coalseeker (coal x2) under Prospector; Geode Hunter (geodes x2 again) or
+  Coalseeker (coal x2, furnace time x 1/2) under Prospector; Geode Hunter (geodes
+  x2 again, cracked free) or
   Gemcutter (gems and minerals +30%) under Rockhound.
   Combat level 10: Bulwark (+25 health more) or Heavy Hand (+15% damage) under
-  Steady; Quickstep (cooldown x 2/3) or Lucky Strike (10% of hits x2) under Nimble.
+  Steady; Quickstep (cooldown x 2/3) or Lucky Strike (25% of hits x2) under Nimble.
+  Fishing (note 155): Trapper pots at half price and shellfish +25%; Treasure finder
+  1 fight in 10 shows a chest with no Magpie Hook, 2 in 5 with it.
 - Fifth tool tier: 5 Hearthsilver bars per tool, no gold. Any pickaxe digs it.
   Built 2026-11-08 with placeholders: smelt time 8 hours (480 minutes, unsettled in note 22), bar sells 1000g, top pickaxe swings 1 (stone to iron), 1 (gold), 2 (Hearthsilver rock), top axe 2 per tree and 1 per stump (note 44).
 - Weapons: three families, four tiers each. The first build has the starter and

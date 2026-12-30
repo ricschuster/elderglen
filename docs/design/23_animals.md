@@ -288,7 +288,7 @@ Decided with the owner: Stardew's tree. Checked against the Stardew Valley Wiki
   (befriend barn animals faster, barn goods are better quality, sheep regrow
   wool a day sooner).
 - **Level 10, under Tiller:** Artisan (artisan goods sell for 40 percent more) or
-  Quick grower (crops grow 10 percent faster).
+  Quick grower (crops grow 20 percent faster; 10 until 2026-12-30, note 155).
 - **Built (2026-11-11, #618):** the whole farming tree in `professions.ts`.
   Rancher +20 percent on animal goods, Artisan +40 percent on artisan goods.
   Hen friend and Shepherd (placeholders, ours): petting and grazing friendship

@@ -230,6 +230,8 @@ time, and the lift can bring them up afterwards.
   Rockhound's one (capped at 1); Gemcutter covers every gem, the Diamond, the
   Glimmerstone, and the minerals and crystals geodes hold (not quartz, not geodes).
   Prices apply wherever `sellMultiplier` does (bin, shop, room intents).
+  Since 2026-12-30 (note 155) Coalseeker also halves the furnace's time and Geode Hunter has
+  geodes cracked free at the smithy.
 
 ### Ore, coal and bars
 
@@ -618,7 +620,7 @@ Gaps settled with our own placeholders (numbers in `07_tuning_numbers.md`):
 - **Combat professions at level 10** (owner, 2026-11-23, ours, placeholder numbers; Stardew's
   tree needs critical hits and special moves we do not have). Under Steady: **Bulwark** (+25
   more health) or **Heavy Hand** (+15 percent damage). Under Nimble: **Quickstep** (weapon
-  cooldown cut by a third) or **Lucky Strike** (10 percent of hits deal double damage). **Built 2026-11-23** (`src/core/professions.ts`, `combat.ts`,
+  cooldown cut by a third) or **Lucky Strike** (25 percent of hits deal double damage since 2026-12-30, note 155; 10 before). **Built 2026-11-23** (`src/core/professions.ts`, `combat.ts`,
   `src/scenes/farm-combat.ts`): Bulwark stacks with Steady in `healthFor`, so the ceiling, the
   HUD and loads follow it; Heavy Hand rounds the damage and never lowers it; Quickstep scales the
   weapon cooldown by 2/3; Lucky Strike doubles after Heavy Hand on a roll from the injected

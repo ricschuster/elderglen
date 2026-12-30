@@ -223,3 +223,18 @@ stay, so saved games keep working. Spice berry keeps its name (the story uses it
 | Potion | Oil of Garlic | Garlic ward oil |
 | Travel | Beach warp totem (built with the travel items) | Beach charm |
 | Festival | Winter Night Market | Winter Lantern Market |
+
+## Professions balance (built 2026-12-30)
+
+Approved by the owner on 2026-12-30. Ids are unchanged.
+
+| Profession | Was | Now | Why |
+| --- | --- | --- | --- |
+| Quick grower | Crops grow 10% faster | 20% faster (a fifth fewer days) | 10% changed nothing on short crops |
+| Trapper | Pots half price | Also shellfish sell for 25% more | A one-off saving lost to Fisher |
+| Treasure finder | Twice the chest chance with the Magpie Hook | Also 1 fight in 10 without it | Did nothing without one tackle |
+| Tracker | Arrows to forage | Also one more forage a day in each wild area | Arrows alone lost to Botanist |
+| Coalseeker | Double coal | Also furnaces work twice as fast | Coal alone lost to Barwright |
+| Geode Hunter | Double geodes again | Also geodes cracked free | More geodes meant more fees |
+| Lucky Strike | 1 hit in 10 doubled | 1 hit in 4 | Weaker than Quickstep |
+| Lumberjack | 15% hardwood | 25% | Lost to Syrup master |
