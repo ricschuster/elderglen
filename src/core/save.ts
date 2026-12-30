@@ -1,4 +1,5 @@
 import { BerryBushes, type BerrySave } from "./berrybushes";
+import { postKeepsakes } from "./keepsakepost";
 import { cropById } from "./crops";
 import { giveBedroomBeds } from "./bedroombed";
 import { giveTrunk, markTrunkGiven } from "./orieltrunk";
@@ -462,6 +463,8 @@ const OLDEST_SAVE_VERSION = 2;
 
 interface SaveData {
   version: number;
+  /** Absent in saves made before the hall keepsakes (note 155): finished bundles owe theirs. */
+  hallKeepsakes?: boolean;
   /** Absent in saves made before farm types: Standard. */
   farmType?: string;
   /** Absent in older saves: the default look. */
@@ -908,6 +911,7 @@ export function serialize(
     professions: g.skills.saveProfessions(),
     topProfessions: g.skills.saveTopProfessions(),
     hall: g.hall.save(),
+    hallKeepsakes: true,
     storyScenesPlayed: [...g.story.played],
     storyRooms: { ...g.story.rooms },
     storyDay: g.story.day,
@@ -1530,6 +1534,7 @@ export function deserialize(text: string): GameState | undefined {
   g.summit.load(raw.summit);
   g.shrine.load(raw.shrine);
   g.mail.load(raw.mail);
+  if (raw.hallKeepsakes !== true) postKeepsakes(g);
   g.marriage.load(raw.marriage);
   g.playerMarriage = loadPlayerMarriage(raw.playerMarriage, (id) =>
     g.players.has(id),

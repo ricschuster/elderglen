@@ -33,13 +33,17 @@ describe("a bundle's prize and a full pack", () => {
   it("refuses the last hand-in until the prize fits", () => {
     const def = BUNDLES.find((b) => b.id === "woodland")!;
     const hall = new Hall([def], { woodland: { wood: 50, stone: 50 } });
-    const inv = new Inventory(2, 2);
+    // Two prizes wait on the last fiber: the kiln and the carved owl.
+    const inv = new Inventory(3, 3);
     inv.add("fiber", 40);
     inv.add("parsnip", 1);
+    inv.add("leek", 1);
     for (let i = 0; i < 29; i++)
       hall.handIn(inv, { money: 0 }, "woodland", "fiber");
     expect(hall.problem(inv, "woodland", "fiber")).toMatch(/Make room/);
     inv.remove("parsnip");
+    expect(hall.problem(inv, "woodland", "fiber")).toMatch(/Make room/);
+    inv.remove("leek");
     expect(hall.handIn(inv, { money: 0 }, "woodland", "fiber")).toBe(
       "completed",
     );

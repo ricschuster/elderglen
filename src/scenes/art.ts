@@ -1,4 +1,5 @@
 import { POT_ITEM } from "../core/pots";
+import { isKeepsake } from "../core/keepsakes";
 import { toolOfId } from "../core/toolitems";
 import { isBomb } from "../core/bombs";
 import { BOOTS, comboParts, ringById, tailoredParts } from "../core/equipment";
@@ -576,6 +577,8 @@ export function iconKey(itemId: string): string | undefined {
   if (base === MAHOGANY_SEED) return "icon-mahogany-seed";
   if (sprinklerById(base)) return sprinklerKey(base);
   if (machineById(base)) return machineKey(base);
+  // A keepsake has its own drawn 16 by 16 icon (`art/placed/keepsakes-16x16`).
+  if (isKeepsake(base)) return `keepsake-icon-${base}`;
   if (furnitureById(base))
     return pictureIcons.has(base)
       ? `furniture-icon-${base}`

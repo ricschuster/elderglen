@@ -1,4 +1,5 @@
 import { reasonText } from "../core/tools";
+import { isKeepsake } from "../core/keepsakes";
 import { dispatch } from "./guestlive";
 import Phaser from "phaser";
 import { isDrag } from "../core/dragscroll";
@@ -477,7 +478,11 @@ export class PackScene extends Phaser.Scene {
   private trashSlotAt(i: number): void {
     const r = dropOnTrash(this.state.inventory, i, this.trashAsked, true);
     if (r.kind === "refused") {
-      this.flash = "Tools cannot be thrown away.";
+      const id = this.state.inventory.slot(i)?.id;
+      this.flash =
+        id && isKeepsake(id)
+          ? "A keepsake cannot be thrown away."
+          : "Tools cannot be thrown away.";
       this.refresh();
       return;
     }

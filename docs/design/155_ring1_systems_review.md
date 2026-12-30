@@ -179,9 +179,32 @@ the gallery (94, with better rewards), 40 requests and the 100 percent total.
 
 ## Open
 
-- Hall keepsakes: settled 2026-12-30, eleven small pieces for the farm. Pictures first, then the owner's look at all
-  eleven on the farm, then built in a pull request of their own.
 - One of the evening games (inn cards or tiles) is the next design topic.
+
+## Hall keepsakes (built 2026-12-30)
+
+Each of these bundles gives one keepsake beside its machine reward (`src/content/keepsakes.json`, `src/core/keepsakes.ts`).
+The pictures were approved by the owner before the build (`art-source/keepsakes/`).
+
+| Bundle | Keepsake | Stands | Does |
+| --- | --- | --- | --- |
+| Winter Foraging | Snowdrop pot | house or farm | |
+| Woodland | Carved owl | farm | blinks at night |
+| Rare Finds | Finder's shelf | wall | |
+| Autumn Crops | Scarecrow in Sunday best | farm | waves |
+| Quality Crops | Prize ribbon | wall | |
+| Animal Goods | Weathercock | farm | turns, spins on stormy days |
+| Artisan Goods | Barrel fountain | farm | water trickles |
+| Weavers | Valley tapestry | wall | shows the season |
+| Dyers | Colored bunting | farm | flutters |
+| Fodder | Bird table | farm | birds by day |
+| Harvest Feast | Long feast table | house or farm | food by season |
+
+- One of each. Not sold, shipped, given away or thrown away. It can be picked up and placed again.
+- The last hand-in waits until the backpack holds both prizes.
+- A save that finished a bundle before this gets the keepsake by letter, once.
+- The scarecrow was to guard crops as a normal one. The game has no crows and no other scarecrow (note 31), so it
+  guards nothing and is for looks, like the rest.
 
 ## Cooking (built 2026-12-30)
 

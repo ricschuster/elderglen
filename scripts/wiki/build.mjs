@@ -244,6 +244,12 @@ export function build(d, { internal }) {
       ? `<img class="pic" src="@img/${id}.png" alt="${esc(name)}" width="64" height="64">`
       : `<div class="pic none" role="img" aria-label="${esc(name)}">${esc(name)}</div>`;
   const rewardText = (from, r) => {
+    const { keepsake, ...rest } = r;
+    if (keepsake)
+      return `${mainReward(from, rest)}, and the ${link(from, keepsake)} keepsake`;
+    return mainReward(from, rest);
+  };
+  const mainReward = (from, r) => {
     if (r.item) return link(from, r.item.id, r.item.count);
     if (r.money) return `${r.money} coins`;
     if (r.recipe) return `The recipe for ${esc(r.recipe.replace(/-/g, " "))}`;

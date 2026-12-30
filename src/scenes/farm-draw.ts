@@ -1,4 +1,11 @@
 import { INK, TEXT } from "./ui-kit";
+import {
+  keepsakeById,
+  keepsakeFrameKey,
+  keepsakeLoop,
+  keepsakeStillKey,
+  type KeepsakeDef,
+} from "../core/keepsakes";
 import { rockCrackKey } from "./rock-cracks";
 import { pileNudge } from "./drops";
 import type { Pile } from "../core/ground";
@@ -211,6 +218,27 @@ function standing(
   farm.uiCamera.ignore(shadow);
   farm.sprites.push(shadow);
   return image;
+}
+
+/** A standing keepsake's own ground shadows (note 155), and its loop if it moves now. */
+function standKeepsake(
+  farm: FarmScene,
+  image: Phaser.GameObjects.Image,
+  def: KeepsakeDef,
+  tile: { x: number; y: number },
+): void {
+  const left = image.x - image.displayWidth / 2;
+  for (const [x = 0, width = 8] of def.shadow) {
+    const shadow = propShadow(farm, left + x, image.y - 1, width);
+    farm.uiCamera.ignore(shadow);
+    farm.sprites.push(shadow);
+  }
+  const loop = keepsakeLoop(def, {
+    night: farm.lampsOn(),
+    weather: farm.state.weather,
+  });
+  if (loop)
+    playLoop(farm, image, def.id, loop, tile, (n) => keepsakeFrameKey(def, n));
 }
 
 /** A lit hearth with no lit picture: a small flame placeholder low on the footprint, above the box (note 130 F5). */
@@ -760,14 +788,24 @@ export function drawGround(farm: FarmScene): void {
   for (const p of [...farm.state.furniture.each(farm.mapId), ...builtIn]) {
     const def = furnitureById(p.id);
     const lampLit = !!def?.light && (isHearth(p.id) ? !!p.lit : farm.lampsOn());
-    const frame = def
-      ? furnitureFrame(
-          def.id,
-          p.rot ?? 0,
-          (k) => farm.textures.exists(k),
-          lampLit,
-        )
-      : undefined;
+    const keepsake = keepsakeById(p.id);
+    const frame = keepsake
+      ? {
+          key: keepsakeStillKey(
+            keepsake,
+            dateOf(farm.state.day.clock.day).season,
+          ),
+          flipX: false,
+          lit: false,
+        }
+      : def
+        ? furnitureFrame(
+            def.id,
+            p.rot ?? 0,
+            (k) => farm.textures.exists(k),
+            lampLit,
+          )
+        : undefined;
     if (def?.wall) {
       // A wall piece hangs on the wall tile, over the wall and under anything standing (note 130 F3).
       const pic = frame
@@ -815,7 +853,8 @@ export function drawGround(farm: FarmScene): void {
         .setDepth(def.rug ? DEPTH.decal : tileDepth(p.y + d - 1, ts));
       farm.uiCamera.ignore(image);
       farm.sprites.push(image);
-      if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
+      if (keepsake) standKeepsake(farm, image, keepsake, p);
+      else if (!def.rug) standing(farm, image, Math.min(w * 16 - 2, 40));
       if (p.lit && def.light && !frame.lit) drawHearthFlame(farm, p, w, d);
       drawTableItem(farm, p, w, d);
       continue;
@@ -885,9 +924,17 @@ export function drawGround(farm: FarmScene): void {
       const tiles = decorTiles(l.id, l.x, l.y);
       const w = Math.max(...tiles.map((t) => t.x)) - l.x + 1;
       const bottom = Math.max(...tiles.map((t) => t.y));
-      const img = put(l.x, bottom, farmDecorKey(l.id));
+      const keepsake = keepsakeById(l.id);
+      const img = put(
+        l.x,
+        bottom,
+        keepsake
+          ? keepsakeStillKey(keepsake, dateOf(farm.state.day.clock.day).season)
+          : farmDecorKey(l.id),
+      );
       img.x = (l.x + w / 2) * ts;
-      standing(farm, img);
+      if (keepsake) standKeepsake(farm, img, keepsake, l);
+      else standing(farm, img);
     } else if (as === "rod") {
       standing(farm, put(l.x, l.y, lightKey(l.id)));
     } else if (as === "light") {

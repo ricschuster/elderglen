@@ -473,6 +473,14 @@ export class HallScene extends Phaser.Scene {
       this.drawn.push(fitIcon(this.add.image(x + 12, y, key), key, 24));
       x += 32;
     }
+    const extra = bundle.reward.keepsake;
+    const extraKey = extra ? iconKey(extra) : undefined;
+    if (extraKey) {
+      this.drawn.push(
+        fitIcon(this.add.image(x + 12, y, extraKey), extraKey, 24),
+      );
+      x += 32;
+    }
     const words = this.add
       .text(x, y, rewardText(bundle), TEXT.body)
       .setOrigin(0, 0.5);

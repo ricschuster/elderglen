@@ -185,6 +185,12 @@
     "keep": true
   },
   {
+    "id": "barrel-fountain",
+    "name": "Barrel fountain",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "basalt-onyx",
     "name": "Basalt onyx",
     "sellPrice": 150
@@ -273,6 +279,12 @@
   {
     "id": "bird-house",
     "name": "Bird house",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "bird-table",
+    "name": "Bird table",
     "sellPrice": 0,
     "keep": true
   },
@@ -453,6 +465,12 @@
     "sellPrice": 60
   },
   {
+    "id": "bunting",
+    "name": "Colored bunting",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "burglar-ring",
     "name": "Double find ring",
     "sellPrice": 0,
@@ -530,6 +548,12 @@
     "id": "carved-bead",
     "name": "Carved bead",
     "sellPrice": 55
+  },
+  {
+    "id": "carved-owl",
+    "name": "Carved owl",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "cask",
@@ -1379,6 +1403,12 @@
     "keep": true
   },
   {
+    "id": "feast-table",
+    "name": "Long feast table",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "feather",
     "name": "Duck feather",
     "sellPrice": 250
@@ -1461,6 +1491,12 @@
     "name": "Dried field mushroom",
     "sellPrice": 325,
     "energy": 114
+  },
+  {
+    "id": "finders-shelf",
+    "name": "Finder's shelf",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "fine-bait",
@@ -3469,6 +3505,12 @@
     "sellPrice": 50
   },
   {
+    "id": "prize-ribbon",
+    "name": "Prize ribbon",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "promise-token",
     "name": "Promise token",
     "sellPrice": 0,
@@ -4137,6 +4179,12 @@
     "sellPrice": 80
   },
   {
+    "id": "snowdrop-pot",
+    "name": "Snowdrop pot",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "sodden-rope",
     "name": "Sodden rope",
     "sellPrice": 1
@@ -4303,6 +4351,12 @@
   {
     "id": "sturdy-boots",
     "name": "Sturdy boots",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
+    "id": "sunday-scarecrow",
+    "name": "Scarecrow in Sunday best",
     "sellPrice": 0,
     "keep": true
   },
@@ -4572,6 +4626,12 @@
     "sellPrice": 1750
   },
   {
+    "id": "valley-tapestry",
+    "name": "Valley tapestry",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "vampire-ring",
     "name": "Heal-up ring",
     "sellPrice": 0,
@@ -4702,6 +4762,12 @@
     "id": "wax",
     "name": "Beeswax",
     "sellPrice": 40
+  },
+  {
+    "id": "weathercock",
+    "name": "Weathercock",
+    "sellPrice": 0,
+    "keep": true
   },
   {
     "id": "wheat",

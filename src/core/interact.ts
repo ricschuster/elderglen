@@ -244,7 +244,12 @@ function useOn(
     return lit.ok ? report({ ok: true }, lit.bomb) : report(lit);
   }
   // A farm decoration is stood down from the pack and lifted by hand, like a light (note 89).
-  if (held.kind === "item" && isFarmDecor(held.id))
+  // The snowdrop pot and the feast table are furniture too: in a house they go down as furniture.
+  if (
+    held.kind === "item" &&
+    isFarmDecor(held.id) &&
+    !(isHouseMap(mapId) && furnitureById(held.id))
+  )
     return report(
       placeFarmDecor(g, map, mapId, x, y, held.id, (px, py) =>
         ctx.rockAt(px, py),

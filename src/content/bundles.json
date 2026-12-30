@@ -62,6 +62,7 @@
     "items": ["crocus", "snowdrop", "winter-cress", "pine-nut", "frost-root"],
     "required": 3,
     "reward": {
+      "keepsake": "snowdrop-pot",
       "item": {
         "id": "seed-maker",
         "count": 1
@@ -88,6 +89,7 @@
       }
     ],
     "reward": {
+      "keepsake": "carved-owl",
       "item": {
         "id": "charcoal-kiln",
         "count": 1
@@ -108,6 +110,7 @@
     ],
     "required": 3,
     "reward": {
+      "keepsake": "finders-shelf",
       "recipe": "heavy-tapper"
     },
     "hint": "Rare things turn up now and then on a forage spot, and the road trader at the Outpost has some. Keep an eye out across the year."
@@ -155,6 +158,7 @@
     ],
     "required": 4,
     "reward": {
+      "keepsake": "sunday-scarecrow",
       "item": {
         "id": "bee-house",
         "count": 1
@@ -190,6 +194,7 @@
     ],
     "required": 3,
     "reward": {
+      "keepsake": "prize-ribbon",
       "item": {
         "id": "preserves-jar",
         "count": 1
@@ -204,6 +209,7 @@
     "items": ["egg", "duck-egg", "milk", "goat-milk", "wool"],
     "required": 4,
     "reward": {
+      "keepsake": "weathercock",
       "item": {
         "id": "cheese-press",
         "count": 1
@@ -218,6 +224,7 @@
     "items": ["jam", "pickles", "honey", "apple", "cherry"],
     "required": 4,
     "reward": {
+      "keepsake": "barrel-fountain",
       "item": {
         "id": "keg",
         "count": 1
@@ -266,6 +273,7 @@
       }
     ],
     "reward": {
+      "keepsake": "valley-tapestry",
       "item": {
         "id": "loom",
         "count": 1
@@ -320,6 +328,7 @@
     ],
     "required": 4,
     "reward": {
+      "keepsake": "bunting",
       "item": {
         "id": "dye-vat",
         "count": 1
@@ -477,6 +486,7 @@
       }
     ],
     "reward": {
+      "keepsake": "bird-table",
       "item": {
         "id": "coop-heater",
         "count": 1
@@ -572,6 +582,7 @@
       }
     ],
     "reward": {
+      "keepsake": "feast-table",
       "item": {
         "id": "crystalarium",
         "count": 1
