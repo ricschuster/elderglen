@@ -24,10 +24,9 @@ show it when the build list is done. Checked against the code and the notes on 2
    (`docs/portrait-sheets/`, Odette's is the pattern), then Claude's portrait at 64 by 64, then the owner's pencil drawings
    in their place as they come. The shop keepers first (names in `src/content/shop-keepers.json`), then everyone else; the shops, dialogue,
    Social page and guide all draw from `src/scenes/portrait.ts`, so one change there reaches them all.
-11. **Design: footprints that follow the farmer** (owner, 2026-12-30). Note 120, "Footprints", has the start: they show where
-   the player walks and fade over time (Stardew, as the owner describes it there). Never built. The painted ones on the winter
-   roads are taken out. To settle: which ground takes them, how long they last, and whether villagers, animals and other
-   players leave them too. This is item 37 in the parked art polish below.
+11. **Design: footprints that fade** (owner, 2026-12-30). Everyone who walks may leave them, the farmer and others; they must
+   fade. Note 120, "Footprints", has the start. Never built. The painted ones on the winter roads never faded, so they are
+   taken out. To settle: which ground takes them and how long they last. Item 37 in the parked art polish below.
 
 ## Layout track leftovers (note 81)
 
