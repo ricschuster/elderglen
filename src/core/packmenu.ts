@@ -1,6 +1,7 @@
 import { bootsById, ringById, type Equipment } from "./equipment";
 import { isKeepsake } from "./keepsakes";
 import { LANTERN_BOX } from "./lanternbox";
+import { MIRROR } from "./mirror";
 import { STACK_SIZE, type Inventory } from "./inventory";
 import { allItems, itemById } from "./items";
 import { splitQuality } from "./quality";
@@ -189,9 +190,9 @@ export type TrashResult =
   | { kind: "refused" }
   | { kind: "empty" };
 
-/** Tools, the hall keepsakes and the lantern box are never trashed: none can be got again. */
+/** Tools, the hall keepsakes, the lantern box and the mirror are never trashed: none can be got again. */
 export const canTrash = (id: string): boolean =>
-  !isToolId(id) && !isKeepsake(id) && id !== LANTERN_BOX;
+  !isToolId(id) && !isKeepsake(id) && id !== LANTERN_BOX && id !== MIRROR;
 
 /**
  * Drop the stack in `i` on the trash target. Tools are refused. A valuable

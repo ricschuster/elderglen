@@ -9,7 +9,9 @@ import Phaser from "phaser";
 import { giftable, presentAt } from "../core/townfolk";
 import { headTop } from "./farm-walkers";
 import { SHOPS } from "../core/villagers";
-import { findTool, heldAt } from "../core/toolbar";
+import { findTool, heldAt, isLiftTool } from "../core/toolbar";
+import { isHouseMap } from "../core/house";
+import { MIRROR } from "../core/mirror";
 import { learn } from "../core/lessons";
 import { loreAt } from "../core/lore";
 import { worldTip } from "../core/croptip";
@@ -79,7 +81,8 @@ export function tapObject(farm: FarmScene, x: number, y: number): boolean {
   if (
     farm.map.isBlocked(x, y) &&
     !farm.map.serviceAt(x, y) &&
-    !loreAt(farm.mapId, x, y)
+    !loreAt(farm.mapId, x, y) &&
+    !mirrorAt(farm, { x, y })
   )
     return false;
   return true;
@@ -1059,6 +1062,9 @@ export function initTapInput(farm: FarmScene): void {
 
 /** True when a tap on the tile picks by hand: ripe crop, forage, fruit, or the horse. */
 export function tapHand(farm: FarmScene, tile: Vec): boolean {
+  // A tap on the mirror looks in it; the axe or pickaxe still takes it down (note 158).
+  if (mirrorAt(farm, tile) && !isLiftTool(heldAt(farm.state, farm.selected)))
+    return true;
   if (presentAt(farm.villagers, tile.x, tile.y)) return true;
   if (petAtTile(farm, tile)) return true;
   if (animalIdAtTile(farm, tile) !== undefined) return true;
@@ -1094,6 +1100,11 @@ export function tapActs(farm: FarmScene, tile: Vec): boolean {
     (tapper || farm.map.isWater(tile.x, tile.y))
   );
 }
+
+/** Whether the home mirror hangs on this tile. */
+export const mirrorAt = (farm: FarmScene, tile: Vec): boolean =>
+  isHouseMap(farm.mapId) &&
+  farm.state.furniture.wallAt(farm.mapId, tile.x, tile.y)?.id === MIRROR;
 
 /** Act on a tile beside the farmer: the axe for a tree, the pickaxe for a rock. */
 export function actOn(farm: FarmScene, tile: Vec): void {

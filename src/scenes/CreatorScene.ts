@@ -23,6 +23,7 @@ import {
   randomLook,
   skinTonesFor,
   startingHair,
+  stepColour,
   withBody,
 } from "../core/look";
 import { saveSettings, type Settings } from "../core/bindings";
@@ -335,7 +336,7 @@ export class CreatorScene extends Phaser.Scene {
 
   private openPicker(field: ColourField): void {
     // The farmer and the pet step up, clear of the picker.
-    for (const o of [this.sprite, this.pet]) o?.setY(FEET - 16);
+    for (const o of [this.sprite, this.pet]) o?.setY(FEET - 28);
     this.picker ??= colourPicker(
       this,
       field,
@@ -608,12 +609,11 @@ export class CreatorScene extends Phaser.Scene {
       key: (e) => {
         const d = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
         if (!d) return false;
-        const hsv = hexToHsv(this.look[field]);
         // Left and Right turn the hue; Shift steps the value, Alt the saturation.
-        if (e.shiftKey) hsv.v = Phaser.Math.Clamp(hsv.v + d * 0.05, 0, 1);
-        else if (e.altKey) hsv.s = Phaser.Math.Clamp(hsv.s + d * 0.05, 0, 1);
-        else hsv.h = (hsv.h + d * 10 + 360) % 360;
-        this.set({ ...this.look, [field]: hsvToHex(hsv) });
+        this.set({
+          ...this.look,
+          [field]: stepColour(this.look[field], d, e.shiftKey, e.altKey),
+        });
         return true;
       },
       refresh: () => {

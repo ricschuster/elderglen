@@ -457,6 +457,7 @@ import {
   iconKey,
   lightStillKey,
   paintPlayer,
+  paintOther,
   TOOL_ICONS,
   toolTierKey,
 } from "./art";
@@ -625,6 +626,7 @@ import {
   swing,
 } from "./farm-combat";
 import { RemotePlayerLayer } from "./remoteplayers";
+import { mirrorAt } from "./farm-tap";
 import { installDebugHooks, type DebugContext } from "./farm-debug";
 import { COLOR, INK, TEXT } from "./ui-kit";
 import { tickKey } from "./tick-key";
@@ -1305,6 +1307,7 @@ export class FarmScene extends Phaser.Scene {
           this.mapId,
           (o) => this.uiCamera.ignore(o),
           () => this.map,
+          (id) => paintOther(this, this.state, id),
         )
       : undefined;
     if (this.net instanceof GuestSession) {
@@ -5012,6 +5015,8 @@ export class FarmScene extends Phaser.Scene {
       if (animalAction(this, at)) return;
       if (kind && guestMayOpen(kind)) return this.open(kind);
       if (this.bedFaced(at)) return this.askOnBed(at);
+      // The mirror changes only their own face (note 158).
+      if (mirrorAt(this, at)) return this.open("mirror");
       // A campfire or brazier is lit or put out by the host for them: the same Action rule (note 129).
       const fire = kind
         ? undefined

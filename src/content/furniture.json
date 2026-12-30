@@ -302,6 +302,16 @@
     "kind": "keepsake"
   },
   {
+    "id": "home-mirror",
+    "name": "Mirror",
+    "description": "Your own mirror, for your hair and eyes. It cannot be sold or thrown away.",
+    "price": 0,
+    "color": "#b8d8e0",
+    "keepsake": true,
+    "kind": "mirror",
+    "wall": true
+  },
+  {
     "id": "oriel-trunk",
     "name": "Oriel's trunk",
     "price": 0,

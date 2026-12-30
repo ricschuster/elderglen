@@ -1,3 +1,4 @@
+import { parseFace, type Face } from "./look";
 import { Combat, type CombatSave } from "./combat";
 import { Energy } from "./energy";
 import { Equipment } from "./equipment";
@@ -53,6 +54,8 @@ export interface PlayerRecord {
   equipment: Equipment;
   /** The hats, shirts and pants this player owns and wears, dyes included (note 53: look is per player). */
   wardrobe: Wardrobe;
+  /** A guest's own hair and eyes (note 158); the host's are the farm's `look`. */
+  face?: Face;
   /** This player's own friendship with each villager: points, talks, gifts, the weekly count, the gift log (note 53). */
   friendship: Friendship;
   /** Heart events this player has seen, with their choices' flags (note 53: each player sees their own). */
@@ -328,6 +331,8 @@ export interface PlayerSave {
   meals?: Meals;
   /** Hats and clothes owned and worn (optional: older saves lack it; the host's flat `wardrobe` is the one read for p1). */
   wardrobe?: WardrobeSave;
+  /** A guest's hair and eyes (optional: absent until one is theirs). */
+  face?: Face;
   /** Friendship and heart events seen (optional: older saves lack them; the host's flat fields are the ones read for p1). */
   friendship?: ReturnType<Friendship["save"]>;
   heartEvents?: HeartEventsSave;
@@ -359,6 +364,7 @@ export function savePlayer(p: PlayerRecord): PlayerSave {
     equipment: p.equipment.save(),
     ...(saveMeals(p.meals) ? { meals: saveMeals(p.meals) } : {}),
     wardrobe: p.wardrobe.save(),
+    ...(p.face ? { face: { ...p.face } } : {}),
     friendship: p.friendship.save(),
     heartEvents: p.heartEvents.save(),
     marriage: p.marriage.save(),
@@ -423,6 +429,7 @@ function fillPlayer(p: PlayerRecord, raw: Record<string, unknown>): void {
   p.combat.load(raw.combat, p.skills);
   p.equipment.load(raw.equipment);
   if (raw.wardrobe !== undefined) p.wardrobe.load(raw.wardrobe);
+  if (raw.id !== LOCAL_PLAYER) p.face = parseFace(raw.face) ?? p.face;
   // The host's friendship loads from the flat part of the save, which knows the spouse and the exes.
   if (raw.id !== LOCAL_PLAYER) {
     // The spouse's cap and the exes are known before the points load, or points above the bouquet cap clamp.

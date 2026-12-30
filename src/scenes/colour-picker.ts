@@ -17,6 +17,8 @@ const NAMES: Record<ColourField, string> = {
   pants: "Pants",
 };
 const TOP = 292;
+/** The picker's frame stands this far up, so its top edge clears the first bar. */
+const FRAME_TOP = TOP - 24;
 const BAR_X = 160;
 const BAR_W = 752;
 const BAR_H = 48;
@@ -44,8 +46,8 @@ export function colourPicker(
   const from = scene.children.length;
   // Everything under the picker is out of reach; the right half is dimmed, the farmer is not.
   scene.add.rectangle(0, 0, 960, 540, 0, 0.001).setOrigin(0).setInteractive();
-  scene.add.rectangle(452, 36, 484, TOP - 36, 0, 0.45).setOrigin(0);
-  panel(scene, 16, TOP - 8, 928, 252, "panel", false);
+  scene.add.rectangle(452, 36, 484, FRAME_TOP - 36, 0, 0.45).setOrigin(0);
+  panel(scene, 16, FRAME_TOP, 928, 536 - FRAME_TOP, "panel", false);
   const g = scene.add.graphics();
   let dragging: number | undefined;
   const barY = (c: number) => TOP + 10 + c * BAR_STEP;

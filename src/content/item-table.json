@@ -2326,6 +2326,12 @@
     "keep": true
   },
   {
+    "id": "home-mirror",
+    "name": "Mirror",
+    "sellPrice": 0,
+    "keep": true
+  },
+  {
     "id": "homeward-pin",
     "name": "Homeward pin",
     "sellPrice": 0,

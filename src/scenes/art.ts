@@ -47,8 +47,10 @@ import {
 import { paintPeople, PLAYER_LOOK, type PersonLook } from "./art-people";
 import type { PlayerLook } from "../core/look";
 import { parseBodyId } from "../core/body";
-import { paintPlayerBody, paintVillagers } from "./art-body";
+import { paintBody, paintPlayerBody, paintVillagers } from "./art-body";
 import { dressedLook } from "../core/look";
+import { playerLook } from "../core/mirror";
+import type { Players } from "../core/players";
 import type { Wardrobe } from "../core/hats";
 import { PLAYER_KEY } from "./placeholder-textures";
 import { ALL_CROPS } from "../core/crops";
@@ -674,15 +676,43 @@ export function paintLook(
   );
 }
 
+/** A farmer's figure into a texture of its own: the mirror's preview and the other players. */
+export function paintFigure(
+  scene: Phaser.Scene,
+  key: string,
+  look: PlayerLook,
+): void {
+  const body = TEST_BODY_PARAM ? TEST_BODY : look.body;
+  paintBody(scene, key, body, personLookOf(look), look.hairStyle);
+}
+
+/** Another player's figure, with their own face and clothes (note 158). Returns its texture key. */
+export function paintOther(
+  scene: Phaser.Scene,
+  state: { look: PlayerLook; players: Players },
+  id: string,
+): string {
+  const key = `player-other-${id}`;
+  const look = playerLook(state, id);
+  paintFigure(
+    scene,
+    key,
+    state.players.has(id)
+      ? dressedLook(look, state.players.get(id).wardrobe)
+      : look,
+  );
+  return key;
+}
+
 /** Paint the player of a running game, worn clothes included. Cheap when nothing changed. */
 export function paintPlayer(
   scene: Phaser.Scene,
-  state: { look: PlayerLook; wardrobe: Wardrobe },
+  state: { look: PlayerLook; wardrobe: Wardrobe; players: Players },
 ): void {
   paintLook(
     scene,
     PLAYER_KEY,
-    dressedLook(state.look, state.wardrobe),
+    dressedLook(playerLook(state, state.players.localId), state.wardrobe),
     state.wardrobe.worn !== undefined,
   );
 }
