@@ -154,8 +154,8 @@ no separate modes.
 | Multiplayer | Right after ring 1 is settled |
 | New content | Mostly frozen. An idea the owner likes may still go in |
 | Small games | Two: a card or tile game at the inn, then a gentle cart ride in the mine. Each needs its design (note 11) |
-| Voice | One adult-friendly voice (Stardew). What happens to existing text is open |
-| Themes | As far as Stardew |
+| Voice | Keep the text as it is: clear and to the point. No rewrite; new text follows the same style. Richer samples were shown and read as confusing |
+| Themes (told in the same plain words) | As far as Stardew |
 | Done means | No placeholders left, then release and improve (Stardew) |
 | First work | Bundles and grind numbers |
 
@@ -179,5 +179,4 @@ the gallery (94, with better rewards), 40 requests and the 100 percent total.
 
 ## Open
 
-- What to do with the text already written (examples shown 2026-12-30).
 - Lists to work through together: names, professions, cooking buffs.
