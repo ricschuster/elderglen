@@ -6,7 +6,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
     />
-    <title>The Lamplighter (prototype)</title>
+    <title>The Lamplighter</title>
+    <!-- The font is Jersey 10, under the SIL Open Font License 1.1. -->
     <style>
       html,
       body {
@@ -15,7 +16,8 @@
         background: #1c100c;
         color: #3b2316;
         overflow: hidden;
-        font-family: system-ui, sans-serif;
+        font-family: "Jersey 10", monospace;
+        font-size: 20px;
         touch-action: none;
         user-select: none;
         -webkit-user-select: none;
@@ -31,9 +33,17 @@
         image-rendering: pixelated;
         display: block;
       }
+      #cabinet {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      #picture {
+        position: relative;
+      }
       button {
         font: inherit;
-        font-weight: 600;
         background: #f0dfb4;
         color: #3b2316;
         border: 2px solid #8f5b26;
@@ -42,7 +52,7 @@
         cursor: pointer;
       }
       button:focus-visible {
-        outline: 3px solid #fff3c4;
+        outline: 4px solid #946221;
       }
       #corner {
         position: fixed;
@@ -54,7 +64,7 @@
       }
       #corner button {
         padding: 4px 10px;
-        font-size: 14px;
+        font-size: 20px;
         opacity: 0.85;
       }
       .card {
@@ -76,7 +86,8 @@
       }
       .card h1 {
         margin: 0 0 6px;
-        font-size: 24px;
+        font-size: 30px;
+        font-weight: 400;
       }
       .card p {
         margin: 6px 0;
@@ -89,7 +100,6 @@
       .card table {
         margin: 6px auto;
         border-collapse: collapse;
-        font-size: 14px;
       }
       .card td {
         padding: 0 10px;
@@ -99,42 +109,14 @@
         text-align: right;
       }
       .card tr.you {
-        background: #ffd978;
-        font-weight: 700;
+        color: #946221;
+        background: #ffe7a8;
       }
-      #panel {
-        position: fixed;
-        top: 44px;
-        right: 6px;
-        width: 270px;
-        max-height: calc(100% - 52px);
-        overflow: auto;
-        background: #f0dfb4ee;
-        border: 2px solid #5f3a22;
-        border-radius: 8px;
-        padding: 10px;
-        z-index: 3;
-        font-size: 13px;
-        box-sizing: border-box;
-        touch-action: pan-y;
-      }
-      #panel label {
-        display: block;
-        margin-top: 6px;
-      }
-      #panel input,
-      #panel select,
-      #panel textarea {
-        width: 100%;
-        box-sizing: border-box;
-      }
-      #panel textarea {
-        height: 70px;
-        font-size: 11px;
-      }
-      #panel button {
-        margin: 6px 4px 0 0;
-        padding: 4px 8px;
+      .board {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        align-items: flex-start;
       }
       .paces {
         display: flex;
@@ -168,8 +150,9 @@
       }
       .grid small {
         display: block;
-        font-weight: 400;
-        font-size: 11px;
+        font-size: 20px;
+        line-height: 1;
+        opacity: 0.8;
       }
       .card.wide p {
         margin: 6px 0 3px;
@@ -179,19 +162,41 @@
         border-radius: 6px;
         padding: 6px;
       }
+      @media (max-height: 460px) {
+        body {
+          font-size: 16px;
+        }
+        .card {
+          max-height: 96vh;
+          padding: 8px 14px;
+        }
+        .card h1 {
+          margin: 0;
+          font-size: 20px;
+        }
+        .card p {
+          margin: 3px 0;
+        }
+        .card button {
+          margin-top: 4px;
+          padding: 3px 10px;
+        }
+      }
       [hidden] {
         display: none !important;
       }
     </style>
   </head>
   <body>
-    <div id="stage"><canvas width="384" height="216"></canvas></div>
+    <div id="stage">
+      <canvas id="cabinet"></canvas>
+      <canvas id="picture" width="384" height="216"></canvas>
+    </div>
     <div id="corner">
-      <button id="menuButton">Menu</button><button id="mute">Sound on</button
-      ><button id="debug">Debug</button><button id="tune">Pace</button>
+      <button id="pause" hidden>Pause</button><button id="mute">Sound on</button
+      ><button id="debug">Debug</button>
     </div>
     <div id="card" class="card" hidden></div>
-    <div id="panel" hidden></div>
     <script>
       /*GAME*/
     </script>
