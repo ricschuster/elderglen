@@ -1,3 +1,4 @@
+import { HAT_HOW } from "../core/hats";
 import { hallRestored } from "../core/bundles";
 import { isGuideScene } from "../core/guides";
 import { HALL_ART_MAP } from "../core/hall-art";
@@ -1323,8 +1324,11 @@ export class HeartEventScene extends Phaser.Scene {
     );
     resumeSave(this.state);
     if (words.length === 0) return this.close();
-    this.say("", `You were given ${words.join(", ")}`, undefined, () =>
-      this.close(),
+    this.say(
+      "",
+      `You were given ${words.join(", ")}${words.some((w) => w.startsWith("A hat:")) ? `. ${HAT_HOW}` : ""}`,
+      undefined,
+      () => this.close(),
     );
   }
 

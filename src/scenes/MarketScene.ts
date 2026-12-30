@@ -1,3 +1,4 @@
+import { HAT_HOW } from "../core/hats";
 import { counterName, type CounterEntry } from "../core/festivals";
 import { claimHotDrink, drinkProblem } from "../core/marketpier";
 import {
@@ -98,7 +99,7 @@ export class MarketScene extends CounterScene {
 
   private bought(e: CounterEntry): void {
     audio.sfx("money.buy");
-    this.say(`You buy the ${counterName(e)}.`);
+    this.say(`You buy the ${counterName(e)}.${e.hat ? ` ${HAT_HOW}` : ""}`);
   }
 
   private purchase(e: CounterEntry): void {

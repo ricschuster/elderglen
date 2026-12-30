@@ -1,3 +1,4 @@
+import { HAT_HOW } from "../core/hats";
 import Phaser from "phaser";
 import { itemById } from "../core/items";
 import { rewardShop, wallList } from "../core/slayerlist";
@@ -110,7 +111,7 @@ export class WallListScene extends Phaser.Scene {
                 run: () => {
                   this.act(
                     { kind: "slayer-claim", goal: goal.id },
-                    `Maren hands you ${reward?.name.toLowerCase() ?? "the reward"}.`,
+                    `Maren hands you ${reward?.name.toLowerCase() ?? "the reward"}.${reward?.kind === "hat" ? ` ${HAT_HOW}` : ""}`,
                   );
                 },
               },
@@ -141,7 +142,7 @@ export class WallListScene extends Phaser.Scene {
           run: () => {
             this.act(
               { kind: "slayer-buy", item: r.id },
-              `Maren hands you the ${(itemById(r.id)?.name ?? r.name).toLowerCase()}.`,
+              `Maren hands you the ${(itemById(r.id)?.name ?? r.name).toLowerCase()}.${r.kind === "hat" ? ` ${HAT_HOW}` : ""}`,
             );
           },
         },

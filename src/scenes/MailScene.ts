@@ -1,3 +1,4 @@
+import { HAT_HOW, hatById } from "../core/hats";
 import Phaser from "phaser";
 import { dateOf } from "../core/calendar";
 import { letterOf, nextLetter, openLetter, type LetterDef } from "../core/mail";
@@ -118,7 +119,8 @@ export class MailScene extends Phaser.Scene {
     const words = this.card.at(-1) as Phaser.GameObjects.Text;
     if (words.height > 236) words.setLineSpacing(0).setY(172);
     const a = l.attachment;
-    const gift = giftLines.join("   ");
+    const hat = giftLines.some((line) => line.startsWith("A hat:"));
+    const gift = [...giftLines, ...(hat ? [HAT_HOW] : [])].join("   ");
     if (a || gift)
       this.card.push(
         this.add.text(48, 380, gift ? `With it: ${gift}` : "", {
@@ -146,7 +148,11 @@ export class MailScene extends Phaser.Scene {
       }
       this.showCard(
         l,
-        l.attachment ? ["The gift is in your pack."] : [],
+        l.attachment?.hat
+          ? [`A hat: ${hatById(l.attachment.hat)?.name}`]
+          : l.attachment
+            ? ["The gift is in your pack."]
+            : [],
         false,
       );
     });

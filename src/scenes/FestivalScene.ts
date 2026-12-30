@@ -1,3 +1,4 @@
+import { HAT_HOW } from "../core/hats";
 import Phaser from "phaser";
 import { dateOf } from "../core/calendar";
 import {
@@ -325,7 +326,7 @@ export class FestivalScene extends Phaser.Scene {
           if (why !== undefined) return this.message.setText(why);
           const r = judge(this.state, table)!;
           this.message.setText(
-            `${r.score.total} points: place ${r.place.place}. You win ${r.place.tokens} show tokens.${r.place.place === 1 ? " The judge pins a rosette hat on you." : ""}`,
+            `${r.score.total} points: place ${r.place.place}. You win ${r.place.tokens} show tokens.${r.place.place === 1 ? ` The judge pins a rosette hat on you. ${HAT_HOW}` : ""}`,
           );
           menu.setRows(rows());
         },

@@ -152,6 +152,27 @@ export class WornPanel {
     this.drawn.push(g);
   }
 
+  /** A hat is owned and none is on. */
+  get hatWaiting(): boolean {
+    const w = this.state.wardrobe;
+    return w.worn === undefined && w.list().length > 0;
+  }
+
+  /** A gold edge and a plus: the faint shape alone did not read as something to press. */
+  private invite(cx: number, cy: number): void {
+    const at = SIZE / 2 - 6;
+    this.drawn.push(
+      this.scene.add
+        .rectangle(cx, cy, SIZE - 2, SIZE - 2)
+        .setStrokeStyle(3, COLOR.gold),
+      this.scene.add
+        .rectangle(cx + at, cy + at, 18, 18, COLOR.gold)
+        .setStrokeStyle(2, INK),
+      this.scene.add.rectangle(cx + at, cy + at, 10, 4, INK),
+      this.scene.add.rectangle(cx + at, cy + at, 4, 10, INK),
+    );
+  }
+
   /** Draw what is worn, with a ring round the slot the keyboard stands on. */
   refresh(focus?: WornKey): void {
     paintPlayer(this.scene, this.state);
@@ -166,6 +187,7 @@ export class WornPanel {
         );
       if (key === "hat" || key === "shirt" || key === "pants") {
         this.shape(key, cx, cy, this.colour(key));
+        if (key === "hat" && this.hatWaiting) this.invite(cx, cy);
         continue;
       }
       const id = this.wornId(key);

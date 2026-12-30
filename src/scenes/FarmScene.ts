@@ -445,7 +445,7 @@ import {
   furnitureById,
   nextTurn,
 } from "../core/furniture";
-import { hatById } from "../core/hats";
+import { hatById, HAT_HOW } from "../core/hats";
 import { wornColour } from "../core/look";
 import { isGiftRibbon, ribbonHatKey } from "./art-ribbons";
 import { greenhouseHolds } from "../core/greenhouse";
@@ -3619,6 +3619,7 @@ export class FarmScene extends Phaser.Scene {
     const key = `${this.mapId}:${here.x},${here.y}`;
     if (key === this.placeTile) return;
     this.placeTile = key;
+    const hats = this.state.wardrobe.list();
     const f = walkIntoPlace(
       this.state,
       this.mapId,
@@ -3627,7 +3628,9 @@ export class FarmScene extends Phaser.Scene {
       hallRestored(this.state.hall),
     );
     if (f) {
-      this.message = `You join the ${f.name}.`;
+      // Joining can hand over a hat (the Hat Parade's ribbon).
+      const got = this.state.wardrobe.list().find((id) => !hats.includes(id));
+      this.message = `You join the ${f.name}.${got ? ` You get the ${hatById(got)?.name ?? "hat"}. ${HAT_HOW}` : ""}`;
       this.render();
       // The host's gate counts this player in; it shows "Waiting for ..." until every player is (note 111).
       if (this.net) enterFestivalNet(this, () => undefined);
@@ -4937,7 +4940,7 @@ export class FarmScene extends Phaser.Scene {
       const won = awardIcePrize(this.state, s);
       if (won)
         text =
-          `${text} ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`.trim();
+          `${text} ${won.hat ? `You get the ${hatById(won.hat)?.name ?? "hat"}. ${HAT_HOW} ` : ""}${won.frostfin ? "You get a Frostfin." : ""}`.trim();
       if (finishIceFishing(this.state, s)) homeAfterContest(this);
       this.ice = undefined;
     }
