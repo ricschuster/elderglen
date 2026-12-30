@@ -100,10 +100,10 @@ BODY = [  # rows 3..16: a brimmed travel hat, a long nose, a coat, the near arm 
     ".......######...........",
     ".......######...........",
     ".....###########........",
-    "........####Z...........",
-    "........#####Z..........",
-    "........####Z...........",
-    ".......####.............",
+    "........####............",
+    "........#####...........",
+    "........####............",
+    ".......ZZZZ.............",
     "......######............",
     "......#######...........",
     "......#####.##..........",
@@ -118,11 +118,11 @@ def _spans(*rows):
     return [(x, y) for y, x0, x1 in rows for x in range(x0, x1 + 1)]
 
 
-CAPE = {  # the scarf streaming from the neck, with the body at rest
-    "down": _spans((10, 5, 6), (11, 4, 5), (12, 4, 4), (13, 3, 4), (14, 3, 4)),
-    "flat": _spans((10, 4, 6), (11, 1, 5), (12, 1, 2)),
-    "up": _spans((8, 1, 2), (9, 2, 4), (10, 3, 6), (11, 5, 5)),
-    "high": _spans((6, 2, 3), (7, 2, 3), (8, 3, 4), (9, 3, 5), (10, 4, 6)),
+CAPE = {  # the short tail of the scarf trailing behind, with the body at rest
+    "down": _spans((10, 5, 6), (11, 5, 5), (12, 4, 5)),
+    "flat": _spans((10, 4, 6), (11, 3, 4)),
+    "up": _spans((8, 3, 3), (9, 4, 5), (10, 5, 6)),
+    "high": _spans((7, 4, 4), (8, 4, 5), (9, 5, 6), (10, 6, 6)),
 }
 POLE = [(14, 14), (15, 13), (14, 13), (15, 12), (16, 11), (16, 10), (17, 9), (17, 8), (18, 7),
         (18, 6), (19, 5), (20, 5), (21, 5)]
@@ -135,14 +135,12 @@ def hero(legs, dy=0, swing=0, cape="down", lit=True):
     a = canvas(24, 24)
     layer(a, BODY, 0, 3 + dy)
     for x, y in CAPE[cape]:
-        dot(a, "#", (x, y + dy))
+        dot(a, "Z", (x, y + dy))
     layer(a, legs, 0, 17 + dy)
     for x, y in POLE:
         dot(a, "#", (x, y + dy))
     layer(a, LIT if lit else OUT, 19 + swing, 6 + dy)
-    if not lit:  # no flame, no warm rim, and a thread of smoke
-        for x, y in ((12, 7), (13, 8), (12, 9)):
-            dot(a, "#", (x, y + dy))
+    if not lit:  # no flame, and a thread of smoke
         dot(a, "#", (22, 5), (22, 4), (21, 3), (22, 2), (23, 1), (23, 0))
     return a
 
@@ -241,15 +239,27 @@ def small():
     )
     for i, s in enumerate(slabs):
         write(f"crumble-{i}", grid(14, 12, s))
-    # a plank on two wheels that roll along the rail
-    left = [".#############", "##############", "##ZZZZZZZZZZZZ", "##############",
-            ".#############", "....####......", "...######.....", "..###..###....",
-            "..###..###....", "...######.....", "....####......"]
+    # a raft: two logs seen from the side, lashed with rope, the sawn ends showing their rings
+    left = ["..############", ".#ZZ##ii######", "#Z##Z#ii######", ".#ZZ##iiZZ####",
+            "..ZZZZiiZZZZZZ", ".#ZZ##ii######", "#Z##Z#ii##ZZ##", ".#ZZ##ii######",
+            "..############"]
     write("board-left", grid(14, 12, left))
-    write("board-mid", grid(14, 12, ["##############", "##############", "ZZZZZZZZZZZZZZ",
-                                     "##############", "##############"]))
-    r = grid(14, 12, left)[:, ::-1].copy()
-    write("board-right", r)
+    write("board-mid", grid(14, 12, [
+        "##############", "######ii######", "######ii######", "##ZZ##ii######",
+        "ZZZZZZiiZZZZZZ", "######ii######", "######ii##ZZ##", "######ii######",
+        "##############"]))
+    right = grid(14, 12, left)[:, ::-1].copy()
+    write("board-right", right)
+
+
+def water():
+    """The river the raft floats on: ink and light, drawn see through over the backdrop. The
+    ripples move 14 pixels in three frames, so the strip tiles and loops."""
+    rows = ["..###.........", "#######...####", "##############", "####FF########",
+            "##############", "##############", "##############", "##########FF##"]
+    a = grid(14, 8, rows)
+    for i, shift in enumerate((0, 5, 9)):
+        write(f"water-{i}", np.roll(a, shift, axis=1))
 
 
 def flags():
@@ -330,6 +340,7 @@ def main():
     heroes()
     moths()
     small()
+    water()
     flags()
     far()
 

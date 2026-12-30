@@ -27,6 +27,7 @@ INK_TEXT = (235, 225, 205, 255)
 AMBER = (224, 160, 84, 255)
 WOOD = (128, 98, 62, 255)
 CAB_MS, RUN_MS = 180, 80
+WATER_ALPHA = 115  # about 45 percent
 CAB = [f"lantern-box-{i}" for i in range(6)]
 RUN = [f"hero-run-{i}" for i in range(6)]
 PLAY_ROWS = (
@@ -36,7 +37,7 @@ PLAY_ROWS = (
     ["oil-flask", "moth-0", "moth-1", "moth-2", "moth-empty", "flame-icon",
      "stone-0", "stone-1", "stone-2"],
     ["tuft-0", "tuft-1", "tuft-2", "crumble-0", "crumble-1", "crumble-2",
-     "board-left", "board-mid", "board-right"],
+     "board-left", "board-mid", "board-right", "water-0", "water-1", "water-2"],
     [f"flag-{d}-{i}" for d in ("right", "left") for i in range(3)],
     ["far-tree", "far-milestone", "far-stones", "far-arch"],
     ["far-pine", "far-cairn", "far-tower", "far-bridge"],
@@ -239,6 +240,14 @@ def screen(part, warmth):
         for k, x in enumerate(range(x0, x1 - 13, 14)):
             put(f"tuft-{(k * 2 + part) % 3}", x, y - 4)
 
+    def river(x0, x1):
+        strip = pic("water-0")
+        strip.putalpha(strip.getchannel("A").point(lambda v: v * WATER_ALPHA // 255))
+        for x in range(x0, x1, 14):
+            im.alpha_composite(strip, (x, GROUND + 6))
+        d_over = Image.new("RGBA", (x1 - x0, H - GROUND - 14), (*ink, WATER_ALPHA))
+        im.alpha_composite(d_over, (x0, GROUND + 14))
+
     def lamp(x, y, lit):
         if lit:
             glow(im, x, y - 34, 17, (255, 240, 180), 90)
@@ -279,7 +288,7 @@ def screen(part, warmth):
         lamp(356, GROUND, False)
     elif part == 2:  # the windy ridge: moving boards and wind
         ground(0, 112)
-        d.rectangle((112, GROUND + 11, 223, GROUND + 11), fill=(*ink, 150))
+        river(112, 224)
         for i, n in enumerate(("left", "mid", "mid", "right")):
             put(f"board-{n}", 138 + i * 14, GROUND)
         ground(224, W)
@@ -295,9 +304,9 @@ def screen(part, warmth):
         ground(0, 126)
         for i, n in enumerate((0, 1)):
             put(f"crumble-{n}", 126 + i * 14, GROUND)
-        d.rectangle((154, GROUND - 3, 237, GROUND - 3), fill=(*ink, 150))
+        river(126, 238)
         for i, n in enumerate(("left", "mid", "right")):
-            put(f"board-{n}", 174 + i * 14, GROUND - 14)
+            put(f"board-{n}", 174 + i * 14, GROUND)
         ground(238, W, GROUND - 28)
         flag(54, GROUND, "right")
         put("stone-1", 286, GROUND - 38)

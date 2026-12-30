@@ -36,7 +36,8 @@ so the run reads. Sizes follow the prototype: tile 14, hero 20 high.
 | `stone-0` to `-2` | 12 x 10 | three shapes | base (6, 10) |
 | `tuft-0` to `-2` | 14 x 5 | pick by tile | top left, 4 above the ground line |
 | `crumble-0` to `-2` | 14 x 12 | whole, cracked, falling | top left at the slab's top |
-| `board-left`, `-mid`, `-right` | 14 x 12 | left, mid, mid, right make the 56 wide board | top left at the deck; rail at y + 11 |
+| `board-left`, `-mid`, `-right` | 14 x 12 | left, mid, mid, right make the 56 wide raft | top left at the deck |
+| `water-0` to `-2` | 14 x 8 | loop, 200 ms each; tiles side by side | top left at the surface, 6 below the raft's deck |
 | `flag-right-0` to `-2` | 20 x 48 | loop, 130 ms each | pole foot (3, 48) |
 | `flag-left-0` to `-2` | 20 x 48 | loop, 130 ms each | pole foot (17, 48) |
 | `far-*` | various | still | base centre |
@@ -49,6 +50,9 @@ Far silhouettes, drawn at about 35 percent alpha over the far hills:
 | Old stones | `far-stones` 40 x 40, `far-arch` 48 x 48 |
 | Windy ridge | `far-pine` 40 x 40, `far-cairn` 20 x 24 |
 | High road | `far-tower` 24 x 64, `far-bridge` 64 x 32 |
+
+The water is drawn at about 45 percent alpha, before the raft, which darkens whatever backdrop is
+behind it; fill on down from the strip with `void 0` at the same alpha.
 
 The soft glow round the hero's lantern, a lit lamp and a moth is not in the pictures: draw it
 in code as a see through disc, as the prototype does.
