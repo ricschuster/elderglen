@@ -17,8 +17,8 @@ What is not built yet is in `PRIORITIES_LATER.md`.
 
 In this order. Nothing here blocks the build work above.
 
-1. **The carpenter's building work** (notes 60 and 153): a picture for each building, and plainer words on the house upgrade.
-   And the **winter road** (note 147, R7) without the painted marks that looked like footprints.
+1. **The carpenter's building work** (notes 60 and 160): a picture for each building, plainer words on the house upgrade, the silo
+   placed where you like, and placing on the real farm.
 2. **Play comments, round two** (note 150): all 25 built or answered. List in handoff `2026-12-28b.md`.
 3. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
    hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.

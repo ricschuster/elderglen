@@ -841,4 +841,5 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Berry bushes** (note 152) and the **tool pictures** (#1194): approved in play.
 - **The fish pond** (#950, note 93): the art, and its screen with icons in place of text, approved. Its numbers are still to tune.
 - **Shopkeepers** (note 153): every named keeper's portrait shows from the first visit, approved.
-- **The winter road and drifts** (note 147, R7): colours and shapes approved; the marks on the road were not (live list).
+- **The winter road and drifts** (note 147, R7): approved; the boot prints painted on the road are taken out.
+- **Footprints that fade** (note 159): built and approved in play, 2026-12-30.
