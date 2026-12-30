@@ -97,6 +97,15 @@ describe("whereFrom", () => {
     expect(whereFromSlot(silver)).toContain("silver quality");
   });
 
+  it("tells both ways for a slot that takes either of two goods", () => {
+    const slot = BUNDLES.flatMap((b) => b.items).find(
+      (i) => i.name === "Oil or honey",
+    )!;
+    const text = whereFromSlot(slot);
+    expect(text).toContain("For oil: put corn in an oil maker");
+    expect(text).toContain("For honey: stand a bee house outside");
+  });
+
   it("reads the crop data", () => {
     expect(whereFrom("parsnip")).toContain("spring");
     expect(whereFrom("parsnip")).toContain("4 days");

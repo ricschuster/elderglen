@@ -415,12 +415,22 @@ function slotText(slot: BundleItem): string {
   const shown =
     names.length > 6 ? [...names.slice(0, 5), "others like them"] : names;
   const first = ids[0]!;
-  return `${listWords(shown, "or").replace(/^./, (c) => c.toUpperCase())} will do. For ${goodWord(first)}: ${whereFrom(first).replace(/^(?!Dilly|Rushie|Tilda|Korvi)./, (c) => c.toLowerCase())}`;
+  return `${listWords(shown, "or").replace(/^./, (c) => c.toUpperCase())} will do. For ${goodWord(first)}: ${lowerFirst(whereFrom(first))}`;
 }
+
+/** A sentence set after a colon: a small first letter, but not for a name. */
+const lowerFirst = (s: string): string =>
+  s.replace(/^(?!Dilly|Rushie|Tilda|Korvi)./, (c) => c.toLowerCase());
 
 /** A bundle's slot in words: `whereFrom`, and what the quality asks. */
 export function whereFromSlot(slot: BundleItem): string {
-  const text = whereFrom(slot.id);
+  // "Oil or honey": the slot carries the id of its first good, and either of the two is told.
+  const either = slot.anyOf?.length === 2 && slot.anyOf.includes(slot.id);
+  const text = either
+    ? slot
+        .anyOf!.map((id) => `For ${goodWord(id)}: ${lowerFirst(whereFrom(id))}`)
+        .join(" ")
+    : whereFrom(slot.id);
   if (slot.minQuality === "normal") return text;
   const fish = (slot.anyOf ?? [slot.id]).some((id) => fishById(id));
   return `${text} It must be ${slot.minQuality} quality or better: ${

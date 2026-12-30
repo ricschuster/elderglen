@@ -279,7 +279,13 @@ describe("spreadPresent", () => {
 
 describe("what is handed over (note 148, player 30)", () => {
   it("never takes a rod, a tool or a weapon out of the hand", () => {
-    for (const id of ["hazel-rod", "reed-pole", "tool:hoe", "rolling-pin"])
+    for (const id of [
+      "hazel-rod",
+      "reed-pole",
+      "tool:hoe",
+      "rolling-pin",
+      "homeward-pin",
+    ])
       expect(giftable(id), id).toBe(false);
     expect(giftable("parsnip")).toBe(true);
     const g = newGame();
