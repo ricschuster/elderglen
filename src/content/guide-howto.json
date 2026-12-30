@@ -25,6 +25,10 @@
     "lines": [
       "Hoe the ground, sow a seed, then water it each day.",
       "Rain waters the fields for you.",
+      {
+        "desktop": "Point at a crop to see how long it still needs.",
+        "touch": "Hold a finger on a crop to see how long it still needs."
+      },
       "A crop only grows in its own seasons."
     ]
   },
