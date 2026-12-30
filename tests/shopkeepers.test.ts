@@ -62,19 +62,46 @@ describe("shop keepers (note 153)", () => {
     }
   });
 
-  it("keeps the name of a keeper the player has not met", () => {
+  it("shows an unmet keeper's portrait, with the trade for a name", () => {
+    expect(keeperShown(newGame(), "herb")).toMatchObject({
+      name: "Herb seller",
+      portrait: "rundahl",
+      named: false,
+    });
+  });
+
+  it("names a keeper the player has met or been served by", () => {
     const g = newGame();
-    expect(keeperShown(g, "herb")).toMatchObject({ name: "Herb seller" });
-    expect(keeperShown(g, "herb").portrait).toBeUndefined();
     g.friendship.meet("rundahl");
     // The valley's name for him, not his own.
     expect(keeperShown(g, "herb")).toMatchObject({
       name: "Old Greencoat",
       portrait: "rundahl",
+      named: true,
     });
     setFlag(g, servedBy("bramwell"));
-    expect(keeperShown(g, "smithy").portrait).toBe("bramwell");
-    expect(keeperShown(g, "trader").portrait).toBeUndefined();
+    expect(keeperShown(g, "smithy")).toMatchObject({
+      portrait: "bramwell",
+      named: true,
+    });
+  });
+
+  it("gives a nameless stall its own picture, not a portrait", () => {
+    const shown = keeperShown(newGame(), "trader");
+    expect(shown).toMatchObject({ name: "Road trader", named: false });
+    expect(shown.portrait).toBeUndefined();
+  });
+
+  it("shows the person at every counter that has one, else a stall picture", () => {
+    const g = newGame();
+    for (const id of IDS) {
+      const k = COUNTER_KEEPERS[id]!;
+      expect(keeperShown(g, id).portrait, id).toBe(k.villager);
+      if (!k.villager) {
+        expect(k.picture, id).toBeDefined();
+        expect(k.crop, id).toHaveLength(3);
+      }
+    }
   });
 
   it("turns the greeting by the day", () => {

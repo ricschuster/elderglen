@@ -121,16 +121,15 @@ export function* trackMaskWork(
 
 /**
  * Treads the track in place: its edge against the snow (2 px, 8 neighbours) is broken up and
- * snow lies on it in patches (`trodden`). The image border counts as track.
- * Returns the depth of every track pixel: 0 off the track, 1 and 2 at its rim, 3 inside.
+ * snow lies on it in patches (`trodden`). The image border counts as track. No footprints:
+ * the owner had the painted ones removed on 2026-12-30.
  */
 export function* trackRimWork(
   data: Uint8ClampedArray,
   w: number,
   h: number,
-): Work<Uint8Array> {
+): Work<void> {
   const mask = yield* trackMaskWork(data, w, h);
-  const depth = new Uint8Array(w * h);
   // The nearest snow within 2 px across, then down.
   const across = new Uint8Array(w * h).fill(3);
   for (let y = 0; y < h; y++) {
@@ -158,107 +157,13 @@ export function* trackRimWork(
         if (y >= d) near = Math.min(near, Math.max(d, across[i - d * w]!));
         if (y + d < h) near = Math.min(near, Math.max(d, across[i + d * w]!));
       }
-      depth[i] = near;
       const c = trodden(x, y, near);
       if (c) paint(i, c);
     }
   }
-  return depth;
 }
 
 export const trackRim = atOnce(trackRimWork);
-
-/** A boot's print, and the crumb of snow thrown up beside it. RGB. */
-export const TRACK_MARK = {
-  pressed: [150, 172, 192],
-  crumb: [233, 244, 248],
-} as const;
-
-/** Pixels each way between two places a walker may set out from. */
-const MARK_STEP = 72;
-/** How far a walker looks to each side for the middle of the track, in pixels. */
-const REACH = 44;
-/** Pixels between two prints. */
-const STRIDE = 11;
-/** A boot seen from above, toe first: the sole, the gap before the heel, the heel. */
-const BOOT = [[0, 1, 2], [0, 1, 2], [0, 1, 2], [], [0, 1, 2], [0, 1]] as const;
-
-/**
- * Footprints along the track (note 147 W3), so that it reads as a way people take and not as
- * a frozen stream. (Cart ruts were tried and read as cracks in ice.) From places chosen by a
- * stable hash a walker goes the way the track runs, keeping off its rims, for 2 to 6 tiles.
- * Marks lie only well inside the rim (`depth` from `trackRim`).
- */
-export function trackMarks(
-  data: Uint8ClampedArray,
-  depth: Uint8Array,
-  w: number,
-  h: number,
-  seed: number,
-): void {
-  const free = (x: number, y: number) =>
-    x >= 0 && y >= 0 && x < w && y < h && depth[y * w + x] === 3;
-  const put = (x: number, y: number, c: readonly number[]) => {
-    if (!free(x, y)) return;
-    data.set(c, (y * w + x) * 4);
-  };
-  const rand = (x: number, y: number, salt: number) => {
-    let n =
-      Math.imul(x + salt * 131, 374761393) ^ Math.imul(y + seed, 668265263);
-    n = Math.imul(n ^ (n >>> 13), 1274126177);
-    return ((n ^ (n >>> 16)) >>> 0) / 0x100000000;
-  };
-  /** Free pixels from (x, y) one way, up to `REACH`. */
-  const run = (x: number, y: number, dx: number, dy: number) => {
-    let n = 0;
-    while (n < REACH && free(x + dx * (n + 1), y + dy * (n + 1))) n++;
-    return n;
-  };
-  for (let gy = 0; gy * MARK_STEP < h; gy++)
-    for (let gx = 0; gx * MARK_STEP < w; gx++) {
-      let x = Math.floor((gx + rand(gx, gy, 1)) * MARK_STEP);
-      let y = Math.floor((gy + rand(gx, gy, 2)) * MARK_STEP);
-      // The first track pixel to the right of the place, or below it.
-      for (let k = 0; k < MARK_STEP && !free(x, y); k++)
-        if (free(x + k, y)) x += k;
-        else if (free(x, y + k)) y += k;
-      if (!free(x, y)) continue;
-      const wide = run(x, y, 1, 0) + run(x, y, -1, 0);
-      const tall = run(x, y, 0, 1) + run(x, y, 0, -1);
-      const down = tall >= wide;
-      const length = 40 + Math.floor(rand(gx, gy, 4) * 64);
-      const lean = Math.round((rand(gx, gy, 5) - 0.5) * 18);
-      const mark = (along: number, side: number, c: readonly number[]) =>
-        down ? put(x + side, y + along, c) : put(x + along, y + side, c);
-      for (let k = 0; k < length; k++) {
-        if (!free(x, y)) break;
-        if (k % 3 === 0) {
-          const a = down ? run(x, y, -1, 0) : run(x, y, 0, -1);
-          const b = down ? run(x, y, 1, 0) : run(x, y, 0, 1);
-          // In the open (the square, a crossing) it goes on aslant.
-          const open = a >= REACH || b >= REACH;
-          if (!open || k % (12 - Math.abs(lean)) < 3) {
-            const off = Math.sign(open ? lean : Math.trunc((b - a) / 2) + lean);
-            if (down) x += off;
-            else y += off;
-          }
-        }
-        if (k % STRIDE === 0) {
-          const side = Math.floor(k / STRIDE) % 2 ? 2 : -4;
-          const back = rand(gx, gy, 6) < 0.5;
-          BOOT.forEach((row, i) => {
-            for (const j of row)
-              mark(back ? i : 5 - i, side + j, TRACK_MARK.pressed);
-          });
-          // The snow the toe pushed up.
-          mark(back ? -1 : 6, side + 1, TRACK_MARK.crumb);
-          mark(back ? -1 : 6, side + 2, TRACK_MARK.crumb);
-        }
-        if (down) y++;
-        else x++;
-      }
-    }
-}
 
 /**
  * The road cells of a farm (note 147 W3): every `path` cell, and the `earth` cells that lead

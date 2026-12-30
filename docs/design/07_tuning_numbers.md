@@ -127,6 +127,11 @@ Lightning Rod pages where marked, otherwise ours and unchecked):
   festival days and day 1 still sunny. It waters like rain, the bed forecast and
   morning report name it. Strikes, rods and packs were built in placement step 3 (note 89).
 
+Footprints on snow (note 159, `src/core/footprints.ts`; placeholders): full for 5 s, fading evenly and
+gone at 15 s; a pool of 720 prints, the oldest first; a print every 11 px for people, 14 for the horse, 9 for farm
+animals and 7 for the pet and coop animals; 2 px (people) or 1 px to the side of the line; a move of over 16 px
+in one frame is a jump and starts a new trail.
+
 ## Foraging
 
 Source: `src/core/forage.ts`, `src/content/forage.json`.

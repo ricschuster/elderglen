@@ -636,8 +636,9 @@ What a player saw jump on the way from map to map, after the final review (`fina
   Woodland farm, whose roads are field earth, the earth that leads on from a gate is track as well; the Standard farm's other field
   earth stays under the snow (note 120 ruling 4).
 - **Not a stream (W3b, after the review):** the track is only a little bluer and darker than the snow. No blue line at its rim: the edge is
-  broken snow with bare earth here and there. On it lie thin patches of snow, boot prints and, at the rim, dry grass, on every map alike
+  broken snow with bare earth here and there. On it lie thin patches of snow and, at the rim, dry grass, on every map alike
   (`wintertrack.ts`). Cart ruts were tried and read as cracks in ice.
+  The owner had the painted boot prints removed on 2026-12-30: they were there before anyone walked, and the player leaves none.
 - **Exits:** a map edge that leads outdoors is walked through however narrow (`doorstep.ts`), so the Forest's 2 tile way to the Secret
   Woods needs no Action. The log still shuts it. A test walks every edge exit of every map both ways. Not at an edge, so
   still by Action: the ferry, the carts of the festival maps, and doors, the Woodland farm's cave among them.

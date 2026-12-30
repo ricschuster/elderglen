@@ -1,9 +1,12 @@
 # 60 Building placement (draft)
 
 Status: draft. Decided with the owner on 2026-11-06. The coop, barn and stable are built
-(issues #611 and #601, see Built below); the silo, well and painting are not. It
+(issues #611 and #601, see Built below), and so is the silo (2026-12-30); the well and painting are not. It
 settles how the player places, moves and removes farm buildings: the stable
 (`59_horse.md`) first, and likely the coop and barn (`23_animals.md`).
+
+**Its placing screen (the coloured map) is replaced since 2026-12-30** by the real farm, `160_building_placing_view.md`; the
+rules here on what blocks a spot, prices, moving and taking down stand.
 
 ## Decisions (owner, 2026-11-06)
 
@@ -54,9 +57,8 @@ placeholders for note 07.
   holds nothing on the tile: rocks, trees and stumps, fruit trees, weeds, twigs,
   tilled soil, sprinklers, machines, chests, goods on the ground, forage, and the
   other building. The corridor rule is derived, not marked. Every exit of the
-  map keeps a one tile ring (the front of the house door), entries and counters
-  (the bin, the shop) keep their own tile, and the silo's fixed spot stays kept
-  until the silo is placeable. Last, a spot is refused if it would cut the player
+  map keeps a one tile ring (the front of the house door), and entries and counters
+  (the bin, the shop) keep their own tile. Last, a spot is refused if it would cut the player
   off from an exit or counter that can be reached now (a walk from the map's
   entries, with the new building as a wall and its door as the only gap). The
   tile in front of the building's door must be free too. Fixed 2026-12-18: buildings, cabins
@@ -85,7 +87,7 @@ placeholders for note 07.
   to put it down and clicks it again, or presses Enter, to confirm. Arrows nudge
   it.
 - **Stable (issue #601):** placeable with the same screen, 4 by 2, no door, and the tile in front stays free for the horse. Two days to build; removing pays half of the gold, wood and iron bars and takes the horse away (`59_horse.md`).
-- **Not built:** the silo, well and bin as placeable buildings, painting,
+- **Not built:** the well and bin as placeable buildings, painting,
   and the real barn door tiles of #618. **Decided 2026-11-08 (owner): empty tilled soil
   does not block a spot** and is cleared under the building (fertilizer in it is
   lost); soil with a crop still blocks. Built in issue #657. The tile in front of the door is not covered, so its soil stays.
@@ -97,6 +99,33 @@ placeholders for note 07.
   It uses the same ghost, blockers and exit rules as the coop and barn, and its
   footprint is 6 by 4 with the door the third tile of the bottom row. Details
   in `31_farm_growth.md`.
+
+## Built: the whole farm on the placing screen, and building pictures (2026-12-30)
+
+- **The report.** The owner could not pick a spot. The row pressed was the first one, a house
+  upgrade, which has no spot, and nothing said so. It is now "House: ..." ("Cabin: ..." for a
+  guest), its line says it is work on your own house, which stays where it is, and the order
+  message says it too.
+- **A second fault, found with a real mouse.** The placing screen drew the farm at a fixed size
+  in the 960 by 540 box, so only the top left 40 by 30 tiles of the 80 by 65 Standard farm
+  could be reached. The whole farm now fits the window left of the panel.
+- **Price.** A building that gets a spot and is refused for its price names what is missing and
+  says the spot is chosen once you have it all.
+- **Pictures.** Each building row shows that building's in-game art (`building-icon.ts`); an
+  upgrade shows what it becomes.
+- **Check.** `scripts/playtest/carpenter-buildings.mjs`. Pictures in `art-source/build/review/`:
+  `carpenter-place-ghost.png`, `carpenter-place-done.png`, `carpenter-short.png`,
+  `carpenter-house-row.png`, `carpenter-house-ordered.png` and `carpenter-icons-1.png` to `-8`.
+
+## Built: the silo (2026-12-30)
+
+- The silo is one more placeable: 3 by 3, ordered on a chosen spot, moved with its hay, and
+  taken down for half its coin, stone, clay and copper bars, rounded down. It is used from any
+  side, so it keeps no tile free in front.
+- It cannot be taken down while it holds hay. Hay only leaves a silo when animals are fed
+  (the hopper or the auto-feeder), so there is no emptying it by hand.
+- A silo in an old save, or a broken saved spot, stands on the map's old spot (`SILO_SITES`).
+  With no silo that spot is free for other things. No save version change.
 
 ## Open
 

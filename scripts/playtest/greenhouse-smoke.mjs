@@ -201,7 +201,7 @@ log(
 );
 await closeBox();
 await farm((g, f) => {
-  f.scene.launch("carpenter");
+  f.open("carpenter");
 });
 await sleepMs(500);
 // The carpenter asks first (note 153): building work.

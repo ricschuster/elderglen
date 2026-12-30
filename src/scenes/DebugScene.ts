@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import type { GameState } from "../core/save";
-import { footprintAt, siloSiteRect } from "../core/placement";
+import { footprintAt, placedFootprint } from "../core/placement";
 import { siteOf } from "../core/animals";
 import { cabinRect } from "../core/cabins";
 import { farmTypeById, isFarmMap } from "../core/farmtypes";
@@ -259,7 +259,9 @@ export class DebugScene extends Phaser.Scene {
       const s = siteOf(g, b, farm.mapId);
       return s && debugBuildingTier(g, b) > 0 ? [footprintAt(b, s.x, s.y)] : [];
     });
-    const silo = g.animals.silo ? siloSiteRect(farm.mapId) : undefined;
+    const silo = g.animals.silo
+      ? placedFootprint(g, "silo", farm.mapId)
+      : undefined;
     if (silo) rects.push(silo);
     for (const c of g.cabins?.cabins ?? []) rects.push(cabinRect(c));
     const at = { map: farm.mapId, entry: farm.entryName };

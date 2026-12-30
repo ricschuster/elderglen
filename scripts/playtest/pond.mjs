@@ -180,7 +180,7 @@ await bot.dismissModals();
 // Through the carpenter's menu: the Fish pond row's Place button, then the placement screen.
 // The carpenter asks first (note 153): building work is the second answer.
 await p.evaluate(() => {
-  window.__game.scene.getScenes(true)[0].scene.launch("carpenter");
+  window.__game.scene.getScene("farm").open("carpenter");
 });
 await sleepMs(600);
 await p.keyboard.press("Digit2");
@@ -210,6 +210,9 @@ const ord = await p.evaluate(async () => {
   };
 });
 log("order", JSON.stringify(ord));
+// The counter is open again after the placing: leave it.
+await p.keyboard.press("Escape");
+await sleepMs(400);
 expect("order ok", ord.r.ok, true);
 expect("paid 5000", ord.paid, 5000);
 s = await pond();

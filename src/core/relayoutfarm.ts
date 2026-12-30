@@ -21,6 +21,7 @@ import {
   standingAt,
   type Blocker,
   type Placeable,
+  keepsFront,
 } from "./placement";
 import { pondBlockers } from "./pond";
 import { FISH_POND, POND_FOOTPRINT } from "./pondsite";
@@ -107,11 +108,18 @@ function moveBuildings(g: GameState, raw: FarmMap, id: string): Rect[] {
   const shut = (tiles: Spot[]) =>
     tiles.some((t) => raw.isBlocked(t.x, t.y) || isDoorstep(id, t.x, t.y));
   const taken: Rect[] = [];
-  for (const b of ["coop", "barn", "stable", "greenhouse"] as Placeable[]) {
+  for (const b of [
+    "coop",
+    "barn",
+    "stable",
+    "silo",
+    "greenhouse",
+  ] as Placeable[]) {
     const r = placedFootprint(g, b, id);
     if (!r) continue;
     const door = doorAt(b, r.x, r.y);
-    if (!shut([...tilesOf(r), { x: door.x, y: door.y + 1 }])) continue;
+    const front = keepsFront(b) ? [{ x: door.x, y: door.y + 1 }] : [];
+    if (!shut([...tilesOf(r), ...front])) continue;
     const to = siteFor(raw, r, (x, y) =>
       placementBlockers(g, raw, id, b, x, y),
     );

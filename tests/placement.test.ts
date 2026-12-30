@@ -4,8 +4,11 @@ import {
   BARN_SITES,
   COOP_COST,
   COOP_SITES,
+  SILO_COST,
   SILO_SITES,
+  advanceSilo,
   barnBlocks,
+  siloBlocks,
   buyAnimal,
   coopBlocks,
   loadAnimals,
@@ -60,7 +63,7 @@ function built(): GameState {
 }
 
 /** The first spot, in reading order, where a building is free to stand. */
-function freeSpot(g: GameState, b: "coop" | "barn", skip = 0) {
+function freeSpot(g: GameState, b: "coop" | "barn" | "silo", skip = 0) {
   const m = map();
   let seen = 0;
   for (let y = 0; y < m.height; y++)
@@ -174,6 +177,7 @@ describe("where a building may stand", () => {
       ),
     ).toBe(true);
     const s = SILO_SITES[MAP_ID]!;
+    g.animals.silo = true;
     expect(
       placementBlockers(g, m, MAP_ID, "barn", s.x, s.y).some((x) =>
         /silo/.test(x.why),
@@ -469,5 +473,95 @@ describe("the greenhouse's old site", () => {
     const m = mapWithDoors(g, maps.get("farm"), "farm");
     expect(m.isTillable(GREENHOUSE_SITE.x + 3, GREENHOUSE_SITE.y)).toBe(false);
     expect(m.isTillable(GREENHOUSE_SITE.x, GREENHOUSE_SITE.y)).toBe(true);
+  });
+});
+
+describe("the silo goes where the player puts it", () => {
+  /** A cleared farm with the silo's price in hand. */
+  function funded(): GameState {
+    const g = newGame();
+    clearFarm(g);
+    g.money = SILO_COST.coin;
+    g.inventory.add("stone", SILO_COST.stone);
+    g.inventory.add("clay", SILO_COST.clay);
+    g.inventory.add("copper-bar", SILO_COST["copper-bar"]);
+    return g;
+  }
+  const order = (g: GameState, s: { x: number; y: number }) =>
+    orderBuildingAt(g, map(), MAP_ID, "silo", s.x, s.y);
+
+  it("is ordered on a chosen spot, and nothing is paid for a blocked one", () => {
+    const g = funded();
+    expect(order(g, { x: 0, y: 0 })).toBe(false);
+    expect(g.money).toBe(SILO_COST.coin);
+    const spot = freeSpot(g, "silo", 120);
+    g.rocks.add(spot.x, spot.y, "stone");
+    expect(order(g, spot)).toBe(false);
+    g.rocks = new Rocks([]);
+    expect(order(g, spot)).toBe(true);
+    expect(g.money).toBe(0);
+    expect(siteOf(g, "silo", MAP_ID)).toEqual(spot);
+    expect(siloBlocks(g, MAP_ID, spot.x, spot.y)).toBe(true);
+    const old = SILO_SITES[MAP_ID]!;
+    expect(siloBlocks(g, MAP_ID, old.x, old.y)).toBe(false);
+    expect(moveProblem(g, "silo")).toMatch(/still building/);
+    expect(removeProblem(g, "silo")).toMatch(/still building/);
+  });
+
+  it("keeps no spot when there is no silo", () => {
+    const g = built();
+    const s = SILO_SITES[MAP_ID]!;
+    expect(placementBlockers(g, map(), MAP_ID, "coop", s.x, s.y)).toEqual([]);
+  });
+
+  it("moves with its hay", () => {
+    const g = funded();
+    expect(order(g, freeSpot(g, "silo"))).toBe(true);
+    advanceSilo(g);
+    advanceSilo(g);
+    g.animals.hay = 7;
+    const to = freeSpot(g, "silo", 200);
+    expect(moveBuilding(g, map(), MAP_ID, "silo", to.x, to.y)).toBe(true);
+    expect(siteOf(g, "silo", MAP_ID)).toEqual(to);
+    expect(g.animals.hay).toBe(7);
+  });
+
+  it("is not taken down with hay in it, and gives half back when empty", () => {
+    const g = built();
+    g.money = 0;
+    g.animals.silo = true;
+    g.animals.hay = 3;
+    expect(removeProblem(g, "silo")).toBe(
+      "Your silo holds 3 hay. Only feeding animals empties it.",
+    );
+    expect(removeBuilding(g, "silo")).toBe(false);
+    expect(g.animals.hay).toBe(3);
+    g.animals.hay = 0;
+    const stone = g.inventory.count("stone");
+    expect(removeBuilding(g, "silo")).toBe(true);
+    expect(g.money).toBe(50);
+    expect(g.inventory.count("stone")).toBe(stone + 50);
+    expect(g.inventory.count("clay")).toBe(5);
+    expect(g.inventory.count("copper-bar")).toBe(2);
+    expect(g.animals.silo).toBe(false);
+    expect(removeProblem(g, "silo")).toMatch(/no silo/);
+  });
+
+  it("stays on the old spot in an old save, and falls back from a broken one", () => {
+    for (const raw of [
+      { silo: true, hay: 9 },
+      { silo: true, sites: { silo: { x: "no", y: 2 } } },
+      { siloDays: 2 },
+    ]) {
+      const g = newGame();
+      g.animals = loadAnimals(raw);
+      expect(siteOf(g, "silo", MAP_ID)).toEqual(SILO_SITES[MAP_ID]);
+    }
+    const g = built();
+    g.animals.silo = true;
+    const to = freeSpot(g, "silo", 200);
+    expect(moveBuilding(g, map(), MAP_ID, "silo", to.x, to.y)).toBe(true);
+    const back = deserialize(serialize(g))!;
+    expect(siteOf(back, "silo", MAP_ID)).toEqual(to);
   });
 });

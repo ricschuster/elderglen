@@ -38,7 +38,7 @@ show it when the build list is done. Checked against the code and the notes on 2
 Parked behind the biggest payoff art list (archive, 2026-12-29). Older than the wild areas' art (note 147), so check each
 against the game before taking it. From note 120 and handoff
 2026-12-04b: young oak and birch winter redraw in the bold style plus shape pass; 36 conifer
-snow; 37 footprints; 38 small details; bracken; summer and spring flowers; spring leaf tips;
+snow; 38 small details; bracken; summer and spring flowers; spring leaf tips;
 shadow strength on grass (alpha 0.38) and square strip ends; hedge and chest shadows; winter
 stumps and logs on the grey bark ramp; frost tips on grass; one squared drift corner; drifts
 and shadows checked off the farm map. Code: `shadowShape` and `SHADOW` in `src/core/shadow.ts`

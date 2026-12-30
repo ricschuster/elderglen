@@ -194,7 +194,8 @@ import { growthPicture } from "../core/cropstage";
 import { drawFeastLantern, drawFestivalProps } from "./farm-festival";
 import { LEVER_KIND } from "../core/danger";
 import { afterLastSeat } from "../core/yeartwo";
-import { drawPonds } from "./pond-draw";
+import { drawPonds, pondParts } from "./pond-draw";
+import { thingRect, type Thing } from "../core/placeview";
 import type { FarmScene } from "./FarmScene";
 import type { TouchMotion } from "./touch";
 
@@ -1846,6 +1847,7 @@ export function drawCabins(farm: FarmScene): void {
   const g = farm.wash;
   const pictured = new Set(cabinPictures(farm).map((p) => p.cabin));
   for (const c of farm.state.cabins?.cabins ?? []) {
+    if (isLifted(farm, "cabin", c.id)) continue;
     const mail =
       c.ownerKey !== null && farm.state.players.has(c.ownerKey)
         ? farm.state.players.get(c.ownerKey).mail.flagUp
@@ -1903,6 +1905,10 @@ function pictured(farm: FarmScene, site: { x: number; y: number }): boolean {
   );
 }
 
+/** True for the building the player is moving in the placing view, which draws it by itself (note 160). */
+const isLifted = (farm: FarmScene, thing: string, cabin?: number): boolean =>
+  farm.lifted?.thing === thing && farm.lifted.cabin === cabin;
+
 const COOP_TIERS: readonly CoopTier[] = ["coop", "big", "deluxe"];
 const BARN_TIERS: readonly BarnTier[] = ["barn", "big", "deluxe"];
 
@@ -1931,7 +1937,7 @@ function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
   ) => {
     if (site && farm.textures.exists(key)) out.push({ key, site, size });
   };
-  if (a.coopBuilt) {
+  if (a.coopBuilt && !isLifted(farm, "coop")) {
     const tier = COOP_TIERS[coopVisibleTier(a.tier)] ?? "coop";
     add(
       coopLookKey(tier, buildingOpen(farm.state, "coop"), season),
@@ -1939,7 +1945,7 @@ function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
       COOP_FOOTPRINT,
     );
   }
-  if (a.barnBuilt) {
+  if (a.barnBuilt && !isLifted(farm, "barn")) {
     const tier = BARN_TIERS[barnVisibleTier(a.barnTier)] ?? "barn";
     add(
       barnLookKey(tier, buildingOpen(farm.state, "barn"), season),
@@ -1947,7 +1953,8 @@ function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
       BARN_FOOTPRINT,
     );
   }
-  if (a.silo) add(siloLookKey(season), siloSite(farm.mapId), SILO_FOOTPRINT);
+  if (a.silo && !isLifted(farm, "silo"))
+    add(siloLookKey(season), siloSite(farm.state, farm.mapId), SILO_FOOTPRINT);
   // The building sites (ruling 10): the carpenter's frame while the building is under way.
   if (!a.coopBuilt && a.build?.building === "coop")
     add(
@@ -1968,8 +1975,12 @@ function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
       STABLE_FOOTPRINT,
     );
   if (!a.silo && a.siloDays > 0)
-    add(siteLookKey("silo", season), siloSite(farm.mapId), SILO_FOOTPRINT);
-  if (a.stableBuilt)
+    add(
+      siteLookKey("silo", season),
+      siloSite(farm.state, farm.mapId),
+      SILO_FOOTPRINT,
+    );
+  if (a.stableBuilt && !isLifted(farm, "stable"))
     add(
       stableLookKey(season),
       siteOf(farm.state, "stable", farm.mapId),
@@ -2007,6 +2018,7 @@ export function cabinPictures(
   if (!hasGlimpseArt(season)) return [];
   const out: (BuildingPicture & { cabin: Cabin })[] = [];
   for (const c of farm.state.cabins?.cabins ?? []) {
+    if (isLifted(farm, "cabin", c.id)) continue;
     const tier = Math.max(0, Math.min(3, c.tier)) as 0 | 1 | 2 | 3;
     const key = cabinLookKey(c.style, tier, season);
     if (farm.textures.exists(key))
@@ -2021,6 +2033,69 @@ function drawFarmBuildingPictures(
 ): void {
   for (const b of farmBuildingPictures(farm)) putBuildingPicture(farm, put, b);
   for (const b of cabinPictures(farm)) putBuildingPicture(farm, put, b);
+}
+
+/** A picture of a placeable, `x` and `y` its top left from the corner of its footprint, in pixels. */
+export interface ThingPart {
+  key: string;
+  x: number;
+  y: number;
+  /** The row of its foot in the same pixels, or undefined for a part flat on the ground. */
+  foot?: number;
+}
+
+/**
+ * The pictures of a building as it stands finished, for the placing view (note 160): those the farm draws, at the
+ * same place. The season's art, or spring's where the season has none; empty when neither is loaded.
+ */
+export function thingParts(
+  farm: FarmScene,
+  thing: Thing,
+  cabin?: number,
+): ThingPart[] {
+  const a = farm.state.animals;
+  const home = farm.state.cabins?.cabins.find((c) => c.id === cabin);
+  const { w, h } = thingRect(thing, 0, 0);
+  const ts = farm.map.tileSize;
+  const partsIn = (season: Season): ThingPart[] => {
+    if (thing === "pond") return pondParts(season);
+    const key =
+      thing === "coop"
+        ? coopLookKey(
+            COOP_TIERS[coopVisibleTier(a.tier)] ?? "coop",
+            false,
+            season,
+          )
+        : thing === "barn"
+          ? barnLookKey(
+              BARN_TIERS[barnVisibleTier(a.barnTier)] ?? "barn",
+              false,
+              season,
+            )
+          : thing === "stable"
+            ? stableLookKey(season)
+            : thing === "silo"
+              ? siloLookKey(season)
+              : thing === "greenhouse"
+                ? greenhouseLookKey(true, season)
+                : cabinLookKey(
+                    home?.style ?? "log",
+                    Math.max(0, Math.min(3, home?.tier ?? 0)) as 0 | 1 | 2 | 3,
+                    season,
+                  );
+    if (!farm.textures.exists(key)) return [];
+    const { width, height } = farm.textures.getFrame(key);
+    return [
+      { key, x: (w * ts - width) / 2, y: h * ts - height, foot: h * ts - 4 },
+    ];
+  };
+  const { season } = dateOf(farm.state.day.clock.day);
+  return (
+    [partsIn(season), partsIn("spring")].find(
+      (parts) =>
+        parts.length > 0 && parts.every((p) => farm.textures.exists(p.key)),
+    ) ?? []
+  );
 }
 
 /** A coop or barn on the farm: a plain block, scaffolding while it is built (note 23). */
@@ -2062,7 +2137,7 @@ export function drawFarmBuilding(
  * undefined, and `drawGreenhouse` draws the placeholder (other seasons, "Glimpse art off").
  */
 function greenhouseLook(farm: FarmScene): string | undefined {
-  if (!isFarmMap(farm.mapId)) return undefined;
+  if (!isFarmMap(farm.mapId) || isLifted(farm, "greenhouse")) return undefined;
   const season = dateOf(farm.state.day.clock.day).season;
   if (!hasGlimpseArt(season)) return undefined;
   const key = greenhouseLookKey(greenhouseRepaired(farm.state), season);
@@ -2076,6 +2151,7 @@ function greenhouseLook(farm: FarmScene): string | undefined {
  */
 export function drawGreenhouse(farm: FarmScene): void {
   if (!isFarmMap(farm.mapId) || greenhouseLook(farm)) return;
+  if (isLifted(farm, "greenhouse")) return;
   const ts = farm.map.tileSize;
   const at = greenhouseSite(farm.state);
   const { w, h, doorX } = GREENHOUSE_FOOTPRINT;
@@ -2109,7 +2185,7 @@ export function drawCoop(farm: FarmScene): void {
     coopSite(farm.state, farm.mapId),
     COOP_FOOTPRINT,
     1,
-    a.coopBuilt,
+    a.coopBuilt && !isLifted(farm, "coop"),
     a.build?.building === "coop" && !a.coopBuilt,
     0xb5563c,
   );
@@ -2118,7 +2194,7 @@ export function drawCoop(farm: FarmScene): void {
     barnSite(farm.state, farm.mapId),
     BARN_FOOTPRINT,
     1,
-    a.barnBuilt,
+    a.barnBuilt && !isLifted(farm, "barn"),
     a.build?.building === "barn" && !a.barnBuilt,
     0x8f3b2e,
   );
@@ -2134,7 +2210,7 @@ export function drawStable(farm: FarmScene): void {
     siteOf(farm.state, "stable", farm.mapId),
     STABLE_FOOTPRINT,
     -1,
-    a.stableBuilt,
+    a.stableBuilt && !isLifted(farm, "stable"),
     a.build?.building === "stable" && !a.stableBuilt,
     0x7a5a3a,
   );
@@ -2161,9 +2237,9 @@ export function drawStable(farm: FarmScene): void {
 
 /** The silo: a round grey tower, scaffolding while it is built. */
 export function drawSilo(farm: FarmScene): void {
-  const site = siloSite(farm.mapId);
+  const site = siloSite(farm.state, farm.mapId);
   const a = farm.state.animals;
-  if (!site || (!a.silo && a.siloDays <= 0)) return;
+  if (!site || (!a.silo && a.siloDays <= 0) || isLifted(farm, "silo")) return;
   if (pictured(farm, site)) return;
   const ts = farm.map.tileSize;
   const x = site.x * ts;

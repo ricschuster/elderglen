@@ -35,6 +35,13 @@ const HEAP_SHADOW = [66, 77, 25] as const;
 
 const SHADOWS = shadowData.shadows as Record<string, string[]>;
 
+/** A new pond's own pictures, from the corner of its footprint, for the placing view (note 160). */
+export const pondParts = (season: string) => [
+  { key: `fish-pond-water-river-${season}`, x: 0, y: -RISE },
+  { key: `fish-pond-rim-${season}`, x: 0, y: -RISE },
+  { ...REEDS, key: `fish-pond-reeds-${season}` },
+];
+
 interface PondView {
   x: number;
   y: number;

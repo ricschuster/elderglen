@@ -8,11 +8,11 @@ import { shownNameOf } from "./villagers";
 import { hasFlag } from "./worldflags";
 
 export interface CounterKeeper {
-  /** Cast id; none for a stall whose keeper has no name. */
+  /** Cast id, whose portrait is shown; none for a stall whose keeper has no name. */
   villager?: string;
   /** What the plate says for a keeper who is nameless or not yet met. */
   label: string;
-  /** The item whose picture stands in the frame then. */
+  /** A nameless stall's fallback for the frame, if it has no picture. */
   item: string;
   /** A picture that comes before the item's, with its square crop (x, y, size) in art pixels. */
   picture?: string;
@@ -32,20 +32,25 @@ export const knowsKeeper = (g: GameState, villager: string): boolean =>
 export interface KeeperShown {
   name: string;
   greeting: string;
-  /** Whose portrait to show; none means the stall's own picture. */
+  /** Whose portrait to show, met or not; none means the stall's own picture. */
   portrait?: string;
+  /** True when `name` is the keeper's own, not the trade: the player has learned it. */
+  named: boolean;
 }
 
 /** What the left of the shop screen shows today. A name the player has not learned stays unsaid. */
 export function keeperShown(g: GameState, id: CounterId): KeeperShown {
   const k = COUNTER_KEEPERS[id]!;
   const greeting = k.greetings[g.day.clock.day % k.greetings.length] ?? "";
-  if (!k.villager || !knowsKeeper(g, k.villager))
-    return { name: k.label, greeting };
+  const own =
+    k.villager && knowsKeeper(g, k.villager)
+      ? shownNameOf(k.villager)
+      : undefined;
   return {
-    name: shownNameOf(k.villager) ?? k.label,
+    name: own ?? k.label,
     greeting,
     portrait: k.villager,
+    named: own !== undefined,
   };
 }
 
