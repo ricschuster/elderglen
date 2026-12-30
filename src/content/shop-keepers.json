@@ -1,5 +1,5 @@
 {
-  "_note": "Who stands at each counter and how they greet (note 153). `villager` is a cast id; a counter without one has a stall picture. `label` and `item` (or `picture` with a square `crop` of x, y, size) stand in the portrait frame while the keeper is nameless or not yet met. A greeting is 80 letters at most, in the keeper's voice (note 145), one a day in turn.",
+  "_note": "Who stands at each counter and how they greet (note 153). `villager` is a cast id; whose portrait is always shown. A counter without one has a stall `picture` with a square `crop` of x, y, size (`item` is the fallback). `label` is on the plate while the keeper is nameless or not yet met. A greeting is 80 letters at most, in the keeper's voice (note 145), one a day in turn.",
   "counters": {
     "store": {
       "villager": "odette",

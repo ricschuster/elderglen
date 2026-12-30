@@ -55,8 +55,9 @@ Not shops, so not changed: the shipping bin, crafting, cooking, the hall, the ga
   A faded row still runs, so the rules can refuse it in words.
 - **What it buys** (`CounterBuys`) is `takes`, `unit` and `sell`. Without it the whole backpack is faded.
 - **Keepers and greetings** are in `src/content/shop-keepers.json`, read by `src/core/shopkeepers.ts`. A greeting changes
-  by the day. A keeper is shown with face and name once the player has talked to them or been served by them; until then,
-  and at a stall without a named keeper, the frame shows the stall's or a good's picture and the plate says the trade.
+  by the day. A named keeper's portrait always shows. The plate says their name once the player has talked to them or been
+  served by them, and the trade until then. A stall without a named keeper shows its own picture and the trade.
+  (Changed 2026-12-30: an unmet keeper showed a good's picture, against ruling 2.)
 - **The question** is `ask` in `src/scenes/ask.ts`: the dialogue box with the keeper, a line and up to six answers. The last
   answer is the way out, and Esc picks it. The smithy asks Shop, Upgrade tools, Crack geodes or Leave. A finished tool is
   said in the question, and collecting it is the first answer.

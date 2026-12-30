@@ -59,7 +59,7 @@ export class ShopScene extends CounterScene {
     if (!furnStyle(this.stockName))
       return (this.stockName && TITLES[this.stockName]) ?? "General store";
     const who = keeperShown(this.state, keeper);
-    return who.portrait ? `${who.name}'s furniture corner` : "Furniture corner";
+    return who.named ? `${who.name}'s furniture corner` : "Furniture corner";
   }
 
   private goods(): CounterRow[] {
