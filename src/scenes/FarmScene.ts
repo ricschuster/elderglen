@@ -709,10 +709,6 @@ const LEAD_SIZE = 3;
  * tool, the end-day key sleeps (both rebindable, see `core/bindings.ts`). Walking through an exit restarts the scene on the next map; the
  * state and the selected toolbar slot survive in the game registry.
  */
-/** Tiles a service's name tag hangs above the usual place, clear of what stands there. */
-const tagLift = (kind: string): number =>
-  kind === "lantern-box" ? 2 : kind === "stairs" || kind === "furnace" ? 1 : 0;
-
 export class FarmScene extends Phaser.Scene {
   state!: GameState;
   selected = 0;
@@ -6016,11 +6012,11 @@ export class FarmScene extends Phaser.Scene {
         // The party arrives just above the signpost home, so its tag hangs below it (note 147 R6).
         // The way down in the mine hangs a tile higher, clear of the name of whoever trains beside it (note 148).
         // So does the furnace's, clear of its top and the mark over it when a bar is done.
-        // The lantern box's hangs clear of its cabinet, three tiles high (note 157).
         y:
           s.kind === "festival-leave"
             ? (s.y + 1) * ts + LOW_TAG
-            : (s.y - tagLift(s.kind)) * ts,
+            : (s.kind === "stairs" || s.kind === "furnace" ? s.y - 1 : s.y) *
+              ts,
         text,
         rect,
         exit: isWayService(s.kind),
