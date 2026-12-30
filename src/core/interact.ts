@@ -210,10 +210,11 @@ function useOn(
   const weapon =
     held.kind === "item" && isWeapon(held.id) ? weaponById(held.id) : undefined;
   if (weapon) return { kind: "swing", weapon };
-  if (map.serviceAt(x, y)) return { kind: "none" };
-  if (ctx.personAt(x, y)) return { kind: "none" };
+  // A charm works wherever the farmer faces: the letterbox or a neighbour is no reason to stay (note 156).
   if (held.kind === "item" && isTravelItem(held.id))
     return { kind: "travel", item: held.id };
+  if (map.serviceAt(x, y)) return { kind: "none" };
+  if (ctx.personAt(x, y)) return { kind: "none" };
   const silo = useSiloAt(g, mapId, x, y, held);
   if (silo !== undefined) return { kind: "message", text: silo };
   // The rod lifts a fish out of a pond: no bar, no bait (note 93).

@@ -6,7 +6,10 @@ import { festivalShutLine } from "../src/core/festivals";
 import { resolveAction, resolveUse } from "../src/core/interact";
 import { allItems, itemById } from "../src/core/items";
 import { LOCAL_PLAYER } from "../src/core/players";
-import { newGame, type GameState } from "../src/core/save";
+import { Room } from "../src/core/room";
+import { GameRoomWorld } from "../src/core/roomworld";
+import { deserialize, newGame, type GameState } from "../src/core/save";
+import { applyServerMsg } from "../src/net/guestapply";
 import { applyFarmIntent } from "../src/core/roomintents";
 import {
   ALREADY_THERE,
@@ -121,7 +124,22 @@ describe("travel charms (note 156)", () => {
     expect(resolveAction(g, LOCAL_PLAYER, ctx, held, aim)).toEqual(travel);
   });
 
-  it("takes the charm on the host for a guest's trip", () => {
+  it("takes a guest's charm on the host and on every copy", () => {
+    const g = newGame("standard", "separate");
+    const world = new GameRoomWorld(g, { random: () => 0.5 });
+    const room = new Room(world);
+    const ann = room.join("Ann")!;
+    room.drain(ann);
+    g.players.get(ann)!.inventory.add("mountain-charm", 1);
+    const copy = deserialize(world.snapshot())!;
+    const intent = { kind: "travel-use", item: "mountain-charm", ...MINE };
+    room.receive(ann, { t: "intent", seq: 1, intent });
+    for (const m of room.drain(ann)) applyServerMsg(copy, m);
+    for (const s of [g, copy])
+      expect(s.players.get(ann)!.inventory.count("mountain-charm")).toBe(0);
+  });
+
+  it("refuses a charm that is not held", () => {
     const g = holding("mountain-charm");
     const intent = { kind: "travel-use", item: "mountain-charm", ...MINE };
     expect(applyFarmIntent(g, LOCAL_PLAYER, intent, () => 0)).toBeUndefined();
