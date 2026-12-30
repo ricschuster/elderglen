@@ -1,6 +1,7 @@
 # 157 The lantern box
 
-Status: draft, 2026-12-30. Nothing is built. The owner chose the lantern box over a card or tile game at the inn. This note
+Status: design settled, 2026-12-30. Only a standalone prototype of The Lamplighter is built
+(`npm run proto:lamplighter`, `scripts/prototypes/lamplighter/`). The owner chose the lantern box over a card or tile game at the inn. This note
 replaces candidates 1 and 2 of note 11 and keeps its rules: cozy, optional, short, playable by touch, and losing costs nothing.
 
 ## Settled with the owner (2026-12-30)
@@ -18,7 +19,7 @@ replaces candidates 1 and 2 of note 11 and keeps its rules: cozy, optional, shor
 - **The endless road keeps score:** the villagers' best distances are there to beat.
 - **A table game** (Full Field: fill a 3 by 3 field with crop tiles, count matching lines) stays an optional idea for later.
 
-## Proposed, not settled
+Approved by the owner from the proposed list (2026-12-30):
 
 - **The box in the world.** Korvi, the smith dwarf who makes tools and lamps, built it. It stands in the inn's common room.
 - **The road.** Twelve stretches of about 30 to 45 seconds, so a clean run takes 6 to 9 minutes. Short on purpose, because a lost
@@ -26,7 +27,6 @@ replaces candidates 1 and 2 of note 11 and keeps its rules: cozy, optional, shor
 - **No enemies.** Only gaps, loose stones, moving platforms, and wind that makes a jump longer or shorter. It never says why the lamps went dark.
 - **More lives.** Lamp oil lies along the road, some of it hard to reach. Enough oil gives one more life.
 - **Leaving.** Always allowed. The box remembers the lamps lit and the lives left, for each player.
-- **The clock** stands still while playing alone. With guests in the game it runs on, as it does for menus (to be checked).
 - **Touch.** Tap or hold anywhere on the screen to jump. Keys, mouse and gamepad use one button too.
 - **Assist.** Follows the fishing assist idea (note 21): an easier setting with a slower run, gentler wind and 5 lives, same
   prize. It is what lets newcomers and younger players win, since a lost run starts over. The endless road has no easier
@@ -34,6 +34,21 @@ replaces candidates 1 and 2 of note 11 and keeps its rules: cozy, optional, shor
 - **Look.** Dark shadow figures on amber paper. Lit lamps are the only bright spots, and the picture warms as the road is lit.
 - **Achievements.** The two arcade rows of note 38 point here: lighting the twelve lamps, and doing it without losing a life.
 - **100 percent total.** Not counted (note 39).
+
+## Added after the Stardew cart game (2026-12-30)
+
+- **Four parts of three lamps.** Lighting lamp 3, 6 or 9 fills lives up to at least 3 (5 on the easier setting) and never
+  lowers them. No lives left still means starting from the first lamp.
+- **Moths of light.** Each part hides three, reachable but harder. All three give one more life when the part ends, after
+  the refill. A moth counts once per run.
+- **Each part has its own look and main idea** (our own): the low road (gaps and steps), the old stones (stones and cracked
+  ground), the windy ridge (moving boards and wind), the high road (all of it).
+- **Endless score.** One number: paces, plus a little for oil and more for moths. It is what the villagers' board compares.
+- **The box arrives by mail** the day after winning. Nothing to build yet.
+
+## To be checked
+
+- **The clock** stands still while playing alone. With guests in the game it runs on, as it does for menus (to be checked).
 
 ## Build outline
 
@@ -46,6 +61,5 @@ replaces candidates 1 and 2 of note 11 and keeps its rules: cozy, optional, shor
 
 ## Open
 
-- The owner's look at the proposed list above.
 - Numbers (speed, jump, oil for a life, villagers' distances): tuned once the plain version can be played.
 - Sketch: `art-source/build/review/inn-game-1-lantern-box.png` (rough, not final art).
