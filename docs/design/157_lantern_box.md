@@ -46,6 +46,23 @@ Approved by the owner from the proposed list (2026-12-30):
 - **Endless score.** One number: paces, plus a little for oil and more for moths. It is what the villagers' board compares.
 - **The box arrives by mail** the day after winning. Nothing to build yet.
 
+## Prototype round two (2026-12-30)
+
+Changes after the owner first played it. Owner: it plays well and may be a bit too easy; the tuning panel had too many
+options; what moths are for was not clear.
+
+- **Moths explain themselves.** Three moth marks for the part fill in as they are caught, a line at the first catch, a count at
+  the end of the part, and one line each for oil and moths on the menu. The endless road shows their points.
+- **Lives are unmistakable:** a flame and a number in a fixed place, -1 and +1 shown, and the oil flask empties into a new flame.
+- **Pace** (Calm, Normal, Brisk, Fast) replaces the sliders, which need `?dev` in the address. It speeds up the whole game,
+  so jumps keep their length. A trial aid, apart from the easier setting; endless bests are kept per pace.
+- **Normal pace (settled by the owner, 2026-12-30).** The first round's speed was too slow. Normal is 1.12 times it, Calm is
+  the first speed, Brisk 1.25 and Fast 1.4 times. The easier setting runs at about the first speed.
+- **A rising twelve.** Stretches ask more, evenly, up to the twelfth.
+- **A run summary** at the end: stretch reached, lives lost and where, moths found.
+- **Debug screen** (prototype only): any stretch or the endless road, with or without losing lives, N and B for next and back.
+  It never touches the saved run or bests.
+
 ## To be checked
 
 - **The clock** stands still while playing alone. With guests in the game it runs on, as it does for menus (to be checked).
