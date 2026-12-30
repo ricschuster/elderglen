@@ -86,7 +86,10 @@ def scarecrow():
         old = hat.copy()
         for frm, to in (("q", "o"), ("o", "z"), ("z", "Z")):
             hat[old == IDX[frm]] = IDX[to]
-        save(f"scarecrow-{i}", taller(a, 29, 6, 40))
+        a = taller(a, 29, 6, 40)
+        a[31:] = 0
+        part(a, ["ef"] * 8, 15, 31)  # one slim round stake
+        save(f"scarecrow-{i}", a)
 
 
 def bunting():
