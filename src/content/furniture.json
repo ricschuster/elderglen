@@ -1287,5 +1287,51 @@
     "catalogue": true,
     "style": "elf",
     "kind": "plant"
+  },
+  {
+    "id": "snowdrop-pot",
+    "name": "Snowdrop pot",
+    "price": 0,
+    "color": "#c97c44",
+    "keepsake": true,
+    "kind": "keepsake"
+  },
+  {
+    "id": "finders-shelf",
+    "name": "Finder's shelf",
+    "price": 0,
+    "color": "#8a3a22",
+    "keepsake": true,
+    "kind": "keepsake",
+    "wall": true,
+    "size": [2, 1]
+  },
+  {
+    "id": "prize-ribbon",
+    "name": "Prize ribbon",
+    "price": 0,
+    "color": "#4a78c0",
+    "keepsake": true,
+    "kind": "keepsake",
+    "wall": true
+  },
+  {
+    "id": "valley-tapestry",
+    "name": "Valley tapestry",
+    "price": 0,
+    "color": "#b03030",
+    "keepsake": true,
+    "kind": "keepsake",
+    "wall": true,
+    "size": [3, 1]
+  },
+  {
+    "id": "feast-table",
+    "name": "Long feast table",
+    "price": 0,
+    "color": "#d9903c",
+    "keepsake": true,
+    "kind": "keepsake",
+    "size": [3, 1]
   }
 ]

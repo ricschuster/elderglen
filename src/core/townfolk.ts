@@ -1,4 +1,5 @@
 import { mapFiles, maps } from "../content/maps";
+import { isKeepsake } from "./keepsakes";
 import { childById, childrenOn, talkToChild } from "./children";
 import { dateOf } from "./calendar";
 import { clockText } from "./clock";
@@ -291,6 +292,7 @@ export interface MeetResult {
  */
 export const giftable = (id: string): boolean =>
   !isToolId(id) &&
+  !isKeepsake(id) &&
   id !== HOMEWARD_PIN &&
   !isWeapon(id) &&
   !RODS.some((r) => r.id === id) &&

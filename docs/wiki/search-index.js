@@ -906,6 +906,12 @@ window.WIKI_INDEX = [
     path: "items/barnaby-supper.html",
     kw: "",
   },
+  {
+    name: "Barrel fountain",
+    cat: "Item",
+    path: "items/barrel-fountain.html",
+    kw: "",
+  },
   { name: "Basalt onyx", cat: "Item", path: "items/basalt-onyx.html", kw: "" },
   {
     name: "Basic fertilizer",
@@ -942,6 +948,7 @@ window.WIKI_INDEX = [
     path: "items/big-stone-chest.html",
     kw: "",
   },
+  { name: "Bird table", cat: "Item", path: "items/bird-table.html", kw: "" },
   {
     name: "Bramwell's Hash",
     cat: "Item",
@@ -962,6 +969,7 @@ window.WIKI_INDEX = [
     kw: "",
   },
   { name: "Bug meat", cat: "Item", path: "items/bug-meat.html", kw: "" },
+  { name: "Colored bunting", cat: "Item", path: "items/bunting.html", kw: "" },
   {
     name: "Camp scramble",
     cat: "Item",
@@ -971,6 +979,7 @@ window.WIKI_INDEX = [
   { name: "Campfire", cat: "Item", path: "items/campfire.html", kw: "" },
   { name: "Candle", cat: "Item", path: "items/candle.html", kw: "" },
   { name: "Carved bead", cat: "Item", path: "items/carved-bead.html", kw: "" },
+  { name: "Carved owl", cat: "Item", path: "items/carved-owl.html", kw: "" },
   { name: "Cask", cat: "Item", path: "items/cask.html", kw: "" },
   {
     name: "Cauliflower seeds",
@@ -1143,12 +1152,24 @@ window.WIKI_INDEX = [
     kw: "",
   },
   {
+    name: "Long feast table",
+    cat: "Item",
+    path: "items/feast-table.html",
+    kw: "",
+  },
+  {
     name: "Fern fluorite",
     cat: "Item",
     path: "items/fern-fluorite.html",
     kw: "",
   },
   { name: "Fiber", cat: "Item", path: "items/fiber.html", kw: "" },
+  {
+    name: "Finder's shelf",
+    cat: "Item",
+    path: "items/finders-shelf.html",
+    kw: "",
+  },
   {
     name: "First hall nail",
     cat: "Item",
@@ -1565,6 +1586,12 @@ window.WIKI_INDEX = [
     kw: "",
   },
   {
+    name: "Prize ribbon",
+    cat: "Item",
+    path: "items/prize-ribbon.html",
+    kw: "",
+  },
+  {
     name: "Pumpkin seeds",
     cat: "Item",
     path: "items/pumpkin-seed.html",
@@ -1749,6 +1776,12 @@ window.WIKI_INDEX = [
   },
   { name: "Snow beryl", cat: "Item", path: "items/snow-beryl.html", kw: "" },
   {
+    name: "Snowdrop pot",
+    cat: "Item",
+    path: "items/snowdrop-pot.html",
+    kw: "",
+  },
+  {
     name: "Dried spice berry",
     cat: "Item",
     path: "items/spice-berry-dried.html",
@@ -1773,6 +1806,12 @@ window.WIKI_INDEX = [
     name: "Shake-off band",
     cat: "Item",
     path: "items/sturdy-band.html",
+    kw: "",
+  },
+  {
+    name: "Scarecrow in Sunday best",
+    cat: "Item",
+    path: "items/sunday-scarecrow.html",
     kw: "",
   },
   {
@@ -1826,6 +1865,12 @@ window.WIKI_INDEX = [
     kw: "",
   },
   {
+    name: "Valley tapestry",
+    cat: "Item",
+    path: "items/valley-tapestry.html",
+    kw: "",
+  },
+  {
     name: "Walter's Hash",
     cat: "Item",
     path: "items/walter-supper.html",
@@ -1838,6 +1883,7 @@ window.WIKI_INDEX = [
     kw: "",
   },
   { name: "Beeswax", cat: "Item", path: "items/wax.html", kw: "" },
+  { name: "Weathercock", cat: "Item", path: "items/weathercock.html", kw: "" },
   { name: "Wheat seeds", cat: "Item", path: "items/wheat-seed.html", kw: "" },
   {
     name: "Winter pearl",

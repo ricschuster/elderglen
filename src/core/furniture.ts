@@ -1,4 +1,5 @@
 import { isFarmMap } from "./farmtypes";
+import { isKeepsake } from "./keepsakes";
 import { ringKeeps } from "./ringspot";
 import furnitureData from "../content/furniture.json";
 import type { Outcome } from "./actions";
@@ -166,7 +167,10 @@ export function nextTurn(def: FurnitureDef | undefined, rot: number): number {
 /** True for an item id a table may show: a known item that is not furniture or a tool. */
 function validShown(id: string): boolean {
   return (
-    !!itemById(splitQuality(id).base) && !furnitureById(id) && !isToolId(id)
+    !!itemById(splitQuality(id).base) &&
+    !furnitureById(id) &&
+    !isKeepsake(id) &&
+    !isToolId(id)
   );
 }
 

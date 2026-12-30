@@ -229,7 +229,9 @@ describe("worm bin", () => {
     ]);
     const bundle = BUNDLES.find((b) => b.id === "rare-finds")!;
     expect(bundle.reward.recipe).toBe("heavy-tapper");
-    expect(rewardText(bundle)).toBe("the Heavy tapper recipe");
+    expect(rewardText(bundle)).toBe(
+      "the Heavy tapper recipe and the Finder's shelf keepsake",
+    );
     const g = newGame();
     expect(knownRecipes(g).some((x) => x.id === "heavy-tapper")).toBe(false);
   });

@@ -30,6 +30,13 @@ export class Inventory {
   }
 
   /** The slots as plain data. */
+  /** A copy to try things on: the same slots and limit. */
+  copy(): Inventory {
+    const c = new Inventory(this.size, this.max);
+    c.slots = this.slots.map((s) => (s ? { ...s } : undefined));
+    return c;
+  }
+
   save(): ({ id: string; count: number } | null)[] {
     return this.slots.map((s) => (s ? { ...s } : null));
   }

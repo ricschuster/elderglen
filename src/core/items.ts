@@ -42,6 +42,7 @@ import marketPier from "../content/market-pier.json";
 import lanternFloat from "../content/lantern-float.json";
 import weaponData from "../content/weapons.json";
 import furnitureData from "../content/furniture.json";
+import { isKeepsake, KEEPSAKES } from "./keepsakes";
 import { ARTISAN_GOODS } from "./artisan";
 import { MACHINES } from "./processing";
 import { HEAVY_TAPPER_DEF, TAP_GOODS, TAPPER, TAPPER_DEF } from "./tapper";
@@ -169,6 +170,16 @@ for (const f of furnitureData)
     sellPrice: 0,
     keep: true,
     ...("description" in f ? { description: f.description } : {}),
+  });
+
+/** The hall keepsakes (note 155): carried and placed, never sold. */
+for (const k of KEEPSAKES)
+  items.set(k.id, {
+    id: k.id,
+    name: k.name,
+    sellPrice: 0,
+    keep: true,
+    description: k.description,
   });
 
 /** Wallpaper and flooring ride in the backpack and cannot be sold (note 10). */
@@ -607,7 +618,8 @@ const GROUPS: [string, string[]][] = [
     ],
   ],
   ["Courtship", [courtshipData.bouquet.id, courtshipData.token.id]],
-  ["Furniture", furnitureData.map((f) => f.id)],
+  ["Furniture", furnitureData.map((f) => f.id).filter((id) => !isKeepsake(id))],
+  ["Hall keepsakes", KEEPSAKES.map((k) => k.id)],
   ["Wallpaper and flooring", decorData.map((d) => d.id)],
   [
     "Mining",

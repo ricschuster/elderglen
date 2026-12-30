@@ -2,6 +2,7 @@ import { ELF_LETTER } from "./items";
 import bundleData from "../content/bundles.json";
 import roomData from "../content/rooms.json";
 import type { Inventory } from "./inventory";
+import { keepsakeById } from "./keepsakes";
 import { categoryOf } from "./artisan";
 import { itemById } from "./items";
 import { QUALITIES, splitQuality, type Quality } from "./quality";
@@ -32,6 +33,8 @@ export interface BundleReward {
   recipe?: string;
   /** A choice of hats: the player takes `choose` of `from` (note 63, bundle 24). Taken at the hall with `claimHat`. */
   hats?: { choose: number; from: string[] };
+  /** A keepsake given beside the rest (note 155). */
+  keepsake?: string;
 }
 
 export interface BundleDef {
@@ -307,6 +310,7 @@ export class Hall {
     const prize = def.reward.item;
     // The letter is named as the reward but handed over on the bridge (note 144).
     if (prize && prize.id !== ELF_LETTER) inv.add(prize.id, prize.count);
+    if (def.reward.keepsake) inv.add(def.reward.keepsake, 1);
     return "completed";
   }
 
@@ -335,13 +339,10 @@ export class Hall {
     const last =
       this.have(bundleId, item.id) + 1 >= item.count &&
       filled + 1 >= def.required;
-    const prize = def.reward.item;
     if (
       last &&
-      prize &&
-      prize.id !== ELF_LETTER &&
-      inv.count(stackId) > 1 &&
-      inv.room(prize.id) < prize.count
+      (def.reward.keepsake || inv.count(stackId) > 1) &&
+      !rewardFits(inv, def, stackId)
     )
       return "Make room in your backpack for the reward first.";
     return undefined;
@@ -352,6 +353,16 @@ export class Hall {
       [...this.given].map(([id, counts]) => [id, Object.fromEntries(counts)]),
     );
   }
+}
+
+/** True if the pack holds the goods a bundle pays, once the last good has left it. */
+function rewardFits(inv: Inventory, def: BundleDef, stackId: string): boolean {
+  const probe = inv.copy();
+  probe.remove(stackId);
+  const prize = def.reward.item;
+  if (prize && prize.id !== ELF_LETTER && !probe.add(prize.id, prize.count))
+    return false;
+  return !def.reward.keepsake || probe.add(def.reward.keepsake, 1);
 }
 
 /** A bundle's reward in words, such as "500g" or "15 Parsnip seeds". */
@@ -370,5 +381,7 @@ export function rewardText(def: BundleDef): string {
     parts.push(
       `${def.reward.hats.choose} hats of your choice from ${def.reward.hats.from.length}`,
     );
+  const keepsake = keepsakeById(def.reward.keepsake);
+  if (keepsake) parts.push(`the ${keepsake.name} keepsake`);
   return parts.join(" and ") || "nothing";
 }

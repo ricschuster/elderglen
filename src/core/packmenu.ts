@@ -1,4 +1,5 @@
 import { bootsById, ringById, type Equipment } from "./equipment";
+import { isKeepsake } from "./keepsakes";
 import { STACK_SIZE, type Inventory } from "./inventory";
 import { allItems, itemById } from "./items";
 import { splitQuality } from "./quality";
@@ -129,7 +130,7 @@ export function trashSlot(
 ): { id: string; count: number } | undefined {
   if (!inRange(inv, i)) return undefined;
   const stack = inv.slot(i);
-  if (!stack || isToolId(stack.id)) return undefined;
+  if (!stack || !canTrash(stack.id)) return undefined;
   edit(inv, (s) => ((s[i] = null), true));
   return stack;
 }
@@ -187,8 +188,9 @@ export type TrashResult =
   | { kind: "refused" }
   | { kind: "empty" };
 
-/** Tools (and anything else that must stay) are never trashed. */
-export const canTrash = (id: string): boolean => !isToolId(id);
+/** Tools and the hall keepsakes are never trashed: neither can be got again. */
+export const canTrash = (id: string): boolean =>
+  !isToolId(id) && !isKeepsake(id);
 
 /**
  * Drop the stack in `i` on the trash target. Tools are refused. A valuable

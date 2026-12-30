@@ -424,5 +424,69 @@
       "radius": 10,
       "onlyAtNight": true
     }
+  },
+  {
+    "id": "snowdrop-pot",
+    "kind": "decor",
+    "places": ["farm"],
+    "footprint": [1, 1],
+    "blocksWalking": true,
+    "pickUp": "hand"
+  },
+  {
+    "id": "carved-owl",
+    "kind": "decor",
+    "places": ["farm"],
+    "footprint": [1, 1],
+    "blocksWalking": true,
+    "pickUp": "hand"
+  },
+  {
+    "id": "sunday-scarecrow",
+    "kind": "decor",
+    "places": ["farm"],
+    "footprint": [1, 1],
+    "blocksWalking": true,
+    "pickUp": "hand"
+  },
+  {
+    "id": "weathercock",
+    "kind": "decor",
+    "places": ["farm"],
+    "footprint": [1, 1],
+    "blocksWalking": true,
+    "pickUp": "hand"
+  },
+  {
+    "id": "barrel-fountain",
+    "kind": "decor",
+    "places": ["farm"],
+    "footprint": [2, 1],
+    "blocksWalking": true,
+    "pickUp": "hand"
+  },
+  {
+    "id": "bunting",
+    "kind": "decor",
+    "places": ["farm"],
+    "footprint": [3, 1],
+    "blocksWalking": true,
+    "pickUp": "hand"
+  },
+  {
+    "id": "bird-table",
+    "kind": "decor",
+    "places": ["farm"],
+    "footprint": [1, 1],
+    "blocksWalking": true,
+    "pickUp": "hand"
+  },
+  {
+    "id": "feast-table",
+    "kind": "decor",
+    "places": ["farm"],
+    "footprint": [3, 1],
+    "blocksWalking": true,
+    "pickUp": "hand"
   }
 ]

@@ -1,0 +1,129 @@
+[
+  {
+    "id": "snowdrop-pot",
+    "art": "snowdrop-pot",
+    "name": "Snowdrop pot",
+    "bundle": "winter-foraging",
+    "description": "Snowdrops in a clay pot, in bloom all year. For the house or the farm.",
+    "shadow": [[8, 10]]
+  },
+  {
+    "id": "carved-owl",
+    "art": "carved-owl",
+    "name": "Carved owl",
+    "bundle": "woodland",
+    "description": "An owl cut from a stump. It blinks at night. For the farm.",
+    "shadow": [[8, 10]],
+    "loopWhen": "night",
+    "loop": {
+      "order": [0, 1, 2, 1, 0, 1, 2, 1],
+      "durs": [3200, 60, 130, 60, 260, 60, 110, 60]
+    }
+  },
+  {
+    "id": "finders-shelf",
+    "art": "finders-shelf",
+    "name": "Finder's shelf",
+    "bundle": "rare-finds",
+    "description": "Odd finds under glass. It hangs on a wall.",
+    "shadow": []
+  },
+  {
+    "id": "sunday-scarecrow",
+    "art": "scarecrow",
+    "name": "Scarecrow in Sunday best",
+    "bundle": "autumn-crops",
+    "description": "A scarecrow with a hat, a scarf and a waving arm. For the farm.",
+    "shadow": [[16, 8]],
+    "loopWhen": "always",
+    "loop": {
+      "order": [0, 1, 2, 1, 2, 1],
+      "durs": [2600, 130, 200, 130, 200, 160]
+    }
+  },
+  {
+    "id": "prize-ribbon",
+    "art": "prize-ribbon",
+    "name": "Prize ribbon",
+    "bundle": "quality-crops",
+    "description": "A framed prize ribbon. It hangs on a wall.",
+    "shadow": []
+  },
+  {
+    "id": "weathercock",
+    "art": "weathercock",
+    "name": "Weathercock",
+    "bundle": "animal-goods",
+    "description": "It turns in the wind and spins on stormy days. For the farm.",
+    "shadow": [[8, 8]],
+    "loopWhen": "always",
+    "loop": {
+      "order": [0, 1, 0, 1, 2, 1],
+      "durs": [1600, 220, 900, 220, 340, 220]
+    },
+    "stormLoop": {
+      "order": [0, 1, 2, 3, 4, 3, 5, 1],
+      "durs": [90, 70, 70, 70, 90, 70, 70, 70]
+    }
+  },
+  {
+    "id": "barrel-fountain",
+    "art": "barrel-fountain",
+    "name": "Barrel fountain",
+    "bundle": "artisan-goods",
+    "description": "Water trickles from barrel to barrel. For the farm.",
+    "shadow": [[16, 28]],
+    "loopWhen": "always",
+    "loop": {
+      "order": [0, 1, 2, 3],
+      "durs": [140, 140, 140, 140]
+    }
+  },
+  {
+    "id": "valley-tapestry",
+    "art": "valley-tapestry",
+    "name": "Valley tapestry",
+    "bundle": "weavers",
+    "description": "The valley in wool. It shows the season. It hangs on a wall.",
+    "shadow": [],
+    "seasonal": true
+  },
+  {
+    "id": "bunting",
+    "art": "bunting",
+    "name": "Colored bunting",
+    "bundle": "dyers",
+    "description": "Flags on two poles that flutter. For the farm.",
+    "shadow": [
+      [3, 4],
+      [44, 4]
+    ],
+    "loopWhen": "always",
+    "loop": {
+      "order": [0, 1, 2, 3],
+      "durs": [220, 180, 220, 260]
+    }
+  },
+  {
+    "id": "bird-table",
+    "art": "bird-table",
+    "name": "Bird table",
+    "bundle": "fodder",
+    "description": "Small birds land on it by day. For the farm.",
+    "shadow": [[12, 12]],
+    "loopWhen": "day",
+    "loop": {
+      "order": [0, 1, 2, 3, 2, 3, 4, 2, 1],
+      "durs": [2400, 180, 800, 350, 600, 350, 1500, 700, 180]
+    }
+  },
+  {
+    "id": "feast-table",
+    "art": "feast-table",
+    "name": "Long feast table",
+    "bundle": "harvest-feast",
+    "description": "A long table whose food changes with the season. For the house or the farm.",
+    "shadow": [[24, 40]],
+    "seasonal": true
+  }
+]

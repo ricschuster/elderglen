@@ -11,6 +11,7 @@ import {
   pickUpFarmDecor,
   placeFarmDecor,
 } from "../src/core/farmdecor";
+import { isKeepsake } from "../src/core/keepsakes";
 import { itemById } from "../src/core/items";
 import { placeLight } from "../src/core/lights";
 import { START } from "../src/core/maps";
@@ -39,7 +40,8 @@ function holding(id: string, n = 1) {
 
 describe("farm decoration rows", () => {
   it("are the six pieces and the gravestone, farm only, blocking, lifted by hand, with the keeper's prices", () => {
-    expect(farmDecorIds()).toEqual([
+    const six = farmDecorIds().filter((id) => !isKeepsake(id));
+    expect(six).toEqual([
       "ornamental-hay-bale",
       "doghouse",
       "dark-doghouse",
@@ -48,7 +50,7 @@ describe("farm decoration rows", () => {
       "bird-house",
       "gravestone",
     ]);
-    for (const id of farmDecorIds()) {
+    for (const id of six) {
       const p = placeableById(id)!;
       expect(p.kind).toBe("decor");
       expect(p.places).toEqual(["farm"]);

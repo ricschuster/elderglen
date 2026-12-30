@@ -1,5 +1,5 @@
 import type { BundleDef, Hall } from "../src/core/bundles";
-import type { Inventory } from "../src/core/inventory";
+import { Inventory } from "../src/core/inventory";
 import type { Wallet } from "../src/core/shop";
 
 /** The stack id that fills a bundle slot: the good, at its minimum quality. */
@@ -22,10 +22,16 @@ export function fillBundle(
     for (let n = 0; n < item.count; n++) {
       if (hall.complete(bundle.id)) return;
       const stack = slotStack(item);
-      // The rewards pile up in the pack, so the helper grows it as a player would.
-      inv.grow(inv.size + 1);
-      inv.add(stack);
-      hall.handIn(inv, wallet, bundle.id, stack);
+      // Each hand-in has its own roomy pack, so a full backpack never refuses the last good.
+      const hand = new Inventory(4);
+      hand.add(stack);
+      hall.handIn(hand, wallet, bundle.id, stack);
+      // What it paid goes to the backpack, as far as that holds it.
+      for (const s of hand.save()) {
+        if (!s) continue;
+        inv.grow(inv.size + 1);
+        inv.add(s.id, s.count);
+      }
     }
   }
 }

@@ -160,7 +160,8 @@ function fillBundle(g: GameState, bundleId: string, problems: string[]): void {
     );
     for (let i = g.hall.have(bundleId, slot.id); i < slot.count; i++) {
       if (g.hall.complete(bundleId)) return;
-      const inv = new Inventory(1);
+      // Room for the goods a finished bundle pays, or the last hand-in is refused.
+      const inv = new Inventory(3);
       inv.add(stack, 1);
       if (g.hall.handIn(inv, wallet, bundleId, stack) === "rejected") {
         problems.push(
