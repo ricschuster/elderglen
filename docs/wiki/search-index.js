@@ -2132,7 +2132,7 @@ window.WIKI_INDEX = [
     name: "Bramwell's Hash",
     cat: "Recipe",
     path: "recipes/bramwell-supper.html",
-    kw: "Cooking Iron bar Wheat",
+    kw: "Cooking Potato Wheat",
   },
   {
     name: "Bread",
@@ -2318,7 +2318,7 @@ window.WIKI_INDEX = [
     name: "Hester's Plate",
     cat: "Recipe",
     path: "recipes/hester-supper.html",
-    kw: "Cooking Wool Wheat",
+    kw: "Cooking Cheese Wheat",
   },
   {
     name: "Home charm",
@@ -2372,7 +2372,7 @@ window.WIKI_INDEX = [
     name: "Korvi's Pot",
     cat: "Recipe",
     path: "recipes/korvi-supper.html",
-    kw: "Cooking Copper bar Milk",
+    kw: "Cooking Field mushroom Milk",
   },
   {
     name: "Lightning rod",
@@ -2408,7 +2408,7 @@ window.WIKI_INDEX = [
     name: "Marl's Hash",
     cat: "Recipe",
     path: "recipes/marl-supper.html",
-    kw: "Cooking Quartz crystal Honey",
+    kw: "Cooking Potato Wild garlic",
   },
   {
     name: "Mayonnaise slaw",
@@ -2558,13 +2558,13 @@ window.WIKI_INDEX = [
     name: "Tilda's Bowl",
     cat: "Recipe",
     path: "recipes/tilda-supper.html",
-    kw: "Cooking Wood Kale",
+    kw: "Cooking Field mushroom Kale",
   },
   {
     name: "Toby's Pie",
     cat: "Recipe",
     path: "recipes/toby-supper.html",
-    kw: "Cooking Cockleshell Corn",
+    kw: "Cooking Apple Wheat",
   },
   {
     name: "Torch",
