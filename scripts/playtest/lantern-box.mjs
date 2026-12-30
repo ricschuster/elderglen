@@ -159,10 +159,33 @@ async function desktop() {
       "the clock stood still while playing alone",
     );
     expect(await open(), "it opens again");
-    await press("The twelve lamps: go on");
+    // Left by "Leave": the next visit starts at the top, so Enter plays and does not leave.
+    await key("Enter");
+    expect(
+      (await box())?.page === "game",
+      "Enter on a new visit goes on, not out",
+    );
     expect((await box()).lives === 2, "the lives are remembered");
     await key("Escape");
     await press("Back to the box");
+
+    // A gamepad's B goes back.
+    await p.evaluate(() => {
+      window.__pad = [];
+      navigator.getGamepads = () => [
+        {
+          buttons: Array.from({ length: 17 }, (_, i) => ({
+            pressed: window.__pad.includes(i),
+          })),
+        },
+      ];
+    });
+    await press("How to play");
+    await p.evaluate(() => (window.__pad = [1]));
+    await sleepMs(200);
+    await p.evaluate(() => (window.__pad = []));
+    await sleepMs(300);
+    expect((await box()).page === "menu", "a gamepad's B goes back");
 
     await press("The endless road");
     await shot("board-desktop", false);
