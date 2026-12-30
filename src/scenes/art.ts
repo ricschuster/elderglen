@@ -449,7 +449,10 @@ export function makeFurnitureIcons(scene: Phaser.Scene): void {
       pictureIcons.add(def.id);
 }
 
-/** A 16 by 16 icon for each hall keepsake, its still picture scaled to fit, made at boot. */
+/**
+ * Each hall keepsake's item icon is `keepsake-icon-<id>`: a drawn 16 by 16 picture of that name on
+ * an art sheet where there is one, else its still picture scaled to fit, made here at boot.
+ */
 export function makeKeepsakeIcons(scene: Phaser.Scene): void {
   for (const def of KEEPSAKES)
     makeIcon(scene, keepsakeStillKey(def, "spring"), `keepsake-icon-${def.id}`);
