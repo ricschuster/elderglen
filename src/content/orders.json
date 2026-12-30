@@ -79,7 +79,7 @@
     "text": "The carriers want you to beat one kind of cave monster before their next trip.",
     "ask": {
       "kind": "slay-one",
-      "count": 50
+      "count": 35
     },
     "windowDays": 7,
     "repeat": true,
@@ -312,7 +312,7 @@
     "text": "The deep floors are full of monsters! Beat lots of one kind in the caves.",
     "ask": {
       "kind": "slay-one",
-      "count": 100
+      "count": 70
     },
     "windowDays": 7,
     "repeat": true,

@@ -79,9 +79,8 @@ describe("the Homeward pin", () => {
     const def = itemById(HOMEWARD_PIN)!;
     expect(def.keep).toBe(true);
     expect(def.buyPrice).toBe(HOMEWARD_PIN_PRICE);
-    // A little under Stardew's 2,000,000g Return Scepter (saved Krobus page).
-    expect(HOMEWARD_PIN_PRICE).toBeLessThan(2_000_000);
-    expect(HOMEWARD_PIN_PRICE).toBeGreaterThan(1_000_000);
+    // The owner's price (note 155, part 3).
+    expect(HOMEWARD_PIN_PRICE).toBe(1_000_000);
   });
 
   it("sells once, for the price, and not to a purse that is too light", () => {

@@ -6,7 +6,7 @@ placeholders needed to build the ring 1 parts. Numbers are placeholders for note
 
 ## Thalwen and the Homeward pin (#176)
 
-Built: the pin sells once at 1,500,000g ("a little under Stardew's", note 09). Nothing else in ring 1; her
+Built: the pin sells once at 1,000,000g since note 155, first 1,500,000g ("a little under Stardew's", note 09). Nothing else in ring 1; her
 unfinished business, the haven elf, token and keepsake wait for ring 2 (M5).
 
 ## Rosmarin's Remembrance stew and the beach ring (#178)
@@ -19,7 +19,7 @@ unfinished business, the haven elf, token and keepsake wait for ring 2 (M5).
 - **What M3c builds (owner):** the quest, the recipe and Rosmarin's ring shop with the **beach ring only**.
   The mountain, island and ring 3 rings join her shop with M5. Every ring costs gold and rare goods from the
   place it leads to, with no part from her requests (owner, 2026-12-26, `149_ring2_and_3_lore.md`).
-- **Beach ring price (owner, placeholder):** 400,000g, 5 Hearthsilver bars, 10 cockleshells and 10 spiral
+- **Beach ring price (owner, placeholder):** 300,000g (400,000g until note 155), 5 Hearthsilver bars, 10 cockleshells and 10 spiral
   shells (Stardew's Water Obelisk is 500,000g, 5 iridium bars, 10 clams and 10 coral, saved Wizard's Tower
   page). No odd-request part: ring 1 rings cost gold and items only (note 114, owner 2026-11-25).
 - **The witch art tests stay (owner):** `WitchTestScene` and `WitchWalkScene` are kept for the art pass

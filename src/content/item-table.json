@@ -2287,7 +2287,7 @@
     "id": "homeward-pin",
     "name": "Homeward pin",
     "sellPrice": 0,
-    "buyPrice": 1500000,
+    "buyPrice": 1000000,
     "keep": true
   },
   {

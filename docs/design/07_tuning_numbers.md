@@ -362,7 +362,7 @@ Source: `src/content/bundles.json`.
   `16_bundles.md`): the ten below, plus Animal Goods and the Weaver's
   ("Animal-goods machines" section) and the Dyer's ("Cask and dye vat" section). First
   slice: Spring Foraging (any 4 of 6, 15 parsnip seeds), Summer Foraging (any 3
-  of 4, 15 radish seeds), Spring Crops (3 of 3, 300g) and Summer Crops (3 of 3,
+  of 4, 15 radish seeds), Spring Crops (4 of 6, 300g) and Summer Crops (4 of 6,
   400g). Added 2026-11-07 (`35_bundle_pools.md`): Winter Foraging (3 of 5,
   seed maker), Woodland (50 wood, 50 stone, 30 fiber, charcoal kiln), Autumn
   Crops (4 of 6, bee house), Quality Crops (3 of 4, 5 each silver or better,
@@ -463,9 +463,9 @@ are from memory and unchecked.
   touch 7. Band 3: Cinder Pup 8, touch 10; Lanternmoth 6, touch 9, pulse reach 3.5
   tiles; Old Digger 10, touch 12; Ember Gloop 8, touch 10. Wind ups 0.6 to 0.9 s.
   XP per kill 2 to 5, 8 to 10, 14 to 18 by band. Ring sources (note 94, placeholders): Defense ring +1 1000g after meeting the trainer, crabshell ring +5 (Rock Crab 60 reward, rebuy 5000g), slime proof ring rebuy 25000g, Sturdy band craft 2 copper bars, 25 moth dust, 25 gloop jelly at Combat 1. Slayer goals: Pebbleback 30,
-  Dustmoth 500, Rock Crab 60, Mossbeetle 80, Gloop 1000 (all colours), Frostnibbler
-  100, Icicle Hopper 100, Cave Bat 200, Nabbler 60, Cinder Pup 150, Lanternmoth
-  150, Old Digger 50. Steady +25 health, Nimble 2.5 s grace. Weapon damage by
+  Dustmoth 250, Rock Crab 60, Mossbeetle 80, Gloop 500 (all colours), Frostnibbler
+  100, Icicle Hopper 100, Cave Bat 100, Nabbler 60, Cinder Pup 75, Lanternmoth
+  75, Old Digger 50. Steady +25 health, Nimble 2.5 s grace. Weapon damage by
   tier (starter, copper, iron, gold, Hearthsilver): blade 2, 3, 5, 7, 10; club 3,
   5, 8, 11, 15; sling 1, 2, 3, 5, 7. Forging: iron 4 bars and 400g, gold 4 bars
   and 800g, Hearthsilver 5 bars and 1500g. Drop sell prices 5 to 50g.
@@ -990,7 +990,7 @@ Source: `src/core/orders.ts`, `src/core/debris.ts`, `src/content/orders.json`.
   First reward a big chest (stands in for a second shipping bin).
 - Fine Vegetables: ship 25 gold quality vegetables, 28 days, 1,000g, repeats.
   First reward the dehydrator recipe.
-- Too Many Fish: 10 of one in-season fish, 7 days, 800g, repeats. Still Waters: 20 fish of one water, 7 days, 1,200g, repeats. Cave Patrol: 50 of one creature kind, 7 days, 1,500g, repeats. Placeholders; first rewards are recipes (charcoal kiln, recycler, seed maker).
+- Too Many Fish: 10 of one in-season fish, 7 days, 800g, repeats. Still Waters: 20 fish of one water, 7 days, 1,200g, repeats. Cave Patrol: 35 of one creature kind, 7 days, 1,500g, repeats. Placeholders; first rewards are recipes (charcoal kiln, recycler, seed maker).
 - Debris on day 1 of spring, summer and fall: up to 8 rocks, up to 8 twigs, a
   10 percent chance of one stump, standing cap 25 rocks and 25 twigs, none in
   winter. A twig gives 1 wood. The grass spread rate is not set (no grass).
@@ -1020,8 +1020,8 @@ Source: `src/core/quests.ts`, `src/content/requests.json`.
   120g. Dyer's bundle: 4 of daffodil, sweet pea, red cabbage, cranberry, bramble
   berry, crocus, in the Guests' Board room (moved from the Hearth 2026-11-10, as
   notes 16 and 63 have it).
-- Homeward pin (2026-11-09, #641, placeholder): 1,500,000g at Thalwen's stall, one only,
-  cannot be sold back. A little under Stardew's Return Scepter at 2,000,000g (saved Krobus
+- Homeward pin (2026-11-09, #641, placeholder; lowered 2026-12-30, note 155): 1,000,000g at Thalwen's stall, one only,
+  cannot be sold back. Half of Stardew's Return Scepter at 2,000,000g (saved Krobus
   page), so year 1 is unlikely (note 09). Not gated at 3 hearts until friendship exists.
 
 ## Placement, bombs and Forge stock (decided 2026-11-12, notes 88 and 89, placeholders, mostly built)

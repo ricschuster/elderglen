@@ -46,7 +46,7 @@
       "crab-apple",
       "rose-hip"
     ],
-    "required": 4,
+    "required": 3,
     "reward": {
       "item": {
         "id": "beet-seed",
@@ -115,24 +115,31 @@
   {
     "id": "spring-crops",
     "name": "Spring Crops",
-    "items": ["parsnip", "potato", "cauliflower"],
-    "required": 3,
+    "items": [
+      "parsnip",
+      "garlic",
+      "kale",
+      "potato",
+      "green-bean",
+      "cauliflower"
+    ],
+    "required": 4,
     "reward": {
       "money": 300
     },
     "room": "larder",
-    "hint": "Plant these in spring. The shop sells the seeds."
+    "hint": "Any four of these spring crops. The shop sells the seeds."
   },
   {
     "id": "summer-crops",
     "name": "Summer Crops",
-    "items": ["melon", "tomato", "radish"],
-    "required": 3,
+    "items": ["radish", "hot-pepper", "red-cabbage", "tomato", "melon", "corn"],
+    "required": 4,
     "reward": {
       "money": 400
     },
     "room": "larder",
-    "hint": "Summer crops love the heat. Plant them early in the season."
+    "hint": "Any four of these summer crops. Plant them early in the season."
   },
   {
     "id": "autumn-crops",
@@ -329,7 +336,10 @@
       "mushroom-stew",
       "market-pie",
       "harvest-hotpot",
-      "inn-custard"
+      "inn-custard",
+      "hearty-omelette",
+      "cheese-melt",
+      "mayo-slaw"
     ],
     "required": 3,
     "reward": {
@@ -407,15 +417,21 @@
     "id": "specialty-fish",
     "name": "Specialty Fish",
     "room": "water-room",
-    "items": ["silverthread", "hermit-trout", "crowned-tunny", "pearl-lobster"],
-    "required": 4,
+    "items": [
+      "silverthread",
+      "hermit-trout",
+      "crowned-tunny",
+      "pearl-lobster",
+      "echo-pike"
+    ],
+    "required": 3,
     "reward": {
       "item": {
         "id": "fisher-stew",
         "count": 5
       }
     },
-    "hint": "One rare fish each from the river, a lake and the sea, and the Pearl Lobster. Rain, dawn and a good rod help."
+    "hint": "Any three of these hard catches, from the river, the lakes and the sea. Rain, dawn and a good rod help."
   },
   {
     "id": "trap-catch",
@@ -627,7 +643,9 @@
       },
       {
         "id": "oil",
-        "count": 5
+        "name": "Oil or honey",
+        "count": 5,
+        "anyOf": ["oil", "honey"]
       },
       {
         "id": "cloth",
@@ -644,7 +662,7 @@
         "count": 1
       }
     },
-    "hint": "Metal, light, cloth and color to warm a hall for the long road. Oil stands in for lamps for now."
+    "hint": "Metal, light, cloth and color to warm a hall for the long road. Oil or honey will do for the light."
   },
   {
     "id": "long-road",

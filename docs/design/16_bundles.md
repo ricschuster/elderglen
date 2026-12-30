@@ -72,7 +72,7 @@ Room reward: Old Greencoat sets up a herb and seed stall at the hall.
 | --- | --- | --- | --- | --- |
 | 1 | Spring Foraging | 4 of 6 | 15 parsnip seeds | Exists |
 | 2 | Summer Foraging | 3 of 4 | 15 radish seeds | Exists |
-| 3 | Autumn Foraging | 4 of 6 | 15 autumn seeds | Autumn forage and crop |
+| 3 | Autumn Foraging | 3 of 6 (note 155) | 15 autumn seeds | Autumn forage and crop |
 | 4 | Winter Foraging | 3 of 5 | Seed maker | Winter forage, seed maker |
 | 5 | Woodland | All: 50 wood, 50 stone, 30 fibre | Charcoal kiln | Gathering, crafting |
 | 6 | Rare Finds | 3 of 5 rare forage | Heavy Tapper recipe (was 5 forage dishes, note 92) | New forage, eating (exists) |
@@ -109,7 +109,7 @@ replaces Stardew's panning, which the owner dislikes. Ring 1 also has a coast
 | 14 | Lake Fish | 3 of 4 | Lure | Fishing, the Forest, Mountain and delta lakes |
 | 15 | Sea Fish | 4 of 6 | 5 warp totems to the Beach | Fishing, a coast, warp totem |
 | 16 | Night Fishing | 3 of 4 | Glow ring | Fishing, night, equipment slot |
-| 17 | Specialty Fish | All 4: one rare fish each from stream, lake and sea, plus one rare shellfish | 5 fish dishes | Fishing, cooking |
+| 17 | Specialty Fish | 3 of 5: a rare fish from stream, lake and sea, the Pearl Lobster, Echo Pike (note 155) | 5 fish dishes | Fishing, cooking |
 | 18 | Trap Catch | 5 of 8, fresh and salt water | 3 crab pots | Fishing, traps |
 
 ### 4. Hearth
@@ -130,7 +130,7 @@ Room reward: two hearts with every villager who is not a candidate and whom the 
 
 | # | Bundle | Rule | Reward | Needs |
 | --- | --- | --- | --- | --- |
-| 22 | Cook's | 3 of 5 dishes | 3 feast dishes | Cooking |
+| 22 | Cook's | 3 of 8 dishes (note 155) | 3 feast dishes | Cooking |
 | 23 | Dyer's | 4 of 6 raw colour goods (flowers, berries, cabbage), not dyes | Dye vat | Dyes, tailoring |
 | 24 | Host's | 3 of 4: bread, cake, tea, a festival treat (any festival stall) | Set of 3 festival hats | Cooking, hats, festivals |
 | 25 | Fodder | All: 20 hay, 10 wheat, 10 root crops | Coop heater | Animals, coop |
@@ -147,7 +147,7 @@ Room reward: the bridge is mended and the road to ring 2 opens.
 | --- | --- | --- | --- | --- |
 | 27 | Harvest Feast | All 4: a cooked meal, a preserve, a cheese, a honey. 3 of each. | Crystalarium | Cooking, preserves, animals, bee house, gems from the mines |
 | 28 | The Catch | All 4: a stream, lake, sea and night fish, each gold quality | Magnet ring | Fishing, fish quality, equipment slot, mines |
-| 29 | The Hearth Fire | All 4: 10 bars, 5 lamps, 5 bolts of cloth, 3 dyes | Large chest | Smelting, light, cloth, dyes |
+| 29 | The Hearth Fire | All 4: 10 bars, 5 oil or honey (note 155), 5 bolts of cloth, 3 dyes | Large chest | Smelting, light, cloth, dyes |
 | 30 | The Long Road | 100 wood, 100 stone, 20 bars, 10 bolts of cloth and 5,000g | A letter to the elves | A story item only |
 
 - The Long Road is a story reward on purpose: the letter is Old Greencoat's

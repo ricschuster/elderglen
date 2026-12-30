@@ -142,7 +142,7 @@ no separate modes.
 | --- | --- |
 | Hall | Hand in and unlock (Stardew). The working waystation of part 1 is dropped |
 | Last Seat | Needs all 26 other bundles (Stardew) |
-| Tight bundles | Spring and Summer Crops 4 of 6, Specialty Fish 3 of 5, the Cook's takes more dishes, some without spring potatoes |
+| Tight bundles | Spring and Summer Crops 4 of 6, Specialty Fish 3 of 5, the Cook's 3 of 8 dishes, three of them without potatoes, Fall Foraging 3 of 6, and the Hearth Fire takes oil or honey. **Built 2026-12-30** |
 | Missed goods | More choice in bundles only, no trader safety net |
 | Ending | No target date (Stardew). With hints on, the goals point to easy steps; with hints off, leave the player alone |
 | Bundle rewards | The machine stays, plus a keepsake only the hall gives |
@@ -159,7 +159,7 @@ no separate modes.
 | Done means | No placeholders left, then release and improve (Stardew) |
 | First work | Bundles and grind numbers |
 
-### Grind numbers
+### Grind numbers (built 2026-12-30)
 
 | Goal | Was | Now |
 | --- | --- | --- |

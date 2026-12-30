@@ -1118,10 +1118,11 @@ describe("the hall: bundles, orders and the request board (note 108, group 4)", 
     expect(g.hall.roomOpen(def.room)).toBe(true);
     const ann = g.players.get(t.ann);
     const bo = g.players.get(t.bo);
-    for (const s of def.items) bo.inventory.add(s.id, s.count);
+    const goods = def.items.slice(0, def.required);
+    for (const s of goods) bo.inventory.add(s.id, s.count);
     expect(openAt(t, t.bo, hallRef(def.room))).toBeUndefined();
     const was = [g.players.get(LOCAL_PLAYER).money, ann.money, bo.money];
-    for (const s of def.items)
+    for (const s of goods)
       for (let i = 0; i < s.count; i++)
         expect(t.send(t.bo, give(def.id, s.id, def.room))).toBeUndefined();
     expect(g.hall.complete(def.id)).toBe(true);

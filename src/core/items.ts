@@ -396,7 +396,7 @@ for (const l of LURES)
  * It does nothing yet: the warp rings it would return from are not built.
  */
 export const HOMEWARD_PIN = "homeward-pin";
-export const HOMEWARD_PIN_PRICE = 1_500_000;
+export const HOMEWARD_PIN_PRICE = 1_000_000;
 items.set(HOMEWARD_PIN, {
   id: HOMEWARD_PIN,
   name: "Homeward pin",

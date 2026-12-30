@@ -232,9 +232,9 @@ describe("orders counted from the logs", () => {
     take(g, "cave-patrol", 60);
     expect(endDayOrders(g, [], 62).done).toEqual([]);
     for (let i = 0; i < 19; i++) g.fishing.note(lake.id, 10);
-    g.combat.kills.pebbleback = 89;
+    g.combat.kills.pebbleback = 74;
     expect(endDayOrders(g, [], 62).done).toEqual([]);
-    g.combat.kills.pebbleback = 90;
+    g.combat.kills.pebbleback = 75;
     g.fishing.note(lake.id, 10);
     expect(endDayOrders(g, [], 62).done.map((d) => d.title)).toEqual([
       "Still Waters",

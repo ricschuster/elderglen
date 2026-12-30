@@ -61,7 +61,7 @@
       }
     ],
     "xp": 2,
-    "goal": 500
+    "goal": 250
   },
   {
     "id": "rock-crab",
@@ -147,7 +147,7 @@
     "windup": 0.6,
     "recover": 1,
     "xp": 3,
-    "goal": 1000,
+    "goal": 500,
     "splits": true,
     "group": "gloop",
     "drops": [
@@ -250,7 +250,7 @@
     "windup": 0.8,
     "recover": 1.5,
     "xp": 10,
-    "goal": 200,
+    "goal": 100,
     "dash": {
       "speed": 84,
       "time": 0.9
@@ -310,7 +310,7 @@
     "windup": 0.6,
     "recover": 1,
     "xp": 6,
-    "goal": 1000,
+    "goal": 500,
     "splits": true,
     "group": "gloop",
     "drops": [
@@ -341,7 +341,7 @@
     "windup": 0.8,
     "recover": 1.4,
     "xp": 14,
-    "goal": 150,
+    "goal": 75,
     "dash": {
       "speed": 88,
       "time": 0.8
@@ -378,7 +378,7 @@
     "windup": 0.8,
     "recover": 1.5,
     "xp": 14,
-    "goal": 150,
+    "goal": 75,
     "drops": [
       {
         "id": "oil",
@@ -443,7 +443,7 @@
     "windup": 0.6,
     "recover": 1,
     "xp": 10,
-    "goal": 1000,
+    "goal": 500,
     "splits": true,
     "group": "gloop",
     "drops": [

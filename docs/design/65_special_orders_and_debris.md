@@ -60,7 +60,7 @@ possible (`33_build_order.md`). Gold is a placeholder, set when tuning.
 | Too Many Fish | Catch 10 of one in season fish | 7 days | Slice 2 | A recipe | Yes |
 | Still Waters | Catch 20 fish of one water type | 7 days | Slice 2 | A machine | Yes |
 | Clean Waters | Fish or collect 20 trash items, then bin them | 7 days | Slice 2 | A recipe and a scene | No |
-| Cave Patrol | Slay 50 of one cave creature | 7 days | Slice 3 | A recipe | Yes |
+| Cave Patrol | Slay 35 of one cave creature | 7 days | Slice 3 | A recipe | Yes |
 | Crystal Gift | Hand over one of each of five gems | 7 days | Slice 3 | A machine and a scene | No |
 | Pantry Stock | Put 24 eggs in the inn pantry | 14 days | Slice 4 | A machine | Yes |
 

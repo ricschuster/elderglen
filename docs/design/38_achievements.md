@@ -71,7 +71,7 @@ Stardew's thresholds, unscaled. Check them against our income before build
 | Earn 50,000g | Full Purse | Brass Bow | 2,000g | Slice 1 |
 | Earn 250,000g | Landholder | Slate Cap | 5,000g | Slice 1 |
 | Earn 1,000,000g | Hearthfortune | Gilded Derby | 10,000g | Slice 1 |
-| Earn 10,000,000g (secret) | Hoard of Ages | Grand Sunhat | 25,000g | Slice 1 |
+| Earn 7,500,000g (secret) | Hoard of Ages | Grand Sunhat | 25,000g | Slice 1 |
 
 ## Farm, crafting and shipping
 
@@ -80,7 +80,7 @@ Stardew's thresholds, unscaled. Check them against our income before build
 | Craft 15 different items | Tinkerer | Buttercup Wreath | 1,000g | Slice 1 |
 | Craft 30 different items | Maker | Peaked Cap | 2,000g | Slice 1 |
 | Craft every item | Master Maker | Tall Red Cap | 5,000g | Slice 1 |
-| Ship 15 of each crop | Every Furrow | Plaid Brim | 5,000g | Slice 1 |
+| Ship 10 of each crop | Every Furrow | Plaid Brim | 5,000g | Slice 1 |
 | Ship 300 of one crop | One Field | Tall Brim | 5,000g | Slice 1 |
 | Ship every item | Nothing Left | Imp Mask | 10,000g | Slice 1 |
 | Reach level 10 in a skill | One Trade | Craftsman's Cap | Set later | Slice 1 |
@@ -210,7 +210,7 @@ Decided 2026-10-31, each with a Stardew option.
   One Trade is a Craftsman's Cap, All Trades a Tower of Hats, Full House a
   Hearthside Cap, Valley's Guard a Warden's Cap, Clean Run a Steady Hand Cap.
   Hat prices for these are set later.
-- **Money thresholds stay Stardew's.** 15,000g to 10,000,000g, as the saved page
+- **Money thresholds stay Stardew's,** except the last, 7,500,000g since 2026-12-30 (note 155). 15,000g to 10,000,000g, as the saved page
   lists them, and they are re-checked against our income at tuning
   (`07_tuning_numbers.md`).
 

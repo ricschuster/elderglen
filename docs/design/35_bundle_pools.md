@@ -80,7 +80,7 @@ floors 1 to 10). Moss is not a rare find: it grows on mature trees (see
 | --- | --- | --- | --- | --- |
 | 1 | Spring Foraging | 4 of 6 | Daffodil, wild leek, dandelion, wild horseradish, spring onion, salmonberry (as built) | 15 parsnip seeds |
 | 2 | Summer Foraging | 3 of 4 | Wild grape, spice berry, sweet pea, fiddlehead fern (as built) | 15 radish seeds |
-| 3 | Autumn Foraging | 4 of 6 | Bramble berry, hazelnut, wild plum, field mushroom, crab apple, rose hip | 15 beet seeds |
+| 3 | Autumn Foraging | 3 of 6 (note 155) | Bramble berry, hazelnut, wild plum, field mushroom, crab apple, rose hip | 15 beet seeds |
 | 4 | Winter Foraging | 3 of 5 | Crocus, snowdrop, winter cress, pine nut, frost root | Seed maker |
 | 5 | Woodland | All | 50 wood, 50 stone, 30 fiber | Charcoal kiln |
 | 6 | Rare Finds | 3 of 5 | Morel, chanterelle, snowcap mushroom, wild ginger, cave mushroom | Heavy Tapper recipe (changed 2026-11-12, was 5 forage dishes; note 92) |

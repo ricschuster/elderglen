@@ -402,15 +402,15 @@ the Adventurer's Guild sells lost rewards again (checked on the saved page).
   ring rules. The warden head sells a lost one again. The hats below are worn
   gear, not the achievement hats of `38_achievements.md`.
 - **Counts and rewards** (settled 2026-10-31, Stardew's counts by matching
-  role, from the saved Adventurer's Guild page; placeholders for tuning):
+  role, from the saved Adventurer's Guild page; the five largest cut by half on 2026-12-30, note 155):
 
 | Goal | Kills | Reward | Stardew's matching goal |
 | --- | --- | --- | --- |
-| Gloop | 1,000 | Slime proof ring | Slimes 1,000, slime charmer ring |
-| Dustmoth | 500 | Burglar ring | Dust sprites 500, burglar's ring |
-| Cave Bat | 200 | Vampire ring | Bats 200, vampire ring |
-| Cinder Pup | 150 | Savage ring | Void spirits 150, savage ring |
-| Lanternmoth | 150 | Warrior ring | Magma sprites 150 (its reward is a phone) |
+| Gloop | 500 | Slime proof ring | Slimes 1,000, slime charmer ring |
+| Dustmoth | 250 | Burglar ring | Dust sprites 500, burglar's ring |
+| Cave Bat | 100 | Vampire ring | Bats 200, vampire ring |
+| Cinder Pup | 75 | Savage ring | Void spirits 150, savage ring |
+| Lanternmoth | 75 | Warrior ring | Magma sprites 150 (its reward is a phone) |
 | Mossbeetle | 80 | A beetle-head hat | Cave insects 80, insect head |
 | Rock Crab | 60 | Crabshell ring (a defense ring) | Rock crabs 60, crabshell ring |
 | Old Digger | 50 | A skull mask hat | Skeletons 50, skeleton mask |
@@ -604,7 +604,7 @@ Gaps settled with our own placeholders (numbers in `07_tuning_numbers.md`):
   Owner, 2026-11-08: armour halves blade and sling damage, never a club.
 - **Gloop splits once** on its first hit if it survives: a small one with 1
   health appears beside it. The small one touches for half and gives half the XP,
-  and does not split. Every Gloop kill counts toward the 1,000 goal.
+  and does not split. Every Gloop kill counts toward the 500 goal.
 - **Combat XP** is the creature's `xp` (2 to 5 in band 1, 8 to 10 in band 2, 14 to
   18 in band 3). The skill uses the mining table. Health is 100 plus 5 a level.
   **Steady** adds 25. **Nimble** makes the grace after a hit 2.5 seconds. A
