@@ -7,7 +7,7 @@ show it when the build list is done. Checked against the code and the notes on 2
 
 1. **Villagers' own garments** (note 121, ruling 20): dress, apron, vest and overalls. The data holds each villager's
    `outfit`; all still wear the shirt and trousers.
-2. **A mirror in the house** (note 121, ruling 10) that reopens the look part of the creator, free.
+2. **The hats' own pictures** (note 10): the 88 hats share one shape in different colours, in the hat box and on the farmer.
 3. **The library gallery** (note 104): the reward at 60 donations, a key to a new hidden area, says "not built yet". It needs
    its own note. The librarian's lines are open too.
 4. **The mine cart ride** and other minigames (note 11). The first festival games are built (ice fishing, seed hunt, hedge maze).
