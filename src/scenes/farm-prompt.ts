@@ -138,7 +138,7 @@ export function initReading(farm: FarmScene): (now: number) => void {
       const key = `${tip.name}|${tip.text}|${box.x},${box.y}`;
       if (key !== tipShown) {
         tipShown = key;
-        farm.hud.showTipOver(tip, box);
+        farm.hud.showTipOver(tip, box, !!press);
       }
     } else if (tipShown) {
       tipShown = "";

@@ -779,7 +779,7 @@ window.WIKI_INDEX = [
     name: "Farming",
     cat: "How to play",
     path: "howto.html#farming",
-    kw: "Hoe the ground, sow a seed, then water it each day. Rain waters the fields for you. A crop only grows in its own seasons.",
+    kw: "Hoe the ground, sow a seed, then water it each day. Rain waters the fields for you. Point at a crop to see how long it still needs. Hold a finger on a crop to see how long it still needs. A crop only grows in its own seasons.",
   },
   {
     name: "Fishing",

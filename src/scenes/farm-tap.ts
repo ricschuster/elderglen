@@ -1308,16 +1308,25 @@ export function tapVector(farm: FarmScene, dt: number): Vec {
  * 0.25 s, is Use; held longer it is Action. No drawn button.
  */
 export function initTapDuration(farm: FarmScene): void {
-  let down: { id: number; at: number } | undefined;
+  let down: { id: number; at: number; x: number; y: number } | undefined;
   const onDown = (p: Phaser.Input.Pointer): void => {
     const half = p.x > farm.scale.gameSize.width / 2;
     if (!half || farm.hud.covers(p.x, p.y) || farm.controls.claims?.(p)) return;
-    down = { id: p.id, at: farm.time.now };
+    down = { id: p.id, at: farm.time.now, x: p.x, y: p.y };
   };
   const onUp = (p: Phaser.Input.Pointer): void => {
     if (!down || down.id !== p.id) return;
     const ms = farm.time.now - down.at;
+    const still = Math.hypot(p.x - down.x, p.y - down.y) <= 12;
     down = undefined;
+    // Held on a crop, chest or machine it was being read (its tip is up): lifting the finger does nothing.
+    const t = tileAtPointer(farm, p);
+    if (
+      still &&
+      isLongPress(ms) &&
+      worldTip(farm.state, farm.map, farm.mapId, t.x, t.y)
+    )
+      return;
     if (tapIsAction(ms)) farm.action();
     else farm.use();
   };

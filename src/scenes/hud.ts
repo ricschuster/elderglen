@@ -708,8 +708,10 @@ export class Hud {
   showTipOver(
     tip: ItemTip,
     box: { x: number; y: number; w: number; h: number },
+    finger = false,
   ): void {
-    this.worldTip.show(tip, this.units(box), { w: this.uw, h: this.uh });
+    const bounds = { w: this.uw, h: this.uh };
+    this.worldTip.show(tip, this.units(box), bounds, finger);
   }
 
   hideTip(): void {

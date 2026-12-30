@@ -30,10 +30,16 @@ type Entry = ItemDef | Wear;
 const isWear = (e: Entry): e is Wear => "kind" in e;
 const WEAR_GROUPS = ["Hats", "Shirts", "Trousers"];
 /** Where the hat sits in its body cell, as a share of the cell's height. */
-const HAT_AT = 0.3;
+const HAT_AT = 0.17;
 
 /** A hat, shirt or trousers in its own colour. */
-function wearPicture(scene: Phaser.Scene, e: Wear, x: number, y: number) {
+function wearPicture(
+  scene: Phaser.Scene,
+  e: Wear,
+  x: number,
+  y: number,
+  at = HAT_AT,
+) {
   const colour = Phaser.Display.Color.HexStringToColor(e.color).color;
   if (e.kind !== "hat") return wornShape(scene, e.kind, x, y, colour);
   const cell = hatCell("down", 0, playerBody());
@@ -46,7 +52,7 @@ function wearPicture(scene: Phaser.Scene, e: Wear, x: number, y: number) {
         ? ribbonHatKey(scene, e.id, hatById(e.id)!.color, cell.key)
         : cell.key,
     )
-    .setOrigin(0.5, HAT_AT)
+    .setOrigin(0.5, at)
     .setFlipX(cell.flip)
     .setScale(4)
     .setTint(ribbon ? 0xffffff : colour);
@@ -90,7 +96,6 @@ export class ItemsPage {
           isWear(i)
             ? {
                 art: (x: number, y: number) => wearPicture(scene, i, x, y),
-                dimmed: !this.owns(i),
               }
             : {
                 item: i.id,

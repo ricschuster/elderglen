@@ -30,6 +30,11 @@ import { startGame } from "../core/toolbar";
 import { maps } from "../content/maps";
 import { warmUp } from "./art-options";
 import type { BakeAhead } from "./bake-ahead";
+import {
+  colourPicker,
+  type ColourField,
+  type ColourPicker,
+} from "./colour-picker";
 import { paintLook } from "./art";
 import { PLAYER_BODY_KEY } from "./art-body";
 import { paintPet, PET_SHEET_KEY } from "./art-pet";
@@ -54,6 +59,8 @@ const TOP = 55;
 const CHIP_H = 27;
 const CHIP_PAD = 14;
 const CHOSEN_TINT = 0xffc94a;
+/** Where the preview farmer and pet stand. */
+const FEET = 292;
 /** Where a row's label and controls stand; the Hints row is under the preview, not in the column. */
 interface Place {
   x: number;
@@ -88,6 +95,8 @@ export class CreatorScene extends Phaser.Scene {
   private hairPicked = false;
   private settings!: Settings;
   private warm?: BakeAhead;
+  /** Open over the page on touch: the bars of a colour row, finger sized. */
+  private picker: ColourPicker | undefined;
   private rows: Row[] = [];
   /** The three buttons below: a gold ring for the keyboard cursor and the action. */
   private buttons: { ring: Phaser.GameObjects.Rectangle; run: () => void }[] =
@@ -119,6 +128,7 @@ export class CreatorScene extends Phaser.Scene {
     this.buttons = [];
     this.sliders = [];
     this.dragging = undefined;
+    this.picker = undefined;
     this.focus = 0;
     this.dir = 0;
   }
@@ -138,14 +148,14 @@ export class CreatorScene extends Phaser.Scene {
     this.add.rectangle(248, 220, 360, 232, 0x4e8f46, 1);
     paintLook(this, PLAYER_KEY, this.look);
     this.sprite = this.add
-      .image(210, 292, PLAYER_BODY_KEY, "down-0")
+      .image(210, FEET, PLAYER_BODY_KEY, "down-0")
       .setOrigin(0.5, 1)
       .setScale(4)
       .setInteractive({ useHandCursor: true })
       .on("pointerdown", () => this.turn());
     paintPet(this, this.look.pet);
     this.pet = this.add
-      .image(330, 292, PET_SHEET_KEY, "down-0")
+      .image(330, FEET, PET_SHEET_KEY, "down-0")
       .setOrigin(0.5, 1)
       .setScale(4);
     this.add
@@ -323,11 +333,30 @@ export class CreatorScene extends Phaser.Scene {
     this.set(look);
   }
 
+  private openPicker(field: ColourField): void {
+    // The farmer and the pet step up, clear of the picker.
+    for (const o of [this.sprite, this.pet]) o?.setY(FEET - 16);
+    this.picker ??= colourPicker(
+      this,
+      field,
+      () => this.look[field],
+      (hex) => this.set({ ...this.look, [field]: hex }),
+      () => this.closePicker(),
+    );
+  }
+
+  private closePicker(): void {
+    this.picker?.close();
+    this.picker = undefined;
+    for (const o of [this.sprite, this.pet]) o?.setY(FEET);
+  }
+
   private refreshAll(): void {
     paintLook(this, PLAYER_KEY, this.look);
     paintPet(this, this.look.pet);
     this.face();
     for (const r of this.rows) r.refresh();
+    this.picker?.refresh();
     const ready = canStart(this.look);
     this.ok?.setDisabled(!ready);
     this.perk?.setText(FARM_TYPES[this.farm]?.perk ?? "");
@@ -528,16 +557,19 @@ export class CreatorScene extends Phaser.Scene {
     this.rows.push(row);
   }
 
-  private colourRow(
-    label: string,
-    y: number,
-    field: "hair" | "eyes" | "shirt" | "pants",
-  ): void {
+  private colourRow(label: string, y: number, field: ColourField): void {
     const frame = this.rowFrame(y, label);
     const swatch = this.add
       .rectangle(X1, y - 10, 24, CHIP_H - 4, 0)
       .setOrigin(0, 0)
       .setStrokeStyle(2, COLOR.ink, 1);
+    // By finger the little bars are too small to aim at: a touch anywhere on the row opens the big ones.
+    const byTouch = (p: Phaser.Input.Pointer): boolean => {
+      if (p.wasTouch) this.openPicker(field);
+      return p.wasTouch;
+    };
+    frame.on("pointerdown", byTouch);
+    swatch.setInteractive().on("pointerdown", byTouch);
     const g = this.add.graphics();
     const BAR_W = 88;
     const bars = [0, 1, 2].map((c) => ({ c, x: X1 + 34 + c * (BAR_W + 8) }));
@@ -565,6 +597,7 @@ export class CreatorScene extends Phaser.Scene {
         .setInteractive({ useHandCursor: true })
         .on("pointerdown", (p: Phaser.Input.Pointer) => {
           this.focus = this.rows.indexOf(row);
+          if (byTouch(p)) return this.refreshAll();
           this.dragging = { field, c: b.c };
           set(b.c, (this.menuX(p) - b.x) / BAR_W);
         });
@@ -628,6 +661,10 @@ export class CreatorScene extends Phaser.Scene {
   }
 
   private onKey(e: KeyboardEvent): void {
+    if (this.picker) {
+      if (e.key === "Escape" || e.key === "Enter") this.closePicker();
+      return;
+    }
     const n = this.rows.length + this.buttons.length;
     if (e.key === "Escape") return this.back();
     if (e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey)) {
