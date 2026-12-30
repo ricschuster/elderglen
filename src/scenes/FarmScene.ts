@@ -298,6 +298,7 @@ import {
   layerShows,
   type Exit,
   type TiledLayer,
+  type TiledMapJson,
 } from "../core/map";
 import {
   composeShell,
@@ -502,6 +503,7 @@ import {
   worldZoom,
   ZOOM_MAX,
   ZOOM_MIN,
+  type Rect,
 } from "../core/view";
 import { makePlaceholderTextures } from "./placeholder-textures";
 import { guestMayOpen } from "../core/menupages";
@@ -681,7 +683,7 @@ const DECOR_CANVAS = "decor-coverings";
 const HALO_KEY = "night-halo";
 
 /** Where the scene starts. Game state lives in the game registry, not here. */
-interface SceneData {
+export interface SceneData {
   map: string;
   entry: string;
   /** A tile to stand on (a resumed day, note 52), if it is still open. */
@@ -836,15 +838,15 @@ export class FarmScene extends Phaser.Scene {
   /** Tracker arrows at the screen edge, on the UI camera (note 07). */
   trackerGfx!: Phaser.GameObjects.Graphics;
   /** Dusk over the farm: fades in toward nightfall, which moves by season. */
-  private night!: Phaser.GameObjects.RenderTexture;
+  protected night!: Phaser.GameObjects.RenderTexture;
   /** The rain cast layers (note 129 ruling 9): a multiply and an additive full-view rectangle. */
   private rainMul?: Phaser.GameObjects.Rectangle;
   private rainAdd?: Phaser.GameObjects.Rectangle;
   map!: FarmMap;
   /** The building tier the map was loaded at: the house rooms built so far. */
-  private tier = 0;
+  protected tier = 0;
   /** Drawn layers that show only while a condition holds (`when` or `unless`), such as the log. */
-  private conditional: {
+  protected conditional: {
     drawn: { setVisible(v: boolean): unknown };
     layer: TiledLayer;
   }[] = [];
@@ -967,9 +969,13 @@ export class FarmScene extends Phaser.Scene {
   tapSwinging = false;
   tapStuckMs = 0;
 
-  constructor() {
-    super("farm");
+  /** The placing view (`PlacementScene.ts`) is this scene under its own key, drawing the farm alone. */
+  constructor(key = "farm") {
+    super(key);
   }
+
+  /** The building the player is moving in the placing view: not drawn where it stands (note 160). */
+  lifted?: { thing: string; cabin?: number };
 
   /** True from asking for a reload of this map until it starts (a frame later). */
   private reloading = false;
@@ -1107,120 +1113,14 @@ export class FarmScene extends Phaser.Scene {
     const holds = drawnHolds(this.state, id);
     this.map = mineLayout
       ? FarmMap.fromTiled(json)
-      : maps.getWith(id, holds, this.tier);
-    // The coop and barn doors stand where the buildings were placed.
-    if (isFarmMap(id)) {
-      this.map = mapWithDoors(this.state, this.map, id);
-      // Guests' cabins stand on the farm, each with a door to its owner's home (note 110).
-      this.map = mapWithCabins(this.state, this.map);
-      // The cottage frees its upper roof's rows; the placeholder house keeps its block.
-      const sheet = cottageKey(dateOf(day).season);
-      if (
-        cottageDraws({
-          mapId: id,
-          houseTier: this.state.houseTier,
-          hasSheet: this.textures.exists(sheet),
-        })
-      )
-        this.map = this.map.withOpen(cottageOpenTiles(json, COTTAGE_ART));
-    }
+      : this.standingMap(json, holds);
     if (isHouseMap(id)) carryFurniture(this.state, this.map, id);
     if (this.floor !== undefined)
       this.floorState = this.state.mines.visit(this.floor, day);
     // World objects: the painted map, the player and the facing marker.
     const world: Phaser.GameObjects.GameObject[] = [];
-    const painted = drawMapArt(
-      this,
-      artOptions(this.state, id, json, holds),
-      MAP_PASSES,
-    );
-    this.builtBridge = bridgeState(this.state);
-    this.bakeAhead.reset(id);
-    this.goingTo = undefined;
-    // After the ground is painted: the shadows take its tint.
-    this.scenery = drawScenery(
-      this,
-      json,
-      this.tier,
-      holds,
-      dateOf(day).season,
-    );
-    this.sceneryMarks = this.map.scenery;
-    painted.push(...this.scenery);
-    this.lampArt = painted;
-    this.doorParts = [];
-    for (const drawn of painted)
-      for (const o of drawn.objects)
-        if (o.getData(SHOP_DOOR_DATA) !== undefined) this.doorParts.push(o);
-    this.doorSig = undefined;
-    this.applyShopDoors();
-    this.gateDoors = new GateDoors(this, this.mapId, this.map.gates);
-    world.push(...this.gateDoors.images);
-    for (const drawn of painted) {
-      world.push(...drawn.objects);
-      if (
-        drawn.layer.properties?.some(
-          (q) => q.name === "when" || q.name === "unless",
-        )
-      )
-        this.conditional.push({ drawn, layer: drawn.layer });
-    }
-
+    world.push(...this.paintMap(json, holds));
     const ts = this.map.tileSize;
-    // Plots and forage sit on the tiles, under the player.
-    this.ground = this.add.graphics().setDepth(DEPTH.decal);
-    this.drops.reset();
-    this.sprites = [];
-    this.canopies.clear();
-    this.woodCanopies.clear();
-    this.touch.prune();
-    this.berryArt = [];
-    for (const { objects } of this.scenery)
-      for (const o of objects) {
-        const bush = o.getData(BERRY_DATA) as BerryPicture | undefined;
-        if (!bush || !(o instanceof Phaser.GameObjects.Image)) continue;
-        this.touch.register(`b:${tileKey(bush.x, bush.y)}`, o, "bush");
-        this.berryArt.push({ bush, image: o, full: false });
-      }
-    this.checkBerries(true);
-    for (const drawn of painted)
-      for (const o of drawn.objects) {
-        const anchorY = o.data?.get(WOOD_CANOPY_DATA) as number | undefined;
-        if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image) {
-          const alone = o.data?.get(FADE_ALONE_DATA) === true;
-          this.woodCanopies.add(o, anchorY, ts, {
-            alone,
-            followers: o.data?.get(FADE_FOLLOW_DATA) as
-              Phaser.GameObjects.Image[] | undefined,
-            shadow: o.data?.get(WOOD_SHADOW_DATA) as
-              Phaser.GameObjects.Image | undefined,
-          });
-          // An edge wood tree shakes when the player walks under it (not the cottage).
-          if (!alone) this.touch.register(`wood:${o.x},${o.y}`, o, "tree");
-        }
-      }
-    // The ambient movement and the wind (step 11.7b): only where the ground painter left
-    // its sources (a farm map in spring with the glimpse art on).
-    this.ambient.fire = this.state.furniture.fireLit();
-    this.ambient.load(this, ambientSourcesOf(this));
-    this.touch.setWind(this.ambient.windField());
-    this.fireflies.load(
-      this,
-      this.mapId,
-      this.map,
-      dateOf(this.state.day.clock.day).season,
-      isRaining(this.state.weather),
-    );
-    this.woodLight.load(this, this.mapId, this.map.tileSize);
-    this.millWheel.load(
-      this,
-      this.map.regions,
-      this.map.tileSize,
-      dateOf(this.state.day.clock.day).season,
-    );
-    this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
-    this.horseGfx = this.add.graphics();
-    world.push(this.ground, this.wash, this.horseGfx);
     // A floor made in dangerous mode takes a red tint over the ground (placeholder).
     if (this.floorState?.dangerous)
       world.push(
@@ -1392,48 +1292,9 @@ export class FarmScene extends Phaser.Scene {
       const { day, minutes } = this.state.day.clock;
       this.message = quietVillage(this.state, day, minutes) ?? this.message;
     }
-    // The light map (note 129): a camera-sized multiply layer, refilled at night when what it shows changes.
-    this.night = this.add
-      .renderTexture(0, 0, 16, 16)
-      .setOrigin(0)
-      .setRenderMode("all")
-      .setBlendMode(Phaser.BlendModes.MULTIPLY)
-      .setVisible(false)
-      .setDepth(DEPTH.night);
-    world.push(this.night);
+    this.makeLight(world);
     this.leadGfx = this.add.graphics().setDepth(DEPTH.night + 1);
     world.push(this.leadGfx);
-    this.lightRedraw.invalidate();
-    // A restored WebGL context has an empty light map texture.
-    const redraw = () => this.lightRedraw.invalidate();
-    const restored = Phaser.Renderer.Events.RESTORE_WEBGL;
-    this.game.renderer.on(restored, redraw);
-    this.events.once("shutdown", () =>
-      this.game.renderer.off(restored, redraw),
-    );
-    {
-      const { mul, add } = rainLayers();
-      const hex = (c: number[]) => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
-      const layer = (c: number[], mode: number, depth: number) => {
-        const r = this.add
-          .rectangle(0, 0, 16, 16, hex(c))
-          .setOrigin(0)
-          .setBlendMode(mode)
-          .setVisible(false)
-          .setDepth(depth);
-        world.push(r);
-        return r;
-      };
-      this.rainMul = layer(
-        mul.map((m) => Math.round(255 * m)),
-        Phaser.BlendModes.MULTIPLY,
-        DEPTH.night - 2,
-      );
-      this.rainAdd = layer(add, Phaser.BlendModes.ADD, DEPTH.night - 1);
-    }
-    this.halos = [];
-    this.lampsWereOn = undefined;
-    this.headOffsets.clear();
 
     // UI objects, drawn by a second camera that does not zoom.
     const settings = loadDeviceSettings();
@@ -1760,6 +1621,183 @@ export class FarmScene extends Phaser.Scene {
     this.render();
 
     if (DEBUG_TOOLS) installDebugHooks(this.debugContext());
+  }
+
+  /** This map with the buildings that stand on it. */
+  protected standingMap(
+    json: TiledMapJson,
+    holds: ReadonlySet<string>,
+  ): FarmMap {
+    const id = this.mapId;
+    let map = maps.getWith(id, holds, this.tier);
+    // The coop and barn doors stand where the buildings were placed.
+    if (isFarmMap(id)) {
+      map = mapWithDoors(this.state, map, id);
+      // Guests' cabins stand on the farm, each with a door to its owner's home (note 110).
+      map = mapWithCabins(this.state, map);
+      // The cottage frees its upper roof's rows; the placeholder house keeps its block.
+      const sheet = cottageKey(dateOf(this.state.day.clock.day).season);
+      if (
+        cottageDraws({
+          mapId: id,
+          houseTier: this.state.houseTier,
+          hasSheet: this.textures.exists(sheet),
+        })
+      )
+        map = map.withOpen(cottageOpenTiles(json, COTTAGE_ART));
+    }
+    return map;
+  }
+
+  /**
+   * Paint the map and what moves on it for looks alone, and make the layers `render` draws on.
+   * The play scene and the placing view both come through here, so the farm looks the same in both.
+   */
+  protected paintMap(
+    json: TiledMapJson,
+    holds: Set<string>,
+    draw: typeof drawMapArt = drawMapArt,
+  ): Phaser.GameObjects.GameObject[] {
+    const id = this.mapId;
+    const world: Phaser.GameObjects.GameObject[] = [];
+    const day = this.state.day.clock.day;
+    const painted = draw(
+      this,
+      artOptions(this.state, id, json, holds),
+      MAP_PASSES,
+    );
+    this.builtBridge = bridgeState(this.state);
+    this.bakeAhead.reset(id);
+    this.goingTo = undefined;
+    // After the ground is painted: the shadows take its tint.
+    this.scenery = drawScenery(
+      this,
+      json,
+      this.tier,
+      holds,
+      dateOf(day).season,
+    );
+    this.sceneryMarks = this.map.scenery;
+    painted.push(...this.scenery);
+    this.lampArt = painted;
+    this.doorParts = [];
+    for (const drawn of painted)
+      for (const o of drawn.objects)
+        if (o.getData(SHOP_DOOR_DATA) !== undefined) this.doorParts.push(o);
+    this.doorSig = undefined;
+    this.applyShopDoors();
+    this.gateDoors = new GateDoors(this, this.mapId, this.map.gates);
+    world.push(...this.gateDoors.images);
+    for (const drawn of painted) {
+      world.push(...drawn.objects);
+      if (
+        drawn.layer.properties?.some(
+          (q) => q.name === "when" || q.name === "unless",
+        )
+      )
+        this.conditional.push({ drawn, layer: drawn.layer });
+    }
+
+    const ts = this.map.tileSize;
+    // Plots and forage sit on the tiles, under the player.
+    this.ground = this.add.graphics().setDepth(DEPTH.decal);
+    this.drops.reset();
+    this.sprites = [];
+    this.canopies.clear();
+    this.woodCanopies.clear();
+    this.touch.prune();
+    this.berryArt = [];
+    for (const { objects } of this.scenery)
+      for (const o of objects) {
+        const bush = o.getData(BERRY_DATA) as BerryPicture | undefined;
+        if (!bush || !(o instanceof Phaser.GameObjects.Image)) continue;
+        this.touch.register(`b:${tileKey(bush.x, bush.y)}`, o, "bush");
+        this.berryArt.push({ bush, image: o, full: false });
+      }
+    this.checkBerries(true);
+    for (const drawn of painted)
+      for (const o of drawn.objects) {
+        const anchorY = o.data?.get(WOOD_CANOPY_DATA) as number | undefined;
+        if (anchorY !== undefined && o instanceof Phaser.GameObjects.Image) {
+          const alone = o.data?.get(FADE_ALONE_DATA) === true;
+          this.woodCanopies.add(o, anchorY, ts, {
+            alone,
+            followers: o.data?.get(FADE_FOLLOW_DATA) as
+              Phaser.GameObjects.Image[] | undefined,
+            shadow: o.data?.get(WOOD_SHADOW_DATA) as
+              Phaser.GameObjects.Image | undefined,
+          });
+          // An edge wood tree shakes when the player walks under it (not the cottage).
+          if (!alone) this.touch.register(`wood:${o.x},${o.y}`, o, "tree");
+        }
+      }
+    // The ambient movement and the wind (step 11.7b): only where the ground painter left
+    // its sources (a farm map in spring with the glimpse art on).
+    this.ambient.fire = this.state.furniture.fireLit();
+    this.ambient.load(this, ambientSourcesOf(this));
+    this.touch.setWind(this.ambient.windField());
+    this.fireflies.load(
+      this,
+      this.mapId,
+      this.map,
+      dateOf(this.state.day.clock.day).season,
+      isRaining(this.state.weather),
+    );
+    this.woodLight.load(this, this.mapId, this.map.tileSize);
+    this.millWheel.load(
+      this,
+      this.map.regions,
+      this.map.tileSize,
+      dateOf(this.state.day.clock.day).season,
+    );
+    this.wash = this.add.graphics().setDepth(DEPTH.decal + 1);
+    this.horseGfx = this.add.graphics();
+    world.push(this.ground, this.wash, this.horseGfx);
+    return world;
+  }
+
+  /** The layers of the night, the rain cast and the lamp halos, which `drawGlow` fills. */
+  protected makeLight(world: Phaser.GameObjects.GameObject[]): void {
+    // The light map (note 129): a camera-sized multiply layer, refilled at night when what it shows changes.
+    this.night = this.add
+      .renderTexture(0, 0, 16, 16)
+      .setOrigin(0)
+      .setRenderMode("all")
+      .setBlendMode(Phaser.BlendModes.MULTIPLY)
+      .setVisible(false)
+      .setDepth(DEPTH.night);
+    world.push(this.night);
+    this.lightRedraw.invalidate();
+    // A restored WebGL context has an empty light map texture.
+    const redraw = () => this.lightRedraw.invalidate();
+    const restored = Phaser.Renderer.Events.RESTORE_WEBGL;
+    this.game.renderer.on(restored, redraw);
+    this.events.once("shutdown", () =>
+      this.game.renderer.off(restored, redraw),
+    );
+    {
+      const { mul, add } = rainLayers();
+      const hex = (c: number[]) => (c[0]! << 16) | (c[1]! << 8) | c[2]!;
+      const layer = (c: number[], mode: number, depth: number) => {
+        const r = this.add
+          .rectangle(0, 0, 16, 16, hex(c))
+          .setOrigin(0)
+          .setBlendMode(mode)
+          .setVisible(false)
+          .setDepth(depth);
+        world.push(r);
+        return r;
+      };
+      this.rainMul = layer(
+        mul.map((m) => Math.round(255 * m)),
+        Phaser.BlendModes.MULTIPLY,
+        DEPTH.night - 2,
+      );
+      this.rainAdd = layer(add, Phaser.BlendModes.ADD, DEPTH.night - 1);
+    }
+    this.halos = [];
+    this.lampsWereOn = undefined;
+    this.headOffsets.clear();
   }
 
   /** What the dev hooks need from this scene (`farm-debug.ts`). */
@@ -3501,7 +3539,7 @@ export class FarmScene extends Phaser.Scene {
    * stood under start their wobble on entry; then the live wobbles move, with the wind's
    * sway added (step 11.7b), and the ambient water, butterflies and birds.
    */
-  private touchUpdate(v: Vec): void {
+  protected touchUpdate(v: Vec): void {
     const ts = this.map.tileSize;
     const here = tileOf(this.pos, PLAYER, ts);
     const at = tileKey(here.x, here.y);
@@ -3758,7 +3796,6 @@ export class FarmScene extends Phaser.Scene {
       (this.registry.get(WORLD_ZOOM_KEY) as number | undefined) ?? 100;
     const uiPercent =
       (this.registry.get(UI_SIZE_KEY) as number | undefined) ?? 100;
-    const ts = this.map.tileSize;
     const touchProfile = this.controls.profile === "touch";
     const slot = hudSlot(uiPercent, touchProfile, width, height);
     const scale = hudScale(
@@ -3774,30 +3811,9 @@ export class FarmScene extends Phaser.Scene {
     const inset = Math.round(this.hud.insetLeft(scale));
     const viewW = width - inset;
     const zoom = worldZoom(zoomPercent, viewW, height);
-    // The camera stops at the built rooms; unbuilt space stays black. Where woods are
-    // drawn past the map edge (the farm in spring, note 119 step 11.8b) it may show
-    // them, and lift the south row clear of the desktop toolbar.
-    const built = this.map.bounds;
-    let world = {
-      x: built.x * ts,
-      y: built.y * ts,
-      w: built.w * ts,
-      h: built.h * ts,
-    };
-    // Rooms whose back wall rises above the map's edge (the greenhouse's glass, note 142 N7a).
-    const over = interiorDrawn(this, this.mapId)
-      ? rowsOver(this.mapId) * ts
-      : 0;
-    world.y -= over;
-    world.h += over;
-    const margin = woodMarginOf(this);
-    if (margin) {
-      const bar = touchProfile ? 0 : (barInsetH(slot) * scale) / zoom;
-      world = padRect(world, marginPad(margin, ts, bar, SOUTH_VIEW_ROWS));
-    } else if (this.outdoorWorld && !touchProfile) {
-      // Step 12.22: no woods drawn, so the bar's height of black under the south row.
-      world = padRect(world, barRoom((barInsetH(slot) * scale) / zoom));
-    }
+    const world = this.groundRect(
+      touchProfile ? 0 : (barInsetH(slot) * scale) / zoom,
+    );
     const b = cameraBounds(
       world.w,
       world.h,
@@ -3819,6 +3835,35 @@ export class FarmScene extends Phaser.Scene {
       .setScroll(corner.x, corner.y);
     this.hud.layout(width / scale, height / scale, scale, slot);
     this.controls.setUiScale(scale);
+  }
+
+  /** What the camera may show of this map, in world pixels, with `bar` of them more under the south row. */
+  protected groundRect(bar: number): Rect {
+    const ts = this.map.tileSize;
+    // The camera stops at the built rooms; unbuilt space stays black. Where woods are
+    // drawn past the map edge (the farm in spring, note 119 step 11.8b) it may show
+    // them, and lift the south row clear of the desktop toolbar.
+    const built = this.map.bounds;
+    let world = {
+      x: built.x * ts,
+      y: built.y * ts,
+      w: built.w * ts,
+      h: built.h * ts,
+    };
+    // Rooms whose back wall rises above the map's edge (the greenhouse's glass, note 142 N7a).
+    const over = interiorDrawn(this, this.mapId)
+      ? rowsOver(this.mapId) * ts
+      : 0;
+    world.y -= over;
+    world.h += over;
+    const margin = woodMarginOf(this);
+    if (margin) {
+      world = padRect(world, marginPad(margin, ts, bar, SOUTH_VIEW_ROWS));
+    } else if (this.outdoorWorld && bar > 0) {
+      // Step 12.22: no woods drawn, so the bar's height of black under the south row.
+      world = padRect(world, barRoom(bar));
+    }
+    return world;
   }
 
   private pendingWake: { map: string; x: number; y: number } | undefined;
@@ -5711,7 +5756,7 @@ export class FarmScene extends Phaser.Scene {
   );
 
   /** The conditions that open doors. Rebuilt after sleeping, when a building may have landed overnight. */
-  private refreshHolds(): void {
+  protected refreshHolds(): void {
     this.holds = new Set(holdsOf(this.state));
     if (minesOpen(this.state.day.clock.day)) this.holds.add("mines-open");
     if (this.state.animals.coopBuilt) this.holds.add(COOP_BUILT);
@@ -6405,7 +6450,7 @@ export class FarmScene extends Phaser.Scene {
    * onto the world, with a pool lifted at each placed light and the worn ring, plus a soft
    * halo at lamp heads. Placed lights show once it is dusk outdoors, and always in the mines.
    */
-  private drawGlow(): void {
+  protected drawGlow(): void {
     const clock = this.state.day.clock;
     // Lamps change picture when it turns dusk, without the player leaving the map.
     const on = this.lampsOn();

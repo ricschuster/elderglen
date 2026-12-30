@@ -200,7 +200,7 @@ loadUiFont()
     const settings = loadDeviceSettings();
     game.registry.set(WORLD_ZOOM_KEY, settings.worldZoom);
     game.registry.set(UI_SIZE_KEY, settings.uiSize);
-    centreMenus(game, ["farm"]);
+    centreMenus(game, ["farm", "placement"]);
     // Sound (note 107): the volumes are device settings; the context starts on the first gesture.
     audio.applySettings(settings.audio);
     audio.attach();

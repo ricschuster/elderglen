@@ -1,37 +1,42 @@
-import { audio } from "../audio/engine";
 import Phaser from "phaser";
-import { menuZoom, MENU_H, MENU_W } from "../core/view";
-import { UI_SIZE_KEY } from "./panel";
+import { audio } from "../audio/engine";
 import { mapFiles, maps } from "../content/maps";
-import { BUILDINGS, FOOTPRINTS, SILO_BUILD_DAYS } from "../core/animals";
+import { BUILDINGS, SILO_BUILD_DAYS } from "../core/animals";
 import { farmTypeById } from "../core/farmtypes";
-import { cabinBlockers } from "../core/cabinmove";
-import { cabinDoorTile, cabinRect } from "../core/cabins";
-import { layersAtTier } from "../core/map";
 import {
-  doorAt,
-  footprintAt,
-  keepsFront,
-  placedFootprint,
-  placementBlockers,
-  type Placeable,
-} from "../core/placement";
-import {
-  POND_BUILD_DAYS,
-  POND_FOOTPRINT,
-  pondBlockers,
-  pondsOf,
-  pondOrderProblem,
-} from "../core/pond";
-import type { GameState } from "../core/save";
-import { STATE_KEY } from "./state";
+  clampSpot,
+  clampView,
+  edgePush,
+  firstSpot,
+  judgeSpot,
+  pressMeans,
+  spotUnder,
+  standingRect,
+  thingRect,
+  viewShowing,
+  type Spot,
+  type Thing,
+} from "../core/placeview";
+import { POND_BUILD_DAYS } from "../core/pond";
 import type { Intent } from "../core/protocol";
+import type { GameState } from "../core/save";
+import { cornerScroll, menuZoom, type Rect } from "../core/view";
+import { currentSession } from "../net/session";
+import { drawnHolds } from "./art-options";
+import { outsideColour } from "./art-interiors";
+import { DEPTH, sortDepth } from "./depth";
+import { takeEsc } from "./escape";
+import { syncAnimals } from "./farm-animals";
+import { thingParts } from "./farm-draw";
+import { syncPet } from "./farm-pet";
+import { FarmScene, type SceneData } from "./FarmScene";
 import { dispatch } from "./guestlive";
-import { TILES_KEY, TILESET_NAME } from "./placeholder-textures";
-import { COLOR, INK, TEXT, button, panel, type UiButton } from "./ui-kit";
-
-/** What the screen places: a building, the fish pond (note 93), or a guest's cabin to move (note 110). */
-type Thing = Placeable | "pond" | "cabin";
+import { updateLoops } from "./machine-loops";
+import { drawMapArtBeside } from "./mapart";
+import { UI_SIZE_KEY } from "./panel";
+import { updatePonds } from "./pond-draw";
+import { STATE_KEY } from "./state";
+import { INK, TEXT, button, panel } from "./ui-kit";
 
 export interface PlacementData {
   building: Thing;
@@ -39,22 +44,27 @@ export interface PlacementData {
   cabinId?: number;
   /** Order a new building on the spot, or move the one that stands. */
   mode: "order" | "move";
-  /** Where the ghost was, when the window changed size and the screen is drawn again. */
-  at?: { x: number; y: number };
 }
 
-const PANEL_W = 230;
-const ROOF: Record<Thing, number> = {
-  pond: 0x3f7fbf,
-  cabin: 0x5a3a1c,
-  coop: 0xb5563c,
-  barn: 0x8f3b2e,
-  stable: 0x7a5a3a,
-  silo: 0x6e747a,
-  greenhouse: 0x4f8f6a,
-};
+/** How fast the view moves at an edge or by WASD, in tiles a second. */
+const VIEW_SPEED = 20;
+/** How near the window's edge the pointer moves the view, in screen pixels. */
+const RIM = 36;
+/** How near the edge a dragged spot moves it: a finger does not reach the glass's rim. */
+const TOUCH_RIM = 72;
+/** With other players the farm may change under the view: how often it is looked at again. */
+const LOOK_AGAIN_MS = 1000;
+/** Nobody stands on the farm while it is shown: far from every tree, light and animal. */
+const NOWHERE = -99999;
+const STILL = { x: 0, y: 0 };
+const GREEN = 0x35c759;
+const RED = 0xe0321f;
+/** The sign, and the buttons at the bottom right, in interface units. */
+const SIGN_W = 560;
+const SIGN_H = 116;
+const BUTTON = { w: 150, h: 44, gap: 14 };
 
-/** The words for a placeable: the carpenter's sign and the noun in a sentence. */
+/** The words for a placeable: its name on the sign and the noun in a sentence. */
 function wordsOf(b: Thing): { name: string; noun: string } {
   if (b === "pond") return { name: "Fish pond", noun: "pond" };
   if (b === "cabin") return { name: "Cabin", noun: "cabin" };
@@ -64,198 +74,473 @@ function wordsOf(b: Thing): { name: string; noun: string } {
     : BUILDINGS[b];
 }
 
-/** The footprint a thing covers with its top left on a tile (the pond is 5 by 5, no door). */
-function footprint(b: Thing, x: number, y: number) {
-  return b === "pond"
-    ? { x, y, w: POND_FOOTPRINT.w, h: POND_FOOTPRINT.h }
-    : b === "cabin"
-      ? cabinRect({ x, y })
-      : footprintAt(b, x, y);
-}
-
 /**
- * The carpenter's placement screen (`docs/design/60_building_placement.md`).
- * A ghost footprint over the farm: green where the building may stand, red
- * where it may not, with the things in the way outlined. Touch drags the ghost
- * and presses Confirm; the mouse clicks to put the ghost down and clicks it
- * again, or presses Enter, to confirm.
+ * Placing a building on the real farm (`docs/design/160_building_placing_view.md`), from the carpenter's counter.
+ * It is the farm scene under its own key, drawing the farm and nothing else: none of what makes the farm run is
+ * started here. The play scene stays paused at the counter below, on its own map and tile, so the save, the clock,
+ * the music and what other players see come from there as at any counter.
  */
-export class PlacementScene extends Phaser.Scene {
-  private state!: GameState;
+export class PlacementScene extends FarmScene {
   private building: Thing = "coop";
   private mode: PlacementData["mode"] = "order";
   private cabinId = 0;
-  private mapId = "";
+  /** The spot's top left tile, what is said of it, and if the building may stand there. */
   private gx = 0;
   private gy = 0;
-  private gfx!: Phaser.GameObjects.Graphics;
-  private info!: Phaser.GameObjects.Text;
-  private confirmBox!: UiButton;
   private free = false;
-  private data0!: PlacementData;
-  /** The farm's scale and top left, and the side panel's left edge, in menu units. */
-  private layout = { scale: 1, x: 0, y: 0, panel: 730 };
+  private spot: Spot | undefined;
+  /** What the window shows of the farm, in world pixels, and how far it may go. */
+  private view: Rect = { x: 0, y: 0, w: 1, h: 1 };
+  private limits: Rect = { x: 0, y: 0, w: 1, h: 1 };
+  private washes!: Phaser.GameObjects.Graphics;
+  private marks!: Phaser.GameObjects.Graphics;
+  private parts: {
+    image: Phaser.GameObjects.Image;
+    over: Phaser.GameObjects.Image;
+    x: number;
+    y: number;
+    foot?: number;
+  }[] = [];
+  private ui: { destroy(): void }[] = [];
+  private line!: Phaser.GameObjects.Text;
+  private touchUi = false;
+  /** The mouse in the window, once it has moved there; the arrow keys take the spot from it. */
+  private mouse: { x: number; y: number; leads: boolean } | undefined;
+  /** A finger on the spot (with where it holds it, in tiles) or on the farm. */
+  private finger:
+    | {
+        id: number;
+        what: "drag" | "pan";
+        x: number;
+        y: number;
+        dx: number;
+        dy: number;
+      }
+    | undefined;
+  private wasd: Phaser.Input.Keyboard.Key[] = [];
+  private closing = false;
+  private lookAgain = 0;
 
   constructor() {
     super("placement");
   }
 
-  init(data: PlacementData): void {
+  override init(data: Partial<SceneData> & Partial<PlacementData>): void {
     this.state = this.registry.get(STATE_KEY) as GameState;
-    this.building = data.building;
-    this.mode = data.mode;
+    this.building = data.building ?? "coop";
+    this.mode = data.mode ?? "order";
     this.cabinId = data.cabinId ?? 0;
     this.mapId = farmTypeById(this.state.farmType).map;
-    this.data0 = data;
+    this.lifted =
+      this.mode === "move"
+        ? {
+            thing: this.building,
+            ...(this.building === "cabin" ? { cabin: this.cabinId } : {}),
+          }
+        : undefined;
+    this.pos = { x: NOWHERE, y: NOWHERE };
+    this.conditional = [];
+    this.animalHerd = undefined;
+    this.petActor = undefined;
+    this.petBowl = undefined;
+    this.spot = undefined;
+    this.parts = [];
+    this.ui = [];
+    this.mouse = undefined;
+    this.finger = undefined;
+    this.closing = false;
+    this.lookAgain = 0;
   }
 
-  /**
-   * The whole farm fits the window left of the panel, whatever its size: a tile is a whole number of
-   * screen pixels, and the map is centred in the room there is.
-   */
-  private fitFarm(width: number, height: number, tileSize: number) {
-    const { width: w, height: h } = this.scale.gameSize;
-    const ui = (this.registry.get(UI_SIZE_KEY) as number | undefined) ?? 100;
-    const zoom = menuZoom(ui, w, h);
-    const left = MENU_W / 2 - w / zoom / 2;
-    const top = MENU_H / 2 - h / zoom / 2;
-    const panelX = left + w / zoom - PANEL_W;
-    const room = { w: panelX - left, h: h / zoom };
-    const fit = Math.min(room.w / width, room.h / height);
-    const px = Math.max(1, Math.floor(fit * zoom * tileSize));
-    const scale = px / zoom / tileSize;
+  /** The play scene, paused at the counter. */
+  private get play(): FarmScene {
+    return this.scene.get("farm") as FarmScene;
+  }
+
+  override create(): void {
+    const { width, height } = this.scale.gameSize;
+    this.uiCamera = this.cameras.add(0, 0, width, height);
+    const json = mapFiles[this.mapId]!;
+    const holds = drawnHolds(this.state, this.mapId);
+    this.map = this.standingMap(json, holds);
+    let release = () => {};
+    const world = this.paintMap(json, holds, (scene, options, passes) => {
+      const beside = drawMapArtBeside(scene, options, passes);
+      release = beside.release;
+      return beside.art;
+    });
+    this.refreshHolds();
+    this.makeLight(world);
+    this.washes = this.add.graphics().setDepth(DEPTH.decal + 4);
+    this.marks = this.add.graphics().setDepth(DEPTH.glow + 1);
+    this.uiCamera.ignore([...world, this.washes, this.marks]);
+    this.render();
+    this.touchUi = this.play.controls.profile === "touch";
+    this.layout();
+    // The animals and the pet are where one coming home would find them, and stand still.
+    syncAnimals(this, 0);
+    if (!currentSession()) syncPet(this, 0);
+
+    this.makeGhost();
+    const size = thingRect(this.building, 0, 0);
+    const at = firstSpot(
+      this.mode === "move"
+        ? standingRect(this.state, this.mapId, this.building, this.cabinId)
+        : undefined,
+      this.map.entry("from_house"),
+      size,
+      this.map,
+    );
+    const ts = this.map.tileSize;
+    this.view.x = (at.x + size.w / 2) * ts - this.view.w / 2;
+    this.view.y = (at.y + size.h / 2) * ts - this.view.h / 2;
+    this.setSpot(at.x, at.y);
+    this.lookAt(this.view);
+
+    this.listen();
+    // Under this view the counter and the room round it would only cost drawing time.
+    const below = ["farm", "carpenter"];
+    for (const key of below) this.scene.setVisible(false, key);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      for (const key of below) this.scene.setVisible(true, key);
+      release();
+      // Put down by someone else (the host is gone): the counter must not stay behind, paused.
+      if (!this.closing) this.scene.stop("carpenter");
+    });
+  }
+
+  private listen(): void {
+    const { input } = this;
+    input.on(
+      "pointerdown",
+      (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
+        if (over.length === 0) this.press(p);
+      },
+    );
+    input.on(
+      "pointermove",
+      (p: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) =>
+        this.pointed(p, over.length > 0),
+    );
+    input.on("pointerup", (p: Phaser.Input.Pointer) => {
+      if (this.finger?.id === p.id) this.finger = undefined;
+    });
+    input.on("gameout", () => (this.mouse = undefined));
+    const kb = input.keyboard;
+    if (kb) {
+      const keys = Phaser.Input.Keyboard.KeyCodes;
+      this.wasd = [keys.A, keys.D, keys.W, keys.S].map((k) => kb.addKey(k));
+      kb.on("keydown-LEFT", () => this.nudge(-1, 0));
+      kb.on("keydown-RIGHT", () => this.nudge(1, 0));
+      kb.on("keydown-UP", () => this.nudge(0, -1));
+      kb.on("keydown-DOWN", () => this.nudge(0, 1));
+      kb.on("keydown-ENTER", () => this.confirm());
+      kb.on("keydown-ESC", () => {
+        takeEsc(this);
+        this.finish("");
+      });
+    }
+    // The play scene lays itself out first, so its zoom is the new one here.
+    const resized = () => {
+      this.layout();
+      this.showSpot();
+    };
+    this.scale.on(Phaser.Scale.Events.RESIZE, resized);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
+      this.scale.off(Phaser.Scale.Events.RESIZE, resized),
+    );
+  }
+
+  /** The cameras for the window: the farm at the zoom of play, and the sign and buttons over it. */
+  private layout(): void {
+    const { width, height } = this.scale.gameSize;
+    const zoom = this.play.cameras.main.zoom;
+    const percent =
+      (this.registry.get(UI_SIZE_KEY) as number | undefined) ?? 100;
+    const scale = menuZoom(percent, width, height);
+    this.cameras.main
+      .setSize(width, height)
+      .setZoom(zoom)
+      .setBackgroundColor(outsideColour(this, this.mapId));
+    const corner = cornerScroll(width, height, scale);
+    this.uiCamera
+      .setSize(width, height)
+      .setZoom(scale)
+      .setScroll(corner.x, corner.y);
+    // Room past the first and last rows, so that the sign and the buttons never lie over the farm's edge.
+    const ground = this.groundRect(0);
+    const farm = this.map.bounds;
+    const ts = this.map.tileSize;
+    const top = Math.min(ground.y, farm.y * ts - (SIGN_H * scale) / zoom);
+    const foot = Math.max(
+      ground.y + ground.h,
+      (farm.y + farm.h) * ts + ((BUTTON.h + 2 * BUTTON.gap) * scale) / zoom,
+    );
+    this.limits = { x: ground.x, y: top, w: ground.w, h: foot - top };
+    const middle = {
+      x: this.view.x + this.view.w / 2,
+      y: this.view.y + this.view.h / 2,
+    };
+    const w = width / zoom;
+    const h = height / zoom;
+    this.lookAt({ x: middle.x - w / 2, y: middle.y - h / 2, w, h });
+    this.drawUi(width / scale, height / scale);
+  }
+
+  /** The sign at the top, Cancel at the bottom right, and Confirm beside it on touch. */
+  private drawUi(w: number, h: number): void {
+    for (const o of this.ui) o.destroy();
+    const before = new Set(this.children.list);
+    const x = Math.round((w - SIGN_W) / 2);
+    const name = wordsOf(this.building).name;
+    const verb = this.mode === "order" ? "Place" : "Move";
+    const mid = x + SIGN_W / 2;
+    panel(this, x, 0, SIGN_W, SIGN_H, "panel", false);
+    this.add
+      .text(mid, 40, `${verb}: ${name}`, TEXT.title)
+      .setOrigin(0.5)
+      .setName("sign-title");
+    this.line = this.add
+      .text(mid, 74, "", {
+        ...TEXT.body,
+        align: "center",
+        wordWrap: { width: SIGN_W - 60 },
+      })
+      .setOrigin(0.5)
+      .setName("sign-line");
+    const y = h - BUTTON.h - BUTTON.gap;
+    const right = w - BUTTON.w - BUTTON.gap;
+    button(this, right, y, BUTTON.w, BUTTON.h, "Cancel", () => this.finish(""));
+    if (this.touchUi)
+      button(
+        this,
+        right - BUTTON.w - BUTTON.gap,
+        y,
+        BUTTON.w,
+        BUTTON.h,
+        "Confirm",
+        () => this.confirm(),
+      );
+    this.ui = this.children.list.filter((o) => !before.has(o));
+    this.cameras.main.ignore(this.ui as Phaser.GameObjects.GameObject[]);
+    this.sayLine();
+  }
+
+  /** The building's own pictures, see-through, each sorted as the farm sorts it. */
+  private makeGhost(): void {
+    this.parts = thingParts(this, this.building, this.cabinId).map((p) => {
+      const image = this.add.image(0, 0, p.key).setOrigin(0).setAlpha(0.6);
+      // The night darkens the picture with the farm: a fainter one over the dark keeps the building readable.
+      const over = this.add
+        .image(0, 0, p.key)
+        .setOrigin(0)
+        .setAlpha(0.4)
+        .setDepth(DEPTH.glow + 0.5)
+        .setVisible(false);
+      this.uiCamera.ignore([image, over]);
+      return { ...p, image, over };
+    });
+  }
+
+  /** Show `view`, kept on the farm. */
+  private lookAt(view: Rect): void {
+    this.view = clampView(view, this.limits);
+    const cam = this.cameras.main;
+    const { x, y, w, h } = this.view;
+    const px = (v: number) => Math.round(v * cam.zoom) / cam.zoom;
+    cam.setScroll(px(x) - (cam.width - w) / 2, px(y) - (cam.height - h) / 2);
+    // Now, not when it is drawn: the night is laid over what the camera shows (`drawGlow`).
+    (cam as unknown as { preRender(): void }).preRender();
+  }
+
+  private showSpot(): void {
+    const ts = this.map.tileSize;
+    const r = thingRect(this.building, this.gx, this.gy);
+    this.lookAt(
+      viewShowing(
+        this.view,
+        { x: r.x * ts, y: r.y * ts, w: r.w * ts, h: r.h * ts },
+        { x: 3 * ts, top: 5 * ts, bottom: 4 * ts },
+      ),
+    );
+  }
+
+  /** The tile at a point of the window. */
+  private tileAt(p: { x: number; y: number }): { x: number; y: number } {
+    const { zoom } = this.cameras.main;
+    const ts = this.map.tileSize;
     return {
-      scale,
-      x: left + (room.w - (width / tileSize) * (px / zoom)) / 2,
-      y: top + (room.h - (height / tileSize) * (px / zoom)) / 2,
-      panel: panelX,
+      x: Math.floor((this.view.x + p.x / zoom) / ts),
+      y: Math.floor((this.view.y + p.y / zoom) / ts),
     };
   }
 
-  create(): void {
-    const map = maps.get(this.mapId);
-    const json = mapFiles[this.mapId]!;
-    this.add
-      .rectangle(480, 270, 20000, 20000, COLOR.outline, 1)
-      .setInteractive();
-    if (!this.cache.tilemap.exists(this.mapId))
-      this.cache.tilemap.add(this.mapId, {
-        format: Phaser.Tilemaps.Formats.TILED_JSON,
-        data: json,
-      });
-    const tilemap = this.make.tilemap({ key: this.mapId });
-    const tileset = tilemap.addTilesetImage(TILESET_NAME, TILES_KEY)!;
-    const ts = map.tileSize;
-    this.layout = this.fitFarm(map.width * ts, map.height * ts, ts);
-    const { scale, x: ox, y: oy, panel: panelX } = this.layout;
-    for (const layer of layersAtTier(json, 0)) {
-      if (layer.type !== "tilelayer" || layer.visible === false) continue;
-      tilemap.createLayer(layer.name, tileset, ox, oy)?.setScale(scale);
-    }
-    this.gfx = this.add.graphics().setPosition(ox, oy).setScale(scale);
-
-    const info = wordsOf(this.building);
-    // The side panel: oak and vellum over the right of the screen, content inside its border.
-    panel(this, panelX, 0, PANEL_W, MENU_H).setInteractive();
-    const x = panelX + 40;
-    const wrap = { wordWrap: { width: PANEL_W - 80 } };
-    this.add.text(x, 50, this.mode === "order" ? "Place" : "Move", TEXT.title);
-    this.add.text(x, 86, info.name, { ...TEXT.body, color: INK.gold, ...wrap });
-    this.add.text(
-      x,
-      118,
-      "Drag, or click, to put it down.\nArrows nudge it.\nGreen means it fits.",
-      { ...TEXT.small, ...wrap },
-    );
-    this.info = this.add.text(x, 290, "", {
-      ...TEXT.body,
-      color: INK.gold,
-      ...wrap,
-    });
-    this.confirmBox = button(this, x, 392, 150, 40, "Confirm", () =>
-      this.confirm(),
-    );
-    button(this, x, 444, 150, 40, "Cancel", () => this.finish(""));
-
-    // Start where the building stands, or in the middle of the farm.
-    const cabin = this.state.cabins?.cabins.find((c) => c.id === this.cabinId);
-    const at =
-      this.building === "pond"
-        ? undefined
-        : this.building === "cabin"
-          ? cabin && cabinRect(cabin)
-          : placedFootprint(this.state, this.building, this.mapId);
-    const fp = footprint(this.building, 0, 0);
-    const start = this.data0.at
-      ? this.data0.at
-      : this.mode === "move" && at
-        ? at
-        : {
-            x: Math.floor((map.width - fp.w) / 2),
-            y: Math.floor((map.height - fp.h) / 2),
-          };
-    this.gx = start.x;
-    this.gy = start.y;
-
-    this.input.on("pointerdown", (p: Phaser.Input.Pointer) =>
-      this.point(p, true),
-    );
-    this.input.on("pointermove", (p: Phaser.Input.Pointer) => {
-      if (p.isDown) this.point(p, false);
-    });
-    const kb = this.input.keyboard;
-    kb?.on("keydown-LEFT", () => this.nudge(-1, 0));
-    kb?.on("keydown-RIGHT", () => this.nudge(1, 0));
-    kb?.on("keydown-UP", () => this.nudge(0, -1));
-    kb?.on("keydown-DOWN", () => this.nudge(0, 1));
-    kb?.on("keydown-ENTER", () => this.confirm());
-    kb?.on("keydown-ESC", () => this.finish(""));
-    this.redraw();
-    const again = () =>
-      this.scene.restart({
-        ...this.data0,
-        at: { x: this.gx, y: this.gy },
-      });
-    this.scale.on(Phaser.Scale.Events.RESIZE, again);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () =>
-      this.scale.off(Phaser.Scale.Events.RESIZE, again),
-    );
+  /** The spot the mouse means. */
+  private spotOf(p: { x: number; y: number }): { x: number; y: number } {
+    const size = thingRect(this.building, 0, 0);
+    return clampSpot(spotUnder(this.tileAt(p), size), size, this.map);
   }
 
-  /** Put the ghost's centre under a pointer on the map. A mouse click on a free ghost confirms. */
-  private point(p: Phaser.Input.Pointer, down: boolean): void {
-    if (p.worldX >= this.layout.panel) return;
-    const ts = maps.get(this.mapId).tileSize * this.layout.scale;
-    const tx = Math.floor((p.worldX - this.layout.x) / ts);
-    const ty = Math.floor((p.worldY - this.layout.y) / ts);
-    const fp = footprint(this.building, 0, 0);
-    if (
-      down &&
-      !p.wasTouch &&
-      this.free &&
-      tx >= this.gx &&
-      tx < this.gx + fp.w &&
-      ty >= this.gy &&
-      ty < this.gy + fp.h
-    )
-      return this.confirm();
-    this.moveTo(tx - Math.floor(fp.w / 2), ty - Math.floor(fp.h / 2));
+  private press(p: Phaser.Input.Pointer): void {
+    if (this.closing) return;
+    if (p.wasTouch) {
+      if (this.finger) return;
+      if (!this.touchUi) {
+        this.touchUi = true;
+        this.layout();
+      }
+      const t = this.tileAt(p);
+      const r = thingRect(this.building, this.gx, this.gy);
+      // A tile round the spot counts as the spot: a finger is wide.
+      const onSpot =
+        t.x >= r.x - 1 &&
+        t.x <= r.x + r.w &&
+        t.y >= r.y - 1 &&
+        t.y <= r.y + r.h;
+      const what = pressMeans({ touch: true, onSpot, free: this.free });
+      this.finger = {
+        id: p.id,
+        what: what === "drag" ? "drag" : "pan",
+        x: p.x,
+        y: p.y,
+        dx: t.x - this.gx,
+        dy: t.y - this.gy,
+      };
+      return;
+    }
+    if (!p.leftButtonDown()) return;
+    const at = this.spotOf(p);
+    const onSpot = at.x === this.gx && at.y === this.gy;
+    const what = pressMeans({ touch: false, onSpot, free: this.free });
+    if (what === "build") this.confirm();
+    else if (what === "refuse") this.refuse();
+    else this.setSpot(at.x, at.y);
+  }
+
+  private pointed(p: Phaser.Input.Pointer, onButton: boolean): void {
+    if (p.wasTouch) {
+      const f = this.finger;
+      if (!f || f.id !== p.id) return;
+      if (f.what === "pan") {
+        const { zoom } = this.cameras.main;
+        this.lookAt({
+          ...this.view,
+          x: this.view.x - (p.x - f.x) / zoom,
+          y: this.view.y - (p.y - f.y) / zoom,
+        });
+      }
+      f.x = p.x;
+      f.y = p.y;
+      if (f.what === "drag") this.follow();
+      return;
+    }
+    // Over a button the pointer is on its way to press it: neither the spot nor the view goes along.
+    if (onButton) {
+      this.mouse = undefined;
+      return;
+    }
+    this.mouse ??= { x: 0, y: 0, leads: true };
+    this.mouse.x = p.x;
+    this.mouse.y = p.y;
+    this.mouse.leads = true;
+    this.follow();
+  }
+
+  /** The spot goes to the finger that holds it, or to the mouse. */
+  private follow(): void {
+    const f = this.finger;
+    if (f?.what === "drag") {
+      const t = this.tileAt(f);
+      this.setSpot(t.x - f.dx, t.y - f.dy);
+    } else if (this.mouse?.leads) {
+      const at = this.spotOf(this.mouse);
+      this.setSpot(at.x, at.y);
+    }
   }
 
   private nudge(dx: number, dy: number): void {
+    if (this.mouse) this.mouse.leads = false;
     this.moveTo(this.gx + dx, this.gy + dy);
   }
 
-  private moveTo(x: number, y: number): void {
-    const map = maps.get(this.mapId);
-    const fp = footprint(this.building, 0, 0);
-    this.gx = Math.min(Math.max(x, 0), map.width - fp.w);
-    this.gy = Math.min(Math.max(y, 0), map.height - fp.h - 1);
-    this.redraw();
+  /** Put the spot on a tile and bring it into view. */
+  moveTo(x: number, y: number): void {
+    this.setSpot(x, y);
+    this.showSpot();
+  }
+
+  /** Put the spot on a tile. What blocks it is looked for only when the tile is another. */
+  private setSpot(x: number, y: number, again = false): void {
+    const at = clampSpot({ x, y }, thingRect(this.building, 0, 0), this.map);
+    if (!again && this.spot && at.x === this.gx && at.y === this.gy) return;
+    this.gx = at.x;
+    this.gy = at.y;
+    this.spot = judgeSpot(
+      this.state,
+      maps.get(this.mapId),
+      this.mapId,
+      this.building,
+      at.x,
+      at.y,
+      this.cabinId,
+    );
+    this.free = this.spot.free;
+    this.drawSpot();
+    this.sayLine();
+  }
+
+  private sayLine(refused = false): void {
+    if (!this.spot) return;
+    this.line
+      .setText(
+        refused ? `You can't build here. ${this.spot.line}` : this.spot.line,
+      )
+      .setColor(this.free ? INK.ink : INK.danger);
+  }
+
+  private drawSpot(): void {
+    const ts = this.map.tileSize;
+    this.washes.clear();
+    this.marks.clear();
+    for (const s of this.spot?.squares ?? []) {
+      const x = s.x * ts;
+      const y = s.y * ts;
+      const colour = s.free ? GREEN : RED;
+      this.washes.fillStyle(colour, 0.6).fillRect(x, y, ts, ts);
+      // Over the building, the trees and the night: a rim, and a cross where something is in the way.
+      this.marks
+        .fillStyle(colour, 0.16)
+        .fillRect(x, y, ts, ts)
+        .lineStyle(1, colour, 0.95)
+        .strokeRect(x + 0.5, y + 0.5, ts - 1, ts - 1);
+      if (!s.free)
+        this.marks
+          .lineStyle(2, RED, 1)
+          .lineBetween(x + 4, y + 4, x + ts - 4, y + ts - 4)
+          .lineBetween(x + ts - 4, y + 4, x + 4, y + ts - 4);
+    }
+    for (const p of this.parts) {
+      p.over.setPosition(this.gx * ts + p.x, this.gy * ts + p.y);
+      p.image
+        .setPosition(this.gx * ts + p.x, this.gy * ts + p.y)
+        .setDepth(
+          p.foot === undefined
+            ? DEPTH.decal + 4.5
+            : sortDepth(this.gy * ts + p.foot),
+        );
+    }
+  }
+
+  private refuse(): void {
+    audio.sfx("ui.error");
+    this.sayLine(true);
   }
 
   private confirm(): void {
-    if (!this.free) return;
+    if (this.closing) return;
+    // The farm may have changed since the spot was judged, with others on it.
+    this.setSpot(this.gx, this.gy, true);
+    if (!this.free) return this.refuse();
     const b = this.building;
     const noun = wordsOf(b).noun;
     const at = { x: this.gx, y: this.gy };
@@ -287,128 +572,77 @@ export class PlacementScene extends Phaser.Scene {
     );
   }
 
-  private finish(message: string): void {
+  /** Back to the counter, which says `message`; undefined leaves the counter's line as it is. */
+  private finish(message: string | undefined): void {
+    if (this.closing) return;
+    this.closing = true;
     const carpenter = this.scene.get("carpenter");
     this.scene.stop();
     this.scene.resume("carpenter");
-    carpenter.events.emit("placed", message);
+    if (message !== undefined) carpenter.events.emit("placed", message);
   }
 
-  private redraw(): void {
-    const g = this.state;
-    const map = maps.get(this.mapId);
-    const ts = map.tileSize;
-    const gfx = this.gfx;
-    const tile = (x: number, y: number, colour: number, a = 1) =>
-      gfx.fillStyle(colour, a).fillRect(x * ts, y * ts, ts, ts);
-    gfx.clear();
-    // Things on the farm, as coloured tiles: enough to see what is in the way.
-    for (const r of g.rocks.each()) tile(r.x, r.y, 0x8c8c8c, 0.9);
-    for (const t of g.trees.each())
-      tile(t.x, t.y, t.stump ? 0x6b4a2b : 0x2f7a3a);
-    for (const t of g.fruitTrees.each()) tile(t.x, t.y, 0x3f9a4a);
-    for (const w of g.weeds.each()) tile(w.x, w.y, 0x6aa84f, 0.8);
-    for (const t of g.twigs.each()) tile(t.x, t.y, 0x8a6a45, 0.8);
-    for (const p of g.farm.each()) tile(p.x, p.y, 0x7a5230, 0.7);
-    for (const s of g.sprinklers.each()) tile(s.x, s.y, 0x5fa8d3);
-    for (const m of g.machines.each()) tile(m.x, m.y, 0xd9a441);
-    for (const c of g.chests.each(this.mapId)) tile(c.x, c.y, 0xb8793a);
-    for (const f of g.forage.each()) tile(f.x, f.y, 0xe8d36a, 0.9);
-    for (const p of g.ground.each()) tile(p.x, p.y, 0xe8d36a, 0.9);
-    for (const e of map.exits) {
-      if (e.id === "coop" || e.id === "barn" || e.id === "greenhouse") continue;
-      gfx
-        .fillStyle(0xffffff, 0.25)
-        .fillRect(e.x * ts, e.y * ts, e.w * ts, e.h * ts);
+  /** The view moves by WASD, by the mouse at the window's edge, or by a dragged spot near it. */
+  private moveView(dt: number): void {
+    const [left, right, up, down] = this.wasd;
+    const on = (k?: Phaser.Input.Keyboard.Key) => (k?.isDown ? 1 : 0);
+    let dx = on(right) - on(left);
+    let dy = on(down) - on(up);
+    const held = this.finger?.what === "drag" ? this.finger : undefined;
+    const at = held ?? this.mouse;
+    if (at) {
+      const { width, height } = this.scale.gameSize;
+      const push = edgePush(at.x, at.y, width, height, held ? TOUCH_RIM : RIM);
+      dx ||= push.x;
+      dy ||= push.y;
     }
-    // The other buildings stand where they are.
-    for (const p of pondsOf(g)) {
-      const r = footprint("pond", p.x, p.y);
-      gfx
-        .fillStyle(ROOF.pond, 0.9)
-        .fillRect(r.x * ts, r.y * ts, r.w * ts, r.h * ts);
-    }
-    for (const c of g.cabins?.cabins ?? []) {
-      if (c.id === this.cabinId && this.building === "cabin") continue;
-      const r = cabinRect(c);
-      gfx
-        .fillStyle(ROOF.cabin, 0.9)
-        .fillRect(r.x * ts, r.y * ts, r.w * ts, r.h * ts);
-    }
-    for (const b of ["coop", "barn", "stable", "silo", "greenhouse"] as const) {
-      if (b === this.building) continue;
-      const r = placedFootprint(g, b, this.mapId);
-      if (r) this.drawBuilding(b, r.x, r.y, 0.9);
-    }
-    // The ghost.
-    const blockers =
-      this.building === "pond"
-        ? pondBlockers(g, map, this.mapId, this.gx, this.gy)
-        : this.building === "cabin"
-          ? cabinBlockers(g, map, this.mapId, this.cabinId, this.gx, this.gy)
-          : placementBlockers(
-              g,
-              map,
-              this.mapId,
-              this.building,
-              this.gx,
-              this.gy,
-            );
-    const pondWhy = this.building === "pond" ? pondOrderProblem(g) : undefined;
-    // A pond also needs its price in hand, so a spot is not free without it.
-    this.free = blockers.length === 0 && pondWhy === undefined;
-    const fp = footprint(this.building, this.gx, this.gy);
-    const door =
-      this.building === "pond"
-        ? { x: -1, y: -2 }
-        : this.building === "cabin"
-          ? cabinDoorTile({ x: this.gx, y: this.gy })
-          : doorAt(this.building, this.gx, this.gy);
-    const bad = new Set(blockers.map((b) => `${b.x},${b.y}`));
-    const cells = [
-      ...Array.from({ length: fp.w * fp.h }, (_, i) => ({
-        x: fp.x + (i % fp.w),
-        y: fp.y + Math.floor(i / fp.w),
-      })),
-      ...(this.building === "pond" ||
-      (this.building !== "cabin" && !keepsFront(this.building))
-        ? []
-        : [{ x: door.x, y: door.y + 1 }]),
-    ];
-    for (const c of cells) {
-      const isBad = bad.has(`${c.x},${c.y}`);
-      tile(c.x, c.y, isBad ? 0xd9362b : 0x3fbf5a, 0.55);
-      if (isBad)
-        gfx
-          .lineStyle(2, 0xff2a1a, 1)
-          .strokeRect(c.x * ts + 1, c.y * ts + 1, ts - 2, ts - 2);
-    }
-    if (
-      this.building !== "pond" &&
-      (this.building === "cabin" ||
-        this.building === "greenhouse" ||
-        FOOTPRINTS[this.building].door)
-    )
-      gfx
-        .fillStyle(0x4a3220, 0.9)
-        .fillRect(door.x * ts + 3, door.y * ts + 2, ts - 6, ts - 2);
-    const first = blockers[0];
-    this.info.setText(
-      this.free
-        ? "This spot is free."
-        : first === undefined
-          ? (pondWhy ?? "")
-          : `Blocked: ${first.why}.${blockers.length > 1 ? ` And ${blockers.length - 1} more tile${blockers.length > 2 ? "s" : ""}.` : ""}`,
+    if (dx === 0 && dy === 0) return;
+    const step = VIEW_SPEED * this.map.tileSize * dt;
+    this.lookAt({
+      ...this.view,
+      x: this.view.x + dx * step,
+      y: this.view.y + dy * step,
+    });
+    this.follow();
+  }
+
+  /**
+   * True when the player is no longer at the counter: it closed, the night's report came, or the play scene went
+   * on (a guest woken at home, the host gone).
+   */
+  private counterGone(): boolean {
+    const { scene } = this;
+    return (
+      !scene.isPaused("carpenter") ||
+      !scene.isPaused("farm") ||
+      scene.isActive("report") ||
+      this.registry.get(STATE_KEY) !== this.state
     );
-    this.confirmBox.setDisabled(!this.free);
   }
 
-  private drawBuilding(b: Placeable, x: number, y: number, a: number): void {
-    const ts = maps.get(this.mapId).tileSize;
-    const f = footprintAt(b, x, y);
-    this.gfx.fillStyle(ROOF[b], a).fillRect(f.x * ts, f.y * ts, f.w * ts, ts);
-    this.gfx
-      .fillStyle(0xc9a26b, a)
-      .fillRect(f.x * ts, (f.y + 1) * ts, f.w * ts, (f.h - 1) * ts);
+  override update(time: number, delta: number): void {
+    if (this.closing) return;
+    if (this.counterGone()) {
+      if (this.scene.isPaused("carpenter")) return this.finish(undefined);
+      this.closing = true;
+      this.scene.stop();
+      return;
+    }
+    this.swimMs += delta;
+    this.moveView(Math.min(delta, 50) / 1000);
+    updateLoops(this, time);
+    updatePonds(this);
+    this.touchUpdate(STILL);
+    this.drawGlow();
+    for (const p of this.parts) p.over.setVisible(this.night.visible);
+    if (!currentSession()) return;
+    this.lookAgain += delta;
+    if (this.lookAgain < LOOK_AGAIN_MS) return;
+    this.lookAgain = 0;
+    this.render();
+    this.setSpot(this.gx, this.gy, true);
   }
+
+  /** No play buttons here. */
+  override drawHud(): void {}
 }
