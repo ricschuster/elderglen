@@ -1947,7 +1947,8 @@ function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
       BARN_FOOTPRINT,
     );
   }
-  if (a.silo) add(siloLookKey(season), siloSite(farm.mapId), SILO_FOOTPRINT);
+  if (a.silo)
+    add(siloLookKey(season), siloSite(farm.state, farm.mapId), SILO_FOOTPRINT);
   // The building sites (ruling 10): the carpenter's frame while the building is under way.
   if (!a.coopBuilt && a.build?.building === "coop")
     add(
@@ -1968,7 +1969,11 @@ function farmBuildingPictures(farm: FarmScene): BuildingPicture[] {
       STABLE_FOOTPRINT,
     );
   if (!a.silo && a.siloDays > 0)
-    add(siteLookKey("silo", season), siloSite(farm.mapId), SILO_FOOTPRINT);
+    add(
+      siteLookKey("silo", season),
+      siloSite(farm.state, farm.mapId),
+      SILO_FOOTPRINT,
+    );
   if (a.stableBuilt)
     add(
       stableLookKey(season),
@@ -2161,7 +2166,7 @@ export function drawStable(farm: FarmScene): void {
 
 /** The silo: a round grey tower, scaffolding while it is built. */
 export function drawSilo(farm: FarmScene): void {
-  const site = siloSite(farm.mapId);
+  const site = siloSite(farm.state, farm.mapId);
   const a = farm.state.animals;
   if (!site || (!a.silo && a.siloDays <= 0)) return;
   if (pictured(farm, site)) return;

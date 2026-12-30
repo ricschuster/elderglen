@@ -3,12 +3,7 @@ import Phaser from "phaser";
 import { menuZoom, MENU_H, MENU_W } from "../core/view";
 import { UI_SIZE_KEY } from "./panel";
 import { mapFiles, maps } from "../content/maps";
-import {
-  BUILDINGS,
-  FOOTPRINTS,
-  SILO_FOOTPRINT,
-  SILO_SITES,
-} from "../core/animals";
+import { BUILDINGS, FOOTPRINTS, SILO_BUILD_DAYS } from "../core/animals";
 import { farmTypeById } from "../core/farmtypes";
 import { cabinBlockers } from "../core/cabinmove";
 import { cabinDoorTile, cabinRect } from "../core/cabins";
@@ -16,6 +11,7 @@ import { layersAtTier } from "../core/map";
 import {
   doorAt,
   footprintAt,
+  keepsFront,
   placedFootprint,
   placementBlockers,
   type Placeable,
@@ -54,6 +50,7 @@ const ROOF: Record<Thing, number> = {
   coop: 0xb5563c,
   barn: 0x8f3b2e,
   stable: 0x7a5a3a,
+  silo: 0x6e747a,
   greenhouse: 0x4f8f6a,
 };
 
@@ -61,6 +58,7 @@ const ROOF: Record<Thing, number> = {
 function wordsOf(b: Thing): { name: string; noun: string } {
   if (b === "pond") return { name: "Fish pond", noun: "pond" };
   if (b === "cabin") return { name: "Cabin", noun: "cabin" };
+  if (b === "silo") return { name: "Silo", noun: "silo" };
   return b === "greenhouse"
     ? { name: "Greenhouse", noun: "greenhouse" }
     : BUILDINGS[b];
@@ -281,7 +279,7 @@ export class PlacementScene extends Phaser.Scene {
     if (this.mode === "order" && b !== "greenhouse")
       return send(
         { kind: "carp-build", building: b, ...at },
-        `Ordered. The carpenter starts tomorrow and takes ${BUILDINGS[b].days} days.`,
+        `Ordered. The carpenter starts tomorrow and takes ${b === "silo" ? SILO_BUILD_DAYS : BUILDINGS[b].days} days.`,
       );
     send(
       { kind: "carp-move", building: b, ...at },
@@ -337,21 +335,11 @@ export class PlacementScene extends Phaser.Scene {
         .fillStyle(ROOF.cabin, 0.9)
         .fillRect(r.x * ts, r.y * ts, r.w * ts, r.h * ts);
     }
-    for (const b of ["coop", "barn", "stable", "greenhouse"] as const) {
+    for (const b of ["coop", "barn", "stable", "silo", "greenhouse"] as const) {
       if (b === this.building) continue;
       const r = placedFootprint(g, b, this.mapId);
       if (r) this.drawBuilding(b, r.x, r.y, 0.9);
     }
-    const silo = SILO_SITES[this.mapId];
-    if (silo && g.animals.silo)
-      gfx
-        .fillStyle(0x9aa0a6, 0.9)
-        .fillRect(
-          silo.x * ts,
-          silo.y * ts,
-          SILO_FOOTPRINT.w * ts,
-          SILO_FOOTPRINT.h * ts,
-        );
     // The ghost.
     const blockers =
       this.building === "pond"
@@ -382,7 +370,10 @@ export class PlacementScene extends Phaser.Scene {
         x: fp.x + (i % fp.w),
         y: fp.y + Math.floor(i / fp.w),
       })),
-      ...(this.building === "pond" ? [] : [{ x: door.x, y: door.y + 1 }]),
+      ...(this.building === "pond" ||
+      (this.building !== "cabin" && !keepsFront(this.building))
+        ? []
+        : [{ x: door.x, y: door.y + 1 }]),
     ];
     for (const c of cells) {
       const isBad = bad.has(`${c.x},${c.y}`);

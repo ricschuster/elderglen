@@ -4,14 +4,15 @@ import {
   COOP_SITES,
   FOOTPRINTS,
   IRON_BAR,
-  SILO_FOOTPRINT,
-  SILO_SITES,
+  SILO_COST,
   isBuilt,
   orderBuilding,
   siteOf,
   tierOf,
   animalsIn,
   buildingProblem,
+  orderSilo,
+  siloProblem,
   type Building,
 } from "./animals";
 import { cabinDoorTile, cabinMailboxTile, cabinRect } from "./cabins";
@@ -35,18 +36,19 @@ import { tileKey } from "./tilekey";
  * Placing, moving and removing farm buildings
  * (`docs/design/60_building_placement.md`). Rules only, free of Phaser and the
  * DOM. The carpenter's placement screen asks these and shows the answers. The
- * coop and the barn can be placed today; the stable, silo and well follow.
+ * coop, barn, stable and silo can be placed today; the well follows.
  */
 
 /**
- * Everything the carpenter can stand somewhere: the three animal buildings and
- * the greenhouse. The greenhouse is not built or removed, only moved, and it is
- * the one that is not in the animals state.
+ * Everything the carpenter can stand somewhere: the three animal buildings, the
+ * silo and the greenhouse. The greenhouse is not built or removed, only moved,
+ * and it is the one that is not in the animals state.
  */
-export type Placeable = Building | "greenhouse";
+export type Placeable = Building | "silo" | "greenhouse";
 
 const PLACEABLES: readonly Placeable[] = [
   ...(Object.keys(BUILDINGS) as Building[]),
+  "silo",
   "greenhouse",
 ];
 
@@ -61,6 +63,9 @@ function footprintOf(b: Placeable): {
     ? { ...GREENHOUSE_FOOTPRINT, door: true }
     : FOOTPRINTS[b];
 }
+
+/** True if the tile in front of the door must stay free: every placeable but the silo. */
+export const keepsFront = (b: Placeable): boolean => b !== "silo";
 
 /** One tile that stops a building standing where the player pointed, and why. */
 export interface Blocker {
@@ -82,11 +87,12 @@ const inRect = (r: Rect, x: number, y: number) =>
 /** Refund share of the gold and materials a building cost (note 60, placeholder for note 07). */
 export const REFUND_SHARE = 0.5;
 
-/** The names of the two buildings, for the words on the screen. */
+/** The names of the buildings, for the words on the screen. */
 const NAME: Record<Placeable, string> = {
   coop: "coop",
   barn: "barn",
   stable: "stable",
+  silo: "silo",
   greenhouse: "greenhouse",
 };
 
@@ -102,8 +108,13 @@ export function doorAt(b: Placeable, x: number, y: number) {
   return { x: x + f.doorX, y: y + f.h - 1 };
 }
 
+/** True once a building stands. */
+const stands = (g: GameState, b: Building | "silo"): boolean =>
+  b === "silo" ? g.animals.silo : isBuilt(g.animals, b);
+
 /** True once a building stands or is being built: it holds its spot. */
-function holdsSpot(g: GameState, b: Building): boolean {
+function holdsSpot(g: GameState, b: Building | "silo"): boolean {
+  if (b === "silo") return g.animals.silo || g.animals.siloDays > 0;
   return isBuilt(g.animals, b) || g.animals.build?.building === b;
 }
 
@@ -179,23 +190,13 @@ export function clutterAt(
   return undefined;
 }
 
-/** The silo's fixed spot on a map, built or not, or undefined when the map has none. */
-export function siloSiteRect(mapId: string): Rect | undefined {
-  const silo = SILO_SITES[mapId];
-  return silo
-    ? { x: silo.x, y: silo.y, w: SILO_FOOTPRINT.w, h: SILO_FOOTPRINT.h }
-    : undefined;
-}
-
-/** The footprints that stand fixed on a map: placed buildings plus the silo's spot. */
+/** The footprints of the placed buildings on a map. */
 export function buildingRects(g: GameState, mapId: string): Rect[] {
   const out: Rect[] = [];
   for (const b of PLACEABLES) {
     const r = placedFootprint(g, b, mapId);
     if (r) out.push(r);
   }
-  const silo = siloSiteRect(mapId);
-  if (silo) out.push(silo);
   return out;
 }
 
@@ -208,7 +209,7 @@ export function buildingFrontAt(
   except?: Placeable,
 ): string | undefined {
   for (const b of PLACEABLES) {
-    if (b === except) continue;
+    if (b === except || !keepsFront(b)) continue;
     const r = placedFootprint(g, b, mapId);
     if (!r) continue;
     const d = doorAt(b, r.x, r.y);
@@ -258,7 +259,6 @@ export function placementBlockers(
     r: placedFootprint(g, o, mapId),
   }));
   const ponds = pondRects(g, mapId);
-  const siloRect = siloSiteRect(mapId);
   /** What stands on a tile, or undefined if a building may cover it. */
   const reason = (tx: number, ty: number): string | undefined => {
     if (map.isBlocked(tx, ty)) return "water, a cliff or a wall";
@@ -270,7 +270,6 @@ export function placementBlockers(
     const kept =
       buildingFrontAt(g, mapId, tx, ty, b) ?? cabinAt(g, mapId, tx, ty);
     if (kept) return kept;
-    if (siloRect && inRect(siloRect, tx, ty)) return "the silo's spot";
     if (ponds.some((r) => inRect(r, tx, ty))) return "a fish pond";
     if (g.chests.at(mapId, tx, ty)) return "a chest";
     return clutterAt(g, tx, ty);
@@ -281,7 +280,7 @@ export function placementBlockers(
   };
   for (let ty = foot.y; ty < foot.y + foot.h; ty++)
     for (let tx = foot.x; tx < foot.x + foot.w; tx++) check(tx, ty);
-  check(front.x, front.y);
+  if (keepsFront(b)) check(front.x, front.y);
   if (out.length === 0) {
     const walled = wallsOffAnExit(g, map, mapId, b, foot);
     if (walled) out.push({ x: foot.x, y: foot.y, why: walled });
@@ -303,12 +302,10 @@ function walkable(
       ? [{ r, d: footprintOf(o).door ? doorAt(o, r.x, r.y) : undefined }]
       : [];
   });
-  const siloRect = g.animals.silo ? siloSiteRect(mapId) : undefined;
   const ponds = pondRects(g, mapId);
   return (x: number, y: number): boolean => {
     if (map.isBlocked(x, y)) return false;
     if (ponds.some((r) => inRect(r, x, y))) return false;
-    if (siloRect && inRect(siloRect, x, y)) return false;
     for (const { r, d } of placed)
       if (inRect(r, x, y) && !(d && x === d.x && y === d.y)) return false;
     return !(extra && inRect(extra, x, y));
@@ -409,18 +406,25 @@ export function clearSoilUnder(g: GameState, r: Rect): void {
     for (let x = r.x; x < r.x + r.w; x++) g.farm.clearEmpty(x, y);
 }
 
+/** Why a building or the silo cannot be ordered now (no spot yet), or undefined. */
+export const orderProblem = (
+  g: GameState,
+  b: Building | "silo",
+): string | undefined =>
+  b === "silo" ? siloProblem(g) : buildingProblem(g, b);
+
 /** Order a base building, standing on a chosen spot. False, with nothing paid, if it cannot be done. */
 export function orderBuildingAt(
   g: GameState,
   map: FarmMap,
   mapId: string,
-  b: Building,
+  b: Building | "silo",
   x: number,
   y: number,
 ): boolean {
-  if (buildingProblem(g, b) !== undefined) return false;
+  if (orderProblem(g, b) !== undefined) return false;
   if (placementProblem(g, map, mapId, b, x, y) !== undefined) return false;
-  if (!orderBuilding(g, b)) return false;
+  if (!(b === "silo" ? orderSilo(g) : orderBuilding(g, b))) return false;
   g.animals.sites[b] = { x, y };
   clearSoilUnder(g, footprintAt(b, x, y));
   return true;
@@ -432,8 +436,8 @@ export function moveProblem(g: GameState, b: Placeable): string | undefined {
     return greenhouseRepaired(g)
       ? undefined
       : "The greenhouse is still a ruin. Finish the Larder bundles at the village hall first.";
-  if (!isBuilt(g.animals, b))
-    return g.animals.build?.building === b
+  if (!stands(g, b))
+    return holdsSpot(g, b)
       ? `The carpenter is still building your ${NAME[b]}.`
       : `You have no ${NAME[b]} to move.`;
   return undefined;
@@ -463,14 +467,29 @@ export function moveBuilding(
 /** What the carpenter pays back for a building: half of what it and its upgrades cost, rounded down. */
 export function refundOf(
   g: GameState,
-  b: Building,
+  b: Building | "silo",
 ): {
   coin: number;
   wood: number;
   stone: number;
   hardwood: number;
   iron: number;
+  /** The silo's own materials. */
+  clay?: number;
+  copper?: number;
 } {
+  if (b === "silo") {
+    const half = (n: number) => Math.floor(n * REFUND_SHARE);
+    return {
+      coin: half(SILO_COST.coin),
+      wood: 0,
+      stone: half(SILO_COST.stone),
+      hardwood: 0,
+      iron: 0,
+      clay: half(SILO_COST.clay),
+      copper: half(SILO_COST["copper-bar"]),
+    };
+  }
   const info = BUILDINGS[b];
   const total = { iron: 0, hardwood: 0, ...info.cost };
   for (let t = 2; t <= tierOf(g.animals, b); t++) {
@@ -490,7 +509,11 @@ export function refundOf(
 }
 
 /** Why a building cannot be removed now, or undefined if it can. */
-export function removeProblem(g: GameState, b: Building): string | undefined {
+export function removeProblem(
+  g: GameState,
+  b: Building | "silo",
+): string | undefined {
+  if (b === "silo") return siloRemoveProblem(g);
   const info = BUILDINGS[b];
   if (!isBuilt(g.animals, b)) return `You have no ${info.noun} to remove.`;
   if (g.animals.build?.building === b)
@@ -513,8 +536,29 @@ export function removeProblem(g: GameState, b: Building): string | undefined {
   return undefined;
 }
 
+/**
+ * Hay leaves a silo only when animals are fed (`feedAll`): there is no taking
+ * it out by hand. So a silo with hay stays, and nothing is lost (note 23).
+ */
+function siloRemoveProblem(g: GameState): string | undefined {
+  if (!g.animals.silo)
+    return g.animals.siloDays > 0
+      ? "The carpenter is still building your silo."
+      : "You have no silo to remove.";
+  if (g.animals.hay > 0)
+    return `Your silo holds ${g.animals.hay} hay. Only feeding animals empties it.`;
+  const r = refundOf(g, "silo");
+  if (
+    g.inventory.room("stone") < r.stone ||
+    g.inventory.room("clay") < r.clay! ||
+    g.inventory.room("copper-bar") < r.copper!
+  )
+    return "Make room in your pack for the stone, clay and copper bars.";
+  return undefined;
+}
+
 /** Take a building down and pay the refund. False, with nothing changed, if it cannot be removed. */
-export function removeBuilding(g: GameState, b: Building): boolean {
+export function removeBuilding(g: GameState, b: Building | "silo"): boolean {
   if (removeProblem(g, b) !== undefined) return false;
   const r = refundOf(g, b);
   g.money += r.coin;
@@ -522,7 +566,11 @@ export function removeBuilding(g: GameState, b: Building): boolean {
   g.inventory.add(HARDWOOD, r.hardwood);
   g.inventory.add("stone", r.stone);
   g.inventory.add(IRON_BAR, r.iron);
-  if (b === "coop") {
+  if (r.clay) g.inventory.add("clay", r.clay);
+  if (r.copper) g.inventory.add("copper-bar", r.copper);
+  if (b === "silo") {
+    g.animals.silo = false;
+  } else if (b === "coop") {
     g.animals.coopBuilt = false;
     g.animals.tier = 1;
   } else if (b === "stable") {

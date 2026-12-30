@@ -504,11 +504,11 @@ export interface AnimalsState {
   /** Days left on the silo job, 0 when none. One carpenter job at a time. */
   siloDays: number;
   /**
-   * Where the player put the coop and the barn, the top left tile
+   * Where the player put each building, the top left tile
    * (`docs/design/60_building_placement.md`). Absent means the fixed site of
    * the farm map, so old saves keep working.
    */
-  sites: Partial<Record<Building, { x: number; y: number }>>;
+  sites: Partial<Record<Building | "silo", { x: number; y: number }>>;
   /** True once the carpenter has built the stable. The horse comes with it (note 59). */
   stableBuilt: boolean;
   /** The horse: its name and where it was left today. */
@@ -618,25 +618,24 @@ export function loadAnimals(raw: unknown): AnimalsState {
       egg: inc.egg,
       daysLeft: clamp(Math.floor(inc.daysLeft), 0, INCUBATE_DAYS),
     };
+  out.silo = r.silo === true;
+  if (!out.silo && isNum(r.siloDays) && r.siloDays >= 1)
+    out.siloDays = Math.min(Math.floor(r.siloDays), SILO_BUILD_DAYS);
   // A site is kept only for a building that exists or is being built. An old
   // save has none, and the building stands at the fixed site of its map.
   const sites = r.sites as Record<string, unknown> | undefined;
-  for (const b of ["coop", "barn", "stable"] as const) {
+  for (const b of ["coop", "barn", "stable", "silo"] as const) {
     const v = sites?.[b] as Record<string, unknown> | undefined;
-    if (
-      v &&
-      isNum(v.x) &&
-      isNum(v.y) &&
-      (isBuilt(out, b) || out.build?.building === b)
-    )
+    const stands =
+      b === "silo"
+        ? out.silo || out.siloDays > 0
+        : isBuilt(out, b) || out.build?.building === b;
+    if (v && isNum(v.x) && isNum(v.y) && stands)
       out.sites[b] = {
         x: clamp(Math.floor(v.x), 0, MAX_SITE),
         y: clamp(Math.floor(v.y), 0, MAX_SITE),
       };
   }
-  out.silo = r.silo === true;
-  if (!out.silo && isNum(r.siloDays) && r.siloDays >= 1)
-    out.siloDays = Math.min(Math.floor(r.siloDays), SILO_BUILD_DAYS);
   // An old save kept hay with no silo. It cannot stay anywhere, so it is lost.
   if (out.silo && isNum(r.hay))
     out.hay = clamp(Math.floor(r.hay), 0, SILO_CAPACITY);
@@ -934,6 +933,13 @@ export const FOOTPRINTS = {
     doorX: 1,
     door: false,
   },
+  /** The silo is used from any side, so it keeps no tile in front. */
+  silo: {
+    w: SILO_FOOTPRINT.w,
+    h: SILO_FOOTPRINT.h,
+    doorX: 1,
+    door: false,
+  },
 } as const;
 
 /**
@@ -942,12 +948,15 @@ export const FOOTPRINTS = {
  */
 export function siteOf(
   g: { animals: AnimalsState },
-  b: Building,
+  b: Building | "silo",
   mapId: string,
 ) {
-  const fixed = (
-    b === "coop" ? COOP_SITES : b === "barn" ? BARN_SITES : STABLE_SITES
-  )[mapId];
+  const fixed = {
+    coop: COOP_SITES,
+    barn: BARN_SITES,
+    stable: STABLE_SITES,
+    silo: SILO_SITES,
+  }[b][mapId];
   return fixed ? (g.animals.sites[b] ?? fixed) : undefined;
 }
 
@@ -991,9 +1000,9 @@ export function coopBlocks(
   );
 }
 
-/** Where the silo stands on this map, if it has a site. */
-export function siloSite(mapId: string) {
-  return SILO_SITES[mapId];
+/** Where the silo stands on a farm map id (every old save: the fixed spot), if it has one. */
+export function siloSite(g: { animals: AnimalsState }, mapId: string) {
+  return siteOf(g, "silo", mapId);
 }
 
 /** True if a tile is part of the built silo's footprint on this map. */
@@ -1003,7 +1012,7 @@ export function siloBlocks(
   x: number,
   y: number,
 ): boolean {
-  const s = SILO_SITES[mapId];
+  const s = siloSite(g, mapId);
   if (!s || (!g.animals.silo && !(g.animals.siloDays > 0))) return false;
   return (
     x >= s.x &&

@@ -449,8 +449,7 @@ function farmRows(h: DebugHost): Row[] {
       detail: silo ? "built" : "not built",
       buttons: [
         edit(h, silo ? "Remove" : "Build", () => {
-          setSilo(g, !silo);
-          return did(undefined);
+          return did(setSilo(g, !silo));
         }),
       ],
     },

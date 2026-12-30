@@ -43,7 +43,14 @@ import {
   placeMachine,
 } from "../../src/core/machines";
 import { chop, eat } from "../../src/core/actions";
-import { orderSilo, siloCapacity, SILO_COST } from "../../src/core/animals";
+import {
+  siloCapacity,
+  siloProblem,
+  SILO_COST,
+  SILO_SITES,
+} from "../../src/core/animals";
+import { farmMapOf, farmTypeById } from "../../src/core/farmtypes";
+import { orderBuildingAt } from "../../src/core/placement";
 import { cutGrass } from "../../src/core/grass";
 import { smelt, collect, barsReady } from "../../src/core/furnace";
 import { mine } from "../../src/core/mining";
@@ -783,7 +790,24 @@ class Bot {
     if (!herd && (g.money < SILO_MONEY || this.day < SILO_FROM_DAY)) return;
     // Stone and bars owed to the hall stay in the pack first.
     for (const id of ["stone", "copper-bar"]) if (this.shortOf(id) > 0) return;
-    orderSilo(g);
+    if (siloProblem(g) === undefined) this.placeSilo();
+  }
+
+  /** Stand the silo on the free spot nearest the farm's old silo spot. */
+  private placeSilo(): void {
+    const g = this.g;
+    const map = farmMapOf(g);
+    const mapId = farmTypeById(g.farmType).map;
+    const near = SILO_SITES[mapId]!;
+    const far = Math.max(map.width, map.height);
+    for (let r = 0; r < far; r++)
+      for (let dy = -r; dy <= r; dy++)
+        for (let dx = -r; dx <= r; dx++)
+          if (
+            Math.max(Math.abs(dx), Math.abs(dy)) === r &&
+            orderBuildingAt(g, map, mapId, "silo", near.x + dx, near.y + dy)
+          )
+            return;
   }
 
   /** Chop trees, cut weeds and break rocks for the Woodland bundle and the builds. */

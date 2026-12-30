@@ -1387,7 +1387,30 @@ describe("the rest: carpenter, tailor, smiths, gallery, shrine (note 108, group 
     expect(g.buildOwners?.coop).toBe(t.ann);
     // Too far away after walking off.
     t.stand(t.ann, "sawmill", 0, 0);
-    expect(t.send(t.ann, { kind: "carp-silo" })).toBe("too far away");
+    expect(
+      t.send(t.ann, { kind: "carp-build", building: "silo", x: 30, y: 20 }),
+    ).toBe("too far away");
+  });
+
+  it("orders a silo for a guest on the spot they chose, checked by the host", () => {
+    const t = mk("separate");
+    openAt(t, t.ann, carpenter());
+    const silo = { kind: "carp-build", building: "silo", x: 52, y: 20 };
+    expect(t.send(t.ann, silo)).toMatch(/need/i);
+    const p = t.g.players.get(t.ann);
+    p.money = 100;
+    p.inventory.add("stone", 100);
+    p.inventory.add("clay", 10);
+    p.inventory.add("copper-bar", 5);
+    expect(t.send(t.ann, { kind: "carp-build", building: "silo" })).toBe(
+      "bad carp-build",
+    );
+    expect(t.send(t.ann, { ...silo, x: 0, y: 0 })).toBeDefined();
+    expect(p.money).toBe(100);
+    expect(t.send(t.ann, silo)).toBeUndefined();
+    expect(p.money).toBe(0);
+    expect(t.g.animals.sites.silo).toEqual({ x: 52, y: 20 });
+    expect(t.g.buildOwners?.silo).toBe(t.ann);
   });
 
   it("refuses an order the guest cannot afford, and a spot that is blocked", () => {

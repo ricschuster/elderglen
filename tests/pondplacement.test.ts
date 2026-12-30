@@ -86,16 +86,25 @@ describe("ponds and the other carpenter buildings", () => {
     expect(hit.length).toBeGreaterThan(0);
   });
 
-  it("refuses a pond over the silo's spot, built or not", () => {
+  it("refuses a pond over a standing silo, on its old spot or a chosen one", () => {
     const g = clearedGame();
-    const s = SILO_SITES[ID]!;
-    for (const built of [false, true]) {
-      g.animals.silo = built;
+    const chosen = freeCoopSpot(g);
+    g.animals.silo = true;
+    for (const s of [SILO_SITES[ID]!, chosen]) {
+      g.animals.sites.silo = s;
       expect(pondBlockers(g, map, ID, s.x, s.y).length).toBeGreaterThan(0);
       expect(pondProblem(g, map, ID, s.x, s.y)).toBe(
         "That spot is taken by a building.",
       );
     }
+  });
+
+  it("keeps nothing for a silo that is not there", () => {
+    const g = clearedGame();
+    const s = SILO_SITES[ID]!;
+    expect(pondProblem(g, map, ID, s.x, s.y)).not.toBe(
+      "That spot is taken by a building.",
+    );
   });
 
   it("makes older carpenter jobs wait for a pond under construction", () => {

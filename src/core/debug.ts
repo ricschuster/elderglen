@@ -163,11 +163,31 @@ export function setBuildingTier(
   return undefined;
 }
 
-/** Put the silo up on its fixed spot, or take it down with its hay. */
-export function setSilo(g: GameState, built: boolean): void {
-  g.animals.silo = built;
-  g.animals.siloDays = 0;
-  if (!built) g.animals.hay = 0;
+/** Put the silo up on the free spot nearest its usual one, or take it down with its hay. */
+export function setSilo(g: GameState, built: boolean): string | undefined {
+  const a = g.animals;
+  if (built && !a.silo && a.siloDays <= 0) {
+    const map = farmMapOf(g);
+    const mapId = farmTypeById(g.farmType).map;
+    const usual = siteOf(g, "silo", mapId);
+    const spot =
+      usual &&
+      nearestTile(
+        g,
+        usual,
+        (x, y) => placementBlockers(g, map, mapId, "silo", x, y).length === 0,
+      );
+    if (!spot) return "There is no free spot for a silo. Clear some ground.";
+    a.sites.silo = { x: spot.x, y: spot.y };
+    clearSoilUnder(g, footprintAt("silo", spot.x, spot.y));
+  }
+  a.silo = built;
+  a.siloDays = 0;
+  if (!built) {
+    a.hay = 0;
+    delete a.sites.silo;
+  }
+  return undefined;
 }
 
 /** Repair the greenhouse by filling the Larder, and the room before it that opens it. Returns why not, or undefined. */

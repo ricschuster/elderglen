@@ -7,10 +7,7 @@ import { asPlayer } from "./asplayer";
 import {
   BUILDINGS,
   type Building,
-  buildingProblem,
   orderBuildingUpgrade,
-  orderSilo,
-  siloProblem,
   upgradeProblem,
 } from "./animals";
 import { BOMBS } from "./bombs";
@@ -42,6 +39,7 @@ import {
   moveBuilding,
   moveProblem,
   orderBuildingAt,
+  orderProblem,
   placementProblem,
   removeBuilding,
   removeProblem,
@@ -103,7 +101,6 @@ export const REST_SCREEN_INTENTS: Record<string, string[]> = {
   "carp-catalogue": ["carpenter"],
   "carp-build": ["carpenter"],
   "carp-upgrade": ["carpenter"],
-  "carp-silo": ["carpenter"],
   "carp-pond": ["carpenter"],
   "carp-move": ["carpenter"],
   "carp-remove": ["carpenter"],
@@ -155,6 +152,10 @@ export function restTargetsScreen(
 const building = (v: unknown): Building | undefined =>
   typeof v === "string" && v in BUILDINGS ? (v as Building) : undefined;
 
+/** What can be ordered and taken down: a building or the silo. */
+const buildable = (v: unknown): Building | "silo" | undefined =>
+  v === "silo" ? v : building(v);
+
 /** Apply a group 5 screen intent. `null` when the kind is not one of these. */
 export function applyRestIntent(
   g: GameState,
@@ -176,7 +177,6 @@ export function applyRestIntent(
     case "carp-catalogue":
     case "carp-build":
     case "carp-upgrade":
-    case "carp-silo":
     case "carp-pond":
     case "carp-move":
     case "carp-remove":
@@ -313,11 +313,11 @@ function applyCarpenter(
         return buyCatalogue(g, style) ? undefined : "You cannot buy that.";
       }
       case "carp-build": {
-        const b = building(intent.building);
+        const b = buildable(intent.building);
         const { x, y } = intent;
         if (!b || !isTile(x) || !isTile(y)) return "bad carp-build";
         const why =
-          buildingProblem(g, b) ??
+          orderProblem(g, b) ??
           placementProblem(g, farmMapOf(g), farmId, b, x, y);
         if (why !== undefined) return why;
         if (!orderBuildingAt(g, farmMapOf(g), farmId, b, x, y))
@@ -331,13 +331,6 @@ function applyCarpenter(
         const why = upgradeProblem(g, b);
         if (why !== undefined) return why;
         return orderBuildingUpgrade(g, b) ? undefined : "Not now.";
-      }
-      case "carp-silo": {
-        const why = siloProblem(g);
-        if (why !== undefined) return why;
-        if (!orderSilo(g)) return "Not now.";
-        setOwner(g, "silo", by);
-        return undefined;
       }
       case "carp-pond": {
         const { x, y } = intent;
@@ -355,7 +348,7 @@ function applyCarpenter(
         const { x, y } = intent;
         if (
           typeof key !== "string" ||
-          !(key === "greenhouse" || key in BUILDINGS) ||
+          !(key === "greenhouse" || buildable(key)) ||
           !isTile(x) ||
           !isTile(y)
         )
@@ -373,7 +366,7 @@ function applyCarpenter(
       }
       default: {
         // carp-remove
-        const b = building(intent.building);
+        const b = buildable(intent.building);
         if (!b) return "bad carp-remove";
         const no = mayChange(g, by, b);
         if (no !== undefined) return no;

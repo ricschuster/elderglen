@@ -27,8 +27,6 @@ import {
   BUILDING_ORDER,
   type Building,
   buildingProblem,
-  siloProblem,
-  SILO_BUILD_DAYS,
   SILO_COST,
   isBuilt,
   nextBuildingUpgrade,
@@ -37,6 +35,7 @@ import {
 } from "../core/animals";
 import {
   moveProblem,
+  orderProblem,
   refundOf,
   removeProblem,
   type Placeable,
@@ -77,7 +76,7 @@ const OUT_LINE =
 
 export class CarpenterScene extends CounterScene {
   /** The building the player pressed Remove on once, waiting for the second press. */
-  private removing: Building | undefined;
+  private removing: Building | "silo" | undefined;
   /** The cabin the host pressed Demolish on once, waiting for the second press. */
   private demolishing: number | undefined;
 
@@ -401,26 +400,7 @@ export class CarpenterScene extends CounterScene {
           },
         ),
       );
-    if (g.animals.siloDays > 0) {
-      const days = `Ready in ${g.animals.siloDays} day${g.animals.siloDays === 1 ? "" : "s"}`;
-      rows.push({
-        name: "Silo work under way",
-        icon: pictures.silo() ?? iconKey("stone") ?? "",
-        why: days,
-        about: "The carpenter is at work on it.",
-        run: () => this.refuse(`${days}.`),
-      });
-    } else if (!g.animals.silo)
-      rows.push(
-        this.row("Silo", () => this.orderSilo(), {
-          about: "Keeps hay for the animals.",
-          icon: "stone",
-          picture: pictures.silo(),
-          coin: SILO_COST.coin,
-          goods: goodsOf(SILO_COST),
-          problem: siloProblem(g),
-        }),
-      );
+    this.siloRows(rows, pictures.silo() ?? iconKey("stone") ?? "");
     // The fish pond (note 93): any number, each placed on the farm.
     rows.push(
       this.row("Fish pond", () => this.placePond(), {
@@ -433,6 +413,49 @@ export class CarpenterScene extends CounterScene {
       }),
     );
     return rows;
+  }
+
+  /** The silo's rows: order it, watch it built, or move it and take it down. */
+  private siloRows(rows: CounterRow[], picture: string): void {
+    const g = this.state;
+    if (g.animals.siloDays > 0) {
+      const days = `Ready in ${g.animals.siloDays} day${g.animals.siloDays === 1 ? "" : "s"}`;
+      rows.push({
+        name: "Silo work under way",
+        icon: picture,
+        why: days,
+        about: "The carpenter is at work on it.",
+        run: () => this.refuse(`${days}.`),
+      });
+    } else if (!g.animals.silo) {
+      rows.push(
+        this.row("Silo", () => this.orderBuilding("silo"), {
+          about: "Keeps hay for the animals. You choose where it stands.",
+          picture,
+          coin: SILO_COST.coin,
+          goods: goodsOf(SILO_COST),
+          problem: orderProblem(g, "silo"),
+        }),
+      );
+    } else {
+      const back = refundOf(g, "silo");
+      rows.push(
+        this.row("Move the silo", () => this.place("silo", "move"), {
+          picture,
+          about: "Free, and the hay comes along.",
+          problem: moveProblem(g, "silo"),
+        }),
+        this.row(
+          `${this.removing === "silo" ? "Sure? " : ""}Take down the silo`,
+          () => this.remove("silo"),
+          {
+            picture,
+            about: `You get back ${back.coin}g, ${back.stone} stone, ${back.clay} clay and ${back.copper} copper bars.`,
+            problem: removeProblem(g, "silo"),
+          },
+        ),
+      );
+    }
   }
 
   /** The eight renovations, each ordered or taken back (note 85, "Renovations"). */
@@ -534,26 +557,30 @@ export class CarpenterScene extends CounterScene {
     );
   }
 
-  private orderBuilding(id: Building): void {
-    const problem = buildingProblem(this.state, id);
+  private orderBuilding(id: Building | "silo"): void {
+    const problem = orderProblem(this.state, id);
     if (problem !== undefined) {
-      return this.refuseSpot(problem, BUILDINGS[id].cost);
+      return this.refuseSpot(
+        problem,
+        id === "silo" ? SILO_COST : BUILDINGS[id].cost,
+      );
     }
     this.place(id, "order");
   }
 
   /** Two presses: the first asks, the second takes the building down and pays the refund. */
-  private remove(id: Building): void {
+  private remove(id: Building | "silo"): void {
+    const noun = id === "silo" ? id : BUILDINGS[id].noun;
     const problem = removeProblem(this.state, id);
     if (problem !== undefined) return this.refuse(problem);
     if (this.removing !== id) {
       this.removing = id;
-      return this.say(`Click again to take down your ${BUILDINGS[id].noun}.`);
+      return this.say(`Click again to take down your ${noun}.`);
     }
     this.removing = undefined;
     this.act(
       { kind: "carp-remove", building: id },
-      `The ${BUILDINGS[id].noun} is down. The carpenter paid you back.`,
+      `The ${noun} is down. The carpenter paid you back.`,
     );
   }
 
@@ -561,13 +588,6 @@ export class CarpenterScene extends CounterScene {
     this.act(
       { kind: "carp-upgrade", building: id },
       `Ordered. The carpenter starts tomorrow and takes three days. The ${BUILDINGS[id].noun} stays as it is until then.`,
-    );
-  }
-
-  private orderSilo(): void {
-    this.act(
-      { kind: "carp-silo" },
-      `Ordered. The carpenter starts tomorrow and takes ${SILO_BUILD_DAYS} days.`,
     );
   }
 
