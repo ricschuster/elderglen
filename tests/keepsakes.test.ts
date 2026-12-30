@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import icons from "../art/placed/keepsakes-16x16.json";
 import { maps } from "../src/content/maps";
 import { isClear } from "../src/core/actions";
 import { BUNDLES, Hall, rewardText } from "../src/core/bundles";
@@ -42,6 +43,13 @@ describe("hall keepsakes", () => {
         !!furnitureById(k.id) || !!placeableById(k.id),
         `${k.id} can be placed`,
       ).toBe(true);
+  });
+
+  it("each have a drawn 16 by 16 pack icon", () => {
+    expect(icons.cell).toEqual([16, 16]);
+    expect([...icons.names].sort()).toEqual(
+      KEEPSAKES.map((k) => `keepsake-icon-${k.id}`).sort(),
+    );
   });
 
   it("come with the machine when the bundle is finished", () => {
