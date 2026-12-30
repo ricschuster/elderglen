@@ -1,7 +1,7 @@
 # 155 Ring 1 systems review
 
-Status: review by Claude, 2026-12-29 and 30, for the owner. Nothing here is decided or built. The verdicts are judgement,
-from the code, data, notes and bot runs. They are not a verdict on how the game feels in the hand. Comparisons with other
+Status: review by Claude, 2026-12-29 and 30, for the owner. Parts 1 and 2 are judgement,
+not decisions. **Part 3 holds the owner's answers of 2026-12-30 and wins over parts 1 and 2.** Nothing is built yet. The verdicts come from the code, data, notes and bot runs. They are not a verdict on how the game feels in the hand. Comparisons with other
 games are mostly from memory.
 
 ## Whose view this is
@@ -122,7 +122,7 @@ child and a new loop for a veteran.
 A change should pass 1, 2 and 4. The big ones should pass 3 as well. Bots and AI players cannot stand in for a real child or a
 real newcomer, so each group needs at least one real person before ring 1 is called done.
 
-## Proposed order
+## Proposed order (before the owner's answers)
 
 1. Loosen the bundles: the Cook's potato, the 3 of 3 rows, the Last Seat at 24 or 25. Check against day 168.
 2. Design the working waystation, with cooking inside it.
@@ -132,7 +132,52 @@ real newcomer, so each group needs at least one real person before ring 1 is cal
    any public release.
 6. Real play by one person from each group, then tune.
 
-## Open for the owner
+## Part 3: settled with the owner (2026-12-30)
 
-- Is the principle right: one game, low floor, high ceiling, no separate modes?
-- Does the working waystation match the game wanted?
+**What the game is:** a farming game close to Stardew's structure, where **the farm is the star**: how it looks and how well it
+runs. Its own heart is the world, its peoples and story, and kinder rules. One game for everyone, low floor and high ceiling,
+no separate modes.
+
+| Topic | Decision |
+| --- | --- |
+| Hall | Hand in and unlock (Stardew). The working waystation of part 1 is dropped |
+| Last Seat | Needs all 26 other bundles (Stardew) |
+| Tight bundles | Spring and Summer Crops 4 of 6, Specialty Fish 3 of 5, the Cook's takes more dishes, some without spring potatoes |
+| Missed goods | More choice in bundles only, no trader safety net |
+| Ending | No target date (Stardew). With hints on, the goals point to easy steps; with hints off, leave the player alone |
+| Bundle rewards | The machine stays, plus a keepsake only the hall gives |
+| Cooking | Useful buffs and fair prices; mend the odd recipes |
+| Professions | Balance the weak ones; Claude proposes, the owner chooses |
+| Names | Soon, together; Claude proposes, the owner decides |
+| Defense and Immunity | Keep both (Stardew), explain them better |
+| Touch controls | Two or three schemes; the owner picks on the tablet |
+| Multiplayer | Right after ring 1 is settled |
+| New content | Mostly frozen. An idea the owner likes may still go in |
+| Small games | Two: a card or tile game at the inn, then a gentle cart ride in the mine. Each needs its design (note 11) |
+| Voice | One adult-friendly voice (Stardew). What happens to existing text is open |
+| Themes | As far as Stardew |
+| Done means | No placeholders left, then release and improve (Stardew) |
+| First work | Bundles and grind numbers |
+
+### Grind numbers
+
+| Goal | Was | Now |
+| --- | --- | --- |
+| Gloops | 1,000 | 500 |
+| Dustmoths | 500 | 250 |
+| Cave bats | 200 | 100 |
+| Cinder pups, Lanternmoths | 150 each | 75 each |
+| Cave Patrol, 7 days | 50 | 35 |
+| Deep Patrol, 7 days | 100 | 70 |
+| Every Furrow, each crop | 15 | 10 |
+| Hoard of Ages | 10,000,000g | 7,500,000g |
+| Homeward pin | 1,500,000g | 1,000,000g |
+| Fairy ring | 400,000g | 300,000g |
+
+Unchanged: the other eight creature goals, One Field (300), Still Waters, Long Lines, Timber Yard, the shrine's earnings marks,
+the gallery (94, with better rewards), 40 requests and the 100 percent total.
+
+## Open
+
+- What to do with the text already written (examples shown 2026-12-30).
+- Lists to work through together: names, professions, cooking buffs.
