@@ -16,3 +16,5 @@
   `items-misc.png` are the source, edited with px; `draw_misc.py --write` refuses. The script stays
   as the record of how they were built, the IR11b redraws included. The IR11b review is
   `review_ir11.py --ref=7117991e --out=ir11b-misc-3x.png` (before at the IR11 art commit).
+- `draw_charms.py` (note 156): the Mountain charm and Home charm icons, built from the Beach
+  charm's post; it writes their two PNGs and pastes them into the sheet's next free cells.
