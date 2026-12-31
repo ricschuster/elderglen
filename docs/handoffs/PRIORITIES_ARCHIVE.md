@@ -851,9 +851,12 @@ Done, owner checked (2026-11-11): step 1 farm (note 55, #776), step 2 festival s
 - **Fruit trees fade** with their fruit and shadow when you walk behind them. Approved in play, 2026-12-31.
 - **Falling rain** (note 161): streaks, splashes, storms and rain at night. Approved in play, 2026-12-31. Its speed on the tablets
   is not measured yet.
-- **The wild areas' art** (note 147): Forest, Mountain, delta, quarry and cove approved in play, 2026-12-31. The fisher's hut in the delta still has
-  to meet the water.
+- **The wild areas' art** (note 147): Forest, Mountain, delta, quarry and cove approved in play, 2026-12-31.
 - **Falling snow** (note 162): approved 2026-12-31 ("snow looks great now!"), after 40 percent more flakes at the owner's wish. Speed on the tablets not measured yet.
 - **Tool swing** (note 150): left and right, then the hoe's, axe's and pickaxe's own views facing up and down. All approved in play, 2026-12-31.
   The watering can gets the same treatment.
 - **Tree shade goes with the tree** (note 164) and **the watering can facing down** (note 150): approved 2026-12-31. Cuthbert's event in rain, with everyone equally bright: approved 2026-12-31.
+- **Tree sway on the farm** (note 163), its movement and how often it happens in each weather: approved 2026-12-31.
+- **The fisher's hut in the lake** (note 138, last section): approved 2026-12-31, kept as is. The owner's one thought: a halfling mound in a lake is a
+  little odd, but okay.
+- **Outdoor heart events at night** (note 129): approved 2026-12-31.

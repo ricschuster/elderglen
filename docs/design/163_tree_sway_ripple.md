@@ -1,6 +1,6 @@
 # 163 Tree sway: a ripple through the crown
 
-Status: the ripple was turned down by the owner (2026-12-31); replaced by the rustle in the last section, whose movement is approved. Replaces how a crown leans in note 146 G9 (#1183); when and how often it leans stays.
+Status: the ripple was turned down by the owner (2026-12-31); replaced by the rustle in the last section, approved 2026-12-31 (movement and how often). Replaces how a crown leans in note 146 G9 (#1183).
 
 ## Why
 

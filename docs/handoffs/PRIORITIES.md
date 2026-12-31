@@ -21,7 +21,8 @@ In this order. Nothing here blocks the build work above.
 2. **`docs/play-checklist.md` from section 3 on** (#951). It covers most of what was built since the last play: ponds, mines,
    hall, hearts, festivals, marriage and the ending. Playing it through is the exit test of M3, M3b and M3c.
    What scripts have already checked is in `PLAYCHECKS.md`.
-3. **The wild areas' art** (note 147, list in `archive/2026-12-26.md`) and the **tree sway** (#1183, redone 2026-12-25).
+3. **Choppable thick woods** (note 165), **windy days** (note 166) and the **tree sway in the wild areas** (end of note 163), as they get built.
+   Also the **straight tool views facing up** (note 150).
 4. **By ear:** the sounds and music (note 107, `/audio.html`; steps and new sounds of note 150, comment 13).
 5. **On the tablet:** the control schemes (note 27, SC-188), touch, and the speed of the falling rain and snow (notes 161, 162).
 6. **With two players:** a first hands-on game (notes 53, 108 to 112), when M4 resumes.

@@ -643,7 +643,7 @@ The strip ends in straight cuts on the grass, and its color and movement are not
   `src/core/relayout.ts` moves the player's chests, placed things, planted trees, goods, horse and resume spot off water to
   the nearest open tile; wild litter on water goes.
 
-### The lake goes round the hut (owner, 2026-12-31)
+### The lake goes round the hut (owner, 2026-12-31; built and approved the same day, kept as is)
 
 Owner, in play: the hut fits the water now, but "nobody would actually build a hut there": it stands over the tiniest bit of water with solid ground beside it.
 "We should extend the lake or water also north (behind the hut)."
