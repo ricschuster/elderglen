@@ -622,3 +622,23 @@ The strip ends in straight cuts on the grass, and its color and movement are not
 5. The ground behind the hut stays reachable from the right side. The heart events at the lake (`dock_*` marks) keep dry ground under
    every mark and path.
 6. The inlet is real lake water for the rules too: it blocks walking, and you can fish in it.
+
+### Built (2026-12-31)
+
+- **Map** (`scripts/maps/reshape-delta-4.mjs`): the lake takes (39, 34) and (39, 36) to (39, 40), rows 39 and 40 run east under
+  the hut to (48, 39) and (49, 40), and row 41 is wet at x 40 to 42 and 46 to 48. Reeds stand at (39, 34), (49, 40) and
+  (48, 41). A rock, a twig and a grass tuft moved off the new water.
+- **Pictures:** the painted water is gone from `fisher-hut.png` and its winter version (the door and prop pictures had
+  none). The posts reach lower, with a dark waterline and a small ring; the reeds have the same; the steps have two
+  stringer posts.
+- **Judgement calls (Claude's):**
+  - Row 41 is wet on both sides of the steps, so water lies in front of the posts. (39, 41) stays dry, as a heart event
+    path crosses it.
+  - The door's tile (44, 40) is drawn as water but is not water for the rules: a door is never water (`src/core/map.ts`).
+  - The hut's placeholder wall tiles on row 40 went, so that row can be fished. Row 39 is water only to look at, behind
+    the walls.
+  - A building that stands over water casts no ground shadow.
+- **Old saves:** `layoutRev` stays 2, because a rebuild would stand felled trees up again. On every load,
+  `src/core/relayout.ts` moves the player's chests, placed things, planted trees, goods, horse and resume spot off water to
+  the nearest open tile; wild litter on water goes.
+

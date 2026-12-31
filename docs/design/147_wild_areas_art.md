@@ -553,7 +553,7 @@ An independent reviewer said ship after small fixes: Secret Woods 90, green 90, 
   cast (`src/scenes/stage-trees.ts`), where only their shadows lay.
 - **Fixed, the rest:** the lamp at the elf's cottage stands along the path at (73, 28); a river's ice thins out over 64 px toward the sea,
   and its water gives way to the sea in tongues, not along a line. Record: `scripts/maps/reshape-delta-3.mjs`.
-- **Left:** the strip of water under the fisher's hut; the ivy gully in the cove (x 45 to 46, y 9 to 14); in winter the trees past a map's
+- **Left:** the ivy gully in the cove (x 45 to 46, y 9 to 14); in winter the trees past a map's
   north edge end in a straight line where the map's own snow begins; scenes on the farm's own maps still show no standing trees.
 
 ### F1: the Woodland farm (2026-12-25)
@@ -616,7 +616,7 @@ Every choice here is Claude's; the owner has not seen it yet. Lots, streets, squ
     forge its fire and wall lamp (`villagelights.ts`). Four lanterns in the Forest, two by the farmstead and two at the main crossing
     (`scripts/maps/lanterns-forest.mjs`); the rest of the Forest stays dark.
   - *Winter pictures:* the inn's turf and the grass on the hall's terrace had kept their summer greens; they take their neighbours' tones, and
-    the terrace's ends are ragged. The reeds at the fisher's hut stand dry. No other building's winter picture had bright green left.
+    the terrace's ends are ragged. No other building's winter picture had bright green left.
   - *The wedding* (`src/core/weddingdress.ts`): a flower arch over Cuthbert, a runner with petals, garlands, hay seats and tubs, in the season's
     flowers; in winter evergreen, berries, benches and candles. Pictures of the scene only: no tile, place or line changed.
   - *North west lawn:* 25 trees in six clumps with open glades, for 27 single ones (`reshape-hearthwell-2.mjs`). `layoutRev` stays 2, since
