@@ -12,6 +12,7 @@
  * side mirrored by the drawer (`flip`).
  */
 import type { BodyDir } from "./body";
+import type { ToolView } from "./swingart";
 import { swingArc } from "./swingfx";
 import type { WeaponFamily } from "./combat";
 
@@ -40,6 +41,12 @@ export interface SwingPose {
   flip: boolean;
   /** The tool is behind the body (facing away). */
   behind: boolean;
+  /**
+   * Facing down or up, the hoe, axe and pickaxe are seen along the swing (`swingart.ts`): which
+   * view, and how far the head's far end is from the lower hand. From the side, neither is set.
+   */
+  view?: ToolView;
+  reach?: number;
 }
 
 type Key = readonly [x: number, y: number, angle: number];
@@ -60,6 +67,8 @@ export const CHOP: Record<Side, Record<ChopPhase, ChopKey>> = {
   down: {
     up: {
       at: [7, -11, -90],
+      view: "raised",
+      reach: 14,
       elbows: [
         [-1, -5],
         [15, -5],
@@ -68,35 +77,56 @@ export const CHOP: Record<Side, Record<ChopPhase, ChopKey>> = {
     over: {
       at: [7, -7, -90],
       length: 0.6,
+      view: "over",
+      reach: 9,
       dip: 1,
       elbows: [
         [-1, -2],
         [15, -2],
       ],
     },
-    hit: { at: [7, 8, 90], dip: 2, nod: 1, planted: true },
-    rest: { at: [7, 8, 90], dip: 1, planted: true },
+    hit: {
+      at: [7, 8, 90],
+      view: "struck",
+      reach: 14,
+      dip: 2,
+      nod: 1,
+      planted: true,
+    },
+    rest: {
+      at: [7, 8, 90],
+      view: "struck",
+      reach: 14,
+      dip: 1,
+      planted: true,
+    },
   },
   up: {
     up: {
       at: [7, -11, -90],
       behind: false,
+      view: "raised",
+      reach: 14,
       elbows: [
         [-1, -5],
         [15, -5],
       ],
     },
     over: {
-      at: [7, -8, -90],
+      at: [7, -10, -90],
       length: 0.7,
+      view: "over",
+      reach: 12,
       elbows: [
-        [0, -3],
-        [14, -3],
+        [0, -4],
+        [14, -4],
       ],
     },
     hit: {
-      at: [8, 0, -70],
+      at: [10, 0, -70],
       length: 0.8,
+      view: "over",
+      reach: 17,
       dip: 2,
       nod: 1,
       elbows: [
@@ -105,8 +135,10 @@ export const CHOP: Record<Side, Record<ChopPhase, ChopKey>> = {
       ],
     },
     rest: {
-      at: [8, 0, -70],
+      at: [10, 0, -70],
       length: 0.8,
+      view: "over",
+      reach: 17,
       dip: 1,
       elbows: [
         [0, 3],

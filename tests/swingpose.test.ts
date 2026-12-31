@@ -1,4 +1,10 @@
 import { describe, expect, it } from "vitest";
+import {
+  type ChopTool,
+  HEADS,
+  metalRamp,
+  toolView,
+} from "../src/core/swingart";
 import { swingArc } from "../src/core/swingfx";
 import {
   CHOP_MS,
@@ -80,5 +86,55 @@ describe("swingPose", () => {
     expect(swingPose("rod", "right", ROD_MS)).toBeUndefined();
     expect(pourDrops(0).length).toBeGreaterThan(0);
     expect(pourDrops(POUR_MS.pour)).toEqual([]);
+  });
+});
+
+describe("hoe, axe and pickaxe seen along the swing", () => {
+  const TOOLS: ChopTool[] = ["hoe", "axe", "pickaxe"];
+  const times = [0, CHOP_MS.up, CHOP_MS.over, CHOP_MS.hit];
+
+  it("gives every phase a view facing down and up, and none from the side", () => {
+    for (const t of times) {
+      for (const d of ["down", "up"] as const) {
+        const p = swingPose("chop", d, t)!;
+        expect(p.view).toBeDefined();
+        expect(p.reach).toBeGreaterThan(0);
+      }
+      for (const d of ["left", "right"] as const) {
+        const p = swingPose("chop", d, t)!;
+        expect(p.view).toBeUndefined();
+        expect(p.reach).toBeUndefined();
+      }
+    }
+  });
+
+  it("draws heads of even rows, so they sit centred on the handle", () => {
+    for (const t of TOOLS)
+      for (const rows of Object.values(HEADS[t]))
+        for (const row of rows) {
+          expect(row.length).toBe(rows[0]!.length);
+          expect(row.length % 2).toBe(0);
+          expect(row).toMatch(/^[.oabcde]+$/);
+          // As far in from the left as from the right.
+          expect(row.search(/[^.]/)).toBe(
+            [...row].reverse().join("").search(/[^.]/),
+          );
+        }
+  });
+
+  it("reaches as far as the pose says, up or down", () => {
+    const ramp = ["0", "1", "2", "3", "4", "5"];
+    for (const t of TOOLS) {
+      const up = toolView(t, "raised", -90, 14, ramp).map((c) => c.y);
+      expect(Math.min(...up)).toBe(-14);
+      const down = toolView(t, "struck", 90, 14, ramp).map((c) => c.y);
+      expect(Math.max(...down)).toBe(13);
+    }
+  });
+
+  it("takes a tier's tones from the same spots on its icon", () => {
+    const plain = ["#000000", "", "#222222", "#222222", "#9e4120", "#eeeeee"];
+    const tier = ["#110000", "", "#330000", "#330000", "#9e4120", "#ff0000"];
+    expect(metalRamp(plain, tier)).toEqual(["#110000", "#330000", "#ff0000"]);
   });
 });
