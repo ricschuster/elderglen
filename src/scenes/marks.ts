@@ -50,10 +50,38 @@ function boxOf(scene: Phaser.Scene) {
   return b;
 }
 
+/** The press that a finger held to read words: its release is not a tap. */
+let heldPress: number | undefined;
+
+/** Whether this press was held long enough to show words, so a row can leave its release alone. */
+export function heldForWords(pointer: Phaser.Input.Pointer): boolean {
+  return heldPress === pointer.downTime;
+}
+
+type Bounded = Obj &
+  Phaser.GameObjects.Components.GetBounds &
+  Phaser.GameObjects.Components.Visible;
+
+/** Whether the pointer is on the object's box with nothing that takes presses above it. */
+function pointedAt(object: Bounded, p: Phaser.Input.Pointer): boolean {
+  if (!object.visible) return false;
+  for (let c = object.parentContainer; c; c = c.parentContainer)
+    if (!c.visible) return false;
+  const scene = object.scene;
+  const at = p.positionToCamera(scene.cameras.main) as Phaser.Math.Vector2;
+  if (!object.getBounds().contains(at.x, at.y)) return false;
+  const others = scene.input.hitTestPointer(p);
+  return (
+    others.length === 0 ||
+    scene.input.sortGameObjects([...others, object], p)[0] === object
+  );
+}
+
 /**
  * Words for any game object: on mouse hover, on a held finger and, through `focus`, on the key
- * cursor. The object is made interactive if it is not yet (a Container needs its own hit area),
- * and then takes the presses over it.
+ * cursor. An object that is not interactive stays so and is found by the scene's own pointer
+ * events, so presses go through it to the row under it. Make it after anything that row is made
+ * of. An interactive object (a cell) keeps its own presses.
  */
 export function tipOn(
   object: Obj,
@@ -61,22 +89,21 @@ export function tipOn(
   options: TipOptions = {},
 ): Tip {
   const scene = object.scene;
-  if (!object.input) object.setInteractive();
   let timer: Phaser.Time.TimerEvent | undefined;
   let focused = false;
-  const open = (finger: boolean) => {
+  let under = false;
+  const open = (finger?: Phaser.Input.Pointer) => {
     const text = typeof words === "string" ? words : words();
     if (!text || !object.scene) return;
-    const b = (
-      object as Obj & Phaser.GameObjects.Components.GetBounds
-    ).getBounds();
+    const b = (object as Bounded).getBounds();
     const box = boxOf(scene);
     box.owner = object;
+    if (finger) heldPress = finger.downTime;
     box.tip.words(
       text,
       { x: b.x, y: b.y, w: b.width, h: b.height },
       options.bounds?.() ?? { w: MENU_W, h: MENU_H },
-      finger,
+      !!finger,
     );
   };
   const close = () => {
@@ -87,20 +114,55 @@ export function tipOn(
     box.owner = undefined;
     box.tip.hide();
   };
-  object.on("pointerover", (p: Phaser.Input.Pointer) => {
-    if (!p.wasTouch) open(false);
-  });
-  object.on("pointerdown", (p: Phaser.Input.Pointer) => {
+  const hold = (p: Phaser.Input.Pointer) => {
     if (!p.wasTouch) return;
     timer?.remove();
-    timer = scene.time.delayedCall(LONG_PRESS_MS, () => open(true));
-  });
-  object.on("pointerout", close);
-  object.on("pointerup", close);
-  object.on("pointerupoutside", close);
-  const off = onInputMode(() => {
+    timer = scene.time.delayedCall(LONG_PRESS_MS, () => open(p));
+  };
+  let unhook = () => {};
+  if (object.input) {
+    object.on("pointerover", (p: Phaser.Input.Pointer) => {
+      if (!p.wasTouch) open();
+    });
+    object.on("pointerdown", hold);
+    object.on("pointerout", close);
+    object.on("pointerup", close);
+    object.on("pointerupoutside", close);
+  } else {
+    const leave = () => {
+      if (under) close();
+      under = false;
+    };
+    const move = (p: Phaser.Input.Pointer) => {
+      if (!pointedAt(object as Bounded, p)) return leave();
+      if (!under && !p.wasTouch) open();
+      under = true;
+    };
+    const down = (p: Phaser.Input.Pointer) => {
+      if (!pointedAt(object as Bounded, p)) return leave();
+      under = true;
+      hold(p);
+    };
+    const events = {
+      pointermove: move,
+      pointerdown: down,
+      pointerup: leave,
+      pointerupoutside: leave,
+      gameout: leave,
+    };
+    const input = scene.input;
+    for (const [name, fn] of Object.entries(events)) input.on(name, fn);
+    unhook = () => {
+      for (const [name, fn] of Object.entries(events)) input.off(name, fn);
+    };
+  }
+  const offMode = onInputMode(() => {
     if (focused && !keyboardLast()) close();
   });
+  const off = () => {
+    offMode();
+    unhook();
+  };
   object.once(Phaser.GameObjects.Events.DESTROY, () => {
     off();
     close();
@@ -109,7 +171,7 @@ export function tipOn(
   return {
     focus(on) {
       focused = on;
-      if (on && keyboardLast()) open(false);
+      if (on && keyboardLast()) open();
       else close();
     },
   };
@@ -280,6 +342,8 @@ export function itemNeed(
     })
     .setOrigin(0.5, 0);
   const objects = scene.children.list.slice(before);
+  // The cell only shows its words here: presses go through to a row under it.
+  cell.hit.removeInteractive();
   return {
     ...drawn(objects, size),
     tip: tipOn(cell.hit, () => itemTip(item)?.name),

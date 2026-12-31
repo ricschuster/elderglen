@@ -202,8 +202,9 @@ returns `{ objects, width, destroy() }`; add `objects` to your own list if the s
 | `keyboardLast()`, `onInputMode(fn)` (`input-mode.ts`) | Whether the keyboard was the last input, and word of a change |
 
 - Names are `MarkName` (`src/core/marks.ts`, which also has `parseHint` and `barFill`).
-- A thing with words becomes interactive and takes the presses over it. On a row that acts on a tap, give the thing the
-  row's own `pointerup`.
+- A thing with words lets presses through: a picture inside a row that acts on a tap still lets the row be tapped. Make
+  it after the row's own parts. Only an object that was already interactive (a cell) keeps its presses.
+- A row can check `heldForWords(pointer)` in its `pointerup` and do nothing when the finger was held to read words.
 - The words of a focused thing show only while the keyboard is in use.
 - A help line is written for keys as before, parts two spaces apart. Parts and alternatives about tapping, clicking,
   dragging or the wheel are dropped; a part with no key stays as plain words.
@@ -218,3 +219,10 @@ one; the three moods differ in mouth and eyes, not only in colour. A letter fits
 
 **V1, the shared kit (2026-12-31).** The pieces under "Kit API"; Social and Skills use the hearts and the bar. Every
 written help line, the centred "Enter: yes   Esc: no" ones and the Journal foot are now key caps.
+
+**V3, the coop and barn room (2026-12-31).** `CoopScene` and `BarnScene` are gone. What a press on each thing does and says
+is one plan in `src/core/animal-room.ts` (`roomPress`, `roomTip`), sent as the intent `animal-room`, so a guest does the same.
+Pack hay goes on the bench first, then the silo's; the hopper hands out only what the hungry animals still need; goods lying
+on the bench are taken there. The heater stands on any free floor tile, blocks the way and keeps its place in the save
+(`heaterSpots`); its picture is new. The card is `drawAnimalCard` in `src/scenes/animal-card.ts`, for the Animals tab too.
+Playtest: `scripts/playtest/animal-room.mjs` (mouse and touch).
