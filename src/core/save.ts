@@ -1223,6 +1223,7 @@ export function deserialize(text: string): GameState | undefined {
       const w = g.areas[id];
       if (!w || !isObject(a)) continue;
       if (Array.isArray(a.trees)) w.trees.load(validTrees(a.trees));
+      dropStaleShowTrees(w.trees, maps.get(id));
       if (Array.isArray(a.ground)) w.ground.load(validPiles(a.ground));
       if (Array.isArray(a.weeds)) w.weeds.load(validWeeds(a.weeds));
       if (Array.isArray(a.twigs)) w.twigs.load(validTwigs(a.twigs));
@@ -1595,6 +1596,18 @@ export function deserialize(text: string): GameState | undefined {
   // Every home has a mirror (note 158); an older save gets it here, once.
   giveMirrors(g);
   return g;
+}
+
+/**
+ * A save keeps each tree's `cosmetic` flag. Where the map's spot is no longer for
+ * show (note 72, 2026-12-31), the saved tree can be chopped from now on.
+ */
+function dropStaleShowTrees(trees: Trees, map: FarmMap): void {
+  const show = new Set(
+    map.trees.filter((s) => s.cosmetic).map((s) => `${s.x},${s.y}`),
+  );
+  for (const t of trees.each())
+    if (t.cosmetic && !show.has(`${t.x},${t.y}`)) delete t.cosmetic;
 }
 
 /** The layout revision each saved area was made with, where it has one. */

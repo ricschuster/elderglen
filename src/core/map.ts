@@ -193,7 +193,7 @@ export interface TreeSpot extends Spot {
   /** A large stump that regrows after it is chopped (`core/trees.ts`). Stage is 5. */
   large?: boolean;
   /**
-   * A village tree for show (Tiled property `cosmetic`, true): it can be shaken but
+   * A tree for show (today only the Quarry's) (Tiled property `cosmetic`, true): it can be shaken but
    * not chopped or tapped, as Stardew's Town trees west of the river (SC-30).
    */
   cosmetic?: boolean;
