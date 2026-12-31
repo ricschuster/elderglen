@@ -99,6 +99,7 @@ const IDLE = new Set([
   "nothing to fertilize",
   "nothing to chop",
   "not for wood",
+  "woods too thick",
   "nothing to mine",
   "nothing to cut",
   "no grass",
@@ -203,6 +204,14 @@ export function useHeld(
     !g.mines.visit(floor, g.day.clock.day).rocks.at(x, y)
   )
     return digMineDirt(g, floor, x, y);
+  // The woods left standing round a map's edge (note 165): a wall, and no energy.
+  if (
+    held.kind === "tool" &&
+    held.tool === "axe" &&
+    map.isThickWoods(x, y) &&
+    !g.trees.at(x, y)
+  )
+    return fail("woods too thick");
   // The village's trees and many of the woods' only stand there: say where wood is (note 148, player n3).
   if (
     held.kind === "tool" &&
@@ -543,6 +552,7 @@ const REASONS: Record<string, string> = {
   "nothing to chop": "Nothing to chop here.",
   "not for wood":
     "Nothing to chop here. Your farm and the Forest have trees for wood.",
+  "woods too thick": "These woods are too thick to clear.",
   "needs a better axe": "That needs a better axe.",
   "needs a better pickaxe":
     "This boulder is too hard. You need a Steel pickaxe to break it.",

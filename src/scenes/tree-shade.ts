@@ -14,6 +14,8 @@
 import type Phaser from "phaser";
 import { SHADOW_TINTS } from "../core/shadow";
 import {
+  deepNear,
+  deepTrees,
   poolBoxes,
   poolClumps,
   standingSites,
@@ -249,11 +251,12 @@ export function syncTreeShade(
         if (overlap(p.box, t.patches[n]!.box)) t.open[m] ??= openPixels(t, p);
       });
     const clumps = poolClumps(floor.sites, stands);
+    const deep = deepTrees(floor.sites, stands);
     const ctx = t.texture.getContext();
     for (const n of changed) {
       const { box, base } = t.patches[n]!;
       const open = t.open[n]!;
-      const pool = clumpSteps(box, clumps, floor.seed);
+      const pool = clumpSteps(box, clumps, floor.seed, deepNear(deep, box));
       const img = ctx.getImageData(box.x - t.left, box.y - t.top, box.w, box.h);
       for (let py = 0, k = 0; py < box.h; py++) {
         let f = (box.y + py) * floor.w + box.x;

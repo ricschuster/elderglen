@@ -61,6 +61,40 @@ export function relayoutSave(
 }
 
 /**
+ * The woods that can be felled since note 165: a save made before has them as a wall, so their
+ * trees come in once, on the areas not in `had`. No `layoutRev`, since a rebuild would stand
+ * felled trees up again. Nothing lands on a tree, the player's things, the player or the horse.
+ */
+export function openOldWoods(
+  g: GameState,
+  had: ReadonlySet<string>,
+  mapOf: MapOf = fromRegistry,
+): void {
+  const holds = holdsOf(g);
+  const horse = g.animals.horse.parked;
+  for (const [id, w] of Object.entries(g.areas)) {
+    const map = mapOf(id, holds);
+    if (had.has(id) || map.openWoods.size === 0) continue;
+    for (const s of map.trees) {
+      const { x, y } = s;
+      if (!map.openWoods.has(tileKey(x, y))) continue;
+      const taken =
+        w.trees.at(x, y) ||
+        w.rocks.at(x, y) ||
+        w.twigs.at(x, y) ||
+        w.weeds.at(x, y) ||
+        g.chests.get(id, x, y) ||
+        g.placed.get(id, x, y) ||
+        w.ground.each().some((p) => p.x === x && p.y === y) ||
+        (g.at?.map === id && g.at.x === x && g.at.y === y) ||
+        (horse?.map === id && horse.x === x && horse.y === y);
+      if (taken || !w.trees.add(x, y, s.stage)) continue;
+      if (s.kind) w.trees.at(x, y)!.kind = s.kind;
+    }
+  }
+}
+
+/**
  * Water a map has gained without a new `layoutRev` (note 138, the fisher's inlet), since a rebuild
  * would stand felled trees up again. What the player owns there comes to the nearest open tile and
  * the litter goes. Looked over on every load; what stands on land is not moved.

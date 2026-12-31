@@ -29,6 +29,13 @@ export const WOODS_FLOOR = {
   /** A pool's half width as a share of the crown, its height as a share of that. */
   poolShare: 0.5,
   poolFlat: 0.45,
+  /**
+   * The floor round a tree of the woods that can be felled (note 165): full to `deepCore` pixels
+   * from its trunk, gone at `deepFade`, its oval this share as high as wide.
+   */
+  deepCore: 26,
+  deepFade: 46,
+  deepFlat: 0.8,
   /** A field clump's pool (step 6 T3): darkness at its deepest, and a lone tree's share. */
   clumpDark: 0.66,
   loneShare: 0.7,
@@ -204,6 +211,63 @@ function* poolFieldWork(
 }
 
 /**
+ * The floor under the felled-able trees of the woods, as if their cells were wood: by each trunk
+ * the shade (1 to `deepCore`, then fading) and the tree's own pool, the highest of all trees. So it
+ * lies as deep as the woods while they stand and draws in round those left.
+ */
+function deepFields(
+  w: number,
+  h: number,
+  trees: readonly FloorTree[],
+): { shade: Float32Array; pool: Float32Array } {
+  const F = WOODS_FLOOR;
+  const shade = new Float32Array(w * h);
+  const pool = new Float32Array(w * h);
+  for (const t of trees) {
+    const rx = Math.max(t.crown * F.poolShare, 6);
+    const ry = rx * F.poolFlat;
+    const cy = t.y + 1;
+    const reach = Math.max(F.deepFade, rx);
+    for (
+      let y = Math.max(0, Math.floor(cy - reach));
+      y <= Math.min(h - 1, Math.ceil(cy + reach));
+      y++
+    )
+      for (
+        let x = Math.max(0, Math.floor(t.x - reach));
+        x <= Math.min(w - 1, Math.ceil(t.x + reach));
+        x++
+      ) {
+        const dx = x + 0.5 - t.x;
+        const dy = y + 0.5 - cy;
+        const i = y * w + x;
+        const r = Math.hypot(dx, dy / F.deepFlat);
+        if (r < F.deepFade) {
+          const s =
+            r <= F.deepCore
+              ? 1
+              : Math.pow(1 - (r - F.deepCore) / (F.deepFade - F.deepCore), 1.4);
+          if (s > shade[i]!) shade[i] = s;
+        }
+        const p = 1 - (dx / rx) ** 2 - (dy / ry) ** 2;
+        if (p > pool[i]!) pool[i] = p;
+      }
+  }
+  return { shade, pool };
+}
+
+/** How dark the woods floor is: `shade` of the woods there, under a tree's `pool`. */
+function floorDarkness(shade: number, pool: number, light: number): number {
+  if (shade <= 0) return 0;
+  const F = WOODS_FLOOR;
+  const p = shade > 0.15 ? Math.max(pool, 0) : 0;
+  return Math.min(
+    Math.max(F.base * shade + F.pool * p - F.lift * light * (1 - p) * shade, 0),
+    F.max,
+  );
+}
+
+/**
  * The pool under one field clump (note 125 step 6 T3): the union of its trees' ovals, joined
  * along a spanning tree of the trunks so the clump stands on one patch, not separate ovals.
  * 1 at a trunk base (or along a joining line), falling to 0 at the rim; 0 outside. A lone
@@ -350,6 +414,7 @@ export function clumpSteps(
   box: FloorBox,
   clumps: readonly (readonly FloorTree[])[],
   seed: number,
+  deep: readonly FloorTree[] = [],
 ): Uint8Array {
   const { x: x0, y: y0, w, h } = box;
   const pool = new Float32Array(w * h);
@@ -361,6 +426,11 @@ export function clumpSteps(
         c.map((t) => ({ ...t, x: t.x - x0, y: t.y - y0 })),
         pool,
       );
+  const inner = deepFields(
+    w,
+    h,
+    deep.map((t) => ({ ...t, x: t.x - x0, y: t.y - y0 })),
+  );
   const dappleRows = new NoiseRows(w, WOODS_FLOOR.dappleCell, seed + 1, x0);
   const lightRows = new NoiseRows(w, WOODS_FLOOR.lightCell, seed + 2, x0);
   const blotchRows = new NoiseRows(w, 3, seed + 3, x0);
@@ -369,10 +439,15 @@ export function clumpSteps(
     for (const n of [dappleRows, lightRows, blotchRows]) n.row(y0 + y);
     for (let x = 0; x < w; x++) {
       const i = y * w + x;
-      const dark = clumpDarkness(
-        pool[i]!,
-        dappleOf(dappleRows, x),
-        lightOf(lightRows, x),
+      const dapple = dappleOf(dappleRows, x);
+      const light = lightOf(lightRows, x);
+      const dark = Math.max(
+        clumpDarkness(pool[i]!, dapple, light),
+        floorDarkness(
+          Math.min(inner.shade[i]! * dapple, 1),
+          inner.pool[i]!,
+          light,
+        ),
       );
       out[i] = stepOf(dark, blotchRows, x);
     }
@@ -395,6 +470,7 @@ export function* woodsFloorWork(
   seed: number,
   clumps: readonly (readonly FloorTree[])[] = [],
   under?: Uint8Array,
+  deep: readonly FloorTree[] = [],
 ): Work<Float32Array> {
   const F = WOODS_FLOOR;
   const dist = yield* woodDistanceWork(wood, w, h, F.fringeMax + 1);
@@ -404,6 +480,8 @@ export function* woodsFloorWork(
     yield;
     if (c.length > 0) clumpPool(w, h, c, clump);
   }
+  yield;
+  const inner = deepFields(w, h, deep);
   const out = new Float32Array(w * h);
   const reachRows = new NoiseRows(w, F.reachCell, seed);
   const dappleRows = new NoiseRows(w, F.dappleCell, seed + 1);
@@ -417,7 +495,8 @@ export function* woodsFloorWork(
       const i = y * w + x;
       const d = dist[i]!;
       const cl = clump[i]!;
-      if (d >= F.fringeMax && cl <= 0) continue;
+      const deepShade = inner.shade[i]!;
+      if (d >= F.fringeMax && cl <= 0 && deepShade <= 0) continue;
       const dapple = dappleOf(dappleRows, x);
       const lightNoise = lightOf(lightRows, x);
       let dark = 0;
@@ -428,26 +507,22 @@ export function* woodsFloorWork(
             F.fringeMin + (F.fringeMax - F.fringeMin) * noiseAt(reachRows, x);
           base = d >= reach ? 0 : Math.pow(1 - d / reach, 1.4);
         }
-        const shade = Math.min(base * dapple, 1);
-        if (shade > 0) {
-          const pool = shade > 0.15 ? Math.max(pools[i]!, 0) : 0;
-          dark = Math.min(
-            Math.max(
-              F.base * shade +
-                F.pool * pool -
-                F.lift * lightNoise * (1 - pool) * shade,
-              0,
-            ),
-            F.max,
-          );
-        }
+        dark = floorDarkness(Math.min(base * dapple, 1), pools[i]!, lightNoise);
       }
       if (under) under[i] = stepOf(dark, blotchRows, x);
-      dark = Math.max(dark, clumpDarkness(cl, dapple, lightNoise));
+      dark = Math.max(
+        dark,
+        clumpDarkness(cl, dapple, lightNoise),
+        floorDarkness(
+          Math.min(deepShade * dapple, 1),
+          inner.pool[i]!,
+          lightNoise,
+        ),
+      );
       out[i] = stepOf(dark, blotchRows, x) / F.steps;
     }
   }
-  drop(dist, pools, clump);
+  drop(dist, pools, clump, inner.shade, inner.pool);
   return out;
 }
 

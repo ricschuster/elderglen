@@ -125,7 +125,13 @@ describe("the maps with every tree gone", () => {
     for (const entry of map.entries) {
       const before = walk(map, entry, trees);
       const opened = [...walk(map, entry, new Set())].filter(
-        (k) => !before.has(k) && !trees.has(k) && k !== pocket,
+        // The opened woods (note 165) have pockets between their trunks; `openwoods.test.ts`
+        // proves they lead nowhere else.
+        (k) =>
+          !before.has(k) &&
+          !trees.has(k) &&
+          !map.openWoods.has(k) &&
+          k !== pocket,
       );
       expect(opened, entry.name).toEqual([]);
     }

@@ -31,6 +31,10 @@ const onJetty = (x: number, y: number) =>
     (s) =>
       s.art.startsWith("jetty-") && s.y === y && (s.x === x || s.x + 1 === x),
   );
+/** The trees placed by hand; the ones of the thick woods (note 165) stand on opened cells. */
+const placed = forest.trees.filter(
+  (t) => !forest.openWoods.has(`${t.x},${t.y}`),
+);
 const never = () => 0.99;
 const always = () => 0;
 
@@ -146,15 +150,16 @@ describe("the Forest map (note 72, part 1)", () => {
     );
   });
 
-  it("has six groves of oak and maple, and 345 trees to chop", () => {
-    const stage = (n: number) => forest.trees.filter((t) => t.stage === n);
-    expect(forest.trees.length).toBe(345);
+  it("has six groves of oak and maple, and 345 trees placed by hand", () => {
+    const stage = (n: number) => placed.filter((t) => t.stage === n);
+    expect(placed.length).toBe(345);
+    expect(forest.trees.length - placed.length).toBe(367);
     expect(stage(5).length).toBe(277);
     expect(stage(4).length).toBe(51);
     expect(stage(2).length + stage(3).length).toBe(17);
-    expect(forest.trees.filter((t) => t.kind === "oak").length).toBe(203);
-    expect(forest.trees.filter((t) => t.kind === "maple").length).toBe(118);
-    expect(forest.trees.every((t) => !t.large)).toBe(true);
+    expect(placed.filter((t) => t.kind === "oak").length).toBe(203);
+    expect(placed.filter((t) => t.kind === "maple").length).toBe(118);
+    expect(placed.every((t) => !t.large)).toBe(true);
     const groves = [
       [8, 40, 30, 54, "oak"],
       [6, 58, 28, 76, "oak"],
@@ -164,7 +169,7 @@ describe("the Forest map (note 72, part 1)", () => {
       [88, 92, 112, 112, "maple"],
     ] as const;
     for (const [x0, y0, x1, y1, kind] of groves) {
-      const here = forest.trees.filter(
+      const here = placed.filter(
         (t) => t.x >= x0 && t.x <= x1 && t.y >= y0 && t.y <= y1,
       );
       expect(here.length).toBeGreaterThanOrEqual(18);
@@ -174,7 +179,7 @@ describe("the Forest map (note 72, part 1)", () => {
 
   it("can be walked to every tree, and the lanes between them stay open", () => {
     const walkable = forest.reachable(forest.entry("from_farm")!);
-    for (const t of forest.trees) {
+    for (const t of placed) {
       const beside = [
         [1, 0],
         [-1, 0],

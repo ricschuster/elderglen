@@ -40,6 +40,8 @@ export interface AwayJobs {
     trees: readonly FloorTree[];
     seed: number;
     clumps: readonly (readonly FloorTree[])[];
+    /** The trees of the woods that can be felled (note 165). */
+    deep: readonly FloorTree[];
   };
   /** The snow drifts. */
   drifts: MapSize & {
@@ -114,12 +116,12 @@ const RUN: { [K in AwayKind]: (job: AwayJobs[K]) => AwayAnswers[K] } = {
         own: cellBytes(width, height, owns),
       }),
     ),
-  floor: ({ width, height, ts, wood, trees, seed, clumps }) => {
+  floor: ({ width, height, ts, wood, trees, seed, clumps, deep }) => {
     const w = width * ts;
     const h = height * ts;
     const mask = woodPixels(width, height, ts, askBytes(wood, width));
     const under = new Uint8Array(w * h);
-    const field = woodsFloor(w, h, mask, trees, seed, clumps, under);
+    const field = woodsFloor(w, h, mask, trees, seed, clumps, under, deep);
     const steps = new Uint8Array(field.length);
     const cells = new Uint8Array(width * height);
     for (let i = 0, y = 0; y < h; y++)

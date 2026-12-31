@@ -3,6 +3,7 @@ import { ROCK_KINDS, type RockKind } from "./rocks";
 import { sceneryProblems, type SceneryMark } from "./scenerymark";
 import { tileKey } from "./tilekey";
 import { treeTiles } from "./trees";
+import { woodMasses } from "./woodmass";
 
 /**
  * The part of a Tiled JSON map the game reads. The contract is documented in
@@ -62,6 +63,10 @@ export function layerTier(name: string): number {
   return m ? Number(m[1]) : 0;
 }
 
+/** The thick woods' tile id of the `objects` layer, and the layer that records the cells cleared. */
+export const WOOD_TILE = 6;
+export const OPEN_WOODS_LAYER = "woods-open";
+
 /**
  * A layer name without its tier suffix: `ground-t1` is `ground`. A feature
  * layer of the ground or collision grid, such as `ground-spouse-t1` or
@@ -71,6 +76,28 @@ export function layerTier(name: string): number {
 export function layerBase(name: string): string {
   const base = name.replace(/-t\d+$/, "");
   return /^(ground|collision)-./.exec(base)?.[1] ?? base;
+}
+
+/** The open cells and the standing wall of a map's thick woods (note 165), if it has any. */
+function woodsOf(
+  layers: readonly TiledLayer[],
+  width: number,
+  height: number,
+): { open: Set<string>; thick: Set<string> } {
+  const open = new Set<string>();
+  const thick = new Set<string>();
+  const record = layers.find((l) => l.name === OPEN_WOODS_LAYER)?.data;
+  const objects = layers.find((l) => l.name === "objects")?.data;
+  if (!record || !objects) return { open, thick };
+  const tree = (x: number, y: number) =>
+    objects[y * width + x] === WOOD_TILE || record[y * width + x] === 1;
+  const mass = woodMasses(width, height, tree);
+  record.forEach((id, i) => {
+    const k = tileKey(i % width, Math.floor(i / width));
+    if (id === 1) open.add(k);
+    else if (objects[i] === WOOD_TILE && mass[i] === 1) thick.add(k);
+  });
+  return { open, thick };
 }
 
 /** The highest tier any layer of the map belongs to. Zero for a map that does not grow. */
@@ -477,7 +504,16 @@ export class FarmMap {
     readonly scenery: readonly SceneryMark[] = [],
     /** The ground layer's tile ids by cell index, for the footsteps (`core/surface.ts`). */
     private readonly ground: readonly number[] = [],
+    /** Cells of the old thick woods that are open ground now (note 165), by tile key. */
+    readonly openWoods: ReadonlySet<string> = new Set(),
+    /** Cells of the thick woods still standing on such a map: a wall no axe clears. */
+    private readonly thickWoods: ReadonlySet<string> = new Set(),
   ) {}
+
+  /** True for a cell of the woods left standing where the inner trees can be felled. */
+  isThickWoods(x: number, y: number): boolean {
+    return this.thickWoods.has(tileKey(x, y));
+  }
 
   /** True for a back wall tile, where a wall piece may hang. */
   isBackWall(x: number, y: number): boolean {
@@ -772,6 +808,8 @@ export class FarmMap {
       for (let y = e.y; y < e.y + e.h; y++)
         for (let x = e.x; x < e.x + e.w; x++) water[y * width + x] = false;
 
+    const woods = woodsOf(json.layers, width, height);
+
     return new FarmMap(
       width,
       height,
@@ -798,6 +836,8 @@ export class FarmMap {
       wallRow,
       layers.flatMap((l) => layerScenery(l, at, size)),
       ground,
+      woods.open,
+      woods.thick,
     );
   }
 

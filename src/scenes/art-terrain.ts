@@ -1,4 +1,5 @@
-import { poolClumps, type PoolSite } from "../core/treeshade";
+import { deepTrees, poolClumps, type PoolSite } from "../core/treeshade";
+import { OPEN_WOODS_LAYER } from "../core/map";
 import { dropCanvas, flush, newCanvas } from "./canvas-work";
 import { tileKey } from "../core/tilekey";
 import meadowSpring from "../../art/ground/ground-meadow-spring.json";
@@ -86,6 +87,7 @@ import {
   WOOD_KIND_WEIGHTS,
   WOOD_MARGIN,
   woodKind,
+  woodLook,
   type WoodTree,
 } from "../core/edgewoods";
 import { inHedgeGap } from "../core/boundaries";
@@ -2801,6 +2803,20 @@ function woodCells(env: MapArtEnv): (x: number, y: number) => boolean {
   const isTree = (x: number, y: number) =>
     env.tile(x, y, objects) === TILE.tree;
   if (!objects) return isTree;
+  const was = wasWoodCells(env);
+  return (x, y) => isTree(x, y) && was(x, y);
+}
+
+/**
+ * A wild map's woods as they were before their inner cells were opened (note 165): what the
+ * drawn trees are picked on, so the wall left standing is drawn as before.
+ */
+function wasWoodCells(env: MapArtEnv): (x: number, y: number) => boolean {
+  const objects = layerOf(env, "objects");
+  const open = layerOf(env, OPEN_WOODS_LAYER);
+  const isTree = (x: number, y: number) =>
+    env.tile(x, y, objects) === TILE.tree ||
+    (open !== undefined && env.tile(x, y, open) === 1);
   const mass = woodMasses(env.width, env.height, isTree);
   return (x, y) =>
     x >= 0 &&
@@ -2808,6 +2824,18 @@ function woodCells(env: MapArtEnv): (x: number, y: number) => boolean {
     x < env.width &&
     y < env.height &&
     mass[y * env.width + x] === 1;
+}
+
+/** The trees drawn on the standing woods cells. */
+function woodTreesOf(
+  env: MapArtEnv,
+  isWood: (x: number, y: number) => boolean,
+  weights: typeof WOOD_KIND_WEIGHTS,
+): WoodTree[] {
+  const on = hasWildWoods(env.mapId) ? wasWoodCells(env) : isWood;
+  return pickWoodTrees(env.width, env.height, on, env.rand, 4, weights).filter(
+    (t) => isWood(t.x, t.y),
+  );
 }
 
 /**
@@ -2941,14 +2969,7 @@ function paintWoods(env: MapArtEnv): boolean {
     if (rock) margins.set(env.scene, rock);
   }
   if (!any) return true;
-  for (const t of pickWoodTrees(
-    env.width,
-    env.height,
-    isWood,
-    env.rand,
-    4,
-    weights,
-  ))
+  for (const t of woodTreesOf(env, isWood, weights))
     if (!openGap(env, t.x, t.y)) addWoodTree(env, t);
   const margin = marginOf(env);
   const bake = bakes.get(env.scene);
@@ -2985,14 +3006,9 @@ function* floorPartsWork(
   const weights = woodWeightsOf(env.mapId) ?? WOOD_KIND_WEIGHTS;
   const keys = weights.map(([k]) => grownArtKey(k, env.season));
   if (!keys.every((k) => env.scene.textures.exists(k))) return undefined;
-  const mapTrees = pickWoodTrees(
-    env.width,
-    env.height,
-    isWood,
-    env.rand,
-    4,
-    weights,
-  ).filter((t) => !openGap(env, t.x, t.y));
+  const mapTrees = woodTreesOf(env, isWood, weights).filter(
+    (t) => !openGap(env, t.x, t.y),
+  );
   if (mapTrees.length === 0) return undefined;
   const floor = yield* woodsFloorFieldWork(env, isWood, mapTrees, ask);
   if (!floor) return undefined;
@@ -3100,6 +3116,7 @@ function* woodsFloorFieldWork(
   const sites = fieldClumps(env, ox, oy);
   const painted = sites.map((c) => c.painted);
   const clumps = poolClumps(sites, painted);
+  const deep = deepTrees(sites, painted);
   const seed = seedOf(env.mapId + ":woods");
   const job = () => ({
     width: gw,
@@ -3109,6 +3126,7 @@ function* woodsFloorFieldWork(
     trees,
     seed,
     clumps,
+    deep,
   });
   if (ask) {
     askAway(ownerOf(env), "floor", job);
@@ -3143,6 +3161,7 @@ function fieldClumps(
   const wild = hasWildWoods(env.mapId);
   const markers = env.json.layers.find((l) => l.name === "markers");
   const sites: (PoolSite & { painted: boolean })[] = [];
+  const open = layerOf(env, OPEN_WOODS_LAYER);
   for (const o of markers?.objects ?? []) {
     const standing = standingTreeOf(o);
     if (o.type !== "tree" && !standing) continue;
@@ -3152,7 +3171,9 @@ function fieldClumps(
     if (!env.scene.textures.exists(grownArtKey(art, env.season))) continue;
     const x = Math.floor(o.x / env.ts);
     const y = Math.floor(o.y / env.ts);
-    const at = { x, y, kind: art, flip: false, dx: 0, dy: 0 };
+    const deep = open !== undefined && env.tile(x, y, open) === 1;
+    const look = deep ? woodLook(x, y) : { flip: false, dx: 0, dy: 0 };
+    const at = { x, y, kind: art, ...look };
     const placedAt = typeof stage === "number" ? stage : MATURE_STAGE;
     const from = wild ? MATURE_STAGE : Math.min(placedAt, MATURE_STAGE);
     sites.push({
@@ -3162,6 +3183,7 @@ function fieldClumps(
       fixed: standing !== undefined,
       from,
       painted: placedAt >= from,
+      deep,
     });
   }
   return sites;

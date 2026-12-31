@@ -1,3 +1,4 @@
+import { cellRand } from "../core/edgewoods";
 import type { BridgeState } from "../core/bridge";
 import type Phaser from "phaser";
 import type { Season } from "../core/calendar";
@@ -94,12 +95,6 @@ export interface MapLayerArt {
   setVisible(visible: boolean): void;
 }
 
-const hash = (x: number, y: number, salt: number): number => {
-  let h = (x * 374761393 + y * 668265263 + salt * 2147483647) | 0;
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 0x100000000;
-};
-
 /** Canvas textures made for the last map drawn, removed when the next is drawn. */
 let stale: string[] = [];
 let serial = 0;
@@ -169,7 +164,7 @@ export function layerEnv(
       }
       return 0;
     },
-    rand: (x, y, salt = 0) => hash(x, y, salt),
+    rand: cellRand,
     add: (object) => {
       objects.push(object);
       return object;

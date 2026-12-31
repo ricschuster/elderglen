@@ -47,6 +47,30 @@ export interface WoodTree {
   dy: number;
 }
 
+/** The painter's chance of a cell (`MapArtEnv.rand`), the same on every map. */
+export const cellRand = (x: number, y: number, salt = 0): number => {
+  let h = (x * 374761393 + y * 668265263 + salt * 2147483647) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 0x100000000;
+};
+
+/** The most pixels a trunk stands off its cell's middle. */
+export const WOOD_JITTER = 4;
+
+/** How a wood tree stands on its cell: mirrored or not, and nudged by pixels. */
+export function woodLook(
+  x: number,
+  y: number,
+  rand: CellRand = cellRand,
+  jitter = WOOD_JITTER,
+): { flip: boolean; dx: number; dy: number } {
+  return {
+    flip: rand(x, y, SALT.flip) < 0.5,
+    dx: Math.round((rand(x, y, SALT.dx) * 2 - 1) * jitter),
+    dy: -Math.round(rand(x, y, SALT.dy) * jitter),
+  };
+}
+
 /** The kind for a cell, by `weights` (the usual woods, unless a map has its own mix). */
 export function woodKind(
   x: number,
@@ -141,9 +165,7 @@ export function pickWoodTrees(
     x,
     y,
     kind: woodKind(x, y, rand, weights),
-    flip: rand(x, y, SALT.flip) < 0.5,
-    dx: Math.round((rand(x, y, SALT.dx) * 2 - 1) * jitter),
-    dy: -Math.round(rand(x, y, SALT.dy) * jitter),
+    ...woodLook(x, y, rand, jitter),
   }));
 }
 

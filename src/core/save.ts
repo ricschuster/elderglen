@@ -55,7 +55,7 @@ import { Shrine, type ShrineSave } from "./shrine";
 import { ShippingBin, type BinLine, type BinSave } from "./shipping";
 import { maps } from "../content/maps";
 import type { FarmMap } from "./map";
-import { relayoutSave } from "./relayout";
+import { openOldWoods, relayoutSave } from "./relayout";
 import { DEFAULT_FARM_TYPE, farmMapOf, farmTypeById } from "./farmtypes";
 import { DEFAULT_LOOK, parseLook, type PlayerLook } from "./look";
 import { ForageField, type ForageSave } from "./forage";
@@ -685,6 +685,8 @@ interface SaveData {
 interface AreaSave {
   /** The map's layout revision when saved (`relayout.ts`). Absent means 1. */
   layoutRev?: number;
+  /** The area's trees include those of its felled woods (note 165). */
+  woods?: 1;
   trees?: Tree[];
   ground?: Pile[];
   weeds?: Weed[];
@@ -900,6 +902,7 @@ export function serialize(
           ...(maps.get(id).layoutRev > 1
             ? { layoutRev: maps.get(id).layoutRev }
             : {}),
+          ...(maps.get(id).openWoods.size > 0 ? { woods: 1 } : {}),
           forage: w.forage.save(),
           ...(ARTIFACT_AREAS.includes(id) ? { spots: w.spots.save() } : {}),
           ...(w.creatures
@@ -1586,6 +1589,7 @@ export function deserialize(text: string): GameState | undefined {
       ? { [farmTypeById(g.farmType).map]: raw.farmLayoutRev }
       : {}),
   });
+  openOldWoods(g, savedWoods(raw.areas));
   loadGoals(g, raw.goals);
   // Loading rechecks, so a goal met under an older save is granted (note 38).
   checkAchievements(g);
@@ -1617,6 +1621,16 @@ function savedRevs(areas: unknown): Record<string, number> {
   return Object.fromEntries(
     Object.entries(areas).flatMap(([id, a]) =>
       isObject(a) && isCount(a.layoutRev) ? [[id, a.layoutRev]] : [],
+    ),
+  );
+}
+
+/** The saved areas that had the trees of their woods already (note 165). */
+function savedWoods(areas: unknown): Set<string> {
+  if (!isObject(areas)) return new Set();
+  return new Set(
+    Object.entries(areas).flatMap(([id, a]) =>
+      isObject(a) && a.woods === 1 ? [id] : [],
     ),
   );
 }

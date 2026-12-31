@@ -17,6 +17,7 @@ import { WOOD_CANOPY_DATA } from "./art-terrain";
 import { DEPTH, tileDepth } from "./depth";
 import { SHADOW_DROP, footShadowKey, trunkBase } from "./footshadow";
 import type { MapLayerArt } from "./mapart";
+import { standAsWoods } from "./wood-stand";
 import { artAnchor } from "./art-anchors";
 
 /** How much of a tree shows while it hides one of the cast, and half a person's width in pixels. */
@@ -54,6 +55,7 @@ export function drawStageTrees(
       )
       .setOrigin(0.5, 1)
       .setDepth(tileDepth(t.large ? t.y + 1 : t.y, ts));
+    standAsWoods(image, maps.get(mapId), t.x, t.y, t.planted);
     const grown = !t.stump && !youngLookOf(t.stage);
     if (grown || t.stump || t.stage >= 3) {
       const base = trunkBase(image, key);

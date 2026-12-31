@@ -117,6 +117,7 @@ import {
   YOUNG_STAGE,
 } from "../core/trees";
 import { syncTreeShade } from "./tree-shade";
+import { standAsWoods } from "./wood-stand";
 import { felledStumpKey, grownTreeKey, youngTreeKey } from "../core/treeart";
 import {
   clutterOffset,
@@ -1405,11 +1406,14 @@ export function drawWorld(
     crownWidth?: number,
   ) => groundShadow(farm, x, y, size, crownWidth);
   const wood = woodLooks(farm);
+  // A tree of the opened woods stands as the woods drew it (note 165): nudged and mirrored.
+  const putTree = (x: number, y: number, key: string, planted?: boolean) =>
+    standAsWoods(put(x, y, key), farm.map, x, y, planted);
   for (const t of farm.state.trees.each()) {
     const big = bigTreeKey(farm, t);
     const young = big ? undefined : youngLookKey(farm, t);
     if (big) {
-      const image = put(t.x, t.y, big);
+      const image = putTree(t.x, t.y, big, t.planted);
       const base = trunkBase(image, big);
       touch?.register(`t:${tileKey(t.x, t.y)}`, image, "tree");
       farm.canopies.add(image, artAnchor(big)?.[1] ?? image.height - 1, ts, {
@@ -1425,14 +1429,14 @@ export function drawWorld(
         put(t.x, t.y + 1, key).x += ts / 2;
         objectShadow(farm, key, (t.x + 1) * ts, (t.y + 2) * ts);
       } else {
-        put(t.x, t.y, key);
+        putTree(t.x, t.y, key, t.planted);
         objectShadow(farm, key, (t.x + 0.5) * ts, (t.y + 1) * ts);
       }
     } else if (young) {
       // A drawn young tree (step 12.9): a seed or sprout within its tile, a sapling and
       // a bush rising toward the grown tree. From the sprout on it rustles like a bush;
       // a bush, taller than the figures, fades over the player like a grown tree.
-      const image = put(t.x, t.y, young);
+      const image = putTree(t.x, t.y, young, t.planted);
       if (t.stage > SEED_STAGE)
         touch?.register(`t:${tileKey(t.x, t.y)}`, image, "bush", {
           crown: true,
