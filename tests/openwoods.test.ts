@@ -5,7 +5,7 @@ import { deserialize, newGame, serialize } from "../src/core/save";
 import { tileKey } from "../src/core/tilekey";
 
 /** The maps whose inner woods can be felled (note 165). */
-const MAPS = ["forest"];
+const MAPS = ["forest", "mountain"];
 
 const SIDES = [
   [1, 0],

@@ -17,7 +17,10 @@ const mountain = maps.get("mountain");
 const open = maps.getWith("mountain", new Set(["mines-open"]));
 const shut = maps.getWith("mountain", new Set());
 /** The Mountain's own kind; two oaks stand with them (note 147 M2). */
-const pines = mountain.trees.filter((t) => t.kind === "pine");
+// The trees of the thick woods (note 165) stand on opened cells and are not counted here.
+const pines = mountain.trees.filter(
+  (t) => t.kind === "pine" && !mountain.openWoods.has(`${t.x},${t.y}`),
+);
 
 describe("the Mountain map (note 74, steps 1 to 3)", () => {
   it("is 80 by 70, rideable, wild, mountain lake by default, and meets the contract", () => {
