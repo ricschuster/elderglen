@@ -54,6 +54,7 @@ import { SummitCall, type SummitSave } from "./summit";
 import { Shrine, type ShrineSave } from "./shrine";
 import { ShippingBin, type BinLine, type BinSave } from "./shipping";
 import { maps } from "../content/maps";
+import type { FarmMap } from "./map";
 import { relayoutSave } from "./relayout";
 import { DEFAULT_FARM_TYPE, farmMapOf, farmTypeById } from "./farmtypes";
 import { DEFAULT_LOOK, parseLook, type PlayerLook } from "./look";
